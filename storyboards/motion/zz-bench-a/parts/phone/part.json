@@ -1,0 +1,69 @@
+{
+ "$name": "phone",
+ "about": "The one phone in three layers, one per kind of code: the display (Swift), the logic board with the SoC — CPU, GPU and memory, package on package — (C and C++), the bottom layer: case, battery, camera, 5G modem with its antenna, Wi-Fi, USB-C (assembly, near the hardware). It lies for the tap, stands upright hovering just above the paper and comes apart along its depth (the Switch page's horizontal explode).",
+ "size": [72,150],
+ "params": {
+  "spread": {"kind":"number","default":100,"about":"one layer's step back along the phone's depth when apart (mm)"},
+  "title": {"kind":"text","default":""},
+  "channel": {"kind":"text","default":""}
+ },
+ "channels": {
+  "stand": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 lying screen up, 1 standing upright on its bottom edge, hovering 10 mm above the paper, its screen toward +z"
+  },
+  "open": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 whole, 1 apart along its depth into five layers: display, frame, logic board, battery, bottom (each one spread further back; a diagonal row seen from the front three-quarter)"
+  },
+  "pulse": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 1 orange pulses run out from the SoC along the board's traces (the tap reaching the board)"
+  },
+  "chip": {
+   "kind": "number",
+   "default": 0,
+   "about": "the SoC's top package lifts straight off along the board's normal, faint gold columns from pads to balls (0 on, 1 off: the die bare among the pads)"
+  },
+  "dieOut": {"kind":"number","default":0,"about":"over 0.5 the die is gone from the SoC (drawn out as the silicon part)"},
+  "memOut": {"kind":"number","default":0,"about":"over 0.5 the memory package is gone (drawn out as the memory part)"},
+  "lit": {
+   "kind": "number",
+   "default": 0,
+   "about": "over 0.5 the SoC is what a focus keeps (no colour change: parts are never filled orange)"
+  },
+  "modem": {
+   "kind": "number",
+   "default": 0,
+   "about": "over 0.5 the modem, Wi-Fi and antenna are what a focus keeps (no colour change)"
+  },
+  "focus": {"kind":"number","default":0,"about":"everything but what is accented dimmed toward the paper, 0 → 1"},
+  "liked": {"kind":"number","default":0,"about":"over 0.5 the page's thumb is filled (the like)"},
+  "count": {"kind":"number","default":41,"about":"the like count on the page"},
+  "tone": {"kind":"number","default":0,"about":"the count's colour: 0 white, 1 red (wrong), 2 green (right)"},
+  "next": {"kind":"number","default":0,"about":"the next video sliding in on the page, 0 → 1"},
+  "ripple": {"kind":"number","default":0,"about":"the press: two orange rings spreading from the thumb icon, 0 → 1"},
+  "storage": {"kind":"number","default":0,"about":"(unused: parts are never filled with the accent colour)"},
+  "ghost": {
+   "kind": "number",
+   "default": 0,
+   "about": "the display and the bottom layer turn see-through, 0 → 1, so the board (and the chip opening on it) is all that reads"
+  },
+  "veil": {
+   "kind": "number",
+   "default": 0,
+   "about": "the SoC's lifted top package turns see-through, 0 → 1, so a camera zooming in on the die looks past it"
+  },
+  "pulseBack": {"kind":"progress","default":0,"about":"0 → 1: orange pulses run out from the 5G modem along the back layer"},
+  "radio": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1: three orange radio arcs open out from the modem toward the data centre and fade"
+  }
+ },
+ "code": {"file":"parts/phone/phone.js"},
+ "made": {"by":"hand","at":1794570524673}
+}

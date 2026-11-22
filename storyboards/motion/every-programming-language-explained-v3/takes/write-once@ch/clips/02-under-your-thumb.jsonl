@@ -12,3 +12,4 @@
 {"id":"windows-off","target":"t-windows","verb":"drive","channel":"on","ease":"eio","from":1,"to":0,"start":{"with":"cam-mem","offset":0.1},"length":0.5,"moment":"to-memory","by":"hand"}
 {"id":"macos-off","target":"t-macos","verb":"drive","channel":"on","ease":"eio","from":1,"to":0,"start":{"with":"cam-mem","offset":0.1},"length":0.5,"moment":"to-memory","by":"hand"}
 {"id":"m-addr","target":"memcore","verb":"drive","channel":"addr","ease":"linear","from":0,"to":1,"start":{"scene":"under-your-thumb","part":"p1105","word":1,"said":"memory.","by":"hand","at":34.764},"length":1.1,"moment":"memory","by":"hand"}
+{"id":"m-scr","target":"memcore","verb":"drive","channel":"scr","ease":"linear","from":0,"to":1,"start":{"scene":"scratchpad-lockers","part":"p1201","word":4,"said":"runs","by":"hand","at":36.946},"length":3.9,"moment":"scratch","by":"hand"}

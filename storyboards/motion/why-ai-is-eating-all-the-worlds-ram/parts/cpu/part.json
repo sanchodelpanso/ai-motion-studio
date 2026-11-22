@@ -7,7 +7,7 @@
   "scale": {"kind":"number","default":1,"about":"its size"},
   "logo": {"kind":"text","default":"intel-logo","about":"the logo asset"}
  },
- "channels": {"glow":{"kind":"number","default":0,"about":"a warm light round it"}},
+ "channels": {"glow":{"kind":"number","default":0,"about":"its top lit warm (no light on the paper)"}},
  "code": {"file":"parts/cpu/cpu.js"},
  "made": {"by":"hand","at":1794815349020}
 }

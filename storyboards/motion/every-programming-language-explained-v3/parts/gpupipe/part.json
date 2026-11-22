@@ -1,1 +1,21 @@
-{"$name": "gpupipe", "about": "Drawing as an assembly line (2026-11-16 rebuild, chapter 10): four stations on the paper: 1 DRAW CALL (drawPrimitives(.triangle, …), the like button as twelve triangles), 2 VERTEX (their corners moved into place inside the screen), 3 RASTER (sliced into the screen's pixel squares), 4 PIXEL SHADER (every pixel's colour set in the same instant).", "size": [1120, 290], "params": {}, "channels": {"cards": {"kind": "number", "default": 4, "about": "0 → 4 the stations draw out in turn"}, "s1": {"kind": "progress", "default": 1}, "s2": {"kind": "progress", "default": 1}, "s3": {"kind": "progress", "default": 1}, "s4": {"kind": "progress", "default": 1}}, "code": {"file": "parts/gpupipe/gpupipe.js"}, "made": {"by": "hand", "at": 1794826600000}}
+{
+ "$name": "gpupipe",
+ "about": "Drawing as an assembly line (rebuilt 2026-11-19): three screens the shape of the display in a row to its left, 1 DRAW CALL (drawPrimitives and the thumb as a handful of triangles), 2 VERTEX SHADER (their corners placed one dot at a time, then joined), 3 RASTER (sliced into pixel squares); the last arrow runs into the display, station 4 PIXEL SHADER. The instance sits on the display's centre.",
+ "size": [2420,380],
+ "params": {
+  "cols": {"kind":"number","default":60},
+  "rows": {"kind":"number","default":30},
+  "pitch": {"kind":"number","default":8},
+  "tap": {"kind":"list","default":[0.5,0.5]},
+  "size": {"kind":"number","default":0.7}
+ },
+ "channels": {
+  "cards": {"kind":"number","default":4,"about":"0 → 4 the stations draw out in turn"},
+  "s1": {"kind":"progress","default":1},
+  "s2": {"kind":"progress","default":1},
+  "s3": {"kind":"progress","default":1},
+  "s4": {"kind":"progress","default":1}
+ },
+ "code": {"file":"parts/gpupipe/gpupipe.js"},
+ "made": {"by":"hand","at":1794963674384}
+}

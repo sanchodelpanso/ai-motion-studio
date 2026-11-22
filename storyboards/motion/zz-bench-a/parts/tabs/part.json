@@ -1,0 +1,16 @@
+{
+ "$name": "tabs",
+ "code": {"file":"parts/tabs/tabs.js"},
+ "made": {"by":"hand","at":1794440240319},
+ "about": "The managed family's card: Java, C#, Kotlin and Go as logo tabs along its top; below, where they run (Android, a bank, a shopping cart).",
+ "size": [170,84],
+ "params": {"logos":{"kind":"list","default":[]}},
+ "channels": {
+  "n": {"kind":"number","default":4,"about":"tabs shown, 0 → 4"},
+  "lit0": {"kind":"number","default":0,"about":"tab 1 in orange"},
+  "lit1": {"kind":"number","default":0,"about":"tab 2 in orange"},
+  "lit2": {"kind":"number","default":0,"about":"tab 3 in orange"},
+  "lit3": {"kind":"number","default":0,"about":"tab 4 in orange"},
+  "place": {"kind":"number","default":0,"about":"1: the Android logo; 2: and a bank and a cart"}
+ }
+}

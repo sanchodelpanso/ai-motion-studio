@@ -1,0 +1,26 @@
+{
+ "$name": "lab@vox-three",
+ "scene": "more-than-ever",
+ "length": 33.864,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The set.","params":{"kind":"dark","back":430,"r":130,"pitch":60},"at":{"x":30000,"y":0,"z":0}},
+  {"ch":{},"id":"oven-samsung","type":"oven","about":"The samsung oven.","at":{"x":29530,"y":0,"z":-200},"params":{"w":380,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"flag-samsung","type":"flag","about":"samsung's flag on its oven.","at":{"x":29530,"y":349.6,"z":-190},"params":{"logo":"samsung-logo","w":210,"pin":54}},
+  {"ch":{},"id":"oven-sk-hynix","type":"oven","about":"The sk-hynix oven.","at":{"x":30000,"y":0,"z":-200},"params":{"w":380,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"flag-sk-hynix","type":"flag","about":"sk-hynix's flag on its oven.","at":{"x":30000,"y":349.6,"z":-190},"params":{"logo":"sk-hynix-logo","w":210,"pin":54}},
+  {"ch":{},"id":"oven-micron","type":"oven","about":"The micron oven.","at":{"x":30470,"y":0,"z":-200},"params":{"w":380,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"flag-micron","type":"flag","about":"micron's flag on its oven.","at":{"x":30470,"y":349.6,"z":-190},"params":{"logo":"micron-logo","w":210,"pin":54}},
+  {"ch":{},"id":"fell-0","type":"flag","about":"A maker that fell: nec-logo.","at":{"x":29340,"y":0,"z":190,"rot":0.20943951023931953},"params":{"logo":"nec-logo","word":"","w":170,"pin":84,"fallYaw":0}},
+  {"ch":{},"id":"fell-1","type":"flag","about":"A maker that fell: MOSTEK.","at":{"x":29580,"y":0,"z":270,"rot":-0.2792526803190927},"params":{"logo":"","word":"MOSTEK","w":170,"pin":84,"fallYaw":0}},
+  {"ch":{},"id":"fell-2","type":"flag","about":"A maker that fell: toshiba-logo.","at":{"x":29390,"y":0,"z":350,"rot":0.13962634015954636},"params":{"logo":"toshiba-logo","word":"","w":170,"pin":84,"fallYaw":0}},
+  {"ch":{},"id":"fell-3","type":"flag","about":"A maker that fell: hitachi-logo.","at":{"x":30420,"y":0,"z":200,"rot":-0.20943951023931953},"params":{"logo":"hitachi-logo","word":"","w":170,"pin":84,"fallYaw":0}},
+  {"ch":{},"id":"fell-4","type":"flag","about":"A maker that fell: qimonda-logo.","at":{"x":30660,"y":0,"z":260,"rot":0.24434609527920614},"params":{"logo":"qimonda-logo","word":"","w":170,"pin":84,"fallYaw":0}},
+  {"ch":{},"id":"fell-5","type":"flag","about":"A maker that fell: elpida-logo.","at":{"x":30500,"y":0,"z":350,"rot":-0.10471975511965977},"params":{"logo":"elpida-logo","word":"","w":170,"pin":84,"fallYaw":0}},
+  {"ch":{},"id":"count","type":"strip","about":"The count.","at":{"x":30000,"y":66,"z":330,"rx":1.32},"params":{"text":"THREE LEFT","px":62,"band":"ochre.500","paper":"#efe6d2","lift":0}},
+  {"ch":{},"id":"camera","type":"camera","about":"The shot.","params":{"orbit":[30000,250,-100,0,13,2650,21]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1794854632614,"notes":"Still, SC06: the three makers left."}
+}

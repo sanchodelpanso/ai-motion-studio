@@ -86,11 +86,24 @@ function drive() {
   return root;
 }
 
+// the platter, clamp and screws are polished metal: where the key light mirrors in them, the highlight would run far past
+// the bloom's threshold and white out the drive and its tag for a few frames as the camera passes. Each surface of the
+// drive is given its own copy of its material whose light is held under the threshold, so a glint stays a glint.
+const GLINT_MAX = 1.25;
+function tame(root) {
+  root.traverse((m) => {
+    if (!m.isMesh || !m.material || m.userData.tamed) return;
+    const one = (x) => { if (x.emissive && x.emissiveIntensity > 0 && x.emissive.getHex() !== 0) return x;   // what glows keeps its bloom
+      const c = x.clone(); c.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  gl_FragColor.rgb = min(gl_FragColor.rgb, vec3(' + GLINT_MAX.toFixed(2) + '));'); }; c.customProgramCacheKey = () => 'glint-max'; return c; };
+    m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material); m.userData.tamed = true;
+  });
+}
+
 function build(p) {
   const o = new THREE.Group(), inner = new THREE.Group();
   inner.scale.setScalar(.25); o.add(inner);
   const parts = o.userData.parts = {};
-  const keep = (m) => m.traverse(n => { if (n.name && !parts[n.name]) parts[n.name] = n; });
+  const keep = (m) => { tame(m); m.traverse(n => { if (n.name && !parts[n.name]) parts[n.name] = n; }); };
   if (p.model) inner.add(MODELS.load(p.model, m => { keep(m); o.userData.modelRoot = m.getObjectByName('hard-disk') || m; }));
   else { const d = named(drive(), 'hard-disk'); inner.add(d); keep(d); o.userData.modelRoot = d; }
   return o;

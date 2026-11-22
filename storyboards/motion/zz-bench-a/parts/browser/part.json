@@ -1,0 +1,21 @@
+{
+ "$name": "browser",
+ "code": {"file":"parts/browser/browser.js"},
+ "made": {"by":"hand","at":1794482879700},
+ "about": "A browser card beside the phone: the same YouTube page in a window, and the JavaScript engine inside it reading the text it was sent word by word, counting the loop, stamping it into cells, a speed gauge.",
+ "size": [190,120],
+ "params": {},
+ "channels": {
+  "text": {"kind":"number","default":1,"about":"over 0.5 the text has arrived"},
+  "read": {"kind":"number","default":-1,"about":"the word the reading head is on"},
+  "count": {"kind":"number","default":0,"about":"the loop's count"},
+  "hot": {"kind":"number","default":0,"about":"over 0.5 the loop in orange"},
+  "stamp": {"kind":"number","default":0,"about":"over 0.5 the loop stamped into cells"},
+  "skip": {"kind":"number","default":0,"about":"over 0.5 the head passes the loop by"},
+  "speed": {"kind":"number","default":0.2,"about":"the gauge's needle, 0 → 1"},
+  "scroll": {"kind":"number","default":0,"about":"the page's scroll"},
+  "liked": {"kind":"number","default":1,"about":"over 0.5 the thumb filled"},
+  "likes": {"kind":"number","default":42,"about":"the page's like count"},
+  "dim": {"kind":"number","default":0,"about":"over 0.5 the engine greyed"}
+ }
+}

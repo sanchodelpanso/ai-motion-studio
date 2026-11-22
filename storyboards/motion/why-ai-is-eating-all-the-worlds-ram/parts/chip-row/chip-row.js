@@ -21,9 +21,9 @@ function build(p) {
     const post = DS.cyl(1.4, POST, 'contact'); post.position.z = 46; it.add(post);
     const foot = DS.cyl(9, 2.4, 'gold.700'); foot.position.z = 46; it.add(foot);
     const tag = new THREE.Group(); tag.position.set(0, TOP, 46); it.add(tag);
-    // (2026-11-16) a small luggage tag like the kit's: hung below its hook, a coral eyelet by the post, the $ in its middle
+    // (2026-11-16) a small luggage tag like the kit's: hung below its hook, a brass eyelet by the post, the $ in its middle
     const tb = DS.box(46, 28, 1.4, 'tagPaper', { bevel: .4 }); tb.position.set(25, -28, 0); tag.add(tb);
-    const eye = new THREE.Mesh(new THREE.TorusGeometry(2.4, .7, 8, 20), DS.mat('coral.500', { material: 'satin' })); eye.position.set(7, -14, .9); tag.add(eye);
+    const eye = new THREE.Mesh(new THREE.TorusGeometry(2.4, .7, 8, 20), DS.gold()); eye.position.set(7, -14, .9); tag.add(eye);
     const face = DS.printFront(36, 24, (c, cw, chh, s) => DS.text(c, '$', cw / 2, chh / 2, chh * .62, { face: 'numeral', col: s?.coral ? '#ffffff' : 'ink', align: 'center', base: 'middle' }), { ppu: 16, state: { coral: false } });
     face.position.set(28, -14, .8); tag.add(face);
     items.push({ it, chip, top, tag, tb, face, id });

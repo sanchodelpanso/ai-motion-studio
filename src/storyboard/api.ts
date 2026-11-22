@@ -202,7 +202,12 @@ export const motionApi = {
   /** One frame of a 3D take rendered in Blender (Cycles or EEVEE); answers once it is drawn (seconds to a minute). */
   blenderFrame: (board: string, key: string, t: number, engine: 'cycles' | 'eevee') => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(key)}/blender-frame`, send('POST', { t, engine }))
     .then(r => json<{ url: string; seconds: number; t: number; engine: string }>(r)),
-  source: (board: string, scene: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(scene)}/source`).then(r => json<{ source: string; missing: string[] }>(r)),
+  /** The look's components compiled for a scene; with `version`, one type drawn with an earlier version of its code (`take`: the take whose own type it is). */
+  source: (board: string, scene: string, version?: { type: string; id: string; take?: string }) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(scene)}/source${version ? `?type=${encodeURIComponent(version.type)}&version=${encodeURIComponent(version.id)}${version.take ? `&key=${encodeURIComponent(version.take)}` : ''}` : ''}`).then(r => json<{ source: string; missing: string[] }>(r)),
+  /** A type's earlier code for the studio's filmstrip, newest first: the changes kept under _history/ and the commits of its file. */
+  versions: (board: string, type: string, key?: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/versions?type=${encodeURIComponent(type)}${key ? `&key=${encodeURIComponent(key)}` : ''}`).then(r => json<{ versions: TypeVersion[] }>(r)),
+  /** One of those versions put back: checked like any change of the code, the code now kept in turn. */
+  restoreVersion: (board: string, type: string, id: string, key?: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/versions/restore`, send('POST', { type, id, key })).then(r => json<unknown>(r)),
   /** The sequence agent writes a scene as a new take; answers once it is saved (a minute or two). */
   write: (board: string, scene: string, fresh: boolean) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/write`, send('POST', { scene, fresh }))
     .then(r => json<{ key: string; problems: { level: string; where: string; message: string }[]; cost: number; spend?: Spend }>(r)),
@@ -238,6 +243,8 @@ export const motionApi = {
   setApproach: (board: string, approach: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/approach`, send('POST', { approach }))
     .then(r => json<{ approach: string; doc: StoryboardDoc }>(r)),
 };
+/** One earlier version of a component's code: a change kept under _history/ ("h:<at>") or a commit of its file ("g:<commit>"). */
+export interface TypeVersion { id: string; at: number; label: string; lines: number }
 export interface MotionLooks {
   look: MotionDoc['look'] | null; look3d?: MotionDoc['look3d'] | null; open: boolean;
   board: { look: string; name: string }[];

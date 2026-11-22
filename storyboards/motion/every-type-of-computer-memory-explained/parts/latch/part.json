@@ -1,12 +1,12 @@
 {
  "$name": "latch",
- "about": "One register bit, much enlarged (160 × 110 mm): two inverting gates facing opposite ways on silicon, the output of each wired into the input of the other, so each holds the other; the wire that carries a one glows coral, the other is dark, a white badge on each reads 1 or 0; a write line comes in from the right.",
+ "about": "One register bit, much enlarged (160 × 110 mm): two inverting gates facing opposite ways on silicon, the output of each wired into the input of the other, so each holds the other; the wire that carries a one glows coral, the other is dark, a white badge at the output tap on the right reads the bit, 1 or 0; a write line comes in from the right.",
  "size": [160,110],
  "params": {},
  "channels": {
   "q": {"kind":"number","default":0,"about":"the stored bit: 0 or 1 (between, the gates flip over)"},
   "write": {"kind":"number","default":0,"about":"a write pulse travelling in along the write line, 0 → 1"},
-  "badges": {"kind":"number","default":1,"about":"the 1 / 0 badges shown, 0 → 1"}
+  "badges": {"kind":"number","default":1,"about":"the 1 / 0 badge shown, 0 → 1"}
  },
  "code": {"file":"parts/latch/latch.js"},
  "made": {"by":"hand","at":1794709476942}

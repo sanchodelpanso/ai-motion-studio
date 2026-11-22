@@ -19,7 +19,18 @@
    "kind": "list",
    "default": [[1796,-20],[1796,308]],
    "about": "the X86 exit's corners on the paper after it leaves the board, [x, z] from the node; the last at the other family's processor's far edge"
-  }
+  },
+  "head": {
+   "kind": "text",
+   "default": "C",
+   "about": "(comment 562) the name in the card's header: C in chapter 3; C++ from chapter 4, where the C++ compiler's own front stage hands it a plain call (no C source in between)"
+  },
+  "title": {
+   "kind": "text",
+   "default": "",
+   "about": "(comment 709, chapter 4) the panel's name in the header, as the C++ front stage prints it: C++ COMPILER, 20 high; empty: the plain COMPILER of chapter 3"
+  },
+  "titleLogo": {"kind":"text","default":"","about":"the logo asset drawn before the title (with title)"}
  },
  "channels": {
   "card": {"kind":"progress","default":1,"about":"0 → 1 the C card grows in place"},
@@ -70,6 +81,18 @@
    "kind": "progress",
    "default": 0,
    "about": "(chapter 5) 0 → 1 the struck line lifted off the card: it rises and fades"
-  }
+  },
+  "tok": {
+   "kind": "number",
+   "default": -1,
+   "about": "the card's tokens ringed one at a time on their words: 0 likes, 1 =, 2 likes, 3 +, 4 1 (-1 and 5: none; a fraction crossfades two rings)"
+  },
+  "val": {"kind":"progress","default":0,"about":"0 → 1 a watch row under the line shows likes and its value"},
+  "vk": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the watch row's value moves 41 → 42 (a tape: old out below, new in from above)"
+  },
+  "xhi": {"kind":"progress","default":0,"about":"0 → 1 the X86 bank's second (ADD) row ringed by a thin light outline"}
  }
 }

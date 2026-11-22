@@ -5,11 +5,15 @@
 // runs on across them); channel slots shows that many tiles (between whole values the next grows out). Channel rise
 // lifts it into the memory ladder (the creator's ladder picture): each tile becomes a step, the near end highest
 // (params.riser a step, n - 1 risers at the first), the steps going up one after another from the near end; liftOf()
-// below is the height of place k at a rise, which a take copies for what stands on the steps. Tiles are named
+// below is the height of place k at a rise, which a take copies for what stands on the steps. On the ladder each place
+// can stand params.drops[k] risers high (places with the same count make one level landing) and widen to
+// params.widths[k] mm, growing toward -x with its +x edge kept where the road's was (the drawing stays a band along
+// that edge); with neither, every step is one riser lower than the last and the road's width. Tiles are named
 // tile-1… (and tile-1-block, tile-1-top) for the Blender round trip.
 const TH = 6, INK = 'rgba(120,112,98,.5)', INK_SOFT = 'rgba(120,112,98,.32)', STAGGER = .08;
 /** How high place k stands at rise r (0 the flat road, 1 the ladder): its risers, eased in after the ones nearer. */
-function liftOf(r, k, n, riser) { const s = Math.max(0, Math.min(1, r * (1 + STAGGER * (n - 1)) - STAGGER * k)); return riser * (n - 1 - k) * eio(s); }
+function riseOf(r, k, n) { return eio(Math.max(0, Math.min(1, r * (1 + STAGGER * (n - 1)) - STAGGER * k))); }
+function liftOf(r, k, n, riser, drops) { const d = Array.isArray(drops) && drops[k] != null ? +drops[k] : n - 1 - k; return riser * d * riseOf(r, k, n); }
 
 // the drawing at road distance s (from the near end, growing away) on a canvas spanning [s0, s1]: u across (0 at the
 // left edge), canvas y = s1 - s (the canvas top is the far end)
@@ -62,17 +66,17 @@ function build(p) {
     pr.position.z = -len / 2; top.add(pr);
     tiles.push({ t, block, top });
   }
-  o.userData.k = { tiles, n: q.n, riser: p.riser ?? 52 };
+  o.userData.k = { tiles, n: q.n, riser: p.riser ?? 52, w, drops: Array.isArray(p.drops) ? p.drops : null, widths: Array.isArray(p.widths) ? p.widths : null };
   return o;
 }
 
 function update(o, p, ch) {
-  const { tiles, n, riser } = o.userData.k, s = ch.slots ?? n, r = Math.max(0, Math.min(1, ch.rise || 0));
+  const { tiles, n, riser, w, drops, widths } = o.userData.k, s = ch.slots ?? n, r = Math.max(0, Math.min(1, ch.rise || 0));
   tiles.forEach(({ t, block, top }, i) => {
     // a tile not out yet is shrunk to nothing as well as hidden (the Blender round trip records matrices, not visibility)
     const k = Math.max(0, Math.min(1, s - i));
     if (k > 0) t.scale.set(1, 1, eio(k)); else t.scale.setScalar(.0001); t.visible = k > 0;
-    const h = liftOf(r, i, n, riser);
-    block.scale.set(1, (TH + h) / TH, 1); top.position.y = h;
+    const h = liftOf(r, i, n, riser, drops), W = w + ((widths && widths[i] != null ? +widths[i] : w) - w) * riseOf(r, i, n);
+    block.scale.set(W / w, (TH + h) / TH, 1); block.position.x = -(W - w) / 2; top.position.y = h;
   });
 }

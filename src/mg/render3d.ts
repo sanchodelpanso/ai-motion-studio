@@ -425,6 +425,33 @@ export class Renderer3D {
     return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y), hit) ? [hit.x, hit.z] : null;
   }
 
+  /**
+   * What a point of the picture (frame px) lands on in a node: the part the ray meets first (the nearest named object up
+   * its chain, with the path from the node's root) and where, in world units. Null where it meets nothing of the node's.
+   * The component studio's pins hold this, so a note says "the engraving" and not only "there".
+   */
+  pick(id: string, px: number, py: number): { part: string; path: string[]; point: [number, number, number] } | null {
+    const root = this.built.get(id)?.obj;
+    if (!root) return null;
+    const ray = new THREE.Raycaster(), [FW, FH] = this.framePx;
+    ray.setFromCamera(new THREE.Vector2(px / FW * 2 - 1, 1 - py / FH * 2), this.camera);
+    const shown = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false; return true; };
+    const hit = ray.intersectObject(root, true).find(h => shown(h.object) && (h.object as THREE.Mesh).isMesh);
+    if (!hit) return null;
+    const path: string[] = [];
+    for (let o: THREE.Object3D | null = hit.object; o && o !== root.parent; o = o.parent) {
+      const name = (o.userData.part as string | undefined) || o.name;
+      if (name && name !== path[0]) path.unshift(name);
+    }
+    return { part: path.at(-1) ?? '', path, point: [hit.point.x, hit.point.y, hit.point.z] };
+  }
+
+  /** Where a world point is in the picture (frame px) under the last frame's camera, or null when it is behind the camera. */
+  project(point: [number, number, number]): [number, number] | null {
+    const p = new THREE.Vector3(...point).project(this.camera), [FW, FH] = this.framePx;
+    return p.z > 1 ? null : [(p.x + 1) / 2 * FW, (1 - p.y) / 2 * FH];
+  }
+
   /** Each node the last frame placed and shows, with what it built: for the plan from above (plan3d.ts). */
   shown(): { id: string; type: string; obj: THREE.Object3D }[] {
     const out: { id: string; type: string; obj: THREE.Object3D }[] = [];

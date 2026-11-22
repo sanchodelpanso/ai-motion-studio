@@ -1,0 +1,16 @@
+{
+ "$name": "counter",
+ "code": {"file":"parts/counter/counter.js"},
+ "made": {"by":"hand","at":1794437955254},
+ "about": "The counter plate by the core: which row of memory the processor fetches next (ROW and the number, large).",
+ "size": [40,22],
+ "params": {
+  "label": {"kind":"text","default":"ROW"},
+  "w": {"kind":"number","default":40},
+  "d": {"kind":"number","default":22}
+ },
+ "channels": {
+  "row": {"kind":"number","default":40,"about":"the row number"},
+  "tick": {"kind":"number","default":0,"about":"over 0.5 the plate flashes orange (it just ticked)"}
+ }
+}

@@ -14,7 +14,8 @@ export function fitView(r: Renderer3D, type: string, params: Record<string, Valu
   r.frame({ t: 0, view: [800, 450, 1], layers: [layerOf(type, params, full)] });
   const o = r.objectOf('it'), b = o ? new THREE.Box3().setFromObject(o) : new THREE.Box3();
   const c = b.isEmpty() ? new THREE.Vector3() : b.getCenter(new THREE.Vector3()), size = b.isEmpty() ? Math.max(...def.size, 4) : b.getSize(new THREE.Vector3()).length();
-  const d = new THREE.Vector3(1, .95, 1.25).normalize().multiplyScalar(size * 1.45 + 6);
+  // (a room narrower than the 16:9 frame sees less across: the camera goes back for it)
+  const d = new THREE.Vector3(1, .95, 1.25).normalize().multiplyScalar((size * 1.45 + 6) * Math.max(1, 16 / 9 / (r.canvas.width / r.canvas.height)));
   return [c.x + d.x, c.y + d.y, c.z + d.z, c.x, c.y, c.z, 30];
 }
 

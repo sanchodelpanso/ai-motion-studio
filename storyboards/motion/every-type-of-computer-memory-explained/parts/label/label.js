@@ -1,6 +1,8 @@
 // A label: a small white card standing in the world, a thin dark rule round it, its name in condensed capitals (and a
 // second line, smaller, when it has one), turned to face the camera's yaw; a thin ink leader runs from its foot to the
-// point it names (params.to, mm from the label's place), ending in a small coral dot. Channel on draws it in.
+// point it names (params.to, mm from the label's place), ending in a small coral dot. Channel on draws it in: the card
+// fades as it unfolds from its middle line (so its cast shadow grows and shrinks with it, never popping), the leader
+// drawn out toward what it names.
 function build(p) {
   const o = new THREE.Group(), size = p.size || 4.6, text = String(p.text || ''), sub = String(p.sub || '');
   const m = document.createElement('canvas').getContext('2d');
@@ -27,11 +29,13 @@ function build(p) {
   }
   // its own materials: fading it must not fade every other label
   o.traverse(m => { if (m.isMesh) m.material = m.material.clone(); });
+  o.userData.card = card;
   return o;
 }
 
 function update(o, p, ch) {
   const k = ease(ch.on ?? 1);
   fadeTo(o, k);
+  if (o.userData.card) o.userData.card.scale.y = Math.max(.001, k);
   if (o.userData.leader) o.userData.leader.scale.setScalar(Math.max(.001, k));
 }

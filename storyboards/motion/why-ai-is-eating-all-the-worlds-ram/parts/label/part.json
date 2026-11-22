@@ -8,7 +8,9 @@
   "to": {"kind":"list","default":[],"about":"the point, [x, y, z] from the label"},
   "px": {"kind":"number","default":24,"about":"the capitals' height in frame px"},
   "logo": {"kind":"text","default":"","about":"a logo asset before the words"},
-  "box": {"kind":"number","default":0,"about":"1 for the boxed tag"}
+  "box": {"kind":"number","default":0,"about":"1 for the boxed tag"},
+  "even": {"kind":"number","default":0,"about":"1: two lines of one size in the label face"},
+  "subCol": {"kind":"text","default":"","about":"the smaller line's colour, a role (ink); left out, soft ink"}
  },
  "channels": {
   "on": {"kind":"number","default":1,"about":"shown, 0 → 1"},

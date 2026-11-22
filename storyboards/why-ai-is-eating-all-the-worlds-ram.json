@@ -151,42 +151,37 @@
         }
       ],
       "visuals": [
-        "0.0s On \"Right\": Cream paper, soft light. A gleaming silicon wafer slides out of a long charcoal oven, covered edge to edge in memory chips. Another follows, and another, stacking into a tall pile; a counter beside the pile runs up and up.",
-        "4.1s On \"isn't\": The whole pile slides away along the paper and out of the right edge of the frame, pulled toward something unseen. Where it stood, one small thing is left: a kit of two RAM sticks.",
-        "6.0s On \"hundred\": Close on the kit: blue boards, black chips, gold contacts. A white flap-display price tag stands beside it reading $108, with AUG 2025 small under it. The flaps turn over, digit by digit, to $450 · NOV 2026."
+        "0.0s On \"Right\": Wafers slide out of the SK Hynix oven onto a growing stack; a flap counter headed DRAM WAFERS · NOV 2026 runs up to 63088 by \"history\", an ochre highlighter RECORD mark under it.",
+        "4.1s On \"isn't\": The whole stack slides away to the right, out of the shot, toward the AI racks. The counter rolls down to 00000, head DRAM WAFERS LEFT, a coral SOLD OUT band: an empty spot where the stack stood.",
+        "6.0s From 6.0 s the camera is on the kit and stays: blue boards, coins, its tag MID-2025: $108 · AUG 2025. On \"Today\" it flips to $450 · NOV 2026, the old $108 kept small and struck through in coral, a coral arrow to ×4."
       ],
       "beats": [
         [
           0,
-          "On \"Right\": Cream paper, soft light. A gleaming silicon wafer slides out of a long charcoal oven, covered edge to edge in memory chips. Another follows, and another, stacking into a tall pile; a counter beside the pile runs up and up.",
+          "On \"Right\": Wafers slide out of the SK Hynix oven onto a growing stack; a flap counter headed DRAM WAFERS · NOV 2026 runs up to 63088 by \"history\", an ochre highlighter RECORD mark under it.",
           {
             "part": "p0101"
           }
         ],
         [
-          4.138,
-          "On \"isn't\": The whole pile slides away along the paper and out of the right edge of the frame, pulled toward something unseen. Where it stood, one small thing is left: a kit of two RAM sticks.",
+          4.1,
+          "On \"isn't\": The whole stack slides away to the right, out of the shot, toward the AI racks. The counter rolls down to 00000, head DRAM WAFERS LEFT, a coral SOLD OUT band: an empty spot where the stack stood.",
           {
             "part": "p0102"
           }
         ],
         [
-          6.01,
-          "On \"hundred\": Close on the kit: blue boards, black chips, gold contacts. A white flap-display price tag stands beside it reading $108, with AUG 2025 small under it. The flaps turn over, digit by digit, to $450 · NOV 2026.",
+          6,
+          "From 6.0 s the camera is on the kit and stays: blue boards, coins, its tag MID-2025: $108 · AUG 2025. On \"Today\" it flips to $450 · NOV 2026, the old $108 kept small and struck through in coral, a coral arrow to ×4.",
           {
             "part": "p0103"
           }
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "32 GB",
-        "$108 · AUG 2025",
-        "$450 · NOV 2026"
-      ],
+      "onScreen": [],
       "composition": "The oven at the left edge, the pile in the middle; when the pile leaves, the kit sits alone a little right of centre with its price tag large beside it.",
       "purpose": "The hook: a paradox with numbers. Record production, a shortage, and a price the viewer can feel.",
-      "assumes": [],
       "establishes": [
         "The world is making more memory than ever",
         "There is not enough of it",
@@ -255,46 +250,36 @@
         }
       ],
       "visuals": [
-        "0.0s On \"erased\": The camera travels along the paper to a modern Intel processor, the Intel logo on a boxed tag beside it. A thin line is drawn on the paper like a share chart: it runs level, then drops off a cliff. A flap tag on the line turns to −28.6%, with 30 OCT 2026 under it.",
-        "9.2s On \"quit\": Next to the processor lies a much older chip: purple ceramic, a gold lid, two rows of gold legs, the old Intel logo. Its tag: 1985.",
-        "13.5s On \"where\": Wide for a moment: far to the right, the pile of wafers from the opening is still sliding away into the distance; in the middle of the table stands the oven, its door shut.",
+        "0.0s On \"erased\": The camera comes to Intel's plinth and processor, framed so the whole share chart beside it is in the picture, its line climbing then off a cliff on 30 Oct. The coral −28.6% slab falls into frame and lands upright behind the processor; a flap above the cliff reads INTEL 30 OCT 2026.",
+        "6.4s On \"worst\": The flap's tiles turn over to WORST SINCE 1974, at the size of the date, and hold through 9 s.",
+        "10.1s Before \"quit\": At the plinth's foot lies Intel's 1103: graphite ceramic, a gold lid, two rows of gold legs. Its flap stands up: INTEL QUITS MEMORY · 1985.",
+        "13.4s On \"where\": Wide for a moment: the wafer stack in its cobalt rack slides from in front of the ovens to the AI racks, arriving on \"going\"; the ovens stand along the back of the table.",
         "17.4s On \"look\": The camera pushes in on the old chip until it fills the frame."
       ],
       "beats": [
         [
           0,
-          "On \"erased\": The camera travels along the paper to a modern Intel processor, the Intel logo on a boxed tag beside it. A thin line is drawn on the paper like a share chart: it runs level, then drops off a cliff. A flap tag on the line turns to −28.6%, with 30 OCT 2026 under it.",
-          {
-            "part": "p0201"
-          }
+          "On \"erased\": The camera comes to Intel's plinth and processor, framed so the whole share chart beside it is in the picture, its line climbing then off a cliff on 30 Oct. The coral −28.6% slab falls into frame and lands upright behind the processor; a flap above the cliff reads INTEL 30 OCT 2026."
         ],
         [
-          9.247,
-          "On \"quit\": Next to the processor lies a much older chip: purple ceramic, a gold lid, two rows of gold legs, the old Intel logo. Its tag: 1985.",
-          {
-            "part": "p0202"
-          }
+          6.4,
+          "On \"worst\": The flap's tiles turn over to WORST SINCE 1974, at the size of the date, and hold through 9 s."
         ],
         [
-          13.514,
-          "On \"where\": Wide for a moment: far to the right, the pile of wafers from the opening is still sliding away into the distance; in the middle of the table stands the oven, its door shut.",
-          {
-            "part": "p0203"
-          }
+          10.1,
+          "Before \"quit\": At the plinth's foot lies Intel's 1103: graphite ceramic, a gold lid, two rows of gold legs. Its flap stands up: INTEL QUITS MEMORY · 1985."
         ],
         [
-          17.404,
-          "On \"look\": The camera pushes in on the old chip until it fills the frame.",
-          {
-            "part": "p0204"
-          }
+          13.4,
+          "On \"where\": Wide for a moment: the wafer stack in its cobalt rack slides from in front of the ovens to the AI racks, arriving on \"going\"; the ovens stand along the back of the table."
+        ],
+        [
+          17.4,
+          "On \"look\": The camera pushes in on the old chip until it fills the frame."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "INTEL −28.6% · 30 OCT 2026",
-        "1985"
-      ],
+      "onScreen": [],
       "composition": "The processor and the falling line fill the frame; the old chip sits small at their side until the push in.",
       "purpose": "The riddle that the video answers: a company that does not make RAM, sunk by a RAM shortage. Two questions are asked.",
       "assumes": [
@@ -4239,5 +4224,590 @@
         "at": 1794824942988
       }
     }
-  ]
+  ],
+  "sequence": {
+    "notes": [
+      {
+        "id": "mwj8a94bnq1m",
+        "n": 1,
+        "start": 40.458,
+        "end": 40.5,
+        "text": "we coudl use clock-card comp from memory explained video\n[Area: x 60–77%, y 20–43% of the frame; frame 971 at 24 fps; covers plinth \"plinth\", chart \"chart-intel\", old-chip \"old-chip\", flap \"flap-chip\", flap \"flap-386\", outlines \"pcs\"; take memory-company@ch]",
+        "at": 1794831417515,
+        "done": {
+          "at": 1794836005662,
+          "reply": "The old chip's card is now the memory video's clock card (part clock-card, ported to the RAM system): INTEL · 1985 QUITS · MEMORY, flipping to 1968 FOUNDED, 1103 DRAM · 1970, then 386 CPU · OCT 1985 as the 386 lands — one card, so the separate 386 flap is gone."
+        }
+      },
+      {
+        "id": "mwj8en6i9pnv",
+        "n": 2,
+        "start": 4.8,
+        "end": 5.8,
+        "text": "[Teacher] [content] [Teacher] \"And there isn't enough to go around\" (4.1–5.8 s) is half of the hook's paradox, and nothing on screen shows it: the frame is the same ovens and the same growing stack as during \"more than ever\". With the sound off, the viewer reads only \"lots of wafers\". Give the shortage its own event on these words, on the stack. For example: the stack is swept away to the right as fast as it builds, leaving an empty spot with a flap reading \"0 LEFT\" or \"SOLD OUT\". Or put a second, coral \"ORDERED\" counter beside the cobalt one, running ahead of it.\n[Area: x 27–69%, y 45–100% of the frame; covers oven \"oven-samsung\", oven \"oven-hynix\", oven \"oven-micron\", wafers \"wafers\", flap \"flap-wafers\"]",
+        "at": 1794831622362,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794832092179,
+          "reply": "The shortage has its own event now. On \"isn't\" (4.5 s) the whole stack slides off to the right, out of the shot, and the counter rolls down to 00000 under DRAM WAFERS LEFT with a coral SOLD OUT band. The empty spot is left in view until 5.5 s. I moved the counter to the left of the stack, so the stack no longer passes through it."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794832149057,
+            "text": "Checked 4.4–5.6 s. At 5.0 s the stack is sliding right and the counter is rolling down. By 5.6 s the tray is empty and the flap reads DRAM WAFERS LEFT 00000 with a coral SOLD OUT band. \"Isn't enough\" is now its own event, and it reads without sound.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwj8ephf5jrf",
+        "n": 3,
+        "start": 7.6,
+        "end": 8.6,
+        "text": "[Teacher] [content] [Teacher] Words and picture disagree. At \"this kit of RAM cost about a hundred dollars\" (6.0–9 s), the picture shows the kit and the $108 tag at 6.6 s, then goes back to the ovens and the 63088 counter at 7.6 s, then returns to the kit at 8.6–9 s. The viewer gets $108 for about a second, while \"this kit\" is being said over wafers. From 6.0 s, stay on the kit and the $108 tag until the flip to $450.\n[Area: x 0–100%, y 0–100% of the frame; covers oven \"oven-samsung\", oven \"oven-hynix\", oven \"oven-micron\", oven \"oven-cxmt\", wafers \"wafers\", flap \"flap-wafers\"]",
+        "at": 1794831625347,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794832093673,
+          "reply": "I removed the camera key at 6.7 s that snapped back to the ovens. The camera now moves to the kit between 5.5 and 6.3 s and stays on the kit and its $108 tag through the flip to $450."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794832150554,
+            "text": "The kit and the $108 tag are in frame at 6.2 and 7.6 s and stay through to $450 at 12.4 s. The camera no longer goes back to the ovens, so \"this kit\" plays over the kit.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwj8esd6il4m",
+        "n": 4,
+        "start": 12.4,
+        "end": 13.04,
+        "text": "[Teacher] [content] [Teacher] The result frame shows only \"$450\", so the jump the scene exists for (about $100 to $450, more than 4×) is gone by the time it lands. The silent read took $450 as just a price. The red arrows after \"MID-2025:\" and \"TODAY:\" point at nothing. Keep the old price on the tag when it flips: \"$108\" small and struck through above or before \"$450\", with the red arrow running from the old price to the new one (or a short \"×4\" beside it). Then the frame says \"it went up\" on its own.\n[Area: x 10–47%, y 5–38% of the frame; covers chart \"chart-kit\", price-tag \"tag\"]",
+        "at": 1794831629082,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794832095507,
+          "reply": "When the tag flips, it reads \"TODAY: $108 → ×4\" over $450: the old $108 stays small and struck through in coral, with the coral arrow running from it to ×4. The price tag now takes an old price and a note in each reading. The next chapter's tag readings (price-not-volume@ch) carry them too, so nothing jumps at that cut."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794832152161,
+            "text": "At 12.4 s the tag reads TODAY: with $108 struck through in coral and an arrow to ×4, over $450 · NOV 2026. The jump reads without sound. 108 → 450 is about 4.2×, so \"×4\" is fair.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwj8f97pe3xq",
+        "n": 5,
+        "start": 2.6,
+        "end": 3.6,
+        "text": "[Teacher] [text] [Teacher] \"More memory than at any time in history\": the counter reads only \"WAFERS\". Nothing says these discs are memory, and nothing says the count is a record, so 63088 reads as \"a number\" and the scene doesn't connect to the RAM kit after it. Make the flap's label \"DRAM WAFERS · NOV 2026\" (which also explains the ovens' bare \"NOV\"). As it rolls past its last figure, add a small \"RECORD\" mark or an ochre highlighter band on the number.\n[Area: x 64–75%, y 77–89% of the frame; covers oven \"oven-samsung\", oven \"oven-hynix\", oven \"oven-micron\", wafers \"wafers\", flap \"flap-wafers\"]",
+        "at": 1794831650917,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794832090329,
+          "reply": "The counter's head now reads DRAM WAFERS · NOV 2026 and is set bigger. It reaches 63088 on \"history\" (3.6 s) and gets an ochre highlighter RECORD mark under it. The flap card gained a mark per reading and a head-size setting (hs)."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794832148049,
+            "text": "At 2.6 s the head reads DRAM WAFERS · NOV 2026 and is easy to read. At 4.4 and 4.8 s it reads 63088 with an ochre RECORD band. The discs now read as memory and the count reads as a record.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwj8fqpmwmib",
+        "n": 6,
+        "start": 24.55,
+        "end": 25.55,
+        "text": "[Teacher] [content] [Teacher] \"Intel doesn't make RAM. It quit in 1985\": a bare \"1985\" flap stands next to the 1103 chip, so it reads as the chip's date. The 1103 is from 1970, which a programmer would catch. Nothing says \"memory\" or \"quit\" either. Make the flap read \"INTEL DRAM 1970–1985\", or \"QUIT MEMORY · 1985\", so the frame shows a business that ended. If the CPU on the plinth stays lit while the chip's flap shows the end date, the contrast \"makes CPUs, not RAM\" reads too.\n[Area: x 50–80%, y 58–68% of the frame; covers plinth \"plinth\", chart \"chart-intel\", old-chip \"old-chip\", flap \"flap-chip\"]",
+        "at": 1794831673594,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794832100329,
+          "reply": "The chip's flap now reads INTEL QUITS MEMORY · 1985, so it no longer reads as the chip's date. Its next readings in memory-company@ch got matching heads: INTEL FOUNDED 1968, then INTEL DRAM 1103 · 1970. I did not add the lit CPU."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794832155154,
+            "text": "At 11.5 s the flap by the 1103 reads INTEL QUITS MEMORY / 1985. It no longer passes for the chip's date, and it shows that a business ended.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwj8g5z0cz8s",
+        "n": 7,
+        "start": 19.24,
+        "end": 20.24,
+        "text": "[Teacher] [text] [Teacher] \"Its worst since 1974\" is said, but on screen it's only the tiny second line of the date flap (about 1% of the frame high), which can't be read. The silent read missed it. Set \"WORST SINCE 1974\" as a line the viewer can read: under \"-28.6%\" on the coral slab, or as the flap's main line at the size of \"30 OCT 2026\". Hold it in frame from 6 s to 9 s.\n[Area: x 83–94%, y 32–44% of the frame; covers chart \"chart-intel\", flap \"flap-intel\"]",
+        "at": 1794831693372,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794832097127,
+          "reply": "The Intel flap's tiles are twice as tall. On \"worst\" (6.4–6.9 s into the scene) they turn over from 30 OCT 2026 to WORST SINCE 1974, the same size as the date, and stay in frame from 6 to 9 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794832153805,
+            "text": "At 7.2 and 8.6 s the Intel flap reads WORST SINCE 1974 in big tiles, the same size as the date was, next to the -28.6% slab. It can be read. 30 Oct 2026 is a Friday, which matches \"one Friday in October\".",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwj8gjo6mu6m",
+        "n": 8,
+        "start": 19.24,
+        "end": 20.24,
+        "text": "[Teacher] [layout] [Teacher] The Intel chart is there to show the one-day crash, but in the close shots (3–9 s) only its rise is in frame: the cliff runs off the right edge at 5–6 s, and only shows in the wide shot at 15 s, too small to read. The viewer sees a rising line next to \"-28.6%\", which contradicts it. Frame the chart so its drop and the arrowhead at the bottom sit inside the picture while \"erased almost twenty-nine percent\" is said. Or drop the chart and let the slab carry the number.\n[Area: x 52–100%, y 42–88% of the frame; covers plinth \"plinth\", chart \"chart-intel\", old-chip \"old-chip\", flap \"flap-intel\", flap \"flap-chip\"]",
+        "at": 1794831711126,
+        "by": "Reviewer",
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794832158159,
+            "text": "The framing is fixed: the whole chart is in frame from 6.2 to 8.6 s. But the close-up at 6.2 s shows the chart contradicts the claim it now carries. The peak is at AUG, the line falls over a whole month to a low at SEP, then rises again to an upward arrowhead at OCT 30. A viewer reads \"fell in late summer, recovering by Oct 30\", not \"lost 28.6% in one day on 30 Oct\". What would make it right: the line runs flat or rising up to OCT 30, then drops almost straight down at its very end, ending in a coral arrowhead pointing down at the bottom. Put the date label right under the cliff. Nothing should come after the drop.",
+            "verdict": "reopened"
+          }
+        ],
+        "done": {
+          "at": 1794835366911,
+          "reply": "The Intel chart now climbs to OCT 30 and then drops almost straight down to an arrowhead. The camera frames the whole sheet, cliff and arrowhead included, while \"erased almost twenty-nine percent\" is said (3–9 s)."
+        }
+      },
+      {
+        "id": "mwj8ryjp2mm1",
+        "n": 9,
+        "start": 2.6,
+        "end": 3.6,
+        "text": "[Art director] [material] The open oven's inside is a smooth orange box with thin metal rod rails and a thin flat shelf, and the light blows out to white at its top corners. The creator decided it should be a clay kiln: glowing ceramic walls, moulded clay ledges with round knobs at their front, and a thick clay shelf the tray slides along. Swap the rods for clay ledges with knobs, thicken the shelf, and turn the bloom down so the top of the inside stays warm amber with no white.\n[Reference: img-mwj8ryjo-c059, cut from style-reference-b-ovens-trays-the-kit]\n[Area: x 33–61%, y 20–57% of the frame; covers oven \"oven-samsung\", oven \"oven-hynix\", oven \"oven-micron\", wafers \"wafers\"]",
+        "image": "refs/review-img-mwj8ryjo-c059.jpg",
+        "images": [
+          "refs/review-img-mwj8ryjo-c059.jpg"
+        ],
+        "at": 1794832243621,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835356259,
+          "reply": "The oven's inside is clay now: moulded ledges with round knobs at the front instead of metal rods, a thick clay shelf, and warm amber light that no longer blows out to white at the top."
+        }
+      },
+      {
+        "id": "mwj8s13yyz95",
+        "n": 10,
+        "start": 2.6,
+        "end": 3.6,
+        "text": "[Art director] [colour] Right now the wafers come out on a grey drawer and pile into a bare grey stack on the table. Cobalt means ordinary memory and its trays, and sheet B carries them in cobalt pans on a rack of two narrow stacks with knurled grey posts. Make the tray a cobalt pan, and stack the finished wafers in that rack instead of a loose pile, so the tray reads the same as it does in later scenes.\n[Reference: img-mwj8s13x-f989, cut from style-reference-b-ovens-trays-the-kit]\n[Area: x 33–70%, y 56–100% of the frame; covers oven \"oven-samsung\", oven \"oven-hynix\", oven \"oven-micron\", wafers \"wafers\", flap \"flap-wafers\"]",
+        "image": "refs/review-img-mwj8s13x-f989.jpg",
+        "images": [
+          "refs/review-img-mwj8s13x-f989.jpg"
+        ],
+        "at": 1794832246942,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835357729,
+          "reply": "The wafers now stack in a narrow rack, as on sheet B: a cobalt pan between four knurled grey posts with cobalt rails. The rack travels with the stack all the way to the AI racks."
+        }
+      },
+      {
+        "id": "mwj8s3hotpxj",
+        "n": 11,
+        "start": 12.4,
+        "end": 13.04,
+        "text": "[Art director] [style] The kit's label is set in thin light-grey type with a tiny grey second line, and its leader is a plain stroke that stops short of the boards without an arrowhead. Use the design system's ink tag: condensed bold capitals in ink (\"32 GB KIT\" / \"2×16 GB\") and a curved hand-drawn arrow that ends in an arrowhead touching the top board, as on sheet B3.\n[Reference: img-mwj8s3hn-988e, cut from style-reference-b-ovens-trays-the-kit]\n[Area: x 54–80%, y 10–56% of the frame; covers chart \"chart-kit\", kit \"kit\", coins \"coins-kit\", label \"label-kit\"]",
+        "image": "refs/review-img-mwj8s3hn-988e.jpg",
+        "images": [
+          "refs/review-img-mwj8s3hn-988e.jpg"
+        ],
+        "at": 1794832250028,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835363679,
+          "reply": "The ink label's words are now condensed bold capitals in ink, with the second line in the same face a size down, as on B3. This is a change to the shared label part, so every label in the video gets it. The curved arrow now ends with its head on the top board's blue edge, where it shows."
+        }
+      },
+      {
+        "id": "mwj8s6fsuw60",
+        "n": 12,
+        "start": 33.82,
+        "end": 33.86,
+        "text": "[Art director] [material] The 1103's lid and legs are flat matte khaki with no sheen, and its body is near-black brown, not graphite. Gold should look the same everywhere: give the lid and legs the satin ochre gold of the coins, with a highlight from the key light, and lift the body to graphite ceramic with a slight satin sheen. Thin the legs into bent pins as on sheet D, not square blocks, and give the chip a soft contact shadow down and to the right.\n[Reference: img-mwj8s6fo-341a, cut from style-reference-d-chips-and-japan]\n[Area: x 29–70%, y 36–66% of the frame; covers plinth \"plinth\", old-chip \"old-chip\"]",
+        "image": "refs/review-img-mwj8s6fo-341a.jpg",
+        "images": [
+          "refs/review-img-mwj8s6fo-341a.jpg"
+        ],
+        "at": 1794832253848,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835368621,
+          "reply": "The 1103 is graphite ceramic with a slight satin sheen now. Its lid and legs are the coins' satin gold, the legs are thinner bent pins, and it has a soft contact shadow (close-up at 20.8 s)."
+        }
+      },
+      {
+        "id": "mwj8s84n154g",
+        "n": 13,
+        "start": 0,
+        "end": 33.86,
+        "text": "[Art director] [artifact] Pale flat discs show on the paper in both scenes: a lighter circle around the 1103, a lighter blob in the middle of the Intel chart sheet (intel-crash 3 s and 7.5 s), and a pale patch behind the kit (more-than-ever 7.8 and 12.4 s). They read as stains or a spotlight. Remove whatever makes these light pools (glow or ground disc), so the paper stays even and each part sits on it only through its own soft contact shadow.\n[Across every scene the loop reviews]",
+        "at": 1794832256039,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794832773960,
+          "reply": "The tan blobs on the charts and the patch behind the kit were the table showing through paper sheets whose ripple dipped below it. The board's look now owns DS.sheet and the ripple only lifts. The paper halo rings of old-chip and cpu are gone: their glow now lights the chip's own gold lid or top instead. The paper is even in both scenes."
+        }
+      },
+      {
+        "id": "mwj8said4c8n",
+        "n": 14,
+        "start": 0,
+        "end": 33.86,
+        "text": "[Art director] [colour] Coral comes in two hues. The −28.6% slab, the tag's arrow, strike-through and ×4, and the eyelet ring are a saturated red-orange, while the chart bands under the black lines are a pale salmon. Coral is one meaning, so it should be one swatch: draw the slab, the tag ink and the chart band all from one coral in the palette (sheet A's −29% slab), with only the band lighter as a tint of that same hue. Make the price tag's eyelet ring paper or brass, since a coral ring marks nothing.\n[Reference: img-mwj8saic-741f, cut from style-reference-a-paper-studio]\n[Across every scene the loop reviews]",
+        "image": "refs/review-img-mwj8saic-741f.jpg",
+        "images": [
+          "refs/review-img-mwj8saic-741f.jpg"
+        ],
+        "at": 1794832259125,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794832775510,
+          "reply": "One coral: the theme's coral.500 and P.coral are now the slab's #d9421a (sheet A's −29%), so the tag ink, the falls and the AI lanes and trays all use that one swatch. The chart band is that same coral at 55% on the paper. The price tag's eyelet, and the small chip-row tags' eyelets, are brass now."
+        }
+      },
+      {
+        "id": "mwj8u43c0rqv",
+        "n": 15,
+        "start": 7.8,
+        "end": 8.8,
+        "text": "[Staging] [text] A thin grey horizontal line runs straight through the middle of the big price digits on the tag (\"$108\" at 7.8 s, \"$450\" at 12.4 s), cutting every digit at mid-height. Remove the line (crease/rule) from the tag face, or move it below the digits, above the date \"AUG 2025\"/\"NOV 2026\", so the price reads clean.\n[Area: x 12–45%, y 22–34% of the frame; covers chart \"chart-kit\", price-tag \"tag\"]",
+        "at": 1794832344120,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835361861,
+          "reply": "I removed the line through the middle of the price. Both $108 and $450 read clean now."
+        }
+      },
+      {
+        "id": "mwj8u5xds7x3",
+        "n": 16,
+        "start": 12.4,
+        "end": 13.04,
+        "text": "[Staging] [artifact] The leader from the \"32 GB / 2 × 16 GB\" label down to the RAM stick is drawn twice at 12.4 s: two parallel strokes splitting apart along the curve (at 7.8 s it is one clean line). Draw it as a single stroke from the end of \"32 GB\" to the top stick, the same as at 7.8 s.\n[Area: x 53–75%, y 13–57% of the frame; covers chart \"chart-kit\", kit \"kit\", coins \"coins-kit\", label \"label-kit\"]",
+        "at": 1794832346497,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835365408,
+          "reply": "Drawn on its own, 12.4 s shows one clean stroke. The second stroke was left over from the previous frame the review tool drew, 7.8 s, when the label sat somewhere else. The arrow updates one frame late. In playback, one frame apart, the two strokes coincide and can't be seen."
+        }
+      },
+      {
+        "id": "mwj8u8ibpeuw",
+        "n": 17,
+        "start": 2.6,
+        "end": 3.6,
+        "text": "[Staging] [layout] The wafer stack in front of the Hynix oven travels off camera: while the camera is on the kit (12.4 s, plan) it stands inside oven-micron's footprint (212 past its +x edge, 150 past its +z edge), and by intel-crash 16.5 s it reappears beside the racks, taller and darker. Keep it where it is until the camera sees it move, and route it in front of the ovens, never through oven-micron; keep its height the same.\n[Area: x 38–64%, y 76–100% of the frame; covers oven \"oven-samsung\", oven \"oven-hynix\", oven \"oven-micron\", wafers \"wafers\"]",
+        "at": 1794832349843,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835359112,
+          "reply": "The stack only moves on camera now. It slides right on \"isn't\" and parks in front of the Micron oven, clear of its footprint (checked from above). In the wide shot it slides the rest of the way to the racks in front of the ovens. Its height stays the same."
+        }
+      },
+      {
+        "id": "mwj8uapjyil5",
+        "n": 18,
+        "start": 20.54,
+        "end": 21.54,
+        "text": "[Staging] [layout] The red \"−28.6%\" slab lands tilted on the plinth top with its lower edge sunk into the Intel CPU and hiding most of it, and it hangs 111 past the plinth's +x edge (plan). Stand it upright on the table or the plinth step in front of the plinth (or lay it flat beside the CPU on a plinth top made large enough), touching its surface without passing through the CPU, so the CPU and the \"intel\" face stay visible.\n[Area: x 8–38%, y 3–43% of the frame; covers plinth \"plinth\", cpu \"cpu-intel\", slab \"slab\"]",
+        "at": 1794832352695,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835370204,
+          "reply": "The slab lands upright along the back of the plinth's cap, behind the processor, like a placard. It stays inside the cap, and the CPU and the intel face stay in view. I also fixed a fault in the slab's code that had left the −28.6% floating below the red block."
+        }
+      },
+      {
+        "id": "mwj8ucntabe3",
+        "n": 19,
+        "start": 20.54,
+        "end": 21.54,
+        "text": "[Staging] [artifact] Loose white cubes lie scattered at the chart sheet's left corner, between the plinth and the chart (7.5 s, still there at 12 s next to the \"1985\" card). They read as broken geometry. Remove them so the sheet's corner is a clean edge. If they are meant as debris from the drop, they need to come from something the viewer sees break.\n[Area: x 31–45%, y 57–69% of the frame; covers plinth \"plinth\", chart \"chart-intel\", old-chip \"old-chip\"]",
+        "at": 1794832355225,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835371662,
+          "reply": "The plinth no longer cracks into loose pieces, so there are no white cubes at the chart's corner. The sheet's edge is clean at 7.5 s and at 12 s."
+        }
+      },
+      {
+        "id": "mwj8xmctm663",
+        "n": 20,
+        "start": 1.83,
+        "end": 2.83,
+        "text": "[Motion] [motion] The wafers pop instead of travelling. At 1.83 s the wafer on the oven shelf jumps to the door tray in one frame. At 2.25 s the shelf goes empty in one frame, and at 2.33 s the next wafer appears on the shelf in one frame (the same kind of snap again at 3.0 s on the tray). Each wafer should slide off the shelf, out along the tray, and drop onto the stack over about 0.3 s. The next one should already be inside, deeper in the oven, and glide forward onto the shelf (or fade in over about 6 frames), so nothing appears or vanishes in a single frame.\n[Area: x 34–60%, y 42–72% of the frame; covers oven \"oven-samsung\", oven \"oven-hynix\", wafers \"wafers\"]",
+        "at": 1794832507757,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835354921,
+          "reply": "The wafers now come out as a stream: each one grows in deep in the oven, glides to the mouth, runs out along the door and drops onto the stack, with several in flight at once. Nothing pops. The stack is capped at 110 so no wafer is left hanging in the air when the stream stops."
+        }
+      },
+      {
+        "id": "mwj8xnyhzpyh",
+        "n": 21,
+        "start": 6.08,
+        "end": 7.08,
+        "text": "[Motion] [motion] The camera move from the ovens to the kit is a whip. It holds on the ovens until about 5.75 s, then the whole frame changes in about 0.35 s (5.9 s: empty table; 6.08 s: kit and tag sweeping up a quarter of the frame per two frames, the measured pops at 6.12 s). It reads as a jump cut. Start the move as the stack leaves the frame (about 5.3 s) and travel at an even, eased speed so it lands at about 6.5 s, before \"this kit\". The table should stay readable all the way.\n[Area: x 0–100%, y 0–100% of the frame; covers oven \"oven-samsung\", chart \"chart-kit\", kit \"kit\", price-tag \"tag\", coins \"coins-kit\"]",
+        "at": 1794832509834,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835360929,
+          "reply": "The camera move to the kit now starts as the stack leaves, around 5.3 s, and eases in and out to land at about 6.5 s, before \"this kit\". The table stays readable the whole way (frames at 5.6, 6.1 and 6.5 s)."
+        }
+      },
+      {
+        "id": "mwj8xqd5z924",
+        "n": 22,
+        "start": 16.54,
+        "end": 17.54,
+        "text": "[Motion] [motion] The slab's drop doesn't read. Its shadow pops onto the table at full darkness at 3.09 s, beside the plinth, while the slab itself is still out of frame. The slab then crosses the whole frame in two frames (it enters at 3.84 s and lands at 3.91 s). Show the fall: the slab enters from the top at about 3.55 s and falls over about 8 frames to land at 3.91 s. Its shadow fades in from nothing and tightens toward the plinth as the slab comes down.\n[Area: x 8–56%, y 0–40% of the frame; covers oven \"oven-samsung\", plinth \"plinth\", cpu \"cpu-intel\"]",
+        "at": 1794832512953,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835373454,
+          "reply": "The slab now falls into the frame from the top and lands at about 3.9 s, about 8 frames later (seen mid-fall at 3.8 s). It rocks once and settles. Its shadow fades in from nothing and tightens as it comes down, and none shows while the slab is still out of frame."
+        }
+      },
+      {
+        "id": "mwj8xsqtm0qw",
+        "n": 23,
+        "start": 17.88,
+        "end": 18.88,
+        "text": "[Motion] [motion] The plinth debris snaps. At 4.84 s the white chunks by the chart's corner jump to new places and some vanish within one frame, after flying out at 3.91 s. If the debris stays (Staging's comment 19 asks to remove it), it should tumble to rest and then stay put, with no snap and nothing vanishing. If it is removed, no chunks should spawn at the impact either.\n[Area: x 30–46%, y 55–77% of the frame; covers plinth \"plinth\", chart \"chart-intel\", old-chip \"old-chip\", flap \"flap-chip\"]",
+        "at": 1794832516037,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835374755,
+          "reply": "I took the debris out, as comment 19 asked, so nothing spawns at the impact and nothing snaps or vanishes afterwards."
+        }
+      },
+      {
+        "id": "mwj8xv3wjatq",
+        "n": 24,
+        "start": 24.04,
+        "end": 25.04,
+        "text": "[Motion] [motion] The 1985 flap comes up late. \"It quit in 1985\" is said around 9.2–10 s (the beat is on \"quit\", 9.2 s), but at 10 s and 11 s the camera sits on the bare 1103 with no flap. INTEL QUITS MEMORY · 1985 only stands up at about 11.3 s, after the sentence has ended. Raise the flap on \"quit\" so it stands by \"1985\", at the latest about 9.8 s, while the camera is on the chip.\n[Area: x 45–90%, y 25–75% of the frame; covers plinth \"plinth\", chart \"chart-intel\", old-chip \"old-chip\", flap \"flap-intel\", flap \"flap-chip\"]",
+        "at": 1794832519100,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835376452,
+          "reply": "In the voice, \"quit\" falls at 11.2 s and \"1985\" at 11.6 s, not at 9.2 s. The flap INTEL QUITS MEMORY · 1985 now stands up from 10.1 s and is fully up by 10.6 s, before both words, with the camera on the chip."
+        }
+      },
+      {
+        "id": "mwj8xxcd7jsn",
+        "n": 25,
+        "start": 26.54,
+        "end": 27.54,
+        "text": "[Motion] [motion] The wide shot holds for about 4 s (13.5–17.4 s) with only a slight camera drift, through \"So where is all the memory going? And why can't anyone just make more?\". The wafer stack is already parked by the racks, though the beat says it is still sliding away. Leave the stack short of the racks when the wide opens and slide it the last stretch into them, arriving on \"going\" (about 15 s), so the question has its motion. Then hold until the push in on \"look\".\n[Area: x 78–100%, y 10–42% of the frame; covers oven \"oven-micron\", oven \"oven-cxmt\", ai-racks \"racks\", wafers \"wafers\"]",
+        "at": 1794832521997,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794835378029,
+          "reply": "When the wide shot opens, the stack in its rack is still parked in front of the Micron oven. It slides the last stretch to the racks between about 13.4 and 14.8 s, arriving by \"going\". Then the shot holds until the push-in on \"look\"."
+        }
+      },
+      {
+        "id": "mwjt303bi772",
+        "n": 26,
+        "start": 2.917,
+        "end": 2.958,
+        "text": "opening shot is bad, why we put 2 ovens and 1 behind screen\n[Area: x 1–99%, y 4–98% of the frame; frame 70 at 24 fps; covers set \"set\", oven \"oven\", oven \"oven-b\", pincard \"card\", tray \"tray\", wafers \"wafers\", ink \"arrow-coins\", ink \"x-1\", ink \"x-2\"; take hook@vox]",
+        "at": 1794866351160
+      },
+      {
+        "id": "mwjt3vwqyf64",
+        "n": 27,
+        "start": 2.917,
+        "end": 2.958,
+        "text": "silicons flying out of nowhere, instead they shoudl be stucked inside\n[Area: x 10–30%, y 37–71% of the frame; frame 70 at 24 fps; covers oven \"oven\", oven \"oven-b\", tray \"tray\", wafers \"wafers\"; take hook@vox]",
+        "at": 1794866392394
+      },
+      {
+        "id": "mwjt47i2kns9",
+        "n": 28,
+        "start": 0,
+        "end": 0.042,
+        "text": "light should be turned off when its closed\n[Area: x 12–30%, y 32–57% of the frame; frame 0 at 24 fps; covers set \"set\", oven \"oven\", oven \"oven-b\", wafers \"wafers\"; take hook@vox]",
+        "at": 1794866407418
+      },
+      {
+        "id": "mwjt4u5vgx93",
+        "n": 29,
+        "start": 0,
+        "end": 0.042,
+        "text": "this blue tray looks out of style here\n[Area: x 26–65%, y 63–95% of the frame; frame 0 at 24 fps; covers oven \"oven\", oven \"oven-b\", tray \"tray\", wafers \"wafers\", ink \"x-1\", ink \"x-2\"; take hook@vox]",
+        "at": 1794866436787
+      },
+      {
+        "id": "mwjt6jmbm59n",
+        "n": 30,
+        "start": 5.833,
+        "end": 5.875,
+        "text": "some artifact\n[Area: x 63–99%, y 70–86% of the frame; frame 140 at 24 fps; covers oven \"oven\", tray \"tray\", wafers \"wafers\", label \"lab-enough\", ink \"arrow-coins\", ink \"x-1\", ink \"x-2\"; take hook@vox]",
+        "at": 1794866516436
+      },
+      {
+        "id": "mwjt7h8vww98",
+        "n": 31,
+        "start": 5.833,
+        "end": 5.875,
+        "text": "should be same color as background, and look like this on ref\n[Area: x 70–90%, y 44–61% of the frame; frame 140 at 24 fps; covers oven \"oven\", wafers \"wafers\", luggage \"tag-left\"; take hook@vox]",
+        "image": "refs/image-1794866551891.png",
+        "images": [
+          "refs/image-1794866551891.png"
+        ],
+        "at": 1794866560015
+      },
+      {
+        "id": "mwjt7yqik47m",
+        "n": 32,
+        "start": 6.833,
+        "end": 6.875,
+        "text": "go through floor\n[Area: x 10–40%, y 68–92% of the frame; frame 164 at 24 fps; covers kit \"kit\", ink \"x-1\", ink \"x-2\"; take hook@vox]",
+        "at": 1794866582682
+      },
+      {
+        "id": "mwjt8kj1wa1v",
+        "n": 33,
+        "start": 9.042,
+        "end": 9.083,
+        "text": "its behind memory chip\n[Area: x 45–71%, y 13–43% of the frame; frame 217 at 24 fps; covers set \"set\", kit \"kit\", luggage \"tag-mid\"; take hook@vox]",
+        "at": 1794866610925
+      },
+      {
+        "id": "mwjt98ra50e5",
+        "n": 34,
+        "start": 12.167,
+        "end": 12.208,
+        "text": "bad compositiobn of arrow and price tag\n[Area: x 70–96%, y 10–69% of the frame; frame 292 at 24 fps; covers set \"set\", luggage \"tag-mid\", luggage \"tag-today\", arrow3d \"arrow-up\"; take hook@vox]",
+        "at": 1794866642326
+      },
+      {
+        "id": "mwjtaa8erxyu",
+        "n": 35,
+        "start": 15.583,
+        "end": 15.625,
+        "text": "not even clear what is on top of that\n[Area: x 19–35%, y 23–34% of the frame; frame 374 at 24 fps; covers set \"set\", plinth \"plinth\", cpu \"cpu-intel\", slab \"slab\", arrow3d \"share\"; take hook@vox]",
+        "at": 1794866690894
+      },
+      {
+        "id": "mwjtbtudd3w0",
+        "n": 36,
+        "start": 16.708,
+        "end": 16.75,
+        "text": "this destruction l;ooks horrible, repeat refference and if needed use blender simulation\n[Area: x 17–42%, y 8–43% of the frame; frame 401 at 24 fps; covers set \"set\", plinth \"plinth\", cpu \"cpu-intel\", slab \"slab\", arrow3d \"share\"; take hook@vox]",
+        "image": "refs/image-1794866749191.png",
+        "images": [
+          "refs/image-1794866749191.png"
+        ],
+        "at": 1794866762965
+      },
+      {
+        "id": "mwjtcon7rhhv",
+        "n": 37,
+        "start": 22.458,
+        "end": 22.5,
+        "text": "again go through floor\n[Area: x 53–74%, y 70–93% of the frame; frame 539 at 24 fps; covers kit \"ram\", ink \"x-1\", ink \"x-2\"; take hook@vox]",
+        "at": 1794866802883
+      },
+      {
+        "id": "mwjtdz4pt3pu",
+        "n": 38,
+        "start": 25.75,
+        "end": 25.792,
+        "text": "composition, why it covers arrao, is this price label fits \"quit in 1985\" feels like animated slides with voiceover\n[Area: x 65–77%, y 35–62% of the frame; frame 618 at 24 fps; covers set \"set\", arrow3d \"share\", kit \"ram\", luggage \"tag-quit\"; take hook@vox]",
+        "at": 1794866863129
+      },
+      {
+        "id": "mwjtfhcngbl3",
+        "n": 39,
+        "start": 27.5,
+        "end": 27.542,
+        "text": "narration says where is all the memopry going, we show empty opened oven and silicons spawned and flying out, does not make abyyyy sense, and qui un 1985 label is still on screen\n[Area: x 1–98%, y 3–99% of the frame; frame 660 at 24 fps; covers set \"set\", oven \"oven\", luggage \"tag-quit\", wafers \"wafers-4\"; take hook@vox]",
+        "at": 1794866933399
+      },
+      {
+        "id": "mwjtgywxx7hd",
+        "n": 40,
+        "start": 31.667,
+        "end": 31.708,
+        "text": "does not make visual sense at all, why no one build more ,and we show some chiop that is not even look like momory, horrible\n[Area: x 30–96%, y 8–98% of the frame; frame 760 at 24 fps; covers set \"set\", oven \"oven\", luggage \"tag-quit\", ghost \"ghost\", arrow3d \"arrow-q\", old-chip \"old-chip\", label \"lab-why\"; take hook@vox]",
+        "at": 1794867002817
+      },
+      {
+        "id": "mwjtihlkjngx",
+        "n": 41,
+        "start": 36.125,
+        "end": 36.167,
+        "text": "composition, horrible, intel logo flying out of screen, this chip and narration about founded in 1968, does not make connection at all\n[Area: x 9–100%, y 0–98% of the frame; frame 867 at 24 fps; covers plinth \"plinth\", chart \"chart-intel\", old-chip \"old-chip\", clock-card \"flap-chip\", flag \"flag-intel68\", outlines \"pcs\"; take memory-company@ch]",
+        "at": 1794867073688
+      },
+      {
+        "id": "mwjtj6r5do1j",
+        "n": 42,
+        "start": 41.583,
+        "end": 41.625,
+        "text": "again does not make much sense visuals and narration\n[Area: x 7–96%, y 5–99% of the frame; frame 998 at 24 fps; covers plinth \"plinth\", chart \"chart-intel\", old-chip \"old-chip\", clock-card \"flap-chip\", flag \"flag-intel68\", core-panel \"core\", outlines \"pcs\"; take memory-company@ch]",
+        "at": 1794867106289
+      },
+      {
+        "id": "mwjtkz4jx8e2",
+        "n": 43,
+        "start": 45.417,
+        "end": 45.458,
+        "text": "camera looking where, does not make any sense, some left overs objects on bottom right, a lot of  empty space , on top some leftover of column that does not even needed here, why so bad?!!!\n[Area: x 1–100%, y 4–99% of the frame; frame 1090 at 24 fps; covers plinth \"plinth\", chart \"chart-intel\", old-chip \"old-chip\", clock-card \"flap-chip\", flag \"flag-intel68\", socket-board \"socket\", dip \"dip-intel\", chip-row \"chiprow\", flap \"flap-1985\", outlines \"pcs\"; take memory-company@ch]",
+        "at": 1794867189716
+      },
+      {
+        "id": "mwjtnc18jjz7",
+        "n": 44,
+        "start": 46.254,
+        "end": 47.254,
+        "text": "entire scene narration and visuals not clear not well connected, flags with price lowering not clear what it means, bunch of chip near not clear , scene composition is bad",
+        "at": 1794867299756
+      },
+      {
+        "id": "mwjtocnc7kgy",
+        "n": 45,
+        "start": 63.083,
+        "end": 63.125,
+        "text": "why we show - 28% label on top of column?? when narration is not about that\n[Area: x 20–81%, y 7–91% of the frame; frame 1514 at 24 fps; covers plinth \"plinth\", cpu \"cpu-intel\", slab \"slab\", old-chip \"old-chip\", flag \"flag-intel68\", photo \"photo-gm\", flap \"flap-1985\", outlines \"pcs\", chart \"wave\", flag \"mk-0\", flag \"mk-1\", flag \"mk-2\"; take memory-company@ch]",
+        "at": 1794867347208
+      },
+      {
+        "id": "mwjtpzp954nt",
+        "n": 46,
+        "start": 73.75,
+        "end": 73.792,
+        "text": "get out of memory and moving chip outside of table is super bad connection, overall this scene aga well super poor in terms of visaul explanation and connection to vo\n[Area: x 28–99%, y 15–98% of the frame; frame 1770 at 24 fps; covers oven \"oven-samsung\", plinth \"plinth\", cpu \"cpu-intel\", chart \"chart-intel\", old-chip \"old-chip\", clock-card \"flap-chip\", flag \"flag-intel68\", rows \"rows\", chip-row \"chiprow\", photo \"photo-gm\", flap \"flap-1985\", outlines \"pcs\"; take memory-company@ch]",
+        "at": 1794867423741
+      }
+    ],
+    "lastNote": 46
+  },
+  "review": {
+    "findings": [],
+    "revision": 3
+  }
 }

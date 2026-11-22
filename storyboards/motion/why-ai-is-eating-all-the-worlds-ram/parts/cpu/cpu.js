@@ -1,7 +1,7 @@
 // A processor, by params.kind: 'core' Intel's desktop processor today (a dark green substrate, a silver heat spreader
 // with Intel's logo and CORE ULTRA etched on it, gold pads round its edge); '386' the 1985 processor (a square grey
 // ceramic package with a gold lid, i386); 'laptop' and 'server' (black packages, CORE and XEON). params.scale its size
-// (1 = 108 mm across for 'core'). Channel glow: a warm light round it (0 → 1).
+// (1 = 108 mm across for 'core'). Channel glow: its mark lit warm, never a pool on the paper (0 → 1).
 function build(p) {
   const kind = String(p.kind || 'core'), s = Number(p.scale) || 1, o = new THREE.Group(), g = DS.named(new THREE.Group(), `cpu-${kind}`); o.add(g);
   const logoId = String(p.logo || 'intel-logo');
@@ -27,13 +27,13 @@ function build(p) {
     const W = 70 * s, c0 = DS.chip(W, W * .8, 4 * s, { pins: 'none', label: kind === 'server' ? 'XEON' : 'CORE', sub: 'intel' }); g.add(c0);
     const sub = DS.box(W * 1.25, 1.6 * s, W, '#1f3a30', { bevel: .4 }); sub.position.y = -1.6 * s; g.position.y = 1.6 * s; g.add(sub);
   }
-  const halo = new THREE.Mesh(new THREE.RingGeometry(80 * s, 104 * s, 48), new THREE.MeshBasicMaterial({ color: '#fff2d8', transparent: true, opacity: 0, depthWrite: false }));
-  halo.rotation.x = -Math.PI / 2; halo.position.y = .5; o.add(halo);
-  o.userData.k = { mark, halo, logoId };
+  // (2026-11-16, review) no ring of light on the paper: the glow warms the chip's own top
+  const glowM = []; g.traverse(m => { if (m.isMesh && m.material && !m.material.map && 'emissive' in m.material) { m.material = m.material.clone(); m.material.emissive = new THREE.Color('#ffb070'); m.material.emissiveIntensity = 0; glowM.push(m.material); } });
+  o.userData.k = { mark, glowM, logoId };
   return o;
 }
 function update(o, p, ch) {
   const k = o.userData.k;
   if (k.mark) DS.reprint(k.mark, { r: DS.ready(k.logoId) });
-  k.halo.material.opacity = DS.clamp01(ch.glow ?? 0) * .5;
+  for (const m of k.glowM) m.emissiveIntensity = DS.clamp01(ch.glow ?? 0) * .3;
 }

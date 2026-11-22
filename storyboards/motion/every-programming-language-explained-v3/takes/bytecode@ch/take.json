@@ -13,10 +13,10 @@
  "clips": {
   "$scenes": [
    {"scene":"bytecode","at":0,"file":"clips/01-bytecode.jsonl"},
-   {"scene":"never-hand-back","at":23.567,"file":"clips/02-never-hand-back.jsonl"},
-   {"scene":"the-collector","at":37.935,"file":"clips/03-the-collector.jsonl"},
-   {"scene":"the-pause","at":56.072,"file":"clips/04-the-pause.jsonl"},
-   {"scene":"swift-and-go","at":76.637,"file":"clips/05-swift-and-go.jsonl"}
+   {"scene":"never-hand-back","at":25.927,"file":"clips/02-never-hand-back.jsonl"},
+   {"scene":"the-collector","at":44.086,"file":"clips/03-the-collector.jsonl"},
+   {"scene":"the-pause","at":67.492,"file":"clips/04-the-pause.jsonl"},
+   {"scene":"swift-and-go","at":91.107,"file":"clips/05-swift-and-go.jsonl"}
   ]
  },
  "instances": [

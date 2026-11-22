@@ -140,8 +140,61 @@ function build(p) {
       m.traverse((x) => {
         if (!x.isMesh) return;
         const mm = x.material;
-        if (mm && /^oven-glow/.test(mm.name)) { x.material = mm.clone(); glows.push(x.material); }
-        else if (mm && mm.name === 'oven-glass') { x.material = mm.clone(); x.material.transparent = true; x.material.depthWrite = false; glassM = x.material; x.castShadow = false; }
+        // (review) owned by their mesh: the renderer's fade clones any material that isn't, and the glow keys and the
+        // kiln shader would then drive a material no longer drawn
+        if (mm && /^oven-glow/.test(mm.name)) { x.material = mm.clone(); x.material.userData.owner = x.uuid; glows.push(x.material); }
+        else if (mm && mm.name === 'oven-glass') { x.material = mm.clone(); x.material.userData.owner = x.uuid; x.material.transparent = true; x.material.depthWrite = false; glassM = x.material; x.castShadow = false; }
+      });
+      // (2026-11-16, review: the kiln read as thin metal rods and a thin board) the model's clay ledges thickened into
+      // moulded ribs, their knobs rounder and bigger, the clay shelf twice as thick (it keeps its top, the trays slide
+      // along it): each mesh's own geometry, scaled about its middle
+      m.updateMatrixWorld(true);
+      const thick = (x, kind) => {
+        // (review) a geometry's clone shares its userData: without a fresh one it inherited the model's shared flag and
+        // was never disposed
+        const g = x.geometry = x.geometry.clone(); g.userData = {}; g.computeBoundingBox();
+        const b = g.boundingBox, c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()), ax = ['x', 'y', 'z'];
+        const order = ax.slice().sort((a, b2) => sz[a] - sz[b2]), sc = new THREE.Vector3(1, 1, 1);
+        if (kind === 'ledge') { if (sz[order[2]] > sz[order[1]] * 2.2) { sc[order[0]] = 2.1; sc[order[1]] = 2.1; } else sc.setScalar(1.7); }
+        else { sc[order[0]] = 2.3; }
+        let pivot = c.clone();
+        if (kind === 'shelf') {
+          // keep the face that looks up where it is
+          const up = new THREE.Vector3(order[0] === 'x' ? 1 : 0, order[0] === 'y' ? 1 : 0, order[0] === 'z' ? 1 : 0).transformDirection(x.matrixWorld);
+          pivot[order[0]] = up.y >= 0 ? b.max[order[0]] : b.min[order[0]];
+        }
+        g.translate(-pivot.x, -pivot.y, -pivot.z); g.scale(sc.x, sc.y, sc.z); g.translate(pivot.x, pivot.y, pivot.z); g.computeBoundingSphere();
+      };
+      m.traverse((x) => {
+        if (!x.isMesh || !x.material) return;
+        const nm = x.material.name || '', on = x.name || '';
+        if (nm === 'oven-glow-clay' || /^oven-ledge/.test(on)) thick(x, 'ledge');
+        else if (nm === 'oven-glow-shelf') thick(x, 'shelf');
+      });
+      // (2026-11-16, measured against B1) the cavity's light falls off from the element under its ceiling: each glowing
+      // wall a little bright near the top and on the element's side, dim and deeper amber toward the floor and the
+      // corners, instead of each wall one even glow (that read as flat tan planes)
+      m.updateMatrixWorld(true);
+      const inv = new THREE.Matrix4().copy(m.matrixWorld).invert(), box = new THREE.Box3(), tmp = new THREE.Box3();
+      m.traverse((x) => { if (x.isMesh && x.material && /^oven-glow-(back|left|right|top|floor)/.test(x.material.name)) { x.geometry.computeBoundingBox(); tmp.copy(x.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, x.matrixWorld)); box.union(tmp); } });
+      if (!box.isEmpty()) m.traverse((x) => {
+        if (!x.isMesh || !x.material || !/^oven-glow/.test(x.material.name)) return;
+        const mm = x.material, toRoot = new THREE.Matrix4().multiplyMatrices(inv, x.matrixWorld), was = mm.onBeforeCompile, key = mm.customProgramCacheKey;
+        const U = { uToRoot: { value: toRoot }, uLo: { value: box.min.clone() }, uHi: { value: box.max.clone() } };
+        mm.onBeforeCompile = function (sh, r) {
+          was?.call(this, sh, r);
+          Object.assign(sh.uniforms, U);
+          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uToRoot; varying vec3 vKiln;')
+            .replace('#include <begin_vertex>', '#include <begin_vertex>\nvKiln = (uToRoot * vec4(position, 1.0)).xyz;');
+          sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uLo; uniform vec3 uHi; varying vec3 vKiln;')
+            .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+  vec3 kq = clamp((vKiln - uLo) / max(uHi - uLo, vec3(1e-3)), 0.0, 1.0);
+  float kUp = pow(kq.y, 1.4), kSide = 1.0 - abs(kq.x - 0.32) * 1.1, kDeep = 0.75 + 0.25 * kq.z;
+  float kLight = (0.5 + 1.25 * kUp) * (0.8 + 0.3 * kSide) * kDeep + 0.9 * exp(-(pow(kq.x - 0.3, 2.0) * 7.0 + pow(1.0 - kq.y, 2.0) * 10.0));
+  totalEmissiveRadiance *= kLight * mix(vec3(1.0, 0.8, 0.56), vec3(1.0, 0.98, 0.93), clamp(kUp * 1.3, 0.0, 1.0));`);
+        };
+        mm.customProgramCacheKey = function () { return (key ? key.call(this) : '') + '|kiln1'; };
+        mm.needsUpdate = true;
       });
       k.m = { door: m.getObjectByName('oven-door'), needle: m.getObjectByName('oven-needle'), glows, glass: glassM };
       body.visible = false; o.userData.modelRoot = m;
@@ -156,12 +209,22 @@ function update(o, p, ch) {
     k.m.door?.rotation.set(DS.ease.inOut(door) * 1.42, 0, 0);
     k.m.needle?.rotation.set(0, 0, -(-Math.PI * .75 + Math.PI * 1.5 * DS.clamp01(ch.dial ?? .6)));
     // (sheet B1) the cavity bright: near white under the element, gold on the shelf, orange in the walls' shade
-    for (const mm of k.m.glows) mm.emissiveIntensity = (mm.metalness > .3 ? .2 : .35) + glow * (mm.metalness > .3 ? .6 : 1.9);
+    // (2026-11-16, review) never blown to white, the ceiling and the corners under the element the least pushed
+    // (2026-11-16, the creator: "orange was used only on light and no dark inside", measured against B1: one flat
+    // orange over 81% of the cavity, where B1's runs warm white → amber) the model's own gradient textures carry the
+    // colour; an amber tint over them and a strength past 1 had flattened them to one orange
+    for (const mm of k.m.glows) {
+      if (!mm.userData.amber) { mm.userData.amber = true; mm.emissive?.set('#fff6ea'); }
+      const soft = /ceiling|top/.test(mm.name) ? .7 : /back|left/.test(mm.name) ? .85 : 1;
+      mm.emissiveIntensity = (.3 + glow * 1.0) * soft;
+    }
     // (sheet B1) the window a warm haze over the light, not a smoked pane
     if (k.m.glass) k.m.glass.opacity = .2 - glow * .05;
   }
   k.hinge.rotation.set(DS.ease.inOut(door) * 1.42, 0, 0);
-  for (const mm of k.glowMs) mm.emissiveIntensity = (mm.metalness > .3 ? .12 : .18) + glow * (mm.metalness > .3 ? .5 : 1.15);
+  // (review) read off the meshes each frame: a fade may have given a mesh its own copy of a shared glow material
+  if (!k.glowMeshes) { k.glowMeshes = []; const set = new Set(k.glowMs); o.traverse((x) => { if (x.isMesh && set.has(x.material)) k.glowMeshes.push(x); }); }
+  for (const mesh of k.glowMeshes) { const mm = mesh.material; mm.emissiveIntensity = (mm.metalness > .3 ? .12 : .18) + glow * (mm.metalness > .3 ? .5 : 1.15); }
   k.glass.material.opacity = .2 - glow * .05;
   k.spill.material.opacity = glow * (.07 + .22 * DS.ease.inOut(door));
   const i = Math.max(0, Math.min(k.words.length - 1, Math.round(ch.months ?? 0)));

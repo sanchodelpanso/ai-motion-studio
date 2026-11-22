@@ -4,15 +4,15 @@
  "look": {"library":"cream-studio","version":"v1","dim":"3d","system":{"id":"studio","theme":"ram"}},
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["oven","wafers","kit","price-tag","coins","chart","plinth","slab","old-chip","cpu","ai-racks","flap","clock-card","flag","label","core-panel","dip","socket-board","chip-row","photo","outlines","rows","blueprint","vinyl","die-world","tray","rack","lanes","bays","ai-chip","hbm-tower","laptops","model-field","numerals","pc","gauge","contracts","filing","quote","shelf","highlight","device","phones","blocks","box","rank","gate","plot","rail"]
+  "order": ["oven","wafers","kit","price-tag","coins","chart","plinth","slab","old-chip","cpu","ai-racks","flap","clock-card","flag","label","core-panel","dip","socket-board","chip-row","photo","outlines","rows","blueprint","vinyl","die-world","tray","rack","lanes","bays","ai-chip","hbm-tower","laptops","model-field","numerals","pc","gauge","contracts","filing","quote","shelf","highlight","device","phones","blocks","box","rank","gate","plot","rail","set","strip","clip","ink","disc","sketch","luggage","stamp","pincard","arrow3d","ghost"]
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["lab@world","more-than-ever@ch","memory-company@ch","the-wafer@ch","ai-needs-memory@ch","who-gets-the-trays@ch","price-not-volume@ch","intel-two-halves@ch","sk-hynix@ch","a-new-oven@ch","the-trays@ch","lab@parts"]
+  "order": ["lab@world","more-than-ever@ch","memory-company@ch","the-wafer@ch","ai-needs-memory@ch","who-gets-the-trays@ch","price-not-volume@ch","intel-two-halves@ch","sk-hynix@ch","a-new-oven@ch","the-trays@ch","lab@parts","lab@vox-intel","lab@vox-kit","lab@vox-three","lab@vox-altman","lab@vox-kit-cream","lab@vox-intel-dark","lab@vox-kit-wall","lab@vox-three-map","lab@vox-trays","lab@vox-three-one","hook@vox"]
  },
  "play": {
-  "more-than-ever": "more-than-ever@ch",
-  "intel-crash": "more-than-ever@ch",
+  "more-than-ever": "hook@vox",
+  "intel-crash": "hook@vox",
   "memory-company": "memory-company@ch",
   "the-same-chip": "memory-company@ch",
   "grove-and-moore": "memory-company@ch",

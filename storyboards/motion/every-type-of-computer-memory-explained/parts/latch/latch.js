@@ -1,7 +1,7 @@
 // One register bit, enlarged to 160 × 110 mm: two inverting gates on silicon, each a satin charcoal wedge pointing the
 // way its signal goes, a ring at its tip (the inverter's bubble). The upper one points right, the lower one left; the
 // output of each runs round and into the input of the other, so each holds the other where it is. A wire carrying a
-// one glows coral, a zero is dark; a white badge on each wire reads its 1 or 0. A write line comes in from the right
+// one glows coral, a zero is dark; a white badge at the output tap on the right reads the bit, 1 or 0. A write line comes in from the right
 // to the upper gate's output. Channels: q the stored bit (0 or 1; between, the two wires trade places), write a pulse
 // travelling in along the write line, badges shows the badges.
 const GL = 40, GW = 34, GH = 13, ZU = -26, ZL = 26, Y = 7.5;
@@ -48,10 +48,11 @@ function build(p) {
   root.add(named(wire(W_PATH, 2.4, mat('#6a7078', { rough: .4, metal: .3 })), 'write-line'));
   const pulse = new THREE.Mesh(new THREE.SphereGeometry(3.4, 20, 14), new THREE.MeshStandardMaterial({ color: P.coral, emissive: P.coral, emissiveIntensity: 1.3, roughness: .35 }));
   pulse.name = 'write-pulse'; root.add(pulse);
-  // badges: on the right wire (Q) and the left one (Q-bar), standing on the silicon beside them
-  const bq = badge(), bqb = badge();
-  bq.g.position.set(66, 4, -14); bqb.g.position.set(-66, 4, 4); root.add(bq.g, bqb.g);
-  o.userData.k = { qm, qbm, pulse, bq, bqb };
+  // one badge, at the output tap on the right where the bit leaves: the bit is read there alone (a second badge on the
+  // left wire read 1 before the flip, and the viewer saw a 1 before and a 1 after)
+  const bq = badge();
+  bq.g.position.set(66, 4, -14); root.add(bq.g);
+  o.userData.k = { qm, qbm, pulse, bq };
   return o;
 }
 
@@ -63,7 +64,7 @@ function update(o, p, ch) {
   // the pulse runs in along the write line, then is gone into the wire it set
   k.pulse.visible = w > 0 && w < 1;
   if (k.pulse.visible) k.pulse.position.set(W_PATH[0][0] + (W_PATH[1][0] - W_PATH[0][0]) * eio(w), Y + 1.5, 0);
-  for (const [bd, v] of [[k.bq, q], [k.bqb, 1 - q]]) {
+  for (const [bd, v] of [[k.bq, q]]) {
     bd.g.visible = b > .02; bd.g.scale.setScalar(Math.max(.001, ease(b)));
     const d = v >= .5 ? '1' : '0';
     if (bd.shown !== d) { bd.face.userData.redraw((x, W, H) => { x.fillStyle = d === '1' ? P.coral : P.ink; drawText(x, d, W / 2, H / 2, 11, 'bold', { align: 'center', mid: true }); }); bd.shown = d; }

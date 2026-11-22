@@ -1,0 +1,13 @@
+{
+ "$name": "stamp",
+ "about": "A rubber stamp's red mark (SOLD OUT), lying on what it was stamped on.",
+ "size": [170,55],
+ "params": {
+  "text": {"kind":"text","default":"SOLD OUT","about":"the words"},
+  "w": {"kind":"number","default":170,"about":"width, mm"},
+  "col": {"kind":"text","default":"","about":"its ink"}
+ },
+ "channels": {"on":{"kind":"number","default":1,"about":"the stamp comes down, 0 → 1"}},
+ "code": {"file":"parts/stamp/stamp.js"},
+ "made": {"by":"hand","at":1794858649566}
+}

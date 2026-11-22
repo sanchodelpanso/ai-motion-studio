@@ -13,7 +13,7 @@
  "clips": {
   "$scenes": [
    {"scene":"the-tap-again","at":0,"file":"clips/01-the-tap-again.jsonl"},
-   {"scene":"the-same-promise","at":20.192,"file":"clips/02-the-same-promise.jsonl"}
+   {"scene":"the-same-promise","at":31.029,"file":"clips/02-the-same-promise.jsonl"}
   ]
  },
  "made": "by hand: the finale as one shot from the previous chapter's last frame (2026-11-15)",

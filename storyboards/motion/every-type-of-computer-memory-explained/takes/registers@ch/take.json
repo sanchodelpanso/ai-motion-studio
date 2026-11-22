@@ -4,20 +4,22 @@
  "length": 36.692,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
- "cuts": [{"kind":"zoom","length":0.9,"scale":8},{"kind":"zoom","length":0.8,"scale":8},{"kind":"dissolve","length":0.6},{"kind":"dissolve","length":0.7}],
+ "cuts": [{"kind":"cut","length":0},{"kind":"cut","length":0},{"kind":"cut","length":0},{"kind":"cut","length":0}],
  "carry": {
   "from": "ladder@ch",
   "ids": ["camera","road","core","clock","cache","tag-cache","ram","tag-ram","vram","tag-vram","hbm","tag-hbm","firmware","tag-firmware","ssd","tag-ssd","disk","tag-disk","tape","tag-tape","arrow"],
   "params": {"clock":{"times":[["1","SECOND","0.3 ns"],["1","SECOND","0.3 ns","REGISTERS","100 BYTES"]]}}
  },
  "instances": [
-  {"ch":{},"id":"rf","type":"register-file","about":"Inside one core: the register file, sixteen trays of 64 bits, and an adder.","at":{"x":3000,"y":0,"z":0},"params":{"regs":[5,7,98765,3735928559,1,4294967296,255,123456789012,16,0,77,2048,9007199254740991,42,65535,999],"op":[0,1,2]}},
-  {"ch":{},"id":"byte","type":"byte","about":"The byte from the road, dropping into RAX.","at":{"x":3080,"y":90,"z":-76,"a":0}},
-  {"ch":{},"id":"count","type":"clock-card","about":"A program can name sixteen registers: 128 bytes.","at":{"x":3212,"y":0,"z":120,"rot":0.17453292519943295,"sc":1.25,"a":0},"params":{"numw":0.36,"times":[["16","REGISTERS","","A PROGRAM NAMES","128 BYTES"]]}},
-  {"ch":{},"id":"l-direct","type":"label","about":"Wired straight in.","at":{"x":3172,"y":4,"z":-8},"params":{"text":"NO TRIP","sub":"WIRED STRAIGHT IN","size":6.5,"yaw":16}},
-  {"ch":{},"id":"latch","type":"latch","about":"One register bit: two gates holding each other.","at":{"x":6000,"y":0,"z":0}},
-  {"ch":{},"id":"l-loop","type":"label","about":"Each holds the other.","at":{"x":6000,"y":0,"z":78},"params":{"text":"EACH HOLDS THE OTHER","size":6.5,"yaw":6}},
-  {"ch":{},"id":"l-lock","type":"label","about":"It stays.","at":{"x":6096,"y":0,"z":40},"params":{"text":"IT STAYS A ONE","size":6,"yaw":6,"col":""}}
+  {"ch":{},"id":"rf","type":"register-file","about":"Inside one core: the register file, sixteen trays of 64 bits, and an adder, on the floor of the giant processor's opened core.","at":{"x":3000,"y":96.2,"z":0},"params":{"regs":[5,7,98765,3735928559,1,4294967296,255,123456789012,16,0,77,2048,9007199254740991,42,65535,999],"op":[0,1,2],"cell":[2,4]}},
+  {"ch":{},"id":"byte","type":"byte","about":"The byte from the road, dropping into RAX.","at":{"x":3080,"y":186.2,"z":-76,"a":0}},
+  {"ch":{},"id":"count","type":"clock-card","about":"An x86-64 program can name sixteen registers: about a hundred bytes.","at":{"x":3212,"y":96.2,"z":120,"rot":0.17453292519943295,"sc":1.25,"a":0},"params":{"numw":0.36,"times":[["16","REGISTERS","","AN X86-64 PROGRAM NAMES","ABOUT 100 BYTES"]]}},
+  {"ch":{},"id":"l-direct","type":"label","about":"Wired straight in.","at":{"x":3172,"y":100.2,"z":-8},"params":{"text":"NO TRIP","sub":"WIRED STRAIGHT IN","size":6.5,"yaw":16}},
+  {"ch":{},"id":"latch","type":"latch","about":"One register bit: two gates holding each other, standing on its tray under the lifted cell of the giant register file.","at":{"x":40000,"y":313.59999999999997,"z":0,"sc":0.9}},
+  {"ch":{},"id":"l-loop","type":"label","about":"Each holds the other.","at":{"x":40000,"y":313.59999999999997,"z":78},"params":{"text":"EACH HOLDS THE OTHER","size":6.5,"yaw":6}},
+  {"ch":{},"id":"l-lock","type":"label","about":"It stays.","at":{"x":40090,"y":313.59999999999997,"z":40},"params":{"text":"IT STAYS A ONE","size":6,"yaw":6,"col":""}},
+  {"ch":{},"id":"core-big","type":"cpu","about":"The processor of the ladder, 16× larger, so the camera can go on into its core: the same model, its right-hand far core's cover lifting off to show the register file standing inside.","at":{"x":2667,"y":0,"z":333,"sc":18.5}},
+  {"ch":{},"id":"rf-big","type":"register-file","about":"The same register file, 56× larger round one bit: RCX's bit 4, whose cell lifts off to show the latch that holds it.","at":{"x":35632,"y":0,"z":3136,"sc":56},"params":{"regs":[5,7,98765,3735928559,1,4294967296,255,123456789012,16,0,77,2048,9007199254740991,42,65535,999],"op":[0,1,2],"cell":[2,4]}}
  ],
  "clips": {
   "$scenes": [

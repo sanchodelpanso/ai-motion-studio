@@ -163,7 +163,13 @@
   {"params":{"pts":[[-738,318],[-712,304],[-694,290]],"w":3},"id":"a-every","type":"ink","about":"An arrow from the note up to the tool.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"text":"Stage 1:\nWeekend Launch","font":"pen","px":40,"w":420,"stand":0,"under":"#b9634b"},"id":"n-stage","type":"note","about":"Stage 1: Weekend Launch, by hand, underlined.","at":{"x":-1010,"y":0,"z":-330,"a":1,"rot":0}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"roadmap-wall","at":0,"file":"clips/01-roadmap-wall.jsonl"},
+   {"scene":"you-dont","at":22.323,"file":"clips/02-you-dont.jsonl"},
+   {"scene":"vibelens","at":34.753,"file":"clips/03-vibelens.jsonl"}
+  ]
+ },
  "span": ["roadmap-wall","you-dont","vibelens"],
  "made": {
   "by": "hand",

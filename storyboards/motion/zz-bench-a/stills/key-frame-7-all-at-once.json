@@ -1,0 +1,32 @@
+{
+ "$name": "key-frame-7-all-at-once",
+ "scene": "all-at-once",
+ "title": "Key frame 7 · All at once",
+ "at": 17,
+ "seq": {
+  "scene": "all-at-once",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[290,0,-150,-14,56,1500,14]}},
+   {"id":"silicon","type":"silicon","about":"The silicon, drawn out as a detail view.","params":{},"at":{"y":0,"z":-30,"x":210}},
+   {"id":"rule","type":"codecard","about":"The rule for one pixel.","params":{"tag":"Shader","lines":["fill = thumb.filled","y = pixel.y","colour = y < fill ? ORANGE : GREY"],"size":7.4},"at":{"y":0,"z":-175,"x":40}},
+   {"id":"px","type":"pixels","about":"px","params":{},"at":{"y":0,"z":-205,"x":470}},
+   {"id":"frames","type":"strip","about":"frames","params":{},"at":{"y":0,"z":-140,"x":470}},
+   {"id":"to-gpu","type":"route","about":"The rule to the GPU.","params":{"points":[[0,0],[34,0],[34,75]],"col":"signal","r":0.9},"at":{"y":0,"z":-175,"x":100}},
+   {"id":"to-px","type":"route","about":"The GPU to the pixels.","params":{"points":[[0,0],[60,0],[60,-130],[176,-130]],"col":"signal","r":0.9},"at":{"y":0,"z":-75,"x":246}}
+  ],
+  "clips": [
+   {"id":"silicon-gpu","target":"silicon","verb":"drive","channel":"gpu","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-stamp","target":"silicon","verb":"drive","channel":"stamp","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-ok","target":"silicon","verb":"drive","channel":"ok","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-gpuName","target":"silicon","verb":"drive","channel":"gpuName","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-labels","target":"silicon","verb":"drive","channel":"labels","from":0,"to":0,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"px-stamp","target":"px","verb":"drive","channel":"stamp","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"px-ok","target":"px","verb":"drive","channel":"ok","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"frames-ok","target":"frames","verb":"drive","channel":"ok","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794436419952,
+ "ref": "ref-teardown-infographic-switch"
+}

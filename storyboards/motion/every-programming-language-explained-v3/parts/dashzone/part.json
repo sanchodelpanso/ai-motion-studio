@@ -1,0 +1,19 @@
+{
+ "$name": "dashzone",
+ "about": "A dashed zone printed flat on the paper around a group of parts, its name in capitals at its top-left corner; a dashed line drawn corner to corner through it crosses it out (chapter 6: 'with no runtime'). Params: w, d, label, size.",
+ "size": [600,400],
+ "params": {
+  "w": {"kind":"number","default":600,"about":"width on the paper"},
+  "d": {"kind":"number","default":400,"about":"depth on the paper"},
+  "label": {"kind":"text","default":"RUNTIME","about":"its name, on the bottom-left corner"},
+  "size": {"kind":"number","default":22,"about":"the name's type size"},
+  "col": {"kind":"text","default":"","about":"the palette's colour of line and name ('' ink, 'wrong' red)"},
+  "r": {"kind":"number","default":0,"about":"corner radius: over 0 a rounded frame that fades in"}
+ },
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the dashed outline draws round, the name with it"},
+  "cross": {"kind":"progress","default":0,"about":"0 → 1 the dashed line draws through it, top-left to bottom-right"}
+ },
+ "made": {"by":"hand","at":1795103000000},
+ "code": {"file":"parts/dashzone/dashzone.js"}
+}

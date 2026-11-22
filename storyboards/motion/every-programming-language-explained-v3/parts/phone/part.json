@@ -5,7 +5,31 @@
  "params": {
   "spread": {"kind":"number","default":100,"about":"one layer's step back along the phone's depth when apart (mm)"},
   "title": {"kind":"text","default":""},
-  "channel": {"kind":"text","default":""}
+  "channel": {"kind":"text","default":""},
+  "radioAim": {
+   "kind": "number",
+   "default": 0,
+   "about": "degrees below the horizontal the radio arcs fan toward (0: level, toward +x)"
+  },
+  "radioReach": {"kind":"number","default":110,"about":"the radio arcs' last radius (mm)"},
+  "radioSpan": {"kind":"number","default":0.55,"about":"the radio arcs' angle, as a fraction of a half turn"},
+  "bare": {
+   "kind": "number",
+   "default": 0,
+   "about": "1: the page without fine print, for a phone seen small (words as bars, the like pill with its count set large)"
+  },
+  "touchCol": {
+   "kind": "number",
+   "default": 0.18,
+   "about": "the touch layer: where the thumb lands across, 0 → 1 (0.18: over the like button)"
+  },
+  "touchRow": {
+   "kind": "number",
+   "default": 0.54,
+   "about": "the touch layer: where the thumb lands down, 0 → 1 (0.54: over the like button)"
+  },
+  "touchX": {"kind":"text","default":"212","about":"the touch layer: the column number the chip reads"},
+  "touchY": {"kind":"text","default":"640","about":"the touch layer: the row number the chip reads"}
  },
  "channels": {
   "stand": {
@@ -77,6 +101,56 @@
    "kind": "number",
    "default": 0,
    "about": "(chapter 5) the feed scrolling up, a screenful per unit: this page, then another video's page below it, in turn"
+  },
+  "ghostBoard": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 1 the logic board turns see-through, all but the SoC, so the chip is the one solid thing of the phone"
+  },
+  "alarm": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(scene 18, comment 390) 0 → 1 the screen washes red and blinks slowly: the app brought down (back to 0 clears it)"
+  },
+  "dot": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1: the like's dot grows in under the glass on the like button (the tap landing); back to 0 it shrinks away as the line's head takes over"
+  },
+  "dotPulse": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1: the like's dot swells once and settles (one soft pulse of the like button)"
+  },
+  "otherLike": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(comment 664) with `other` on: 0 → 1 the other video's own like lands: rings from its thumb, the thumb filled, its count (7) ticks to 8; the count stays red (the wrong video)"
+  },
+  "touch": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 1 the touch layer (the sensor glass with its grid of rows and columns) is there, one step in front of the display, while the phone is apart (comment 553)"
+  },
+  "touchTap": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 1 on the touch layer: rings spread from the thumb, its row and column light coral"
+  },
+  "touchNums": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 1 on the touch layer: the numbers read appear above its column and left of its row"
+  },
+  "plainFeed": {
+   "kind": "number",
+   "default": 0,
+   "about": "(creator, 2026-11-19) over 0.5: the videos scrolling by in the feed are plain videos (their count white), not chapter 2's wrong video (red)"
+  },
+  "mat": {
+   "kind": "number",
+   "default": 1,
+   "about": "(the open) 0 → 1 the phone materialises from empty paper: to .5 its wireframe (every part's edges, thin ink) draws in from the bottom edge to the top, .3 → .8 each part's surface fills in behind the same sweep and its lines go, from .75 the screen wakes; 1 the phone as always"
   }
  },
  "code": {"file":"parts/phone/phone.js"},

@@ -1,0 +1,15 @@
+{
+ "$name": "ink",
+ "about": "A marker arrow drawn by hand on the ground: a curve through its points with an open head (lying; at.rx = π/2 puts it on a wall).",
+ "size": [200,100],
+ "params": {
+  "pts": {"kind":"list","default":[[0,0],[100,0]],"about":"[[x, z]] mm from the node"},
+  "w": {"kind":"number","default":4,"about":"the stroke, mm"},
+  "col": {"kind":"text","default":"","about":"its colour"},
+  "head": {"kind":"number","default":1,"about":"0: no head"},
+  "y": {"kind":"number","default":0.3,"about":"mm above the ground (over a clipping)"}
+ },
+ "channels": {"draw":{"kind":"number","default":1,"about":"drawn, 0 → 1"}},
+ "code": {"file":"parts/ink/ink.js"},
+ "made": {"by":"hand","at":1794839860126}
+}

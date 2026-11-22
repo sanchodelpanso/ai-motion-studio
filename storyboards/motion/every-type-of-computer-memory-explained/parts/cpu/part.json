@@ -1,15 +1,40 @@
 {
  "$name": "cpu",
- "about": "The processor (the reference picture, 120 mm square): a satin charcoal tray notched at its sides holding a cobalt circuit board with fine traces; gold contact fingers in groups along each edge, each wired in by a gold trace; four raised cobalt cores on dark pads round a small black chip; small black parts and passives. A glowing coral pulse crosses the cores once per beat.",
+ "about": "The processor (the reference picture, 120 mm square): a satin charcoal tray notched at its sides holding a cobalt circuit board with fine traces; gold contact fingers in groups along each edge, each wired in by a gold trace; four raised cobalt cores on dark pads round a small black chip; small black parts and passives. A glowing coral pulse crosses the cores once per beat. Channel open lifts one core's cover away to show its inside. Its cache (channels cache, levels): a pale tray beside each core, then L1 coral in each core, the tray as L2, one pale L3 sheet between the rows; l1/l2/l3 light each, tint turns all of it coral, miss flashes each empty in turn.",
  "size": [120,120],
- "params": {},
+ "params": {"core":{"kind":"number","default":1,"about":"which core opens (0–3; 1 the right-hand far one)"}},
  "channels": {
   "beat": {
    "kind": "number",
    "default": 0,
    "about": "pulses so far: the fraction is where this one is (it crosses in the first 42% of a beat, then is gone); drive it fast for a flicker, one a second to tick"
   },
-  "pale": {"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"}
+  "pale": {"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"},
+  "open": {
+   "kind": "number",
+   "default": 0,
+   "about": "that core's cobalt cover lifted up and away, showing its charcoal inside, 0 → 1"
+  },
+  "show": {"kind":"number","default":1,"about":"the whole model faded in as one, 0 → 1 (its print and gold with it)"},
+  "cache": {
+   "kind": "number",
+   "default": 0,
+   "about": "a stash beside each core: a pale tray rises on its outer side, the small parts sink away, 0 → 1"
+  },
+  "levels": {
+   "kind": "number",
+   "default": 0,
+   "about": "the three sizes: the rows of cores part, an L1 plate rises in each core, one L3 sheet rises between the rows (the trays are L2), 0 → 1"
+  },
+  "l1": {"kind":"number","default":0,"about":"the L1 plates lit, 0 → 1"},
+  "l2": {"kind":"number","default":0,"about":"the trays (L2) lit, 0 → 1"},
+  "l3": {"kind":"number","default":0,"about":"the L3 sheet lit, 0 → 1"},
+  "tint": {"kind":"number","default":0,"about":"every cache coral (about half the chip), 0 → 1"},
+  "miss": {
+   "kind": "number",
+   "default": 0,
+   "about": "a miss passing down the levels: 0 → 3, L1, L2, L3 each flashing empty grey in turn"
+  }
  },
  "code": {"file":"parts/cpu/cpu.js"},
  "made": {"by":"hand","at":1794684253255}

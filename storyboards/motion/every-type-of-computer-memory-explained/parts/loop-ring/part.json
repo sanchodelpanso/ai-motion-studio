@@ -1,0 +1,18 @@
+{
+ "$name": "loop-ring",
+ "about": "A short loop of instructions: eight small white tiles (LOAD, ADD, MUL, STORE, LOAD, INC, CMP, JUMP) lying in a ring 14 mm across, kept upright to the front as the ring turns, a faint ink circle with arrowheads under them. lap counts laps: the tile at the front lights coral as it runs, and for each one a coral byte hops in from params.from (the tray).",
+ "size": [20,20],
+ "params": {
+  "from": {
+   "kind": "list",
+   "default": [16,0],
+   "about": "where each byte hops in from, [x, z] mm from the ring's centre (the tray); the ring's front faces it"
+  }
+ },
+ "channels": {
+  "lap": {"kind":"number","default":0,"about":"laps so far (the ring turns once a lap; 0: still and unlit)"},
+  "on": {"kind":"number","default":1,"about":"drawn in, 0 → 1"}
+ },
+ "code": {"file":"parts/loop-ring/loop-ring.js"},
+ "made": {"by":"hand","at":1794800000000}
+}

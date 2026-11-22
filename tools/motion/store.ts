@@ -502,12 +502,13 @@ export function sceneView(doc: StoryboardDoc, motion: MotionDoc, key: string, de
 }
 
 /** The look's components compiled for one scene (its transition in), to draw it in full; and the types with no code yet. */
-export async function motionSource(doc: StoryboardDoc, key: string, sceneId?: string): Promise<{ source: string; missing: string[] }> {
+export async function motionSource(doc: StoryboardDoc, key: string, sceneId?: string, instead?: { type: string; code: string }): Promise<{ source: string; missing: string[] }> {
   const motion = await readMotion(doc.id), seq = sequenceAt(motion, key), scene = doc.scenes.find(s => s.id === seq.scene);
   if (!scene) throw Object.assign(new Error(`"${doc.title}" has no scene "${seq.scene}".`), { status: 404 });
   const { defs } = await componentsOf(doc.id, motion!), look = await lookCodeOf(doc, motion!, seq.dim), resolved = resolveDefs(sequenceDefs(defs, seq));
-  // A type the sequence defines for itself draws with its own code, never a board type's of the same name.
-  const codes = await codesFor(doc.id, motion!, key), coded = new Set(codes.map(k => k.type));
+  // A type the sequence defines for itself draws with its own code, never a board type's of the same name. `instead`: one
+  // type drawn with another version of its code (the studio's filmstrip), the rest as they are.
+  const codes = (await codesFor(doc.id, motion!, key)).map(k => instead && k.type === instead.type ? { ...k, code: instead.code } : k), coded = new Set(codes.map(k => k.type));
   const missing = [...new Set(seq.instances.map(n => n.type))].filter(t => !coded.has(t) && !resolved[t]?.parts && t !== 'camera');
   // a 3D world compiles its components in the 3D look, without the 2D kit's code (its group is built in)
   if (seq.dim === '3d' || is3d(motion!)) {

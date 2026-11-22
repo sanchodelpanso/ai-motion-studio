@@ -106,7 +106,7 @@ export const TYPES = {
   laptops: { about: 'Little laptops in a row or a field filling row after row, each the memory of one 16 GB laptop.', size: [800, 400], params: { max: num(18, 'how many'), cols: num(18, 'across'), pitch: num(46, 'apart, mm'), w: num(36, 'each one’s width, mm') }, channels: { n: num(18, 'how many stand'), fade: num(0, 'the last ones fade, a count from the end') } },
   'model-field': { about: 'An AI model: a wide field of tiny number tiles on a sheet; for every word a copy of the whole field streams off it in a ribbon into the chip.', size: [480, 280], params: { cols: num(26, 'tiles across'), rows: num(14, 'tiles along'), pitch: num(17, 'tile pitch, mm'), to: list([420, 50, -100], 'the chip, from the field’s middle') }, channels: { stream: num(0, '0 → 1 the first word’s pass, 1 → 2 the next') } },
   numerals: { about: "Big bold condensed figures lying on the paper (sheet A4), printing themselves left to right.", size: [300, 120], params: { text: text('3 : 1', 'the figures'), size: num(90, 'their height, mm'), sub: text('', 'a small line under them'), col: text('', 'their colour') }, channels: { on: num(1, 'printed, 0 → 1') } },
-  pc: { about: 'A home desktop PC with its side panel off: a graphite tower, a board inside with a cooler and two RAM sticks, a cobalt glow when they light.', size: [200, 400], params: {}, channels: { glow: num(0, 'its sticks lit, 0 → 1'), open: num(1, 'the side panel off') } },
+  pc: { about: 'A home desktop PC with its side panel off: a graphite tower, a board inside with a cooler and two RAM sticks, a cobalt glow when they light.', size: [200, 400], params: { noPanel: num(0, '1: no glass panel at all') }, channels: { glow: num(0, 'its sticks lit, 0 → 1'), open: num(1, 'the side panel off') } },
   gauge: { about: 'A small dial gauge on a foot: a cream face, ticks round a half circle, a dark needle, the value in big figures when shown.', size: [140, 100], params: { r: num(60, 'its radius, mm'), show: text('', 'the value printed on it') }, channels: { v: num(0, 'the needle, 0 → 1'), on: num(1, 'standing') } },
   contracts: { about: 'The biggest buyers’ contracts: sealed manila folders on small stands in a row, the year each runs to on its front.', size: [1200, 90], params: { n: num(14, 'how many'), gap: num(86, 'apart, mm') }, channels: { n: num(14, 'how many stand'), years: num(0, 'the year, 2027 → 2029 as 0 → 2') } },
   filing: { about: 'A stock-market filing lying on the table: the cover (logo, FORM S-1) over a RISK FACTORS page of grey lines where only three names can be read.', size: [216, 280], params: { logo: text('anthropic-logo', 'the logo asset'), names: list(['SK hynix', 'Samsung', 'Micron'], 'the names picked out') }, channels: { turn: num(0, 'the cover turned over'), mark: num(0, 'the margin line and underlines drawn') } },
@@ -123,9 +123,21 @@ export const TYPES = {
   rail: { about: 'A small rail line from an outline map of the Netherlands, empty cars waiting on a siding, one long crate with ASML’s logo arriving.', size: [900, 120], params: { len: num(900, 'its length, mm'), logo: text('asml-logo', 'the crate’s logo') }, channels: { arrive: num(0, 'the crate’s car run to the end'), on: num(1, 'the line and the map drawn') } },
   label: {
     about: "A label in the sheets' ink style: capitals and a thin line to a dot on the point they name, no box; flat to the screen, the same size in every frame, swinging slowly (the design system's tag, style ink).",
-    size: [60, 20], params: { text: text('', 'the words'), sub: text('', 'a smaller line'), to: list([], 'the point, [x, y, z] from the label'), px: num(24, "the capitals' height in frame px"), logo: text('', 'a logo asset before the words'), box: num(0, '1 for the boxed tag') },
+    size: [60, 20], params: { text: text('', 'the words'), sub: text('', 'a smaller line'), to: list([], 'the point, [x, y, z] from the label'), px: num(24, "the capitals' height in frame px"), logo: text('', 'a logo asset before the words'), box: num(0, '1 for the boxed tag'), even: num(0, '1: two lines of one size in the label face') },
     channels: { on: num(1, 'shown, 0 → 1'), grey: num(0, 'quiet') },
   },
+  // ── the collage layer (2026-11-16, the Vox references): one composed frame on a set, flat paper pieces and the models ──
+  set: { about: 'A set for one composed frame: a seamless paper sweep (floor curving up into a wall) printed with one ground: cream dotted paper, a dark gridded board, a green cutting mat or plain grey paper. It stands far from the table.', size: [8000, 3000], params: { kind: text('cream', 'cream | dark | mat | grey'), w: num(8000, 'across, mm'), front: num(2500, 'floor toward the camera, mm'), back: num(300, 'floor behind the node to the wall, mm'), h: num(3000, "the wall's height"), r: num(60, "the cove's radius"), pitch: num(40, "the grid's cell, mm") }, channels: {} },
+  strip: { about: "Bold condensed capitals on a cut strip of paper: the frame's big type (lying; at.rx = π/2 hangs it on a wall).", size: [300, 80], params: { text: text('', 'the words'), px: num(40, "the capitals' height, mm"), paper: text('', 'its paper, a colour or role'), ink: text('', 'its ink'), band: text('', 'a marker band behind the words, a colour'), sub: text('', 'a small line over the words'), subCol: text('', "the small line's colour (soft ink)"), under: text('', 'a marker line under the words, a colour'), logo: text('', 'a logo asset before or instead of the words'), logoW: num(3.2, "the logo's room, × px"), strike: num(0, '1: struck through in salmon marker'), quote: num(0, '1: opening quote marks before the words'), lift: num(0, 'mm off the ground') }, channels: { on: num(1, 'slid in, 0 → 1'), mark: num(1, 'the band or strike drawn, 0 → 1') } },
+  clip: { about: 'A clipping: a page of a document as a photocopy, with a chart and/or a paragraph, marked in yellow highlighter (lying; at.rx = π/2 hangs it on a wall).', size: [400, 300], params: { w: num(400, 'width, mm'), d: num(300, 'height, mm'), source: text('', 'the small line at its head'), title: text('', 'its heading'), unit: text('', "the chart's small heading"), logo: text('', 'a logo asset at its head'), points: list([], "the chart's line, [[x, y]] 0 → 1"), ticks: list([], '[[x, label, highlighted]]'), cliff: num(-1, 'the point index the fall starts at'), body: text('', 'a paragraph'), hi: list([], 'phrases of the paragraph marked'), bodyPx: num(0, "the paragraph's capital height, mm"), foot: text('', 'a small line at its foot'), lift: num(0, 'mm off the ground') }, channels: { draw: num(1, "the chart's line, 0 → 1"), mark: num(1, 'the highlighter, 0 → 1') } },
+  ink: { about: 'A marker arrow drawn by hand on the ground: a curve through its points with an open head (lying; at.rx = π/2 puts it on a wall).', size: [200, 100], params: { pts: list([[0, 0], [100, 0]], '[[x, z]] mm from the node'), w: num(4, 'the stroke, mm'), col: text('', 'its colour'), head: num(1, '0: no head'), y: num(.3, 'mm above the ground (over a clipping)') }, channels: { draw: num(1, 'drawn, 0 → 1') } },
+  luggage: { about: 'A luggage tag standing on the table: warm-white paper, a copper eyelet, a window of split-flap rows (a word on one tile, or a tile a character).', size: [220, 120], params: { w: num(220, 'width, mm'), h: num(120, 'height, mm'), rows: list([{ chars: true }], '[{chars, col, size, face}]'), readings: list([['0']], '[[row text, …], …]'), window: num(1, '0: the rows printed straight on the paper'), strike: text('', 'the row a red marker strikes through') }, channels: { i: num(0, 'the reading (the tiles flap over between)'), strike: num(0, 'the strike drawn, 0 → 1'), sway: num(1, 'a small sway') } },
+  stamp: { about: "A rubber stamp's red mark (SOLD OUT), lying on what it was stamped on.", size: [170, 55], params: { text: text('SOLD OUT', 'the words'), w: num(170, 'width, mm'), col: text('', 'its ink') }, channels: { on: num(1, 'the stamp comes down, 0 → 1') } },
+  pincard: { about: 'An index card pinned up against the wall: ruled lines, a title, a black line to a glowing red dot with its year.', size: [320, 220], params: { w: num(320, 'width, mm'), h: num(220, 'height, mm'), title: text('', 'its title'), points: list([[0, .2], [1, .9]], 'the line, [[x, y]] 0 → 1'), year: text('', "the dot's year") }, channels: { draw: num(1, 'the line drawn, 0 → 1'), dot: num(1, 'the dot and its year, 0 → 1') } },
+  arrow3d: { about: 'A chunky coral arrow along a smooth path in its own upright plane, a 3D head at its tip, optionally a thin black line along it.', size: [200, 60], params: { pts: list([[0, 0], [200, 0]], '[[x, y]] mm'), w: num(26, 'the band, mm'), depth: num(7, 'thickness'), head: num(0, "the head's length"), headW: num(0, "the head's width"), core: num(0, 'a black line along its middle, mm'), col: text('', 'its colour'), sharp: num(0, "1: the path's corners kept") }, channels: { grow: num(1, 'drawn out from its tail, 0 → 1') } },
+  ghost: { about: "An oven no one has built: the oven's outline in slate-blue dashes round a faint pale body, a red ? in its window.", size: [380, 330], params: { w: num(380, 'width, mm'), col: text('', 'its dashes') }, channels: { draw: num(1, 'the dashes drawn, 0 → 1'), q: num(0, 'the ? in its window, 0 → 1') } },
+  sketch: { about: "A thing's front drawn in dashed ink on the paper, the collage's not-built-yet (lying; at.rx = π/2 hangs it on a wall).", size: [300, 280], params: { kind: text('oven', 'oven'), w: num(300, 'width, mm'), h: num(280, 'height, mm'), col: text('', 'its ink'), lw: num(0, 'the line, mm'), dash: list([], '[on, off] mm') }, channels: { draw: num(1, 'drawn, 0 → 1') } },
+  disc: { about: 'A disc of coloured paper behind a cut-out or a model (lying; at.rx = π/2 hangs it on a wall).', size: [300, 300], params: { r: num(150, 'its radius, mm'), col: text('ochre.500', 'its colour'), lift: num(0, 'mm off the ground') }, channels: { on: num(1, 'grown, 0 → 1') } },
 };
 
 // ── the voice: each word of a scene, where it is spoken on the video's clock (renders/voice/<board>) ──
@@ -237,6 +249,92 @@ function table(C) {
   node({ id: 'kit', type: 'kit', about: 'The kit of RAM lying across its chart.', at: { x: AT.kit[0], y: 0.9, z: AT.kit[1] + 20, rot: .42 } });
   node({ id: 'tag', type: 'price-tag', about: "The kit's price tag on its post, turned to the kit's camera.", at: { x: AT.tagPost[0], z: AT.tagPost[1], rot: -.17, sc: .66 }, params: { post: 150 } });
   node({ id: 'coins-kit', type: 'coins', about: "The kit's price in coins (6 for $108, 25 for $450).", at: { x: AT.kitCoins[0], z: AT.kitCoins[1] }, params: { layout: 'stack', max: 30 } });
+}
+
+// a composed still's set (the collage style): the set's node, N() a node placed from the set's middle, wall() a flat
+// piece hung on its wall at (x, y), shot() the take
+const SX = 30000, VOXC = { white: '#f5f2ea', hi: '#ecd65a', salmon: '#ea8a70' };   // the collage's paper white, highlighter and salmon marker (look/patch.src.js VOX)
+function stillSet(kind, o = {}) {
+  const C = chapter('hook'), back = o.back ?? 300, UP = Math.PI / 2;
+  // a node's ch here is where its channels are held all through (a still moves nothing)
+  const N = ({ ch, ...n }) => { C.node({ ...n, at: { ...n.at, x: SX + (n.at?.x ?? 0) } }); for (const [k, v] of Object.entries(ch ?? {})) C.track(n.id, k, [[0, v], [C.L, v]]); };
+  N({ id: 'set', type: 'set', about: 'The set.', params: { kind, back, r: o.r ?? 60, pitch: o.pitch ?? 40, ...(o.front && { front: o.front }) } });
+  const wall = (n, x, y, off = 0) => N({ ...n, at: { ...n.at, x, y, z: -back + .2 + off, rx: UP } });
+  const shot = (orbit, notes) => { C.node({ id: 'camera', type: 'camera', about: 'The shot.', params: { orbit } }); const s = C.seq(notes); delete s.span; s.scene = 'more-than-ever'; return s; };
+  return { C, N, wall, shot, back };
+}
+
+// ── the collage stage (2026-11-16, the creator after the stills: "think of this video as more like a 2d world with 3d
+// objects embedded, that's the style of Vox hybrid; camera moves slightly and mostly it's objects that appear, fade in,
+// fade out, are moved around", "make sure composition is balanced") ──
+// One set (a paper sweep: floor curving up into a wall) far from the table; the camera almost level on a long lens,
+// only drifting; every beat a composition laid out in frame terms, u across (−1 left → 1 right) and v up (−1 → 1),
+// on the wall or on the floor at a depth; pieces arrive, leave and move on the voice's words.
+export const STAGE = { x: 60000, back: 420, cam: { y: 230, z: -200, pitch: 3.5, dist: 1380, lens: 22 } };
+// the frame's geometry for the stage camera (yaw 0): where frame (u, v) meets the wall, the x that puts a floor thing at
+// depth z in column u, and where a point lands in the frame
+export function stageView(c = STAGE.cam, back = STAGE.back) {
+  const p = c.pitch * Math.PI / 180, th = Math.tan(c.lens * Math.PI / 360), A = 16 / 9;
+  const E = [0, c.y + c.dist * Math.sin(p), c.z + c.dist * Math.cos(p)], f = [0, -Math.sin(p), -Math.cos(p)], up = [0, Math.cos(p), -Math.sin(p)];
+  const ray = (u, v) => [u * th * A, f[1] + v * th * up[1], f[2] + v * th * up[2]], depth = (y, z) => (y - E[1]) * f[1] + (z - E[2]) * f[2];
+  return {
+    wall: (u, v, z = -back) => { const d = ray(u, v), t = (z - E[2]) / d[2]; return { x: E[0] + t * d[0], y: E[1] + t * d[1] }; },
+    floor: (u, v, y = 0) => { const d = ray(u, v), t = (y - E[1]) / d[1]; return { x: E[0] + t * d[0], z: E[2] + t * d[2] }; },
+    stand: (u, z, y = 0) => E[0] + u * th * A * depth(y, z),
+    uv: (x, y, z) => { const dz = depth(y, z), q = [x - E[0], y - E[1], z - E[2]]; return [q[0] / (dz * th * A), (q[1] * up[1] + q[2] * up[2]) / (dz * th)]; },
+    // how many mm across the frame is at a depth (for sizing things to the frame)
+    span: (y, z) => 2 * th * A * depth(y, z),
+  };
+}
+// The stage in a chapter: the set, and a timeline of every node's keys (one track per node and channel, written at
+// the end). put() a node hidden (or shown from the start); show() it arriving (from a side, popping or fading in),
+// hide() it leaving, move() it, keys() for a part's own channels. Positions are stage-local (x from STAGE.x).
+function stage(C, kind, o = {}) {
+  const cam0 = { ...STAGE.cam, ...(o.cam || {}) }, back = o.back ?? STAGE.back, V = stageView(cam0, back), base = {}, cur = {}, keys = new Map(), UP = Math.PI / 2;
+  const key = (id, ch, t, v, e) => { const k = `${id}|${ch}`; if (!keys.has(k)) keys.set(k, []); keys.get(k).push(e ? [+t.toFixed(3), v, e] : [+t.toFixed(3), v]); (cur[id] ??= {})[ch] = v; };
+  const now = (id, ch) => cur[id]?.[ch] ?? base[id][ch.slice(3)];
+  // where a node rests (put, move): show() arrives there, whatever a hide() left in cur (review: a show after a hide
+  // landed its distance off, or at 3% scale)
+  const rest = {}, restOf = (id, ch) => rest[id]?.[ch.slice(3)] ?? now(id, ch);
+  const put = (n, shown = false) => {
+    const at = { x: 0, y: 0, z: 0, ...n.at, x: STAGE.x + (n.at?.x ?? 0), a: shown ? 1 : 0 };
+    base[n.id] = { x: at.x, y: at.y, z: at.z, sc: at.sc ?? 1, rot: at.rot ?? 0, a: at.a }; rest[n.id] = { ...base[n.id] };
+    const { ch, ...node } = n; C.node({ ...node, at });
+    for (const [k, v] of Object.entries(ch ?? {})) key(n.id, k, 0, v);
+  };
+  // where things sit: a wall piece at frame (u, v) (off: mm out from the wall, so overlaps layer), a floor thing in
+  // column u at depth z (mid: the height its middle is seen at)
+  const W = (u, v, off = 0, extra = {}) => { const q = V.wall(u, v); return { x: q.x, y: q.y, z: -back + .3 + off, rx: UP, ...extra }; };
+  // a thing lying on the table at frame (u, v)
+  const Tb = (u, v, extra = {}) => { const q = V.floor(u, v); return { x: q.x, y: 0, z: q.z, ...extra }; };
+  const F = (u, z, mid = 100, extra = {}) => ({ x: V.stand(u, z, mid), y: 0, z, ...extra });
+  const SIDES = { left: ['at.x', -1], right: ['at.x', 1], up: ['at.y', 1], down: ['at.y', -1], near: ['at.z', 1], far: ['at.z', -1] };
+  const show = (id, t, q = {}) => {
+    const dur = q.dur ?? .6, d = q.d ?? 70, fade = q.fade ?? Math.min(dur * .7, .35), side = SIDES[q.from];
+    key(id, 'at.a', t, 0); key(id, 'at.a', t + Math.max(.02, fade), 1);
+    if (side) { const [ch, s] = side, c = restOf(id, ch); key(id, ch, t, c + s * d); key(id, ch, t + dur, c, q.e ?? 'eout'); }
+    if (q.from === 'pop') { const sc = restOf(id, 'at.sc'); key(id, 'at.sc', t, sc * .03); key(id, 'at.sc', t + dur, sc, q.e ?? 'bout'); }
+  };
+  const hide = (id, t, q = {}) => {
+    const dur = q.dur ?? .5, d = q.d ?? 70, side = SIDES[q.to];
+    key(id, 'at.a', t + dur * (q.fadeAt ?? .35), 1); key(id, 'at.a', t + dur, 0);
+    if (side) { const [ch, s] = side, c = now(id, ch); key(id, ch, t, c); key(id, ch, t + dur, c + s * d, q.e ?? 'ein'); }
+    if (q.to === 'pop') { const sc = now(id, 'at.sc'); key(id, 'at.sc', t, sc); key(id, 'at.sc', t + dur, sc * .03, 'ein'); }
+  };
+  // move to stage-local values (x, y, z, sc, rot) over dur
+  const move = (id, t, dur, to, e = 'eio') => { for (const [k, v] of Object.entries(to)) { const ch = `at.${k}`, w = k === 'x' ? STAGE.x + v : v; key(id, ch, t, now(id, ch)); key(id, ch, t + dur, w, e); (rest[id] ??= {})[k] = w; } };
+  const keysOf = (id, ch, pts) => { for (const [t, v, e] of pts) key(id, ch, t, v, e); };
+  // o.setBack: the set's own wall further back than the plane the layout hangs things on (2026-11-16, the creator: "much
+  // bigger radius so the edge is almost not visible, move the back wall further": a seamless sweep)
+  put({ id: 'set', type: 'set', about: 'The set: a paper sweep, the collage on its wall.', params: { kind, back: o.setBack ?? back, r: o.r ?? 80, pitch: o.pitch ?? 40, ...(o.wall && { wall: o.wall }) } }, true);
+  const done = (orbits) => {
+    C.node({ id: 'camera', type: 'camera', about: 'The stage camera: almost level on a long lens, only drifting.', params: { orbit: orbits[0][1] } });
+    C.track('camera', 'orbit', orbits);
+    for (const [k, pts] of keys) { const [id, ch] = k.split('|'); C.track(id, ch, pts); }
+  };
+  // the stage camera's orbit, drifting by (dx, dyaw, ddist) from the standard one
+  const cam = (dx = 0, yaw = 0, dd = 0, dy = 0, dp = 0) => O([STAGE.x + dx, cam0.y + dy, cam0.z], yaw, cam0.pitch + dp, cam0.dist + dd, cam0.lens);
+  return { V, W, F, Tb, put, show, hide, move, keys: keysOf, done, cam, UP, now, back };
 }
 
 // ── the takes ──
@@ -1079,6 +1177,249 @@ const TAKES = {
     for (const [id, chn, v] of JSON.parse(process.env.HOLD ?? '[]')) C.track(id, chn, [[0, v], [C.L, v]]);
     const s = C.seq('The table at rest.'); delete s.span; s.scene = 'more-than-ever'; return s;
   },
+
+
+  // ── the collage chapters (2026-11-16): each chapter one composed stage, the camera only drifting ──
+  // Chapter 1 · The shortage (more-than-ever, intel-crash), to the creator's chapter 1 sheet (2026-11-16, four panels on
+  // one table, the camera only drifting): 01 the oven streams wafers into a cobalt tray while a pinned card's line
+  // climbs to a red 2026 dot; they are taken away, the tag counts down to 00000 LEFT, SOLD OUT is stamped in the empty
+  // tray. 02 the kit, MID-2025 $108 struck through, TODAY $108 → $450, the coins, a red arrow up. 03 Intel's plinth and
+  // the −28.6% slab while its share line drops to a red arrowhead, WORST SINCE 1974, a RAM kit crossed out, QUIT IN
+  // 1985. 04 the oven again, its wafers going off the frame; a ghost oven with a red ?; a red arrow from the tag; the
+  // old chip in front; the tag turns to INTEL 1985 QUITS.
+  'hook@vox': () => {
+    const C = chapter('hook'), { T, L } = C, S1 = 'more-than-ever', S2 = 'intel-crash';
+    const G = stage(C, 'cream', { cam: { y: 95, z: -230, pitch: 17, dist: 2050, lens: 24 }, back: 600, setBack: 1500, r: 1000, wall: .92, pitch: 44 });
+    const { V, Tb, put, show, hide, move, keys } = G, BK = G.back, UP = G.UP, model = modelOf('ram-oven');
+    const St = (u, z, mid = 100, extra = {}) => ({ x: V.stand(u, z, mid), y: 0, z, ...extra });
+    const label = (id, about, at, text, sub, to, t, out) => { put({ id, type: 'label', about, at, params: { text, sub, to, px: 62, even: 1 }, ch: { on: 0 } }, true); keys(id, 'on', [[t, 0], [t + .7, 1, 'eout'], ...(out ? [[out, 1], [out + .3, 0]] : [])]); };
+    // ── words ──
+    const tMk = T(S1, 'making'), tHis = T(S1, 'history'), tIs = T(S1, "isn't"), tAr = T(S1, 'around');
+    const tMid = T(S1, 'mid-2025'), tKit = T(S1, 'kit'), tHun = T(S1, 'hundred'), tTo = T(S1, 'today'), tFour = T(S1, 'four'), tFi = T(S1, 'fifty');
+    const [s2a] = C.sceneAt(S2);
+    const tFri = T(S2, 'friday'), tEr = T(S2, 'erased'), t74 = T(S2, '1974'), tIntel2 = T(S2, 'intel', 1), tRam = T(S2, 'ram'), tQuit = T(S2, 'quit'), t85 = T(S2, '1985');
+    const tSo = T(S2, 'so'), tGo = T(S2, 'going'), tWhy = T(S2, 'why'), tMore = T(S2, 'more'), tSee = T(S2, 'to'), tBuilds = T(S2, 'builds'), tLook = T(S2, 'look');
+
+    // ── 01 · record output, zero left (it goes in the pause after "around") ──
+    const gone1 = tAr + .5;
+    const OW = 440, OD = OW * OVEN.D, ovenZ = -BK + OD / 2 + 40, ovenA = St(-.55, ovenZ, 200), ovenB = St(-1.1, ovenZ, 200);
+    put({ id: 'oven', type: 'oven', about: 'A memory factory: the oven.', at: { ...ovenA, rot: .08 }, params: { w: OW, ...(model && { model }) }, ch: { glow: .62, dial: .86, door: 0 } }, true);
+    put({ id: 'oven-b', type: 'oven', about: 'Another oven, at the frame’s edge.', at: { ...ovenB, rot: .08 }, params: { w: OW, ...(model && { model }) }, ch: { glow: .5, dial: .86, door: 0 } }, true);
+    put({ id: 'card', type: 'pincard', about: "The world's memory output, by year: a record.", at: St(.1, -BK + 100, 150, { rot: .03 }), params: { w: 470, h: 320, title: 'MEMORY MADE, BY YEAR', year: '2026', points: [[0, .12], [.16, .26], [.3, .2], [.46, .42], [.6, .34], [.76, .62], [1, .95]] }, ch: { draw: 0, dot: 0 } }, true);
+    const tray = Tb(-.12, -.39, { rot: -.4, sc: 1.18 });
+    put({ id: 'tray', type: 'tray', about: 'A cobalt tray: a month of wafers.', at: tray, params: { empty: 1 } }, true);
+    const SC = .7, k = OW / 590, sx = tray.x, sz = tray.z;
+    const via = (x, y, z) => [+((ovenA.x + x * k - sx) / SC).toFixed(1), +((y * k - 6) / SC).toFixed(1), +((ovenA.z + z * k - sz) / SC).toFixed(1)];
+    const away = (x0, z0, sc) => [+((V.stand(1.35, z0, 150) - x0) / sc).toFixed(1), +(150 / sc).toFixed(1), 0];
+    put({ id: 'wafers', type: 'wafers', about: 'The wafers streaming out of the oven into the tray.', at: { x: sx, y: 6, z: sz, sc: SC }, params: { max: 6, gap: 2.4, stream: 3, path: [via(-34, 152, -50), via(-34, 152, 238), via(-34, 189, 585), [0, 0, 0]], from: via(-34, 152, 238), to: away(sx, sz, SC) }, ch: { n: 0, eat: 0 } }, true);
+    put({ id: 'stamp', type: 'stamp', about: 'SOLD OUT, stamped in the empty tray.', at: { x: sx, y: 5, z: sz + 4, rot: -.4 }, params: { text: 'SOLD OUT', w: 350 }, ch: { on: 0 } });
+    put({ id: 'tag-left', type: 'luggage', about: 'What is left: the count running down to 00000.', at: St(.56, -250, 110, { y: 40, rz: -.06, rot: -.18 }), params: { w: 360, h: 200, rows: [{ chars: true, size: 1.15 }, { size: .85, col: '#c4392b' }], readings: [['41600', 'LEFT'], ['23015', 'LEFT'], ['08840', 'LEFT'], ['00000', 'LEFT']] }, ch: { i: 0 } });
+    const trayEdge = Tb(.17, -.47);
+    const lab1 = { x: V.stand(.6, 40, 30), y: 30, z: 40 };
+    label('lab-enough', 'Not enough to go around.', lab1, 'NOT ENOUGH', 'TO GO AROUND', [trayEdge.x - lab1.x, 10 - lab1.y, trayEdge.z - lab1.z], tIs - .1, gone1 - .05);
+    keys('oven', 'door', [[tMk - .55, 0], [tMk + .05, 1, 'eout'], [tIs + .2, 1], [tIs + .75, 0, 'eio']]);
+    keys('oven', 'glow', [[tMk - .55, .62], [tMk + .1, .95, 'eout'], [tIs + .3, .95], [tIs + .9, .7]]);
+    keys('wafers', 'n', [[tMk + .15, 0], [tHis + .2, 6, 'linear']]);
+    keys('wafers', 'eat', [[tIs - .45, 0], [tAr, 6, 'linear']]);
+    keys('card', 'draw', [[.5, 0], [tHis, 1, 'eio']]);
+    keys('card', 'dot', [[tHis - .05, 0], [tHis + .4, 1, 'eout']]);
+    show('tag-left', tIs - .35, { from: 'pop', dur: .5 });
+    keys('tag-left', 'i', [[tIs + .05, 0], [tAr + .05, 3, 'eio']]);
+    show('stamp', tAr + .02, { dur: .05 });
+    keys('stamp', 'on', [[tAr + .02, 0], [tAr + .4, 1]]);
+    // 01 goes
+    for (const id of ['oven', 'oven-b']) hide(id, gone1, { to: 'left', d: 1150, dur: .8, fadeAt: .92 });
+    hide('card', gone1, { to: 'up', d: 120, dur: .55 });
+    for (const id of ['tray', 'wafers', 'stamp']) hide(id, gone1 + .05, { to: 'left', d: 700, dur: .7, fadeAt: .7 });
+    hide('tag-left', gone1, { to: 'right', d: 700, dur: .65, fadeAt: .7 });
+
+    // ── 02 · mid-2025 $108, today $450 ──
+    // (the sheet's panel 02 shows the kit from above) propped up toward the camera, its near edge on the table
+    put({ id: 'kit', type: 'kit', about: 'The kit of RAM: 32 GB, two 16 GB sticks, propped toward us.', at: Tb(-.3, -.31, { y: 100, rx: .62, rot: .36, sc: 5.0 }) });
+    const kitLab = { x: V.stand(-.66, -420, 200), y: 200, z: -420 }, kitPt = Tb(-.36, -.14);
+    label('lab-kit', 'The kit named.', kitLab, '32 GB', 'DDR5 KIT', [kitPt.x - kitLab.x, 30 - kitLab.y, kitPt.z - kitLab.z], tKit, s2a - .9);
+    put({ id: 'tag-mid', type: 'luggage', about: 'The price in mid-2025, struck through today.', at: St(.2, -470, 150, { y: 205, rz: .07, rot: -.14 }), params: { w: 330, h: 180, window: 0, rows: [{ size: .78, face: 'strong' }, { chars: true, size: 1.4 }], readings: [['MID-2025:', '$108']], strike: 1 }, ch: { strike: 0 } });
+    put({ id: 'tag-today', type: 'luggage', about: "Today's price: the tiles turn $108 → $450.", at: St(.56, -230, 120, { y: 20, rz: -.05, rot: -.2 }), params: { w: 380, h: 220, rows: [{ size: .72 }, { size: 1.38 }], readings: [['TODAY:', '$108'], ['TODAY:', '$450']] }, ch: { i: 0 } });
+    put({ id: 'coins', type: 'coins', about: "The kit's price in coins: 4, then 17 (×4.2, as $108 → $450).", at: Tb(.2, -.56, { sc: 2.3 }), params: { layout: 'stack', max: 20 }, ch: { n: 0 } });
+    const up0 = St(.66, -BK + 120, 300);
+    put({ id: 'arrow-up', type: 'arrow3d', about: 'Up: the price surge.', at: { ...up0, y: 260 }, params: { pts: [[-60, -60], [170, 170]], w: 66, depth: 16, head: 160, headW: 185, sharp: 1 }, ch: { grow: 0 } });
+    const ca = Tb(.32, -.66);
+    put({ id: 'arrow-coins', type: 'ink', about: 'From the coins to the price.', at: { ...ca, y: .4 }, params: { pts: [[0, 0], [80, -8], [150, -90]], w: 6 }, ch: { draw: 0 } });
+    show('kit', gone1 + .3, { from: 'left', d: 900, dur: .8, fade: .05 });
+    show('tag-mid', tMid - .05, { from: 'pop', dur: .5 });
+    show('coins', tHun - .55, { dur: .25 });
+    keys('coins', 'n', [[tHun - .45, 0], [tHun + .1, 4, 'eout'], [tFour, 4], [tFi + .1, 17, 'eio']]);
+    keys('tag-mid', 'strike', [[tTo, 0], [tTo + .35, 1, 'eout']]);
+    show('tag-today', tTo + .05, { from: 'pop', dur: .5 });
+    keys('tag-today', 'i', [[tFour - .15, 0], [tFour + .5, 1]]);
+    keys('arrow-coins', 'draw', [[tFour + .2, 0], [tFour + .7, 1, 'eout']]);
+    show('arrow-up', tFour + .7, { dur: .05 });
+    keys('arrow-up', 'grow', [[tFour + .7, 0], [tFi + .1, 1, 'eout']]);
+    // 02 goes as the next sentence starts
+    const gone2 = s2a - .75;
+    hide('kit', gone2, { to: 'left', d: 1300, dur: .7, fadeAt: .8 });
+    for (const id of ['tag-mid', 'tag-today']) hide(id, gone2, { to: 'right', d: 700, dur: .65, fadeAt: .7 });
+    hide('coins', gone2, { dur: .4 }); hide('arrow-coins', gone2, { dur: .35 }); hide('arrow-up', gone2, { to: 'pop', dur: .45 });
+
+    // ── 03 · Intel −28.6%, worst since 1974; doesn't make RAM, quit in 1985 ──
+    const PS = 1.3, pl = St(-.45, -380, 180);
+    put({ id: 'plinth', type: 'plinth', about: "Intel's pedestal.", at: { ...pl, rot: .1, sc: PS }, ch: { crack: 0 } });
+    put({ id: 'cpu-intel', type: 'cpu', about: "Intel's processor today, on the plinth.", at: { ...pl, y: 244 * PS, rot: .1, sc: PS }, params: { kind: 'core', scale: 1.2 } });
+    put({ id: 'slab', type: 'slab', about: 'The −28.6% slab, high above until it falls.', at: { ...pl, rot: .1, sc: PS }, params: { text: '−28.6%' }, ch: { drop: 0 } });
+    // the share line on the wall behind: a black line on a coral band, long and level, then the drop to a red head
+    // (above the plinth: a thing near the camera sits higher in the frame than the wall behind it at the same height)
+    const ln = [G.W(-.66, .78), G.W(-.42, .8), G.W(-.18, .74), G.W(.02, .76), G.W(.14, .4), G.W(.25, .48), G.W(.38, .06)];
+    const lpts = ln.map(q => [+(q.x - ln[0].x).toFixed(1), +(q.y - ln[0].y).toFixed(1)]);
+    const seg = lpts.slice(1).map((q, i) => Math.hypot(q[0] - lpts[i][0], q[1] - lpts[i][1])), flat = seg.slice(0, 3).reduce((a, b) => a + b, 0) / seg.reduce((a, b) => a + b, 0);
+    put({ id: 'share', type: 'arrow3d', about: "Intel's share price: level, then the drop.", at: { x: ln[0].x, y: ln[0].y, z: -BK + 18 }, params: { pts: lpts, w: 20, depth: 6, core: 4.6, head: 74, headW: 86, sharp: 1 }, ch: { grow: 0 } });
+    put({ id: 'tag-worst', type: 'luggage', about: 'The day, then the fall named: FRI 30 OCT 2026 → WORST SINCE 1974.', at: St(.5, -BK + 170, 420, { y: 330, rz: .03, rot: -.12 }), params: { w: 440, h: 140, rows: [{ size: 1 }], readings: [['FRI 30 OCT 2026'], ['WORST SINCE 1974']] }, ch: { i: 0 } });
+    put({ id: 'ram', type: 'kit', about: 'A kit of RAM: Intel doesn’t make it.', at: Tb(.02, -.46, { y: 50, rx: .55, rot: .38, sc: 2.9 }) });
+    const rx = Tb(.02, -.46), xAt = { x: rx.x, y: 90, z: rx.z + 90, rx: UP };
+    put({ id: 'x-1', type: 'ink', about: 'The RAM crossed out: one stroke.', at: xAt, params: { pts: [[-170, -96], [4, 2], [166, 92]], w: 21, col: '#cf3a26', head: 0 }, ch: { draw: 0 } });
+    put({ id: 'x-2', type: 'ink', about: 'The RAM crossed out: the other stroke.', at: xAt, params: { pts: [[-160, 98], [0, -2], [170, -92]], w: 21, col: '#cf3a26', head: 0 }, ch: { draw: 0 } });
+    const quit3 = St(.6, -200, 110, { y: 20, rz: -.04, rot: -.2 });
+    put({ id: 'tag-quit', type: 'luggage', about: 'Intel quit memory in 1985 (it turns to INTEL 1985 QUITS).', at: quit3, params: { w: 360, h: 210, rows: [{ size: 1 }, { size: 1 }], readings: [['QUIT IN', '1985'], ['INTEL', '1985 QUITS']] }, ch: { i: 0 } });
+    for (const id of ['plinth', 'cpu-intel', 'slab']) show(id, s2a - .25, { from: 'left', d: 900, dur: 1.0, fade: .05 });
+    show('share', s2a + .1, { dur: .05 });
+    keys('share', 'grow', [[s2a + .1, 0], [tEr - .2, flat, 'eio'], [tEr + .05, flat], [tEr + .85, 1, 'ein']]);
+    keys('slab', 'drop', [[tEr - .1, 0], [tEr + .9, 1, 'linear']]);
+    keys('plinth', 'crack', [[tEr + .72, 0], [tEr + 1.6, 1, 'eout']]);
+    show('tag-worst', tFri - .15, { from: 'pop', dur: .5 });
+    keys('tag-worst', 'i', [[T(S2, 'worst') - .1, 0], [T(S2, 'worst') + .55, 1]]);
+    show('ram', tIntel2 - .1, { from: 'right', d: 800, dur: .75, fade: .05 });
+    keys('x-1', 'draw', [[tRam - .05, 0], [tRam + .25, 1, 'eout']]);
+    keys('x-2', 'draw', [[tRam + .25, 0], [tRam + .55, 1, 'eout']]);
+    show('tag-quit', tQuit - .25, { from: 'pop', dur: .5 });
+
+    // ── 04 · where does it go? why can't anyone make more? look at why Intel quit ──
+    for (const id of ['plinth', 'cpu-intel', 'slab']) hide(id, tSo - .55, { to: 'pop', dur: .45 });
+    hide('share', tSo - .55, { dur: .4 }); hide('tag-worst', tSo - .55, { to: 'up', d: 80, dur: .45 });
+    for (const id of ['ram', 'x-1', 'x-2']) hide(id, tSo - .5, { to: 'pop', dur: .4 });
+    const quit4 = St(.6, -260, 120, { rz: -.05, rot: -.22 });
+    move('tag-quit', tSo - .3, .8, { x: quit4.x, y: 40, z: quit4.z });
+    // the oven comes back, its wafers stream off the frame
+    const ovenC = St(-.66, ovenZ, 190);
+    move('oven', tSo - .2, .01, { x: ovenC.x - 1150, y: 0 });
+    keys('oven', 'at.a', [[tSo - .18, 0], [tSo - .15, 1]]);
+    move('oven', tSo - .15, .8, { x: ovenC.x }, 'eout');
+    keys('oven', 'door', [[tSo + .5, 0], [tSo + .9, 1, 'eout'], [tWhy + .1, 1], [tWhy + .6, 0, 'eio']]);
+    keys('oven', 'glow', [[tSo + .5, .7], [tSo + .9, .95, 'eout'], [tWhy + .1, .95], [tWhy + .8, .3, 'eio']]);
+    const st4 = Tb(-.2, -.4);
+    put({ id: 'wafers-4', type: 'wafers', about: 'Wafers out of the oven, going off the frame.', at: { ...st4, sc: SC }, params: { max: 6, gap: 2.4, to: away(st4.x, st4.z, SC) }, ch: { n: 6, eat: 0 } });
+    show('wafers-4', tSo + .3, { from: 'pop', dur: .45 });
+    keys('wafers-4', 'eat', [[tSo + .55, 0], [tWhy - .15, 6, 'linear']]);
+    hide('wafers-4', tWhy - .1, { dur: .25 });
+    // an oven no one has built, a ? in it
+    put({ id: 'ghost', type: 'ghost', about: 'An oven no one builds: only its outline.', at: St(-.02, -BK + 190, 170, { rot: -.06 }), params: { w: 400 }, ch: { draw: 0, q: 0 } });
+    show('ghost', tWhy - .15, { dur: .1 });
+    keys('ghost', 'draw', [[tWhy - .15, 0], [tMore + .1, 1, 'eio']]);
+    keys('ghost', 'q', [[tMore - .25, 0], [tMore + .3, 1, 'bout']]);
+    // a red arrow from the tag up to the ghost; the chip, named; the tag turns
+    const aq0 = { x: quit4.x - 40, y: 290 };
+    put({ id: 'arrow-q', type: 'arrow3d', about: 'From why Intel quit to the oven no one builds.', at: { x: aq0.x, y: aq0.y, z: -300 }, params: { pts: [[0, 0], [-10, 90], [-80, 146], [-170, 150], [-215, 140]], w: 34, depth: 10, core: 4, head: 80, headW: 92 }, ch: { grow: 0 } });
+    show('arrow-q', tSee, { dur: .05 });
+    keys('arrow-q', 'grow', [[tSee, 0], [tSee + .8, 1, 'eout']]);
+    put({ id: 'old-chip', type: 'old-chip', about: "Intel's 1103: the memory it made until 1985.", at: Tb(-.02, -.52, { rot: -.12, sc: 5.6 }), ch: { glow: 0 } });
+    show('old-chip', tSee + .25, { from: 'left', d: 760, dur: .8, fade: .05 });
+    const chipEnd = Tb(.26, -.58), lab4 = { x: V.stand(.62, 20, 30), y: 30, z: 20 };
+    label('lab-why', 'Why no one builds more.', lab4, 'WHY NO ONE', 'BUILDS MORE', [chipEnd.x - lab4.x, 12 - lab4.y, chipEnd.z - lab4.z], tBuilds, tLook + .1);
+    keys('tag-quit', 'i', [[tLook - .1, 0], [tLook + .55, 1]]);
+    keys('old-chip', 'glow', [[tLook, 0], [tLook + .6, .9, 'eout']]);
+
+    // ── the camera: it only drifts (the layout's camera raised 9 cm: the weight sat high in the frame); at the end it
+    // pushes onto the chip, so the cut into chapter 2, which opens on the chip, is a match cut ──
+    const chipC = Tb(-.02, -.52), drift = (f) => G.cam(-10 + 20 * f, -.8 + 1.6 * f, 30 - 60 * f, 70);
+    G.done([[0, drift(0)], [tLook + .1, drift((tLook + .1) / L), 'linear'], [L, O([chipC.x + STAGE.x, 30, chipC.z], -6, 30, 900, 24), 'eio']]);
+    return C.seq('Chapter 1 (The shortage) to the creator’s chapter 1 sheet (scripts/ram-takes.mjs, hook@vox): record output and zero left, the kit $108 → $450, Intel’s fall and its quitting memory, an oven no one builds; one table, the camera only drifting.');
+  },
+
+  // ── composed stills in the collage style (2026-11-16, the creator's Vox references: "closer to 2D 3D hybrid style of
+  // Vox", "composition and flow is a complete mess"). One set a frame, far from the table: a paper sweep, the collage on
+  // its wall (clippings, type strips, discs, marker arrows), one or two models in front, a long lens almost level.
+  // Never played. `node scripts/ram-takes.mjs write lab@vox-intel && node scripts/ram-takes.mjs frames lab@vox-intel 1`
+  // SC01: the kit's price, a flat-lay on a cutting mat (voxKit). SC02: Intel's crash (voxIntel).
+  'lab@vox-kit': () => voxKit('mat'),
+  'lab@vox-intel': () => voxIntel('cream'),
+  // ── more variations (2026-11-16: "let's try a few more variations") ──
+  // the same two frames on other grounds
+  'lab@vox-kit-cream': () => voxKit('cream'),
+  'lab@vox-intel-dark': () => voxIntel('dark'),
+  // SC01 as a flat wall collage, the camera level: everything hangs on the wall as cut paper does, the kit too; only the
+  // coins stand on the floor
+  'lab@vox-kit-wall': () => {
+    const S = stillSet('grey', { back: 240, r: 80 }), { N, wall } = S;
+    wall({ id: 'clip', type: 'clip', about: 'What the kit has cost, a clipping.', at: { rot: .04 }, params: { w: 270, d: 310, source: 'Retail price · US dollars', title: '32 GB DDR5 kit', points: [[0, .2], [.2, .21], [.38, .19], [.55, .27], [.66, .42], [.74, .4], [.84, .68], [.9, .64], [1, .95]], ticks: [[.14, 'AUG 2025', 1], [.86, 'NOV 2026', 1]], lift: 3 } }, -300, 292);
+    wall({ id: 'kit', type: 'kit', about: 'The kit of RAM, hung flat.', at: { rot: .32, sc: 2.5 } }, 30, 262, 6);
+    wall({ id: 'was', type: 'strip', about: 'The old price, struck.', at: { rot: .04 }, params: { text: '$108', px: 30, sub: 'MID-2025', subCol: 'inkSoft', strike: 1, lift: 5 } }, 262, 452);
+    wall({ id: 'now', type: 'strip', about: "Today's price.", at: { rot: -.03 }, params: { text: '$450', px: 74, sub: 'TODAY', under: VOXC.salmon, lift: 9 } }, 335, 322);
+    wall({ id: 'arrow', type: 'ink', about: 'From the old price to the new.', params: { pts: [[0, 0], [58, -6], [70, 34]], w: 4.5 } }, 322, 452);
+    N({ id: 'coins-was', type: 'coins', about: '$108 in coins.', at: { x: 252, z: 30 }, params: { layout: 'stack', max: 30 }, ch: { n: 6 } });
+    N({ id: 'coins-now', type: 'coins', about: '$450 in coins.', at: { x: 330, z: 0 }, params: { layout: 'stack', max: 30 }, ch: { n: 25 } });
+    return S.shot(O([SX + 15, 238, -100], 0, 5, 1420, 22), 'Still, SC01 as a flat wall collage.');
+  },
+  // SC06 from above, as a map (sheet F's "three giants"): the line of booms and gluts on a cream sheet across the dark
+  // board, a grey flag fallen in every trough, the three left standing tall at its end, their ovens behind
+  'lab@vox-three-map': () => {
+    const S = stillSet('dark', { back: 900, r: 200, pitch: 60 }), { N } = S, CW = 1320, CD = 520, CZ = 130, model = modelOf('ram-oven');
+    const at = (x) => { const pw = CW - 58, ph = CD - 60; let y = WAVE[0][1]; for (let i = 1; i < WAVE.length; i++) if (x <= WAVE[i][0]) { const [a, ya] = WAVE[i - 1], [b, yb] = WAVE[i]; y = ya + (yb - ya) * (x - a) / (b - a); break; } return [-CW / 2 + 34 + x * pw, CZ - CD / 2 + 26 + (1 - y) * ph]; };
+    N({ id: 'wave', type: 'chart', about: 'The price of memory through the years: a trough for every glut.', at: { z: CZ }, params: { w: CW, d: CD, kind: 'grid', style: 'double', points: WAVE, years: [[.03, '1975'], [.5, '2000'], [.97, 'TODAY']] } });
+    // a maker for every trough, lying where it fell (tipped back on its foot, its logo up)
+    [['nec-logo', '', .12], ['', 'MOSTEK', .25], ['toshiba-logo', '', .39], ['hitachi-logo', '', .53], ['qimonda-logo', '', .67], ['elpida-logo', '', .81]].forEach(([logo, word, x], i) => { const [wx, wz] = at(x);
+      N({ id: `fell-${i}`, type: 'flag', about: `A maker that fell in a glut: ${logo || word}.`, at: { x: wx, y: 6, z: wz + 30, rot: (i % 2 ? -1 : 1) * .3, rx: -1.42 }, params: { logo, word, w: 150, pin: 60 }, ch: { grey: .6 } }); });
+    [['samsung', -430], ['sk-hynix', 0], ['micron', 430]].forEach(([k, x], i) => {
+      N({ id: `oven-${k}`, type: 'oven', about: `The ${k} oven.`, at: { x, z: -470 }, params: { w: 340, ...(model && { model }) }, ch: { glow: .95, dial: .3 } });
+      N({ id: `flag-${k}`, type: 'flag', about: `${k}, still standing.`, at: { x, y: 340 * OVEN.H, z: -460 }, params: { logo: `${k}-logo`, w: 200, pin: 50 } }); });
+    N({ id: 'count', type: 'strip', about: 'The count.', at: { x: 0, y: 3, z: 520, rot: .02 }, params: { text: 'THREE LEFT', px: 78, band: 'ochre.500', paper: '#efe6d2', lift: 4 } });
+    return S.shot(O([SX, 150, 10], 0, 30, 3050, 22), 'Still, SC06 from above, as a map.');
+  },
+  // SC12: two of every ten trays are baked into HBM, next year three. A flat-lay: the ten trays in two rows, the two
+  // baked into HBM ringed in salmon marker, next year's third ringed thinner.
+  'lab@vox-trays': () => {
+    const S = stillSet('cream', { back: 5000, pitch: 80, front: 4000 }), { N } = S, P = 372;
+    for (let i = 0; i < 10; i++) N({ id: `tray-${i}`, type: 'tray', about: `Tray ${i + 1} of ten.`, at: { x: (i % 5 - 2) * P, z: 140 + (i > 4 ? P : 0), rot: ((i * 7) % 5 - 2) * .012 }, ch: { chips: 1 } });
+    const ring = (id, about, x, z, w, seed) => N({ id, type: 'ink', about, at: { x, z }, params: { pts: Array.from({ length: 15 }, (_, k) => { const a = seed - 1.9 + k / 14 * 6.7, r = 200 + k * 1.5; return [Math.cos(a) * r, Math.sin(a) * r * .97]; }), w, col: VOXC.salmon, head: 0, y: 24 } });
+    ring('ring-a', 'A tray baked into HBM, ringed.', P, 140, 20, 0); ring('ring-b', 'A tray baked into HBM, ringed.', 2 * P, 140, 20, .7);
+    ring('ring', 'Next year’s third, ringed thinner.', 2 * P, 140 + P, 11, 1.4);
+    N({ id: 'now', type: 'strip', about: 'Today: two of ten.', at: { x: 1.5 * P, z: -250, rot: -.02 }, params: { text: '2 OF 10', px: 150, sub: 'BAKED INTO HBM, TODAY', under: VOXC.salmon, lift: 8 } });
+    N({ id: 'next', type: 'strip', about: 'Next year: three.', at: { x: 2 * P + 420, z: 140 + P + 40, rot: .03 }, params: { text: '3 OF 10', px: 74, sub: 'NEXT YEAR', lift: 6 } });
+    return S.shot(O([SX + 170, 0, 170], 0, 60, 3450, 24), 'Still, SC12: two of ten trays, then three.');
+  },
+  // SC11: three trays for one. On the wall, three trays against one, the same cobalt trays: the count is the difference.
+  'lab@vox-three-one': () => {
+    const S = stillSet('cream', { back: 260, r: 80 }), { N, wall } = S;
+    [[-325, 344, -.12], [-250, 330, .02], [-175, 316, .14]].forEach(([x, y, rot], i) => wall({ id: `tray-c${i}`, type: 'tray', about: 'Three trays.', at: { sc: .72, rot }, ch: { chips: 1 } }, x, y, 4 + i * 16));
+    wall({ id: 'tray-1', type: 'tray', about: 'One cobalt tray.', at: { sc: .72, rot: -.03 }, ch: { chips: 1 } }, 345, 330, 4);
+    wall({ id: 'ratio', type: 'strip', about: 'Three for one.', at: { rot: -.02 }, params: { text: '3 : 1', px: 76, lift: 9 } }, 85, 336);
+    wall({ id: 'name-hbm', type: 'strip', about: 'HBM: three trays.', at: { rot: -.03 }, params: { text: '3 TRAYS', px: 30, sub: 'HBM', under: VOXC.salmon, lift: 6 } }, -250, 128);
+    wall({ id: 'name-ram', type: 'strip', about: 'Ordinary RAM: one tray.', at: { rot: .03 }, params: { text: '1 TRAY', px: 30, sub: 'ORDINARY RAM', lift: 6 } }, 345, 124);
+    return S.shot(O([SX + 5, 262, -100], 0, 5, 1330, 22), 'Still, SC11: three trays for one.');
+  },
+  // SC06: three makers left. A dark gridded board, the three ovens lit from within, each under its maker's flag; the
+  // makers that fell lie grey on the floor in front; the count on a strip with the marker band.
+  'lab@vox-three': () => {
+    const S = stillSet('dark', { back: 430, r: 130, pitch: 60 }), { N } = S, W = 380, model = modelOf('ram-oven');
+    [['samsung', -470], ['sk-hynix', 0], ['micron', 470]].forEach(([k, x]) => {
+      N({ id: `oven-${k}`, type: 'oven', about: `The ${k} oven.`, at: { x, z: -200 }, params: { w: W, ...(model && { model }) }, ch: { glow: .95, dial: .3 } });
+      N({ id: `flag-${k}`, type: 'flag', about: `${k}'s flag on its oven.`, at: { x, y: W * OVEN.H, z: -190 }, params: { logo: `${k}-logo`, w: 210, pin: 54 } });
+    });
+    [['nec-logo', '', -660, 190, 12], ['', 'MOSTEK', -420, 270, -16], ['toshiba-logo', '', -610, 350, 8], ['hitachi-logo', '', 420, 200, -12], ['qimonda-logo', '', 660, 260, 14], ['elpida-logo', '', 500, 350, -6]].forEach(([logo, word, x, z, yaw], i) =>
+      N({ id: `fell-${i}`, type: 'flag', about: `A maker that fell: ${logo || word}.`, at: { x, z, rot: yaw * Math.PI / 180 }, params: { logo, word, w: 170, pin: 84, fallYaw: 0 }, ch: { fall: .6 + (i % 3) * .05, grey: .65 } }));
+    N({ id: 'count', type: 'strip', about: 'The count.', at: { x: 0, y: 66, z: 330, rx: 1.32 }, params: { text: 'THREE LEFT', px: 62, band: 'ochre.500', paper: '#efe6d2', lift: 0 } });
+    return S.shot(O([SX, 250, -100], 0, 13, 2650, 21), 'Still, SC06: the three makers left.');
+  },
+  // SC15: Altman's words. A grey paper set: his cut-out print, a home PC with its memory lit, the quoted words as strips
+  // on the wall, the gauge at 5%.
+  'lab@vox-altman': () => {
+    const S = stillSet('grey', { back: 280, r: 90 }), { N, wall } = S;
+    N({ id: 'photo', type: 'photo', about: 'Sam Altman, 2019: a die-cut print.', at: { x: -235, z: -160 }, params: { photo: 'sam-altman-2019', cut: 'sam-altman-2019-cutout', w: 340, ratio: .978, caption: '2019 · TECHCRUNCH · CC BY 2.0' } });
+    wall({ id: 'q1', type: 'strip', about: 'His words, exactly.', at: { rot: .03 }, params: { text: 'QUITE TERRIBLE', px: 44, quote: 1, lift: 8 } }, 122, 432);
+    wall({ id: 'q2', type: 'strip', about: 'His words, exactly.', at: { rot: -.025 }, params: { text: '5% OF THE TIME', px: 27, under: VOXC.salmon, lift: 5 } }, 205, 352);
+    wall({ id: 'arrow', type: 'ink', about: 'From the words to the PC.', params: { pts: [[0, 0], [-46, 30], [-8, 74], [34, 66]], w: 4 } }, 112, 336);
+    N({ id: 'pc', type: 'pc', about: 'A home PC, its side off, its memory lit.', at: { x: 305, z: -70, rot: -1.02, sc: .74 }, params: { noPanel: 1 }, ch: { glow: 1, open: 1 } });
+    N({ id: 'gauge', type: 'gauge', about: "The PC's memory in use.", at: { x: 92, z: 70, rot: .1 }, params: { r: 58, show: '5%' }, ch: { v: .05 } });
+    N({ id: 'name', type: 'label', about: 'Who is speaking.', at: { x: -395, y: 430, z: -150 }, params: { text: 'SAM ALTMAN', sub: 'OPENAI · 29 OCT 2026', to: [110, -70, 20], px: 30 } });
+    return S.shot(O([SX + 5, 232, -90], 0, 5, 1480, 22), "Still, SC15: Altman's words.");
+  },
 };
 
 // ── writing and drawing ──
@@ -1125,6 +1466,31 @@ function words(scene) {
   const d = doc(), s = d.scenes.find(x => x.id === scene), C = chapter(s.chapter), W = voiceWords()[scene];
   console.log(`${scene} (chapter ${s.chapter}, ${C.sceneAt(scene).join(' → ')} s into it)`);
   console.log(W.map(w => `${(w.t - C.scenes[0].start).toFixed(2)} ${w.said}`).join('\n'));
+}
+// the collage stills that come on more than one ground
+// SC01: the price history as a clipping, the kit across its corner, the two prices as strips (the old one struck), each
+// price as a stack of coins
+function voxKit(kind) {
+    const S = stillSet(kind, { back: 3000, pitch: 20 }), { N } = S;
+    N({ id: 'clip', type: 'clip', about: 'What the kit has cost, a clipping.', at: { x: -122, z: -12, rot: -.05 }, params: { w: 236, d: 262, source: 'Retail price · US dollars', title: '32 GB DDR5 kit', points: [[0, .2], [.2, .21], [.38, .19], [.55, .27], [.66, .42], [.74, .4], [.84, .68], [.9, .64], [1, .95]], ticks: [[.12, 'AUG 2025', 1], [.88, 'NOV 2026', 1]], lift: 0 } });
+    N({ id: 'kit', type: 'kit', about: 'The kit of RAM.', at: { x: 72, y: 1.4, z: 96, rot: .3, sc: 1.32 } });
+    N({ id: 'was', type: 'strip', about: 'The old price, struck.', at: { x: 62, z: -118, rot: .04 }, params: { text: '$108', px: 21, sub: 'MID-2025', subCol: 'inkSoft', strike: 1, lift: 1.5 } });
+    N({ id: 'now', type: 'strip', about: "Today's price.", at: { x: 158, z: -42, rot: -.035 }, params: { text: '$450', px: 40, sub: 'TODAY', under: VOXC.salmon, lift: 2.5 } });
+    N({ id: 'arrow', type: 'ink', about: 'From the old price to the new.', at: { x: 112, z: -122 }, params: { pts: [[0, 0], [52, 2], [62, 34]], w: 5, col: kind === 'cream' ? 'ink' : VOXC.white } });
+    N({ id: 'coins-was', type: 'coins', about: '$108 in coins.', at: { x: 196, z: 122 }, params: { layout: 'stack', max: 30 }, ch: { n: 6 } });
+    N({ id: 'coins-now', type: 'coins', about: '$450 in coins.', at: { x: 246, z: 84 }, params: { layout: 'stack', max: 30 }, ch: { n: 25 } });
+    return S.shot(O([SX + 30, 0, 6], -3, 58, 800, 24), 'Still, SC01: the kit and its price as a flat-lay.');
+}
+// SC02: the share price as a clipping with its fall marked, the fall named on a strip, the plinth and the slab before a disc
+function voxIntel(kind) {
+    const S = stillSet(kind, { back: 260, r: 80 }), { N, wall } = S;
+    wall({ id: 'clip', type: 'clip', about: "Intel's share price, a clipping.", at: { rot: .035 }, params: { w: 470, d: 340, logo: 'intel-logo', source: 'NASDAQ: INTC · JUL – OCT 2026', title: 'Share price', points: [[0, .62], [.12, .64], [.24, .6], [.36, .66], [.48, .63], [.6, .67], [.7, .65], [.72, .2], [.82, .17], [.92, .18], [1, .16]], cliff: 6, ticks: [[.06, 'JUL'], [.33, 'AUG'], [.58, 'SEP'], [.74, 'OCT 30', 1]], lift: 3 } }, -265, 318);
+    wall({ id: 'strip', type: 'strip', about: 'The fall named.', at: { rot: -.03 }, params: { text: 'WORST DAY SINCE 1974', px: 31, sub: '30 OCT 2026', under: VOXC.salmon, lift: 7 } }, -215, 82);
+    wall({ id: 'arrow', type: 'ink', about: 'From the name to the cliff.', params: { pts: [[0, 0], [42, -44], [-6, -92]], w: 4.5, y: 4.6, col: kind === 'dark' ? VOXC.white : 'ink' } }, -45, 148);
+    N({ id: 'plinth', type: 'plinth', about: "Intel's pedestal.", at: { x: 255, z: 0, rot: .12 }, ch: { crack: 1 } });
+    N({ id: 'cpu-intel', type: 'cpu', about: "Intel's processor on it.", at: { x: 255, y: 244, z: 0, rot: .12 }, params: { kind: 'core', scale: 1.2 } });
+    N({ id: 'slab', type: 'slab', about: 'The slab, landed.', at: { x: 255, z: 0, rot: .12 }, ch: { drop: 1 } });
+    return S.shot(O([SX + 5, 222, -100], 0, 6, 1500, 22), "Still, SC02: Intel's crash as a collage.");
 }
 export { TAKES, chapter };
 

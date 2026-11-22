@@ -2,7 +2,8 @@
 // little tilted, a soft drop shadow down-right, a beige pushpin at its top, typewriter type. One line by default; rows
 // by params.lines (users, goal, latency, state). Held to the frame top right by the take (the engine has no overlay);
 // unlit and shadowless, its colours exact. params.w, params.d (mm, the card), params.px (type size), params.goal.
-// Channels: rows (rows shown, 0 → n), users, latency (ms), state (0 healthy), goal (0 → 1).
+// Channels: rows (rows shown, 0 → n), users, latency (ms), state (0 healthy), goal (0 → 1), served (0 → 1: the share of
+// the users answered, the row "SERVED 3/10"; '–' at none).
 function kindsOf(p) { return Array.isArray(p.texts) && p.texts.length ? p.texts.map(() => 'text') : Array.isArray(p.lines) && p.lines.length ? p.lines : ['users']; }
 function build(p) {
   const W = Number(p.w) || 300, D = Number(p.d) || 90, M = 16;
@@ -19,6 +20,7 @@ function build(p) {
       else if (kind === 'users') DS.text(c, `USERS: ${fmt(s?.users ?? 1)}`, x, y, px, { face: 'code', col: '#3a3631', base: 'middle' });
       else if (kind === 'goal') { const str = String(p.goal || ''), n = Math.round((s?.goal ?? 0) * str.length), gp = Math.min(px, (w - 2 * x) / Math.max(1, DS.textWidth(str, 1, { face: 'code' }))); DS.text(c, str.slice(0, n), x, y, gp, { face: 'code', col: 'rgba(78,72,66,.8)', base: 'middle' }); }
       else if (kind === 'latency') DS.text(c, `LATENCY: ${fmt(s?.latency ?? 35)} ms`, x, y, px, { face: 'code', col: '#3a3631', base: 'middle' });
+      else if (kind === 'served') DS.text(c, `SERVED: ${(s?.served ?? 1) > 0 ? `${fmt(s?.served ?? 1)}/${fmt(s?.users ?? 1)}` : '–'}`, x, y, px, { face: 'code', col: '#3a3631', base: 'middle' });
       else { const st = s?.state ?? 0; c.fillStyle = st ? COL.red : P.sage; c.beginPath(); c.arc(x + 9, y, 8, 0, 6.283); c.fill(); DS.text(c, st ? 'DOWN' : 'HEALTHY', x + 28, y, px, { face: 'code', col: '#3a3631', base: 'middle' }); }
       c.restore();
     });
@@ -46,23 +48,29 @@ function build(p) {
     // (the creator's comment 27: "better text UX patterns … hard to see there are 3 lines of different meaning") each
     // line a row of its own: its name small and grey in a left column, its value larger and dark in a right column,
     // a thin pencil rule between rows
-    const px = Number(p.px) || 26, rowsN = kinds.length, top = 24, step = (D - top - 8) / rowsN, x0 = 16, xv = W * .41;
+    const px = Number(p.px) || 26, rowsN = kinds.length, top = 16, step = (D - top - 8) / rowsN, x0 = 16, labK = Number(p.lab) || .74;
     const pair = (kind, i, s) => {
       if (Array.isArray(p.texts) && p.texts[i] != null) { const t = String(p.texts[i]), j = t.indexOf(':'); return j > 0 ? [t.slice(0, j), t.slice(j + 1).trim()] : ['', t]; }
       if (kind === 'users') return ['USERS', fmt(s?.users ?? 1)];
+      // (review comment 40) why the status turns healthy: every user who tried it was answered, counted as they are
+      if (kind === 'served') return ['SERVED', (s?.served ?? 1) > 0 ? `${fmt(s?.served ?? 1)}/${fmt(s?.users ?? 1)}` : '–'];
       if (kind === 'latency') return ['LATENCY', (s?.latency ?? 35) > 0 ? `${fmt(s?.latency ?? 35)} ms` : '–'];
       if (Array.isArray(p.states) && p.states.length) { const e = p.states[Math.max(0, Math.min(p.states.length - 1, Math.round(s?.state ?? 0)))]; return ['STATUS', String(Array.isArray(e) ? e[0] : e)]; }
       return ['STATUS', (s?.state ?? 0) ? 'DOWN' : 'HEALTHY'];
     };
+    // (review comment 40) params.lab: the names' size against the values' (default .74); params.fit: 1 puts the values
+    // just right of the widest name instead of at 0.41 of the card, so larger type still fits the card
+    const xv = p.fit ? x0 + Math.max(...kinds.map((kind, i) => DS.textWidth(pair(kind, i, { rows: 9, users: 1, served: 1, latency: 35, state: 0 })[0], px * labK, { font: 'pen', face: 'code' }))) + px * .8 : W * .41;
     const deskDraw = (c, w, h, s) => {
       c.fillStyle = '#f3efe5'; c.fillRect(0, 0, w, h);
       const k = s?.rows ?? 0;
       kinds.forEach((kind, i) => {
         const a = DS.clamp01(k - i); if (a <= 0) return; const y = top + step * (i + .5), [name, val] = pair(kind, i, s);
         c.save(); c.globalAlpha = a;
-        DS.text(c, name, x0, y + px * .06, px * .74, { font: 'pen', face: 'code', col: 'rgba(120,112,102,.95)', base: 'middle' });
+        DS.text(c, name, x0, y + px * .06, px * labK, { font: 'pen', face: 'code', col: 'rgba(120,112,102,.95)', base: 'middle' });
         const st0 = Array.isArray(p.states) && p.states.length ? p.states[Math.max(0, Math.min(p.states.length - 1, Math.round(s?.state ?? 0)))] : null;
-        const vx = xv + (kind === 'state' && (!st0 || (Array.isArray(st0) && st0[2])) ? px * 1.15 : 0);
+        // (review comment 42) a clear gap between the clay drop (spread up to 1.32 × its radius) and the status word
+        const vx = xv + (kind === 'state' && (!st0 || (Array.isArray(st0) && st0[2])) ? px * 1.75 : 0);
         // (scene 3 picture) a status word may carry a marker highlight behind it (OVERLOADED orange, CRASHING red)
         const hl = kind === 'state' && Array.isArray(p.states) && p.states.length ? (p.states[Math.max(0, Math.min(p.states.length - 1, Math.round(s?.state ?? 0)))] || [])[1] : null;
         if (hl) { c.save(); c.fillStyle = hl; c.globalAlpha = .5; c.fillRect(vx - px * .2, y - px * .55, DS.textWidth(val, px * 1.04, { font: 'pen', face: 'code' }) + px * .4, px * 1.1); c.restore(); }
@@ -75,7 +83,7 @@ function build(p) {
       for (let i = 0; i < w * h / 6; i++) { c.fillStyle = `rgba(243,239,229,${.15 + R() * .3})`; c.fillRect(R() * w, R() * h, .4 + R() * 1.2, .4 + R() * .8); }
       c.restore();
     };
-    const sheet = DS.print(W, D, deskDraw, { ppu: 7, lit: true, rough: .93, state: { rows: 0, users: 1, latency: 35, state: 0 } });
+    const sheet = DS.print(W, D, deskDraw, { ppu: 7, lit: true, rough: .93, state: { rows: 0, users: 1, latency: 35, served: 1, state: 0 } });
     // the paper bent: a soft arch across it, the lower right corner lifting
     const g = new THREE.PlaneGeometry(W, D, 28, 14); g.rotateX(-Math.PI / 2);
     const bend = (x, z) => { const u = x / W + .5, v = z / D + .5, cn = Math.max(0, (u - .62) / .38) * Math.max(0, (v - .5) / .5); return 1.6 * Math.sin(u * Math.PI) + 10 * cn * cn + 1.2 * (1 - u) * v; };
@@ -91,8 +99,10 @@ function build(p) {
     const prof = [[0, 0], [1.1, 0], [1.1, 3.2], [5.6, 3.6], [6.2, 4.6], [5.4, 5.6], [3.0, 6.6], [2.3, 9], [2.2, 13], [2.9, 15.4], [6.6, 16.6], [7.4, 17.6], [7.4, 19], [6.4, 19.9], [0, 20.2]].map(([r, y]) => new THREE.Vector2(r, y));
     const head = new THREE.Mesh(new THREE.LatheGeometry(prof, 36), pm); head.castShadow = true; pin.add(head);
     const needle = new THREE.Mesh(new THREE.CylinderGeometry(.55, .3, 4, 8), new THREE.MeshStandardMaterial({ color: '#9a9a9e', metalness: .8, roughness: .3 })); needle.position.y = 1; pin.add(needle);
-    const pz = -D / 2 + 13, pinY = bend(W * .05, pz) + 1.8; pin.position.set(W * .05, pinY, pz); pin.rotation.set(.3, 0, -.34); pin.scale.setScalar(1.25); o.add(DS.named(pin, 'hud-pin'));
-    const pinSh = COL.softShadow(30, 15, { round: 1, alpha: .6, blur: 3.4, off: 15, at: [W * .05, pz], bend: (x, z) => bend(x, z) + 1.95 }); o.add(DS.named(pinSh, 'hud-pin-shadow'));
+    // (review comment 42) the pin in the note's top left corner, in the margin above the first row's name, leaning away
+    // from the rows, so its head never sits on a value's last digit
+    const pxp = -W / 2 + 9, pz = -D / 2 + 6, pinY = bend(pxp, pz) + 1.8; pin.position.set(pxp, pinY, pz); pin.rotation.set(-.12, 0, -.3); pin.scale.setScalar(1.25); o.add(DS.named(pin, 'hud-pin'));
+    const pinSh = COL.softShadow(30, 15, { round: 1, alpha: .6, blur: 3.4, off: 8, at: [pxp, pz], bend: (x, z) => bend(x, z) + 1.95 }); o.add(DS.named(pinSh, 'hud-pin-shadow'));
     // the status dot (comment 26: "like a drop that falls and gets flatter, like it's half liquid"): a soft clay drop.
     // Channel drop (0 → 1): it falls from above; channel flat (0 → 1, may overshoot): it spreads into a low dome
     let ball = null, ballSh = null, by = 0, br = 0; const si = Array.isArray(p.states) && p.states.length && !p.states.some(e => Array.isArray(e) && e[2]) ? -1 : kinds.indexOf('state');
@@ -100,7 +110,7 @@ function build(p) {
     o.userData.k = { print: sheet, ball, ballSh, by, pin, pinSh, pinY, noteSh, desk: true };
     return o;
   }
-  const print = DS.print(W + 2 * M, D + 2 * M, draw, { ppu: 5, lit: false, state: { rows: 0, users: 1, latency: 35, state: 0, goal: 0 } });
+  const print = DS.print(W + 2 * M, D + 2 * M, draw, { ppu: 5, lit: false, state: { rows: 0, users: 1, latency: 35, served: 1, state: 0, goal: 0 } });
   print.castShadow = false; print.receiveShadow = false;
   print.renderOrder = 10;   // (frames) after the logo prints on tiles behind it, which showed through
   const o = new THREE.Group(); o.add(DS.named(print, 'hud'));
@@ -122,9 +132,9 @@ function build(p) {
 function update(o, p, ch) {
   if (o.userData.k.desk) {
     const k = o.userData.k; COL.keepOnDesk(k.noteSh, o);   // the note's shadow waits on the desk while the note falls
-    DS.reprint(k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0) });
+    DS.reprint(k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), served: Math.round(DS.clamp01(ch.served ?? 1) * Math.round(ch.users ?? 1)), state: Math.round(ch.state ?? 0) });
     const pn = DS.clamp01(ch.pin ?? 1); k.pin.visible = pn > 0; k.pin.position.y = k.pinY + (1 - pn) * 150; k.pinSh.visible = pn > .6; k.pinSh.material.opacity = DS.clamp01((pn - .6) / .4);
     if (k.ball) { const dr = DS.clamp01(ch.drop ?? 1), fl = Math.max(0, ch.flat ?? 1), r = Math.round(ch.state ?? 0), se = Array.isArray(p.states) && p.states.length ? p.states[Math.max(0, Math.min(p.states.length - 1, r))] : null; k.ball.material.color.set(se ? (typeof se[2] === 'string' ? se[2] : '#8fa385') : r ? '#a8503c' : '#8fa385'); k.ball.visible = dr > 0; k.ball.position.y = k.by + (1 - dr) * 110; const sy = 1 - .55 * fl, sx = 1 + .32 * fl; k.ball.scale.set(sx, Math.max(.2, sy), sx); k.ballSh.visible = dr > .5; k.ballSh.material.opacity = DS.clamp01((dr - .5) * 2); k.ballSh.scale.setScalar(.7 + .3 * Math.min(1, fl)); }
     return;
   }
-  if (o.userData.k.num) DS.reprint(o.userData.k.num, { users: Math.round(ch.users ?? 1) }); DS.reprint(o.userData.k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0), goal: Math.round(DS.clamp01(ch.goal ?? 0) * 20) / 20 }); }
+  if (o.userData.k.num) DS.reprint(o.userData.k.num, { users: Math.round(ch.users ?? 1) }); DS.reprint(o.userData.k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), served: Math.round(DS.clamp01(ch.served ?? 1) * Math.round(ch.users ?? 1)), state: Math.round(ch.state ?? 0), goal: Math.round(DS.clamp01(ch.goal ?? 0) * 20) / 20 }); }

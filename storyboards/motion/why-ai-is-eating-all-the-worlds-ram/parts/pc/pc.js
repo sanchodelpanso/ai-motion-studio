@@ -51,7 +51,7 @@ function build(p) {
   const psu = DS.box(W - 12, 70, D - 20, 'graphite.800', { bevel: 2 }); psu.position.set(0, 10, 0); shell.add(psu);
   // the glass side panel, tinted, leaning off
   const panel = DS.named(new THREE.Mesh(new ADD.RoundedBoxGeometry(6, H - 16, D - 16, 2, 2), new THREE.MeshPhysicalMaterial({ color: '#4a4e55', transparent: true, opacity: .32, roughness: .05, metalness: 0, clearcoat: 1, envMapIntensity: 1.3, depthWrite: false })), 'pc-panel');
-  g.add(panel);
+  g.add(panel); panel.visible = !Number(p.noPanel);   // (2026-11-16) a frontal still looks in through the open side: the leaning panel stood in the way
   o.userData.k = { g, glowM, panel, W, H, F };
   return o;
 }

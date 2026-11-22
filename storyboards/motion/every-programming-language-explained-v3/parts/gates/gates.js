@@ -16,9 +16,11 @@ const __gSwZ = (i) => -52.5 + i * 15, __gSWX = -104;
 const __gGATES = [['AND', -40, -42], ['XOR', -20, -14], ['AND', -40, 14], ['OR', -20, 42]];
 const __gUNITS = [['ADD', 82, -26], ['SUB', 82, 26]];
 const __gDISP = 124;
+// a channel value that may sit between two whole numbers: { v: the lower whole number, m: how far the tape has slid 0 → 1 }
+const __gNum = (x) => { if (!(x >= -.5)) return { v: -1, m: 0 }; const r = Math.round(x); return Math.abs(x - r) < .004 ? { v: r, m: 0 } : { v: Math.floor(x), m: Math.round((x - Math.floor(x)) * 24) / 24 }; };
 // studio finish (creator, 2026-11-14): a switch at rest is cobalt, the slab charcoal
-const __gON = '#ec6240', __gONHi = '#ff8a68', __gOFF = '#2c54c6', __gOFFHi = '#4d74e0', __gWIRE = '#8a6450';
-const __gSAGE = '#25282d', __gSAGESide = '#1d2024', __gCREAM = '#f1e9d3', __gCREAMSide = '#d9ccad', __gGOLD = '#bf9a55', __gGOLDSide = '#977a45';
+const __gON = P.signal, __gONHi = '#ff8a68', __gOFF = P.blue, __gOFFHi = '#4d74e0', __gWIRE = '#8a6450';
+const __gSAGE = P.ink, __gSAGESide = P.board, __gCREAM = '#f1e9d3', __gCREAMSide = '#d9ccad', __gGOLD = '#bf9a55', __gGOLDSide = '#977a45';
 // the slab is the look's black PCB (pcbTop, pcbSide, pcbFingers, pcbParts: one board for every scene, the creator's
 // third ask, 2026-11-14); the lit path's light falls on the glossy black under it (__gSpill)
 const __gGlassM = () => __shared('gGlassM', () => new THREE.MeshStandardMaterial({ color: '#f7fafb', roughness: .04, metalness: 0, transparent: true, opacity: .045, envMapIntensity: .7, depthWrite: false }));
@@ -47,12 +49,18 @@ function __gTrace(pts, w, t, material) {
     const m = new THREE.Mesh(unit, material); m.position.copy(a);
     m.quaternion.setFromUnitVectors(X, b.clone().sub(a).normalize());
     m.scale.set(len + w * .5, t, w); m.castShadow = false; m.receiveShadow = true;
-    g.add(m); segs.push({ m, len, from: L }); L += len;
+    g.add(m); segs.push({ m, len, from: L, a, dir: b.clone().sub(a).normalize() }); L += len;
   }
-  const draw = (k) => {
+  // drawn from its start as k goes 0 → 1; with k0 > 0 the trace is lit only from k0 to k (a pulse with a tail, as the
+  // result's feedback runs back along the board)
+  const draw = (k, k0 = 0) => {
     out.k = k;
-    const reach = Math.max(0, Math.min(1, k)) * L;
-    for (const s of segs) { const f = Math.max(0, Math.min(1, (reach - s.from) / s.len)); s.m.visible = f > 0; s.m.scale.x = Math.max(1e-4, f * s.len + (f >= 1 ? w * .5 : 0)); }
+    const reach = Math.max(0, Math.min(1, k)) * L, r0 = Math.max(0, Math.min(1, k0)) * L;
+    for (const s of segs) {
+      const f = Math.max(0, Math.min(1, (reach - s.from) / s.len)), f0 = Math.max(0, Math.min(1, (r0 - s.from) / s.len));
+      s.m.visible = f > f0 + 1e-6; s.m.position.copy(s.a).addScaledVector(s.dir, f0 * s.len);
+      s.m.scale.x = Math.max(1e-4, (f - f0) * s.len + (f >= 1 && f0 <= 0 ? w * .5 : 0));
+    }
   };
   const out = { g, draw, L, pts, k: 0 }; return out;
 }
@@ -102,13 +110,19 @@ function build(p) {
   const coreG = __shared('gCore', () => new THREE.CylinderGeometry(3.5, 3.5, 7.6, 28).translate(0, 3.8, 0));
   for (let i = 0; i < 8; i++) {
     const s = new THREE.Group(); s.position.set(__gSWX, 30, __gSwZ(i)); g.add(s);
-    const plinth = rbox(11.5, 2.6, 12, '#121316', { r: 1.2, bevel: .4 }); s.add(plinth); // (comment 292: near black, so the glass over it shows black, not a grey body)
+    const plinth = rbox(11.5, 2.6, 12, P.boardSide, { r: 1.2, bevel: .4 }); s.add(plinth); // (comment 292: near black, so the glass over it shows black, not a grey body)
     const glass = new THREE.Mesh(glassG, __gGlassM()); glass.position.y = 2.6; glass.userData.flat = true; glass.renderOrder = 5; s.add(glass);
     // (comment 292) clear glass: barely a body, the black board through it; a bright rim on its top edge and one
     // specular streak down its side toward the key, so it reads as glass and not as a grey rod
-    if (!U.rimM) { U.rimM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .75, depthWrite: false }); U.streakM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .5, depthWrite: false, side: THREE.DoubleSide }); }
-    const rim = new THREE.Mesh(__shared('gRim', () => new THREE.TorusGeometry(4.7, .2, 6, 40)), U.rimM); rim.rotation.x = -Math.PI / 2; rim.position.y = 12.6; rim.userData.flat = true; rim.renderOrder = 6; s.add(rim);
-    const rimB = new THREE.Mesh(__shared('gRimB', () => new THREE.TorusGeometry(4.7, .14, 6, 40)), U.rimM); rimB.rotation.x = -Math.PI / 2; rimB.position.y = 2.75; rimB.userData.flat = true; rimB.renderOrder = 6; s.add(rimB);
+    if (!U.rimM) { U.rimM = new THREE.MeshBasicMaterial({ color: P.crease, transparent: true, opacity: .75, depthWrite: false }); U.streakM = new THREE.MeshBasicMaterial({ color: P.crease, transparent: true, opacity: .5, depthWrite: false, side: THREE.DoubleSide }); }
+    // (review 455) the rims are thin specular edges off the bevel, not outlines: bright on the side toward the key (where
+    // the streak runs), fading to nothing round the far side; the base rim barely there
+    if (!U.rimSpec) U.rimSpec = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    const specRim = (key, tube, peak) => __shared(key, () => { const t = new THREE.TorusGeometry(4.72, tube, 6, 64), pos = t.attributes.position, col = []; const u0 = -2.36;
+      for (let k = 0; k < pos.count; k++) { const u = Math.atan2(pos.getY(k), pos.getX(k)), f = Math.pow(Math.max(0, Math.cos(u - u0)), 2.2) * peak; col.push(f, f, f * .98); }
+      t.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return t; });
+    const rim = new THREE.Mesh(specRim('gRimSpec', .1, .85), U.rimSpec); rim.rotation.x = -Math.PI / 2; rim.position.y = 12.6; rim.userData.flat = true; rim.renderOrder = 6; s.add(rim);
+    const rimB = new THREE.Mesh(specRim('gRimSpecB', .07, .18), U.rimSpec); rimB.rotation.x = -Math.PI / 2; rimB.position.y = 2.75; rimB.userData.flat = true; rimB.renderOrder = 6; s.add(rimB);
     const streak = new THREE.Mesh(__shared('gStreak', () => new THREE.CylinderGeometry(4.78, 4.78, 8.4, 8, 1, true, -.95, .32).translate(0, 7.6, 0)), U.streakM); streak.userData.flat = true; streak.renderOrder = 6; s.add(streak);
     // off is the glass alone, empty (comment 222)
     if (!U.coreM) { U.coreM = glow(__gON).clone(); U.coreM.transparent = true; U.haloM = glow(__gONHi, .45).clone(); }
@@ -143,14 +157,17 @@ function build(p) {
   }
   // the display: a dark bar at the end of the flow, RESULT and the LED digits on its face
   const disp = new THREE.Group(); disp.position.set(__gDISP, 12, 0); g.add(disp);
-  disp.add(rbox(12, 26, 112, '#2f3337', { r: 1.4, bevel: .5, side: '#24272a' }));
+  disp.add(rbox(12, 26, 112, P.caseSide, { r: 1.4, bevel: .5, side: P.ink }));
   const screen = __gFace(104, 20, (c, w, h, s) => {
-    c.fillStyle = '#17191b'; rr(c, 0, 0, w, h, 1.6); c.fill();
-    txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: s && s.v >= 0 ? '#ff7b4f' : '#5a3326', base: 'middle', track: .12 });
+    c.fillStyle = P.boardSide; rr(c, 0, 0, w, h, 1.6); c.fill();
+    // (review 456) unlit: smoky grey etched in the glass, never a dull red; (review 644) it lights as the value lands, k 0 → 1
+    const rk = s && s.v >= 0 ? (s.k ?? 1) : 0;
+    txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: '#44474c', base: 'middle', track: .12 });
+    if (rk > 0) { c.save(); c.globalAlpha = rk; txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: '#ff7b4f', base: 'middle', track: .12 }); c.restore(); }
     // the digits' recess: the unlit segments faint, the value bright
     c.fillStyle = '#0d0e0f'; rr(c, w - 44, 2.5, 40, h - 5, 1.2); c.fill();
-    txt(c, '88', w - 6, h / 2 + .6, 15, { font: 'mono', weight: 500, col: '#3a221b', align: 'right', base: 'middle' });
-    if (s && s.v >= 0) txt(c, String(s.v), w - 6, h / 2 + .6, 15, { font: 'mono', weight: 500, col: '#ff6a3d', align: 'right', base: 'middle' });
+    // (comment 362) unlit, the recess is blank dark glass: no faint 88 to misread as a result
+    if (rk > 0) { c.save(); c.globalAlpha = rk; txt(c, String(s.v), w - 6, h / 2 + .6, 15, { font: 'mono', weight: 500, col: P.signal, align: 'right', base: 'middle' }); c.restore(); }
   }, { v: -1 });
   screen.position.set(6.06, 13, 0); disp.add(screen); U.screen = screen.userData.print; U.disp = disp;
   // the values' flags: a post and a small card by the gates (A by the first pair, B by the second), turned to the view
@@ -171,19 +188,24 @@ function build(p) {
     // the leader, set each frame from the ring to the floating tag
     const lead = over(rod([0, 0, 0], [0, 1, 0], .35, P.ink)); f.add(lead);
     const tag = new THREE.Group(); tag.position.set(ox, oy, oz); f.add(tag);
-    const home = new THREE.Vector3(ox, oy, oz), seed = labelSeed(nm + inCpu), __fR = new THREE.Vector3(), __fU = new THREE.Vector3(), __fY = new THREE.Vector3(0, 1, 0), __fD = new THREE.Vector3();
+    const home = new THREE.Vector3(ox, oy, oz), seed = labelSeed(nm + inCpu), __fR = new THREE.Vector3(), __fU = new THREE.Vector3(), __fY = new THREE.Vector3(0, 1, 0), __fD = new THREE.Vector3(), __fH = new THREE.Vector3();
     const hold = new THREE.Group(); tag.add(hold);
     const face = ink(FW, FH, (c, w, h, s) => {
       const BH = h * .84, y0 = (h - BH) / 2;
       tagLabel(c, 1.5, y0, w - 3, BH);
       txt(c, nm, 5.5, h / 2 + .3, h * .42, { font: 'cond', weight: 500, col: TAG_INK, base: 'middle', track: .02 });
-      txt(c, s && s.v >= 0 ? String(s.v) : '', w - 5.5, h / 2 + .6, h * .5, { font: 'cond', weight: 500, col: TAG_INK, align: 'right', base: 'middle' });
+      // (review 642) a changing number is a tape: the old value slides out below, the new one in from above, inside the box
+      if (s && s.v >= 0) {
+        const m = s.m || 0, nu = (v, dy) => txt(c, String(v), w - 5.5, h / 2 + .6 + dy, h * .5, { font: 'cond', weight: 500, col: TAG_INK, align: 'right', base: 'middle' });
+        if (m <= 0) nu(s.v, 0);
+        else { c.save(); c.beginPath(); c.rect(w * .35, y0 + 1.5, w * .65 - 3, BH - 3); c.clip(); nu(s.v, m * BH); nu(s.v + 1, -(1 - m) * BH); c.restore(); }
+      }
     }, { ppu: 24, lit: false, flat: false, state: { v: -1 } });
     face.material.depthTest = false; face.material.depthWrite = false; face.material.transparent = true; face.renderOrder = 41; face.castShadow = false; face.userData.flat = true;
     face.rotation.x = Math.PI / 2; hold.add(face);
     // the leader's end: a small hollow ring (the creator's label picture)
-    const dotM = over(new THREE.Mesh(__shared('gRing', () => new THREE.RingGeometry(1.0, 1.6, 28)), new THREE.MeshBasicMaterial({ color: '#34363a' }))); f.add(dotM);
-    { const fill = over(new THREE.Mesh(__shared('gRingIn', () => new THREE.CircleGeometry(1.02, 28)), new THREE.MeshBasicMaterial({ color: '#f6f4ee' }))); fill.renderOrder = 41; dotM.add(fill); }
+    const dotM = over(new THREE.Mesh(__shared('gRing', () => new THREE.RingGeometry(1.0, 1.6, 28)), new THREE.MeshBasicMaterial({ color: P.batterySide }))); f.add(dotM);
+    { const fill = over(new THREE.Mesh(__shared('gRingIn', () => new THREE.CircleGeometry(1.02, 28)), new THREE.MeshBasicMaterial({ color: P.card }))); fill.renderOrder = 41; dotM.add(fill); }
     const __fV = new THREE.Vector3();
     const sync = (cam) => {
       f.updateWorldMatrix(true, false); f.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion);
@@ -191,8 +213,10 @@ function build(p) {
       { const hv = tag.getWorldPosition(new THREE.Vector3()), fs = f.getWorldScale(new THREE.Vector3()).x || 1;
         const pf = (cam.isOrthographicCamera ? 900 * cam.zoom / (cam.top - cam.bottom) : 900 / (2 * Math.max(1e-3, -hv.applyMatrix4(cam.matrixWorldInverse).z) * Math.tan(cam.fov * Math.PI / 360))) * fs;
         // the slow swing (the look's labelSwing): on a circular arc round the ring, the leader keeping its length
-        const vx = home.dot(__fR), vy = home.dot(__fU), [nx, ny] = labelSwing(vx, vy, pf, U.t, seed);
-        tag.position.copy(home).addScaledVector(__fR, nx - vx).addScaledVector(__fU, ny - vy);
+        // (review 643) coming in, the tag slides out from the ring it points to to its place beside the lane
+        const hs = __fH.copy(home).multiplyScalar(.25 + .75 * (tag.userData.sl ?? 1));
+        const vx = hs.dot(__fR), vy = hs.dot(__fU), [nx, ny] = labelSwing(vx, vy, pf, U.t, seed);
+        tag.position.copy(hs).addScaledVector(__fR, nx - vx).addScaledVector(__fU, ny - vy);
         // the leader and its ring keep their width on the screen however close the camera is (comment 233): about 1.4 px
         // across, the ring about 4.4 px round
         const th = .7 / pf / .35, L = tag.position.length(); lead.position.set(0, 0, 0); lead.scale.set(th, Math.max(1e-4, L), th); dotM.scale.setScalar(4.4 / pf / 1.6); if (L > 1e-6) lead.quaternion.setFromUnitVectors(__fY, __fD.copy(tag.position).normalize()); lead.updateMatrixWorld(); }
@@ -225,6 +249,19 @@ function build(p) {
       route('out' + u, [[ux + 13.5, lu], [__gDISP - 6.5, lu]]);
     }
   });
+  // (review 642) the result fed back: a return wire along the board's far edge from RESULT to input A's lane (only when the
+  // take asks for it: params.feedback); a pulse of light runs along it on channel fb 0 → 1, a light riding its head
+  if (p.feedback) {
+    // the wire leaves RESULT over the top of its display, drops off its far end and runs back along the board's far edge
+    // to the lane of input A; the copper under it lies on the board only
+    const fbBoard = [[112, -61.2], [-58, -61.2], [-58, -46.4]], lifted = __gLift(fbBoard, .5);
+    const hotPts = [[124, 39, -44], [124, 39, -59.5], [124, 12.9, -59.5], [118, 12.9, -61.2], ...lifted];
+    const idle = __gTrace(__gLift(fbBoard, .18), .9, .3, wIdle); g.add(idle.g); idle.draw(1);
+    const hot = __gTrace(hotPts, 2.1, .5, wHot); g.add(hot.g); hot.draw(0);
+    U.fb = hot; U.fbLamp = new THREE.PointLight(P.signal, 0, 30, 2); U.fbLamp.castShadow = false; g.add(U.fbLamp);
+    // a small dot of light at the pulse's head (signals are dots of light)
+    U.fbDot = new THREE.Mesh(__shared('gFbDot', () => new THREE.SphereGeometry(1.9, 16, 12)), glow(P.signal)); U.fbDot.castShadow = false; U.fbDot.userData.flat = true; U.fbDot.visible = false; g.add(U.fbDot);
+  }
   // small parts on each tier, as on a real board: clear of the traces, the switches, the gates, the chips, the display
   // and the fingers
   const near = (x, z, r) => {
@@ -233,6 +270,7 @@ function build(p) {
     for (const [, gx, gz] of __gGATES) if (Math.abs(x - gx + 4) < 16 && Math.abs(z - gz) < 12) return true;
     for (const [, ux, uz] of __gUNITS) if (Math.abs(x - ux) < 18 && Math.abs(z - uz) < 18) return true;
     if (x > __gDISP - 12) return true;
+    if (p.feedback && z < -__gW / 2 + 9) return true;
     for (const pts of U.routes) for (let i = 1; i < pts.length; i++) {
       const [ax, az] = pts[i - 1], [bx, bz] = pts[i], dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1;
       const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2)), ex = ax + dx * t - x, ez = az + dz * t - z;
@@ -244,6 +282,18 @@ function build(p) {
     const parts = pcbParts(x1 - x0 - 4, __gW - 4, 3.2, 31 + i, (x, z) => !near(x + (x0 + x1) / 2, z, 2.2), 70);
     parts.position.set((x0 + x1) / 2, h, 0); g.add(parts); U.tierParts = (U.tierParts || []).concat([parts]);
   });
+  // (review 646) the two lamps that flip are marked as the cause: a thin light ring at the base and at the rim of each
+  // (the look's highlight outline, P.memoryInk), shown while channel flip is up
+  U.rings = [];
+  if (!U.ringM) U.ringM = new THREE.MeshBasicMaterial({ color: P.memoryInk, transparent: true, opacity: 0, depthWrite: false, fog: false });
+  for (const i of [2, 4]) {
+    const grp = new THREE.Group(); U.sw[i].s.add(grp);
+    for (const [y, r] of [[2.9, 5.7], [12.4, 5.3]]) {
+      const ring = new THREE.Mesh(__shared('gFlipRing' + r, () => new THREE.TorusGeometry(r, .17, 6, 48)), U.ringM); ring.rotation.x = Math.PI / 2; ring.position.y = y;
+      ring.renderOrder = 8; ring.userData.flat = true; ring.castShadow = false; grp.add(ring);
+    }
+    grp.visible = false; U.rings.push(grp);
+  }
   // the curved arrows over the two switches that flip: an arch along the flow and a head pointing down
   for (const i of [2, 4]) {
     const a = new THREE.Group(); a.position.set(__gSWX, 30 + 11, __gSwZ(i)); g.add(a);
@@ -263,12 +313,13 @@ function build(p) {
     const dim = (x0, z0, x1, z1, ox, oz, label) => {
       // extension lines from the part, the dimension line with its ticks, the figure in its middle along it
       c.beginPath(); c.moveTo(X(x0), Z(z0)); c.lineTo(X(x0 + ox * 1.25), Z(z0 + oz * 1.25)); c.moveTo(X(x1), Z(z1)); c.lineTo(X(x1 + ox * 1.25), Z(z1 + oz * 1.25)); c.stroke();
-      const ax = X(x0 + ox), az = Z(z0 + oz), bx = X(x1 + ox), bz = Z(z1 + oz), ang = Math.atan2(bz - az, bx - ax);
-      c.beginPath(); c.moveTo(ax, az); c.lineTo(bx, bz); c.stroke(); tick(ax, az, ang); tick(bx, bz, ang);
-      c.save(); c.translate((ax + bx) / 2, (az + bz) / 2); c.rotate(ang);
-      const tw = txt(c, label, 0, 0, 4.6, { font: 'cond', weight: 600, col: 'rgba(0,0,0,0)', track: .04 });
-      c.fillStyle = 'rgba(239,232,212,1)'; c.fillRect(-tw / 2 - 1.5, -3, tw + 3, 6);
-      txt(c, label, 0, .2, 4.6, { font: 'cond', weight: 600, col: P.ink, align: 'center', base: 'middle', track: .04 }); c.restore();
+      const ax = X(x0 + ox), az = Z(z0 + oz), bx = X(x1 + ox), bz = Z(z1 + oz), ang = Math.atan2(bz - az, bx - ax), L = Math.hypot(bx - ax, bz - az);
+      // (review 457) the line breaks round its figure, technical-drawing style, the figure as large as the gate words
+      const SZ = 6.4; c.save(); c.font = `700 ${SZ}px ${TYPE.cond}`; const tw = c.measureText(label).width + label.length * SZ * .04; c.restore();
+      const gap = tw / 2 + 2.6, ux = (bx - ax) / L, uz = (bz - az) / L, mx = (ax + bx) / 2, mz = (az + bz) / 2;
+      c.beginPath(); c.moveTo(ax, az); c.lineTo(mx - ux * gap, mz - uz * gap); c.moveTo(mx + ux * gap, mz + uz * gap); c.lineTo(bx, bz); c.stroke(); tick(ax, az, ang); tick(bx, bz, ang);
+      c.save(); c.translate(mx, mz); c.rotate(ang);
+      txt(c, label, 0, .3, SZ, { font: 'cond', weight: 700, col: P.ink, align: 'center', base: 'middle', track: .04 }); c.restore();
     };
     dim(-130, 65, 130, 65, 0, 20, '38 µm');
     // drawn from the far end to the near one, so its figure reads upright from the view (creator, comment 194)
@@ -305,9 +356,22 @@ function update(g, p, ch, x) {
   // rattle (creator, 2026-11-13, comment 196: "only add, to show how quickly we increment"): while it runs the path stays
   // on ADD, A counts up one a step (the switches show its bits), B stays 1 and RESULT ticks A + 1; at 0 or 1 the other
   // channels hold
-  const rt = Number.isFinite(ch.rattle) ? ch.rattle : 0, rOn = rt > .001 && rt < .999, step = Math.floor(rt * 34), rA = 42 + step;
-  const path = rOn ? 3 : Math.max(0, Math.min(3, ch.path ?? 0)), op = rOn ? 0 : (ch.op ?? 0) > .5 ? 1 : 0, pat = Math.max(0, Math.min(1, ch.pat ?? 0));
-  const swv = (i) => rOn ? (rA >> (7 - i)) & 1 : __gP0[i] + (__gP1[i] - __gP0[i]) * pat;
+  // (comment 363) the race shows no numbers: the switches flicker through patterns faster and faster into a blur (the
+  // step count grows with the square of the time), the path stays on ADD, and A, B and RESULT hold what the channels set
+  const rt = Number.isFinite(ch.rattle) ? ch.rattle : 0, rOn = rt > .001 && rt < .999, step = Math.floor(rt * rt * 150), rA = ((step + 1) * 2654435761) >>> 0;
+  // hand 0 → 1 (comment 364): after the race, the switches go empty and are set slowly, one at a time, to the pattern;
+  // the lit path drains as they empty and opens again once the last is set
+  const hd = Number.isFinite(ch.hand) ? Math.max(0, Math.min(1, ch.hand)) : 0, hOn = !rOn && hd > 0 && hd < 1;
+  const pathK = hOn ? (hd < .12 ? 1 - hd / .12 : hd > .85 ? (hd - .85) / .15 : 0) : 1;
+  const path = rOn ? 3 : Math.max(0, Math.min(3, ch.path ?? 0)) * pathK, op = rOn || (hOn && hd < .5) ? 0 : (ch.op ?? 0) > .5 ? 1 : 0, pat = Math.max(0, Math.min(1, ch.pat ?? 0));
+  const swPat = (i) => __gP0[i] + (__gP1[i] - __gP0[i]) * pat;
+  const onIdx = [0, 1, 2, 3, 4, 5, 6, 7].filter(i => swPat(i) > .5);
+  const swv = (i) => {
+    if (rOn) return (rA >> ((i * 3) % 29)) & 1;
+    if (!hOn) return swPat(i);
+    const j = onIdx.indexOf(i); if (j < 0) return 0;
+    const t0 = .14 + (j + .5) / onIdx.length * .66; return Math.max(0, Math.min(1, (hd - t0) / .07));
+  };
   const f1 = Math.min(1, path), f2 = Math.max(0, Math.min(1, path - 1)), f3 = Math.max(0, Math.min(1, path - 2));
   // (comment 259) lit 1 → 0 fades the ALU's glow out: the switches' cores to empty glass, the lit traces back to gold
   const litK = rOn ? 1 : (Number.isFinite(ch.lit) ? Math.max(0, Math.min(1, ch.lit)) : 1);
@@ -351,17 +415,33 @@ function update(g, p, ch, x) {
       const [a, b, len] = at, f = Math.min(1, s / len); l.position.set(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f + 1.8, a[2] + (b[2] - a[2]) * f);
       l.intensity = I * Math.min(1, total / (n * 14)) * litK;
     }); }
-  const va = rOn ? rA : Math.round(ch.a ?? -1), vb = rOn ? 1 : Math.round(ch.b ?? -1), vr = rOn ? rA + 1 : Math.round(ch.res ?? -1);
+  const na = __gNum(ch.a ?? -1), nb = __gNum(ch.b ?? -1), vr = Math.round(ch.res ?? -1);
   const inCpu = (ch.cpu ?? 0) > .5, FS = inCpu ? U.flagsC : U.flags;
   for (const f of inCpu ? U.flags : U.flagsC) f.f.visible = false;
   // (comment 261) tags 0 → 1 fades A and B in (and back out), each growing a little as it comes, on its slow swing
-  const tg = rOn ? 1 : (Number.isFinite(ch.tags) ? Math.max(0, Math.min(1, ch.tags)) : 1), te = ease(tg);
-  [[FS[0], va], [FS[1], vb]].forEach(([f, v]) => { f.f.visible = v >= 0 && b > .99 && tg > .002; reink(f.face, { v }); f.tag.userData.k = .82 + .18 * te;
-    for (const [m, o] of f.fade) { m.transparent = true; m.opacity = o * te; } });
-  reink(U.screen, { v: b > .7 ? vr : -1 });
+  const tg = Number.isFinite(ch.tags) ? Math.max(0, Math.min(1, ch.tags)) : 1, te = ease(tg);
+  // (review 643) tag A and tag B each come in on their own channel (tagA, tagB), sliding out from their rings
+  const tkA = Number.isFinite(ch.tagA) ? Math.max(0, Math.min(1, ch.tagA)) : 1, tkB = Number.isFinite(ch.tagB) ? Math.max(0, Math.min(1, ch.tagB)) : 1;
+  [[FS[0], na, tkA], [FS[1], nb, tkB]].forEach(([f, n, tk]) => { const e = ease(tg * tk);
+    f.f.visible = n.v >= 0 && b > .99 && tg * tk > .002; reink(f.face, n); f.tag.userData.k = .82 + .18 * e; f.tag.userData.sl = e;
+    for (const [m, o] of f.fade) { m.transparent = true; m.opacity = o * e; } });
+  // (review 644) RESULT's label and digits light as the value lands (resk 0 → 1)
+  reink(U.screen, { v: b > .7 ? vr : -1, k: Math.round(Math.max(0, Math.min(1, Number.isFinite(ch.resk) ? ch.resk : 1)) * 24) / 24 });
   const fl = Math.max(0, Math.min(1, ch.flip ?? 0));
   // no arrows over the flipped switches (creator, comment 234): the switches themselves show the flip
-  for (const a of U.arrows) a.visible = false; void fl;
+  for (const a of U.arrows) a.visible = false;
+  // (review 646) the rings round the two lamps that flip fade in with flip and out with it
+  if (U.ringM) U.ringM.opacity = .9 * ease(fl) * litK;
+  for (const r of U.rings || []) { r.visible = fl > .01 && litK > .01; r.scale.setScalar(1.12 - .12 * ease(fl)); }
+  // (review 642) the feedback pulse: a short lit stretch with a tail runs from RESULT back to A's lane
+  if (U.fb) {
+    const fbk = Math.max(0, Math.min(1, Number.isFinite(ch.fb) ? ch.fb : 0)), head = Math.min(1, fbk * 1.3), tail = Math.max(0, fbk * 1.3 - .3), on = fbk > .001 && fbk < .999 && litK > .002;
+    U.fb.g.visible = on; U.fb.draw(head, tail);
+    if (U.fbLamp) { if (on) { let d = head * U.fb.L; const P3 = U.fb.pts; let q = P3[P3.length - 1];
+        for (let i = 1; i < P3.length; i++) { const a = P3[i - 1], bb = P3[i], l = Math.hypot(bb[0] - a[0], bb[1] - a[1], bb[2] - a[2]); if (d <= l || i === P3.length - 1) { const t = l > 1e-6 ? Math.min(1, d / l) : 0; q = [a[0] + (bb[0] - a[0]) * t, a[1] + (bb[1] - a[1]) * t, a[2] + (bb[2] - a[2]) * t]; break; } d -= l; }
+        U.fbLamp.position.set(q[0], q[1] + 1.8, q[2]); U.fbLamp.intensity = (TUNE.lampI ?? 150) * .8 * litK; if (U.fbDot) U.fbDot.position.set(q[0], q[1] + .4, q[2]); } else U.fbLamp.intensity = 0; }
+    if (U.fbDot) U.fbDot.visible = on;
+  }
   // in the CPU diagram no chip-scale dimension lines (comment 211: they overlapped the ALU's name)
   U.paper.visible = b > .5 && !inCpu;
 }

@@ -1,0 +1,18 @@
+{
+ "$name": "arrow3d",
+ "about": "A chunky coral arrow along a smooth path in its own upright plane, a 3D head at its tip, optionally a thin black line along it.",
+ "size": [200,60],
+ "params": {
+  "pts": {"kind":"list","default":[[0,0],[200,0]],"about":"[[x, y]] mm"},
+  "w": {"kind":"number","default":26,"about":"the band, mm"},
+  "depth": {"kind":"number","default":7,"about":"thickness"},
+  "head": {"kind":"number","default":0,"about":"the head's length"},
+  "headW": {"kind":"number","default":0,"about":"the head's width"},
+  "core": {"kind":"number","default":0,"about":"a black line along its middle, mm"},
+  "col": {"kind":"text","default":"","about":"its colour"},
+  "sharp": {"kind":"number","default":0,"about":"1: the path's corners kept"}
+ },
+ "channels": {"grow":{"kind":"number","default":1,"about":"drawn out from its tail, 0 → 1"}},
+ "code": {"file":"parts/arrow3d/arrow3d.js"},
+ "made": {"by":"hand","at":1794858649567}
+}

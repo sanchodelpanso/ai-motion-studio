@@ -9,13 +9,14 @@
 // traces on the paper draw out (the input from `from`, the output to `to`); read 0 → 1 the call rides in and lands on
 // CALL; check 0 → 1 the rides to the rules and their ticks, one after the other; unfold 0 → 1 the ride to AS C and its
 // tape (CALL and CHECK go idle); out 0 → 1 the plain C rides out along the output to the C card.
-const __vsK = { LT: '#e6e8ec', LTS: '#8a9098', LED: '#ff6a3d', GRN: '#2fbf71', PAPER: '#e0dfdb', TAPE: '#2a2c30' };
+const __vsK = { LT: P.memoryInk, LTS: P.siliconTop, LED: P.signal, GRN: P.right, PAPER: P.glass, TAPE: P.ink };
 const __vsW = 460, __vsD = 200, __vsPW = 430, __vsPD = 180, __vsTOP = 20.1;
 const __vsU = (u) => -__vsPW / 2 + 2 + u, __vsV = (v) => -__vsPD / 2 + 2 + v;
 // pockets in print units: CALL, the two rules and their ticks, AS C
-const __vsCALL = { x: 18, y: 38, w: 176, h: 30 }, __vsRULES = [{ x: 18, y: 96, w: 140, h: 28, v: 'count', why: 'only via like()' }, { x: 18, y: 134, w: 140, h: 28, v: 'like()', why: '' }];
-const __vsTICK = (r) => ({ x: r.x + r.w + 8, y: r.y, w: 28, h: r.h }), __vsASC = { x: 220, y: 96, w: 196, h: 30 };
-const __vsCALLV = 'video.like();', __vsASCV = 'add(&video.count, 1);', __vsBADV = 'video.count = 0;', __vsRED = '#e0343f';
+// (comment 386) CHECK judges the lines, one row each, both verdicts held: the forbidden write refused, the call through like() passed
+const __vsCALL = { x: 18, y: 38, w: 176, h: 30 }, __vsRULES = [{ x: 18, y: 96, w: 156, h: 28, v: 'video.count = 0;' }, { x: 18, y: 134, w: 156, h: 28, v: 'like() → count' }];
+const __vsTICK = (r) => ({ x: r.x + r.w + 8, y: r.y, w: 28, h: r.h }), __vsASC = { x: 232, y: 96, w: 188, h: 30 };
+const __vsCALLV = 'video.like();', __vsASCV = 'add(&video.count, 1);', __vsBADV = 'video.count = 0;', __vsRED = P.wrong;
 function __vsC(v) { return Math.max(0, Math.min(1, v)); }
 function __vsWn(v, a, b) { return __vsC((v - a) / (b - a)); }
 function __vsE(k) { const t = __vsC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -61,7 +62,10 @@ function __vsLight(R, k, fade) {
 // a tape on a pocket's floor: white with black ink while live, dark with grey ink when idle; a value slides in from above
 function __vsTape(c, W, H, s) {
   s = s || {}; const r = Math.min(W, H) * .2, k = s.k ?? 1, lv = s.live || 0, red = __vsC(s.red || 0);
-  const face = __vsMix(__vsMix(__vsK.TAPE, __vsK.PAPER, lv), __vsRED, red), col = red > .5 ? '#fff6ef' : __vsMix('#8a9098', '#1c1d20', lv);
+  // (comment 582) refused: the tape's whole face the one alert red (P.wrong), blinking slowly by its shade (bl: toward a
+  // deeper red), white type; never washed toward the paper, so it never reads as the like's coral
+  const alert = __vsMix(__vsRED, P.ink, .28 * __vsC(s.bl || 0));
+  const face = __vsMix(__vsMix(__vsK.TAPE, __vsK.PAPER, lv), alert, red), col = red > .5 ? P.card : __vsMix(P.siliconTop, P.board, lv);
   c.save(); rr(c, 0, 0, W, H, r); c.fillStyle = face; c.fill(); c.clip();
   const put = (v, dy) => { if (v) txt(c, v, W / 2, H / 2 + 1 + dy, s.size ?? 14, { font: 'mono', weight: 500, col, align: 'center', base: 'middle' }); };
   if (k >= 1) put(s.v, 0); else if (k > 0) { const e = k * k * (3 - 2 * k); if (s.prev) put(s.prev, H * e); put(s.v, H * e - H); }
@@ -71,7 +75,7 @@ function __vsTape(c, W, H, s) {
 // a tick cell: dark, its green check drawn on stroke by stroke (k 0 → 1)
 function __vsTick(c, W, H, s) {
   s = s || {}; const k = __vsC(s.k || 0), xk = __vsC(s.x || 0), xa = s.xa ?? 1;
-  c.save(); rr(c, 0, 0, W, H, 5); c.fillStyle = '#1e2023'; c.fill(); c.restore();
+  c.save(); rr(c, 0, 0, W, H, 5); c.fillStyle = P.board; c.fill(); c.restore();
   // refused: a red cross drawn stroke by stroke (x 0 → 1), fading (xa) as the check comes
   if (xk > 0 && xa > .01) {
     c.save(); c.globalAlpha = xa; c.strokeStyle = __vsRED; c.lineWidth = 3; c.lineCap = 'round';
@@ -88,22 +92,24 @@ function __vsTick(c, W, H, s) {
 }
 function __vsTop(c) {
   // (comment 338) read at 400 px: the name and the pockets' labels as large as the panel allows, in its light ink
+  // (comment 709) the spoken word and the printed word are one thing: this machine is the C++ COMPILER from the moment it arrives, the
+  // compiler's own panel beside it (the same logo, the same words, the same size) is its next stage
   logo(c, 'c-logo', 12, 4, 28, 28);
-  txt(c, 'C++', 46, 19, 20, { font: 'cond', weight: 800, col: __vsK.LT, base: 'middle', track: .14 });
-  const lab = (s, u, v) => txt(c, s, u, v, 16, { font: 'cond', weight: 800, col: '#c4c9d0', base: 'middle', track: .08 });
-  lab('CALL', __vsCALL.x + __vsCALL.w + 10, __vsCALL.y + __vsCALL.h / 2); lab('CHECK', 18, 86); lab('AS C', __vsASC.x, 86);
+  txt(c, 'C++ COMPILER', 46, 19, 20, { font: 'cond', weight: 800, col: __vsK.LT, base: 'middle', track: .14 });
+  const lab = (s, u, v) => txt(c, s, u, v, 16, { font: 'cond', weight: 800, col: P.core, base: 'middle', track: .08 });
+  lab('CALL', __vsCALL.x + __vsCALL.w + 10, __vsCALL.y + __vsCALL.h / 2); lab('CHECK', 18, 86); lab('PLAIN CALL', __vsASC.x, 86); // (comment 562) the method call unfolded into a plain function call inside the C++ compiler: no C source
 }
 function build(p) {
   const g = new THREE.Group(), U = {};
   const body = new THREE.Group(); g.add(body); U.body = body;
   body.add(pcbBoard(__vsW, 8, __vsD, { r: 10, tile: 200, notches: [[80, 1, 7], [-120, -1, 7]] }));
   const pockets = [{ key: 'call', ...__vsCALL, r: 7 }, ...__vsRULES.flatMap((r, i) => [{ key: 'r' + i, x: r.x, y: r.y, w: r.w, h: r.h, r: 7 }, { key: 'k' + i, ...__vsTICK(r), r: 6 }]), { key: 'asc', ...__vsASC, r: 7 }];
-  const panel = pocketBox(__vsPW, 12, __vsPD, '#232428', { r: 6, side: '#18191b', depth: 5, inset: 2, pockets }); panel.position.y = 8; body.add(panel);
+  const panel = pocketBox(__vsPW, 12, __vsPD, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets }); panel.position.y = 8; body.add(panel);
   U.pk = {}; for (const q of pockets) U.pk[q.key] = pocketInk(panel, q, q.key[0] === 'k' ? __vsTick : __vsTape, { gap: 3 });
   const top = ink(__vsPW - 4, __vsPD - 4, __vsTop, { ppu: 8, lit: false, state: 1 }); top.position.y = 8 + 12 + .2; top.material.depthWrite = false; body.add(top);
   // the reading edge (left) and the writing edge (right): gold contact strips, as the compiler's
   const eZ = __vsV(__vsCALL.y + __vsCALL.h / 2), oZ = __vsV(__vsASC.y + __vsASC.h / 2);
-  for (const [x, z] of [[-__vsW / 2 + 1, eZ], [__vsW / 2 - 1, oZ]]) { const bar = rbox(10, 2.4, 60, '#121315', { r: 1.5 }); bar.position.set(x, 8, z); body.add(bar); const st = box(4, .6, 54, '#c9a24e'); st.material = pinMat(); st.position.set(x, 10.4, z); body.add(st); }
+  for (const [x, z] of [[-__vsW / 2 + 1, eZ], [__vsW / 2 - 1, oZ]]) { const bar = rbox(10, 2.4, 60, P.boardSide, { r: 1.5 }); bar.position.set(x, 8, z); body.add(bar); const st = box(4, .6, 54, P.pad); st.material = pinMat(); st.position.set(x, 10.4, z); body.add(st); }
   // traces on the panel: entry → CALL; CALL → the rules; the rules → AS C; AS C → the writing edge
   const xl = -__vsW / 2 + 1, xr = __vsW / 2 - 1, bus = __vsU(__vsCALL.x - 8 + 2);
   const pIn = [[xl, 10.9, eZ], [xl + 10, 8.6, eZ], [xl + 10.4, 8.6, eZ], [xl + 10.4, __vsTOP, eZ], __vsP(__vsCALL.x, __vsCALL.y + __vsCALL.h / 2)];
@@ -114,7 +120,9 @@ function build(p) {
   const tR = __vsTICK(__vsRULES[0]), xB = __vsU(tR.x + tR.w + 12 + 150);
   void bus;
   const ascL = __vsU(__vsASC.x), ascV = __vsASC.y + __vsASC.h / 2;
-  const pU = [__vsP(tR.x + tR.w, __vsRULES[0].y + __vsRULES[0].h / 2), [__vsU(__vsASC.x - 12), __vsTOP, __vsV(__vsRULES[0].y + __vsRULES[0].h / 2)], [__vsU(__vsASC.x - 12), __vsTOP, __vsV(ascV)], [ascL, __vsTOP, __vsV(ascV)]];
+  // (comment 487) AS C is fed from the passed row (like() → count, ticked), never from the refused one: its row goes nowhere
+  const tP = __vsTICK(__vsRULES[1]), pv = __vsRULES[1].y + __vsRULES[1].h / 2;
+  const pU = [__vsP(tP.x + tP.w, pv), [__vsU(__vsASC.x - 12), __vsTOP, __vsV(pv)], [__vsU(__vsASC.x - 12), __vsTOP, __vsV(ascV)], [ascL, __vsTOP, __vsV(ascV)]];
   void xB;
   __vsPath(body, pU, 3);
   const pO = [__vsP(__vsASC.x + __vsASC.w, ascV), [xr - 10.4, __vsTOP, oZ], [xr - 10.4, 8.6, oZ], [xr - 10, 8.6, oZ], [xr, 10.9, oZ]];
@@ -143,24 +151,32 @@ function build(p) {
 function update(g, p, ch, x) {
   const U = g.userData, C = __vsC, W = __vsWn, E = __vsE, Q = __vsQ;
   const inK = C(ch.in ?? 1), wire = C(ch.wire ?? 1), read = C(ch.read ?? 0), check = C(ch.check ?? 0), unfold = C(ch.unfold ?? 0), out = C(ch.out ?? 0);
-  const bad = C(ch.bad ?? 0), t = Number(x?.t ?? 0), blink = .72 + .28 * Math.cos(t * Math.PI * 2 / 1.4);
+  const bad = C(ch.bad ?? 0), t = Number(x?.t ?? 0), blink = .5 - .5 * Math.cos(t * Math.PI * 2 / 1.4);
   // in along the desk from beyond the frame's left edge (the traces on the paper wait until it stands)
   // (comment 351) along `slideDir` ([x, z], left when not given): from the frame's far side it never passes over the card
   const slide = E(inK), dist = (Number(p.slideFrom) || 900) * (1 - slide), sd = Array.isArray(p.slideDir) && p.slideDir.length === 2 ? p.slideDir.map(Number) : [-1, 0], sl = Math.hypot(sd[0], sd[1]) || 1;
   U.body.position.x = sd[0] / sl * dist; U.body.position.z = sd[1] / sl * dist; U.body.visible = inK > .001;
   const stands = inK > .999;
   __vsDraw(U.wIn, stands ? E(W(wire, 0, .5)) : 0); __vsDraw(U.wOut, stands ? E(W(wire, .4, 1)) : 0); __vsDraw(U.wIn2, stands ? E(W(wire, .2, .6)) : 0);
+  // (comment 610) cut 0 → 1: the blueprint compiled away, its input traces on the paper fade out with it as one piece (never a wire dangling into nothing)
+  { const cut = C(ch.cut ?? 0); if (cut > 0 && !U.wInM) { U.wInM = U.wIn[0].material.clone(); U.wInM.transparent = true; U.wIn.forEach(m => { m.material = U.wInM; }); if (U.wIn2.length && !U.w2m) { U.w2m = U.wIn2[0].material.clone(); U.w2m.transparent = true; U.wIn2.forEach(m => { m.material = U.w2m; }); } }
+    if (U.wInM) { U.wInM.opacity = Q(1 - cut); U.wInM.depthWrite = cut < .02; if (cut > .99) U.wIn.forEach(m => { m.visible = false; }); } U.cutK = cut; }
+  // (comment 387) drop 0 → 1: the forbidden line struck out on the paper, the branch that read it fades as one piece
+  const drop = C(ch.drop ?? 0);
+  if (U.wIn2.length) { if (!U.w2m) { U.w2m = U.wIn2[0].material.clone(); U.w2m.transparent = true; U.wIn2.forEach(m => { m.material = U.w2m; }); } U.w2m.opacity = Q((1 - drop) * (1 - (U.cutK || 0))); U.w2m.depthWrite = drop < .02; if (drop > .99) U.wIn2.forEach(m => { m.visible = false; }); }
   // the tapes: CALL lands as the input ride reaches it; the rules as their rides do, each ticked; AS C as the unfold lands
   // (comment 323) the forbidden video.count = 0; lands on CALL first, is checked against the count's rule and refused: its
   // own tape red, blinking slowly, a red cross on the rule; then video.like(); slides in over it and passes
-  const callK = W(read, .7, .95), idle = 1 - W(unfold, .7, 1), badK = W(bad, .25, .35), refuse = W(bad, .6, .75);
-  const redK = refuse * (1 - callK) * (callK > 0 ? 1 : blink);
+  const callK = W(read, .7, .95), idle = 1 - W(unfold, .7, 1), badK = W(bad, .25, .35), refuse = W(bad, .6, .64); // (comment 582) its face turns red within a few frames, never held half-way at a coral-like pink
+  const redK = refuse * (1 - callK);
   const cst = callK > 0 ? { v: __vsCALLV, prev: badK > 0 ? __vsBADV : null, k: Q(callK) } : { v: __vsBADV, k: Q(badK) };
-  reink(U.pk.call, { ...cst, live: (callK > 0 || badK > 0) ? Q(idle) : 0, red: Q(redK), size: 14 });
+  reink(U.pk.call, { ...cst, live: (callK > 0 || badK > 0) ? Q(idle) : 0, red: Q(redK), bl: callK > 0 ? 0 : Q(blink), size: 14 });
+  // (comment 386) row 0: the forbidden line, landing as it is read, refused: its own face red, blinking slowly, a red cross;
+  // row 1: the call through like(), ticked green; both held side by side until CHECK goes idle
   __vsRULES.forEach((r, i) => {
-    const a = i * .5, land = Math.max(W(check, a + .2, a + .32), i === 0 ? W(bad, .5, .6) : 0), tick = W(check, a + .32, a + .45);
-    reink(U.pk['r' + i], { v: r.v, k: Q(land), live: land > 0 ? Q(idle) : 0, size: 14 });
-    reink(U.pk['k' + i], i === 0 ? { k: Q(tick), x: Q(refuse), xa: Q(1 - W(check, a + .15, a + .3)) } : { k: Q(tick) });
+    const land = i === 0 ? W(bad, .5, .6) : W(check, .35, .5), tick = i === 0 ? 0 : W(check, .5, .7);
+    reink(U.pk['r' + i], { v: r.v, k: Q(land), live: Q(idle * Math.min(1, land * 2.5)), red: i === 0 ? Q(refuse * idle) : 0, bl: Q(blink), size: 14 });
+    reink(U.pk['k' + i], i === 0 ? { k: 0, x: Q(W(bad, .6, .75)), xa: 1 } : { k: Q(tick) });
   });
   const ascK = W(unfold, .55, .85);
   reink(U.pk.asc, { v: __vsASCV, k: Q(ascK), live: ascK > 0 ? Q(1 - W(out, .9, 1)) : 0, size: 13 });
@@ -169,10 +185,9 @@ function update(g, p, ch, x) {
   if (U.rBad) fronts.push(__vsLight(U.rBad, E(W(bad, 0, .28)), 1 - W(bad, .3, .4)));
   fronts.push(__vsLight(U.rIn, E(W(read, 0, .72)), 1 - W(read, .9, 1)));
   U.rR.forEach((R, i) => {
-    const a = i * .5, ck = W(check, a, a + .22);
-    // the count's rule's ride runs first for the forbidden line
-    if (i === 0 && ck <= 0 && bad > 0 && bad < 1) fronts.push(__vsLight(R, E(W(bad, .38, .52)), 1 - W(bad, .55, .65)));
-    else fronts.push(__vsLight(R, E(ck), 1 - W(check, a + .25, a + .4)));
+    // row 0's ride carries the forbidden line, row 1's the call
+    if (i === 0) fronts.push(__vsLight(R, E(W(bad, .38, .52)), 1 - W(bad, .55, .65)));
+    else fronts.push(__vsLight(R, E(W(check, .1, .38)), 1 - W(check, .42, .58)));
   });
   fronts.push(__vsLight(U.rU, E(W(unfold, 0, .58)), 1 - W(unfold, .7, .9)));
   fronts.push(__vsLight(U.rO, E(W(out, 0, .85)), 1 - W(out, .88, 1)));

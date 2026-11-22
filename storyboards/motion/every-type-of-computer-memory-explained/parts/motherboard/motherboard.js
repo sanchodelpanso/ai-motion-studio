@@ -1,11 +1,11 @@
 // A motherboard at real size (ATX, 305 × 244 mm), the processor socket at the origin (the processor is its own node:
 // a cpu at .375 sitting in the socket, 45 mm square). To the socket's right four DIMM slots run along z with two DDR5
-// sticks standing in slots 2 and 4 (60 and 78 mm from the core); above and left of it the VRM: chokes under two
+// sticks standing in slots 2 and 4 (113 and 131 mm from the core: past the 9 cm light travels in one step, a hand away); above and left of it the VRM: chokes under two
 // brushed heatsinks, polymer capacitors; below it a steel-armoured PCIe slot and the M.2 socket (the SSD its own node,
 // an m2-ssd at .667, 118 mm from the core); the chipset heatsink, the 24- and 8-pin power connectors, mounting holes,
 // small chips and passives. Channels: pale (all of it), fade (all but the socket: what lies outside one step's reach).
 const X0 = -125, X1 = 180, Z0 = -100, Z1 = 144, T = 1.6;
-const DIMM_X = [48, 57, 66, 75], DIMM_IN = [1, 3], SLOT_L = 141, DIMM_W = 133.35, DIMM_H = 31.25, DIMM_T = 1.2, SLOT_H = 7.5;
+const DIMM_X = [104, 113, 122, 131], DIMM_IN = [1, 3], SLOT_L = 141, DIMM_W = 133.35, DIMM_H = 31.25, DIMM_T = 1.2, SLOT_H = 7.5;
 
 /** One DDR5 stick standing in its slot, its length along z, its chips facing ±x. */
 function stick(seed) {
@@ -51,9 +51,9 @@ function build(p) {
   rest.add(at(print(X1 - X0 - 6, Z1 - Z0 - 6, (x, W, D) => {
     x.strokeStyle = 'rgba(240,236,226,.18)'; x.lineWidth = .35;
     const R = (a, b, c, d) => { x.strokeRect(a - X0 - 3, b - Z0 - 3, c, d); };
-    R(-30, -38, 60, 76); R(42, -74, 40, 148); R(-122, 74, 96, 16); R(-46, 108, 96, 22);
+    R(-30, -38, 60, 76); R(98, -74, 40, 148); R(-122, 74, 96, 16); R(-46, 108, 96, 22);
     x.fillStyle = 'rgba(240,236,226,.32)';
-    drawText(x, 'MEMORY · DDR5', 47 - X0, -80 - Z0, 3.4, 'bold', { track: .5 });
+    drawText(x, 'MEMORY · DDR5', 103 - X0, -80 - Z0, 3.4, 'bold', { track: .5 });
     drawText(x, 'PCIE 5.0 x16', -120 - X0, 70 - Z0, 3.4, 'bold', { track: .5 });
     drawText(x, 'M.2_1', -44 - X0, 104 - Z0, 3.4, 'bold', { track: .5 });
     drawText(x, 'CPU', -26 - X0, -42 - Z0, 3.4, 'bold', { track: .5 });
@@ -75,7 +75,7 @@ function build(p) {
   rest.add(named(at(heatsink(96, 20, 15, false), 1, T + 7, -63), 'vrm-heatsink-top'));
   rest.add(named(at(heatsink(20, 86, 15, true), -63, T + 7, -10), 'vrm-heatsink-left'));
   const capTop = metal('#d0d3d7', .35), capBody = mat('#2a2c30', { rough: .45 });
-  for (const [x, z] of [[-40, -40], [-40, 36], [-28, 44], [-16, 44], [40, -44], [40, 44], [-90, -78], [-80, -78], [118, 10], [118, 22], [-60, 60], [130, 60]]) {
+  for (const [x, z] of [[-40, -40], [-40, 36], [-28, 44], [-16, 44], [40, -44], [40, 44], [-90, -78], [-80, -78], [150, -20], [150, -8], [-60, 60], [150, 60]]) {
     rest.add(at(cyl(3.8, 8.5, capBody, { seg: 24 }), x, T, z));
     rest.add(at(cyl(3.6, .6, capTop, { seg: 24 }), x, T + 8.5, z));
   }
@@ -108,7 +108,7 @@ function build(p) {
   rest.add(named(at(rbox(18, 12, 9, conn, { r: .8 }), -104, T, -88), 'power-8'));
   rest.add(at(chip(14, 14, 1.6, { mark: ['SIO'], ppu: 12 }), 90, T, 60));
   rest.add(at(chip(9, 9, 1.4, { mark: false }), -100, T, 30));
-  rest.add(at(chip(6, 6, 1.2, { mark: false }), 130, T, -60));
+  rest.add(at(chip(6, 6, 1.2, { mark: false }), 152, T, -60));
   rest.add(named(passives(160, X0 + 8, Z0 + 8, X1 - 8, Z1 - 8, 52, T, 1.2), 'board-parts'));
   const holes = [];
   for (const [x, z] of [[X0 + 6, Z0 + 6], [X0 + 6, Z1 - 6], [X1 - 6, Z0 + 6], [X1 - 6, Z1 - 6], [X0 + 6, 40], [120, Z0 + 6]]) holes.push([x, T, z]);

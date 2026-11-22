@@ -1,0 +1,29 @@
+{
+ "$name": "blueprint-4a-the-die-drawn-out-3d",
+ "scene": "what-it-reads",
+ "title": "Blueprint 4a · The die drawn out (3D)",
+ "at": 9,
+ "seq": {
+  "scene": "what-it-reads",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[220,30,135,35,30,1150,14]}},
+   {"id":"phone","type":"phone","about":"The phone.","params":{"spread":100},"at":{"y":0,"z":0,"x":100}},
+   {"id":"silicon","type":"silicon","about":"The die, drawn out on the paper.","params":{"from":[-140,133,-191.8],"home":[250,0,175]},"at":{"y":0,"z":175,"x":250,"rot":0.6108652381980153}}
+  ],
+  "clips": [
+   {"id":"phone-stand","target":"phone","verb":"drive","channel":"stand","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-open","target":"phone","verb":"drive","channel":"open","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-liked","target":"phone","verb":"drive","channel":"liked","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-count","target":"phone","verb":"drive","channel":"count","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-chip","target":"phone","verb":"drive","channel":"chip","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-dieOut","target":"phone","verb":"drive","channel":"dieOut","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-proj","target":"silicon","verb":"drive","channel":"proj","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-labels","target":"silicon","verb":"drive","channel":"labels","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-cells","target":"silicon","verb":"drive","channel":"cells","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-flat","target":"silicon","verb":"drive","channel":"flat","from":0,"to":0,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794518874703
+}

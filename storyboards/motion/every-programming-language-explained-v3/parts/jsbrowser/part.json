@@ -8,11 +8,13 @@
    "default": [],
    "about": "the dotted line's corners, [[x, z], …] from the node, from the rack to the card"
   },
-  "stop": {"kind":"number","default":3,"about":"the corner where the phone is (the shipped app stops there)"}
+  "stop": {"kind":"number","default":3,"about":"the corner where the phone is (the shipped app stops there)"},
+  "slipText": {"kind":"text","default":"likeButton.onclick = …","about":"the script slip's text (slip)"},
+  "slipSc": {"kind":"number","default":1,"about":"the slip’s scale"}
  },
  "channels": {
   "line": {"kind":"progress","default":1,"about":"0 → 1 the dotted line draws from the rack"},
-  "ship": {"kind":"progress","default":0,"about":"0 → 1 cells, then tiles, ride the line to the phone"},
+  "ship": {"kind":"progress","default":0,"about":"0 → 1 a strip of eight machine cells rides the line to the phone"},
   "card": {"kind":"progress","default":1,"about":"0 → 1 the card grows in from its corner"},
   "text": {
    "kind": "progress",
@@ -25,6 +27,21 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1 machine cells stamped under the hot line, the speed needle swings up"
+  },
+  "sig": {
+   "kind": "number",
+   "default": 0,
+   "about": "each whole run (0 → 1, 1 → 2 …) a teal signal rides the line from its first corner to its last"
+  },
+  "like": {
+   "kind": "number",
+   "default": 0,
+   "about": "each whole run the like's orange dot rides the line from its last corner back to its first"
+  },
+  "slip": {
+   "kind": "number",
+   "default": 0,
+   "about": "each whole run the script slip rides the line from its first corner to its last"
   }
  },
  "code": {"file":"parts/jsbrowser/jsbrowser.js"},

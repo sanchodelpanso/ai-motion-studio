@@ -13,8 +13,8 @@
  "clips": {
   "$scenes": [
    {"scene":"slow-yet-first","at":0,"file":"clips/01-slow-yet-first.jsonl"},
-   {"scene":"boxes","at":13.198,"file":"clips/02-boxes.jsonl"},
-   {"scene":"steering-wheel","at":38.739,"file":"clips/03-steering-wheel.jsonl"}
+   {"scene":"boxes","at":13.742,"file":"clips/02-boxes.jsonl"},
+   {"scene":"steering-wheel","at":39.41,"file":"clips/03-steering-wheel.jsonl"}
   ]
  },
  "made": "by hand: chapter 9 (Python) as one shot from the previous chapter's last frame (2026-11-15)",

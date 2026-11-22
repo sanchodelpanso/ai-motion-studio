@@ -1,0 +1,12 @@
+{"id":"cam-close","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[900,10,900,34,52,2300,14]],[1,[745,10,690,34,46,980,14],"eio"]],"start":{"part":"p0801","word":0,"said":"Even","by":"model","at":0},"length":2.6,"moment":"close","by":"model"}
+{"id":"asm-off","target":"coredesk","verb":"drive","channel":"asm","from":1,"to":0,"start":{"with":"cam-close","offset":0.2},"length":0.6,"ease":"eio","moment":"close","by":"model"}
+{"id":"stamp-off","target":"coredesk","verb":"drive","channel":"stamp","from":1,"to":0,"start":{"with":"cam-close","offset":0.2},"length":0.6,"ease":"eio","moment":"close","by":"model"}
+{"id":"run-reset","target":"coredesk","verb":"keys","channel":"run","keys":[[0,3],[1,0]],"start":{"after":"asm-off"},"length":0.05,"moment":"close","by":"model"}
+{"id":"rows-on","target":"coredesk","verb":"drive","channel":"jview","from":0,"to":1,"start":{"part":"p0801","word":5,"said":"logic","by":"model","at":2.22},"length":1.1,"ease":"eio","moment":"rows","by":"model"}
+{"id":"decode","target":"coredesk","verb":"keys","channel":"jump","keys":[[0,0],[1,0.35,"eio"]],"start":{"part":"p0802","word":8,"said":"only","by":"model","at":6.89},"length":1,"moment":"decode","by":"model"}
+{"id":"jump-arc","target":"coredesk","verb":"keys","channel":"jump","keys":[[0,0.35],[1,1,"eio"]],"start":{"part":"p0802","word":12,"said":"“jump","by":"model","at":8.59},"length":1.4,"moment":"jump","by":"model"}
+{"id":"insert-drop","target":"coredesk","verb":"keys","channel":"insert","keys":[[0,0],[1,0.5,"eio"]],"start":{"part":"p0803","word":0,"said":"Insert","by":"model","at":10.38},"length":1.2,"moment":"insert","by":"model"}
+{"id":"insert-shift","target":"coredesk","verb":"keys","channel":"insert","keys":[[0,0.5],[1,1,"eio"]],"start":{"part":"p0803","word":9,"said":"every","by":"model","at":13.31},"length":1.2,"moment":"shift","by":"model"}
+{"id":"wrong-ring","target":"coredesk","verb":"drive","channel":"wrong","from":0,"to":1,"start":{"part":"p0804","word":0,"said":"Your","by":"model","at":15},"length":0.5,"ease":"eout","moment":"wrong","by":"model"}
+{"id":"knots-draw","target":"coredesk","verb":"drive","channel":"knots","from":0,"to":1,"start":{"part":"p0804","word":10,"said":"tangles","by":"model","at":17.97},"length":1.5,"ease":"eio","moment":"knots","by":"model"}
+{"id":"cam-pull","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[745,10,690,34,46,980,14]],[1,[760,10,700,34,48,1180,14],"eio"]],"start":{"with":"knots-draw"},"length":1.6,"moment":"knots","by":"model"}

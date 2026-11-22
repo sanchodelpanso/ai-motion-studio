@@ -1,37 +1,20 @@
 {
  "$name": "clock-card",
- "about": "The memory video's clock card: one white sheet, 110 × 62 mm, bent back at the bottom into its own foot and leaning back a little; two flap tiles raised on its face (number, unit), each split across its middle with a hinge clip at each side, the reading in big dark capitals; a small line in bold at the bottom right; a name, when given, heads the card in bold capitals in a band over the tiles.",
- "size": [
-  110,
-  30
- ],
+ "about": "The memory video's clock card: one white sheet bent back into its own foot, two flap tiles (number, unit) with hinge clips, a name band over them and a small line under them.",
+ "size": [110,30],
  "params": {
   "times": {
    "kind": "list",
-   "default": [
-    [
-     "1",
-     "SECOND",
-     "0.3 ns"
-    ]
-   ],
+   "default": [["1","SECOND","0.3 ns"]],
    "about": "its readings: [number, unit, small line, name?, size?] each (a reading's name heads the card and its size shows bottom left in coral; both turn over with it)"
   },
-  "name": {
-   "kind": "text",
-   "default": "",
-   "about": "heads the card in bold capitals over the tiles"
-  },
+  "name": {"kind":"text","default":"","about":"heads the card in bold capitals over the tiles"},
   "numw": {
    "kind": "number",
    "default": 0.29,
    "about": "the number tile's share of the face's width (wider for a long number)"
   },
-  "s": {
-   "kind": "number",
-   "default": 1,
-   "about": "its size, × the memory video's 110 mm card"
-  }
+  "s": {"kind":"number","default":1,"about":"its size, × the memory video's 110 mm card"}
  },
  "channels": {
   "i": {
@@ -39,17 +22,8 @@
    "default": 0,
    "about": "which reading (an index into times); between two whole values the tiles flap over to the next"
   },
-  "on": {
-   "kind": "number",
-   "default": 1,
-   "about": "standing up, 0 (lying back flat) → 1"
-  }
+  "on": {"kind":"number","default":1,"about":"standing up, 0 (lying back flat) → 1"}
  },
- "code": {
-  "file": "parts/clock-card/clock-card.js"
- },
- "made": {
-  "by": "hand",
-  "at": 1794835823675
- }
+ "code": {"file":"parts/clock-card/clock-card.js"},
+ "made": {"by":"hand","at":1794835823675}
 }

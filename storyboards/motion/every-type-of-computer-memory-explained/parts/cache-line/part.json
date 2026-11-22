@@ -1,0 +1,11 @@
+{
+ "$name": "cache-line",
+ "about": "One cache line: the 64 bytes round the one that was asked for, fetched as one: a pale shallow tray (10.4 mm square) of 8 × 8 coral cubes like the byte. read runs 0 → 64, the core reading along it row by row, each cube flaring and lifting as it is read.",
+ "size": [11,11],
+ "params": {},
+ "channels": {
+  "read": {"kind":"number","default":0,"about":"cubes read so far, 0 → 64, row by row; each flares as it is read"}
+ },
+ "code": {"file":"parts/cache-line/cache-line.js"},
+ "made": {"by":"hand","at":1794800000000}
+}

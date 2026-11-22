@@ -125,6 +125,11 @@ for nid, n in REC["nodes"].items():
     # each mesh by its number in the player (its glTF extra "vis"), so each frame hides what the player hides there
     vis = {}
     for o in new:
+        # a mesh the player draws without a shadow (written words, chalk, flat prints) casts none here either
+        if o.get("cast") == 0:
+            o.visible_shadow = False
+            for c in o.children_recursive:
+                c.visible_shadow = False
         if "vis" in o.keys():
             # (several: a mesh the recorder split by its instances' colours; and an instanced mesh comes in as an empty with a
             # child per instance, which hiding the empty does not hide: its meshes go with its number)

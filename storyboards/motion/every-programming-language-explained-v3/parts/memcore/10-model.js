@@ -54,6 +54,9 @@
 const __mK = { ON: P.blue, OFF: '#060607', OFFP: '#4e4e4e', LT: P.memoryInk, LTS: '#8a9098', RING: P.paperHi, SAGE: P.paper, SAGES: P.paperEdge, CH: P.trace, CHS: P.ink, CREAM: '#f4ecd8', CREAMS: '#d9ccad', WIN: P.card, GOLD: P.pad, GOLDS: '#a2803a', RED: P.wrong, GRN: P.right, LED: P.signal, PALE: '#f2b9a2', INK: P.ink, SOFT: P.inkSoft, MEM: P.trace, MEMS: P.ink, SLATE: '#5b6b7a',
   PCB: P.ink, PCBS: P.board, TRACE: P.trace, PAD: '#d8b866', HOLE: '#efe6d1', CHIP: P.ink, CHIPS: P.boardSide, SMDR: P.ink, SMDC: '#c4a374', SMDE: P.legs, BUS: '#b9a26a',
   SUB: P.ink, SUBS: P.boardSide, LID: P.board, LIDS: P.boardSide, DIE: P.trace, DIES: P.ink, SILK: '#eef1f8', BAND: '#45494f', IRW: P.caseSide };
+// (comments 657, 660) every name on the memory and the processor is one size, the callout tags' (24 print units ≈ 26 px); a
+// row that has been executed keeps a faint outline (__mDONE), never a green tick
+const __mNAME = 24, __mDONE = .3;
 const __mN = 16, __mNX = 90, __mNXC = 150, __mRP = 34, __mNUM = 30;
 // a row's words beside its cells (DM Mono, __mWS units: the longest, "STORE R2 0x09", runs from x -262 to about -137),
 // and every outline round a row from x __mRX0 to __mRX1: round its address, its cells and its words, clear of the

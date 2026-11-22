@@ -54,6 +54,11 @@
    ]
   },
   {
+   "role": "highlight on cream",
+   "palette": "ringWarm",
+   "means": "the thin warm-grey outline that marks the running line, a token or a row on a cream card (the dark parts use P.memoryInk)"
+  },
+  {
    "role": "metal",
    "palette": "pad",
    "means": "gold is only metal: pads, traces, pins; never a ring or a highlight"
@@ -90,6 +95,16 @@
    "role": "highlight on dark",
    "palette": "memoryInk",
    "means": "text and the thin highlight outline on dark parts (the look's zoneRing)"
+  },
+  {
+   "role": "screen picture",
+   "palette": "screenSky",
+   "means": "a picture on a device's screen (a game frame): muted dusk tones in the satin finish, kept clear of the meaning colours (a 1's blue, right's green, the like's coral) (comment 585); a page's blank screen is P.paperHi, the page itself P.card (comment 586)",
+   "also": [
+    "screenSkyLow",
+    "screenHill",
+    "screenGround"
+   ]
   }
  ],
  "shapes": [

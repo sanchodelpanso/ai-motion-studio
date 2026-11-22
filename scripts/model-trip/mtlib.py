@@ -349,7 +349,7 @@ def sunlit(cfg):
         bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = grain; bump.inputs["Distance"].default_value = .05
         nt.links.new(noise.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     _paper_surface(paper, cfg)
-    if cfg.get("plaster") or cfg.get("pool") or cfg.get("dots"):
+    if cfg.get("plaster") or cfg.get("pool") or cfg.get("sheet") or cfg.get("dots"):
         _floor_paint(paper, cfg)
     fl.data.materials.append(paper)
     k = cfg.get("key", {})
@@ -450,6 +450,34 @@ def _floor_paint(paper, cfg):
         sep = N.new("ShaderNodeSeparateColor"); L.new(vo.outputs["Color"], sep.inputs[0])
         pore = math("MULTIPLY", math("GREATER_THAN", sep.outputs[0], .986), math("LESS_THAN", vo.outputs["Distance"], .3))
         out = mul(out, gray(math("SUBTRACT", 1.0, math("MULTIPLY", pore, .55 * pl))))
+    sheet = cfg.get("sheet")
+    if sheet:   # graph paper as the WebGL look draws its desk (RAM v2 patch.src.js): a corner-lit colour × grid lines
+        sx = N.new("ShaderNodeSeparateXYZ"); L.new(coord.outputs["Object"], sx.inputs[0])
+        X, Z = sx.outputs["X"], math("MULTIPLY", sx.outputs["Y"], -1.0)   # three.js x, z
+        fw, fh = sheet.get("frame", [1600, 900])
+        cu, cv, du, dv, off, span = sheet.get("corner", [-1.25, -1.35, 2.6, 2.4, .28, 1.05])
+        u = math("DIVIDE", math("SUBTRACT", math("DIVIDE", X, fw / 2), cu), du)
+        v = math("DIVIDE", math("SUBTRACT", math("DIVIDE", Z, fh / 2), cv), dv)
+        r = math("SQRT", math("ADD", math("MULTIPLY", u, u), math("MULTIPLY", v, v)))
+        mr = N.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"; L.new(r, mr.inputs["Value"])
+        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = off, off + span
+        a = N.new("ShaderNodeRGB"); a.outputs[0].default_value = lin(sheet.get("lit", "#fbf6e6"))
+        b = N.new("ShaderNodeRGB"); b.outputs[0].default_value = lin(sheet.get("shade", "#d3c4ab"))
+        mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; L.new(mr.outputs["Result"], mx.inputs["Factor"])
+        L.new(a.outputs[0], mx.inputs[6]); L.new(b.outputs[0], mx.inputs[7]); out = mx.outputs[2]
+        cell, w = sheet.get("cell", 40), sheet.get("line", .73)
+        ox, oz = sheet.get("origin", [-2600, -1600])   # where the WebGL plane's grid texture starts (its corner)
+        def line(c, o):   # 1 on a grid line (its first `w` mm of each cell), else 0, softened over a tenth of a mm
+            f = math("MODULO", math("SUBTRACT", c, o), cell); f = math("ADD", math("MULTIPLY", math("LESS_THAN", f, 0.0), cell), f)
+            mr2 = N.new("ShaderNodeMapRange"); L.new(f, mr2.inputs["Value"])
+            mr2.inputs["From Min"].default_value, mr2.inputs["From Max"].default_value = w, w + .12
+            mr2.inputs["To Min"].default_value, mr2.inputs["To Max"].default_value = 1, 0; return mr2.outputs["Result"]
+        on = math("MAXIMUM", line(X, ox), line(Z, oz))
+        ink = N.new("ShaderNodeRGB"); ink.outputs[0].default_value = lin(sheet.get("ink", "#847662"))
+        m2 = N.new("ShaderNodeMix"); m2.data_type = "RGBA"; L.new(math("MULTIPLY", on, sheet.get("alpha", .33)), m2.inputs["Factor"])
+        wh = N.new("ShaderNodeRGB"); wh.outputs[0].default_value = (1, 1, 1, 1)
+        L.new(wh.outputs[0], m2.inputs[6]); L.new(ink.outputs[0], m2.inputs[7])
+        out = mul(out, m2.outputs[2])
     pool = cfg.get("pool")
     if pool:
         x0, x1, z0, z1 = pool["rect"]; s = pool.get("soft", 300)

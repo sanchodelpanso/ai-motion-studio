@@ -1,0 +1,19 @@
+{
+ "$name": "lab@vox-intel",
+ "scene": "more-than-ever",
+ "length": 33.864,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The set.","params":{"kind":"cream","back":260,"r":80,"pitch":40},"at":{"x":30000,"y":0,"z":0}},
+  {"ch":{},"id":"clip","type":"clip","about":"Intel's share price, a clipping.","at":{"x":29735,"y":318,"z":-259.8,"rot":0.035,"rx":1.5707963267948966},"params":{"w":470,"d":340,"logo":"intel-logo","source":"NASDAQ: INTC · JUL – OCT 2026","title":"Share price","points":[[0,0.62],[0.12,0.64],[0.24,0.6],[0.36,0.66],[0.48,0.63],[0.6,0.67],[0.7,0.65],[0.72,0.2],[0.82,0.17],[0.92,0.18],[1,0.16]],"cliff":6,"ticks":[[0.06,"JUL"],[0.33,"AUG"],[0.58,"SEP"],[0.74,"OCT 30",1]],"lift":3}},
+  {"ch":{},"id":"strip","type":"strip","about":"The fall named.","at":{"x":29785,"y":82,"z":-259.8,"rot":-0.03,"rx":1.5707963267948966},"params":{"text":"WORST DAY SINCE 1974","px":31,"sub":"30 OCT 2026","under":"#ea8a70","lift":7}},
+  {"ch":{},"id":"arrow","type":"ink","about":"From the name to the cliff.","params":{"pts":[[0,0],[42,-44],[-6,-92]],"w":4.5,"y":4.6,"col":"ink"},"at":{"x":29955,"y":148,"z":-259.8,"rx":1.5707963267948966}},
+  {"ch":{},"id":"plinth","type":"plinth","about":"Intel's pedestal.","at":{"x":30255,"y":0,"z":0,"rot":0.12}},
+  {"ch":{},"id":"cpu-intel","type":"cpu","about":"Intel's processor on it.","at":{"x":30255,"y":244,"z":0,"rot":0.12},"params":{"kind":"core","scale":1.2}},
+  {"ch":{},"id":"slab","type":"slab","about":"The slab, landed.","at":{"x":30255,"y":0,"z":0,"rot":0.12}},
+  {"ch":{},"id":"camera","type":"camera","about":"The shot.","params":{"orbit":[30005,222,-100,0,6,1500,22]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1794854632608,"notes":"Still, SC02: Intel's crash as a collage."}
+}

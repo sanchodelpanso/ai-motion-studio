@@ -1,0 +1,27 @@
+{
+ "$name": "trace",
+ "about": "A path laid on a board or the paper: a flat gold trace a byte travels along (style gold), or a dotted coral path a request takes, its dots marching along it (style dots). Its points can drop in height, so it can run down the ladder's steps.",
+ "size": [100,4],
+ "params": {
+  "pts": {"kind":"list","default":[[0,0,0],[100,0,0]],"about":"its points, [x, y, z] mm from its place"},
+  "style": {
+   "kind": "choice",
+   "default": "gold",
+   "options": ["gold","dots"],
+   "about": "gold: a copper trace; dots: a dotted coral path"
+  },
+  "width": {"kind":"number","default":2,"about":"the trace's width or a dot's size, mm"},
+  "gap": {"kind":"number","default":0,"about":"dots: the distance between dots, mm (0: 2.4 × width)"}
+ },
+ "channels": {
+  "grow": {"kind":"number","default":1,"about":"drawn on from its start, 0 → 1"},
+  "tail": {"kind":"number","default":0,"about":"taken up from its start, 0 → 1"},
+  "run": {
+   "kind": "number",
+   "default": 0,
+   "about": "dots: how far they have marched along, in gaps (drive it up to move them)"
+  }
+ },
+ "code": {"file":"parts/trace/trace.js"},
+ "made": {"by":"hand","at":1794800000000}
+}

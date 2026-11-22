@@ -1,3 +1,11 @@
+{"id":"memcore-knots-52.2","target":"memcore","verb":"drive","channel":"knots","from":1,"to":0,"start":{"at":52.2},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"memcore-wrong-52.2","target":"memcore","verb":"drive","channel":"wrong","from":1,"to":0,"start":{"at":52.2},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"memcore-insert-52.2","target":"memcore","verb":"drive","channel":"insert","from":1,"to":0,"start":{"at":52.2},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"memcore-jump-52.2","target":"memcore","verb":"drive","channel":"jump","from":1,"to":0,"start":{"at":52.2},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"memcore-many-52.4","target":"memcore","verb":"drive","channel":"many","from":1.6,"to":0,"start":{"at":52.4},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"memcore-fam-54.2","target":"memcore","verb":"drive","channel":"fam","from":0,"to":1,"start":{"at":54.2},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"l-jump-off","target":"l-jump","verb":"drive","channel":"on","from":1,"to":0,"start":{"at":52.5},"length":0.3,"ease":"eio","by":"hand"}
+{"id":"cam-52.5","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[470,0,4880,10,50,1500,14]],[1,[1430,60,720,10,40,2600,14],"eio"]],"start":{"at":52.5},"length":2.2,"by":"hand"}
 {"id":"memcore-xfer-56.6","target":"memcore","verb":"drive","channel":"xfer","from":0,"to":1,"start":{"at":56.6},"length":4.6,"ease":"eio","by":"hand"}
 {"id":"inset-other-65.6","target":"inset","verb":"drive","channel":"other","from":0,"to":1,"start":{"at":65.6},"length":0.2,"ease":"eio","by":"hand"}
 {"id":"inset-dead-67.4","target":"inset","verb":"drive","channel":"dead","from":0,"to":1,"start":{"at":67.4},"length":0.2,"ease":"eio","by":"hand"}

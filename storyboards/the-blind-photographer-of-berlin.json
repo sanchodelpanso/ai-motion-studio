@@ -271,7 +271,12 @@
             "part": "pi98owb"
           }
         ]
-      ]
+      ],
+      "shot": {
+        "refs": [
+          "refs/thumb-1795050462499.webp"
+        ]
+      }
     },
     {
       "id": "no-trace",
@@ -957,29 +962,58 @@
       "visuals": [],
       "motion": [],
       "composition": "",
-      "onScreen": [
-        "1941"
-      ],
+      "onScreen": [],
       "thumb": 0.5,
       "draft": {
         "nodes": [
           {
             "id": "specs",
             "type": "glasses",
-            "about": "Faminsky's thick-lensed glasses"
+            "about": "Faminsky's thick-lensed glasses, lying by his file"
           },
           {
             "id": "file",
             "type": "dossier",
-            "about": "Faminsky's file card: Valery Faminsky, born 15 May 1914, Moscow; its occupation line, when added, reads photo lab, Aviakhim plant"
+            "about": "His personal file card, aged, torn and coffee-stained, on a second card: name underlined in red, place of birth (Moscow) ringed in yellow, year (1914) ringed in red as they are said; then the work line, photo lab of the Aviakhim plant, highlighted and stamped АВИАХИМ"
+          },
+          {
+            "id": "portrait",
+            "type": "media",
+            "about": "His real portrait (archival, about 1943) as a halftone print paper-clipped to the file card",
+            "params": {
+              "asset": "valery-faminsky-portrait-1943"
+            }
+          },
+          {
+            "id": "notes",
+            "type": "tag",
+            "about": "Marker notes on the desk beside the card, MOSCOW and 1914 (underlined twice), each with an arrow to its line; red arrows pointing in at the card and portrait",
+            "params": {
+              "to": "file"
+            }
           },
           {
             "id": "y41",
-            "type": "text",
-            "about": "the year of the invasion",
+            "type": "stamp",
+            "about": "the date of the invasion stamped, 22.VI.1941, ringed in yellow on 1941",
             "params": {
-              "text": "1941"
+              "text": "22.VI.1941"
             }
+          },
+          {
+            "id": "map",
+            "type": "map",
+            "about": "A pinned map of Europe: three red marker arrows sweep from Germany into the Soviet Union on 'invaded'"
+          },
+          {
+            "id": "app",
+            "type": "dossier",
+            "about": "His application to be sent to the front as a photo correspondent, 'фотокорреспондентом' underlined in red on 'war correspondent', signed"
+          },
+          {
+            "id": "clutter",
+            "type": "group",
+            "about": "At the edges: a pinned notebook scrap (см. фото, ringed), a torn map scrap, the pen, kraft envelopes"
           }
         ],
         "clips": [
@@ -6934,7 +6968,7 @@
         }
       }
     ],
-    "revision": 18
+    "revision": 19
   },
   "guidance": {
     "prompt": 9,
@@ -11787,6 +11821,112 @@
         "at": 1794878074934,
         "transparent": true
       }
+    },
+    {
+      "id": "aged-dossier-card",
+      "name": "Aged dossier card",
+      "kind": "illustration",
+      "description": "a blank old personnel file card from the 1940s, thick yellowed cream paper, heavily aged, brown coffee and water stains, rust foxing spots, darker browned worn edges, ragged torn edges with small bites missing, soft creases, completely blank, no text, no lines",
+      "scenes": [
+        "born"
+      ],
+      "format": "png",
+      "query": "Aged dossier card",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794920325750,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-481976",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/aged-dossier-card-gen-mwkpd6t6-481976.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/aged-dossier-card-gen-mwkpd6t6-481976.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 481976",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1187,
+          "height": 765
+        },
+        {
+          "id": "gen-481977",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/aged-dossier-card-gen-mwkpd6t6-481977.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/aged-dossier-card-gen-mwkpd6t6-481977.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 481977",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1150,
+          "height": 789
+        },
+        {
+          "id": "gen-481978",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/aged-dossier-card-gen-mwkpd6t6-481978.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/aged-dossier-card-gen-mwkpd6t6-481978.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 481978",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1211,
+          "height": 795
+        }
+      ],
+      "searched": 1794920578819,
+      "gen": {
+        "kind": "paper",
+        "prompt": "a blank old personnel file card from the 1940s, thick yellowed cream paper, heavily aged, brown coffee and water stains, rust foxing spots, darker browned worn edges, ragged torn edges with small bites missing, soft creases, completely blank, no text, no lines",
+        "size": [
+          1280,
+          832
+        ],
+        "cut": true,
+        "seeds": [
+          481976,
+          481977,
+          481978
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794920578819
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/aged-dossier-card-mwkpeuvj.png",
+        "mime": "image/png",
+        "width": 1150,
+        "height": 789,
+        "bytes": 1422420,
+        "how": "generated",
+        "at": 1794920651983,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 481977",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/the-blind-photographer-of-berlin/aged-dossier-card-mwkpdafk.png",
+          "mime": "image/png",
+          "width": 1187,
+          "height": 765,
+          "bytes": 1395687,
+          "how": "generated",
+          "at": 1794920578833,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 481976",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
     }
   ],
   "stills": {

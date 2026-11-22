@@ -1,0 +1,20 @@
+{
+ "$name": "lab@vox-altman",
+ "scene": "more-than-ever",
+ "length": 33.864,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The set.","params":{"kind":"grey","back":280,"r":90,"pitch":40},"at":{"x":30000,"y":0,"z":0}},
+  {"ch":{},"id":"photo","type":"photo","about":"Sam Altman, 2019: a die-cut print.","at":{"x":29765,"y":0,"z":-160},"params":{"photo":"sam-altman-2019","cut":"sam-altman-2019-cutout","w":340,"ratio":0.978,"caption":"2019 · TECHCRUNCH · CC BY 2.0"}},
+  {"ch":{},"id":"q1","type":"strip","about":"His words, exactly.","at":{"x":30122,"y":432,"z":-279.8,"rot":0.03,"rx":1.5707963267948966},"params":{"text":"QUITE TERRIBLE","px":44,"quote":1,"lift":8}},
+  {"ch":{},"id":"q2","type":"strip","about":"His words, exactly.","at":{"x":30205,"y":352,"z":-279.8,"rot":-0.025,"rx":1.5707963267948966},"params":{"text":"5% OF THE TIME","px":27,"under":"#ea8a70","lift":5}},
+  {"ch":{},"id":"arrow","type":"ink","about":"From the words to the PC.","params":{"pts":[[0,0],[-46,30],[-8,74],[34,66]],"w":4},"at":{"x":30112,"y":336,"z":-279.8,"rx":1.5707963267948966}},
+  {"ch":{},"id":"pc","type":"pc","about":"A home PC, its side off, its memory lit.","at":{"x":30305,"y":0,"z":-70,"rot":-1.02,"sc":0.74},"params":{"noPanel":1}},
+  {"ch":{},"id":"gauge","type":"gauge","about":"The PC's memory in use.","at":{"x":30092,"y":0,"z":70,"rot":0.1},"params":{"r":58,"show":"5%"}},
+  {"ch":{},"id":"name","type":"label","about":"Who is speaking.","at":{"x":29605,"y":430,"z":-150},"params":{"text":"SAM ALTMAN","sub":"OPENAI · 29 OCT 2026","to":[110,-70,20],"px":30}},
+  {"ch":{},"id":"camera","type":"camera","about":"The shot.","params":{"orbit":[30005,232,-90,0,5,1480,22]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1794854632619,"notes":"Still, SC15: Altman's words."}
+}

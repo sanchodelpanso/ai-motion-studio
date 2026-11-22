@@ -1,0 +1,20 @@
+{
+ "$name": "lab@vox-three-one",
+ "scene": "more-than-ever",
+ "length": 33.864,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The set.","params":{"kind":"cream","back":260,"r":80,"pitch":40},"at":{"x":30000,"y":0,"z":0}},
+  {"ch":{},"id":"tray-c0","type":"tray","about":"Three trays.","at":{"x":29675,"y":344,"z":-255.8,"sc":0.72,"rot":-0.12,"rx":1.5707963267948966}},
+  {"ch":{},"id":"tray-c1","type":"tray","about":"Three trays.","at":{"x":29750,"y":330,"z":-239.8,"sc":0.72,"rot":0.02,"rx":1.5707963267948966}},
+  {"ch":{},"id":"tray-c2","type":"tray","about":"Three trays.","at":{"x":29825,"y":316,"z":-223.8,"sc":0.72,"rot":0.14,"rx":1.5707963267948966}},
+  {"ch":{},"id":"tray-1","type":"tray","about":"One cobalt tray.","at":{"x":30345,"y":330,"z":-255.8,"sc":0.72,"rot":-0.03,"rx":1.5707963267948966}},
+  {"ch":{},"id":"ratio","type":"strip","about":"Three for one.","at":{"x":30085,"y":336,"z":-259.8,"rot":-0.02,"rx":1.5707963267948966},"params":{"text":"3 : 1","px":76,"lift":9}},
+  {"ch":{},"id":"name-hbm","type":"strip","about":"HBM: three trays.","at":{"x":29750,"y":128,"z":-259.8,"rot":-0.03,"rx":1.5707963267948966},"params":{"text":"3 TRAYS","px":30,"sub":"HBM","under":"#ea8a70","lift":6}},
+  {"ch":{},"id":"name-ram","type":"strip","about":"Ordinary RAM: one tray.","at":{"x":30345,"y":124,"z":-259.8,"rot":0.03,"rx":1.5707963267948966},"params":{"text":"1 TRAY","px":30,"sub":"ORDINARY RAM","lift":6}},
+  {"ch":{},"id":"camera","type":"camera","about":"The shot.","params":{"orbit":[30005,262,-100,0,5,1330,22]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1794854632624,"notes":"Still, SC11: three trays for one."}
+}

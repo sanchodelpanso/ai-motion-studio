@@ -1,0 +1,26 @@
+{
+ "$name": "strip",
+ "about": "Bold condensed capitals on a cut strip of paper: the frame's big type (lying; at.rx = π/2 hangs it on a wall).",
+ "size": [300,80],
+ "params": {
+  "text": {"kind":"text","default":"","about":"the words"},
+  "px": {"kind":"number","default":40,"about":"the capitals' height, mm"},
+  "paper": {"kind":"text","default":"","about":"its paper, a colour or role"},
+  "ink": {"kind":"text","default":"","about":"its ink"},
+  "band": {"kind":"text","default":"","about":"a marker band behind the words, a colour"},
+  "sub": {"kind":"text","default":"","about":"a small line over the words"},
+  "subCol": {"kind":"text","default":"","about":"the small line's colour"},
+  "under": {"kind":"text","default":"","about":"a marker line under the words, a colour"},
+  "logo": {"kind":"text","default":"","about":"a logo asset before or instead of the words"},
+  "logoW": {"kind":"number","default":3.2,"about":"the logo's room, × px"},
+  "strike": {"kind":"number","default":0,"about":"1: struck through in coral ink"},
+  "quote": {"kind":"number","default":0,"about":"1: opening quote marks before the words"},
+  "lift": {"kind":"number","default":0,"about":"mm off the ground"}
+ },
+ "channels": {
+  "on": {"kind":"number","default":1,"about":"slid in, 0 → 1"},
+  "mark": {"kind":"number","default":1,"about":"the band or strike drawn, 0 → 1"}
+ },
+ "code": {"file":"parts/strip/strip.js"},
+ "made": {"by":"hand","at":1794839860126}
+}

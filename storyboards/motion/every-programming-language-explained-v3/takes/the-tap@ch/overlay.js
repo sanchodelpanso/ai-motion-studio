@@ -6,25 +6,12 @@ const PANELS = [
    800,
    450
   ],
-  "t": [
-   34.464,
-   35.014,
-   35.214,
-   35.864
-  ]
- },
- {
-  "kind": "iris",
-  "out": true,
-  "at": [
-   800,
-   450
-  ],
-  "t": [
-   53.444,
-   54.044,
-   54.124,
-   54.724
+  "t": [31.8, 32.2, 32.32, 32.9],
+  "cues": [
+   ["what-it-reads", "on", 0, -0.1],
+   ["what-it-reads", "off", 0, -0.12],
+   ["what-it-reads", "off", 0, 0.1],
+   ["what-it-reads", "in", 0, 0.1]
   ]
  },
  {
@@ -214,7 +201,7 @@ function iris(c, p, s) {
 function cueT(x, cue, fallback) { if (cue === null || cue === undefined) return fallback; if (typeof cue === 'number') return cue; const t = x.word(cue[0], cue[1], cue[2] || 0); return (isFinite(t) ? t : fallback) + (cue[3] || 0); }
 function draw(c, s, d, x) {
   for (const p of PANELS) {
-    if (p.kind === 'iris') { iris(c, p, s); continue; }
+    if (p.kind === 'iris') { iris(c, p.cues ? { ...p, t: p.cues.map((q, i) => cueT(x, q, p.t[i])) } : p, s); continue; }
     const a = cueT(x, p.on, 0), b = cueT(x, p.off, d + 1), k = k01(s, a, b);
     if (k <= 0) continue;
     // no heading panels anywhere in the video (creator, comment 189): only the stack drawing is drawn here

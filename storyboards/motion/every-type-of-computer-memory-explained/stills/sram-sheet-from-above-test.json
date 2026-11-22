@@ -1,0 +1,20 @@
+{
+ "$name": "sram-sheet-from-above-test",
+ "scene": "cache-sram",
+ "title": "SRAM sheet from above (test)",
+ "at": 0,
+ "seq": {
+  "scene": "cache-sram",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,10,0,0,3,900,30,60]}},
+   {"id":"cells","type":"sram-cell","about":"cells","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": [
+   {"id":"cells-array","target":"cells","verb":"drive","channel":"array","from":0.3,"to":0.3,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"cells-count","target":"cells","verb":"drive","channel":"count","from":0,"to":0,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794778544528
+}

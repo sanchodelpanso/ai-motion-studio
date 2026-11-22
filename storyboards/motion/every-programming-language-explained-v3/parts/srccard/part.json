@@ -1,132 +1,97 @@
 {
  "$name": "srccard",
  "about": "The code card for every language (2026-11-16 rebuild): a white card on the paper, a tab with the language's real logo and name, up to six lines of real code in large mono; the running line has a warm band and the like's dot at its margin; values beside lines; struck lines; marked spans; a strip under the code for the compiler's or the runtime's message (red, then green); leaders from a word to the thing it names. Pages of code crossfade.",
- "size": [
-  420,
-  240
- ],
+ "size": [420,240],
  "params": {
-  "logo": {
-   "kind": "text",
-   "default": "",
-   "about": "the language's logo asset id"
-  },
-  "lang": {
-   "kind": "text",
-   "default": "",
-   "about": "the tab's name"
-  },
-  "pages": {
-   "kind": "list",
-   "default": [],
-   "about": "versions of the code, [[line, \u2026], \u2026]"
-  },
-  "size": {
-   "kind": "number",
-   "default": 17,
-   "about": "type height"
-  },
-  "w": {
-   "kind": "number",
-   "default": 0,
-   "about": "least width"
-  },
+  "logo": {"kind":"text","default":"","about":"the language's logo asset id"},
+  "lang": {"kind":"text","default":"","about":"the tab's name"},
+  "pages": {"kind":"list","default":[],"about":"versions of the code, [[line, …], …]"},
+  "size": {"kind":"number","default":17,"about":"type height"},
+  "w": {"kind":"number","default":0,"about":"least width"},
   "notes": {
    "kind": "list",
    "default": [],
-   "about": "[[page, line, text, tone], \u2026] values beside lines (tone '', ok, bad, signal)"
+   "about": "[[page, line, text, tone, text2?], …] values beside lines (tone '', ok, bad, signal); text2: what the note is rewritten to as swap goes 0 → 1"
   },
-  "strikes": {
-   "kind": "list",
-   "default": [],
-   "about": "[[page, line], \u2026]"
-  },
-  "spans": {
-   "kind": "list",
-   "default": [],
-   "about": "[[page, line, col, len, kind], \u2026] kind hi, bad, ok, sig"
-  },
+  "strikes": {"kind":"list","default":[],"about":"[[page, line], …]"},
+  "spans": {"kind":"list","default":[],"about":"[[page, line, col, len, kind], …] kind hi, bad, ok, sig"},
   "msgs": {
    "kind": "list",
    "default": [],
-   "about": "[[text, tone, line?, col?, len?], \u2026] messages under the code"
+   "about": "[[text, tone, line?, col?, len?], …] messages under the code (a \\n in the text breaks it onto a second line)"
   },
   "leads": {
    "kind": "list",
    "default": [],
-   "about": "[[page, line, col, x, y, z], \u2026] leaders from a word to a point from the node"
+   "about": "[[page, line, col, x, y, z], …] leaders from a word to a point from the node"
   },
-  "from": {
+  "from": {"kind":"list","default":[-700,0],"about":"where it slides in from, [dx, dz]"},
+  "alarms": {"kind":"list","default":[],"about":"[[page, line], …] lines whose face turns red, blinking slowly, on alarm"},
+  "lifts": {
    "kind": "list",
-   "default": [
-    -700,
-    0
-   ],
-   "about": "where it slides in from, [dx, dz]"
+   "default": [],
+   "about": "[[page, line, col, len], …] pieces of a line that lift off the card and leave on lift"
+  },
+  "retype": {
+   "kind": "list",
+   "default": [],
+   "about": "(review, scene 12) [[page, line, col, len, oldText], …]: the words at col..col+len of that page's line were first oldText; edit 0 → 1 deletes them and types the new ones"
+  },
+  "blocks": {
+   "kind": "list",
+   "default": [],
+   "about": "(scene 15) [[page, first line, last line], …] groups of whole lines outlined by the thin warm-grey rule, shown in order by the blocks channel"
   }
  },
  "channels": {
-  "on": {
-   "kind": "progress",
-   "default": 1,
-   "about": "0 \u2192 1 slides in, 1 \u2192 0 out the same way"
-  },
-  "page": {
-   "kind": "number",
-   "default": 0,
-   "about": "which page (a fraction crossfades)"
-  },
-  "type": {
-   "kind": "number",
-   "default": 99,
-   "about": "lines typed (a fraction types the next)"
-  },
-  "run": {
-   "kind": "number",
-   "default": -1,
-   "about": "the running line (-1 none); a fraction moves the dot between lines"
-  },
-  "note": {
-   "kind": "number",
-   "default": 0,
-   "about": "notes shown, in order"
-  },
-  "struck": {
-   "kind": "number",
-   "default": 0,
-   "about": "strikes drawn, in order"
-  },
-  "spans": {
-   "kind": "number",
-   "default": 0,
-   "about": "spans shown, in order"
-  },
-  "msg": {
-   "kind": "number",
-   "default": -1,
-   "about": "the message shown (-1 none; a fraction crossfades)"
-  },
-  "leads": {
-   "kind": "number",
-   "default": 0,
-   "about": "leaders drawn, in order"
-  },
-  "dim": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 \u2192 1 the card greys back"
-  },
+  "on": {"kind":"progress","default":1,"about":"0 → 1 slides in, 1 → 0 out the same way"},
+  "page": {"kind":"number","default":0,"about":"which page (a fraction crossfades)"},
+  "type": {"kind":"number","default":99,"about":"lines typed (a fraction types the next)"},
+  "run": {"kind":"number","default":-1,"about":"the running line (-1 none); a fraction moves the dot between lines"},
+  "note": {"kind":"number","default":0,"about":"notes shown, in order"},
+  "struck": {"kind":"number","default":0,"about":"strikes drawn, in order"},
+  "spans": {"kind":"number","default":0,"about":"spans shown, in order"},
+  "msg": {"kind":"number","default":-1,"about":"the message shown (-1 none; a fraction crossfades)"},
+  "leads": {"kind":"number","default":0,"about":"leaders drawn, in order"},
+  "dim": {"kind":"progress","default":0,"about":"0 → 1 the card greys back"},
   "pause": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the running line paused: its band grey, two bars at its right end"
-  }
+   "about": "0 → 1 the running line paused: its band grey, two bars at its right end"
+  },
+  "runa": {
+   "kind": "number",
+   "default": 1,
+   "about": "1 → 0 the running line's band and dot fade out (and back in), so it can move unseen"
+  },
+  "alarm": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the alarm lines' faces turn red, blinking slowly; 1 → 0 back to ink"
+  },
+  "lift": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the lifts pieces rise off their line and leave through the top of the frame (turn the page under them as they go)"
+  },
+  "gone": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(comment 561) 0 → 1 compiled away: the code fades and the card thins to a dashed outline of itself"
+  },
+  "swap": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the notes that have a text2 are rewritten as a tape (old value out below, new in from above)"
+  },
+  "edit": {
+   "kind": "progress",
+   "default": 1,
+   "about": "(review, scene 12) 0 → 1 the retype edits happen: the old words deleted from their end, the new ones typed in, a caret at the place"
+  },
+  "blocks": {"kind":"number","default":0,"about":"blocks shown, in order (a fraction fades the next one in)"},
+  "blocksa": {"kind":"progress","default":1,"about":"1 → 0 every block's outline eases off together"}
  },
- "code": {
-  "file": "parts/srccard/srccard.js"
- },
- "made": {
-  "by": "hand",
-  "at": 1794900000000
- }
+ "code": {"file":"parts/srccard/srccard.js"},
+ "made": {"by":"hand","at":1794963690972}
 }

@@ -34,8 +34,9 @@ function build(p) {
       c.setLineDash([.1, 4.2]); stroke(DS.color('ink'), 2.4, 0, 0); c.setLineDash([]);
     } else {
       const coral = DS.color('coral.500'), cut = cliff >= 0 ? path.findIndex(x => x.i > cliff) : -1;
-      // (2026-11-16, sheets A4/B4) a wide soft coral band offset under a firm black line
-      stroke('rgba(231,124,106,.9)', 11, 3.2, 3.2);
+      // (2026-11-16, sheets A4/B4) a wide soft coral band offset under a firm black line: the one coral (the slab's),
+      // lighter only as a tint of it on the paper
+      c.globalAlpha = .55; stroke(coral, 11, 3.2, 3.2); c.globalAlpha = 1;
       stroke(DS.color('ink'), 3.4, 0, 0);
       if (cut > 0 && fall > 0) { c.globalAlpha = fall; stroke(coral, 4.2, 0, 0, cut - 1); c.globalAlpha = 1; }
       // the arrowhead at the tip, along the last stretch

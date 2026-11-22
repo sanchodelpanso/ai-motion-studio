@@ -1,13 +1,10 @@
+{"id":"memcore-bad-13.2","target":"memcore","verb":"drive","channel":"bad","from":0,"to":1,"start":{"at":13.2},"length":3,"ease":"eio","by":"hand"}
+{"id":"l-bad-on","target":"l-bad","verb":"drive","channel":"on","from":0,"to":1,"start":{"at":13.2},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"memcore-bad-17.2","target":"memcore","verb":"drive","channel":"bad","from":1,"to":0,"start":{"at":17.2},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"memcore-words-19.4","target":"memcore","verb":"drive","channel":"words","from":0,"to":1,"start":{"at":19.4},"length":1,"ease":"eio","by":"hand"}
 {"id":"memcore-asm-20.8","target":"memcore","verb":"drive","channel":"asm","from":0,"to":1,"start":{"at":20.8},"length":1.4,"ease":"eio","by":"hand"}
 {"id":"memcore-stamp-23","target":"memcore","verb":"drive","channel":"stamp","from":0,"to":1,"start":{"at":23},"length":5.6,"ease":"eio","by":"hand"}
 {"id":"memcore-run-29.2","target":"memcore","verb":"drive","channel":"run","from":0,"to":3,"start":{"at":29.2},"length":4,"ease":"eio","by":"hand"}
-{"id":"memcore-asm-34","target":"memcore","verb":"drive","channel":"asm","from":1,"to":0,"start":{"at":34},"length":1,"ease":"eio","by":"hand"}
-{"id":"memcore-words-34","target":"memcore","verb":"drive","channel":"words","from":1,"to":0,"start":{"at":34},"length":1,"ease":"eio","by":"hand"}
-{"id":"memcore-many-34.2","target":"memcore","verb":"drive","channel":"many","from":0,"to":1.6,"start":{"at":34.2},"length":2.6,"ease":"eio","by":"hand"}
 {"id":"l-bad-off","target":"l-bad","verb":"drive","channel":"on","from":1,"to":0,"start":{"at":18},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"cam-18","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[600,0,800,12,50,2400,14]],[1,[190,40,640,22,38,2000,14],"eio"]],"start":{"at":18},"length":1.6,"by":"hand"}
 {"id":"l-asm-on","target":"l-asm","verb":"drive","channel":"on","from":0,"to":1,"start":{"at":19.6},"length":0.4,"ease":"eio","by":"hand"}
-{"id":"l-asm-off","target":"l-asm","verb":"drive","channel":"on","from":1,"to":0,"start":{"at":34},"length":0.3,"ease":"eio","by":"hand"}
-{"id":"cam-34","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[190,40,640,22,38,2000,14]],[1,[470,0,4880,10,50,1500,14],"eio"]],"start":{"at":34},"length":2.4,"by":"hand"}

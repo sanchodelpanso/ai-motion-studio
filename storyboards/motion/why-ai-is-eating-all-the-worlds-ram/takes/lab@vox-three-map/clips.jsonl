@@ -1,0 +1,12 @@
+{"id":"fell-0-grey-k1","target":"fell-0","verb":"keys","channel":"grey","keys":[[0,0.6],[1,0.6]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"fell-1-grey-k2","target":"fell-1","verb":"keys","channel":"grey","keys":[[0,0.6],[1,0.6]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"fell-2-grey-k3","target":"fell-2","verb":"keys","channel":"grey","keys":[[0,0.6],[1,0.6]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"fell-3-grey-k4","target":"fell-3","verb":"keys","channel":"grey","keys":[[0,0.6],[1,0.6]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"fell-4-grey-k5","target":"fell-4","verb":"keys","channel":"grey","keys":[[0,0.6],[1,0.6]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"fell-5-grey-k6","target":"fell-5","verb":"keys","channel":"grey","keys":[[0,0.6],[1,0.6]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"oven-samsung-glow-k7","target":"oven-samsung","verb":"keys","channel":"glow","keys":[[0,0.95],[1,0.95]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"oven-samsung-dial-k8","target":"oven-samsung","verb":"keys","channel":"dial","keys":[[0,0.3],[1,0.3]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"oven-sk-hynix-glow-k9","target":"oven-sk-hynix","verb":"keys","channel":"glow","keys":[[0,0.95],[1,0.95]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"oven-sk-hynix-dial-k10","target":"oven-sk-hynix","verb":"keys","channel":"dial","keys":[[0,0.3],[1,0.3]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"oven-micron-glow-k11","target":"oven-micron","verb":"keys","channel":"glow","keys":[[0,0.95],[1,0.95]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"oven-micron-dial-k12","target":"oven-micron","verb":"keys","channel":"dial","keys":[[0,0.3],[1,0.3]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}

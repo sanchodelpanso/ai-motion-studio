@@ -1,0 +1,27 @@
+{
+ "$name": "clip",
+ "about": "A clipping: a page of a document as a photocopy, with a chart and/or a paragraph, marked in yellow highlighter (lying; at.rx = π/2 hangs it on a wall).",
+ "size": [400,300],
+ "params": {
+  "w": {"kind":"number","default":400,"about":"width, mm"},
+  "d": {"kind":"number","default":300,"about":"height, mm"},
+  "source": {"kind":"text","default":"","about":"the small line at its head"},
+  "title": {"kind":"text","default":"","about":"its heading"},
+  "unit": {"kind":"text","default":"","about":"the chart's small heading"},
+  "logo": {"kind":"text","default":"","about":"a logo asset at its head"},
+  "points": {"kind":"list","default":[],"about":"the chart's line, [[x, y]] 0 → 1"},
+  "ticks": {"kind":"list","default":[],"about":"[[x, label, highlighted]]"},
+  "cliff": {"kind":"number","default":-1,"about":"the point index the fall starts at"},
+  "body": {"kind":"text","default":"","about":"a paragraph"},
+  "hi": {"kind":"list","default":[],"about":"phrases of the paragraph marked"},
+  "bodyPx": {"kind":"number","default":0,"about":"the paragraph's capital height, mm"},
+  "foot": {"kind":"text","default":"","about":"a small line at its foot"},
+  "lift": {"kind":"number","default":0,"about":"mm off the ground"}
+ },
+ "channels": {
+  "draw": {"kind":"number","default":1,"about":"the chart's line, 0 → 1"},
+  "mark": {"kind":"number","default":1,"about":"the highlighter, 0 → 1"}
+ },
+ "code": {"file":"parts/clip/clip.js"},
+ "made": {"by":"hand","at":1794839860126}
+}

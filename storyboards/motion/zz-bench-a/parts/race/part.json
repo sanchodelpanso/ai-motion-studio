@@ -1,0 +1,12 @@
+{
+ "$name": "race",
+ "code": {"file":"parts/race/race.js"},
+ "made": {"by":"hand","at":1794500185347},
+ "about": "Two lanes counting to a million: C across at once, Python creeping; later Python riding on C.",
+ "size": [190,62],
+ "params": {},
+ "channels": {
+  "run": {"kind":"number","default":1,"about":"the race, 0 → 1"},
+  "ride": {"kind":"number","default":0,"about":"Python riding on C, 0 → 1"}
+ }
+}

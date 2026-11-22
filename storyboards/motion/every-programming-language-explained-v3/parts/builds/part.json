@@ -1,1 +1,13 @@
-{"$name": "builds", "about": "The builds (2026-11-16 rebuild, chapter 6): a card of build rows beside the code: BUILD 1, 2, 3 failed (red cross, the error's code and words), each turning to a green tick as it is fixed, then BUILD 4 PASSED.", "size": [300, 196], "params": {"rows": {"kind": "list", "default": [], "about": "[[code, words], …] the failed builds' errors"}}, "channels": {"on": {"kind": "progress", "default": 1}, "n": {"kind": "number", "default": 0, "about": "0 → N+1 rows appear in turn (the last the pass)"}, "fixed": {"kind": "number", "default": 0, "about": "0 → N the failed rows turn green in turn"}}, "code": {"file": "parts/builds/builds.js"}, "made": {"by": "hand", "at": 1794819400000}}
+{
+ "$name": "builds",
+ "about": "The builds (2026-11-16 rebuild, chapter 6): a card of build rows beside the code: BUILD 1, 2, 3 failed (red cross, the error's code and words), each turning to a green tick as it is fixed, then BUILD 4 PASSED.",
+ "size": [300,196],
+ "params": {"rows":{"kind":"list","default":[],"about":"[[code, words], …] the failed builds' errors"}},
+ "channels": {
+  "on": {"kind":"progress","default":1},
+  "n": {"kind":"number","default":0,"about":"0 → N+1 rows appear in turn (the last the pass)"},
+  "fixed": {"kind":"number","default":0,"about":"0 → N the failed rows turn green in turn"}
+ },
+ "code": {"file":"parts/builds/builds.js"},
+ "made": {"by":"hand","at":1794963663649}
+}

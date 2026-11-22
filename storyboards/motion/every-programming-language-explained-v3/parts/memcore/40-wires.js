@@ -19,3 +19,8 @@ const __mBT = [[410, 30, -109], [430, 30, -100], [430, 30, -74], [430, 16, -64],
 const __mBR = [[430, 13, -70], [430, 13, -70], [430, 13, -70], [430, 13, -70], [430, 13, 10]];
 const __mRT = [[566, 20, 75], [588, 16, 75], [588, 16, 186], [268, 16, 186], [268, 16, 70], [262, 30, 68], [226, 30, 64]];
 const __mRR = [[562, 13, 75], [588, 13, 75], [588, 13, 186], [268, 13, 186], [268, 13, 70], [260, 13, 70], [260, 13, 70]];
+
+// (comment 659) the opcode lines: from the instruction register's first two cells up over the panel's top margin, down the
+// gutter beside the opcode table and into the row they select (row L at z -204 + 34 L, its left edge at x 456)
+const __mOPZ = (L) => __mCU.z0 + 66 + L * 34;
+const __mOPT = (L) => [[__mIRX(.5), 31.6, __mIRZ], [__mIRX(.5), 31.6, -218], [__mIRX(.5), 27.6, -228], [446, 27.6, -228], [446, 27.6, __mOPZ(L)], [460, 27.6, __mOPZ(L)]];

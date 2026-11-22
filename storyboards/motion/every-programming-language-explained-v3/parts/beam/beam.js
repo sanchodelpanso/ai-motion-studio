@@ -22,11 +22,13 @@ function build(p) {
     segs.push({ a, b, len, from: L, m, h, r: w / 2 }); L += len;
   }
   // the head: a small bright bead with a wider soft glow
-  const head = new THREE.Group();
-  head.add(new THREE.Mesh(new THREE.SphereGeometry(w * 1.5, 16, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(CH).lerp(new THREE.Color('#ffffff'), .5), fog: false })));
-  const hg = new THREE.Mesh(new THREE.SphereGeometry(w * 4, 16, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(C), fog: false, transparent: true, opacity: .35, depthWrite: false }));
+  // dot (mm, 0 = off): the head drawn as one bright solid dot in the line's colour with a soft halo, big enough to read
+  // in a 400 px frame (reviewer, comment 357: the like is one bright coral dot, never a faint smudge)
+  const head = new THREE.Group(), dot = Number(p.dot) || 0;
+  head.add(new THREE.Mesh(new THREE.SphereGeometry(dot || w * 1.5, 20, 14), new THREE.MeshBasicMaterial({ color: dot ? new THREE.Color(C).lerp(new THREE.Color(CH), .35) : new THREE.Color(CH).lerp(new THREE.Color(P.crease), .5), fog: false })));
+  const hg = new THREE.Mesh(new THREE.SphereGeometry(dot ? dot * 2 : w * 4, 16, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(C), fog: false, transparent: true, opacity: dot ? .3 : .35, depthWrite: false }));
   hg.userData.flat = true; head.add(hg); g.add(head);
-  g.userData = { segs, L, head, core, halo };
+  g.userData = { segs, L, head, core, halo, dot };
   g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
   return g;
 }
@@ -51,5 +53,7 @@ function update(g, p, ch) {
   if (!tip && d >= u.L && u.segs.length) tip = u.segs[u.segs.length - 1].b.clone();
   u.head.visible = !!tip && d > f && (ch.head ?? 1) > .5 && quiet < .5;
   if (tip) u.head.position.copy(tip);
+  // a dot head grows as it leaves and shrinks as its tail catches it: it never pops in or out (comment 357)
+  if (u.dot) u.head.scale.setScalar(Math.max(.001, Math.min(1, (d - f) / (u.dot * 3))));
   accent(g, true);
 }

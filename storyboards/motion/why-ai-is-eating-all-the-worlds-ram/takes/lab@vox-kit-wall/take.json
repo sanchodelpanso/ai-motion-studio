@@ -1,0 +1,20 @@
+{
+ "$name": "lab@vox-kit-wall",
+ "scene": "more-than-ever",
+ "length": 33.864,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The set.","params":{"kind":"grey","back":240,"r":80,"pitch":40},"at":{"x":30000,"y":0,"z":0}},
+  {"ch":{},"id":"clip","type":"clip","about":"What the kit has cost, a clipping.","at":{"x":29700,"y":292,"z":-239.8,"rot":0.04,"rx":1.5707963267948966},"params":{"w":270,"d":310,"source":"Retail price · US dollars","title":"32 GB DDR5 kit","points":[[0,0.2],[0.2,0.21],[0.38,0.19],[0.55,0.27],[0.66,0.42],[0.74,0.4],[0.84,0.68],[0.9,0.64],[1,0.95]],"ticks":[[0.14,"AUG 2025",1],[0.86,"NOV 2026",1]],"lift":3}},
+  {"ch":{},"id":"kit","type":"kit","about":"The kit of RAM, hung flat.","at":{"x":30030,"y":262,"z":-233.8,"rot":0.32,"sc":2.5,"rx":1.5707963267948966}},
+  {"ch":{},"id":"was","type":"strip","about":"The old price, struck.","at":{"x":30262,"y":452,"z":-239.8,"rot":0.04,"rx":1.5707963267948966},"params":{"text":"$108","px":30,"sub":"MID-2025","subCol":"inkSoft","strike":1,"lift":5}},
+  {"ch":{},"id":"now","type":"strip","about":"Today's price.","at":{"x":30335,"y":322,"z":-239.8,"rot":-0.03,"rx":1.5707963267948966},"params":{"text":"$450","px":74,"sub":"TODAY","under":"#ea8a70","lift":9}},
+  {"ch":{},"id":"arrow","type":"ink","about":"From the old price to the new.","params":{"pts":[[0,0],[58,-6],[70,34]],"w":4.5},"at":{"x":30322,"y":452,"z":-239.8,"rx":1.5707963267948966}},
+  {"ch":{},"id":"coins-was","type":"coins","about":"$108 in coins.","at":{"x":30252,"y":0,"z":30},"params":{"layout":"stack","max":30}},
+  {"ch":{},"id":"coins-now","type":"coins","about":"$450 in coins.","at":{"x":30330,"y":0,"z":0},"params":{"layout":"stack","max":30}},
+  {"ch":{},"id":"camera","type":"camera","about":"The shot.","params":{"orbit":[30015,238,-100,0,5,1420,22]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1794854632606,"notes":"Still, SC01 as a flat wall collage."}
+}

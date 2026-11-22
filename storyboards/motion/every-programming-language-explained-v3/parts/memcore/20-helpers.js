@@ -16,6 +16,9 @@ function __mHole(r) {
   const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 28), mat(P.paper)); disc.rotation.x = -Math.PI / 2; disc.position.y = .45; g.add(disc);
   return g;
 }
+// (comment 658) the run-on list's growth, tail 0 → 1: the first 80% of it brings the rows that can be seen (0x10 on, about 16 of them)
+// in at an even pace, the last 20% runs the rest out of the frame
+function __mTailK(t) { t = Math.max(0, Math.min(1, t)); return t < .8 ? (t / .8) * (16 / 82) : 16 / 82 + (66 / 82) * ((t - .8) / .2); }
 function __mC(v) { return Math.max(0, Math.min(1, v)); }
 function __mW(v, a, b) { return __mC((v - a) / (b - a)); }
 function __mE(k) { const t = __mC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

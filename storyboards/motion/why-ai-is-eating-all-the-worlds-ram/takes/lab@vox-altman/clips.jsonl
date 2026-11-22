@@ -1,0 +1,3 @@
+{"id":"pc-glow-k1","target":"pc","verb":"keys","channel":"glow","keys":[[0,1],[1,1]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"pc-open-k2","target":"pc","verb":"keys","channel":"open","keys":[[0,1],[1,1]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"gauge-v-k3","target":"gauge","verb":"keys","channel":"v","keys":[[0,0.05],[1,0.05]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}

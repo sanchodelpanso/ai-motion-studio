@@ -1,0 +1,57 @@
+{
+ "$name": "cache@ch",
+ "scene": "cache-idea",
+ "length": 76.593,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "cuts": [{"kind":"cut","length":0},{"kind":"cut","length":0},{"kind":"cut","length":0},{"kind":"cut","length":0}],
+ "carry": {
+  "from": "registers@ch",
+  "ids": ["camera","road","core","clock","cache","tag-cache","ram","tag-ram","vram","tag-vram","hbm","tag-hbm","firmware","tag-firmware","ssd","tag-ssd","disk","tag-disk","tape","tag-tape","arrow"],
+  "params": {"tag-cache":{"times":[["3","SECONDS","1 ns"],["3–60","SECONDS","1–20 ns","CACHE","MEGABYTES"]]}}
+ },
+ "instances": [
+  {"ch":{},"id":"die","type":"cpu","about":"The processor of the ladder, 8× larger, so the camera can stand among its cores: the same model (a pale tray rising beside each core, then L1, L2 and L3, all coral, a miss flashing through them).","at":{"x":8000,"y":0,"z":0,"sc":9.25},"params":{"core":1}},
+  {"ch":{"grow":0},"id":"bus","type":"trace","about":"The long gold trace from core 1's tray out over the package edge and away across the paper: the long way to memory.","at":{"x":0,"y":0,"z":0},"params":{"style":"gold","width":12,"pts":[[8379,35.5,-111],[8416,35.5,0],[8486,35.5,0],[8492,49,0],[8524,49,0],[8532,0.5,0],[9800,0.5,0]]}},
+  {"ch":{},"id":"b1","type":"byte","about":"A byte the core asked for, arriving slowly along the trace; it leaves a copy in the tray.","at":{"x":9000,"y":1,"z":0,"sc":0}},
+  {"ch":{},"id":"b2","type":"byte","about":"The next byte along the trace, into the tray.","at":{"x":9000,"y":1,"z":0,"sc":0}},
+  {"ch":{},"id":"b3","type":"byte","about":"A third byte along the trace, into the tray.","at":{"x":9000,"y":1,"z":0,"sc":0}},
+  {"ch":{},"id":"h1","type":"byte","about":"The first byte going on from the tray into the core.","at":{"x":8328,"y":44.4,"z":-240,"sc":0}},
+  {"ch":{},"id":"h2","type":"byte","about":"The second byte going on into the core.","at":{"x":8328,"y":44.4,"z":-195,"sc":0}},
+  {"ch":{},"id":"h3","type":"byte","about":"The third byte going on into the core.","at":{"x":8328,"y":44.4,"z":-150,"sc":0}},
+  {"ch":{},"id":"r1","type":"byte","about":"The same byte asked for again: it hops in from the tray at once, the trace empty.","at":{"x":8328,"y":44.4,"z":-240,"sc":0}},
+  {"ch":{},"id":"r2","type":"byte","about":"Another byte asked for again, from the tray.","at":{"x":8328,"y":44.4,"z":-195,"sc":0}},
+  {"ch":{"on":0},"id":"l-cache","type":"label","about":"CACHE: what it just used, naming the tray.","at":{"x":8406.5,"y":48,"z":-331.5},"params":{"text":"CACHE","sub":"WHAT IT JUST USED","size":17,"yaw":-6,"to":[-65,-3,125]}},
+  {"ch":{"on":0},"id":"loop","type":"loop-ring","about":"A short loop of eight instruction tiles turning on core 1's top, each byte served from the tray beside it.","at":{"x":8166.5,"y":76.8,"z":-166.5,"sc":8.5},"params":{"from":[19,0]}},
+  {"ch":{},"id":"laps","type":"clock-card","about":"The counter behind the core: the same loop, run up to a million laps.","at":{"x":8150,"y":35,"z":-390,"sc":0},"params":{"numw":0.62,"times":[["1","LAP","","THE SAME LOOP"],["10","LAPS","","THE SAME LOOP"],["1,000","LAPS","","THE SAME LOOP"],["100,000","LAPS","","THE SAME LOOP"],["1,000,000","LAPS","","THE SAME LOOP"]]}},
+  {"ch":{},"id":"t-l1","type":"clock-card","about":"L1: three seconds away, 48 KB.","at":{"x":7590,"y":0,"z":790,"sc":0},"params":{"numw":0.3,"times":[["3","SECONDS","1 ns","L1","48 KB"]]}},
+  {"ch":{},"id":"t-l2","type":"clock-card","about":"L2: twelve seconds, 2 MB.","at":{"x":8000,"y":0,"z":790,"sc":0},"params":{"numw":0.36,"times":[["12","SECONDS","4 ns","L2","2 MB"]]}},
+  {"ch":{},"id":"t-l3","type":"clock-card","about":"L3: about a minute, 32 MB.","at":{"x":8410,"y":0,"z":790,"sc":0},"params":{"numw":0.3,"times":[["1","MINUTE","20 ns","L3","32 MB"]]}},
+  {"ch":{"count":0,"array":0},"id":"cells-s","type":"sram-cell","about":"The sheet of SRAM cells at the L3's own scale, lying on its surface: the fine grid resolving into cells.","at":{"x":8000,"y":49.05,"z":0,"sc":0}},
+  {"ch":{"count":0,"array":1},"id":"cells","type":"sram-cell","about":"The same sheet of cells, 20× larger: one bit of cache, six transistors, held large in the middle.","at":{"x":20000,"y":0,"z":0}},
+  {"ch":{"on":0},"id":"l-six","type":"label","about":"One bit, six transistors.","at":{"x":20120,"y":14,"z":-40},"params":{"text":"ONE BIT","sub":"SIX TRANSISTORS","size":9,"yaw":0,"to":[-40,-10,30]}},
+  {"ch":{},"id":"hit","type":"byte","about":"A byte found in L1: a short hop into the core.","at":{"x":8212.75,"y":79.9,"z":-162,"sc":0}},
+  {"ch":{"on":0},"id":"l-hit","type":"label","about":"A hit.","at":{"x":8060,"y":82,"z":-320},"params":{"text":"HIT","sub":"IT WAS IN L1","size":16,"yaw":-8,"to":[150,0,158]}},
+  {"ch":{"on":0},"id":"l-miss","type":"label","about":"A miss.","at":{"x":8060,"y":82,"z":-320},"params":{"text":"MISS","sub":"NOT IN L1, L2 OR L3","size":16,"yaw":-8,"to":[150,0,158]}},
+  {"ch":{"grow":0},"id":"req","type":"trace","about":"The request on the ladder: a dotted coral path from the processor down past the cache step to RAM.","at":{"x":0,"y":0,"z":0},"params":{"style":"dots","width":4.5,"gap":10,"pts":[[47,463,-20],[104,463,-20],[112,457,-20],[128,457,-60],[128,457,-97],[128,382,-97],[128,382,-287],[128,307,-287],[128,307,-360],[92,307,-392]]}},
+  {"ch":{"grow":0},"id":"req-in","type":"trace","about":"The same way out inside: a dotted coral path from core 1's L1 out over the package edge.","at":{"x":0,"y":0,"z":0},"params":{"style":"dots","width":9,"gap":22,"pts":[[8212,82,-162],[8290,82,-162],[8390,50,-74],[8416,40,0],[8486,40,0],[8492,52,0],[8524,52,0],[8534,1,0],[9800,1,0]]}},
+  {"ch":{},"id":"line","type":"cache-line","about":"What comes back: not one byte but the whole row, 64 coral cubes in a pale tray, set down on core 1's L1 and read along.","at":{"x":9300,"y":3,"z":0,"sc":0}},
+  {"ch":{},"id":"line2","type":"cache-line","about":"The next row, already on its way in before it is asked for.","at":{"x":9500,"y":3,"z":0,"sc":0}},
+  {"ch":{"on":0},"id":"l-row","type":"label","about":"Sixty-four bytes: the whole row.","at":{"x":8060,"y":82,"z":-320},"params":{"text":"64 BYTES","sub":"THE WHOLE ROW","size":16,"yaw":-8,"to":[120,4,120]}},
+  {"ch":{"on":0},"id":"l-next","type":"label","about":"The next one, before you ask.","at":{"x":8600,"y":56,"z":-200},"params":{"text":"THE NEXT ONE","sub":"BEFORE YOU ASK","size":16,"yaw":-8,"to":[40,-50,200]}}
+ ],
+ "clips": {
+  "$scenes": [
+   {"scene":"cache-idea","at":0,"file":"clips/01-cache-idea.jsonl"},
+   {"scene":"cache-levels","at":21.483,"file":"clips/02-cache-levels.jsonl"},
+   {"scene":"cache-sram","at":36.623,"file":"clips/03-cache-sram.jsonl"},
+   {"scene":"cache-miss","at":51.93,"file":"clips/04-cache-miss.jsonl"}
+  ]
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794779522352,
+  "notes": "Chapter 4 (Cache) drawn by hand (.scratch/cache-shot.mjs): into the processor, a tray beside each core and the long trace, a loop; three sizes; into the L3, six transistors a bit, half the chip coral; a hit, a miss out to RAM on the ladder, a whole row back, the cache card."
+ },
+ "span": ["cache-idea","cache-levels","cache-sram","cache-miss"]
+}

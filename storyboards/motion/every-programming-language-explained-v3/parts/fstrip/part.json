@@ -21,8 +21,13 @@
    "default": -1,
    "about": "(chapter 10) every tick from this number on never comes: red empty slots (-1 none)"
   },
-  "ok": {"kind":"progress","default":0,"about":"(chapter 10) over 0.5 every tick green"}
+  "ok": {"kind":"progress","default":0,"about":"(chapter 10) over 0.5 every tick green"},
+  "deliver": {
+   "kind": "number",
+   "default": -1,
+   "about": "the tick from which every frame arrives in time, green, each new one as it comes in (-1 none; comment 442)"
+  }
  },
  "code": {"file":"parts/fstrip/fstrip.js"},
- "made": {"by":"hand","at":1794800200000}
+ "made": {"by":"hand","at":1794963672389}
 }

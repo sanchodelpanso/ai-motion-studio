@@ -21,9 +21,9 @@
  "clips": {
   "$scenes": [
    {"scene":"things-not-numbers","at":0,"file":"clips/01-things-not-numbers.jsonl"},
-   {"scene":"it-evaporates","at":20.895,"file":"clips/02-it-evaporates.jsonl"},
-   {"scene":"templates","at":44.524,"file":"clips/03-templates.jsonl"},
-   {"scene":"engines","at":61.607,"file":"clips/04-engines.jsonl"}
+   {"scene":"it-evaporates","at":18.822,"file":"clips/02-it-evaporates.jsonl"},
+   {"scene":"templates","at":40.031,"file":"clips/03-templates.jsonl"},
+   {"scene":"engines","at":54.286,"file":"clips/04-engines.jsonl"}
   ]
  },
  "made": "by hand: chapter 4's object library (2026-11-15), shown for comments before the chapter's take is assembled",

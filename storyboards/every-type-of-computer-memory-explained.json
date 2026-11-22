@@ -480,37 +480,25 @@
       ],
       "visuals": [
         "0.0s On \"Why\": A motherboard on the paper, in real detail: the processor in its socket, two RAM sticks in their slots a hand away, an SSD further off, traces running between them.",
-        "2.7s On \"light\": A coral ring of light leaves the core and spreads across the board for exactly one tick of the clock, then stops. A ruler printed on the board measures it: 9 CM. The RAM sticks stand just outside the ring; the SSD far outside.",
-        "12.8s On \"millimetres\": Everything outside the ring dims. Inside it, close round the core, a small bright patch remains: the only place memory can be reached in one step."
+        "2.7s On \"light\": A coral ring of light spreads from the core for one tick of the clock, then stops. A radius from the core to its edge, and a label on the paper beside the board: 9 CM. The RAM sticks stand just outside the ring, board between; the SSD far outside.",
+        "12.8s On \"millimetres\": Everything outside the ring dims. Inside it, close round the core, a small bright patch remains over the cores: the only place memory can be reached in one step."
       ],
       "beats": [
         [
           0,
-          "On \"Why\": A motherboard on the paper, in real detail: the processor in its socket, two RAM sticks in their slots a hand away, an SSD further off, traces running between them.",
-          {
-            "part": "p0401"
-          }
+          "On \"Why\": A motherboard on the paper, in real detail: the processor in its socket, two RAM sticks in their slots a hand away, an SSD further off, traces running between them."
         ],
         [
-          2.729,
-          "On \"light\": A coral ring of light leaves the core and spreads across the board for exactly one tick of the clock, then stops. A ruler printed on the board measures it: 9 CM. The RAM sticks stand just outside the ring; the SSD far outside.",
-          {
-            "part": "p0402"
-          }
+          2.7,
+          "On \"light\": A coral ring of light spreads from the core for one tick of the clock, then stops. A radius from the core to its edge, and a label on the paper beside the board: 9 CM. The RAM sticks stand just outside the ring, board between; the SSD far outside."
         ],
         [
-          12.764,
-          "On \"millimetres\": Everything outside the ring dims. Inside it, close round the core, a small bright patch remains: the only place memory can be reached in one step.",
-          {
-            "part": "p0403"
-          }
+          12.8,
+          "On \"millimetres\": Everything outside the ring dims. Inside it, close round the core, a small bright patch remains over the cores: the only place memory can be reached in one step."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "9 CM",
-        "1 SECOND"
-      ],
+      "onScreen": [],
       "composition": "The processor dead centre; the ring is the picture. The RAM sticks clearly outside its edge.",
       "purpose": "The physical reason fast memory must be small: even light is too slow.",
       "assumes": [
@@ -699,45 +687,31 @@
         }
       ],
       "visuals": [
-        "0.0s On \"The\": The core from the opening, now filling the frame: blocks of logic in blue on the charcoal die, fine wiring between them.",
-        "3.7s On \"Registers\": One block lifts its roof: sixteen long trays side by side, each a row of 64 small cells, some coral (ones), some empty. The coral byte from the road sits in one of the trays.",
-        "8.0s On \"add\": Two trays send their numbers along short wires into an adder beside them; the result comes out and lands in a third tray.",
-        "14.1s On \"sixteen\": A small count beside the trays: 16."
+        "0.0s On \"The\": The camera pushes in on the processor on the top step until one of its four cobalt cores fills the frame. No cut, no fade: one continuous move.",
+        "3.7s On \"Registers\": That core's cobalt cover lifts up and away, and the camera swings round over what was under it: sixteen long trays side by side, each a row of 64 small cells, some coral (ones), some dark. The coral byte from the road drops into one of the trays.",
+        "8.0s On \"add\": Two trays (5: …0101, 7: …0111) send their numbers along short wires into an adder beside them, picked out by thin gold rails while every other tray dims; the third tray's tag reads \"?\" and its old bits stay dimmed until the result lands: 12, …1100, the only sum ever shown.",
+        "14.1s On \"sixteen\": A small count beside the trays: AN X86-64 PROGRAM NAMES · 16 REGISTERS · ABOUT 100 BYTES."
       ],
       "beats": [
         [
           0,
-          "On \"The\": The core from the opening, now filling the frame: blocks of logic in blue on the charcoal die, fine wiring between them.",
-          {
-            "part": "p0601"
-          }
+          "On \"The\": The camera pushes in on the processor on the top step until one of its four cobalt cores fills the frame. No cut, no fade: one continuous move."
         ],
         [
-          3.66,
-          "On \"Registers\": One block lifts its roof: sixteen long trays side by side, each a row of 64 small cells, some coral (ones), some empty. The coral byte from the road sits in one of the trays.",
-          {
-            "part": "p0602"
-          }
+          3.7,
+          "On \"Registers\": That core's cobalt cover lifts up and away, and the camera swings round over what was under it: sixteen long trays side by side, each a row of 64 small cells, some coral (ones), some dark. The coral byte from the road drops into one of the trays."
         ],
         [
-          7.985,
-          "On \"add\": Two trays send their numbers along short wires into an adder beside them; the result comes out and lands in a third tray.",
-          {
-            "part": "p0603"
-          }
+          8,
+          "On \"add\": Two trays (5: …0101, 7: …0111) send their numbers along short wires into an adder beside them, picked out by thin gold rails while every other tray dims; the third tray's tag reads \"?\" and its old bits stay dimmed until the result lands: 12, …1100, the only sum ever shown."
         ],
         [
-          14.142,
-          "On \"sixteen\": A small count beside the trays: 16.",
-          {
-            "part": "p0604"
-          }
+          14.1,
+          "On \"sixteen\": A small count beside the trays: AN X86-64 PROGRAM NAMES · 16 REGISTERS · ABOUT 100 BYTES."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "16"
-      ],
+      "onScreen": [],
       "composition": "The sixteen trays run across the frame like the rows of a table; the adder at their right end.",
       "purpose": "Where registers are and how few there are.",
       "assumes": [
@@ -750,7 +724,10 @@
       "link": "How does one of those cells hold its bit?",
       "keep": [
         "Sixteen trays",
-        "The adder takes two and writes a third"
+        "The adder takes two and writes a third",
+        "Coral cells are one bits: the three trays of the add hold exactly 5, 7 and 12 in binary",
+        "The target's tag reads ? until 12 lands",
+        "The count card says x86-64 and ABOUT 100 BYTES, agreeing with the voice and the REGISTERS card"
       ],
       "thumb": 0.5,
       "voiceTiming": {
@@ -814,45 +791,31 @@
         }
       ],
       "visuals": [
-        "0.0s On \"Each\": One cell, enlarged: two small gates facing each other, the output of each wired into the other, like two doors leaning shut against each other. One side glows coral (high); it holds the other side dark (low), and the dark side holds it high. Nothing moves: the state is simply locked.",
-        "5.9s On \"locks\": A pulse on the input: the coral jumps to the other side and the two gates brace again, the other way round. It stays.",
-        "8.8s On \"Nothing\": Wires lead straight from the loop to the adder. The value is simply there at the end of them: no door to open, no trip to make.",
-        "12.6s On \"clock\": The ladder. On its top step a small chip settles and its card turns over: REGISTERS · 1 SECOND · 100 BYTES."
+        "0.0s On \"Each\": The camera pushes into one dark cell of RCX; it lifts off, its neighbours slide apart. Under it, one bit: two gates, each output wired into the other, one side coral (high), the other dark. One tag at the output tap on the right reads the bit: 0. No cut, no fade.",
+        "5.9s On \"locks\": A pulse on the input: the coral jumps to the other side and the two gates brace again, the other way round. The output tag turns from 0 to 1. It stays.",
+        "8.8s On \"Nothing\": The cell comes back down, coral now (RCX's tag now reads 28), and the camera pulls back out to the trays: wires lead straight from them to the adder. No door to open, no trip to make.",
+        "12.6s On \"clock\": The core's cover comes back down and the camera pulls on out, one move, to the ladder. On its top step the card turns over: REGISTERS · 1 SECOND · 100 BYTES."
       ],
       "beats": [
         [
           0,
-          "On \"Each\": One cell, enlarged: two small gates facing each other, the output of each wired into the other, like two doors leaning shut against each other. One side glows coral (high); it holds the other side dark (low), and the dark side holds it high. Nothing moves: the state is simply locked.",
-          {
-            "part": "p0701"
-          }
+          "On \"Each\": The camera pushes into one dark cell of RCX; it lifts off, its neighbours slide apart. Under it, one bit: two gates, each output wired into the other, one side coral (high), the other dark. One tag at the output tap on the right reads the bit: 0. No cut, no fade."
         ],
         [
-          5.91,
-          "On \"locks\": A pulse on the input: the coral jumps to the other side and the two gates brace again, the other way round. It stays.",
-          {
-            "part": "p0702"
-          }
+          5.9,
+          "On \"locks\": A pulse on the input: the coral jumps to the other side and the two gates brace again, the other way round. The output tag turns from 0 to 1. It stays."
         ],
         [
-          8.833,
-          "On \"Nothing\": Wires lead straight from the loop to the adder. The value is simply there at the end of them: no door to open, no trip to make.",
-          {
-            "part": "p0703"
-          }
+          8.8,
+          "On \"Nothing\": The cell comes back down, coral now (RCX's tag now reads 28), and the camera pulls back out to the trays: wires lead straight from them to the adder. No door to open, no trip to make."
         ],
         [
-          12.626,
-          "On \"clock\": The ladder. On its top step a small chip settles and its card turns over: REGISTERS · 1 SECOND · 100 BYTES.",
-          {
-            "part": "p0704"
-          }
+          12.6,
+          "On \"clock\": The core's cover comes back down and the camera pulls on out, one move, to the ladder. On its top step the card turns over: REGISTERS · 1 SECOND · 100 BYTES."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "REGISTERS · 1 SECOND · 100 BYTES"
-      ],
+      "onScreen": [],
       "composition": "The loop fills the frame for the first three lines. On the ladder, the top step and its card are lit; the nine below wait, dim.",
       "purpose": "How a register holds a bit, its time and its price: the first card.",
       "assumes": [
@@ -924,37 +887,26 @@
         }
       ],
       "visuals": [
-        "0.0s On \"stash\": The core at work: bytes it asks for arrive from far off the edge of the frame, slowly, along a long trace. Each one, as it arrives, leaves a copy in a small tray set right against the core.",
-        "9.4s On \"The\": The core asks for the same byte again. This time it comes from the tray, at once; the long trace stays empty.",
-        "13.1s On \"loop\": A short loop of instructions, eight small tiles in a ring, turns beside the core. Every lap is served from the tray; a counter runs up to 1,000,000."
+        "0.0s From the ladder the camera pushes into the processor. On \"beside\" a pale tray rises against each core; on \"stash\" a long gold trace runs out over the package edge. Bytes arrive slowly along it, each leaving a copy in the tray. On \"cache\": CACHE · WHAT IT JUST USED.",
+        "9.4s On \"The\": The core asks for the same byte again. This time it hops in from the tray at once; the long trace stays empty.",
+        "13.1s On \"loop\": A short loop of instructions, eight small tiles in a ring, turns on the core's top. Every lap is served from the tray; a counter behind runs up to 1,000,000 LAPS."
       ],
       "beats": [
         [
           0,
-          "On \"stash\": The core at work: bytes it asks for arrive from far off the edge of the frame, slowly, along a long trace. Each one, as it arrives, leaves a copy in a small tray set right against the core.",
-          {
-            "part": "p0801"
-          }
+          "From the ladder the camera pushes into the processor. On \"beside\" a pale tray rises against each core; on \"stash\" a long gold trace runs out over the package edge. Bytes arrive slowly along it, each leaving a copy in the tray. On \"cache\": CACHE · WHAT IT JUST USED."
         ],
         [
-          9.418,
-          "On \"The\": The core asks for the same byte again. This time it comes from the tray, at once; the long trace stays empty.",
-          {
-            "part": "p0802"
-          }
+          9.4,
+          "On \"The\": The core asks for the same byte again. This time it hops in from the tray at once; the long trace stays empty."
         ],
         [
-          13.052,
-          "On \"loop\": A short loop of instructions, eight small tiles in a ring, turns beside the core. Every lap is served from the tray; a counter runs up to 1,000,000.",
-          {
-            "part": "p0803"
-          }
+          13.1,
+          "On \"loop\": A short loop of instructions, eight small tiles in a ring, turns on the core's top. Every lap is served from the tray; a counter behind runs up to 1,000,000 LAPS."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "1,000,000"
-      ],
+      "onScreen": [],
       "composition": "The core left of centre, the tray tight against its right side, the long trace leaving to the far right edge.",
       "purpose": "The idea of a cache: keep what was just used close by.",
       "assumes": [
@@ -1030,57 +982,37 @@
         }
       ],
       "visuals": [
-        "0.0s On \"It\": The whole die on its package: gold pads round the package edge, four cores in blue, each with a coral L1 set into it and a paler L2 strip beside it, and one large pale L3 sheet along the side, its surface a fine grid.",
-        "1.9s On \"L1\": The L1 blocks light: tag L1 · 3 SECONDS · 48 KB.",
-        "5.2s On \"L2\": The L2 strips light: tag L2 · 12 SECONDS · 2 MB.",
-        "7.8s On \"L3\": The L3 sheet lights: tag L3 · 1 MINUTE · 32 MB.",
-        "11.1s On \"Each\": All three lit together, their tags standing in a row from the core outward: small and near, large and far."
+        "0.0s On \"three\": The whole processor on its package: the two rows of cores move apart, a coral L1 plate rises in each core, the tray beside each becomes its L2, and one large pale L3 sheet rises between the rows, touching all four cores, its surface a fine grid.",
+        "1.9s On \"L1\": The L1 plates light; the first card stands below the package: L1 · 3 SECONDS · 48 KB.",
+        "5.2s On \"L2\": The L2 trays light: L2 · 12 SECONDS · 2 MB.",
+        "7.8s On \"L3\": The L3 sheet lights: L3 · 1 MINUTE · 32 MB.",
+        "11.1s On \"Each\": All three lit together, their cards standing in a row under the package: small and near, large and far."
       ],
       "beats": [
         [
           0,
-          "On \"It\": The whole die on its package: gold pads round the package edge, four cores in blue, each with a coral L1 set into it and a paler L2 strip beside it, and one large pale L3 sheet along the side, its surface a fine grid.",
-          {
-            "part": "p0901"
-          }
+          "On \"three\": The whole processor on its package: the two rows of cores move apart, a coral L1 plate rises in each core, the tray beside each becomes its L2, and one large pale L3 sheet rises between the rows, touching all four cores, its surface a fine grid."
         ],
         [
-          1.897,
-          "On \"L1\": The L1 blocks light: tag L1 · 3 SECONDS · 48 KB.",
-          {
-            "part": "p0902"
-          }
+          1.9,
+          "On \"L1\": The L1 plates light; the first card stands below the package: L1 · 3 SECONDS · 48 KB."
         ],
         [
-          5.168,
-          "On \"L2\": The L2 strips light: tag L2 · 12 SECONDS · 2 MB.",
-          {
-            "part": "p0903"
-          }
+          5.2,
+          "On \"L2\": The L2 trays light: L2 · 12 SECONDS · 2 MB."
         ],
         [
-          7.78,
-          "On \"L3\": The L3 sheet lights: tag L3 · 1 MINUTE · 32 MB.",
-          {
-            "part": "p0904"
-          }
+          7.8,
+          "On \"L3\": The L3 sheet lights: L3 · 1 MINUTE · 32 MB."
         ],
         [
-          11.134,
-          "On \"Each\": All three lit together, their tags standing in a row from the core outward: small and near, large and far.",
-          {
-            "part": "p0905"
-          }
+          11.1,
+          "On \"Each\": All three lit together, their cards standing in a row under the package: small and near, large and far."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "L1 · 3 SECONDS · 48 KB",
-        "L2 · 12 SECONDS · 2 MB",
-        "L3 · 1 MINUTE · 32 MB",
-        "CORE"
-      ],
-      "composition": "The die square in the frame; one tag per level, placed in the empty paper round the package, never over the die.",
+      "onScreen": [],
+      "composition": "The die square in the upper frame; the three cards in a row on the paper below the package, never over the die.",
       "purpose": "The three cache levels, where each sits, and their times.",
       "assumes": [
         "What a cache is"
@@ -1154,29 +1086,21 @@
         }
       ],
       "visuals": [
-        "0.0s On \"All\": The fine grid of the L3 resolves into rows of identical cells, each one six tiny transistors: the two braced gates of the register loop, coral locked on one side, repeated without end.",
-        "6.3s On \"half\": Back out to the die. Everything that is cache tints coral: the L1s, the L2s and the whole L3. About half the die is coral."
+        "0.0s On \"All\": The camera pushes down into the L3: its fine grid resolves into rows of identical cells, each six tiny transistors, the two braced gates of the register loop, coral locked on one side. On \"six\" the middle cell's six are numbered (ONE BIT).",
+        "6.3s On \"That\": Back out to the whole die, the cells sinking back into the grid. On \"cache\" everything that is cache tints coral: the L1s, the L2s and the whole L3. About half the die is coral."
       ],
       "beats": [
         [
           0,
-          "On \"All\": The fine grid of the L3 resolves into rows of identical cells, each one six tiny transistors: the two braced gates of the register loop, coral locked on one side, repeated without end.",
-          {
-            "part": "p1001"
-          }
+          "On \"All\": The camera pushes down into the L3: its fine grid resolves into rows of identical cells, each six tiny transistors, the two braced gates of the register loop, coral locked on one side. On \"six\" the middle cell's six are numbered (ONE BIT)."
         ],
         [
-          6.253,
-          "On \"half\": Back out to the die. Everything that is cache tints coral: the L1s, the L2s and the whole L3. About half the die is coral.",
-          {
-            "part": "p1002"
-          }
+          6.3,
+          "On \"That\": Back out to the whole die, the cells sinking back into the grid. On \"cache\" everything that is cache tints coral: the L1s, the L2s and the whole L3. About half the die is coral."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "6 TRANSISTORS · 1 BIT"
-      ],
+      "onScreen": [],
       "composition": "Close: a field of cells, one in the middle held large. Wide: the die as in the scene before, tinted.",
       "purpose": "Cache is register-style memory: fast because it holds itself, bulky for the same reason.",
       "assumes": [
@@ -1244,55 +1168,36 @@
         }
       ],
       "visuals": [
-        "0.0s On \"When\": A core asks for a byte: it is in its L1. A short coral hop, a quick green tick on the L1, and the core carries on.",
-        "2.7s On \"miss\": The next request finds nothing: L1, L2 and L3 each flash empty in turn. The request leaves the die along a dotted coral path, out over the package and away down a trace toward the RAM sticks. The clock tag runs up to 6 MINUTES; the core sits idle, its strip all pale.",
-        "9.9s On \"row\": The answer comes back up the trace not as one cube but as a tray of 64 coral cubes, a cache line, set down in the L1 together. The core reads along the tray, one after the next, each one already there.",
-        "15.4s On \"guesses\": Ahead of it, the next tray is already on its way in, before it is asked for.",
-        "21.0s On \"Fast\": The ladder: the second step takes its part, a die with its three levels, and its card turns over: CACHE · 3 SECONDS – 1 MINUTE · MEGABYTES."
+        "0.0s On \"When\": A core asks for a byte: it is in its L1. A short coral hop into the core, a HIT tag over it, and the core carries on.",
+        "2.7s On \"miss\": L1, L2 and L3 each flash empty grey in turn (MISS). The camera comes out of the processor onto the ladder: a dotted coral path runs down past the cache step to RAM, which lights; its card reads 6 MINUTES.",
+        "10.0s On \"So\": Back inside, a dotted path runs from core 1's L1 out over the package edge. The answer comes back along it as a tray of 64 coral cubes, set down on the L1 (64 BYTES). The core reads along it, each one already there.",
+        "15.4s On \"guesses\": Outside the package the next tray is already on its way in, before it is asked for (THE NEXT ONE · BEFORE YOU ASK).",
+        "21.0s On \"Fast\": Out on the ladder again: the second step takes its colours and its card turns over: CACHE · 3–60 SECONDS · MEGABYTES. The two lit steps, registers and cache, stand together."
       ],
       "beats": [
         [
           0,
-          "On \"When\": A core asks for a byte: it is in its L1. A short coral hop, a quick green tick on the L1, and the core carries on.",
-          {
-            "part": "p1101"
-          }
+          "On \"When\": A core asks for a byte: it is in its L1. A short coral hop into the core, a HIT tag over it, and the core carries on."
         ],
         [
-          2.72,
-          "On \"miss\": The next request finds nothing: L1, L2 and L3 each flash empty in turn. The request leaves the die along a dotted coral path, out over the package and away down a trace toward the RAM sticks. The clock tag runs up to 6 MINUTES; the core sits idle, its strip all pale.",
-          {
-            "part": "p1102"
-          }
+          2.7,
+          "On \"miss\": L1, L2 and L3 each flash empty grey in turn (MISS). The camera comes out of the processor onto the ladder: a dotted coral path runs down past the cache step to RAM, which lights; its card reads 6 MINUTES."
         ],
         [
-          9.95,
-          "On \"row\": The answer comes back up the trace not as one cube but as a tray of 64 coral cubes, a cache line, set down in the L1 together. The core reads along the tray, one after the next, each one already there.",
-          {
-            "part": "p1103"
-          }
+          10,
+          "On \"So\": Back inside, a dotted path runs from core 1's L1 out over the package edge. The answer comes back along it as a tray of 64 coral cubes, set down on the L1 (64 BYTES). The core reads along it, each one already there."
         ],
         [
-          15.407,
-          "On \"guesses\": Ahead of it, the next tray is already on its way in, before it is asked for.",
-          {
-            "part": "p1103"
-          }
+          15.4,
+          "On \"guesses\": Outside the package the next tray is already on its way in, before it is asked for (THE NEXT ONE · BEFORE YOU ASK)."
         ],
         [
-          21.044,
-          "On \"Fast\": The ladder: the second step takes its part, a die with its three levels, and its card turns over: CACHE · 3 SECONDS – 1 MINUTE · MEGABYTES.",
-          {
-            "part": "p1104"
-          }
+          21,
+          "On \"Fast\": Out on the ladder again: the second step takes its colours and its card turns over: CACHE · 3–60 SECONDS · MEGABYTES. The two lit steps, registers and cache, stand together."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "6 MINUTES",
-        "64 BYTES",
-        "CACHE · 3 SECONDS – 1 MINUTE · MEGABYTES"
-      ],
+      "onScreen": [],
       "composition": "The dotted path leads the eye from the core at the left to the frame edge at the right. On the ladder, two steps are lit.",
       "purpose": "What a miss costs, and the cache card.",
       "assumes": [
@@ -1307,7 +1212,7 @@
       "link": "Follow the request out to where it was going.",
       "keep": [
         "L1, L2, L3 tried in that order",
-        "The clock reads 6 MINUTES on the miss"
+        "RAM's card reads 6 MINUTES on the miss"
       ],
       "thumb": 0.5,
       "voiceTiming": {
@@ -4371,12 +4276,693 @@
           "at": 1794699899274,
           "reply": "The cartridge now has a smoked window on top over the brown wound reel and its white hub, a small curl of brown leader tape out of its door onto the step, and an LTO barcode label (000042L9)."
         }
+      },
+      {
+        "id": "mwhn9ty0full",
+        "n": 16,
+        "start": 46.14,
+        "end": 47.14,
+        "text": "[content] The stopped 9 CM ring runs past the RAM: its right edge lands at about x 61%, beyond both blue sticks and all four slots (x 52–58%), so the RAM reads as inside light's reach. The scene must keep \"RAM is outside the ring\". Either make the ring smaller so its edge stops in the gap between the socket's lever and the first RAM slot, or move the RAM slots further right on the board, so both sticks stand clearly outside the ring's edge with board showing between. The SSD stays far outside as now.\n[Area: x 49–62%, y 20–71% of the frame; covers motherboard \"mb\", reach-ring \"ring-light\"]",
+        "at": 1794735659736,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794736371269,
+          "reply": "Moved the four DIMM slots on the motherboard part from 48–75 mm to 104–131 mm from the core, past the 9 cm ring and its halo, with board showing between. Moved the capacitors and chip that were in the way, and the DDR5 silkscreen with the slots. The ring stays at 9 cm and the SSD stays far outside."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794736705706,
+            "text": "Checked at 9 and 10.2 s: the 9 CM ring's coral edge now stops left of the RAM slots. Both blue sticks stand outside it, with the empty first slot between, and the SSD is far outside. The gap between the ring's edge and the first slot is narrow, but the RAM reads as out of reach.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhn9wd58hd8",
+        "n": 17,
+        "start": 48.04,
+        "end": 49.04,
+        "text": "[motion] The labels and their cast shadows pop instead of fading. At 7.92 s the first 9 CM label's shadow appears along the board's bottom edge in one frame. At 11.08 s the \"9 CM · ABOUT A HAND'S WIDTH\" label, here half faded, vanishes in one frame together with its shadow. At 13.86 s the 4.5 CM label's shadow over the top heatsink disappears the same way. Each label and its shadow should come and go together, fading or rising over about 0.3 s, with no single-frame change. The hand's-width label should stay solid through \"the width of your hand\" before it goes.\n[Area: x 10–63%, y 52–91% of the frame; covers motherboard \"mb\", m2-ssd \"mbssd\", reach-ring \"ring-light\", label \"l-hand\"]",
+        "at": 1794735662873,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794736374991,
+          "reply": "A label card now unfolds from its middle line as it fades, so its cast shadow grows and shrinks with it and never pops. This is in the label part, so it holds for every label. The hand's-width label stays solid through \"hand\" (9.66 s) and fades out over 10.6–10.95 s. The jump check no longer finds anything at 7.92, 11.08 or 13.86 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794736709444,
+            "text": "Checked at 7.95, 10.2, 10.9 and 13.9 s, and the jump check: the labels now unfold with their shadows. Nothing pops at 7.92, 11.08 or 13.86 s, and the hand's-width card is solid at 10.2 s. The six jumps still measured (13.46–16.37 s) show no visible change in their before and after frames.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhn9yht3hj4",
+        "n": 18,
+        "start": 56.04,
+        "end": 56.5,
+        "text": "[artifact] In the scene's closing hold the small coral ring and its pink patch have sunk under the processor's four blue dies. Only four short arcs show in the gaps between them, and the label's leader ends on a bare die. At 17.5 s the ring was whole, drawn over the dies. Keep the ring and patch above the die tops to the end of the scene, as one unbroken ring with the leader's dot on it.\n[Area: x 38–58%, y 34–66% of the frame; covers motherboard \"mb\", cpu \"mbcpu\", reach-ring \"patch\", label \"l-mm\"]",
+        "at": 1794735665633,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794736376774,
+          "reply": "The patch ring was 0.6 mm below the die tops (y 7.4 against 8.0), so its depth offset gave out as the camera came close. I raised it to y 8.45, above the dies, and moved the WITHIN MILLIMETRES leader's dot up with it. At 18.9 s the ring is whole over the dies and the dot sits on its rim."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794736710916,
+            "text": "Checked at 16.4 and 18.9 s: the coral ring and pink patch are whole over the four dies to the end of the scene, and the leader's dot sits on the ring's rim.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhna101sra8",
+        "n": 19,
+        "start": 46.14,
+        "end": 47.14,
+        "text": "[layout] The \"9 CM · LIGHT, IN ONE STEP\" card (and the \"ABOUT A HAND'S WIDTH\" card after it, in the same place) stands on the board over the right end of the long slot and covers the left end of the SSD, a part the story points at as far outside the ring. Nothing ties it to the ring it measures. Stand it on the empty paper left of the board, clear of every part, with a leader or a radius tick from the processor to the ring's edge so \"9 CM\" reads as the ring's reach.\n[Area: x 14–42%, y 68–81% of the frame; covers motherboard \"mb\", m2-ssd \"mbssd\", reach-ring \"ring-light\", label \"l-light\"]",
+        "at": 1794735668881,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794736373248,
+          "reply": "The 9 CM cards (LIGHT, IN ONE STEP and ABOUT A HAND'S WIDTH) now stand on the empty paper left of the board, a little larger, clear of every part. Their leader ends on the ring's left edge, and the ring now draws a coral radius from the processor out to that edge (new tick param on reach-ring). The framing moved left to make room, and the clock card stays in frame."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794736707333,
+            "text": "Checked at 9 and 10.2 s: both 9 CM cards stand whole on the empty paper left of the board, clear of every part and of the SSD. A dashed leader runs to the ring's left edge and a coral radius runs from the processor to that edge. The clock card stays in frame.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhna4hv717y",
+        "n": 20,
+        "start": 83.6,
+        "end": 84.6,
+        "text": "[content] The staircase is nine equal steps, each the same width and the same drop. The scene must keep \"steps 3–5 level on one landing\" and \"each step lower and wider than the one above\". RAM, VRAM and HBM (all tagged 6 MINUTES) should stand side by side on one broad level landing, and every step below the top should be wider than the one above it. The steps are also too small for what stands on them: each is 290 × 190, and on every one the tag hangs 23 past the far side edge and 35 back into the step above (the plan asks for roughly 420–520 across for a part and its tag side by side). Widen the steps as they descend until each tag stands wholly on its own step beside its part, covering neither the part nor the riser behind.\n[Area: x 18–87%, y 5–96% of the frame; covers road \"road\", cpu \"core\", clock-card \"clock\", cache-chip \"cache\", clock-card \"tag-cache\", ram-pair \"ram\", clock-card \"tag-ram\", gpu-card \"vram\", clock-card \"tag-vram\", hbm-package \"hbm\", clock-card \"tag-hbm\", bios-chip \"firmware\"]",
+        "at": 1794735673411,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794736385826,
+          "reply": "The road part can now give each place on the ladder its own height and width (new drops and widths params). This shot uses seven levels: RAM, VRAM and HBM share one broad level landing, and the steps widen as they descend, 440 → 480 → 540 (landing) → 580 → 610 → 640 → 670 mm. The flat road in the other shots is unchanged. Each part and its tag now stand side by side on their own step; the hard dis"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794736719582,
+            "text": "Checked at 24.3 and 27.1 s and in the plan: RAM, VRAM and HBM stand on one level landing, each level below the top is wider, and the plan measures no overlap or overhang. Each tag stands on its own step by its part: 1 SECOND by the processor, CACHE 3 SECONDS, three 6 MINUTES, FIRMWARE 3 HOURS, SSD 4 DAYS, HARD DISK 1 YEAR, TAPE 6K YEARS.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhna6z455o5",
+        "n": 21,
+        "start": 65.9,
+        "end": 66.9,
+        "text": "[motion] At 9.53 s the field of chips and its \"1 TB OF IT · 3,000 CHIPS\" card are replaced in one frame by an empty cream strip seen from another angle, with a stray dark hairline (the arrow, lying flat) running off its near corner to the right. The frame is then bare for about a second before the key and books fade in. The card was cut off by the bottom edge until 9.4 s, so it is whole for a few frames only. Hold the card whole and sharp through \"thousands of chips\". Then let the chips fold or sink away while the camera travels to the paper, where the key is already arriving. Hide the arrow completely until the ladder beat.\n[Area: x 12–90%, y 13–97% of the frame; covers chip-field \"chips\", clock-card \"tb\"]",
+        "at": 1794735676624,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794736381176,
+          "reply": "The camera pull-out reaches its wide view by 9.0 s, framed on the card, so 1 TB OF IT · 3,000 CHIPS is whole and sharp through \"thousands of chips\" and holds until 9.6 s. The cut is gone. The chips fold back into the middle while the camera travels in one move to the paper, and the key, books and box arrive as it gets there. The arrow is now not drawn at all until it starts to grow at the ladder b"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794736715026,
+            "text": "Checked at 9.4, 9.8, 10.2, 10.4, 10.6, 10.9, 11.2 and 12.2 s: the card is whole and sharp at 9.4 s, the cut is gone, the chips fold into the middle, and the arrow no longer shows. The camera travels to the paper in one move. It still crosses about half a second of nearly bare paper (10.4–11 s) before the key and books show, which reads as travel, not as a dropped frame.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhna9twrgdg",
+        "n": 22,
+        "start": 63,
+        "end": 64,
+        "text": "[text] The \"ONE BIT · SIX TRANSISTORS\" label never reads. It comes on at 6.35 s below the frame: at 6.3 s only its leader line shows, running off the bottom edge. Here the card is cut in half by the bottom edge, and by 7.1 s the camera has pulled away. At the same key the whole sheet of neighbouring cells pops in round the first cell in one frame. Show the label whole inside the frame beside the cell while \"six transistors on every single bit\" is spoken, before the pull-out. Then let the neighbours spread outward from the first cell over about a second, not all at once.\n[Area: x 42–83%, y 85–100% of the frame; covers sram-cell \"cell\", label \"l-bit\"]",
+        "at": 1794735680324,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794736379120,
+          "reply": "ONE BIT · SIX TRANSISTORS now stands just right of the cell, larger, its leader on the right-hand access transistor. It comes on with \"six\" (3.6 s) and stays whole until the pull-out at 6.3 s. The camera now eases back a little over those seconds instead of pushing in, so the card stays in frame. The neighbouring cells now grow out of their own centres, footprint and all, spreading ring by ring ov"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794736712709,
+            "text": "Checked at 4.2, 5.6, 6.25, 6.5 and 7 s: ONE BIT · SIX TRANSISTORS stands whole beside the cell while the six transistors are counted, then fades as the camera pulls out. The neighbouring cells grow outward ring by ring, with no pop.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhnacvtrnf6",
+        "n": 23,
+        "start": 76.5,
+        "end": 77.5,
+        "text": "[text] Depth of field blurs text that has to be read. \"IN THE ATTIC\" is small and smeared, close to unreadable, and \"IN YOUR POCKET\" in the foreground is soft too. The same blur softens the \"3,000 CHIPS\" card at 9.4 s, and in the wide stairs view at 27.1 s it smears \"SLOW · HUGE\" and the TAPE tag at the bottom. \"FAST · TINY\" there is also lost in the staircase's own shadow. Make the focus deep enough in these views (or place the focus) so that every label being named is sharp, give \"IN THE ATTIC\" the same size and crispness as \"ON A SHELF\", and keep the arrow's four words clear of the stairs' shadow.\n[Area: x 43–56%, y 28–36% of the frame; covers road \"road\", keepsake \"box\"]",
+        "at": 1794735684281,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794736383475,
+          "reply": "Gave this shot its own turn of the look with a much deeper focus (aperture 0.000012 to 0.000003, max blur 0.006 to 0.002). 3,000 CHIPS, IN YOUR POCKET, ON A SHELF, SLOW · HUGE and the tape tag all read sharp now. IN THE ATTIC went from size 26 to 36, so it reads at the same size as ON A SHELF. The arrow moved out to x 470, clear of the stairs' shadow, and the wide view was reframed so all four of "
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794736717313,
+            "text": "Checked at 9.4, 20, 21.5 and 27.1 s: 3,000 CHIPS, IN YOUR POCKET, ON A SHELF, SLOW · HUGE and the tags are sharp, and IN THE ATTIC is the size of ON A SHELF. FAST · TINY still lies inside the stairs' shadow, not clear of it as the fixer says, but it now reads there. The arrow's remaining faults are in a new comment.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhnwowemfi9",
+        "n": 24,
+        "start": 83.6,
+        "end": 84.6,
+        "text": "[artifact] The arrow on the paper flickers. From BIGGER down to its head it flips in single frames between a clean pale strip and a grey, striped false shadow: at 25.15, 25.31, 25.36 and 26.88 s (grey and hatched at 26.85 s, pale at 26.92 s, grey again here). It looks like the arrow lying at the edge of the shadow's reach since it was moved out. The arrow should be one evenly lit pale strip from the edge of the stairs' shadow to its tip, in every frame. Its tip is also cut off by the bottom edge in this view: frame the whole head inside. As it starts to grow at 23.9 s it shows as a small upright scrap with torn letters at the bottom edge: let it grow flat on the paper from its FAST · TINY end.\n[Area: x 24–76%, y 55–100% of the frame; covers road \"road\", m2-ssd \"ssd\", hard-disk \"disk\", clock-card \"tag-disk\", tape-cart \"tape\", ladder-arrow \"arrow\"]",
+        "at": 1794736726286,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794743364897,
+          "reply": "The arrow is now one evenly lit pale strip in every frame. The flicker was the paper's shadow plane z-fighting with the card 3 mm under it: the arrow now sits clear of the paper, neither casts nor takes shadows, and its card is drawn in its lit pale. It grows flat from its FAST · TINY end at full size, point first, and each word shows as the point passes it (no squashed scrap). The wide hold is pu"
+        }
+      },
+      {
+        "id": "mwhnwr3rqkvg",
+        "n": 25,
+        "start": 81,
+        "end": 82,
+        "text": "[light] The hard disk flares into a blown-out white blob for about five frames (24.42–24.6 s) as the camera swings past: the glint off its platter blooms to some 100 px wide, whiting out the disk, its HARD DISK · 1 YEAR tag and the SSD's step beside it. By 24.62 s it is gone. Keep the platter's highlight inside the platter, with no bloom spilling over the tag or the step, so the disk and its tag stay readable through the move.\n[Area: x 65–81%, y 36–61% of the frame; covers road \"road\", m2-ssd \"ssd\", hard-disk \"disk\", clock-card \"tag-disk\", tape-cart \"tape\"]",
+        "at": 1794736729143,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794743366645,
+          "reply": "The disk's polished surfaces (platter, clamp, screws, arm) now hold their light just under the bloom threshold, so the glint stays a small highlight inside the platter. Nothing whites out the disk, its HARD DISK · 1 YEAR tag or the SSD's step as the camera swings past. What glows on the drive keeps its glow."
+        }
+      },
+      {
+        "id": "mwhnwtz5epez",
+        "n": 26,
+        "start": 79.9,
+        "end": 80.9,
+        "text": "[motion] While the stairs build, the three tags already standing (1 SECOND, RAM · 6 MINUTES, HARD DISK · 1 YEAR) are in front of their parts and cover them: only a corner of the processor, the RAM and the disk shows behind each card. By 23.9 s the same tags stand on the far side of their parts, so in half a second each card passes through the part it names (the RAM tag is caught mid-way, tilted, between the cache and the RAM). Move each tag to its place on the step round its part, or lift it over, so that it never covers or crosses the part and the three parts stay in view through the turn.\n[Area: x 18–83%, y 34–81% of the frame; covers road \"road\", cpu \"core\", clock-card \"clock\", cache-chip \"cache\", ram-pair \"ram\", clock-card \"tag-ram\", gpu-card \"vram\", hbm-package \"hbm\", bios-chip \"firmware\", m2-ssd \"ssd\", hard-disk \"disk\", clock-card \"tag-disk\"]",
+        "at": 1794736732865,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794743368443,
+          "reply": "The 1 SECOND, RAM · 6 MINUTES and HARD DISK · 1 YEAR tags now lift as they set off, rising well above their parts within the first fifth of the move. They pass over and come down on the far side, so no tag crosses its part and all three parts stay in view through the turn."
+        }
+      },
+      {
+        "id": "mwhnwvkkiex6",
+        "n": 27,
+        "start": 75.2,
+        "end": 76.2,
+        "text": "[motion] The processor pops as it finishes fading in. At 18.6 s it is a flat blue tile with four plain dies. One frame after 18.65 s its gold contact pads, traces and dark rim are all there at once. Let the detail come up with the fade, the same model from the first frame at rising opacity, so nothing snaps when the fade lands.\n[Area: x 37–50%, y 73–87% of the frame; covers road \"road\", cpu \"core\", clock-card \"clock\"]",
+        "at": 1794736734932,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794743370043,
+          "reply": "The processor now fades in as one model through its own fade channel. Gold fingers, traces and rim are there from the first frame at rising opacity, so nothing snaps in when the fade lands. While it fades, its prints are drawn after the solids, as they are when it's opaque."
+        }
+      },
+      {
+        "id": "mwhprx6cj982",
+        "n": 28,
+        "start": 87.792,
+        "end": 87.875,
+        "text": "imediate switch, should be animated smooth cut or transition\n[Area: x 0–100%, y 0–100% of the frame; frames 2107–2108 at 24 fps; covers road \"road\", cpu \"core\"; take registers@ch]",
+        "at": 1794739862964,
+        "done": {
+          "at": 1794740977000,
+          "reply": "The camera's one-frame jump into the register file now pushes on into the core and dissolves into the register file (0.9 s). The take's other three cuts (into the bit, back to the trays, back to the ladder) play through transitions too: take cuts in registers@ch."
+        }
+      },
+      {
+        "id": "mwhqyj13pk5o",
+        "n": 29,
+        "start": 88.125,
+        "end": 88.167,
+        "text": "Lets instead open up chip top cover and show processor instead of fade in\n[Area: x 4–99%, y 12–97% of the frame; frame 2115 at 24 fps; covers register-file \"rf\"; take registers@ch]",
+        "at": 1794741850839,
+        "done": {
+          "at": 1794743372201,
+          "reply": "No fade now. The camera pushes into the processor's far-right core, and that core's cobalt cover lifts up and away while the camera swings round over the register file standing inside it. It's one continuous move: the register file sits in a 16× copy of the processor that takes over on an identical frame, so the swap can't be seen. On \"clock\" the cover comes back down and the camera pulls straight"
+        }
+      },
+      {
+        "id": "mwhr24haooek",
+        "n": 30,
+        "start": 105.583,
+        "end": 105.625,
+        "text": "same comment, zoom in into register, put rule in plan - no fades in for cuts, only when its impossible to use continuos camera, then we could use some cut like picture in picture with circle exapanding/or oposite\n[Area: x 21–82%, y 24–82% of the frame; frame 2534 at 24 fps; covers latch \"latch\"; take registers@ch]",
+        "at": 1794742018606,
+        "done": {
+          "at": 1794743374644,
+          "reply": "The camera now zooms continuously into one dark cell of the RCX register. The cell lifts off and its neighbours slide apart, and the latch (the bit) stands underneath; after \"locks itself there\" the cell comes back down, coral now, and the camera pulls back out to the trays. No fades or dissolves remain anywhere in the registers shot. The rule is kept for this storyboard: no fades for cuts, a cont"
+        }
+      },
+      {
+        "id": "mwi2gck196au",
+        "n": 31,
+        "start": 96.63,
+        "end": 97.63,
+        "text": "[Teacher] [content] [Teacher] While 5 and 7 travel into ADD (\"both have to be in registers first\"), the third register's tag reads 98765. With the sound off it reads as 5 + 7 = 98765, or as a third input to the adder. Nothing marks it as the old value that is about to be overwritten. Until the 12 lands (about 13.5 s), the third tag should read \"?\" or be blank, or show 98765 dimmed and struck through, so the only result the viewer ever reads is 12.\n[Area: x 46–55%, y 44–51% of the frame; covers register-file \"rf\"]",
+        "at": 1794761158033,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794761349438,
+          "reply": "The target tray's tag now reads \"?\" from the pick until the sum is written, and its old bits are dimmed meanwhile; 12 is the only result ever shown (register-file part)."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794761390684,
+            "text": "At 11.7 s the third tag reads \"?\" and the old bits in that row are dimmed while 5 and 7 go to ADD. At 13.5 s it reads 12. Now 12 is the only result the viewer ever reads.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwi2gen9sgu3",
+        "n": 32,
+        "start": 103.43,
+        "end": 104.41,
+        "text": "[Teacher] [text] [Teacher] The card reads \"128 BYTES\" while the voice says \"about a hundred bytes\", and four seconds later the REGISTERS card in registers-how reads \"100 BYTES\". Viewers see two sizes for the same thing and take it as a contradiction, not a rounding. Make the line on this card \"≈ 100 BYTES\" so the voice and both cards agree. It can keep \"16 × 8 B\" small beside it for anyone who checks the maths.\n[Area: x 62–77%, y 79–87% of the frame; covers register-file \"rf\", clock-card \"count\", cpu \"core-big\"]",
+        "at": 1794761160741,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794761352643,
+          "reply": "The card now reads \"ABOUT 100 BYTES\", matching the voice and the REGISTERS card. The card's font has no ≈ or ~, and \"16 × 8 B\" beside \"100\" read as a new contradiction, so I dropped it."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794761390715,
+            "text": "At 18.5 s the card reads \"ABOUT 100 BYTES\", which matches the voice and the REGISTERS card. Dropping \"16 × 8 B\" is fine.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwi2gh62y276",
+        "n": 33,
+        "start": 103.43,
+        "end": 104.41,
+        "text": "[Teacher] [text] [Teacher] Accuracy: \"on most chips a program can name just sixteen\" is only true of x86-64's general-purpose registers. ARM64 (every phone, Apple's M chips) has 31, and both add vector registers on top. A programmer will object. The rows are already labelled RAX…R15, so make the claim x86's on screen: the card's top line should read \"AN x86-64 PROGRAM NAMES\" (or add a small \"x86-64\" tag). If the creator wants the voice to match, \"On a typical PC chip…\" is a re-voice for them to decide.\n[Area: x 63–90%, y 62–78% of the frame; covers register-file \"rf\", clock-card \"count\", cpu \"core-big\"]",
+        "at": 1794761164010,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794761354063,
+          "reply": "The card's top line now reads \"AN X86-64 PROGRAM NAMES\" (in capitals, which the font draws). Re-voicing \"On most chips…\" as \"On a typical PC chip…\" is left for the creator."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794761391050,
+            "text": "At 18.5 s the card reads \"AN X86-64 PROGRAM NAMES / 16 REGISTERS\", so on screen the claim is now accurate. The voice still says \"On most chips\". Re-voicing it as \"On a typical PC chip…\" was optional and is the creator's call. The card already makes the claim correct for a programmer.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwi2gjj96o4i",
+        "n": 34,
+        "start": 98.43,
+        "end": 99.43,
+        "text": "[Teacher] [content] [Teacher] The row holding 5 correctly ends in …101, which is the one place where \"a lit cell = a 1 bit\" can be read. But the 7 row has stray lit cells further left, and the 12 row has many, so those rows don't hold 7 and 12. A programmer reading the bits sees garbage. In the three rows wired to ADD, leave only the low bits lit: …0101, …0111 and, once the result lands, …1100, with every other cell in those rows dark.\n[Area: x 0–44%, y 18–48% of the frame; covers register-file \"rf\"]",
+        "at": 1794761167077,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794761351303,
+          "reply": "The rows already held exactly 5, 7, 12. The \"stray\" cells were the coral pick rails and the busy RDX row next to them. The rails are now thin gold. While the add is picked out, every other tray's ones dim (and so does RCX's old value until 12 lands), so the three rows read …0101, …0111, …1100. RCX's tag also follows the bit flipped later (28)."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794761390702,
+            "text": "At 13.5 s the three wired rows end in …101, …111 and …1100, and the other rows' ones are dimmed, so the bits read as 5, 7 and 12. The gold rails no longer look like lit cells. The coral pick ball at the end of the 12 row is round and clearly separate from the cells.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwi2glv7a0bn",
+        "n": 35,
+        "start": 111.41,
+        "end": 112.41,
+        "text": "[Teacher] [content] [Teacher] \"Flip it to a one\" has no clear before and after. At 5.8 s the left tag already reads a red \"1\" (right \"0\"). After the flip at 7 s, the 1 has only moved to the right side. So the viewer sees a 1 before and a 1 after, and can't tell what the bit's value is or what changed. Read the bit in one place: one tag at the output tap on the right (where the wire leaves), reading 0 before the pulse and 1 after. Drop the left tag, or make it a small grey \"NOT\" side tag.\n[Area: x 24–73%, y 40–50% of the frame; covers latch \"latch\"]",
+        "at": 1794761170099,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794761354945,
+          "reply": "The latch now has one tag, at the output tap on the right. It reads 0 before the pulse and 1 after. The left tag is gone (latch part)."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794761392559,
+            "text": "I checked 5.6, 6.3, 6.8 and 7 s. There is one tag, at the output tap. It reads 0 while the right half is dark, the pulse comes in on the tap, the right half lights, and the tag reads 1. The before and after are clear, and the left side going dark agrees with the tag.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwi2tewwr7kz",
+        "n": 36,
+        "start": 58.375,
+        "end": 58.417,
+        "text": "unclear what it is lets revise on better visualization\n[Area: x 23–73%, y 26–82% of the frame; frame 1401 at 24 fps; covers sram-cell \"cell\"; take ladder@ch]",
+        "at": 1794761767616,
+        "done": {
+          "at": 1794761992478,
+          "reply": "Redrew the SRAM cell (the sram-cell part) as a picture anyone can read. It was a FinFET floor plan of fins and gates; now it shows two inverter wedges wired in a loop, with the wire holding the bit glowing coral. Each wedge stands on two transistors (black packages with gold legs). An access transistor sits at each side, between the loop and a gold bit line, and the word line runs along the top. T"
+        }
       }
     ],
-    "lastNote": 15
+    "lastNote": 36
   },
   "review": {
     "findings": [],
-    "revision": 3
+    "revision": 12
+  },
+  "assets": [
+    {
+      "id": "scale-test-latch-at-1-500",
+      "name": "scale test: latch at 1/500",
+      "kind": "illustration",
+      "description": "Test of the engine at tiny scale: the latch shrunk 500× and the camera brought 500× closer.",
+      "scenes": [
+        "registers-how"
+      ],
+      "format": "jpg",
+      "query": "scale test: latch at 1/500",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794742210994,
+      "file": {
+        "src": "scenes/assets/every-type-of-computer-memory-explained/scale-test-latch-at-1-500-mwhrlmx7.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 69144,
+        "how": "upload",
+        "at": 1794742928971
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-type-of-computer-memory-explained/scale-test-latch-at-1-500-mwhrlhbq.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 189579,
+          "how": "upload",
+          "at": 1794742921718
+        },
+        {
+          "src": "scenes/assets/every-type-of-computer-memory-explained/scale-test-latch-at-1-500-mwhr76u6.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 22436,
+          "how": "upload",
+          "at": 1794742254942
+        },
+        {
+          "src": "scenes/assets/every-type-of-computer-memory-explained/scale-test-latch-at-1-500-mwhr6ipg.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 79754,
+          "how": "upload",
+          "at": 1794742223668
+        },
+        {
+          "src": "scenes/assets/every-type-of-computer-memory-explained/scale-test-latch-at-1-500-mwhr6d5b.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 80717,
+          "how": "upload",
+          "at": 1794742216464
+        },
+        {
+          "src": "scenes/assets/every-type-of-computer-memory-explained/scale-test-latch-at-1-500-mwhr68xh.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 24215,
+          "how": "upload",
+          "at": 1794742210998
+        }
+      ]
+    },
+    {
+      "id": "cache-idea-the-second-fetch-comes-from-t",
+      "name": "Cache idea: the second fetch comes from the tray",
+      "kind": "illustration",
+      "description": "Inside the processor again: core 1 left of centre, a pale tray (the cache) risen against its right side holding three coral bytes it fetched along the long gold trace; the core asks again and one hops in from the tray at once, the trace empty.",
+      "scenes": [
+        "cache-idea"
+      ],
+      "format": "jpg",
+      "query": "Cache idea: the second fetch comes from the tray",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794766142136,
+      "file": {
+        "src": "scenes/assets/every-type-of-computer-memory-explained/cache-idea-the-second-fetch-comes-from-t-mwi5ful2.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 136756,
+        "how": "upload",
+        "at": 1794766173590
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-type-of-computer-memory-explained/cache-idea-the-second-fetch-comes-from-t-mwi5f6bw.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 138343,
+          "how": "upload",
+          "at": 1794766142156
+        }
+      ]
+    },
+    {
+      "id": "cache-levels-three-sizes-on-the-die",
+      "name": "Cache levels: three sizes on the die",
+      "kind": "illustration",
+      "description": "The whole processor from above: the two rows of cores parted, a coral L1 set into each core, the pale tray beside each now L2, one L3 sheet through the middle that every core touches; three time cards stand in a column on the paper to the right: L1 3 SECONDS 48 KB, L2 12 SECONDS 2 MB, L3 1 MINUTE 32 MB.",
+      "scenes": [
+        "cache-levels"
+      ],
+      "format": "jpg",
+      "query": "Cache levels: three sizes on the die",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794766203887,
+      "file": {
+        "src": "scenes/assets/every-type-of-computer-memory-explained/cache-levels-three-sizes-on-the-die-mwi5jbar.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 110133,
+        "how": "upload",
+        "at": 1794766335219
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-type-of-computer-memory-explained/cache-levels-three-sizes-on-the-die-mwi5j0w5.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 111693,
+          "how": "upload",
+          "at": 1794766321733
+        },
+        {
+          "src": "scenes/assets/every-type-of-computer-memory-explained/cache-levels-three-sizes-on-the-die-mwi5h9ls.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 93174,
+          "how": "upload",
+          "at": 1794766239713
+        },
+        {
+          "src": "scenes/assets/every-type-of-computer-memory-explained/cache-levels-three-sizes-on-the-die-mwi5ghyp.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 114171,
+          "how": "upload",
+          "at": 1794766203890
+        }
+      ]
+    },
+    {
+      "id": "cache-sram-six-transistors-a-bit",
+      "name": "Cache SRAM: six transistors a bit",
+      "kind": "illustration",
+      "description": "Pushed into the L3 sheet: its fine grid is rows of identical cells, each six transistors, two gates locked in a loop with one wire glowing coral; the middle cell held large with its six numbered.",
+      "scenes": [
+        "cache-sram"
+      ],
+      "format": "jpg",
+      "query": "Cache SRAM: six transistors a bit",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794766347089,
+      "file": {
+        "src": "scenes/assets/every-type-of-computer-memory-explained/cache-sram-six-transistors-a-bit-mwi5jkgk.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 235781,
+        "how": "upload",
+        "at": 1794766347093
+      }
+    },
+    {
+      "id": "cache-miss-all-the-way-out-to-ram",
+      "name": "Cache miss: all the way out to RAM",
+      "kind": "illustration",
+      "description": "Back out on the ladder: a dotted coral path runs from the processor on the top step down past the cache step to the RAM sticks two steps down; RAM's card lights at 6 MINUTES while the core waits.",
+      "scenes": [
+        "cache-miss"
+      ],
+      "format": "jpg",
+      "query": "Cache miss: all the way out to RAM",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794766436450,
+      "file": {
+        "src": "scenes/assets/every-type-of-computer-memory-explained/cache-miss-all-the-way-out-to-ram-mwi5lhet.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 95723,
+        "how": "upload",
+        "at": 1794766436453
+      }
+    },
+    {
+      "id": "cache-idea-a-loop-served-from-the-tray",
+      "name": "Cache idea: a loop served from the tray",
+      "kind": "illustration",
+      "description": "The core runs a short loop, eight instruction tiles in a ring turning on its top; each tile's byte hops in from the tray beside it, never down the long trace; the counter behind reads 1,000,000 laps.",
+      "scenes": [
+        "cache-idea"
+      ],
+      "format": "jpg",
+      "query": "Cache idea: a loop served from the tray",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794766474091,
+      "file": {
+        "src": "scenes/assets/every-type-of-computer-memory-explained/cache-idea-a-loop-served-from-the-tray-mwi5magd.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 167842,
+        "how": "upload",
+        "at": 1794766474093
+      }
+    },
+    {
+      "id": "cache-miss-a-whole-row-comes-back",
+      "name": "Cache miss: a whole row comes back",
+      "kind": "illustration",
+      "description": "Back inside: the answer has come back as a tray of 64 coral bytes, a cache line, set down on the core's L1; the core reads along it, each already there, while the next line is already on its way in along the dotted path.",
+      "scenes": [
+        "cache-miss"
+      ],
+      "format": "jpg",
+      "query": "Cache miss: a whole row comes back",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794766485922,
+      "file": {
+        "src": "scenes/assets/every-type-of-computer-memory-explained/cache-miss-a-whole-row-comes-back-mwi5mjl1.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 212551,
+        "how": "upload",
+        "at": 1794766485926
+      }
+    }
+  ],
+  "stills": {
+    "model": "chat",
+    "at": 1794766510471,
+    "scenes": {
+      "cache-idea": {
+        "frames": [
+          {
+            "t": 0,
+            "file": "cache-idea-chat-0-mwi5mzdd.jpg",
+            "prompt": "Inside the processor: a pale tray (the cache) beside the core holds the bytes it fetched along the long gold trace; the second fetch hops in from the tray."
+          }
+        ],
+        "hash": "443bca1c",
+        "at": 1794766506400,
+        "model": "chat",
+        "writer": "chat"
+      },
+      "cache-levels": {
+        "frames": [
+          {
+            "t": 0,
+            "file": "cache-levels-chat-0-mwi5n0ie.jpg",
+            "prompt": "The whole processor: coral L1 in each core, the tray beside it L2, one L3 sheet between the rows; cards L1 3 s, L2 12 s, L3 1 min in a row below."
+          }
+        ],
+        "hash": "30d59b07",
+        "at": 1794766507863,
+        "model": "chat",
+        "writer": "chat"
+      },
+      "cache-sram": {
+        "frames": [
+          {
+            "t": 0,
+            "file": "cache-sram-chat-0-mwi5n1ld.jpg",
+            "prompt": "Pushed into the L3: rows of identical SRAM cells, six transistors each, the middle one numbered."
+          }
+        ],
+        "hash": "5d71dceb",
+        "at": 1794766509265,
+        "model": "chat",
+        "writer": "chat"
+      },
+      "cache-miss": {
+        "frames": [
+          {
+            "t": 0,
+            "file": "cache-miss-chat-0-mwi5n2is.jpg",
+            "prompt": "Back on the ladder: a dotted coral path from the processor down past the cache step to RAM, whose card reads 6 MINUTES."
+          }
+        ],
+        "hash": "6f3ca229",
+        "at": 1794766510469,
+        "model": "chat",
+        "writer": "chat"
+      }
+    }
   }
 }

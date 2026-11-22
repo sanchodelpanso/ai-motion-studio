@@ -4,7 +4,12 @@
  "size": [360,200],
  "params": {
   "regs": {"kind":"list","default":[],"about":"16 values (numbers), one a tray"},
-  "op": {"kind":"list","default":[0,1,2],"about":"the add: [a, b, into] tray indices"}
+  "op": {"kind":"list","default":[0,1,2],"about":"the add: [a, b, into] tray indices"},
+  "cell": {
+   "kind": "list",
+   "default": [],
+   "about": "[row, bit]: one cell of its own, that can be lifted off or forced to a one"
+  }
  },
  "channels": {
   "lid": {"kind":"number","default":0,"about":"the roof lifted away, 0 → 1"},
@@ -12,7 +17,10 @@
   "pick": {"kind":"number","default":0,"about":"the two operand trays and the target lit, 0 → 1"},
   "flow": {"kind":"number","default":0,"about":"the operands carried along the wires into the adder, 0 → 1"},
   "land": {"kind":"number","default":0,"about":"the sum carried back and written into the target, 0 → 1"},
-  "drop": {"kind":"number","default":0,"about":"the byte dropping into tray 0, 0 → 1"}
+  "drop": {"kind":"number","default":0,"about":"the byte dropping into tray 0, 0 → 1"},
+  "open": {"kind":"number","default":0,"about":"that cell lifted up off its tray, showing what stands under it, 0 → 1"},
+  "one": {"kind":"number","default":0,"about":"that cell shown as a one (coral) whatever the tray holds: 0 or 1"},
+  "spread": {"kind":"number","default":0,"about":"the own cell's neighbours in its row slid apart from it, 0 → 1"}
  },
  "code": {"file":"parts/register-file/register-file.js"},
  "made": {"by":"hand","at":1794709476942}

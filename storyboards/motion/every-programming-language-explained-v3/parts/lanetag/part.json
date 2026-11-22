@@ -1,0 +1,20 @@
+{
+ "$name": "lanetag",
+ "about": "Chapter 3's note lane (scene 13): the lane's own two small pieces, each its own node so the 0x5F00 slip can stand between them: kind count is the BYTES counter (0 BYTES, then 8 BYTES), kind code is the lane's line of code on its small code card (draw(&photo);).",
+ "size": [200,50],
+ "params": {
+  "kind": {
+   "kind": "text",
+   "default": "code",
+   "about": "count: the 0 → 8 BYTES counter; code: a line of code on a small code card"
+  },
+  "line": {"kind":"text","default":"draw(&photo);","about":"kind code: the line of code"}
+ },
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the piece comes in"},
+  "k": {"kind":"progress","default":0,"about":"kind count: 0 → 1 the counter reads 8 BYTES"},
+  "away": {"kind":"progress","default":0,"about":"0 → 1 the piece slides off the desk to the right, out of the frame"}
+ },
+ "code": {"file":"parts/lanetag/lanetag.js"},
+ "made": {"by":"hand","at":1794963800000}
+}

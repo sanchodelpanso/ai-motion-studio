@@ -1,0 +1,15 @@
+{"id":"inset-shrink","target":"inset","verb":"keys","channel":"at.sc","keys":[[0,1.4],[1,0.001,"eio"]],"start":{"at":0.1},"length":0.6,"moment":"clear","by":"model"}
+{"id":"inset-tuck","target":"inset","verb":"keys","channel":"at.y","keys":[[0,0],[0.95,0],[1,-400]],"start":{"with":"inset-shrink"},"length":0.62,"moment":"clear","by":"model"}
+{"id":"inset-undead","target":"inset","verb":"drive","channel":"dead","from":1,"to":0,"start":{"after":"inset-shrink","gap":0.05},"length":0.05,"moment":"clear","by":"model"}
+{"id":"inset-unother","target":"inset","verb":"drive","channel":"other","from":1,"to":0,"start":{"with":"inset-undead"},"length":0.05,"moment":"clear","by":"model"}
+{"id":"inset-untone","target":"inset","verb":"drive","channel":"tone","from":1,"to":0,"start":{"with":"inset-undead"},"length":0.05,"moment":"clear","by":"model"}
+{"id":"bad-clear","target":"coredesk","verb":"drive","channel":"bad","from":1,"to":0,"start":{"with":"inset-shrink","offset":0.2},"length":0.6,"ease":"eio","moment":"clear","by":"model"}
+{"id":"blocks-drop","target":"coredesk","verb":"drive","channel":"asm","from":0,"to":0.3,"start":{"part":"p0701","word":9,"said":"nickname.","by":"model","at":2.75},"length":0.8,"ease":"eout","moment":"nicknames","by":"model"}
+{"id":"asm-rise","target":"coredesk","verb":"drive","channel":"asm","from":0.3,"to":1,"start":{"part":"p0702","word":8,"said":"word,","by":"model","at":5.98},"length":0.9,"ease":"eio","moment":"assembler","by":"model"}
+{"id":"add-in","target":"coredesk","verb":"drive","channel":"stamp","from":0,"to":0.25,"start":{"part":"p0702","word":10,"said":"add.","by":"model","at":6.77},"length":0.6,"ease":"eio","moment":"add","by":"model"}
+{"id":"lookup-press","target":"coredesk","verb":"drive","channel":"stamp","from":0.25,"to":0.8,"start":{"part":"p0703","word":1,"said":"tiny","by":"model","at":7.51},"length":1.49,"ease":"eio","moment":"lookup","by":"model"}
+{"id":"cells-write","target":"coredesk","verb":"drive","channel":"stamp","from":0.8,"to":1,"start":{"part":"p0703","word":13,"said":"writes","by":"model","at":11.62},"length":1,"ease":"eio","moment":"write","by":"model"}
+{"id":"cam-core","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[770,0,660,34,44,2300,14]],[1,[860,0,800,34,46,2800,14],"eio"]],"start":{"part":"p0704","word":1,"said":"assembly,","by":"model","at":13.45},"length":1.1,"moment":"run","by":"model"}
+{"id":"run-ldr","target":"coredesk","verb":"drive","channel":"run","from":0,"to":1,"start":{"with":"cam-core","offset":0.2},"length":1.5,"ease":"eio","moment":"run","by":"model"}
+{"id":"run-add","target":"coredesk","verb":"drive","channel":"run","from":1,"to":2,"start":{"part":"p0704","word":7,"said":"exact","by":"model","at":15.72},"length":1.5,"ease":"eio","moment":"run-add","by":"model"}
+{"id":"run-str","target":"coredesk","verb":"drive","channel":"run","from":2,"to":3,"start":{"part":"p0704","word":11,"said":"but","by":"model","at":17.87},"length":1.5,"ease":"eio","moment":"run-str","by":"model"}

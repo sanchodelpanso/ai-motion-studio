@@ -13,9 +13,19 @@
   "model": {"kind":"text","default":"","about":"the clay pill GLB (USERS: engraved)"},
   "w": {"kind":"number","default":340,"about":"mm"},
   "d": {"kind":"number","default":150,"about":"mm"},
-  "lines": {"kind":"list","default":["users","latency","state"],"about":"the rows shown (users, goal, latency, state)"},
+  "lines": {
+   "kind": "list",
+   "default": ["users","latency","state"],
+   "about": "the rows shown (users, served, goal, latency, state)"
+  },
   "goal": {"kind":"text","default":"","about":"the goal row's words"},
-  "px": {"kind":"number","default":24,"about":"type size, mm"}
+  "px": {"kind":"number","default":24,"about":"type size, mm"},
+  "lab": {"kind":"number","default":0.74,"about":"desk: the row names' size against the values'"},
+  "fit": {
+   "kind": "number",
+   "default": 0,
+   "about": "desk: 1 puts the values just right of the widest name (else at 0.41 of the card)"
+  }
  },
  "channels": {
   "pin": {"kind":"number","default":1,"about":"the pushpin coming down and sticking, 0 → 1 (desk)"},
@@ -25,7 +35,8 @@
   "users": {"kind":"number","default":1,"about":"users"},
   "latency": {"kind":"number","default":35,"about":"ms"},
   "state": {"kind":"number","default":0,"about":"0 healthy, 1 down"},
-  "goal": {"kind":"number","default":0,"about":"the pencil goal written, 0 → 1"}
+  "goal": {"kind":"number","default":0,"about":"the pencil goal written, 0 → 1"},
+  "served": {"kind":"number","default":1,"about":"the share of users answered, 0 → 1 (row SERVED n/USERS; – at 0)"}
  },
  "code": {"file":"parts/hud/hud.js"},
  "made": {"by":"hand","at":1795103520683}

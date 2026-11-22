@@ -1,16 +1,16 @@
 {
  "$name": "jsqueue",
- "about": "Chapter 7's one runner and its queue (scene 29): a small loop track on the paper with one runner (an orange light) going round, and a queue of task cards beside it (SCROLL, TAP, SCROLL) taken one at a time; the TAP card leaves along a path to the dotted line while the runner takes the next; later a DONE card joins the end.",
+ "about": "Chapter 7's one runner and its queue (scene 29): a small loop track on the paper with one runner (an orange light) going round, and a queue of task cards beside it (SCROLL, TAP, SCROLL) taken one at a time, TAP too; later a REPLY card joins the end and is taken in its turn.",
  "size": [320,120],
- "params": {"out":{"kind":"list","default":[],"about":"the TAP card's way out, [[x, z], …] from the node"}},
+ "params": {"out":{"kind":"list","default":[],"about":"(unused since 2026-11-16) the TAP card’s old way out"}},
  "channels": {
   "on": {"kind":"progress","default":1,"about":"0 → 1 the loop and the queue come up"},
   "take": {
    "kind": "number",
    "default": 0,
-   "about": "0 → 4 how many cards the runner has taken (the second, TAP, leaves along `out`)"
+   "about": "0 → 4 how many cards the runner has taken (the front one slides into the loop and goes in, the queue moves up)"
   },
-  "back": {"kind":"progress","default":0,"about":"0 → 1 a DONE card joins the end of the queue"}
+  "back": {"kind":"progress","default":0,"about":"0 → 1 a REPLY card joins the end of the queue"}
  },
  "code": {"file":"parts/jsqueue/jsqueue.js"},
  "made": {"by":"hand","at":1794820100000}

@@ -1,0 +1,17 @@
+{
+ "$name": "database",
+ "code": {"file":"parts/database/database.js"},
+ "made": {"by":"hand","at":1794483292301},
+ "about": "The database: the data-centre inset unfolded into a flat table of videos (thumbnail, title, count; this video's row among them), with a planner above: route A sweeping every row, route B the index tree, three hops; a bracket holds the row.",
+ "size": [240,196],
+ "params": {},
+ "channels": {
+  "unfold": {"kind":"number","default":1,"about":"the rows appear, 0 → 1"},
+  "sweep": {"kind":"number","default":0,"about":"route A's sweep, 0 → 1"},
+  "dropA": {"kind":"number","default":0,"about":"over 0.5 route A greyed"},
+  "hops": {"kind":"number","default":0,"about":"route B, 0 → 3 hops"},
+  "lock": {"kind":"number","default":0,"about":"over 0.5 the row held"},
+  "likes": {"kind":"number","default":41,"about":"this video's count"},
+  "ok": {"kind":"number","default":0,"about":"over 0.5 its count green"}
+ }
+}

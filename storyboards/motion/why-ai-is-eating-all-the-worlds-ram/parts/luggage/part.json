@@ -1,0 +1,20 @@
+{
+ "$name": "luggage",
+ "about": "A luggage tag standing on the table: warm-white paper, a copper eyelet, a window of split-flap rows (a word on one tile, or a tile a character).",
+ "size": [220,120],
+ "params": {
+  "w": {"kind":"number","default":220,"about":"width, mm"},
+  "h": {"kind":"number","default":120,"about":"height, mm"},
+  "rows": {"kind":"list","default":[{"chars":true}],"about":"[{chars, col, size, face}]"},
+  "readings": {"kind":"list","default":[["0"]],"about":"[[row text, …], …]"},
+  "window": {"kind":"number","default":1,"about":"0: the rows printed straight on the paper"},
+  "strike": {"kind":"text","default":"","about":"the row a red marker strikes through"}
+ },
+ "channels": {
+  "i": {"kind":"number","default":0,"about":"the reading (the tiles flap over between)"},
+  "strike": {"kind":"number","default":0,"about":"the strike drawn, 0 → 1"},
+  "sway": {"kind":"number","default":1,"about":"a small sway"}
+ },
+ "code": {"file":"parts/luggage/luggage.js"},
+ "made": {"by":"hand","at":1794858649566}
+}

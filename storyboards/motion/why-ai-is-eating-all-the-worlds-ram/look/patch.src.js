@@ -13,8 +13,12 @@
 // colours muted (the cobalt boards render near #2f497a, not saturated)
 Object.assign(P, {
   paper: '#e9dcc2', paperFar: '#d3c1a1', floor: '#c4ad88', wall: '#dccbad', card: '#f1e8d6', cardSide: '#e2d6bf', tile: '#f3eee4',
-  ink: '#161210', coral: '#e2553a', coralHot: '#ff8a6a', gold: '#d4aa65', blue: '#2c54c6', char: '#3a3d43',
+  ink: '#161210', coral: '#d9421a', coralHot: '#ff8a6a', gold: '#d4aa65', blue: '#2c54c6', char: '#3a3d43',
 });
+// (2026-11-16, review) coral is one meaning, so one swatch: sheet A's −29% slab (the 'loss' role, coral.600). The
+// theme's coral.500 (the tag's ink, the 'ai' role, the chart's fall) is made the same colour; a lighter coral is only
+// ever a tint of it (the chart's band)
+DS.T.color.coral['500'] = DS.T.color.coral['600'];
 Object.assign(TUNE, {
   exposure: 1.0, key: 3.1, keyColor: '#fff9f0', keyYaw: -38, keyPitch: 52, shadowSoft: 9,
   // the soft key's penumbra in mm (penumbra + penumbraK × the half-width of what the frame sees), and how dark its
@@ -174,7 +178,7 @@ function __casMaterials(scene) {
     }
   });
 }
-function __wideShadow(scene, camera, half) {
+function __wideShadow(scene, camera, half, box) {
   let w = __CAS.wide;
   if (!w) {
     w = __CAS.wide = new THREE.DirectionalLight('#ffffff', 0); w.castShadow = true;
@@ -202,8 +206,10 @@ function __wideShadow(scene, camera, half) {
     x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b);
   }
   const m = Math.max(20, (x1 - x0 + y1 - y0) * .03); x0 -= m; x1 += m; y0 -= m; y1 += m;
+  // on a set: a square round what the camera looks at, wide enough for the floor in front and the wall behind
+  let cy = 0; if (box) { cx = box[0]; cy = box[1]; cz = box[2]; x0 = y0 = -half * 2.4; x1 = y1 = half * 2.4; }
   const size = Math.max(x1 - x0, y1 - y0, 2 * half), R = size * 1.5 + 1500, s = w.shadow.camera;
-  w.position.set(cx, 0, cz).addScaledVector(L, R); w.target.position.set(cx, 0, cz); w.target.updateMatrixWorld();
+  w.position.set(cx, cy, cz).addScaledVector(L, R); w.target.position.set(cx, cy, cz); w.target.updateMatrixWorld();
   s.left = x0; s.right = x1; s.top = y1; s.bottom = y0; s.near = Math.max(1, R - size - 1200); s.far = R + size; s.updateProjectionMatrix();
   // (2026-11-16) both maps blur by the same penumbra in mm (the soft key's), turned into each one's texels
   const pen = (TUNE.penumbra ?? 12) + (TUNE.penumbraK ?? 0) * half;
@@ -221,9 +227,27 @@ function __wideShadow(scene, camera, half) {
   __casMaterials(scene);
 }
 function render(renderer, scene, camera) {
+  // (2026-11-16) a composed frame on a set (the collage style): its own light and grade while a set is in the frame
+  const set = __voxSet(scene), keep = set && { ...TUNE };
+  if (set) Object.assign(TUNE, VOX.tune);
+  try { __render(renderer, scene, camera, set); } finally { if (keep) Object.assign(TUNE, keep); }
+}
+function __voxSet(scene) { let on = false; for (const o of scene.children) if (!on && o.visible) o.traverse(m => { if (m.name === 'set' && m.isMesh && m.visible) on = true; }); return on; }
+// the key fitted round what the camera looks at (its orbit's target), not where its axis meets the paper: a level
+// camera's axis meets the floor far behind the wall
+function __voxFit(camera) {
+  const tg = camera.userData.target || [camera.position.x, 0, camera.position.z], d = Math.hypot(tg[0] - camera.position.x, tg[1] - camera.position.y, tg[2] - camera.position.z);
+  const half = (camera.isOrthographicCamera ? (camera.right - camera.left) / 2 : d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect) * 1.2;
+  const y = TUNE.keyYaw * Math.PI / 180, p = TUNE.keyPitch * Math.PI / 180, R = half * 4, k = __S.key, s = k.shadow.camera;
+  k.position.set(tg[0] + Math.sin(y) * Math.cos(p) * R, tg[1] + Math.sin(p) * R, tg[2] + Math.cos(y) * Math.cos(p) * R); k.target.position.set(tg[0], tg[1], tg[2]); k.target.updateMatrixWorld();
+  s.left = -half; s.right = half; s.top = half; s.bottom = -half; s.near = R * .2; s.far = R * 2; s.updateProjectionMatrix();
+  return { half, tg };
+}
+function __render(renderer, scene, camera, set) {
   TUNE.fill = 0; TUNE.shadow = 1;
-  const half = __fit(camera);
-  __wideShadow(scene, camera, half);
+  let half = __fit(camera), box = null;
+  if (set) { const f = __voxFit(camera); half = f.half; box = f.tg; }
+  __wideShadow(scene, camera, half, box);
   // the floor stays where setup laid it (the look's __fit moves it under the aim, at the paper's height)
   __S.hemi.intensity = 0; __S.fill.intensity = 0; __S.floor.material.opacity = 1; __S.floor.position.y = FLOOR;
   renderer.toneMappingExposure = TUNE.exposure;
@@ -273,6 +297,34 @@ function render(renderer, scene, camera) {
   vu.sat.value = TUNE.sat ?? 1; vu.lift.value = TUNE.lift ?? 0; vu.liftColor.value.set(TUNE.liftColor ?? '#000000');
   __B.comp.render();
 }
+
+// ── a sheet of paper on the table (the system's DS.sheet, owned here 2026-11-16, review) ──
+// Its gentle wave ran ± around its height, and where it dipped below the table's top the table showed through the
+// sheet as a tan blob (the "stains" on the charts). Here the wave only lifts: the sheet never goes under the paper.
+DS.sheet = (w, d, draw, o) => {
+  const q = o || {}, k = Math.min(q.ppu ?? 6, 4096 / Math.max(w, d)), cv = document.createElement('canvas');
+  cv.width = Math.max(2, Math.round(w * k)); cv.height = Math.max(2, Math.round(d * k));
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const sx = Math.max(2, Math.round(w / 40)), sz = Math.max(2, Math.round(d / 40)), g = new THREE.PlaneGeometry(w, d, sx, sz);
+  g.rotateX(-Math.PI / 2);
+  const pos = g.attributes.position, curl = q.curl ?? Math.min(w, d) * .012, seed = DS.rng(q.seed ?? 3), wob = [seed(), seed(), seed(), seed()];
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) / (w / 2), z = pos.getZ(i) / (d / 2), e = Math.max(Math.abs(x), Math.abs(z));
+    const corner = Math.pow(Math.max(0, e - .55) / .45, 2.2) * (x > 0 ? (z > 0 ? wob[0] : wob[1]) : (z > 0 ? wob[2] : wob[3]));
+    const wave = .5 + .5 * Math.sin(x * 2.1 + wob[0] * 6) * Math.sin(z * 1.7 + wob[1] * 6);
+    pos.setY(i, .6 + curl * corner + curl * .12 * wave);
+  }
+  g.computeVertexNormals();
+  const paper = new THREE.Mesh(g, DS.mat(q.color ?? 'card', { material: 'ceramic' }));
+  paper.receiveShadow = true; paper.castShadow = false;
+  const print = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .8, metalness: 0, envMapIntensity: .4, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false }));
+  print.material.userData.owner = print.uuid; print.receiveShadow = true; print.userData.flat = true;
+  print.userData.ds = { cv, k, w, d, draw, want: null };
+  DS.reprint(print, q.state ?? null);
+  const grp = new THREE.Group(); grp.add(DS.named(paper, 'sheet'), DS.named(print, 'sheet-print'));
+  grp.userData.print = print;
+  return grp;
+};
 
 // ── things several parts build (each made once and shared where it can be) ──
 const RAM = {};
@@ -384,5 +436,45 @@ RAM.phone = (h, o) => {
   const q = o || {}, g = new THREE.Group(), w = h * .47, t = h * .055;
   g.add(DS.named(DS.rbox(w, t, h, q.body ?? 'graphite.700', { r: w * .16 }), 'phone-body'));
   const s = new THREE.Mesh(new THREE.PlaneGeometry(w * .9, h * .93), DS.mat('#0c0e11', { material: 'glass', opacity: 1 })); s.rotation.x = -Math.PI / 2; s.position.y = t + .05; g.add(s);
+  return g;
+};
+
+// ── the collage layer (2026-11-16, the creator's Vox references: "closer to 2D 3D hybrid style of Vox") ──
+// Flat paper pieces that lie on a set's floor or hang on its wall (a node's at.rx = π/2 stands a lying piece up,
+// facing the camera): type strips, clippings, discs, ink arrows. Every one is cut paper: a thin body that casts a
+// soft shadow, a little grain, never a clean vector. Parts: set, strip, clip, ink, disc.
+// (2026-11-16, the creator: "colors are extremely saturated") measured against the references (scratchpad palette.py):
+// Vox's frames are near greyscale (mean saturation .04–.14) with one muted accent, the RAM sheets .19–.27 with strong
+// colour on 1–8% of the frame; orange only as a light salmon line (#e4846c rendered) and the one loss slab. So: neutral
+// grounds, colour only where it means something, coral as a salmon marker, never a fill.
+const VOX = {
+  white: '#f5f2ea', scan: '#efeeea', hi: '#ecd65a', salmon: '#ea8a70',
+  // a set's light and grade: the key lower and more from the front (the wall as bright as the floor), a tight
+  // penumbra (paper lifted a few mm throws a drop shadow), little vignette, no warm wash
+  // (2026-11-16, the creator's chapter 1 sheet) the key higher and softer, the shadows paler: an oven's shadow never
+  // swallows what stands behind it
+  tune: { keyYaw: -40, keyPitch: 56, key: 3.2, penumbra: 12, penumbraK: .016, shadowDark: .72, vignette: .2, lift: .01, liftColor: '#4a4846', sat: .84, bloom: .3 },
+  // a set's grounds: base colour, grid line, heavier line every `major` cells
+  ground: {
+    cream: { base: '#ddcdb8', dot: 'rgba(110,92,72,.4)' },
+    dark: { base: '#2a2a2a', line: 'rgba(200,200,196,.13)', strong: 'rgba(200,200,196,.24)' },
+    mat: { base: '#5a8270', line: 'rgba(255,255,255,.5)', strong: 'rgba(255,255,255,.85)', dotted: 1 },
+    grey: { base: '#e3e1da', line: 'rgba(60,56,50,.07)' },
+  },
+};
+// paper grain over an area (mm): dark and light specks, a few fibres
+VOX.grain = (c, w, h, seed, amt) => {
+  const r = DS.rng(seed ?? 5), n = Math.min(14000, Math.round(w * h * (amt ?? .06)));
+  for (let i = 0; i < n; i++) { const s = .2 + r() * .6; c.fillStyle = r() > .45 ? `rgba(24,18,12,${.03 + r() * .07})` : `rgba(255,255,255,${.06 + r() * .12})`; c.fillRect(r() * w, r() * h, s, s); }
+  c.strokeStyle = 'rgba(40,30,20,.05)'; c.lineWidth = .12;
+  for (let i = 0; i < n / 260; i++) { const x = r() * w, y = r() * h, a = r() * 6.283, l = 1 + r() * 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
+};
+// a cut piece of paper lying on y = 0, centred: a body t thick (it casts the shadow), its top printed by draw(c, w, d, state);
+// o.lift mm above the ground (a paper that doesn't lie quite flat throws a wider shadow), o.color, o.ppu, o.state
+VOX.piece = (w, d, draw, o) => {
+  const q = o || {}, t = q.t ?? .9, g = new THREE.Group(), body = DS.box(w, t, d, q.color ?? VOX.white, { bevel: 0 });
+  body.position.y = q.lift ?? 0; g.add(DS.named(body, 'paper'));
+  const print = DS.print(w, d, draw, { ppu: q.ppu ?? 8, y: (q.lift ?? 0) + t, rough: .9, state: q.state ?? null, depthWrite: true });
+  print.renderOrder = 1; g.add(DS.named(print, 'paper-print')); g.userData.print = print;
   return g;
 };

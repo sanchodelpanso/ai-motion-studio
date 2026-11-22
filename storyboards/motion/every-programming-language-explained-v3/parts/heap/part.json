@@ -1,150 +1,97 @@
 {
  "$name": "heap",
- "about": "The heap (2026-11-16 rebuild, chapter 5): the managed languages' one shared room. A tiled floor with HEAP at its corner; objects are small trays on its tiles (name and value on top); the program's names are dark tags at the floor's right edge, each with a string to its object; objects hold strings to other objects. The collector (a graphite puck with a coral lens) follows the strings from the names (lights run along them, green rings on what they reach), then folds every object nothing reaches into itself, leaving its tile free; a new object can land there. Swift mode: no collector, a counter clip on each object, folding at 0.",
- "size": [
-  700,
-  300
- ],
+ "about": "The heap (2026-11-16 rebuild, chapter 5): the managed languages' one shared room. A tiled floor with HEAP at its corner; objects are small trays on its tiles (name and value on top); the program's names are dark tags at the floor's right edge, each with a string to its object; objects hold strings to other objects. The collector (a graphite puck with a coral lens) follows the strings from the names (lights run along them, what they reach tints green), then folds every object nothing reaches into itself, leaving its tile free; a new object can land there. Swift mode: no collector, a counter clip on each object, folding at 0. The collector belongs to the runtime: a gold trace from the runtime's edge to its dock (tie); woken, its lens pulses slowly. A cut name's tag dims; hold runs a light along the strings still held.",
+ "size": [700,300],
  "params": {
-  "w": {
-   "kind": "number",
-   "default": 560
-  },
-  "d": {
-   "kind": "number",
-   "default": 270
-  },
-  "cols": {
-   "kind": "number",
-   "default": 4
-  },
-  "rows": {
-   "kind": "number",
-   "default": 3
-  },
-  "objs": {
-   "kind": "list",
-   "default": [],
-   "about": "[[col, row, name, value], \u2026]"
-  },
-  "names": {
-   "kind": "list",
-   "default": [],
-   "about": "[[name, object], \u2026] from the top of the right edge down"
-  },
-  "links": {
-   "kind": "list",
-   "default": [],
-   "about": "[[object, object], \u2026] strings between objects"
-  },
+  "w": {"kind":"number","default":560},
+  "d": {"kind":"number","default":270},
+  "cols": {"kind":"number","default":4},
+  "rows": {"kind":"number","default":3},
+  "objs": {"kind":"list","default":[],"about":"[[col, row, name, value], …]"},
+  "names": {"kind":"list","default":[],"about":"[[name, object], …] from the top of the right edge down"},
+  "links": {"kind":"list","default":[],"about":"[[object, object], …] strings between objects"},
   "cut": {
    "kind": "list",
    "default": [],
    "about": "the names whose strings drop, in order (a = null, then b = nil); a single name may be given as text"
   },
-  "fresh": {
+  "fresh": {"kind":"list","default":[],"about":"[col, row] where the new object lands"},
+  "tryObj": {"kind":"number","default":-1,"about":"the object the collector tries and turns away from"},
+  "swift": {"kind":"bool","default":false,"about":"Swift mode: counter clips, no collector"},
+  "gaugeAt": {"kind":"list","default":[],"about":"[x, z] of the gauge from the node (default: left of the floor)"},
+  "rt": {
    "kind": "list",
    "default": [],
-   "about": "[col, row] where the new object lands"
+   "about": "[x, z] the edge of the runtime the collector belongs to, from the node: a gold trace runs from it to the collector's dock"
   },
-  "tryObj": {
-   "kind": "number",
-   "default": -1,
-   "about": "the object the collector tries and turns away from"
-  },
-  "swift": {
-   "kind": "bool",
-   "default": false,
-   "about": "Swift mode: counter clips, no collector"
-  },
-  "gaugeAt": {
-   "kind": "list",
-   "default": [],
-   "about": "[x, z] of the gauge from the node (default: left of the floor)"
+  "freshVal": {"kind":"text","default":"0","about":"(comment 747) the value on the object that lands on fresh"},
+  "freshVal2": {
+   "kind": "text",
+   "default": "41",
+   "about": "(comment 747) the value the new object shows while freshAlt is over 0.5"
   }
  },
  "channels": {
-  "on": {
-   "kind": "progress",
-   "default": 1,
-   "about": "0 \u2192 1 the floor lays itself out"
-  },
-  "n": {
-   "kind": "number",
-   "default": 99,
-   "about": "0 \u2192 N objects drop in, in order, each with its names' strings"
-  },
-  "links": {
-   "kind": "progress",
-   "default": 1,
-   "about": "0 \u2192 1 the strings between objects draw"
-  },
-  "cut": {
-   "kind": "number",
-   "default": 0,
-   "about": "0 \u2192 1 the first cut name's string sags and fades; 1 \u2192 2 the second's"
-  },
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the floor lays itself out"},
+  "n": {"kind":"number","default":99,"about":"0 → N objects drop in, in order, each with its names' strings"},
+  "links": {"kind":"progress","default":1,"about":"0 → 1 the strings between objects draw"},
+  "cut": {"kind":"number","default":0,"about":"0 → 1 the first cut name's string sags and fades; 1 → 2 the second's"},
   "mark": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 lights run from the names along the strings; green rings on what they reach"
+   "about": "0 → 1 lights run from the names along the strings; what they reach tints green"
   },
-  "wake": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 \u2192 1 the collector's lens lights and it lifts off its dock"
-  },
+  "wake": {"kind":"progress","default":0,"about":"0 → 1 the collector's lens lights and it lifts off its dock"},
   "sweep": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the collector visits each unreached object (it folds and slides in) and returns"
+   "about": "0 → 1 the collector visits each unreached object (it folds and slides in) and returns"
   },
-  "fresh": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 \u2192 1 a new object lands on the freed tile"
-  },
+  "fresh": {"kind":"progress","default":0,"about":"0 → 1 a new object lands on the freed tile"},
   "tryb": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the collector goes to the object still reached, stops, turns away, returns"
+   "about": "0 → 1 the collector goes to the object still reached, stops, turns away, returns"
   },
   "gauge": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the gauge beside the floor: USED grows (to .45), then ROOM to twice it"
+   "about": "0 → 1 the gauge beside the floor: USED grows (to .45), then ROOM to twice it"
   },
-  "count": {
-   "kind": "number",
-   "default": 0,
-   "about": "Swift: the number on the clips"
-  },
-  "fold": {
-   "kind": "progress",
-   "default": 0,
-   "about": "Swift: 0 \u2192 1 the object folds away"
-  },
+  "count": {"kind":"number","default":0,"about":"Swift: the number on the clips"},
+  "fold": {"kind":"progress","default":0,"about":"Swift: 0 → 1 the object folds away"},
   "names": {
    "kind": "number",
    "default": 99,
-   "about": "0 \u2192 N the names' tags and strings appear in order (with their objects)"
+   "about": "0 → N the names' tags and strings appear in order (with their objects)"
   },
   "patrol": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the collector makes one small loop out from its dock and back (looking after the room)"
+   "about": "0 → 1 the collector makes one small loop out from its dock and back (looking after the room)"
   },
-  "dark": {
+  "dark": {"kind":"progress","default":0,"about":"0 → 1 the collector goes dark: its lens out, a dark strike across it"},
+  "tie": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the trace from the runtime to the dock draws, then a signal runs down it into the collector"
+  },
+  "hold": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the collector goes dark: its lens out, a dark strike across it"
+   "about": "0 → 1 a light runs along every name's string still held to its object; what they keep flashes its face green"
+  },
+  "sweep2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a second round: the collector goes to the new object alone, it folds and slides in, and the collector returns"
+  },
+  "freshAlt": {
+   "kind": "number",
+   "default": 0,
+   "about": "(comment 747) over 0.5 the new object shows freshVal2 instead of freshVal"
   }
  },
- "code": {
-  "file": "parts/heap/heap.js"
- },
- "made": {
-  "by": "hand",
-  "at": 1794815000000
- }
+ "code": {"file":"parts/heap/heap.js"},
+ "made": {"by":"hand","at":1794963675064}
 }

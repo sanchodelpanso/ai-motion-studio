@@ -1,0 +1,28 @@
+{
+  "about": "RAM v2's studio in Blender, from look/patch.src.js (TUNE, DESK, __gridTex): graph paper with 40 mm cells lit from the frame's top left and falling to #d3c4ab at the bottom right, the key from yaw -135 pitch 52, the warm room, Khronos PBR Neutral (three.js NeutralToneMapping), a light bloom and a warm vignette centred left and low. No depth of field (TUNE.dof 0).",
+  "world": "sunlit",
+  "paper": "#ffffff",
+  "paper_rough": 0.95,
+  "grain": 0.05,
+  "sheet": {
+    "lit": "#fbf6e6",
+    "shade": "#d3c4ab",
+    "frame": [1600, 900],
+    "corner": [-1.25, -1.35, 2.6, 2.4, 0.28, 1.05],
+    "cell": 40,
+    "line": 0.73,
+    "ink": "#847662",
+    "alpha": 0.33,
+    "origin": [-2600, -1600]
+  },
+  "key": { "yaw": -135, "pitch": 52, "strength": 2.6, "angle": 9, "color": "#fffaf2" },
+  "room": { "color": "#f6efe2", "strength": 0.78 },
+  "softboxes": { "key": [1.0, 1.25], "overhead": [0.55, 1.4], "strip": 0 },
+  "exposure": { "cycles": 0, "eevee": 0 },
+  "view": "Khronos PBR Neutral",
+  "view_look": "None",
+  "finish": {
+    "bloom": { "strength": 0.12, "threshold": 1.4, "size": 0.4 },
+    "vignette": { "strength": 0.22, "color": "#9a7a52", "size": 1.0, "blur": 0.22, "x": 0.36, "y": 0.36 }
+  }
+}

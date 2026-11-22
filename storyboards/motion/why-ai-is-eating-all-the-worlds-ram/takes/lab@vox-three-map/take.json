@@ -1,0 +1,27 @@
+{
+ "$name": "lab@vox-three-map",
+ "scene": "more-than-ever",
+ "length": 33.864,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The set.","params":{"kind":"dark","back":900,"r":200,"pitch":60},"at":{"x":30000,"y":0,"z":0}},
+  {"ch":{},"id":"wave","type":"chart","about":"The price of memory through the years: a trough for every glut.","at":{"x":30000,"y":0,"z":130},"params":{"w":1320,"d":520,"kind":"grid","style":"double","points":[[0,0.62],[0.06,0.78],[0.12,0.38],[0.18,0.74],[0.25,0.3],[0.32,0.7],[0.39,0.24],[0.46,0.66],[0.53,0.28],[0.6,0.72],[0.67,0.2],[0.74,0.64],[0.81,0.32],[0.88,0.7],[0.94,0.45],[1,0.86]],"years":[[0.03,"1975"],[0.5,"2000"],[0.97,"TODAY"]]}},
+  {"ch":{},"id":"fell-0","type":"flag","about":"A maker that fell in a glut: nec-logo.","at":{"x":29525.44,"y":6,"z":211.2,"rot":0.3,"rx":-1.42},"params":{"logo":"nec-logo","word":"","w":150,"pin":60}},
+  {"ch":{},"id":"fell-1","type":"flag","about":"A maker that fell in a glut: MOSTEK.","at":{"x":29689.5,"y":6,"z":248,"rot":-0.3,"rx":-1.42},"params":{"logo":"","word":"MOSTEK","w":150,"pin":60}},
+  {"ch":{},"id":"fell-2","type":"flag","about":"A maker that fell in a glut: toshiba-logo.","at":{"x":29866.18,"y":6,"z":275.6,"rot":0.3,"rx":-1.42},"params":{"logo":"toshiba-logo","word":"","w":150,"pin":60}},
+  {"ch":{},"id":"fell-3","type":"flag","about":"A maker that fell in a glut: hitachi-logo.","at":{"x":30042.86,"y":6,"z":257.2,"rot":-0.3,"rx":-1.42},"params":{"logo":"hitachi-logo","word":"","w":150,"pin":60}},
+  {"ch":{},"id":"fell-4","type":"flag","about":"A maker that fell in a glut: qimonda-logo.","at":{"x":30219.54,"y":6,"z":294,"rot":0.3,"rx":-1.42},"params":{"logo":"qimonda-logo","word":"","w":150,"pin":60}},
+  {"ch":{},"id":"fell-5","type":"flag","about":"A maker that fell in a glut: elpida-logo.","at":{"x":30396.22,"y":6,"z":238.79999999999995,"rot":-0.3,"rx":-1.42},"params":{"logo":"elpida-logo","word":"","w":150,"pin":60}},
+  {"ch":{},"id":"oven-samsung","type":"oven","about":"The samsung oven.","at":{"x":29570,"y":0,"z":-470},"params":{"w":340,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"flag-samsung","type":"flag","about":"samsung, still standing.","at":{"x":29570,"y":312.8,"z":-460},"params":{"logo":"samsung-logo","w":200,"pin":50}},
+  {"ch":{},"id":"oven-sk-hynix","type":"oven","about":"The sk-hynix oven.","at":{"x":30000,"y":0,"z":-470},"params":{"w":340,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"flag-sk-hynix","type":"flag","about":"sk-hynix, still standing.","at":{"x":30000,"y":312.8,"z":-460},"params":{"logo":"sk-hynix-logo","w":200,"pin":50}},
+  {"ch":{},"id":"oven-micron","type":"oven","about":"The micron oven.","at":{"x":30430,"y":0,"z":-470},"params":{"w":340,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"flag-micron","type":"flag","about":"micron, still standing.","at":{"x":30430,"y":312.8,"z":-460},"params":{"logo":"micron-logo","w":200,"pin":50}},
+  {"ch":{},"id":"count","type":"strip","about":"The count.","at":{"x":30000,"y":3,"z":520,"rot":0.02},"params":{"text":"THREE LEFT","px":78,"band":"ochre.500","paper":"#efe6d2","lift":4}},
+  {"ch":{},"id":"camera","type":"camera","about":"The shot.","params":{"orbit":[30000,150,10,0,30,3050,22]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1794854632617,"notes":"Still, SC06 from above, as a map."}
+}

@@ -1,0 +1,9 @@
+{
+ "$name": "podium",
+ "code": {"file":"parts/podium/podium.js"},
+ "made": {"by":"hand","at":1794442553797},
+ "about": "A podium card: Python on the first step, the index and month under it.",
+ "size": [120,86],
+ "params": {},
+ "channels": {"on":{"kind":"number","default":1,"about":"the steps rise, 0 → 1"}}
+}

@@ -5,7 +5,14 @@ function update(g, p, ch, x) {
   const step = Math.max(0, Math.min(18, v('step'))), mc = Math.max(0, Math.min(2, v('mc'))), many = Math.max(0, Math.min(1.6, v('many'))), lift = __mC(v('lift')), still = v('still');
   const w01 = Math.max(0, Math.min(8, v('w01', 8))), bad = __mC(v('bad')), badrun = __mC(v('badrun')), nick = Math.max(0, Math.min(4, v('nick'))), hirow = v('hirow', -1);
   const lw = __mC(v('lw')), jump = __mC(v('jump')), ins = __mC(v('insert')), wrong = __mC(v('wrong')), knots = __mC(v('knots'));
-  const ophi = __mC(v('ophi')), xfer = __mC(v('xfer')), clr = __mC(v('clr'));
+  const jrows = Math.max(0, Math.min(5, v('jrows')));
+  const ophi = __mC(v('ophi')), xfer = __mC(v('xfer')), clr = __mC(v('clr')), rf = __mC(v('rf'));
+  // (comment 667) fix 0 → 1: what went red (the slipped cell, row 0x0F) turns green: the repair, shown on the same cells
+  const fix = __mC(v('fix'));
+  // (comments 367, 368) tail 0 → 1: the list runs on past DATA only (rows 0x10 on), the free rows 0x04–0x0B stay empty and the
+  // CPU holds (no counter race); nk1 0 → 1 row 0x01's word typed in (the assembler converted it); wr1 0 → 1 row 0x01's cells
+  // pulse one after another as the assembler's write lands (comment 371)
+  const tail = __mC(v('tail')), nk1 = __mC(v('nk1')), wr1 = __mC(v('wr1'));
   const settled = mc > 1.5;
   const grow = (o, k, from, y0) => { o.visible = k > .002; const e = __mE(k); o.scale.set(Math.max(.001, from + (1 - from) * e), Math.max(.001, (y0 || 0) + (1 - (y0 || 0)) * e), Math.max(.001, from + (1 - from) * e)); };
   const shade = (o, on) => { if (o.userData.shade !== on) { o.userData.shade = on; o.traverse(m => { if (m.isMesh && !m.userData.flat) m.castShadow = on; }); } };
@@ -47,17 +54,20 @@ function update(g, p, ch, x) {
   // (comments 260, 261) nothing lit or ringed comes or goes in one frame: each ring has an alpha on the step channel (ra),
   // the register's cells fill left to right as the signal reaches it (irFill), and every ride lands before its step ends,
   // its lit path then fading out (the 4th field of a light) over the step's last stretch
-  let ra = null, irFill = null, irPrev = null;
+  let ra = null, irFill = null, irPrev = null, opA = 1, swA = 0;
   const lights = [], trains = [];
   const ride = (T, R, k, pool, fade) => { const S = __mSeg(T), at = __mFind(T, S, __mC(k) * S.L); lights.push([pool, R, at, fade ?? 1]); return at.p; };
-  const quiet = () => { act = -1; mark = false; fields = []; op = -1; hot = null; regHot = -1; src = -1; irBits = ''; tok = null; sig = null; dots = null; lights.length = 0; trains.length = 0; litA = litD = false; wR = 0; pcHot = false; ra = null; irFill = null; };
+  const quiet = () => { opA = 1; swA = 0; act = -1; mark = false; fields = []; op = -1; hot = null; regHot = -1; src = -1; irBits = ''; tok = null; sig = null; dots = null; lights.length = 0; trains.length = 0; litA = litD = false; wR = 0; pcHot = false; ra = null; irFill = null; };
   if (run) {
     const W = (a, b) => __mW(s, a, b), up = (a, b) => W(a, b), dn = (a, b) => 1 - W(a, b);
     ra = { pc: 0, ir: 0, dec: 0, src: 0, reg: 0, act: 1, mark: 0 };
     // the counter steps on in the second half of a lap's last step: the result stays ringed first
-    pc = __mHEX(L + (s >= 5.5 ? 1 : 0)); act = L;
+    const psT = L === 1 ? 5.02 : 5.5;   // (comment 656) lap 2's counter steps on the word "next"
+    pc = __mHEX(L + (s >= psT ? 1 : 0)); act = L;
     // the row being worked on: ringed as its address lands, the ring easing off as the counter steps on (the last stays)
-    ra.act = s < 1 ? up(.78, .98) : L < 2 ? dn(5.5, 5.9) : dn(5.6, 6);   // (comment 267) the last eases off too as its lap ends
+    ra.act = s < 1 ? up(.78, .98) : __mDONE + (1 - __mDONE) * (L < 2 ? dn(5.5, 5.9) : dn(5.6, 6));   // (comments 267, 661) it eases down to the faint 'done' outline as its lap ends
+    // (comment 656) lap 2: the ring dims while the ALU works (the camera is on it), and the recap's "Fetch," lights it again
+    if (L === 1) ra.act *= 1 - (1 - __mDONE) * W(3.3, 3.7) * (1 - __mW(rf, .55, .9));
     if (s < 1) {
       // the counter's address rides the address bus and the rail to its row; the row rings as it lands
       pcHot = true; act = s > .78 ? L : -1; ra.pc = (L === 0 ? up(0, .2) : 1) * dn(.8, 1);
@@ -76,7 +86,12 @@ function update(g, p, ch, x) {
       irFill = [0, 1, 2, 3, 4, 5, 6, 7].map(j => W(1.6 + j * .042, 1.66 + j * .042));
       ride(__mDOTT(0, L), __mDOTR(L), __mE(W(1, 1.7)), U.trD, dn(1.72, 2));
     }
-    if (s >= 2) { const k = s - 2; fields = [k > .05 ? __mOPS[L][0] : '', k > .4 ? __mOPS[L][1] : '', k > .7 ? __mOPS[L][2] : '']; op = k > .05 ? L : -1; if (s < 3) { hot = 'dec'; ra.dec = up(2, 2.25) * dn(2.75, 3); } }
+    // (comment 655) the decoder's three tapes slide as the register's cells fill (s 1.6 – 1.95), so each field always equals its cells
+    // (comment 659) then the first two cells, the switches, send a pulse to the opcode row they select; the ring arrives along it
+    if (s >= 2) { fields = __mOPS[L].slice(); op = L; opA = up(2.42, 2.58) * (L < 2 && s >= 5.4 ? dn(5.4, 5.9) : 1);   // (the last lap keeps its opcode ringed and its decoder as they stand: the CPU holds, scenes 6 on)
+      swA = up(1.9, 2.05) * dn(2.35, 2.6); ra.dec = dn(2.7, 3);
+      if (s < 3) { hot = 'dec'; ride(__mOPT(L), __mOPT(L), __mE(W(2, 2.5)), U.trA, dn(2.6, 2.95)); } }
+    else if (s >= 1.6) { hot = 'dec'; ra.dec = up(1.62, 1.82); swA = up(1.9, 2.05); }
     if (L === 0) {
       // LOAD: 0x0D rides down to DATA, row 0x0D rings; 41 rides up the rail and the data bus into R1
       if (s >= 3 && s < 4) { wA = 1; wR = up(3, 3.2); mark = s > 3.78; ra.mark = up(3.78, 3.98); sig = ride(__mADT(13), __mPCR(13), __mE(W(3, 3.8)), U.trA, dn(3.8, 4)); }
@@ -96,7 +111,9 @@ function update(g, p, ch, x) {
       // the landing stays marked by the row's light outline (comment 262), easing off as the lap ends
       if (s >= 5) { val = '42'; bits13 = __m42; flip = true; pulse = true; mark = true; ra.mark = dn(5.6, 6); }
     }
-    if (s >= 5.5) { pcHot = true; ra.pc = up(5.5, 5.7) * (L === 2 ? dn(5.8, 6) : 1); }
+    { const pt = L === 1 ? 5.02 : 5.5; if (s >= pt) { pcHot = true; ra.pc = up(pt, pt + .2) * (L === 2 ? dn(5.8, 6) : 1); } }
+    // (comment 656) the recap's "Fetch," (rf 0 → 1): the counter, still on 0x01, sends its address down the address bus again; the row rings
+    if (L === 1 && s >= 4 && s < 4.001 && rf > .001 && rf < .999) { pcHot = true; ra.pc = __mW(rf, 0, .18) * (1 - __mW(rf, .78, 1)); ride(__mPCT(1).slice(1), __mPCR(1).slice(1), __mE(__mW(rf, .05, .75)), U.trA, 1 - __mW(rf, .78, 1)); }
   }
   if (step >= 18) { val = '42'; bits13 = __m42; flip = mc < .3; pulse = mc < .3; done = 3; pcHot = false; if (ra) ra.pc = 0; }
   // (chapter 6) likes ≥ 0: the count $likes shows (cells and label), whatever the laps did; likesred over 0.5 its row ringed red
@@ -110,7 +127,9 @@ function update(g, p, ch, x) {
   const insK = __mE(__mW(ins, 0, .3)), mf0 = (lift > .999 ? 0 : many * (1 - __mE(__mW(lift, .3, 1)))) * __mNX, mf = mf0 > 8 ? mf0 + 4 : mf0, nx = Math.min(__mNXC, Math.floor(mf + 1e-6));
   // (comment 279) DATA never moves: 0x0C–0x0F stay DATA, $likes labelled; past the free rows the list skips the four DATA
   // rows and runs on from 0x10 (mf jumps 8 → 12, rows 8–11 of the list are never shown), pushing only the plate's foot
-  const extra = mf > .01 ? 2 * insK : 0, push = (Math.max(0, mf - 12) + extra) * __mRP;
+  const liftE = lift > .999 ? 0 : 1 - __mE(__mW(lift, .3, 1)), mfT = tail > .001 ? 12 + __mTailK(tail) * (__mNX - 8) * liftE : 0;
+  const mfE = Math.max(mf, mfT), nxE = Math.min(__mNXC, Math.floor(mfE + 1e-6)), freeK = nxE > nx ? Math.min(8, nx) : 8;
+  const extra = mfE > .01 ? 2 * insK : 0, push = (Math.max(0, mfE - 12) + extra) * __mRP;
   // (comment 268) many = 5/90 is the list at rest after the sheet is written (rows 0x00–0x08, the last row below the push-in's
   // frame so nothing visibly empties), DATA in place: the machine then stands as it does with no list running
   const mRest = many > .002 && (Math.abs(mf - 5) < .05 || still > .5);
@@ -135,8 +154,9 @@ function update(g, p, ch, x) {
     // (comment 281) the address the slip made: row 0x00's four address cells outlined, then the signal runs down the
     // address bus and into row 0x0F, which rings red where it lands (no ring on the row it meant)
     adrA = __mW(badrun, .05, .15) * (1 - __mW(badrun, .92, 1));
-    if (badrun >= .45 && badrun < .9) { const mz = __mMZ(__mBADROW); sig = ride([...__mADT(__mBADROW), [-124, 22, mz], [-266, 22, mz]], [...__mPCR(__mBADROW), [-124, 5.5, mz], [-266, 5.5, mz]], __mE(__mW(badrun, .45, .85)), U.trA, 1 - __mW(badrun, .85, .9)); }
-    if (badrun >= .85) dRings = [[__mBADROW - 12, K.RED]];
+    // (comment 369) the signal leaves row 0x00's address cells, runs down the rail past $likes and into row 0x0F, whose own
+    // cells then turn red and blink (no outline)
+    if (badrun >= .45 && badrun < .9) { const mz = __mMZ(__mBADROW), m0 = __mMZ(0), xa = __mMX(7) + 16; sig = ride([[xa, 22, m0], [__mRX, 22, m0], [__mRX, 22, mz], [-124, 22, mz], [-266, 22, mz]], [[xa, 5.5, m0], [__mRX, 1.6, m0], [__mRX, 1.6, mz], [-124, 5.5, mz], [-266, 5.5, mz]], __mE(__mW(badrun, .45, .85)), U.trA, 1 - __mW(badrun, .85, .9)); }
   }
   // scene 7: the PROGRAM rows' nicknames typed in beside them; one row outlined at a time
   const hrI = Math.round(hirow), hrA = hrI >= 0 && hrI < 4 ? __mC(1 - Math.abs(hirow - hrI) * 2) : 0;
@@ -156,12 +176,12 @@ function update(g, p, ch, x) {
   // so any frame draws the same; the decoder holds the last instruction until the next one is decoded
   let pcPrev = null, pcK = 0, fieldsPrev = [], fieldsK = [], r1Prev = null, r1K = 0;
   if (run && !settled) {
-    if (s >= 5.5) { pcPrev = __mHEX(L); pcK = __mW(s, 5.5, 5.98); }
+    { const pt = L === 1 ? 5.02 : 5.5; if (s >= pt) { pcPrev = __mHEX(L); pcK = __mW(s, pt, pt + .48); } }
     const prevOps = L > 0 ? __mOPS[L - 1] : ['', '', ''];
-    if (L > 0 && s < 2 && !fields.length) fields = prevOps.slice();
-    if (s >= 2) { const kk = s - 2; fieldsK = [.05, .38, .66].map(th => __mW(kk, th, th + .3)); fieldsPrev = prevOps.slice(); fields = __mOPS[L].map((v, i) => fieldsK[i] > 0 ? v : prevOps[i]); }
+    if (L > 0 && s < 1.6 && !fields.length) fields = prevOps.slice();
+    if (s >= 1.6) { fieldsK = [[1.64, 1.84], [1.7, 1.9], [1.8, 2]].map(([a, b]) => __mW(s, a, b)); fieldsPrev = prevOps.slice(); fields = __mOPS[L].map((v, i) => fieldsK[i] > 0 ? v : prevOps[i]); }
     if (L === 0 && s >= 4.94) { r1Prev = '0'; r1K = __mW(s, 4.94, 5.4); }
-    if (L === 1 && s >= 4.96) { r1Prev = '41'; r1K = __mW(s, 4.96, 5.42); }
+    if (L === 1 && s >= 4.72) { r1Prev = '41'; r1K = __mW(s, 4.72, 5.0); }
   }
   if (manyDec) { fields = manyDec.f; fieldsPrev = []; fieldsK = []; op = manyDec.op; }
   // (comment 276) scene 9: the phone's CPU clears as it does everything else, before the opcode table is outlined: the
@@ -195,15 +215,17 @@ function update(g, p, ch, x) {
   if (lk > 1 && lk < 2) { const R = toRow(z408); ride(R, R, __mE(__mW(lk, 1, 1.5)), U.trD, 1 - __mW(lk, 1.7, 1.95)); }
   if (lk > 4 && lk < 4.7) { const R = toRow(z408); ride(R, R, __mE(__mW(lk, 4, 4.45)), U.trD, 1 - __mW(lk, 4.5, 4.7)); }
   const qa = (x) => Math.round(__mC(x) * 20) / 20;
-  reink(U.mtop, { act: act >= 0 && act < 12 ? act : -1, actA: ra ? qa(ra.act) : 1, actCol, done, nick: Math.round(nick * 25) / 25, lw: Math.round(lw * 96) / 96, hr: hrA > .01 ? hrI : -1, hrA: qa(hrA), prog: 4 + Math.min(8, nx), mc: mc > .5 && !settled && many < .02, adr: qa(adrA), addr: Math.round(__mC(v('addr')) * 170) / 170, sp: qa(v('sp')), sphi: qa(v('sphi')) });
+  reink(U.mtop, { act: act >= 0 && act < 12 ? act : -1, actA: ra ? qa(ra.act * (1 - __mC(mc))) : 1, actCol, done, nick: Math.round(nick * 25) / 25, nk1: Math.round(nk1 * 25) / 25, adw: Math.round(__mW(badrun, .25, .45) * (1 - __mW(badrun, .9, 1)) * 25) / 25, lw: Math.round(lw * 96) / 96, hr: hrA > .01 ? hrI : -1, hrA: qa(hrA), prog: 4 + Math.min(8, nx), mc: mc > .001 && !settled && many < .02, mcA: qa(mc <= 1 ? mc : 2 - mc), doneA: qa(__mDONE * (1 - __mC(mc))), adr: qa(adrA), addr: Math.round(__mC(v('addr')) * 170) / 170, sp: qa(v('sp')), sphi: qa(v('sphi')), r3: Math.round(__mC(v('r3clr')) * 24) / 24, p3: qa(v('p3hi')) });
   reink(U.dtop, { mark, markA: ra ? qa(ra.mark) : 1, val, pulse, rings: dRings, base: 12, addr: Math.round(__mC(v('addr')) * 170) / 170 });
-  reink(U.cutop, ra ? { src, red: fRed, a: { pc: pcHot ? qa(ra.pc) : 0, ir: hot === 'ir' ? qa(ra.ir) : 0, dec: hot === 'dec' ? qa(ra.dec) : 0, src: qa(ra.src) } } : { hot: pcHot ? 'pc' : hot, src, red: fRed, ophi: qa(ophi) });
+  reink(U.cutop, ra ? { src, red: fRed, a: { pc: pcHot ? qa(ra.pc) : 0, ir: qa(ra.ir), dec: qa(ra.dec), src: qa(ra.src), sw: qa(swA) } } : { hot: pcHot ? 'pc' : hot, src, red: fRed, ophi: qa(ophi) });
   // (scene 12) r1hi: R1, the register holding your like (42), outlined while it needs a place to stay
   { const r1hi = v('r1hi'); reink(U.rtop, r1hi > .01 && regHot < 0 ? { hot: 1, a: qa(r1hi) } : { hot: regHot, a: ra ? qa(ra.reg) : 1 }); }
   // the values on their pockets' tapes: a live value white with black ink, an idle register dark; a change slides the tape
   reink(U.pk.pc, { v: pc || '', prev: pcPrev, k: pcK, paper: true, size: (pc || '').length > 4 ? 20 : 27 });
-  for (let k = 0; k < 3; k++) reink(U.pk['f' + k], { v: (fields || [])[k] || '', prev: (fieldsPrev || [])[k] ?? '', k: (fieldsK || [])[k] || 0, paper: true, size: 20, col: fRed === k ? K.RED : null });
-  reink(U.pk.op, { op: ophi > .5 ? 1 : op });
+  // (comment 470) a decoder field is a live white tape only while it holds a value: empty, it is a dark idle tape, as cpu2's
+  for (let k = 0; k < 3; k++) { const fv = (fields || [])[k] || '', fp = (fieldsPrev || [])[k] ?? '', fk = (fieldsK || [])[k] || 0;
+    reink(U.pk['f' + k], { v: fv, prev: fp, k: fk, paper: !!(fv || (fp && fk > 0 && fk < 1)), size: 20, col: fRed === k ? K.RED : null }); }
+  reink(U.pk.op, { op: ophi > .5 ? 1 : op, opA: qa(opA) });
   for (let i = 0; i < 4; i++) reink(U.pk['r' + i], i === 1 ? { v: r1 || '0', prev: r1Prev, k: r1K, paper: true, size: 22 } : { v: '0', size: 22, face: K.OFFP, col: '#9ba0a8' });
   // ── the rows' cells: LOAD's cell the pencil slipped on turns over (scene 6), row 0x01 written cell by cell (scenes 6, 7) ──
   for (let i = 0; i < __mN; i++) {
@@ -219,11 +241,14 @@ function update(g, p, ch, x) {
         // again the other side up, at the row's pitch the whole time
         const th = __mE(__mW(bad, .1, .8)) * Math.PI;
         if (th > Math.PI / 2) b = __mBADB;
-        m.material = mat(b[j] === '1' ? K.ON : K.OFF); m.scale.set(1, 1, Math.max(.04, Math.abs(Math.cos(th)))); m.rotation.x = 0;
+        // (comment 465) once over, the wrong cell is the alert itself: its own face turns red and blinks slowly (no red box)
+        const tt = Number(x?.t ?? 0), bl = Math.round((.5 - .5 * Math.cos(tt * Math.PI * 2 / 1.4)) * 8) / 8, rk = Math.round(__mW(bad, .8, .95) * 12) / 12;
+        { const base = b[j] === '1' ? K.ON : K.OFF, cc = rk > 0 ? __mMix(base, __mMix(K.RED, '#8f1f28', bl), rk) : base; m.material = mat(fix > .002 ? (fix < .5 ? __mMix(cc, base, fix * 2) : __mMix(base, K.GRN, (fix - .5) * 2)) : cc); } m.scale.set(1, 1, Math.max(.04, Math.abs(Math.cos(th)))); m.rotation.x = 0;
         m.position.y = 10; m.position.z = __mMZ(0) - U.mz;
         continue;
       }
       m.material = mat(b[j] === '1' ? K.ON : K.OFF);
+      if (i === __mBADROW && (badrun > .85 || fix > .002)) { const tt = Number(x?.t ?? 0), bl = Math.round((.5 - .5 * Math.cos(tt * Math.PI * 2 / 1.4)) * 8) / 8, base = b[j] === '1' ? K.ON : K.OFF, rk = badrun > .85 ? Math.round(__mW(badrun, .85, .95) * 12) / 12 : 0, cc = __mMix(base, __mMix(K.RED, '#8f1f28', bl), rk); m.material = mat(fix > .002 ? (fix < .5 ? __mMix(cc, base, fix * 2) : __mMix(base, K.GRN, (fix - .5) * 2)) : cc); }
       m.scale.set(1, 1, 1); m.position.y = f8 ? 16 : 10;
       if (i === 0) m.position.z = __mMZ(0) - U.mz;
       if (i === 1) {
@@ -231,10 +256,14 @@ function update(g, p, ch, x) {
         const hf = __mC(w01 - j), tx = __mMX(j) - U.mx, tz = __mMZ(1) - U.mz;
         // (comment 309) shrinking as it rises off (and growing as it drops in), so it never pops out at the top
         m.visible = hf > .001; m.position.set(tx, 10 + (1 - __mE(hf)) * 22, tz); { const sk = Math.max(.001, .15 + .85 * __mE(hf)); m.scale.set(sk, sk, sk); }
+        if (wr1 > .001 && wr1 < .999) { const bp = Math.sin(Math.PI * __mW(wr1, j * .075, j * .075 + .42)); m.position.y += 9 * bp; m.scale.multiplyScalar(1 + .16 * bp); if (b[j] === '1') m.material = mat(__mMix(K.ON, '#ffffff', Math.round(bp * 4) / 10)); }
       }
+      // (comment 375) r3clr 0 → 1: row 0x03 (LOAD R2 0x0E) cleared while the camera is elsewhere, its cells rising off one after
+      // another and shrinking away, so memory holds only the compiler's three rows
+      if (i === 3) { const r3 = __mC(v('r3clr')), k = __mE(__mC(r3 * 9 - j)); if (k > .001) { const sk = Math.max(.001, 1 - k); m.scale.set(sk, sk, sk); m.position.y += 22 * k; m.visible = sk > .02; } }
     }
   }
-  U.badRing.visible = bad > .8 && memK > .99;
+  U.badRing.visible = false;   // (comment 465) the cell's own red face is the alert
   // the scratchpad's cells: each drops into its socket as its row's value lands (scr 0 → 1); wiped (1 → 2), each shrinks
   // whole into its socket, the rows top to bottom
   U.scells.forEach((row, r) => row.forEach((m, j) => {
@@ -273,16 +302,21 @@ function update(g, p, ch, x) {
       if (lk > 3) {
         // someone else's data drops in, cell by cell; then the first row turns over to the like's 42, cell by cell
         const a = 3.45 + r * .07 + j * .015, hf = __mW(lk, a, a + .18);
-        m.visible = hf > .002; if (!m.visible) return;
+        // (comment 383) lkkeep over 0.5: free() erased nothing, so the like's cells are still there; the new data turns each
+        // cell over in its socket, overwriting it, instead of dropping into an empty row
+        const keep = v('lkkeep') > .5;
+        if (keep && hf < .999) { const th = __mE(hf) * Math.PI, nb = v('lkz') > .5 ? '00000000' : __mLKS[r], bb = th > Math.PI / 2 ? nb : __mLKB[r];
+          m.visible = true; m.material = mat(bb[j] === '1' ? K.ON : K.OFF); m.position.y = 10; m.scale.set(1, 1, Math.max(.04, Math.abs(Math.cos(th)))); return; }
+        m.visible = keep || hf > .002; if (!m.visible) return;
         // (2026-11-16) lkz over 0.5: the other data given the locker is zeros (an is_admin flag set to 0), not the stranger's pattern
         let bits = v('lkz') > .5 ? '00000000' : __mLKS[r], sz = 1;
         if (r === 0 && lk > 4.5) { const th = __mE(__mW(lk, 4.5 + j * .05, 4.65 + j * .05)) * Math.PI; if (th > Math.PI / 2) bits = __mLKB[0]; sz = Math.max(.04, Math.abs(Math.cos(th))); }
         const one = bits[j] === '1', hot = r === 0 && lk >= 4.99 && lkbad > .01 && one;
         m.material = mat(hot ? __mMix(K.ON, __mMix(K.RED, '#8f1f28', blink), Math.round(lkbad * 12) / 12) : one ? K.ON : K.OFF);
-        const e = __mE(hf), sk = Math.max(.001, .15 + .85 * e); m.position.y = 10 + (1 - e) * 22; m.scale.set(sk, sk, sk * sz);
+        const e = keep ? 1 : __mE(hf), sk = Math.max(.001, .15 + .85 * e); m.position.y = 10 + (1 - e) * 22; m.scale.set(sk, sk, sk * sz);
         return;
       }
-      const a = 1.5 + r * .07 + j * .015, hf = lk <= 2 ? __mW(lk, a, a + .18) : 1 - __mE(__mW(lk - 2, .1 + r * .08 + j * .02, .4 + r * .08 + j * .02));
+      const a = 1.5 + r * .07 + j * .015, hf = lk <= 2 ? __mW(lk, a, a + .18) : v('lkkeep') > .5 ? 1 : 1 - __mE(__mW(lk - 2, .1 + r * .08 + j * .02, .4 + r * .08 + j * .02));
       m.visible = hf > .002; if (!m.visible) return;
       m.material = mat(__mLKB[r][j] === '1' ? K.ON : K.OFF);
       if (lk <= 2) { const e = __mE(hf), sk = Math.max(.001, .15 + .85 * e); m.position.y = 10 + (1 - e) * 22; m.scale.set(sk, sk, sk); }
@@ -341,11 +375,12 @@ function update(g, p, ch, x) {
   // ── the list: its cells (rows after 0x82 slide two places down as two rows are inserted), its band, its addresses ──
   // (comment 309) lifted off as a wave: each row of the list rises and shrinks away, the last row first and row 0x04 last,
   // while the plate's end slides up smoothly behind them (mf above shrinks with lift); never all at once
-  const waving = lift > .001 && lift < .999 && many > .002;
+  const waving = lift > .001 && lift < .999 && (many > .002 || tail > .001);
   if (waving) {
-    const t = U.tmp, nAll = Math.max(2, Math.min(__mNXC, Math.floor(many * __mNX > 8 ? many * __mNX + 4 : many * __mNX)));
+    const mfU = many * __mNX > 8 ? many * __mNX + 4 : many * __mNX, mfUE = Math.max(mfU, tail > .001 ? 12 + __mTailK(tail) * (__mNX - 8) : 0), fU = mfUE > mfU ? Math.min(8, Math.floor(mfU)) : 8;
+    const t = U.tmp, nAll = Math.max(2, Math.min(__mNXC, Math.floor(mfUE)));
     for (let k = 0; k < nAll; k++) {
-      const d = .5 * (1 - k / (nAll - 1)), lk = __mE(__mW(lift, d, d + .4)), sc = k >= 8 && k < 12 ? 0 : Math.max(.001, 1 - lk);
+      const d = .5 * (1 - k / (nAll - 1)), lk = __mE(__mW(lift, d, d + .4)), sc = (k >= 8 && k < 12) || k < 8 && k >= fU ? 0 : Math.max(.001, 1 - lk);
       for (let j = 0; j < 8; j++) { t.position.set(__mMX(j), 10 + 22 * lk, __mMZ(4 + k)); t.scale.setScalar(sc); t.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, t.matrix); }
     }
     U.xcells.instanceMatrix.needsUpdate = true; U.waved = true; t.scale.setScalar(1);
@@ -353,27 +388,47 @@ function update(g, p, ch, x) {
     // back at rest after a wave: every row in its place again
     const t = U.tmp; t.scale.setScalar(1);
     for (let k = 0; k < __mNXC; k++) for (let j = 0; j < 8; j++) { t.position.set(__mMX(j), 10, __mMZ(4 + k)); t.scale.setScalar(k >= 8 && k < 12 ? 0 : 1); t.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, t.matrix); }
-    t.scale.setScalar(1); U.xcells.instanceMatrix.needsUpdate = true; U.waved = false; U.insK = -1;
+    t.scale.setScalar(1); U.xcells.instanceMatrix.needsUpdate = true; U.waved = false; U.insK = -1; U.freeK = -1;
   }
   if (!waving && Math.abs(U.insK - insK) > 1e-4) {
     U.insK = insK; const t = U.tmp;
     for (let k = __mINS - 8; k < __mNXC; k++) { const dz = 4 + k >= __mINS ? 2 * insK * __mRP : 0; for (let j = 0; j < 8; j++) { t.position.set(__mMX(j), 10, __mMZ(4 + k) + dz); t.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, t.matrix); } }
     U.xcells.instanceMatrix.needsUpdate = true;
   }
-  U.xcells.count = nx * 8; U.xcells.visible = nx > 0;
+  // (comment 368) while the list runs on past DATA alone, the free rows it has not reached stay empty
+  if (!waving && U.freeK !== freeK) { U.freeK = freeK; const t = U.tmp; for (let k = 0; k < 8; k++) for (let j = 0; j < 8; j++) { t.position.set(__mMX(j), 10, __mMZ(4 + k)); t.scale.setScalar(k < freeK ? 1 : 0); t.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, t.matrix); } t.scale.setScalar(1); U.xcells.instanceMatrix.needsUpdate = true; }
+  U.xcells.count = nxE * 8; U.xcells.visible = nxE > 0;
+  // (comment 658) the run-on list grows cell by cell: the rows at its front come up one after another along each row, every cell
+  // growing into its socket from nothing as the list reaches it; rows behind them are whole
+  { const gr = tail > .001 && tail < .999 && !waving && lift < .001 && many < .02, t = U.tmp, dzOf = (k) => 4 + k >= __mINS ? 2 * insK * __mRP : 0;
+    if (gr) {
+      const k0 = Math.max(12, Math.floor(mfE) - 4), k1 = Math.min(__mNXC - 1, Math.floor(mfE));
+      for (let k = k0; k <= k1; k++) { const pr = __mC((mfE - k) / 3.2);
+        for (let j = 0; j < 8; j++) { const p = __mC(pr * 2 - j * .13), e = __mE(p); t.position.set(__mMX(j), 10 + 22 * (1 - e), __mMZ(4 + k) + dzOf(k)); t.scale.setScalar(Math.max(.001, e)); t.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, t.matrix); } }
+      t.scale.setScalar(1); U.xcells.instanceMatrix.needsUpdate = true;
+      U.tailDirty = U.tailDirty ? [Math.min(U.tailDirty[0], k0), Math.max(U.tailDirty[1], k1)] : [k0, k1];
+    } else if (U.tailDirty) {
+      for (let k = U.tailDirty[0]; k <= U.tailDirty[1]; k++) for (let j = 0; j < 8; j++) { t.position.set(__mMX(j), 10, __mMZ(4 + k) + dzOf(k)); t.scale.setScalar(1); t.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, t.matrix); }
+      U.xcells.instanceMatrix.needsUpdate = true; U.tailDirty = null;
+    }
+    // the run-on rows are the program too: the same name along their first four rows once the list reaches them
+    { const na = __mW(mfE, 16, 18) * (lift > .999 ? 0 : liftE); U.xname.visible = na > .01; if (U.xname.visible) U.xname.material.opacity = na; }
+  }
   // (comment 279) lifted out together, as row 0x01's cells are (scene 6 opening: the memory cleared to be written by hand)
   U.xcells.position.y = 0;
   // the PROGRAM block's front runs down over the free rows (their block shrinks before it), then pushes DATA along
-  const Lb = Math.min(mf, 8) * __mRP, L2 = Math.max(0, mf - 12 + extra) * __mRP, front = __mZF + Math.min(Lb, __mZD - __mZF), fl = __mZD - front;
+  const Lb = Math.min(mf, 8) * __mRP, L2 = Math.max(0, mfE - 12 + extra) * __mRP, front = __mZF + Math.min(Lb, __mZD - __mZF), fl = __mZD - front;
   U.xband.visible = mf > .01; if (U.xband.visible) { U.xband.scale.z = Lb; U.xband.position.set(U.mem.position.x, 0, __mZF + Lb / 2); }
   U.xband2.visible = L2 > .01; if (U.xband2.visible) { U.xband2.scale.z = L2; U.xband2.position.set(U.mem.position.x, 0, __mZD + __mBD + L2 / 2); }
   U.free.visible = fl > .5; if (U.free.visible) { U.free.scale.z = fl / (__mZD - __mZF); U.free.position.z = (front + __mZD) / 2 - U.mem.position.z; }
-  const rows = 4 + nx + (extra > 1 ? 2 : 0), rip = __mW(ins, .5, .95), h0 = __mINS + 2, hotTo = wrong < .02 && rip > 0 ? h0 + Math.ceil(rip * 14) : 0;
+  const rows = 4 + nxE + (extra > 1 ? 2 : 0), rip = __mW(ins, .5, .95), h0 = __mINS + 2, hotTo = wrong < .02 && rip > 0 ? h0 + Math.ceil(rip * 14) : 0;
   { const nkq = [0, 1].map(r => Math.round(__mE(__mW(ins, .2 + r * .06, .44 + r * .06)) * 20) / 20), ikq = Math.round(insK * 40) / 40, rpq = Math.round(rip * 80) / 80;
-    U.xnums.forEach((m, i) => { const base = __mSTR[i], n = Math.max(0, Math.min(__mNUM, rows - base)); m.visible = n > 0; if (n > 0) reink(m, { n, ik: ikq, rp: rpq, nk: nkq }); }); }
+    // (comments 669, 671) the jump's row and its target light their address (a white tape) with their rings, easing off as the rows slide
+    const haq = Math.round(__mW(jump, 0, .1) * (1 - __mW(insK, 0, .25)) * __mC(lw) * 20) / 20, hbq = Math.round(__mW(jump, .8, 1) * (1 - __mW(insK, .05, .3)) * __mC(lw) * 20) / 20;
+    U.xnums.forEach((m, i) => { const base = __mSTR[i], n = Math.max(0, Math.min(__mNUM, rows - base)); m.visible = n > 0; if (n > 0) reink(m, { n, ik: ikq, rp: rpq, nk: nkq, ha: haq, hb: hbq }); }); }
   void h0; void hotTo;
   // the list's words (scene 8): the strips above the insertion point stay, the tail from 0x80 on moves with its rows
-  const listed = 4 + nx;
+  const listed = 4 + nxE;
   // (comment 313) the rows past the free ones show their words once the free rows' words have typed in
   const lwX = __mW(lw, .9, 1), wop = (m, on) => { m.visible = on && lwX > .01; if (m.visible) { if (!m.material.transparent) m.material.transparent = true; m.material.opacity = lwX; } };
   U.xwords.forEach((m, i) => { const n = Math.max(0, Math.min(__mNUM, listed - __mSTR[i])); wop(m, lw > .01 && n > 0); if (m.visible) reink(m, { n }); });
@@ -389,13 +444,22 @@ function update(g, p, ch, x) {
   });
   const rings = [];
   if (jOn) {
-    if (jump > .02 && ins < .02 && wrong < .02) rings.push([__mJA, K.RING]);
-    // the step the jump means: ringed as the dot lands, its ring going with it as the rows move
-    if (jump > .9 && wrong < .7) rings.push([__mJB + 2 * insK, K.RING, 1 - __mW(wrong, .6, .7)]);
-    if (wrong > .6) { const ra2 = __mW(wrong, .6, .7); rings.push([__mJB, K.RED, ra2], [__mJB + 2, K.GRN, ra2]); }
+    // (comment 670) "no if statements or loops": the list's JUMP rows pulse one after another (jrows 0 → 4: row i rings as jrows
+    // reaches i, holds, and eases off a step later)
+    [0x78, 0x81, 0x85].forEach((row, i) => { const a = __mW(jrows, i, i + .45) * (1 - __mW(jrows, i + 1.1, i + 2)); if (a > .01) rings.push([row, K.RING, Math.round(a * 20) / 20]); });
+    // (comments 670, 671) the row of the "if zero" jump rings on its words and eases off as the rows slide (no pop)
+    { const a = __mW(jump, 0, .1) * (1 - __mW(ins, 0, .12)) * (wrong < .02 ? 1 : 0); if (a > .01) rings.push([__mJA, K.RING, Math.round(a * 20) / 20]); }
+    // the step the jump means: ringed as the dot lands (on "eight-four"), its ring going with it as the rows move
+    // (comment 468) the step the jump means keeps its light outline after the jump turns wrong (no green ring)
+    { const a = __mW(jump, .8, 1); if (a > .01) rings.push([__mJB + 2 * insK, K.RING, Math.round(a * 20) / 20]); }
   }
   // (comment 275) the jump's marks (arrows, outlines) are the listing's: they fade out with its words, as whole shapes
   const markA = lw;
+  // (comment 468) the row the jump wrongly lands on is the alert itself: its own cells turn red and blink slowly (no red ring)
+  { const rk = jOn ? Math.round(__mW(wrong, .6, .7) * markA * 12) / 12 : 0, tt = Number(x?.t ?? 0), bl = rk > 0 ? Math.round((.5 - .5 * Math.cos(tt * Math.PI * 2 / 1.4)) * 8) / 8 : 0, q = rk + '|' + bl;
+    if (U.jbadQ !== q) { U.jbadQ = q; const kb = __mJB - 6, bits = __mBitsOf(__mRowWord(4 + kb)), red = __mMix(K.RED, '#8f1f28', bl);
+      for (let j = 0; j < 8; j++) { const base = bits[j] === '1' ? K.ON : ((TUNE.remap && TUNE.remap[K.OFF.toLowerCase()]) || K.OFF); U.xcells.setColorAt(kb * 8 + j, new THREE.Color(rk > 0 ? __mMix(base, red, rk) : base)); }
+      if (U.xcells.instanceColor) U.xcells.instanceColor.needsUpdate = true; } }
   U.jrings.forEach((r, i) => { const q = rings[i]; if (q) q[2] = (q[2] ?? 1) * markA; r.visible = !!q && (q[2] ?? 1) > .01; if (r.visible) { r.position.z = __mMZ(q[0]); reink(r, q[1]); const mt = r.material; if (!mt.transparent) { mt.transparent = true; mt.needsUpdate = true; } mt.opacity = q[2] ?? 1; } });
   // the two rows inserted: one outline round the pair once both are in, so they read as new, until the jump lands on one
   // (comments 272, 273) one closed outline round both rows and their addresses, under the arrow; it eases in and, as the

@@ -3,8 +3,13 @@
  "about": "A flap card standing on the table: a warm white card leaning back on its foot, split-flap tiles across it, a line of capitals over them and a small line under them.",
  "size": [80,50],
  "params": {
-  "readings": {"kind":"list","default":[["0"]],"about":"[{t: [tile…], head, sub}] or [[tile…]]"},
-  "h": {"kind":"number","default":22,"about":"the tiles' height, mm"}
+  "readings": {
+   "kind": "list",
+   "default": [["0"]],
+   "about": "[{t: [tile…], head, sub, mark?}] or [[tile…]]; mark: true (ochre highlighter) or a colour name"
+  },
+  "h": {"kind":"number","default":22,"about":"the tiles' height, mm"},
+  "hs": {"kind":"number","default":1,"about":"how big the head and a marked line are, × (1)"}
  },
  "channels": {
   "i": {"kind":"number","default":0,"about":"the reading"},

@@ -1,71 +1,64 @@
 {
  "$name": "callout",
  "about": "A callout tag: a thin rounded box on a cream card with a real logo and the name in condensed capitals, flat to the screen, and one thin line to a dot on the point it names.",
- "size": [
-  60,
-  24
- ],
+ "size": [60,24],
  "params": {
-  "logo": {
-   "kind": "asset",
-   "default": "",
-   "about": "the logo's asset id"
-  },
-  "lw": {
+  "logo": {"kind":"asset","default":"","about":"the logo's asset id"},
+  "lw": {"kind":"number","default":1,"about":"the logo's width, in heights (a wide lockup)"},
+  "word": {"kind":"text","default":""},
+  "word2": {"kind":"text","default":"","about":"what it says when alt is on"},
+  "w": {"kind":"number","default":60},
+  "d": {"kind":"number","default":24},
+  "to": {"kind":"list","default":[],"about":"where its leader line ends, [x, y, z] from its middle"},
+  "code": {"kind":"bool","default":false,"about":"(2026-11-16) the word is a line of code: its own case, in mono"},
+  "logo2": {"kind":"asset","default":"","about":"(comment 374) a second logo after the first"},
+  "lw2": {"kind":"number","default":1,"about":"the second logo's width, in heights"},
+  "sub": {"kind":"text","default":"","about":"a smaller second line under the name"},
+  "dl": {
    "kind": "number",
-   "default": 1,
-   "about": "the logo's width, in heights (a wide lockup)"
+   "default": 0,
+   "about": "(comment 452) the line unit the box is measured by (0: d), so a canvas taller than one line can hold grown rows"
   },
-  "word": {
-   "kind": "text",
-   "default": ""
-  },
-  "word2": {
-   "kind": "text",
-   "default": "",
-   "about": "what it says when alt is on"
-  },
-  "w": {
-   "kind": "number",
-   "default": 60
-  },
-  "d": {
-   "kind": "number",
-   "default": 24
-  },
-  "to": {
+  "rows": {
    "kind": "list",
    "default": [],
-   "about": "where its leader line ends, [x, y, z] from its middle"
+   "about": "(comment 452) the lines of code the box grows to as grow goes 0 → 1; at1 is the one shown alone (the word is not drawn then)"
   },
-  "code": {
-   "kind": "bool",
-   "default": false,
-   "about": "(2026-11-16) the word is a line of code: its own case, in mono"
+  "cells": {
+   "kind": "list",
+   "default": [],
+   "about": "(comment 451) bit rows ('11010001') drawn as cells instead of the word: the row at1 alone, the rest as grow goes 0 → 1"
+  },
+  "runBack": {"kind":"bool","default":false,"about":"the run signal goes from the ring to the box"},
+  "dyPx": {"kind":"number","default":0,"about":"frame px the box moves down at dy 1 (its ring stays on the part)"},
+  "at1": {"kind":"number","default":0,"about":"which of rows / cells shows alone before grow (the box grows round it)"},
+  "crop": {
+   "kind": "number",
+   "default": 0,
+   "about": "show only this fraction of the first logo's width, from its left (0: all of it)"
   }
  },
  "channels": {
-  "on": {
-   "kind": "number",
-   "default": 1,
-   "about": "switched on, 0 \u2192 1"
-  },
-  "grey": {
-   "kind": "number",
-   "default": 0,
-   "about": "over 0.5 its logo and word grey"
-  },
-  "alt": {
+  "on": {"kind":"number","default":1,"about":"switched on, 0 → 1"},
+  "grey": {"kind":"number","default":0,"about":"over 0.5 its logo and word grey"},
+  "alt": {"kind":"number","default":0,"about":"over 0.5 it says word2"},
+  "grow": {"kind":"progress","default":0,"about":"0 → 1 the box grows to show rows / cells"},
+  "lit": {
    "kind": "number",
    "default": 0,
-   "about": "over 0.5 it says word2"
+   "about": "over 0.5 the cells show their bits (a 1 blue, a 0 black); empty glass before"
+  },
+  "run": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a coral signal runs along the leader (box to ring; runBack: ring to box)"
+  },
+  "dy": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the box moves down by dyPx frame px, its ring staying on the part"
   }
  },
- "code": {
-  "file": "parts/callout/callout.js"
- },
- "made": {
-  "by": "hand",
-  "at": 1794509024314
- }
+ "code": {"file":"parts/callout/callout.js"},
+ "made": {"by":"hand","at":1794963664734}
 }

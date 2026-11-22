@@ -15,7 +15,8 @@ const __vtCW = 230, __vtCD = 64, __vtROWX = 168, __vtCELLX = 330, __vtPITCH = 20
 // the compiler, from the stencil's place: its bottom edge (z) and its ARM exit (where it leaves the board, and its corner)
 const __vtKZ = -349, __vtARM = [578, -350, -280], __vtTRUNK = 290, __vtUP = 154, __vtLBL = 30;
 // the rows: [type, cells an element, elements, z]
-const __vtROWS = [['Video', 6, 3, -68], ['Comment', 4, 4, 0], ['Pixel', 3, 6, 68]];
+// (comment 567) rows 92 apart, so each row's own instruction word fits under its left end, clear of the next row's name
+const __vtROWS = [['Video', 6, 3, -92], ['Comment', 4, 4, 0], ['Pixel', 3, 6, 92]];
 function __vtC(v) { return Math.max(0, Math.min(1, v)); }
 function __vtWn(v, a, b) { return __vtC((v - a) / (b - a)); }
 function __vtE(k) { const t = __vtC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -37,12 +38,15 @@ function __vtLabels(c, W, H, s) {
   s = s || {};
   // above the strip's left end, at the size the card's own words are (read at 400 px), clear of every trace
   __vtROWS.forEach(([type, , , z], i) => { const a = (s.a || [])[i] || 0; if (a <= .01) return; c.save(); c.globalAlpha = a; txt(c, `List<${type}>`, 2, H / 2 + z - __vtLBL + 1, 20, { font: 'mono', weight: 600, col: __vtK.INK, base: 'middle' }); c.restore(); });
+  // (comment 567) under each row's left end, the instruction the compiler built for that type, in the memory's PROGRAM-row
+  // style (LOAD R1 0x0D): a different type, different code (a Video is six cells, a Comment four, a Pixel three)
+  __vtROWS.forEach(([, n, , z], i) => { const a = (s.a || [])[i] || 0; if (a <= .01) return; c.save(); c.globalAlpha = a; txt(c, `LOAD ${n} CELLS`, 2, H / 2 + z + 29, 18, { font: 'mono', weight: 600, col: __vtK.INK, base: 'middle' }); c.restore(); });
   // (2026-11-16) a meter above each row's right end once it is stamped: EXTRA STEPS and a window reading 0 (zero cost: the
   // row is only the elements, nothing added to reach them)
   __vtROWS.forEach(([, n, m, z], i) => { const a = (s.m || [])[i] || 0; if (a <= .01) return; const len = m * n * __vtPITCH + (m - 1) * __vtHAIR + 8, y = H / 2 + z - __vtLBL + 1, bw = 26, bx = len - bw;
     c.save(); c.globalAlpha = a; c.strokeStyle = __vtK.INK; c.lineWidth = 1.4; rr(c, bx, y - 13, bw, 26, 5); c.stroke();
     txt(c, '0', bx + bw / 2, y + 1, 19, { font: 'mono', weight: 700, col: __vtK.INK, align: 'center', base: 'middle' });
-    txt(c, 'EXTRA STEPS', bx - 8, y + 1, 15, { font: 'cond', weight: 700, col: __vtK.GREY, align: 'right', base: 'middle', track: .1 }); c.restore(); });
+    txt(c, 'EXTRA STEPS', bx - 8, y + 1, 15, { font: 'cond', weight: 700, col: __vtK.INK, align: 'right', base: 'middle', track: .1 }); c.restore(); });
 }
 function __vtPath(g, pts, w) {
   const out = [];
@@ -86,13 +90,13 @@ function build(p) {
   const cd = card(__vtCW, __vtCD, __vtCardDraw, { t: 1.2, col: __vtK.PAPER, side: __vtK.SIDE, r: 3, ppu: 8, state: { v: 'T' } }); U.cardG.add(cd); U.cprint = cd.userData.print;
   // the labels and the rows
   const lw = 420;
-  U.labels = ink(lw, 240, __vtLabels, { ppu: 8, state: {} }); U.labels.position.set(cellx + 2 + lw / 2, .05, 0); U.labels.material.depthWrite = false; g.add(U.labels);
+  U.labels = ink(lw, 300, __vtLabels, { ppu: 8, state: {} }); U.labels.position.set(cellx + 2 + lw / 2, .05, 0); U.labels.material.depthWrite = false; g.add(U.labels);
   const cellG = __shared('kcell', () => rbox(14, 4, 14, '#060607', { r: 2, bevel: .6 }).geometry);
   U.rows = __vtROWS.map(([, n, m, z], r) => {
     const len = m * n * __vtPITCH + (m - 1) * __vtHAIR + 8;
     const pane = rbox(len, 4, 28, __vtK.PANE, { r: 5, bevel: .6 }); pane.position.set(cellx + len / 2, 0, z); g.add(pane);
     const cells = [];
-    for (let e = 0; e < m; e++) { const bits = __vtBits(r, e, n); bits.forEach((b, j) => { const mm = new THREE.Mesh(cellG, mat(b ? __vtK.ON : __vtK.OFF)); mm.position.set(cellx + 4 + __vtPITCH / 2 + (e * n + j) * __vtPITCH + e * __vtHAIR, 4, z); mm.visible = false; mm.userData.e = e; g.add(mm); cells.push(mm); }); }
+    for (let e = 0; e < m; e++) { const bits = __vtBits(r, e, n); bits.forEach((b, j) => { const mm = new THREE.Mesh(cellG, mat(b ? __vtK.ON : __vtK.OFF)); mm.position.set(cellx + 4 + __vtPITCH / 2 + (e * n + j) * __vtPITCH + e * __vtHAIR, 4, z); mm.visible = false; mm.userData.e = e; mm.userData.j = e * n + j; g.add(mm); cells.push(mm); }); }
     return { cells, m, pane, len };
   });
   // the traces: from the card's right edge up into the compiler's bottom edge; from the compiler's ARM exit, a trunk down
@@ -118,8 +122,9 @@ function update(g, p, ch) {
   // the slot: filled with the type of the row being stamped, sliding like a tape from the one before (T → Video →
   // Comment → Pixel), keeping the last
   const r = Math.min(2, Math.floor(stamp)), f = stamp >= 3 ? 1 : stamp - r, type = __vtROWS[r][0], was = r ? __vtROWS[r - 1][0] : 'T';
-  const into = W(f, 0, .18);
-  const st = into >= 1 ? { v: type } : into > 0 ? { v: type, prev: was, k: Math.round(into * 20) / 20 } : { v: was };
+  // (comment 616) the slot's word slides as a tape over about a third of a second, never a one-frame swap
+  const into = W(f, 0, .35);
+  const st = into >= 1 ? { v: type } : into > 0 ? { v: type, prev: was, k: Math.round(into * 30) / 30 } : { v: was };
   reink(U.cprint, st);
   // the labels and the cells: each row as its step runs, element by element; earlier rows stay
   const a = __vtROWS.map((_, i) => Math.round(W(stamp - i, .3, .45) * 20) / 20);
@@ -127,7 +132,8 @@ function update(g, p, ch) {
   reink(U.labels, { a, m: mA });
   // each row's strip lays itself out from its left end as its row is stamped (never there empty before)
   U.rows.forEach((R, i) => { const sx = E(W(stamp - i, .2, .42)); R.pane.visible = sx > .002; R.pane.scale.x = Math.max(.001, sx); R.pane.position.x = U.cellx + R.len * sx / 2; });
-  U.rows.forEach((R, i) => { const k = W(stamp - i, .4, .86) * R.m; R.cells.forEach(m => { const hf = C((k - m.userData.e) * 1.6); m.visible = hf > .002; if (m.visible) { const e = E(hf), s = Math.max(.001, .15 + .85 * e); m.position.y = 4 + (1 - e) * 14; m.scale.set(s, s, s); } }); });
+  // (comment 616) the cells fill one by one, left to right from the row's left end (where its branch comes in), over about half a second
+  U.rows.forEach((R, i) => { const N = R.cells.length, k = W(stamp - i, .38, .9) * (N + 3); R.cells.forEach(m => { const hf = C((k - m.userData.j) / 3); m.visible = hf > .002; if (m.visible) { const e = E(hf), s = Math.max(.001, .15 + .85 * e); m.position.y = 4 + (1 - e) * 14; m.scale.set(s, s, s); } }); });
   // the signals
   // the signals: from the card into the compiler (the row being stamped), then out of its ARM exit down to the row
   const fIn = stamp < 3 ? __vtLight(U.rIn, E(W(f, .06, .2)), 1 - W(f, .22, .32)) : __vtLight(U.rIn, 0, 0);

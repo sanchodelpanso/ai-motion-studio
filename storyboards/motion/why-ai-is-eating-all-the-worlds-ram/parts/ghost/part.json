@@ -1,0 +1,15 @@
+{
+ "$name": "ghost",
+ "about": "An oven no one has built: the oven's outline in slate-blue dashes round a faint pale body, a red ? in its window.",
+ "size": [380,330],
+ "params": {
+  "w": {"kind":"number","default":380,"about":"width, mm"},
+  "col": {"kind":"text","default":"","about":"its dashes"}
+ },
+ "channels": {
+  "draw": {"kind":"number","default":1,"about":"the dashes drawn, 0 → 1"},
+  "q": {"kind":"number","default":0,"about":"the ? in its window, 0 → 1"}
+ },
+ "code": {"file":"parts/ghost/ghost.js"},
+ "made": {"by":"hand","at":1794858649567}
+}

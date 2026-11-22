@@ -4,9 +4,12 @@
  "look": {"library":"cream-studio","version":"v1","dim":"3d"},
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["hard-disk","clock-card","label","cpu","cache-chip","ram-pair","gpu-card","hbm-package","glass-pane","bios-chip","m2-ssd","tape-cart","road","byte","time-strip","big-number","motherboard","reach-ring","sram-cell","chip-field","keepsake","ladder-arrow","register-file","latch"]
+  "order": ["hard-disk","clock-card","label","cpu","cache-chip","ram-pair","gpu-card","hbm-package","glass-pane","bios-chip","m2-ssd","tape-cart","road","byte","time-strip","big-number","motherboard","reach-ring","sram-cell","chip-field","keepsake","ladder-arrow","register-file","latch","trace","cache-line","loop-ring"]
  },
- "sequences": {"$files":"takes/*/take.json","order":["hdd-machine@draft","the-clock@ch","ladder@ch","registers@ch"]},
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["hdd-machine@draft","the-clock@ch","ladder@ch","registers@ch","cache@ch"]
+ },
  "play": {
   "hdd-machine": "hdd-machine@draft",
   "the-clock": "the-clock@ch",
@@ -15,7 +18,15 @@
   "light": "ladder@ch",
   "the-ladder": "ladder@ch",
   "registers-where": "registers@ch",
-  "registers-how": "registers@ch"
+  "registers-how": "registers@ch",
+  "cache-idea": "cache@ch",
+  "cache-levels": "cache@ch",
+  "cache-sram": "cache@ch",
+  "cache-miss": "cache@ch"
  },
- "lookPatch": {"$file":"look/patch.json"}
+ "lookPatch": {"$file":"look/patch.json"},
+ "stills": {
+  "$files": "stills/*.json",
+  "order": ["scale-test-latch-at-1-500","cache-idea-the-second-fetch-comes-from-t","cache-levels-three-sizes-on-the-die","cache-sram-six-transistors-a-bit","cache-miss-all-the-way-out-to-ram","cache-idea-a-loop-served-from-the-tray","cache-miss-a-whole-row-comes-back","sram-sheet-from-above-test"]
+ }
 }

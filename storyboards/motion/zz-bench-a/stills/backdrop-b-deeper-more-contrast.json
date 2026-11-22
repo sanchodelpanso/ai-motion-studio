@@ -1,0 +1,35 @@
+{
+ "$name": "backdrop-b-deeper-more-contrast",
+ "scene": "seven-languages",
+ "title": "Backdrop B · deeper, more contrast",
+ "at": 14,
+ "seq": {
+  "scene": "seven-languages",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[150,82,-10,35,16,1150,14]}},
+   {"id":"phone","type":"phone","about":"The phone.","params":{"spread":100},"at":{"y":0,"z":0,"x":100}},
+   {"id":"t-swift","type":"callout","about":"swift-logo.","params":{"logo":"swift-logo","word":"","w":30,"d":30,"to":[33,8,-6]},"at":{"y":37,"z":92,"x":31.5}},
+   {"id":"t-c","type":"callout","about":"c-logo-2.","params":{"logo":"c-logo-2","word":"","w":30,"d":30,"to":[28,-53,6.200000000000003]},"at":{"y":186,"z":-23.000000000000014,"x":82}},
+   {"id":"t-cpp","type":"callout","about":"c-logo.","params":{"logo":"c-logo","word":"","w":30,"d":30,"to":[-12,-53,6.200000000000003]},"at":{"y":186,"z":-23.000000000000014,"x":122}},
+   {"id":"t-asm","type":"callout","about":"asm-logo.","params":{"logo":"asm-logo","word":"","w":30,"d":30,"to":[2.700000000000003,-48,-1.2999999999999972]},"at":{"y":190,"z":-120.00000000000001,"x":110}},
+   {"id":"dc","type":"datacentre","about":"The data centre: a small stack of three server units, LEDs blinking.","params":{},"at":{"y":0,"z":-130,"x":390}},
+   {"id":"dc-go","type":"callout","about":"go-logo.","params":{"logo":"go-logo","word":"","w":30,"d":30,"to":[68,-1,-3.5]},"at":{"y":52,"z":-104,"x":308}},
+   {"id":"dc-sql","type":"callout","about":"sql-logo.","params":{"logo":"sql-logo","word":"","w":30,"d":30,"to":[68,0,-3.5]},"at":{"y":32,"z":-104,"x":308}},
+   {"id":"dc-py","type":"callout","about":"python-logo.","params":{"logo":"python-logo","word":"","w":30,"d":30,"to":[68,1,-3.5]},"at":{"y":12,"z":-104,"x":308}},
+   {"id":"road","type":"route","about":"The like's road from the modem's foot to the rack.","params":{"points":[[0,0],[194,0],[194,-14],[250,-14]]},"at":{"y":0,"z":-116,"x":116}},
+   {"id":"dot","type":"like","about":"dot","params":{"r":2.2},"at":{"y":144,"z":-118.30000000000001,"x":112.7}}
+  ],
+  "clips": [
+   {"id":"phone-stand","target":"phone","verb":"drive","channel":"stand","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-open","target":"phone","verb":"drive","channel":"open","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-liked","target":"phone","verb":"drive","channel":"liked","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-count","target":"phone","verb":"drive","channel":"count","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-modem","target":"phone","verb":"drive","channel":"modem","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"road-draw","target":"road","verb":"drive","channel":"draw","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794522905910,
+ "look": {"palette":{"paperHi":"#3d76cc","paper":"#2950a3","paperEdge":"#0c1a48"},"tune":{"poolHi":460}}
+}

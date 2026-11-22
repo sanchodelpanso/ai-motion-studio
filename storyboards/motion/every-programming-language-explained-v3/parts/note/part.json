@@ -1,9 +1,14 @@
 {
  "$name": "note",
- "about": "The note: a pointer, one picture kept all video. A slip of paper lying on the desk (a plain flat face) with the address large in DM Mono, POINTER above it once named (ptr), and one thin line from its edge to the row it points at, ending in a small hollow ring: dark ink with a cream halo, the same width on screen at any distance. on: it slides in along the paper from outside the frame, then its line draws; stale: the line dashed; harm: solid red, the address red; kept: green; send: a pulse of the like's light runs along the line; count: a badge.",
+ "about": "The note: a pointer, one picture kept all video. A slip of paper lying on the desk (a plain flat face) with the address large in DM Mono, POINTER above it once named (ptr), and one thin line from its edge to the row it points at, ending in a small hollow ring: dark ink with a cream halo, the same width on screen at any distance. on: it slides in along the paper from outside the frame, then its line draws; stale: the line dashed; harm: solid red, the address red; kept: green; send: a pulse of the like's light runs along the line; count: a badge; ring: a thin warm-grey outline round the slip, pulsing slowly.",
  "size": [170,92],
  "params": {
   "address": {"kind":"text","default":"0x408"},
+  "slot": {
+   "kind": "number",
+   "default": 0,
+   "about": "1: its line ends on a small locker slot flat to the screen (a cream face, thin ink outline) instead of the ring: the memory it points at (comment 573)"
+  },
   "to": {
    "kind": "list",
    "default": [-200,10,0],
@@ -22,6 +27,16 @@
    "kind": "number",
    "default": "",
    "about": "its turn where its slide starts (radians): a copy starting under the note it copies takes that note's turn; empty: turn + .22"
+  },
+  "dashed": {
+   "kind": "number",
+   "default": 0,
+   "about": "1: its line is always dashes (a note that only reaches for the thing it points at, comment 695)"
+  },
+  "face": {
+   "kind": "number",
+   "default": 0,
+   "about": "(comment 584) 1: the slip stands flat to the screen, upright, its address level, hovering a little over the paper, no shadow; 0: it lies on the paper"
   }
  },
  "channels": {
@@ -42,6 +57,16 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1 the line hands over to solid red (from dashes or ink), its address red past .5"
+  },
+  "freed": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 with slot: the locker is handed back: its face drains and its outline breaks into dashes, an empty slot the note still points at"
+  },
+  "ring": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a thin warm-grey outline round the slip, pulsing slowly: look at this note (comment 696)"
   },
   "send": {"kind":"number","default":0,"about":"0 → 1 a pulse of the like's light runs along its line to the row"}
  },

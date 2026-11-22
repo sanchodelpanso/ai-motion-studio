@@ -1,7 +1,7 @@
 {
  "$name": "beam",
  "code": {"file":"parts/beam/beam.js"},
- "made": {"by":"hand","at":1794521009288},
+ "made": {"by":"hand","at":1794963662029},
  "about": "The like as a piercing line of light: a thin glowing line in the accent colour drawn point to point through the phone's layers (like button → SoC → modem → down to the paper), a bright head where it is being drawn.",
  "size": [10,10],
  "params": {
@@ -11,6 +11,11 @@
    "kind": "text",
    "default": "",
    "about": "the palette's colour: '' or 'signal' the like's orange, 'net' the network's teal"
+  },
+  "dot": {
+   "kind": "number",
+   "default": 0,
+   "about": "the head as one bright solid dot of this radius (mm), with a soft halo; 0: the small bead"
   }
  },
  "channels": {

@@ -1,0 +1,27 @@
+{
+ "$name": "blueprint-4c-core-1-as-a-drawing-41-1",
+ "scene": "what-it-reads",
+ "title": "Blueprint 4c · Core 1 as a drawing: 41 + 1",
+ "at": 13,
+ "seq": {
+  "scene": "what-it-reads",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[212.8993826130075,0,251.02989010582607,35,88,440,14]}},
+   {"id":"silicon","type":"silicon","about":"The die, drawn out on the paper.","params":{"from":[-140,133,-191.8],"home":[250,0,175]},"at":{"y":0,"z":175,"x":250,"rot":0.6108652381980153}}
+  ],
+  "clips": [
+   {"id":"silicon-proj","target":"silicon","verb":"drive","channel":"proj","from":0,"to":0,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-labels","target":"silicon","verb":"drive","channel":"labels","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-cells","target":"silicon","verb":"drive","channel":"cells","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-flat","target":"silicon","verb":"drive","channel":"flat","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-path","target":"silicon","verb":"drive","channel":"path","from":3,"to":3,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-a","target":"silicon","verb":"drive","channel":"a","from":41,"to":41,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-b","target":"silicon","verb":"drive","channel":"b","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-res","target":"silicon","verb":"drive","channel":"res","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-op","target":"silicon","verb":"drive","channel":"op","from":0,"to":0,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794518874952
+}

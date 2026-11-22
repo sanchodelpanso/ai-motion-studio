@@ -1,0 +1,17 @@
+{
+ "$name": "set",
+ "about": "A set for one composed frame: a seamless paper sweep (floor curving up into a wall) printed with one ground: cream dotted paper, a dark gridded board, a green cutting mat or plain grey paper. It stands far from the table.",
+ "size": [8000,3000],
+ "params": {
+  "kind": {"kind":"text","default":"cream","about":"cream | dark | mat | grey"},
+  "w": {"kind":"number","default":8000,"about":"across, mm"},
+  "front": {"kind":"number","default":2500,"about":"floor toward the camera, mm"},
+  "back": {"kind":"number","default":300,"about":"floor behind the node to the wall, mm"},
+  "h": {"kind":"number","default":3000,"about":"the wall's height"},
+  "r": {"kind":"number","default":60,"about":"the cove's radius"},
+  "pitch": {"kind":"number","default":40,"about":"the grid's cell, mm"}
+ },
+ "channels": {},
+ "code": {"file":"parts/set/set.js"},
+ "made": {"by":"hand","at":1794839860126}
+}

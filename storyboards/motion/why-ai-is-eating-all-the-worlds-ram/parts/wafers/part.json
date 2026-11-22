@@ -7,7 +7,18 @@
   "gap": {"kind":"number","default":2.4,"about":"their spacing, mm"},
   "straight": {"kind":"number","default":0,"about":"1: each wafer square, its dies lined up"},
   "from": {"kind":"list","default":[0,160,-420],"about":"the oven door's place from the stack's foot"},
-  "to": {"kind":"list","default":[400,300,-300],"about":"where a wafer taken off goes"}
+  "to": {"kind":"list","default":[400,300,-300],"about":"where a wafer taken off goes"},
+  "stream": {"kind":"number","default":0,"about":"counts of n each wafer takes to travel (0: one at a time)"},
+  "path": {
+   "kind": "list",
+   "default": [],
+   "about": "[[x,y,z]×4] from the stack's foot: deep in the oven, its mouth, the door's tip, over the stack"
+  },
+  "rack": {
+   "kind": "number",
+   "default": 0,
+   "about": "1: the stack stands in a cobalt pan between four knurled posts (or the posts' height, mm)"
+  }
  },
  "channels": {
   "n": {"kind":"number","default":0,"about":"wafers on the stack (between whole numbers the next is on its way)"},

@@ -12,6 +12,16 @@
   "d": {"kind":"number","default":64},
   "to": {"kind":"list","default":[],"about":"where its leader ends, [x, y, z] from its middle (its floor)"},
   "px": {"kind":"number","default":26,"about":"the name's height in frame px"},
+  "claim": {
+   "kind": "list",
+   "default": [],
+   "about": "(stat card) the claim in lines beside the number (word): turns the card into a stat card; no ticks or crosses"
+  },
+  "src": {
+   "kind": "list",
+   "default": [],
+   "about": "(stat card) the sources under a hairline: [[logo id, width in heights, name or ''], …]"
+  },
   "logos": {"kind":"list","default":[],"about":"(chapter 5) logo ids drawn as a row after the name: a floor's languages"}
  },
  "channels": {

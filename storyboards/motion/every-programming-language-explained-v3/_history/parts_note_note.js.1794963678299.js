@@ -1,0 +1,101 @@
+// The note: a pointer, one picture kept all video (the creator's decision: "the note is a pointer"). A slip of paper lying
+// on the desk, a plain flat face with the address on it large in DM Mono, POINTER in condensed capitals above it once the
+// voice names it (ptr), and one thin line from its edge to the row it points at (to: [x, y, z] from the note's middle),
+// ending in a small hollow ring on the row. The line is dark ink with a cream halo, so it reads on the paper and on the
+// dark memory alike, and the same width on screen at any distance, as a callout's leader (about 1.4 px, its ring 4.4 px).
+// on 0 → 1: the slip slides in along the paper from `from` ([x, z] from its place: outside the frame), settling with a
+// small turn, then its line draws from it to the row. stale 0 → 1: the solid line hands over to dashes (the locker was
+// handed back); harm 0 → 1: the line hands over to solid red, the address red past .5; kept over .5: the line green; send 0 → 1: a pulse of the like's
+// light runs along the line to the row; count ≥ 0: a badge at its corner (how many notes reach the block).
+const __nC = new THREE.Color(), __nV = new THREE.Vector3(), __nY = new THREE.Vector3(0, 1, 0), __nS = new THREE.Vector3();
+function __nPx(cam, pos) {
+  if (cam.isOrthographicCamera) return 900 * cam.zoom / (cam.top - cam.bottom);
+  const z = -__nV.copy(pos).applyMatrix4(cam.matrixWorldInverse).z;
+  return 900 / (2 * Math.max(1e-3, z) * Math.tan(cam.fov * Math.PI / 360));
+}
+function __nOver(m, order) { const c = m.material.clone(); c.depthTest = false; c.depthWrite = false; c.transparent = true; m.material = c; m.renderOrder = order; m.castShadow = false; m.receiveShadow = false; return m; }
+function __nSeg(r, a, b, th) { const L = a.distanceTo(b); r.position.copy(a); r.scale.set(th, Math.max(1e-4, L), th); if (L > 1e-6) r.quaternion.setFromUnitVectors(__nY, __nS.copy(b).sub(a).normalize()); r.updateMatrixWorld(); }
+function build(p) {
+  const addr = String(p.address || '0x408'), w = Number(p.w) || 170, d = Number(p.d) || 92;
+  const draw = (c, cw, cd, s) => {
+    // (v3 scene 14) the address and its name turn red as the line does, over its frames (hk 0 → 1), never in one frame
+    const hk = Math.max(0, Math.min(1, typeof (s && s.harm) === 'number' ? s.harm : s && s.harm ? 1 : 0)), harm = hk > .5, pt = (s && s.ptr) || 0;
+    const mixc = (a, b, k) => { const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), m = (sh) => Math.round(((A >> sh) & 255) * (1 - k) + ((B >> sh) & 255) * k); return '#' + ((1 << 24) | (m(16) << 16) | (m(8) << 8) | m(0)).toString(16).slice(1); };
+    const col = mixc(P.ink, P.wrong, hk);
+    // (comment 535) the label style: a thin dark rule round the warm off-white slip
+    c.strokeStyle = P.ink; c.lineWidth = 1.2; c.beginPath(); c.roundRect(1.2, 1.2, cw - 2.4, cd - 2.4, 5); c.stroke();
+    // the address in the slip's middle, nudged down when POINTER stands above it
+    const ay = cd * (.56 + .1 * pt);
+    if (pt > .01) { c.save(); c.globalAlpha = Math.min(1, pt); txt(c, 'POINTER', cw / 2, cd * .27, cd * .17, { font: 'cond', weight: 700, col: mixc(P.inkSoft, P.wrong, hk), align: 'center', base: 'middle', track: .14 }); c.restore(); }
+    txt(c, addr, cw / 2, ay, cd * .36, { font: 'mono', weight: 600, col, align: 'center', base: 'middle', max: cw - 16 });
+    if (s && s.count >= 0) { const r = cd * .13; c.fillStyle = s.count === 0 ? P.inkSoft : P.blue; c.beginPath(); c.arc(cw - r * 1.6, r * 1.6, r, 0, 7); c.fill(); txt(c, String(s.count), cw - r * 1.6, r * 1.6 + 1, r * 1.3, { font: 'sans', weight: 800, col: '#fff', align: 'center', base: 'middle' }); }
+  };
+  const slip = card(w, d, draw, { col: P.card, side: P.cardSide, t: 1.6, r: 5, ppu: 10, state: { harm: false, ptr: 0, count: -1 } });
+  const g = new THREE.Group(), body = new THREE.Group(); body.add(slip); g.add(body);
+  const to = Array.isArray(p.to) ? (p.to.length === 3 ? new THREE.Vector3(...p.to.map(Number)) : new THREE.Vector3(Number(p.to[0]) || 0, 0, Number(p.to[1]) || 0)) : new THREE.Vector3(-200, 10, 0);
+  const from = Array.isArray(p.from) ? p.from.map(Number) : [700, 0];
+  const via = Array.isArray(p.via) && p.via.length >= 2 ? p.via.map(Number) : null;
+  const halo = __nOver(rod([0, 0, 0], [0, 1, 0], .22, '#f4efe2'), 38);
+  const core = __nOver(rod([0, 0, 0], [0, 1, 0], .22, P.ink), 39);
+  const dashes = []; for (let i = 0; i < 48; i++) { const m = __nOver(rod([0, 0, 0], [0, 1, 0], .22, P.ink), 39); m.visible = false; dashes.push(m); }
+  const pulse = __nOver(new THREE.Mesh(__shared('nPulse', () => new THREE.CylinderGeometry(1, 1, 1, 8).translate(0, .5, 0)), glow(P.signal)), 40); pulse.userData.flat = true;
+  const end = __nOver(new THREE.Mesh(__shared('cRing', () => new THREE.RingGeometry(.62, 1, 28)), new THREE.MeshBasicMaterial({ color: '#34363a' })), 40);
+  const fill = __nOver(new THREE.Mesh(__shared('cRingIn', () => new THREE.CircleGeometry(.64, 28)), new THREE.MeshBasicMaterial({ color: '#f6f4ee' })), 41); end.add(fill);
+  g.add(halo, core, pulse, end, ...dashes);
+  const U = { body, print: slip.userData.print, halo, core, dashes, pulse, end, fill, to, from, via, w, d, f: 0, mode: 'ink', send: 0 };
+  const A = new THREE.Vector3(), E = new THREE.Vector3(), O = new THREE.Vector3(), B = new THREE.Vector3();
+  const sync = (cam) => {
+    g.updateWorldMatrix(true, true);
+    // the line leaves the slip's edge nearest the row (a small gap), in the note's own frame, and ends on the row
+    const bp = body.position, dx = to.x - bp.x, dz = to.z - bp.z, k = Math.min((w / 2 + 3) / Math.max(1e-6, Math.abs(dx)), (d / 2 + 3) / Math.max(1e-6, Math.abs(dz)));
+    A.set(bp.x + dx * k, 1.7, bp.z + dz * k); E.copy(to);
+    B.copy(A).lerp(E, U.f);
+    const wa = g.localToWorld(O.copy(A).lerp(E, .5)), pu = __nPx(cam, wa) * (g.getWorldScale(__nV).x || 1), th = .7 / pu / .22;
+    // (visibility is set in update, before the frame is drawn; here only shapes: a part hidden here would still draw once)
+    __nSeg(halo, A, B, th * 3.4); __nSeg(core, A, B, U.mode === 'ink' ? th * 1.45 : th * 1.8);
+    // dashed: 6 px dashes, 5 px gaps, along what has been drawn
+    const L = A.distanceTo(B), dash = 7 / pu, gap = 5 / pu, n = Math.min(dashes.length, Math.floor(L / (dash + gap)) + 1);
+    dashes.forEach((m, i) => { if (i >= n) { m.scale.setScalar(1e-5); m.updateMatrixWorld(); return; } const a0 = i * (dash + gap) / L, a1 = Math.min(1, a0 + dash / L); __nSeg(m, __nV.copy(A).lerp(B, a0), O.copy(A).lerp(B, a1), th * 1.45); });
+    // the like's light along the line, a short bright stretch running to the row
+    if (U.send > .001 && U.send < .999) { const h = 22 / pu / Math.max(1e-6, L), u = U.send * (1 + h); __nSeg(pulse, __nV.copy(A).lerp(E, Math.max(0, u - h)), O.copy(A).lerp(E, Math.min(1, u)), th * 2.4 * .22); }
+    end.position.copy(E); end.quaternion.copy(g.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(cam.quaternion)); end.scale.setScalar(4.4 / pu); end.updateMatrixWorld();
+  };
+  // (synced from the slip itself too, which always draws: a line hidden one frame must still come back the next)
+  const slipMeshes = []; slip.traverse(o => { if (o.isMesh) slipMeshes.push(o); });
+  for (const m of [...slipMeshes, halo, core, end, pulse, ...dashes]) m.onBeforeRender = (r, sc, cam) => sync(cam);
+  for (const m of [halo, core, end, pulse, ...dashes]) m.frustumCulled = false;
+  g.userData = U;
+  return g;
+}
+function update(g, p, ch) {
+  const u = g.userData, on = Math.max(0, Math.min(1, ch.on ?? 1)), kept = (ch.kept ?? 0) > .5;
+  // stale and harm are progress: the solid line hands over to the dashes (stale 0 → 1) and the dashes to a solid red line
+  // (harm 0 → 1) over the frames the clip gives, never a snap; 0 and 1 read as before (off, on)
+  const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const st = sm(ch.stale ?? 0), hm = sm(ch.harm ?? 0), harm = hm > .5;
+  // sliding in along the paper (0 → .75), a small turn settling as it stops; then its line draws (.72 → 1)
+  // a copy starting under another note (turn0 set) eases in as well as out, so it leaves from under it unseen at first
+  const q = Math.min(1, on / .75), copy = !(p.turn0 === undefined || p.turn0 === null || p.turn0 === '');
+  const m = copy ? q * q * q * (q * (q * 6 - 15) + 10) : ease(q);
+  // along a curve when it has a waypoint (via: [x, z] from its place, the curve's control point), so it can round a board's
+  // corner instead of passing under its raised edge; otherwise straight
+  if (u.via) { const a = (1 - m) * (1 - m), b = 2 * (1 - m) * m; u.body.position.set(u.from[0] * a + u.via[0] * b, 0, u.from[1] * a + u.via[1] * b); }
+  else u.body.position.set(u.from[0] * (1 - m), 0, u.from[1] * (1 - m));
+  // turn0: its turn where it starts (a copy starting exactly under the note it copies takes that note's turn, so nothing of
+  // it shows until it slides out); otherwise a small extra turn settling as it stops
+  const t1 = Number(p.turn ?? .05), t0 = p.turn0 === undefined || p.turn0 === null || p.turn0 === '' ? t1 + .22 : Number(p.turn0);
+  u.body.rotation.y = t1 + (1 - m) * (t0 - t1);
+  g.visible = on > .001;
+  u.f = Math.max(0, Math.min(1, (on - .72) / .28)); u.f = u.f * u.f * (3 - 2 * u.f);
+  u.mode = harm ? 'harm' : st > .5 ? 'dash' : kept ? 'kept' : 'ink';
+  const solidA = Math.max(1 - st, hm), dashA = st * (1 - hm);
+  u.core.material.color.set(kept && hm < .01 ? P.right : P.ink); if (hm > 0) u.core.material.color.lerp(__nC.set(P.wrong), hm);
+  u.core.material.opacity = solidA; u.halo.material.opacity = solidA;
+  u.dashes.forEach(d => { d.material.color.set(P.inkSoft); d.material.opacity = dashA; });
+  u.send = ch.send ?? 0;
+  const show = u.f > 0;
+  u.halo.visible = show && solidA > .003; u.core.visible = show && solidA > .003;
+  u.dashes.forEach(d => { d.visible = show && dashA > .003; });
+  u.pulse.visible = show && u.send > .001 && u.send < .999; u.end.visible = u.f > .97;
+  reink(u.print, { harm: Math.round(Math.max(0, Math.min(1, (hm - .3) / .5)) * 16) / 16, ptr: Math.round(Math.max(0, Math.min(1, ch.ptr ?? 0)) * 20) / 20, count: Math.round(ch.count ?? -1) });
+}

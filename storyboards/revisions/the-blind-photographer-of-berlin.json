@@ -6779,6 +6779,147 @@
           ]
         }
       ]
+    },
+    {
+      "n": 19,
+      "parent": 18,
+      "at": 1794921131314,
+      "author": "creator",
+      "note": "From the chat: Scene 8 restaged as a dossier collage after the creator's reference: the plan now lists what the shot shows.",
+      "scenes": [
+        "born"
+      ],
+      "changes": [
+        {
+          "scene": "born",
+          "field": "onScreen",
+          "before": [
+            "1941"
+          ],
+          "after": []
+        },
+        {
+          "scene": "born",
+          "field": "draft",
+          "before": {
+            "nodes": [
+              {
+                "id": "specs",
+                "type": "glasses",
+                "about": "Faminsky's thick-lensed glasses"
+              },
+              {
+                "id": "file",
+                "type": "dossier",
+                "about": "Faminsky's file card: Valery Faminsky, born 15 May 1914, Moscow; its occupation line, when added, reads photo lab, Aviakhim plant"
+              },
+              {
+                "id": "y41",
+                "type": "text",
+                "about": "the year of the invasion",
+                "params": {
+                  "text": "1941"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "file",
+                "verb": "enter",
+                "part": "p45bvog",
+                "word": 0
+              },
+              {
+                "target": "file",
+                "verb": "drive",
+                "channel": "job",
+                "part": "pgz6uzq",
+                "word": 0
+              },
+              {
+                "target": "y41",
+                "verb": "enter",
+                "part": "pokfgcr",
+                "word": 0
+              }
+            ]
+          },
+          "after": {
+            "nodes": [
+              {
+                "id": "specs",
+                "type": "glasses",
+                "about": "Faminsky's thick-lensed glasses, lying by his file"
+              },
+              {
+                "id": "file",
+                "type": "dossier",
+                "about": "His personal file card, aged, torn and coffee-stained, on a second card: name underlined in red, place of birth (Moscow) ringed in yellow, year (1914) ringed in red as they are said; then the work line, photo lab of the Aviakhim plant, highlighted and stamped АВИАХИМ"
+              },
+              {
+                "id": "portrait",
+                "type": "media",
+                "about": "His real portrait (archival, about 1943) as a halftone print paper-clipped to the file card",
+                "params": {
+                  "asset": "valery-faminsky-portrait-1943"
+                }
+              },
+              {
+                "id": "notes",
+                "type": "tag",
+                "about": "Marker notes on the desk beside the card, MOSCOW and 1914 (underlined twice), each with an arrow to its line; red arrows pointing in at the card and portrait",
+                "params": {
+                  "to": "file"
+                }
+              },
+              {
+                "id": "y41",
+                "type": "stamp",
+                "about": "the date of the invasion stamped, 22.VI.1941, ringed in yellow on 1941",
+                "params": {
+                  "text": "22.VI.1941"
+                }
+              },
+              {
+                "id": "map",
+                "type": "map",
+                "about": "A pinned map of Europe: three red marker arrows sweep from Germany into the Soviet Union on 'invaded'"
+              },
+              {
+                "id": "app",
+                "type": "dossier",
+                "about": "His application to be sent to the front as a photo correspondent, 'фотокорреспондентом' underlined in red on 'war correspondent', signed"
+              },
+              {
+                "id": "clutter",
+                "type": "group",
+                "about": "At the edges: a pinned notebook scrap (см. фото, ringed), a torn map scrap, the pen, kraft envelopes"
+              }
+            ],
+            "clips": [
+              {
+                "target": "file",
+                "verb": "enter",
+                "part": "p45bvog",
+                "word": 0
+              },
+              {
+                "target": "file",
+                "verb": "drive",
+                "channel": "job",
+                "part": "pgz6uzq",
+                "word": 0
+              },
+              {
+                "target": "y41",
+                "verb": "enter",
+                "part": "pokfgcr",
+                "word": 0
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,54 +1,49 @@
 {
  "$name": "pipeline",
- "about": "Chapter 7's frozen data and pipeline (scene 31): the logos of JavaScript, Rust and Swift with HASKELL; a box and two runners, one changing it in place and the other tripping on it (red, a cross); the list of likes in a frame locking with a small padlock; three stages FILTER \u2192 MAP \u2192 SUM taking a fresh copy through to one result while the list never changes.",
- "size": [
-  620,
-  240
- ],
+ "about": "Chapter 7's frozen data and pipeline (scene 31, restaged 2026-11-16): JavaScript, Rust and Swift by their logos, Haskell's logo apart at the left with one arrow to them; a big memory box: a writer sets 42 in place, a reader expecting 41 gets 42 (the box's face red, blinking); freeze: a padlock closes on it, a second write bounces off; the frozen tray of likes (7 and 3 marked spam); FILTER → MAP → SUM: a copy rides through (the spam drop out at FILTER, 41, 42, 40 pass, SUM 123), then a second copy lands on 123 beside the first; the tray never changes.",
+ "size": [620,240],
  "params": {
   "seq": {
    "kind": "bool",
    "default": false,
-   "about": "(2026-11-16) the four logos come in one after another as logos runs 0 \u2192 1"
+   "about": "(2026-11-16) the four logos come in one after another as logos runs 0 → 1"
   }
  },
  "channels": {
-  "on": {
-   "kind": "progress",
-   "default": 1,
-   "about": "1 \u2192 0 everything fades away together"
-  },
+  "on": {"kind":"progress","default":1,"about":"1 → 0 everything fades away together"},
   "logos": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the logos and HASKELL come in"
+   "about": "0 → 1 JavaScript, Rust, Swift come in, then Haskell and its arrow to them (seq)"
   },
   "trip": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the box and two runners: one changes it, the other trips (red, a cross)"
+   "about": "0 → 1 the box; the writer sets 42; the reader gets 42 where it expected 41: the box red, blinking"
   },
   "lock": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the list comes in and its padlock closes"
+   "about": "0 → 1 the padlock closes on the box (red gone) and a second write bounces off"
   },
-  "pipe": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 \u2192 1 the three stages come up"
-  },
+  "pipe": {"kind":"progress","default":0,"about":"0 → 1 the three stages come up"},
   "flow": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 a fresh copy rides through the stages and the result comes out"
+   "about": "0 → 1 the first copy rides through FILTER (7, 3 drop out), MAP, SUM to its result 123"
+  },
+  "tray": {"kind":"progress","default":0,"about":"0 → 1 the frozen tray of likes grows in"},
+  "flow2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a second copy rides through the same way, its 123 beside the first"
+  },
+  "boxOff": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(2026-11-19) 0 → 1 the memory box, its paths and the logos leave once the pipeline takes over"
   }
  },
- "code": {
-  "file": "parts/pipeline/pipeline.js"
- },
- "made": {
-  "by": "hand",
-  "at": 1794820300000
- }
+ "code": {"file":"parts/pipeline/pipeline.js"},
+ "made": {"by":"hand","at":1794963679750}
 }

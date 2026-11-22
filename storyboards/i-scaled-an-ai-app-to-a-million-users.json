@@ -533,33 +533,21 @@
         }
       ],
       "visuals": [
-        "0.0s On \"ten\": Ten small chat bubbles pop up over the phone one by one. Ten small teal clay beads roll out of it along a dashed ink path toward the cube. HUD: USERS: 10 · LATENCY: 45 ms.",
+        "0.0s On \"ten\": The link goes out to ten small friends as teal beads on dashed ink paths. The pinned note: USERS 10 · SERVED – · STATUS LAUNCHING. As beads reach friends SERVED counts to 10/10, then STATUS turns HEALTHY with a sage clay drop. No LATENCY row yet.",
         "5.1s On \"three\": Three dotted plots ink themselves in: the cube's own, and two on the front row of the desk, in front of and to the right of the cube. A pencil 1, 2, 3 beside each."
       ],
       "beats": [
         [
           0,
-          "On \"ten\": Ten small chat bubbles pop up over the phone one by one. Ten small teal clay beads roll out of it along a dashed ink path toward the cube. HUD: USERS: 10 · LATENCY: 45 ms.",
-          {
-            "part": "p0401"
-          }
+          "On \"ten\": The link goes out to ten small friends as teal beads on dashed ink paths. The pinned note: USERS 10 · SERVED – · STATUS LAUNCHING. As beads reach friends SERVED counts to 10/10, then STATUS turns HEALTHY with a sage clay drop. No LATENCY row yet."
         ],
         [
-          5.055,
-          "On \"three\": Three dotted plots ink themselves in: the cube's own, and two on the front row of the desk, in front of and to the right of the cube. A pencil 1, 2, 3 beside each.",
-          {
-            "part": "p0402"
-          }
+          5.1,
+          "On \"three\": Three dotted plots ink themselves in: the cube's own, and two on the front row of the desk, in front of and to the right of the cube. A pencil 1, 2, 3 beside each."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "USERS: 10",
-        "LATENCY: 45 ms",
-        "1",
-        "2",
-        "3"
-      ],
+      "onScreen": [],
       "composition": "The phone at the left, the cube centre, the two front plots below and right of it.",
       "purpose": "Sets up the first three pieces.",
       "assumes": [
@@ -622,48 +610,34 @@
       "visuals": [
         "0.0s On \"FastAPI\": The cube settles firmly on its plot and an ink label writes itself on the paper in front of it: API SERVER. Four small logo cards flick past on its front face, one per name: FastAPI, Express, Go, Spring Boot.",
         "7.7s On \"brain\": A warm light comes on inside the cube.",
-        "10.0s On \"request\": On the phone the GENERATE button fills. A teal bead rolls along the dashed path into the cube with a tiny tag: POST /generate.",
-        "15.7s On \"validate\": Three ticks light on the cube's face in turn: VALIDATE, CALL MODEL, REPLY. At the far right of the desk sits a small charcoal block with a chip on top: AI MODEL. The bead runs to it and back, and returns to the phone with the cyberpunk portrait."
+        "10.0s On \"request\": On the phone the GENERATE button fills. A teal bead carries the photo along the dotted teal path into the server.",
+        "15.7s On \"validate\": A checklist ticks: validate photo, call AI model, send back. On \"AI image model\" a charcoal chip block rises behind the server with its whole label, AI image model (outside). The photo goes to it and comes back styled.",
+        "20.3s On \"send the result back\": A solid ink arrow, unlike the dotted outbound line, draws from the server to the phone; the bead with the styled photo rides it, and the phone's portrait turns cyberpunk as it lands."
       ],
       "beats": [
         [
           0,
-          "On \"FastAPI\": The cube settles firmly on its plot and an ink label writes itself on the paper in front of it: API SERVER. Four small logo cards flick past on its front face, one per name: FastAPI, Express, Go, Spring Boot.",
-          {
-            "part": "p0501"
-          }
+          "On \"FastAPI\": The cube settles firmly on its plot and an ink label writes itself on the paper in front of it: API SERVER. Four small logo cards flick past on its front face, one per name: FastAPI, Express, Go, Spring Boot."
         ],
         [
-          7.651,
-          "On \"brain\": A warm light comes on inside the cube.",
-          {
-            "part": "p0502"
-          }
+          7.7,
+          "On \"brain\": A warm light comes on inside the cube."
         ],
         [
-          10.008,
-          "On \"request\": On the phone the GENERATE button fills. A teal bead rolls along the dashed path into the cube with a tiny tag: POST /generate.",
-          {
-            "part": "p0503"
-          }
+          10,
+          "On \"request\": On the phone the GENERATE button fills. A teal bead carries the photo along the dotted teal path into the server."
         ],
         [
-          15.698,
-          "On \"validate\": Three ticks light on the cube's face in turn: VALIDATE, CALL MODEL, REPLY. At the far right of the desk sits a small charcoal block with a chip on top: AI MODEL. The bead runs to it and back, and returns to the phone with the cyberpunk portrait.",
-          {
-            "part": "p0503"
-          }
+          15.7,
+          "On \"validate\": A checklist ticks: validate photo, call AI model, send back. On \"AI image model\" a charcoal chip block rises behind the server with its whole label, AI image model (outside). The photo goes to it and comes back styled."
+        ],
+        [
+          20.3,
+          "On \"send the result back\": A solid ink arrow, unlike the dotted outbound line, draws from the server to the phone; the bead with the styled photo rides it, and the phone's portrait turns cyberpunk as it lands."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "API SERVER",
-        "POST /generate",
-        "VALIDATE",
-        "CALL MODEL",
-        "REPLY",
-        "AI MODEL"
-      ],
+      "onScreen": [],
       "composition": "The cube is the largest thing; the AI model block small at the far right.",
       "purpose": "The backend framework: the code that receives a request and decides what to do.",
       "assumes": [
@@ -735,49 +709,30 @@
       ],
       "visuals": [
         "0.0s On \"PostgreSQL\": A terracotta clay cylinder drops onto plot 2 and settles with a small bounce. Its logo card: the PostgreSQL elephant. Ink label: POSTGRESQL.",
-        "4.6s On \"restarts\": Three small values glow inside the cube: user_402, last filter, photo in progress. The cube's light blinks off and on under a tag RESTART, and the values are gone.",
+        "4.6s On \"short-term memory\": A typed card beside the server, SHORT-TERM MEMORY: maya · Cyberpunk · photo 40%. On \"restarts\" the server flickers and greys, \"restarting...\" written beside it and a hand arrow circling it; the card's lines evaporate one by one until it is empty by \"RAM\".",
         "10.7s On \"long-term\": A thin ink line joins the cube to the cylinder.",
         "13.3s On \"tables\": The cylinder's lid lifts and three small paper tables fan out above it: users, filters, photos, the last with a photo_url column."
       ],
       "beats": [
         [
           0,
-          "On \"PostgreSQL\": A terracotta clay cylinder drops onto plot 2 and settles with a small bounce. Its logo card: the PostgreSQL elephant. Ink label: POSTGRESQL.",
-          {
-            "part": "p0601"
-          }
+          "On \"PostgreSQL\": A terracotta clay cylinder drops onto plot 2 and settles with a small bounce. Its logo card: the PostgreSQL elephant. Ink label: POSTGRESQL."
         ],
         [
-          4.612,
-          "On \"restarts\": Three small values glow inside the cube: user_402, last filter, photo in progress. The cube's light blinks off and on under a tag RESTART, and the values are gone.",
-          {
-            "part": "p0602"
-          }
+          4.6,
+          "On \"short-term memory\": A typed card beside the server, SHORT-TERM MEMORY: maya · Cyberpunk · photo 40%. On \"restarts\" the server flickers and greys, \"restarting...\" written beside it and a hand arrow circling it; the card's lines evaporate one by one until it is empty by \"RAM\"."
         ],
         [
-          10.735,
-          "On \"long-term\": A thin ink line joins the cube to the cylinder.",
-          {
-            "part": "p0603"
-          }
+          10.7,
+          "On \"long-term\": A thin ink line joins the cube to the cylinder."
         ],
         [
-          13.348,
-          "On \"tables\": The cylinder's lid lifts and three small paper tables fan out above it: users, filters, photos, the last with a photo_url column.",
-          {
-            "part": "p0604"
-          }
+          13.3,
+          "On \"tables\": The cylinder's lid lifts and three small paper tables fan out above it: users, filters, photos, the last with a photo_url column."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "POSTGRESQL",
-        "RESTART",
-        "users",
-        "filters",
-        "photos",
-        "photo_url"
-      ],
+      "onScreen": [],
       "composition": "Cube upper left of centre, cylinder lower right of it; the paper tables fan above the cylinder.",
       "purpose": "The database: memory that survives a restart.",
       "assumes": [
@@ -7590,11 +7545,221 @@
           "at": 1795141460822,
           "reply": "Scene 4 ends on your blueprint: three numbered dashed squares with the pencil sketches, names in hand capitals, the row diagonal. As scene 5 begins they rise into clay, layer by layer: the API server as stacked sand slabs with two dark slots on each front (your launch pictures show three; five is a one-number change if you want it), Postgres as three terracotta discs with typed paper slips stuck on its side (one table per disc: users, filters, photo_url), object storage as a concrete cup. Scenes 5–8 are built to your other pictures."
         }
+      },
+      {
+        "id": "mwoz6lkx61xg",
+        "n": 37,
+        "start": 93.37,
+        "end": 94.37,
+        "text": "[Teacher] [story] Cause and effect is missing at \"if the server restarts, everything in RAM evaporates\" (4.6–10.6 s). The server only goes grey and gets a ring drawn round it. The SHORT-TERM MEMORY card (maya / Cyberpunk / photo 40%) stays on screen untouched, so the viewer sees nothing lost. Show the loss on the card itself: when the server restarts, the card's lines wipe or fade out and the card goes empty. Then Postgres, which keeps its data, reads as the contrast. Add a \"restart\" cue on the server (a flicker or a small label) so the grey state reads as a reboot.\n[Area: x 17–49%, y 63–92% of the frame; covers clay \"api\", memcard \"mem\"]",
+        "at": 1795178927553,
+        "by": "Reviewer",
+        "done": {
+          "at": 1795179482655,
+          "reply": "On \"restarts\" (about 8.2 s) the server now flickers before going grey, and \"restarting...\" is written beside it next to the circling arrow. The SHORT-TERM MEMORY card's lines start evaporating at the restart, not after \"evaporates\", and the card is empty by \"RAM\" (about 9.9 s). The empty card holds until Postgres comes in, so Postgres reads as the contrast. The long-memory plan is updated to match"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1795179670295,
+            "text": "At 9.6 s \"restarting...\" is written beside the server, which has gone grey. The SHORT-TERM MEMORY card is greyed and its maya and Cyberpunk lines are gone, so the loss shows on the card itself. By 11.1 s the card has left the frame and Postgres comes in as the contrast.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwoz6navv5f9",
+        "n": 38,
+        "start": 83.63,
+        "end": 83.77,
+        "text": "[Teacher] [story] \"Send the result back\" has no visible return path. The only line between phone and server is the same blue dotted arrow pointing at the server, so it reads as the request still going out. The pink-blue photo appears on the phone without anything travelling there. When the \"send back\" step ticks, draw a reverse arrow, or send a bead, from the server to the phone, with the styled photo card riding it. Then the phone's portrait changes as a result. Keep it in a different style from the outbound arrow so the two directions read apart.\n[Area: x 18–63%, y 45–65% of the frame; covers phone \"phone\", clay \"api\"]",
+        "at": 1795178929783,
+        "by": "Reviewer",
+        "done": {
+          "at": 1795179480854,
+          "reply": "Added a solid ink return arrow (ret-line) just below the dotted teal request line, pointing from the server to the phone. It draws in on \"send the result back\" (about 20.3–20.6 s). The teal bead and the styled photo now ride this arrow back to the phone, not the outbound line. The phone's portrait turns cyberpunk as they land (about 20.9–21.1 s), and the \"send back\" step ticks then."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1795179669085,
+            "text": "At 21.6 s a solid ink arrow runs from the server back to the phone, below the dotted teal request line. The phone's portrait is now cyberpunk, and \"send back\" is on the checklist. The two directions look different and the result lands as a result.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwoz6ovx7lee",
+        "n": 39,
+        "start": 80.63,
+        "end": 81.63,
+        "text": "[Teacher] [language] A black chip-cube appears above the server at 18.6 s with no name. \"AI image model (outside)\" only shows at 20.1 s, so the viewer has about 1.5 s of an unnamed black box while the voice says \"call an AI image model\". The checklist says only \"call AI\". Bring the cube in with its label, or at the moment the voice says \"AI image model\". The \"(outside)\" caption should be there from the start, since that is the point: the model is not part of your server.\n[Area: x 48–63%, y 0–28% of the frame; covers clay \"ai\"]",
+        "at": 1795178931837,
+        "by": "Reviewer",
+        "done": {
+          "at": 1795179478938,
+          "reply": "The AI cube now rises on \"AI image\" (about 18.7 s), and its label \"AI image model (outside)\" writes in alongside it, complete by about 19.0 s. No unnamed black box any more, and \"(outside)\" is there from the start. The dashed line from the server to it now follows the cube instead of coming before it."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1795179668179,
+            "text": "At 18.6 s the black cube is no longer on screen. At 20.1 s it is there with \"AI image model (outside)\" already written. The label arrives with the cube on the voice's \"AI image\", and \"(outside)\" is present from the start.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwoz6qtd477w",
+        "n": 40,
+        "start": 55.48,
+        "end": 56.48,
+        "text": "[Teacher] [language] The pinned note gains a LATENCY line at 1.7 s, then \"35 ms\" and HEALTHY at ~5 s, and nothing in this chapter says what latency is or why 35 ms is good. Under the voice, neither word is explained or mentioned. The type is also too small to read on a phone. Either give the note a plain gloss on first appearance (for example \"LATENCY · response time\" with the 35 ms shown as quick), or keep the note to USERS and STATUS until the video pays it off. If it stays, make it larger. Also add a one-beat reason for HEALTHY turning green once the ten friends have used the app (the beads arrive).\n[Area: x 75–100%, y 0–23% of the frame; covers hud \"hud\"]",
+        "at": 1795178934337,
+        "by": "Reviewer",
+        "done": {
+          "at": 1795179477100,
+          "reply": "The note now shows only USERS, SERVED and STATUS. The unexplained LATENCY row is gone; later scenes pay latency off. SERVED counts up to 10/10 as each bead reaches a friend (5.0–5.6 s), and only then does STATUS turn HEALTHY with the sage drop. The card is wider and the type about 1.5× larger. The hud part gained a \"served\" row and channel, plus lab/fit params; the friday-night plan is updated to "
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1795179667028,
+            "text": "At 1.7 s the note is wider and larger and carries only USERS, SERVED and STATUS. LATENCY is gone. SERVED reads \"10/10\" and HEALTHY shows later in the-brain, so the green status now follows from the served count.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwozo42w0vwl",
+        "n": 41,
+        "start": 102.77,
+        "end": 103.77,
+        "text": "[Art director] [text] The slips on the Postgres drum are hard to read. (1) The \"users\" slip is cut off by the drum's curve, so the word reads \"sers\". (2) Each slip's rule line runs through the value under the header: the underscore in \"photo_url\" is lost, and the line cuts the \"/p/99.jpg\" descenders. (3) The red ring round \"/p/99.jpg\" is a hairline that slices through the same letters; it is the only red emphasis in the chapter and barely shows. Fix: keep the slip text inside the visible face of the slip and move the rule below the value. Draw the ring clear of the glyphs, about 2x heavier, in the same coral as the other emphasis. Use the same paper tone on all three slips. They are now a dull grey, darker than the cream cards elsewhere.\n[Area: x 30–64%, y 32–86% of the frame; covers clay \"pg\", wrap \"slip-users\", wrap \"slip-filters\", wrap \"slip-photos\"]",
+        "at": 1795179744680,
+        "by": "Reviewer",
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1795182006160,
+            "text": "Mostly fixed: the \"users\" slip now reads whole and faces the camera. The rule sits under the value, so the photo_url underscore and the /p/99.jpg descenders are clear. The ring is a heavier coral and clear of the glyphs. All three slips are the same cream. One fault is left: on the \"filters / Anime · Pixel\" slip the first line is clipped by the slip's top edge. The tops of the \"f\" and \"l\" ascenders are cut off, and \"filters\" reads like \"ſilters\". You can see it in the 19 s close-up and at 17.5 s. To fix it, drop the header line about 10% lower inside the slip, or make that slip a little taller. Keep the \"Pixel\" \"l\" off the right edge too.",
+            "verdict": "reopened"
+          }
+        ]
+      },
+      {
+        "id": "mwozo56sjdzu",
+        "n": 42,
+        "start": 53.78,
+        "end": 141.63,
+        "text": "[Art director] [style] The pinned HUD note is drawn differently from scene to scene and is unreadable for most of the chapter. Its size jumps: large in friday-night, then a thumbnail in the-brain and every scene after. In the close-ups (long-memory, the-bucket) it is a garbled strip where the typewriter letters collide. The pin sits on top of the last digit of the value, so \"10\" reads \"10ᶜ\", \"32\" reads \"32ᶜ\" and \"500\" reads \"500ᶜ\". The green status dot touches the \"H\" of HEALTHY. In the-brain and long-memory the note also sits against or over the server (HEALTHY over the clay). Fix it once in the shared hud part: one size, with the pin moved to the note's top edge clear of the digits, a gap after the dot, and a fixed slot in the top-right corner outside the shot's props. Make the type big enough to read at phone size, or drop the SERVED line when the note is small.\n[Across every scene the loop reviews]",
+        "at": 1795179746116,
+        "by": "Reviewer",
+        "done": {
+          "at": 1795180855791,
+          "reply": "The note now has one slot and one size for the whole launch shot: top right, x 68.5–97.5%, y 2.5–14%. Its position keys were recomputed from the camera, and it tips toward the camera when the camera is low, so the close-ups in long-memory and the-bucket read the same as the wide frames. It stays clear of the clay and the photo card. In the hud part: the pin moved to the top-left corner on the top "
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1795181984232,
+            "text": "Checked friday-night, the-brain, long-memory, the-bucket and stop-here, with close-ups of the note in long-memory and the-bucket. The note is one size and sits in the same top-right slot in every scene. It now reads cleanly in the close-ups. The pin is at the top-left corner, clear of the digits (\"10\", \"127\", \"500\" read plainly). The green dot has a clear gap before the \"H\". The note stays clear of the clay and the photo card. Row spacing is tight but legible.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwozqe19ietr",
+        "n": 43,
+        "start": 83.63,
+        "end": 83.77,
+        "text": "[Staging] [layout] The dashed leader from the server to the AI cube runs through the label \"AI image model (outside)\": at 21.6 s its line crosses the \"(outside)\" word, and at 20.1 s its head lands on the \"(\". The head should end on the cube's underside, with the line clear of the text. Move the label to the side of the cube, or move the leader's route so it does not cross the words.\n[Area: x 44–62%, y 14–36% of the frame; covers clay \"ai\"]",
+        "at": 1795179850893,
+        "by": "Reviewer",
+        "done": {
+          "at": 1795181555491,
+          "reply": "Moved the \"AI image model (outside)\" label left and slightly forward (x 214→100, z −236→−224), clear of the dashed leader and the steps checklist. The leader's head now ends on the cube's front underside (240, −274). Checked at 20.1 s and 21.6 s of the-brain."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1795182028089,
+            "text": "The label now sits left of the cube. The dashed leader runs to the cube's underside with its head clear of the text, in both the 20.1 s and 21.6 s frames.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwozqgm4trpb",
+        "n": 44,
+        "start": 120.78,
+        "end": 121.78,
+        "text": "[Staging] [layout] The curved arrow from \"Not raw media files!\" runs up through the \"3\" ring of the \"3 OBJECT STORAGE\" label before its head reaches the Postgres plate's edge. It reads as pointing at the bucket's own number. Route the arrow clear of the label (start it to the left of the \"3\" ring, or curve it around the label) so the head lands on the Postgres drum or plate.\n[Area: x 34–48%, y 68–88% of the frame; covers note \"num-3\", note \"nm-pg\", note \"nm-s3\"]",
+        "at": 1795179854236,
+        "by": "Reviewer",
+        "done": {
+          "at": 1795181557009,
+          "reply": "Rerouted the arrow from \"Not raw media files!\" up through the gap between POSTGRESQL and the \"3\" ring. Its head now lands on the corner of the Postgres plate, and it no longer crosses the OBJECT STORAGE label."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1795182028951,
+            "text": "The arrow now rises through the gap between \"POSTGRESQL\" and the \"3\" ring. It no longer crosses the OBJECT STORAGE label, and its head lands on the Postgres plate's corner.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwozqhtvmy5p",
+        "n": 45,
+        "start": 61.98,
+        "end": 62.03,
+        "text": "[Staging] [text] The scene ends with the three labels half written and clipped: \"POSTGRESQ\" and \"OBJECT S\". The sketch labels also run over the dashed boxes and over each other: \"API SERVER\" onto the Postgres box, \"OBJECT S\" onto the Postgres box. The \"1\" and \"2\" rings stand on the \"you only need\" note. The viewer holds on this frame, so finish the typing before the scene's last second, or hold the labels until they are complete. Move the labels outside the boxes so they overlap nothing.\n[Area: x 0–80%, y 38–88% of the frame; covers note \"hand-pg\", ink \"sq-s3-sketch-4\", ink \"sq-s3-sketch-5\", ink \"sq-s3-sketch-7\", ink \"sq-s3-sketch-8\", ink \"sq-s3-sketch-9\", ink \"sq-s3-sketch-10\", note \"num-3\", ink \"num-3-ring\", note \"hand-s3\"]",
+        "at": 1795179855811,
+        "by": "Reviewer",
+        "done": {
+          "at": 1795181558556,
+          "reply": "The blueprint drawing (dashed boxes, pencil sketches, numbers, hand labels) now starts 0.9 s earlier, on \"you only need\". All three labels are complete by about 7.6 s and hold through the scene's end. At full length they overlap no box and no other label. Moved \"you only need\" back (z −168→−186) so the \"1\" ring no longer touches its underline."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1795182027531,
+            "text": "At 8.2 s all three labels are complete (API SERVER, POSTGRESQL, OBJECT STORAGE). Each sits below its own dashed box. None touches another label or a box edge. The \"1\" ring is clear of the \"you only need\" underline.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwp002zt0dxd",
+        "n": 46,
+        "start": 104.58,
+        "end": 105.58,
+        "text": "[Motion] [cut] The camera hard-cuts at 0.05 s, the first frame of the scene. long-memory ends on a full-frame close-up of the Postgres drum. One frame later the drum is about half that size and the API stack sits at the left edge. The measured cut is HARD (one frame to the next). Frames 0 s and 0.09 s show it, and the drum then moves again by 0.35 s. This is the only camera pop in a shot that is meant to have no cuts. Fix: make the camera travel. Pull back from the close-up continuously over about 0.8–1 s, ending on the 0.65 s framing where the drum sits left of the bucket. Do not start the scene on a different framing from the one where long-memory ends.\n[Area: x 0–100%, y 0–100% of the frame; covers hud \"hud\", clay \"api\", clay \"pg\", ink \"pipe-db-a\", ink \"pipe-db-b\", ink \"pipe-db-foot\", wrap \"slip-users\", wrap \"slip-filters\", wrap \"slip-photos\"]",
+        "at": 1795180303145,
+        "by": "Reviewer",
+        "done": {
+          "at": 1795181551683,
+          "reply": "Removed the camera key that snapped at 50.75 s on the shot's clock. The camera now pulls back smoothly from long-memory's close-up of the drum to the framing with the drum and the bucket side by side, easing over 1 s (lands at 51.7 s). No different framing at the scene's start."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1795182118010,
+            "text": "Checked frames at 0.1 and 0.2 s. Both keep the close-up framing from the end of long-memory. The drum is only slightly smaller at 0.2 s, so there is no jump. By 1.7 s the camera has pulled back to the drum and bucket side by side. The camera cuts measured for the scene read \"none\". The pull-back now travels instead of snapping.",
+            "verdict": "accepted"
+          }
+        ]
       }
     ],
-    "lastNote": 36
+    "lastNote": 46
   },
   "assetFolders": [
     "Generated"
-  ]
+  ],
+  "review": {
+    "findings": [],
+    "revision": 3
+  }
 }

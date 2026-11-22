@@ -5,13 +5,13 @@
 // under it in red (the one red thing), and a grey GC bar lies over the slot while the collector holds the program up.
 // on 0 → 1 the card rises into place; run: a clock in seconds (drive it linearly), the ticks' time; gap: the number of
 // the tick that never comes (-1 none); gc 0 → 1 → 0 the grey GC bar over that slot.
-const __fsK = { CARD: '#f6f2e8', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6b6f74', RED: '#e0343f', GREY: '#8d9299' };
-const __fsW = 290, __fsH = 104, __fsX0 = 76, __fsSP = 14, __fsRATE = 7;
+const __fsK = { CARD: P.paperHi, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, RED: P.wrong, GREY: '#8d9299' };
+const __fsW = 300, __fsH = 92, __fsX0 = 112, __fsSP = 14, __fsRATE = 7;
 function __fsC(v) { return Math.max(0, Math.min(1, v)); }
 function __fsE(k) { const t = __fsC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function __fsDraw(c, W, H, s) {
-  s = s || {}; const xL = __fsX0, xR = W - 14, yT = 28, yB = 62, n = s.n || 0, gap = s.gap ?? -1;
-  txt(c, '60 / s', 14, (yT + yB) / 2 + 1, 17, { font: 'cond', weight: 800, col: __fsK.INK, base: 'middle', track: .06 });
+  s = s || {}; const xL = __fsX0, xR = W - 14, yT = 16, yB = 58, n = s.n || 0, gap = s.gap ?? -1;
+  txt(c, '60 / s', 14, (yT + yB) / 2 + 2, 28, { font: 'cond', weight: 800, col: __fsK.INK, base: 'middle', track: .06 });
   c.save(); c.beginPath(); c.rect(xL - 2, 0, xR - xL + 4, H); c.clip();
   // the baseline the ticks stand on
   c.fillStyle = 'rgba(38,40,44,.18)'; c.fillRect(xL, yB + 3, xR - xL, 1.4);
@@ -20,11 +20,12 @@ function __fsDraw(c, W, H, s) {
     const x = xR - (n - i) * __fsSP; if (x < xL - 6) continue;
     // (a new tick comes in at the right end growing from nothing as it moves, never popping in)
     const a = __fsC((x - xL) / 18) * __fsC((xR - x) / __fsSP + .1);
-    if (i === gap || (s.miss >= 0 && i >= s.miss)) {
+    const dv = (s.dv ?? -1) >= 0 && i >= s.dv; // (comment 442) from tick dv on, each frame delivered in time: green, one by one
+    if (i === gap || (!dv && s.miss >= 0 && i >= s.miss)) {
       c.save(); c.globalAlpha = a; c.strokeStyle = __fsK.RED; c.lineWidth = 2.6; c.beginPath(); c.roundRect(x - 5.5, yT - 3, 11, yB - yT + 6, 3); c.stroke(); c.restore();
       continue;
     }
-    c.save(); c.globalAlpha = a; c.fillStyle = (s.ok || 0) > .5 ? '#2fa266' : __fsK.INK; c.beginPath(); c.roundRect(x - 2.6, yT, 5.2, yB - yT, 2); c.fill(); c.restore();
+    c.save(); c.globalAlpha = a; c.fillStyle = (s.ok || 0) > .5 || dv ? '#2fa266' : __fsK.INK; c.beginPath(); c.roundRect(x - 2.6, yT, 5.2, yB - yT, 2); c.fill(); c.restore();
   }
   c.restore();
   // the dropped frame's name under its slot, and the collector's grey bar over it
@@ -53,5 +54,5 @@ function update(g, p, ch) {
   g.visible = on > .002;
   U.stand.position.y = U.flat ? 0 : -40 * (1 - on); U.stand.scale.setScalar(Math.max(.001, .6 + .4 * on));
   const n = Math.max(0, (ch.run ?? 0) * __fsRATE);
-  reink(U.print, { n: Math.round(n * 12) / 12, gap: Math.round(ch.gap ?? -1), gc: Math.round(__fsC(ch.gc ?? 0) * 20) / 20, miss: Math.round(ch.miss ?? -1), ok: (ch.ok ?? 0) > .5 ? 1 : 0 });
+  reink(U.print, { n: Math.round(n * 12) / 12, gap: Math.round(ch.gap ?? -1), gc: Math.round(__fsC(ch.gc ?? 0) * 20) / 20, miss: Math.round(ch.miss ?? -1), ok: (ch.ok ?? 0) > .5 ? 1 : 0, dv: Math.round(ch.deliver ?? -1) });
 }

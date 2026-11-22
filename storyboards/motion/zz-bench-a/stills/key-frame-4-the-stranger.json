@@ -1,0 +1,29 @@
+{
+ "$name": "key-frame-4-the-stranger",
+ "scene": "the-stranger",
+ "title": "Key frame 4 · The stranger",
+ "at": 18,
+ "seq": {
+  "scene": "the-stranger",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[495,0,-60,0,56,1480,14]}},
+   {"id":"memory","type":"memtable","about":"The memory table.","params":{"rows":[["0x7F34","00011000","24"],["0x7F38","01010001","81"],["0x7F3C","00000000","0"],["0x7F40","01000111","G"],["0x7F44","01110010","r"],["0x7F48","01100101","e"],["0x7F4C","01100001","a"],["0x7F50","00000111","7"],["0x7F54","00101001","41"],["0x7F58","00000000","0"]],"blocks":[[3,4,"YOUR LIKE","signal","A STRANGER'S MESSAGE","blue"]],"edits":[[5,"01100110","f"]]},"at":{"y":0,"z":-10,"x":445}},
+   {"id":"inset","type":"inset","about":"The phone inset.","params":{},"at":{"y":0,"z":-212,"x":360}},
+   {"id":"note","type":"note","about":"The note, stale, now harmful.","params":{"address":"0x7F48","to":[7,-103]},"at":{"y":0,"z":105,"x":395}},
+   {"id":"num","type":"numeral","about":"num","params":{"text":"70%","sub":"SERIOUS SECURITY BUGS · MICROSOFT, CHROMIUM","size":56,"tone":"wrong","w":150},"at":{"y":0,"z":-60,"x":555}}
+  ],
+  "clips": [
+   {"id":"memory-swap","target":"memory","verb":"drive","channel":"swap","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memory-bad","target":"memory","verb":"drive","channel":"bad","from":5,"to":5,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memory-edit","target":"memory","verb":"drive","channel":"edit","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"inset-count","target":"inset","verb":"drive","channel":"count","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"inset-broken","target":"inset","verb":"drive","channel":"broken","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"note-harm","target":"note","verb":"drive","channel":"harm","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"note-send","target":"note","verb":"drive","channel":"send","from":0.82,"to":0.82,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794436419634,
+ "ref": "ref-teardown-infographic-game-boy"
+}

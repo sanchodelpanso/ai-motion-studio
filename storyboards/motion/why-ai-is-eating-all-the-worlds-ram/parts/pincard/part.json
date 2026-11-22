@@ -1,0 +1,18 @@
+{
+ "$name": "pincard",
+ "about": "An index card pinned up against the wall: ruled lines, a title, a black line to a glowing red dot with its year.",
+ "size": [320,220],
+ "params": {
+  "w": {"kind":"number","default":320,"about":"width, mm"},
+  "h": {"kind":"number","default":220,"about":"height, mm"},
+  "title": {"kind":"text","default":"","about":"its title"},
+  "points": {"kind":"list","default":[[0,0.2],[1,0.9]],"about":"the line, [[x, y]] 0 → 1"},
+  "year": {"kind":"text","default":"","about":"the dot's year"}
+ },
+ "channels": {
+  "draw": {"kind":"number","default":1,"about":"the line drawn, 0 → 1"},
+  "dot": {"kind":"number","default":1,"about":"the dot and its year, 0 → 1"}
+ },
+ "code": {"file":"parts/pincard/pincard.js"},
+ "made": {"by":"hand","at":1794858649566}
+}

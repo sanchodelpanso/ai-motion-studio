@@ -378,6 +378,9 @@ async function recordTake(times: number[]) {
           // each canvas-printed mesh a name of its own (a print's group and its printed face were both "print", so
           // their motion was keyed onto one), before the glTF copy is taken
           if (!model) canvasMeshes(o).forEach((m, k) => { m.name = `canvas-${k}`; });
+          // every other repeated name made its own (a flap tag's two rows both name their tiles flap-tile-1…: the parts
+          // map kept one row's motion, and Blender put it on the other row's tiles); parts hold their own references
+          if (!model) { const seen = new Map<string, number>(); o.traverse(n => { if (!n.name || n === o) return; const c = seen.get(n.name) ?? 0; seen.set(n.name, c + 1); if (c) n.name = `${n.name}~${c + 1}`; }); }
         }
         // a node that shows only later (or has gone) has a frame at every moment, hidden where it is not
         while (e.frames.length < i) e.frames.push({ m: null, a: 0, parts: {}, ch: {} });

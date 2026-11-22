@@ -8,7 +8,10 @@
 // its corner along the paper); text 0 → 1 a slip of text rides the line to the card, then the code appears line by line;
 // read 0 → 1 the reading head walks the words; hot 0 → 1 the run count climbs and the line warms; stamp 0 → 1 cells
 // stamped under the hot line, the gauge needle swings up.
-const __jbK = { CARD: '#f4efe4', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6b6f74', ORA: '#ff6a3d', WARM: '#ffd9c2', ON: '#2c54c6', OFF: '#060607', TILE: '#efe9dc', TILES: '#cfc6b2', WIN: '#ffffff', BAR: '#e7e3da', DOT: '#5d6066', GRN: '#2fa266' };
+// (2026-11-16, review of chapter 7) sig, like, slip: number channels, each whole run one trip along the line: a teal
+// signal from the rack's end to the far end, the like's orange dot from the far end back, the page's script on a slip
+// (slipText) from the rack's end to the far end. ship carries one strip of eight cells to the phone.
+const __jbK = { CARD: P.paperHi, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, WARM: P.signalSoft, ON: P.blue, OFF: '#060607', TILE: P.paper, TILES: '#cfc6b2', WIN: P.crease, BAR: P.paper, DOT: P.chalkSoft, GRN: P.right };
 const __jbW = 420, __jbD = 250, __jbCODE = ['button.onclick = like;', 'window.onscroll = draw;', 'function draw() { … }'], __jbHOT = 2;
 function __jbC(v) { return Math.max(0, Math.min(1, v)); }
 function __jbWn(v, a, b) { return __jbC((v - a) / (b - a)); }
@@ -19,10 +22,10 @@ function __jbDraw(c, W, H, s) {
   // the browser window, left half: tabs, the address, the page
   const bx = 14, by = 14, bw = 176, bh = H - 28;
   c.fillStyle = __jbK.BAR; rr(c, bx, by, bw, bh, 6); c.fill();
-  c.fillStyle = '#fff'; rr(c, bx + 8, by + 6, 62, 14, 4); c.fill(); txt(c, 'YouTube', bx + 14, by + 13.5, 8, { font: 'sans', weight: 600, col: __jbK.INK, base: 'middle' });
-  c.fillStyle = '#fff'; rr(c, bx + 8, by + 24, bw - 16, 14, 7); c.fill(); txt(c, 'youtube.com', bx + 16, by + 31.5, 8, { font: 'sans', weight: 500, col: __jbK.SOFT, base: 'middle' });
+  c.fillStyle = P.crease; rr(c, bx + 8, by + 6, 62, 14, 4); c.fill(); txt(c, 'YouTube', bx + 14, by + 13.5, 8, { font: 'sans', weight: 600, col: __jbK.INK, base: 'middle' });
+  c.fillStyle = P.crease; rr(c, bx + 8, by + 24, bw - 16, 14, 7); c.fill(); txt(c, 'youtube.com', bx + 16, by + 31.5, 8, { font: 'sans', weight: 500, col: __jbK.SOFT, base: 'middle' });
   c.save(); const px = bx + 8, py = by + 44, pw = bw - 16, ph = bh - 52; c.beginPath(); c.rect(px, py, pw, ph); c.clip(); c.translate(px, py);
-  try { videoPage(c, pw, ph, { title: '', channel: '', count: 42, liked: 1, tone: '', next: 0, ripple: 0 }); } catch (e) { c.fillStyle = '#111'; c.fillRect(0, 0, pw, ph); }
+  try { videoPage(c, pw, ph, { title: '', channel: '', count: 42, liked: 1, tone: '', next: 0, ripple: 0 }); } catch (e) { c.fillStyle = P.boardSide; c.fillRect(0, 0, pw, ph); }
   c.restore();
   // the engine, right half
   const ex = 204, ey = 14, ew = W - ex - 14;
@@ -45,7 +48,7 @@ function __jbDraw(c, W, H, s) {
   if ((s.hot || 0) > .01) { const y = L0 + __jbHOT * LP, n = Math.round(Math.pow(s.hot, 2) * 9999);
     // (the count on the hot line's own row, right of its text; HOT above that, clear of the line before)
     txt(c, '×' + n.toLocaleString('en-US'), ex + ew - 2, y + 1, 11, { font: 'mono', weight: 700, col: __jbK.ORA, align: 'right', base: 'middle' });
-    if (s.hot > .6) { c.save(); c.globalAlpha = __jbWn(s.hot, .6, .8); c.fillStyle = __jbK.ORA; rr(c, ex + ew - 36, y - 30, 34, 15, 4); c.fill(); txt(c, 'HOT', ex + ew - 19, y - 22, 10, { font: 'cond', weight: 800, col: '#fff', align: 'center', base: 'middle', track: .1 }); c.restore(); } }
+    if (s.hot > .6) { c.save(); c.globalAlpha = __jbWn(s.hot, .6, .8); c.fillStyle = __jbK.ORA; rr(c, ex + ew - 36, y - 30, 34, 15, 4); c.fill(); txt(c, 'HOT', ex + ew - 19, y - 22, 10, { font: 'cond', weight: 800, col: P.crease, align: 'center', base: 'middle', track: .1 }); c.restore(); } }
   // the gauge: a half dial, its needle from slow to fast
   const gx = ex + ew - 46, gy = H - 22, r = 34;
   c.save(); c.lineWidth = 6; c.lineCap = 'round'; c.strokeStyle = '#dcd6ca'; c.beginPath(); c.arc(gx, gy, r, Math.PI, 0); c.stroke();
@@ -66,17 +69,34 @@ function build(p) {
   // the dotted line: small dark discs along the route
   const segL = []; let L = 0; for (let i = 1; i < route.length; i++) { const l = Math.hypot(route[i][0] - route[i - 1][0], route[i][2] - route[i - 1][2]); segL.push(l); L += l; }
   U.segL = segL; U.L = L; U.stopL = segL.slice(0, U.stop).reduce((a, b) => a + b, 0);
-  const n = Math.floor(L / 14), dm = mat(__jbK.DOT);
-  U.dots = new THREE.InstancedMesh(__shared('jbdot', () => new THREE.CylinderGeometry(2.1, 2.1, .6, 10)), dm, n); U.dots.count = 0; U.dots.castShadow = false; U.dots.receiveShadow = false; g.add(U.dots);
-  U.nDots = n;
+  // (comment 515) the network is one thin teal line (P.net), as the line to the server was in chapter 1, drawn along the route
+  const nm = mat(P.net || P.net);
+  U.segs = segL.map((l, i) => { const A = route[i], B = route[i + 1], m = new THREE.Mesh(__shared('jbseg', () => new THREE.BoxGeometry(1, .5, 2.6)), nm); m.rotation.y = -Math.atan2(B[2] - A[2], B[0] - A[0]); m.castShadow = false; m.receiveShadow = false; m.userData.flat = true; m.visible = false; g.add(m); return m; });
   // the riders: four cells and three tiles (the shipped app), a slip of text (the page's code)
-  U.riders = [...'1011'].map(b => { const m = new THREE.Mesh(cellG, mat(b === '1' ? __jbK.ON : __jbK.OFF)); m.visible = false; g.add(m); return m; });
+  // (comment 415) the shipped app: one strip of eight machine cells on a dark carrier, riding as one piece
+  U.strip = new THREE.Group(); U.strip.visible = false; g.add(U.strip);
+  // (creator, 2026-11-19 "this block with black blue boxes does not fit in this explanation") shipText: the shipped app is a
+  // dark slip that says what it is (MACHINE CODE), the same shape as the page's text slip that rides this line later
+  if (p.shipText) { const st = String(p.shipText), sw = Math.max(120, st.length * 10 + 24);
+    U.strip.add(rbox(sw, 2.4, 30, P.ink, { r: 3, side: P.board }));
+    const sp3 = ink(sw - 6, 26, (c, W, H) => txt(c, st, W / 2, H / 2 + 1, 13, { font: 'mono', weight: 700, col: P.card, align: 'center', base: 'middle' }), { ppu: 10, state: 1 }); sp3.position.y = 2.5; sp3.material.depthWrite = false; sp3.userData.flat = true; U.strip.add(sp3); }
+  else { const car = rbox(8 * 17 + 8, 3, 24, P.caseSide, { r: 3, bevel: .6 }); U.strip.add(car);
+    [...'10110010'].forEach((b, j) => { const m = new THREE.Mesh(cellG, mat(b === '1' ? __jbK.ON : __jbK.OFF)); m.position.set(-3.5 * 17 + j * 17, 3, 0); U.strip.add(m); }); }
+  U.riders = [];
   U.tiles = [0, 1, 2].map(() => { const m = rbox(18, 6, 18, __jbK.TILE, { r: 2, side: __jbK.TILES }); m.visible = false; g.add(m); return m; });
   U.slip = new THREE.Group(); U.slip.visible = false; g.add(U.slip);
-  U.slip.add(rbox(120, 2, 26, '#ffffff', { r: 2, side: '#dcd4c4' }));
+  U.slip.add(rbox(120, 2, 26, P.crease, { r: 2, side: P.paperEdge }));
   const sp = ink(116, 22, (c, W, H) => txt(c, 'button.onclick = …', 4, H / 2 + 1, 11, { font: 'mono', weight: 600, col: __jbK.INK, base: 'middle' }), { ppu: 10, state: 1 }); sp.position.y = 2.1; sp.material.depthWrite = false; U.slip.add(sp);
-  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  U.dots.castShadow = false; sp.castShadow = false;
+  // (comments 412, 413, 417, 418) signals on the line: a teal one from the rack's end to the far end (sig), the like's
+  // orange dot from the far end back to the rack (like); a script slip that rides it again each run (slip)
+  U.sig = new THREE.Group(); { const core = new THREE.Mesh(__shared('jbSig', () => new THREE.SphereGeometry(6, 20, 12)), glow(P.net || P.net)); core.position.y = 5; const halo = new THREE.Mesh(__shared('jbSigH', () => new THREE.CircleGeometry(11, 28).rotateX(-Math.PI / 2)), glow(P.card || P.paperHi)); halo.position.y = .3; halo.userData.flat = core.userData.flat = true; U.sig.add(halo, core); } U.sig.visible = false; g.add(U.sig);
+  U.likeD = likeDot(6); U.likeD.visible = false; g.add(U.likeD);
+  { const st = String(p.slipText || 'likeButton.onclick = …'), sw = Math.max(120, st.length * 9 + 16);
+    U.slip2 = new THREE.Group(); U.slip2.visible = false; g.add(U.slip2);
+    U.slip2.add(rbox(sw, 2, 30, P.crease, { r: 3, side: P.paperEdge }));
+    const sp2 = ink(sw - 6, 26, (c, W, H) => { logo(c, 'javascript-logo', 2, 5, 16, 16); txt(c, st, 24, H / 2 + 1, 13, { font: 'mono', weight: 600, col: __jbK.INK, base: 'middle' }); }, { ppu: 10, state: 1 }); sp2.position.y = 2.1; sp2.material.depthWrite = false; U.slip2.add(sp2); sp2.userData.flat = true; }
+  g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
+  sp.castShadow = false;
   g.userData = U;
   return g;
 }
@@ -85,14 +105,16 @@ function update(g, p, ch) {
   const U = g.userData, C = __jbC, W = __jbWn, E = __jbE, Q = __jbQ;
   const line = C(ch.line ?? 1), ship = C(ch.ship ?? 0), cardK = C(ch.card ?? 1), text = C(ch.text ?? 0), read = C(ch.read ?? 0), hot = C(ch.hot ?? 0), stamp = C(ch.stamp ?? 0);
   // the dotted line draws from the rack along its way
-  const M = new THREE.Matrix4(), nd = Math.round(U.nDots * E(line)); for (let i = 0; i < nd; i++) { const q = __jbAt(U, i * 14 + 7); M.makeTranslation(q[0], .4, q[1]); U.dots.setMatrixAt(i, M); }
-  U.dots.count = nd; U.dots.instanceMatrix.needsUpdate = true;
+  { let u = E(line) * U.L; U.segs.forEach((m, i) => { const l = U.segL[i], f = Math.max(0, Math.min(1, u / l)); u -= l; m.visible = f > .002; if (!m.visible) return; const A = U.route[i], B = U.route[i + 1], ln = f * l + 2.6; m.scale.set(ln, 1, 1); m.position.set(A[0] + (B[0] - A[0]) * f / 2, .4, A[2] + (B[2] - A[2]) * f / 2); }); }
   // the card grows in from its corner nearest the line
   const ck = E(cardK); U.body.visible = ck > .002; U.body.scale.setScalar(Math.max(.001, ck)); U.body.position.set((__jbW / 2) * (1 - ck), 0, (__jbD / 2) * (1 - ck));
   // the shipped app: cells, then tiles, along the line to the phone, gone as they reach it
   const ride = (m, k) => { m.visible = k > .002 && k < .995; if (!m.visible) return; const q = __jbAt(U, U.stopL * E(k)); m.position.set(q[0], 1 + 6 * Math.sin(Math.PI * k) * 0, q[1]); const s = Math.max(.001, Math.min(1, (1 - k) * 8)); m.scale.setScalar(s); };
-  U.riders.forEach((m, j) => ride(m, W(ship, j * .08, j * .08 + .55)));
-  U.tiles.forEach((m, j) => ride(m, W(ship, .4 + j * .08, .4 + j * .08 + .5)));
+  { const k = W(ship, 0, .85); U.strip.visible = k > .002 && k < .995; if (U.strip.visible) { const q = __jbAt(U, U.stopL * E(k)); U.strip.position.set(q[0], 1, q[1]); U.strip.scale.setScalar(Math.max(.001, Math.min(1, (1 - k) * 7, p.shipText ? k * 8 : 1)) * (p.shipText ? (Number(p.shipSc) || 1) : 1.3)); } }
+  U.tiles.forEach(m => { m.visible = false; });
+  // signals: each whole run of the number channel is one trip (0 → 1, 1 → 2, …); seen only while on the way
+  const trip = (o, v, rev, sc) => { const f = v - Math.floor(v); o.visible = v > .002 && f > .004 && f < .996; if (!o.visible) return; const e = E(f), q = __jbAt(U, U.L * (rev ? 1 - e : e)); o.position.set(q[0], 1, q[1]); o.scale.setScalar(Math.max(.001, Math.min(1, f * 12, (1 - f) * 12)) * (sc || 1)); };
+  trip(U.sig, Number(ch.sig ?? 0), false); trip(U.likeD, Number(ch.like ?? 0), true); trip(U.slip2, Number(ch.slip ?? 0), false, Number(p.slipSc) || 1);
   // the page's code: a slip of text rides the whole line to the card, then the lines appear
   { const k = W(text, 0, .6); U.slip.visible = k > .002 && k < .995; if (U.slip.visible) { const q = __jbAt(U, U.L * E(k)); U.slip.position.set(q[0], 1.2, q[1]); U.slip.scale.setScalar(Math.max(.001, Math.min(1, (1 - k) * 6))); } }
   reink(U.print, { lines: Math.round(W(text, .55, 1) * 3 * 30) / 30, read: Q(read), hot: Q(hot), stamp: Q(stamp) });

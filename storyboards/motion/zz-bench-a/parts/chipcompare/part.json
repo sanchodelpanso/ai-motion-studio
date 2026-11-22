@@ -1,0 +1,17 @@
+{
+ "$name": "chipcompare",
+ "code": {"file":"parts/chipcompare/chipcompare.js"},
+ "made": {"by":"hand","at":1794437955254},
+ "about": "Two chip families side by side as a flat comparison table: two logos and captions, one word, two rows of cells that do not match; the phone's rows slide across and read as noise.",
+ "size": [150,86],
+ "params": {
+  "left": {"kind":"list","default":[]},
+  "right": {"kind":"list","default":[]},
+  "word": {"kind":"text","default":"ADD"}
+ },
+ "channels": {
+  "slide": {"kind":"number","default":0,"about":"the phone's rows slide into the second column, 0 → 1"},
+  "noise": {"kind":"number","default":0,"about":"over 0.5 they read as noise there (red)"},
+  "ok": {"kind":"number","default":0,"about":"over 0.5 each column's own cells green, 42 under both"}
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "$name": "note",
+ "about": "The note: a pointer, a slip of paper with an address and a line to the block it points at; dashed when stale, red when it does harm; a +1 chip can travel along it.",
+ "size": [44,22],
+ "params": {
+  "address": {"kind":"text","default":"45"},
+  "to": {"kind":"list","default":[80,0],"about":"[x, z] from its middle where its line ends"},
+  "w": {"kind":"number","default":72},
+  "d": {"kind":"number","default":36},
+  "turn": {"kind":"number","default":0.06,"about":"how far the slip is turned (radians)"}
+ },
+ "channels": {
+  "kept": {"kind":"number","default":0,"about":"over 0.5 its line green: the collector found the block reachable"},
+  "count": {"kind":"number","default":-1,"about":"Swift's count of the notes reaching the block, a badge (-1 none)"},
+  "stale": {"kind":"number","default":0,"about":"over 0.5 its line dashed"},
+  "harm": {"kind":"number","default":0,"about":"over 0.5 its line solid red"},
+  "send": {"kind":"number","default":0,"about":"a +1 chip along the line, 0 → 1"}
+ },
+ "code": {"file":"parts/note/note.js"},
+ "made": {"by":"hand","at":1794436413434}
+}

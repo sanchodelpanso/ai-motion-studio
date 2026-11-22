@@ -1,58 +1,50 @@
 {
  "$name": "pycrate",
- "about": "Chapter 9's boxes (scene 35): C's 41 a compact strip of four cells (C \u00b7 4 BYTES); Python's 41 a crate, 28 BYTES, its lid sliding off, then opening flat into its paperwork (KIND int, USED BY 1, SIZE 28 bytes, VALUE 41); the five steps one add takes in Python, ticked in turn; C 1 STEP \u00b7 PYTHON 30 STEPS.",
- "size": [
-  600,
-  420
- ],
+ "about": "Chapter 9's boxes (scene 35): C's 41 a compact strip of four cells (C · 4 BYTES); Python's 41 a crate, 28 BYTES, its lid sliding off, then opening flat into its paperwork (KIND int, USED BY 1, SIZE 28 bytes, VALUE 41) and folding back. The add, step by step (comments 434–436): a second crate holding 1 slides in, its lid slides off and both paperwork sheets lift, both KIND rows ring, a small HOW TO + table slides in and its int row rings, a brand-new crate 42 slides in beside them (the old ones stay); C's 41 turns 42 on its tape in one blink. Under them the four steps, each with its machine steps (8, 6, 10, 6 = 30), ticked on those events, then C 1 ADD · PYTHON ≈30 STEPS; TURN ×n counts on as the steps run again.",
+ "size": [600,420],
  "params": {},
  "channels": {
-  "c": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 \u2192 1 C's strip"
-  },
-  "crate": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 \u2192 1 Python's crate"
-  },
-  "lid": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 \u2192 1 the lid slides off sideways"
-  },
-  "flat": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 \u2192 1 the crate opens flat into its diagram"
-  },
+  "c": {"kind":"progress","default":0,"about":"0 → 1 C's strip"},
+  "crate": {"kind":"progress","default":0,"about":"0 → 1 Python's crate"},
+  "lid": {"kind":"progress","default":0,"about":"0 → 1 the lid slides off sideways"},
+  "flat": {"kind":"progress","default":0,"about":"0 → 1 the crate opens flat into its diagram"},
   "steps": {
    "kind": "number",
    "default": 0,
-   "about": "0 \u2192 5 the steps of one add, ticked"
+   "about": "0 → 4 the four steps of one add, ticked (UNPACK, READ, LOOK UP +, PACK)"
   },
-  "tally": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 \u2192 1 C 1 STEP \u00b7 PYTHON 30 STEPS"
-  },
-  "fade": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 \u2192 1 the whole part fades away together"
-  },
+  "tally": {"kind":"progress","default":0,"about":"0 → 1 the sum = 30 under the counts, C 1 ADD · PYTHON ≈30 STEPS"},
+  "fade": {"kind":"progress","default":0,"about":"0 → 1 the whole part fades away together"},
   "hi": {
    "kind": "number",
    "default": -1,
    "about": "(2026-11-16) the paperwork row being read, warm and outlined: 0 KIND, 1 USED BY, 2 SIZE, 3 VALUE (-1 none)"
+  },
+  "b": {"kind":"progress","default":0,"about":"0 → 1 the crate holding 1 slides in from the right, beside the 41"},
+  "open": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the 1-crate's lid slides off; both paperwork sheets lift on their crates"
+  },
+  "kind": {"kind":"progress","default":0,"about":"0 → 1 both sheets' KIND rows ring (fading in)"},
+  "look": {"kind":"progress","default":0,"about":"0 → 1 the HOW TO + table slides in from the right"},
+  "plus": {"kind":"progress","default":0,"about":"0 → 1 the table's int + int row rings (fading in)"},
+  "pack": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the brand-new crate 42 slides in from the right; the old crates stay"
+  },
+  "cadd": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 C's add: 41 slides out on its tape, 42 in, its cell flashing (one blink)"
+  },
+  "turn": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 9 turns of the loop: TURN ×1 … ×10 counts forward, a coral dot running down the steps each turn (ticks stay)"
   }
  },
- "code": {
-  "file": "parts/pycrate/pycrate.js"
- },
- "made": {
-  "by": "hand",
-  "at": 1794840100000
- }
+ "code": {"file":"parts/pycrate/pycrate.js"},
+ "made": {"by":"hand","at":1794963681794}
 }

@@ -48,3 +48,5 @@
 {"id":"s-mg","target":"mg-card","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"s-mgg","target":"mg-card","verb":"drive","channel":"gives","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"s-mgc","target":"mg-card","verb":"drive","channel":"costs","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"cam-card5","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-530,0,300,-3,57,1400,14],"eio"]],"start":{"at":23.617},"length":2.2,"by":"hand"}
+{"id":"k-type3","target":"compiler","verb":"drive","channel":"type","from":1,"to":3,"start":{"with":"cam-card5","offset":1.1},"length":1.5,"ease":"linear","by":"hand"}

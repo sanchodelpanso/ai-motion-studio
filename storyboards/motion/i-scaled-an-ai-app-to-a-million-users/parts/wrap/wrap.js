@@ -12,18 +12,21 @@ function build(p) {
   const paint = (s) => {
     const c = g2; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.scale(ppu, ppu);
     // the paper, a little off-white, its edges a hair darker (cut paper, no outline)
-    c.fillStyle = '#f6f3ec'; c.fillRect(0, 0, W, H);
+    c.fillStyle = P.card; c.fillRect(0, 0, W, H);
     const gr = c.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, 'rgba(120,108,92,.10)'); gr.addColorStop(.06, 'rgba(120,108,92,0)'); gr.addColorStop(.94, 'rgba(120,108,92,0)'); gr.addColorStop(1, 'rgba(120,108,92,.12)'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
     c.save(); c.translate(W / 2, H / 2); c.rotate(tilt); c.translate(-W / 2, -H / 2);
     let left = Math.round(DS.clamp01(s.typed) * all);
     const px = Number(p.px) || Math.min(H / (lines.length + 1.6) * .78, 8.5), x0 = 5.5, ink = 'rgba(40,36,33,.9)';
     let y = 4 + px * .7;
-    if (title) { const t = title.slice(0, Math.max(0, left)); left -= title.length; if (t) DS.text(c, t, x0, y, px * 1.08, { font: 'pen', face: 'code', col: ink, base: 'middle' }); c.strokeStyle = 'rgba(40,36,33,.5)'; c.lineWidth = .35; if (t.length === title.length) { c.beginPath(); c.moveTo(x0, y + px * .9); c.lineTo(W - x0, y + px * .9); c.stroke(); } y += px * 2.15; }
+    if (title) { const t = title.slice(0, Math.max(0, left)); left -= title.length; if (t) DS.text(c, t, x0, y, px * 1.08, { font: 'pen', face: 'code', col: ink, base: 'middle' }); y += px * 3.0; }
     lines.forEach((ln, i) => {
       const t = ln.slice(0, Math.max(0, left)); left -= ln.length; if (t) DS.text(c, t, x0, y, px, { font: 'pen', face: 'code', col: ink, base: 'middle' });
-      if (i === lines.length - 1 && s.hi > 0) { c.save(); c.globalAlpha = Math.min(1, s.hi); c.strokeStyle = 'rgba(176,70,48,.9)'; c.lineWidth = .7; DS.rr(c, x0 - 1.6, y - px * .72, Math.min(W - x0 * 2 + 3.2, DS.textWidth(ln, px, { font: 'pen', face: 'code' }) + 3.2), px * 1.44, 1.2); c.stroke(); c.restore(); }
+      // the ring (review comment 41): coral like every emphasis, about twice the old hairline, held clear of the glyphs
+      if (i === lines.length - 1 && s.hi > 0) { c.save(); c.globalAlpha = Math.min(1, s.hi); c.strokeStyle = P.coral; c.lineWidth = 1.4; DS.rr(c, x0 - 3.4, y - px * 1.3, Math.min(W - x0 * 2 + 6.8, DS.textWidth(ln, px, { font: 'pen', face: 'code' }) + 6.8), px * 2.55, 2.4); c.stroke(); c.restore(); }
       y += px * 1.75;
     });
+    // the rule (review comment 41): under the values, never through them
+    if (title && DS.clamp01(s.typed) >= 1) { const yr = y - px * 1.75 + px * 1.5; c.strokeStyle = 'rgba(40,36,33,.45)'; c.lineWidth = .35; c.beginPath(); c.moveTo(x0, yr); c.lineTo(W - x0, yr); c.stroke(); }
     c.restore();
     // flash (0 → 1): a soft highlighter band runs down the slip once (rows being read)
     if (s.flash > 0 && s.flash < 1) { const yb = -6 + s.flash * (H + 12); c.fillStyle = 'rgba(236,206,96,.42)'; c.fillRect(2, yb - 4, W - 4, 8); }
@@ -32,7 +35,7 @@ function build(p) {
   // the strip: a piece of an open cylinder a hair outside the clay, centred on a0
   const span = W / R, geo = new THREE.CylinderGeometry(R + .7, R + .7, H, Math.max(8, Math.round(span * 24)), 1, true, a0 - span / 2, span);
   geo.translate(0, H / 2, 0);
-  const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: .92, metalness: 0, envMapIntensity: .5, transparent: true, side: THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const mat = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: new THREE.Color('#ffffff'), emissiveIntensity: .32, roughness: .92, metalness: 0, envMapIntensity: .5, transparent: true, side: THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const strip = new THREE.Mesh(geo, mat); strip.castShadow = false; strip.receiveShadow = true;
   const o = new THREE.Group(), lift = new THREE.Group(); lift.position.y = Number(p.y) || 0; lift.add(DS.named(strip, 'wrap-paper')); o.add(DS.named(lift, 'wrap'));
   o.userData.k = { strip, mat, paint, a0, want: '' };

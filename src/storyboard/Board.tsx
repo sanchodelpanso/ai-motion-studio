@@ -30,7 +30,7 @@ import ThumbnailPanel from './ThumbnailPanel.tsx';
 import YouTubePanel from './YouTubePanel.tsx';
 import ShortsPanel from './ShortsPanel.tsx';
 import MotionGraph from './MotionGraph.tsx';
-import MotionComponents from './MotionComponents.tsx';
+import MotionComponents, { OBJECTS_VIEWS, isObjectsView, type ObjectsView } from './MotionComponents.tsx';
 import { ChapterDraftDialog, ChapterTakeSwitch } from './ChapterDraft.tsx';
 import { ReviewLoopButton } from './ReviewLoop.tsx';
 import { TakePicker } from './TakePicker.tsx';
@@ -242,6 +242,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [planView, setPlanView] = useUIState<PlanView>(doc.id, 'plan-view', 'overview', v => PLAN_VIEWS.some(view => view.id === v));
   const [sequenceView, setSequenceView] = useUIState<SequenceView>(doc.id, 'sequence-view', 'scene', v => SEQUENCE_VIEWS.some(view => view.id === v));
   const [lookView, setLookView] = useUIState<LookView>(doc.id, 'look-view', '2d', v => LOOK_VIEWS.some(view => view.id === v));
+  /** The Objects workspace's view: the component studio, the catalog of stills, or the nodes by scene. */
+  const [objectsView, setObjectsView] = useUIState<ObjectsView>(doc.id, 'objects.view', 'studio', isObjectsView);
   /** The cut's Inspector, on the right while editing. */
   const [inspectorOpen, setInspectorOpen] = useState(false);
   /** A beat let go on the cut's timeline somewhere else, waiting to be confirmed. */
@@ -1653,10 +1655,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       </div>
 
       <div id="workspace-panel-objects" role="tabpanel" aria-labelledby="workspace-tab-objects" hidden={workspace !== 'objects'}>
-      <ViewToolbar helpLabel={tr('About the Objects workspace')}
-        help={tr('The motion graph\'s components: every type its scenes place as a still of one of its nodes; click one for what its code is written from, its sheet and its nodes. Nodes by scene plays each scene with its nodes on a timeline. Anything drawn live opens at the bottom, and can be timed. A scene graph look\'s objects follow below.')} />
+      <ViewToolbar<ObjectsView> tabs={{ id: 'objects-view', label: tr('Objects views'), items: OBJECTS_VIEWS, value: objectsView, onChange: setObjectsView }} helpLabel={tr('About the Objects workspace')}
+        help={tr('The motion graph\'s components. Studio: the list of what is built and what is still to build on the left; the component live in the middle, on its own or in its scene, with a rig (sliders for its channels, fields for its params), its poses and moves, and pins to point at something; on the right the Agent (asks for a change with the picture, the rig and the pins sent along, and takes each change back), its Specs and its Perf. Catalog: every type as a still, to pick one. Scene context: each scene played with its nodes on a timeline; anything drawn live there opens at the bottom, and can be timed.')} />
         {workspace === 'objects' && <MotionComponents doc={doc} index={index} onPick={pick} />}
-        {workspace === 'objects' && <ObjectsPanel doc={doc} onRefresh={onRefresh} />}
+        {workspace === 'objects' && objectsView === 'grid' && <ObjectsPanel doc={doc} onRefresh={onRefresh} />}
       </div>
 
       <div id="workspace-panel-assets" role="tabpanel" aria-labelledby="workspace-tab-assets" hidden={workspace !== 'assets'}>

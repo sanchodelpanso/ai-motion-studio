@@ -1,6 +1,6 @@
 {
  "$name": "codesheet",
- "about": "Scenes 6–7's coding sheet: a printed form on the desk beside the memory, rows 0x00–0x07 as far apart as the memory's (placed at z 728 its row 0x00 lies level with the memory's), eight squares a row (a 1 filled in pencil, a 0 empty), and a black pencil that writes on it by itself. Scene 6 fills row 0x01 square by square (the memory's cells drop in with it), fills the free rows fast for 'thousands of rows', then slips: a square of row 0x00 filled by mistake and circled red. Scene 7 rubs out the squares and writes each row as a short line of assembly instead.",
+ "about": "Scenes 6–7's coding sheet: a printed form on the desk beside the memory, rows 0x00–0x07 as far apart as the memory's (placed at z 728 its row 0x00 lies level with the memory's), eight squares a row (a 1 filled in pencil, a 0 empty), and a black pencil that writes on it by itself. Scene 6 fills row 0x01 square by square (the memory's cells drop in with it), fills the free rows fast for 'thousands of rows', then slips: a square of row 0x00 filled by mistake and turns red and blinks slowly. Scene 7 rubs out the squares and writes each row as a short line of assembly instead.",
  "size": [250,360],
  "params": {},
  "channels": {
@@ -17,7 +17,7 @@
   "slip": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 the pencil goes to row 0x00's seventh square, fills it (it should stay empty), lifts; the square circled red"
+   "about": "0 → 1 the pencil goes to row 0x00's seventh square, fills it (it should stay empty), lifts; the square turns red and blinks slowly"
   },
   "erase": {"kind":"progress","default":0,"about":"0 → 1 the squares of rows 0x00–0x03 rub out, one row after another"},
   "words": {
@@ -34,8 +34,13 @@
    "kind": "progress",
    "default": 0,
    "about": "0 the pencil lies on the sheet's lower left, 1 up and writing where the channel at work puts its point"
+  },
+  "like": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(comment 662) over 0 → 1 the like's three rows (0x00–0x02: LOAD, ADD, STORE) ringed as one block with a thin ink outline"
   }
  },
  "code": {"file":"parts/codesheet/codesheet.js"},
- "made": {"by":"hand","at":1794715200000}
+ "made": {"by":"hand","at":1794963667060}
 }

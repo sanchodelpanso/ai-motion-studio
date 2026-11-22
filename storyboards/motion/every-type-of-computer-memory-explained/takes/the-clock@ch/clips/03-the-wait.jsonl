@@ -1,0 +1,2 @@
+{"id":"strip-work-d113","target":"strip","verb":"drive","channel":"work","from":0,"to":1,"start":{"part":"p0301","scene":"the-wait","word":8,"said":"working.","lead":0,"by":"hand","at":24.712},"length":0.35,"ease":"eio","by":"hand","moment":"the-wait/p0301/8"}
+{"id":"strip-wait-d114","target":"strip","verb":"drive","channel":"wait","from":0,"to":1,"start":{"part":"p0301","scene":"the-wait","word":10,"said":"waiting.","lead":0,"by":"hand","at":25.939},"length":1.6,"ease":"eout","by":"hand","moment":"the-wait/p0301/10"}

@@ -17,3 +17,4 @@
 {"id":"cam-table","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[720,0,-160,0,72,2000,14],"eio"]],"start":{"scene":"say-what","part":"p3201","word":19,"said":"eight","at":7.306},"length":2,"by":"hand"}
 {"id":"db-card","target":"db","verb":"drive","channel":"card","from":0,"to":1,"start":{"scene":"say-what","part":"p3202","word":5,"said":"SQL,","at":10.593},"length":0.7,"ease":"eio","by":"hand"}
 {"id":"db-none","target":"db","verb":"drive","channel":"none","from":0,"to":1,"start":{"scene":"say-what","part":"p3203","word":5,"said":"loop","at":14.705},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"db-wake","target":"db","verb":"drive","channel":"wake","from":0,"to":1,"start":{"scene":"three-hops","part":"p3301","word":6,"said":"C++,","lead":0.6,"at":21.426},"length":5,"ease":"eio","by":"hand"}

@@ -4,7 +4,7 @@
  "size": [70,30],
  "params": {"logo":{"kind":"text","default":"intel-1968-logo","about":"the old logo's asset"}},
  "channels": {
-  "glow": {"kind":"number","default":0,"about":"a soft highlight round it"},
+  "glow": {"kind":"number","default":0,"about":"its gold lid lit (no light on the paper)"},
   "tilt": {"kind":"number","default":0,"about":"degrees it tips over the edge"},
   "teeter": {"kind":"number","default":0,"about":"how much it rocks there"}
  },

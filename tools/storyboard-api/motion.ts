@@ -31,6 +31,7 @@ import { scanJumps } from '../motion/pops.ts';
 import { addLocalType, applyLook, keepKnobs, copyTake, newBoardType, ownLook, editTypeCode, forkType, lookHelpers, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, takesOf, typeHistory } from '../motion/edits.ts';
 import { during } from '../activity.ts';
 import { codePart } from '../chat/code-read.ts';
+import { restoreVersion, typeVersionCode, typeVersions } from '../motion/versions.ts';
 import type { ChannelSpec, Clip, Instance, MotionDoc, MotionSceneView, MotionView } from '../../src/mg/types.ts';
 import { durationOf, type StoryboardDoc } from '../../src/storyboard/types.ts';
 
@@ -150,6 +151,9 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         and the part at rest beside the area of a picture (given, else the
  *                                                         creator's its ref line names) at the same height and laid over it,
  *                                                         under a grid of tenths, with the main colours of each (no model)
+ *   GET   /api/storyboards/<name>/motion/versions?type=&key=  a type's earlier code for the component studio's filmstrip: the changes kept under _history/ and the commits of its file, newest first: [{id, at, label, lines}]
+ *   POST  /api/storyboards/<name>/motion/versions/restore  {type, key?, id}: a version put back, checked like any change of the code (the code now is kept)
+ *   GET   /api/storyboards/<name>/motion/<scene>/source?type=&version=<id>&key=  the scene's source with that one type drawn with that version of its code
  *   GET   /api/storyboards/<name>/motion/history?type=&key=  a type's earlier code, each version kept by a hand edit
  *   POST  /api/storyboards/<name>/motion/history/restore  {type, key?, at}: a kept version put back (the code now is kept)
  *   POST  /api/storyboards/<name>/motion/fork             {key, type}: a board type copied into the take, to change there alone
@@ -536,7 +540,7 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
     const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
     return reply(res, 200, await startComponentsJob(board, body.key, { engine: str(body.engine), model: str(body.model), effort: str(body.effort) }));
   }
-  const ed = /^\/api\/storyboards\/([^/]+)\/motion\/(code|fork|copy|takes|local|overlay|scene-look|look\/apply|look\/knobs|look\/helpers|compare|history|history\/restore)(?:\?.*)?$/.exec(url);
+  const ed = /^\/api\/storyboards\/([^/]+)\/motion\/(code|fork|copy|takes|local|overlay|scene-look|look\/apply|look\/knobs|look\/helpers|compare|history|history\/restore|versions|versions\/restore)(?:\?.*)?$/.exec(url);
   if (ed) {
     const board = decodeURIComponent(ed[1]), what = ed[2];
     if (req.method === 'GET' && what === 'code') {
@@ -571,6 +575,11 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
       if (!type) return reply(res, 400, { error: '?type=<type>&key=<take>: whose code history.' });
       return reply(res, 200, await typeHistory(board, type, q.get('key') || undefined));
     }
+    if (req.method === 'GET' && what === 'versions') {
+      const q = new URL(req.url ?? url, 'http://localhost').searchParams, type = q.get('type');
+      if (!type) return reply(res, 400, { error: '?type=<type>&key=<take>: whose earlier versions.' });
+      return reply(res, 200, await typeVersions(board, type, q.get('key') || undefined));
+    }
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
     const b = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>, str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
     const edits = Array.isArray(b.edits) && b.edits.every(e => e && typeof (e as { find?: unknown }).find === 'string' && typeof (e as { replace?: unknown }).replace === 'string') ? b.edits as { find: string; replace: string }[] : undefined;
@@ -586,6 +595,10 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
       if (what === 'code') {
         if (!str(b.type) || (typeof b.code !== 'string' && !edits)) return reply(res, 400, { error: '{type, key?, edits: [{find, replace}] | code}.' });
         return reply(res, 200, await editTypeCode(board, { type: b.type as string, key: str(b.key), ...(typeof b.code === 'string' ? { code: b.code } : { edits }) }));
+      }
+      if (what === 'versions/restore') {
+        if (!str(b.type) || !str(b.id)) return reply(res, 400, { error: '{type, key?, id}: the version to put back (its id, from GET …/motion/versions).' });
+        return reply(res, 200, await restoreVersion(board, { type: b.type as string, key: str(b.key), id: b.id as string }));
       }
       if (what === 'history/restore') {
         if (!str(b.type) || typeof b.at !== 'number') return reply(res, 400, { error: '{type, key?, at}: the version to put back (its at, from GET …/motion/history).' });
@@ -958,5 +971,9 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
   if (!m) return false;
   if (req.method !== 'GET') return reply(res, 405, { error: 'Use GET.' });
   const doc = await readStoryboard(decodeURIComponent(m[1]));
-  return reply(res, 200, m[2] ? await motionSource(doc, decodeURIComponent(m[2])) : await motionView(doc));
+  if (!m[2]) return reply(res, 200, await motionView(doc));
+  // ?type=<type>&version=<id>[&key=<take>]: that type drawn with an earlier version of its code (GET …/motion/versions)
+  const q = new URLSearchParams(query ?? ''), type = q.get('type'), version = q.get('version');
+  if (!type || !version) return reply(res, 200, await motionSource(doc, decodeURIComponent(m[2])));
+  return reply(res, 200, await motionSource(doc, decodeURIComponent(m[2]), undefined, { type, code: await typeVersionCode(doc.id, type, q.get('key') || undefined, version) }));
 };

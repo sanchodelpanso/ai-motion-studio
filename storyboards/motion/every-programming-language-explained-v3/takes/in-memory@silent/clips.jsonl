@@ -1,74 +1,101 @@
-{"id": "s-pstand", "target": "phone", "verb": "drive", "channel": "stand", "from": 0, "to": 0.14169448840939103, "start": {"at": 0}, "length": 5.5, "ease": "eio", "moment": "setup", "by": "hand"}
-{"id": "s-pcount", "target": "phone", "verb": "drive", "channel": "count", "from": 42, "to": 42, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "s-pliked", "target": "phone", "verb": "drive", "channel": "liked", "from": 1, "to": 1, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "s-pripple", "target": "phone", "verb": "drive", "channel": "ripple", "from": 1, "to": 1, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "s-tswift", "target": "t-swift", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "s-tc", "target": "t-c", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "s-tasm", "target": "t-asm", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "s-go", "target": "dc-go", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "s-sql", "target": "dc-sql", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "s-py", "target": "dc-py", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "s-mctag", "target": "mc-tag", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "s-tbuilt", "target": "tower", "verb": "drive", "channel": "built", "from": 1.1966666666666665, "to": 1.1966666666666665, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "s-tgpu", "target": "tower", "verb": "drive", "channel": "gpu", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "moment": "setup", "by": "hand"}
-{"id": "p-settle", "target": "phone", "verb": "keys", "channel": "at.y", "keys": [[0, 141], [1, 97.19282488888871, "eio"]], "start": {"at": 0}, "length": 5.5, "moment": "setup", "by": "hand"}
-{"id": "rest-memhi", "target": "memcore", "verb": "drive", "channel": "memhi", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "rest-memhi", "by": "hand"}
-{"id": "rest-cpuhi", "target": "memcore", "verb": "drive", "channel": "cpuhi", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "rest-cpuhi", "by": "hand"}
-{"id": "rest-mopen", "target": "memcore", "verb": "drive", "channel": "mopen", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "rest-mopen", "by": "hand"}
-{"id": "rest-copen", "target": "memcore", "verb": "drive", "channel": "copen", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "rest-copen", "by": "hand"}
-{"id": "rest-step", "target": "memcore", "verb": "drive", "channel": "step", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "rest-step", "by": "hand"}
-{"id": "rest-mc", "target": "memcore", "verb": "drive", "channel": "mc", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "rest-mc", "by": "hand"}
-{"id": "rest-many", "target": "memcore", "verb": "drive", "channel": "many", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "rest-many", "by": "hand"}
-{"id": "g-build0", "target": "gates", "verb": "drive", "channel": "build", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "g-build0", "by": "hand"}
-{"id": "g-op", "target": "gates", "verb": "drive", "channel": "op", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "g-op", "by": "hand"}
-{"id": "g-pat", "target": "gates", "verb": "drive", "channel": "pat", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "g-pat", "by": "hand"}
-{"id": "g-rattle", "target": "gates", "verb": "drive", "channel": "rattle", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "g-rattle", "by": "hand"}
-{"id": "g-a0", "target": "gates", "verb": "drive", "channel": "a", "from": -1, "to": -1, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "g-a0", "by": "hand"}
-{"id": "g-b0", "target": "gates", "verb": "drive", "channel": "b", "from": -1, "to": -1, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "g-b0", "by": "hand"}
-{"id": "g-res0", "target": "gates", "verb": "drive", "channel": "res", "from": -1, "to": -1, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "g-res0", "by": "hand"}
-{"id": "g-path0", "target": "gates", "verb": "drive", "channel": "path", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "g-path0", "by": "hand"}
-{"id": "g-flip", "target": "gates", "verb": "drive", "channel": "flip", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "g-flip", "by": "hand"}
-{"id": "g-tags0", "target": "gates", "verb": "drive", "channel": "tags", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.01, "ease": "linear", "moment": "g-tags0", "by": "hand"}
-{"id": "memhi", "target": "memcore", "verb": "drive", "channel": "memhi", "from": 0, "to": 1, "start": {"part": "p0501", "word": 1, "said": "patterns", "by": "hand", "lead": 0.1, "at": 0.061}, "length": 0.25, "ease": "eout", "moment": "memhi", "by": "hand"}
-{"id": "mopen", "target": "memcore", "verb": "drive", "channel": "mopen", "from": 0, "to": 1, "start": {"with": "memhi", "offset": 0.3}, "length": 1.8, "ease": "linear", "moment": "mopen", "by": "hand"}
-{"id": "cpuhi", "target": "memcore", "verb": "drive", "channel": "cpuhi", "from": 0, "to": 1, "start": {"part": "p0501", "word": 11, "said": "processor.", "by": "hand", "lead": 0.1, "at": 2.738}, "length": 0.3, "ease": "eout", "moment": "cpuhi", "by": "hand"}
-{"id": "copen", "target": "memcore", "verb": "drive", "channel": "copen", "from": 0, "to": 1, "start": {"with": "cpuhi", "offset": 0.2}, "length": 2.45, "ease": "linear", "moment": "copen", "by": "hand"}
-{"id": "g-in", "target": "gates", "verb": "keys", "channel": "at.a", "keys": [[0, 0], [1, 1]], "start": {"with": "copen", "offset": 1.75}, "length": 0.25, "moment": "g-in", "by": "hand"}
-{"id": "g-y", "target": "gates", "verb": "keys", "channel": "at.y", "keys": [[0, 18.5], [0.214, 16.1], [0.5, 13.3], [0.786, 12.3], [1, 12]], "start": {"with": "copen", "offset": 1.75}, "length": 0.7, "moment": "g-y", "by": "hand"}
-{"id": "g-build", "target": "gates", "verb": "drive", "channel": "build", "from": 0, "to": 1, "start": {"with": "copen", "offset": 1.75}, "length": 0.8, "ease": "eout", "moment": "g-build", "by": "hand"}
-{"id": "cam-mem", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, [850, 0, 860, 8, 42, 3080, 14]], [0.25, [855.38, 0, 861.5, 7.81, 42.5, 3088.75, 14], "ein"], [0.75, [887.63, 0, 870.5, 6.69, 45.5, 3141.25, 14], "linear"], [1, [893, 0, 872, 6.5, 46, 3150, 14], "eout"]], "start": {"with": "mopen", "offset": 0}, "length": 1.9, "moment": "cam-mem", "by": "hand"}
-{"id": "cam-out", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, [893, 0, 872, 6.5, 46, 3150, 14]], [0.25, [904.5, 0, 873, 6.19, 46.75, 3218.75, 14], "ein"], [0.75, [973.5, 0, 879, 4.31, 51.25, 3631.25, 14], "linear"], [1, [985, 0, 880, 4, 52, 3700, 14], "eout"]], "start": {"with": "copen", "offset": 0}, "length": 2.45, "moment": "cam-out", "by": "hand"}
-{"id": "l1-0", "target": "memcore", "verb": "drive", "channel": "step", "from": 0, "to": 1, "start": {"part": "p0502", "word": 2, "said": "fetches", "by": "hand", "lead": 0.15, "at": 5.095}, "length": 0.65, "ease": "linear", "moment": "l1-0", "by": "hand"}
-{"id": "l1-1", "target": "memcore", "verb": "drive", "channel": "step", "from": 1, "to": 2, "start": {"part": "p0502", "word": 3, "said": "one", "by": "hand", "lead": 0, "at": 5.707}, "length": 0.85, "ease": "linear", "moment": "l1-1", "by": "hand"}
-{"id": "l1-2", "target": "memcore", "verb": "drive", "channel": "step", "from": 2, "to": 3, "start": {"part": "p0502", "word": 5, "said": "does", "by": "hand", "lead": 0.05, "at": 6.479}, "length": 0.8, "ease": "linear", "moment": "l1-2", "by": "hand"}
-{"id": "l1-3", "target": "memcore", "verb": "drive", "channel": "step", "from": 3, "to": 4, "start": {"part": "p0502", "word": 9, "said": "say,", "by": "hand", "lead": 0.1, "at": 7.212}, "length": 0.8, "ease": "linear", "moment": "l1-3", "by": "hand"}
-{"id": "l1-4", "target": "memcore", "verb": "drive", "channel": "step", "from": 4, "to": 5, "start": {"after": "l1-3"}, "length": 0.85, "ease": "linear", "moment": "l1-4", "by": "hand"}
-{"id": "l1-5", "target": "memcore", "verb": "drive", "channel": "step", "from": 5, "to": 6, "start": {"after": "l1-4"}, "length": 0.5, "ease": "linear", "moment": "l1-5", "by": "hand"}
-{"id": "l2-0", "target": "memcore", "verb": "drive", "channel": "step", "from": 6, "to": 7, "start": {"after": "l1-5", "gap": 0.15}, "length": 0.55, "ease": "linear", "moment": "l2-0", "by": "hand"}
-{"id": "l2-1", "target": "memcore", "verb": "drive", "channel": "step", "from": 7, "to": 8, "start": {"after": "l2-0"}, "length": 0.6, "ease": "linear", "moment": "l2-1", "by": "hand"}
-{"id": "l2-2", "target": "memcore", "verb": "drive", "channel": "step", "from": 8, "to": 9, "start": {"after": "l2-1"}, "length": 0.45, "ease": "linear", "moment": "l2-2", "by": "hand"}
-{"id": "l2-3", "target": "memcore", "verb": "drive", "channel": "step", "from": 9, "to": 10, "start": {"after": "l2-2", "gap": 0.75}, "length": 0.8, "ease": "linear", "moment": "l2-3", "by": "hand"}
-{"id": "g-a", "target": "gates", "verb": "drive", "channel": "a", "from": 41, "to": 41, "start": {"after": "l2-3"}, "length": 0.01, "ease": "linear", "moment": "g-a", "by": "hand"}
-{"id": "g-b", "target": "gates", "verb": "drive", "channel": "b", "from": 1, "to": 1, "start": {"after": "l2-3"}, "length": 0.01, "ease": "linear", "moment": "g-b", "by": "hand"}
-{"id": "g-tags-in", "target": "gates", "verb": "drive", "channel": "tags", "from": 0, "to": 1, "start": {"with": "g-a"}, "length": 0.3, "ease": "eout", "moment": "g-tags-in", "by": "hand"}
-{"id": "g-path", "target": "gates", "verb": "drive", "channel": "path", "from": 0, "to": 3, "start": {"after": "l2-3"}, "length": 0.45, "ease": "linear", "moment": "g-path", "by": "hand"}
-{"id": "g-res", "target": "gates", "verb": "drive", "channel": "res", "from": 42, "to": 42, "start": {"after": "g-path"}, "length": 0.01, "ease": "linear", "moment": "g-res", "by": "hand"}
-{"id": "l2-4", "target": "memcore", "verb": "drive", "channel": "step", "from": 10, "to": 11, "start": {"after": "g-path", "gap": 0.15}, "length": 0.8, "ease": "linear", "moment": "l2-4", "by": "hand"}
-{"id": "l2-5", "target": "memcore", "verb": "drive", "channel": "step", "from": 11, "to": 12, "start": {"after": "l2-4"}, "length": 0.45, "ease": "linear", "moment": "l2-5", "by": "hand"}
-{"id": "g-tags-out", "target": "gates", "verb": "drive", "channel": "tags", "from": 1, "to": 0, "start": {"with": "l2-4", "offset": 0.56}, "length": 0.3, "ease": "ein", "moment": "g-tags-out", "by": "hand"}
-{"id": "g-dark", "target": "gates", "verb": "drive", "channel": "lit", "from": 1, "to": 0, "start": {"with": "l2-4", "offset": 0.56}, "length": 0.5, "ease": "eio", "moment": "g-dark", "by": "hand"}
-{"id": "g-a1", "target": "gates", "verb": "drive", "channel": "a", "from": -1, "to": -1, "start": {"after": "g-tags-out"}, "length": 0.01, "ease": "linear", "moment": "g-a1", "by": "hand"}
-{"id": "g-b1", "target": "gates", "verb": "drive", "channel": "b", "from": -1, "to": -1, "start": {"after": "g-tags-out"}, "length": 0.01, "ease": "linear", "moment": "g-b1", "by": "hand"}
-{"id": "l3-0", "target": "memcore", "verb": "drive", "channel": "step", "from": 12, "to": 13, "start": {"part": "p0503", "word": 0, "said": "Fetch,", "by": "hand", "lead": 0.1, "at": 14.439}, "length": 0.6, "ease": "linear", "moment": "l3-0", "by": "hand"}
-{"id": "l3-1", "target": "memcore", "verb": "drive", "channel": "step", "from": 13, "to": 14, "start": {"after": "l3-0"}, "length": 0.7, "ease": "linear", "moment": "l3-1", "by": "hand"}
-{"id": "l3-2", "target": "memcore", "verb": "drive", "channel": "step", "from": 14, "to": 15, "start": {"after": "l3-1"}, "length": 0.5, "ease": "linear", "moment": "l3-2", "by": "hand"}
-{"id": "l3-3", "target": "memcore", "verb": "drive", "channel": "step", "from": 15, "to": 16, "start": {"after": "l3-2"}, "length": 0.85, "ease": "linear", "moment": "l3-3", "by": "hand"}
-{"id": "l3-4", "target": "memcore", "verb": "drive", "channel": "step", "from": 16, "to": 17, "start": {"after": "l3-3"}, "length": 0.95, "ease": "linear", "moment": "l3-4", "by": "hand"}
-{"id": "l3-5", "target": "memcore", "verb": "drive", "channel": "step", "from": 17, "to": 18, "start": {"after": "l3-4"}, "length": 0.6, "ease": "linear", "moment": "l3-5", "by": "hand"}
-{"id": "cam-in", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, [985, 0, 880, 4, 52, 3700, 14]], [0.25, [1013.13, 0, 887.5, 4, 52, 3475, 14], "ein"], [0.75, [1181.88, 0, 932.5, 4, 52, 2125, 14], "linear"], [1, [1210, 0, 940, 4, 52, 1900, 14], "eout"]], "start": {"with": "l2-2", "offset": 0}, "length": 1.8, "moment": "cam-in", "by": "hand"}
-{"id": "cam-back", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, [1210, 0, 940, 4, 52, 1900, 14]], [0.25, [1181.88, 0, 932.5, 4, 52, 2125, 14], "ein"], [0.75, [1013.13, 0, 887.5, 4, 52, 3475, 14], "linear"], [1, [985, 0, 880, 4, 52, 3700, 14], "eout"]], "start": {"scene": "in-memory", "part": "p0503", "word": 0, "said": "Fetch,", "lead": 0.939, "at": 13.6}, "length": 1.7, "moment": "cam-back", "by": "hand"}
-{"id": "mc-tag-on", "target": "mc-tag", "verb": "drive", "channel": "on", "from": 0, "to": 1, "start": {"part": "p0504", "word": 2, "said": "machine", "by": "hand", "lead": 0.1, "at": 19.397}, "length": 0.5, "ease": "linear", "moment": "mc-tag-on", "by": "hand"}
-{"id": "mc", "target": "memcore", "verb": "drive", "channel": "mc", "from": 0, "to": 1, "start": {"part": "p0504", "word": 2, "said": "machine", "by": "hand", "lead": 0.1, "at": 19.397}, "length": 0.45, "ease": "eout", "moment": "mc", "by": "hand"}
-{"id": "cam-pull", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, [985, 0, 880, 4, 52, 3700, 14]], [0.25, [983.75, 0, 895, 4, 53.25, 3825, 14], "ein"], [0.75, [976.25, 0, 985, 4, 60.75, 4575, 14], "linear"], [1, [975, 0, 1000, 4, 62, 4700, 14], "eout"]], "start": {"part": "p0505", "word": 0, "said": "Every", "by": "hand", "lead": 0.05, "at": 21.154}, "length": 2.8, "moment": "cam-pull", "by": "hand"}
-{"id": "many", "target": "memcore", "verb": "drive", "channel": "many", "from": 0, "to": 1, "start": {"part": "p0505", "word": 0, "said": "Every", "by": "hand", "lead": 0, "at": 21.204}, "length": 2.8, "ease": "ein", "moment": "many", "by": "hand"}
-{"id": "g-cpu", "target": "gates", "verb": "drive", "channel": "cpu", "from": 1, "to": 1, "start": {"at": 0}, "length": 0.01, "ease": "linear", "by": "hand"}
+{"id":"s-pstand","target":"phone","verb":"drive","channel":"stand","from":0,"to":0.14169448840939103,"start":{"at":0},"length":5.5,"ease":"eio","moment":"setup","by":"hand"}
+{"id":"s-pcount","target":"phone","verb":"drive","channel":"count","from":42,"to":42,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"s-pliked","target":"phone","verb":"drive","channel":"liked","from":1,"to":1,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"s-pripple","target":"phone","verb":"drive","channel":"ripple","from":1,"to":1,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"s-tswift","target":"t-swift","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"s-tc","target":"t-c","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"s-tasm","target":"t-asm","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"s-go","target":"dc-go","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"s-sql","target":"dc-sql","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"s-py","target":"dc-py","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"s-mctag","target":"mc-tag","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"s-tbuilt","target":"tower","verb":"drive","channel":"built","from":1.1966666666666665,"to":1.1966666666666665,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"s-tgpu","target":"tower","verb":"drive","channel":"gpu","from":0,"to":0,"start":{"at":0},"length":0.01,"moment":"setup","by":"hand"}
+{"id":"p-settle","target":"phone","verb":"keys","channel":"at.y","keys":[[0,141],[1,97.19282488888871,"eio"]],"start":{"at":0},"length":5.5,"moment":"setup","by":"hand"}
+{"id":"rest-memhi","target":"memcore","verb":"drive","channel":"memhi","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"rest-memhi","by":"hand"}
+{"id":"rest-cpuhi","target":"memcore","verb":"drive","channel":"cpuhi","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"rest-cpuhi","by":"hand"}
+{"id":"rest-mopen","target":"memcore","verb":"drive","channel":"mopen","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"rest-mopen","by":"hand"}
+{"id":"rest-copen","target":"memcore","verb":"drive","channel":"copen","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"rest-copen","by":"hand"}
+{"id":"rest-step","target":"memcore","verb":"drive","channel":"step","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"rest-step","by":"hand"}
+{"id":"rest-mc","target":"memcore","verb":"drive","channel":"mc","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"rest-mc","by":"hand"}
+{"id":"rest-many","target":"memcore","verb":"drive","channel":"many","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"rest-many","by":"hand"}
+{"id":"g-build0","target":"gates","verb":"drive","channel":"build","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"g-build0","by":"hand"}
+{"id":"g-op","target":"gates","verb":"drive","channel":"op","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"g-op","by":"hand"}
+{"id":"g-pat","target":"gates","verb":"drive","channel":"pat","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"g-pat","by":"hand"}
+{"id":"g-rattle","target":"gates","verb":"drive","channel":"rattle","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"g-rattle","by":"hand"}
+{"id":"g-a0","target":"gates","verb":"drive","channel":"a","from":-1,"to":-1,"start":{"at":0},"length":0.01,"ease":"linear","moment":"g-a0","by":"hand"}
+{"id":"g-b0","target":"gates","verb":"drive","channel":"b","from":-1,"to":-1,"start":{"at":0},"length":0.01,"ease":"linear","moment":"g-b0","by":"hand"}
+{"id":"g-res0","target":"gates","verb":"drive","channel":"res","from":-1,"to":-1,"start":{"at":0},"length":0.01,"ease":"linear","moment":"g-res0","by":"hand"}
+{"id":"g-path0","target":"gates","verb":"drive","channel":"path","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"g-path0","by":"hand"}
+{"id":"g-flip","target":"gates","verb":"drive","channel":"flip","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"g-flip","by":"hand"}
+{"id":"g-tags0","target":"gates","verb":"drive","channel":"tags","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"g-tags0","by":"hand"}
+{"id":"g-lit0","target":"gates","verb":"drive","channel":"lit","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","moment":"g-lit0","by":"hand"}
+{"id":"memhi","target":"memcore","verb":"drive","channel":"memhi","from":0,"to":1,"start":{"part":"p0501","word":1,"said":"patterns","by":"hand","lead":0.1,"at":0.081},"length":0.25,"ease":"eout","moment":"memhi","by":"hand"}
+{"id":"mopen","target":"memcore","verb":"drive","channel":"mopen","from":0,"to":1,"start":{"with":"memhi","offset":0.3},"length":1.8,"ease":"linear","moment":"mopen","by":"hand"}
+{"id":"cpuhi","target":"memcore","verb":"drive","channel":"cpuhi","from":0,"to":1,"start":{"part":"p0501","word":11,"said":"processor.","by":"hand","lead":0.1,"at":2.628},"length":0.3,"ease":"eout","moment":"cpuhi","by":"hand"}
+{"id":"copen","target":"memcore","verb":"drive","channel":"copen","from":0,"to":1,"start":{"with":"cpuhi","offset":0.2},"length":2.45,"ease":"linear","moment":"copen","by":"hand"}
+{"id":"g-in","target":"gates","verb":"keys","channel":"at.a","keys":[[0,0],[1,1]],"start":{"with":"copen","offset":1.75},"length":0.25,"moment":"g-in","by":"hand"}
+{"id":"g-y","target":"gates","verb":"keys","channel":"at.y","keys":[[0,18.5],[0.214,16.1],[0.5,13.3],[0.786,12.3],[1,12]],"start":{"with":"copen","offset":1.75},"length":0.7,"moment":"g-y","by":"hand"}
+{"id":"g-build","target":"gates","verb":"drive","channel":"build","from":0,"to":1,"start":{"with":"copen","offset":1.75},"length":0.8,"ease":"eout","moment":"g-build","by":"hand"}
+{"id":"cam-mem","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[850,0,860,8,42,3080,14]],[0.25,[855.38,0,861.5,7.81,42.5,3088.75,14],"ein"],[0.75,[887.63,0,870.5,6.69,45.5,3141.25,14],"linear"],[1,[893,0,872,6.5,46,3150,14],"eout"]],"start":{"with":"mopen","offset":0},"length":1.9,"moment":"cam-mem","by":"hand"}
+{"id":"cam-out","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[893,0,872,6.5,46,3150,14]],[0.25,[904.5,0,873,6.19,46.75,3218.75,14],"ein"],[0.75,[973.5,0,879,4.31,51.25,3631.25,14],"linear"],[1,[985,0,880,4,52,3700,14],"eout"]],"start":{"with":"copen","offset":0},"length":2.45,"moment":"cam-out","by":"hand"}
+{"id":"l1-0","target":"memcore","verb":"drive","channel":"step","from":0,"to":1,"start":{"part":"p0502","word":2,"said":"fetches","lead":0.1,"at":5.134},"length":0.55,"ease":"linear","moment":"l1-0","by":"hand"}
+{"id":"l1-1","target":"memcore","verb":"drive","channel":"step","from":1,"to":2,"start":{"part":"p0502","word":4,"said":"row,","lead":0,"at":5.977},"length":1.15,"ease":"linear","moment":"l1-1","by":"hand"}
+{"id":"l1-2","target":"memcore","verb":"drive","channel":"step","from":2,"to":3,"start":{"part":"p0502","word":8,"said":"switches","lead":0,"at":7.243},"length":0.6,"ease":"linear","moment":"l1-2","by":"hand"}
+{"id":"l1-3","target":"memcore","verb":"drive","channel":"step","from":3,"to":4,"start":{"after":"l1-2","gap":0},"length":0.55,"ease":"linear","moment":"l1-3","by":"hand"}
+{"id":"l1-4","target":"memcore","verb":"drive","channel":"step","from":4,"to":5,"start":{"after":"l1-3","gap":0},"length":0.7,"ease":"linear","moment":"l1-4","by":"hand"}
+{"id":"l1-5","target":"memcore","verb":"drive","channel":"step","from":5,"to":6,"start":{"part":"p0502","word":14,"said":"next.","lead":0,"at":9.172},"length":0.45,"ease":"linear","moment":"l1-5","by":"hand"}
+{"id":"l2-0","target":"memcore","verb":"drive","channel":"step","from":6,"to":7,"start":{"after":"l1-5","gap":0},"length":0.45,"ease":"linear","moment":"l2-0","by":"hand"}
+{"id":"l2-1","target":"memcore","verb":"drive","channel":"step","from":7,"to":8,"start":{"after":"l2-0"},"length":0.4,"ease":"linear","moment":"l2-1","by":"hand"}
+{"id":"l2-2","target":"memcore","verb":"drive","channel":"step","from":8,"to":9,"start":{"after":"l2-1"},"length":0.4,"ease":"linear","moment":"l2-2","by":"hand"}
+{"id":"l2-3","target":"memcore","verb":"drive","channel":"step","from":9,"to":10,"start":{"after":"l2-2","gap":0.1},"length":0.5,"ease":"linear","moment":"l2-3","by":"hand"}
+{"id":"g-set-lit","target":"gates","verb":"drive","channel":"lit","from":0,"to":1,"start":{"with":"l2-1"},"length":0.25,"ease":"eout","moment":"g-set","by":"hand"}
+{"id":"g-set","target":"gates","verb":"drive","channel":"hand","from":0.001,"to":1,"start":{"with":"l2-1"},"length":1.4,"ease":"linear","moment":"g-set","by":"hand"}
+{"id":"g-a","target":"gates","verb":"drive","channel":"a","from":41,"to":41,"start":{"after":"l2-3"},"length":0.01,"ease":"linear","moment":"g-a","by":"hand"}
+{"id":"g-b","target":"gates","verb":"drive","channel":"b","from":1,"to":1,"start":{"after":"l2-3"},"length":0.01,"ease":"linear","moment":"g-b","by":"hand"}
+{"id":"g-tags-in","target":"gates","verb":"drive","channel":"tags","from":0,"to":1,"start":{"with":"g-a"},"length":0.3,"ease":"eout","moment":"g-tags-in","by":"hand"}
+{"id":"g-path","target":"gates","verb":"drive","channel":"path","from":0,"to":3,"start":{"after":"l2-3"},"length":0.3,"ease":"linear","moment":"g-path","by":"hand"}
+{"id":"g-res","target":"gates","verb":"drive","channel":"res","from":42,"to":42,"start":{"after":"g-path"},"length":0.01,"ease":"linear","moment":"g-res","by":"hand"}
+{"id":"l2-4","target":"memcore","verb":"drive","channel":"step","from":10,"to":11,"start":{"after":"g-res","gap":0.05},"length":0.45,"ease":"linear","moment":"l2-4","by":"hand"}
+{"id":"l2-5","target":"memcore","verb":"drive","channel":"step","from":11,"to":12,"start":{"after":"l2-4","gap":0.05},"length":0.4,"ease":"linear","moment":"l2-5","by":"hand"}
+{"id":"g-tags-out","target":"gates","verb":"drive","channel":"tags","from":1,"to":0,"start":{"after":"g-res","gap":0.3},"length":0.3,"ease":"ein","moment":"g-tags-out","by":"hand"}
+{"id":"g-dark","target":"gates","verb":"drive","channel":"lit","from":1,"to":0,"start":{"after":"g-res","gap":0.3},"length":0.5,"ease":"eio","moment":"g-dark","by":"hand"}
+{"id":"g-a1","target":"gates","verb":"drive","channel":"a","from":-1,"to":-1,"start":{"after":"g-tags-out"},"length":0.01,"ease":"linear","moment":"g-a1","by":"hand"}
+{"id":"g-b1","target":"gates","verb":"drive","channel":"b","from":-1,"to":-1,"start":{"after":"g-tags-out"},"length":0.01,"ease":"linear","moment":"g-b1","by":"hand"}
+{"id":"l3-0","target":"memcore","verb":"drive","channel":"step","from":12,"to":13,"start":{"part":"p0503","word":0,"said":"Fetch,","lead":0,"at":12.815},"length":0.3,"ease":"linear","moment":"l3-0","by":"hand"}
+{"id":"l3-1","target":"memcore","verb":"drive","channel":"step","from":13,"to":14,"start":{"after":"l3-0","gap":0},"length":0.3,"ease":"linear","moment":"l3-1","by":"hand"}
+{"id":"l3-2","target":"memcore","verb":"drive","channel":"step","from":14,"to":15,"start":{"part":"p0503","word":1,"said":"run,","lead":0,"at":13.54},"length":0.25,"ease":"linear","moment":"l3-2","by":"hand"}
+{"id":"l3-3","target":"memcore","verb":"drive","channel":"step","from":15,"to":16,"start":{"after":"l3-2","gap":0},"length":0.3,"ease":"linear","moment":"l3-3","by":"hand"}
+{"id":"l3-4","target":"memcore","verb":"drive","channel":"step","from":16,"to":17,"start":{"after":"l3-3","gap":0},"length":0.45,"ease":"linear","moment":"l3-4","by":"hand"}
+{"id":"mc-tag-on","target":"mc-tag","verb":"drive","channel":"on","from":0,"to":1,"start":{"part":"p0504","word":2,"said":"machine","by":"hand","lead":0.1,"at":15.877},"length":0.5,"ease":"linear","moment":"mc-tag-on","by":"hand"}
+{"id":"mc","target":"memcore","verb":"drive","channel":"mc","from":0,"to":1,"start":{"part":"p0504","word":2,"said":"machine","by":"hand","lead":0.1,"at":15.877},"length":0.45,"ease":"eout","moment":"mc","by":"hand"}
+{"id":"cam-pull","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[975,0,1000,4,62,4700,14],"eio"]],"start":{"part":"p0505","word":0,"said":"Every","by":"hand","lead":0.05,"at":17.158},"length":2.8,"moment":"cam-pull","by":"hand"}
+{"id":"tail","target":"memcore","verb":"drive","channel":"tail","from":0,"to":1,"start":{"part":"p0505","word":0,"said":"Every","by":"hand","lead":0,"at":17.208},"length":2.8,"ease":"linear","by":"hand"}
+{"id":"g-cpu","target":"gates","verb":"drive","channel":"cpu","from":1,"to":1,"start":{"at":0},"length":0.01,"ease":"linear","by":"hand"}
+{"id":"p5-count","target":"phone5","verb":"drive","channel":"count","from":42,"to":42,"start":{"at":0},"length":0.01,"ease":"linear","moment":"setup","by":"hand"}
+{"id":"p5-liked","target":"phone5","verb":"drive","channel":"liked","from":1,"to":1,"start":{"at":0},"length":0.01,"ease":"linear","moment":"setup","by":"hand"}
+{"id":"p5-grow","target":"phone5","verb":"keys","channel":"at.sc","keys":[[0,0.001],[1,2.6,"eout"]],"start":{"part":"p0504","word":3,"said":"code.","lead":-0.35,"at":16.753},"length":0.7,"by":"hand"}
+{"id":"l3-6","target":"memcore","verb":"drive","channel":"step","from":17,"to":18,"start":{"after":"l3-4","gap":0},"length":0.35,"ease":"linear","by":"hand"}
+{"id":"p5-fade","target":"phone5","verb":"keys","channel":"at.a","keys":[[0,0],[0.6,1,"eout"],[1,1]],"start":{"with":"p5-grow"},"length":0.7}
+{"id":"tf-0","target":"tag-fetch","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","by":"hand"}
+{"id":"td-0","target":"tag-do","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","by":"hand"}
+{"id":"tn-0","target":"tag-next","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.01,"ease":"linear","by":"hand"}
+{"id":"tf-on","target":"tag-fetch","verb":"drive","channel":"on","from":0,"to":1,"start":{"part":"p0502","word":2,"said":"fetches","lead":0.1,"at":5.134},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"td-on","target":"tag-do","verb":"drive","channel":"on","from":0,"to":1,"start":{"part":"p0502","word":5,"said":"does","lead":0.05,"at":6.65},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"tn-on","target":"tag-next","verb":"drive","channel":"on","from":0,"to":1,"start":{"part":"p0502","word":14,"said":"next.","lead":0.05,"at":9.122},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"tf-run","target":"tag-fetch","verb":"drive","channel":"run","from":0,"to":1,"start":{"part":"p0503","word":0,"said":"Fetch,","lead":0,"at":12.815},"length":0.5,"ease":"linear","by":"hand"}
+{"id":"td-run","target":"tag-do","verb":"drive","channel":"run","from":0,"to":1,"start":{"part":"p0503","word":1,"said":"run,","lead":0,"at":13.54},"length":0.5,"ease":"linear","by":"hand"}
+{"id":"tn-run","target":"tag-next","verb":"drive","channel":"run","from":0,"to":1,"start":{"part":"p0503","word":2,"said":"next.","lead":0,"at":14.204},"length":0.5,"ease":"linear","by":"hand"}
+{"id":"tf-off","target":"tag-fetch","verb":"drive","channel":"on","from":1,"to":0,"start":{"part":"p0504","word":0,"said":"This","lead":0,"at":15.408},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"td-off","target":"tag-do","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"tf-off"},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"tn-off","target":"tag-next","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"tf-off"},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"cam-push","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[985,0,885,4,52,3250,14],"eio"]],"start":{"part":"p0503","word":0,"said":"Fetch,","lead":0.05,"at":12.765},"length":1.8,"by":"hand"}
+{"id":"tags-hide-f","target":"tag-fetch","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"l2-0"},"length":0.3,"ease":"eio","by":"hand"}
+{"id":"tags-hide-d","target":"tag-do","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"l2-0"},"length":0.3,"ease":"eio","by":"hand"}
+{"id":"tags-hide-n","target":"tag-next","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"l2-0"},"length":0.3,"ease":"eio","by":"hand"}
+{"id":"tf-pop","target":"tag-fetch","verb":"drive","channel":"on","from":0,"to":1,"start":{"part":"p0503","word":0,"said":"Fetch,","lead":0,"at":12.815},"length":0.2,"ease":"eio","by":"hand"}
+{"id":"td-pop","target":"tag-do","verb":"drive","channel":"on","from":0,"to":1,"start":{"part":"p0503","word":1,"said":"run,","lead":0,"at":13.54},"length":0.2,"ease":"eio","by":"hand"}
+{"id":"tn-pop","target":"tag-next","verb":"drive","channel":"on","from":0,"to":1,"start":{"part":"p0503","word":2,"said":"next.","lead":0,"at":14.204},"length":0.2,"ease":"eio","by":"hand"}
+{"id":"pat-row","target":"memcore","verb":"keys","channel":"hirow","keys":[[0,-1],[0.2,0],[0.75,0],[1,-1]],"start":{"with":"mopen","offset":1.3},"length":1.6,"by":"hand"}
+{"id":"ll-off","target":"likelink","verb":"drive","channel":"draw","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"ll-draw","target":"likelink","verb":"drive","channel":"draw","from":0,"to":1,"start":{"part":"p0505","word":4,"said":"phone","lead":0,"at":18.03},"length":0.8,"ease":"eio","by":"hand"}

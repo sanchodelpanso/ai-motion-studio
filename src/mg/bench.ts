@@ -82,9 +82,11 @@ export function placeBox(c: CanvasRenderingContext2D, box: [number, number, numb
   const [bx, by, bw, bh] = box, k = Math.min(2.5, (W * .8) / Math.max(1, bw), (H * .8) / Math.max(1, bh));
   c.translate(W / 2 - (bx + bw / 2) * k, H / 2 - (by + bh / 2) * k); c.scale(k, k);
 }
+/** A component's channels at rest: each at its default, and `in` (its entrance) all the way in. */
+export const restOf = (def: ComponentDef): Record<string, number> => Object.fromEntries(Object.entries(def.channels).map(([k, s]) => [k, k === 'in' ? 1 : s.default]));
 /** A component's sweep: at rest, then each channel from 0 to 1 (a number channel to 2), `steps` frames each. */
 export function sweep(def: ComponentDef, steps = 30): { label: string; ch: Record<string, number> }[] {
-  const rest = Object.fromEntries(Object.entries(def.channels).map(([k, s]) => [k, k === 'in' ? 1 : s.default]));
+  const rest = restOf(def);
   return [
     ...Array.from({ length: steps }, () => ({ label: 'at rest', ch: rest })),
     ...Object.entries(def.channels).flatMap(([k, s]) => Array.from({ length: steps }, (_, i) => {

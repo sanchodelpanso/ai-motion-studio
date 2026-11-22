@@ -20,6 +20,9 @@ function build(p) {
   const gives = String(p.gives || '').toUpperCase(), costs = String(p.costs || '').toUpperCase();
   // (chapter 5) a floor's languages as a row of their logos after the name (the managed card: Java, C#, Kotlin, Go, Swift)
   const logos = Array.isArray(p.logos) ? p.logos.map(String) : [];
+  // (comment 698) a stat card: the number large, its claim in two lines beside it, the sources as a line of logos under a hairline
+  // (claim: [line, line]; src: [[logo id, width in heights, name or ''], …]); no × and no row of ticks
+  const claim = Array.isArray(p.claim) ? p.claim.map(t => String(t).toUpperCase()) : [], src = Array.isArray(p.src) ? p.src : [];
   // the card's measures in its units: the name's size (TS), the lines' size, the padding
   // (comment 345) its two lines read at 400 px: nearly the name's size
   const TS = d * .2, LS = d * .165, PAD = d * .13, LH = d * .24;
@@ -28,6 +31,27 @@ function build(p) {
     s = s || {};
     // measured clear, so the box fits its widest line
     const mw = (t, z) => (t ? txt(c, t, 0, -999, z, { font: 'cond', weight: 500, col: 'rgba(0,0,0,0)', track: .02 }) : 0);
+    if (claim.length) {
+      // (sized from fixed units, not from d, so the canvas can hug the card: d is the canvas height, px sets the scale)
+      const NS = 28, CS = 13.2, CL = 14.8, SH = 11, SS = 11, gp = 5.7, padY = 7.3, PAD = 10.4;
+      const m2 = (t, z, wt) => txt(c, t, 0, -999, z, { font: 'cond', weight: wt, col: 'rgba(0,0,0,0)', track: .02 });
+      const nw = m2(name, NS, 700), cwid = Math.max(...claim.map(t => m2(t, CS, 600)));
+      const sw = src.map(q => SH * (Number(q[1]) || 1) + (q[2] ? gp * .7 + m2(String(q[2]).toUpperCase(), SS, 600) : 0)), dot = SS * .55 + gp * 1.6;
+      const srcW = sw.reduce((a, b) => a + b, 0) + dot * Math.max(0, src.length - 1);
+      const bw2 = Math.min(cw - 1, Math.max(nw + gp * 1.6 + cwid, srcW) + 2 * PAD), bh2 = padY + claim.length * CL + gp * .9 + SH * 1.3 + padY, xa = (cw - bw2) / 2, ya = (cd - bh2) / 2;
+      box.w = bw2; box.h = bh2;
+      tagLabel(c, xa, ya, bw2, bh2, {});
+      const yc = ya + padY + claim.length * CL / 2;
+      txt(c, name, xa + PAD, yc + NS * .03, NS, { font: 'cond', weight: 700, col: TAG_INK, base: 'middle', track: .01 });
+      claim.forEach((t, i) => txt(c, t, xa + PAD + nw + gp * 1.6, ya + padY + CL * (i + .5), CS, { font: 'cond', weight: 600, col: TAG_INK, base: 'middle', track: .02 }));
+      const yl = ya + padY + claim.length * CL + gp * .45;
+      c.save(); c.strokeStyle = P.inkFaint; c.lineWidth = .7; c.beginPath(); c.moveTo(xa + PAD, yl); c.lineTo(xa + bw2 - PAD, yl); c.stroke(); c.restore();
+      let sx = xa + PAD; const sy = yl + gp * .45 + SH * .65;
+      src.forEach((q, i) => { const lw2 = SH * (Number(q[1]) || 1); logo(c, String(q[0]), sx, sy - SH / 2, lw2, SH); sx += lw2;
+        if (q[2]) { sx += gp * .7; txt(c, String(q[2]).toUpperCase(), sx, sy + SS * .04, SS, { font: 'cond', weight: 600, col: P.inkSoft, base: 'middle', track: .03 }); sx += m2(String(q[2]).toUpperCase(), SS, 600); }
+        if (i < src.length - 1) { c.save(); c.fillStyle = P.inkSoft; c.beginPath(); c.arc(sx + dot / 2, sy, 1.7, 0, 7); c.fill(); c.restore(); sx += dot; } });
+      return;
+    }
     const hasLogo = !!id, LW = LH * (Number(p.lw) || 1), LG = LH * 1.05, row1 = (hasLogo ? LW + PAD * .6 : 0) + mw(name, TS) + (logos.length ? PAD * .7 + logos.length * LG + (logos.length - 1) * PAD * .35 : 0), mark = LS * 1.4;
     const inner = Math.max(row1, mark + mw(gives, LS), mark + mw(costs, LS));
     const bw = Math.min(cw - 1, inner + 2 * PAD), bh = (gives ? 1 : .8) * (cd - 2), x0 = (cw - bw) / 2, y0 = (cd - bh) / 2;
@@ -84,6 +108,8 @@ function build(p) {
     const rg = Math.max(0, Math.min(1, (U.f - .6) / .4)); U.end.position.copy(to); U.end.quaternion.copy(cam.quaternion); U.end.scale.setScalar(Math.max(.001, 4.4 / pu * rg)); U.end.updateMatrixWorld(); U.end.visible = rg > .01;
   };
   for (const m of [body, U.l2, U.end]) if (m) m.onBeforeRender = (r, sc, cam) => sync(cam);
+  // (its face is placed in sync, after culling: never culled on its stale place, so it slides in with the camera, comment 583 round)
+  for (const m of [body, U.l2, U.end]) if (m) m.frustumCulled = false;
   g.userData = U;
   return g;
 }

@@ -29,7 +29,7 @@ function build(p) {
   for (let k = 0; k < 6; k++) parts.push([-150 + k * 50, -206, 1, k % 3 === 0 ? 1 : 0]);
   for (let k = 0; k < 10; k++) parts.push([500 + (k % 2) * 40, 120 + (k >> 1) * 25, 0, (k >> 1) % 2]);
   for (let k = 0; k < 6; k++) parts.push([-150 + k * 52, 180, 0, (k + 1) % 2]);
-  const bodyM = new THREE.InstancedMesh(__shared('msmdB', () => new THREE.BoxGeometry(10, 3.6, 5.4)), mat('#ffffff').clone(), parts.length);
+  const bodyM = new THREE.InstancedMesh(__shared('msmdB', () => new THREE.BoxGeometry(10, 3.6, 5.4)), mat(P.crease).clone(), parts.length);
   const endM = new THREE.InstancedMesh(__shared('msmdE', () => new THREE.BoxGeometry(2.4, 4, 5.8)), pinMat().clone(), parts.length * 2);
   const po = new THREE.Object3D(), cR = new THREE.Color(K.SMDR), cC = new THREE.Color(K.SMDC);
   parts.forEach(([x, z, r, kind], i) => {
@@ -49,12 +49,12 @@ function build(p) {
   pads.forEach(([x, z], i) => { pp.position.set(x, 10.6, z); pp.updateMatrix(); padM.setMatrixAt(i, pp.matrix); }); U.socBase.add(padM);
   U.die = new THREE.Group(); U.die.position.y = 8; soc.add(U.die);
   U.die.add(rbox(132, 6, 96, K.DIE, { r: 3, side: K.DIES }));
-  const dt = ink(130, 94, (c, W, H) => { c.fillStyle = '#3b4346'; [[6, 6, 50, 40], [62, 6, 30, 18], [98, 6, 26, 18], [62, 28, 62, 18], [6, 52, 118, 36]].forEach(r => c.fillRect(...r)); c.fillStyle = '#b89a5e'; for (let x = 3; x < W - 2; x += 4) { c.fillRect(x, 1, 2, 2); c.fillRect(x, H - 3, 2, 2); } }, { ppu: 6, lit: false, state: 1 }); dt.position.y = 6.15; U.die.add(dt);
+  const dt = ink(130, 94, (c, W, H) => { c.fillStyle = P.serverSide; [[6, 6, 50, 40], [62, 6, 30, 18], [98, 6, 26, 18], [62, 28, 62, 18], [6, 52, 118, 36]].forEach(r => c.fillRect(...r)); c.fillStyle = '#b89a5e'; for (let x = 3; x < W - 2; x += 4) { c.fillRect(x, 1, 2, 2); c.fillRect(x, H - 3, 2, 2); } }, { ppu: 6, lit: false, state: 1 }); dt.position.y = 6.15; U.die.add(dt);
   U.lid = new THREE.Group(); soc.add(U.lid);
   U.lid.add(rbox(264, 18, 264, K.LID, { r: 8, bevel: 1.2, side: K.LIDS }));
   // its lid: a thin gold rim inset from the edge, the name engraved, a pin-1 mark (comment 227)
   for (const [w, d, x, z] of [[236, 3, 0, -116], [236, 3, 0, 116], [3, 236, -116, 0], [3, 236, 116, 0]]) { const b = box(w, .6, d, K.GOLD); b.material = pinMat(); b.position.set(x, 18, z); U.lid.add(b); }
-  { const t = ink(220, 220, (c, W, H) => { txt(c, 'CPU', W / 2, H * .5, 62, { font: 'cond', weight: 700, col: '#7c8086', align: 'center', base: 'middle', track: .2 });
+  { const t = ink(220, 220, (c, W, H) => { txt(c, 'CPU', W / 2, H * .5, 62, { font: 'cond', weight: 700, col: P.aluDark, align: 'center', base: 'middle', track: .2 });
       // (no spec line under it: unreadable, and no chip codes, the creator's decision; reviewer comments 241, 246)
       c.fillStyle = '#4a4d52'; c.beginPath(); c.moveTo(10, 10); c.lineTo(34, 10); c.lineTo(10, 34); c.closePath(); c.fill(); }, { ppu: 4 });
     t.position.y = 18.1; U.lid.add(t); }
@@ -83,7 +83,7 @@ function build(p) {
   for (const [z0, z1] of [[__mZP, __mZF], [__mZF, __mZD], [__mZD, __mZD + __mBD]]) {
     // (comment 293) blank packages: no print on them; (comment 300) a thin package, so the gull-wing legs of both long sides
     // show from the camera, each reaching the board
-    const ch = qfp(250, 72, 6, 0, null, null, { two: true, pitch: 16 }); ch.position.set(-6, 10, (z0 + z1) / 2 - mz); ch.userData.y = 10; mem.add(ch); U.mchips.push(ch);
+    const ch = qfp(250, 72, 6, 0, null, null, { two: true, pitch: 16, leg: 1.9 }); ch.position.set(-6, 10, (z0 + z1) / 2 - mz); ch.userData.y = 10; mem.add(ch); U.mchips.push(ch);
     ch.traverse(o => { if (o.isMesh) { o.material = (Array.isArray(o.material) ? o.material : [o.material]).map(x => { const c = x.clone(); c.transparent = true; return c; }); if (o.material.length === 1) o.material = o.material[0]; } });
   }
   const pd = __mZD - (__mMEM.z0 + 2);
@@ -105,7 +105,7 @@ function build(p) {
   // (TUNE.smd, a take's own turn: small parts as on a real board, the creator's close-ups, 2026-11-15) two capacitors in
   // the left margin by the last free rows, three under the last row's right end
   if (TUNE.smd) {
-    for (const z of [56, 76]) { const sp = smdPart('cap', TUNE.smdUnit ?? 7); sp.position.set(-616 - mx, 10, z - mz); mem.add(sp); }
+    for (const z of [84, 104]) { const sp = smdPart('cap', TUNE.smdUnit ?? 7); sp.position.set(-616 - mx, 10, z - mz); mem.add(sp); }
     for (let i = 0; i < 3; i++) { const sp = smdPart('cap', TUNE.smdUnit ?? 7); sp.rotation.y = Math.PI / 2; sp.position.set(-236 + i * 16 - mx, 9.4, __mBD / 2 + 10); footG.add(sp); }
   }
   U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop); U.dtop.material.depthWrite = false;
@@ -144,7 +144,7 @@ function build(p) {
   U.xband2 = __mBlock(mw, 10, 1, K.BAND, K.CHS, false, false); U.xband2.material = [pcbSide(1), pcbTop(240, mw, 300)]; U.xband2.visible = false; g.add(U.xband2);
   // (a take that makes the bits glow, TUNE.glowBlue: the list's blue cells glow too, from their own instance colour, and
   // its off cells take the take's colour swap like the rows' cells)
-  let xm = mat('#ffffff');
+  let xm = mat(P.crease);
   if (TUNE.glowBlue) { const gk = TUNE.hotGlow ?? .45; xm = xm.clone(); xm.userData.glowBlue = gk;
     xm.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\n if (vColor.b > .1 && vColor.b > vColor.r * 2.0) totalEmissiveRadiance += vColor.rgb * ' + gk.toFixed(3) + ';\n#endif'); };
     xm.customProgramCacheKey = () => 'xcellsGlow' + gk; }
@@ -156,6 +156,9 @@ function build(p) {
   }
   // (never culled: its bounds are reckoned from the first rows, and scene 8 looks only at the far end of the list)
   tmp.scale.setScalar(1); U.xcells.count = 0; U.xcells.frustumCulled = false; U.insK = 0; g.add(U.xcells);
+  // (comment 658) the run-on rows are the program too: the same name, along their first four rows (0x10–0x13)
+  U.xname = ink(40, 150, (c, W, H) => { c.save(); c.translate(W / 2, H / 2); c.rotate(-Math.PI / 2); txt(c, 'PROGRAM', 0, 1, __mNAME, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle', track: .1 }); c.restore(); }, { ppu: 8, lit: false, state: 1 });
+  U.xname.position.set(-620, 10.4, __mMZ(16) + 51); U.xname.visible = false; U.xname.material.transparent = true; U.xname.material.depthWrite = false; g.add(U.xname);
   U.xnums = __mSTR.map((base, i) => { const m = ink(100, __mNUM * __mRP, __mStripDraw(base), { ppu: i ? 5 : 6, lit: false, state: { n: 0 } }); m.position.set(-550, 10.2, __mMZ(base) - __mRP / 2 + __mNUM * __mRP / 2); m.visible = false; g.add(m); return m; });
   // scene 8: the list's assembly (strips of 30 rows; from row 0x80 on, the tail, which moves when two rows go in there),
   // the two rows inserted (cells and words), the rings, the arrows in the gutter and the dot that runs them
@@ -190,7 +193,7 @@ function build(p) {
     pl('cap', U0 * .7, 566, -49, true); pl('res', U0 * .7, 576, -49, true); }
   const cuG = new THREE.Group(); cuG.position.set(__mCU.x0 + __mCU.w / 2 - cpu.position.x, 12, __mCU.z0 + __mCU.d / 2 - cpu.position.z); cpu.add(cuG);
   // (2026-11-15) its values in pockets cut into it, the memory cells' boxes the other way round: a tape on each floor
-  const cuBox = pocketBox(__mCU.w, 14, __mCU.d, '#232428', { r: 6, side: '#18191b', depth: 5, inset: 2, pockets: __mCUPockets() }); cuG.add(cuBox);
+  const cuBox = pocketBox(__mCU.w, 14, __mCU.d, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets: __mCUPockets() }); cuG.add(cuBox);
   U.pk = {};
   for (const q of __mCUPockets()) U.pk[q.key] = q.key === 'op' ? pocketInk(cuBox, q, __mOpDraw, { gap: 0 }) : pocketInk(cuBox, q, tapeDraw, { gap: 3 });
   const irw = rbox(266, __mPH, 62, K.IRW, { r: 5, bevel: .6 }); irw.position.set(148 + 133 + 2 - __mCU.w / 2, 14, 48 + 31 + 2 - __mCU.d / 2); cuG.add(irw);
@@ -199,12 +202,15 @@ function build(p) {
   U.cutop.material.depthWrite = false;
   U.ir = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mIRX(j) - __mCU.x0 - __mCU.w / 2, 14 + __mPH, __mIRZ - __mCU.z0 - __mCU.d / 2); m.visible = false; cuG.add(m); U.ir.push(m); }
   const rgG = new THREE.Group(); rgG.position.set(__mRG.x0 + __mRG.w / 2 - cpu.position.x, 12, __mRG.z0 + __mRG.d / 2 - cpu.position.z); cpu.add(rgG);
-  const rgBox = pocketBox(__mRG.w, 14, __mRG.d, '#232428', { r: 6, side: '#18191b', depth: 5, inset: 2, pockets: __mRGPockets() }); rgG.add(rgBox);
+  const rgBox = pocketBox(__mRG.w, 14, __mRG.d, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets: __mRGPockets() }); rgG.add(rgBox);
   for (const q of __mRGPockets()) U.pk[q.key] = pocketInk(rgBox, q, tapeDraw, { gap: 3 });
   U.rtop = ink(__mRG.w - 4, __mRG.d - 4, __mRegDraw, { ppu: 8, lit: false, state: null }); U.rtop.position.y = 14.2; rgG.add(U.rtop); U.rtop.material.depthWrite = false;
   // the wires on the die, gold like the buses: they grow with the diagram
   const onDie = (pts) => pts.map(([x, y, z]) => [x - cpu.position.x, y, z - cpu.position.z]);
   for (const w of [__mWD, __mWD2, __mWA, __mWB, __mWR]) __mStrip(cpu, onDie(w), 3);
+  // (comment 659) the opcode lines: gold on the panel, from under the register's first two cells to a stub into each table row
+  { const yT = 26.5; __mStrip(cpu, onDie([[__mIRX(.5), yT, -220], [__mIRX(.5), yT, -228], [446, yT, -228], [446, yT, __mOPZ(3)]]), 2.4);
+    for (let i = 0; i < 4; i++) __mStrip(cpu, onDie([[446, yT, __mOPZ(i)], [456.5, yT, __mOPZ(i)]]), 2.4); }
   // (comment 250, 2026-11-15) off the registers' edge: down the board beside them, onto their face between R0 and R1, into
   // R1 from above at its right end, clear of R1's wires to and from the ALU (they leave its right end at z 52 and 70)
   // (comments 229, 230) the decoder's register field to R1: a short flex ribbon of three traces, from under the field across
@@ -229,7 +235,7 @@ function build(p) {
   U.lit = { a: __mLine(g, [[__mRX, 1.6, __mBUSA], [__mCU.x0, 1.6, __mBUSA]], K.LED, 2.2), d: __mLine(g, [[__mRX, 1.6, __mBUSD], [__mCPU.x0 + 2, 1.6, __mBUSD]], K.LED, 2.2) };
   U.trA = __mPool(g, 6, K.LED, 2.2); U.trD = __mPool(g, 7, K.LED, 2.2);
   U.trX = [__mPool(g, 6, K.LED, 1.9), __mPool(g, 4, K.LED, 1.9), __mPool(g, 6, K.LED, 1.9)];
-  U.wR = __mRod(K.GOLD, 2); g.add(U.wR); U.wA = __mRod('#2c54c6', 2); g.add(U.wA);
+  U.wR = __mRod(K.GOLD, 2); g.add(U.wR); U.wA = __mRod(P.blue, 2); g.add(U.wA);
   // ── things that travel ──
   // (comment 231) an address the control unit asks for travels as a signal: a small glowing dot, not a card
   // the lit paths light the boards for real (2026-11-14): a pool of warm lamps rides along whatever is lit

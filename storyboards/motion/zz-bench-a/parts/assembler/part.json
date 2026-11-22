@@ -1,0 +1,11 @@
+{
+ "$name": "assembler",
+ "code": {"file":"parts/assembler/assembler.js"},
+ "made": {"by":"hand","at":1794437955254},
+ "about": "The assembler as a working thing printed on the paper: a word slides in, its row in a lookup table lights, eight cells come out.",
+ "size": [112,62],
+ "params": {"table":{"kind":"list","default":[]},"words":{"kind":"list","default":["LDR","ADD","STR"]}},
+ "channels": {
+  "run": {"kind":"number","default":0,"about":"0 → n: line i runs over [i, i + 1): word in, row lights, cells out"}
+ }
+}

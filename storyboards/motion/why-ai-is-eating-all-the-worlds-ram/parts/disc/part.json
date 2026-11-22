@@ -1,0 +1,13 @@
+{
+ "$name": "disc",
+ "about": "A disc of coloured paper behind a cut-out or a model (lying; at.rx = π/2 hangs it on a wall).",
+ "size": [300,300],
+ "params": {
+  "r": {"kind":"number","default":150,"about":"its radius, mm"},
+  "col": {"kind":"text","default":"ochre.500","about":"its colour"},
+  "lift": {"kind":"number","default":0,"about":"mm off the ground"}
+ },
+ "channels": {"on":{"kind":"number","default":1,"about":"grown, 0 → 1"}},
+ "code": {"file":"parts/disc/disc.js"},
+ "made": {"by":"hand","at":1794839860126}
+}

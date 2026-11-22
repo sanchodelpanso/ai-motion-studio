@@ -1,0 +1,42 @@
+{
+ "$name": "key-frame-5-the-lost-like",
+ "scene": "two-at-once",
+ "title": "Key frame 5 · The lost like",
+ "at": 19.5,
+ "seq": {
+  "scene": "two-at-once",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[335,0,-10,0,54,1250,14]}},
+   {"id":"silicon","type":"silicon","about":"The silicon, drawn out as a detail view.","params":{},"at":{"y":0,"z":-30,"x":210}},
+   {"id":"memory","type":"memtable","about":"The memory table.","params":{"rows":[["0x7F34","00011000","24"],["0x7F38","01010001","81"],["0x7F3C","00000000","0"],["0x7F40","01000111","G"],["0x7F44","01110010","r"],["0x7F48","01100101","e"],["0x7F4C","01100001","a"],["0x7F50","00000111","7"],["0x7F54","00101001","41"],["0x7F58","00000000","0"]],"blocks":[],"edits":[[8,"00101010","42"]]},"at":{"y":0,"z":-10,"x":445}},
+   {"id":"read1","type":"route","about":"Core 1's line to the row.","params":{"points":[[0,0],[-14,0],[-14,56],[-219,56],[-219,14]],"col":"signal","r":0.9},"at":{"y":0,"z":38,"x":355}},
+   {"id":"read2","type":"route","about":"Core 2's line to the row.","params":{"points":[[0,0],[-14,0],[-14,48],[-149,48],[-149,14]],"col":"blue","r":0.9},"at":{"y":0,"z":38,"x":355}},
+   {"id":"like1","type":"like","about":"like1","params":{"r":3},"at":{"y":0,"z":38,"x":545}},
+   {"id":"like2","type":"like","about":"like2","params":{"r":3},"at":{"y":0,"z":54,"x":557}},
+   {"id":"counter","type":"numeral","about":"counter","params":{"text":"TAPS 2 · LIKES +1","size":22,"font":"cond","tone":"wrong","w":190},"at":{"y":0,"z":-138,"x":365}}
+  ],
+  "clips": [
+   {"id":"silicon-names","target":"silicon","verb":"drive","channel":"names","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-labels","target":"silicon","verb":"drive","channel":"labels","from":0,"to":0,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-tint1","target":"silicon","verb":"drive","channel":"tint1","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-tint2","target":"silicon","verb":"drive","channel":"tint2","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-cells","target":"silicon","verb":"drive","channel":"cells","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-path","target":"silicon","verb":"drive","channel":"path","from":3,"to":3,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-a","target":"silicon","verb":"drive","channel":"a","from":41,"to":41,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-b","target":"silicon","verb":"drive","channel":"b","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-res","target":"silicon","verb":"drive","channel":"res","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-cells2","target":"silicon","verb":"drive","channel":"cells2","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-path2","target":"silicon","verb":"drive","channel":"path2","from":3,"to":3,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-a2","target":"silicon","verb":"drive","channel":"a2","from":41,"to":41,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-b2","target":"silicon","verb":"drive","channel":"b2","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-res2","target":"silicon","verb":"drive","channel":"res2","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memory-bad","target":"memory","verb":"drive","channel":"bad","from":8,"to":8,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memory-edit","target":"memory","verb":"drive","channel":"edit","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"like2-lost","target":"like2","verb":"drive","channel":"lost","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794436419752,
+ "ref": "ref-teardown-infographic-game-boy"
+}

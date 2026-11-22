@@ -1,0 +1,20 @@
+{
+ "$name": "lab@vox-kit",
+ "scene": "more-than-ever",
+ "length": 33.864,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The set.","params":{"kind":"mat","back":3000,"r":60,"pitch":20},"at":{"x":30000,"y":0,"z":0}},
+  {"ch":{},"id":"clip","type":"clip","about":"What the kit has cost, a clipping.","at":{"x":29878,"y":0,"z":-12,"rot":-0.05},"params":{"w":236,"d":262,"source":"Retail price · US dollars","title":"32 GB DDR5 kit","points":[[0,0.2],[0.2,0.21],[0.38,0.19],[0.55,0.27],[0.66,0.42],[0.74,0.4],[0.84,0.68],[0.9,0.64],[1,0.95]],"ticks":[[0.12,"AUG 2025",1],[0.88,"NOV 2026",1]],"lift":0}},
+  {"ch":{},"id":"kit","type":"kit","about":"The kit of RAM.","at":{"x":30072,"y":1.4,"z":96,"rot":0.3,"sc":1.32}},
+  {"ch":{},"id":"was","type":"strip","about":"The old price, struck.","at":{"x":30062,"y":0,"z":-118,"rot":0.04},"params":{"text":"$108","px":21,"sub":"MID-2025","subCol":"inkSoft","strike":1,"lift":1.5}},
+  {"ch":{},"id":"now","type":"strip","about":"Today's price.","at":{"x":30158,"y":0,"z":-42,"rot":-0.035},"params":{"text":"$450","px":40,"sub":"TODAY","under":"#ea8a70","lift":2.5}},
+  {"ch":{},"id":"arrow","type":"ink","about":"From the old price to the new.","at":{"x":30112,"y":0,"z":-122},"params":{"pts":[[0,0],[52,2],[62,34]],"w":5,"col":"#f5f2ea"}},
+  {"ch":{},"id":"coins-was","type":"coins","about":"$108 in coins.","at":{"x":30196,"y":0,"z":122},"params":{"layout":"stack","max":30}},
+  {"ch":{},"id":"coins-now","type":"coins","about":"$450 in coins.","at":{"x":30246,"y":0,"z":84},"params":{"layout":"stack","max":30}},
+  {"ch":{},"id":"camera","type":"camera","about":"The shot.","params":{"orbit":[30030,0,6,-3,58,800,24]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1794854632600,"notes":"Still, SC01: the kit and its price as a flat-lay."}
+}

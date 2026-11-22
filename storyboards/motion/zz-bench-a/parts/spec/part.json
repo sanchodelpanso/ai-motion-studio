@@ -1,0 +1,14 @@
+{
+ "$name": "spec",
+ "code": {"file":"parts/spec/spec.js"},
+ "made": {"by":"hand","at":1794439679298},
+ "about": "A thing, not numbers: a like's loose neighbours (title, channel, likes, views) tangled on the paper, snapping into one VIDEO spec card with its action like(), and video.like(); under it with the C++ logo.",
+ "size": [150,120],
+ "params": {},
+ "channels": {
+  "loose": {"kind":"number","default":4,"about":"the pieces appear one by one, 0 → 4 (likes first)"},
+  "tight": {"kind":"number","default":0,"about":"over 0.5 the tangle tightens, red"},
+  "snap": {"kind":"number","default":1,"about":"they gather into the card, 0 → 1"},
+  "hot": {"kind":"number","default":0,"about":"over 0.5 like() in orange"}
+ }
+}

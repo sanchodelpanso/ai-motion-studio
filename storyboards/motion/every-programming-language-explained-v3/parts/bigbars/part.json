@@ -7,13 +7,26 @@
   "b": {"kind":"number","default":24,"about":"the second value"},
   "from": {"kind":"text","default":"2019","about":"the first bar's year"},
   "to": {"kind":"text","default":"2024","about":"the second bar's year"},
-  "sub": {"kind":"text","default":"ANDROID MEMORY-SAFETY BUGS","about":"the line under them"}
+  "sub": {
+   "kind": "text",
+   "default": "MEMORY-SAFETY SHARE OF\nANDROID VULNERABILITIES",
+   "about": "what the bars measure, beside the Android logo (a \\n breaks it in two lines)"
+  },
+  "systems": {
+   "kind": "list",
+   "default": [],
+   "about": "[[logo, name], …] the row of systems apart below (default Android, Linux, Windows); a name left empty draws the logo alone (a wordmark)"
+  }
  },
  "channels": {
   "grow": {"kind":"progress","default":1,"about":"0 → 1 the first bar rises, then the second"},
-  "logos": {"kind":"progress","default":1,"about":"0 → 1 the three systems' logos come in"},
+  "logos": {
+   "kind": "progress",
+   "default": 3,
+   "about": "0 → 3 the systems' tags come in one after another (Android, Linux, Windows), each on its name"
+  },
   "on": {"kind":"progress","default":1,"about":"1 → 0 the bars go"}
  },
  "code": {"file":"parts/bigbars/bigbars.js"},
- "made": {"by":"hand","at":1794810300000}
+ "made": {"by":"hand","at":1794963662362}
 }

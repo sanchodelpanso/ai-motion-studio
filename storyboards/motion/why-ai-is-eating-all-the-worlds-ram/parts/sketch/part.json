@@ -1,0 +1,16 @@
+{
+ "$name": "sketch",
+ "about": "A thing's front drawn in dashed ink on the paper, the collage's not-built-yet (lying; at.rx = π/2 hangs it on a wall).",
+ "size": [300,280],
+ "params": {
+  "kind": {"kind":"text","default":"oven","about":"oven"},
+  "w": {"kind":"number","default":300,"about":"width, mm"},
+  "h": {"kind":"number","default":280,"about":"height, mm"},
+  "col": {"kind":"text","default":"","about":"its ink"},
+  "lw": {"kind":"number","default":0,"about":"the line, mm"},
+  "dash": {"kind":"list","default":[],"about":"[on, off] mm"}
+ },
+ "channels": {"draw":{"kind":"number","default":1,"about":"drawn, 0 → 1"}},
+ "code": {"file":"parts/sketch/sketch.js"},
+ "made": {"by":"hand","at":1794855700483}
+}

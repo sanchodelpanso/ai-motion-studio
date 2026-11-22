@@ -1,0 +1,32 @@
+{
+ "$name": "key-frame-2-the-teardown",
+ "scene": "seven-languages",
+ "title": "Key frame 2 · The teardown",
+ "at": 11,
+ "seq": {
+  "scene": "seven-languages",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[250,90,-120,-30,24,1850,14]}},
+   {"id":"phone","type":"phone","about":"The phone.","params":{"explode":[-8,58,-26]},"at":{"y":0,"z":0,"x":0}},
+   {"id":"t-swift","type":"callout","about":"Swift at the display.","params":{"logo":"swift-logo","word":"Swift","to":[62,0,0]},"at":{"y":183.5,"z":-78,"x":-124}},
+   {"id":"t-cpp","type":"callout","about":"C++ at the frame.","params":{"logo":"c-logo","word":"C++","to":[62,0,0]},"at":{"y":124.8,"z":-42,"x":-116}},
+   {"id":"t-c","type":"callout","about":"C at the logic board.","params":{"logo":"c-logo-2","word":"C","to":[62,0,0]},"at":{"y":60.4,"z":-48,"x":-108}},
+   {"id":"t-asm","type":"callout","about":"ASM at the logic board.","params":{"word":"ASM","to":[62,0,0]},"at":{"y":60.4,"z":4,"x":-108}},
+   {"id":"dc","type":"datacentre","about":"The data centre, far away.","params":{},"at":{"y":0,"z":-150,"x":640}},
+   {"id":"dc-go","type":"callout","about":"dc-go","params":{"logo":"go-logo","word":"Go","w":48},"at":{"y":0,"z":-90,"x":596}},
+   {"id":"dc-sql","type":"callout","about":"dc-sql","params":{"word":"SQL","w":40},"at":{"y":0,"z":-90,"x":644}},
+   {"id":"dc-py","type":"callout","about":"dc-py","params":{"logo":"python-logo","word":"Python","w":66},"at":{"y":0,"z":-90,"x":704}},
+   {"id":"road","type":"route","about":"The like's road from the antenna to the data centre.","params":{"points":[[0,0],[0,-56],[546,-56]]},"at":{"y":0,"z":-66,"x":34}}
+  ],
+  "clips": [
+   {"id":"phone-open","target":"phone","verb":"drive","channel":"open","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-count","target":"phone","verb":"drive","channel":"count","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-liked","target":"phone","verb":"drive","channel":"liked","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-lit","target":"phone","verb":"drive","channel":"lit","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794436419318,
+ "ref": "ref-teardown-infographic-switch"
+}

@@ -1,1 +1,19 @@
-{"$name": "gpublock", "about": "The GPU (2026-11-16 rebuild, chapter 10): a dark package, GPU engraved, its top a grid of tiny identical cores lighting in a wave across or all in the same instant.", "size": [360, 250], "params": {"cols": {"kind": "number", "default": 24}, "rows": {"kind": "number", "default": 14}, "w": {"kind": "number", "default": 360}, "d": {"kind": "number", "default": 250}}, "channels": {"on": {"kind": "progress", "default": 1, "about": "0 → 1 rises out of the paper"}, "wave": {"kind": "progress", "default": 0, "about": "0 → 1 a band of light crosses the cores"}, "all": {"kind": "progress", "default": 0, "about": "0 → 1 every core lit together"}, "dim": {"kind": "progress", "default": 0}}, "code": {"file": "parts/gpublock/gpublock.js"}, "made": {"by": "hand", "at": 1794826500000}}
+{
+ "$name": "gpublock",
+ "about": "The GPU as a graphics card (creator 2026-11-19): charcoal board with gold fingers, steel bracket, a shroud with two fans; between them a window on the chip, its grid of tiny identical cores lighting in a wave across or all in the same instant, the fans spinning while they work.",
+ "size": [540,210],
+ "params": {
+  "cols": {"kind":"number","default":18},
+  "rows": {"kind":"number","default":14},
+  "w": {"kind":"number","default":540},
+  "d": {"kind":"number","default":210}
+ },
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 rises out of the paper"},
+  "wave": {"kind":"progress","default":0,"about":"0 → 1 a band of light crosses the cores"},
+  "all": {"kind":"progress","default":0,"about":"0 → 1 every core lit together"},
+  "dim": {"kind":"progress","default":0}
+ },
+ "code": {"file":"parts/gpublock/gpublock.js"},
+ "made": {"by":"hand","at":1794963673686}
+}

@@ -1,0 +1,32 @@
+{
+ "$name": "blueprint-4b-becoming-a-drawing-halfway",
+ "scene": "what-it-reads",
+ "title": "Blueprint 4b · Becoming a drawing (halfway)",
+ "at": 11,
+ "seq": {
+  "scene": "what-it-reads",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[212.8993826130075,0,251.02989010582607,35,64,560,14]}},
+   {"id":"phone","type":"phone","about":"The phone.","params":{"spread":100},"at":{"y":0,"z":0,"x":100}},
+   {"id":"silicon","type":"silicon","about":"The die, drawn out on the paper.","params":{"from":[-140,133,-191.8],"home":[250,0,175]},"at":{"y":0,"z":175,"x":250,"rot":0.6108652381980153}}
+  ],
+  "clips": [
+   {"id":"phone-stand","target":"phone","verb":"drive","channel":"stand","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-open","target":"phone","verb":"drive","channel":"open","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-liked","target":"phone","verb":"drive","channel":"liked","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-count","target":"phone","verb":"drive","channel":"count","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-chip","target":"phone","verb":"drive","channel":"chip","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-dieOut","target":"phone","verb":"drive","channel":"dieOut","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-proj","target":"silicon","verb":"drive","channel":"proj","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-labels","target":"silicon","verb":"drive","channel":"labels","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-cells","target":"silicon","verb":"drive","channel":"cells","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-flat","target":"silicon","verb":"drive","channel":"flat","from":0.55,"to":0.55,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-path","target":"silicon","verb":"drive","channel":"path","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-a","target":"silicon","verb":"drive","channel":"a","from":41,"to":41,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-b","target":"silicon","verb":"drive","channel":"b","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794518874840
+}

@@ -5,8 +5,8 @@
  "params": {
   "readings": {
    "kind": "list",
-   "default": [["$108","MID-2025","AUG 2025"],["$450","TODAY","NOV 2026"]],
-   "about": "[[price, head, sub], …]"
+   "default": [["$108","MID-2025","AUG 2025"],["$450","TODAY","NOV 2026","$108","×4"]],
+   "about": "[[price, head, sub, was?, note?], …]: was, the old price kept small and struck through after the head, a coral arrow from it to note (×4)"
   },
   "post": {"kind":"number","default":150,"about":"the post's height, mm"}
  },

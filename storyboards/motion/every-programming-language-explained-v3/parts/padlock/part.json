@@ -1,3 +1,13 @@
-{"$name": "padlock", "about": "Chapter 3's padlock (scene 14): a small steel padlock on the paper by the code that guards something; its shackle springs open, its body turns red and blinks slowly.", "size": [60, 60], "params": {},
- "channels": {"on": {"kind": "progress", "default": 1, "about": "0 → 1 present"}, "open": {"kind": "progress", "default": 0, "about": "0 → 1 the shackle springs up and turns"}, "red": {"kind": "progress", "default": 0, "about": "0 → 1 the body turns red, blinking slowly"}},
- "code": {"file": "parts/padlock/padlock.js"}, "made": {"by": "hand", "at": 1794900700000}}
+{
+ "$name": "padlock",
+ "about": "Chapter 3's admin flag (scene 14; comment 555 turned the padlock into it): a small toggle switch on the paper, a dark base with a cream label is_admin and its settings 0 NO / 1 YES, a steel lever on NO; it flips to YES and the label turns red, blinking slowly.",
+ "size": [60,46],
+ "params": {"size":{"kind":"number","default":1,"about":"(comment 384) how many times its first size"}},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 present"},
+  "open": {"kind":"progress","default":0,"about":"0 → 1 the lever flips from 0 NO to 1 YES (its knob lit)"},
+  "red": {"kind":"progress","default":0,"about":"0 → 1 the label turns the alarm red, blinking slowly"}
+ },
+ "code": {"file":"parts/padlock/padlock.js"},
+ "made": {"by":"hand","at":1794963678941}
+}
