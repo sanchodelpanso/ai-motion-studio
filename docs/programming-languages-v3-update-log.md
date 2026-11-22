@@ -611,3 +611,8 @@ heart of it all can't understand a single word of any of them." Backup before: `
   aquamarine line, show a longer radio signal reaching the server and activating it": the road's clips are gone and the
   radio arcs reach the rack (radioReach 175 → 255, radioAim 30 → 22, 1.3 s from "wireless"), the last landing on it as
   "Go," lights the top unit. All three marked done with replies.
+- **"Why is there that circle around?"** (the lifted dot): the circle was the look's bloom on the dot's core (and its halo),
+  shown whole once lifted off the screen; the look's short blur makes a solid ball a flat disc with an edge. While lifted the
+  halo now goes, the core leaves the bloom (a 1×1 map keeps the look from counting it as a lit glow), and a soft coral sprite
+  (radial falloff to nothing) glows round it. The point light added for comment 941 did nothing in this look and is gone.
+  (Found on the way: an inline // comment had swallowed two closing braces, so two checks had drawn from the old code.)
