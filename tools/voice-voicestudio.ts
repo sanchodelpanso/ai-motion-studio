@@ -6,6 +6,7 @@ import http from 'node:http';
 import https from 'node:https';
 import { writeFile } from 'node:fs/promises';
 import { decodeWav, encodeWav, trimEdges, type Pcm } from './wav.ts';
+import { stretchPcm } from './audio-stretch.ts';
 import { fail } from './http.ts';
 
 export const studioUrl = () => (process.env.VOICESTUDIO_URL || 'http://127.0.0.1:3900').replace(/\/+$/, '');
@@ -103,13 +104,22 @@ export interface StudioRun { model: string; voice: string; language?: string; fi
 /** The engine's range is 0.25–4; past what a narration needs, so it is held to the range the other engines have. */
 const clampSpeed = (s: number) => Math.min(2, Math.max(0.5, s));
 
+/**
+ * Engines that take the `speed` and do nothing with it: VoxCPM2 speaks every line at its own pace (a line's length
+ * varies ±10% from one take to the next, whatever the speed asked). They are asked for speed 1, and the clip is
+ * stretched afterwards with its pitch kept, so the speed set on a board means the same for every engine.
+ */
+const IGNORES_SPEED = new Set(['voxcpm2']);
+
 async function speakOne(run: StudioRun, text: string, speed: number): Promise<Pcm> {
+  const want = clampSpeed(speed), stretch = IGNORES_SPEED.has(run.model) && Math.abs(want - 1) > 0.004;
   const answer = await ask('POST', '/v1/audio/speech', {
-    model: run.model, voice: run.voice, input: text, speed: clampSpeed(speed), response_format: 'wav',
+    model: run.model, voice: run.voice, input: text, speed: stretch ? 1 : want, response_format: 'wav',
     ...(run.language && { language: run.language }),
   }, run.signal);
   if (answer.status !== 200) throw fail(answer.status === 404 || answer.status === 409 ? 400 : answer.status >= 500 ? 502 : answer.status, `VoiceStudio could not speak "${text.slice(0, 60)}${text.length > 60 ? '…' : ''}" (${answer.status}): ${studioDetail(answer)}`);
-  return trimEdges(decodeWav(answer.body));
+  const pcm = trimEdges(decodeWav(answer.body));
+  return stretch ? stretchPcm(pcm, want) : pcm;
 }
 
 /** Speaks every clip into its `out`, one at a time (VoiceStudio runs one engine on the GPU), each trimmed of its silent edges. */

@@ -369,3 +369,46 @@ looked purposeful rather than slow.
   chapters (they sit where no later shot looks); everything else built since chapter 4 stays parked in the world.
 - Reviews: each chapter was built in one blocking-and-polish pass without your review between them (the plan's rule
   7); chapters 3, 5 and 11 are the ones I'd look at first.
+
+## 2026-11-22: slower narration, and five more seconds of music at the end
+
+The creator found some lines too fast to take in, and wanted five seconds of just music at the end to put YouTube
+end cards over.
+
+**Pace.** The voice is VoiceStudio's VoxCPM2 (profile "3b1b+Economics v4"). It ignores the `speed` it is asked for: a
+line comes out at its own pace, ±10% from one take to the next, so the Voice panel's slider did nothing. The 164
+clips were measured at 179 words a minute in the speech (168 overall), the fastest at 240–270 (4.4–4.6 words a second).
+They are now stretched in time with the pitch kept (Rubber Band's finer engine, `tools/audio-stretch.ts`; the words'
+times move with the audio; on four clips they match a fresh forced alignment to 9–17 ms on average):
+- the whole narration at speed 0.93 (7% slower), the board's `voice.speed`;
+- the nine sentences that would still run faster than 3.4 words a second get a speed of their own (0.77–0.87 with the
+  board's: seven-languages p0205 "…can't read a single one of them", boxes p3501, the-tap-again p3912 and six more), kept
+  as `speed` on their narration parts, so the Voice panel does not call any line stale;
+- the speech is 14.9 min (was 13.8), 166 wpm in the speech and 157 overall (was 168); the video 15:52 with the ending
+  (was 14:42). Nothing was spoken again: the same takes, slower.
+- `tools/voice-voicestudio.ts` now stretches for VoxCPM2 after speaking (asked for speed 1, then `stretchPcm`), so a
+  sentence spoken again later comes out at the board's speed. Checked: speed 0.8 gave lines 22% longer than speed 1.0.
+- `scripts/voice-pace.ts plan|apply <board> [--speed 0.93] [--cap 3.4] [--max 1.3]` does it, from the clips as they
+  were spoken, kept in `renders/voice/<board>/original-pace/` (with the board as it was and the clips' word times), so
+  running it again with other numbers never stretches a stretch; `--speed 1 --cap 0` puts them back as spoken. It writes
+  the speeds into the board (the voice, and one revision per scene with a sentence of its own speed), the clips and the
+  manifest, then lets the app's voice job (nothing is spoken) lay the cut out and mix the track.
+- Whole board before the change: `renders/backups/v3-before-slower-voice-2026-11-22/` (board, motion project).
+
+**Takes on the new voice.** `scripts/takes-pin.ts check|pin <board>`. A take's clips are fitted onto the voice by the
+solver; it wants a word clip's `at` to be where its word is spoken, a clip put at seconds to stay with the words it was
+put against, and the take's length to be the voice's. After the change 30 clips of the played takes already sat more
+than 50 ms from their word (up to 2.7 s, from the voice swap of 11-18) and, without a re-pin, 63 would have; now none of
+the 2,337 clips does. Pinned: 1,118 word clips' `at` (never below 0), 18 clips at seconds carried through the old-to-new
+word times (their lengths with them), 44 parking clips kept at the take's end, every take's `length` and scene
+offsets. The cut check reports the same three jumps as before (SC05→06, SC14→15, SC18→19), one fewer than before the
+change (SC36→37's `py-card costs 1 → 1` is gone). Still time is up by the 7%: the longest stretch with no part moving
+is 3.5 s (scene 17), the end hold aside.
+
+**The ending.** The last scene's written pause (p4005) is 8.5 s: the 3.5 s that were there and 5 s more, with the end
+card on screen (it finishes about 2 s after the last word, so the finished card holds for about 6.5 s) and only music.
+The music file is 880 s and the video 952 s, so the music is two cues now: `music` over scenes the-tap…one-core and
+`music-2` over all-at-once…the-same-promise, crossfaded for 8 s (equal power, the level stays within ±3 dB through it),
+`music-2` playing the file's own last 106 s so its natural ending lands on the video's end, with a 5 s fade-out on top.
+Both follow their scenes (cue anchors), so a later change of the voice moves them along. The last take's `length` is the
+new 60.0 s, so the end card's moments stay beside the words instead of being spread over the extra seconds.
