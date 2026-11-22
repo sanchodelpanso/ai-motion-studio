@@ -1,18 +1,23 @@
 // A guided-meditation video from a script: one still image, music made by Stable Audio 3, a voice from VoiceStudio.
 //   npm run meditation -- voices                         the voice profiles saved in VoiceStudio
-//   npm run meditation -- preview <voice> [--model m]    speak the first lines in one voice (to choose)
-//   npm run meditation -- music [id,id] [--seed 1]       the music sections and the singing bowl (Stable Audio 3, local)
-//   npm run meditation -- voice <voice> [--model m] [--speed 0.85]   speak every line (one voice per folder)
-//   npm run meditation -- mix <voice>                    timeline, mix and the MP4 (image + audio)
-// Everything is written to renders/meditation/<name>/ (--name, default inner-dialogue); the script is
-// meditation/<name>/script.txt (format at its top).
+//   npm run meditation -- preview <voice>                speak the first lines in one voice (to choose)
+//   npm run meditation -- voice <voice> [--speed 0.85] [--seed 7] [--force]   speak every line (one voice per folder)
+//   npm run meditation -- timeline <voice>               when every line and part falls (needed to size the music)
+//   npm run meditation -- music [id,id] [--for <voice>]  the music sections and the singing bowl (Stable Audio 3, local)
+//   npm run meditation -- mix <voice>                    the mix and the MP4 (image + audio)
+// Every step takes --name (default inner-dialogue). The script is meditation/<name>/script.txt (format at its top),
+// optional meditation/<name>/music.json (sections: [{ id, part, prompt }]); everything made goes to renders/meditation/<name>/.
+//
+// One voice throughout: every line is spoken by the same engine (voxcpm2, a cloning engine, whose timbre drifts
+// from line to line) with the same seed and speed; each line is then compared with the voice's average sound
+// (scripts/meditation-feat.py) and a line that sounds off is spoken again with other seeds, the closest kept.
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { decodeWav, encodeWav, mixClips, type Pcm } from '../tools/wav.ts';
-import { speakStudio, studioCatalog } from '../tools/voice-voicestudio.ts';
+import { decodeWav, encodeWav, mixClips, trimEdges, type Pcm } from '../tools/wav.ts';
+import { studioCatalog, studioUrl } from '../tools/voice-voicestudio.ts';
 import { ROOT } from '../tools/paths.ts';
 
 const args = process.argv.slice(2);
@@ -22,6 +27,8 @@ const [step, ...rest] = positional;
 const name = flag('--name') ?? 'inner-dialogue';
 const SRC = path.join(ROOT, 'meditation', name), OUT = path.join(ROOT, 'renders', 'meditation', name);
 const SA = process.env.STABLE_AUDIO_DIR ?? path.join(os.homedir(), 'Library', 'Application Support', 'Explanation Motion Studio', 'tools', 'stable-audio-3', 'optimized', 'mlx');
+const PYTHON = process.env.VTRACER_PYTHON ?? path.join(os.homedir(), '.local', 'vtracer', '.venv', 'bin', 'python');
+const LEAD = 8, GAP = 0.6, XF = 8, TAIL = 14;
 
 // ---- the script ----
 
@@ -36,16 +43,18 @@ async function readScript(): Promise<Clip[]> {
     if (line.startsWith('#')) continue;
     const pause = /^@(\d+(?:\.\d+)?)$/.exec(line);
     if (pause) { clips[clips.length - 1].pause += Number(pause[1]); continue; }
-    const n = clips.length + 1;
-    clips.push({ n, id: String(n).padStart(3, '0'), text: line, part, pause: 0, chime: part === '4' && /^Sat Chit Ananda\.$/.test(line) });
+    const n = clips.length + 1, mark = /\s*\{chime\}$/.test(line);
+    clips.push({ n, id: String(n).padStart(3, '0'), text: line.replace(/\s*\{chime\}$/, ''), part, pause: 0,
+      // The first video's rule, from before the marker: every lone "Sat Chit Ananda." in part 4.
+      chime: mark || (name === 'inner-dialogue' && part === '4' && line === 'Sat Chit Ananda.') });
   }
   return clips;
 }
 
-// ---- the music: one section per part, crossfaded at the part's first line ----
+// ---- the music: one section per part (or run of parts), crossfaded where its first line starts ----
 
 const BASE = 'Instrumental only, no vocals, no drums, no percussion, beatless, no melody that repeats sharply, seamless loop.';
-const SECTIONS: { id: string; part: string; seconds: number; prompt: string }[] = [
+const BUILTIN: Section[] = [
   { id: 'm1', part: '1', seconds: 200, prompt: `Slow ambient meditation pad with a gentle tanpura drone, warm, soft, spacious, very calm, 60 bpm feel. ${BASE}` },
   { id: 'm2', part: '2', seconds: 300, prompt: `Slow ambient pads with a subtle harmonic shift, steady meditative warmth, soft felt piano notes far apart, tanpura drone, calm and grounded. ${BASE}` },
   { id: 'm2b', part: '2b', seconds: 300, prompt: `Deeper reflective ambient pads, low warm tones, slow evolving, tanpura drone, soft felt piano, introspective and quiet. ${BASE}` },
@@ -53,6 +62,11 @@ const SECTIONS: { id: string; part: string; seconds: number; prompt: string }[] 
   { id: 'm4', part: '4', seconds: 380, prompt: `A spacious serene drone, almost no melody, very sparse, deep calm, faint shimmering overtones, room for a voice, meditation. ${BASE}` },
   { id: 'm5', part: '5', seconds: 160, prompt: `Gently warming ambient pads returning with soft light and a tanpura drone, graceful and peaceful, slowly fading away. ${BASE}` },
 ];
+interface Section { id: string; part: string; seconds?: number; prompt: string }
+async function sections(): Promise<Section[]> {
+  const file = path.join(SRC, 'music.json');
+  return existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) as Section[] : BUILTIN;
+}
 const BOWL = 'A single soft tibetan singing bowl strike, warm and pure, long resonant decay, clean isolated one-shot, no music, no speech.';
 
 function sa3(prompt: string, dit: string, decoder: string, seconds: number, seed: number, out: string): Promise<void> {
@@ -65,14 +79,27 @@ function sa3(prompt: string, dit: string, decoder: string, seconds: number, seed
   });
 }
 
+interface Timeline { voice: string; parts: Record<string, number>; chimes: number[]; seconds: number; clips: { id: string; part: string; start: number; end: number; text: string }[] }
+const timelinePath = (voice: string) => path.join(OUT, `timeline-${voice}.json`);
+/** Where each section runs, from its part's first line (less half a crossfade) to the next section's. */
+function spans(list: Section[], t: Timeline) {
+  return list.map((s, i) => {
+    const start = i === 0 ? 0 : t.parts[s.part] - XF / 2, end = i === list.length - 1 ? t.seconds : t.parts[list[i + 1].part] + XF / 2;
+    return { start, end, len: end - start };
+  });
+}
+
 async function music() {
-  const only = rest[0] ? rest[0].split(',') : null, seed = Number(flag('--seed') ?? 1);
+  const only = rest[0] ? rest[0].split(',') : null, seed = Number(flag('--seed') ?? 1), list = await sections();
+  const voice = flag('--for'), t = voice ? JSON.parse(await readFile(timelinePath(voice), 'utf8')) as Timeline : null, sp = t ? spans(list, t) : null;
   await mkdir(path.join(OUT, 'music'), { recursive: true });
-  for (const s of SECTIONS) {
+  for (const [i, s] of list.entries()) {
     if (only && !only.includes(s.id)) continue;
-    const seconds = Number(flag('--seconds') ?? s.seconds), file = path.join(OUT, 'music', `${s.id}.wav`);
-    console.log(`music ${s.id} (part ${s.part}, ${seconds}s)…`);
-    await sa3(s.prompt, 'medium', 'same-l', Math.min(380, seconds), seed, file);
+    // Sized from the voice's timeline when there is one (a little over, for the fades); else the section's own guess.
+    const want = Number(flag('--seconds') ?? (sp ? Math.ceil(sp[i].len + 6) : s.seconds ?? 300));
+    if (want > 380) throw new Error(`Section ${s.id} needs ${want} s but Stable Audio makes at most 380: split its part in script.txt and music.json.`);
+    console.log(`music ${s.id} (part ${s.part}, ${Math.max(10, want)}s)…`);
+    await sa3(s.prompt, 'medium', 'same-l', Math.max(10, want), seed, path.join(OUT, 'music', `${s.id}.wav`));
   }
   if (!only || only.includes('bowl')) { console.log('singing bowl…'); await sa3(BOWL, 'sm-sfx', 'same-s', 8, seed, path.join(OUT, 'music', 'bowl.wav')); }
   console.log('done.');
@@ -87,15 +114,88 @@ async function voices() {
   console.log('engines:', catalog.models.join(', '));
 }
 
-async function speak(voice: string, clips: Clip[], dir: string) {
-  await mkdir(dir, { recursive: true });
-  const model = flag('--model') ?? 'tts-1', speed = Number(flag('--speed') ?? 0.85);
-  const todo = clips.filter(c => flag('--force') !== undefined || !existsSync(path.join(dir, `clip-${c.id}.wav`)));
-  console.log(`VoiceStudio: ${voice} / ${model} / speed ${speed}: speaking ${todo.length} of ${clips.length} lines…`);
-  await speakStudio({ model, voice, speed, clips: todo.map(c => ({ id: c.id, text: c.text, speed, out: path.join(dir, `clip-${c.id}.wav`) })), onClip: e => console.log(`  ${e.id}  ${e.seconds}s`) });
+/** One line in one seed. fetch rather than the app's wrapper: that one sends no seed. */
+async function speakOne(voice: string, text: string, speed: number, seed: number): Promise<Pcm> {
+  const model = flag('--model') ?? 'voxcpm2';
+  const res = await fetch(`${studioUrl()}/v1/audio/speech`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', ...(process.env.VOICESTUDIO_API_KEY && { Authorization: `Bearer ${process.env.VOICESTUDIO_API_KEY}` }) },
+    body: JSON.stringify({ model, voice, input: text, speed, seed, response_format: 'wav' }), signal: AbortSignal.timeout(900_000),
+  }).catch(() => { throw new Error('VoiceStudio is not running (open the app).'); });
+  if (!res.ok) throw new Error(`VoiceStudio could not speak "${text.slice(0, 50)}…" (${res.status}): ${(await res.text()).slice(0, 300)}`);
+  const { rate, samples } = trimEdges(decodeWav(Buffer.from(await res.arrayBuffer())));
+  return { rate, samples };
 }
 
-// ---- the mix ----
+interface Feat { file: string; seconds: number; mel: number[]; f0: number | null }
+function features(files: string[]): Promise<Feat[]> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(PYTHON, [path.join(ROOT, 'scripts', 'meditation-feat.py'), ...files], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '', err = '';
+    child.stdout.on('data', d => { out += d; }); child.stderr.on('data', d => { err = (err + d).slice(-2000); });
+    child.on('close', code => { try { resolve(JSON.parse(out)); } catch { reject(new Error(`Voice check failed (${code}): ${err.trim().split('\n').pop()}`)); } });
+  });
+}
+const median = (a: number[]) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : 0; };
+/** How far lines sit from the voice's average sound (timbre, plus pitch when both have one). */
+function scores(feats: Feat[]) {
+  const long = feats.filter(f => f.seconds >= 4), ref = long.length >= 3 ? long : feats;
+  const target = ref[0].mel.map((_, i) => median(ref.map(f => f.mel[i]))), f0 = median(ref.flatMap(f => f.f0 ? [f.f0] : []));
+  return new Map(feats.map(f => [f.file, Math.sqrt(f.mel.reduce((s, v, i) => s + (v - target[i]) ** 2, 0) / f.mel.length) + (f.f0 && f0 ? 2 * Math.abs(Math.log2(f.f0 / f0)) : 0)]));
+}
+
+async function speak(voice: string, clips: Clip[], dir: string) {
+  await mkdir(dir, { recursive: true });
+  const speed = Number(flag('--speed') ?? 0.85), seed = Number(flag('--seed') ?? 7), force = args.includes('--force');
+  const file = (c: Clip) => path.join(dir, `clip-${c.id}.wav`);
+  const todo = clips.filter(c => force || !existsSync(file(c)));
+  console.log(`VoiceStudio: ${voice} / ${flag('--model') ?? 'voxcpm2'} / speed ${speed} / seed ${seed}: speaking ${todo.length} of ${clips.length} lines…`);
+  const picks = existsSync(path.join(dir, 'picks.json')) ? JSON.parse(await readFile(path.join(dir, 'picks.json'), 'utf8')) as Record<string, number> : {};
+  for (const c of todo) {
+    const pcm = await speakOne(voice, c.text, speed, seed);
+    await writeFile(file(c), encodeWav(pcm)); picks[c.id] = seed;
+    console.log(`  ${c.id}  ${(pcm.samples.length / pcm.rate).toFixed(1)}s`);
+  }
+  // Which lines sound off against the voice's average? Other seeds, the closest kept.
+  const all = await features(clips.map(file)), s0 = scores(all), med = median([...s0.values()]), limit = Math.max(1.0, 1.4 * med);
+  console.log(`voice check: median distance ${med.toFixed(2)}, re-speaking lines over ${limit.toFixed(2)}`);
+  for (const c of clips) {
+    let best = s0.get(file(c))!;
+    if (best <= limit) continue;
+    for (let k = 1; k <= 6 && best > limit; k++) {
+      const alt = path.join(dir, `try.wav`), pcm = await speakOne(voice, c.text, speed, seed + k);
+      await writeFile(alt, encodeWav(pcm));
+      const [f] = await features([alt]), d = scores([...all.filter(x => x.file !== file(c)), { ...f, file: alt }]).get(alt)!;
+      console.log(`  ${c.id} seed ${seed + k}: ${d.toFixed(2)} (was ${best.toFixed(2)})`);
+      if (d < best) { best = d; await writeFile(file(c), encodeWav(pcm)); picks[c.id] = seed + k; }
+    }
+  }
+  await writeFile(path.join(dir, 'picks.json'), JSON.stringify(picks, null, 1));
+  const final = scores(await features(clips.map(file)));
+  console.log(`voice check after: median ${median([...final.values()]).toFixed(2)}, worst ${Math.max(...final.values()).toFixed(2)}`);
+}
+
+// ---- the timeline and the mix ----
+
+async function timeline(voice: string): Promise<{ t: Timeline; parts: { pcm: Pcm; start: number }[] }> {
+  const clips = await readScript(), dir = path.join(OUT, 'voice', voice);
+  const parts: { pcm: Pcm; start: number }[] = [], chimes: number[] = [], partStart: Record<string, number> = {}, list: Timeline['clips'] = [];
+  let t = LEAD;
+  for (const c of clips) {
+    const file = path.join(dir, `clip-${c.id}.wav`);
+    if (!existsSync(file)) throw new Error(`Line ${c.id} is not spoken yet: npm run meditation -- voice ${voice}`);
+    const pcm = decodeWav(await readFile(file)), seconds = pcm.samples.length / pcm.rate;
+    partStart[c.part] ??= t;
+    parts.push({ pcm, start: t });
+    if (c.chime) chimes.push(t + seconds + 0.4);
+    list.push({ id: c.id, part: c.part, start: +t.toFixed(2), end: +(t + seconds).toFixed(2), text: c.text });
+    t += seconds + (c.pause || GAP);
+  }
+  const result: Timeline = { voice, parts: partStart, chimes, seconds: t + TAIL, clips: list };
+  await mkdir(OUT, { recursive: true });
+  await writeFile(timelinePath(voice), JSON.stringify(result, null, 1));
+  console.log(`timeline: ${(result.seconds / 60).toFixed(1)} min (speech ends ${(t / 60).toFixed(1)} min)`);
+  return { t: result, parts };
+}
 
 function ffmpeg(a: string[]): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -110,42 +210,24 @@ const probe = (file: string) => new Promise<number>((resolve, reject) => {
 });
 
 async function mix(voice: string) {
-  const clips = await readScript(), dir = path.join(OUT, 'voice', voice), LEAD = 8, GAP = 0.6, XF = 8, TAIL = 14;
-  const parts: { pcm: Pcm; start: number }[] = [], chimes: number[] = [], partStart: Record<string, number> = {}, timeline: object[] = [];
-  let t = LEAD, rate = 0;
-  for (const c of clips) {
-    const file = path.join(dir, `clip-${c.id}.wav`);
-    if (!existsSync(file)) throw new Error(`Line ${c.id} is not spoken yet: npm run meditation -- voice ${voice}`);
-    const pcm = decodeWav(await readFile(file)); rate = pcm.rate;
-    const seconds = pcm.samples.length / pcm.rate;
-    partStart[c.part] ??= t;
-    parts.push({ pcm, start: t });
-    if (c.chime) chimes.push(t + seconds + 0.4);
-    timeline.push({ id: c.id, part: c.part, start: +t.toFixed(2), end: +(t + seconds).toFixed(2), text: c.text });
-    t += seconds + (c.pause || GAP);
-  }
-  const speechEnd = t, total = speechEnd + TAIL;
-  await writeFile(path.join(OUT, `timeline-${voice}.json`), JSON.stringify({ voice, parts: partStart, chimes, seconds: total, clips: timeline }, null, 1));
+  const { t: tl, parts } = await timeline(voice), list = await sections(), total = tl.seconds, chimes = tl.chimes;
   await mkdir(path.join(OUT, 'mix'), { recursive: true });
   const voiceWav = path.join(OUT, 'mix', `voice-${voice}.wav`);
   await writeFile(voiceWav, encodeWav(mixClips(parts, total)));
-  console.log(`voice track ${(total / 60).toFixed(1)} min (speech ends ${(speechEnd / 60).toFixed(1)} min)`);
 
-  // Music sections: each runs from its part's first line (less half a crossfade) to the next part's.
-  const inputs: string[] = [], graph: string[] = [], labels: string[] = [];
-  for (const [i, s] of SECTIONS.entries()) {
+  const inputs: string[] = [], graph: string[] = [], labels: string[] = [], sp = spans(list, tl);
+  for (const [i, s] of list.entries()) {
     const file = path.join(OUT, 'music', `${s.id}.wav`);
-    if (!existsSync(file)) throw new Error(`Music ${s.id} is missing: npm run meditation -- music`);
-    const start = i === 0 ? 0 : partStart[s.part] - XF / 2, end = i === SECTIONS.length - 1 ? total : partStart[SECTIONS[i + 1].part] + XF / 2, len = end - start;
-    const have = await probe(file);
-    if (len > have + 0.5) throw new Error(`Music ${s.id} is ${have.toFixed(0)} s but part ${s.part} needs ${len.toFixed(0)} s: npm run meditation -- music ${s.id} --seconds ${Math.min(380, Math.ceil(len + 10))}${len > 380 ? ' (over 380 s: split the part)' : ''}`);
+    if (!existsSync(file)) throw new Error(`Music ${s.id} is missing: npm run meditation -- music --for ${voice}`);
+    const { start, len } = sp[i], have = await probe(file);
+    if (len > have + 0.5) throw new Error(`Music ${s.id} is ${have.toFixed(0)} s but part ${s.part} needs ${len.toFixed(0)} s: npm run meditation -- music ${s.id} --for ${voice}`);
     inputs.push('-i', file);
-    const fi = i === 0 ? 10 : XF, fo = i === SECTIONS.length - 1 ? TAIL - 2 : XF;
-    graph.push(`[${i}:a]aformat=channel_layouts=stereo,atrim=0:${len.toFixed(2)},asetpts=PTS-STARTPTS,afade=t=in:d=${fi},afade=t=out:st=${(len - fo).toFixed(2)}:d=${fo},adelay=${Math.round(start * 1000)}|${Math.round(start * 1000)}[m${i}]`);
+    const fi = i === 0 ? 10 : XF, fo = i === list.length - 1 ? TAIL - 2 : XF, ms = Math.round(start * 1000);
+    graph.push(`[${i}:a]aformat=channel_layouts=stereo,atrim=0:${len.toFixed(2)},asetpts=PTS-STARTPTS,afade=t=in:d=${fi},afade=t=out:st=${(len - fo).toFixed(2)}:d=${fo},adelay=${ms}|${ms}[m${i}]`);
     labels.push(`[m${i}]`);
   }
   graph.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,loudnorm=I=-31:TP=-9:LRA=14[bed]`);
-  const n = SECTIONS.length;
+  const n = list.length;
   inputs.push('-i', voiceWav);
   graph.push(`[${n}:a]aformat=channel_layouts=stereo,loudnorm=I=-17:TP=-2:LRA=7[vo]`);
   let mixIn = '[bed][vo]', count = 2;
@@ -162,6 +244,8 @@ async function mix(voice: string) {
   await writeFile(path.join(OUT, 'mix', 'graph.txt'), `${inputs.join(' ')}\n${graph.join(';\n')}\n`);
   const mixFile = path.join(OUT, `mix-${voice}.wav`);
   await ffmpeg([...inputs, '-filter_complex', graph.join(';'), '-map', '[out]', '-ar', '44100', mixFile]);
+  const got = await probe(mixFile);
+  if (Math.abs(got - total) > 2) throw new Error(`The mix is ${got.toFixed(0)} s but should be ${total.toFixed(0)} s.`);
   console.log('mix →', mixFile);
 
   const image = flag('--image') ?? path.join(OUT, 'image', 'cover.png');
@@ -169,7 +253,7 @@ async function mix(voice: string) {
   const video = path.join(OUT, `${name}-${voice}.mp4`);
   await ffmpeg(['-loop', '1', '-framerate', '2', '-i', image, '-i', mixFile,
     '-vf', `scale=1920:1080:flags=lanczos,format=yuv420p,fade=t=in:d=4,fade=t=out:st=${(total - 8).toFixed(2)}:d=8`, '-r', '24',
-    '-c:v', 'libx264', '-tune', 'stillimage', '-crf', '18', '-c:a', 'aac', '-b:a', '256k', '-t', total.toFixed(2), '-movflags', '+faststart', video]);
+    '-c:v', 'libx264', '-tune', 'stillimage', '-crf', '24', '-c:a', 'aac', '-b:a', '224k', '-t', total.toFixed(2), '-movflags', '+faststart', video]);
   console.log('video →', video);
 }
 
@@ -178,12 +262,15 @@ async function main() {
   if (step === 'music') return music();
   if (step === 'preview') {
     const voice = rest[0]; if (!voice) throw new Error('npm run meditation -- preview <voice>');
-    const clips = (await readScript()).slice(0, 3);
-    await speak(voice, clips, path.join(OUT, 'preview', voice));
-    return console.log(`listen: ${path.join(OUT, 'preview', voice)}`);
+    return speak(voice, (await readScript()).slice(0, 3), path.join(OUT, 'preview', voice));
   }
-  if (step === 'voice') { const v = rest[0]; if (!v) throw new Error('npm run meditation -- voice <voice>'); return speak(v, await readScript(), path.join(OUT, 'voice', v)); }
-  if (step === 'mix') { const v = rest[0]; if (!v) throw new Error('npm run meditation -- mix <voice>'); return mix(v); }
-  console.log('Steps: voices | preview <voice> | music | voice <voice> | mix <voice>');
+  const voice = rest[0];
+  if (step === 'voice' || step === 'timeline' || step === 'mix') {
+    if (!voice) throw new Error(`npm run meditation -- ${step} <voice>`);
+    if (step === 'voice') return speak(voice, await readScript(), path.join(OUT, 'voice', voice));
+    if (step === 'timeline') { await timeline(voice); return; }
+    return mix(voice);
+  }
+  console.log('Steps: voices | preview <voice> | voice <voice> | timeline <voice> | music [--for <voice>] | mix <voice>');
 }
 main().catch(e => { console.error(`✗ ${(e as Error).message}`); process.exit(1); });

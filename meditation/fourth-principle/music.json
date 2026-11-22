@@ -1,0 +1,14 @@
+[
+  { "id": "m1", "part": "1", "prompt": "Slow ambient meditation pad with a gentle tanpura drone, warm, soft, spacious, very calm, 60 bpm feel. Instrumental only, no vocals, no drums, no percussion, beatless, seamless loop." },
+  { "id": "m2", "part": "2", "prompt": "Slow ambient pads with a subtle harmonic shift, steady meditative warmth, soft felt piano notes far apart, tanpura drone, calm and grounded. Instrumental only, no vocals, no drums, no percussion, beatless, seamless loop." },
+  { "id": "m2b", "part": "2b", "prompt": "Deeper reflective ambient pads, low warm tones, slow evolving, tanpura drone, soft felt piano, introspective and quiet. Instrumental only, no vocals, no drums, no percussion, beatless, seamless loop." },
+  { "id": "m3", "part": "3", "prompt": "Warm open ambient pads with soft shimmer, hopeful and spacious, slow gentle movement, tanpura drone underneath, contemplative. Instrumental only, no vocals, no drums, no percussion, beatless, seamless loop." },
+  { "id": "m3b", "part": "3b", "prompt": "Dreamy expansive ambient pads, slow rising and falling swell, soft glassy overtones, vast and peaceful, inner visions. Instrumental only, no vocals, no drums, no percussion, beatless, seamless loop." },
+  { "id": "m4a", "part": "4a", "prompt": "A steady serene tanpura drone with very soft low pad, almost nothing moving, deeply still, breath-paced, room for silence. Instrumental only, no vocals, no drums, no percussion, beatless, seamless loop." },
+  { "id": "m4b", "part": "4b", "prompt": "Soft warm low pads with a very gentle slow heartbeat-like pulse far in the background, tender and grateful, intimate. Instrumental only, no vocals, no drums, beatless, seamless loop." },
+  { "id": "m4c", "part": "4c", "prompt": "Warm glowing ambient pads slowly breathing in and out, soft shimmer, tanpura drone, loving and quiet strength. Instrumental only, no vocals, no drums, no percussion, beatless, seamless loop." },
+  { "id": "m4d", "part": "4d", "prompt": "Very soft warm hushed ambient pad, gentle low hum, body-awareness, delicate and still. Instrumental only, no vocals, no drums, no percussion, beatless, seamless loop." },
+  { "id": "m4e", "part": "4e", "prompt": "Delicate luminous ambient pad with soft high shimmering glow, a tiny point of light, pure and airy, tanpura drone underneath. Instrumental only, no vocals, no drums, no percussion, beatless, seamless loop." },
+  { "id": "m5", "part": "5", "prompt": "A spacious serene drone, almost no melody, very sparse, deep calm, faint shimmering overtones, room for a voice, meditation. Instrumental only, no vocals, no drums, no percussion, beatless, seamless loop." },
+  { "id": "m6", "part": "6", "prompt": "Gently warming ambient pads returning with soft light and a tanpura drone, graceful and peaceful, slowly fading away. Instrumental only, no vocals, no drums, no percussion, beatless, seamless loop." }
+]
