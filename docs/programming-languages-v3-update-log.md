@@ -574,3 +574,8 @@ heart of it all can't understand a single word of any of them." Backup before: `
   the right sentences). Not listened to.
 - The three opening dubs (en-openb, en-openc, en-opend) were taken out of the board and their folders deleted. The voice menu
   is empty again (it shows disabled when a board has no variants); the old warm and wonder dubs' folders are still on disk.
+- **Synced again on the creator's "a bit not matching"** (same evening): every clip already sat on its word and the alignment
+  matched the audio's pauses (checked against the silences in each take), so the mismatch was what the picture did on the
+  words. The press (ring, fill, coral dot) now shows on "tap" in scene 1 ("…when you tap like on a video"), the count stays 41
+  and ticks to 42 on "forty-two." in scene 2; the push-in is 7.5 s. The radio arcs fan out on "wireless" (were on "driving",
+  before the radio is named) and the road runs on "radio," to reach the rack as "Go" is said. Notes updated (revisions 214–215).
