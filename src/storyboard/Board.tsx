@@ -363,9 +363,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     T.current = clamp(sameMoment(T.current, dubbed, to), 0, (to?.doc ?? doc).duration - 0.001);
     setDubId(next ? next.id : '');
     audio.current?.jump();
+    // its audio as it is now: a dub made, or made again, since this page last asked has no audio here yet (the page asks once, when it opens)
+    if (next) void voice.refresh();
   };
-  /** A moment of the board's own timing, on the timing it plays now. */
-  const onPlay = (t: number) => dubbed ? sameMoment(t, null, dubbed) : t;
   /** V in the player steps the voice-over through the board's own and its variants (Shift+V back), at the same moment, to compare them. */
   const [voiceFlash, setVoiceFlash] = useState(0);
   const stepVoice = useRef<(by: number) => void>(() => undefined);
@@ -375,6 +375,13 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     chooseDub(ids[(Math.max(0, ids.indexOf(dubId)) + by + ids.length) % ids.length]);
     setVoiceFlash(n => n + 1);
   };
+  // A dub that is chosen (kept from before, or made since this page asked) without its audio in the status held here: asked once more.
+  const askedDub = useRef('');
+  useEffect(() => {
+    if (dub && voice.status && !voice.status.dubs?.[dub.id] && askedDub.current !== dub.id) { askedDub.current = dub.id; void voice.refresh(); }
+  }, [dub, voice]);
+  /** A moment of the board's own timing, on the timing it plays now. */
+  const onPlay = (t: number) => dubbed ? sameMoment(t, null, dubbed) : t;
   /** A patch from what plays the dub: the notes it adds are at moments of the dub, saved at the board's. */
   const patchFromPlay = useCallback((patch: StoryboardPatch) => {
     if (!dubbed || !patch.notes?.add) return onPatch(patch);
@@ -808,6 +815,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       if (workspace !== 'animatic' || e.metaKey || e.ctrlKey || e.altKey) return;
       // Space plays and pauses wherever the focus is, but where text is typed; the other keys only from the player.
       if (e.key === ' ') { if (!typing(e.target)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) togglePlay(); } return; }
+      // V steps the voice-over through the variants wherever the focus is, as Space does: after a click on Play or a scene it is on that button
+      if ((e.key === 'v' || e.key === 'V') && !typing(e.target)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) stepVoice.current(e.shiftKey ? -1 : 1); return; }
       // C comments on the camera in the Camera view (a move whole, or a piece of the scene, picked on its timeline); Esc stops
       if (live.current.view === 'camera' && live.current.frameShown && !typing(e.target)) {
         if ((e.key === 'c' || e.key === 'C') && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); setCameraCommenting(v => !v); return; }
@@ -830,7 +839,6 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       else if (e.key === 'f' || e.key === 'F') toggleFull();
       else if (e.key === '<' || e.key === '>') { const k = RATES.indexOf(live.current.rate) + (e.key === '>' ? 1 : -1); if (RATES[k]) setRate(RATES[k]); }
       else if ((e.key === 't' || e.key === 'T') && document.fullscreenElement === animaticFit.current) setTimelineFull(!timelineFullRef.current);
-      else if (e.key === 'v' || e.key === 'V') stepVoice.current(e.shiftKey ? -1 : 1);
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
@@ -1119,9 +1127,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           })}
         </span>
         <PanelToggle iconOnly panel="animatic-timeline" open={timelineOpen} onToggle={() => { revealTimeline.current = !timelineOpen; setTimelineOpen(!timelineOpen); }} label={tr('Timeline')} icon={<Scissors />} />
+        <VoiceMenu doc={doc} dub={dub} flash={voiceFlash} onChoose={chooseDub} />
         <button type="button" className="panel-toggle head-icon" aria-pressed={shownView === 'camera'} disabled={!graphBased} onClick={toggleCamera}
           aria-label={tr('Camera')} data-tooltip={graphBased ? tr('Camera: the scene’s camera from outside, its path and moves, beside what it sees; its moves on a timeline to comment on (C)') : tr('This video has no motion graph: it was made before videos were planned as graphs')}>
-        <VoiceMenu doc={doc} dub={dub} flash={voiceFlash} onChoose={chooseDub} />
           <CameraIcon />
         </button>
         <BlenderMenu busy={blenderFrame.busy} onRender={renderFrame} disabledWhy={take3d ? undefined : tr('The scene at the playhead plays no 3D take: only a 3D take renders in Blender')} />

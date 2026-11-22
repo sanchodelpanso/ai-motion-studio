@@ -6,9 +6,12 @@
 //   npx tsx scripts/vo-variants.ts <board> <spec.json>
 //
 // spec.json: { "passages": { "<name>": ["<scene>__<part>", …] },
-//              "variants": [{ "id": "en-warm1", "label": "B warm, take 1", "direction": "…", "takes": { "<name>": "<wav of the passage read in one go>" } }] }
+//              "variants": [{ "id": "en-warm1", "label": "B warm, take 1", "direction": "…",
+//                             "takes": { "<name>": "<wav of the passage read in one go>" },
+//                             "sentences": { "<scene>__<part>": "<wav of that sentence>" } }] }
 // A passage's take is one recording of all its sentences; they are found in it (forced alignment) and cut apart at the
-// middle of the gaps. Files of the other sentences are hard links to the board's own, so a variant costs a few clips.
+// middle of the gaps. A sentence can also come on its own. Files of the other sentences are hard links to the board's
+// own, so a variant costs only the sentences it has a take of.
 // The audio is in renders/voice/<board>/dubs/<id>/, the dub itself in the board; the API is at $API.
 import { copyFile, link, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -20,7 +23,7 @@ import type { SpokenClip, VoiceManifest } from '../src/voice/api.ts';
 const API = process.env.API ?? 'http://127.0.0.1:5845';
 const [board, specFile] = process.argv.slice(2);
 if (!board || !specFile) { console.log('npx tsx scripts/vo-variants.ts <board> <spec.json>'); process.exit(0); }
-interface Spec { passages: Record<string, string[]>; variants: { id: string; label: string; direction: string; takes: Record<string, string> }[] }
+interface Spec { passages: Record<string, string[]>; variants: { id: string; label: string; direction: string; takes: Record<string, string>; sentences?: Record<string, string> }[] }
 
 const call = async (route: string, body?: unknown, method = body === undefined ? 'GET' : 'POST') => {
   const r = await fetch(`${API}${route}`, { method, headers: { 'content-type': 'application/json' }, ...(body !== undefined && { body: JSON.stringify(body) }) });
@@ -68,6 +71,10 @@ async function cutApart(wav: string, texts: string[]): Promise<Pcm[]> {
       if (!wav) continue;
       const parts = await cutApart(wav, ids.map(id => lines[id]));
       ids.forEach((id, k) => own.set(id, parts[k]));
+    }
+    for (const [id, wav] of Object.entries(v.sentences ?? {})) {
+      const { offset: _o, ...kept } = trimEdges(decodeWav(await readFile(wav)));
+      own.set(id, kept);
     }
     const clips: SpokenClip[] = [];
     for (const c of manifest.clips) {

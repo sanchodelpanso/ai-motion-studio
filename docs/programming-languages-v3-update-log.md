@@ -472,10 +472,13 @@ The creator asked to compare the emotion-direction samples in the 2D animatic ra
 - **The variants** are dubs of the board (src/storyboard/dub.ts), the app's way of playing another voice-over over the same
   pictures, in the same voice and words: "B warm, take 1 / 2" and "C wonder, take 1 / 2" (ids en-warm1, en-warm2,
   en-wonder1, en-wonder2). Every sentence plays the board's own audio (hard links in renders/voice/<board>/dubs/<id>/, so
-  a variant costs a few clips) except the seven sentences of the three test passages (what-it-reads p0301–p0302;
-  the-same-promise p4001–p4003 and p4004 + the closing line p4006), which are cut out of the sample takes
-  (forced alignment, cut in the middle of the gaps) and keep the direction in the dub's `instructions`. Made by
-  `scripts/vo-variants.ts <board> <spec.json>`; a new set of takes is another run. A dub is removed with
+  a variant costs a few clips) except 20 sentences: the first minute (scenes 1–4: the-tap, seven-languages, what-it-reads,
+  the-question) and the last scene (p4001–p4004 and the closing line p4006). The passages the creator first heard as
+  samples (what-it-reads p0301–p0302, the-same-promise) are cut out of the sample takes (forced alignment, cut in the
+  middle of the gaps); the other 13 sentences of the opening were spoken one by one in the same direction, two takes each,
+  and a take whose length was far from the original sentence's (0.7–1.4 ×; a direction sometimes drags a word out) was
+  spoken again. The direction is kept in the dub's `instructions`. Made by `scripts/vo-variants.ts <board> <spec.json>`
+  (passage takes and single-sentence takes); a new set of takes is another run. A dub is removed with
   `PATCH /api/storyboards/<board> {dubs: {"<id>": null}}` and its folder.
 - **The picker.** A voice menu in the 2D animatic's head row, by the Timeline icon (src/storyboard/VoiceVariants.tsx):
   Original voice and the variants; the icon lights while a variant plays. V in the player steps through them and Shift+V
@@ -485,6 +488,13 @@ The creator asked to compare the emotion-direction samples in the 2D animatic ra
 - **Playback.** A graph (3D take) scene did not follow a dub's picture clock, so under a variant that runs longer the
   picture ran ahead of the words (up to 2.6 s by the closing line). It does now (src/storyboard/sketches/index.ts): each
   sentence starts on its own moment of the picture and the picture is slowed evenly between them, as 2D scenes always were.
-- Each variant's passages run a little longer than the original voice's, so the video is 1.2–2.9 s longer under one.
-  Checked in headless Chrome: the menu lists the five voices, choosing one and V work, the variant's clips are requested
-  and played, no errors; each variant's program has all 165 sentences, none dropped. Not tried: exporting a variant.
+- **Found by the creator's "nothing changes during play":** the first version only differed in three passages (the first
+  one at 0:26), so playing from the start changed nothing for half a minute; and V was ignored whenever a button had focus
+  (after a click on Play or a scene); and a page that was already open never learned that the variants had audio (the voice
+  status is fetched once when the page opens), so choosing one played no voice. Now V works wherever the focus is except in
+  a text field, as Space does; choosing a voice asks for the voice status again (and a chosen dub with no audio in the
+  status asks once); and the variants differ from the first sentence on.
+- Each variant runs a little longer than the original voice, so the video is 2.8–5.0 s longer under one.
+  Checked in headless Chrome by what the page really starts (the audio buffers, per option): playing from 0:00 and scene 3
+  give each option's own sentences, switching while playing works, V works after clicking Play or a scene, a stale page
+  recovers; each variant's program has all 165 sentences, none dropped. Not tried: exporting a variant.
