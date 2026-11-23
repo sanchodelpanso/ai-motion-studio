@@ -23,7 +23,7 @@ import { alignLines } from './voice-align.ts';
 import { takeInUse, type RecordedLine, type TakeEdit } from '../src/voice/recording.ts';
 import { conversionKey, convertTakes, convertedPath } from './voice-convert.ts';
 import { decodeWav } from './wav.ts';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { DEFAULT_VOICE, boardVoiceDir, convertProblems, dubVoiceDir, cancelVoiceJob, englishVoices, readVoiceManifest, startVoiceJob, voiceJobStatus, voiceProblems, previewVoice, voicePreviewDir, voiceReference, xttsPython } from './voice.ts';
 
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
@@ -73,7 +73,7 @@ export function voiceApi(): Plugin {
         if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
         try {
           // Whether VoiceStudio is open, and its voices, as of now: voiceProblems reads them without waiting.
-          if (/^\/api\/voice\/(?:status|preview|emotion-preview|emotion-library|generate|dub\/generate)$/.test(url)) await studioCatalog();
+          if (/^\/api\/voice\/(?:status|preview|emotion-preview|emotion-library|generate|perform|dub\/generate)$/.test(url)) await studioCatalog();
           if (url === '/api/voice/status' && req.method === 'GET') {
             const board = new URLSearchParams(query ?? '').get('board') ?? '';
             const engines = Object.fromEntries(VOICE_ENGINES.map(engine => {
@@ -263,6 +263,25 @@ export function voiceApi(): Plugin {
             const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice ?? { voice: DEFAULT_VOICE, speed: 1, fit: undefined, numbers: true, engine: undefined, instructions: undefined, model: undefined, eleven: undefined };
             return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, convert, budget: body.budget, newTake: body.newTake,
               ...(voiceSource(doc) === 'narration' && { timing: measuredVoiceRun(doc) }) }, undefined, undefined, () => afterVoiceRun(doc.id, body.newTake)));
+          }
+          // A sentence performed: the creator's recording (a WAV body) heard in the board's voice with their delivery kept, in place of the spoken one.
+          if (url === '/api/voice/perform' && req.method === 'POST') {
+            const params = new URLSearchParams(query ?? ''), board = params.get('board') ?? '', clip = params.get('clip') ?? '';
+            if (!BOARD.test(board) || !CLIP_ID.test(clip)) return reply(res, 400, { error: 'Say which storyboard and which sentence.' });
+            const doc = await readStoryboard(board);
+            if (engineOf(doc.voice) !== 'voicestudio' || voiceSource(doc) !== 'narration') return reply(res, 400, { error: 'Performing a sentence needs a VoiceStudio voice on this board: choose one in Voice-over.' });
+            const problems = voiceProblems('voicestudio');
+            if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ') });
+            let script, clips;
+            try { script = boardVoiceScript(doc); clips = pickClips(script.clips, [clip]); } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
+            const wav = await readBinaryBody(req, 60_000_000);
+            try { decodeWav(wav); } catch { return reply(res, 400, { error: 'The recording is not a WAV file.' }); }
+            const dir = path.join(boardVoiceDir(board), 'performed', clip), file = path.join(dir, `take-${Date.now()}.wav`);
+            await mkdir(dir, { recursive: true });
+            await writeFile(file, wav);
+            const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice!;
+            return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, performed: { [clip]: file },
+              timing: measuredVoiceRun(doc) }, undefined, undefined, () => afterVoiceRun(doc.id)));
           }
           if (url === '/api/voice/dub/generate' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as { board?: string; dub?: string; scene?: string; only?: string[]; budget?: number };

@@ -1,8 +1,10 @@
 // The pieces of a sentence's details: its audio with a waveform, the moods it is directed with, and the style previews.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Loader2, Pause, Play, Sparkles, X } from 'lucide-react';
+import { Check, Loader2, Mic as MicIcon, Pause, Play, Sparkles, Square, X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { voiceApi, type EmotionLibrary, type EmotionPreview } from '../voice/api.ts';
+import { Mic } from '../voice/mic.ts';
+import { wavBytes } from '../voice/recording.ts';
 import { EMOTIONS, MIX_CATEGORIES, mixCategory, normaliseEmotions, type MixCategory } from '../voice/emotion.ts';
 
 /** One audio at a time for a panel: tapping what is playing pauses it (and carries on from there), another one replaces it. */
@@ -177,5 +179,71 @@ export function StylePreviews({ board, words, picked, seed, disabled, onSet }: {
       {(building || ready.length < lib.total) && <button type="button" className="quiet" disabled={disabled} onClick={() => void toggleBuild()}>{building ? tr('Stop') : ready.length ? tr('Make the rest') : tr('Make the samples')}</button>}
     </div>}
     {(error || lib?.error) && <p className="error" role="alert">{error || lib?.error}</p>}
+  </div>;
+}
+
+const fmtTime = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
+
+/**
+ * Performing a sentence: you read it into the microphone, and it is heard in the board's voice with your pace, pauses and
+ * intonation kept (voice to voice, VoiceStudio's /convert). Record, hear yourself, then use it or try again.
+ */
+export function PerformSentence({ disabled, notReady, onPerform }: { disabled: boolean; /** Why recording waits (the words are not saved yet), if it does. */ notReady?: string; onPerform(wav: ArrayBuffer): Promise<void> }) {
+  const [phase, setPhase] = useState<'idle' | 'opening' | 'recording' | 'review' | 'sending'>('idle'), [error, setError] = useState('');
+  const mic = useRef<Mic | null>(null), [level, setLevel] = useState(0), [seconds, setSeconds] = useState(0);
+  const [take, setTake] = useState<{ wav: ArrayBuffer; url: string; seconds: number } | null>(null);
+  const player = useAudioToggle();
+  useEffect(() => () => { void mic.current?.close(); }, []);
+  useEffect(() => () => { if (take) URL.revokeObjectURL(take.url); }, [take]);
+  useEffect(() => {
+    if (phase !== 'recording') return;
+    const id = setInterval(() => { setLevel(mic.current?.level.peak ?? 0); setSeconds(mic.current?.elapsed ?? 0); }, 80);
+    return () => clearInterval(id);
+  }, [phase]);
+  const begin = async () => {
+    setError(''); setPhase('opening'); player.stop();
+    try {
+      let settings: { deviceId?: string; noiseSuppression?: boolean } = {};
+      try { settings = JSON.parse(localStorage.getItem('ems.booth') ?? '{}'); } catch { /* the system's input */ }
+      mic.current = await Mic.open({ deviceId: settings.deviceId, noiseSuppression: !!settings.noiseSuppression });
+      mic.current.start(true); setSeconds(0); setPhase('recording');
+    } catch (e) { setError((e as Error).message); setPhase('idle'); }
+  };
+  const finish = async () => {
+    const m = mic.current; if (!m) return;
+    const samples = await m.stop(), rate = m.rate;
+    await m.close(); mic.current = null;
+    if (samples.length < rate * 0.4) { setError(tr('That was too short to use. Record the whole sentence.')); setPhase('idle'); return; }
+    const wav = wavBytes(samples, rate);
+    setTake({ wav, url: URL.createObjectURL(new Blob([wav], { type: 'audio/wav' })), seconds: samples.length / rate }); setPhase('review');
+  };
+  const use = async () => {
+    if (!take) return;
+    setPhase('sending'); setError('');
+    try { await onPerform(take.wav); setTake(null); setPhase('idle'); } catch (e) { setError((e as Error).message); setPhase('review'); }
+  };
+  const busy = disabled || phase === 'sending';
+  return <div className="perform">
+    <div className="field-label">{tr('Perform it')}<span>{tr('your delivery, in this voice')}</span></div>
+    {phase === 'idle' || phase === 'opening' ? <>
+      <button type="button" className="quiet record" disabled={busy || phase === 'opening' || !!notReady} onClick={() => void begin()}>
+        {phase === 'opening' ? <Loader2 className="glyph spin" /> : <MicIcon className="glyph" aria-hidden />}{tr('Record this sentence')}</button>
+      <p className="hint">{notReady ?? tr('Read it as you want it said. It is heard in this voice with your pace, pauses and intonation kept.')}</p>
+    </> : phase === 'recording' ? <div className="perform-live">
+      <button type="button" className="quiet stop" onClick={() => void finish()} aria-label={tr('Stop recording')}><Square className="glyph filled" /></button>
+      <div className="meter" aria-hidden><i style={{ width: `${Math.min(100, Math.round(Math.sqrt(level) * 100))}%` }} /></div>
+      <span className="mono">{fmtTime(seconds)}</span>
+    </div> : <div className="perform-review">
+      <div className="clip-player">
+        <button type="button" className="quiet" onClick={() => take && player.toggle('mine', take.url)} aria-label={player.isPlaying('mine') ? tr('Pause') : tr('Play your recording')}>
+          {player.isPlaying('mine') ? <Pause className="glyph filled" /> : <Play className="glyph filled" />}</button>
+        <span className="hint">{tr('Your recording')}</span><span className="mono">{take?.seconds.toFixed(1)} s</span>
+      </div>
+      <div className="perform-actions">
+        <button type="button" className="quiet" disabled={busy} onClick={() => { player.stop(); void begin(); }}>{tr('Record again')}</button>
+        <button type="button" className="primary" disabled={busy} onClick={() => void use()}>{phase === 'sending' ? <Loader2 className="glyph spin" /> : null}{tr('Use it')}</button>
+      </div>
+    </div>}
+    {error && <p className="error" role="alert">{error}</p>}
   </div>;
 }

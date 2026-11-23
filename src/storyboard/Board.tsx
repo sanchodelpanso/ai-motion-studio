@@ -593,6 +593,15 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       void voice.refresh();
     } catch (e) { setRevoicing(r => ({ clip, text: r?.text ?? words, error: (e as Error).message })); }
   };
+  /** A sentence performed into the microphone: heard in the board's voice with the delivery kept, in place of the spoken one. */
+  const performSentence = async (clip: string, wav: ArrayBuffer) => {
+    const k = clip.lastIndexOf('__'), item = doc.scenes.find(s => s.id === clip.slice(0, k))?.narration.find(n => n.id === clip.slice(k + 2));
+    if (!item || isPause(item) || !('say' in item)) throw new Error(tr('This sentence is not in the plan any more.'));
+    revoiceSeen.current = false;
+    setRevoicing({ clip, text: item.say });
+    try { await voiceApi.perform(doc.id, clip, wav); revoiceSeen.current = true; void voice.refresh(); }
+    catch (e) { setRevoicing(null); throw e; }
+  };
   // The job seen running and then gone: the sentence is spoken (or the job failed, which the Inspector shows).
   useEffect(() => {
     if (!revoicing || revoicing.error || !voice.status) return;
@@ -933,6 +942,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined}
         onComment={editing && !shortening.busy ? commentSentence : undefined} commentFocus={commentFocus}
         onRevoice={editing && !dubbed && (!voice.running || !!revoicing) && doc.voice && engineOf(doc.voice) !== 'mic' ? revoiceSentence : undefined}
+        onPerform={editing && !dubbed && (!voice.running || !!revoicing) && doc.voice && engineOf(doc.voice) === 'voicestudio' ? performSentence : undefined}
         revoicing={revoicing && { ...revoicing, status: revoiceStatus }} onRevoiceDone={() => setRevoicing(null)} />
       : <CutSummary board={doc.id} doc={cut.doc} saved={doc.edit} voice={cut.voice} sound={sound.status} program={program} analysis={analysis} analysisError={analysisError} time={currentTime}
         onEdit={cut.editCut} onSelect={selectInCut} onSound={sound.refresh} onPropose={cut.propose} error={cut.error} />}

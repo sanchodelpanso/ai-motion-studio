@@ -163,6 +163,8 @@ export interface VoiceRun {
   budget?: number;
   /** ElevenLabs: clips to speak again as a new take, keeping the earlier ones. */
   newTake?: string[];
+  /** VoiceStudio: sentences performed by the creator, clip id → their recording (a WAV): converted to the voice with the delivery kept. */
+  performed?: Record<string, string>;
   script: VoiceScript;
   /** The clips to speak; all of them by default. */
   clips?: VoiceClip[];
@@ -224,8 +226,16 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   const direction = (c: VoiceClip) => engine === 'voicestudio' ? directionOf(c.text) : '';
   // A take named in the words is kept as it is; none named, any take of them will do.
   const takeOf = (c: VoiceClip) => engine === 'voicestudio' ? seedOf(c.text) : undefined;
-  const reusable = (c: VoiceClip, old?: SpokenClip) => old && !run.newTake?.includes(c.id) && old.text === say(c) && (old.emotion ?? '') === direction(c) && (takeOf(c) === undefined || old.seed === takeOf(c)) && sameVoice(old, { engine, voice, instructions, model, eleven })
+  const reusable = (c: VoiceClip, old?: SpokenClip) => old && !run.newTake?.includes(c.id) && !run.performed?.[c.id] && old.text === say(c) && (old.emotion ?? '') === direction(c) && (takeOf(c) === undefined || old.seed === takeOf(c)) && sameVoice(old, { engine, voice, instructions, model, eleven })
     && (Math.abs(old.speed - speed * (c.speed ?? 1)) < 0.001 || (!run.timing && run.fit !== undefined && old.speed >= speed * (c.speed ?? 1) && old.speed <= run.fit));
+  // A sentence performed by the creator, again in the voice when the voice changes: while its words and tags are the ones it was
+  // performed for (another take asked for is spoken from the words instead).
+  const performedSource = (c: VoiceClip) => {
+    if (engine !== 'voicestudio') return undefined;
+    if (run.performed?.[c.id]) return run.performed[c.id];
+    const old = previous?.clips.find(x => x.id === c.id), file = old?.performed && path.join(run.out, 'performed', old.performed);
+    return old && file && !run.newTake?.includes(c.id) && old.text === say(c) && (old.emotion ?? '') === direction(c) && (takeOf(c) === undefined || old.seed === takeOf(c)) && existsSync(file) ? file : undefined;
+  };
   // A sentence not spoken in this run keeps its earlier audio while the words match, in whatever voice it was spoken:
   // a section voiced anew joins the rest of the track instead of leaving it silent.
   const asked = run.clips && new Set(run.clips.map(c => c.id));
@@ -282,10 +292,11 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
       }
     } else if (engine === 'voicestudio') {
       await speakStudio({ model, voice, language: run.language, fit: run.timing ? undefined : run.fit, signal: run.signal,
-        clips: clips.map(c => ({ id: c.id, text: say(c), speed: speed * (c.speed ?? 1), slot: c.slot, instruct: direction(c) || undefined, seed: takeOf(c), out: path.join(staging, clipFile(c.id)) })),
+        clips: clips.map(c => ({ id: c.id, text: say(c), speed: speed * (c.speed ?? 1), slot: c.slot, instruct: direction(c) || undefined, seed: takeOf(c), source: performedSource(c), out: path.join(staging, clipFile(c.id)) })),
         onClip: e => {
           const c = byId.get(e.id)!;
-          const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: e.seconds, speed: e.speed, voice, engine, model, text: say(c), file: clipFile(c.id), ...(direction(c) && { emotion: direction(c) }), seed: e.seed };
+          const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: e.seconds, speed: e.speed, voice, engine, model, text: say(c), file: clipFile(c.id), ...(direction(c) && { emotion: direction(c) }),
+            ...(e.performed ? { performed: path.relative(path.join(run.out, 'performed'), performedSource(c)!), speed: speed * (c.speed ?? 1), ...(takeOf(c) !== undefined && { seed: takeOf(c) }) } : { seed: e.seed }) };
           known.set(c.id, done);
           run.onClip?.(done);
         } });

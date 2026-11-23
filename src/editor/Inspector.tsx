@@ -8,7 +8,7 @@ import { DEFAULT_DUCK, EDIT_BUSES, isPause, pad2, partText, pauseSeconds, timeco
 import { voiceSource } from '../storyboard/narration.ts';
 import { voiceApi, type VoiceManifest } from '../voice/api.ts';
 import { newSeed, normaliseEmotions, parseEmotion, withEmotion } from '../voice/emotion.ts';
-import { ClipPlayer, MoodChips, StylePreviews, moodName } from './SentencePanel.tsx';
+import { ClipPlayer, MoodChips, PerformSentence, StylePreviews, moodName } from './SentencePanel.tsx';
 import { engineOf } from '../voice/engines.ts';
 import { TIERS, fitToLength, sceneRoom, solveScene, type CondensePlan, type Tier } from './condense.ts';
 import type { Program } from './program.ts';
@@ -118,7 +118,7 @@ const signedMs = (s: number) => `${s > 0 ? '+' : s < 0 ? '−' : ''}${Math.round
 const SILENCE_NAMES: Record<LayoutSilence['kind'], string> = { lead: 'Silence before the first sentence', breath: 'Breath between sentences', pause: 'Written pause', tail: 'Ending of the scene' };
 
 /** What the Inspector shows for what is selected on the timeline. */
-export function SelectionInspector({ board, doc, program, voice, sound, selected, onEdit, onSelect, error, onRemoveSentence, onComment, commentFocus, onRevoice, revoicing, onRevoiceDone }: {
+export function SelectionInspector({ board, doc, program, voice, sound, selected, onEdit, onSelect, error, onRemoveSentence, onComment, commentFocus, onRevoice, onPerform, revoicing, onRevoiceDone }: {
   board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; sound: SoundStatus | null; selected: Selection;
   onEdit: EditCut; onSelect(selection: Selection | null): void; error: string;
   /** A sentence taken out of the narration (it asks first); left out while it cannot be. */
@@ -129,6 +129,8 @@ export function SelectionInspector({ board, doc, program, voice, sound, selected
   commentFocus?: number;
   /** A sentence's words saved and only it spoken again; left out while the voice cannot be (a dub, a recording, a run going). */
   onRevoice?: Revoice;
+  /** A sentence performed into the microphone; left out while the voice cannot be spoken. */
+  onPerform?: Perform;
   /** The sentence being revoiced: its new words, what is happening now (empty once it failed), and the error. */
   revoicing?: Revoicing | null;
   onRevoiceDone?(): void;
@@ -139,7 +141,7 @@ export function SelectionInspector({ board, doc, program, voice, sound, selected
       : selected.kind === 'music' ? <MusicInspector board={board} doc={doc} program={program} library={sound?.manifest?.library ?? []} cue={selected.cue} onEdit={onEdit} />
       : selected.kind === 'effect' ? <EffectInspector board={board} doc={doc} program={program} effects={sound?.manifest?.effects ?? []} id={selected.id} onEdit={onEdit} />
       : selected.kind === 'scene' ? <SceneInspector doc={doc} voice={voice} scene={selected.scene} onEdit={onEdit} />
-      : selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} onRemove={onRemoveSentence} onComment={onComment} commentFocus={commentFocus} onRevoice={onRevoice} revoicing={revoicing} onRevoiceDone={onRevoiceDone} />
+      : selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} onRemove={onRemoveSentence} onComment={onComment} commentFocus={commentFocus} onRevoice={onRevoice} onPerform={onPerform} revoicing={revoicing} onRevoiceDone={onRevoiceDone} />
       : selected.kind === 'gap' ? <GapInspector program={program} clip={selected.clip} anchor={selected.anchor} onEdit={onEdit} />
       : <SilenceInspector doc={doc} scene={selected.scene} silenceKey={selected.key} onEdit={onEdit} />}
     {error && <p className="error" role="alert">{error}</p>}
@@ -148,6 +150,8 @@ export function SelectionInspector({ board, doc, program, voice, sound, selected
 
 /** A sentence's words, saved into the narration, then spoken again alone. */
 type Revoice = (clip: string, text: string) => Promise<void>;
+/** A sentence performed: the creator's recording (a WAV), heard in the voice with its delivery kept. */
+type Perform = (clip: string, wav: ArrayBuffer) => Promise<void>;
 type Revoicing = { clip: string; text: string; status: string; error?: string };
 type SentenceComment = (clip: string, change: { text: string } | { remove: string }) => Promise<void>;
 
@@ -158,9 +162,9 @@ type SentenceTab = 'voice' | 'audio' | 'agent';
  * fades, trims, its pauses) and Agent (comments for the rewrite); Revert and Save & Revoice stay at the foot. It
  * goes nowhere: leaving the sentence is done on the timeline.
  */
-function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onRemove, onComment, commentFocus, onRevoice, revoicing, onRevoiceDone }: {
+function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onRemove, onComment, commentFocus, onRevoice, onPerform, revoicing, onRevoiceDone }: {
   board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; clip: string; onEdit: EditCut; onSelect(selection: Selection | null): void;
-  onRemove?(clip: string): void; onComment?: SentenceComment; commentFocus?: number; onRevoice?: Revoice; revoicing?: Revoicing | null; onRevoiceDone?(): void;
+  onRemove?(clip: string): void; onComment?: SentenceComment; commentFocus?: number; onRevoice?: Revoice; onPerform?: Perform; revoicing?: Revoicing | null; onRevoiceDone?(): void;
 }) {
   const c = program.clips.find(x => x.clip === clip), spoken = voice?.clips.find(x => x.id === clip);
   const mine = revoicing?.clip === clip ? revoicing : null;
@@ -173,7 +177,7 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
   const [text, setText] = useState(was.words), [picked, setPicked] = useState(was.emotions), [tab, setTab] = useState<SentenceTab>('voice');
   // The take: what the plan names, else what it was spoken as. Typed or drawn here, it is the one asked for.
   const [asked, setAsked] = useState<number | undefined>(undefined), [typed, setTyped] = useState('');
-  const spokenTake = was.seed ?? spoken?.seed, take = asked ?? spokenTake;
+  const performed = !!spoken?.performed, spokenTake = performed ? undefined : was.seed ?? spoken?.seed, take = asked ?? spokenTake;
   // Previews of this sentence are spoken in a take too, so that Apply gives what was heard: one made up for a clip with none recorded.
   const fallback = useMemo(newSeed, [clip]), previewTake = take ?? fallback;
   useEffect(() => { setText(was.words); setPicked(was.emotions); setAsked(undefined); setTyped(''); }, [clip, was]);
@@ -209,13 +213,14 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
       {canRevoice && directed ? <>
         <div className="field-label">{tr('Delivery')}<span>{moodName(picked)}</span></div>
         <MoodChips picked={picked} disabled={working} onToggle={toggle} />
-        <div className="field-label">{tr('Take')}<span>{asked !== undefined && asked !== spokenTake ? tr('new, not spoken yet') : spokenTake !== undefined ? tr('as spoken') : tr('not recorded')}</span></div>
+        <div className="field-label">{tr('Take')}<span>{asked !== undefined && asked !== spokenTake ? tr('new, not spoken yet') : performed ? tr('your recording is in use') : spokenTake !== undefined ? tr('as spoken') : tr('not recorded')}</span></div>
         <div className="take-row">
           <input type="text" inputMode="numeric" value={asked !== undefined ? typed : take ?? ''} placeholder={tr('a number')} disabled={working} aria-label={tr('Take number')}
             onChange={ev => typeTake(ev.target.value)} title={tr('The same words, mood and take number always sound the same')} />
           <button type="button" className="quiet" disabled={working} onClick={newTake}><Dices className="glyph" aria-hidden />{tr('New take')}</button>
         </div>
         <StylePreviews board={board} words={words} picked={picked} seed={previewTake} disabled={working} onSet={list => setPicked(normaliseEmotions(list))} />
+        {onPerform && <PerformSentence disabled={working} notReady={words !== was.words.trim() ? tr('Save the new words first, then record them.') : undefined} onPerform={wav => onPerform(clip, wav)} />}
       </> : canRevoice ? <p className="hint">{tr('Moods to direct the delivery with need a VoiceStudio voice: choose one for this board in Voice-over.')}</p> : null}
       {spoken?.engine === 'elevenlabs' && <TakeList board={board} clip={clip} text={spoken.text} playing={spoken.take ?? 0} built={voice?.built} onEdit={onEdit} />}
     </div>}

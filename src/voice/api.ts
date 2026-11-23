@@ -16,6 +16,8 @@ export interface SpokenClip {
   emotion?: string;
   /** VoiceStudio: the take it was spoken as (the same words, direction and take sound the same). */
   seed?: number;
+  /** VoiceStudio: the creator's own recording this was made from (a file in the board's performed/ folder), its delivery kept. */
+  performed?: string;
   id: string;
   title: string;
   start: number;
@@ -167,6 +169,10 @@ export const voiceApi = {
   addTake: (board: string, clip: string, text: string, wav: ArrayBuffer) => apiFetch(`/api/voice/record/take?board=${encodeURIComponent(board)}&clip=${encodeURIComponent(clip)}`, {
     method: 'POST', headers: { 'Content-Type': 'audio/wav', 'X-Line-Text': encodeURIComponent(text) }, body: wav,
   }).then(r => json<{ recordings: Recordings; take: RecordedTake }>(r)),
+  /** A sentence performed: its recording (a 16-bit mono WAV) heard in the board's voice with its delivery kept, in place of the spoken one. */
+  perform: (board: string, clip: string, wav: ArrayBuffer) => apiFetch(`/api/voice/perform?board=${encodeURIComponent(board)}&clip=${encodeURIComponent(clip)}`, {
+    method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav,
+  }).then(r => json<unknown>(r)),
   /** A section read in one take, as a 16-bit mono WAV: cut into these lines (by their words, the marks, or the pauses), a new take of each. */
   addSceneTake: (board: string, scene: string, clips: string[], marks: number[], wav: ArrayBuffer) => apiFetch(`/api/voice/record/scene?board=${encodeURIComponent(board)}&scene=${encodeURIComponent(scene)}`, {
     method: 'POST', headers: { 'Content-Type': 'audio/wav', 'X-Lines': encodeURIComponent(JSON.stringify(clips)), 'X-Marks': encodeURIComponent(JSON.stringify(marks)) }, body: wav,
