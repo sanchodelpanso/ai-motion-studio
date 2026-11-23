@@ -115,7 +115,7 @@ const signedMs = (s: number) => `${s > 0 ? '+' : s < 0 ? '−' : ''}${Math.round
 const SILENCE_NAMES: Record<LayoutSilence['kind'], string> = { lead: 'Silence before the first sentence', breath: 'Breath between sentences', pause: 'Written pause', tail: 'Ending of the scene' };
 
 /** What the Inspector shows for what is selected on the timeline. */
-export function SelectionInspector({ board, doc, program, voice, sound, selected, onEdit, onSelect, error, onRemoveSentence, onComment, commentFocus }: {
+export function SelectionInspector({ board, doc, program, voice, sound, selected, onEdit, onSelect, error, onRemoveSentence, onComment, commentFocus, onRevoice }: {
   board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; sound: SoundStatus | null; selected: Selection;
   onEdit: EditCut; onSelect(selection: Selection | null): void; error: string;
   /** A sentence taken out of the narration (it asks first); left out while it cannot be. */
@@ -124,6 +124,8 @@ export function SelectionInspector({ board, doc, program, voice, sound, selected
   onComment?: SentenceComment;
   /** Changed to focus a sentence's comment box (C on the timeline). */
   commentFocus?: number;
+  /** A sentence's words saved and only it spoken again; left out while the voice cannot be (a dub, a recording, a run going). */
+  onRevoice?: Revoice;
 }) {
   return <div className="cut-summary">
     <button type="button" className="quiet back" onClick={() => onSelect(null)}>← {tr('The whole cut')}</button>
@@ -131,18 +133,20 @@ export function SelectionInspector({ board, doc, program, voice, sound, selected
       : selected.kind === 'music' ? <MusicInspector board={board} doc={doc} program={program} library={sound?.manifest?.library ?? []} cue={selected.cue} onEdit={onEdit} />
       : selected.kind === 'effect' ? <EffectInspector board={board} doc={doc} program={program} effects={sound?.manifest?.effects ?? []} id={selected.id} onEdit={onEdit} />
       : selected.kind === 'scene' ? <SceneInspector doc={doc} voice={voice} scene={selected.scene} onEdit={onEdit} />
-      : selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} onRemove={onRemoveSentence} onComment={onComment} commentFocus={commentFocus} />
+      : selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} onRemove={onRemoveSentence} onComment={onComment} commentFocus={commentFocus} onRevoice={onRevoice} />
       : selected.kind === 'gap' ? <GapInspector program={program} clip={selected.clip} anchor={selected.anchor} onEdit={onEdit} />
       : <SilenceInspector doc={doc} scene={selected.scene} silenceKey={selected.key} onEdit={onEdit} />}
     {error && <p className="error" role="alert">{error}</p>}
   </div>;
 }
 
+/** A sentence's words, saved into the narration, then spoken again alone. */
+type Revoice = (clip: string, text: string) => Promise<void>;
 type SentenceComment = (clip: string, change: { text: string } | { remove: string }) => Promise<void>;
 
-function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onRemove, onComment, commentFocus }: {
+function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onRemove, onComment, commentFocus, onRevoice }: {
   board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; clip: string; onEdit: EditCut; onSelect(selection: Selection | null): void;
-  onRemove?(clip: string): void; onComment?: SentenceComment; commentFocus?: number;
+  onRemove?(clip: string): void; onComment?: SentenceComment; commentFocus?: number; onRevoice?: Revoice;
 }) {
   const c = program.clips.find(x => x.clip === clip), spoken = voice?.clips.find(x => x.id === clip);
   if (!c || !spoken) return <p className="hint">{tr('This sentence is not in the cut any more.')}</p>;
@@ -151,7 +155,7 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
   const trimIn = e.trimIn ?? 0, trimOut = e.trimOut ?? 0;
   return <>
     <div className="field-label">{tr('Sentence')}<span>{pad2(n + 1)} · {timecodeTenths(c.start)} · {c.length.toFixed(2)} s</span></div>
-    <p className="said">“{spoken.text}”</p>
+    {onRevoice && voiceSource(doc) === 'narration' ? <SentenceWords clip={clip} said={spoken.text} onRevoice={onRevoice} /> : <p className="said">“{spoken.text}”</p>}
     {voiceSource(doc) === 'narration' && <SentenceComments doc={doc} clip={clip} onComment={onComment} focus={commentFocus} />}
     <Fader label={tr('Level')} value={e.gain ?? 0} min={-24} max={12} reset={0} format={formatDb} onChange={(v, p) => set('gain', v, p)} />
     <Fader label={tr('Fade in')} value={e.fadeIn ?? 0} min={0} max={2} step={0.01} reset={0} format={ms} onChange={(v, p) => set('fadeIn', v, p)} />
@@ -171,6 +175,32 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
     {onRemove && voiceSource(doc) === 'narration' && <button type="button" className="quiet danger" onClick={() => onRemove(clip)}
       title={tr('Takes the sentence out of the narration as a new plan revision (⇧⌫ on the timeline); the voice-over is laid out again without it')}>{tr('Take this sentence out')}</button>}
   </>;
+}
+
+/**
+ * The sentence's words as a box: change them and Save & revoice puts them in the narration and speaks only this
+ * sentence again (the rest of the voice-over keeps its audio); unchanged, Revoice is a new reading of the same words.
+ */
+function SentenceWords({ clip, said, onRevoice }: { clip: string; said: string; onRevoice: Revoice }) {
+  const [text, setText] = useState(said), [busy, setBusy] = useState(false), [error, setError] = useState('');
+  useEffect(() => { setText(said); setError(''); }, [clip, said]);
+  const changed = text.trim() !== said.trim();
+  const go = async () => {
+    if (busy || !text.trim()) return;
+    setBusy(true); setError('');
+    try { await onRevoice(clip, text); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  };
+  return <div className="sentence-words">
+    <textarea rows={3} value={text} disabled={busy} maxLength={2000} aria-label={tr('The words of this sentence')}
+      onChange={e => setText(e.target.value)}
+      onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); void go(); } if (e.key === 'Escape') (e.target as HTMLElement).blur(); }} />
+    <div className="range-row">
+      <button type="button" disabled={busy || !text.trim()} onClick={() => void go()} title={changed ? tr('Saves the words in the narration and speaks only this sentence again (⌘↩)') : tr('Speaks only this sentence again (⌘↩)')}>
+        {busy ? tr('Speaking…') : changed ? tr('Save & revoice') : tr('Revoice')}</button>
+      {changed && !busy && <button type="button" className="quiet" onClick={() => setText(said)}>{tr('Undo my words')}</button>}
+    </div>
+    {error && <p className="error" role="alert">{error}</p>}
+  </div>;
 }
 
 /**

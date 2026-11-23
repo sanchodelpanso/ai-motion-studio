@@ -4,7 +4,10 @@ import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
 import { BlenderMenu, useBlenderFrame, type BlenderEngine } from './BlenderFrame.tsx';
 import { takeClock, visualTime } from './voice-timing.ts';
-import { narrationJob } from '../voice/api.ts';
+import { narrationJob, voiceApi } from '../voice/api.ts';
+import { engineOf } from '../voice/engines.ts';
+import { speakable } from '../voice/script.ts';
+import { approveCharacters } from './ElevenVoice.tsx';
 import { dubSpokenWhole, dubbedBoard, sameMoment } from './dub.ts';
 import { DubPanel, LanguageBar } from './DubPanel.tsx';
 import { VoiceMenu } from './VoiceVariants.tsx';
@@ -565,6 +568,23 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       setRemoving({ busy: false, said: `${tr('Took out')} ${r.removed} ${r.removed === 1 ? tr('sentence') : tr('sentences')}${r.lost.length ? ` · ${r.lost.length} ${tr('synced words gone')}` : ''}` });
     } catch (e) { setRemoving({ busy: false, error: (e as Error).message }); }
   };
+  // The Inspector's sentence box: its words saved into the plan as an edit (when they changed), then only this sentence
+  // spoken again in the board's voice; the rest of the voice-over keeps its audio and the scene is laid out again.
+  const revoiceSentence = async (clip: string, text: string) => {
+    const k = clip.lastIndexOf('__'), scene = doc.scenes.find(s => s.id === clip.slice(0, k)), part = clip.slice(k + 2), item = scene?.narration.find(n => n.id === part);
+    const words = text.trim();
+    if (!scene || !item || isPause(item)) throw new Error(tr('This sentence is not in the plan any more.'));
+    if (!words) throw new Error(tr('A sentence needs words.'));
+    const settings = doc.voice, engine = settings ? engineOf(settings) : 'kokoro', changed = words !== item.say;
+    const chars = speakable(words, { numbers: settings?.numbers ?? true }).length;
+    if (engine === 'elevenlabs' && !await approveCharacters(chars)) return;
+    if (changed) {
+      const saved = await planApi.edit(doc.id, { scene: scene.id, revision: doc.review?.revision ?? 0, edit: { narration: scene.narration.map(n => n.id === part ? { ...n, say: words } : n) }, note: 'Edited a sentence in the Inspector.' });
+      onReplace(saved.doc);
+    }
+    await voiceApi.generate(doc.id, [clip], { ...(engine === 'elevenlabs' && { budget: chars }), ...(!changed && { newTake: [clip] }) });
+    void voice.refresh();
+  };
   /** The Graph view, on a video with a motion graph; else the render. */
   const shownView: View = (view === 'graph' || view === 'camera') && !graphBased ? 'render' : view;
   /** The Camera view's stretch picked for a comment, in seconds of the scene at the playhead. */
@@ -888,7 +908,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     {cut.selected
       ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} sound={sound.status} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error}
         onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined}
-        onComment={editing && !shortening.busy ? commentSentence : undefined} commentFocus={commentFocus} />
+        onComment={editing && !shortening.busy ? commentSentence : undefined} commentFocus={commentFocus}
+        onRevoice={editing && !dubbed && !voice.running && doc.voice && engineOf(doc.voice) !== 'mic' ? revoiceSentence : undefined} />
       : <CutSummary board={doc.id} doc={cut.doc} saved={doc.edit} voice={cut.voice} sound={sound.status} program={program} analysis={analysis} analysisError={analysisError} time={currentTime}
         onEdit={cut.editCut} onSelect={selectInCut} onSound={sound.refresh} onPropose={cut.propose} error={cut.error} />}
   </>;
