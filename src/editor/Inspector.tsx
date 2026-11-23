@@ -234,15 +234,35 @@ function TakeList({ board, clip, text, playing, built, onEdit }: { board: string
   </>;
 }
 
+type GapReach = 'clip' | 'scene' | 'all';
+const GAP_REACH: Record<GapReach, string> = { clip: 'this sentence', scene: 'this scene', all: 'the whole video' };
+
 function GapInspector({ program, clip, anchor, onEdit }: { program: Program; clip: string; anchor: string; onEdit: EditCut }) {
   const g = program.clips.find(x => x.clip === clip)?.gaps.find(x => x.anchor === anchor);
+  const [reach, setReach] = useState<GapReach>('scene');
+  // The same change on the other pauses of its kind (between sentences' words, or inside them): as many ms longer or
+  // shorter than each was spoken, never below nothing. Pauses already there are left out.
+  const delta = g ? g.length - g.natural : 0, scene = clipParts(clip).scene;
+  const targets = useMemo(() => !g || Math.abs(delta) < 0.0005 ? [] : program.clips
+    .filter(c => reach === 'all' || (reach === 'scene' ? clipParts(c.clip).scene === scene : c.clip === clip))
+    .flatMap(c => c.gaps.filter(x => x.kind === g.kind && !(c.clip === clip && x.anchor === anchor)).map(x => ({ clip: c.clip, anchor: x.anchor, keep: Math.min(30, Math.max(0, +(x.natural + delta).toFixed(3))), now: x.length })))
+    .filter(t => Math.abs(t.keep - t.now) >= 0.0005), [program, g, delta, reach, scene, clip, anchor]);
   if (!g) return <p className="hint">{tr('This pause is not in the cut any more.')}</p>;
+  const kind = g.kind === 'phrase' ? tr('pauses in sentences') : tr('gaps between words');
   return <>
     <div className="field-label">{g.kind === 'phrase' ? tr('Pause inside a sentence') : tr('Gap between two words')}<span>{tr('as spoken')} {ms(g.natural)}</span></div>
     <Fader label={tr('Length')} value={g.length} min={0} max={Math.max(2, +(g.natural * 2).toFixed(2))} step={0.01} reset={g.natural} format={ms}
       onChange={(keep, preview) => onEdit([{ op: 'gap', clip, anchor, keep }], preview)} />
     <p className="hint">{tr('Shorter takes out the middle of the pause; longer adds silence there. The words either side are never cut. [ and ] change it by 50 ms (10 ms with Shift).')}</p>
     <button type="button" className="quiet" disabled={!g.edited} onClick={() => onEdit([{ op: 'gap', clip, anchor, keep: null }])}>{tr('Back to as spoken')}</button>
+    <div className="field-label">{tr('Same change on the other')} {kind}<span>{signedMs(delta)}</span></div>
+    <div className="range-row">
+      <select aria-label={tr('Where to apply it')} value={reach} onChange={e => setReach(e.target.value as GapReach)}>
+        {(Object.keys(GAP_REACH) as GapReach[]).map(r => <option key={r} value={r}>{tr(GAP_REACH[r])}</option>)}</select>
+      <button type="button" disabled={!targets.length} onClick={() => onEdit(targets.map(t => ({ op: 'gap' as const, clip: t.clip, anchor: t.anchor, keep: t.keep })))}
+        title={tr('One step: ⌘Z takes them all back')}>{tr('Apply')}{targets.length ? ` · ${targets.length}` : ''}</button>
+    </div>
+    <p className="hint">{!delta || Math.abs(delta) < 0.0005 ? tr('Change this pause first: its change is what the others get.') : tr('Each is moved by the same number of ms from how it was spoken, never below nothing. One step: ⌘Z takes them all back.')}</p>
   </>;
 }
 
