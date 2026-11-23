@@ -180,9 +180,9 @@ export function voiceApi(): Plugin {
           }
           // The library of mixes of moods, each the same sample phrase in the board's VoiceStudio voice: what is made, a build of the rest, one more.
           if (url === '/api/voice/emotion-library' && req.method === 'GET') {
-            const board = new URLSearchParams(query ?? '').get('board') ?? '';
-            if (!BOARD.test(board)) return reply(res, 400, { error: 'Say which storyboard.' });
-            return reply(res, 200, await emotionLibrary(await readStoryboard(board)));
+            const q = new URLSearchParams(query ?? ''), board = q.get('board') ?? '', words = q.get('words') ?? '';
+            if (!BOARD.test(board) || words.length > 1000) return reply(res, 400, { error: 'Say which storyboard, and words of up to 1000 characters.' });
+            return reply(res, 200, await emotionLibrary(await readStoryboard(board), words || undefined));
           }
           if (url === '/api/voice/emotion-library' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as { board?: string; action?: string };

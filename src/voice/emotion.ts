@@ -37,9 +37,9 @@ export const directionOf = (text: string): string => parseEmotion(text).emotions
 export const SAMPLE_PHRASE = 'Suppose I give you 2 different lists of numbers or maybe 2 different functions.';
 
 /** Moods that sit together: a mix is made inside a family, or across the pairs below. */
-const SOFT = ['gentle', 'warm', 'inviting', 'unhurried', 'calm', 'tender', 'reassuring', 'intimate'];
-const CURIOUS = ['curious', 'wondering', 'thoughtful', 'playful', 'wry', 'awed'];
-const STRONG = ['confident', 'serious', 'urgent', 'excited'];
+export const SOFT = ['gentle', 'warm', 'inviting', 'unhurried', 'calm', 'tender', 'reassuring', 'intimate'];
+export const CURIOUS = ['curious', 'wondering', 'thoughtful', 'playful', 'wry', 'awed'];
+export const STRONG = ['confident', 'serious', 'urgent', 'excited'];
 const CROSS_STRONG: [string, string][] = [
   ['confident', 'warm'], ['confident', 'calm'], ['confident', 'reassuring'], ['confident', 'curious'], ['confident', 'wry'], ['confident', 'inviting'],
   ['serious', 'calm'], ['serious', 'thoughtful'], ['serious', 'unhurried'], ['serious', 'intimate'],
@@ -65,4 +65,17 @@ export function previewMixes(limit = 200): string[][] {
   for (const t of choose(CURIOUS, 3)) if (t.includes('curious') || t.includes('thoughtful')) add(t);
   for (const s of ['gentle', 'warm']) for (const p of choose(CURIOUS, 2)) if (p.includes('curious') || p.includes('thoughtful')) add([s, ...p]);
   return out;
+}
+
+/** The groups the mixes are browsed by, in the order shown. */
+export const MIX_CATEGORIES = ['Single moods', 'Soft', 'Curious', 'Strong', 'Soft + curious', 'Strong + softer'] as const;
+export type MixCategory = typeof MIX_CATEGORIES[number];
+
+/** Which group a mix belongs to: by the families its moods come from. */
+export function mixCategory(list: string[]): MixCategory {
+  if (list.length < 2) return 'Single moods';
+  const has = (f: string[]) => list.some(e => f.includes(e));
+  if (has(STRONG)) return 'Strong + softer';
+  if (has(SOFT) && has(CURIOUS)) return 'Soft + curious';
+  return has(CURIOUS) ? 'Curious' : 'Soft';
 }

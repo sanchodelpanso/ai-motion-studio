@@ -12,7 +12,7 @@ import { fail } from './http.ts';
 import { cancelVoiceJob, previewVoice } from './voice.ts';
 
 export interface EmotionPreview { key: string; url: string; seconds: number; emotions: string[] }
-export interface EmotionLibrary { phrase: string; total: number; ready: EmotionPreview[]; building: { done: number; total: number; current: string } | null; error?: string }
+export interface EmotionLibrary { phrase: string; total: number; ready: EmotionPreview[]; /** With `words`: the mixes already spoken on them. */ sentence?: EmotionPreview[]; building: { done: number; total: number; current: string } | null; error?: string }
 
 type Settings = { engine: 'voicestudio'; voice?: string; speed: number; model?: string; instructions?: string };
 const settingsOf = (doc: StoryboardDoc): Settings => {
@@ -22,6 +22,12 @@ const settingsOf = (doc: StoryboardDoc): Settings => {
 /** One library per voice, engine and speed: the sample is the same, so only these change what it sounds like. */
 const libraryKey = (s: Settings) => createHash('sha256').update(JSON.stringify([1, s.voice, s.model, s.speed, SAMPLE_PHRASE])).digest('hex').slice(0, 24);
 const indexFile = (key: string) => path.join(RENDERS_DIR, 'voice-previews', 'emotion-library', `${key}.json`);
+const wordsKey = (words: string) => createHash('sha256').update(words.trim()).digest('hex').slice(0, 16);
+const sentenceFile = (board: string) => path.join(RENDERS_DIR, 'voice', board, 'emotion-sentences.json');
+type SentenceEntry = EmotionPreview & { lib: string; words: string };
+async function readSentences(board: string): Promise<SentenceEntry[]> {
+  try { const list = JSON.parse(await readFile(sentenceFile(board), 'utf8')); return Array.isArray(list) ? list : []; } catch { return []; }
+}
 const nameOf = (list: string[]) => list.length ? list.join(' · ') : 'no direction';
 
 let writing: Promise<unknown> = Promise.resolve(), asking = 0;
@@ -60,16 +66,26 @@ export async function makeEmotionPreview(doc: StoryboardDoc, emotions: string[],
   }
   const entry = { key: p.key, url: p.url, seconds: p.seconds, emotions: list };
   if (words === undefined) await keep(libraryKey(s), entry);
+  else {
+    const step = writing.then(async () => {
+      const all = (await readSentences(doc.id)).filter(x => x.key !== entry.key);
+      await mkdir(path.dirname(sentenceFile(doc.id)), { recursive: true });
+      await writeFile(sentenceFile(doc.id), JSON.stringify([...all, { ...entry, lib: libraryKey(s), words: wordsKey(words) }]));
+    });
+    writing = step.catch(() => undefined);
+    await step;
+  }
   return entry;
 }
 
 interface Build { lib: string; done: number; total: number; current: string; error?: string; stopped: boolean }
 let build: Build | null = null, lastError: { lib: string; error: string } | null = null;
 
-export async function emotionLibrary(doc: StoryboardDoc): Promise<EmotionLibrary> {
+export async function emotionLibrary(doc: StoryboardDoc, words?: string): Promise<EmotionLibrary> {
   const s = settingsOf(doc), lib = libraryKey(s);
   return {
     phrase: SAMPLE_PHRASE, total: previewMixes().length, ready: await readIndex(lib),
+    ...(words && { sentence: (await readSentences(doc.id)).filter(x => x.lib === lib && x.words === wordsKey(words)).map(({ lib: _l, words: _w, ...e }) => e) }),
     building: build && build.lib === lib ? { done: build.done, total: build.total, current: build.current } : null,
     ...(lastError?.lib === lib && !build && { error: lastError.error }),
   };

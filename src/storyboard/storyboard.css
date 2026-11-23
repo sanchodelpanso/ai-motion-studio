@@ -3627,17 +3627,49 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .cut-summary .back { margin: 0 0 8px; padding: 0 6px; font-size: var(--text-caption); }
 .sb .cut-summary .said { margin: 4px 0 10px; font-size: var(--text-ui); line-height: 1.45; color: var(--text); }
 /* A sentence's comments for the agent, in the Inspector: what is asked of its words, and a box to ask more. */
-.sb .sentence-words { display: grid; gap: 6px; margin: 4px 0 12px; }
-.sb .sentence-words textarea { min-height: 0; padding: 6px 8px; font-size: var(--text-ui); line-height: 1.45; resize: vertical; }
-.sb .sentence-words .range-row { margin: 0; }
-.sb .emotion-picker { display: grid; gap: 6px; margin: 2px 0 6px; }
-.sb .emotion-picker .field-label { margin: 0; }
-.sb .mood-chips { display: flex; flex-wrap: wrap; gap: 4px; }
-.sb .mood-chips .chip { height: 24px; padding: 0 9px; border-radius: 12px; font-size: var(--text-caption); color: var(--soft); background: var(--panel2); border: 1px solid var(--line); cursor: pointer; }
+.sb .sentence-panel { display: grid; gap: 10px; align-content: start; }
+.sb .sentence-meta { font: var(--text-caption) var(--mono); color: var(--muted); text-align: right; }
+.sb .sentence-box { border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); overflow: hidden; }
+.sb .sentence-box textarea { display: block; width: 100%; box-sizing: border-box; min-height: 0; padding: 10px 12px; border: 0; border-radius: 0; background: transparent; font-size: var(--text-ui); line-height: 1.45; resize: none; field-sizing: content; }
+.sb .clip-player { display: flex; align-items: center; gap: 10px; padding: 4px 10px 6px 6px; border-top: 1px solid var(--line); }
+.sb .clip-player button { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; }
+.sb .clip-player .wave { flex: 1; min-width: 0; height: 26px; display: flex; align-items: center; gap: 1.5px; }
+.sb .clip-player .wave i { flex: 1; min-width: 1px; border-radius: 1px; background: color-mix(in oklab, var(--cyan) 38%, transparent); }
+.sb .clip-player .wave i.on { background: var(--cyan); }
+.sb .clip-player .mono { flex: none; font: var(--text-caption) var(--mono); color: var(--soft); }
+.sb .seg-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); }
+.sb .seg-tabs button { height: 28px; border: 0; border-radius: 7px; background: transparent; color: var(--soft); font: inherit; font-size: var(--text-ui); cursor: pointer; }
+.sb .seg-tabs button[aria-selected="true"] { background: var(--panel); color: var(--text); box-shadow: 0 0 0 1px var(--line); }
+.sb .sentence-tab { display: grid; gap: 8px; align-content: start; }
+.sb .sentence-tab .field-label { margin: 6px 0 0; }
+.sb .mood-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.sb .mood-chips .chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 11px; border-radius: 13px; font-size: var(--text-caption); color: var(--soft); background: var(--panel2); border: 1px solid var(--line); cursor: pointer; }
 .sb .mood-chips .chip[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); background: color-mix(in oklab, var(--cyan) 12%, transparent); }
+.sb .mood-chips .chip .glyph { width: 12px; height: 12px; }
+.sb .mood-chips .chip.more { color: var(--muted); }
 .sb .mood-chips .chip:disabled { opacity: .5; cursor: default; }
-.sb .emotion-picker .range-row { flex-wrap: wrap; margin: 0; }
-.sb .cut-summary .mood-previews { max-height: 230px; overflow-y: auto; margin: 0; }
+.sb .style-previews { display: grid; gap: 8px; }
+.sb .style-previews .field-label { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 0; }
+.sb .style-previews .seg { display: inline-flex; gap: 0; font: var(--text-caption) var(--sans, inherit); text-transform: none; letter-spacing: 0; }
+.sb .style-previews .seg button { padding: 0 8px; height: 22px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font: inherit; }
+.sb .style-previews .seg button + button { border-left: 1px solid var(--line); }
+.sb .style-previews .seg button[aria-checked="true"] { color: var(--text); }
+.sb .style-previews .hint { margin: 0; }
+.sb .cat-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.sb .cat-pills button { height: 24px; padding: 0 9px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--soft); font: inherit; font-size: var(--text-caption); cursor: pointer; }
+.sb .cat-pills button em { font-style: normal; color: var(--muted); margin-left: 3px; }
+.sb .cat-pills button[aria-selected="true"] { color: var(--text); border-color: var(--cyan); background: color-mix(in oklab, var(--cyan) 10%, transparent); }
+.sb .cut-summary .mood-previews { max-height: 252px; overflow-y: auto; margin: 0; gap: 4px; }
+.sb .cut-summary .mood-previews.pinned { max-height: none; }
+.sb .cut-summary .mood-previews li { grid-template-columns: 34px minmax(0, 1fr) auto; padding: 4px 6px; border-radius: 8px; background: var(--panel2); }
+.sb .cut-summary .mood-previews li.on { background: color-mix(in oklab, var(--cyan) 14%, transparent); }
+.sb .cut-summary .mood-previews .apply { height: 28px; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; }
+.sb .style-previews .build-row { display: flex; align-items: center; justify-content: space-between; margin: 0; }
+.sb .sentence-footer { position: sticky; bottom: -16px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin: 6px -16px -16px; padding: 12px 16px 16px; border-top: 1px solid var(--line); background: var(--panel); z-index: 2; }
+.sb .sentence-footer .revoice-status { grid-column: 1 / -1; margin: 0; }
+.sb .sentence-footer button { height: 40px; font-size: var(--text-control); }
+.sb .sentence-footer button.primary { background: var(--cyan); color: #04141a; border-color: var(--cyan); font-weight: 600; }
+.sb .sentence-footer button.primary:disabled { opacity: .45; }
 .sb .revoice-status { display: grid; gap: 6px; margin: 4px 0 10px; }
 .sb .revoice-status progress { width: 100%; height: 6px; }
 .sb .revoice-status .hint, .sb .revoice-status .error { margin: 0; }
