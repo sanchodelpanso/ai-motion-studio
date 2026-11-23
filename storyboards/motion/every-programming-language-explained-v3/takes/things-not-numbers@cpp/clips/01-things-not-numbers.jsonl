@@ -113,3 +113,7 @@
 {"id":"k-card-0","target":"compiler","verb":"drive","channel":"card","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"cc-on-0","target":"ccard","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"v-land-back","target":"video","verb":"drive","channel":"land","from":1,"to":2,"start":{"with":"v-outline"},"length":1.2,"ease":"eio","by":"hand"}
+{"id":"pl-x","target":"tower","verb":"drive","channel":"pullX","from":55,"to":55,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1.0,"ease":"eio","by":"hand"}

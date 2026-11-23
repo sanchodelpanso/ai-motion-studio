@@ -37,3 +37,6 @@
 {"id":"tw-off","target":"t-writer","verb":"drive","channel":"on","from":1,"to":0,"start":{"after":"pp-bump","gap":0},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"tr-off","target":"t-reader","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"pipelines","part":"p3101","word":36,"said":"changed,","at":77.49},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"pp-logosoff","target":"pp","verb":"drive","channel":"logosOff","from":0,"to":1,"start":{"scene":"pipelines","part":"p3101","word":34,"said":"can't","at":77.09},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"pl-end-at","target":"tower","verb":"drive","channel":"pullAt","from":4,"to":4,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"with":"cam-end","offset":0.47},"length":1.1,"ease":"eio","by":"hand"}

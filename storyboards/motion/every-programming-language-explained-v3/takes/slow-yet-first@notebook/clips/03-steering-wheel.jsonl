@@ -80,3 +80,7 @@
 {"id":"py-away-hand","target":"hand","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
 {"id":"tw-rest","about":"The rest of the stack turns see-through as Python hands the math to the GPU (comment 958)","target":"tower","verb":"drive","channel":"rest","from":0,"to":1,"start":{"scene":"steering-wheel","part":"p3609","word":14,"said":"hands","at":67.367},"length":1.2,"ease":"eio","by":"hand"}
 {"id":"ph-fade","about":"The phone turns see-through with the stack (comment 958)","target":"phone","verb":"keys","start":{"scene":"steering-wheel","part":"p3609","word":14,"said":"hands","at":67.367},"length":1.2,"by":"hand","channel":"at.a","keys":[[0,null],[1,0.4,"eio"]]}
+{"id":"pl-end-at","target":"tower","verb":"drive","channel":"pullAt","from":5,"to":5,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"with":"cam-end","offset":0.9},"length":1.1,"ease":"eio","by":"hand"}
+{"id":"pl-end-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"with":"tw-rest","offset":-0.3},"length":0.8,"ease":"eio","by":"hand"}

@@ -65,3 +65,6 @@
 {"id":"cw-back-jsq","target":"jsq","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
 {"id":"cw-back-dev-chrome","target":"dev-chrome","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
 {"id":"cw-back-dev-unreal","target":"dev-unreal","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"pl-end-at","target":"tower","verb":"drive","channel":"pullAt","from":6,"to":6,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"with":"cam-end","offset":1.56},"length":1.1,"ease":"eio","by":"hand"}

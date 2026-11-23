@@ -44,3 +44,6 @@
 {"id":"s14-n3-dim","target":"note3","verb":"keys","channel":"at.a","keys":[[0,null],[1,0.35,"eio"]],"start":{"with":"c14-roff"},"length":0.5,"by":"hand"}
 {"id":"s14-admin-up","target":"card14","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"c14-r3","offset":-0.3},"length":0.4,"by":"hand"}
 {"id":"s14-mem-on","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"cc-on"},"length":0.5,"by":"hand"}
+{"id":"pl-end-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"with":"cam-stack3"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-blk","target":"tower","verb":"drive","channel":"pullBlk","from":0,"to":0,"start":{"with":"cam-stack3"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"with":"cam-stack3","offset":0.9},"length":1.1,"ease":"eio","by":"hand"}

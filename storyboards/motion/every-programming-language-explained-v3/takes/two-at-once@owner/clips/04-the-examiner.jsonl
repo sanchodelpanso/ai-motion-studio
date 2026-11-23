@@ -36,3 +36,6 @@
 {"id":"end-hide-dc","target":"dc","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-end"},"length":0.8,"by":"hand"}
 {"id":"end-back-comp","target":"compiler","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"at":91.204},"length":0.02,"by":"hand"}
 {"id":"end-back-dc","target":"dc","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"at":91.204},"length":0.02,"by":"hand"}
+{"id":"pl-end-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-blk","target":"tower","verb":"drive","channel":"pullBlk","from":2,"to":2,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"with":"cam-end","offset":0.99},"length":1.1,"ease":"eio","by":"hand"}

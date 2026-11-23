@@ -112,3 +112,7 @@
 {"id":"chr-lit-off","target":"dev-chrome","verb":"drive","channel":"lit","from":1,"to":0,"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"Reading","at":22.991},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"unr-lit-off","target":"dev-unreal","verb":"drive","channel":"lit","from":1,"to":0,"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"Reading","at":22.991},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"js-page1","target":"jsrc","verb":"drive","channel":"page","from":0,"to":1,"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"Reading","at":22.991},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"pl-x","target":"tower","verb":"drive","channel":"pullX","from":55,"to":55,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":2,"to":2,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1.0,"ease":"eio","by":"hand"}
