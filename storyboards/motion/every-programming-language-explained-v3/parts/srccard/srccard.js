@@ -13,7 +13,7 @@
 // run (the running line, -1 none; a fraction moves the dot between lines); note (notes shown, in order); struck (strikes
 // drawn, in order, a fraction drawing the next); spans (spans shown, in order); msg (the message shown, -1 none; a fraction
 // crossfades); leads (leaders drawn, in order); dim 0 → 1 the card greys back (it is not the one being read).
-const __scK = { CARD: P.paper, SIDE: '#cfc5b2', TAB: '#e0dacd', RULE: P.batterySide, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong, GRN: P.right, WARM: '#ffe2cc', BADBG: '#fde9e7', OKBG: '#e7f5ec', LINE: '#d8d2c6' };
+const __scK = { CARD: '#c8c3ba', SIDE: '#cfc5b2', TAB: '#e0dacd', RULE: P.batterySide, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong, GRN: P.right, WARM: '#ffe2cc', BADBG: '#fde9e7', OKBG: '#e7f5ec', LINE: '#d8d2c6' };
 const __scV = new THREE.Vector3(), __scY = new THREE.Vector3(0, 1, 0), __scS = new THREE.Vector3();
 function __scC(v) { return Math.max(0, Math.min(1, v)); }
 function __scE(k) { const t = __scC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -122,11 +122,14 @@ function build(p) {
   // (comment 561) gone 0 → 1: compiled away, the code fades and the card thins to a dashed outline of itself
   const framed = (c, W, H, s) => { const gn = (s && s.gone) || 0;
     if (gn < .999) { c.save(); c.globalAlpha = 1 - gn; rr(c, 0, 0, W, H, R); c.clip(); inner(c, W, H, s); c.restore(); }
-    const lw = Math.max(.6, L.S * .07); c.save(); c.globalAlpha = 1 - .45 * gn; if (gn > .5) c.setLineDash([7, 6]); c.lineWidth = lw; c.strokeStyle = __scK.RULE; rr(c, lw / 2, lw / 2, W - lw, H - lw, R - lw / 2); c.stroke(); c.restore(); };
+    /* (creator, comment 956) a card lying on the paper with its shadow has no outline (only floating tags keep one): the rule shows only as the dashed ghost of a card compiled away */ if (gn < .001) return; const lw = Math.max(.6, L.S * .07); c.save(); c.globalAlpha = Math.min(1, gn * 2) * (1 - .45 * gn); if (gn > .5) c.setLineDash([7, 6]); c.lineWidth = lw; c.strokeStyle = __scK.RULE; rr(c, lw / 2, lw / 2, W - lw, H - lw, R - lw / 2); c.stroke(); c.restore(); };
   const cd = card(L.W, L.H, framed, { t: 1.4, col: __scK.CARD, side: __scK.SIDE, r: R, ppu: 8, state: {} }); body.add(cd); U.print = cd.userData.print; U.slab = cd.children[0];
   // (creator, 2026-11-19 "fix those back not rounded corners") printNoDepth: the print's see-through corners write no depth, so
   // the shadow drawn after them is not cut into a pale square behind each rounded corner
   if (p.printNoDepth) U.print.material.depthWrite = false;
+  // (creator, comment 965: "paper too emissive, shades not visible on white surface") the print is lit by the key and the sky to over 1×, so the
+  // card's face clipped to pure white (255) and no shadow or light gradient could show on it: held under 1× it keeps the card's own satin tone
+  U.print.material.color.setScalar(.8);
   // the like's dot at the running line's margin
   U.dot = likeDot(Math.max(2.4, L.S * .18)); U.dot.visible = false; body.add(U.dot);
   // leaders from a word to the thing it names
