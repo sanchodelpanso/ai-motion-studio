@@ -91,7 +91,7 @@
   "env": 0.2,
   "roughness": 0.42,
   "metalness": 0.04,
-  "glow": 0.3,
+  "glow": 0.45,
   "vignette": 0.16,
   "fogNear": 6000,
   "fogFar": 14000,

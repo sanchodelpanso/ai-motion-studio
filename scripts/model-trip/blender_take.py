@@ -479,6 +479,17 @@ if WORLD == "studio" and KN:
     if sun_o is not None:
         sun_o.data.energy *= ratio("key", "sun")
         sun_o.data.angle *= ratio("penumbra", "shadowSoft", "shadowBlur", "keySoft")
+    # (style review 2026-11-23) the look's back light, a soft warm rim from front-left (the WebGL look's
+    # DirectionalLight at -420, 300, 520): a second sun at the same share of the key, no shadow of its own
+    bk = KV.get("back") if "back" in KLIVE else None
+    if sun_o is not None and isinstance(bk, (int, float)) and bk > 0 and isinstance(KV.get("sun"), (int, float)) and KV["sun"] > 0:
+        KUSED.add("back")
+        rim = bpy.data.lights.new("studio-rim", "SUN"); rim.energy = sun_o.data.energy * bk / KV["sun"]; rim.angle = math.radians(8)
+        bc = KV.get("backColor"); rim.color = mtlib.lin(bc)[:3] if isinstance(bc, str) and bc.startswith("#") else (1, 1, 1)
+        rim.use_shadow = False
+        ro = bpy.data.objects.new("studio-rim", rim); scene.collection.objects.link(ro)
+        rd = mtlib.to_b((-420, 300, 520)).normalized()
+        ro.rotation_euler = (-rd).to_track_quat("-Z", "Y").to_euler()
     w = scene.world
     bg = next((n for n in w.node_tree.nodes if n.type == "BACKGROUND"), None) if w and w.use_nodes else None
     if bg is not None:
