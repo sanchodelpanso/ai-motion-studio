@@ -28,7 +28,7 @@
 {"id":"heap-tie","target":"heap","verb":"drive","channel":"tie","from":0,"to":1,"start":{"scene":"never-hand-back","part":"p2004","word":10,"said":"that","at":40.406},"length":1,"ease":"eio","by":"hand"}
 {"id":"heap-wake","target":"heap","verb":"drive","channel":"wake","from":0,"to":1,"start":{"after":"heap-tie","gap":-0.25},"length":1,"ease":"eio","by":"hand"}
 {"id":"heap-patrol","target":"heap","verb":"drive","channel":"patrol","from":0,"to":1,"start":{"scene":"never-hand-back","part":"p2004","word":19,"said":"manages","at":43.676},"length":2.2,"ease":"eio","by":"hand"}
-{"id":"cam-heap2","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1200,0,1545,0,62,2750,14],"eio"]],"start":{"scene":"the-collector","part":"p2105","word":0,"said":"Every","at":45.552},"length":1.6,"by":"hand"}
+{"id":"cam-heap2","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1060,0,1650,0,64,2000,14],"eio"]],"start":{"scene":"the-collector","part":"p2105","word":0,"said":"Every","at":45.552},"length":1.6,"by":"hand"}
 {"id":"j-r3","target":"jcard","verb":"drive","channel":"run","from":2,"to":3,"start":{"scene":"the-collector","part":"p2105","word":0,"said":"Every","at":45.552},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"bc-solo","target":"bc","verb":"drive","channel":"solo","from":0,"to":1,"start":{"with":"cf-on"},"length":1.2,"ease":"eio","by":"hand"}
 {"id":"mem-off","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cf-on"},"length":0.8,"by":"hand"}

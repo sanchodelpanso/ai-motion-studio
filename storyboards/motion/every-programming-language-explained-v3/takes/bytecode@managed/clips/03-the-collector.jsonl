@@ -4,3 +4,5 @@
 {"id":"heap-fresh","target":"heap","verb":"drive","channel":"fresh","from":0,"to":1,"start":{"scene":"the-collector","part":"p2108","word":13,"said":"space","at":59.75},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"heap-tryb","target":"heap","verb":"drive","channel":"tryb","from":0,"to":1,"start":{"scene":"the-collector","part":"p2109","word":5,"said":"taken","at":62.938},"length":2.6,"ease":"eio","by":"hand"}
 {"id":"heap-hold","target":"heap","verb":"drive","channel":"hold","from":0,"to":1,"start":{"scene":"the-collector","part":"p2109","word":2,"said":"nothing","at":62.137},"length":2.6,"ease":"eio","by":"hand"}
+{"id":"jcard-sweep-away","target":"jcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-heap2"},"length":0.6,"by":"hand"}
+{"id":"jcard-sweep-back","target":"jcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"cam-gauge"},"length":0.6,"by":"hand"}
