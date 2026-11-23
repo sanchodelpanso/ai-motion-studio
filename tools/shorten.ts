@@ -8,6 +8,7 @@
 // and measured, and a dragged-shorter one still more than 10% over its time gets one more try, alone. The asks are then
 // resolved with what was done, and voice-synced scenes follow their new words (tools/voice-sync.ts).
 import { CODEX_DEFAULT_MODEL } from '../src/agents/codex.ts';
+import { MLX_DEFAULT_MODEL } from '../src/agents/mlx.ts';
 import { GEMINI_DEFAULT_MODEL } from '../src/agents/gemini.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { extractJson, sceneForPrompt } from '../src/storyboard/generate.ts';
@@ -93,7 +94,7 @@ export interface RewriteEngine { engine: ShotEngine; model: string; effort?: str
 /** One model call, on the engine chosen in the top bar (else the one the board was planned with). */
 async function ask(doc: StoryboardDoc, system: string, request: string, chosen: RewriteEngine | undefined, numPredict: number) {
   const engine: ShotEngine = chosen?.engine ?? (doc.guidance?.engine as ShotEngine | undefined) ?? 'claude';
-  const model = chosen?.model ?? doc.guidance?.model ?? (engine === 'codex' ? CODEX_DEFAULT_MODEL : engine === 'gemini' ? GEMINI_DEFAULT_MODEL : engine === 'ollama' ? 'qwen3:8b' : 'opus');
+  const model = chosen?.model ?? doc.guidance?.model ?? (engine === 'codex' ? CODEX_DEFAULT_MODEL : engine === 'gemini' ? GEMINI_DEFAULT_MODEL : engine === 'ollama' ? MLX_DEFAULT_MODEL : 'opus');
   const effort = chosen ? chosen.effort : doc.guidance?.effort ?? (engine === 'ollama' ? undefined : 'medium');
   const reply = await clientFor(engine, effort).chat({ model, messages: [{ role: 'system', content: system }, { role: 'user', content: request }], temperature: .4, numCtx: 65536, numPredict });
   return extractJson(reply.content);

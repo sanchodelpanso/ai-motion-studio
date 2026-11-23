@@ -176,7 +176,7 @@ The same from the terminal:
 
 ```sh
 npm run model -- "a treasure chest whose lid opens" --engine claude --model sonnet
-npm run model -- "a windmill with turning blades" --engine ollama --model qwen3-coder:30b --vision
+npm run model -- "a windmill with turning blades" --engine ollama --model mlx:mlx-community/Inkling-2-Mini-4bit --vision
 npm run model -- "a desk lamp that swings its arm down" --live     # your own open Blender
 ```
 

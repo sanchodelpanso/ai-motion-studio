@@ -46,8 +46,6 @@ export interface ChatRequest {
   numCtx?: number;
   numPredict?: number;
   think?: boolean;
-  /** Soft reasoning depth for MLX Qwen3.8; does not shorten the final-answer token allowance. */
-  reasoningEffort?: 'low' | 'medium' | 'xhigh';
   signal?: AbortSignal;
   /** What the call is for, in the usage log (renders/claude-usage.jsonl): "motion:sequence scene@take". */
   job?: string;

@@ -13,11 +13,10 @@ export function mlxBase(ollamaBase: string) {
   return (typeof process !== 'undefined' && process.env.MLX_URL) || 'http://127.0.0.1:8090';
 }
 
-/**
- * Offered whenever the server is up, best first (the first is the default pick): the server's discovery skips the
- * Qwen3-VL repo, whose shard index lists shards it does not ship, and names like Qwen3.8 say nothing of vision.
- */
-export const MLX_MODELS = ['lmstudio-community/Qwen3.8-27B-MLX-8bit', 'mlx-community/Qwen3-VL-30B-A3B-Instruct-8bit'];
+/** Offered whenever the server is up, best first (the first is the default pick); the server's discovery lists only names that say vision. */
+export const MLX_MODELS = ['mlx-community/Inkling-2-Mini-4bit'];
+/** What a job runs on when no local model was chosen. */
+export const MLX_DEFAULT_MODEL = `${MLX_PREFIX}${MLX_MODELS[0]}`;
 
 /** Models the server can load: vision-language models, every one able to see pictures and call tools. */
 export async function mlxModels(base: string): Promise<OllamaModel[]> {
@@ -49,10 +48,6 @@ export async function mlxChat(base: string, req: ChatRequest): Promise<ChatResul
   // Think before answering, as Claude does at its default effort: a free-form reply only, since a JSON schema
   // constrains decoding from the first token and a tool turn is one of many. Instruct-only models ignore it.
   const thinking = req.think ?? (!req.format && !req.tools?.length);
-  // Qwen3.8's template otherwise silently selects xhigh, even for a tiny creative request.
-  // Native effort changes its reasoning instructions, without forcing an early end to thinking.
-  const reasoningEffort = thinking && /(?:^|\/)Qwen3\.8-/i.test(req.model.slice(MLX_PREFIX.length))
-    ? req.reasoningEffort ?? 'medium' : undefined;
   let res: Response;
   try {
     res = await fetch(`${base}/v1/chat/completions`, {
@@ -68,7 +63,6 @@ export async function mlxChat(base: string, req: ChatRequest): Promise<ChatResul
         ...(req.tools?.length && { tools: req.tools }),
         temperature: req.temperature ?? 0.4,
         enable_thinking: thinking,
-        ...(reasoningEffort && { reasoning_effort: reasoningEffort }),
         ...(thinking && { thinking_budget: THINKING_BUDGET }),
         // The reasoning is generated too: the answer keeps its own budget on top of it.
         max_tokens: (req.numPredict ?? 8000) + (thinking ? THINKING_BUDGET : 0),
@@ -76,7 +70,7 @@ export async function mlxChat(base: string, req: ChatRequest): Promise<ChatResul
     });
   } catch (e) {
     if (req.signal?.aborted) throw e;
-    throw new Error(`The MLX server is not running at ${base}: turn on Local models in Settings (or choose Ollama in an engine picker), or run "npm run mlx".`);
+    throw new Error(`The MLX server is not running at ${base}: turn on Local models in Settings (or choose Local in an engine picker), or run "npm run mlx".`);
   }
   if (!res.ok || !res.body) throw new Error(`MLX chat failed: ${res.status} ${await res.text().catch(() => '')}`.trim());
 

@@ -23,7 +23,7 @@ interface Connection {
   waiting?: boolean;
 }
 
-export const ENGINE_LABEL: Record<ShotEngine, string> = { codex: 'Codex', gemini: 'Gemini', claude: 'Claude', ollama: 'Ollama' };
+export const ENGINE_LABEL: Record<ShotEngine, string> = { codex: 'Codex', gemini: 'Gemini', claude: 'Claude', ollama: 'Local' };
 
 const KEYS = {
   engine: 'cs-motion.storyboard.engine',
@@ -145,7 +145,7 @@ export function useEngine({ tools }: { tools: boolean }): EngineChoice {
   const loadLocal = useCallback(async () => {
     if (!await localModels.on()) {
       setOllamaModels([]);
-      setConn(all => ({ ...all, ollama: { state: 'off', error: tr('Local models are off, so none is kept in memory. Choose Ollama, or turn them on in Settings.') } }));
+      setConn(all => ({ ...all, ollama: { state: 'off', error: tr('Local models are off, so none is kept in memory. Choose Local, or turn them on in Settings.') } }));
       return;
     }
     try {
@@ -165,7 +165,7 @@ export function useEngine({ tools }: { tools: boolean }): EngineChoice {
     setConn(all => ({ ...all, ollama: { state: 'checking' } }));
     localModels.set(true).catch(e => setConn(all => ({ ...all, ollama: { state: 'down', error: (e as Error).message } })));
   }, []);
-  // Choosing Ollama is what turns local models on.
+  // Choosing Local is what turns local models on.
   const offLocal = conn.ollama.state === 'off';
   const chooseEngine = useCallback((e: ShotEngine) => { setEngine(e); if (e === 'ollama' && offLocal) turnOnLocal(); }, [setEngine, offLocal, turnOnLocal]);
 
@@ -265,7 +265,7 @@ export function EnginePicker({ choice, disabled, engines = ENGINE_IDS }: { choic
         )}
         {p.engine === 'ollama' && (
           <div className="engine-model-selects">
-            <select aria-label={tr('Ollama model')} value={p.ollamaModel} onChange={e => p.setOllamaModel(e.target.value)} disabled={disabled || !p.ollamaModels.length}>
+            <select aria-label={tr('Local model')} value={p.ollamaModel} onChange={e => p.setOllamaModel(e.target.value)} disabled={disabled || !p.ollamaModels.length}>
               {!p.ollamaModels.length && <option value="">{p.tools ? tr('No tool-calling models') : tr('No models')}</option>}
               {p.ollamaModels.map(m => <option key={m.name} value={m.name}>{m.name.startsWith('mlx:') ? `${m.name.slice(m.name.lastIndexOf('/') + 1)} · MLX` : m.name}{m.capabilities.includes('vision') ? tr(' · sees') : ''}</option>)}
             </select>

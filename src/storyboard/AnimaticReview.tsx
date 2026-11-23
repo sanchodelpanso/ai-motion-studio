@@ -10,7 +10,7 @@ import { durationOf, pad2, sceneLookOf, type StoryboardDoc } from './types.ts';
 /** What the review panel's toggle and a scene's header show: a review at work, and the issues its latest reviews found. */
 export interface ReviewSummary { running: boolean; issues: number; scenes: Record<string, { issues: number; stale: boolean }> }
 
-const ENGINE_NAME: Record<string, string> = { claude: 'Claude', codex: 'Codex', gemini: 'Gemini', ollama: 'Ollama' };
+const ENGINE_NAME: Record<string, string> = { claude: 'Claude', codex: 'Codex', gemini: 'Gemini', ollama: 'Local' };
 
 /** What the first-time viewer took from the scene, before being told what it was for. */
 function ColdRead({ review, onSeek }: { review: VisualReview; onSeek(at: number): void }) {
@@ -118,7 +118,7 @@ export default function AnimaticReview({ doc, index, onSeek, onOpenScene, onStat
   return <div className="visual-review sections">
     <p className="hint">{tr('Each drawn scene is first watched cold: a first-time viewer of this audience sees eight sampled frames with the timed narration, and nothing of the plan, and says what it told them, what problem it posed and where they got lost. Then, told what the scene was for, an art director judges how it looks and an educator judges the gap. They see frames, not continuous motion, and read the narration rather than hear it. Reviews suggest fixes without changing your drawings.')}</p>
     <EngineNote choice={choice} />
-    {choice.engine === 'ollama' && <p className="hint">{tr('The frames are pictures: an Ollama model reviews them only if it reads images.')}</p>}
+    {choice.engine === 'ollama' && <p className="hint">{tr('The frames are pictures: a local model reviews them only if it reads images.')}</p>}
     <div className="actions">
       {job ? <button className="go stop" disabled={busy} onClick={stop}>{tr('Stop review')}</button> : <>
         <button className="go" disabled={busy || !status || !choice.ready || !here?.scenes[scene.id]?.code} onClick={() => run([scene.id])}>{tr('Review scene')} {pad2(index + 1)}</button>

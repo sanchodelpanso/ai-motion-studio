@@ -4,6 +4,7 @@
 // proposal, or some of it, on the page.
 import { z } from 'zod';
 import { CODEX_DEFAULT_MODEL } from '../src/agents/codex.ts';
+import { MLX_DEFAULT_MODEL } from '../src/agents/mlx.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { cutForModel, proposalBase, type Proposal, type ProposedEdit } from '../src/editor/assist.ts';
 import { applyEditOps, type EditOp } from '../src/editor/ops.ts';
@@ -80,7 +81,7 @@ export function proposeEdits(board: string, ask: string, choice: { engine: ShotE
     // The pauses inside the sentences, found by the analysis, so the model can name them.
     const program = resolveProgram(doc, { voice: voice && await withSilences(board, voice), sound });
     const reply = await clientFor(choice.engine, choice.effort ?? 'medium').chat({
-      model: choice.model ?? (choice.engine === 'codex' ? CODEX_DEFAULT_MODEL : choice.engine === 'ollama' ? 'qwen3:8b' : 'opus'),
+      model: choice.model ?? (choice.engine === 'codex' ? CODEX_DEFAULT_MODEL : choice.engine === 'ollama' ? MLX_DEFAULT_MODEL : 'opus'),
       messages: [{ role: 'system', content: ASSIST_SYSTEM }, { role: 'user', content: JSON.stringify({ cut: cutForModel(doc, program, sound?.library ?? []), ask }) }],
       temperature: 0.3, numCtx: 65536, numPredict: 6000,
     });

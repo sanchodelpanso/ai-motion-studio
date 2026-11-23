@@ -96,9 +96,9 @@ function LocalModelsCheck() {
     try { await localModels.set(next); } catch (e) { setOn(!next); setError((e as Error).message); } finally { setBusy(false); }
   };
   return <>
-    <label className="settings-check" title={tr('On: the MLX server starts and Ollama\'s models are offered in the engine pickers. Off: Ollama\'s loaded models are unloaded and the MLX server is stopped, freeing the memory they held.')}>
+    <label className="settings-check" title={tr('On: the MLX server starts and local models are offered in the engine pickers. Off: loaded local models are unloaded and the MLX server is stopped, freeing the memory they held.')}>
       <input type="checkbox" checked={!!on} disabled={on === null || busy} onChange={e => void toggle(e.target.checked)} />
-      <span>{tr('Local models (Ollama, MLX)')}<small>{busy ? (on ? tr('Starting…') : tr('Unloading…')) : tr('Off: none is started or kept in memory. Choosing Ollama turns them on.')}</small></span>
+      <span>{tr('Local models (Ollama, MLX)')}<small>{busy ? (on ? tr('Starting…') : tr('Unloading…')) : tr('Off: none is started or kept in memory. Choosing Local turns them on.')}</small></span>
     </label>
     {error && <small className="settings-key-error" role="alert">{error}</small>}
   </>;

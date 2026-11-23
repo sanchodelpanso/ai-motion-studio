@@ -132,7 +132,6 @@ export function startAdd(input: AddInput): LookJob {
       current.phase = 'thinking';
       const reply = await client.chat({
         model: input.model, messages, signal: current.controller.signal, temperature: 0.9, numCtx: 16_384, numPredict: 2_000,
-        reasoningEffort: 'low',
         onStatus: s => { current.phase = s === 'writing' ? 'writing' : 'thinking'; },
         onToken: () => { current.phase = 'writing'; },
       });

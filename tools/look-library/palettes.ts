@@ -38,7 +38,6 @@ export function startPalettes(input: PalettesInput): LookJob {
       current.phase = 'thinking';
       const reply = await client.chat({
         model: input.model, messages, signal: current.controller.signal, temperature: 0.9, numCtx: 16_384, numPredict: 4_000,
-        reasoningEffort: 'low',
         onStatus: s => { current.phase = s === 'writing' ? 'writing' : 'thinking'; },
         onToken: () => { current.phase = 'writing'; },
       });

@@ -308,7 +308,7 @@ function ModelPicker({ value, choice, onChange, disabled, auto, onAuto }: { valu
   const efforts: readonly string[] = value.engine === 'claude' ? CLAUDE_EFFORTS : value.engine === 'codex' ? CODEX_EFFORTS : [];
   const pick = (engine: EngineId) => {
     const first = engine === 'claude' ? 'opus' : engine === 'codex' ? p.codexModel : engine === 'gemini' ? p.geminiModel : p.ollamaModel;
-    // Choosing Ollama turns local models on (src/agents/local-models.ts).
+    // Choosing Local turns local models on (src/agents/local-models.ts).
     if (engine === 'ollama' && p.connections.ollama.state === 'off') p.turnOnLocal();
     onChange({ engine, model: first, ...(engine === 'claude' && { effort: 'medium' }), ...(engine === 'codex' && { effort: p.codexEffort }) });
   };

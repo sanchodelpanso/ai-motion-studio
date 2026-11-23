@@ -1,7 +1,8 @@
 // Build a 3D model in Blender from the terminal. The chosen engine drives the Blender MCP tools: it writes
 // Python, looks at renders of what it built, fixes it, and exports a GLB into scenes/models/.
 //   npm run model -- "a treasure chest whose lid opens" --engine claude --model sonnet
-//   npm run model -- "a windmill with turning blades" --model qwen3-coder:30b-a3b-q8_0
+//   npm run model -- "a windmill with turning blades" --model mlx:mlx-community/Inkling-2-Mini-4bit
+import { MLX_DEFAULT_MODEL } from '../src/agents/mlx.ts';
 import { runBlenderBuild, type BuildEngine } from '../tools/blender-agent.ts';
 import { blenderStatus, liveBlenderStatus } from '../tools/blender.ts';
 
@@ -18,7 +19,7 @@ async function main() {
   }
   const engine = (flag('--engine') ?? 'claude') as BuildEngine;
   if (!ENGINES.includes(engine)) { console.error(`--engine must be one of ${ENGINES.join(', ')}`); return 1; }
-  const model = flag('--model') ?? (engine === 'claude' ? 'sonnet' : engine === 'codex' || engine === 'gemini' ? 'default' : 'qwen3-coder:30b');
+  const model = flag('--model') ?? (engine === 'claude' ? 'sonnet' : engine === 'codex' || engine === 'gemini' ? 'default' : MLX_DEFAULT_MODEL);
 
   const live = args.includes('--live');
   const status = live ? await liveBlenderStatus() : await blenderStatus();

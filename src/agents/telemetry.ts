@@ -24,7 +24,7 @@ export function setRequestExpander(next: typeof expand) { expand = next; }
 
 export async function observedChat(engine: string, req: ChatRequest, run: (req: ChatRequest) => Promise<ChatResult>): Promise<ChatResult> {
   if (expand) req = await expand(req);
-  const live = observeModel(engine, req.model, { messages: req.messages, tools: req.tools, format: req.format, temperature: req.temperature, numCtx: req.numCtx, numPredict: req.numPredict, think: req.think, reasoningEffort: req.reasoningEffort });
+  const live = observeModel(engine, req.model, { messages: req.messages, tools: req.tools, format: req.format, temperature: req.temperature, numCtx: req.numCtx, numPredict: req.numPredict, think: req.think });
   if (!live) return run(req);
   let wrote = false, thought = false;
   try {
