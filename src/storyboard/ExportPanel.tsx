@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
 import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
 import type { ExportProgress, VideoQuality } from './export-video.ts';
+import { sampleClips } from './export-video.ts';
 import { isActive, pageJobs, useJobEnds, usePageJobs } from '../jobs/page-jobs.ts';
 import type { SheetsJob, VideoJob } from '../jobs/kinds.ts';
 import { loadMotionPlayback } from '../mg/playback.ts';
@@ -68,9 +69,11 @@ interface Settings {
   /** The Blender video's render: engine, how much noise is left (a preset or custom), and the size it renders at. */
   engine: 'cycles' | 'eevee';
   noise: Noise; samples: number; threshold: number; denoise: boolean; scale: (typeof SCALES)[number];
+  /** A Blender check: ten one-second clips picked at random where 3D plays in the range, cut together (10 s), not the whole range. */
+  sample: boolean;
 }
 const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, voice: true, subtitles: true, music: true, effects: true, range: 'all', motionBlur: false, review: false,
-  engine: 'cycles', noise: 'preview', samples: 16, threshold: .1, denoise: true, scale: .5 };
+  engine: 'cycles', noise: 'preview', samples: 16, threshold: .1, denoise: true, scale: .5, sample: false };
 const KEY = 'cs-motion.storyboard.export';
 // The mode is not a setting: each section sends its own. Settings saved before the sections existed may still hold shots3d; it is ignored.
 const load = (): Settings => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return DEFAULTS; } };
@@ -157,21 +160,24 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
   const busy = !!running || !!sheets || queuing;
 
   // whether the board plays any 3D take (the Blender video renders those)
-  const [has3d, setHas3d] = useState(false);
-  useEffect(() => { loadMotionPlayback(doc.id).then(m => setHas3d([...m.values()].some(x => x.played.seq.dim === '3d')), () => undefined); }, [doc.id]);
+  const [spans3d, setSpans3d] = useState<{ from: number; to: number }[]>([]);
+  useEffect(() => { loadMotionPlayback(doc.id).then(m => setSpans3d(doc.scenes.filter(s => m.get(s.id)?.played.seq.dim === '3d').map(s => ({ from: s.start, to: s.end }))), () => undefined); }, [doc]);
+  const has3d = spans3d.length > 0;
 
   // An export runs in the app's jobs window (src/jobs/runner.ts), not in this page: it goes on when another storyboard
   // is opened or the page reloads, and shows here again when it is back (2026-11-20).
   const run = async (mode: Mode) => {
     setErrors(e => ({ ...e, [mode]: '' }));
     const named: Named = mode === '2d' || mode === 'blender' ? mode : built === doc.scenes.length ? '3d' : 'mixed';
+    const clips = mode === 'blender' && settings.sample ? sampleClips(from, to, 10, 1, spans3d) : undefined;
     const request: VideoJob = {
       doc, look2d: settings.look2d && !!produced,
       settings: {
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
         shots3d: mode === '3d', subtitles: withVoice && settings.subtitles, motionBlur: settings.motionBlur, review: settings.review,
         // The mode stays last before the date: the file list reads it from there.
-        label: `${stretch}${dub ? `-${dub.id}` : ''}${settings.review ? '-review' : ''}-${named}`,
+        label: `${stretch}${dub ? `-${dub.id}` : ''}${settings.review ? '-review' : ''}${clips ? '-sample' : ''}-${named}`,
+        ...(clips && { clips }),
         ...(dub && { dub: dub.id }),
         ...(withVoice && { volume: 1 }),
         music: withMusic, effects: withEffects,
@@ -388,6 +394,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
               </div>
             </div>
           </div>
+          <label className="check" title={tr('Ten one-second clips picked at random where 3D plays in the range, cut together: a quick check that the render works before the whole video')}><input type="checkbox" checked={settings.sample} disabled={busy} onChange={e => set({ sample: e.target.checked })} /> {tr('Sample only: 10 random 1-second clips (10 s)')}</label>
           {exportButton('blender', !has3d)}
         </div>
 

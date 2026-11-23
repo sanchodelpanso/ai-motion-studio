@@ -25,8 +25,9 @@ export interface SheetsJob { doc: StoryboardDoc; look2d: boolean; settings: Shee
 type Say = (p: Record<string, unknown> & { frame: number; frames: number }, phase?: string) => void;
 
 /** The stretch's 3D takes rendered in Blender (POST …/motion/blender-export), waited for: the windows the export draws from. */
-async function renderInBlender(doc: StoryboardDoc, from: number, to: number, req: BlenderRequest, signal: AbortSignal, say: (p: ExportProgress) => void) {
-  const windows = blenderWindows(doc, await loadMotionPlayback(doc.id), from, to);
+async function renderInBlender(doc: StoryboardDoc, ranges: { from: number; to: number }[], req: BlenderRequest, signal: AbortSignal, say: (p: ExportProgress) => void) {
+  const played = await loadMotionPlayback(doc.id);
+  const windows = ranges.flatMap(r => blenderWindows(doc, played, r.from, r.to));
   if (!windows.length) throw new Error(tr('No 3D take plays in this range: nothing to render in Blender.'));
   const url = `/api/storyboards/${encodeURIComponent(doc.id)}/motion/blender-export`;
   type Job = { id: string; state: string; error?: string; fps: number; windows: BlenderWindow[]; progress: { frame: number; frames: number; recorded: number; window: number; windows: number; phase: 'recording' | 'building' | 'rendering' } };
@@ -52,7 +53,7 @@ const PHASE: Record<ExportProgress['phase'], string> = { recording: 'Recording t
 export async function runVideo(req: VideoJob, signal: AbortSignal, say: Say) {
   const progress = (p: ExportProgress) => say({ ...p }, `${PHASE[p.phase]}: frame ${p.frame} of ${p.frames}`);
   const flat = req.look2d ? await prepareBoard(req.doc) : req.doc;
-  const blender = req.blender ? await renderInBlender(req.doc, req.settings.from, req.settings.to, req.blender, signal, progress) : undefined;
+  const blender = req.blender ? await renderInBlender(req.doc, req.settings.clips?.length ? req.settings.clips : [{ from: req.settings.from, to: req.settings.to }], req.blender, signal, progress) : undefined;
   const file = await exportVideo(flat, { ...req.settings, ...(blender && { blender: { fps: blender.fps, windows: blender.windows } }) }, { signal, onProgress: progress });
   // the MP4 holds the picture now: Blender's frames go (the reuse of a finished render only matters until it is written)
   if (blender) await apiFetch(`/api/storyboards/${encodeURIComponent(req.doc.id)}/motion/blender-export?id=${blender.id}`, { method: 'DELETE' }).catch(() => undefined);

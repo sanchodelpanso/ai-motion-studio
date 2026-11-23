@@ -37,6 +37,23 @@ export interface ExportSettings extends Omit<VideoRequest, 'board'> {
    * frame with its labels and overlays over it; the rest draw as ever.
    */
   blender?: { fps: number; windows: BlenderWindow[] };
+  /** A sample to check a render: these stretches of the board (seconds) one after another, hard cut, sound and all; from–to only spans them. */
+  clips?: ShortSegment[];
+}
+
+/** `count` stretches of `seconds` each at random in from–to, in board order and not overlapping; where 3D takes play when `within` names any (from, to). */
+export function sampleClips(from: number, to: number, count: number, seconds: number, within: { from: number; to: number }[] = []): ShortSegment[] {
+  const spans = (within.length ? within : [{ from, to }]).map(w => ({ from: Math.max(from, w.from), to: Math.min(to, w.to) })).filter(w => w.to - w.from >= seconds);
+  const pool = spans.length ? spans : [{ from, to: Math.max(from + seconds, to) }];
+  const total = pool.reduce((n, w) => n + w.to - w.from - seconds, 0);
+  const out: ShortSegment[] = [];
+  for (let k = 0; k < count * 20 && out.length < count; k++) {
+    let r = Math.random() * total, w = pool[0];
+    for (const x of pool) { w = x; if (r <= x.to - x.from - seconds) break; r -= x.to - x.from - seconds; }
+    const a = Math.round((w.from + Math.min(r, w.to - w.from - seconds)) * 100) / 100;
+    if (out.every(g => a + seconds <= g.from || a >= g.to)) out.push({ from: a, to: a + seconds });
+  }
+  return out.sort((x, y) => x.from - y.from);
 }
 
 /** A take's stretch rendered in Blender: from (s, the take's clock), frames at the export's fps, and where they are. */
@@ -226,7 +243,7 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
     const m = blender && played.get(doc.scenes[i].id);
     return !!m && m.played.seq.dim === '3d' && blender!.ensure(m.played.key, local + (m.played.span?.offset ?? 0));
   };
-  const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label, ...(settings.short && { segments: settings.short.segments }),
+  const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label, ...((settings.short || settings.clips) && { segments: settings.short?.segments ?? settings.clips }),
     ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects, ...(settings.review && { review: true }), ...(quality === 'low' && { audioKbps: SMALL_AUDIO_KBPS }), ...(settings.dub && { dub: settings.dub }) });
   const lines = settings.review ? reviewLines(doc, from, to, cues) : [];
   const reviewCanvas = Object.assign(document.createElement('canvas'), { width, height });
@@ -287,7 +304,15 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   });
   encoder.configure(config);
 
-  const frames = Math.max(1, Math.round((settings.short ? shortDuration(settings.short.segments) : to - from) * fps));
+  const clips = !settings.short && settings.clips?.length ? settings.clips : null;
+  const frames = Math.max(1, Math.round((settings.short ? shortDuration(settings.short.segments) : clips ? shortDuration(clips) : to - from) * fps));
+  /** Board time of the export's n-th frame: from on, or for a sample through its clips one after another. */
+  const boardTime = (n: number) => {
+    if (!clips) return from + n / fps;
+    let rest = n / fps;
+    for (const g of clips) { if (rest < g.to - g.from) return g.from + rest; rest -= g.to - g.from; }
+    return clips[clips.length - 1].to - .5 / fps;
+  };
   // A Short is drawn as its preview draws it: its stretches, through its camera.
   const shortFrames = settings.short && new ShortFrames(doc, settings.short.segments);
   const started = performance.now();
@@ -301,7 +326,7 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
         drawShortFrame(shortPainter, sketchCanvas, windowAt(settings.short!.camera, n / fps, stage), shortScratch);
         source = shortCanvas;
       } else {
-        const t = Math.min(from + n / fps, doc.duration - 0.001);
+        const t = Math.min(boardTime(n), doc.duration - 0.001);
         const i = sceneAt(doc, t), scene = doc.scenes[i], local = t - scene.start;
         if (last && last.scene !== i) { heldPainter.drawImage(last.source, 0, 0, sw, sh); held = i; }
         const rendered = await fromBlender(i, local);
