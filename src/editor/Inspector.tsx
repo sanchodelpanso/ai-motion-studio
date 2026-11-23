@@ -156,13 +156,21 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
   const mine = revoicing?.clip === clip ? revoicing : null;
   // While it is spoken again the sentence has no audio in the cut: the status stands in for it, with its new words.
   if ((!c || !spoken) && mine) return <RevoiceStatus mine={mine} onDone={onRevoiceDone} />;
+  const { scene, part } = clipParts(clip), item = doc.scenes.find(s => s.id === scene)?.narration.find(x => x.id === part);
+  // The words as planned (with their tags, quotes and numbers), not as spoken: they are what is edited and saved.
+  const planned = item && 'say' in item ? item.say : undefined;
+  // Its audio no longer matches its words (reworded, or a revoice that did not finish): it can still be spoken from here.
+  if ((!c || !spoken) && planned !== undefined && onRevoice && voiceSource(doc) === 'narration') return <>
+    <div className="field-label">{tr('Sentence')}<span>{tr('no voice for these words yet')}</span></div>
+    <SentenceWords clip={clip} said={planned} onRevoice={onRevoice} mine={mine} onDone={onRevoiceDone} />
+  </>;
   if (!c || !spoken) return <p className="hint">{tr('This sentence is not in the cut any more.')}</p>;
-  const e = doc.edit?.clips?.[clip] ?? {}, { scene } = clipParts(clip), n = doc.scenes.findIndex(s => s.id === scene);
+  const e = doc.edit?.clips?.[clip] ?? {}, n = doc.scenes.findIndex(s => s.id === scene);
   const set = (field: 'gain' | 'fadeIn' | 'fadeOut' | 'trimIn' | 'trimOut' | 'offset', value: number, preview: boolean) => onEdit([{ op: 'clip', clip, set: { [field]: value } }], preview);
   const trimIn = e.trimIn ?? 0, trimOut = e.trimOut ?? 0;
   return <>
     <div className="field-label">{tr('Sentence')}<span>{pad2(n + 1)} · {timecodeTenths(c.start)} · {c.length.toFixed(2)} s</span></div>
-    {onRevoice && voiceSource(doc) === 'narration' ? <SentenceWords clip={clip} said={spoken.text} onRevoice={onRevoice} mine={mine} onDone={onRevoiceDone} /> : <p className="said">“{spoken.text}”</p>}
+    {onRevoice && voiceSource(doc) === 'narration' ? <SentenceWords clip={clip} said={planned ?? spoken.text} onRevoice={onRevoice} mine={mine} onDone={onRevoiceDone} /> : <p className="said">“{spoken.text}”</p>}
     {voiceSource(doc) === 'narration' && <SentenceComments doc={doc} clip={clip} onComment={onComment} focus={commentFocus} />}
     <Fader label={tr('Level')} value={e.gain ?? 0} min={-24} max={12} reset={0} format={formatDb} onChange={(v, p) => set('gain', v, p)} />
     <Fader label={tr('Fade in')} value={e.fadeIn ?? 0} min={0} max={2} step={0.01} reset={0} format={ms} onChange={(v, p) => set('fadeIn', v, p)} />
