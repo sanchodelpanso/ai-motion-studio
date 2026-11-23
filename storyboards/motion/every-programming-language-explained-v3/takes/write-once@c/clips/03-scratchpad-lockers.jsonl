@@ -53,3 +53,4 @@
 {"id":"c12-roff2","target":"card12","verb":"drive","channel":"run","from":5,"to":-1,"start":{"scene":"the-note","part":"p1305","word":0,"said":"That","at":74.659},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"cam-note","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[20,0,1290,0,56,1500,14],"eio"]],"start":{"scene":"the-note","part":"p1305","word":0,"said":"That","at":74.659},"length":1.8,"by":"hand"}
 {"id":"m-lkkeep","target":"memcore","verb":"drive","channel":"lkkeep","from":0,"to":1,"start":{"with":"c12-roff2"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"ret-push-scratchpad-lockers-62","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-185,0,1220,3,58,1892,14],"eio"]],"start":{"scene":"scratchpad-lockers","part":"p1207","word":0,"said":"You","lead":0,"at":63.67},"length":10,"by":"hand","about":"(retention pass 2026-11-24) a 13 s hold on one framing: a slow push-in from this sentence"}

@@ -42717,6 +42717,930 @@
           ]
         }
       ]
+    },
+    {
+      "n": 247,
+      "parent": 246,
+      "at": 1795476074519,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "what-it-reads"
+      ],
+      "changes": [
+        {
+          "scene": "what-it-reads",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0301",
+              "say": "So what did it actually run?"
+            },
+            {
+              "id": "p0302",
+              "say": "Open the chip, and this is all there is: a pattern of on-and-off signals comes in, and the pattern physically opens a path."
+            },
+            {
+              "id": "p0303",
+              "say": "This one sends forty-one and one into an adding circuit. Forty-two."
+            },
+            {
+              "id": "p0304",
+              "pause": "RESULT holds 42.",
+              "seconds": 0.6
+            },
+            {
+              "id": "p0305",
+              "say": "Flip two switches, and the same wires subtract. That takes your like back."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0301",
+              "say": "So what did it actually run?"
+            },
+            {
+              "id": "p0302",
+              "say": "Open the chip, and this is all there is: a pattern of on-and-off signals comes in, and the pattern physically opens a path."
+            },
+            {
+              "id": "p0303",
+              "say": "[seed:470118] This one sends forty-one and one into an adding circuit"
+            },
+            {
+              "id": "p0304",
+              "pause": "RESULT holds 42.",
+              "seconds": 0.6
+            },
+            {
+              "id": "p0305",
+              "say": "Flip two switches, and the same wires subtract. That takes your like back."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 248,
+      "parent": 247,
+      "at": 1795476360938,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "what-it-reads"
+      ],
+      "changes": [
+        {
+          "scene": "what-it-reads",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0301",
+              "say": "So what did it actually run?"
+            },
+            {
+              "id": "p0302",
+              "say": "Open the chip, and this is all there is: a pattern of on-and-off signals comes in, and the pattern physically opens a path."
+            },
+            {
+              "id": "p0303",
+              "say": "[seed:470118] This one sends forty-one and one into an adding circuit"
+            },
+            {
+              "id": "p0304",
+              "pause": "RESULT holds 42.",
+              "seconds": 0.6
+            },
+            {
+              "id": "p0305",
+              "say": "Flip two switches, and the same wires subtract. That takes your like back."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0301",
+              "say": "So what did it actually run?"
+            },
+            {
+              "id": "p0302",
+              "say": "Open the chip, and this is all there is: a pattern of on-and-off signals comes in, and the pattern physically opens a path."
+            },
+            {
+              "id": "p0303",
+              "say": "[seed:470118] This one sends forty-one and one into an adding circuit"
+            },
+            {
+              "id": "p0304",
+              "pause": "RESULT holds 42.",
+              "seconds": 0.6
+            },
+            {
+              "id": "p0305",
+              "say": "[emotion:inviting] [seed:192291] Flip two switches, and the same wires subtract. That takes your like back."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 249,
+      "parent": 248,
+      "at": 1795476444703,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0401",
+              "say": "That's all a processor understands: patterns, a few billion of them every second."
+            },
+            {
+              "id": "p0402",
+              "say": "Nobody wants to wire those by hand."
+            },
+            {
+              "id": "p0403",
+              "say": "So every programming language is a machine built to write those patterns for us, and each one pays a different price."
+            },
+            {
+              "id": "p0404",
+              "say": "Follow your like back up, and you'll meet them all."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0401",
+              "say": "[seed:984207] And that's all a processor understands: patterns, a few billion of them every second."
+            },
+            {
+              "id": "p0402",
+              "say": "Nobody wants to wire those by hand."
+            },
+            {
+              "id": "p0403",
+              "say": "So every programming language is a machine built to write those patterns for us, and each one pays a different price."
+            },
+            {
+              "id": "p0404",
+              "say": "Follow your like back up, and you'll meet them all."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 250,
+      "parent": 249,
+      "at": 1795476488243,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0401",
+              "say": "[seed:984207] And that's all a processor understands: patterns, a few billion of them every second."
+            },
+            {
+              "id": "p0402",
+              "say": "Nobody wants to wire those by hand."
+            },
+            {
+              "id": "p0403",
+              "say": "So every programming language is a machine built to write those patterns for us, and each one pays a different price."
+            },
+            {
+              "id": "p0404",
+              "say": "Follow your like back up, and you'll meet them all."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0401",
+              "say": "[seed:984207] And that's all processor understands: patterns - a few billion of them every second."
+            },
+            {
+              "id": "p0402",
+              "say": "Nobody wants to wire those by hand."
+            },
+            {
+              "id": "p0403",
+              "say": "So every programming language is a machine built to write those patterns for us, and each one pays a different price."
+            },
+            {
+              "id": "p0404",
+              "say": "Follow your like back up, and you'll meet them all."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 251,
+      "parent": 250,
+      "at": 1795477898477,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0401",
+              "say": "[seed:984207] And that's all processor understands: patterns - a few billion of them every second."
+            },
+            {
+              "id": "p0402",
+              "say": "Nobody wants to wire those by hand."
+            },
+            {
+              "id": "p0403",
+              "say": "So every programming language is a machine built to write those patterns for us, and each one pays a different price."
+            },
+            {
+              "id": "p0404",
+              "say": "Follow your like back up, and you'll meet them all."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0401",
+              "say": "[seed:984207] And that's all processor understands: patterns - a few billion of them every second."
+            },
+            {
+              "id": "p0402",
+              "say": "Nobody wants to wire those by hand."
+            },
+            {
+              "id": "p0403",
+              "say": "So every programming language is a machine built to write those patterns for us, and each one pays a different price."
+            },
+            {
+              "id": "p0404",
+              "say": "[seed:665025] Follow your like back up, and you'll meet them all."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 252,
+      "parent": 251,
+      "at": 1795477959872,
+      "author": "review",
+      "note": "Regenerated: By hand: Rewrote the narration by comments on 1 sentence in the Editor: 0 sentences reworded, 1 taken out",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "camera",
+          "before": {
+            "shot": "The desk",
+            "angle": "From straight down back to three-quarter",
+            "move": "One pull-back and tilt from the die to the desk, then hold",
+            "transition": "Cut to the next chapter on the stack"
+          },
+          "after": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          }
+        },
+        {
+          "scene": "the-question",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0401",
+              "say": "[seed:984207] And that's all processor understands: patterns - a few billion of them every second."
+            },
+            {
+              "id": "p0402",
+              "say": "Nobody wants to wire those by hand."
+            },
+            {
+              "id": "p0403",
+              "say": "So every programming language is a machine built to write those patterns for us, and each one pays a different price."
+            },
+            {
+              "id": "p0404",
+              "say": "[seed:665025] Follow your like back up, and you'll meet them all."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0401",
+              "say": "[seed:984207] And that's all processor understands: patterns - a few billion of them every second."
+            },
+            {
+              "id": "p0402",
+              "say": "Nobody wants to wire those by hand."
+            },
+            {
+              "id": "p0403",
+              "say": "So every programming language is a machine built to write those patterns for us, and each one pays a different price."
+            }
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"That's\": The A and B tags fade and RESULT goes dark; the switch pattern flickers between ADD and SUB faster and faster. No numbers count.",
+            "2.7s On \"billion\": The switches race into a blur, faster and faster.",
+            "5.7s On \"Nobody\": The blur stops; the switches empty and are set slowly, one at a time, then the path opens again. Out of shot, the die goes back into the SoC and the phone closes.",
+            "7.9s On \"So\": The camera crosses the wide middle fast and settles on the tower where the phone lay; the phone lifts, then the floors drop in under it, each with an empty cost slot on its face, and eight glass lamps stand on the board before the machine-code floor.",
+            "10.8s On \"patterns\": a coral pulse falls from the top floor past every slot to the machine-code floor, then runs along the lamps and sets the ALU's pattern (the same four lit).",
+            "12.2s On \"each\": the empty cost slots light one by one, lowest first, the GPU's last, as the GPU tower rises at the far end.",
+            "14.2s On \"Follow\": The whole tower held in frame, the coral like climbs from the chip at the front corner, ringing each floor, up to the phone's like button."
+          ],
+          "after": [
+            "0.0s On \"That's\": The A and B tags fade and RESULT goes dark; the switch pattern flickers between ADD and SUB faster and faster. No numbers count.",
+            "3.3s On \"billion\": The switches race into a blur, faster and faster.",
+            "6.6s On \"Nobody\": The blur stops; the switches empty and are set slowly, one at a time, then the path opens again. Out of shot, the die goes back into the SoC and the phone closes.",
+            "9.7s On \"So\": The camera crosses the wide middle fast and settles on the tower where the phone lay; the phone lifts, then the floors drop in under it, each with an empty cost slot on its face, and eight glass lamps stand on the board before the machine-code floor.",
+            "12.8s On \"patterns\": a coral pulse falls from the top floor past every slot to the machine-code floor, then runs along the lamps and sets the ALU's pattern (the same four lit).",
+            "15.9s On \"each\": the empty cost slots light one by one, lowest first, the GPU's last, as the GPU tower rises at the far end.",
+            "18.5s On \"Follow\": The whole tower held in frame, the coral like climbs from the chip at the front corner, ringing each floor, up to the phone's like button."
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"That's\": The A and B tags fade and RESULT goes dark; the switch pattern flickers between ADD and SUB faster and faster. No numbers count."
+            ],
+            [
+              2.668,
+              "On \"billion\": The switches race into a blur, faster and faster."
+            ],
+            [
+              5.716,
+              "On \"Nobody\": The blur stops; the switches empty and are set slowly, one at a time, then the path opens again. Out of shot, the die goes back into the SoC and the phone closes."
+            ],
+            [
+              7.915,
+              "On \"So\": The camera crosses the wide middle fast and settles on the tower where the phone lay; the phone lifts, then the floors drop in under it, each with an empty cost slot on its face, and eight glass lamps stand on the board before the machine-code floor."
+            ],
+            [
+              10.815,
+              "On \"patterns\": a coral pulse falls from the top floor past every slot to the machine-code floor, then runs along the lamps and sets the ALU's pattern (the same four lit)."
+            ],
+            [
+              12.216,
+              "On \"each\": the empty cost slots light one by one, lowest first, the GPU's last, as the GPU tower rises at the far end."
+            ],
+            [
+              14.216,
+              "On \"Follow\": The whole tower held in frame, the coral like climbs from the chip at the front corner, ringing each floor, up to the phone's like button."
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"That's\": The A and B tags fade and RESULT goes dark; the switch pattern flickers between ADD and SUB faster and faster. No numbers count.",
+              {
+                "part": "p0401"
+              }
+            ],
+            [
+              3.1,
+              "On \"billion\": The switches race into a blur, faster and faster.",
+              {
+                "part": "p0401"
+              }
+            ],
+            [
+              6.2,
+              "On \"Nobody\": The blur stops; the switches empty and are set slowly, one at a time, then the path opens again. Out of shot, the die goes back into the SoC and the phone closes.",
+              {
+                "part": "p0402"
+              }
+            ],
+            [
+              9.2,
+              "On \"So\": The camera crosses the wide middle fast and settles on the tower where the phone lay; the phone lifts, then the floors drop in under it, each with an empty cost slot on its face, and eight glass lamps stand on the board before the machine-code floor.",
+              {
+                "part": "p0403"
+              }
+            ],
+            [
+              12.1,
+              "On \"patterns\": a coral pulse falls from the top floor past every slot to the machine-code floor, then runs along the lamps and sets the ALU's pattern (the same four lit).",
+              {
+                "part": "p0403"
+              }
+            ],
+            [
+              15,
+              "On \"each\": the empty cost slots light one by one, lowest first, the GPU's last, as the GPU tower rises at the far end.",
+              {
+                "part": "p0403"
+              }
+            ],
+            [
+              17.4,
+              "On \"Follow\": The whole tower held in frame, the coral like climbs from the chip at the front corner, ringing each floor, up to the phone's like button.",
+              {
+                "part": "p0403",
+                "at": "end"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "composition",
+          "before": "The die right of centre, the stack's empty outlines filling the left third, the standing phone layers between; the empty stack makes plain how much is to come.",
+          "after": ""
+        },
+        {
+          "scene": "the-question",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"p0401\",\"say\":\"[seed:984207] And that's all processor understands: patterns - a few billion of them every second.\"},{\"id\":\"p0402\",\"say\":\"Nobody wants to wire those by hand.\"},{\"id\":\"p0403\",\"say\":\"So every programming language is a machine built to write those patterns for us, and each one pays a different price.\"},{\"id\":\"p0404\",\"say\":\"[seed:665025] Follow your like back up, and you'll meet them all.\"}]",
+            "duration": 17.136,
+            "parts": [
+              {
+                "id": "p0401",
+                "start": 0,
+                "end": 5.352
+              },
+              {
+                "id": "p0402",
+                "start": 5.713,
+                "end": 7.721
+              },
+              {
+                "id": "p0403",
+                "start": 7.901,
+                "end": 14.078
+              },
+              {
+                "id": "p0404",
+                "start": 14.258,
+                "end": 16.786
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "the-question",
+          "field": "visualClocks",
+          "before": [],
+          "after": null
+        },
+        {
+          "scene": "the-question",
+          "field": "duration",
+          "before": 17.1,
+          "after": 17.9
+        },
+        {
+          "scene": "$board",
+          "field": "timeline",
+          "before": [
+            [
+              "the-tap",
+              0,
+              7.13
+            ],
+            [
+              "seven-languages",
+              7.13,
+              33.196
+            ],
+            [
+              "what-it-reads",
+              33.196,
+              51.355
+            ],
+            [
+              "the-question",
+              51.355,
+              68.491
+            ],
+            [
+              "in-memory",
+              68.491,
+              89.075
+            ],
+            [
+              "by-hand",
+              89.075,
+              101.804
+            ],
+            [
+              "assembly",
+              101.804,
+              121.69
+            ],
+            [
+              "jumps",
+              121.69,
+              141.322
+            ],
+            [
+              "two-walls",
+              141.322,
+              158.663
+            ],
+            [
+              "write-once",
+              158.663,
+              181.931
+            ],
+            [
+              "under-your-thumb",
+              181.931,
+              207.261
+            ],
+            [
+              "scratchpad-lockers",
+              207.261,
+              233.412
+            ],
+            [
+              "the-note",
+              233.412,
+              257.233
+            ],
+            [
+              "the-stranger",
+              257.233,
+              281.392
+            ],
+            [
+              "things-not-numbers",
+              281.392,
+              300.214
+            ],
+            [
+              "it-evaporates",
+              300.214,
+              321.224
+            ],
+            [
+              "templates",
+              321.224,
+              336.973
+            ],
+            [
+              "engines",
+              336.973,
+              356.426
+            ],
+            [
+              "bytecode",
+              356.426,
+              382.353
+            ],
+            [
+              "never-hand-back",
+              382.353,
+              401.987
+            ],
+            [
+              "the-collector",
+              401.987,
+              425.129
+            ],
+            [
+              "the-pause",
+              425.129,
+              448.744
+            ],
+            [
+              "swift-and-go",
+              448.744,
+              482.159
+            ],
+            [
+              "two-at-once",
+              482.159,
+              504.947
+            ],
+            [
+              "one-owner",
+              504.947,
+              530.589
+            ],
+            [
+              "readers-or-writer",
+              530.589,
+              549.905
+            ],
+            [
+              "the-examiner",
+              549.905,
+              573.42
+            ],
+            [
+              "ships-as-text",
+              573.42,
+              596.481
+            ],
+            [
+              "hot-loop",
+              596.481,
+              618.95
+            ],
+            [
+              "four-eleven",
+              618.95,
+              638.97
+            ],
+            [
+              "pipelines",
+              638.97,
+              659.237
+            ],
+            [
+              "say-what",
+              659.237,
+              686.571
+            ],
+            [
+              "three-hops",
+              686.571,
+              713.999
+            ],
+            [
+              "slow-yet-first",
+              713.999,
+              727.741
+            ],
+            [
+              "boxes",
+              727.741,
+              753.409
+            ],
+            [
+              "steering-wheel",
+              753.409,
+              784.632
+            ],
+            [
+              "one-core",
+              784.632,
+              810.34
+            ],
+            [
+              "all-at-once",
+              810.34,
+              848.742
+            ],
+            [
+              "the-tap-again",
+              848.742,
+              880.017
+            ],
+            [
+              "the-same-promise",
+              880.017,
+              903.805
+            ]
+          ],
+          "after": [
+            [
+              "the-tap",
+              0,
+              7.13
+            ],
+            [
+              "seven-languages",
+              7.13,
+              33.196
+            ],
+            [
+              "what-it-reads",
+              33.196,
+              51.355
+            ],
+            [
+              "the-question",
+              51.355,
+              69.255
+            ],
+            [
+              "in-memory",
+              69.255,
+              89.839
+            ],
+            [
+              "by-hand",
+              89.839,
+              102.568
+            ],
+            [
+              "assembly",
+              102.568,
+              122.454
+            ],
+            [
+              "jumps",
+              122.454,
+              142.086
+            ],
+            [
+              "two-walls",
+              142.086,
+              159.427
+            ],
+            [
+              "write-once",
+              159.427,
+              182.695
+            ],
+            [
+              "under-your-thumb",
+              182.695,
+              208.025
+            ],
+            [
+              "scratchpad-lockers",
+              208.025,
+              234.176
+            ],
+            [
+              "the-note",
+              234.176,
+              257.997
+            ],
+            [
+              "the-stranger",
+              257.997,
+              282.156
+            ],
+            [
+              "things-not-numbers",
+              282.156,
+              300.978
+            ],
+            [
+              "it-evaporates",
+              300.978,
+              321.988
+            ],
+            [
+              "templates",
+              321.988,
+              337.737
+            ],
+            [
+              "engines",
+              337.737,
+              357.19
+            ],
+            [
+              "bytecode",
+              357.19,
+              383.117
+            ],
+            [
+              "never-hand-back",
+              383.117,
+              402.751
+            ],
+            [
+              "the-collector",
+              402.751,
+              425.893
+            ],
+            [
+              "the-pause",
+              425.893,
+              449.508
+            ],
+            [
+              "swift-and-go",
+              449.508,
+              482.923
+            ],
+            [
+              "two-at-once",
+              482.923,
+              505.711
+            ],
+            [
+              "one-owner",
+              505.711,
+              531.353
+            ],
+            [
+              "readers-or-writer",
+              531.353,
+              550.669
+            ],
+            [
+              "the-examiner",
+              550.669,
+              574.184
+            ],
+            [
+              "ships-as-text",
+              574.184,
+              597.245
+            ],
+            [
+              "hot-loop",
+              597.245,
+              619.714
+            ],
+            [
+              "four-eleven",
+              619.714,
+              639.734
+            ],
+            [
+              "pipelines",
+              639.734,
+              660.001
+            ],
+            [
+              "say-what",
+              660.001,
+              687.335
+            ],
+            [
+              "three-hops",
+              687.335,
+              714.763
+            ],
+            [
+              "slow-yet-first",
+              714.763,
+              728.505
+            ],
+            [
+              "boxes",
+              728.505,
+              754.173
+            ],
+            [
+              "steering-wheel",
+              754.173,
+              785.396
+            ],
+            [
+              "one-core",
+              785.396,
+              811.104
+            ],
+            [
+              "all-at-once",
+              811.104,
+              849.506
+            ],
+            [
+              "the-tap-again",
+              849.506,
+              880.781
+            ],
+            [
+              "the-same-promise",
+              880.781,
+              904.569
+            ]
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "duration",
+          "before": 903.805,
+          "after": 904.569
+        }
+      ],
+      "guidance": {
+        "prompt": 0,
+        "hash": "",
+        "cards": [],
+        "engine": "hand",
+        "model": "hand",
+        "effort": "by hand",
+        "at": 1795477959848
+      }
     }
   ]
 }

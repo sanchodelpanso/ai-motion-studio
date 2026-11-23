@@ -6,3 +6,4 @@
 {"id":"heap-hold","target":"heap","verb":"drive","channel":"hold","from":0,"to":1,"start":{"scene":"the-collector","part":"p2109","word":2,"said":"nothing","at":62.137},"length":2.6,"ease":"eio","by":"hand"}
 {"id":"jcard-sweep-away","target":"jcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-heap2"},"length":0.6,"by":"hand"}
 {"id":"jcard-sweep-back","target":"jcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"cam-gauge"},"length":0.6,"by":"hand"}
+{"id":"ret-push-the-collector-47","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1060,0,1650,3,64,1760,14],"eio"]],"start":{"scene":"the-collector","part":"p2106","word":0,"said":"It","lead":0,"at":48.804},"length":10,"by":"hand","about":"(retention pass 2026-11-24) a 22 s hold on one framing: a slow push-in from this sentence"}

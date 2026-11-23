@@ -104,11 +104,12 @@
 {"id":"cw-off-dev-unreal","target":"dev-unreal","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"say-what","part":"p3205","word":1,"said":"your","at":0.551},"length":0.8,"by":"hand"}
 {"id":"phwave-card-0","target":"phwave","verb":"drive","channel":"card","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"phwave-line-0","target":"phwave","verb":"drive","channel":"line","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
-{"id":"phwave-on","target":"phwave","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"say-what","part":"p3205","word":2,"said":"like","at":0.96},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"phwave-off","target":"phwave","verb":"drive","channel":"line","from":1,"to":0,"start":{"scene":"say-what","part":"p3205","word":9,"said":"it","at":2.83},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"phwave-on","target":"phwave","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"say-what","part":"p3205","word":2,"said":"like","at":0.812},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"phwave-off","target":"phwave","verb":"drive","channel":"line","from":1,"to":0,"start":{"scene":"say-what","part":"p3205","word":9,"said":"it","at":2.675},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"jsb1-waves-off","about":"The browser chapter radio waves stop as the like goes to the data centre (comments 952, 960)","target":"jsb1","verb":"drive","channel":"line","from":1,"to":0,"start":{"scene":"say-what","part":"p3205","word":1,"said":"your","at":0.551},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"jsb2-waves-off","about":"The browser chapter radio waves stop as the like goes to the data centre (comments 952, 960)","target":"jsb2","verb":"drive","channel":"line","from":1,"to":0,"start":{"scene":"say-what","part":"p3205","word":1,"said":"your","at":0.551},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"pl-x","target":"tower","verb":"drive","channel":"pullX","from":55,"to":55,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":4,"to":4,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1.0,"ease":"eio","by":"hand"}
+{"id":"ret-push-say-what-9","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1180,0,-440,3,89,2552,14],"eio"]],"start":{"scene":"say-what","part":"p3203","word":0,"said":"You","lead":0,"at":12.271},"length":10,"by":"hand","about":"(retention pass 2026-11-24) a 15 s hold on one framing: a slow push-in from this sentence"}

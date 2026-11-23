@@ -24,3 +24,4 @@
 {"id":"gate-tone-reset","target":"gate","verb":"drive","channel":"tone","from":1,"to":0,"start":{"with":"rc-msg0-off"},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"gate-slip-reset","target":"gate","verb":"drive","channel":"slip","from":1,"to":0,"start":{"with":"rc-msg0-off"},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"own-off","target":"own","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"readers-or-writer","part":"p2601","word":0,"said":"Need","at":48.421},"length":0.6,"by":"hand"}
+{"id": "ret-push-one-owner-30", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-1990, 0, 505, 3, 62, 2491.0, 14], "eio"]], "start": {"scene": "one-owner", "part": "p2505", "word": 0, "said": "Pass", "lead": 0, "at": 34.662}, "length": 10, "by": "hand", "about": "(retention pass 2026-11-24) a 18 s hold on one framing: a slow push-in from this sentence"}

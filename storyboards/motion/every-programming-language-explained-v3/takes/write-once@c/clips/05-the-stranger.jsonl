@@ -47,3 +47,4 @@
 {"id":"pl-end-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"with":"cam-stack3"},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-end-blk","target":"tower","verb":"drive","channel":"pullBlk","from":0,"to":0,"start":{"with":"cam-stack3"},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-end-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"with":"cam-stack3","offset":0.9},"length":1.1,"ease":"eio","by":"hand"}
+{"id": "ret-push-the-stranger-101", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-237, 0, 1250, 3, 56, 2256.0, 14], "eio"]], "start": {"scene": "the-stranger", "part": "p1405", "word": 0, "said": "Your", "lead": 0, "at": 107.169}, "length": 10, "by": "hand", "about": "(retention pass 2026-11-24) a 18 s hold on one framing: a slow push-in from this sentence"}

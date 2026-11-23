@@ -1,7 +1,7 @@
 {
  "$name": "in-memory@silent",
  "scene": "in-memory",
- "length": 20.584,
+ "length": 18.647,
  "dim": "3d",
  "look": {"tune":{"ao":0}},
  "instances": [
