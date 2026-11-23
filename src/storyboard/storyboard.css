@@ -4527,7 +4527,12 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .mg-sw { flex: 1; min-width: 0; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
 .sb .mg-sw.empty { border-style: dashed; background: none; cursor: default; opacity: .5; }
 .sb .mg-sw.on { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.sb .mg-pal-grid { display: grid; grid-template-columns: repeat(auto-fill, 24px); gap: 4px; }
+.sb .mg-pal-label { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 4px; font-size: var(--text-caption); color: var(--text); }
+.sb .mg-pal-label span { color: var(--muted); }
+.sb .mg-pal-groups { display: flex; flex-direction: column; gap: 3px; }
+.sb .mg-pal-group { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 8px; }
+.sb .mg-pal-group > span { font-size: var(--text-label); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb .mg-pal-group > div { display: flex; flex-wrap: wrap; gap: 4px; }
 .sb .mg-cell { width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: none; cursor: pointer; }
 .sb .mg-cell.changed { outline: 2px solid var(--cyan); outline-offset: 1px; }
 .sb .mg-cell.dropping { cursor: copy; }

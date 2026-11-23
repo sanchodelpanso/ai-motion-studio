@@ -675,7 +675,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const invalidate = useCallback(() => { live.current.dirty = true; wake.current(); }, []);
   // the light knobs closed (or another board): what was tried and not kept goes, and the frame is drawn again in the
   // look as kept
-  useEffect(() => { if (!lightOpen) { setLookTrial(doc.id, null); invalidate(); } }, [lightOpen, doc.id, invalidate]);
+  useEffect(() => { if (!lightOpen && animaticPanel !== 'look') { setLookTrial(doc.id, null); invalidate(); } }, [lightOpen, animaticPanel, doc.id, invalidate]);
   useEffect(() => () => setLookTrial(doc.id, null), [doc.id]);
   useEffect(() => { invalidate(); }, [hoverObject, invalidate]);
   // the stretch picked in the Camera view shows on its path at once
@@ -1581,7 +1581,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         <VisualLanguagePanel doc={doc} index={index} run={look2d} onReplace={onReplace} />
       </SidePanel>}
       {workspace === 'animatic' && <SidePanel id="look-panel" kicker={tr('2D animatic')} title={tr('Look')} open={animaticPanel === 'look'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close the look panel')}>
-        <LookPanel doc={doc} run={look2d} onChoose={() => { setAnimaticPanel(''); openWorkspace('look'); }} />
+        <LookPanel doc={doc} run={look2d} onChoose={() => { setAnimaticPanel(''); openWorkspace('look'); }}
+          world={has3d ? <div className="look-world"><div className="field-label">{tr('The 3D look’s palette')}</div>
+            <LookKnobs board={doc.id} compact only="palette" onTry={patch => { setLookTrial(doc.id, patch); invalidate(); }} onKept={invalidate} /></div> : undefined} />
       </SidePanel>}
       {workspace === 'animatic' && <SidePanel id="video-comments-panel" kicker={tr('2D animatic')} title={`${tr('Comments')} · ${tr('Whole video')}`} open={animaticPanel === 'video-comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
         <CommentTabs agentCount={commentsOpen} reviewerCount={reviewersOpen}

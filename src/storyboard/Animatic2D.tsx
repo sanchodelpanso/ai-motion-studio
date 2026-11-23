@@ -213,14 +213,16 @@ export function LookChip({ doc, open, onToggle, iconOnly }: { doc: StoryboardDoc
 }
 
 /** The Look side panel: the look the 2D is produced in, and producing the whole video in another one. */
-export function LookPanel({ doc, run, onChoose }: { doc: StoryboardDoc; run: Look2DRun; onChoose(): void }) {
+export function LookPanel({ doc, run, onChoose, world }: { doc: StoryboardDoc; run: Look2DRun; onChoose(): void; world?: ReactNode }) {
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   if (!look) return <div className="look-panel sections">
+    {world}
     <p className="hint">{tr('Choose a look to draw every scene and connect its cuts. Its director stages, frames and composes every scene from the plan. Scenes tried in a look of their own keep it.')}</p>
     <ProduceVideo doc={doc} run={run} />
     <div className="actions"><button className="quiet" onClick={onChoose}>{tr('Or try looks on a few scenes first, in Look & style')}</button></div>
   </div>;
   return <div className="look-panel sections">
+    {world}
     <div className="field-label">{tr('The video is in')}</div>
     <div className="look-panel-now">
       <span className="look-chip-preview"><StylePreview option={referenceOf(look)} doc={doc} /><span className="look-badge">● {tr('In the video')}</span></span>

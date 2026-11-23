@@ -161,11 +161,18 @@ export function LookKnobs({ board, sceneKey, onTry, onKept, groups = GROUPS, com
         <input type="text" value={brief} placeholder={tr('what you want, e.g. cooler, less yellow')} onChange={e => setBrief(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !busy && choice.ready) void propose(); }} />
         <button type="button" className="btn" disabled={!!busy || !choice.ready} onClick={() => void propose()} title={tr('Ask the agent for a new palette: a colour for every field, from your words and the video’s colours if they were taken')}>{busy === 'propose' ? tr('Thinking…') : tr('Propose')}</button>
       </div>
+      <div className="mg-pal-label">{tr('Colours in the video')}<span>{extracted ? tr('click one, then a colour below to use it') : tr('press From video to take them')}</span></div>
       <div className="mg-pal-strip">{Array.from({ length: SWATCHES }, (_, i) => { const w = extracted?.swatches[i];
-        return w ? <button key={i} type="button" className={`mg-sw${pick === w.hex ? ' on' : ''}`} style={{ background: w.hex }} title={`${w.hex} · ${(w.share * 100).toFixed(1)}% ${tr('of the video. Pick it, then click a field to use it.')}`} onClick={() => setPick(pick === w.hex ? '' : w.hex)} /> : <span key={i} className="mg-sw empty" />; })}</div>
-      <div className="mg-pal-grid">{(() => { const keys = Object.keys(base.palette).filter(k => HEX.test(String(base.palette[k]))), ruled = Object.keys(knobs.roles ?? {}).filter(k => keys.includes(k)); return [...ruled, ...keys.filter(k => !ruled.includes(k))]; })().map(k =>
-        <input key={k} type="color" className={`mg-cell${palette[k] ? ' changed' : ''}${pick ? ' dropping' : ''}`} value={palette[k] ?? base.palette[k]} aria-label={k}
-          onMouseEnter={() => setHover(k)} onClick={e => { if (pick) { e.preventDefault(); setPalette(p => ({ ...p, [k]: pick })); setPick(''); } }} onChange={e => setPalette(p => ({ ...p, [k]: e.target.value }))} />)}</div>
+        return w ? <button key={i} type="button" className={`mg-sw${pick === w.hex ? ' on' : ''}`} style={{ background: w.hex }} title={`${w.hex} · ${(w.share * 100).toFixed(1)}% ${tr('of the video')}`} onClick={() => setPick(pick === w.hex ? '' : w.hex)} /> : <span key={i} className="mg-sw empty" />; })}</div>
+      <div className="mg-pal-label">{tr('The look’s colours')}<span>{pick ? tr('click a colour to give it the picked one') : tr('click one to change it')}</span></div>
+      <div className="mg-pal-groups">{(() => {
+        const keys = Object.keys(base.palette).filter(k => HEX.test(String(base.palette[k]))), groups = new Map<string, string[]>();
+        for (const k of keys) { const g = knobs.roles?.[k]?.role ?? tr('Other'); groups.set(g, [...groups.get(g) ?? [], k]); }
+        const other = groups.get(tr('Other')); groups.delete(tr('Other')); if (other) groups.set(tr('Other'), other);
+        return [...groups].map(([g, ks]) => <div key={g} className="mg-pal-group"><span title={knobs.roles?.[ks[0]]?.means}>{g}</span><div>{ks.map(k =>
+          <input key={k} type="color" className={`mg-cell${palette[k] ? ' changed' : ''}${pick ? ' dropping' : ''}`} value={palette[k] ?? base.palette[k]} aria-label={k} title={k}
+            onMouseEnter={() => setHover(k)} onClick={e => { if (pick) { e.preventDefault(); setPalette(p => ({ ...p, [k]: pick })); setPick(''); } }} onChange={e => setPalette(p => ({ ...p, [k]: e.target.value }))} />)}</div></div>);
+      })()}</div>
       <p className="mg-pal-cap">{hover ? `${hover} ${palette[hover] ?? base.palette[hover]}${knobs.roles?.[hover] ? ` · ${knobs.roles[hover].means}` : ''}` : ' '}</p>
     </details>}
     <div className="mg-look-actions">
