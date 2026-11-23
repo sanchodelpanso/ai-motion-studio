@@ -34,7 +34,7 @@ export const directionOf = (text: string): string => parseEmotion(text).emotions
 // ---- the library of previews: one fixed phrase, every mix that makes sense (not every subset: there are 262,144) ----
 
 /** What every preview says, whatever the sentence: the same words in every mix, so only the delivery differs. */
-export const SAMPLE_PHRASE = 'The morning light came slowly across the water, and for a moment nothing else moved.';
+export const SAMPLE_PHRASE = 'Suppose I give you 2 different lists of numbers or maybe 2 different functions.';
 
 /** Moods that sit together: a mix is made inside a family, or across the pairs below. */
 const SOFT = ['gentle', 'warm', 'inviting', 'unhurried', 'calm', 'tender', 'reassuring', 'intimate'];
