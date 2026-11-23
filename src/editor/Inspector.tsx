@@ -2,11 +2,13 @@
 // analysis found in the voice); otherwise whatever is selected on the timeline: a sentence, a pause inside one, or a
 // silence of the layout.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MessageSquare, Play, Star, X } from 'lucide-react';
+import { MessageSquare, Pause, Play, Star, X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { DEFAULT_DUCK, EDIT_BUSES, isPause, pad2, partText, pauseSeconds, timecode, timecodeTenths, type EditBus, type StoryboardDoc, type StoryEdit, type StoryScene } from '../storyboard/types.ts';
 import { voiceSource } from '../storyboard/narration.ts';
-import { voiceApi, type VoiceManifest } from '../voice/api.ts';
+import { voiceApi, type EmotionPreview, type VoiceManifest } from '../voice/api.ts';
+import { EMOTIONS, normaliseEmotions, parseEmotion, withEmotion } from '../voice/emotion.ts';
+import { engineOf } from '../voice/engines.ts';
 import { TIERS, fitToLength, sceneRoom, solveScene, type CondensePlan, type Tier } from './condense.ts';
 import type { Program } from './program.ts';
 import { summariseVoice, type BoardAnalysis } from './analysis.ts';
@@ -162,7 +164,7 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
   // Its audio no longer matches its words (reworded, or a revoice that did not finish): it can still be spoken from here.
   if ((!c || !spoken) && planned !== undefined && onRevoice && voiceSource(doc) === 'narration') return <>
     <div className="field-label">{tr('Sentence')}<span>{tr('no voice for these words yet')}</span></div>
-    <SentenceWords clip={clip} said={planned} onRevoice={onRevoice} mine={mine} onDone={onRevoiceDone} />
+    <SentenceWords board={board} clip={clip} said={planned} directed={engineOf(doc.voice) === 'voicestudio'} onRevoice={onRevoice} mine={mine} onDone={onRevoiceDone} />
   </>;
   if (!c || !spoken) return <p className="hint">{tr('This sentence is not in the cut any more.')}</p>;
   const e = doc.edit?.clips?.[clip] ?? {}, n = doc.scenes.findIndex(s => s.id === scene);
@@ -170,7 +172,7 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
   const trimIn = e.trimIn ?? 0, trimOut = e.trimOut ?? 0;
   return <>
     <div className="field-label">{tr('Sentence')}<span>{pad2(n + 1)} · {timecodeTenths(c.start)} · {c.length.toFixed(2)} s</span></div>
-    {onRevoice && voiceSource(doc) === 'narration' ? <SentenceWords clip={clip} said={planned ?? spoken.text} onRevoice={onRevoice} mine={mine} onDone={onRevoiceDone} /> : <p className="said">“{spoken.text}”</p>}
+    {onRevoice && voiceSource(doc) === 'narration' ? <SentenceWords board={board} clip={clip} said={planned ?? spoken.text} directed={engineOf(doc.voice) === 'voicestudio'} onRevoice={onRevoice} mine={mine} onDone={onRevoiceDone} /> : <p className="said">“{spoken.text}”</p>}
     {voiceSource(doc) === 'narration' && <SentenceComments doc={doc} clip={clip} onComment={onComment} focus={commentFocus} />}
     <Fader label={tr('Level')} value={e.gain ?? 0} min={-24} max={12} reset={0} format={formatDb} onChange={(v, p) => set('gain', v, p)} />
     <Fader label={tr('Fade in')} value={e.fadeIn ?? 0} min={0} max={2} step={0.01} reset={0} format={ms} onChange={(v, p) => set('fadeIn', v, p)} />
@@ -193,24 +195,93 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
 }
 
 /**
- * The sentence's words as a box: change them and Save & revoice puts them in the narration and speaks only this
- * sentence again (the rest of the voice-over keeps its audio); unchanged, Revoice is a new reading of the same words.
+ * The sentence's words as a box, and (with a VoiceStudio voice) the moods it is directed with: pick some, hear the mix,
+ * and every mix heard is kept to hear again. Save & revoice puts the words and moods in the narration and speaks only
+ * this sentence again (the rest of the voice-over keeps its audio); unchanged, Revoice is a new reading of the same.
  */
-function SentenceWords({ clip, said, onRevoice, mine, onDone }: { clip: string; said: string; onRevoice: Revoice; mine: Revoicing | null; onDone?(): void }) {
-  const [text, setText] = useState(said);
-  useEffect(() => { setText(said); }, [clip, said]);
-  const working = !!mine && !mine.error, changed = text.trim() !== said.trim();
-  const go = () => { if (!working && text.trim()) void onRevoice(clip, text); };
+function SentenceWords({ board, clip, said, directed, onRevoice, mine, onDone }: { board: string; clip: string; said: string; directed: boolean; onRevoice: Revoice; mine: Revoicing | null; onDone?(): void }) {
+  const was = useMemo(() => parseEmotion(said), [said]);
+  const [text, setText] = useState(was.words), [picked, setPicked] = useState(was.emotions);
+  useEffect(() => { setText(was.words); setPicked(was.emotions); }, [clip, was]);
+  const working = !!mine && !mine.error, words = text.trim(), now = withEmotion(words, picked), changed = now !== withEmotion(was.words.trim(), was.emotions);
+  const go = () => { if (!working && words) void onRevoice(clip, now); };
+  const toggle = (e: string) => setPicked(p => p.includes(e) ? p.filter(x => x !== e) : normaliseEmotions([...p, e]));
   return <div className="sentence-words">
-    <textarea rows={3} value={working ? mine.text : text} disabled={working} maxLength={2000} aria-label={tr('The words of this sentence')}
+    <textarea rows={3} value={working ? parseEmotion(mine.text).words : text} disabled={working} maxLength={2000} aria-label={tr('The words of this sentence')}
       onChange={e => setText(e.target.value)}
       onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); go(); } if (e.key === 'Escape') (e.target as HTMLElement).blur(); }} />
+    {directed && <EmotionPicker board={board} words={words} picked={picked} disabled={working} onToggle={toggle} onSet={setPicked} />}
     {working ? <RevoiceStatus mine={mine} onDone={onDone} inline /> : <div className="range-row">
-      <button type="button" disabled={!text.trim()} onClick={go} title={changed ? tr('Saves the words in the narration and speaks only this sentence again (⌘↩)') : tr('Speaks only this sentence again (⌘↩)')}>
+      <button type="button" disabled={!words} onClick={go} title={changed ? tr('Saves the words in the narration and speaks only this sentence again (⌘↩)') : tr('Speaks only this sentence again (⌘↩)')}>
         {changed ? tr('Save & revoice') : tr('Revoice')}</button>
-      {changed && <button type="button" className="quiet" onClick={() => setText(said)}>{tr('Undo my words')}</button>}
+      {changed && <button type="button" className="quiet" onClick={() => { setText(was.words); setPicked(was.emotions); }}>{tr('Undo my changes')}</button>}
     </div>}
     {mine?.error && <RevoiceStatus mine={mine} onDone={onDone} inline />}
+  </div>;
+}
+
+const moodName = (list: string[]) => list.length ? list.join(' · ') : tr('no direction');
+
+/**
+ * Moods to direct a sentence with, as chips. Hearing a mix speaks the sentence's words in it once (the board's voice,
+ * on this computer) and keeps it: the list under the chips is every mix heard for these words, to play again or use.
+ */
+function EmotionPicker({ board, words, picked, disabled, onToggle, onSet }: { board: string; words: string; picked: string[]; disabled: boolean; onToggle(e: string): void; onSet(list: string[]): void }) {
+  const [heard, setHeard] = useState<EmotionPreview[]>([]), [busy, setBusy] = useState(''), [error, setError] = useState(''), [playing, setPlaying] = useState('');
+  const audio = useRef<HTMLAudioElement | null>(null), stop = useRef(false);
+  useEffect(() => {
+    let live = true;
+    if (!words) { setHeard([]); return; }
+    voiceApi.emotionPreviews(board, words).then(r => { if (live) setHeard(r.previews); }, () => undefined);
+    return () => { live = false; };
+  }, [board, words]);
+  useEffect(() => () => { stop.current = true; audio.current?.pause(); }, []);
+  const keyOf = (list: string[]) => normaliseEmotions(list).join(',');
+  const have = (list: string[]) => heard.find(p => keyOf(p.emotions) === keyOf(list));
+  const play = (p: EmotionPreview) => {
+    audio.current?.pause();
+    const a = new Audio(p.url); audio.current = a; setPlaying(p.key);
+    a.onended = a.onpause = () => setPlaying(k => k === p.key ? '' : k);
+    a.play().catch(() => setPlaying(''));
+  };
+  /** Speaks one mix (when not heard yet), adds it to the list, and plays it unless it is one of a batch. */
+  const hear = async (list: string[], quiet = false) => {
+    const known = have(list);
+    if (known) { if (!quiet) play(known); return; }
+    setBusy(moodName(list)); setError('');
+    try {
+      const p = await voiceApi.emotionPreview(board, words, list);
+      setHeard(h => [...h.filter(x => x.key !== p.key), p]);
+      if (!quiet) play(p);
+    } catch (e) { setError((e as Error).message); stop.current = true; } finally { setBusy(''); }
+  };
+  const batch = async () => {
+    stop.current = false;
+    const todo = [[], ...EMOTIONS.map(e => [e])].filter(l => !have(l));
+    for (let i = 0; i < todo.length && !stop.current; i++) { setError(''); await hear(todo[i], true); }
+    stop.current = false;
+  };
+  const running = !!busy;
+  return <div className="emotion-picker">
+    <div className="field-label">{tr('Delivery')}<span>{moodName(picked)}</span></div>
+    <div className="mood-chips" role="group" aria-label={tr('Moods')}>
+      {[...EMOTIONS, ...picked.filter(e => !(EMOTIONS as readonly string[]).includes(e))].map(e => <button key={e} type="button" className="chip" aria-pressed={picked.includes(e)} disabled={disabled} onClick={() => onToggle(e)}>{e}</button>)}
+    </div>
+    <div className="range-row">
+      <button type="button" className="quiet" disabled={disabled || running || !words} onClick={() => void hear(picked)}
+        title={have(picked) ? tr('Plays the one kept for this mix') : tr('Speaks these words in this mix once and keeps it')}>
+        {running ? tr('Speaking…') : have(picked) ? tr('Hear this mix') : tr('Preview this mix')}</button>
+      <button type="button" className="quiet" disabled={disabled || (!running && !words)} onClick={() => running ? (stop.current = true) : void batch()}
+        title={tr('Speaks the words once with no direction and once with each mood, one after another; those already kept are skipped')}>
+        {running ? `${tr('Stop')} · ${busy}` : tr('Preview every mood')}</button>
+    </div>
+    {error && <p className="error" role="alert">{error}</p>}
+    {!!heard.length && <ul className="takes mood-previews">{[...heard].sort((a, b) => a.emotions.length - b.emotions.length || keyOf(a.emotions).localeCompare(keyOf(b.emotions))).map(p => <li key={p.key} className={keyOf(p.emotions) === keyOf(picked) ? 'on' : undefined}>
+      <button type="button" className="quiet" aria-label={`${tr('Listen to')} ${moodName(p.emotions)}`} onClick={() => play(p)}>{playing === p.key ? <Pause className="glyph filled" /> : <Play className="glyph filled" />}</button>
+      <span>{moodName(p.emotions)} · {p.seconds.toFixed(1)} s</span>
+      <span />
+      {keyOf(p.emotions) !== keyOf(picked) && <button type="button" className="quiet" disabled={disabled} onClick={() => onSet(p.emotions)}>{tr('Use')}</button>}
+    </li>)}</ul>}
   </div>;
 }
 

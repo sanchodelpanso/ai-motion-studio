@@ -15,6 +15,7 @@ import { afterVoiceRun } from './edit-commit.ts';
 import { boardVoiceScript, narrationClipId, voiceSource } from '../src/storyboard/narration.ts';
 import { pickClips } from '../src/voice/script.ts';
 import { serveFile } from './serve-file.ts';
+import { emotionPreviews, makeEmotionPreview } from './voice-emotion.ts';
 import { readStoryboard } from './storyboard-store.ts';
 import { readBinaryBody, readBody, reply, sameOrigin } from './http.ts';
 import { CLIP_ID, addSceneTake, addTake, editTake, readRecordings, takePath } from './voice-record.ts';
@@ -72,7 +73,7 @@ export function voiceApi(): Plugin {
         if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
         try {
           // Whether VoiceStudio is open, and its voices, as of now: voiceProblems reads them without waiting.
-          if (/^\/api\/voice\/(?:status|preview|generate|dub\/generate)$/.test(url)) await studioCatalog();
+          if (/^\/api\/voice\/(?:status|preview|emotion-preview|generate|dub\/generate)$/.test(url)) await studioCatalog();
           if (url === '/api/voice/status' && req.method === 'GET') {
             const board = new URLSearchParams(query ?? '').get('board') ?? '';
             const engines = Object.fromEntries(VOICE_ENGINES.map(engine => {
@@ -176,6 +177,20 @@ export function voiceApi(): Plugin {
             if (typeof body.board !== 'string' || !BOARD.test(body.board) || typeof body.scene !== 'string'
               || typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > 2000) return reply(res, 400, { error: 'Choose a section and describe the change in up to 2000 characters.' });
             return reply(res, 200, await rewriteNarration(await readStoryboard(body.board), body.scene, body.prompt.trim()));
+          }
+          // One sentence spoken with different directions: each mix kept as a preview, listed for the sentence's words.
+          if (url === '/api/voice/emotion-previews' && req.method === 'GET') {
+            const q = new URLSearchParams(query ?? ''), board = q.get('board') ?? '', words = q.get('words') ?? '';
+            if (!BOARD.test(board) || !words.trim() || words.length > 1000) return reply(res, 400, { error: 'Say which storyboard, and the words of a sentence of up to 1000 characters.' });
+            return reply(res, 200, { previews: await emotionPreviews(await readStoryboard(board), words) });
+          }
+          if (url === '/api/voice/emotion-preview' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as { board?: string; words?: string; emotions?: unknown };
+            if (typeof body.board !== 'string' || !BOARD.test(body.board) || typeof body.words !== 'string' || !body.words.trim() || body.words.length > 1000
+              || !Array.isArray(body.emotions) || body.emotions.length > 8 || body.emotions.some(e => typeof e !== 'string' || !/^[a-z][a-z -]{1,24}$/i.test(e))) return reply(res, 400, { error: 'Say which storyboard, the words of a sentence of up to 1000 characters, and up to 8 moods.' });
+            const problems = voiceProblems('voicestudio');
+            if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message} ${p.fix ?? ''}`).join(' ') });
+            return reply(res, 200, await makeEmotionPreview(await readStoryboard(body.board), body.words, body.emotions as string[]));
           }
           if (url === '/api/voice/clone/line' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as { board?: string; text?: string };

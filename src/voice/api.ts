@@ -12,6 +12,8 @@ export interface SpokenClip {
   engine?: VoiceEngine;
   model?: string;
   instructions?: string;
+  /** VoiceStudio: the written direction it was spoken with (`[emotion:…]` in the words), none when undirected. */
+  emotion?: string;
   id: string;
   title: string;
   start: number;
@@ -66,6 +68,8 @@ export interface VoiceDone { id: string; board: string; finished: number; error?
 /** ElevenLabs runs spend characters: the most a run may use, and the clips to speak as a new take. */
 export interface GenerateOptions { budget?: number; newTake?: string[]; /** Recording: speak these lines, the ones without a take, in the narrator's cloned voice. */ cloned?: boolean;
   /** Recording: speak these lines, the ones without a take, in the voice the board had before the microphone (VoiceSettings.generated). */ standIn?: boolean }
+/** One sentence's words spoken with a mix of moods, kept: heard again for nothing. */
+export interface EmotionPreview { key: string; url: string; seconds: number; emotions: string[]; words: string; at: number }
 export interface ElevenVoice { id: string; name: string; category: string; labels: Record<string, string>; previewUrl?: string }
 export interface ElevenQuota { used: number; limit: number; resets?: number }
 /** The VoiceStudio app's saved voice profiles (cloned and designed voices) and the engines it speaks with. */
@@ -135,6 +139,9 @@ export const voiceApi = {
   preview: (settings: VoiceIdentity & { speed: number }, signal?: AbortSignal) => apiFetch('/api/voice/preview', { ...send(settings), signal }).then(r => json<VoicePreview>(r)),
   /** A line heard in the narrator's cloned voice (XTTS-v2 from their takes, this board's first), spoken once and kept. */
   cloneLine: (board: string, text: string) => apiFetch('/api/voice/clone/line', send({ board, text })).then(r => json<VoicePreview>(r)),
+  /** The moods the sentence with these words has been heard in, and speaking it in one more (the board's VoiceStudio voice; kept). */
+  emotionPreviews: (board: string, words: string) => apiFetch(`/api/voice/emotion-previews?board=${encodeURIComponent(board)}&words=${encodeURIComponent(words)}`).then(r => json<{ previews: EmotionPreview[] }>(r)),
+  emotionPreview: (board: string, words: string, emotions: string[]) => apiFetch('/api/voice/emotion-preview', send({ board, words, emotions })).then(r => json<EmotionPreview>(r)),
   cancelPreview: () => apiFetch('/api/voice/preview/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   rewrite: (board: string, scene: string, prompt: string) => apiFetch('/api/voice/rewrite', send({ board, scene, prompt })).then(r => json<{ narration: NarrationItem[]; revision: number }>(r)),
   status: (board: string) => apiFetch(`/api/voice/status?board=${encodeURIComponent(board)}`).then(r => json<VoiceStatus>(r)),

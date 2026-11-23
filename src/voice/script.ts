@@ -165,6 +165,8 @@ const RESPELL: [RegExp, string][] = [
   // read "Z dot uh I", "kyoo-wen", "ee-uhp-TAH-link" and "in-NAH-lit" as written
   [/\bZ(?:\.ai\b| dot A I\b)(?:\.(?=\s|$))?/g, 'Zee dot A.I.'], [/\bQwen\b/g, 'Kwen'], [/\bEoptolink\b/g, 'E-opto-link'], [/\bInnolight\b/g, 'In-o-light'],
 ];
+/** A leading direction (`[emotion:gentle, warm]`) is not spoken: see emotion.ts. */
+const EMOTION_TAG = /^\s*\[emotion:[^\]]*\]\s*/i;
 const respell = (text: string) => RESPELL.reduce((t, [re, to]) => t.replace(re, to), text);
 
 /**
@@ -173,7 +175,7 @@ const respell = (text: string) => RESPELL.reduce((t, [re, to]) => t.replace(re, 
  * misreads are respelled (RESPELL) first, whatever the setting.
  */
 export function speakable(text: string, { numbers = true } = {}) {
-  text = respell(text);
+  text = respell(text.replace(EMOTION_TAG, ''));
   if (!numbers || /[а-яіїєґ]/i.test(text)) return text;
   // a bit pattern or a code with leading zeros (00000001, 10111000) is read digit by digit, never as a quantity
   const DIGIT = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
