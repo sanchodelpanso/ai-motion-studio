@@ -16,7 +16,7 @@ import os from 'node:os';
 import path from 'node:path';
 import type { GeneratedRead, SpokenClip, VoiceDone, VoiceJob, VoiceManifest, VoicePreview } from '../src/voice/api.ts';
 import { speakable, type VoiceClip, type VoiceScript } from '../src/voice/script.ts';
-import { directionOf } from '../src/voice/emotion.ts';
+import { directionOf, seedOf } from '../src/voice/emotion.ts';
 import { RENDERS_DIR, ROOT } from './paths.ts';
 import { besideData, packaged } from './local-runtime.ts';
 import { hold } from './busy.ts';
@@ -222,7 +222,9 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   const say = (c: VoiceClip) => speakable(c.text, { numbers: run.numbers ?? true });
   // VoiceStudio is also told how the sentence is directed: another direction is another reading of the same words.
   const direction = (c: VoiceClip) => engine === 'voicestudio' ? directionOf(c.text) : '';
-  const reusable = (c: VoiceClip, old?: SpokenClip) => old && !run.newTake?.includes(c.id) && old.text === say(c) && (old.emotion ?? '') === direction(c) && sameVoice(old, { engine, voice, instructions, model, eleven })
+  // A take named in the words is kept as it is; none named, any take of them will do.
+  const takeOf = (c: VoiceClip) => engine === 'voicestudio' ? seedOf(c.text) : undefined;
+  const reusable = (c: VoiceClip, old?: SpokenClip) => old && !run.newTake?.includes(c.id) && old.text === say(c) && (old.emotion ?? '') === direction(c) && (takeOf(c) === undefined || old.seed === takeOf(c)) && sameVoice(old, { engine, voice, instructions, model, eleven })
     && (Math.abs(old.speed - speed * (c.speed ?? 1)) < 0.001 || (!run.timing && run.fit !== undefined && old.speed >= speed * (c.speed ?? 1) && old.speed <= run.fit));
   // A sentence not spoken in this run keeps its earlier audio while the words match, in whatever voice it was spoken:
   // a section voiced anew joins the rest of the track instead of leaving it silent.
@@ -280,10 +282,10 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
       }
     } else if (engine === 'voicestudio') {
       await speakStudio({ model, voice, language: run.language, fit: run.timing ? undefined : run.fit, signal: run.signal,
-        clips: clips.map(c => ({ id: c.id, text: say(c), speed: speed * (c.speed ?? 1), slot: c.slot, instruct: direction(c) || undefined, out: path.join(staging, clipFile(c.id)) })),
+        clips: clips.map(c => ({ id: c.id, text: say(c), speed: speed * (c.speed ?? 1), slot: c.slot, instruct: direction(c) || undefined, seed: takeOf(c), out: path.join(staging, clipFile(c.id)) })),
         onClip: e => {
           const c = byId.get(e.id)!;
-          const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: e.seconds, speed: e.speed, voice, engine, model, text: say(c), file: clipFile(c.id), ...(direction(c) && { emotion: direction(c) }) };
+          const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: e.seconds, speed: e.speed, voice, engine, model, text: say(c), file: clipFile(c.id), ...(direction(c) && { emotion: direction(c) }), seed: e.seed };
           known.set(c.id, done);
           run.onClip?.(done);
         } });

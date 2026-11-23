@@ -8,6 +8,7 @@ import { writeFile } from 'node:fs/promises';
 import { decodeWav, encodeWav, trimEdges, type Pcm } from './wav.ts';
 import { stretchPcm } from './audio-stretch.ts';
 import { fail } from './http.ts';
+import { newSeed } from '../src/voice/emotion.ts';
 
 export const studioUrl = () => (process.env.VOICESTUDIO_URL || 'http://127.0.0.1:3900').replace(/\/+$/, '');
 
@@ -99,8 +100,9 @@ export const resetStudio = () => { known = null; checking = null; };
 // ---- speaking ----
 
 export interface StudioClip { id: string; text: string; speed: number; out: string; /** Seconds it has in the edit; spoken again faster up to `fit` when it overruns. */ slot?: number;
-  /** A written direction for the delivery ("gentle, warm"), sent as `instruct`: VoxCPM2 takes it as a spoken-style prefix. */ instruct?: string }
-export interface StudioRun { model: string; voice: string; language?: string; fit?: number; clips: StudioClip[]; signal?: AbortSignal; onClip?(e: { id: string; seconds: number; speed: number }): void }
+  /** A written direction for the delivery ("gentle, warm"), sent as `instruct`: VoxCPM2 takes it as a spoken-style prefix. */ instruct?: string;
+  /** The take: the same words, direction and seed are the same audio. Drawn when left out, and reported with the clip. */ seed?: number }
+export interface StudioRun { model: string; voice: string; language?: string; fit?: number; clips: StudioClip[]; signal?: AbortSignal; onClip?(e: { id: string; seconds: number; speed: number; seed: number }): void }
 
 /** The engine's range is 0.25–4; past what a narration needs, so it is held to the range the other engines have. */
 const clampSpeed = (s: number) => Math.min(2, Math.max(0.5, s));
@@ -112,10 +114,10 @@ const clampSpeed = (s: number) => Math.min(2, Math.max(0.5, s));
  */
 const IGNORES_SPEED = new Set(['voxcpm2']);
 
-async function speakOne(run: StudioRun, text: string, speed: number, instruct?: string): Promise<Pcm> {
+async function speakOne(run: StudioRun, text: string, speed: number, seed: number, instruct?: string): Promise<Pcm> {
   const want = clampSpeed(speed), stretch = IGNORES_SPEED.has(run.model) && Math.abs(want - 1) > 0.004;
   const answer = await ask('POST', '/v1/audio/speech', {
-    model: run.model, voice: run.voice, input: text, speed: stretch ? 1 : want, response_format: 'wav',
+    model: run.model, voice: run.voice, input: text, speed: stretch ? 1 : want, response_format: 'wav', seed,
     ...(run.language && { language: run.language }), ...(instruct && { instruct }),
   }, run.signal);
   if (answer.status !== 200) throw fail(answer.status === 404 || answer.status === 409 ? 400 : answer.status >= 500 ? 502 : answer.status, `VoiceStudio could not speak "${text.slice(0, 60)}${text.length > 60 ? '…' : ''}" (${answer.status}): ${studioDetail(answer)}`);
@@ -128,14 +130,15 @@ export async function speakStudio(run: StudioRun): Promise<void> {
   if (run.clips.some(c => c.text.length > 4096)) throw fail(400, 'VoiceStudio speaks up to 4096 characters at a time; split the longer sentence.');
   for (const c of run.clips) {
     if (run.signal?.aborted) throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
-    let speed = c.speed, pcm = await speakOne(run, c.text, speed, c.instruct);
+    const seed = c.seed ?? newSeed();
+    let speed = c.speed, pcm = await speakOne(run, c.text, speed, seed, c.instruct);
     const seconds = () => pcm.samples.length / pcm.rate;
     // Too long for its slot: once more, as much faster as it needs, up to `fit` (as the local runners do).
     if (run.fit !== undefined && c.slot && seconds() > c.slot + 0.05 && speed < run.fit) {
       speed = Math.min(run.fit, speed * seconds() / c.slot);
-      pcm = await speakOne(run, c.text, speed, c.instruct);
+      pcm = await speakOne(run, c.text, speed, seed, c.instruct);
     }
     await writeFile(c.out, encodeWav(pcm));
-    run.onClip?.({ id: c.id, seconds: +seconds().toFixed(3), speed: +speed.toFixed(3) });
+    run.onClip?.({ id: c.id, seconds: +seconds().toFixed(3), speed: +speed.toFixed(3), seed });
   }
 }

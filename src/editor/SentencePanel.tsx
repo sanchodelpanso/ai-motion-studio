@@ -100,7 +100,7 @@ function MixRow({ mix, label, url, seconds, playing, making, selected, applied, 
  * makes sense, built once in the background for the board's voice. This sentence: its own words in a mix, spoken when
  * first asked for and kept. Playing needs nothing saved; Apply picks the mix, and Save & Revoice does the rest.
  */
-export function StylePreviews({ board, words, picked, disabled, onSet }: { board: string; words: string; picked: string[]; disabled: boolean; onSet(list: string[]): void }) {
+export function StylePreviews({ board, words, picked, seed, disabled, onSet }: { board: string; words: string; picked: string[]; /** The take This sentence is spoken in: Apply then gives what was heard. */ seed?: number; disabled: boolean; onSet(list: string[]): void }) {
   // No direction has the key '', so "nothing" is null here, never '' (else that row looks busy and selected on open).
   const [lib, setLib] = useState<EmotionLibrary | null>(null), [mode, setMode] = useState<Mode>('sample'), [making, setMaking] = useState<string | null>(null), [error, setError] = useState('');
   const [category, setCategory] = useState<Category>(picked.length ? SUGGESTED : 'Single moods');
@@ -108,7 +108,7 @@ export function StylePreviews({ board, words, picked, disabled, onSet }: { board
   const [selected, setSelected] = useState<string | null>(null);
   const [batch, setBatch] = useState<{ done: number; total: number } | null>(null), stopBatch = useRef(false);
   const player = useAudioToggle();
-  const refresh = useCallback(() => voiceApi.emotionLibrary(board, words.trim() || undefined).then(setLib, e => setError((e as Error).message)), [board, words]);
+  const refresh = useCallback(() => voiceApi.emotionLibrary(board, words.trim() || undefined, seed).then(setLib, e => setError((e as Error).message)), [board, words, seed]);
   useEffect(() => { const id = setTimeout(() => void refresh(), 350); return () => clearTimeout(id); }, [refresh]);
   useEffect(() => () => { stopBatch.current = true; }, []);
   const building = !!lib?.building;
@@ -136,7 +136,7 @@ export function StylePreviews({ board, words, picked, disabled, onSet }: { board
     if (have) { if (andPlay) player.toggle(have.url, have.url); return; }
     setMaking(k); setError('');
     try {
-      const p = await voiceApi.emotionPreview(board, mix, mode === 'sentence' ? words.trim() : undefined);
+      const p = await voiceApi.emotionPreview(board, mix, mode === 'sentence' ? words.trim() : undefined, mode === 'sentence' ? seed : undefined);
       await refresh(); if (andPlay) player.toggle(p.url, p.url);
     } catch (e) { setError((e as Error).message); throw e; } finally { setMaking(null); }
   };
@@ -161,7 +161,7 @@ export function StylePreviews({ board, words, picked, disabled, onSet }: { board
     <div className="style-head"><p className="field-label">{tr('Style previews')}</p>
       <div className="mode-seg" role="radiogroup" aria-label={tr('What the previews say')}>
         {(['sample', 'sentence'] as Mode[]).map(m => <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>{m === 'sample' ? tr('Sample') : tr('This sentence')}</button>)}</div></div>
-    <p className="hint">{mode === 'sample' ? lib && `“${lib.phrase}”` : tr('Your own words in each mix. A mix is spoken the first time you play it, then kept; nothing is saved to the narration.')}</p>
+    <p className="hint">{mode === 'sample' ? lib && `“${lib.phrase}”` : `${tr('Your own words in each mix, in take')} ${seed ?? ''}. ${tr('A mix is spoken the first time you play it, then kept; Apply and Revoice gives exactly what you heard.')}`}</p>
     {/* A pick that is already in the list is just marked there; a new combination gets its own row to hear first. */}
     {!rows.some(p => mixKey(p.emotions) === pickedKey) && <ul className="mix-list pinned">{row(picked, 'mine', tr('Your mix'))}</ul>}
     {!flat && <div className="cat-pills" role="tablist" aria-label={tr('Groups of mixes')}>

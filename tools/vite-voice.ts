@@ -181,8 +181,9 @@ export function voiceApi(): Plugin {
           // The library of mixes of moods, each the same sample phrase in the board's VoiceStudio voice: what is made, a build of the rest, one more.
           if (url === '/api/voice/emotion-library' && req.method === 'GET') {
             const q = new URLSearchParams(query ?? ''), board = q.get('board') ?? '', words = q.get('words') ?? '';
-            if (!BOARD.test(board) || words.length > 1000) return reply(res, 400, { error: 'Say which storyboard, and words of up to 1000 characters.' });
-            return reply(res, 200, await emotionLibrary(await readStoryboard(board), words || undefined));
+            const seed = q.has('seed') ? Number(q.get('seed')) : undefined;
+            if (!BOARD.test(board) || words.length > 1000 || (seed !== undefined && !(Number.isInteger(seed) && seed >= 0 && seed <= 2147483647))) return reply(res, 400, { error: 'Say which storyboard, words of up to 1000 characters and, if any, a take number.' });
+            return reply(res, 200, await emotionLibrary(await readStoryboard(board), words || undefined, seed));
           }
           if (url === '/api/voice/emotion-library' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as { board?: string; action?: string };
@@ -194,12 +195,13 @@ export function voiceApi(): Plugin {
             return reply(res, 202, { ok: true });
           }
           if (url === '/api/voice/emotion-preview' && req.method === 'POST') {
-            const body = JSON.parse(await readBody(req)) as { board?: string; emotions?: unknown; words?: unknown };
+            const body = JSON.parse(await readBody(req)) as { board?: string; emotions?: unknown; words?: unknown; seed?: unknown };
             if (body.words !== undefined && (typeof body.words !== 'string' || !body.words.trim() || body.words.length > 1000)) return reply(res, 400, { error: 'The words to speak are up to 1000 characters.' });
+            if (body.seed !== undefined && (body.words === undefined || typeof body.seed !== 'number' || !Number.isInteger(body.seed) || body.seed < 0 || body.seed > 2147483647)) return reply(res, 400, { error: 'A take number is a whole number, for a sentence.' });
             if (typeof body.board !== 'string' || !BOARD.test(body.board) || !Array.isArray(body.emotions) || body.emotions.length > 8 || body.emotions.some(e => typeof e !== 'string' || !/^[a-z][a-z -]{1,24}$/i.test(e))) return reply(res, 400, { error: 'Say which storyboard and up to 8 moods.' });
             const problems = voiceProblems('voicestudio');
             if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message} ${p.fix ?? ''}`).join(' ') });
-            return reply(res, 200, await makeEmotionPreview(await readStoryboard(body.board), body.emotions as string[], body.words as string | undefined));
+            return reply(res, 200, await makeEmotionPreview(await readStoryboard(body.board), body.emotions as string[], body.words as string | undefined, body.seed as number | undefined));
           }
           if (url === '/api/voice/clone/line' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as { board?: string; text?: string };

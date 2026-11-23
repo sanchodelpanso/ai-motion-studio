@@ -14,6 +14,8 @@ export interface SpokenClip {
   instructions?: string;
   /** VoiceStudio: the written direction it was spoken with (`[emotion:…]` in the words), none when undirected. */
   emotion?: string;
+  /** VoiceStudio: the take it was spoken as (the same words, direction and take sound the same). */
+  seed?: number;
   id: string;
   title: string;
   start: number;
@@ -141,10 +143,10 @@ export const voiceApi = {
   /** A line heard in the narrator's cloned voice (XTTS-v2 from their takes, this board's first), spoken once and kept. */
   cloneLine: (board: string, text: string) => apiFetch('/api/voice/clone/line', send({ board, text })).then(r => json<VoicePreview>(r)),
   /** The mixes of moods already spoken as previews (one sample phrase, the board's VoiceStudio voice), and a build of the rest in progress. */
-  emotionLibrary: (board: string, words?: string) => apiFetch(`/api/voice/emotion-library?board=${encodeURIComponent(board)}${words ? `&words=${encodeURIComponent(words)}` : ''}`).then(r => json<EmotionLibrary>(r)),
+  emotionLibrary: (board: string, words?: string, seed?: number) => apiFetch(`/api/voice/emotion-library?board=${encodeURIComponent(board)}${words ? `&words=${encodeURIComponent(words)}` : ''}${words && seed !== undefined ? `&seed=${seed}` : ''}`).then(r => json<EmotionLibrary>(r)),
   buildEmotionLibrary: (board: string, action: 'build' | 'stop') => apiFetch('/api/voice/emotion-library', send({ board, action })).then(r => json<{ ok: boolean }>(r)),
   /** One mix, spoken now if it is not in the library yet; with `words`, those words in it instead of the sample (kept, not listed). */
-  emotionPreview: (board: string, emotions: string[], words?: string) => apiFetch('/api/voice/emotion-preview', send({ board, emotions, ...(words && { words }) })).then(r => json<EmotionPreview>(r)),
+  emotionPreview: (board: string, emotions: string[], words?: string, seed?: number) => apiFetch('/api/voice/emotion-preview', send({ board, emotions, ...(words && { words, ...(seed !== undefined && { seed }) }) })).then(r => json<EmotionPreview>(r)),
   cancelPreview: () => apiFetch('/api/voice/preview/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   rewrite: (board: string, scene: string, prompt: string) => apiFetch('/api/voice/rewrite', send({ board, scene, prompt })).then(r => json<{ narration: NarrationItem[]; revision: number }>(r)),
   status: (board: string) => apiFetch(`/api/voice/status?board=${encodeURIComponent(board)}`).then(r => json<VoiceStatus>(r)),

@@ -24,7 +24,7 @@ const libraryKey = (s: Settings) => createHash('sha256').update(JSON.stringify([
 const indexFile = (key: string) => path.join(RENDERS_DIR, 'voice-previews', 'emotion-library', `${key}.json`);
 const wordsKey = (words: string) => createHash('sha256').update(words.trim()).digest('hex').slice(0, 16);
 const sentenceFile = (board: string) => path.join(RENDERS_DIR, 'voice', board, 'emotion-sentences.json');
-type SentenceEntry = EmotionPreview & { lib: string; words: string };
+type SentenceEntry = EmotionPreview & { lib: string; words: string; /** The take it was spoken as; none: before takes were named. */ seed?: number };
 async function readSentences(board: string): Promise<SentenceEntry[]> {
   try { const list = JSON.parse(await readFile(sentenceFile(board), 'utf8')); return Array.isArray(list) ? list : []; } catch { return []; }
 }
@@ -55,8 +55,8 @@ const keep = (key: string, entry: EmotionPreview) => {
  * the video, not yet saved in this mix) those are spoken instead: kept as a preview too, so asking again is instant,
  * but not listed in the library.
  */
-export async function makeEmotionPreview(doc: StoryboardDoc, emotions: string[], words?: string): Promise<EmotionPreview> {
-  const s = settingsOf(doc), list = normaliseEmotions(emotions), text = withEmotion(words ?? SAMPLE_PHRASE, list);
+export async function makeEmotionPreview(doc: StoryboardDoc, emotions: string[], words?: string, seed?: number): Promise<EmotionPreview> {
+  const s = settingsOf(doc), list = normaliseEmotions(emotions), text = withEmotion(words ?? SAMPLE_PHRASE, list, words === undefined ? undefined : seed);
   let p;
   if (words === undefined) p = await previewVoice(s, { text, board: doc.id });
   else {
@@ -75,7 +75,7 @@ export async function makeEmotionPreview(doc: StoryboardDoc, emotions: string[],
     const step = writing.then(async () => {
       const all = (await readSentences(doc.id)).filter(x => x.key !== entry.key);
       await mkdir(path.dirname(sentenceFile(doc.id)), { recursive: true });
-      await writeFile(sentenceFile(doc.id), JSON.stringify([...all, { ...entry, lib: libraryKey(s), words: wordsKey(words) }]));
+      await writeFile(sentenceFile(doc.id), JSON.stringify([...all, { ...entry, lib: libraryKey(s), words: wordsKey(words), ...(seed !== undefined && { seed }) }]));
     });
     writing = step.catch(() => undefined);
     await step;
@@ -86,11 +86,11 @@ export async function makeEmotionPreview(doc: StoryboardDoc, emotions: string[],
 interface Build { lib: string; done: number; total: number; current: string; error?: string; stopped: boolean }
 let build: Build | null = null, lastError: { lib: string; error: string } | null = null;
 
-export async function emotionLibrary(doc: StoryboardDoc, words?: string): Promise<EmotionLibrary> {
+export async function emotionLibrary(doc: StoryboardDoc, words?: string, seed?: number): Promise<EmotionLibrary> {
   const s = settingsOf(doc), lib = libraryKey(s);
   return {
     phrase: SAMPLE_PHRASE, total: previewMixes().length, ready: await readSet(lib),
-    ...(words && { sentence: (await readSentences(doc.id)).filter(x => x.lib === lib && x.words === wordsKey(words)).map(({ lib: _l, words: _w, ...e }) => e) }),
+    ...(words && { sentence: (await readSentences(doc.id)).filter(x => x.lib === lib && x.words === wordsKey(words) && x.seed === seed).map(({ lib: _l, words: _w, seed: _s, ...e }) => e) }),
     building: build && build.lib === lib ? { done: build.done, total: build.total, current: build.current } : null,
     ...(lastError?.lib === lib && !build && { error: lastError.error }),
   };

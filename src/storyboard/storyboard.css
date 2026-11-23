@@ -3648,6 +3648,10 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .mood-chips .chip .glyph { width: 12px; height: 12px; }
 .sb .mood-chips .chip.more { color: var(--muted); }
 .sb .mood-chips .chip:disabled { opacity: .5; cursor: default; }
+.sb .take-row { display: flex; gap: 6px; align-items: center; }
+.sb .take-row input { flex: 1; min-width: 0; height: 30px; padding: 0 10px; font: var(--text-ui) var(--mono); letter-spacing: .04em; }
+.sb .take-row button { flex: none; height: 30px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 7px; }
+.sb .take-row .glyph { width: 14px; height: 14px; }
 .sb .style-previews { display: grid; gap: 8px; }
 .sb .style-previews .hint { margin: 0; }
 .sb .style-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }

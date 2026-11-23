@@ -2,12 +2,12 @@
 // analysis found in the voice); otherwise whatever is selected on the timeline: a sentence, a pause inside one, or a
 // silence of the layout.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MessageSquare, Play, Star, X } from 'lucide-react';
+import { Dices, MessageSquare, Play, Star, X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { DEFAULT_DUCK, EDIT_BUSES, isPause, pad2, partText, pauseSeconds, timecode, timecodeTenths, type EditBus, type StoryboardDoc, type StoryEdit, type StoryScene } from '../storyboard/types.ts';
 import { voiceSource } from '../storyboard/narration.ts';
 import { voiceApi, type VoiceManifest } from '../voice/api.ts';
-import { normaliseEmotions, parseEmotion, withEmotion } from '../voice/emotion.ts';
+import { newSeed, normaliseEmotions, parseEmotion, withEmotion } from '../voice/emotion.ts';
 import { ClipPlayer, MoodChips, StylePreviews, moodName } from './SentencePanel.tsx';
 import { engineOf } from '../voice/engines.ts';
 import { TIERS, fitToLength, sceneRoom, solveScene, type CondensePlan, type Tier } from './condense.ts';
@@ -171,11 +171,20 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
   const directed = engineOf(doc.voice) === 'voicestudio';
   const was = useMemo(() => parseEmotion(planned ?? spoken?.text ?? ''), [planned, spoken?.text]);
   const [text, setText] = useState(was.words), [picked, setPicked] = useState(was.emotions), [tab, setTab] = useState<SentenceTab>('voice');
-  useEffect(() => { setText(was.words); setPicked(was.emotions); }, [clip, was]);
-  const working = !!mine && !mine.error, words = text.trim(), now = withEmotion(words, picked), changed = now !== withEmotion(was.words.trim(), was.emotions);
+  // The take: what the plan names, else what it was spoken as. Typed or drawn here, it is the one asked for.
+  const [asked, setAsked] = useState<number | undefined>(undefined), [typed, setTyped] = useState('');
+  const spokenTake = was.seed ?? spoken?.seed, take = asked ?? spokenTake;
+  // Previews of this sentence are spoken in a take too, so that Apply gives what was heard: one made up for a clip with none recorded.
+  const fallback = useMemo(newSeed, [clip]), previewTake = take ?? fallback;
+  useEffect(() => { setText(was.words); setPicked(was.emotions); setAsked(undefined); setTyped(''); }, [clip, was]);
+  const working = !!mine && !mine.error, words = text.trim();
+  const changed = words !== was.words.trim() || withEmotion('', picked) !== withEmotion('', was.emotions) || (asked !== undefined && asked !== spokenTake);
+  // Nothing changed: speaking it again is a new take, drawn now; changed, it is spoken in the take that was heard.
   const toggle = (e: string) => setPicked(p => p.includes(e) ? p.filter(x => x !== e) : normaliseEmotions([...p, e]));
-  const revert = () => { setText(was.words); setPicked(was.emotions); };
-  const go = () => { if (!working && words && onRevoice) void onRevoice(clip, now); };
+  const revert = () => { setText(was.words); setPicked(was.emotions); setAsked(undefined); setTyped(''); };
+  const newTake = () => { const n = newSeed(); setAsked(n); setTyped(String(n)); };
+  const typeTake = (v: string) => { const d = v.replace(/\D/g, '').slice(0, 9); setTyped(d); setAsked(d ? Number(d) : undefined); };
+  const go = () => { if (!working && words && onRevoice) void onRevoice(clip, withEmotion(words, picked, changed ? previewTake : newSeed())); };
 
   // While it is spoken again the sentence has no audio in the cut: the status stands in for it, with its new words.
   if ((!c || !spoken) && mine) return <RevoiceStatus mine={mine} onDone={onRevoiceDone} />;
@@ -200,7 +209,13 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
       {canRevoice && directed ? <>
         <div className="field-label">{tr('Delivery')}<span>{moodName(picked)}</span></div>
         <MoodChips picked={picked} disabled={working} onToggle={toggle} />
-        <StylePreviews board={board} words={words} picked={picked} disabled={working} onSet={list => setPicked(normaliseEmotions(list))} />
+        <div className="field-label">{tr('Take')}<span>{asked !== undefined && asked !== spokenTake ? tr('new, not spoken yet') : spokenTake !== undefined ? tr('as spoken') : tr('not recorded')}</span></div>
+        <div className="take-row">
+          <input type="text" inputMode="numeric" value={asked !== undefined ? typed : take ?? ''} placeholder={tr('a number')} disabled={working} aria-label={tr('Take number')}
+            onChange={ev => typeTake(ev.target.value)} title={tr('The same words, mood and take number always sound the same')} />
+          <button type="button" className="quiet" disabled={working} onClick={newTake}><Dices className="glyph" aria-hidden />{tr('New take')}</button>
+        </div>
+        <StylePreviews board={board} words={words} picked={picked} seed={previewTake} disabled={working} onSet={list => setPicked(normaliseEmotions(list))} />
       </> : canRevoice ? <p className="hint">{tr('Moods to direct the delivery with need a VoiceStudio voice: choose one for this board in Voice-over.')}</p> : null}
       {spoken?.engine === 'elevenlabs' && <TakeList board={board} clip={clip} text={spoken.text} playing={spoken.take ?? 0} built={voice?.built} onEdit={onEdit} />}
     </div>}
