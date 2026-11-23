@@ -30,3 +30,39 @@ export const withEmotion = (words: string, emotions: string[]): string => {
 
 /** What the engine is told: the moods as one written direction ('' when there are none). */
 export const directionOf = (text: string): string => parseEmotion(text).emotions.join(', ');
+
+// ---- the library of previews: one fixed phrase, every mix that makes sense (not every subset: there are 262,144) ----
+
+/** What every preview says, whatever the sentence: the same words in every mix, so only the delivery differs. */
+export const SAMPLE_PHRASE = 'The morning light came slowly across the water, and for a moment nothing else moved.';
+
+/** Moods that sit together: a mix is made inside a family, or across the pairs below. */
+const SOFT = ['gentle', 'warm', 'inviting', 'unhurried', 'calm', 'tender', 'reassuring', 'intimate'];
+const CURIOUS = ['curious', 'wondering', 'thoughtful', 'playful', 'wry', 'awed'];
+const STRONG = ['confident', 'serious', 'urgent', 'excited'];
+const CROSS_STRONG: [string, string][] = [
+  ['confident', 'warm'], ['confident', 'calm'], ['confident', 'reassuring'], ['confident', 'curious'], ['confident', 'wry'], ['confident', 'inviting'],
+  ['serious', 'calm'], ['serious', 'thoughtful'], ['serious', 'unhurried'], ['serious', 'intimate'],
+  ['urgent', 'serious'], ['urgent', 'curious'], ['urgent', 'confident'],
+  ['excited', 'warm'], ['excited', 'playful'], ['excited', 'awed'], ['excited', 'curious'], ['excited', 'inviting'],
+];
+const choose = (list: string[], n: number): string[][] => n === 0 ? [[]] : list.flatMap((x, i) => choose(list.slice(i + 1), n - 1).map(rest => [x, ...rest]));
+
+/**
+ * The mixes previewed, most useful first, never more than `limit`: no direction; each mood; pairs inside a family and
+ * across soft × curious; the pairs of strong with a softer or curious mood; then triples (and the four the board's
+ * first sentence used) that build on gentle, warm, curious or thoughtful. The same list every time.
+ */
+export function previewMixes(limit = 200): string[][] {
+  const out: string[][] = [[]], seen = new Set<string>(['']);
+  const add = (list: string[]) => { const m = normaliseEmotions(list), k = m.join(','); if (!seen.has(k) && out.length < limit) { seen.add(k); out.push(m); } };
+  for (const e of EMOTIONS) add([e]);
+  for (const f of [SOFT, CURIOUS, STRONG]) choose(f, 2).forEach(add);
+  for (const s of SOFT) for (const c of CURIOUS) add([s, c]);
+  CROSS_STRONG.forEach(add);
+  add(['gentle', 'warm', 'inviting', 'unhurried']); add(['gentle', 'warm', 'calm', 'unhurried']); add(['warm', 'tender', 'intimate', 'gentle']);
+  for (const t of choose(SOFT, 3)) if (t.includes('gentle') || t.includes('warm')) add(t);
+  for (const t of choose(CURIOUS, 3)) if (t.includes('curious') || t.includes('thoughtful')) add(t);
+  for (const s of ['gentle', 'warm']) for (const p of choose(CURIOUS, 2)) if (p.includes('curious') || p.includes('thoughtful')) add([s, ...p]);
+  return out;
+}
