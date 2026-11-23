@@ -211,6 +211,7 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
       {tabs.map(([t, label]) => <button key={t} type="button" role="tab" aria-selected={t === shown} onClick={() => setTab(t)}>{tr(label)}</button>)}</div>}
     {shown === 'voice' && <div className="sentence-tab">
       {canRevoice && directed ? <>
+        {onPerform && <PerformSentence disabled={working} notReady={words !== was.words.trim() ? tr('Save the new words first, then record them.') : undefined} onPerform={wav => onPerform(clip, wav)} />}
         <div className="field-label">{tr('Delivery')}<span>{moodName(picked)}</span></div>
         <MoodChips picked={picked} disabled={working} onToggle={toggle} />
         <div className="field-label">{tr('Take')}<span>{asked !== undefined && asked !== spokenTake ? tr('new, not spoken yet') : performed ? tr('your recording is in use') : spokenTake !== undefined ? tr('as spoken') : tr('not recorded')}</span></div>
@@ -220,7 +221,6 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
           <button type="button" className="quiet" disabled={working} onClick={newTake}><Dices className="glyph" aria-hidden />{tr('New take')}</button>
         </div>
         <StylePreviews board={board} words={words} picked={picked} seed={previewTake} disabled={working} onSet={list => setPicked(normaliseEmotions(list))} />
-        {onPerform && <PerformSentence disabled={working} notReady={words !== was.words.trim() ? tr('Save the new words first, then record them.') : undefined} onPerform={wav => onPerform(clip, wav)} />}
       </> : canRevoice ? <p className="hint">{tr('Moods to direct the delivery with need a VoiceStudio voice: choose one for this board in Voice-over.')}</p> : null}
       {spoken?.engine === 'elevenlabs' && <TakeList board={board} clip={clip} text={spoken.text} playing={spoken.take ?? 0} built={voice?.built} onEdit={onEdit} />}
     </div>}
