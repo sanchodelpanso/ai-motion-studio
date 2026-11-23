@@ -123,6 +123,26 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1 every floor and the board turn see-through (to 35%), the GPU tower stays solid: the eye goes to the GPU (comment 958)"
+  },
+  "pull": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(style review 2026-11-23) 0 → 1 a floor (pullAt) or one block of the C / C++ / Rust row (pullAt 2, pullBlk) slides out toward its named face by pullX mm; 1 → 0 back"
+  },
+  "pullAt": {
+   "kind": "number",
+   "default": -1,
+   "about": "which floor pull moves: 0 machine code, 1 assembly, 2 C / C++ / Rust, 3 managed, 4 JS / TS, 5 Python, 6 SQL (-1 none)"
+  },
+  "pullBlk": {
+   "kind": "number",
+   "default": -1,
+   "about": "with pullAt 2: 0 C, 1 C++, 2 Rust alone (-1 the whole row)"
+  },
+  "pullX": {
+   "kind": "number",
+   "default": 40,
+   "about": "how far pull slides it out, mm"
   }
  }
 }

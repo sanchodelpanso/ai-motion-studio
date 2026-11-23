@@ -100,6 +100,7 @@ function build(p) {
     } else if (f.kind === 'row') {
       const bl = (l - 4) / 3;
       f.names.forEach((nm, i) => {
+        const c0 = o.children.length;
         const z = (1 - i) * (bl + 2), b = rbox(w, f.h, bl, f.col, { r: 2, bevel: .6, side: f.side }); b.position.z = z; o.add(b);
         // (scene 18, comment 328) the C++ block's own materials, so its face can turn red when the stale note brings it down
         if (i === 1) { U.cppMats = []; b.traverse(m => { if (!m.isMesh) return; const all = (Array.isArray(m.material) ? m.material : [m.material]).map(x => x.clone()); m.material = all.length === 1 ? all[0] : all; (all.length > 1 ? all.slice(1) : all).forEach(x => { if (x.color) U.cppMats.push({ m: x, base: x.color.clone() }); }); }); }
@@ -111,6 +112,8 @@ function build(p) {
         { const br = __tRingLite(w, bl, f.h + .15); br.position.z = z; br.visible = false; o.add(br); (U.blkRings = U.blkRings || [])[i] = br; }
         // (scene 11) hit: a ring of the same light leaving the C block's top edge, rising, spreading a little and fading (clear of the name on its face), on its own see-through copy
         if (i === 0) { const hr = __tRing(w, bl, f.h + .4, P.signal); hr.position.z = z; hr.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.transparent = true; m.material.depthWrite = false; m.castShadow = false; m.userData.flat = true; } }); hr.visible = false; o.add(hr); U.cHit = hr; }
+        // (style review 2026-11-23) everything of this block, so pull can slide it out of the row alone
+        (U.blkKids = U.blkKids || [])[i] = o.children.slice(c0).map(k => ({ k, x: k.position.x }));
       });
     } else {
       // (review 459) real clear glass: a faint cool tint, a glossy top that takes the studio's reflection, no ink lines; its
@@ -239,4 +242,12 @@ function __upd0(g, p, ch, x) {
 }
 
 // (comment 958) rest 0 → 1: every floor and the board turn see-through, the GPU stays solid; after the tower's own update, which sets its materials
-function update(g, p, ch, x) { const r = __upd0(g, p, ch, x); fadeModel(g, ch.rest ?? 0, g.userData.gpu); return r; }
+// (style review 2026-11-23: "every reuse shows something new") pull 0 → 1: one floor (pullAt: 0 machine code … 6 SQL), or with
+// pullAt 2 one block of the C / C++ / Rust row (pullBlk 0 C, 1 C++, 2 Rust), slides out of the stack toward its named face
+// (+x) by pullX mm, eased; 1 → 0 back into its place. The world stays: it only moves out and home again.
+function __tPull(g, ch) {
+  const U = g.userData, k = ease(Math.max(0, Math.min(1, ch.pull ?? 0))), at = Math.round(ch.pullAt ?? -1), blk = Math.round(ch.pullBlk ?? -1), dx = (ch.pullX ?? 40) * k;
+  U.items.forEach((it, i) => { if (i > 0) it.o.position.x = at === i - 1 && !(at === 2 && blk >= 0) ? dx : 0; });
+  (U.blkKids || []).forEach((kids, b) => kids.forEach(({ k: o, x }) => { o.position.x = x + (at === 2 && blk === b ? dx : 0); }));
+}
+function update(g, p, ch, x) { const r = __upd0(g, p, ch, x); __tPull(g, ch); fadeModel(g, ch.rest ?? 0, g.userData.gpu); return r; }
