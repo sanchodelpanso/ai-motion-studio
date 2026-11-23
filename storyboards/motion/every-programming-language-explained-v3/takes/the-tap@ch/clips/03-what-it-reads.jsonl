@@ -32,3 +32,5 @@
 {"id":"gates-path-93","target":"gates","channel":"path","start":{"with":"camera-orbit-92"},"length":1.4,"by":"hand","moment":"what-it-reads/p0305/5","verb":"drive","from":0,"to":3,"ease":"linear"}
 {"id":"gates-res-91","target":"gates","channel":"res","start":{"after":"gates-path-93"},"length":0.02,"by":"hand","moment":"what-it-reads/p0305/5","verb":"drive","from":41,"to":41,"ease":"linear"}
 {"id":"t-sub-on","target":"t-sub","channel":"on","start":{"part":"p0305","scene":"what-it-reads","word":7,"said":"subtract.","lead":0,"by":"hand","at":50.711},"length":0.45,"by":"hand","moment":"what-it-reads/p0305/7","verb":"drive","from":0,"to":1,"ease":"eio"}
+{"id":"room-0","target":"room","verb":"drive","channel":"dark","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"room-dark","target":"room","verb":"drive","channel":"dark","from":0,"to":1,"start":{"with":"camera-orbit-76"},"length":1.2,"ease":"eio","by":"hand"}

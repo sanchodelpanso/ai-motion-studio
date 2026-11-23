@@ -39,3 +39,4 @@
 {"id":"write-from","target":"write","channel":"from","verb":"keys","keys":[[0,0],[0.2,0],[0.8,0.75],[1,1]],"start":{"with":"write-draw"},"length":2,"by":"hand"}
 {"id":"tower-pat","target":"tower","channel":"pat","verb":"keys","keys":[[0,0],[0.524,0],[1,1]],"start":{"with":"write-draw"},"length":1.6,"by":"hand"}
 {"id":"tower-cost","target":"tower","channel":"cost","verb":"drive","from":0,"to":1,"ease":"linear","start":{"part":"p0403","scene":"the-question","word":15,"said":"each","lead":0,"by":"hand","at":65.689},"length":1.7,"by":"hand","moment":"the-question/p0403/15"}
+{"id":"room-light","target":"room","verb":"drive","channel":"dark","from":1,"to":0,"start":{"with":"camera-orbit-101","offset":0.2},"length":1.4,"ease":"eio","by":"hand"}

@@ -5,7 +5,7 @@
  "length": 70.756,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
- "instances": [
+ "instances": [{"id":"room","type":"darkroom","about":"(style review trial) the dark room for the gates: charcoal from the dive into the chip until the camera leaves for the stack","at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"col":"#2c2c2e"}},
   {"y":0,"id":"camera","type":"camera","about":"One camera through the opening.","at":{"y":0,"z":0,"x":0},"params":{"orbit":[104,0,4,40,51,680,14]}},
   {"y":0,"id":"phone","type":"phone","about":"The phone.","params":{"spread":60,"radioAim":22,"radioReach":255,"radioSpan":0.4},"at":{"y":0,"z":0,"x":100},"ch":{}},
   {"y":0,"id":"t-swift","type":"callout","about":"Swift.","params":{"logo":"swift-logo","word":"Swift","w":79,"d":30,"to":[21.4,14.5,-54]},"at":{"y":62,"z":141,"x":52}},
