@@ -23,7 +23,8 @@ const __scTone = (t) => t === 'ok' ? __scK.GRN : t === 'bad' ? __scK.RED : t ===
 function __scAlarm(b) { const A = [0xe0, 0x34, 0x3f], B = [0xa3, 0x1c, 0x26], k = __scC(b); return `rgb(${A.map((v, i) => Math.round(B[i] + (v - B[i]) * k)).join(',')})`; }
 function __scLayout(p) {
   const pages = (Array.isArray(p.pages) && p.pages.length ? p.pages : [Array.isArray(p.lines) ? p.lines : ['likes = likes + 1;']]).map(a => a.map(String).slice(0, 8));
-  const S = Number(p.size) || 17, cw = S * .6, LP = Math.round(S * 1.78), PAD = Math.round(S * 1.1), TAB = Math.round(S * 1.9);
+  // (style review 2026-11-23: code read on a phone) every card's type 1.2× what its take asks; the card grows to fit
+  const S = (Number(p.size) || 17) * 1.2, cw = S * .6, LP = Math.round(S * 1.78), PAD = Math.round(S * 1.1), TAB = Math.round(S * 1.9);
   const maxCh = Math.max(...pages.flat().map(l => l.length), 8), notes = Array.isArray(p.notes) ? p.notes : [];
   const noteW = notes.length ? Math.max(...notes.map(n => String(n[2]).length)) * cw + S * 1.4 : 0;
   const msgs = Array.isArray(p.msgs) ? p.msgs : [], msgW = msgs.length ? Math.max(...msgs.flatMap(m => String(m[0]).split('\n').map(t => t.length))) * S * .46 + PAD * 2 : 0, msgN = msgs.length ? Math.max(...msgs.map(m => String(m[0]).split('\n').length)) : 0;
@@ -69,9 +70,11 @@ function __scDraw(L, p) {
         // (comment 537) a piece lifting off (its slip carries it away) is blanked on the card, so it never prints twice
         let shown = ln.slice(0, n); if ((s.lifting || 0) > 0) (p.lifts || []).forEach(([lp, li, col, len]) => { if (lp === pi && li === i) shown = shown.slice(0, col) + ' '.repeat(Math.max(0, Math.min(len, shown.length - col))) + shown.slice(col + len); });
         const y = L.rowY(i) + 1;
-        if (same) { c.save(); c.globalAlpha = 1; }
-        txt(c, shown, PAD, y, S, { font: 'mono', weight: alarmed.has(i) && s.al > .35 ? 600 : 500, col: alarmed.has(i) && s.al > .35 ? '#ffffff' : __scK.INK, base: 'middle' });
-        if (same) c.restore();
+        // (style review 2026-11-23) while a line runs, the other lines step back: ink fades with distance from the running line, eased as the dot glides
+        const rd = s.run >= 0 && (s.runA || 0) > .01 ? __scC(Math.abs(i - s.run)) : 0, fadeK = 1 - .5 * rd * (s.runA || 0) * (alarmed.has(i) ? 0 : 1);
+        if (same) { c.save(); c.globalAlpha = fadeK; } else if (fadeK < .999) { c.save(); c.globalAlpha *= fadeK; }
+        txt(c, shown, PAD, y, S, { font: 'mono', weight: alarmed.has(i) && s.al > .35 ? 600 : rd < .5 && (s.runA || 0) > .5 ? 600 : 500, col: alarmed.has(i) && s.al > .35 ? '#ffffff' : __scK.INK, base: 'middle' });
+        if (same || fadeK < .999) c.restore();
         if (sl.caret >= 0 && sl.caret < 99) { c.fillStyle = __scK.INK; c.fillRect(PAD + sl.caret * cw + 1, y - S * .55, 1.6, S * 1.1); }
         if (typed - i > 0 && typed - i < 1) { c.fillStyle = __scK.INK; c.fillRect(PAD + n * cw + 1, y - S * .55, 1.6, S * 1.1); }
       });

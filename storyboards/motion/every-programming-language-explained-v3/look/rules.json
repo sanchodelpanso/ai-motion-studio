@@ -142,7 +142,7 @@
   },
   {
    "role": "code",
-   "means": "at most six lines on a card, large, read square-on",
+   "means": "at most six lines on a card, large, read square-on; code cards print at 1.2× the size their take asks (srccard, codecard), for a phone screen (style review, 2026-11-23)",
    "min": 16
   },
   {
@@ -162,6 +162,8 @@
   "Outlines clear what they go round; a leader ends beside a word or on the part, never through text (craft-05).",
   "Nothing pops: whatever appears, leaves or changes moves over several frames (craft-01); parts come and go whole (craft-02).",
   "No heading or note panels; words on screen are only callout tags and names on parts.",
-  "Every company, product and language by its real logo, in its own colours."
+  "Every company, product and language by its real logo, in its own colours.",
+  "Coral means something is happening now: a line running, a value changing, a cell being read or written, the like. Nothing coral stays lit while nothing happens (no decorative coral LEDs or dots). Blue is data at rest in memory. The viewer learns to follow the coral (style review, 2026-11-23).",
+  "While a line of code runs, the card's other lines step back (fade toward the paper) and the running line is set heavier; one code card is read at a time, the others dim (style review, 2026-11-23)."
  ]
 }
