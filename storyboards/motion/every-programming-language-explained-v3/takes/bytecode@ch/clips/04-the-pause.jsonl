@@ -24,3 +24,4 @@
 {"id":"nb-go","target":"note-b","verb":"drive","channel":"on","from":1,"to":0,"start":{"at":87.3},"length":1,"ease":"eio","by":"hand"}
 {"id":"tally-1","target":"tally","verb":"drive","channel":"count","from":2,"to":1,"start":{"at":88},"length":0.35,"ease":"eio","by":"hand"}
 {"id":"n-go","target":"note","verb":"drive","channel":"on","from":1,"to":0,"start":{"at":89.4},"length":1.1,"ease":"eio","by":"hand"}
+{"id":"tally-0","target":"tally","verb":"drive","channel":"count","from":1,"to":0,"start":{"scene":"swift-and-go","part":"p2302","word":25,"said":"zero","at":90.509},"length":0.35,"ease":"eio","by":"hand"}

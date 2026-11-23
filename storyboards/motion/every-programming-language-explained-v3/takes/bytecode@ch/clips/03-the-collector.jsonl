@@ -1,8 +1,3 @@
-{"id":"m-gcok","target":"memcore","verb":"drive","channel":"gcok","from":0,"to":1,"start":{"scene":"the-collector","part":"p2102","word":7,"said":"reach","at":44.327},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"gc-ok","target":"gc","verb":"drive","channel":"ok","from":0,"to":1,"start":{"with":"m-gcok"},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"n-kept","target":"note","verb":"drive","channel":"kept","from":0,"to":1,"start":{"with":"m-gcok"},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"nb-kept","target":"note-b","verb":"drive","channel":"kept","from":0,"to":1,"start":{"with":"m-gcok","offset":0.1},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"nc-kept","target":"note-c","verb":"drive","channel":"kept","from":0,"to":1,"start":{"with":"m-gcok","offset":0.2},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"gc-walk2","target":"gc","verb":"drive","channel":"walk","from":1,"to":2,"start":{"scene":"the-collector","part":"p2103","word":0,"said":"Any","at":46.194},"length":1.3,"ease":"eio","by":"hand"}
 {"id":"m-gcok-off","target":"memcore","verb":"drive","channel":"gcok","from":1,"to":0,"start":{"with":"gc-walk2"},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"gc-xa","target":"gc","verb":"drive","channel":"xa","from":0,"to":1,"start":{"scene":"the-collector","part":"p2103","word":9,"said":"swept","at":48.525},"length":0.5,"ease":"eio","by":"hand"}

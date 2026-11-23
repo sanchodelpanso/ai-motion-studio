@@ -1,18 +1,39 @@
 {
  "$name": "phone",
  "about": "The one phone in three layers, one per kind of code: the display (Swift), the logic board with the SoC — CPU, GPU and memory, package on package — (C and C++), the bottom layer: case, battery, camera, 5G modem with its antenna, Wi-Fi, USB-C (assembly, near the hardware). It lies for the tap, stands upright hovering just above the paper and comes apart along its depth (the Switch page's horizontal explode).",
- "size": [72,150],
+ "size": [
+  72,
+  150
+ ],
  "params": {
-  "spread": {"kind":"number","default":100,"about":"one layer's step back along the phone's depth when apart (mm)"},
-  "title": {"kind":"text","default":""},
-  "channel": {"kind":"text","default":""},
+  "spread": {
+   "kind": "number",
+   "default": 100,
+   "about": "one layer's step back along the phone's depth when apart (mm)"
+  },
+  "title": {
+   "kind": "text",
+   "default": ""
+  },
+  "channel": {
+   "kind": "text",
+   "default": ""
+  },
   "radioAim": {
    "kind": "number",
    "default": 0,
    "about": "degrees below the horizontal the radio arcs fan toward (0: level, toward +x)"
   },
-  "radioReach": {"kind":"number","default":110,"about":"the radio arcs' last radius (mm)"},
-  "radioSpan": {"kind":"number","default":0.55,"about":"the radio arcs' angle, as a fraction of a half turn"},
+  "radioReach": {
+   "kind": "number",
+   "default": 110,
+   "about": "the radio arcs' last radius (mm)"
+  },
+  "radioSpan": {
+   "kind": "number",
+   "default": 0.55,
+   "about": "the radio arcs' angle, as a fraction of a half turn"
+  },
   "bare": {
    "kind": "number",
    "default": 0,
@@ -28,8 +49,16 @@
    "default": 0.54,
    "about": "the touch layer: where the thumb lands down, 0 → 1 (0.54: over the like button)"
   },
-  "touchX": {"kind":"text","default":"212","about":"the touch layer: the column number the chip reads"},
-  "touchY": {"kind":"text","default":"640","about":"the touch layer: the row number the chip reads"}
+  "touchX": {
+   "kind": "text",
+   "default": "212",
+   "about": "the touch layer: the column number the chip reads"
+  },
+  "touchY": {
+   "kind": "text",
+   "default": "640",
+   "about": "the touch layer: the row number the chip reads"
+  }
  },
  "channels": {
   "stand": {
@@ -52,8 +81,16 @@
    "default": 0,
    "about": "the SoC's top package lifts straight off along the board's normal, faint gold columns from pads to balls (0 on, 1 off: the die bare among the pads)"
   },
-  "dieOut": {"kind":"number","default":0,"about":"over 0.5 the die is gone from the SoC (drawn out as the silicon part)"},
-  "memOut": {"kind":"number","default":0,"about":"over 0.5 the memory package is gone (drawn out as the memory part)"},
+  "dieOut": {
+   "kind": "number",
+   "default": 0,
+   "about": "over 0.5 the die is gone from the SoC (drawn out as the silicon part)"
+  },
+  "memOut": {
+   "kind": "number",
+   "default": 0,
+   "about": "over 0.5 the memory package is gone (drawn out as the memory part)"
+  },
   "lit": {
    "kind": "number",
    "default": 0,
@@ -64,13 +101,46 @@
    "default": 0,
    "about": "over 0.5 the modem, Wi-Fi and antenna are what a focus keeps (no colour change)"
   },
-  "focus": {"kind":"number","default":0,"about":"everything but what is accented dimmed toward the paper, 0 → 1"},
-  "liked": {"kind":"number","default":0,"about":"over 0.5 the page's thumb is filled (the like)"},
-  "count": {"kind":"number","default":41,"about":"the like count on the page"},
-  "tone": {"kind":"number","default":0,"about":"the count's colour: 0 white, 1 red (wrong), 2 green (right)"},
-  "next": {"kind":"number","default":0,"about":"the next video sliding in on the page, 0 → 1"},
-  "ripple": {"kind":"number","default":0,"about":"the press: two orange rings spreading from the thumb icon, 0 → 1"},
-  "storage": {"kind":"number","default":0,"about":"(unused: parts are never filled with the accent colour)"},
+  "focus": {
+   "kind": "number",
+   "default": 0,
+   "about": "everything but what is accented dimmed toward the paper, 0 → 1"
+  },
+  "liked": {
+   "kind": "number",
+   "default": 0,
+   "about": "over 0.5 the page's thumb is filled (the like)"
+  },
+  "count": {
+   "kind": "number",
+   "default": 41,
+   "about": "the like count on the page"
+  },
+  "tone": {
+   "kind": "number",
+   "default": 0,
+   "about": "the count's colour: 0 white, 1 red (wrong), 2 green (right)"
+  },
+  "next": {
+   "kind": "number",
+   "default": 0,
+   "about": "the next video sliding in on the page, 0 → 1"
+  },
+  "ripple": {
+   "kind": "number",
+   "default": 0,
+   "about": "the press: two orange rings spreading from the thumb icon, 0 → 1"
+  },
+  "xray": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 1: the phone turns to the opening's ink wireframe, its surfaces see-through, all but the like pill (thumb and count), which stays solid"
+  },
+  "storage": {
+   "kind": "number",
+   "default": 0,
+   "about": "(unused: parts are never filled with the accent colour)"
+  },
   "ghost": {
    "kind": "number",
    "default": 0,
@@ -81,7 +151,11 @@
    "default": 0,
    "about": "the SoC's lifted top package turns see-through, 0 → 1, so a camera zooming in on the die looks past it"
   },
-  "pulseBack": {"kind":"progress","default":0,"about":"0 → 1: orange pulses run out from the 5G modem along the back layer"},
+  "pulseBack": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1: orange pulses run out from the 5G modem along the back layer"
+  },
   "other": {
    "kind": "number",
    "default": 0,
@@ -153,6 +227,11 @@
    "about": "(the open) 0 → 1 the phone materialises from empty paper: to .5 its wireframe (every part's edges, thin ink) draws in from the bottom edge to the top, .3 → .8 each part's surface fills in behind the same sweep and its lines go, from .75 the screen wakes; 1 the phone as always"
   }
  },
- "code": {"file":"parts/phone/phone.js"},
- "made": {"by":"hand","at":1794570524673}
+ "code": {
+  "file": "parts/phone/phone.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794570524673
+ }
 }

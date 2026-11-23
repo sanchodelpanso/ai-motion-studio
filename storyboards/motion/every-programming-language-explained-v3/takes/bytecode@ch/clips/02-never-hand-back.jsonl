@@ -14,3 +14,8 @@
 {"id":"nb-walk","target":"note-b","verb":"drive","channel":"send","from":0,"to":1,"start":{"with":"n-walk","offset":0.3},"length":1,"ease":"eio","by":"hand"}
 {"id":"nc-walk","target":"note-c","verb":"drive","channel":"send","from":0,"to":1,"start":{"with":"n-walk","offset":0.6},"length":1,"ease":"eio","by":"hand"}
 {"id":"dc-back","target":"dc","verb":"keys","channel":"at.a","keys":[[0,0],[1,1]],"start":{"at":40},"length":0.3,"by":"hand"}
+{"id":"m-gcok","target":"memcore","verb":"drive","channel":"gcok","from":0,"to":1,"start":{"scene":"the-collector","part":"p2102","word":7,"said":"reach","at":44.327},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"gc-ok","target":"gc","verb":"drive","channel":"ok","from":0,"to":1,"start":{"with":"m-gcok"},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"n-kept","target":"note","verb":"drive","channel":"kept","from":0,"to":1,"start":{"with":"m-gcok"},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"nb-kept","target":"note-b","verb":"drive","channel":"kept","from":0,"to":1,"start":{"with":"m-gcok","offset":0.1},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"nc-kept","target":"note-c","verb":"drive","channel":"kept","from":0,"to":1,"start":{"with":"m-gcok","offset":0.2},"length":0.5,"ease":"eio","by":"hand"}

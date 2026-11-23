@@ -104,7 +104,7 @@ function build(p) {
     const k = Math.min(hw / Math.max(1e-6, Math.abs(dir.dot(__cR))), hh / Math.max(1e-6, Math.abs(dir.dot(__cU))));
     A.copy(dir).multiplyScalar(k + 3 / pu).add(face.position); E.copy(to);
     __cSeg(U.l2, A, E, U.f, th); U.l2.visible = U.f > 0;
-    if (U.dot) { const r = U.run, on = r > .001 && r < .999 && U.f > .97; U.dot.visible = on; if (on) { const k = U.back ? 1 - r : r; U.dot.position.copy(A).lerp(E, k); U.dot.quaternion.copy(cam.quaternion); U.dot.scale.setScalar(5 / pu); U.dot.updateMatrixWorld(); } }
+    if (U.dot) { const r = U.run, on = r > .001 && r < .999 && U.f > .97; U.dot.visible = on; if (on) { const k = U.back ? 1 - r : r; U.dot.position.copy(A).lerp(E, k); U.dot.quaternion.copy(cam.quaternion); U.dot.scale.setScalar((Number(p.dot) || 5) / pu); U.dot.updateMatrixWorld(); } }
     U.end.position.copy(to); U.end.quaternion.copy(cam.quaternion); U.end.scale.setScalar(4.4 / pu); U.end.updateMatrixWorld(); U.end.visible = U.f > .97;
   };
   for (const m of [body, U.l2, U.end, U.dot]) if (m) m.onBeforeRender = (r, sc, cam) => sync(cam);

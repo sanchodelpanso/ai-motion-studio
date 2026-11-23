@@ -14,8 +14,8 @@
   "$scenes": [
    {"scene":"ships-as-text","at":0,"file":"clips/01-ships-as-text.jsonl"},
    {"scene":"hot-loop","at":23.061,"file":"clips/02-hot-loop.jsonl"},
-   {"scene":"four-eleven","at":45.73,"file":"clips/03-four-eleven.jsonl"},
-   {"scene":"pipelines","at":65.75,"file":"clips/04-pipelines.jsonl"}
+   {"scene":"four-eleven","at":45.53,"file":"clips/03-four-eleven.jsonl"},
+   {"scene":"pipelines","at":65.55,"file":"clips/04-pipelines.jsonl"}
   ]
  },
  "made": "by hand: chapter 7 (JavaScript and TypeScript) as one shot from the previous chapter's last frame (2026-11-15)",

@@ -18,7 +18,7 @@ function __cpCode(line) {
       c.fillStyle = '#e0dacd'; c.fillRect(0, 0, cw, 26); c.fillStyle = '#d8d2c6'; c.fillRect(0, 25, cw, 1);
       logo(c, 'c-logo-2', 8, 4, 18, 18); txt(c, 'C', 33, 13.5, 16, { font: 'cond', weight: 800, col: __cpK.INK, base: 'middle', track: .12 });
       txt(c, line, 12, 43, 16, { font: 'mono', weight: 500, col: __cpK.INK, base: 'middle' }); c.restore();
-    c.save(); c.lineWidth = 1; c.strokeStyle = P.batterySide; rr(c, .5, .5, cw - 1, chh - 1, 4.5); c.stroke(); c.restore(); };
+    /* (creator, comment 956) no outline on a card lying on the paper */ };
   return card(W, H, draw, { t: 1.2, col: P.paper, side: '#cfc5b2', r: 5, ppu: 8, state: 1 });
 }
 function build(p) {

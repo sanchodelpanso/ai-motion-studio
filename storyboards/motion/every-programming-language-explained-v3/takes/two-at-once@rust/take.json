@@ -13,9 +13,9 @@
  "clips": {
   "$scenes": [
    {"scene":"two-at-once","at":0,"file":"clips/01-two-at-once.jsonl"},
-   {"scene":"one-owner","at":22.39,"file":"clips/02-one-owner.jsonl"},
-   {"scene":"readers-or-writer","at":45.768,"file":"clips/03-readers-or-writer.jsonl"},
-   {"scene":"the-examiner","at":65.084,"file":"clips/04-the-examiner.jsonl"}
+   {"scene":"one-owner","at":22.788,"file":"clips/02-one-owner.jsonl"},
+   {"scene":"readers-or-writer","at":48.43,"file":"clips/03-readers-or-writer.jsonl"},
+   {"scene":"the-examiner","at":67.746,"file":"clips/04-the-examiner.jsonl"}
   ]
  },
  "made": "by hand: chapter 6 (Rust) as one shot from chapter 5's last frame (2026-11-15)",

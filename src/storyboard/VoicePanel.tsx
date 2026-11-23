@@ -211,19 +211,31 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
   const standIn = saved.generated ?? { engine: 'kokoro' as const, voice: DEFAULT_VOICES.kokoro, speed: 1 };
   const standInName = `${ENGINE_LABEL[engineOf(standIn)]} · ${nameOf(engineOf(standIn), standIn.voice)}`;
   const changedLines = mic ? rows.filter(r => !r.recorded && r.spoken?.text !== speakable(r.clip.text, { numbers: saved.numbers ?? true })).map(r => r.clip.id) : [];
-  const speakStandIn = async (ids: string[]) => {
+  /** `texts`: words just saved, which `rows` (from the board before the save) do not have yet. */
+  const speakStandIn = async (ids: string[], texts: Record<string, string> = {}) => {
     setError('');
     try {
       await saving.current;
       let budget = {};
       if (engineOf(standIn) === 'elevenlabs') {
-        const chars = rows.filter(r => ids.includes(r.clip.id)).reduce((n, r) => n + speakable(r.clip.text, { numbers: saved.numbers ?? true }).length, 0);
+        const chars = rows.filter(r => ids.includes(r.clip.id)).reduce((n, r) => n + speakable(texts[r.clip.id] ?? r.clip.text, { numbers: saved.numbers ?? true }).length, 0);
         if (!await approveCharacters(chars)) return;
         budget = { budget: chars };
       }
       await voiceApi.generate(doc.id, ids, { standIn: true, ...budget });
       await onRefresh();
     } catch (e) { setError((e as Error).message); }
+  };
+  /** One narration part, with its words as just saved, spoken again alone in the board's voice (a recorded part is placed from its take instead). `fresh`: its words did not change, so this is a new reading, not the old audio. */
+  const speakPart = async (scene: string, part: string, text: string, fresh: boolean) => {
+    const id = narrationClipId(scene, part);
+    if (mic) return speakStandIn([id], { [id]: text });
+    setError('');
+    await saving.current;
+    const chars = speakable(text, { numbers: saved.numbers ?? true }).length;
+    if (engine === 'elevenlabs' && !await approveCharacters(chars)) return;
+    await voiceApi.generate(doc.id, [id], { ...(engine === 'elevenlabs' && { budget: chars }), ...(fresh && { newTake: [id] }) });
+    await onRefresh();
   };
   const stop = async () => { try { await voiceApi.cancel(); await onRefresh(); } catch (e) { setError((e as Error).message); } };
 
@@ -363,6 +375,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
                   await voiceApi.generateSection(doc.id, scene.id, budget); await onRefresh();
                 }}
                 onRefresh={onBoardRefresh} onSeek={() => onSeek(scene.start)}
+                onSpeakPart={(part, text, fresh) => speakPart(scene.id, part, text, fresh)}
                 {...(mic && {
                   onRecord: () => openStudio(Math.max(0, rows.findIndex(r => r.clip.id.startsWith(`${scene.id}__`)))),
                   standIn: standInName, changed: changedLines.filter(id => id.startsWith(`${scene.id}__`)).length,

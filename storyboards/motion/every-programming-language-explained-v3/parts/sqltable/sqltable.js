@@ -10,8 +10,8 @@
 // sliding 41 → 42 → 43 (old value out below, new in from above), TAPS 2 · LIKES +2 in green.
 // params: planner [x, z] and tree [x, z] (from the node), top (the top ten: [title, likes] pairs), feed (the network
 // line's path on the paper, [[x, z] …] from the node: from the rack's drawer to the table's head).
-// channels: arrive 0 → 1 the like's dot comes in to the table's head (along feed, a teal line growing behind it, when
-// given); lineoff 0 → 1 the teal line fades once the like has landed; open 0 → 1 the table unfolds from its head; rows
+// channels: arrive 0 → 1 the like's dot comes in to the table's head (hopping along feed on an arc, no line drawn,
+// when given); lineoff 0 → 1 the teal line fades once the like has landed; open 0 → 1 the table unfolds from its head; rows
 // (the count at its head, climbing); name, col, row 0 → 1 the clauses' lights; sort 0 → 1 the LIKES column sorted (▼);
 // count (row 942's likes, a fraction slides the value); top 0 → 1 the top ten slide out; wake 0 → 1 the planner wakes;
 // seq 0 → 1 plan one: its line, the sweep down the rows; idx 0 → 1 plan two: its line, the tree comes up; pick 0 → 1 the
@@ -152,10 +152,11 @@ function update(g, p, ch) {
     const d = U.feedLen * arrive; let acc = 0;
     const fa = (arrive > .002 ? 1 : 0) * (1 - E(lineoff));
     U.feedM.opacity = fa;
-    U.feedSegs.forEach(S => { const shown = C((d - acc) / S.L) * S.L; acc += S.L; S.m.visible = fa > .01 && shown > .5;
+    // (creator, 2026-11-23: no teal line anywhere in the video) the route is never drawn: the dot hops along it on an arc
+    U.feedSegs.forEach(S => { const shown = C((d - acc) / S.L) * S.L; acc += S.L; S.m.visible = false;
       if (S.m.visible) { const ux = (S.b[0] - S.a[0]) / S.L, uz = (S.b[1] - S.a[1]) / S.L; S.m.scale.set(shown + 7, 1, 7); S.m.position.set(S.a[0] + ux * shown / 2, .4, S.a[1] + uz * shown / 2); } });
-    const pt = __stPolyAt(U.feed, d); U.dot.visible = arrive > .002 && arrive < .995; U.dot.position.set(pt[0], 2, pt[1]); U.dot.scale.setScalar(2.2);
-  } else { U.dot.visible = arrive > .002 && arrive < .98; U.dot.position.set(-__stW / 2 - 260 * (1 - E(arrive)), 2, -__stD / 2 + 22); }
+    const pt = __stPolyAt(U.feed, d); U.dot.visible = arrive > .002 && arrive < .995 && Number(p.hop ?? 1) !== 0; /* hop 0: no dot (comment 950: the like reaches the rack by radio, the camera goes on to the table) */ U.dot.position.set(pt[0], 2 + Math.sin(Math.PI * arrive) * Math.min(70, U.feedLen * .3), pt[1]); U.dot.scale.setScalar(2.2);
+  } else { U.dot.visible = arrive > .002 && arrive < .98 && Number(p.hop ?? 1) !== 0; U.dot.position.set(-__stW / 2 - 260 * (1 - E(arrive)), 2, -__stD / 2 + 22); }
   U.table.visible = open > .002; U.table.scale.set(1, 1, Math.max(.001, open)); U.table.position.z = -__stD / 2 * (1 - open);
   const sweepY = seq > .15 ? 64 + (__stD - 70) * E(W(seq, .15, .75)) : null;
   const scanning = seq > .12 && seq < .9;

@@ -7,7 +7,7 @@
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"y":0,"id":"camera","type":"camera","about":"One camera through the opening.","at":{"y":0,"z":0,"x":0},"params":{"orbit":[104,0,4,40,51,680,14]}},
-  {"y":0,"id":"phone","type":"phone","about":"The phone.","params":{"spread":60,"radioAim":30,"radioReach":175,"radioSpan":0.4},"at":{"y":0,"z":0,"x":100},"ch":{}},
+  {"y":0,"id":"phone","type":"phone","about":"The phone.","params":{"spread":60,"radioAim":22,"radioReach":255,"radioSpan":0.4},"at":{"y":0,"z":0,"x":100},"ch":{}},
   {"y":0,"id":"t-swift","type":"callout","about":"Swift.","params":{"logo":"swift-logo","word":"Swift","w":79,"d":30,"to":[21.4,14.5,-54]},"at":{"y":62,"z":141,"x":52}},
   {"y":0,"id":"t-c","type":"callout","about":"C.","params":{"logo":"c-logo-2","word":"C","w":43,"d":30,"to":[6.25,-78.9,6.200000000000003]},"at":{"y":186,"z":-43.000000000000014,"x":90}},
   {"y":0,"id":"t-asm","type":"callout","about":"Assembly.","params":{"word":"Assembly","w":86,"d":30,"to":[2.700000000000003,-48,-1.3000000000000114]},"at":{"y":190,"z":-160,"x":110}},
@@ -16,7 +16,6 @@
   {"y":0,"id":"dc-sql","type":"callout","about":"SQL.","params":{"logo":"sql-logo","word":"SQL","w":61,"d":30,"to":[75.8,-34.4,20.8]},"at":{"y":70,"z":-104,"x":296}},
   {"y":0,"id":"dc-py","type":"callout","about":"Python.","params":{"logo":"python-logo","word":"Python","w":88,"d":30,"to":[75.8,-19,20.8]},"at":{"y":34,"z":-104,"x":296}},
   {"y":0,"id":"beam","type":"beam","about":"The like: a line of light through the phone's layers.","at":{"y":0,"z":0,"x":0},"params":{"points":[[76.8,78.9,86.6],[96.25,107.1,-36.8],[112.7,142,-161.3],[112.7,0.6,-158.3]],"w":0.9,"dot":4.5}},
-  {"y":0,"id":"road","type":"beam","about":"The like, along the paper to the data centre.","at":{"y":0,"z":0,"x":0},"params":{"points":[[188,0.6,-160],[350,0.6,-91],[350,58.6,-91],[374,58.6,-91]],"w":0.8,"col":"net"}},
   {"y":0,"id":"silicon","type":"silicon","about":"The die, drawn out on the paper.","params":{"from":[-153.75,107.1,-211.8],"home":[250,0,175]},"at":{"y":107.1,"z":-27.10000000000001,"x":96.25,"rx":1.5708,"sc":0.05},"ch":{}},
   {"y":0,"id":"gates","type":"gates","about":"Core 1's arithmetic unit as a logic-gate cascade, on its own clear paper.","params":{"feedback":true},"at":{"y":0,"z":900,"x":900}},
   {"y":0,"id":"t-add","type":"callout","about":"ADD: names the adder chip; on while the route runs into it.","params":{"word":"Add","w":60,"d":30,"to":[10.6,-37.1,45.4]},"at":{"y":54.6,"z":821.6,"x":978.4}},
@@ -28,9 +27,9 @@
  "clips": {
   "$scenes": [
    {"scene":"the-tap","at":0,"file":"clips/01-the-tap.jsonl"},
-   {"scene":"seven-languages","at":7.443,"file":"clips/02-seven-languages.jsonl"},
-   {"scene":"what-it-reads","at":33.2,"file":"clips/03-what-it-reads.jsonl"},
-   {"scene":"the-question","at":53.572,"file":"clips/04-the-question.jsonl"}
+   {"scene":"seven-languages","at":7.35,"file":"clips/02-seven-languages.jsonl"},
+   {"scene":"what-it-reads","at":33.416,"file":"clips/03-what-it-reads.jsonl"},
+   {"scene":"the-question","at":53.788,"file":"clips/04-the-question.jsonl"}
   ]
  },
  "made": {

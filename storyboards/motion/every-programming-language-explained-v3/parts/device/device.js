@@ -115,9 +115,9 @@ function build(p) {
     U.screen = ink(W, D, (c, w, d, st) => { st = st || {}; c.save(); c.globalAlpha = (st.a ?? 1) * .9; c.strokeStyle = P.inkFaint; c.lineWidth = .8; c.setLineDash([2.4, 3]); c.beginPath(); c.moveTo(0, d / 2); c.lineTo(w, d / 2); c.stroke(); c.restore(); }, { ppu: 8, state: {} });
     U.screen.position.set(W / 2, .06, 0); U.screen.material.depthWrite = false; body.add(U.screen);
     const dots = show === 'dots';
-    // (comment 493) segments: video tiles standing on a teal network line from the server to the screen
+    // (comment 493) segments: video tiles travelling from the server to the screen (no line: creator, 2026-11-23)
     const bw = dots ? 24 : 34, bh = dots ? 13 : 21, bd = dots ? 14 : 5, gap = dots ? 40 : 46, n = Math.ceil(W / gap) + 1;
-    if (!dots) { U.screen.visible = false; const ln = new THREE.Mesh(new THREE.BoxGeometry(1, .6, 2.4).translate(.5, .3, 0), glow(P.net || P.net)); ln.userData.flat = true; ln.castShadow = false; ln.scale.x = W; body.add(ln); U.line = ln; }
+    if (!dots) { U.screen.visible = false; } // (creator, 2026-11-23: no teal line anywhere in the video) the tiles travel with no line under them
     const face = dots ? null : (c, w, h) => { const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, P.siliconSide); gr.addColorStop(1, P.ink); c.fillStyle = gr; rr(c, 0, 0, w, h, 2); c.fill(); c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.moveTo(w * .4, h * .26); c.lineTo(w * .4, h * .74); c.lineTo(w * .64, h * .5); c.closePath(); c.fill(); };
     const face0 = (c, w, h) => { c.fillStyle = P.crease; c.beginPath(); c.moveTo(w * .36, h * .24); c.lineTo(w * .36, h * .76); c.lineTo(w * .66, h * .5); c.closePath(); c.fill(); };
     U.segs = []; for (let i = 0; i < n; i++) { const q = new THREE.Group(); if (dots) { const m = new THREE.Mesh(__shared('dvDot', () => new THREE.SphereGeometry(6, 14, 10)), mat(P.ink)); m.position.y = 6; q.add(m); } else { const b = rbox(bw, bh, bd, P.ink, { r: 3, bevel: .6, side: P.board }); q.add(b); const f = ink(bw - 4, bh - 3, face || face0, { ppu: 10 }); f.rotation.x = Math.PI / 2; f.position.set(0, bh / 2, bd / 2 + .05); q.add(f); } q.traverse(o => { if (o.isMesh && !o.userData.flat) o.castShadow = true; }); body.add(q); U.segs.push(q); }

@@ -7,6 +7,7 @@ Axes: three.js is y up; Blender is z up. A point (x, y, z) in three.js is (x, -z
 the same to every node, so a part's local frame is the same in both).
 """
 import math
+import os
 
 import bpy
 from mathutils import Vector
@@ -518,15 +519,25 @@ def _floor_paint(paper, cfg):
 
 
 def finish(cfg):
-    """The picture finished as a photograph (cfg: bloom {strength, threshold, size}, vignette {strength, color, size}):
-    Blender 5's compositor as a node group of the scene."""
+    """The picture finished as a photograph (cfg: bloom {strength, threshold, size}, vignette {strength, color, size}, grade
+    {sat, con}): Blender 5's compositor as a node group of the scene."""
     scene = bpy.context.scene
     b, v = cfg.get("bloom", {}), cfg.get("vignette", {})
     ng = bpy.data.node_groups.new("finish", "CompositorNodeTree")
     ng.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     rl = ng.nodes.new("CompositorNodeRLayers"); out = ng.nodes.new("NodeGroupOutput")
     img = rl.outputs["Image"]
-    if b.get("strength", .35) > 0:
+    lit_aov = rl.outputs.get("lit") if b.get("lit") else None   # the lit parts alone: the player's bloom (see blender_take.lit_aov)
+
+    def mix(op, a, b, fac=1.0):
+        n = ng.nodes.new("ShaderNodeMix"); n.data_type = "RGBA"; n.blend_type = op; n.clamp_factor = False; n.clamp_result = False
+        n.inputs["Factor"].default_value = fac
+        if isinstance(a, tuple): n.inputs[6].default_value = a
+        else: ng.links.new(a, n.inputs[6])
+        if isinstance(b, tuple): n.inputs[7].default_value = b
+        else: ng.links.new(b, n.inputs[7])
+        return n.outputs[2]
+    if b.get("strength", .35) > 0 and lit_aov is None:
         g = ng.nodes.new("CompositorNodeGlare")
         g.inputs["Type"].default_value = "Bloom"; g.inputs["Quality"].default_value = "High"
         g.inputs["Threshold"].default_value = b.get("threshold", 1.0); g.inputs["Strength"].default_value = b.get("strength", .35)
@@ -551,6 +562,29 @@ def finish(cfg):
         ng.links.new(inv.outputs[0], fac.inputs[0]); ng.links.new(fac.outputs[0], tint.inputs["Factor"])
         mul = ng.nodes.new("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"; mul.inputs["Factor"].default_value = 1
         ng.links.new(img, mul.inputs[6]); ng.links.new(tint.outputs[2], mul.inputs[7]); img = mul.outputs[2]
+    if lit_aov is not None and b.get("strength", .35) > 0:
+        # the player's bloom: the lit parts alone, blurred (a gaussian of sigma .458 % of the frame's width: its 800 px wide target
+        # through two 9-tap passes), added at the look's glow, after the vignette (which leaves them alone) and before the grade
+        k = .00458 / .33 * scene.render.resolution_x   # (Blender's gaussian: sigma = .33 x size)
+        bl = ng.nodes.new("CompositorNodeBlur"); bl.inputs["Size"].default_value = (k, k)
+        ng.links.new(lit_aov, bl.inputs["Image"])
+        s_ = b.get("strength", .35)
+        img = mix("ADD", img, mix("MULTIPLY", bl.outputs["Image"], (s_, s_, s_, 1.0)))
+    gr = cfg.get("grade")
+    if gr:
+        # the WebGL look's grade, last in the frame (v3's __grade): saturation about the luminance, then contrast about 18 %
+        # grey, both in linear light: c = max(lum + (c - lum) * sat, 0); c = (c / .18) ^ con * .18
+        sat, con = gr.get("sat", 1.0), gr.get("con", 1.0)
+        if sat != 1.0:
+            bw = ng.nodes.new("CompositorNodeRGBToBW"); ng.links.new(img, bw.inputs["Image"])
+            img = mix("MIX", bw.outputs["Val"], img, sat)
+            img = mix("LIGHTEN", img, (0.0, 0.0, 0.0, 1.0))
+        if con != 1.0:
+            img = mix("MULTIPLY", img, (1 / .18,) * 3 + (1.0,))
+            # Blender 5 has no gamma node in the compositor: a vector power does the same per channel
+            pw = ng.nodes.new("ShaderNodeVectorMath"); pw.operation = "POWER"
+            ng.links.new(img, pw.inputs[0]); pw.inputs[1].default_value = (con, con, con)
+            img = mix("MULTIPLY", pw.outputs[0], (.18, .18, .18, 1.0))
     ng.links.new(img, out.inputs[0])
     scene.compositing_node_group = ng
     scene.render.use_compositing = True

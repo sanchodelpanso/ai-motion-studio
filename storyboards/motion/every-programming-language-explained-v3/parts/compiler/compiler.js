@@ -110,7 +110,7 @@ function __kTop(c, W, H, st) {
 // its margin is a 3D likeDot, in update), the cut shown by thin ink ticks
 function __kCardDraw(c, W, H, s) {
   c.save(); rr(c, 0, 0, W, H, 6); c.clip(); __kCardFace(c, W, H, s); c.restore();
-  c.save(); c.lineWidth = 1.2; c.strokeStyle = P.batterySide; rr(c, .6, .6, W - 1.2, H - 1.2, 5.4); c.stroke(); c.restore();
+  // (creator, comment 956) no outline on a card lying on the paper: only floating tags keep one
 }
 function __kCardFace(c, W, H, s) {
   s = s || {}; const L = s.lines || [], n = s.n || [];

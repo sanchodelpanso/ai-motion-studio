@@ -10,10 +10,23 @@
   },
   "stop": {"kind":"number","default":3,"about":"the corner where the phone is (the shipped app stops there)"},
   "slipText": {"kind":"text","default":"likeButton.onclick = …","about":"the script slip's text (slip)"},
-  "slipSc": {"kind":"number","default":1,"about":"the slip’s scale"}
+  "slipSc": {"kind":"number","default":1,"about":"the slip’s scale"},
+  "air": {
+   "kind": "number",
+   "default": 0,
+   "about": "1: no line on the paper (comment 947): what travels flies on an arc from the first corner to land, and light teal radio waves run from the server toward the device"
+  },
+  "waves": {"kind":"number","default":1,"about":"in air: 0 for no radio waves (a card, not a server)"},
+  "fromY": {"kind":"number","default":1,"about":"in air: the height deliveries leave at and the waves open from"},
+  "land": {
+   "kind": "list",
+   "default": [],
+   "about": "in air: [x, y, z] where deliveries arrive (a device screen); else the last corner on the paper"
+  },
+  "waveLen": {"kind":"number","default":70,"about":"in air: the longest a wave arc gets, so far arcs narrow into a beam"}
  },
  "channels": {
-  "line": {"kind":"progress","default":1,"about":"0 → 1 the dotted line draws from the rack"},
+  "line": {"kind":"progress","default":1,"about":"0 → 1 the line draws from the rack; in air, the radio waves fade in"},
   "ship": {"kind":"progress","default":0,"about":"0 → 1 a strip of eight machine cells rides the line to the phone"},
   "card": {"kind":"progress","default":1,"about":"0 → 1 the card grows in from its corner"},
   "text": {

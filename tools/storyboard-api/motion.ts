@@ -47,6 +47,12 @@ interface BlenderExportJob {
   progress: { window: number; windows: number; frame: number; frames: number; sample: number; samples: number; recorded: number; phase: 'recording' | 'building' | 'rendering' };
 }
 const blenderExports = new Map<string, BlenderExportJob>();
+/**
+ * What recorded the take for Blender (scripts/world/world-page.ts recordTake, blender_take.py), written beside a finished
+ * render: one made by an older recorder is not reused as it is. Until 2026-11-23 a code node's objects were carried by name
+ * and its materials by their last look, so a render left out what a type moves without naming it and what fades.
+ */
+const BLENDER_REC_REV = 2;
 
 /** The take that plays a scene when it spans several scenes (one shot through them), if one does. */
 async function shotOf(board: string, scene: string): Promise<{ key: string; span: string[] } | null> {
@@ -175,16 +181,16 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         hidden: set again by code, unread or overridden), palette, hand
  *   POST  /api/storyboards/<name>/motion/look/knobs       {tune?, palette?} | {back: true} | {clear: true}: knobs set by hand,
  *                                                         run after all the look's code (Blender renders read them too)
+ *   POST  /api/storyboards/<name>/motion/look/palette     {action: "extract", video?, frames?}: the colours that dominate the video (its own
+ *                                                         picture, or a video file by its full path), kept in look/extracted.json and
+ *                                                         returned by GET …/look/knobs (extracted, roles) | {action: "propose", engine,
+ *                                                         model?, effort?, brief?}: a colour per palette field from an agent, not kept
  *   GET   /api/storyboards/<name>/motion/look/helpers     what the look's code defines (P, LOOK, its helpers) and what the board
  *                                                         owns of it in its turn; ?name=<helper>: one as code (&from=)
  *   POST  /api/storyboards/<name>/motion/look/apply       {from: <still asset>} | {look, name?} | {own: [helpers], edits?} |
  *                                                         {edits: [{find, replace}]} | {clear: true} | {back: true}: the board's
  *                                                         turn of its look (2D or 3D), drawn everywhere; own copies the look's
  *                                                         helpers into the turn's code, so edits there change how every part
- *   POST  /api/storyboards/<name>/motion/look/palette     {action: "extract", video?, frames?}: the colours that dominate the video (its own
- *                                                         picture, or a video file by its full path), kept in look/extracted.json and
- *                                                         returned by GET …/look/knobs (extracted, roles) | {action: "propose", engine,
- *                                                         model?, effort?, brief?}: a colour per palette field from an agent, not kept
  *                                                         drawn with them looks (a 2D turn is kept only if every part draws)
  *   POST  /api/storyboards/<name>/motion/look/own         {code?, from?: {library, version?}, name?, notes?}: the video's own 2D
  *                                                         look (its style as code the board keeps, never the library's):
@@ -589,12 +595,6 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
     const b = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>, str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
     const edits = Array.isArray(b.edits) && b.edits.every(e => e && typeof (e as { find?: unknown }).find === 'string' && typeof (e as { replace?: unknown }).replace === 'string') ? b.edits as { find: string; replace: string }[] : undefined;
-    return inTurn(board, async () => {
-      if (what === 'compare') {
-        // a part's sheet as kept, and the part held up to a picture: one given (its base64 and area), else the creator's its ref line names
-        const pic = b.picture as { b64?: unknown; mime?: unknown; area?: unknown; name?: unknown } | undefined;
-        const area = Array.isArray(pic?.area) && pic.area.length === 4 && pic.area.every(v => typeof v === 'number') ? pic.area as [number, number, number, number] : undefined;
-        if (!str(b.type) || (pic && typeof pic.b64 !== 'string')) return reply(res, 400, { error: '{type, key?, picture?: {b64, mime?, area?: [x0, y0, x1, y1] as fractions, name?}}.' });
     if (what === 'look/palette') {
       // the palette from the video, or a new one from an agent: neither changes the look (the popover tries what comes back, and keeps it as knobs by hand)
       if (b.action === 'extract') return reply(res, 200, await extractPalette(board, { video: str(b.video), frames: typeof b.frames === 'number' ? b.frames : undefined }));
@@ -604,6 +604,12 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
       }
       return reply(res, 400, { error: '{action: "extract", video?: <full path of a video file>, frames?} | {action: "propose", engine, model?, effort?, brief?}.' });
     }
+    return inTurn(board, async () => {
+      if (what === 'compare') {
+        // a part's sheet as kept, and the part held up to a picture: one given (its base64 and area), else the creator's its ref line names
+        const pic = b.picture as { b64?: unknown; mime?: unknown; area?: unknown; name?: unknown } | undefined;
+        const area = Array.isArray(pic?.area) && pic.area.length === 4 && pic.area.every(v => typeof v === 'number') ? pic.area as [number, number, number, number] : undefined;
+        if (!str(b.type) || (pic && typeof pic.b64 !== 'string')) return reply(res, 400, { error: '{type, key?, picture?: {b64, mime?, area?: [x0, y0, x1, y1] as fractions, name?}}.' });
         const got = await partCheck({ board, type: b.type as string, key: str(b.key), ...(pic && { picture: { b64: pic.b64 as string, mime: str(pic.mime) ?? 'image/jpeg', name: str(pic.name) ?? 'the picture', ...(area && { area }) } }) });
         return reply(res, 200, { type: b.type, specimen: got.sheet?.sheet ?? null, problems: got.problems.map(p => `${p.level}: ${p.message}`), ref: got.ref, ...(got.compare && { compare: got.compare.image, palette: got.compare.palette, aspect: got.compare.aspect, ...(got.compare.silhouette && { silhouette: got.compare.silhouette }) }), ...(got.measured && { measured: checkLines(got.measured), measuredImage: got.measured.image }) });
       }
@@ -824,8 +830,8 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
         const f = path.join(root, stamp0, 'job.json');
         if (!existsSync(f)) continue;
         try {
-          const o = JSON.parse(readFileSync(f, 'utf8')) as Pick<BlenderExportJob, 'engine' | 'fps' | 'width' | 'samples' | 'noise' | 'denoise' | 'motionBlur' | 'windows'>;
-          if (o.engine !== engine || o.fps !== fps || o.width !== width || o.samples !== samples || o.denoise !== denoise || o.motionBlur !== motionBlur || (engine === 'cycles' && !same(o.noise, noise))) continue;
+          const o = JSON.parse(readFileSync(f, 'utf8')) as Pick<BlenderExportJob, 'engine' | 'fps' | 'width' | 'samples' | 'noise' | 'denoise' | 'motionBlur' | 'windows'> & { rev?: number };
+          if (o.rev !== BLENDER_REC_REV || o.engine !== engine || o.fps !== fps || o.width !== width || o.samples !== samples || o.denoise !== denoise || o.motionBlur !== motionBlur || (engine === 'cycles' && !same(o.noise, noise))) continue;
           if (o.windows.length !== windows.length || o.windows.some((w, i) => w.key !== windows[i].key || !same(w.from, windows[i].from) || !same(w.to, windows[i].to) || w.frames !== windows[i].frames)) continue;
           const full = o.windows.every(w => { const d = path.join(ROOT, w.dir, engine); return existsSync(d) && readdirSync(d).filter(n => n.endsWith('.png')).length >= w.frames; });
           if (!full) continue;
@@ -883,7 +889,7 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
       () => {
         if (j.state === 'rendering') {
           j.state = 'done';
-          try { writeFileSync(path.join(ROOT, path.dirname(windows[0].dir), 'job.json'), JSON.stringify({ engine, fps, width, samples, noise, denoise, motionBlur, windows })); } catch { /* reuse only */ }
+          try { writeFileSync(path.join(ROOT, path.dirname(windows[0].dir), 'job.json'), JSON.stringify({ rev: BLENDER_REC_REV, engine, fps, width, samples, noise, denoise, motionBlur, windows })); } catch { /* reuse only */ }
         }
         j.finished = Date.now(); j.child = undefined;
       },

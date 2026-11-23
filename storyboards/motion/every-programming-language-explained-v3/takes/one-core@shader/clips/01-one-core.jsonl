@@ -65,3 +65,8 @@
 {"id":"core1-off","target":"core1","verb":"keys","channel":"at.a","keys":[[0,1],[1,0,"eio"]],"start":{"scene":"all-at-once","part":"p3801","word":0,"said":"So","at":25.698},"length":0.6,"by":"hand"}
 {"id":"loopc-off","target":"loopc","verb":"keys","channel":"at.a","keys":[[0,1],[1,0,"eio"]],"start":{"scene":"all-at-once","part":"p3801","word":0,"said":"So","at":25.698},"length":0.6,"by":"hand"}
 {"id":"fs-a-off","target":"fs10","verb":"keys","channel":"at.a","keys":[[0,1],[1,0,"eio"]],"start":{"scene":"all-at-once","part":"p3801","word":0,"said":"So","at":25.698},"length":0.4,"by":"hand"}
+{"id":"shcu-on0","target":"shcuda","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"shcu-type0","target":"shcuda","verb":"drive","channel":"type","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"cn-back-compiler","about":"The compiler plate comes back while the camera is off the stack (comment 959: it popped in at the frame edge as Python ended)","target":"compiler","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"scene":"one-core","part":"p3701","word":6,"said":"gives","at":1.84},"length":0.02,"by":"hand"}
+{"id":"tw-rest-back","about":"The stack solid again while the camera is away from it","target":"tower","verb":"drive","channel":"rest","from":1,"to":0,"start":{"scene":"one-core","part":"p3701","word":6,"said":"gives","at":1.84},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"ph-fade-back","about":"The phone solid again while the camera is away from it","target":"phone","verb":"keys","start":{"scene":"one-core","part":"p3701","word":6,"said":"gives","at":1.84},"length":0.02,"by":"hand","channel":"at.a","keys":[[0,null],[1,1,"eio"]]}

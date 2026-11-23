@@ -1,4 +1,3 @@
-{"id":"tally-0","target":"tally","verb":"drive","channel":"count","from":1,"to":0,"start":{"scene":"swift-and-go","part":"p2302","word":25,"said":"zero","at":90.509},"length":0.35,"ease":"eio","by":"hand"}
 {"id":"m-free5","target":"memcore","verb":"drive","channel":"lk","from":2,"to":3,"start":{"scene":"swift-and-go","part":"p2302","word":29,"said":"frees","at":91.871},"length":0.7,"ease":"eio","by":"hand"}
 {"id":"cam-go","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[505,32,-95,-10,22,920,14],"eio"]],"start":{"scene":"swift-and-go","part":"p2303","word":0,"said":"And","at":93.233},"length":2.2,"by":"hand"}
 {"id":"dc-lit","target":"dc","verb":"drive","channel":"lit","from":0,"to":1,"start":{"scene":"swift-and-go","part":"p2303","word":7,"said":"like","at":94.936},"length":1,"ease":"eio","by":"hand"}

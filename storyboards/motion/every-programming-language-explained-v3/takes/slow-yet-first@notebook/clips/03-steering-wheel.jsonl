@@ -1,5 +1,5 @@
-{"id":"crate-away","target":"crate","verb":"keys","channel":"at.x","keys":[[0,2980],[1,5800,"ein"]],"start":{"scene":"steering-wheel","part":"p3601","word":1,"said":"why","at":39.502},"length":1.4,"by":"hand"}
-{"id":"pnote-away","target":"pnote","verb":"keys","channel":"at.x","keys":[[0,2970],[1,5790,"ein"]],"start":{"scene":"steering-wheel","part":"p3601","word":1,"said":"why","at":39.502},"length":1.4,"by":"hand"}
+{"id":"crate-away","target":"crate","verb":"keys","channel":"at.x","keys":[[0,1130],[1,3950,"ein"]],"start":{"scene":"steering-wheel","part":"p3601","word":1,"said":"why","at":39.502},"length":1.4,"by":"hand"}
+{"id":"pnote-away","target":"pnote","verb":"keys","channel":"at.x","keys":[[0,1120],[1,3940,"ein"]],"start":{"scene":"steering-wheel","part":"p3601","word":1,"said":"why","at":39.502},"length":1.4,"by":"hand"}
 {"id":"nb-on","target":"nb","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"cam-nb","offset":0.7},"length":1,"ease":"eio","by":"hand"}
 {"id":"nb-type","target":"nb","verb":"drive","channel":"type","from":0,"to":3,"start":{"scene":"steering-wheel","part":"p3605","word":2,"said":"reads","at":42.343},"length":1.4,"ease":"eio","by":"hand"}
 {"id":"tallc-on","target":"tallc","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"steering-wheel","part":"p3605","word":8,"said":"thirty","at":44.614},"length":1,"ease":"eio","by":"hand"}
@@ -9,8 +9,8 @@
 {"id":"shelf-n","target":"shelf","verb":"drive","channel":"n","from":0,"to":8,"start":{"scene":"steering-wheel","part":"p3606","word":1,"said":"half","at":47.505},"length":2.8,"ease":"eio","by":"hand"}
 {"id":"shelf-count","target":"shelf","verb":"drive","channel":"count","from":0,"to":1,"start":{"scene":"steering-wheel","part":"p3606","word":5,"said":"libraries","at":48.448},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"shelf-hi","target":"shelf","verb":"drive","channel":"hi","from":-1,"to":0,"start":{"scene":"steering-wheel","part":"p3607","word":1,"said":"those","at":50.896},"length":0.02,"ease":"linear","by":"hand"}
-{"id":"cam-nb","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[0.203,[3150,0,3130,0,62,2300,14],"eio"],[0.596,[3150,0,3130,0,62,2300,14]],[0.81,[2850,0,3260,0,62,3000,14],"eio"]],"start":{"scene":"steering-wheel","part":"p3601","word":1,"said":"why","at":39.502},"length":7.88,"by":"hand"}
-{"id":"cam-np","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[3060,0,2190,0,60,2800,14],"eio"]],"start":{"scene":"steering-wheel","part":"p3607","word":5,"said":"trick:","at":52.159},"length":2.2,"by":"hand"}
+{"id":"cam-nb","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[0.203,[1300,0,430,0,62,2300,14],"eio"],[0.596,[1300,0,430,0,62,2300,14]],[0.81,[1000,0,560,0,62,3000,14],"eio"]],"start":{"scene":"steering-wheel","part":"p3601","word":1,"said":"why","at":39.502},"length":7.88,"by":"hand"}
+{"id":"cam-np","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1210,0,-510,0,60,2800,14],"eio"]],"start":{"scene":"steering-wheel","part":"p3607","word":5,"said":"trick:","at":52.159},"length":2.2,"by":"hand"}
 {"id":"pyc-lift","target":"pyc","verb":"drive","channel":"lift","from":0,"to":1,"start":{"scene":"steering-wheel","part":"p3607","word":8,"said":"never","at":53.863},"length":0.9,"ease":"eio","by":"hand"}
 {"id":"pyc-page1","target":"pyc","verb":"drive","channel":"page","from":0,"to":1,"start":{"after":"pyc-lift","gap":-0.35},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"pyc-type1","target":"pyc","verb":"drive","channel":"type","from":3,"to":1,"start":{"after":"pyc-lift","gap":-0.35},"length":0.02,"ease":"linear","by":"hand"}
@@ -34,7 +34,6 @@
 {"id":"cn-back-memcore","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
 {"id":"cn-back-gates","target":"gates","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
 {"id":"cn-back-cpu2","target":"cpu2","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
-{"id":"cn-back-compiler","target":"compiler","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
 {"id":"cn-back-same","target":"same","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
 {"id":"cn-back-stencil","target":"stencil","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
 {"id":"cn-back-lists","target":"lists","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
@@ -66,8 +65,18 @@
 {"id":"cn-back-pcard","target":"pcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
 {"id":"cn-back-jit","target":"jit","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
 {"id":"cn-back-jsq","target":"jsq","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
-{"id":"cn-back-sqlcard","target":"sqlcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
-{"id":"cn-back-cloop","target":"cloop","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
-{"id":"cn-back-db","target":"db","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
 {"id":"cn-back-dev-chrome","target":"dev-chrome","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
 {"id":"cn-back-dev-unreal","target":"dev-unreal","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"py-away-cpy","target":"cpy","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"py-away-pyc","target":"pyc","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"py-away-pyr","target":"pyr","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"py-away-t-torch","target":"t-torch","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"py-away-crate","target":"crate","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"py-away-tallc","target":"tallc","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"py-away-nb","target":"nb","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"py-away-shelf","target":"shelf","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"py-away-t-np","target":"t-np","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"py-away-pnote","target":"pnote","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"py-away-hand","target":"hand","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":70.526},"length":0.02,"by":"hand"}
+{"id":"tw-rest","about":"The rest of the stack turns see-through as Python hands the math to the GPU (comment 958)","target":"tower","verb":"drive","channel":"rest","from":0,"to":1,"start":{"scene":"steering-wheel","part":"p3609","word":14,"said":"hands","at":67.367},"length":1.2,"ease":"eio","by":"hand"}
+{"id":"ph-fade","about":"The phone turns see-through with the stack (comment 958)","target":"phone","verb":"keys","start":{"scene":"steering-wheel","part":"p3609","word":14,"said":"hands","at":67.367},"length":1.2,"by":"hand","channel":"at.a","keys":[[0,null],[1,0.4,"eio"]]}

@@ -13,8 +13,10 @@ and render the final in Blender. Proved on SC28 of Every Type of Computer Memory
 
 ## The contract between a type and Blender
 
-- **Names.** Every part a type moves has a name (`o.name`, the look's `named()`), and Blender keeps it (`o["part"]`).
-  Never rename a moved part in Blender.
+- **Names.** In a model polished in Blender (a `.blend`), every part a type moves has a name (`o.name`, the look's
+  `named()`), and Blender keeps it (`o["part"]`). Never rename a moved part in Blender. A node drawn by code needs no
+  names: the recorder gives every object under its root an id, its path of child positions (`r.3.a`), so a group the type
+  moves without naming it (v3's phone stood and opened through unnamed groups) moves in Blender as in the player.
 - **Model root.** A type that can play a GLB sets `o.userData.modelRoot` to the object the GLB stands for (the
   code-built drive, or the GLB's root once it has loaded). `export-part` exports it; the recorder keys it.
 - **Whole rotations.** Set `rotation.set(x, y, z)`, never `rotation.y` alone: a GLB node turned past 90° reads back as
@@ -23,6 +25,28 @@ and render the final in Blender. Proved on SC28 of Every Type of Computer Memory
   mm). Blender works in the GLB's units; the final scene is in the take's (mm).
 - **Axes.** three.js (x, y, z) is Blender (x, −z, y). Objects take C·M·C⁻¹; a camera takes C·M.
 
+## What a recorded frame carries
+
+`render-take` records the take frame by frame in up to ten pages at once (each a stretch of the frames; the pages' frames are
+joined) and `blender_take.py` keys it. The camera and each node's root (world matrix, fade, channels) every frame, and:
+
+| A node drawn by code says, by object id, what changed since its last frame | |
+|---|---|
+| `parts` | an object's local matrix (named or not) |
+| `s` | a mesh shown or not (the chain of `visible` flags up to its root) |
+| `c` | a mesh casts a shadow or not (the player's fade turns it off under a third) |
+| `t` | a mesh's materials as drawn, per slot: opacity (the fade in it), colour, emission |
+
+A node's first frame in a page says everything and carries `rs` (what it said before is void). The glTF a node is built
+from is its look on the moment it had the most meshes; everything above is keyed over it, so it matters only for what
+the frames cannot say. Each mesh whose material changes gets materials of its own in Blender; the rest share. A model
+from a `.blend` says its named parts whole, each frame, and its fade.
+
+The join warns (`warning:` in the render's log) when a frame shows a mesh the node's glTF does not hold, and when an id is
+not the same shape in every page; a recording page is also timed (`[record] pages' time`). `--input <file>` keeps the baked
+take in a file: runs that are to be compared (one frame alone, the same frame in a long range) then see one board, which
+matters while the board is being worked on (a voice re-timed between runs moves every animation anchored to a word).
+
 ## One studio in both renderers
 
 The Cream Studio is defined twice, kept alike: `scripts/model-trip/mtlib.py studio()` (a cream floor, a soft key sun
@@ -30,11 +54,35 @@ from keyYaw / keyPitch, a cool fill, a warm room world, three camera-invisible s
 strip behind the subject) and the look's `setup()` (the same key and fill, and an environment built from the same
 softboxes, `__studioRoom()`, so polished metal reflects the same things). Change one, change the other.
 
+## The player's finish: bloom and grade
+
+A take's `blender.json` can say `finish.bloom.lit: true` and `finish.grade {sat, con}` (v3 `the-tap@ch` does). Lit parts (the
+look's unlit colours with no picture, opacity from .4) write their colour to a `lit` AOV (`blender_take.lit_aov`; every
+other material but lines and sprites is made dithered so a solid in front hides them, as in the player's bloom pass); the
+compositor (`mtlib.finish`) blurs it (gaussian, sigma .458 % of the frame's width: the player's 800 px target through its two
+9-tap passes), adds it at `bloom.strength` (the look's glow), after the vignette, then applies the grade (saturation about
+the luminance, contrast about 18 % grey, in linear light; a vector POWER node, Blender 5 has no compositor gamma). Both were
+checked against the formula on a flat colour (to 3 decimals). The studio was re-fitted with the grade on (exposure 0, a lighter
+floor pool): mean PSNR 27.3, SSIM .966 against the player over five moments. Still different: the gates deck is brighter than
+in the player (no screen-space AO there), and EEVEE's dithered fades leave a little noise.
+
+Two more things travel when a take says so. **Point lamps** (the gates' ten lamps that glide along the lit traces and pool
+light on the glossy board): the recorder logs each lamp's place in its node's space, colour and intensity when they change
+(frame field `l`); with `lamps {k, size}` in the take's `blender.json` Blender makes a point light per lamp (no shadow, the
+player's cutoff distance), keyed per frame, at `k` watts per candela (39.5 = 4 pi squared, checked by eye against the player).
+**Additive blending** (a mesh tagged `userData.add` in the glTF copy: the gates' rim highlights) is built as an emission added to a
+transparent shader, left blended (a dithered one would not add).
+
 ## What does not travel yet
 
 - Procedural Blender materials (noise bumps, wave textures) do not export to glTF: the app shows the flat values.
   Bake them to image textures when a look needs them in WebGL too.
-- A code-drawn part's canvas texture is recorded once (its first look): a face that redraws (the clock card flipping)
-  needs its frames sent too.
+- Wireframes (the player's `Line2`) travel as tubes (a geometry-nodes group over each line's edges, drawn on by its count) and
+  sprites as camera-facing planes. Geometry that changes shape, or a texture swapped on a material (a canvas that redraws
+  does travel: its frames are an image sequence), do not reach Blender; they are as on the moment the glTF is taken.
+- A part can tag an object `userData.webglOnly` (the recorder leaves it out): what the player's draw order buries (the like
+  dot's halo and glow sprite) would stand as a hard disc on top of the screen in Blender.
+- A mesh a type removes from its node before the end of the take is not in the glTF if it is gone on that moment: the
+  join says so.
 - Times: about 4 s a 1080p frame at 48–96 samples on this Mac (Metal), so a full 11-minute video is hours; render hero
   scenes in Cycles first.

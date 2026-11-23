@@ -1,4 +1,3 @@
-{"id":"ot-on","target":"objtag","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"it-evaporates","part":"p1605","word":6,"said":"chip","at":38.209},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"ot-alt","target":"objtag","verb":"drive","channel":"alt","from":0,"to":1,"start":{"scene":"templates","part":"p1701","word":4,"said":"zero-cost","at":41.53},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"cam-stencil","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-542,0,855,0,89,1500,14],"eio"]],"start":{"scene":"templates","part":"p1701","word":5,"said":"abstraction.","at":42.374},"length":2.4,"by":"hand"}
 {"id":"cam-stamps","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-250,0,780,0,89,2350,14],"eio"]],"start":{"scene":"templates","part":"p1702","word":6,"said":"work","at":45.081},"length":1.6,"by":"hand"}

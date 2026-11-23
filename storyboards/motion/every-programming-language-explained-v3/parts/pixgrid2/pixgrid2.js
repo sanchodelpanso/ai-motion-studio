@@ -66,18 +66,19 @@ function build(p) {
 function update(g, p, ch) {
   const U = g.userData, on = __p2E(ch.on ?? 1), r = Math.max(0, ch.r ?? 0), paint = __p2C(ch.paint ?? 0), all = __p2C(ch.all ?? 0), reach = Number(p.reach) || .03;
   g.visible = on > .002; U.body.scale.set(Math.max(.001, on), 1, Math.max(.001, on));
+  const tpK = Math.round(Math.sin(Math.PI * __p2C(ch.tap ?? 0)) * 12) / 12;   // (comment 961) the tap lands on the thumb: its outline flashes coral and back, no ring
   const n = U.cols * U.rows, painted = Math.floor(paint * reach * n), aspect = U.cols / U.rows;
   // a pixel is set when the sweep of all has passed it (a quick wave left to right) or the dot has painted it
   for (let j = 0; j < U.rows; j++) for (let i = 0; i < U.cols; i++) {
     const k = j * U.cols + i, u = (i + .5) / U.cols, v = (j + .5) / U.rows, set = (all > 0 && u < all * 1.15) || k < painted;
     if (!set) { U.px.setColorAt(k, U.cOff); continue; } // (comment 540) no ghost on the dark cells: a pixel shows only once set
     const d = Math.hypot((u - U.fo[0]) * aspect, v - U.fo[1]), e = r > 0 ? 1 - __p2C((d - (r - .02)) / .02) : 0;
-    if (U.thumb) { const m = U.mask[k]; if (m === 2) U.px.setColorAt(k, U.cI); else if (m === 1) { U.tmp.copy(U.cW).lerp(U.cO, Math.round(e * 6) / 6); U.px.setColorAt(k, U.tmp); } else U.px.setColorAt(k, U.cW); continue; }
+    if (U.thumb) { const m = U.mask[k]; if (m === 2) { if (tpK > 0) { U.tmp.copy(U.cI).lerp(U.cO, tpK); U.px.setColorAt(k, U.tmp); } else U.px.setColorAt(k, U.cI); } else if (m === 1) { U.tmp.copy(U.cW).lerp(U.cO, Math.round(e * 6) / 6); U.px.setColorAt(k, U.tmp); } else U.px.setColorAt(k, U.cW); continue; }
     U.tmp.copy(U.cW).lerp(U.cO, __p2C(e)); U.px.setColorAt(k, U.tmp);
   }
   U.px.instanceColor.needsUpdate = true;
   U.dot.visible = paint > .001 && paint < .999 && all <= 0; if (U.dot.visible) { const k = Math.min(n - 1, painted), i = k % U.cols, j = Math.floor(k / U.cols); U.dot.position.set(-U.W / 2 + U.P * (i + .5), 14, -U.D / 2 + U.P * (j + .5)); }
-  const tp = __p2C(ch.tap ?? 0); U.ring.visible = tp > .01 && tp < .99;
+  const tp = __p2C(ch.tap ?? 0); U.ring.visible = !U.thumb && tp > .01 && tp < .99;   // (comment 961) on the thumb the tap is the outline's flash, not a ring
   if (U.ring.visible) { const R = 6 + 46 * __p2E(tp); U.ring.scale.set(R, 1, R); U.ring.position.set(U.fx, 13, U.fz); U.ringM.opacity = Math.round((1 - tp) * 20) / 20; }
   reink(U.labels, { l: Math.round(__p2C(ch.labels ?? 0) * 20) / 20, n: Math.round(__p2C(ch.num ?? 0) * 20) / 20 });
   reink(U.guide, { a: Math.round(__p2C(ch.guides ?? 0) * 20) / 20 });

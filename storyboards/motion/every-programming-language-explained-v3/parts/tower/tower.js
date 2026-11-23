@@ -166,7 +166,7 @@ function build(p) {
   g.userData = U;
   return g;
 }
-function update(g, p, ch, x) {
+function __upd0(g, p, ch, x) {
   const U = g.userData, built = Math.max(0, ch.built ?? 8), lit = ch.lit ?? -1;
   U.items.forEach((it, i) => {
     const k = Math.max(0, Math.min(1, (built - i) / .9));
@@ -237,3 +237,6 @@ function update(g, p, ch, x) {
   const gl = Math.max(0, Math.min(1, ch.gpulit ?? 0)), lc = new THREE.Color('#dce9ff');
   U.gpuMats.forEach((m, i) => { m.color.copy(U.gpuBase[i]).lerp(lc, Math.round(gl * .55 * 24) / 24); if (m.emissive) m.emissive.set('#3a5a8c').multiplyScalar(gl * .35); }); U.gpuLamp.intensity = (TUNE.lampIm ?? 1300) * .35 * gl;
 }
+
+// (comment 958) rest 0 → 1: every floor and the board turn see-through, the GPU stays solid; after the tower's own update, which sets its materials
+function update(g, p, ch, x) { const r = __upd0(g, p, ch, x); fadeModel(g, ch.rest ?? 0, g.userData.gpu); return r; }

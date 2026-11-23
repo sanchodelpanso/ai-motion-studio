@@ -34,3 +34,4 @@
 {"id":"sc-slide","target":"same","verb":"drive","channel":"slide","from":0,"to":1,"start":{"after":"sc-c","gap":0},"length":0.35,"ease":"eio","by":"hand"}
 {"id":"sc-ok","target":"same","verb":"drive","channel":"ok","from":0,"to":1,"start":{"after":"sc-slide","gap":0},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"cam-chip","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[885,0,840,0,58,3200,14],"eio"]],"start":{"scene":"it-evaporates","part":"p1605","word":0,"said":"You","at":36.202},"length":1.7,"by":"hand"}
+{"id":"ot-on","target":"objtag","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"it-evaporates","part":"p1605","word":6,"said":"chip","at":38.209},"length":0.5,"ease":"eio","by":"hand"}

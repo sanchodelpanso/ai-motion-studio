@@ -14,7 +14,7 @@
   {
    "role": "net",
    "palette": "net",
-   "means": "the network: the line to the server and the server answering",
+   "means": "the network: radio waves from the server, a network dot in flight, the server answering; never a line on the paper (creator, 2026-11-23)",
    "glows": true,
    "also": [
     "netHot"

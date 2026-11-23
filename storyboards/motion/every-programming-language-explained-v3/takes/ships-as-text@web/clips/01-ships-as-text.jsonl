@@ -1,3 +1,5 @@
+{"id":"s-tw","target":"t-writer","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"s-tr","target":"t-reader","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"jsb1-line-0","target":"jsb1","verb":"drive","channel":"line","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"jsb1-ship-0","target":"jsb1","verb":"drive","channel":"ship","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"jsb1-card-0","target":"jsb1","verb":"drive","channel":"card","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
@@ -87,7 +89,7 @@
 {"id":"tw-hiA-off2","target":"tower","verb":"drive","channel":"hiA","from":1,"to":0,"start":{"scene":"ships-as-text","part":"p2802","word":5,"said":"browser,","at":7.002},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"chr-lit","target":"dev-chrome","verb":"drive","channel":"lit","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2802","word":5,"said":"browser,","at":7.002},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"jsb2-line","target":"jsb2","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2802","word":8,"said":"rules","at":7.909},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"jsb2-sig1","target":"jsb2","verb":"drive","channel":"sig","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2803","word":2,"said":"arrives","at":9.313},"length":1,"ease":"linear","by":"hand"}
+{"id":"jsb2-page","target":"jsb2","verb":"drive","channel":"slip","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2803","word":2,"said":"arrives","at":9.313},"length":1.1,"ease":"linear","by":"hand"}
 {"id":"js-on","target":"jsrc","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2803","word":4,"said":"plain","at":9.914},"length":1.2,"ease":"eio","by":"hand"}
 {"id":"js-type","target":"jsrc","verb":"drive","channel":"type","from":0,"to":4,"start":{"scene":"ships-as-text","part":"p2803","word":6,"said":"raw","at":11.095},"length":1.8,"ease":"linear","by":"hand"}
 {"id":"js-r0","target":"jsrc","verb":"drive","channel":"run","from":-1,"to":0,"start":{"scene":"ships-as-text","part":"p2803","word":12,"said":"engine","at":13.356},"length":0.3,"ease":"eio","by":"hand"}
@@ -102,7 +104,7 @@
 {"id":"jsb3-line","target":"jsb3","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":2,"said":"one","at":17.741},"length":0.7,"ease":"eio","by":"hand"}
 {"id":"jsb1-slip","target":"jsb1","verb":"drive","channel":"slip","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":4,"said":"works","at":18.283},"length":0.7,"ease":"linear","by":"hand"}
 {"id":"ph-pulse","target":"phone","verb":"drive","channel":"pulse","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":7,"said":"phone,","at":18.805},"length":1,"ease":"eio","by":"hand"}
-{"id":"jsb2-slip","target":"jsb2","verb":"drive","channel":"slip","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":7,"said":"phone,","at":18.805},"length":0.85,"ease":"linear","by":"hand"}
+{"id":"jsb2-slip","target":"jsb2","verb":"drive","channel":"slip","from":1,"to":2,"start":{"scene":"ships-as-text","part":"p2804","word":7,"said":"phone,","at":18.805},"length":0.85,"ease":"linear","by":"hand"}
 {"id":"chr-lit3","target":"dev-chrome","verb":"drive","channel":"lit","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":9,"said":"laptop","at":19.468},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"jsb3-slip","target":"jsb3","verb":"drive","channel":"slip","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":9,"said":"laptop","at":19.468},"length":0.85,"ease":"linear","by":"hand"}
 {"id":"unr-lit","target":"dev-unreal","verb":"drive","channel":"lit","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":12,"said":"TV","at":20.512},"length":0.5,"ease":"eio","by":"hand"}

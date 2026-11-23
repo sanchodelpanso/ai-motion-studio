@@ -265,7 +265,8 @@ function build(p) {
   const D = lay.display;
   const disp = rbox(W - 5, 1, L - 5, P.screenSide, { r: R - 2, side: P.screenSide }); disp.position.y = BASE.display; D.add(disp);
   // the page lies just above the bezel's top, overlapping its inner edge a hair: no sliver of the bezel's inner wall shows
-  const page = ink(W - 6, L - 6, (c, w, d, s) => { if (s.dead >= 1) __phoneDead(c, w, d, 1, s); else { if (s.scroll > 0) __phoneFeed(c, w, d, s); else __phoneShow(c, w, d, s); if (s.dead > 0) __phoneDead(c, w, d, s.dead, s); } if (s.alarm > .01) { c.save(); c.fillStyle = `rgba(224,52,63,${.7 * Math.min(1, s.alarm)})`; c.fillRect(0, 0, w, d); c.restore(); } }, { ppu: 14, lit: false, state: pageState(p, {}) });
+  const page = ink(W - 6, L - 6, (c, w, d, s) => { if (s.dead >= 1) __phoneDead(c, w, d, 1, s); else { if (s.scroll > 0) __phoneFeed(c, w, d, s); else __phoneShow(c, w, d, s); if (s.dead > 0) __phoneDead(c, w, d, s.dead, s); } if (s.alarm > .01) { c.save(); c.fillStyle = `rgba(224,52,63,${.7 * Math.min(1, s.alarm)})`; c.fillRect(0, 0, w, d); c.restore(); } if (s.card > 0) __phoneCard(c, w, d, s.card); }, { ppu: 14, lit: false, state: { ...pageState(p, {}), card: 0 } });
+  page.material.alphaTest = .5;
   page.position.y = BASE.display + 1.03; D.add(page);
   // the like's dot (reviewer, comments 647, 648): the like is one bright coral dot, lit on the like button under the glass
   // when the tap lands, pulsing once on the word that names the button, and the line's head leaves from exactly here
@@ -274,6 +275,21 @@ function build(p) {
   const ldCore = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signalHot).lerp(new THREE.Color(P.signalSoft), .4), fog: false }));
   const ldHalo = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signal), fog: false, transparent: true, opacity: .3, depthWrite: false }));
   ldHalo.userData.flat = true; ldCore.castShadow = false; ldHalo.castShadow = false;
+  // (creator, comment 941: "make this as light emitter and a bit higher above like button"): in the x-ray it rises above the
+  // button and lights what is round it in the signal coral
+  // (lifted, the look's bloom made the whole core a flat pale disc with an edge: comment "why is there that circle around?")
+  // so while lifted the core leaves the bloom (a map keeps the look from counting it as a lit glow) and a soft sprite glows
+  // round it instead, falling off to nothing
+  const glowCv = document.createElement('canvas'); glowCv.width = glowCv.height = 128;
+  { const gc = glowCv.getContext('2d'), gg = gc.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gg.addColorStop(0, 'rgba(255,255,255,1)'); gg.addColorStop(.18, 'rgba(255,255,255,.55)'); gg.addColorStop(.45, 'rgba(255,255,255,.16)'); gg.addColorStop(1, 'rgba(255,255,255,0)');
+    gc.fillStyle = gg; gc.fillRect(0, 0, 128, 128); }
+  const ldGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(glowCv), color: new THREE.Color(P.signal), transparent: true, depthWrite: false, fog: false, opacity: 0 }));
+  ldGlow.scale.setScalar(15); ldGlow.visible = false; likeDot.add(ldGlow);
+  // (the player's draw order buries the halo sphere under the screen: a Blender render leaves it out, or it stands as a hard disc
+  // on top of the screen; the glow sprite is the light the dot gives once the phone is lifted into the x-ray, and stays)
+  ldHalo.userData.webglOnly = true;
+  const ldPlain = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); ldPlain.needsUpdate = true;
   likeDot.add(ldCore, ldHalo); likeDot.position.set(LIKE.x, BASE.display + 1.6, LIKE.z); likeDot.visible = false; accent(likeDot, true); D.add(likeDot);
   // the bezel fills out to the frame's inner wall (W - 4): no gap between them to see down into
   const rim = plateRing(W - 4, L - 4, R - 2, 1.8, 1.55, P.bezel); rim.position.y = BASE.display + .05;   // a clear step over the screen: one even ink line, never a broken one D.add(rim);
@@ -317,7 +333,7 @@ function build(p) {
     sheet.position.set(0, BASE.display + 1.7, -(MT - 8) / 2); sheet.material.transparent = true; sheet.material.depthWrite = false; sheet.castShadow = false; lay.touch.add(sheet);
     var touchSheet = sheet, touchGlass = glass;
   }
-  g.userData = { wrap, stand, lay, nandMat, chip, mem, die, memMat, cols, colPads, po, page, antMat, ant, mods, pulses, balls, bpulses, waves, waveGeos, likeDot, ldCore, ldHalo, touchSheet, touchGlass };
+  g.userData = { wrap, stand, lay, nandMat, chip, mem, die, memMat, cols, colPads, po, page, antMat, ant, mods, pulses, balls, bpulses, waves, waveGeos, likeDot, ldCore, ldHalo, ldGlow, ldPlain, touchSheet, touchGlass };
   return g;
 }
 function pageState(p, ch) {
@@ -503,12 +519,14 @@ function __phoneMat(g, u, k) {
     const lines = typeof LINES !== 'undefined', inkCol = new THREE.Color(P.ink || '#26282c');
     g.traverse(o => {
       if (!o.isMesh || !o.material || o.isLineSegments2 || o.userData.matLine || !shown(o)) return;
+      for (let q = o; q && q !== g; q = q.parent) if (q.userData.noMat || q === u.likeDot) return;
       rel.multiplyMatrices(inv, o.matrixWorld);
       if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
       o.geometry.boundingBox.getCenter(v).applyMatrix4(rel);
       // its reach along the phone (a big part, the glass or the band, fills in across the whole sweep, a small one at once)
       let k0 = Infinity, k1 = -Infinity; const bb = o.geometry.boundingBox;
-      for (let c = 0; c < 8; c++) { w.set(c & 1 ? bb.max.x : bb.min.x, c & 2 ? bb.max.y : bb.min.y, c & 4 ? bb.max.z : bb.min.z).applyMatrix4(rel); k0 = Math.min(k0, L / 2 - w.z); k1 = Math.max(k1, L / 2 - w.z); }
+      let x0 = Infinity, x1 = -Infinity;
+      for (let c = 0; c < 8; c++) { w.set(c & 1 ? bb.max.x : bb.min.x, c & 2 ? bb.max.y : bb.min.y, c & 4 ? bb.max.z : bb.min.z).applyMatrix4(rel); k0 = Math.min(k0, L / 2 - w.z); k1 = Math.max(k1, L / 2 - w.z); x0 = Math.min(x0, w.x); x1 = Math.max(x1, w.x); }
       // the inside (board, battery, the bottom layer) and the small parts stay lines only: the shell closes over them
       let layer = ''; for (let q = o; q && q !== g; q = q.parent) { const n = Object.keys(u.lay).find(n => u.lay[n] === q); if (n) { layer = n; break; } }
       const mats = Array.isArray(o.material) ? o.material : [o.material];
@@ -526,6 +544,7 @@ function __phoneMat(g, u, k) {
         }
         eg.dispose();
       }
+      e.cx = (x0 + x1) / 2; e.cz = L / 2 - (k0 + k1) / 2; e.rad = Math.hypot((x1 - x0) / 2, (k1 - k0) / 2);
       items.push(e);
     });
     u.mat = { items, on: false };
@@ -542,6 +561,59 @@ function __phoneMat(g, u, k) {
       e.line.visible = lo > 0 && op > .01; e.line.geometry.instanceCount = lo; e.line.material.opacity = op;
     }
     if (f >= 1) { e.o.material = e.orig; e.o.castShadow = e.cast; continue; }
+    e.o.material = Array.isArray(e.orig) ? e.clone : e.clone[0];
+    e.clone.forEach((m, i) => { m.opacity = e.base[i] * f; });
+    e.o.castShadow = e.cast && f > .6;
+  }
+}
+// xray 0 → 1: an iris closes on the like. Its radius (mm round the like) shrinks from past the phone's far corner to the
+// pill; each part's surface goes see-through as the iris passes it (a big part across its reach) and its ink edges (the
+// opening's wireframe lines) come in as it goes; the page cuts itself pixel by pixel to the iris, soft-edged, down to the pill.
+// Uses the opening's items (__phoneMat), built once if need be.
+// (creator, 2026-11-22: "make this card chip and highlight like tap, rest of phone wireframe, without circle squeeze effect")
+// xray 0 → 1: the opening's sweep run backwards. A line runs along the phone from its foot to its top; behind it every part
+// goes see-through to its ink edges and the page is cut away, soft-edged; the like card (thumb, count, dislike) stays, lit
+// round its edge in the signal coral as the press was. sweepAt(x): where the line is, mm along the phone from its top.
+const SWEEP_BAND = 14;
+const sweepAt = x => (L + SWEEP_BAND) * (1 - x) - SWEEP_BAND / 2;
+// the like card on the page (mm from its top left; the page is W - 6 by L - 6 and starts 3 mm down the phone)
+// (the look's videoPage: the like pill is at x 3.6u, 31u wide, 8.6u high, its row at y 73.825u; u = 1 mm on this page)
+const CARD = { x: 3.6, y: 73.825, w: 31, h: 8.6 };
+let cardMask = null;
+function __phoneCard(c, w, d, k) {
+  const cw = c.canvas.width, chh = c.canvas.height, T = c.getTransform(), x = k / 1000;
+  if (!cardMask || cardMask.width !== cw || cardMask.height !== chh) cardMask = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(cw, chh) : Object.assign(document.createElement('canvas'), { width: cw, height: chh });
+  const m = cardMask.getContext('2d');
+  m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, cw, chh); m.setTransform(T);
+  // the page above the line stays (the line in page mm), soft-edged; the card always
+  const yl = sweepAt(x) - 3, gr = m.createLinearGradient(0, yl - SWEEP_BAND / 2, 0, yl + SWEEP_BAND / 2);
+  gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  m.fillStyle = gr; m.fillRect(0, 0, w, d);
+  m.fillStyle = '#000'; rr(m, CARD.x, CARD.y, CARD.w, CARD.h, CARD.h / 2); m.fill();
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-in'; c.drawImage(cardMask, 0, 0); c.restore();
+  // the card lit as the press was: a coral rim and a soft one outside it
+  const lit = Math.min(1, x * 2.2);
+  c.save(); c.strokeStyle = P.signal;
+  c.globalAlpha = lit; c.lineWidth = .6; rr(c, CARD.x + .3, CARD.y + .3, CARD.w - .6, CARD.h - .6, CARD.h / 2 - .3); c.stroke();
+  c.restore();
+}
+function __phoneXray(g, u, x, p, ch) {
+  x = Math.max(0, Math.min(1, x));
+  const on = x > .002 && (ch.mat ?? 1) >= .999;
+  const at = sweepAt(x);
+  if (u.likeDot && u.dotShadowOff !== on) { u.dotShadowOff = on; u.likeDot.traverse(o => { if (!o.isMesh) return; if (o.userData.cast0 === undefined) o.userData.cast0 = o.castShadow; o.castShadow = on ? false : o.userData.cast0; }); }
+  { const lk = on ? eio(Math.min(1, x * 1.6)) : 0;
+    u.likeDot.position.y = BASE.display + 1.6 + 4.5 * lk;
+  }
+  if (!on) { if (u.xrayOn) { __phoneMat(g, u, 1); u.xrayOn = false; } return; }
+  if (!u.mat || u.mat.items[0]?.rad === undefined) { u.mat = null; __phoneMat(g, u, .5); __phoneMat(g, u, 1); }
+  u.mat.on = true; u.xrayOn = true;
+  for (const e of u.mat.items) {
+    if (e.screen) continue;   // the page cuts itself (__phoneCard)
+    // a part is solid while the line is still past its foot, gone once the line is past its top (a long part across its length)
+    const f = Math.max(0, Math.min(1, (at - e.k0) / (e.k1 - e.k0 + SWEEP_BAND)));
+    if (e.line) { const lo = (1 - f) * Math.min(1, x * 4); e.line.visible = lo > .01; e.line.geometry.instanceCount = e.n; e.line.material.opacity = .8 * lo; }
+    if (f >= .999) { e.o.material = e.orig; e.o.castShadow = e.cast; continue; }
     e.o.material = Array.isArray(e.orig) ? e.clone : e.clone[0];
     e.clone.forEach((m, i) => { m.opacity = e.base[i] * f; });
     e.o.castShadow = e.cast && f > .6;
@@ -657,13 +729,23 @@ function update(g, p, ch, x) {
   // the like's dot: grows in under the glass, one soft swell on its word, and shrinks away as the line's head takes over
   { const dk = Math.max(0, Math.min(1, ch.dot ?? 0)), sw = Math.sin(Math.PI * Math.max(0, Math.min(1, ch.dotPulse ?? 0)));
     u.likeDot.visible = dk > .004;
-    if (u.likeDot.visible) { const r = 1.7 * eio(dk) * (1 + .9 * sw); u.ldCore.scale.setScalar(Math.max(.01, r)); u.ldHalo.scale.setScalar(Math.max(.01, r * 2.2)); u.ldHalo.material.opacity = (.3 + .1 * sw) * Math.min(1, dk * 2); } }
+    if (u.likeDot.visible) {
+      const r = 1.7 * eio(dk) * (1 + .9 * sw); u.ldCore.scale.setScalar(Math.max(.01, r)); u.ldHalo.scale.setScalar(Math.max(.01, r * 2.2)); u.ldHalo.material.opacity = (.3 + .1 * sw) * Math.min(1, dk * 2);
+      // lifted in the x-ray (hx), the halo and the core's bloom would show whole as a flat disc ("why is there that circle
+      // around?"): the halo goes, the core leaves the bloom, and the soft sprite glows round it instead
+      const xv = Math.max(0, Math.min(1, ch.xray ?? 0)), hx = xv > .002 && (ch.mat ?? 1) >= .999 ? eio(Math.min(1, xv * 1.6)) : 0;
+      if (hx > 0) u.ldHalo.material.opacity *= 1 - hx;
+      if (u.ldGlow) { u.ldGlow.visible = hx > .01; u.ldGlow.material.opacity = .7 * hx * Math.min(1, dk * 2);
+        const want = hx > .01 ? u.ldPlain : null; if (u.ldCore.material.map !== want) { u.ldCore.material.map = want; u.ldCore.material.needsUpdate = true; } }
+    } }
   const al = Math.max(0, Math.min(1, ch.alarm ?? 0)), alT = Number(x?.t ?? 0);
-  reink(u.page, { ...pageState(p, ch), alarm: Math.round(al * (.6 + .4 * Math.cos(alT * Math.PI * 2 / 1.4)) * 20) / 20 });
+  const xr = Math.max(0, Math.min(1, ch.xray ?? 0)), xOn = xr > .002 && (ch.mat ?? 1) >= .999;
+  reink(u.page, { ...pageState(p, ch), alarm: Math.round(al * (.6 + .4 * Math.cos(alT * Math.PI * 2 / 1.4)) * 20) / 20, card: xOn ? Math.max(1, Math.round(xr * 1000)) : 0 });
   // (review 460) lifted high (lying on the tower), the phone casts no shadow: from up there it fell far off on the paper
   // as a separate dark slab that took the frame from the tower
   { g.updateWorldMatrix(true, false); const wy = new THREE.Vector3().setFromMatrixPosition(g.matrixWorld).y, lifted = wy > 40;
     if (lifted || u.wasLifted) { g.traverse(o => { if (!o.isMesh) return; if (lifted) { if (o.userData.liftCast === undefined) o.userData.liftCast = o.castShadow; o.castShadow = false; } else if (o.userData.liftCast !== undefined) { o.castShadow = o.userData.liftCast; o.userData.liftCast = undefined; } }); u.wasLifted = lifted; } }
   // (creator, 2026-11-20) mat 0 → 1: the music-only open, the phone materialising out of empty paper
   __phoneMat(g, u, ch.mat ?? 1);
+  __phoneXray(g, u, ch.xray ?? 0, p, ch);
 }

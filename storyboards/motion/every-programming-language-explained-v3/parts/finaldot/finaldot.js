@@ -12,7 +12,7 @@ function build(p) {
   const via = p.via && typeof p.via === 'object' ? p.via : {};
   U.legs = st.slice(0, -1).map((a, i) => { const pts = [a, ...((via[i] || via[String(i)] || []).map(q => new THREE.Vector3(...q.map(Number)))), st[i + 1]]; const segs = []; let L = 0; for (let j = 1; j < pts.length; j++) { const l = pts[j].distanceTo(pts[j - 1]); segs.push({ a: pts[j - 1], b: pts[j], l }); L += l; } return { segs, L }; });
   // the trail: one rod per segment, over everything, its width set per frame from the camera
-  // (comment 547) a travelling pulse: only a short tail behind the dot, nothing left behind, no shadow; the network legs (net) teal
+  // (comment 547) a travelling pulse: only a short tail behind the dot, nothing left behind, no shadow; the network legs (net): a teal dot flying on an arc, no trail
   const tm = new THREE.MeshBasicMaterial({ color: __fdK.LED, depthTest: false, depthWrite: false, transparent: true, opacity: .85 }); U.tm = tm;
   const tn = new THREE.MeshBasicMaterial({ color: P.net || P.net, depthTest: false, depthWrite: false, transparent: true, opacity: .85 }); U.tn = tn;
   U.net = new Set((Array.isArray(p.net) ? p.net : []).map(Number)); U.TAIL = Number(p.tail) || 150; U.pulse = !!p.pulse;
@@ -35,6 +35,7 @@ function update(g, p, ch) {
   // the dot's place on its leg, by length
   let d = U.legs[li].L * f, pos = U.legs[li].segs[0].a.clone();
   for (const s of U.legs[li].segs) { if (d <= s.l) { pos = s.a.clone().lerp(s.b, s.l ? d / s.l : 0); break; } d -= s.l; pos = s.b.clone(); }
+  if (U.net.has(li)) pos.y += Math.sin(Math.PI * f) * Math.min(120, U.legs[li].L * .15); // a network leg: the dot flies it on an arc, by air
   U.dot.position.copy(pos); U.ring.position.copy(pos);
   const show = on && trail < .995; U.dot.visible = show; U.ring.visible = show;
   U.dot.material = U.net.has(li) && f > .02 ? U.dmN : U.dm; U.dot.material.opacity = 1 - trail; U.tm.opacity = .85 * (1 - trail); U.tn.opacity = .85 * (1 - trail);
@@ -43,6 +44,6 @@ function update(g, p, ch) {
   let D = 0; for (let k2 = 0; k2 < li; k2++) D += U.legs[k2].L; D += U.legs[li].L * f;
   let acc = 0; U.legs.forEach((leg, lg) => leg.segs.forEach(q => { q.g0 = acc; acc += q.l; }));
   U.rods.forEach(m => { const q = m.userData.s, a0 = U.pulse ? Math.max(q.g0, D - U.TAIL) : q.g0, a1 = Math.min(q.g0 + q.l, D), len = a1 - a0;
-    m.visible = show && len > .5 && (!U.pulse || (at > .001 && at < n - .001)); if (!m.visible) return;
+    m.visible = show && len > .5 && !U.net.has(m.userData.leg) && (!U.pulse || (at > .001 && at < n - .001)); if (!m.visible) return; // (creator, 2026-11-23: no teal line anywhere) a network leg draws no trail
     m.position.copy(q.a).lerp(q.b, q.l ? (a0 - q.g0) / q.l : 0); m.scale.y = Math.max(1e-4, len); });
 }

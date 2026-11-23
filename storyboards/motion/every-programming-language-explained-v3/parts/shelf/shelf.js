@@ -3,12 +3,12 @@
 // light (the one a line of code calls).
 // params: libs [[name, logo], …]. channels: on 0 → 1 the shelf slides in; n 0 → N crates land in turn; count 0 → 1 the
 // number at the end; hi (the lit crate, -1 none).
-const __shK = { SHELF: P.ink, SHELFS: P.board, WOOD: '#c79b68', WOODS: '#94703f', INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, LID: P.paperHi };
+const __shK = { SHELF: P.ink, SHELFS: P.board, WOOD: '#c79b68', WOODS: '#94703f', INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, LID: P.paperHi, LT: P.memoryInk, FAINT: P.inkFaint };
 function __shC(v) { return Math.max(0, Math.min(1, v)); }
 function __shE(k) { const t = __shC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function build(p) {
   const g = new THREE.Group(), U = {}, libs = Array.isArray(p.libs) && p.libs.length ? p.libs : [['NumPy', 'numpy-logo'], ['pandas', ''], ['PyTorch', 'pytorch-logo'], ['SciPy', ''], ['Matplotlib', ''], ['scikit-learn', ''], ['requests', ''], ['Flask', '']];
-  const n = libs.length, cw = 88, gap = 14, L = n * (cw + gap) + 160;
+  const n = libs.length, cw = 88, gap = 14, L = n * (cw + gap) + 260;   // (comment 955) room at the end for the count, clear of the last crate
   U.body = new THREE.Group(); g.add(U.body);
   const sh = rbox(L, 8, 110, __shK.SHELF, { r: 8, side: __shK.SHELFS }); sh.position.x = L / 2 - (cw / 2 + 20); U.body.add(sh);
   U.crates = libs.map(([nm, lg], i) => { const o = new THREE.Group(); o.position.set(i * (cw + gap), 8, 0); U.body.add(o);
@@ -16,8 +16,8 @@ function build(p) {
     const lid = ink(cw - 10, 64, (c, W, H, s) => { s = s || {}; c.fillStyle = s.hi ? '#ffe2cc' : __shK.LID; rr(c, 0, 0, W, H, 4); c.fill(); if (lg) logo(c, lg, W / 2 - 16, 6, 32, 32); txt(c, nm, W / 2, lg ? 52 : H / 2 + 1, lg ? 11 : 13, { font: 'cond', weight: 800, col: __shK.INK, align: 'center', base: 'middle', track: .06, max: W - 6 }); }, { ppu: 10, state: {} });
     lid.position.y = 40.1; lid.material.depthWrite = false; o.add(lid); o.userData.lid = lid; o.visible = false;
     o.traverse(m => { if (m.isMesh && !m.userData.flat) m.castShadow = true; }); return o; });
-  U.count = ink(170, 60, (c, W, H, s) => { s = s || {}; if (!(s.a > .01)) return; c.globalAlpha = s.a; txt(c, '500,000', W / 2, 24, 26, { font: 'mono', weight: 800, col: __shK.INK, align: 'center', base: 'middle' }); txt(c, 'LIBRARIES', W / 2, 48, 13, { font: 'cond', weight: 800, col: __shK.SOFT, align: 'center', base: 'middle', track: .2 }); }, { ppu: 8, state: {} });
-  U.count.position.set(n * (cw + gap) + 50, 8.2, 0); U.count.material.depthWrite = false; U.body.add(U.count);
+  U.count = ink(170, 60, (c, W, H, s) => { s = s || {}; if (!(s.a > .01)) return; c.globalAlpha = s.a; txt(c, '500,000', W / 2, 24, 26, { font: 'mono', weight: 800, col: __shK.LT, align: 'center', base: 'middle' }); txt(c, 'LIBRARIES', W / 2, 48, 13, { font: 'cond', weight: 800, col: __shK.FAINT, align: 'center', base: 'middle', track: .2 }); }, { ppu: 8, state: {} });
+  U.count.position.set(n * (cw + gap) + 95, 8.2, 0); U.count.material.depthWrite = false; U.body.add(U.count);   // (comment 955) light type on the dark shelf, clear of the last crate
   g.userData = U; return g;
 }
 function update(g, p, ch) {

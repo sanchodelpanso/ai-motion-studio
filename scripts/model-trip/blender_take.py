@@ -2,7 +2,10 @@
 The Blender round trip, step 3 (Blender's half): a recorded take (render-take.ts) built and keyed in the Cream Studio and
 rendered in Cycles. A node with a model polished in Blender comes from its .blend (the GLB the app plays is that
 .blend's export, so the parts and their names match); a node drawn by code comes from its glTF. Every frame keys the
-camera, each node's root (world), its named parts (each relative to its parent) and its opacity.
+camera and each node's root (world). A node drawn by code says its objects by id (the path of child positions that
+render-take gives each, in the glTF as the extra "part"), each frame only what changed: their local matrices, which meshes
+show, and each mesh's materials as the player drew them (opacity, colour, emission), keyed on private copies of the
+materials that change. A model from a .blend says its named parts (each relative to its parent) and its opacity.
   blender -b --factory-startup --python scripts/model-trip/blender_take.py -- <dir> [--samples 48] [--width 1920] [--engine cycles|eevee] [--world studio|desk]
 --world desk is the Archive Desk (library/looks3d/archive-desk): the take's millimetres as metres / 1000, the scanned
 desk, and the lamp node's light rebuilt as mtlib.desk_lamp, its energy keyed from its "on" channel. A canvas recorded as
@@ -42,6 +45,7 @@ _takefile = os.path.join(ROOT, "storyboards", "motion", REC.get("board", ""), "t
 _lookfile = os.environ.get("BLENDER_LOOK") or (_takefile if os.path.exists(_takefile) else os.path.join(ROOT, "storyboards", "motion", REC.get("board", ""), "look", "blender.json"))
 LOOK = json.load(open(_lookfile)) if WORLD == "studio" and os.path.exists(_lookfile) else {}
 PALE = LOOK.get("pale", "#f3efe5")
+EB = LOOK.get("emission", 1.0)
 t0 = time.time()
 C = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
 Ci = C.inverted()
@@ -53,6 +57,142 @@ def say(*a):
 
 def m4(e):
     return Matrix([e[0:4], e[4:8], e[8:12], e[12:16]]).transposed()   # three.js keeps matrices column by column
+
+
+_ctl = {}
+
+
+def ctl(m):
+    """The sockets that carry one material's opacity, colour and emission, found once (before anything wraps its surface).
+    A texture's alpha stays: the opacity is multiplied into it, never replaces it. An unlit material (MeshBasicMaterial) comes
+    in as an emission shader mixed with a transparent one by its alpha; a lit one has a Principled BSDF."""
+    got = _ctl.get(m.as_pointer())
+    if got is not None:
+        return got
+    got = {"alpha": None, "color": None, "emit": None, "estr": None}
+    nt = m.node_tree if m.use_nodes else None
+    if nt is not None:
+        bsdf = next((x for x in nt.nodes if x.type == "BSDF_PRINCIPLED"), None)
+        out = next((x for x in nt.nodes if x.type == "OUTPUT_MATERIAL"), None)
+        if bsdf is not None:
+            got["alpha"] = bsdf.inputs["Alpha"]
+            got["color"] = None if bsdf.inputs["Base Color"].links else bsdf.inputs["Base Color"]
+            got["emit"] = None if bsdf.inputs["Emission Color"].links else bsdf.inputs["Emission Color"]
+            got["estr"] = bsdf.inputs["Emission Strength"]
+        elif m.get("add") and any(x.type == "EMISSION" for x in nt.nodes):
+            # an additive material (make_additive): its opacity is the emission's strength
+            em = next(x for x in nt.nodes if x.type == "EMISSION")
+            got["alpha"] = em.inputs["Strength"]
+            got["color"] = None if em.inputs["Color"].links else em.inputs["Color"]
+        elif out is not None and out.inputs["Surface"].links:
+            top = out.inputs["Surface"].links[0].from_node
+            if top.type == "MIX_SHADER" and top.inputs[1].links and top.inputs[1].links[0].from_node.type == "BSDF_TRANSPARENT":
+                got["alpha"] = top.inputs[0]
+            em = next((x for x in nt.nodes if x.type == "EMISSION"), None)
+            if em is not None and not em.inputs["Color"].links:
+                got["color"] = em.inputs["Color"]
+                if LITB and not any(x.type == "TEX_IMAGE" for x in nt.nodes):
+                    # a lit part (the player blooms it): its colour lives in a node, so the bloom's output reads what the frames key
+                    rgb = nt.nodes.new("ShaderNodeRGB"); rgb.name = "lit color"
+                    rgb.outputs[0].default_value = tuple(em.inputs["Color"].default_value)
+                    nt.links.new(rgb.outputs[0], em.inputs["Color"])
+                    got["color"] = rgb.outputs[0]; got["lit_rgb"] = rgb
+        if got["alpha"] is not None and got["alpha"].links:
+            # a texture's alpha (a print's clear background): the opacity is multiplied into it
+            mul = nt.nodes.new("ShaderNodeMath"); mul.name = "fade alpha"; mul.operation = "MULTIPLY"
+            src = got["alpha"].links[0].from_socket
+            nt.links.new(src, mul.inputs[0]); nt.links.new(mul.outputs[0], got["alpha"])
+            mul.inputs[1].default_value = 1.0
+            got["alpha"] = mul.inputs[1]
+        if got.get("lit_rgb") is not None and got["alpha"] is not None and not got["alpha"].links:
+            val = nt.nodes.new("ShaderNodeValue"); val.name = "lit fade"
+            val.outputs[0].default_value = got["alpha"].default_value
+            nt.links.new(val.outputs[0], got["alpha"])
+            got["alpha"] = val.outputs[0]; got["lit_val"] = val
+    _ctl[m.as_pointer()] = got
+    return got
+
+
+def make_additive(m):
+    """A material the player draws with additive blending (a light spilled on the board): what is behind plus its colour times
+    its opacity, as an emission added to a transparent shader (the opacity is the emission's strength, so a fade keys it)."""
+    if m.get("add") or not m.use_nodes:
+        return
+    nt = m.node_tree
+    out = next((x for x in nt.nodes if x.type == "OUTPUT_MATERIAL"), None)
+    em = next((x for x in nt.nodes if x.type == "EMISSION"), None)
+    if out is None or em is None or not out.inputs["Surface"].links:
+        return
+    top = out.inputs["Surface"].links[0].from_node
+    src, const = None, 1.0
+    if top.type == "MIX_SHADER" and top.inputs[1].links and top.inputs[1].links[0].from_node.type == "BSDF_TRANSPARENT" and top.inputs[0].links is not None:
+        al = top.inputs[0]
+        if al.links and al.links[0].from_node.type != "LIGHT_PATH":
+            src = al.links[0].from_socket
+        elif not al.links:
+            const = al.default_value
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); ad = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(tr.outputs[0], ad.inputs[0]); nt.links.new(em.outputs[0], ad.inputs[1]); nt.links.new(ad.outputs[0], out.inputs["Surface"])
+    em.inputs["Strength"].default_value = const
+    if src is not None:
+        nt.links.new(src, em.inputs["Strength"])
+    m["add"] = 1
+    for attr, val in (("surface_render_method", "BLENDED"),):
+        try:
+            setattr(m, attr, val)
+        except (AttributeError, TypeError):
+            pass
+
+
+_wire_ng = None
+
+
+def wire_group():
+    """A wide line (the player's Line2) as Blender draws it: a mesh of edges, one per segment, turned into thin tubes. The
+    segments drawn are the first `Count` edges (a line that draws itself in: keyed per frame), the tube's radius `Radius`
+    (mm for a width in world units, else keyed from the camera). `Material` is the object's own: a curve turned to a mesh
+    has no slots (without it the tubes are Blender's default white)."""
+    global _wire_ng
+    if _wire_ng is None:
+        ng = bpy.data.node_groups.new("wire", "GeometryNodeTree")
+        it = ng.interface
+        it.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+        c = it.new_socket("Count", in_out="INPUT", socket_type="NodeSocketInt"); c.default_value = 10000000; c.min_value = 0
+        r = it.new_socket("Radius", in_out="INPUT", socket_type="NodeSocketFloat"); r.default_value = .1; r.min_value = 0
+        it.new_socket("Material", in_out="INPUT", socket_type="NodeSocketMaterial")
+        it.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+        N, L = ng.nodes, ng.links
+        gin, gout = N.new("NodeGroupInput"), N.new("NodeGroupOutput")
+        idx = N.new("GeometryNodeInputIndex")
+        cmp = N.new("FunctionNodeCompare"); cmp.data_type = "INT"; cmp.operation = "GREATER_EQUAL"
+        dele = N.new("GeometryNodeDeleteGeometry"); dele.domain = "EDGE"
+        m2c = N.new("GeometryNodeMeshToCurve")
+        circ = N.new("GeometryNodeCurvePrimitiveCircle"); circ.inputs["Resolution"].default_value = 4
+        c2m = N.new("GeometryNodeCurveToMesh"); c2m.inputs["Fill Caps"].default_value = True
+        setm = N.new("GeometryNodeSetMaterial")
+        ints = [x for x in cmp.inputs if x.type == "INT"]
+        L.new(gin.outputs["Geometry"], dele.inputs["Geometry"])
+        L.new(idx.outputs["Index"], ints[0]); L.new(gin.outputs["Count"], ints[1])
+        L.new(cmp.outputs["Result"], dele.inputs["Selection"])
+        L.new(dele.outputs["Geometry"], m2c.inputs["Mesh"])
+        L.new(m2c.outputs["Curve"], c2m.inputs["Curve"])
+        L.new(gin.outputs["Radius"], circ.inputs["Radius"]); L.new(circ.outputs["Curve"], c2m.inputs["Profile Curve"])
+        L.new(c2m.outputs["Mesh"], setm.inputs["Geometry"]); L.new(gin.outputs["Material"], setm.inputs["Material"])
+        L.new(setm.outputs["Geometry"], gout.inputs["Geometry"])
+        _wire_ng = ng
+    return _wire_ng
+
+
+def wire_idents():
+    ng = wire_group()
+    return {i.name: i.identifier for i in ng.interface.items_tree if getattr(i, "in_out", None) == "INPUT"}
+
+
+BILLS = []   # sprites, drawn as planes: turned to the camera once it exists
+FLAT_MATS = set()   # the materials of lines and sprites (they stay blended)
+# the player's bloom of lit parts (look.finish.bloom.lit): the lit materials write their colour to an AOV, the compositor blurs it
+LAMPS = LOOK.get("lamps") or {}   # the point lamps of the parts, as Blender lights (a take's blender.json: lamps {k, size})
+LITB = bool(((LOOK.get("finish") or {}).get("bloom") or {}).get("lit"))
 
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -81,10 +221,14 @@ for nid, n in REC["nodes"].items():
     new = [o for o in bpy.data.objects if o not in before]
     if not new:
         continue
-    parts, copies = {}, {}
+    # (2026-11-23) a node drawn by code is said by object id (render-take: the path of child positions, in the glTF as the extra
+    # "part"), whether or not the type named its parts; a model from a .blend is said by its parts' names, whole, each frame
+    code = not n.get("blend")
+    parts, copies, groups = {}, {}, {}
     for o in new:
         name = o.get("part", o.name)
         parts[name] = o
+        groups.setdefault(name, []).append(o)   # (several: a mesh the recorder split by its instances' colours)
         o.name = f"{nid}:{name}"
         if o.type == "MESH":   # its own materials, so its opacity is its own
             for slot in o.material_slots:
@@ -92,7 +236,7 @@ for nid, n in REC["nodes"].items():
                     slot.material = copies.setdefault(slot.material.name, slot.material.copy())
     root = parts.get(n.get("root") or nid) or next(o for o in new if o.parent is None)
     named = set().union(*[set(f["parts"]) for f in n["frames"]])
-    for o in [root] + [parts[p] for p in parts if p in named]:
+    for o in [root] + [x for p in parts if p in named for x in groups[p]]:
         o.rotation_mode = "QUATERNION"
     # a canvas that redraws plays as its recorded image sequence, wherever its first look was used (colour, emission)
     for mesh, first in (n.get("sequences") or {}).items():
@@ -122,18 +266,84 @@ for nid, n in REC["nodes"].items():
                     node.image = seq
                     node.image_user.frame_duration = len(REC["times"]); node.image_user.frame_start = 1; node.image_user.frame_offset = 0
                     node.image_user.use_auto_refresh = True
-    # each mesh by its number in the player (its glTF extra "vis"), so each frame hides what the player hides there
-    vis = {}
+    # a wide line (a mesh of edges, one a segment): thin tubes along them, as many as the frames say it has drawn; a sprite (a
+    # plane in the glTF's X-Z, its face toward -Y): turned to face the camera, whose rotation it copies, so its face is laid
+    # in the camera's X-Y first
+    wires, sprites = {}, set()
     for o in new:
-        # a mesh the player draws without a shadow (written words, chalk, flat prints) casts none here either
+        w = o.get("wire")
+        if w is not None and o.type == "MESH":
+            mod = o.modifiers.new("wire", "NODES"); mod.node_group = wire_group()
+            ids = wire_idents()
+            mod.properties.inputs[ids["Count"]]["value"] = int(w["n"]); mod.properties.inputs[ids["Radius"]]["value"] = float(w["w"]) * .5 * K
+            wires[o.get("part")] = {"o": o, "ids": ids, "lw": float(w["w"]), "wu": bool(w["wu"])}
+        if o.get("bill") is not None and o.type == "MESH":
+            if o.data.as_pointer() not in sprites:
+                sprites.add(o.data.as_pointer()); o.data.transform(Matrix.Rotation(-math.pi / 2, 4, "X"))
+            BILLS.append(o)
+    for o in new:   # (additive blending, tagged by the recorder)
+        if o.get("add") and o.type == "MESH":
+            for sl in o.material_slots:
+                if sl.material is not None:
+                    make_additive(sl.material)
+            o.visible_shadow = False
+    # a mesh draws no shadow here where the player draws none (written words, chalk, flat prints)
+    for o in new:
         if o.get("cast") == 0:
             o.visible_shadow = False
             for c in o.children_recursive:
                 c.visible_shadow = False
-        if "vis" in o.keys():
-            # (several: a mesh the recorder split by its instances' colours; and an instanced mesh comes in as an empty with a
-            # child per instance, which hiding the empty does not hide: its meshes go with its number)
-            vis.setdefault(int(o["vis"]), []).extend([o] + ([c for c in o.children_recursive if c.type == "MESH"] if o.type == "EMPTY" else []))
+
+    def meshes_of(pid, groups=groups):   # (bound now: the frames ask for it after every node has been built)
+        """The objects that are one mesh: its own (several where the recorder split it by instance colour), and what an instanced
+        mesh comes in as, an empty with a child mesh per instance, which hiding the empty does not hide."""
+        out = []
+        for o in groups.get(pid, ()):
+            out.append(o)
+            if o.type == "EMPTY":
+                out.extend(c for c in o.children_recursive if c.type == "MESH")
+        return out
+
+    # what the frames say of this node's meshes: which are ever shown (hide_render keyed), and which have a material that
+    # changes (a fade, a glow, a colour), each of those a private material (the node's own are shared by name)
+    hgids, anim, emit, tm, hgo = set(), set(), set(), {}, {}
+    if code:
+        seen = {}   # mesh id -> [its colour and emission as first said, its lowest opacity, whether any of them changed, emits]
+        for f in n["frames"]:
+            hgids.update(f.get("s") or ())
+            for pid, slots in (f.get("t") or {}).items():
+                sig, low = tuple(tuple(v[1:]) for v in slots), min(v[0] for v in slots)
+                lit = any(max(v[4:7]) > 1e-4 for v in slots)
+                got = seen.get(pid)
+                if got is None:
+                    seen[pid] = [sig, low, False, lit]
+                else:
+                    got[2] = got[2] or sig != got[0]; got[1] = min(got[1], low); got[3] = got[3] or lit
+        glows = any((f.get("ch") or {}).get("glow") is not None for f in n["frames"])
+        for pid, (sig, low, changed, lit) in seen.items():
+            if changed or low < .999:
+                anim.add(pid)
+                if lit and not glows:
+                    emit.add(pid)
+        for pid in anim:
+            mc, per = {}, []
+            for o in meshes_of(pid):
+                if o.type != "MESH":
+                    continue
+                for si, slot in enumerate(o.material_slots):
+                    if slot.material is None:
+                        continue
+                    m = mc.get(slot.material.name)
+                    if m is None:
+                        m = mc[slot.material.name] = slot.material.copy()
+                        copies[f"{pid}/{m.name}"] = m
+                    slot.material = m
+                    while len(per) <= si:
+                        per.append([])
+                    if m not in per[si]:
+                        per[si].append(m)
+            tm[pid] = per
+    grouped = {o for pid in hgids for o in meshes_of(pid)}
     # each material's own alpha, so a fade multiplies it (glass stays glass, a solid board stays solid at a = 1)
     for m in copies.values():
         bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
@@ -146,7 +356,28 @@ for nid, n in REC["nodes"].items():
             bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
             if bsdf is not None and (bsdf.inputs["Emission Color"].links or max(bsdf.inputs["Emission Color"].default_value[:3]) > 1e-3):
                 bsdf.inputs["Emission Strength"].default_value *= eb
-    built[nid] = {"root": root, "parts": parts, "mats": list(copies.values()), "all": new, "vis": vis}
+    # the sockets that carry a changing material's opacity, colour and emission, found before anything wraps its surface; and
+    # EEVEE's transparency for them stochastic (dithered): its blended kind sorts a whole object by its centre, so a see-through
+    # body that is behind an opaque screen was drawn over it (Cycles never had that)
+    flat = {o for w in wires.values() for o in [w["o"]]} | {o for o in new if o.get("bill") is not None}   # (a line and a sprite stay blended: soft)
+    FLAT_MATS.update(s.material for o in flat for s in o.material_slots if s.material is not None)
+    for pid, per in tm.items():
+        stay = any(o in flat for o in meshes_of(pid))
+        for ms in per:
+            for m in ms:
+                ctl(m)
+                if stay or m.get("add"):
+                    continue
+                try:
+                    m.surface_render_method = "DITHERED"
+                except (AttributeError, TypeError):
+                    pass
+    for w in wires.values():   # each wire's tubes take the material of its slot (a copy by now where it changes)
+        if w["o"].material_slots and w["o"].material_slots[0].material is not None:
+            w["o"].modifiers["wire"].properties.inputs[w["ids"]["Material"]]["value"] = w["o"].material_slots[0].material
+    built[nid] = {"root": root, "parts": parts, "mats": list(copies.values()), "all": new, "code": code, "xf": groups, "hgids": hgids, "hgo": hgo, "meshes_of": meshes_of,
+                  "loose": [o for o in new if o.type == "MESH" and o not in grouped], "tm": tm, "emit": emit, "glow": code and glows, "wires": wires,
+                  "acc": {"parts": {}, "s": {}, "t": {}, "c": {}, "w": {}, "l": {}}, "lamps": {}, "seeded": False, "shown": {}, "op": {}, "ahid": None, "dirty": True}
     # pale: each material mixed toward matte paper (the same white as the kit's PALE), the mix keyed per frame
     if any((f.get("ch") or {}).get("pale", 0) > 0 for f in n["frames"]):
         mixes = []
@@ -171,6 +402,8 @@ for nid, n in REC["nodes"].items():
 say(f"built {len(built)} nodes: " + ", ".join(f"{k} ({len(v['all'])})" for k, v in built.items()))
 
 cam = mtlib.orbit_camera([0, 0, 0], 36, 34, 600, 24, WIDTH, round(WIDTH * 9 / 16))
+for o in BILLS:
+    con = o.constraints.new("COPY_ROTATION"); con.target = cam
 lamp = None
 if WORLD == "desk":
     # the scanned desk (the look's woodTile, woodTint, its grain across), and the lamp node's light
@@ -296,15 +529,138 @@ def key(o, f):
     kp(o, "location", f); kp(o, "rotation_quaternion", f); kp(o, "scale", f)
 
 
+def kpm(o, ident, f, value):
+    """A modifier's input keyed at frame f only where it changes (as kp does a property)."""
+    k = (o.as_pointer(), ident)
+    prev = _last.get(k)
+    if prev is not None and _same(prev[0], value):
+        return
+    path, inp = f'modifiers["wire"].properties.inputs["{ident}"]["value"]', o.modifiers["wire"].properties.inputs[ident]   # (Blender 5.2: not mod[ident])
+    if prev is not None and prev[1] < f - 1:
+        inp["value"] = prev[0]; o.keyframe_insert(path, frame=f - 1)
+    inp["value"] = value
+    o.keyframe_insert(path, frame=f)
+    _last[k] = (value, f)
+
+
+def apply_track(b, pid, slots, f):
+    """A mesh's materials as the player drew them on frame f (opacity, colour, emission): keyed on the mesh's own copies."""
+    per = b["tm"][pid]
+    b["op"][pid] = max(v[0] for v in slots)
+    for si, v in enumerate(slots):
+        if si >= len(per):
+            break
+        for m in per[si]:
+            c = ctl(m)
+            if c["alpha"] is not None:
+                kp(c["alpha"], "default_value", f, float(v[0]))
+            if c["color"] is not None:
+                kp(c["color"], "default_value", f, (v[1], v[2], v[3], 1.0))
+            if pid in b["emit"] and c["emit"] is not None and c["estr"] is not None:
+                kp(c["emit"], "default_value", f, (v[4], v[5], v[6], 1.0))
+                kp(c["estr"], "default_value", f, float(v[7]) * EB)
+
+
+_view = {"eye": None, "fwd": None, "fov": 0.0}
+
+
+def pixel_mm(p):
+    """How many mm one pixel of the frame spans at p (a width in pixels kept as the camera moves; 1 where the camera is
+    orthographic or not set yet)."""
+    if _view["eye"] is None or not _view["fov"]:
+        return 1.0
+    depth = max(1e-3, (p - _view["eye"]).dot(_view["fwd"]) / K)
+    return depth * 2 * math.tan(math.radians(_view["fov"]) / 2) / round(WIDTH * 9 / 16)
+
+
+def hide_group(b, pid):
+    got = b["hgo"].get(pid)
+    if got is None:
+        got = b["hgo"][pid] = b["meshes_of"](pid)
+    return got
+
+
+def code_frame(b, st, f):
+    """One frame of a node drawn by code: what it says changed since its last frame (render-take: by object id), applied and
+    keyed. A node's first frame in the job says everything said before it (a job that starts late replays the earlier frames)."""
+    ent_parts, ent_s, ent_t, ent_c, ent_w, ent_l = st["parts"], st.get("s") or {}, st.get("t") or {}, st.get("c") or {}, st.get("w") or {}, st.get("l") or {}
+    if not b["seeded"]:
+        acc = b["acc"]
+        if st.get("rs"):
+            acc["s"] = {}
+        acc["parts"].update(ent_parts); acc["s"].update(ent_s); acc["t"].update(ent_t); acc["c"].update(ent_c); acc["w"].update(ent_w); acc["l"].update(ent_l)
+        ent_parts, ent_s, ent_t, ent_c, ent_w, ent_l = acc["parts"], acc["s"], acc["t"], acc["c"], acc["w"], acc["l"]
+        b["seeded"] = True; b["dirty"] = True; b["shown"] = dict(ent_s)
+    else:
+        if st.get("rs"):   # built again: what it said before is void, a mesh not said is not there
+            b["shown"] = {}; b["dirty"] = True
+        b["shown"].update(ent_s)
+    for pid, e in ent_parts.items():
+        objs = b["xf"].get(pid)
+        if objs:
+            mtx = C @ m4(e) @ Ci
+            for o in objs:
+                o.matrix_basis = mtx
+                key(o, f)
+    for pid, slots in ent_t.items():
+        if pid in b["tm"]:
+            apply_track(b, pid, slots, f)
+    for pid, v in ent_c.items():   # casts a shadow (the player's fade turns a fading node's off under a third)
+        for o in hide_group(b, pid):
+            kp(o, "visible_shadow", f, bool(v))
+    if LAMPS:   # the player's point lamps (look.lamps: {k: watts per candela}): real lights, keyed as they move and change
+        for lid, v in ent_l.items():
+            lo = b["lamps"].get(lid)
+            if lo is None:
+                ld = bpy.data.lights.new(f"{b['root'].name}:{lid}", "POINT"); ld.shadow_soft_size = LAMPS.get("size", .3) * K; ld.use_shadow = False
+                try:
+                    ld.use_custom_distance = True
+                except AttributeError:
+                    pass
+                lo = bpy.data.objects.new(ld.name, ld); bpy.context.scene.collection.objects.link(lo); lo.parent = b["root"]
+                b["lamps"][lid] = lo
+            inten, r, g, bl, x, y, z, dist, decay = v
+            lo.data.cutoff_distance = max(.1, dist) * K if dist else 1e4
+            kp(lo, "location", f, tuple(C @ mtlib.Vector((x, y, z))))
+            kp(lo.data, "color", f, (r, g, bl))
+            kp(lo.data, "energy", f, inten * LAMPS.get("k", 39.5) * K * K)
+    for pid, n in ent_w.items():   # a wide line draws itself in: the first n of its segments
+        w = b["wires"].get(pid)
+        if w is not None:
+            kpm(w["o"], w["ids"]["Count"], f, int(n))
+    for w in b["wires"].values():   # a width in pixels is a different width in mm as the camera moves
+        if not w["wu"]:
+            kpm(w["o"], w["ids"]["Radius"], f, w["lw"] * .5 * pixel_mm(b["root"].matrix_world.translation) * K)
+    ah = st["a"] < .01
+    if b["dirty"] or ah != b["ahid"]:
+        ids = b["hgids"]
+        for o in b["loose"]:
+            kp(o, "hide_render", f, bool(ah))
+    else:
+        ids = set(ent_s) | {k for k in ent_t if k in b["tm"]}
+    b["ahid"] = ah; b["dirty"] = False
+    for pid in ids:
+        hide = ah or not b["shown"].get(pid, False) or b["op"].get(pid, 1.0) < .003   # (nothing of it shows: not rendered)
+        for o in hide_group(b, pid):
+            kp(o, "hide_render", f, bool(hide))
+
+
 # only this job's frames are keyed (render-take --jobs: each Blender its own stretch), a frame either side for the shutter
 I0 = max(0, START - 2) if END else 0
 I1 = min(len(REC["times"]), END + 1) if END else len(REC["times"])
+for nid, b in built.items():
+    if b["code"]:
+        for st in REC["nodes"][nid]["frames"][:I0]:
+            if st.get("rs"):
+                b["acc"]["s"] = {}
+            b["acc"]["parts"].update(st["parts"]); b["acc"]["s"].update(st.get("s") or {}); b["acc"]["t"].update(st.get("t") or {}); b["acc"]["c"].update(st.get("c") or {}); b["acc"]["w"].update(st.get("w") or {}); b["acc"]["l"].update(st.get("l") or {})
 for i in range(I0, I1):
     f = i + 1
     c = REC["camera"][i]
     cm = C @ m4(c["m"])   # a camera's own axes are the same in both (it looks down its -z)
     cm.translation = cm.translation * K
     cam.matrix_world = cm
+    _view["eye"], _view["fwd"], _view["fov"] = cm.translation.copy(), (cm.to_3x3() @ mtlib.Vector((0, 0, -1))).normalized(), c["fov"]
     cam.rotation_mode = "QUATERNION"
     key(cam, f)
     if WORLD != "desk":   # the clip range kept to the view's depth, so prints laid a hair over a board do not fight it in
@@ -328,6 +684,7 @@ for i in range(I0, I1):
         if st["m"] is None:   # not shown yet, or gone
             for o in b["all"]:
                 kp(o, "hide_render", f, bool(True))
+            b["dirty"] = True
             continue
         b["root"].matrix_world = S @ C @ m4(st["m"]) @ Ci
         key(b["root"], f)
@@ -341,41 +698,18 @@ for i in range(I0, I1):
             pv = max(0.0, min(1.0, (st.get("ch") or {}).get("pale", 0)))
             for mix in b["pale"]:
                 kp(mix.inputs[0], "default_value", f, pv)
+        a = st["a"]
+        if b["code"]:
+            code_frame(b, st, f)
+            continue
+        # a model from a .blend: its named parts whole, its opacity the node's own fade
         for name, e in st["parts"].items():
             o = b["parts"].get(name)
             if o is not None and o is not b["root"]:
                 o.matrix_basis = C @ m4(e) @ Ci
                 key(o, f)
-        # a mesh's material colour where it changes (the recording says it on those frames): a step, the old colour held to
-        # the frame before (one material per node keyed once a frame, whichever of its meshes says it)
-        cols = st.get("col") or {}
-        if i == I0 and I0 > 0:   # a stretch that starts later starts from the colours said before it
-            cols = {}
-            for s2 in fr[:I0 + 1]:
-                cols.update(s2.get("col") or {})
-        for k, rgb in cols.items():
-            for o in b["vis"].get(int(k), []):
-                for slot in o.material_slots:
-                    m = slot.material
-                    bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m and m.use_nodes else None
-                    if bsdf is None or bsdf.inputs["Base Color"].links or m.get("col_at") == f:
-                        continue
-                    sock = bsdf.inputs["Base Color"]
-                    if f > 1 and m.get("col_at") is not None:
-                        sock.keyframe_insert("default_value", frame=f - 1)
-                    sock.default_value = (rgb[0], rgb[1], rgb[2], 1.0)
-                    sock.keyframe_insert("default_value", frame=f)
-                    m["col_at"] = f
-        a = st["a"]
-        hidden = set(st.get("hid") or [])
-        vis_objs = {o for os_ in b["vis"].values() for o in os_}
         for o in b["all"]:
-            if o in vis_objs:
-                continue
             kp(o, "hide_render", f, bool(a < .01))
-        for k, os_ in b["vis"].items():
-            for o in os_:
-                kp(o, "hide_render", f, bool(a < .01 or k in hidden))
         if any(s["a"] < .999 for s in fr):
             for m in b["mats"]:
                 bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
@@ -432,6 +766,57 @@ if WORLD == "studio" and KN:
         + ("" if KBASE else "; strengths unscaled (no tune to scale from: add \"tune\" to look/blender.json)"))
 if LOOK.get("view"):
     scene.view_settings.view_transform = LOOK["view"]; scene.view_settings.look = LOOK.get("view_look", "None")
+def lit_aov():
+    """The player's bloom of lit parts (an unlit colour with no picture, opacity from .4 up), as a colour AOV `lit`: what is lit
+    writes its colour (EEVEE's dithered transparency makes a fade its coverage), everything else writes nothing; every material
+    that is not a line or a sprite is dithered, so a solid in front of a lit part hides it from the AOV as it hides it from the
+    player's bloom pass (a blended material writes no AOV and no depth)."""
+    a = bpy.context.view_layer.aovs.add(); a.name = "lit"; a.type = "COLOR"
+    lit = other = 0
+    for m in bpy.data.materials:
+        if not m.use_nodes or m in FLAT_MATS or m.get("add"):
+            continue
+        nt = m.node_tree
+        try:
+            if m.surface_render_method != "DITHERED":
+                m.surface_render_method = "DITHERED"; other += 1
+        except (AttributeError, TypeError):
+            pass
+        if any(x.type == "BSDF_PRINCIPLED" or x.type == "TEX_IMAGE" for x in nt.nodes):
+            continue
+        em = next((x for x in nt.nodes if x.type == "EMISSION"), None)
+        out = next((x for x in nt.nodes if x.type == "OUTPUT_MATERIAL"), None)
+        if em is None or out is None or not out.inputs["Surface"].links:
+            continue
+        got = _ctl.get(m.as_pointer()) or {}
+        if got.get("lit_rgb") is not None:
+            col, alpha = got["lit_rgb"].outputs[0], (got["lit_val"].outputs[0] if got.get("lit_val") is not None else None)
+        elif em.inputs["Color"].links:
+            continue
+        else:
+            col, alpha = tuple(em.inputs["Color"].default_value), 1.0
+            top = out.inputs["Surface"].links[0].from_node
+            if top.type == "MIX_SHADER" and not top.inputs[0].links and top.inputs[1].links and top.inputs[1].links[0].from_node.type == "BSDF_TRANSPARENT":
+                alpha = top.inputs[0].default_value
+            if alpha < .4:
+                continue
+        ao = nt.nodes.new("ShaderNodeOutputAOV"); ao.aov_name = "lit"
+        if isinstance(col, tuple):
+            ao.inputs["Color"].default_value = col
+        elif alpha is None:
+            nt.links.new(col, ao.inputs["Color"])
+        else:   # a fade below .4 is not lit in the player (the part's faint halos): no bloom
+            gt = nt.nodes.new("ShaderNodeMath"); gt.operation = "GREATER_THAN"; gt.inputs[1].default_value = .399
+            nt.links.new(alpha, gt.inputs[0])
+            sc = nt.nodes.new("ShaderNodeVectorMath"); sc.operation = "SCALE"
+            nt.links.new(col, sc.inputs[0]); nt.links.new(gt.outputs[0], sc.inputs["Scale"])
+            nt.links.new(sc.outputs[0], ao.inputs["Color"])
+        lit += 1
+    say(f"bloom: {lit} lit materials write the lit AOV; {other} more made dithered")
+
+
+if LITB:
+    lit_aov()
 if LOOK.get("finish"):
     mtlib.finish(LOOK["finish"])
 # the GPU kept busy between frames: the scene, its BVH and its textures stay on it (a small frame was mostly the CPU

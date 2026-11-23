@@ -71,6 +71,25 @@ function build(p) {
   U.segL = segL; U.L = L; U.stopL = segL.slice(0, U.stop).reduce((a, b) => a + b, 0);
   // (comment 515) the network is one thin teal line (P.net), as the line to the server was in chapter 1, drawn along the route
   const nm = mat(P.net || P.net);
+  // (creator, comment 947: "i dont like this teal line from server, lets rather use light radio waves constanly reaching
+  // devices and we show delivery packages just as flying objects") air: no line on the paper; what travels flies on an arc
+  // from the first corner to the last, and (waves, on by default in air) light teal radio arcs keep opening from the server
+  // toward the device on the take's clock, faded in by the line channel. Each arc lies just above the paper, aimed at the
+  // device, built once at 32 radii so its stroke stays thin at every size.
+  U.air = !!Number(p.air || 0);   // waveCol: a palette name for the arcs (P.net by default; 'signal' for the like leaving the phone, comment 950)
+  // fromY: the height deliveries leave at (the server's middle); land: [x, y, z] where they arrive (a device's screen),
+  // else the route's last corner on the paper
+  { const r0 = route[0], rl = route[route.length - 1], A = [r0[0], Number(p.fromY) || 1, r0[2]], B = Array.isArray(p.land) && p.land.length === 3 ? p.land.map(Number) : [rl[0], 1, rl[2]];
+    U.fly = [A, B]; U.flyD = Math.hypot(B[0] - A[0], B[2] - A[2]); }
+  U.wv = [];
+  if (U.air && (p.waves ?? 1) && Number(p.waves ?? 1)) {
+    // the arcs stand upright in the vertical plane through the server and the device (the radio sign ")))" seen from the
+    // front), centred on the rise to the device's screen
+    const [A, B] = U.fly, dist = Math.hypot(U.flyD, B[1] - A[1]), aim = Math.atan2(B[1] - A[1], U.flyD), span = Number(p.waveSpan) || .9, r0 = 8, r1 = Math.max(r0 + 10, dist - 6);
+    U.wGeo = Array.from({ length: 32 }, (_, i) => { const r = r0 + i * (r1 - r0) / 31, sp = Math.min(span, (Number(p.waveLen) || 70) / r), t = new THREE.TorusGeometry(r, 1.4, 5, 40, sp); t.rotateZ(-sp / 2 + aim); return t; });   // each arc at most waveLen long: the fan narrows into a beam
+    const wg = new THREE.Group(); wg.position.set(A[0], A[1], A[2]); wg.rotation.y = -Math.atan2(B[2] - A[2], B[0] - A[0]); g.add(wg); U.wg = wg;
+    U.wv = [0, 1, 2].map(() => { const m = new THREE.Mesh(U.wGeo[0], new THREE.MeshBasicMaterial({ color: new THREE.Color(P[p.waveCol] || P.net), transparent: true, opacity: 0, fog: false, depthWrite: false })); m.visible = false; m.castShadow = m.receiveShadow = false; m.userData.flat = true; wg.add(m); return m; });
+  }
   U.segs = segL.map((l, i) => { const A = route[i], B = route[i + 1], m = new THREE.Mesh(__shared('jbseg', () => new THREE.BoxGeometry(1, .5, 2.6)), nm); m.rotation.y = -Math.atan2(B[2] - A[2], B[0] - A[0]); m.castShadow = false; m.receiveShadow = false; m.userData.flat = true; m.visible = false; g.add(m); return m; });
   // the riders: four cells and three tiles (the shipped app), a slip of text (the page's code)
   // (comment 415) the shipped app: one strip of eight machine cells on a dark carrier, riding as one piece
@@ -91,7 +110,7 @@ function build(p) {
   // orange dot from the far end back to the rack (like); a script slip that rides it again each run (slip)
   U.sig = new THREE.Group(); { const core = new THREE.Mesh(__shared('jbSig', () => new THREE.SphereGeometry(6, 20, 12)), glow(P.net || P.net)); core.position.y = 5; const halo = new THREE.Mesh(__shared('jbSigH', () => new THREE.CircleGeometry(11, 28).rotateX(-Math.PI / 2)), glow(P.card || P.paperHi)); halo.position.y = .3; halo.userData.flat = core.userData.flat = true; U.sig.add(halo, core); } U.sig.visible = false; g.add(U.sig);
   U.likeD = likeDot(6); U.likeD.visible = false; g.add(U.likeD);
-  { const st = String(p.slipText || 'likeButton.onclick = …'), sw = Math.max(120, st.length * 9 + 16);
+  { const st = p.slipText === '' ? '' : String(p.slipText || 'likeButton.onclick = …'), sw = st ? Math.max(120, st.length * 9 + 16) : 30; /* (comment 948) slipText '': a compact JS chip, the logo alone */
     U.slip2 = new THREE.Group(); U.slip2.visible = false; g.add(U.slip2);
     U.slip2.add(rbox(sw, 2, 30, P.crease, { r: 3, side: P.paperEdge }));
     const sp2 = ink(sw - 6, 26, (c, W, H) => { logo(c, 'javascript-logo', 2, 5, 16, 16); txt(c, st, 24, H / 2 + 1, 13, { font: 'mono', weight: 600, col: __jbK.INK, base: 'middle' }); }, { ppu: 10, state: 1 }); sp2.position.y = 2.1; sp2.material.depthWrite = false; U.slip2.add(sp2); sp2.userData.flat = true; }
@@ -101,19 +120,24 @@ function build(p) {
   return g;
 }
 function __jbAt(U, d) { d = Math.max(0, Math.min(U.L, d)); for (let i = 0; i < U.segL.length; i++) { if (d <= U.segL[i] || i === U.segL.length - 1) { const a = U.route[i], b = U.route[i + 1], f = U.segL[i] ? Math.min(1, d / U.segL[i]) : 0; return [a[0] + (b[0] - a[0]) * f, a[2] + (b[2] - a[2]) * f]; } d -= U.segL[i]; } return [U.route[0][0], U.route[0][2]]; }
-function update(g, p, ch) {
-  const U = g.userData, C = __jbC, W = __jbWn, E = __jbE, Q = __jbQ;
+function __jbFly(U, f, rev, to) { const A = U.fly[0], B = to || U.fly[1], e = rev ? 1 - f : f, d = Math.hypot(B[0] - A[0], B[2] - A[2]), h = Math.min(90, Math.max(22, d * .25));
+  return [A[0] + (B[0] - A[0]) * e, A[1] + (B[1] - A[1]) * e + h * Math.sin(Math.PI * e), A[2] + (B[2] - A[2]) * e]; }
+function update(g, p, ch, x) {
+  const U = g.userData, T = x?.t ?? 0, C = __jbC, W = __jbWn, E = __jbE, Q = __jbQ;
   const line = C(ch.line ?? 1), ship = C(ch.ship ?? 0), cardK = C(ch.card ?? 1), text = C(ch.text ?? 0), read = C(ch.read ?? 0), hot = C(ch.hot ?? 0), stamp = C(ch.stamp ?? 0);
   // the dotted line draws from the rack along its way
-  { let u = E(line) * U.L; U.segs.forEach((m, i) => { const l = U.segL[i], f = Math.max(0, Math.min(1, u / l)); u -= l; m.visible = f > .002; if (!m.visible) return; const A = U.route[i], B = U.route[i + 1], ln = f * l + 2.6; m.scale.set(ln, 1, 1); m.position.set(A[0] + (B[0] - A[0]) * f / 2, .4, A[2] + (B[2] - A[2]) * f / 2); }); }
+  if (U.air) { U.segs.forEach(m => { m.visible = false; });
+    const on = E(line), per = 2.4;
+    U.wv.forEach((m, i) => { const k = ((T / per + i / 3) % 1 + 1) % 1, a = on * Math.min(1, k * 5) * (1 - Math.pow(k, 4)) * .75; m.visible = a > .01; if (!m.visible) return; m.geometry = U.wGeo[Math.min(31, Math.round(k * 31))]; m.material.opacity = a; }); }
+  else { let u = E(line) * U.L; U.segs.forEach((m, i) => { const l = U.segL[i], f = Math.max(0, Math.min(1, u / l)); u -= l; m.visible = f > .002; if (!m.visible) return; const A = U.route[i], B = U.route[i + 1], ln = f * l + 2.6; m.scale.set(ln, 1, 1); m.position.set(A[0] + (B[0] - A[0]) * f / 2, .4, A[2] + (B[2] - A[2]) * f / 2); }); }
   // the card grows in from its corner nearest the line
   const ck = E(cardK); U.body.visible = ck > .002; U.body.scale.setScalar(Math.max(.001, ck)); U.body.position.set((__jbW / 2) * (1 - ck), 0, (__jbD / 2) * (1 - ck));
   // the shipped app: cells, then tiles, along the line to the phone, gone as they reach it
   const ride = (m, k) => { m.visible = k > .002 && k < .995; if (!m.visible) return; const q = __jbAt(U, U.stopL * E(k)); m.position.set(q[0], 1 + 6 * Math.sin(Math.PI * k) * 0, q[1]); const s = Math.max(.001, Math.min(1, (1 - k) * 8)); m.scale.setScalar(s); };
-  { const k = W(ship, 0, .85); U.strip.visible = k > .002 && k < .995; if (U.strip.visible) { const q = __jbAt(U, U.stopL * E(k)); U.strip.position.set(q[0], 1, q[1]); U.strip.scale.setScalar(Math.max(.001, Math.min(1, (1 - k) * 7, p.shipText ? k * 8 : 1)) * (p.shipText ? (Number(p.shipSc) || 1) : 1.3)); } }
+  { const k = W(ship, 0, .85); U.strip.visible = k > .002 && k < .995; if (U.strip.visible) { if (U.air) { const S = U.route[Math.min(U.route.length - 1, U.stop)], q = __jbFly(U, E(k), false, S); U.strip.position.set(q[0], q[1], q[2]); } else { const q = __jbAt(U, U.stopL * E(k)); U.strip.position.set(q[0], 1, q[1]); } U.strip.scale.setScalar(Math.max(.001, Math.min(1, (1 - k) * 7, p.shipText ? k * 8 : 1)) * (p.shipText ? (Number(p.shipSc) || 1) : 1.3)); } }
   U.tiles.forEach(m => { m.visible = false; });
   // signals: each whole run of the number channel is one trip (0 → 1, 1 → 2, …); seen only while on the way
-  const trip = (o, v, rev, sc) => { const f = v - Math.floor(v); o.visible = v > .002 && f > .004 && f < .996; if (!o.visible) return; const e = E(f), q = __jbAt(U, U.L * (rev ? 1 - e : e)); o.position.set(q[0], 1, q[1]); o.scale.setScalar(Math.max(.001, Math.min(1, f * 12, (1 - f) * 12)) * (sc || 1)); };
+  const trip = (o, v, rev, sc) => { const f = v - Math.floor(v); o.visible = v > .002 && f > .004 && f < .996; if (!o.visible) return; const e = E(f); if (U.air) { const q = __jbFly(U, e, rev); o.position.set(q[0], q[1], q[2]); } else { const q = __jbAt(U, U.L * (rev ? 1 - e : e)); o.position.set(q[0], 1, q[1]); } o.scale.setScalar(Math.max(.001, Math.min(1, f * 12, (1 - f) * 12)) * (sc || 1)); };
   trip(U.sig, Number(ch.sig ?? 0), false); trip(U.likeD, Number(ch.like ?? 0), true); trip(U.slip2, Number(ch.slip ?? 0), false, Number(p.slipSc) || 1);
   // the page's code: a slip of text rides the whole line to the card, then the lines appear
   { const k = W(text, 0, .6); U.slip.visible = k > .002 && k < .995; if (U.slip.visible) { const q = __jbAt(U, U.L * E(k)); U.slip.position.set(q[0], 1.2, q[1]); U.slip.scale.setScalar(Math.max(.001, Math.min(1, (1 - k) * 6))); } }

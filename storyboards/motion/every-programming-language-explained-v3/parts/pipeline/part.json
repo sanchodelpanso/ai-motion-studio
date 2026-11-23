@@ -1,6 +1,6 @@
 {
  "$name": "pipeline",
- "about": "Chapter 7's frozen data and pipeline (scene 31, restaged 2026-11-16): JavaScript, Rust and Swift by their logos, Haskell's logo apart at the left with one arrow to them; a big memory box: a writer sets 42 in place, a reader expecting 41 gets 42 (the box's face red, blinking); freeze: a padlock closes on it, a second write bounces off; the frozen tray of likes (7 and 3 marked spam); FILTER → MAP → SUM: a copy rides through (the spam drop out at FILTER, 41, 42, 40 pass, SUM 123), then a second copy lands on 123 beside the first; the tray never changes.",
+ "about": "Chapter 7's frozen data and pipeline (scene 31, restaged 2026-11-16; the opening picture rebuilt 2026-11-23, comment 944): JavaScript, Rust and Swift as tags, Haskell's apart at the left with one arrow to them; a row of three memory boxes (6, 4, 7) acted on by two tags on thin leaders, WRITER and READER (callout nodes): the writer sets the middle box in place (4 → 9), the reader, expecting 4, trips on it (that box's own face red, blinking); freeze: a padlock closes on every box and a second write is refused; then the frozen tray [3, 8, 5, 2] and FILTER → MAP → SUM: a copy rides through (3 and 2 drop out, 8 and 5 become 16 and 10, SUM 26), then a second copy lands on 26 beside the first; the tray never changes.",
  "size": [620,240],
  "params": {
   "seq": {
@@ -16,16 +16,8 @@
    "default": 0,
    "about": "0 → 1 JavaScript, Rust, Swift come in, then Haskell and its arrow to them (seq)"
   },
-  "trip": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 → 1 the box; the writer sets 42; the reader gets 42 where it expected 41: the box red, blinking"
-  },
-  "lock": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 → 1 the padlock closes on the box (red gone) and a second write bounces off"
-  },
+  "trip": {"kind":"progress","default":0,"about":"0 → 1 the row of three memory boxes grows in place"},
+  "lock": {"kind":"progress","default":0,"about":"0 → 1 a padlock closes on each box, one after another (the red goes)"},
   "pipe": {"kind":"progress","default":0,"about":"0 → 1 the three stages come up"},
   "flow": {
    "kind": "progress",
@@ -41,7 +33,27 @@
   "boxOff": {
    "kind": "progress",
    "default": 0,
-   "about": "(2026-11-19) 0 → 1 the memory box, its paths and the logos leave once the pipeline takes over"
+   "about": "0 → 1 the memory boxes and the logos leave once the pipeline takes over"
+  },
+  "set": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the writer's signal has landed: the middle box's tape rolls 4 → 9 (old out below, new in from above)"
+  },
+  "wrong": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the reader's signal has landed on a box it expected to hold 4: that box's own face turns red and blinks slowly (until the freeze)"
+  },
+  "bump": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a second write lands on the frozen box and is refused: a spark on its ring, the box shivers, the value stays"
+  },
+  "logosOff": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the language tags fade out as one piece once the boxes' story is told, before the camera leaves them"
   }
  },
  "code": {"file":"parts/pipeline/pipeline.js"},

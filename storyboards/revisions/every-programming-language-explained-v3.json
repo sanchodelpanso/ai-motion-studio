@@ -39804,6 +39804,2919 @@
           ]
         }
       ]
+    },
+    {
+      "n": 214,
+      "parent": 213,
+      "at": 1795369078507,
+      "author": "creator",
+      "note": "Synced to the words: the press on \"tap\", the count on \"forty-two.\", the radio arcs on \"wireless\".",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "visuals",
+          "before": [
+            "0.0s Music only, no voice (1.5 s). The phone materialises on empty cream paper (wireframe draws in, glass fills) and wakes on another video, Ten Cats Who Learned To Use a Toaster. At 1.55 s, just after \"Pause\", the feed swipes up once to this video, its like row at 41. The camera starts a slow push.",
+            "1.5s On \"Pause\": The phone hovers just above the cream paper, lying flat, screen up, playing this video; the camera pushes slowly in toward the like row, arriving as the count ticks in the next scene: the thumb, the count 41 and a strip of the video thumbnail fill the frame."
+          ],
+          "after": [
+            "0.0s Music only, no voice (1.5 s). The phone materialises on empty cream paper (wireframe draws in, glass fills) and wakes on another video, Ten Cats Who Learned To Use a Toaster. At 1.55 s, just after \"Pause\", the feed swipes up once to this video, its like row at 41. The camera starts a slow push.",
+            "1.5s On \"Pause\": the phone lies flat on the cream paper playing this video; the camera pushes slowly in toward the like row. On \"tap\" the press shows on the screen, no finger: the thumb fills orange, a ripple rings out, a coral dot lights under the glass. The count stays 41."
+          ]
+        },
+        {
+          "scene": "the-tap",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Music only, no voice (1.5 s). The phone materialises on empty cream paper (wireframe draws in, glass fills) and wakes on another video, Ten Cats Who Learned To Use a Toaster. At 1.55 s, just after \"Pause\", the feed swipes up once to this video, its like row at 41. The camera starts a slow push."
+            ],
+            [
+              1.5,
+              "On \"Pause\": The phone hovers just above the cream paper, lying flat, screen up, playing this video; the camera pushes slowly in toward the like row, arriving as the count ticks in the next scene: the thumb, the count 41 and a strip of the video thumbnail fill the frame.",
+              {
+                "part": "p0101"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Music only, no voice (1.5 s). The phone materialises on empty cream paper (wireframe draws in, glass fills) and wakes on another video, Ten Cats Who Learned To Use a Toaster. At 1.55 s, just after \"Pause\", the feed swipes up once to this video, its like row at 41. The camera starts a slow push."
+            ],
+            [
+              1.5,
+              "On \"Pause\": the phone lies flat on the cream paper playing this video; the camera pushes slowly in toward the like row. On \"tap\" the press shows on the screen, no finger: the thumb fills orange, a ripple rings out, a coral dot lights under the glass. The count stays 41.",
+              {
+                "part": "p0101"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 215,
+      "parent": 214,
+      "at": 1795369078538,
+      "author": "creator",
+      "note": "Synced to the words: the press on \"tap\", the count on \"forty-two.\", the radio arcs on \"wireless\".",
+      "scenes": [
+        "seven-languages"
+      ],
+      "changes": [
+        {
+          "scene": "seven-languages",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"forty-two.\": The press shows on the screen itself, no finger: the thumb icon fills orange, a ripple rings out, the count ticks 41 → 42, and a small coral dot, the like, lights under the glass on the button and stays lit.",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line starts exactly where the arcs land and runs along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ],
+          "after": [
+            "0.0s Held on the like button, already pressed, the count at 41. On \"forty-two.\" the count ticks 41 → 42.",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ]
+        },
+        {
+          "scene": "seven-languages",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"forty-two.\": The press shows on the screen itself, no finger: the thumb icon fills orange, a ripple rings out, the count ticks 41 → 42, and a small coral dot, the like, lights under the glass on the button and stays lit.",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4.023,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.406,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.803,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.596,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.094,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line starts exactly where the arcs land and runs along the paper to the top drawer."
+            ],
+            [
+              17.089,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.58,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Held on the like button, already pressed, the count at 41. On \"forty-two.\" the count ticks 41 → 42.",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.4,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.8,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.6,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.1,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.1,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.6,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 216,
+      "parent": 215,
+      "at": 1795369552367,
+      "author": "creator",
+      "note": "On the surface: a sheen across the phone's glass (new phone channel \"surface\").",
+      "scenes": [
+        "seven-languages"
+      ],
+      "changes": [
+        {
+          "scene": "seven-languages",
+          "field": "visuals",
+          "before": [
+            "0.0s Held on the like button, already pressed, the count at 41. On \"forty-two.\" the count ticks 41 → 42.",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ],
+          "after": [
+            "0.0s Held on the like button, already pressed, count 41. On \"surface\" the glass catches the light: a fine glint runs round the screen's edge and a soft sheen sweeps across the page, gone before the tick. On \"forty-two.\" the count ticks 41 → 42.",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ]
+        },
+        {
+          "scene": "seven-languages",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Held on the like button, already pressed, the count at 41. On \"forty-two.\" the count ticks 41 → 42.",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.4,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.8,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.6,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.1,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.1,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.6,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Held on the like button, already pressed, count 41. On \"surface\" the glass catches the light: a fine glint runs round the screen's edge and a soft sheen sweeps across the page, gone before the tick. On \"forty-two.\" the count ticks 41 → 42.",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.4,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.8,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.6,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.1,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.1,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.6,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 217,
+      "parent": 216,
+      "at": 1795369721052,
+      "author": "creator",
+      "note": "On the surface: the screen rebuilt from its wireframe, layer by layer.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "changes": [
+        {
+          "scene": "seven-languages",
+          "field": "visuals",
+          "before": [
+            "0.0s Held on the like button, already pressed, count 41. On \"surface\" the glass catches the light: a fine glint runs round the screen's edge and a soft sheen sweeps across the page, gone before the tick. On \"forty-two.\" the count ticks 41 → 42.",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ],
+          "after": [
+            "0.0s From the pause, the screen is drawn again: it drops to a dark blueprint, its outlines draw in behind a coral scan line, then it fills back layer by layer, darkest first, text last, done before the tick. On \"forty-two.\" the count ticks 41 → 42.",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ]
+        },
+        {
+          "scene": "seven-languages",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Held on the like button, already pressed, count 41. On \"surface\" the glass catches the light: a fine glint runs round the screen's edge and a soft sheen sweeps across the page, gone before the tick. On \"forty-two.\" the count ticks 41 → 42.",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.4,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.8,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.6,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.1,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.1,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.6,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "From the pause, the screen is drawn again: it drops to a dark blueprint, its outlines draw in behind a coral scan line, then it fills back layer by layer, darkest first, text last, done before the tick. On \"forty-two.\" the count ticks 41 → 42.",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.4,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.8,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.6,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.1,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.1,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.6,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 218,
+      "parent": 217,
+      "at": 1795369981107,
+      "author": "creator",
+      "note": "On the surface: the phone in wireframe, the like pill alone solid.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "changes": [
+        {
+          "scene": "seven-languages",
+          "field": "visuals",
+          "before": [
+            "0.0s From the pause, the screen is drawn again: it drops to a dark blueprint, its outlines draw in behind a coral scan line, then it fills back layer by layer, darkest first, text last, done before the tick. On \"forty-two.\" the count ticks 41 → 42.",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ],
+          "after": [
+            "0.0s On \"On the surface\" the whole phone turns to the opening's ink wireframe, surfaces see-through, all but the like pill: the pressed thumb and its count stay solid. On \"forty-two.\" the count ticks 41 → 42; the phone fills back in before \"Underneath,\".",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ]
+        },
+        {
+          "scene": "seven-languages",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "From the pause, the screen is drawn again: it drops to a dark blueprint, its outlines draw in behind a coral scan line, then it fills back layer by layer, darkest first, text last, done before the tick. On \"forty-two.\" the count ticks 41 → 42.",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.4,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.8,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.6,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.1,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.1,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.6,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"On the surface\" the whole phone turns to the opening's ink wireframe, surfaces see-through, all but the like pill: the pressed thumb and its count stay solid. On \"forty-two.\" the count ticks 41 → 42; the phone fills back in before \"Underneath,\".",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.4,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.8,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.6,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.1,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.1,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.6,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 219,
+      "parent": 218,
+      "at": 1795370682348,
+      "author": "creator",
+      "note": "On the surface: an iris closing on the like from the end of scene 1.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "changes": [
+        {
+          "scene": "seven-languages",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"On the surface\" the whole phone turns to the opening's ink wireframe, surfaces see-through, all but the like pill: the pressed thumb and its count stay solid. On \"forty-two.\" the count ticks 41 → 42; the phone fills back in before \"Underneath,\".",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ],
+          "after": [
+            "0.0s From the end of scene 1 an iris closes on the like: past its edge the screen and the parts go see-through to the ink wireframe; by \"On the surface\" only the like pill is solid. On \"forty-two.\" it ticks 41 → 42; the iris opens before \"Underneath,\".",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ]
+        },
+        {
+          "scene": "seven-languages",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"On the surface\" the whole phone turns to the opening's ink wireframe, surfaces see-through, all but the like pill: the pressed thumb and its count stay solid. On \"forty-two.\" the count ticks 41 → 42; the phone fills back in before \"Underneath,\".",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.4,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.8,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.6,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.1,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.1,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.6,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "From the end of scene 1 an iris closes on the like: past its edge the screen and the parts go see-through to the ink wireframe; by \"On the surface\" only the like pill is solid. On \"forty-two.\" it ticks 41 → 42; the iris opens before \"Underneath,\".",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.4,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.8,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.6,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.1,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.1,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.6,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 220,
+      "parent": 219,
+      "at": 1795372887036,
+      "author": "creator",
+      "note": "On the surface: the like card lit, the rest of the phone swept to wireframe (no iris).",
+      "scenes": [
+        "seven-languages"
+      ],
+      "changes": [
+        {
+          "scene": "seven-languages",
+          "field": "visuals",
+          "before": [
+            "0.0s From the end of scene 1 an iris closes on the like: past its edge the screen and the parts go see-through to the ink wireframe; by \"On the surface\" only the like pill is solid. On \"forty-two.\" it ticks 41 → 42; the iris opens before \"Underneath,\".",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ],
+          "after": [
+            "0.0s From the end of scene 1 the like card (thumb, count, dislike) lights coral round its edge, and a line sweeps up the phone: behind it the screen and parts go to ink wireframe. On \"forty-two.\" 41 → 42; the phone sweeps back before \"Underneath,\".",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.4s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.8s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.6s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.1s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.1s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.6s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ]
+        },
+        {
+          "scene": "seven-languages",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "From the end of scene 1 an iris closes on the like: past its edge the screen and the parts go see-through to the ink wireframe; by \"On the surface\" only the like pill is solid. On \"forty-two.\" it ticks 41 → 42; the iris opens before \"Underneath,\".",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.4,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.8,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.6,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.1,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.1,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.6,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "From the end of scene 1 the like card (thumb, count, dislike) lights coral round its edge, and a line sweeps up the phone: behind it the screen and parts go to ink wireframe. On \"forty-two.\" 41 → 42; the phone sweeps back before \"Underneath,\".",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.4,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.8,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.6,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.1,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.1,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.6,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 221,
+      "parent": 220,
+      "at": 1795389974975,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "Pause for a second and think about what actually happens when you tap like on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "[emotion:calm, warm, gently curious] Pause for a second, and think about what actually happens when you tap like on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 222,
+      "parent": 221,
+      "at": 1795390021896,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "[emotion:calm, warm, gently curious] Pause for a second, and think about what actually happens when you tap like on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "[emotion:gently curious] Pause for a second, and think about what actually happens when you tap like on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 223,
+      "parent": 222,
+      "at": 1795390044044,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "[emotion:gently curious] Pause for a second, and think about what actually happens when you tap like on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "Pause for a second, and think about what actually happens when you tap like on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 224,
+      "parent": 223,
+      "at": 1795390067170,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "Pause for a second, and think about what actually happens when you tap like on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "Pause for a second, and think about what actually happens when you tap \"like\" on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 225,
+      "parent": 224,
+      "at": 1795390256342,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "Pause for a second, and think about what actually happens when you tap \"like\" on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "[emotion:warm, unhurried, starting gently inviting then leaning in with quiet curiosity] Pause for a second — and think about what actually happens... when you tap like on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 226,
+      "parent": 225,
+      "at": 1795390360199,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "[emotion:warm, unhurried, starting gently inviting then leaning in with quiet curiosity] Pause for a second — and think about what actually happens... when you tap like on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "[emotion:warm, unhurried, starting gently inviting then leaning in with quiet curiosity] Pause for a second"
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 227,
+      "parent": 226,
+      "at": 1795390375177,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "[emotion:warm, unhurried, starting gently inviting then leaning in with quiet curiosity] Pause for a second"
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "[emotion:warm, starting gently inviting then leaning in with quiet curiosity] Pause for a second"
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 228,
+      "parent": 227,
+      "at": 1795390443639,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "[emotion:warm, starting gently inviting then leaning in with quiet curiosity] Pause for a second"
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "[emotion:gentle, warm, inviting, unhurried] Pause for a second, and think about what actually happens when you tap like on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 229,
+      "parent": 228,
+      "at": 1795429105014,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "[emotion:gentle, warm, inviting, unhurried] Pause for a second, and think about what actually happens when you tap like on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "[emotion:gentle, warm, inviting, unhurried] Pause for a second, and think about what actually happens when you tap \"like\" on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 230,
+      "parent": 229,
+      "at": 1795431977373,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "[emotion:gentle, warm, inviting, unhurried] Pause for a second, and think about what actually happens when you tap \"like\" on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "Pause for a second, and think about what actually happens when you tap \"like\" on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 231,
+      "parent": 230,
+      "at": 1795432864045,
+      "author": "creator",
+      "note": "From the chat: Bring the plan's beats in line with the rebuilt opening picture (memory boxes with WRITER / READER tags, no gold paths) and the 3, 8, 5, 2 → 26 pipeline already drawn.",
+      "scenes": [
+        "pipelines"
+      ],
+      "changes": [
+        {
+          "scene": "pipelines",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"JavaScript\", \"Rust\", \"Swift\": their logos come in a row; on \"borrow\" Haskell's real logo, set apart at the left, and one arrow from it to the three.",
+            "4.2s On \"changing\": a big memory box holds 41; a writer's light runs its lit path in and sets 42 in place; a reader's light arrives right after expecting 41 and gets 42: the box's own face turns red and blinks slowly.",
+            "8.3s On \"freeze\": a padlock comes down and closes on the box (the red goes) and a second write bounces off it.",
+            "12.4s On \"changed\": pull back to the code card, the frozen tray 41, 7, 42, 3, 40 (7 and 3 marked SPAM) and FILTER → MAP → SUM. On \"pipeline\" a copy lifts off: FILTER drops 7 and 3, MAP passes 41, 42, 40, SUM gives 123.",
+            "16.8s On \"Same\": a second copy lifts off the untouched tray and runs the same pipeline, landing on 123 beside the first; on \"every\" the camera goes to the stack and the JS / TS card fills."
+          ],
+          "after": [
+            "0.0s On \"JavaScript\", \"Rust\", \"Swift\": their logos come in a row; on \"borrow\" Haskell's real logo, set apart at the left, and one arrow from it to the three.",
+            "6.3s On \"instead\": three memory boxes grow in (6, 4, 7). On \"changing\" a WRITER tag (sets 9) comes in on its leader; its coral signal lands and the middle box's tape rolls 4 → 9 in place.",
+            "8.7s On \"other code\": a READER tag (expects 4) comes in on its own leader; its signal lands on the same box and on \"trip\" that box's own face turns red and blinks slowly. No path on the paper.",
+            "10.6s On \"freeze\": a padlock closes on each box (the red goes). On \"can't be changed\" the writer's signal runs in again and is refused: a spark on its ring, the box shivers, the 9 stays. Logos fade, boxes and tags leave with the camera.",
+            "12.1s On \"changed\": pull back to the code card, the frozen tray 3, 8, 5, 2 and FILTER n > 4 → MAP n × 2 → SUM. On \"pipeline\" a copy lifts off: FILTER drops 3 and 2, MAP turns 8 and 5 into 16 and 10, SUM gives 26.",
+            "16.8s On \"Same\": a second copy lifts off the untouched tray and runs the same pipeline, landing on 26 beside the first; on \"every\" the camera goes to the stack and the JS / TS card fills."
+          ]
+        },
+        {
+          "scene": "pipelines",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"JavaScript\", \"Rust\", \"Swift\": their logos come in a row; on \"borrow\" Haskell's real logo, set apart at the left, and one arrow from it to the three."
+            ],
+            [
+              4.171,
+              "On \"changing\": a big memory box holds 41; a writer's light runs its lit path in and sets 42 in place; a reader's light arrives right after expecting 41 and gets 42: the box's own face turns red and blinks slowly."
+            ],
+            [
+              8.343,
+              "On \"freeze\": a padlock comes down and closes on the box (the red goes) and a second write bounces off it."
+            ],
+            [
+              12.419,
+              "On \"changed\": pull back to the code card, the frozen tray 41, 7, 42, 3, 40 (7 and 3 marked SPAM) and FILTER → MAP → SUM. On \"pipeline\" a copy lifts off: FILTER drops 7 and 3, MAP passes 41, 42, 40, SUM gives 123."
+            ],
+            [
+              16.78,
+              "On \"Same\": a second copy lifts off the untouched tray and runs the same pipeline, landing on 123 beside the first; on \"every\" the camera goes to the stack and the JS / TS card fills."
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"JavaScript\", \"Rust\", \"Swift\": their logos come in a row; on \"borrow\" Haskell's real logo, set apart at the left, and one arrow from it to the three."
+            ],
+            [
+              6.3,
+              "On \"instead\": three memory boxes grow in (6, 4, 7). On \"changing\" a WRITER tag (sets 9) comes in on its leader; its coral signal lands and the middle box's tape rolls 4 → 9 in place."
+            ],
+            [
+              8.7,
+              "On \"other code\": a READER tag (expects 4) comes in on its own leader; its signal lands on the same box and on \"trip\" that box's own face turns red and blinks slowly. No path on the paper."
+            ],
+            [
+              10.6,
+              "On \"freeze\": a padlock closes on each box (the red goes). On \"can't be changed\" the writer's signal runs in again and is refused: a spark on its ring, the box shivers, the 9 stays. Logos fade, boxes and tags leave with the camera."
+            ],
+            [
+              12.1,
+              "On \"changed\": pull back to the code card, the frozen tray 3, 8, 5, 2 and FILTER n > 4 → MAP n × 2 → SUM. On \"pipeline\" a copy lifts off: FILTER drops 3 and 2, MAP turns 8 and 5 into 16 and 10, SUM gives 26."
+            ],
+            [
+              16.8,
+              "On \"Same\": a second copy lifts off the untouched tray and runs the same pipeline, landing on 26 beside the first; on \"every\" the camera goes to the stack and the JS / TS card fills."
+            ]
+          ]
+        },
+        {
+          "scene": "pipelines",
+          "field": "composition",
+          "before": "The four lines of code with a stage under each of the last three; the list flowing through.",
+          "after": "A row of three memory boxes with a WRITER and a READER tag under them; then the four lines of code with a stage under each of the last three; the list flowing through."
+        }
+      ]
+    },
+    {
+      "n": 232,
+      "parent": 231,
+      "at": 1795433805135,
+      "author": "creator",
+      "note": "From the chat: Comment 945: the SQL station now stands beside the server rack, so the like's line to it is short and the camera makes one move.",
+      "scenes": [
+        "say-what"
+      ],
+      "changes": [
+        {
+          "scene": "say-what",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"data centre\": at the rack, its middle (SQL) drawer slides out glowing teal.",
+            "3.7s On \"where\": the like's orange dot leaves the drawer along a teal line on the paper, the camera riding with it; the VIDEOS table unfolds where the line ends, its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+            "7.6s On \"language\": the teal line fades, the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+            "12.2s On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+            "15.1s On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+            "17.7s On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+            "20.2s On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+            "22.9s On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them."
+          ],
+          "after": [
+            "0.0s On \"data centre\": at the rack, its middle (SQL) drawer slides out glowing teal.",
+            "3.7s On \"where\": the like's dot runs a short teal line from the drawer to the database right beside the rack, rack and line in one camera move; the VIDEOS table unfolds where it ends, its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+            "7.6s On \"language\": the teal line fades, the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+            "12.2s On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+            "15.1s On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+            "17.7s On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+            "20.2s On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+            "22.9s On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them."
+          ]
+        },
+        {
+          "scene": "say-what",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"data centre\": at the rack, its middle (SQL) drawer slides out glowing teal.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              3.727,
+              "On \"where\": the like's orange dot leaves the drawer along a teal line on the paper, the camera riding with it; the VIDEOS table unfolds where the line ends, its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              7.634,
+              "On \"language\": the teal line fades, the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+              {
+                "part": "p3206"
+              }
+            ],
+            [
+              12.19,
+              "On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+              {
+                "part": "p3203"
+              }
+            ],
+            [
+              15.149,
+              "On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              17.658,
+              "On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              20.168,
+              "On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              22.857,
+              "On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them.",
+              {
+                "part": "p3208"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"data centre\": at the rack, its middle (SQL) drawer slides out glowing teal.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              3.7,
+              "On \"where\": the like's dot runs a short teal line from the drawer to the database right beside the rack, rack and line in one camera move; the VIDEOS table unfolds where it ends, its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              7.6,
+              "On \"language\": the teal line fades, the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+              {
+                "part": "p3206"
+              }
+            ],
+            [
+              12.2,
+              "On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+              {
+                "part": "p3203"
+              }
+            ],
+            [
+              15.1,
+              "On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              17.7,
+              "On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              20.2,
+              "On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              22.9,
+              "On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them.",
+              {
+                "part": "p3208"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 233,
+      "parent": 232,
+      "at": 1795434563569,
+      "author": "creator",
+      "note": "From the chat: Comment 947: no teal line from the server; radio waves reach the devices and deliveries fly.",
+      "scenes": [
+        "ships-as-text"
+      ],
+      "changes": [
+        {
+          "scene": "ships-as-text",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"translated\": the compiled floors (C up to MANAGED) ring on the stack; on \"code\" one strip of eight machine cells (blue and black) rides the dotted line from the rack into the phone.",
+            "6.1s On \"Open\": the camera turns to the server, the laptop and the TV; the laptop's browser lights.",
+            "8.8s On \"arrives\": a teal signal runs the dotted line from the server into the laptop; the JavaScript card slides out from the laptop and types its four lines of plain text.",
+            "13.0s On \"reads\": line 2 (count.textContent = likes + 1) is the running line and the laptop's like count rolls 41 → 42; on \"it\" the fetch line runs and the like's orange dot leaves the laptop along the line to the server.",
+            "17.3s On \"That's\": the same script rides a line from the server to each in turn: the phone on \"phone\", the laptop on \"laptop\", the TV (a wide screen on a low stand) on \"TV\"; each lights the same page."
+          ],
+          "after": [
+            "0.0s On \"translated\": the compiled floors (C up to MANAGED) ring on the stack; light teal radio waves start running from the server to the phone; on \"code\" a dark MACHINE CODE slip flies on an arc from the rack into the phone.",
+            "6.1s On \"Open\": the camera turns to the server, the laptop and the TV; the laptop's browser lights.",
+            "8.8s On \"rules\" radio waves also run from the server to the laptop. On \"arrives\": the page flies from the server into the laptop's screen as a JavaScript slip; the JavaScript card slides out from the laptop and types its four lines of plain text.",
+            "13.0s On \"reads\": line 2 (count.textContent = likes + 1) is the running line and the laptop's like count rolls 41 → 42; on \"it\" the fetch line runs and the like's orange dot flies on an arc from the laptop to the server.",
+            "17.3s On \"That's\": radio waves reach the TV too; the same script slip flies from the server to each in turn: the phone on \"phone\", the laptop on \"laptop\", the TV (a wide screen on a low stand) on \"TV\". No lines on the paper."
+          ]
+        },
+        {
+          "scene": "ships-as-text",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"translated\": the compiled floors (C up to MANAGED) ring on the stack; on \"code\" one strip of eight machine cells (blue and black) rides the dotted line from the rack into the phone."
+            ],
+            [
+              6.107,
+              "On \"Open\": the camera turns to the server, the laptop and the TV; the laptop's browser lights."
+            ],
+            [
+              8.766,
+              "On \"arrives\": a teal signal runs the dotted line from the server into the laptop; the JavaScript card slides out from the laptop and types its four lines of plain text."
+            ],
+            [
+              12.971,
+              "On \"reads\": line 2 (count.textContent = likes + 1) is the running line and the laptop's like count rolls 41 → 42; on \"it\" the fetch line runs and the like's orange dot leaves the laptop along the line to the server."
+            ],
+            [
+              17.287,
+              "On \"That's\": the same script rides a line from the server to each in turn: the phone on \"phone\", the laptop on \"laptop\", the TV (a wide screen on a low stand) on \"TV\"; each lights the same page."
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"translated\": the compiled floors (C up to MANAGED) ring on the stack; light teal radio waves start running from the server to the phone; on \"code\" a dark MACHINE CODE slip flies on an arc from the rack into the phone."
+            ],
+            [
+              6.1,
+              "On \"Open\": the camera turns to the server, the laptop and the TV; the laptop's browser lights."
+            ],
+            [
+              8.8,
+              "On \"rules\" radio waves also run from the server to the laptop. On \"arrives\": the page flies from the server into the laptop's screen as a JavaScript slip; the JavaScript card slides out from the laptop and types its four lines of plain text."
+            ],
+            [
+              13,
+              "On \"reads\": line 2 (count.textContent = likes + 1) is the running line and the laptop's like count rolls 41 → 42; on \"it\" the fetch line runs and the like's orange dot flies on an arc from the laptop to the server."
+            ],
+            [
+              17.3,
+              "On \"That's\": radio waves reach the TV too; the same script slip flies from the server to each in turn: the phone on \"phone\", the laptop on \"laptop\", the TV (a wide screen on a low stand) on \"TV\". No lines on the paper."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 234,
+      "parent": 233,
+      "at": 1795434567272,
+      "author": "creator",
+      "note": "From the chat: Comment 947: the like and the reply fly through the air, no dotted line.",
+      "scenes": [
+        "hot-loop"
+      ],
+      "changes": [
+        {
+          "scene": "hot-loop",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"Reading\": the reading head re-reads the scroll handler, window.onscroll = () => draw(feed);, on every scroll tick; the speed dial above the card sits low.",
+            "5.5s On \"running\": the run count climbs (×10, ×1,000, ×10,000 · HOT); on \"compiles\" the line is outlined and a signal runs a gold trace from it into the MACHINE CODE strip right above it, whose cells fill; on \"code\" each run pulses through the strip as the needle swings to FAST.",
+            "11.2s On \"And\": the event loop: ONE RUNNER on its loop and a queue of task cards beside it (SCROLL, TAP, SCROLL).",
+            "13.9s On \"fires\": the fetch line runs, the runner takes TAP and the like's orange dot leaves the laptop along the dotted line to the server; on \"goes\", while the dot is still on its way, the runner takes the next SCROLL.",
+            "19.4s On \"reply\": a teal signal runs back from the server to the laptop; a REPLY card joins the end of the queue and the runner takes it in its turn; the laptop's page settles (a soft glow) and the running line goes off."
+          ],
+          "after": [
+            "0.0s On \"Reading\": the reading head re-reads the scroll handler, window.onscroll = () => draw(feed);, on every scroll tick; the speed dial above the card sits low.",
+            "5.5s On \"running\": the run count climbs (×10, ×1,000, ×10,000 · HOT); on \"compiles\" the line is outlined and a signal runs a gold trace from it into the MACHINE CODE strip right above it, whose cells fill; on \"code\" each run pulses through the strip as the needle swings to FAST.",
+            "11.2s On \"And\": the event loop: ONE RUNNER on its loop and a queue of task cards beside it (SCROLL, TAP, SCROLL).",
+            "13.9s On \"fires\": the fetch line runs, the runner takes TAP and the like's orange dot flies on an arc from the laptop to the server; on \"goes\", while the dot is still in the air, the runner takes the next SCROLL.",
+            "19.4s On \"reply\": a teal signal flies back from the server to the laptop; a REPLY card joins the end of the queue and the runner takes it in its turn; the laptop's page settles (a soft glow) and the running line goes off."
+          ]
+        },
+        {
+          "scene": "hot-loop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"Reading\": the reading head re-reads the scroll handler, window.onscroll = () => draw(feed);, on every scroll tick; the speed dial above the card sits low."
+            ],
+            [
+              5.509,
+              "On \"running\": the run count climbs (×10, ×1,000, ×10,000 · HOT); on \"compiles\" the line is outlined and a signal runs a gold trace from it into the MACHINE CODE strip right above it, whose cells fill; on \"code\" each run pulses through the strip as the needle swings to FAST."
+            ],
+            [
+              11.215,
+              "On \"And\": the event loop: ONE RUNNER on its loop and a queue of task cards beside it (SCROLL, TAP, SCROLL)."
+            ],
+            [
+              13.944,
+              "On \"fires\": the fetch line runs, the runner takes TAP and the like's orange dot leaves the laptop along the dotted line to the server; on \"goes\", while the dot is still on its way, the runner takes the next SCROLL."
+            ],
+            [
+              19.401,
+              "On \"reply\": a teal signal runs back from the server to the laptop; a REPLY card joins the end of the queue and the runner takes it in its turn; the laptop's page settles (a soft glow) and the running line goes off."
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"Reading\": the reading head re-reads the scroll handler, window.onscroll = () => draw(feed);, on every scroll tick; the speed dial above the card sits low."
+            ],
+            [
+              5.5,
+              "On \"running\": the run count climbs (×10, ×1,000, ×10,000 · HOT); on \"compiles\" the line is outlined and a signal runs a gold trace from it into the MACHINE CODE strip right above it, whose cells fill; on \"code\" each run pulses through the strip as the needle swings to FAST."
+            ],
+            [
+              11.2,
+              "On \"And\": the event loop: ONE RUNNER on its loop and a queue of task cards beside it (SCROLL, TAP, SCROLL)."
+            ],
+            [
+              13.9,
+              "On \"fires\": the fetch line runs, the runner takes TAP and the like's orange dot flies on an arc from the laptop to the server; on \"goes\", while the dot is still in the air, the runner takes the next SCROLL."
+            ],
+            [
+              19.4,
+              "On \"reply\": a teal signal flies back from the server to the laptop; a REPLY card joins the end of the queue and the runner takes it in its turn; the laptop's page settles (a soft glow) and the running line goes off."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 235,
+      "parent": 234,
+      "at": 1795434570483,
+      "author": "creator",
+      "note": "From the chat: Comment 947: the shipped JavaScript flies to the laptop, no dotted line.",
+      "scenes": [
+        "four-eleven"
+      ],
+      "changes": [
+        {
+          "scene": "four-eleven",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"check\": the JS card's first line, let likes = \"41\";, runs; nothing complains; on \"runs\" the marker goes off.",
+            "6.2s On \"accidentally\": the quote marks light (string); line 2 stays unmarked until \"forty-one\", when it runs; on \"becomes\" the margin shows \"411\" and the laptop's like count reads 411, red, its pill blinking slowly.",
+            "12.2s On \"TypeScript\": the TS card slides in: let likes: number = \"41\"; a red squiggle and the message Type 'string' is not assignable to type 'number'. On \"write\" it is fixed to 41: 0 errors.",
+            "16.0s On \"erased\": the : number label lifts off the line as a piece and leaves through the top of the frame, leaving plain JavaScript; on \"ships\" the stripped line rides a dotted line from the TS card into the laptop, and its count goes back to 42."
+          ],
+          "after": [
+            "0.0s On \"check\": the JS card's first line, let likes = \"41\";, runs; nothing complains; on \"runs\" the marker goes off.",
+            "6.2s On \"accidentally\": the quote marks light (string); line 2 stays unmarked until \"forty-one\", when it runs; on \"becomes\" the margin shows \"411\" and the laptop's like count reads 411, red, its pill blinking slowly.",
+            "12.2s On \"TypeScript\": the TS card slides in: let likes: number = \"41\"; a red squiggle and the message Type 'string' is not assignable to type 'number'. On \"write\" it is fixed to 41: 0 errors.",
+            "16.0s On \"erased\": the : number label lifts off the line as a piece and leaves through the top of the frame, leaving plain JavaScript; on \"ships\" the stripped line flies as a slip from the TS card into the laptop's screen, and its count goes back to 42."
+          ]
+        },
+        {
+          "scene": "four-eleven",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"check\": the JS card's first line, let likes = \"41\";, runs; nothing complains; on \"runs\" the marker goes off."
+            ],
+            [
+              6.216,
+              "On \"accidentally\": the quote marks light (string); line 2 stays unmarked until \"forty-one\", when it runs; on \"becomes\" the margin shows \"411\" and the laptop's like count reads 411, red, its pill blinking slowly."
+            ],
+            [
+              12.193,
+              "On \"TypeScript\": the TS card slides in: let likes: number = \"41\"; a red squiggle and the message Type 'string' is not assignable to type 'number'. On \"write\" it is fixed to 41: 0 errors."
+            ],
+            [
+              15.962,
+              "On \"erased\": the : number label lifts off the line as a piece and leaves through the top of the frame, leaving plain JavaScript; on \"ships\" the stripped line rides a dotted line from the TS card into the laptop, and its count goes back to 42."
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"check\": the JS card's first line, let likes = \"41\";, runs; nothing complains; on \"runs\" the marker goes off."
+            ],
+            [
+              6.2,
+              "On \"accidentally\": the quote marks light (string); line 2 stays unmarked until \"forty-one\", when it runs; on \"becomes\" the margin shows \"411\" and the laptop's like count reads 411, red, its pill blinking slowly."
+            ],
+            [
+              12.2,
+              "On \"TypeScript\": the TS card slides in: let likes: number = \"41\"; a red squiggle and the message Type 'string' is not assignable to type 'number'. On \"write\" it is fixed to 41: 0 errors."
+            ],
+            [
+              16,
+              "On \"erased\": the : number label lifts off the line as a piece and leaves through the top of the frame, leaving plain JavaScript; on \"ships\" the stripped line flies as a slip from the TS card into the laptop's screen, and its count goes back to 42."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 236,
+      "parent": 235,
+      "at": 1795437789263,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "Pause for a second, and think about what actually happens when you tap \"like\" on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "[emotion:whisper] Pause for a second, and think about what actually happens when you tap \"like\" on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 237,
+      "parent": 236,
+      "at": 1795437847611,
+      "author": "creator",
+      "note": "From the chat: Creator: no teal line anywhere in the video; chapter 1's line to the server was removed from the graph, so the plan no longer describes it.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "changes": [
+        {
+          "scene": "seven-languages",
+          "field": "visuals",
+          "before": [
+            "0.0s From the end of scene 1 the like card (thumb, count, dislike) lights coral round its edge, and a line sweeps up the phone: behind it the screen and parts go to ink wireframe. On \"forty-two.\" 41 → 42; the phone sweeps back before \"Underneath,\".",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.5s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.9s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.8s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.3s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer.",
+            "17.3s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.9s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ],
+          "after": [
+            "0.0s From the end of scene 1 the like card (thumb, count, dislike) lights coral round its edge, and a line sweeps up the phone: behind it the screen and parts go to ink wireframe. On \"forty-two.\" 41 → 42; the phone sweeps back before \"Underneath,\".",
+            "4.0s On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+            "10.5s On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there.",
+            "11.9s On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC.",
+            "14.8s On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot.",
+            "15.3s On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange radio arcs fan out from the modem toward the stack; on \"radio,\" the like reaches the rack by air: no line on the paper.",
+            "17.3s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front.",
+            "20.9s On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC."
+          ]
+        },
+        {
+          "scene": "seven-languages",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "From the end of scene 1 the like card (thumb, count, dislike) lights coral round its edge, and a line sweeps up the phone: behind it the screen and parts go to ink wireframe. On \"forty-two.\" 41 → 42; the phone sweeps back before \"Underneath,\".",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4.023,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.526,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.948,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.792,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.301,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange arcs fan out from the modem, aimed down toward the stack, each landing on the paper; on \"radio,\" the teal line runs from where they land along the paper to the top drawer."
+            ],
+            [
+              17.333,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.889,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "From the end of scene 1 the like card (thumb, count, dislike) lights coral round its edge, and a line sweeps up the phone: behind it the screen and parts go to ink wireframe. On \"forty-two.\" 41 → 42; the phone sweeps back before \"Underneath,\".",
+              {
+                "part": "p0206"
+              }
+            ],
+            [
+              4,
+              "On \"Underneath,\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper. The camera pulls back and lowers to see every face. No heading on screen.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              10.5,
+              "On \"Swift\": The display gets its Swift tag, its leader ending on the like button, where the coral dot from the tap is still lit. On \"screen,\" the dot swells once, one soft pulse, so the like visibly starts there."
+            ],
+            [
+              11.9,
+              "On \"C\": The lit dot sinks into the glass as the like's line takes over: one bright coral dot, big enough to read in a 400 px frame, runs straight into the SoC and shrinks away there; orange pulses run out along the board's traces. Tag C at the SoC."
+            ],
+            [
+              14.8,
+              "On \"assembly,\": The dot runs on, straight, to the 5G modem on the back layer and shrinks away; orange pulses run out along the back. Tag Assembly on the modem. The data centre already stands far right, out of shot."
+            ],
+            [
+              15.3,
+              "On \"driving\": The camera pulls wide until the server stack is in frame; on \"wireless\" three orange radio arcs fan out from the modem toward the stack; on \"radio,\" the like reaches the rack by air: no line on the paper."
+            ],
+            [
+              17.3,
+              "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights on its own word. The three tags stand in a column left of the rack, a tag height apart, each leader ending on its own unit's front."
+            ],
+            [
+              20.9,
+              "On \"Yet\": the lines fade and the units slide back; all six tags stay. On \"chip\" the phone's layers and the board turn see-through, all but the SoC, which stands alone, black; on \"can't\" the tags go grey together; after \"them\" they clear and the camera dives onto the SoC.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 238,
+      "parent": 237,
+      "at": 1795437851952,
+      "author": "creator",
+      "note": "From the chat: Creator: no teal line anywhere in the video; the like's dot now hops from the drawer to the table on an arc with no line.",
+      "scenes": [
+        "say-what"
+      ],
+      "changes": [
+        {
+          "scene": "say-what",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"data centre\": at the rack, its middle (SQL) drawer slides out glowing teal.",
+            "3.7s On \"where\": the like's dot runs a short teal line from the drawer to the database right beside the rack, rack and line in one camera move; the VIDEOS table unfolds where it ends, its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+            "7.6s On \"language\": the teal line fades, the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+            "12.2s On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+            "15.1s On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+            "17.7s On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+            "20.2s On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+            "22.9s On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them."
+          ],
+          "after": [
+            "0.0s On \"data centre\": at the rack, its middle (SQL) drawer slides out glowing teal.",
+            "3.7s On \"where\": the like's dot hops on an arc from the drawer to the database right beside the rack, no line behind it, rack and table in one camera move; the VIDEOS table unfolds where it lands, its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+            "7.6s On \"language\": the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+            "12.2s On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+            "15.1s On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+            "17.7s On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+            "20.2s On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+            "22.9s On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them."
+          ]
+        },
+        {
+          "scene": "say-what",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"data centre\": at the rack, its middle (SQL) drawer slides out glowing teal.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              3.727,
+              "On \"where\": the like's dot runs a short teal line from the drawer to the database right beside the rack, rack and line in one camera move; the VIDEOS table unfolds where it ends, its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              7.634,
+              "On \"language\": the teal line fades, the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+              {
+                "part": "p3206"
+              }
+            ],
+            [
+              12.19,
+              "On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+              {
+                "part": "p3203"
+              }
+            ],
+            [
+              15.149,
+              "On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              17.658,
+              "On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              20.168,
+              "On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              22.857,
+              "On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them.",
+              {
+                "part": "p3208"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"data centre\": at the rack, its middle (SQL) drawer slides out glowing teal.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              3.7,
+              "On \"where\": the like's dot hops on an arc from the drawer to the database right beside the rack, no line behind it, rack and table in one camera move; the VIDEOS table unfolds where it lands, its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              7.6,
+              "On \"language\": the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+              {
+                "part": "p3206"
+              }
+            ],
+            [
+              12.2,
+              "On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+              {
+                "part": "p3203"
+              }
+            ],
+            [
+              15.1,
+              "On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              17.7,
+              "On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              20.2,
+              "On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              22.9,
+              "On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them.",
+              {
+                "part": "p3208"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 239,
+      "parent": 238,
+      "at": 1795437856957,
+      "author": "creator",
+      "note": "From the chat: Creator: no teal line anywhere in the video; the GPU field stands by the rack with no line to it.",
+      "scenes": [
+        "all-at-once"
+      ],
+      "changes": [
+        {
+          "scene": "all-at-once",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"So\": The dark block beside the chip lights: a grid of tiny identical cores, a wave across them; the GPU tag.",
+            "7.3s On \"Drawing\": Four stations draw out on the paper, from the phone to the pixel grid.",
+            "9.6s On \"The\": Station 1: `drawPrimitives(.triangle, …)`; the thumb leaves the app as twelve triangles.",
+            "12.6s On \"One\": Station 2: the corners move to their places inside the screen's outline.",
+            "16.0s On \"the\": Station 3: the triangles break into pixel squares; the pixels they cover are marked on the grid.",
+            "19.4s On \"and\": Station 4: the shader card. A copy of it lands on every tiny core at once; three pixels show their own `uv` and the colour it gives. The whole frame is set in one beat.",
+            "22.9s On \"No\": Scene 37's loop beside it, its two `for` lines struck; the Metal and CUDA tags.",
+            "29.0s On \"That's\": The ring grows frame by frame as `r` steps; every tick of the frame strip is green.",
+            "31.4s On \"and\": At the black rack, on a teal line, GPUS × 10,000 over eight of VIDEOS × 1,000,000 under the CUDA line. On \"score\" every tile fires and every score lands at once.",
+            "33.9s On \"pick\": The best, 0.91, lifts out toward the viewer as UP NEXT and holds; then the camera goes to the stack and the GPU card stands beside it."
+          ],
+          "after": [
+            "0.0s On \"So\": The dark block beside the chip lights: a grid of tiny identical cores, a wave across them; the GPU tag.",
+            "7.3s On \"Drawing\": Four stations draw out on the paper, from the phone to the pixel grid.",
+            "9.6s On \"The\": Station 1: `drawPrimitives(.triangle, …)`; the thumb leaves the app as twelve triangles.",
+            "12.6s On \"One\": Station 2: the corners move to their places inside the screen's outline.",
+            "16.0s On \"the\": Station 3: the triangles break into pixel squares; the pixels they cover are marked on the grid.",
+            "19.4s On \"and\": Station 4: the shader card. A copy of it lands on every tiny core at once; three pixels show their own `uv` and the colour it gives. The whole frame is set in one beat.",
+            "22.9s On \"No\": Scene 37's loop beside it, its two `for` lines struck; the Metal and CUDA tags.",
+            "29.0s On \"That's\": The ring grows frame by frame as `r` steps; every tick of the frame strip is green.",
+            "31.4s On \"and\": By the black rack, GPUS × 10,000 over eight of VIDEOS × 1,000,000 under the CUDA line (no line on the paper). On \"score\" every tile fires and every score lands at once.",
+            "33.9s On \"pick\": The best, 0.91, lifts out toward the viewer as UP NEXT and holds; then the camera goes to the stack and the GPU card stands beside it."
+          ]
+        },
+        {
+          "scene": "all-at-once",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"So\": The dark block beside the chip lights: a grid of tiny identical cores, a wave across them; the GPU tag.",
+              {
+                "part": "p3801"
+              }
+            ],
+            [
+              7.265,
+              "On \"Drawing\": Four stations draw out on the paper, from the phone to the pixel grid.",
+              {
+                "part": "p3805"
+              }
+            ],
+            [
+              9.564,
+              "On \"The\": Station 1: `drawPrimitives(.triangle, …)`; the thumb leaves the app as twelve triangles.",
+              {
+                "part": "p3806"
+              }
+            ],
+            [
+              12.563,
+              "On \"One\": Station 2: the corners move to their places inside the screen's outline.",
+              {
+                "part": "p3807"
+              }
+            ],
+            [
+              15.959,
+              "On \"the\": Station 3: the triangles break into pixel squares; the pixels they cover are marked on the grid.",
+              {
+                "part": "p3807"
+              }
+            ],
+            [
+              19.354,
+              "On \"and\": Station 4: the shader card. A copy of it lands on every tiny core at once; three pixels show their own `uv` and the colour it gives. The whole frame is set in one beat.",
+              {
+                "part": "p3807"
+              }
+            ],
+            [
+              22.93,
+              "On \"No\": Scene 37's loop beside it, its two `for` lines struck; the Metal and CUDA tags.",
+              {
+                "part": "p3808"
+              }
+            ],
+            [
+              28.951,
+              "On \"That's\": The ring grows frame by frame as `r` steps; every tick of the frame strip is green.",
+              {
+                "part": "p3809"
+              }
+            ],
+            [
+              31.435,
+              "On \"and\": At the black rack, on a teal line, GPUS × 10,000 over eight of VIDEOS × 1,000,000 under the CUDA line. On \"score\" every tile fires and every score lands at once.",
+              {
+                "part": "p3809"
+              }
+            ],
+            [
+              33.918,
+              "On \"pick\": The best, 0.91, lifts out toward the viewer as UP NEXT and holds; then the camera goes to the stack and the GPU card stands beside it.",
+              {
+                "part": "p3809"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"So\": The dark block beside the chip lights: a grid of tiny identical cores, a wave across them; the GPU tag.",
+              {
+                "part": "p3801"
+              }
+            ],
+            [
+              7.3,
+              "On \"Drawing\": Four stations draw out on the paper, from the phone to the pixel grid.",
+              {
+                "part": "p3805"
+              }
+            ],
+            [
+              9.6,
+              "On \"The\": Station 1: `drawPrimitives(.triangle, …)`; the thumb leaves the app as twelve triangles.",
+              {
+                "part": "p3806"
+              }
+            ],
+            [
+              12.6,
+              "On \"One\": Station 2: the corners move to their places inside the screen's outline.",
+              {
+                "part": "p3807"
+              }
+            ],
+            [
+              16,
+              "On \"the\": Station 3: the triangles break into pixel squares; the pixels they cover are marked on the grid.",
+              {
+                "part": "p3807"
+              }
+            ],
+            [
+              19.4,
+              "On \"and\": Station 4: the shader card. A copy of it lands on every tiny core at once; three pixels show their own `uv` and the colour it gives. The whole frame is set in one beat.",
+              {
+                "part": "p3807"
+              }
+            ],
+            [
+              22.9,
+              "On \"No\": Scene 37's loop beside it, its two `for` lines struck; the Metal and CUDA tags.",
+              {
+                "part": "p3808"
+              }
+            ],
+            [
+              29,
+              "On \"That's\": The ring grows frame by frame as `r` steps; every tick of the frame strip is green.",
+              {
+                "part": "p3809"
+              }
+            ],
+            [
+              31.4,
+              "On \"and\": By the black rack, GPUS × 10,000 over eight of VIDEOS × 1,000,000 under the CUDA line (no line on the paper). On \"score\" every tile fires and every score lands at once.",
+              {
+                "part": "p3809"
+              }
+            ],
+            [
+              33.9,
+              "On \"pick\": The best, 0.91, lifts out toward the viewer as UP NEXT and holds; then the camera goes to the stack and the GPU card stands beside it.",
+              {
+                "part": "p3809"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 240,
+      "parent": 239,
+      "at": 1795439023084,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "the-tap-again"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap-again",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p3906",
+              "say": "Watch that tap one last time, with the code that runs."
+            },
+            {
+              "id": "p3907",
+              "say": "Swift hears the tap, redraws the button and bumps the count."
+            },
+            {
+              "id": "p3908",
+              "say": "C++ packs your like into a network request and hands it to the system, where C and a few lines of assembly push it, byte by byte, into the wireless radio."
+            },
+            {
+              "id": "p3909",
+              "say": "On the far side, Go takes the request and routes it."
+            },
+            {
+              "id": "p3910",
+              "say": "SQL locks the row and saves it."
+            },
+            {
+              "id": "p3911",
+              "say": "Python steers the model, and a GPU scores a million videos to pick what you watch next."
+            },
+            {
+              "id": "p3912",
+              "say": "All in a tenth of a second."
+            }
+          ],
+          "after": [
+            {
+              "id": "p3906",
+              "say": "Watch that tap one last time, with the code that runs."
+            },
+            {
+              "id": "p3907",
+              "say": "Swift hears the tap, redraws the button and bumps the count."
+            },
+            {
+              "id": "p3908",
+              "say": "C++ packs your like into a network request and hands it to the system, where C and a few lines of assembly push it, \"byte\" by \"byte\", into the wireless radio."
+            },
+            {
+              "id": "p3909",
+              "say": "On the far side, Go takes the request and routes it."
+            },
+            {
+              "id": "p3910",
+              "say": "SQL locks the row and saves it."
+            },
+            {
+              "id": "p3911",
+              "say": "Python steers the model, and a GPU scores a million videos to pick what you watch next."
+            },
+            {
+              "id": "p3912",
+              "say": "All in a tenth of a second."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 241,
+      "parent": 240,
+      "at": 1795439061767,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "the-tap-again"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap-again",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p3906",
+              "say": "Watch that tap one last time, with the code that runs."
+            },
+            {
+              "id": "p3907",
+              "say": "Swift hears the tap, redraws the button and bumps the count."
+            },
+            {
+              "id": "p3908",
+              "say": "C++ packs your like into a network request and hands it to the system, where C and a few lines of assembly push it, \"byte\" by \"byte\", into the wireless radio."
+            },
+            {
+              "id": "p3909",
+              "say": "On the far side, Go takes the request and routes it."
+            },
+            {
+              "id": "p3910",
+              "say": "SQL locks the row and saves it."
+            },
+            {
+              "id": "p3911",
+              "say": "Python steers the model, and a GPU scores a million videos to pick what you watch next."
+            },
+            {
+              "id": "p3912",
+              "say": "All in a tenth of a second."
+            }
+          ],
+          "after": [
+            {
+              "id": "p3906",
+              "say": "Watch that tap one last time, with the code that runs."
+            },
+            {
+              "id": "p3907",
+              "say": "Swift hears the tap, redraws the button and bumps the count."
+            },
+            {
+              "id": "p3908",
+              "say": "C++ packs your like into a network request and hands it to the system, where C and a few lines of assembly push it  \"byte\" by \"byte\", into the wireless radio."
+            },
+            {
+              "id": "p3909",
+              "say": "On the far side, Go takes the request and routes it."
+            },
+            {
+              "id": "p3910",
+              "say": "SQL locks the row and saves it."
+            },
+            {
+              "id": "p3911",
+              "say": "Python steers the model, and a GPU scores a million videos to pick what you watch next."
+            },
+            {
+              "id": "p3912",
+              "say": "All in a tenth of a second."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 242,
+      "parent": 241,
+      "at": 1795439222248,
+      "author": "creator",
+      "note": "From the chat: Comments 962 and 963: CUDA shader card beside Metal; scoring sheet in four zones with an UP NEXT slot.",
+      "scenes": [
+        "all-at-once"
+      ],
+      "changes": [
+        {
+          "scene": "all-at-once",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"So\": The dark block beside the chip lights: a grid of tiny identical cores, a wave across them; the GPU tag.",
+            "7.3s On \"Drawing\": Four stations draw out on the paper, from the phone to the pixel grid.",
+            "9.6s On \"The\": Station 1: `drawPrimitives(.triangle, …)`; the thumb leaves the app as twelve triangles.",
+            "12.6s On \"One\": Station 2: the corners move to their places inside the screen's outline.",
+            "16.0s On \"the\": Station 3: the triangles break into pixel squares; the pixels they cover are marked on the grid.",
+            "19.4s On \"and\": Station 4: the shader card. A copy of it lands on every tiny core at once; three pixels show their own `uv` and the colour it gives. The whole frame is set in one beat.",
+            "22.9s On \"No\": Scene 37's loop beside it, its two `for` lines struck; the Metal and CUDA tags.",
+            "29.0s On \"That's\": The ring grows frame by frame as `r` steps; every tick of the frame strip is green.",
+            "31.4s On \"and\": By the black rack, GPUS × 10,000 over eight of VIDEOS × 1,000,000 under the CUDA line (no line on the paper). On \"score\" every tile fires and every score lands at once.",
+            "33.9s On \"pick\": The best, 0.91, lifts out toward the viewer as UP NEXT and holds; then the camera goes to the stack and the GPU card stands beside it."
+          ],
+          "after": [
+            "0.0s On \"So\": The dark block beside the chip lights: a grid of tiny identical cores, a wave across them; the GPU tag.",
+            "7.3s On \"Drawing\": Four stations draw out on the paper, from the phone to the pixel grid.",
+            "9.6s On \"The\": Station 1: `drawPrimitives(.triangle, …)`; the thumb leaves the app as twelve triangles.",
+            "12.6s On \"One\": Station 2: the corners move to their places inside the screen's outline.",
+            "16.0s On \"the\": Station 3: the triangles break into pixel squares; the pixels they cover are marked on the grid.",
+            "19.4s On \"and\": Station 4: the Metal shader card. A copy lands on every tiny core at once; two pixels show their x, y and the colour it gives.",
+            "22.9s On \"No\": Scene 37's loop, its two `for` lines struck. On \"written\" it slides away and the same shader in CUDA slides in under the Metal card, so \"Metal or CUDA\" shows both.",
+            "29.0s On \"That's\": the thumb fills coral from the tap; every tick of the frame strip is green.",
+            "31.4s On \"and\": by the rack, one sheet in four zones: GPUS × 10,000, YOU (your taste), VIDEOS × 1,000,000, UP NEXT. On \"score\" the GPUs' cores shimmer, a coral pulse drops into every video at once and every match bar rises.",
+            "33.9s On \"pick\": the best, 0.91, slides down into the UP NEXT slot and floats there; then the camera goes to the stack and the GPU card stands beside it."
+          ]
+        },
+        {
+          "scene": "all-at-once",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"So\": The dark block beside the chip lights: a grid of tiny identical cores, a wave across them; the GPU tag.",
+              {
+                "part": "p3801"
+              }
+            ],
+            [
+              7.265,
+              "On \"Drawing\": Four stations draw out on the paper, from the phone to the pixel grid.",
+              {
+                "part": "p3805"
+              }
+            ],
+            [
+              9.564,
+              "On \"The\": Station 1: `drawPrimitives(.triangle, …)`; the thumb leaves the app as twelve triangles.",
+              {
+                "part": "p3806"
+              }
+            ],
+            [
+              12.563,
+              "On \"One\": Station 2: the corners move to their places inside the screen's outline.",
+              {
+                "part": "p3807"
+              }
+            ],
+            [
+              15.959,
+              "On \"the\": Station 3: the triangles break into pixel squares; the pixels they cover are marked on the grid.",
+              {
+                "part": "p3807"
+              }
+            ],
+            [
+              19.354,
+              "On \"and\": Station 4: the shader card. A copy of it lands on every tiny core at once; three pixels show their own `uv` and the colour it gives. The whole frame is set in one beat.",
+              {
+                "part": "p3807"
+              }
+            ],
+            [
+              22.93,
+              "On \"No\": Scene 37's loop beside it, its two `for` lines struck; the Metal and CUDA tags.",
+              {
+                "part": "p3808"
+              }
+            ],
+            [
+              28.951,
+              "On \"That's\": The ring grows frame by frame as `r` steps; every tick of the frame strip is green.",
+              {
+                "part": "p3809"
+              }
+            ],
+            [
+              31.435,
+              "On \"and\": By the black rack, GPUS × 10,000 over eight of VIDEOS × 1,000,000 under the CUDA line (no line on the paper). On \"score\" every tile fires and every score lands at once.",
+              {
+                "part": "p3809"
+              }
+            ],
+            [
+              33.918,
+              "On \"pick\": The best, 0.91, lifts out toward the viewer as UP NEXT and holds; then the camera goes to the stack and the GPU card stands beside it.",
+              {
+                "part": "p3809"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"So\": The dark block beside the chip lights: a grid of tiny identical cores, a wave across them; the GPU tag."
+            ],
+            [
+              7.3,
+              "On \"Drawing\": Four stations draw out on the paper, from the phone to the pixel grid."
+            ],
+            [
+              9.6,
+              "On \"The\": Station 1: `drawPrimitives(.triangle, …)`; the thumb leaves the app as twelve triangles."
+            ],
+            [
+              12.6,
+              "On \"One\": Station 2: the corners move to their places inside the screen's outline."
+            ],
+            [
+              16,
+              "On \"the\": Station 3: the triangles break into pixel squares; the pixels they cover are marked on the grid."
+            ],
+            [
+              19.4,
+              "On \"and\": Station 4: the Metal shader card. A copy lands on every tiny core at once; two pixels show their x, y and the colour it gives."
+            ],
+            [
+              22.9,
+              "On \"No\": Scene 37's loop, its two `for` lines struck. On \"written\" it slides away and the same shader in CUDA slides in under the Metal card, so \"Metal or CUDA\" shows both."
+            ],
+            [
+              29,
+              "On \"That's\": the thumb fills coral from the tap; every tick of the frame strip is green."
+            ],
+            [
+              31.4,
+              "On \"and\": by the rack, one sheet in four zones: GPUS × 10,000, YOU (your taste), VIDEOS × 1,000,000, UP NEXT. On \"score\" the GPUs' cores shimmer, a coral pulse drops into every video at once and every match bar rises."
+            ],
+            [
+              33.9,
+              "On \"pick\": the best, 0.91, slides down into the UP NEXT slot and floats there; then the camera goes to the stack and the GPU card stands beside it."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 243,
+      "parent": 242,
+      "at": 1795440099090,
+      "author": "creator",
+      "note": "From the chat: Comment 950: the like reaches the rack by radio arcs from the phone and the camera goes straight to the table; no dot hop.",
+      "scenes": [
+        "say-what"
+      ],
+      "changes": [
+        {
+          "scene": "say-what",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"data centre\": at the rack, its middle (SQL) drawer slides out glowing teal.",
+            "3.7s On \"where\": the like's dot hops on an arc from the drawer to the database right beside the rack, no line behind it, rack and table in one camera move; the VIDEOS table unfolds where it lands, its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+            "7.6s On \"language\": the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+            "12.2s On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+            "15.1s On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+            "17.7s On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+            "20.2s On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+            "22.9s On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them."
+          ],
+          "after": [
+            "0.0s On \"like\": orange radio arcs open from the phone on the stack toward the server rack; the browser chapter's teal waves fade. On \"data centre\": the rack's middle (SQL) drawer slides out glowing teal.",
+            "3.7s On \"where\": the camera goes straight on from the rack to the VIDEOS table (one 1.5 s move, no dot); the table opens on \"permanently recorded\", its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+            "7.6s On \"language\": the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+            "12.2s On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+            "15.1s On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+            "17.7s On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+            "20.2s On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+            "22.9s On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them."
+          ]
+        },
+        {
+          "scene": "say-what",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"data centre\": at the rack, its middle (SQL) drawer slides out glowing teal.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              3.727,
+              "On \"where\": the like's dot hops on an arc from the drawer to the database right beside the rack, no line behind it, rack and table in one camera move; the VIDEOS table unfolds where it lands, its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              7.634,
+              "On \"language\": the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+              {
+                "part": "p3206"
+              }
+            ],
+            [
+              12.19,
+              "On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+              {
+                "part": "p3203"
+              }
+            ],
+            [
+              15.149,
+              "On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              17.658,
+              "On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              20.168,
+              "On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              22.857,
+              "On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them.",
+              {
+                "part": "p3208"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"like\": orange radio arcs open from the phone on the stack toward the server rack; the browser chapter's teal waves fade. On \"data centre\": the rack's middle (SQL) drawer slides out glowing teal.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              3.7,
+              "On \"where\": the camera goes straight on from the rack to the VIDEOS table (one 1.5 s move, no dot); the table opens on \"permanently recorded\", its count climbing to 800,000,000 on \"eight hundred million\", framed large.",
+              {
+                "part": "p3205"
+              }
+            ],
+            [
+              7.6,
+              "On \"language\": the drawer slides back; the camera widens to the SQL card, empty, beside the table.",
+              {
+                "part": "p3206"
+              }
+            ],
+            [
+              12.2,
+              "On \"You\": beside it the same job as a C loop, three lines, turns grey and slides away.",
+              {
+                "part": "p3203"
+              }
+            ],
+            [
+              15.1,
+              "On \"update\": `UPDATE videos` types and is the running line; the table's name lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              17.7,
+              "On \"set\": `SET likes = likes + 1` runs; the LIKES column lights.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              20.2,
+              "On \"where\": `WHERE id = 942;` runs; on \"nine four two\" row 942 is ringed, id cell to its 41.",
+              {
+                "part": "p3207"
+              }
+            ],
+            [
+              22.9,
+              "On \"Ask\": the SELECT lines run; row 942's ring eases off and LIKES is sorted (▼); ten made-up hits slide out under the table, each with its likes, high to low (52,410,337 first); our 41-like video is not among them.",
+              {
+                "part": "p3208"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 244,
+      "parent": 243,
+      "at": 1795440103120,
+      "author": "creator",
+      "note": "From the chat: Comments 955 and 958: the count's new look, and the stack fading so the GPU holds the eye.",
+      "scenes": [
+        "steering-wheel"
+      ],
+      "changes": [
+        {
+          "scene": "steering-wheel",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"So\": A tall C card, thirty lines scrolling, beside a notebook cell of three lines. The cell runs: a chart of likes draws under it.",
+            "7.5s On \"Second,\": The `import` line lights: a shelf of library crates slides in (NumPy, pandas, PyTorch and more by their logos), 500,000 on its end.",
+            "11.4s On \"And\": Scene 34's slow loop, and beside it one new line: `total = np.sum(likes)`.",
+            "16.3s On \"One\": The line runs: the whole list drops through the NumPy crate into a C loop underneath; Python's lane finishes level with C's.",
+            "23.3s On \"You\": The three-line cell above, the full bar below; the Python card fills on the stack.",
+            "27.1s On \"especially\": `model.train(likes)`: the work drops past the X86 chip to a dark block beside it, which takes a faint light."
+          ],
+          "after": [
+            "0.0s On \"So\": A tall C card, thirty lines scrolling, beside a notebook cell of three lines. The cell runs: a chart of likes draws under it.",
+            "7.5s On \"Second,\": The `import` line lights: a shelf of library crates slides in (NumPy, pandas, PyTorch and more by their logos), 500,000 LIBRARIES in light type on the shelf's end.",
+            "11.4s On \"And\": Scene 34's slow loop, and beside it one new line: `total = np.sum(likes)`.",
+            "16.3s On \"One\": The line runs: the whole list drops through the NumPy crate into a C loop underneath; Python's lane finishes level with C's.",
+            "23.3s On \"You\": The three-line cell above, the full bar below; the Python card fills on the stack.",
+            "27.1s On \"hands\": the GPU tower lights; every other floor, the board and the phone ease to see-through, so only the GPU stays solid."
+          ]
+        },
+        {
+          "scene": "steering-wheel",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"So\": A tall C card, thirty lines scrolling, beside a notebook cell of three lines. The cell runs: a chart of likes draws under it.",
+              {
+                "part": "p3601"
+              }
+            ],
+            [
+              7.523,
+              "On \"Second,\": The `import` line lights: a shelf of library crates slides in (NumPy, pandas, PyTorch and more by their logos), 500,000 on its end.",
+              {
+                "part": "p3606"
+              }
+            ],
+            [
+              11.415,
+              "On \"And\": Scene 34's slow loop, and beside it one new line: `total = np.sum(likes)`.",
+              {
+                "part": "p3607"
+              }
+            ],
+            [
+              16.347,
+              "On \"One\": The line runs: the whole list drops through the NumPy crate into a C loop underneath; Python's lane finishes level with C's.",
+              {
+                "part": "p3608"
+              }
+            ],
+            [
+              23.255,
+              "On \"You\": The three-line cell above, the full bar below; the Python card fills on the stack.",
+              {
+                "part": "p3609"
+              }
+            ],
+            [
+              27.064,
+              "On \"especially\": `model.train(likes)`: the work drops past the X86 chip to a dark block beside it, which takes a faint light.",
+              {
+                "part": "p3609"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"So\": A tall C card, thirty lines scrolling, beside a notebook cell of three lines. The cell runs: a chart of likes draws under it.",
+              {
+                "part": "p3601"
+              }
+            ],
+            [
+              7.5,
+              "On \"Second,\": The `import` line lights: a shelf of library crates slides in (NumPy, pandas, PyTorch and more by their logos), 500,000 LIBRARIES in light type on the shelf's end.",
+              {
+                "part": "p3606"
+              }
+            ],
+            [
+              11.4,
+              "On \"And\": Scene 34's slow loop, and beside it one new line: `total = np.sum(likes)`.",
+              {
+                "part": "p3607"
+              }
+            ],
+            [
+              16.3,
+              "On \"One\": The line runs: the whole list drops through the NumPy crate into a C loop underneath; Python's lane finishes level with C's.",
+              {
+                "part": "p3608"
+              }
+            ],
+            [
+              23.3,
+              "On \"You\": The three-line cell above, the full bar below; the Python card fills on the stack.",
+              {
+                "part": "p3609"
+              }
+            ],
+            [
+              27.1,
+              "On \"hands\": the GPU tower lights; every other floor, the board and the phone ease to see-through, so only the GPU stays solid.",
+              {
+                "part": "p3609"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "steering-wheel",
+          "field": "onScreen",
+          "before": [
+            "import pandas as pd",
+            "likes = pd.read_csv(\"likes.csv\")",
+            "likes.groupby(\"video\").size().plot()"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 245,
+      "parent": 244,
+      "at": 1795440106314,
+      "author": "creator",
+      "note": "From the chat: Comments 953 and 954: the address note is taken out; the USED BY row carries \"how many notes point to it\".",
+      "scenes": [
+        "boxes"
+      ],
+      "changes": [
+        {
+          "scene": "boxes",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"Why\": The Python loop's last line, `total += x`, is outlined.",
+            "2.0s On \"In\": C's 41: a strip of four cells.",
+            "6.0s On \"In\": Python's 41: a crate; its lid slides off; the camera goes square over it and it opens flat: KIND int, USED BY 1, SIZE 28, VALUE 41.",
+            "15.0s On \"Just\": Five steps tick in turn beside the line; a new crate holds 42. C 1 STEP · PYTHON 30 STEPS.",
+            "23.5s On \"Every\": The loop's counter goes to turn 2 and the five steps run again, faster, and again."
+          ],
+          "after": [
+            "0.0s On \"Why\": The Python loop's last line, `total += x`, is outlined.",
+            "2.0s On \"In\": C's 41: a strip of four cells.",
+            "6.0s On \"In\": Python's 41: a crate; its lid slides off; the camera goes square over it and it opens flat: KIND int, USED BY 1, SIZE 28, VALUE 41. On \"kind\" the KIND row is outlined, on \"notes\" the USED BY row (no note drawn).",
+            "15.0s On \"Just\": Five steps tick in turn beside the line; a new crate holds 42. C 1 STEP · PYTHON 30 STEPS.",
+            "23.5s On \"Every\": The loop's counter goes to turn 2 and the five steps run again, faster, and again."
+          ]
+        },
+        {
+          "scene": "boxes",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"Why\": The Python loop's last line, `total += x`, is outlined.",
+              {
+                "part": "p3501"
+              }
+            ],
+            [
+              2.014,
+              "On \"In\": C's 41: a strip of four cells.",
+              {
+                "part": "p3502"
+              }
+            ],
+            [
+              5.989,
+              "On \"In\": Python's 41: a crate; its lid slides off; the camera goes square over it and it opens flat: KIND int, USED BY 1, SIZE 28, VALUE 41.",
+              {
+                "part": "p3503"
+              }
+            ],
+            [
+              14.967,
+              "On \"Just\": Five steps tick in turn beside the line; a new crate holds 42. C 1 STEP · PYTHON 30 STEPS.",
+              {
+                "part": "p3504"
+              }
+            ],
+            [
+              23.543,
+              "On \"Every\": The loop's counter goes to turn 2 and the five steps run again, faster, and again.",
+              {
+                "part": "p3505"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"Why\": The Python loop's last line, `total += x`, is outlined.",
+              {
+                "part": "p3501"
+              }
+            ],
+            [
+              2,
+              "On \"In\": C's 41: a strip of four cells.",
+              {
+                "part": "p3502"
+              }
+            ],
+            [
+              6,
+              "On \"In\": Python's 41: a crate; its lid slides off; the camera goes square over it and it opens flat: KIND int, USED BY 1, SIZE 28, VALUE 41. On \"kind\" the KIND row is outlined, on \"notes\" the USED BY row (no note drawn).",
+              {
+                "part": "p3503"
+              }
+            ],
+            [
+              15,
+              "On \"Just\": Five steps tick in turn beside the line; a new crate holds 42. C 1 STEP · PYTHON 30 STEPS.",
+              {
+                "part": "p3504"
+              }
+            ],
+            [
+              23.5,
+              "On \"Every\": The loop's counter goes to turn 2 and the five steps run again, faster, and again.",
+              {
+                "part": "p3505"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 246,
+      "parent": 245,
+      "at": 1795467400098,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "the-tap"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0101",
+              "say": "[emotion:whisper] Pause for a second, and think about what actually happens when you tap \"like\" on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "p0101",
+              "say": "Pause for a second, and think about what actually happens when you tap \"like\" on a video."
+            },
+            {
+              "id": "p0103",
+              "pause": "Held on the like button, the count still 41.",
+              "seconds": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

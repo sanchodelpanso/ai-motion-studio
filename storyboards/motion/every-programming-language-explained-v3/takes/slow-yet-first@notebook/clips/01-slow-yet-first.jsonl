@@ -50,7 +50,7 @@
 {"id":"tw-hiA-pre","target":"tower","verb":"drive","channel":"hiA","from":1,"to":0,"start":{"scene":"slow-yet-first","part":"p3401","word":1,"said":"brings","at":0.111},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"tw-hi5","target":"tower","verb":"drive","channel":"hi","from":6,"to":5,"start":{"after":"tw-hiA-pre","gap":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"tw-hiA","target":"tower","verb":"drive","channel":"hiA","from":0,"to":1,"start":{"scene":"slow-yet-first","part":"p3401","word":5,"said":"strangest","at":0.873},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"cam-py1","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[3060,0,2190,0,60,2800,14],"eio"]],"start":{"scene":"slow-yet-first","part":"p3401","word":6,"said":"paradox","at":1.495},"length":3.4,"by":"hand"}
+{"id":"cam-py1","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1210,0,-510,0,60,2800,14],"eio"]],"start":{"scene":"slow-yet-first","part":"p3401","word":6,"said":"paradox","at":1.495},"length":3.4,"by":"hand"}
 {"id":"cpy-on","target":"cpy","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"slow-yet-first","part":"p3404","word":0,"said":"Run","at":3.159},"length":1,"ease":"eio","by":"hand"}
 {"id":"cpy-type","target":"cpy","verb":"drive","channel":"type","from":0,"to":3,"start":{"scene":"slow-yet-first","part":"p3404","word":2,"said":"same","at":3.5},"length":1,"ease":"eio","by":"hand"}
 {"id":"pyc-on","target":"pyc","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"slow-yet-first","part":"p3404","word":3,"said":"counting","at":3.781},"length":1,"ease":"eio","by":"hand"}

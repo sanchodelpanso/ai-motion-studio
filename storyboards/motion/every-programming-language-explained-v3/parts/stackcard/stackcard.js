@@ -40,7 +40,7 @@ function build(p) {
       const srcW = sw.reduce((a, b) => a + b, 0) + dot * Math.max(0, src.length - 1);
       const bw2 = Math.min(cw - 1, Math.max(nw + gp * 1.6 + cwid, srcW) + 2 * PAD), bh2 = padY + claim.length * CL + gp * .9 + SH * 1.3 + padY, xa = (cw - bw2) / 2, ya = (cd - bh2) / 2;
       box.w = bw2; box.h = bh2;
-      tagLabel(c, xa, ya, bw2, bh2, {});
+      tagLabel(c, xa, ya, bw2, bh2, { ref: NS * 1.5 });   // (comment 957) the tag family's thin rule, not one scaled by the card's height
       const yc = ya + padY + claim.length * CL / 2;
       txt(c, name, xa + PAD, yc + NS * .03, NS, { font: 'cond', weight: 700, col: TAG_INK, base: 'middle', track: .01 });
       claim.forEach((t, i) => txt(c, t, xa + PAD + nw + gp * 1.6, ya + padY + CL * (i + .5), CS, { font: 'cond', weight: 600, col: TAG_INK, base: 'middle', track: .02 }));
@@ -56,7 +56,7 @@ function build(p) {
     const inner = Math.max(row1, mark + mw(gives, LS), mark + mw(costs, LS));
     const bw = Math.min(cw - 1, inner + 2 * PAD), bh = (gives ? 1 : .8) * (cd - 2), x0 = (cw - bw) / 2, y0 = (cd - bh) / 2;
     box.w = bw; box.h = bh;
-    tagLabel(c, x0, y0, bw, bh, {});
+    tagLabel(c, x0, y0, bw, bh, { ref: TS * 1.5 });   // (comment 957) the tag family's thin rule and corner, not ones scaled by the card's height
     // the name row
     let x = x0 + PAD; const yN = y0 + bh * (gives ? .27 : .32);
     if (hasLogo) { logo(c, id, x, yN - LH / 2, LW, LH); x += LW + PAD * .6; }
@@ -81,7 +81,7 @@ function build(p) {
   body.rotation.x = Math.PI / 2;
   const face = new THREE.Group(); face.add(body); g.add(face);
   const to = Array.isArray(p.to) && p.to.length === 3 ? new THREE.Vector3(...p.to.map(Number)) : null;
-  const U = { face, body, to, f: 0, px: Number(p.px) || 26, t: 0, seed: labelSeed(`card|${name}|${id}`) };
+  const U = { face, body, to, f: 0, px: (Number(p.px) || 26) * .85,   /* (comment 957) every stack card a bit smaller */ t: 0, seed: labelSeed(`card|${name}|${id}`) };
   if (to) {
     U.l2 = __skOver(rod([0, 0, 0], [0, 1, 0], .22, P.ink));
     U.end = __skOver(new THREE.Mesh(__shared('cRing', () => new THREE.RingGeometry(.62, 1, 28)), new THREE.MeshBasicMaterial({ color: P.batterySide })));

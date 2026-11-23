@@ -36,6 +36,11 @@
    "kind": "number",
    "default": 0,
    "about": "show only this fraction of the first logo's width, from its left (0: all of it)"
+  },
+  "dot": {
+   "kind": "number",
+   "default": 5,
+   "about": "(comment 944) the run signal's radius in frame px (5), larger where it must read on a phone"
   }
  },
  "channels": {

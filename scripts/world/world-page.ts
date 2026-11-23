@@ -313,15 +313,10 @@ async function partExport(id: string, t: number) {
 }
 
 /**
- * A take recorded for Blender (scripts/model-trip/render-take.ts): at each moment, the camera, and for each node its
- * root's world matrix, its opacity and its named parts' matrices (each relative to its parent); and once, for a node
- * drawn by code (not a model with a .blend), its model as glTF (root at identity, names kept). three.js axes.
- */
-/**
  * An instanced mesh coloured per instance (the memory list's cells) split into one instanced mesh per colour, each with
  * its material in that colour: Blender's glTF importer drops instance colours, and every cell came out white. A
  * material marked userData.glowBlue (a take that makes the bits glow) gives its blue copies that glow as emission. Each
- * copy keeps the mesh's number (userData.vis), so Blender hides them together.
+ * copy keeps the mesh's id (userData.part), so Blender hides and fades them together.
  */
 function splitByInstanceColour(root: THREE.Object3D) {
   const found: THREE.InstancedMesh[] = [];
@@ -347,22 +342,161 @@ function splitByInstanceColour(root: THREE.Object3D) {
   }
 }
 
+/**
+ * What the recorder leaves out of a code node (its glTF and its frames): a light, a camera, a point, a plain (1 px) line. A
+ * wide line (Line2) and a sprite are not left out: the glTF holds them as line segments and a plane (wireOf, billOf), and
+ * Blender draws tubes and a plane that faces the camera.
+ */
+// (a part tags what only the player's draw order shows, userData.webglOnly: the like dot's halo and glow sprite, buried under the
+// screen there, drew as a hard disc on top of it in Blender)
+const unseen = (n: THREE.Object3D) => { const x = n as unknown as Record<string, unknown>; return !!(x.isLight || x.isCamera || x.isPoints || x.isLine || (x.userData as Record<string, unknown> | undefined)?.webglOnly); };
+/** A wide line (three's Line2 / LineSegments2, a Mesh of instanced segments): Blender draws it as tubes along its segments. */
+const isWire = (n: THREE.Object3D) => { const x = n as unknown as Record<string, unknown>; return !!(x.isLine2 || x.isLineSegments2); };
+const isSprite = (n: THREE.Object3D) => !!(n as THREE.Sprite).isSprite;
+const r4 = (v: number) => Math.round((Number.isFinite(v) ? v : 0) * 1e4) / 1e4;
+/** One material as the player draws it, eight numbers pushed on `out`: opacity (0 when hidden, 1 when not transparent), colour r g b, emissive r g b, emissive intensity. */
+const pushState = (m: THREE.Material, out: number[]) => {
+  const s = m as THREE.MeshStandardMaterial, c = s.color, e = s.emissive;
+  out.push(m.visible === false ? 0 : r4(m.transparent ? m.opacity : 1),
+    c?.isColor ? r4(c.r) : 1, c?.isColor ? r4(c.g) : 1, c?.isColor ? r4(c.b) : 1,
+    e?.isColor ? r4(e.r) : 0, e?.isColor ? r4(e.g) : 0, e?.isColor ? r4(e.b) : 0, e?.isColor ? r4(s.emissiveIntensity ?? 1) : 1);
+};
+/** A material copy that may carry no reference (a part keeps objects in userData, which clone() copies through JSON). */
+const cloneMat = (x: THREE.Material) => { const u = x.userData; x.userData = {}; try { return x.clone(); } finally { x.userData = u; } };
+
+/**
+ * A wide line (Line2 / LineSegments2) as plain line segments: its instanced segments' end points, two vertices a segment, in
+ * the segments' order (a line that draws itself in shows the first n of them). The extras carry its width in mm (worldUnits)
+ * or px; Blender draws each segment as a thin tube (blender_take.py, a geometry-nodes group, `wire`).
+ */
+function wireOf(s: THREE.Mesh, pid: string) {
+  const g = s.geometry as THREE.InstancedBufferGeometry, a = g.attributes.instanceStart as THREE.InterleavedBufferAttribute, b = g.attributes.instanceEnd as THREE.InterleavedBufferAttribute;
+  const n = a?.count ?? 0, pos = new Float32Array(n * 6);
+  for (let k = 0; k < n; k++) { pos[k * 6] = a.getX(k); pos[k * 6 + 1] = a.getY(k); pos[k * 6 + 2] = a.getZ(k); pos[k * 6 + 3] = b.getX(k); pos[k * 6 + 4] = b.getY(k); pos[k * 6 + 5] = b.getZ(k); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const lm = s.material as unknown as { linewidth: number; worldUnits: boolean; color: THREE.Color };
+  const ls = new THREE.LineSegments(geo, new THREE.MeshBasicMaterial({ color: lm.color.clone(), transparent: true }) as unknown as THREE.LineBasicMaterial);
+  ls.userData = { part: pid, cast: 0, wire: { w: lm.linewidth, wu: lm.worldUnits ? 1 : 0, n } };
+  return ls;
+}
+
+/**
+ * A sprite (a quad that faces the camera, its object's scale its size) as a unit plane; Blender turns the plane to the
+ * camera each frame (a Copy Rotation constraint on the camera). Its texture, colour and opacity go as a material's do.
+ */
+function billOf(sp: THREE.Sprite, pid: string) {
+  const m = sp.material;
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: m.map, color: m.color.clone(), transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+  pl.userData = { part: pid, cast: 0, bill: { rot: m.rotation, add: m.blending === THREE.AdditiveBlending ? 1 : 0 } };
+  return pl;
+}
+
+/**
+ * A take recorded for Blender (scripts/model-trip/render-take.ts), frame by frame: the camera, and for each node its
+ * root's world matrix, its fade and its channels; and once, for a node drawn by code (not a model with a .blend), its
+ * model as glTF (root at identity).
+ *
+ * What a code node does between frames is carried by OBJECT (2026-11-23), not by name or by position in a list. Each
+ * object under its root has an id, its path of child positions ("r.3.a"), the same in every page that records a stretch
+ * of the take, whether or not the type named it (a type moves its groups without naming them: v3's phone stood and
+ * opened apart in the player and stayed lying and closed, as on its last frame, in Blender). A frame says only what changed since the
+ * node's previous frame in the page; a node's first frame in a page, and its first after it was built again, say
+ * everything and carry `rs` (what the node said before is void):
+ *   parts  object id → its local matrix
+ *   s      mesh id → 1 shown, 0 not (the chain of visible flags up to its root; a mesh not said is not there yet)
+ *   c      mesh id → 1 casts a shadow, 0 not (the player's fade turns a fading node's off under a third)
+ *   w      wide line id → how many of its segments are drawn (a line drawing itself in)
+ *   t      mesh id → one entry per material slot, as the player draws it: [opacity, r, g, b, er, eg, eb, emissive intensity]
+ * A model node (a .blend) still says its named parts, whole, each frame.
+ */
 async function recordTake(times: number[]) {
-  type Rec = { type: string; params: Record<string, unknown>; model?: string; root?: string; glb?: string; frames: { m: number[] | null; a: number; parts: Record<string, number[]>; ch: Record<string, number>; hid?: number[]; col?: Record<number, number[]> }[]; canvases?: Record<string, { i: number; url: string }[]> };
-  const nodes: Record<string, Rec> = {}, camera: { m: number[]; fov: number; ortho: number; focus?: number }[] = [];
+  type Slot = number[];
+  type Fr = { m: number[] | null; a: number; parts: Record<string, number[]>; ch: Record<string, number>; rs?: 1; s?: Record<string, 0 | 1>; c?: Record<string, 0 | 1>; w?: Record<string, number>; t?: Record<string, Slot[]>; l?: Record<string, number[]> };
+  type Rec = { type: string; params: Record<string, unknown>; model?: string; root?: string; glb?: string; gids?: string[]; used?: string[]; fps?: Record<string, string>; warn?: string[]; frames: Fr[]; canvases?: Record<string, { i: number; url: string }[]> };
+  // what a code node's recording knows in this page: the ids it has given, what it last said of each object, and what it
+  // needs for its glTF (the meshes ever shown, the ones ever see-through, a fingerprint of each mesh for the join to check)
+  type Live = { obj: THREE.Object3D; ids: WeakMap<THREE.Object3D, string>; lastM: Map<string, number[]>; lastS: Map<string, 0 | 1>; lastC: Map<string, 0 | 1>; lastW: Map<string, number>; lastT: Map<string, number[]>; lastL: Map<string, string>; used: Set<string>; faded: Set<string>; fps: Record<string, string>; best: number; bestN: number };
+  const nodes: Record<string, Rec> = {}, live = new Map<string, Live>(), camera: { m: number[]; fov: number; ortho: number; focus?: number }[] = [];
   const b64 = (u: Uint8Array) => { let s2 = ''; for (let i = 0; i < u.length; i += 0x8000) s2 += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s2); };
-  // (kept for reference: the old average, no longer used)
-  const opacity = (o: THREE.Object3D) => { let a = 0, n = 0; o.traverse(m => { const mesh = m as THREE.Mesh; if (!mesh.isMesh) return; let seen = mesh.visible; for (let p = mesh.parent; p && seen && p !== o.parent; p = p.parent) seen = p.visible; for (const x of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) { a += seen ? (x.userData.base !== undefined ? x.opacity / (x.userData.base || 1) : x.opacity) : 0; n++; } }); return n ? a / n : 0; };
-  // a mesh printed from a canvas that redraws (a page scrolling, a pencil mark going on): its canvas each time it
-  // changes, so Blender plays it as an image sequence (a canvas seen once is its first look in the glTF)
-  const canvasMeshes = (o: THREE.Object3D) => { const out: THREE.Mesh[] = []; o.traverse(n => { const m = n as THREE.Mesh; const map = m.isMesh && !Array.isArray(m.material) ? (m.material as THREE.MeshStandardMaterial).map : null; if (map && (map as THREE.CanvasTexture).isCanvasTexture) out.push(m); }); return out; };
+  const same16 = (a: number[], b: number[]) => { for (let k = 0; k < 16; k++) if (Math.abs(a[k] - b[k]) > 1e-6) return false; return true; };
+  const fpOf = (m: THREE.Object3D) => {
+    if (isSprite(m)) return 'sprite';
+    const g = (m as THREE.Mesh).geometry;
+    if (isWire(m)) return `${(g?.attributes?.instanceStart as THREE.InterleavedBufferAttribute | undefined)?.count ?? 0}w`;
+    return `${g?.attributes?.position?.count ?? 0}:${g?.index?.count ?? 0}${(m as THREE.InstancedMesh).isInstancedMesh ? 'i' : ''}`;
+  };
+  /**
+   * One code node's frame: every object under its root, said by id (what changed), into `fr`. Returns the mesh count and the
+   * meshes printed from a canvas (that redraws: a page scrolling, a pencil mark going on). An object that cannot be drawn
+   * in Blender has the id '' and is passed over.
+   */
+  const walkCode = (o: THREE.Object3D, lv: Live, fr: Fr) => {
+    let n = 0;
+    const canv: [THREE.Mesh, string][] = [], buf: number[] = [];
+    const visit = (c: THREE.Object3D, pid: string, k: number, up: boolean) => {
+      // a point lamp (the player lights the board with it): its place in the node's own space, its colour and intensity, when they change
+      if ((c as THREE.PointLight).isPointLight) {
+        const L = c as THREE.PointLight, lid = `${pid}.${k.toString(36)}`, p = new THREE.Vector3();
+        c.updateWorldMatrix(true, false); p.setFromMatrixPosition(c.matrixWorld); o.worldToLocal(p);
+        const on = up && c.visible && !(c.userData as Record<string, unknown>).webglOnly;
+        const v = [r4(on ? L.intensity : 0), r4(L.color.r), r4(L.color.g), r4(L.color.b), r4(p.x), r4(p.y), r4(p.z), r4(L.distance), r4(L.decay)], key = v.join();
+        if (lv.lastL.get(lid) !== key) { lv.lastL.set(lid, key); (fr.l ??= {})[lid] = v; }
+      }
+      let id = lv.ids.get(c);
+      if (id === undefined) {
+        if (unseen(c)) { lv.ids.set(c, ''); return; }
+        id = `${pid}.${k.toString(36)}`; lv.ids.set(c, id);
+      } else if (id === '') return;
+      const vis = up && c.visible, me = c.matrix.elements, was = lv.lastM.get(id);
+      if (!was || !same16(was, me)) { const cp = me.slice(); lv.lastM.set(id, cp); fr.parts[id] = cp; }
+      const mesh = c as THREE.Mesh;
+      if (mesh.isMesh || isSprite(c)) {
+        n++;
+        const shown = vis ? 1 : 0, cast = mesh.castShadow ? 1 : 0;
+        if (lv.lastS.get(id) !== shown) { lv.lastS.set(id, shown); (fr.s ??= {})[id] = shown; if (shown) lv.used.add(id); }
+        if (lv.lastC.get(id) !== cast) { lv.lastC.set(id, cast); (fr.c ??= {})[id] = cast; }
+        if (lv.fps[id] === undefined) lv.fps[id] = fpOf(mesh);
+        // a wide line: how many of its segments the player draws (it draws itself in, a part at a time)
+        if (isWire(c)) {
+          const g = mesh.geometry as THREE.InstancedBufferGeometry, total = (g.attributes.instanceStart as THREE.InterleavedBufferAttribute | undefined)?.count ?? 0;
+          const cnt = Math.min(total, Number.isFinite(g.instanceCount) ? g.instanceCount : total);
+          if (lv.lastW.get(id) !== cnt) { lv.lastW.set(id, cnt); (fr.w ??= {})[id] = cnt; }
+        }
+        // its materials as drawn, against what it last said (a flat list; a new one only when it changed)
+        buf.length = 0;
+        const mat = mesh.material;
+        if (Array.isArray(mat)) for (const x of mat) pushState(x, buf); else pushState(mat, buf);
+        const last = lv.lastT.get(id);
+        let diff = !last || last.length !== buf.length;
+        if (!diff) for (let q = 0; q < buf.length; q++) if (last![q] !== buf[q]) { diff = true; break; }
+        if (diff) {
+          lv.lastT.set(id, buf.slice());
+          const slots: number[][] = [];
+          for (let q = 0; q < buf.length; q += 8) { slots.push(buf.slice(q, q + 8)); if (buf[q] < .999) lv.faded.add(id); }
+          (fr.t ??= {})[id] = slots;
+        }
+        const map = !Array.isArray(mat) ? (mat as THREE.MeshStandardMaterial).map : null;
+        if (map && (map as THREE.CanvasTexture).isCanvasTexture) canv.push([mesh, id]);
+      }
+      const kids = c.children;
+      for (let j = 0; j < kids.length; j++) visit(kids[j], id, j, vis);
+    };
+    const kids = o.children;
+    for (let k = 0; k < kids.length; k++) visit(kids[k], 'r', k, true);
+    return { n, canv };
+  };
+  const hidden = (): Fr => ({ m: null, a: 0, parts: {}, ch: {} });
+  // where this page's time went (ms): the world drawn at each moment, and the walk of the code nodes' objects; read by render-take
+  const stat = { at: 0, walk: 0, glb: 0 };
   const seenVersion = new Map<THREE.Texture, number>();
   for (const [i, t] of times.entries()) {
     // how far it has got, read by render-take every 2 s while several pages record at once
     (window as unknown as { __recAt?: [number, number] }).__recAt = [i, times.length];
     await new Promise(res => setTimeout(res, 0));   // (lets that read in between frames)
+    const t0 = performance.now();
     const state = await at(t);
     r!.scene.updateMatrixWorld(true);
+    stat.at += performance.now() - t0;
     const cam = r!.camera as THREE.PerspectiveCamera & THREE.OrthographicCamera;
     // (focus: where the look's depth of field was sharp on this frame, mm along the view, when it has one)
     camera.push({ m: cam.matrixWorld.elements.slice(), fov: cam.isPerspectiveCamera ? cam.fov : 0, ortho: cam.isOrthographicCamera ? cam.top - cam.bottom : 0, ...(typeof cam.userData.focus === 'number' && { focus: cam.userData.focus }) });
@@ -373,40 +507,33 @@ async function recordTake(times: number[]) {
         // the root: what the type marks as its model's root (userData.modelRoot: the GLB's root once it has loaded)
         const root: THREE.Object3D = model ? (o.userData.modelRoot as THREE.Object3D | undefined) ?? o : o;
         let e = nodes[l.id];
-        if (!e) {
-          e = nodes[l.id] = { type: l.type, params: l.params, ...(model && { model, root: root.name }), frames: [] };
-          // each canvas-printed mesh a name of its own (a print's group and its printed face were both "print", so
-          // their motion was keyed onto one), before the glTF copy is taken
-          if (!model) canvasMeshes(o).forEach((m, k) => { m.name = `canvas-${k}`; });
-          // every other repeated name made its own (a flap tag's two rows both name their tiles flap-tile-1…: the parts
-          // map kept one row's motion, and Blender put it on the other row's tiles); parts hold their own references
-          if (!model) { const seen = new Map<string, number>(); o.traverse(n => { if (!n.name || n === o) return; const c = seen.get(n.name) ?? 0; seen.set(n.name, c + 1); if (c) n.name = `${n.name}~${c + 1}`; }); }
-        }
+        if (!e) e = nodes[l.id] = { type: l.type, params: l.params, ...(model && { model, root: root.name }), frames: [] };
         // a node that shows only later (or has gone) has a frame at every moment, hidden where it is not
-        while (e.frames.length < i) e.frames.push({ m: null, a: 0, parts: {}, ch: {} });
-        // (2026-11-20) a code node's glTF is its look on the last frame it shows in, copied once after the frames: the copy
-        // here was made again on every frame (e.glb = '' read as no glTF yet), 2.2 s a frame for the AI app's 110 nodes
-        if (!model) {
-          const own: THREE.Mesh[] = []; o.traverse(n => { if ((n as THREE.Mesh).isMesh) own.push(n as THREE.Mesh); }); (e as unknown as { meshes: THREE.Mesh[] }).meshes = own;
-          (e as unknown as { last: number }).last = i;
-        }
-        const parts: Record<string, number[]> = {};
-        root.traverse(n => { if (n === root || !n.name || !n.parent) return; parts[n.name] = n.matrix.elements.slice(); if (!n.matrixAutoUpdate) n.updateMatrix(); });
+        while (e.frames.length < i) e.frames.push(hidden());
         // its opacity is the node's own fade (what the player's fade uses), never an average over its meshes (hidden ones and
-        // clear glass dragged a solid board down to 0.65, so Blender drew it as smoked glass); which meshes are hidden now
-        const fadeA = (l as unknown as { at?: { a?: number } }).at?.a ?? 1, meshes = (e as unknown as { meshes?: THREE.Mesh[] }).meshes ?? [], hid: number[] = [];
-        meshes.forEach((mm, k) => { let seen = mm.visible; for (let p = mm.parent; p && seen && p !== o.parent; p = p.parent) seen = p.visible; if (!seen) hid.push(k); });
-        // (2026-11-20) each mesh's material colour where it changes (a status ball turning red, then sage): the glTF has
-        // one look, the last; Blender keys these as steps. A stretch's first frame says every colour, so stretches join
-        const said = ((e as unknown as { cols?: Map<number, string> }).cols ??= new Map()), col: Record<number, number[]> = {};
-        meshes.forEach((mm, k) => {
-          const c = ((Array.isArray(mm.material) ? mm.material[0] : mm.material) as THREE.MeshStandardMaterial | undefined)?.color;
-          if (!c?.isColor) return;
-          const hex = c.getHexString();
-          if (said.get(k) !== hex) { said.set(k, hex); col[k] = [c.r, c.g, c.b]; }
-        });
-        e.frames.push({ m: root.matrixWorld.elements.slice(), a: o.visible ? Math.max(0, Math.min(1, fadeA)) : 0, parts, ch: { ...(l as unknown as { ch: Record<string, number> }).ch }, hid, ...(Object.keys(col).length && { col }) });
-        if (!model) for (const m of canvasMeshes(o)) {
+        // clear glass dragged a solid board down to 0.65, so Blender drew it as smoked glass); a code node's meshes each say
+        // their own opacity as drawn (t), which has the fade in it
+        const fadeA = (l as unknown as { at?: { a?: number } }).at?.a ?? 1;
+        const fr: Fr = { m: root.matrixWorld.elements.slice(), a: o.visible ? Math.max(0, Math.min(1, fadeA)) : 0, parts: {}, ch: { ...(l as unknown as { ch: Record<string, number> }).ch } };
+        let canv: [THREE.Mesh, string][] = [];
+        if (model) {
+          root.traverse(n => { if (n === root || !n.name || !n.parent) return; fr.parts[n.name] = n.matrix.elements.slice(); if (!n.matrixAutoUpdate) n.updateMatrix(); });
+        } else {
+          let lv = live.get(l.id);
+          if (!lv || lv.obj !== o) {   // first seen in this page, or built again (the player lets a node go that stayed faded out a while)
+            lv = { obj: o, ids: new WeakMap(), lastM: new Map(), lastS: new Map(), lastC: new Map(), lastW: new Map(), lastT: new Map(), lastL: new Map(), used: lv?.used ?? new Set(), faded: lv?.faded ?? new Set(), fps: lv?.fps ?? {}, best: lv?.best ?? i, bestN: lv?.bestN ?? -1 };
+            live.set(l.id, lv); fr.rs = 1;
+          }
+          const w0 = performance.now(), w = walkCode(o, lv, fr);
+          stat.walk += performance.now() - w0;
+          canv = w.canv;
+          // the moment its glTF is taken: the one with the most meshes (a part that makes some later has them all at the end)
+          if (w.n >= lv.bestN) { lv.bestN = w.n; lv.best = i; }
+        }
+        e.frames.push(fr);
+        // a mesh printed from a canvas that redraws: its canvas each time it changes, so Blender plays it as an image sequence
+        // (a canvas seen once is its first look in the glTF)
+        for (const [m, id] of canv) {
           const mat = m.material as THREE.MeshStandardMaterial, tex = mat.map as THREE.CanvasTexture;
           if (seenVersion.get(tex) === tex.version) continue;
           seenVersion.set(tex, tex.version);
@@ -414,7 +541,7 @@ async function recordTake(times: number[]) {
           // turned upside down as the glTF exporter turns a flipY texture, so the sequence lies as its first look did
           const cv = document.createElement('canvas'); cv.width = src.width; cv.height = src.height;
           const cx = cv.getContext('2d')!; if (tex.flipY) { cx.translate(0, cv.height); cx.scale(1, -1); } cx.drawImage(src, 0, 0);
-          ((e.canvases ??= {})[m.name] ??= []).push({ i, url: see ? cv.toDataURL('image/png') : cv.toDataURL('image/jpeg', .92) });
+          ((e.canvases ??= {})[id] ??= []).push({ i, url: see ? cv.toDataURL('image/png') : cv.toDataURL('image/jpeg', .92) });
         }
       }
       for (const k of l.children as typeof l[]) walk(k);
@@ -422,31 +549,69 @@ async function recordTake(times: number[]) {
     for (const l of state.layers) walk(l as never);
   }
   (window as unknown as { __recAt?: [number, number] }).__recAt = [times.length, times.length];
-  for (const e of Object.values(nodes)) while (e.frames.length < times.length) e.frames.push({ m: null, a: 0, parts: {}, ch: {} });
-  void opacity;
-  // each code node copied as it looks on the last frame it shows in (the world drawn at that moment again, once for each
+  for (const e of Object.values(nodes)) while (e.frames.length < times.length) e.frames.push(hidden());
+  // each code node copied as it looks on the moment it had most meshes (the world drawn at that moment again, once for each
   // such moment, the last frame's nodes last), and its glTF made at once, while its canvases still show that moment
-  const lastOf = new Map<number, string[]>();
-  for (const [id, e] of Object.entries(nodes)) { const k = (e as unknown as { last?: number }).last; if (k !== undefined) lastOf.set(k, [...lastOf.get(k) ?? [], id]); delete (e as unknown as { meshes?: unknown }).meshes; delete (e as unknown as { last?: unknown }).last; delete (e as unknown as { cols?: unknown }).cols; }
-  for (const k of [...lastOf.keys()].sort((a, b) => a - b)) {
-    if (k !== times.length - 1 || lastOf.size > 1) { await at(times[k]); r!.scene.updateMatrixWorld(true); }
-    for (const id of lastOf.get(k)!) {
-      const o = r!.objectOf(id);
+  const g0 = performance.now();
+  const bestOf = new Map<number, string[]>();
+  for (const [id, lv] of live) bestOf.set(lv.best, [...bestOf.get(lv.best) ?? [], id]);
+  for (const k of [...bestOf.keys()].sort((a, b) => a - b)) {
+    if (k !== times.length - 1 || bestOf.size > 1) { await at(times[k]); r!.scene.updateMatrixWorld(true); }
+    for (const id of bestOf.get(k)!) {
+      const o = r!.objectOf(id), lv = live.get(id)!;
       if (!o) continue;
+      // the ids it was recorded by (a node built again since is read afresh: same paths)
+      let ids = lv.ids;
+      if (o !== lv.obj) { ids = new WeakMap(); const give = (c: THREE.Object3D, pid: string, j: number) => { if (unseen(c)) return; const x = `${pid}.${j.toString(36)}`; ids.set(c, x); c.children.forEach((g, q) => give(g, x, q)); }; o.children.forEach((c, j) => give(c, 'r', j)); }
+      const src: THREE.Object3D[] = []; o.traverse(n => src.push(n));
       const copy = cloneLoose(o); copy.position.set(0, 0, 0); copy.rotation.set(0, 0, 0); copy.scale.setScalar(1); copy.name = id;
-      copy.traverse(n => { n.visible = true; const m = n as THREE.Mesh; if (m.isMesh) for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x.userData.base !== undefined) x.opacity = x.userData.base; });
-      // each mesh numbered (in the same order as the player's own, so each frame can say which are hidden there: the
-      // copy shows them all), and the player's preview lamps left out: Cycles lights from the glowing traces themselves
-      { let n2 = 0; copy.traverse(n => { if ((n as THREE.Mesh).isMesh) { n.userData.vis = n2++; n.userData.cast = n.castShadow ? 1 : 0; } });
-        const lights: THREE.Object3D[] = []; copy.traverse(n => { if ((n as THREE.Light).isLight) lights.push(n); }); lights.forEach(n => n.removeFromParent()); }
+      const dst: THREE.Object3D[] = []; copy.traverse(n => dst.push(n));
+      const aligned = src.length === dst.length;
+      if (!aligned) (nodes[id].warn ??= []).push(`its copy has ${dst.length} objects, the original ${src.length}: its objects cannot be told apart, so they are not moved, hidden or faded`);
+      // each object tagged with its id (glTF extras: Blender keeps them as custom properties), each mesh with whether it
+      // casts a shadow; each material made as it is with no fade on it (its opacity is said by the frames: t) and see-through
+      // where a frame has it so; what Blender cannot draw is left out, and the player's preview lamps with it (Cycles lights
+      // from the glowing parts themselves)
+      const gids: string[] = [], drop: THREE.Object3D[] = [], swaps: [THREE.Object3D, THREE.Object3D][] = [], neutral = new Map<string, THREE.Material>();
+      dst.forEach((n, j) => {
+        n.visible = true;
+        if (j === 0) return;
+        if (aligned && unseen(src[j])) { drop.push(n); return; }
+        const pid = aligned ? ids.get(src[j]) : undefined;
+        if (pid !== undefined) n.userData.part = pid;
+        // a wide line goes in as its segments (a line primitive: Blender makes edges of it) and a sprite as a plane; the
+        // frames say each one's opacity, colour and whether it shows (t, s), and a line's drawn segments (w), as for a mesh
+        if (aligned && pid !== undefined && (isWire(src[j]) || isSprite(src[j]))) {
+          swaps.push([n, isWire(src[j]) ? wireOf(src[j] as THREE.Mesh, pid) : billOf(src[j] as THREE.Sprite, pid)]);
+          gids.push(pid);
+          return;
+        }
+        const m = n as THREE.Mesh;
+        if (!m.isMesh) return;
+        n.userData.cast = n.castShadow ? 1 : 0;
+        // additive blending (a light spilled on the board) has no glTF: tagged, Blender builds it as emission added to what is behind
+        const sm = (src[j] as THREE.Mesh).material, add = (Array.isArray(sm) ? sm[0] : sm)?.blending === THREE.AdditiveBlending;
+        if (add) n.userData.add = 1;
+        if (pid !== undefined) gids.push(pid);
+        const tr = pid !== undefined && lv.faded.has(pid);
+        // (a cutout, alphaTest, stays one: the exporter makes a transparent material alpha-blended and a cut-away page dissolved)
+        const nm = (x: THREE.Material) => { const q = `${x.uuid}${tr ? 't' : ''}`; let c = neutral.get(q); if (!c) { c = cloneMat(x); c.opacity = x.blending === THREE.AdditiveBlending && !tr ? x.opacity : 1; c.visible = true; if (tr && !(x.alphaTest > 0)) c.transparent = true; neutral.set(q, c); } return c; };
+        m.material = Array.isArray(m.material) ? m.material.map(nm) : nm(m.material);
+      });
+      drop.forEach(n => n.removeFromParent());
+      for (const [o, rp] of swaps) { rp.position.copy(o.position); rp.quaternion.copy(o.quaternion); rp.scale.copy(o.scale); rp.name = o.name; o.parent!.add(rp); o.removeFromParent(); }
       splitByInstanceColour(copy);
       nodes[id].glb = b64(new Uint8Array(await new GLTFExporter().parseAsync(finite(copy), { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer));
+      nodes[id].gids = gids;
     }
   }
+  stat.glb = performance.now() - g0;
+  for (const [id, lv] of live) { nodes[id].used = [...lv.used]; nodes[id].fps = lv.fps; }
+  (window as unknown as { __recStat?: typeof stat }).__recStat = stat;
   return { camera, nodes, times };
 }
 
-declare global { interface Window { __world?: { ready: boolean; probe(i: Frames3DInput, times: number[]): Promise<unknown>; gpu(i: Frames3DInput, t: number, runs: GpuOpts[]): Promise<unknown>; world(i: Frames3DInput, t: number): Promise<unknown>; part(i: Frames3DInput, t: number, id: string): Promise<unknown>; record(i: Frames3DInput, times: number[]): Promise<unknown> } } }
+declare global { interface Window { __world?: { ready: boolean; probe(i: Frames3DInput, times: number[]): Promise<unknown>; gpu(i: Frames3DInput, t: number, runs: GpuOpts[]): Promise<unknown>; world(i: Frames3DInput, t: number): Promise<unknown>; part(i: Frames3DInput, t: number, id: string): Promise<unknown>; record(i: Frames3DInput, times: number[]): Promise<unknown>; shots(i: Frames3DInput, times: number[], width: number): Promise<string[]> } } }
 window.__world = {
   ready: true,
   async probe(i, times) {
@@ -463,6 +628,14 @@ window.__world = {
   async record(i, times) {
     await load(i);
     return recordTake(times);
+  },
+  /** The world as the players draw it (WebGL, the look's own post pass) at each moment, from this input: JPEG data URLs, `width` px wide. */
+  async shots(i, times, width) {
+    const [fw, fh] = i.frame ?? [1600, 900];
+    await load({ ...i, width, height: Math.round(width * fh / fw) });
+    const out: string[] = [];
+    for (const t of times) { await at(t); out.push(r!.canvas.toDataURL('image/jpeg', .93)); }
+    return out;
   },
   async part(i, t, id) {
     await load(i);

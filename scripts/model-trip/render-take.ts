@@ -1,11 +1,12 @@
 // The Blender round trip, step 3: a take rendered in Blender, animated. The take is recorded frame by frame as the
-// players draw it (the camera; each node's root, opacity and named parts), Blender builds the same world (a model
+// players draw it (the camera; each node's root and fade; a model's named parts; a code node's objects by id: their
+// matrices, which meshes show, each mesh's materials as drawn), Blender builds the same world (a model
 // polished in Blender from its .blend, a part drawn by code from its glTF) in the Cream Studio, keys every frame and
 // renders it in Cycles; --webgl draws the same frames in the app's renderer too and lays the two side by side.
 // --engine eevee (or both) renders in EEVEE too; --world desk builds the Archive Desk (the scanned desk under the lamp
 // node's light) instead of the Cream Studio. A canvas that redraws (a page scrolling) is recorded each time it changes
 // and played in Blender as an image sequence.
-//   node --import tsx scripts/model-trip/render-take.ts <board> <take> --from 0 --to 4 [--fps 30] [--samples 48] [--width 1920] [--engine cycles|eevee|both] [--world studio|desk] [--exposure ev] [--noise .01] [--no-denoise] [--motion-blur] [--out dir] [--webgl]
+//   node --import tsx scripts/model-trip/render-take.ts <board> <take> --from 0 --to 4 [--fps 30] [--samples 48] [--width 1920] [--engine cycles|eevee|both] [--world studio|desk] [--exposure ev] [--noise .01] [--no-denoise] [--motion-blur] [--out dir] [--webgl] [--input file] [--input file]
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, rm, symlink, writeFile } from 'node:fs/promises';
@@ -31,6 +32,10 @@ const [board, key] = args;
 if (!board || !key) { console.log('render-take.ts <board> <take> --from s --to s [--fps 30] [--samples 48] [--width 1920] [--webgl] [--no-blender]'); process.exit(1); }
 // --out: a folder of its own (one frame rendered from the app must not touch a whole take's render)
 const out = flag('--out'), dir = out ? path.resolve(ROOT, out) : path.join(RENDERS_DIR, 'model-trip', board, key.replace(/[@/]/g, '_'));
+// --input <file>: the baked take (its timing, look and codes as the board has them now) kept in a file, written by the first run
+// and read by the next ones, so runs of one take that are to be compared (a frame alone against the same frame in a long
+// range) see one board: a board being worked on (its voice re-timed) moves between runs
+const inputFile = flag('--input');
 const times = Array.from({ length: Math.round((to - from) * fps) }, (_, i) => +(from + i / fps).toFixed(4));
 const BLENDER = '/Applications/Blender.app/Contents/MacOS/Blender';
 // the Blenders this run starts, ended with it: the app stops an export with SIGTERM to this script, and its Blenders
@@ -42,9 +47,10 @@ const run = (cmd: string, a: string[]) => { const r = spawnSync(cmd, a, { stdio:
 
 await mkdir(path.join(dir, 'nodes'), { recursive: true });
 console.log(`[phase] recording ${times.length} frame${times.length === 1 ? '' : 's'}`);
-const t0 = Date.now(), input = await bakeInput(board, key), { page, browser, errors } = await bakePage();
+const t0 = Date.now(), input = inputFile && existsSync(inputFile) ? JSON.parse(readFileSync(inputFile, 'utf8')) as Awaited<ReturnType<typeof bakeInput>> : await bakeInput(board, key), { page, browser, errors } = await bakePage();
+if (inputFile && !existsSync(inputFile)) await writeFile(inputFile, JSON.stringify(input));
 type Caps = Record<string, { i: number; ext: string }[]>;
-type Rec = { camera: unknown[]; nodes: Record<string, { type: string; model?: string; root?: string; glb?: boolean; blend?: string; frames: unknown[]; canvases?: Caps; sequences?: Record<string, string> }>; times: number[] };
+type Rec = { camera: unknown[]; stat?: unknown; nodes: Record<string, { type: string; model?: string; root?: string; glb?: boolean; blend?: string; frames: unknown[]; canvases?: Caps; sequences?: Record<string, string>; gids?: string[]; used?: string[]; fps?: Record<string, string>; warn?: string[] }>; times: number[] };
 type PageRec = { nodes: Record<string, { glb?: string; canvases?: Record<string, { i: number; url: string }[]> }> };
 type Page = typeof page;
 // (2026-11-20) the frames recorded in several pages at once, each its own renderer process on a core of its own, each
@@ -77,21 +83,30 @@ try {
   const parts = await Promise.all(pages.map((p, c) => p.evaluate(async ([i, ts]) => {
     const r = await window.__world!.record(JSON.parse(i), ts) as PageRec & Omit<Rec, 'nodes'>;
     (window as unknown as { __rec: PageRec }).__rec = r;
-    return { ...r, nodes: Object.fromEntries(Object.entries(r.nodes).map(([id, n]) => [id, { ...n, glb: !!n.glb, canvases: n.canvases && Object.fromEntries(Object.entries(n.canvases).map(([m, caps]) => [m, caps.map(c => ({ i: c.i, ext: c.url.startsWith('data:image/png') ? 'png' : 'jpg' }))])) }])) };
+    return { ...r, stat: (window as unknown as { __recStat?: unknown }).__recStat, nodes: Object.fromEntries(Object.entries(r.nodes).map(([id, n]) => [id, { ...n, glb: !!n.glb, canvases: n.canvases && Object.fromEntries(Object.entries(n.canvases).map(([m, caps]) => [m, caps.map(c => ({ i: c.i, ext: c.url.startsWith('data:image/png') ? 'png' : 'jpg' }))])) }])) };
   }, [JSON.stringify(input), chunks[c]] as const) as Promise<Rec>)).finally(() => clearInterval(ticker));
   console.log(`[record] frame ${times.length}/${times.length}`);
+  // where the pages' time went (summed over the pages that ran side by side)
+  const spent = parts.reduce((t, p) => { const x = (p as unknown as { stat?: { at: number; walk: number; glb: number } }).stat; return x ? { at: t.at + x.at, walk: t.walk + x.walk, glb: t.glb + x.glb } : t; }, { at: 0, walk: 0, glb: 0 });
+  console.log(`[record] pages' time: world ${(spent.at / 1000).toFixed(1)} s, objects ${(spent.walk / 1000).toFixed(1)} s, glTF ${(spent.glb / 1000).toFixed(1)} s`);
   // the stretches joined: frames one after another (a node a stretch never showed is hidden through it), its glTF from
   // the last stretch it shows in, canvas captures numbered on the whole take's frames
   const HIDDEN = { m: null, a: 0, parts: {}, ch: {} };
   const from: Record<string, { page: number; caps: Record<string, { page: number; k: number }[]> }> = {};
+  // (2026-11-23) what each page's glTF holds, to choose from: a code node's objects are said in every page by id (its path
+  // of child positions), a mesh a stretch never made is just not said there, so the glTF to import is the one with most
+  // meshes, and the join checks it holds every mesh any frame shows, and that an id is the same shape in every page
+  const cover: Record<string, { page: number; n: number; pages: { c: number; gids: Set<string>; fps: Record<string, string> }[]; used: Set<string> }> = {};
   rec = { camera: [], nodes: {}, times };
   let off = 0;
   for (const [c, part] of parts.entries()) {
     rec.camera.push(...part.camera);
     for (const [id, n] of Object.entries(part.nodes)) {
       let e = rec.nodes[id];
-      if (!e) { e = rec.nodes[id] = { ...n, frames: [], canvases: undefined, glb: n.glb }; from[id] = { page: c, caps: {} }; }
-      else if (n.glb) { e.glb = true; from[id].page = c; }   // (its glTF is its look on the last frame it shows in: the last stretch's)
+      const meshes = n.gids?.length ?? 0;
+      if (!e) { e = rec.nodes[id] = { ...n, frames: [], canvases: undefined, glb: n.glb }; from[id] = { page: c, caps: {} }; cover[id] = { page: c, n: meshes, pages: [], used: new Set() }; }
+      else if (n.glb && meshes >= cover[id].n) { e.glb = true; from[id].page = c; cover[id].page = c; cover[id].n = meshes; }   // (its glTF: the stretch that saw the most meshes, the last of them)
+      if (n.gids) { cover[id].pages.push({ c, gids: new Set(n.gids), fps: n.fps ?? {} }); for (const u of n.used ?? []) cover[id].used.add(u); }
       while (e.frames.length < off) e.frames.push(HIDDEN);
       e.frames.push(...n.frames);
       for (const [mesh, caps] of Object.entries(n.canvases ?? {})) {
@@ -101,6 +116,15 @@ try {
     off += chunks[c].length;
   }
   for (const e of Object.values(rec.nodes)) while (e.frames.length < times.length) e.frames.push(HIDDEN);
+  for (const [id, cv] of Object.entries(cover)) {
+    const own = cv.pages.find(p => p.c === cv.page);
+    if (!own) continue;
+    const lacking = [...cv.used].filter(x => !own.gids.has(x));
+    const clash = [...own.gids].filter(x => cv.pages.some(p => p.fps[x] !== undefined && own.fps[x] !== undefined && p.fps[x] !== own.fps[x]));
+    if (lacking.length) console.log(`warning: ${id}: ${lacking.length} meshes a frame shows are not in its glTF (${lacking.slice(0, 3).join(', ')}): they are not drawn`);
+    for (const w of [...new Set(cv.pages.length ? parts.flatMap(p => p.nodes[id]?.warn ?? []) : [])]) console.log(`warning: ${id}: ${w}`);
+    if (clash.length) console.log(`warning: ${id}: ${clash.length} meshes are not the same shape in every page (${clash.slice(0, 3).join(', ')}): a frame may hide the wrong ones`);
+  }
   // one base64 string out of a page as bytes, in slices of 64 M characters (a multiple of 4, so each decodes alone)
   const pull = async (p: Page, at: [string, string?, number?]) => {
     const SLICE = 1 << 26, bufs: Buffer[] = [];
@@ -143,6 +167,7 @@ try {
     }
     delete n.canvases;
     delete n.glb;
+    delete n.gids; delete n.used; delete n.fps; delete n.warn;
     if (n.model) {
       const side = path.join(ROOT, n.model.replace(/^\//, '').replace(/\.glb$/, '.json'));
       n.blend = existsSync(side) ? JSON.parse(readFileSync(side, 'utf8')).blend : undefined;

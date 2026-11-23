@@ -1,13 +1,29 @@
 {
  "$name": "tower",
- "code": {"file":"parts/tower/tower.js"},
- "made": {"by":"hand","at":1794963694013},
+ "code": {
+  "file": "parts/tower/tower.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794963694013
+ },
  "about": "The stack as an exploded tower (the creator's reference, 2026-11-13): a board with the chip at its front corner; machine code (charcoal block), assembly (slate slab), C, C++ and Rust (terracotta blocks side by side), then managed, JS / TS, Python and SQL as clear glass slabs outlined in ink; the GPU a tall slate-blue tower at the far end. 150 × 270 board, long along z; the top floor's top at 138, room for the phone to lie on it.",
- "size": [150,270],
+ "size": [
+  150,
+  270
+ ],
  "params": {},
  "channels": {
-  "built": {"kind":"number","default":8,"about":"the board then each floor drops in, 0 → 8"},
-  "gpu": {"kind":"number","default":1,"about":"0 → 1 the GPU rises"},
+  "built": {
+   "kind": "number",
+   "default": 8,
+   "about": "the board then each floor drops in, 0 → 8"
+  },
+  "gpu": {
+   "kind": "number",
+   "default": 1,
+   "about": "0 → 1 the GPU rises"
+  },
   "lit": {
    "kind": "number",
    "default": -1,
@@ -33,8 +49,16 @@
    "default": -1,
    "about": "(chapter 9 on) a floor's coral ring by its place: 0 machine code, 1 assembly, 2 C / C++ / Rust, 3 managed, 4 JS / TS, 5 Python, 6 SQL (-1 none)"
   },
-  "hi2": {"kind":"number","default":-1,"about":"a second floor's ring, as hi"},
-  "gpulit": {"kind":"progress","default":0,"about":"(chapter 9) 0 → 1 the GPU takes a faint cool light"},
+  "hi2": {
+   "kind": "number",
+   "default": -1,
+   "about": "a second floor's ring, as hi"
+  },
+  "gpulit": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(chapter 9) 0 → 1 the GPU takes a faint cool light"
+  },
   "hiA": {
    "kind": "progress",
    "default": 1,
@@ -94,6 +118,11 @@
    "kind": "progress",
    "default": 1,
    "about": "1 → 0 the floors' name plates fade out as one piece (a square-on camera sees them edge-on); 0 → 1 back"
+  },
+  "rest": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 every floor and the board turn see-through (to 35%), the GPU tower stays solid: the eye goes to the GPU (comment 958)"
   }
  }
 }

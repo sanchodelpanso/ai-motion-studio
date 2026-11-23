@@ -27,7 +27,7 @@
    {"scene":"by-hand","at":0,"file":"clips/01-by-hand.jsonl"},
    {"scene":"assembly","at":12.729,"file":"clips/02-assembly.jsonl"},
    {"scene":"jumps","at":32.615,"file":"clips/03-jumps.jsonl"},
-   {"scene":"two-walls","at":51.188,"file":"clips/04-two-walls.jsonl"}
+   {"scene":"two-walls","at":52.247,"file":"clips/04-two-walls.jsonl"}
   ]
  },
  "made": "by hand: the object library for scenes 6–9"

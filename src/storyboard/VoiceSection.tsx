@@ -22,9 +22,11 @@ interface Props {
   standIn?: string;
   changed?: number;
   onSpeakChanged?(parts: string[]): Promise<void>;
+  /** One spoken part, with its words as they are now, spoken again alone; `fresh`: its words are unchanged, so it is a new reading of them. */
+  onSpeakPart?(part: string, text: string, fresh: boolean): Promise<void>;
 }
 
-export default function VoiceSection({ doc, scene, index, busy, ready, playable, playing, onPlay, onGenerate, onRefresh, onSeek, onRecord, standIn, changed = 0, onSpeakChanged }: Props) {
+export default function VoiceSection({ doc, scene, index, busy, ready, playable, playing, onPlay, onGenerate, onRefresh, onSeek, onRecord, standIn, changed = 0, onSpeakChanged, onSpeakPart }: Props) {
   const [draft, setDraft] = useState<NarrationItem[] | null>(null);
   const [revision, setRevision] = useState(0);
   const [prompt, setPrompt] = useState('');
@@ -40,15 +42,29 @@ export default function VoiceSection({ doc, scene, index, busy, ready, playable,
   const update = (i: number, n: NarrationItem) => edit(items.map((old, k) => k === i ? n : old));
   /** The spoken parts the draft words differently from the saved narration, or adds. */
   const edited = () => (draft ?? []).filter(n => !isPause(n) && n.say.trim() && (scene.narration.find(o => o.id === n.id) as { say?: string } | undefined)?.say !== n.say).map(n => n.id);
+  /** The draft saved as the section's narration. */
+  const commit = async () => {
+    if (!draft) return;
+    await planApi.edit(doc.id, { scene: scene.id, revision, edit: { narration: draft }, note: proposal ? `Narration prompt: ${prompt}`.slice(0, 2000) : 'Edited narration in Voice-over.' });
+    setDraft(null); setProposal(false); onRefresh();
+  };
   const save = async (speak: boolean) => {
     setError(''); setWorking(true);
     try {
       const parts = edited();
-      if (draft) {
-        await planApi.edit(doc.id, { scene: scene.id, revision, edit: { narration: draft }, note: proposal ? `Narration prompt: ${prompt}`.slice(0, 2000) : 'Edited narration in Voice-over.' });
-        setDraft(null); setProposal(false); onRefresh();
-      }
+      await commit();
       if (speak) await (onSpeakChanged ? onSpeakChanged(parts) : onGenerate());
+    } catch (e) { setError((e as Error).message); }
+    finally { setWorking(false); }
+  };
+  /** One part: the words saved (with any other edits in the draft), then only this part spoken again; the rest of the section keeps its audio. */
+  const revoice = async (n: NarrationItem) => {
+    if (isPause(n) || !onSpeakPart) return;
+    setError(''); setWorking(true);
+    try {
+      const fresh = !edited().includes(n.id);
+      await commit();
+      await onSpeakPart(n.id, n.say, fresh);
     } catch (e) { setError((e as Error).message); }
     finally { setWorking(false); }
   };
@@ -75,6 +91,12 @@ export default function VoiceSection({ doc, scene, index, busy, ready, playable,
         </label>
         {isPause(n) && <label className="pause-seconds">{tr('Seconds')} <input type="number" min="0.3" max="20" step="0.1" disabled={locked} value={pauseSeconds(n)} onChange={e => update(i, { ...n, seconds: Number(e.target.value) })} /></label>}
         <div className="actions">
+          {!isPause(n) && onSpeakPart && (() => {
+            const changedWords = edited().includes(n.id);
+            return <button className={changedWords ? undefined : 'quiet'} disabled={locked || !n.say.trim() || (!onRecord && !ready)} onClick={() => revoice(n)}
+              title={changedWords ? tr('Saves the narration and speaks only this part again; the rest of the section keeps its audio') : tr('Speaks only this part again')}>
+              {changedWords ? tr('Save & revoice') : tr('Revoice')}</button>;
+          })()}
           {!isPause(n) && <button className="quiet" disabled={locked} onClick={() => {
             const next = [...items]; next.splice(i + 1, 0, { id: newPartId(items.map(n => n.id)), pause: 'Let the visual land', seconds: 0.8, reason: 'observe' }); edit(next);
           }}>{tr('Add pause after')}</button>}

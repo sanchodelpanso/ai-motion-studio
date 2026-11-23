@@ -13,7 +13,7 @@
  "clips": {
   "$scenes": [
    {"scene":"say-what","at":0,"file":"clips/01-say-what.jsonl"},
-   {"scene":"three-hops","at":27.354,"file":"clips/02-three-hops.jsonl"}
+   {"scene":"three-hops","at":27.334,"file":"clips/02-three-hops.jsonl"}
   ]
  },
  "made": "by hand: chapter 8 (SQL) as one shot from the previous chapter's last frame (2026-11-15)",
