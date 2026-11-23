@@ -4,7 +4,7 @@
  "length": 91.261,
  "dim": "3d",
  "span": ["two-at-once","one-owner","readers-or-writer","the-examiner"],
- "instances": [
+ "instances": [{"id":"room","type":"darkroom","about":"(style review trial) the dark room for the data race: the floor turns charcoal from 'Worse,' and back to paper as the camera leaves for Rust","at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"col":"#2c2c2e"}},
   {"id":"camera","type":"camera","about":"Chapter 6: the stack, the dark runtime, two cores racing, the Rust desk (ownership, borrows, lifetimes, builds), the race, the stack.","at":{"x":0,"y":0},"params":{"orbit":[159,185,-137,75,28,1550,14]}},
   {"id":"race","type":"lanes2","about":"Two cores, one count: a data race on a time line. Each lane grows out of its core: a trace from the ARM chip's CORE 1 (coral) and CORE 2 (blue) lamps to its lane.","at":{"x":1420,"y":0,"z":425,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"mode":"datarace","lean":0.22,"code":"likes = likes + 1;","link":[[[-310,52.8,648],[-310,52.8,604],[-514,52.8,604],[-514,52.8,175.3],[-514,0.6,175.3],[-514,0.6,-112],[-286,0.6,-112],[-286,0.6,-97]],[[-250,52.8,648],[-250,52.8,590],[-502,52.8,590],[-502,52.8,175.3],[-502,0.6,175.3],[-502,0.6,108],[-286,0.6,108],[-286,0.6,97]]]}},
   {"id":"t-race","type":"callout","about":"That is a data race.","at":{"x":1225,"y":40,"z":610,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Data race","word2":"","w":150,"d":34,"px":30,"to":[-55,-40,-150]}},

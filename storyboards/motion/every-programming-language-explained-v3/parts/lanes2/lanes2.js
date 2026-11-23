@@ -7,6 +7,8 @@
 // bar holds still in a grey pause, then finishes behind); a finish line.
 // params: mode (datarace | speed), code (the line over the lanes), cols (the two cores' colours).
 // channels (datarace): on, read, add, write (0 → 2: lane 1's write, then lane 2's), dots, lost; (speed): on, run.
+// (style review 2026-11-23) on the dark room the words printed straight on the paper (the code over the lanes, the time axis) turn cream
+function __l2Mix(a, b, k) { const A = new THREE.Color(a), B = new THREE.Color(b); return '#' + A.lerp(B, Math.max(0, Math.min(1, k))).getHexString(); }
 const __l2K = { LANE: P.paper, LINE: '#cfc7b6', INK: P.ink, SOFT: P.inkSoft, RED: P.wrong, GRN: P.right, BOX: P.card, BOXS: P.paperEdge, TILE: P.crease, TILES: P.paperEdge, GREY: '#b5b0a5', PAUSE: '#bdb8ae', BAR: P.trace };
 function __l2C(v) { return Math.max(0, Math.min(1, v)); }
 function __l2W(v, a, b) { return __l2C((v - a) / (b - a)); }
@@ -56,10 +58,10 @@ function build(p) {
       c.save(); c.translate(ox + __l2X0 - (s.lg || 14), oz + z + 1); c.transform(1, 0, lean, 1, 0, 0); txt(c, `CORE ${i + 1}`, 0, 0, 17, { font: 'cond', weight: 800, col: cols[i], align: 'right', base: 'middle', track: .14 }); c.restore();
       for (let k = 0; k < 9; k++) { const x = ox + __l2X0 + 40 + k * 64; c.strokeStyle = __l2K.LINE; c.lineWidth = 1; c.beginPath(); c.moveTo(x, oz + z + 21); c.lineTo(x, oz + z + 27); c.stroke(); } });
     // time, left to right
-    c.strokeStyle = __l2K.SOFT; c.lineWidth = 1.4; c.beginPath(); c.moveTo(ox + __l2X0, oz + 118); c.lineTo(ox + __l2X1, oz + 118); c.lineTo(ox + __l2X1 - 8, oz + 113); c.moveTo(ox + __l2X1, oz + 118); c.lineTo(ox + __l2X1 - 8, oz + 123); c.stroke();
-    txt(c, 'TIME', ox + __l2X1 - 14, oz + 132, 12, { font: 'cond', weight: 800, col: __l2K.SOFT, align: 'right', base: 'middle', track: .2 });
+    c.strokeStyle = __l2Mix(__l2K.SOFT, P.paper, s.dark || 0); c.lineWidth = 1.4; c.beginPath(); c.moveTo(ox + __l2X0, oz + 118); c.lineTo(ox + __l2X1, oz + 118); c.lineTo(ox + __l2X1 - 8, oz + 113); c.moveTo(ox + __l2X1, oz + 118); c.lineTo(ox + __l2X1 - 8, oz + 123); c.stroke();
+    txt(c, 'TIME', ox + __l2X1 - 14, oz + 132, 12, { font: 'cond', weight: 800, col: __l2Mix(__l2K.SOFT, P.paper, s.dark || 0), align: 'right', base: 'middle', track: .2 });
     // the one line both run, over the lanes
-    if (s.code) txt(c, s.code, ox + 20, oz - 128, 20, { font: 'mono', weight: 600, col: __l2K.INK, align: 'center', base: 'middle' });
+    if (s.code) txt(c, s.code, ox + 20, oz - 128, 20, { font: 'mono', weight: 600, col: __l2Mix(__l2K.INK, P.card, s.dark || 0), align: 'center', base: 'middle' });
     // connectors: box → READ tiles (read), WRITE tiles → box (write)
     const bx = ox - 215, line = (x1, z1, x2, z2, k, col) => { if (k <= .01) return; c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x1, z1); c.lineTo(x1 + (x2 - x1) * k, z1 + (z2 - z1) * k); c.stroke(); };
     __l2Z.forEach((z, i) => { line(bx + 36, oz + (z < 0 ? -16 : 16), ox + __l2TX[0] - 54, oz + z, s.r || 0, cols[i]); line(ox + __l2TX[2] - 54, oz + z, bx + 36, oz + (z < 0 ? -10 : 10), __l2W((s.w || 0) - i, .25, .8), cols[i]); });
@@ -90,7 +92,7 @@ function update(g, p, ch) {
   if (U.mode === 'speed') { reink(U.print, { a: Q(on), run: Math.round(Math.max(0, ch.run ?? 0) * 120) / 120 }); return; }
   const read = C(ch.read ?? 0), add = C(ch.add ?? 0), write = Math.max(0, Math.min(2, ch.write ?? 0)), dots = C(ch.dots ?? 0), lost = C(ch.lost ?? 0);
   const lk = C(ch.link ?? (U.links.length ? 0 : 1));
-  reink(U.print, { a: Q(on), code: String(p.code || 'likes = likes + 1;'), r: Q(W(read, 0, .5)), w: Math.round(write * 30) / 30, lost: Q(lost), lg: U.links.length ? 26 : 14 });
+  reink(U.print, { a: Q(on), code: String(p.code || 'likes = likes + 1;'), r: Q(W(read, 0, .5)), w: Math.round(write * 30) / 30, lost: Q(lost), lg: U.links.length ? 26 : 14, dark: Q(Math.max(0, Math.min(1, ch.dark ?? 0))) });
   U.links.forEach(Lk => { let u = E(lk) * Lk.L, tip = null; Lk.segs.forEach(m => { const { A, d: dd, L } = m.userData.seg, f2 = C(u / L); u -= L; m.visible = f2 > .002; if (!m.visible) return; const len = f2 * L + (m.userData.up ? 0 : 3.2); if (m.userData.up) m.scale.set(1, f2 * L + .7, 1); else m.scale.set(len, 1, 1); m.position.copy(A).addScaledVector(dd, f2 * L / 2); if (f2 < 1 || !tip) tip = A.clone().addScaledVector(dd, f2 * L); }); Lk.head.visible = lk > .002 && lk < .999; if (tip && Lk.head.visible) Lk.head.position.copy(tip).setY(tip.y + 1); });
   // signals: out of the box into READ (read), out of WRITE into the box (write)
   U.sig.forEach((d, i) => { const z = __l2Z[i], rk = W(read, 0, .5), wk = W(write - i, .25, .8); let A = null, B = null, k = 0; if (wk > 0 && wk < 1) { A = [__l2TX[2] - 54, z]; B = [-179, z < 0 ? -10 : 10]; k = wk; } else if (rk > 0 && rk < 1) { A = [-179, z < 0 ? -16 : 16]; B = [__l2TX[0] - 54, z]; k = rk; } d.visible = !!A && on > .5; if (A) d.position.set(A[0] + (B[0] - A[0]) * k, 1, A[1] + (B[1] - A[1]) * k); });

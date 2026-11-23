@@ -82,3 +82,8 @@
 {"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":3,"to":3,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1.0,"ease":"eio","by":"hand"}
+{"id":"room-0","target":"room","verb":"drive","channel":"dark","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"room-dark","target":"room","verb":"drive","channel":"dark","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2402","word":0,"said":"Worse,","lead":0.2},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"room-light","target":"room","verb":"drive","channel":"dark","from":1,"to":0,"start":{"with":"cam-rust","offset":0.3},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"race-dark","target":"race","verb":"drive","channel":"dark","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2402","word":0,"said":"Worse,","lead":0.2},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"race-light","target":"race","verb":"drive","channel":"dark","from":1,"to":0,"start":{"with":"cam-rust","offset":0.3},"length":1.4,"ease":"eio","by":"hand"}
