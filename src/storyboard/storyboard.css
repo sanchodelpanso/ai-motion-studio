@@ -3642,11 +3642,20 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .seg-tabs button[aria-selected="true"] { background: var(--panel); color: var(--text); box-shadow: 0 0 0 1px var(--line); }
 .sb .sentence-tab { display: grid; gap: 8px; align-content: start; }
 .sb .sentence-tab .field-label { margin: 6px 0 0; }
-.sb .delivery { display: grid; gap: 8px; }
-.sb .delivery .field-label { margin: 6px 0 0; }
-.sb .delivery .hint { margin: 0; }
-.sb .mix-row .mix-name strong { font-weight: 600; margin-right: 6px; }
-.sb .mix-row .mix-name em { margin-right: 0; }
+.sb .mood-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.sb .mood-chips .chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 11px; border-radius: 13px; font-size: var(--text-caption); color: var(--soft); background: var(--panel2); border: 1px solid var(--line); cursor: pointer; }
+.sb .mood-chips .chip[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); background: color-mix(in oklab, var(--cyan) 12%, transparent); }
+.sb .mood-chips .chip .glyph { width: 12px; height: 12px; }
+.sb .mood-chips .chip.more { color: var(--muted); }
+.sb .mood-chips .chip:disabled { opacity: .5; cursor: default; }
+.sb .style-previews { display: grid; gap: 8px; }
+.sb .style-previews .hint { margin: 0; }
+.sb .style-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.sb .style-head .field-label { margin: 0; }
+.sb .style-previews .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.sb .style-previews .seg button { height: 26px; padding: 0 10px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--text-caption); cursor: pointer; white-space: nowrap; }
+.sb .style-previews .seg button + button { border-left: 1px solid var(--line); }
+.sb .style-previews .seg button[aria-checked="true"] { background: var(--panel2); color: var(--text); }
 .sb .mix-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .sb .mix-list:not(.pinned) { max-height: min(320px, 42vh); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable; padding-right: 2px; }
 .sb .mix-row { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 5px 8px 5px 5px; border: 1px solid transparent; border-radius: 9px; background: var(--panel2); overflow: hidden; }
@@ -3666,6 +3675,11 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .glyph.spin { animation: sb-spin .9s linear infinite; }
 @keyframes sb-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .sb .glyph.spin { animation-duration: 3s; } }
+.sb .cat-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.sb .cat-pills button { height: 24px; padding: 0 9px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--soft); font: inherit; font-size: var(--text-caption); cursor: pointer; }
+.sb .cat-pills button em { font-style: normal; color: var(--muted); margin-left: 3px; }
+.sb .cat-pills button[aria-selected="true"] { color: var(--text); border-color: var(--cyan); background: color-mix(in oklab, var(--cyan) 10%, transparent); }
+.sb .style-previews .build-row { display: flex; align-items: center; justify-content: space-between; margin: 0; }
 .sb .sentence-footer { position: sticky; bottom: -16px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin: 6px -16px -16px; padding: 12px 16px 16px; border-top: 1px solid var(--line); background: var(--panel); z-index: 2; }
 .sb .sentence-footer .revoice-status { grid-column: 1 / -1; margin: 0; }
 .sb .sentence-footer button { height: 40px; font-size: var(--text-control); }

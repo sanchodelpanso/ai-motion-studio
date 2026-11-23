@@ -7,8 +7,8 @@ import { tr } from '../i18n/index.ts';
 import { DEFAULT_DUCK, EDIT_BUSES, isPause, pad2, partText, pauseSeconds, timecode, timecodeTenths, type EditBus, type StoryboardDoc, type StoryEdit, type StoryScene } from '../storyboard/types.ts';
 import { voiceSource } from '../storyboard/narration.ts';
 import { voiceApi, type VoiceManifest } from '../voice/api.ts';
-import { knownEmotions, parseEmotion, withEmotion } from '../voice/emotion.ts';
-import { ClipPlayer, Delivery } from './SentencePanel.tsx';
+import { normaliseEmotions, parseEmotion, withEmotion } from '../voice/emotion.ts';
+import { ClipPlayer, MoodChips, StylePreviews, moodName } from './SentencePanel.tsx';
 import { engineOf } from '../voice/engines.ts';
 import { TIERS, fitToLength, sceneRoom, solveScene, type CondensePlan, type Tier } from './condense.ts';
 import type { Program } from './program.ts';
@@ -169,11 +169,11 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
   const planned = item && 'say' in item ? item.say : undefined;
   const narrated = voiceSource(doc) === 'narration', canRevoice = !!onRevoice && narrated && planned !== undefined;
   const directed = engineOf(doc.voice) === 'voicestudio';
-  // Only the directions the voice follows are kept; older mood words in the tag did nothing and go when the sentence is saved.
-  const was = useMemo(() => { const p = parseEmotion(planned ?? spoken?.text ?? ''); return { words: p.words, emotions: knownEmotions(p.emotions) }; }, [planned, spoken?.text]);
+  const was = useMemo(() => parseEmotion(planned ?? spoken?.text ?? ''), [planned, spoken?.text]);
   const [text, setText] = useState(was.words), [picked, setPicked] = useState(was.emotions), [tab, setTab] = useState<SentenceTab>('voice');
   useEffect(() => { setText(was.words); setPicked(was.emotions); }, [clip, was]);
   const working = !!mine && !mine.error, words = text.trim(), now = withEmotion(words, picked), changed = now !== withEmotion(was.words.trim(), was.emotions);
+  const toggle = (e: string) => setPicked(p => p.includes(e) ? p.filter(x => x !== e) : normaliseEmotions([...p, e]));
   const revert = () => { setText(was.words); setPicked(was.emotions); };
   const go = () => { if (!working && words && onRevoice) void onRevoice(clip, now); };
 
@@ -197,8 +197,11 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
     {tabs.length > 1 && <div className="seg-tabs" role="tablist" aria-label={tr('Sentence details')}>
       {tabs.map(([t, label]) => <button key={t} type="button" role="tab" aria-selected={t === shown} onClick={() => setTab(t)}>{tr(label)}</button>)}</div>}
     {shown === 'voice' && <div className="sentence-tab">
-      {canRevoice && directed ? <Delivery board={board} words={words} picked={picked} disabled={working} onSet={setPicked} />
-        : canRevoice ? <p className="hint">{tr('Whispering needs a VoiceStudio voice: choose one for this board in Voice-over.')}</p> : null}
+      {canRevoice && directed ? <>
+        <div className="field-label">{tr('Delivery')}<span>{moodName(picked)}</span></div>
+        <MoodChips picked={picked} disabled={working} onToggle={toggle} />
+        <StylePreviews board={board} words={words} picked={picked} disabled={working} onSet={list => setPicked(normaliseEmotions(list))} />
+      </> : canRevoice ? <p className="hint">{tr('Moods to direct the delivery with need a VoiceStudio voice: choose one for this board in Voice-over.')}</p> : null}
       {spoken?.engine === 'elevenlabs' && <TakeList board={board} clip={clip} text={spoken.text} playing={spoken.take ?? 0} built={voice?.built} onEdit={onEdit} />}
     </div>}
     {shown === 'audio' && c && spoken && <div className="sentence-tab">
