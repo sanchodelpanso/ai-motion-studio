@@ -12,6 +12,7 @@
   "busZ": {"kind":"number","default":95,"about":"the bus to the small chips (z)"}
  },
  "channels": {
+  "wireframe": {"kind":"progress","default":0,"about":"(creator, comment 969) 0 → 1 the whole part fades to a trace and keeps its edges as thin ink lines (the look's wireframe), as the phone before it materialises: there but not in use"},
   "comp": {
    "kind": "number",
    "default": 2,

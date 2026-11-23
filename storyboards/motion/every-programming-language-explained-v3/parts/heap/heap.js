@@ -121,7 +121,7 @@ function build(p) {
   g.userData = U;
   return g;
 }
-function update(g, p, ch, x) {
+function __upd_heap(g, p, ch, x) {
   const U = g.userData, C = __hpC, W = __hpW, E = __hpE, Q = __hpQ;
   const on = E(ch.on ?? 1), n = Math.max(0, ch.n ?? 99), links = C(ch.links ?? 1), cut = C(ch.cut ?? 0), mark = C(ch.mark ?? 0);
   const wake = C(ch.wake ?? 0), sweep = C(ch.sweep ?? 0), fresh = C(ch.fresh ?? 0), tryb = C(ch.tryb ?? 0), gauge = C(ch.gauge ?? 0), fold = C(ch.fold ?? 0);
@@ -188,3 +188,6 @@ function update(g, p, ch, x) {
   if (U.freshO) { const k = E(fresh), fl = E(W(gone2, 0, .45)), pl = E(W(gone2, .45, 1)); U.freshO.o.visible = fresh > .002 && gone2 < .999; U.freshO.o.position.set(U.freshO.x + (puckAt[0] - U.freshO.x) * pl, 2.4 + (1 - k) * 60, U.freshO.z + (puckAt[1] - U.freshO.z) * pl); U.freshO.o.scale.set(1 - .7 * pl, Math.max(.05, 1 - .92 * fl), 1 - .7 * pl); __hpShadow(U.freshO.o, k > .9); }
   if (U.swift) U.objs.forEach(O => { if (O.clip) reink(O.clip.userData.face, { v: Math.round(ch.count ?? 0) }); });
 }
+
+// (creator, comment 969) the heap as a wireframe (look's wireframe(g, k)), after its own update
+function update(g, p, ch, x) { const r = __upd_heap(g, p, ch, x); wireframe(g, ch.wireframe ?? 0, 1.4); return r; }

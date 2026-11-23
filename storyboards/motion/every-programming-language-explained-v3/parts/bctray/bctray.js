@@ -146,7 +146,7 @@ function build(p) {
   g.userData = U;
   return g;
 }
-function update(g, p, ch) {
+function __upd_bctray(g, p, ch, x) {
   const U = g.userData, C = __btC, W = __btW, E = __btE, Q = __btQ;
   const tiles = Math.max(0, ch.tiles ?? 4), comp = C(ch.comp ?? 2), dock = C(ch.dock ?? 1), wire = Math.max(0, ch.wire ?? 2), ride = Math.max(0, ch.ride ?? 0), turn = Math.max(0, ch.turn ?? 0), more = Math.max(0, ch.more ?? 0);
   const fronts = [];
@@ -191,3 +191,6 @@ function update(g, p, ch) {
   const at = fronts.find(f => f);
   U.lamp.intensity = at ? (TUNE.lampIm ?? 1300) : 0; if (at) U.lamp.position.set(at[0], at[1] + 10, at[2]);
 }
+
+// (creator, comment 969) the bctray as a wireframe (look's wireframe(g, k)), after its own update
+function update(g, p, ch, x) { const r = __upd_bctray(g, p, ch, x); wireframe(g, ch.wireframe ?? 0, 1.4); return r; }

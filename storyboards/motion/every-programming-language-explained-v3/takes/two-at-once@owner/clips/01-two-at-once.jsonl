@@ -50,7 +50,7 @@
 {"id":"req-on-0","target":"req","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"mg-off","target":"mg-card","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"two-at-once","part":"p2401","word":2,"said":"if","at":0.39},"length":1,"ease":"eio","by":"hand"}
 {"id":"cam-rt","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1230,0,1560,0,60,3000,14],"eio"]],"start":{"scene":"two-at-once","part":"p2401","word":2,"said":"if","at":0.39},"length":2.6,"by":"hand"}
-{"id":"bc-off","target":"bc","verb":"drive","channel":"off","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":11,"said":"no","at":3.193},"length":1.2,"ease":"eio","by":"hand"}
+{"id":"bc-off","target":"bc","verb":"drive","channel":"off","from":0,"to":0,"start":{"scene":"two-at-once","part":"p2401","word":11,"said":"no","at":3.193},"length":1.2,"ease":"eio","by":"hand","about":"(creator 969) no strike: the runtime goes wireframe instead (wf-bc starts with this)"}
 {"id":"heap-sweep2","target":"heap","verb":"drive","channel":"sweep2","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":17,"said":"no","at":4.955},"length":1.1,"ease":"eio","by":"hand"}
 {"id":"j-pause","target":"jcard","verb":"drive","channel":"pause","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":18,"said":"pauses,","at":5.135},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"j-unpause","target":"jcard","verb":"drive","channel":"pause","from":1,"to":0,"start":{"scene":"two-at-once","part":"p2401","word":19,"said":"yet","at":5.955},"length":0.3,"ease":"eio","by":"hand"}
@@ -73,7 +73,7 @@
 {"id":"heap-alt41","target":"heap","verb":"drive","channel":"freshAlt","from":1,"to":1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"rtz-0","target":"rt-zone","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"rtz-x0","target":"rt-zone","verb":"drive","channel":"cross","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
-{"id":"rtz-on","target":"rt-zone","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":11,"said":"no","at":3.193},"length":0.9,"ease":"eio","by":"hand"}
+{"id":"rtz-on","target":"rt-zone","verb":"drive","channel":"on","from":0,"to":0,"start":{"scene":"two-at-once","part":"p2401","word":11,"said":"no","at":3.193},"length":0.9,"ease":"eio","by":"hand","about":"(creator 969) the red dashed zone is replaced by the runtime and heap going wireframe"}
 {"id":"rtz-off","target":"rt-zone","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"two-at-once","part":"p2401","word":21,"said":"still","at":6.336},"length":0.6,"by":"hand"}
 {"id":"ow-hide-memcore","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.05},"length":0.7,"by":"hand"}
 {"id":"race-hide-x86","target":"lid-x86","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"race-link"},"length":0.8,"by":"hand"}
@@ -87,3 +87,9 @@
 {"id":"room-light","target":"room","verb":"drive","channel":"dark","from":1,"to":0,"start":{"with":"cam-rust","offset":0.3},"length":1.4,"ease":"eio","by":"hand"}
 {"id":"race-dark","target":"race","verb":"drive","channel":"dark","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2402","word":0,"said":"Worse,","lead":0.2},"length":1.4,"ease":"eio","by":"hand"}
 {"id":"race-light","target":"race","verb":"drive","channel":"dark","from":1,"to":0,"start":{"with":"cam-rust","offset":0.3},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"wf-0-bc","target":"bc","verb":"drive","channel":"wireframe","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"wf-0-heap","target":"heap","verb":"drive","channel":"wireframe","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"wf-bc","target":"bc","verb":"drive","channel":"wireframe","from":0,"to":1,"start":{"with":"bc-off"},"length":1.1,"ease":"eio","by":"hand","about":"(creator 969) 'no runtime translating your code': the runtime is there only as a wireframe"}
+{"id":"wf-heap","target":"heap","verb":"drive","channel":"wireframe","from":0,"to":1,"start":{"with":"heap-sweep2"},"length":1.1,"ease":"eio","by":"hand","about":"(creator 969) 'and no pauses': the collector's heap is there only as a wireframe"}
+{"id":"wf-bc-back","target":"bc","verb":"drive","channel":"wireframe","from":1,"to":0,"start":{"with":"cam-lid","offset":1.2},"length":0.5,"ease":"eio","by":"hand","about":"solid again off camera (later chapters use it)"}
+{"id":"wf-heap-back","target":"heap","verb":"drive","channel":"wireframe","from":1,"to":0,"start":{"with":"cam-lid","offset":1.2},"length":0.5,"ease":"eio","by":"hand"}

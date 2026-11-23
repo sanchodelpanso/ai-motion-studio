@@ -32,6 +32,7 @@
   }
  },
  "channels": {
+  "wireframe": {"kind":"progress","default":0,"about":"(creator, comment 969) 0 → 1 the whole part fades to a trace and keeps its edges as thin ink lines (the look's wireframe), as the phone before it materialises: there but not in use"},
   "on": {"kind":"progress","default":1,"about":"0 → 1 the floor lays itself out"},
   "n": {"kind":"number","default":99,"about":"0 → N objects drop in, in order, each with its names' strings"},
   "links": {"kind":"progress","default":1,"about":"0 → 1 the strings between objects draw"},
