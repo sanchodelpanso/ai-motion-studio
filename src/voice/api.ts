@@ -169,12 +169,12 @@ export const voiceApi = {
   addTake: (board: string, clip: string, text: string, wav: ArrayBuffer) => apiFetch(`/api/voice/record/take?board=${encodeURIComponent(board)}&clip=${encodeURIComponent(clip)}`, {
     method: 'POST', headers: { 'Content-Type': 'audio/wav', 'X-Line-Text': encodeURIComponent(text) }, body: wav,
   }).then(r => json<{ recordings: Recordings; take: RecordedTake }>(r)),
-  /** A sentence performed: its recording (a 16-bit mono WAV) heard in the board's voice with its delivery kept, in place of the spoken one. */
-  perform: (board: string, clip: string, wav: ArrayBuffer) => apiFetch(`/api/voice/perform?board=${encodeURIComponent(board)}&clip=${encodeURIComponent(clip)}`, {
+  /** A sentence performed: the voice reads it right, with the recording's (16-bit mono WAV) tone and stress, in place of the spoken one; `seed` is the take of the voice's reading. */
+  perform: (board: string, clip: string, wav: ArrayBuffer, seed?: number) => apiFetch(`/api/voice/perform?board=${encodeURIComponent(board)}&clip=${encodeURIComponent(clip)}${seed !== undefined ? `&seed=${seed}` : ''}`, {
     method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav,
   }).then(r => json<unknown>(r)),
-  /** The same recording heard first in the board's voice (a WAV, kept: using it afterwards converts nothing). */
-  performPreview: (board: string, wav: ArrayBuffer) => apiFetch(`/api/voice/perform-preview?board=${encodeURIComponent(board)}`, {
+  /** The same heard first (a WAV, kept: using it afterwards does nothing again). */
+  performPreview: (board: string, clip: string, seed: number, wav: ArrayBuffer) => apiFetch(`/api/voice/perform-preview?board=${encodeURIComponent(board)}&clip=${encodeURIComponent(clip)}&seed=${seed}`, {
     method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav,
   }).then(async r => { if (!r.ok) throw new Error((await r.json().catch(() => ({})) as { error?: string }).error ?? serverError(r)); return r.blob(); }),
   /** A section read in one take, as a 16-bit mono WAV: cut into these lines (by their words, the marks, or the pauses), a new take of each. */

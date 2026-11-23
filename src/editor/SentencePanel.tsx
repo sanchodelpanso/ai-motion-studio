@@ -185,10 +185,11 @@ export function StylePreviews({ board, words, picked, seed, disabled, onSet }: {
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 
 /**
- * Performing a sentence: you read it into the microphone, and it is heard in the board's voice with your pace, pauses and
- * intonation kept (voice to voice, VoiceStudio's /convert). Record, hear yourself, then use it or try again.
+ * Performing a sentence: you read it into the microphone, and the voice says the words right with the tone and stress of
+ * your reading (its pitch and loudness follow yours; its pronunciation and timing stay the voice's). Record, hear the
+ * result, then use it or try again.
  */
-export function PerformSentence({ disabled, notReady, onPerform, onHear }: { disabled: boolean; /** Why recording waits (the words are not saved yet), if it does. */ notReady?: string; onPerform(wav: ArrayBuffer): Promise<void>; /** The recording heard in the voice, nothing placed. */ onHear(wav: ArrayBuffer): Promise<Blob> }) {
+export function PerformSentence({ disabled, notReady, onPerform, onHear }: { disabled: boolean; /** Why recording waits (the words are not saved yet), if it does. */ notReady?: string; onPerform(wav: ArrayBuffer): Promise<void>; /** The recording's tone and stress on the voice's reading, nothing placed. */ onHear(wav: ArrayBuffer): Promise<Blob> }) {
   const [phase, setPhase] = useState<'idle' | 'opening' | 'recording' | 'review' | 'hearing' | 'sending'>('idle'), [error, setError] = useState('');
   const mic = useRef<Mic | null>(null), [level, setLevel] = useState(0), [seconds, setSeconds] = useState(0);
   const [take, setTake] = useState<{ wav: ArrayBuffer; url: string; seconds: number } | null>(null);
@@ -236,11 +237,11 @@ export function PerformSentence({ disabled, notReady, onPerform, onHear }: { dis
   };
   const busy = disabled || phase === 'sending' || phase === 'hearing';
   return <div className="perform">
-    <div className="field-label">{tr('Perform it')}<span>{tr('your delivery, in this voice')}</span></div>
+    <div className="field-label">{tr('Perform it')}<span>{tr('your tone and stress, in this voice')}</span></div>
     {phase === 'idle' || phase === 'opening' ? <>
       <button type="button" className="quiet record" disabled={busy || phase === 'opening' || !!notReady} onClick={() => void begin()}>
         {phase === 'opening' ? <Loader2 className="glyph spin" /> : <MicIcon className="glyph" aria-hidden />}{tr('Record this sentence')}</button>
-      <p className="hint">{notReady ?? tr('Read it as you want it said. It is heard in this voice with your pace, pauses and intonation kept.')}</p>
+      <p className="hint">{notReady ?? tr('Read it as you want it said. The voice says the words right, with the tone and stress of your reading.')}</p>
     </> : phase === 'recording' ? <div className="perform-live">
       <button type="button" className="quiet stop" onClick={() => void finish()} aria-label={tr('Stop recording')}><Square className="glyph filled" /></button>
       <div className="meter" aria-hidden><i style={{ width: `${Math.min(100, Math.round(Math.sqrt(level) * 100))}%` }} /></div>

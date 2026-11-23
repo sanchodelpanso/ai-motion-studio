@@ -1,8 +1,8 @@
 import { cloneSummary } from './voice-clone.ts';
-import { CLONED_VOICE, MAX_DELIVERY_CHARS, QWEN_VOICES, SILERO_VOICES, VOICE_ENGINES, XTTS_VOICES, engineOf, validVoice, type VoiceEngine } from '../src/voice/engines.ts';
+import { CLONED_VOICE, MAX_DELIVERY_CHARS, modelOf, QWEN_VOICES, SILERO_VOICES, VOICE_ENGINES, XTTS_VOICES, engineOf, validVoice, type VoiceEngine } from '../src/voice/engines.ts';
 import { isElevenSettings } from '../src/storyboard/types.ts';
 import { elevenQuota, elevenVoices } from './voice-eleven.ts';
-import { convertRecording, studioCatalog, studioVoiceIds } from './voice-voicestudio.ts';
+import { performRecording, studioCatalog, studioVoiceIds } from './voice-voicestudio.ts';
 import { rewriteNarration } from './narration-rewrite.ts';
 import { translateNarration } from './narration-translate.ts';
 import { dubScript, dubbedBoard, dubToSpeak } from '../src/storyboard/dub.ts';
@@ -13,7 +13,8 @@ import type { VoiceStatus } from '../src/voice/api.ts';
 import { measuredVoiceRun } from './voice-timing.ts';
 import { afterVoiceRun } from './edit-commit.ts';
 import { boardVoiceScript, narrationClipId, voiceSource } from '../src/storyboard/narration.ts';
-import { pickClips } from '../src/voice/script.ts';
+import { pickClips, speakable } from '../src/voice/script.ts';
+import { directionOf } from '../src/voice/emotion.ts';
 import { serveFile } from './serve-file.ts';
 import { buildEmotionLibrary, emotionLibrary, makeEmotionPreview, stopEmotionLibrary } from './voice-emotion.ts';
 import { readStoryboard } from './storyboard-store.ts';
@@ -264,24 +265,27 @@ export function voiceApi(): Plugin {
             return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, convert, budget: body.budget, newTake: body.newTake,
               ...(voiceSource(doc) === 'narration' && { timing: measuredVoiceRun(doc) }) }, undefined, undefined, () => afterVoiceRun(doc.id, body.newTake)));
           }
-          // The same, heard first: the recording in the board's voice, sent back as a WAV and kept, so using it afterwards converts nothing.
+          // The same, heard first: the recording's tone and stress on the voice's reading of the sentence, sent back as a WAV and kept, so using it afterwards does nothing again.
           if (url === '/api/voice/perform-preview' && req.method === 'POST') {
-            const board = new URLSearchParams(query ?? '').get('board') ?? '';
-            if (!BOARD.test(board)) return reply(res, 400, { error: 'Say which storyboard.' });
+            const params = new URLSearchParams(query ?? ''), board = params.get('board') ?? '', clip = params.get('clip') ?? '', seed = Number(params.get('seed'));
+            if (!BOARD.test(board) || !CLIP_ID.test(clip) || !Number.isInteger(seed) || seed < 0 || seed > 2147483647) return reply(res, 400, { error: 'Say which storyboard, which sentence and which take.' });
             const doc = await readStoryboard(board);
-            if (engineOf(doc.voice) !== 'voicestudio' || !doc.voice?.voice) return reply(res, 400, { error: 'Performing a sentence needs a VoiceStudio voice on this board: choose one in Voice-over.' });
+            if (engineOf(doc.voice) !== 'voicestudio' || !doc.voice?.voice || voiceSource(doc) !== 'narration') return reply(res, 400, { error: 'Performing a sentence needs a VoiceStudio voice on this board: choose one in Voice-over.' });
             const problems = voiceProblems('voicestudio');
             if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ') });
+            let line;
+            try { line = pickClips(boardVoiceScript(doc).clips, [clip])[0]; } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
             const recording = await readBinaryBody(req, 60_000_000);
             try { decodeWav(recording); } catch { return reply(res, 400, { error: 'The recording is not a WAV file.' }); }
-            const body = encodeWav(await convertRecording(doc.voice.voice, recording));
+            const pcm = await performRecording({ model: modelOf(doc.voice), voice: doc.voice.voice }, { text: speakable(line.text, { numbers: doc.voice.numbers ?? true }), speed: doc.voice.speed * (line.speed ?? 1), seed, instruct: directionOf(line.text) || undefined }, recording);
+            const body = encodeWav(pcm);
             res.statusCode = 200; res.setHeader('Content-Type', 'audio/wav'); res.setHeader('Content-Length', body.length);
             return void res.end(body);
           }
           // A sentence performed: the creator's recording (a WAV body) heard in the board's voice with their delivery kept, in place of the spoken one.
           if (url === '/api/voice/perform' && req.method === 'POST') {
-            const params = new URLSearchParams(query ?? ''), board = params.get('board') ?? '', clip = params.get('clip') ?? '';
-            if (!BOARD.test(board) || !CLIP_ID.test(clip)) return reply(res, 400, { error: 'Say which storyboard and which sentence.' });
+            const params = new URLSearchParams(query ?? ''), board = params.get('board') ?? '', clip = params.get('clip') ?? '', seed = params.has('seed') ? Number(params.get('seed')) : undefined;
+            if (!BOARD.test(board) || !CLIP_ID.test(clip) || (seed !== undefined && !(Number.isInteger(seed) && seed >= 0 && seed <= 2147483647))) return reply(res, 400, { error: 'Say which storyboard and which sentence.' });
             const doc = await readStoryboard(board);
             if (engineOf(doc.voice) !== 'voicestudio' || voiceSource(doc) !== 'narration') return reply(res, 400, { error: 'Performing a sentence needs a VoiceStudio voice on this board: choose one in Voice-over.' });
             const problems = voiceProblems('voicestudio');
@@ -294,7 +298,7 @@ export function voiceApi(): Plugin {
             await mkdir(dir, { recursive: true });
             await writeFile(file, wav);
             const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice!;
-            return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, performed: { [clip]: file },
+            return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, performed: { [clip]: { file, ...(seed !== undefined && { seed }) } },
               timing: measuredVoiceRun(doc) }, undefined, undefined, () => afterVoiceRun(doc.id)));
           }
           if (url === '/api/voice/dub/generate' && req.method === 'POST') {

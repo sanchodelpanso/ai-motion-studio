@@ -9,6 +9,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { RENDERS_DIR } from './paths.ts';
+import { PROSODY_VERSION, transferProsody } from './voice-prosody.ts';
 import { decodeWav, encodeWav, trimEdges, type Pcm } from './wav.ts';
 import { stretchPcm } from './audio-stretch.ts';
 import { fail } from './http.ts';
@@ -106,8 +107,8 @@ export const resetStudio = () => { known = null; checking = null; };
 export interface StudioClip { id: string; text: string; speed: number; out: string; /** Seconds it has in the edit; spoken again faster up to `fit` when it overruns. */ slot?: number;
   /** A written direction for the delivery ("gentle, warm"), sent as `instruct`: VoxCPM2 takes it as a spoken-style prefix. */ instruct?: string;
   /** The take: the same words, direction and seed are the same audio. Drawn when left out, and reported with the clip. */ seed?: number;
-  /** A recording of the sentence (a WAV file): converted to the voice with its delivery kept, not spoken from the words. */ source?: string }
-export interface StudioRun { model: string; voice: string; language?: string; fit?: number; clips: StudioClip[]; signal?: AbortSignal; onClip?(e: { id: string; seconds: number; speed: number; /** Spoken: the take it was. */ seed?: number; /** Converted from a recording. */ performed?: true }): void }
+  /** A recording of the sentence (a WAV file): its tone and stress are laid onto the voice's reading of the words. */ source?: string }
+export interface StudioRun { model: string; voice: string; language?: string; fit?: number; clips: StudioClip[]; signal?: AbortSignal; onClip?(e: { id: string; seconds: number; speed: number; /** Spoken: the take it was. */ seed?: number; /** Spoken with a recording's tone and stress. */ performed?: true }): void }
 
 /** The engine's range is 0.25–4; past what a narration needs, so it is held to the range the other engines have. */
 const clampSpeed = (s: number) => Math.min(2, Math.max(0.5, s));
@@ -131,63 +132,33 @@ async function speakOne(run: StudioRun, text: string, speed: number, seed: numbe
 }
 
 
-/** One multipart form to VoiceStudio: text fields and one file. Converting a recording can take as long as speaking. */
-function postForm(pathname: string, fields: Record<string, string>, file: { name: string; field: string; data: Buffer }, signal?: AbortSignal): Promise<Answer> {
-  const boundary = `----studio${Math.random().toString(16).slice(2)}`, parts: Buffer[] = [];
-  for (const [k, v] of Object.entries(fields)) parts.push(Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`));
-  parts.push(Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="${file.field}"; filename="${file.name}"\r\nContent-Type: audio/wav\r\n\r\n`), file.data, Buffer.from(`\r\n--${boundary}--\r\n`));
-  const body = Buffer.concat(parts), url = new URL(`${studioUrl()}${pathname}`), key = process.env.VOICESTUDIO_API_KEY;
-  return new Promise((resolve, reject) => {
-    const req = (url.protocol === 'https:' ? https : http).request(url, { method: 'POST', signal,
-      headers: { 'Content-Type': `multipart/form-data; boundary=${boundary}`, 'Content-Length': body.length, ...(key && { Authorization: `Bearer ${key}` }) } }, res => {
-      const chunks: Buffer[] = [];
-      res.on('data', (c: Buffer) => chunks.push(c));
-      res.on('end', () => resolve({ status: res.statusCode ?? 0, type: String(res.headers['content-type'] ?? ''), body: Buffer.concat(chunks) }));
-      res.on('error', reject);
-    });
-    req.on('error', reject);
-    req.end(body);
-  });
-}
-
 /**
- * A recording of the sentence heard in the voice: VoiceStudio's /convert with `keep_delivery`, which converts the audio
- * itself (CosyVoice 3), so the speaker's timing, pauses and intonation stay and only the voice changes. Never re-speaks.
+ * A sentence performed: the voice speaks the words right (this take, this direction), and the recording's pitch and
+ * loudness are laid onto that reading (tools/voice-prosody.ts), so what you stressed is stressed and what you mispronounced
+ * is not. Kept by recording and reading, so hearing it first and then using it speaks and transfers once.
  */
-export async function convertRecording(voice: string, recording: Buffer, signal?: AbortSignal): Promise<Pcm> {
-  // Kept by what was recorded and the voice, so hearing it first and then using it converts once.
-  const cache = path.join(RENDERS_DIR, 'voice-previews', 'performed', `${createHash('sha256').update(recording).update(voice).digest('hex').slice(0, 32)}.wav`);
+export async function performRecording(run: Pick<StudioRun, 'model' | 'voice' | 'language' | 'signal'>, line: { text: string; speed: number; seed: number; instruct?: string }, recording: Buffer): Promise<Pcm> {
+  const cache = path.join(RENDERS_DIR, 'voice-previews', 'performed', `${createHash('sha256').update(recording).update(JSON.stringify([PROSODY_VERSION, run.model, run.voice, line])).digest('hex').slice(0, 32)}.wav`);
   if (existsSync(cache)) return decodeWav(await readFile(cache));
-  let answer: Answer;
-  try { answer = await postForm('/convert', { profile_id: voice, keep_delivery: 'true', match_duration: 'false' }, { field: 'audio', name: 'recording.wav', data: recording }, signal); }
-  catch (e) {
-    if (signal?.aborted || (e as Error).name === 'AbortError') throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
-    throw fail(503, notRunning());
-  }
-  if (answer.status !== 200) throw fail(answer.status >= 500 ? 502 : 400, `VoiceStudio could not change the voice of the recording (${answer.status}): ${studioDetail(answer)}`);
-  const made = JSON.parse(answer.body.toString('utf8')) as { audio_url?: string };
-  if (!made.audio_url) throw fail(502, 'VoiceStudio answered without audio.');
-  const audio = await ask('GET', made.audio_url, undefined, signal);
-  if (audio.status !== 200) throw fail(502, `VoiceStudio made the audio but could not give it back (${audio.status}).`);
-  const pcm = trimEdges(decodeWav(audio.body));
+  const spoken = await speakOne(run as StudioRun, line.text, line.speed, line.seed, line.instruct);
+  const pcm = trimEdges(await transferProsody(spoken, recording, run.signal));
   await mkdir(path.dirname(cache), { recursive: true });
   await writeFile(cache, encodeWav(pcm));
   return pcm;
 }
-const convertOne = async (run: StudioRun, source: string) => convertRecording(run.voice, await readFile(source), run.signal);
 
 /** Speaks every clip into its `out`, one at a time (VoiceStudio runs one engine on the GPU), each trimmed of its silent edges. */
 export async function speakStudio(run: StudioRun): Promise<void> {
   if (run.clips.some(c => c.text.length > 4096)) throw fail(400, 'VoiceStudio speaks up to 4096 characters at a time; split the longer sentence.');
   for (const c of run.clips) {
     if (run.signal?.aborted) throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
+    const seed = c.seed ?? newSeed();
     if (c.source) {
-      const pcm = await convertOne(run, c.source);
+      const pcm = await performRecording(run, { text: c.text, speed: c.speed, seed, instruct: c.instruct }, await readFile(c.source));
       await writeFile(c.out, encodeWav(pcm));
-      run.onClip?.({ id: c.id, seconds: +(pcm.samples.length / pcm.rate).toFixed(3), speed: 1, performed: true });
+      run.onClip?.({ id: c.id, seconds: +(pcm.samples.length / pcm.rate).toFixed(3), speed: +c.speed.toFixed(3), seed, performed: true });
       continue;
     }
-    const seed = c.seed ?? newSeed();
     let speed = c.speed, pcm = await speakOne(run, c.text, speed, seed, c.instruct);
     const seconds = () => pcm.samples.length / pcm.rate;
     // Too long for its slot: once more, as much faster as it needs, up to `fit` (as the local runners do).

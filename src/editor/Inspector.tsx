@@ -150,8 +150,8 @@ export function SelectionInspector({ board, doc, program, voice, sound, selected
 
 /** A sentence's words, saved into the narration, then spoken again alone. */
 type Revoice = (clip: string, text: string) => Promise<void>;
-/** A sentence performed: the creator's recording (a WAV), heard in the voice with its delivery kept. */
-type Perform = (clip: string, wav: ArrayBuffer) => Promise<void>;
+/** A sentence performed: the creator's recording (a WAV) lends its tone and stress to the voice's reading (this take). */
+type Perform = (clip: string, wav: ArrayBuffer, seed: number) => Promise<void>;
 type Revoicing = { clip: string; text: string; status: string; error?: string };
 type SentenceComment = (clip: string, change: { text: string } | { remove: string }) => Promise<void>;
 
@@ -211,7 +211,7 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
       {tabs.map(([t, label]) => <button key={t} type="button" role="tab" aria-selected={t === shown} onClick={() => setTab(t)}>{tr(label)}</button>)}</div>}
     {shown === 'voice' && <div className="sentence-tab">
       {canRevoice && directed ? <>
-        {onPerform && <PerformSentence disabled={working} notReady={words !== was.words.trim() ? tr('Save the new words first, then record them.') : undefined} onPerform={wav => onPerform(clip, wav)} onHear={wav => voiceApi.performPreview(board, wav)} />}
+        {onPerform && <PerformSentence disabled={working} notReady={words !== was.words.trim() ? tr('Save the new words first, then record them.') : undefined} onPerform={wav => onPerform(clip, wav, previewTake)} onHear={wav => voiceApi.performPreview(board, clip, previewTake, wav)} />}
         <div className="field-label">{tr('Delivery')}<span>{moodName(picked)}</span></div>
         <MoodChips picked={picked} disabled={working} onToggle={toggle} />
         <div className="field-label">{tr('Take')}<span>{asked !== undefined && asked !== spokenTake ? tr('new, not spoken yet') : performed ? tr('your recording is in use') : spokenTake !== undefined ? tr('as spoken') : tr('not recorded')}</span></div>
