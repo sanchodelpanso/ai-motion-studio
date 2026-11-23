@@ -121,9 +121,11 @@ export function StylePreviews({ board, words, picked, disabled, onSet }: { board
   const pickedKey = mixKey(picked);
   const suggested = ready.filter(p => p.emotions.length > picked.length && picked.every(e => p.emotions.includes(e)));
   const groups = new Map<Category, EmotionPreview[]>([[SUGGESTED, suggested], ...MIX_CATEGORIES.map(c => [c, ready.filter(p => mixCategory(p.emotions) === c)] as [Category, EmotionPreview[]])]);
-  const cats = ([SUGGESTED, ...MIX_CATEGORIES] as Category[]).filter(c => (c === SUGGESTED ? !none : true) && groups.get(c)!.length);
+  // A short set is one list; groups are for a long one.
+  const flat = (lib?.total ?? 0) <= 14;
+  const cats = flat ? [] : ([SUGGESTED, ...MIX_CATEGORIES] as Category[]).filter(c => (c === SUGGESTED ? !none : true) && groups.get(c)!.length);
   const active = cats.includes(category) ? category : cats[0];
-  const rows = [...(groups.get(active) ?? [])].sort((a, b) => a.emotions.length - b.emotions.length || mixKey(a.emotions).localeCompare(mixKey(b.emotions)));
+  const rows = [...(flat ? ready : groups.get(active) ?? [])].sort((a, b) => a.emotions.length - b.emotions.length || mixKey(a.emotions).localeCompare(mixKey(b.emotions)));
 
   /** The kept audio of a mix in this mode, if it has been spoken. */
   const found = (mix: string[]) => mode === 'sample' ? ready.find(p => mixKey(p.emotions) === mixKey(mix)) : made.get(mixKey(mix));
@@ -161,9 +163,9 @@ export function StylePreviews({ board, words, picked, disabled, onSet }: { board
         {(['sample', 'sentence'] as Mode[]).map(m => <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>{m === 'sample' ? tr('Sample') : tr('This sentence')}</button>)}</div></div>
     <p className="hint">{mode === 'sample' ? lib && `“${lib.phrase}”` : tr('Your own words in each mix. A mix is spoken the first time you play it, then kept; nothing is saved to the narration.')}</p>
     <ul className="mix-list pinned">{row(picked, 'mine', tr('Your mix'))}</ul>
-    <div className="cat-pills" role="tablist" aria-label={tr('Groups of mixes')}>
+    {!flat && <div className="cat-pills" role="tablist" aria-label={tr('Groups of mixes')}>
       {cats.map(c => <button key={c} type="button" role="tab" aria-selected={c === active} onClick={() => setCategory(c)}>{tr(c)} <em>{groups.get(c)!.length}</em></button>)}
-    </div>
+    </div>}
     {mode === 'sentence' && missing > 0 && <div className="range-row build-row">
       <span className="hint">{batch ? `${batch.done} ${tr('of')} ${batch.total} ${tr('spoken')}` : `${missing} ${tr('in this group not spoken yet')}`}</span>
       <button type="button" className="quiet" disabled={disabled || (!batch && !words.trim())} onClick={() => batch ? (stopBatch.current = true) : void makeGroup()}>{batch ? tr('Stop') : tr('Speak them all')}</button>

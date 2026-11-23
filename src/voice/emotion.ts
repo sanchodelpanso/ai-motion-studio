@@ -49,23 +49,14 @@ const CROSS_STRONG: [string, string][] = [
 const choose = (list: string[], n: number): string[][] => n === 0 ? [[]] : list.flatMap((x, i) => choose(list.slice(i + 1), n - 1).map(rest => [x, ...rest]));
 
 /**
- * The mixes previewed, most useful first, never more than `limit`: no direction; each mood; pairs inside a family and
- * across soft × curious; the pairs of strong with a softer or curious mood; then triples (and the four the board's
- * first sentence used) that build on gentle, warm, curious or thoughtful. The same list every time.
+ * The mixes previewed: a short set, not every combination. Chosen 2026-11-23 from 42 candidates spoken four times each
+ * (scripts/emotion-select.py): a mix is kept when its takes differ from the others beyond what shuffling the labels
+ * gives (unhurried, gentle, tender, awed, wry, curious + playful, gentle + reassuring, unhurried + playful, serious), with
+ * no direction as the reference, and spread over the soft, curious and strong families. The differences are small: one
+ * take cannot be told from another mix's by the numbers, so the previews are for the ear.
  */
-export function previewMixes(limit = 200): string[][] {
-  const out: string[][] = [[]], seen = new Set<string>(['']);
-  const add = (list: string[]) => { const m = normaliseEmotions(list), k = m.join(','); if (!seen.has(k) && out.length < limit) { seen.add(k); out.push(m); } };
-  for (const e of EMOTIONS) add([e]);
-  for (const f of [SOFT, CURIOUS, STRONG]) choose(f, 2).forEach(add);
-  for (const s of SOFT) for (const c of CURIOUS) add([s, c]);
-  CROSS_STRONG.forEach(add);
-  add(['gentle', 'warm', 'inviting', 'unhurried']); add(['gentle', 'warm', 'calm', 'unhurried']); add(['warm', 'tender', 'intimate', 'gentle']);
-  for (const t of choose(SOFT, 3)) if (t.includes('gentle') || t.includes('warm')) add(t);
-  for (const t of choose(CURIOUS, 3)) if (t.includes('curious') || t.includes('thoughtful')) add(t);
-  for (const s of ['gentle', 'warm']) for (const p of choose(CURIOUS, 2)) if (p.includes('curious') || p.includes('thoughtful')) add([s, ...p]);
-  return out;
-}
+const CURATED: string[][] = [[], ['gentle'], ['unhurried'], ['tender'], ['gentle', 'reassuring'], ['unhurried', 'playful'], ['awed'], ['wry'], ['curious', 'playful'], ['serious']];
+export function previewMixes(limit = 200): string[][] { return CURATED.slice(0, limit).map(normaliseEmotions); }
 
 /** The groups the mixes are browsed by, in the order shown. */
 export const MIX_CATEGORIES = ['Single moods', 'Soft', 'Curious', 'Strong', 'Soft + curious', 'Strong + softer'] as const;

@@ -35,6 +35,11 @@ const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 async function readIndex(key: string): Promise<EmotionPreview[]> {
   try { const list = JSON.parse(await readFile(indexFile(key), 'utf8')); return Array.isArray(list) ? list : []; } catch { return []; }
 }
+/** What the library holds: the mixes of the current set (others made before it was cut down stay on disk, unlisted). */
+async function readSet(key: string): Promise<EmotionPreview[]> {
+  const inSet = new Set(previewMixes().map(m => m.join(',')));
+  return (await readIndex(key)).filter(p => inSet.has(p.emotions.join(',')));
+}
 const keep = (key: string, entry: EmotionPreview) => {
   const step = writing.then(async () => {
     const all = (await readIndex(key)).filter(x => x.key !== entry.key);
@@ -84,7 +89,7 @@ let build: Build | null = null, lastError: { lib: string; error: string } | null
 export async function emotionLibrary(doc: StoryboardDoc, words?: string): Promise<EmotionLibrary> {
   const s = settingsOf(doc), lib = libraryKey(s);
   return {
-    phrase: SAMPLE_PHRASE, total: previewMixes().length, ready: await readIndex(lib),
+    phrase: SAMPLE_PHRASE, total: previewMixes().length, ready: await readSet(lib),
     ...(words && { sentence: (await readSentences(doc.id)).filter(x => x.lib === lib && x.words === wordsKey(words)).map(({ lib: _l, words: _w, ...e }) => e) }),
     building: build && build.lib === lib ? { done: build.done, total: build.total, current: build.current } : null,
     ...(lastError?.lib === lib && !build && { error: lastError.error }),
