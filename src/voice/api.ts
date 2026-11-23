@@ -68,9 +68,8 @@ export interface VoiceDone { id: string; board: string; finished: number; error?
 /** ElevenLabs runs spend characters: the most a run may use, and the clips to speak as a new take. */
 export interface GenerateOptions { budget?: number; newTake?: string[]; /** Recording: speak these lines, the ones without a take, in the narrator's cloned voice. */ cloned?: boolean;
   /** Recording: speak these lines, the ones without a take, in the voice the board had before the microphone (VoiceSettings.generated). */ standIn?: boolean }
-/** The sample phrase spoken in one mix of moods, kept: heard again for nothing. */
+/** A sentence's words spoken with a direction, kept: heard again for nothing. */
 export interface EmotionPreview { key: string; url: string; seconds: number; emotions: string[] }
-export interface EmotionLibrary { phrase: string; total: number; ready: EmotionPreview[]; sentence?: EmotionPreview[]; building: { done: number; total: number; current: string } | null; error?: string }
 export interface ElevenVoice { id: string; name: string; category: string; labels: Record<string, string>; previewUrl?: string }
 export interface ElevenQuota { used: number; limit: number; resets?: number }
 /** The VoiceStudio app's saved voice profiles (cloned and designed voices) and the engines it speaks with. */
@@ -140,11 +139,10 @@ export const voiceApi = {
   preview: (settings: VoiceIdentity & { speed: number }, signal?: AbortSignal) => apiFetch('/api/voice/preview', { ...send(settings), signal }).then(r => json<VoicePreview>(r)),
   /** A line heard in the narrator's cloned voice (XTTS-v2 from their takes, this board's first), spoken once and kept. */
   cloneLine: (board: string, text: string) => apiFetch('/api/voice/clone/line', send({ board, text })).then(r => json<VoicePreview>(r)),
-  /** The mixes of moods already spoken as previews (one sample phrase, the board's VoiceStudio voice), and a build of the rest in progress. */
-  emotionLibrary: (board: string, words?: string) => apiFetch(`/api/voice/emotion-library?board=${encodeURIComponent(board)}${words ? `&words=${encodeURIComponent(words)}` : ''}`).then(r => json<EmotionLibrary>(r)),
-  buildEmotionLibrary: (board: string, action: 'build' | 'stop') => apiFetch('/api/voice/emotion-library', send({ board, action })).then(r => json<{ ok: boolean }>(r)),
-  /** One mix, spoken now if it is not in the library yet; with `words`, those words in it instead of the sample (kept, not listed). */
-  emotionPreview: (board: string, emotions: string[], words?: string) => apiFetch('/api/voice/emotion-preview', send({ board, emotions, ...(words && { words }) })).then(r => json<EmotionPreview>(r)),
+  /** The directions this sentence's words have been heard with (the board's VoiceStudio voice), kept. */
+  emotionPreviews: (board: string, words: string) => apiFetch(`/api/voice/emotion-previews?board=${encodeURIComponent(board)}&words=${encodeURIComponent(words)}`).then(r => json<{ previews: EmotionPreview[] }>(r)),
+  /** The words spoken now with these directions (none: as they are); kept, so the same again is instant. */
+  emotionPreview: (board: string, emotions: string[], words: string) => apiFetch('/api/voice/emotion-preview', send({ board, emotions, words })).then(r => json<EmotionPreview>(r)),
   cancelPreview: () => apiFetch('/api/voice/preview/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   rewrite: (board: string, scene: string, prompt: string) => apiFetch('/api/voice/rewrite', send({ board, scene, prompt })).then(r => json<{ narration: NarrationItem[]; revision: number }>(r)),
   status: (board: string) => apiFetch(`/api/voice/status?board=${encodeURIComponent(board)}`).then(r => json<VoiceStatus>(r)),
