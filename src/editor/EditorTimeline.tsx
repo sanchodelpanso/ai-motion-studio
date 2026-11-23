@@ -244,7 +244,7 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
       // the frames open comments are about (an area note on frames marked I–O): tinted, with a bar under them
       const warn = color('--warning', '#f2a33c');
       for (const note of openNotes(live.current.doc)) {
-        if (note.end < t0 || note.start > t1) continue;
+        if (note.declined || note.end < t0 || note.start > t1) continue;
         const a = x(note.start), b = Math.max(a + 2, x(note.end));
         ctx.fillStyle = alpha(warn, 0.14); ctx.fillRect(a, TOP.frames, b - a, PICTURE + 2 * PAD);
         ctx.fillStyle = warn; ctx.fillRect(a, TOP.frames + PICTURE + 2 * PAD - 3, b - a, 3);
