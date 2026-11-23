@@ -1,6 +1,6 @@
 // The pieces of a sentence's details: its audio with a waveform, the moods it is directed with, and the style previews.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pause, Play, X } from 'lucide-react';
+import { Loader2, Pause, Play, Sparkles, X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { voiceApi, type EmotionLibrary, type EmotionPreview } from '../voice/api.ts';
 import { EMOTIONS, MIX_CATEGORIES, mixCategory, normaliseEmotions, type MixCategory } from '../voice/emotion.ts';
@@ -77,6 +77,24 @@ const SUGGESTED = 'Suggested';
 type Category = typeof SUGGESTED | MixCategory;
 type Mode = 'sample' | 'sentence';
 
+/** One mix of the list: made (play or pause it, Apply it), not made yet (tap to speak it), or being spoken (a moving bar). */
+function MixRow({ mix, label, url, seconds, playing, making, selected, applied, disabled, noWords, onHear, onApply }: {
+  mix: string[]; label?: string; url?: string; seconds?: number; playing: boolean; making: boolean; selected: boolean; applied: boolean; disabled: boolean; noWords: boolean;
+  onHear(): void; onApply(): void;
+}) {
+  const state = making ? 'making' : url ? 'made' : 'missing';
+  return <li className={`mix-row ${state}${selected ? ' sel' : ''}${applied ? ' on' : ''}`} aria-busy={making}>
+    <button type="button" className="quiet" disabled={making || (!url && noWords)} onClick={onHear}
+      aria-label={`${state === 'missing' ? tr('Speak') : tr('Listen to')} ${moodName(mix)}`}
+      title={state === 'missing' ? tr('Not made yet: speaks it once, then plays it') : undefined}>
+      {making ? <Loader2 className="glyph spin" /> : state === 'missing' ? <Sparkles className="glyph" /> : playing ? <Pause className="glyph filled" /> : <Play className="glyph filled" />}</button>
+    <span className="mix-name">{label ? <em>{label}</em> : null}{moodName(mix)}</span>
+    <span className="mix-state">{making ? tr('Speaking…') : url ? `${(seconds ?? 0).toFixed(1)} s` : tr('Tap to generate')}</span>
+    {applied ? <span className="applied">{tr('Applied')}</span> : <button type="button" className="quiet apply" disabled={disabled} onClick={onApply}>{tr('Apply')}</button>}
+    {making && <progress aria-label={tr('Speaking…')} />}
+  </li>;
+}
+
 /**
  * Previews of the moods, browsed by group so the 200 are never one long list. Sample: one fixed phrase in every mix that
  * makes sense, built once in the background for the board's voice. This sentence: its own words in a mix, spoken when
@@ -85,9 +103,13 @@ type Mode = 'sample' | 'sentence';
 export function StylePreviews({ board, words, picked, disabled, onSet }: { board: string; words: string; picked: string[]; disabled: boolean; onSet(list: string[]): void }) {
   const [lib, setLib] = useState<EmotionLibrary | null>(null), [mode, setMode] = useState<Mode>('sample'), [making, setMaking] = useState(''), [error, setError] = useState('');
   const [category, setCategory] = useState<Category>(picked.length ? SUGGESTED : 'Single moods');
+  // The row last played stays marked, whatever happens to it after (paused, finished, the list refreshed).
+  const [selected, setSelected] = useState('');
+  const [batch, setBatch] = useState<{ done: number; total: number } | null>(null), stopBatch = useRef(false);
   const player = useAudioToggle();
   const refresh = useCallback(() => voiceApi.emotionLibrary(board, words.trim() || undefined).then(setLib, e => setError((e as Error).message)), [board, words]);
   useEffect(() => { const id = setTimeout(() => void refresh(), 350); return () => clearTimeout(id); }, [refresh]);
+  useEffect(() => () => { stopBatch.current = true; }, []);
   const building = !!lib?.building;
   useEffect(() => { if (!building) return; const id = setInterval(() => void refresh(), 1500); return () => clearInterval(id); }, [building, refresh]);
   // A first pick moves to what builds on it; letting go of every pick goes back to the single moods.
@@ -102,41 +124,50 @@ export function StylePreviews({ board, words, picked, disabled, onSet }: { board
   const active = cats.includes(category) ? category : cats[0];
   const rows = [...(groups.get(active) ?? [])].sort((a, b) => a.emotions.length - b.emotions.length || mixKey(a.emotions).localeCompare(mixKey(b.emotions)));
 
-  /** What plays for a mix in this mode: its kept audio, or (asked for) spoken now first. */
-  const urlOf = (mix: string[]) => mode === 'sample' ? ready.find(p => mixKey(p.emotions) === mixKey(mix))?.url : made.get(mixKey(mix))?.url;
-  const hear = async (mix: string[]) => {
-    const k = mixKey(mix), have = urlOf(mix);
-    if (have) return player.toggle(have, have);
+  /** The kept audio of a mix in this mode, if it has been spoken. */
+  const found = (mix: string[]) => mode === 'sample' ? ready.find(p => mixKey(p.emotions) === mixKey(mix)) : made.get(mixKey(mix));
+  /** Plays a mix: its kept audio, or (not made yet) speaks it first. */
+  const hear = async (mix: string[], andPlay = true) => {
+    const k = mixKey(mix), have = found(mix);
+    setSelected(k);
+    if (have) { if (andPlay) player.toggle(have.url, have.url); return; }
     setMaking(k); setError('');
     try {
       const p = await voiceApi.emotionPreview(board, mix, mode === 'sentence' ? words.trim() : undefined);
-      await refresh(); player.toggle(p.url, p.url);
-    } catch (e) { setError((e as Error).message); } finally { setMaking(''); }
+      await refresh(); if (andPlay) player.toggle(p.url, p.url);
+    } catch (e) { setError((e as Error).message); throw e; } finally { setMaking(''); }
+  };
+  /** Every mix of the group not spoken yet on this sentence, one after another; Stop between them. */
+  const makeGroup = async () => {
+    const todo = rows.filter(p => !found(p.emotions)).map(p => p.emotions);
+    stopBatch.current = false; setBatch({ done: 0, total: todo.length });
+    try { for (let i = 0; i < todo.length && !stopBatch.current; i++) { await hear(todo[i], false); setBatch({ done: i + 1, total: todo.length }); } } catch { /* shown on the row */ }
+    setBatch(null);
   };
   const toggleBuild = async () => {
     setError('');
     try { await voiceApi.buildEmotionLibrary(board, building ? 'stop' : 'build'); await refresh(); } catch (e) { setError((e as Error).message); }
   };
-  const Row = ({ mix, mine }: { mix: string[]; mine?: boolean }) => {
-    const url = urlOf(mix), k = mixKey(mix), asked = making === k, secs = (mode === 'sample' ? ready.find(p => mixKey(p.emotions) === k) : made.get(k))?.seconds;
-    return <li className={mine ? 'on' : undefined}>
-      <button type="button" className="quiet" disabled={asked || (mode === 'sentence' && !words.trim())} onClick={() => void hear(mix)} aria-label={`${tr('Listen to')} ${moodName(mix)}`}>
-        {asked ? '…' : url && player.isPlaying(url) ? <Pause className="glyph filled" /> : <Play className="glyph filled" />}</button>
-      <span>{mine ? `${tr('Your mix')}: ` : ''}{moodName(mix)}{secs !== undefined ? ` · ${secs.toFixed(1)} s` : url ? '' : ` · ${tr('not heard yet')}`}</span>
-      {k !== pickedKey ? <button type="button" className="quiet apply" disabled={disabled} onClick={() => onSet(mix)}>{tr('Apply')}</button> : <span />}
-    </li>;
+  const row = (mix: string[], key: string, label?: string) => {
+    const k = mixKey(mix), f = found(mix);
+    return <MixRow key={key} mix={mix} label={label} url={f?.url} seconds={f?.seconds} playing={!!f && player.isPlaying(f.url)} making={making === k} selected={selected === k}
+      applied={k === pickedKey} disabled={disabled} noWords={mode === 'sentence' && !words.trim()} onHear={() => void hear(mix).catch(() => undefined)} onApply={() => { setSelected(k); onSet(mix); }} />;
   };
+  const missing = mode === 'sentence' ? rows.filter(p => !found(p.emotions)).length : 0;
   return <div className="style-previews">
-    <div className="field-label">{tr('Style previews')}
-      <span className="seg" role="radiogroup" aria-label={tr('What the previews say')}>
-        {(['sample', 'sentence'] as Mode[]).map(m => <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>{m === 'sample' ? tr('Sample') : tr('This sentence')}</button>)}</span></div>
-    {mode === 'sample' && lib && <p className="hint">“{lib.phrase}”</p>}
-    <ul className="takes mood-previews pinned"><Row mix={picked} mine /></ul>
+    <div className="style-head"><p className="field-label">{tr('Style previews')}</p>
+      <div className="seg" role="radiogroup" aria-label={tr('What the previews say')}>
+        {(['sample', 'sentence'] as Mode[]).map(m => <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>{m === 'sample' ? tr('Sample') : tr('This sentence')}</button>)}</div></div>
+    <p className="hint">{mode === 'sample' ? lib && `“${lib.phrase}”` : tr('Your own words in each mix. A mix is spoken the first time you play it, then kept; nothing is saved to the narration.')}</p>
+    <ul className="mix-list pinned">{row(picked, 'mine', tr('Your mix'))}</ul>
     <div className="cat-pills" role="tablist" aria-label={tr('Groups of mixes')}>
       {cats.map(c => <button key={c} type="button" role="tab" aria-selected={c === active} onClick={() => setCategory(c)}>{tr(c)} <em>{groups.get(c)!.length}</em></button>)}
     </div>
-    {mode === 'sentence' && <p className="hint">{tr('Speaks this sentence\'s own words in a mix the first time you play it, and keeps it. Nothing is saved to the narration.')}</p>}
-    {!!rows.length && <ul className="takes mood-previews">{rows.map(p => <Row key={p.key} mix={p.emotions} />)}</ul>}
+    {mode === 'sentence' && missing > 0 && <div className="range-row build-row">
+      <span className="hint">{batch ? `${batch.done} ${tr('of')} ${batch.total} ${tr('spoken')}` : `${missing} ${tr('in this group not spoken yet')}`}</span>
+      <button type="button" className="quiet" disabled={disabled || (!batch && !words.trim())} onClick={() => batch ? (stopBatch.current = true) : void makeGroup()}>{batch ? tr('Stop') : tr('Speak them all')}</button>
+    </div>}
+    {!!rows.length && <ul className="mix-list">{rows.map(p => row(p.emotions, p.key))}</ul>}
     {lib && mode === 'sample' && <div className="range-row build-row">
       <span className="hint">{lib.building ? <><progress max={lib.building.total || 1} value={lib.building.done} /> {lib.building.done} {tr('of')} {lib.building.total} · {lib.building.current}</> : `${ready.length} ${tr('of')} ${lib.total} ${tr('samples made')}`}</span>
       {(building || ready.length < lib.total) && <button type="button" className="quiet" disabled={disabled} onClick={() => void toggleBuild()}>{building ? tr('Stop') : ready.length ? tr('Make the rest') : tr('Make the samples')}</button>}
