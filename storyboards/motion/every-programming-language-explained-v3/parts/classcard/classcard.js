@@ -33,7 +33,7 @@ function __vcTapeObj(state) {
   const g = new THREE.Group(), r = Math.min(__vcTW, __vcTH) * .2;
   // (comment 713) the print floats clear above the slab's top (.9 high, the print at 1.26): at .06 apart the two fought for the depth buffer while the
   // camera travelled, and white slashes ran through the value ("184 s")
-  g.add(rbox(__vcTW, .9, __vcTH, P.glass, { r, bevel: .3 }));
+  g.add(rbox(__vcTW, .9, __vcTH, P.glass, { r, bevel: .3, side: '#d2d0cb' })); /* (creator, 2026-11-23 "remove black border") the tape's edge is its own tone, not the board's dark */
   const pr = ink(__vcTW, __vcTH, __vcTape, { ppu: 8, lit: false, state }); pr.position.y = 1.26; g.add(pr); g.userData.print = pr;
   return g;
 }
@@ -82,7 +82,7 @@ function __vcFrameDraw(c, W, H, s) {
   if (s.dash) c.setLineDash([7, 6]);
   // the outline, drawn from the top-left corner clockwise
   const L = 2 * (w + h), u = __vcC(s.o ?? 1) * L;
-  if (u > 0) {
+  if (u > 0 && (s.dash || (s.o ?? 1) < .999)) { /* (creator, 2026-11-23: no black border) the rule shows only while it is drawn on and as the ghost of a card compiled away */
     c.beginPath(); c.moveTo(x0 + r, y0);
     const run = [[x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h], [x0, y0], [x0 + r, y0]];
     let left = u, px = x0 + r, py = y0;
@@ -179,7 +179,7 @@ function build(p) {
   U.frame = ink(__vcW + 20, __vcD + 20, __vcFrameDraw, { ppu: 8, state: { o: 0 } }); U.frame.position.y = .05; g.add(U.frame);
   // (comment 485) the card's cream body, its four slots real pockets; it rises out of the paper under the outline once drawn
   const pk = __vcF.map((_, i) => ({ x: __vcW / 2 + __vcSC - __vcSW / 2, y: __vcD / 2 + __vcROWS[i] - __vcPH / 2, w: __vcSW, h: __vcPH, r: 6 }));
-  U.body = pocketBox(__vcW, __vcBH, __vcD, P.card, { r: 8, inset: 0, depth: __vcPD, bevel: .5, side: P.cardSide, floor: P.board, pockets: pk }); // (creator, 2026-11-19: no new colour) the pockets' floor in the board's charcoal, the video's dark pocket, not a khaki
+  U.body = pocketBox(__vcW, __vcBH, __vcD, '#cac9c6', { r: 8, inset: 0, depth: __vcPD, bevel: .5, side: P.cardSide, floor: '#c4c2bd', pockets: pk }); // (creator, 2026-11-19: no new colour) the pockets' floor in the board's charcoal, the video's dark pocket, not a khaki
   __vcOwn(U.body); U.body.scale.y = .001; U.body.visible = false; g.add(U.body);
   // (comment 710) 620 × 112: wide enough for the error message at code size; its top-left corner stays where it was (-160, 119)
   U.call = ink(620, 112, __vcCallDraw, { ppu: 8, state: {} }); U.call.position.set(-__vcW / 2 + 100 - 110 + 310, .05, __vcCALLZ + 13 - 30 + 56); g.add(U.call);
