@@ -2,7 +2,7 @@
  "$name": "the-tap@ch",
  "scene": "the-tap",
  "span": ["the-tap","seven-languages","what-it-reads","the-question"],
- "length": 70.756,
+ "length": 68.655,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [{"id":"room","type":"darkroom","about":"(style review trial) the dark room for the gates: charcoal from the dive into the chip until the camera leaves for the stack","at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"col":"#2c2c2e"}},
@@ -27,9 +27,9 @@
  "clips": {
   "$scenes": [
    {"scene":"the-tap","at":0,"file":"clips/01-the-tap.jsonl"},
-   {"scene":"seven-languages","at":7.35,"file":"clips/02-seven-languages.jsonl"},
-   {"scene":"what-it-reads","at":33.416,"file":"clips/03-what-it-reads.jsonl"},
-   {"scene":"the-question","at":53.788,"file":"clips/04-the-question.jsonl"}
+   {"scene":"seven-languages","at":7.13,"file":"clips/02-seven-languages.jsonl"},
+   {"scene":"what-it-reads","at":33.196,"file":"clips/03-what-it-reads.jsonl"},
+   {"scene":"the-question","at":51.355,"file":"clips/04-the-question.jsonl"}
   ]
  },
  "made": {
