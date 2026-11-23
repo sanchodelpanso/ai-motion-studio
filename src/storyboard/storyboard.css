@@ -3630,6 +3630,9 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .sentence-words { display: grid; gap: 6px; margin: 4px 0 12px; }
 .sb .sentence-words textarea { min-height: 0; padding: 6px 8px; font-size: var(--text-ui); line-height: 1.45; resize: vertical; }
 .sb .sentence-words .range-row { margin: 0; }
+.sb .revoice-status { display: grid; gap: 6px; margin: 4px 0 10px; }
+.sb .revoice-status progress { width: 100%; height: 6px; }
+.sb .revoice-status .hint, .sb .revoice-status .error { margin: 0; }
 .sb .sentence-comments { display: grid; gap: 6px; margin: 0 0 14px; }
 .sb .sentence-comments .field-label { margin: 0; }
 .sb .sentence-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }

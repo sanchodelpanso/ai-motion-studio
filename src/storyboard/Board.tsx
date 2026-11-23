@@ -570,21 +570,44 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   };
   // The Inspector's sentence box: its words saved into the plan as an edit (when they changed), then only this sentence
   // spoken again in the board's voice; the rest of the voice-over keeps its audio and the scene is laid out again.
+  // `revoicing` follows it from the click until the voice job has ended, so the Inspector can say where it is.
+  const [revoicing, setRevoicing] = useState<{ clip: string; text: string; error?: string } | null>(null);
+  const revoiceSeen = useRef(false);
   const revoiceSentence = async (clip: string, text: string) => {
     const k = clip.lastIndexOf('__'), scene = doc.scenes.find(s => s.id === clip.slice(0, k)), part = clip.slice(k + 2), item = scene?.narration.find(n => n.id === part);
     const words = text.trim();
-    if (!scene || !item || isPause(item)) throw new Error(tr('This sentence is not in the plan any more.'));
-    if (!words) throw new Error(tr('A sentence needs words.'));
-    const settings = doc.voice, engine = settings ? engineOf(settings) : 'kokoro', changed = words !== item.say;
-    const chars = speakable(words, { numbers: settings?.numbers ?? true }).length;
-    if (engine === 'elevenlabs' && !await approveCharacters(chars)) return;
-    if (changed) {
-      const saved = await planApi.edit(doc.id, { scene: scene.id, revision: doc.review?.revision ?? 0, edit: { narration: scene.narration.map(n => n.id === part ? { ...n, say: words } : n) }, note: 'Edited a sentence in the Inspector.' });
-      onReplace(saved.doc);
-    }
-    await voiceApi.generate(doc.id, [clip], { ...(engine === 'elevenlabs' && { budget: chars }), ...(!changed && { newTake: [clip] }) });
-    void voice.refresh();
+    try {
+      if (!scene || !item || isPause(item)) throw new Error(tr('This sentence is not in the plan any more.'));
+      if (!words) throw new Error(tr('A sentence needs words.'));
+      const settings = doc.voice, engine = settings ? engineOf(settings) : 'kokoro', changed = words !== item.say;
+      const chars = speakable(words, { numbers: settings?.numbers ?? true }).length;
+      if (engine === 'elevenlabs' && !await approveCharacters(chars)) return;
+      revoiceSeen.current = false;
+      setRevoicing({ clip, text: words });
+      if (changed) {
+        const saved = await planApi.edit(doc.id, { scene: scene.id, revision: doc.review?.revision ?? 0, edit: { narration: scene.narration.map(n => n.id === part ? { ...n, say: words } : n) }, note: 'Edited a sentence in the Inspector.' });
+        onReplace(saved.doc);
+      }
+      await voiceApi.generate(doc.id, [clip], { ...(engine === 'elevenlabs' && { budget: chars }), ...(!changed && { newTake: [clip] }) });
+      revoiceSeen.current = true;
+      void voice.refresh();
+    } catch (e) { setRevoicing(r => ({ clip, text: r?.text ?? words, error: (e as Error).message })); }
   };
+  // The job seen running and then gone: the sentence is spoken (or the job failed, which the Inspector shows).
+  useEffect(() => {
+    if (!revoicing || revoicing.error || !voice.status) return;
+    if (voice.status.job && narrationJob(voice.status.job)) { revoiceSeen.current = true; return; }
+    if (!revoiceSeen.current) return;
+    const err = voice.status.last?.error;
+    setRevoicing(err ? { ...revoicing, error: err } : null);
+  }, [voice.status, revoicing]);
+  /** What the voice job is doing, in a few words, while a sentence is being revoiced. */
+  const revoiceStatus = (() => {
+    const j = voice.status?.job;
+    if (!revoicing || revoicing.error) return '';
+    if (!j || !narrationJob(j)) return tr('Saving the words…');
+    return j.phase ? j.phase : j.done.length < j.total ? `${tr('Speaking')} ${j.done.length + 1} ${tr('of')} ${j.total}…` : tr('Laying the scene out on the new voice…');
+  })();
   /** The Graph view, on a video with a motion graph; else the render. */
   const shownView: View = (view === 'graph' || view === 'camera') && !graphBased ? 'render' : view;
   /** The Camera view's stretch picked for a comment, in seconds of the scene at the playhead. */
@@ -909,7 +932,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} sound={sound.status} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error}
         onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined}
         onComment={editing && !shortening.busy ? commentSentence : undefined} commentFocus={commentFocus}
-        onRevoice={editing && !dubbed && !voice.running && doc.voice && engineOf(doc.voice) !== 'mic' ? revoiceSentence : undefined} />
+        onRevoice={editing && !dubbed && (!voice.running || !!revoicing) && doc.voice && engineOf(doc.voice) !== 'mic' ? revoiceSentence : undefined}
+        revoicing={revoicing && { ...revoicing, status: revoiceStatus }} onRevoiceDone={() => setRevoicing(null)} />
       : <CutSummary board={doc.id} doc={cut.doc} saved={doc.edit} voice={cut.voice} sound={sound.status} program={program} analysis={analysis} analysisError={analysisError} time={currentTime}
         onEdit={cut.editCut} onSelect={selectInCut} onSound={sound.refresh} onPropose={cut.propose} error={cut.error} />}
   </>;
