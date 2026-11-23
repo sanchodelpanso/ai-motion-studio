@@ -24,7 +24,8 @@ const libraryKey = (s: Settings) => createHash('sha256').update(JSON.stringify([
 const indexFile = (key: string) => path.join(RENDERS_DIR, 'voice-previews', 'emotion-library', `${key}.json`);
 const nameOf = (list: string[]) => list.length ? list.join(' · ') : 'no direction';
 
-let writing: Promise<unknown> = Promise.resolve();
+let writing: Promise<unknown> = Promise.resolve(), asking = 0;
+const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 async function readIndex(key: string): Promise<EmotionPreview[]> {
   try { const list = JSON.parse(await readFile(indexFile(key), 'utf8')); return Array.isArray(list) ? list : []; } catch { return []; }
 }
@@ -38,12 +39,27 @@ const keep = (key: string, entry: EmotionPreview) => {
   return step;
 };
 
-/** The sample in one mix (none: as it is), kept; heard again it costs nothing. */
-export async function makeEmotionPreview(doc: StoryboardDoc, emotions: string[]): Promise<EmotionPreview> {
-  const s = settingsOf(doc), list = normaliseEmotions(emotions);
-  const p = await previewVoice(s, { text: withEmotion(SAMPLE_PHRASE, list), board: doc.id });
+/**
+ * The sample in one mix (none: as it is), kept in the library; heard again it costs nothing. With `words` (a sentence of
+ * the video, not yet saved in this mix) those are spoken instead: kept as a preview too, so asking again is instant,
+ * but not listed in the library.
+ */
+export async function makeEmotionPreview(doc: StoryboardDoc, emotions: string[], words?: string): Promise<EmotionPreview> {
+  const s = settingsOf(doc), list = normaliseEmotions(emotions), text = withEmotion(words ?? SAMPLE_PHRASE, list);
+  let p;
+  if (words === undefined) p = await previewVoice(s, { text, board: doc.id });
+  else {
+    // Asked for while the library is being built or another voice job runs: the build lets this go first, and it waits its turn.
+    asking++;
+    try {
+      for (let waited = 0; ; waited += 400) {
+        try { p = await previewVoice(s, { text, board: doc.id }); break; }
+        catch (e) { if ((e as { status?: number }).status !== 409 || waited >= 60_000) throw e; await sleep(400); }
+      }
+    } finally { asking--; }
+  }
   const entry = { key: p.key, url: p.url, seconds: p.seconds, emotions: list };
-  await keep(libraryKey(s), entry);
+  if (words === undefined) await keep(libraryKey(s), entry);
   return entry;
 }
 
@@ -71,6 +87,7 @@ export function buildEmotionLibrary(doc: StoryboardDoc): void {
       const todo = previewMixes().filter(m => !have.has(m.join(',')));
       run.total = todo.length;
       for (const mix of todo) {
+        while (asking > 0 && !run.stopped) await sleep(300);
         if (run.stopped) break;
         run.current = nameOf(mix);
         await makeEmotionPreview(doc, mix);

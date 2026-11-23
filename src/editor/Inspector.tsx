@@ -210,7 +210,7 @@ function SentenceWords({ board, clip, said, directed, onRevoice, mine, onDone }:
     <textarea rows={3} value={working ? parseEmotion(mine.text).words : text} disabled={working} maxLength={2000} aria-label={tr('The words of this sentence')}
       onChange={e => setText(e.target.value)}
       onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); go(); } if (e.key === 'Escape') (e.target as HTMLElement).blur(); }} />
-    {directed && <EmotionPicker board={board} picked={picked} disabled={working} onToggle={toggle} onSet={setPicked} />}
+    {directed && <EmotionPicker board={board} words={words} picked={picked} disabled={working} onToggle={toggle} onSet={setPicked} />}
     {working ? <RevoiceStatus mine={mine} onDone={onDone} inline /> : <div className="range-row">
       <button type="button" disabled={!words} onClick={go} title={changed ? tr('Saves the words in the narration and speaks only this sentence again (⌘↩)') : tr('Speaks only this sentence again (⌘↩)')}>
         {changed ? tr('Save & revoice') : tr('Revoice')}</button>
@@ -228,8 +228,8 @@ const mixKey = (list: string[]) => normaliseEmotions(list).join(',');
  * (at most 200, built once in the background for the board's voice and kept): the list under the chips is every mix
  * made that contains what is picked, to play or use. A mix outside the library is spoken on its own when asked.
  */
-function EmotionPicker({ board, picked, disabled, onToggle, onSet }: { board: string; picked: string[]; disabled: boolean; onToggle(e: string): void; onSet(list: string[]): void }) {
-  const [lib, setLib] = useState<EmotionLibrary | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState(''), [playing, setPlaying] = useState('');
+function EmotionPicker({ board, words, picked, disabled, onToggle, onSet }: { board: string; /** The sentence's words as typed: what "Hear it on this sentence" speaks. */ words: string; picked: string[]; disabled: boolean; onToggle(e: string): void; onSet(list: string[]): void }) {
+  const [lib, setLib] = useState<EmotionLibrary | null>(null), [busy, setBusy] = useState<'' | 'sample' | 'sentence'>(''), [error, setError] = useState(''), [playing, setPlaying] = useState('');
   const audio = useRef<HTMLAudioElement | null>(null);
   const refresh = useCallback(() => voiceApi.emotionLibrary(board).then(setLib, e => setError((e as Error).message)), [board]);
   useEffect(() => { void refresh(); }, [refresh]);
@@ -249,8 +249,13 @@ function EmotionPicker({ board, picked, disabled, onToggle, onSet }: { board: st
   };
   const hear = async () => {
     if (here) return play(here);
-    setBusy(true); setError('');
-    try { const p = await voiceApi.emotionPreview(board, picked); await refresh(); play(p); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+    setBusy('sample'); setError('');
+    try { const p = await voiceApi.emotionPreview(board, picked); await refresh(); play(p); } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
+  };
+  /** The sentence's own words in this mix, before anything is saved; kept on the server, so the same again is instant. */
+  const hearSentence = async () => {
+    setBusy('sentence'); setError('');
+    try { play(await voiceApi.emotionPreview(board, picked, words)); } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
   };
   const toggleBuild = async () => {
     setError('');
@@ -263,9 +268,12 @@ function EmotionPicker({ board, picked, disabled, onToggle, onSet }: { board: st
       {[...EMOTIONS, ...picked.filter(e => !(EMOTIONS as readonly string[]).includes(e))].map(e => <button key={e} type="button" className="chip" aria-pressed={picked.includes(e)} disabled={disabled} onClick={() => onToggle(e)}>{e}</button>)}
     </div>
     <div className="range-row">
-      <button type="button" className="quiet" disabled={disabled || busy} onClick={() => void hear()}
+      <button type="button" disabled={disabled || !!busy || !words} onClick={() => void hearSentence()}
+        title={tr('Speaks this sentence\'s words in this mix now, without saving anything; asking again plays it at once')}>
+        {busy === 'sentence' ? tr('Speaking…') : tr('Hear it on this sentence')}</button>
+      <button type="button" className="quiet" disabled={disabled || !!busy} onClick={() => void hear()}
         title={here ? tr('Plays the sample in this mix') : tr('Speaks the sample in this mix once and keeps it')}>
-        {busy ? tr('Speaking…') : here ? tr('Hear this mix') : tr('Preview this mix')}</button>
+        {busy === 'sample' ? tr('Speaking…') : here ? tr('Hear the sample') : tr('Preview the sample')}</button>
       {lib && <button type="button" className="quiet" disabled={disabled || (!building && ready.length >= lib.total)} onClick={() => void toggleBuild()}
         title={tr('Speaks the sample once in each of the mixes that make sense together, one after another, and keeps them; those already made are skipped. It can be stopped and carried on.')}>
         {building ? tr('Stop') : ready.length >= lib.total ? tr('All previews made') : ready.length ? tr('Make the rest of the previews') : tr('Make the previews')}</button>}

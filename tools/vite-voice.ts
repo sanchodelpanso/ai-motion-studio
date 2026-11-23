@@ -194,11 +194,12 @@ export function voiceApi(): Plugin {
             return reply(res, 202, { ok: true });
           }
           if (url === '/api/voice/emotion-preview' && req.method === 'POST') {
-            const body = JSON.parse(await readBody(req)) as { board?: string; emotions?: unknown };
+            const body = JSON.parse(await readBody(req)) as { board?: string; emotions?: unknown; words?: unknown };
+            if (body.words !== undefined && (typeof body.words !== 'string' || !body.words.trim() || body.words.length > 1000)) return reply(res, 400, { error: 'The words to speak are up to 1000 characters.' });
             if (typeof body.board !== 'string' || !BOARD.test(body.board) || !Array.isArray(body.emotions) || body.emotions.length > 8 || body.emotions.some(e => typeof e !== 'string' || !/^[a-z][a-z -]{1,24}$/i.test(e))) return reply(res, 400, { error: 'Say which storyboard and up to 8 moods.' });
             const problems = voiceProblems('voicestudio');
             if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message} ${p.fix ?? ''}`).join(' ') });
-            return reply(res, 200, await makeEmotionPreview(await readStoryboard(body.board), body.emotions as string[]));
+            return reply(res, 200, await makeEmotionPreview(await readStoryboard(body.board), body.emotions as string[], body.words as string | undefined));
           }
           if (url === '/api/voice/clone/line' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as { board?: string; text?: string };
