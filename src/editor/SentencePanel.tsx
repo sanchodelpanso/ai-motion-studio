@@ -1,6 +1,6 @@
 // The pieces of a sentence's details: its audio with a waveform, the moods it is directed with, and the style previews.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Loader2, Pause, Play, Sparkles, X } from 'lucide-react';
+import { Check, Loader2, Pause, Play, Sparkles, X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { voiceApi, type EmotionLibrary, type EmotionPreview } from '../voice/api.ts';
 import { EMOTIONS, MIX_CATEGORIES, mixCategory, normaliseEmotions, type MixCategory } from '../voice/emotion.ts';
@@ -90,7 +90,7 @@ function MixRow({ mix, label, url, seconds, playing, making, selected, applied, 
       {making ? <Loader2 className="glyph spin" /> : state === 'missing' ? <Sparkles className="glyph" /> : playing ? <Pause className="glyph filled" /> : <Play className="glyph filled" />}</button>
     <span className="mix-name">{label ? <em>{label}</em> : null}{moodName(mix)}</span>
     <span className="mix-state">{making ? tr('Speaking…') : url ? `${(seconds ?? 0).toFixed(1)} s` : tr('Tap to generate')}</span>
-    {applied ? <span className="applied">{tr('Applied')}</span> : <button type="button" className="quiet apply" disabled={disabled} onClick={onApply}>{tr('Apply')}</button>}
+    {applied ? <span className="applied"><Check className="glyph" aria-hidden />{tr('Applied')}</span> : <button type="button" className="quiet apply" disabled={disabled} onClick={onApply}>{tr('Apply')}</button>}
     {making && <progress aria-label={tr('Speaking…')} />}
   </li>;
 }
@@ -159,10 +159,11 @@ export function StylePreviews({ board, words, picked, disabled, onSet }: { board
   const missing = mode === 'sentence' ? rows.filter(p => !found(p.emotions)).length : 0;
   return <div className="style-previews">
     <div className="style-head"><p className="field-label">{tr('Style previews')}</p>
-      <div className="seg" role="radiogroup" aria-label={tr('What the previews say')}>
+      <div className="mode-seg" role="radiogroup" aria-label={tr('What the previews say')}>
         {(['sample', 'sentence'] as Mode[]).map(m => <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>{m === 'sample' ? tr('Sample') : tr('This sentence')}</button>)}</div></div>
     <p className="hint">{mode === 'sample' ? lib && `“${lib.phrase}”` : tr('Your own words in each mix. A mix is spoken the first time you play it, then kept; nothing is saved to the narration.')}</p>
-    <ul className="mix-list pinned">{row(picked, 'mine', tr('Your mix'))}</ul>
+    {/* A pick that is already in the list is just marked there; a new combination gets its own row to hear first. */}
+    {!rows.some(p => mixKey(p.emotions) === pickedKey) && <ul className="mix-list pinned">{row(picked, 'mine', tr('Your mix'))}</ul>}
     {!flat && <div className="cat-pills" role="tablist" aria-label={tr('Groups of mixes')}>
       {cats.map(c => <button key={c} type="button" role="tab" aria-selected={c === active} onClick={() => setCategory(c)}>{tr(c)} <em>{groups.get(c)!.length}</em></button>)}
     </div>}
@@ -170,7 +171,7 @@ export function StylePreviews({ board, words, picked, disabled, onSet }: { board
       <span className="hint">{batch ? `${batch.done} ${tr('of')} ${batch.total} ${tr('spoken')}` : `${missing} ${tr('in this group not spoken yet')}`}</span>
       <button type="button" className="quiet" disabled={disabled || (!batch && !words.trim())} onClick={() => batch ? (stopBatch.current = true) : void makeGroup()}>{batch ? tr('Stop') : tr('Speak them all')}</button>
     </div>}
-    {!!rows.length && <ul className="mix-list">{rows.map(p => row(p.emotions, p.key))}</ul>}
+    {!!rows.length && <ul className={`mix-list${flat ? ' flat' : ''}`}>{rows.map(p => row(p.emotions, p.key))}</ul>}
     {lib && mode === 'sample' && <div className="range-row build-row">
       <span className="hint">{lib.building ? <><progress max={lib.building.total || 1} value={lib.building.done} /> {lib.building.done} {tr('of')} {lib.building.total} · {lib.building.current}</> : `${ready.length} ${tr('of')} ${lib.total} ${tr('samples made')}`}</span>
       {(building || ready.length < lib.total) && <button type="button" className="quiet" disabled={disabled} onClick={() => void toggleBuild()}>{building ? tr('Stop') : ready.length ? tr('Make the rest') : tr('Make the samples')}</button>}

@@ -3652,19 +3652,21 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .style-previews .hint { margin: 0; }
 .sb .style-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
 .sb .style-head .field-label { margin: 0; }
-.sb .style-previews .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.sb .style-previews .seg button { height: 26px; padding: 0 10px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--text-caption); cursor: pointer; white-space: nowrap; }
-.sb .style-previews .seg button + button { border-left: 1px solid var(--line); }
-.sb .style-previews .seg button[aria-checked="true"] { background: var(--panel2); color: var(--text); }
+.sb .style-previews .mode-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.sb .style-previews .mode-seg button { height: 26px; padding: 0 10px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--text-caption); cursor: pointer; white-space: nowrap; }
+.sb .style-previews .mode-seg button + button { border-left: 1px solid var(--line); }
+.sb .style-previews .mode-seg button[aria-checked="true"] { background: var(--panel2); color: var(--text); }
 .sb .mix-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.sb .mix-list:not(.pinned) { max-height: min(320px, 42vh); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable; padding-right: 2px; }
-.sb .mix-row { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 5px 8px 5px 5px; border: 1px solid transparent; border-radius: 9px; background: var(--panel2); overflow: hidden; }
-.sb .mix-row > button:first-child { flex: none; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; }
+.sb .mix-list.flat { max-height: none; overflow: visible; scrollbar-gutter: auto; padding: 0; }
+.sb .mix-list:not(.pinned):not(.flat) { max-height: min(320px, 42vh); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable; padding-right: 2px; }
+.sb .mix-row { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; box-sizing: border-box; padding: 4px 6px 4px 4px; border: 1px solid transparent; border-radius: 9px; background: var(--panel2); overflow: hidden; }
+.sb .mix-row > button:first-child { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; }
 .sb .mix-row .mix-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-ui); }
 .sb .mix-row .mix-name em { font-style: normal; color: var(--muted); margin-right: 6px; }
 .sb .mix-row .mix-state { flex: none; font: var(--text-caption) var(--mono); color: var(--muted); }
 .sb .mix-row .apply { flex: none; height: 28px; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; }
-.sb .mix-row .applied { flex: none; padding: 0 8px; font-size: var(--text-caption); color: var(--cyan); }
+.sb .mix-row .applied { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px 0 6px; font-size: var(--text-caption); color: var(--cyan); }
+.sb .mix-row .applied .glyph { width: 13px; height: 13px; }
 .sb .mix-row.sel { border-color: color-mix(in oklab, var(--cyan) 55%, transparent); background: color-mix(in oklab, var(--cyan) 10%, var(--panel2)); }
 .sb .mix-row.on { background: color-mix(in oklab, var(--cyan) 16%, var(--panel2)); }
 .sb .mix-row.missing { background: transparent; border-color: var(--line); border-style: dashed; }
