@@ -10,7 +10,7 @@
 {"id":"race-a","target":"race","verb":"drive","channel":"a","from":0,"to":1,"start":{"scene":"the-note","part":"p1307","word":5,"said":"photo,","lead":0.5,"at":84.995},"length":6,"ease":"linear","by":"hand"}
 {"id":"c12-r7","target":"card12","verb":"drive","channel":"run","from":2,"to":3,"start":{"scene":"the-note","part":"p1308","word":0,"said":"Hand","at":87.998},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"race-b","target":"race","verb":"drive","channel":"b","from":0,"to":1,"start":{"scene":"the-note","part":"p1308","word":3,"said":"note,","at":88.42,"by":"hand"},"length":1.6,"ease":"eio","by":"hand"}
-{"id":"cam-free","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[0,0,1290,0,56,1700,14],"eio"]],"start":{"scene":"the-note","part":"p1309","word":0,"said":"When","at":91.649},"length":1.6,"by":"hand"}
+{"id":"cam-free","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[0,0,1215,0,56,1950,14],"eio"]],"start":{"scene":"the-note","part":"p1309","word":0,"said":"When","at":91.649},"length":1.6,"by":"hand"}
 {"id":"c12-r8","target":"card12","verb":"drive","channel":"run","from":3,"to":4,"start":{"scene":"the-note","part":"p1309","word":8,"said":"free","at":93.68},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"wall-door3","target":"wall","verb":"drive","channel":"door","from":0,"to":1,"start":{"scene":"the-note","part":"p1309","word":8,"said":"free","at":93.68},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"m-free","target":"memcore","verb":"drive","channel":"lk","from":2,"to":3,"start":{"scene":"the-note","part":"p1309","word":10,"said":"hand","at":94.203},"length":1,"ease":"eio","by":"hand"}
@@ -37,7 +37,7 @@
 {"id":"wall-mark13","target":"wall","verb":"drive","channel":"mark","from":0,"to":1,"start":{"after":"note-send3","gap":-0.15},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"wall-mark13-off","target":"wall","verb":"drive","channel":"mark","from":1,"to":0,"start":{"with":"cam-two"},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"s14-pad-away","target":"pad","verb":"keys","channel":"at.x","keys":[[0,null],[1,700,"eio"]],"start":{"with":"cam-two"},"length":1.2,"by":"hand"}
-{"id":"s14-sheet-away","target":"sheet","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-two"},"length":0.8,"by":"hand"}
+{"id":"s14-sheet-away","target":"sheet","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-desk"},"length":0.8,"by":"hand"}
 {"id":"s14-ledger-off","target":"wall","verb":"drive","channel":"ledger","from":1,"to":0,"start":{"with":"cam-two"},"length":0.7,"ease":"eio","by":"hand"}
 {"id":"s14-proj-off","target":"wall","verb":"drive","channel":"proj","from":1,"to":0,"start":{"with":"cam-two"},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"s14-mem-off","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-two"},"length":0.8,"by":"hand"}
