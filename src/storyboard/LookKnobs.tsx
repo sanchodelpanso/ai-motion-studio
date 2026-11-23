@@ -7,13 +7,19 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { apiFetch } from '../api-fetch.ts';
 import { loadMotionPlayback } from '../mg/playback.ts';
+import { useEngine } from './engine.tsx';
 import type { LookPatch } from '../mg/types.ts';
 
 type Hand = { tune?: Record<string, number | string>; palette?: Record<string, string> };
+/** The colours that dominate the video (look/extracted.json), most of the picture first. */
+interface Extracted { at: number; source: string; frames: number; swatches: { hex: string; share: number }[] }
 interface Knobs {
   look: string; values: Record<string, unknown>; live: string[]; hidden: { setByCode: string[]; unread: string[]; overridden: string[] };
   palette: Record<string, string>; hand: Hand | null; turned: string | null; earlier: number;
+  /** Each palette field with what the video's rules say it is for, in the rules' order. */
+  roles?: Record<string, { role: string; means: string }>; extracted?: Extracted | null;
 }
+const SWATCHES = 16;
 
 /** Sliders' ranges by knob (a knob not named here runs from 0 to three times its value). */
 const RANGE: Record<string, [number, number, number]> = {
@@ -61,11 +67,14 @@ const GROUPS: [string, string[]][] = [
 const HEX = /^#[0-9a-f]{6}$/i;
 const send = (method: string, body: unknown) => ({ method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
-export function LookKnobs({ board, sceneKey, onTry, onKept, groups = GROUPS, compact = false }: { board: string; sceneKey?: string; onTry(patch: LookPatch | null): void; onKept(): void; groups?: [string, string[]][]; compact?: boolean }) {
+export function LookKnobs({ board, sceneKey, onTry, onKept, groups = GROUPS, compact = false, only }: { board: string; sceneKey?: string; onTry(patch: LookPatch | null): void; onKept(): void; groups?: [string, string[]][]; compact?: boolean; only?: 'light' | 'palette' }) {
   const [knobs, setKnobs] = useState<Knobs | null>(null), [error, setError] = useState(''), [busy, setBusy] = useState(''), [note, setNote] = useState('');
   const [tune, setTune] = useState<Record<string, number | string>>({}), [palette, setPalette] = useState<Record<string, string>>({});
+  // the palette's tools: what the video's colours are (taken once, kept), the one picked to drop on a field, what the agent is told, the field under the pointer
+  const [extracted, setExtracted] = useState<Extracted | null>(null), [pick, setPick] = useState(''), [brief, setBrief] = useState(''), [hover, setHover] = useState('');
+  const choice = useEngine({ tools: false });
   const read = () => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/look/knobs`).then(async r => { if (!r.ok) throw new Error((await r.json()).error ?? r.statusText); return r.json() as Promise<Knobs>; })
-    .then(k => { setKnobs(k); setTune({}); setPalette({}); }, e => setError((e as Error).message));
+    .then(k => { setKnobs(k); setExtracted(k.extracted ?? null); setTune({}); setPalette({}); }, e => setError((e as Error).message));
   useEffect(() => { void read(); }, [board]); // eslint-disable-line react-hooks/exhaustive-deps
   // each knob as the board draws it (every layer of the look's code, then the knobs kept by hand): what the stage shows before anything is tried
   const base = useMemo(() => ({ tune: knobs?.values ?? {}, palette: knobs?.palette ?? {} }), [knobs]);
@@ -95,6 +104,28 @@ export function LookKnobs({ board, sceneKey, onTry, onKept, groups = GROUPS, com
     setBusy('');
   };
 
+  const paletteCall = async (body: object) => {
+    const r = await apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/look/palette`, send('POST', body)), j = await r.json();
+    if (!r.ok) throw new Error(j.error ?? r.statusText);
+    return j;
+  };
+  // the video's colours: frames of every take, reduced to what dominates them (a minute or so)
+  const extract = async () => {
+    setBusy('extract'); setNote(tr('Taking the palette from the video…'));
+    try { const e = await paletteCall({ action: 'extract' }) as Extracted; setExtracted(e); setNote(`${tr('Taken from the video')}: ${e.swatches.length} ${tr('colours in')} ${e.frames} ${tr('frames')}.`); } catch (e) { setNote((e as Error).message); }
+    setBusy('');
+  };
+  // a new palette from the agent, tried on the stage at once (it replaces an earlier try; nothing is kept until you keep it)
+  const propose = async () => {
+    setBusy('propose'); setNote(tr('The agent is choosing colours…'));
+    try {
+      const j = await paletteCall({ action: 'propose', brief, engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) }) as { name: string; mood?: string; palette: Record<string, string> };
+      setPalette(j.palette); setPick('');
+      setNote(`${j.name}${j.mood ? `: ${j.mood}` : ''} (${Object.keys(j.palette).length} ${tr('colours changed, tried on the stage; nothing is kept yet')})`);
+    } catch (e) { setNote((e as Error).message); }
+    setBusy('');
+  };
+
   if (error) return <section><p className="hint">{error}</p></section>;
   if (!knobs) return <section><p className="hint">{tr('Reading the look’s knobs…')}</p></section>;
   const control = (key: string) => {
@@ -117,16 +148,25 @@ export function LookKnobs({ board, sceneKey, onTry, onKept, groups = GROUPS, com
   return <section className={`mg-look${compact ? ' compact' : ''}`}>
     {!compact && <h3>{tr('Look')} <span className="mg-type">{knobs.look}</span></h3>}
     {!compact && <p className="hint">{knobs.turned ? `${tr('Turned')}: ${knobs.turned}` : tr('As the look is, with no turn.')}{knobs.hand ? ` · ${tr('knobs set by hand')}: ${Object.keys({ ...knobs.hand.tune, ...knobs.hand.palette }).length}` : ''} {tr('Changes show on the stage at once; nothing is kept until you keep it.')}</p>}
-    {!compact && backdrop !== null && <details open><summary>{tr('Backdrop')}</summary>
+    {!compact && only !== 'palette' && backdrop !== null && <details open><summary>{tr('Backdrop')}</summary>
       <label className="mg-knob"><span>{tr('backdrop')}</span>
         <select value={backdrop} onChange={e => setTune(t => ({ ...t, backdrop: Number(e.target.value) }))}>{names.map((n, i) => <option key={n} value={i}>{n}</option>)}</select></label>
       {control('backdropGrain')}
     </details>}
-    {shown.map(([g, keys]) => <details key={g} open={compact || g === 'Light' || g === 'Satin'}><summary>{tr(g)}</summary>{keys.map(control)}</details>)}
-    {skipped.length > 0 && <p className="hint" title={skipped.join(', ')}>{skipped.length} {tr('knobs left out: the look’s code sets them itself or never reads them')}</p>}
-    {!compact && <details><summary>{tr('Palette')}</summary>
-      <div className="mg-palette">{Object.entries(base.palette).filter(([, c]) => HEX.test(String(c))).map(([k, c]) =>
-        <label key={k} className="mg-knob" title={k}><span>{k}</span><input type="color" value={palette[k] ?? c} onChange={e => setPalette(p => ({ ...p, [k]: e.target.value }))} /></label>)}</div>
+    {only !== 'palette' && shown.map(([g, keys]) => <details key={g} open={compact || g === 'Light' || g === 'Satin'}><summary>{tr(g)}</summary>{keys.map(control)}</details>)}
+    {only !== 'palette' && skipped.length > 0 && <p className="hint" title={skipped.join(', ')}>{skipped.length} {tr('knobs left out: the look’s code sets them itself or never reads them')}</p>}
+    {only !== 'light' && <details open={compact}><summary>{tr('Palette')}</summary>
+      <div className="mg-pal-bar">
+        <button type="button" className="btn ghost" disabled={!!busy} onClick={() => void extract()} title={tr('Take the palette from the video: frames of every take, reduced to the colours that dominate them')}>{busy === 'extract' ? tr('Taking…') : tr('From video')}</button>
+        <input type="text" value={brief} placeholder={tr('what you want, e.g. cooler, less yellow')} onChange={e => setBrief(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !busy && choice.ready) void propose(); }} />
+        <button type="button" className="btn" disabled={!!busy || !choice.ready} onClick={() => void propose()} title={tr('Ask the agent for a new palette: a colour for every field, from your words and the video’s colours if they were taken')}>{busy === 'propose' ? tr('Thinking…') : tr('Propose')}</button>
+      </div>
+      <div className="mg-pal-strip">{Array.from({ length: SWATCHES }, (_, i) => { const w = extracted?.swatches[i];
+        return w ? <button key={i} type="button" className={`mg-sw${pick === w.hex ? ' on' : ''}`} style={{ background: w.hex }} title={`${w.hex} · ${(w.share * 100).toFixed(1)}% ${tr('of the video. Pick it, then click a field to use it.')}`} onClick={() => setPick(pick === w.hex ? '' : w.hex)} /> : <span key={i} className="mg-sw empty" />; })}</div>
+      <div className="mg-pal-grid">{(() => { const keys = Object.keys(base.palette).filter(k => HEX.test(String(base.palette[k]))), ruled = Object.keys(knobs.roles ?? {}).filter(k => keys.includes(k)); return [...ruled, ...keys.filter(k => !ruled.includes(k))]; })().map(k =>
+        <input key={k} type="color" className={`mg-cell${palette[k] ? ' changed' : ''}${pick ? ' dropping' : ''}`} value={palette[k] ?? base.palette[k]} aria-label={k}
+          onMouseEnter={() => setHover(k)} onClick={e => { if (pick) { e.preventDefault(); setPalette(p => ({ ...p, [k]: pick })); setPick(''); } }} onChange={e => setPalette(p => ({ ...p, [k]: e.target.value }))} />)}</div>
+      <p className="mg-pal-cap">{hover ? `${hover} ${palette[hover] ?? base.palette[hover]}${knobs.roles?.[hover] ? ` · ${knobs.roles[hover].means}` : ''}` : ' '}</p>
     </details>}
     <div className="mg-look-actions">
       <button type="button" className="btn" disabled={!tried || !!busy} onClick={() => void keep('video')}>{busy === 'video' ? tr('Keeping…') : tr('Keep for the whole video')}</button>

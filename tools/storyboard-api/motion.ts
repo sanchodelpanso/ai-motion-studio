@@ -26,6 +26,8 @@ import { listLibraryLooks } from '../look-library-store.ts';
 import { listLooks3d } from '../motion/looks3d.ts';
 import { applyStillParts, makeStill, stillCode, type StillRequest } from '../motion/still3d.ts';
 import { drawSequenceFrames, settledMoments } from '../motion/frames.ts';
+import { extractPalette, proposePalette, readExtracted, rolesOf } from '../motion/palette.ts';
+import { ENGINE_IDS, type EngineId } from '../../src/agents/engines.ts';
 import { paletteOf, readRules, rulesText, scanParts, scanText } from '../motion/rules.ts';
 import { scanJumps } from '../motion/pops.ts';
 import { addLocalType, applyLook, keepKnobs, copyTake, newBoardType, ownLook, editTypeCode, forkType, lookHelpers, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, takesOf, typeHistory } from '../motion/edits.ts';
@@ -179,6 +181,10 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         {edits: [{find, replace}]} | {clear: true} | {back: true}: the board's
  *                                                         turn of its look (2D or 3D), drawn everywhere; own copies the look's
  *                                                         helpers into the turn's code, so edits there change how every part
+ *   POST  /api/storyboards/<name>/motion/look/palette     {action: "extract", video?, frames?}: the colours that dominate the video (its own
+ *                                                         picture, or a video file by its full path), kept in look/extracted.json and
+ *                                                         returned by GET …/look/knobs (extracted, roles) | {action: "propose", engine,
+ *                                                         model?, effort?, brief?}: a colour per palette field from an agent, not kept
  *                                                         drawn with them looks (a 2D turn is kept only if every part draws)
  *   POST  /api/storyboards/<name>/motion/look/own         {code?, from?: {library, version?}, name?, notes?}: the video's own 2D
  *                                                         look (its style as code the board keeps, never the library's):
@@ -540,7 +546,7 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
     const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
     return reply(res, 200, await startComponentsJob(board, body.key, { engine: str(body.engine), model: str(body.model), effort: str(body.effort) }));
   }
-  const ed = /^\/api\/storyboards\/([^/]+)\/motion\/(code|fork|copy|takes|local|overlay|scene-look|look\/apply|look\/knobs|look\/helpers|compare|history|history\/restore|versions|versions\/restore)(?:\?.*)?$/.exec(url);
+  const ed = /^\/api\/storyboards\/([^/]+)\/motion\/(code|fork|copy|takes|local|overlay|scene-look|look\/apply|look\/knobs|look\/palette|look\/helpers|compare|history|history\/restore|versions|versions\/restore)(?:\?.*)?$/.exec(url);
   if (ed) {
     const board = decodeURIComponent(ed[1]), what = ed[2];
     if (req.method === 'GET' && what === 'code') {
@@ -559,7 +565,7 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
       const c = await readTypeCode(board, type, q.get('key') || undefined);
       return reply(res, 200, { ...c, ...read(c.code) });
     }
-    if (req.method === 'GET' && what === 'look/knobs') return reply(res, 200, await lookKnobs(board));
+    if (req.method === 'GET' && what === 'look/knobs') return reply(res, 200, { ...await lookKnobs(board), roles: await rolesOf(board), extracted: await readExtracted(board) });
     if (what === 'takes') {
       if (req.method !== 'GET') return reply(res, 405, { error: 'Use GET.' });
       const motion = await readMotion(board);
@@ -589,6 +595,15 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
         const pic = b.picture as { b64?: unknown; mime?: unknown; area?: unknown; name?: unknown } | undefined;
         const area = Array.isArray(pic?.area) && pic.area.length === 4 && pic.area.every(v => typeof v === 'number') ? pic.area as [number, number, number, number] : undefined;
         if (!str(b.type) || (pic && typeof pic.b64 !== 'string')) return reply(res, 400, { error: '{type, key?, picture?: {b64, mime?, area?: [x0, y0, x1, y1] as fractions, name?}}.' });
+    if (what === 'look/palette') {
+      // the palette from the video, or a new one from an agent: neither changes the look (the popover tries what comes back, and keeps it as knobs by hand)
+      if (b.action === 'extract') return reply(res, 200, await extractPalette(board, { video: str(b.video), frames: typeof b.frames === 'number' ? b.frames : undefined }));
+      if (b.action === 'propose') {
+        if (!ENGINE_IDS.includes(b.engine as EngineId) || (b.model !== undefined && typeof b.model !== 'string') || (b.effort !== undefined && typeof b.effort !== 'string')) return reply(res, 400, { error: '{action: "propose", engine, model?, effort?, brief?}: choose the engine to ask.' });
+        return reply(res, 200, await proposePalette(board, (await lookKnobs(board)).palette, { brief: str(b.brief), engine: b.engine as EngineId, model: str(b.model), effort: str(b.effort) }));
+      }
+      return reply(res, 400, { error: '{action: "extract", video?: <full path of a video file>, frames?} | {action: "propose", engine, model?, effort?, brief?}.' });
+    }
         const got = await partCheck({ board, type: b.type as string, key: str(b.key), ...(pic && { picture: { b64: pic.b64 as string, mime: str(pic.mime) ?? 'image/jpeg', name: str(pic.name) ?? 'the picture', ...(area && { area }) } }) });
         return reply(res, 200, { type: b.type, specimen: got.sheet?.sheet ?? null, problems: got.problems.map(p => `${p.level}: ${p.message}`), ref: got.ref, ...(got.compare && { compare: got.compare.image, palette: got.compare.palette, aspect: got.compare.aspect, ...(got.compare.silhouette && { silhouette: got.compare.silhouette }) }), ...(got.measured && { measured: checkLines(got.measured), measuredImage: got.measured.image }) });
       }

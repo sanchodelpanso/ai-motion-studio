@@ -473,7 +473,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   /** A video made as a motion graph (every new one is), or with scenes drawn from one: the Graph view has something to show. */
   const graphBased = doc.plan === 'graph' || graphs.size > 0;
   /** The light knobs over the player (a 3D look's every light, tried on the video as it plays; kept or let go). */
-  const [lightOpen, setLightOpen] = useState(false);
+  const [lightOpen, setLightOpen] = useState(false), [lookTab, setLookTab] = useState<'light' | 'palette'>('light');
   const has3d = useMemo(() => [...graphs.values()].some(g => g.played.seq.dim === '3d'), [graphs]);
   // closed (or another board), what was tried and not kept goes: the video plays its look as kept
 
@@ -1486,10 +1486,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                 await onPatch({ notes: { add: [{ id, start: at(a), end: Math.max(at(a) + .1, at(b)), text, at: Date.now() }] } });
                 setSelectedNote(id);
               }} />}
-            {lightOpen && <div className="light-pop" role="dialog" aria-label={tr('Lighting')} onPointerDown={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}>
-              <div className="light-pop-head"><b>{tr('Lighting')}</b>
+            {lightOpen && <div className="light-pop" role="dialog" aria-label={tr('Look')} onPointerDown={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}>
+              <div className="light-pop-head">
+                <span className="light-tabs">{(['light', 'palette'] as const).map(t => <button key={t} type="button" className={lookTab === t ? 'on' : ''} onClick={() => setLookTab(t)}>{tr(t === 'light' ? 'Light' : 'Palette')}</button>)}</span>
                 <button type="button" className="icon" aria-label={tr('Close')} title={tr('Close (Esc): what was not kept goes')} onClick={() => setLightOpen(false)}><X /></button></div>
-              <LookKnobs board={doc.id} groups={LIGHT_GROUPS} compact onTry={patch => { setLookTrial(doc.id, patch); invalidate(); }} onKept={invalidate} />
+              <LookKnobs board={doc.id} groups={LIGHT_GROUPS} compact only={lookTab} onTry={patch => { setLookTrial(doc.id, patch); invalidate(); }} onKept={invalidate} />
             </div>}
             <div className="controls">
               <button className="icon" disabled={index === 0 && second === 0} title={tr('Previous scene (←)')} aria-label={tr('Previous scene')} onClick={() => step(-1)}><SkipBack className="filled" /></button>
@@ -1510,8 +1511,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               {/* the take the scene plays, picked here as in the Motion graph: a shot in every scene it spans */}
               {graphBased && s && <TakePicker doc={doc} scene={s.id} playing={graphs.get(s.id)?.played.key} />}
               {playerTools}
-              <button className="icon" aria-pressed={lightOpen} disabled={!has3d} onClick={() => setLightOpen(!lightOpen)} aria-label={tr('Lighting')}
-                title={has3d ? tr('Lighting: every light of the 3D look, tried on the video as it plays, then kept for the whole video (Esc closes)') : tr('Lighting: for videos with 3D scenes')}>
+              <button className="icon" aria-pressed={lightOpen} disabled={!has3d} onClick={() => setLightOpen(!lightOpen)} aria-label={tr('Look')}
+                title={has3d ? tr('Look: the lights and the palette of the 3D look, tried on the video as it plays, then kept for the whole video (Esc closes)') : tr('Look: for videos with 3D scenes')}>
                 <Lightbulb />
               </button>
               <SceneCommentsButton index={index} open={animaticPanel === 'comments'} count={sceneAgentOpen + sceneReviewersOpen} onToggle={() => toggleAnimaticPanel('comments')}
