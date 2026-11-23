@@ -3664,6 +3664,8 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .perform-review { display: grid; gap: 8px; }
 .sb .perform-review .clip-player { border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); }
 .sb .perform-review .clip-player .hint { flex: 1; }
+.sb .perform-review .hear { height: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.sb .perform-review .hear .glyph { width: 14px; height: 14px; }
 .sb .perform-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
 .sb .perform-actions button { height: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; }
 .sb .perform-actions .primary { background: var(--cyan); color: #04141a; border-color: var(--cyan); font-weight: 600; }

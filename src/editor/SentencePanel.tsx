@@ -188,12 +188,14 @@ const fmtTime = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padS
  * Performing a sentence: you read it into the microphone, and it is heard in the board's voice with your pace, pauses and
  * intonation kept (voice to voice, VoiceStudio's /convert). Record, hear yourself, then use it or try again.
  */
-export function PerformSentence({ disabled, notReady, onPerform }: { disabled: boolean; /** Why recording waits (the words are not saved yet), if it does. */ notReady?: string; onPerform(wav: ArrayBuffer): Promise<void> }) {
-  const [phase, setPhase] = useState<'idle' | 'opening' | 'recording' | 'review' | 'sending'>('idle'), [error, setError] = useState('');
+export function PerformSentence({ disabled, notReady, onPerform, onHear }: { disabled: boolean; /** Why recording waits (the words are not saved yet), if it does. */ notReady?: string; onPerform(wav: ArrayBuffer): Promise<void>; /** The recording heard in the voice, nothing placed. */ onHear(wav: ArrayBuffer): Promise<Blob> }) {
+  const [phase, setPhase] = useState<'idle' | 'opening' | 'recording' | 'review' | 'hearing' | 'sending'>('idle'), [error, setError] = useState('');
   const mic = useRef<Mic | null>(null), [level, setLevel] = useState(0), [seconds, setSeconds] = useState(0);
   const [take, setTake] = useState<{ wav: ArrayBuffer; url: string; seconds: number } | null>(null);
+  const [heard, setHeard] = useState<{ url: string; seconds: number } | null>(null);
   const player = useAudioToggle();
   useEffect(() => () => { void mic.current?.close(); }, []);
+  useEffect(() => () => { if (heard) URL.revokeObjectURL(heard.url); }, [heard]);
   useEffect(() => () => { if (take) URL.revokeObjectURL(take.url); }, [take]);
   useEffect(() => {
     if (phase !== 'recording') return;
@@ -201,7 +203,7 @@ export function PerformSentence({ disabled, notReady, onPerform }: { disabled: b
     return () => clearInterval(id);
   }, [phase]);
   const begin = async () => {
-    setError(''); setPhase('opening'); player.stop();
+    setError(''); setPhase('opening'); player.stop(); setHeard(null);
     try {
       let settings: { deviceId?: string; noiseSuppression?: boolean } = {};
       try { settings = JSON.parse(localStorage.getItem('ems.booth') ?? '{}'); } catch { /* the system's input */ }
@@ -217,12 +219,22 @@ export function PerformSentence({ disabled, notReady, onPerform }: { disabled: b
     const wav = wavBytes(samples, rate);
     setTake({ wav, url: URL.createObjectURL(new Blob([wav], { type: 'audio/wav' })), seconds: samples.length / rate }); setPhase('review');
   };
+  /** The recording converted, not placed: played here, and kept on the server so using it next costs nothing. */
+  const hear = async () => {
+    if (!take) return;
+    setPhase('hearing'); setError('');
+    try {
+      const blob = await onHear(take.wav), url = URL.createObjectURL(blob);
+      const seconds = await new Promise<number>(resolve => { const a = new Audio(url); a.onloadedmetadata = () => resolve(a.duration); a.onerror = () => resolve(0); });
+      setHeard({ url, seconds }); setPhase('review'); player.toggle('voice', url);
+    } catch (e) { setError((e as Error).message); setPhase('review'); }
+  };
   const use = async () => {
     if (!take) return;
     setPhase('sending'); setError('');
     try { await onPerform(take.wav); setTake(null); setPhase('idle'); } catch (e) { setError((e as Error).message); setPhase('review'); }
   };
-  const busy = disabled || phase === 'sending';
+  const busy = disabled || phase === 'sending' || phase === 'hearing';
   return <div className="perform">
     <div className="field-label">{tr('Perform it')}<span>{tr('your delivery, in this voice')}</span></div>
     {phase === 'idle' || phase === 'opening' ? <>
@@ -239,9 +251,15 @@ export function PerformSentence({ disabled, notReady, onPerform }: { disabled: b
           {player.isPlaying('mine') ? <Pause className="glyph filled" /> : <Play className="glyph filled" />}</button>
         <span className="hint">{tr('Your recording')}</span><span className="mono">{take?.seconds.toFixed(1)} s</span>
       </div>
+      {heard ? <div className="clip-player">
+        <button type="button" className="quiet" onClick={() => player.toggle('voice', heard.url)} aria-label={player.isPlaying('voice') ? tr('Pause') : tr('Play it in this voice')}>
+          {player.isPlaying('voice') ? <Pause className="glyph filled" /> : <Play className="glyph filled" />}</button>
+        <span className="hint">{tr('In this voice')}</span><span className="mono">{heard.seconds.toFixed(1)} s</span>
+      </div> : <button type="button" className="quiet hear" disabled={busy} onClick={() => void hear()}>
+        {phase === 'hearing' ? <><Loader2 className="glyph spin" />{tr('Changing the voice…')}</> : <><Play className="glyph filled" />{tr('Hear it in this voice first')}</>}</button>}
       <div className="perform-actions">
         <button type="button" className="quiet" disabled={busy} onClick={() => { player.stop(); void begin(); }}>{tr('Record again')}</button>
-        <button type="button" className="primary" disabled={busy} onClick={() => void use()}>{phase === 'sending' ? <Loader2 className="glyph spin" /> : null}{tr('Use it')}</button>
+        <button type="button" className="primary" disabled={busy} onClick={() => void use()}>{phase === 'sending' ? <Loader2 className="glyph spin" /> : null}{tr(heard ? 'Use it' : 'Use it without hearing')}</button>
       </div>
     </div>}
     {error && <p className="error" role="alert">{error}</p>}

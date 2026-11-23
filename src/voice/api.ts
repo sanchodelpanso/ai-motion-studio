@@ -173,6 +173,10 @@ export const voiceApi = {
   perform: (board: string, clip: string, wav: ArrayBuffer) => apiFetch(`/api/voice/perform?board=${encodeURIComponent(board)}&clip=${encodeURIComponent(clip)}`, {
     method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav,
   }).then(r => json<unknown>(r)),
+  /** The same recording heard first in the board's voice (a WAV, kept: using it afterwards converts nothing). */
+  performPreview: (board: string, wav: ArrayBuffer) => apiFetch(`/api/voice/perform-preview?board=${encodeURIComponent(board)}`, {
+    method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav,
+  }).then(async r => { if (!r.ok) throw new Error((await r.json().catch(() => ({})) as { error?: string }).error ?? serverError(r)); return r.blob(); }),
   /** A section read in one take, as a 16-bit mono WAV: cut into these lines (by their words, the marks, or the pauses), a new take of each. */
   addSceneTake: (board: string, scene: string, clips: string[], marks: number[], wav: ArrayBuffer) => apiFetch(`/api/voice/record/scene?board=${encodeURIComponent(board)}&scene=${encodeURIComponent(scene)}`, {
     method: 'POST', headers: { 'Content-Type': 'audio/wav', 'X-Lines': encodeURIComponent(JSON.stringify(clips)), 'X-Marks': encodeURIComponent(JSON.stringify(marks)) }, body: wav,

@@ -2,7 +2,7 @@ import { cloneSummary } from './voice-clone.ts';
 import { CLONED_VOICE, MAX_DELIVERY_CHARS, QWEN_VOICES, SILERO_VOICES, VOICE_ENGINES, XTTS_VOICES, engineOf, validVoice, type VoiceEngine } from '../src/voice/engines.ts';
 import { isElevenSettings } from '../src/storyboard/types.ts';
 import { elevenQuota, elevenVoices } from './voice-eleven.ts';
-import { studioCatalog, studioVoiceIds } from './voice-voicestudio.ts';
+import { convertRecording, studioCatalog, studioVoiceIds } from './voice-voicestudio.ts';
 import { rewriteNarration } from './narration-rewrite.ts';
 import { translateNarration } from './narration-translate.ts';
 import { dubScript, dubbedBoard, dubToSpeak } from '../src/storyboard/dub.ts';
@@ -22,7 +22,7 @@ import { CLIP_ID, addSceneTake, addTake, editTake, readRecordings, takePath } fr
 import { alignLines } from './voice-align.ts';
 import { takeInUse, type RecordedLine, type TakeEdit } from '../src/voice/recording.ts';
 import { conversionKey, convertTakes, convertedPath } from './voice-convert.ts';
-import { decodeWav } from './wav.ts';
+import { decodeWav, encodeWav } from './wav.ts';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { DEFAULT_VOICE, boardVoiceDir, convertProblems, dubVoiceDir, cancelVoiceJob, englishVoices, readVoiceManifest, startVoiceJob, voiceJobStatus, voiceProblems, previewVoice, voicePreviewDir, voiceReference, xttsPython } from './voice.ts';
 
@@ -73,7 +73,7 @@ export function voiceApi(): Plugin {
         if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
         try {
           // Whether VoiceStudio is open, and its voices, as of now: voiceProblems reads them without waiting.
-          if (/^\/api\/voice\/(?:status|preview|emotion-preview|emotion-library|generate|perform|dub\/generate)$/.test(url)) await studioCatalog();
+          if (/^\/api\/voice\/(?:status|preview|emotion-preview|emotion-library|generate|perform|perform-preview|dub\/generate)$/.test(url)) await studioCatalog();
           if (url === '/api/voice/status' && req.method === 'GET') {
             const board = new URLSearchParams(query ?? '').get('board') ?? '';
             const engines = Object.fromEntries(VOICE_ENGINES.map(engine => {
@@ -263,6 +263,20 @@ export function voiceApi(): Plugin {
             const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice ?? { voice: DEFAULT_VOICE, speed: 1, fit: undefined, numbers: true, engine: undefined, instructions: undefined, model: undefined, eleven: undefined };
             return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, convert, budget: body.budget, newTake: body.newTake,
               ...(voiceSource(doc) === 'narration' && { timing: measuredVoiceRun(doc) }) }, undefined, undefined, () => afterVoiceRun(doc.id, body.newTake)));
+          }
+          // The same, heard first: the recording in the board's voice, sent back as a WAV and kept, so using it afterwards converts nothing.
+          if (url === '/api/voice/perform-preview' && req.method === 'POST') {
+            const board = new URLSearchParams(query ?? '').get('board') ?? '';
+            if (!BOARD.test(board)) return reply(res, 400, { error: 'Say which storyboard.' });
+            const doc = await readStoryboard(board);
+            if (engineOf(doc.voice) !== 'voicestudio' || !doc.voice?.voice) return reply(res, 400, { error: 'Performing a sentence needs a VoiceStudio voice on this board: choose one in Voice-over.' });
+            const problems = voiceProblems('voicestudio');
+            if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ') });
+            const recording = await readBinaryBody(req, 60_000_000);
+            try { decodeWav(recording); } catch { return reply(res, 400, { error: 'The recording is not a WAV file.' }); }
+            const body = encodeWav(await convertRecording(doc.voice.voice, recording));
+            res.statusCode = 200; res.setHeader('Content-Type', 'audio/wav'); res.setHeader('Content-Length', body.length);
+            return void res.end(body);
           }
           // A sentence performed: the creator's recording (a WAV body) heard in the board's voice with their delivery kept, in place of the spoken one.
           if (url === '/api/voice/perform' && req.method === 'POST') {

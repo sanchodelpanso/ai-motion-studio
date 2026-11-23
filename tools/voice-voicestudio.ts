@@ -4,7 +4,11 @@
 // http://127.0.0.1:3900); VOICESTUDIO_API_KEY is sent when the backend asks for one off loopback (its docs/api-auth.md).
 import http from 'node:http';
 import https from 'node:https';
-import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { RENDERS_DIR } from './paths.ts';
 import { decodeWav, encodeWav, trimEdges, type Pcm } from './wav.ts';
 import { stretchPcm } from './audio-stretch.ts';
 import { fail } from './http.ts';
@@ -150,20 +154,27 @@ function postForm(pathname: string, fields: Record<string, string>, file: { name
  * A recording of the sentence heard in the voice: VoiceStudio's /convert with `keep_delivery`, which converts the audio
  * itself (CosyVoice 3), so the speaker's timing, pauses and intonation stay and only the voice changes. Never re-speaks.
  */
-async function convertOne(run: StudioRun, source: string): Promise<Pcm> {
+export async function convertRecording(voice: string, recording: Buffer, signal?: AbortSignal): Promise<Pcm> {
+  // Kept by what was recorded and the voice, so hearing it first and then using it converts once.
+  const cache = path.join(RENDERS_DIR, 'voice-previews', 'performed', `${createHash('sha256').update(recording).update(voice).digest('hex').slice(0, 32)}.wav`);
+  if (existsSync(cache)) return decodeWav(await readFile(cache));
   let answer: Answer;
-  try { answer = await postForm('/convert', { profile_id: run.voice, keep_delivery: 'true', match_duration: 'false' }, { field: 'audio', name: 'recording.wav', data: await readFile(source) }, run.signal); }
+  try { answer = await postForm('/convert', { profile_id: voice, keep_delivery: 'true', match_duration: 'false' }, { field: 'audio', name: 'recording.wav', data: recording }, signal); }
   catch (e) {
-    if (run.signal?.aborted || (e as Error).name === 'AbortError') throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
+    if (signal?.aborted || (e as Error).name === 'AbortError') throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
     throw fail(503, notRunning());
   }
   if (answer.status !== 200) throw fail(answer.status >= 500 ? 502 : 400, `VoiceStudio could not change the voice of the recording (${answer.status}): ${studioDetail(answer)}`);
   const made = JSON.parse(answer.body.toString('utf8')) as { audio_url?: string };
   if (!made.audio_url) throw fail(502, 'VoiceStudio answered without audio.');
-  const audio = await ask('GET', made.audio_url, undefined, run.signal);
+  const audio = await ask('GET', made.audio_url, undefined, signal);
   if (audio.status !== 200) throw fail(502, `VoiceStudio made the audio but could not give it back (${audio.status}).`);
-  return trimEdges(decodeWav(audio.body));
+  const pcm = trimEdges(decodeWav(audio.body));
+  await mkdir(path.dirname(cache), { recursive: true });
+  await writeFile(cache, encodeWav(pcm));
+  return pcm;
 }
+const convertOne = async (run: StudioRun, source: string) => convertRecording(run.voice, await readFile(source), run.signal);
 
 /** Speaks every clip into its `out`, one at a time (VoiceStudio runs one engine on the GPU), each trimmed of its silent edges. */
 export async function speakStudio(run: StudioRun): Promise<void> {

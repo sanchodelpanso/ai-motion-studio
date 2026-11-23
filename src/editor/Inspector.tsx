@@ -211,7 +211,7 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
       {tabs.map(([t, label]) => <button key={t} type="button" role="tab" aria-selected={t === shown} onClick={() => setTab(t)}>{tr(label)}</button>)}</div>}
     {shown === 'voice' && <div className="sentence-tab">
       {canRevoice && directed ? <>
-        {onPerform && <PerformSentence disabled={working} notReady={words !== was.words.trim() ? tr('Save the new words first, then record them.') : undefined} onPerform={wav => onPerform(clip, wav)} />}
+        {onPerform && <PerformSentence disabled={working} notReady={words !== was.words.trim() ? tr('Save the new words first, then record them.') : undefined} onPerform={wav => onPerform(clip, wav)} onHear={wav => voiceApi.performPreview(board, wav)} />}
         <div className="field-label">{tr('Delivery')}<span>{moodName(picked)}</span></div>
         <MoodChips picked={picked} disabled={working} onToggle={toggle} />
         <div className="field-label">{tr('Take')}<span>{asked !== undefined && asked !== spokenTake ? tr('new, not spoken yet') : performed ? tr('your recording is in use') : spokenTake !== undefined ? tr('as spoken') : tr('not recorded')}</span></div>
