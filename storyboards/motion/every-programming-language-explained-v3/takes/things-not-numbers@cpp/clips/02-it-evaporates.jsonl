@@ -1,9 +1,9 @@
-{"id":"cam-stage","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1125,0,320,0,89,2175,14],"eio"]],"start":{"scene":"it-evaporates","part":"p1601","word":1,"said":"is","at":19.174},"length":1.6}
+{"id":"cam-stage","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1150,0,330,0,89,2450,14],"eio"]],"start":{"scene":"it-evaporates","part":"p1601","word":1,"said":"is","at":19.174},"length":1.6}
 {"id":"s-in","target":"stage","verb":"drive","channel":"in","from":0,"to":1,"start":{"scene":"it-evaporates","part":"p1601","word":1,"said":"is","at":19.174},"length":1.4,"ease":"eio"}
 {"id":"v-hack","target":"obj","verb":"drive","channel":"hack","from":0,"to":1,"start":{"scene":"it-evaporates","part":"p1601","word":5,"said":"inside","at":20.279},"length":1.2,"ease":"linear","by":"hand"}
 {"id":"s-wire","target":"stage","verb":"drive","channel":"wire","from":0,"to":1,"start":{"scene":"it-evaporates","part":"p1601","word":7,"said":"C++","at":20.801},"length":0.9,"ease":"eio","by":"hand"}
 {"id":"s-bad","target":"stage","verb":"drive","channel":"bad","from":0,"to":1,"start":{"scene":"it-evaporates","part":"p1602","word":1,"said":"compiling,","at":22.608},"length":3.4,"ease":"linear","by":"hand"}
-{"id":"cam-err","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1125,0,345,0,89,2175,14],"eio"]],"start":{"scene":"it-evaporates","part":"p1602","word":6,"said":"nobody","at":24.753},"length":1.5,"by":"hand"}
+{"id":"cam-err","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1150,0,355,0,89,2450,14],"eio"]],"start":{"scene":"it-evaporates","part":"p1602","word":6,"said":"nobody","at":24.753},"length":1.5,"by":"hand"}
 {"id":"v-err","target":"obj","verb":"drive","channel":"err","from":0,"to":1,"start":{"scene":"it-evaporates","part":"p1602","word":7,"said":"messes","at":25.194},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"s-read","target":"stage","verb":"drive","channel":"read","from":0,"to":1,"start":{"scene":"it-evaporates","part":"p1602","word":11,"said":"count","at":26.256},"length":1.6,"ease":"eio","by":"hand"}
 {"id":"s-check","target":"stage","verb":"drive","channel":"check","from":0,"to":1,"start":{"scene":"it-evaporates","part":"p1602","word":13,"said":"through","at":27.098},"length":1.8,"ease":"eio","by":"hand"}
@@ -35,3 +35,4 @@
 {"id":"sc-ok","target":"same","verb":"drive","channel":"ok","from":0,"to":1,"start":{"after":"sc-slide","gap":0},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"cam-chip","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[885,0,840,0,58,3200,14],"eio"]],"start":{"scene":"it-evaporates","part":"p1605","word":0,"said":"You","at":36.202},"length":1.7,"by":"hand"}
 {"id":"ot-on","target":"objtag","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"it-evaporates","part":"p1605","word":6,"said":"chip","at":38.209},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"cls-aside","target":"cls","verb":"keys","channel":"at.x","keys":[[0,null],[1,-2200,"eio"]],"start":{"with":"cam-stage"},"length":1.0,"by":"hand","about":"(style review 2026-11-23) the class card moves aside so it no longer covers the start of video.like(); and the compiler's error"}

@@ -4,7 +4,7 @@
 {"id":"wall-door2","target":"wall","verb":"drive","channel":"door","from":0,"to":1,"start":{"scene":"the-note","part":"p1305","word":13,"said":"holds","at":79.686},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"note-send","target":"note","verb":"drive","channel":"send","from":0,"to":1,"start":{"scene":"the-note","part":"p1305","word":15,"said":"address","at":80.306},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"wall-shut2","target":"wall","verb":"drive","channel":"door","from":1,"to":0,"start":{"scene":"the-note","part":"p1305","word":17,"said":"one.","at":81.107},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"cam-race","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[420,0,1560,0,56,1700,14],"eio"]],"start":{"scene":"the-note","part":"p1306","word":0,"said":"It's","at":81.688},"length":1.6,"by":"hand"}
+{"id":"cam-race","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[490,0,1690,0,56,1500,14],"eio"]],"start":{"scene":"the-note","part":"p1306","word":0,"said":"It's","at":81.688},"length":1.6,"by":"hand"}
 {"id":"race-on","target":"race","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-note","part":"p1306","word":1,"said":"why","at":81.849},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"c12-r6","target":"card12","verb":"drive","channel":"run","from":1,"to":2,"start":{"scene":"the-note","part":"p1307","word":0,"said":"Hand","at":83.595},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"race-a","target":"race","verb":"drive","channel":"a","from":0,"to":1,"start":{"scene":"the-note","part":"p1307","word":5,"said":"photo,","lead":0.5,"at":84.995},"length":6,"ease":"linear","by":"hand"}
