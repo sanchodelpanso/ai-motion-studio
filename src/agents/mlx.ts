@@ -14,7 +14,7 @@ export function mlxBase(ollamaBase: string) {
 }
 
 /** Offered whenever the server is up, best first (the first is the default pick); the server's discovery lists only names that say vision. */
-export const MLX_MODELS = ['mlx-community/Inkling-2-Mini-4bit'];
+export const MLX_MODELS = ['mlx-community/Inkling-2-Mini-4bit', 'ddalcu/Inkling-2-Mini-MLX-8bit'];
 /** What a job runs on when no local model was chosen. */
 export const MLX_DEFAULT_MODEL = `${MLX_PREFIX}${MLX_MODELS[0]}`;
 
