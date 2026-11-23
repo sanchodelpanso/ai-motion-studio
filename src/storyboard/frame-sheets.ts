@@ -10,7 +10,7 @@ import { loadAssetImages } from './asset-images.ts';
 import { yieldTask } from './export-video.ts';
 import { narrationText, pickKeyFrames, sheetFile, sheetLayout, stamp, thumbOf, thumbSize, type SheetScene, type Thumb } from './key-frames.ts';
 import { SKETCH_FONTS, drawSketch } from './sketches/index.ts';
-import { durationOf, frameOf, frameSize, isPause, pad2, type StoryboardDoc } from './types.ts';
+import { durationOf, frameOf, frameSize, isPause, pad2, timecode, type StoryboardDoc } from './types.ts';
 
 export interface SheetsFile { name: string; url: string; bytes: number }
 export interface SheetsExport { name: string; board: string; created: number; files: SheetsFile[] }
@@ -22,6 +22,8 @@ export interface SheetsSettings {
   label: string;
   /** The dub whose voice-over times the narration (the doc is then the dub's retimed board). */
   dub?: string;
+  /** Overview: this many frames spaced evenly over the whole range, instead of key frames per scene. */
+  spread?: number;
 }
 export interface SheetsProgress { scene: number; scenes: number; id: string; phase: 'sampling' | 'drawing' }
 
@@ -56,6 +58,8 @@ export const sheetsApi = {
 const STEP = 0.25, MOST = 240;
 /** The longer side of a sampled frame (only compared), and of a frame drawn for a sheet. */
 const SAMPLED = 640, DRAWN = 1280;
+/** Frames on one overview sheet. */
+const PER_SHEET = 16;
 
 const canvas = (w: number, h: number) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 const jpeg = (c: HTMLCanvasElement) => new Promise<Blob>((resolve, reject) => c.toBlob(b => b ? resolve(b) : reject(new Error('The sheet could not be encoded.')), 'image/jpeg', 0.88));
@@ -83,6 +87,50 @@ export async function exportFrameSheets(doc: StoryboardDoc, settings: SheetsSett
     // a 3D world's models load on first use: drawn again once they are in
     if (modelsLoading()) { await modelsReady(); drawSketch(c, doc, i, local / d, false, undefined, true); }
   };
+
+  if (settings.spread) {
+    try { await overview(); } catch (e) { await sheetsApi.remove(folder).catch(() => undefined); throw e; }
+    return (await sheetsApi.list(doc.id)).find(x => x.name === folder) ?? { name: folder, board: doc.id, created: Date.now(), files: [] };
+  }
+  /** N frames evenly over the range (each in the middle of its slice), PER_SHEET to a sheet, and a list of them. */
+  async function overview() {
+    const n = Math.max(1, Math.min(400, Math.round(settings.spread!)));
+    const from = doc.scenes[first].start, to = doc.scenes[last].end, len = to - from;
+    const picks = Array.from({ length: n }, (_, k) => from + (k + 0.5) * len / n);
+    const sceneAt = (t: number) => { let i = first; while (i < last && doc.scenes[i + 1].start <= t) i++; return i; };
+    const pages = Math.ceil(n / PER_SHEET), lines: string[] = [];
+    lines.push(`${doc.title} — ${n} frames spread evenly over ${timecode(from)}–${timecode(to)} (one every ${(len / n).toFixed(1)} s)`, `Board ${doc.id} · scenes ${first + 1}–${last + 1} of ${doc.scenes.length}`, '');
+    for (let p = 0; p < pages; p++) {
+      const page = picks.slice(p * PER_SHEET, (p + 1) * PER_SHEET);
+      onProgress?.({ scene: p + 1, scenes: pages, id: `sheet ${p + 1}`, phase: 'drawing' });
+      const l = sheetLayout(page.length, frame);
+      sheet.width = l.width; sheet.height = l.height;
+      painter.fillStyle = '#16171a'; painter.fillRect(0, 0, l.width, l.height);
+      painter.textBaseline = 'middle'; painter.textAlign = 'left';
+      painter.fillStyle = '#fff'; painter.font = '600 26px Inter, system-ui, sans-serif';
+      painter.fillText(`Overview ${p + 1}/${pages} · ${doc.title}`, l.gap, l.head / 2);
+      painter.textAlign = 'right'; painter.fillStyle = '#b8bcc2';
+      painter.fillText(`${stamp(page[0])}–${stamp(page.at(-1)!)}`, l.width - l.gap, l.head / 2);
+      painter.imageSmoothingQuality = 'high';
+      const image = `overview-${pad2(p + 1)}.jpg`;
+      lines.push(`Image: ${image}`);
+      for (const [k, t] of page.entries()) {
+        stop();
+        const i = sceneAt(t), x = l.gap + (k % l.cols) * (l.cell.w + l.gap), y = l.head + Math.floor(k / l.cols) * (l.label + l.cell.h + l.gap);
+        await draw(drawer, i, Math.min(t - doc.scenes[i].start, durationOf(doc.scenes[i]) - 0.02));
+        painter.drawImage(drawn, x, y + l.label, l.cell.w, l.cell.h);
+        const num = `#${p * PER_SHEET + k + 1}`, label = `${stamp(t)} · SC ${pad2(i + 1)}`;
+        painter.textAlign = 'left'; painter.fillStyle = '#fff'; painter.font = '600 19px "DM Mono", ui-monospace, monospace';
+        painter.fillText(num, x, y + l.label / 2);
+        painter.fillStyle = '#9aa0a6'; painter.font = '500 19px "DM Mono", ui-monospace, monospace';
+        painter.fillText(label, x + painter.measureText(`${num}  `).width + 4, y + l.label / 2);
+        lines.push(`  ${num} ${stamp(t)}  SC ${pad2(i + 1)} · ${doc.scenes[i].title}`);
+        if (k % 4 === 3) await yieldTask();
+      }
+      await put(folder, image, await jpeg(sheet));
+    }
+    await put(folder, 'frames.txt', new Blob([`${lines.join('\n')}\n`], { type: 'text/plain' }));
+  }
 
   const scenes: SheetScene[] = [], count = last - first + 1;
   try {

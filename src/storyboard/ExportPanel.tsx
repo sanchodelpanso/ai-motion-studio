@@ -106,6 +106,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
   const [chapter, setChapter] = useState(doc.scenes[index]?.chapter ?? '');
   /** Key-frame sheets for a review (frame-sheets.ts): the run going, its exports, and the one shown. */
   const [sheetsError, setSheetsError] = useState('');
+  const [spread, setSpread] = useState(48);
   const [sheetsList, setSheetsList] = useState<SheetsExport[]>([]);
   const [sheetsShown, setSheetsShown] = useState<SheetsExport | null>(null);
 
@@ -183,11 +184,11 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
     finally { setQueuing(false); }
   };
 
-  const runSheets = async () => {
+  const runSheets = async (overview = false) => {
     setSheetsError('');
-    const request: SheetsJob = { doc, look2d: settings.look2d && !!produced, settings: { first: a, last: b, label: `${stretch}${dub ? `-${dub.id}` : ''}`, ...(dub && { dub: dub.id }) } };
+    const request: SheetsJob = { doc, look2d: settings.look2d && !!produced, settings: { first: a, last: b, label: `${stretch}${dub ? `-${dub.id}` : ''}${overview ? `-overview${spread}` : ''}`, ...(dub && { dub: dub.id }), ...(overview && { spread }) } };
     setQueuing(true);
-    try { await pageJobs.queue({ board: doc.id, kind: 'sheets', label: 'Exporting key frames', meta: { panel: 'export' }, request }); }
+    try { await pageJobs.queue({ board: doc.id, kind: 'sheets', label: overview ? 'Exporting an overview' : 'Exporting key frames', meta: { panel: 'export' }, request }); }
     catch (e) { setSheetsError((e as Error).message); }
     finally { setQueuing(false); }
   };
@@ -396,7 +397,12 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
           <div className="actions">
             {sheets
               ? <button className="go stop" onClick={() => { if (sheetsJob) void pageJobs.cancel(sheetsJob); }}>{tr('Cancel')}</button>
-              : <button className="go" onClick={runSheets} disabled={busy} title={running ? tr('Another export is running') : undefined}>{tr('Export key frames')} · {b - a + 1} {b === a ? tr('scene') : tr('scenes')}</button>}
+              : <>
+                <button className="go" onClick={() => runSheets()} disabled={busy} title={running ? tr('Another export is running') : undefined}>{tr('Export key frames')} · {b - a + 1} {b === a ? tr('scene') : tr('scenes')}</button>
+                <button className="go" onClick={() => runSheets(true)} disabled={busy} title={tr('Frames spaced evenly over the whole range, 16 to a sheet: the video at a glance')}>{tr('Export overview')} · {spread} {tr('frames')}</button>
+                <input type="number" min={4} max={400} step={4} value={spread} disabled={busy} aria-label={tr('Overview frames')} style={{ width: '5em' }}
+                  onChange={e => setSpread(Math.max(1, Math.min(400, Math.round(Number(e.target.value) || 1))))} />
+              </>}
             <span className="hint">{tr('JPEG per scene + narration.txt')} · {timecode(from)}–{timecode(to)}</span>
           </div>
           {sheets?.progress && (
