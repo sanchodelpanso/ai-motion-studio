@@ -86,7 +86,8 @@ function WayRow({ label, note, url, seconds, playing, making, selected, applied,
  * spoken the first time it is played and kept. Nothing is saved to the narration until Save & Revoice.
  */
 export function Delivery({ board, words, picked, disabled, onSet }: { board: string; words: string; picked: string[]; disabled: boolean; onSet(list: string[]): void }) {
-  const [heard, setHeard] = useState<EmotionPreview[]>([]), [making, setMaking] = useState(''), [selected, setSelected] = useState(''), [error, setError] = useState('');
+  // "Normal" has no directions, so its key is '': what is being made or last played is null when nothing is, never ''.
+  const [heard, setHeard] = useState<EmotionPreview[]>([]), [making, setMaking] = useState<string | null>(null), [selected, setSelected] = useState<string | null>(null), [error, setError] = useState('');
   const player = useAudioToggle();
   const refresh = useCallback(() => words.trim() ? voiceApi.emotionPreviews(board, words.trim()).then(r => setHeard(r.previews), e => setError((e as Error).message)) : Promise.resolve(), [board, words]);
   useEffect(() => { const id = setTimeout(() => void refresh(), 350); return () => clearTimeout(id); }, [refresh]);
@@ -97,7 +98,7 @@ export function Delivery({ board, words, picked, disabled, onSet }: { board: str
     if (have) return player.toggle(have.url, have.url);
     setMaking(k); setError('');
     try { const p = await voiceApi.emotionPreview(board, emotions, words.trim()); await refresh(); player.toggle(p.url, p.url); }
-    catch (e) { setError((e as Error).message); } finally { setMaking(''); }
+    catch (e) { setError((e as Error).message); } finally { setMaking(null); }
   };
   const chosen = mixKey(picked.filter(e => e in DIRECTIONS));
   return <div className="delivery">
