@@ -2,7 +2,7 @@
 // on the tab it was left on (?tab= says which, so a reload or a link keeps it).
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { tr } from '../i18n/index.ts';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onServerEvent } from './dev-server.ts';
 import { boardApi } from './api.ts';
 import { ActivityButton, ActivityNotes, useActivity } from './Activity.tsx';
@@ -50,6 +50,9 @@ function BoardPage({ name }: { name: string }) {
   useEffect(() => { if (doc) document.title = `${doc.title} · ${APP_NAME}`; }, [doc?.title]);
   // Everything running for it, whichever page or edit started it.
   const activity = useActivity(name);
+  // The voice runs of this board, started anywhere (the chat, another page): the Board reads the voice-over again when one starts or ends.
+  const voiceRuns = useMemo(() => [...(activity.status?.running ?? []), ...(activity.status?.finished ?? [])]
+    .filter(a => a.kind === 'voice' && a.board === name).map(a => `${a.id}${a.finished ? '!' : ''}`).join(','), [activity.status, name]);
   useEffect(() => onServerEvent<{ name: string }>('cs-motion:storyboard-changed', ({ name: n }) => { if (n === name) loadDoc(n); }), [name, loadDoc]);
 
   const patch = useCallback(async (change: StoryboardPatch) => {
@@ -75,7 +78,7 @@ function BoardPage({ name }: { name: string }) {
       </TopBar>
       <ActivityNotes state={activity} doc={doc} />
       {error && <div className="wrap" style={{ paddingBlock: '16px 0' }}><p className="error" role="alert">{error}</p>{!doc && <p><a href="/storyboard.html">{tr('All storyboards')}</a></p>}</div>}
-      {doc && <Board key={doc.id} doc={doc} onPatch={patch} onRefresh={refresh} onReplace={setDoc} />}
+      {doc && <Board key={doc.id} doc={doc} onPatch={patch} onRefresh={refresh} onReplace={setDoc} voiceRuns={voiceRuns} />}
     </div>
   );
 }

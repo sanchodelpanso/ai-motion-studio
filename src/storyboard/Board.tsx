@@ -209,9 +209,11 @@ interface Props {
   onRefresh(): void;
   /** The board as the server saved it, after an edit made elsewhere than a patch (the Editor's). */
   onReplace(doc: StoryboardDoc): void;
+  /** The voice runs the server reports for this board and whether each has ended; a change reads the voice-over again (voice-state.ts). */
+  voiceRuns?: string;
 }
 
-export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
+export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }: Props) {
   const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'animatic', v => shownWorkspaces().some(w => w.id === v));
   /** The title being edited, in About this storyboard. */
   const [renaming, setRenaming] = useState(false);
@@ -357,7 +359,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const setVoiceOn = (on: boolean) => setTracksOn(t => on ? [...new Set([...t, 'voice' as const])] : t.filter(x => x !== 'voice'));
   // An edit note being marked: its in point, then its out point once there is one.
   const [selectedNote, setSelectedNote] = useState<string | null>(null);
-  const voice = useVoiceStatus(doc.id);
+  const voice = useVoiceStatus(doc.id, voiceRuns);
   const dubAudio = dub ? voice.status?.dubs?.[dub.id] ?? null : null;
   const dubbed = useMemo(() => dub ? dubbedBoard(doc, dub, dubAudio) : null, [doc, dub, dubAudio]);
   /** The board as it plays: itself, or retimed for its dub's voice. The playhead's time is on its timing. */
