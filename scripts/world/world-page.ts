@@ -279,6 +279,11 @@ async function worldExport(t: number) {
 function finite(root: THREE.Object3D) {
   const zero = new THREE.Matrix4().makeScale(0, 0, 0), m = new THREE.Matrix4();
   root.traverse(n => {
+    // (2026-11-24) an ordinary object whose matrix went NaN (a dash segment of the note part before its line starts) is
+    // shrunk to nothing too: the exporter writes the NaN as null in the node's matrix, which Blender cannot parse
+    if (n.matrix.elements.some(v => !Number.isFinite(v)) || [n.position, n.scale].some(v => !Number.isFinite(v.x + v.y + v.z))) {
+      n.position.set(0, 0, 0); n.quaternion.identity(); n.scale.set(0, 0, 0); n.updateMatrix(); n.matrix.copy(zero);
+    }
     const im = n as THREE.InstancedMesh;
     if (im.isInstancedMesh) for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m); if (m.elements.some(v => !Number.isFinite(v))) im.setMatrixAt(i, zero); }
     const g = (n as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;

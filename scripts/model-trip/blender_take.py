@@ -55,7 +55,15 @@ def say(*a):
     print("[model-trip]", *a, flush=True)
 
 
+_nan_matrices = [0]
+
+
 def m4(e):
+    # a type can write NaN into a matrix (a dash segment whose end points went NaN): JSON keeps it as null. The player draws
+    # nothing for it; here the numbers become 0, a flattened object that shows nothing, instead of a crash (2026-11-24)
+    if any(x is None or x != x for x in e):
+        _nan_matrices[0] += 1
+        e = [0.0 if (x is None or x != x) else x for x in e]
     return Matrix([e[0:4], e[4:8], e[8:12], e[12:16]]).transposed()   # three.js keeps matrices column by column
 
 
@@ -753,6 +761,8 @@ for o in bpy.data.objects:
             for kp in fc.keyframe_points:
                 kp.interpolation = "LINEAR"
 say(f"keyed {len(REC['times'])} frames at {fps} fps in {time.time() - t0:.1f} s")
+if _nan_matrices[0]:
+    say(f"warning: {_nan_matrices[0]} matrices held NaN (a part's numbers went bad); they are drawn flat, as the player draws nothing")
 
 if LOOK:   # the board's exposure for this engine and its view (the --exposure flag is the library studio's)
     EXPOSURE = (LOOK.get("exposure") or {}).get(ENGINE, EXPOSURE)
