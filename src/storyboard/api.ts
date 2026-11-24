@@ -692,6 +692,8 @@ export interface ShortenDone {
   lines: { scene: string; part: string; was: string; say: string; asked: number | null; notes: number; before: number; after: number | null; tries: number }[];
   removed: { scene: string; part: string; was: string }[];
   voiced: boolean;
+  /** Why the reworded sentences were not spoken again (the text is changed and the comments settled all the same). */
+  speakError?: string;
   lost: { scene: string; said: string }[];
 }
 

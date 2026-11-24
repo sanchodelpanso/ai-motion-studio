@@ -549,7 +549,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       const did = `${tr('Rewrote')} ${r.lines.length} ${r.lines.length === 1 ? tr('sentence') : tr('sentences')}${r.removed.length ? ` · ${tr('took out')} ${r.removed.length}` : ''}`;
       setShortening({ busy: false, said: r.voiced
         ? `${did}${timed.length ? ` · ${fits}/${timed.length} ${tr('fit their time')}` : ''}${r.lost.length ? ` · ${r.lost.length} ${tr('synced words gone')}` : ''}`
-        : `${did}: ${tr('speak them again in the Voice tab')}` });
+        : `${did}: ${tr('speak them again in the Voice tab')}${r.speakError ? ` (${r.speakError})` : ''}` });
     } catch (e) { setShortening({ busy: false, error: (e as Error).message }); }
   };
   // A voice-over clip deleted in the Editor: its sentence taken out of the plan (undone from the plan's history, not

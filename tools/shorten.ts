@@ -29,6 +29,7 @@ import { changeFindings, clientFor } from './plan-review.ts';
 import { relay, sentencesOut } from './remove-sentences.ts';
 import { readStoryboard } from './storyboard-store.ts';
 import { DEFAULT_VOICE, boardVoiceDir, readVoiceManifest, startVoiceJob, voiceJobStatus, voiceProblems } from './voice.ts';
+import { studioCatalog } from './voice-voicestudio.ts';
 import { measuredVoiceRun } from './voice-timing.ts';
 import { readSyncStore, resyncBoard, type SyncStore } from './voice-sync.ts';
 
@@ -110,10 +111,13 @@ async function applyEdit(board: string, doc: StoryboardDoc, edit: NarrationEdit,
   return (await reviseByHand(board, { revision: doc.review?.revision ?? 0, note: note.slice(0, 1000), change })).doc;
 }
 
+/** What stops the board's voice from speaking right now (empty when nothing does). */
+const voiceStopped = (doc: StoryboardDoc) => voiceProblems(engineOf(doc.voice)).map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ');
+
 /** The given sentences spoken again with the board's voice, laid out and synced; resolves when the run is done. */
 function speak(doc: StoryboardDoc, ids: string[]) {
-  const problems = voiceProblems(engineOf(doc.voice));
-  if (problems.length) return Promise.reject(new Error(problems.map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ')));
+  const stopped = voiceStopped(doc);
+  if (stopped) return Promise.reject(new Error(stopped));
   const script = boardVoiceScript(doc), clips = pickClips(script.clips, ids);
   const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice ?? { voice: DEFAULT_VOICE, speed: 1, fit: undefined, numbers: true, engine: undefined, instructions: undefined, model: undefined, eleven: undefined };
   return new Promise<void>((resolve, reject) => {
@@ -134,6 +138,13 @@ export async function shortenSentences(board: string, engine?: RewriteEngine) {
     if (voiceSource(doc) !== 'narration') throw fail(400, 'Only a board laid out from its narration is rewritten here.');
     const { scenes, asks } = await scriptOf(doc);
     const voiced = LOCAL.includes(engineOf(doc.voice)), numbers = doc.voice?.numbers ?? true;
+    // A voice that cannot speak is found out now, before the plan changes: a rewrite that failed at speaking left the
+    // sentences reworded and their comments open, and the next try found nothing left to change.
+    if (voiced) {
+      if (engineOf(doc.voice) === 'voicestudio') await studioCatalog();
+      const stopped = voiceStopped(doc);
+      if (stopped) throw fail(503, `The rewritten sentences are spoken again right after, and the voice is not ready. ${stopped}`);
+    }
     const manifest = await readVoiceManifest(boardVoiceDir(board)), store = await readSyncStore(board);
     const sceneOf = (id: string) => doc.scenes.find(s => s.id === id.slice(0, id.lastIndexOf('__')))!;
     const lineOf = new Map(scenes.flatMap(s => s.lines.map(l => [l.id, l] as [string, typeof l])));
@@ -143,8 +154,13 @@ export async function shortenSentences(board: string, engine?: RewriteEngine) {
     if (!edit.say.size && !edit.remove.size) throw fail(502, 'The model changed nothing. Write the comments more plainly, or try another engine in the top bar.');
     const noted = [...asks.values()].filter(a => a.notes.length).length, dragged = [...asks.values()].filter(a => a.shorten).length;
     doc = await applyEdit(board, doc, edit, `Rewrote the narration by ${[noted && `comments on ${of(noted)}`, dragged && `${of(dragged)} dragged shorter`].filter(Boolean).join(' and ')} in the Editor: ${of(edit.say.size)} reworded${edit.remove.size ? `, ${edit.remove.size} taken out` : ''}`);
-    if (voiced && edit.say.size) await speak(doc, [...edit.say.keys()]);
-    else if (edit.remove.size) await relay(doc);
+    // The plan is changed by now: a voice that fails here must not leave the comments open, or a second try would find
+    // the sentences already reworded and change nothing. They are settled as "speak it again in the Voice tab".
+    let speakError: string | undefined;
+    try {
+      if (voiced && edit.say.size) await speak(doc, [...edit.say.keys()]);
+      else if (edit.remove.size) await relay(doc);
+    } catch (e) { speakError = (e as Error).message; }
 
     // A dragged-shorter sentence still too long gets one more try, alone.
     const results = new Map<string, Shortened>();
@@ -186,7 +202,7 @@ export async function shortenSentences(board: string, engine?: RewriteEngine) {
     }
     const synced = await resyncBoard(board);
     return {
-      doc: await readStoryboard(board), lines: [...results.values()], voiced, lost: synced.lost,
+      doc: await readStoryboard(board), lines: [...results.values()], voiced: voiced && !speakError, ...(speakError && { speakError }), lost: synced.lost,
       removed: [...edit.remove].map(id => ({ scene: id.slice(0, id.lastIndexOf('__')), part: id.slice(id.lastIndexOf('__') + 2), was: lineOf.get(id)?.say ?? '' })),
     };
   });
