@@ -16,27 +16,36 @@ function __ecDraw(c, w, h, s) {
   c.fillStyle = '#000'; rr(c, w / 2 - 10.2 * u, 1.55 * u, 20.4 * u, 6 * u, 3 * u); c.fill();
   const line = (t, y, size, col, wt) => { c.font = F(size, wt); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(t, w / 2, y); };
   line('Thanks', 40 * u, 9.6, white); line('for watching', 51 * u, 9.6, white);
-  // the channel: its avatar and name
-  { const ax = w / 2, ay = 70 * u, g = c.createLinearGradient(ax - 5 * u, ay - 5 * u, ax + 5 * u, ay + 5 * u); g.addColorStop(0, '#5b8cff'); g.addColorStop(1, '#2f55c9'); c.fillStyle = g; c.beginPath(); c.arc(ax, ay, 5 * u, 0, Math.PI * 2); c.fill();
-    c.font = F(6, 800); c.fillStyle = white; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('V', ax, ay + .3 * u); }
+  // the channel: its avatar (the channel's own logo, round, creator 2026-11-24) and name
+  { const ax = w / 2, ay = 70 * u; c.save(); c.beginPath(); c.arc(ax, ay, 5 * u, 0, Math.PI * 2); c.clip(); c.fillStyle = '#e9e6df'; c.fillRect(ax - 5 * u, ay - 5 * u, 10 * u, 10 * u); logo(c, 'visuplain-logo', ax - 6.5 * u, ay - 6.5 * u, 13 * u, 13 * u); c.restore(); }
   line('VisuPlain', 83 * u, 4.6, soft, 600);
   // the like pill, filled: the like this video followed
   const ph = 13 * u, py = 92 * u, lw = 32 * u, lx = w / 2 - lw / 2, tcy = py + ph / 2;
   c.fillStyle = '#272727'; rr(c, lx, py, lw, ph, ph / 2); c.fill();
   thumbIcon(c, lx + 4 * u, tcy - 3.8 * u, 7.6 * u, true, P.signal);
   c.font = F(8.4); c.fillStyle = white; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(String(s.count ?? 42), lx + 14 * u, tcy + 3 * u);
-  // Subscribe → Subscribed: the press is rings from the button, then the pill turns grey with a bell
-  const sw = 50 * u, sx = w / 2 - sw / 2, sy = 111 * u, scy = sy + ph / 2, done = sub >= .45;
-  if (sub > 0 && sub < 1) for (const [k, a] of [[1, 1], [.6, .7]]) { c.save(); c.globalAlpha = (1 - sub) * a; c.strokeStyle = white; c.lineWidth = 1.2 * u; rr(c, sx - sub * 9 * k * u, sy - sub * 9 * k * u, sw + sub * 18 * k * u, ph + sub * 18 * k * u, ph / 2 + sub * 9 * k * u); c.stroke(); c.restore(); }
-  c.fillStyle = done ? '#272727' : white; rr(c, sx, sy, sw, ph, ph / 2); c.fill();
-  c.font = F(5.4); c.fillStyle = done ? white : '#0f0f0f'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  if (done) {
-    c.fillText('Subscribed', w / 2 + 3.6 * u, scy + .3 * u);
-    // the bell
-    const bx = sx + 6.2 * u, by = scy; c.strokeStyle = white; c.lineWidth = .7 * u; c.lineJoin = 'round';
+  // Subscribe → Subscribed (creator 2026-11-24: "make subscribed animated"), pressed with no finger: 0–.18 the pill gives
+  // under the press; .12–.7 rings spread from it; .25–.55 it turns from white to grey while Subscribe slides up and out and
+  // Subscribed slides up in with its bell; .5–.8 it springs back a little past its size; .55–1 the bell rings, dying away
+  const sw = 50 * u, sx0 = w / 2 - sw / 2, sy0 = 111 * u, E = (k) => { k = __ecC(k); return k * k * (3 - 2 * k); };
+  const press = sub < .18 ? E(sub / .18) : 1 - E((sub - .18) / .32), spring = Math.sin(__ecC((sub - .5) / .3) * Math.PI) * .045;
+  const sc = 1 - .07 * press + spring, mo = E((sub - .25) / .3), pw = sw * sc, phs = ph * sc, sx = w / 2 - pw / 2, sy = sy0 + (ph - phs) / 2, scy = sy0 + ph / 2;
+  const ring = __ecC((sub - .12) / .58);
+  if (ring > 0 && ring < 1) for (const [k, a] of [[1, 1], [.6, .7]]) { c.save(); c.globalAlpha = (1 - ring) * a; c.strokeStyle = white; c.lineWidth = 1.2 * u; rr(c, sx0 - ring * 9 * k * u, sy0 - ring * 9 * k * u, sw + ring * 18 * k * u, ph + ring * 18 * k * u, ph / 2 + ring * 9 * k * u); c.stroke(); c.restore(); }
+  const mix = (A, B, k) => '#' + new THREE.Color(A).lerp(new THREE.Color(B), k).getHexString();
+  c.fillStyle = mix(press > .01 && mo < .01 ? '#dedede' : white, '#272727', mo); rr(c, sx, sy, pw, phs, phs / 2); c.fill();
+  c.save(); rr(c, sx, sy, pw, phs, phs / 2); c.clip(); c.font = F(5.4 * sc); c.textAlign = 'center'; c.textBaseline = 'middle';
+  if (mo < 1) { c.globalAlpha = 1 - mo; c.fillStyle = '#0f0f0f'; c.fillText('Subscribe', w / 2, scy + .3 * u - mo * 6 * u); }
+  if (mo > 0) {
+    c.globalAlpha = mo; const dy = (1 - mo) * 6 * u; c.fillStyle = white; c.fillText('Subscribed', w / 2 + 3.6 * u, scy + .3 * u + dy);
+    // the bell, ringing: a swing about its top that dies away
+    const bx = sx + 6.2 * u * sc, by = scy + dy, sw2 = sub > .55 ? Math.sin((sub - .55) * 40) * .45 * (1 - __ecC((sub - .55) / .45)) : 0;
+    c.save(); c.translate(bx, by - 2.8 * u); c.rotate(sw2); c.translate(-bx, -(by - 2.8 * u));
+    c.strokeStyle = white; c.lineWidth = .7 * u; c.lineJoin = 'round';
     c.beginPath(); c.moveTo(bx - 2.3 * u, by + 1.6 * u); c.quadraticCurveTo(bx - 2 * u, by - 2.8 * u, bx, by - 2.8 * u); c.quadraticCurveTo(bx + 2 * u, by - 2.8 * u, bx + 2.3 * u, by + 1.6 * u); c.closePath(); c.stroke();
-    c.beginPath(); c.arc(bx, by + 2.4 * u, .7 * u, 0, Math.PI * 2); c.fillStyle = white; c.fill();
-  } else c.fillText('Subscribe', w / 2, scy + .3 * u);
+    c.beginPath(); c.arc(bx, by + 2.4 * u, .7 * u, 0, Math.PI * 2); c.fillStyle = white; c.fill(); c.restore();
+  }
+  c.restore();
   c.restore();
 }
 function build(p) {
@@ -49,5 +58,5 @@ function build(p) {
 function update(g, p, ch) {
   const U = g.userData, on = __ecC(ch.on ?? 0), sub = __ecC(ch.sub ?? 0);
   U.page.visible = on > .005; U.page.material.opacity = Math.round(on * 24) / 24;
-  reink(U.page, { sub: Math.round(sub * 40) / 40, count: Number(p.count ?? 42) });
+  reink(U.page, { sub: Math.round(sub * 60) / 60, count: Number(p.count ?? 42) });
 }

@@ -43641,6 +43641,76 @@
         "effort": "by hand",
         "at": 1795477959848
       }
+    },
+    {
+      "n": 253,
+      "parent": 252,
+      "at": 1795478929754,
+      "author": "creator",
+      "note": "Creator 2026-11-24: no \"press it\" in the closing line.",
+      "scenes": [
+        "the-same-promise"
+      ],
+      "changes": [
+        {
+          "scene": "the-same-promise",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p4001",
+              "say": "Every programming language makes the exact same promise from a different height: say what you mean, and a machine will set the switches."
+            },
+            {
+              "id": "p4002",
+              "say": "Stand low, and you control every byte."
+            },
+            {
+              "id": "p4003",
+              "say": "Stand high, and you barely have to say a word."
+            },
+            {
+              "id": "p4004",
+              "say": "There's a real like button under this video: now you know what it does."
+            },
+            {
+              "id": "p4006",
+              "say": "If this was useful, press it, and subscribe if you'd like more videos like this one."
+            },
+            {
+              "id": "p4005",
+              "pause": "The opening frame, at 42.",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "p4001",
+              "say": "Every programming language makes the exact same promise from a different height: say what you mean, and a machine will set the switches."
+            },
+            {
+              "id": "p4002",
+              "say": "Stand low, and you control every byte."
+            },
+            {
+              "id": "p4003",
+              "say": "Stand high, and you barely have to say a word."
+            },
+            {
+              "id": "p4004",
+              "say": "There's a real like button under this video: now you know what it does."
+            },
+            {
+              "id": "p4006",
+              "say": "If this was useful, give it a like, and subscribe for more videos like this one."
+            },
+            {
+              "id": "p4005",
+              "pause": "The opening frame, at 42.",
+              "seconds": 1.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }

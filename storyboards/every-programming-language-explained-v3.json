@@ -7,7 +7,7 @@
   "kicker": "Teardown edition, 15 minutes · one phone, one like, every family of languages",
   "lede": "You like this video. That one tap runs code in at least seven languages, on a phone that comes apart into three layers and a server rack far away, on a chip that can read none of them. Follow the like down to the patterns the chip does understand, and back up through every family of languages: each one shown working, each one's price shown breaking.",
   "source": "Planned by hand on 2026-11-11 from the creator's direction: the review chat on v2 (mwcjq5jl-d35e), the like as the thread, and two teardown infographics as the style.",
-  "duration": 899.16,
+  "duration": 898.727,
   "legend": [
     {
       "color": "#ff8a1f",
@@ -5091,7 +5091,7 @@
       "title": "The whole trade",
       "short": "The promise",
       "start": 875.372,
-      "end": 899.16,
+      "end": 898.727,
       "category": "finale",
       "chapter": "finale",
       "camera": {
@@ -5119,7 +5119,7 @@
         },
         {
           "id": "p4006",
-          "say": "If this was useful, press it, and subscribe if you'd like more videos like this one."
+          "say": "If this was useful, give it a like, and subscribe for more videos like this one."
         },
         {
           "id": "p4005",
@@ -5134,7 +5134,7 @@
         "10.1s On \"high\": The top floors light; their one-line tags stay short.",
         "13.2s On \"There's\": The phone lifts off the stack and settles on clear paper, at home. On \"does\" the like rings once, and the camera tips to straight above.",
         "17.2s On \"If\": THANKS FOR WATCHING fades in over the phone's screen: the channel, and the like pill at 42.",
-        "19.5s On \"subscribe\": The Subscribe pill is pressed, with no finger (rings, then the grey Subscribed pill with its bell). The end card holds, with only music."
+        "19.3s On \"subscribe\": The Subscribe pill is pressed, with no finger (rings, then the grey Subscribed pill with its bell). The end card holds, with only music."
       ],
       "beats": [
         [
@@ -5180,7 +5180,7 @@
           }
         ],
         [
-          19.485,
+          19.269,
           "On \"subscribe\": The Subscribe pill is pressed, with no finger (rings, then the grey Subscribed pill with its bell). The end card holds, with only music.",
           {
             "part": "p4006"
@@ -5200,8 +5200,8 @@
       ],
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p4001\",\"say\":\"Every programming language makes the exact same promise from a different height: say what you mean, and a machine will set the switches.\"},{\"id\":\"p4002\",\"say\":\"Stand low, and you control every byte.\"},{\"id\":\"p4003\",\"say\":\"Stand high, and you barely have to say a word.\"},{\"id\":\"p4004\",\"say\":\"There's a real like button under this video: now you know what it does.\"},{\"id\":\"p4006\",\"say\":\"If this was useful, press it, and subscribe if you'd like more videos like this one.\"},{\"id\":\"p4005\",\"pause\":\"The opening frame, at 42.\",\"seconds\":1.5}]",
-        "duration": 23.788,
+        "signature": "[{\"id\":\"p4001\",\"say\":\"Every programming language makes the exact same promise from a different height: say what you mean, and a machine will set the switches.\"},{\"id\":\"p4002\",\"say\":\"Stand low, and you control every byte.\"},{\"id\":\"p4003\",\"say\":\"Stand high, and you barely have to say a word.\"},{\"id\":\"p4004\",\"say\":\"There's a real like button under this video: now you know what it does.\"},{\"id\":\"p4006\",\"say\":\"If this was useful, give it a like, and subscribe for more videos like this one.\"},{\"id\":\"p4005\",\"pause\":\"The opening frame, at 42.\",\"seconds\":1.5}]",
+        "duration": 23.355,
         "parts": [
           {
             "id": "p4001",
@@ -5226,12 +5226,12 @@
           {
             "id": "p4006",
             "start": 17.182,
-            "end": 21.788
+            "end": 21.355
           },
           {
             "id": "p4005",
-            "start": 21.788,
-            "end": 23.788
+            "start": 21.355,
+            "end": 23.355
           }
         ]
       },
@@ -9311,6 +9311,28 @@
         "how": "upload",
         "at": 1795439697448
       }
+    },
+    {
+      "id": "visuplain-logo",
+      "name": "VisuPlain logo",
+      "kind": "logo",
+      "query": "VisuPlain channel logo (the creator's own)",
+      "description": "The channel's own logo from the creator: two orange element tiles, V (23) and P (15), with 'isu' and 'lain' in dark ink on warm paper, VISUALLY EXPLAINED under them. The channel avatar on the phone and on the end screen.",
+      "scenes": [],
+      "format": "png",
+      "subject": "VisuPlain (YouTube channel)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795478844336,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/visuplain-logo.png",
+        "mime": "image/png",
+        "width": 600,
+        "height": 600,
+        "bytes": 363458,
+        "how": "upload",
+        "at": 1795478844336
+      }
     }
   ],
   "sequence": {
@@ -11063,8 +11085,8 @@
       {
         "id": "mwcth7lx5brf",
         "n": 134,
-        "start": 884.29,
-        "end": 885.37,
+        "start": 884.13,
+        "end": 885.19,
         "text": "[content] The height idea is told by the voice only. On \"Stand low, and you control every switch\" the camera is parked on the TOP of the stack (SQL, Python); then it pulls back to a frame that cuts SQL at the top and MACHINE CODE at the bottom and freezes there from 11 to 16 s. The scale beside the stack is a bare dotted line: no CONTROL, no EASE, and its marker is out of the frame at the top (y 0–1%). Before that the \"slow rise\" is a hold on the bottom three cards (1.9–4.5 s) and a jump to the top in about 2 s, so the middle cards pass unread. Right: one steady rise from MACHINE CODE to SQL over the first sentence, ending square on the whole stack, MACHINE CODE to SQL inside the frame with the scale beside it, and nothing else in the frame (the JavaScript-engine card with its orange row and the SCROLL card now hang in from the left edge). CONTROL printed bold at the foot of the scale, EASE at its head, as large as a card heading. On \"Stand low\" an orange marker sits at the foot and the lowest cards are lit, the rest dimmed; on \"Stand high\" it slides to the head and SQL lights; it rests on \"the whole trade\".\n[Area: x 28–96%, y 25–100% of the frame; covers stack \"stack\", callout \"os0\"]",
         "at": 1794443750853,
         "by": "Reviewer",
@@ -11076,8 +11098,8 @@
       {
         "id": "mwcthaw6kyfm",
         "n": 135,
-        "start": 885.28,
-        "end": 886.39,
+        "start": 885.1,
+        "end": 886.19,
         "text": "[style] \"THE WHOLE TRADE / low: you control every switch / high: you barely say a thing\" is a frosted translucent plate floating over the stack like an app lower-third: it covers the right of the RUST card (\"a strict checker\" is cut) and, after the move, the C and ASSEMBLY cards. It is up by 9 s, four seconds before the voice says \"That's the whole trade\", and it prints both spoken lines before they are said. Right: no plate and no subtitle. The scale's own two words (CONTROL, EASE) carry it; if a heading stays, it is ink printed on bare paper to the right of the GPU card, covering nothing, tied by a thin leader line, and it appears on the words \"the whole trade\".\n[Reference: img-mwcthaw5-4cdb, cut from ref-teardown-infographic-switch]\n[Area: x 67–98%, y 64–85% of the frame; covers stack \"stack\"]",
         "image": "refs/review-img-mwcthaw5-4cdb.jpg",
         "images": [
@@ -11093,8 +11115,8 @@
       {
         "id": "mwctheb9vfq9",
         "n": 136,
-        "start": 895.44,
-        "end": 896.53,
+        "start": 895.07,
+        "end": 896.14,
         "text": "[layout] The video should end on its opening frame with one number changed; it does not. The opening (the-tap, 0 s) is the phone alone and whole on bare graph paper, centred, about a third of the frame wide. Here the phone is the tighter close-up, the silicon detail with its RESULT / ADD / A keys fills the top right corner cut by two edges, and loose specks of a dotted route trail in from the right at y 68–82%. Right: the same camera as the first frame of the video (phone at about x 32–68%, y 16–82%), with the chip, the routes and every card out of the frame or faded from it, so the only difference from the opening is 42 and the filled orange thumb.\n[Reference: img-mwctheb8-8d30, the whole of key-frame-1-the-tap]\n[Area: x 72–100%, y 0–45% of the frame; covers phone \"phone\", silicon \"silicon\", route \"road\", route \"bus\", route \"exitA\", route \"exitB\"]",
         "image": "refs/review-img-mwctheb8-8d30.jpg",
         "images": [
@@ -11110,8 +11132,8 @@
       {
         "id": "mwcthgrh5w8m",
         "n": 137,
-        "start": 897.31,
-        "end": 898.43,
+        "start": 896.91,
+        "end": 898.01,
         "text": "[motion] The like button's pulse is spent during the camera's whip to the phone (rings round the thumb at 17.0–17.6 s, while the phone is still sliding in from the right edge), where it is lost; then from about 18 s to the end nothing moves for three and a half seconds, and the closing pause has no pulse. Right: the camera has landed and holds before \"Now you know what it does\"; then, in the pause after it (about 20 s), the thumb pulses once: one orange ring out from the button, as in the opening's tap, and the frame holds on 42.\n[Area: x 39–55%, y 44–58% of the frame; covers phone \"phone\"]",
         "at": 1794443762717,
         "by": "Reviewer",
@@ -15726,8 +15748,8 @@
       {
         "id": "mwj3q3sh8w9r",
         "n": 450,
-        "start": 899.08,
-        "end": 899.13,
+        "start": 898.65,
+        "end": 898.7,
         "text": "[Teacher] [content] [Teacher] The video doesn't end on its opening frame. On \"There's a real like button under this video\" and through the closing pause, the picture stays on the stack with its six code tags and the GPU tower. The phone lies small on top and its 42 can't be read. The loop back to the opening is the video's last idea (decision: it ends on the opening frame with 42), and it never shows. Right: on \"There's\", the tags and the stack leave whole (or out of shot with the camera). The camera settles on the exact framing of the video's first frame, the phone alone on the paper. In the pause the like button pulses once, and the frame holds on 42, so 42 is the only difference from the opening.\n[Area: x 15–95%, y 0–100% of the frame; covers tower \"tower\", compiler \"compiler\", jsbrowser \"jsb1\", jsbrowser \"jsb2\", srccard \"jsrc\", finaldot \"road\", callout \"ft0\", callout \"ft1\", callout \"ft2\", callout \"ft3\", callout \"ft4\", callout \"ft5\"]",
         "at": 1794823759025,
         "by": "Reviewer",
@@ -15739,8 +15761,8 @@
       {
         "id": "mwj3q6u03wp2",
         "n": 451,
-        "start": 880.11,
-        "end": 881.46,
+        "start": 880.02,
+        "end": 881.35,
         "text": "[Teacher] [content] [Teacher] \"A machine will write the switches\" has no picture. The bottom floor's line is the digits 10110010: bits must be cells lit or dark, never digits (decision mwcnus2y-2fca). The beat's event is also missing: on \"say\", a thin line should drop from every floor to the same row of cells. Frames 3.5 s and 7.2 s show the same six tags, with nothing converging. Without that drop, \"the exact same promise\" stays a list of six code snippets, not six heights ending in the same switches. Right: the machine-code tag becomes a row of eight cells (blue for 1, black for 0, as in chapter 2's memory). On \"say\", a pulse runs down from each of the other five tags into that one row, and its cells light on \"switches\".\n[Area: x 64–78%, y 60–68% of the frame; covers compiler \"compiler\", jsbrowser \"jsb2\", callout \"ft0\", callout \"ft1\", callout \"ft2\", callout \"ft3\", callout \"ft4\", callout \"ft5\"]",
         "at": 1794823762968,
         "by": "Reviewer",
@@ -15752,8 +15774,8 @@
       {
         "id": "mwj3q9tht8tz",
         "n": 452,
-        "start": 885.14,
-        "end": 886.49,
+        "start": 884.96,
+        "end": 886.29,
         "text": "[Teacher] [content] [Teacher] The tags show the opposite of \"stand high, and you barely have to say a word\". The lowest tags are the shortest (10110010, ADD R1, 1) and the highest is by far the longest (UPDATE videos SET likes = likes + 1). Muted, the picture reads \"the higher you go, the more you write\". Lighting the floors with an orange outline doesn't change what the tags say. Right: on \"Stand low\", the two low tags grow into the whole job for this one like. Assembly becomes the three lines LOAD R1 0x0D / ADD R1, 1 / STORE R1 0x0D, with addresses and registers in them, and machine code becomes three rows of cells. On \"Stand high\", the high tags stay one line each and the top floors light. Then the low floors visibly need more words for the same like and the high ones fewer.\n[Area: x 51–95%, y 11–68% of the frame; covers compiler \"compiler\", jsbrowser \"jsb1\", jsbrowser \"jsb2\", finaldot \"road\", callout \"ft0\", callout \"ft1\", callout \"ft2\", callout \"ft3\", callout \"ft4\", callout \"ft5\"]",
         "at": 1794823766837,
         "by": "Reviewer",
@@ -15766,7 +15788,7 @@
         "id": "mwjbyhr4fw9t",
         "n": 453,
         "start": 0,
-        "end": 899.13,
+        "end": 898.7,
         "text": "[Art director] [light] The cast shadows across chapter 1 (the phone layers in seven-languages, the tower in the-question) are flat, opaque brown shapes with ragged, dithered edges. They are equally dark from the contact point to the tip, so they read as brown objects lying on the paper rather than as the \"long soft shadows\" of the studio finish. Darkest and crisp at contact, lighter and softer with distance, with a widening penumbra and smooth edges (no stipple). Parts that hover high, or are off frame, should leave only a faint, very soft shadow, never a hard stain on empty paper.\n[Across every scene the loop reviews]",
         "at": 1794837587296,
         "by": "Reviewer",
@@ -16546,7 +16568,7 @@
         "id": "mwjcjtiphbc2",
         "n": 513,
         "start": 0,
-        "end": 899.13,
+        "end": 898.7,
         "text": "[Art director] [light] The code cards (srccard: JS, TS and the pipeline card) are pure #fff with sharp corners and no rule. They are blown out, the brightest and biggest thing in every frame, and they pull the eye off the devices and the machines the code drives. They are also a different paper from the stack cards and tags beside them. Use the tags' warm off-white with the thin dark rule and slightly rounded corners, so the cards belong to the same family and keep a little satin tone under the key light. Change it once in the srccard helper.\n[Across every scene the loop reviews]",
         "at": 1794838582321,
         "by": "Reviewer",
@@ -17039,8 +17061,8 @@
       {
         "id": "mwjd9uhjmw6q",
         "n": 551,
-        "start": 882.26,
-        "end": 883.63,
+        "start": 882.13,
+        "end": 883.48,
         "text": "[Art director] [layout] The six floor leaders (ft0–ft5) cross each other in a tangle and run across the tower's faces: over C++/RUST, over the slabs and through the GPU tower. They end in filled white dots instead of the small hollow ring that tagLabel uses. Start each leader at its floor's right end, on a hollow ring. Keep the boxes in floor order with their anchors fanned so no two leaders cross and none crosses the GPU tower. Each line should read cleanly from floor to box.\n[Area: x 15–85%, y 20–80% of the frame; covers tower \"tower\", compiler \"compiler\", jsbrowser \"jsb1\", jsbrowser \"jsb2\", finaldot \"road\", callout \"ft0\", callout \"ft1\", callout \"ft2\", callout \"ft3\", callout \"ft4\", callout \"ft5\"]",
         "at": 1794839796631,
         "by": "Reviewer",
@@ -17052,8 +17074,8 @@
       {
         "id": "mwjd9w9pxtjt",
         "n": 552,
-        "start": 893.01,
-        "end": 894.38,
+        "start": 892.69,
+        "end": 894.03,
         "text": "[Art director] [style] Once they grow to three lines and three rows, the assembly and machine-code callouts take a heavy dark outline (about 2 px) and a bigger corner radius. The four tags above them keep the thin outline. These six are one family of tags: keep the thin tagLabel outline and the same corner radius on all of them while they grow.\n[Area: x 59–85%, y 28–80% of the frame; covers compiler \"compiler\", jsbrowser \"jsb1\", jsbrowser \"jsb2\", finaldot \"road\", callout \"ft0\", callout \"ft1\", callout \"ft2\", callout \"ft3\", callout \"ft4\", callout \"ft5\"]",
         "at": 1794839798941,
         "by": "Reviewer",
@@ -21363,8 +21385,8 @@
       {
         "id": "mwn15ltyn14c",
         "n": 842,
-        "start": 886.18,
-        "end": 887.49,
+        "start": 885.98,
+        "end": 887.27,
         "text": "[Teacher] [story] \"Stand high, and you barely have to say a word\" (9.8–12.7 s) is shown by the widest box in the frame. The SQL tag `UPDATE videos SET likes = likes + 1` is about 42% of the frame wide and sits at the top. The low-floor tags are 16–24% wide: `LOAD/ADD/STORE`, and three rows of cells. A muted viewer reads \"the higher you go, the longer the line\". The three rows the low floors grew also stay lit beside it, so nothing says the machine wrote them from the one short line. Right: on \"high\", the low tags and cells dim. A signal runs from a high tag's leader (Python or SQL) down to the three rows of cells and re-lights all 24 of them: one line, same switches. Keep the high tags to one line. The low tags stay as the long way round.\n[Area: x 20–65%, y 8–76% of the frame; covers tower \"tower\", compiler \"compiler\"]",
         "at": 1795061308102,
         "by": "Reviewer",
@@ -21376,8 +21398,8 @@
       {
         "id": "mwn15nvlskeb",
         "n": 843,
-        "start": 893.92,
-        "end": 895.22,
+        "start": 893.58,
+        "end": 894.86,
         "text": "[Teacher] [sync] \"There's a real like button under this video: now you know what it does\" (12.9–16.7 s) is said over the tag-and-stack picture that has not changed since about 11 s (13.2 s, 14.2 s and 15.2 s are the same frame). The phone is still seated on the tower at 14.8 s, lifts at about 15.5 s, and is out of frame at 16.5–17.0 s. So \"the like button\" and \"what it does\" are spoken with no like button on screen, and the phone only arrives in the 1.5 s of silence. Right: on \"There's\" the phone lifts off the tower and the camera follows it. On \"like button\" the thumb is large in frame with its 42. By \"does\" the tags and stack are already out of shot, and the like rings once as the word lands.\n[Area: x 62–92%, y 20–40% of the frame; covers tower \"tower\", compiler \"compiler\"]",
         "at": 1795061310753,
         "by": "Reviewer",
@@ -21389,8 +21411,8 @@
       {
         "id": "mwn15pnx4guq",
         "n": 844,
-        "start": 880.59,
-        "end": 881.88,
+        "start": 880.5,
+        "end": 881.76,
         "text": "[Teacher] [language] \"From a different height\" is shown with six bare code boxes for seven floors. The JS / TS floor has no line at all, and no box carries a language name or logo, unlike scene 1, where `go save(like)`, the SQL line and `model.update(...)` each wear their real logo. So `likes += 1` and `video.like();` can be placed only by following a hairline leader to a small ring on a floor face; at 400 px the viewer cannot tell which language writes which line. Right: each tag wears its language's logo and name (Python, Java/Kotlin, C, and so on) as the label rule asks, with one tag per floor, JS / TS included (e.g. `likes++`), each leader ring on its own floor.\n[Area: x 18–68%, y 6–74% of the frame; covers tower \"tower\", compiler \"compiler\"]",
         "at": 1795061313069,
         "by": "Reviewer",
@@ -22368,8 +22390,8 @@
       {
         "id": "mwnphjehimbo",
         "n": 927,
-        "start": 892.44,
-        "end": 892.49,
+        "start": 892.13,
+        "end": 892.18,
         "text": "we could make compiler on bg more transparent so it does not mix with floating lables\n[Area: x 7–60%, y 18–99% of the frame; frame 20983 at 24 fps; covers tower \"tower\", compiler \"compiler\"; take the-tap-again@road]",
         "at": 1795102175609,
         "done": {
@@ -22380,8 +22402,8 @@
       {
         "id": "mwnpjkperobu",
         "n": 928,
-        "start": 898.81,
-        "end": 898.87,
+        "start": 898.38,
+        "end": 898.44,
         "text": "lets make, leave 2 seconds on iphone screen for \"thanks for watching\" and subscribe like ask\n[Area: x 16–77%, y 16–81% of the frame; frame 21100 at 24 fps; take the-tap-again@road]",
         "at": 1795102270610,
         "done": {
@@ -22906,7 +22928,6 @@
     "lastNote": 970
   },
   "review": {
-    "revision": 252,
     "findings": [
       {
         "id": "mwnit85e3sfn",
@@ -22971,7 +22992,8 @@
           "why": "Taken out. Removed the disliked sentence; the scene now ends on the 'different price' line, which leads into the memory scene.."
         }
       }
-    ]
+    ],
+    "revision": 253
   },
   "stills": {
     "model": "chat",
@@ -24046,7 +24068,7 @@
     "version": 1,
     "duck": {
       "on": true,
-      "amount": -11,
+      "amount": -8,
       "attack": 0.15,
       "lookahead": 0.05,
       "release": 0.35
@@ -24110,8 +24132,9 @@
         },
         "srcIn": 0,
         "loop": true,
-        "fadeIn": 0.3,
-        "gain": 4
+        "fadeIn": 0,
+        "gain": 6,
+        "duck": false
       },
       {
         "id": "music-2",
@@ -24144,6 +24167,9 @@
           }
         }
       }
+    },
+    "buses": {
+      "music": -14
     }
   }
 }
