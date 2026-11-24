@@ -114,6 +114,16 @@ async function applyEdit(board: string, doc: StoryboardDoc, edit: NarrationEdit,
 /** What stops the board's voice from speaking right now (empty when nothing does). */
 const voiceStopped = (doc: StoryboardDoc) => voiceProblems(engineOf(doc.voice)).map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ');
 
+/** The sentences of `scenes` with no voice as the plan has them now. A reworded sentence that carried two sentences is
+ *  split by the plan into two parts and the new one has no clip; while any sentence of a scene is unspoken the whole scene
+ *  drops out of the voice track (src/storyboard/voice-timing.ts matchingClips), so these are spoken with the rest. */
+function unspokenIn(doc: StoryboardDoc, manifest: VoiceManifest | null, scenes: Set<string>) {
+  const numbers = doc.voice?.numbers ?? true;
+  return boardVoiceScript(doc).clips
+    .filter(c => scenes.has(c.id.slice(0, c.id.lastIndexOf('__'))) && !manifest?.clips.some(m => m.id === c.id && m.text === speakable(c.text, { numbers })))
+    .map(c => c.id);
+}
+
 /** The given sentences spoken again with the board's voice, laid out and synced; resolves when the run is done. */
 function speak(doc: StoryboardDoc, ids: string[]) {
   const stopped = voiceStopped(doc);
@@ -158,7 +168,10 @@ export async function shortenSentences(board: string, engine?: RewriteEngine) {
     // the sentences already reworded and change nothing. They are settled as "speak it again in the Voice tab".
     let speakError: string | undefined;
     try {
-      if (voiced && edit.say.size) await speak(doc, [...edit.say.keys()]);
+      if (voiced && edit.say.size) {
+        const scenesOf = new Set([...edit.say.keys(), ...edit.remove].map(id => id.slice(0, id.lastIndexOf('__'))));
+        await speak(doc, [...new Set([...edit.say.keys(), ...unspokenIn(doc, manifest, scenesOf)])]);
+      }
       else if (edit.remove.size) await relay(doc);
     } catch (e) { speakError = (e as Error).message; }
 
