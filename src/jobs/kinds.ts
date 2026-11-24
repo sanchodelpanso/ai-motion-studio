@@ -9,7 +9,7 @@ import { prepareBoard } from '../storyboard/shorts-render.ts';
 import type { StoryboardDoc } from '../storyboard/types.ts';
 
 /** The 3D takes of a stretch rendered in Blender first (a Blender video): the render's settings. */
-export interface BlenderRequest { fps: number; width: number; engine: 'cycles' | 'eevee'; samples: number; noise: number; denoise: boolean; motionBlur: boolean }
+export interface BlenderRequest { fps: number; width: number; engine: 'cycles' | 'eevee'; samples: number; noise: number; denoise: boolean; motionBlur: boolean; resume?: boolean }
 /** A video export (the Export panel's 2D, 3D and Blender videos, a Short's MP4). */
 export interface VideoJob {
   /** The board as it plays (with a dub, retimed for it). */

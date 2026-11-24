@@ -28,6 +28,10 @@ const noise = flag('--noise', '0.01')!, denoise = !bool('--no-denoise');
 // --motion-blur: Blender's own, over half a frame (the app's 180° shutter), along the keyed motion
 const motionBlur = bool('--motion-blur');
 const exposure = flag('--exposure', '0')!, jobs = Math.max(1, Number(flag('--jobs', '1'))), engineFlag = flag('--engine', 'cycles')!, world = flag('--world', 'studio')!, engines = engineFlag === 'both' ? ['cycles', 'eevee'] : [engineFlag];
+// --resume: carry on an interrupted render in its folder: the recording is kept (record.json, the glTFs), the frames Blender
+// finished are kept, and Blender renders from the first missing one (the stream to ffmpeg starts from frame 1 again, with
+// the kept frames fed first). One engine only; with no whole frame yet there is nothing worth keeping, so it records anew.
+const resumeFlag = bool('--resume');
 const [board, key] = args;
 if (!board || !key) { console.log('render-take.ts <board> <take> --from s --to s [--fps 30] [--samples 48] [--width 1920] [--webgl] [--no-blender]'); process.exit(1); }
 // --out: a folder of its own (one frame rendered from the app must not touch a whole take's render)
@@ -48,6 +52,13 @@ process.on('exit', () => { for (const b of blenders) b.kill('SIGKILL'); });
 // part already rendered while the rest renders. A frame is fed once its PNG is whole (it ends in IEND) and every frame before
 // it is in; with --jobs the stretches fill in side by side, so the part that plays is the first stretch's until it is done.
 // `[stream] frame k/N` says how many frames are in. Blender's own motion blur is in the frames themselves.
+// a PNG Blender has finished writing ends in its IEND chunk
+const pngWhole = (f: string) => {
+  try {
+    const fd = openSync(f, 'r');
+    try { const size = fstatSync(fd).size, b = Buffer.alloc(12); if (size < 20) return false; readSync(fd, b, 0, 12, size - 12); return b.subarray(4, 8).toString() === 'IEND'; } finally { closeSync(fd); }
+  } catch { return false; }
+};
 const ffmpegs = new Set<import('node:child_process').ChildProcess>();
 function startStream(engine: string, total: number) {
   const png = (i: number) => path.join(dir, engine, `${String(i).padStart(4, '0')}.png`), live = path.join(dir, `${engine}-live.mp4`);
@@ -59,16 +70,10 @@ function startStream(engine: string, total: number) {
   ff.stderr.on('data', d => { err += d; });
   const closed = new Promise<number | null>(ok => ff.on('close', code => { ffmpegs.delete(ff); ok(code); }));
   ff.stdin.on('error', e => { dead ??= e; });
-  const whole = (f: string) => {
-    try {
-      const fd = openSync(f, 'r');
-      try { const size = fstatSync(fd).size, b = Buffer.alloc(12); if (size < 20) return false; readSync(fd, b, 0, 12, size - 12); return b.subarray(4, 8).toString() === 'IEND'; } finally { closeSync(fd); }
-    } catch { return false; }
-  };
   const feed = async () => {
     while (next <= total && !dead) {
       const f = png(next);
-      if (!existsSync(f) || !whole(f)) break;
+      if (!existsSync(f) || !pngWhole(f)) break;
       if (!ff.stdin.write(await readFile(f))) await new Promise<void>(ok => ff.stdin.once('drain', () => ok()));
       console.log(`[stream] frame ${next}/${total}`); next++;
     }
@@ -97,7 +102,18 @@ function startStream(engine: string, total: number) {
 process.on('exit', () => { for (const f of ffmpegs) f.kill('SIGKILL'); });
 const run = (cmd: string, a: string[]) => { const r = spawnSync(cmd, a, { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) throw new Error(`${path.basename(cmd)} failed: ${(r.stderr || r.stdout).slice(-2000)}`); return r.stdout; };
 
+// the frames of a render to carry on: those whole on disk (kept, counted anywhere in the stretch), if the recording of the same stretch is there
+const png4 = (e: string, i: number) => path.join(dir, e, `${String(i).padStart(4, '0')}.png`);
+const whole: boolean[] = [];   // (frame i + 1 is whole on disk)
+let kept = 0;
+if (resumeFlag && engines.length === 1 && !skipBlender && existsSync(path.join(dir, 'record.json'))) {
+  const had = JSON.parse(readFileSync(path.join(dir, 'record.json'), 'utf8')) as { times?: number[]; fps?: number };
+  if (had.fps === fps && had.times?.length === times.length && had.times.every((t, i) => Math.abs(t - times[i]) < 1e-3)) for (let i = 0; i < times.length; i++) { whole.push(pngWhole(png4(engines[0], i + 1))); if (whole[i]) kept++; }
+}
+const resuming = kept > 0;
+if (resumeFlag) console.log(resuming ? `[resume] ${kept} of ${times.length} frames are done: Blender renders the ${times.length - kept} missing` : '[resume] no finished frame of this stretch to carry on from: rendering it anew');
 await mkdir(path.join(dir, 'nodes'), { recursive: true });
+if (!resuming) {   // (a resumed render keeps its recording)
 console.log(`[phase] recording ${times.length} frame${times.length === 1 ? '' : 's'}`);
 const t0 = Date.now(), input = inputFile && existsSync(inputFile) ? JSON.parse(readFileSync(inputFile, 'utf8')) as Awaited<ReturnType<typeof bakeInput>> : await bakeInput(board, key), { page, browser, errors } = await bakePage();
 if (inputFile && !existsSync(inputFile)) await writeFile(inputFile, JSON.stringify(input));
@@ -232,20 +248,36 @@ if (errors.length) console.log('page errors:', errors.slice(0, 3).join(' | '));
 const knobs = await lookKnobs(board).then(k => ({ look: k.look, values: k.values, live: k.live, base: k.base }), e => { console.log(`no look knobs for Blender: ${(e as Error).message}`); return null; });
 await writeFile(path.join(dir, 'record.json'), JSON.stringify({ ...rec, fps, board, key, ...(knobs && { knobs }) }));
 console.log(`recorded ${times.length} frames of ${key} (${Object.keys(rec.nodes).length} nodes) in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+}
 
 if (!skipBlender) {
   for (const engine of engines) {
-    await rm(path.join(dir, engine), { recursive: true, force: true });
+    if (!resuming) await rm(path.join(dir, engine), { recursive: true, force: true });
     await rm(path.join(dir, `${engine}-live.mp4`), { force: true });
     const t1 = Date.now();
     const stream = startStream(engine, times.length);   // a Blender that fails ends this script, which ends the ffmpeg with it
     const base = ['-b', '--factory-startup', '--python-exit-code', '1', '--python', path.join(ROOT, 'scripts/model-trip/blender_take.py'), '--', dir, '--samples', samples, '--width', String(width), '--engine', engine, '--world', world, '--exposure', exposure, '--noise', noise, '--denoise', denoise ? '1' : '0', '--motion-blur', motionBlur ? '1' : '0'];
-    if (jobs === 1) {
+    // the stretches to render: all of it; or, resuming, each run of missing frames (a Blender each: the stretches of --jobs left in
+    // different places), the longest split to give every Blender one, or, with more runs than Blenders, from the first missing frame on
+    const N = times.length, left = N - kept;
+    const split = (a: number, b: number, n: number): [number, number][] => { const per = Math.ceil((b - a + 1) / n); return Array.from({ length: n }, (_, j) => [a + j * per, Math.min(b, a + (j + 1) * per - 1)] as [number, number]).filter(r => r[0] <= r[1]); };
+    let ranges: [number, number][];
+    if (!resuming) ranges = jobs > 1 && N >= 2 ? split(1, N, jobs) : [[1, N]];
+    else {
+      const runs: [number, number][] = [];
+      for (let i = 0; i < N; i++) if (!whole[i]) { const last = runs[runs.length - 1]; if (last && last[1] === i) last[1] = i + 1; else runs.push([i + 1, i + 1]); }
+      ranges = runs;
+      if (runs.length > jobs) ranges = split(runs[0][0], N, jobs);
+      else while (ranges.length < jobs) { const big = ranges.reduce((m, r) => r[1] - r[0] > m[1] - m[0] ? r : m, ranges[0]); if (!big || big[1] - big[0] < 1) break; ranges.splice(ranges.indexOf(big), 1, ...split(big[0], big[1], 2)); }
+      ranges.sort((a, b) => a[0] - b[0]);
+    }
+    if (resuming && left <= 0) console.log('[resume] every frame was already rendered');
+    else if (ranges.length === 1) {
       // Blender's lines as they come: its [model-trip] lines, and its samples as [progress] frame f/F sample s/S
       // (what the app's status bar shows while one frame renders)
       const { spawn } = await import('node:child_process');
       await new Promise<void>((ok, bad) => {
-        const p = spawn(BLENDER, base, { stdio: ['ignore', 'pipe', 'pipe'] }); blenders.add(p); p.on('close', () => blenders.delete(p));
+        const p = spawn(BLENDER, resuming ? [...base, '--start', String(ranges[0][0]), '--end', String(ranges[0][1])] : base, { stdio: ['ignore', 'pipe', 'pipe'] }); blenders.add(p); p.on('close', () => blenders.delete(p));
         let log = '', part = '';
         p.stdout.on('data', d => {
           log += d; const lines = (part + d).split('\n'); part = lines.pop() ?? '';
@@ -259,11 +291,10 @@ if (!skipBlender) {
         p.on('close', code => code === 0 ? ok() : bad(new Error(`Blender failed: ${log.split('\n').filter(l => !l.startsWith('[progress]')).join('\n').slice(-2000)}`)));
       });
     } else {
-      const per = Math.ceil(times.length / jobs), { spawn } = await import('node:child_process');
+      const { spawn } = await import('node:child_process');
       // each Blender's frames done (the frame it is on, less its first), summed into one [progress] line as they come
-      const done = new Array<number>(jobs).fill(0);
-      await Promise.all(Array.from({ length: jobs }, (_, j) => new Promise<void>((ok, bad) => {
-        const s = j * per + 1, e = Math.min(times.length, (j + 1) * per);
+      const done = new Array<number>(ranges.length).fill(0);
+      await Promise.all(ranges.map(([s, e], j) => new Promise<void>((ok, bad) => {
         const p = spawn(BLENDER, [...base, '--start', String(s), '--end', String(e)], { stdio: ['ignore', 'pipe', 'pipe'] }); blenders.add(p); p.on('close', () => blenders.delete(p));
         let log = '', part = '';
         p.stdout.on('data', d => {
@@ -271,7 +302,7 @@ if (!skipBlender) {
           const lines = (part + d).split('\n'); part = lines.pop() ?? '';
           for (const l of lines) {
             const g = /^\[progress\] frame (\d+) sample (\d+)\/(\d+)/.exec(l);
-            if (g) { done[j] = Number(g[1]) - s; console.log(`[progress] frame ${done.reduce((a, b) => a + b, 0) + 1}/${times.length} sample ${g[2]}/${g[3]}`); }
+            if (g) { done[j] = Number(g[1]) - s; console.log(`[progress] frame ${kept + done.reduce((a, b) => a + b, 0) + 1}/${times.length} sample ${g[2]}/${g[3]}`); }
           }
         });
         p.stderr.on('data', d => { log += d; });

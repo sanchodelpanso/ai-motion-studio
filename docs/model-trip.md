@@ -99,3 +99,11 @@ the stretches fill in side by side, so the part that plays is the first stretch'
 Motion blur (`--motion-blur`, the Export panel's box) is Blender's own, in the frames; the export does not blur those scenes
 again. The first and last frame of a window have no key beyond them, so they carry no blur.
 
+**Carrying on an interrupted render.** `render-take --resume` keeps the folder as it is: the recording (`record.json`, the glTFs) is not
+made again and Blender renders only the frames that are not whole on disk (each run of missing frames to a Blender, the longest split
+to fill `--jobs`; with more runs than Blenders, from the first missing frame on). The kept frames are fed to ffmpeg first, so the live
+video and `<engine>.mp4` are whole. It needs the same stretch and fps as the recording, one engine, and at least one whole frame (else it
+records anew). The export route's `resume: true` (the Export panel's "Carry on an unfinished render from its last frame", on by default)
+finds the newest unfinished render with the same settings and stretches (`job.json` is written when a render starts) and works in its
+folder. Untick it after changing the board: kept frames and the kept recording are the old board's.
+

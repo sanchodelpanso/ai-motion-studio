@@ -1,6 +1,6 @@
 // The motion graph (docs/motion-graph-plan.md): a board's scenes as graphs of nodes, for the Motion graph workspace.
 import { spawn } from 'node:child_process';
-import { existsSync, openSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import path from 'node:path';
 import { readBody, reply, type Routes } from '../http.ts';
@@ -111,7 +111,8 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         another, under renders/model-trip/<board>/export/<stamp>; {cancel:
  *                                                         true} stops it; GET: the last job, its windows' frame folders, and per window
  *                                                         `ready` (frames in its live video) and `live` (<engine>-live.mp4, a fragmented MP4
- *                                                         the frames stream into as Blender writes them: playable while it grows)
+ *                                                         the frames stream into as Blender writes them: playable while it grows); `resume: true` carries
+ *                                                         on the newest unfinished render with the same settings and stretches from its first missing frame
  *   GET   /api/storyboards/<name>/motion/map               the board's map: each scene's take, clips file and parts; each
  *                                                         part's files, functions by line, channels and who drives them;
  *                                                         what holds (shots, spans out of step): {full, short}
@@ -849,7 +850,26 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
         } catch { /* an unreadable job.json: render anew */ }
       }
     }
-    const j: BlenderExportJob = { id: stamp, board, state: 'rendering', engine, fps, width, samples, noise, denoise, motionBlur, windows, started: Date.now(), progress: { window: 0, windows: windows.length, frame: 0, frames: windows.reduce((t, w) => t + w.frames, 0), sample: 0, samples, recorded: 0, phase: 'recording' } };
+    // resume: true carries on the newest unfinished render with these settings and stretches, in its folder: its recording and its
+    // finished frames are kept and Blender renders from the first missing frame (render-take --resume). The job file is written at
+    // the start for that, and again when the render ends.
+    let jobStamp = stamp, resumed = false;
+    if (b.resume === true) {
+      const root = path.join(ROOT, 'renders/model-trip', board, 'export'), same = (x: number, y: number) => Math.abs(x - y) < 1e-3;
+      for (const stamp0 of existsSync(root) ? readdirSync(root).sort().reverse() : []) {
+        const f = path.join(root, stamp0, 'job.json');
+        if (!existsSync(f)) continue;
+        try {
+          const o = JSON.parse(readFileSync(f, 'utf8')) as Pick<BlenderExportJob, 'engine' | 'fps' | 'width' | 'samples' | 'noise' | 'denoise' | 'motionBlur' | 'windows'> & { rev?: number };
+          if (o.rev !== BLENDER_REC_REV || o.engine !== engine || o.fps !== fps || o.width !== width || o.samples !== samples || o.denoise !== denoise || o.motionBlur !== motionBlur || (engine === 'cycles' && !same(o.noise, noise))) continue;
+          if (o.windows.length !== windows.length || o.windows.some((w, i) => w.key !== windows[i].key || !same(w.from, windows[i].from) || !same(w.to, windows[i].to) || w.frames !== windows[i].frames)) continue;
+          jobStamp = stamp0; resumed = true; windows.forEach((w, i) => { w.dir = o.windows[i].dir; });
+          break;
+        } catch { /* unreadable: not this one */ }
+      }
+    }
+    try { mkdirSync(path.join(ROOT, path.dirname(windows[0].dir)), { recursive: true }); writeFileSync(path.join(ROOT, path.dirname(windows[0].dir), 'job.json'), JSON.stringify({ rev: BLENDER_REC_REV, engine, fps, width, samples, noise, denoise, motionBlur, windows })); } catch { /* reuse only */ }
+    const j: BlenderExportJob = { id: jobStamp, board, state: 'rendering', engine, fps, width, samples, noise, denoise, motionBlur, windows, started: Date.now(), progress: { window: 0, windows: windows.length, frame: 0, frames: windows.reduce((t, w) => t + w.frames, 0), sample: 0, samples, recorded: 0, phase: 'recording' } };
     blenderExports.set(board, j);
     const name = engine === 'cycles' ? 'Cycles' : 'EEVEE';
     void during(board, `Rendering the export in ${name}`, async (say, act) => {
@@ -862,7 +882,7 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
         const jobs = Math.max(1, Math.min(engine === 'eevee' ? 3 : 2, Math.floor(w.frames / 8)));
         const args = ['--import', 'tsx', 'scripts/model-trip/render-take.ts', board, w.key, '--from', w.from.toFixed(4), '--to', w.to.toFixed(4), '--fps', String(fps),
           '--engine', engine, '--samples', String(samples), '--width', String(width), '--noise', String(noise), ...(denoise ? [] : ['--no-denoise']), ...(motionBlur ? ['--motion-blur'] : []),
-          '--exposure', engine === 'cycles' ? '-0.5' : '0', '--jobs', String(jobs), '--out', w.dir];
+          '--exposure', engine === 'cycles' ? '-0.5' : '0', '--jobs', String(jobs), ...(resumed ? ['--resume'] : []), '--out', w.dir];
         await new Promise<void>((done, fail) => {
           const p = j.child = spawn(process.execPath, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
           const log: string[] = [];

@@ -72,9 +72,11 @@ interface Settings {
   noise: Noise; samples: number; threshold: number; denoise: boolean; scale: (typeof SCALES)[number];
   /** A Blender check: ten one-second clips picked at random where 3D plays in the range, cut together (10 s), not the whole range. */
   sample: boolean;
+  /** Carry on the last unfinished Blender render with these settings from its last whole frame, keeping its frames. */
+  resume: boolean;
 }
 const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, voice: true, subtitles: true, music: true, effects: true, range: 'all', motionBlur: false, review: false,
-  engine: 'cycles', noise: 'preview', samples: 16, threshold: .1, denoise: true, scale: .5, sample: false };
+  engine: 'cycles', noise: 'preview', samples: 16, threshold: .1, denoise: true, scale: .5, sample: false, resume: true };
 const KEY = 'cs-motion.storyboard.export';
 // The mode is not a setting: each section sends its own. Settings saved before the sections existed may still hold shots3d; it is ignored.
 const load = (): Settings => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return DEFAULTS; } };
@@ -183,7 +185,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
         ...(withVoice && { volume: 1 }),
         music: withMusic, effects: withEffects,
       },
-      ...(mode === 'blender' && { blender: { fps: settings.fps, width: Math.round(size.width * settings.scale), engine: settings.engine, samples: settings.samples, noise: settings.threshold, denoise: settings.denoise, motionBlur: settings.motionBlur } }),
+      ...(mode === 'blender' && { blender: { fps: settings.fps, width: Math.round(size.width * settings.scale), engine: settings.engine, samples: settings.samples, noise: settings.threshold, denoise: settings.denoise, motionBlur: settings.motionBlur, resume: settings.resume } }),
     };
     setQueuing(true);
     try { await pageJobs.queue({ board: doc.id, kind: 'video', label: `Exporting the ${tr(SECTION[mode].title)}`, meta: { panel: 'export', mode }, request }); }
@@ -398,6 +400,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
           </div>
           <label className="check" title={tr('Ten one-second clips picked at random where 3D plays in the range, cut together: a quick check that the render works before the whole video')}><input type="checkbox" checked={settings.sample} disabled={busy} onChange={e => set({ sample: e.target.checked })} /> {tr('Sample only: 10 random 1-second clips (10 s)')}</label>
           <label className="check" title={tr('Blender\'s own motion blur, over half a frame (a 180° shutter) along the take\'s real motion, in the frames themselves: it is in the exported video. The same box as under Motion blur above')}><input type="checkbox" checked={settings.motionBlur} disabled={busy} onChange={e => set({ motionBlur: e.target.checked })} /> {tr('Motion blur')}</label>
+          <label className="check" title={tr('If the last Blender render with these settings and this range stopped (stopped by you, or failed), the next one carries on from its last whole frame and keeps the frames already rendered. Untick it to render everything again, after changing the board')}><input type="checkbox" checked={settings.resume} disabled={busy} onChange={e => set({ resume: e.target.checked })} /> {tr('Carry on an unfinished render from its last frame')}</label>
           {exportButton('blender', !has3d)}
         </div>
 
