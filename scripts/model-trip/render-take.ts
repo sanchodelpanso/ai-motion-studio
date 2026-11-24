@@ -7,9 +7,9 @@
 // node's light) instead of the Cream Studio. A canvas that redraws (a page scrolling) is recorded each time it changes
 // and played in Blender as an image sequence.
 //   node --import tsx scripts/model-trip/render-take.ts <board> <take> --from 0 --to 4 [--fps 30] [--samples 48] [--width 1920] [--engine cycles|eevee|both] [--world studio|desk] [--exposure ev] [--noise .01] [--no-denoise] [--motion-blur] [--out dir] [--webgl] [--input file] [--input file]
-import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
-import { mkdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { spawn, spawnSync } from 'node:child_process';
+import { closeSync, existsSync, fstatSync, openSync, readFileSync, readSync } from 'node:fs';
+import { mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { RENDERS_DIR, ROOT } from '../../tools/paths.ts';
 import { bakeInput, bakePage } from '../world/probe3d.ts';
@@ -43,6 +43,58 @@ const BLENDER = '/Applications/Blender.app/Contents/MacOS/Blender';
 const blenders = new Set<import('node:child_process').ChildProcess>();
 for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP'] as const) process.on(sig, () => { for (const b of blenders) b.kill('SIGKILL'); process.exit(130); });
 process.on('exit', () => { for (const b of blenders) b.kill('SIGKILL'); });
+// (2026-11-24) the frames as Blender writes them, fed one by one to an ffmpeg that writes <engine>-live.mp4 as it goes: a
+// fragmented MP4 (a fragment every .4 s, no B-frames, a short lookahead), complete at every fragment, so the app plays the
+// part already rendered while the rest renders. A frame is fed once its PNG is whole (it ends in IEND) and every frame before
+// it is in; with --jobs the stretches fill in side by side, so the part that plays is the first stretch's until it is done.
+// `[stream] frame k/N` says how many frames are in. Blender's own motion blur is in the frames themselves.
+const ffmpegs = new Set<import('node:child_process').ChildProcess>();
+function startStream(engine: string, total: number) {
+  const png = (i: number) => path.join(dir, engine, `${String(i).padStart(4, '0')}.png`), live = path.join(dir, `${engine}-live.mp4`);
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-',
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-profile:v', 'high', '-level', '5.1', '-bf', '0', '-g', String(Math.round(fps)), '-tune', 'zerolatency',
+    '-movflags', 'frag_keyframe+empty_moov+default_base_moof', '-frag_duration', '300000', '-flush_packets', '1', '-f', 'mp4', live], { stdio: ['pipe', 'ignore', 'pipe'] });
+  ffmpegs.add(ff);
+  let err = '', next = 1, pumping: Promise<void> | null = null, dead: Error | null = null;
+  ff.stderr.on('data', d => { err += d; });
+  const closed = new Promise<number | null>(ok => ff.on('close', code => { ffmpegs.delete(ff); ok(code); }));
+  ff.stdin.on('error', e => { dead ??= e; });
+  const whole = (f: string) => {
+    try {
+      const fd = openSync(f, 'r');
+      try { const size = fstatSync(fd).size, b = Buffer.alloc(12); if (size < 20) return false; readSync(fd, b, 0, 12, size - 12); return b.subarray(4, 8).toString() === 'IEND'; } finally { closeSync(fd); }
+    } catch { return false; }
+  };
+  const feed = async () => {
+    while (next <= total && !dead) {
+      const f = png(next);
+      if (!existsSync(f) || !whole(f)) break;
+      if (!ff.stdin.write(await readFile(f))) await new Promise<void>(ok => ff.stdin.once('drain', () => ok()));
+      console.log(`[stream] frame ${next}/${total}`); next++;
+    }
+  };
+  // one feeder at a time (the timer's and finish()'s calls share it)
+  const pump = () => { const go = (pumping ?? Promise.resolve()).then(feed); pumping = go.catch(() => undefined); return go; };
+  const timer = setInterval(() => void pump().catch(() => undefined), 250);
+  return {
+    /** Blender is done: the last frames in, the file closed, and a plain copy of it (index first) as <engine>.mp4. */
+    async finish() {
+      clearInterval(timer);
+      for (let wait = 0; next <= total && !dead; wait++) {
+        await pump();
+        if (next > total) break;
+        if (wait > 100) throw new Error(`frame ${next} of ${total} never came whole from Blender`);
+        await new Promise(ok => setTimeout(ok, 100));
+      }
+      ff.stdin.end();
+      const code = await closed;
+      if (dead || code !== 0) throw new Error(`ffmpeg failed to stream the frames: ${(dead as Error | null)?.message ?? err.slice(-1500)}`);
+      run('ffmpeg', ['-y', '-loglevel', 'error', '-i', live, '-c', 'copy', '-movflags', '+faststart', path.join(dir, `${engine}.mp4`)]);
+    },
+    abort() { clearInterval(timer); ff.kill('SIGKILL'); },
+  };
+}
+process.on('exit', () => { for (const f of ffmpegs) f.kill('SIGKILL'); });
 const run = (cmd: string, a: string[]) => { const r = spawnSync(cmd, a, { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) throw new Error(`${path.basename(cmd)} failed: ${(r.stderr || r.stdout).slice(-2000)}`); return r.stdout; };
 
 await mkdir(path.join(dir, 'nodes'), { recursive: true });
@@ -184,7 +236,9 @@ console.log(`recorded ${times.length} frames of ${key} (${Object.keys(rec.nodes)
 if (!skipBlender) {
   for (const engine of engines) {
     await rm(path.join(dir, engine), { recursive: true, force: true });
+    await rm(path.join(dir, `${engine}-live.mp4`), { force: true });
     const t1 = Date.now();
+    const stream = startStream(engine, times.length);   // a Blender that fails ends this script, which ends the ffmpeg with it
     const base = ['-b', '--factory-startup', '--python-exit-code', '1', '--python', path.join(ROOT, 'scripts/model-trip/blender_take.py'), '--', dir, '--samples', samples, '--width', String(width), '--engine', engine, '--world', world, '--exposure', exposure, '--noise', noise, '--denoise', denoise ? '1' : '0', '--motion-blur', motionBlur ? '1' : '0'];
     if (jobs === 1) {
       // Blender's lines as they come: its [model-trip] lines, and its samples as [progress] frame f/F sample s/S
@@ -224,7 +278,7 @@ if (!skipBlender) {
         p.on('close', code => { if (code === 0) { console.log(log.split('\n').filter(l => l.startsWith('[model-trip]') && l.includes('rendered')).map(l => `${l} (job ${j + 1}: ${s}–${e})`).join('\n')); ok(); } else bad(new Error(`Blender job ${j + 1} failed: ${log.slice(-1500)}`)); });
       })));
     }
-    run('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(dir, engine, '%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', path.join(dir, `${engine}.mp4`)]);
+    await stream.finish();
     console.log(`${engine}: ${times.length} frames in ${((Date.now() - t1) / 1000).toFixed(0)} s → ${path.relative(ROOT, dir)}/${engine}.mp4`);
   }
   if (engines.length > 1) {

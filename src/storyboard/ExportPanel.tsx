@@ -10,6 +10,7 @@ import type { SheetsJob, VideoJob } from '../jobs/kinds.ts';
 import { loadMotionPlayback } from '../mg/playback.ts';
 import { sheetsApi, type SheetsExport, type SheetsProgress } from './frame-sheets.ts';
 import { show3d } from './features.ts';
+import BlenderLive from './BlenderLive.tsx';
 import { activeTake, fpsOf, frameOf, pad2, shotName, takeUrl, timecode, type StoryboardDoc, sceneLookOf } from './types.ts';
 
 const SIZES = [
@@ -266,6 +267,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
             <span className="hint">{running.progress.phase === 'building' ? `${tr('Building the take in Blender')} (${tr('take')} ${running.progress.frame} ${tr('of')} ${running.progress.frames})` : running.progress.phase === 'recording' ? `${tr('Recording the take for Blender: frame')} ${running.progress.frame} ${tr('of')} ${running.progress.frames}` : running.progress.phase === 'blender' ? `${tr('Rendering in Blender: frame')} ${running.progress.frame} ${tr('of')} ${running.progress.frames}` : running.progress.phase === 'muxing' ? tr('Adding the voice-over and writing the MP4…') : `Frame ${running.progress.frame} of ${running.progress.frames}${running.progress.fps ? ` · ${running.progress.fps.toFixed(0)} frames/s` : ''}${running.progress.fps > 0 ? ` · about ${clock((running.progress.frames - running.progress.frame) / running.progress.fps)} left` : ''}`}</span>
           </div>
         )}
+        {here && mode === 'blender' && <BlenderLive board={doc.id} />}
         {errors[mode] && <p className="error">{errors[mode]}</p>}
         {player(mode)}
         {history(mode)}
@@ -395,6 +397,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
             </div>
           </div>
           <label className="check" title={tr('Ten one-second clips picked at random where 3D plays in the range, cut together: a quick check that the render works before the whole video')}><input type="checkbox" checked={settings.sample} disabled={busy} onChange={e => set({ sample: e.target.checked })} /> {tr('Sample only: 10 random 1-second clips (10 s)')}</label>
+          <label className="check" title={tr('Blender\'s own motion blur, over half a frame (a 180° shutter) along the take\'s real motion, in the frames themselves: it is in the exported video. The same box as under Motion blur above')}><input type="checkbox" checked={settings.motionBlur} disabled={busy} onChange={e => set({ motionBlur: e.target.checked })} /> {tr('Motion blur')}</label>
           {exportButton('blender', !has3d)}
         </div>
 

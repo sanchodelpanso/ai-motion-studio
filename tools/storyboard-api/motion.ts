@@ -42,10 +42,12 @@ let blenderFrame: string | null = null;
 /** A Blender export of a stretch of the video's 3D takes (POST …/motion/blender-export), the last one per board. */
 interface BlenderExportJob {
   id: string; board: string; state: 'rendering' | 'done' | 'failed' | 'cancelled'; engine: 'cycles' | 'eevee'; fps: number; width: number; samples: number; noise: number; denoise: boolean; motionBlur: boolean;
-  windows: { key: string; from: number; to: number; frames: number; dir: string; done: boolean }[];
+  windows: { key: string; from: number; to: number; frames: number; dir: string; done: boolean; ready?: number }[];
   started: number; finished?: number; error?: string; child?: import('node:child_process').ChildProcess;
   progress: { window: number; windows: number; frame: number; frames: number; sample: number; samples: number; recorded: number; phase: 'recording' | 'building' | 'rendering' };
 }
+/** The file a window's frames stream into as Blender writes them (scripts/model-trip/render-take.ts startStream): a fragmented MP4, playable while it grows. */
+const LIVE = (engine: string) => `${engine}-live.mp4`;
 const blenderExports = new Map<string, BlenderExportJob>();
 /**
  * What recorded the take for Blender (scripts/world/world-page.ts recordTake, blender_take.py), written beside a finished
@@ -107,7 +109,9 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         clock), fps, width, engine, samples, noise (Cycles' adaptive
  *                                                         threshold), denoise, motionBlur (Blender's own)}: those windows rendered in Blender, one after
  *                                                         another, under renders/model-trip/<board>/export/<stamp>; {cancel:
- *                                                         true} stops it; GET: the last job, its windows' frame folders
+ *                                                         true} stops it; GET: the last job, its windows' frame folders, and per window
+ *                                                         `ready` (frames in its live video) and `live` (<engine>-live.mp4, a fragmented MP4
+ *                                                         the frames stream into as Blender writes them: playable while it grows)
  *   GET   /api/storyboards/<name>/motion/map               the board's map: each scene's take, clips file and parts; each
  *                                                         part's files, functions by line, channels and who drives them;
  *                                                         what holds (shots, spans out of step): {full, short}
@@ -783,7 +787,9 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
     const board = decodeURIComponent(be[1]), job = blenderExports.get(board);
     const view = (j: BlenderExportJob) => ({ id: j.id, state: j.state, engine: j.engine, fps: j.fps, width: j.width, samples: j.samples, noise: j.noise, denoise: j.denoise, motionBlur: j.motionBlur,
       seconds: Math.round(((j.finished ?? Date.now()) - j.started) / 1000), ...(j.error && { error: j.error }), progress: j.progress,
-      windows: j.windows.map(w => ({ key: w.key, from: w.from, to: w.to, frames: w.frames, done: w.done, base: `/${w.dir}/${j.engine}/` })) });
+      windows: j.windows.map(w => ({ key: w.key, from: w.from, to: w.to, frames: w.frames, done: w.done, base: `/${w.dir}/${j.engine}/`,
+        // frames encoded so far into the window's live video (the contiguous start of it), and where it is, once there is one
+        ready: w.done ? w.frames : w.ready ?? 0, live: existsSync(path.join(ROOT, w.dir, LIVE(j.engine))) ? `/${w.dir}/${LIVE(j.engine)}` : null })) });
     if (req.method === 'GET') return reply(res, 200, job ? view(job) : { state: 'none' });
     // the frames of a finished render, deleted once its MP4 is written (?id=<the render's id>, its export folder)
     if (req.method === 'DELETE') {
@@ -867,6 +873,8 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
             for (const l of lines) {
               const rc = /^\[record\] frame (\d+)\/(\d+)/.exec(l);
               if (rc) { j.progress.recorded = before + Number(rc[1]); act.progress = { done: j.progress.recorded, of: j.progress.frames, unit: 'frames recorded' }; say(`${w.key}: recording frame ${rc[1]} of ${rc[2]} (${k + 1} of ${windows.length})`); continue; }
+              const st = /^\[stream\] frame (\d+)\/\d+/.exec(l);
+              if (st) { w.ready = Number(st[1]); continue; }
               const g = /^\[progress\] frame (\d+)\/\d+ sample (\d+)\/(\d+)/.exec(l);
               if (g) {
                 j.progress.phase = 'rendering';

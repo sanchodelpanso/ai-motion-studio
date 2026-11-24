@@ -86,3 +86,16 @@ transparent shader, left blended (a dithered one would not add).
   join says so.
 - Times: about 4 s a 1080p frame at 48–96 samples on this Mac (Metal), so a full 11-minute video is hours; render hero
   scenes in Cycles first.
+
+## Streaming a render (2026-11-24)
+
+`render-take` feeds each frame to ffmpeg as Blender writes it (a PNG counts once it ends in `IEND`, and only in order),
+into `<engine>-live.mp4`: a fragmented MP4 (H.264 High 5.1, `-tune zerolatency`, a fragment every .3 s) that is playable
+at every moment, about ten frames behind Blender. It prints `[stream] frame k/N`; the export route turns that into
+`ready` and `live` per window, and the Export panel's Blender section plays them (`BlenderLive.tsx`, `blender-live.ts`:
+Media Source Extensions, windows one after another, silent) while the render goes. At the end the file is copied with its
+index first as `<engine>.mp4`. The PNGs stay: the export draws its labels, transitions and sound over them. With `--jobs`
+the stretches fill in side by side, so the part that plays is the first stretch's until it is done, then the rest at once.
+Motion blur (`--motion-blur`, the Export panel's box) is Blender's own, in the frames; the export does not blur those scenes
+again. The first and last frame of a window have no key beyond them, so they carry no blur.
+
