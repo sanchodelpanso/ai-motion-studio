@@ -326,6 +326,11 @@
    "kind": "progress",
    "default": 0,
    "about": "(creator 2026-11-25) 0 → 1 the CPU fades toward the paper (not in play); the ALU is its own part (gates: dim)"
+  },
+  "cpuin": {
+   "kind": "progress",
+   "default": 1,
+   "about": "(creator 1052) 0 → 1 the processor package grows in where it sits; 0: no processor on the desk (scene 5 while memory is explained)"
   }
  },
  "code": {

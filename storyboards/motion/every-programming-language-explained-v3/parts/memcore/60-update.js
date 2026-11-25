@@ -37,6 +37,8 @@ function update(g, p, ch, x) {
   const memK = __mW(mopen, .3, .95);
   U.mcells.forEach((row, i) => { if (!row) return; const k = __mE(__mW(chipK(i < 4 ? 0 : 2), .25, .9)); for (const c of row) { c.scale.y = Math.max(.001, k); c.visible = k > .02; } });
   [[U.mtop, chipK(0)], [U.dtop, chipK(2)]].forEach(([pr, k]) => { if (!pr.material.transparent) { pr.material.transparent = true; pr.material.needsUpdate = true; } pr.material.opacity = __mW(k, .2, .8); });
+  // (creator 1052) cpuin 0 → 1: the processor package grows in where it sits (0: not on the desk while memory is explained)
+  { const ci = __mE(__mC(v('cpuin', 1))); U.soc.scale.setScalar(Math.max(.001, ci)); U.soc.visible = ci > .002; }
   const lidC = __mE(__mW(copen, 0, .3)); U.lid.position.set(lidC * 920, 8 + hop(lidC) * 16 + lookC * 5, 0); U.lid.visible = copen < .3; shade(U.lid, lidC <= 0);
   U.die.position.y = 8 + __mE(__mW(copen, .16, .38)) * 40;
   const cpuK = __mW(copen, .36, .76), ce = __mE(cpuK); grow(U.cpu, cpuK, .22); U.die.visible = cpuK < .05;

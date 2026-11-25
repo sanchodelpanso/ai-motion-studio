@@ -646,3 +646,10 @@ Backup: `renders/backups/v3-before-sc05-v2-2026-11-25/`.
 - **Layout:** ADDRESS and DATA set at 19 and moved left so ADDRESS clears the CPU's edge. The reviewer's "DECODE!" is the full word DECODER at full size (nothing changed).
 - **Checks:** 0 words let go in scene 5; the same old SC05→06 cut (`gates.hand`).
 - **Fix (same day, creator's frame of the ALU washed out at 1:48):** in the creator's long-lived page the fade kept its record of the original materials on the part object; a reload of the part's code lost it, so the ALU stayed faded. The fade (`__DIMG`, in memcore and gates) now keeps a page-wide map from each faded copy back to its original and restores from the material itself at 0, whatever happened to the part's state. Checked in the live page over the inspector: the ALU is dark again without a reload.
+
+### Scene 5, comments 1052–1053 (2026-11-25 evening)
+
+The creator had re-split and reworded scene 5's sentences in the Inspector (revisions 302–304: "They wait in memory", the steps split into a name sentence and an explanation sentence), so the take was re-anchored to the new parts. Backup: `renders/backups/v3-before-sc05-v3-2026-11-25/`.
+- **1053, steps one by one:** "To run it, the processor repeats three steps, over and over." (no list), then "First, it fetches an instruction." / "Second, it executes the instruction." / "Third, it increments." (revision 305, four clips re-spoken). Each pill comes in only on the word that introduces its step, lit coral.
+- **1052, CPU hidden while memory is explained:** memcore `cpuin` (default 1; 0 = no processor package on the desk). The opening's travel lands on the memory alone, centred (orbit [505,0,860,6.5,46,2450,14]); on "the processor" the package grows in as the camera pulls out to both chips, rings and opens. The CPU fade during the memory sentence is gone (nothing to fade).
+- Scene 55.7 s, video 16:06.7. Checks: 0 words let go; same old SC05→06 cut. Both comments marked done with replies.
