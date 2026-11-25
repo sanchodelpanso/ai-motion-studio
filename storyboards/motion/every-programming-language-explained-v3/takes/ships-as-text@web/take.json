@@ -1,7 +1,7 @@
 {
  "$name": "ships-as-text@web",
  "scene": "ships-as-text",
- "length": 85.817,
+ "length": 88.782,
  "dim": "3d",
  "span": ["ships-as-text","hot-loop","four-eleven","pipelines"],
  "instances": [
@@ -24,9 +24,9 @@
  "clips": {
   "$scenes": [
    {"scene":"ships-as-text","at":0,"file":"clips/01-ships-as-text.jsonl"},
-   {"scene":"hot-loop","at":23.061,"file":"clips/02-hot-loop.jsonl"},
-   {"scene":"four-eleven","at":45.53,"file":"clips/03-four-eleven.jsonl"},
-   {"scene":"pipelines","at":65.55,"file":"clips/04-pipelines.jsonl"}
+   {"scene":"hot-loop","at":23.568,"file":"clips/02-hot-loop.jsonl"},
+   {"scene":"four-eleven","at":48.495,"file":"clips/03-four-eleven.jsonl"},
+   {"scene":"pipelines","at":68.515,"file":"clips/04-pipelines.jsonl"}
   ]
  },
  "carry": {

@@ -1,7 +1,7 @@
 {
  "$name": "two-at-once@owner",
  "scene": "two-at-once",
- "length": 91.261,
+ "length": 95.709,
  "dim": "3d",
  "span": ["two-at-once","one-owner","readers-or-writer","the-examiner"],
  "instances": [{"id":"room","type":"darkroom","about":"(style review trial) the dark room for the data race: the floor turns charcoal from 'Worse,' and back to paper as the camera leaves for Rust","at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"col":"#2c2c2e"}},
@@ -23,9 +23,9 @@
  "clips": {
   "$scenes": [
    {"scene":"two-at-once","at":0,"file":"clips/01-two-at-once.jsonl"},
-   {"scene":"one-owner","at":22.788,"file":"clips/02-one-owner.jsonl"},
-   {"scene":"readers-or-writer","at":48.43,"file":"clips/03-readers-or-writer.jsonl"},
-   {"scene":"the-examiner","at":67.746,"file":"clips/04-the-examiner.jsonl"}
+   {"scene":"one-owner","at":24.762,"file":"clips/02-one-owner.jsonl"},
+   {"scene":"readers-or-writer","at":53.129,"file":"clips/03-readers-or-writer.jsonl"},
+   {"scene":"the-examiner","at":72.445,"file":"clips/04-the-examiner.jsonl"}
   ]
  },
  "carry": {

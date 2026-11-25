@@ -15,7 +15,7 @@
 // chip, then 42 and the tick; more 0 → M small chip k rises with its runtime, the tiles light on it, it is ticked; off.
 // (creator, 2026-11-19 "don't introduce this new soft yellowish colour") the tiles are the look's card, the tray its paper edge
 const __btK = { TILE: P.card, TILES: P.cardSide, INK: '#26282c', SOFT: '#6f695d', BOARD: '#1d1f23', BOARDS: '#121315', LT: '#e6e8ec', ON: '#2c54c6', OFF: '#060607', GRN: '#2fbf71', PKG: '#17181b', PKGS: '#0e0f11', LED: '#ff6a3d' };
-const __btTW = 120, __btTD = 40, __btRW = 300, __btRD = 120, __btMW = 84, __btMD = 40;
+const __btTW = 120, __btTD = 40, __btRW = 400, __btRD = 175, __btMW = 84, __btMD = 40;
 function __btC(v) { return Math.max(0, Math.min(1, v)); }
 function __btW(v, a, b) { return __btC((v - a) / (b - a)); }
 function __btE(k) { const t = __btC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -73,10 +73,10 @@ function build(p) {
   U.words = words;
   const TRW = 2 * __btTW + 36, TRD = 2 * __btTD + 34, chipZ = Number(p.chipZ ?? -170), plateZ = Number(p.plateZ ?? 140), busZ = Number(p.busZ ?? 95);
   // the tray and its label
-  const tray = rbox(TRW, 3, TRD, P.paperHi, { r: 8, side: P.paperEdge }); g.add(tray); U.tray = tray;
+  const tray = rbox(TRW, 6, TRD, __btK.BOARD, { r: 8, side: __btK.BOARDS }); g.add(tray); U.tray = tray;   // (creator 987) a charcoal tray, so the white tiles read on it (white on white before)
   U.label = ink(200, 26, (c, W, D) => txt(c, 'BYTECODE', W / 2, D / 2 + 1, 17, { font: 'cond', weight: 800, col: __btK.SOFT, align: 'center', base: 'middle', track: .24 }), { ppu: 8, state: 1 });
   U.label.position.set(0, .05, __btTD + 40); U.label.material.depthWrite = false; U.label.material.transparent = true; g.add(U.label);
-  U.tiles = words.map((wd, i) => { const t = __btTile(wd, 1), [x, z] = __btSlot(i); t.position.set(x, 3, z); t.visible = false; g.add(t); return { t, x, z }; });
+  U.tiles = words.map((wd, i) => { const t = __btTile(wd, 1), [x, z] = __btSlot(i); t.position.set(x, 6, z); t.visible = false; g.add(t); return { t, x, z }; });
   // the compile trace: from the code line to the tray's near edge
   // (a point may carry its height: on the card's face the trace lies on top of the card, then steps down to the paper)
   const src = (Array.isArray(p.src) && p.src.length > 1 ? p.src : [[154, 274, 2.6], [154, 149, 2.6], [154, 146, .6], [154, 100], [80, 100], [80, TRD / 2]]).map(q => [Number(q[0]), q[2] != null ? Number(q[2]) : .6, Number(q[1])]);
@@ -96,17 +96,18 @@ function build(p) {
     x = Number(x); z = Number(z);
     const o = new THREE.Group(); o.position.set(x, 0, z); g.add(o);
     o.add(rbox(__btRW, 10, __btRD, __btK.BOARD, { r: 8, side: __btK.BOARDS }));
+    // (creator 988) the runtime shows the translation itself: the four bytecode lines in, an arrow, and the same work
+    // written out as its own chip's instructions (ARM's and x86's differ), typed line by line, then RUNS 42 and a tick
+    const asm = /X86/i.test(String(name)) ? ['MOV  EAX, [RDI]', 'ADD  EAX, 1', 'MOV  [RDI], EAX'] : ['LDR  W1, [X0]', 'ADD  W1, W1, #1', 'STR  W1, [X0]'];
     const face = ink(__btRW - 10, __btRD - 10, (c, W, D, s) => {
-      s = s || {}; txt(c, 'RUNTIME', 12, 15, 13, { font: 'cond', weight: 800, col: '#9aa0a8', base: 'middle', track: .24 }); txt(c, String(name), W - 12, 15, 15, { font: 'cond', weight: 800, col: __btK.LT, align: 'right', base: 'middle', track: .16 });
-      for (let i = 0; i < 4; i++) { c.strokeStyle = '#4a4e55'; c.lineWidth = 1.2; rr(c, 11 + i * 34, 40, 30, 46, 4); c.stroke(); }
-      // (creator, 2026-11-19 "what is this means") what goes in and what comes out, named: BYTECODE in its slots, an arrow, the chip's own code
-      txt(c, 'BYTECODE IN', 79, 98, 12.5, { font: 'cond', weight: 800, col: '#9aa0a8', align: 'center', base: 'middle', track: .2 });
-      txt(c, String(name) + ' CODE OUT', 220, 31, 12.5, { font: 'cond', weight: 800, col: '#9aa0a8', align: 'center', base: 'middle', track: .2 });
-      c.strokeStyle = '#9aa0a8'; c.fillStyle = '#9aa0a8'; c.lineWidth = 2; c.beginPath(); c.moveTo(147, 63); c.lineTo(156, 63); c.stroke(); c.beginPath(); c.moveTo(160, 63); c.lineTo(154, 59); c.lineTo(154, 67); c.fill();
-      if ((s.v || 0) > .01) { c.globalAlpha = s.v; txt(c, 'RUNS', 194, 101, 12.5, { font: 'cond', weight: 800, col: '#9aa0a8', align: 'center', base: 'middle', track: .2 }); c.globalAlpha = 1; }
-      const b = String(bits || '11010001'); for (let j = 0; j < 8; j++) { const on = __btC((s.f || 0) * 8 - j); if (on <= 0) continue; c.globalAlpha = on; c.fillStyle = b[j] === '1' ? __btK.ON : '#3a3d42'; rr(c, 162 + j * 14.5, 44, 11, 11, 2); c.fill(); c.globalAlpha = 1; }
-      if ((s.v || 0) > .01) { c.globalAlpha = s.v; c.fillStyle = __btK.LT; rr(c, 162, 64, 64, 26, 5); c.fill(); txt(c, '42', 194, 78, 18, { font: 'mono', weight: 700, col: __btK.INK, align: 'center', base: 'middle' });
-        c.strokeStyle = __btK.GRN; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(240, 77); c.lineTo(248, 85); c.lineTo(264, 67); c.stroke(); c.globalAlpha = 1; }
+      s = s || {}; txt(c, 'RUNTIME', 12, 17, 14, { font: 'cond', weight: 800, col: '#9aa0a8', base: 'middle', track: .24 }); txt(c, String(name), W - 12, 17, 18, { font: 'cond', weight: 800, col: __btK.LT, align: 'right', base: 'middle', track: .16 });
+      txt(c, 'BYTECODE IN', 14, 40, 13, { font: 'cond', weight: 800, col: '#9aa0a8', base: 'middle', track: .2 });
+      txt(c, String(name) + ' CODE OUT', 206, 40, 13, { font: 'cond', weight: 800, col: '#9aa0a8', base: 'middle', track: .2 });
+      words.forEach((wd, j) => { const a = Math.max(0, Math.min(1, (s.r || 0) * 4 - j)); c.globalAlpha = .25 + .75 * a; txt(c, wd, 14, 66 + j * 24, 17, { font: 'mono', weight: 600, max: 150, col: a > .5 ? __btK.LT : '#6c7178', base: 'middle' }); c.globalAlpha = 1; });
+      c.strokeStyle = '#9aa0a8'; c.fillStyle = '#9aa0a8'; c.lineWidth = 2; c.beginPath(); c.moveTo(170, 96); c.lineTo(188, 96); c.stroke(); c.beginPath(); c.moveTo(196, 96); c.lineTo(187, 90); c.lineTo(187, 102); c.fill();
+      const f = s.f || 0; asm.forEach((ln, j) => { const a = Math.max(0, Math.min(1, f * 3 - j)); if (a <= 0) return; c.save(); c.beginPath(); c.rect(202, 66 + j * 27 - 13, 186 * a, 26); c.clip(); asmTxt(c, ln, 206, 66 + j * 27, 18, { weight: 600, light: true, base: 'middle', max: 180 }); c.restore(); });
+      if ((s.v || 0) > .01) { c.globalAlpha = s.v; txt(c, 'RUNS', 206, 150, 13, { font: 'cond', weight: 800, col: '#9aa0a8', base: 'middle', track: .2 }); c.fillStyle = __btK.LT; rr(c, 250, 137, 60, 26, 5); c.fill(); txt(c, '42', 280, 151, 19, { font: 'mono', weight: 700, col: __btK.INK, align: 'center', base: 'middle' });
+        c.strokeStyle = __btK.GRN; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(324, 150); c.lineTo(332, 158); c.lineTo(348, 140); c.stroke(); c.globalAlpha = 1; }
       if ((s.dim || 0) > .01) { c.fillStyle = `rgba(14,15,17,${.72 * s.dim})`; c.fillRect(0, 0, W, D); }
     }, { ppu: 8, lit: false, state: {} }); face.position.y = 10.1; face.material.depthWrite = false; o.add(face);
     o.traverse(m => { if (m.isMesh && !m.userData.flat) { m.castShadow = true; m.receiveShadow = true; } });
@@ -159,7 +160,7 @@ function __upd_bctray(g, p, ch, x) {
   // the tiles fill the tray in turn, each growing in its place
   // (creator, 2026-11-19: hide the last explanation once it ends) solo 0 → 1: the tray, its tiles, the other runtimes and the small
   // chips sink back into the paper and their traces draw back; only the first runtime stays (the one the collector belongs to)
-  U.tiles.forEach((T, i) => { const k = E(C(tiles - i)) * keep; T.t.visible = k > .002; T.t.scale.set(Math.max(.001, .55 + .45 * k), Math.max(.001, k), Math.max(.001, .55 + .45 * k)); T.t.position.y = 3; });
+  U.tiles.forEach((T, i) => { const k = E(C(tiles - i)) * keep; T.t.visible = k > .002; T.t.scale.set(Math.max(.001, .55 + .45 * k), Math.max(.001, k), Math.max(.001, .55 + .45 * k)); T.t.position.y = 6; });
   U.label.material.opacity = Q(C(tiles - 3) * keep);
   // (2026-11-19) the empty tray never waits on the paper before the compile: it rises as the compile trace reaches it
   { const tk = E(W(comp, .2, .5)) * keep; U.tray.visible = tk > .002; U.tray.scale.set(Math.max(.001, .6 + .4 * tk), Math.max(.001, tk), Math.max(.001, .6 + .4 * tk)); }
@@ -172,11 +173,11 @@ function __upd_bctray(g, p, ch, x) {
     const r = C(ride - i), t = C(turn - i);
     // the tiles light along its trace and fill its slots one by one where the signal lands
     fronts.push(__btLight(R.inR, E(W(r, 0, .45)), 1 - W(r, .5, .7)));
-    R.copies.forEach((cp, j) => { const kk = E(W(r, .42 + j * .13, .55 + j * .13)) * (i ? keep : 1); cp.visible = kk > .002; if (cp.visible) cp.scale.set(Math.max(.001, .5 + .5 * kk), Math.max(.001, kk), Math.max(.001, .5 + .5 * kk)); });
+    R.copies.forEach((cp, j) => { const kk = 0; cp.visible = false; if (cp.visible) cp.scale.set(Math.max(.001, .5 + .5 * kk), Math.max(.001, kk), Math.max(.001, .5 + .5 * kk)); });
     // it turns them into its chip's cells, then a signal runs up into the chip, then 42 and the tick
     fronts.push(__btLight(R.upR, E(W(t, .42, .8)), 1 - W(t, .82, .95)));
     const off = C(ch.off ?? 0); R.strike.visible = off > .01; R.strike.scale.x = Math.max(.01, E(off));
-    reink(R.face, { f: Q(W(t, 0, .4)), v: Q(W(t, .8, 1)), dim: Q(off) });
+    reink(R.face, { r: Q(W(r, .4, .95)), f: Q(W(t, 0, .6)), v: Q(W(t, .8, 1)), dim: Q(off) });
   });
   U.minis.forEach((M, k) => {
     const NM = Math.max(1, U.minis.length), m = C(((more / NM) - k * (.48 / Math.max(1, NM - 1))) / .52), rise = E(W(m, 0, .25)) * keep;

@@ -64,7 +64,7 @@
 {"id":"req-gap-0","target":"req","verb":"drive","channel":"gap","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"fs-on-0","target":"fs","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"fs-run-0","target":"fs","verb":"drive","channel":"run","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
-{"id":"fs-gap-0","target":"fs","verb":"drive","channel":"gap","from":27,"to":27,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"fs-gap-0","target":"fs","verb":"drive","channel":"gap","from":38,"to":38,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"fs-gc-0","target":"fs","verb":"drive","channel":"gc","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"tasks-on-0","target":"tasks","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"tasks-go-0","target":"tasks","verb":"drive","channel":"go","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
@@ -99,30 +99,40 @@
 {"id":"in-cpu2-feed","target":"cpu2","verb":"drive","channel":"feed","from":1,"to":0,"start":{"with":"x86-shut","offset":1.05},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"in-cpu2-decode","target":"cpu2","verb":"drive","channel":"decode","from":1,"to":0,"start":{"with":"x86-shut","offset":1.05},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"in-cpu2-alarm","target":"cpu2","verb":"drive","channel":"alarm","from":7,"to":0,"start":{"with":"x86-shut","offset":1.05},"length":0.3,"ease":"eio","by":"hand"}
-{"id":"cam-bc","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1570,0,1450,0,62,2500,14],"eio"]],"start":{"scene":"bytecode","part":"p1904","word":2,"said":"of","at":7.406},"length":1.8,"by":"hand"}
+{"id":"cam-bc","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1570,0,1440,0,64,2950,14],"eio"]],"start":{"scene":"bytecode","part":"p1904","word":2,"said":"of","at":7.406},"length":1.8,"by":"hand","about":"(creator 988) both runtimes whole in frame"}
 {"id":"j-on","target":"jcard","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"bytecode","part":"p1904","word":3,"said":"compiling","at":7.506},"length":0.9,"ease":"eio","by":"hand"}
 {"id":"j-type","target":"jcard","verb":"drive","channel":"type","from":0,"to":4,"start":{"scene":"bytecode","part":"p1904","word":4,"said":"all","at":8.128},"length":1.4,"ease":"eio","by":"hand"}
 {"id":"j-run2","target":"jcard","verb":"drive","channel":"run","from":-1,"to":2,"start":{"scene":"bytecode","part":"p1904","word":11,"said":"they","at":10.113},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"j-span","target":"jcard","verb":"drive","channel":"spans","from":0,"to":1,"start":{"scene":"bytecode","part":"p1904","word":12,"said":"compile","at":10.273},"length":0.2,"ease":"linear","by":"hand"}
 {"id":"bc-comp","target":"bc","verb":"drive","channel":"comp","from":0,"to":1,"start":{"scene":"bytecode","part":"p1904","word":12,"said":"compile","at":10.273},"length":0.7,"ease":"eio","by":"hand"}
 {"id":"bc-tiles","target":"bc","verb":"drive","channel":"tiles","from":0,"to":4,"start":{"after":"bc-comp","gap":-0.15},"length":1.6,"ease":"eio","by":"hand"}
-{"id":"bc-dock","target":"bc","verb":"drive","channel":"dock","from":0,"to":1,"start":{"scene":"bytecode","part":"p1903","word":2,"said":"small","at":14.704},"length":1.3,"ease":"eio","by":"hand"}
-{"id":"bc-wire1","target":"bc","verb":"drive","channel":"wire","from":0,"to":1,"start":{"scene":"bytecode","part":"p1903","word":6,"said":"runtime,","at":16.43},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"bc-wire2","target":"bc","verb":"drive","channel":"wire","from":1,"to":2,"start":{"scene":"bytecode","part":"p1903","word":9,"said":"device,","at":17.915},"length":0.9,"ease":"eio","by":"hand"}
-{"id":"bc-ride1","target":"bc","verb":"drive","channel":"ride","from":0,"to":1,"start":{"scene":"bytecode","part":"p1903","word":12,"said":"exact","at":18.959},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"bc-ride2","target":"bc","verb":"drive","channel":"ride","from":1,"to":2,"start":{"scene":"bytecode","part":"p1903","word":13,"said":"same","at":19.38},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"bc-turn1","target":"bc","verb":"drive","channel":"turn","from":0,"to":1,"start":{"scene":"bytecode","part":"p1903","word":14,"said":"app","at":19.741},"length":1,"ease":"eio","by":"hand"}
-{"id":"bc-turn2","target":"bc","verb":"drive","channel":"turn","from":1,"to":2,"start":{"scene":"bytecode","part":"p1903","word":16,"said":"everywhere.","at":20.183},"length":1,"ease":"eio","by":"hand"}
+{"id":"bc-dock","target":"bc","verb":"drive","channel":"dock","from":0,"to":1,"start":{"scene":"bytecode","part":"p1903","word":2,"said":"small","at":14.764},"length":1.3,"ease":"eio","by":"hand"}
+{"id":"bc-wire1","target":"bc","verb":"drive","channel":"wire","from":0,"to":1,"start":{"scene":"bytecode","part":"p1903","word":6,"said":"runtime,","at":16.609},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"bc-wire2","target":"bc","verb":"drive","channel":"wire","from":1,"to":2,"start":{"scene":"bytecode","part":"p1903","word":9,"said":"device,","at":17.932},"length":0.9,"ease":"eio","by":"hand"}
+{"id":"bc-ride1","target":"bc","verb":"drive","channel":"ride","from":0,"to":1,"start":{"scene":"bytecode","part":"p1903","word":12,"said":"exact","at":19.015},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"bc-ride2","target":"bc","verb":"drive","channel":"ride","from":1,"to":2,"start":{"scene":"bytecode","part":"p1903","word":13,"said":"same","at":19.176},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"bc-turn1","target":"bc","verb":"drive","channel":"turn","from":0,"to":1,"start":{"scene":"bytecode","part":"p1903","word":14,"said":"app","at":19.657},"length":1,"ease":"eio","by":"hand"}
+{"id":"bc-turn2","target":"bc","verb":"drive","channel":"turn","from":1,"to":2,"start":{"scene":"bytecode","part":"p1903","word":16,"said":"everywhere.","at":20.399},"length":1,"ease":"eio","by":"hand"}
 {"id":"arm-busy","target":"lid-arm","verb":"drive","channel":"busy","from":0,"to":1,"start":{"after":"bc-turn1","gap":-0.2},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"x86-busy","target":"lid-x86","verb":"drive","channel":"busy","from":0,"to":1,"start":{"after":"bc-turn2","gap":-0.2},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"cam-minis","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1960,0,1420,0,62,2700,14],"eio"]],"start":{"scene":"bytecode","part":"p1905","word":0,"said":"That's","at":20.904},"length":1.6,"by":"hand"}
-{"id":"tag-mc","target":"tag-mc","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"bytecode","part":"p1905","word":2,"said":"Minecraft","at":21.367},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"tag-android","target":"tag-android","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"bytecode","part":"p1905","word":5,"said":"Android","at":22.754},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"bc-more","target":"bc","verb":"drive","channel":"more","from":0,"to":5,"start":{"scene":"bytecode","part":"p1905","word":2,"said":"Minecraft","at":21.367},"length":3.8,"ease":"linear","by":"hand"}
+{"id":"cam-minis","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1960,0,1420,0,62,2700,14],"eio"]],"start":{"scene":"bytecode","part":"p1905","word":0,"said":"That's","at":21.521},"length":1.6,"by":"hand"}
+{"id":"tag-mc","target":"tag-mc","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"bytecode","part":"p1905","word":2,"said":"Minecraft","at":21.984},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"tag-android","target":"tag-android","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"bytecode","part":"p1905","word":5,"said":"Android","at":23.371},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"bc-more","target":"bc","verb":"drive","channel":"more","from":0,"to":5,"start":{"scene":"bytecode","part":"p1905","word":2,"said":"Minecraft","at":21.984},"length":3.8,"ease":"linear","by":"hand"}
 {"id":"ph-plainfeed","target":"phone","verb":"drive","channel":"plainFeed","from":1,"to":1,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"tag-gc-0","target":"tag-gc","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"bc-hide-same","target":"same","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.05},"length":0.3,"by":"hand"}
 {"id":"pl-x","target":"tower","verb":"drive","channel":"pullX","from":55,"to":55,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":1,"to":1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
-{"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1.0,"ease":"eio","by":"hand"}
+{"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1,"ease":"eio","by":"hand"}
+{"id":"bc-comp-back","target":"bc","verb":"drive","channel":"comp","from":1,"to":2,"start":{"after":"bc-tiles","gap":0.1},"length":0.6,"ease":"eio","by":"hand","about":"(creator 986) once the tiles are in, the trace's stretch on the card pulls back to the card's edge: no line across the code"}
+{"id":"rb5-0-lane-p","target":"lane-p","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb5-0-lane-s","target":"lane-s","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb5-0-hp-used","target":"hp-used","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb5-0-hp-room","target":"hp-room","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb5-0-go-prog","target":"go-prog","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb5-0-go-gc","target":"go-gc","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"mem-off","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"arm-shut","offset":0.4},"length":0.8,"by":"hand","about":"(creator 989) the memory under the phone chip fades as the lid closes: no traces left round the chips"}
+{"id":"rb5-cpu2-early","target":"cpu2","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"x86-shut","offset":0.4},"length":0.8,"by":"hand","about":"(creator 989) the server CPU under the lid fades as it closes: its traces go"}
+{"id":"rb5-0-ftie","target":"heap","verb":"drive","channel":"freshTie","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}

@@ -1,0 +1,69 @@
+{
+ "$name": "gclane",
+ "about": "(creator 996, 999; 2026-11-25) Chapter 5's time lane: a cream card lying on the paper (or standing), a timeline read left to right. mode 'program': YOUR PROGRAM at its left, its work as a row of dark ticks entering at the right on a clock, and wherever the collector runs (params.gcs, in clock seconds) no ticks but a grey GC stretch with PROGRAM PAUSED over it. mode 'server': ONE REQUEST: a long pale bar NETWORK ~40 MS, then the dark SERVER WORK 2 MS, and a 1 ms grey GC sliver inside the network wait, named.",
+ "size": [
+  440,
+  120
+ ],
+ "params": {
+  "mode": {
+   "kind": "text",
+   "default": "program",
+   "about": "program | server"
+  },
+  "gcs": {
+   "kind": "list",
+   "default": [],
+   "about": "program mode: [[from, to], \u2026] clock seconds the collector holds the program up"
+  },
+  "flat": {
+   "kind": "bool",
+   "default": true,
+   "about": "lying on the paper (false: standing upright facing +z)"
+  },
+  "label": {
+   "kind": "text",
+   "default": "",
+   "about": "the lane's name (default YOUR PROGRAM / ONE REQUEST)"
+  },
+  "tone": {
+   "kind": "text",
+   "default": "",
+   "about": "program mode: grey: the ticks grey (another worker, a collector running alongside)"
+  },
+  "gcNote": {
+   "kind": "text",
+   "default": "",
+   "about": "program mode: a name over the first GC stretch when it is too narrow to hold GC (GC < 1 MS)"
+  }
+ },
+ "channels": {
+  "on": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 the card lays itself in place"
+  },
+  "run": {
+   "kind": "number",
+   "default": 0,
+   "about": "program mode: a clock in seconds (drive it linearly); 5 ticks a second"
+  },
+  "build": {
+   "kind": "progress",
+   "default": 1,
+   "about": "server mode: 0 \u2192 1 the network wait then the work draw left to right"
+  },
+  "gc": {
+   "kind": "progress",
+   "default": 0,
+   "about": "server mode: 0 \u2192 1 the 1 ms GC sliver and its name appear inside the wait"
+  }
+ },
+ "code": {
+  "file": "parts/gclane/gclane.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": "2026-11-25"
+ }
+}

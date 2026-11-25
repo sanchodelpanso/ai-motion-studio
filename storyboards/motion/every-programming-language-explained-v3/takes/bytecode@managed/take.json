@@ -1,7 +1,7 @@
 {
  "$name": "bytecode@managed",
  "scene": "bytecode",
- "length": 125.733,
+ "length": 142.927,
  "dim": "3d",
  "span": [
   "bytecode",
@@ -550,7 +550,8 @@
     "rt": [
      100,
      -280
-    ]
+    ],
+    "freshName": "a"
    }
   },
   {
@@ -863,25 +864,174 @@
     "lw": 1,
     "word": "GC",
     "word2": "",
-    "w": 250,
+    "w": 330,
     "d": 40,
     "px": 30,
     "to": [
-     200,
+     262,
      -28,
-     19
+     29
     ],
-    "sub": "Garbage collector"
+    "after": "(garbage collector)"
    },
    "at": {
-    "x": 800,
+    "x": 720,
     "y": 40,
-    "z": 1450,
+    "z": 1440,
     "sc": 1,
     "rot": 0,
     "rx": 0,
     "rz": 0,
     "a": 1
+   }
+  },
+  {
+   "id": "lane-p",
+   "type": "gclane",
+   "about": "(creator 996) your program's work as ticks in time; while the collector sweeps, a grey GC stretch and PROGRAM PAUSED.",
+   "at": {
+    "x": 1000,
+    "y": 0,
+    "z": 1905,
+    "sc": 1.45,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "program",
+    "gcs": [
+     [
+      1.7,
+      3.6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lane-s",
+   "type": "gclane",
+   "about": "(creator 999) one request on the server: ~40 ms waiting on the network, 2 ms of work, a 1 ms GC pause lost inside the wait.",
+   "at": {
+    "x": 2610,
+    "y": 0,
+    "z": 880,
+    "sc": 1.6,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "server"
+   }
+  },
+  {
+   "id": "hp-used",
+   "type": "callout",
+   "about": "(creator 995) the heap's tiles in use.",
+   "at": {
+    "x": 860,
+    "y": 40,
+    "z": 1440,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "word": "In use",
+    "w": 110,
+    "d": 34,
+    "px": 30,
+    "to": [
+     70,
+     -40,
+     200
+    ]
+   }
+  },
+  {
+   "id": "hp-room",
+   "type": "callout",
+   "about": "(creator 995) the free half of the heap the collector keeps: the room is twice what is used.",
+   "at": {
+    "x": 1220,
+    "y": 40,
+    "z": 1440,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "word": "Free room",
+    "sub": "kept for the collector",
+    "w": 220,
+    "d": 40,
+    "px": 30,
+    "to": [
+     -110,
+     -40,
+     200
+    ]
+   }
+  },
+  {
+   "id": "go-prog",
+   "type": "gclane",
+   "about": "(creator 1008) Go: your program runs on, its pauses under a millisecond (slivers).",
+   "at": {
+    "x": 2600,
+    "y": 0,
+    "z": 790,
+    "sc": 1.4,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "program",
+    "label": "YOUR PROGRAM",
+    "gcs": [
+     [
+      1.4,
+      1.5
+     ],
+     [
+      3.4,
+      3.5
+     ],
+     [
+      5.4,
+      5.5
+     ]
+    ],
+    "gcNote": "GC < 1 MS"
+   }
+  },
+  {
+   "id": "go-gc",
+   "type": "gclane",
+   "about": "(creator 1008) Go's collector sweeping alongside the program, on its own lane.",
+   "at": {
+    "x": 2600,
+    "y": 0,
+    "z": 990,
+    "sc": 1.4,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "program",
+    "label": "GO COLLECTOR",
+    "tone": "grey"
    }
   }
  ],

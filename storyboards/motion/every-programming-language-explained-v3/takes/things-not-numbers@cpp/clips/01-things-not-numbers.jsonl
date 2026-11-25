@@ -62,58 +62,58 @@
 {"id":"cc-on-0","target":"cpp-card","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"cc-g-0","target":"cpp-card","verb":"drive","channel":"gives","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"cc-c-0","target":"cpp-card","verb":"drive","channel":"costs","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
-{"id":"cam-open","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1410,0,318,0,89,1520,14],"eio"]],"start":{"scene":"things-not-numbers","part":"p1501","word":1,"said":"software","at":0.091},"length":1.6}
+{"id":"cam-open","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1410,0,318,0,89,1520,14],"eio"]],"start":{"scene":"things-not-numbers","part":"p1501","word":1,"said":"software","at":0.251},"length":1.6}
 {"id":"v-drift","target":"video","verb":"drive","channel":"drift","from":0,"to":12.4,"start":{"scene":"things-not-numbers","part":"p1501","word":0,"said":"As","at":0},"length":12.4,"ease":"linear","by":"hand"}
-{"id":"v-loose","target":"video","verb":"drive","channel":"loose","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1501","word":2,"said":"grew","at":0.553},"length":1.7,"ease":"eio"}
-{"id":"v-land","target":"video","verb":"drive","channel":"land","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":1,"said":"like","at":3.646},"length":1.4,"ease":"eio","by":"hand"}
-{"id":"v-outline","target":"video","verb":"drive","channel":"outline","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":10,"said":"video,","at":6.353},"length":1.2,"ease":"eio"}
-{"id":"v-g0","target":"video","verb":"drive","channel":"g0","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":14,"said":"title,","at":7.435},"length":1.4,"ease":"eio","by":"hand"}
-{"id":"v-g2","target":"video","verb":"drive","channel":"g2","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":16,"said":"duration,","at":8.197},"length":1.4,"ease":"eio","by":"hand"}
-{"id":"t-next-off","target":"tower","verb":"drive","channel":"next","from":1,"to":0,"start":{"scene":"things-not-numbers","part":"p1501","word":1,"said":"software","at":0.091},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"v-loose","target":"video","verb":"drive","channel":"loose","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1501","word":2,"said":"grew","at":0.491},"length":1.7,"ease":"eio"}
+{"id":"v-land","target":"video","verb":"drive","channel":"land","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":1,"said":"like","at":6.559},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"v-outline","target":"video","verb":"drive","channel":"outline","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":10,"said":"video,","at":9.266},"length":1.2,"ease":"eio"}
+{"id":"v-g0","target":"video","verb":"drive","channel":"g0","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":14,"said":"title,","at":10.348},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"v-g2","target":"video","verb":"drive","channel":"g2","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":16,"said":"duration,","at":11.11},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"t-next-off","target":"tower","verb":"drive","channel":"next","from":1,"to":0,"start":{"scene":"things-not-numbers","part":"p1501","word":1,"said":"software","at":0.251},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"lt-on-0","target":"liketag","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"cc-open","target":"cpp-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1501","word":0,"said":"As","at":0},"length":0.5,"ease":"eio"}
 {"id":"t-hiA-0","target":"tower","verb":"drive","channel":"hiA","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio"}
 {"id":"t-blk-0","target":"tower","verb":"drive","channel":"blk","from":1,"to":1,"start":{"at":0},"length":0.02,"ease":"linear"}
 {"id":"t-hiA-in","target":"tower","verb":"drive","channel":"hiA","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1501","word":0,"said":"As","at":0},"length":0.5,"ease":"eio"}
-{"id":"t-hiA-out","target":"tower","verb":"drive","channel":"hiA","from":1,"to":0,"start":{"scene":"things-not-numbers","part":"p1502","word":0,"said":"A","at":3.586},"length":0.4,"ease":"eio"}
+{"id":"t-hiA-out","target":"tower","verb":"drive","channel":"hiA","from":1,"to":0,"start":{"scene":"things-not-numbers","part":"p1502","word":0,"said":"A","at":6.499},"length":0.4,"ease":"eio"}
 {"id":"v-crowd-0","target":"video","verb":"drive","channel":"crowd","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio"}
-{"id":"v-crowd","target":"video","verb":"drive","channel":"crowd","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1501","word":4,"said":"millions","at":1.016},"length":1.9,"ease":"linear"}
-{"id":"v-crowd-out","target":"video","verb":"drive","channel":"crowd","from":1,"to":2,"start":{"scene":"things-not-numbers","part":"p1502","word":0,"said":"A","at":3.586},"length":1.6,"ease":"linear"}
+{"id":"v-crowd","target":"video","verb":"drive","channel":"crowd","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1501","word":4,"said":"millions","at":0.992},"length":1.9,"ease":"linear"}
+{"id":"v-crowd-out","target":"video","verb":"drive","channel":"crowd","from":1,"to":2,"start":{"scene":"things-not-numbers","part":"p1502","word":0,"said":"A","at":6.499},"length":1.6,"ease":"linear"}
 {"id":"v-g3-0","target":"video","verb":"drive","channel":"g3","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio"}
-{"id":"v-g3","target":"video","verb":"drive","channel":"g3","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":17,"said":"and","at":8.819},"length":0.9,"ease":"eio"}
+{"id":"v-g3","target":"video","verb":"drive","channel":"g3","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":17,"said":"and","at":11.732},"length":0.9,"ease":"eio"}
 {"id":"v-write-0","target":"video","verb":"drive","channel":"write","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear"}
-{"id":"v-write","target":"video","verb":"drive","channel":"write","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":19,"said":"for","at":9.42},"length":1.1,"ease":"linear"}
+{"id":"v-write","target":"video","verb":"drive","channel":"write","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":19,"said":"for","at":12.333},"length":1.1,"ease":"linear"}
 {"id":"cls-gone-0","target":"cls","verb":"drive","channel":"gone","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio"}
 {"id":"v-alone-0","target":"video","verb":"drive","channel":"alone","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio"}
-{"id":"v-alone","target":"video","verb":"drive","channel":"alone","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":4,"said":"lonely","at":4.488},"length":0.9,"ease":"eio"}
+{"id":"v-alone","target":"video","verb":"drive","channel":"alone","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":4,"said":"lonely","at":7.401},"length":0.9,"ease":"eio"}
 {"id":"v-g1","target":"video","verb":"drive","channel":"g1","from":0,"to":1,"start":{"with":"v-g0","offset":0.35},"length":1.4,"ease":"eio","by":"by hand"}
-{"id":"cam-push","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1915,0,300,0,89,2016,14],"eio"]],"start":{"scene":"things-not-numbers","part":"p1503","word":0,"said":"C++","at":10.802},"length":1.6,"by":"by hand"}
-{"id":"v-leave","target":"video","verb":"keys","channel":"at.x","keys":[[0,-1420],[1,-720,"eio"]],"start":{"scene":"things-not-numbers","part":"p1503","word":0,"said":"C++","at":10.802},"length":1.3,"by":"by hand"}
+{"id":"cam-push","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1915,0,300,0,89,2016,14],"eio"]],"start":{"scene":"things-not-numbers","part":"p1503","word":0,"said":"C++","at":13.715},"length":1.6,"by":"by hand"}
+{"id":"v-leave","target":"video","verb":"keys","channel":"at.x","keys":[[0,-1420],[1,-720,"eio"]],"start":{"scene":"things-not-numbers","part":"p1503","word":0,"said":"C++","at":13.715},"length":1.3,"by":"by hand"}
 {"id":"v-leave-gone","target":"video","verb":"drive","channel":"gone","from":0,"to":1,"start":{"with":"v-leave"},"length":1.2,"ease":"eio","by":"by hand"}
 {"id":"cls-on","target":"cls","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"cam-push","offset":0.6},"length":1.3,"ease":"eio","by":"by hand"}
-{"id":"cls-t0","target":"cls","verb":"drive","channel":"type","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":1,"said":"let","at":11.724},"length":0.45,"ease":"linear","by":"by hand"}
+{"id":"cls-t0","target":"cls","verb":"drive","channel":"type","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":1,"said":"let","at":14.637},"length":0.45,"ease":"linear","by":"by hand"}
 {"id":"cls-t1","target":"cls","verb":"drive","channel":"type","from":1,"to":3,"start":{"after":"cls-t0","gap":0},"length":0.9,"ease":"linear","by":"by hand"}
 {"id":"cls-t4","target":"cls","verb":"drive","channel":"type","from":3,"to":5,"start":{"after":"cls-t1","gap":0.1},"length":0.7,"ease":"linear","by":"by hand"}
 {"id":"cls-bl-0","target":"cls","verb":"drive","channel":"blocks","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"by hand"}
-{"id":"cls-bl-a","target":"cls","verb":"drive","channel":"blocks","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":4,"said":"data","at":13.025},"length":0.4,"ease":"eio","by":"by hand"}
-{"id":"cls-bl-b","target":"cls","verb":"drive","channel":"blocks","from":1,"to":2,"start":{"scene":"things-not-numbers","part":"p1503","word":6,"said":"behaviour","at":13.506},"length":0.4,"ease":"eio","by":"by hand"}
-{"id":"cls-t5","target":"cls","verb":"drive","channel":"type","from":5,"to":6,"start":{"scene":"things-not-numbers","part":"p1503","word":7,"said":"together","at":14.007},"length":0.3,"ease":"linear","by":"by hand"}
-{"id":"o-feed","target":"obj","verb":"drive","channel":"feed","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":7,"said":"together","at":14.007},"length":0.7,"ease":"linear","by":"by hand"}
+{"id":"cls-bl-a","target":"cls","verb":"drive","channel":"blocks","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":4,"said":"data","at":15.938},"length":0.4,"ease":"eio","by":"by hand"}
+{"id":"cls-bl-b","target":"cls","verb":"drive","channel":"blocks","from":1,"to":2,"start":{"scene":"things-not-numbers","part":"p1503","word":6,"said":"behaviour","at":16.419},"length":0.4,"ease":"eio","by":"by hand"}
+{"id":"cls-t5","target":"cls","verb":"drive","channel":"type","from":5,"to":6,"start":{"scene":"things-not-numbers","part":"p1503","word":7,"said":"together","at":16.92},"length":0.3,"ease":"linear","by":"by hand"}
+{"id":"o-feed","target":"obj","verb":"drive","channel":"feed","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":7,"said":"together","at":16.92},"length":0.7,"ease":"linear","by":"by hand"}
 {"id":"cls-bl-off","target":"cls","verb":"drive","channel":"blocksa","from":1,"to":0,"start":{"with":"o-feed","offset":0.45},"length":0.6,"ease":"eio","by":"by hand"}
-{"id":"cam-obj","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1663,0,300,0,89,2560,14],"eio"]],"start":{"scene":"things-not-numbers","part":"p1503","word":7,"said":"together","at":14.007},"length":1.5,"by":"by hand"}
+{"id":"cam-obj","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1663,0,300,0,89,2560,14],"eio"]],"start":{"scene":"things-not-numbers","part":"p1503","word":7,"said":"together","at":16.92},"length":1.5,"by":"by hand"}
 {"id":"o-frame-0","target":"obj","verb":"drive","channel":"frame","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"by hand"}
 {"id":"o-frame","target":"obj","verb":"drive","channel":"frame","from":0,"to":1,"start":{"with":"o-feed","offset":0.15},"length":1.3,"ease":"eio","by":"by hand"}
-{"id":"o-fill","target":"obj","verb":"drive","channel":"fill","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":8,"said":"into","at":14.808},"length":0.8,"ease":"linear","by":"by hand"}
+{"id":"o-fill","target":"obj","verb":"drive","channel":"fill","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":8,"said":"into","at":17.721},"length":0.8,"ease":"linear","by":"by hand"}
 {"id":"o-lock","target":"obj","verb":"drive","channel":"lock","from":0,"to":1,"start":{"with":"o-frame","offset":0.75},"length":0.45,"ease":"eio","by":"by hand"}
-{"id":"lt-on","target":"liketag","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":9,"said":"a","at":15.069},"length":0.5,"ease":"eio","by":"by hand"}
+{"id":"lt-on","target":"liketag","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":9,"said":"a","at":17.982},"length":0.5,"ease":"eio","by":"by hand"}
 {"id":"lt-slide","target":"liketag","verb":"keys","channel":"at.x","keys":[[0,-1140],[1,-1198,"eio"]],"start":{"with":"lt-on"},"length":0.5,"by":"by hand"}
-{"id":"o-call","target":"obj","verb":"drive","channel":"call","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":10,"said":"single","at":15.189},"length":1,"ease":"linear","by":"by hand"}
+{"id":"o-call","target":"obj","verb":"drive","channel":"call","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":10,"said":"single","at":18.102},"length":1,"ease":"linear","by":"by hand"}
 {"id":"lt-run","target":"liketag","verb":"drive","channel":"run","from":0,"to":1,"start":{"with":"o-call","offset":0.64},"length":0.32,"ease":"eio","by":"by hand"}
-{"id":"cam-hold","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1643,0,300,0,89,2630,14],"eio"]],"start":{"scene":"things-not-numbers","part":"p1503","word":11,"said":"blueprint:","at":15.549},"length":1.6}
+{"id":"cam-hold","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1643,0,300,0,89,2630,14],"eio"]],"start":{"scene":"things-not-numbers","part":"p1503","word":11,"said":"blueprint:","at":18.462},"length":1.6}
 {"id":"k-card-0","target":"compiler","verb":"drive","channel":"card","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"cc-on-0","target":"ccard","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"v-land-back","target":"video","verb":"drive","channel":"land","from":1,"to":2,"start":{"with":"v-outline"},"length":1.2,"ease":"eio","by":"hand"}
 {"id":"pl-x","target":"tower","verb":"drive","channel":"pullX","from":55,"to":55,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
-{"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1.0,"ease":"eio","by":"hand"}
+{"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1,"ease":"eio","by":"hand"}

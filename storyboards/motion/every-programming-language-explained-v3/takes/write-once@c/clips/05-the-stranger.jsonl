@@ -22,16 +22,16 @@
 {"id":"lock-open","target":"lock","verb":"drive","channel":"open","from":0,"to":1,"start":{"after":"r14-run","gap":-0.05},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"lock-red","target":"lock","verb":"drive","channel":"red","from":0,"to":1,"start":{"after":"r14-run","gap":-0.05},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"m-lkbad","target":"memcore","verb":"drive","channel":"lkbad","from":0,"to":1,"start":{"after":"r14-run","gap":-0.05},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"stat-on","target":"stat70","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1407","word":9,"said":"cause","lead":0.3,"at":116.601},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"stat-off","target":"stat70","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"the-stranger","part":"p1407","word":15,"said":"serious","at":118.754,"by":"hand"},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"stat-on","target":"stat70","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1407","word":9,"said":"cause","lead":0.3,"at":116.425},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"stat-off","target":"stat70","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"the-stranger","part":"p1407","word":15,"said":"serious","at":118.937,"by":"hand"},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"cam-stack3","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[159,185,-137,75,28,1550,14],"eio"]],"start":{"with":"stat-off"},"length":2,"by":"hand"}
 {"id":"cc-on","target":"c-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"after":"cam-stack3","gap":-1.1},"length":0.6,"ease":"eio"}
-{"id":"cc-gives","target":"c-card","verb":"drive","channel":"gives","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1407","word":17,"said":"holes","at":119.756,"by":"hand"},"length":0.55,"ease":"eio","by":"hand"}
-{"id":"cc-costs","target":"c-card","verb":"drive","channel":"costs","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1407","word":19,"said":"C","at":120.276,"by":"hand"},"length":0.55,"ease":"eio","by":"hand"}
-{"id":"c12-uaf","target":"card12","verb":"drive","channel":"spans","from":0,"to":2,"start":{"scene":"the-stranger","part":"p1407","word":2,"said":"memory","at":114.067},"length":1,"ease":"linear","by":"hand"}
+{"id":"cc-gives","target":"c-card","verb":"drive","channel":"gives","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1407","word":17,"said":"holes","at":119.577,"by":"hand"},"length":0.55,"ease":"eio","by":"hand"}
+{"id":"cc-costs","target":"c-card","verb":"drive","channel":"costs","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1407","word":19,"said":"C","at":120.538,"by":"hand"},"length":0.55,"ease":"eio","by":"hand"}
+{"id":"c12-uaf","target":"card12","verb":"drive","channel":"spans","from":0,"to":2,"start":{"scene":"the-stranger","part":"p1407","word":2,"said":"memory","at":113.333},"length":1,"ease":"linear","by":"hand"}
 {"id":"r14-on","target":"road14","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1406","word":9,"said":"switch","at":111.661},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"r14-run","target":"road14","verb":"drive","channel":"at","from":0,"to":1,"start":{"with":"r14-on"},"length":0.55,"ease":"eio","by":"hand"}
-{"id":"r14-fade","target":"road14","verb":"drive","channel":"trail","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1407","word":2,"said":"memory","at":114.067},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"r14-fade","target":"road14","verb":"drive","channel":"trail","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1407","word":2,"said":"memory","at":113.333},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"n3-on","target":"note3","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"c14-r0","offset":0.05},"length":1.1,"ease":"eio","by":"hand"}
 {"id":"n3-ptr","target":"note3","verb":"drive","channel":"ptr","from":0,"to":1,"start":{"after":"n3-on","gap":-0.3},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"n3-send","target":"note3","verb":"drive","channel":"send","from":0,"to":1,"start":{"with":"wall-admin","offset":0.1},"length":0.8,"ease":"eio","by":"hand"}
@@ -47,4 +47,4 @@
 {"id":"pl-end-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"with":"cam-stack3"},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-end-blk","target":"tower","verb":"drive","channel":"pullBlk","from":0,"to":0,"start":{"with":"cam-stack3"},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-end-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"with":"cam-stack3","offset":0.9},"length":1.1,"ease":"eio","by":"hand"}
-{"id": "ret-push-the-stranger-101", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-237, 0, 1250, 3, 56, 2256.0, 14], "eio"]], "start": {"scene": "the-stranger", "part": "p1405", "word": 0, "said": "Your", "lead": 0, "at": 107.169}, "length": 10, "by": "hand", "about": "(retention pass 2026-11-24) a 18 s hold on one framing: a slow push-in from this sentence"}
+{"id":"ret-push-the-stranger-101","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-237,0,1250,3,56,2256,14],"eio"]],"start":{"scene":"the-stranger","part":"p1405","word":0,"said":"Your","lead":0,"at":107.169},"length":10,"by":"hand","about":"(retention pass 2026-11-24) a 18 s hold on one framing: a slow push-in from this sentence"}

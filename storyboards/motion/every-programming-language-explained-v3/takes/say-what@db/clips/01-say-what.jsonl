@@ -111,5 +111,5 @@
 {"id":"pl-x","target":"tower","verb":"drive","channel":"pullX","from":55,"to":55,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":4,"to":4,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
-{"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1.0,"ease":"eio","by":"hand"}
+{"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1,"ease":"eio","by":"hand"}
 {"id":"ret-push-say-what-9","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1180,0,-440,3,89,2552,14],"eio"]],"start":{"scene":"say-what","part":"p3203","word":0,"said":"You","lead":0,"at":12.271},"length":10,"by":"hand","about":"(retention pass 2026-11-24) a 15 s hold on one framing: a slow push-in from this sentence"}

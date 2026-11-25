@@ -35,7 +35,7 @@ function __fsDraw(c, W, H, s) {
       const a = __fsC((x - xL) / 18) * __fsC((xR - x) / __fsSP + .1);
       c.save(); c.globalAlpha = a; txt(c, 'DROPPED FRAME', Math.max(xL + 52, Math.min(xR - 52, x)), yB + 22, 14, { font: 'cond', weight: 800, col: __fsK.RED, align: 'center', base: 'middle', track: .1 }); c.restore();
       if ((s.gc || 0) > .01) { c.save(); c.globalAlpha = s.gc * a; c.fillStyle = 'rgba(141,146,153,.62)'; c.beginPath(); c.roundRect(x - 3 * __fsSP, yT - 8, 4 * __fsSP, yB - yT + 16, 4); c.fill();
-        txt(c, 'GC', x - __fsSP, yT - 17, 12, { font: 'cond', weight: 800, col: __fsK.SOFT, align: 'center', base: 'middle', track: .1 }); c.restore(); }
+        txt(c, 'GC', x - 2 * __fsSP, (yT + yB) / 2 + 1, 14, { font: 'cond', weight: 800, col: '#ffffff', align: 'center', base: 'middle',   track: .1 });   /* (inside the bar: above it the card's edge cut it) */ c.restore(); }
     }
   }
 }

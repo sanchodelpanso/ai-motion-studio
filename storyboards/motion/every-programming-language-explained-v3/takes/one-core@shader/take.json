@@ -1,7 +1,7 @@
 {
  "$name": "one-core@shader",
  "scene": "one-core",
- "length": 64.11,
+ "length": 64.694,
  "dim": "3d",
  "span": ["one-core","all-at-once"],
  "instances": [
@@ -22,7 +22,7 @@
  "clips": {
   "$scenes": [
    {"scene":"one-core","at":0,"file":"clips/01-one-core.jsonl"},
-   {"scene":"all-at-once","at":25.708,"file":"clips/02-all-at-once.jsonl"}
+   {"scene":"all-at-once","at":26.292,"file":"clips/02-all-at-once.jsonl"}
   ]
  },
  "carry": {

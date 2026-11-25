@@ -15,7 +15,8 @@
 // dock; sweep 0 → 1 it visits the unreached objects in turn (each folds and slides into it) and comes back; fresh 0 → 1
 // the new object lands; tryb 0 → 1 it goes to the object still reached, stops, turns away and comes back; gauge 0 → 1
 // USED and ROOM bars on the paper beside the floor; count (Swift: the clips' number), fold 0 → 1 (Swift: the object goes).
-const __hpK = { FLOOR: P.paper, FSIDE: P.paperEdge, GRID: '#c9c1ae', INK: P.ink, SOFT: P.inkSoft, OBJ: P.card, OBJS: P.paperEdge, NAME: P.ink, NAMES: P.board, STR: P.trace, GRN: P.right, LED: P.signal, PUCK: P.ink, PUCKS: P.board, FREE: '#9b9384' };
+// (creator 992) the floor a shade darker than the paper, so the white trays on it read (white on white before)
+const __hpK = { FLOOR: '#cbc6bc', FSIDE: '#b3ada2', GRID: '#a59f94', INK: P.ink, SOFT: P.inkSoft, OBJ: P.card, OBJS: P.paperEdge, NAME: P.ink, NAMES: P.board, STR: P.trace, GRN: P.right, LED: P.signal, PUCK: P.ink, PUCKS: P.board, FREE: '#9b9384' };
 function __hpC(v) { return Math.max(0, Math.min(1, v)); }
 function __hpW(v, a, b) { return __hpC((v - a) / (b - a)); }
 function __hpE(k) { const t = __hpC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -48,7 +49,9 @@ function build(p) {
     c.strokeStyle = __hpK.GRID; c.lineWidth = 1;
     for (let i = 0; i <= cols; i++) { c.beginPath(); c.moveTo(ox + i * tw, oz); c.lineTo(ox + i * tw, oz + d); c.stroke(); }
     for (let j = 0; j <= rows; j++) { c.beginPath(); c.moveTo(ox, oz + j * td); c.lineTo(ox + w, oz + j * td); c.stroke(); }
-    txt(c, U.swift ? 'SWIFT' : 'HEAP', ox + 8, oz + 16, 15, { font: 'cond', weight: 800, col: __hpK.SOFT, base: 'middle', track: .2 });
+    txt(c, U.swift ? 'SWIFT' : 'HEAP', ox + 8, oz + 16, 15 + 9 * (s.hi || 0), { font: 'cond', weight: 800, col: (s.hi || 0) > .3 ? __hpK.INK : __hpK.SOFT, base: 'middle', track: .2 });
+    // (creator 992) hi 0 → 1 → 0: the room named for a moment when the narration names it: its edge ringed, HEAP set larger
+    if ((s.hi || 0) > .01) { c.save(); c.globalAlpha = s.hi; zoneRing(c, 2, 2, W - 4, D - 4, 8, 3); c.restore(); }
     (s.free || []).forEach(([i, a]) => { if (a <= .01) return; const [x, z] = freeAt[i]; c.save(); c.globalAlpha = a; c.strokeStyle = __hpK.FREE; c.setLineDash([5, 4]); c.lineWidth = 1.6; rr(c, ox + w / 2 + x - tw * .4, oz + d / 2 + z - td * .38, tw * .8, td * .76, 6); c.stroke(); c.restore(); });
   }, { ppu: 6, state: {} }); U.print.position.y = 2.45; U.print.material.depthWrite = false; U.floorG.add(U.print);
   // the gauge beside the floor (left of it): USED and ROOM
@@ -117,6 +120,9 @@ function build(p) {
   }
   // the new object (lands on fresh)
   if (Array.isArray(p.fresh)) { const [x, z] = ctr(p.fresh[0], p.fresh[1]), o = new THREE.Group(); o.position.set(x, 2.4, z); const body = rbox(76, 12, 50, __hpK.OBJ, { r: 6, bevel: 1, side: __hpK.OBJS }); o.add(body); const top = ink(70, 44, (cc, W, H, st) => { txt(cc, 'Video', 6, 13, 11, { font: 'cond', weight: 800, col: __hpK.SOFT, base: 'middle', track: .12 }); txt(cc, String(st && st.alt ? (p.freshVal2 ?? '41') : (p.freshVal ?? '0')), W - 6, 31, 16, { font: 'mono', weight: 700, col: __hpK.INK, align: 'right', base: 'middle' }); }, { ppu: 10, state: { alt: 0 } }); top.position.y = 12.1; top.material.depthWrite = false; o.add(top); o.visible = false; o.traverse(m => { if (m.isMesh && !m.userData.flat) m.castShadow = true; }); g.add(o); U.freshO = { o, x, z, top }; }
+  // (creator 994) freshName: the name whose string ties to the new object as it lands (a = new Video(0)), so the
+  // collector leaves it: something points to it
+  if (U.freshO && p.freshName) { const N = U.names.find(n => n.name === String(p.freshName)); if (N) { const x = N.t.position.x, z = N.t.position.z; U.freshTie = { N, line: __hpLine(g, [[x - 30, 4, z], [U.freshO.x + 40, 8, U.freshO.z]], __hpK.STR, 1.6) }; } }
   U.tryObj = Number(p.tryObj ?? -1);
   g.userData = U;
   return g;
@@ -171,7 +177,7 @@ function __upd_heap(g, p, ch, x) {
   U.lights.forEach((Lt, j) => { const k = W(mark, j * .12, j * .12 + .3); Lt.m.visible = k > 0 && k < 1; if (Lt.m.visible) { const at = __hpAt(Lt.line, E(k)); if (at) Lt.m.position.copy(at).setY(10); } });
   // the free tiles' outlines: where the swept objects were
   const free = dead.map(oi => [oi, Q(W(gone[oi], .6, 1)) * (1 - (U.freshO && Math.abs(U.objs[oi].x - U.freshO.x) < 1 && Math.abs(U.objs[oi].z - U.freshO.z) < 1 ? fresh * (1 - Q(W(gone2, .6, 1))) : 0))]);
-  reink(U.print, { free });
+  reink(U.print, { hi: __hpQ(ch.hi ?? 0), free });
   // USED grows first, then ROOM to twice it
   reink(U.gauge, { a: Q(W(gauge, 0, .1)), k1: Q(E(W(gauge, .05, .45))), k2: Q(E(W(gauge, .5, 1))), used: .5 });
   // the puck: woken (lens bright, lifted), moving, turned toward where it goes
@@ -185,6 +191,7 @@ function __upd_heap(g, p, ch, x) {
   if (U.lamp) { U.lamp.intensity = lampAt ? (TUNE.lampIm ?? 1300) : (U.puck && wake > .99 && (C(ch.dark ?? 0) < .5) ? (TUNE.lampIm ?? 1300) * .18 * (.62 + .38 * Math.cos(Number(x?.t ?? 0) * Math.PI * 2 / 2.2)) : 0); if (lampAt) U.lamp.position.set(lampAt.x, 14, lampAt.z); else if (U.puck) U.lamp.position.set(U.puck.position.x, 22, U.puck.position.z + 22); }
   // (comment 747) freshAlt over 0.5: the new object shows freshVal2 (scene 24: the object `a` pointed to, 41)
   if (U.freshO && U.freshO.top) reink(U.freshO.top, { alt: C(ch.freshAlt ?? 0) > .5 ? 1 : 0 });
+  if (U.freshTie) __hpDrawLine(U.freshTie.line, E(C(ch.freshTie ?? 0)), 1);
   if (U.freshO) { const k = E(fresh), fl = E(W(gone2, 0, .45)), pl = E(W(gone2, .45, 1)); U.freshO.o.visible = fresh > .002 && gone2 < .999; U.freshO.o.position.set(U.freshO.x + (puckAt[0] - U.freshO.x) * pl, 2.4 + (1 - k) * 60, U.freshO.z + (puckAt[1] - U.freshO.z) * pl); U.freshO.o.scale.set(1 - .7 * pl, Math.max(.05, 1 - .92 * fl), 1 - .7 * pl); __hpShadow(U.freshO.o, k > .9); }
   if (U.swift) U.objs.forEach(O => { if (O.clip) reink(O.clip.userData.face, { v: Math.round(ch.count ?? 0) }); });
 }

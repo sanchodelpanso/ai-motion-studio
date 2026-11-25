@@ -39,7 +39,9 @@ function build(p) {
     const CS = T1 * 1.15, CG = CS * .3, cellW = CELLS ? 8 * CS + 7 * CG : 0;
     const H2 = sub ? Math.min(cd - 1, BH + STEP) : Math.min(cd - 1, BH + nX * LHn * g0);
     const tw = CELLS ? cellW : ROWS ? Math.max(...ROWS.map(r => txt(c, r, 0, -999, T1, { font: F, weight: WT, col: 'rgba(0,0,0,0)', track: code ? 0 : .02 }))) : Math.max(wd ? (tape ? (1 - altE) * txt(c, wdA, 0, -999, T1, { font: F, weight: WT, col: 'rgba(0,0,0,0)', track: code ? 0 : .02 }) + altE * txt(c, wdB, 0, -999, T1, { font: F, weight: WT, col: 'rgba(0,0,0,0)', track: code ? 0 : .02 }) : txt(c, wd, 0, -999, T1, { font: F, weight: WT, col: 'rgba(0,0,0,0)', track: code ? 0 : .02 })) : 0, sub ? txt(c, sub, 0, -999, T2, { font: F, weight: WT, col: 'rgba(0,0,0,0)', track: code ? 0 : .02 }) : 0);
-    const inner = (hasLogo ? LW : 0) + (id2 ? LW2 + GAP : 0) + (hasLogo && wd ? GAP : 0) + tw;
+    // (creator 991) after: a dimmed continuation after the word, on the same line ("GC (garbage collector)")
+    const aft = p.after && !many ? ' ' + cs(String(p.after)) : '', twA = aft ? txt(c, aft, 0, -999, T1, { font: F, weight: WT, col: 'rgba(0,0,0,0)', track: code ? 0 : .02 }) : 0;
+    const inner = (hasLogo ? LW : 0) + (id2 ? LW2 + GAP : 0) + (hasLogo && wd ? GAP : 0) + tw + twA;
     const bw = Math.min(cw - 1, Math.max(H2, inner + 2 * PAD)), x0 = (cw - bw) / 2, y0 = many ? (cd - BH) / 2 - mI * LHn * g0 : (cd - H2) / 2;
     box.w = bw; box.h = H2;
     // a text label as the creator's picture draws it (2026-11-14): the look's tagLabel
@@ -62,6 +64,7 @@ function build(p) {
       txt(c, wdA, x, cd / 2 + T1 * .04 + H2 * altE, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02 });
       txt(c, wdB, x, cd / 2 + T1 * .04 - H2 * (1 - altE), T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02 }); c.restore();
     } else if (wd && code && !grey && /^(LOAD|STORE|ADD|SUB|JUMP|MOV)\b/.test(wd)) asmTxt(c, wd, x, sub ? cd / 2 - STEP / 2 + T1 * .04 : cd / 2 + T1 * .04, T1, { weight: WT, base: 'middle', max: cw - 2 * PAD });   // (creator 975) assembly set as an editor sets it
+    else if (wd && aft) { const yy = sub ? cd / 2 - STEP / 2 + T1 * .04 : cd / 2 + T1 * .04, ww = txt(c, wd, x, yy, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02 }); txt(c, aft, x + ww, yy, T1, { font: F, weight: WT, col: P.inkFaint, base: 'middle', track: code ? 0 : .02 }); }
     else if (wd) txt(c, wd, x, sub ? cd / 2 - STEP / 2 + T1 * .04 : cd / 2 + T1 * .04, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02, max: cw - 2 * PAD });
     if (sub) txt(c, sub, x, cd / 2 + STEP / 2 + T2 * .04, T2, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02, max: cw - 2 * PAD });
   };

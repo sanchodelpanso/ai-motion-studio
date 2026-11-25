@@ -1,7 +1,7 @@
 {
  "$name": "slow-yet-first@notebook",
  "scene": "slow-yet-first",
- "length": 70.633,
+ "length": 71.852,
  "dim": "3d",
  "span": ["slow-yet-first","boxes","steering-wheel"],
  "instances": [
@@ -24,7 +24,7 @@
   "$scenes": [
    {"scene":"slow-yet-first","at":0,"file":"clips/01-slow-yet-first.jsonl"},
    {"scene":"boxes","at":13.742,"file":"clips/02-boxes.jsonl"},
-   {"scene":"steering-wheel","at":39.41,"file":"clips/03-steering-wheel.jsonl"}
+   {"scene":"steering-wheel","at":40.098,"file":"clips/03-steering-wheel.jsonl"}
   ]
  },
  "carry": {
