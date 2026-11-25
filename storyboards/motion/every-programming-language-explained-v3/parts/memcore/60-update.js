@@ -491,7 +491,7 @@ function update(g, p, ch, x) {
   // (creator 974) wireframe the parts not in play: gmem the memory, gcu the control unit (counter, register, decoder),
   // grg the registers, gbus the buses on the paper, gbase the CPU's board under them (each 0 → 1)
   // (creator 2026-11-25) mdim / cdim: the chip not in play fades toward the paper
-  __mDim(U.mem, v('mdim')); __mDim(U.cpu, v('cdim'));
+  __mDim(U.mem, v('mdim'), 'mem'); __mDim(U.cpu, v('cdim'), 'cpu');
   wireframe(U.mem, __mC(v('gmem')), .6); wireframe(U.cuG, __mC(v('gcu')), .6); wireframe(U.rgG, __mC(v('grg')), .6);
   wireframe(U.buses, __mC(v('gbus')), .6);
   { const k = __mC(v('gbase')); for (const o of U.cpu.children) if (o !== U.cuG && o !== U.rgG) wireframe(o, k, .6); }
