@@ -145,7 +145,7 @@ function build(p) {
   const sync = (cam) => { const pu = __scPx(cam, g.getWorldPosition(__scV)) * (g.getWorldScale(__scS).x || 1);
     U.leads.forEach(l => { const a = l.a.clone().add(U.body.position), L2 = a.distanceTo(l.b) * Math.max(l.k, 1e-4); l.m.position.copy(a); l.m.scale.set(1.3 / pu, Math.max(1e-4, L2), 1.3 / pu); if (L2 > 1e-6) l.m.quaternion.setFromUnitVectors(__scY, __scS.copy(l.b).sub(a).normalize()); l.m.updateMatrixWorld(); l.hm.position.copy(a); l.hm.scale.set(3.4 / pu, Math.max(1e-4, L2), 3.4 / pu); l.hm.quaternion.copy(l.m.quaternion); l.hm.updateMatrixWorld();
       l.ring.position.copy(l.b); l.ring.quaternion.copy(cam.quaternion); l.ring.scale.setScalar(4.4 / pu); l.ring.updateMatrixWorld(); l.hr.position.copy(l.b); l.hr.quaternion.copy(cam.quaternion); l.hr.scale.setScalar(6.2 / pu); l.hr.updateMatrixWorld(); }); };
-  cd.traverse(m => { if (m.isMesh) { m.onBeforeRender = (r, sc, cam) => sync(cam); m.castShadow = true; m.receiveShadow = true; } });
+  cd.traverse(m => { if (m.isMesh) { m.onBeforeRender = (r, sc, cam) => sync(cam); m.castShadow = !(m.material && m.material.map); m.receiveShadow = true; } });   /* (creator 1013–1016) the printed text casts no shadow: its glyphs shadowed the card under them in stripes when the shot was wide */
   // (2026-11-16, comment 419) pieces of a line that lift off the card and leave (lifts: [[page, line, col, len], …])
   U.lifts = (Array.isArray(p.lifts) ? p.lifts : []).map(([pg, li, col, len]) => { const t = String(((L.pages[pg] || [])[li] || '')).slice(col, col + len), w = len * L.cw + 8, d = L.LP * .78;
     const o = new THREE.Group(); const tile = rbox(w, 2, d, __scK.CARD, { r: 2, side: __scK.SIDE }); tile.castShadow = false; o.add(tile);

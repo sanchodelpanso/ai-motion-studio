@@ -1,22 +1,12 @@
-{"id":"blds-on","target":"blds","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2701","word":2,"said":"price","at":73.017},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"blds-n","target":"blds","verb":"drive","channel":"n","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2701","word":4,"said":"paid","at":73.779},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"blds-n2","target":"blds","verb":"drive","channel":"n","from":1,"to":2,"start":{"scene":"the-examiner","part":"p2701","word":18,"said":"up","at":77.969},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"blds-n3","target":"blds","verb":"drive","channel":"n","from":2,"to":3,"start":{"scene":"the-examiner","part":"p2702","word":5,"said":"longer","at":80.673},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"rc-run-off","target":"rcard","verb":"drive","channel":"run","from":5,"to":-1,"start":{"scene":"the-examiner","part":"p2706","word":0,"said":"But","at":82.896},"length":0.2,"ease":"linear","by":"hand"}
 {"id":"rc-msg-off","target":"rcard","verb":"drive","channel":"msg","from":2,"to":-1,"start":{"scene":"the-examiner","part":"p2706","word":0,"said":"But","at":82.896},"length":0.3,"ease":"linear","by":"hand"}
 {"id":"rc-page3","target":"rcard","verb":"drive","channel":"page","from":3,"to":4,"start":{"scene":"the-examiner","part":"p2706","word":0,"said":"But","at":82.896},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"blds-pass","target":"blds","verb":"drive","channel":"n","from":3,"to":4,"start":{"scene":"the-examiner","part":"p2706","word":4,"said":"passes,","at":83.779},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"gate-open","target":"gate","verb":"drive","channel":"shut","from":1,"to":0,"start":{"scene":"the-examiner","part":"p2706","word":4,"said":"passes,","at":83.779},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"gate-green","target":"gate","verb":"drive","channel":"tone","from":1,"to":2,"start":{"scene":"the-examiner","part":"p2706","word":4,"said":"passes,","at":83.779},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"gate-out","target":"gate","verb":"drive","channel":"out","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2706","word":6,"said":"runs","at":84.542},"length":1.2,"ease":"eio","by":"hand"}
 {"id":"cam-race","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-2020,0,1010,0,62,2500,14],"eio"]],"start":{"scene":"the-examiner","part":"p2706","word":8,"said":"full","at":85.024},"length":1.6,"by":"hand"}
 {"id":"speed-on","target":"speed","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2706","word":8,"said":"full","at":85.024},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"speed-run","target":"speed","verb":"drive","channel":"run","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2706","word":9,"said":"C++","at":85.305},"length":2.6,"ease":"linear","by":"hand"}
-{"id":"bars-on","target":"bars","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2704","word":0,"said":"That's","at":88.275},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"bars-logos","target":"bars","verb":"drive","channel":"logos","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2704","word":2,"said":"Android,","at":88.496},"length":0.4,"ease":"eio","by":"hand"}
-{"id":"bars-logos2","target":"bars","verb":"drive","channel":"logos","from":1,"to":2,"start":{"scene":"the-examiner","part":"p2704","word":3,"said":"Linux,","at":88.878},"length":0.4,"ease":"eio","by":"hand"}
-{"id":"bars-logos3","target":"bars","verb":"drive","channel":"logos","from":2,"to":3,"start":{"scene":"the-examiner","part":"p2704","word":5,"said":"Windows","at":90.144},"length":0.4,"ease":"eio","by":"hand"}
-{"id":"bars-grow","target":"bars","verb":"drive","channel":"grow","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2704","word":0,"said":"That's","at":88.275},"length":1.2,"ease":"eio","by":"hand"}
+{"id":"speed-run","target":"speed","verb":"drive","channel":"run","from":0,"to":1.22,"start":{"scene":"the-examiner","part":"p2706","word":9,"said":"C++","at":85.305},"length":3.0,"ease":"linear","by":"hand"}
 {"id":"cam-end","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[128,70,-30,75,28,1250,14],"eio"]],"start":{"scene":"the-examiner","part":"p2704","word":7,"said":"write","at":91.128},"length":2.2,"by":"hand"}
 {"id":"tw-hi2","target":"tower","verb":"drive","channel":"hi","from":3,"to":-1,"start":{"scene":"the-examiner","part":"p2704","word":12,"said":"parts","at":92.595},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"tw-blk","target":"tower","verb":"drive","channel":"blk","from":-1,"to":2,"start":{"scene":"the-examiner","part":"p2704","word":12,"said":"parts","at":92.595},"length":0.02,"ease":"linear","by":"hand"}
@@ -24,18 +14,32 @@
 {"id":"rk-on","target":"rust-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2704","word":14,"said":"Rust.","at":93.117},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"rk-g","target":"rust-card","verb":"drive","channel":"gives","from":0,"to":1,"start":{"after":"rk-on","gap":0},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"rk-c","target":"rust-card","verb":"drive","channel":"costs","from":0,"to":1,"start":{"after":"rk-g","gap":0},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"cam-pass","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1810,0,460,0,62,3150,14],"eio"]],"start":{"scene":"the-examiner","part":"p2702","word":11,"said":"write.","at":82.275},"length":1.2,"by":"hand"}
+{"id":"cam-pass","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-2050,0,560,0,62,3300,14],"eio"]],"start":{"scene":"the-examiner","part":"p2702","word":11,"said":"write.","at":82.275},"length":1.2,"by":"hand"}
 {"id":"rcard-off","target":"rcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"the-examiner","part":"p2706","word":8,"said":"full","at":85.024},"length":0.6,"by":"hand"}
 {"id":"gate-off","target":"gate","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"the-examiner","part":"p2706","word":8,"said":"full","at":85.024},"length":0.6,"by":"hand"}
 {"id":"blds-off","target":"blds","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"the-examiner","part":"p2706","word":8,"said":"full","at":85.024},"length":0.6,"by":"hand"}
 {"id":"speed-off","target":"speed","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"the-examiner","part":"p2704","word":0,"said":"That's","at":88.275},"length":0.6,"by":"hand"}
-{"id":"cam-bars","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1740,0,930,0,62,1800,14],"eio"]],"start":{"scene":"the-examiner","part":"p2704","word":0,"said":"That's","at":88.275},"length":1.4,"by":"hand"}
-{"id":"ow-back-memcore","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"at":95.612},"length":0.02,"by":"hand"}
-{"id":"ow-back-x86","target":"lid-x86","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"at":95.612},"length":0.02,"by":"hand"}
+{"id":"cam-bars","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1700,0,880,0,62,1500,14],"eio"]],"start":{"scene":"the-examiner","part":"p2704","word":0,"said":"That's","at":88.275},"length":1.4,"by":"hand"}
 {"id":"end-hide-comp","target":"compiler","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-end"},"length":0.8,"by":"hand"}
 {"id":"end-hide-dc","target":"dc","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-end"},"length":0.8,"by":"hand"}
-{"id":"end-back-comp","target":"compiler","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"at":95.652},"length":0.02,"by":"hand"}
-{"id":"end-back-dc","target":"dc","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"at":95.652},"length":0.02,"by":"hand"}
+{"id":"end-back-dc","target":"dc","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"cam-end","offset":0.6},"length":1.0,"by":"hand"}
 {"id":"pl-end-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-end-blk","target":"tower","verb":"drive","channel":"pullBlk","from":2,"to":2,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-end-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"with":"cam-end","offset":0.99},"length":1.1,"ease":"eio","by":"hand"}
+{"id":"rb6e-wc-on","target":"w-cpp","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2701","word":13,"said":"programmer's","lead":0.2,"by":"hand"},"length":0.5,"ease":"eio","by":"hand","about":"(creator 1018) the cost is in writing: C++ goes write, build, ship"}
+{"id":"rb6e-wc-b","target":"w-cpp","verb":"drive","channel":"build","from":0,"to":1,"start":{"with":"rb6e-wc-on","offset":0.1},"length":0.8,"ease":"linear","by":"hand"}
+{"id":"rb6e-wr-on","target":"w-rust","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2702","word":0,"said":"Arguing","lead":0.2,"by":"hand"},"length":0.5,"ease":"eio","by":"hand","about":"(creator 1018) Rust: the compiler refuses build after build, each a fix, before it ships"}
+{"id":"rb6e-wr-b","target":"w-rust","verb":"drive","channel":"build","from":0,"to":1,"start":{"with":"rb6e-wr-on","offset":0.1},"length":3.4,"ease":"linear","by":"hand"}
+{"id":"rb6e-wc-m","target":"w-cpp","verb":"drive","channel":"mark","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2702","word":9,"said":"longer","lead":0.1,"by":"hand"},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"rb6e-wr-m","target":"w-rust","verb":"drive","channel":"mark","from":0,"to":1,"start":{"with":"rb6e-wc-m","offset":0.2},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"rb6e-wc-off","target":"w-cpp","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"the-examiner","part":"p2706","word":8,"said":"full","lead":0.1,"by":"hand"},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb6e-wr-off","target":"w-rust","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"rb6e-wc-off","offset":0},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb6e-os0","target":"os-0","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2704","word":3,"said":"Android,","lead":0.15,"by":"hand"},"length":0.5,"ease":"eio","by":"hand","about":"(creator 1020) the systems named, each with Rust inside"}
+{"id":"rb6e-os1","target":"os-1","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2704","word":4,"said":"Linux,","lead":0.15,"by":"hand"},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb6e-os2","target":"os-2","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2704","word":6,"said":"Windows","lead":0.15,"by":"hand"},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb6e-os-off0","target":"os-0","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"cam-end","offset":0.2},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb6e-os-off1","target":"os-1","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"cam-end","offset":0.2},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb6e-os-off2","target":"os-2","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"cam-end","offset":0.2},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb6e-devs-a","target":"dev-chrome","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"cam-end","offset":0.6},"length":1.0,"by":"hand","about":"(creator 1021/1022) chapter 7's devices fade back in during the move, not on the last frame"}
+{"id":"rb6e-devs-b","target":"dev-unreal","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"cam-end","offset":0.6},"length":1.0,"by":"hand"}
+{"id":"rb6e-devs-c","target":"dev-yt","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"cam-end","offset":0.6},"length":1.0,"by":"hand"}

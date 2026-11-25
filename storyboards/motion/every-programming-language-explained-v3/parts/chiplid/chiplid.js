@@ -13,15 +13,18 @@ function build(p) {
   const pkg = new THREE.Group(); g.add(pkg); U.pkg = pkg;
   pkg.add(rbox(w, H, d, __clK.PKG, { r: 10, side: __clK.PKGS }));
   // the engraving: the name large, the maker's logo, a part line
-  const top = ink(w - 20, d - 20, (c, W, D) => {
+  // (creator 1010) quiet 0 → 1: the engraved name, part line and logo fade, leaving the core lamps for what happens on them
+  const top = ink(w - 20, d - 20, (c, W, D, st) => {
+    const qa = 1 - Math.max(0, Math.min(1, (st && st.q) || 0)); c.save(); c.globalAlpha = qa;
     if (p.logo) logo(c, String(p.logo), 34, 30, 64, 64, '#8b9098');
     txt(c, String(p.name || 'CPU'), W / 2, D / 2 + 6, Math.min(150, D * .3), { font: 'cond', weight: 800, col: __clK.ENG, align: 'center', base: 'middle', track: .08 });
     txt(c, String(p.sub || ''), W / 2, D / 2 + Math.min(150, D * .3) * .62, 22, { font: 'cond', weight: 700, col: __clK.ENGD, align: 'center', base: 'middle', track: .3 });
+    c.restore();
     // (creator, 2026-11-19 "why 2 circles?") bare: no engraved ring and no busy lamp, two circles that said nothing
     if (!p.bare) { c.strokeStyle = __clK.ENGD; c.lineWidth = 2; c.beginPath(); c.arc(W - 46, D - 42, 9, 0, 7); c.stroke(); }
     // the cores' names engraved under their lamps (near edge)
     (Array.isArray(p.coreNames) ? p.coreNames : []).slice(0, n).forEach((nm, i) => txt(c, String(nm), W / 2 - (n - 1) * 30 + i * 60, D - 13, 14, { font: 'cond', weight: 800, col: __clK.ENG, align: 'center', base: 'middle', track: .06 }));
-  }, { ppu: 4, lit: true, state: 1 }); top.position.y = H + .25; top.material.depthWrite = false; pkg.add(top);
+  }, { ppu: 4, lit: true, state: { q: 0 } }); top.position.y = H + .25; top.material.depthWrite = false; pkg.add(top); U.top = top; U.H = H;
   // core lamps along the near edge, a busy lamp at the corner
   const cols = (Array.isArray(p.coreCols) ? p.coreCols : []).map(String);
   U.lamps = [...Array(n)].map((_, i) => { const m = new THREE.Mesh(__shared('clLamp', () => new ADD.RoundedBoxGeometry(46, 4, 22, 2, 1.5)), mat(__clK.LAMP).clone()); m.position.set(-(n - 1) * 30 + i * 60, H + 2, d / 2 - 46); m.userData.on = cols[i] || P.signal; pkg.add(m);
@@ -38,6 +41,7 @@ function build(p) {
 function update(g, p, ch) {
   const U = g.userData, shut = __clE(ch.shut ?? 1), busy = __clC(ch.busy ?? 0), cores = Math.max(0, ch.cores ?? 0);
   g.visible = shut > .002; U.pkg.position.y = (Number(p.drop) || 320) * (1 - shut);
+  reink(U.top, { q: Math.round(__clC(ch.quiet ?? 0) * 20) / 20 });
   U.busy.material.opacity = .15 + .85 * busy; U.busy.visible = busy > .01 && !p.bare;
   U.lamps.forEach((m, i) => { const k = Math.round(__clC(cores - i) * 20) / 20, cr = m.userData.core; m.material.color.set(__clK.LAMP); if (m.material.emissive) m.material.emissive.set(m.userData.on).multiplyScalar(0); cr.visible = k > .01; cr.material.opacity = .9 * k; const hl = m.userData.halo; hl.visible = k > .01 && !hl.userData.cold; hl.material.opacity = .22 * k; });
 }

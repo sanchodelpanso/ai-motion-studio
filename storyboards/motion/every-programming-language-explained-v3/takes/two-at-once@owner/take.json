@@ -3,36 +3,832 @@
  "scene": "two-at-once",
  "length": 95.709,
  "dim": "3d",
- "span": ["two-at-once","one-owner","readers-or-writer","the-examiner"],
- "instances": [{"id":"room","type":"darkroom","about":"(style review trial) the dark room for the data race: the floor turns charcoal from 'Worse,' and back to paper as the camera leaves for Rust","at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"col":"#2c2c2e"}},
-  {"id":"camera","type":"camera","about":"Chapter 6: the stack, the dark runtime, two cores racing, the Rust desk (ownership, borrows, lifetimes, builds), the race, the stack.","at":{"x":0,"y":0},"params":{"orbit":[159,185,-137,75,28,1550,14]}},
-  {"id":"race","type":"lanes2","about":"Two cores, one count: a data race on a time line. Each lane grows out of its core: a trace from the ARM chip's CORE 1 (coral) and CORE 2 (blue) lamps to its lane.","at":{"x":1420,"y":0,"z":425,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"mode":"datarace","lean":0.22,"code":"likes = likes + 1;","link":[[[-310,52.8,648],[-310,52.8,604],[-514,52.8,604],[-514,52.8,175.3],[-514,0.6,175.3],[-514,0.6,-112],[-286,0.6,-112],[-286,0.6,-97]],[[-250,52.8,648],[-250,52.8,590],[-502,52.8,590],[-502,52.8,175.3],[-502,0.6,175.3],[-502,0.6,108],[-286,0.6,108],[-286,0.6,97]]]}},
-  {"id":"t-race","type":"callout","about":"That is a data race.","at":{"x":1225,"y":40,"z":610,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Data race","word2":"","w":150,"d":34,"px":30,"to":[-55,-40,-150]}},
-  {"id":"rcard","type":"srccard","about":"The Rust card: ownership (a move), borrows of the count, two scoped threads, a note that outlives its locker, the fix.","at":{"x":-2050,"y":0,"z":300,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"rust-logo","lang":"Rust · 2015","pages":[["fn tap() {","    let like = Like::new();","    save(like);","    show(like);","}","fn save(like: Like) {","    db.write(&like);","}"],["let mut likes = 42;","show(&likes);","let note = &likes;","count(&mut likes);","log(note);"],["let mut likes = 41;","thread::scope(|s| {","    s.spawn(|| likes += 1);","    s.spawn(|| likes += 1);","});"],["let note;","{","    let like = Like::new();","    note = &like;","}","show(note);"],["fn tap() {","    let like = Like::new();","    show(&like);","    save(like);","}"]],"size":21,"from":[-560,0],"strikes":[[0,3]],"msgs":[["error[E0382]: use of moved value: `like`","bad",3,9,4],["error[E0499]: cannot borrow `likes` as mutable\nmore than once at a time","bad",3,4,7],["error[E0597]: `like` does not live long enough","bad",3,11,5],["error[E0502]: cannot borrow `likes` as mutable\nbecause it is also borrowed as immutable","bad",3,6,10]],"spans":[[1,1,5,6,"hi"],[1,2,11,6,"hi"],[1,3,6,10,"hi"]],"notes":[[0,7,"drop(like);  ← the compiler","ok"]]}},
-  {"id":"gate","type":"rustgate","about":"The compiler's check stage, on its front.","at":{"x":-1620,"y":0,"z":520,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
-  {"id":"own","type":"rustdesk","about":"tap and save as trays; the like's box and its OWNER clip.","at":{"x":-2050,"y":0,"z":700,"sc":1.4,"rot":0,"rx":0,"rz":0,"a":1},"params":{"trays":[["tap",-110,0],["save",110,0]],"box":0,"to":1,"name":"like","dark":1,"owner":1}},
-  {"id":"brw","type":"rustdesk","about":"The count (likes, 42) in fn main and the functions borrowing it: show and log read, count writes, log is stopped while count writes.","at":{"x":-2770,"y":0,"z":300,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"trays":[["main",0,0],["show",-190,25],["count",190,25],["log",0,150]],"box":0,"to":0,"readers":[1,3],"writer":2,"blocked":3,"label":"likes","dark":1,"owner":1,"slipAt":0}},
-  {"id":"life","type":"lifebars","about":"The locker's life and the note's.","at":{"x":-2640,"y":0,"z":650,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
-  {"id":"blds","type":"builds","about":"Build after build until it passes.","at":{"x":-1640,"y":0,"z":720,"sc":1.4,"rot":0,"rx":0,"rz":0,"a":1},"params":{"rows":[["E0382","use of moved value"],["E0499","two mutable borrows"],["E0597","does not live long enough"]]}},
-  {"id":"speed","type":"lanes2","about":"C++, Rust and Java to the finish.","at":{"x":-2150,"y":0,"z":1150,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"mode":"speed","lanes":[["C++","c-logo",1,0],["Rust","rust-logo",1,0],["Java","java-logo",1.18,0.14]]}},
-  {"id":"bars","type":"bigbars","about":"The memory-safety share of Android's vulnerabilities: 76% in 2019, 24% in 2024; apart below, the systems writing new parts in Rust (Android, Linux, Windows), each on its name.","at":{"x":-1680,"y":0,"z":830,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
-  {"id":"rust-card","type":"stackcard","about":"Rust's card on the stack.","at":{"x":62,"y":-4,"z":-268,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"rust-logo","lw":1,"word":"Rust","gives":"Safe at C++ speed","costs":"A strict compiler","w":320,"d":96,"to":[80.4,54,204],"px":44}},
-  {"id":"rt-zone","type":"dashzone","about":"The runtime (chapter 5's translator and heap) in a dashed zone, crossed out on 'no runtime'.","params":{"w":430,"d":300,"label":"","size":20,"col":"wrong","r":28},"at":{"x":1150,"y":0,"z":1355,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}}
+ "span": [
+  "two-at-once",
+  "one-owner",
+  "readers-or-writer",
+  "the-examiner"
  ],
- "transition": {"kind":"cut","length":0},
+ "instances": [
+  {
+   "id": "room",
+   "type": "darkroom",
+   "about": "(style review trial) the dark room for the data race: the floor turns charcoal from 'Worse,' and back to paper as the camera leaves for Rust",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "col": "#2c2c2e"
+   }
+  },
+  {
+   "id": "camera",
+   "type": "camera",
+   "about": "Chapter 6: the stack, the dark runtime, two cores racing, the Rust desk (ownership, borrows, lifetimes, builds), the race, the stack.",
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "params": {
+    "orbit": [
+     159,
+     185,
+     -137,
+     75,
+     28,
+     1550,
+     14
+    ]
+   }
+  },
+  {
+   "id": "race",
+   "type": "lanes2",
+   "about": "Two cores, one count: a data race on a time line. Each lane grows out of its core: a trace from the ARM chip's CORE 1 (coral) and CORE 2 (blue) lamps to its lane. (creator 1010) laid on the phone chip itself, above its cores",
+   "at": {
+    "x": 1200,
+    "y": 53,
+    "z": 820,
+    "sc": 0.72,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "datarace",
+    "lean": 0.22,
+    "code": "likes = likes + 1;",
+    "link": []
+   }
+  },
+  {
+   "id": "t-race",
+   "type": "callout",
+   "about": "That is a data race.",
+   "at": {
+    "x": 1225,
+    "y": 40,
+    "z": 610,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "",
+    "lw": 1,
+    "word": "Data race",
+    "word2": "",
+    "w": 150,
+    "d": 34,
+    "px": 30,
+    "to": [
+     -55,
+     -40,
+     -150
+    ]
+   }
+  },
+  {
+   "id": "rcard",
+   "type": "srccard",
+   "about": "The Rust card: ownership (a move), borrows of the count, two scoped threads, a note that outlives its locker, the fix.",
+   "at": {
+    "x": -2050,
+    "y": 0,
+    "z": 300,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "rust-logo",
+    "lang": "Rust \u00b7 2015",
+    "pages": [
+     [
+      "fn tap() {",
+      "    let like = Like::new();",
+      "    save(like);",
+      "    show(like);",
+      "}",
+      "fn save(like: Like) {",
+      "    db.write(&like);",
+      "}"
+     ],
+     [
+      "let mut likes = 42;",
+      "show(&likes);",
+      "let note = &likes;",
+      "count(&mut likes);",
+      "log(note);"
+     ],
+     [
+      "let mut likes = 41;",
+      "thread::scope(|s| {",
+      "    s.spawn(|| likes += 1);",
+      "    s.spawn(|| likes += 1);",
+      "});"
+     ],
+     [
+      "let note;",
+      "{",
+      "    let like = Like::new();",
+      "    note = &like;",
+      "}",
+      "show(note);"
+     ],
+     [
+      "fn tap() {",
+      "    let like = Like::new();",
+      "    show(&like);",
+      "    save(like);",
+      "}"
+     ]
+    ],
+    "size": 21,
+    "from": [
+     -560,
+     0
+    ],
+    "strikes": [
+     [
+      0,
+      3
+     ]
+    ],
+    "msgs": [
+     [
+      "error[E0382]: use of moved value: `like`",
+      "bad",
+      3,
+      9,
+      4
+     ],
+     [
+      "error[E0499]: cannot borrow `likes` as mutable\nmore than once at a time",
+      "bad",
+      3,
+      4,
+      7
+     ],
+     [
+      "error[E0597]: `like` does not live long enough",
+      "bad",
+      3,
+      11,
+      5
+     ],
+     [
+      "error[E0502]: cannot borrow `likes` as mutable\nbecause it is also borrowed as immutable",
+      "bad",
+      3,
+      6,
+      10
+     ]
+    ],
+    "spans": [
+     [
+      1,
+      1,
+      5,
+      6,
+      "hi"
+     ],
+     [
+      1,
+      2,
+      11,
+      6,
+      "hi"
+     ],
+     [
+      1,
+      3,
+      6,
+      10,
+      "hi"
+     ]
+    ],
+    "notes": [
+     [
+      0,
+      7,
+      "drop(like);  \u2190 the compiler",
+      "ok"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gate",
+   "type": "rustgate",
+   "about": "The compiler's check stage, on its front.",
+   "at": {
+    "x": -1620,
+    "y": 0,
+    "z": 520,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "own",
+   "type": "rustdesk",
+   "about": "tap and save as trays; the like's box and its OWNER clip. (creator 1012) to the right of the code; the owning tray says OWNER",
+   "at": {
+    "x": -1290,
+    "y": 0,
+    "z": 330,
+    "sc": 1.1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "trays": [
+     [
+      "tap",
+      -110,
+      0
+     ],
+     [
+      "save",
+      110,
+      0
+     ]
+    ],
+    "box": 0,
+    "to": 1,
+    "name": "like",
+    "dark": 1,
+    "owner": 1,
+    "clean": 1
+   }
+  },
+  {
+   "id": "brw",
+   "type": "rustdesk",
+   "about": "The count (likes, 42) in fn main and the functions borrowing it: show and log read, count writes, log is stopped while count writes. (creator 1017) to the right of the code, the same language as the ownership trays",
+   "at": {
+    "x": -1220,
+    "y": 0,
+    "z": 260,
+    "sc": 0.95,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "trays": [
+     [
+      "main",
+      0,
+      0
+     ],
+     [
+      "show",
+      -190,
+      25
+     ],
+     [
+      "count",
+      190,
+      25
+     ],
+     [
+      "log",
+      0,
+      150
+     ]
+    ],
+    "box": 0,
+    "to": 0,
+    "readers": [
+     1,
+     3
+    ],
+    "writer": 2,
+    "blocked": 3,
+    "label": "likes",
+    "dark": 1,
+    "owner": 1,
+    "slipAt": 0,
+    "clean": 1
+   }
+  },
+  {
+   "id": "life",
+   "type": "lifebars",
+   "about": "The locker's life and the note's.",
+   "at": {
+    "x": -2640,
+    "y": 0,
+    "z": 650,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "blds",
+   "type": "builds",
+   "about": "Build after build until it passes.",
+   "at": {
+    "x": -1640,
+    "y": 0,
+    "z": 720,
+    "sc": 1.4,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "rows": [
+     [
+      "E0382",
+      "use of moved value"
+     ],
+     [
+      "E0499",
+      "two mutable borrows"
+     ],
+     [
+      "E0597",
+      "does not live long enough"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "speed",
+   "type": "lanes2",
+   "about": "(creator 1019) C++ and Rust finish together; Java, held up by its GC pause, finishes clearly later",
+   "at": {
+    "x": -2150,
+    "y": 0,
+    "z": 1150,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "speed",
+    "lanes": [
+     [
+      "C++",
+      "c-logo",
+      1,
+      0
+     ],
+     [
+      "Rust",
+      "rust-logo",
+      1,
+      0
+     ],
+     [
+      "Java",
+      "java-logo",
+      1.5,
+      0.32
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bars",
+   "type": "bigbars",
+   "about": "The memory-safety share of Android's vulnerabilities: 76% in 2019, 24% in 2024; apart below, the systems writing new parts in Rust (Android, Linux, Windows), each on its name.",
+   "at": {
+    "x": -1680,
+    "y": 0,
+    "z": 830,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "rust-card",
+   "type": "stackcard",
+   "about": "Rust's card on the stack.",
+   "at": {
+    "x": 62,
+    "y": -4,
+    "z": -268,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "rust-logo",
+    "lw": 1,
+    "word": "Rust",
+    "gives": "Safe at C++ speed",
+    "costs": "A strict compiler",
+    "w": 320,
+    "d": 96,
+    "to": [
+     80.4,
+     54,
+     204
+    ],
+    "px": 44
+   }
+  },
+  {
+   "id": "rt-zone",
+   "type": "dashzone",
+   "about": "The runtime (chapter 5's translator and heap) in a dashed zone, crossed out on 'no runtime'.",
+   "params": {
+    "w": 430,
+    "d": 300,
+    "label": "",
+    "size": 20,
+    "col": "wrong",
+    "r": 28
+   },
+   "at": {
+    "x": 1150,
+    "y": 0,
+    "z": 1355,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "r-cpp",
+   "type": "gclane",
+   "about": "(creator 1009) C++: code straight to the chip, fast, but memory bugs",
+   "at": {
+    "x": 640,
+    "y": 0,
+    "z": 160,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "route",
+    "w": 680,
+    "h": 110,
+    "label": "C++",
+    "stages": [
+     "C++ CODE",
+     "MACHINE CODE",
+     "CHIP"
+    ],
+    "marks": [
+     [
+      "Fast",
+      "good"
+     ],
+     [
+      "Memory bugs",
+      "bad"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "r-java",
+   "type": "gclane",
+   "about": "(creator 1009) Java: a translator between code and chip, GC pauses, but memory safe",
+   "at": {
+    "x": 640,
+    "y": 0,
+    "z": 300,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "route",
+    "w": 680,
+    "h": 110,
+    "label": "JAVA",
+    "stages": [
+     "JAVA CODE",
+     "BYTECODE",
+     "TRANSLATOR",
+     "CHIP"
+    ],
+    "hot": 2,
+    "marks": [
+     [
+      "GC pauses",
+      "bad"
+     ],
+     [
+      "Memory safe",
+      "good"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "r-want",
+   "type": "gclane",
+   "about": "(creator 1009) the wish: code straight to the chip, fast, no pauses, safe: ?",
+   "at": {
+    "x": 640,
+    "y": 0,
+    "z": 440,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "route",
+    "w": 680,
+    "h": 110,
+    "label": "?",
+    "q": true,
+    "stages": [
+     "YOUR CODE",
+     "MACHINE CODE",
+     "CHIP"
+    ],
+    "marks": [
+     [
+      "Fast",
+      "good"
+     ],
+     [
+      "No pauses",
+      "good"
+     ],
+     [
+      "Memory safe",
+      "good"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "w-cpp",
+   "type": "gclane",
+   "about": "(creator 1018) writing C++: write, build, ship",
+   "at": {
+    "x": -2050,
+    "y": 0,
+    "z": 860,
+    "sc": 1.55,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "route",
+    "w": 900,
+    "h": 100,
+    "label": "C++",
+    "stages": [
+     "WRITE",
+     "BUILD",
+     "SHIP"
+    ],
+    "marks": [
+     [
+      "Ships sooner",
+      "good"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "w-rust",
+   "type": "gclane",
+   "about": "(creator 1018) writing Rust: three refused builds and fixes before it ships",
+   "at": {
+    "x": -2050,
+    "y": 0,
+    "z": 1040,
+    "sc": 1.55,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "route",
+    "w": 900,
+    "h": 100,
+    "label": "RUST",
+    "stages": [
+     "WRITE",
+     "REFUSED",
+     "FIX",
+     "REFUSED",
+     "FIX",
+     "SHIP"
+    ],
+    "hot": -1,
+    "marks": [
+     [
+      "More time up front",
+      "bad"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "os-0",
+   "type": "callout",
+   "about": "(creator 1020) a system that now writes its most sensitive parts in Rust",
+   "at": {
+    "x": -1960,
+    "y": 30,
+    "z": 880,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "android-logo",
+    "lw": 1,
+    "word": "Android",
+    "sub": "+ Rust",
+    "w": 220,
+    "d": 44,
+    "px": 46,
+    "to": [
+     0,
+     -30,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "os-1",
+   "type": "callout",
+   "about": "(creator 1020) a system that now writes its most sensitive parts in Rust",
+   "at": {
+    "x": -1700,
+    "y": 30,
+    "z": 880,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "linux-logo",
+    "lw": 1,
+    "word": "Linux",
+    "sub": "+ Rust",
+    "w": 220,
+    "d": 44,
+    "px": 46,
+    "to": [
+     0,
+     -30,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "os-2",
+   "type": "callout",
+   "about": "(creator 1020) a system that now writes its most sensitive parts in Rust",
+   "at": {
+    "x": -1440,
+    "y": 30,
+    "z": 880,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "windows-logo",
+    "lw": 3.6,
+    "word": "",
+    "sub": "+ Rust",
+    "w": 220,
+    "d": 44,
+    "px": 46,
+    "to": [
+     0,
+     -30,
+     -1
+    ]
+   }
+  }
+ ],
+ "transition": {
+  "kind": "cut",
+  "length": 0
+ },
  "clips": {
   "$scenes": [
-   {"scene":"two-at-once","at":0,"file":"clips/01-two-at-once.jsonl"},
-   {"scene":"one-owner","at":24.762,"file":"clips/02-one-owner.jsonl"},
-   {"scene":"readers-or-writer","at":53.129,"file":"clips/03-readers-or-writer.jsonl"},
-   {"scene":"the-examiner","at":72.445,"file":"clips/04-the-examiner.jsonl"}
+   {
+    "scene": "two-at-once",
+    "at": 0,
+    "file": "clips/01-two-at-once.jsonl"
+   },
+   {
+    "scene": "one-owner",
+    "at": 24.762,
+    "file": "clips/02-one-owner.jsonl"
+   },
+   {
+    "scene": "readers-or-writer",
+    "at": 53.129,
+    "file": "clips/03-readers-or-writer.jsonl"
+   },
+   {
+    "scene": "the-examiner",
+    "at": 72.445,
+    "file": "clips/04-the-examiner.jsonl"
+   }
   ]
  },
  "carry": {
   "from": "bytecode@managed",
-  "ids": ["tower","phone","mg-card","memcore","gates","cpu2","compiler","same","stencil","lists","dc","dev-chrome","dev-unreal","dev-yt","lid-arm","lid-x86","bc","heap","heap2","jcard","swcard","gocard","tasks","req"],
+  "ids": [
+   "tower",
+   "phone",
+   "mg-card",
+   "memcore",
+   "gates",
+   "cpu2",
+   "compiler",
+   "same",
+   "stencil",
+   "lists",
+   "dc",
+   "dev-chrome",
+   "dev-unreal",
+   "dev-yt",
+   "lid-arm",
+   "lid-x86",
+   "bc",
+   "heap",
+   "heap2",
+   "jcard",
+   "swcard",
+   "gocard",
+   "tasks",
+   "req"
+  ],
   "params": {
-   "lid-arm": {"coreCols":["#ff6a3d","#2350d6","#ff6a3d","#ff6a3d"],"coreNames":["CORE 1","CORE 2","CORE 3","CORE 4"]}
+   "lid-arm": {
+    "coreCols": [
+     "#ff6a3d",
+     "#2350d6",
+     "#ff6a3d",
+     "#ff6a3d"
+    ],
+    "coreNames": [
+     "CORE 1",
+     "CORE 2",
+     "CORE 3",
+     "CORE 4"
+    ]
+   }
   }
  },
  "made": "by hand: chapter 6 (Rust) as one shot from chapter 5's last frame: the runtime goes dark, two cores race on a time line, the Rust desk (ownership, borrows, lifetimes, builds), the race, Android's bars (2026-11-16)"

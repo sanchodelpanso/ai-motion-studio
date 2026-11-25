@@ -41,11 +41,30 @@ function __glServer(c, W, H, s, p) {
     c.strokeStyle = __glK.INK; c.lineWidth = 1.4; c.beginPath(); c.moveTo(gx + ms / 2, yT - 8); c.lineTo(gx + ms / 2, yT - 20); c.stroke();
     txt(c, 'GC PAUSE  1 MS', gx + ms / 2, yT - 31, 16, { font: 'cond', weight: 800, col: __glK.INK, align: 'center', base: 'middle', track: .08 }); c.restore(); }
 }
-function __glDraw(p) { return (c, W, H, s) => { s = s || {}; (String(p.mode) === 'server' ? __glServer : __glProgram)(c, W, H, s, p); }; }
+// mode 'route' (creator 1009): one language's way from its code to the chip as boxes with arrows, left to right; the
+// hot stage (the translator) dashed grey; marks at the right end, a green ✓ or red ✗ with a word, each on its own channel
+// step; q: the row is a question (its label a large ?)
+function __glRoute(c, W, H, s, p) {
+  const st = Array.isArray(p.stages) ? p.stages.map(String) : [], mk = Array.isArray(p.marks) ? p.marks : [], b = s.b ?? 1, m = s.m || 0;
+  const x0 = 120, yT = 34, yB = 76, gap = 26, mw = 150, xe = W - 14 - mw, bw = st.length ? (xe - x0 - gap * (st.length - 1)) / st.length : 0;
+  txt(c, String(p.label || ''), 14, (yT + yB) / 2 + 1, p.q ? 40 : 20, { font: 'cond', weight: 800, col: __glK.INK, base: 'middle', track: .06, max: x0 - 20 });
+  st.forEach((t, i) => { const a = __glC(b * st.length - i); if (a <= 0) return; const x = x0 + i * (bw + gap), hot = i === Number(p.hot);
+    c.save(); c.globalAlpha = a;
+    if (i) { c.strokeStyle = __glK.SOFT; c.fillStyle = __glK.SOFT; c.lineWidth = 2; c.beginPath(); c.moveTo(x - gap + 4, (yT + yB) / 2); c.lineTo(x - 8, (yT + yB) / 2); c.stroke(); c.beginPath(); c.moveTo(x - 3, (yT + yB) / 2); c.lineTo(x - 10, (yT + yB) / 2 - 5); c.lineTo(x - 10, (yT + yB) / 2 + 5); c.fill(); }
+    if (hot) { c.setLineDash([5, 4]); c.strokeStyle = '#7d838b'; c.lineWidth = 2; c.beginPath(); c.roundRect(x, yT, bw, yB - yT, 6); c.stroke(); c.setLineDash([]); c.fillStyle = 'rgba(141,146,153,.25)'; c.beginPath(); c.roundRect(x, yT, bw, yB - yT, 6); c.fill(); }
+    else { c.fillStyle = t === 'CHIP' ? P.ink : /REFUSED/.test(t) ? '#f3d9d2' : '#e4dccb'; c.beginPath(); c.roundRect(x, yT, bw, yB - yT, 6); c.fill(); }
+    txt(c, t, x + bw / 2, (yT + yB) / 2 + 1, 15, { font: 'cond', weight: 800, col: t === 'CHIP' ? '#f2efe8' : hot ? '#5d636b' : /REFUSED/.test(t) ? P.wrong : __glK.INK, align: 'center', base: 'middle', track: .06, max: bw - 10 });
+    c.restore(); });
+  mk.forEach(([t, tone], i) => { const a = __glC(m - i); if (a <= 0) return; const y = mk.length > 1 ? yT + 4 + i * ((yB - yT - 8) / (mk.length - 1)) : (yT + yB) / 2, good = tone !== 'bad', col = good ? '#2f9e62' : P.wrong;
+    c.save(); c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = 3.2; c.lineCap = 'round'; c.beginPath();
+    const gx = xe + 16; if (good) { c.moveTo(gx, y); c.lineTo(gx + 5, y + 5); c.lineTo(gx + 14, y - 6); } else { c.moveTo(gx + 1, y - 6); c.lineTo(gx + 12, y + 5); c.moveTo(gx + 12, y - 6); c.lineTo(gx + 1, y + 5); } c.stroke();
+    txt(c, String(t).toUpperCase(), gx + 22, y + 1, 15, { font: 'cond', weight: 800, col, base: 'middle', track: .06, max: mw - 30 }); c.restore(); });
+}
+function __glDraw(p) { return (c, W, H, s) => { s = s || {}; (String(p.mode) === 'server' ? __glServer : String(p.mode) === 'route' ? __glRoute : __glProgram)(c, W, H, s, p); }; }
 function build(p) {
   const g = new THREE.Group(), U = {};
   const stand = new THREE.Group(); stand.rotation.x = p.flat === false ? Math.PI / 2 : 0; g.add(stand); U.stand = stand; U.flat = p.flat !== false;
-  const cd = card(__glW, __glH, __glDraw(p), { t: 2.4, col: __glK.CARD, side: __glK.SIDE, r: 5, ppu: 6, state: {} });
+  const cd = card(Number(p.w) || __glW, Number(p.h) || __glH, __glDraw(p), { t: 2.4, col: __glK.CARD, side: __glK.SIDE, r: 5, ppu: 6, state: {} });
   stand.add(cd); U.print = cd.userData.print;
   g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } });
   g.userData = U;
@@ -55,5 +74,5 @@ function update(g, p, ch) {
   const U = g.userData, on = __glE(ch.on ?? 1);
   g.visible = on > .002;
   U.stand.position.y = U.flat ? 0 : -40 * (1 - on); U.stand.scale.setScalar(Math.max(.001, .6 + .4 * on));
-  reink(U.print, { t: Math.round((ch.run ?? 0) * 60) / 60, b: Math.round(__glC(ch.build ?? 1) * 40) / 40, g: Math.round(__glC(ch.gc ?? 0) * 20) / 20 });
+  reink(U.print, { m: Math.round(Math.max(0, ch.mark ?? 0) * 20) / 20, t: Math.round((ch.run ?? 0) * 60) / 60, b: Math.round(__glC(ch.build ?? 1) * 40) / 40, g: Math.round(__glC(ch.gc ?? 0) * 20) / 20 });
 }

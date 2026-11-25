@@ -49,17 +49,10 @@
 {"id":"tasks-go-0","target":"tasks","verb":"drive","channel":"go","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"req-on-0","target":"req","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"mg-off","target":"mg-card","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"two-at-once","part":"p2401","word":2,"said":"if","at":0.231},"length":1,"ease":"eio","by":"hand"}
-{"id":"cam-rt","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1230,0,1560,0,60,3000,14],"eio"]],"start":{"scene":"two-at-once","part":"p2401","word":2,"said":"if","at":0.231},"length":2.6,"by":"hand"}
-{"id":"bc-off","target":"bc","verb":"drive","channel":"off","from":0,"to":0,"start":{"scene":"two-at-once","part":"p2401","word":11,"said":"no","at":2.914},"length":1.2,"ease":"eio","by":"hand","about":"(creator 969) no strike: the runtime goes wireframe instead (wf-bc starts with this)"}
-{"id":"heap-sweep2","target":"heap","verb":"drive","channel":"sweep2","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":17,"said":"no","at":4.576},"length":1.1,"ease":"eio","by":"hand"}
-{"id":"j-pause","target":"jcard","verb":"drive","channel":"pause","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":18,"said":"pauses,","at":4.697},"length":0.3,"ease":"eio","by":"hand"}
-{"id":"j-unpause","target":"jcard","verb":"drive","channel":"pause","from":1,"to":0,"start":{"scene":"two-at-once","part":"p2401","word":19,"said":"yet","at":5.177},"length":0.3,"ease":"eio","by":"hand"}
-{"id":"heap-dark","target":"heap","verb":"drive","channel":"dark","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":19,"said":"yet","at":5.177},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"cam-lid","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1200,0,960,0,55,1500,14],"eio"]],"start":{"scene":"two-at-once","part":"p2401","word":21,"said":"still","at":5.538},"length":1.6,"by":"hand"}
-{"id":"arm-core1","target":"lid-arm","verb":"drive","channel":"cores","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":24,"said":"safety?","at":6.92},"length":0.9,"ease":"eio","by":"hand"}
-{"id":"arm-core2","target":"lid-arm","verb":"drive","channel":"cores","from":1,"to":2,"start":{"scene":"two-at-once","part":"p2402","word":5,"said":"two","at":10.285},"length":0.9,"ease":"eio","by":"hand"}
-{"id":"race-link","target":"race","verb":"drive","channel":"link","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2402","word":7,"said":"cores","at":11.126},"length":1.8,"ease":"eio","by":"hand"}
-{"id":"cam-lanes","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1400,0,445,0,60,1900,14],"eio"]],"start":{"scene":"two-at-once","part":"p2402","word":8,"said":"update","at":11.627},"length":1.6,"by":"hand"}
+{"id":"cam-lid","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1200,40,880,0,64,1700,14],"eio"]],"start":{"scene":"two-at-once","part":"p2402","word":1,"said":"Moreover,","lead":0.05,"by":"hand"},"length":1.6,"by":"hand"}
+{"id":"arm-core1","target":"lid-arm","verb":"drive","channel":"cores","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2402","word":6,"said":"processor","lead":0.1,"by":"hand"},"length":0.9,"ease":"eio","by":"hand"}
+{"id":"arm-core2","target":"lid-arm","verb":"drive","channel":"cores","from":1,"to":2,"start":{"scene":"two-at-once","part":"p2402","word":7,"said":"cores","lead":0.1,"by":"hand"},"length":0.9,"ease":"eio","by":"hand"}
+{"id":"cam-lanes","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1200,40,905,0,66,1950,14],"eio"]],"start":{"scene":"two-at-once","part":"p2402","word":8,"said":"update","at":11.627},"length":1.6,"by":"hand","about":"(creator 1010) stays on the chip: the race on top of it, above its cores"}
 {"id":"race-on","target":"race","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2402","word":10,"said":"like","at":12.108},"length":1,"ease":"eio","by":"hand"}
 {"id":"race-dots","target":"race","verb":"drive","channel":"dots","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2402","word":14,"said":"exact","at":13.009},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"race-read","target":"race","verb":"drive","channel":"read","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2402","word":18,"said":"read","at":14.592},"length":1.2,"ease":"eio","by":"hand"}
@@ -68,15 +61,12 @@
 {"id":"race-w2","target":"race","verb":"drive","channel":"write","from":1,"to":2,"start":{"after":"race-w1","gap":0.1},"length":0.9,"ease":"eio","by":"hand"}
 {"id":"race-lost","target":"race","verb":"drive","channel":"lost","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2403","word":4,"said":"one","at":20.603},"length":1,"ease":"eio","by":"hand"}
 {"id":"t-race","target":"t-race","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2404","word":2,"said":"data","at":22.73},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"cam-rust","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-2050,0,330,0,62,2450,14],"eio"]],"start":{"scene":"two-at-once","part":"p2404","word":3,"said":"race.","at":23.355},"length":2.1,"by":"hand"}
+{"id":"cam-rust","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-2050,0,330,0,62,2450,14],"eio"]],"start":{"with":"t-race","offset":0.5},"length":1.6,"by":"hand","about":"(creator 1011) arrives as \"Rust,\" is said"}
 {"id":"t-race-off","target":"t-race","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"one-owner","part":"p2501","word":0,"said":"Rust,","at":24.732},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"heap-alt41","target":"heap","verb":"drive","channel":"freshAlt","from":1,"to":1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"rtz-0","target":"rt-zone","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"rtz-x0","target":"rt-zone","verb":"drive","channel":"cross","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
-{"id":"rtz-on","target":"rt-zone","verb":"drive","channel":"on","from":0,"to":0,"start":{"scene":"two-at-once","part":"p2401","word":11,"said":"no","at":2.914},"length":0.9,"ease":"eio","by":"hand","about":"(creator 969) the red dashed zone is replaced by the runtime and heap going wireframe"}
-{"id":"rtz-off","target":"rt-zone","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"two-at-once","part":"p2401","word":21,"said":"still","at":5.538},"length":0.6,"by":"hand"}
 {"id":"ow-hide-memcore","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.05},"length":0.7,"by":"hand"}
-{"id":"race-hide-x86","target":"lid-x86","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"race-link"},"length":0.8,"by":"hand"}
 {"id":"gate-hide","target":"gate","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.02},"length":0.02,"by":"hand"}
 {"id":"pl-x","target":"tower","verb":"drive","channel":"pullX","from":55,"to":55,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":3,"to":3,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
@@ -89,7 +79,42 @@
 {"id":"race-light","target":"race","verb":"drive","channel":"dark","from":1,"to":0,"start":{"with":"cam-rust","offset":0.3},"length":1.4,"ease":"eio","by":"hand"}
 {"id":"wf-0-bc","target":"bc","verb":"drive","channel":"wireframe","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"wf-0-heap","target":"heap","verb":"drive","channel":"wireframe","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
-{"id":"wf-bc","target":"bc","verb":"drive","channel":"wireframe","from":0,"to":1,"start":{"with":"bc-off"},"length":1.1,"ease":"eio","by":"hand","about":"(creator 969) 'no runtime translating your code': the runtime is there only as a wireframe"}
-{"id":"wf-heap","target":"heap","verb":"drive","channel":"wireframe","from":0,"to":1,"start":{"with":"heap-sweep2"},"length":1.1,"ease":"eio","by":"hand","about":"(creator 969) 'and no pauses': the collector's heap is there only as a wireframe"}
-{"id":"wf-bc-back","target":"bc","verb":"drive","channel":"wireframe","from":1,"to":0,"start":{"with":"cam-lid","offset":1.2},"length":0.5,"ease":"eio","by":"hand","about":"solid again off camera (later chapters use it)"}
-{"id":"wf-heap-back","target":"heap","verb":"drive","channel":"wireframe","from":1,"to":0,"start":{"with":"cam-lid","offset":1.2},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb6-0-on-r-cpp","target":"r-cpp","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6-0-b-r-cpp","target":"r-cpp","verb":"drive","channel":"build","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6-0-m-r-cpp","target":"r-cpp","verb":"drive","channel":"mark","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6-0-on-r-java","target":"r-java","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6-0-b-r-java","target":"r-java","verb":"drive","channel":"build","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6-0-m-r-java","target":"r-java","verb":"drive","channel":"mark","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6-0-on-r-want","target":"r-want","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6-0-b-r-want","target":"r-want","verb":"drive","channel":"build","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6-0-m-r-want","target":"r-want","verb":"drive","channel":"mark","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6-hide-bc","target":"bc","verb":"keys","channel":"at.a","keys":[[0,0],[1,0]],"start":{"at":0},"length":0.02,"by":"hand","about":"(creator 1009) the Java chapter's props stay gone"}
+{"id":"rb6-hide-heap","target":"heap","verb":"keys","channel":"at.a","keys":[[0,0],[1,0]],"start":{"at":0},"length":0.02,"by":"hand","about":"(creator 1009) the Java chapter's props stay gone"}
+{"id":"rb6-hide-jcard","target":"jcard","verb":"keys","channel":"at.a","keys":[[0,0],[1,0]],"start":{"at":0},"length":0.02,"by":"hand","about":"(creator 1009) the Java chapter's props stay gone"}
+{"id":"rb6-hide-heap2","target":"heap2","verb":"keys","channel":"at.a","keys":[[0,0],[1,0]],"start":{"at":0},"length":0.02,"by":"hand","about":"(creator 1009) the Java chapter's props stay gone"}
+{"id":"rb6-hide-swcard","target":"swcard","verb":"keys","channel":"at.a","keys":[[0,0],[1,0]],"start":{"at":0},"length":0.02,"by":"hand","about":"(creator 1009) the Java chapter's props stay gone"}
+{"id":"rb6-cam-route","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[640,0,300,0,64,1750,14],"eio"]],"start":{"at":0.25},"length":1.9,"by":"hand","about":"(creator 1009) three ways from code to the chip"}
+{"id":"rb6-cpp-on","target":"r-cpp","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":6,"said":"raw","lead":0.1,"by":"hand"},"length":0.5,"ease":"eio","by":"hand","about":"(creator 1009) the raw speed of C++: code straight to the chip"}
+{"id":"rb6-cpp-b","target":"r-cpp","verb":"drive","channel":"build","from":0,"to":1,"start":{"with":"rb6-cpp-on","offset":0.1},"length":0.9,"ease":"linear","by":"hand"}
+{"id":"rb6-cpp-m1","target":"r-cpp","verb":"drive","channel":"mark","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":9,"said":"C++,","lead":0.1,"by":"hand"},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"rb6-java-on","target":"r-java","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":12,"said":"translator","lead":0.2,"by":"hand"},"length":0.5,"ease":"eio","by":"hand","about":"(creator 1009) the translator between your code and the chip"}
+{"id":"rb6-java-b","target":"r-java","verb":"drive","channel":"build","from":0,"to":1,"start":{"with":"rb6-java-on","offset":0.1},"length":1.1,"ease":"linear","by":"hand"}
+{"id":"rb6-java-m1","target":"r-java","verb":"drive","channel":"mark","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":21,"said":"pauses,","lead":0.1,"by":"hand"},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"rb6-want-on","target":"r-want","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2401","word":22,"said":"yet","lead":0.15,"by":"hand"},"length":0.5,"ease":"eio","by":"hand","about":"(creator 1009) what you want: all three at once"}
+{"id":"rb6-want-b","target":"r-want","verb":"drive","channel":"build","from":0,"to":1,"start":{"with":"rb6-want-on","offset":0.05},"length":0.7,"ease":"linear","by":"hand"}
+{"id":"rb6-want-m","target":"r-want","verb":"drive","channel":"mark","from":0,"to":3,"start":{"scene":"two-at-once","part":"p2401","word":24,"said":"still","lead":0.1,"by":"hand"},"length":0.9,"ease":"linear","by":"hand"}
+{"id":"rb6-java-m2","target":"r-java","verb":"drive","channel":"mark","from":1,"to":2,"start":{"scene":"two-at-once","part":"p2401","word":26,"said":"memory","lead":0.05,"by":"hand"},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"rb6-cpp-m2","target":"r-cpp","verb":"drive","channel":"mark","from":1,"to":2,"start":{"scene":"two-at-once","part":"p2401","word":27,"said":"safety?","lead":0.1,"by":"hand"},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"rb6-cpp-off","target":"r-cpp","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"two-at-once","part":"p2402","word":1,"said":"Moreover,","lead":0.1,"by":"hand"},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb6-java-off","target":"r-java","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"rb6-cpp-off","offset":0},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb6-want-off","target":"r-want","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"rb6-cpp-off","offset":0},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb6-arm-quiet","target":"lid-arm","verb":"drive","channel":"quiet","from":0,"to":1,"start":{"scene":"two-at-once","part":"p2402","word":5,"said":"two","lead":0.1,"by":"hand"},"length":0.6,"ease":"eio","by":"hand","about":"(creator 1010) the chip's name fades: what happens on its cores is what matters"}
+{"id":"rb6e-0-w-cpp","target":"w-cpp","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6e-0-w-rust","target":"w-rust","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6e-0-os-0","target":"os-0","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6e-0-os-1","target":"os-1","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6e-0-os-2","target":"os-2","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6e-0b-w-cpp","target":"w-cpp","verb":"drive","channel":"build","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6e-0m-w-cpp","target":"w-cpp","verb":"drive","channel":"mark","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6e-0b-w-rust","target":"w-rust","verb":"drive","channel":"build","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb6e-0m-w-rust","target":"w-rust","verb":"drive","channel":"mark","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}

@@ -9,7 +9,7 @@
   "mode": {
    "kind": "text",
    "default": "program",
-   "about": "program | server"
+   "about": "program | server | route"
   },
   "gcs": {
    "kind": "list",
@@ -35,6 +35,34 @@
    "kind": "text",
    "default": "",
    "about": "program mode: a name over the first GC stretch when it is too narrow to hold GC (GC < 1 MS)"
+  },
+  "stages": {
+   "kind": "list",
+   "default": [],
+   "about": "route mode: the boxes from code to chip"
+  },
+  "marks": {
+   "kind": "list",
+   "default": [],
+   "about": "route mode: [[word, good|bad], \u2026] at the right end"
+  },
+  "hot": {
+   "kind": "number",
+   "default": -1,
+   "about": "route mode: the stage drawn as the translator (dashed grey)"
+  },
+  "q": {
+   "kind": "bool",
+   "default": false,
+   "about": "route mode: the label set large (a ?)"
+  },
+  "w": {
+   "kind": "number",
+   "default": 440
+  },
+  "h": {
+   "kind": "number",
+   "default": 120
   }
  },
  "channels": {
@@ -57,6 +85,11 @@
    "kind": "progress",
    "default": 0,
    "about": "server mode: 0 \u2192 1 the 1 ms GC sliver and its name appear inside the wait"
+  },
+  "mark": {
+   "kind": "number",
+   "default": 0,
+   "about": "route mode: 0 \u2192 N the marks appear in turn"
   }
  },
  "code": {
