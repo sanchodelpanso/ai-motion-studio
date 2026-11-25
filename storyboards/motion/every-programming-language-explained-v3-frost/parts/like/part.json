@@ -1,0 +1,13 @@
+{
+ "$name": "like",
+ "about": "The like: one small orange dot of light with a paper-white ring; grey when the like is lost.",
+ "size": [6,6],
+ "params": {"r":{"kind":"number","default":2.4,"about":"its radius"}},
+ "channels": {
+  "on": {"kind":"number","default":1,"about":"grown in, 0 → 1"},
+  "lost": {"kind":"number","default":0,"about":"over 0.5 grey: a lost like"},
+  "ring": {"kind":"number","default":0,"about":"a pulse: an orange ring opening and fading, once per whole number"}
+ },
+ "code": {"file":"parts/like/like.js"},
+ "made": {"by":"hand","at":1794476926164}
+}

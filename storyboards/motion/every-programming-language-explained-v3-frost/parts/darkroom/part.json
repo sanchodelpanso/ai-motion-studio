@@ -1,0 +1,14 @@
+{
+ "$name": "darkroom",
+ "about": "(style review 2026-11-23, trial) the dark room for a key moment: a wide charcoal floor laid just over the paper that fades in and out, so a scene inside a shot can turn dark and back with no cut; the parts, cards and the coral stay as they are, and the black parts sit a shade darker than the floor.",
+ "size": [600,600],
+ "params": {
+  "col": {"kind":"text","default":"#2e3138","about":"the floor's charcoal (a shade lighter than the board, so black parts still read on it)"},
+  "w": {"kind":"number","default":30000,"about":"how wide, mm (well past any frame)"}
+ },
+ "channels": {
+  "dark": {"kind":"progress","default":0,"about":"0 → 1 the charcoal floor fades in over the paper; 1 → 0 the paper comes back"}
+ },
+ "code": {"file":"parts/darkroom/darkroom.js"},
+ "made": {"by":"hand","at":1795392000000}
+}

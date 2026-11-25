@@ -1,0 +1,56 @@
+{
+ "$name": "silicon",
+ "about": "The processor's silicon as a detail view on the paper: six CPU cores (Core 1 and Core 2 readable datapaths: eight INPUT cells, slots A and B, ADD, SUBTRACT, RESULT), a cache band, and the GPU, a block of tiny identical cores.",
+ "size": [220,160],
+ "params": {
+  "patterns": {"kind":"list","default":["10110010","10011010"],"about":"Core 1's input patterns, one per pat value"},
+  "from": {
+   "kind": "list",
+   "default": [],
+   "about": "the small die in the chip, [x, y, z] from the silicon's middle (for the projection lines)"
+  },
+  "home": {
+   "kind": "list",
+   "default": [],
+   "about": "where the silicon lies when drawn out [x, y, z] (from is measured from there)"
+  }
+ },
+ "channels": {
+  "pat": {"kind":"number","default":0,"about":"which pattern Core 1's cells show"},
+  "cells": {"kind":"number","default":1,"about":"Core 1's cells set (over 0.5)"},
+  "path": {"kind":"number","default":0,"about":"Core 1's lit path, 0 → 3 sections: cells → slots → the op → RESULT"},
+  "op": {"kind":"number","default":0,"about":"0 ADD, 1 SUBTRACT"},
+  "a": {"kind":"number","default":-1,"about":"the number in slot A (-1 none)"},
+  "b": {"kind":"number","default":-1,"about":"the number in slot B"},
+  "res": {"kind":"number","default":-1,"about":"the number in RESULT"},
+  "pat2": {"kind":"number","default":0,"about":"Core 2's pattern"},
+  "cells2": {"kind":"number","default":0,"about":"Core 2's cells set"},
+  "path2": {"kind":"number","default":0,"about":"Core 2's lit path"},
+  "op2": {"kind":"number","default":0,"about":"Core 2's op"},
+  "a2": {"kind":"number","default":-1,"about":"Core 2's A"},
+  "b2": {"kind":"number","default":-1,"about":"Core 2's B"},
+  "res2": {"kind":"number","default":-1,"about":"Core 2's RESULT"},
+  "tint1": {"kind":"number","default":0,"about":"Core 1 tinted orange"},
+  "tint2": {"kind":"number","default":0,"about":"Core 2 tinted blue"},
+  "focus": {"kind":"number","default":0,"about":"all but Core 1 dimmed"},
+  "names": {"kind":"number","default":0,"about":"CORE 1 / CORE 2 printed (over 0.5)"},
+  "labels": {"kind":"number","default":1,"about":"Core 1's five labels (over 0.5)"},
+  "labels2": {"kind":"number","default":0,"about":"Core 2's labels"},
+  "dash": {"kind":"number","default":0,"about":"Core 1's RESULT a red dash (over 0.5)"},
+  "dash2": {"kind":"number","default":0,"about":"Core 2's RESULT a red dash"},
+  "gpu": {"kind":"number","default":0,"about":"the GPU's tiny cores light in a wave from the left, 0 → 1"},
+  "faint": {"kind":"number","default":0,"about":"the GPU block takes a faint light, 0 → 1"},
+  "pair": {"kind":"number","default":0,"about":"over 0.5 two tiny cores that tried to wait on each other, grey"},
+  "stamp": {"kind":"number","default":0,"about":"all the tiny cores lit at once (over 0.5)"},
+  "ok": {"kind":"number","default":0,"about":"lit tiny cores green (over 0.5)"},
+  "gpuName": {"kind":"number","default":0,"about":"the GPU callout (over 0.5)"},
+  "proj": {"kind":"number","default":0,"about":"the projection lines from the chip, 0 → 1"},
+  "flat": {
+   "kind": "number",
+   "default": 0,
+   "about": "3D → flat: the solid die sinks into the paper while its blueprint drawing comes up through it (Core 1 a live datapath schematic driven by the same channels), 0 → 1; pair it with the camera going square-on"
+  }
+ },
+ "code": {"file":"parts/silicon/silicon.js"},
+ "made": {"by":"hand","at":1794963688374}
+}

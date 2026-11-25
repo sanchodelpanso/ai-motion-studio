@@ -1,0 +1,9 @@
+{
+ "$name": "gauge",
+ "code": {"file":"parts/gauge/gauge.js"},
+ "made": {"by":"hand","at":1794481549367},
+ "about": "A two-bar gauge: PROGRAM, and PROGRAM + RUNTIME at about twice its height.",
+ "size": [70,110],
+ "params": {},
+ "channels": {"grow":{"kind":"number","default":1,"about":"the bars rise, 0 → 1"}}
+}

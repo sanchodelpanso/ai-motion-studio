@@ -1,0 +1,19 @@
+{
+ "$name": "rustgate",
+ "about": "Chapter 6's Rust gate, CHECK (scenes 25–27): the compiler's check as a gate on the paper between the Rust card and the memory, two graphite posts and a crossbar with CHECK and a status lamp; a shutter drops to refuse a program; a program slip rides in from the card's side; passed, its machine cells ride out the far side and settle in a row, THE SAME CELLS AS C++.",
+ "size": [220,240],
+ "params": {},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the gate rises out of the paper"},
+  "shut": {"kind":"progress","default":0,"about":"0 → 1 the shutter drops between the posts (1 → 0 lifts)"},
+  "tone": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 neutral, 1 red (refused), 2 green (passed): the lamp and the shutter's face"
+  },
+  "slip": {"kind":"progress","default":0,"about":"0 → 1 the program slip rides in (stops at a shut shutter)"},
+  "out": {"kind":"progress","default":0,"about":"0 → 1 the machine cells ride out the far side and settle, labelled"}
+ },
+ "code": {"file":"parts/rustgate/rustgate.js"},
+ "made": {"by":"hand","at":1794963684811}
+}

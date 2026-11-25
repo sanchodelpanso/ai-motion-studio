@@ -1,0 +1,30 @@
+{
+ "$name": "jit",
+ "about": "The hot spot compiled (2026-11-16 rebuild, chapter 7): a speed dial lying on the paper (SLOW to FAST, its needle swinging up) and a row of eight machine cells stamped in one after another, MACHINE CODE under them. A gold trace from the hot line on the code card feeds the strip; each later run pulses through its cells.",
+ "size": [300,100],
+ "params": {
+  "bits": {"kind":"text","default":"10110010"},
+  "feed": {
+   "kind": "list",
+   "default": [[200,120],[200,15]],
+   "about": "the gold trace from the hot line to the strip, [[x, z], …] from the node"
+  }
+ },
+ "channels": {
+  "on": {"kind":"progress","default":1},
+  "stamp": {"kind":"progress","default":0,"about":"0 → 1 the cells drop in"},
+  "speed": {"kind":"progress","default":0,"about":"0 → 1 the needle swings from SLOW to FAST"},
+  "feed": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the trace draws from the hot line and a signal runs it into the strip"
+  },
+  "runs": {
+   "kind": "number",
+   "default": 0,
+   "about": "each whole run (0 → 1, 1 → 2 …) a pulse passes through the cells: the line running as machine code"
+  }
+ },
+ "code": {"file":"parts/jit/jit.js"},
+ "made": {"by":"hand","at":1794963675545}
+}

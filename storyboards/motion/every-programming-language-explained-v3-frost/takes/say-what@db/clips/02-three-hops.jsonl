@@ -1,0 +1,79 @@
+{"id":"cam-plan","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[729,0,-690,0,89,3350,14],"eio"]],"start":{"scene":"three-hops","part":"p3304","word":1,"said":"database","at":27.264},"length":1.9,"by":"hand"}
+{"id":"db-name-off","target":"db","verb":"drive","channel":"name","from":1,"to":0,"start":{"scene":"three-hops","part":"p3304","word":2,"said":"engine,","at":27.404},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"db-col-off","target":"db","verb":"drive","channel":"col","from":1,"to":0,"start":{"scene":"three-hops","part":"p3304","word":2,"said":"engine,","at":27.404},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"db-wake","target":"db","verb":"drive","channel":"wake","from":0,"to":1,"start":{"scene":"three-hops","part":"p3304","word":2,"said":"engine,","at":27.404},"length":0.9,"ease":"eio","by":"hand"}
+{"id":"db-h1","target":"db","verb":"drive","channel":"hops","from":0,"to":1,"start":{"scene":"three-hops","part":"p3306","word":1,"said":"hops","at":42.206},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"db-h2","target":"db","verb":"drive","channel":"hops","from":1,"to":2,"start":{"scene":"three-hops","part":"p3306","word":4,"said":"tree","at":42.868},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"db-h3","target":"db","verb":"drive","channel":"hops","from":2,"to":3,"start":{"scene":"three-hops","part":"p3306","word":10,"said":"three","at":44.694},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"db-wait","target":"db","verb":"drive","channel":"wait","from":0,"to":1,"start":{"scene":"three-hops","part":"p3307","word":9,"said":"two","at":48.866},"length":1.2,"ease":"eio","by":"hand"}
+{"id":"db-flash","target":"db","verb":"keys","channel":"row","keys":[[0,1],[0.5,0.25,"eio"],[1,1,"eio"]],"start":{"scene":"three-hops","part":"p3307","word":15,"said":"forty-two,","lead":0},"length":0.9,"by":"hand"}
+{"id":"db-done","target":"db","verb":"drive","channel":"done","from":0,"to":1,"start":{"with":"db-c43","offset":0.45},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"cam-end","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[0.38,[470,60,-430,35,62,3300,14],"eio"],[1,[159,185,-137,75,28,1550,14],"eio"]],"start":{"scene":"three-hops","part":"p3303","word":0,"said":"You","lead":0},"length":2.4,"by":"hand"}
+{"id":"tw-hi6","target":"tower","verb":"drive","channel":"hi","from":4,"to":6,"start":{"scene":"three-hops","part":"p3303","word":1,"said":"described","at":53.599},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"tw-hiA","target":"tower","verb":"drive","channel":"hiA","from":0,"to":1,"start":{"scene":"three-hops","part":"p3303","word":7,"said":"engine","at":55.949},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"sk-on","target":"sql-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"three-hops","part":"p3303","word":1,"said":"described","lead":0},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"sk-g","target":"sql-card","verb":"drive","channel":"gives","from":0,"to":1,"start":{"with":"sk-on","offset":0.6},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"sk-c","target":"sql-card","verb":"drive","channel":"costs","from":0,"to":1,"start":{"scene":"three-hops","part":"p3303","word":6,"said":"the","lead":0},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"db-sort-off","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"sort","from":1,"to":0,"start":{"scene":"three-hops","part":"p3304","word":2,"said":"engine,","at":27.404},"length":0.5}
+{"id":"db-seq","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"seq","from":0,"to":1,"start":{"scene":"three-hops","part":"p3305","word":5,"said":"read","at":35.557},"length":2.2}
+{"id":"cam-wide","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[729,0,-690,0,89,3400,14],"eio"]],"start":{"scene":"three-hops","part":"p3305","word":14,"said":"index,","at":38.661},"length":1.4,"by":"hand"}
+{"id":"db-idx","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"idx","from":0,"to":1,"start":{"scene":"three-hops","part":"p3305","word":14,"said":"index,","at":38.661},"length":2.4}
+{"id":"db-pick","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"pick","from":0,"to":1,"start":{"scene":"three-hops","part":"p3305","word":19,"said":"built","at":40.764},"length":0.6}
+{"id":"cam-hops","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[735,0,-690,0,89,3300,14],"eio"]],"start":{"scene":"three-hops","part":"p3306","word":1,"said":"hops","at":42.206},"length":1.4,"by":"hand"}
+{"id":"db-link","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"link","from":0,"to":1,"start":{"after":"db-h3","gap":0},"length":0.6}
+{"id":"db-lock","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"lock","from":0,"to":1,"start":{"scene":"three-hops","part":"p3307","word":2,"said":"locks","at":46.419},"length":0.8}
+{"id":"db-p1","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"pass","from":0,"to":1,"start":{"scene":"three-hops","part":"p3307","word":13,"said":"both","lead":0},"length":0.75}
+{"id":"db-c42","target":"db","verb":"drive","channel":"count","from":41,"to":42,"start":{"scene":"three-hops","part":"p3307","word":15,"said":"forty-two,","lead":0},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"db-p2","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"pass","from":1,"to":2,"start":{"scene":"three-hops","part":"p3307","word":15,"said":"forty-two,","lead":-0.35},"length":0.45}
+{"id":"db-c43","target":"db","verb":"drive","channel":"count","from":42,"to":43,"start":{"scene":"three-hops","part":"p3307","word":16,"said":"forty-three.","lead":0},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"db-row-found","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"row","from":0,"to":1,"start":{"after":"db-link","gap":0},"length":0.3}
+{"id":"db-top-off","target":"db","verb":"drive","channel":"top","from":1,"to":0,"start":{"scene":"say-what","part":"p3208","word":13,"said":"line.","lead":0.3},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"cw-back-memcore","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-gates","target":"gates","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-cpu2","target":"cpu2","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-compiler","target":"compiler","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-same","target":"same","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-stencil","target":"stencil","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-lists","target":"lists","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-dev-yt","target":"dev-yt","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-lid-arm","target":"lid-arm","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-lid-x86","target":"lid-x86","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-bc","target":"bc","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-heap","target":"heap","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-heap2","target":"heap2","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-jcard","target":"jcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-swcard","target":"swcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-gocard","target":"gocard","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-tasks","target":"tasks","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-req","target":"req","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-race","target":"race","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-rcard","target":"rcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-gate","target":"gate","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-own","target":"own","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-brw","target":"brw","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-life","target":"life","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-blds","target":"blds","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-speed","target":"speed","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-bars","target":"bars","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-jsb1","target":"jsb1","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-jsb2","target":"jsb2","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-jsrc","target":"jsrc","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-tscard","target":"tscard","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-pp","target":"pp","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-pcard","target":"pcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-jit","target":"jit","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-jsq","target":"jsq","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-dev-chrome","target":"dev-chrome","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"cw-back-dev-unreal","target":"dev-unreal","verb":"keys","channel":"at.a","keys":[[0,null],[1,1]],"start":{"after":"cam-end","gap":0.15},"length":0.02,"by":"hand"}
+{"id":"pl-end-at","target":"tower","verb":"drive","channel":"pullAt","from":6,"to":6,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"with":"cam-end"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-end-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"with":"cam-end","offset":1.56},"length":1.1,"ease":"eio","by":"hand"}
+{"id":"rb8e-off-sqlcard","target":"sqlcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-end","offset":0.2},"length":0.8,"by":"hand","about":"(creator 1043) the SQL props leave as the camera returns to the stack"}
+{"id":"rb8e-off-db","target":"db","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-end","offset":0.2},"length":0.8,"by":"hand","about":"(creator 1043) the SQL props leave as the camera returns to the stack"}
+{"id":"rb8e-off-cloop","target":"cloop","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-end","offset":0.2},"length":0.8,"by":"hand","about":"(creator 1043) the SQL props leave as the camera returns to the stack"}
+{"id":"tower-away8","target":"tower","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"say-what","part":"p3206","word":1,"said":"language","lead":0.3},"length":0.6,"by":"hand","about":"(comments 1087, 1092) the stack leaves while the camera is on the database: nothing of it at the frame's edge"}
+{"id":"tower-back8","target":"tower","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"cam-end","offset":0},"length":0.8,"by":"hand"}
+{"id":"phone-away8","target":"phone","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"say-what","part":"p3206","word":1,"said":"language","lead":0.3},"length":0.6,"by":"hand","about":"(comments 1087, 1092) the stack leaves while the camera is on the database: nothing of it at the frame's edge"}
+{"id":"phone-back8","target":"phone","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"cam-end","offset":0},"length":0.8,"by":"hand"}
+{"id":"db-task","target":"db","verb":"drive","channel":"task","from":0,"to":1,"start":{"scene":"three-hops","part":"p3304","word":7,"said":"figures","lead":0},"length":0.5,"ease":"eio","by":"hand","about":"(review) the engine's job written on it as the voice says it"}
+{"id":"db-opts","target":"db","verb":"drive","channel":"opts","from":0,"to":1,"start":{"scene":"three-hops","part":"p3305","word":3,"said":"two","lead":0},"length":0.6,"ease":"eio","by":"hand","about":"(review) both options in on \"two options\""}

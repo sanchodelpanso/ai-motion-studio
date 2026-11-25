@@ -1,0 +1,20 @@
+{
+ "$name": "brainstorm-a-one-lap-per-instruction",
+ "scene": "in-memory",
+ "title": "Brainstorm A · One lap per instruction",
+ "at": 10,
+ "seq": {
+  "scene": "in-memory",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[-22,0,-2,35,50,1800,14]}},
+   {"id":"cpu","type":"cpuidea","about":"cpu","params":{"idea":"loop","ihot":1,"dhot":-1,"pc":101,"op":"ADD","stage":2,"res":"42","rhot":1,"wires":{"addr":"soft","fetch":"soft","ctrlA":"soft","ctrlR":"soft","opnd":"lit"},"dotAt":[60,71]},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1794573648574,
+ "oneoffs": [
+  {"type":"cpuidea","about":"Core 1 at architecture level for chapter 2 brainstorms: memory split into an INSTRUCTIONS block and a DATA block, program counter, control unit, registers, ALU, wires on the paper; idea loop | buses | drum.","size":[420,280],"params":{"idea":{"kind":"text","default":"loop"}}}
+ ]
+}

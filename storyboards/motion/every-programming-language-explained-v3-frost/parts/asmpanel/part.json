@@ -1,0 +1,30 @@
+{
+ "$name": "asmpanel",
+ "about": "Scene 7's assembler: a small board of the video's black PCB kit with one panel built like the CPU's (pockets cut into it): WORD, where the line read off the coding sheet lands on a tape, and the table it looks the word up in (LOAD ●○, ADD ●●, STORE ○●, JUMP ○○, the decoder's own table), the word's row ringed when found. Gold traces from its reading edge (the sheet lies against its left edge) into WORD, from WORD into the table, and out across the paper to where the cells are written. Words in, cells out, along one straight line.",
+ "size": [320,180],
+ "params": {
+  "word": {"kind":"text","default":"ADD R1 1","about":"the line it reads"},
+  "op": {"kind":"number","default":1,"about":"its row in the table: 0 LOAD, 1 ADD, 2 STORE, 3 JUMP"},
+  "to": {
+   "kind": "list",
+   "default": [200,0,-15],
+   "about": "where the out trace ends, [x, y, z] from its middle (the memory plate's edge at the row written)"
+  }
+ },
+ "channels": {
+  "rise": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 it grows up in place (as the CPU's diagram does in scene 5); 1 → 0 it shrinks away"
+  },
+  "read": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the line rides in from the reading edge and the WORD tape slides to it"
+  },
+  "look": {"kind":"progress","default":0,"about":"0 → 1 it rides from WORD into the table and the word's row rings"},
+  "out": {"kind":"progress","default":0,"about":"0 → 1 the row's cells ride out along the trace to its end"}
+ },
+ "code": {"file":"parts/asmpanel/asmpanel.js"},
+ "made": {"by":"hand","at":1794963661110}
+}

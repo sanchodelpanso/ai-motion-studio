@@ -1,0 +1,38 @@
+{
+ "$name": "rustcard",
+ "about": "Chapter 6's Rust card (scenes 25–27): a white code card left of chapter 2's memory, Rust's logo at its corner, pages of code in large mono (a line of only } is the block's end, a rule across the card). Thin lines from it to the memory: the OWNER tag's orange line to the like's locker, three blue reader lines or one thick orange writer line to the $likes row, a blocked reader stopping short with a red cross. The cleanup step drop(like); stamped on the brace line; a second writer underlined red; error messages red, then green.",
+ "size": [360,270],
+ "params": {
+  "pages": {"kind":"list","default":[],"about":"the pages of code: [[line, …], …]"},
+  "errors": {"kind":"list","default":[],"about":"the error messages shown under the code"},
+  "owner": {
+   "kind": "list",
+   "default": [528,-54],
+   "about": "[x, z] from the node: where the OWNER line ends (the like's locker)"
+  },
+  "row": {
+   "kind": "list",
+   "default": [528,-318],
+   "about": "[x, z] from the node: where the reader and writer lines end (the $likes row)"
+  },
+  "ownLine": {"kind":"number","default":1,"about":"the line the OWNER tag sits at"}
+ },
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the card slides in from the left"},
+  "page": {"kind":"number","default":0,"about":"which page of code (a fraction crossfades to the next)"},
+  "own": {"kind":"progress","default":0,"about":"0 → 1 the OWNER tag, then its line to the locker"},
+  "drop": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the tag slides to the brace line, drop(like); stamped there, the owner's line lets go"
+  },
+  "readers": {"kind":"progress","default":0,"about":"0 → 1 three thin blue lines from lines 0–2 to the $likes row"},
+  "writer": {"kind":"progress","default":0,"about":"0 → 1 one thick orange line from line 0 to the $likes row"},
+  "blocked": {"kind":"progress","default":0,"about":"0 → 1 a blue line from line 1 stops short, a red cross"},
+  "mark": {"kind":"number","default":-1,"about":"a line underlined red with SECOND WRITER beside it (-1 none)"},
+  "errs": {"kind":"number","default":0,"about":"0 → n the error messages appear, red"},
+  "fixed": {"kind":"number","default":0,"about":"0 → n the error messages turn green"}
+ },
+ "code": {"file":"parts/rustcard/rustcard.js"},
+ "made": {"by":"hand","at":1794963683889}
+}

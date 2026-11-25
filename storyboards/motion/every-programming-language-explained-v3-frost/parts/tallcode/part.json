@@ -1,0 +1,13 @@
+{
+ "$name": "tallcode",
+ "about": "Thirty lines of C (2026-11-16 rebuild, chapter 9): a tall card, C's tab, small lines scrolling up as it is read (reading a CSV and counting likes per video), 30 LINES at its foot.",
+ "size": [330,430],
+ "params": {},
+ "channels": {
+  "on": {"kind":"progress","default":1},
+  "scroll": {"kind":"progress","default":0,"about":"0 → 1 the lines scroll by"},
+  "dim": {"kind":"progress","default":0}
+ },
+ "code": {"file":"parts/tallcode/tallcode.js"},
+ "made": {"by":"hand","at":1794963692096}
+}

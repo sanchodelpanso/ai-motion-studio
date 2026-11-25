@@ -1,0 +1,25 @@
+{
+ "$name": "say-what@sql",
+ "scene": "say-what",
+ "span": ["say-what","three-hops"],
+ "length": 42.433,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "look": {"tune":{"ao":0}},
+ "carry": {
+  "from": "ships-as-text@js",
+  "ids": ["memcore","gates","cpu2","compiler","tower","phone","sheet","bc","dc","go","rc","gate","jsb","jq","jc","pp","js-card"]
+ },
+ "clips": {
+  "$scenes": [
+   {"scene":"say-what","at":0,"file":"clips/01-say-what.jsonl"},
+   {"scene":"three-hops","at":27.334,"file":"clips/02-three-hops.jsonl"}
+  ]
+ },
+ "made": "by hand: chapter 8 (SQL) as one shot from the previous chapter's last frame (2026-11-15)",
+ "instances": [
+  {"id":"camera","type":"camera","about":"One camera through chapter 8 (SQL).","at":{"x":0,"y":0},"params":{"orbit":[159,185,-137,75,28,1550,14]}},
+  {"id":"db","type":"sqldb","about":"Scenes 32–33: the rack's sled opened into a table of videos, its planner, the SQL card, the index tree, the latch.","at":{"x":660,"y":0,"z":-120,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"sql-card","type":"stackcard","about":"Scene 33: the SQL floor's card on the stack, as chapter 8 leaves it.","at":{"x":60,"y":235,"z":-260,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"sql-logo","lw":1,"word":"SQL","gives":"Say what, not how","costs":"The engine decides how","w":330,"d":96,"to":[85.3,-110,230],"px":44}}
+ ]
+}

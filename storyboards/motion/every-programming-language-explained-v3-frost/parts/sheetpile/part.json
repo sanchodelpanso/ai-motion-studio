@@ -1,0 +1,15 @@
+{
+ "$name": "sheetpile",
+ "about": "The hand-written pages one like takes (scene 6, 'a few thousand rows'): coding sheets landing one on another into a tall untidy pile, the newest dropping into place, the top sheet's rows filled in pencil. 250 × 360 sheets, 140 of them about 133 high.",
+ "size": [250,360],
+ "params": {},
+ "channels": {
+  "n": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the pile from nothing to 140 sheets (about 4,000 rows), the newest dropping into place"
+  }
+ },
+ "code": {"file":"parts/sheetpile/sheetpile.js"},
+ "made": {"by":"hand","at":1794963686453}
+}

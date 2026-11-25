@@ -1,0 +1,28 @@
+{
+ "$name": "slow-yet-first@py",
+ "scene": "slow-yet-first",
+ "span": ["slow-yet-first","boxes","steering-wheel"],
+ "length": 63.917,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "look": {"tune":{"ao":0}},
+ "carry": {
+  "from": "say-what@sql",
+  "ids": ["memcore","gates","cpu2","compiler","tower","phone","sheet","bc","dc","go","rc","gate","jsb","jq","jc","pp","db","sql-card"]
+ },
+ "clips": {
+  "$scenes": [
+   {"scene":"slow-yet-first","at":0,"file":"clips/01-slow-yet-first.jsonl"},
+   {"scene":"boxes","at":13.742,"file":"clips/02-boxes.jsonl"},
+   {"scene":"steering-wheel","at":39.41,"file":"clips/03-steering-wheel.jsonl"}
+  ]
+ },
+ "made": "by hand: chapter 9 (Python) as one shot from the previous chapter's last frame (2026-11-15)",
+ "instances": [
+  {"id":"camera","type":"camera","about":"One camera through chapter 9 (Python).","at":{"x":0,"y":0},"params":{"orbit":[159,185,-137,75,28,1550,14]}},
+  {"id":"race","type":"pyrace","about":"Scene 34: two lanes counting to a million, 50× SLOWER, and the podium.","at":{"x":-620,"y":0,"z":-560,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"crate","type":"pycrate","about":"Scene 35: C's four bytes beside Python's crate and its paperwork.","at":{"x":-560,"y":0,"z":-900,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"steer","type":"pysteer","about":"Scene 36: the Python card by the rack, its line to the C/C++ slab, the model weights.","at":{"x":-140,"y":0,"z":-300,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"card":[400,-40],"grid":[-300,0]}},
+  {"id":"py-card","type":"stackcard","about":"Scene 36: the Python floor's card on the stack, as chapter 9 leaves it.","at":{"x":60,"y":235,"z":-260,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"python-logo","lw":1,"word":"Python","gives":"Easy to write","costs":"Slow on its own","w":320,"d":96,"to":[85.3,-120,230],"px":44}}
+ ]
+}

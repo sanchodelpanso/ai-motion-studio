@@ -1,0 +1,31 @@
+{
+ "$name": "two-at-once@rust",
+ "scene": "two-at-once",
+ "span": ["two-at-once","one-owner","readers-or-writer","the-examiner"],
+ "length": 86.826,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "look": {"tune":{"ao":0}},
+ "carry": {
+  "from": "bytecode@ch",
+  "ids": ["memcore","gates","cpu2","compiler","tower","phone","sheet","bc","dc","go","mg-card","tally","gc"]
+ },
+ "clips": {
+  "$scenes": [
+   {"scene":"two-at-once","at":0,"file":"clips/01-two-at-once.jsonl"},
+   {"scene":"one-owner","at":22.788,"file":"clips/02-one-owner.jsonl"},
+   {"scene":"readers-or-writer","at":48.43,"file":"clips/03-readers-or-writer.jsonl"},
+   {"scene":"the-examiner","at":67.746,"file":"clips/04-the-examiner.jsonl"}
+  ]
+ },
+ "made": "by hand: chapter 6 (Rust) as one shot from chapter 5's last frame (2026-11-15)",
+ "instances": [
+  {"id":"camera","type":"camera","about":"One camera through Rust: from the stack to the two cores and $likes, the Rust card, its gate and the lockers, the bars, back to the stack.","at":{"x":0,"y":0},"params":{"orbit":[159,185,-137,75,28,1550,14]}},
+  {"id":"cores","type":"cores2","about":"Scene 24: two cores on the paper left of the memory, racing for $likes.","at":{"x":0,"y":0,"z":1042,"sc":1.4,"rot":0,"rx":0,"rz":0,"a":1},"params":{"to":[184,0]}},
+  {"id":"rc","type":"rustcard","about":"Scenes 25–27: the Rust card left of the memory, its lines to the like's locker and to $likes.","at":{"x":-270,"y":0,"z":1360,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"owner":[528,-54],"row":[528,-318],"ownLine":1,"pages":[["fn tap() {","  let like = Box::new(42);","  count(&like);","}"],["let a = &likes;","let b = &likes;","let c = &likes;"],["let w = &mut likes;","*w += 1;"],["let w = &mut likes;","let r = &likes;","*w += 1;"],["let a = &mut likes;","let b = &mut likes;","*a += 1; *b += 1;"],["let a = &mut likes;","*a += 1;","*a += 1;"]],"errors":["error: two writers to likes","error: a note outlives its locker"]}},
+  {"id":"gate","type":"rustgate","about":"Scenes 25–27: Rust's CHECK gate between the card and the memory.","at":{"x":-270,"y":0,"z":1150,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"t-rust","type":"callout","about":"Scene 25: Rust, 2015.","at":{"x":-450,"y":165,"z":1085,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"rust-logo","lw":1,"word":"Rust","sub":"2015","word2":"","w":130,"d":40,"px":32,"to":[180,-55,65]}},
+  {"id":"bars","type":"bigbars","about":"Scene 27: Android's memory-safety bugs, 76% in 2019, 24% in 2024.","at":{"x":-820,"y":0,"z":640,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"rust-card","type":"stackcard","about":"Scene 27: the Rust floor's card on the stack, as chapter 6 leaves it.","at":{"x":60,"y":235,"z":-260,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"rust-logo","lw":1,"word":"Rust","gives":"Safe at C++ speed","costs":"A strict compiler","w":320,"d":96,"to":[82,-172,205],"px":44}}
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "$name": "copyrace",
+ "about": "Chapter 3's copy and note (scene 13): the copy's lane, the video's thumbnail as a slab of layers peeling off one by one onto a second slab, its counter climbing toward 2,000,000 BYTES, its line of code under it. The note's lane (8 BYTES counter, its line of code) is the lanetag part, and the slip the note part, nodes beside this one.",
+ "size": [330,180],
+ "params": {},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the lanes come in"},
+  "a": {"kind":"progress","default":0,"about":"0 → 1 the copy's progress"},
+  "b": {
+   "kind": "progress",
+   "default": 0,
+   "about": "unused now: the note lane's counter is the lanetag node cnt-b, driven by its k channel"
+  },
+  "away": {"kind":"progress","default":0,"about":"0 → 1 the lanes slide off the desk to the right, out of the frame"}
+ },
+ "code": {"file":"parts/copyrace/copyrace.js"},
+ "made": {"by":"hand","at":1794963668100}
+}

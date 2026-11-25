@@ -1,0 +1,47 @@
+{
+ "$name": "things-not-numbers@cpp",
+ "scene": "things-not-numbers",
+ "length": 77.947,
+ "dim": "3d",
+ "span": ["things-not-numbers","it-evaporates","templates","engines"],
+ "instances": [
+  {"id":"camera","type":"camera","about":"Chapter 4: from the stack to the object, the C++ stage, the compiler's banks, the stencil, where C++ runs, back to the stack.","at":{"x":0,"y":0},"params":{"orbit":[190,104,-80,75,28,1150,14]}},
+  {"id":"video","type":"classcard","about":"The loose Video values and the damaged card they gather into: the tangle, the slots, the stranger's count = -3; it stays damaged and leaves whole (slides off right, fading as one piece) when C++ comes in.","at":{"x":-1420,"y":0,"z":300,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"tag":[230,72],"pill":[8,6]}},
+  {"id":"obj","type":"classcard","about":"The Video object stamped out of the class when it closes: the outline draws on the paper beside the class card, the card rises, video : Video and the C++ logo, its four slots; the class feeds it by lit signals from its data lines and its like() line, each value rises out of its pocket (count 41 green, a fresh value); a padlock on the count pocket (count is private), like() docks beside it; video.like(); is typed under it and the count goes 41 to 42 through like() only.","at":{"x":-1420,"y":0,"z":300,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"tag":[222,72],"fresh":1,"feed":[[-186,-30,-152,-30],[-186,90,-152,90]]}},
+  {"id":"liketag","type":"callout","about":"like(): the Video object's one action, a tag docking on the count field beside the padlock, its leader ending on the padlock: like() is the only way in (comment 704); the call's signal runs along it.","at":{"x":-1218,"y":6,"z":372,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"word":"like()","code":true,"w":120,"d":34,"px":30,"to":[-43,-1,0]}},
+  {"id":"cls","type":"srccard","about":"The Video class in C++, large (over half the frame while it is typed): two lines of data and like() its behaviour, each outlined by the thin warm-grey rule on its word.","at":{"x":-1915,"y":0,"z":300,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"c-logo","lang":"C++","pages":[["class Video {","  string title, channel;","  int duration, count;","public:","  void like() { count++; }","};"]],"size":27,"from":[-260,0],"blocks":[[0,1,2],[0,4,4]]}},
+  {"id":"compiler","type":"compiler","about":"Chapter 3's compiler, where it stands.","at":{"x":0,"y":0,"z":300,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"lines":["add(&video.count, 1);"],"arm":[[278,180],[520,180],[520,242]],"x86":[[1796,-20],[1796,308]],"head":"C++","title":"C++ COMPILER","titleLogo":"c-logo"}},
+  {"id":"stage","type":"cppstage","about":"The C++ front stage, docked at the C card's left edge.","at":{"x":-920,"y":0,"z":300,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"from":[[-500,136],[-250,136],[-250,-35]],"to":[[400,23],[400,-35],[532,-35]],"slideFrom":760,"from2":[[-470,162],[-250,162],[-250,136]],"slideDir":[1,0]}},
+  {"id":"same","type":"samecells","about":"FROM C and FROM C++: the same cells, beside the end of the ARM exit; FROM C++ fed by its own gold trace from the exit, FROM C by the wire from the C card above it (comment 711).","at":{"x":780,"y":0,"z":470,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"bits":"11010001","grow":true,"feedC":[[-35,-93],[-35,-40]],"feedCpp":[[-260,54],[-92,54],[-92,38],[-78,38]]}},
+  {"id":"ccard","type":"srccard","about":"The C side of the proof (comment 711): the C a programmer would have written for the same line, a small card with the C logo, slid in on \"C\"; its own gold wire runs into the FROM C bar.","at":{"x":745,"y":0,"z":320,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"c-logo-2","lang":"C","pages":[["add(&count, 1);"]],"size":21,"from":[0,-300]}},
+  {"id":"objtag","type":"callout","about":"What the C++ row is not: no object reaches the chip (comment 564); then the measure of zero cost: 0 extra steps (comment 565).","at":{"x":845,"y":25,"z":556,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"c-logo","lw":1,"word":"No object here","word2":"0 extra steps","w":220,"d":34,"px":30,"to":[-25,-21,-64]}},
+  {"id":"stencil","type":"stencil","about":"List<T> and the three rows it stamps, off the ARM exit's trunk, clear of the memory.","at":{"x":-300,"y":0,"z":760,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"slideFrom":520,"cardX":-250,"up":[[-134.6,0],[0,0],[0,-349]],"arm":[578,-350,-280],"trunk":70,"cellx":110}},
+  {"id":"lists","type":"srccard","about":"Three lists from one stencil: each line stamps its own row.","at":{"x":-540,"y":0,"z":940,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"c-logo","lang":"C++","pages":[["List<Video>   videos;","List<Comment> comments;","List<Pixel>   pixels;"]],"size":21,"from":[-520,0]}},
+  {"id":"dc","type":"datacentre","about":"Chapter 1's data centre by the stack, back as YouTube's servers.","at":{"x":390,"y":0,"z":-130,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"scale":1.3,"rise":150}},
+  {"id":"dev-chrome","type":"device","about":"A laptop: Chrome painting a YouTube page.","at":{"x":600,"y":0,"z":-95,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"kind":"laptop","show":"page","url":"youtube.com","from":[500,0]}},
+  {"id":"dev-unreal","type":"device","about":"A monitor: an Unreal Engine game, its frames counted.","at":{"x":820,"y":0,"z":-105,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"kind":"monitor","show":"game","fps":120,"from":[320,0]}},
+  {"id":"dev-yt","type":"device","about":"Video segments from YouTube's servers to the browser: video tiles travelling from the server to the laptop, no line under them.","at":{"x":408,"y":0,"z":-74,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"kind":"strip","show":"segments","w":112,"from":[0,0]}},
+  {"id":"lg-chrome","type":"callout","about":"Chrome: a browser.","at":{"x":570,"y":140,"z":-95,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"google-chrome-logo","lw":1,"word":"Chrome","w":130,"d":34,"px":30,"to":[0,-78,-18]}},
+  {"id":"lg-unreal","type":"callout","about":"Unreal Engine: a game engine.","at":{"x":740,"y":150,"z":-105,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"unreal-engine-logo","lw":1,"word":"Unreal Engine","w":180,"d":34,"px":30,"to":[0,-66,-5]}},
+  {"id":"lg-youtube","type":"callout","about":"YouTube's servers.","at":{"x":390,"y":160,"z":-130,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"youtube-logo","lw":4.4,"word":"Servers","w":250,"d":34,"px":30,"to":[0,-95,0]}},
+  {"id":"note","type":"note","about":"Chapter 3's note, back at the stack: it slides in from the right edge on \"single stale\", its line to a locker slot on the C++ block; on \"can\" the locker is handed back (the slot empties, dashed) and its line goes dashed; on \"still\" it turns red and sends the like's light into the empty slot.","at":{"x":262,"y":0,"z":-92,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"address":"0x408","slot":1,"to":[-120,53,69],"from":[360,640],"face":1,"w":92,"d":48}},
+  {"id":"cpp-card","type":"stackcard","about":"C++'s card on the stack, above C's card (C++ is built on C: same cost, MANUAL MEMORY).","at":{"x":62,"y":116,"z":-268,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"c-logo","word":"C++","gives":"Zero-cost abstraction","costs":"Manual memory","w":300,"d":96,"to":[77.5,-60,254.7],"px":44}}
+ ],
+ "transition": {"kind":"cut","length":0},
+ "clips": {
+  "$scenes": [
+   {"scene":"things-not-numbers","at":0,"file":"clips/01-things-not-numbers.jsonl"},
+   {"scene":"it-evaporates","at":18.822,"file":"clips/02-it-evaporates.jsonl"},
+   {"scene":"templates","at":39.832,"file":"clips/03-templates.jsonl"},
+   {"scene":"engines","at":55.581,"file":"clips/04-engines.jsonl"}
+  ]
+ },
+ "made": "by hand: chapter 4 (C++) as one shot from chapter 3's last frame; the library take restaged on the new voice with the class as code, the compiler's message, the stencils typed (2026-11-16)",
+ "look": {
+  "tune": {
+   "winOpen": [[22,178,-520,330,55],[-160,1900,420,1330,170],[150,800,4600,5120,110],[-1760,430,60,640,170]],
+   "ao": 0
+  }
+ },
+ "carry": {"from":"write-once@c","ids":["tower","phone","c-card","memcore","gates","cpu2"]}
+}

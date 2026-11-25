@@ -1,0 +1,29 @@
+{
+ "$name": "coredesk",
+ "about": "Chapter 2's core desk round chapter 1's cascade: program counter, INSTRUCTIONS memory (sage, rows 100–105) and DATA memory (charcoal, rows 500–507, row 503 the like count), control unit, registers R0–R3, the sage ALU lid closing over the cascade. Channels: mem, core, lid rise the blocks; step 0–10 runs the like's three laps (1–3 LDR fetch/address/bus 41 into R1, 4–6 ADD to 42 in R0, 7–9 STR bus 42 back, 10 row 503 holds 42); bad flips a cell in LDR's row so the address goes to 507; hand, strip, mc, words show the strip of instructions; asm and stamp the assembler writing row 101; run 0–3 runs it; jview, jump, insert, wrong, knots the jump on rows 82–87; fam and xfer the flat x86 control unit decoding the same cells into noise.",
+ "size": [1000,650],
+ "params": {},
+ "channels": {
+  "mem": {"kind":"progress","default":1},
+  "core": {"kind":"progress","default":1},
+  "lid": {"kind":"progress","default":1},
+  "step": {"kind":"number","default":0},
+  "mc": {"kind":"progress","default":0},
+  "hand": {"kind":"progress","default":0},
+  "strip": {"kind":"progress","default":0},
+  "bad": {"kind":"progress","default":0},
+  "words": {"kind":"progress","default":0},
+  "asm": {"kind":"progress","default":0},
+  "stamp": {"kind":"progress","default":0},
+  "run": {"kind":"number","default":0},
+  "jview": {"kind":"progress","default":0},
+  "jump": {"kind":"progress","default":0},
+  "insert": {"kind":"progress","default":0},
+  "wrong": {"kind":"progress","default":0},
+  "knots": {"kind":"progress","default":0},
+  "fam": {"kind":"progress","default":0},
+  "xfer": {"kind":"progress","default":0}
+ },
+ "code": {"file":"parts/coredesk/coredesk.js"},
+ "made": {"by":"hand","at":1794963669105}
+}

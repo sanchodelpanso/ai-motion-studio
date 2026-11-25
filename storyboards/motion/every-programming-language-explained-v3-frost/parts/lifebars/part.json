@@ -1,0 +1,13 @@
+{
+ "$name": "lifebars",
+ "about": "Lifetimes as bars (2026-11-16 rebuild, chapter 6): on a time line the locker's life and the note's; the note's runs on past the locker's end (FREED, dashed), and that part turns red, OUTLIVES, when it is refused.",
+ "size": [560,170],
+ "params": {},
+ "channels": {
+  "on": {"kind":"progress","default":1},
+  "grow": {"kind":"progress","default":1,"about":"0 → 1 the bars draw left to right"},
+  "refuse": {"kind":"progress","default":0,"about":"0 → 1 the overrun red, OUTLIVES"}
+ },
+ "code": {"file":"parts/lifebars/lifebars.js"},
+ "made": {"by":"hand","at":1794963676805}
+}

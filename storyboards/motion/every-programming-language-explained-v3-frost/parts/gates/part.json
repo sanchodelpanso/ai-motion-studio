@@ -1,0 +1,119 @@
+{
+ "$name": "gates",
+ "code": {
+  "file": "parts/gates/gates.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794658314980
+ },
+ "about": "Core 1's arithmetic unit as a logic-gate cascade (the creator's reference, 2026-11-13): a charcoal slab in three tiers stepping down along +x, eight input switches (coral on, cobalt off), cream gates (AND, XOR, AND, OR), gold ADD and SUB units, the RESULT display with orange LED digits, coral traces between them; ink dimension lines and two small schematics on the paper round it. 260 × 130, 30 high.",
+ "size": [
+  260,
+  130
+ ],
+ "params": {
+  "feedback": {
+   "kind": "bool",
+   "default": false,
+   "about": "builds the return wire along the far edge (dark copper, lit by channel fb) from RESULT to input A's lane"
+  }
+ },
+ "channels": {
+  "build": {
+   "kind": "number",
+   "default": 1,
+   "about": "0 → 1 the tiers rise, the parts drop in, the traces draw"
+  },
+  "path": {
+   "kind": "number",
+   "default": 0,
+   "about": "the open path 0 → 3, lit orange as it travels: switches → gates, gates → the chosen unit, unit → RESULT"
+  },
+  "a": {
+   "kind": "number",
+   "default": -1,
+   "about": "the value on flag A (-1 none)"
+  },
+  "b": {
+   "kind": "number",
+   "default": -1,
+   "about": "the value on flag B (-1 none)"
+  },
+  "res": {
+   "kind": "number",
+   "default": -1,
+   "about": "RESULT's digits (-1 none)"
+  },
+  "op": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 ADD, 1 SUB: the unit the path opens into"
+  },
+  "pat": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 1 switches 2 and 4 flip (the pattern that turns add into subtract)"
+  },
+  "flip": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 1 a thin light ring (the look's highlight outline) fades in round each of the two lamps that flip, at its base and its rim; back to 0 it fades out"
+  },
+  "rattle": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 at rest; while between 0 and 1 the switches flicker through patterns faster and faster into a blur, the path on ADD; A, B and RESULT hold what their channels set (no numbers count); 1 settles back to the pattern the other channels set"
+  },
+  "cpu": {
+   "kind": "progress",
+   "default": 0,
+   "about": "over 0.5 set in chapter 2's CPU as its ALU: no dimension lines, tag A on the near input (fed from R1), B on the far one (fed from the decoder)"
+  },
+  "lit": {
+   "kind": "number",
+   "default": 1,
+   "about": "1 the glow as the other channels set it; 0 dark: the switches empty glass, the lit traces back to gold, the lamps out (fades between)"
+  },
+  "tags": {
+   "kind": "number",
+   "default": 1,
+   "about": "0 → 1 the A and B tags fade in, growing a little; 1 → 0 they fade out (their values from a and b)"
+  },
+  "tagA": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 tag A slides out from its ring and fades in (with the tags channel); its number changes as a tape when the a channel moves between two whole numbers"
+  },
+  "tagB": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 tag B slides out from its ring and fades in (with the tags channel)"
+  },
+  "resk": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 RESULT's label and digits light as the value lands (res says which value)"
+  },
+  "fb": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 one pulse of light with a tail runs from RESULT back along the board's far edge to input A's lane (the result fed back); needs params.feedback"
+  },
+  "hand": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1: the switches go empty and are set slowly, one at a time, to the pattern (the lit path drains, then opens once the last is set); 1 as the other channels set"
+  },
+  "ghost": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(creator 974) 0 → 1 the ALU goes to a wireframe: surfaces see-through, edges in thin ink, while another part of the CPU is in play"
+  },
+  "dim": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(creator 2026-11-25) 0 → 1 the ALU fades toward the paper with the CPU around it (memcore cdim)"
+  }
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "$name": "tower",
+ "code": {
+  "file": "parts/tower/tower.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794963694013
+ },
+ "about": "The stack as an exploded tower (the creator's reference, 2026-11-13): a board with the chip at its front corner; machine code (charcoal block), assembly (slate slab), C, C++ and Rust (terracotta blocks side by side), then managed, JS / TS, Python and SQL as clear glass slabs outlined in ink; the GPU a tall slate-blue tower at the far end. 150 × 270 board, long along z; the top floor's top at 138, room for the phone to lie on it.",
+ "size": [
+  150,
+  270
+ ],
+ "params": {},
+ "channels": {
+  "built": {
+   "kind": "number",
+   "default": 8,
+   "about": "the board then each floor drops in, 0 → 8"
+  },
+  "gpu": {
+   "kind": "number",
+   "default": 1,
+   "about": "0 → 1 the GPU rises"
+  },
+  "lit": {
+   "kind": "number",
+   "default": -1,
+   "about": "how high the like has climbed (mm over the paper): floors passed get a coral ring round their top"
+  },
+  "next": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the C block alone gets a coral ring round its top: the next floor up from assembly"
+  },
+  "hit": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 (scene 11) something lands in the C block: a coral ring leaves its top edge, rises, spreads a little and fades (gone at 0 and 1)"
+  },
+  "fault": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 (scene 18) the C++ block's own face turns red and blinks slowly: the stale note brought it down"
+  },
+  "hi": {
+   "kind": "number",
+   "default": -1,
+   "about": "(chapter 9 on) a floor's coral ring by its place: 0 machine code, 1 assembly, 2 C / C++ / Rust, 3 managed, 4 JS / TS, 5 Python, 6 SQL (-1 none)"
+  },
+  "hi2": {
+   "kind": "number",
+   "default": -1,
+   "about": "a second floor's ring, as hi"
+  },
+  "gpulit": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(chapter 9) 0 → 1 the GPU takes a faint cool light"
+  },
+  "hiA": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the highlight rings' (hi, hi2) opacity: fade them in and out round a change of floor"
+  },
+  "litA": {
+   "kind": "progress",
+   "default": 1,
+   "about": "(chapter 3, comment 374) the like's climb rings (lit) opacity: 1 → 0 fades machine code's and assembly's rings so the C block's ring (next) stands alone"
+  },
+  "climb": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(scene 18, comment 390) 0 → 1 the fault climbs: a red ring leaves the C++ block's top, rises through the glass floors to the top where the phone lies, and fades there (gone at 0 and 1)"
+  },
+  "blk": {
+   "kind": "number",
+   "default": -1,
+   "about": "(review 507) one block of the C / C++ / Rust row alone gets the thin light outline (0 C, 1 C++, 2 Rust; -1 none), at hiA's strength"
+  },
+  "slots": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(review 653) 0 → 1 every floor's empty cost slot (a dark pocket with a thin rim on its face) is there; 0 hides them (later chapters)"
+  },
+  "cost": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(review 653) 0 → 1 the slots light, lowest first (a thicker bright rim), the GPU's last"
+  },
+  "lamps": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(review 652) 0 → 1 the row of eight glass lamps stands up on the board in front of the machine-code floor (0: hidden)"
+  },
+  "pat": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(review 652) 0 → 1 the lamps are set along the row, each as the write pulse passes it: the ALU's pattern, four lit"
+  },
+  "idea": {
+   "kind": "number",
+   "default": 0,
+   "about": "(scene 9) 0 → 1 one short coral line is written along the top floor's face; 1 → 2 it gathers into a dot (the idea, written once)"
+  },
+  "drop": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(scene 9) 0 → 1 the dot falls down the faces through every floor to MACHINE CODE; ASSEMBLY and MACHINE CODE take the thin light outline as it reaches them"
+  },
+  "low": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(scene 9) 0 → 1 the outlines the falling dot gave ASSEMBLY and MACHINE CODE ease off"
+  },
+  "names": {
+   "kind": "progress",
+   "default": 1,
+   "about": "1 → 0 the floors' name plates fade out as one piece (a square-on camera sees them edge-on); 0 → 1 back"
+  },
+  "rest": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 every floor and the board turn see-through (to 35%), the GPU tower stays solid: the eye goes to the GPU (comment 958)"
+  },
+  "pull": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(style review 2026-11-23) 0 → 1 a floor (pullAt) or one block of the C / C++ / Rust row (pullAt 2, pullBlk) slides out toward its named face by pullX mm; 1 → 0 back"
+  },
+  "pullAt": {
+   "kind": "number",
+   "default": -1,
+   "about": "which floor pull moves: 0 machine code, 1 assembly, 2 C / C++ / Rust, 3 managed, 4 JS / TS, 5 Python, 6 SQL (-1 none)"
+  },
+  "pullBlk": {
+   "kind": "number",
+   "default": -1,
+   "about": "with pullAt 2: 0 C, 1 C++, 2 Rust alone (-1 the whole row)"
+  },
+  "pullX": {
+   "kind": "number",
+   "default": 40,
+   "about": "how far pull slides it out, mm"
+  }
+ }
+}

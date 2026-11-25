@@ -1,0 +1,30 @@
+{
+ "$name": "scratchpad",
+ "about": "Chapter 3's function scratchpad (scene 12): a pad of paper with a dark SCRATCHPAD binding; when the function runs a fresh page lands with a slot (name and box) per local value, values are written as their lines run, and when it returns the page tears off and slides away out of the frame, its values with it.",
+ "size": [190,220],
+ "params": {
+  "slots": {"kind":"list","default":[],"about":"[[name, value], …] the page's slots"},
+  "proj": {
+   "kind": "list",
+   "default": [],
+   "about": "two points on the memory, [[x, y, z], …] from the node, where the projection lines from the pad end (the rows the pad stands for)"
+  }
+ },
+ "channels": {
+  "page": {"kind":"progress","default":1,"about":"0 → 1 a fresh page lands"},
+  "fill": {"kind":"number","default":0,"about":"values written, in order"},
+  "tear": {"kind":"progress","default":0,"about":"0 → 1 the page tears off and slides away"},
+  "lift": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the page's free corner lifts and holds: the function is about to return and the page, with its value, to go"
+  },
+  "proj": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the projection lines draw from the pad to the memory's scratchpad rows"
+  }
+ },
+ "code": {"file":"parts/scratchpad/scratchpad.js"},
+ "made": {"by":"hand","at":1794963685170}
+}

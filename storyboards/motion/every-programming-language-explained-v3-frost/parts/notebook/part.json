@@ -1,0 +1,13 @@
+{
+ "$name": "notebook",
+ "about": "A notebook cell (2026-11-16 rebuild, chapter 9): In [1]: and three lines of Python typed; run draws its output under it, a bar chart of likes per video growing bar by bar.",
+ "size": [480,330],
+ "params": {"lines":{"kind":"list","default":[]},"bars":{"kind":"list","default":[]}},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 slides in from the left"},
+  "type": {"kind":"number","default":99},
+  "run": {"kind":"progress","default":0,"about":"0 → 1 the chart draws"}
+ },
+ "code": {"file":"parts/notebook/notebook.js"},
+ "made": {"by":"hand","at":1794963678629}
+}

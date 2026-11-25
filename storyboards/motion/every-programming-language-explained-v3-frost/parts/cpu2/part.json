@@ -1,0 +1,57 @@
+{
+ "$name": "cpu2",
+ "about": "Scene 9's other chip family (the data centre's): a CPU built as the phone's is (the same black board, control unit with pockets, registers), wired differently: its opcode table pairs the same four words with other cells (LOAD ○●, ADD ●○, STORE ○○, JUMP ●●); a plain chip as its ALU. A long gold bus joins it to the memory's rail, so the phone's row can ride to it; its decoder then reads the same cells as JUMP R1 1, in red. 600 × 510, as the phone's CPU. Chapter 3: a trace from its far edge (link) carries the compiler's row for this family into its register (good): the decoder reads ADD R1 1, green.",
+ "size": [600,510],
+ "params": {
+  "path": {
+   "kind": "list",
+   "default": [],
+   "about": "the ride from the memory's rail at the row read to its board's left edge, [x, y, z] points from its middle; the first two lie on the memory's rail (lit only), the rest are its own bus"
+  },
+  "entry": {
+   "kind": "number",
+   "default": -144,
+   "about": "(chapter 3) x on its board where the compiler's trace enters at its far edge"
+  }
+ },
+ "channels": {
+  "rise": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 it grows up in place (as the phone's CPU diagram does in scene 5)"
+  },
+  "hi": {"kind":"progress","default":0,"about":"0 → 1 its opcode table ringed, its ADD row too"},
+  "feed": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a row's cells ride the bus from the memory into its register, filling it left to right"
+  },
+  "decode": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the decoder's fields read JUMP R1 1 (from .48), filled red (no outline); its JUMP row is marked red"
+  },
+  "alarm": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → n the alert's red (noise fields, the JUMP row read wrong) blinks once per whole step, bright at each whole number"
+  },
+  "link": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 (chapter 3) the trace from its far edge to beside the instruction register draws out"
+  },
+  "good": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 (chapter 3) the compiler's ADD R1 1 for this family rides in (to .44), the register's cells are written again (the differing one turns over), the decoder's red tapes slide out as green ADD, R1, 1 slide in, the JUMP row's red eases off and ADD (●○) is outlined"
+  },
+  "hij": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 its JUMP row (●●, the same cells as the phone's ADD) ringed in a thin light outline; it gives way to the red fill when decode lands (scene 9)"
+  }
+ },
+ "code": {"file":"parts/cpu2/cpu2.js"},
+ "made": {"by":"hand","at":1794963670173}
+}

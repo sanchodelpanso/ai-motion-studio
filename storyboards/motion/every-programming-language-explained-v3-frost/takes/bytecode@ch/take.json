@@ -1,0 +1,42 @@
+{
+ "$name": "bytecode@ch",
+ "scene": "bytecode",
+ "span": ["bytecode","never-hand-back","the-collector","the-pause","swift-and-go"],
+ "length": 106.22,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "look": {"tune":{"ao":0}},
+ "carry": {
+  "from": "write-once@ch",
+  "ids": ["memcore","gates","cpu2","compiler","note","note-b","note-c","tower","phone","sheet"]
+ },
+ "clips": {
+  "$scenes": [
+   {"scene":"bytecode","at":0,"file":"clips/01-bytecode.jsonl"},
+   {"scene":"never-hand-back","at":25.927,"file":"clips/02-never-hand-back.jsonl"},
+   {"scene":"the-collector","at":45.561,"file":"clips/03-the-collector.jsonl"},
+   {"scene":"the-pause","at":68.703,"file":"clips/04-the-pause.jsonl"},
+   {"scene":"swift-and-go","at":92.318,"file":"clips/05-swift-and-go.jsonl"}
+  ]
+ },
+ "instances": [
+  {"id":"camera","type":"camera","about":"One camera through the managed languages.","at":{"x":0,"y":0},"params":{"orbit":[250,70,-170,60,24,1400,14]}},
+  {"id":"cpp-card","type":"stackcard","about":"Chapter 4's C++ card, as chapter 4 leaves it.","at":{"x":300,"y":38,"z":-175,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"c-logo","word":"C++","gives":"Zero-cost objects","costs":"C's memory traps","w":300,"d":96,"to":[-157.6,12,151],"px":44}},
+  {"id":"note4","type":"note","about":"Chapter 4's stale note at the stack's foot, red, as chapter 4 leaves it.","at":{"x":330,"y":0,"z":-330,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"address":"0x408","to":[-187.8,53,307],"from":[900,0]}},
+  {"id":"bc","type":"bytecode","about":"Bytecode tiles and the two runtimes.","at":{"x":430,"y":0,"z":420,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"docks":[[770,105],[1510,105]]}},
+  {"id":"t-java","type":"callout","about":"Java on the stack's managed floor.","at":{"x":60,"y":320,"z":-260,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"java-logo","lw":1,"word":"Java","word2":"","w":130,"d":34,"px":30,"to":[85.3,-239,232]}},
+  {"id":"t-cs","type":"callout","about":"C# on the stack's managed floor.","at":{"x":60,"y":265,"z":-260,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"c-logo-3","lw":1,"word":"C#","word2":"","w":130,"d":34,"px":30,"to":[85.3,-186,229]}},
+  {"id":"t-kotlin","type":"callout","about":"Kotlin on the stack's managed floor.","at":{"x":60,"y":210,"z":-260,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"kotlin-logo","lw":1,"word":"Kotlin","word2":"","w":130,"d":34,"px":30,"to":[85.3,-133,226]}},
+  {"id":"gc","type":"gcrail","about":"The runtime's rail along the memory's left edge, the length of the LOCKERS rows, its inspector the garbage collector (scenes 20–22).","at":{"x":222,"y":0,"z":1127,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"t-other5","type":"callout","about":"Scene 21: the stranger, given other rows (0x10–0x11), far from your note's locker.","at":{"x":1010,"y":30,"z":1185,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Another program","word2":"","w":190,"d":34,"px":30,"to":[-290,-20,-24]}},
+  {"id":"gauge","type":"gcgauge","about":"Scene 22: the managed price in memory, a two-bar gauge on the paper left of the runtime's rail.","at":{"x":-150,"y":0,"z":1300,"sc":2,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"dc","type":"datacentre","about":"Chapter 1's data centre, back in its place by the stack (scenes 22–23: the rack).","at":{"x":390,"y":0,"z":-130,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"scale":1.3}},
+  {"id":"t-server","type":"callout","about":"Scene 22: the server's millisecond pause, unnoticed.","at":{"x":490,"y":80,"z":-110,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Server","sub":"1 ms pause: unnoticed","word2":"","w":190,"d":40,"px":30,"to":[-70,-20,-20]}},
+  {"id":"fs","type":"fstrip","about":"Scene 22: the frame strip standing above the standing phone, 60 / s.","at":{"x":100,"y":352,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"tally","type":"tally","about":"Scene 23: Swift's counter clipped onto the like's locker (the plate's left edge, rows 0x408–0x40B), counting the notes.","at":{"x":208,"y":0,"z":1357,"sc":1.3,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"go","type":"godots","about":"Scene 23: Go's scheduler beside the rack, handing likes out across four cores.","at":{"x":470,"y":0,"z":-80,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"src":[-80,-4]}},
+  {"id":"t-go","type":"callout","about":"Scene 23: Go's scheduler, made at Google.","at":{"x":430,"y":112,"z":-40,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"go-logo","lw":1,"word":"Go","sub":"scheduler · Google","word2":"","w":170,"d":40,"px":30,"to":[40,-98,-40]}},
+  {"id":"mg-card","type":"stackcard","about":"Scene 23: the managed floor's card on the stack, as chapter 5 leaves it.","at":{"x":60,"y":235,"z":-260,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","word":"Managed","logos":["java-logo","c-logo-3","kotlin-logo","go-logo","swift-logo"],"gives":"Memory looked after","costs":"Pauses and more memory","w":380,"d":96,"to":[85.3,-156,229],"px":44}}
+ ],
+ "made": "by hand: chapter 5 (managed) as one shot from chapter 4's last frame, in chapter 3's world (2026-11-15)"
+}

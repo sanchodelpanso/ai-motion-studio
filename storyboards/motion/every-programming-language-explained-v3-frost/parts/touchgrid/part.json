@@ -1,0 +1,28 @@
+{
+ "$name": "touchgrid",
+ "about": "Chapter 3's touch layer as a detail view (scene 11): drawn out of the phone's display along projection lines, a dark plate with the sensor's grid of rows and columns; the tap spreads rings, the row and column under the thumb light coral, and the chip's reading (column 212, row 640) appears at their ends.",
+ "size": [320,380],
+ "params": {
+  "from": {"kind":"list","default":[],"about":"the phone screen's four corners, [[x, y, z], …] from the node"},
+  "col": {"kind":"number","default":0.2,"about":"where the thumb lands across, 0 → 1"},
+  "row": {"kind":"number","default":0.62,"about":"where the thumb lands down, 0 → 1"},
+  "cx": {"kind":"text","default":"212","about":"the column number read"},
+  "cy": {"kind":"text","default":"640","about":"the row number read"},
+  "col2": {"kind":"number","default":-1,"about":"a second press: where the thumb lands across, 0 → 1 (-1: none)"},
+  "row2": {"kind":"number","default":-1,"about":"a second press: where the thumb lands down, 0 → 1 (-1: none)"},
+  "cx2": {"kind":"text","default":"388","about":"the column number read at the second press"},
+  "cy2": {"kind":"text","default":"172","about":"the row number read at the second press"}
+ },
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the projection lines draw, the plate comes up"},
+  "tap": {"kind":"progress","default":0,"about":"0 → 1 rings spread from the thumb, its row and column light"},
+  "nums": {"kind":"progress","default":0,"about":"0 → 1 the numbers read appear at the lit row's and column's ends"},
+  "press2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a second press: the first press's row and column fade, rings spread from the new touch, its row and column light, and the numbers read are rewritten"
+  }
+ },
+ "code": {"file":"parts/touchgrid/touchgrid.js"},
+ "made": {"by":"hand","at":1794963693323}
+}

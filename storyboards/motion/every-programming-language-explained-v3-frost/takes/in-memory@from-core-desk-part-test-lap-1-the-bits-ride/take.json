@@ -1,0 +1,66 @@
+{
+ "$name": "in-memory@from-core-desk-part-test-lap-1-the-bits-ride",
+ "scene": "in-memory",
+ "length": 17.214,
+ "instances": [
+  {"id":"camera","type":"camera","about":"Perspective orbit camera with a long lens (14°), isometric three-quarter from the front right. It opens close over the memory blocks at the back of the core desk and rises in one move to the whole desk (the chosen still's framing). It holds there through the three laps, then pulls back on 'Every' so the INSTRUCTIONS strip runs out of the frame.","at":{"x":0,"y":0},"params":{"orbit":[880,0,700,30,50,1500,14]}},
+  {"id":"coredesk","type":"coredesk","about":"Chapter 2's core desk, built round chapter 1's cascade on the cream paper. Program counter plate at the back left; INSTRUCTIONS memory block (sage, rows 100–105, eight cell blocks per row, coral on, slate off, brass slider on the row being read) beside it; DATA block (charcoal, rows 500–507, row 503 holding 41) to its right; registers R0–R3 at the left; the control unit with its decoded-word window at the right; the sage ALU lid printed ALU with a dark RESULT window in front. Wires lie on the paper: the one in use bright coral with dots of light running it, the ones used this lap pale coral, the rest ink. In this scene, mem 0 → 1 makes the memory package glide out and open into the two blocks. core 0 → 1 stands up the counter, control unit and registers round the cascade. lid 0 → 1 closes the ALU lid over the cascade. step runs the laps, four sub-steps each: lap 1 LDR (0 → 4: counter 100 and slider on row 100; its cells run into the control unit, which shows LDR; the address runs to DATA and row 503 rings coral; its eight cells ride the bus as dots into R1), lap 2 ADD (4 → 8: counter 101, ADD decoded, control lines set the ALU, R1 runs in, RESULT reads 42, back into R0), lap 3 STR (8 → 12: counter 102, STR decoded, R0's cells ride back to DATA, the two cells of row 503 that change flip with coral rings, so the count in memory is 42). mc 0 → 1 rings all INSTRUCTIONS rows coral as one block. strip 0 → 1 runs INSTRUCTIONS on as a long strip of rows toward the viewer and out of the frame.","means":"Core 1 one level up: fetch, do, next, over instructions and data held apart in memory.","at":{"x":900,"y":0,"z":900}},
+  {"id":"gates","type":"gates","about":"Chapter 1's logic-gate cascade, left where it stood. The coredesk's ALU lid closes over it in this scene, and its switches stay in the subtract pattern, settled, with no path lit.","means":"The arithmetic unit inside the ALU lid.","at":{"x":900,"y":0,"z":900,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"phone","type":"phone","about":"The phone, lying over the tower, off-camera in this scene. It opens where the scene before left it (y 141) and settles down onto the tower to y 97.19 over the first seconds, while the camera is on the core desk. It stays liked, with count 42.","params":{"spread":60,"title":"","channel":""},"at":{"x":100,"y":141,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"tower","type":"tower","about":"The stack as an exploded tower where the phone lay, off-camera in this scene, in the still's state.","at":{"x":100,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"t-swift","type":"callout","about":"Swift callout on the phone's display, switched off in this scene.","params":{"logo":"swift-logo","lw":1,"word":"Swift","word2":"","w":79,"d":30,"to":[33,8,-6]},"at":{"x":31.5,"y":37,"z":92,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"t-c","type":"callout","about":"C callout on the SoC, switched off in this scene.","params":{"logo":"c-logo-2","lw":1,"word":"C","word2":"","w":43,"d":30,"to":[6.25,-78.9,6.200000000000003]},"at":{"x":90,"y":186,"z":-43.000000000000014,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"t-asm","type":"callout","about":"Assembly callout on the modem, switched off in this scene.","params":{"logo":"","lw":1,"word":"Assembly","word2":"","w":86,"d":30,"to":[2.700000000000003,-48,-1.3000000000000114]},"at":{"x":110,"y":190,"z":-160,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"dc","type":"datacentre","about":"The data centre's three stacked server units, hidden (opacity 0) in this scene, off-camera.","params":{"w":120,"d":80,"scale":1.3},"at":{"x":390,"y":0,"z":-130,"sc":1,"rot":0,"rx":0,"rz":0,"a":0}},
+  {"id":"dc-go","type":"callout","about":"Go callout by the server stack, switched off in this scene.","params":{"logo":"go-logo","lw":1.6,"word":"Go","word2":"","w":52,"d":30,"to":[75.8,-9.7,20.8]},"at":{"x":296,"y":66,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"dc-sql","type":"callout","about":"SQL callout by the server stack, switched off in this scene.","params":{"logo":"sql-logo","lw":1,"word":"SQL","word2":"","w":61,"d":30,"to":[75.8,-4.4,20.8]},"at":{"x":296,"y":40,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"dc-py","type":"callout","about":"Python callout by the server stack, switched off in this scene.","params":{"logo":"python-logo","lw":1,"word":"Python","word2":"","w":88,"d":30,"to":[75.8,1,20.8]},"at":{"x":296,"y":14,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"beam","type":"beam","about":"The like's line of light through the phone's layers, spent (nothing drawn), off-camera.","params":{"points":[[80,72.6,86.1],[96.25,107.1,-36.8],[112.7,142,-161.3],[112.7,0.6,-158.3]],"w":0.9,"col":""},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"road","type":"beam","about":"The teal network line along the paper to the data centre, spent (nothing drawn), off-camera.","params":{"points":[[112.7,0.6,-158.3],[350,0.6,-91],[350,35.6,-91],[374,35.6,-91]],"w":0.8,"col":"net"},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"climb","type":"beam","about":"The like's climb up the tower, not drawn in this scene.","params":{"points":[[158,7.6,104],[158,153.4,104],[80,152.6,12.4]],"w":0.9,"col":""},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"silicon","type":"silicon","about":"The die's detail view, folded away inside the chip (opacity 0, tiny), off-camera.","params":{"patterns":["10110010","10011010"],"from":[-153.75,107.1,-211.8],"home":[250,0,175]},"at":{"x":96.25,"y":107.1,"z":-27.10000000000001,"sc":0.05,"rot":0,"rx":1.5708,"rz":0,"a":0}},
+  {"id":"mc-label","type":"text","about":"Flat label in Roboto Condensed bold capitals, dark ink, set just above the INSTRUCTIONS block in the gap between the program counter and DATA. It shows only while the rows ring as one block.","params":{"text":"MACHINE CODE","size":34,"role":"label","align":"center","color":"ink"},"at":{"x":700,"y":140}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "components": {
+  "coredesk": {
+   "type": "coredesk",
+   "about": "Chapter 2's core desk (test).",
+   "size": [1000,650],
+   "params": {},
+   "channels": {
+    "mem": {"kind":"progress","default":1},
+    "core": {"kind":"progress","default":1},
+    "lid": {"kind":"progress","default":1},
+    "step": {"kind":"number","default":0},
+    "mc": {"kind":"progress","default":0},
+    "hand": {"kind":"progress","default":0},
+    "strip": {"kind":"progress","default":0},
+    "bad": {"kind":"progress","default":0},
+    "words": {"kind":"progress","default":0},
+    "asm": {"kind":"progress","default":0},
+    "stamp": {"kind":"progress","default":0},
+    "run": {"kind":"number","default":0},
+    "jview": {"kind":"progress","default":0},
+    "jump": {"kind":"progress","default":0},
+    "insert": {"kind":"progress","default":0},
+    "wrong": {"kind":"progress","default":0},
+    "knots": {"kind":"progress","default":0},
+    "fam": {"kind":"progress","default":0},
+    "xfer": {"kind":"progress","default":0}
+   },
+   "code": {"file":"takes/in-memory@from-core-desk-part-test-lap-1-the-bits-ride/coredesk.js"},
+   "made": {"by":"hand","at":1794607092394}
+  }
+ },
+ "dim": "3d",
+ "look": {"tune":{"ao":0}},
+ "made": {
+  "by": "claude",
+  "model": "claude-opus-5-5",
+  "at": 1794607092404,
+  "cost": 0.9379,
+  "spend": {"tokens":94444,"cached":0,"output":15197,"calls":2,"session":0.12,"week":0.49,"sessionAtStart":0.09},
+  "notes": "This scene opens on a cut from the tower to chapter 2's core desk, which stands round chapter 1's cascade at (900, 0, 900). The camera starts close on the memory as it glides out and opens into INSTRUCTIONS and DATA, then rises in one move to the chosen still's framing while the core stands up and the sage ALU lid closes, on 'processor'. The three laps run on the coredesk's step channel, four sub-steps per lap, timed so that step 3.5 (row 503's cells riding into R1) lands at 6.0 s as in the still. Lap 2 (ADD) lands on 'does', the counter ticks for lap 3 on 'reaches', and STR's fetch, do and write land on 'Fetch, do, next.' The INSTRUCTIONS rows then ring coral on 'machine' with MACHINE CODE beside them, and on 'Every' the camera pulls back while INSTRUCTIONS runs on as a long strip out of the frame. The phone, the tower and the callouts keep the still's places and states, off-camera."
+ }
+}

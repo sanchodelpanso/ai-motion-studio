@@ -1,0 +1,34 @@
+{
+ "$name": "stackcard",
+ "about": "A language's card on the stack (chapter 4 on; any floor can use it: C, C++, Rust, …): the callout tag's label (the look's tagLabel, flat to the screen, the same size in every frame, swinging slowly on its leader as every label does) holding the language's real logo and its name in condensed capitals, and under them what the language gives, in green with a tick, and what it costs, in red with a cross. One thin dark line from the box's edge nearest its floor straight to the point it names, ending in a small ring.",
+ "size": [200,64],
+ "params": {
+  "logo": {"kind":"asset","default":"","about":"the language's logo"},
+  "lw": {"kind":"number","default":1,"about":"the logo's width, in heights"},
+  "word": {"kind":"text","default":"","about":"the language's name"},
+  "gives": {"kind":"text","default":"","about":"what it gives (green, a tick)"},
+  "costs": {"kind":"text","default":"","about":"what it costs (red, a cross)"},
+  "w": {"kind":"number","default":200},
+  "d": {"kind":"number","default":64},
+  "to": {"kind":"list","default":[],"about":"where its leader ends, [x, y, z] from its middle (its floor)"},
+  "px": {"kind":"number","default":26,"about":"the name's height in frame px"},
+  "claim": {
+   "kind": "list",
+   "default": [],
+   "about": "(stat card) the claim in lines beside the number (word): turns the card into a stat card; no ticks or crosses"
+  },
+  "src": {
+   "kind": "list",
+   "default": [],
+   "about": "(stat card) the sources under a hairline: [[logo id, width in heights, name or ''], …]"
+  },
+  "logos": {"kind":"list","default":[],"about":"(chapter 5) logo ids drawn as a row after the name: a floor's languages"}
+ },
+ "channels": {
+  "on": {"kind":"number","default":1,"about":"switched on, 0 → 1 (the box, then its line)"},
+  "gives": {"kind":"progress","default":1,"about":"0 → 1 the green line comes in: its tick drawn, then its words"},
+  "costs": {"kind":"progress","default":1,"about":"0 → 1 the red line comes in: its cross drawn, then its words"}
+ },
+ "code": {"file":"parts/stackcard/stackcard.js"},
+ "made": {"by":"hand","at":1794963691692}
+}

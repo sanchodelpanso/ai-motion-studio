@@ -1,0 +1,50 @@
+{
+ "$name": "lockerwall",
+ "about": "Chapter 3's lockers, long-term memory as a detail view (scenes 12–14): four steel lockers of four bytes each, numbered 0x400–0x40C on their doors, projection lines to the memory's rows past DATA, a ledger board (who holds each locker) at the left. The like's locker (0x408) opens and shuts, a lamp over it while held, its name plate (like, FREE, is_admin) and the value inside (42; 0; 42 red).",
+ "size": [620,160],
+ "params": {
+  "addrs": {"kind":"list","default":["0x400","0x404","0x408","0x40C"],"about":"the lockers' numbers"},
+  "names": {"kind":"list","default":["title","views","",""],"about":"the others' holders on the ledger"},
+  "focus": {"kind":"number","default":2,"about":"the like's locker"},
+  "proj": {
+   "kind": "list",
+   "default": [],
+   "about": "two points on the memory, [[x, y, z], …] from the node, where the projection lines end"
+  }
+ },
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the wall rises"},
+  "door": {"kind":"progress","default":0,"about":"0 → 1 the like's locker opens (1 → 0 shuts)"},
+  "lamp": {"kind":"progress","default":0,"about":"0 → 1 its lamp lights (held)"},
+  "plate": {"kind":"number","default":0,"about":"its name: 0 none, 1 like, 2 FREE, 3 is_admin (the ledger follows)"},
+  "val": {"kind":"number","default":0,"about":"inside: 0 empty, 1 42, 2 0, 3 42 red"},
+  "proj": {"kind":"progress","default":1,"about":"0 → 1 the projection lines draw"},
+  "stale": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 (scene 13) the 42 inside dims: freed, but free() erases nothing, the bytes stay until something else is written over them"
+  },
+  "mark": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(comment 697, scene 14) 0 → 1 a thin light ring round the like's locker's number on its door and its row on the ledger: the same locker is meant"
+  },
+  "pick": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(review, scene 12) 0 → 1 a thin light ring round the like's locker's row on the ledger: the system is picking it"
+  },
+  "ledger": {
+   "kind": "progress",
+   "default": 1,
+   "about": "(creator, 2026-11-19) 1 → 0 the ledger board sinks into the paper and is gone (scene 14: the lockers' own plates carry the names)"
+  },
+  "dim": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(comment 1059) 0 → 1 the lockers other than the like's fade toward the paper, their numbers and plates thinned, so the eye stays on the like's locker"
+  }
+ },
+ "code": {"file":"parts/lockerwall/lockerwall.js"},
+ "made": {"by":"hand","at":1794963677318}
+}

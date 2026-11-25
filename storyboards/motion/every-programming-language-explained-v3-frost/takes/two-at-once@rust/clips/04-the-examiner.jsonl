@@ -1,0 +1,14 @@
+{"id":"rc-errs","target":"rc","verb":"drive","channel":"errs","from":0,"to":2,"start":{"scene":"the-examiner","part":"p2701","word":14,"said":"programmer","at":65.804},"length":1.6,"ease":"eio","by":"hand"}
+{"id":"rc-fixed","target":"rc","verb":"drive","channel":"fixed","from":0,"to":2,"start":{"scene":"the-examiner","part":"p2702","word":5,"said":"longer","at":69.712},"length":2,"ease":"eio","by":"hand"}
+{"id":"rc-p5","target":"rc","verb":"drive","channel":"page","from":4,"to":5,"start":{"scene":"the-examiner","part":"p2702","word":11,"said":"write.","at":71.415},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"rc-mark-off","target":"rc","verb":"drive","channel":"mark","from":1,"to":-1,"start":{"scene":"the-examiner","part":"p2702","word":11,"said":"write.","at":71.415},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"gate-green","target":"gate","verb":"drive","channel":"tone","from":1,"to":2,"start":{"scene":"the-examiner","part":"p2703","word":4,"said":"passes","at":73.018},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"gate-open","target":"gate","verb":"drive","channel":"shut","from":1,"to":0,"start":{"scene":"the-examiner","part":"p2703","word":4,"said":"passes","at":73.018},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"gate-out","target":"gate","verb":"drive","channel":"out","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2703","word":6,"said":"gate,","at":73.64},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"cam-bars","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-820,70,680,-8,24,1250,14],"eio"]],"start":{"scene":"the-examiner","part":"p2704","word":0,"said":"That's","lead":0.4,"at":78.882},"length":1.8,"by":"hand"}
+{"id":"bars-grow","target":"bars","verb":"drive","channel":"grow","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2704","word":2,"said":"Android,","at":79.695},"length":1.6,"ease":"eio","by":"hand"}
+{"id":"bars-logos","target":"bars","verb":"drive","channel":"logos","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2704","word":2,"said":"Android,","at":79.695},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"cam-stack6","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[159,185,-137,75,28,1550,14],"eio"]],"start":{"scene":"the-examiner","part":"p2704","word":6,"said":"now","at":81.985},"length":2,"by":"hand"}
+{"id":"rk-on","target":"rust-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-examiner","part":"p2704","word":13,"said":"in","lead":0.6,"at":83.583},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"rk-gives","target":"rust-card","verb":"drive","channel":"gives","from":0,"to":1,"start":{"after":"rk-on","gap":0.1},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"rk-costs","target":"rust-card","verb":"drive","channel":"costs","from":0,"to":1,"start":{"after":"rk-gives","gap":0.15},"length":0.8,"ease":"eio","by":"hand"}

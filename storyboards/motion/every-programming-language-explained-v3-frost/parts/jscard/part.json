@@ -1,0 +1,20 @@
+{
+ "$name": "jscard",
+ "about": "Chapter 7's JavaScript card (scene 30): a white code card, JavaScript's logo, two lines of code in large mono and the card's answer under a rule; pages crossfade; quote marks round a text value turn orange; the answer red (\"411\") or green (42); TypeScript's stencil, a pale blue sheet with its logo, slides over it, catches the text value (red underline) and peels off.",
+ "size": [400,190],
+ "params": {
+  "pages": {"kind":"list","default":[],"about":"pages of code, [[line, …], …]"},
+  "answers": {"kind":"list","default":[],"about":"each page's answer, [text, tone] (tone wrong / right), or null"}
+ },
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the card slides in from the left"},
+  "page": {"kind":"number","default":0,"about":"which page (a fraction crossfades to the next)"},
+  "quote": {"kind":"progress","default":0,"about":"over 0.5 the quote marks round a text value orange"},
+  "result": {"kind":"progress","default":0,"about":"0 → 1 the answer under the rule"},
+  "stencil": {"kind":"progress","default":0,"about":"0 → 1 TypeScript's stencil slides over the card"},
+  "caught": {"kind":"progress","default":0,"about":"0 → 1 the text value underlined red, the complaint under it"},
+  "peel": {"kind":"progress","default":0,"about":"0 → 1 the stencil peels off the other way"}
+ },
+ "code": {"file":"parts/jscard/jscard.js"},
+ "made": {"by":"hand","at":1794963676020}
+}

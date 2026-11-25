@@ -1,0 +1,13 @@
+{
+ "$name": "shadercard",
+ "about": "Chapter 10's shader card (scene 38): a white code card, SHADER · METAL · CUDA, four lines of code for one pixel, NO LOOP struck.",
+ "size": [380,210],
+ "params": {},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 slides in from the left"},
+  "lines": {"kind":"number","default":4,"about":"0 → 4 the lines appear in turn"},
+  "none": {"kind":"progress","default":0,"about":"0 → 1 NO LOOP, struck"}
+ },
+ "code": {"file":"parts/shadercard/shadercard.js"},
+ "made": {"by":"hand","at":1794963685769}
+}

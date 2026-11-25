@@ -1,0 +1,18 @@
+{
+ "$name": "runtime",
+ "code": {"file":"parts/runtime/runtime.js"},
+ "made": {"by":"hand","at":1794509154951},
+ "about": "The runtime docked onto the memory table: a rail its whole height with an inspector (the garbage collector) that walks it, ticking rows a note still reaches and crossing out rows nobody reaches.",
+ "size": [20,168],
+ "params": {
+  "rows": {"kind":"number","default":12},
+  "rowH": {"kind":"number","default":12},
+  "head": {"kind":"number","default":18},
+  "keep": {"kind":"list","default":[]},
+  "drop": {"kind":"list","default":[]}
+ },
+ "channels": {
+  "walk": {"kind":"number","default":0,"about":"the inspector down the rail, 0 → 1"},
+  "off": {"kind":"number","default":0,"about":"over 0.5 switched off: a dark strike across the rail"}
+ }
+}

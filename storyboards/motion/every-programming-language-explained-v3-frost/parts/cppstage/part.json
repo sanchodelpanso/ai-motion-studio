@@ -1,0 +1,68 @@
+{
+ "$name": "cppstage",
+ "about": "Chapter 4's C++ front stage (scene 16), in the video's black PCB kit as the compiler is: the C++ compiler's front stage: it checks the call against the class's rules and unfolds it into a plain function call before the compiler's own stages (comment 562: no C source in between; GCC and Clang never write C), docked against the compiler's C card, its output trace ending on the card's left edge. Its panel has pockets: CALL, where the call read off the paper lands on a tape (video.like();); CHECK, one row per line judged (comment 386): video.count = 0; refused (its tape red, blinking slowly, a red cross) and like() → count passed (a green tick), held side by side; PLAIN CALL, the method call unfolded into a plain function call (add(&video.count, 1);). Gold contact strips on its reading (left) and writing (right) edges. Every move is a signal lit along a gold trace; the value shows where it lands.",
+ "size": [460,200],
+ "params": {
+  "from": {
+   "kind": "list",
+   "default": [[-350,-35]],
+   "about": "the input trace's corners on the paper, [x, z] from the node, from where the call is read to the reading edge"
+  },
+  "to": {
+   "kind": "list",
+   "default": [[260,23]],
+   "about": "the output trace's corners on the paper, [x, z] from the node, from the writing edge to the C card's left edge"
+  },
+  "slideFrom": {"kind":"number","default":900,"about":"how far left of its place it starts sliding in"},
+  "from2": {
+   "kind": "list",
+   "default": [],
+   "about": "a second input trace's corners on the paper, [x, z] from the node: from the forbidden line typed below the call to the input's first corner"
+  }
+ },
+ "channels": {
+  "in": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the board slides in along the desk from beyond the frame's left edge"
+  },
+  "wire": {"kind":"progress","default":1,"about":"0 → 1 its input and output traces draw out on the paper"},
+  "bad": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the forbidden video.count = 0; rides in along from2 and lands on CALL (to .35), a ride to CHECK's first row (.38–.55), where the line lands (.5–.6) and is refused (.6–.75): its tape red, blinking slowly, a red cross beside it, held until CHECK goes idle"
+  },
+  "read": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the call rides in along the input and lands on CALL (sliding the refused line out below)"
+  },
+  "check": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the ride to CHECK's second row: like() → count lands (.35–.5) and is ticked green (.5–.7), beside the refused line"
+  },
+  "unfold": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the ride to PLAIN CALL and its tape add(&video.count, 1); (CALL and CHECK go idle)"
+  },
+  "out": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the plain call rides out along the output to the compiler's card"
+  },
+  "drop": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(comment 387) 0 → 1 the forbidden line has been struck out on the paper: the branch trace that read it fades as one piece"
+  },
+  "cut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(comment 610) 0 → 1 the blueprint compiled away: the input traces on the paper (from the call lines under the card) fade out as one piece"
+  }
+ },
+ "code": {"file":"parts/cppstage/cppstage.js"},
+ "made": {"by":"hand","at":1794963669580}
+}

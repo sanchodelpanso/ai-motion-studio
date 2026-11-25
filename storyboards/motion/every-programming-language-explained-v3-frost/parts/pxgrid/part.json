@@ -1,0 +1,14 @@
+{
+ "$name": "pxgrid",
+ "about": "Chapter 10's display pixels (scenes 37–38): a 24 × 24 grid of small raised pixels on a dark pane, the like's thumb in them (orange when set), 3,000,000 PIXELS × 60 EVERY SECOND beside it; one dot painting them one by one far behind, or every pixel set at once.",
+ "size": [560,310],
+ "params": {"reach":{"kind":"number","default":0.08,"about":"how much of the grid the one dot has painted by paint 1"}},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the grid comes up"},
+  "num": {"kind":"progress","default":0,"about":"0 → 1 the numeral"},
+  "paint": {"kind":"progress","default":0,"about":"0 → 1 one dot paints the pixels in scan order (only `reach` of them)"},
+  "fill": {"kind":"progress","default":0,"about":"0 → 1 every pixel set at once (a quick sweep, then set)"}
+ },
+ "code": {"file":"parts/pxgrid/pxgrid.js"},
+ "made": {"by":"hand","at":1794963681277}
+}

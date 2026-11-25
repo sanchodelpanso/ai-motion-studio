@@ -1,0 +1,10 @@
+{"id":"pp-logos","target":"pp","verb":"drive","channel":"logos","from":0,"to":1,"start":{"scene":"pipelines","part":"p3101","word":1,"said":"JavaScript,","at":70.698},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"pp-trip","target":"pp","verb":"drive","channel":"trip","from":0,"to":1,"start":{"scene":"pipelines","part":"p3101","word":19,"said":"boxes","at":79.883},"length":3.4,"ease":"eio","by":"hand"}
+{"id":"pp-lock","target":"pp","verb":"drive","channel":"lock","from":0,"to":1,"start":{"scene":"pipelines","part":"p3101","word":29,"said":"freeze","at":83.585},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"pp-pipe","target":"pp","verb":"drive","channel":"pipe","from":0,"to":1,"start":{"scene":"pipelines","part":"p3101","word":36,"said":"changed,","at":85.406},"length":1,"ease":"eio","by":"hand"}
+{"id":"pp-flow","target":"pp","verb":"drive","channel":"flow","from":0,"to":1,"start":{"scene":"pipelines","part":"p3101","word":38,"said":"pass","at":86.526},"length":1.8,"ease":"eio","by":"hand"}
+{"id":"cam-stack7","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[159,185,-137,75,28,1550,14],"eio"]],"start":{"scene":"pipelines","part":"p3101","word":43,"said":"pipeline","at":88.447},"length":1.8,"by":"hand"}
+{"id":"jsk-on","target":"js-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"after":"cam-stack7","gap":-0.75},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"jsk-gives","target":"js-card","verb":"drive","channel":"gives","from":0,"to":1,"start":{"after":"jsk-on","gap":0},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"jsk-costs","target":"js-card","verb":"drive","channel":"costs","from":0,"to":1,"start":{"after":"jsk-gives","gap":0},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"pp-fade","target":"pp","verb":"drive","channel":"on","from":1,"to":0,"start":{"after":"pp-flow","gap":0.4},"length":0.8,"ease":"eio","by":"hand"}

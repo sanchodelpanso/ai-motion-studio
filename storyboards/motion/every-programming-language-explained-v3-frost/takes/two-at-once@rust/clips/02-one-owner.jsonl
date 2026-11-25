@@ -1,0 +1,9 @@
+{"id":"gate-on","target":"gate","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"one-owner","part":"p2501","word":1,"said":"released","at":23.117},"length":1,"ease":"eio","by":"hand"}
+{"id":"trust-on","target":"t-rust","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"one-owner","part":"p2501","word":1,"said":"released","lead":-0.2,"at":23.467},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"rc-on","target":"rc","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"one-owner","part":"p2501","word":5,"said":"stops","at":25.122},"length":1,"ease":"eio","by":"hand"}
+{"id":"m-lk-own","target":"memcore","verb":"drive","channel":"lk","from":1,"to":2,"start":{"scene":"one-owner","part":"p2502","word":8,"said":"piece","at":32.381},"length":1.2,"ease":"eio","by":"hand"}
+{"id":"rc-own","target":"rc","verb":"drive","channel":"own","from":0,"to":1,"start":{"scene":"one-owner","part":"p2502","word":14,"said":"owner.","at":34.065},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"trust-off","target":"t-rust","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"one-owner","part":"p2503","word":0,"said":"When","at":34.666},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rc-drop","target":"rc","verb":"drive","channel":"drop","from":0,"to":1,"start":{"scene":"one-owner","part":"p2503","word":7,"said":"bottom","at":36.828},"length":2.2,"ease":"eio","by":"hand"}
+{"id":"m-lk-drop","target":"memcore","verb":"drive","channel":"lk","from":2,"to":3,"start":{"scene":"one-owner","part":"p2503","word":11,"said":"the","at":38.249},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"cam-borrow","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[40,0,1200,0,58,2500,14],"eio"]],"start":{"scene":"readers-or-writer","part":"p2601","word":0,"said":"Need","at":42.543},"length":2,"by":"hand"}

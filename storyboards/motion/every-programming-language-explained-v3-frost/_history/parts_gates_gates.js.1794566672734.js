@@ -1,0 +1,231 @@
+// Core 1's arithmetic unit as a logic-gate cascade (creator, 2026-11-13, their reference "The 3D logic gate cascade"):
+// one sage slab in three tiers stepping down along the flow (+x): eight input switches on the top tier (coral blocks
+// when on, slate when off, a rocker each), cream gates on the logic tier (AND, XOR, AND, OR), the two units on the
+// lowest tier (gold ADD and SUB) and the RESULT display at the end, its LED digits orange; bundles of thin coral traces
+// run between them over the tiers and down the steps. Around it on the paper, ink only (no blue: "blueprints as
+// additional elements"): dimension lines along the slab and two small gate schematics.
+// Channels, the same moments the silicon had: build 0 → 1 (the tiers rise, the parts drop in, the traces draw),
+// path 0 → 3 (the open path: switches → gates, gates → the chosen unit, unit → RESULT, lit orange as it travels),
+// a, b, res (the values: the flags by the gates and the display; -1 none), op (0 ADD, 1 SUB), pat 0 → 1 (switches 2
+// and 4 flip: the pattern that turns add into subtract), flip 0 → 1 (curved coral arrows over the two that flip).
+// Units are the slab's own (it is 260 × 130, 30 high at its top tier); a take scales it with at.sc.
+const __gTIERS = [[-130, -62, 30], [-62, 38, 21], [38, 130, 12]], __gW = 130;
+const __gTop = (x) => x < -62 ? 30 : x < 38 ? 21 : 12;
+const __gP0 = [1, 0, 1, 1, 0, 0, 1, 0], __gP1 = [1, 0, 0, 1, 1, 0, 1, 0];
+const __gSwZ = (i) => -52.5 + i * 15, __gSWX = -104;
+const __gGATES = [['AND', -40, -42], ['XOR', -20, -14], ['AND', -40, 14], ['OR', -20, 42]];
+const __gUNITS = [['ADD', 82, -26], ['SUB', 82, 26]];
+const __gDISP = 124;
+const __gON = '#e07a5c', __gONHi = '#f3a07f', __gOFF = '#7d8895', __gOFFHi = '#a3adb8', __gWIRE = '#dd8f73';
+const __gSAGE = '#86937a', __gSAGESide = '#5f6854', __gCREAM = '#f1e9d3', __gCREAMSide = '#d9ccad', __gGOLD = '#c9a24e', __gGOLDSide = '#a2803a';
+// a 2D route [[x, z], …] over the tiers: its height follows each tier's top, dropping down the step where it crosses one
+function __gLift(pts, dy) {
+  const out = [], y = (x) => __gTop(x) + dy;
+  out.push([pts[0][0], y(pts[0][0]), pts[0][1]]);
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, z0] = pts[i - 1], [x1, z1] = pts[i];
+    for (const sx of [-62, 38]) if ((x0 < sx) !== (x1 < sx)) {
+      const f = (sx - x0) / (x1 - x0), z = z0 + (z1 - z0) * f, e = x1 > x0 ? .4 : -.4;
+      out.push([sx + e, y(x0), z], [sx + e, y(x1), z]);
+    }
+    out.push([x1, y(x1), z1]);
+  }
+  return out;
+}
+// a trace along 3D points: thin flat boxes, drawn from its start as k goes 0 → 1
+function __gTrace(pts, w, t, material) {
+  const g = new THREE.Group(), segs = [], unit = __shared('gUnit', () => new THREE.BoxGeometry(1, 1, 1).translate(.5, 0, 0));
+  const X = new THREE.Vector3(1, 0, 0);
+  let L = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const a = new THREE.Vector3(...pts[i - 1]), b = new THREE.Vector3(...pts[i]), len = a.distanceTo(b);
+    if (len < 1e-4) continue;
+    const m = new THREE.Mesh(unit, material); m.position.copy(a);
+    m.quaternion.setFromUnitVectors(X, b.clone().sub(a).normalize());
+    m.scale.set(len + w * .5, t, w); m.castShadow = false; m.receiveShadow = true;
+    g.add(m); segs.push({ m, len, from: L }); L += len;
+  }
+  const draw = (k) => {
+    const reach = Math.max(0, Math.min(1, k)) * L;
+    for (const s of segs) { const f = Math.max(0, Math.min(1, (reach - s.from) / s.len)); s.m.visible = f > 0; s.m.scale.x = Math.max(1e-4, f * s.len + (f >= 1 ? w * .5 : 0)); }
+  };
+  return { g, draw, L };
+}
+// a print standing on a face that looks along +x (its width along -z, its top up), centred on its group's origin
+function __gFace(w, h, draw, state) {
+  const holder = new THREE.Group(), m = ink(w, h, draw, { ppu: 30, lit: false, state: state ?? null });
+  m.rotation.x = Math.PI / 2; holder.add(m); holder.rotation.y = Math.PI / 2; holder.userData.print = m;
+  return holder;
+}
+function build(p) {
+  const g = new THREE.Group(), U = { tiers: [], sw: [], gates: [], units: [], flags: [], idle: [], hot: {}, arrows: [] };
+  // the slab: three tiers, each a block from the paper to its top
+  for (const [x0, x1, h] of __gTIERS) {
+    const t = rbox(x1 - x0, h, __gW, __gSAGE, { r: 1.2, bevel: .5, side: __gSAGESide }); t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
+  }
+  // the switches: a block (coral on, slate off) with a rocker, ON or OFF printed on the face toward the flow
+  const label = (s) => (c, w, h) => { txt(c, s, w / 2, h / 2 + .2, h * .62, { font: 'cond', weight: 800, col: P.ink, align: 'center', base: 'middle', track: .06 }); };
+  for (let i = 0; i < 8; i++) {
+    const s = new THREE.Group(); s.position.set(__gSWX, 30, __gSwZ(i)); g.add(s);
+    const baseOn = rbox(11, 6, 12, __gON, { r: 1, bevel: .4 }), baseOff = rbox(11, 6, 12, __gOFF, { r: 1, bevel: .4 });
+    const rock = new THREE.Group(); rock.position.y = 6; s.add(baseOn, baseOff, rock);
+    const rOn = box(5.5, 2.6, 9, __gONHi), rOff = box(5.5, 2.6, 9, __gOFFHi); rock.add(rOn, rOff);
+    const fOn = __gFace(11, 4.4, label('ON')), fOff = __gFace(11, 4.4, label('OFF'));
+    for (const f of [fOn, fOff]) { f.position.set(5.56, 3, 0); s.add(f); }
+    U.sw.push({ s, baseOn, baseOff, rock, rOn, rOff, fOn, fOff });
+  }
+  // the gates: cream blocks with a round front toward the flow, their kind printed on top
+  const dShape = (() => { const s = new THREE.Shape(); s.moveTo(-11, -8); s.lineTo(3, -8); s.absarc(3, 0, 8, -Math.PI / 2, Math.PI / 2, false); s.lineTo(-11, 8); s.lineTo(-11, -8); return s; })();
+  const dGeo = __shared('gGate', () => { const e = new THREE.ExtrudeGeometry(dShape, { depth: 8.4, bevelEnabled: true, bevelThickness: .5, bevelSize: .5, bevelSegments: 2, curveSegments: 16 }); e.rotateX(-Math.PI / 2); e.translate(0, .5, 0); return e; });
+  for (const [kind, x, z] of __gGATES) {
+    const q = new THREE.Group(); q.position.set(x, __gTop(x), z); g.add(q);
+    const body = new THREE.Mesh(dGeo, [mat(__gCREAM), mat(__gCREAMSide)]); q.add(body);
+    const top = ink(20, 12, (c, w, h) => txt(c, kind, w / 2 - 1.5, h / 2 + .3, 5.2, { font: 'cond', weight: 800, col: P.ink, align: 'center', base: 'middle', track: .06 }), { ppu: 30 });
+    top.position.y = 9.45; q.add(top);
+    U.gates.push(q);
+  }
+  // the units: gold blocks with a step on top, ADD and SUB printed; a coral ring round the one the path opens
+  for (const [kind, x, z] of __gUNITS) {
+    const q = new THREE.Group(); q.position.set(x, __gTop(x), z); g.add(q);
+    q.add(rbox(26, 9, 20, __gGOLD, { r: 1.4, bevel: .5, side: __gGOLDSide }));
+    const step = rbox(10, 3, 14, __gGOLD, { r: 1, bevel: .3, side: __gGOLDSide }); step.position.set(8, 9, 0); q.add(step);
+    const top = ink(14, 16, (c, w, h) => txt(c, kind, w / 2, h / 2 + .3, 5.4, { font: 'cond', weight: 800, col: P.ink, align: 'center', base: 'middle', track: .06 }), { ppu: 30 });
+    top.position.set(-5, 9.05, 0); q.add(top);
+    const ring = new THREE.Group(), hw = 15.5, hd = 12.5;
+    for (const [a, b] of [[[-hw, .5, -hd], [hw, .5, -hd]], [[hw, .5, -hd], [hw, .5, hd]], [[hw, .5, hd], [-hw, .5, hd]], [[-hw, .5, hd], [-hw, .5, -hd]]]) ring.add(rod(a, b, .55, P.signal));
+    ring.visible = false; q.add(ring);
+    U.units.push({ q, ring });
+  }
+  // the display: a dark bar at the end of the flow, RESULT and the LED digits on its face
+  const disp = new THREE.Group(); disp.position.set(__gDISP, 12, 0); g.add(disp);
+  disp.add(rbox(12, 26, 112, '#2f3337', { r: 1.4, bevel: .5, side: '#24272a' }));
+  const screen = __gFace(104, 20, (c, w, h, s) => {
+    c.fillStyle = '#17191b'; rr(c, 0, 0, w, h, 1.6); c.fill();
+    txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: '#ff7b4f', base: 'middle', track: .12 });
+    // the digits' recess: the unlit segments faint, the value bright
+    c.fillStyle = '#0d0e0f'; rr(c, w - 44, 2.5, 40, h - 5, 1.2); c.fill();
+    txt(c, '88', w - 6, h / 2 + .6, 15, { font: 'mono', weight: 500, col: '#3a221b', align: 'right', base: 'middle' });
+    if (s && s.v >= 0) txt(c, String(s.v), w - 6, h / 2 + .6, 15, { font: 'mono', weight: 500, col: '#ff6a3d', align: 'right', base: 'middle' });
+  }, { v: -1 });
+  screen.position.set(6.06, 13, 0); disp.add(screen); U.screen = screen.userData.print; U.disp = disp;
+  // the values' flags: a post and a small card by the gates (A by the first pair, B by the second), turned to the view
+  // cards three times the old size (reviewer, 2026-11-13), DM Mono numerals about as tall as the RESULT digits, short
+  // posts; A's card hangs right, B's left, so neither covers a gate
+  const FW = 40, FH = 25;
+  for (const [fx, fz, nm, side, ph] of [[-50, -60, 'A', 1, 9], [-56, 63, 'B', -1, 3]]) {
+    const f = new THREE.Group(); f.position.set(fx, 21, fz); g.add(f);
+    const post = new THREE.Mesh(__shared('gPost2', () => new THREE.CylinderGeometry(.7, .7, 1, 8).translate(0, .5, 0)), mat(P.ink)); post.scale.y = ph + 2; f.add(post);
+    const card = new THREE.Group(); card.position.y = ph; card.rotation.y = 35 * Math.PI / 180; f.add(card);
+    const cx = side * (FW / 2 - 1.5);
+    const cb = box(FW, FH, 1, '#fbf8ef'); cb.position.set(cx, 0, 0); card.add(cb);
+    const face = ink(FW - .4, FH - .4, (c, w, h, s) => {
+      c.strokeStyle = P.ink; c.lineWidth = .7; rr(c, 1.1, 1.1, w - 2.2, h - 2.2, .6); c.stroke();
+      txt(c, nm, 3.2, h / 2 + .4, 9, { font: 'cond', weight: 800, col: P.inkSoft, base: 'middle' });
+      txt(c, s && s.v >= 0 ? String(s.v) : '', w - 3, h / 2 + .9, 17, { font: 'mono', weight: 500, col: P.ink, align: 'right', base: 'middle' });
+    }, { ppu: 24, lit: false, state: { v: -1 } });
+    face.rotation.x = Math.PI / 2; face.position.set(cx, FH / 2, .52); card.add(face);
+    f.visible = false; U.flags.push({ f, face });
+  }
+  // the traces: switch → gate (one each), gate → bus → each unit (four lanes), unit → display (four lanes)
+  const wIdle = mat(__gWIRE), wHot = glow(P.signal);
+  const route = (key, pts) => {
+    const idle = __gTrace(__gLift(pts, .18), .9, .3, wIdle); g.add(idle.g); idle.draw(1); U.idle.push(idle);
+    const hot = __gTrace(__gLift(pts, .42), 1.05, .32, wHot); g.add(hot.g); hot.draw(0); (U.hot[key] = U.hot[key] || []).push(hot);
+  };
+  for (let i = 0; i < 8; i++) {
+    const [, gx, gz] = __gGATES[i >> 1], z = __gSwZ(i), zt = gz + (i % 2 ? 3 : -3);
+    route('in' + i, [[__gSWX + 6, z], [-84, z], [-84 + Math.abs(zt - z), zt], [gx - 11.5, zt]]);
+  }
+  __gGATES.forEach(([, gx, gz], k) => {
+    const lane = -4.5 + k * 3;
+    for (const [u, [, ux, uz]] of __gUNITS.entries()) {
+      const lu = uz - 4.5 + k * 3, d1 = Math.abs(lane - gz), d2 = Math.abs(lu - lane);
+      route('mid' + u, [[gx + 11.5, gz], [-8, gz], [-8 + d1, lane], [44, lane], [44 + d2, lu], [ux - 13.5, lu]]);
+      route('out' + u, [[ux + 13.5, lu], [__gDISP - 6.5, lu]]);
+    }
+  });
+  // the curved arrows over the two switches that flip: an arch along the flow and a head pointing down
+  for (const i of [2, 4]) {
+    const a = new THREE.Group(); a.position.set(__gSWX, 30 + 11, __gSwZ(i)); g.add(a);
+    const arc = new THREE.Mesh(__shared('gArc', () => new THREE.TorusGeometry(6.5, .6, 8, 28, Math.PI * .9)), glow(P.signal));
+    arc.rotation.z = Math.PI * .05; a.add(arc);
+    const head = new THREE.Mesh(__shared('gHead', () => new THREE.ConeGeometry(1.7, 3.6, 12)), glow(P.signal));
+    // the head where the rocker will go: on (2 turns off: toward -x), off (4 turns on: toward +x)
+    const sx = __gP1[i] > __gP0[i] ? 6.5 : -6.5; head.position.set(sx, -1.2, 0); head.rotation.z = Math.PI; a.add(head);
+    if (sx < 0) arc.rotation.y = Math.PI;
+    a.visible = false; U.arrows.push(a);
+  }
+  // the ink round it on the paper: dimension lines and two small schematics, drawn as the reference's margins are
+  const PW = 640, PD = 520, paper = ink(PW, PD, (c, w, h) => {
+    const X = (x) => x + PW / 2, Z = (z) => z + PD / 2;
+    c.strokeStyle = P.ink; c.fillStyle = P.ink; c.lineWidth = .45;
+    const tick = (x, z, ang) => { c.save(); c.translate(x, z); c.rotate(ang); c.beginPath(); c.moveTo(-1.6, 1.6); c.lineTo(1.6, -1.6); c.stroke(); c.restore(); };
+    const dim = (x0, z0, x1, z1, ox, oz, label) => {
+      // extension lines from the part, the dimension line with its ticks, the figure in its middle along it
+      c.beginPath(); c.moveTo(X(x0), Z(z0)); c.lineTo(X(x0 + ox * 1.25), Z(z0 + oz * 1.25)); c.moveTo(X(x1), Z(z1)); c.lineTo(X(x1 + ox * 1.25), Z(z1 + oz * 1.25)); c.stroke();
+      const ax = X(x0 + ox), az = Z(z0 + oz), bx = X(x1 + ox), bz = Z(z1 + oz), ang = Math.atan2(bz - az, bx - ax);
+      c.beginPath(); c.moveTo(ax, az); c.lineTo(bx, bz); c.stroke(); tick(ax, az, ang); tick(bx, bz, ang);
+      c.save(); c.translate((ax + bx) / 2, (az + bz) / 2); c.rotate(ang);
+      const tw = txt(c, label, 0, 0, 4.6, { font: 'cond', weight: 600, col: 'rgba(0,0,0,0)', track: .04 });
+      c.fillStyle = 'rgba(239,232,212,1)'; c.fillRect(-tw / 2 - 1.5, -3, tw + 3, 6);
+      txt(c, label, 0, .2, 4.6, { font: 'cond', weight: 600, col: P.ink, align: 'center', base: 'middle', track: .04 }); c.restore();
+    };
+    dim(-130, 65, 130, 65, 0, 20, '38 µm');
+    dim(130, -65, 130, 65, 22, 0, '19 µm');
+    // a schematic in the margin, turned to read upright from the view (yaw 35°): two gates into a third
+    const sketch = (cx, cz, flip) => {
+      c.save(); c.translate(X(cx), Z(cz)); c.rotate(-35 * Math.PI / 180); c.lineWidth = .5;
+      const andG = (x, y) => { c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x + 6, y - 6); c.arc(x + 6, y, 6, -Math.PI / 2, Math.PI / 2); c.lineTo(x, y + 6); c.closePath(); c.stroke(); };
+      const orG = (x, y) => { c.beginPath(); c.moveTo(x, y - 6); c.quadraticCurveTo(x + 9, y - 6, x + 14, y); c.quadraticCurveTo(x + 9, y + 6, x, y + 6); c.quadraticCurveTo(x + 4, y, x, y - 6); c.stroke(); };
+      andG(-22, -11); (flip ? orG : andG)(-22, 11); orG(4, 0);
+      c.beginPath();
+      for (const y of [-14, -8, 8, 14]) { c.moveTo(-34, y); c.lineTo(-22 + (y > 0 && flip ? 2 : 0), y); }
+      c.moveTo(-10, -11); c.lineTo(-3, -11); c.lineTo(-3, -3); c.lineTo(5, -3);
+      c.moveTo(-10 + (flip ? 4 : 0), 11); c.lineTo(-3, 11); c.lineTo(-3, 3); c.lineTo(5, 3);
+      c.moveTo(18, 0); c.lineTo(28, 0); c.stroke();
+      for (const [y, n] of [[-14, '1'], [-8, '2'], [8, '3'], [14, '4']]) txt(c, n, -37, y + .2, 3.4, { font: 'mono', col: P.inkSoft, align: 'right', base: 'middle' });
+      txt(c, 'Y', 30, .2, 3.6, { font: 'mono', col: P.inkSoft, base: 'middle' });
+      c.beginPath(); c.arc(28, 0, .9, 0, Math.PI * 2); c.fill();
+      c.restore();
+    };
+    sketch(20, -190, false); sketch(-10, 190, true);
+  }, { ppu: 8, lit: false });
+  paper.position.y = .06; paper.receiveShadow = false; paper.material.depthWrite = false; paper.renderOrder = -1; g.add(paper); U.paper = paper;
+  g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = U;
+  return g;
+}
+function update(g, p, ch) {
+  const U = g.userData, b = Math.max(0, Math.min(1, ch.build ?? 1));
+  const win = (a, z) => Math.max(0, Math.min(1, (b - a) / (z - a)));
+  // build: the tiers rise one after another, the parts drop in, the traces draw
+  U.tiers.forEach((t, i) => rise(t, win(i * .08, .3 + i * .08)));
+  const path = Math.max(0, Math.min(3, ch.path ?? 0)), op = (ch.op ?? 0) > .5 ? 1 : 0, pat = Math.max(0, Math.min(1, ch.pat ?? 0));
+  const f1 = Math.min(1, path), f2 = Math.max(0, Math.min(1, path - 1)), f3 = Math.max(0, Math.min(1, path - 2));
+  U.sw.forEach((s, i) => {
+    const k = win(.38 + i * .03, .62 + i * .03); s.s.visible = k > .001; s.s.position.y = 30 + (1 - ease(k)) * 16;
+    const v = __gP0[i] + (__gP1[i] - __gP0[i]) * pat, on = v > .5;
+    s.baseOn.visible = s.rOn.visible = s.fOn.visible = on; s.baseOff.visible = s.rOff.visible = s.fOff.visible = !on;
+    s.rock.rotation.z = (v * 2 - 1) * .38;
+  });
+  U.gates.forEach((q, i) => { const k = win(.3 + i * .04, .55 + i * .04); q.visible = k > .001; q.scale.setScalar(Math.max(.001, .6 + .4 * ease(k))); });
+  U.units.forEach((u, i) => {
+    const k = win(.42 + i * .04, .66 + i * .04); u.q.visible = k > .001; u.q.scale.setScalar(Math.max(.001, .6 + .4 * ease(k)));
+    u.ring.visible = f2 > .55 && op === i;
+  });
+  const dk = win(.46, .7); U.disp.scale.y = Math.max(.001, ease(dk)); U.disp.visible = dk > .001;
+  const tk = win(.6, 1);
+  for (const t of U.idle) t.draw(tk);
+  // the open path: the traces of the switches that are on, then the lanes to the chosen unit, then on to RESULT
+  for (let i = 0; i < 8; i++) { const v = __gP0[i] + (__gP1[i] - __gP0[i]) * pat; for (const h of U.hot['in' + i]) h.draw(v > .5 ? f1 : 0); }
+  for (const u of [0, 1]) {
+    for (const h of U.hot['mid' + u]) h.draw(u === op ? f2 : 0);
+    for (const h of U.hot['out' + u]) h.draw(u === op ? f3 : 0);
+  }
+  const va = Math.round(ch.a ?? -1), vb = Math.round(ch.b ?? -1), vr = Math.round(ch.res ?? -1);
+  [[U.flags[0], va], [U.flags[1], vb]].forEach(([f, v]) => { f.f.visible = v >= 0 && b > .99; reink(f.face, { v }); });
+  reink(U.screen, { v: b > .7 ? vr : -1 });
+  const fl = Math.max(0, Math.min(1, ch.flip ?? 0));
+  for (const a of U.arrows) { a.visible = fl > .01; a.scale.setScalar(Math.max(.001, ease(fl))); }
+  U.paper.visible = b > .5;
+}

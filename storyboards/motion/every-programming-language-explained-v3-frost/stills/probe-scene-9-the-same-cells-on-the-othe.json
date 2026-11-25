@@ -1,0 +1,33 @@
+{
+ "$name": "probe-scene-9-the-same-cells-on-the-othe",
+ "scene": "two-walls",
+ "title": "Probe · scene 9, the same cells on the other chip",
+ "at": 10.5,
+ "seq": {
+  "scene": "two-walls",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[1110,0,850,4,52,4000,14]}},
+   {"id":"memcore","type":"memcore","about":"memcore","params":{},"at":{"y":0,"z":900,"x":900}},
+   {"id":"gates","type":"gates","about":"gates","params":{},"at":{"y":12,"z":975,"x":1330}},
+   {"id":"t-arm","type":"callout","about":"t-arm","params":{"logo":"arm-logo","word":"","word2":"","lw":1,"w":43,"d":30,"to":[0,-3.7,41.4]},"at":{"y":40,"z":500,"x":1020,"sc":3.5}},
+   {"id":"t-intel","type":"callout","about":"t-intel","params":{"logo":"intel-logo","word":"","word2":"","lw":1,"w":43,"d":30,"to":[0,-26.6,23.1]},"at":{"y":230,"z":360,"x":1720,"sc":3.5}}
+  ],
+  "clips": [
+   {"id":"memcore-step","target":"memcore","verb":"drive","channel":"step","from":18,"to":18,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-mc","target":"memcore","verb":"drive","channel":"mc","from":2,"to":2,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-w01","target":"memcore","verb":"drive","channel":"w01","from":0,"to":0,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-stamp","target":"memcore","verb":"drive","channel":"stamp","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-run","target":"memcore","verb":"drive","channel":"run","from":3,"to":3,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-fam","target":"memcore","verb":"drive","channel":"fam","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-xfer","target":"memcore","verb":"drive","channel":"xfer","from":0.85,"to":0.85,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"gates-cpu","target":"gates","verb":"drive","channel":"cpu","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"gates-build","target":"gates","verb":"drive","channel":"build","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"gates-res","target":"gates","verb":"drive","channel":"res","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"t-arm-on","target":"t-arm","verb":"drive","channel":"on","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"t-intel-on","target":"t-intel","verb":"drive","channel":"on","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794659272611
+}

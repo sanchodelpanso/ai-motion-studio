@@ -1,0 +1,120 @@
+{"id":"sqlcard-on-0","target":"sqlcard","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"sqlcard-type-0","target":"sqlcard","verb":"drive","channel":"type","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"sqlcard-run-0","target":"sqlcard","verb":"drive","channel":"run","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"sqlcard-dim-0","target":"sqlcard","verb":"drive","channel":"dim","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"sqlcard-spans-0","target":"sqlcard","verb":"drive","channel":"spans","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"cloop-on-0","target":"cloop","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"cloop-type-0","target":"cloop","verb":"drive","channel":"type","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"cloop-run-0","target":"cloop","verb":"drive","channel":"run","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"cloop-dim-0","target":"cloop","verb":"drive","channel":"dim","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"cloop-spans-0","target":"cloop","verb":"drive","channel":"spans","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-arrive-0","target":"db","verb":"drive","channel":"arrive","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-open-0","target":"db","verb":"drive","channel":"open","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-rows-0","target":"db","verb":"drive","channel":"rows","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-name-0","target":"db","verb":"drive","channel":"name","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-col-0","target":"db","verb":"drive","channel":"col","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-row-0","target":"db","verb":"drive","channel":"row","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-count-0","target":"db","verb":"drive","channel":"count","from":41,"to":41,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-top-0","target":"db","verb":"drive","channel":"top","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-wake-0","target":"db","verb":"drive","channel":"wake","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-seq-0","target":"db","verb":"drive","channel":"seq","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-idx-0","target":"db","verb":"drive","channel":"idx","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-hops-0","target":"db","verb":"drive","channel":"hops","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-lock-0","target":"db","verb":"drive","channel":"lock","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-pass-0","target":"db","verb":"drive","channel":"pass","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-done-0","target":"db","verb":"drive","channel":"done","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"db-wait-0","target":"db","verb":"drive","channel":"wait","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"sk-on-0","target":"sql-card","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"sk-g-0","target":"sql-card","verb":"drive","channel":"gives","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"sk-c-0","target":"sql-card","verb":"drive","channel":"costs","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"dc-blink","target":"dc","verb":"drive","channel":"blink","from":86,"to":140,"start":{"at":0},"length":52,"ease":"linear","by":"hand"}
+{"id":"db-lineoff-0","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"lineoff","from":0,"to":0,"start":{"at":0},"length":0.02}
+{"id":"db-sort-0","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"sort","from":0,"to":0,"start":{"at":0},"length":0.02}
+{"id":"db-pick-0","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"pick","from":0,"to":0,"start":{"at":0},"length":0.02}
+{"id":"db-link-0","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"link","from":0,"to":0,"start":{"at":0},"length":0.02}
+{"id":"tw-hiA-off","target":"tower","verb":"drive","channel":"hiA","from":1,"to":0,"start":{"scene":"say-what","part":"p3205","word":1,"said":"your","at":0.551},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"sql-on","target":"sqlcard","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"say-what","part":"p3207","word":1,"said":"only","lead":0},"length":1.0,"ease":"eio","by":"hand"}
+{"id":"cl-on","target":"cloop","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"say-what","part":"p3206","word":4,"said":"SQL,","lead":0},"length":1.0,"ease":"eio","by":"hand"}
+{"id":"cl-type","target":"cloop","verb":"drive","channel":"type","from":0,"to":3,"start":{"scene":"say-what","part":"p3206","word":6,"said":"completely","lead":0},"length":1.1,"ease":"eio","by":"hand"}
+{"id":"cl-dim","target":"cloop","verb":"drive","channel":"dim","from":0,"to":1,"start":{"scene":"say-what","part":"p3203","word":5,"said":"loop","at":13.248},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"cl-off","target":"cloop","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"say-what","part":"p3203","word":8,"said":"instruction.","lead":0.1},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"sql-t1","target":"sqlcard","verb":"drive","channel":"type","from":0,"to":1,"start":{"scene":"say-what","part":"p3207","word":6,"said":"want:","at":16.581},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"db-name","target":"db","verb":"drive","channel":"name","from":0,"to":1,"start":{"scene":"say-what","part":"p3207","word":8,"said":"videos,","at":17.562},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"sql-t2","target":"sqlcard","verb":"drive","channel":"type","from":1,"to":2,"start":{"scene":"say-what","part":"p3207","word":9,"said":"set","at":18.463},"length":0.7,"ease":"eio","by":"hand"}
+{"id":"db-col","target":"db","verb":"drive","channel":"col","from":0,"to":1,"start":{"scene":"say-what","part":"p3207","word":10,"said":"likes","at":18.763},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"sql-t3","target":"sqlcard","verb":"drive","channel":"type","from":2,"to":3,"start":{"scene":"say-what","part":"p3207","word":15,"said":"where","at":20.405},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"sql-t6","target":"sqlcard","verb":"drive","channel":"type","from":3,"to":6,"start":{"scene":"say-what","part":"p3208","word":0,"said":"Ask","at":22.887},"length":1.5,"ease":"eio","by":"hand"}
+{"id":"db-top","target":"db","verb":"drive","channel":"top","from":0,"to":1,"start":{"scene":"say-what","part":"p3208","word":5,"said":"liked","at":23.929},"length":1.8,"ease":"eio","by":"hand"}
+{"id":"sql-span","target":"sqlcard","verb":"drive","channel":"spans","from":0,"to":2,"start":{"scene":"say-what","part":"p3208","word":11,"said":"one","at":25.993},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"cam-rack","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[0.45,[1050,0,-380,20,48,4300,14],"ein"],[1,[250,70,-70,35,26,1900,14],"eout"]],"start":{"at":0.0},"length":2.0,"by":"hand","about":"(creator 1035) from chapter 7's pipeline straight to the server and the stack beside it"}
+{"id":"dc-out1","target":"dc","verb":"drive","channel":"out1","from":0,"to":1,"start":{"scene":"say-what","part":"p3205","word":6,"said":"data","at":1.653},"length":0.9,"ease":"eio","by":"hand"}
+{"id":"db-arrive","target":"db","verb":"drive","ease":"linear","by":"hand","channel":"arrive","from":0,"to":1,"start":{"scene":"say-what","part":"p3205","word":8,"said":"where","at":2.495},"length":1}
+{"id":"cam-follow","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[0.5,[560,0,-330,4,52,3000,14],"ein"],[1,[980,0,-560,8,56,2300,14],"eout"]],"start":{"scene":"say-what","part":"p3205","word":8,"said":"where","at":2.495},"length":1.5,"by":"hand","about":"Straight on from the rack to the table (comment 950)"}
+{"id":"db-open","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"open","from":0,"to":1,"start":{"after":"db-arrive","gap":0},"length":1}
+{"id":"db-rows","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"rows","from":0,"to":800000000,"start":{"scene":"say-what","part":"p3205","word":19,"said":"eight","at":5.601},"length":1.1}
+{"id":"db-lineoff","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"lineoff","from":0,"to":1,"start":{"scene":"say-what","part":"p3206","word":1,"said":"language","at":7.685},"length":1}
+{"id":"cam-sql","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[729,0,-560,0,89,3400,14],"eio"]],"start":{"scene":"say-what","part":"p3206","word":1,"said":"language","at":7.685},"length":1.6,"by":"hand"}
+{"id":"dc-out1-back","target":"dc","verb":"drive","channel":"out1","from":1,"to":0,"start":{"scene":"say-what","part":"p3206","word":4,"said":"SQL,","at":8.949},"length":1,"ease":"eio","by":"hand"}
+{"id":"sql-run0","target":"sqlcard","verb":"drive","channel":"run","from":-1,"to":0,"start":{"scene":"say-what","part":"p3207","word":7,"said":"update","at":17.261},"length":0.3,"ease":"eio","by":"hand"}
+{"id":"sql-run1","target":"sqlcard","verb":"drive","channel":"run","from":0,"to":1,"start":{"scene":"say-what","part":"p3207","word":9,"said":"set","at":18.463},"length":0.3,"ease":"eio","by":"hand"}
+{"id":"sql-run2","target":"sqlcard","verb":"drive","channel":"run","from":1,"to":2,"start":{"scene":"say-what","part":"p3207","word":15,"said":"where","at":20.405},"length":0.3,"ease":"eio","by":"hand"}
+{"id":"db-row","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"row","from":0,"to":1,"start":{"scene":"say-what","part":"p3207","word":19,"said":"nine","at":21.586},"length":0.5}
+{"id":"sql-run4","target":"sqlcard","verb":"drive","channel":"run","from":2,"to":4,"start":{"scene":"say-what","part":"p3208","word":0,"said":"Ask","at":22.887},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"db-row-off","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"row","from":1,"to":0,"start":{"scene":"say-what","part":"p3208","word":0,"said":"Ask","at":22.887},"length":0.5}
+{"id":"db-sort","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"sort","from":0,"to":1,"start":{"scene":"say-what","part":"p3208","word":4,"said":"most","at":23.669},"length":0.6}
+{"id":"cam-top","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[729,0,-450,0,89,3450,14],"eio"]],"start":{"scene":"say-what","part":"p3208","word":5,"said":"liked","at":23.929},"length":1.4,"by":"hand"}
+{"id":"sql-run5","target":"sqlcard","verb":"drive","channel":"run","from":4,"to":5,"start":{"scene":"say-what","part":"p3208","word":8,"said":"and","at":25.472},"length":0.3,"ease":"eio","by":"hand"}
+{"id":"cw-hide-memcore","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-gates","target":"gates","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-cpu2","target":"cpu2","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-compiler","target":"compiler","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-same","target":"same","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-stencil","target":"stencil","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-lists","target":"lists","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-dev-yt","target":"dev-yt","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-lid-arm","target":"lid-arm","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-lid-x86","target":"lid-x86","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-bc","target":"bc","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-heap","target":"heap","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-heap2","target":"heap2","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-jcard","target":"jcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-swcard","target":"swcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-gocard","target":"gocard","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-tasks","target":"tasks","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-req","target":"req","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-race","target":"race","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-rcard","target":"rcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-gate","target":"gate","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-own","target":"own","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-brw","target":"brw","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-life","target":"life","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-blds","target":"blds","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-speed","target":"speed","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-hide-bars","target":"bars","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
+{"id":"cw-off-dev-chrome","target":"dev-chrome","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"say-what","part":"p3205","word":1,"said":"your","at":0.551},"length":0.8,"by":"hand"}
+{"id":"cw-off-dev-unreal","target":"dev-unreal","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"say-what","part":"p3205","word":1,"said":"your","at":0.551},"length":0.8,"by":"hand"}
+{"id":"phwave-card-0","target":"phwave","verb":"drive","channel":"card","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"phwave-line-0","target":"phwave","verb":"drive","channel":"line","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"phwave-on","target":"phwave","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"say-what","part":"p3205","word":2,"said":"like","at":0.812},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"phwave-off","target":"phwave","verb":"drive","channel":"line","from":1,"to":0,"start":{"scene":"say-what","part":"p3205","word":9,"said":"it","at":2.675},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"jsb1-waves-off","about":"The browser chapter radio waves stop as the like goes to the data centre (comments 952, 960)","target":"jsb1","verb":"drive","channel":"line","from":1,"to":0,"start":{"scene":"say-what","part":"p3205","word":1,"said":"your","at":0.551},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"jsb2-waves-off","about":"The browser chapter radio waves stop as the like goes to the data centre (comments 952, 960)","target":"jsb2","verb":"drive","channel":"line","from":1,"to":0,"start":{"scene":"say-what","part":"p3205","word":1,"said":"your","at":0.551},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"pl-x","target":"tower","verb":"drive","channel":"pullX","from":55,"to":55,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":4,"to":4,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1,"ease":"eio","by":"hand"}
+{"id":"ret-push-say-what-9","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[731,0,-561,1,89,3330,14],"eio"]],"start":{"scene":"say-what","part":"p3203","word":0,"said":"You","lead":0,"at":12.271},"length":10,"by":"hand","about":"(retention pass 2026-11-24) a 15 s hold on one framing: a slow push-in from this sentence"}
+{"id":"rb8-pl-at","target":"tower","verb":"drive","channel":"pullAt","from":4,"to":4,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb8-pl-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb8-pl-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"at":0.6},"length":1.0,"ease":"eio","about":"(creator 1033) chapter 7's close, moved here: its block settles into the stack as the camera arrives","by":"hand"}
+{"id":"rb8-hiA","target":"tower","verb":"drive","channel":"hiA","from":0,"to":1,"start":{"at":0.8},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"rb8-hide-pp","target":"pp","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
+{"id":"rb8-hide-pcard","target":"pcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
+{"id":"rb8-hide-jsrc","target":"jsrc","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
+{"id":"rb8-hide-tscard","target":"tscard","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
+{"id":"rb8-hide-jit","target":"jit","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
+{"id":"rb8-hide-jsq","target":"jsq","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
+{"id":"rb8-hide-jsb1","target":"jsb1","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
+{"id":"rb8-hide-jsb2","target":"jsb2","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
+{"id":"rb8-dc-in","target":"dc","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"at":0.6},"length":0.8,"by":"hand","about":"(creator 1035) the server is back: the like lands in it, and SQL is explained beside it"}
+{"id":"dc-off8","target":"dc","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"say-what","part":"p3206","word":4,"said":"SQL,","lead":0},"length":0.6,"by":"hand","about":"(comment 1087) the rack leaves once the like is on the table: no leftover at the frame's corner"}

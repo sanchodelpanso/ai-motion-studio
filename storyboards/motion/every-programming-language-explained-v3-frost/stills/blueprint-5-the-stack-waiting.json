@@ -1,0 +1,50 @@
+{
+ "$name": "blueprint-5-the-stack-waiting",
+ "scene": "the-question",
+ "title": "Blueprint 5 · The stack waiting",
+ "at": 14,
+ "seq": {
+  "scene": "the-question",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[70,30,120,35,32,1700,14]}},
+   {"id":"phone","type":"phone","about":"The phone.","params":{"spread":100},"at":{"y":0,"z":0,"x":100}},
+   {"id":"silicon","type":"silicon","about":"The die, drawn out on the paper.","params":{"from":[-140,133,-191.8],"home":[250,0,175]},"at":{"y":0,"z":175,"x":250,"rot":0.6108652381980153}},
+   {"id":"stack","type":"stack","about":"The stack: the map.","params":{},"at":{"y":0,"z":120,"x":-150,"rot":0.6108652381980153}},
+   {"id":"t-swift","type":"callout","about":"Swift.","params":{"logo":"swift-logo","word":"Swift","w":94,"d":30,"to":[-10,-121.4,8.100000000000009]},"at":{"y":194,"z":77.99999999999999,"x":90}},
+   {"id":"t-c","type":"callout","about":"C.","params":{"logo":"c-logo-2","word":"C","w":54,"d":30,"to":[36,-57,8.200000000000003]},"at":{"y":190,"z":-25.000000000000014,"x":74}},
+   {"id":"t-cpp","type":"callout","about":"C++.","params":{"logo":"c-logo","word":"C++","w":74,"d":30,"to":[-12,-57,8.200000000000003]},"at":{"y":190,"z":-25.000000000000014,"x":122}},
+   {"id":"t-asm","type":"callout","about":"Assembly.","params":{"word":"Assembly","w":94,"d":30,"to":[8,-53,1.8000000000000114]},"at":{"y":194,"z":-122.00000000000001,"x":108}},
+   {"id":"dc","type":"datacentre","about":"The data centre: one black rack on the paper.","params":{},"at":{"y":0,"z":-130,"x":390}},
+   {"id":"dc-go","type":"callout","about":"Go.","params":{"logo":"go-logo","word":"Go","w":64,"d":30,"to":[99.5,-8,-34]},"at":{"y":88,"z":-90,"x":270}},
+   {"id":"dc-sql","type":"callout","about":"SQL.","params":{"word":"SQL","w":44,"d":30,"to":[99.5,-6,-34]},"at":{"y":62,"z":-90,"x":270}},
+   {"id":"dc-py","type":"callout","about":"Python.","params":{"logo":"python-logo","word":"Python","w":104,"d":30,"to":[107.5,-4,-34]},"at":{"y":36,"z":-90,"x":262}},
+   {"id":"road","type":"route","about":"The like's road from the modem's foot to the rack.","params":{"points":[[0,0],[194,0],[194,-14],[250,-14]]},"at":{"y":0,"z":-116,"x":116}}
+  ],
+  "clips": [
+   {"id":"phone-stand","target":"phone","verb":"drive","channel":"stand","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-open","target":"phone","verb":"drive","channel":"open","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-liked","target":"phone","verb":"drive","channel":"liked","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-count","target":"phone","verb":"drive","channel":"count","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-chip","target":"phone","verb":"drive","channel":"chip","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-dieOut","target":"phone","verb":"drive","channel":"dieOut","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-proj","target":"silicon","verb":"drive","channel":"proj","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-labels","target":"silicon","verb":"drive","channel":"labels","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-cells","target":"silicon","verb":"drive","channel":"cells","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-flat","target":"silicon","verb":"drive","channel":"flat","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-path","target":"silicon","verb":"drive","channel":"path","from":3,"to":3,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-a","target":"silicon","verb":"drive","channel":"a","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-b","target":"silicon","verb":"drive","channel":"b","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-res","target":"silicon","verb":"drive","channel":"res","from":41,"to":41,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-op","target":"silicon","verb":"drive","channel":"op","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-pat","target":"silicon","verb":"drive","channel":"pat","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"stack-drawn","target":"stack","verb":"drive","channel":"drawn","from":10,"to":10,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"stack-named","target":"stack","verb":"drive","channel":"named","from":10,"to":10,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"stack-filled","target":"stack","verb":"drive","channel":"filled","from":0,"to":0,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"road-draw","target":"road","verb":"drive","channel":"draw","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"road-quiet","target":"road","verb":"drive","channel":"quiet","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794518875110
+}

@@ -1,0 +1,11 @@
+{"id":"st-card","target":"steer","verb":"drive","channel":"card","from":0,"to":1,"start":{"scene":"steering-wheel","part":"p3601","word":3,"said":"AI","at":39.294},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"st-line","target":"steer","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"steering-wheel","part":"p3603","word":8,"said":"steering","at":47.642},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"st-busy","target":"steer","verb":"drive","channel":"busy","from":0,"to":1,"start":{"scene":"steering-wheel","part":"p3603","word":13,"said":"real","at":49.605},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"st-learn","target":"steer","verb":"drive","channel":"learn","from":0,"to":1,"start":{"scene":"steering-wheel","part":"p3603","word":14,"said":"work","at":49.886},"length":4,"ease":"eio","by":"hand"}
+{"id":"cam-stack9","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[159,185,-137,75,28,1550,14],"eio"]],"start":{"scene":"steering-wheel","part":"p3604","word":5,"said":"writing,","lead":0.4,"at":55.507},"length":2,"by":"hand"}
+{"id":"py-on","target":"py-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"after":"cam-stack9","gap":-0.6},"length":0.7,"ease":"eio","by":"hand"}
+{"id":"py-gives","target":"py-card","verb":"drive","channel":"gives","from":0,"to":1,"start":{"after":"py-on","gap":0.1},"length":0.7,"ease":"eio","by":"hand"}
+{"id":"py-costs","target":"py-card","verb":"drive","channel":"costs","from":0,"to":1,"start":{"after":"py-gives","gap":0.1},"length":0.7,"ease":"eio","by":"hand"}
+{"id":"t-gpulit","target":"tower","verb":"drive","channel":"gpulit","from":0,"to":1,"start":{"scene":"steering-wheel","part":"p3604","word":22,"said":"processor.","lead":0.6,"at":62.185},"length":1,"ease":"eio","by":"hand"}
+{"id":"steer-on","target":"steer","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"cam-steer","offset":0.3},"length":1.2,"ease":"eio","by":"hand"}
+{"id":"steer-fade","target":"steer","verb":"drive","channel":"fade","from":0,"to":1,"start":{"with":"cam-stack9","offset":0.2},"length":1.2,"ease":"eio","by":"hand"}

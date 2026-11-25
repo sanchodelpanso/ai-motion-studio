@@ -1,0 +1,16 @@
+{
+ "$name": "endcard",
+ "about": "The video's last two seconds: a page laid over the phone's screen at its home: THANKS FOR WATCHING, the channel, the like pill filled at 42 and Subscribe pressed with no finger (rings, then the grey Subscribed pill with its bell).",
+ "size": [66,144],
+ "params": {"count":{"kind":"number","default":42,"about":"the like's count on the pill"}},
+ "channels": {
+  "on": {"kind":"progress","default":0,"about":"0 → 1 the page fades in over the phone's"},
+  "sub": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the Subscribe press: rings spread, the pill turns grey Subscribed"
+  }
+ },
+ "code": {"file":"parts/endcard/endcard.js"},
+ "made": {"by":"hand","at":1795104000000}
+}

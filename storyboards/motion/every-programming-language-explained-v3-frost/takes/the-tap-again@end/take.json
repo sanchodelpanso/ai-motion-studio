@@ -1,0 +1,33 @@
+{
+ "$name": "the-tap-again@end",
+ "scene": "the-tap-again",
+ "span": ["the-tap-again","the-same-promise"],
+ "length": 40.186,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "look": {"tune":{"ao":0}},
+ "carry": {
+  "from": "one-core@gpu",
+  "ids": ["memcore","gates","cpu2","compiler","tower","phone","sheet","bc","dc","go","rc","gate","jsb","jq","jc","pp","db","race","crate","steer","die","px","fs10","shader","gpu-card"]
+ },
+ "clips": {
+  "$scenes": [
+   {"scene":"the-tap-again","at":0,"file":"clips/01-the-tap-again.jsonl"},
+   {"scene":"the-same-promise","at":31.275,"file":"clips/02-the-same-promise.jsonl"}
+  ]
+ },
+ "made": "by hand: the finale as one shot from the previous chapter's last frame (2026-11-15)",
+ "instances": [
+  {"id":"camera","type":"camera","about":"One camera through the finale.","at":{"x":0,"y":0},"params":{"orbit":[159,185,-137,75,28,1550,14]}},
+  {"id":"road","type":"finaldot","about":"Scene 39: the like's whole road, one dot from the display to the rack.","at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"stations":[[100,190,8],[100,222,-60],[440,12,634],[1360,22,720],[100,205,-235],[390,66,-110],[520,4,-92],[150,115,-20],[124,60,-114]],"via":{"1":[[100,0,140],[180,0,150],[500,0,480],[440,4,560]],"2":[[796,4,634],[796,4,845],[1300,4,845]],"3":[[1300,4,845],[180,0,160],[180,0,-200],[100,0,-235]],"4":[[100,0,-235],[300,0,-60],[390,0,-60]],"5":[[420,4,-92]],"6":[[300,60,-40]]}}},
+  {"id":"f-swift","type":"callout","about":"Scene 39: Swift draws the button.","at":{"x":-300,"y":150,"z":110,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"swift-logo","lw":1,"word":"Swift","word2":"","w":150,"d":40,"px":30,"to":[400,40,-102]}},
+  {"id":"f-c","type":"callout","about":"Scene 39: C feels your thumb.","at":{"x":-320,"y":220,"z":-110,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"c-logo-2","lw":1,"word":"C","word2":"","w":150,"d":40,"px":30,"to":[420,2,50]}},
+  {"id":"f-mc","type":"callout","about":"Scene 39: machine code opens the switches.","at":{"x":1150,"y":330,"z":480,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Machine code","word2":"","w":210,"d":40,"px":30,"to":[210,-308,240]}},
+  {"id":"f-asm","type":"callout","about":"Scene 39: assembly drives the radio.","at":{"x":-300,"y":300,"z":-330,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"asm-logo","lw":1,"word":"Assembly","word2":"","w":210,"d":40,"px":30,"to":[400,-95,95]}},
+  {"id":"f-go","type":"callout","about":"Scene 39: Go routes the like.","at":{"x":560,"y":320,"z":-440,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"go-logo","lw":1,"word":"Go","word2":"","w":150,"d":40,"px":30,"to":[-170,-254,330]}},
+  {"id":"f-sql","type":"callout","about":"Scene 39: SQL locks and saves it.","at":{"x":860,"y":200,"z":-280,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"sql-logo","lw":1,"word":"SQL","word2":"","w":150,"d":40,"px":30,"to":[-340,-196,188]}},
+  {"id":"f-py","type":"callout","about":"Scene 39: Python steers the model.","at":{"x":330,"y":300,"z":-400,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"python-logo","lw":1,"word":"Python","word2":"","w":150,"d":40,"px":30,"to":[-180,-185,380]}},
+  {"id":"f-gpu","type":"callout","about":"Scene 39: a GPU picks what you watch next.","at":{"x":40,"y":290,"z":-420,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"GPU","word2":"","w":150,"d":40,"px":30,"to":[84,-230,306]}},
+  {"id":"f-tenth","type":"callout","about":"Scene 39: all in a tenth of a second.","at":{"x":760,"y":460,"z":120,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"0.1 s","word2":"","w":120,"d":40,"px":44}}
+ ]
+}

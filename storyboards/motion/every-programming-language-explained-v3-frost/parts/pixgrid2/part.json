@@ -1,0 +1,28 @@
+{
+ "$name": "pixgrid2",
+ "about": "The display's pixels (chapter 10): a grid of raised pixels on a dark pane, 2532 PIXELS and 1170 along its edges; each pixel is the shader's answer for it. shape thumb (creator 2026-11-19): the like button's thumb outlined in ink on white, r fills it coral from the tap, outlined → filled; tap a coral ripple; guides dashed lines from chosen pixels to the edges, x = … y = … like a 2D plot, and the pixel's answer. Painted one after another by one dot, or every pixel set at once; 3,000,000 × 60 = 180,000,000 A SECOND.",
+ "size": [480,240],
+ "params": {
+  "cols": {"kind":"number","default":40},
+  "rows": {"kind":"number","default":20},
+  "pitch": {"kind":"number","default":12},
+  "tap": {"kind":"list","default":[0.62,0.55]},
+  "reach": {"kind":"number","default":0.03,"about":"how much of the grid the dot gets through when paint reaches 1"},
+  "shape": {"kind":"text","default":"disc","about":"disc (the old burst) or thumb"},
+  "size": {"kind":"number","default":0.7,"about":"the thumb's height in v"},
+  "guides": {"kind":"list","default":[],"about":"[[u, v, 'x = …', 'y = …', answer], …]"}
+ },
+ "channels": {
+  "on": {"kind":"progress","default":1},
+  "r": {"kind":"number","default":0,"about":"the fill's radius in v from where it was tapped (0 none)"},
+  "paint": {"kind":"progress","default":0,"about":"0 → 1 the dot paints pixels in scan order, up to reach of them"},
+  "all": {"kind":"progress","default":0,"about":"0 → 1 every pixel set at once (a quick wave)"},
+  "num": {"kind":"progress","default":0},
+  "labels": {"kind":"progress","default":0},
+  "tap": {"kind":"progress","default":0,"about":"0 → 1 a coral ripple spreads from where it was tapped"},
+  "guides": {"kind":"progress","default":0,"about":"0 → 1 the guides show"},
+  "ghost": {"kind":"progress","default":0,"about":"unused (kept so older holds stay valid)"}
+ },
+ "code": {"file":"parts/pixgrid2/pixgrid2.js"},
+ "made": {"by":"hand","at":1794963680532}
+}

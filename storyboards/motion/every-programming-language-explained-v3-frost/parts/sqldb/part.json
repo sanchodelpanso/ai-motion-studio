@@ -1,0 +1,26 @@
+{
+ "$name": "sqldb",
+ "about": "Chapter 8's database (scenes 32–33): the rack's sled opened flat into a table of videos (ID, TITLE, LIKES; 800,000,000 ROWS; this video row 942), the planner above it with C++'s logo and the SQL card on it (UPDATE videos SET likes = likes + 1 / WHERE id = 942, no loop, no note, no memory row struck), route A sweeping every row and greying out, an index tree with an orange dot hopping three levels to row 942, a latch closing on the row, two likes passing in turn (41 → 42 → 43), TAPS 2 · LIKES +2.",
+ "size": [700,560],
+ "params": {},
+ "channels": {
+  "open": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the table unfolds from its edge by the rack, then the planner and the tree"
+  },
+  "card": {"kind":"progress","default":0,"about":"0 → 1 the SQL card drops onto the planner"},
+  "none": {"kind":"progress","default":0,"about":"0 → 1 NO LOOP, NO NOTE, NO MEMORY ROW appear under the SQL, struck"},
+  "wake": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the planner wakes (C++ lit); route A sweeps every row and greys out"
+  },
+  "hops": {"kind":"number","default":0,"about":"0 → 3 the dot hops down the index tree to row 942"},
+  "lock": {"kind":"progress","default":0,"about":"0 → 1 the latch closes on row 942"},
+  "pass": {"kind":"number","default":0,"about":"0 → 2 the two likes pass in turn, the count 41 → 42 → 43"},
+  "done": {"kind":"progress","default":0,"about":"0 → 1 TAPS 2 · LIKES +2 in green"}
+ },
+ "code": {"file":"parts/sqldb/sqldb.js"},
+ "made": {"by":"hand","at":1794963689487}
+}

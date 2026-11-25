@@ -1,0 +1,113 @@
+{
+ "$name": "bctray",
+ "about": "Bytecode, the same for every chip (chapter 5, scene 19; comments 391–393): a gold trace from the Java line on its card to a tray on the paper, a dashed ink path on from the tray toward the chips (the way not taken); a signal runs out of likes++ and stops at the tray, where the four tiles one line compiles to (getfield likes, iconst_1, iadd, putfield likes) fill one by one, BYTECODE under it. Runtimes (black PCB boards, RUNTIME and their chip's name) rise beside the tray, wired to it and each to its chip; the same tiles light along the trace into each runtime's slots, it turns them into its chip's cells, a signal runs up into the chip, then 42 and a green tick. Small chips come up in a row, each with a small runtime on a bus from the tray: the same tiles light on it, a signal into the chip, ticked. Nothing flies: every move is a signal on a trace.",
+ "size": [
+  300,
+  120
+ ],
+ "params": {
+  "words": {
+   "kind": "list",
+   "default": [
+    "getfield likes",
+    "iconst_1",
+    "iadd",
+    "putfield likes"
+   ]
+  },
+  "runtimes": {
+   "kind": "list",
+   "default": [],
+   "about": "[[x, z, name, bits], …] from the node"
+  },
+  "minis": {
+   "kind": "list",
+   "default": [],
+   "about": "[[x, z, size], …] from the node"
+  },
+  "src": {
+   "kind": "list",
+   "default": [],
+   "about": "[[x, z], …] the trace from the code line to the tray, from the node"
+  },
+  "chipZ": {
+   "kind": "number",
+   "default": -170,
+   "about": "the chips' near edge (z from the node)"
+  },
+  "plateZ": {
+   "kind": "number",
+   "default": 140,
+   "about": "the small runtimes' row (z)"
+  },
+  "busZ": {
+   "kind": "number",
+   "default": 95,
+   "about": "the bus to the small chips (z)"
+  },
+  "trace": {
+   "kind": "boolean",
+   "default": true,
+   "about": "(comment 1111) false: no compile trace on the paper; the tray still rises as the compile reaches it"
+  }
+ },
+ "channels": {
+  "wireframe": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(creator, comment 969) 0 → 1 the whole part fades to a trace and keeps its edges as thin ink lines (the look's wireframe), as the phone before it materialises: there but not in use"
+  },
+  "comp": {
+   "kind": "number",
+   "default": 2,
+   "about": "0 → 1 the trace from the code line draws, its signal runs to the tray and stops there; 1 → 2 its stretch on the card pulls back to the card's edge (the card turns to other code)"
+  },
+  "tiles": {
+   "kind": "number",
+   "default": 4,
+   "about": "0 → 4 the tiles fill the tray in turn, each growing in its place"
+  },
+  "dock": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the runtimes rise out of the paper in place, the second a little after"
+  },
+  "ride": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → R the tiles light along runtime i's trace and fill its slots in place"
+  },
+  "turn": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → R runtime i's cells fill, a signal runs up into its chip, then 42 and the tick"
+  },
+  "more": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → M small chip k rises with its runtime, the tiles light on it, a signal into the chip, ticked"
+  },
+  "off": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the runtimes go dark: a dark strike across each, its face dimmed"
+  },
+  "wire": {
+   "kind": "number",
+   "default": 2,
+   "about": "0 → 1 the traces tray → runtimes draw; 1 → 2 runtimes → their chips (the dashed path fades)"
+  },
+  "solo": {
+   "kind": "number",
+   "default": 0,
+   "about": "(creator, 2026-11-19) 0 → 1: everything but the first runtime sinks back into the paper (tray, tiles, other runtimes, small chips, their traces)"
+  }
+ },
+ "code": {
+  "file": "parts/bctray/bctray.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794815600000
+ }
+}

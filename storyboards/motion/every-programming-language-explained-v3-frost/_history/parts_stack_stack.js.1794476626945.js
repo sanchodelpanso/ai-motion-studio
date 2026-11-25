@@ -1,0 +1,80 @@
+// The stack: the map of the video and its promise of "every language", printed on the paper. A column of trade cards,
+// eight floors from the chip up (height is how far a language stands from the chip): machine code, assembly, C, C++
+// beside Rust (the fourth floor two cards wide), the managed languages, JavaScript and TypeScript, Python, SQL at the
+// top; the GPU's tall card stands beside the column, as tall as it. Each card is an empty dashed outline until it
+// fills in: its logos, its name, what it gives (+) and what it costs (−). filled 0 → 10: how many cards have filled, in
+// the order the chapters fill them (machine code, assembly, C, C++, the managed ones, Rust, JavaScript, SQL, Python,
+// GPU); drawn 0 → 10: the empty outlines drawn in card by card, bottom up; named: how many of them show their name
+// (the lowest first); lit: the card at that place in the order framed orange (-1 none); dimOthers over 0.5 greys all but lit.
+const CARDS = [
+  { id: 'mc', floor: 0, name: 'MACHINE CODE', logos: [], plus: 'every switch yours', minus: 'unreadable' },
+  { id: 'asm', floor: 1, name: 'ASSEMBLY', logos: [], plus: 'words for patterns', minus: 'one chip only' },
+  { id: 'c', floor: 2, name: 'C', logos: ['c-logo-2'], plus: 'any chip, full speed', minus: 'memory by hand' },
+  { id: 'cpp', floor: 3, half: 0, name: 'C++', logos: ['c-logo'], plus: 'things, not numbers', minus: 'huge and sharp' },
+  { id: 'managed', floor: 4, name: 'JAVA · C# · KOTLIN · GO · SWIFT', logos: ['java-logo', 'c-logo-3', 'kotlin-logo', 'go-logo', 'swift-logo'], plus: 'memory handled', minus: 'pauses' },
+  { id: 'rust', floor: 3, half: 1, name: 'RUST', logos: ['rust-logo'], plus: 'checked before it runs', minus: 'a strict checker' },
+  { id: 'js', floor: 5, name: 'JAVASCRIPT · TYPESCRIPT', logos: ['javascript-logo', 'typescript-logo'], plus: 'runs in every browser', minus: 'loose kinds' },
+  { id: 'sql', floor: 7, name: 'SQL', logos: [], plus: 'say what, not how', minus: 'tables only' },
+  { id: 'python', floor: 6, name: 'PYTHON', logos: ['python-logo'], plus: 'easy to read', minus: 'slow on its own' },
+  { id: 'gpu', floor: -1, name: 'GPU', logos: [], plus: 'thousands at once', minus: 'one rule for all' },
+];
+const CW = 84, CH = 30, GAP = 4, GW = 34;
+function build(p) {
+  const g = new THREE.Group(), floors = 8, colD = floors * CH + (floors - 1) * GAP;
+  const place = (cd) => {
+    if (cd.floor < 0) return { x: CW / 2 + GAP + GW / 2, z: 0, w: GW, d: colD };
+    const z = colD / 2 - CH / 2 - cd.floor * (CH + GAP);
+    if (cd.half === undefined) return { x: 0, z, w: CW, d: CH };
+    const hw = (CW - GAP) / 2; return { x: -CW / 2 + hw / 2 + cd.half * (hw + GAP), z, w: hw, d: CH };
+  };
+  // the empty outlines: one dashed print under the whole column
+  const W = CW + GAP + GW + 4, D = colD + 4;
+  const outlines = ink(W, D, (c, cw, cd, st) => {
+    c.strokeStyle = P.inkSoft; c.lineWidth = 1.3; c.setLineDash([3, 1.8]);
+    // drawn in card by card from the bottom up (the column first, the pair's second and the tall card last)
+    const order = [0, 1, 2, 3, 4, 6, 8, 7, 5, 9];
+    order.slice(0, Math.ceil(st.n)).forEach((ci, j) => {
+      const q = place(CARDS[ci]), x = q.x - q.w / 2 + cw / 2 - (GAP + GW) / 2, y = q.z - q.d / 2 + cd / 2;
+      rr(c, x, y, q.w, q.d, 1.5); c.stroke();
+      if (j < st.named) { c.setLineDash([]); txt(c, CARDS[ci].name, x + 4, y + q.d / 2 + 3, 7.4, { font: 'cond', weight: 800, col: P.inkSoft }); c.setLineDash([3, 1.8]); }
+    });
+  }, { ppu: 10, state: { n: 10, named: 0 } });
+  outlines.position.set((GAP + GW) / 2, .04, 0); g.add(outlines);
+  const cards = CARDS.map((k, i) => {
+    const q = place(k), tall = k.floor < 0, half = k.half !== undefined;
+    const draw = (c, cw, cd, s) => {
+      c.fillStyle = s.lit ? P.signalSoft : s.dim ? '#efece5' : P.card; rr(c, 0, 0, cw, cd, 1.5); c.fill();
+      const ink2 = s.dim ? '#bdbab2' : P.ink, soft = s.dim ? '#cfccc4' : P.inkSoft;
+      if (tall) {
+        txt(c, k.name, cw / 2, 18, 13, { font: 'cond', weight: 800, col: ink2, align: 'center' });
+        txt(c, 'CUDA · SHADERS', cw / 2, 28, 4.6, { font: 'cond', weight: 800, col: soft, align: 'center', max: cw - 4 });
+        ['+ thousands', 'at once'].forEach((l, i) => txt(c, l, cw / 2, 46 + i * 8, 5.6, { font: 'cond', weight: 800, col: s.dim ? soft : P.right, align: 'center', max: cw - 4 }));
+        ['− one rule', 'for all'].forEach((l, i) => txt(c, l, cw / 2, 70 + i * 8, 5.6, { font: 'cond', weight: 800, col: s.dim ? soft : P.wrong, align: 'center', max: cw - 4 }));
+      } else {
+        let x = 3;
+        const ls = k.logos.slice(0, half ? 1 : 5), lsz = k.logos.length > 2 ? 8 : 11;
+        for (const id of ls) { logo(c, id, x, 3, lsz, lsz, s.dim ? '#c9c6be' : undefined); x += lsz + 1.6; }
+        const nameSize = k.name.length > 14 ? 5.2 : half ? 7.4 : 8.6;
+        txt(c, k.name, ls.length ? x + 1 : 4, 3 + Math.max(lsz, 9) * .78, nameSize, { font: 'cond', weight: 800, col: ink2, max: cw - x - 4 });
+        txt(c, '+ ' + k.plus, 4, cd - 10.4, half ? 4.8 : 6, { font: 'cond', weight: 700, col: s.dim ? soft : P.right, max: cw - 8 });
+        txt(c, '− ' + k.minus, 4, cd - 3.2, half ? 4.8 : 6, { font: 'cond', weight: 700, col: s.dim ? soft : P.wrong, max: cw - 8 });
+      }
+      if (s.lit) { c.strokeStyle = P.signal; c.lineWidth = 2.6; rr(c, 1.2, 1.2, cw - 2.4, cd - 2.4, 1.5); c.stroke(); }
+    };
+    const body = card(q.w, q.d, draw, { ppu: 14, state: {}, t: .7 });
+    body.position.set(q.x, 0, q.z); g.add(body);
+    return { body, print: body.userData.print, i };
+  });
+  g.userData = { cards, outlines };
+  return g;
+}
+function update(g, p, ch) {
+  reink(g.userData.outlines, { n: Math.round(Math.max(0, Math.min(10, ch.drawn ?? 10)) * 4) / 4, named: Math.round(ch.named ?? 0) });
+  const n = ch.filled ?? 0, lit = Math.round(ch.lit ?? -1), dim = (ch.dimOthers ?? 0) > .5;
+  for (const c of g.userData.cards) {
+    const k = Math.max(0, Math.min(1, n - c.i));
+    c.body.visible = k > .01; c.body.scale.set(1, Math.max(.01, k), 1);
+    reink(c.print, { lit: c.i === lit, dim: dim && lit >= 0 && c.i !== lit });
+    if (c.i === lit) accent(c.body, true);
+  }
+}

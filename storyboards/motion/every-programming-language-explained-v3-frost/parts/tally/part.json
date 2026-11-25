@@ -1,0 +1,12 @@
+{
+ "$name": "tally",
+ "about": "Chapter 5's Swift counter (scene 23): a small graphite clip gripping the memory plate's left edge beside the like's locker, a light metal jaw over the margin, a white window on top with the count of notes still pointing at the locker, large; Swift's logo on the paper beside it. A change rolls the old number out and the new one in.",
+ "size": [140,60],
+ "params": {},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the clip comes down onto the plate's edge and snaps shut"},
+  "count": {"kind":"number","default":3,"about":"the number in the window (whole numbers; between two the roll)"}
+ },
+ "code": {"file":"parts/tally/tally.js"},
+ "made": {"by":"hand","at":1794800300000}
+}

@@ -1,0 +1,14 @@
+{"id":"memcore-asm-34","target":"memcore","verb":"drive","channel":"asm","from":1,"to":0,"start":{"at":34},"length":1,"ease":"eio","by":"hand"}
+{"id":"memcore-words-34","target":"memcore","verb":"drive","channel":"words","from":1,"to":0,"start":{"at":34},"length":1,"ease":"eio","by":"hand"}
+{"id":"memcore-many-34.2","target":"memcore","verb":"drive","channel":"many","from":0,"to":1.6,"start":{"at":34.2},"length":2.6,"ease":"eio","by":"hand"}
+{"id":"l-asm-off","target":"l-asm","verb":"drive","channel":"on","from":1,"to":0,"start":{"at":34},"length":0.3,"ease":"eio","by":"hand"}
+{"id":"cam-34","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[190,40,640,22,38,2000,14]],[1,[470,0,4880,10,50,1500,14],"eio"]],"start":{"at":34},"length":2.4,"by":"hand"}
+{"id":"memcore-jump-37.6","target":"memcore","verb":"drive","channel":"jump","from":0,"to":1,"start":{"at":37.6},"length":2.4,"ease":"eio","by":"hand"}
+{"id":"memcore-insert-40.6","target":"memcore","verb":"drive","channel":"insert","from":0,"to":1,"start":{"at":40.6},"length":4.4,"ease":"eio","by":"hand"}
+{"id":"memcore-wrong-45.6","target":"memcore","verb":"drive","channel":"wrong","from":0,"to":1,"start":{"at":45.6},"length":2.4,"ease":"eio","by":"hand"}
+{"id":"l-jump-on","target":"l-jump","verb":"drive","channel":"on","from":0,"to":1,"start":{"at":36.4},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"memcore-knots-48.6","target":"memcore","verb":"drive","channel":"knots","from":0,"to":1,"start":{"at":48.6},"length":2.6,"ease":"eio","by":"hand"}
+{"id":"memcore-knots-52.2","target":"memcore","verb":"drive","channel":"knots","from":1,"to":0,"start":{"at":52.2},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"memcore-wrong-52.2","target":"memcore","verb":"drive","channel":"wrong","from":1,"to":0,"start":{"at":52.2},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"memcore-insert-52.2","target":"memcore","verb":"drive","channel":"insert","from":1,"to":0,"start":{"at":52.2},"length":0.4,"ease":"eio","by":"hand"}
+{"id":"memcore-jump-52.2","target":"memcore","verb":"drive","channel":"jump","from":1,"to":0,"start":{"at":52.2},"length":0.4,"ease":"eio","by":"hand"}

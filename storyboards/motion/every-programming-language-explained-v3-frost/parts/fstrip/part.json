@@ -1,0 +1,33 @@
+{
+ "$name": "fstrip",
+ "about": "Chapter 5's frame strip above the phone (scene 22): a cream card standing upright over the standing phone, facing its screen side: time as a row of evenly spaced dark ticks, one per picture drawn, entering at the right and moving left, 60 / s at its left end. One tick never comes: its slot outlined red, DROPPED FRAME under it in red, a grey GC bar over it while the collector holds the program up.",
+ "size": [320,92],
+ "params": {"flat":{"kind":"bool","default":false,"about":"lying on the paper instead of standing"}},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the card rises into place"},
+  "run": {
+   "kind": "number",
+   "default": 0,
+   "about": "a clock in seconds (drive it linearly): the ticks' time, 7 ticks a second on the card"
+  },
+  "gap": {
+   "kind": "number",
+   "default": -1,
+   "about": "the number of the tick that never comes (-1 none): its slot stays empty, outlined red, DROPPED FRAME under it"
+  },
+  "gc": {"kind":"progress","default":0,"about":"0 → 1 → 0 the grey GC bar over the dropped tick's slot"},
+  "miss": {
+   "kind": "number",
+   "default": -1,
+   "about": "(chapter 10) every tick from this number on never comes: red empty slots (-1 none)"
+  },
+  "ok": {"kind":"progress","default":0,"about":"(chapter 10) over 0.5 every tick green"},
+  "deliver": {
+   "kind": "number",
+   "default": -1,
+   "about": "the tick from which every frame arrives in time, green, each new one as it comes in (-1 none; comment 442)"
+  }
+ },
+ "code": {"file":"parts/fstrip/fstrip.js"},
+ "made": {"by":"hand","at":1794963672389}
+}

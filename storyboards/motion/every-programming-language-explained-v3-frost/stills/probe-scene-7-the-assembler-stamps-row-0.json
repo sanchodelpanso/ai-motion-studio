@@ -1,0 +1,30 @@
+{
+ "$name": "probe-scene-7-the-assembler-stamps-row-0",
+ "scene": "assembly",
+ "title": "Probe · scene 7, the assembler stamps row 0x01",
+ "at": 12.2,
+ "seq": {
+  "scene": "assembly",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[300,0,672,4,52,1700,14]}},
+   {"id":"memcore","type":"memcore","about":"memcore","params":{},"at":{"y":0,"z":900,"x":900}},
+   {"id":"gates","type":"gates","about":"gates","params":{},"at":{"y":12,"z":975,"x":1330}},
+   {"id":"mc-tag","type":"callout","about":"mc-tag","params":{"logo":"","lw":1,"word":"Machine code","word2":"","w":120,"d":30,"to":[0,-2,113]},"at":{"y":12,"z":475,"x":520}}
+  ],
+  "clips": [
+   {"id":"memcore-step","target":"memcore","verb":"drive","channel":"step","from":18,"to":18,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-mc","target":"memcore","verb":"drive","channel":"mc","from":2,"to":2,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-w01","target":"memcore","verb":"drive","channel":"w01","from":0,"to":0,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-words","target":"memcore","verb":"drive","channel":"words","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-asm","target":"memcore","verb":"drive","channel":"asm","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-stamp","target":"memcore","verb":"drive","channel":"stamp","from":0.82,"to":0.82,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"gates-cpu","target":"gates","verb":"drive","channel":"cpu","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"gates-build","target":"gates","verb":"drive","channel":"build","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"gates-res","target":"gates","verb":"drive","channel":"res","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"mc-tag-on","target":"mc-tag","verb":"drive","channel":"on","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794659210320
+}

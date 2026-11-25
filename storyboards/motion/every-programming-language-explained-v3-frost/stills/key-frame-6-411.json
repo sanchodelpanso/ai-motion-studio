@@ -1,0 +1,24 @@
+{
+ "$name": "key-frame-6-411",
+ "scene": "four-eleven",
+ "title": "Key frame 6 · 411",
+ "at": 15,
+ "seq": {
+  "scene": "four-eleven",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[355,0,-274,0,58,1060,14]}},
+   {"id":"inset","type":"inset","about":"The phone inset.","params":{},"at":{"y":0,"z":-212,"x":360}},
+   {"id":"js","type":"codecard","about":"The JavaScript card.","params":{"logo":"javascript-logo","tag":"JavaScript","lines":["likes = \"41\"","likes = likes + 1","→ \"411\""],"result":"wrong","size":10},"at":{"y":0,"z":-330,"x":330}}
+  ],
+  "clips": [
+   {"id":"inset-count","target":"inset","verb":"drive","channel":"count","from":411,"to":411,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"inset-tone","target":"inset","verb":"drive","channel":"tone","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"inset-zoom","target":"inset","verb":"drive","channel":"zoom","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"js-mark","target":"js","verb":"drive","channel":"mark","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794436419844,
+ "ref": "ref-teardown-infographic-game-boy"
+}

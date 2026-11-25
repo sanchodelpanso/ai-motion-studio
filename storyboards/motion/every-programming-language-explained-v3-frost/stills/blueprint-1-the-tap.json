@@ -1,0 +1,22 @@
+{
+ "$name": "blueprint-1-the-tap",
+ "scene": "the-tap",
+ "title": "Blueprint 1 · The tap",
+ "at": 2.4,
+ "seq": {
+  "scene": "the-tap",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[94,0,6,35,52,640,14]}},
+   {"id":"phone","type":"phone","about":"The phone.","params":{"spread":100},"at":{"y":0,"z":0,"x":100}},
+   {"id":"dot","type":"like","about":"The like.","params":{"r":1.6},"at":{"y":11.8,"z":21.4,"x":89}}
+  ],
+  "clips": [
+   {"id":"phone-liked","target":"phone","verb":"drive","channel":"liked","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-count","target":"phone","verb":"drive","channel":"count","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-ripple","target":"phone","verb":"drive","channel":"ripple","from":0.45,"to":0.45,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794518874266
+}

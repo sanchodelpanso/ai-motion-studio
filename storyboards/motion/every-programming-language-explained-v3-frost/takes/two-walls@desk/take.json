@@ -1,0 +1,65 @@
+{
+ "$name": "two-walls@desk",
+ "scene": "two-walls",
+ "length": 19.435,
+ "instances": [
+  {"id":"camera","type":"camera","about":"The long-lens three-quarter camera from above, holding the whole core desk with the x86 drawing at the upper right, exactly as in the chosen still. On 'We needed' it makes one move to the exploded tower, framed square enough that the two new trade cards on its left read.","at":{"x":0,"y":0},"params":{"orbit":[1040,0,740,34,44,2700,14]}},
+  {"id":"coredesk","type":"coredesk","about":"Chapter 2's core desk on the cream paper, unchanged in place: the ALU lid is closed and DATA row 503 holds 42 (step 10). It opens with the jump view from the scene before still drawn (rows 82–87, the ink arcs and the red tangle), which folds back in reverse order. Then fam brings in the flat x86 control unit drawing in the clear paper at the upper right, its input wires crossing in another order, with the Arm callout pinned to Core 1's control unit and the Intel callout pinned to the drawing. xfer then runs row 101: it is fetched and decoded ADD in Core 1 with RESULT 42, and a dashed ink arrow carries the same eight cells from INSTRUCTIONS to the drawing, where they land on the wrong switches. Those switches turn red and its decoded word fills with red noise.","means":"The phone's processor and another chip family wire the same switches differently.","params":{},"at":{"x":900,"y":0,"z":900,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"channels":{"mem":1,"core":1,"lid":1,"step":10,"jview":1,"jump":1,"insert":1,"wrong":1,"knots":1,"fam":0,"xfer":0}},
+  {"id":"gates","type":"gates","about":"Chapter 1's logic-gate cascade, left where it stood under the core desk's closed sage ALU lid. Its switches stay settled and no path is lit. It does not change in this scene.","params":{},"at":{"x":900,"y":0,"z":900,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"channels":{"build":1,"path":0,"a":-1,"b":-1,"res":-1,"op":0,"pat":0,"flip":0,"rattle":0}},
+  {"id":"inset","type":"inset","about":"The phone inset, the flat filled drawing, already shrunk away to nothing and tucked under the paper, with its crash states reset. It does not change in this scene.","params":{"w":72},"at":{"x":1124,"y":-400,"z":446,"sc":0.001,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"phone","type":"phone","about":"The phone, closed and lying screen up on the top of the tower, showing the video page with 41 likes. It comes into view only when the camera reaches the stack, and does not change.","params":{"spread":60,"title":"","channel":""},"at":{"x":100,"y":97.193,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"tower","type":"tower","about":"The stack as an exploded tower where the phone lay, fully built with the GPU risen and no floor ringed. The charcoal machine-code block and the slate assembly slab sit low, near the board with the chip at its front corner, their names on the faces toward the view. The camera arrives on it for the last third of the scene; the tower itself does not change.","params":{},"at":{"x":100,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"channels":{"built":8,"gpu":1,"lit":-1}},
+  {"id":"t-swift","type":"callout","about":"Swift callout on the phone's display, unchanged.","params":{"logo":"swift-logo","lw":1,"word":"Swift","word2":"","w":79,"d":30,"to":[33,8,-6]},"at":{"x":31.5,"y":37,"z":92,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"t-c","type":"callout","about":"C callout on the SoC, unchanged.","params":{"logo":"c-logo-2","lw":1,"word":"C","word2":"","w":43,"d":30,"to":[6.25,-78.9,6.2]},"at":{"x":90,"y":186,"z":-43,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"t-asm","type":"callout","about":"Assembly callout on the modem, unchanged.","params":{"logo":"","lw":1,"word":"Assembly","word2":"","w":86,"d":30,"to":[2.7,-48,-1.3]},"at":{"x":110,"y":190,"z":-160,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"dc","type":"datacentre","about":"The data centre's three stacked server units, hidden (opacity 0) in this scene and off-camera; unchanged.","params":{"w":120,"d":80,"scale":1.3},"at":{"x":390,"y":0,"z":-130,"sc":1,"rot":0,"rx":0,"rz":0,"a":0}},
+  {"id":"dc-go","type":"callout","about":"Go callout by the server stack, off-camera; unchanged.","params":{"logo":"go-logo","lw":1.6,"word":"Go","word2":"","w":52,"d":30,"to":[75.8,-9.7,20.8]},"at":{"x":296,"y":66,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"dc-sql","type":"callout","about":"SQL callout by the server stack, off-camera; unchanged.","params":{"logo":"sql-logo","lw":1,"word":"SQL","word2":"","w":61,"d":30,"to":[75.8,-4.4,20.8]},"at":{"x":296,"y":40,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"dc-py","type":"callout","about":"Python callout by the server stack, off-camera; unchanged.","params":{"logo":"python-logo","lw":1,"word":"Python","word2":"","w":88,"d":30,"to":[75.8,1,20.8]},"at":{"x":296,"y":14,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"beam","type":"beam","about":"The like's line of light through the phone's layers, spent (nothing drawn).","params":{"points":[[80,72.6,86.1],[96.25,107.1,-36.8],[112.7,142,-161.3],[112.7,0.6,-158.3]],"w":0.9,"col":""},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"road","type":"beam","about":"The teal network line along the paper to the data centre, spent (nothing drawn).","params":{"points":[[112.7,0.6,-158.3],[350,0.6,-91],[350,35.6,-91],[374,35.6,-91]],"w":0.8,"col":"net"},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"climb","type":"beam","about":"The like's climb up the tower, not drawn in this scene.","params":{"points":[[158,7.6,104],[158,153.4,104],[80,152.6,12.4]],"w":0.9,"col":""},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"silicon","type":"silicon","about":"The die's detail view, folded away inside the chip (opacity 0, tiny), off-camera; unchanged.","params":{"patterns":["10110010","10011010"],"from":[-153.75,107.1,-211.8],"home":[250,0,175]},"at":{"x":96.25,"y":107.1,"z":-27.1,"sc":0.05,"rot":0,"rx":1.5708,"rz":0,"a":0}},
+  {"id":"t-arm","type":"callout","about":"Arm tag (logo) on Core 1's control unit, in the clear paper below it.","params":{"logo":"arm-logo","word":"","word2":"","lw":1,"w":43,"d":30,"to":[-96,-38,-40]},"at":{"x":1446,"y":150,"z":879,"sc":3.5}},
+  {"id":"t-intel","type":"callout","about":"Intel tag (logo) on the flat x86 control unit drawing, just above it.","params":{"logo":"intel-logo","word":"","word2":"","lw":1,"w":43,"d":30,"to":[0,-12,0]},"at":{"x":1401,"y":260,"z":492,"sc":3.5}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "components": {
+  "floorcard": {
+   "about": "A trade card for one floor of the tower, flat to the screen. It is a cream card with a thin dark ink rule and rounded corners. Its top line is the floor's name in Roboto Condensed bold capitals (ink #26282c) with a small pictogram at its left: a row of eight cells, coral #ff6a3d for lit and slate for dark, for machine code, or the logo asset if one is given. Under that are two short lines in DM Sans bold capitals: what the floor gives, in green #2fbf71 with a small check, and what it costs, in red #e0343f with a small cross. One thin ink leader with a cream halo runs from the card's edge to a small dot on the floor's face; it never crosses text. Everything reads with the frame 400 px wide: the name is about 9 units tall and the lines about 7 units, at most 16 characters each.",
+   "size": [96,40],
+   "params": {
+    "name": {"kind":"text","default":"","about":"the floor's name in capitals"},
+    "logo": {"kind":"asset","default":"","about":"a real logo beside the name (empty: none)"},
+    "cells": {
+     "kind": "text",
+     "default": "",
+     "about": "if set, eight cells (1 lit coral, 0 dark slate) drawn as the card's pictogram in place of a logo"
+    },
+    "gives": {"kind":"text","default":"","about":"what the floor gives (green line)"},
+    "costs": {"kind":"text","default":"","about":"what the floor costs (red line)"},
+    "w": {"kind":"number","default":96,"about":"card width in world units at the tower's scale"},
+    "to": {"kind":"list","default":[],"about":"the leader's end, the dot on the floor's face, [x, y, z] from the node"}
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0 not drawn; 1: the card printed in with its name and pictogram, its leader drawn to the floor and the dot landed"
+    },
+    "gives": {"kind":"progress","default":0,"about":"0 → 1 the green 'gives' line inks in from the left with its check"},
+    "costs": {"kind":"progress","default":0,"about":"0 → 1 the red 'costs' line inks in from the left with its cross"}
+   }
+  }
+ },
+ "dim": "3d",
+ "look": {"tune":{"ao":0}},
+ "made": {
+  "by": "claude",
+  "model": "claude-opus-5-5",
+  "at": 1794607942507,
+  "cost": 0.5678,
+  "spend": {"tokens":50631,"cached":0,"output":13566,"calls":1,"session":0.2,"week":0.5,"sessionAtStart":0.2},
+  "notes": "One continuous take that carries on from 'Jumping by row number'. The jump view folds back on 'Worse still', leaving the whole core desk. On 'family' the coredesk's fam channel pins the Arm callout to Core 1's control unit and the Intel callout to the flat x86 control unit in the clear paper at the upper right. On 'data centre' the xfer channel replays row 101 decoding as ADD (RESULT 42) and carries the same eight cells along the dashed arrow to the x86 drawing. There they land on the wrong switches, which turn red on 'switches', and the drawing reads as red noise by about 9 s, matching the chosen still, which is then held through 'gibberish'. On 'We needed' the camera makes one move to the exploded tower. On 'once,' the MACHINE CODE and ASSEMBLY floors fill with two flat trade cards: what each gives in green, then what each costs in red on 'figure out the rows'."
+ }
+}

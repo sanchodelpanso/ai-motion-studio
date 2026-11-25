@@ -1,0 +1,98 @@
+{
+ "$name": "compiler",
+ "code": {"file":"parts/compiler/compiler.js"},
+ "made": {"by":"hand","at":1794963667776},
+ "about": "The compiler (chapter 3, C), in the video's black PCB kit like the assembler and the CPUs, standing behind the memory and the processors for the rest of the video. The C card lies against its left (reading) edge: a paper card with lines of C typed in DM Mono and the C logo. Its panel has pockets: a TREE (= at the root, likes and + below, likes and 1 below +) the line breaks into, piece by piece down lit branches; STEPS (LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D); two banks of raised cells, X86 and ARM, three rows of eight. Two gold exits on the paper: ARM down to the memory's far edge, X86 behind the CPUs to the other family's processor.",
+ "size": [1030,220],
+ "params": {
+  "lines": {
+   "kind": "list",
+   "default": ["likes = likes + 1;","int *like = malloc(4);","free(like);"],
+   "about": "the C card's lines, typed in order by type"
+  },
+  "arm": {
+   "kind": "list",
+   "default": [[278,180],[520,180],[520,242]],
+   "about": "the ARM exit's corners on the paper after it leaves the board, [x, z] from the node; the last at the memory's far edge"
+  },
+  "x86": {
+   "kind": "list",
+   "default": [[1796,-20],[1796,308]],
+   "about": "the X86 exit's corners on the paper after it leaves the board, [x, z] from the node; the last at the other family's processor's far edge"
+  },
+  "head": {
+   "kind": "text",
+   "default": "C",
+   "about": "(comment 562) the name in the card's header: C in chapter 3; C++ from chapter 4, where the C++ compiler's own front stage hands it a plain call (no C source in between)"
+  },
+  "title": {
+   "kind": "text",
+   "default": "",
+   "about": "(comment 709, chapter 4) the panel's name in the header, as the C++ front stage prints it: C++ COMPILER, 20 high; empty: the plain COMPILER of chapter 3"
+  },
+  "titleLogo": {"kind":"text","default":"","about":"the logo asset drawn before the title (with title)"}
+ },
+ "channels": {
+  "card": {"kind":"progress","default":1,"about":"0 → 1 the C card grows in place"},
+  "type": {"kind":"number","default":1,"about":"0 → n the card's lines typed in order, a caret while typing"},
+  "hl": {"kind":"number","default":-1,"about":"a card line outlined (0, 1 …; -1 none; half a step off fades it)"},
+  "rise": {"kind":"progress","default":1,"about":"0 → 1 the board grows in place"},
+  "wire": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 its two exits draw out along the paper (ARM in the first quarter, X86 over the whole)"
+  },
+  "read": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the line is cut (ticks between its pieces on the card) and rides into the tree's root; = lands"
+  },
+  "tree": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the branches light and the pieces land: likes and + (to .46), then likes and 1 (to .88)"
+  },
+  "steps": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D land in turn, each ridden from the root; the tree's tapes go idle at the end"
+  },
+  "cells": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 rides to both banks (to .3), then their rows fill cell by cell; the steps go idle at the end"
+  },
+  "arm": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the ARM bank's rows ride out along the ARM exit to the memory (lit to .85, fading)"
+  },
+  "x86": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the X86 bank's row rides out along the X86 exit to the other processor (lit to .85, fading)"
+  },
+  "strike": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(chapter 5) 0 → 1 a red rule drawn through the card's last line (free(like);)"
+  },
+  "lift": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(chapter 5) 0 → 1 the struck line lifted off the card: it rises and fades"
+  },
+  "tok": {
+   "kind": "number",
+   "default": -1,
+   "about": "the card's tokens ringed one at a time on their words: 0 likes, 1 =, 2 likes, 3 +, 4 1 (-1 and 5: none; a fraction crossfades two rings)"
+  },
+  "val": {"kind":"progress","default":0,"about":"0 → 1 a watch row under the line shows likes and its value"},
+  "vk": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the watch row's value moves 41 → 42 (a tape: old out below, new in from above)"
+  },
+  "xhi": {"kind":"progress","default":0,"about":"0 → 1 the X86 bank's second (ADD) row ringed by a thin light outline"}
+ }
+}

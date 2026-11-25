@@ -1,0 +1,18 @@
+{
+ "$name": "inset",
+ "about": "The phone inset: a flat ink drawing of the phone showing the same page as its display (videoPage); it can close in on the like row.",
+ "size": [72,150],
+ "params": {"w":{"kind":"number","default":72}},
+ "channels": {
+  "zoom": {"kind":"number","default":0,"about":"closing in on the like row, 0 → 1"},
+  "count": {"kind":"number","default":41,"about":"the like count"},
+  "liked": {"kind":"number","default":1,"about":"over 0.5 the thumb filled"},
+  "tone": {"kind":"number","default":0,"about":"0 white, 1 red, 2 green"},
+  "broken": {"kind":"number","default":0,"about":"over 0.5 the comment shows a broken character"},
+  "other": {"kind":"number","default":0,"about":"over 0.5 the like landed on a different video (its title, red)"},
+  "dead": {"kind":"number","default":0,"about":"over 0.5 the phone crashed: a black screen, a red cross"},
+  "next": {"kind":"number","default":0,"about":"the next video sliding in"}
+ },
+ "code": {"file":"parts/inset/inset.js"},
+ "made": {"by":"hand","at":1794509143462}
+}

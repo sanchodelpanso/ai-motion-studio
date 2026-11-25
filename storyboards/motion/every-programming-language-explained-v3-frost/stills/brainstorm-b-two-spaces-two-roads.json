@@ -1,0 +1,20 @@
+{
+ "$name": "brainstorm-b-two-spaces-two-roads",
+ "scene": "in-memory",
+ "title": "Brainstorm B · Two spaces, two roads",
+ "at": 10,
+ "seq": {
+  "scene": "in-memory",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[-22,0,-2,35,50,1800,14]}},
+   {"id":"cpu","type":"cpuidea","about":"cpu","params":{"idea":"buses","ihot":-1,"pcRow":0,"dhot":3,"pc":101,"op":"LDR","res":"","rhot":1,"regs":["00000000","00101001","00000001","01010010"],"wires":{"fetch":"soft","abus":"soft","addr":"off"},"addr":"503","dbits":"00101001","dotX":-79},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1794573711928,
+ "oneoffs": [
+  {"type":"cpuidea","about":"Core 1 at architecture level for chapter 2 brainstorms: memory split into an INSTRUCTIONS block and a DATA block, program counter, control unit, registers, ALU, wires on the paper; idea loop | buses | drum.","size":[420,280],"params":{"idea":{"kind":"text","default":"loop"}}}
+ ]
+}

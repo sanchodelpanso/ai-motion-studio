@@ -1,0 +1,43 @@
+{
+ "$name": "roomx2",
+ "about": "Chapter 5's price of the collector in memory (comment 1113): a card with two rows of memory cells from the same left edge: WHAT YOU USE six filled cells; THE ROOM the same six filled and six more empty (dashed), ×2 at its end.",
+ "size": [
+  720,
+  168
+ ],
+ "params": {},
+ "channels": {
+  "on": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the card"
+  },
+  "use": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the used row's six cells fill in turn"
+  },
+  "room": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the room's row: six filled, then six empty drawing out"
+  },
+  "x2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the ×2 badge at the room's end"
+  },
+  "hi": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the used row ringed coral"
+  }
+ },
+ "code": {
+  "file": "parts/roomx2/roomx2.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1795646000000
+ }
+}

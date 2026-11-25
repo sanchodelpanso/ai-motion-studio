@@ -1,0 +1,9 @@
+{
+ "$name": "scroll",
+ "code": {"file":"parts/scroll/scroll.js"},
+ "made": {"by":"hand","at":1794963685442},
+ "about": "A listing that grows: lines of assembly pouring down a paper strip, shrinking into grey texture.",
+ "size": [70,420],
+ "params": {"lines":{"kind":"list","default":[]}},
+ "channels": {"grow":{"kind":"number","default":1,"about":"how far the lines have poured, 0 → 1"}}
+}

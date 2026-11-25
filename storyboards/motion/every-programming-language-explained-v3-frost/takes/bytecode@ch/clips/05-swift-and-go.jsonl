@@ -1,0 +1,12 @@
+{"id":"m-free5","target":"memcore","verb":"drive","channel":"lk","from":2,"to":3,"start":{"scene":"swift-and-go","part":"p2302","word":29,"said":"frees","at":91.871},"length":0.7,"ease":"eio","by":"hand"}
+{"id":"cam-go","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[505,32,-95,-10,22,920,14],"eio"]],"start":{"scene":"swift-and-go","part":"p2303","word":0,"said":"And","at":93.233},"length":2.2,"by":"hand"}
+{"id":"dc-lit","target":"dc","verb":"drive","channel":"lit","from":0,"to":1,"start":{"scene":"swift-and-go","part":"p2303","word":7,"said":"like","at":94.936},"length":1,"ease":"eio","by":"hand"}
+{"id":"go-on","target":"go","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"swift-and-go","part":"p2303","word":10,"said":"Go","at":96.498},"length":1,"ease":"eio","by":"hand"}
+{"id":"tgo-on","target":"t-go","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"swift-and-go","part":"p2303","word":10,"said":"Go","lead":-0.2,"at":96.848},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"go-trickle","target":"go","verb":"drive","channel":"go","from":0,"to":0.15,"start":{"scene":"swift-and-go","part":"p2303","word":13,"said":"super-fast","at":97.359},"length":2,"ease":"eio","by":"hand"}
+{"id":"go-crowd","target":"go","verb":"drive","channel":"go","from":0.15,"to":1,"start":{"scene":"swift-and-go","part":"p2303","word":18,"said":"scheduler","at":99.843},"length":3.4,"ease":"eio","by":"hand"}
+{"id":"tgo-off","target":"t-go","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"swift-and-go","part":"p2303","word":24,"said":"millions","lead":0.3,"at":102.637},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"cam-stack-end","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[159,185,-137,75,28,1550,14],"eio"]],"start":{"scene":"swift-and-go","part":"p2303","word":24,"said":"millions","at":102.787},"length":2.4,"by":"hand"}
+{"id":"mg-on","target":"mg-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"after":"cam-stack-end","gap":-1.2},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"mg-gives","target":"mg-card","verb":"drive","channel":"gives","from":0,"to":1,"start":{"after":"mg-on","gap":0},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"mg-costs","target":"mg-card","verb":"drive","channel":"costs","from":0,"to":1,"start":{"after":"mg-gives","gap":0},"length":0.6,"ease":"eio","by":"hand"}

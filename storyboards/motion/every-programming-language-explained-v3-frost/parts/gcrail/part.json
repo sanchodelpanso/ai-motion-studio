@@ -1,0 +1,30 @@
+{
+ "$name": "gcrail",
+ "about": "Chapter 5's runtime beside chapter 2's memory (scenes 20–22): a second rail of the black PCB kit docked along the memory's left edge, outside its addresses, the length of the LOCKERS rows, its head board at the near end reading RUNTIME; on it a small inspector, the garbage collector (GC on its top, a coral lens toward the rows), walking the rail and stopping beside lockers. Its verdicts lie on the paper left of the rail beside each locker: a green tick (kept) or a red cross (swept). The node sits on the rail's line at the lockers' far edge; z runs along the lockers (0x10 at 17, 0x408 at 179).",
+ "size": [200,420],
+ "params": {
+  "prog": {"kind":"list","default":[298,-476,520,136],"about":"the memory's PROGRAM rows from the node: [x, z, w, d]"}
+ },
+ "channels": {
+  "dock": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the rail slides in from the left, beyond the frame, to its place along the memory's left edge"
+  },
+  "walk": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 3 the inspector's place: 0 at the head, 1 beside the like's locker (0x408–0x40B), 2 beside 0x406–0x407, 3 beside 0x10–0x11; between them it slides, its lens bright at a stop"
+  },
+  "ok": {"kind":"progress","default":0,"about":"0 → 1 a green tick drawn beside the like's locker"},
+  "xa": {"kind":"progress","default":0,"about":"0 → 1 a red cross drawn beside locker 0x406–0x407"},
+  "xb": {"kind":"progress","default":0,"about":"0 → 1 a red cross drawn beside locker 0x10–0x11"},
+  "wait": {
+   "kind": "number",
+   "default": 0,
+   "about": "(scene 22) 0 → 1 a grey WAIT bar comes down over the memory's PROGRAM rows (the program paused while the collector walks); 1 → 2 it lifts off and goes"
+  }
+ },
+ "code": {"file":"parts/gcrail/gcrail.js"},
+ "made": {"by":"hand","at":1794963673134}
+}

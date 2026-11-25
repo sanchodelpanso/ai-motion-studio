@@ -1,0 +1,12 @@
+{
+ "$name": "lifetime",
+ "code": {"file":"parts/lifetime/lifetime.js"},
+ "made": {"by":"hand","at":1794440860891},
+ "about": "Why a stale note is refused: the block's life and the note's as two bars, the note running past its block, the compiler's words.",
+ "size": [200,62],
+ "params": {},
+ "channels": {
+  "grow": {"kind":"number","default":1,"about":"the bars draw, 0 → 1"},
+  "refuse": {"kind":"number","default":0,"about":"over 0.5 the overrun red and the message"}
+ }
+}

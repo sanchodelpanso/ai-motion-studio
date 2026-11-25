@@ -1,0 +1,43 @@
+{
+ "$name": "samecells",
+ "about": "Chapter 4's proof of zero cost (scene 16): two rows of eight raised cells on dark panes, as the compiler's banks are (a 1 blue, a 0 black), labelled on the paper FROM C (what chapter 3's compiler wrote) and FROM C++ (what the C++ front stage led to). They lie apart, the C++ row's cells drop in as it arrives, the row slides up until the two touch, and they match cell for cell: a thin green outline draws round both and a green tick at its end. (comment 388) Each row is fed by its own gold trace from the compiler's ARM exit, a coral signal running along it before its cells fill.",
+ "size": [420,160],
+ "params": {
+  "bits": {"kind":"text","default":"11010001","about":"both rows' cells (ADD R1 1: row 0x01's pattern)"},
+  "grow": {
+   "kind": "bool",
+   "default": false,
+   "about": "(2026-11-16) each row's pane and label appear only as its cells start (else both stand from the start)"
+  },
+  "feedC": {
+   "kind": "list",
+   "default": [],
+   "about": "(comment 388) the FROM C row's feed: a gold trace's corners on the paper, [x, z] from the node, from the compiler's ARM exit to the row's pane"
+  },
+  "feedCpp": {
+   "kind": "list",
+   "default": [],
+   "about": "(comment 388) the FROM C++ row's feed, as feedC; its last corner follows the row as it slides up"
+  }
+ },
+ "channels": {
+  "c": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the FROM C row's cells drop into their places one by one (with feedC: its trace draws out from the ARM exit, a coral signal along it (to .4), then the cells fill)"
+  },
+  "cpp": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the FROM C++ row's cells drop in one by one (with feedCpp: its trace and signal first, as c)"
+  },
+  "slide": {"kind":"progress","default":0,"about":"0 → 1 the C++ row slides up until it touches the C row"},
+  "ok": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a thin green outline draws round both rows, then a green tick beside it"
+  }
+ },
+ "code": {"file":"parts/samecells/samecells.js"},
+ "made": {"by":"hand","at":1794760000000}
+}

@@ -1,0 +1,2 @@
+function build(p){ const w=p.w||80, d=p.d||50; const m=ink(w,d,(c,W,H)=>{c.strokeStyle='#ff6a3d';c.lineWidth=2.4;c.beginPath();c.roundRect(1.5,1.5,W-3,H-3,2);c.stroke();},{ppu:20,lit:false,state:null}); const g=new THREE.Group(); g.add(m); return g; }
+function update(){}

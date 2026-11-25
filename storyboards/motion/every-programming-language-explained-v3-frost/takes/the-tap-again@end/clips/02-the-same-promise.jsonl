@@ -1,0 +1,16 @@
+{"id":"cam-settle","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[215,60,10,35,44,1350,14],"eio"]],"start":{"scene":"the-same-promise","part":"p4001","word":7,"said":"promise","at":23.008},"length":2.6,"by":"hand"}
+{"id":"t-low","target":"tower","verb":"drive","channel":"hi","from":-1,"to":0,"start":{"scene":"the-same-promise","part":"p4002","word":1,"said":"low,","at":29.044},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"t-low2","target":"tower","verb":"drive","channel":"hi2","from":-1,"to":1,"start":{"scene":"the-same-promise","part":"p4002","word":1,"said":"low,","at":29.044},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"t-high","target":"tower","verb":"drive","channel":"hi","from":0,"to":5,"start":{"scene":"the-same-promise","part":"p4003","word":1,"said":"high,","at":31.862},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"t-high2","target":"tower","verb":"drive","channel":"hi2","from":1,"to":6,"start":{"scene":"the-same-promise","part":"p4003","word":1,"said":"high,","at":31.862},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"t-hi-off11","target":"tower","verb":"drive","channel":"hi","from":5,"to":-1,"start":{"scene":"the-same-promise","part":"p4004","word":0,"said":"There's","at":34.53},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"t-hi2-off11","target":"tower","verb":"drive","channel":"hi2","from":6,"to":-1,"start":{"scene":"the-same-promise","part":"p4004","word":0,"said":"There's","at":34.53},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"ph-close","target":"phone","verb":"drive","channel":"open","from":1,"to":0,"start":{"scene":"the-same-promise","part":"p4004","word":2,"said":"real","at":34.891},"length":1.2,"ease":"eio","by":"hand"}
+{"id":"ph-down-x","target":"phone","verb":"keys","channel":"at.x","keys":[[0,100],[1,320,"eio"]],"start":{"after":"ph-close","gap":-0.2},"length":1.6,"by":"hand"}
+{"id":"ph-down-y","target":"phone","verb":"keys","channel":"at.y","keys":[[0,141],[0.4,175,"eio"],[1,0,"eio"]],"start":{"after":"ph-close","gap":-0.2},"length":1.6,"by":"hand"}
+{"id":"ph-down-z","target":"phone","verb":"keys","channel":"at.z","keys":[[0,0],[1,40,"eio"]],"start":{"after":"ph-close","gap":-0.2},"length":1.6,"by":"hand"}
+{"id":"ph-lie11","target":"phone","verb":"drive","channel":"stand","from":1,"to":0,"start":{"after":"ph-close","gap":0},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"cam-open","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[215,40,-10,35,48,1200,14],"eio"]],"start":{"scene":"the-same-promise","part":"p4004","word":8,"said":"now","at":37.174},"length":2,"by":"hand"}
+{"id":"ph-pulse","target":"phone","verb":"drive","channel":"ripple","from":0,"to":1,"start":{"scene":"the-same-promise","part":"p4004","word":13,"said":"does.","lead":-0.4,"at":38.585},"length":0.9,"ease":"eio","by":"hand"}
+{"id":"dc-sled-in","target":"dc","verb":"drive","channel":"out1","from":1,"to":0,"start":{"scene":"the-same-promise","part":"p4001","word":2,"said":"language","at":21.044},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"hiA-lowhigh","target":"tower","verb":"keys","channel":"hiA","keys":[[0,0],[0.031,0,"linear"],[0.0862,1,"linear"],[0.4397,1,"linear"],[0.5,0,"linear"],[0.5172,0,"linear"],[0.569,1,"linear"],[0.9052,1,"linear"],[0.9655,0,"linear"],[1,0,"linear"]],"start":{"at":28.9},"length":5.8,"by":"hand"}

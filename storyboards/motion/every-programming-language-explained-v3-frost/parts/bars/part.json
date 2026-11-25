@@ -1,0 +1,15 @@
+{
+ "$name": "bars",
+ "code": {"file":"parts/bars/bars.js"},
+ "made": {"by":"hand","at":1794440860891},
+ "about": "Two bars with large numerals, before and after, and one small line under them.",
+ "size": [140,120],
+ "params": {
+  "a": {"kind":"number","default":76},
+  "b": {"kind":"number","default":24},
+  "from": {"kind":"text","default":"2019"},
+  "to": {"kind":"text","default":"2024"},
+  "sub": {"kind":"text","default":"ANDROID MEMORY-SAFETY BUGS"}
+ },
+ "channels": {"grow":{"kind":"number","default":1,"about":"the second bar falls to its value, 0 → 1"}}
+}

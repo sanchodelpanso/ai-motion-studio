@@ -1,0 +1,79 @@
+{
+ "$name": "jsbrowser",
+ "about": "Chapter 7's browser and its JavaScript engine (scenes 28–29): a cream card beside the phone, a browser window with the same YouTube page on its left half, the JavaScript engine on its right: the page's code as it arrived, a reading head walking it, the line that runs over and over counting its runs, HOT, stamped into machine cells as a speed gauge swings up. A dotted line runs on the paper from the rack past the phone to the card; the shipped app (cells, tiles) rides it to the phone, the page's text to the card.",
+ "size": [420,250],
+ "params": {
+  "route": {
+   "kind": "list",
+   "default": [],
+   "about": "the dotted line's corners, [[x, z], …] from the node, from the rack to the card"
+  },
+  "stop": {"kind":"number","default":3,"about":"the corner where the phone is (the shipped app stops there)"},
+  "slipText": {"kind":"text","default":"likeButton.onclick = …","about":"the script slip's text (slip)"},
+  "slipSc": {"kind":"number","default":1,"about":"the slip’s scale"},
+  "air": {
+   "kind": "number",
+   "default": 0,
+   "about": "1: no line on the paper (comment 947): what travels flies on an arc from the first corner to land, and light teal radio waves run from the server toward the device"
+  },
+  "waves": {"kind":"number","default":1,"about":"in air: 0 for no radio waves (a card, not a server)"},
+  "fromY": {"kind":"number","default":1,"about":"in air: the height deliveries leave at and the waves open from"},
+  "land": {
+   "kind": "list",
+   "default": [],
+   "about": "in air: [x, y, z] where deliveries arrive (a device screen); else the last corner on the paper"
+  },
+  "waveLen": {"kind":"number","default":70,"about":"in air: the longest a wave arc gets, so far arcs narrow into a beam"},
+  "shipCubes": {"kind":"bool","default":false,"about":"(creator 1024) the shipped machine code as eight cobalt/black cubes"},
+  "jsCube": {"kind":"bool","default":false,"about":"(creator 1025) the script as a warm yellow cube with JS on its faces"},
+  "stream": {"kind":"number","default":0,"about":"(creator 1076, 1078) how many small cubes stream along the arc (flow)"},
+  "streamKind": {"kind":"text","default":"mc","about":"mc: cobalt/black machine-code cubes; js: warm yellow script cubes"},
+  "streamSize": {"kind":"number","default":9,"about":"the stream cubes' edge"},
+  "streamTo": {"kind":"list","default":[],"about":"[x, y, z] where the stream lands (default: land)"},
+  "cubeSize": {"kind":"number","default":44,"about":"(creator 1077) the script cube's edge"},
+  "cubeTo": {
+   "kind": "list",
+   "default": [],
+   "about": "(creator 1077) [x, y, z]: the script cube rises there (where the code card opens) instead of landing on a device; it fades in and shrinks into it"
+  }
+ },
+ "channels": {
+  "line": {"kind":"progress","default":1,"about":"0 → 1 the line draws from the rack; in air, the radio waves fade in"},
+  "ship": {"kind":"progress","default":0,"about":"0 → 1 a strip of eight machine cells rides the line to the phone"},
+  "card": {"kind":"progress","default":1,"about":"0 → 1 the card grows in from its corner"},
+  "text": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a slip of text rides the line to the card, then the code appears line by line"
+  },
+  "read": {"kind":"progress","default":0,"about":"0 → 1 the reading head walks the code word by word"},
+  "hot": {"kind":"progress","default":0,"about":"0 → 1 the last line's run count climbs, it warms, HOT"},
+  "stamp": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 machine cells stamped under the hot line, the speed needle swings up"
+  },
+  "sig": {
+   "kind": "number",
+   "default": 0,
+   "about": "each whole run (0 → 1, 1 → 2 …) a teal signal rides the line from its first corner to its last"
+  },
+  "like": {
+   "kind": "number",
+   "default": 0,
+   "about": "each whole run the like's orange dot rides the line from its last corner back to its first"
+  },
+  "slip": {
+   "kind": "number",
+   "default": 0,
+   "about": "each whole run the script slip rides the line from its first corner to its last"
+  },
+  "flow": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(creator 1076, 1078) 0 → 1 the stream: its small cubes leave one after another and fly the arc on their own"
+  }
+ },
+ "code": {"file":"parts/jsbrowser/jsbrowser.js"},
+ "made": {"by":"hand","at":1794820000000}
+}

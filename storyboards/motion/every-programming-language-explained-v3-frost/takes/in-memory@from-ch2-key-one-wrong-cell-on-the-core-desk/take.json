@@ -1,0 +1,96 @@
+{
+ "$name": "in-memory@from-ch2-key-one-wrong-cell-on-the-core-desk",
+ "scene": "in-memory",
+ "length": 17.214,
+ "instances": [
+  {"id":"camera","type":"camera","about":"Isometric three-quarter, long lens.\n- **Opening.** It cuts in close on the gate cascade with the memory package stacked on it.\n- **One move.** As the package opens, one eased move rises and widens to the chosen still's view over the whole core desk, then holds through the three laps.\n- **Pull-back.** On \"Every\" it pulls back to show INSTRUCTIONS running on out of frame.","at":{"x":0,"y":0},"params":{"orbit":[900,30,880,30,40,1750,10]}},
+  {"id":"desk","type":"coredesk-run","about":"Core 1's desk round chapter 1's cascade, the still's own desk node, drawn as in picture 1.\n- **Back left:** program counter, INSTRUCTIONS (sage, 100–105).\n- **Beside it:** DATA (charcoal, 500–507, row 503 = 41).\n- **Right:** the control unit.\n- **Left:** registers R0–R3 (R2 holds 1).\n- **Front:** the sage ALU lid over the cascade at the desk's origin, RESULT on its face.\n\nIt opens with only the memory package stacked on the cascade: mem, core and lid at 0.","means":"The core: program counter, control unit, registers, ALU; memory holding instructions and data apart.","at":{"x":900,"y":0,"z":900},"params":{"st":{"pc":"100","slider":-1,"addrRow":-1,"inst":[{"n":"100","bits":"11100101"},{"n":"101","bits":"10110010"},{"n":"102","bits":"11100100"},{"n":"103","bits":"11101010"},{"n":"104","bits":"00010110"},{"n":"105","bits":"01001101"}],"data":[{"n":"500","bits":"01100011"},{"n":"501","bits":"10010100"},{"n":"502","bits":"00111000"},{"n":"503","bits":"00101001"},{"n":"504","bits":"11000101"},{"n":"505","bits":"01010001"},{"n":"506","bits":"10001110"},{"n":"507","bits":"00110110"}],"regs":[{"n":"R0","bits":"00000000"},{"n":"R1","bits":"00000000"},{"n":"R2","bits":"00000001"},{"n":"R3","bits":"00000000"}],"cu":{"bits":"","word":""},"result":"","wires":{}},"laps":[{"pc":"100","slider":0,"cu":{"bits":"11100101","word":"LDR"},"use":["pc","fetch","addr","data"],"read":3,"to":"R1","regs":{"R1":"00101001"}},{"pc":"101","slider":1,"cu":{"bits":"10110010","word":"ADD"},"use":["pc","fetch","ctrl","alu"],"from":["R1","R2"],"result":"42","to":"R0","regs":{"R0":"00101010"}},{"pc":"102","slider":2,"cu":{"bits":"11100100","word":"STR"},"use":["pc","fetch","addr","data"],"from":"R0","write":3,"flips":[6,7],"bits":"00101010"},{"pc":"103","slider":3}]}},
+  {"id":"gates","type":"gates","about":"Chapter 1's gate cascade: the sage three-tier slab with switches, cream gates, gold ADD/SUB units and the RESULT display. It stands at the desk's ALU spot with the memory package stacked on it at the open, settled with no rattling and no values on its flags. Once the ALU lid has closed over it, it is dropped out of the world under the lid, where the still has it.","means":"The ALU inside the core.","at":{"x":900,"y":0,"z":900},"params":{}},
+  {"id":"mc-label","type":"text","about":"The one word on screen: MACHINE CODE, a short flat label in ink capitals.\n- It sits just above the INSTRUCTIONS block, clear of the counter plate and the wires.\n- It comes in as the block rings and leaves as the camera pulls back.","at":{"x":745,"y":128},"params":{"text":"MACHINE CODE","size":34,"role":"label","align":"center","color":"ink"}},
+  {"id":"phone","type":"phone","about":"The phone, off-frame on the desk, starting where the scene before left it (100, 141). During the opening move it settles to where the still has it (y 97.19). Liked, count 42.","at":{"x":100,"y":141,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"spread":60,"title":"","channel":""}},
+  {"id":"t-swift","type":"callout","about":"Swift tag, switched off, off-frame.","at":{"x":31.5,"y":37,"z":92,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"swift-logo","lw":1,"word":"Swift","word2":"","w":79,"d":30,"to":[33,8,-6]}},
+  {"id":"t-c","type":"callout","about":"C tag, switched off, off-frame.","at":{"x":90,"y":186,"z":-43.000000000000014,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"c-logo-2","lw":1,"word":"C","word2":"","w":43,"d":30,"to":[6.25,-78.9,6.200000000000003]}},
+  {"id":"t-asm","type":"callout","about":"Assembly tag, switched off, off-frame.","at":{"x":110,"y":190,"z":-160,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Assembly","word2":"","w":86,"d":30,"to":[2.700000000000003,-48,-1.3000000000000114]}},
+  {"id":"dc","type":"datacentre","about":"The data centre's three server units, hidden here (opacity 0) as in the still.","at":{"x":390,"y":0,"z":-130,"sc":1,"rot":0,"rx":0,"rz":0,"a":0},"params":{"w":120,"d":80,"scale":1.3}},
+  {"id":"dc-go","type":"callout","about":"Go tag, switched off, off-frame.","at":{"x":296,"y":66,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"go-logo","lw":1.6,"word":"Go","word2":"","w":52,"d":30,"to":[75.8,-9.7,20.8]}},
+  {"id":"dc-sql","type":"callout","about":"SQL tag, switched off, off-frame.","at":{"x":296,"y":40,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"sql-logo","lw":1,"word":"SQL","word2":"","w":61,"d":30,"to":[75.8,-4.4,20.8]}},
+  {"id":"dc-py","type":"callout","about":"Python tag, switched off, off-frame.","at":{"x":296,"y":14,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"python-logo","lw":1,"word":"Python","word2":"","w":88,"d":30,"to":[75.8,1,20.8]}},
+  {"id":"beam","type":"beam","about":"The like's line through the phone's layers, undrawn here.","at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"points":[[80,72.6,86.1],[96.25,107.1,-36.8],[112.7,142,-161.3],[112.7,0.6,-158.3]],"w":0.9,"col":""}},
+  {"id":"road","type":"beam","about":"The teal network line to the data centre, undrawn here.","at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"points":[[112.7,0.6,-158.3],[350,0.6,-91],[350,35.6,-91],[374,35.6,-91]],"w":0.8,"col":"net"}},
+  {"id":"silicon","type":"silicon","about":"The die, folded away into the chip (tiny, invisible) as in the still.","at":{"x":96.25,"y":107.1,"z":-27.10000000000001,"sc":0.05,"rot":0,"rx":1.5708,"rz":0,"a":0},"params":{"patterns":["10110010","10011010"],"from":[-153.75,107.1,-211.8],"home":[250,0,175]}},
+  {"id":"tower","type":"tower","about":"The stack's exploded tower where the phone lay, off-frame.","at":{"x":100,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"climb","type":"beam","about":"The like's climb up the tower, off-frame.","at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"points":[[158,7.6,104],[158,153.4,104],[80,152.6,12.4]],"w":0.9,"col":""}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "components": {
+  "coredesk-run": {
+   "extends": "coredesk",
+   "about": "Core 1's desk one level up, the very coredesk model, with its state run by channels on top of params.st.\n\n- **Layout.** The program counter plate and INSTRUCTIONS (a sage block, rows 100–105, eight cell blocks a row, coral on and slate off, row numbers on the front in DM Mono, a brass slider) sit at the back left. DATA (a charcoal block, rows 500–507, row 503 holding 41 = 00101001) stands beside it. The control unit (an instruction slot of eight cells and a printed word) is at the right, and registers R0–R3 at the left. The sage ALU lid sits over the gate cascade at the desk's origin, with a dark RESULT window and orange LED digits on its front face.\n- **Wires.** Wires lie on the paper and turn at 45°: pc (counter → INSTRUCTIONS), fetch (INSTRUCTIONS → control unit), addr (control unit → DATA), data (the bus between DATA and the registers), ctrl (control unit → lid), and alu (registers → lid → registers). Each wire is ink at rest, bright coral while in use and pale coral once used this lap. Every lap starts with all wires back in ink.\n- **Moving light.** Bits travel only as small coral dots of light, one per lit cell, never as digits. Everything is inked by the look, matte, with close soft shadows.",
+   "size": [800,500],
+   "params": {
+    "st": {
+     "kind": "list",
+     "default": {},
+     "about": "The resting state, as coredesk reads it: pc, slider row (-1 parked off the block), addrRow, inst rows, data rows, regs, cu, result, wires."
+    },
+    "laps": {
+     "kind": "list",
+     "default": [],
+     "about": "One state per lap, entered by the lap channel. Each gives:\n- pc and slider row;\n- cu bits and word;\n- the wires it uses, in order;\n- what it reads, writes or adds;\n- the register it sets;\n- for a write, the cell indexes that flip.\n\nA fourth entry is the 'next' position."
+    }
+   },
+   "channels": {
+    "mem": {
+     "kind": "progress",
+     "default": 1,
+     "about": "The memory package arriving and opening.\n- 0: one closed charcoal memory package (the same black package that lifted off the SoC) stacked flat on top of the gate cascade at the desk's origin.\n- 0 → 0.5: it glides sideways along the paper to the back left, hovering a few mm with a close shadow.\n- 0.5 → 1: it opens sideways (a horizontal explode) into INSTRUCTIONS and DATA. Their rows rise into place front to back, cells set to their patterns."
+    },
+    "core": {
+     "kind": "progress",
+     "default": 1,
+     "about": "The core standing up round the cascade.\n- 0: only memory and the cascade are on the paper.\n- 0 → 1: the program counter plate (showing 100), the control unit and the four registers rise out of the paper. Their ink wires then draw along the paper from part to part."
+    },
+    "lid": {
+     "kind": "progress",
+     "default": 1,
+     "about": "The ALU lid.\n- 0: open, the gate cascade visible.\n- 0 → 1: the sage lid settles down over the cascade with ALU printed on its top and the dark RESULT window on its front, empty."
+    },
+    "lap": {
+     "kind": "number",
+     "default": 0,
+     "about": "The three laps, 0 → 3, then 3 → 3.15.\n\nWithin each whole step n → n+1 (laps[n]):\n- 0–0.15: the counter plate shows the lap's number and flashes coral; the slider glides onto its row.\n- 0.15–0.4: that row's lit cells run as coral dots along fetch into the control unit; its slot sets to the same pattern and the word (LDR, ADD, STR) prints.\n- 0.4–0.7: execute.\n  - LDR: addr goes bright, and row 503 takes a soft coral glow round its border.\n  - ADD: ctrl lights to the lid, R1's and R2's lit cells run in along alu, and RESULT's digits roll to 42.\n  - STR: R0's lit cells set off along data toward DATA.\n- 0.7–1: the result lands.\n  - LDR: row 503's lit cells ride the data bus as dots into R1, which sets to 00101001.\n  - ADD: dots from the lid ride back into R0, which sets to 00101010.\n  - STR: the dots reach row 503, and its last two cells flip (one dark, one lit), each ringed coral, the rings holding.\n\nAfter the laps:\n- 3 → 3.15: the counter shows 103 and the slider glides onto row 103, reaching for the next.\n- RESULT keeps 42 after lap 2, and row 503 keeps 42's pattern after lap 3."
+    },
+    "block": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The INSTRUCTIONS rows ring as one block.\n- 0 → 1: a soft coral glow comes up round the whole block's border (rows 100–105 together) and holds. No fill, and the cells keep their colours."
+    },
+    "strip": {
+     "kind": "progress",
+     "default": 0,
+     "about": "INSTRUCTIONS running on.\n- 0 → 1: rows 106, 107, … keep coming past row 105 in the same sage block, the same eight cells a row with varied patterns, row numbers on the front.\n- It grows into a long strip about 1500 mm along the block's row direction toward the left front, out of the frame even in the pulled-back shot.\n- The far rows' numbers thin out to plain cells."
+    }
+   }
+  },
+  "coredesk": {
+   "type": "coredesk",
+   "about": "Core 1's desk one level up: program counter, memory in two (INSTRUCTIONS sage, DATA charcoal: rows of eight cells, row numbers on the front, brass slider), control unit with its instruction slot and decoded word, registers R0–R3, the ALU lid over the gate cascade with RESULT, wires on the paper; optional assembler machine and jump arc. All state from params.st.",
+   "size": [800,500],
+   "params": {"st":{"kind":"list","default":{}}},
+   "channels": {"in":{"kind":"number","default":1,"about":"how far it has come in"}},
+   "code": {"file":"takes/in-memory@from-ch2-key-one-wrong-cell-on-the-core-desk/coredesk.js"},
+   "made": {"by":"hand","at":1794607205704}
+  }
+ },
+ "dim": "3d",
+ "look": {"tune":{"ao":0}},
+ "overlay": {"file":"takes/in-memory@from-ch2-key-one-wrong-cell-on-the-core-desk/overlay.js"},
+ "made": {
+  "by": "claude",
+  "model": "claude-opus-5-5",
+  "at": 1794607205715,
+  "cost": 1.1811,
+  "spend": {"tokens":108237,"cached":0,"output":26265,"calls":2,"session":0.15,"week":0.49,"sessionAtStart":0.09},
+  "notes": "The scene cuts in close on the core desk, where chapter 1's gate cascade stands with the black memory package stacked on it. On \"patterns\" the package glides off to the back left and opens into INSTRUCTIONS and DATA, while one eased camera move settles on the chosen still's view. On \"processor\" the counter, control unit and registers rise, and the sage ALU lid closes over the cascade. The camera then holds while three laps run on the words: LDR on \"fetches\" (the chosen still's frame), ADD on \"does\", and STR on \"Fetch, do, next\". The INSTRUCTIONS rows then ring coral as one block on \"machine\", and the camera pulls back on \"Every\" while INSTRUCTIONS runs on as a strip out of the frame. The desk keeps the still's id, params and place. It is a channel-driven variant that extends coredesk, so its state can change on the words instead of being fixed in st. Its st is cleared of the red marks from \"Written by hand\", because nothing goes wrong in this scene. Every other node from the still stays off-frame where the still has it."
+ }
+}

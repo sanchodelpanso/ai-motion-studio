@@ -1,0 +1,69 @@
+{
+ "$name": "sqltable",
+ "about": "The database (2026-11-16 rebuild, chapter 8; review round 2026-11-16): the like rides a teal network line from the rack's SQL drawer to the videos table, which unfolds at its end (800,000,000 rows, row 942 this video); lit clause by clause as the SQL is typed (name, LIKES, row 942 on WHERE, its count); SELECT sorts LIKES and slides the top ten out with their likes, high to low; the planner (C++) lights both plans, Seq Scan and Index Scan, then picks (scan struck, index green); the index as a tree whose children split their parent in order, the dot hopping root → 1 – 1,000 → 942 with a lit trail and a link down to row 942; a padlock on the row, two likes waiting and passing in turn (41 → 42 → 43 sliding), TAPS 2 · LIKES +2.",
+ "size": [440,380],
+ "params": {
+  "planner": {"kind":"list","default":[-520,300],"about":"[x, z] of the planner from the node"},
+  "tree": {"kind":"list","default":[0,-330],"about":"[x, z] of the index tree from the node"},
+  "top": {"kind":"list","default":[],"about":"the top ten: [title, likes] pairs, high to low"},
+  "feed": {
+   "kind": "list",
+   "default": [],
+   "about": "the network line's path on the paper, [[x, z] …] from the node: from the rack's drawer to the table's head"
+  }
+ },
+ "channels": {
+  "arrive": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the like's dot comes in to the table's head (along feed, the teal line growing behind it)"
+  },
+  "open": {"kind":"progress","default":1,"about":"0 → 1 the table unfolds"},
+  "rows": {"kind":"number","default":800000000,"about":"the row count at its head"},
+  "name": {"kind":"progress","default":0},
+  "col": {"kind":"progress","default":0},
+  "row": {"kind":"progress","default":0},
+  "count": {
+   "kind": "number",
+   "default": 41,
+   "about": "row 942's likes (a fraction slides the value like a tape; green with done)"
+  },
+  "top": {"kind":"progress","default":0,"about":"0 → 1 the top ten slide out in order"},
+  "wake": {"kind":"progress","default":0,"about":"0 → 1 the planner wakes"},
+  "seq": {"kind":"progress","default":0,"about":"0 → 1 plan one: its line, the sweep down the rows, then grey"},
+  "idx": {"kind":"progress","default":0,"about":"0 → 1 plan two: the tree, its line, chosen"},
+  "hops": {"kind":"number","default":0,"about":"0 → 3 the dot hops the tree"},
+  "lock": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the padlock grows at row 942's left end and its shackle drops shut"
+  },
+  "pass": {"kind":"number","default":0,"about":"0 → 2 two likes through the lock in turn, its shackle lifting for each"},
+  "done": {"kind":"progress","default":0,"about":"0 → 1 TAPS 2 · LIKES +2"},
+  "wait": {"kind":"progress","default":0,"about":"0 → 1 the two likes slide in to wait at the latch"},
+  "lineoff": {"kind":"progress","default":0,"about":"0 → 1 the teal network line fades once the like has landed"},
+  "sort": {"kind":"progress","default":0,"about":"0 → 1 the LIKES column sorted (▼, stronger tint)"},
+  "pick": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the planner picks: Seq Scan struck through, Index Scan outlined green"
+  },
+  "link": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the lit path from the 942 leaf down to row 942, the dot riding it"
+  },
+  "task": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(review 2026-11-25) 0 → 1 the planner's task under its name: find row 942, add 1 to its likes (gone once the options show)"
+  },
+  "opts": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(review 2026-11-25) 0 → 1 both options come in, quiet, before either is tried"
+  }
+ },
+ "code": {"file":"parts/sqltable/sqltable.js"},
+ "made": {"by":"hand","at":1794963690298}
+}

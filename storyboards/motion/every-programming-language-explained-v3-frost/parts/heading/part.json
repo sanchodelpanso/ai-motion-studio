@@ -1,0 +1,15 @@
+{
+ "$name": "heading",
+ "about": "A numbered heading printed flat on the paper, as the teardown references set theirs: a black number disc, a condensed heading in capitals beside it, a couple of lines of copy under it, an optional large figure; one thin ink leader to the part it names, with the same disc on that part. Params: num, head, lines (list), w, size, fig, tone ('' ink, signal), to ([x, y, z] from the node, its top-left corner on the paper).",
+ "size": [100,40],
+ "params": {},
+ "channels": {
+  "on": {
+   "kind": "number",
+   "default": 1,
+   "about": "printed in, 0 → 1: the disc, heading and copy, then the leader draws to the part and its disc lands"
+  }
+ },
+ "made": {"by":"hand","at":1794509026392},
+ "code": {"file":"parts/heading/heading.js"}
+}

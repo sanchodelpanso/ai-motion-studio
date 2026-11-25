@@ -1,0 +1,24 @@
+{
+ "$name": "memtable",
+ "about": "The memory table: the memory package unfolded on the paper; one row per address (address, eight cells lit or dark, the value), rows grouped into tinted, labelled blocks.",
+ "size": [180,144],
+ "params": {
+  "rows": {"kind":"list","default":[],"about":"[[address, bits, value], …]"},
+  "blocks": {"kind":"list","default":[],"about":"[[first row, count, label, tone, label after, tone after], …]"},
+  "edits": {"kind":"list","default":[],"about":"[[row, bits, value], …] shown when edit is on"},
+  "states": {"kind":"list","default":[],"about":"lists of [[row, bits, value], …], one per state"},
+  "blockSets": {"kind":"list","default":[],"about":"lists of blocks, one per blk"},
+  "w": {"kind":"number","default":200},
+  "rowH": {"kind":"number","default":12}
+ },
+ "channels": {
+  "swap": {"kind":"number","default":0,"about":"over 0.5 the blocks show their after label and tone"},
+  "hot": {"kind":"number","default":-1,"about":"a row framed orange"},
+  "bad": {"kind":"number","default":-1,"about":"a row framed red"},
+  "edit": {"kind":"number","default":0,"about":"over 0.5 the edits show (in red)"},
+  "state": {"kind":"number","default":0,"about":"n > 0: the rows of states[n − 1] put in"},
+  "blk": {"kind":"number","default":0,"about":"n > 0: the blocks of blockSets[n − 1]"}
+ },
+ "code": {"file":"parts/memtable/memtable.js"},
+ "made": {"by":"hand","at":1794963677790}
+}

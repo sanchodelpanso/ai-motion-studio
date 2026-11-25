@@ -1,0 +1,18 @@
+{
+ "$name": "godots",
+ "about": "Chapter 5's Go at the data centre (scene 23): beside the rack, Go's scheduler (a small graphite block, Go's logo on top) and a column of four cores (dark squares in gold rims), gold traces from one to each; likes pour from the rack's open drawer into the scheduler as tiny orange dots and it hands them out across the cores, a trickle, then a crowd.",
+ "size": [260,180],
+ "params": {
+  "src": {
+   "kind": "list",
+   "default": [-46,-30],
+   "about": "[x, z] from the node where the likes leave the rack (its open drawer)"
+  }
+ },
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the scheduler, the cores and the traces come up"},
+  "go": {"kind":"progress","default":0,"about":"0 → 1 the dots in flight: a trickle at first, then a crowd"}
+ },
+ "code": {"file":"parts/godots/godots.js"},
+ "made": {"by":"hand","at":1794800400000}
+}
