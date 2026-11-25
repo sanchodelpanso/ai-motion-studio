@@ -1,35 +1,471 @@
 {
  "$name": "the-tap@ch",
  "scene": "the-tap",
- "span": ["the-tap","seven-languages","what-it-reads","the-question"],
+ "span": [
+  "the-tap",
+  "seven-languages",
+  "what-it-reads",
+  "the-question"
+ ],
  "length": 68.655,
  "dim": "3d",
- "transition": {"kind":"cut","length":0},
- "instances": [{"id":"room","type":"darkroom","about":"(style review trial) the dark room for the gates: charcoal from the dive into the chip until the camera leaves for the stack","at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"col":"#2c2c2e"}},
-  {"y":0,"id":"camera","type":"camera","about":"One camera through the opening.","at":{"y":0,"z":0,"x":0},"params":{"orbit":[104,0,4,40,51,680,14]}},
-  {"y":0,"id":"phone","type":"phone","about":"The phone.","params":{"spread":60,"radioAim":22,"radioReach":255,"radioSpan":0.4},"at":{"y":0,"z":0,"x":100},"ch":{}},
-  {"y":0,"id":"t-swift","type":"callout","about":"Swift.","params":{"logo":"swift-logo","word":"Swift","w":79,"d":30,"to":[21.4,14.5,-54]},"at":{"y":62,"z":141,"x":52}},
-  {"y":0,"id":"t-c","type":"callout","about":"C.","params":{"logo":"c-logo-2","word":"C","w":43,"d":30,"to":[6.25,-78.9,6.200000000000003]},"at":{"y":186,"z":-43.000000000000014,"x":90}},
-  {"y":0,"id":"t-asm","type":"callout","about":"Assembly.","params":{"word":"Assembly","w":86,"d":30,"to":[2.700000000000003,-48,-1.3000000000000114]},"at":{"y":190,"z":-160,"x":110}},
-  {"y":0,"id":"dc","type":"datacentre","about":"The data centre: a small stack of three server units, LEDs blinking.","at":{"y":0,"z":-130,"x":390},"params":{"scale":1.3}},
-  {"y":0,"id":"dc-go","type":"callout","about":"Go.","params":{"logo":"go-logo","word":"Go","w":52,"d":30,"to":[75.8,-49.7,20.8],"lw":1.6},"at":{"y":106,"z":-104,"x":296}},
-  {"y":0,"id":"dc-sql","type":"callout","about":"SQL.","params":{"logo":"sql-logo","word":"SQL","w":61,"d":30,"to":[75.8,-34.4,20.8]},"at":{"y":70,"z":-104,"x":296}},
-  {"y":0,"id":"dc-py","type":"callout","about":"Python.","params":{"logo":"python-logo","word":"Python","w":88,"d":30,"to":[75.8,-19,20.8]},"at":{"y":34,"z":-104,"x":296}},
-  {"y":0,"id":"beam","type":"beam","about":"The like: a line of light through the phone's layers.","at":{"y":0,"z":0,"x":0},"params":{"points":[[76.8,78.9,86.6],[96.25,107.1,-36.8],[112.7,142,-161.3],[112.7,0.6,-158.3]],"w":0.9,"dot":4.5}},
-  {"y":0,"id":"silicon","type":"silicon","about":"The die, drawn out on the paper.","params":{"from":[-153.75,107.1,-211.8],"home":[250,0,175]},"at":{"y":107.1,"z":-27.10000000000001,"x":96.25,"rx":1.5708,"sc":0.05},"ch":{}},
-  {"y":0,"id":"gates","type":"gates","about":"Core 1's arithmetic unit as a logic-gate cascade, on its own clear paper.","params":{"feedback":true},"at":{"y":0,"z":900,"x":900}},
-  {"y":0,"id":"t-add","type":"callout","about":"ADD: names the adder chip; on while the route runs into it.","params":{"word":"Add","w":60,"d":30,"to":[10.6,-37.1,45.4]},"at":{"y":54.6,"z":821.6,"x":978.4}},
-  {"y":0,"id":"t-sub","type":"callout","about":"SUB: names the subtract chip; on when the route reaches it.","params":{"word":"Sub","w":60,"d":30,"to":[43.3,-27,68.4]},"at":{"y":44.5,"z":850.6,"x":945.7}},
-  {"y":0,"id":"tower","type":"tower","about":"The stack as an exploded tower where the phone lay.","at":{"y":0,"z":0,"x":100}},
-  {"y":0,"id":"climb","type":"beam","about":"The like, climbing the tower from the chip to the phone.","at":{"y":0,"z":0,"x":0},"params":{"points":[[158,7.6,104],[158,153.4,104],[80,152.6,12.4]],"w":0.9,"dot":4.5}},
-  {"id":"write","type":"beam","about":"The patterns written down the stack: a short pulse of light falling from the top floor in front of every floor's slot to the machine-code floor, then running along the row of eight lamps; it vanishes behind itself.","at":{"x":0,"y":0,"z":0},"params":{"points":[[150,139,-72],[150,9.6,-72],[166,9.6,-72],[166,9.6,60]],"w":0.9,"dot":3.6}}
+ "transition": {
+  "kind": "cut",
+  "length": 0
+ },
+ "instances": [
+  {
+   "id": "room",
+   "type": "darkroom",
+   "about": "(style review trial) the dark room for the gates: charcoal from the dive into the chip until the camera leaves for the stack",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "col": "#2c2c2e"
+   }
+  },
+  {
+   "y": 0,
+   "id": "camera",
+   "type": "camera",
+   "about": "One camera through the opening.",
+   "at": {
+    "y": 0,
+    "z": 0,
+    "x": 0
+   },
+   "params": {
+    "orbit": [
+     104,
+     0,
+     4,
+     40,
+     51,
+     680,
+     14
+    ]
+   }
+  },
+  {
+   "y": 0,
+   "id": "phone",
+   "type": "phone",
+   "about": "The phone.",
+   "params": {
+    "spread": 60,
+    "radioAim": 22,
+    "radioReach": 255,
+    "radioSpan": 0.4
+   },
+   "at": {
+    "y": 0,
+    "z": 0,
+    "x": 100
+   },
+   "ch": {}
+  },
+  {
+   "y": 0,
+   "id": "t-swift",
+   "type": "callout",
+   "about": "Swift.",
+   "params": {
+    "logo": "swift-logo",
+    "word": "Swift",
+    "w": 79,
+    "d": 30,
+    "to": [
+     21.4,
+     14.5,
+     -54
+    ]
+   },
+   "at": {
+    "y": 62,
+    "z": 141,
+    "x": 52
+   }
+  },
+  {
+   "y": 0,
+   "id": "t-c",
+   "type": "callout",
+   "about": "C.",
+   "params": {
+    "logo": "c-logo-2",
+    "word": "C",
+    "w": 43,
+    "d": 30,
+    "to": [
+     6.25,
+     -78.9,
+     6.200000000000003
+    ]
+   },
+   "at": {
+    "y": 186,
+    "z": -43.000000000000014,
+    "x": 90
+   }
+  },
+  {
+   "y": 0,
+   "id": "t-asm",
+   "type": "callout",
+   "about": "Assembly.",
+   "params": {
+    "word": "Assembly",
+    "w": 86,
+    "d": 30,
+    "to": [
+     2.700000000000003,
+     -48,
+     -1.3000000000000114
+    ]
+   },
+   "at": {
+    "y": 190,
+    "z": -160,
+    "x": 110
+   }
+  },
+  {
+   "y": 0,
+   "id": "dc",
+   "type": "datacentre",
+   "about": "The data centre: a small stack of three server units, LEDs blinking.",
+   "at": {
+    "y": 0,
+    "z": -130,
+    "x": 390
+   },
+   "params": {
+    "scale": 1.3
+   }
+  },
+  {
+   "y": 0,
+   "id": "dc-go",
+   "type": "callout",
+   "about": "Go.",
+   "params": {
+    "logo": "go-logo",
+    "word": "Go",
+    "w": 52,
+    "d": 30,
+    "to": [
+     75.8,
+     -49.7,
+     20.8
+    ],
+    "lw": 1.6
+   },
+   "at": {
+    "y": 106,
+    "z": -104,
+    "x": 296
+   }
+  },
+  {
+   "y": 0,
+   "id": "dc-sql",
+   "type": "callout",
+   "about": "SQL.",
+   "params": {
+    "logo": "sql-logo",
+    "word": "SQL",
+    "w": 61,
+    "d": 30,
+    "to": [
+     75.8,
+     -34.4,
+     20.8
+    ]
+   },
+   "at": {
+    "y": 70,
+    "z": -104,
+    "x": 296
+   }
+  },
+  {
+   "y": 0,
+   "id": "dc-py",
+   "type": "callout",
+   "about": "Python.",
+   "params": {
+    "logo": "python-logo",
+    "word": "Python",
+    "w": 88,
+    "d": 30,
+    "to": [
+     75.8,
+     -19,
+     20.8
+    ]
+   },
+   "at": {
+    "y": 34,
+    "z": -104,
+    "x": 296
+   }
+  },
+  {
+   "y": 0,
+   "id": "beam",
+   "type": "beam",
+   "about": "The like: a line of light through the phone's layers.",
+   "at": {
+    "y": 0,
+    "z": 0,
+    "x": 0
+   },
+   "params": {
+    "points": [
+     [
+      76.8,
+      78.9,
+      86.6
+     ],
+     [
+      96.25,
+      107.1,
+      -36.8
+     ],
+     [
+      112.7,
+      142,
+      -161.3
+     ],
+     [
+      112.7,
+      0.6,
+      -158.3
+     ]
+    ],
+    "w": 0.9,
+    "dot": 4.5
+   }
+  },
+  {
+   "y": 0,
+   "id": "silicon",
+   "type": "silicon",
+   "about": "The die, drawn out on the paper.",
+   "params": {
+    "from": [
+     -153.75,
+     107.1,
+     -211.8
+    ],
+    "home": [
+     250,
+     0,
+     175
+    ]
+   },
+   "at": {
+    "y": 107.1,
+    "z": -27.10000000000001,
+    "x": 96.25,
+    "rx": 1.5708,
+    "sc": 0.05
+   },
+   "ch": {}
+  },
+  {
+   "y": 0,
+   "id": "gates",
+   "type": "gates",
+   "about": "Core 1's arithmetic unit as a logic-gate cascade, on its own clear paper.",
+   "params": {
+    "feedback": true
+   },
+   "at": {
+    "y": 0,
+    "z": 900,
+    "x": 900
+   }
+  },
+  {
+   "y": 0,
+   "id": "t-add",
+   "type": "callout",
+   "about": "ADD: names the adder chip; on while the route runs into it.",
+   "params": {
+    "word": "Add",
+    "w": 60,
+    "d": 30,
+    "to": [
+     10.6,
+     -37.1,
+     45.4
+    ]
+   },
+   "at": {
+    "y": 54.6,
+    "z": 821.6,
+    "x": 978.4
+   }
+  },
+  {
+   "y": 0,
+   "id": "t-sub",
+   "type": "callout",
+   "about": "SUB: names the subtract chip; on when the route reaches it.",
+   "params": {
+    "word": "Sub",
+    "w": 60,
+    "d": 30,
+    "to": [
+     43.3,
+     -27,
+     68.4
+    ]
+   },
+   "at": {
+    "y": 44.5,
+    "z": 850.6,
+    "x": 945.7
+   }
+  },
+  {
+   "y": 0,
+   "id": "tower",
+   "type": "tower",
+   "about": "The stack as an exploded tower where the phone lay.",
+   "at": {
+    "y": 0,
+    "z": 0,
+    "x": 100
+   }
+  },
+  {
+   "y": 0,
+   "id": "climb",
+   "type": "beam",
+   "about": "The like, climbing the tower from the chip to the phone.",
+   "at": {
+    "y": 0,
+    "z": 0,
+    "x": 0
+   },
+   "params": {
+    "points": [
+     [
+      158,
+      7.6,
+      104
+     ],
+     [
+      158,
+      153.4,
+      104
+     ],
+     [
+      80,
+      152.6,
+      12.4
+     ]
+    ],
+    "w": 0.9,
+    "dot": 4.5
+   }
+  },
+  {
+   "id": "write",
+   "type": "beam",
+   "about": "The patterns written down the stack: a short pulse of light falling from the top floor in front of every floor's slot to the machine-code floor, then running along the row of eight lamps; it vanishes behind itself.",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "params": {
+    "points": [
+     [
+      150,
+      139,
+      -72
+     ],
+     [
+      150,
+      9.6,
+      -72
+     ],
+     [
+      166,
+      9.6,
+      -72
+     ],
+     [
+      166,
+      9.6,
+      60
+     ]
+    ],
+    "w": 0.9,
+    "dot": 3.6
+   }
+  },
+  {
+   "id": "t-hand",
+   "type": "callout",
+   "about": "(creator 973) what wiring by hand would mean: the board's eight switches set one at a time, and one second of a chip's patterns set that way takes 95 years.",
+   "at": {
+    "x": 960,
+    "y": 60,
+    "z": 780,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "word": "95 YEARS BY HAND",
+    "sub": "TO SET ONE SECOND OF PATTERNS",
+    "w": 280,
+    "d": 40,
+    "to": [
+     -164,
+     -18,
+     120
+    ],
+    "px": 32
+   }
+  }
  ],
  "clips": {
   "$scenes": [
-   {"scene":"the-tap","at":0,"file":"clips/01-the-tap.jsonl"},
-   {"scene":"seven-languages","at":7.13,"file":"clips/02-seven-languages.jsonl"},
-   {"scene":"what-it-reads","at":33.196,"file":"clips/03-what-it-reads.jsonl"},
-   {"scene":"the-question","at":51.355,"file":"clips/04-the-question.jsonl"}
+   {
+    "scene": "the-tap",
+    "at": 0,
+    "file": "clips/01-the-tap.jsonl"
+   },
+   {
+    "scene": "seven-languages",
+    "at": 7.13,
+    "file": "clips/02-seven-languages.jsonl"
+   },
+   {
+    "scene": "what-it-reads",
+    "at": 33.196,
+    "file": "clips/03-what-it-reads.jsonl"
+   },
+   {
+    "scene": "the-question",
+    "at": 51.355,
+    "file": "clips/04-the-question.jsonl"
+   }
   ]
  },
  "made": {
@@ -37,6 +473,19 @@
   "at": 1794565634393,
   "notes": "Chapter hook as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
  },
- "looks": {"what-it-reads":{"tune":{"ao":0}},"the-question":{"tune":{"ao":0}}},
- "overlay": {"file":"takes/the-tap@ch/overlay.js"}
+ "looks": {
+  "what-it-reads": {
+   "tune": {
+    "ao": 0
+   }
+  },
+  "the-question": {
+   "tune": {
+    "ao": 0
+   }
+  }
+ },
+ "overlay": {
+  "file": "takes/the-tap@ch/overlay.js"
+ }
 }
