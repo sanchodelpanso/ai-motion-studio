@@ -168,6 +168,21 @@ export default function StoryboardsPage() {
       await load();
     } catch (e) { setError((e as Error).message); }
   };
+  /** New lesson's title box (null: closed), and whether the lesson is being made. */
+  const [lessonTitle, setLessonTitle] = useState<string | null>(null);
+  const [makingLesson, setMakingLesson] = useState(false);
+  /** A lesson board from the template (tools/storyboard-api/lesson.ts), opened on its Lesson workspace. */
+  const newLesson = async () => {
+    const title = lessonTitle?.trim();
+    if (!title) return;
+    setMakingLesson(true); setError('');
+    try {
+      const res = await fetch('/api/storyboards-new/lesson', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title }) });
+      const body = await res.json() as { id?: string; error?: string };
+      if (!res.ok || !body.id) throw new Error(body.error ?? res.statusText);
+      location.href = `${boardUrl(body.id)}&tab=lesson`;
+    } catch (e) { setError((e as Error).message); setMakingLesson(false); setLessonTitle(null); }
+  };
   const [importing, setImporting] = useState(false);
   /** A project file (Export project, tools/project-export.ts): the board with what was made for it. */
   const importProject = async (f: File) => {
@@ -207,8 +222,21 @@ export default function StoryboardsPage() {
         {!!boards?.length && <input type="search" className="boards-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={tr('Search storyboards')} aria-label={tr('Search storyboards')} />}
         <div className="spacer" />
         <button type="button" className="quiet" disabled={importing} onClick={() => file.current?.click()} title={tr('A storyboard JSON file, or a project file made with Export project')}>{importing ? tr('Importing…') : tr('Import storyboard…')}</button>
+        <button type="button" className="quiet" onClick={() => setLessonTitle('')} title={tr('An interactive lesson: steps a learner works through on a 3D stage, played in the browser')}>{tr('New lesson')}</button>
         <a className="go" href="/new-storyboard.html" title={tr('Write a new storyboard from a description of the video')}>{tr('New storyboard')}</a>
       </div>
+      {lessonTitle !== null && <div className="modal-backdrop" onPointerDown={e => { if (e.target === e.currentTarget && !makingLesson) setLessonTitle(null); }}>
+        <form className="modal" role="dialog" aria-label={tr('New lesson')} onSubmit={e => { e.preventDefault(); void newLesson(); }}>
+          <header><h2>{tr('New lesson')}</h2></header>
+          <label>{tr('Title')}<input autoFocus value={lessonTitle} maxLength={120} placeholder={tr('e.g. Demystifying Aperture')} disabled={makingLesson}
+            onChange={e => setLessonTitle(e.target.value)} onKeyDown={e => { if (e.key === 'Escape' && !makingLesson) setLessonTitle(null); }} /></label>
+          <small>{tr('It starts as one step on an empty stage in the Optical Daylight look. Build it from there with the chat: steps are the board\'s scenes, what the learner does is in lesson.json.')}</small>
+          <footer><span />
+            <span><button type="button" className="quiet" disabled={makingLesson} onClick={() => setLessonTitle(null)}>{tr('Cancel')}</button>{' '}
+              <button type="submit" className="go" disabled={!lessonTitle.trim() || makingLesson}>{makingLesson ? tr('Making…') : tr('Make the lesson')}</button></span>
+          </footer>
+        </form>
+      </div>}
       <input ref={file} type="file" accept="application/json,.json,application/zip,.zip" hidden onChange={e => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} />
       {error && <p className="error" role="alert">{error}</p>}
       {!boards ? (error ? null : <p className="hint">{tr('Loading…')}</p>)

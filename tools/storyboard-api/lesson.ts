@@ -1,0 +1,161 @@
+// Lesson boards (showcases/PLAN.md): a board whose scenes are an interactive lesson's steps, its stage one take spanning
+// them, and lesson.json in its folder saying what the learner does. The Lesson workspace plays it through the real
+// player (src/lesson), built here from the board's files each time it is asked for, so a saved change shows at once.
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { LESSON_FILE, STEP_ID, lessonOf, stageModule, stepScenes, type LessonFile } from '../../src/lesson/build.ts';
+import { resolveDefs, sequenceDefs } from '../../src/mg/validate.ts';
+import type { MotionDoc, Sequence } from '../../src/mg/types.ts';
+import { BOARD_NAME, type StoryboardDoc, type StoryScene } from '../../src/storyboard/types.ts';
+import { componentsOf, motionSource, projectDir, readMotion, updateMotion, writeMotion } from '../motion/store.ts';
+import { readStoryboard, storyboardPath, updateStoryboard } from '../storyboard-store.ts';
+import { fail, readBody, reply, type Routes } from '../http.ts';
+
+/** The 3D look a new lesson starts in (library/looks3d). */
+const LESSON_LOOK = 'optical-daylight';
+
+/** A step's scene when lesson.json adds a step: what a scene must have, said for a lesson. */
+const freshScene = (chapter: string) => (id: string, title: string) => ({
+  id, title, short: title, start: 0, end: 0, category: 'step', chapter,
+  camera: { shot: '', angle: '', move: 'The camera\'s move into the step', transition: '' },
+  narration: [{ id: 'p1', pause: 'The learner works on this step.' }], visuals: [], motion: [], onScreen: [], composition: '', thumb: 1,
+}) as unknown as StoryScene;
+
+/**
+ * The board kept in line with lesson.json, which says what the steps are: its scenes (one per step, as long as the
+ * camera's move into it), and the stage's take (spanning them all, as long as they are, playing each). Written only when
+ * something differs, so building the lesson again changes nothing.
+ */
+async function followSteps(doc: StoryboardDoc, file: LessonFile): Promise<StoryboardDoc> {
+  if (!file.steps.length || file.steps.some(s => !s || typeof s.id !== 'string' || !STEP_ID.test(s.id)) || new Set(file.steps.map(s => s.id)).size !== file.steps.length) return doc;
+  if (stepScenes(doc.scenes, file, freshScene(doc.chapters[0]?.id ?? 'lesson'))) {
+    doc = (await updateStoryboard(doc.id, d => {
+      if (!d) throw fail(404, `No storyboard "${doc.id}".`);
+      const synced = stepScenes(d.scenes, file, freshScene(d.chapters[0]?.id ?? 'lesson'));
+      return synced ? { ...d, categories: { step: { label: 'Step', color: '#3B9AA9' }, ...d.categories }, scenes: synced.scenes, duration: synced.duration } : d;
+    })).doc;
+  }
+  const span = file.steps.map(s => s.id), length = doc.duration;
+  let changed = false;
+  await updateMotion(doc.id, m => {
+    const seq = m?.sequences[file.take];
+    if (!m || !seq) return;
+    const was = JSON.stringify([seq.scene, seq.span ?? null, seq.length, m.play ?? {}]);
+    seq.scene = span[0];
+    if (span.length > 1) seq.span = span; else delete seq.span;
+    seq.length = length;
+    const play = { ...(m.play ?? {}) };
+    for (const [id, k] of Object.entries(play)) if (k === file.take && !span.includes(id)) delete play[id];
+    for (const id of span) play[id] = file.take;
+    m.play = play;
+    changed = JSON.stringify([seq.scene, seq.span ?? null, seq.length, m.play]) !== was;
+  }, m => (changed ? m : null));
+  return doc;
+}
+
+/** A lesson board's lesson, built: what the player reads, what is wrong, and the stage's code. */
+export async function buildLesson(doc: StoryboardDoc) {
+  if (doc.kind !== 'lesson') throw fail(404, `“${doc.title}” is not a lesson.`);
+  const text = await readFile(path.join(projectDir(doc.id), LESSON_FILE), 'utf8').catch(() => { throw fail(404, `“${doc.title}” has no ${LESSON_FILE} in its folder.`); });
+  let file: LessonFile;
+  try { file = JSON.parse(text) as LessonFile; } catch (e) { throw fail(422, `${LESSON_FILE} is not JSON: ${(e as Error).message}`); }
+  if (!file || typeof file.take !== 'string' || !Array.isArray(file.steps)) throw fail(422, `${LESSON_FILE} needs a take (the stage's key) and a list of steps.`);
+  doc = await followSteps(doc, file);
+  const motion = await readMotion(doc.id);
+  const seq: Sequence | null = motion?.sequences[file.take] ?? null;
+  const defs = motion && seq ? resolveDefs(sequenceDefs((await componentsOf(doc.id, motion)).defs, seq)) : {};
+  let source = '';
+  const problems: string[] = [];
+  if (seq) {
+    try {
+      const made = await motionSource(doc, file.take);
+      source = made.source;
+      if (made.missing.length) problems.push(`The take places ${made.missing.join(', ')} with no code yet: they draw as nothing.`);
+    } catch (e) { problems.push(`The stage's code: ${(e as Error).message}`); }
+  }
+  const v = createHash('sha1').update(source).digest('hex').slice(0, 12);
+  const built = lessonOf({
+    id: doc.id, title: doc.title, file, seq, defs,
+    scenes: doc.scenes.map(s => ({ id: s.id, title: s.title, start: s.start, end: s.end })),
+    module: `/api/storyboards/${encodeURIComponent(doc.id)}/lesson/stage.js?v=${v}`,
+    root: `/scenes/assets/${doc.id}/`,
+  });
+  return { lesson: source ? built.lesson : null, problems: [...problems, ...built.problems], source };
+}
+
+/** A board name from a title: its words in lowercase with dashes, not taken by another board. */
+function freeName(title: string): string {
+  const base = title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '') || 'lesson';
+  let name = base, n = 2;
+  while (existsSync(storyboardPath(name)) || existsSync(projectDir(name))) name = `${base}-${n++}`;
+  return name;
+}
+
+/** A new lesson board: one step on an empty stage in the lesson look, a card to say what the lesson is. */
+export async function newLesson(title: string): Promise<string> {
+  const id = freeName(title), step = 'welcome', take = `${step}@lesson`;
+  const doc = {
+    version: 1, id, title, kind: 'lesson', kicker: 'Interactive lesson', duration: 1.2,
+    legend: [], categories: { step: { label: 'Step', color: '#3B9AA9' } },
+    chapters: [{ id: 'lesson', name: 'Lesson', title }],
+    scenes: [{
+      id: step, title: 'Welcome', short: 'Welcome', start: 0, end: 1.2, category: 'step', chapter: 'lesson',
+      camera: { shot: 'Wide', angle: 'Three-quarter, from above', move: 'Eases in to the stage', transition: 'Opens on the stage' },
+      narration: [{ id: 'p1', pause: 'The learner reads the first card.' }],
+      visuals: [], motion: [], onScreen: [], composition: '', thumb: 1,
+    }],
+  } as unknown as StoryboardDoc;
+  await updateStoryboard(id, () => doc);
+  const motion: MotionDoc = {
+    version: 1, look: { library: LESSON_LOOK, version: 'v1', dim: '3d' }, components: {},
+    sequences: {
+      [take]: {
+        scene: step, length: 1.2, dim: '3d', clips: [],
+        instances: [{ id: 'camera', type: 'camera', about: 'One camera through the lesson: each step\'s scene is its move into the step, which rests at the scene\'s end.', at: { x: 0, y: 0, z: 0 }, params: { orbit: [0, 30, 0, -30, 22, 520, 28] } }],
+      } as unknown as Sequence,
+    },
+    play: { [step]: take },
+  };
+  await writeMotion(id, motion);
+  const lesson: LessonFile = {
+    take, knobs: {}, pins: {},
+    steps: [{ id: step, layout: 'split', card: { title: 'What this lesson is', body: 'Say here what the learner will **do** and find out. Then add steps: each is a scene of the board and an entry here.' }, end: true }],
+  };
+  await writeFile(path.join(projectDir(id), LESSON_FILE), `${JSON.stringify(lesson, null, 1)}\n`);
+  return id;
+}
+
+/**
+ *   GET   /api/storyboards/<board>/lesson            the lesson as <lesson-player> reads it, built from the board's files,
+ *                                                    with problems: [...]; 422 {error, problems} when it cannot play
+ *   GET   /api/storyboards/<board>/lesson/stage.js   its stage (the take's look and parts) as a module; ?v= only for caches
+ *   GET   /api/storyboards/<board>/lesson/check      {problems} alone: small, for the chat
+ *   POST  /api/storyboards-new/lesson                {title}: a new lesson board from the template; answers {id}
+ */
+export const lessonRoutes: Routes = async (req, res, url, query) => {
+  if (url === '/api/storyboards-new/lesson') {
+    if (req.method !== 'POST') return false;
+    const body = JSON.parse(await readBody(req) || '{}') as { title?: unknown };
+    const title = typeof body.title === 'string' ? body.title.trim().slice(0, 120) : '';
+    if (!title) throw fail(400, 'A lesson needs a title.');
+    return reply(res, 200, { id: await newLesson(title) });
+  }
+  const m = /^\/api\/storyboards\/([^/]+)\/lesson(\/stage\.js|\/check)?$/.exec(url);
+  if (!m || req.method !== 'GET') return false;
+  const board = decodeURIComponent(m[1]);
+  if (!BOARD_NAME.test(board)) throw fail(400, `Invalid storyboard name "${board}".`);
+  const unknown = [...new URLSearchParams(query ?? '').keys()].filter(k => k !== 'v');
+  if (unknown.length) throw fail(400, `No parameter ${unknown.join(', ')} here.`);
+  const built = await buildLesson(await readStoryboard(board));
+  if (m[2] === '/check') return reply(res, 200, { problems: built.problems });
+  if (m[2] === '/stage.js') {
+    if (!built.source) throw fail(422, built.problems.join(' ') || 'The stage has no code.');
+    res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache' });
+    res.end(stageModule(board, built.source));
+    return true;
+  }
+  if (!built.lesson) return reply(res, 422, { error: built.problems[0] ?? 'The lesson cannot play.', problems: built.problems });
+  return reply(res, 200, { ...built.lesson, problems: built.problems });
+};

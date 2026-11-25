@@ -2,9 +2,10 @@ import { tr } from '../i18n/index.ts';
 import { createElement, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent as ReactFocusEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 import { show3d } from './features.ts';
-import { AudioLines, Box, ClipboardList, Code, Diamond, Sparkles, Download, Film, History, Image as ImageIcon, Images, Info, Mic, NotebookPen, Palette, PanelsTopLeft, PenLine, Shapes, ShieldCheck, Smartphone, TvMinimalPlay, Workflow, X, type LucideIcon } from 'lucide-react';
+import { AudioLines, Box, ClipboardList, Code, Diamond, Sparkles, Download, Film, GraduationCap, History, Image as ImageIcon, Images, Info, Mic, NotebookPen, Palette, PanelsTopLeft, PenLine, Shapes, ShieldCheck, Smartphone, TvMinimalPlay, Workflow, X, type LucideIcon } from 'lucide-react';
 
 export const WORKSPACES = [
+  { id: 'lesson', label: tr('Lesson') },
   { id: 'plan', label: tr('Plan') },
   { id: 'sketch', label: tr('Stills') },
   { id: 'animatic', label: tr('2D animatic') },
@@ -25,10 +26,17 @@ export const WORKSPACES = [
   { id: 'technical', label: tr('Technical details') },
 ] as const;
 export type Workspace = typeof WORKSPACES[number]['id'];
-/** The workspaces that show: the 3D sequence only with the 3D features on. */
-export const shownWorkspaces = () => WORKSPACES.filter(w => show3d() || w.id !== 'sequence');
+/** The workspaces of a lesson board (showcases/PLAN.md): the lesson first, then what builds its stage. */
+const LESSON_WORKSPACES: readonly Workspace[] = ['lesson', 'plan', 'motion', 'look', 'objects', 'assets', 'history', 'technical'];
+/**
+ * The workspaces that show: the 3D sequence only with the 3D features on; on a lesson board its own, on a video's
+ * all but the lesson. Without a board (an address read before it loads), every one that could.
+ */
+export const shownWorkspaces = (doc?: Pick<StoryboardDoc, 'kind'>) => WORKSPACES.filter(w => (show3d() || w.id !== 'sequence')
+  && (!doc || (doc.kind === 'lesson' ? LESSON_WORKSPACES.includes(w.id) : w.id !== 'lesson')));
 
 const WORKSPACE_ICONS: Record<Workspace, LucideIcon> = {
+  lesson: GraduationCap,
   plan: ClipboardList,
   sketch: PenLine,
   animatic: Film,
@@ -50,13 +58,13 @@ const WORKSPACE_ICONS: Record<Workspace, LucideIcon> = {
 };
 
 /** Compact workspace tabs; the separate tooltip stays outside the scrolling rail. It shows for a mouse and the keyboard, never after a tap. */
-export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen }: { value: Workspace; onChange(value: Workspace): void; boardTitle: string; detailsOpen: boolean }) {
+export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen, doc }: { value: Workspace; onChange(value: Workspace): void; boardTitle: string; detailsOpen: boolean; doc: Pick<StoryboardDoc, 'kind'> }) {
   const [tip, setTip] = useState<{ id: string; label: string; top: number; left: number } | null>(null);
   const showTip = (button: HTMLButtonElement, item: { id: string; label: string }) => {
     const rect = button.getBoundingClientRect();
     setTip({ ...item, top: Math.min(window.innerHeight - 24, Math.max(76, rect.top + rect.height / 2)), left: rect.right + 12 });
   };
-  const items = shownWorkspaces();
+  const items = shownWorkspaces(doc);
   return <div className="workspace-rail">
     <div className="workspace-rail-board">
       <button type="button" className="storyboard-details-toggle" aria-label={tr('About this storyboard')} aria-haspopup="dialog" aria-expanded={detailsOpen}

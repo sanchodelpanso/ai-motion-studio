@@ -7,9 +7,11 @@ Five or six showcases for an e-learning agency, made with the studio. Some are v
 | Path | What |
 |---|---|
 | [showcase-map.csv](showcase-map.csv) | The agency's list of 13 showcase ideas, with priorities |
+| [PLAN.md](PLAN.md) | Lessons in the studio: the phases from here, phase 1 as built and checked, and the decisions open before the full photography lesson |
+| [photography/make-board.ts](photography/make-board.ts) | Made the `demystifying-aperture` lesson board once, from the spike's three steps |
 | [spike/PLAN.md](spike/PLAN.md) | Plan for the first technical proof: one knob, one step, one standalone page |
 | [spike/FINDINGS.md](spike/FINDINGS.md) | What the spike showed: every check's result, the decisions it closed, follow-ups, how to run it |
-| [spike/](spike/) | The spike itself: the `<lesson-player>` player, a lens and a blur-lab lesson, the build and the check run |
+| [spike/](spike/) | The spike itself: a lens and a blur-lab lesson, the build and the check run. Its player now lives in the app, `src/lesson/` |
 | [photography/lesson-blueprint.md](photography/lesson-blueprint.md) | The ten-step aperture lesson as written by the agency |
 | [photography/design-system.md](photography/design-system.md) | The lesson's design system, "Optical Daylight": tokens, type, layout, controls, motion, accessibility |
 | photography/Gemini_Generated_Image_….jpeg (3) | Reference pictures for the design system: colours and type, components, layout. Their hex values differ from the markdown's; the spike follows the markdown |
@@ -21,6 +23,7 @@ Five or six showcases for an e-learning agency, made with the studio. Some are v
 |---|---|
 | 2026-11-25 | Approach agreed. Code read: the runtime separates cleanly from the studio. Spike planned, not started |
 | 2026-11-25 | Spike built and checked: go. 33 checks pass. Open: live blur or stills (F2), Safari and Firefox (G3), frame time on the M1 Air (F3) |
+| 2026-11-26 | Phase 1 of [PLAN.md](PLAN.md) built and checked: lessons are boards (`kind: "lesson"`), the Lesson workspace plays them and takes comments on a state, "New lesson", the chat knows lessons. First lesson board: `demystifying-aperture` (the spike's three steps). Next: the creator's call on PLAN.md's open decisions, then the ten-step lesson |
 
 ## Decisions so far
 
@@ -30,7 +33,7 @@ Five or six showcases for an e-learning agency, made with the studio. Some are v
 - **Text and controls are HTML** over the 3D canvas, not drawn on it.
 - **Voice:** one or two sentences when a step opens, never over the interaction. Any input cuts it. Everything is readable muted. Feedback is text and sound effects.
 - **Events:** the player reports steps started, attempts and passes. A panel beside the demo can show them as "what your LMS would record".
-- **The app:** a Lesson page (playable viewport, step rail, state and events panel) is built after the first lesson, from what was awkward without it.
+- **The app:** the Lesson workspace came first (2026-11-25), before the full lesson: the creator's loop is commenting in the app. A lesson is a board whose scenes are its steps; `lesson.json` in its folder is where steps are added, and the board's scenes and the stage's take follow it.
 - **Settled by the spike:** a knob owns its channel for the whole lesson, and the build refuses a take that drives it too. One take carries every step, each resting at its own time. Stages ship as built modules, so pages that forbid eval run them. The lesson is a fixed 960 × 600 card scaled to its width. The player draws only when something moves.
 - **Still open:** live blur (three's BokehPass, fast but with a faint fringe round sharp edges) or pre-rendered stills for the dioramas. Judge it in the spike's blur lab.
 

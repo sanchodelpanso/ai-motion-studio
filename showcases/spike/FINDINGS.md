@@ -36,6 +36,7 @@ showcases/spike/
   lessons/*.json       steps, goals, copy, pins, and which knob drives which channel
   player/              <lesson-player>: element.ts (clock, goals, events, state), stage.ts (the studio's
                        evaluate and Renderer3D), ui.ts (the interface in a shadow root), sound.ts
+                       (moved into the app on 2026-11-26: src/lesson/, which build.ts now bundles; ../PLAN.md)
   host/                the demo pages
   build.ts serve.ts check.ts look.ts
   dist/                the built folder (ignored by git)

@@ -14,11 +14,11 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { evaluate, type Env } from '../../../src/mg/evaluate.ts';
-import { solveTiming } from '../../../src/mg/time.ts';
-import { KIT_DEFS } from '../../../src/mg/kit.ts';
-import { MODELS, Renderer3D, type Compiled3D } from '../../../src/mg/render3d.ts';
-import type { FrameState, LayerState } from '../../../src/mg/types.ts';
+import { evaluate, type Env } from '../mg/evaluate.ts';
+import { solveTiming } from '../mg/time.ts';
+import { KIT_DEFS } from '../mg/kit.ts';
+import { MODELS, Renderer3D, type Compiled3D } from '../mg/render3d.ts';
+import type { FrameState, LayerState } from '../mg/types.ts';
 import type { Lesson } from './types.ts';
 
 // What a look's code reaches as LINES and ADD: the same as compile3D hands it (render3d.ts keeps its own copies private).
@@ -82,6 +82,21 @@ export class Stage {
     const path: string[] = [];
     for (let o: THREE.Object3D | null = hit.object; o && o !== root.parent; o = o.parent) { const n = (o.userData.part as string | undefined) || o.name; if (n && n !== path[0]) path.unshift(n); }
     return path;
+  }
+
+  /** What a point of the frame (frame px) meets first among the nodes shown: the node, and the names down to the piece. */
+  pickAny(px: number, py: number): { node: string; path: string[] } | null {
+    const nodes = this.renderer.shown(), roots = new Map(nodes.map(n => [n.obj, n.id]));
+    const [FW, FH] = this.lesson.stage.frame, ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(px / FW * 2 - 1, 1 - py / FH * 2), this.renderer.camera);
+    const shown = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible || p.userData.noPick) return false; return true; };
+    const hit = ray.intersectObjects(nodes.map(n => n.obj), true).find(h => (h.object as THREE.Mesh).isMesh && shown(h.object));
+    if (!hit) return null;
+    let o: THREE.Object3D | null = hit.object;
+    while (o && !roots.has(o)) o = o.parent;
+    if (!o) return null;
+    const node = roots.get(o)!;
+    return { node, path: this.pick(node, px, py) ?? [] };
   }
 
   /** Milliseconds one evaluation of the take takes, over n (check B3). */

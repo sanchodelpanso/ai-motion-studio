@@ -1,0 +1,113 @@
+{
+ "take": "scale@lesson",
+ "knobs": {
+  "aperture": {
+   "label": "Aperture",
+   "stops": [
+    "f/1.4",
+    "f/2",
+    "f/2.8",
+    "f/4",
+    "f/5.6",
+    "f/8",
+    "f/11",
+    "f/16",
+    "f/22"
+   ],
+   "drives": [
+    "lens.aperture"
+   ],
+   "start": "f/4",
+   "ends": [
+    "Large opening",
+    "Small opening"
+   ]
+  }
+ },
+ "pins": {
+  "blades": {
+   "on": "lens",
+   "anchor": "blades",
+   "text": "Diaphragm blades",
+   "tip": "Like the iris of your eye: the blades open wide to let in more light, and close down to let in less.",
+   "offset": [
+    -120,
+    44
+   ],
+   "hit": [
+    "blades",
+    "light",
+    "iris-rim"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "id": "scale",
+   "layout": "lab",
+   "card": {
+    "title": "Small number, big opening",
+    "body": "The **diaphragm blades** inside a lens make the **aperture**, the opening light comes through. It's measured in **f-stops**, and the scale runs backwards: **f/1.4** is wide open, **f/22** a pinhole."
+   },
+   "prompt": "Drag across three stops and watch the blades.",
+   "controls": [
+    "aperture"
+   ],
+   "pins": [
+    "blades"
+   ],
+   "goal": {
+    "kind": "visited",
+    "knob": "aperture",
+    "count": 3
+   },
+   "passed": "Got it! A smaller f-number means a wider opening."
+  },
+  {
+   "id": "dial",
+   "layout": "split",
+   "set": {
+    "aperture": "f/1.4"
+   },
+   "card": {
+    "title": "Each stop halves the light",
+    "body": "Every step along the scale lets in **half the light** of the one before. From **f/1.4** to **f/4** is three stops: an **eighth** of the light."
+   },
+   "prompt": "Set the lens to f/4.",
+   "hint": "Bigger numbers close the blades. Go past f/2.8 and stop on f/4.",
+   "controls": [
+    "aperture"
+   ],
+   "goal": {
+    "kind": "equals",
+    "knob": "aperture",
+    "value": "f/4",
+    "hold": 0.4
+   },
+   "passed": "Spot on! You dialled in f/4.",
+   "retry": {
+    "below": "Still too open. Close it further, towards the bigger numbers.",
+    "above": "Too far: that's narrower than f/4. Come back towards f/1.4."
+   }
+  },
+  {
+   "id": "done",
+   "layout": "split",
+   "card": {
+    "title": "You can read the scale",
+    "body": "The f-number is a fraction, so it runs backwards. Next, see what the opening does to the picture: which parts stay **sharp**."
+   },
+   "checklist": [
+    "Small f-number, wide opening",
+    "Big f-number, small opening",
+    "Each full stop halves the light"
+   ],
+   "xp": 100,
+   "cta": {
+    "label": "Try the blur lab",
+    "id": "dof"
+   },
+   "end": true
+  }
+ ]
+}

@@ -33,6 +33,7 @@ import ThumbnailPanel from './ThumbnailPanel.tsx';
 import YouTubePanel from './YouTubePanel.tsx';
 import ShortsPanel from './ShortsPanel.tsx';
 import MotionGraph from './MotionGraph.tsx';
+import { LessonView } from './LessonView.tsx';
 import MotionComponents, { OBJECTS_VIEWS, isObjectsView, type ObjectsView } from './MotionComponents.tsx';
 import { ChapterDraftDialog, ChapterTakeSwitch } from './ChapterDraft.tsx';
 import { ReviewLoopButton } from './ReviewLoop.tsx';
@@ -214,7 +215,7 @@ interface Props {
 }
 
 export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }: Props) {
-  const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'animatic', v => shownWorkspaces().some(w => w.id === v));
+  const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', doc.kind === 'lesson' ? 'lesson' : 'animatic', v => shownWorkspaces(doc).some(w => w.id === v));
   /** The title being edited, in About this storyboard. */
   const [renaming, setRenaming] = useState(false);
   /** Export project, opened from About this storyboard. */
@@ -1143,7 +1144,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
     ...(lookStatuses ? [{ label: tr('2D'), done: readyOf(lookStatuses), open: 'animatic' as const }] : []),
     ...(builtCount && ON_3D ? [{ label: tr('3D'), done: builtCount, open: 'sequence' as const }] : []),
   ];
-  if (!progress.length) progress.push({ label: tr('Stills'), done: readyOf(sketchStatuses), open: 'sketch' });
+  // (a lesson has no stills: its Lesson workspace is where it stands)
+  if (!progress.length && doc.kind !== 'lesson') progress.push({ label: tr('Stills'), done: readyOf(sketchStatuses), open: 'sketch' });
   // Producing a plan with open problems is allowed, but said: the explanation may still change.
   const problems = doc.brief ? planProblems(doc) : [];
   const planWarning = !!problems.length && <p className="hint warn-text plan-warning">{tr('The plan has')} {problems.length} {tr(problems.length === 1 ? 'open problem' : 'open problems')}{tr(': what is produced now may have to follow later fixes. See the Plan tab.')}</p>;
@@ -1228,9 +1230,13 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
           </div>
         </div>
         <ProjectExport board={doc.id} open={exporting} onClose={() => setExporting(false)} />
-      <WorkspaceRail value={workspace} onChange={openWorkspace} boardTitle={doc.title} detailsOpen={detailsOpen} />
+      <WorkspaceRail value={workspace} onChange={openWorkspace} boardTitle={doc.title} detailsOpen={detailsOpen} doc={doc} />
       <div className="workspace-layout" ref={workspaceTop}>
         <main className={`workspace-content${editing && inspectorOpen && !dockInspector ? ' editor-docked' : ''}`}>
+
+      {doc.kind === 'lesson' && <div id="workspace-panel-lesson" role="tabpanel" aria-labelledby="workspace-tab-lesson" hidden={workspace !== 'lesson'}>
+        {workspace === 'lesson' && <LessonView doc={doc} index={index} onPick={pick} onPatch={onPatch} />}
+      </div>}
 
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>
       <ViewToolbar<PlanView> tabs={{ id: 'plan-view', label: tr('Plan views'), items: PLAN_VIEWS, value: planView, onChange: setPlanView }} helpLabel={tr('About the Plan workspace')}

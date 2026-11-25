@@ -3,7 +3,9 @@
 // something moves (a knob easing, the camera travelling, a model landing) and not at all while scrolled out of view.
 // It reports what happens as `lesson-event`s (bubbling, through shadow roots): ready, step-started, input, attempt,
 // step-passed, completed, hint, hotspot, cta, reset. Attributes: src; url-state (open where the address says:
-// ?step=dial&aperture=f/11); fresh (ignore saved progress).
+// ?step=dial&aperture=f/11); fresh (ignore saved progress); reduced-motion (as if the system asked for less motion).
+// For the studio's Lesson workspace: jump() opens any step in any state, where says where the learner is, and
+// describeAt() names what is under a point.
 import { Stage, type StageModule } from './stage.ts';
 import { Sound } from './sound.ts';
 import { STAGE, UI } from './ui.ts';
@@ -23,7 +25,7 @@ function bezier(x1: number, y1: number, x2: number, y2: number) {
 // the design system's motion: a detent's snap and the blades' change are a small physical spring (180 ms); without
 // motion, a plain ease out (120 ms) and dissolves in place of camera moves
 const SPRING = bezier(.34, 1.56, .64, 1), EASE_OUT = bezier(0, 0, .2, 1);
-const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const systemReduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Further than this (seconds of the take) from where the camera is, a step is reached by a dissolve, not a move. */
 const FAR = 1.7;
 
@@ -77,17 +79,26 @@ export class LessonPlayer extends HTMLElement {
   disconnectedCallback() { this.dispose(); }
 
   private get key() { return `lesson-player:${this.lesson?.id}`; }
+  private reduced() { return this.hasAttribute('reduced-motion') || systemReduced(); }
   private index() { return Math.max(0, this.lesson!.steps.findIndex(s => s.id === this.state.step)); }
   private step(): Step { return this.lesson!.steps[this.index()]; }
   /** The furthest step the learner may open: the first whose task is not done yet. */
   private reach() { const s = this.lesson!.steps; for (let i = 0; i < s.length; i++) if (s[i].goal && !this.state.passed.includes(s[i].id)) return i; return s.length - 1; }
   private canNext() { const i = this.index(), s = this.step(); return i < this.lesson!.steps.length - 1 && (!s.goal || this.state.passed.includes(s.id)); }
 
+  /** The lesson handed over whole, with the address its paths are relative to, in place of fetching `src` (the studio). */
+  given: { lesson: Lesson; base: string } | null = null;
+
   private async load() {
-    const src = new URL(this.getAttribute('src') ?? '', document.baseURI);
-    const res = await fetch(src);
-    if (!res.ok) throw new Error(`${src.pathname}: ${res.status}`);
-    const lesson = this.lesson = await res.json() as Lesson;
+    let src: URL, lesson: Lesson;
+    if (this.given) { src = new URL(this.given.base); lesson = this.given.lesson; }
+    else {
+      src = new URL(this.getAttribute('src') ?? '', document.baseURI);
+      const res = await fetch(src);
+      if (!res.ok) throw new Error(`${src.pathname}: ${res.status}`);
+      lesson = await res.json() as Lesson;
+    }
+    this.lesson = lesson;
     const root = new URL(lesson.root ?? './', src);
     const [mod] = await Promise.all([import(/* @vite-ignore */ new URL(lesson.stage.module, src).href) as Promise<{ default: StageModule }>, loadAssets(lesson.assets ?? {}, root), fontsReady()]);
     const ui = this.ui = new UI(this, lesson, {
@@ -204,7 +215,7 @@ export class LessonPlayer extends HTMLElement {
    */
   private moveTo(at: number, allowDissolve: boolean) {
     const moving = this.t !== this.target, same = Math.sign(at - this.t) === Math.sign(this.target - this.t);
-    if (reduced() || (allowDissolve && !(moving && same) && Math.abs(at - this.t) > FAR)) {
+    if (this.reduced() || (allowDissolve && !(moving && same) && Math.abs(at - this.t) > FAR)) {
       this.ui!.freeze();
       this.t = this.target = at;
       this.dissolving = true;
@@ -222,7 +233,8 @@ export class LessonPlayer extends HTMLElement {
     if (source === 'input' && index === prev) return;
     this.state.knobs[name] = index;
     const to = index / (n - 1), from = this.shown[name] ?? to;
-    this.springs.set(name, { from, to, start: performance.now(), dur: reduced() ? 120 : 180, ease: reduced() ? EASE_OUT : SPRING });
+    const less = this.reduced();
+    this.springs.set(name, { from, to, start: performance.now(), dur: less ? 120 : 180, ease: less ? EASE_OUT : SPRING });
     this.ui?.setKnob(name, index);
     if (source === 'input') {
       this.sound.clicks(Math.abs(index - prev));
@@ -363,6 +375,52 @@ export class LessonPlayer extends HTMLElement {
     const d: LessonEventDetail = { type, lesson: this.lesson?.id ?? '', step: this.state?.step ?? '', at: Math.round(performance.now() - this.born), ...extra };
     this.log.push(d);
     this.dispatchEvent(new CustomEvent('lesson-event', { detail: d, bubbles: true, composed: true }));
+  }
+
+  /** Where the learner is: the step (its id, place and title) and each knob's stop. */
+  get where(): { step: string; index: number; title: string; knobs: Record<string, string> } | null {
+    const L = this.lesson;
+    if (!L || !this.state) return null;
+    const i = this.index(), s = L.steps[i];
+    return { step: s.id, index: i, title: s.title, knobs: Object.fromEntries(Object.entries(L.knobs).map(([n, k]) => [n, k.stops[this.state.knobs[n] ?? 0]])) };
+  }
+
+  /**
+   * A step opened as if the learner had done every task before it, with knobs at these stops (by name, as "f/11"): for
+   * the studio, to open a step from its strip or a comment's state. The camera moves there, or dissolves when far.
+   */
+  jump(id: string, knobs: Record<string, string> = {}): boolean {
+    const L = this.lesson;
+    if (!L || !this.state || !this.ui) return false;
+    const i = L.steps.findIndex(s => s.id === id);
+    if (i < 0) return false;
+    for (const s of L.steps.slice(0, i)) if (s.goal && !this.state.passed.includes(s.id)) this.state.passed.push(s.id);
+    const from = this.index();
+    if (i !== from) { this.show(i, i > from ? 1 : -1, false); if (this.stage) this.moveTo(L.steps[i].at, true); }
+    for (const [n, v] of Object.entries(knobs)) { const j = L.knobs[n]?.stops.indexOf(v) ?? -1; if (j >= 0) this.setKnob(n, j, 'set'); }
+    this.ui.nav(this.index(), this.state, this.reach());
+    this.save();
+    return true;
+  }
+
+  /**
+   * What is under a point of the page (client px), for a comment: where it is on the lesson's 960 × 600 card, as
+   * fractions, and what it is, in words ("the pill “f/4”", "the 3D picture: lens → blades").
+   */
+  describeAt(cx: number, cy: number): { x: number; y: number; on: string } | null {
+    const ui = this.ui;
+    if (!ui) return null;
+    const r = ui.stage.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    const x = (cx - r.left) / r.width, y = (cy - r.top) / r.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return null;
+    let on = ui.describe(cx, cy);
+    if (on === 'view') {
+      const v = ui.canvas.getBoundingClientRect(), [FW, FH] = this.lesson!.stage.frame;
+      const hit = this.stage?.pickAny((cx - v.left) / v.width * FW, (cy - v.top) / v.height * FH);
+      on = hit ? `the 3D picture: ${[hit.node, ...hit.path.filter(p => p !== hit.node)].join(' → ')}` : 'the 3D picture, on nothing (the floor or the background)';
+    }
+    return { x, y, on };
   }
 
   /** For the spike's checks: what it is doing, and how long an evaluation of the take takes. */

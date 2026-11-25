@@ -1,0 +1,43 @@
+/* The Lesson workspace (LessonView.tsx): the lesson as big as the workspace leaves room for, at its 960 × 600 card. */
+.sb .board-workspace:has(#workspace-panel-lesson:not([hidden]) .lesson-view) { padding-bottom: 16px; }
+.sb .lesson-view { height: calc(100dvh - 186px); min-height: 560px; display: flex; flex-direction: column; gap: 10px; }
+.sb .lesson-view > .scene-strip { flex: none; margin: 0; }
+.sb .lesson-stage { position: relative; flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: #0f1114; overflow: hidden; }
+.sb .lesson-fit { position: relative; width: min(calc(100cqw - 24px), calc((100cqh - 24px) * 1.6)); }
+.sb .lesson-fit.actual { width: min(960px, calc(100cqw - 24px)); }
+.sb .lesson-host lesson-player { display: block; width: 100%; }
+.sb .lesson-lead { font-size: var(--text-caption); color: var(--muted); }
+
+/* comments left on this step, where they were made */
+.sb .lesson-marks { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.sb .lesson-mark { position: absolute; pointer-events: auto; transform: translate(-50%, -50%); width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 2px solid #fff;
+  background: var(--accent); color: var(--accent-ink); font: 700 var(--text-label)/20px var(--display, system-ui); text-align: center; box-shadow: 0 2px 8px rgb(0 0 0 / .45); cursor: pointer; }
+.sb .lesson-mark.picked { box-shadow: 0 0 0 3px rgb(232 96 60 / .45), 0 2px 8px rgb(0 0 0 / .45); }
+.sb .lesson-catch { position: absolute; inset: 0; z-index: 3; cursor: crosshair; }
+.sb .lesson-commenting { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 4; padding: 5px 12px; border-radius: 999px; background: rgb(0 0 0 / .72); color: #fff; font-size: var(--text-caption); white-space: nowrap; pointer-events: none; }
+.sb .lesson-dialog { z-index: 5; width: 380px; }
+.sb .lesson-dialog .hint { overflow-wrap: anywhere; }
+.sb .panel-toggle.head-icon.on { color: var(--accent); }
+
+.sb .lesson-broken { position: absolute; inset: 24px; display: grid; place-content: center; gap: 8px; max-width: 720px; margin: auto; color: var(--soft); }
+.sb .lesson-broken h3 { margin: 0; font-size: var(--text-heading); color: var(--text); }
+.sb .lesson-broken ul, .sb .lesson-problems { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: var(--text-ui); line-height: 1.45; }
+
+/* the comments panel: each comment opens the lesson where it was made */
+.sb .lesson-notes, .sb .lesson-events { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sb .lesson-note { display: flex; align-items: flex-start; gap: 4px; border-radius: 8px; }
+.sb .lesson-note.picked { background: var(--panel-2); }
+.sb .lesson-note.done .lesson-note-text { color: var(--muted); }
+.sb .lesson-note-open { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: flex-start; padding: 8px; border: 0; border-radius: 8px; background: none; color: var(--text); text-align: left; font: inherit; font-size: var(--text-ui); cursor: pointer; }
+.sb .lesson-note-open:hover { background: var(--panel-2); }
+.sb .lesson-note-n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: var(--text-label); font-weight: 700; display: grid; place-items: center; }
+.sb .lesson-note.done .lesson-note-n { background: var(--raised); color: var(--muted); }
+.sb .lesson-note-text { display: grid; gap: 3px; line-height: 1.4; overflow-wrap: anywhere; }
+.sb .lesson-note-where { font-size: var(--text-label); color: var(--muted); }
+.sb .lesson-note-reply { font-size: var(--text-caption); color: var(--soft); border-left: 2px solid var(--line); padding-left: 8px; }
+
+/* the events panel: what the lesson sends, newest first */
+.sb .lesson-events li { display: grid; grid-template-columns: 48px auto 1fr; column-gap: 8px; padding: 5px 4px; border-bottom: 1px solid var(--line-soft); font-size: var(--text-caption); }
+.sb .lesson-event-t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sb .lesson-event-step { color: var(--muted); }
+.sb .lesson-event-more { grid-column: 2 / -1; color: var(--soft); overflow-wrap: anywhere; }

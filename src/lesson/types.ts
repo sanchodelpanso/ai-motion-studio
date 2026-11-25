@@ -1,6 +1,7 @@
-// A lesson as the player reads it (built by showcases/spike/build.ts from lessons/*.json): its stage (a take of the
-// studio's, compiled to a module), the controls the learner owns, what is pinned to the world, and its steps.
-import type { ComponentDef, Sequence } from '../../../src/mg/types.ts';
+// A lesson as the player reads it (built from a lesson board by src/lesson/build.ts, or from the spike's files by
+// showcases/spike/build.ts): its stage (a take of the studio's, as a module), the controls the learner owns, what is
+// pinned to the world, and its steps.
+import type { ComponentDef, Sequence } from '../mg/types.ts';
 
 /** A control the learner holds: a value on stops, driving channels of the stage's parts ("node.channel"). */
 export interface Knob {

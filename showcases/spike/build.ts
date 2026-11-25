@@ -1,4 +1,4 @@
-// The spike's build: no server and no studio, dist/ is the whole thing.
+// The spike's build: no server and no studio, dist/ is the whole thing. The player is the app's (src/lesson).
 //   node --import tsx showcases/spike/build.ts
 // Each lesson's stage (its 3D look and the parts its take uses) is put together by the studio's own source builder
 // (src/mg/source3d.ts) and written as a module, so a page never compiles code from a string; the lesson is written with
@@ -54,18 +54,20 @@ for (const file of (await readdir(path.join(HERE, 'lessons'))).filter(f => f.end
 }
 
 const result = await build({
-  entryPoints: [path.join(HERE, 'player/main.ts')], bundle: true, format: 'esm', target: 'es2022', minify: true,
+  entryPoints: [path.join(HERE, '../../src/lesson/main.ts')], bundle: true, format: 'esm', target: 'es2022', minify: true,
   outfile: path.join(DIST, 'player.js'), metafile: true, legalComments: 'none', logLevel: 'warning',
   logOverride: { 'unsupported-dynamic-import': 'silent' },
 });
 await cp(path.join(HERE, 'assets'), path.join(DIST, 'assets'), { recursive: true });
+// the player's own type travels beside it (src/lesson/main.ts declares it relative to itself)
+await cp(path.join(HERE, '../../src/lesson/assets'), path.join(DIST, 'assets'), { recursive: true });
 for (const f of await readdir(path.join(HERE, 'host'))) await cp(path.join(HERE, 'host', f), path.join(DIST, f));
 
 const player = await readFile(path.join(DIST, 'player.js'));
 report.unshift(sized('player.js', player));
 const groups: Record<string, number> = {};
 for (const [input, { bytesInOutput }] of Object.entries(Object.values(result.metafile!.outputs)[0].inputs)) {
-  const g = input.includes('node_modules/three') ? 'three.js' : input.includes('src/storyboard') ? 'src/storyboard (the studio\'s kit and prompt strings)' : input.includes('src/mg') ? 'src/mg (evaluate, render3d, timing)' : input.includes('showcases/spike/player') ? 'the player' : input.split('/').slice(0, 2).join('/');
+  const g = input.includes('node_modules/three') ? 'three.js' : input.includes('src/storyboard') ? 'src/storyboard (the studio\'s kit and prompt strings)' : input.includes('src/mg') ? 'src/mg (evaluate, render3d, timing)' : input.includes('src/lesson') ? 'the player (src/lesson)' : input.split('/').slice(0, 2).join('/');
   groups[g] = (groups[g] ?? 0) + bytesInOutput;
 }
 const modules = Object.keys(Object.values(result.metafile!.outputs)[0].inputs).filter(i => !i.includes('node_modules'));
@@ -73,6 +75,6 @@ await writeFile(path.join(DIST, 'build-report.json'), JSON.stringify({ groups, m
 console.log(report.join('\n'));
 console.log('player.js by origin (minified, before gzip):');
 for (const [g, n] of Object.entries(groups).sort((a, b) => b[1] - a[1])) console.log(`  ${kb(n).padStart(9)}  ${g}`);
-const app = modules.filter(m => /src\/(?!mg\/|storyboard\/(animatic|kit-figures|generate|sync|types|assets|canvas-objects|look-helpers)\.ts)/.test(m) || /tools\/|react/.test(m));
+const app = modules.filter(m => /src\/(?!mg\/|lesson\/|storyboard\/(animatic|kit-figures|generate|sync|types|assets|canvas-objects|look-helpers)\.ts)/.test(m) || /tools\/|react/.test(m));
 console.log(app.length ? `studio modules outside the runtime in the bundle: ${app.join(', ')}` : 'no app code in the bundle: no React, nothing from tools/, no voice or agent code beyond the type helpers listed in build-report.json');
 console.log(`dist: ${DIST}`);

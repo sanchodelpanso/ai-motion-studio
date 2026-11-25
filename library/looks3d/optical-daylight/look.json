@@ -1,0 +1,6 @@
+{
+  "id": "optical-daylight",
+  "name": "Optical Daylight",
+  "notes": "The e-learning showcases' lesson look (showcases/photography/design-system.md): a calm daylight studio on an endless cool-white sweep, one large soft key from the upper left, a cool fill, a room's reflections and soft contact shadows, never a harsh black. Hardware is matte charcoal and anodized slate with cyan glass glints (P.charcoal, P.slate, P.glint); the interface's colours (teal, mint, amber, coral) stay in the lesson's HTML interface, and the world shows only what the lesson is about. 1 unit = 1 mm, y up, the floor at y = 0. FX: a part may set a depth of field and exposure for the whole picture (blur 0–1, focus mm, exposure). Parts the learner points at are named (named(o, name)) so pins and comments can say which piece.",
+  "examples": []
+}

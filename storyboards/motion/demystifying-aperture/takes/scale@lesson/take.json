@@ -1,0 +1,18 @@
+{
+ "$name": "scale@lesson",
+ "scene": "scale",
+ "length": 4,
+ "dim": "3d",
+ "instances": [
+  {"id":"camera","type":"camera","about":"One camera through the lesson: it opens wide and high, comes round to the lens's front for the scale, moves in and right of centre for the dial (the reading panel takes the left), and steps back for the summary.","at":{"x":0,"y":0},"params":{"orbit":[-30,30,10,-40,28,620,28]}},
+  {"id":"lens","type":"lens","about":"A 50 mm lens lying on its side on the studio floor, its front towards the camera: nine diaphragm blades inside, light through the opening they leave.","at":{"x":0,"y":0,"z":0},"params":{}}
+ ],
+ "clips": {
+  "$scenes": [
+   {"scene":"scale","at":0,"file":"clips/01-scale.jsonl"},
+   {"scene":"dial","at":1.6,"file":"clips/02-dial.jsonl"},
+   {"scene":"done","at":2.8,"file":"clips/03-done.jsonl"}
+  ]
+ },
+ "span": ["scale","dial","done"]
+}

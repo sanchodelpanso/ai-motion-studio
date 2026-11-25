@@ -144,6 +144,10 @@ button { font-family: var(--font); }
   .in-r, .in-l { animation: fade-in 200ms both; } .out-l, .out-r { animation: fade-out 200ms both; }
   .status.retry { animation: none; } .thumb, .fill { transition: none; }
 }
+:host([reduced-motion]) .in-r, :host([reduced-motion]) .in-l { animation: fade-in 200ms both; }
+:host([reduced-motion]) .out-l, :host([reduced-motion]) .out-r { animation: fade-out 200ms both; }
+:host([reduced-motion]) .status.retry { animation: none; }
+:host([reduced-motion]) .thumb, :host([reduced-motion]) .fill { transition: none; }
 @keyframes fade-in { from { opacity: 0; } } @keyframes fade-out { to { opacity: 0; } }
 `;
 
@@ -470,6 +474,46 @@ export class UI {
     clearTimeout(this.announceTimer);
     const say = () => { this.live.textContent = ''; requestAnimationFrame(() => { this.live.textContent = text; }); };
     if (now) say(); else this.announceTimer = window.setTimeout(say, 350);
+  }
+
+  /**
+   * What a point of the page (client px) is on, in words, for a comment ("the pill “f/4”", "the “Continue” button");
+   * "view" when it is the 3D picture itself, for the stage to say what in it.
+   */
+  describe(cx: number, cy: number): string {
+    const top = this.host.elementsFromPoint(cx, cy).find(e => this.host.contains(e)) as HTMLElement | undefined;
+    if (!top) return 'the lesson';
+    const quote = (s: string | null | undefined, n = 52) => { const t = (s ?? '').replace(/\s+/g, ' ').trim(); return `“${t.length > n ? `${t.slice(0, n - 1)}…` : t}”`; };
+    const at = (sel: string) => top.closest<HTMLElement>(sel);
+    const named: [string, (e: HTMLElement) => string][] = [
+      ['.pill', e => `the pill ${quote(e.textContent)}`],
+      ['.pin-label', e => `the pin ${quote(e.textContent)}`],
+      ['.tip', e => `the pin's tip ${quote(e.textContent)}`],
+      ['.status', e => `the feedback ${quote(e.textContent)}`],
+      ['.hint-toggle', () => 'the “Need a hint?” link'],
+      ['.hint', e => `the hint ${quote(e.textContent)}`],
+      ['.chip', e => `the progress chip ${quote(e.textContent)}`],
+      ['.prompt', e => `the task ${quote(e.textContent)}`],
+      ['.kicker', e => `the label ${quote(e.textContent)}`],
+      ['.checklist li', e => `the checklist line ${quote(e.textContent)}`],
+      ['.xp', e => `the XP badge ${quote(e.textContent)}`],
+      ['.card', e => `the card ${quote(e.querySelector('h3')?.textContent)}`],
+      ['.readout', e => `the scale's readout ${quote(e.textContent)}`],
+      ['.ends', () => 'the scale\'s end labels'],
+      ['.track', () => 'the scale\'s track'],
+      ['.scale', () => 'the scale'],
+      ['.rail button', e => `the rail's ${quote(e.getAttribute('aria-label'))}`],
+      ['button', e => `the ${quote(e.textContent?.trim() || e.getAttribute('aria-label'))} button`],
+      ['.dock', () => 'the controls dock'],
+      ['.panel', () => 'the reading panel'],
+      ['.badge', () => 'the step number'],
+      ['.title', e => `the title ${quote(e.textContent)}`],
+      ['.head', () => 'the header'],
+      ['.nogl', () => 'the no-3D message'],
+      ['.view', () => 'view'],
+    ];
+    for (const [sel, say] of named) { const e = at(sel); if (e) return say(e); }
+    return 'the card\'s edge';
   }
 
   noWebGL() {

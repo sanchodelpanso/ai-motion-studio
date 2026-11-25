@@ -301,6 +301,11 @@ export interface StoryboardDoc {
   /** How the video is shown: an approach of the library (library/approaches/<id>), read by the planner and both agents. */
   approach?: string;
   /**
+   * What the board makes: a video when left out; "lesson", an interactive lesson (showcases/PLAN.md), its scenes the
+   * steps, its stage one take spanning them, and lesson.json in its folder saying what the learner does (src/lesson).
+   */
+  kind?: 'lesson';
+  /**
    * The frame in frame px, [width, height]: [1600, 900] (16:9) when left out, [900, 1600] for a vertical video (9:16:
    * reels, shorts). Its scenes are drawn, looked at and exported in it (frameOf).
    */
@@ -1955,6 +1960,7 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (!d.categories || typeof d.categories !== 'object') errors.push('categories must be an object.');
   if (!Array.isArray(d.chapters) || !d.chapters.every(c => c && text(c.id) && text(c.name) && text(c.title))) errors.push('chapters must be a list of {id, name, title}.');
   if (!Array.isArray(d.scenes) || !d.scenes.length) errors.push('scenes must be a non-empty list.');
+  if (d.kind !== undefined && d.kind !== 'lesson') errors.push('kind is "lesson" or left out (a video).');
   // (an older board names its frame's preset, as "16:9")
   const named = d.frame as unknown;
   if (named !== undefined && !(typeof named === 'string' && FRAMES.some(f => f.id === named))) { const bad = frameProblem(named); if (bad) errors.push(bad); }

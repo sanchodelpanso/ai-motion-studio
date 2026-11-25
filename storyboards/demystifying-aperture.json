@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "id": "demystifying-aperture",
+  "title": "Demystifying Aperture",
+  "kind": "lesson",
+  "kicker": "Interactive lesson · photography",
+  "lede": "The e-learning showcase: aperture learnt by turning a real lens (showcases/photography/lesson-blueprint.md).",
+  "duration": 4,
+  "legend": [],
+  "categories": {
+    "step": {
+      "label": "Step",
+      "color": "#3B9AA9"
+    }
+  },
+  "chapters": [
+    {
+      "id": "lesson",
+      "name": "Lesson",
+      "title": "Demystifying Aperture"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scale",
+      "title": "The f-stop scale",
+      "short": "The f-stop scale",
+      "start": 0,
+      "end": 1.6,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "The lens on the studio floor",
+        "angle": "Low, from the lens's front quarter",
+        "move": "Opens wide and high, comes round to the lens's front",
+        "transition": "Travels on from the step before"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner drags the scale and watches the blades."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "dial",
+      "title": "Set the f-stop",
+      "short": "Set the f-stop",
+      "start": 1.6,
+      "end": 2.8,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "The lens on the studio floor",
+        "angle": "Low, from the lens's front quarter",
+        "move": "Moves in, the lens right of centre for the reading panel",
+        "transition": "Travels on from the step before"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner sets f/4."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "done",
+      "title": "Summary",
+      "short": "Summary",
+      "start": 2.8,
+      "end": 4,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "The lens on the studio floor",
+        "angle": "Low, from the lens's front quarter",
+        "move": "Steps back for the summary",
+        "transition": "Travels on from the step before"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner reads what they can do now."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    }
+  ]
+}
