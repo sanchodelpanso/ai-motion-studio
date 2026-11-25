@@ -1,6 +1,13 @@
 // hook: the magazine layer, numbered panels in the frame's empty space on the voice's words (written by scripts/v3-takes.mjs)
 const PANELS = [
  {
+  "kind": "dip",
+  "about": "(creator 971) the die to the gates board: the frame eases into the boards' charcoal as the push ends, the camera switches under it, and eases back out over the board",
+  "col": "#2e2f33",
+  "t": [39.12, 39.47, 39.5, 39.9],
+  "cues": [["what-it-reads", "all", 0, 2.07], ["what-it-reads", "all", 0, 2.42], ["what-it-reads", "all", 0, 2.45], ["what-it-reads", "all", 0, 2.85]]
+ },
+ {
   "kind": "iris",
   "at": [
    800,
@@ -198,10 +205,17 @@ function iris(c, p, s) {
   }
   c.restore();
 }
+// dip: a fill of one colour over the frame, easing in over [t0, t1], held to t2, easing out to t3 (a cut hidden in it)
+function dip(c, p, s) {
+  const [t0, t1, t2, t3] = p.t; if (s < t0 || s > t3) return;
+  const k = s < t1 ? (s - t0) / Math.max(1e-3, t1 - t0) : s < t2 ? 1 : 1 - (s - t2) / Math.max(1e-3, t3 - t2), e = k * k * (3 - 2 * Math.max(0, Math.min(1, k)));
+  c.save(); c.globalAlpha = Math.max(0, Math.min(1, e)); c.fillStyle = p.col || '#2e2f33'; c.fillRect(0, 0, 1600, 900); c.restore();
+}
 function cueT(x, cue, fallback) { if (cue === null || cue === undefined) return fallback; if (typeof cue === 'number') return cue; const t = x.word(cue[0], cue[1], cue[2] || 0); return (isFinite(t) ? t : fallback) + (cue[3] || 0); }
 function draw(c, s, d, x) {
   for (const p of PANELS) {
     if (p.kind === 'iris') { iris(c, p.cues ? { ...p, t: p.cues.map((q, i) => cueT(x, q, p.t[i])) } : p, s); continue; }
+    if (p.kind === 'dip') { dip(c, p.cues ? { ...p, t: p.cues.map((q, i) => cueT(x, q, p.t[i])) } : p, s); continue; }
     const a = cueT(x, p.on, 0), b = cueT(x, p.off, d + 1), k = k01(s, a, b);
     if (k <= 0) continue;
     // no heading panels anywhere in the video (creator, comment 189): only the stack drawing is drawn here
