@@ -7,7 +7,7 @@ let doc = await call(`/api/storyboards/${board}`), done = 0, skipped = 0;
 for (const e of edits) {
   const scene = doc.scenes.find(s => s.id === e.scene);
   if (JSON.stringify(scene.narration) === JSON.stringify(e.narration)) { skipped++; continue; }
-  const out = await call(`/api/storyboards/${board}/edit`, { revision: doc.review.revision, scene: e.scene, edit: { narration: e.narration, ...(e.beats && { beats: e.beats }) }, note: e.note });
+  const out = await call(`/api/storyboards/${board}/edit`, { revision: doc.review.revision, scene: e.scene, edit: { narration: e.narration, ...(e.beats && { beats: e.beats }), ...(e.type && { type: e.type }) }, note: e.note });
   doc = out.doc; done++;
   console.log(`SC ${String(e.n).padStart(2, '0')} ${e.scene.padEnd(22)} revision ${doc.review.revision}${out.warnings?.length ? '  warning: ' + out.warnings[0].slice(0, 90) : ''}`);
 }

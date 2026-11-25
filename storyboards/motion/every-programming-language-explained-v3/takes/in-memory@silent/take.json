@@ -1,7 +1,7 @@
 {
  "$name": "in-memory@silent",
  "scene": "in-memory",
- "length": 18.284,
+ "length": 47.243,
  "dim": "3d",
  "look": {
   "tune": {
@@ -32,7 +32,7 @@
   {
    "id": "memcore",
    "type": "memcore",
-   "about": "A blue circuit board after the creator's memory-module picture (four matte black memory chips, tiny parts with silver ends, gold contact fingers, gold-ringed holes) with the processor beside the chips. The chips slide off sideways and the memory opens into one linear memory 0x00\u20130x0F (PROGRAM rows, free rows, DATA rows; 0x0D the variable $likes = 41). The processor's lid slides off sideways, out of the frame; its die rises and grows into a block diagram, and the board then thins and fades into the paper under the two parts: CONTROL UNIT (program counter, instruction register, decoder splitting opcode / register / address, opcode table drawn as cells: LOAD \u25cf\u25cb, ADD \u25cf\u25cf, STORE \u25cb\u25cf, JUMP \u25cb\u25cb, none the number of its row), REGISTERS R0\u2013R3, the ALU slot holding chapter 1's gate cascade, gold wires on the die. Address and data buses on the paper join a rail along the memory's edge. Everything that moves rides a wire and lights it: an address rides the address bus and the rail to its own row (0x0D down to DATA); a row's cells ride as dots up the rail and along the data bus to the instruction register; a value rides the data bus the same way. Laps: LOAD R1 \u2190 $likes, ADD R1 + 1 (41's cells run from R1 into the ALU's A, the instruction's 1 into B, 42's cells run from RESULT back into R1, which keeps 41 until then), STORE R1 \u2192 $likes, each result held ringed before the counter steps on. On \"machine\" the PROGRAM rows ring as one block; on \"Every\" PROGRAM runs on: the free rows fill with instructions and the sage list grows out of the bottom of the frame, pushing DATA along below it.",
+   "about": "A blue circuit board after the creator's memory-module picture (four matte black memory chips, tiny parts with silver ends, gold contact fingers, gold-ringed holes) with the processor beside the chips. The chips slide off sideways and the memory opens into one linear memory 0x00–0x0F (PROGRAM rows, free rows, DATA rows; 0x0D the variable $likes = 41). The processor's lid slides off sideways, out of the frame; its die rises and grows into a block diagram, and the board then thins and fades into the paper under the two parts: CONTROL UNIT (program counter, instruction register, decoder splitting opcode / register / address, opcode table drawn as cells: LOAD ●○, ADD ●●, STORE ○●, JUMP ○○, none the number of its row), REGISTERS R0–R3, the ALU slot holding chapter 1's gate cascade, gold wires on the die. Address and data buses on the paper join a rail along the memory's edge. Everything that moves rides a wire and lights it: an address rides the address bus and the rail to its own row (0x0D down to DATA); a row's cells ride as dots up the rail and along the data bus to the instruction register; a value rides the data bus the same way. Laps: LOAD R1 ← $likes, ADD R1 + 1 (41's cells run from R1 into the ALU's A, the instruction's 1 into B, 42's cells run from RESULT back into R1, which keeps 41 until then), STORE R1 → $likes, each result held ringed before the counter steps on. On \"machine\" the PROGRAM rows ring as one block; on \"Every\" PROGRAM runs on: the free rows fill with instructions and the sage list grows out of the bottom of the frame, pushing DATA along below it.",
    "means": "Machine code: a list of patterns in memory, each a tiny step: fetch, decode, do, next.",
    "at": {
     "x": 900,
@@ -443,18 +443,14 @@
    "about": "FETCH (creator, 2026-11-19: fetch, do, next shown): names the counter's address riding to its row and the row coming back into the instruction register",
    "params": {
     "word": "Fetch",
-    "w": 120,
-    "d": 42,
-    "to": [
-     0,
-     -2,
-     170
-    ]
+    "w": 180,
+    "d": 64,
+    "to": []
    },
    "at": {
-    "x": 1140,
+    "x": 1070,
     "y": 12,
-    "z": 520
+    "z": 540
    }
   },
   {
@@ -463,18 +459,14 @@
    "about": "DO: names the ALU doing what the switches say",
    "params": {
     "word": "Do",
-    "w": 84,
-    "d": 42,
-    "to": [
-     -190,
-     -2,
-     0
-    ]
+    "w": 126,
+    "d": 64,
+    "to": []
    },
    "at": {
-    "x": 1630,
+    "x": 1240,
     "y": 12,
-    "z": 975
+    "z": 540
    }
   },
   {
@@ -483,18 +475,14 @@
    "about": "NEXT: names the counter stepping on to the next row",
    "params": {
     "word": "Next",
-    "w": 104,
-    "d": 42,
-    "to": [
-     75,
-     -2,
-     150
-    ]
+    "w": 156,
+    "d": 64,
+    "to": []
    },
    "at": {
-    "x": 915,
+    "x": 1400,
     "y": 12,
-    "z": 520
+    "z": 540
    }
   },
   {
