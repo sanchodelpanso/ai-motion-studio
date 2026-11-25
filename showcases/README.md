@@ -1,0 +1,49 @@
+# Showcases
+
+Five or six showcases for an e-learning agency, made with the studio. Some are videos; some are interactive lessons that run on a web page. Everything for the project lives in this folder. It sits outside `src/` and `tools/`, so editing it does not restart the studio's API.
+
+## What is here
+
+| Path | What |
+|---|---|
+| [showcase-map.csv](showcase-map.csv) | The agency's list of 13 showcase ideas, with priorities |
+| [spike/PLAN.md](spike/PLAN.md) | Plan for the first technical proof: one knob, one step, one standalone page |
+| [spike/FINDINGS.md](spike/FINDINGS.md) | What the spike showed: every check's result, the decisions it closed, follow-ups, how to run it |
+| [spike/](spike/) | The spike itself: the `<lesson-player>` player, a lens and a blur-lab lesson, the build and the check run |
+| [photography/lesson-blueprint.md](photography/lesson-blueprint.md) | The ten-step aperture lesson as written by the agency |
+| [photography/design-system.md](photography/design-system.md) | The lesson's design system, "Optical Daylight": tokens, type, layout, controls, motion, accessibility |
+| photography/Gemini_Generated_Image_….jpeg (3) | Reference pictures for the design system: colours and type, components, layout. Their hex values differ from the markdown's; the spike follows the markdown |
+| [photography/reference-lesson-plan.png](photography/reference-lesson-plan.png) | Reference picture for the lesson. Mood only: its labels are garbled |
+
+## Status
+
+| Date | What |
+|---|---|
+| 2026-11-25 | Approach agreed. Code read: the runtime separates cleanly from the studio. Spike planned, not started |
+| 2026-11-25 | Spike built and checked: go. 33 checks pass. Open: live blur or stills (F2), Safari and Firefox (G3), frame time on the M1 Air (F3) |
+
+## Decisions so far
+
+- **Delivery:** a page on a website, running in the browser as a demo. Desktop first. Phone is low priority. No LMS packaging for now.
+- **Same authoring as video:** parts, look as code, takes. A lesson adds steps, goals and controls.
+- **The model:** steps hold, clips play between them, knobs are live within them. Photography is mostly knobs; the logistics map is mostly clips.
+- **Text and controls are HTML** over the 3D canvas, not drawn on it.
+- **Voice:** one or two sentences when a step opens, never over the interaction. Any input cuts it. Everything is readable muted. Feedback is text and sound effects.
+- **Events:** the player reports steps started, attempts and passes. A panel beside the demo can show them as "what your LMS would record".
+- **The app:** a Lesson page (playable viewport, step rail, state and events panel) is built after the first lesson, from what was awkward without it.
+- **Settled by the spike:** a knob owns its channel for the whole lesson, and the build refuses a take that drives it too. One take carries every step, each resting at its own time. Stages ship as built modules, so pages that forbid eval run them. The lesson is a fixed 960 × 600 card scaled to its width. The player draws only when something moves.
+- **Still open:** live blur (three's BokehPass, fast but with a faint fringe round sharp edges) or pre-rendered stills for the dioramas. Judge it in the spike's blur lab.
+
+## Notes on the photography blueprint
+
+To settle before building the lesson, not in the spike:
+
+- The lesson is aperture, where the showcase map's photography row says "The Rule of Thirds in 90 Seconds". Aperture is the better interactive case.
+- The stops are inconsistent: the step 2 scale leaves out f/2 and f/4, step 6 asks for f/4, and steps 3 and 7 use f/1.8, which is not on the full-stop scale.
+- Step 5 shows ±3 EV, but f/1.4 to f/22 is eight stops.
+- Steps 3 and 4 are passive. Letting the learner turn the ring before the card explains would fit the learn-by-doing aim better.
+- Ten separate screens could be one stage (lens and viewfinder) with ten tasks.
+
+## Which showcases are interactive
+
+Known so far: photography (interactive lesson) and logistics (interactive 3D marketing demo). The rest are to be decided, some as plain videos.

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two lessons on one page (spike)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="host.css">
+<script type="module" src="player.js"></script>
+<script type="module" src="two.js"></script>
+</head>
+<body>
+<header class="top">
+  <div><p class="eyebrow">E-learning showcase · technical spike · check A7</p><h1>Two lessons on one page</h1></div>
+  <nav><a href="index.html">Lesson</a><a href="dof.html">Blur lab</a><a href="two.html" aria-current="page">Two on one page</a><a href="frame.html">In an iframe</a></nav>
+</header>
+<main class="layout pair">
+  <lesson-player id="a" src="lessons/aperture-spike.json" fresh></lesson-player>
+  <lesson-player id="b" src="lessons/dof-spike.json" fresh></lesson-player>
+</main>
+<p style="text-align:center"><button class="reset" type="button" id="remove">Remove the blur lab</button></p>
+</body>
+</html>

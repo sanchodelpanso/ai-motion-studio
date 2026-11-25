@@ -1,0 +1,98 @@
+// The 3D stage: a take of the studio's drawn by its own renderer (src/mg/render3d.ts) and evaluator (src/mg/evaluate.ts),
+// unchanged. The lesson sets the take's clock; the channels the learner owns are written over what the take gives them.
+// The look and parts arrive as a module (built, never compiled from a string here, so a page that forbids eval runs it).
+import * as THREE from 'three';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { evaluate, type Env } from '../../../src/mg/evaluate.ts';
+import { solveTiming } from '../../../src/mg/time.ts';
+import { KIT_DEFS } from '../../../src/mg/kit.ts';
+import { MODELS, Renderer3D, type Compiled3D } from '../../../src/mg/render3d.ts';
+import type { FrameState, LayerState } from '../../../src/mg/types.ts';
+import type { Lesson } from './types.ts';
+
+// What a look's code reaches as LINES and ADD: the same as compile3D hands it (render3d.ts keeps its own copies private).
+const LINES = { LineMaterial, LineSegments2, LineSegmentsGeometry };
+const ADD = { RoundedBoxGeometry, RoomEnvironment, EffectComposer, RenderPass, GTAOPass, OutputPass, UnrealBloomPass, BokehPass, ShaderPass };
+export type StageModule = (three: typeof THREE, lines: typeof LINES, models: typeof MODELS, add: typeof ADD) => Compiled3D;
+
+export class Stage {
+  readonly renderer: Renderer3D;
+  private readonly env: Env;
+  private frameState: FrameState | null = null;
+  private lastT = NaN;
+  private readonly byId = new Map<string, LayerState>();
+
+  constructor(canvas: HTMLCanvasElement, link: StageModule, private readonly lesson: Lesson, root: URL, landed: () => void) {
+    const at = (u: string) => new URL(u, root).href;
+    // models and pictures by paths relative to the lesson's root, and a draw when one lands
+    const models = {
+      ...MODELS,
+      texture: (u: string) => MODELS.texture(at(u)).then(t => { landed(); return t; }),
+      hdr: (u: string) => MODELS.hdr(at(u)).then(t => { landed(); return t; }),
+      load: (u: string, done?: (m: THREE.Object3D) => void) => MODELS.load(at(u), m => { done?.(m); landed(); }),
+    } as typeof MODELS;
+    this.renderer = new Renderer3D(canvas, link(THREE, LINES, models, ADD), lesson.stage.frame);
+    this.env = { timing: solveTiming(lesson.stage.scene.seq), defs: { ...KIT_DEFS, ...lesson.stage.scene.defs } };
+  }
+
+  /** The take at t, with the owned channels written over it, drawn. Evaluated again only when t moves. */
+  draw(t: number, owned: [string, string, number][]) {
+    if (!this.frameState || t !== this.lastT) {
+      this.frameState = evaluate(this.lesson.stage.scene.seq, t, this.env);
+      this.lastT = t;
+      this.byId.clear();
+      const walk = (l: LayerState) => { this.byId.set(l.id, l); l.children.forEach(walk); };
+      this.frameState.layers.forEach(walk);
+    }
+    for (const [node, channel, value] of owned) { const l = this.byId.get(node); if (l) l.ch[channel] = value; }
+    this.renderer.frame(this.frameState);
+  }
+
+  /** Where a part's named point is in the frame (frame px), under the last frame's camera. */
+  anchor(node: string, name: string): [number, number] | null {
+    const o = this.renderer.objectOf(node), a = o?.userData.anchors?.[name] as [number, number, number] | undefined;
+    if (!o || !a) return null;
+    const p = o.localToWorld(new THREE.Vector3(...a));
+    return this.renderer.project([p.x, p.y, p.z]);
+  }
+
+  /**
+   * The names on the way down to what a point of the frame meets first in a node, skipping what is marked noPick (a
+   * lens's front glass lies over its blades): render3d's pick() takes the glass.
+   */
+  pick(node: string, px: number, py: number): string[] | null {
+    const root = this.renderer.objectOf(node);
+    if (!root) return null;
+    const [FW, FH] = this.lesson.stage.frame, ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(px / FW * 2 - 1, 1 - py / FH * 2), this.renderer.camera);
+    const shown = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible || p.userData.noPick) return false; return true; };
+    const hit = ray.intersectObject(root, true).find(h => (h.object as THREE.Mesh).isMesh && shown(h.object));
+    if (!hit) return null;
+    const path: string[] = [];
+    for (let o: THREE.Object3D | null = hit.object; o && o !== root.parent; o = o.parent) { const n = (o.userData.part as string | undefined) || o.name; if (n && n !== path[0]) path.unshift(n); }
+    return path;
+  }
+
+  /** Milliseconds one evaluation of the take takes, over n (check B3). */
+  timeEvaluate(n: number): number {
+    const seq = this.lesson.stage.scene.seq, t0 = performance.now();
+    for (let i = 0; i < n; i++) evaluate(seq, (i % 100) / 100 * (seq.length || 1), this.env);
+    return (performance.now() - t0) / n;
+  }
+
+  dispose() {
+    this.renderer.dispose();
+    this.renderer.renderer.forceContextLoss();
+  }
+}

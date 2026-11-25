@@ -1,0 +1,15 @@
+// The lesson player's one file a page loads: <script type="module" src="player.js"></script>, then
+// <lesson-player src="lessons/<id>.json"></lesson-player>. Its type is declared on the page (a shadow root cannot
+// declare fonts), under a name of its own so a host page's fonts are never touched; the file travels beside player.js.
+import { LessonPlayer } from './element.ts';
+
+if (!document.getElementById('lesson-player-fonts')) {
+  const font = new URL('./assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2', import.meta.url).href;
+  const style = document.createElement('style');
+  style.id = 'lesson-player-fonts';
+  style.textContent = `@font-face { font-family: "Lesson Jakarta"; src: url("${font}") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }`;
+  document.head.append(style);
+}
+if (!customElements.get('lesson-player')) customElements.define('lesson-player', LessonPlayer);
+
+export { LessonPlayer };

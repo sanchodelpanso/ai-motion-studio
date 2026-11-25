@@ -1,0 +1,23 @@
+{
+  "seq": {
+    "scene": "dof",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+      { "id": "camera", "type": "camera", "about": "Down at the toy car's own height, the car right of centre (clear of the reading card) and above the controls, the road leading past it to the pines and the valley.", "at": { "x": 0, "y": 0 }, "params": { "orbit": [-20.7, 0, 3.6, 10, 2, 300, 30] } },
+      { "id": "diorama", "type": "diorama", "about": "The toy diorama: the car near, the trees behind, the mountains and the valley photograph far off.", "at": { "x": 0, "y": 0, "z": 0 }, "params": {} },
+      { "id": "fx", "type": "lensfx", "about": "The camera's optics: blur and brightness from the f-stop.", "at": { "x": 0, "y": 0, "z": 0 }, "params": { "light": 0.3, "focus": 300 } }
+    ],
+    "clips": []
+  },
+  "defs": {
+    "diorama": { "type": "diorama", "about": "A toy diorama for judging depth of field.", "size": [400, 400], "params": {}, "channels": {} },
+    "lensfx": {
+      "type": "lensfx",
+      "about": "The camera's optics over the whole picture: depth of field and exposure from the f-stop.",
+      "size": [0, 0],
+      "params": { "focus": { "kind": "number", "about": "mm from the camera; 0: what the camera looks at" }, "light": { "kind": "number", "default": 0.45, "about": "how much brightness follows the stops (1: a stop per stop)" } },
+      "channels": { "aperture": { "kind": "progress", "default": 0, "about": "0 → 1: f/1.4 → f/22, as the lens's" } }
+    }
+  }
+}

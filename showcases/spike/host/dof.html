@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depth of field lab (spike)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="host.css">
+<script type="module" src="player.js"></script>
+<script type="module" src="host.js"></script>
+</head>
+<body>
+<header class="top">
+  <div><p class="eyebrow">E-learning showcase · technical spike · stage 7</p><h1>Depth of field, live in the browser</h1></div>
+  <nav><a href="index.html">Lesson</a><a href="dof.html" aria-current="page">Blur lab</a><a href="two.html">Two on one page</a><a href="frame.html">In an iframe</a></nav>
+</header>
+<main class="layout">
+  <lesson-player src="lessons/dof-spike.json"></lesson-player>
+  <aside class="lms" aria-label="What a learning management system would record">
+    <h2>What your LMS would record</h2>
+    <p class="note">The blur here is three.js's BokehPass, drawn live from the same f-stop. Judge it against the reference.</p>
+    <dl class="summary">
+      <dt>Status</dt><dd data-k="status">…</dd>
+      <dt>Step</dt><dd data-k="step">…</dd>
+      <dt>Progress</dt><dd data-k="progress">…</dd>
+      <dt>Score</dt><dd data-k="score">…</dd>
+      <dt>Attempts</dt><dd data-k="attempts">…</dd>
+    </dl>
+    <div class="bar"><i></i></div>
+    <ol class="events" aria-label="Events"></ol>
+    <button class="reset" type="button">Reset progress</button>
+  </aside>
+</main>
+</body>
+</html>

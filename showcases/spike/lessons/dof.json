@@ -1,0 +1,28 @@
+{
+  "id": "dof-spike",
+  "title": "Depth of field lab",
+  "stage": { "scene": "scenes/dof.json", "look": "look/daylight.js", "frame": [912, 492] },
+  "assets": { "valley": "assets/photos/valley.jpg" },
+  "knobs": {
+    "aperture": {
+      "label": "Aperture",
+      "stops": ["f/1.4", "f/2", "f/2.8", "f/4", "f/5.6", "f/8", "f/11", "f/16", "f/22"],
+      "drives": ["fx.aperture"],
+      "start": "f/1.4",
+      "ends": ["Large opening", "Small opening"]
+    }
+  },
+  "steps": [
+    {
+      "id": "lab",
+      "title": "Blur and light",
+      "at": 0,
+      "layout": "lab",
+      "card": { "title": "One setting, two effects", "body": "Open up to **f/1.4** and what's behind the car melts into **blur**, and the picture brightens. Close down to **f/16** and the mountains turn **sharp**, and it darkens." },
+      "prompt": "Try at least four stops.",
+      "controls": ["aperture"],
+      "goal": { "kind": "visited", "knob": "aperture", "count": 4 },
+      "passed": "Wide open: soft and bright. Stopped down: sharp and darker."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperture: an interactive lesson (spike)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="host.css">
+<script type="module" src="player.js"></script>
+<script type="module" src="host.js"></script>
+</head>
+<body>
+<header class="top">
+  <div><p class="eyebrow">E-learning showcase · technical spike</p><h1>Aperture, an interactive lesson</h1></div>
+  <nav><a href="index.html" aria-current="page">Lesson</a><a href="dof.html">Blur lab</a><a href="two.html">Two on one page</a><a href="frame.html">In an iframe</a></nav>
+</header>
+<main class="layout">
+  <lesson-player src="lessons/aperture-spike.json" url-state></lesson-player>
+  <aside class="lms" aria-label="What a learning management system would record">
+    <h2>What your LMS would record</h2>
+    <p class="note">Built only from the lesson's events, the same ones a site would send on to SCORM or xAPI.</p>
+    <dl class="summary">
+      <dt>Status</dt><dd data-k="status">…</dd>
+      <dt>Step</dt><dd data-k="step">…</dd>
+      <dt>Progress</dt><dd data-k="progress">…</dd>
+      <dt>Score</dt><dd data-k="score">…</dd>
+      <dt>Attempts</dt><dd data-k="attempts">…</dd>
+    </dl>
+    <div class="bar"><i></i></div>
+    <ol class="events" aria-label="Events"></ol>
+    <button class="reset" type="button">Reset progress</button>
+  </aside>
+</main>
+</body>
+</html>

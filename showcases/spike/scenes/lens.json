@@ -1,0 +1,27 @@
+{
+  "seq": {
+    "scene": "aperture",
+    "length": 4,
+    "dim": "3d",
+    "instances": [
+      { "id": "camera", "type": "camera", "about": "One camera through the lesson: it opens wide and high, comes round to the lens's front for the scale, moves in and right of centre for the dial (the reading panel takes the left), and steps back for the summary.", "at": { "x": 0, "y": 0 }, "params": { "orbit": [-30, 30, 10, -40, 28, 620, 28] } },
+      { "id": "lens", "type": "lens", "about": "A 50 mm lens lying on its side on the studio floor, its front towards the camera: nine diaphragm blades inside, light through the opening they leave.", "at": { "x": 0, "y": 0, "z": 0 }, "params": {} }
+    ],
+    "clips": [
+      { "id": "cam-open", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-39, 8, 17.4, 24, 12, 300, 28], "eio"]], "start": { "at": 0 }, "length": 1.6, "by": "hand" },
+      { "id": "cam-dial", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-47.2, 14, 7.5, 9, 6, 272, 28], "eio"]], "start": { "at": 1.6 }, "length": 1.2, "by": "hand" },
+      { "id": "cam-done", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-41.6, 30, -26, -32, 14, 262, 28], "eio"]], "start": { "at": 2.8 }, "length": 1.2, "by": "hand" }
+    ]
+  },
+  "defs": {
+    "lens": {
+      "type": "lens",
+      "about": "A 50 mm prime lens built as a real one is, its iris of nine blades inside.",
+      "size": [80, 80],
+      "params": {},
+      "channels": {
+        "aperture": { "kind": "progress", "default": 0, "about": "0 → 1 the blades close from f/1.4 (wide open) to f/22, an eighth of the way per full stop" }
+      }
+    }
+  }
+}

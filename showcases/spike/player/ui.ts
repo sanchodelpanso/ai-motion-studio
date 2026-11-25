@@ -1,0 +1,478 @@
+// The lesson's interface: real HTML over the 3D canvas, in a shadow root so the host page's styles never reach it.
+// Laid out on a fixed 960 × 600 card (the design system's lesson stage) scaled to the width it is given, so text and
+// the canvas line up at any size. Tokens and sizes: showcases/photography/design-system.md (Optical Daylight).
+import type { Knob, Lesson, State, Step } from './types.ts';
+
+export const STAGE = { w: 960, h: 600, view: { x: 24, y: 84, w: 912, h: 492 } };
+
+const CSS = `
+:host { display: block; position: relative; width: 100%; aspect-ratio: 960 / 600; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+.stage {
+  --canvas: #E8EEF2; --surface: #FFFFFF; --subtle: #F4F7FA; --border: #D9E2EC; --ink: #1E293B; --ink2: #52606D;
+  --teal: #3B9AA9; --teal-soft: #E3F4F6; --blue: #7E97BF; --amber: #EC9F5E; --coral: #E58074; --mint: #57B192; --mint-soft: #EAF7F2;
+  --e1: 0 8px 24px rgba(30, 41, 59, .06); --e2: 0 12px 28px rgba(30, 41, 59, .12);
+  --font: "Lesson Jakarta", Inter, -apple-system, system-ui, sans-serif;
+  --lift: cubic-bezier(.2, .8, .2, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
+  position: absolute; left: 0; top: 0; width: 960px; height: 600px; transform-origin: 0 0;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--e1); overflow: hidden;
+  font-family: var(--font); color: var(--ink);
+}
+button { font-family: var(--font); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.head { position: absolute; left: 24px; right: 24px; top: 20px; height: 48px; display: flex; align-items: center; gap: 12px; }
+.badge { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; font: 700 14px/32px var(--font); text-align: center; font-variant-numeric: tabular-nums; }
+.title { flex: 1; margin: 0; font: 700 20px/26px var(--font); letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; outline: none; }
+.icon { flex: none; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform 150ms var(--lift), box-shadow 150ms var(--lift), border-color 150ms; }
+.icon:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--e1); border-color: #C3CFDB; }
+.icon:disabled { opacity: .38; cursor: default; }
+.icon svg { width: 20px; height: 20px; }
+.rail { display: flex; margin: 0 4px 0 8px; padding: 0; list-style: none; }
+.rail button { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 10px; }
+.rail button::after { content: ''; width: 36px; height: 8px; border-radius: 9999px; background: var(--subtle); box-shadow: inset 0 0 0 1px var(--border); transition: background 280ms; }
+.rail button.done::after { background: var(--mint); box-shadow: none; }
+.rail button.now::after { background: var(--teal); box-shadow: none; }
+.rail button:disabled { cursor: default; }
+
+.view { position: absolute; left: 24px; top: 84px; width: 912px; height: 492px; border-radius: 12px; overflow: hidden; background: var(--subtle); isolation: isolate; }
+.view canvas.gl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.view canvas.fade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; z-index: 1; }
+.view canvas.fade.on { opacity: 1; }
+.view canvas.fade.out { opacity: 0; transition: opacity 380ms ease; }
+.nogl { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: 48px; text-align: center; background: var(--subtle); font: 400 15px/23px var(--font); color: var(--ink2); }
+.nogl strong { display: block; margin-bottom: 6px; font: 600 16px/22px var(--font); color: var(--ink); }
+
+.pins { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.pins svg { position: absolute; left: 0; top: 0; width: 912px; height: 492px; overflow: visible; }
+.pin-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--teal), 0 2px 6px rgba(30, 41, 59, .25); }
+.pin-label { position: absolute; pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 6px 12px 6px 8px; border-radius: 9999px; border: 1px solid var(--border); background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: var(--e1); font: 600 13px/16px var(--font); letter-spacing: .01em; color: var(--ink); cursor: pointer; white-space: nowrap; transition: transform 150ms var(--lift), box-shadow 150ms var(--lift); }
+.pin-label::before { content: ''; position: absolute; inset: -6px; }
+.pin-label:hover { transform: translateY(-2px); box-shadow: var(--e2); }
+.pin-label .i { width: 20px; height: 20px; border-radius: 50%; background: var(--teal-soft); color: var(--ink); display: grid; place-items: center; font: 700 12px/1 var(--font); }
+.tip { position: absolute; z-index: 6; width: 264px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--e2); padding: 12px 14px; font: 400 14px/20px var(--font); color: var(--ink); }
+.tip[hidden] { display: none; }
+
+.card { position: absolute; z-index: 3; left: 20px; top: 20px; width: 316px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--blue); border-radius: 12px; box-shadow: var(--e1); padding: 14px 16px 15px; }
+.card h3 { margin: 0 0 6px; font: 600 16px/22px var(--font); }
+.card p { margin: 0; font: 400 15px/23px var(--font); color: var(--ink2); }
+.card strong { font-weight: 600; color: var(--ink); }
+.panel { position: absolute; z-index: 3; left: 0; top: 0; bottom: 0; width: 365px; background: var(--surface); border-right: 1px solid var(--border); padding: 24px 24px 92px; display: flex; flex-direction: column; gap: 14px; }
+.panel .card { position: static; width: auto; box-shadow: none; background: var(--subtle); border: 0; border-left: 3px solid var(--blue); }
+.kicker { margin: 4px 0 -6px; font: 500 12px/16px var(--font); letter-spacing: .02em; text-transform: uppercase; color: var(--ink2); }
+.prompt { margin: 0; display: flex; gap: 10px; align-items: flex-start; font: 600 15px/23px var(--font); color: var(--ink); }
+.prompt .tick { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal); }
+.prompt .tick svg { width: 14px; height: 14px; }
+.hint-toggle { align-self: flex-start; min-height: 32px; padding: 4px 0; border: 0; background: none; cursor: pointer; font: 600 13px/16px var(--font); color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; }
+.hint { margin: -6px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--subtle); font: 400 14px/21px var(--font); color: var(--ink2); }
+.hint[hidden] { display: none; }
+.status { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; font: 600 14px/20px var(--font); color: var(--ink); }
+.status[hidden] { display: none; }
+.status .mark { flex: none; width: 22px; height: 22px; margin-top: -1px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.status .mark svg { width: 13px; height: 13px; }
+.status.pass { background: var(--mint-soft); box-shadow: inset 0 0 0 1px var(--mint); }
+.status.pass .mark { background: var(--mint); }
+.status.retry { background: #FCEFEC; box-shadow: inset 0 0 0 1px var(--coral); animation: shake 180ms ease-in-out; }
+.status.retry .mark { background: var(--coral); }
+.checklist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.checklist li { display: flex; gap: 10px; align-items: center; font: 500 15px/22px var(--font); }
+.checklist .mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: #fff; }
+.checklist .mark svg { width: 13px; height: 13px; }
+.xp { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 9999px; background: #FDF1E6; box-shadow: inset 0 0 0 1px var(--amber); font: 700 14px/18px var(--font); font-variant-numeric: tabular-nums; }
+.xp svg { width: 16px; height: 16px; color: var(--amber); }
+
+.dock { position: absolute; z-index: 3; bottom: 16px; display: flex; flex-direction: column; gap: 4px; padding: 10px 20px 10px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: var(--e1); }
+.lab .dock { left: 106px; width: 700px; }
+.split .dock { left: 389px; width: 499px; }
+.taskrow { order: -1; display: flex; align-items: center; gap: 12px; min-height: 44px; padding-bottom: 8px; margin-bottom: 2px; border-bottom: 1px solid var(--border); }
+.taskrow .prompt { flex: 1; }
+.taskrow.pass .tick { background: var(--mint); color: #fff; }
+.taskrow.retry .tick { background: var(--coral); color: #fff; }
+.chip { flex: none; height: 26px; padding: 0 10px; border-radius: 9999px; background: var(--subtle); box-shadow: inset 0 0 0 1px var(--border); font: 600 13px/26px var(--font); font-variant-numeric: tabular-nums; color: var(--ink2); }
+.chip[hidden] { display: none; }
+.primary, .secondary { flex: none; height: 44px; padding: 0 18px; border-radius: 12px; font: 600 15px/1 var(--font); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; justify-content: center; transition: transform 150ms var(--lift), box-shadow 150ms var(--lift), background 150ms; }
+.primary { border: 0; background: var(--teal); color: #fff; }
+.primary svg { width: 18px; height: 18px; }
+.primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(59, 154, 169, .3); }
+.primary:disabled { background: var(--subtle); color: #7B8794; box-shadow: inset 0 0 0 1px var(--border); cursor: default; }
+.primary.ready { animation: ready 900ms var(--lift) 1; }
+.secondary { border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.secondary:hover { transform: translateY(-2px); box-shadow: var(--e1); }
+.split .continue { position: absolute; z-index: 4; left: 24px; bottom: 24px; width: 317px; }
+.actions { position: absolute; z-index: 4; left: 24px; bottom: 24px; width: 317px; display: flex; gap: 10px; }
+.actions .primary { flex: 1; }
+
+.scale { display: grid; grid-template-columns: 30px 1fr 30px; column-gap: 14px; align-items: center; }
+.ends { grid-column: 2; display: flex; justify-content: space-between; align-items: center; height: 22px; font: 500 12px/16px var(--font); letter-spacing: .02em; text-transform: uppercase; color: var(--ink2); }
+.readout { display: inline-flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font: 700 14px/18px var(--font); font-variant-numeric: tabular-nums; color: var(--ink); }
+.readout .light { font: 500 12px/16px var(--font); color: var(--ink2); letter-spacing: .02em; }
+.readout svg { width: 18px; height: 18px; }
+.iris { width: 30px; height: 30px; display: block; }
+.track { position: relative; height: 44px; }
+.groove { position: absolute; left: 0; right: 0; top: 19px; height: 6px; border-radius: 9999px; background: var(--subtle); box-shadow: inset 0 0 0 1px var(--border); }
+.fill { position: absolute; left: 0; top: 19px; height: 6px; border-radius: 9999px; background: var(--teal); transition: width 180ms var(--spring); }
+.stop { position: absolute; top: 22px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #B6C2CF; transform: translate(-50%, -50%); transition: box-shadow 180ms; }
+.stop.lit { box-shadow: 0 0 0 1.5px var(--teal); }
+.thumb { position: absolute; top: 22px; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--teal), 0 2px 6px rgba(30, 41, 59, .18); transition: left 180ms var(--spring), transform 150ms var(--lift), box-shadow 150ms; pointer-events: none; }
+.scale.focus .thumb, .scale.hover .thumb { box-shadow: 0 0 0 2px var(--teal), 0 0 0 6px rgba(59, 154, 169, .25), 0 2px 6px rgba(30, 41, 59, .18); }
+.scale.drag .thumb { transform: scale(1.12); }
+.flag { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); padding: 5px 8px; border-radius: 8px; background: var(--ink); color: #fff; font: 700 13px/16px var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0; transition: opacity 150ms; }
+.scale.drag .flag { opacity: 1; }
+.split .ends > span:not(.readout) { visibility: hidden; }
+.split .ends { justify-content: center; }
+.track input { position: absolute; left: -11px; top: 0; width: calc(100% + 22px); height: 44px; margin: 0; opacity: 0; cursor: pointer; -webkit-appearance: none; appearance: none; background: transparent; }
+.track input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 44px; }
+.track input::-moz-range-thumb { width: 22px; height: 44px; border: 0; }
+.pills { grid-column: 2; position: relative; height: 26px; }
+.pill { position: absolute; top: 0; transform: translateX(-50%); height: 24px; min-width: 40px; padding: 0 6px; border-radius: 9999px; border: 1px solid; font: 700 12.5px/22px var(--font); font-variant-numeric: tabular-nums; color: var(--ink); cursor: pointer; white-space: nowrap; transition: transform 150ms var(--lift); }
+.pill:hover { transform: translate(-50%, -2px); }
+.pill.wide { background: #EEF1F7; border-color: #B8C6DB; }
+.pill.mid { background: #EAF5F0; border-color: #A9D5C3; }
+.pill.f11 { background: #FDF1E6; border-color: #F3C79F; }
+.pill.f16 { background: #FCEDE7; border-color: #F0B39C; }
+.pill.f22 { background: #FCEBE9; border-color: #EFAAA2; }
+.pill.sel { background: var(--teal-soft); border: 2px solid var(--teal); line-height: 20px; }
+
+.in-r { animation: in-r 280ms ease-in-out both; } .in-l { animation: in-l 280ms ease-in-out both; }
+.out-l { animation: out-l 280ms ease-in-out both; pointer-events: none; } .out-r { animation: out-r 280ms ease-in-out both; pointer-events: none; }
+@keyframes in-r { from { opacity: 0; translate: 28px 0; } } @keyframes in-l { from { opacity: 0; translate: -28px 0; } }
+@keyframes out-l { to { opacity: 0; translate: -28px 0; } } @keyframes out-r { to { opacity: 0; translate: 28px 0; } }
+@keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+@keyframes ready { 30% { box-shadow: 0 0 0 6px rgba(59, 154, 169, .25); } }
+@media (prefers-reduced-motion: reduce) {
+  .in-r, .in-l { animation: fade-in 200ms both; } .out-l, .out-r { animation: fade-out 200ms both; }
+  .status.retry { animation: none; } .thumb, .fill { transition: none; }
+}
+@keyframes fade-in { from { opacity: 0; } } @keyframes fade-out { to { opacity: 0; } }
+`;
+
+const SVG = {
+  back: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>',
+  next: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>',
+  sound: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8v4h3l4 3.5v-11L6 8H3z"/><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5.3a6.6 6.6 0 0 1 0 9.4"/></svg>',
+  muted: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8v4h3l4 3.5v-11L6 8H3z"/><path d="M13.5 8l4 4M17.5 8l-4 4"/></svg>',
+  check: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.4"/></svg>',
+  task: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="2.2" fill="currentColor" stroke="none"/></svg>',
+  undo: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4.5l5 5M9.5 4.5l-5 5"/></svg>',
+  star: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.3 4 13.5l1-4.4-3.4-3 4.5-.5z"/></svg>',
+};
+
+/** An iris as a small drawing: slate blades round an opening `open` (0 a pinhole … 1 wide) that shrinks as the f-number rises. */
+export function irisSvg(open: number): string {
+  const R = 11, r = 1.3 + 8.4 * Math.max(0, Math.min(1, open)), c = 12, pts: [number, number][] = [];
+  for (let i = 0; i < 6; i++) { const a = (i * 60 + 15) * Math.PI / 180; pts.push([c + r * Math.cos(a), c + r * Math.sin(a)]); }
+  const seams = pts.map((p, i) => {
+    const q = pts[(i + 1) % 6], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    const ox = q[0] - c, oy = q[1] - c, b = ox * ux + oy * uy, t = -b + Math.sqrt(Math.max(0, b * b - (ox * ox + oy * oy - R * R)));
+    return `M${p[0].toFixed(2)} ${p[1].toFixed(2)}L${(q[0] + ux * t).toFixed(2)} ${(q[1] + uy * t).toFixed(2)}`;
+  }).join('');
+  return `<svg viewBox="0 0 24 24" class="iris" aria-hidden="true"><circle cx="12" cy="12" r="${R}" fill="#454F5B"/><path d="${seams}" stroke="#7D8895" stroke-width=".9" fill="none"/><polygon points="${pts.map(p => p.map(v => v.toFixed(2)).join(',')).join(' ')}" fill="#F3FFFD"/><circle cx="12" cy="12" r="${R}" fill="none" stroke="#2B323B" stroke-width="1.2"/></svg>`;
+}
+
+const esc = (s: string) => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+/** Card copy: plain text, **key terms** in bold. */
+const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string | boolean | undefined> = {}, html?: string): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : v);
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+/** How much of f/1.4's light a stop lets in, as a fraction (each full stop halves it). */
+const lightOf = (i: number) => i === 0 ? 'all the light' : `1/${2 ** i} of the light`;
+const zoneOf = (stop: string) => ({ 'f/1.4': 'wide', 'f/2': 'wide', 'f/2.8': 'wide', 'f/4': 'mid', 'f/5.6': 'mid', 'f/8': 'mid', 'f/11': 'f11', 'f/16': 'f16', 'f/22': 'f22' } as Record<string, string>)[stop] ?? 'mid';
+/** The opening's diameter as a fraction of f/1.4's, for drawings (1.4 / N). */
+const openOf = (i: number, n: number) => Math.pow(2, -i / 2 * (8 / Math.max(1, n - 1)));
+
+export interface UIHandlers {
+  next(): void; back(): void; go(index: number): void; mute(): void; reset(): void; cta(id: string): void;
+  knob(name: string, index: number): void; drag(name: string, on: boolean): void; enter(): void;
+  pin(id: string): void; click(x: number, y: number): void; wheel(x: number, y: number, dy: number): boolean;
+  press(): void; hint(): void;
+}
+
+interface ScaleView { root: HTMLElement; input: HTMLInputElement; set(i: number): void }
+
+export class UI {
+  readonly host: ShadowRoot;
+  readonly stage: HTMLDivElement;
+  readonly view: HTMLDivElement;
+  readonly canvas: HTMLCanvasElement;
+  private readonly fade: HTMLCanvasElement;
+  private readonly pins: HTMLDivElement;
+  private readonly pinSvg: SVGSVGElement;
+  private readonly tip: HTMLDivElement;
+  private readonly live: HTMLDivElement;
+  private readonly badge: HTMLDivElement;
+  private readonly title: HTMLHeadingElement;
+  private readonly backBtn: HTMLButtonElement;
+  private readonly nextBtn: HTMLButtonElement;
+  private readonly muteBtn: HTMLButtonElement;
+  private readonly rail: HTMLOListElement;
+  private layer: HTMLElement[] = [];
+  private scales = new Map<string, ScaleView>();
+  private statusEl: HTMLElement | null = null;
+  private taskRow: HTMLElement | null = null;
+  private continueBtn: HTMLButtonElement | null = null;
+  private pinEls = new Map<string, { dot: HTMLElement; label: HTMLButtonElement; line: SVGLineElement; offset: [number, number] }>();
+  private announceTimer = 0;
+  scale = 1;
+
+  constructor(host: HTMLElement, private readonly lesson: Lesson, private readonly on: UIHandlers) {
+    this.host = host.attachShadow({ mode: 'open' });
+    const style = h('style'); style.textContent = CSS; this.host.append(style);
+    this.stage = h('div', { class: 'stage', part: 'stage' });
+    const head = h('div', { class: 'head' });
+    this.badge = h('div', { class: 'badge', 'aria-hidden': 'true' });
+    this.title = h('h2', { class: 'title', tabindex: '-1' });
+    this.backBtn = h('button', { class: 'icon', type: 'button', 'aria-label': 'Previous step' }, SVG.back);
+    this.nextBtn = h('button', { class: 'icon', type: 'button', 'aria-label': 'Next step' }, SVG.next);
+    this.rail = h('ol', { class: 'rail', 'aria-label': 'Steps' });
+    lesson.steps.forEach((s, i) => { const li = h('li'); const b = h('button', { type: 'button', 'aria-label': `Step ${i + 1}: ${s.title}` }); b.onclick = () => on.go(i); li.append(b); this.rail.append(li); });
+    this.muteBtn = h('button', { class: 'icon', type: 'button' });
+    this.backBtn.onclick = () => on.back(); this.nextBtn.onclick = () => on.next(); this.muteBtn.onclick = () => on.mute();
+    head.append(this.badge, this.title, this.backBtn, this.nextBtn, this.rail, this.muteBtn);
+    this.view = h('div', { class: 'view' });
+    this.canvas = h('canvas', { class: 'gl', 'aria-hidden': 'true' });
+    this.fade = h('canvas', { class: 'fade', 'aria-hidden': 'true' });
+    this.pins = h('div', { class: 'pins' });
+    this.pinSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    this.pins.append(this.pinSvg);
+    this.tip = h('div', { class: 'tip', role: 'status', hidden: true });
+    this.view.append(this.canvas, this.fade, this.pins, this.tip);
+    this.live = h('div', { class: 'sr', 'aria-live': 'polite' });
+    this.stage.append(head, this.view, this.live);
+    this.host.append(this.stage);
+    // presses and keys anywhere unlock the sound; on the picture, a press may hit a hotspot and a wheel turn a knob
+    this.stage.addEventListener('pointerdown', () => on.press(), { capture: true });
+    this.stage.addEventListener('keydown', e => { on.press(); if (e.key === 'Escape') this.hideTip(); }, { capture: true });
+    this.canvas.addEventListener('click', e => { const [x, y] = this.local(e); on.click(x, y); });
+    this.canvas.addEventListener('wheel', e => { const [x, y] = this.local(e); if (on.wheel(x, y, e.deltaY)) e.preventDefault(); }, { passive: false });
+  }
+
+  /** A pointer's place on the canvas in frame px (the view's own 912 × 492). */
+  private local(e: MouseEvent): [number, number] {
+    const r = this.canvas.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width * STAGE.view.w, (e.clientY - r.top) / r.height * STAGE.view.h];
+  }
+
+  setScale(s: number) { this.scale = s; this.stage.style.transform = `scale(${s})`; }
+
+  setMuted(m: boolean) { this.muteBtn.innerHTML = m ? SVG.muted : SVG.sound; this.muteBtn.setAttribute('aria-label', m ? 'Turn sound on' : 'Mute sound'); this.muteBtn.setAttribute('aria-pressed', String(m)); }
+
+  /** The header and rail for where the learner is. */
+  nav(index: number, state: State, reach: number) {
+    const step = this.lesson.steps[index];
+    this.badge.textContent = String(index + 1).padStart(2, '0');
+    this.title.textContent = step.title;
+    this.backBtn.disabled = index === 0;
+    this.nextBtn.disabled = index >= this.lesson.steps.length - 1 || index + 1 > reach;
+    [...this.rail.querySelectorAll('button')].forEach((b, i) => {
+      const s = this.lesson.steps[i];
+      b.className = i === index ? 'now' : state.passed.includes(s.id) || (!s.goal && i < index) ? 'done' : '';
+      b.disabled = i > reach;
+      if (i === index) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+  }
+
+  /** A step's panels, sliding in (dir 1: from the right) as the last step's slide out. */
+  show(step: Step, index: number, dir: number, state: State, passed: boolean) {
+    const old = this.layer;
+    old.forEach(e => { e.classList.add(dir >= 0 ? 'out-l' : 'out-r'); setTimeout(() => e.remove(), 300); });
+    this.view.classList.toggle('lab', step.layout === 'lab');
+    this.view.classList.toggle('split', step.layout === 'split');
+    this.scales.clear(); this.statusEl = null; this.taskRow = null; this.continueBtn = null;
+    const add: HTMLElement[] = [];
+    const card = step.card ? h('div', { class: 'card' }, `<h3>${esc(step.card.title)}</h3><p>${rich(step.card.body)}</p>`) : null;
+    const controls = step.controls ?? [];
+    let dock: HTMLElement | null = null;
+    if (controls.length) {
+      dock = h('div', { class: 'dock' });
+      for (const name of controls) { const s = this.scaleOf(name, this.lesson.knobs[name], state.knobs[name] ?? 0); this.scales.set(name, s); dock.append(s.root); }
+    }
+    const status = (cls: string, text: string) => h('div', { class: `status ${cls}`, role: 'status' }, `<span class="mark">${cls === 'pass' ? SVG.check : SVG.undo}</span><span>${esc(text)}</span>`);
+    if (step.layout === 'lab') {
+      if (card) add.push(card);
+      if (dock) {
+        const row = this.taskRow = h('div', { class: 'taskrow' });
+        row.append(h('p', { class: 'prompt' }, `<span class="tick">${SVG.task}</span><span class="text">${esc(step.prompt ?? '')}</span>`));
+        row.append(h('span', { class: 'chip', hidden: true }));
+        if (!step.end && index < this.lesson.steps.length - 1) row.append(this.continueBtn = this.continueOf());
+        dock.append(row);
+        add.push(dock);
+      }
+    } else {
+      const panel = h('div', { class: 'panel' });
+      if (card) panel.append(card);
+      if (step.checklist) {
+        const ul = h('ul', { class: 'checklist' });
+        step.checklist.forEach(c => ul.append(h('li', {}, `<span class="mark">${SVG.check}</span><span>${esc(c)}</span>`)));
+        panel.append(ul);
+      }
+      if (step.xp) panel.append(h('span', { class: 'xp' }, `${SVG.star}<span>+${step.xp} XP</span>`));
+      if (step.prompt) {
+        panel.append(h('p', { class: 'kicker' }, 'Your task'));
+        panel.append(h('p', { class: 'prompt' }, `<span class="tick">${SVG.task}</span><span class="text">${esc(step.prompt)}</span>`));
+      }
+      if (step.hint) {
+        const t = h('button', { class: 'hint-toggle', type: 'button', 'aria-expanded': 'false' }, 'Need a hint?');
+        const p = h('p', { class: 'hint', hidden: true }, esc(step.hint));
+        t.onclick = () => { const open = p.hidden; p.hidden = !open; t.setAttribute('aria-expanded', String(open)); if (open) this.on.hint(); };
+        panel.append(t, p);
+      }
+      if (step.goal) { this.statusEl = status('info', ''); this.statusEl.hidden = true; panel.append(this.statusEl); }
+      add.push(panel);
+      if (dock) add.push(dock);
+      if (step.end) {
+        const actions = h('div', { class: 'actions' });
+        if (step.cta) { const b = h('button', { class: 'primary', type: 'button' }, `<span>${esc(step.cta.label)}</span>${SVG.next}`); b.onclick = () => this.on.cta(step.cta!.id); actions.append(b); }
+        const again = h('button', { class: 'secondary', type: 'button' }, 'Start again'); again.onclick = () => this.on.reset(); actions.append(again);
+        add.push(actions);
+      } else if (index < this.lesson.steps.length - 1) { this.continueBtn = this.continueOf(); this.continueBtn.classList.add('continue'); add.push(this.continueBtn); }
+    }
+    add.forEach(e => { e.classList.add(dir >= 0 ? 'in-r' : 'in-l'); e.addEventListener('animationend', () => e.classList.remove('in-r', 'in-l'), { once: true }); this.view.append(e); });
+    this.layer = add;
+    this.hideTip();
+    this.setPins(step.pins ?? []);
+    this.passed(passed ? step.passed ?? '' : null, false);
+    // the pins and tip stay over the panels
+    this.view.append(this.pins, this.tip);
+  }
+
+  private continueOf() {
+    const b = h('button', { class: 'primary', type: 'button', disabled: true }, `<span>Continue</span>${SVG.next}`);
+    b.onclick = () => this.on.next();
+    return b;
+  }
+
+  /** The f-stop scale: a native range (keys, screen readers) over a drawn track, its stops sized by their openings. */
+  private scaleOf(name: string, knob: Knob, value: number): ScaleView {
+    const n = knob.stops.length, root = h('div', { class: 'scale' }), pct = (i: number) => `${(i / (n - 1)) * 100}%`;
+    const ends = h('div', { class: 'ends' }, `<span>${esc(knob.ends?.[0] ?? '')}</span><span class="readout"></span><span>${esc(knob.ends?.[1] ?? '')}</span>`);
+    root.append(h('span'), ends, h('span'));
+    root.append(h('span', { 'aria-hidden': 'true' }, irisSvg(1)));
+    const track = h('div', { class: 'track' });
+    track.append(h('div', { class: 'groove' }));
+    const fill = h('div', { class: 'fill' }); track.append(fill);
+    const stops = knob.stops.map((_, i) => { const d = 6 + 10 * openOf(i, n); const s = h('span', { class: 'stop', style: `left:${pct(i)};width:${d}px;height:${d}px` }); track.append(s); return s; });
+    const thumb = h('div', { class: 'thumb' }, '<span class="flag"></span>'); track.append(thumb);
+    const input = h('input', { type: 'range', min: '0', max: String(n - 1), step: '1', 'aria-label': knob.label });
+    track.append(input);
+    root.append(track, h('span', { 'aria-hidden': 'true' }, irisSvg(.08)));
+    const pills = h('div', { class: 'pills', 'aria-hidden': 'true' });
+    const pillEls = knob.stops.map((s, i) => { const p = h('button', { class: `pill ${zoneOf(s)}`, type: 'button', tabindex: '-1', style: `left:${pct(i)}` }, esc(s)); p.onclick = () => { this.on.knob(name, i); input.focus({ preventScroll: true }); }; pills.append(p); return p; });
+    root.append(h('span'), pills, h('span'));
+    const readout = ends.querySelector('.readout')!;
+    const set = (i: number) => {
+      input.value = String(i);
+      input.setAttribute('aria-valuetext', `${knob.stops[i]}, ${lightOf(i)}`);
+      thumb.style.left = pct(i); fill.style.width = pct(i);
+      (thumb.firstElementChild as HTMLElement).textContent = knob.stops[i];
+      stops.forEach((s, k) => s.classList.toggle('lit', k <= i));
+      pillEls.forEach((p, k) => p.classList.toggle('sel', k === i));
+      readout.innerHTML = `${irisSvg(openOf(i, n))}<span>${esc(knob.stops[i])}</span><span class="light">· ${lightOf(i)}</span>`;
+    };
+    set(value);
+    input.addEventListener('input', () => this.on.knob(name, Number(input.value)));
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') this.on.enter(); });
+    input.addEventListener('focus', () => root.classList.toggle('focus', input.matches(':focus-visible')));
+    input.addEventListener('blur', () => root.classList.remove('focus'));
+    input.addEventListener('keyup', () => root.classList.add('focus'));
+    input.addEventListener('pointerenter', () => root.classList.add('hover'));
+    input.addEventListener('pointerleave', () => root.classList.remove('hover'));
+    input.addEventListener('pointerdown', () => { root.classList.add('drag'); this.on.drag(name, true); });
+    const up = () => { if (root.classList.contains('drag')) { root.classList.remove('drag'); this.on.drag(name, false); } };
+    input.addEventListener('pointerup', up); input.addEventListener('pointercancel', up); input.addEventListener('lostpointercapture', up);
+    return { root, input, set };
+  }
+
+  setKnob(name: string, index: number) { this.scales.get(name)?.set(index); }
+  focusControl() { const first = this.scales.values().next().value as ScaleView | undefined; (first?.input ?? this.title).focus({ preventScroll: true }); }
+
+  /** The task's progress, as a count ("2 of 3 stops"). */
+  progress(text: string | null) { const chip = this.taskRow?.querySelector('.chip') as HTMLElement | null; if (chip) { chip.hidden = !text; chip.textContent = text ?? ''; } }
+
+  /** Feedback on the task: passed (mint), a nudge to retry (coral), or none. */
+  passed(text: string | null, retry: boolean) {
+    if (this.taskRow) {
+      const p = this.taskRow.querySelector('.prompt .text')!, tick = this.taskRow.querySelector('.tick')!;
+      this.taskRow.classList.toggle('pass', !!text && !retry);
+      this.taskRow.classList.toggle('retry', !!text && retry);
+      if (text) { p.textContent = text; tick.innerHTML = retry ? SVG.undo : SVG.check; if (!retry) this.progress(null); }
+    }
+    if (this.statusEl) {
+      this.statusEl.hidden = !text;
+      if (text) {
+        this.statusEl.className = `status ${retry ? 'retry' : 'pass'}`;
+        this.statusEl.innerHTML = `<span class="mark">${retry ? SVG.undo : SVG.check}</span><span>${esc(text)}</span>`;
+      }
+    }
+    if (this.continueBtn && text && !retry) { const was = this.continueBtn.disabled; this.continueBtn.disabled = false; if (was) this.continueBtn.classList.add('ready'); }
+  }
+  /** The prompt as written again (a retry's nudge cleared by the next move). */
+  prompt(text: string) {
+    if (this.taskRow && !this.taskRow.classList.contains('pass')) { this.taskRow.classList.remove('retry'); this.taskRow.querySelector('.prompt .text')!.textContent = text; this.taskRow.querySelector('.tick')!.innerHTML = SVG.task; }
+    if (this.statusEl && this.statusEl.classList.contains('retry')) this.statusEl.hidden = true;
+  }
+
+  private setPins(ids: string[]) {
+    this.pinEls.forEach(p => { p.dot.remove(); p.label.remove(); p.line.remove(); });
+    this.pinEls.clear();
+    for (const id of ids) {
+      const pin = this.lesson.pins?.[id]; if (!pin) continue;
+      const dot = h('span', { class: 'pin-dot' });
+      const label = h('button', { class: 'pin-label', type: 'button', 'aria-label': `${pin.text}: what is it?` }, `<span class="i" aria-hidden="true">i</span><span>${esc(pin.text)}</span>`);
+      label.onclick = (e) => { e.stopPropagation(); this.on.pin(id); };
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('stroke', '#3B9AA9'); line.setAttribute('stroke-width', '1.5');
+      this.pinSvg.append(line); this.pins.append(dot, label);
+      dot.style.display = label.style.display = 'none';
+      this.pinEls.set(id, { dot, label, line, offset: pin.offset ?? [-150, -60] });
+    }
+  }
+  /** Each pin where its point is now (frame px), its label at its offset, kept inside the picture; hidden when off it. */
+  placePins(at: (id: string) => [number, number] | null) {
+    for (const [id, p] of this.pinEls) {
+      const pt = at(id), shown = !!pt && pt[0] > 0 && pt[0] < STAGE.view.w && pt[1] > 0 && pt[1] < STAGE.view.h;
+      p.dot.style.display = p.label.style.display = shown ? '' : 'none';
+      p.line.setAttribute('visibility', shown ? 'visible' : 'hidden');
+      if (!shown) continue;
+      const [x, y] = pt!, w = p.label.offsetWidth || 160, lh = p.label.offsetHeight || 32;
+      const lx = Math.max(12, Math.min(STAGE.view.w - w - 12, x + p.offset[0] - (p.offset[0] < 0 ? w : 0))), ly = Math.max(12, Math.min(STAGE.view.h - lh - 12, y + p.offset[1] - lh / 2));
+      p.dot.style.left = `${x}px`; p.dot.style.top = `${y}px`;
+      p.label.style.left = `${lx}px`; p.label.style.top = `${ly}px`;
+      const ex = p.offset[0] < 0 ? lx + w : lx, ey = ly + lh / 2;
+      p.line.setAttribute('x1', String(x)); p.line.setAttribute('y1', String(y)); p.line.setAttribute('x2', String(ex)); p.line.setAttribute('y2', String(ey));
+    }
+  }
+  /** Where a pin's label is (frame px), for its tip to open beside it. */
+  pinBox(id: string): [number, number, number, number] | null { const p = this.pinEls.get(id); if (!p || p.label.style.display === 'none') return null; return [p.label.offsetLeft, p.label.offsetTop, p.label.offsetWidth, p.label.offsetHeight]; }
+
+  showTip(text: string, x: number, y: number) {
+    this.tip.textContent = text; this.tip.hidden = false;
+    const w = 264, hh = this.tip.offsetHeight || 80;
+    this.tip.style.left = `${Math.max(12, Math.min(STAGE.view.w - w - 12, x))}px`;
+    this.tip.style.top = `${Math.max(12, Math.min(STAGE.view.h - hh - 12, y))}px`;
+  }
+  hideTip() { this.tip.hidden = true; }
+  get tipOpen() { return !this.tip.hidden; }
+
+  /** The picture as it is now laid over the canvas, to dissolve from once the canvas shows where it is going. */
+  freeze() {
+    const f = this.fade; f.width = this.canvas.width; f.height = this.canvas.height;
+    f.getContext('2d')!.drawImage(this.canvas, 0, 0);
+    f.classList.remove('out'); f.classList.add('on');
+  }
+  thaw() { const f = this.fade; requestAnimationFrame(() => { f.classList.add('out'); f.classList.remove('on'); }); }
+
+  announce(text: string, now = false) {
+    clearTimeout(this.announceTimer);
+    const say = () => { this.live.textContent = ''; requestAnimationFrame(() => { this.live.textContent = text; }); };
+    if (now) say(); else this.announceTimer = window.setTimeout(say, 350);
+  }
+
+  noWebGL() {
+    this.view.append(h('div', { class: 'nogl' }, '<div><strong>This lesson needs 3D graphics</strong>Your browser has WebGL turned off or unavailable. Try a recent Chrome, Safari, Firefox or Edge, or turn on hardware acceleration in its settings.</div>'));
+  }
+}
