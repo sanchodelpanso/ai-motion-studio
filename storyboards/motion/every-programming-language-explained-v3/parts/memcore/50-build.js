@@ -244,6 +244,10 @@ function build(p) {
   const tok = new THREE.Group(); g.add(tok); U.tok = tok;
   tok.add(rbox(74, 10, 46, K.CREAM, { r: 7, bevel: 1, side: K.CREAMS }));
   U.tokTop = ink(72, 44, __mTokDraw, { ppu: 10, lit: false, state: null }); U.tokTop.position.y = 10.2; tok.add(U.tokTop);
+  // (creator 2026-11-25) the row's eight cells as they ride back to the instruction register
+  const tokB = new THREE.Group(); g.add(tokB); U.tokB = tokB; tokB.visible = false;
+  tokB.add(rbox(118, 8, 38, K.CREAM, { r: 7, bevel: 1, side: K.CREAMS }));
+  U.tokBTop = ink(116, 36, __mTokDraw, { ppu: 10, lit: false, state: null }); U.tokBTop.position.y = 8.2; tokB.add(U.tokBTop);
   U.dots = __mDots(g, 8, 6.5);
   U.dA = __mDots(g, 5.2, 4.2); U.dB = __mDots(g, 5.2, 4.2); U.dR = __mDots(g, 5.2, 4.2);
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });

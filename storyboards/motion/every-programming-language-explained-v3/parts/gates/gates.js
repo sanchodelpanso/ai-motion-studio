@@ -446,4 +446,17 @@ function update(g, p, ch, x) {
   U.paper.visible = b > .5 && !inCpu;
   // (creator 974) ghost 0 → 1: the ALU goes to a wireframe (surfaces see-through, edges in thin ink) while another part is in play
   wireframe(g, Math.max(0, Math.min(1, ch.ghost ?? 0)), .6);
+  // (creator 2026-11-25) dim 0 → 1: the ALU fades toward the paper with the CPU around it (memcore cdim)
+  { let k = Math.max(0, Math.min(1, ch.dim ?? 0)); const U = g.userData, D = U.__dim || (U.__dim = { items: new Map(), on: false });
+    if (k < .002) { if (D.on) { for (const [o, e] of D.items) if (o.material === e.clone) o.material = e.orig; D.on = false; } }
+    else { D.on = true; k = k * k * (3 - 2 * k); const a = .7 * k, paper = new THREE.Color(P.paper);
+      g.traverse(o => {
+        if (!o.isMesh || !o.material || o.userData.wfLine) return;
+        let e = D.items.get(o); const cur = o.material, arr = Array.isArray(cur), ms = arr ? cur : [cur];
+        if (!arr && cur.isMeshBasicMaterial && !cur.map) return;
+        if (!e || (cur !== e.clone && cur !== e.orig)) { const cl = ms.map(m => m.clone()); e = { orig: cur, clone: arr ? cl : cl[0], cl, src: ms.map(m => ({ c0: m.color ? m.color.clone() : null, e0: m.emissive ? m.emissive.clone() : null, o0: m.opacity ?? 1, skip: m.isMeshBasicMaterial && !m.map })) }; D.items.set(o, e); }
+        e.cl.forEach((m, i) => { const q = e.src[i]; if (q.skip) return;
+          if (m.isMeshBasicMaterial || !m.emissive) { m.transparent = true; m.opacity = q.o0 * (1 - a); }
+          else { if (q.c0) m.color.copy(q.c0).multiplyScalar(1 - a); m.emissive.copy(q.e0).multiplyScalar(1 - a).add(paper.clone().multiplyScalar(a * .8)); } });
+        o.material = e.clone; }); } }
 }

@@ -46,11 +46,14 @@ function build(p) {
     box.w = bw; box.h = H2;
     // a text label as the creator's picture draws it (2026-11-14): the look's tagLabel
     tagLabel(c, x0, y0, bw, H2, { grey, ref: Math.min(cd - 1, BH) });
+    // (creator 2026-11-25) hot 0 → 1: the pill fills coral and its word turns white: the step being said now
+    const hot = s && s.hot || 0;
+    if (hot > .01) { c.save(); c.globalAlpha = hot; rr(c, x0, y0, bw, H2, Math.min(Math.min(cd - 1, BH) * .22, bw / 2, H2 / 2)); c.fillStyle = P.signal; c.fill(); c.restore(); }
     let x = x0 + (bw - inner) / 2;
     // (review, scene 11) crop: only the first part of a wide logo (the Windows panes without the wordmark), so a tag reads like its neighbours: the mark, then the name in capitals
     if (hasLogo) { if (Number(p.crop) > 0) { c.save(); c.beginPath(); c.rect(x, (cd - LH) / 2 - 1, LW, LH + 2); c.clip(); logo(c, id, x, (cd - LH) / 2, LW / Number(p.crop), LH, grey ? P.inkFaint : undefined); c.restore(); } else logo(c, id, x, (cd - LH) / 2, LW, LH, grey ? P.inkFaint : undefined); x += LW + GAP; }
     if (id2) { logo(c, id2, x, (cd - LH) / 2, LW2, LH, grey ? P.inkFaint : undefined); x += LW2 + GAP; }
-    const ink2b = grey ? P.inkFaint : TAG_INK;
+    const ink2b = hot > .5 ? '#ffffff' : grey ? P.inkFaint : TAG_INK;
     if (many) { // a block of lines or bit rows: the first where a one-line tag has its word, the rest fading in below as the box grows
       many.forEach((ln, i) => { const a = i === mI ? 1 : Math.max(0, Math.min(1, (g0 - .45) / .5)); if (a <= 0) return;
         c.save(); c.globalAlpha = a; const yy = cd / 2 + (i - mI) * LHn;
@@ -70,7 +73,7 @@ function build(p) {
   };
   // a tag with a second line has a taller canvas (the line unit stays the d given), so its two full-size lines fit
   const dP = p.sub && !(Number(p.dl) > 0) ? d * 1.6 : d;
-  const body = ink(w, dP, draw, { ppu: 24, lit: false, flat: false, state: { grey: false, alt: false, grow: 0, lit: 0 } });
+  const body = ink(w, dP, draw, { ppu: 24, lit: false, flat: false, state: { grey: false, alt: false, grow: 0, lit: 0, hot: 0 } });
   body.material.depthTest = false; body.material.depthWrite = false; body.renderOrder = 41;
   body.rotation.x = Math.PI / 2;
   const face = new THREE.Group(); face.add(body); g.add(face);
@@ -124,5 +127,5 @@ function update(g, p, ch, x) {
   u.f = Math.max(0, Math.min(1, (k - .35) / .6));
   const q = (ch.grey ?? 0) > .5;
   if (u.l2) { u.l2.material.opacity = q ? .45 : 1; u.end.material.opacity = q ? .45 : 1; u.end.children.forEach(m => { m.material.opacity = q ? .45 : 1; }); }
-  reink(u.body, { grey: q, alt: Math.round(Math.max(0, Math.min(1, ch.alt ?? 0)) * 24) / 24, grow: Math.round(ease(Math.max(0, Math.min(1, ch.grow ?? 0))) * 16) / 16, lit: (ch.lit ?? 0) > .5 ? 1 : 0 });
+  reink(u.body, { grey: q, alt: Math.round(Math.max(0, Math.min(1, ch.alt ?? 0)) * 24) / 24, grow: Math.round(ease(Math.max(0, Math.min(1, ch.grow ?? 0))) * 16) / 16, lit: (ch.lit ?? 0) > .5 ? 1 : 0, hot: Math.round(ease(Math.max(0, Math.min(1, ch.hot ?? 0))) * 16) / 16 });
 }

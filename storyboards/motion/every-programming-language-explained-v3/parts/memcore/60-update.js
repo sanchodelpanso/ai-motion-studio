@@ -50,14 +50,14 @@ function update(g, p, ch, x) {
   const L = Math.min(2, Math.floor(step / 6)), s = step - 6 * L, run = step > .001;
   let pc = '', pcHot = false, act = -1, actCol = null, mark = false, irBits = '', irRed = -1, fields = [], fRed = -1, op = -1, hot = null, regHot = -1, src = -1;
   let r1 = '', val = '41', bits13 = __m41, flip = false, pulse = false, done = Math.min(3, Math.floor((step + 1e-6) / 6)), dRings = null;
-  let tok = null, sig = null, dots = null, litA = false, litD = false, wR = 0, wA = 0;
+  let ctok = null, btok = null, tok = null, sig = null, dots = null, litA = false, litD = false, wR = 0, wA = 0;
   // (comments 260, 261) nothing lit or ringed comes or goes in one frame: each ring has an alpha on the step channel (ra),
   // the register's cells fill left to right as the signal reaches it (irFill), and every ride lands before its step ends,
   // its lit path then fading out (the 4th field of a light) over the step's last stretch
   let ra = null, irFill = null, irPrev = null, opA = 1, swA = 0;
   const lights = [], trains = [];
   const ride = (T, R, k, pool, fade) => { const S = __mSeg(T), at = __mFind(T, S, __mC(k) * S.L); lights.push([pool, R, at, fade ?? 1]); return at.p; };
-  const quiet = () => { opA = 1; swA = 0; act = -1; mark = false; fields = []; op = -1; hot = null; regHot = -1; src = -1; irBits = ''; tok = null; sig = null; dots = null; lights.length = 0; trains.length = 0; litA = litD = false; wR = 0; pcHot = false; ra = null; irFill = null; };
+  const quiet = () => { ctok = btok = null; opA = 1; swA = 0; act = -1; mark = false; fields = []; op = -1; hot = null; regHot = -1; src = -1; irBits = ''; tok = null; sig = null; dots = null; lights.length = 0; trains.length = 0; litA = litD = false; wR = 0; pcHot = false; ra = null; irFill = null; };
   if (run) {
     const W = (a, b) => __mW(s, a, b), up = (a, b) => W(a, b), dn = (a, b) => 1 - W(a, b);
     ra = { pc: 0, ir: 0, dec: 0, src: 0, reg: 0, act: 1, mark: 0 };
@@ -72,7 +72,7 @@ function update(g, p, ch, x) {
       // the counter's address rides the address bus and the rail to its row; the row rings as it lands
       pcHot = true; act = s > .78 ? L : -1; ra.pc = (L === 0 ? up(0, .2) : 1) * dn(.8, 1);
       // the request leaves the counter's card from its edge, never over its digits
-      if (s > .02) sig = ride(__mPCT(L).slice(1), __mPCR(L).slice(1), __mE(W(0, .8)), U.trA, dn(.8, 1));
+      if (s > .02) { sig = ride(__mPCT(L).slice(1), __mPCR(L).slice(1), __mE(W(0, .8)), U.trA, dn(.8, 1)); ctok = { v: __mHEX(L), at: sig, k: W(0, .8) }; }
       if (L > 0) { regHot = 1; ra.reg = dn(.02, .25); }   // between two laps the last result is still ringed, then eases off
     }
     if (s >= 1) irBits = __mBITS[L];
@@ -85,6 +85,7 @@ function update(g, p, ch, x) {
       hot = 'ir'; ra.ir = up(1, 1.2) * dn(1.78, 2); dots = { k: s - 1, bits: __mBITS[L], from: L };
       irFill = [0, 1, 2, 3, 4, 5, 6, 7].map(j => W(1.6 + j * .042, 1.66 + j * .042));
       ride(__mDOTT(0, L), __mDOTR(L), __mE(W(1, 1.7)), U.trD, dn(1.72, 2));
+      btok = { v: __mBITS[L], at: __mPoly(__mDOTT(4, L))(__mE(W(1, 1.7))), k: W(1, 1.7) };
     }
     // (comment 655) the decoder's three tapes slide as the register's cells fill (s 1.6 – 1.95), so each field always equals its cells
     // (comment 659) then the first two cells, the switches, send a pulse to the opcode row they select; the ring arrives along it
@@ -94,8 +95,8 @@ function update(g, p, ch, x) {
     else if (s >= 1.6) { hot = 'dec'; ra.dec = up(1.62, 1.82); swA = up(1.9, 2.05); }
     if (L === 0) {
       // LOAD: 0x0D rides down to DATA, row 0x0D rings; 41 rides up the rail and the data bus into R1
-      if (s >= 3 && s < 4) { wA = 1; wR = up(3, 3.2); mark = s > 3.78; ra.mark = up(3.78, 3.98); sig = ride(__mADT(13), __mPCR(13), __mE(W(3, 3.8)), U.trA, dn(3.8, 4)); }
-      if (s >= 4 && s < 5) { wR = dn(4.75, 5); mark = true; ra.mark = 1; tok = { v: '41', at: ride(__mVALT, __mVALR, __mE(W(4, 4.75)), U.trD, dn(4.75, 5)) }; if (s > 4.74) { r1 = '41'; regHot = 1; ra.reg = up(4.74, 4.94); } }
+      if (s >= 3 && s < 4) { wA = 1; wR = up(3, 3.2); mark = s > 3.78; ra.mark = up(3.78, 3.98); sig = ride(__mADT(13), __mPCR(13), __mE(W(3, 3.8)), U.trA, dn(3.8, 4)); ctok = { v: '0x0D', at: sig, k: W(3, 3.8) }; }
+      if (s >= 4 && s < 5) { wR = dn(4.75, 5); mark = true; ra.mark = 1; tok = { v: '41', at: ride(__mVALT, __mVALR, __mE(W(4, 4.75)), U.trD, dn(4.75, 5)) }; ctok = { v: '41', at: tok.at, k: W(4, 4.75) }; if (s > 4.74) { r1 = '41'; regHot = 1; ra.reg = up(4.74, 4.94); } }
       if (s >= 5) { r1 = '41'; regHot = 1; ra.reg = 1; mark = true; ra.mark = dn(5, 5.3); }
     } else if (L === 1) {
       // ADD: R1 keeps 41 while its cells run into A and the instruction's 1 runs into B; 42's cells run back from RESULT
@@ -106,8 +107,8 @@ function update(g, p, ch, x) {
     } else {
       // STORE: 0x0D rides down to DATA; 42 rides out of R1, along the data bus and down the rail into row 0x0D
       r1 = '42';
-      if (s >= 3 && s < 4) { wA = 1; wR = up(3, 3.2) * dn(3.75, 4); mark = s > 3.78; ra.mark = up(3.78, 3.98); regHot = 1; ra.reg = up(3, 3.2); sig = ride(__mADT(13), __mPCR(13), __mE(W(3, 3.8)), U.trA, dn(3.8, 4)); }
-      if (s >= 4 && s < 5) { mark = true; ra.mark = 1; regHot = 1; ra.reg = dn(4.05, 4.3); tok = { v: '42', at: ride(__mVALT.slice().reverse(), __mVALR.slice().reverse(), __mE(W(4, 4.75)), U.trD, dn(4.75, 5)) }; if (s > 4.74) { val = '42'; bits13 = __m42; flip = true; pulse = true; } }
+      if (s >= 3 && s < 4) { wA = 1; wR = up(3, 3.2) * dn(3.75, 4); mark = s > 3.78; ra.mark = up(3.78, 3.98); regHot = 1; ra.reg = up(3, 3.2); sig = ride(__mADT(13), __mPCR(13), __mE(W(3, 3.8)), U.trA, dn(3.8, 4)); ctok = { v: '0x0D', at: sig, k: W(3, 3.8) }; }
+      if (s >= 4 && s < 5) { mark = true; ra.mark = 1; regHot = 1; ra.reg = dn(4.05, 4.3); tok = { v: '42', at: ride(__mVALT.slice().reverse(), __mVALR.slice().reverse(), __mE(W(4, 4.75)), U.trD, dn(4.75, 5)) }; ctok = { v: '42', at: tok.at, k: W(4, 4.75) }; if (s > 4.74) { val = '42'; bits13 = __m42; flip = true; pulse = true; } }
       // the landing stays marked by the row's light outline (comment 262), easing off as the lap ends
       if (s >= 5) { val = '42'; bits13 = __m42; flip = true; pulse = true; mark = true; ra.mark = dn(5.6, 6); }
     }
@@ -219,14 +220,16 @@ function update(g, p, ch, x) {
   reink(U.dtop, { mark, markA: ra ? qa(ra.mark) : 1, val, pulse, rings: dRings, base: 12, addr: Math.round(__mC(v('addr')) * 170) / 170 });
   reink(U.cutop, ra ? { src, red: fRed, a: { pc: pcHot ? qa(ra.pc) : 0, ir: qa(ra.ir), dec: qa(ra.dec), src: qa(ra.src), sw: qa(swA) } } : { hot: pcHot ? 'pc' : hot, src, red: fRed, ophi: qa(ophi) });
   // (scene 12) r1hi: R1, the register holding your like (42), outlined while it needs a place to stay
-  { const r1hi = v('r1hi'); reink(U.rtop, r1hi > .01 && regHot < 0 ? { hot: 1, a: qa(r1hi) } : { hot: regHot, a: ra ? qa(ra.reg) : 1 }); }
+  { const r1hi = v('r1hi'), id = qa(v('idle')); reink(U.rtop, r1hi > .01 && regHot < 0 ? { hot: 1, a: qa(r1hi), idle: id } : { hot: regHot, a: ra ? qa(ra.reg) : 1, idle: id }); }
   // the values on their pockets' tapes: a live value white with black ink, an idle register dark; a change slides the tape
   reink(U.pk.pc, { v: pc || '', prev: pcPrev, k: pcK, paper: true, size: (pc || '').length > 4 ? 20 : 27 });
   // (comment 470) a decoder field is a live white tape only while it holds a value: empty, it is a dark idle tape, as cpu2's
   for (let k = 0; k < 3; k++) { const fv = (fields || [])[k] || '', fp = (fieldsPrev || [])[k] ?? '', fk = (fieldsK || [])[k] || 0;
     reink(U.pk['f' + k], { v: fv, prev: fp, k: fk, paper: !!(fv || (fp && fk > 0 && fk < 1)), size: 20, col: fRed === k ? K.RED : null }); }
-  reink(U.pk.op, { op: ophi > .5 ? 1 : op, opA: qa(opA) });
-  for (let i = 0; i < 4; i++) reink(U.pk['r' + i], i === 1 ? { v: r1 || '0', prev: r1Prev, k: r1K, paper: true, size: 22 } : { v: '0', size: 22, face: K.OFFP, col: '#9ba0a8' });
+  reink(U.pk.op, { op: ophi > .5 ? 1 : op, opA: qa(opA), idle: qa(v('idle')) });
+  // (creator 2026-11-25) R1 is a live white tape only once a value has landed in it; idle (R0, R2, R3) sink into the panel
+  const idle = __mC(v('idle'));
+  for (let i = 0; i < 4; i++) reink(U.pk['r' + i], i === 1 ? { v: r1 || '0', prev: r1Prev, k: r1K, paper: !!(r1 || r1Prev), size: 22, ...(r1 || r1Prev ? {} : { face: K.OFFP, col: '#9ba0a8' }) } : { v: '0', size: 22, face: __mMix(K.OFFP, '#2a2c30', idle * .8), col: __mMix('#9ba0a8', '#2a2c30', idle * .8) });
   // ── the rows' cells: LOAD's cell the pencil slipped on turns over (scene 6), row 0x01 written cell by cell (scenes 6, 7) ──
   for (let i = 0; i < __mN; i++) {
     const row = U.mcells[i]; if (!row) continue;
@@ -372,6 +375,12 @@ function update(g, p, ch, x) {
   // (comments 236, 237) nothing that carries data flies: no cards, no dots; data travels as signals lit along the paths,
   // and the value shows where it lands (a card flipping, a row ringed)
   U.tok.visible = false; U.sig.visible = false; void tok; void sig;
+  // (creator 2026-11-25, carry over 0.5) what travels is named as it rides: the address, the row's eight cells, the value,
+  // each a small cream tag floating just above the lit signal, growing as it leaves and gone as it lands
+  { const on = v('carry') > .5 && openAll, sc = (k) => __mE(__mC(k / .12)) * (1 - __mW(k, .9, 1));
+    U.tok.visible = false; U.tokB.visible = false;
+    if (on && ctok && ctok.at && sc(ctok.k) > .02) { U.tok.visible = true; U.tok.position.set(ctok.at[0], ctok.at[1] + 8, ctok.at[2]); U.tok.scale.setScalar(1.25 * sc(ctok.k)); reink(U.tokTop, ctok.v); }
+    if (on && btok && btok.at && sc(btok.k) > .02) { U.tokB.visible = true; U.tokB.position.set(btok.at[0], btok.at[1] + 8, btok.at[2]); U.tokB.scale.setScalar(1.25 * sc(btok.k)); reink(U.tokBTop, btok.v); } }
   // ── the list: its cells (rows after 0x82 slide two places down as two rows are inserted), its band, its addresses ──
   // (comment 309) lifted off as a wave: each row of the list rises and shrinks away, the last row first and row 0x04 last,
   // while the plate's end slides up smoothly behind them (mf above shrinks with lift); never all at once
@@ -481,6 +490,8 @@ function update(g, p, ch, x) {
   void head;
   // (creator 974) wireframe the parts not in play: gmem the memory, gcu the control unit (counter, register, decoder),
   // grg the registers, gbus the buses on the paper, gbase the CPU's board under them (each 0 → 1)
+  // (creator 2026-11-25) mdim / cdim: the chip not in play fades toward the paper
+  __mDim(U.mem, v('mdim')); __mDim(U.cpu, v('cdim'));
   wireframe(U.mem, __mC(v('gmem')), .6); wireframe(U.cuG, __mC(v('gcu')), .6); wireframe(U.rgG, __mC(v('grg')), .6);
   wireframe(U.buses, __mC(v('gbus')), .6);
   { const k = __mC(v('gbase')); for (const o of U.cpu.children) if (o !== U.cuG && o !== U.rgG) wireframe(o, k, .6); }

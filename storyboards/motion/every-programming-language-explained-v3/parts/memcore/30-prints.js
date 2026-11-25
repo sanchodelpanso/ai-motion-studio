@@ -105,10 +105,14 @@ function __mRGPockets() { return [0, 1, 2, 3].map(i => ({ key: 'r' + i, x: 62, y
 // what a signal reaches; the values are on their pockets' floors ──
 function __mCUDraw(c, W, H, s) {
   const K = __mK, P = Object.fromEntries(__mCUPockets().map(p => [p.key, p])); s = s || {};
-  txt(c, 'COUNTER', 15, 21, __mNAME, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .05 });
+  // (creator 2026-11-25) the names are the narration's words: PROGRAM COUNTER over its box in two lines, INSTRUCTION over
+  // its cells, a thin divider between the two so they never read as one phrase
+  txt(c, 'PROGRAM', 15, 12, 20, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .05 });
+  txt(c, 'COUNTER', 15, 32, 20, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .05 });
+  c.fillStyle = 'rgba(239,236,228,.35)'; c.fillRect(137.5, 6, 2, 104);
   const a0 = s.a || {}, ra = s.a || null, pcA = ra ? ra.pc : s.hot === 'pc' ? 1 : 0, irA = ra ? ra.ir : s.hot === 'ir' ? 1 : 0, decA = ra ? ra.dec : s.hot === 'dec' ? 1 : 0, srcA = ra ? ra.src : 1;
   __mFade(c, pcA, () => zoneRing(c, P.pc.x, P.pc.y, P.pc.w, P.pc.h, P.pc.r, 3));
-  txt(c, 'INSTRUCTION REGISTER', 148, 21, __mNAME, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .02 });
+  txt(c, 'INSTRUCTION', 148, 21, __mNAME, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .02 });
   // (comment 659) the register's first two cells, the opcode: ringed as the pulse leaves them for the opcode table
   if (a0.sw) __mFade(c, a0.sw, () => zoneRing(c, 150, 65, 62, 30, 6, 2));
   // the register's dark pane is a block under its cells; the print only rings it
@@ -135,12 +139,16 @@ function __mOpDraw(c, W, H, s) {
     if (on) __mFade(c, s.opA == null ? 1 : s.opA, () => zoneRing(c, 5, y - 14, W - 10, 28, 5));
     for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(12 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFFP; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.28)'; c.stroke(); }
     txt(c, w, 54, y + 1, 19, { font: 'cond', weight: 800, col: on ? K.LT : '#b9bec6', base: 'middle', track: .06 });
+    // (creator 2026-11-25) idle: an opcode this program never uses (JUMP) sinks into the panel
+    if (w === 'JUMP' && (s.idle || 0) > .01) { c.save(); c.globalAlpha = .78 * s.idle; c.fillStyle = '#2a2c30'; c.fillRect(6, y - 15, W - 12, 30); c.restore(); }
   });
 }
 function __mRegDraw(c, W, H, s) {
   const K = __mK; s = s || {};
   __mRGPockets().forEach((q, i) => {
-    txt(c, 'R' + i, 30, q.y + q.h / 2 + 1, __mNAME, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle' });
+    // (creator 2026-11-25) idle: the registers this program never uses (R0, R2, R3) sink into the panel
+    const dim = i !== 1 ? (s.idle || 0) * .78 : 0;
+    txt(c, 'R' + i, 30, q.y + q.h / 2 + 1, __mNAME, { font: 'cond', weight: 800, col: dim > .01 ? __mMix(K.LT, '#2a2c30', dim) : K.LT, align: 'center', base: 'middle' });
     if (s.hot === i) __mFade(c, s.a, () => zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3));
   });
 }
@@ -153,10 +161,11 @@ function __mCPUDraw(c, W, H) {
 // the buses' names on the paper, each just below its bus and right of the rail, never under a wire (comments 203, 204)
 function __mPaperDraw(c) {
   const K = __mK;
-  txt(c, 'ADDRESS', 22, 58, __mNAME, { font: 'cond', weight: 800, col: P.ink, base: 'middle', track: .02 });
-  txt(c, 'DATA', 22, 226, __mNAME, { font: 'cond', weight: 800, col: P.ink, base: 'middle', track: .02 });
+  txt(c, 'ADDRESS', 16, 58, 19, { font: 'cond', weight: 800, col: P.ink, base: 'middle', track: .02 });
+  txt(c, 'DATA', 16, 226, 19, { font: 'cond', weight: 800, col: P.ink, base: 'middle', track: .02 });
 }
-function __mTokDraw(c, W, H, s) { if (s) { flatCard(c, 2, 2, W - 4, H - 4); txt(c, s, W / 2, H / 2 + 1, s.length > 3 ? 25 : 32, { font: 'cond', weight: 800, col: P.board, align: 'center', base: 'middle' }); } }
+function __mTokDraw(c, W, H, s) { if (s && /^[01]{8}$/.test(s)) { flatCard(c, 2, 2, W - 4, H - 4); const cw = (W - 20) / 8; for (let j = 0; j < 8; j++) { c.beginPath(); c.roundRect(10 + j * cw + 1.5, H * .25, cw - 3, H * .5, 2.5); c.fillStyle = s[j] === '1' ? __mK.ON : __mK.OFF; c.fill(); } return; }
+  if (s) { flatCard(c, 2, 2, W - 4, H - 4); txt(c, s, W / 2, H / 2 + 1, s.length > 3 ? 25 : 32, { font: 'cond', weight: 800, col: P.board, align: 'center', base: 'middle' }); } }
 // the list's addresses below row 0x0B, one strip of 30 rows (scene 8, comment 274: never recoloured): as two rows go in at
 // 0x80 (ik), the old rows' numbers ride down two places with their cells, the new rows' numbers come in with them (nk),
 // then (rp) each moved number ticks on by two, one after another down the column, as a tape slides: old out below, new in

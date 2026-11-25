@@ -1,7 +1,7 @@
 {
  "$name": "in-memory@silent",
  "scene": "in-memory",
- "length": 47.243,
+ "length": 57.79,
  "dim": "3d",
  "look": {
   "tune": {
@@ -443,12 +443,12 @@
    "about": "FETCH (creator, 2026-11-19: fetch, do, next shown): names the counter's address riding to its row and the row coming back into the instruction register",
    "params": {
     "word": "Fetch",
-    "w": 180,
-    "d": 64,
+    "w": 170,
+    "d": 56,
     "to": []
    },
    "at": {
-    "x": 1070,
+    "x": 1010,
     "y": 12,
     "z": 540
    }
@@ -458,13 +458,13 @@
    "type": "callout",
    "about": "DO: names the ALU doing what the switches say",
    "params": {
-    "word": "Do",
-    "w": 126,
-    "d": 64,
+    "word": "Execute",
+    "w": 220,
+    "d": 56,
     "to": []
    },
    "at": {
-    "x": 1240,
+    "x": 1200,
     "y": 12,
     "z": 540
    }
@@ -474,13 +474,13 @@
    "type": "callout",
    "about": "NEXT: names the counter stepping on to the next row",
    "params": {
-    "word": "Next",
-    "w": 156,
-    "d": 64,
+    "word": "Increment",
+    "w": 260,
+    "d": 56,
     "to": []
    },
    "at": {
-    "x": 1400,
+    "x": 1410,
     "y": 12,
     "z": 540
    }

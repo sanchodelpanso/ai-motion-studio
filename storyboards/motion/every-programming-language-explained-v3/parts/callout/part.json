@@ -66,12 +66,12 @@
   "rows": {
    "kind": "list",
    "default": [],
-   "about": "(comment 452) the lines of code the box grows to as grow goes 0 \u2192 1; at1 is the one shown alone (the word is not drawn then)"
+   "about": "(comment 452) the lines of code the box grows to as grow goes 0 → 1; at1 is the one shown alone (the word is not drawn then)"
   },
   "cells": {
    "kind": "list",
    "default": [],
-   "about": "(comment 451) bit rows ('11010001') drawn as cells instead of the word: the row at1 alone, the rest as grow goes 0 \u2192 1"
+   "about": "(comment 451) bit rows ('11010001') drawn as cells instead of the word: the row at1 alone, the rest as grow goes 0 → 1"
   },
   "runBack": {
    "kind": "bool",
@@ -108,7 +108,7 @@
   "on": {
    "kind": "number",
    "default": 1,
-   "about": "switched on, 0 \u2192 1"
+   "about": "switched on, 0 → 1"
   },
   "grey": {
    "kind": "number",
@@ -123,7 +123,7 @@
   "grow": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the box grows to show rows / cells"
+   "about": "0 → 1 the box grows to show rows / cells"
   },
   "lit": {
    "kind": "number",
@@ -133,12 +133,17 @@
   "run": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 a coral signal runs along the leader (box to ring; runBack: ring to box)"
+   "about": "0 → 1 a coral signal runs along the leader (box to ring; runBack: ring to box)"
   },
   "dy": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the box moves down by dyPx frame px, its ring staying on the part"
+   "about": "0 → 1 the box moves down by dyPx frame px, its ring staying on the part"
+  },
+  "hot": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(creator 2026-11-25) 0 → 1 the pill fills coral, its word white: the step being said now"
   }
  },
  "code": {

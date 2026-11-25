@@ -125,3 +125,22 @@ function __mArcFade(A, a) {
   if (a >= .999) return; A.fc = A.fc || {};
   for (const m of [...A.pool, A.hd]) { const b = m.material; if (b.userData && b.userData.fadeOf) continue; let f = A.fc[b.uuid]; if (!f) { f = b.clone(); f.transparent = true; f.depthWrite = false; f.userData = { fadeOf: b.uuid }; A.fc[b.uuid] = f; } f.opacity = Math.max(0, a); m.material = f; }
 }
+
+// (creator 2026-11-25) a chip not in play fades toward the paper, k 0 → 1 (at 1 about 70% of the way): its lit materials are
+// swapped for darkened copies glowing faintly in the paper's colour, its prints (unlit) thinned; glows and signals are left
+// alone. A material the update swapped in since (a cell turning on) gets its own copy.
+function __mDim(g, k) {
+  k = __mC(k || 0); const U = g.userData || (g.userData = {}), D = U.__dim || (U.__dim = { items: new Map(), on: false });
+  if (k < .002) { if (D.on) { for (const [o, e] of D.items) if (o.material === e.clone) o.material = e.orig; D.on = false; } return; }
+  D.on = true; const a = .7 * __mE(k), paper = U.__dimP || (U.__dimP = new THREE.Color(P.paper));
+  g.traverse(o => {
+    if (!o.isMesh || !o.material || o.userData.wfLine) return;
+    let e = D.items.get(o); const cur = o.material, arr = Array.isArray(cur), ms = arr ? cur : [cur];
+    if (!arr && cur.isMeshBasicMaterial && !cur.map) return;
+    if (!e || (cur !== e.clone && cur !== e.orig)) { const cl = ms.map(m => m.clone()); e = { orig: cur, clone: arr ? cl : cl[0], cl, src: ms.map(m => ({ c0: m.color ? m.color.clone() : null, e0: m.emissive ? m.emissive.clone() : null, o0: m.opacity ?? 1, skip: m.isMeshBasicMaterial && !m.map })) }; D.items.set(o, e); }
+    e.cl.forEach((m, i) => { const q = e.src[i]; if (q.skip) return;
+      if (m.isMeshBasicMaterial || !m.emissive) { m.transparent = true; m.opacity = q.o0 * (1 - a); }
+      else { if (q.c0) m.color.copy(q.c0).multiplyScalar(1 - a); m.emissive.copy(q.e0).multiplyScalar(1 - a).add(paper.clone().multiplyScalar(a * .8)); } });
+    o.material = e.clone;
+  });
+}
