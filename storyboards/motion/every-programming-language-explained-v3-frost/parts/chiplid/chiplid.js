@@ -5,7 +5,7 @@
 // when lit; the on-switch coral #ec6240 by default, a core glowing inside the dark glass pad).
 // channels: shut 0 → 1 the package comes down from above and settles over what is under it; busy 0 → 1 its busy lamp
 // glows; cores 0 → n how many core lamps are lit (in order; a fraction fades the next one in).
-const __clK = { PKG: P.boardSide, PKGS: P.boardSide, ENG: P.memorySide, ENGD: P.chalkSoft, LAMP: P.ink, LED: P.signal };
+const __clK = { PKG: '#e9ecef', PKGS: '#cfd4da', /* (frosted try) */ ENG: P.memorySide, ENGD: P.chalkSoft, LAMP: P.ink, LED: P.signal };
 function __clC(v) { return Math.max(0, Math.min(1, v)); }
 function __clE(k) { const t = __clC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function build(p) {

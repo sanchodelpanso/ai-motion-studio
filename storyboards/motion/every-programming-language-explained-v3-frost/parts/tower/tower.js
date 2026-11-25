@@ -10,9 +10,9 @@
 const __tL = 168, __tW = 90;
 // (comment 297) the C / C++ / Rust floor a muted brick, never the accent's hue: the coral ring is the only coral on it
 const __tFLOORS = [
-  { y: 4, h: 22, kind: 'solid', col: '#2b2e33', side: P.xline, names: ['MACHINE CODE'], ink: '#f2f3f5' },
-  { y: 32, h: 10, kind: 'solid', col: '#545d64', side: '#454c53', names: ['ASSEMBLY'], ink: '#f2f3f5', w: 78, l: 150 },
-  { y: 48, h: 18, kind: 'row', col: '#8b929a', side: '#6f767e', names: ['C', 'C++', 'RUST'], ink: '#ffffff', w: 84 },
+  { y: 4, h: 22, kind: 'solid', col: '#eef0f2', side: '#cdd2d8', names: ['MACHINE CODE'], ink: '#2b2e33' },
+  { y: 32, h: 10, kind: 'solid', col: '#e2e5e9', side: '#c6ccd3', names: ['ASSEMBLY'], ink: '#2b2e33', w: 78, l: 150 },
+  { y: 48, h: 18, kind: 'row', col: '#d3d8de', side: '#b7bdc5', names: ['C', 'C++', 'RUST'], ink: '#2b2e33', w: 84 },
   { y: 74, h: 10, kind: 'glass', names: ['MANAGED'] },
   { y: 92, h: 10, kind: 'glass', names: ['JS / TS'] },
   { y: 110, h: 10, kind: 'glass', names: ['PYTHON'] },

@@ -4,7 +4,7 @@
 // channels: on 0 → 1; stamp 0 → 1 the cells drop in; speed 0 → 1 the needle swings from SLOW to FAST.
 // (2026-11-16) feed 0 → 1 a gold trace draws on the paper from the hot line (param feed) to the strip and a signal runs
 // it in; runs (number) each whole run a pulse passes through the cells. MACHINE CODE now sits above the strip.
-const __jtK = { INK: P.ink, SOFT: P.inkSoft, ON: P.blue, OFF: '#060607', PANE: P.caseSide, LED: P.signal, DIAL: P.card, DIALS: P.paperEdge };
+const __jtK = { INK: P.ink, SOFT: P.inkSoft, ON: P.blue, OFF: '#bfc5cc', PANE: P.caseSide, LED: P.signal, DIAL: P.card, DIALS: P.paperEdge };
 function __jtC(v) { return Math.max(0, Math.min(1, v)); }
 function __jtE(k) { const t = __jtC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function build(p) {

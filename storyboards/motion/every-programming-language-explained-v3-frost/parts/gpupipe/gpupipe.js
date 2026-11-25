@@ -8,7 +8,7 @@
 // params: cols, rows, pitch (the display's grid, so the screens match it), tap [u, v] and size (the thumb, as the display's).
 // channels: cards 0 → 4 the stations draw out in turn (4: the arrow and title over the display); s1, s2, s3, s4 0 → 1 each
 // station's work (s4: the light runs along the last arrow into the display).
-const __gpK = { PANE: P.ink, PANES: P.boardSide, OFF: P.trace, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, W: '#f2f1ee', CELL: P.memorySide };
+const __gpK = { PANE: '#eceef1', PANES: '#cfd4da', OFF: '#d5d9de', /* (frosted try) */ INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, W: '#f2f1ee', CELL: P.memorySide };
 const __gpHand = [[-.22, -.02], [-.06, -.12], [0, -.40], [.06, -.50], [.16, -.46], [.18, -.32], [.13, -.10], [.42, -.10], [.50, -.03], [.46, .08], [.48, .19], [.44, .31], [.40, .45], [.30, .50], [-.22, .50]];
 const __gpCuff = [[-.50, -.04], [-.30, -.04], [-.30, .50], [-.50, .50]];
 const __gpFanC = [.12, .18];

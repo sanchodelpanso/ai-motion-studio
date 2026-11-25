@@ -7,14 +7,14 @@
 // lift 0 → 1 (review, scene 12) the page's free corner lifts, held: the function is about to return and the page, with the
 // value on it, to go; proj 0 → 1 two thin projection lines draw from the pad's right edge to the memory's rows it stands for
 // (params proj: [[x, y, z], [x, y, z]] from the node, where they end on the memory), as the locker wall's do.
-const __spK = { PAD: P.paperHi, PADS: P.paperEdge, BIND: P.ink, LT: P.memoryInk, INK: P.ink, SOFT: P.inkSoft, BOX: P.crease, ORA: P.signal };
+const __spK = { PAD: P.paperHi, PADS: P.paperEdge, BIND: P.ink, LT: P.memoryInk, INK: P.ink, SOFT: P.inkSoft, BOX: '#e9ecef', ORA: P.signal };
 const __spW = 190, __spD = 220;
 function __spC(v) { return Math.max(0, Math.min(1, v)); }
 function __spE(k) { const t = __spC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function build(p) {
   const g = new THREE.Group(), U = {}, slots = (Array.isArray(p.slots) && p.slots.length ? p.slots : [['count', '42']]).map(s => s.map(String));
   g.add(rbox(__spW, 10, __spD, __spK.PAD, { r: 3, side: __spK.PADS }));
-  const bind = rbox(__spW + 6, 14, 30, __spK.BIND, { r: 4, side: P.board }); bind.position.z = -__spD / 2 + 12; g.add(bind);
+  const bind = rbox(__spW + 6, 14, 30, '#e9ecef', { r: 4, side: '#cfd4da' }); /* (frosted try) */ bind.position.z = -__spD / 2 + 12; g.add(bind);
   const bt = ink(__spW, 26, (c, W, H) => txt(c, 'SCRATCHPAD', W / 2, H / 2 + 1, 13, { font: 'cond', weight: 800, col: __spK.LT, align: 'center', base: 'middle', track: .24 }), { ppu: 8, lit: false, state: 1 });
   bt.position.set(0, 14.2, -__spD / 2 + 12); bt.material.depthWrite = false; g.add(bt);
   // the page: slots of name and box

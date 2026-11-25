@@ -18,7 +18,7 @@
 // planner chooses (scan struck, index green); hops 0 → 3 the dot hops the tree; link 0 → 1 the lit path from the leaf
 // to row 942; lock 0 → 1 the padlock grows and shuts; wait 0 → 1 the two likes arrive at it; pass 0 → 2 they go through
 // in turn (the shackle lifting for each); done 0 → 1 TAPS 2 · LIKES +2.
-const __stK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, WARM: '#ffe2cc', GRN: P.right, RED: P.wrong, ROW: P.paperHi, GREY: '#868b92', BLK: P.ink, BLKS: P.board, LT: P.memoryInk, SIGN: P.card };
+const __stK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, WARM: '#ffe2cc', GRN: P.right, RED: P.wrong, ROW: P.paperHi, GREY: '#868b92', BLK: '#eceef1', BLKS: '#cfd4da', /* (frosted try) */ LT: P.memoryInk, SIGN: P.card };
 const __stW = 440, __stD = 380, __stRH = 28;
 const __stROWS = [['1', 'Cats vs. Cucumbers', '9,812'], ['2', 'How to Fold a Shirt', '3,104'], ['3', 'Lo-fi Beats to Code To', '88,321'], ['⋮', '', ''], ['941', 'The Moon, Up Close', '12,007'], ['942', 'Every Programming Language…', '*'], ['943', 'Tiny Desk: The Basement', '5,566'], ['⋮', '', ''], ['800,000,000', 'Rain on a Tin Roof', '77']];
 const __stMINE = 5;

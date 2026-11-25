@@ -9,7 +9,7 @@
 // traces on the paper draw out (the input from `from`, the output to `to`); read 0 → 1 the call rides in and lands on
 // CALL; check 0 → 1 the rides to the rules and their ticks, one after the other; unfold 0 → 1 the ride to AS C and its
 // tape (CALL and CHECK go idle); out 0 → 1 the plain C rides out along the output to the C card.
-const __vsK = { LT: P.memoryInk, LTS: P.siliconTop, LED: P.signal, GRN: P.right, PAPER: P.glass, TAPE: P.ink };
+const __vsK = { LT: P.memoryInk, LTS: P.siliconTop, LED: P.signal, GRN: P.right, PAPER: P.glass, TAPE: '#dde1e6' };
 const __vsW = 460, __vsD = 200, __vsPW = 430, __vsPD = 180, __vsTOP = 20.1;
 const __vsU = (u) => -__vsPW / 2 + 2 + u, __vsV = (v) => -__vsPD / 2 + 2 + v;
 // pockets in print units: CALL, the two rules and their ticks, AS C
@@ -104,7 +104,7 @@ function build(p) {
   const body = new THREE.Group(); g.add(body); U.body = body;
   body.add(pcbBoard(__vsW, 8, __vsD, { r: 10, tile: 200, notches: [[80, 1, 7], [-120, -1, 7]] }));
   const pockets = [{ key: 'call', ...__vsCALL, r: 7 }, ...__vsRULES.flatMap((r, i) => [{ key: 'r' + i, x: r.x, y: r.y, w: r.w, h: r.h, r: 7 }, { key: 'k' + i, ...__vsTICK(r), r: 6 }]), { key: 'asc', ...__vsASC, r: 7 }];
-  const panel = pocketBox(__vsPW, 12, __vsPD, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets }); panel.position.y = 8; body.add(panel);
+  const panel = pocketBox(__vsPW, 12, __vsPD, '#eceef1', { r: 6, side: '#cfd4da', floor: '#dde1e6', depth: 5, inset: 2, pockets }); /* (frosted try) */ panel.position.y = 8; body.add(panel);
   U.pk = {}; for (const q of pockets) U.pk[q.key] = pocketInk(panel, q, q.key[0] === 'k' ? __vsTick : __vsTape, { gap: 3 });
   const top = ink(__vsPW - 4, __vsPD - 4, __vsTop, { ppu: 8, lit: false, state: 1 }); top.position.y = 8 + 12 + .2; top.material.depthWrite = false; body.add(top);
   // the reading edge (left) and the writing edge (right): gold contact strips, as the compiler's

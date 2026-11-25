@@ -20,7 +20,7 @@
 // (comment 678) tok: the card's tokens ringed one at a time on their words (0 likes, 1 =, 2 likes, 3 +, 4 1; -1 and 5 none; a
 // fraction crossfades two rings); val 0 → 1 a watch row under the line shows the like's value; vk 0 → 1 it moves 41 → 42 (a tape: the
 // old value out below, the new in from above). (comment 677) xhi 0 → 1 the X86 bank's second (ADD) row ringed by a thin light outline.
-const __kK = { LT: P.memoryInk, LTS: '#8a9098', ON: P.blue, OFF: '#060607', LED: P.signal, INK: P.ink, PAPER: '#e0dfdb', TAPE: P.ink, PANE: P.caseSide };
+const __kK = { LT: P.memoryInk, LTS: '#8a9098', ON: P.blue, OFF: '#bfc5cc' /* (frosted try) */, LED: P.signal, INK: P.ink, PAPER: '#e0dfdb', TAPE: '#dde1e6', PANE: P.caseSide };
 const __kW = 780, __kD = 220, __kPW = 740, __kPD = 200, __kTOP = 20.1;
 const __kU = (u) => -__kPW / 2 + 2 + u, __kV = (v) => -__kPD / 2 + 2 + v;   // panel print units → the node's x, z
 // the tree's pockets, print units: [piece, centre u, centre v, width]; the entry runs along v 63 into the root's left side
@@ -165,11 +165,11 @@ function build(p) {
   body.add(pcbBoard(__kW, 8, __kD, { r: 10, tile: 220, notches: [[120, 1, 7], [-250, -1, 7]] }));
   const pockets = [...__kTREE.map(([, u, v, w], i) => ({ key: 't' + i, x: u - w / 2, y: v - 16, w, h: 32, r: 7 })),
     ...__kSV.map((v, i) => ({ key: 's' + i, x: __kSU, y: v - 16, w: __kSW, h: 32, r: 7 }))];
-  const panel = pocketBox(__kPW, 12, __kPD, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets }); panel.position.y = 8; body.add(panel);
+  const panel = pocketBox(__kPW, 12, __kPD, '#eceef1', { r: 6, side: '#cfd4da', floor: '#dde1e6', depth: 5, inset: 2, pockets }); /* (frosted try) */ panel.position.y = 8; body.add(panel);
   U.pk = {}; for (const q of pockets) U.pk[q.key] = pocketInk(panel, q, __kTape, { gap: 3 });
   const top = ink(__kPW - 4, __kPD - 4, __kTop, { ppu: 8, lit: false, state: p.title ? { title: String(p.title), logo: String(p.titleLogo || '') } : 1 }); top.position.y = 8 + 12 + .2; top.material.depthWrite = false; body.add(top);
   // the reading edge: a gold contact strip along the board's left edge, where the card lies against it
-  { const bar = rbox(10, 2.4, 72, P.boardSide, { r: 1.5 }); bar.position.set(-381, 8, -35); body.add(bar);
+  { const bar = rbox(10, 2.4, 72, '#cfd4da', { r: 1.5 }); bar.position.set(-381, 8, -35); body.add(bar);
     const st = box(4, .6, 66, P.pad); st.material = pinMat(); st.position.set(-381, 10.4, -35); body.add(st); }
   // the traces: the entry, the tree's branches, root → steps, steps → banks
   const pIn = [[-381, 10.9, -35], [-371, 8.6, -35], [-370.6, 8.6, -35], [-370.6, __kTOP, -35], [__kU(142), __kTOP, -35]];

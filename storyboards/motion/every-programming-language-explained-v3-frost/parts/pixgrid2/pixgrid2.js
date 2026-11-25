@@ -9,7 +9,7 @@
 // params: cols, rows, pitch, tap [u, v], reach, shape, size (the thumb's height in v), guides. channels: on 0 → 1; r the
 // fill's radius (v); paint 0 → 1 the dot paints up to reach of the pixels; all 0 → 1 every pixel set at once; num 0 → 1
 // the numeral; labels 0 → 1 the edge numbers; tap, guides as above.
-const __p2K = { PANE: P.ink, PANES: P.boardSide, OFF: P.trace, WHITE: '#f2f1ee', ORA: P.signal, INK: P.ink, SOFT: P.inkSoft, DOT: P.signal, CARD: P.card };
+const __p2K = { PANE: '#eceef1', PANES: '#cfd4da', OFF: '#d5d9de', /* (frosted try) */ WHITE: '#f2f1ee', ORA: P.signal, INK: P.ink, SOFT: P.inkSoft, DOT: P.signal, CARD: P.card };
 // the thumb (y down, about 1 tall, centred): the hand and the cuff
 const __p2Hand = [[-.22, -.02], [-.06, -.12], [0, -.40], [.06, -.50], [.16, -.46], [.18, -.32], [.13, -.10], [.42, -.10], [.50, -.03], [.46, .08], [.48, .19], [.44, .31], [.40, .45], [.30, .50], [-.22, .50]];
 const __p2Cuff = [[-.50, -.04], [-.30, -.04], [-.30, .50], [-.50, .50]];

@@ -7,7 +7,7 @@
 // → IN → the table's ADD row → out. rise 0 → 1 it grows up in place; read 0 → 1 the line rides in from the edge and
 // IN's tape slides to it; look 0 → 1 it rides from IN into the table and the word's row rings; out 0 → 1 the row's cells
 // ride out along the trace to its end (the memory shows them landing: memcore w01). Each lit path fades as its ride lands.
-const __aK = { LT: P.memoryInk, DIM: '#b9bec6', ON: P.blue, OFFP: '#4e4e4e', LED: P.signal, GOLD: P.pad };
+const __aK = { LT: P.memoryInk, DIM: '#b9bec6', ON: P.blue, OFFP: '#c3c8cf', LED: P.signal, GOLD: P.pad };
 const __aOPC = [['10', 'LOAD'], ['11', 'ADD'], ['01', 'STORE'], ['00', 'JUMP']];
 const __aZ = -15, __aTOP = 20.1;
 function __aC(v) { return Math.max(0, Math.min(1, v)); }
@@ -61,7 +61,7 @@ function build(p) {
   const body = new THREE.Group(); g.add(body); U.body = body;
   const board = pcbBoard(320, 8, 180, { r: 10, tile: 200, notches: [[90, 1, 7]] }); board.position.x = -10; body.add(board);
   const pockets = [{ key: 'in', x: 13, y: 43, w: 104, h: 40, r: 8 }, { key: 'tab', x: 141, y: 16, w: 128, h: 124, r: 8 }];
-  const panel = pocketBox(290, 12, 160, P.board, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets }); /* (frosted try) */ panel.position.y = 8; body.add(panel);
+  const panel = pocketBox(290, 12, 160, '#eceef1', { r: 6, side: '#cfd4da', floor: '#dde1e6', depth: 5, inset: 2, pockets }); /* (frosted try) */ panel.position.y = 8; body.add(panel);
   U.in = pocketInk(panel, pockets[0], tapeDraw, { gap: 3 });
   U.tab = pocketInk(panel, pockets[1], __aTab, { gap: 0 });
   const top = ink(286, 156, (c) => {

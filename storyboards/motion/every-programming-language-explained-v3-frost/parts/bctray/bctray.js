@@ -14,7 +14,7 @@
 // the tiles light along runtime i's trace and fill its slots; turn 0 → R runtime i's cells fill, a signal runs into its
 // chip, then 42 and the tick; more 0 → M small chip k rises with its runtime, the tiles light on it, it is ticked; off.
 // (creator, 2026-11-19 "don't introduce this new soft yellowish colour") the tiles are the look's card, the tray its paper edge
-const __btK = { TILE: P.card, TILES: P.cardSide, INK: '#26282c', SOFT: '#6f695d', BOARD: '#1d1f23', BOARDS: '#121315', LT: '#e6e8ec', ON: '#2c54c6', OFF: '#060607', GRN: '#2fbf71', PKG: '#17181b', PKGS: '#0e0f11', LED: '#ff6a3d' };
+const __btK = { TILE: P.card, TILES: P.cardSide, INK: '#26282c', SOFT: '#6f695d', BOARD: '#e9ecef', BOARDS: '#cfd4da', LT: '#2b2e33', ON: '#2c54c6', OFF: '#bfc5cc', /* (frosted try) */ GRN: '#2fbf71', PKG: '#17181b', PKGS: '#0e0f11', LED: '#ff6a3d' };
 const __btTW = 120, __btTD = 40, __btRW = 400, __btRD = 175, __btMW = 84, __btMD = 40;
 function __btC(v) { return Math.max(0, Math.min(1, v)); }
 function __btW(v, a, b) { return __btC((v - a) / (b - a)); }

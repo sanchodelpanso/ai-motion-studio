@@ -193,7 +193,7 @@ function build(p) {
     pl('cap', U0 * .7, 566, -49, true); pl('res', U0 * .7, 576, -49, true); }
   const cuG = new THREE.Group(); cuG.position.set(__mCU.x0 + __mCU.w / 2 - cpu.position.x, 12, __mCU.z0 + __mCU.d / 2 - cpu.position.z); cpu.add(cuG); U.cuG = cuG;
   // (2026-11-15) its values in pockets cut into it, the memory cells' boxes the other way round: a tape on each floor
-  const cuBox = pocketBox(__mCU.w, 14, __mCU.d, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets: __mCUPockets() }); cuG.add(cuBox);
+  const cuBox = pocketBox(__mCU.w, 14, __mCU.d, '#eceef1', { r: 6, side: '#cfd4da', floor: '#dde1e6', depth: 5, inset: 2, pockets: __mCUPockets() }); /* (frosted try) */ cuG.add(cuBox);
   U.pk = {};
   for (const q of __mCUPockets()) U.pk[q.key] = q.key === 'op' ? pocketInk(cuBox, q, __mOpDraw, { gap: 0 }) : pocketInk(cuBox, q, tapeDraw, { gap: 3 });
   const irw = rbox(266, __mPH, 62, K.IRW, { r: 5, bevel: .6 }); irw.position.set(148 + 133 + 2 - __mCU.w / 2, 14, 48 + 31 + 2 - __mCU.d / 2); cuG.add(irw);
@@ -202,7 +202,7 @@ function build(p) {
   U.cutop.material.depthWrite = false;
   U.ir = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mIRX(j) - __mCU.x0 - __mCU.w / 2, 14 + __mPH, __mIRZ - __mCU.z0 - __mCU.d / 2); m.visible = false; cuG.add(m); U.ir.push(m); }
   const rgG = new THREE.Group(); rgG.position.set(__mRG.x0 + __mRG.w / 2 - cpu.position.x, 12, __mRG.z0 + __mRG.d / 2 - cpu.position.z); cpu.add(rgG); U.rgG = rgG;
-  const rgBox = pocketBox(__mRG.w, 14, __mRG.d, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets: __mRGPockets() }); rgG.add(rgBox);
+  const rgBox = pocketBox(__mRG.w, 14, __mRG.d, '#eceef1', { r: 6, side: '#cfd4da', floor: '#dde1e6', depth: 5, inset: 2, pockets: __mRGPockets() }); /* (frosted try) */ rgG.add(rgBox);
   for (const q of __mRGPockets()) U.pk[q.key] = pocketInk(rgBox, q, tapeDraw, { gap: 3 });
   U.rtop = ink(__mRG.w - 4, __mRG.d - 4, __mRegDraw, { ppu: 8, lit: false, state: null }); U.rtop.position.y = 14.2; rgG.add(U.rtop); U.rtop.material.depthWrite = false;
   // the wires on the die, gold like the buses: they grow with the diagram

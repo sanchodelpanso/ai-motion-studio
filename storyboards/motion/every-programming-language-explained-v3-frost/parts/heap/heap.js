@@ -16,7 +16,7 @@
 // the new object lands; tryb 0 → 1 it goes to the object still reached, stops, turns away and comes back; gauge 0 → 1
 // USED and ROOM bars on the paper beside the floor; count (Swift: the clips' number), fold 0 → 1 (Swift: the object goes).
 // (creator 992) the floor a shade darker than the paper, so the white trays on it read (white on white before)
-const __hpK = { FLOOR: '#dfe3e8', FSIDE: '#c7cdd4', GRID: '#b1b8c0', INK: P.ink, SOFT: P.inkSoft, OBJ: P.card, OBJS: P.paperEdge, NAME: P.ink, NAMES: P.board, STR: P.trace, GRN: P.right, LED: P.signal, PUCK: P.ink, PUCKS: P.board, FREE: '#9da4ac' };
+const __hpK = { FLOOR: '#dfe3e8', FSIDE: '#c7cdd4', GRID: '#b1b8c0', INK: P.ink, SOFT: P.inkSoft, OBJ: P.card, OBJS: P.paperEdge, NAME: '#f3f4f6', NAMES: '#d5dae0', /* (frosted try) */ STR: P.trace, GRN: P.right, LED: P.signal, PUCK: '#eef0f2', PUCKS: '#d0d5db', FREE: '#9da4ac' };
 function __hpC(v) { return Math.max(0, Math.min(1, v)); }
 function __hpW(v, a, b) { return __hpC((v - a) / (b - a)); }
 function __hpE(k) { const t = __hpC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -78,7 +78,7 @@ function build(p) {
   U.names = names.map(([nm, oi], i) => {
     const z = -d / 2 + d * (i + .5) / names.length, x = w / 2 + 64, t = new THREE.Group(); t.position.set(x, 0, z); g.add(t);
     const tag = rbox(56, 7, 28, __hpK.NAME, { r: 5, side: __hpK.NAMES }); t.add(tag);
-    const f = ink(52, 24, (cc, W, D, st) => { st = st || {}; const dk = st.d || 0; txt(cc, String(nm), W / 2, D / 2 + 1, 15, { font: 'mono', weight: 700, col: dk > .01 ? `rgba(255,255,255,${1 - .68 * dk})` : P.crease, align: 'center', base: 'middle' }); }, { ppu: 10, lit: false, state: {} }); f.position.y = 7.1; f.material.depthWrite = false; t.add(f);
+    const f = ink(52, 24, (cc, W, D, st) => { st = st || {}; const dk = st.d || 0; txt(cc, String(nm), W / 2, D / 2 + 1, 15, { font: 'mono', weight: 700, col: dk > .01 ? `rgba(43,46,51,${1 - .68 * dk})` : '#2b2e33', align: 'center', base: 'middle' }); }, { ppu: 10, lit: false, state: {} }); f.position.y = 7.1; f.material.depthWrite = false; t.add(f);
     t.traverse(m => { if (m.isMesh && !m.userData.flat) m.castShadow = true; });
     const O = U.objs[oi]; const pts = [[x - 30, 4, z], [O.x + 40, 8, O.z]];
     return { t, oi, face: f, line: __hpLine(g, pts, __hpK.STR, 1.6), name: nm };
@@ -99,7 +99,7 @@ function build(p) {
     const pk = new THREE.Group(); g.add(pk); U.puck = pk;
     pk.add(cyl(26, 12, __hpK.PUCK, 28)); const rim = cyl(27.5, 2.2, __hpK.PUCKS, 28); pk.add(rim);
     U.lens = new THREE.Mesh(__shared('hpLens', () => new THREE.SphereGeometry(6, 14, 10)), glow(__hpK.LED).clone()); U.lens.material.transparent = true; U.lens.position.set(0, 9, 22); U.lens.userData.flat = true; pk.add(U.lens);
-    const gc = ink(30, 16, (cc, W, D) => txt(cc, 'GC', W / 2, D / 2 + 1, 12, { font: 'cond', weight: 800, col: P.core, align: 'center', base: 'middle', track: .2 }), { ppu: 10, lit: false, state: 1 }); gc.position.y = 12.1; gc.material.depthWrite = false; pk.add(gc);
+    const gc = ink(30, 16, (cc, W, D) => txt(cc, 'GC', W / 2, D / 2 + 1, 12, { font: 'cond', weight: 800, col: '#2b2e33', align: 'center', base: 'middle', track: .2 }), { ppu: 10, lit: false, state: 1 }); gc.position.y = 12.1; gc.material.depthWrite = false; pk.add(gc);
     pk.traverse(m => { if (m.isMesh && !m.userData.flat) m.castShadow = true; });
     U.dock = [0, -d / 2 - 36];
     // (comment 397) the runtime it belongs to: a gold trace from that runtime's edge (rt) down to its dock, lit on tie

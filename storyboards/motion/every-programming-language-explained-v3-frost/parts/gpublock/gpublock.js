@@ -5,7 +5,7 @@
 // (all), the fans spinning while they work. GPU printed on the shroud.
 // params: cols, rows (the cores), w, d (the card). channels: on 0 → 1 rises out of the paper; wave 0 → 1 a band of light
 // crosses the cores; all 0 → 1 every core lit together; dim 0 → 1 the lights fade back.
-const __gbK = { PCB: P.board, PCBS: P.boardSide, SHR: P.boardSide, CORE: P.ink, ENG: P.memorySide, FAN: P.inkSoft, GOLD: P.pad, STEEL: P.alu || '#c3c7cc' };
+const __gbK = { PCB: '#e9ecef', PCBS: '#cfd4da', SHR: '#dfe2e6', CORE: '#c9ced5', /* (frosted try) */ ENG: P.memorySide, FAN: P.inkSoft, GOLD: P.pad, STEEL: P.alu || '#c3c7cc' };
 function __gbC(v) { return Math.max(0, Math.min(1, v)); }
 function build(p) {
   const g = new THREE.Group(), U = {}, cols = Number(p.cols) || 18, rows = Number(p.rows) || 14, w = Number(p.w) || 540, d = Number(p.d) || 210;

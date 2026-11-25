@@ -5,7 +5,7 @@
 // room's row: its six used cells, then its six empty ones drawing out; x2 0 → 1 the ×2 badge; hi 0 → 1 the used row ringed
 // ("what you actually use").
 const __rxW = 720, __rxD = 168, __rxN = 6, __rxC = 28, __rxG = 7, __rxX0 = 186;
-const __rxK = { INK: P.ink, SOFT: '#8a8f96', USED: '#2c2e33', DASH: '#7d838b', CORAL: P.signal };
+const __rxK = { INK: P.ink, SOFT: '#8a8f96', USED: '#8b929a', DASH: '#7d838b', CORAL: P.signal };
 function __rxCl(v) { return Math.max(0, Math.min(1, v)); }
 function __rxE(k) { const t = __rxCl(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function __rxDraw(c, W, H, s) {

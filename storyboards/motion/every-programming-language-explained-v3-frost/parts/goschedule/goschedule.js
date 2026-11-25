@@ -6,7 +6,7 @@
 // running along its lane and done at its end; run: the clock the tasks move on (drive it linearly); count: the plate.
 const __gsW = 1180, __gsD = 520, __gsCX = 520;
 const __gsCODE = ['for _, like := range likes {', '    go save(like)', '}'];
-const __gsK = { INK: P.ink, SOFT: '#8a8f96', TILE: '#e4e6ea', CORAL: P.signal, LANE: '#2c2e33', LANES: '#3a3d42', GO: '#00add8' };
+const __gsK = { INK: P.ink, SOFT: '#8a8f96', TILE: '#e4e6ea', CORAL: P.signal, LANE: '#e3e6ea', LANES: '#cfd4da', GO: '#00add8' };
 function __gsC(v) { return Math.max(0, Math.min(1, v)); }
 function __gsE(k) { const t = __gsC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 const __gsLY = (i) => 142 + i * 56, __gsCORE = (k) => 196 + k * 66;

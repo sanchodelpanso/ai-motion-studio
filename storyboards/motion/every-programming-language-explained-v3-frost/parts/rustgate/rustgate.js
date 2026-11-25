@@ -6,7 +6,7 @@
 // on 0 → 1 the gate rises out of the paper (posts first, then the bar); shut 0 → 1 the shutter drops (1 → 0 it lifts);
 // tone: 0 neutral, 1 red (refused), 2 green (passed), the lamp and the shutter's face; slip 0 → 1 the program rides in
 // (it stops at a shut shutter); out 0 → 1 the cells ride out one after another and settle.
-const __rgK = { POST: P.ink, POSTS: P.board, BAR: P.caseSide, LT: P.memoryInk, RED: P.wrong, GRN: P.right, GREY: '#8d9299', ON: P.blue, OFF: '#060607', SLIP: P.card, INK: P.ink };
+const __rgK = { POST: P.ink, POSTS: P.board, BAR: P.caseSide, LT: P.memoryInk, RED: P.wrong, GRN: P.right, GREY: '#8d9299', ON: P.blue, OFF: '#bfc5cc', SLIP: P.card, INK: P.ink };
 const __rgW = 170, __rgH = 140, __rgBITS = '11010001';
 function __rgC(v) { return Math.max(0, Math.min(1, v)); }
 function __rgWn(v, a, b) { return __rgC((v - a) / (b - a)); }

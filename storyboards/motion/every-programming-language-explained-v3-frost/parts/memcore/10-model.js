@@ -51,9 +51,9 @@
 // blue board under it; the panels cream ceramic; the memory a dark board with raised
 // cells and light type (comment 219), PCB edges and gold fingers (comment 220)
 // (OFFP: an off bit as printed, the grey the 3D off cells render as, so a printed one and a built one match: 2026-11-15)
-const __mK = { ON: P.blue, OFF: '#060607', OFFP: '#4e4e4e', LT: P.memoryInk, LTS: '#8a9098', RING: P.paperHi, SAGE: P.paper, SAGES: P.paperEdge, CH: P.trace, CHS: P.ink, CREAM: '#f4ecd8', CREAMS: '#d9ccad', WIN: P.card, GOLD: P.pad, GOLDS: '#a2803a', RED: P.wrong, GRN: P.right, LED: P.signal, PALE: '#f2b9a2', INK: P.ink, SOFT: P.inkSoft, MEM: P.trace, MEMS: P.ink, SLATE: '#5b6b7a',
+const __mK = { ON: P.blue, OFF: '#bfc5cc', OFFP: '#b4bac2', /* (frosted try) light 0-bits */ LT: P.memoryInk, LTS: '#8a9098', RING: P.paperHi, SAGE: P.paper, SAGES: P.paperEdge, CH: P.trace, CHS: P.ink, CREAM: '#eef0f2', CREAMS: '#8a9098', WIN: P.card, GOLD: P.pad, GOLDS: '#a2803a', RED: P.wrong, GRN: P.right, LED: P.signal, PALE: '#f2b9a2', INK: P.ink, SOFT: P.inkSoft, MEM: P.trace, MEMS: P.ink, SLATE: '#5b6b7a',
   PCB: P.ink, PCBS: P.board, TRACE: '#ff9a5c' /* (frosted try) orange traces */, PAD: '#d8b866', HOLE: '#efe6d1', CHIP: P.ink, CHIPS: P.boardSide, SMDR: P.ink, SMDC: '#c4a374', SMDE: P.legs, BUS: '#b9a26a',
-  SUB: P.ink, SUBS: P.boardSide, LID: P.board, LIDS: P.boardSide, DIE: P.trace, DIES: P.ink, SILK: '#eef1f8', BAND: '#45494f', IRW: P.caseSide };
+  SUB: P.ink, SUBS: P.boardSide, LID: P.board, LIDS: P.boardSide, DIE: P.trace, DIES: P.ink, SILK: '#5b6169', BAND: '#45494f', IRW: P.caseSide };
 // (comments 657, 660) every name on the memory and the processor is one size, the callout tags' (24 print units ≈ 26 px); a
 // row that has been executed keeps a faint outline (__mDONE), never a green tick
 const __mNAME = 24, __mDONE = .3;

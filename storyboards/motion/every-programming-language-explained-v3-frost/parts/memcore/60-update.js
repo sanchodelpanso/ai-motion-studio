@@ -231,7 +231,7 @@ function update(g, p, ch, x) {
   reink(U.pk.op, { op: ophi > .5 ? 1 : op, opA: qa(opA), idle: qa(v('idle')) });
   // (creator 2026-11-25) R1 is a live white tape only once a value has landed in it; idle (R0, R2, R3) sink into the panel
   const idle = __mC(v('idle'));
-  for (let i = 0; i < 4; i++) reink(U.pk['r' + i], i === 1 ? { v: r1 || '0', prev: r1Prev, k: r1K, paper: !!(r1 || r1Prev), size: 22, ...(r1 || r1Prev ? {} : { face: K.OFFP, col: '#9ba0a8' }) } : { v: '0', size: 22, face: __mMix(K.OFFP, '#2a2c30', idle * .8), col: __mMix('#9ba0a8', '#2a2c30', idle * .8) });
+  for (let i = 0; i < 4; i++) reink(U.pk['r' + i], i === 1 ? { v: r1 || '0', prev: r1Prev, k: r1K, paper: !!(r1 || r1Prev), size: 22, ...(r1 || r1Prev ? {} : { face: K.OFFP, col: '#9ba0a8' }) } : { v: '0', size: 22, face: __mMix(K.OFFP, '#eef0f2', idle * .8), col: __mMix('#6f757d', '#9aa0a8', idle * .8) });
   // ── the rows' cells: LOAD's cell the pencil slipped on turns over (scene 6), row 0x01 written cell by cell (scenes 6, 7) ──
   for (let i = 0; i < __mN; i++) {
     const row = U.mcells[i]; if (!row) continue;

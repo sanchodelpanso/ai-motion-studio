@@ -75,11 +75,11 @@ function __mLockDraw(c, W, H, s) {
 // ── the DATA block's print (origin at x -638, the block's far edge + 1): its name, its addresses, the variable $likes ──
 function __mDataDraw(c, W, H, s) {
   const K = __mK; s = s || {}; const X = (x) => x + 638, base = s.base || 12;
-  c.save(); c.translate(X(-620), H / 2); c.rotate(-Math.PI / 2); txt(c, 'DATA', 0, 1, __mNAME, { font: 'cond', weight: 800, col: K.CREAM, align: 'center', base: 'middle', track: .1 }); c.restore();
+  c.save(); c.translate(X(-620), H / 2); c.rotate(-Math.PI / 2); txt(c, 'DATA', 0, 1, __mNAME, { font: 'cond', weight: 800, col: '#3f454d', align: 'center', base: 'middle', track: .1 }); c.restore();
   for (let k = 0; k < 4; k++) {
     const z = 16 + k * __mRP;
     if (s.mark && k === __mLIKES - 12) __mFade(c, s.markA, () => __mRowRing(c, X(__mRX0), z, __mRX1 - __mRX0));
-    txt(c, __mHEX(base + k), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: K.CREAM, align: 'center', base: 'middle' });
+    txt(c, __mHEX(base + k), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: '#3f454d', align: 'center', base: 'middle' });
     __mAdrRing(c, X(-550), z, __mAdr(s.addr, base + k).ring);
   }
   // scene 6: the wrong row ringed red, the row it meant ringed green
@@ -87,8 +87,8 @@ function __mDataDraw(c, W, H, s) {
   // the variable as code reads it (comment 205): $likes = 41, always in the label's light ink (comment 262: no coral or
   // red when the store lands; the row's light outline marks it)
   const z = 16 + (__mLIKES - 12) * __mRP;
-  const w = txt(c, '$likes = ', X(-264), z + 1, 16, { font: 'mono', weight: 700, col: K.CREAM, base: 'middle' });
-  txt(c, s.val || '41', X(-264) + w, z + 1, 16, { font: 'mono', weight: 700, col: K.CREAM, base: 'middle' });
+  const w = txt(c, '$likes = ', X(-264), z + 1, 16, { font: 'mono', weight: 700, col: '#3f454d', base: 'middle' });
+  txt(c, s.val || '41', X(-264) + w, z + 1, 16, { font: 'mono', weight: 700, col: '#3f454d', base: 'middle' });
 }
 // ── the control unit's and the registers' pockets (creator, 2026-11-15: the memory cells' boxes the other way round, cut
 // into the panel), in their top prints' units: each value on a tape on its pocket's floor (tapeDraw), the opcode table on
@@ -104,12 +104,12 @@ function __mRGPockets() { return [0, 1, 2, 3].map(i => ({ key: 'r' + i, x: 62, y
 // ── the control unit's top print (origin at its far-left corner): its names, the decoder's brackets, the rings round
 // what a signal reaches; the values are on their pockets' floors ──
 function __mCUDraw(c, W, H, s) {
-  const K = { ...__mK, LT: '#e3e6ea' } /* (frosted try) light names in the dark display window */, P = Object.fromEntries(__mCUPockets().map(p => [p.key, p])); s = s || {};
+  const K = __mK, P = Object.fromEntries(__mCUPockets().map(p => [p.key, p])); s = s || {};
   // (creator 2026-11-25) the names are the narration's words: PROGRAM COUNTER over its box in two lines, INSTRUCTION over
   // its cells, a thin divider between the two so they never read as one phrase
   txt(c, 'PROGRAM', 15, 12, 20, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .05 });
   txt(c, 'COUNTER', 15, 32, 20, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .05 });
-  c.fillStyle = 'rgba(239,236,228,.35)'; c.fillRect(137.5, 6, 2, 104);
+  c.fillStyle = 'rgba(38,40,44,.16)'; c.fillRect(137.5, 6, 2, 104);
   const a0 = s.a || {}, ra = s.a || null, pcA = ra ? ra.pc : s.hot === 'pc' ? 1 : 0, irA = ra ? ra.ir : s.hot === 'ir' ? 1 : 0, decA = ra ? ra.dec : s.hot === 'dec' ? 1 : 0, srcA = ra ? ra.src : 1;
   __mFade(c, pcA, () => zoneRing(c, P.pc.x, P.pc.y, P.pc.w, P.pc.h, P.pc.r, 3));
   txt(c, 'INSTRUCTION', 148, 21, __mNAME, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .02 });
@@ -121,7 +121,7 @@ function __mCUDraw(c, W, H, s) {
   __mFIELD.forEach(([a, b, col], k) => {
     const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, red = s.red === k, q = P['f' + k];
     // (comment 290) the brackets and their underlines in one neutral light ink: no coral, mustard or cobalt meanings
-    const ink = 'rgba(239,236,228,.6)'; void col;
+    const ink = 'rgba(38,40,44,.5)'; void col;
     c.strokeStyle = ink; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 119); c.lineTo(x1, 119); c.lineTo(x1, 114); c.stroke();
     c.fillStyle = red ? K.RED : ink; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill();
     if (red) { c.beginPath(); c.roundRect(q.x - 3, q.y - 3, q.w + 6, q.h + 6, q.r + 3); c.lineWidth = 3; c.strokeStyle = K.RED; c.stroke(); }
@@ -133,14 +133,14 @@ function __mCUDraw(c, W, H, s) {
 // the opcode table on its pocket's floor (origin the pocket's far-left corner): each code as the two cells it is in the
 // register, never as digits; the chosen one ringed
 function __mOpDraw(c, W, H, s) {
-  const K = { ...__mK, LT: '#e3e6ea' }; /* (frosted try) light names in the dark display window */ s = s || {};
+  const K = __mK; s = s || {};
   __mOPC.forEach(([b, w], i) => {
     const y = 18 + i * 34, on = s.op === i;
     if (on) __mFade(c, s.opA == null ? 1 : s.opA, () => zoneRing(c, 5, y - 14, W - 10, 28, 5));
     for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(12 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFFP; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.28)'; c.stroke(); }
     txt(c, w, 54, y + 1, 19, { font: 'cond', weight: 800, col: on ? K.LT : '#b9bec6', base: 'middle', track: .06 });
     // (creator 2026-11-25) idle: an opcode this program never uses (JUMP) sinks into the panel
-    if (w === 'JUMP' && (s.idle || 0) > .01) { c.save(); c.globalAlpha = .78 * s.idle; c.fillStyle = '#2a2c30'; c.fillRect(6, y - 15, W - 12, 30); c.restore(); }
+    if (w === 'JUMP' && (s.idle || 0) > .01) { c.save(); c.globalAlpha = .78 * s.idle; c.fillStyle = '#e3e6ea'; c.fillRect(6, y - 15, W - 12, 30); c.restore(); }
   });
 }
 function __mRegDraw(c, W, H, s) {
@@ -148,7 +148,7 @@ function __mRegDraw(c, W, H, s) {
   __mRGPockets().forEach((q, i) => {
     // (creator 2026-11-25) idle: the registers this program never uses (R0, R2, R3) sink into the panel
     const dim = i !== 1 ? (s.idle || 0) * .78 : 0;
-    txt(c, 'R' + i, 30, q.y + q.h / 2 + 1, __mNAME, { font: 'cond', weight: 800, col: dim > .01 ? __mMix(K.LT, '#2a2c30', dim) : K.LT, align: 'center', base: 'middle' });
+    txt(c, 'R' + i, 30, q.y + q.h / 2 + 1, __mNAME, { font: 'cond', weight: 800, col: dim > .01 ? __mMix(K.LT, '#b4bac2', dim) : K.LT, align: 'center', base: 'middle' });
     if (s.hot === i) __mFade(c, s.a, () => zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3));
   });
 }

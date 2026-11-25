@@ -20,7 +20,7 @@
 // pairs the words with other cells. The ARM / X86 plate is gone.
 // (comment 677, superseded by 1055) a small plate above the register says whose bits it holds: ARM's (the phone's) while it holds the pattern fed from the
 // memory, crossfading to X86 as the compiler's own row is written in; the cell that differs is ringed by a thin light outline as it turns over.
-const __xK = { ON: P.blue, OFF: '#060607', OFFP: '#4e4e4e', LT: '#e3e6ea' /* (frosted try) light names in the dark windows */, LTS: '#8a9098', DIM: '#b9bec6', RED: P.wrong, LED: P.signal, GOLD: P.pad, IRW: P.caseSide, CREAMS: '#d9ccad' };
+const __xK = { ON: P.blue, OFF: '#bfc5cc', OFFP: '#b4bac2', LT: P.memoryInk /* (frosted try) light boxes, dark names */, LTS: '#8a9098', DIM: '#b9bec6', RED: P.wrong, LED: P.signal, GOLD: P.pad, IRW: P.caseSide, CREAMS: '#8a9098' };
 const __xOPC = [['01', 'LOAD'], ['10', 'ADD'], ['00', 'STORE'], ['11', 'JUMP']];
 const __xBITS = '11010001', __xGOOD = '10010001', __xGRN = P.right, __xENTRY = -144, __xPERM = [3, 6, 0, 5, 1, 7, 2, 4];
 const __xFIELD = [[0, 2, P.signal], [2, 4, P.pad], [4, 8, P.blue]];
@@ -47,12 +47,12 @@ function __xCUDraw(c, W, H, s) {
   // over its cells, DECODER left of its fields
   txt(c, 'PROGRAM', 15, 12, 20, { font: 'cond', weight: 800, col: __xK.LT, base: 'middle', track: .05 });
   txt(c, 'COUNTER', 15, 32, 20, { font: 'cond', weight: 800, col: __xK.LT, base: 'middle', track: .05 });
-  c.fillStyle = 'rgba(239,236,228,.35)'; c.fillRect(137.5, 6, 2, 104);
+  c.fillStyle = 'rgba(38,40,44,.16)'; c.fillRect(137.5, 6, 2, 104);
   txt(c, 'INSTRUCTION', 148, 21, 24, { font: 'cond', weight: 800, col: __xK.LT, base: 'middle', track: .02 });
   txt(c, 'DECODER', 15, 164, 24, { font: 'cond', weight: 800, col: __xK.LT, base: 'middle', track: .05 });
   // (comment 469) the fields' brackets and underlines as the phone's decoder has them: one neutral light ink (no coral,
   // amber or cobalt meanings), underlines included (review 475)
-  __xFIELD.forEach(([a, b], k) => { const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, ink = 'rgba(239,236,228,.6)'; void P2['f' + k];
+  __xFIELD.forEach(([a, b], k) => { const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, ink = 'rgba(38,40,44,.5)'; void P2['f' + k];
     c.strokeStyle = ink; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 119); c.lineTo(x1, 119); c.lineTo(x1, 114); c.stroke();
     c.fillStyle = ink; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill(); });
   if (s.hi > .01) { const q = P2.op; c.save(); c.globalAlpha = Math.min(1, s.hi); zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3); c.restore(); }
@@ -159,7 +159,7 @@ function build(p) {
     pl('cap', U0 * .7, 566, -49, true); pl('res', U0 * .7, 576, -49, true); }
   // the control unit, its pockets, its register's dark pane and eight cells, its print
   const cuG = new THREE.Group(); cuG.position.set(__xCU.x, 12, __xCU.z); body.add(cuG);
-  const cuBox = pocketBox(__xCU.w, 14, __xCU.d, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets: __xCUPockets() }); cuG.add(cuBox);
+  const cuBox = pocketBox(__xCU.w, 14, __xCU.d, '#eceef1', { r: 6, side: '#cfd4da', floor: '#dde1e6', depth: 5, inset: 2, pockets: __xCUPockets() }); cuG.add(cuBox);
   U.pk = {};
   for (const q of __xCUPockets()) U.pk[q.key] = q.key === 'op' ? pocketInk(cuBox, q, __xOpDraw, { gap: 0 }) : pocketInk(cuBox, q, (c, W, H, st) => (st && st.two ? __xTape2 : tapeDraw)(c, W, H, st), { gap: 3 });
   const irw = rbox(266, 4, 62, __xK.IRW, { r: 5, bevel: .6 }); irw.position.set(148 + 133 + 2 - __xCU.w / 2, 14, 48 + 31 + 2 - __xCU.d / 2); cuG.add(irw);
@@ -174,7 +174,7 @@ function build(p) {
   // the opcode table carries the different wiring (the phone's ADD cells ●● are this family's JUMP)
   // the registers, idle
   const rgG = new THREE.Group(); rgG.position.set(__xRG.x, 12, __xRG.z); body.add(rgG);
-  const rgBox = pocketBox(__xRG.w, 14, __xRG.d, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets: __xRGPockets() }); rgG.add(rgBox);
+  const rgBox = pocketBox(__xRG.w, 14, __xRG.d, '#eceef1', { r: 6, side: '#cfd4da', floor: '#dde1e6', depth: 5, inset: 2, pockets: __xRGPockets() }); rgG.add(rgBox);
   for (const q of __xRGPockets()) reink(pocketInk(rgBox, q, tapeDraw, { gap: 3 }), { v: '0', size: 22, face: __xK.OFFP, col: '#9ba0a8' });
   const rtop = ink(__xRG.w - 4, __xRG.d - 4, __xRegDraw, { ppu: 8, lit: false, state: 1 }); rtop.position.y = 14.2; rtop.material.depthWrite = false; rgG.add(rtop);
   // (comment 1055) its ALU: the phone's gate cascade (the part gates, built here and held at rest), not a plain chip; its

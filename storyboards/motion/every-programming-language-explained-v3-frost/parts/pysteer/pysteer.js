@@ -5,7 +5,7 @@
 // Node: the slab's middle; card: [x, z] of the card from it; grid: [x, z] of the grid.
 // card 0 → 1 the card comes in; line 0 → 1 the line draws from the card to the slab; busy 0 → 1 the slab's cells run;
 // learn 0 → 1 likes flow from the slab into the grid and its weights shift tint.
-const __psK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, PIPE: P.paperEdge, PIPES: '#bfb6a2', SLAB: P.ink, SLABS: P.board, LT: P.memoryInk, ON: P.blue, OFF: '#060607', LED: P.signal };
+const __psK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, PIPE: P.paperEdge, PIPES: '#bfb6a2', SLAB: P.ink, SLABS: P.board, LT: P.memoryInk, ON: P.blue, OFF: '#bfc5cc', LED: P.signal };
 function __psC(v) { return Math.max(0, Math.min(1, v)); }
 function __psWn(v, a, b) { return __psC((v - a) / (b - a)); }
 function __psE(k) { const t = __psC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

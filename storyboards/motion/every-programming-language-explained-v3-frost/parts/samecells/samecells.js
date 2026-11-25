@@ -4,7 +4,7 @@
 // and match cell for cell: a thin green outline round both, a green tick at its end.
 // c, cpp 0 → 1 each row's cells drop into their places one by one; slide 0 → 1 the C++ row slides up to the C row;
 // ok 0 → 1 the green outline draws round both, then the tick.
-const __scK = { ON: '#2c54c6', OFF: '#060607', PANE: '#2f3438', GRN: '#2fbf71', INK: '#26282c' };
+const __scK = { ON: '#2c54c6', OFF: '#bfc5cc', PANE: '#eceef1', GRN: '#2fbf71', INK: '#26282c' };
 const __scPW = 172, __scPD = 30, __scGAP = 50;
 function __scC(v) { return Math.max(0, Math.min(1, v)); }
 function __scWn(v, a, b) { return __scC((v - a) / (b - a)); }

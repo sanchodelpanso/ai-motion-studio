@@ -16,7 +16,7 @@ const __jeA = ['let total = 0;', 'for (const v of videos) {', '  total += v.like
 const __jeB = ['likeButton.onclick = () =>', '  fetch("/like").then(show);', 'window.onscroll = () =>', '  draw(feed);'];
 const __jeASM = ['loop: ldr  w1, [x0], #4', '      add  w2, w2, w1', '      subs x3, x3, #1', '      b.ne loop'];
 const __jeQ = ['SCROLL', 'TAP', 'SCROLL', 'REPLY'];
-const __jeK = { INK: P.ink, SOFT: '#5f646b', FAINT: '#b6b9be', TILE: '#e4e6ea', CORAL: P.signal, HL: 'rgba(255,106,61,.12)', DARK: '#26282c', GRN: '#2f9e62' };
+const __jeK = { INK: P.ink, SOFT: '#5f646b', FAINT: '#b6b9be', TILE: '#e4e6ea', CORAL: P.signal, HL: 'rgba(255,106,61,.12)', DARK: '#e3e6ea', GRN: '#2f9e62' };
 function __jeC(v) { return Math.max(0, Math.min(1, v)); }
 function __jeE(k) { const t = __jeC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 const __jeLY = (i) => 128 + i * 52;
@@ -96,7 +96,7 @@ function __jeDraw(c, W, H, s) {
     // (review) the request has somewhere to go: the SERVER, top right; it waits there while the runner goes on, the reply
     // comes back from it into the queue
     const out = __jeC(s.out || 0);
-    c.fillStyle = __jeK.DARK; rr(c, SX, SY, 126, 64, 8); c.fill(); txt(c, 'SERVER', SX + 63, SY + 33, 17, { font: 'cond', weight: 800, col: '#f2efe8', align: 'center', base: 'middle', track: .14 });
+    c.fillStyle = __jeK.DARK; rr(c, SX, SY, 126, 64, 8); c.fill(); txt(c, 'SERVER', SX + 63, SY + 33, 17, { font: 'cond', weight: 800, col: '#2b2e33', align: 'center', base: 'middle', track: .14 });
     if (out > .01) { const eo = __jeE(out), ox = (cx + 40) + (SX + 63 - cx - 40) * eo, oy = (cy - R) + (SY + 32 - cy + R) * eo - 60 * Math.sin(Math.PI * eo), wait = out > .999 && bk < .01;
       c.save(); c.globalAlpha = out > .999 ? (bk > .01 ? 0 : 1) : 1; c.fillStyle = __jeK.CORAL; rr(c, ox - 58, oy - 17, 116, 34, 8); c.fill(); txt(c, 'POST /like', ox, oy + 1, 16, { font: 'mono', weight: 700, col: '#ffffff', align: 'center', base: 'middle' }); c.restore();
       if (wait || out > .5) { c.save(); c.globalAlpha = __jeC((out - .5) * 3) * (1 - bk); /* (review 2026-11-25) two short lines under the SERVER, clear of WAITING TASKS */ txt(c, 'the like is in flight:', SX + 126, SY + 84, 17, { font: 'cond', weight: 800, col: __jeK.CORAL, align: 'right', base: 'middle', track: .04 }); txt(c, 'the runner goes on', SX + 126, SY + 104, 17, { font: 'cond', weight: 800, col: __jeK.CORAL, align: 'right', base: 'middle', track: .04 }); c.restore(); } }

@@ -11,7 +11,7 @@
 // (2026-11-16, review of chapter 7) sig, like, slip: number channels, each whole run one trip along the line: a teal
 // signal from the rack's end to the far end, the like's orange dot from the far end back, the page's script on a slip
 // (slipText) from the rack's end to the far end. ship carries one strip of eight cells to the phone.
-const __jbK = { CARD: P.paperHi, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, WARM: P.signalSoft, ON: P.blue, OFF: '#060607', TILE: P.paper, TILES: '#cfc6b2', WIN: P.crease, BAR: P.paper, DOT: P.chalkSoft, GRN: P.right };
+const __jbK = { CARD: P.paperHi, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, WARM: P.signalSoft, ON: P.blue, OFF: '#bfc5cc', TILE: P.paper, TILES: '#cfc6b2', WIN: P.crease, BAR: P.paper, DOT: P.chalkSoft, GRN: P.right };
 const __jbW = 420, __jbD = 250, __jbCODE = ['button.onclick = like;', 'window.onscroll = draw;', 'function draw() { … }'], __jbHOT = 2;
 function __jbC(v) { return Math.max(0, Math.min(1, v)); }
 function __jbWn(v, a, b) { return __jbC((v - a) / (b - a)); }

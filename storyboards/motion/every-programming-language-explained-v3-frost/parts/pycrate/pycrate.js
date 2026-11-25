@@ -5,7 +5,7 @@
 // PYTHON 50 STEPS.
 // c 0 → 1 C's strip comes in; crate 0 → 1 the crate comes in; lid 0 → 1 its lid slides off; flat 0 → 1 the crate opens
 // flat into the diagram; steps 0 → 5 the steps ticked; tally 0 → 1 the tally.
-const __pcK = { PANE: P.caseSide, ON: P.blue, OFF: '#060607', WOOD: '#b98d5c', WOODS: '#94703f', LID: '#c79b68', INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, GRN: P.right, RED: P.wrong, CARD: P.crease, SIDE: P.paperEdge };
+const __pcK = { PANE: P.caseSide, ON: P.blue, OFF: '#bfc5cc', WOOD: '#b98d5c', WOODS: '#94703f', LID: '#c79b68', INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, GRN: P.right, RED: P.wrong, CARD: P.crease, SIDE: P.paperEdge };
 const __pcBITS = ['00101001', '00000000', '00000000', '00000000'];
 // (comments 434, 435) the four steps the voice names, each with its count of machine steps (illustrative), summing to 50 (was 30)
 // (comment 811) they sum to 50, so the 1 : 50 of the list is the 1 : 50 of the race before it
