@@ -42,7 +42,7 @@
 {"id":"ph-unlike","target":"phone","verb":"drive","channel":"liked","from":1,"to":0,"start":{"scene":"the-tap-again","part":"p3906","word":2,"said":"tap","at":0.393},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"ph-41","target":"phone","verb":"drive","channel":"count","from":42,"to":41,"start":{"scene":"the-tap-again","part":"p3906","word":2,"said":"tap","at":0.393},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"swc-on","target":"swc","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-tap-again","part":"p3906","word":8,"said":"code","at":2.043},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"cppc-on","target":"cppc","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"cam-wide","offset":0},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"cppc-on","target":"cppc","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"cam-wide","offset":0.5},"length":0.5,"ease":"eio","by":"hand","about":"(creator 1050) the card comes in just before its POST line is packed, so it is never an empty sheet"}
 {"id":"kc-on","target":"kc","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"cam-wide","offset":0.15},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"asmc-on","target":"asmc","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"cam-wide","offset":0.3},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"road-on","target":"road","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-tap-again","part":"p3907","word":0,"said":"Swift","at":3.37},"length":0.02,"ease":"linear","by":"hand"}
@@ -82,7 +82,7 @@
 {"id":"t-tenth-off","target":"t-tenth","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"the-same-promise","part":"p4001","word":0,"said":"Every","at":29.164},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"tw-hiA-pre","target":"tower","verb":"drive","channel":"hiA","from":1,"to":0,"start":{"scene":"the-same-promise","part":"p4001","word":0,"said":"Every","at":29.164},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"ph-pulse-reset","target":"phone","verb":"drive","channel":"pulse","from":1,"to":0,"start":{"scene":"the-same-promise","part":"p4001","word":0,"said":"Every","at":29.164},"length":0.02,"ease":"linear","by":"hand"}
-{"id":"cppc-msg","target":"cppc","verb":"drive","channel":"msg","from":-1,"to":0,"start":{"scene":"the-tap-again","part":"p3908","word":1,"said":"packs","at":8.343},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"cppc-msg","target":"cppc","verb":"drive","channel":"msg","from":-1,"to":0,"start":{"scene":"the-tap-again","part":"p3908","word":1,"said":"packs","at":8.343},"length":0.35,"ease":"eio","by":"hand"}
 {"id":"jsrc-out-x","target":"jsrc","verb":"keys","channel":"at.x","keys":[[0,null],[1,1100,"eio"]],"start":{"scene":"the-tap-again","part":"p3907","word":0,"said":"Swift","at":3.37},"length":1.4,"by":"hand"}
 {"id":"jsrc-out-z","target":"jsrc","verb":"keys","channel":"at.z","keys":[[0,null],[1,-1500,"eio"]],"start":{"scene":"the-tap-again","part":"p3907","word":0,"said":"Swift","at":3.37},"length":1.4,"by":"hand"}
 {"id":"field-out","target":"field","verb":"keys","channel":"at.z","keys":[[0,null],[1,-1000,"eio"]],"start":{"scene":"the-tap-again","part":"p3906","word":3,"said":"one","at":0.816},"length":1.4,"by":"hand"}
@@ -149,7 +149,6 @@
 {"id":"hide-pipe","target":"pipe","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"ph-back"},"length":0.8,"by":"hand"}
 {"id":"hide-cuda","target":"cuda","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"ph-back"},"length":0.8,"by":"hand"}
 {"id":"hide-compiler","target":"compiler","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"ph-back"},"length":0.8,"by":"hand"}
-{"id":"comp-faint","target":"compiler","verb":"keys","channel":"at.a","keys":[[0,null],[1,0.22,"eio"]],"start":{"with":"cam-stack"},"length":1.2,"by":"hand"}
 {"id":"cam-pa","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[100,141,0,0,89,820,14],"eio"]],"start":{"scene":"the-tap-again","part":"p3906","word":3,"said":"one","at":0.816},"length":1.2,"by":"hand"}
 {"id":"cam-sw","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[0.22,[-85,60,20,0,89,1350,14],"eio"],[1,[-80,60,15,0,86,1250,14],"linear"]],"start":{"scene":"the-tap-again","part":"p3906","word":8,"said":"code","at":2.043},"length":4.6,"by":"hand"}
 {"id":"cam-wide","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[0.4,[-165,20,-50,0,80,1600,14],"eio"],[1,[-165,20,-90,0,79,1520,14],"linear"]],"start":{"scene":"the-tap-again","part":"p3908","word":0,"said":"C++","at":7.382},"length":3,"by":"hand"}
@@ -161,7 +160,7 @@
 {"id":"cam-py","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[0.6,[2360,20,-540,10,62,1600,14],"eio"],[1,[2370,20,-540,16,62,1500,14],"linear"]],"start":{"scene":"the-tap-again","part":"p3911","word":0,"said":"Python","at":21.665},"length":1.9,"by":"hand"}
 {"id":"cam-gpu","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[0.4,[2960,20,-560,6,60,2050,14],"eio"],[1,[2970,20,-550,12,60,1920,14],"linear"]],"start":{"scene":"the-tap-again","part":"p3911","word":6,"said":"GPU","at":23.531},"length":2.7,"by":"hand"}
 {"id":"cam-all","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[60,40,-60,0,50,2600,14],"eio"]],"start":{"scene":"the-tap-again","part":"p3911","word":16,"said":"next.","at":26.461},"length":1.6,"by":"hand"}
-{"id":"cam-stack","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[150,115,206,75,28,1550,14],"eio"]],"start":{"scene":"the-same-promise","part":"p4001","word":0,"said":"Every","at":29.164},"length":3,"by":"hand"}
+{"id":"cam-stack","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[150,115,120,75,28,1550,14],"eio"]],"start":{"scene":"the-same-promise","part":"p4001","word":0,"said":"Every","at":29.164},"length":3,"by":"hand","about":"(creator 1051) the stack and its language tags centred; the compiler from the C chapter no longer ghosted behind"}
 {"id":"swc-off","target":"swc","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"the-same-promise","part":"p4001","word":0,"said":"Every","at":29.164},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"cppc-off","target":"cppc","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"the-same-promise","part":"p4001","word":0,"said":"Every","at":29.164},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"kc-off","target":"kc","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"the-same-promise","part":"p4001","word":0,"said":"Every","at":29.164},"length":0.6,"ease":"eio","by":"hand"}

@@ -53,11 +53,15 @@ function __pcSheet(c, W, H, s) {
 }
 // (comment 434) how Python adds: a small table looked up by the kinds, its int row ringed
 function __pcTable(c, W, H, s) {
-  s = s || {};
-  txt(c, 'HOW TO +', 12, 17, 15, { font: 'cond', weight: 800, col: __pcK.SOFT, base: 'middle', track: .14 });
-  [['int + int', 'add'], ['str + str', 'join'], ['list + list', 'join']].forEach(([k, v], i) => { const y = 44 + i * 26, hk = i === 0 ? (s.r || 0) : 0;
-    c.fillStyle = P.paperHi; c.fillRect(6, y - 10, W - 12, 20); if (hk > 0) { c.save(); c.globalAlpha = hk; c.strokeStyle = __pcK.INK; c.lineWidth = 1.4; c.beginPath(); c.roundRect(3.5, y - 12, W - 7, 24, 4); c.stroke(); c.restore(); }
-    txt(c, k, 12, y + 1, 17, { font: 'mono', weight: 700, col: __pcK.INK, base: 'middle' }); txt(c, '→ ' + v, W - 12, y + 1, 17, { font: 'mono', weight: 700, col: __pcK.INK, align: 'right', base: 'middle' }); });
+  // (creator 1046) hierarchy: HOW TO + set as a heading, the types in cobalt, and once looked up the int + int row in
+  // full ink with its result green while the others step back
+  s = s || {}; const r = s.r || 0;
+  txt(c, 'HOW TO  +', 12, 18, 18, { font: 'cond', weight: 800, col: __pcK.INK, base: 'middle', track: .12 });
+  [['int', 'int', 'add'], ['str', 'str', 'join'], ['list', 'list', 'join']].forEach(([a, b, v], i) => { const y = 46 + i * 26, me = i === 0, k = me ? r : 0, dim = me ? 1 : 1 - .6 * r;
+    c.save(); c.globalAlpha = dim; c.fillStyle = P.paperHi; c.fillRect(6, y - 11, W - 12, 22);
+    if (k > 0) { c.save(); c.globalAlpha = k; c.fillStyle = '#e6f4ea'; c.fillRect(6, y - 11, W - 12, 22); c.strokeStyle = '#2f9e62'; c.lineWidth = 1.6; c.beginPath(); c.roundRect(3.5, y - 13, W - 7, 26, 4); c.stroke(); c.restore(); }
+    let x = 12; x += txt(c, a, x, y + 1, 16, { font: 'mono', weight: 700, col: '#2c54c6', base: 'middle' }); x += txt(c, ' + ', x, y + 1, 16, { font: 'mono', weight: 700, col: __pcK.SOFT, base: 'middle' }); txt(c, b, x, y + 1, 16, { font: 'mono', weight: 700, col: '#2c54c6', base: 'middle' });
+    txt(c, '→ ' + v, W - 12, y + 1, 16, { font: 'mono', weight: 800, col: k > .5 ? '#2f9e62' : __pcK.INK, align: 'right', base: 'middle' }); c.restore(); });
 }
 // one crate, built the same for each: the box, 28 BYTES on its front, the paperwork sheet on its top, the lid over it;
 // a big value on the lid when given (the new crate's 42)
@@ -100,6 +104,8 @@ function build(p) {
     txt(c, '41', W / 2, H / 2 + 1 + k * H, 20, { font: 'mono', weight: 700, col: __pcK.INK, align: 'center', base: 'middle' });
     txt(c, '42', W / 2, H / 2 + 1 - (1 - k) * H, 20, { font: 'mono', weight: 700, col: __pcK.INK, align: 'center', base: 'middle' }); c.restore(); }, { ppu: 8, state: { k: 0 } }); U.cnum.position.set(0, .05, -30); U.cnum.material.depthWrite = false; U.cs.add(U.cnum);
   // the steps and the tally, under both
+  // (creator 1044) one 0 → 1: the +1 comes to both: a +1 chip drops into C's four bytes, another to where Python's crate of 1 lands
+  U.ones = [[-290, 0], [80, 0]].map(([x, z]) => { const o = card(56, 34, (c, W, H) => txt(c, '+1', W / 2, H / 2 + 2, 24, { font: 'mono', weight: 800, col: P.signal, align: 'center', base: 'middle' }), { t: 3, col: P.card, side: P.paperEdge, r: 4, ppu: 8, state: 1 }); o.position.set(x, 0, z - 10); o.visible = false; g.add(o); return o; });
   U.steps = ink(470, 150, __pcSteps, { ppu: 8, state: {} }); U.steps.position.set(-40, .05, 205); U.steps.scale.setScalar(1.3); U.steps.material.depthWrite = false; g.add(U.steps);
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); [U.cl, U.steps, U.side, U.cnum].forEach(m => { m.castShadow = false; });
   g.userData = U;
@@ -117,9 +123,11 @@ function update(g, p, ch) {
   const bk = E(ch.b ?? 0), op = E(ch.open ?? 0), kd = Math.round(C(ch.kind ?? 0) * 12) / 12, lk = E(ch.look ?? 0), pl = Math.round(C(ch.plus ?? 0) * 12) / 12, pk = E(ch.pack ?? 0);
   U.B.o.position.set(80 + 620 * (1 - bk), 0, 0); U.B.o.visible = bk > .002;
   U.B.lid.position.set(190 * op, 70 + 30 * Math.sin(Math.PI * op), 0); U.B.lid.visible = op < .995;
-  [U.A, U.B].forEach(K => { K.sh.position.y = 70.2 + 12 * op; K.sh.scale.setScalar(1 + .14 * op); reink(K.shP, { v: K.v, k: kd }); });
+  [U.A, U.B].forEach(K => { K.sh.position.y = 70.2; K.sh.scale.setScalar(1);   /* (creator 1045) the sheets stay on the crates' tops, never hovering */ reink(K.shP, { v: K.v, k: kd }); });
   U.N.o.position.set(270 + 520 * (1 - pk), 0, 0); U.N.o.visible = pk > .002;
-  U.tab.position.set(250 + 520 * (1 - lk), 28, -222); U.tab.rotation.x = .49; // (comment 536) stood up square to the camera, clear above the new crate U.tab.visible = lk > .002; reink(U.tabP, { r: pl });
+  // (comment 536; creator 1045) the table lies flat on the paper, clear above the new crate
+  U.tab.position.set(250 + 520 * (1 - lk), 2, -215); U.tab.rotation.x = 0; U.tab.scale.setScalar(1.6); U.tab.visible = lk > .002; reink(U.tabP, { r: pl });
+  { const one = C(ch.one ?? 0); U.ones.forEach((o, i) => { const k = W(one, i * .35, i * .35 + .6); o.visible = k > .002 && k < .995; o.position.y = 12 + 90 * (1 - E(Math.min(1, k / .7))); o.scale.setScalar(Math.max(.001, 1 - E(W(k, .75, 1)))); }); }
   // C's add: 41 → 42 on its tape in one blink, the cell flashing as it is written
   const ca = C(ch.cadd ?? 0); reink(U.cnum, { k: Math.round(E(ca) * 24) / 24 }); U.ccells[0].scale.y = 1 + 1.2 * Math.sin(Math.PI * ca);
   reink(U.diagPrint, { hi: Math.round(ch.hi ?? -1) });
