@@ -36,6 +36,7 @@ const AUDIO = /^(?:dubs\/[a-z0-9-]{2,12}\/)?[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;
  * (doc.voice.source).
  *   GET  /api/voice/status?board=<name>   whether Kokoro is installed, its voices, the running job, the board's clips
  *   POST /api/voice/generate              {board, only?: [clip ids]} speak the board's clips, or only those ([] re-times and rebuilds the track)
+ *                                         a narration board's clip id is the scene id, two underscores, the part id: "never-hand-back__p2001", not the part id alone
  *   POST /api/voice/cancel                stop the running job
  *   GET  /api/voice/<board>/<file>.wav    a clip or the whole track, from renders/voice/<board>/ (a dub's: dubs/<id>/<file>.wav)
  *   POST /api/voice/dub/generate          {board, dub, scene? | only?: [clip ids]} speak a dub's sentences still to speak

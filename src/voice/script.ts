@@ -140,7 +140,12 @@ export function pickClips(clips: VoiceClip[], ids: string[]): VoiceClip[] {
   const wanted = new Set(ids.map(norm));
   const picked = clips.filter(c => wanted.has(norm(c.id)));
   const missing = [...wanted].filter(w => !clips.some(c => norm(c.id) === w));
-  if (missing.length) throw new Error(`No clip ${missing.join(', ')}. The script has ${clips.map(c => c.id).join(', ')}.`);
+  if (missing.length) {
+    // A narration clip is <scene id>__<part id>: a part id alone is the usual slip, and says which clip it meant.
+    const meant = missing.map(w => ({ w, ids: clips.filter(c => norm(c.id).endsWith(`__${w}`)).map(c => c.id) })).filter(m => m.ids.length);
+    if (meant.length === missing.length) throw new Error(`No clip ${missing.join(', ')}: a clip id is the scene id, two underscores, the part id. Did you mean ${meant.map(m => m.ids.join(' or ')).join(', ')}?`);
+    throw new Error(`No clip ${missing.join(', ')}. The script has ${clips.map(c => c.id).join(', ')}.`);
+  }
   return picked;
 }
 
