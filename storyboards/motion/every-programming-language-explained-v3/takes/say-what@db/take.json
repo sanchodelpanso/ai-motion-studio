@@ -3,25 +3,278 @@
  "scene": "say-what",
  "length": 57.814,
  "dim": "3d",
- "span": ["say-what","three-hops"],
- "instances": [
-  {"id":"camera","type":"camera","about":"Chapter 8: the data centre's database, the SQL typed clause by clause, the planner's two plans, the index, the latch, the stack.","at":{"x":0,"y":0},"params":{"orbit":[159,185,-137,75,28,1550,14]}},
-  {"id":"sqlcard","type":"srccard","about":"The SQL: what, not how.","at":{"x":980,"y":8,"z":-530,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"sql-logo","lang":"SQL","pages":[["UPDATE videos","SET    likes = likes + 1","WHERE  id = 942;","","SELECT title FROM videos","ORDER BY likes DESC LIMIT 10;"]],"size":26,"from":[0,420],"spans":[],"printNoDepth":true}},
-  {"id":"cloop","type":"srccard","about":"The same job in C: a loop, greyed and taken away.","at":{"x":1000,"y":0,"z":-220,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"c-logo-2","lang":"C","pages":[["for (i = 0; i < n; i++)","  if (v[i].id == 942)","    v[i].likes++;"]],"size":19,"from":[-640,0],"printNoDepth":true}},
-  {"id":"db","type":"sqltable","about":"The videos table, fed by the teal network line from the rack's SQL drawer; its planner and its index.","at":{"x":1520,"y":0,"z":-580,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"planner":[-560,-250],"tree":[0,-330],"feed":[[-1130,500],[-1130,610],[-300,610],[-300,-168],[-222,-168]],"hop":0}},
-  {"id":"phwave","type":"jsbrowser","about":"The like leaving the phone by radio (comment 950): orange arcs open from the phone on the tower toward the server rack, then fade as the camera goes on to the table. No line, no card.","at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"route":[[100,0],[390,-130]],"air":1,"waveCol":"signal","fromY":120,"land":[390,40,-130],"stop":1,"waveLen":120}},
-  {"id":"sql-card","type":"stackcard","about":"SQL's card on the stack.","at":{"x":62,"y":-4,"z":-268,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"sql-logo","lw":1,"word":"SQL","gives":"Say what, not how","costs":"The engine decides how","w":330,"d":96,"to":[83.3,129,238],"px":44}}
+ "span": [
+  "say-what",
+  "three-hops"
  ],
- "transition": {"kind":"cut","length":0},
+ "instances": [
+  {
+   "id": "camera",
+   "type": "camera",
+   "about": "Chapter 8: the data centre's database, the SQL typed clause by clause, the planner's two plans, the index, the latch, the stack.",
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "params": {
+    "orbit": [
+     1905,
+     0,
+     -660,
+     0,
+     62,
+     2550,
+     14
+    ]
+   }
+  },
+  {
+   "id": "sqlcard",
+   "type": "srccard",
+   "about": "The SQL: what, not how.",
+   "at": {
+    "x": 430,
+    "y": 8,
+    "z": -530,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "sql-logo",
+    "lang": "SQL",
+    "pages": [
+     [
+      "UPDATE videos",
+      "SET    likes = likes + 1",
+      "WHERE  id = 942;",
+      "",
+      "SELECT title FROM videos",
+      "ORDER BY likes DESC LIMIT 10;"
+     ]
+    ],
+    "size": 26,
+    "from": [
+     0,
+     420
+    ],
+    "spans": [],
+    "printNoDepth": true
+   }
+  },
+  {
+   "id": "cloop",
+   "type": "srccard",
+   "about": "The same job in C: a loop, greyed and taken away.",
+   "at": {
+    "x": 1060,
+    "y": 0,
+    "z": -110,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "c-logo-2",
+    "lang": "C",
+    "pages": [
+     [
+      "for (i = 0; i < n; i++)",
+      "  if (v[i].id == 942)",
+      "    v[i].likes++;"
+     ]
+    ],
+    "size": 19,
+    "from": [
+     -640,
+     0
+    ],
+    "printNoDepth": true
+   }
+  },
+  {
+   "id": "db",
+   "type": "sqltable",
+   "about": "The videos table, fed by the teal network line from the rack's SQL drawer; its planner and its index.",
+   "at": {
+    "x": 1040,
+    "y": 0,
+    "z": -580,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "planner": [
+     -600,
+     -345
+    ],
+    "tree": [
+     0,
+     -330
+    ],
+    "feed": [
+     [
+      -1130,
+      500
+     ],
+     [
+      -1130,
+      610
+     ],
+     [
+      -300,
+      610
+     ],
+     [
+      -300,
+      -168
+     ],
+     [
+      -222,
+      -168
+     ]
+    ],
+    "hop": 0
+   }
+  },
+  {
+   "id": "phwave",
+   "type": "jsbrowser",
+   "about": "The like leaving the phone by radio (comment 950): orange arcs open from the phone on the tower toward the server rack, then fade as the camera goes on to the table. No line, no card.",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "route": [
+     [
+      100,
+      0
+     ],
+     [
+      390,
+      -130
+     ]
+    ],
+    "air": 1,
+    "waveCol": "signal",
+    "fromY": 120,
+    "land": [
+     390,
+     40,
+     -130
+    ],
+    "stop": 1,
+    "waveLen": 120
+   }
+  },
+  {
+   "id": "sql-card",
+   "type": "stackcard",
+   "about": "SQL's card on the stack.",
+   "at": {
+    "x": 62,
+    "y": -4,
+    "z": -268,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "sql-logo",
+    "lw": 1,
+    "word": "SQL",
+    "gives": "Say what, not how",
+    "costs": "The engine decides how",
+    "w": 330,
+    "d": 96,
+    "to": [
+     83.3,
+     129,
+     238
+    ],
+    "px": 44
+   }
+  }
+ ],
+ "transition": {
+  "kind": "cut",
+  "length": 0
+ },
  "clips": {
   "$scenes": [
-   {"scene":"say-what","at":0,"file":"clips/01-say-what.jsonl"},
-   {"scene":"three-hops","at":27.334,"file":"clips/02-three-hops.jsonl"}
+   {
+    "scene": "say-what",
+    "at": 0,
+    "file": "clips/01-say-what.jsonl"
+   },
+   {
+    "scene": "three-hops",
+    "at": 27.334,
+    "file": "clips/02-three-hops.jsonl"
+   }
   ]
  },
  "carry": {
   "from": "ships-as-text@web",
-  "ids": ["tower","phone","js-card","memcore","gates","cpu2","compiler","same","stencil","lists","dc","dev-chrome","dev-unreal","dev-yt","lid-arm","lid-x86","bc","heap","heap2","jcard","swcard","gocard","tasks","req","race","rcard","gate","own","brw","life","blds","speed","bars","jsb1","jsb2","jsrc","tscard","pp","pcard","jit","jsq"]
+  "ids": [
+   "tower",
+   "phone",
+   "js-card",
+   "memcore",
+   "gates",
+   "cpu2",
+   "compiler",
+   "same",
+   "stencil",
+   "lists",
+   "dc",
+   "dev-chrome",
+   "dev-unreal",
+   "dev-yt",
+   "lid-arm",
+   "lid-x86",
+   "bc",
+   "heap",
+   "heap2",
+   "jcard",
+   "swcard",
+   "gocard",
+   "tasks",
+   "req",
+   "race",
+   "rcard",
+   "gate",
+   "own",
+   "brw",
+   "life",
+   "blds",
+   "speed",
+   "bars",
+   "jsb1",
+   "jsb2",
+   "jsrc",
+   "tscard",
+   "pp",
+   "pcard",
+   "jit",
+   "jsq"
+  ]
  },
  "made": "by hand: chapter 8 (SQL) as one shot from chapter 7's last frame: the SQL typed large, each clause lighting the table, the planner's two plans with their costs, the index's signposts, the latch (2026-11-16)"
 }

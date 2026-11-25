@@ -56,7 +56,7 @@
      ]
     ],
     "stop": 1,
-    "slipText": "likeButton.onclick = \u2026",
+    "slipText": "",
     "shipText": "MACHINE CODE",
     "shipSc": 0.8,
     "slipSc": 0.6,
@@ -66,7 +66,9 @@
      140,
      150,
      -40
-    ]
+    ],
+    "shipCubes": true,
+    "jsCube": true
    }
   },
   {
@@ -115,7 +117,8 @@
      600,
      62,
      -140
-    ]
+    ],
+    "jsCube": true
    }
   },
   {
@@ -156,7 +159,7 @@
      ]
     ],
     "stop": 1,
-    "slipText": "likeButton.onclick = \u2026",
+    "slipText": "",
     "slipSc": 0.6,
     "air": 1,
     "fromY": 34,
@@ -164,7 +167,8 @@
      820,
      80,
      -118
-    ]
+    ],
+    "jsCube": true
    }
   },
   {
@@ -215,8 +219,8 @@
    "about": "The page's JavaScript as it arrived: the click handler, the scroll handler and the fetch, then 41 as text.",
    "at": {
     "x": 640,
-    "y": 75,
-    "z": -380,
+    "y": 150,
+    "z": -470,
     "sc": 1,
     "rot": 0,
     "rx": 0.56,
@@ -295,7 +299,7 @@
    "at": {
     "x": 380,
     "y": 0,
-    "z": -720,
+    "z": -830,
     "sc": 1,
     "rot": 0,
     "rx": 0,
@@ -351,9 +355,9 @@
    "type": "srccard",
    "about": "TypeScript: the label, the error while you write, the fix, the labels erased.",
    "at": {
-    "x": 1220,
-    "y": 75,
-    "z": -380,
+    "x": 1400,
+    "y": 150,
+    "z": -470,
     "sc": 1,
     "rot": 0,
     "rx": 0.56,
@@ -562,6 +566,60 @@
      238
     ],
     "px": 44
+   }
+  },
+  {
+   "id": "t-interp",
+   "type": "callout",
+   "about": "(creator 1027) the engine reading the source text line by line: an interpreter",
+   "at": {
+    "x": 30,
+    "y": 40,
+    "z": -560,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "word": "Interpreter",
+    "sub": "reads line by line \u00b7 slow",
+    "w": 250,
+    "d": 40,
+    "px": 30,
+    "to": [
+     200,
+     0,
+     40
+    ]
+   }
+  },
+  {
+   "id": "t-jit",
+   "type": "callout",
+   "about": "(creator 1027) the just-in-time compiler turning the hot line into machine code",
+   "at": {
+    "x": 880,
+    "y": 40,
+    "z": -880,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "word": "JIT",
+    "sub": "just-in-time compiler",
+    "w": 220,
+    "d": 40,
+    "px": 30,
+    "to": [
+     -330,
+     -30,
+     30
+    ]
    }
   }
  ],

@@ -96,7 +96,9 @@ function build(p) {
   U.strip = new THREE.Group(); U.strip.visible = false; g.add(U.strip);
   // (creator, 2026-11-19 "this block with black blue boxes does not fit in this explanation") shipText: the shipped app is a
   // dark slip that says what it is (MACHINE CODE), the same shape as the page's text slip that rides this line later
-  if (p.shipText) { const st = String(p.shipText), sw = Math.max(120, st.length * 10 + 24);
+  // (creator 1024) shipCubes: what ships is machine code itself: eight cubes, cobalt for a 1 and black for a 0, riding the radio
+  if (p.shipCubes) { [...'10110010'].forEach((b, j) => { const m = rbox(16, 16, 16, b === '1' ? __jbK.ON : '#17181b', { r: 2.5, bevel: .8 }); m.position.set(-3.5 * 20 + j * 20, 0, 0); U.strip.add(m); }); }
+  else if (p.shipText) { const st = String(p.shipText), sw = Math.max(120, st.length * 10 + 24);
     U.strip.add(rbox(sw, 2.4, 30, P.ink, { r: 3, side: P.board }));
     const sp3 = ink(sw - 6, 26, (c, W, H) => txt(c, st, W / 2, H / 2 + 1, 13, { font: 'mono', weight: 700, col: P.card, align: 'center', base: 'middle' }), { ppu: 10, state: 1 }); sp3.position.y = 2.5; sp3.material.depthWrite = false; sp3.userData.flat = true; U.strip.add(sp3); }
   else { const car = rbox(8 * 17 + 8, 3, 24, P.caseSide, { r: 3, bevel: .6 }); U.strip.add(car);
@@ -112,8 +114,12 @@ function build(p) {
   U.likeD = likeDot(6); U.likeD.visible = false; g.add(U.likeD);
   { const st = p.slipText === '' ? '' : String(p.slipText || 'likeButton.onclick = …'), sw = st ? Math.max(120, st.length * 9 + 16) : 30; /* (comment 948) slipText '': a compact JS chip, the logo alone */
     U.slip2 = new THREE.Group(); U.slip2.visible = false; g.add(U.slip2);
-    U.slip2.add(rbox(sw, 2, 30, P.crease, { r: 3, side: P.paperEdge }));
-    const sp2 = ink(sw - 6, 26, (c, W, H) => { logo(c, 'javascript-logo', 2, 5, 16, 16); txt(c, st, 24, H / 2 + 1, 13, { font: 'mono', weight: 600, col: __jbK.INK, base: 'middle' }); }, { ppu: 10, state: 1 }); sp2.position.y = 2.1; sp2.material.depthWrite = false; U.slip2.add(sp2); sp2.userData.flat = true; }
+    // (creator 1025) jsCube: the script that ships is a warm yellow cube with JS on its front face, not a card
+    if (p.jsCube) { const cb = rbox(44, 44, 44, '#f2cc4a', { r: 4, bevel: 1.2, side: '#d9ae2c' }); cb.position.y = 0; U.slip2.add(cb);
+      for (const [ry, ox, oz] of [[0, 0, 22.3], [Math.PI / 2, 22.3, 0]]) { const fc = ink(40, 40, (c, W, H) => txt(c, 'JS', W - 5, H - 6, 20, { font: 'sans', weight: 800, col: P.ink, align: 'right', base: 'alphabetic' }), { ppu: 10, state: 1 }); fc.rotation.order = 'YXZ'; fc.rotation.y = ry; fc.rotation.x = Math.PI / 2; fc.position.set(ox, 22, oz); fc.material.depthWrite = false; fc.userData.flat = true; U.slip2.add(fc); }
+      const top = ink(40, 40, (c, W, H) => txt(c, 'JS', W / 2, H / 2 + 1, 20, { font: 'sans', weight: 800, col: P.ink, align: 'center', base: 'middle' }), { ppu: 10, state: 1 }); top.position.y = 44.1; top.material.depthWrite = false; top.userData.flat = true; U.slip2.add(top); }
+    else U.slip2.add(rbox(sw, 2, 30, P.crease, { r: 3, side: P.paperEdge }));
+    const sp2 = p.jsCube ? new THREE.Group() : ink(sw - 6, 26, (c, W, H) => { logo(c, 'javascript-logo', 2, 5, 16, 16); txt(c, st, 24, H / 2 + 1, 13, { font: 'mono', weight: 600, col: __jbK.INK, base: 'middle' }); }, { ppu: 10, state: 1 }); if (!p.jsCube) { sp2.position.y = 2.1; sp2.material.depthWrite = false; U.slip2.add(sp2); sp2.userData.flat = true; } }
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
   sp.castShadow = false;
   g.userData = U;

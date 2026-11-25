@@ -34,6 +34,7 @@ function __ppHaskell(c, x, y, w, h) { const s = Math.min(w / 481.89, h / 340.16)
 function __ppTile(v, spam, v2) { const o = new THREE.Group(); o.add(rbox(__ppTW, 6, __ppTW, P.paperHi, { r: 3, side: '#cfc6b2' }));
   const face = (val) => { const t = ink(__ppTW - 2, __ppTW - 2, (c, W, H) => txt(c, val, W / 2, H / 2 + 1, val.length > 1 ? 21 : 24, { font: 'mono', weight: 700, col: __ppK.INK, align: 'center', base: 'middle' }), { ppu: 10, lit: false, state: 1 }); t.position.y = 6.1; t.material.depthWrite = false; o.add(t); return t; };
   o.userData.f1 = face(v); if (v2) { o.userData.f2 = face(v2); o.userData.f2.visible = false; } return o; }
+const __ppFZ = new THREE.Color('#cfdbe6');   // (creator 1031) frozen: the box turns a cool ice tint
 function __ppLock(sc) { const lock = new THREE.Group(); lock.add(rbox(30 * sc, 26 * sc, 12 * sc, __ppK.METAL, { r: 3, side: '#8e9399' }));
   const sh = new THREE.Mesh(new THREE.TorusGeometry(10 * sc, 2.6 * sc, 8, 20, Math.PI), mat(P.memorySide)); sh.position.set(0, 26 * sc, 0); lock.add(sh); lock.userData.sh = sh; lock.userData.sc = sc; return lock; }
 function build(p) {
@@ -67,8 +68,11 @@ function build(p) {
         if (red > .01) { c.globalAlpha = red; c.fillStyle = __ppK.RED; rr(c, 2, 2, W - 4, H - 4, 8); c.fill(); c.globalAlpha = 1; }
         const col = red > .5 ? '#ffffff' : __ppK.INK;
         txt(c, v, W / 2, H / 2 + 2 + f * H, 60, { font: 'mono', weight: 700, col, align: 'center', base: 'middle' });
-        if (f > 0) txt(c, nw, W / 2, H / 2 + 2 - (1 - f) * H, 60, { font: 'mono', weight: 700, col, align: 'center', base: 'middle' }); c.restore(); },
-      { ppu: 6, lit: false, state: { f: 0, red: 0 } });
+        if (f > 0) txt(c, nw, W / 2, H / 2 + 2 - (1 - f) * H, 60, { font: 'mono', weight: 700, col, align: 'center', base: 'middle' });
+        // (creator 1031) frozen: a lock icon in the face's corner (no 3D padlock)
+        const la = s.lk || 0; if (la > .01) { c.globalAlpha = la; const x = W - 30, y = 10; c.strokeStyle = __ppK.INK; c.lineWidth = 3.4; c.beginPath(); c.arc(x + 10, y + 12, 7, Math.PI, 0); c.stroke(); c.fillStyle = __ppK.INK; rr(c, x, y + 11, 20, 15, 3); c.fill(); c.fillStyle = '#e3ebf2'; c.beginPath(); c.arc(x + 10, y + 18, 2.4, 0, 7); c.fill(); c.globalAlpha = 1; }
+        c.restore(); },
+      { ppu: 6, lit: false, state: { f: 0, red: 0, lk: 0 } });
     face.position.y = __ppBH + .2; face.material.depthWrite = false; o.add(face);
     const lk = __ppLock(1.3); lk.position.set(0, 14, __ppBW / 2 + 9); o.add(lk);
     return { o, m, face, lk }; });
@@ -130,8 +134,9 @@ function update(g, p, ch, x) {
   U.boxes.forEach((b, j) => { const own = j === 1;
     b.o.visible = trip > .002 && boff < .995; b.o.scale.setScalar(Math.max(.001, grow * (1 - boff)));
     b.o.position.x = __ppBOXX[j] + (own ? 3.5 * Math.sin(bump * Math.PI * 5) * (1 - bump) : 0);
-    reink(b.face, { f: own ? Math.round(roll * 30) / 30 : 0, red: own ? red : 0 }); b.m.color.set(own && red > .2 ? P.wrongSoft : __ppK.BOX);
-    const lj = lock - j * .06; b.lk.visible = lj > .002; b.lk.position.y = 14 + 60 * (1 - E(W(lj, 0, .25))); b.lk.scale.setScalar(Math.max(.001, E(W(lj, 0, .15))));
+    const lj = lock - j * .06, lkA = Math.round(E(W(lj, 0, .25)) * 20) / 20;
+    reink(b.face, { f: own ? Math.round(roll * 30) / 30 : 0, red: own ? red : 0, lk: lkA }); b.m.color.set(own && red > .2 ? P.wrongSoft : __ppK.BOX).lerp(__ppFZ, lkA * .85);
+    b.lk.visible = false; b.lk.position.y = 14 + 60 * (1 - E(W(lj, 0, .25))); b.lk.scale.setScalar(Math.max(.001, E(W(lj, 0, .15))));
     b.lk.userData.sh.position.y = 26 * b.lk.userData.sc + 9 * (1 - E(W(lj, .2, .38))); });
   { const sk = W(bump, 0, 1); U.spark.visible = sk > .002 && sk < .999 && boff < .5; if (U.spark.visible) { U.spark.position.set(__ppRING[0], __ppRING[1], __ppRING[2] + 2); U.spark.scale.setScalar(1 + 1.8 * sk); U.spark.material.opacity = (1 - sk) * on; } }
   // the frozen tray grows in place

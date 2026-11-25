@@ -85,7 +85,7 @@
 {"id":"tw-hiA-on","target":"tower","verb":"drive","channel":"hiA","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2801","word":5,"said":"translated","at":1.436},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"jsb1-line","target":"jsb1","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2801","word":5,"said":"translated","at":1.436},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"jsb1-ship","target":"jsb1","verb":"drive","channel":"ship","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2801","word":8,"said":"code","at":2.802},"length":2.6,"ease":"eio","by":"hand"}
-{"id":"cam-js","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[620,40,-250,0,34,2050,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2802","word":0,"said":"Open","at":5.933},"length":2,"by":"hand"}
+{"id":"cam-js","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[620,140,-330,0,34,2350,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2802","word":0,"said":"Open","at":5.933},"length":2,"by":"hand"}
 {"id":"tw-hiA-off2","target":"tower","verb":"drive","channel":"hiA","from":1,"to":0,"start":{"scene":"ships-as-text","part":"p2802","word":5,"said":"browser,","at":6.735},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"chr-lit","target":"dev-chrome","verb":"drive","channel":"lit","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2802","word":5,"said":"browser,","at":6.735},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"jsb2-line","target":"jsb2","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2802","word":8,"said":"rules","at":7.116},"length":0.8,"ease":"eio","by":"hand"}
@@ -99,7 +99,7 @@
 {"id":"js-r2","target":"jsrc","verb":"drive","channel":"run","from":1,"to":2,"start":{"scene":"ships-as-text","part":"p2803","word":19,"said":"it","at":16.265},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"jsb2-like1","target":"jsb2","verb":"drive","channel":"like","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2803","word":20,"said":"live","at":16.405},"length":1.1,"ease":"linear","by":"hand"}
 {"id":"js-r-off","target":"jsrc","verb":"drive","channel":"run","from":2,"to":-1,"start":{"scene":"ships-as-text","part":"p2804","word":0,"said":"That's","at":17.685},"length":0.2,"ease":"linear","by":"hand"}
-{"id":"cam-dev","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[540,40,-170,0,36,2250,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2804","word":0,"said":"That's","at":17.685},"length":1.4,"by":"hand"}
+{"id":"cam-dev","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[540,80,-230,0,36,2450,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2804","word":0,"said":"That's","at":17.685},"length":1.4,"by":"hand"}
 {"id":"chr-lit2","target":"dev-chrome","verb":"drive","channel":"lit","from":1,"to":0,"start":{"scene":"ships-as-text","part":"p2804","word":2,"said":"one","at":18.248},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"jsb3-line","target":"jsb3","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":2,"said":"one","at":18.248},"length":0.7,"ease":"eio","by":"hand"}
 {"id":"jsb1-slip","target":"jsb1","verb":"drive","channel":"slip","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":4,"said":"works","at":18.79},"length":0.7,"ease":"linear","by":"hand"}
@@ -108,7 +108,7 @@
 {"id":"chr-lit3","target":"dev-chrome","verb":"drive","channel":"lit","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":9,"said":"laptop","at":19.975},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"jsb3-slip","target":"jsb3","verb":"drive","channel":"slip","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":9,"said":"laptop","at":19.975},"length":0.85,"ease":"linear","by":"hand"}
 {"id":"unr-lit","target":"dev-unreal","verb":"drive","channel":"lit","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":12,"said":"TV","at":21.019},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"cam-js2","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[600,0,-385,0,58,3150,14],"eio"]],"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"JavaScript","at":23.438},"length":1.8,"by":"hand"}
+{"id":"cam-js2","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[560,0,-640,0,58,3300,14],"eio"]],"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"JavaScript","at":23.438},"length":1.8,"by":"hand"}
 {"id":"chr-lit-off","target":"dev-chrome","verb":"drive","channel":"lit","from":1,"to":0,"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"JavaScript","at":23.438},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"unr-lit-off","target":"dev-unreal","verb":"drive","channel":"lit","from":1,"to":0,"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"JavaScript","at":23.438},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"js-page1","target":"jsrc","verb":"drive","channel":"page","from":0,"to":1,"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"JavaScript","at":23.438},"length":0.6,"ease":"eio","by":"hand"}
@@ -116,3 +116,5 @@
 {"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":2,"to":2,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1,"ease":"eio","by":"hand"}
+{"id":"rb7-0-ti","target":"t-interp","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"rb7-0-tj","target":"t-jit","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
