@@ -60810,6 +60810,244 @@
           ]
         }
       ]
+    },
+    {
+      "n": 308,
+      "parent": 307,
+      "at": 1795645352357,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "swift-and-go"
+      ],
+      "changes": [
+        {
+          "scene": "swift-and-go",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p2301",
+              "say": "Different languages strike this balance between speed and safety in clever ways."
+            },
+            {
+              "id": "p2305",
+              "say": "On iPhones, Swift skips the sweeping collector and clips a tiny counter onto every object: the instant the last note is released, the counter hits zero and the object is freed on the spot, with no pause."
+            },
+            {
+              "id": "p2306",
+              "say": "Go, built at Google for data centres like the one your like just reached, keeps a collector, but one that sweeps alongside your program, in pauses under a millisecond."
+            },
+            {
+              "id": "p2309",
+              "say": "Its other trick is for a server juggling millions of likes at once: put the word go in front of a function call, and it becomes a tiny task that Go spreads across every core."
+            },
+            {
+              "id": "p2304",
+              "pause": "The managed card fills.",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "p2301",
+              "say": "Different languages strike this balance between speed and safety in clever ways."
+            },
+            {
+              "id": "p2305",
+              "say": "On iPhones, Swift skips the sweeping collector and clips a tiny counter onto every object: the instant the last note is released, the counter hits zero and the object is freed on the spot, with no pause."
+            },
+            {
+              "id": "p2306",
+              "say": "[seed:444189] \"Go\" - built at Google, for data centres like the one your like just reached, keeps a collector, but one that sweeps alongside your program, in pauses under a millisecond."
+            },
+            {
+              "id": "p2309",
+              "say": "Its other trick is for a server juggling millions of likes at once: put the word go in front of a function call, and it becomes a tiny task that Go spreads across every core."
+            },
+            {
+              "id": "p2304",
+              "pause": "The managed card fills.",
+              "seconds": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 309,
+      "parent": 308,
+      "at": 1795645439817,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "swift-and-go"
+      ],
+      "changes": [
+        {
+          "scene": "swift-and-go",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p2301",
+              "say": "Different languages strike this balance between speed and safety in clever ways."
+            },
+            {
+              "id": "p2305",
+              "say": "On iPhones, Swift skips the sweeping collector and clips a tiny counter onto every object: the instant the last note is released, the counter hits zero and the object is freed on the spot, with no pause."
+            },
+            {
+              "id": "p2306",
+              "say": "[seed:444189] \"Go\" - built at Google, for data centres like the one your like just reached, keeps a collector, but one that sweeps alongside your program, in pauses under a millisecond."
+            },
+            {
+              "id": "p2309",
+              "say": "Its other trick is for a server juggling millions of likes at once: put the word go in front of a function call, and it becomes a tiny task that Go spreads across every core."
+            },
+            {
+              "id": "p2304",
+              "pause": "The managed card fills.",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "p2301",
+              "say": "Different languages strike this balance between speed and safety in clever ways."
+            },
+            {
+              "id": "p2305",
+              "say": "On iPhones, Swift skips the sweeping collector and clips a tiny counter onto every object: the instant the last note is released, the counter hits zero and the object is freed on the spot, with no pause."
+            },
+            {
+              "id": "p2306",
+              "say": "[seed:444189] \"Go\", built at Google, for data centres where your like just arrived, keeps a collector, but one that sweeps alongside your program, in pauses under a millisecond."
+            },
+            {
+              "id": "p2309",
+              "say": "Its other trick is for a server juggling millions of likes at once: put the word go in front of a function call, and it becomes a tiny task that Go spreads across every core."
+            },
+            {
+              "id": "p2304",
+              "pause": "The managed card fills.",
+              "seconds": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 310,
+      "parent": 309,
+      "at": 1795645490269,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "swift-and-go"
+      ],
+      "changes": [
+        {
+          "scene": "swift-and-go",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p2301",
+              "say": "Different languages strike this balance between speed and safety in clever ways."
+            },
+            {
+              "id": "p2305",
+              "say": "On iPhones, Swift skips the sweeping collector and clips a tiny counter onto every object: the instant the last note is released, the counter hits zero and the object is freed on the spot, with no pause."
+            },
+            {
+              "id": "p2306",
+              "say": "[seed:444189] \"Go\", built at Google, for data centres where your like just arrived, keeps a collector, but one that sweeps alongside your program, in pauses under a millisecond."
+            },
+            {
+              "id": "p2309",
+              "say": "Its other trick is for a server juggling millions of likes at once: put the word go in front of a function call, and it becomes a tiny task that Go spreads across every core."
+            },
+            {
+              "id": "p2304",
+              "pause": "The managed card fills.",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "p2301",
+              "say": "Different languages strike this balance between speed and safety in clever ways."
+            },
+            {
+              "id": "p2305",
+              "say": "On iPhones, Swift skips the sweeping collector and clips a tiny counter onto every object: the instant the last note is released, the counter hits zero and the object is freed on the spot, with no pause."
+            },
+            {
+              "id": "p2306",
+              "say": "[seed:444189] \"Go\", built at Google, for data centres, where your \"like\" just arrived, keeps a collector, but one that sweeps alongside your program, in pauses under a millisecond."
+            },
+            {
+              "id": "p2309",
+              "say": "Its other trick is for a server juggling millions of likes at once: put the word go in front of a function call, and it becomes a tiny task that Go spreads across every core."
+            },
+            {
+              "id": "p2304",
+              "pause": "The managed card fills.",
+              "seconds": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 311,
+      "parent": 310,
+      "at": 1795645660381,
+      "author": "creator",
+      "note": "Edited a sentence in the Inspector.",
+      "scenes": [
+        "two-at-once"
+      ],
+      "changes": [
+        {
+          "scene": "two-at-once",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p2401",
+              "say": "But what if you need the raw speed of C++, with no translator between your code and the chip and no pauses, yet you still want memory safety?"
+            },
+            {
+              "id": "p2402",
+              "say": "[seed:621063] Moreover, what happens when two processor cores update the like count at the exact same instant -  both read forty-one, both add one, and both write forty-two."
+            },
+            {
+              "id": "p2403",
+              "say": "Two people tapped, but the count only went up by one."
+            },
+            {
+              "id": "p2404",
+              "say": "[seed:215880] Its called data race."
+            }
+          ],
+          "after": [
+            {
+              "id": "p2401",
+              "say": "But what if you need the raw speed of C++, with no translator between your code and the chip and no pauses, yet you still want memory safety?"
+            },
+            {
+              "id": "p2402",
+              "say": "[seed:621063] Moreover, what happens when two processor cores update the like count at the exact same instant -  both read forty-one, both add one, and both write forty-two."
+            },
+            {
+              "id": "p2403",
+              "say": "Two people tapped, but the count only went up by one."
+            },
+            {
+              "id": "p2404",
+              "say": "[seed:215880] Its called - data race."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

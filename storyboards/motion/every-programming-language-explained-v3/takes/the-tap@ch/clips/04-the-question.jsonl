@@ -41,5 +41,3 @@
 {"id":"tower-cost","target":"tower","channel":"cost","verb":"drive","from":0,"to":1,"ease":"linear","start":{"part":"p0403","scene":"the-question","word":15,"said":"each","lead":0,"by":"hand","at":62.659},"length":1.7,"by":"hand","moment":"the-question/p0403/15"}
 {"id":"room-light","target":"room","verb":"drive","channel":"dark","from":1,"to":0,"start":{"with":"camera-orbit-101","offset":0.2},"length":1.4,"ease":"eio","by":"hand"}
 {"id":"t-hand-0","target":"t-hand","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
-{"id":"t-hand-on","target":"t-hand","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"gates-hand","offset":0.6},"length":0.5,"ease":"eout","by":"hand","about":"(creator 973) the scale of wiring by hand, while the switches are set one at a time"}
-{"id":"t-hand-off","target":"t-hand","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"camera-orbit-101","offset":-0.1},"length":0.35,"ease":"eio","by":"hand"}

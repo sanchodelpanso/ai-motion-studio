@@ -20,7 +20,7 @@
 {"id":"note-stale","target":"note","verb":"drive","channel":"stale","from":0,"to":1,"start":{"scene":"the-note","part":"p1310","word":5,"said":"nothing","at":96.498},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"wall-stale","target":"wall","verb":"drive","channel":"stale","from":0,"to":1,"start":{"scene":"the-note","part":"p1309","word":10,"said":"hand","at":94.203},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"c12-roff3","target":"card12","verb":"drive","channel":"run","from":4,"to":-1,"start":{"scene":"the-stranger","part":"p1404","word":0,"said":"A","at":98.52},"length":0.02,"ease":"linear","by":"hand"}
-{"id":"cam-two","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-262,0,1225,0,56,2400,14],"eio"]],"start":{"scene":"the-stranger","part":"p1404","word":0,"said":"A","at":98.52},"length":2,"by":"hand"}
+{"id":"cam-two","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-300,0,1225,0,56,2520,14],"eio"]],"start":{"scene":"the-stranger","part":"p1404","word":0,"said":"A","at":98.52},"length":2,"by":"hand","about":"(review 2026-11-25) the admin code card whole at the left (it was cut), the lockers and both notes"}
 {"id":"n2-on","target":"note2","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"race-b"},"length":1.6,"ease":"eio"}
 {"id":"n2-ptr","target":"note2","verb":"drive","channel":"ptr","from":0,"to":1,"start":{"with":"race-b"},"length":0.4,"ease":"eio"}
 {"id":"n2-off","target":"note2","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"cam-free"},"length":1.2,"ease":"eio"}

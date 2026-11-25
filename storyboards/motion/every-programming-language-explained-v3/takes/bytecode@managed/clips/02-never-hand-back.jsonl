@@ -9,7 +9,6 @@
 {"id":"cf-alarm-off","target":"cfree","verb":"drive","channel":"alarm","from":1,"to":0,"start":{"after":"cf-strike","gap":0},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"cf-note-off","target":"cfree","verb":"drive","channel":"note","from":1,"to":0,"start":{"after":"cf-strike","gap":0},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"j-page","target":"jcard","verb":"drive","channel":"page","from":0,"to":1,"start":{"scene":"never-hand-back","part":"p2001","word":11,"said":"never","at":30.457},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"bc-comp-off","target":"bc","verb":"drive","channel":"comp","from":1,"to":2,"start":{"scene":"never-hand-back","part":"p2001","word":11,"said":"never","at":30.457},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"j-runa-off","target":"jcard","verb":"drive","channel":"runa","from":1,"to":0,"start":{"scene":"never-hand-back","part":"p2001","word":11,"said":"never","at":30.457},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"cf-off","target":"cfree","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"never-hand-back","part":"p2004","word":0,"said":"Every","at":39.922},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"heap-on","target":"heap","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"never-hand-back","part":"p2004","word":0,"said":"Every","at":39.922},"length":0.8,"ease":"eio","by":"hand"}
@@ -24,9 +23,8 @@
 {"id":"heap-n3","target":"heap","verb":"drive","channel":"n","from":2,"to":3,"start":{"scene":"never-hand-back","part":"p2004","word":3,"said":"in","at":41.023},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"heap-links","target":"heap","verb":"drive","channel":"links","from":0,"to":1,"start":{"scene":"never-hand-back","part":"p2004","word":4,"said":"one","at":41.243},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"heap-n4","target":"heap","verb":"drive","channel":"n","from":3,"to":6,"start":{"scene":"never-hand-back","part":"p2004","word":5,"said":"shared","at":41.463},"length":1.2,"ease":"eio","by":"hand"}
-{"id":"cam-room","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1190,0,1540,0,60,2850,14],"eio"]],"start":{"scene":"never-hand-back","part":"p2004","word":0,"said":"Every","at":39.922},"length":1.8,"by":"hand"}
-{"id":"heap-tie","target":"heap","verb":"drive","channel":"tie","from":0,"to":1,"start":{"scene":"never-hand-back","part":"p2004","word":17,"said":"parks","at":45.686},"length":1,"ease":"eio","by":"hand"}
-{"id":"heap-wake","target":"heap","verb":"drive","channel":"wake","from":0,"to":1,"start":{"after":"heap-tie","gap":-0.25},"length":1,"ease":"eio","by":"hand"}
+{"id":"cam-room","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1260,0,1590,0,60,3000,14],"eio"]],"start":{"scene":"never-hand-back","part":"p2004","word":0,"said":"Every","at":39.922},"length":1.8,"by":"hand","about":"(review 2026-11-25) the heap and the Java card both whole, the chip lids out of the top"}
+{"id":"heap-wake","target":"heap","verb":"drive","channel":"wake","from":0,"to":1,"start":{"scene":"never-hand-back","part":"p2004","word":17,"said":"parks","lead":-0.75},"length":1,"ease":"eio","by":"hand"}
 {"id":"heap-patrol","target":"heap","verb":"drive","channel":"patrol","from":0,"to":1,"start":{"scene":"never-hand-back","part":"p2004","word":24,"said":"tidy","at":47.327},"length":2.2,"ease":"eio","by":"hand"}
 {"id":"cam-heap2","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1060,0,1650,0,64,2000,14],"eio"]],"start":{"scene":"the-collector","part":"p2105","word":0,"said":"Every","at":48.858},"length":1.6,"by":"hand"}
 {"id":"j-r3","target":"jcard","verb":"drive","channel":"run","from":2,"to":3,"start":{"scene":"the-collector","part":"p2105","word":0,"said":"Every","at":48.858},"length":0.3,"ease":"eio","by":"hand"}
@@ -46,3 +44,4 @@
 {"id":"rb5-hide-t-sched","target":"t-sched","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cf-on","offset":0},"length":0.8,"by":"hand","about":"(creator 989/1000/1006) what earlier chapters left on the paper goes once, off camera, and stays gone"}
 {"id":"rb5-heap-hi","target":"heap","verb":"keys","channel":"hi","keys":[[0,0],[0.2,1,"eio"],[0.8,1],[1,0,"eio"]],"start":{"scene":"never-hand-back","part":"p2004","word":8,"said":"heap,","lead":0.25,"by":"hand"},"length":2.2,"by":"hand","about":"(creator 992) the room named as the narration names it"}
 {"id":"bc-away","target":"bc","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"bc-comp-off","offset":0.5},"length":0.6,"by":"hand","about":"(review) the runtime cards leave once the bytecode is told (they sat cut at the top of the heap's frames)"}
+{"id":"bc-comp-off","target":"bc","verb":"drive","channel":"comp","from":1,"to":2,"start":{"scene":"never-hand-back","part":"p2001","word":11,"said":"never","at":30.457},"length":0.5,"ease":"eio","by":"hand"}

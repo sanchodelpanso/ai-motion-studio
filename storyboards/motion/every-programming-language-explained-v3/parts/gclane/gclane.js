@@ -29,7 +29,9 @@ function __glC(v) { return Math.max(0, Math.min(1, v)); }
 function __glE(k) { const t = __glC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function __glProgram(c, W, H, s, p) {
   const xL = __glX0, xR = W - 14, yT = 44, yB = 84, t = s.t || 0, span = (xR - xL) / (__glSP * __glRATE);
-  txt(c, String(p.label || 'YOUR PROGRAM'), 14, (yT + yB) / 2 + 1, 19, { font: 'cond', weight: 800, col: __glK.INK, base: 'middle', track: .06, max: xL - 20 });
+  // (comment 1114) a logo before the name (the Go gopher's GO before COLLECTOR), so the lane says whose it is
+  let lx = 14; if (p.logo) { const h = 22, w = h * (Number(p.lw) || 2.4); if (logo(c, String(p.logo), lx, (yT + yB) / 2 - h / 2, w, h)) lx += w + 7; }
+  txt(c, String(p.label || 'YOUR PROGRAM'), lx, (yT + yB) / 2 + 1, 19, { font: 'cond', weight: 800, col: __glK.INK, base: 'middle', track: .06, max: xL - 6 - lx });
   txt(c, 'TIME →', xR, H - 12, 11, { font: 'cond', weight: 800, col: __glK.FAINT, align: 'right', base: 'middle', track: .2 });
   c.fillStyle = 'rgba(38,40,44,.18)'; c.fillRect(xL, yB + 3, xR - xL, 1.4);
   const gcs = Array.isArray(p.gcs) ? p.gcs : [], inGc = (u) => gcs.some(([a, b]) => u >= a && u < b);
@@ -40,7 +42,8 @@ function __glProgram(c, W, H, s, p) {
     c.fillStyle = __glK.GREY; c.beginPath(); c.roundRect(x0, yT - 4, Math.max(2, x1 - x0), yB - yT + 8, 4); c.fill();
     if (x1 - x0 > 26) txt(c, 'GC', (x0 + x1) / 2, (yT + yB) / 2 + 1, 17, { font: 'cond', weight: 800, col: '#ffffff', align: 'center', base: 'middle', track: .1 });
     if (p.gcNote && x1 - x0 <= 26 && a === gcs[0][0]) txt(c, String(p.gcNote), (x0 + x1) / 2, yT - 17, 15, { font: 'cond', weight: 800, col: __glK.INK, align: 'center', base: 'middle', track: .12 });
-    if (x1 - x0 > 60) txt(c, 'PROGRAM PAUSED', (x0 + x1) / 2, yT - 17, 16, { font: 'cond', weight: 800, col: __glK.INK, align: 'center', base: 'middle', track: .12 }); }
+    // (review 2026-11-25) the label kept on the card: centred over the pause, but never past the lane's ends (it read PROGRAM PAU at the right)
+    if (x1 - x0 > 60) { const lw = 158, lcx = Math.min(xR - lw / 2, Math.max(xL + lw / 2, (x0 + x1) / 2)); txt(c, 'PROGRAM PAUSED', lcx, yT - 17, 16, { font: 'cond', weight: 800, col: __glK.INK, align: 'center', base: 'middle', track: .12 }); } }
   // the work: one tick per step of the clock, none while the collector holds it up
   const n = Math.floor(t * __glRATE);
   for (let i = Math.max(0, n - Math.ceil(span * __glRATE) - 1); i <= n; i++) { const u = i / __glRATE; if (inGc(u)) continue; const x = X(u); if (x < xL - 6) continue;

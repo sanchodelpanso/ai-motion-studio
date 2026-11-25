@@ -54,21 +54,23 @@ function __stTable(c, W, H, s) {
   c.restore();
   __stROWS.forEach((r, i) => {
     const y = __stRowY(i), mine = i === __stMINE, grey = s.sweep != null && s.sweep >= y && (s.greyA || 0) > .01;
-    if (i % 2 && !mine) { c.fillStyle = __stK.ROW; c.fillRect(6, y - 13, W - 12, 26); }
-    const col = grey ? __stK.GREY : __stK.INK;
+    // (comment 1115, the yellow) zebra rows a faint grey, not the paper's cream: pale warm tints render as butter yellow
+    if (i % 2 && !mine) { c.fillStyle = 'rgba(38,40,44,.035)'; c.fillRect(6, y - 13, W - 12, 26); }
+    // row 942 marked the way the video marks what is acting now: solid coral, its type white (its soft coral tint rendered pale yellow)
+    const hot = mine ? Math.max(0, Math.min(1, s.row || 0)) : 0;
+    if (hot > .01) { c.save(); c.globalAlpha = hot; c.fillStyle = P.signal; rr(c, 6, y - 13, W - 12, 26, 3); c.fill(); c.restore(); }
+    const col = hot > .5 ? '#ffffff' : grey ? __stK.GREY : __stK.INK;
     txt(c, r[0], cx[0], y + 1, 14, { font: 'mono', weight: 700, col, base: 'middle' });
     txt(c, r[1], cx[1], y + 1, 14, { font: 'sans', weight: 600, col, base: 'middle', max: W - 260 });
     if (!mine) { txt(c, r[2], cx[2], y + 1, 14, { font: 'mono', weight: 700, col, align: 'right', base: 'middle' }); return; }
     // row 942's count: a fraction slides it like a tape, the old value out below, the new in from above
-    const cv = s.count ?? 41, lo = Math.floor(cv + 1e-6), f = cv - lo, vcol = (s.cgrn || 0) > .5 ? __stK.GRN : __stK.INK;
+    const cv = s.count ?? 41, lo = Math.floor(cv + 1e-6), f = cv - lo, vcol = hot > .5 ? '#ffffff' : (s.cgrn || 0) > .5 ? __stK.GRN : __stK.INK;
     const o = { font: 'mono', weight: 800, col: vcol, align: 'right', base: 'middle' };
     if (f < .001) txt(c, String(lo), cx[2], y + 1, 15, o);
     else { c.save(); c.beginPath(); c.rect(W - 80, y - 12, 72, 24); c.clip(); txt(c, String(lo), cx[2], y + 1 + f * 24, 15, o); txt(c, String(lo + 1), cx[2], y + 1 - (1 - f) * 24, 15, o); c.restore(); }
   });
   // row 942 outlined (id cell to its count)
-  // (creator 1091: "highlight this row with color") row 942 filled a soft coral under its type, its outline coral
-  if ((s.row || 0) > .01) { const y = __stRowY(__stMINE); c.save(); c.globalAlpha = s.row; c.globalCompositeOperation = 'multiply'; c.fillStyle = '#ffd9c9'; rr(c, 6, y - 13, W - 12, 26, 3); c.fill(); c.restore();
-    c.save(); c.globalAlpha = s.row; c.strokeStyle = P.signal; c.lineWidth = 1.6; rr(c, 4, y - 15, W - 8, 30, 5); c.stroke(); c.restore(); }
+  // (creator 1091: "highlight this row with color") row 942 solid coral with white type, drawn with the rows (one clean edge, no outline)
   // plan one's sweep: a bar racing down, the rows it passed grey
   // (review 2026-11-25: "the scan washes out the whole table") no wash over the rows it passed: their type greys, the coral bar runs
   if (s.sweep != null && s.sweep > 0) { c.fillStyle = __stK.ORA; c.globalAlpha = s.sweepA ?? 1; c.fillRect(6, s.sweep - 3, W - 12, 6); c.globalAlpha = 1; }

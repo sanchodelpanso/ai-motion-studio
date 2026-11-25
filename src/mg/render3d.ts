@@ -228,10 +228,6 @@ export class Renderer3D {
       b.hidSince = at.a > 0 ? undefined : (b.hidSince ?? performance.now());
       if (at.a !== b.alpha) { fade(o, at.a); b.alpha = at.a; }
       c.update?.(o, l.params, l.ch, x);
-      // a node faded out (a 0) stays hidden whatever its own update sets: a part whose update shows itself by its own
-      // channels (g.visible = on > …) kept drawing at opacity 0 and, still writing depth, hid a flat print laid where it
-      // had been (Programming Languages v3, the Rust race, 2026-11-25)
-      if (!(at.a > 0)) o.visible = false;
       for (const k of l.children) place(k, o);
     };
     for (const l of frame.layers) place(l, this.scene);

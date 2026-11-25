@@ -1,13 +1,39 @@
 {
  "$name": "padlock",
- "about": "Chapter 3's admin flag (scene 14; comment 555 turned the padlock into it): a small toggle switch on the paper, a dark base with a cream label is_admin and its settings 0 NO / 1 YES, a steel lever on NO; it flips to YES and the label turns red, blinking slowly.",
- "size": [60,46],
- "params": {"size":{"kind":"number","default":1,"about":"(comment 384) how many times its first size"}},
- "channels": {
-  "on": {"kind":"progress","default":1,"about":"0 → 1 present"},
-  "open": {"kind":"progress","default":0,"about":"0 → 1 the lever flips from 0 NO to 1 YES (its knob lit)"},
-  "red": {"kind":"progress","default":0,"about":"0 → 1 the label turns the alarm red, blinking slowly"}
+ "about": "Chapter 3's admin flag (scene 14; comment 555 turned the padlock into it; comment 1107 its style from the creator's picture): a slide switch set into a white plate, a red pill track sunk in it, a glossy red knob over one half and OFF in bold white on the other, is_admin printed under it; the knob slides across to ON and the name turns red, blinking slowly.",
+ "size": [
+  60,
+  46
+ ],
+ "params": {
+  "size": {
+   "kind": "number",
+   "default": 1,
+   "about": "(comment 384) how many times its first size"
+  }
  },
- "code": {"file":"parts/padlock/padlock.js"},
- "made": {"by":"hand","at":1794963678941}
+ "channels": {
+  "on": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 present"
+  },
+  "open": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the knob slides from OFF to ON (a small overshoot as it lands)"
+  },
+  "red": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the name turns the alarm red, blinking slowly"
+  }
+ },
+ "code": {
+  "file": "parts/padlock/padlock.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794963678941
+ }
 }

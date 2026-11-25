@@ -104,7 +104,6 @@
 {"id":"j-type","target":"jcard","verb":"drive","channel":"type","from":0,"to":4,"start":{"with":"j-on","offset":0.55},"length":1.5,"ease":"eio","by":"hand"}
 {"id":"j-run2","target":"jcard","verb":"drive","channel":"run","from":-1,"to":2,"start":{"scene":"bytecode","part":"p1904","word":11,"said":"they","at":10.113},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"j-span","target":"jcard","verb":"drive","channel":"spans","from":0,"to":1,"start":{"scene":"bytecode","part":"p1904","word":12,"said":"compile","at":10.273},"length":0.2,"ease":"linear","by":"hand"}
-{"id":"bc-comp","target":"bc","verb":"drive","channel":"comp","from":0,"to":1,"start":{"scene":"bytecode","part":"p1904","word":12,"said":"compile","at":10.273},"length":0.7,"ease":"eio","by":"hand"}
 {"id":"bc-tiles","target":"bc","verb":"drive","channel":"tiles","from":0,"to":4,"start":{"after":"bc-comp","gap":-0.15},"length":1.6,"ease":"eio","by":"hand"}
 {"id":"bc-dock","target":"bc","verb":"drive","channel":"dock","from":0,"to":1,"start":{"scene":"bytecode","part":"p1903","word":2,"said":"small","at":14.764},"length":1.3,"ease":"eio","by":"hand"}
 {"id":"bc-wire1","target":"bc","verb":"drive","channel":"wire","from":0,"to":1,"start":{"scene":"bytecode","part":"p1903","word":6,"said":"runtime,","at":16.609},"length":0.8,"ease":"eio","by":"hand"}
@@ -126,7 +125,6 @@
 {"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":1,"to":1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1,"ease":"eio","by":"hand"}
-{"id":"bc-comp-back","target":"bc","verb":"drive","channel":"comp","from":1,"to":2,"start":{"after":"bc-tiles","gap":0.1},"length":0.6,"ease":"eio","by":"hand","about":"(creator 986) once the tiles are in, the trace's stretch on the card pulls back to the card's edge: no line across the code"}
 {"id":"rb5-0-lane-p","target":"lane-p","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"rb5-0-lane-s","target":"lane-s","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"rb5-0-hp-used","target":"hp-used","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
@@ -137,3 +135,5 @@
 {"id":"rb5-cpu2-early","target":"cpu2","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"x86-shut","offset":0.4},"length":0.8,"by":"hand","about":"(creator 989) the server CPU under the lid fades as it closes: its traces go"}
 {"id":"rb5-0-ftie","target":"heap","verb":"drive","channel":"freshTie","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"cam-rt","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1570,0,1150,0,62,3600,14],"eio"]],"start":{"scene":"bytecode","part":"p1903","word":0,"said":"Put","lead":0},"length":1.4,"by":"hand","about":"(review) wide to the chips as the translator programs land on them"}
+{"id":"bc-comp","target":"bc","verb":"drive","channel":"comp","from":0,"to":1,"start":{"scene":"bytecode","part":"p1904","word":12,"said":"compile","at":10.273},"length":0.7,"ease":"eio","by":"hand"}
+{"id":"bc-comp-back","target":"bc","verb":"drive","channel":"comp","from":1,"to":2,"start":{"after":"bc-tiles","gap":0.1},"length":0.6,"ease":"eio","by":"hand","about":"(creator 986) once the tiles are in, the trace's stretch on the card pulls back to the card's edge: no line across the code"}

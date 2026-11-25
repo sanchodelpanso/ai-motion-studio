@@ -89,7 +89,7 @@ function __jeDraw(c, W, H, s) {
       const k = pos < 0 ? 1 + pos : 1, eb = __jeE(bk); let x = qx + Math.max(0, pos) * (qw + qg) - (pos < 0 ? (1 - k) * 60 : 0), y = qy;
       if (q === 'REPLY' && bk < .999) { x = SX + 6 + (x - SX - 6) * eb; y = SY + 20 + (qy - SY - 20) * eb - 70 * Math.sin(Math.PI * eb); }
       c.save(); c.globalAlpha = (pos < 0 ? k : 1);
-      c.fillStyle = q === 'REPLY' ? '#d3ebdc' : q === 'TAP' ? '#ffdccd' : __jeK.TILE; rr(c, x, y, qw, 64, 8); c.fill(); c.strokeStyle = q === 'REPLY' ? 'rgba(47,158,98,.6)' : q === 'TAP' ? 'rgba(255,106,61,.6)' : 'rgba(38,40,44,.28)'; c.lineWidth = 2; rr(c, x, y, qw, 64, 8); c.stroke();
+      c.fillStyle = q === 'REPLY' ? '#d3ebdc' : __jeK.TILE; /* (comment 1115) the TAP tile neutral, its coral outline and word mark it: the pale peach read as yellow */ rr(c, x, y, qw, 64, 8); c.fill(); c.strokeStyle = q === 'REPLY' ? 'rgba(47,158,98,.6)' : q === 'TAP' ? 'rgba(255,106,61,.6)' : 'rgba(38,40,44,.28)'; c.lineWidth = 2; rr(c, x, y, qw, 64, 8); c.stroke();
       txt(c, q, x + qw / 2, y + 33, 17, { font: 'cond', weight: 800, col: q === 'REPLY' ? __jeK.GRN : q === 'TAP' ? __jeK.CORAL : __jeK.INK, align: 'center', base: 'middle', track: .08 }); c.restore(); });
     txt(c, 'WAITING TASKS', qx, qy - 20, 17, { font: 'cond', weight: 800, col: __jeK.SOFT, base: 'middle', track: .16 });
     // the request out to the network while the runner goes on, and its reply coming back
@@ -99,13 +99,13 @@ function __jeDraw(c, W, H, s) {
     c.fillStyle = __jeK.DARK; rr(c, SX, SY, 126, 64, 8); c.fill(); txt(c, 'SERVER', SX + 63, SY + 33, 17, { font: 'cond', weight: 800, col: '#f2efe8', align: 'center', base: 'middle', track: .14 });
     if (out > .01) { const eo = __jeE(out), ox = (cx + 40) + (SX + 63 - cx - 40) * eo, oy = (cy - R) + (SY + 32 - cy + R) * eo - 60 * Math.sin(Math.PI * eo), wait = out > .999 && bk < .01;
       c.save(); c.globalAlpha = out > .999 ? (bk > .01 ? 0 : 1) : 1; c.fillStyle = __jeK.CORAL; rr(c, ox - 58, oy - 17, 116, 34, 8); c.fill(); txt(c, 'POST /like', ox, oy + 1, 16, { font: 'mono', weight: 700, col: '#ffffff', align: 'center', base: 'middle' }); c.restore();
-      if (wait || out > .5) { c.save(); c.globalAlpha = __jeC((out - .5) * 3) * (1 - bk); txt(c, 'the like is in flight: the runner goes on', SX + 126, SY + 92, 18, { font: 'cond', weight: 800, col: __jeK.CORAL, align: 'right', base: 'middle', track: .04 }); c.restore(); } }
+      if (wait || out > .5) { c.save(); c.globalAlpha = __jeC((out - .5) * 3) * (1 - bk); /* (review 2026-11-25) two short lines under the SERVER, clear of WAITING TASKS */ txt(c, 'the like is in flight:', SX + 126, SY + 84, 17, { font: 'cond', weight: 800, col: __jeK.CORAL, align: 'right', base: 'middle', track: .04 }); txt(c, 'the runner goes on', SX + 126, SY + 104, 17, { font: 'cond', weight: 800, col: __jeK.CORAL, align: 'right', base: 'middle', track: .04 }); c.restore(); } }
     c.restore();
   }
 }
 function build(p) {
   const g = new THREE.Group(), U = {};
-  const cd = card(__jeW, __jeD, __jeDraw, { t: 1.6, col: '#f1ecdf', side: P.cardSide, r: 8, ppu: 3, state: {} });
+  const cd = card(__jeW, __jeD, __jeDraw, { t: 1.6, col: P.card, side: P.cardSide, r: 8, ppu: 3, state: {} });
   U.body = cd; g.add(cd); U.print = cd.userData.print; U.print.castShadow = false;
   g.traverse(o => { if (o.isMesh && o !== U.print) { o.castShadow = true; o.receiveShadow = true; } });
   g.userData = U;

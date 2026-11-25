@@ -155,8 +155,10 @@ function __upd_bctray(g, p, ch, x) {
   // (comp 1 → 2: the stretch lying on the card pulls back to the card's edge, so it never crosses the card's next page)
   const solo = E(C(ch.solo ?? 0)), keep = 1 - solo;
   const comp2 = C((ch.comp ?? 2) - 1);
-  if (comp2 > 0) __btRange(U.comp, Math.max(E(comp2) * U.compCard, solo), 1); else __btDraw(U.comp, E(W(comp, 0, .35)));
-  fronts.push(__btLight(U.compR, E(W(comp, .3, 1)), 1 - W(tiles, .4, 1.2)));
+  // (comment 1111, "remove wire from paper") trace: false: the tray still rises as the compile reaches it, with no trace drawn
+  if (p.trace === false) { U.comp.forEach(m => { m.visible = false; }); U.compR.rods.forEach(m => { m.visible = false; }); U.compR.head.visible = false; }
+  else { if (comp2 > 0) __btRange(U.comp, Math.max(E(comp2) * U.compCard, solo), 1); else __btDraw(U.comp, E(W(comp, 0, .35)));
+    fronts.push(__btLight(U.compR, E(W(comp, .3, 1)), 1 - W(tiles, .4, 1.2))); }
   // the tiles fill the tray in turn, each growing in its place
   // (creator, 2026-11-19: hide the last explanation once it ends) solo 0 → 1: the tray, its tiles, the other runtimes and the small
   // chips sink back into the paper and their traces draw back; only the first runtime stays (the one the collector belongs to)

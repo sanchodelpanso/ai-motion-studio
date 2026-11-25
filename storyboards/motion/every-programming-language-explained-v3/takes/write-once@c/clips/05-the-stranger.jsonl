@@ -24,7 +24,7 @@
 {"id":"m-lkbad","target":"memcore","verb":"drive","channel":"lkbad","from":0,"to":1,"start":{"after":"r14-run","gap":-0.05},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"stat-on","target":"stat70","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1407","word":9,"said":"cause","lead":0.3,"at":116.425},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"stat-off","target":"stat70","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"the-stranger","part":"p1407","word":15,"said":"serious","at":118.937,"by":"hand"},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"cam-stack3","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[159,185,-137,75,28,1550,14],"eio"]],"start":{"with":"stat-off"},"length":2,"by":"hand"}
+{"id":"cam-stack3","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[190,104,-80,75,28,1150,14],"eio"]],"start":{"with":"stat-off"},"length":2,"by":"hand","about":"(comment 1108) the stack and its C card centred and large, the compiler out of the frame; chapter 4 opens from the same framing"}
 {"id":"cc-on","target":"c-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"after":"cam-stack3","gap":-1.1},"length":0.6,"ease":"eio"}
 {"id":"cc-gives","target":"c-card","verb":"drive","channel":"gives","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1407","word":17,"said":"holes","at":119.577,"by":"hand"},"length":0.55,"ease":"eio","by":"hand"}
 {"id":"cc-costs","target":"c-card","verb":"drive","channel":"costs","from":0,"to":1,"start":{"scene":"the-stranger","part":"p1407","word":19,"said":"C","at":120.538,"by":"hand"},"length":0.55,"ease":"eio","by":"hand"}
@@ -35,7 +35,7 @@
 {"id":"n3-on","target":"note3","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"c14-r0","offset":0.05},"length":1.1,"ease":"eio","by":"hand"}
 {"id":"n3-ptr","target":"note3","verb":"drive","channel":"ptr","from":0,"to":1,"start":{"after":"n3-on","gap":-0.3},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"n3-send","target":"note3","verb":"drive","channel":"send","from":0,"to":1,"start":{"with":"wall-admin","offset":0.1},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"n3-off","target":"note3","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"cam-stack3"},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"n3-off","target":"note3","verb":"drive","channel":"on","from":1,"to":0,"start":{"with":"stat-on","offset":-0.2},"length":0.6,"ease":"eio","by":"hand","about":"(review 2026-11-25) the stale note goes as the 70% tag lands (the tag sat on it, their lines crossed)"}
 {"id":"s14-yours-dim","target":"card12","verb":"keys","channel":"at.a","keys":[[0,null],[1,0.35,"eio"]],"start":{"with":"c14-on"},"length":0.6,"by":"hand"}
 {"id":"s14-note-dim","target":"note","verb":"keys","channel":"at.a","keys":[[0,null],[1,0.35,"eio"]],"start":{"with":"c14-on"},"length":0.6,"by":"hand"}
 {"id":"s14-yours-up","target":"card12","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"c14-roff"},"length":0.5,"by":"hand"}
@@ -47,6 +47,6 @@
 {"id":"pl-end-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"with":"cam-stack3"},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-end-blk","target":"tower","verb":"drive","channel":"pullBlk","from":0,"to":0,"start":{"with":"cam-stack3"},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-end-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"with":"cam-stack3","offset":0.9},"length":1.1,"ease":"eio","by":"hand"}
-{"id":"ret-push-the-stranger-101","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-237,0,1250,3,56,2256,14],"eio"]],"start":{"scene":"the-stranger","part":"p1405","word":0,"said":"Your","lead":0,"at":107.169},"length":10,"by":"hand","about":"(retention pass 2026-11-24) a 18 s hold on one framing: a slow push-in from this sentence"}
+{"id":"ret-push-the-stranger-101","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-295,0,1235,2,56,2470,14],"eio"]],"start":{"scene":"the-stranger","part":"p1405","word":0,"said":"Your","lead":0,"at":107.169},"length":10,"by":"hand","about":"(retention pass 2026-11-24) a 18 s hold on one framing: a slow push-in from this sentence"}
 {"id":"tower-back3","target":"tower","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"cam-stack3","offset":0},"length":0.8,"by":"hand"}
 {"id":"phone-back3","target":"phone","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"with":"cam-stack3","offset":0},"length":0.8,"by":"hand"}

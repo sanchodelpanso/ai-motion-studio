@@ -22,7 +22,8 @@ function __gsDraw(c, W, H, s) {
   c.fillStyle = 'rgba(38,40,44,.10)'; c.fillRect(__gsCX, 76, 1.5, H - 96);
   // the code, its go keyword lit
   const hi = __gsC(s.hi || 0);
-  if (hi > .01) { c.save(); c.globalAlpha = hi; c.fillStyle = 'rgba(255,106,61,.12)'; rr(c, 12, __gsLY(1) - 22, __gsCX - 24, 44, 6); c.fill(); c.fillStyle = __gsK.CORAL; rr(c, 12, __gsLY(1) - 22, 5, 44, 2.5); c.fill(); c.restore(); }
+  // (comment 1115) no warm wash behind the line: under the studio light any pale warm tint reads as yellow; the coral bar marks it
+  if (hi > .01) { c.save(); c.globalAlpha = hi; c.fillStyle = __gsK.CORAL; rr(c, 12, __gsLY(1) - 22, 5, 44, 2.5); c.fill(); c.restore(); }
   __gsCODE.forEach((ln, i) => txt(c, ln, 28, __gsLY(i) + 1, 26, { font: 'mono', weight: 500, col: __gsK.INK, base: 'middle' }));
   if (hi > .01) { const cw = 26 * .6, x0 = 28 + 4 * cw; c.save(); c.globalAlpha = hi; c.fillStyle = __gsK.CORAL; rr(c, x0 - 5, __gsLY(1) - 16, 2 * cw + 10, 32, 6); c.fill(); txt(c, 'go', x0, __gsLY(1) + 1, 26, { font: 'mono', weight: 700, col: '#ffffff', base: 'middle' }); c.restore();
     c.save(); c.globalAlpha = hi; txt(c, 'go: start it as its own task, and don’t wait for it', 28, __gsLY(3) + 4, 21, { font: 'cond', weight: 600, col: __gsK.CORAL, base: 'middle', track: .02 }); c.restore(); }
@@ -43,7 +44,8 @@ function __gsDraw(c, W, H, s) {
   if (one > .01 && sp < .6) { const e = __gsE(one), x0 = 330, y0 = __gsLY(1), x1 = L0 + 70, y1 = __gsCORE(0), x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e - 50 * Math.sin(Math.PI * e);
     const a = Math.min(1, one * 3) * (1 - __gsC((sp - .2) / .3)); __gsChip(c, x, y, 128, 34, a, 'save(like)');
     c.save(); c.globalAlpha = a * (1 - __gsC(sp / .2)); txt(c, 'a tiny task', x, y - 30, 15, { font: 'cond', weight: 800, col: __gsK.CORAL, align: 'center', base: 'middle', track: .08 }); c.restore(); }
-  const ct = Math.round(s.count || 0); if (ct > 0) { c.fillStyle = '#ffdccd'; rr(c, X, H - 62, W - X - 24, 44, 8); c.fill();
+  // (comment 1115) the plate neutral grey, as the lanes' tiles: its old pale peach rendered as butter yellow
+  const ct = Math.round(s.count || 0); if (ct > 0) { c.fillStyle = __gsK.TILE; rr(c, X, H - 62, W - X - 24, 44, 8); c.fill();
     txt(c, 'TASKS STARTED', X + 18, H - 39, 18, { font: 'cond', weight: 800, col: __gsK.CORAL, base: 'middle', track: .14 });
     txt(c, ct.toLocaleString('en-US'), W - 44, H - 39, 24, { font: 'mono', weight: 700, col: __gsK.INK, align: 'right', base: 'middle' }); }
 }
