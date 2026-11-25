@@ -55,12 +55,14 @@ function build(p) {
         if (CELLS) for (let j = 0; j < 8; j++) { const cx = x + j * (CS + CG), on = ln[j] === '1', L = s && s.lit || 0;
           c.fillStyle = L > .5 ? (on ? '#2c54c6' : P.ink) : 'rgba(255,255,255,.55)'; rr(c, cx, yy - CS / 2, CS, CS, CS * .18); c.fill();
           c.strokeStyle = L > .5 ? 'rgba(20,22,26,.55)' : 'rgba(38,40,44,.45)'; c.lineWidth = .5; rr(c, cx + .25, yy - CS / 2 + .25, CS - .5, CS - .5, CS * .18); c.stroke(); }
+        else if (code && !grey && /^(LOAD|STORE|ADD|SUB|JUMP|MOV)\b/.test(ln)) asmTxt(c, ln, x, yy + T1 * .04, T1, { weight: WT, base: 'middle' });   // (creator 975)
         else txt(c, ln, x, yy + T1 * .04, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02 });
         c.restore(); });
     } else if (wd && tape && !sub) { c.save(); c.beginPath(); c.rect(x0 + 1, y0 + 1.5, bw - 2, H2 - 3); c.clip();
       txt(c, wdA, x, cd / 2 + T1 * .04 + H2 * altE, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02 });
       txt(c, wdB, x, cd / 2 + T1 * .04 - H2 * (1 - altE), T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02 }); c.restore();
-    } else if (wd) txt(c, wd, x, sub ? cd / 2 - STEP / 2 + T1 * .04 : cd / 2 + T1 * .04, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02, max: cw - 2 * PAD });
+    } else if (wd && code && !grey && /^(LOAD|STORE|ADD|SUB|JUMP|MOV)\b/.test(wd)) asmTxt(c, wd, x, sub ? cd / 2 - STEP / 2 + T1 * .04 : cd / 2 + T1 * .04, T1, { weight: WT, base: 'middle', max: cw - 2 * PAD });   // (creator 975) assembly set as an editor sets it
+    else if (wd) txt(c, wd, x, sub ? cd / 2 - STEP / 2 + T1 * .04 : cd / 2 + T1 * .04, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02, max: cw - 2 * PAD });
     if (sub) txt(c, sub, x, cd / 2 + STEP / 2 + T2 * .04, T2, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02, max: cw - 2 * PAD });
   };
   // a tag with a second line has a taller canvas (the line unit stays the d given), so its two full-size lines fit

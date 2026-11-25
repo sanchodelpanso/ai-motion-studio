@@ -165,7 +165,7 @@ function build(p) {
   U.xwords = __mSTR.slice(0, 4).map((base, i) => { const m = ink(150, __mNUM * __mRP, __mWordStripDraw(base), { ppu: i ? 5 : 6, lit: false, state: { n: 0 } }); m.position.set(-264 + 75, 10.25, __mMZ(base) - __mRP / 2 + __mNUM * __mRP / 2); m.visible = false; m.material.depthWrite = false; g.add(m); return m; });
   U.xtail = ink(150, 24 * __mRP, __mTailDraw, { ppu: 6, lit: false, state: { n: 0 } }); U.xtail.position.set(-264 + 75, 10.25, __mMZ(__mINS) - __mRP / 2 + 12 * __mRP); U.xtail.visible = false; U.xtail.material.depthWrite = false; g.add(U.xtail); U.xtailZ = U.xtail.position.z;
   U.newRows = __mNEWW.map((w) => { const bits = __mBitsOf(w), row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(bits[j] === '1' ? K.ON : K.OFF)); m.visible = false; g.add(m); row.push(m); } return row; });
-  U.newW = __mNEWW.map((w, r) => { const m = ink(150, __mRP, (c) => txt(c, w, 2, __mRP / 2 + 1, __mWS, { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' }), { ppu: 8, lit: false, state: 1 }); m.position.set(-264 + 75, 10.3, __mMZ(__mINS + r)); m.visible = false; m.material.depthWrite = false; g.add(m); return m; });
+  U.newW = __mNEWW.map((w, r) => { const m = ink(150, __mRP, (c) => asmTxt(c, w, 2, __mRP / 2 + 1, __mWS, { weight: 700, light: true, base: 'middle' }), { ppu: 8, lit: false, state: 1 }); m.position.set(-264 + 75, 10.3, __mMZ(__mINS + r)); m.visible = false; m.material.depthWrite = false; g.add(m); return m; });
   U.jpair = ink(__mRX1 - __mRX0 + 6, 70, __mRingDraw, { ppu: 8, lit: false, state: null }); U.jpair.position.set((__mRX0 + __mRX1) / 2, 10.3, __mMZ(__mINS) + __mRP / 2); U.jpair.visible = false; U.jpair.material.depthWrite = false; g.add(U.jpair);
   U.jrings = []; for (let i = 0; i < 5; i++) { const r = ink(__mRX1 - __mRX0 + 6, 36, __mRingDraw, { ppu: 8, lit: false, state: null }); r.position.set((__mRX0 + __mRX1) / 2, 10.3, 0); r.visible = false; r.material.depthWrite = false; g.add(r); U.jrings.push(r); }
   U.jarc = __mArc(g, __mJA, __mJB, __mJW);
@@ -191,7 +191,7 @@ function build(p) {
     for (const z of [-54, -45, -36]) pl('cap', U0 * .85, 509, z, false);
     pl('ind', U0 * 1.15, 530, -45, true); pl('ind', U0 * 1.15, 547, -45, true);
     pl('cap', U0 * .7, 566, -49, true); pl('res', U0 * .7, 576, -49, true); }
-  const cuG = new THREE.Group(); cuG.position.set(__mCU.x0 + __mCU.w / 2 - cpu.position.x, 12, __mCU.z0 + __mCU.d / 2 - cpu.position.z); cpu.add(cuG);
+  const cuG = new THREE.Group(); cuG.position.set(__mCU.x0 + __mCU.w / 2 - cpu.position.x, 12, __mCU.z0 + __mCU.d / 2 - cpu.position.z); cpu.add(cuG); U.cuG = cuG;
   // (2026-11-15) its values in pockets cut into it, the memory cells' boxes the other way round: a tape on each floor
   const cuBox = pocketBox(__mCU.w, 14, __mCU.d, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets: __mCUPockets() }); cuG.add(cuBox);
   U.pk = {};
@@ -201,7 +201,7 @@ function build(p) {
   // (the panel's print writes no depth: clear over the pockets, it hid the tapes on their floors below it)
   U.cutop.material.depthWrite = false;
   U.ir = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mIRX(j) - __mCU.x0 - __mCU.w / 2, 14 + __mPH, __mIRZ - __mCU.z0 - __mCU.d / 2); m.visible = false; cuG.add(m); U.ir.push(m); }
-  const rgG = new THREE.Group(); rgG.position.set(__mRG.x0 + __mRG.w / 2 - cpu.position.x, 12, __mRG.z0 + __mRG.d / 2 - cpu.position.z); cpu.add(rgG);
+  const rgG = new THREE.Group(); rgG.position.set(__mRG.x0 + __mRG.w / 2 - cpu.position.x, 12, __mRG.z0 + __mRG.d / 2 - cpu.position.z); cpu.add(rgG); U.rgG = rgG;
   const rgBox = pocketBox(__mRG.w, 14, __mRG.d, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets: __mRGPockets() }); rgG.add(rgBox);
   for (const q of __mRGPockets()) U.pk[q.key] = pocketInk(rgBox, q, tapeDraw, { gap: 3 });
   U.rtop = ink(__mRG.w - 4, __mRG.d - 4, __mRegDraw, { ppu: 8, lit: false, state: null }); U.rtop.position.y = 14.2; rgG.add(U.rtop); U.rtop.material.depthWrite = false;

@@ -444,4 +444,6 @@ function update(g, p, ch, x) {
   }
   // in the CPU diagram no chip-scale dimension lines (comment 211: they overlapped the ALU's name)
   U.paper.visible = b > .5 && !inCpu;
+  // (creator 974) ghost 0 → 1: the ALU goes to a wireframe (surfaces see-through, edges in thin ink) while another part is in play
+  wireframe(g, Math.max(0, Math.min(1, ch.ghost ?? 0)), .6);
 }

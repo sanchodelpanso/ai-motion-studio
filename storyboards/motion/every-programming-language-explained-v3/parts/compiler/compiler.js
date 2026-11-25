@@ -87,7 +87,9 @@ function __kTape(c, W, H, s) {
   s = s || {}; const r = Math.min(W, H) * .2, k = s.k ?? 1, lv = s.live || 0;
   const face = __kMix(__kK.TAPE, __kK.PAPER, lv), col = __kMix('#8a9098', P.board, lv);
   c.save(); rr(c, 0, 0, W, H, r); c.fillStyle = face; c.fill(); c.clip();
-  const put = (v, dy) => { if (v) txt(c, v, W / 2, H / 2 + 1 + dy, s.size ?? H * .6, { font: s.font || 'mono', weight: s.font === 'cond' ? 800 : 500, col, align: 'center', base: 'middle' }); };
+  // (creator 975) a line of assembly on a tape is set as an editor sets it (asmTxt): on the live white tape in paper inks, idle in light ones, dimmed
+  const isAsm = (v) => /^(LOAD|STORE|ADD|SUB|JUMP)\b/.test(String(v));
+  const put = (v, dy) => { if (!v) return; if (isAsm(v)) { c.save(); c.globalAlpha = .55 + .45 * lv; asmTxt(c, v, W / 2, H / 2 + 1 + dy, s.size ?? H * .6, { font: s.font || 'mono', weight: s.font === 'cond' ? 700 : 500, light: lv < .5, align: 'center', base: 'middle' }); c.restore(); } else txt(c, v, W / 2, H / 2 + 1 + dy, s.size ?? H * .6, { font: s.font || 'mono', weight: s.font === 'cond' ? 800 : 500, col, align: 'center', base: 'middle' }); };
   if (k <= 0) put(s.prev || '', 0); else if (k >= 1) put(s.v, 0);
   else { const e = k * k * (3 - 2 * k); put(s.prev || '', H * e); put(s.v, H * e - H); }
   c.restore();

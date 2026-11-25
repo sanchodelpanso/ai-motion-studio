@@ -25,11 +25,11 @@ function __mMemDraw(c, W, H, s) {
     // scene 7 on: the PROGRAM row's assembly beside its cells, typed in as it gets its nickname (nick: how far)
     const nr = Math.max(i === 1 ? (s.nk1 || 0) : 0, Math.min(1, ((s.nick || 0) - i) / .8));
     // (comment 369, 663) the address the slipped cell made, beside row 0x00, until it is repaired: a plain light word (the alert stays the cell's own red face, comment 465)
-    if (i === 0 && (s.adw || 0) > .01 && nr <= 0) { c.save(); c.beginPath(); c.rect(X(-264), z - 15, 150 * s.adw, 30); c.clip(); txt(c, '→ 0x0F', X(-262), z + 1, __mWS, { font: 'mono', weight: 700, col: K.LT, base: 'middle' }); c.restore(); }
-    if (i < 4 && nr > 0 && !(i === 3 && (s.r3 || 0) > .01)) { const r = nr; c.save(); c.beginPath(); c.rect(X(-264), z - 15, 150 * r, 30); c.clip(); txt(c, __mWORDS[i], X(-262), z + 1, __mWS, { font: 'mono', weight: 700, col: K.LT, base: 'middle' }); c.restore(); }
+    if (i === 0 && (s.adw || 0) > .01 && nr <= 0) { c.save(); c.beginPath(); c.rect(X(-264), z - 15, 150 * s.adw, 30); c.clip(); asmTxt(c, '→ 0x0F', X(-262), z + 1, __mWS, { weight: 700, light: true, base: 'middle' }); c.restore(); }
+    if (i < 4 && nr > 0 && !(i === 3 && (s.r3 || 0) > .01)) { const r = nr; c.save(); c.beginPath(); c.rect(X(-264), z - 15, 150 * r, 30); c.clip(); asmTxt(c, __mWORDS[i], X(-262), z + 1, __mWS, { weight: 700, light: true, base: 'middle' }); c.restore(); }
     // scene 8: the list's rows filling the free rows show their assembly too (lw)
     // (comment 313) typed in one row after another as lw runs 0 → 1, never several rows in one frame
-    if (i >= 4 && i < prog && (s.lw || 0) > .01) { const r = __mC((s.lw || 0) * 8 - (i - 4)); if (r > .01) { c.save(); c.beginPath(); c.rect(X(-264), z - 15, 200 * r, 30); c.clip(); txt(c, __mRowWord(i), X(-262), z + 1, __mWsz(__mRowWord(i)), { font: 'mono', weight: 700, col: K.LT, base: 'middle' }); c.restore(); } }
+    if (i >= 4 && i < prog && (s.lw || 0) > .01) { const r = __mC((s.lw || 0) * 8 - (i - 4)); if (r > .01) { c.save(); c.beginPath(); c.rect(X(-264), z - 15, 200 * r, 30); c.clip(); asmTxt(c, __mRowWord(i), X(-262), z + 1, __mWsz(__mRowWord(i)), { weight: 700, light: true, base: 'middle' }); c.restore(); } }
     // scene 7: one row outlined at a time (a line on the sheet and the row it became)
     if (s.hr === i) __mFade(c, s.hrA, () => __mRowRing(c, X(__mRX0), z, __mRX1 - __mRX0));
   }
@@ -167,16 +167,19 @@ function __mStripDraw(base) {
     const tpOf = (r) => r === __mJA ? (s.ha || 0) : r === __mJB ? (s.hb || 0) : 0;
     const lab = (t, y, a, tp) => { if (!(a > .002)) return; c.save(); c.globalAlpha = Math.min(1, a);
       if (tp > .002) { c.save(); c.globalAlpha = Math.min(1, a) * Math.min(1, tp); c.beginPath(); c.roundRect(50 - 35, y - 14.5, 70, 29, 7); c.fillStyle = P.card; c.fill(); c.restore(); }
-      txt(c, t, 50, y + 1, 21, { font: 'mono', weight: 700, col: tp > .002 ? __mMix(__mK.LT, __mK.INK, Math.min(1, tp)) : __mK.LT, align: 'center', base: 'middle' }); c.restore(); };
+      txt(c, t, 50, y + 1, 21, { font: 'mono', weight: 600, col: tp > .002 ? __mMix(__mK.LTS, __mK.INK, Math.min(1, tp)) : __mK.LTS, align: 'center', base: 'middle' }); c.restore(); };
     c.save(); c.beginPath(); c.rect(0, 0, W, n * R); c.clip();
     for (let k = 0; k < n; k++) { const r = base + k; if (r >= 12 && r < 16) continue; if (r < I || ik < .001) lab(__mHEX(r), k * R + R / 2, 1, tpOf(r)); }
     if (ik >= .001) {
       for (let q = 0; q < 2; q++) { const r = I + q; if (r >= base && r < base + n) lab(__mHEX(r), (r - base) * R + R / 2, (s.nk || [1, 1])[q]); }
       for (let o = Math.max(I, base - 2); o < base + n; o++) {
         const y = (o - base + 2 * ik) * R + R / 2, q = Math.min(o - I, 16), t = __mC((rp - q * .045) / .25);
-        if (t <= 0) lab(__mHEX(o), y, 1, tpOf(o));
-        else if (t >= 1) lab(__mHEX(o + 2), y, 1);
-        else { const e = __mE(t); c.save(); c.beginPath(); c.rect(0, y - R / 2, W, R); c.clip(); lab(__mHEX(o), y + e * R, 1); lab(__mHEX(o + 2), y - (1 - e) * R, 1); c.restore(); }
+        // (creator 976) the shift is shown on the numbers themselves: every moved address lies on a white tape while its row
+        // slides down, and again as it ticks on by two, the tape fading a moment after: a wave runs down the column
+        const fo = __mC((rp - q * .045 - .25) / .35), hl = ik > .001 && ik < .999 ? Math.sin(Math.PI * ik) : 0, tk = t > 0 ? 1 - fo : 0, tp = Math.max(hl, tk);
+        if (t <= 0) lab(__mHEX(o), y, 1, Math.max(tpOf(o), tp));
+        else if (t >= 1) lab(__mHEX(o + 2), y, 1, tp);
+        else { const e = __mE(t); c.save(); c.beginPath(); c.rect(0, y - R / 2, W, R); c.clip(); lab(__mHEX(o), y + e * R, 1, tp); lab(__mHEX(o + 2), y - (1 - e) * R, 1, tp); c.restore(); }
       }
     }
     c.restore();
@@ -187,15 +190,15 @@ function __mStripDraw(base) {
 function __mWordStripDraw(base) {
   return (c, W, H, s) => {
     s = s || {}; const n = Math.min(__mNUM, s.n || 0);
-    for (let k = 0; k < n; k++) { const r = base + k; if (r >= __mINS) break; if (r >= 12 && r < 16) continue; txt(c, __mRowWord(r), 2, k * __mRP + __mRP / 2 + 1, __mWsz(__mRowWord(r)), { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' }); }
+    for (let k = 0; k < n; k++) { const r = base + k; if (r >= __mINS) break; if (r >= 12 && r < 16) continue; asmTxt(c, __mRowWord(r), 2, k * __mRP + __mRP / 2 + 1, __mWsz(__mRowWord(r)), { weight: 700, light: true, base: 'middle' }); }
   };
 }
 // the tail: the list from row 0x80 on, as it was written before the two rows went in, n rows of it
 function __mTailDraw(c, W, H, s) {
   s = s || {}; const n = Math.min(24, s.n || 0);
-  for (let k = 0; k < n; k++) txt(c, __mRowWord(__mINS + k), 2, k * __mRP + __mRP / 2 + 1, __mWsz(__mRowWord(__mINS + k)), { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' });
+  for (let k = 0; k < n; k++) asmTxt(c, __mRowWord(__mINS + k), 2, k * __mRP + __mRP / 2 + 1, __mWsz(__mRowWord(__mINS + k)), { weight: 700, light: true, base: 'middle' });
 }
 // the two rows inserted, their assembly
-function __mNewDraw(c) { __mNEWW.forEach((w, r) => txt(c, w, 2, r * __mRP + __mRP / 2 + 1, __mWS, { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' })); }
+function __mNewDraw(c) { __mNEWW.forEach((w, r) => asmTxt(c, w, 2, r * __mRP + __mRP / 2 + 1, __mWS, { weight: 700, light: true, base: 'middle' })); }
 // a ring printed round a row of the list (scene 8), its colour its state
 function __mRingDraw(c, W, H, s) { if (!s) return; if (s === __mK.RING) { zoneRing(c, 3, 3, W - 6, H - 6, 5); return; } c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 5); c.lineWidth = 3.5; c.strokeStyle = s; c.stroke(); }

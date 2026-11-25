@@ -479,4 +479,9 @@ function update(g, p, ch, x) {
   U.knots.forEach((A, j) => { __mArcSet(A, jOn ? __mW(knots, j * .15, j * .15 + .45) : 0, K.RED); __mArcFade(A, markA); });
   __mArcFade(U.jarc, markA); if (markA < .999) U.jdot.visible = false;
   void head;
+  // (creator 974) wireframe the parts not in play: gmem the memory, gcu the control unit (counter, register, decoder),
+  // grg the registers, gbus the buses on the paper, gbase the CPU's board under them (each 0 → 1)
+  wireframe(U.mem, __mC(v('gmem')), .6); wireframe(U.cuG, __mC(v('gcu')), .6); wireframe(U.rgG, __mC(v('grg')), .6);
+  wireframe(U.buses, __mC(v('gbus')), .6);
+  { const k = __mC(v('gbase')); for (const o of U.cpu.children) if (o !== U.cuG && o !== U.rgG) wireframe(o, k, .6); }
 }
