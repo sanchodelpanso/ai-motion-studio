@@ -14,7 +14,11 @@
 // (ADD R1 1 in its own cells, ●○ 01 0001) rides in along it, each register cell is written again (the one that differs
 // turns over), the decoder's red tapes slide out below as green ones slide in from above (ADD, R1, 1: right), the JUMP
 // row's red eases off and its ADD row (●○) is outlined.
-// (comment 677) a small plate above the register says whose bits it holds: ARM's (the phone's) while it holds the pattern fed from the
+// (comment 1055, the creator: "make this 2 cpu identical, plus we have arm label on x86 chip") one design with the phone's
+// CPU in memcore: the same names in the same places (PROGRAM COUNTER, INSTRUCTION, DECODER, R0–R3, ALU, CPU), the same
+// pockets, wires, small parts and the same gate-cascade ALU (the part gates, built here at rest); only its opcode table
+// pairs the words with other cells. The ARM / X86 plate is gone.
+// (comment 677, superseded by 1055) a small plate above the register says whose bits it holds: ARM's (the phone's) while it holds the pattern fed from the
 // memory, crossfading to X86 as the compiler's own row is written in; the cell that differs is ringed by a thin light outline as it turns over.
 const __xK = { ON: P.blue, OFF: '#060607', OFFP: '#4e4e4e', LT: P.memoryInk, LTS: '#8a9098', DIM: '#b9bec6', RED: P.wrong, LED: P.signal, GOLD: P.pad, IRW: P.caseSide, CREAMS: '#d9ccad' };
 const __xOPC = [['01', 'LOAD'], ['10', 'ADD'], ['00', 'STORE'], ['11', 'JUMP']];
@@ -33,26 +37,24 @@ function __xAlarm(b) { return __xMix('#5a1a12', __xK.RED, .25 + .75 * b); }
 function __xLerp(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
 function __xCUPockets() {
   return [{ key: 'pc', x: 15, y: 48, w: 115, h: 62, r: 10 },
-    ...__xFIELD.map(([a, b], k) => { const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13; return { key: 'f' + k, x: x0 + 1, y: 141, w: x1 - x0 - 2, h: 46, r: 8 }; }),
+    ...__xFIELD.map(([a, b], k) => { const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, wl = k === 0 ? 26 : 0; return { key: 'f' + k, x: x0 + 1 - wl, y: 141, w: x1 - x0 - 2 + wl, h: 46, r: 8 }; }),
     { key: 'op', x: 436, y: 48, w: 132, h: 142, r: 8 }];
 }
 function __xRGPockets() { return [0, 1, 2, 3].map(i => ({ key: 'r' + i, x: 62, y: 31 + i * 50, w: 162, h: 38, r: 7 })); }
 function __xCUDraw(c, W, H, s) {
   s = s || {}; const P2 = Object.fromEntries(__xCUPockets().map(p => [p.key, p]));
-  txt(c, 'CONTROL UNIT', 12, 18, 15, { font: 'cond', weight: 800, col: __xK.LT, base: 'middle', track: .18 });
-  txt(c, 'PROGRAM COUNTER', 15, 40, 11, { font: 'cond', weight: 800, col: __xK.LTS, base: 'middle', track: .1 });
-  txt(c, 'INSTRUCTION REGISTER', 148, 40, 11, { font: 'cond', weight: 800, col: __xK.LTS, base: 'middle', track: .1 });
-  txt(c, 'DECODER', 148, 128, 11, { font: 'cond', weight: 800, col: __xK.LTS, base: 'middle', track: .1 });
-  txt(c, 'OPCODES', 440, 40, 11, { font: 'cond', weight: 800, col: __xK.LTS, base: 'middle', track: .1 });
+  // (comment 1055) memcore's names, sizes and places: PROGRAM COUNTER over its box in two lines, a thin divider, INSTRUCTION
+  // over its cells, DECODER left of its fields
+  txt(c, 'PROGRAM', 15, 12, 20, { font: 'cond', weight: 800, col: __xK.LT, base: 'middle', track: .05 });
+  txt(c, 'COUNTER', 15, 32, 20, { font: 'cond', weight: 800, col: __xK.LT, base: 'middle', track: .05 });
+  c.fillStyle = 'rgba(239,236,228,.35)'; c.fillRect(137.5, 6, 2, 104);
+  txt(c, 'INSTRUCTION', 148, 21, 24, { font: 'cond', weight: 800, col: __xK.LT, base: 'middle', track: .02 });
+  txt(c, 'DECODER', 15, 164, 24, { font: 'cond', weight: 800, col: __xK.LT, base: 'middle', track: .05 });
   // (comment 469) the fields' brackets and underlines as the phone's decoder has them: one neutral light ink (no coral,
   // amber or cobalt meanings), underlines included (review 475)
   __xFIELD.forEach(([a, b], k) => { const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, ink = 'rgba(239,236,228,.6)'; void P2['f' + k];
     c.strokeStyle = ink; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 119); c.lineTo(x1, 119); c.lineTo(x1, 114); c.stroke();
     c.fillStyle = ink; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill(); });
-  if ((s.sa || 0) > .01) { const x = 318, y = 8, w = 98, h = 26, a = s.sa, k = s.sk || 0;
-    c.save(); c.globalAlpha = a; flatCard(c, x, y, w, h, {});
-    const one = (id, word, al) => { if (al <= .01) return; c.save(); c.globalAlpha = a * al; logo(c, id, x + 8, y + 5, 26, 16); txt(c, word, x + 42, y + h / 2 + 1, 17, { font: 'cond', weight: 700, col: TAG_INK, base: 'middle', track: .06 }); c.restore(); };
-    one('arm-logo', 'ARM', 1 - k); one('intel-logo', 'X86', k); c.restore(); }
   if (s.hi > .01) { const q = P2.op; c.save(); c.globalAlpha = Math.min(1, s.hi); zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3); c.restore(); }
   if (s.pc > .01) { const q = P2.pc; c.save(); c.globalAlpha = Math.min(1, s.pc); zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3); c.restore(); }
 }
@@ -83,8 +85,7 @@ function __xTape2(c, W, H, s) {
   c.save(); rr(c, 0, 0, W, H, r); c.lineWidth = Math.max(.35, H * .03); c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke(); c.restore();
 }
 function __xRegDraw(c) {
-  txt(c, 'REGISTERS', 12, 18, 15, { font: 'cond', weight: 800, col: __xK.LT, base: 'middle', track: .18 });
-  __xRGPockets().forEach((q, i) => txt(c, 'R' + i, 30, q.y + q.h / 2 + 1, 22, { font: 'cond', weight: 800, col: __xK.LT, align: 'center', base: 'middle' }));
+  __xRGPockets().forEach((q, i) => txt(c, 'R' + i, 30, q.y + q.h / 2 + 1, 24, { font: 'cond', weight: 800, col: __xK.LT, align: 'center', base: 'middle' }));
 }
 // a trace lying on what it crosses (memcore's __mPath)
 function __xPath(g, pts, w, mt) {
@@ -142,11 +143,20 @@ function build(p) {
   const g = new THREE.Group(), U = {}, body = new THREE.Group(); g.add(body); U.body = body;
   const path = Array.isArray(p.path) && p.path.length > 2 ? p.path : __xPATH;
   // the board: the kit's black PCB with natural edges and gold fingers along its near edge, as the phone's CPU
-  const plate = pcbBoard(600, 12, 510, { r: 12, tile: 220, notches: [[-170, 1, 8]] }); body.add(plate);
-  const cf = pcbFingers(600 * .62, 34, 12, .7); cf.position.set(600 * .17, 12, 255 - 9); body.add(cf);
+  // (comment 1055) memcore's board: its notch and fingers where the phone's CPU has them, CPU and ALU printed as there
+  const plate = pcbBoard(600, 12, 510, { r: 12, tile: 220, notches: [[130, 1, 8]] }); body.add(plate);
+  const cf = pcbFingers(600 * .62, 34, 12, .7); cf.position.set(-600 * .17, 12, 255 - 9); body.add(cf);
   const ctop = ink(596, 506, (c, W, H) => {
     txt(c, 'CPU', W - 18, H - 18, 22, { font: 'cond', weight: 800, col: __xK.CREAMS, align: 'right', base: 'middle', track: .25 });
-  }, { ppu: 5, lit: false, state: 1 }); ctop.position.y = 12.2; ctop.material.depthWrite = false; body.add(ctop);
+    txt(c, 'ALU', 334, 268, 24, { font: 'cond', weight: 800, col: __xK.CREAMS, align: 'center', base: 'middle', track: .25 });
+  }, { ppu: 6, lit: false, state: 1 }); ctop.position.y = 12.2; ctop.material.depthWrite = false; body.add(ctop);
+  // (comment 1055) memcore's cluster of small parts below the opcode table (memcore x, z → here x - 300, z + 35)
+  if (TUNE.smd) { const U0 = TUNE.smdUnit ?? 7, pl = (k, u, x, z, rot) => { const sp = smdPart(k, u); if (rot) sp.rotation.y = Math.PI / 2; sp.position.set(x - 300, 12, z + 35); body.add(sp); };
+    for (const z of [-50, -41]) pl('res', U0 * .7, 474, z, false);
+    for (const z of [-50, -41]) pl('res', U0 * .8, 490, z, false);
+    for (const z of [-54, -45, -36]) pl('cap', U0 * .85, 509, z, false);
+    pl('ind', U0 * 1.15, 530, -45, true); pl('ind', U0 * 1.15, 547, -45, true);
+    pl('cap', U0 * .7, 566, -49, true); pl('res', U0 * .7, 576, -49, true); }
   // the control unit, its pockets, its register's dark pane and eight cells, its print
   const cuG = new THREE.Group(); cuG.position.set(__xCU.x, 12, __xCU.z); body.add(cuG);
   const cuBox = pocketBox(__xCU.w, 14, __xCU.d, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets: __xCUPockets() }); cuG.add(cuBox);
@@ -165,12 +175,33 @@ function build(p) {
   // the registers, idle
   const rgG = new THREE.Group(); rgG.position.set(__xRG.x, 12, __xRG.z); body.add(rgG);
   const rgBox = pocketBox(__xRG.w, 14, __xRG.d, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets: __xRGPockets() }); rgG.add(rgBox);
-  for (const q of __xRGPockets()) reink(pocketInk(rgBox, q, tapeDraw, { gap: 3 }), { v: '0', size: 22, face: __xK.OFFP, col: P.memorySide });
+  for (const q of __xRGPockets()) reink(pocketInk(rgBox, q, tapeDraw, { gap: 3 }), { v: '0', size: 22, face: __xK.OFFP, col: '#9ba0a8' });
   const rtop = ink(__xRG.w - 4, __xRG.d - 4, __xRegDraw, { ppu: 8, lit: false, state: 1 }); rtop.position.y = 14.2; rtop.material.depthWrite = false; rgG.add(rtop);
-  // its ALU: a plain chip of the kit in the slot
-  const alu = qfp(150, 100, 9, 20, 'ALU'); alu.position.set(130, 12, 110); body.add(alu);
-  // the internal data bus along the board, as the phone's CPU has it
+  // (comment 1055) its ALU: the phone's gate cascade (the part gates, built here and held at rest), not a plain chip; its
+  // travelling lights are dropped (it never computes here)
+  const GT = typeof __components !== 'undefined' ? __components.gates : null;
+  if (GT && GT.build) { U.alu = GT.build({ feedback: false }); U.alu.position.set(130, 12, 110); body.add(U.alu);
+    for (const l of (U.alu.userData.lamps || [])) if (l.parent) l.parent.remove(l); }
+  else { const alu = qfp(150, 100, 9, 20, 'ALU'); alu.position.set(130, 12, 110); body.add(alu); }
+  // the wires on the board, gold, as the phone's CPU has them (memcore's __mWD … __mWR, x - 300, z + 35): the internal data
+  // bus with its branch into the registers, R1 → the ALU's input A, the decoder's number → input B, RESULT → back into R1
+  const Y = 12.6, on = (pts) => pts.map(([x, y, z]) => [x - 300, y, z + 35]);
   __xPath(body, [[-299, 12.6, -20], [111, 12.6, -20]], 3);
+  for (const w of [[[150, Y, -55], [150, Y, -40]], [[260, Y, 52], [288, Y, 52], [288, Y, 152], [374, Y, 152], [374, Y, 140]], [[430, Y, -70], [430, Y, 10]],
+    [[562, Y, 75], [588, Y, 75], [588, Y, 186], [268, Y, 186], [268, Y, 70], [260, Y, 70]]]) __xPath(body, on(w), 3);
+  // the opcode lines (memcore's comment 659): from under the register's first two cells over the panel's top margin, down
+  // the gutter beside the table, a stub into each row
+  { const yT = 26.5, op = (L) => -270 + 66 + L * 34; __xPath(body, on([[201, yT, -220], [201, yT, -228], [446, yT, -228], [446, yT, op(3)]]), 2.4);
+    for (let i = 0; i < 4; i++) __xPath(body, on([[446, yT, op(i)], [456.5, yT, op(i)]]), 2.4); }
+  // the decoder's register field to R1 (memcore's comments 229–250): three gold traces down the control unit's front, under
+  // the data bus through two vias, up the registers' face and into R1
+  { const yT = 26.4, yP = 12.4, zCU = -69.6;
+    for (const o of [-3, 0, 3]) {
+      const x = 277 + o, zt = 37 + o;
+      __xPath(body, on([[x, yT, -78], [x, yT, zCU], [x, yP, zCU], [x, yP, -61]]), 1.5);
+      __xPath(body, on([[x, yP, -49], [x, yP, zt], [260.6, yP, zt], [260.6, yT, zt], [237 + o, yT, zt], [237 + o, yT, 42]]), 1.5);
+      for (const z of [-61, -49]) { const v = cyl(1.9, .5, __xK.GOLD, 16); v.material = pinMat(); v.position.set(x - 300, yP - .1, z + 35); body.add(v); }
+    } }
   // the bus from the memory's rail: three gold traces on the paper (the rail itself is the memory's)
   // (comment 318) on the paper, not on the board: drawn out from the rail as the board comes, never scaled with it
   U.bus = [-8, 0, 8].map(o => __xPath(g, __xOffset(path.slice(1).map(q => [q[0], 1, q[2]]), o), 3.4));
@@ -188,7 +219,7 @@ function build(p) {
   g.userData = U;
   return g;
 }
-function update(g, p, ch) {
+function update(g, p, ch, x) {
   const U = g.userData, rise = __xC(ch.rise ?? 1), hi = __xC(ch.hi ?? 0), feed = __xC(ch.feed ?? 0), dec = __xC(ch.decode ?? 0);
   // (comment 318: it popped in whole, its print flat at 45% size on the first frame) the bus draws out from the memory's
   // rail over the first half of rise, then the board grows up from nothing where it stands, its top printed as it grows
@@ -215,12 +246,16 @@ function update(g, p, ch) {
   // (good) the noise slides out below, the right fields slide in from above, green
   const gv = ['ADD', 'R1', '1'], gk = [0, 1, 2].map(i => Math.round(__xW(good, .5 + i * .1, .64 + i * .1) * 20) / 20);
   for (let k = 0; k < 3; k++) {
+    // (2026-11-25) chapter 3 starts with the decoder cleared (decode 0): the right fields slide in from above all the same
+    if (good > .5 && !noise) { reink(U.pk['f' + k], gk[k] >= 1 ? { v: gv[k], face: __xGRN, size: 20, col: P.crease } : { two: 1, prev: '', v: gv[k], k: gk[k], faceP: 'rgba(0,0,0,0)', face: __xGRN, size: 20 }); continue; }
     if (good > .5 && noise) { reink(U.pk['f' + k], gk[k] >= 1 ? { v: gv[k], face: __xGRN, size: 20, col: P.crease } : { two: 1, prev: vals[k], v: gv[k], k: gk[k], faceP: __xAlarm(bl), face: __xGRN, size: 20 }); continue; }
     reink(U.pk['f' + k], { v: vals[k], prev: '', k: nk < 1 ? Math.round(nk * 20) / 20 : 0, face: noise ? __xAlarm(bl) : null, size: 20, col: noise ? '#ffffff' : null });
   }
   reink(U.pk.pc, { v: feed > .02 ? '0x01' : '', paper: feed > .02, size: 27 });
+  // (comment 1055) the ALU at rest, as the phone's is between its laps: set in the CPU, dark, no tags, no result
+  if (U.alu && typeof __components !== 'undefined' && __components.gates.update) __components.gates.update(U.alu, { feedback: false }, { build: 1, path: 0, a: -1, b: -1, res: -1, op: 0, pat: 0, flip: 0, rattle: 0, cpu: 1, lit: 0, tags: 0, tagA: 1, tagB: 1, resk: 1, fb: 0, hand: 0, ghost: 0, dim: 0 }, x);
   // (comment 284) no row of this table is marked until the decoder reads noise: then its JUMP row (●●, the cells the phone
   // reads as ADD) rings red, as the decoder reads noise
-  { const jr = __xW(dec, .6, .75) * (1 - __xW(good, .45, .72)), a2 = __xW(good, .6, .82); reink(U.pk.op, { hj: Math.round(__xC(ch.hij ?? 0) * (1 - Math.min(1, jr * 2)) * 10) / 10, op: jr > .01 ? 3 : -1, a: Math.round(jr * 10) / 10, red: jr > .01, bl, op2: a2 > .01 ? 1 : -1, a2: Math.round(a2 * 10) / 10 }); }
-  reink(U.cutop, { sa: Math.round(__xW(feed, .7, .8) * 10) / 10, sk: Math.round(__xW(good, .38, .5) * 10) / 10, hi: Math.round(hi * 10) / 10, red: Math.round(__xW(dec, .6, .75) * (1 - __xW(good, .45, .75)) * 10) / 10, pc: feed > .02 && feed < .3 ? 1 : 0 });
+  { const jr = __xW(dec, .6, .75) * (1 - __xW(good, .45, .72)), a2 = __xW(good, .6, .82); reink(U.pk.op, { hj: Math.round(__xC(ch.hij ?? 0) * (1 - Math.min(1, jr * 2)) * (1 - __xW(good, .45, .72)) * 10) / 10, op: jr > .01 ? 3 : -1, a: Math.round(jr * 10) / 10, red: jr > .01, bl, op2: a2 > .01 ? 1 : -1, a2: Math.round(a2 * 10) / 10 }); }
+  reink(U.cutop, { hi: Math.round(hi * 10) / 10, red: Math.round(__xW(dec, .6, .75) * (1 - __xW(good, .45, .75)) * 10) / 10, pc: feed > .02 && feed < .3 ? 1 : 0 });
 }

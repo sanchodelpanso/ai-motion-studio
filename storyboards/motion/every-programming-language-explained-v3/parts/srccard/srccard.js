@@ -28,7 +28,10 @@ function __scLayout(p) {
   const maxCh = Math.max(...pages.flat().map(l => l.length), 8), notes = Array.isArray(p.notes) ? p.notes : [];
   const noteW = notes.length ? Math.max(...notes.map(n => String(n[2]).length)) * cw + S * 1.4 : 0;
   const msgs = Array.isArray(p.msgs) ? p.msgs : [], msgW = msgs.length ? Math.max(...msgs.flatMap(m => String(m[0]).split('\n').map(t => t.length))) * S * .46 + PAD * 2 : 0, msgN = msgs.length ? Math.max(...msgs.map(m => String(m[0]).split('\n').length)) : 0;
-  const W = Math.max(Number(p.w) || 0, PAD * 2 + maxCh * cw + noteW + S, msgW), rows = Math.max(...pages.map(a => a.length));
+  // (comment 1071, the creator: "make card narrower so it does not overflow") a note needs room after its own line only, not
+  // after the longest line of every page: the Rust card was 933 wide for a note beside a lone "}"
+  const noteFit = notes.map(n => { const ln = ((pages[n[0]] || [])[n[1]]) || ''; return PAD + ln.length * cw + S * 1.2 + String(n[2]).length * cw + PAD; }); void noteW;
+  const W = Math.max(Number(p.w) || 0, PAD * 2 + maxCh * cw + S, msgW, ...noteFit), rows = Math.max(...pages.map(a => a.length));
   const codeH = rows * LP + PAD, MSG = msgs.length ? Math.round(S * (msgN > 1 ? 1.3 + 1.05 * msgN : 2.4)) : 0, H = TAB + codeH + MSG + PAD * .6;
   return { pages, S, cw, LP, PAD, TAB, W: Math.ceil(W), H: Math.ceil(H), MSG, notes, msgs, rowY: (i) => TAB + PAD * .55 + i * LP + LP / 2 };
 }
@@ -158,6 +161,8 @@ function build(p) {
 function update(g, p, ch, x) {
   const U = g.userData, L = U.L, from = (Array.isArray(p.from) ? p.from : [-700, 0]).map(Number);
   const on = __scE(ch.on ?? 1); g.visible = on > .002; U.body.position.set(from[0] * (1 - on), 0, from[1] * (1 - on));
+  // (creator 1077) grow: the card opens out of a point at its middle (where the script cube lands) instead of sliding in
+  if (p.grow) U.body.scale.setScalar(Math.max(.001, on));
   const runa = __scC(ch.runa ?? 1), run = ch.run ?? -1, runA = runa * __scC(run + 1), q = (v, n) => Math.round(v * n) / n;
   // the dot: at the running line's margin, gliding between lines when run is between two
   U.dot.visible = runA > .02 && on > .02; U.dot.scale.setScalar(Math.max(.001, runA)); if (U.dot.visible) { const r0 = Math.max(0, run), y0 = L.rowY(Math.floor(r0)), y1 = L.rowY(Math.ceil(r0)), f = __scE(r0 - Math.floor(r0)); U.dot.position.set(-L.W / 2 + L.PAD * .5, 1.5, -L.H / 2 + y0 + (y1 - y0) * f); } /* (review, scene 11) a child of the body: it rides with the card as it slides in or out */

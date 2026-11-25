@@ -38,6 +38,11 @@
    "kind": "progress",
    "default": 1,
    "about": "(creator, 2026-11-19) 1 → 0 the ledger board sinks into the paper and is gone (scene 14: the lockers' own plates carry the names)"
+  },
+  "dim": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(comment 1059) 0 → 1 the lockers other than the like's fade toward the paper, their numbers and plates thinned, so the eye stays on the like's locker"
   }
  },
  "code": {"file":"parts/lockerwall/lockerwall.js"},

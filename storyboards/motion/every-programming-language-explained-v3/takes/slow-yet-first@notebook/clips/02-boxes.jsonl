@@ -1,5 +1,4 @@
 {"id":"pyc-span","target":"pyc","verb":"drive","channel":"spans","from":0,"to":1,"start":{"scene":"boxes","part":"p3501","word":4,"said":"slow","at":14.418},"length":0.2,"ease":"linear","by":"hand"}
-{"id":"t-torch-off","target":"t-torch","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"boxes","part":"p3501","word":7,"said":"own?","at":15.144},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"cam-crate","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[930,0,170,0,62,2200,14],"eio"]],"start":{"scene":"boxes","part":"p3502","word":0,"said":"In","at":15.706},"length":1.8,"by":"hand"}
 {"id":"crate-c","target":"crate","verb":"drive","channel":"c","from":0,"to":1,"start":{"scene":"boxes","part":"p3502","word":2,"said":"forty-one","at":16.63},"length":1.6,"ease":"eio","by":"hand"}
 {"id":"crate-crate","target":"crate","verb":"drive","channel":"crate","from":0,"to":1,"start":{"scene":"boxes","part":"p3503","word":2,"said":"forty-one","at":20.603},"length":1.6,"ease":"eio","by":"hand"}

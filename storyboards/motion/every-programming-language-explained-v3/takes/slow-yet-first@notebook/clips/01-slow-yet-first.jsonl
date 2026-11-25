@@ -59,7 +59,6 @@
 {"id":"pyr-run","target":"pyr","verb":"drive","channel":"run","from":0,"to":1,"start":{"scene":"slow-yet-first","part":"p3404","word":9,"said":"Python,","at":5.326},"length":2.4,"ease":"eio","by":"hand"}
 {"id":"pyr-num","target":"pyr","verb":"drive","channel":"num","from":0,"to":1,"start":{"scene":"slow-yet-first","part":"p3404","word":14,"said":"fifty","at":7.253},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"pyr-pod","target":"pyr","verb":"drive","channel":"pod","from":0,"to":1,"start":{"scene":"slow-yet-first","part":"p3403","word":4,"said":"number","at":9.498},"length":1.4,"ease":"eio","by":"hand"}
-{"id":"t-torch","target":"t-torch","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"slow-yet-first","part":"p3403","word":12,"said":"behind","at":11.921},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"shelf-hi-0","target":"shelf","verb":"drive","channel":"hi","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"hand-on-0","target":"hand","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"hand-at-0","target":"hand","verb":"drive","channel":"at","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
@@ -110,3 +109,4 @@
 {"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":6,"to":6,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1,"ease":"eio","by":"hand"}
+{"id":"cam-py1-push","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1210,0,-508,0,60,2730,14],"linear"]],"start":{"scene":"slow-yet-first","part":"p3403","word":0,"said":"Yet","lead":0},"length":6.6,"by":"hand","about":"(review) a slow push through 'number one language … behind modern AI': the frame never holds still"}

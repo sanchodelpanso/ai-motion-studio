@@ -228,6 +228,10 @@ export class Renderer3D {
       b.hidSince = at.a > 0 ? undefined : (b.hidSince ?? performance.now());
       if (at.a !== b.alpha) { fade(o, at.a); b.alpha = at.a; }
       c.update?.(o, l.params, l.ch, x);
+      // a node faded out (a 0) stays hidden whatever its own update sets: a part whose update shows itself by its own
+      // channels (g.visible = on > …) kept drawing at opacity 0 and, still writing depth, hid a flat print laid where it
+      // had been (Programming Languages v3, the Rust race, 2026-11-25)
+      if (!(at.a > 0)) o.visible = false;
       for (const k of l.children) place(k, o);
     };
     for (const l of frame.layers) place(l, this.scene);
@@ -253,6 +257,13 @@ export class Renderer3D {
       this.camera = o;
     } else {
       this.perspective.fov = v[6]; this.perspective.aspect = aspect;
+      // the near plane follows how far the camera stands from what it looks at: at 1 unit, a camera 2,000–5,000 away had
+      // depth steps of 0.25–1.3 units, coarser than the 0.3–0.8 a trace lies above its board or the paper, so thin parts
+      // z-fought with what they lie on and broke into crawling dashes (Programming Languages v3, comment 1060)
+      const reach = Math.hypot(v[3] - v[0], v[4] - v[1], v[5] - v[2]);
+      this.perspective.near = Math.max(1, Math.min(120, reach * .02));
+      // and the far plane with it: a wide shot standing 7,000+ away (a whole road at once) lost its far half at 6,000
+      this.perspective.far = Math.max(6000, reach * 2.2);
       this.camera = this.perspective;
     }
     this.camera.position.set(v[0], v[1], v[2]);

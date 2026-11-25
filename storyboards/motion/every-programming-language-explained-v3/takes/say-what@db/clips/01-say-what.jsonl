@@ -32,13 +32,12 @@
 {"id":"db-sort-0","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"sort","from":0,"to":0,"start":{"at":0},"length":0.02}
 {"id":"db-pick-0","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"pick","from":0,"to":0,"start":{"at":0},"length":0.02}
 {"id":"db-link-0","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"link","from":0,"to":0,"start":{"at":0},"length":0.02}
-{"id":"jk-off","target":"js-card","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"say-what","part":"p3205","word":1,"said":"your","at":0.551},"length":1,"ease":"eio","by":"hand"}
 {"id":"tw-hiA-off","target":"tower","verb":"drive","channel":"hiA","from":1,"to":0,"start":{"scene":"say-what","part":"p3205","word":1,"said":"your","at":0.551},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"sql-on","target":"sqlcard","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"say-what","part":"p3206","word":1,"said":"language","at":7.685},"length":1.2,"ease":"eio","by":"hand"}
-{"id":"cl-on","target":"cloop","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"say-what","part":"p3206","word":7,"said":"differently","at":10.696},"length":1.4,"ease":"eio","by":"hand"}
-{"id":"cl-type","target":"cloop","verb":"drive","channel":"type","from":0,"to":3,"start":{"scene":"say-what","part":"p3206","word":10,"said":"rest.","at":11.439},"length":1.1,"ease":"eio","by":"hand"}
+{"id":"sql-on","target":"sqlcard","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"say-what","part":"p3207","word":1,"said":"only","lead":0},"length":1.0,"ease":"eio","by":"hand"}
+{"id":"cl-on","target":"cloop","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"say-what","part":"p3206","word":4,"said":"SQL,","lead":0},"length":1.0,"ease":"eio","by":"hand"}
+{"id":"cl-type","target":"cloop","verb":"drive","channel":"type","from":0,"to":3,"start":{"scene":"say-what","part":"p3206","word":6,"said":"completely","lead":0},"length":1.1,"ease":"eio","by":"hand"}
 {"id":"cl-dim","target":"cloop","verb":"drive","channel":"dim","from":0,"to":1,"start":{"scene":"say-what","part":"p3203","word":5,"said":"loop","at":13.248},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"cl-off","target":"cloop","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"say-what","part":"p3203","word":8,"said":"instruction.","at":14.175},"length":1.6,"ease":"eio","by":"hand"}
+{"id":"cl-off","target":"cloop","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"say-what","part":"p3203","word":8,"said":"instruction.","lead":0.1},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"sql-t1","target":"sqlcard","verb":"drive","channel":"type","from":0,"to":1,"start":{"scene":"say-what","part":"p3207","word":6,"said":"want:","at":16.581},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"db-name","target":"db","verb":"drive","channel":"name","from":0,"to":1,"start":{"scene":"say-what","part":"p3207","word":8,"said":"videos,","at":17.562},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"sql-t2","target":"sqlcard","verb":"drive","channel":"type","from":1,"to":2,"start":{"scene":"say-what","part":"p3207","word":9,"said":"set","at":18.463},"length":0.7,"ease":"eio","by":"hand"}
@@ -54,7 +53,7 @@
 {"id":"db-open","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"open","from":0,"to":1,"start":{"after":"db-arrive","gap":0},"length":1}
 {"id":"db-rows","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"rows","from":0,"to":800000000,"start":{"scene":"say-what","part":"p3205","word":19,"said":"eight","at":5.601},"length":1.1}
 {"id":"db-lineoff","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"lineoff","from":0,"to":1,"start":{"scene":"say-what","part":"p3206","word":1,"said":"language","at":7.685},"length":1}
-{"id":"cam-sql","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[660,0,-440,0,89,2900,14],"eio"]],"start":{"scene":"say-what","part":"p3206","word":1,"said":"language","at":7.685},"length":1.6,"by":"hand"}
+{"id":"cam-sql","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[729,0,-560,0,89,3400,14],"eio"]],"start":{"scene":"say-what","part":"p3206","word":1,"said":"language","at":7.685},"length":1.6,"by":"hand"}
 {"id":"dc-out1-back","target":"dc","verb":"drive","channel":"out1","from":1,"to":0,"start":{"scene":"say-what","part":"p3206","word":4,"said":"SQL,","at":8.949},"length":1,"ease":"eio","by":"hand"}
 {"id":"sql-run0","target":"sqlcard","verb":"drive","channel":"run","from":-1,"to":0,"start":{"scene":"say-what","part":"p3207","word":7,"said":"update","at":17.261},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"sql-run1","target":"sqlcard","verb":"drive","channel":"run","from":0,"to":1,"start":{"scene":"say-what","part":"p3207","word":9,"said":"set","at":18.463},"length":0.3,"ease":"eio","by":"hand"}
@@ -63,7 +62,7 @@
 {"id":"sql-run4","target":"sqlcard","verb":"drive","channel":"run","from":2,"to":4,"start":{"scene":"say-what","part":"p3208","word":0,"said":"Ask","at":22.887},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"db-row-off","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"row","from":1,"to":0,"start":{"scene":"say-what","part":"p3208","word":0,"said":"Ask","at":22.887},"length":0.5}
 {"id":"db-sort","target":"db","verb":"drive","ease":"eio","by":"hand","channel":"sort","from":0,"to":1,"start":{"scene":"say-what","part":"p3208","word":4,"said":"most","at":23.669},"length":0.6}
-{"id":"cam-top","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[740,0,-430,0,89,3150,14],"eio"]],"start":{"scene":"say-what","part":"p3208","word":5,"said":"liked","at":23.929},"length":1.4,"by":"hand"}
+{"id":"cam-top","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[729,0,-450,0,89,3450,14],"eio"]],"start":{"scene":"say-what","part":"p3208","word":5,"said":"liked","at":23.929},"length":1.4,"by":"hand"}
 {"id":"sql-run5","target":"sqlcard","verb":"drive","channel":"run","from":4,"to":5,"start":{"scene":"say-what","part":"p3208","word":8,"said":"and","at":25.472},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"cw-hide-memcore","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
 {"id":"cw-hide-gates","target":"gates","verb":"keys","channel":"at.a","keys":[[0,null],[1,0]],"start":{"at":0.05},"length":0.02,"by":"hand"}
@@ -104,14 +103,11 @@
 {"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":4,"to":4,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1,"ease":"eio","by":"hand"}
-{"id":"ret-push-say-what-9","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[660,0,-440,3,89,2552,14],"eio"]],"start":{"scene":"say-what","part":"p3203","word":0,"said":"You","lead":0,"at":12.271},"length":10,"by":"hand","about":"(retention pass 2026-11-24) a 15 s hold on one framing: a slow push-in from this sentence"}
+{"id":"ret-push-say-what-9","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[731,0,-561,1,89,3330,14],"eio"]],"start":{"scene":"say-what","part":"p3203","word":0,"said":"You","lead":0,"at":12.271},"length":10,"by":"hand","about":"(retention pass 2026-11-24) a 15 s hold on one framing: a slow push-in from this sentence"}
 {"id":"rb8-pl-at","target":"tower","verb":"drive","channel":"pullAt","from":4,"to":4,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"rb8-pl-blk","target":"tower","verb":"drive","channel":"pullBlk","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"rb8-pl-out","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"at":0.6},"length":1.0,"ease":"eio","about":"(creator 1033) chapter 7's close, moved here: its block settles into the stack as the camera arrives","by":"hand"}
 {"id":"rb8-hiA","target":"tower","verb":"drive","channel":"hiA","from":0,"to":1,"start":{"at":0.8},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"rb8-jk-on","target":"js-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"at":0.9},"length":0.4,"ease":"eio","by":"hand"}
-{"id":"rb8-jk-g","target":"js-card","verb":"drive","channel":"gives","from":0,"to":1,"start":{"after":"rb8-jk-on"},"length":0.3,"ease":"eio","by":"hand"}
-{"id":"rb8-jk-c","target":"js-card","verb":"drive","channel":"costs","from":0,"to":1,"start":{"after":"rb8-jk-g"},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"rb8-hide-pp","target":"pp","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
 {"id":"rb8-hide-pcard","target":"pcard","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
 {"id":"rb8-hide-jsrc","target":"jsrc","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
@@ -121,3 +117,4 @@
 {"id":"rb8-hide-jsb1","target":"jsb1","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
 {"id":"rb8-hide-jsb2","target":"jsb2","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"at":0.35},"length":0.6,"about":"(creator 1034) chapter 7's props leave as the camera leaves them","by":"hand"}
 {"id":"rb8-dc-in","target":"dc","verb":"keys","channel":"at.a","keys":[[0,null],[1,1,"eio"]],"start":{"at":0.6},"length":0.8,"by":"hand","about":"(creator 1035) the server is back: the like lands in it, and SQL is explained beside it"}
+{"id":"dc-off8","target":"dc","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"say-what","part":"p3206","word":4,"said":"SQL,","lead":0},"length":0.6,"by":"hand","about":"(comment 1087) the rack leaves once the like is on the table: no leftover at the frame's corner"}

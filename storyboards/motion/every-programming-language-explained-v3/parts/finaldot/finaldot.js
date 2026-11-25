@@ -43,7 +43,10 @@ function update(g, p, ch) {
   // the tail: the part of the road within TAIL behind the dot, measured along the whole road
   let D = 0; for (let k2 = 0; k2 < li; k2++) D += U.legs[k2].L; D += U.legs[li].L * f;
   let acc = 0; U.legs.forEach((leg, lg) => leg.segs.forEach(q => { q.g0 = acc; acc += q.l; }));
-  U.rods.forEach(m => { const q = m.userData.s, a0 = U.pulse ? Math.max(q.g0, D - U.TAIL) : q.g0, a1 = Math.min(q.g0 + q.l, D), len = a1 - a0;
+  // (review 2026-11-25) the pulse's tail grows out of the dot as it leaves a hop and draws back into it as it lands, so
+  // a dot resting on a hop has no line hanging behind it pointing at nothing
+  const dIn = U.legs[li].L * f, tail = U.pulse ? Math.min(U.TAIL, dIn, (U.legs[li].L - dIn) * 1.5) : Infinity;
+  U.rods.forEach(m => { const q = m.userData.s, a0 = U.pulse ? Math.max(q.g0, D - tail) : q.g0, a1 = Math.min(q.g0 + q.l, D), len = a1 - a0;
     m.visible = show && len > .5 && !U.net.has(m.userData.leg) && (!U.pulse || (at > .001 && at < n - .001)); if (!m.visible) return; // (creator, 2026-11-23: no teal line anywhere) a network leg draws no trail
     m.position.copy(q.a).lerp(q.b, q.l ? (a0 - q.g0) / q.l : 0); m.scale.y = Math.max(1e-4, len); });
 }

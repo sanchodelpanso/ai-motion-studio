@@ -1,0 +1,24 @@
+{
+ "$name": "goschedule",
+ "about": "Go's tasks spread across the cores (chapter 5, scene 23; creator comments 1065–1066): one card, the Go loop on its left with its go keyword lit and what it means (start it as its own task, don't wait); one task card leaving the go line for the first core; on the right the GO SCHEDULER and four core lanes, the tasks dealt across them as a trickle growing into a crowd, each running along its lane; a plate counting the tasks started.",
+ "size": [1180,520],
+ "params": {},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the card comes up"},
+  "hi": {"kind":"progress","default":0,"about":"0 → 1 the go keyword lit, its meaning written under the code"},
+  "one": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 one task card (save(like)) leaves the go line and lands on the first core's lane"
+  },
+  "spread": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the tasks dealt across all four cores: a trickle growing into a crowd"
+  },
+  "run": {"kind":"number","default":0,"about":"seconds (drive it linearly): the clock the tasks move on"},
+  "count": {"kind":"number","default":0,"about":"the TASKS STARTED plate (0 hides it)"}
+ },
+ "code": {"file":"parts/goschedule/goschedule.js"},
+ "made": {"by":"hand","at":1795640000000}
+}

@@ -41,7 +41,8 @@
    "kind": "list",
    "default": [],
    "about": "(scene 15) [[page, first line, last line], …] groups of whole lines outlined by the thin warm-grey rule, shown in order by the blocks channel"
-  }
+  },
+  "grow": {"kind":"bool","default":false,"about":"(creator 1077) on 0 → 1 grows the card from its middle (no slide)"}
  },
  "channels": {
   "on": {"kind":"progress","default":1,"about":"0 → 1 slides in, 1 → 0 out the same way"},

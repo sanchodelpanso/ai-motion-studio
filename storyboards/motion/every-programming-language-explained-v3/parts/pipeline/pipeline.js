@@ -18,7 +18,9 @@ const __ppK = { INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong, GRN: P
 // (creator, 2026-11-19 "numbers with spam red label is a bad example; use vertical blocks to show the pipeline") plain
 // numbers and plain math: [3, 8, 5, 2] → FILTER n > 4 keeps 8 and 5 → MAP n × 2 makes 16 and 10 → SUM gives 26; the stages
 // stacked top to bottom as blocks the copy falls through
-const __ppVALS = ['3', '8', '5', '2'], __ppSPAM = [false, false, false, false], __ppKEEP = [1, 2], __ppDBL = { '8': '16', '5': '10' }, __ppSUMV = '26';
+// (review 2026-11-25) the tray holds the frozen boxes' own numbers, 6 4 7, so the pipeline visibly takes the data just frozen
+// (FILTER n > 4 keeps 6 and 7, MAP doubles them to 12 and 14, SUM 26: the same 26 as before)
+const __ppVALS = ['6', '4', '7'], __ppSPAM = [false, false, false], __ppKEEP = [0, 2], __ppDBL = { '6': '12', '7': '14' }, __ppSUMV = '26';
 const __ppBOX = [-420, -195], __ppBW = 124, __ppBOXX = [-578, -420, -262], __ppMEM = ['6', '4', '7'], __ppNEW = '9', __ppRING = [-380, 30, -132], __ppBH = 64, __ppTRAY = [340, -330], __ppTW = 50, __ppTG = 8, __ppCOLX = 340, __ppSTZS = [-205, -95, 15], __ppSTX = [340, 340, 340], __ppSTZ = 15, __ppRES = [[290, 125], [390, 125]];
 const __ppSTG = [['FILTER', 'n > 4'], ['MAP', 'n × 2'], ['SUM', 'a + b']];
 function __ppC(v) { return Math.max(0, Math.min(1, v)); }

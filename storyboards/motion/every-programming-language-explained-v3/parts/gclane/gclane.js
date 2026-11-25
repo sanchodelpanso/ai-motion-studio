@@ -4,7 +4,26 @@
 // wherever the collector runs (params.gcs, clock seconds) no tick comes: a grey GC stretch lies there instead, PROGRAM
 // PAUSED over it. mode 'server': ONE REQUEST, a long pale NETWORK ~40 MS bar, then the short dark SERVER WORK 2 MS, both
 // drawing out on build; on gc a 1 ms grey sliver appears inside the wait with GC PAUSE 1 MS: lost inside the wait.
-const __glK = { CARD: P.paperHi, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, FAINT: P.inkFaint, GREY: 'rgba(141,146,153,.7)', NET: '#d9d2c2' };
+// (creator 1064, 1067: "don't use this bright lemon colour") the pale fills are neutral greys: the warm beige read as lemon on the white card
+const __glK = { CARD: P.paperHi, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, FAINT: P.inkFaint, GREY: 'rgba(141,146,153,.7)', NET: '#c9ccd2', BOX: '#e6e7ea', TILE: '#e4e6ea', BAD: '#f4d6d2', GOOD: '#d3ebdc' };
+// (creator 1072, 1073) logo: the lane's name as its language's logo instead of the word
+function __glName(c, p, x, yM, wMax, size) {
+  if (p.logo) { const h = Math.min(46, size * 2.3), w = Math.min(wMax, h * (Number(p.lw) || 1.25)); if (logo(c, String(p.logo), x, yM - h / 2, w, h)) return; }
+  txt(c, String(p.label || ''), x, yM + 1, size, { font: 'cond', weight: 800, col: __glK.INK, base: 'middle', track: .06, max: wMax });
+}
+// (creator 1074: "icons and muted text near, so it's visually attractive") a stage's icon, drawn in ink on its tile: centre x, y, size s
+function __glIcon(c, word, x, y, s, col) {
+  const h = s / 2, k = String(word).toUpperCase(); c.save(); c.translate(x, y); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = Math.max(1.8, s * .085); c.lineCap = 'round'; c.lineJoin = 'round';
+  if (/WRITE|CODE/.test(k)) { c.rotate(-Math.PI / 4); c.beginPath(); c.roundRect(-h * .55, -h * .24, h * 1.5, h * .48, h * .1); c.stroke();
+    c.beginPath(); c.moveTo(-h * .55, -h * .24); c.lineTo(-h * .98, 0); c.lineTo(-h * .55, h * .24); c.stroke(); c.beginPath(); c.moveTo(h * .55, -h * .24); c.lineTo(h * .55, h * .24); c.stroke(); }
+  else if (/BUILD|COMPIL/.test(k)) { const R = h * .55; c.beginPath(); c.arc(0, 0, R, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.arc(0, 0, R * .38, 0, Math.PI * 2); c.stroke();
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; c.beginPath(); c.moveTo(Math.cos(a) * R, Math.sin(a) * R); c.lineTo(Math.cos(a) * (R + h * .3), Math.sin(a) * (R + h * .3)); c.stroke(); } }
+  else if (/SHIP|RUN|CHIP/.test(k)) { c.beginPath(); c.moveTo(-h * .95, h * .05); c.lineTo(h * .9, -h * .75); c.lineTo(h * .25, h * .85); c.lineTo(-h * .05, h * .2); c.closePath(); c.stroke(); c.beginPath(); c.moveTo(h * .9, -h * .75); c.lineTo(-h * .05, h * .2); c.stroke(); }
+  else if (/REFUS|ERROR|BUG/.test(k)) { const R = h * .78; c.beginPath(); c.arc(0, 0, R, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-R * .7, -R * .7); c.lineTo(R * .7, R * .7); c.stroke(); }
+  else if (/FIX/.test(k)) { c.beginPath(); c.moveTo(-h * .7, h * .7); c.lineTo(h * .12, -h * .12); c.stroke(); c.beginPath(); c.arc(h * .32, -h * .32, h * .38, Math.PI * .95, Math.PI * 2.55); c.stroke(); }
+  else { c.beginPath(); c.arc(0, 0, h * .35, 0, Math.PI * 2); c.fill(); }
+  c.restore();
+}
 const __glW = 440, __glH = 120, __glX0 = 128, __glSP = 12, __glRATE = 5;
 function __glC(v) { return Math.max(0, Math.min(1, v)); }
 function __glE(k) { const t = __glC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -33,7 +52,7 @@ function __glServer(c, W, H, s, p) {
   txt(c, String(p.label || 'ONE REQUEST'), 14, (yT + yB) / 2 + 1, 19, { font: 'cond', weight: 800, col: __glK.INK, base: 'middle', track: .06, max: x0 - 20 });
   const net = 40 * ms * __glC(b / .8), work = 2 * ms * __glC((b - .8) / .2);
   c.fillStyle = __glK.NET; c.beginPath(); c.roundRect(x0, yT, Math.max(1, net), yB - yT, 4); c.fill();
-  if (b > .5) { c.save(); c.globalAlpha = __glC((b - .5) / .2); txt(c, 'WAITING ON THE NETWORK  ~40 MS', x0 + 10, (yT + yB) / 2 + 1, 15, { font: 'cond', weight: 800, col: __glK.SOFT, base: 'middle', track: .06, max: 22 * ms }); c.restore(); }
+  if (b > .5) { c.save(); c.globalAlpha = __glC((b - .5) / .2); txt(c, 'WAITING ON THE NETWORK: 40 MS', x0 + 12, (yT + yB) / 2 + 1, 18, { font: 'cond', weight: 800, col: P.ink, base: 'middle', track: .06, max: 22 * ms }); c.restore(); }
   if (work > .5) { c.fillStyle = __glK.INK; c.beginPath(); c.roundRect(x0 + 40 * ms + 1, yT, work, yB - yT, 3); c.fill();
     c.save(); c.globalAlpha = __glC((b - .9) / .1); txt(c, 'WORK 2 MS', xr, yB + 18, 14, { font: 'cond', weight: 800, col: __glK.INK, align: 'right', base: 'middle', track: .08 }); c.restore(); }
   const g = s.g || 0;
@@ -46,19 +65,41 @@ function __glServer(c, W, H, s, p) {
 // step; q: the row is a question (its label a large ?)
 function __glRoute(c, W, H, s, p) {
   const st = Array.isArray(p.stages) ? p.stages.map(String) : [], mk = Array.isArray(p.marks) ? p.marks : [], b = s.b ?? 1, m = s.m || 0;
-  const x0 = 120, yT = 34, yB = 76, gap = 26, mw = 150, xe = W - 14 - mw, bw = st.length ? (xe - x0 - gap * (st.length - 1)) / st.length : 0;
-  txt(c, String(p.label || ''), 14, (yT + yB) / 2 + 1, p.q ? 40 : 20, { font: 'cond', weight: 800, col: __glK.INK, base: 'middle', track: .06, max: x0 - 20 });
+  const x0 = 120, yT = 34, yB = 76, gap = 26, mw = 150, xe = W - 14 - mw, nS = Math.max(st.length, Number(p.slots) || 0), bw = nS ? (xe - x0 - gap * (nS - 1)) / nS : 0;
+  if (p.icons) return __glRouteIcons(c, W, H, s, p, st, mk, b, m, x0, xe, gap, bw);
+  __glName(c, p, 14, (yT + yB) / 2, x0 - 24, p.q ? 40 : 20);
   st.forEach((t, i) => { const a = __glC(b * st.length - i); if (a <= 0) return; const x = x0 + i * (bw + gap), hot = i === Number(p.hot);
     c.save(); c.globalAlpha = a;
     if (i) { c.strokeStyle = __glK.SOFT; c.fillStyle = __glK.SOFT; c.lineWidth = 2; c.beginPath(); c.moveTo(x - gap + 4, (yT + yB) / 2); c.lineTo(x - 8, (yT + yB) / 2); c.stroke(); c.beginPath(); c.moveTo(x - 3, (yT + yB) / 2); c.lineTo(x - 10, (yT + yB) / 2 - 5); c.lineTo(x - 10, (yT + yB) / 2 + 5); c.fill(); }
     if (hot) { c.setLineDash([5, 4]); c.strokeStyle = '#7d838b'; c.lineWidth = 2; c.beginPath(); c.roundRect(x, yT, bw, yB - yT, 6); c.stroke(); c.setLineDash([]); c.fillStyle = 'rgba(141,146,153,.25)'; c.beginPath(); c.roundRect(x, yT, bw, yB - yT, 6); c.fill(); }
-    else { c.fillStyle = t === 'CHIP' ? P.ink : /REFUSED/.test(t) ? '#f3d9d2' : '#e4dccb'; c.beginPath(); c.roundRect(x, yT, bw, yB - yT, 6); c.fill(); }
+    else { c.fillStyle = t === 'CHIP' ? P.ink : /REFUSED/.test(t) ? __glK.BAD : __glK.BOX; c.beginPath(); c.roundRect(x, yT, bw, yB - yT, 6); c.fill(); }
     txt(c, t, x + bw / 2, (yT + yB) / 2 + 1, 15, { font: 'cond', weight: 800, col: t === 'CHIP' ? '#f2efe8' : hot ? '#5d636b' : /REFUSED/.test(t) ? P.wrong : __glK.INK, align: 'center', base: 'middle', track: .06, max: bw - 10 });
     c.restore(); });
   mk.forEach(([t, tone], i) => { const a = __glC(m - i); if (a <= 0) return; const y = mk.length > 1 ? yT + 4 + i * ((yB - yT - 8) / (mk.length - 1)) : (yT + yB) / 2, good = tone !== 'bad', col = good ? '#2f9e62' : P.wrong;
     c.save(); c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = 3.2; c.lineCap = 'round'; c.beginPath();
     const gx = xe + 16; if (good) { c.moveTo(gx, y); c.lineTo(gx + 5, y + 5); c.lineTo(gx + 14, y - 6); } else { c.moveTo(gx + 1, y - 6); c.lineTo(gx + 12, y + 5); c.moveTo(gx + 12, y - 6); c.lineTo(gx + 1, y + 5); } c.stroke();
     txt(c, String(t).toUpperCase(), gx + 22, y + 1, 15, { font: 'cond', weight: 800, col, base: 'middle', track: .06, max: mw - 30 }); c.restore(); });
+}
+// (creator 1074) route with icons: each stage a round tile with its icon, its word under it small and muted; REFUSED in the
+// wrong red, SHIP in the right green; with slots more than the stages, the row stops early (C++ ships at step 3 of Rust's 6)
+// and its mark follows its last stage
+function __glRouteIcons(c, W, H, s, p, st, mk, b, m, x0, xe, gap, bw) {
+  const yM = H * .42, R = Math.min(32, H * .25), yW = yM + R + 16;
+  __glName(c, p, 14, yM, x0 - 24, 20);
+  let xEnd = x0;
+  st.forEach((t, i) => { const a = __glC(b * st.length - i); if (a <= 0) return; const cx = x0 + i * (bw + gap) + bw / 2, bad = /REFUS/i.test(t), good = /SHIP/i.test(t) && !p.noGood;
+    const col = bad ? P.wrong : good ? '#2f9e62' : '#3a3d42', tile = bad ? __glK.BAD : good ? __glK.GOOD : __glK.TILE;
+    c.save(); c.globalAlpha = a;
+    if (i) { const xa = cx - bw - gap + R + 8, xb = cx - R - 8; c.strokeStyle = __glK.FAINT; c.fillStyle = __glK.FAINT; c.lineWidth = 2; c.beginPath(); c.moveTo(xa, yM); c.lineTo(xb - 5, yM); c.stroke(); c.beginPath(); c.moveTo(xb, yM); c.lineTo(xb - 8, yM - 5); c.lineTo(xb - 8, yM + 5); c.fill(); }
+    c.fillStyle = tile; c.beginPath(); c.arc(cx, yM, R, 0, Math.PI * 2); c.fill();
+    __glIcon(c, t, cx, yM, R * 1.05, col);
+    txt(c, t, cx, yW, 19, { font: 'cond', weight: 700, col: bad ? '#c4636a' : '#6b7077', align: 'center', base: 'middle', track: .1, max: bw + gap - 4 });
+    c.restore(); xEnd = cx + R; });
+  const gx0 = (Number(p.slots) || 0) > st.length ? xEnd + 22 : xe + 16;
+  mk.forEach(([t, tone], i) => { const a = __glC(m - i); if (a <= 0) return; const y = mk.length > 1 ? yM - 12 + i * 24 : yM, good = tone !== 'bad', col = good ? '#2f9e62' : P.wrong;
+    c.save(); c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = 3.2; c.lineCap = 'round'; c.beginPath();
+    const gx = gx0; if (good) { c.moveTo(gx, y); c.lineTo(gx + 5, y + 5); c.lineTo(gx + 14, y - 6); } else { c.moveTo(gx + 1, y - 6); c.lineTo(gx + 12, y + 5); c.moveTo(gx + 12, y - 6); c.lineTo(gx + 1, y + 5); } c.stroke();
+    txt(c, String(t).toUpperCase(), gx + 22, y + 1, 21, { font: 'cond', weight: 800, col, base: 'middle', track: .06, max: W - gx - 30 }); c.restore(); });
 }
 function __glDraw(p) { return (c, W, H, s) => { s = s || {}; (String(p.mode) === 'server' ? __glServer : String(p.mode) === 'route' ? __glRoute : __glProgram)(c, W, H, s, p); }; }
 function build(p) {

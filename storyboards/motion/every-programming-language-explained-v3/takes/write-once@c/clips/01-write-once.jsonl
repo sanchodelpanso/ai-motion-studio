@@ -72,7 +72,7 @@
 {"id":"k-card","target":"compiler","verb":"drive","channel":"card","from":0,"to":1,"start":{"with":"tc-off","offset":0.1},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"k-type","target":"compiler","verb":"drive","channel":"type","from":0,"to":1,"start":{"scene":"write-once","part":"p1004","word":0,"said":"Write","at":5.529},"length":1.4,"ease":"linear","by":"hand"}
 {"id":"k-hl","target":"compiler","verb":"drive","channel":"hl","from":-0.5,"to":0,"start":{"scene":"write-once","part":"p1004","word":10,"said":"likes","at":9.276},"length":0.4,"ease":"eio","by":"hand"}
-{"id":"cam-wide","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-385,0,290,-3,58,1800,14],"eio"]],"start":{"with":"k-tokx"},"length":1.6,"by":"hand"}
+{"id":"cam-wide","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-170,0,265,-3,58,2820,14],"eio"]],"start":{"with":"k-tokx"},"length":1.6,"by":"hand","about":"(review) the C card and the whole compiler, tree and steps"}
 {"id":"k-rise","target":"compiler","verb":"drive","channel":"rise","from":0,"to":1,"start":{"scene":"write-once","part":"p1005","word":4,"said":"compiler","at":12.242},"length":0.7,"ease":"eio","by":"hand"}
 {"id":"k-wire","target":"compiler","verb":"drive","channel":"wire","from":0,"to":1,"start":{"after":"k-rise","gap":0},"length":1,"ease":"eio","by":"hand"}
 {"id":"x-link","target":"cpu2","verb":"drive","channel":"link","from":0,"to":1,"start":{"after":"k-wire","gap":0},"length":0.5,"ease":"eio","by":"hand"}
@@ -82,7 +82,7 @@
 {"id":"cam-steps","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[170,0,335,-3,57,1330,14],"eio"]],"start":{"scene":"write-once","part":"p1005","word":11,"said":"then","at":14.607},"length":1.5,"by":"hand"}
 {"id":"k-steps","target":"compiler","verb":"drive","channel":"steps","from":0,"to":1,"start":{"scene":"write-once","part":"p1005","word":13,"said":"steps,","lead":0.4,"at":14.838},"length":1.2,"ease":"eio","by":"hand"}
 {"id":"k-cells","target":"compiler","verb":"drive","channel":"cells","from":0,"to":1,"start":{"scene":"write-once","part":"p1005","word":18,"said":"exact","at":16.672},"length":1.3,"ease":"eio","by":"hand"}
-{"id":"cam-chips","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1290,0,870,-2,62,5150,14],"eio"]],"start":{"scene":"write-once","part":"p1005","word":21,"said":"for","at":17.934},"length":1.7,"by":"hand"}
+{"id":"cam-chips","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1150,0,600,-2,62,5100,14],"eio"]],"start":{"scene":"write-once","part":"p1005","word":21,"said":"for","at":17.934},"length":1.7,"by":"hand","about":"(review) the compiler's two outputs and both chips: one file, two machine codes"}
 {"id":"k-arm","target":"compiler","verb":"drive","channel":"arm","from":0,"to":1,"start":{"scene":"write-once","part":"p1006","word":3,"said":"ARM","at":20.42},"length":0.9,"ease":"eio","by":"hand"}
 {"id":"ta-on","target":"t-arm","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"write-once","part":"p1006","word":3,"said":"ARM","at":20.42},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"k-x86","target":"compiler","verb":"drive","channel":"x86","from":0,"to":1,"start":{"after":"k-xhi","gap":0},"length":0.45,"ease":"eio","by":"hand"}
@@ -131,3 +131,7 @@
 {"id":"tw-pull-blk","target":"tower","verb":"drive","channel":"pullBlk","from":0,"to":0,"start":{"at":0.05},"length":0.01,"ease":"linear","by":"hand"}
 {"id":"tw-pull","target":"tower","verb":"drive","channel":"pull","from":0,"to":1,"start":{"with":"cam-push","offset":0.15},"length":1.1,"ease":"eio","by":"hand"}
 {"id":"tw-pull-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"with":"tc-off"},"length":0.9,"ease":"eio","by":"hand"}
+{"id":"tw-next-off","target":"tower","verb":"drive","channel":"next","from":1,"to":0,"start":{"with":"cam-push","offset":0.15},"length":0.6,"ease":"eio","by":"hand","note":"comment 1058: no white outline on the C block's top"}
+{"id":"s-wdim","target":"wall","verb":"drive","channel":"dim","from":1,"to":1,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand","note":"comment 1059: the lockers other than 0x408 dimmed"}
+{"id":"tower-away3","target":"tower","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-wide","offset":0},"length":0.6,"by":"hand","about":"(review) the stack leaves while the camera works the compiler, chips and lockers (its board poked in at the top)"}
+{"id":"phone-away3","target":"phone","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"cam-wide","offset":0},"length":0.6,"by":"hand","about":"(review) the stack leaves while the camera works the compiler, chips and lockers (its board poked in at the top)"}

@@ -1,0 +1,46 @@
+{
+ "$name": "jsengine",
+ "about": "Chapter 7's engine at work (scene 29; creator comments 1079–1083): one card, the code on its left and the engine on its right. Mode A: a loop over the videos; the INTERPRETER reads one line at a time (its slot shows the line being read, an arrow from that line), the loop's pass count beside its body, SLOW; the JIT panel comes up, the loop is ringed HOT, its machine code types in (an arrow from the loop: compiled once) and the loop then runs on that listing (the interpreter's slot skipped). Mode B: the page's handlers on the left, the EVENT LOOP on the right: one runner going round, the waiting tasks (SCROLL, TAP, SCROLL, then REPLY), the task being run lighting its own code lines, the request flying out while the runner goes on.",
+ "size": [1180,560],
+ "params": {},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the card comes up"},
+  "mode": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 the interpreter and JIT (the loop); 1 the event loop (the handlers)"
+  },
+  "read": {
+   "kind": "number",
+   "default": -1,
+   "about": "mode A: the line the interpreter is reading (0–3; a fraction slides the band; -1 none)"
+  },
+  "pass": {"kind":"number","default":0,"about":"mode A: the loop's passes so far, beside its body (0 hides it)"},
+  "slow": {"kind":"progress","default":0,"about":"mode A: 0 → 1 SLOW: every pass reads every line again"},
+  "jitOn": {"kind":"progress","default":0,"about":"mode A: 0 → 1 the JIT panel comes up under the interpreter"},
+  "hot": {"kind":"progress","default":0,"about":"mode A: 0 → 1 the loop ringed HOT"},
+  "jit": {
+   "kind": "progress",
+   "default": 0,
+   "about": "mode A: 0 → 1 the loop's machine code types into the JIT panel, an arrow from the loop (compiled once)"
+  },
+  "fast": {
+   "kind": "number",
+   "default": 0,
+   "about": "mode A: each whole step the marker moves one line down the machine code (the loop running as machine code); over 0.5 the interpreter's slot says skipped"
+  },
+  "take": {
+   "kind": "number",
+   "default": 0,
+   "about": "mode B: 0 → 4 how many tasks the runner has taken (SCROLL, TAP, SCROLL, REPLY); the one being run lights its code"
+  },
+  "out": {
+   "kind": "progress",
+   "default": 0,
+   "about": "mode B: 0 → 1 the request (POST /like) flies out to the network while the runner goes on"
+  },
+  "back": {"kind":"progress","default":0,"about":"mode B: 0 → 1 the REPLY card joins the end of the queue"}
+ },
+ "code": {"file":"parts/jsengine/jsengine.js"},
+ "made": {"by":"hand","at":1795640000000}
+}

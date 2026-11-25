@@ -99,9 +99,9 @@
 {"id":"in-cpu2-feed","target":"cpu2","verb":"drive","channel":"feed","from":1,"to":0,"start":{"with":"x86-shut","offset":1.05},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"in-cpu2-decode","target":"cpu2","verb":"drive","channel":"decode","from":1,"to":0,"start":{"with":"x86-shut","offset":1.05},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"in-cpu2-alarm","target":"cpu2","verb":"drive","channel":"alarm","from":7,"to":0,"start":{"with":"x86-shut","offset":1.05},"length":0.3,"ease":"eio","by":"hand"}
-{"id":"cam-bc","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1570,0,1440,0,64,2950,14],"eio"]],"start":{"scene":"bytecode","part":"p1904","word":2,"said":"of","at":7.406},"length":1.8,"by":"hand","about":"(creator 988) both runtimes whole in frame"}
-{"id":"j-on","target":"jcard","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"bytecode","part":"p1904","word":3,"said":"compiling","at":7.506},"length":0.9,"ease":"eio","by":"hand"}
-{"id":"j-type","target":"jcard","verb":"drive","channel":"type","from":0,"to":4,"start":{"scene":"bytecode","part":"p1904","word":4,"said":"all","at":8.128},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"cam-bc","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1600,0,1500,0,64,2400,14],"eio"]],"start":{"scene":"bytecode","part":"p1904","word":0,"said":"First,","lead":0.1},"length":1.6,"by":"hand","about":"(review) the Java card and the bytecode box, the chips out of frame until the runtimes need them"}
+{"id":"j-on","target":"jcard","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"bytecode","part":"p1904","word":3,"said":"compiling","lead":0},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"j-type","target":"jcard","verb":"drive","channel":"type","from":0,"to":4,"start":{"with":"j-on","offset":0.55},"length":1.5,"ease":"eio","by":"hand"}
 {"id":"j-run2","target":"jcard","verb":"drive","channel":"run","from":-1,"to":2,"start":{"scene":"bytecode","part":"p1904","word":11,"said":"they","at":10.113},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"j-span","target":"jcard","verb":"drive","channel":"spans","from":0,"to":1,"start":{"scene":"bytecode","part":"p1904","word":12,"said":"compile","at":10.273},"length":0.2,"ease":"linear","by":"hand"}
 {"id":"bc-comp","target":"bc","verb":"drive","channel":"comp","from":0,"to":1,"start":{"scene":"bytecode","part":"p1904","word":12,"said":"compile","at":10.273},"length":0.7,"ease":"eio","by":"hand"}
@@ -136,3 +136,4 @@
 {"id":"mem-off","target":"memcore","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"arm-shut","offset":0.4},"length":0.8,"by":"hand","about":"(creator 989) the memory under the phone chip fades as the lid closes: no traces left round the chips"}
 {"id":"rb5-cpu2-early","target":"cpu2","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"with":"x86-shut","offset":0.4},"length":0.8,"by":"hand","about":"(creator 989) the server CPU under the lid fades as it closes: its traces go"}
 {"id":"rb5-0-ftie","target":"heap","verb":"drive","channel":"freshTie","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"cam-rt","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[1570,0,1150,0,62,3600,14],"eio"]],"start":{"scene":"bytecode","part":"p1903","word":0,"said":"Put","lead":0},"length":1.4,"by":"hand","about":"(review) wide to the chips as the translator programs land on them"}

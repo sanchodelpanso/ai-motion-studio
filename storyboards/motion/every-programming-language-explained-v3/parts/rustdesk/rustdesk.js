@@ -40,7 +40,9 @@ function build(p) {
   }, { ppu: 6, state: {} }); U.print.position.y = 6.3; U.print.material.depthWrite = false; U.print.renderOrder = 3; g.add(U.print);
   // the box and its clip
   const B = new THREE.Group(); g.add(B); U.box = B;
-  const body = card(70, 46, (c, W, D) => { if (p.label != null && p.label !== '') txt(c, String(p.label), 7, 12, 11, { font: 'mono', weight: 600, col: __rdK.SOFT, base: 'middle' }); else txt(c, 'Like', 7, 12, 11, { font: 'cond', weight: 800, col: __rdK.SOFT, base: 'middle', track: .12 }); txt(c, '42', W - 8, 31, 19, { font: 'mono', weight: 700, col: __rdK.INK, align: 'right', base: 'middle' }); }, { t: 10, col: __rdK.BOX, side: __rdK.BOXS, r: 5, ppu: 10, state: 1 });
+  // (comment 1070, the creator: "do we need like text twice?") with the clip naming it (clean), the box carries only its value
+  const body = card(70, 46, (c, W, D) => { if (p.clean && !(p.label != null && p.label !== '')) { txt(c, '42', W / 2, D / 2 + 1, 22, { font: 'mono', weight: 700, col: __rdK.INK, align: 'center', base: 'middle' }); return; }
+    if (p.label != null && p.label !== '') txt(c, String(p.label), 7, 12, 11, { font: 'mono', weight: 600, col: __rdK.SOFT, base: 'middle' }); else txt(c, 'Like', 7, 12, 11, { font: 'cond', weight: 800, col: __rdK.SOFT, base: 'middle', track: .12 }); txt(c, '42', W - 8, 31, 19, { font: 'mono', weight: 700, col: __rdK.INK, align: 'right', base: 'middle' }); }, { t: 10, col: __rdK.BOX, side: __rdK.BOXS, r: 5, ppu: 10, state: 1 });
   B.add(body); const clip = new THREE.Group(); clip.position.set(0, 10, -30); B.add(clip);
   const cw = p.clean ? 64 : p.owner ? 124 : 58, cd = p.clean ? 18 : p.owner ? 19 : 14; clip.add(rbox(cw, 5, cd, __rdK.CLIP, { r: 3, side: P.boardSide }));
   const cf = ink(cw - 4, cd - 3, (c, W, D, s) => { if (p.clean) { txt(c, String(p.name || p.label || 'like'), W / 2, D / 2 + .5, 13, { font: 'mono', weight: 700, col: P.crease, align: 'center', base: 'middle' }); return; } if (!p.owner) { txt(c, 'OWNER', W / 2, D / 2 + .5, 9.5, { font: 'cond', weight: 800, col: P.crease, align: 'center', base: 'middle', track: .14 }); return; }

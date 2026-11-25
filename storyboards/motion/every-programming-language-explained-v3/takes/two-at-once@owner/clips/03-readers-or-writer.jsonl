@@ -29,7 +29,7 @@
 {"id":"rc-msg2","target":"rcard","verb":"drive","channel":"msg","from":-1,"to":2,"start":{"scene":"readers-or-writer","part":"p2605","word":16,"said":"locker,","at":67.494},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"cam-refuse","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-2050,0,320,0,62,2350,14],"eio"]],"start":{"scene":"readers-or-writer","part":"p2605","word":19,"said":"compiler","at":68.476},"length":1.4,"by":"hand"}
 {"id":"rc-span","target":"rcard","verb":"drive","channel":"spans","from":3,"to":4,"start":{"scene":"readers-or-writer","part":"p2605","word":28,"said":"exact","at":71.123},"length":0.2,"ease":"linear","by":"hand"}
-{"id":"cam-builds","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-2050,0,860,0,62,3350,14],"eio"]],"start":{"scene":"the-examiner","part":"p2701","word":0,"said":"Here,","at":72.395},"length":1.6,"by":"hand"}
+{"id":"cam-builds","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-2050,0,880,0,62,2950,14],"eio"]],"start":{"scene":"the-examiner","part":"p2701","word":0,"said":"Here,","at":72.395},"length":1.6,"by":"hand"}
 {"id":"rc-msgB","target":"rcard","verb":"drive","channel":"msg","from":-1,"to":3,"start":{"scene":"readers-or-writer","part":"p2603","word":0,"said":"Never","at":60.977},"length":0.4,"ease":"eio","by":"hand"}
 {"id":"rc-msgB-off","target":"rcard","verb":"drive","channel":"msg","from":3,"to":-1,"start":{"with":"rc-page1"},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"gate-shut-ref","target":"gate","verb":"drive","channel":"shut","from":0,"to":1,"start":{"scene":"readers-or-writer","part":"p2605","word":20,"said":"refuses","at":68.998},"length":0.6,"ease":"eio","by":"hand"}

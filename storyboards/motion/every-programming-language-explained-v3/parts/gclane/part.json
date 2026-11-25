@@ -1,31 +1,16 @@
 {
  "$name": "gclane",
  "about": "(creator 996, 999; 2026-11-25) Chapter 5's time lane: a cream card lying on the paper (or standing), a timeline read left to right. mode 'program': YOUR PROGRAM at its left, its work as a row of dark ticks entering at the right on a clock, and wherever the collector runs (params.gcs, in clock seconds) no ticks but a grey GC stretch with PROGRAM PAUSED over it. mode 'server': ONE REQUEST: a long pale bar NETWORK ~40 MS, then the dark SERVER WORK 2 MS, and a 1 ms grey GC sliver inside the network wait, named.",
- "size": [
-  440,
-  120
- ],
+ "size": [440,120],
  "params": {
-  "mode": {
-   "kind": "text",
-   "default": "program",
-   "about": "program | server | route"
-  },
+  "mode": {"kind":"text","default":"program","about":"program | server | route"},
   "gcs": {
    "kind": "list",
    "default": [],
-   "about": "program mode: [[from, to], \u2026] clock seconds the collector holds the program up"
+   "about": "program mode: [[from, to], …] clock seconds the collector holds the program up"
   },
-  "flat": {
-   "kind": "bool",
-   "default": true,
-   "about": "lying on the paper (false: standing upright facing +z)"
-  },
-  "label": {
-   "kind": "text",
-   "default": "",
-   "about": "the lane's name (default YOUR PROGRAM / ONE REQUEST)"
-  },
+  "flat": {"kind":"bool","default":true,"about":"lying on the paper (false: standing upright facing +z)"},
+  "label": {"kind":"text","default":"","about":"the lane's name (default YOUR PROGRAM / ONE REQUEST)"},
   "tone": {
    "kind": "text",
    "default": "",
@@ -36,67 +21,40 @@
    "default": "",
    "about": "program mode: a name over the first GC stretch when it is too narrow to hold GC (GC < 1 MS)"
   },
-  "stages": {
-   "kind": "list",
-   "default": [],
-   "about": "route mode: the boxes from code to chip"
+  "stages": {"kind":"list","default":[],"about":"route mode: the boxes from code to chip"},
+  "marks": {"kind":"list","default":[],"about":"route mode: [[word, good|bad], …] at the right end"},
+  "hot": {"kind":"number","default":-1,"about":"route mode: the stage drawn as the translator (dashed grey)"},
+  "q": {"kind":"bool","default":false,"about":"route mode: the label set large (a ?)"},
+  "w": {"kind":"number","default":440},
+  "h": {"kind":"number","default":120},
+  "logo": {
+   "kind": "asset",
+   "default": "",
+   "about": "(creator 1072, 1073) the lane's name drawn as this logo instead of its label"
   },
-  "marks": {
-   "kind": "list",
-   "default": [],
-   "about": "route mode: [[word, good|bad], \u2026] at the right end"
-  },
-  "hot": {
-   "kind": "number",
-   "default": -1,
-   "about": "route mode: the stage drawn as the translator (dashed grey)"
-  },
-  "q": {
+  "lw": {"kind":"number","default":1.25,"about":"the logo's width in heights"},
+  "icons": {
    "kind": "bool",
    "default": false,
-   "about": "route mode: the label set large (a ?)"
+   "about": "(creator 1074) route mode: each stage a round tile with a drawn icon (write, build, ship, refused, fix) and its word under it, small and muted"
   },
-  "w": {
+  "slots": {
    "kind": "number",
-   "default": 440
-  },
-  "h": {
-   "kind": "number",
-   "default": 120
+   "default": 0,
+   "about": "route mode: lay the stages out on this many steps (more than the stages: the row stops early and its mark follows its last stage)"
   }
  },
  "channels": {
-  "on": {
-   "kind": "progress",
-   "default": 1,
-   "about": "0 \u2192 1 the card lays itself in place"
-  },
-  "run": {
-   "kind": "number",
-   "default": 0,
-   "about": "program mode: a clock in seconds (drive it linearly); 5 ticks a second"
-  },
-  "build": {
-   "kind": "progress",
-   "default": 1,
-   "about": "server mode: 0 \u2192 1 the network wait then the work draw left to right"
-  },
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the card lays itself in place"},
+  "run": {"kind":"number","default":0,"about":"program mode: a clock in seconds (drive it linearly); 5 ticks a second"},
+  "build": {"kind":"progress","default":1,"about":"server mode: 0 → 1 the network wait then the work draw left to right"},
   "gc": {
    "kind": "progress",
    "default": 0,
-   "about": "server mode: 0 \u2192 1 the 1 ms GC sliver and its name appear inside the wait"
+   "about": "server mode: 0 → 1 the 1 ms GC sliver and its name appear inside the wait"
   },
-  "mark": {
-   "kind": "number",
-   "default": 0,
-   "about": "route mode: 0 \u2192 N the marks appear in turn"
-  }
+  "mark": {"kind":"number","default":0,"about":"route mode: 0 → N the marks appear in turn"}
  },
- "code": {
-  "file": "parts/gclane/gclane.js"
- },
- "made": {
-  "by": "hand",
-  "at": "2026-11-25"
- }
+ "code": {"file":"parts/gclane/gclane.js"},
+ "made": {"by":"hand","at":"2026-11-25"}
 }

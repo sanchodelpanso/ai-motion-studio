@@ -115,11 +115,20 @@ function build(p) {
   { const st = p.slipText === '' ? '' : String(p.slipText || 'likeButton.onclick = …'), sw = st ? Math.max(120, st.length * 9 + 16) : 30; /* (comment 948) slipText '': a compact JS chip, the logo alone */
     U.slip2 = new THREE.Group(); U.slip2.visible = false; g.add(U.slip2);
     // (creator 1025) jsCube: the script that ships is a warm yellow cube with JS on its front face, not a card
-    if (p.jsCube) { const cb = rbox(44, 44, 44, '#f2cc4a', { r: 4, bevel: 1.2, side: '#d9ae2c' }); cb.position.y = 0; U.slip2.add(cb);
+    // (creator 1077: "don't scale cube that large") cubeSize: the cube's edge (44 before); its faces' JS scale with it
+    if (p.jsCube) { const CS = Number(p.cubeSize) || 44, cs = CS / 44; U.slip2.userData.cs = cs; const cb = rbox(44, 44, 44, '#f2cc4a', { r: 4, bevel: 1.2, side: '#d9ae2c' }); cb.position.y = 0; U.slip2.add(cb);
       for (const [ry, ox, oz] of [[0, 0, 22.3], [Math.PI / 2, 22.3, 0]]) { const fc = ink(40, 40, (c, W, H) => txt(c, 'JS', W - 5, H - 6, 20, { font: 'sans', weight: 800, col: P.ink, align: 'right', base: 'alphabetic' }), { ppu: 10, state: 1 }); fc.rotation.order = 'YXZ'; fc.rotation.y = ry; fc.rotation.x = Math.PI / 2; fc.position.set(ox, 22, oz); fc.material.depthWrite = false; fc.userData.flat = true; U.slip2.add(fc); }
       const top = ink(40, 40, (c, W, H) => txt(c, 'JS', W / 2, H / 2 + 1, 20, { font: 'sans', weight: 800, col: P.ink, align: 'center', base: 'middle' }), { ppu: 10, state: 1 }); top.position.y = 44.1; top.material.depthWrite = false; top.userData.flat = true; U.slip2.add(top); }
     else U.slip2.add(rbox(sw, 2, 30, P.crease, { r: 3, side: P.paperEdge }));
     const sp2 = p.jsCube ? new THREE.Group() : ink(sw - 6, 26, (c, W, H) => { logo(c, 'javascript-logo', 2, 5, 16, 16); txt(c, st, 24, H / 2 + 1, 13, { font: 'mono', weight: 600, col: __jbK.INK, base: 'middle' }); }, { ppu: 10, state: 1 }); if (!p.jsCube) { sp2.position.y = 2.1; sp2.material.depthWrite = false; U.slip2.add(sp2); sp2.userData.flat = true; } }
+  // (creator 1076, 1078: "each cube flow on its own", "a bunch of small yellow cubes flying ... as a stream") stream: N small
+  // cubes, each flying the arc on its own, staggered, a little apart sideways; streamKind 'mc' cobalt/black machine code,
+  // 'js' warm yellow script; flow 0 → 1 sends them
+  U.stream = [];
+  { const N = Math.round(Number(p.stream) || 0), sz = Number(p.streamSize) || 9, js = String(p.streamKind || 'mc') === 'js', bits = '1011001011010110';
+    for (let i = 0; i < N; i++) { const col = js ? (i % 3 ? '#f2cc4a' : '#e8bd35') : (bits[i % bits.length] === '1' ? __jbK.ON : '#17181b');
+      const m = rbox(sz, sz, sz, col, { r: sz * .16, bevel: sz * .05, side: js ? '#d9ae2c' : undefined }); m.visible = false; m.castShadow = true; g.add(m);
+      const h = Math.sin(i * 12.9898 + 4.1) * 43758.5453, r = h - Math.floor(h); U.stream.push({ m, side: (r - .5) * 2, spin: (i % 2 ? 1 : -1) * (.6 + r) }); } }
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
   sp.castShadow = false;
   g.userData = U;
@@ -144,7 +153,23 @@ function update(g, p, ch, x) {
   U.tiles.forEach(m => { m.visible = false; });
   // signals: each whole run of the number channel is one trip (0 → 1, 1 → 2, …); seen only while on the way
   const trip = (o, v, rev, sc) => { const f = v - Math.floor(v); o.visible = v > .002 && f > .004 && f < .996; if (!o.visible) return; const e = E(f); if (U.air) { const q = __jbFly(U, e, rev); o.position.set(q[0], q[1], q[2]); } else { const q = __jbAt(U, U.L * (rev ? 1 - e : e)); o.position.set(q[0], 1, q[1]); } o.scale.setScalar(Math.max(.001, Math.min(1, f * 12, (1 - f) * 12)) * (sc || 1)); };
-  trip(U.sig, Number(ch.sig ?? 0), false); trip(U.likeD, Number(ch.like ?? 0), true); trip(U.slip2, Number(ch.slip ?? 0), false, Number(p.slipSc) || 1);
+  trip(U.sig, Number(ch.sig ?? 0), false); trip(U.likeD, Number(ch.like ?? 0), true);
+  // (creator 1077) the script cube: fades in smoothly (no pop), and with cubeTo it rises to that point (where the code card
+  // opens) instead of landing on a device, shrinking into it at the end
+  if (Array.isArray(p.cubeTo) && p.cubeTo.length === 3 && p.jsCube) { const v = Number(ch.slip ?? 0), f = v - Math.floor(v), o = U.slip2, cs = (o.userData.cs || 1) * (Number(p.slipSc) || 1);
+    o.visible = v > .002 && f > .004 && f < .996;
+    if (o.visible) { const e = E(f), A = U.fly[0], B = p.cubeTo.map(Number), h = Math.min(120, Math.max(30, Math.hypot(B[0] - A[0], B[2] - A[2]) * .3));
+      o.position.set(A[0] + (B[0] - A[0]) * e, A[1] + (B[1] - A[1]) * e + h * Math.sin(Math.PI * e), A[2] + (B[2] - A[2]) * e);
+      const grow = E(W(f, 0, .3)), shrink = 1 - E(W(f, .8, 1)); o.scale.setScalar(Math.max(.001, cs * grow * (.15 + .85 * shrink))); o.rotation.y = .6 * e; } }
+  else trip(U.slip2, Number(ch.slip ?? 0), false, (U.slip2.userData.cs || 1) * (Number(p.slipSc) || 1));
+  // the stream: cube i leaves at i/N of the first 60% of flow, flies for 40%, sideways by its own offset
+  { const fl = C(ch.flow ?? 0), N = U.stream.length, to = Array.isArray(p.streamTo) && p.streamTo.length === 3 ? p.streamTo.map(Number) : null;
+    U.stream.forEach(({ m, side, spin }, i) => { const k = W(fl, (i / Math.max(1, N)) * .6, (i / Math.max(1, N)) * .6 + .4); m.visible = fl > 0 && k > .002 && k < .998; if (!m.visible) return;
+      const e = E(k); let q;
+      if (U.air) { q = __jbFly(U, e, false, to || undefined); } else { const qq = __jbAt(U, U.L * e); q = [qq[0], 1, qq[1]]; }
+      const A = U.fly[0], B = to || U.fly[1], dx = B[0] - A[0], dz = B[2] - A[2], L = Math.hypot(dx, dz) || 1, off = side * 14 * Math.sin(Math.PI * e);
+      m.position.set(q[0] - dz / L * off, q[1] + side * 6 * Math.sin(Math.PI * e), q[2] + dx / L * off); m.rotation.set(spin * e * 2, spin * e * 3, 0);
+      m.scale.setScalar(Math.max(.001, Math.min(1, k * 6, (1 - k) * 6))); }); }
   // the page's code: a slip of text rides the whole line to the card, then the lines appear
   { const k = W(text, 0, .6); U.slip.visible = k > .002 && k < .995; if (U.slip.visible) { const q = __jbAt(U, U.L * E(k)); U.slip.position.set(q[0], 1.2, q[1]); U.slip.scale.setScalar(Math.max(.001, Math.min(1, (1 - k) * 6))); } }
   reink(U.print, { lines: Math.round(W(text, .55, 1) * 3 * 30) / 30, read: Q(read), hot: Q(hot), stamp: Q(stamp) });

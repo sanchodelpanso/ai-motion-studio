@@ -69,7 +69,6 @@
 {"id":"v-outline","target":"video","verb":"drive","channel":"outline","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":10,"said":"video,","at":9.266},"length":1.2,"ease":"eio"}
 {"id":"v-g0","target":"video","verb":"drive","channel":"g0","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":14,"said":"title,","at":10.348},"length":1.4,"ease":"eio","by":"hand"}
 {"id":"v-g2","target":"video","verb":"drive","channel":"g2","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":16,"said":"duration,","at":11.11},"length":1.4,"ease":"eio","by":"hand"}
-{"id":"t-next-off","target":"tower","verb":"drive","channel":"next","from":1,"to":0,"start":{"scene":"things-not-numbers","part":"p1501","word":1,"said":"software","at":0.251},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"lt-on-0","target":"liketag","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"cc-open","target":"cpp-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1501","word":0,"said":"As","at":0},"length":0.5,"ease":"eio"}
 {"id":"t-hiA-0","target":"tower","verb":"drive","channel":"hiA","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio"}

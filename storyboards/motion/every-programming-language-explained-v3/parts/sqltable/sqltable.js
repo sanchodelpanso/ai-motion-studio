@@ -18,7 +18,7 @@
 // planner chooses (scan struck, index green); hops 0 → 3 the dot hops the tree; link 0 → 1 the lit path from the leaf
 // to row 942; lock 0 → 1 the padlock grows and shuts; wait 0 → 1 the two likes arrive at it; pass 0 → 2 they go through
 // in turn (the shackle lifting for each); done 0 → 1 TAPS 2 · LIKES +2.
-const __stK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, WARM: '#ffe2cc', GRN: P.right, RED: P.wrong, ROW: P.paperHi, GREY: '#b8b3a8', BLK: P.ink, BLKS: P.board, LT: P.memoryInk, SIGN: P.card };
+const __stK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, WARM: '#ffe2cc', GRN: P.right, RED: P.wrong, ROW: P.paperHi, GREY: '#868b92', BLK: P.ink, BLKS: P.board, LT: P.memoryInk, SIGN: P.card };
 const __stW = 440, __stD = 380, __stRH = 28;
 const __stROWS = [['1', 'Cats vs. Cucumbers', '9,812'], ['2', 'How to Fold a Shirt', '3,104'], ['3', 'Lo-fi Beats to Code To', '88,321'], ['⋮', '', ''], ['941', 'The Moon, Up Close', '12,007'], ['942', 'Every Programming Language…', '*'], ['943', 'Tiny Desk: The Basement', '5,566'], ['⋮', '', ''], ['800,000,000', 'Rain on a Tin Roof', '77']];
 const __stMINE = 5;
@@ -34,7 +34,8 @@ function __stTable(c, W, H, s) {
   if ((s.name || 0) > .01) { c.save(); c.globalAlpha = s.name; c.strokeStyle = P.ringWarm; c.lineWidth = 1.2; rr(c, 8, 7, 110, 30, 6); c.stroke(); c.restore(); }
   txt(c, 'VIDEOS', 16, 22, 18, { font: 'cond', weight: 800, col: __stK.INK, base: 'middle', track: .14 });
   if (s.scan != null) txt(c, `${Math.round(s.scan).toLocaleString('en-US')} READ`, W - 16, 22, 16, { font: 'cond', weight: 800, col: __stK.INK, align: 'right', base: 'middle', track: .06 });
-  else txt(c, `${Math.round(s.rows ?? 800000000).toLocaleString('en-US')} ROWS`, W - 16, 22, 16, { font: 'cond', weight: 800, col: __stK.SOFT, align: 'right', base: 'middle', track: .06 });
+  // (creator 1089) the row count is not what the viewer reads: small and quiet
+  else txt(c, `${Math.round(s.rows ?? 800000000).toLocaleString('en-US')} ROWS`, W - 16, 22, 11, { font: 'cond', weight: 700, col: '#9a9fa6', align: 'right', base: 'middle', track: .08 });
   const cx = [16, 140, W - 16];
   // the LIKES column lit (stronger while it is sorted)
   const colA = Math.max(s.col || 0, s.sort || 0);
@@ -43,17 +44,21 @@ function __stTable(c, W, H, s) {
   ['ID', 'TITLE', 'LIKES'].forEach((h, i) => txt(c, h, cx[i] - (i === 2 ? 14 * (s.sort || 0) : 0), 52, 12, { font: 'cond', weight: 800, col: i === 2 && (s.sort || 0) > .5 ? __stK.INK : __stK.SOFT, align: i === 2 ? 'right' : 'left', base: 'middle', track: .14 }));
   if ((s.sort || 0) > .01) { c.save(); c.globalAlpha = s.sort; c.fillStyle = __stK.INK; c.beginPath(); c.moveTo(W - 22, 48); c.lineTo(W - 12, 48); c.lineTo(W - 17, 56); c.closePath(); c.fill(); c.restore(); }
   // (creator 1037) a light grid: a rule under every row and between the columns, so it reads as a table
-  c.save(); c.strokeStyle = 'rgba(38,40,44,.13)'; c.lineWidth = 1; const yA = __stRowY(0) - 13, yZ = __stRowY(__stROWS.length - 1) + 13;
+  // (creator 1089: "look more like a table, light cell borders") every cell bordered, the header row tinted, a frame round all
+  c.save(); const yA = __stRowY(0) - 13, yZ = __stRowY(__stROWS.length - 1) + 13, yH = yA - 26;
+  c.fillStyle = 'rgba(38,40,44,.05)'; c.fillRect(6, yH, W - 12, yA - yH);
+  c.strokeStyle = 'rgba(38,40,44,.24)'; c.lineWidth = 1.1;
   for (let i = 0; i <= __stROWS.length; i++) { const y = __stRowY(i) - 13; c.beginPath(); c.moveTo(6, y); c.lineTo(W - 6, y); c.stroke(); }
-  for (const x of [cx[1] - 12, W - 112]) { c.beginPath(); c.moveTo(x, yA - 30); c.lineTo(x, yZ); c.stroke(); }
+  for (const x of [cx[1] - 12, W - 112]) { c.beginPath(); c.moveTo(x, yH); c.lineTo(x, yZ); c.stroke(); }
+  c.strokeStyle = 'rgba(38,40,44,.34)'; c.lineWidth = 1.4; rr(c, 6, yH, W - 12, yZ - yH, 4); c.stroke();
   c.restore();
   __stROWS.forEach((r, i) => {
     const y = __stRowY(i), mine = i === __stMINE, grey = s.sweep != null && s.sweep >= y && (s.greyA || 0) > .01;
     if (i % 2 && !mine) { c.fillStyle = __stK.ROW; c.fillRect(6, y - 13, W - 12, 26); }
     const col = grey ? __stK.GREY : __stK.INK;
-    txt(c, r[0], cx[0], y + 1, 13, { font: 'mono', weight: 600, col, base: 'middle' });
-    txt(c, r[1], cx[1], y + 1, 13, { font: 'sans', weight: 500, col, base: 'middle', max: W - 260 });
-    if (!mine) { txt(c, r[2], cx[2], y + 1, 13, { font: 'mono', weight: 600, col, align: 'right', base: 'middle' }); return; }
+    txt(c, r[0], cx[0], y + 1, 14, { font: 'mono', weight: 700, col, base: 'middle' });
+    txt(c, r[1], cx[1], y + 1, 14, { font: 'sans', weight: 600, col, base: 'middle', max: W - 260 });
+    if (!mine) { txt(c, r[2], cx[2], y + 1, 14, { font: 'mono', weight: 700, col, align: 'right', base: 'middle' }); return; }
     // row 942's count: a fraction slides it like a tape, the old value out below, the new in from above
     const cv = s.count ?? 41, lo = Math.floor(cv + 1e-6), f = cv - lo, vcol = (s.cgrn || 0) > .5 ? __stK.GRN : __stK.INK;
     const o = { font: 'mono', weight: 800, col: vcol, align: 'right', base: 'middle' };
@@ -61,9 +66,12 @@ function __stTable(c, W, H, s) {
     else { c.save(); c.beginPath(); c.rect(W - 80, y - 12, 72, 24); c.clip(); txt(c, String(lo), cx[2], y + 1 + f * 24, 15, o); txt(c, String(lo + 1), cx[2], y + 1 - (1 - f) * 24, 15, o); c.restore(); }
   });
   // row 942 outlined (id cell to its count)
-  if ((s.row || 0) > .01) { const y = __stRowY(__stMINE); c.save(); c.globalAlpha = s.row; c.strokeStyle = P.ringWarm; c.lineWidth = 1.2; rr(c, 4, y - 16, W - 8, 32, 6); c.stroke(); c.restore(); }
+  // (creator 1091: "highlight this row with color") row 942 filled a soft coral under its type, its outline coral
+  if ((s.row || 0) > .01) { const y = __stRowY(__stMINE); c.save(); c.globalAlpha = s.row; c.globalCompositeOperation = 'multiply'; c.fillStyle = '#ffd9c9'; rr(c, 6, y - 13, W - 12, 26, 3); c.fill(); c.restore();
+    c.save(); c.globalAlpha = s.row; c.strokeStyle = P.signal; c.lineWidth = 1.6; rr(c, 4, y - 15, W - 8, 30, 5); c.stroke(); c.restore(); }
   // plan one's sweep: a bar racing down, the rows it passed grey
-  if (s.sweep != null && s.sweep > 0) { c.fillStyle = `rgba(43,45,49,${.26 * (s.sweepA ?? 1)})`; c.fillRect(6, 64, W - 12, Math.min(H - 70, s.sweep - 64)); c.fillStyle = __stK.ORA; c.globalAlpha = s.sweepA ?? 1; c.fillRect(6, s.sweep - 3, W - 12, 6); c.globalAlpha = 1; }
+  // (review 2026-11-25: "the scan washes out the whole table") no wash over the rows it passed: their type greys, the coral bar runs
+  if (s.sweep != null && s.sweep > 0) { c.fillStyle = __stK.ORA; c.globalAlpha = s.sweepA ?? 1; c.fillRect(6, s.sweep - 3, W - 12, 6); c.globalAlpha = 1; }
 }
 // the index tree: nodes [x, z, range, width] in the tree's frame; edges; the path the dot takes; the link to row 942
 const __stNODES = [[0, -80, '1 – 800M', 112], [-150, 0, '1 – 1,000', 112], [0, 0, '1,001 – 400M', 112], [150, 0, '400M – 800M', 112], [-250, 80, '941', 84], [-150, 80, '942', 84], [-50, 80, '943', 84]];
@@ -83,10 +91,12 @@ function build(p) {
   U.table.traverse(m => { if (m.isMesh && !m.userData.flat) m.castShadow = true; }); g.add(U.table);
   // (creator 1036) it is a database, not a sheet: the table rests on a stack of record sheets (eight hundred million rows
   // below the ones shown), and a database drum stands at its corner
-  if (p.records !== false) { U.table.position.y = 14; U.recs = new THREE.Group(); g.add(U.recs);
-    for (let i = 0; i < 6; i++) { const sh = rbox(__stW - 4 + i * 2, 2, __stD - 4 + i * 2, i % 2 ? __stK.CARD : '#eee8dc', { r: 5, side: __stK.SIDE }); sh.position.set(i * 1.5, i * 2.3, i * 1.5); sh.castShadow = true; sh.receiveShadow = true; U.recs.add(sh); }
-    U.drum = new THREE.Group(); U.drum.position.set(__stW / 2 + 60, 0, -__stD / 2 + 44); g.add(U.drum);
-    const body = new THREE.Mesh(__shared('stDrum', () => new THREE.CylinderGeometry(30, 30, 64, 40).translate(0, 32, 0)), mat(__stK.CARD)); body.castShadow = true; U.drum.add(body);
+  // (creator 1089: "why there is another layer under") no stack of sheets under the table: it is one table with its grid;
+  // (creator 1088: "use sql logo colors") the drum in the SQL badge's blues with ink bands
+  if (p.records !== false) { U.recs = new THREE.Group(); g.add(U.recs);
+    U.drum = new THREE.Group(); U.drum.position.set(__stW / 2 + 44, 0, -__stD / 2 + 44); g.add(U.drum);
+    const body = new THREE.Mesh(__shared('stDrum', () => new THREE.CylinderGeometry(30, 30, 64, 40).translate(0, 32, 0)), mat('#a9c0d6')); body.castShadow = true; U.drum.add(body);
+    const lid = new THREE.Mesh(__shared('stDrumLid', () => new THREE.CircleGeometry(29.4, 40).rotateX(-Math.PI / 2)), mat('#7d9bb8')); lid.position.y = 64.15; U.drum.add(lid);
     for (const y of [0, 21, 42, 64]) { const band = new THREE.Mesh(__shared('stBand', () => new THREE.TorusGeometry(30.2, .9, 6, 48).rotateX(Math.PI / 2)), mat(P.ink)); band.position.y = y; U.drum.add(band); } }
   // the like's dot, arriving at the table's head (along the network line from the rack, when feed is given)
   U.dot = __stDot(6); U.dot.visible = false; g.add(U.dot);
@@ -120,12 +130,15 @@ function build(p) {
       const on = state === 'on', grey = state === 'grey', col = grey ? '#6b6f74' : __stK.LT;
       if (on) { c.strokeStyle = '#7dffb0'; c.lineWidth = 2.4; rr(c, 6, y - 30, W - 12, 64, 8); c.stroke(); }
       txt(c, name, 16, y - 12, 15, { font: 'cond', weight: 800, col: on ? '#7dffb0' : col, base: 'middle', track: .08 });
-      txt(c, sub, 16, y + 10, 12, { font: 'mono', weight: 600, col: grey ? '#55595e' : '#9aa0a8', base: 'middle' });
+      txt(c, sub, 16, y + 10, 13, { font: 'mono', weight: 600, col: grey ? '#6b6f74' : '#b8bec6', base: 'middle' });
       const bx = 200, bw = W - 214; c.fillStyle = 'rgba(255,255,255,.08)'; rr(c, bx, y - 20, bw, 14, 4); c.fill();
       c.fillStyle = grey ? '#55595e' : on ? '#7dffb0' : '#d7dade'; rr(c, bx, y - 20, Math.max(5, bw * frac * Math.min(1, k * 1.4)), 14, 4); c.fill();
       txt(c, cost, W - 14, y + 12, 13, { font: 'mono', weight: 700, col: on ? '#7dffb0' : col, align: 'right', base: 'middle' });
       if (grey) { c.strokeStyle = P.wrong; c.lineWidth = 2.4; c.beginPath(); c.moveTo(12, y); c.lineTo(W - 12, y); c.stroke(); }
       c.restore(); };
+    // (review 2026-11-25: "an empty charcoal box for about 7 s") its task under its name while it works out how; both options
+    // in quietly as it weighs them (opts), each lit in full when it is tried
+    const tk = (s.task || 0) * (1 - Math.min(1, Math.max(s.l1 || 0, s.l2 || 0) * 3)); if (tk > .01) { c.save(); c.globalAlpha = tk; txt(c, 'TASK', 16, 72, 13, { font: 'cond', weight: 800, col: '#9aa0a8', base: 'middle', track: .2 }); txt(c, 'find row 942, add 1 to its likes', 16, 100, 19, { font: 'mono', weight: 600, col: __stK.LT, base: 'middle' }); c.restore(); }
     opt(70, 'SCAN EVERY ROW', 'Seq Scan · videos', '800,000,000 rows', 1, s.l1 || 0, (s.g1 || 0) > .5 ? 'grey' : '');
     opt(142, 'USE THE INDEX', 'Index Scan · videos_pkey', '3 pages', .012, s.l2 || 0, (s.c2 || 0) > .5 ? 'on' : '');
   }, { ppu: 8, lit: false, state: {} }); U.plFace.position.y = 12.1; U.plFace.material.depthWrite = false; U.pl.add(U.plFace);
@@ -162,7 +175,8 @@ function build(p) {
   U.likes2 = [0, 1].map(() => { const d = __stDot(5); d.visible = false; g.add(d); return d; });
   U.done = ink(240, 30, (c, W, H, s) => { s = s || {}; if (!(s.a > .01)) return; c.globalAlpha = s.a; txt(c, 'TAPS 2  ·  LIKES +2', W / 2, H / 2 + 1, 20, { font: 'cond', weight: 800, col: __stK.GRN, align: 'center', base: 'middle', track: .12 }); }, { ppu: 8, state: {} });
   // (2026-11-19) closer beside row 942, so the camera keeps it in frame
-  U.done.position.set(__stW / 2 + 112, .05, -__stD / 2 + __stRowY(__stMINE)); U.done.material.depthWrite = false; g.add(U.done);
+  // (creator 1094: "not fully visible") under the table, centred, where the camera framing the table always has it
+  U.done.position.set(0, .05, __stD / 2 + 34); U.done.material.depthWrite = false; g.add(U.done);
   U.tree = tr;
   g.userData = U;
   return g;
@@ -191,7 +205,7 @@ function update(g, p, ch) {
   // the top ten slide out of the table's near edge, one under another, their likes under the LIKES column
   U.top.forEach((o, i) => { const k = E(W(top, i * .06, i * .06 + .4)); o.visible = k > .002; o.position.set(62, 8, __stD / 2 + 26 + i * 31 - (1 - k) * (40 + i * 31)); o.scale.setScalar(Math.max(.01, k)); });
   // the planner: both plans lit as they are named, then the pick (pick absent: the old timing on seq and idx)
-  reink(U.plFace, { wake: wake, l1: Q(W(seq, 0, .15)), g1: (pick == null ? W(seq, .85, 1) : pick) > .5 ? 1 : 0, l2: Q(W(idx, 0, .3)), c2: (pick == null ? (idx > .6 ? 1 : 0) : pick) > .5 ? 1 : 0 });
+  reink(U.plFace, { wake: wake, task: Q(C(ch.task ?? 0)), l1: Q(Math.max(W(seq, 0, .15), .6 * C(ch.opts ?? 0))), g1: (pick == null ? W(seq, .85, 1) : pick) > .5 ? 1 : 0, l2: Q(Math.max(W(idx, 0, .3), .6 * C(ch.opts ?? 0))), c2: (pick == null ? (idx > .6 ? 1 : 0) : pick) > .5 ? 1 : 0 });
   U.pl.visible = wake > .002 || seq > 0 || idx > 0; U.pl.scale.setScalar(Math.max(.001, E(Math.min(1, wake * 3))));
   // the tree comes up with plan two; the dot hops it, root → 1 – 1,000 → 942, then runs the link to row 942
   const tk = E(W(idx, .2, .7)); U.signs.forEach((S, i) => { S.o.visible = tk > .01; S.o.scale.setScalar(Math.max(.01, E(W(tk, i * .1, i * .1 + .4)))); });

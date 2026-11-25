@@ -52,6 +52,16 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1 the lit path from the 942 leaf down to row 942, the dot riding it"
+  },
+  "task": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(review 2026-11-25) 0 → 1 the planner's task under its name: find row 942, add 1 to its likes (gone once the options show)"
+  },
+  "opts": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(review 2026-11-25) 0 → 1 both options come in, quiet, before either is tried"
   }
  },
  "code": {"file":"parts/sqltable/sqltable.js"},

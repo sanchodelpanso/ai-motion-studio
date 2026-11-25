@@ -10,6 +10,8 @@
 // (free() erases nothing: the bytes stay, only the ledger changes, comment 383); val: 0 empty, 1 42, 2 0, 3 42 red (a fraction crossfades);
 // mark 0 → 1 (comment 697) a thin light ring round the focus locker's number on its door and its row on the ledger; proj 0 → 1 the projection lines draw; pick 0 → 1 (review, scene 12) a thin light ring round the focus locker's row on the ledger: the system
 // picking that locker (FREE until its plate flips to like, then the ring eases off).
+// dim 0 → 1 (comment 1059, the creator: "3 lockers besides 408, dimmed so they don't take attention") the other lockers fade
+// toward the paper, their doors' numbers and plates thinned; the like's locker stays as it is.
 const __lwK = { BODY: '#5b6570', BODYS: '#46505a', DOOR: '#66717c', DOORS: '#525c66', LT: '#eef1f4', INK: P.ink, SOFT: P.inkSoft, LED: P.signal, RED: P.wrong, BOARD: P.ink, TAPE: P.paperHi };
 const __lwW = 104, __lwH = 140, __lwD = 70, __lwGAP = 10, __lwPLATES = ['', 'like', 'FREE', 'is_admin'], __lwVALS = ['', '42', '0', '42'];
 function __lwC(v) { return Math.max(0, Math.min(1, v)); }
@@ -44,6 +46,9 @@ function build(p) {
     face.rotation.x = Math.PI / 2; face.position.set(0, __lwH / 2, 1.7); face.material.depthWrite = false; door.add(face);
     if (i === F) { U.hinge = hinge; U.face = face; const lamp = new THREE.Mesh(__shared('lwLamp', () => new THREE.SphereGeometry(5, 14, 10)), glow(__lwK.LED).clone()); lamp.material.transparent = true; lamp.position.set(0, __lwH + 6, __lwD / 2 - 6); lamp.userData.flat = true; o.add(lamp); U.lamp = lamp; }
     U.doors.push(face);
+    // (comment 1059) the others' own materials (copies), so dim can wash them toward the paper without touching the shared ones
+    if (i !== F) { const mats = []; o.traverse(m => { if (!m.isMesh || m === face) return; const one = (x) => { const c = x.clone(); mats.push({ m: c, c0: c.color ? c.color.clone() : null }); return c; }; m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material); });
+      (U.others = U.others || []).push({ mats, face }); }
   });
   // the ledger: the system's list of who holds which locker
   const lx = __lwX(0, n) - __lwW / 2 - 92;
@@ -84,5 +89,8 @@ function update(g, p, ch) {
   // (comment 697) the value inside shows only as the door opens: with the door shut it lay in the door's own thickness and its
   // print (drawn nearer the camera) showed through the door, over the number, from far away
   if (U.inside) { const vis = __lwC((door - .7) / .25); /* (it shows once the door has swung nearly edge-on: earlier it printed through the swinging door over its plate) */ U.inside.visible = vis > .01; U.inside.material.opacity = vis; reink(U.inside, { v: q(val), st: q(Math.max(0, Math.min(1, ch.stale ?? 0))) }); }
+  { const dm = __lwC(ch.dim ?? 0), paper = new THREE.Color(P.paperEdge || P.paper);
+    (U.others || []).forEach(({ mats, face }) => { mats.forEach(({ m, c0 }) => { if (c0) m.color.copy(c0).lerp(paper, .58 * dm); });
+      face.material.transparent = true; face.material.opacity = 1 - .6 * dm; }); }
   U.proj.forEach(m => { const a = m.userData.a, b = a.clone().lerp(m.userData.b, proj), L = a.distanceTo(b); m.position.copy(a); m.scale.set(1, Math.max(1e-4, L), 1); if (L > 1e-6) m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); m.visible = proj > .01; });
 }

@@ -80,17 +80,17 @@
 {"id":"tw-hi2-0","target":"tower","verb":"drive","channel":"hi2","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"rk-off","target":"rust-card","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"ships-as-text","part":"p2801","word":1,"said":"language","at":0.252},"length":1,"ease":"eio","by":"hand"}
 {"id":"tw-hiA-off","target":"tower","verb":"drive","channel":"hiA","from":1,"to":0,"start":{"scene":"ships-as-text","part":"p2801","word":1,"said":"language","at":0.252},"length":0.6,"ease":"eio","by":"hand"}
-{"id":"cam-ship","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[250,60,-60,0,35,1300,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2801","word":1,"said":"language","at":0.252},"length":2.4,"by":"hand"}
+{"id":"cam-ship","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[230,70,-60,0,35,1200,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2801","word":1,"said":"language","at":0.252},"length":2.4,"by":"hand"}
 {"id":"tw-hi2-set","target":"tower","verb":"drive","channel":"hi2","from":-1,"to":3,"start":{"scene":"ships-as-text","part":"p2801","word":4,"said":"was","at":1.235},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"tw-hiA-on","target":"tower","verb":"drive","channel":"hiA","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2801","word":5,"said":"translated","at":1.436},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"jsb1-line","target":"jsb1","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2801","word":5,"said":"translated","at":1.436},"length":0.8,"ease":"eio","by":"hand"}
-{"id":"jsb1-ship","target":"jsb1","verb":"drive","channel":"ship","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2801","word":8,"said":"code","at":2.802},"length":2.6,"ease":"eio","by":"hand"}
-{"id":"cam-js","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[620,140,-330,0,34,2350,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2802","word":0,"said":"Open","at":5.933},"length":2,"by":"hand"}
+{"id":"jsb1-ship","target":"jsb1","verb":"drive","channel":"flow","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2801","word":8,"said":"code","at":2.802},"length":2.8,"ease":"linear","by":"hand","about":"(creator 1076) machine code streams to the phone, cube by cube"}
+{"id":"cam-js","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[650,50,-110,0,30,1550,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2802","word":0,"said":"Open","at":5.933},"length":2,"by":"hand","about":"(review) the laptop and the TV, large and centred, as the browser is named"}
 {"id":"tw-hiA-off2","target":"tower","verb":"drive","channel":"hiA","from":1,"to":0,"start":{"scene":"ships-as-text","part":"p2802","word":5,"said":"browser,","at":6.735},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"chr-lit","target":"dev-chrome","verb":"drive","channel":"lit","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2802","word":5,"said":"browser,","at":6.735},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"jsb2-line","target":"jsb2","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2802","word":8,"said":"rules","at":7.116},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"jsb2-page","target":"jsb2","verb":"drive","channel":"slip","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2803","word":2,"said":"arrives","at":9.82},"length":1.1,"ease":"linear","by":"hand"}
-{"id":"js-on","target":"jsrc","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2803","word":4,"said":"plain","at":10.421},"length":1.2,"ease":"eio","by":"hand"}
+{"id":"js-on","target":"jsrc","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"jsb2-page","offset":0.85},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"js-type","target":"jsrc","verb":"drive","channel":"type","from":0,"to":4,"start":{"scene":"ships-as-text","part":"p2803","word":6,"said":"raw","at":11.602},"length":1.8,"ease":"linear","by":"hand"}
 {"id":"js-r0","target":"jsrc","verb":"drive","channel":"run","from":-1,"to":0,"start":{"scene":"ships-as-text","part":"p2803","word":12,"said":"engine","at":13.863},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"js-r1","target":"jsrc","verb":"drive","channel":"run","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2803","word":16,"said":"reads","at":15.584},"length":0.3,"ease":"eio","by":"hand"}
@@ -99,22 +99,34 @@
 {"id":"js-r2","target":"jsrc","verb":"drive","channel":"run","from":1,"to":2,"start":{"scene":"ships-as-text","part":"p2803","word":19,"said":"it","at":16.265},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"jsb2-like1","target":"jsb2","verb":"drive","channel":"like","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2803","word":20,"said":"live","at":16.405},"length":1.1,"ease":"linear","by":"hand"}
 {"id":"js-r-off","target":"jsrc","verb":"drive","channel":"run","from":2,"to":-1,"start":{"scene":"ships-as-text","part":"p2804","word":0,"said":"That's","at":17.685},"length":0.2,"ease":"linear","by":"hand"}
-{"id":"cam-dev","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[540,80,-230,0,36,2450,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2804","word":0,"said":"That's","at":17.685},"length":1.4,"by":"hand"}
+{"id":"cam-dev","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[487,60,-50,0,30,2350,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2804","word":0,"said":"That's","at":17.685},"length":1.4,"by":"hand","about":"(review) phone, laptop and TV as one centred row"}
 {"id":"chr-lit2","target":"dev-chrome","verb":"drive","channel":"lit","from":1,"to":0,"start":{"scene":"ships-as-text","part":"p2804","word":2,"said":"one","at":18.248},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"jsb3-line","target":"jsb3","verb":"drive","channel":"line","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":2,"said":"one","at":18.248},"length":0.7,"ease":"eio","by":"hand"}
-{"id":"jsb1-slip","target":"jsb1","verb":"drive","channel":"slip","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":4,"said":"works","at":18.79},"length":0.7,"ease":"linear","by":"hand"}
 {"id":"ph-pulse","target":"phone","verb":"drive","channel":"pulse","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":7,"said":"phone,","at":19.312},"length":1,"ease":"eio","by":"hand"}
-{"id":"jsb2-slip","target":"jsb2","verb":"drive","channel":"slip","from":1,"to":2,"start":{"scene":"ships-as-text","part":"p2804","word":7,"said":"phone,","at":19.312},"length":0.85,"ease":"linear","by":"hand"}
 {"id":"chr-lit3","target":"dev-chrome","verb":"drive","channel":"lit","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":9,"said":"laptop","at":19.975},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"jsb3-slip","target":"jsb3","verb":"drive","channel":"slip","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":9,"said":"laptop","at":19.975},"length":0.85,"ease":"linear","by":"hand"}
 {"id":"unr-lit","target":"dev-unreal","verb":"drive","channel":"lit","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":12,"said":"TV","at":21.019},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"cam-js2","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[560,0,-640,0,58,3300,14],"eio"]],"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"JavaScript","at":23.438},"length":1.8,"by":"hand"}
+{"id":"cam-js2","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[760,150,-470,0,40,3150,14],"eio"]],"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"JavaScript","at":23.438},"length":1.8,"by":"hand"}
 {"id":"chr-lit-off","target":"dev-chrome","verb":"drive","channel":"lit","from":1,"to":0,"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"JavaScript","at":23.438},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"unr-lit-off","target":"dev-unreal","verb":"drive","channel":"lit","from":1,"to":0,"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"JavaScript","at":23.438},"length":0.5,"ease":"eio","by":"hand"}
-{"id":"js-page1","target":"jsrc","verb":"drive","channel":"page","from":0,"to":1,"start":{"scene":"hot-loop","part":"p2901","word":0,"said":"JavaScript","at":23.438},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"pl-x","target":"tower","verb":"drive","channel":"pullX","from":55,"to":55,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-at","target":"tower","verb":"drive","channel":"pullAt","from":2,"to":2,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-blk","target":"tower","verb":"drive","channel":"pullBlk","from":2,"to":2,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"pl-start-home","target":"tower","verb":"drive","channel":"pull","from":1,"to":0,"start":{"at":0.2},"length":1,"ease":"eio","by":"hand"}
 {"id":"rb7-0-ti","target":"t-interp","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"rb7-0-tj","target":"t-jit","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"jsb5-on","target":"jsb5","verb":"drive","channel":"line","from":0,"to":0,"start":{"at":0.02},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"js-stream-ph","target":"jsb5","verb":"drive","channel":"flow","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":4,"said":"works","lead":0},"length":2.4,"ease":"linear","by":"hand","about":"(creator 1078) the page streams to the phone as small yellow cubes"}
+{"id":"js-stream-lap","target":"jsb2","verb":"drive","channel":"flow","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":8,"said":"a","lead":0.2},"length":2.4,"ease":"linear","by":"hand","about":"(creator 1078) ... to the laptop"}
+{"id":"js-stream-tv","target":"jsb3","verb":"drive","channel":"flow","from":0,"to":1,"start":{"scene":"ships-as-text","part":"p2804","word":11,"said":"a","lead":0.1},"length":2.4,"ease":"linear","by":"hand","about":"(creator 1078) ... to the TV"}
+{"id":"jsb5-card0","target":"jsb5","verb":"drive","channel":"card","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"jsb5-text0","target":"jsb5","verb":"drive","channel":"text","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"jsb5-read0","target":"jsb5","verb":"drive","channel":"read","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"jsb5-hot0","target":"jsb5","verb":"drive","channel":"hot","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"jsb5-stamp0","target":"jsb5","verb":"drive","channel":"stamp","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"jsb5-ship0","target":"jsb5","verb":"drive","channel":"ship","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"jsb5-slip0","target":"jsb5","verb":"drive","channel":"slip","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"jsb5-sig0","target":"jsb5","verb":"drive","channel":"sig","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"jsb5-like0","target":"jsb5","verb":"drive","channel":"like","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"cam-card","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[640,150,-470,0,46,2500,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2803","word":2,"said":"arrives","lead":0.1},"length":1.3,"by":"hand","about":"(review) the camera follows the script cube up to where the code card opens"}
+{"id":"cam-run","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[780,110,-300,0,40,2600,14],"eio"]],"start":{"scene":"ships-as-text","part":"p2803","word":12,"said":"engine","lead":0},"length":1.2,"by":"hand","about":"the card and the laptop together while the code runs and the count changes"}
+{"id":"jsrc-away28","target":"jsrc","verb":"keys","channel":"at.a","keys":[[0,null],[1,0,"eio"]],"start":{"scene":"ships-as-text","part":"p2804","word":0,"said":"That's","lead":0},"length":0.5,"by":"hand","about":"(review) the card leaves for the devices row"}
