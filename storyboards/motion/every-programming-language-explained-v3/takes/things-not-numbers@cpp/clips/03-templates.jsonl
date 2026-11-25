@@ -1,6 +1,6 @@
 {"id":"ot-alt","target":"objtag","verb":"drive","channel":"alt","from":0,"to":1,"start":{"scene":"templates","part":"p1701","word":4,"said":"zero-cost","at":41.53},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"cam-stencil","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-542,0,855,0,89,1500,14],"eio"]],"start":{"scene":"templates","part":"p1701","word":5,"said":"abstraction.","at":42.374},"length":2.4,"by":"hand"}
-{"id":"cam-stamps","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-250,0,780,0,89,2350,14],"eio"]],"start":{"scene":"templates","part":"p1702","word":6,"said":"work","at":45.081},"length":1.6,"by":"hand"}
+{"id":"cam-stamps","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-130,0,640,0,89,3050,14],"eio"]],"start":{"scene":"templates","part":"p1702","word":6,"said":"work","at":45.081},"length":1.6,"by":"hand","about":"(creator 983) wide enough that the trace into the compiler and the rows coming out of it are both seen"}
 {"id":"lists-on","target":"lists","verb":"drive","channel":"on","from":0,"to":1,"start":{"with":"cam-stencil","gap":0.3},"length":1.9,"ease":"eio","by":"hand"}
 {"id":"st-in","target":"stencil","verb":"drive","channel":"in","from":0,"to":1,"start":{"with":"cam-stencil","gap":0.1},"length":2,"ease":"eio","by":"hand"}
 {"id":"st-wire","target":"stencil","verb":"drive","channel":"wire","from":0,"to":1,"start":{"scene":"templates","part":"p1702","word":4,"said":"templates","by":"hand","at":44.4},"length":0.6,"ease":"eio","by":"hand"}
@@ -14,7 +14,7 @@
 {"id":"lists-r2","target":"lists","verb":"drive","channel":"run","from":1,"to":2,"start":{"scene":"templates","part":"p1702","word":20,"said":"pixels,","lead":0.25,"at":48.288},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"st-s3","target":"stencil","verb":"drive","channel":"stamp","from":2,"to":3,"start":{"scene":"templates","part":"p1702","word":20,"said":"pixels,","lead":0.25,"at":48.288},"length":1,"ease":"eio","by":"hand"}
 {"id":"lists-r-off","target":"lists","verb":"drive","channel":"runa","from":1,"to":0,"start":{"scene":"templates","part":"p1702","word":21,"said":"and","at":49.249},"length":0.4,"ease":"eio","by":"hand"}
-{"id":"cam-rows","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[10,0,765,0,89,1750,14],"eio"]],"start":{"scene":"templates","part":"p1702","word":23,"said":"compiler","at":49.45},"length":1.6,"by":"hand"}
+{"id":"cam-rows","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-60,0,630,0,89,3000,14],"eio"]],"start":{"scene":"templates","part":"p1702","word":23,"said":"compiler","at":49.45},"length":1.6,"by":"hand"}
 {"id":"st-meter","target":"stencil","verb":"drive","channel":"meter","from":0,"to":3,"start":{"scene":"templates","part":"p1702","word":24,"said":"custom-builds","at":50.051},"length":1.2,"ease":"eio","by":"hand"}
 {"id":"chr-sc","target":"dev-chrome","verb":"keys","channel":"at.sc","keys":[[0,0.6],[1,0.6]],"start":{"with":"cam-rows"},"length":0.05,"by":"hand"}
 {"id":"chr-x","target":"dev-chrome","verb":"keys","channel":"at.x","keys":[[0,570],[1,570]],"start":{"with":"cam-rows"},"length":0.05,"by":"hand"}

@@ -24,14 +24,17 @@ function __vtE(k) { const t = __vtC(k); return t < .5 ? 4 * t * t * t : 1 - Math
 function __vtBits(r, e, n) { let s = (r * 977 + e * 131 + 7) >>> 0; const out = []; for (let j = 0; j < n; j++) { s = (s * 1103515245 + 12345) >>> 0; out.push((s >>> 16) & 1); } if (!out.includes(1)) out[0] = 1; return out; }
 // the card's face: List< [slot] >, the slot's word sliding like a tape (old out below, new in from above)
 function __vtCardDraw(c, W, H, s) {
-  s = s || {}; const y = H / 2 + 1, sz = 18;
-  const w1 = txt(c, 'List<', 16, y, sz, { font: 'mono', weight: 600, col: __vtK.INK, base: 'middle' });
+  // (creator 982) the template is a component on the board like the compiler it feeds: a charcoal block, its words in the
+  // board's light ink, the slot a white tape with dark ink (a live value), as the compiler's pockets show theirs
+  s = s || {}; const y = H / 2 + 1, sz = 18, LT = P.memoryInk || '#e9e6df';
+  c.fillStyle = P.ink; rr(c, 0, 0, W, H, 5); c.fill();
+  const w1 = txt(c, 'List<', 16, y, sz, { font: 'mono', weight: 600, col: LT, base: 'middle' });
   const bx = 16 + w1 + 4, bw = 96, bh = 30;
-  c.save(); c.strokeStyle = '#9b9384'; c.lineWidth = 1.2; rr(c, bx, H / 2 - bh / 2, bw, bh, 6); c.stroke(); rr(c, bx, H / 2 - bh / 2, bw, bh, 6); c.clip();
+  c.save(); c.fillStyle = P.card; rr(c, bx, H / 2 - bh / 2, bw, bh, 6); c.fill(); rr(c, bx, H / 2 - bh / 2, bw, bh, 6); c.clip();
   const k = s.k ?? 1, put = (v, dy) => { if (v) txt(c, v, bx + bw / 2, y + dy, v === 'T' ? sz : 16, { font: 'mono', weight: 600, col: v === 'T' ? __vtK.GREY : __vtK.INK, align: 'center', base: 'middle' }); };
   if (k >= 1 || !s.prev) put(s.v || 'T', 0); else { const e = k * k * (3 - 2 * k); put(s.prev, bh * e); put(s.v, bh * e - bh); }
   c.restore();
-  txt(c, '>', bx + bw + 4, y, sz, { font: 'mono', weight: 600, col: __vtK.INK, base: 'middle' });
+  txt(c, '>', bx + bw + 4, y, sz, { font: 'mono', weight: 600, col: LT, base: 'middle' });
 }
 // each row's label on the paper, left of its cells (a: its fade)
 function __vtLabels(c, W, H, s) {
@@ -87,7 +90,7 @@ function build(p) {
   const cardX = Number(p.cardX ?? 0), cellx = Number(p.cellx ?? __vtCELLX), trunk = Number(p.trunk ?? __vtTRUNK), arm = Array.isArray(p.arm) && p.arm.length === 3 ? p.arm.map(Number) : __vtARM;
   U.cellx = cellx;
   U.cardG = new THREE.Group(); g.add(U.cardG); U.cardG.userData.x0 = cardX;
-  const cd = card(__vtCW, __vtCD, __vtCardDraw, { t: 1.2, col: __vtK.PAPER, side: __vtK.SIDE, r: 3, ppu: 8, state: { v: 'T' } }); U.cardG.add(cd); U.cprint = cd.userData.print;
+  const cd = card(__vtCW, __vtCD, __vtCardDraw, { t: 10, col: P.ink, side: P.boardSide || '#1d1e21', r: 5, ppu: 8, state: { v: 'T' } }); U.cardG.add(cd); U.cprint = cd.userData.print;
   // the labels and the rows
   const lw = 420;
   U.labels = ink(lw, 300, __vtLabels, { ppu: 8, state: {} }); U.labels.position.set(cellx + 2 + lw / 2, .05, 0); U.labels.material.depthWrite = false; g.add(U.labels);
