@@ -89,7 +89,7 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 | 28–32 | freezes-again … the-line | scale | scale@desk | built; plan + visual reviews applied (renders/ai-app/reviews/scale/); views measured clean (29 px); committed with this note. Not re-reviewed after the fixes |
 | 33–35 | my-machine … one-image | docker | docker@desk | built; plan + visual reviews applied (renders/ai-app/reviews/docker/); view measured clean (30 px); committed with this note. Not re-reviewed after the fixes |
 | 36–39 | three-am … reality-check | k8s | k8s@desk | built; plan + visual reviews applied (renders/ai-app/reviews/k8s/); view measured clean (30 px); committed with this note. Not re-reviewed after the fixes |
-| 40–42 | the-typo … canary | cicd | cicd@desk | — |
+| 40–42 | the-typo … canary | cicd | cicd@desk | built; plan + visual reviews applied (renders/ai-app/reviews/cicd/); view measured clean (30 px); committed with this note. Not re-reviewed after the fixes |
 | 43–45 | all-green … the-trace | observe | observe@desk | — |
 | 46–47 | whole-picture, back-to-one | close | close@desk | — |
 
@@ -180,6 +180,21 @@ the glass panels are not (a code part is needed, like parts/glass).
 - Scaling out is shown by stacking (a second tier of crated servers `s2-*`, `c2-*`; a GPU cube `gx-*` on each
   worker); everything Kubernetes does starts as a white bead from it (`kb`).
 - New on the board: logos Railway (Simple Icons) and Azure (devicon).
+
+### What the CI/CD chapter changed on the desk (after scene 42)
+
+- **The pipeline**: the cobalt rail (blender/models/ai-rail, 560 long) at 826, −222, at the right of Kubernetes behind
+  the belt, as in the creator's final map; the metal carriage (ai-carriage, 104 wide, `car`) on it, at its left end
+  (x 582) as the take ends. Three station tags lie in front of the rail (z −161): tests (x 1000), quality (826), build
+  (652), each with its sage tick. Printed: CONTINUOUS INTEGRATION behind the rail (826, −404), CONTINUOUS DEPLOYMENT
+  left of Kubernetes (150, −300).
+- The dashed pencil path from the laptops to the servers (`way`) is gone: a change goes laptop → Git → carriage.
+  Git's card lies in the team's corner at 176, 770.
+- The third roadmap square holds the CI/CD card (−30, −462). One square is left, for observability.
+- A paper tag FRIDAY / 4:55 PM lies behind the phone (−440, −262): clear it as the next take opens.
+- The note reads USERS 800,000 / ERRORS 0.1% / HEALTHY.
+- A new version running is a crate tinted green (clay `tint`, tintTo #58ad84); a broken container is the crate red
+  with a cream cross on its top.
 
 ### Decisions made alone (for the creator to overrule)
 
