@@ -28,6 +28,9 @@ export interface LessonFile {
   audio?: Record<string, Line>;
   /** The interface's design tokens (Lesson.theme). */
   theme?: Record<string, string>;
+  /** How the lesson is framed and the time its story runs to (Lesson.chrome, Lesson.deadline). */
+  chrome?: 'card' | 'immersive';
+  deadline?: { label: string; at: string };
   steps: (Omit<Step, 'at' | 'title'> & {
     /** Its scene's title too (the scene's own when left out). */
     title?: string;
@@ -121,6 +124,9 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     else if (g?.kind === 'listen') { if (!s.phrases?.length) problems.push(`${where}'s listening task needs phrases to hear.`); }
     else if (g?.kind === 'dialogue') { if (!s.dialogue?.length) problems.push(`${where}'s goal is its conversation, and it has no dialogue.`); }
     else if (g?.kind === 'speak') { if (!s.speak) problems.push(`${where}'s goal is the speech check, and it has no speak.`); }
+    else if (g?.kind === 'rounds') { if (!s.rounds?.length) problems.push(`${where}'s goal is its game, and it has no rounds.`); }
+    else if (g?.kind === 'build') { if (!s.build?.length) problems.push(`${where}'s goal is building sentences, and it has none to build.`); }
+    else if (g?.kind === 'talk') { if (!s.talk) problems.push(`${where}'s goal is a live conversation, and it has no talk.`); else if (!s.talk.goals?.length) problems.push(`${where}'s conversation has no tasks for the learner.`); }
     else if (g?.kind === 'total') { for (const k of Object.keys(g.parts ?? {})) if (!knobs[k]) problems.push(`${where}'s total counts the knob "${k}", and there is none of that name.`); }
     else if (g?.kind === 'choice') {
       if (!g.options?.length) problems.push(`${where}'s choice has no answers.`);
@@ -142,6 +148,13 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     for (const l of lines) if (l.move && !moves[l.move]) problems.push(`${where}'s line "${l.audio}" plays the move "${l.move}", and there is none of that name.`);
     if (s.speaker && !node(s.speaker.on)) problems.push(`${where}'s speech points at "${s.speaker.on}", which the take has no node of.`);
     if (s.taps) { if (!node(s.taps.on)) problems.push(`${where}'s taps are on "${s.taps.on}", which the take has no node of.`); for (const [piece, m] of Object.entries(s.taps.map)) if (!knobs[m.knob]) problems.push(`${where}: a tap on "${piece}" turns the knob "${m.knob}", and there is none of that name.`); else if (m.to !== undefined && !knobs[m.knob].stops.includes(m.to)) problems.push(`${where}: a tap on "${piece}" sets ${m.knob} to "${m.to}", which is not one of its stops.`); }
+    for (const [k, r] of (s.rounds ?? []).entries()) {
+      const lines = Array.isArray(r.audio) ? r.audio : [r.audio], answers = Array.isArray(r.answer) ? r.answer : [r.answer];
+      for (const id of lines) if (!audio[id]) problems.push(`${where}'s round ${k + 1} plays "${id}", and lesson.json's audio has none of that name.`);
+      if (answers.length !== (Array.isArray(r.audio) ? lines.length : 1) || answers.some(a => !(a >= 0 && a < r.chips.length))) problems.push(`${where}'s round ${k + 1} needs one right chip for each line, among its ${r.chips.length} chips.`);
+    }
+    for (const [k, b] of (s.build ?? []).entries()) if (!audio[b.audio]) problems.push(`${where}'s sentence ${k + 1} plays "${b.audio}", and lesson.json's audio has none of that name.`);
+    if (s.clock && !/^\d{1,2}:\d{2}$/.test(s.clock)) problems.push(`${where}'s clock "${s.clock}" is a time as hh:mm.`);
     for (const it of s.pack?.items ?? []) { if (!knobs[it.knob]) problems.push(`${where} packs "${it.label}" with the knob "${it.knob}", and there is none of that name.`); if (it.img && !file.assets?.[it.img]) problems.push(`${where} shows "${it.label}" as the picture "${it.img}", which lesson.json's assets have none of.`); }
     for (const [what, k] of [['ring', s.ring?.knob], ['meter', s.meter?.knob], ['comparison', s.compare?.knob], ['viewfinder', s.viewfinder?.knob]] as const) if (k !== undefined && !knobs[k]) problems.push(`${where}'s ${what} is for the knob "${k}", and there is none of that name.`);
     if (s.meter && knobs[s.meter.knob] && !knobs[s.meter.knob].stops.includes(s.meter.zero)) problems.push(`${where}'s meter reads 0 EV at "${s.meter.zero}", which is not a stop of ${s.meter.knob}.`);
@@ -161,9 +174,12 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
   const stageDefs = Object.fromEntries(Object.entries(a.defs).filter(([t]) => used.has(t)));
   const lesson: Lesson = {
     id: a.id, title: a.title, root: a.root,
-    stage: { module: a.module, frame: LESSON_FRAME, scene: { seq, defs: stageDefs } },
+    // an immersive lesson's picture fills the whole 960 × 600 card
+    stage: { module: a.module, frame: file.chrome === 'immersive' ? [960, 600] : LESSON_FRAME, scene: { seq, defs: stageDefs } },
     ...(file.assets && { assets: file.assets }),
-    knobs, pins, ...(file.moves && { moves: file.moves }), ...(file.audio && { audio: file.audio }), ...(file.theme && { theme: file.theme }), steps,
+    knobs, pins, ...(file.moves && { moves: file.moves }), ...(file.audio && { audio: file.audio }), ...(file.theme && { theme: file.theme }),
+    ...(file.chrome && { chrome: file.chrome }), ...(file.deadline && { deadline: file.deadline }),
+    steps,
   };
   return { lesson: steps.length ? lesson : null, problems };
 }

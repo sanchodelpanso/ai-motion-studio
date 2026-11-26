@@ -12,6 +12,7 @@ import { BOARD_NAME, type StoryboardDoc, type StoryScene } from '../../src/story
 import { componentsOf, motionSource, projectDir, readMotion, updateMotion, writeMotion } from '../motion/store.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from '../storyboard-store.ts';
 import { fail, readBody, reply, type Routes } from '../http.ts';
+import { talkTurn, type TalkTurn } from '../lesson-talk.ts';
 
 /** The 3D look a new lesson starts in (library/looks3d). */
 const LESSON_LOOK = 'optical-daylight';
@@ -134,7 +135,36 @@ export async function newLesson(title: string): Promise<string> {
  *   GET   /api/storyboards/<board>/lesson/check      {problems} alone: small, for the chat
  *   POST  /api/storyboards-new/lesson                {title}: a new lesson board from the template; answers {id}
  */
+/** Live conversations' calls, by board, in the last ten minutes: a showcase page left open is not a meter left running. */
+const talkCalls = new Map<string, number[]>();
+
 export const lessonRoutes: Routes = async (req, res, url, query) => {
+  // POST /api/storyboards/<board>/lesson/talk  {step, history: [{who: you|them, text}], input}: the character's answer
+  // (tools/lesson-talk.ts); the character and the task are the step's in lesson.json, the page sends the conversation only
+  const t = /^\/api\/storyboards\/([^/]+)\/lesson\/talk$/.exec(url);
+  if (t) {
+    if (req.method !== 'POST') return false;
+    const board = decodeURIComponent(t[1]);
+    if (!BOARD_NAME.test(board)) throw fail(400, `Invalid storyboard name "${board}".`);
+    const body = JSON.parse(await readBody(req) || '{}') as { step?: unknown; history?: unknown; input?: unknown };
+    const file = JSON.parse(await readFile(path.join(projectDir(board), LESSON_FILE), 'utf8').catch(() => { throw fail(404, `“${board}” has no ${LESSON_FILE}.`); })) as LessonFile;
+    const step = file.steps.find(s => s.id === body.step), talk = step?.talk;
+    if (!step || !talk) throw fail(400, `Step "${String(body.step)}" has no live conversation.`);
+    const input = typeof body.input === 'string' ? body.input.trim() : '';
+    if (!input) throw fail(400, 'Say something first.');
+    if (input.length > 240) throw fail(400, 'That is a long line: keep it under 240 characters.');
+    const history = (Array.isArray(body.history) ? body.history : []).slice(-24).flatMap(h => {
+      const x = h as { who?: unknown; text?: unknown };
+      return (x.who === 'you' || x.who === 'them') && typeof x.text === 'string' ? [{ who: x.who, text: x.text.slice(0, 400) } as TalkTurn] : [];
+    });
+    if (history.filter(h => h.who === 'you').length + 1 > (talk.maxTurns ?? 10)) throw fail(429, 'This conversation is over: start the step again to talk once more.');
+    const now = Date.now(), recent = (talkCalls.get(board) ?? []).filter(x => now - x < 600_000);
+    if (recent.length >= 60) throw fail(429, 'Too many lines in a short time: wait a minute.');
+    talkCalls.set(board, [...recent, now]);
+    // the opening as words: a recorded line's own when it names one
+    const opening = file.audio?.[talk.opening]?.text ?? talk.opening;
+    return reply(res, 200, await talkTurn({ ...talk, opening }, history, input, `lesson-talk:${board}/${step.id}`));
+  }
   if (url === '/api/storyboards-new/lesson') {
     if (req.method !== 'POST') return false;
     const body = JSON.parse(await readBody(req) || '{}') as { title?: unknown };

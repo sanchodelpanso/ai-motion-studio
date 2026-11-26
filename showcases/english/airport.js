@@ -10,7 +10,8 @@
 // - show: which photo (0, 1, 2… of ORDER; between two, both, crossfading);
 // - shoes / book / jacket: 0 in the suitcase → 1 in the carry-on (the scale reads the weight);
 // - gate: the board's Lisbon row: 0 on time at B23, .5 its gate changing, 1 at B32 (flip adds to it, a move's part);
-// - drift: 0 → 1, a slow sway of the whole picture while a step rests (parallax on the depth).
+// - drift: 0 → 1, a slow sway of the whole picture while a step rests (parallax on the depth);
+// - takeoff: 0 → 1, a jet (asset plane, a cut-out) climbing across the gate's windows, on the photos that have a sky path.
 // DZ: how far the nearest of a photo stands out (mm). Kept faint: an estimated depth is wrong on glass and frames, and
 // a deep push bends them as the camera moves; this much gives the glide a little depth and bends nothing seen.
 const W = 1536, H = 832, DZ = 42, SEG = [192, 104];
@@ -21,28 +22,39 @@ const PHOTOS = {
   // the check-in desk as the traveller stands at it: passport and boarding pass on the counter, the scale's display,
   // a suitcase and a carry-on, a departure screen behind (its rows drawn here, out of focus as the photo's are)
   desk: {
-    regions: { passport: [143, 508, 432, 600], boardingPass: [432, 540, 568, 616], suitcase: [912, 450, 1306, 832], carryOn: [736, 560, 1232, 832], scale: [985, 115, 1205, 465], board: [860, 0, 1128, 98], monitor: [68, 62, 432, 278], printer: [432, 180, 602, 280] },
-    anchors: { passport: [290, 552], boardingPass: [505, 582], suitcase: [1110, 520], carryOn: [985, 618], scale: [1095, 172], board: [995, 48], agent: [250, 160] },
-    screens: [{ kind: 'rows', corners: [[866, 0], [1124, 0], [1124, 94], [866, 94]], w: 774, h: 282 }],
+    regions: { desk: [0, 330, 620, 500], passport: [143, 508, 432, 600], boardingPass: [432, 540, 568, 616], suitcase: [912, 450, 1306, 832], carryOn: [736, 560, 1232, 832], scale: [985, 115, 1205, 465], board: [860, 0, 1128, 98], monitor: [68, 62, 432, 278], printer: [432, 180, 602, 280] },
+    anchors: { desk: [330, 420], passport: [290, 552], boardingPass: [505, 582], suitcase: [1110, 520], carryOn: [985, 618], scale: [1095, 172], board: [995, 48], agent: [250, 160] },
+    screens: [
+      { kind: 'rows', corners: [[866, 0], [1124, 0], [1124, 94], [866, 94]], w: 774, h: 282 },
+      // the passport's cover (its spine on the left, its top the far edge) and the boarding pass beside it
+      { kind: 'passport', corners: [[203, 513], [428, 531], [316, 593], [146, 557]], w: 500, h: 340 },
+      { kind: 'pass', corners: [[428, 541], [560, 557], [468, 613], [338, 594]], w: 440, h: 230 },
+    ],
   },
   // the suitcase on the scale (the photo mirrored: the display left of the suitcase), the display's weight drawn here
   scale: {
     regions: { display: [540, 150, 850, 350], suitcase: [906, 125, 1226, 770], scale: [700, 570, 1360, 832] },
-    anchors: { display: [700, 250], limit: [826, 200] },
+    anchors: { display: [700, 250], limit: [826, 200], bag: [1066, 430], platform: [700, 660] },
     screens: [{ kind: 'lcd', corners: [[580, 194], [803, 180], [826, 295], [602, 323]], w: 480, h: 260 }],
   },
+  // the check-in agent across the counter (the lesson's one person): her monitor and the boarding pass printer beside her
+  agent: { regions: { agent: [760, 30, 1270, 832], monitor: [238, 478, 540, 720], printer: [66, 570, 232, 710], counter: [0, 590, 980, 832] }, anchors: { agent: [870, 262], chin: [955, 352], printer: [150, 590] },
+    screens: [{ kind: 'badge', corners: [[983, 567], [1053, 562], [1053, 580], [983, 585]], w: 280, h: 72 }] },
   // the departure board, the screen straight on: its rows drawn here
   board: {
     regions: { departureBoard: [300, 105, 1200, 655] },
-    anchors: { departures: [748, 380] },
+    anchors: { departures: [748, 380], strip: [748, 545] },
     screens: [{ kind: 'board', corners: [[308, 120], [1188, 120], [1188, 642], [308, 642]], w: 1600, h: 950 }],
   },
   // the gate at sunrise (the photo mirrored: the jet right of a split step's panel): the jet at its bridge, seats in front
-  gate: { regions: { plane: [766, 260, 1206, 530], jetBridge: [156, 300, 776, 470], seats: [486, 520, 1536, 832] }, anchors: { jet: [936, 420] } },
+  gate: { regions: { plane: [766, 260, 1206, 530], jetBridge: [156, 300, 776, 470], seats: [486, 520, 1536, 832] }, anchors: { jet: [936, 420] },
+    // a jet climbing across the pane of sky between the parked jet and the window's middle bar (clear of the reading
+    // panel on the left and the header above), fading out at the window frame on the right
+    sky: { from: [838, 338], to: [1112, 272], w0: 88, w1: 118, tilt: .21 } },
 };
 // the photos in the lesson's order (show 0, 1, 2…): a crossfade is always between neighbours, a photo seen twice is two
 // of them (its texture and depth made once)
-const ORDER = ['hall', 'desk', 'hall', 'desk', 'scale', 'desk', 'gate', 'board', 'gate'];
+const ORDER = ['hall', 'desk', 'hall', 'agent', 'scale', 'agent', 'board', 'gate'];
 const BAG = { start: 24.6, limit: 23, parts: { shoes: .9, book: .8, jacket: .7 } };
 const FLIGHTS = [
   ['09:55', 'MADRID', 'BB 1184', 'A07', 'DEPARTED'], ['10:10', 'AMSTERDAM', 'BB 0336', 'A12', 'GATE CLOSED'], ['10:25', 'DUBLIN', 'BB 0712', 'B04', 'DELAYED'],
@@ -130,11 +142,11 @@ function __board(s, state) {
   const { x, c } = s, w = c.width, h = c.height, font = (wt, px) => `${wt} ${Math.round(px)}px "Lesson Jakarta", sans-serif`;
   x.fillStyle = '#05070A'; x.fillRect(0, 0, w, h);
   // a title bar (the board's name, the clock), then the columns' names, then the flights
-  // the flights end three quarters down the screen: a lab step's dock covers the screen's foot in the lesson's view
-  const bar = h * .1, labels = h * .07, top = bar + labels, rowH = (h * .76 - top) / FLIGHTS.length, cols = [.035, .16, .5, .68, .79], amber = '#FFB547';
+  // the flights end a little past halfway down the screen: its foot is left empty, for the announcement's words (and the dock)
+  const bar = h * .1, labels = h * .07, top = bar + labels, rowH = (h * .56 - top) / FLIGHTS.length, cols = [.035, .16, .5, .68, .79], amber = '#FFB547';
   x.fillStyle = '#0E131A'; x.fillRect(0, 0, w, bar);
   x.textBaseline = 'middle'; x.font = font(800, bar * .5); x.fillStyle = '#F4F6F8'; x.fillText('DEPARTURES', w * .035, bar * .52);
-  x.textAlign = 'right'; x.fillStyle = amber; x.fillText('10:02', w * .965, bar * .52); x.textAlign = 'left';
+  x.textAlign = 'right'; x.fillStyle = amber; x.fillText('10:01', w * .965, bar * .52); x.textAlign = 'left';
   x.font = font(700, labels * .5); x.fillStyle = '#8B95A5';
   ['TIME', 'DESTINATION', 'FLIGHT', 'GATE', 'REMARKS'].forEach((t, i) => x.fillText(t, w * cols[i] - (i === 3 ? rowH * .12 : 0), bar + labels * .55));
   FLIGHTS.forEach((f, r) => {
@@ -178,6 +190,48 @@ function __rows(s) {
   s.t.needsUpdate = true;
 }
 
+// the passport's cover: a gold crest and the word, as on a real one (drawn once, transparent round them)
+function __passport(s) {
+  if (s.key) return;
+  s.key = 'passport';
+  const { x, c } = s, w = c.width, h = c.height, gold = '#D8B66A';
+  x.clearRect(0, 0, w, h);
+  x.fillStyle = gold; x.strokeStyle = gold; x.lineWidth = 7; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = `800 ${Math.round(h * .13)}px "Lesson Jakarta", sans-serif`;
+  x.fillText('PASSPORT', w / 2, h * .26);
+  x.beginPath(); x.arc(w / 2, h * .6, h * .17, 0, Math.PI * 2); x.stroke();
+  x.beginPath(); x.arc(w / 2, h * .6, h * .1, 0, Math.PI * 2); x.stroke();
+  x.fillRect(w / 2 - h * .17, h * .6 - 3, h * .34, 6);
+  s.t.needsUpdate = true;
+}
+// the boarding pass on the counter: the lesson's own pass (its header, the route, a barcode), as code draws it everywhere else
+function __pass(s) {
+  if (s.key) return;
+  s.key = 'pass';
+  const { x, c } = s, w = c.width, h = c.height, font = (wt, px) => `${wt} ${Math.round(px)}px "Lesson Jakarta", sans-serif`;
+  x.fillStyle = '#F7F8FB'; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#16213E'; x.fillRect(0, 0, w, h * .26);
+  x.fillStyle = '#FFFFFF'; x.font = font(800, h * .13); x.textBaseline = 'middle'; x.fillText('BOARDING PASS', w * .05, h * .13);
+  x.fillStyle = '#16213E'; x.font = font(800, h * .24); x.fillText('LHR', w * .05, h * .52);
+  x.fillText('LIS', w * .45, h * .52);
+  x.fillStyle = '#4A5BD4'; x.font = font(700, h * .16); x.fillText('✈', w * .3, h * .52);
+  x.fillStyle = '#505C78'; x.font = font(600, h * .11); x.fillText('BB 2490   SEAT 14C   10:10', w * .05, h * .82);
+  x.fillStyle = '#16213E';
+  for (let i = 0, bx = w * .74; bx < w * .95; i++) { const bw = [3, 1.5, 4.5, 1.5, 2.5][i % 5]; x.fillRect(bx, h * .36, bw, h * .52); bx += bw + 2.5; }
+  s.t.needsUpdate = true;
+}
+// the agent's name badge: her name in navy
+function __badge(s) {
+  if (s.key) return;
+  s.key = 'badge';
+  const { x, c } = s, w = c.width, h = c.height;
+  x.fillStyle = '#FBFCFE'; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#4A90D9'; x.beginPath(); x.arc(h * .5, h * .5, h * .22, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#16213E'; x.font = `800 ${Math.round(h * .5)}px "Lesson Jakarta", sans-serif`; x.textBaseline = 'middle';
+  x.fillText('AMY', h * .95, h * .54);
+  s.t.needsUpdate = true;
+}
+
 function build() {
   const g = new THREE.Group(), anchors = {}, made = {};
   // a photo's texture, depth and displaced plane, once
@@ -206,7 +260,14 @@ function build() {
     for (const [name, [u, v]] of Object.entries(p.anchors)) { if (anchors[name] && !ORDER.slice(0, i).includes(id)) console.warn(`[airport] the anchor "${name}" is on two photos`); anchors[name] = __on(dp, u, v, 4); }
     // what is drawn over it in code
     const overlays = (p.screens ?? []).map(sc => { const s = __tex(sc.w, sc.h), m = __screen(dp, sc.corners, s.t); g.add(m); return { kind: sc.kind, s, mesh: m }; });
-    return { mesh, hits, overlays, index: i };
+    // a jet taking off across the photo's sky
+    let jet = null;
+    if (p.sky && asset('plane')) {
+      const a2 = asset('plane'), t2 = new THREE.Texture(a2.img); t2.needsUpdate = true; t2.colorSpace = THREE.SRGBColorSpace;
+      jet = new THREE.Mesh(new THREE.PlaneGeometry(1, a2.h / a2.w), new THREE.MeshBasicMaterial({ map: t2, transparent: true, toneMapped: false, depthTest: false, depthWrite: false }));
+      jet.renderOrder = 40; jet.raycast = () => {}; jet.visible = false; g.add(jet);
+    }
+    return { mesh, hits, overlays, index: i, jet, sky: p.sky, dp };
   });
   g.userData = { photos, anchors, noShadow: true };
   return g;
@@ -229,7 +290,21 @@ function update(g, p, ch) {
       if (o.kind === 'lcd') __lcd(o.s, BAG.start - Object.entries(BAG.parts).reduce((sum, [k, kg]) => sum + kg * Math.max(0, Math.min(1, ch[k] ?? 0)), 0));
       else if (o.kind === 'board') __board(o.s, Math.max(0, Math.min(1, (ch.gate ?? 0) + (ch.flip ?? 0))));
       else if (o.kind === 'rows') __rows(o.s);
+      else if (o.kind === 'passport') __passport(o.s);
+      else if (o.kind === 'pass') __pass(o.s);
+      else if (o.kind === 'badge') __badge(o.s);
     }
+  }
+  // the jet, along its path while its photo shows: eased, fading in at the start and out at the end
+  for (const ph of photos) {
+    if (!ph.jet) continue;
+    const k = Math.max(0, Math.min(1, ch.takeoff ?? 0)), on = Math.round(s) === ph.index && k > .001 && k < .999;
+    ph.jet.visible = on;
+    if (!on) continue;
+    const u = k * k * (3 - 2 * k), sk = ph.sky, x = sk.from[0] + (sk.to[0] - sk.from[0]) * u, y = sk.from[1] + (sk.to[1] - sk.from[1]) * u, w = sk.w0 + (sk.w1 - sk.w0) * u;
+    const p3 = __on(ph.dp, x, y, 6);
+    ph.jet.position.set(p3[0], p3[1], p3[2]); ph.jet.scale.set(w, w, 1); ph.jet.rotation.z = sk.tilt;
+    ph.jet.material.opacity = Math.max(0, Math.min(1, k / .15, (1 - k) / .25));
   }
   // the slow sway, over where the take puts it (set again each frame): a little sideways and a little round, so what is
   // near moves against what is far; the anchors go with it

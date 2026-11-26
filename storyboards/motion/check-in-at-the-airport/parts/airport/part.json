@@ -7,7 +7,7 @@
   "show": {
    "kind": "number",
    "default": 0,
-   "about": "which photo, in the lesson's order (0 hall, 1 desk, 2 hall, 3 desk, 4 scale, 5 desk, 6 gate, 7 board, 8 gate); between two, both crossfading"
+   "about": "which photo, in the lesson's order (0 hall, 1 desk, 2 hall, 3 agent, 4 scale, 5 agent, 6 board, 7 gate); between two, both crossfading"
   },
   "shoes": {"kind":"progress","default":0,"about":"0 in the suitcase → 1 in the carry-on (the scale reads 0.9 kg less)"},
   "book": {"kind":"progress","default":0,"about":"0 in the suitcase → 1 in the carry-on (0.8 kg)"},
@@ -18,8 +18,13 @@
    "about": "the board's Lisbon row: 0 on time at B23, .5 its gate changing, 1 at B32"
   },
   "flip": {"kind":"progress","default":0,"about":"added to gate: the lesson's move flipping it to B32"},
-  "drift": {"kind":"progress","default":0,"about":"0 → 1 a slow sway of the picture (a move of the lesson's own)"}
+  "drift": {"kind":"progress","default":0,"about":"0 → 1 a slow sway of the picture (a move of the lesson's own)"},
+  "takeoff": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a jet climbing across the gate's windows (a move of the lesson's own)"
+  }
  },
  "code": {"file":"parts/airport/airport.js"},
- "made": {"by":"hand","at":1795689267534}
+ "made": {"by":"hand","at":1795695097207}
 }

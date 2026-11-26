@@ -9,6 +9,7 @@
 import { Stage, type StageModule } from './stage.ts';
 import { Sound } from './sound.ts';
 import { STAGE, UI } from './ui.ts';
+import { flyPicture, geoOf, printPass } from './chrome.ts';
 import { Voice } from './voice.ts';
 import type { Goal, Lesson, LessonEventDetail, LessonEventType, State, Step } from './types.ts';
 
@@ -155,10 +156,17 @@ export class LessonPlayer extends HTMLElement {
       replay: () => this.sayFindWord(),
       heard: id => this.heard(id),
       spoke: () => { const s = this.step(); if (s.goal?.kind === 'speak') this.pass(s); },
-      talked: () => { const s = this.step(); if (s.goal?.kind === 'dialogue') this.pass(s); },
+      talked: () => { const s = this.step(); if (s.goal?.kind === 'dialogue' || s.goal?.kind === 'talk') this.pass(s); },
       turns: (done, of) => { const s = this.step(); if (s.goal?.kind === 'dialogue' && !this.state.passed.includes(s.id)) ui.progress(`${done} of ${of} said`); },
       move: name => this.play([name]),
       facts: sets => { this.state.facts = { ...this.state.facts, ...sets }; this.save(); },
+      award: (points, at) => this.award(points, at ?? null),
+      miss: () => this.miss(),
+      gamesDone: () => { const s = this.step(); if (s.goal?.kind === 'rounds' || s.goal?.kind === 'build') this.pass(s); },
+      print: () => this.printPass(),
+      talkUrl: () => this.lesson ? new URL(`/api/storyboards/${encodeURIComponent(this.lesson.id)}/lesson/talk`, this.given?.base ?? location.href).href : null,
+      muted: () => this.sound.muted,
+      fly: (img, row, out) => this.flyThing(img, row, out),
     });
     ui.voice = voice;
     ui.setMuted(this.sound.muted);
@@ -224,6 +232,7 @@ export class LessonPlayer extends HTMLElement {
   private fill(step: Step, text: string, state = this.state, skipped = false): string {
     const g = step.goal;
     if (g?.kind === 'total') text = text.replace(/\{total\}/g, (skipped ? g.atMost : this.totalOf(g, state)).toFixed(1));
+    text = text.replace(/\{(score|best)\}/g, (_m, k: 'score' | 'best') => String(state[k] ?? 0));
     return text.replace(/\{([a-zA-Z][\w-]*)\}/g, (m, k: string) => state.facts?.[k] ?? m);
   }
   /** A total goal's sum: its start, less each part whose knob is at its last stop. */
@@ -270,8 +279,14 @@ export class LessonPlayer extends HTMLElement {
     this.play(step.enter ?? []);
     if (step.idle && !passed) this.play([step.idle]);
     this.ring = null;
-    this.ui!.show(step, index, dir, this.state, passed);
+    // a card's words with what they name filled in (the score at the end)
+    // (a score line only once there is a score: a step opened from the studio has none)
+    const shownStep = step.card?.body?.includes('{') ? { ...step, card: { ...step.card, body: /\{(score|best)\}/.test(step.card.body) && !(this.state.score! > 0) ? '' : this.fill(step, step.card.body) } } : step;
+    this.ui!.show(shownStep, index, dir, this.state, passed);
     this.ui!.setPins(this.pinsShown(step));
+    // the header: the story's time, the ticket earned, the points; the ending's confetti
+    this.ui!.hud.setClock(step.clock); this.ui!.hud.setTicket(this.state.facts); this.ui!.hud.setScore(this.state.score ?? 0, this.state.streak ?? 0);
+    if (step.end && step.confetti) window.setTimeout(() => this.ui?.confetti(this.reduced()), 900);
     this.ui!.nav(index, this.state, this.reach());
     if (!passed && step.goal?.kind === 'visited') this.ui!.progress(this.visitedText(step));
     if (!passed && step.goal?.kind === 'find') { const it = this.findItem(step); if (it) { this.ui!.prompt(`Find the ${L.pins![it.pin].text}.`); this.ui!.progress(`${(this.state.found?.[step.id] ?? []).length} of ${step.goal.items.length}`); } }
@@ -319,6 +334,7 @@ export class LessonPlayer extends HTMLElement {
     if (want && want.pin !== pinId) {
       const n = this.state.attempts[step.id] = (this.state.attempts[step.id] ?? 0) + 1;
       this.emit('attempt', { result: 'fail', value: pin.text, attempts: n });
+      this.miss();
       if (item.audio) this.voice?.play(item.audio);
       const msg = `That's the ${pin.text}. Find the ${L.pins![want.pin].text}.`;
       this.ui!.passed(msg, true); this.ui!.announce(msg, true);
@@ -326,7 +342,8 @@ export class LessonPlayer extends HTMLElement {
       return;
     }
     list.push(pinId);
-    this.ui!.setPins(this.pinsShown(step));
+    this.ui!.setPins(this.pinsShown(step), true);
+    { const p = this.stage?.anchor(pin.on, pin.anchor); this.award(10, p ? this.ui!.cardAt(p) : null); }
     this.emit('hotspot', { pin: pinId, found: true });
     if (item.audio) this.voice?.play(item.audio);
     const next = this.findItem(step);
@@ -478,6 +495,7 @@ export class LessonPlayer extends HTMLElement {
     if (right) { this.pass(step, `${step.passed ?? 'Correct!'} ${why}`.trim(), option); return; }
     const n = this.state.attempts[step.id] = (this.state.attempts[step.id] ?? 0) + 1;
     this.emit('attempt', { result: 'fail', value: option, attempts: n });
+    this.miss();
     const msg = `${step.retry?.other ?? 'Not quite.'} ${why}`.trim();
     this.ui!.passed(msg, true);
     this.ui!.announce(msg, true);
@@ -492,6 +510,8 @@ export class LessonPlayer extends HTMLElement {
     if (at !== undefined) this.emit('attempt', { result: 'pass', value: at, attempts: n });
     // what the step earns, unless the learner already chose it (a seat picked in the conversation)
     if (step.sets) { this.state.facts ??= {}; for (const [k, v] of Object.entries(step.sets)) this.state.facts[k] ??= this.fill(step, v); }
+    // the header's pass shows what changed (the gate); a printed pass fills it as it lands instead
+    if (!step.passSay?.some(l => l.fx === 'print')) this.ui?.hud.setTicket(this.state.facts);
     this.emit('step-passed', { attempts: n, ...(step.sets && { facts: { ...this.state.facts } }) });
     const said = this.fill(step, message ?? step.passed ?? 'Done.');
     this.ui!.passed(said, false);
@@ -501,12 +521,48 @@ export class LessonPlayer extends HTMLElement {
     this.touch();
     this.play(step.onPass ?? []);
     this.ui!.talk?.afterPass();
+    // the step's points (half again on a first try), confetti where the step asks for it
+    if (step.points) this.award(Math.round(step.points * (n === 1 ? 1.5 : 1)), this.ui!.stage.querySelector('.primary:not(:disabled)'));
+    if (step.confetti && !step.end) this.ui!.confetti(this.reduced());
     const goals = this.lesson!.steps.filter(s => s.goal);
     if (!this.state.completed && goals.every(s => this.state.passed.includes(s.id))) {
       this.state.completed = Date.now();
       this.emit('completed', { score: 1, passed: goals.length, of: goals.length, attempts: Object.values(this.state.attempts).reduce((a, b) => a + b, 0), seconds: Math.round((this.state.completed - this.state.started) / 1000) });
     }
     this.save();
+  }
+
+  /** Points won, a right answer counted in the run of them; they rise from where they were won (an element, a point of the card). */
+  private award(points: number, at: Element | [number, number] | null) {
+    if (!points || !this.state || !this.ui) return;
+    this.state.score = (this.state.score ?? 0) + points;
+    this.state.streak = (this.state.streak ?? 0) + 1;
+    this.state.best = Math.max(this.state.best ?? 0, this.state.streak);
+    this.ui.points(`+${points}`, at);
+    this.ui.hud.setScore(this.state.score, this.state.streak, true);
+    this.save();
+  }
+  /** A wrong answer: the run of right answers ends. */
+  private miss() { if (!this.state || !this.ui) return; this.state.streak = 0; this.ui.hud.setScore(this.state.score ?? 0, 0); this.save(); }
+  /** A boarding pass printed where the speaker is and flown up to the header's ticket. */
+  private printPass() {
+    const ui = this.ui, step = this.step();
+    if (!ui) return;
+    // out of the speaker's printer when its part has one, else just below the speaker
+    const sp = step.speaker, pr = sp && this.stage ? this.stage.anchor(sp.on, 'printer') : null, t = this.lesson!.steps.find(x => x.ticket)?.ticket;
+    // where it comes out: the printer when it is in view and clear of a split step's panel, else below the speaker
+    const usable = (q: [number, number] | null) => !!q && q[0] > (step.layout === 'split' ? geoOf(this.lesson!).panel + 90 : 90) && q[0] < STAGE.view.w - 90 && q[1] > 120 && q[1] < STAGE.view.h - 60;
+    const sp2 = sp && this.stage ? this.stage.anchor(sp.on, sp.anchor) : null;
+    // (low in the picture, at the counter: the speaker's words are higher up, beside or under the face)
+    const at = usable(pr) ? ui.cardAt(pr!) : sp2 ? ui.cardAt([Math.max(sp2[0] - 140, (step.layout === 'split' ? geoOf(this.lesson!).panel : 0) + 120), STAGE.view.h - 92]) : ui.cardAt([STAGE.view.w / 2, STAGE.view.h / 2]);
+    void printPass(ui.stage, at, ui.hud.ticketBox(ui.stage), [t?.from?.[0] ?? '', t?.to?.[0] ?? ''], this.reduced()).then(() => ui.hud.setTicket(this.state.facts));
+  }
+  /** A thing's picture flying between the picture (the pack's place in it) and its row: out of the place, or back into it. */
+  private flyThing(img: string, row: HTMLElement, out: boolean) {
+    const ui = this.ui, at = this.step().pack?.at, p = at && this.stage ? this.stage.anchor(at.on, at.anchor) : null;
+    if (!ui || !p || !img) return;
+    const [x, y] = ui.cardAt(p), place: [number, number, number, number] = [x - 40, y - 40, 80, 80], box = ui.cardBox(row.querySelector('img') ?? row);
+    flyPicture(ui.stage, img, out ? place : box, out ? box : place, this.reduced());
   }
 
   private openPin(id: string, at?: [number, number]) {
@@ -605,7 +661,7 @@ export class LessonPlayer extends HTMLElement {
     ui.tools?.frame(ui.canvas, anchor, resting);
     ui.talk?.frame(anchor);
     // the step's speech once the camera has arrived (its bubbles placed by where things now are)
-    if (resting && this.talkDue) { this.talkDue = false; ui.talk?.begin(); this.sayFindWord(); }
+    if (resting && this.talkDue) { this.talkDue = false; ui.talk?.begin(); ui.games?.begin(); this.sayFindWord(); }
     if (this.dissolving) { this.dissolving = false; ui.thaw(); }
     // what is drawn from a still camera (a comparison's other picture) once it rests, or the canvas changed size
     if (resting && (!this.resting || this.compareDue)) { this.compareDue = false; ui.tools?.rested(); }

@@ -10,20 +10,20 @@ import { chromium } from 'playwright';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), FRAMES = process.argv[2], OUT = path.join(HERE, 'sheets');
 if (!FRAMES) throw new Error('Give the folder of frames.');
 const SHEETS: { file: string; part: string; title: string; frames: [string, string, string][] }[] = [
-  { file: '1-learn-the-words.png', part: 'Part 1', title: 'Learn the words in the place they\'re used', frames: [
-    ['02d-words-done', '02', 'Hear a word, find it in the photo: every find keeps its label'],
-    ['03b-sounds-playing', '03', 'Native audio with its waveform, IPA and a tip on the sound'],
-    ['04a-polite-playing', '04', 'The polite way over the blunt one, heard and then said'],
+  { file: '1-learn-the-words.png', part: 'Part 1', title: 'Learn by playing, in the place it happens', frames: [
+    ['02d-words-done', '02', 'Hear a word, find it in the photo: every find scores and keeps its label'],
+    ['03c-sounds-right', '03', 'Sound games: the stressed syllable, the silent letter, 14 or 40?'],
+    ['04c-polite-built', '04', 'Build the polite request from tiles, then hear it said'],
   ] },
-  { file: '2-talk-at-the-desk.png', part: 'Part 2', title: 'A real conversation, with a pause to repeat', frames: [
-    ['05c2-talk-choose', '05', 'Your turn: choose a seat, hear the line, say it. The agent answers your choice, word by word'],
-    ['06c-bag-done', '06', 'A real problem: get the suitcase down to 23 kg'],
-    ['07c-packed-right', '07', 'Choose the natural answer, each choice explained'],
+  { file: '2-talk-at-the-desk.png', part: 'Part 2', title: 'Talk to a real agent, with a clock running', frames: [
+    ['05d-talk-cool-reply', '05', 'Your answers change the conversation: answer curtly and Amy gets brisk'],
+    ['06b-bag-flying', '06', 'Move things to the carry-on until the bag makes 23 kg'],
+    ['07c-packed-print', '07', 'Answer right and your boarding pass prints'],
   ] },
-  { file: '3-practise-and-board.png', part: 'Part 3', title: 'Practise, listen, and board', frames: [
-    ['10-done', '10', 'A boarding pass filled in by what you did in the lesson'],
-    ['08d-repeat-result', '08', 'Say it and see your score (a demo: a speech engine plugs in here)'],
+  { file: '3-practise-and-board.png', part: 'Part 3', title: 'Ask anything: a live AI conversation', frames: [
+    ['08c-ask-reply', '08', 'Type to Amy in your own words: AI answers in character and corrects your English'],
     ['09c-gate-pass', '09', 'Catch a gate change by ear; the board flips to the new gate'],
+    ['10b-done', '10', 'Your boarding pass, filled in by what you did: points, streaks, a jet taking off'],
   ] },
 ];
 const font = (await readFile(path.join(HERE, '..', '..', 'src', 'lesson', 'assets', 'fonts', 'plus-jakarta-sans-latin-wght-normal.woff2'))).toString('base64');

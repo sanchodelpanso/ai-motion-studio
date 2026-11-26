@@ -1,6 +1,8 @@
 // The lesson's interface: real HTML over the 3D canvas, in a shadow root so the host page's styles never reach it.
 // Laid out on a fixed 960 × 600 card (the design system's lesson stage) scaled to the width it is given, so text and
 // the canvas line up at any size. Tokens and sizes: showcases/photography/design-system.md (Optical Daylight).
+import { CHROME_CSS, confetti, floatPoints, geoOf, Hud } from './chrome.ts';
+import { GAMES_CSS, StepGames, type GameHandlers } from './games.ts';
 import { StepTalk, TALK_CSS, type TalkHandlers } from './talk.ts';
 import { StepTools, TOOLS_CSS, type ToolHandlers } from './tools.ts';
 import type { Knob, Lesson, State, Step } from './types.ts';
@@ -172,7 +174,9 @@ button { font-family: var(--font); }
 :host([reduced-motion]) .thumb, :host([reduced-motion]) .fill { transition: none; }
 @keyframes fade-in { from { opacity: 0; } } @keyframes fade-out { to { opacity: 0; } }
 ${TOOLS_CSS}
-${TALK_CSS}`;
+${TALK_CSS}
+${CHROME_CSS}
+${GAMES_CSS}`;
 
 const SVG = {
   back: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>',
@@ -212,7 +216,7 @@ const zoneOf = (stop: string) => ({ 'f/1.4': 'wide', 'f/2': 'wide', 'f/2.8': 'wi
 /** The opening's diameter as a fraction of f/1.4's, for drawings (1.4 / N). */
 const openOf = (i: number, n: number) => Math.pow(2, -i / 2 * (8 / Math.max(1, n - 1)));
 
-export interface UIHandlers extends ToolHandlers, TalkHandlers {
+export interface UIHandlers extends ToolHandlers, TalkHandlers, GameHandlers {
   next(): void; back(): void; go(index: number): void; mute(): void; reset(): void; cta(id: string): void;
   /** The task's word said again (a find step's). */
   replay(): void;
@@ -255,6 +259,9 @@ export class UI {
   private announceTimer = 0;
   /** The step's tools (tools.ts) and language tools (talk.ts), and the step shown, its reading panel and the knobs' stops as last shown. */
   tools: StepTools | null = null;
+  /** The step's games (games.ts), and the header's chips: the story clock, points, the run of right answers, the ticket. */
+  games: StepGames | null = null;
+  hud!: Hud;
   talk: StepTalk | null = null;
   /** The lesson's spoken lines, once loaded. */
   voice: Voice | null = null;
@@ -274,6 +281,9 @@ export class UI {
     this.stage = h('div', { class: 'stage', part: 'stage' });
     // the lesson's own design system over the default tokens
     for (const [k, v] of Object.entries(lesson.theme ?? {})) if (/^[a-z0-9-]+$/.test(k)) this.stage.style.setProperty(`--${k}`, v);
+    // an immersive lesson: the picture fills the card and everything floats on it (chrome.ts). The picture's place on
+    // the card is this lesson's (STAGE.view is shared: one player on a page at a time, each setting it as it is built)
+    { const g = geoOf(lesson); Object.assign(STAGE.view, { x: g.x, y: g.y, w: g.w, h: g.h }); if (lesson.chrome === 'immersive') this.stage.classList.add('immersive'); }
     const head = h('div', { class: 'head' });
     this.badge = h('div', { class: 'badge', 'aria-hidden': 'true' });
     this.title = h('h2', { class: 'title', tabindex: '-1' });
@@ -289,6 +299,7 @@ export class UI {
     this.muteBtn = h('button', { class: 'icon', type: 'button' });
     this.backBtn.onclick = () => on.back(); this.nextBtn.onclick = () => on.next(); this.muteBtn.onclick = () => on.mute();
     head.append(this.badge, this.title, this.backBtn, this.nextBtn, this.rail, this.muteBtn);
+    this.hud = new Hud(lesson); head.insertBefore(this.hud.root, this.muteBtn);
     this.view = h('div', { class: 'view' });
     this.canvas = h('canvas', { class: 'gl', 'aria-hidden': 'true' });
     this.fade = h('canvas', { class: 'fade', 'aria-hidden': 'true' });
@@ -365,7 +376,7 @@ export class UI {
   show(step: Step, index: number, dir: number, state: State, passed: boolean) {
     const old = this.layer;
     old.forEach(e => { e.classList.add(dir >= 0 ? 'out-l' : 'out-r'); setTimeout(() => e.remove(), 300); });
-    this.tools?.dispose(); this.talk?.dispose();
+    this.tools?.dispose(); this.talk?.dispose(); this.games?.dispose();
     this.view.classList.toggle('lab', step.layout === 'lab');
     this.view.classList.toggle('split', step.layout === 'split');
     this.seam.hidden = step.layout !== 'split';
@@ -373,7 +384,8 @@ export class UI {
     this.scales.clear(); this.statusEl = null; this.taskRow = null; this.continueBtn = null; this.panelEl = null;
     this.current = step; this.knobsNow = { ...state.knobs };
     const tools = this.tools = new StepTools(this.view, this.lesson, step, this.on, state.knobs, passed);
-    const talk = this.talk = new StepTalk(this.view, this.lesson, step, this.on, this.voice, state, passed);
+    const talk = this.talk = new StepTalk(this.view, this.lesson, step, this.on, this.voice, state, passed, geoOf(this.lesson));
+    const games = this.games = new StepGames(this.lesson, step, this.on, this.voice, passed, state, this.view);
     const add: HTMLElement[] = [], lab = step.layout === 'lab';
     // a card that explains what the task shows waits for it to be done
     this.cardShown = !!step.card && !(step.reveal === 'after' && !passed);
@@ -421,7 +433,7 @@ export class UI {
         panel.append(h('p', { class: 'kicker' }, step.goal?.kind === 'choice' ? 'Quick check' : 'Your task'));
         panel.append(h('p', { class: 'prompt' }, `<span class="tick">${SVG.task}</span><span class="text">${esc(step.prompt)}</span>`));
       }
-      panel.append(...talk.panelWidgets());
+      panel.append(...talk.panelWidgets(), ...games.panelWidgets());
       const pack = tools.packList();
       if (pack) panel.append(pack);
       if (answers) panel.append(answers);
@@ -440,8 +452,9 @@ export class UI {
         if (step.secondary) { const b = h('button', { class: 'secondary', type: 'button' }, esc(step.secondary.label)); b.onclick = () => this.on.open(step.secondary!.go); row.append(b); }
         const again = h('button', { class: step.secondary ? 'again' : 'secondary', type: 'button' }, 'Start again'); again.onclick = () => this.on.reset(); row.append(again);
         actions.append(row);
-        add.push(actions);
-      } else if (next >= 0) { this.continueBtn = this.continueOf(); this.continueBtn.classList.add('continue'); add.push(this.continueBtn); }
+        // an immersive panel is as tall as what it holds: its way on goes at its foot
+        if (this.stage.classList.contains('immersive')) panel.append(actions); else add.push(actions);
+      } else if (next >= 0) { this.continueBtn = this.continueOf(); this.continueBtn.classList.add('continue'); if (this.stage.classList.contains('immersive')) panel.append(this.continueBtn); else add.push(this.continueBtn); }
     }
     // a step with no task is open to go on from the start
     if (!step.goal && this.continueBtn) this.continueBtn.disabled = false;
@@ -555,12 +568,14 @@ export class UI {
   }
 
   /** The pins shown: a step's (a find step's only once found). */
-  setPins(ids: string[]) {
+  setPins(ids: string[], burst = false) {
+    // a pin new to the step since the last call bursts into view (a thing just found)
+    const had = new Set(this.pinEls.keys());
     this.pinEls.forEach(p => { p.dot.remove(); p.label.remove(); p.line.remove(); });
     this.pinEls.clear();
     for (const id of ids) {
       const pin = this.lesson.pins?.[id]; if (!pin) continue;
-      const dot = h('span', { class: 'pin-dot' });
+      const dot = h('span', { class: `pin-dot${burst && !had.has(id) ? ' burst' : ''}` });
       const label = h('button', { class: 'pin-label', type: 'button', 'aria-label': `${pin.text}: what is it?` }, `<span class="i" aria-hidden="true">i</span><span>${esc(pin.text)}</span>`);
       label.onclick = (e) => { e.stopPropagation(); this.on.pin(id); };
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
@@ -586,6 +601,23 @@ export class UI {
       p.line.setAttribute('x1', String(x)); p.line.setAttribute('y1', String(y)); p.line.setAttribute('x2', String(ex)); p.line.setAttribute('y2', String(ey));
     }
   }
+  /** Points rising from an element of the lesson (the middle of the picture when none). */
+  points(text: string, at?: Element | [number, number] | null) {
+    const s = this.stage.getBoundingClientRect(), k = s.width / 960 || 1;
+    let x = STAGE.view.x + STAGE.view.w / 2, y = STAGE.view.y + STAGE.view.h / 2;
+    if (Array.isArray(at)) { [x, y] = at; at = null; }
+    if (at) { const r = at.getBoundingClientRect(); if (r.width) { x = (r.left + r.width / 2 - s.left) / k; y = (r.top + Math.min(r.height / 2, 24) - s.top) / k; } }
+    floatPoints(this.stage, x, y, text);
+  }
+  confetti(reduced: boolean) { confetti(this.stage, reduced); }
+  /** A point of the picture (frame px) on the card (px). */
+  cardAt(p: [number, number]): [number, number] { return [STAGE.view.x + p[0], STAGE.view.y + p[1]]; }
+  /** Where an element is on the card (px). */
+  cardBox(el: Element): [number, number, number, number] {
+    const s = this.stage.getBoundingClientRect(), k = s.width / 960 || 1, r = el.getBoundingClientRect();
+    return [(r.left - s.left) / k, (r.top - s.top) / k, r.width / k, r.height / k];
+  }
+
   /** Where a pin's label is (frame px), for its tip to open beside it. */
   pinBox(id: string): [number, number, number, number] | null { const p = this.pinEls.get(id); if (!p || p.label.style.display === 'none') return null; return [p.label.offsetLeft, p.label.offsetTop, p.label.offsetWidth, p.label.offsetHeight]; }
 

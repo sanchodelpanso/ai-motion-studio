@@ -88,6 +88,9 @@ export const TOOLS_CSS = `
 .pack-total b { font: 800 18px/22px var(--font); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--coral) 72%, black); }
 .pack-total.ok b { color: color-mix(in srgb, var(--mint) 70%, black); }
 .pack-total .lim { margin-left: auto; }
+.pack-total .fee, .pack-total .nofee { padding: 3px 8px; border-radius: 8px; background: #FDE3DD; color: #B3382B; font-weight: 800; white-space: nowrap; }
+.pack-total .nofee { background: #DDF3E8; color: #1E7A53; }
+.pack-total b { white-space: nowrap; }
 .pack .item[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-soft); }
 .pack .item[aria-pressed="true"] .where { background: var(--teal-strong); color: #fff; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .meter .needle, .progress .fill2 { transition: none; } .flash.go { animation-duration: 160ms; } }
@@ -134,6 +137,8 @@ export interface ToolHandlers {
   view(step: string): void;
   knob(name: string, index: number): void;
   drag(name: string, on: boolean): void;
+  /** A thing's picture flying between its place in the picture and its row (out: from the place to the row). */
+  fly(img: string, row: HTMLElement, out: boolean): void;
 }
 
 /** The tools of one step: built when it shows, told of each frame and each change of a knob, dropped with it. */
@@ -338,7 +343,7 @@ export class StepTools {
       const w = g?.kind === 'total' ? g.parts[it.knob] : undefined;
       const img = it.img ? (globalThis as { __ASSETS?: Record<string, { img: HTMLImageElement }> }).__ASSETS?.[it.img]?.img.src : undefined;
       const b = h('button', { class: 'item', type: 'button', 'aria-pressed': 'false' }, `${img ? `<img src="${esc(img)}" alt="">` : '<span class="noimg"></span>'}<span class="nm"><b>${esc(it.label)}</b>${w !== undefined ? `<small>${w} ${esc(unit)}</small>` : ''}</span><span class="where"></span>`);
-      b.onclick = () => this.on.knob(it.knob, (this.knobs[it.knob] ?? 0) > 0 ? 0 : k.stops.length - 1);
+      b.onclick = () => { const out = (this.knobs[it.knob] ?? 0) === 0; this.on.fly(img ?? '', b, out); this.on.knob(it.knob, out ? k.stops.length - 1 : 0); };
       box.append(b); this.packEls.set(it.knob, b);
     }
     if (g?.kind === 'total') { this.packTotal = h('div', { class: 'pack-total', role: 'status' }); box.append(this.packTotal); }
@@ -401,7 +406,8 @@ export class StepTools {
       for (const [k, w] of Object.entries(g.parts)) { const kn = this.lesson.knobs[k]; if (kn && (knobs[k] ?? 0) === kn.stops.length - 1) v -= w; }
       const u = g.unit ? ` ${g.unit}` : '', ok = v <= g.atMost + 1e-9;
       this.packTotal.classList.toggle('ok', ok);
-      this.packTotal.innerHTML = `<span>${esc(g.label ?? 'Total')}</span><b>${v.toFixed(1)}${esc(u)}</b><span class="lim">${ok ? 'within' : 'over'} the ${g.atMost}${esc(u)} limit</span>`;
+      const fee = s.pack?.fee;
+      this.packTotal.innerHTML = `<span>${esc(g.label ?? 'Total')}</span><b>${v.toFixed(1)}${esc(u)}</b><span class="lim">${ok ? `<span class="nofee">${fee ? 'No fee' : `Under ${g.atMost}${esc(u)}`}</span>` : fee ? `<span class="fee">+${esc(fee)} fee</span>` : `over ${g.atMost}${esc(u)}`}</span>`;
     }
     if (this.arrows && s.ring && (knobs[s.ring.knob] ?? 0) !== this.arrows.from) this.arrows.svg.classList.add('gone');
   }

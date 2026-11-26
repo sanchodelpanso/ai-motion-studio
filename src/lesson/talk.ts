@@ -4,17 +4,22 @@
 // waveform (phrases); the speech check (speak); and a ticket of what the learner has earned (ticket). Built for one
 // step and dropped with it, as tools.ts is; voice.ts plays the lines. Nothing listens to the microphone: saying is a
 // demo, and says so.
+import { CARD_GEO, type Geo } from './chrome.ts';
 import { esc, h } from './tools.ts';
 import type { Lesson, Phrase, Said, State, Step } from './types.ts';
 import type { Voice } from './voice.ts';
 
-const VIEW = { w: 912, h: 492 }, PANEL = 365, NS = 'http://www.w3.org/2000/svg';
+const PANEL = CARD_GEO.panel, NS = 'http://www.w3.org/2000/svg';
 
 export const TALK_CSS = `
 .say { position: absolute; z-index: 5; left: 0; top: 0; width: max-content; min-width: 240px; max-width: 460px; padding: 10px 14px 13px; border-radius: 16px; background: #fff; border: 1px solid var(--border); box-shadow: var(--e2); visibility: hidden; }
 .say.placed { visibility: visible; }
 .say::after { content: ''; position: absolute; left: var(--tail, 50%); bottom: -8px; width: 15px; height: 15px; margin-left: -7.5px; background: inherit; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); border-bottom-right-radius: 3px; transform: rotate(45deg); }
 .say.notail::after { display: none; }
+.say::after { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.say.up::after { bottom: auto; top: -8px; transform: rotate(225deg); }
+.say.side { max-width: 340px; }
+.say.side::after { left: auto; right: -8px; bottom: auto; top: var(--tail-y, 50%); margin: -7.5px 0 0; transform: rotate(-45deg); }
 .say .who { display: flex; align-items: center; gap: 8px; min-height: 30px; margin-bottom: 2px; }
 .say .av { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal-strong); }
 .say .av svg { width: 15px; height: 15px; }
@@ -37,14 +42,49 @@ export const TALK_CSS = `
 .say.you .mini[aria-pressed="true"] { background: rgba(255, 255, 255, .3); }
 .say.hiddenwords { min-width: 0; width: 290px; }
 /* an announcement's words, once shown, run wide and smaller: a subtitle across the board, not a box over its rows */
-.say.pa:not(.hiddenwords) { max-width: 600px; }
-.say.pa .words { font: 600 16px/23px var(--font); }
+.say.pa:not(.hiddenwords) { max-width: 740px; }
+.say.pa .words { font: 600 15px/21px var(--font); }
 .say svg.wave { display: block; width: 100%; height: 30px; margin-top: 4px; }
 svg.wave rect { fill: #C5CEDD; }
 svg.wave rect.p { fill: var(--teal); }
 svg.wave.you rect { fill: #F3C7A2; }
 svg.wave.you rect.p, svg.wave.you.full rect { fill: var(--amber); }
 svg.wave.full rect { fill: var(--teal); }
+
+.say .mood { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; }
+.say .mood svg { width: 18px; height: 18px; }
+.say .mood.warm { color: #1E8A5E; background: #E4F7EE; }
+.say .mood.cool { color: #B45F06; background: #FFF1DC; }
+.say .coach { margin: 8px 0 0; padding: 7px 10px; border-radius: 10px; display: flex; gap: 6px; align-items: flex-start; font: 600 13px/18px var(--font); }
+.say .coach svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+.say .coach.ok { background: rgba(228, 247, 238, .95); color: #1E6B4A; }
+.say .coach.warn { background: rgba(255, 241, 220, .97); color: #7A4300; }
+.say.you .coach.ok { background: rgba(255, 255, 255, .18); color: #fff; }
+.say.you .coach.warn { background: #FFF1DC; color: #7A4300; }
+.say .typing { display: inline-flex; gap: 4px; padding: 8px 2px; }
+.say .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink2); animation: typing 1s infinite; }
+.say .typing i:nth-child(2) { animation-delay: .15s; } .say .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes typing { 0%, 60%, 100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+.goals2 { position: absolute; z-index: 4; right: 16px; top: 78px; width: 268px; padding: 12px 14px 10px; border-radius: 16px; background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 18px 44px rgba(8, 12, 40, .28); }
+.goals2 p { margin: 0; }
+.goals2 .gl { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font: 700 12px/16px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
+.goals2 .gl svg { width: 15px; height: 15px; color: var(--teal); }
+.goals2 .gl .ai { margin-left: auto; padding: 2px 7px; border-radius: 6px; background: linear-gradient(135deg, #8A98FF, #4A5BD4); color: #fff; font-size: 10px; letter-spacing: .08em; }
+.goals2 .gi { display: flex; align-items: flex-start; gap: 9px; padding: 5px 0; font: 600 14px/19px var(--font); color: var(--ink); transition: color 300ms; }
+.goals2 .gi .box { flex: none; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px rgba(22, 33, 62, .25); color: transparent; transition: background 300ms, box-shadow 300ms, color 300ms; }
+.goals2 .gi .box svg { width: 12px; height: 12px; }
+.goals2 .gi.done { color: var(--ink2); text-decoration: line-through; text-decoration-color: rgba(30, 138, 94, .6); }
+.goals2 .gi.done .box { background: var(--mint); box-shadow: none; color: #fff; }
+.live2 { display: grid; gap: 8px; }
+.sugg { display: flex; flex-wrap: wrap; gap: 6px; }
+.sug { flex: none; height: 30px; padding: 0 12px; border-radius: 9999px; border: 1px solid rgba(74, 91, 212, .3); background: rgba(232, 236, 252, .85); color: var(--teal-strong); font: 600 13px/1 var(--font); cursor: pointer; white-space: nowrap; transition: background 150ms; }
+.sug:hover { background: #fff; }
+.say-form { display: flex; gap: 8px; align-items: center; }
+.say-form input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(22, 33, 62, .16); background: rgba(255, 255, 255, .95); font: 500 15px/1 var(--font); color: var(--ink); outline: none; transition: border-color 150ms, box-shadow 150ms; }
+.say-form input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(98, 112, 240, .22); }
+.say-form input:disabled { opacity: .6; }
+.say-form .mini { width: 44px; height: 44px; border-radius: 12px; }
+.say-form .primary { height: 44px; }
 
 .turn { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .turn .tstate { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; font: 500 14px/20px var(--font); color: var(--ink2); }
@@ -123,7 +163,7 @@ svg.wave.full rect { fill: var(--teal); }
 .speak .say-tip strong { color: var(--ink); }
 .speak .caption { margin: -4px 0 0; font: 500 12px/16px var(--font); color: var(--ink2); }
 
-.ticket { position: absolute; z-index: 4; width: 412px; display: grid; grid-template-columns: 1fr 74px; border-radius: 16px; background: #fff; box-shadow: var(--e2), 0 0 0 1px var(--border); overflow: hidden; transform: rotate(-2deg); }
+.ticket { position: absolute; z-index: 4; width: 412px; transform-origin: 100% 100%; display: grid; grid-template-columns: 1fr 74px; border-radius: 16px; background: #fff; box-shadow: var(--e2), 0 0 0 1px var(--border); overflow: hidden; transform: rotate(-2deg); }
 .tk-main { padding: 0 0 14px; }
 .tk-head { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 16px; background: var(--ink); color: #fff; font: 700 12.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; }
 .tk-head svg { width: 18px; height: 18px; color: var(--amber); }
@@ -150,6 +190,9 @@ svg.wave.full rect { fill: var(--teal); }
 `;
 
 const ICON = {
+  spark: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l1.7 5 5 1.7-5 1.7-1.7 5-1.7-5-5-1.7 5-1.7z"/><circle cx="16" cy="15.5" r="1.6"/><circle cx="4.2" cy="15" r="1.1"/></svg>',
+  warm: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.4"/><path d="M6.8 11.6c.8 1.4 1.9 2 3.2 2s2.4-.6 3.2-2"/><circle cx="7.5" cy="8" r=".6" fill="currentColor"/><circle cx="12.5" cy="8" r=".6" fill="currentColor"/></svg>',
+  cool: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.4"/><path d="M7 12.8h6"/><circle cx="7.5" cy="8" r=".6" fill="currentColor"/><circle cx="12.5" cy="8" r=".6" fill="currentColor"/></svg>',
   speaker: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8v4h3l4 3.5v-11L6 8H3z"/><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5.3a6.6 6.6 0 0 1 0 9.4"/></svg>',
   play: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M6.5 4.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L7.7 3.9a.8.8 0 0 0-1.2.7z"/></svg>',
   mic: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>',
@@ -204,6 +247,15 @@ export interface TalkHandlers {
   redraw(): void;
   /** Facts the learner earned by a choice (a seat). */
   facts(sets: Record<string, string>): void;
+  /** Points won at an element (a right choice, a task done in a live conversation); a miss ends the run of right answers. */
+  award(points: number, at?: HTMLElement | null): void;
+  miss(): void;
+  /** A line's effect: a boarding pass printed where the speaker is and flown to the header. */
+  print(): void;
+  /** Where a live conversation's lines are sent (null: nowhere to send them). */
+  talkUrl(): string | null;
+  /** Whether the lesson's sound is off. */
+  muted(): boolean;
 }
 
 type Bubble = { el: HTMLElement; line: Said; spans: HTMLSpanElement[]; times: [number, number][]; wave: Wave | null; words: HTMLElement };
@@ -228,11 +280,21 @@ export class StepTalk {
   /** Bars that move while the learner is "heard" (the demo's listening). */
   private listening = 0;
   private speakBox: { rec: HTMLButtonElement; label: HTMLElement; result: HTMLElement; spans: HTMLSpanElement[]; fg: SVGCircleElement; num: HTMLElement; tip: HTMLElement } | null = null;
+  /** A live conversation (Step.talk): what has been said, the tasks done, its row in the dock and its card of tasks. */
+  private history: { who: 'you' | 'them'; text: string }[] = [];
+  private met = new Set<string>();
+  private live: { input: HTMLInputElement; send: HTMLButtonElement; goals: HTMLElement; form?: HTMLElement } | null = null;
+  private busy = false;
+  /** The live conversation's tasks are done: nothing more is sent. */
+  private finished = false;
+  /** The learner's own last line in a live conversation, beside the other side's bubble. */
+  private youBubble: HTMLElement | null = null;
 
-  constructor(private readonly view: HTMLElement, private readonly lesson: Lesson, readonly step: Step, private readonly on: TalkHandlers, private readonly voice: Voice | null, private readonly state: State, passed: boolean) {
+  constructor(private readonly view: HTMLElement, private readonly lesson: Lesson, readonly step: Step, private readonly on: TalkHandlers, private readonly voice: Voice | null, private readonly state: State, passed: boolean, private readonly geo: Geo = CARD_GEO) {
     this.revealed = passed;
     if (step.phrases?.length || step.speak) this.makeStrip();
     if (step.ticket) this.makeTicket();
+    if (step.talk) { this.makeGoals(); try { window.speechSynthesis?.getVoices(); } catch { /* no speech here */ } }
   }
 
   private text(id: string) { return this.lesson.audio?.[id]?.text ?? ''; }
@@ -243,6 +305,7 @@ export class StepTalk {
     this.began = true;
     if (this.step.dialogue?.length) this.playTurn(0);
     else if (this.step.say?.length) this.sayAll(this.step.say);
+    else if (this.step.talk) this.opening();
   }
   /**
    * The task is passed: a listening task's words shown, and the lines that follow it said: the step's own lines go no
@@ -269,6 +332,7 @@ export class StepTalk {
       const line = lines[i];
       if (line.move) this.on.move(line.move);
       this.showBubble(line);
+      if (line.fx === 'print') this.on.print();
       this.speak(line, () => { this.timer = window.setTimeout(() => go(i + 1), 380); });
     };
     go(0);
@@ -288,7 +352,8 @@ export class StepTalk {
     this.bubble?.el.remove();
     const kind = line.you ? 'you' : /announce/i.test(line.who) ? 'pa' : 'agent';
     const el = h('div', { class: `say${line.you ? ' you' : ''}${kind === 'pa' ? ' pa' : ''}`, role: 'group', 'aria-label': `${line.who} says` });
-    const head = h('div', { class: 'who' }, `<span class="av">${ICON[kind]}</span><span class="name">${esc(line.who)}</span>`);
+    const face = line.you ? '' : line.mood === 'warm' ? `<span class="mood warm" title="Warm">${ICON.warm}</span>` : line.mood === 'cool' ? `<span class="mood cool" title="Cooler">${ICON.cool}</span>` : '';
+    const head = h('div', { class: 'who' }, `<span class="av">${ICON[kind]}</span><span class="name">${esc(line.who)}</span>${face}`);
     const replay = h('button', { class: 'mini', type: 'button', 'aria-label': 'Hear it again', title: 'Hear it again' }, ICON.speaker);
     const slow = h('button', { class: 'mini', type: 'button', 'aria-pressed': String(this.rate < 1), title: 'Say it slower' }, 'Slow');
     replay.onclick = () => this.replay();
@@ -297,6 +362,8 @@ export class StepTalk {
     const words = h('p', { class: 'words' });
     const spans = wordsOf(this.text(line.audio), words);
     el.append(head, words);
+    // a coach's word on the learner's choice, under it
+    if (line.note) el.append(h('p', { class: `coach ${line.mood === 'cool' || line.mood === 'neutral' ? 'warn' : 'ok'}` }, rich(line.note)));
     let wv: Wave | null = null;
     // a listening task's line: its waveform only (the task says to listen), its words once the task is done
     if (line.hidden && !this.revealed) {
@@ -330,6 +397,7 @@ export class StepTalk {
   // ---- the conversation ----
   /** The conversation's row in the dock: who speaks, and the learner's buttons. */
   dockWidgets(): HTMLElement[] {
+    if (this.step.talk) return [this.liveRow()];
     if (!this.step.dialogue?.length) return [];
     const root = h('div', { class: 'turn' }), state = h('div', { class: 'tstate', 'aria-live': 'polite' });
     const hear = h('button', { class: 'secondary', type: 'button' }, `${ICON.speaker}<span>Hear it</span>`);
@@ -365,6 +433,8 @@ export class StepTalk {
       r.state.append(opts);
     }
     else { r.state.innerHTML = `${av('you', 'done')}<span><b>Well done!</b> You\'ve said every line.</span>`; (r.hear.lastElementChild as HTMLElement).textContent = 'Hear it all again'; }
+    r.mic.style.visibility = mode === 'done' ? 'hidden' : '';
+    r.next.style.visibility = mode === 'done' || mode === 'choose' ? 'hidden' : '';
   }
   /** Line i of the conversation: the other side's said and then the next; the learner's heard and then waited on. */
   private playTurn(i: number) {
@@ -397,9 +467,9 @@ export class StepTalk {
   /** The line a turn says: a choice's chosen option; the other side's reply to a choice just made; null while a choice waits. */
   private lineAt(i: number): Said | null {
     const d = this.step.dialogue!, l = d[i];
-    if (l.you && l.choose?.length) { const k = this.chosen.get(i); return k === undefined ? null : { ...l, audio: l.choose[k].audio }; }
-    const prev = d[i - 1], k = prev?.choose?.length ? this.chosen.get(i - 1) : undefined, reply = k !== undefined ? prev!.choose![k].reply : undefined;
-    return reply ? { ...l, audio: reply } : l;
+    if (l.you && l.choose?.length) { const k = this.chosen.get(i), o = k === undefined ? null : l.choose[k]; return o ? { ...l, audio: o.audio, note: o.note, mood: o.mood ?? 'warm' } : null; }
+    const prev = d[i - 1], k = prev?.choose?.length ? this.chosen.get(i - 1) : undefined, o = k !== undefined ? prev!.choose![k] : undefined;
+    return o?.reply ? { ...l, audio: o.reply, mood: o.mood ?? l.mood } : l;
   }
   /** An option chosen at a turn: its facts kept, its line heard, then said. */
   private choose(i: number, k: number) {
@@ -407,6 +477,9 @@ export class StepTalk {
     if (!o) return;
     this.chosen.set(i, k);
     if (o.sets) this.on.facts(o.sets);
+    // a polite answer earns its points; a curt or rude one ends the run of right answers
+    const btn = this.turnRow?.state.querySelectorAll<HTMLElement>('.opt')[k] ?? null;
+    if (o.points) this.on.award(o.points, btn); else this.on.miss();
     this.playTurn(i);
   }
 
@@ -595,26 +668,51 @@ export class StepTalk {
     el.innerHTML = `<div class="tk-main"><div class="tk-head"><span>${esc(t.title)}</span>${ICON.plane}</div><div class="tk-route">${end(t.from)}<i>${ICON.plane}</i>${end(t.to)}</div><div class="tk-fields">${fields}</div></div><div class="tk-stub"><i></i></div>${t.stamp ? `<div class="tk-stamp">${esc(t.stamp)}</div>` : ''}`;
     el.setAttribute('aria-label', `${t.title}: ${t.fields.map(f => `${f.label} ${f.value ?? facts[f.fact ?? ''] ?? 'not yet'}`).join(', ')}${t.stamp ? `. ${t.stamp}` : ''}`);
     // over the picture, right of a split step's panel, low: what the photo shows stays above it
-    const left = this.step.layout === 'split' ? PANEL + (VIEW.w - PANEL - 412) / 2 : (VIEW.w - 412) / 2;
-    el.style.left = `${Math.round(left)}px`;
+    const g = this.geo, left = this.step.layout === 'split' ? g.panel + (g.w - g.panel - 412) / 2 : (g.w - 412) / 2;
+    // an immersive frame shows it a little smaller, low in the picture's right corner, so the photo shows above it
+    const k = g.panel > CARD_GEO.panel ? .86 : 1;
+    el.style.left = `${Math.round(k < 1 ? g.w - 412 - 26 : left)}px`;
+    if (k < 1) el.style.transform = `rotate(-2deg) scale(${k})`;
     this.view.append(el); this.over.push(el);
-    el.style.top = `${Math.round(VIEW.h - (el.offsetHeight || 210) - 30)}px`;
+    el.style.top = `${Math.round(g.h - (el.offsetHeight || 210) - (k < 1 ? 26 : 30))}px`;
   }
 
   /** After each frame: the bubble placed by its speaker (or the learner's own, low on the right). */
   frame(anchor: (on: string, name: string) => [number, number] | null) {
+    const g = this.geo, top = g.top + 14, minX = this.step.layout === 'split' ? g.panel + 16 : 16;
+    const dock = this.view.querySelector<HTMLElement>('.dock'), floor = dock && this.step.layout === 'lab' ? dock.offsetTop - 14 : g.h - 16;
+    // the learner's own bubble in a live conversation: low on the right, over the dock
+    const yb = this.youBubble;
+    if (yb) { yb.style.transform = `translate(${Math.round(g.w - yb.offsetWidth - 24)}px, ${Math.round(floor - yb.offsetHeight - 10)}px)`; yb.style.setProperty('--tail', `${Math.round(yb.offsetWidth - 44)}px`); yb.classList.add('placed'); }
     const b = this.bubble;
     if (!b) return;
-    const w = b.el.offsetWidth, hh = b.el.offsetHeight, minX = this.step.layout === 'split' ? PANEL + 16 : 16;
-    const dock = this.view.querySelector<HTMLElement>('.dock'), floor = dock && this.step.layout === 'lab' ? dock.offsetTop - 14 : VIEW.h - 16;
+    // measured at its own width (a side placement narrows it again below)
+    b.el.style.maxWidth = '';
+    const w = b.el.offsetWidth, hh = b.el.offsetHeight, roof = yb ? Math.min(floor, floor - yb.offsetHeight - 24) : floor;
     let x: number, y: number, tail: number | null = null;
-    if (b.line.you) { x = VIEW.w - w - 24; y = floor - hh - 10; tail = w - 44; }
+    if (b.line.you) { x = g.w - w - 24; y = floor - hh - 10; tail = w - 44; }
     else {
-      const sp = this.step.speaker, p = sp ? anchor(sp.on, sp.anchor) : null;
-      if (p && p[0] > minX && p[0] < VIEW.w && p[1] > 0 && p[1] < VIEW.h) {
-        x = Math.max(minX, Math.min(VIEW.w - w - 16, p[0] - w / 2)); y = Math.max(14, Math.min(floor - hh, p[1] - hh - 16));
+      const sp = this.step.speaker, p = sp ? anchor(sp.on, sp.anchor) : null, below = sp?.below ? anchor(sp.on, sp.below) : null;
+      const room = p ? p[0] - 20 - minX : 0;
+      b.el.classList.remove('side', 'up');
+      if (p && sp?.side === 'left' && room >= 250 && p[1] > top) {
+        // beside the speaker, on the left, its tail pointing at her: a bubble over a face would hide it
+        b.el.style.maxWidth = `${Math.min(380, room)}px`;
+        const w2 = b.el.offsetWidth, h2 = b.el.offsetHeight;
+        x = p[0] - w2 - 20; y = Math.max(top, Math.min(roof - h2, p[1] - h2 / 2));
+        b.el.classList.add('side'); b.el.style.setProperty('--tail-y', `${Math.round(Math.max(18, Math.min(h2 - 18, p[1] - y)))}px`);
+        tail = 0;
+      } else if (below && below[1] > top && below[1] < roof - 40) {
+        // no room beside the face: under the chin, its tail pointing up at her
+        x = Math.max(minX, Math.min(g.w - w - 16, below[0] - w / 2)); y = Math.min(roof - hh, below[1] + 12);
+        b.el.classList.add('up'); tail = Math.max(22, Math.min(w - 22, below[0] - x));
+      } else if (p && sp?.side === 'on') {
+        // on a point of the picture (an empty strip of a screen, the base of the scales), no tail
+        x = Math.max(minX, Math.min(g.w - w - 16, p[0] - w / 2)); y = Math.max(top, Math.min(roof - hh, p[1] - hh / 2));
+      } else if (p && p[0] > minX && p[0] < g.w && p[1] > top && p[1] < g.h) {
+        x = Math.max(minX, Math.min(g.w - w - 16, p[0] - w / 2)); y = Math.max(top, Math.min(roof - hh, p[1] - hh - 16));
         if (p[1] - (y + hh) > 2 && p[1] - (y + hh) < 70) tail = Math.max(22, Math.min(w - 22, p[0] - x));
-      } else { x = (minX + VIEW.w - 16 - w) / 2; y = 18; }
+      } else { x = (minX + g.w - 16 - w) / 2; y = top + 4; }
     }
     b.el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
     b.el.classList.toggle('notail', tail === null);
@@ -622,10 +720,124 @@ export class StepTalk {
     b.el.classList.add('placed');
   }
 
+  // ---- a live conversation (Step.talk): the learner types, Claude plays the other side (tools/lesson-talk.ts) ----
+  /** The tasks as a card on the picture, ticked as they are done. */
+  private makeGoals() {
+    const t = this.step.talk!, el = h('div', { class: 'goals2', role: 'list', 'aria-label': 'Your tasks' });
+    el.append(h('p', { class: 'gl' }, `${ICON.spark}<span>Your tasks</span><span class="ai" title="Claude Haiku plays ${esc(t.who)}">Live AI</span>`));
+    for (const g of t.goals) el.append(h('p', { class: 'gi', role: 'listitem', 'data-id': g.id }, `<span class="box">${ICON.check}</span><span>${esc(g.text)}</span>`));
+    this.view.append(el); this.over.push(el);
+    this.live = { input: null as unknown as HTMLInputElement, send: null as unknown as HTMLButtonElement, goals: el };
+  }
+  /** The dock's row for typing: suggestions to start from, the line, the microphone (a demo), Send. */
+  private liveRow(): HTMLElement {
+    const t = this.step.talk!, root = h('div', { class: 'live2' }), chips = h('div', { class: 'sugg', role: 'group', 'aria-label': 'Ideas' });
+    const form = h('form', { class: 'say-form' });
+    const input = h('input', { type: 'text', maxlength: '240', placeholder: `Type what you'd say to ${t.who.split(',')[0]}…`, 'aria-label': 'What you say', autocomplete: 'off', spellcheck: 'true' });
+    const mic = h('button', { class: 'mini mic', type: 'button', title: 'Speak (a demo: it writes a suggestion for you)', 'aria-label': 'Speak (demo)' }, ICON.mic);
+    const send = h('button', { class: 'primary', type: 'submit' }, `<span>Send</span>${ICON.next}`);
+    // a suggestion that ends in “…” is a start to finish in one's own words: it fills in its start only
+    for (const sug of t.suggestions ?? []) { const b = h('button', { class: 'sug', type: 'button' }, esc(sug)); b.onclick = () => { input.value = /…\??$/.test(sug) ? `${sug.replace(/…\??$/, '')} ` : sug; input.focus(); }; chips.append(b); }
+    mic.onclick = () => { const next = (t.suggestions ?? []).find(x => !/…\??$/.test(x) && !this.history.some(hh => hh.text === x)); this.sayIt(mic, () => { if (next) { input.value = next; input.focus(); } }, 1.2); };
+    // what is typed is the learner's: no key of the lesson or the page acts on it
+    input.addEventListener('keydown', e => e.stopPropagation());
+    form.onsubmit = e => { e.preventDefault(); void this.send(input.value); };
+    form.append(input, mic, send);
+    root.append(chips, form);
+    if (this.live) { this.live.input = input; this.live.send = send; this.live.form = form; }
+    return root;
+  }
+  /** The character's first line: a recorded one when the lesson has it, else said by the browser's voice. */
+  private opening() {
+    const t = this.step.talk!;
+    if (this.lesson.audio?.[t.opening]) { const line: Said = { audio: t.opening, who: t.who, mood: 'warm' }; this.showBubble(line); this.speak(line); this.history = []; return; }
+    this.liveBubble(t.opening, t.who, 'warm');
+  }
+  /** The other side's bubble with words of its own (not a recorded line), said by the browser's voice as they light. */
+  private liveBubble(text: string, who: string, mood: 'warm' | 'neutral' | 'cool', typing = false) {
+    this.bubble?.el.remove();
+    const face = mood === 'warm' ? `<span class="mood warm">${ICON.warm}</span>` : mood === 'cool' ? `<span class="mood cool">${ICON.cool}</span>` : '';
+    const el = h('div', { class: 'say live', role: 'group', 'aria-label': `${who} says` });
+    const head = h('div', { class: 'who' }, `<span class="av">${ICON.agent}</span><span class="name">${esc(who)}</span>${face}`);
+    const replay = h('button', { class: 'mini', type: 'button', title: 'Hear it again', 'aria-label': 'Hear it again' }, ICON.speaker);
+    head.append(replay);
+    const words = h('p', { class: 'words' });
+    if (typing) words.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    const spans = typing ? [] : wordsOf(text, words);
+    el.append(head, words);
+    this.view.append(el); this.over.push(el);
+    this.bubble = { el, line: { audio: '', who }, spans, times: [], wave: null, words };
+    replay.onclick = () => this.speakLive(text, spans, el);
+    if (!typing) this.speakLive(text, spans, el);
+    this.on.redraw();
+  }
+  /** The learner's typed line in its bubble, with the coach's word on it once there is one. */
+  private youLine(text: string) {
+    this.youBubble?.remove();
+    const el = h('div', { class: 'say you live' }, `<div class="who"><span class="av">${ICON.you}</span><span class="name">You</span></div><p class="words">${esc(text)}</p>`);
+    this.view.append(el); this.over.push(el); this.youBubble = el;
+    this.on.redraw();
+  }
+  private coachOn(correction: string | null, better: string | null) {
+    const yb = this.youBubble;
+    if (!yb) return;
+    yb.querySelector('.coach')?.remove();
+    const ok = !correction && !better;
+    // the better sentence once: not again after a correction that already quotes it
+    const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9 ]+/g, '').replace(/\s+/g, ' ').trim();
+    const quoted = !!correction && !!better && norm(correction).includes(norm(better));
+    yb.append(h('p', { class: `coach ${ok ? 'ok' : 'warn'}` }, ok ? `${ICON.check}<span>Natural English.</span>` : `<span>${correction ? esc(correction) : ''}${better && !quoted ? `${correction ? ' ' : ''}Try: “${esc(better)}”` : ''}</span>`));
+    this.on.redraw();
+  }
+  /** A line sent: the other side typing, then its answer said, the coach's word, the tasks ticked. */
+  private async send(text: string) {
+    const t = this.step.talk!, said = text.trim(), url = this.on.talkUrl(), live = this.live;
+    if (!said || this.busy || this.disposed || !url || !live) return;
+    this.busy = true; live.input.value = ''; live.send.disabled = true;
+    this.youLine(said);
+    this.liveBubble('', t.who, 'neutral', true);
+    try {
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ step: this.step.id, history: this.history, input: said }) });
+      const j = await res.json() as { reply?: string; mood?: 'warm' | 'neutral' | 'cool'; correction?: string | null; better?: string | null; met?: string[]; done?: boolean; error?: string };
+      if (this.disposed) return;
+      if (!res.ok || !j.reply) throw new Error(j.error ?? res.statusText);
+      this.history.push({ who: 'you', text: said }, { who: 'them', text: j.reply });
+      this.coachOn(j.correction ?? null, j.better ?? null);
+      if (!j.correction && !j.better) this.on.award(5, this.youBubble); else this.on.miss();
+      this.liveBubble(j.reply, t.who, j.mood ?? 'neutral');
+      for (const id of j.met ?? []) if (!this.met.has(id)) { this.met.add(id); const el = live.goals.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`); el?.classList.add('done'); this.on.award(15, el); }
+      if (j.done || t.goals.every(g => this.met.has(g.id))) { this.finished = true; live.input.disabled = true; live.input.placeholder = 'All done: well done!'; this.on.talked(); }
+    } catch (e) {
+      if (!this.disposed) this.liveBubble(`Sorry, I didn't catch that. (${(e as Error).message})`, t.who, 'neutral');
+    } finally { this.busy = false; if (live.send) live.send.disabled = this.finished; live.form?.querySelectorAll<HTMLButtonElement>('.mini').forEach(m => { m.disabled = this.finished; }); }
+  }
+  /** Words said by the browser's own voice (a British one where it has one), lit as they are said; silent, lit on a clock. */
+  private speakLive(text: string, spans: HTMLSpanElement[], el: HTMLElement) {
+    const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
+    el.classList.add('playing');
+    const done = () => { el.classList.remove('playing'); spans.forEach(s => s.classList.add('on')); };
+    const words = text.split(/\s+/).filter(Boolean), starts: number[] = [];
+    let at = 0; for (const w of words) { at = text.indexOf(w, at); starts.push(at); at += w.length; }
+    const litTo = (k: number) => spans.forEach((s, i) => { s.classList.toggle('on', i <= k); s.classList.toggle('now', i === k); });
+    if (!synth || this.on.muted()) {
+      let k = 0; const step = () => { if (this.disposed || k >= spans.length) { done(); return; } litTo(k++); this.timer = window.setTimeout(step, 230 + words[k - 1].length * 28); };
+      step(); return;
+    }
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text), voices = synth.getVoices();
+    const pref = ['Kate', 'Serena', 'Martha', 'Stephanie', 'Google UK English Female', 'Libby', 'Sonia', 'Daniel'];
+    u.voice = voices.find(v => v.lang.startsWith('en-GB') && pref.some(p => v.name.includes(p))) ?? voices.find(v => v.lang.startsWith('en-GB')) ?? voices.find(v => v.lang.startsWith('en')) ?? null;
+    u.lang = 'en-GB'; u.rate = this.rate < 1 ? .85 : 1;
+    u.onboundary = e => { let k = 0; while (k + 1 < starts.length && starts[k + 1] <= e.charIndex) k++; litTo(k); };
+    u.onend = done; u.onerror = done;
+    synth.speak(u);
+  }
+
   dispose() {
     this.disposed = true;
     clearTimeout(this.timer); this.stopListening();
     this.voice?.stop();
+    if (this.step.talk) try { window.speechSynthesis?.cancel(); } catch { /* none */ }
     this.over.forEach(e => e.remove()); this.over = [];
   }
 }

@@ -1,2 +1,0 @@
-{"id":"cam-repeat","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-129.1,2938.8,0,0,0,1242,30],"eio"]],"start":{"at":11},"length":1.6,"by":"hand"}
-{"id":"show-repeat","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,6,"eio"]],"start":{"at":11.288},"length":0.96,"by":"hand"}

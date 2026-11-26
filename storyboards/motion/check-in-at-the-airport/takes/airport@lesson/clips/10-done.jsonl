@@ -1,3 +1,3 @@
-{"id":"cam-done","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-57.5,2977.4,0,0,0,1386.2,30],"eio"]],"start":{"at":14.2},"length":1.6,"by":"hand"}
-{"id":"show-done","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,8,"eio"]],"start":{"at":14.488},"length":0.96,"by":"hand"}
-{"id":"gate-done","target":"stage","verb":"keys","channel":"gate","keys":[[0,null],[1,1,"eio"]],"start":{"at":14.2},"length":0.2,"by":"hand"}
+{"id":"cam-done","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-17.2,2977.4,0,0,0,1386.2,30],"eio"]],"start":{"at":13.8},"length":1.6,"by":"hand"}
+{"id":"show-done","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,7,"eio"]],"start":{"at":14.088},"length":0.96,"by":"hand"}
+{"id":"gate-done","target":"stage","verb":"keys","channel":"gate","keys":[[0,null],[1,1,"eio"]],"start":{"at":13.8},"length":0.2,"by":"hand"}

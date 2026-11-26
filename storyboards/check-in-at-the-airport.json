@@ -5,7 +5,7 @@
   "kind": "lesson",
   "kicker": "Interactive lesson · English for Travel",
   "lede": "The e-learning showcase for languages: check-in at the airport, learnt by doing it (showcases/english/lesson-plan.md).",
-  "duration": 15.8,
+  "duration": 15.4,
   "legend": [],
   "categories": {
     "step": {
@@ -75,8 +75,8 @@
     },
     {
       "id": "sounds",
-      "title": "Tricky sounds",
-      "short": "Tricky sounds",
+      "title": "Sound check",
+      "short": "Sound check",
       "start": 3.2,
       "end": 4.6,
       "category": "step",
@@ -101,8 +101,8 @@
     },
     {
       "id": "polite",
-      "title": "Ask politely",
-      "short": "Ask politely",
+      "title": "Make it polite",
+      "short": "Make it polite",
       "start": 4.6,
       "end": 6.2,
       "category": "step",
@@ -179,8 +179,8 @@
     },
     {
       "id": "packed",
-      "title": "A security question",
-      "short": "A security question",
+      "title": "Security question",
+      "short": "Security question",
       "start": 9.4,
       "end": 11,
       "category": "step",
@@ -204,11 +204,11 @@
       "thumb": 1
     },
     {
-      "id": "repeat",
-      "title": "Listen and repeat",
-      "short": "Listen and repeat",
+      "id": "ask",
+      "title": "Ask Amy",
+      "short": "Ask Amy",
       "start": 11,
-      "end": 12.6,
+      "end": 12.2,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -233,8 +233,8 @@
       "id": "gate",
       "title": "Gate change!",
       "short": "Gate change!",
-      "start": 12.6,
-      "end": 14.2,
+      "start": 12.2,
+      "end": 13.8,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -259,8 +259,8 @@
       "id": "done",
       "title": "Ready to board",
       "short": "Ready to board",
-      "start": 14.2,
-      "end": 15.8,
+      "start": 13.8,
+      "end": 15.4,
       "category": "step",
       "chapter": "lesson",
       "camera": {

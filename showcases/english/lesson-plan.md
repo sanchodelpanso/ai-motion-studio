@@ -10,10 +10,11 @@ It is a lesson board like the aperture one ([../photography/lesson-plan.md](../p
 
 The creator's rule for this lesson (2026-11-26): **images are generated only as photos of the airport; the rest is built in code.**
 
-- **The photos** were generated locally with Qwen-Image 2.1 Turbo through mflux, from prompts that ask for blank screens, no text and no people. Each is the best of two or three seeds; [make-board.ts](make-board.ts) lists the picks. There are five:
+- **The photos** were generated locally with Qwen-Image 2.1 Turbo through mflux, from prompts that ask for blank screens and no text (no people, except Amy, whom the creator asked for in the redesign). Each is the best of two or three seeds; [make-board.ts](make-board.ts) lists the picks. There are six:
   - the departure hall;
   - the check-in desk, seen as the traveller stands at it;
   - the suitcase on the scales, mirrored so the display sits left of the suitcase;
+  - Amy, the check-in agent across the counter, the best of four seeds (her monitor and the printer the pass comes out of);
   - the departure board, its screen straight on;
   - the gate with a jet at sunrise, mirrored so the jet clears a split step's panel.
 - **Everything read is code:**
@@ -42,80 +43,118 @@ The airline is fictional (Bluebird, BB 2490), so the lesson borrows no real bran
 
 ## The steps
 
+The second version (2026-11-26) was redesigned because the first one was "not that interesting". The creator chose:
+- **the immersive glass look**: the photo fills the card, and everything floats on it as frosted glass;
+- **a photo of an agent**: Amy, the lesson's one person;
+- **all four kinds of engagement**: mini-games, stakes and score, a living scene, branching dialogue;
+- **a live AI conversation**: Claude Haiku at low effort plays Amy.
+
 | # | Step | Photo | The learner | Then |
 |---|---|---|---|---|
-| 1 | Your trip | The hall, the jet through the windows | Reads what the lesson is: the flight to Lisbon at 10:40, four numbered goals | Continue |
-| 2 | Vocabulary hunt | The desk | Hears a word and clicks that thing: passport, boarding pass, suitcase, carry-on, scales, departure board. A wrong click names what was clicked | Each found thing keeps its label, with a tip |
-| 3 | Tricky sounds | The desk | Listens to aisle, luggage, departure, boarding pass, carry-on (IPA, a note on each), then says them (a demo) | The strip over the photo shows the waveform and lights the words |
-| 4 | Ask politely | The hall | Listens to four polite requests, each over the blunt way it replaces (struck through) | A note on why each is polite |
-| 5 | At the desk | The desk | A conversation: the agent's lines play in a bubble with lit subtitles; on each of the learner's lines it plays the model, then pauses for them to say it. At the seat question the learner chooses an aisle or a window seat, and the agent's reply follows | The seat chosen (14C or 14A), kept for the boarding pass |
-| 6 | Bag on the scales | The scales | Hears "It's 24.6 kilos… I'm afraid"; moves things to the carry-on until it is 23 kg or less. The display counts down | "That's within the limit now. Perfect, no fee!" |
-| 7 | A security question | The desk | "Did you pack your bag yourself?": three answers, each explained (one sounds as if you packed yourself into the bag) | The right answer said; the boarding pass handed over: boarding at 10:10 from gate B23 |
-| 8 | Listen and repeat | The gate | Listens to the model, presses the microphone, says it (a demo: nothing is recorded) | A score, the words marked, a tip on "aisle", the try beside the model, all marked DEMO |
-| 9 | Gate change! | The departure board | Hears the announcement, its words kept back; picks B23, B32 or C32 | The board flips to B32; the transcript shows |
-| 10 | Ready to board | The gate at sunrise | Ribbon, progress, +100 XP, what they can now do | The boarding pass filled in from the lesson (the seat chosen, gate with B23 struck out, boarding 10:10, the bag's weight), stamped READY TO BOARD; "Next lesson: At the hotel" |
+| 1 | Your trip | The hall, a jet through the windows | Reads the trip: Lisbon at 10:40, boarding at 10:10, four numbered goals. The header's clock reads "Boarding in 35 min" | Continue |
+| 2 | Vocabulary hunt | The desk | Hears a word and clicks that thing (passport, boarding pass, suitcase, carry-on, scales, departure board). A wrong click names the thing clicked and breaks the streak | Each find bursts a pin into view and scores points |
+| 3 | Sound check | The desk | Six rounds, each "listen, then tap": the stressed syllable of departure and luggage, the silent letter in aisle, then three minimal pairs heard at random (14C or 40C, gate 13 or 30, 15 or 50 kg) | Right: the chip goes green, points rise, the next round plays. Wrong: it shakes |
+| 4 | Make it polite | The hall | Builds three polite requests from word tiles, under the blunt version struck through, with tiles that don't belong among them | Built: the tiles light word by word as the line is heard |
+| 5 | At the desk | Amy | Bubbles beside Amy's face, words lit as said. At each turn the learner chooses an answer (a polite or a curt one, then a seat), hears it and says it | A curt answer gets a cooler Amy (her face icon, a shorter reply) and a coach's note; a polite one scores. The seat chosen goes on the pass |
+| 6 | Bag on the scales | The scales | "It's 24.6 kilos… I'm afraid": a red "+€65 fee" until the bag is light enough. Each thing tapped flies from the suitcase into its row; the display counts down | "That's within the limit now. Perfect, no fee!" |
+| 7 | A security question | Amy | Three answers, each explained | The right one is said, Amy hands over the pass: it prints from her printer and flies up into the header's pass chip |
+| 8 | Ask Amy (live AI) | Amy | **Types** to Amy in their own words to find out when boarding starts and how to get to the gate, with suggestion chips and a microphone (a demo that fills in a suggestion). Claude Haiku plays Amy from the lesson's facts, corrects the learner's English kindly, and ticks the tasks as they are done | Both tasks ticked: the step passes |
+| 9 | Gate change! | The departure board | Hears the announcement, its words held back; picks B23, B32 or C32 | Confetti; the board flips to B32 |
+| 10 | Ready to board | The gate at sunrise | Ribbon, progress, the score and the best streak, what they can now do | The boarding pass, filled in from the lesson and stamped READY TO BOARD; a jet takes off past the window; "Next lesson: At the hotel" |
 
-**Speech recognition is a mock, as the creator asked.** The microphone buttons listen to nothing. They show a "listening" waveform, then a fixed result marked DEMO, where a real speech engine would plug in.
+Every step moves the story's clock on (09:35 to 10:06), and the header counts down to boarding: amber from ten minutes, red from three. Points rise from where they were won (half again for a step passed on the first try), and a flame counts the run of right answers.
 
 ## What the player gained for it
 
-- **Lines** (`Lesson.audio`): spoken lines loaded with the lesson, each with its subtitle and word times.
-  - `say` plays lines as bubbles once the camera arrives, pointing at a speaker (`speaker`: the agent behind the desk).
-  - `passSay` plays the lines that follow a passed task.
-  - Every bubble has Replay and Slow; Slow is 0.75× with the pitch kept.
-  - `hidden` keeps a listening task's words back until it is passed.
-- **`dialogue`:** a conversation in turns. The other side's lines play one after another. Each of the learner's lines plays its model, then waits: Hear it, Say it (a demo), Next.
-  - A learner's turn can be a choice (`choose`): each option is a line of its own, gets its own reply from the other side, and sets facts.
-  - A step's words can name facts, as in "Seat {seat}." 
-- **`phrases`:** a list in the panel to hear and to say, with IPA, a note and the blunter way each replaces. A strip over the picture shows what plays and its waveform.
-- **`speak`:** the speech check (a demo): record, a score ring, the words marked good or close, a tip.
-- **`pack`:** things to move between two places, each a two-stop knob, with a picture and a weight. Knobs gain `ms`: a thing carried across rather than a detent.
-- **Goals:**
-  - `find`: hear a word, click the thing, the next asked;
-  - `listen`: every phrase heard;
-  - `dialogue`: the conversation done;
-  - `speak`: the speech check tried;
-  - `total`: a budget, such as a bag's weight;
-  - `choice` with a fixed `answer` and no knob.
-- **`sets` and `ticket`:** facts earned by passing steps (seat, gate, boarding time, the bag's weight from the total), shown on a boarding pass at the end.
-- **`theme`:** the lesson's own design tokens. This lesson wears navy and indigo ("Boarding") rather than Optical Daylight's teal.
-- **Moves can `hold`** their last value while a step lasts (the gate flip).
-- **A lab step always has its dock** when it has a task or a way on, so its prompt and Continue have a place even without a control.
+**The first version:**
+- **lines and bubbles:** `say`, `passSay`, `speaker`, with Replay and Slow;
+- **`dialogue`:** turns, with choices whose replies and facts follow;
+- **`phrases` and `speak`:** phrases with a voice strip, and the speech-check demo;
+- **`pack` and goals:** `pack`, and the goals `find`, `listen`, `dialogue`, `speak`, `total`, and `choice` with a fixed `answer`;
+- **facts and the ticket:** `sets` and `{fact}` in a step's words, and `ticket`;
+- **look and motion:** `theme`, moves that `hold`, knobs with `ms`.
+
+**The redesign** (`src/lesson/chrome.ts`, `games.ts`, `talk.ts`):
+- **`chrome: "immersive"`:** the picture fills the 960 × 600 card. The header, panels, dock, bubbles, strip and ticket are frosted glass with an indigo glow. The aperture and logistics lessons keep their card.
+- **The header:** `deadline` plus each step's `clock` gives a countdown chip. A points chip (each step's `points`, and points for finds, rounds, sentences, polite choices and tasks), a flame for the streak, and the pass chip, which fills as the pass prints and the gate changes.
+- **Effects:**
+  - points rising from where they were won;
+  - confetti (`confetti`);
+  - a pin bursting into view;
+  - a thing's picture flying between the photo and its row (`pack.at`);
+  - a boarding pass printed out of the speaker's printer (a line's `fx: "print"`).
+- **Games:** `rounds` (hear a line, one of several at random, then tap the right chip) and `build` (polite sentences from tiles). They pass with the goals `rounds` and `build`.
+- **Branching:**
+  - a choice can carry `mood` (Amy's face icon), `note` (a coach's word), `points` and `reply`;
+  - a curt choice breaks the streak;
+  - `speaker.side: "left"` puts the bubble beside a face, not over it.
+- **`talk`:** a live conversation with a character, passed with the goal `talk`.
+  - The lesson gives the persona, situation, facts, tasks, opening line, suggestions and a turn cap.
+  - `POST /api/storyboards/<board>/lesson/talk` sends `{step, history, input}`; the character and its facts come from lesson.json, never from the page.
+  - [tools/lesson-talk.ts](../../tools/lesson-talk.ts) answers with `claude-haiku-5-5` at `effort: "low"`. With an API key it uses the Anthropic SDK: a cached system prompt and structured output (zod). Without one, as on this Mac, it uses the Claude Code CLI on the creator's sign-in.
+  - The reply carries `{reply, mood, correction, better, met, done}`.
+  - Capped at the step's `maxTurns` and 60 lines a board in ten minutes; logged to `renders/claude-usage.jsonl`.
+  - Measured: about 3.5 s a reply, about $0.0003 to $0.0004 a turn.
+  - Amy's words are spoken by the browser's own voice (a British one where it has one), lit word by word.
+- **The stage** gained Amy's photo and a jet sprite that climbs across the gate's window (`sky`, channel `takeoff`).
 
 ## How it was checked
 
-- **Played through in the live app** by a script that does what a learner does:
-  - a wrong click and all six finds;
-  - every phrase heard and tried;
-  - the conversation with the window seat chosen;
-  - two things moved out of the bag;
-  - a wrong and a right answer to the security question;
-  - the speech demo;
-  - a wrong and a right gate.
+**The first version** (2026-11-26, commit 0cca97f0):
+- It was played through in the app by a script.
+- Two reviewer agents went over it, one for layout and one for English and teaching.
+- Their fixes included boarding at the departure time and an American model voice against British IPA.
 
-  Every step passed with no errors. The facts at the end: seat 14A, bag 22.9 kg, boarding 10:10, gate B32.
-- **The camera's moves** were sampled at a quarter, a half and three quarters. This caught one bug, now fixed: an overlay drawn over its photo kept floating over the next photo during a crossfade. Each overlay is now drawn right after its own photo.
-- **Two reviewer agents** went over every state:
-  - **Layout and staging.** Fixed:
-    - the board's title overprinting its column names, and its last rows cut by the dock;
-    - wrapped messages under Continue, and a cut-off step title;
-    - the intro's Continue looking disabled on a step with no task;
-    - a frozen half ring on a phrase cut short;
-    - the transcript's fragments over the board;
-    - the jet hidden under the panel;
-    - the cabin breaking the walk through the airport;
-    - a hairline seam at the panel's edge.
-  - **English and teaching.** Fixed:
-    - boarding at the departure time (now 10:10);
-    - the American model voice against British IPA;
-    - "I take something out" as a "blunt version" (it was a grammar error);
-    - the "Yes, I did" explanation;
-    - "Hear…" in instructions (now "Listen to…");
-    - the bag allowance overstated;
-    - British "scales";
-    - the board's remarks at 10:02;
-    - ticks before anything is done (now numbered goals).
+**The redesign** was checked the same way.
 
-    Its idea of choosing the seat was built.
-- **The aperture lesson** still passes its 28 interaction checks, and the spike its 33.
-- **Pictures for clients:** [make-sheets.ts](make-sheets.ts) composes three, in code from the lesson's own frames (no generated UI), into [sheets/](sheets/).
+**Played through in the live app at 2×** by [playthrough.mjs](playthrough.mjs), whose steps are the learner's own clicks and typing. It did:
+- a wrong click and six finds;
+- a wrong chip and six rounds;
+- three sentences built, one with a wrong tile first;
+- the curt answers, then polite ones and a window seat;
+- two things moved;
+- a wrong and a right security answer, with the pass printing;
+- two typed lines to the live Amy;
+- a wrong and a right gate.
+
+Every step passed with no errors. At the end: 465 points, a best run of 11, seat 14A, bag 22.9 kg, boarding 10:10, gate B32.
+
+**The live agent alone:**
+- **Through the API route:** the reply came in about 3.5 s at about $0.0004.
+- **Its corrections** name the rule without repeating the sentence.
+- **A question outside its facts** ("do I need a visa?") gets "I'm not sure, please ask at the information desk".
+
+**Two reviewer agents** went over every state again.
+
+The visual reviewer's fixes:
+- Bubbles no longer cover Amy's face: they sit beside her, or under her chin when there is no room.
+- Amy's words no longer hide the scales' weight: they sit at the scales' base.
+- The announcement sits in the board's empty foot, clear of the flights.
+- The hunt's "departure board" was only a strip under the header; it is now the check-in desk.
+- The header's chips have fixed slots, so nothing shifts when the streak comes or goes.
+- The bag total no longer wraps, and panels are as tall as what they hold.
+- Next is hidden while a choice waits, and the live chat's Send turns off when the tasks are done.
+- A thing flies to its row whole, and the jet stays inside one pane of the window.
+- A score of 0 is never shown.
+- Code now draws the passport's cover, the boarding pass on the counter and Amy's name badge.
+- The sound game gained the round's word large over the photo: the stressed part bounces green, a silent letter is struck through in red.
+
+The English reviewer's fixes:
+- "aisle" has two silent letters, so the round now asks which *part* is silent.
+- The fee is in pounds.
+- The stress notes for 14/40 and 15/50 are now about length, which the recordings carry.
+- "LUG-idge".
+- A fairer note on the short "Lisbon." answer, and a brisk Amy rather than a cool one.
+- The suggestion chips no longer give away the tasks.
+- Amy's facts now say to go through security now.
+- The live prompt gained these rules:
+  - say "not sure" outside the facts;
+  - stay calm about jokes on weapons;
+  - stay professional;
+  - count a task only when the learner asks in English;
+  - name the rule without quoting.
+- Ask Amy opens with the recorded line.
+
+**The other lessons:** the aperture lesson still passes its 28 interaction checks, the spike its 33 checks, and the logistics map loads without errors.
+
+**Pictures for clients:** [make-sheets.ts](make-sheets.ts) composes three of them in code from the lesson's own frames (no generated UI) into [sheets/](sheets/).

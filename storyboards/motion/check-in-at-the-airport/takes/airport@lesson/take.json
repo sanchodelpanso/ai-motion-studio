@@ -1,11 +1,11 @@
 {
  "$name": "airport@lesson",
  "scene": "intro",
- "span": ["intro","words","sounds","polite","talk","bag","packed","repeat","gate","done"],
- "length": 15.8,
+ "span": ["intro","words","sounds","polite","talk","bag","packed","ask","gate","done"],
+ "length": 15.4,
  "dim": "3d",
  "instances": [
-  {"id":"camera","type":"camera","about":"One camera over the photos: each step framed on its photo, gliding to the next.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[0,2994,0,0,0,1492.8,30]}},
+  {"id":"camera","type":"camera","about":"One camera over the photos: each step framed on its photo, gliding to the next.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[118.1,2998.5,0,0,0,1464.7,30]}},
   {"id":"stage","type":"airport","about":"The airport's photos, one at a time.","at":{"x":0,"y":3000,"z":0},"params":{}}
  ],
  "clips": {
@@ -17,9 +17,9 @@
    {"scene":"talk","at":6.2,"file":"clips/05-talk.jsonl"},
    {"scene":"bag","at":7.8,"file":"clips/06-bag.jsonl"},
    {"scene":"packed","at":9.4,"file":"clips/07-packed.jsonl"},
-   {"scene":"repeat","at":11,"file":"clips/08-repeat.jsonl"},
-   {"scene":"gate","at":12.6,"file":"clips/09-gate.jsonl"},
-   {"scene":"done","at":14.2,"file":"clips/10-done.jsonl"}
+   {"scene":"ask","at":11,"file":"clips/08-ask.jsonl"},
+   {"scene":"gate","at":12.2,"file":"clips/09-gate.jsonl"},
+   {"scene":"done","at":13.8,"file":"clips/10-done.jsonl"}
   ]
  }
 }

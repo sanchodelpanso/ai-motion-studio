@@ -52,6 +52,12 @@ export type Goal =
   | { kind: 'dialogue' }
   /** The speech check (Step.speak) tried once. */
   | { kind: 'speak' }
+  /** Every round of the step's game answered right. */
+  | { kind: 'rounds' }
+  /** Every sentence of the step built. */
+  | { kind: 'build' }
+  /** The live conversation's tasks done. */
+  | { kind: 'talk' }
   /**
    * A budget: `start` less what each knob at its last stop takes away (`parts`, by knob) must come to `atMost` or under
    * (a bag's weight as things are taken out). Judged as it changes.
@@ -71,12 +77,49 @@ export interface Line { file: string; text: string; seconds: number; words?: ([n
  */
 export interface Said {
   audio: string; who: string; you?: boolean; move?: string; hidden?: boolean;
+  /** How the other side sounds (a face in its bubble): warm to a polite learner, cool to a rude one. */
+  mood?: 'warm' | 'neutral' | 'cool';
+  /** Something that happens as the line starts: a boarding pass printed and flown up to the header. */
+  fx?: 'print';
+  /** A coach's word on the learner's line (shown under it). */
+  note?: string;
   /**
    * The learner's turn as a choice (in a conversation): each option a line of its own (heard, then said), the other
-   * side's reply to it (in place of the next line), and the facts it sets (the seat chosen).
+   * side's reply to it (in place of the next line) and how it sounds, a coach's note on the choice, the facts it sets
+   * (the seat chosen), the points it earns.
    */
-  choose?: { label: string; audio: string; reply?: string; sets?: Record<string, string> }[];
+  choose?: { label: string; audio: string; reply?: string; mood?: 'warm' | 'neutral' | 'cool'; note?: string; sets?: Record<string, string>; points?: number }[];
 }
+
+/** A live conversation (tools/lesson-talk.ts): a character played by Claude Haiku, the learner typing; tasks to do in it. */
+export interface Talk {
+  /** Who the model plays, and the name on its bubble. */
+  persona: string; who: string;
+  situation: string;
+  /** What the character knows and keeps to. */
+  facts: string;
+  goals: { id: string; text: string }[];
+  /** The character's first line: a recorded line's id (Lesson.audio), else words said by the browser's voice. */
+  opening: string;
+  suggestions?: string[];
+  maxTurns?: number;
+}
+
+/** A round of a game: hear a line (one of several at random, its answer with it), tap the right chip. */
+export interface Round {
+  audio: string | string[];
+  prompt: string;
+  chips: string[];
+  /** The right chip's place (one per line when there are several). */
+  answer: number | number[];
+  /** Said once it is answered right. */
+  explain?: string;
+  /** Chips as the parts of one word (syllables, letters), joined; else set apart (choices). */
+  word?: boolean;
+}
+
+/** A sentence to build from tiles: the blunt way shown struck through, the polite one built, its line heard once right. */
+export interface Build { from: string; tiles: string[]; extra?: string[]; audio: string; note?: string }
 
 /** A card to hear and to say: its line (Lesson.audio), its sounds (/aɪl/), a note on saying it, the blunter way it replaces (struck through). */
 export interface Phrase { audio: string; ipa?: string; note?: string; instead?: string }
@@ -147,7 +190,7 @@ export interface Step {
   /** A conversation in turns: the other side's lines played as bubbles, each of the learner's (`you`) heard and then a pause to say it. */
   dialogue?: Said[];
   /** Where speech bubbles point: a part's named point (the agent's place behind the desk); the picture's top when left out. */
-  speaker?: { on: string; anchor: string };
+  speaker?: { on: string; anchor: string; side?: 'left' | 'on'; below?: string };
   /** Phrases or words to hear and say, as a list in a split step's panel; the last one heard says its note under the list. */
   phrases?: Phrase[];
   /**
@@ -159,11 +202,23 @@ export interface Step {
    * Things to move from one place to another (a suitcase's into a carry-on): a row each in a split step's panel, to tap;
    * each a knob of two stops (its first: where it starts), with a picture (an asset) and its weight (the total goal's part).
    */
-  pack?: { from: string; to: string; items: { knob: string; label: string; img?: string }[] };
+  pack?: { from: string; to: string; items: { knob: string; label: string; img?: string }[]; at?: { on: string; anchor: string }; fee?: string };
   /** Pieces of the picture that turn a knob when clicked: a piece's name → the knob, and the stop it goes to (its other end when left out). */
   taps?: { on: string; map: Record<string, { knob: string; to?: string }> };
   /** Facts the learner earns when the step is passed (a seat, a gate), for a ticket to show; "{total}" is a total goal's sum. */
   sets?: Record<string, string>;
+  /** The story's time as the step opens ("09:41"): the header counts down to the lesson's deadline. */
+  clock?: string;
+  /** Points for passing the step (half again on a first try). */
+  points?: number;
+  /** Confetti when the step is passed (or opens, on the last step). */
+  confetti?: boolean;
+  /** A game of rounds in the panel: hear, then tap the right chip. */
+  rounds?: Round[];
+  /** Sentences to build from word tiles. */
+  build?: Build[];
+  /** A live conversation with a character Claude plays. */
+  talk?: Talk;
   /** A ticket of the facts (a boarding pass): its title, its fields (a fact's value, or a fixed one; `was`: the value it replaced, struck through), a stamp. */
   ticket?: { title: string; stamp?: string; from?: [string, string]; to?: [string, string]; fields: { label: string; value?: string; fact?: string; was?: string }[] };
 }
@@ -186,6 +241,13 @@ export interface Lesson {
    * amber, coral, mint, mint-soft): the design system the lesson wears; Optical Daylight's where left out.
    */
   theme?: Record<string, string>;
+  /**
+   * How the lesson is framed: "card", a header above the picture (the aperture lesson); "immersive", the picture fills
+   * the card and the header, panels and controls float on it as frosted glass.
+   */
+  chrome?: 'card' | 'immersive';
+  /** A time the story runs to ("Boarding", "10:10"): the header counts the steps' clocks down to it. */
+  deadline?: { label: string; at: string };
   steps: Step[];
 }
 
@@ -206,6 +268,10 @@ export interface State {
   heard?: Record<string, string[]>;
   /** What the learner has earned (Step.sets). */
   facts?: Record<string, string>;
+  /** Points, the run of right answers now, and the longest run. */
+  score?: number;
+  streak?: number;
+  best?: number;
 }
 
 export type LessonEventType = 'ready' | 'step-started' | 'input' | 'attempt' | 'step-passed' | 'completed' | 'cta' | 'reset' | 'hint' | 'hotspot' | 'view';
