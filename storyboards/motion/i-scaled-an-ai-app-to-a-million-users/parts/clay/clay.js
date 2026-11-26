@@ -62,6 +62,10 @@ function update(o, p, ch) {
   const tn = DS.clamp01(ch.tint ?? 0); if (tn > 0) { const to = k.tintTo ?? (k.tintTo = new THREE.Color(String(p.tintTo || '#b4b2ac'))); for (const m of k.mats) if (!/-ink$/.test(m.name || '')) m.color.lerp(to, tn); }
   // leds (0 → 1): a light runs down the server's slots, top slab first, each lit a moment as it passes; past 1 they
   // stay softly on (a server at work); 0 dark
+  // (2026-11-26) threads (0 → the number of slots): that many slots held red, top slab first (a worker thread busy
+  // waiting); it wins over leds
+  if (k.slots && k.slots.length && (ch.threads ?? 0) > 0) { const th = ch.threads, ord = [...k.slots].sort((a, b) => b.i - a.i || 0); ord.forEach((q, j) => { const on = DS.clamp01(th - j); q.mt.emissive.set('#ff4a2c'); q.mt.emissiveIntensity = on * 1.5; q.mt.color.copy(q.base).lerp(new THREE.Color('#c7432e'), on); }); return; }
+  if (k.slots) for (const q of k.slots) q.mt.emissive.set('#9fe0b4');
   if (k.slots && k.slots.length) { const v = ch.leds ?? 0, n = Math.max(1, ...k.slots.map(q => q.i + 1));
     for (const q of k.slots) { const at = (n - 1 - q.i + .5) / n, pass = v <= 0 ? 0 : v >= 1 ? Math.min(1, (v - 1) * 4) * .45 : Math.max(0, 1 - Math.abs(v - at) * n * 1.6); q.mt.emissiveIntensity = pass * 1.4; q.mt.color.copy(q.base).lerp(new THREE.Color('#5d9c72'), Math.min(1, pass)); } }
 }

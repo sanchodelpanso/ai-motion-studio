@@ -324,7 +324,7 @@ def wrap_text(o, text, radius, zc, size=24, height=2.4, sink=1.4, font=None, y=0
     return o
 
 
-def front_text(o, text, y_front, z, size=20, height=2.2, sink=1.4, font=None, x=0.0, soft=.3):
+def front_text(o, text, y_front, z, size=20, height=2.2, sink=1.4, font=None, x=0.0, soft=.3, mat=None):
     """a name raised out of the front face (Blender -y, the side turned to the camera) at height z"""
     t = _cutter_text(text, size, 0, 0, 0, 1.0, font)
     bpy.ops.object.select_all(action='DESELECT'); t.select_set(True); bpy.context.view_layer.objects.active = t
@@ -333,6 +333,9 @@ def front_text(o, text, y_front, z, size=20, height=2.2, sink=1.4, font=None, x=
     for v in t.data.vertices:
         out = -sink + (v.co.z - z0) / max(1e-4, z1 - z0) * (height + sink); px, py = v.co.x, v.co.y
         v.co.x = x + px; v.co.y = y_front - out; v.co.z = z + py
+    if mat is not None:   # its own darker clay, a part of the piece
+        t.name = o.name + '-name'; set_mat(t, mat); t.parent = o; t.matrix_parent_inverse.identity()
+        return t
     if soft:
         bv = t.modifiers.new('soft', 'BEVEL'); bv.width = soft; bv.segments = 2; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(40)
         try: bpy.ops.object.modifier_apply(modifier='soft')

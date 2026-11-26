@@ -82,8 +82,8 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 
 | # | Scenes | Chapter | Take | Status |
 |---|---|---|---|---|
-| 9–13 | two-nightmares … rate-limit | pirates | pirates@desk | built, plan reviewed; visual review in progress |
-| 14–19 | frozen-screen … workers | queue | queue@desk | next |
+| 9–13 | two-nightmares … rate-limit | pirates | pirates@desk | built, plan + visual reviews applied, committed 760ebae0 |
+| 14–19 | frozen-screen … workers | queue | queue@desk | built (plan 14-19 + merged review applied); visual review running, not committed yet |
 | 20–23 | same-question … sticky-note | cache | cache@desk | — |
 | 24–27 | zero-results … beside-postgres | vector | vector@desk | — |
 | 28–32 | freezes-again … the-line | scale | scale@desk | — |
@@ -95,6 +95,9 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 
 ### How a chapter is built (the tools of this run)
 
+- **Check every write.** A failed `write` leaves the old take on the board, and frames drawn after it look fine but
+  show the old staging. Patch, write and draw as one chain that stops at the first failure (the run's helper did:
+  `python patch && write && frames`), and read the write's summary line before looking at a frame.
 - `scripts/ai-app/<chapter>.mjs` builds one take; `node --import tsx scripts/ai-app-takes.mjs write <take>` writes it
   (it refuses open@desk and launch@desk: see below), `frames <take> t…` draws frames.
 - `scripts/ai-app/stage.mjs`: `carryFrom(X, '<take before>')` starts a take on the last frame of the take before it,
@@ -122,6 +125,13 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 - **Still to come (queue chapter, scene 16):** Postgres and the cup step forward to the front row and AI MODEL moves to
   the row's right end, on "separate accepting work from doing work", because the creator's Stage 3 picture and the
   final map have the queue where Postgres stands now.
+- **Done in the queue chapter (scene 16, on "separate"):** Postgres steps to the front row (x 640, z 430), the cup too
+  (x 940, z 430), AI MODEL slides to the row's right end (x 1330, z 40); the belt rises between at x 885. Scene 19 adds
+  the second worker at x 1345, z 215.
+- The belt shots (scenes 18–19) use one three-quarter view (yaw −22) that holds server, belt, workers, Postgres and cup
+  whole: closer views always cut a neighbour.
+- The café (scene 17) is clay pieces and paper slips at the front left (z 760), cream mugs (new model ai-mug) so they
+  are not taken for OBJECT STORAGE; the pen note says "order taken", nothing shows the denied waiting.
 - The rate limiter's dial stands on the paper in front of ALLOWED?'s near leg (the final map has it on a leg); shown
   on the path view with its count on a paper card, no close-up (every close-up there cut the server or the phone).
 - The arches are terracotta in this chapter (sheet 10) and can turn the final map's grey later (parts/clay channel

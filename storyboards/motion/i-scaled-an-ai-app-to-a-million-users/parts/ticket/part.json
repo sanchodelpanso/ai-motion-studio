@@ -1,0 +1,15 @@
+{
+ "$name": "ticket",
+ "about": "A job ticket: a small mustard clay tile with a few typed lines on its top (it rides the message queue).",
+ "size": [84,56],
+ "params": {
+  "w": {"kind":"number","default":84,"about":"mm"},
+  "d": {"kind":"number","default":56,"about":"mm"},
+  "h": {"kind":"number","default":12,"about":"mm"},
+  "lines": {"kind":"list","default":[],"about":"its words (none: plain rules)"},
+  "color": {"kind":"text","default":"","about":"its clay"}
+ },
+ "channels": {"hot":{"kind":"number","default":0,"about":"flushed red, 0 → 1"}},
+ "code": {"file":"parts/ticket/ticket.js"},
+ "made": {"by":"hand","at":1795671522030}
+}

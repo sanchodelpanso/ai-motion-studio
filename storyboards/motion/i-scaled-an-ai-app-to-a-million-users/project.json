@@ -9,9 +9,9 @@
  },
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard","cylinder","table","memcard","bucket","slab","clay","crowd","wrap","card","ltag","band","stamp","dial"]
+  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard","cylinder","table","memcard","bucket","slab","clay","crowd","wrap","card","ltag","band","stamp","dial","ticket"]
  },
- "sequences": {"$files":"takes/*/take.json","order":["open@desk","launch@desk","style@test","pirates@desk"]},
+ "sequences": {"$files":"takes/*/take.json","order":["open@desk","launch@desk","style@test","pirates@desk","queue@desk"]},
  "play": {
   "roadmap-wall": "open@desk",
   "you-dont": "open@desk",
@@ -25,7 +25,13 @@
   "who-are-you": "pirates@desk",
   "the-wristband": "pirates@desk",
   "allowed": "pirates@desk",
-  "rate-limit": "pirates@desk"
+  "rate-limit": "pirates@desk",
+  "frozen-screen": "queue@desk",
+  "the-jam": "queue@desk",
+  "accept-vs-do": "queue@desk",
+  "coffee-shop": "queue@desk",
+  "the-ticket": "queue@desk",
+  "workers": "queue@desk"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }

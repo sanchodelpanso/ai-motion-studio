@@ -109,5 +109,14 @@ export function kit2(X) {
   const status = (t, v) => { const was = valueAt('hud', 'state', t); key('hud', 'state', t - .01, was); key('hud', 'state', t, v); key('hud', 'flat', t - .05, 1); key('hud', 'flat', t + .05, 1.35, 'eout'); key('hud', 'flat', t + .3, 1, 'eio'); };
   /** a printed name under a piece's square */
   const named = (id, text, x, t, z = LZ) => K0.name(id, `${text}, printed under its square.`, text, x, t);
-  return { ...K0, has, show, hide, land, leave, card, L, clay, thud, send, say, unsay, ring, hud, status, named, C };
+  /** the chapter's status note, starting as the take before left it: init { users, m1, m1k, state } */
+  const note0 = (metrics, states, init = {}) => {
+    node({ id: 'hud', type: 'hud', about: 'The status note pinned at the top right: USERS, a second row whose name changes with the story, STATUS with its clay drop.', at: { x: 0, y: 0, z: 0 }, params: NOTE(metrics, states) });
+    for (const [ch, v] of [['rows', 3], ['users', init.users ?? 1], ['m1', init.m1 ?? 0], ['m1k', init.m1k ?? 0], ['state', init.state ?? 0], ['pin', 1], ['drop', 1], ['flat', 1]]) key('hud', ch, 0, v);
+  };
+  /** things slide together from where they are by (dx, dz) between t0 and t1: a wind-up the other way, the slide, a settle */
+  const shift = (ids, t0, t1, dx, dz) => { for (const id of ids) { const n = X.I.find(q => q.id === id), x = valueAt(id, 'at.x', t0) ?? n.at.x, z = valueAt(id, 'at.z', t0) ?? n.at.z, L = Math.hypot(dx, dz) || 1, wx = -dx / L * 7, wz = -dz / L * 7;
+    key(id, 'at.x', t0, x); key(id, 'at.x', t0 + .14, x + wx, 'eout'); key(id, 'at.x', t1, x + dx + dx / L * 5, 'eio'); key(id, 'at.x', t1 + .16, x + dx, 'eio');
+    key(id, 'at.z', t0, z); key(id, 'at.z', t0 + .14, z + wz, 'eout'); key(id, 'at.z', t1, z + dz + dz / L * 5, 'eio'); key(id, 'at.z', t1 + .16, z + dz, 'eio'); } };
+  return { ...K0, has, show, hide, land, leave, card, L, clay, thud, send, say, unsay, ring, hud, status, named, note0, shift, C };
 }

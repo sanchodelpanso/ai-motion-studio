@@ -19,7 +19,5 @@ def build(M):
     band = kit.plate('ai-belt-band', kit.stadium(W - 34, D - 34), 3.2, bevel=1.2, segs=2, z=H - 1.4)
     kit.set_mat(band, kit.clay('ai-belt-band-clay', '#a39c90', rough=.9))
     kit.child(band, o)
-    kit.front_text(o, 'MESSAGE QUEUE', -D / 2 + 1.5, H * .5, size=21, height=1.8, font=kit.bold())
-    kit.smooth_angle(o, 34)
-    kit.set_mat(o, kit.clay('ai-belt-clay2', '#d9ceb8'))
+    kit.front_text(o, 'MESSAGE QUEUE', -D / 2 + 1.0, H * .5, size=22, height=1.6, font=kit.bold(), mat=kit.clay('ai-belt-ink', '#6f6658', rough=.9))
     kit.select_all_meshes()

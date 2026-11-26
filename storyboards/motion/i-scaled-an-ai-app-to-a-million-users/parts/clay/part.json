@@ -23,6 +23,7 @@
    "about": "a light runs down the server's slots, 0 → 1; past 1 they stay softly lit"
   },
   "hot": {"kind":"number","default":0,"about":"the chip glows red, 0 → 1"},
+  "threads": {"kind":"number","default":0,"about":"server slots held red (busy threads), 0 → n"},
   "tint": {"kind":"number","default":0,"about":"the clay turns to params.tintTo, 0 → 1"}
  },
  "code": {"file":"parts/clay/clay.js"},

@@ -101,7 +101,7 @@ export const TYPES = {
   clay: {
     about: 'A clay piece modelled in Blender (blender/models/ai-*): plays its GLB at a width; glow, dim, a lid that lifts, a chip that lights.', size: [160, 160],
     params: { model: text('', 'the GLB'), base: num(160, 'its built width mm'), w: num(160, 'this one\'s width mm'), color: text('', 'its clay colour'), tintTo: text('', 'the colour channel tint turns it to'), glowCol: text('', 'the colour of its glow') },
-    channels: { glow: num(0, '0 → 1'), dim: num(0, '0 → 1'), lid: num(0, 'the lid lifts, 0 → 1'), busy: num(0, 'the chip lights, 0 → 1'), rise: num(1, 'grows up out of the paper, layer by layer, 0 → 1'), spread: num(0, 'mm of gap opened under each layer'), leds: num(0, 'a light runs down the server\'s slots, 0 → 1; past 1 they stay softly lit'), hot: num(0, 'the chip glows red, 0 → 1'), tint: num(0, 'the clay turns to params.tintTo, 0 → 1') },
+    channels: { glow: num(0, '0 → 1'), dim: num(0, '0 → 1'), lid: num(0, 'the lid lifts, 0 → 1'), busy: num(0, 'the chip lights, 0 → 1'), rise: num(1, 'grows up out of the paper, layer by layer, 0 → 1'), spread: num(0, 'mm of gap opened under each layer'), leds: num(0, 'a light runs down the server\'s slots, 0 → 1; past 1 they stay softly lit'), hot: num(0, 'the chip glows red, 0 → 1'), threads: num(0, 'server slots held red (busy threads), 0 → n'), tint: num(0, 'the clay turns to params.tintTo, 0 → 1') },
   },
   pcard: {
     about: 'A small photo card riding on a request bead; can turn CYBERPUNK NOIR.', size: [70, 55],
@@ -150,6 +150,11 @@ export const TYPES = {
     channels: { roll: num(1, 'unrolled from its black end, 0 → 1'), seal: num(0, 'a stamped ink seal on its last part, 0 → 1'), lit: num(0, 'the highlight on part hi, 0 → 1') },
   },
   stamp: { about: 'A rubber stamp that moves by itself: a charcoal clay grip on a round sole.', size: [62, 62], params: { w: num(62, 'mm'), d: num(62, 'mm') }, channels: {} },
+  ticket: {
+    about: 'A job ticket: a small mustard clay tile with a few typed lines on its top (it rides the message queue).', size: [84, 56],
+    params: { w: num(84, 'mm'), d: num(56, 'mm'), h: num(12, 'mm'), lines: list([], 'its words (none: plain rules)'), color: text('', 'its clay') },
+    channels: { hot: num(0, 'flushed red, 0 → 1') },
+  },
   dial: {
     about: 'The rate limiter\'s dial: a small clay drum on its edge, a cream face with ticks and its limit, a dark needle.', size: [68, 68],
     params: { r: num(34, 'mm'), max: num(5, 'the limit'), label: text('', 'printed on the face') },

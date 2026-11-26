@@ -135,6 +135,23 @@ function build(p) {
         DS.text(c, 'Continue with Google', L + 26, by + bh / 2 + .5, 8.6, { face: 'strong', col: '#2c2926', base: 'middle' });
         if (ok >= .95) { c.fillStyle = P.sage; c.beginPath(); c.arc(cx - 26, mid + 38, 6.5, 0, 6.283); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(cx - 29.5, mid + 38); c.lineTo(cx - 27, mid + 40.8); c.lineTo(cx - 22.6, mid + 35.4); c.stroke(); DS.text(c, 'Signed in', cx - 14, mid + 38.5, 9.5, { font: 'pen', col: '#2c2926', base: 'middle' }); }
       }
+      // a render in progress: the portrait dimmed under a turning ring, a timer under it (ovd.secs at ovk 1)
+      if (ovd.kind === 'spinner') {
+        const img = DS.asset(photo), fw = Rr - L, fh = fw * 1.05, fy = 44;
+        if (img) { c.save(); c.beginPath(); c.rect(L, fy, fw, fh); c.clip(); c.filter = 'grayscale(1) contrast(1.6) brightness(1.1)'; const sc = fw / img.w; c.drawImage(img.img, L, fy - img.h * sc * .04, fw, img.h * sc); c.filter = 'none'; c.fillStyle = 'rgba(247,246,242,.72)'; c.fillRect(L, fy, fw, fh); c.restore(); }
+        c.strokeStyle = 'rgba(60,56,52,.6)'; c.lineWidth = 1; c.strokeRect(L, fy, fw, fh);
+        const sx = cx, sy = fy + fh / 2, sr = 19, turn = ok * (Number(ovd.secs) || 12) * 4.4;
+        c.strokeStyle = 'rgba(60,56,52,.22)'; c.lineWidth = 4.2; c.beginPath(); c.arc(sx, sy, sr, 0, 6.283); c.stroke();
+        c.strokeStyle = '#2c2926'; c.lineCap = 'round'; c.beginPath(); c.arc(sx, sy, sr, turn, turn + 1.9); c.stroke();
+        const sec = Math.floor(ok * (Number(ovd.secs) || 12) + 1e-6), tm = `00:${String(sec).padStart(2, '0')}`;
+        T(tm, fy + fh + 26, 24, { face: 'strong', col: sec >= 8 ? '#b23a28' : '#2c2926' }); T(String(ovd.label || 'Applying filter...'), fy + fh + 50, 10, { font: 'pen' });
+      }
+      // answered at once: Got it!, the work goes on elsewhere
+      if (ovd.kind === 'generating') {
+        c.fillStyle = P.sage; c.beginPath(); c.arc(cx, mid - 46, 15, 0, 6.283); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(cx - 7, mid - 46); c.lineTo(cx - 2, mid - 40.5); c.lineTo(cx + 7.5, mid - 52); c.stroke();
+        T('Got it!', mid - 12, 19, { face: 'strong' }); T('Generating...', mid + 12, 11.5, { font: 'pen' }); T('check back in a moment', mid + 28, 9, { font: 'pen' });
+        const n = Math.floor(ok * 12) % 4; for (let i = 0; i < 3; i++) { c.fillStyle = i < n ? '#2c2926' : 'rgba(60,56,52,.25)'; c.beginPath(); c.arc(cx - 12 + i * 12, mid + 50, 2.6, 0, 6.283); c.fill(); }
+      }
       c.restore();
     }
   };
