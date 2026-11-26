@@ -22,17 +22,17 @@ the vector chapter, 9:17). Then the creator reviews and the reviewers run on the
 | 6 | long-memory | launch | 83.8–104.5 | done (launch@desk; plan 04-08 v3 + review) |
 | 7 | the-bucket | launch | 104.5–127.4 | done (launch@desk; plan 04-08 v3 + review) |
 | 8 | stop-here | launch | 127.4–141.6 | done (launch@desk; plan 04-08 v3 + review) |
-| 9 | two-nightmares | pirates | 141.6–167.0 | built (pirates@desk; plan 09-13 + review, 2026-11-26), visual review running |
-| 10 | who-are-you | pirates | 167.0–194.3 | built (pirates@desk), visual review running |
-| 11 | the-wristband | pirates | 194.3–208.5 | built (pirates@desk), visual review running |
-| 12 | allowed | pirates | 208.5–219.6 | built (pirates@desk), visual review running |
-| 13 | rate-limit | pirates | 219.6–232.7 | built (pirates@desk), visual review running |
-| 14 | frozen-screen | queue | 232.7–255.0 | — |
-| 15 | the-jam | queue | 255.0–266.4 | — |
-| 16 | accept-vs-do | queue | 266.4–275.5 | — |
-| 17 | coffee-shop | queue | 275.5–285.8 | — |
-| 18 | the-ticket | queue | 285.8–305.4 | — |
-| 19 | workers | queue | 305.4–326.0 | — |
+| 9 | two-nightmares | pirates | 141.6–167.0 | built (pirates@desk; plan 09-13 + reviews, 2026-11-26) |
+| 10 | who-are-you | pirates | 167.0–194.3 | built (pirates@desk) |
+| 11 | the-wristband | pirates | 194.3–208.5 | built (pirates@desk) |
+| 12 | allowed | pirates | 208.5–219.6 | built (pirates@desk) |
+| 13 | rate-limit | pirates | 219.6–232.7 | built (pirates@desk) |
+| 14 | frozen-screen | queue | 232.7–255.0 | built (queue@desk, 2026-11-26) |
+| 15 | the-jam | queue | 255.0–266.4 | built (queue@desk) |
+| 16 | accept-vs-do | queue | 266.4–275.5 | built (queue@desk) |
+| 17 | coffee-shop | queue | 275.5–285.8 | built (queue@desk) |
+| 18 | the-ticket | queue | 285.8–305.4 | built (queue@desk) |
+| 19 | workers | queue | 305.4–326.0 | built (queue@desk) |
 | 20 | same-question | cache | 326.0–363.7 | — |
 | 21 | redis | cache | 363.7–404.3 | — |
 | 22 | cdn | cache | 404.3–421.1 | — |
@@ -83,9 +83,9 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 | # | Scenes | Chapter | Take | Status |
 |---|---|---|---|---|
 | 9–13 | two-nightmares … rate-limit | pirates | pirates@desk | built, plan + visual reviews applied, committed 760ebae0 |
-| 14–19 | frozen-screen … workers | queue | queue@desk | built (plan 14-19 + merged review applied); visual review running, not committed yet |
-| 20–23 | same-question … sticky-note | cache | cache@desk | — |
-| 24–27 | zero-results … beside-postgres | vector | vector@desk | — |
+| 14–19 | frozen-screen … workers | queue | queue@desk | built, plan + visual reviews applied, committed 501fd7b9. Not re-reviewed after the fixes; the last 28 mm camera nudge in scene 16 (to clear a sliver of the gate) was written but not looked at |
+| 20–23 | same-question … sticky-note | cache | cache@desk | built; plan + visual reviews applied; views measured clean (29–31 px). Not re-reviewed after the fixes |
+| 24–27 | zero-results … beside-postgres | vector | vector@desk | plan written (plans/24-27-vector.md); plan review and build next |
 | 28–32 | freezes-again … the-line | scale | scale@desk | — |
 | 33–35 | my-machine … one-image | docker | docker@desk | — |
 | 36–39 | three-am … reality-check | k8s | k8s@desk | — |
@@ -136,3 +136,25 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
   on the path view with its count on a paper card, no close-up (every close-up there cut the server or the phone).
 - The arches are terracotta in this chapter (sheet 10) and can turn the final map's grey later (parts/clay channel
   tint).
+
+### Framing is measured now, and the first two chapters fail the measure (2026-11-26 ~07:35)
+
+`scripts/ai-app/frame-fit.mjs` projects every piece through the camera (`project`, `margin`) and finds the closest
+view that keeps a list of pieces whole, another list wholly out, and the status note's corner free (`view`). cache.mjs
+computes its cameras with it at build time and prints each view's margin; a negative one prints "CUTS SOMETHING".
+
+- **Cache (scenes 20–23): measured clean**, 29–31 px on all four views. What the measure found: no view keeps the gate,
+  server, belt and front row whole with the phone and the workers out, and no close view of the CDN beat exists
+  either, so scenes 20, 21, 22 and 23 play on the whole desk (2.87–2.98 m) and only the gallery beat is close (phone
+  and gate, 1.18 m). Props were enlarged for that distance.
+- **Pirates and queue were framed by eye and are committed with faults the measure shows** (audit of their main views;
+  negative = something cut by an edge or lying under the status note):
+  pirates PATH −69 px, WHOCAM −34 px, WIDE +87, NINE +144; queue PATH −20, LEFTQ −20, RIGHT +2, QWIDE −192 (the
+  three-quarter belt view: the front row's names fall outside it). The reviewers saw some of these on frames; my own
+  "clean" calls from small tiles were wrong more than once.
+  **To do in the final pass:** replace those constants with `view(...)` as cache.mjs does, re-render, re-review.
+- **Also seen on frames (queue, scene 19, the three-quarter view):** the status note runs off the frame's right edge
+  there (its last letters are clipped) and Postgres's name falls below the frame. Same final-pass fix: a measured
+  front-on view, or the note's hold corrected for a turned camera.
+- **Fixed while doing cache:** the belt's printed name MESSAGE QUEUE had lain half hidden behind the storage cup since
+  scene 16 (the cup stepped in front of it); it is printed behind the belt now (queue.mjs, queue@desk rewritten).

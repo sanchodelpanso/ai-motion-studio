@@ -146,6 +146,17 @@ function build(p) {
         const sec = Math.floor(ok * (Number(ovd.secs) || 12) + 1e-6), tm = `00:${String(sec).padStart(2, '0')}`;
         T(tm, fy + fh + 26, 24, { face: 'strong', col: sec >= 8 ? '#b23a28' : '#2c2926' }); T(String(ovd.label || 'Applying filter...'), fy + fh + 50, 10, { font: 'pen' });
       }
+      // a public gallery that scrolls by itself: its title, a grid of small restyled portraits (ovk: how far it has scrolled)
+      if (ovd.kind === 'grid') {
+        T(String(ovd.title || 'TRENDING CREATIONS'), 44, 9.6, { face: 'strong' });
+        const cols = 2, gap = 6, tw = (Rr - L - gap) / cols, th = tw * 1.12, top = 56, rows = 9, off = ok * (rows - 3) * (th + gap), imgs = (Array.isArray(ovd.photos) ? ovd.photos : [photo]).map(a => DS.asset(String(a))), tint = ['#ff3fb0', '#3fd8ff', '#f0a650', '#8fb07f', '#b9a6d6', '#e0775f'];
+        c.save(); c.beginPath(); c.rect(S.x + 2, top - 2, S.w - 4, S.h - top - 8); c.clip();
+        for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { const x = L + k * (tw + gap), y = top + r * (th + gap) - off; if (y > S.y + S.h || y + th < top - 4) continue; const im = imgs[(r * cols + k) % imgs.length];
+          c.save(); c.beginPath(); c.rect(x, y, tw, th); c.clip(); c.fillStyle = '#1d1a22'; c.fillRect(x, y, tw, th);
+          if (im) { c.filter = 'grayscale(1) contrast(1.8)'; const sc = tw / im.w; c.drawImage(im.img, x, y - im.h * sc * .03, tw, im.h * sc); c.filter = 'none'; }
+          c.globalCompositeOperation = 'multiply'; const g = c.createLinearGradient(x, y, x + tw, y + th); g.addColorStop(0, tint[(r * 2 + k) % tint.length]); g.addColorStop(1, tint[(r * 2 + k + 3) % tint.length]); c.fillStyle = g; c.fillRect(x, y, tw, th); c.restore(); }
+        c.restore();
+      }
       // answered at once: Got it!, the work goes on elsewhere
       if (ovd.kind === 'generating') {
         c.fillStyle = P.sage; c.beginPath(); c.arc(cx, mid - 46, 15, 0, 6.283); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(cx - 7, mid - 46); c.lineTo(cx - 2, mid - 40.5); c.lineTo(cx + 7.5, mid - 52); c.stroke();

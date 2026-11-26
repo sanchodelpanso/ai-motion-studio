@@ -73,9 +73,9 @@
   {"params":{"text":"Message queue","font":"pen","px":38,"w":420,"stand":0},"id":"n-mq","type":"note","about":"Message queue, by hand, in the outline.","at":{"x":885,"y":0,"z":61,"a":1,"rot":0}},
   {"params":{"text":"Background\nworker","font":"pen","px":32,"w":240,"stand":0},"id":"n-bw","type":"note","about":"Background worker, by hand.","at":{"x":1570,"y":0,"z":60,"a":1,"rot":0}},
   {"params":{"pts":[[1490,44],[1473.5,39.3],[1457,37.4],[1440.5,39.3],[1424,44]],"w":2.6},"id":"a-bw","type":"ink","about":"A curved arrow from \"Background worker\" to what it means.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
-  {"params":{"w":186,"d":108,"logo":"logo-rabbitmq","logoAt":[0.5,0.38,0.56],"lines":[{"text":"RabbitMQ","px":16,"x":0.5,"y":0.82,"face":"strong"}]},"id":"mq-0","type":"card","about":"RabbitMQ's card: a real message queue.","at":{"x":700,"y":90,"z":-135,"a":0,"rot":0.09}},
-  {"params":{"w":186,"d":108,"logo":"logo-redis","logoAt":[0.5,0.38,0.56],"lines":[{"text":"Redis Streams","px":16,"x":0.5,"y":0.82,"face":"strong"}]},"id":"mq-1","type":"card","about":"Redis Streams's card: a real message queue.","at":{"x":885,"y":90,"z":-135,"a":0,"rot":0.13}},
-  {"params":{"w":186,"d":108,"logo":"logo-kafka","logoAt":[0.5,0.38,0.56],"lines":[{"text":"Apache Kafka","px":16,"x":0.5,"y":0.82,"face":"strong"}]},"id":"mq-2","type":"card","about":"Apache Kafka's card: a real message queue.","at":{"x":1070,"y":90,"z":-135,"a":0,"rot":0.17}},
+  {"params":{"w":186,"d":108,"logo":"logo-rabbitmq","logoAt":[0.5,0.38,0.56],"lines":[{"text":"RabbitMQ","px":16,"x":0.5,"y":0.82,"face":"strong"}]},"id":"mq-0","type":"card","about":"RabbitMQ's card: a real message queue.","at":{"x":700,"y":90,"z":-195,"a":0,"rot":0.09}},
+  {"params":{"w":186,"d":108,"logo":"logo-redis","logoAt":[0.5,0.38,0.56],"lines":[{"text":"Redis Streams","px":16,"x":0.5,"y":0.82,"face":"strong"}]},"id":"mq-1","type":"card","about":"Redis Streams's card: a real message queue.","at":{"x":885,"y":90,"z":-195,"a":0,"rot":0.13}},
+  {"params":{"w":186,"d":108,"logo":"logo-kafka","logoAt":[0.5,0.38,0.56],"lines":[{"text":"Apache Kafka","px":16,"x":0.5,"y":0.82,"face":"strong"}]},"id":"mq-2","type":"card","about":"Apache Kafka's card: a real message queue.","at":{"x":1070,"y":90,"z":-195,"a":0,"rot":0.17}},
   {"params":{"w":440,"h":70,"d":110,"color":"#dcd4c3"},"id":"cf-counter","type":"block","about":"A clay counter: the coffee shop.","at":{"x":40,"y":260,"z":760,"a":0}},
   {"params":{"w":84,"h":56,"d":70,"color":"#45454a"},"id":"cf-register","type":"block","about":"A small charcoal register on the counter.","at":{"x":-110,"y":330,"z":766,"a":0}},
   {"params":{"w":9,"h":96,"d":9,"color":"#8f8d88"},"id":"cf-post-a","type":"block","about":"A rail post.","at":{"x":10,"y":330,"z":718,"a":0}},
@@ -101,10 +101,10 @@
   {"params":{"r":12,"color":"#5fa3b8","band":"#efe7d6"},"id":"up","type":"bead","about":"A request carrying a selfie.","at":{"x":-160,"y":0,"z":55,"a":0,"sc":0.001}},
   {"params":{"photo":"vibelens-selfie","w":64},"id":"up-photo","type":"pcard","about":"The raw selfie, a small print.","at":{"x":-160,"y":26,"z":55,"a":0}},
   {"params":{"model":"/scenes/models/ai-belt-165a54d2.glb","base":540,"w":540,"color":"#d9ceb8"},"id":"belt","type":"clay","about":"MESSAGE QUEUE: a long sand clay belt with round ends, between the server and the worker.","at":{"x":885,"y":0,"z":55,"a":1,"rot":0}},
-  {"params":{"text":"MESSAGE QUEUE","font":"inter","px":28,"w":420,"stand":0},"id":"nm-belt","type":"note","about":"MESSAGE QUEUE, printed under the belt.","at":{"x":885,"y":0,"z":212,"a":1,"rot":0}},
+  {"params":{"text":"MESSAGE QUEUE","font":"inter","px":28,"w":420,"stand":0},"id":"nm-belt","type":"note","about":"MESSAGE QUEUE, printed behind the belt (in front of it the storage cup hides the paper).","at":{"x":885,"y":0,"z":-113,"a":1,"rot":0}},
   {"params":{"w":100,"d":62,"lines":["USER 402","NOIR","PHOTO 99"]},"id":"job","type":"ticket","about":"A job ticket on the belt: USER 402, CYBERPUNK NOIR, PHOTO 99.","at":{"x":520,"y":51.5,"z":55,"a":0,"sc":0.3}},
-  {"params":{"w":330,"d":150,"color":"#fbfaf6","lines":[{"text":"USER 402","px":24,"x":0.5,"y":0.24,"face":"code"},{"text":"CYBERPUNK NOIR","px":24,"x":0.5,"y":0.52,"face":"code"},{"text":"PHOTO 99","px":24,"x":0.5,"y":0.8,"face":"code"}]},"id":"says","type":"card","about":"A paper callout above the ticket: its three lines.","at":{"x":700,"y":90,"z":-250,"a":0,"rot":0.11}},
-  {"params":{"pts":[[700,-168],[679.1,-121.7],[672.8,-76.8],[687.1,-33.7],[716,8]],"w":2.6},"id":"says-a","type":"ink","about":"A curved arrow from the callout to the ticket.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
+  {"params":{"w":330,"d":150,"color":"#fbfaf6","lines":[{"text":"USER 402","px":24,"x":0.5,"y":0.24,"face":"code"},{"text":"CYBERPUNK NOIR","px":24,"x":0.5,"y":0.52,"face":"code"},{"text":"PHOTO 99","px":24,"x":0.5,"y":0.8,"face":"code"}]},"id":"says","type":"card","about":"A paper callout above the ticket: its three lines.","at":{"x":700,"y":90,"z":-300,"a":0,"rot":0.11}},
+  {"params":{"pts":[[640,-224],[623.7,-156.7],[626.6,-94.8],[656.7,-40.7],[706,8]],"w":2.6},"id":"says-a","type":"ink","about":"A curved arrow from the callout to the ticket.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
   {"params":{"r":12,"color":"#cfe0c4"},"id":"rp2","type":"bead","about":"The reply, back to the phone at once.","at":{"x":334,"y":0,"z":55,"a":0,"sc":0.001}},
   {"params":{"text":"30 ms","font":"pen","px":48,"w":220,"stand":0},"id":"n-ms30","type":"note","about":"30 ms, by hand.","at":{"x":100,"y":0,"z":-250,"a":1,"rot":0}},
   {"params":{"pts":[[100,-214],[77.5,-185.8],[65.2,-156],[67.5,-123.8],[80,-90]],"w":2.6},"id":"a-ms30","type":"ink","about":"A curved arrow from \"30 ms\" to what it means.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
@@ -150,8 +150,8 @@
   {"params":{"w":100,"d":62,"lines":[]},"id":"q-7","type":"ticket","about":"A job ticket packed on the belt.","at":{"x":520,"y":51.5,"z":55,"a":0,"sc":0.3}},
   {"params":{"w":100,"d":62,"lines":[]},"id":"q-8","type":"ticket","about":"A job ticket packed on the belt.","at":{"x":520,"y":51.5,"z":55,"a":0,"sc":0.3}},
   {"params":{"w":100,"d":62,"lines":[]},"id":"q-9","type":"ticket","about":"A job ticket packed on the belt.","at":{"x":520,"y":51.5,"z":55,"a":0,"sc":0.3}},
-  {"params":{"text":"Absorbs the spike!","font":"pen","px":40,"w":420,"stand":0},"id":"n-absorbs","type":"note","about":"Absorbs the spike!, by hand.","at":{"x":860,"y":0,"z":-210,"a":1,"rot":0}},
-  {"params":{"pts":[[800,-174],[779.1,-142.9],[769,-111],[774.1,-77.9],[790,-44]],"w":2.6},"id":"a-absorbs","type":"ink","about":"A curved arrow from \"Absorbs the spike!\" to what it means.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
+  {"params":{"text":"Absorbs the spike!","font":"pen","px":40,"w":420,"stand":0},"id":"n-absorbs","type":"note","about":"Absorbs the spike!, by hand.","at":{"x":860,"y":0,"z":-262,"a":1,"rot":0}},
+  {"params":{"pts":[[700,-236],[667.8,-190.8],[651.6,-144],[657.8,-94.8],[680,-44]],"w":2.6},"id":"a-absorbs","type":"ink","about":"A curved arrow from \"Absorbs the spike!\" to what it means.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
   {"params":{"text":"Worker 1\nWorker 2","font":"pen","px":34,"w":260,"stand":0,"hl":"#b9cbb0"},"id":"n-workers","type":"note","about":"Worker 1 / Worker 2, by hand on a sage marker swatch.","at":{"x":1345,"y":0,"z":462,"a":1}},
   {"params":{"pts":[[1300,420],[1310.2,396.1],[1313,373],[1305.2,351.1],[1290,330]],"w":2.4},"id":"a-workers","type":"ink","about":"A short arrow from Worker 1 / Worker 2 up to the two cubes.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}}
  ],
@@ -159,7 +159,7 @@
  "span": ["frozen-screen","the-jam","accept-vs-do","coffee-shop","the-ticket","workers"],
  "made": {
   "by": "hand",
-  "at": 1795672370436,
+  "at": 1795673851577,
   "notes": "queue@desk (scripts/ai-app/queue.mjs): scenes 14–19: the spinner and LATENCY 12,000 ms, one request holding a server slot while a line to AI MODEL counts 12 s; six slots red, requests waiting along the path, GET / timing out with a 504; ACCEPT / DO with Postgres and the cup stepping to the front row and AI MODEL to the row's end; the clay café; the print into the cup, the belt rising, a ticket and what it says, Got it! in 30 ms; two GPU WORKERS, the flood packed on the belt, QUEUE 9,800."
  }
 }

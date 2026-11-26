@@ -1,0 +1,14 @@
+{
+ "$name": "worldmap",
+ "about": "A paper world map: the continents in soft pencil, places pinned and named as they are spoken.",
+ "size": [520,250],
+ "params": {
+  "w": {"kind":"number","default":520,"about":"mm"},
+  "d": {"kind":"number","default":250,"about":"mm"},
+  "places": {"kind":"list","default":[],"about":"[{ name, lon, lat }]"},
+  "color": {"kind":"text","default":"","about":"its card"}
+ },
+ "channels": {"pins":{"kind":"number","default":0,"about":"places pinned, 0 → n"}},
+ "code": {"file":"parts/worldmap/worldmap.js"},
+ "made": {"by":"hand","at":1795672875248}
+}

@@ -111,7 +111,7 @@ export function build(X) {
   note('n-mq', 'Message queue, by hand, in the outline.', 'Message queue', 885, RZ + 6, tMQ, { px: 38, w: 420, dur: .5 });
   say('bw', 'Background\nworker', 1570, 60, tBW, [1490, 44], [1424, 44], { bow: .1, px: 32, w: 240, lag: .5 });
   [['logo-rabbitmq', 'RabbitMQ', 700, t16('rabbitmq')], ['logo-redis', 'Redis Streams', 885, t16('redis')], ['logo-kafka', 'Apache Kafka', 1070, t16('apache')]].forEach(([logo, label, x, t], i) => {
-    card(`mq-${i}`, `${label}'s card: a real message queue.`, { w: 186, d: 108, logo, logoAt: [.5, .38, .56], lines: [L(label, 16, .82, { face: 'strong' })] }, x, RZ - 190, t - .15, { rot: (i - 1) * .04 });
+    card(`mq-${i}`, `${label}'s card: a real message queue.`, { w: 186, d: 108, logo, logoAt: [.5, .38, .56], lines: [L(label, 16, .82, { face: 'strong' })] }, x, RZ - 250, t - .15, { rot: (i - 1) * .04 });
   });
 
   // ═════════ scene 17 · the coffee shop ═════════
@@ -168,13 +168,13 @@ export function build(X) {
   out('n-accept', 'typed', tPush - .3, tPush); out('n-do', 'typed', tPush - .3, tPush); unsay('bw', tPush - .3);
   clay('belt', 'MESSAGE QUEUE: a long sand clay belt with round ends, between the server and the worker.', clayParams('ai-belt'), Q.belt[0], Q.belt[1]);
   key('belt', 'rise', 0, 0); key('belt', 'rise', tPush, 0); key('belt', 'rise', tPush + .7, 1);
-  note('nm-belt', 'MESSAGE QUEUE, printed under the belt.', 'MESSAGE QUEUE', Q.belt[0], RZ + 157, tPush + .7, { font: 'inter', px: 28, w: 420, dur: .4 });
+  note('nm-belt', 'MESSAGE QUEUE, printed behind the belt (in front of it the storage cup hides the paper).', 'MESSAGE QUEUE', Q.belt[0], RZ - 168, tPush + .7, { font: 'inter', px: 28, w: 420, dur: .4 });
   const BY = 51.5, tkN = (id, about, lines) => node({ id, type: 'ticket', about, at: { x: 520, y: BY, z: RZ, a: 0, sc: .3 }, params: { w: 100, d: 62, lines } });
   tkN('job', 'A job ticket on the belt: USER 402, CYBERPUNK NOIR, PHOTO 99.', ['USER 402', 'NOIR', 'PHOTO 99']);
   { const tQ = t18('message') + .1; show('job', tQ); key('job', 'at.sc', tQ, .3); key('job', 'at.sc', tQ + .25, 1, 'eout'); key('job', 'at.x', tQ, 540); key('job', 'at.x', tQ + .6, 700, 'eout'); key('job', 'at.x', tReplies, 770, 'linear'); hop('api', tQ - .05, 6); }
   // what it says
-  card('says', 'A paper callout above the ticket: its three lines.', { w: 330, d: 150, color: '#fbfaf6', lines: [L('USER 402', 24, .24, { face: 'code' }), L('CYBERPUNK NOIR', 24, .52, { face: 'code' }), L('PHOTO 99', 24, .8, { face: 'code' })] }, 700, -250, tSay - .2, { rot: -.02, typed: 3.2 });
-  ink('says-a', 'A curved arrow from the callout to the ticket.', bow([700, -168], [716, 8], .2), tSay + .3, .35, { w: 2.6 });
+  card('says', 'A paper callout above the ticket: its three lines.', { w: 330, d: 150, color: '#fbfaf6', lines: [L('USER 402', 24, .24, { face: 'code' }), L('CYBERPUNK NOIR', 24, .52, { face: 'code' }), L('PHOTO 99', 24, .8, { face: 'code' })] }, 700, -300, tSay - .2, { rot: -.02, typed: 3.2 });
+  ink('says-a', 'A curved arrow from the callout to the ticket.', bow([640, -224], [706, 8], .2), tSay + .3, .35, { w: 2.6 });
   // the reply at once
   leave('says', tReplies - .1, { dz: -700 }); out('says-a', 'draw', tReplies - .2, tReplies);
   send('rp2', 'The reply, back to the phone at once.', [[334, RZ], [GATE.allowed, RZ], [GATE.who, RZ], [-160, RZ]], tReplies, .6, { col: PALE, ease: 'eio', r: 12 });
@@ -208,7 +208,7 @@ export function build(X) {
   hud('users', [[tTenK - .4, 10000, 1.2]]);
   const packed = slots.map(([x, z], i) => { const id = `q-${i}`, t = tTenK + .2 + i * .3; tkN(id, 'A job ticket packed on the belt.', []); show(id, t); key(id, 'at.y', 0, BY); key(id, 'at.z', 0, z); key(id, 'at.sc', t, .3); key(id, 'at.sc', t + .2, 1, 'eout'); key(id, 'at.x', t, 540); key(id, 'at.x', t + .45 + (x - 540) / 1500, x, 'eout'); return id; });
   hud('m1k', [[tTenK + .3, 2, .01]]); key('hud', 'm1', tTenK + .28, 32); key('hud', 'm1', tTenK + .3, 2); key('hud', 'm1', t19('crashes') + .3, 9800, 'eio'); key('hud', 'm1', END, 9640, 'linear');
-  say('absorbs', 'Absorbs the spike!', 860, -210, t19('shock') - .2, [800, -174], [790, -44], { bow: .2, px: 40, w: 420, lag: .6 });
+  say('absorbs', 'Absorbs the spike!', 860, -262, t19('shock') - .2, [700, -236], [680, -44], { bow: .2, px: 40, w: 420, lag: .6 });
   // the workers chew through it, one ticket each in turn
   packed.slice(0, 4).forEach((id, i) => { const t = tAbs - .4 + i * .75; take1(id, t, i % 2 ? Q.w2[0] : Q.ai[0], i % 2 ? Q.w2[1] : Q.ai[1], i % 2 ? 'w2' : 'ai', .45); });
   node({ id: 'n-workers', type: 'note', about: 'Worker 1 / Worker 2, by hand on a sage marker swatch.', at: { x: 1345, y: 0, z: 462 }, params: { text: 'Worker 1\nWorker 2', font: 'pen', px: 34, w: 260, stand: 0, hl: '#b9cbb0' } });

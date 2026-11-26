@@ -150,6 +150,11 @@ export const TYPES = {
     channels: { roll: num(1, 'unrolled from its black end, 0 → 1'), seal: num(0, 'a stamped ink seal on its last part, 0 → 1'), lit: num(0, 'the highlight on part hi, 0 → 1') },
   },
   stamp: { about: 'A rubber stamp that moves by itself: a charcoal clay grip on a round sole.', size: [62, 62], params: { w: num(62, 'mm'), d: num(62, 'mm') }, channels: {} },
+  worldmap: {
+    about: 'A paper world map: the continents in soft pencil, places pinned and named as they are spoken.', size: [520, 250],
+    params: { w: num(520, 'mm'), d: num(250, 'mm'), places: list([], '[{ name, lon, lat }]'), color: text('', 'its card') },
+    channels: { pins: num(0, 'places pinned, 0 → n') },
+  },
   ticket: {
     about: 'A job ticket: a small mustard clay tile with a few typed lines on its top (it rides the message queue).', size: [84, 56],
     params: { w: num(84, 'mm'), d: num(56, 'mm'), h: num(12, 'mm'), lines: list([], 'its words (none: plain rules)'), color: text('', 'its clay') },
