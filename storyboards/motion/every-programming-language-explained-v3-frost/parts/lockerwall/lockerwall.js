@@ -31,19 +31,22 @@ function build(p) {
     const o = new THREE.Group(); o.position.x = __lwX(i, n); g.add(o);
     const glass = i === F || i === n - 1;
     { const pl = rbox(__lwW - 12, __lwFOOT + 2, __lwD - 12, '#c6cbd2', { r: 5, bevel: .3 }); o.add(pl);
-      const body = rbox(__lwW, __lwBH, __lwD, __lwBODY(), { r: 9, bevel: 2.2, side: __lwK.BODYS }); body.position.y = __lwFOOT; if (glass) body.material = frostGlass({ trans: .76, rough: .6, thick: 14 }); o.add(body);
-      const seam = rbox(__lwW - 3.4, __lwSEAM + 5, __lwD - 3.4, '#bfc5cc', { r: 8, bevel: .2 }); seam.position.y = __lwFOOT + __lwBH - 2.5; o.add(seam);
-      const cap = rbox(__lwW, __lwCAP, __lwD, __lwBODY(), { r: 9, bevel: 3.4, side: __lwK.BODYS }); cap.position.y = __lwFOOT + __lwBH + __lwSEAM; if (glass) cap.material = frostGlass({ trans: .76, rough: .6, thick: 14 }); o.add(cap); }
+      const body = rbox(__lwW, __lwBH, __lwD, __lwBODY(), { r: 9, bevel: 2.2, side: __lwK.BODYS }); body.position.y = __lwFOOT; if (glass) body.material = frostGlass({ trans: .76, rough: .6, thick: 6 }); o.add(body);
+      // (a glass locker has no opaque seam slab: it would hide the light inside from above)
+      if (!glass) { const seam = rbox(__lwW - 3.4, __lwSEAM + 5, __lwD - 3.4, '#bfc5cc', { r: 8, bevel: .2 }); seam.position.y = __lwFOOT + __lwBH - 2.5; o.add(seam); }
+      const cap = rbox(__lwW, __lwCAP, __lwD, __lwBODY(), { r: 9, bevel: 3.4, side: __lwK.BODYS }); cap.position.y = __lwFOOT + __lwBH + __lwSEAM; if (glass) cap.material = frostGlass({ trans: .76, rough: .6, thick: 6 }); o.add(cap); }
     // held: a soft orange glow in the lid, as light from inside (a print on the lid's top, a radial fade; its strength is lamp)
-    if (i === F) { const core = ink(__lwW - 8, __lwD - 8, (c, W, H) => { const gr = c.createRadialGradient(W / 2, H * .42, 2, W / 2, H * .42, W * .46); gr.addColorStop(0, 'rgba(255,138,60,.85)'); gr.addColorStop(.45, 'rgba(255,150,84,.38)'); gr.addColorStop(1, 'rgba(255,160,100,0)'); c.fillStyle = gr; c.fillRect(0, 0, W, H); }, { ppu: 4, lit: false, state: null });
-      core.position.y = __lwH + .25; core.material.depthWrite = false; core.castShadow = false; core.visible = false; o.add(core); U.core = core; }
+    // (frosted, the creator's locker picture and comments 1100–1108: "glowing from inside through muted glass") held: a warm light
+    // inside the glass locker (body and lid), seen softened through the frost; its colour rises from the glass's own pale with lamp
+    if (i === F) { const core = new THREE.Mesh(__shared('lwCore', () => new ADD.RoundedBoxGeometry(__lwW - 34, __lwH - 54, __lwD - 30, 3, 6)), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffffff'), fog: false }));
+      core.position.y = __lwFOOT + (__lwH - __lwFOOT) * .48; core.castShadow = false; core.userData.flat = true; core.visible = false; o.add(core); U.core = core; }
     // inside (seen when the door is open): a dark back with the value on a tape
     if (i === F) { const tv = ink(__lwW - 24, 40, (c, W, H, s) => { s = s || {}; const k = Math.floor(s.v || 0), f = (s.v || 0) - k;
         const one = (j, al) => { const v = __lwVALS[j]; if (!v || al <= .01) return; c.save(); c.globalAlpha = al * (j === 1 ? 1 - .58 * (s.st || 0) : 1); c.fillStyle = j === 3 ? '#ffffff' : __lwK.TAPE; c.beginPath(); c.roundRect(4, 4, W - 8, H - 8, 6); c.fill(); txt(c, v, W / 2, H / 2 + 1, 24, { font: 'mono', weight: 700, col: j === 3 ? __lwK.RED : __lwK.INK, align: 'center', base: 'middle' }); c.restore(); };
         one(k, 1 - f); if (f > 0) one(k + 1, f); }, { ppu: 10, lit: false, state: {} });
       tv.rotation.x = Math.PI / 2; tv.position.set(0, __lwH * .55, __lwD / 2 + .9); tv.material.depthWrite = false; o.add(tv); U.inside = tv;
       // (on the body's front face, under the closed door: seen only when it opens)
-      const back = rbox(__lwW - 24, __lwDH - 8, .6, '#dfe3e8', { r: .3 }); back.position.set(0, __lwDY + 4, __lwD / 2 + .1); o.add(back); }
+      const back = rbox(__lwW - 24, __lwDH - 8, .6, '#dfe3e8', { r: .3 }); back.position.set(0, __lwDY + 4, __lwD / 2 + .1); back.visible = false; o.add(back); U.back = back; }
     // the door, hinged on its left edge, its number and name plate on its face
     const hinge = new THREE.Group(); hinge.position.set(-__lwW / 2 + 7, 0, __lwD / 2 + .6); o.add(hinge);
     const door = new THREE.Group(); door.position.x = (__lwW - 14) / 2; hinge.add(door);
@@ -103,7 +106,8 @@ function update(g, p, ch) {
   { const lg = __lwE(ch.ledger ?? 1); U.board.visible = lg > .01; U.board.scale.set(1.2, Math.max(.001, lg), 1.2); U.board.position.y = -8 * (1 - lg); }
   U.hinge.rotation.y = -1.9 * door;
   U.lamp.visible = false; // (frosted) the lamp is the glow in the lid now, no ball over the locker
-  if (U.core) { U.core.visible = lamp > .01; U.core.material.transparent = true; U.core.material.opacity = lamp; }
+  if (U.back) U.back.visible = door > .02;   // (only once the door opens: shut, it would hide the light behind the glass door)
+  if (U.core) { U.core.visible = lamp > .01; U.core.material.color.set('#e9ecef').lerp(new THREE.Color('#ff9a54'), lamp); }
   // the door's face (number, name plate) is on its outside: once the door swings past edge-on it faces away, so nothing of it is drawn (its words then lay edge-on over each other, 0x408 on is_admin)
   U.face.visible = door < .8;
   const q = (v) => Math.round(v * 24) / 24;

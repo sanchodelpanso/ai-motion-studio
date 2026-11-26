@@ -13,7 +13,7 @@
 // run (the running line, -1 none; a fraction moves the dot between lines); note (notes shown, in order); struck (strikes
 // drawn, in order, a fraction drawing the next); spans (spans shown, in order); msg (the message shown, -1 none; a fraction
 // crossfades); leads (leaders drawn, in order); dim 0 → 1 the card greys back (it is not the one being read).
-const __scK = { CARD: '#dadde1', SIDE: '#d3d8de', TAB: '#e1e4e8', /* (frosted try) cool white */ RULE: P.batterySide, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong, GRN: P.right, WARM: '#ffe2cc', BADBG: '#fde9e7', OKBG: '#e7f5ec', LINE: '#d2d5da' };
+const __scK = { CARD: '#eceef1', SIDE: '#d3d8de', TAB: '#f5f6f8', /* (frosted, reviewers 2026-11-26: the card body read grey-lavender) whiter, as the creator's cards */ /* (frosted try) cool white */ RULE: P.batterySide, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong, GRN: P.right, WARM: '#ffe2cc', BADBG: '#fde9e7', OKBG: '#e7f5ec', LINE: '#d2d5da' };
 const __scV = new THREE.Vector3(), __scY = new THREE.Vector3(0, 1, 0), __scS = new THREE.Vector3();
 function __scC(v) { return Math.max(0, Math.min(1, v)); }
 function __scE(k) { const t = __scC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

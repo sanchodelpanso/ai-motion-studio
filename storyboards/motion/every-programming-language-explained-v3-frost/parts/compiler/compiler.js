@@ -143,7 +143,7 @@ function __kCardFace(c, W, H, s) {
     if (i === 0 && (s.val || 0) > .01) { const wy = __kL0 + 1.5 * __kLP + 1, bx = __kLX + 5 * cw + 12, bw = 2 * cw + 20, bh = 28, e = (s.vk || 0) * (s.vk || 0) * (3 - 2 * (s.vk || 0));
       c.save(); c.globalAlpha = Math.min(1, s.val);
       txt(c, 'likes', __kLX, wy, __kLS, { font: 'mono', weight: 500, col: P.inkSoft, base: 'middle' });
-      /* (frosted) the live value on a peach tape with dark ink, as a register's, not a black tile */ rr(c, bx, wy - bh / 2, bw, bh, 5); c.fillStyle = '#ffdcc2'; c.fill(); c.strokeStyle = 'rgba(255,122,44,.55)'; c.lineWidth = 1; c.stroke(); c.save(); c.clip();
+      /* (frosted) the live value on a peach tape with dark ink, as a register's, not a black tile */ rr(c, bx, wy - bh / 2, bw, bh, 5); c.fillStyle = '#ffffff'; c.fill(); glowBand(c, bx, wy - bh / 2, bw, bh, 5, { fill: 0, line: 1.4, blur: 4 }); c.save(); rr(c, bx, wy - bh / 2, bw, bh, 5); c.clip();
       txt(c, '41', bx + bw / 2, wy + 1 + bh * e, __kLS * 1.15, { font: 'mono', weight: 700, col: P.ink, align: 'center', base: 'middle' });
       txt(c, '42', bx + bw / 2, wy + 1 + bh * e - bh, __kLS * 1.15, { font: 'mono', weight: 700, col: P.ink, align: 'center', base: 'middle' });
       c.restore(); c.restore(); }

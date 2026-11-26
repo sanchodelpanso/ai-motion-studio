@@ -10,7 +10,7 @@ function build(p) {
   const P = 18, W = 8 * P + 14, D = rows.length * P + 14;
   g.add(rbox(W, 4, D, __crK.PANE, { r: 4, side: __crK.PANES }));
   const cellG = __shared('kcell', () => rbox(14, 4, 14, '#060607', { r: 2, bevel: .6 }).geometry);
-  U.cells = rows.map((r, i) => [...r].map((b, j) => { const m = new THREE.Mesh(cellG, mat(b === '1' ? __crK.ON : __crK.OFF)); m.position.set(-W / 2 + 7 + P / 2 + j * P, 4, -D / 2 + 7 + P / 2 + i * P); m.scale.setScalar(.85); m.visible = false; g.add(m); return m; }));
+  U.cells = rows.map((r, i) => [...r].map((b, j) => { const m = glassify(new THREE.Mesh(cellG, mat(b === '1' ? __crK.ON : __crK.OFF))); m.position.set(-W / 2 + 7 + P / 2 + j * P, 4, -D / 2 + 7 + P / 2 + i * P); m.scale.setScalar(.85); m.visible = false; g.add(m); return m; }));
   if (p.name) { const n = ink(200, 26, (c, Wd, H) => txt(c, String(p.name), 2, H / 2 + 1, 14, { font: 'cond', weight: 800, col: __crK.SOFT, base: 'middle', track: .14 }), { ppu: 8, state: 1 }); n.position.set(W / 2 + 108, .05, 0); n.material.depthWrite = false; n.material.transparent = true; g.add(n); U.name = n; }
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); if (U.name) U.name.castShadow = false;
   g.userData = U;

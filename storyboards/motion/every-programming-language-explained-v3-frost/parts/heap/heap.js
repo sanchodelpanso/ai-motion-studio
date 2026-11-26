@@ -64,15 +64,16 @@ function build(p) {
   // the objects: trays with their name and value on top
   U.objs = objs.map(([c, r, nm, val], i) => {
     const [x, z] = ctr(c, r), o = new THREE.Group(); o.position.set(x, 2.4, z); g.add(o);
-    const body = rbox(76, 12, 50, __hpK.OBJ, { r: 6, bevel: 1, side: __hpK.OBJS }); o.add(body);
-    const top = ink(70, 44, (cc, W, D, st) => { const tk = (st && st.t) || 0; if (tk > .01) { const gc = new THREE.Color(__hpK.GRN); cc.fillStyle = `rgba(${Math.round(gc.r * 255)},${Math.round(gc.g * 255)},${Math.round(gc.b * 255)},${(.62 * tk).toFixed(3)})`; cc.beginPath(); cc.roundRect(0, 0, W, D, 4); cc.fill(); } txt(cc, String(nm), 6, 13, 11, { font: 'cond', weight: 800, col: __hpK.SOFT, base: 'middle', track: .12 }); txt(cc, String(val ?? ''), W - 6, 31, 16, { font: 'mono', weight: 700, col: __hpK.INK, align: 'right', base: 'middle' }); }, { ppu: 10, state: { t: 0 } });
+    // (frosted, comments 1100–1108) an object is frosted glass lit from inside: green once the collector reaches it (kept)
+    const body = glassBox(76, 12, 50, { r: 6, bevel: 1, core: .64 }); o.add(body);
+    const top = ink(70, 44, (cc, W, D, st) => { const tk = (st && st.t) || 0; if (tk > .01 && false) { const gc = new THREE.Color(__hpK.GRN); cc.fillStyle = `rgba(${Math.round(gc.r * 255)},${Math.round(gc.g * 255)},${Math.round(gc.b * 255)},${(.62 * tk).toFixed(3)})`; cc.beginPath(); cc.roundRect(0, 0, W, D, 4); cc.fill(); } txt(cc, String(nm), 6, 13, 11, { font: 'cond', weight: 800, col: __hpK.SOFT, base: 'middle', track: .12 }); txt(cc, String(val ?? ''), W - 6, 31, 16, { font: 'mono', weight: 700, col: __hpK.INK, align: 'right', base: 'middle' }); }, { ppu: 10, state: { t: 0 } });
     top.position.y = 12.1; top.material.depthWrite = false; o.add(top);
     o.traverse(m => { if (m.isMesh && !m.userData.flat) { m.castShadow = true; m.receiveShadow = true; } });
     // its ring (reached) and, in Swift, its counter clip
     // (comment 496) reached: the object's own top face tints green (no outline round it)
     const ring = new THREE.Mesh(__shared('hpTint2', () => { const sh = new THREE.Shape(), W2 = 37, D2 = 24, R = 5.5; sh.moveTo(-W2 + R, -D2); sh.lineTo(W2 - R, -D2); sh.quadraticCurveTo(W2, -D2, W2, -D2 + R); sh.lineTo(W2, D2 - R); sh.quadraticCurveTo(W2, D2, W2 - R, D2); sh.lineTo(-W2 + R, D2); sh.quadraticCurveTo(-W2, D2, -W2, D2 - R); sh.lineTo(-W2, -D2 + R); sh.quadraticCurveTo(-W2, -D2, -W2 + R, -D2); return new THREE.ShapeGeometry(sh, 4).rotateX(-Math.PI / 2); }), new THREE.MeshBasicMaterial({ color: __hpK.GRN, transparent: true, opacity: 0, depthWrite: false })); ring.position.y = 12.3; ring.renderOrder = 3; ring.visible = false; // (creator 2026-11-19 'artifacts') the tint is painted into the print behind the type (reink t), no plane over it ring.userData.flat = true; o.add(ring);
-    let clip = null; if (p.swift) { clip = new THREE.Group(); clip.position.set(30, 12, -20); const cb = rbox(26, 6, 22, P.ink, { r: 4, side: P.boardSide }); clip.add(cb); const cf = ink(22, 18, (cc, W, D, s) => { s = s || {}; txt(cc, String(s.v ?? 0), W / 2, D / 2 + 1, 15, { font: 'mono', weight: 700, col: P.crease, align: 'center', base: 'middle' }); }, { ppu: 12, lit: false, state: { v: 0 } }); cf.position.y = 6.1; cf.material.depthWrite = false; clip.add(cf); clip.userData.face = cf; o.add(clip); }
-    return { o, x, z, ring, clip, base: [x, z], top };
+    let clip = null; if (p.swift) { clip = new THREE.Group(); clip.position.set(30, 12, -20); const cb = rbox(26, 6, 22, '#e3e6ea', { r: 4, side: '#c9ced5' }); clip.add(cb); /* (frosted) a light clip, dark count */ const cf = ink(22, 18, (cc, W, D, s) => { s = s || {}; txt(cc, String(s.v ?? 0), W / 2, D / 2 + 1, 15, { font: 'mono', weight: 700, col: P.ink, align: 'center', base: 'middle' }); }, { ppu: 12, lit: false, state: { v: 0 } }); cf.position.y = 6.1; cf.material.depthWrite = false; clip.add(cf); clip.userData.face = cf; o.add(clip); }
+    return { o, x, z, ring, clip, base: [x, z], top, body };
   });
   // the names at the right edge, their strings to their objects
   U.names = names.map(([nm, oi], i) => {
@@ -167,7 +168,7 @@ function __upd_heap(g, p, ch, x) {
   const hold = C(ch.hold ?? 0), holdRing = Q(W(hold, .3, .5) * (1 - W(hold, .8, 1)));
   if (holdRing > 0) { const seen = new Set(); U.holds.forEach(H => { const add = (oi) => { if (seen.has(oi)) return; seen.add(oi); const O = U.objs[oi]; if (O && O.o.visible) O.ring.material.opacity = Math.max(O.ring.material.opacity, holdRing * .95); U.links.forEach(L => { if (L.a === oi) add(L.b); }); }; add(H.oi); }); }
   U.objs.forEach(O => { O.ring.material.opacity *= .6; });
-  U.objs.forEach(O => { if (O.top) reink(O.top, { t: Math.round(Math.min(1, O.ring.material.opacity / .57) * 10) / 10 }); });
+  U.objs.forEach(O => { const tk = Math.round(Math.min(1, O.ring.material.opacity / .57) * 10) / 10; if (O.top) reink(O.top, { t: tk }); if (O.body && O.body.userData.glow) O.body.userData.glow('#4fd18b', tk * .85); });
   U.holds.forEach(H => { const k = W(hold, 0, .45); H.m.visible = k > 0 && k < 1; if (H.m.visible) { const at = __hpAt(H.line, E(k)); if (at) H.m.position.copy(at).setY(10); } });
   // name strings (each with its object), the cut one sagging and fading
   const nmN = Math.max(0, ch.names ?? 99), cutN = Math.max(0, ch.cut ?? 0);

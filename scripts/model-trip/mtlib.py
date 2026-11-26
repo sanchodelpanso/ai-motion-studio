@@ -377,7 +377,7 @@ def sunlit(cfg):
             pnl.scale = (.35, 1.6, 1)
         m = bpy.data.materials.new(name); m.use_nodes = True
         nt = m.node_tree; nt.nodes.clear()
-        em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = strength; em.inputs["Color"].default_value = lin("#fff4e6")
+        em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = strength; em.inputs["Color"].default_value = lin(cfg.get("softbox_color", "#fff4e6"))   # (a board's own: a cool look's softboxes white)
         out = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], out.inputs["Surface"])
         pnl.data.materials.append(m)
         pnl.visible_camera = False; pnl.visible_shadow = False; pnl.visible_diffuse = False

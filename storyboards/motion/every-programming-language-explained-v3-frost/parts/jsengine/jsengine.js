@@ -96,7 +96,7 @@ function __jeDraw(c, W, H, s) {
     // (review) the request has somewhere to go: the SERVER, top right; it waits there while the runner goes on, the reply
     // comes back from it into the queue
     const out = __jeC(s.out || 0);
-    c.fillStyle = __jeK.DARK; rr(c, SX, SY, 126, 64, 8); c.fill(); txt(c, 'SERVER', SX + 63, SY + 33, 17, { font: 'cond', weight: 800, col: '#2b2e33', align: 'center', base: 'middle', track: .14 });
+    c.fillStyle = __jeK.DARK; rr(c, SX, SY, 126, 64, 8); c.fill(); c.strokeStyle = 'rgba(38,40,44,.3)'; c.lineWidth = 2; rr(c, SX, SY, 126, 64, 8); c.stroke(); txt(c, 'SERVER', SX + 63, SY + 33, 17, { font: 'cond', weight: 800, col: '#2b2e33', align: 'center', base: 'middle', track: .14 });
     if (out > .01) { const eo = __jeE(out), ox = (cx + 40) + (SX + 63 - cx - 40) * eo, oy = (cy - R) + (SY + 32 - cy + R) * eo - 60 * Math.sin(Math.PI * eo), wait = out > .999 && bk < .01;
       c.save(); c.globalAlpha = out > .999 ? (bk > .01 ? 0 : 1) : 1; c.fillStyle = __jeK.CORAL; rr(c, ox - 58, oy - 17, 116, 34, 8); c.fill(); txt(c, 'POST /like', ox, oy + 1, 16, { font: 'mono', weight: 700, col: '#ffffff', align: 'center', base: 'middle' }); c.restore();
       if (wait || out > .5) { c.save(); c.globalAlpha = __jeC((out - .5) * 3) * (1 - bk); /* (review 2026-11-25) two short lines under the SERVER, clear of WAITING TASKS */ txt(c, 'the like is in flight:', SX + 126, SY + 84, 17, { font: 'cond', weight: 800, col: __jeK.CORAL, align: 'right', base: 'middle', track: .04 }); txt(c, 'the runner goes on', SX + 126, SY + 104, 17, { font: 'cond', weight: 800, col: __jeK.CORAL, align: 'right', base: 'middle', track: .04 }); c.restore(); } }

@@ -408,7 +408,7 @@ function update(g, p, ch, x) {
   }
   // (comment 368) while the list runs on past DATA alone, the free rows it has not reached stay empty
   if (!waving && U.freeK !== freeK) { U.freeK = freeK; const t = U.tmp; for (let k = 0; k < 8; k++) for (let j = 0; j < 8; j++) { t.position.set(__mMX(j), 10, __mMZ(4 + k)); t.scale.setScalar(k < freeK ? 1 : 0); t.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, t.matrix); } t.scale.setScalar(1); U.xcells.instanceMatrix.needsUpdate = true; }
-  U.xcells.count = nxE * 8; U.xcells.visible = nxE > 0;
+  U.xcells.count = nxE * 8; U.xcells.visible = nxE > 0; if (U.xshell) { U.xshell.count = U.xcells.count; U.xshell.visible = U.xcells.visible; }
   // (comment 658) the run-on list grows cell by cell: the rows at its front come up one after another along each row, every cell
   // growing into its socket from nothing as the list reaches it; rows behind them are whole
   { const gr = tail > .001 && tail < .999 && !waving && lift < .001 && many < .02, t = U.tmp, dzOf = (k) => 4 + k >= __mINS ? 2 * insK * __mRP : 0;

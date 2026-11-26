@@ -22,8 +22,11 @@ function build(p) {
   const g = new THREE.Group(), U = {};
   U.lanes = [['c-logo-2', 'C', __prK.C, -36], ['python-logo', 'PYTHON', __prK.PY, 36]].map(([lg, name, col, z]) => {
     const o = new THREE.Group(); o.position.z = z; g.add(o);
-    o.add(rbox(__prL, 6, 34, __prK.TRACK, { r: 4, side: __prK.TRACKS }));
-    const bar = rbox(1, 4, 24, col, { r: 1.5 }); bar.position.set(-__prL / 2 + 6, 6, 0); o.add(bar);
+    // (frosted, the creator's comment 1107: "make light like behind muted glass material") each lane is a tube of frosted glass on a
+    // light base, its bar a light inside it (unlit, opaque: the glass blurs it to a glow)
+    o.add(rbox(__prL, 2.4, 34, __prK.TRACK, { r: 4, side: __prK.TRACKS }));
+    const tube = rbox(__prL, 13, 34, '#ffffff', { r: 5, bevel: 1.4 }); tube.material = frostGlass({ trans: .9, rough: .24, thick: 5 }); tube.position.y = 2.2; o.add(tube);
+    const bar = rbox(1, 6.5, 21, col, { r: 1.5 }); bar.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(col), fog: false }); bar.castShadow = false; bar.position.set(-__prL / 2 + 6, 5, 0); o.add(bar);
     // (comment 818) Python's bar has its own materials: it turns from the alarm red to the green of right as np hands the loop to C
     if (name === 'PYTHON') bar.material = (Array.isArray(bar.material) ? bar.material : [bar.material]).map(m => m.clone()), bar.material.length === 1 && (bar.material = bar.material[0]);
     const pr = ink(170, 40, (c, W, H, s) => txt(c, (s?.n ?? 0).toLocaleString('en-US'), 4, H / 2 + 1, 17, { font: 'mono', weight: 700, col: __prK.INK, base: 'middle' }), { ppu: 8, state: { n: 0 } });
@@ -45,7 +48,8 @@ function build(p) {
   const px = __prL / 2 + 290;
   U.steps = [[0, 74, 'python-logo'], [-64, 50, 'javascript-logo'], [64, 34, 'java-logo']].map(([dx, h, lg]) => {
     const o = new THREE.Group(); o.position.set(px + dx, 0, 0); g.add(o);
-    o.add(rbox(62, h, 56, __prK.STEP, { r: 3, side: __prK.STEPS }));
+    // (frosted, the creator's comment 1108: "cubes should be glowing from inside through muted like glass") each step frosted glass lit in its language's colour
+    { const gb = glassBox(62, h, 56, { r: 3, core: .62, tint: .24 }); gb.userData.glow(({ 'python-logo': '#4f93d0', 'javascript-logo': '#f2c230', 'java-logo': '#e9733a' })[lg], .85); o.add(gb); }
     const t = ink(44, 44, (c, W, H) => logo(c, lg, 2, 2, W - 4, H - 4), { ppu: 10, state: 1 }); t.position.y = h + .2; t.material.depthWrite = false; o.add(t);
     return { o, h };
   });

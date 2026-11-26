@@ -36,16 +36,16 @@ function __sDraw(c, W, D, s) {
   s = s || {}; const X = (x) => x + W / 2, Z = (z) => z + D / 2;
   // the printed form: a title, a rule, ruled rows, the row numbers and the squares in pale print
   txt(c, 'CODING SHEET', 14, 22, 12, { font: 'cond', weight: 700, col: P.inkSoft, base: 'middle', track: .22 });
-  c.strokeStyle = '#bdb5a4'; c.lineWidth = 1; c.beginPath(); c.moveTo(10, 33); c.lineTo(W - 10, 33); c.stroke();
+  c.strokeStyle = '#b7bdc5'; c.lineWidth = 1; c.beginPath(); c.moveTo(10, 33); c.lineTo(W - 10, 33); c.stroke();
   for (let i = 0; i < __sN; i++) {
     const y = Z(__sRZ(i)), er = i < 4 ? __sC(((s.erase || 0) - i * .18) / .46) : 0;
     c.strokeStyle = P.paperEdge; c.lineWidth = .9; c.beginPath(); c.moveTo(10, y + 17); c.lineTo(W - 10, y + 17); c.stroke();
-    txt(c, '0x0' + i, X(-95), y + 1, 12, { font: 'mono', weight: 500, col: '#7a7366', align: 'center', base: 'middle' });
+    txt(c, '0x0' + i, X(-95), y + 1, 12, { font: 'mono', weight: 500, col: '#6f757d', align: 'center', base: 'middle' });
     if (er >= .999) continue;
     c.save(); c.globalAlpha = 1 - er;
     for (let j = 0; j < 8; j++) {
       const x = X(__sQX(j));
-      c.strokeStyle = '#9b9384'; c.lineWidth = 1.1; c.beginPath(); c.roundRect(x - 8.5, y - 8.5, 17, 17, 1.5); c.stroke();
+      c.strokeStyle = '#959ba3'; c.lineWidth = 1.1; c.beginPath(); c.roundRect(x - 8.5, y - 8.5, 17, 17, 1.5); c.stroke();
       let a = 0;
       if (i < 4) { const b = __sBITS[i][j] === '1'; a = i === 1 ? (b ? __sC((s.w1 ?? 8) - j) : 0) : b ? 1 : 0; if (i === __sSLIP[0] && j === __sSLIP[1]) a = Math.max(a, s.slipF || 0); }
       else a = __sFREE[i - 4][j] === '1' ? __sC(((s.fill || 0) * 4 - (i - 4)) * 1.6) : 0;

@@ -40,14 +40,14 @@ function __glProgram(c, W, H, s, p) {
   // the grey stretches, as far as the clock has got into them
   for (const [a, b] of gcs) { if (t <= a) continue; const x0 = Math.max(xL - 4, X(a)), x1 = X(Math.min(b, t)); if (x1 < xL - 4) continue;
     c.fillStyle = __glK.GREY; c.beginPath(); c.roundRect(x0, yT - 4, Math.max(2, x1 - x0), yB - yT + 8, 4); c.fill();
-    if (x1 - x0 > 26) txt(c, 'GC', (x0 + x1) / 2, (yT + yB) / 2 + 1, 17, { font: 'cond', weight: 800, col: '#ffffff', align: 'center', base: 'middle', track: .1 });
+    if (x1 - x0 > 26) txt(c, 'GC', (x0 + x1) / 2, (yT + yB) / 2 + 1, 17, { font: 'cond', weight: 800, col: '#2f343a', /* (frosted) dark on the grey, not white */ align: 'center', base: 'middle', track: .1 });
     if (p.gcNote && x1 - x0 <= 26 && a === gcs[0][0]) txt(c, String(p.gcNote), (x0 + x1) / 2, yT - 17, 15, { font: 'cond', weight: 800, col: __glK.INK, align: 'center', base: 'middle', track: .12 });
     // (review 2026-11-25) the label kept on the card: centred over the pause, but never past the lane's ends (it read PROGRAM PAU at the right)
     if (x1 - x0 > 60) { const lw = 158, lcx = Math.min(xR - lw / 2, Math.max(xL + lw / 2, (x0 + x1) / 2)); txt(c, 'PROGRAM PAUSED', lcx, yT - 17, 16, { font: 'cond', weight: 800, col: __glK.INK, align: 'center', base: 'middle', track: .12 }); } }
   // the work: one tick per step of the clock, none while the collector holds it up
   const n = Math.floor(t * __glRATE);
   for (let i = Math.max(0, n - Math.ceil(span * __glRATE) - 1); i <= n; i++) { const u = i / __glRATE; if (inGc(u)) continue; const x = X(u); if (x < xL - 6) continue;
-    const a = __glC((x - xL) / 16) * __glC((xR - x) / __glSP + .15); c.save(); c.globalAlpha = a; c.fillStyle = p.tone === 'grey' ? '#8d9299' : __glK.INK; c.beginPath(); c.roundRect(x - 3, yT, 6, yB - yT, 2); c.fill(); c.restore(); }
+    const a = __glC((x - xL) / 16) * __glC((xR - x) / __glSP + .15); c.save(); c.globalAlpha = a; c.fillStyle = p.tone === 'grey' ? '#8d9299' : '#7f96d6' /* (frosted) the work in the bits' blue, not black */; c.beginPath(); c.roundRect(x - 3, yT, 6, yB - yT, 2); c.fill(); c.restore(); }
   c.restore();
 }
 function __glServer(c, W, H, s, p) {
@@ -55,8 +55,8 @@ function __glServer(c, W, H, s, p) {
   txt(c, String(p.label || 'ONE REQUEST'), 14, (yT + yB) / 2 + 1, 19, { font: 'cond', weight: 800, col: __glK.INK, base: 'middle', track: .06, max: x0 - 20 });
   const net = 40 * ms * __glC(b / .8), work = 2 * ms * __glC((b - .8) / .2);
   c.fillStyle = __glK.NET; c.beginPath(); c.roundRect(x0, yT, Math.max(1, net), yB - yT, 4); c.fill();
-  if (b > .5) { c.save(); c.globalAlpha = __glC((b - .5) / .2); txt(c, 'WAITING ON THE NETWORK: 40 MS', x0 + 12, (yT + yB) / 2 + 1, 18, { font: 'cond', weight: 800, col: P.ink, base: 'middle', track: .06, max: 22 * ms }); c.restore(); }
-  if (work > .5) { c.fillStyle = __glK.INK; c.beginPath(); c.roundRect(x0 + 40 * ms + 1, yT, work, yB - yT, 3); c.fill();
+  if (b > .5) { c.save(); c.globalAlpha = __glC((b - .5) / .2); txt(c, 'WAITING ON THE NETWORK: 40 MS', x0 + 12, (yT + yB) / 2 + 1, 18, { font: 'cond', weight: 800, col: P.ink, base: 'middle', track: .06, max: 37 * ms }); c.restore(); }
+  if (work > .5) { c.fillStyle = '#7f96d6'; c.beginPath(); c.roundRect(x0 + 40 * ms + 1, yT, work, yB - yT, 3); c.fill();
     c.save(); c.globalAlpha = __glC((b - .9) / .1); txt(c, 'WORK 2 MS', xr, yB + 18, 14, { font: 'cond', weight: 800, col: __glK.INK, align: 'right', base: 'middle', track: .08 }); c.restore(); }
   const g = s.g || 0;
   if (g > .01) { const gx = x0 + 30 * ms; c.save(); c.globalAlpha = g; c.fillStyle = '#6f757d'; c.fillRect(gx, yT - 6, Math.max(3, ms), yB - yT + 12);

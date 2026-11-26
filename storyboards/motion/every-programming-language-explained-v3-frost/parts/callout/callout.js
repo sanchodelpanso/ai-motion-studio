@@ -26,7 +26,8 @@ function build(p) {
   const draw = (c, cw, cd, s) => {
     const grey = s && s.grey, ink2 = grey ? P.inkFaint : P.ink;
     // (2026-11-16, param code) a line of code: its own case, in mono
-    const code = !!p.code, F = code ? 'mono' : 'cond', WT = code ? 600 : 500;
+    // (frosted, the creator's label picture "SC 03") every tag's words in mono, regular: names in capitals, code as written
+    const code = !!p.code, F = 'mono', WT = code ? 600 : 500;
     // (comment 613) alt 0 → 1 swaps word for word2 as a tape: the old word slides out below, the new one in from above, the box easing to fit
     const altK = !p.word2 ? 0 : typeof (s && s.alt) === 'number' ? Math.max(0, Math.min(1, s.alt)) : (s && s.alt ? 1 : 0), altE = altK * altK * (3 - 2 * altK), cs = v => code ? v : v.toUpperCase();
     const wdA = cs(word), wdB = p.word2 ? cs(String(p.word2)) : wdA, tape = altK > 0 && altK < 1;
@@ -42,13 +43,17 @@ function build(p) {
     // (creator 991) after: a dimmed continuation after the word, on the same line ("GC (garbage collector)")
     const aft = p.after && !many ? ' ' + cs(String(p.after)) : '', twA = aft ? txt(c, aft, 0, -999, T1, { font: F, weight: WT, col: 'rgba(0,0,0,0)', track: code ? 0 : .02 }) : 0;
     const inner = (hasLogo ? LW : 0) + (id2 ? LW2 + GAP : 0) + (hasLogo && wd ? GAP : 0) + tw + twA;
-    const bw = Math.min(cw - 1, Math.max(H2, inner + 2 * PAD)), x0 = (cw - bw) / 2, y0 = many ? (cd - BH) / 2 - mI * LHn * g0 : (cd - H2) / 2;
-    box.w = bw; box.h = H2;
-    // a text label as the creator's picture draws it (2026-11-14): the look's tagLabel
+    // (frosted) mono runs wider than the old condensed capitals: a tag that would outgrow its canvas is drawn whole, a little
+    // smaller (box and words together, about its middle), never cut and never spilling out of its box
+    const need = Math.max(H2, inner + 2 * PAD), kf = need > cw - 1 ? (cw - 1) / need : 1;
+    if (kf < 1) { c.save(); c.translate(cw / 2, cd / 2); c.scale(kf, kf); c.translate(-cw / 2, -cd / 2); }
+    const bw = need, x0 = (cw - bw) / 2, y0 = many ? (cd - BH) / 2 - mI * LHn * g0 : (cd - H2) / 2;
+    box.w = bw * kf; box.h = H2 * kf;
+    // a text label as the creator's picture draws it: the look's tagLabel
     tagLabel(c, x0, y0, bw, H2, { grey, ref: Math.min(cd - 1, BH) });
     // (creator 2026-11-25) hot 0 → 1: the pill fills coral and its word turns white: the step being said now
     const hot = s && s.hot || 0;
-    if (hot > .01) { c.save(); c.globalAlpha = hot; rr(c, x0, y0, bw, H2, Math.min(Math.min(cd - 1, BH) * .22, bw / 2, H2 / 2)); c.fillStyle = P.signal; c.fill(); c.restore(); }
+    if (hot > .01) { c.save(); c.globalAlpha = hot; tagPath(c, x0, y0, bw, H2, { ref: Math.min(cd - 1, BH) }); c.fillStyle = P.signal; c.fill(); c.restore(); }
     let x = x0 + (bw - inner) / 2;
     // (review, scene 11) crop: only the first part of a wide logo (the Windows panes without the wordmark), so a tag reads like its neighbours: the mark, then the name in capitals
     if (hasLogo) { if (Number(p.crop) > 0) { c.save(); c.beginPath(); c.rect(x, (cd - LH) / 2 - 1, LW, LH + 2); c.clip(); logo(c, id, x, (cd - LH) / 2, LW / Number(p.crop), LH, grey ? P.inkFaint : undefined); c.restore(); } else logo(c, id, x, (cd - LH) / 2, LW, LH, grey ? P.inkFaint : undefined); x += LW + GAP; }
@@ -67,10 +72,11 @@ function build(p) {
     } else if (wd && tape && !sub) { c.save(); c.beginPath(); c.rect(x0 + 1, y0 + 1.5, bw - 2, H2 - 3); c.clip();
       txt(c, wdA, x, cd / 2 + T1 * .04 + H2 * altE, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02 });
       txt(c, wdB, x, cd / 2 + T1 * .04 - H2 * (1 - altE), T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02 }); c.restore();
-    } else if (wd && code && !grey && /^(LOAD|STORE|ADD|SUB|JUMP|MOV)\b/.test(wd)) asmTxt(c, wd, x, sub ? cd / 2 - STEP / 2 + T1 * .04 : cd / 2 + T1 * .04, T1, { weight: WT, base: 'middle', max: cw - 2 * PAD });   // (creator 975) assembly set as an editor sets it
+    } else if (wd && code && !grey && /^(LOAD|STORE|ADD|SUB|JUMP|MOV)\b/.test(wd)) asmTxt(c, wd, x, sub ? cd / 2 - STEP / 2 + T1 * .04 : cd / 2 + T1 * .04, T1, { weight: WT, base: 'middle', max: (cw - 2 * PAD) / kf });   // (creator 975) assembly set as an editor sets it
     else if (wd && aft) { const yy = sub ? cd / 2 - STEP / 2 + T1 * .04 : cd / 2 + T1 * .04, ww = txt(c, wd, x, yy, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02 }); txt(c, aft, x + ww, yy, T1, { font: F, weight: WT, col: P.inkFaint, base: 'middle', track: code ? 0 : .02 }); }
-    else if (wd) txt(c, wd, x, sub ? cd / 2 - STEP / 2 + T1 * .04 : cd / 2 + T1 * .04, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02, max: cw - 2 * PAD });
-    if (sub) txt(c, sub, x, cd / 2 + STEP / 2 + T2 * .04, T2, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02, max: cw - 2 * PAD });
+    else if (wd) txt(c, wd, x, sub ? cd / 2 - STEP / 2 + T1 * .04 : cd / 2 + T1 * .04, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02, max: (cw - 2 * PAD) / kf });
+    if (sub) txt(c, sub, x, cd / 2 + STEP / 2 + T2 * .04, T2, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02, max: (cw - 2 * PAD) / kf });
+    if (kf < 1) c.restore();
   };
   // a tag with a second line has a taller canvas (the line unit stays the d given), so its two full-size lines fit
   const dP = p.sub && !(Number(p.dl) > 0) ? d * 1.6 : d;

@@ -65,7 +65,7 @@ function build(p) {
   U.rows = [0, 1].map(r => {
     const row = new THREE.Group(); g.add(row);
     const pane = rbox(__scPW, 4, __scPD, __scK.PANE, { r: 5, bevel: .6 }); row.add(pane);
-    const cells = [...bits].map((b, j) => { const m = new THREE.Mesh(cellG, mat(b === '1' ? __scK.ON : __scK.OFF)); m.position.set(-__scPW / 2 + 15.5 + 20.1 * j, 4, 0); m.visible = false; row.add(m); return m; });
+    const cells = [...bits].map((b, j) => { const m = glassify(new THREE.Mesh(cellG, mat(b === '1' ? __scK.ON : __scK.OFF))); m.position.set(-__scPW / 2 + 15.5 + 20.1 * j, 4, 0); m.visible = false; row.add(m); return m; });
     return { row, cells, pane };
   });
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });

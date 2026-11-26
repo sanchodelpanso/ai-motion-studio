@@ -15,8 +15,11 @@ function __l2W(v, a, b) { return __l2C((v - a) / (b - a)); }
 function __l2E(k) { const t = __l2C(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function __l2Q(v) { return Math.round(__l2C(v) * 30) / 30; }
 const __l2X0 = -290, __l2X1 = 290, __l2Z = [-70, 70], __l2TX = [-110, 40, 190];
+// (frosted, comments 1100–1108) a step's tile is frosted glass lit from inside in its core's colour, its label and value on top
 function __l2Tile(label, val, col) {
-  return card(108, 36, (c, W, D, s) => { s = s || {}; c.fillStyle = col; c.fillRect(0, 0, 5, D); txt(c, label, 12, D / 2 + 1, 13, { font: 'cond', weight: 800, col: __l2K.SOFT, base: 'middle', track: .14 }); txt(c, String(s.v ?? val), W - 10, D / 2 + 1, 18, { font: 'mono', weight: 700, col: __l2K.INK, align: 'right', base: 'middle' }); }, { t: 2, col: __l2K.TILE, side: __l2K.TILES, r: 4, ppu: 10, state: {} });
+  const o = new THREE.Group(), gb = glassBox(108, 7, 36, { r: 4, core: .62, tint: .26 }); gb.userData.glow(col, .7); o.add(gb);
+  const f = ink(106, 34, (c, W, D, s) => { s = s || {}; c.fillStyle = col; c.fillRect(0, 0, 5, D); txt(c, label, 12, D / 2 + 1, 13, { font: 'cond', weight: 800, col: __l2K.SOFT, base: 'middle', track: .14 }); txt(c, String(s.v ?? val), W - 10, D / 2 + 1, 18, { font: 'mono', weight: 700, col: __l2K.INK, align: 'right', base: 'middle' }); }, { ppu: 10, lit: false, state: {} });
+  f.position.y = 7.1; f.material.depthWrite = false; o.add(f); o.userData.print = f; return o;
 }
 function build(p) {
   const g = new THREE.Group(), U = {}, mode = String(p.mode || 'datarace'), cols = (Array.isArray(p.cols) ? p.cols : [P.signal, P.blue]).map(String), lean = Number(p.lean) || 0;

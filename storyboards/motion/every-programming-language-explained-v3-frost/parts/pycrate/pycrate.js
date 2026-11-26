@@ -89,7 +89,7 @@ function build(p) {
   U.cs = new THREE.Group(); U.cs.position.set(-290, 0, 0); g.add(U.cs);
   U.cs.add(rbox(120, 4, 30, __pcK.PANE, { r: 4 }));
   const cellG = __shared('kcell', () => rbox(14, 4, 14, '#060607', { r: 2, bevel: .6 }).geometry);
-  U.ccells = [0, 1, 2, 3].map(j => { const m = new THREE.Mesh(cellG, mat(j === 0 ? __pcK.ON : __pcK.OFF)); m.position.set(-42 + j * 28, 4, 0); m.scale.set(1.4, 1, 1.4); U.cs.add(m); return m; });
+  U.ccells = [0, 1, 2, 3].map(j => { const m = glassify(new THREE.Mesh(cellG, mat(j === 0 ? __pcK.ON : __pcK.OFF))); m.position.set(-42 + j * 28, 4, 0); m.scale.set(1.4, 1, 1.4); U.cs.add(m); return m; });
   U.cl = ink(140, 30, (c, W, H) => txt(c, 'C · 4 BYTES', W / 2, H / 2 + 1, 15, { font: 'cond', weight: 800, col: __pcK.INK, align: 'center', base: 'middle', track: .1 }), { ppu: 8, state: 1 }); U.cl.position.set(0, .05, 34); U.cl.material.depthWrite = false; U.cs.add(U.cl);
   // Python's crate, right: a box, its lid; the diagram it opens into
   U.cr = new THREE.Group(); U.cr.position.set(-110, 0, 0); g.add(U.cr);

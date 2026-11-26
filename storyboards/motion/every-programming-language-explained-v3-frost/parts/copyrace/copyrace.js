@@ -24,7 +24,7 @@ function __cpCode(line) {
 function build(p) {
   const g = new THREE.Group(), U = {}, R = new THREE.Group(); g.add(R); U.root = R;
   // the one photo stands in the middle of the desk (its pile never moves); its copy builds on its left; the note's lane is on its right
-  const layer = (i) => { const m = new THREE.Group(); m.add(rbox(120, 2.2, 72, i % 2 ? '#b9c6ea' : '#aab9e3', { r: 2 })); if (i === __cpN - 1) { const t = ink(116, 68, __cpThumb, { ppu: 6, state: 1 }); t.position.y = 2.3; t.material.depthWrite = false; m.add(t); } return m; };
+  const layer = (i) => { const m = new THREE.Group(); { const gl = glassBox(120, 2.2, 72, { r: 2, core: .8, bevel: .4 }); gl.userData.glow('#8fa5dd', i % 2 ? .55 : .7); m.add(gl); } /* (frosted) each layer glass lit soft blue */ if (i === __cpN - 1) { const t = ink(116, 68, __cpThumb, { ppu: 6, state: 1 }); t.position.y = 2.3; t.material.depthWrite = false; m.add(t); } return m; };
   U.src = new THREE.Group(); U.src.position.set(__cpX0, 0, 0); R.add(U.src);
   U.layers = [...Array(__cpN)].map((_, i) => { const m = layer(i); m.position.y = i * 2.4; U.src.add(m); return m; });
   // a duplicate of every layer: its own material, so it can fade in as it lifts off the pile's top
@@ -51,7 +51,8 @@ function update(g, p, ch) {
   const moved = a * __cpN, top = (__cpN - 1) * 2.4 + 2.6;
   U.dupes.forEach((m, i) => { const k = __cpE(__cpC(moved - i)), fade = Math.min(1, k / .2); m.visible = k > .001;
     m.position.set(__cpX0 + (__cpX1 - __cpX0) * k, top * (1 - k) + i * 2.4 * k + 12 * Math.sin(Math.PI * k), 0);
-    m.traverse(o => { if (o.isMesh) o.material.opacity = fade; }); });
+    // (frosted) see-through only while fading in: a glass layer's light inside is drawn only while it is opaque
+    m.traverse(o => { if (o.isMesh) { const tr = fade < .999; if (o.material.transparent !== tr) { o.material.transparent = tr; o.material.needsUpdate = true; } o.material.opacity = fade; } }); });
   reink(U.cnt, { n: Math.round(2e6 * a / 1000) * 1000 });
   U.say.visible = a > .01;
 }

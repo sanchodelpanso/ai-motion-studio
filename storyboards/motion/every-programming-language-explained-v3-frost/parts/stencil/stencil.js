@@ -99,7 +99,7 @@ function build(p) {
     const len = m * n * __vtPITCH + (m - 1) * __vtHAIR + 8;
     const pane = rbox(len, 4, 28, __vtK.PANE, { r: 5, bevel: .6 }); pane.position.set(cellx + len / 2, 0, z); g.add(pane);
     const cells = [];
-    for (let e = 0; e < m; e++) { const bits = __vtBits(r, e, n); bits.forEach((b, j) => { const mm = new THREE.Mesh(cellG, mat(b ? __vtK.ON : __vtK.OFF)); mm.position.set(cellx + 4 + __vtPITCH / 2 + (e * n + j) * __vtPITCH + e * __vtHAIR, 4, z); mm.visible = false; mm.userData.e = e; mm.userData.j = e * n + j; g.add(mm); cells.push(mm); }); }
+    for (let e = 0; e < m; e++) { const bits = __vtBits(r, e, n); bits.forEach((b, j) => { const mm = glassify(new THREE.Mesh(cellG, mat(b ? __vtK.ON : __vtK.OFF))); mm.position.set(cellx + 4 + __vtPITCH / 2 + (e * n + j) * __vtPITCH + e * __vtHAIR, 4, z); mm.visible = false; mm.userData.e = e; mm.userData.j = e * n + j; g.add(mm); cells.push(mm); }); }
     return { cells, m, pane, len };
   });
   // the traces: from the card's right edge up into the compiler's bottom edge; from the compiler's ARM exit, a trunk down

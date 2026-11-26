@@ -9,7 +9,7 @@
 //   beside the row; under each video its own four bars, and on score every video's match rises as a bar at the same
 //   instant (taller the closer its bars are to yours), its number under it; the tallest lifts out as UP NEXT.
 const __gfW = 340, __gfD = 176, __gfN = 8;
-const __gfTH = ['#5b7bb2', P.cache, '#3f5d8a', '#9aa6b5', '#4c6e7d', '#6a7fa8', '#58708c', '#8592a3'];
+const __gfTH = ['#8fa5dd', '#c3cde9', '#7f96d6', '#b9c6ea', '#9fb0e0', '#a9b8e2', '#8b9fd8', '#c9d1e8'];   // (frosted) the thumbs in the bits' soft blues
 const __gfCell = (i, taste) => { const x0 = taste ? 64 : 8, gp = taste ? 5 : 6, tw = (__gfW - x0 - 8 - (__gfN - 1) * gp) / __gfN; return { x: x0 + i * (tw + gp), y: 100, w: tw, h: 66 }; };
 const __gfYou = [.9, .2, .75, .4], __gfFeat = [[.5, .6, .3, .2], [.1, .9, .1, .6], [.9, .15, .8, .35], [.2, .5, .5, .1], [.7, .4, .4, .5], [.3, .8, .2, .2], [.6, .1, .7, .6], [.05, .7, .05, .9]];
 function __gfBars(c, x, y, w, h, vals, col) { const n = vals.length, bw = w / n; c.fillStyle = 'rgba(38,40,44,.12)'; for (let i = 0; i < n; i++) c.fillRect(x + i * bw + bw * .15, y, bw * .7, h); c.fillStyle = col; for (let i = 0; i < n; i++) { const bh = h * vals[i]; c.fillRect(x + i * bw + bw * .15, y + h - bh, bw * .7, bh); } }
@@ -34,7 +34,7 @@ function __gtDraw(c, cw, cd, s, U) {
     if ((i + k * cols) / (cols * rows) > s.fill) continue;
     const x = 16 + i * tw, y = 30 + k * th;
     c.fillStyle = '#d3d7dd'; rr(c, x + 1, y + 1, tw - 2, th - 2, 1.6); c.fill();
-    for (let a = 0; a < 5; a++) for (let b = 0; b < 3; b++) { const cx = x + 2.6 + a * (tw - 4) / 5, cy = y + 2.6 + b * (th - 4) / 3, cw2 = (tw - 4) / 5 - 1, ch2 = (th - 4) / 3 - 1; c.fillStyle = P.xline; c.fillRect(cx, cy, cw2, ch2);
+    for (let a = 0; a < 5; a++) for (let b = 0; b < 3; b++) { const cx = x + 2.6 + a * (tw - 4) / 5, cy = y + 2.6 + b * (th - 4) / 3, cw2 = (tw - 4) / 5 - 1, ch2 = (th - 4) / 3 - 1; c.fillStyle = '#eef0f3'; c.fillRect(cx, cy, cw2, ch2);
       if (s.fire) { const f = .55 + .45 * Math.sin(s.t * 5.5 + i * 1.7 + k * 2.3 + a * .9 + b * 1.3); c.save(); c.globalAlpha = f;
         c.fillStyle = 'rgba(255,106,61,.35)'; c.fillRect(cx - .3, cy - .3, cw2 + .6, ch2 + .6); c.fillStyle = P.signal; c.fillRect(cx + cw2 * .25, cy + ch2 * .25, cw2 * .5, ch2 * .5); c.restore(); } }
   }
@@ -54,7 +54,7 @@ function __gtDraw(c, cw, cd, s, U) {
     if (s.pulse > 0 && s.pulse < 1) { const y = 80 + (168 - 80) * s.pulse, x = q.x + q.w / 2; c.fillStyle = 'rgba(255,106,61,.3)'; c.beginPath(); c.arc(x, y, 4.2, 0, 7); c.fill(); c.fillStyle = P.signal; c.beginPath(); c.arc(x, y, 2.2, 0, 7); c.fill(); }
   }
   // zone 4: UP NEXT, the slot the best one lands in
-  __gtZone(c, 72, 246, 280, 54); txt(c, 'UP NEXT', 84, 273, 13, { font: 'cond', weight: 800, col: s.landed ? P.ink : P.inkFaint, base: 'middle', track: .1 });
+  __gtZone(c, 72, 246, 280, 54); txt(c, 'UP NEXT', 84, 273, 13, { font: 'cond', weight: 800, col: s.landed ? P.ink : '#7d848d', base: 'middle', track: .1 });
   c.save(); c.setLineDash([2.5, 2]); c.strokeStyle = 'rgba(38,40,44,.55)'; c.lineWidth = 1; rr(c, __gtSlot[0] - 25, __gtSlot[1] - 23, 50, 46, 3); c.stroke(); c.restore();
 }
 function __gfPolyAt(pts, d) { for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d <= L || i === pts.length - 2) { const k = L ? Math.max(0, Math.min(1, d / L)) : 0; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; } d -= L; } return pts[0]; }
@@ -73,7 +73,7 @@ function build(p) {
       const x = 8 + i * tw, y = 28 + k * th;
       // (comment 544) each tile a small dark GPU package; working, its dark cores light coral from inside (a coral core, a soft halo)
       c.fillStyle = '#d3d7dd'; rr(c, x + 1, y + 1, tw - 2, th - 2, 1.6); c.fill();
-      for (let a = 0; a < 5; a++) for (let b = 0; b < 3; b++) { const cx = x + 2.6 + a * (tw - 4) / 5, cy = y + 2.6 + b * (th - 4) / 3, cw2 = (tw - 4) / 5 - 1, ch2 = (th - 4) / 3 - 1; c.fillStyle = P.xline; c.fillRect(cx, cy, cw2, ch2);
+      for (let a = 0; a < 5; a++) for (let b = 0; b < 3; b++) { const cx = x + 2.6 + a * (tw - 4) / 5, cy = y + 2.6 + b * (th - 4) / 3, cw2 = (tw - 4) / 5 - 1, ch2 = (th - 4) / 3 - 1; c.fillStyle = '#eef0f3'; c.fillRect(cx, cy, cw2, ch2);
         if (s.fire) { c.fillStyle = 'rgba(255,106,61,.35)'; c.fillRect(cx - .3, cy - .3, cw2 + .6, ch2 + .6); c.fillStyle = P.signal; c.fillRect(cx + cw2 * .25, cy + ch2 * .25, cw2 * .5, ch2 * .5); } }
     }
     c.strokeStyle = 'rgba(38,40,44,.25)'; c.lineWidth = .6; c.beginPath(); c.moveTo(8, 82); c.lineTo(cw - 8, 82); c.stroke();

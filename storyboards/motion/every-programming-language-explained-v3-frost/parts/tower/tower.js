@@ -144,7 +144,8 @@ function build(p) {
   // the GPU: a tall slate-blue tower at the far end, a column of vents and its name standing on its face
   const gpu = new THREE.Group(); gpu.position.set(0, 4, -114); g.add(gpu);
   const gb = new THREE.Group(); gpu.add(gb);
-  { const gbody = rbox(46, 92, 26, '#b9c6ea', { r: 2, bevel: .6, side: '#a9b8e2' }) /* (frosted) the GPU tower periwinkle at rest too, not navy */; gb.add(gbody); U.gpuMats = (Array.isArray(gbody.material) ? gbody.material : [gbody.material]).map(m => { const c = m.clone(); return c; }); gbody.material = Array.isArray(gbody.material) ? U.gpuMats : U.gpuMats[0]; U.gpuBase = U.gpuMats.map(m => m.color.clone()); }
+  // (frosted, comments 1100–1108) the GPU tower is frosted glass with a cool blue light inside, brighter as it works (gpulit)
+  { const gbody = glassBox(46, 92, 26, { r: 2, core: .7, tint: .26 }); gbody.userData.glow('#8fa5dd', .7); gb.add(gbody); U.gpuGlass = gbody; U.gpuMats = []; U.gpuBase = []; }
   U.gpuLamp = new THREE.PointLight('#9fc4ff', 0, 160, 2); U.gpuLamp.castShadow = false; U.gpuLamp.position.set(40, 60, 0); gb.add(U.gpuLamp);
   // (review 461) one opaque satin slate-blue body, its vents running its full height
   for (let i = 0; i < 8; i++) { const v = box(.6, 6, 14, '#8496c8'); v.position.set(23.1, 9 + i * 10.4, -3); gb.add(v); }
@@ -240,7 +241,7 @@ function __upd0(g, p, ch, x) {
   const gk = Math.max(0, Math.min(1, ch.gpu ?? 1)); U.gpu.visible = gk > .001; U.gpu.scale.y = Math.max(.001, ease(gk));
   // (chapter 9) gpulit 0 → 1: the GPU takes a faint cool light (its face lightens, a soft lamp beside it)
   const gl = Math.max(0, Math.min(1, ch.gpulit ?? 0)), lc = new THREE.Color('#dce9ff');
-  U.gpuMats.forEach((m, i) => { m.color.copy(U.gpuBase[i]).lerp(lc, Math.round(gl * .55 * 24) / 24); if (m.emissive) m.emissive.set('#3a5a8c').multiplyScalar(gl * .35); }); U.gpuLamp.intensity = (TUNE.lampIm ?? 1300) * .35 * gl;
+  if (U.gpuGlass) U.gpuGlass.userData.glow(gl > .01 ? '#7d9cf0' : '#8fa5dd', .7 + .3 * Math.round(gl * 24) / 24); void lc; U.gpuLamp.intensity = (TUNE.lampIm ?? 1300) * .35 * gl;
 }
 
 // (comment 958) rest 0 → 1: every floor and the board turn see-through, the GPU stays solid; after the tower's own update, which sets its materials

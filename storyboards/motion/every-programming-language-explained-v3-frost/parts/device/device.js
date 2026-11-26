@@ -118,9 +118,9 @@ function build(p) {
     // (comment 493) segments: video tiles travelling from the server to the screen (no line: creator, 2026-11-23)
     const bw = dots ? 24 : 34, bh = dots ? 13 : 21, bd = dots ? 14 : 5, gap = dots ? 40 : 46, n = Math.ceil(W / gap) + 1;
     if (!dots) { U.screen.visible = false; } // (creator, 2026-11-23: no teal line anywhere in the video) the tiles travel with no line under them
-    const face = dots ? null : (c, w, h) => { const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, P.siliconSide); gr.addColorStop(1, P.ink); c.fillStyle = gr; rr(c, 0, 0, w, h, 2); c.fill(); c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.moveTo(w * .4, h * .26); c.lineTo(w * .4, h * .74); c.lineTo(w * .64, h * .5); c.closePath(); c.fill(); };
+    const face = dots ? null : (c, w, h) => { const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, 'rgba(196,206,236,.55)'); gr.addColorStop(1, 'rgba(127,150,214,.7)'); /* (frosted) a soft blue thumb over the lit glass */ c.fillStyle = gr; rr(c, 0, 0, w, h, 2); c.fill(); c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.moveTo(w * .4, h * .26); c.lineTo(w * .4, h * .74); c.lineTo(w * .64, h * .5); c.closePath(); c.fill(); };
     const face0 = (c, w, h) => { c.fillStyle = P.crease; c.beginPath(); c.moveTo(w * .36, h * .24); c.lineTo(w * .36, h * .76); c.lineTo(w * .66, h * .5); c.closePath(); c.fill(); };
-    U.segs = []; for (let i = 0; i < n; i++) { const q = new THREE.Group(); if (dots) { const m = new THREE.Mesh(__shared('dvDot', () => new THREE.SphereGeometry(6, 14, 10)), mat(P.ink)); m.position.y = 6; q.add(m); } else { const b = rbox(bw, bh, bd, P.ink, { r: 3, bevel: .6, side: P.board }); q.add(b); const f = ink(bw - 4, bh - 3, face || face0, { ppu: 10 }); f.rotation.x = Math.PI / 2; f.position.set(0, bh / 2, bd / 2 + .05); q.add(f); } q.traverse(o => { if (o.isMesh && !o.userData.flat) o.castShadow = true; }); body.add(q); U.segs.push(q); }
+    U.segs = []; for (let i = 0; i < n; i++) { const q = new THREE.Group(); if (dots) { const m = new THREE.Mesh(__shared('dvDot', () => new THREE.SphereGeometry(6, 14, 10)), mat('#7f96d6')); m.position.y = 6; q.add(m); } else { const b = glassBox(bw, bh, bd, { r: 3, core: .62 }); b.userData.glow('#8fa5dd', .8); q.add(b); /* (frosted, comments 1100–1103) a video tile is glass lit from inside */ const f = ink(bw - 4, bh - 3, face || face0, { ppu: 10 }); f.rotation.x = Math.PI / 2; f.position.set(0, bh / 2, bd / 2 + .05); q.add(f); } q.traverse(o => { if (o.isMesh && !o.userData.flat) o.castShadow = true; }); body.add(q); U.segs.push(q); }
     U.lane = { W, gap, n, bw };
     g.userData = U; return g;
   }
@@ -145,7 +145,9 @@ function build(p) {
   }
   // (rbox stands on y 0: turned upright about x it lies between z 0 and T, spanning y ±(H+8)/2 about its place)
   const shell = rbox(W + 8, T, H + 8, __dvK.BODY, { r: 7, bevel: 1.8, side: __dvK.SIDE }); shell.rotation.x = Math.PI / 2; shell.position.set(0, (H + 8) / 2, -T / 2); lid.add(shell);
-  const bez = box(W + 2, H + 2, .6, __dvK.BEZEL); bez.position.set(0, (H + 8) / 2 - (H + 2) / 2, T / 2 + .3); lid.add(bez);
+  // (creator 1102, "fix bevels") the screen's border has the frame's rounded corners (its own radius the frame's less the rim), so
+  // no square black corner pokes out past the frame's rounded one
+  const bez = rbox(W + 2, .6, H + 2, __dvK.BEZEL, { r: 4, bevel: .15 }); bez.rotation.x = Math.PI / 2; bez.position.set(0, (H + 8) / 2, T / 2 + .02); lid.add(bez);
   U.screen = ink(W - 2, H - 2, draw, { ppu: 10, lit: false, state: {} }); U.screen.rotation.x = Math.PI / 2; U.screen.position.set(0, (H + 8) / 2, T / 2 + .95); lid.add(U.screen);
   U.glowM = new THREE.Mesh(new THREE.PlaneGeometry(W + 30, H + 30), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signalSoft), transparent: true, opacity: 0, depthWrite: false })); U.glowM.position.set(0, (H + 8) / 2, -T / 2 - .5); U.glowM.userData.flat = true; U.glowM.visible = false; lid.add(U.glowM);
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });

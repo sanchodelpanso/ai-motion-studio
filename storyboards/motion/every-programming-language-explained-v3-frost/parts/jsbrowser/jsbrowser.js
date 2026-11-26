@@ -97,12 +97,13 @@ function build(p) {
   // (creator, 2026-11-19 "this block with black blue boxes does not fit in this explanation") shipText: the shipped app is a
   // dark slip that says what it is (MACHINE CODE), the same shape as the page's text slip that rides this line later
   // (creator 1024) shipCubes: what ships is machine code itself: eight cubes, cobalt for a 1 and black for a 0, riding the radio
-  if (p.shipCubes) { [...'10110010'].forEach((b, j) => { const m = rbox(16, 16, 16, b === '1' ? __jbK.ON : '#17181b', { r: 2.5, bevel: .8 }); m.position.set(-3.5 * 20 + j * 20, 0, 0); U.strip.add(m); }); }
+  // (frosted, the creator's comments 1101, 1103) every cube is frosted glass lit from inside (the look's glassBox): a 1 cobalt, a 0 at rest
+  if (p.shipCubes) { [...'10110010'].forEach((b, j) => { const m = glassBox(16, 16, 16, { r: 2.5, core: .6 }); m.userData.glow(__jbK.ON, b === '1' ? .95 : 0); m.position.set(-3.5 * 20 + j * 20, 0, 0); U.strip.add(m); }); }
   else if (p.shipText) { const st = String(p.shipText), sw = Math.max(120, st.length * 10 + 24);
-    U.strip.add(rbox(sw, 2.4, 30, P.ink, { r: 3, side: P.board }));
-    const sp3 = ink(sw - 6, 26, (c, W, H) => txt(c, st, W / 2, H / 2 + 1, 13, { font: 'mono', weight: 700, col: P.card, align: 'center', base: 'middle' }), { ppu: 10, state: 1 }); sp3.position.y = 2.5; sp3.material.depthWrite = false; sp3.userData.flat = true; U.strip.add(sp3); }
+    U.strip.add(rbox(sw, 2.4, 30, '#eceef1', { r: 3, side: '#cfd4da' }));   // (frosted) a light carrier, dark words
+    const sp3 = ink(sw - 6, 26, (c, W, H) => txt(c, st, W / 2, H / 2 + 1, 13, { font: 'mono', weight: 700, col: P.ink, align: 'center', base: 'middle' }), { ppu: 10, state: 1 }); sp3.position.y = 2.5; sp3.material.depthWrite = false; sp3.userData.flat = true; U.strip.add(sp3); }
   else { const car = rbox(8 * 17 + 8, 3, 24, P.caseSide, { r: 3, bevel: .6 }); U.strip.add(car);
-    [...'10110010'].forEach((b, j) => { const m = new THREE.Mesh(cellG, mat(b === '1' ? __jbK.ON : __jbK.OFF)); m.position.set(-3.5 * 17 + j * 17, 3, 0); U.strip.add(m); }); }
+    [...'10110010'].forEach((b, j) => { const m = glassify(new THREE.Mesh(cellG, mat(b === '1' ? __jbK.ON : __jbK.OFF))); m.position.set(-3.5 * 17 + j * 17, 3, 0); U.strip.add(m); }); }
   U.riders = [];
   U.tiles = [0, 1, 2].map(() => { const m = rbox(18, 6, 18, __jbK.TILE, { r: 2, side: __jbK.TILES }); m.visible = false; g.add(m); return m; });
   U.slip = new THREE.Group(); U.slip.visible = false; g.add(U.slip);
@@ -116,7 +117,7 @@ function build(p) {
     U.slip2 = new THREE.Group(); U.slip2.visible = false; g.add(U.slip2);
     // (creator 1025) jsCube: the script that ships is a warm yellow cube with JS on its front face, not a card
     // (creator 1077: "don't scale cube that large") cubeSize: the cube's edge (44 before); its faces' JS scale with it
-    if (p.jsCube) { const CS = Number(p.cubeSize) || 44, cs = CS / 44; U.slip2.userData.cs = cs; const cb = rbox(44, 44, 44, '#f2cc4a', { r: 4, bevel: 1.2, side: '#d9ae2c' }); cb.position.y = 0; U.slip2.add(cb);
+    if (p.jsCube) { const CS = Number(p.cubeSize) || 44, cs = CS / 44; U.slip2.userData.cs = cs; const cb = glassBox(44, 44, 44, { r: 4, core: .62, tint: .3 }); cb.userData.glow('#ffc21a', .95); cb.position.y = 0; U.slip2.add(cb);   // (creator 1101) frosted glass, a yellow light inside
       for (const [ry, ox, oz] of [[0, 0, 22.3], [Math.PI / 2, 22.3, 0]]) { const fc = ink(40, 40, (c, W, H) => txt(c, 'JS', W - 5, H - 6, 20, { font: 'sans', weight: 800, col: P.ink, align: 'right', base: 'alphabetic' }), { ppu: 10, state: 1 }); fc.rotation.order = 'YXZ'; fc.rotation.y = ry; fc.rotation.x = Math.PI / 2; fc.position.set(ox, 22, oz); fc.material.depthWrite = false; fc.userData.flat = true; U.slip2.add(fc); }
       const top = ink(40, 40, (c, W, H) => txt(c, 'JS', W / 2, H / 2 + 1, 20, { font: 'sans', weight: 800, col: P.ink, align: 'center', base: 'middle' }), { ppu: 10, state: 1 }); top.position.y = 44.1; top.material.depthWrite = false; top.userData.flat = true; U.slip2.add(top); }
     else U.slip2.add(rbox(sw, 2, 30, P.crease, { r: 3, side: P.paperEdge }));
@@ -126,8 +127,8 @@ function build(p) {
   // 'js' warm yellow script; flow 0 → 1 sends them
   U.stream = [];
   { const N = Math.round(Number(p.stream) || 0), sz = Number(p.streamSize) || 9, js = String(p.streamKind || 'mc') === 'js', bits = '1011001011010110';
-    for (let i = 0; i < N; i++) { const col = js ? (i % 3 ? '#f2cc4a' : '#e8bd35') : (bits[i % bits.length] === '1' ? __jbK.ON : '#17181b');
-      const m = rbox(sz, sz, sz, col, { r: sz * .16, bevel: sz * .05, side: js ? '#d9ae2c' : undefined }); m.visible = false; m.castShadow = true; g.add(m);
+    for (let i = 0; i < N; i++) { const one = js || bits[i % bits.length] === '1';
+      const m = glassBox(sz, sz, sz, { r: sz * .16, bevel: sz * .05, core: .6 }); m.userData.glow(js ? '#ffc21a' : __jbK.ON, one ? .95 : 0); m.visible = false; g.add(m);
       const h = Math.sin(i * 12.9898 + 4.1) * 43758.5453, r = h - Math.floor(h); U.stream.push({ m, side: (r - .5) * 2, spin: (i % 2 ? 1 : -1) * (.6 + r) }); } }
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
   sp.castShadow = false;

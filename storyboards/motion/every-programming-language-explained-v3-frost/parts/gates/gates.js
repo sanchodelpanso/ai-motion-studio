@@ -102,8 +102,10 @@ function build(p) {
     t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
     // gold fingers along the tier's near edge, as on a memory stick
     const fg = pcbFingers(x1 - x0 - 10, Math.round((x1 - x0 - 10) / 4.2), 5.6, .35); fg.position.set(0, h, __gW / 2 - 4.4); t.add(fg);
-    // (frosted) a slab of milky acrylic over the tier: the traces and the small parts glow through it, the gates and chips stand out of it
-    const cv = frostCover(x1 - x0 - 1.2, 3.8, __gW - 7.6, { r: 3 }); cv.position.set(0, h + .02, -3.2); t.add(cv); (U.covers = U.covers || []).push(cv);
+    // (frosted, the creator 2026-11-26: "it should not be cover on alu, but rather under surface few components like on ref 2") no lid:
+    // the tier's own surface is frosted, and a few parts (white blocks, warm lights, a trace or two) lie just under it, softened
+    t.children[0].material = [__shared('gTierTop', () => frostGlass({ trans: .82, rough: .44, thick: 8 })), pcbSide(h)];
+    { const inn = innards(x1 - x0 - 12, __gW - 18, { seed: 41 + i * 7, die: [0, 0], blocks: i === 1 ? 3 : 4, traces: 4, lights: 4, unit: 9, h: 1.2, floor: '#e3e6ea', dotR: 1.9 }); inn.position.set(0, h - 6.6, -2); t.add(inn); }
   }
   // the switches (comment 217): a glass container on a charcoal plinth, its core coral and glowing when on, cobalt when
   // off; ON or OFF printed on the plinth's face toward the flow
@@ -111,7 +113,7 @@ function build(p) {
   const glassG = __shared('gGlass', () => new THREE.CylinderGeometry(4.7, 4.7, 10, 32).translate(0, 5, 0));
   const coreG = __shared('gCore', () => new THREE.CylinderGeometry(3.5, 3.5, 7.6, 28).translate(0, 3.8, 0));
   for (let i = 0; i < 8; i++) {
-    const s = new THREE.Group(); s.position.set(__gSWX, 30 + 3.84, __gSwZ(i)); g.add(s); // (frosted) the switches stand on the frosted cover
+    const s = new THREE.Group(); s.position.set(__gSWX, 30, __gSwZ(i)); g.add(s);
     const plinth = rbox(11.5, 2.6, 12, '#eef0f3', { r: 1.2, bevel: .4, side: '#d5dae0' }); s.add(plinth); /* (frosted) a white key standing out of the frosted cover */ // (comment 292: near black, so the glass over it shows black, not a grey body)
     const glass = new THREE.Mesh(glassG, __gGlassM()); glass.position.y = 2.6; glass.userData.flat = true; glass.renderOrder = 5; s.add(glass);
     // (comment 292) clear glass: barely a body, the black board through it; a bright rim on its top edge and one
@@ -161,13 +163,13 @@ function build(p) {
   const disp = new THREE.Group(); disp.position.set(__gDISP, 12, 0); g.add(disp);
   disp.add(rbox(12, 26, 112, '#eef0f3', { r: 1.8, bevel: .7, side: '#e6e9ec' })); // (frosted) a white housing, the display a dark window in it
   const screen = __gFace(104, 20, (c, w, h, s) => {
-    c.fillStyle = P.boardSide; rr(c, 0, 0, w, h, 1.6); c.fill();
+    c.fillStyle = '#30353c'; rr(c, 0, 0, w, h, 1.6); c.fill();   // (frosted) smoked grey glass, as the creator's board picture's displays
     // (review 456) unlit: smoky grey etched in the glass, never a dull red; (review 644) it lights as the value lands, k 0 → 1
     const rk = s && s.v >= 0 ? (s.k ?? 1) : 0;
-    txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: '#8a9098', base: 'middle', track: .12 });
+    txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: '#aeb4bc', base: 'middle', track: .12 });
     if (rk > 0) { c.save(); c.globalAlpha = rk; txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: '#ff7b4f', base: 'middle', track: .12 }); c.restore(); }
     // the digits' recess: the unlit segments faint, the value bright
-    c.fillStyle = '#0d0e0f'; rr(c, w - 44, 2.5, 40, h - 5, 1.2); c.fill();
+    c.fillStyle = '#1f2328'; rr(c, w - 44, 2.5, 40, h - 5, 1.2); c.fill();
     // (comment 362) unlit, the recess is blank dark glass: no faint 88 to misread as a result
     if (rk > 0) { c.save(); c.globalAlpha = rk; txt(c, String(s.v), w - 6, h / 2 + .6, 15, { font: 'mono', weight: 500, col: P.signal, align: 'right', base: 'middle' }); c.restore(); }
   }, { v: -1 });
@@ -240,7 +242,7 @@ function build(p) {
     U.lit.push(hot);
     U.routes.push(pts);
     // (frosted, the creator's board picture) a small glowing node at each bend of a trace, bright through the frosted cover
-    pts.slice(1, -1).forEach(([x, z]) => { const d = new THREE.Mesh(__shared('gNode', () => new THREE.CylinderGeometry(1.25, 1.25, .34, 18).translate(0, .17, 0)), __shared('gNodeM', () => new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb884'), fog: false }))); d.position.set(x, __gTop(x) + .5, z); d.castShadow = false; d.userData.flat = true; g.add(d); });
+    pts.slice(1, -1).forEach(([x, z]) => { const d = new THREE.Mesh(__shared('gNode', () => new THREE.CylinderGeometry(1.25, 1.25, .34, 18).translate(0, .17, 0)), __shared('gNodeM', () => new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb884'), fog: false }))); d.position.set(x, __gTop(x) - 1.7, z); d.castShadow = false; d.userData.flat = true; g.add(d); });   // (under the frosted surface: a soft warm light at each bend)
   };
   for (let i = 0; i < 8; i++) {
     const [, gx, gz] = __gGATES[i >> 1], z = __gSwZ(i), zt = gz + (i % 2 ? 3 : -3);
@@ -284,7 +286,7 @@ function build(p) {
     return false;
   };
   __gTIERS.forEach(([x0, x1, h], i) => {
-    const parts = pcbParts(x1 - x0 - 4, __gW - 4, 3.2, 31 + i, (x, z) => !near(x + (x0 + x1) / 2, z, 2.2), 70);
+    const parts = pcbParts(x1 - x0 - 4, __gW - 4, 3.2, 31 + i, (x, z) => !near(x + (x0 + x1) / 2, z, 2.2), 44);
     parts.position.set((x0 + x1) / 2, h, 0); g.add(parts); U.tierParts = (U.tierParts || []).concat([parts]);
   });
   // (review 646) the two lamps that flip are marked as the cause: a thin light ring at the base and at the rim of each

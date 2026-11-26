@@ -82,7 +82,7 @@ function build(p) {
     const pk = {}; for (const q of pockets) pk[q.key] = pocketInk(panel, q, __bcTape, { gap: 3 });
     const top = ink(__bcPW - 4, __bcPD - 4, __bcRunTop(__bcCHIP[r].name), { ppu: 8, lit: false, state: {} }); top.position.y = 8 + 10 + .2; top.material.depthWrite = false; body.add(top);
     const cellG = __shared('kcell', () => rbox(14, 4, 14, '#060607', { r: 2, bevel: .6 }).geometry);
-    const cells = [...__bcCHIP[r].bits].map((b, j) => { const m = new THREE.Mesh(cellG, mat(b === '1' ? __bcK.ON : __bcK.OFF)); m.position.set(-__bcPW / 2 + 22 + j * 18, 18.4, -__bcPD / 2 + 2 + 89); m.visible = false; body.add(m); return m; });
+    const cells = [...__bcCHIP[r].bits].map((b, j) => { const m = glassify(new THREE.Mesh(cellG, mat(b === '1' ? __bcK.ON : __bcK.OFF))); m.position.set(-__bcPW / 2 + 22 + j * 18, 18.4, -__bcPD / 2 + 2 + 89); m.visible = false; body.add(m); return m; });
     // (chapter 6) off: a dark strike laid across the board, its panel dimmed
     const strike = rbox(__bcRW + 40, 3, 16, P.board, { r: 1.5, side: P.boardSide }); strike.position.set(0, 21, 0); strike.rotation.y = -.42; strike.visible = false; body.add(strike);
     return { R, body, pk, top, cells, strike };

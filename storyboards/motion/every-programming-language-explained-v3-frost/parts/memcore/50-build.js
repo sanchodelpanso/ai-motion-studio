@@ -114,7 +114,7 @@ function build(p) {
     if (i >= 4 && i < 12) { U.mcells.push(null); continue; }
     const row = [];
     for (let j = 0; j < 8; j++) {
-      const m = new THREE.Mesh(__mCell(), mat(K.OFF));
+      const m = glassify(new THREE.Mesh(__mCell(), mat(K.OFF)));
       if (i < 4) { m.position.set(__mMX(j) - mx, 10, __mMZ(i) - mz); mem.add(m); }
       else { m.position.set(__mMX(j) - mx, 10, __mMZ(i) - __mZD - __mBD / 2); data.add(m); }
       row.push(m);
@@ -124,14 +124,14 @@ function build(p) {
   // ── chapter 3, scene 12: C's scratchpad and lockers on the same memory ──
   // the scratchpad's cells: the free rows 0x04–0x0B, written by a running function, each cell in its own socket
   U.scells = [];
-  for (let i = 4; i < 12; i++) { const row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mMX(j) - mx, 10, __mMZ(i) - mz); m.visible = false; mem.add(m); row.push(m); } U.scells.push(row); }
+  for (let i = 4; i < 12; i++) { const row = []; for (let j = 0; j < 8; j++) { const m = glassify(new THREE.Mesh(__mCell(), mat(K.OFF))); m.position.set(__mMX(j) - mx, 10, __mMZ(i) - mz); m.visible = false; mem.add(m); row.push(m); } U.scells.push(row); }
   // the lockers: past DATA the plate runs on (lock), growing out of DATA's near edge and pushing the foot along, as the
   // list did in scene 8: rows 0x10, 0x11, a fold, rows 0x406 … 0x40C, its print revealed row by row as the plate passes
   { const lkG = new THREE.Group(); lkG.position.set(0, 0, __mZD + __mBD - mz); lkG.visible = false; mem.add(lkG); U.lkG = lkG;
     U.lkBlk = __mBlock(mw, 10, 1, K.MEM, K.MEMS, false, false); U.lkBlk.material = [pcbSide(1), pcbTop(240, mw, __mLKD)]; lkG.add(U.lkBlk);
     U.lktop = ink(mw - 4, __mLKD, __mLockDraw, { ppu: 8, lit: false, state: null }); U.lktop.position.set(0, 10.2, __mLKD / 2); U.lktop.material.depthWrite = false; lkG.add(U.lktop);
-    U.jkCells = __mJK.map(([k]) => { const row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mMX(j) - mx, 10, __mLKZ(k)); m.visible = false; lkG.add(m); row.push(m); } return row; });
-    U.lkCells = [0, 1, 2, 3].map(r => { const row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mMX(j) - mx, 10, __mLKZ(__mLK0 + r)); m.visible = false; lkG.add(m); row.push(m); } return row; }); }
+    U.jkCells = __mJK.map(([k]) => { const row = []; for (let j = 0; j < 8; j++) { const m = glassify(new THREE.Mesh(__mCell(), mat(K.OFF))); m.position.set(__mMX(j) - mx, 10, __mLKZ(k)); m.visible = false; lkG.add(m); row.push(m); } return row; });
+    U.lkCells = [0, 1, 2, 3].map(r => { const row = []; for (let j = 0; j < 8; j++) { const m = glassify(new THREE.Mesh(__mCell(), mat(K.OFF))); m.position.set(__mMX(j) - mx, 10, __mLKZ(__mLK0 + r)); m.visible = false; lkG.add(m); row.push(m); } return row; }); }
   const ring28 = (col) => ink(28, 28, (c, W, H) => { c.strokeStyle = col; c.lineWidth = 2.6; c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 4); c.stroke(); }, { ppu: 10, lit: false, state: 1 });
   // the two cells about to change, ringed thin (zoneRing)
   const ringThin = () => ink(28, 28, (c, W, H) => zoneRing(c, 2, 2, W - 4, H - 4, 4), { ppu: 10, lit: false, state: 1 });
@@ -144,18 +144,26 @@ function build(p) {
   U.xband2 = __mBlock(mw, 10, 1, K.BAND, K.CHS, false, false); U.xband2.material = [pcbSide(1), pcbTop(240, mw, 300)]; U.xband2.visible = false; g.add(U.xband2);
   // (a take that makes the bits glow, TUNE.glowBlue: the list's blue cells glow too, from their own instance colour, and
   // its off cells take the take's colour swap like the rows' cells)
-  let xm = mat(P.crease);
-  if (TUNE.glowBlue) { const gk = TUNE.hotGlow ?? .45; xm = xm.clone(); xm.userData.glowBlue = gk;
+  // (frosted, the creator's comments 1100–1108: every coloured cube glass lit from inside) the list's cells too: a core per cell
+  // (lit pale, glowing in a strong colour) inside a frosted shell drawn from the same matrices
+  let xm = new THREE.MeshStandardMaterial({ roughness: .6, metalness: 0 });
+  xm.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\n { float mx = max(vColor.r, max(vColor.g, vColor.b)), mn = min(vColor.r, min(vColor.g, vColor.b)); if (mx - mn > .12) totalEmissiveRadiance += vColor.rgb * .95; }\n#endif'); };
+  xm.customProgramCacheKey = () => 'xcellsCore';
+  if (false) { const gk = TUNE.hotGlow ?? .45; xm = xm.clone(); xm.userData.glowBlue = gk;
     xm.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\n if (vColor.b > .1 && vColor.b > vColor.r * 2.0) totalEmissiveRadiance += vColor.rgb * ' + gk.toFixed(3) + ';\n#endif'); };
     xm.customProgramCacheKey = () => 'xcellsGlow' + gk; }
-  U.xcells = new THREE.InstancedMesh(__mCell(), xm, __mNXC * 8);
+  U.xcells = new THREE.InstancedMesh(__shared('mcellCore', () => { const g0 = __mCell().clone(); g0.scale(.62, .62, .62); g0.translate(0, 5 * .19, 0); return g0; }), xm, __mNXC * 8);
+  const xsm = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#ffffff'), roughness: .26, metalness: 0, transmission: .84, thickness: 3, ior: 1.32, clearcoat: .5, clearcoatRoughness: .3, envMapIntensity: 1, specularIntensity: .6 });
+  xsm.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\n { float mx = max(vColor.r, max(vColor.g, vColor.b)), mn = min(vColor.r, min(vColor.g, vColor.b)); if (mx - mn > .12) totalEmissiveRadiance += vColor.rgb * ' + (TUNE.glassGlow ?? .5).toFixed(3) + '; }\n#endif'); };
+  xsm.customProgramCacheKey = () => 'xcellsShell';
+  U.xshell = new THREE.InstancedMesh(__mCell(), xsm, __mNXC * 8); U.xshell.instanceMatrix = U.xcells.instanceMatrix; U.xshell.frustumCulled = false; U.xshell.castShadow = true; U.xshell.receiveShadow = true; U.xshell.count = 0; g.add(U.xshell);
   const tmp = new THREE.Object3D(), cOn = new THREE.Color(K.ON), cOff = new THREE.Color((TUNE.remap && TUNE.remap[K.OFF.toLowerCase()]) || K.OFF); U.tmp = tmp;
   for (let k = 0; k < __mNXC; k++) for (let j = 0; j < 8; j++) {
     const jb = __mBitsOf(__mRowWord(4 + k))[j] === '1';
     tmp.position.set(__mMX(j), 10, __mMZ(4 + k)); tmp.scale.setScalar(k >= 8 && k < 12 ? 0 : 1); tmp.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, tmp.matrix); U.xcells.setColorAt(k * 8 + j, jb ? cOn : cOff);
   }
   // (never culled: its bounds are reckoned from the first rows, and scene 8 looks only at the far end of the list)
-  tmp.scale.setScalar(1); U.xcells.count = 0; U.xcells.frustumCulled = false; U.insK = 0; g.add(U.xcells);
+  tmp.scale.setScalar(1); U.xcells.count = 0; U.xcells.frustumCulled = false; U.insK = 0; g.add(U.xcells); U.xshell.instanceColor = U.xcells.instanceColor;
   // (comment 658) the run-on rows are the program too: the same name, along their first four rows (0x10–0x13)
   U.xname = ink(40, 150, (c, W, H) => { c.save(); c.translate(W / 2, H / 2); c.rotate(-Math.PI / 2); txt(c, 'PROGRAM', 0, 1, __mNAME, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle', track: .1 }); c.restore(); }, { ppu: 8, lit: false, state: 1 });
   U.xname.position.set(-620, 10.4, __mMZ(16) + 51); U.xname.visible = false; U.xname.material.transparent = true; U.xname.material.depthWrite = false; g.add(U.xname);
@@ -164,7 +172,7 @@ function build(p) {
   // the two rows inserted (cells and words), the rings, the arrows in the gutter and the dot that runs them
   U.xwords = __mSTR.slice(0, 4).map((base, i) => { const m = ink(150, __mNUM * __mRP, __mWordStripDraw(base), { ppu: i ? 5 : 6, lit: false, state: { n: 0 } }); m.position.set(-264 + 75, 10.25, __mMZ(base) - __mRP / 2 + __mNUM * __mRP / 2); m.visible = false; m.material.depthWrite = false; g.add(m); return m; });
   U.xtail = ink(150, 24 * __mRP, __mTailDraw, { ppu: 6, lit: false, state: { n: 0 } }); U.xtail.position.set(-264 + 75, 10.25, __mMZ(__mINS) - __mRP / 2 + 12 * __mRP); U.xtail.visible = false; U.xtail.material.depthWrite = false; g.add(U.xtail); U.xtailZ = U.xtail.position.z;
-  U.newRows = __mNEWW.map((w) => { const bits = __mBitsOf(w), row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(bits[j] === '1' ? K.ON : K.OFF)); m.visible = false; g.add(m); row.push(m); } return row; });
+  U.newRows = __mNEWW.map((w) => { const bits = __mBitsOf(w), row = []; for (let j = 0; j < 8; j++) { const m = glassify(new THREE.Mesh(__mCell(), mat(bits[j] === '1' ? K.ON : K.OFF))); m.visible = false; g.add(m); row.push(m); } return row; });
   U.newW = __mNEWW.map((w, r) => { const m = ink(150, __mRP, (c) => asmTxt(c, w, 2, __mRP / 2 + 1, __mWS, { weight: 700, light: true, base: 'middle' }), { ppu: 8, lit: false, state: 1 }); m.position.set(-264 + 75, 10.3, __mMZ(__mINS + r)); m.visible = false; m.material.depthWrite = false; g.add(m); return m; });
   U.jpair = ink(__mRX1 - __mRX0 + 6, 70, __mRingDraw, { ppu: 8, lit: false, state: null }); U.jpair.position.set((__mRX0 + __mRX1) / 2, 10.3, __mMZ(__mINS) + __mRP / 2); U.jpair.visible = false; U.jpair.material.depthWrite = false; g.add(U.jpair);
   U.jrings = []; for (let i = 0; i < 5; i++) { const r = ink(__mRX1 - __mRX0 + 6, 36, __mRingDraw, { ppu: 8, lit: false, state: null }); r.position.set((__mRX0 + __mRX1) / 2, 10.3, 0); r.visible = false; r.material.depthWrite = false; g.add(r); U.jrings.push(r); }
@@ -200,7 +208,7 @@ function build(p) {
   U.cutop = ink(__mCU.w - 4, __mCU.d - 4, __mCUDraw, { ppu: 8, lit: false, state: null }); U.cutop.position.y = 14.2; cuG.add(U.cutop);
   // (the panel's print writes no depth: clear over the pockets, it hid the tapes on their floors below it)
   U.cutop.material.depthWrite = false;
-  U.ir = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mIRX(j) - __mCU.x0 - __mCU.w / 2, 14 + __mPH, __mIRZ - __mCU.z0 - __mCU.d / 2); m.visible = false; cuG.add(m); U.ir.push(m); }
+  U.ir = []; for (let j = 0; j < 8; j++) { const m = glassify(new THREE.Mesh(__mCell(), mat(K.OFF))); m.position.set(__mIRX(j) - __mCU.x0 - __mCU.w / 2, 14 + __mPH, __mIRZ - __mCU.z0 - __mCU.d / 2); m.visible = false; cuG.add(m); U.ir.push(m); }
   const rgG = new THREE.Group(); rgG.position.set(__mRG.x0 + __mRG.w / 2 - cpu.position.x, 12, __mRG.z0 + __mRG.d / 2 - cpu.position.z); cpu.add(rgG); U.rgG = rgG;
   const rgBox = pocketBox(__mRG.w, 14, __mRG.d, '#eceef1', { r: 6, side: '#cfd4da', floor: '#dde1e6', depth: 5, inset: 2, pockets: __mRGPockets() }); /* (frosted try) */ rgG.add(rgBox);
   for (const q of __mRGPockets()) U.pk[q.key] = pocketInk(rgBox, q, tapeDraw, { gap: 3 });

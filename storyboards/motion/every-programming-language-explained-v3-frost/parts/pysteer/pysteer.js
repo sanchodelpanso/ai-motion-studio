@@ -39,7 +39,7 @@ function build(p) {
   U.cells = [...Array(10)].map((_, j) => { const m = new THREE.Mesh(cellG, mat(__psK.OFF)); m.position.set(-81 + j * 18, 30.5, 20); m.scale.setScalar(.8); U.slab.add(m); return m; });
   // the grid of weights
   U.grid = new THREE.Group(); U.grid.position.set(gp[0], 0, gp[1]); g.add(U.grid);
-  U.w = []; for (let r = 0; r < 6; r++) for (let q = 0; q < 8; q++) { const m = new THREE.Mesh(__shared('psW', () => rbox(16, 4, 16, P.crease, { r: 2 }).geometry), mat('#cfd6e4')); m.position.set(-70 + q * 20, 0, -50 + r * 20); U.grid.add(m); U.w.push(m); }
+  U.w = []; for (let r = 0; r < 6; r++) for (let q = 0; q < 8; q++) { const m = glassify(new THREE.Mesh(__shared('psW', () => rbox(16, 4, 16, P.crease, { r: 2 }).geometry), mat('#cfd6e4'))); m.position.set(-70 + q * 20, 0, -50 + r * 20); U.grid.add(m); U.w.push(m); }
   U.gl = ink(170, 24, (c, W, H) => txt(c, 'MODEL WEIGHTS', W / 2, H / 2 + 1, 12, { font: 'cond', weight: 800, col: __psK.SOFT, align: 'center', base: 'middle', track: .16 }), { ppu: 8, state: 1 }); U.gl.position.set(0, .05, 76); U.gl.material.depthWrite = false; U.grid.add(U.gl);
   U.dots = [...Array(6)].map(() => { const m = new THREE.Mesh(__shared('psDot', () => new THREE.SphereGeometry(4.5, 12, 8)), glow(__psK.LED).clone()); m.userData.flat = true; m.visible = false; g.add(m); return m; });
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } }); U.seg.forEach(m => { m.castShadow = false; }); st.castShadow = false; U.gl.castShadow = false;

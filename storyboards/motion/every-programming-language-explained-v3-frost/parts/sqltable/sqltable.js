@@ -97,9 +97,20 @@ function build(p) {
   // (creator 1088: "use sql logo colors") the drum in the SQL badge's blues with ink bands
   if (p.records !== false) { U.recs = new THREE.Group(); g.add(U.recs);
     U.drum = new THREE.Group(); U.drum.position.set(__stW / 2 + 44, 0, -__stD / 2 + 44); g.add(U.drum);
-    const body = new THREE.Mesh(__shared('stDrum', () => new THREE.CylinderGeometry(30, 30, 64, 40).translate(0, 32, 0)), mat('#a9c0d6')); body.castShadow = true; U.drum.add(body);
-    const lid = new THREE.Mesh(__shared('stDrumLid', () => new THREE.CircleGeometry(29.4, 40).rotateX(-Math.PI / 2)), mat('#7d9bb8')); lid.position.y = 64.15; U.drum.add(lid);
-    for (const y of [0, 21, 42, 64]) { const band = new THREE.Mesh(__shared('stBand', () => new THREE.TorusGeometry(30.2, .9, 6, 48).rotateX(Math.PI / 2)), mat(P.ink)); band.position.y = y; U.drum.add(band); } }
+    // (frosted, the creator's comment 1099 with the server picture: "should be close in style to server") the drum is built as the
+    // data centre's servers are: three white units stacked, each with a perforated band round its middle framed by thin glowing
+    // mint rings, a short column of mint lights at its front; a plain white lid
+    const SEG = 19.6, GAP = 2.2, mint = __shared('stMint', () => new THREE.MeshBasicMaterial({ color: new THREE.Color('#3fdcb6'), fog: false }));
+    const meshM = __shared('stDrumMesh', () => { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 32; const c = cv.getContext('2d');
+      c.fillStyle = '#e4e7eb'; c.fillRect(0, 0, 128, 32); c.fillStyle = '#7f8894'; for (let y = 3, r = 0; y < 31; y += 4.2, r++) for (let x = 2 + (r % 2) * 2.1; x < 128; x += 4.2) { c.beginPath(); c.arc(x, y, 1.25, 0, 7); c.fill(); }
+      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(6, 1); t.anisotropy = 8;
+      return new THREE.MeshStandardMaterial({ map: t, roughness: .6, metalness: 0 }); });
+    for (let i = 0; i < 3; i++) { const y0 = i * (SEG + GAP);
+      const body = new THREE.Mesh(__shared('stDrumU', () => new THREE.CylinderGeometry(30, 30, SEG, 56).translate(0, SEG / 2, 0)), mat('#f1f2f4')); body.position.y = y0; body.castShadow = true; body.receiveShadow = true; U.drum.add(body);
+      const band = new THREE.Mesh(__shared('stDrumBand', () => new THREE.CylinderGeometry(30.22, 30.22, SEG * .54, 64, 1, true).translate(0, SEG * .27, 0)), meshM); band.position.y = y0 + SEG * .23; U.drum.add(band);
+      for (const yy of [y0 + SEG * .23 - .1, y0 + SEG * .77 + .1]) { const r = new THREE.Mesh(__shared('stDrumRing', () => new THREE.TorusGeometry(30.35, .62, 8, 72).rotateX(Math.PI / 2)), mint); r.position.y = yy; r.userData.flat = true; r.castShadow = false; U.drum.add(r); }
+      for (let k = 0; k < 3; k++) { const a = .62, led = new THREE.Mesh(__shared('stLed', () => new THREE.SphereGeometry(.85, 12, 8)), mint); led.position.set(30.4 * Math.sin(a), y0 + SEG * .32 + k * SEG * .18, 30.4 * Math.cos(a)); led.userData.flat = true; led.castShadow = false; U.drum.add(led); } }
+    const lid = new THREE.Mesh(__shared('stDrumLid', () => new THREE.CircleGeometry(26, 48).rotateX(-Math.PI / 2)), mat('#e3e6ea')); lid.position.y = 3 * SEG + 2 * GAP + .12; U.drum.add(lid); }
   // the like's dot, arriving at the table's head (along the network line from the rack, when feed is given)
   U.dot = __stDot(6); U.dot.visible = false; g.add(U.dot);
   U.feed = Array.isArray(p.feed) && p.feed.length > 1 ? p.feed.map(q => [Number(q[0]), Number(q[1])]) : null;
@@ -129,13 +140,14 @@ function build(p) {
     // (creator 1040) two options, each a box with its cost as a bar: scanning every row is a bar to the edge, the index a
     // sliver; the one chosen gets a green tick and a ring, the other is struck grey
     const opt = (y, name, sub, cost, frac, k, state) => { if (k <= .01) return; c.save(); c.globalAlpha = k;
-      const on = state === 'on', grey = state === 'grey', col = grey ? '#6b6f74' : __stK.LT;
-      if (on) { c.strokeStyle = '#7dffb0'; c.lineWidth = 2.4; rr(c, 6, y - 30, W - 12, 64, 8); c.stroke(); }
-      txt(c, name, 16, y - 12, 15, { font: 'cond', weight: 800, col: on ? '#7dffb0' : col, base: 'middle', track: .08 });
-      txt(c, sub, 16, y + 10, 13, { font: 'mono', weight: 600, col: grey ? '#6b6f74' : '#b8bec6', base: 'middle' });
-      const bx = 200, bw = W - 214; c.fillStyle = 'rgba(255,255,255,.08)'; rr(c, bx, y - 20, bw, 14, 4); c.fill();
-      c.fillStyle = grey ? '#55595e' : on ? '#7dffb0' : '#d7dade'; rr(c, bx, y - 20, Math.max(5, bw * frac * Math.min(1, k * 1.4)), 14, 4); c.fill();
-      txt(c, cost, W - 14, y + 12, 13, { font: 'mono', weight: 700, col: on ? '#7dffb0' : col, align: 'right', base: 'middle' });
+      // (frosted, reviewers 2026-11-26) the planner's card is light now: its inks dark, its bars soft, the chosen one a clear green
+      const on = state === 'on', grey = state === 'grey', col = grey ? '#9aa0a8' : __stK.LT, GRN = '#1f8f55';
+      if (on) glowBand(c, 6, y - 30, W - 12, 64, 8, { fill: 0, line: 2.2, blur: 6, col: '47,162,102', edge: '#2fa266' });
+      txt(c, name, 16, y - 12, 15, { font: 'cond', weight: 800, col: on ? GRN : col, base: 'middle', track: .08 });
+      txt(c, sub, 16, y + 10, 13, { font: 'mono', weight: 600, col: grey ? '#9aa0a8' : '#6f757d', base: 'middle' });
+      const bx = 200, bw = W - 214; c.fillStyle = 'rgba(38,40,44,.07)'; rr(c, bx, y - 20, bw, 14, 4); c.fill();
+      c.fillStyle = grey ? '#c3c8cf' : on ? '#2fa266' : '#8fa5dd'; rr(c, bx, y - 20, Math.max(5, bw * frac * Math.min(1, k * 1.4)), 14, 4); c.fill();
+      txt(c, cost, W - 14, y + 12, 13, { font: 'mono', weight: 700, col: on ? GRN : col, align: 'right', base: 'middle' });
       if (grey) { c.strokeStyle = P.wrong; c.lineWidth = 2.4; c.beginPath(); c.moveTo(12, y); c.lineTo(W - 12, y); c.stroke(); }
       c.restore(); };
     // (review 2026-11-25: "an empty charcoal box for about 7 s") its task under its name while it works out how; both options

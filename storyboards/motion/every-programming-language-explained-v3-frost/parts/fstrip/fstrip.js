@@ -25,7 +25,7 @@ function __fsDraw(c, W, H, s) {
       c.save(); c.globalAlpha = a; c.strokeStyle = __fsK.RED; c.lineWidth = 2.6; c.beginPath(); c.roundRect(x - 5.5, yT - 3, 11, yB - yT + 6, 3); c.stroke(); c.restore();
       continue;
     }
-    c.save(); c.globalAlpha = a; c.fillStyle = (s.ok || 0) > .5 || dv ? '#2fa266' : __fsK.INK; c.beginPath(); c.roundRect(x - 2.6, yT, 5.2, yB - yT, 2); c.fill(); c.restore();
+    c.save(); c.globalAlpha = a; c.fillStyle = (s.ok || 0) > .5 || dv ? '#2fa266' : '#7f96d6' /* (frosted) a frame in the bits' blue, not black */; c.beginPath(); c.roundRect(x - 2.6, yT, 5.2, yB - yT, 2); c.fill(); c.restore();
   }
   c.restore();
   // the dropped frame's name under its slot, and the collector's grey bar over it
@@ -35,7 +35,7 @@ function __fsDraw(c, W, H, s) {
       const a = __fsC((x - xL) / 18) * __fsC((xR - x) / __fsSP + .1);
       c.save(); c.globalAlpha = a; txt(c, 'DROPPED FRAME', Math.max(xL + 52, Math.min(xR - 52, x)), yB + 22, 14, { font: 'cond', weight: 800, col: __fsK.RED, align: 'center', base: 'middle', track: .1 }); c.restore();
       if ((s.gc || 0) > .01) { c.save(); c.globalAlpha = s.gc * a; c.fillStyle = 'rgba(141,146,153,.62)'; c.beginPath(); c.roundRect(x - 3 * __fsSP, yT - 8, 4 * __fsSP, yB - yT + 16, 4); c.fill();
-        txt(c, 'GC', x - 2 * __fsSP, (yT + yB) / 2 + 1, 14, { font: 'cond', weight: 800, col: '#ffffff', align: 'center', base: 'middle',   track: .1 });   /* (inside the bar: above it the card's edge cut it) */ c.restore(); }
+        txt(c, 'GC', x - 2 * __fsSP, (yT + yB) / 2 + 1, 14, { font: 'cond', weight: 800, col: '#2f343a', align: 'center', base: 'middle',   track: .1 });   /* (inside the bar: above it the card's edge cut it) */ c.restore(); }
     }
   }
 }

@@ -1,20 +1,20 @@
 {
-  "about": "This board's studio in Blender (scripts/model-trip/blender_take.py reads it), matched to its WebGL look (look/patch.json): cream paper, one warm-white key from the left and behind (TUNE.sunYaw -55, sunPitch 36), the window's light painted on the paper in the world over the memory, processor and gates, a soft bloom on what glows. A take with a turn of its own has its own file beside it (takes/<key>/blender.json).",
+  "about": "The Frosted copy's studio in Blender (2026-11-26, the creator: \"blender eevee gives different colors\": the copy had kept v3's cream studio). Matched to the frosted WebGL look (look/patch.json): a cool light grey paper, a white key from the left and behind (TUNE.sunYaw -55, sunPitch 30), a cool room, a neutral grey vignette, the view Standard (the look draws with NoToneMapping) with the look's grade (sat, con). Measured on one EEVEE frame of write-once@c against WebGL (2026-11-26): the background #e5ebf2 vs #e1e5ea before this last trim (it was #c6d0d8, and cream before that).",
   "world": "sunlit",
-  "paper": "#ece7dc",
-  "pale": "#efe7d8",
+  "paper": "#e7e8ea",
+  "pale": "#eef0f3",
   "key": {
     "yaw": -55,
-    "pitch": 36,
-    "strength": 3,
-    "angle": 5,
-    "color": "#fffaf0"
+    "pitch": 30,
+    "strength": 2.42,
+    "angle": 6,
+    "color": "#ffffff"
   },
   "room": {
-    "color": "#f3ead9",
-    "strength": 0.55,
+    "color": "#f3f4f6",
+    "strength": 0.567,
     "glossy": 0.9,
-    "glossy_color": "#f2ece4"
+    "glossy_color": "#f3f4f6"
   },
   "softboxes": {
     "key": [
@@ -36,41 +36,46 @@
       1330
     ],
     "soft": 170,
-    "shade": "#cfc3b0",
+    "shade": "#d6dbe1",
     "k": 0.5
   },
   "emission": 1.5,
   "exposure": {
-    "cycles": 0,
-    "eevee": 0
+    "cycles": 0.3,
+    "eevee": 0.3
   },
-  "view": "Khronos PBR Neutral",
+  "view": "Standard",
   "view_look": "None",
   "finish": {
     "bloom": {
-      "strength": 0.3,
+      "strength": 0.45,
       "threshold": 1,
       "size": 0.6
     },
     "vignette": {
-      "strength": 0.25,
-      "color": "#8a6a44",
+      "strength": 0.094,
+      "color": "#6f757d",
       "size": 1,
       "blur": 0.22
+    },
+    "grade": {
+      "sat": 1.06,
+      "con": 1.06
     }
   },
   "tune": {
-    "sun": 3.6,
+    "sun": 2.9,
     "sunYaw": -55,
-    "sunPitch": 36,
+    "sunPitch": 30,
     "sunColor": "#ffffff",
-    "penumbra": 0.05,
-    "shadowSoft": 30,
+    "penumbra": 0.085,
+    "shadowSoft": 66,
     "shadowBlur": 2.1,
     "keySoft": 1,
-    "sky": 1.6,
-    "vignette": 0.16,
-    "glow": 0.3
+    "sky": 1.65,
+    "vignette": 0.06,
+    "glow": 0.8
   },
-  "tune_about": "The look's knobs this studio was matched to (2026-11-19): blender_take.py carries the key's direction and colour as the board has them now, and scales strengths, softness, room, exposure and the finish by how far each knob has moved from these."
+  "tune_about": "The frosted look's knobs this studio was matched to (2026-11-26): strengths and finish scale from these as the knobs move.",
+  "softbox_color": "#ffffff"
 }

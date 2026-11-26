@@ -33,8 +33,11 @@ function __ppHaskell(c, x, y, w, h) { const s = Math.min(w / 481.89, h / 340.16)
   poly('#5e5086', [[113.39, 340.16], [226.77, 170.08], [113.39, 0], [198.43, 0], [425.2, 340.16], [340.16, 340.16], [269.29, 233.86], [198.43, 340.16]]);
   poly('#8f4e8b', [[387.4, 240.94], [349.6, 184.25], [481.89, 184.25], [481.89, 240.94]]);
   poly('#8f4e8b', [[330.71, 155.91], [292.91, 99.21], [481.89, 99.21], [481.89, 155.91]]); }
-function __ppTile(v, spam, v2) { const o = new THREE.Group(); o.add(rbox(__ppTW, 6, __ppTW, P.paperHi, { r: 3, side: '#c6c9ce' }));
-  const face = (val) => { const t = ink(__ppTW - 2, __ppTW - 2, (c, W, H) => txt(c, val, W / 2, H / 2 + 1, val.length > 1 ? 21 : 24, { font: 'mono', weight: 700, col: __ppK.INK, align: 'center', base: 'middle' }), { ppu: 10, lit: false, state: 1 }); t.position.y = 6.1; t.material.depthWrite = false; o.add(t); return t; };
+// (frosted, the creator's comments 1100, 1103: "glass like texture with glowing from inside when it changes state") every tile,
+// box, stage and result is frosted glass with a light inside (the look's glassBox): pale at rest, lit while it acts
+const __ppTH = 9;
+function __ppTile(v, spam, v2) { const o = new THREE.Group(), gb = glassBox(__ppTW, __ppTH, __ppTW, { r: 3, core: .6 }); o.add(gb); o.userData.gb = gb;
+  const face = (val) => { const t = ink(__ppTW - 2, __ppTW - 2, (c, W, H) => txt(c, val, W / 2, H / 2 + 1, val.length > 1 ? 21 : 24, { font: 'mono', weight: 700, col: __ppK.INK, align: 'center', base: 'middle' }), { ppu: 10, lit: false, state: 1 }); t.position.y = __ppTH + .1; t.material.depthWrite = false; o.add(t); return t; };
   o.userData.f1 = face(v); if (v2) { o.userData.f2 = face(v2); o.userData.f2.visible = false; } return o; }
 const __ppFZ = new THREE.Color('#cfdbe6');   // (creator 1031) frozen: the box turns a cool ice tint
 function __ppLock(sc) { const lock = new THREE.Group(); lock.add(rbox(30 * sc, 26 * sc, 12 * sc, __ppK.METAL, { r: 3, side: '#8e9399' }));
@@ -64,11 +67,11 @@ function build(p) {
   // writer sets the middle box in place (the tape rolls 4 → 9: the old value out below, the new one in from above); the reader,
   // which still expects 4, trips on it: that box's own face turns red and blinks slowly. Freeze: a padlock closes on every box.
   U.boxes = __ppMEM.map((v, j) => { const o = new THREE.Group(); o.position.set(__ppBOXX[j], 0, __ppBOX[1]); g.add(o);
-    const m = mat(__ppK.BOX).clone(), bx = rbox(__ppBW, __ppBH, __ppBW, __ppK.BOX, { r: 8, side: __ppK.BOXS }); bx.material = m; o.add(bx);
+    const gb = glassBox(__ppBW, __ppBH, __ppBW, { r: 8, core: .66 }), m = null; o.add(gb);
     const nw = j === 1 ? __ppNEW : v;
     const face = ink(__ppBW - 16, __ppBW - 16, (c, W, H, s) => { s = s || {}; const f = s.f || 0, red = s.red || 0; c.save(); c.beginPath(); c.rect(0, 0, W, H); c.clip();
-        if (red > .01) { c.globalAlpha = red; c.fillStyle = __ppK.RED; rr(c, 2, 2, W - 4, H - 4, 8); c.fill(); c.globalAlpha = 1; }
-        const col = red > .5 ? '#ffffff' : __ppK.INK;
+        // (frosted) red is the box's own light now (glowing from inside); its number turns a deep red with it
+        const col = red > .5 ? '#a3141f' : __ppK.INK;
         txt(c, v, W / 2, H / 2 + 2 + f * H, 60, { font: 'mono', weight: 700, col, align: 'center', base: 'middle' });
         if (f > 0) txt(c, nw, W / 2, H / 2 + 2 - (1 - f) * H, 60, { font: 'mono', weight: 700, col, align: 'center', base: 'middle' });
         // (creator 1031) frozen: a lock icon in the face's corner (no 3D padlock)
@@ -77,7 +80,7 @@ function build(p) {
       { ppu: 6, lit: false, state: { f: 0, red: 0, lk: 0 } });
     face.position.y = __ppBH + .2; face.material.depthWrite = false; o.add(face);
     const lk = __ppLock(1.3); lk.position.set(0, 14, __ppBW / 2 + 9); o.add(lk);
-    return { o, m, face, lk }; });
+    return { o, m, gb, face, lk }; });
   U.spark = new THREE.Mesh(__shared('ppSpark2', () => new THREE.RingGeometry(8, 10.5, 28)), new THREE.MeshBasicMaterial({ color: P.crease, transparent: true, depthWrite: false })); U.spark.userData.flat = true; U.spark.visible = false; g.add(U.spark);
   // the tray of numbers, frozen (its padlock closed), at the column's head
   U.tray = new THREE.Group(); U.tray.position.set(__ppTRAY[0], 0, __ppTRAY[1]); g.add(U.tray);
@@ -86,14 +89,14 @@ function build(p) {
   U.cells = __ppVALS.map((v, j) => { const m = __ppTile(v, false); m.position.set(tileX(j, NV), 4, 0); U.tray.add(m); return m; });
   U.trayLock = __ppLock(1); U.trayLock.position.set(TWd / 2 + 18, 0, 0); U.tray.add(U.trayLock);
   // the stages: three dark blocks stacked down the column, each with its name and its rule
-  U.stages = __ppSTG.map(([w, rule], i) => { const o = new THREE.Group(); o.position.set(__ppCOLX, 0, __ppSTZS[i]); o.add(rbox(270, 14, 62, __ppK.STG, { r: 6, side: __ppK.STGS }));
-    const t = ink(266, 58, (c, W, H) => { txt(c, w, 16, H / 2 + 1, 16, { font: 'cond', weight: 800, col: __ppK.LT, base: 'middle', track: .16 }); txt(c, rule, W - 16, H / 2 + 1, 17, { font: 'mono', weight: 700, col: __ppK.LT, align: 'right', base: 'middle' }); }, { ppu: 8, lit: false, state: 1 }); t.position.y = 14.2; t.material.depthWrite = false; o.add(t); g.add(o); return o; });
+  U.stages = __ppSTG.map(([w, rule], i) => { const o = new THREE.Group(); o.position.set(__ppCOLX, 0, __ppSTZS[i]); const sb = glassBox(270, 16, 62, { r: 6, core: .7 }); o.add(sb); o.userData.gb = sb;
+    const t = ink(266, 58, (c, W, H) => { txt(c, w, 16, H / 2 + 1, 16, { font: 'cond', weight: 800, col: __ppK.LT, base: 'middle', track: .16 }); txt(c, rule, W - 16, H / 2 + 1, 17, { font: 'mono', weight: 700, col: __ppK.LT, align: 'right', base: 'middle' }); }, { ppu: 8, lit: false, state: 1 }); t.position.y = 16.2; t.material.depthWrite = false; o.add(t); g.add(o); return o; });
   // small arrows down the column between the blocks
   U.arrows = ink(40, 400, (c, W, H) => { c.fillStyle = __ppK.SOFT; for (const z of [__ppSTZS[0] - 55, __ppSTZS[1] - 55, __ppSTZS[2] - 55, __ppSTZS[2] + 55]) { const y = z - (__ppTRAY[1] - 40); c.beginPath(); c.moveTo(W / 2 - 8, y - 6); c.lineTo(W / 2 + 8, y - 6); c.lineTo(W / 2, y + 6); c.fill(); } }, { ppu: 8, state: 1 });
   U.arrows.position.set(__ppCOLX - 160, .05, __ppTRAY[1] - 40 + 200); U.arrows.material.depthWrite = false; U.arrows.material.transparent = true; g.add(U.arrows);
   // two copies riding down, and their two results
   U.copies = [0, 1].map(() => __ppVALS.map((v, j) => { const m = __ppTile(v, false, __ppDBL[v]); m.visible = false; g.add(m); return m; }));
-  U.res = __ppRES.map(() => { const o = new THREE.Group(); o.add(rbox(74, 8, 42, P.paperHi, { r: 3, side: P.paperEdge })); const t = ink(72, 40, (c, W, H) => txt(c, __ppSUMV, W / 2, H / 2 + 1, 26, { font: 'mono', weight: 700, col: __ppK.GRN, align: 'center', base: 'middle' }), { ppu: 10, lit: false, state: 1 }); t.position.y = 8.1; t.material.depthWrite = false; o.add(t); o.visible = false; g.add(o); return o; });
+  U.res = __ppRES.map(() => { const o = new THREE.Group(), gb = glassBox(74, 12, 42, { r: 3, core: .62 }); o.add(gb); o.userData.gb = gb; const t = ink(72, 40, (c, W, H) => txt(c, __ppSUMV, W / 2, H / 2 + 1, 26, { font: 'mono', weight: 700, col: '#17703f', align: 'center', base: 'middle' }), { ppu: 10, lit: false, state: 1 }); t.position.y = 12.1; t.material.depthWrite = false; o.add(t); o.visible = false; g.add(o); return o; });
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
   [U.logos, U.arrows].forEach(m => { m.castShadow = false; });
   U.tileX = tileX;
@@ -113,8 +116,9 @@ function __ppRide(U, tiles, res, k, resAt) {
     m.visible = k > .002 && a > .02 && merge < .98; if (!m.visible) return;
     if (m.userData.f2) { const sw = flip > .5; m.userData.f1.visible = !sw; m.userData.f2.visible = sw; }
     const fy = Math.sin(Math.PI * flip);
+    if (m.userData.gb) m.userData.gb.userData.glow(P.signal, Math.max(.32 * lift * (1 - merge), fy));
     m.position.set(x, y + 10 * fy, z); m.scale.set(keep >= 0 ? Math.max(.001, 1 - .6 * merge) : Math.max(.001, a), 1, (keep >= 0 ? Math.max(.001, 1 - .6 * merge) : Math.max(.001, a)) * (1 - .85 * fy)); });
-  const rk = E(W(k, .86, 1)); res.visible = rk > .002; res.position.set(__ppCOLX + (resAt[0] - __ppCOLX) * rk, 1 + 22 * (1 - rk), Z[2] + (resAt[1] - Z[2]) * rk); res.scale.setScalar(Math.max(.001, .5 + .5 * rk));
+  const rk = E(W(k, .86, 1)); res.visible = rk > .002; if (res.userData.gb) res.userData.gb.userData.glow(P.right, .85 * rk); res.position.set(__ppCOLX + (resAt[0] - __ppCOLX) * rk, 1 + 22 * (1 - rk), Z[2] + (resAt[1] - Z[2]) * rk); res.scale.setScalar(Math.max(.001, .5 + .5 * rk));
 }
 function update(g, p, ch, x) {
   const U = g.userData, C = __ppC, W = __ppWn, E = __ppE, t = Number(x?.t ?? 0);
@@ -137,14 +141,18 @@ function update(g, p, ch, x) {
     b.o.visible = trip > .002 && boff < .995; b.o.scale.setScalar(Math.max(.001, grow * (1 - boff)));
     b.o.position.x = __ppBOXX[j] + (own ? 3.5 * Math.sin(bump * Math.PI * 5) * (1 - bump) : 0);
     const lj = lock - j * .06, lkA = Math.round(E(W(lj, 0, .25)) * 20) / 20;
-    reink(b.face, { f: own ? Math.round(roll * 30) / 30 : 0, red: own ? red : 0, lk: lkA }); b.m.color.set(own && red > .2 ? P.wrongSoft : __ppK.BOX).lerp(__ppFZ, lkA * .85);
+    reink(b.face, { f: own ? Math.round(roll * 30) / 30 : 0, red: own ? red : 0, lk: lkA });
+    { const wr = own && roll > .001 && roll < .999 ? Math.sin(Math.PI * roll) : 0;
+      if (own && red > .01) b.gb.userData.glow(P.wrong, red); else if (wr > .01) b.gb.userData.glow(P.signal, wr * .9); else b.gb.userData.glow('#8fb6e6', lkA * .7); }
     b.lk.visible = false; b.lk.position.y = 14 + 60 * (1 - E(W(lj, 0, .25))); b.lk.scale.setScalar(Math.max(.001, E(W(lj, 0, .15))));
     b.lk.userData.sh.position.y = 26 * b.lk.userData.sc + 9 * (1 - E(W(lj, .2, .38))); });
   { const sk = W(bump, 0, 1); U.spark.visible = sk > .002 && sk < .999 && boff < .5; if (U.spark.visible) { U.spark.position.set(__ppRING[0], __ppRING[1], __ppRING[2] + 2); U.spark.scale.setScalar(1 + 1.8 * sk); U.spark.material.opacity = (1 - sk) * on; } }
   // the frozen tray grows in place
   U.tray.visible = tray > .002; U.tray.scale.setScalar(Math.max(.001, E(W(tray, 0, .6))));
   // the stages come up one after another
-  U.stages.forEach((o, i) => { const k = E(W(pipe, i * .2, i * .2 + .5)); o.visible = k > .002; o.scale.set(1, Math.max(.001, k), Math.max(.001, k)); });
+  const actOf = (k, i) => i === 0 ? W(k, .18, .24) * (1 - W(k, .42, .48)) : i === 1 ? W(k, .5, .56) * (1 - W(k, .68, .74)) : W(k, .74, .8) * (1 - W(k, .88, .94));
+  U.stages.forEach((o, i) => { const k = E(W(pipe, i * .2, i * .2 + .5)); o.visible = k > .002; o.scale.set(1, Math.max(.001, k), Math.max(.001, k));
+    o.userData.gb.userData.glow(P.signal, .85 * Math.max(actOf(flow, i), actOf(flow2, i))); });
   U.arrows.material.opacity = W(pipe, .6, 1) * on;
   __ppRide(U, U.copies[0], U.res[0], flow, __ppRES[0]);
   __ppRide(U, U.copies[1], U.res[1], flow2, __ppRES[1]);

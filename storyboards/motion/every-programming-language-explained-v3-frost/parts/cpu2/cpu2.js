@@ -165,7 +165,7 @@ function build(p) {
   const irw = rbox(266, 4, 62, __xK.IRW, { r: 5, bevel: .6 }); irw.position.set(148 + 133 + 2 - __xCU.w / 2, 14, 48 + 31 + 2 - __xCU.d / 2); cuG.add(irw);
   U.cutop = ink(__xCU.w - 4, __xCU.d - 4, __xCUDraw, { ppu: 8, lit: false, state: null }); U.cutop.position.y = 14.2; U.cutop.material.depthWrite = false; cuG.add(U.cutop);
   const cellG = __shared('xcell', () => rbox(22, 5, 22, '#060607', { r: 2, bevel: .6 }).geometry);
-  U.ir = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(cellG, mat(__xK.OFF)); m.position.set(__xPX(__xIRU(j)) - __xCU.x, 18, __xPZ(80) - __xCU.z); m.visible = false; cuG.add(m); U.ir.push(m); }
+  U.ir = []; for (let j = 0; j < 8; j++) { const m = glassify(new THREE.Mesh(cellG, mat(__xK.OFF))); m.position.set(__xPX(__xIRU(j)) - __xCU.x, 18, __xPZ(80) - __xCU.z); m.visible = false; cuG.add(m); U.ir.push(m); }
   // (comment 677) a thin light outline round the register's second cell, the one that differs: it rings as that cell turns over
   { const rm = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.memoryInk), transparent: true, opacity: 0, depthWrite: false }), geo = __shared('xringg', () => new THREE.BoxGeometry(1, 1, 1)), ring = new THREE.Group(), S = 15, T = 1.6;
     [[0, -S, 2 * S + T, T], [0, S, 2 * S + T, T], [-S, 0, T, 2 * S + T], [S, 0, T, 2 * S + T]].forEach(([x, z, w, d]) => { const m = new THREE.Mesh(geo, rm); m.position.set(x, 0, z); m.scale.set(w, 1.2, d); m.userData.flat = true; m.castShadow = false; ring.add(m); });
