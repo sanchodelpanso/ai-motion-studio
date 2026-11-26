@@ -33,14 +33,14 @@ the vector chapter, 9:17). Then the creator reviews and the reviewers run on the
 | 17 | coffee-shop | queue | 275.5–285.8 | built (queue@desk) |
 | 18 | the-ticket | queue | 285.8–305.4 | built (queue@desk) |
 | 19 | workers | queue | 305.4–326.0 | built (queue@desk) |
-| 20 | same-question | cache | 326.0–363.7 | — |
-| 21 | redis | cache | 363.7–404.3 | — |
-| 22 | cdn | cache | 404.3–421.1 | — |
-| 23 | sticky-note | cache | 421.1–439.9 | — |
-| 24 | zero-results | vector | 439.9–475.4 | — |
-| 25 | meaning-map | vector | 475.4–509.9 | — |
-| 26 | nearest | vector | 509.9–539.6 | — |
-| 27 | beside-postgres | vector | 539.6–557.0 | — |
+| 20 | same-question | cache | 326.0–363.7 | built (cache@desk, 2026-11-26) |
+| 21 | redis | cache | 363.7–404.3 | built (cache@desk) |
+| 22 | cdn | cache | 404.3–421.1 | built (cache@desk) |
+| 23 | sticky-note | cache | 421.1–439.9 | built (cache@desk) |
+| 24 | zero-results | vector | 439.9–475.4 | built (vector@desk, 2026-11-26) |
+| 25 | meaning-map | vector | 475.4–509.9 | built (vector@desk) |
+| 26 | nearest | vector | 509.9–539.6 | built (vector@desk) |
+| 27 | beside-postgres | vector | 539.6–557.0 | built (vector@desk) |
 
 ## Restage to style-rules.md (2026-11-19, the creator: chapters 1–2 to ~90% of the references)
 
@@ -84,9 +84,9 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 |---|---|---|---|---|
 | 9–13 | two-nightmares … rate-limit | pirates | pirates@desk | built, plan + visual reviews applied, committed 760ebae0 |
 | 14–19 | frozen-screen … workers | queue | queue@desk | built, plan + visual reviews applied, committed 501fd7b9. Not re-reviewed after the fixes; the last 28 mm camera nudge in scene 16 (to clear a sliver of the gate) was written but not looked at |
-| 20–23 | same-question … sticky-note | cache | cache@desk | built; plan + visual reviews applied; views measured clean (29–31 px). Not re-reviewed after the fixes |
-| 24–27 | zero-results … beside-postgres | vector | vector@desk | plan written (plans/24-27-vector.md); plan review and build next |
-| 28–32 | freezes-again … the-line | scale | scale@desk | — |
+| 20–23 | same-question … sticky-note | cache | cache@desk | built; plan + visual reviews applied; views measured clean (29–31 px); committed c1b81ea6. Not re-reviewed after the fixes |
+| 24–27 | zero-results … beside-postgres | vector | vector@desk | built; plan + visual reviews applied; views measured clean (29–31 px); committed with this note. Not re-reviewed after the fixes |
+| 28–32 | freezes-again … the-line | scale | scale@desk | plan written (plans/28-32-scale.md); plan review and build next |
 | 33–35 | my-machine … one-image | docker | docker@desk | — |
 | 36–39 | three-am … reality-check | k8s | k8s@desk | — |
 | 40–42 | the-typo … canary | cicd | cicd@desk | — |
@@ -110,6 +110,18 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 - Plan → four Sonnet reviewers → Sonnet merge (renders/ai-app/reviews/<chapter>/) → build → contact sheets
   (a frame every 1.5 s) → two Sonnet visual reviewers → fixes → commit.
 
+### The desk as it stands after the vector chapter (world mm; x right, z toward the viewer)
+
+Middle row (z 55): phone −260 · WHO? −12 · ALLOWED? 186 (dial in front at 148, 178) · API SERVER 440 · MESSAGE QUEUE belt
+885 (its name behind it, z −113) · GPU WORKERS 1330, 40 and 1345, 215 (their name behind, z −290).
+Front row (z 430): REDIS 400 · POSTGRESQL 640 · OBJECT STORAGE 940 · EMBEDDING MODEL (glass prism) 1175 · VECTOR DATABASE
+(hexagon) 1395; names at z 587 (the two new ones on two lines at z 602). In front: the CDN puck at 940, 730.
+Still to place, from the creator's final map: the load balancer between phone and gate (the phone must move left again),
+the four servers in cobalt crates on a CLOUD tray where the single server stands, a cobalt frame round the workers,
+KUBERNETES behind the tray with its rail, three glass panels at the back. Models for all of these are built
+(blender/models/ai-lb, ai-crate, ai-server-mini, ai-tray, ai-cage, ai-k8s, ai-rail, ai-carriage, ai-laptop, ai-image);
+the glass panels are not (a code part is needed, like parts/glass).
+
 ### Decisions made alone (for the creator to overrule)
 
 - **open@desk and launch@desk are never rewritten from their scripts.** Both were changed in the app after their
@@ -132,6 +144,11 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
   whole: closer views always cut a neighbour.
 - The café (scene 17) is clay pieces and paper slips at the front left (z 760), cream mugs (new model ai-mug) so they
   are not taken for OBJECT STORAGE; the pen note says "order taken", nothing shows the denied waiting.
+- **Vector chapter:** the map of meaning is a corner of squared paper with LOW walls (72 mm) lying in front of the
+  front row: at the style frame's height the walls hid the prism, the hexagon and their names from the camera. The
+  rainy-neon cluster is slate, the one picture we follow ("Friday Night") lilac, the search phrase a white bead. The
+  hexagon rises when the voice first asks the vector database (scene 26), not in scene 27. The plan review's places for
+  the two pieces (x 1120, 1330) ran into the storage cup's square, so they stand at 1175 and 1395.
 - The rate limiter's dial stands on the paper in front of ALLOWED?'s near leg (the final map has it on a leg); shown
   on the path view with its count on a paper card, no close-up (every close-up there cut the server or the phone).
 - The arches are terracotta in this chapter (sheet 10) and can turn the final map's grey later (parts/clay channel

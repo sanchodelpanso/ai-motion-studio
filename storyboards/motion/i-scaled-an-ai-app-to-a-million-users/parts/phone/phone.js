@@ -157,6 +157,28 @@ function build(p) {
           c.globalCompositeOperation = 'multiply'; const g = c.createLinearGradient(x, y, x + tw, y + th); g.addColorStop(0, tint[(r * 2 + k) % tint.length]); g.addColorStop(1, tint[(r * 2 + k + 3) % tint.length]); c.fillStyle = g; c.fillRect(x, y, tw, th); c.restore(); }
         c.restore();
       }
+      // a search by words or by a picture: the query typing itself (ovk 0 → .5), a photo tapped (.5 → .7), a button
+      // filling (.7 → 1); ovd.query, ovd.button
+      if (ovd.kind === 'search') {
+        const q0 = String(ovd.query || ''), n = Math.round(DS.clamp01(ok / .5) * q0.length), bh = 22, by = 42;
+        c.fillStyle = '#ffffff'; DS.rr(c, L, by, Rr - L, bh, bh / 2); c.fill(); c.strokeStyle = 'rgba(60,56,52,.8)'; c.lineWidth = 1.1; DS.rr(c, L, by, Rr - L, bh, bh / 2); c.stroke();
+        c.strokeStyle = '#2c2926'; c.lineWidth = 1.3; c.beginPath(); c.arc(L + 11, by + bh / 2 - 1, 4, 0, 6.283); c.stroke(); c.beginPath(); c.moveTo(L + 14, by + bh / 2 + 2); c.lineTo(L + 17, by + bh / 2 + 5); c.stroke();
+        const qp = Math.min(9.4, (Rr - L - 30) / Math.max(1, DS.textWidth(q0, 1, { font: 'pen' }))); DS.text(c, q0.slice(0, n), L + 22, by + bh / 2 + .5, qp, { font: 'pen', col: '#2c2926', base: 'middle' });
+        const img = DS.asset(String(ovd.photo || photo)), fw = Rr - L, fh = fw * .92, fy = by + bh + 12;
+        if (img) { c.save(); c.beginPath(); c.rect(L, fy, fw, fh); c.clip(); c.fillStyle = '#16131c'; c.fillRect(L, fy, fw, fh); c.filter = 'grayscale(1) contrast(1.9)'; const sc = fw / img.w; c.drawImage(img.img, L, fy - img.h * sc * .05, fw, img.h * sc); c.filter = 'none'; c.globalCompositeOperation = 'multiply'; const g = c.createLinearGradient(L, fy, L + fw, fy + fh); g.addColorStop(0, '#ff3fb0'); g.addColorStop(1, '#3fd8ff'); c.fillStyle = g; c.fillRect(L, fy, fw, fh); c.restore(); }
+        const tp = seg(ok, .5, .7); if (tp > 0 && tp < 1) { c.fillStyle = `rgba(255,255,255,${.5 * (1 - tp)})`; c.beginPath(); c.arc(cx, fy + fh / 2, 8 + tp * fw * .5, 0, 6.283); c.fill(); }
+        const bt = String(ovd.button || 'Find Similar Vibes'), f = seg(ok, .7, 1), b2 = fy + fh + 12, b2h = 24;
+        c.fillStyle = '#f7f6f2'; DS.rr(c, L, b2, fw, b2h, b2h / 2); c.fill(); c.strokeStyle = 'rgba(60,56,52,.85)'; c.lineWidth = 1.2; DS.rr(c, L, b2, fw, b2h, b2h / 2); c.stroke();
+        if (f > 0) { c.save(); DS.rr(c, L, b2, fw, b2h, b2h / 2); c.clip(); c.fillStyle = 'rgba(44,41,38,.94)'; c.fillRect(L, b2, fw * f, b2h); c.restore(); }
+        T(bt, b2 + b2h / 2 + .5, 9.6, { face: 'strong', col: f > .55 ? '#f7f6f2' : '#2c2926' });
+      }
+      // what the search brought back: small tiles with their titles (ovk: how many show)
+      if (ovd.kind === 'results') {
+        T(String(ovd.title || 'Similar vibes'), 44, 10, { face: 'strong' });
+        const rows = Array.isArray(ovd.rows) ? ovd.rows : [], n = Math.round(DS.clamp01(ok) * rows.length), img = DS.asset(String(ovd.photo || photo)), rh = 62, fw = Rr - L, tint = [['#ff3fb0', '#3fd8ff'], ['#3fd8ff', '#b9a6d6'], ['#b9a6d6', '#ff3fb0'], ['#3fd8ff', '#ff3fb0']];
+        for (let i = 0; i < n; i++) { const y = 56 + i * (rh + 6); c.save(); c.beginPath(); c.rect(L, y, 58, rh); c.clip(); c.fillStyle = '#16131c'; c.fillRect(L, y, 58, rh); if (img) { c.filter = 'grayscale(1) contrast(1.9)'; const sc = 58 / img.w; c.drawImage(img.img, L, y - img.h * sc * .04, 58, img.h * sc); c.filter = 'none'; } c.globalCompositeOperation = 'multiply'; const g = c.createLinearGradient(L, y, L + 58, y + rh); g.addColorStop(0, tint[i % 4][0]); g.addColorStop(1, tint[i % 4][1]); c.fillStyle = g; c.fillRect(L, y, 58, rh); c.restore();
+          DS.text(c, String(rows[i]), L + 66, y + rh / 2, Math.min(10.5, (fw - 70) / Math.max(1, DS.textWidth(String(rows[i]), 1, { font: 'pen' }))), { font: 'pen', col: '#2c2926', base: 'middle' }); }
+      }
       // answered at once: Got it!, the work goes on elsewhere
       if (ovd.kind === 'generating') {
         c.fillStyle = P.sage; c.beginPath(); c.arc(cx, mid - 46, 15, 0, 6.283); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(cx - 7, mid - 46); c.lineTo(cx - 2, mid - 40.5); c.lineTo(cx + 7.5, mid - 52); c.stroke();

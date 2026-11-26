@@ -1,0 +1,28 @@
+{
+ "$name": "gridmap",
+ "about": "The map of meaning: a sheet of squared paper with two named pencil axes, hand names for clusters, a dashed ring for a search.",
+ "size": [460,330],
+ "params": {
+  "w": {"kind":"number","default":460,"about":"mm"},
+  "d": {"kind":"number","default":330,"about":"mm"},
+  "axes": {"kind":"list","default":["STYLE","MOOD"],"about":"the two axes' names"},
+  "more": {"kind":"text","default":"","about":"a small note, e.g. + 766 more"},
+  "labels": {"kind":"list","default":[],"about":"[{ text, x, z, col }] mm from its middle"},
+  "ring": {"kind":"list","default":[],"about":"[x, z, rx, rz] mm from its middle"},
+  "walls": {
+   "kind": "number",
+   "default": 0,
+   "about": "mm high: two squared-paper walls along its back and left edges (a corner of grids)"
+  },
+  "color": {"kind":"text","default":"","about":"its paper"}
+ },
+ "channels": {
+  "walls": {"kind":"number","default":0,"about":"the walls raised, 0 → 1"},
+  "axes": {"kind":"number","default":0,"about":"the axes drawn and named, 0 → 1"},
+  "more": {"kind":"number","default":0,"about":"0 → 1"},
+  "labels": {"kind":"number","default":0,"about":"cluster names shown, 0 → n"},
+  "ring": {"kind":"number","default":0,"about":"the ring drawn round, 0 → 1"}
+ },
+ "code": {"file":"parts/gridmap/gridmap.js"},
+ "made": {"by":"hand","at":1795674304274}
+}

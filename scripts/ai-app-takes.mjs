@@ -19,7 +19,8 @@ const TAKES = { 'open@desk': ['open', ['roadmap-wall', 'you-dont', 'vibelens']],
   // (2026-11-26) scenes 9–47, a take a chapter, each starting on the last frame of the one before (scripts/ai-app/stage.mjs carryFrom)
   'pirates@desk': ['pirates', ['two-nightmares', 'who-are-you', 'the-wristband', 'allowed', 'rate-limit']],
   'queue@desk': ['queue', ['frozen-screen', 'the-jam', 'accept-vs-do', 'coffee-shop', 'the-ticket', 'workers']],
-  'cache@desk': ['cache', ['same-question', 'redis', 'cdn', 'sticky-note']] };
+  'cache@desk': ['cache', ['same-question', 'redis', 'cdn', 'sticky-note']],
+  'vector@desk': ['vector', ['zero-results', 'meaning-map', 'nearest', 'beside-postgres']] };
 // open@desk and launch@desk were changed in the app after these scripts wrote them (the status note's SERVED row, review
 // comments 40–42): writing them again from here would undo that
 const FROZEN = ['open@desk', 'launch@desk'];

@@ -1,0 +1,17 @@
+{
+ "$name": "glass",
+ "about": "A frosted glass prism lying on one face: the embedding model.",
+ "size": [130,150],
+ "params": {
+  "w": {"kind":"number","default":130,"about":"its base mm"},
+  "h": {"kind":"number","default":110,"about":"mm"},
+  "len": {"kind":"number","default":150,"about":"mm"},
+  "color": {"kind":"text","default":"","about":"its glass"}
+ },
+ "channels": {
+  "rise": {"kind":"number","default":1,"about":"grows up out of the paper, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"a lilac light inside, 0 → 1"}
+ },
+ "code": {"file":"parts/glass/glass.js"},
+ "made": {"by":"hand","at":1795674304274}
+}

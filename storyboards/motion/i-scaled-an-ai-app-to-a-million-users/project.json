@@ -9,11 +9,11 @@
  },
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard","cylinder","table","memcard","bucket","slab","clay","crowd","wrap","card","ltag","band","stamp","dial","ticket","worldmap"]
+  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard","cylinder","table","memcard","bucket","slab","clay","crowd","wrap","card","ltag","band","stamp","dial","ticket","worldmap","glass","gridmap"]
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["open@desk","launch@desk","style@test","pirates@desk","queue@desk","cache@desk"]
+  "order": ["open@desk","launch@desk","style@test","pirates@desk","queue@desk","cache@desk","vector@desk"]
  },
  "play": {
   "roadmap-wall": "open@desk",
@@ -38,7 +38,11 @@
   "same-question": "cache@desk",
   "redis": "cache@desk",
   "cdn": "cache@desk",
-  "sticky-note": "cache@desk"
+  "sticky-note": "cache@desk",
+  "zero-results": "vector@desk",
+  "meaning-map": "vector@desk",
+  "nearest": "vector@desk",
+  "beside-postgres": "vector@desk"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }

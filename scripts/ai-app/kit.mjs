@@ -150,6 +150,16 @@ export const TYPES = {
     channels: { roll: num(1, 'unrolled from its black end, 0 → 1'), seal: num(0, 'a stamped ink seal on its last part, 0 → 1'), lit: num(0, 'the highlight on part hi, 0 → 1') },
   },
   stamp: { about: 'A rubber stamp that moves by itself: a charcoal clay grip on a round sole.', size: [62, 62], params: { w: num(62, 'mm'), d: num(62, 'mm') }, channels: {} },
+  glass: {
+    about: 'A frosted glass prism lying on one face: the embedding model.', size: [130, 150],
+    params: { w: num(130, 'its base mm'), h: num(110, 'mm'), len: num(150, 'mm'), color: text('', 'its glass') },
+    channels: { rise: num(1, 'grows up out of the paper, 0 → 1'), glow: num(0, 'a lilac light inside, 0 → 1') },
+  },
+  gridmap: {
+    about: 'The map of meaning: a sheet of squared paper with two named pencil axes, hand names for clusters, a dashed ring for a search.', size: [460, 330],
+    params: { w: num(460, 'mm'), d: num(330, 'mm'), axes: list(['STYLE', 'MOOD'], 'the two axes\' names'), more: text('', 'a small note, e.g. + 766 more'), labels: list([], '[{ text, x, z, col }] mm from its middle'), ring: list([], '[x, z, rx, rz] mm from its middle'), walls: num(0, 'mm high: two squared-paper walls along its back and left edges (a corner of grids)'), color: text('', 'its paper') },
+    channels: { walls: num(0, 'the walls raised, 0 → 1'), axes: num(0, 'the axes drawn and named, 0 → 1'), more: num(0, '0 → 1'), labels: num(0, 'cluster names shown, 0 → n'), ring: num(0, 'the ring drawn round, 0 → 1') },
+  },
   worldmap: {
     about: 'A paper world map: the continents in soft pencil, places pinned and named as they are spoken.', size: [520, 250],
     params: { w: num(520, 'mm'), d: num(250, 'mm'), places: list([], '[{ name, lon, lat }]'), color: text('', 'its card') },
