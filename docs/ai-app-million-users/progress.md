@@ -91,7 +91,7 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 | 36–39 | three-am … reality-check | k8s | k8s@desk | built; plan + visual reviews applied (renders/ai-app/reviews/k8s/); view measured clean (30 px); committed with this note. Not re-reviewed after the fixes |
 | 40–42 | the-typo … canary | cicd | cicd@desk | built; plan + visual reviews applied (renders/ai-app/reviews/cicd/); view measured clean (30 px); committed with this note. Not re-reviewed after the fixes |
 | 43–45 | all-green … the-trace | observe | observe@desk | built; plan + visual reviews applied (renders/ai-app/reviews/observe/); view measured clean (29 px, 4.04 m); committed with this note. Not re-reviewed after the fixes |
-| 46–47 | whole-picture, back-to-one | close | close@desk | — |
+| 46–47 | whole-picture, back-to-one | close | close@desk | built; plan reviews (the four roles written by two agents), their merge and one visual review applied (renders/ai-app/reviews/close/); view measured clean (30 px, 4.25 m); committed with this note. Not re-reviewed after the fixes |
 
 ### How a chapter is built (the tools of this run)
 
@@ -209,6 +209,18 @@ the glass panels are not (a code part is needed, like parts/glass).
   a red dot, TRACING: that is this take at about 92 s).
 - The status note can show words instead of a number (hud.js: a metric's sixth field), used for ERRORS — —.
 - New on the board: logo X (Simple Icons).
+
+### How the video ends (scene 47)
+
+- The camera pulls back to 4.25 m so that bare paper in front of the desk is in the frame. A roadmap sheet lands there
+  and is struck through; the two questions are written large on two pencil rules, as spoken: "What problem breaks
+  without this tool?" / "Do I actually have that problem yet?".
+- As the second is written every clay piece that came after launch day turns almost to the paper's colour (clay
+  `dim` with dimCol #e6dfd0), back to front; the phone, API server 1 in its crate, POSTGRESQL and the storage cup keep
+  their colour; USERS rolls down to 1. The board's own note for this scene asked for the pieces to leave one by one with
+  their scar tags and a push in on the trio: in fifteen seconds that did not fit the two questions, so the pieces stay
+  and go pale (decided alone).
+- Printed names, the glass prism, the panels and the paper cards keep their ink (not faded).
 
 ### Decisions made alone (for the creator to overrule)
 

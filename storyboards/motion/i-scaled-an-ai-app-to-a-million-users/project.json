@@ -13,7 +13,7 @@
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["open@desk","launch@desk","style@test","pirates@desk","queue@desk","cache@desk","vector@desk","scale@desk","docker@desk","k8s@desk","cicd@desk","observe@desk"]
+  "order": ["open@desk","launch@desk","style@test","pirates@desk","queue@desk","cache@desk","vector@desk","scale@desk","docker@desk","k8s@desk","cicd@desk","observe@desk","close@desk"]
  },
  "play": {
   "roadmap-wall": "open@desk",
@@ -60,7 +60,9 @@
   "canary": "cicd@desk",
   "all-green": "observe@desk",
   "three-pillars": "observe@desk",
-  "the-trace": "observe@desk"
+  "the-trace": "observe@desk",
+  "whole-picture": "close@desk",
+  "back-to-one": "close@desk"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }
