@@ -1,14 +1,19 @@
-// The airport lesson's audio, spoken by the studio's local Kokoro voices (tools/voice.ts runVoice), one run per voice:
-// the check-in agent (bf_emma), the learner's model answers, phrases and vocabulary (bm_george), the gate announcement
-// (bm_fable) with an airport chime before it and a public-address sound. All British, as the IPA on screen is. Each line is
-// written as AAC in the board's asset folder; audio.json lists them with their words as the subtitles show them, how
-// long they run, and when each word is said (forced-aligned with wav2vec2, tools/voice/align.py), for the player to
-// light the words as they are spoken.
+// The airport lesson's audio, spoken by VoxCPM2 through VoiceStudio (tools/voice-voicestudio.ts): three voices designed
+// for the lesson from a description and saved as VoiceStudio profiles (voice-cast.json, made by cast-voices.py), each
+// line cloned from its profile so a voice stays the same from line to line: Amy, the check-in agent; the learner's
+// model lines and words; the announcer, with an airport chime before and a public-address sound. All British, as the
+// IPA on screen is. Each line has its own take (a seed, voice-cast.json `seeds`, else one drawn from its id) and may
+// have a direction (`directions`: "slow" for the learner's model phrases, the one VoxCPM2 reliably follows), so a run
+// gives the same audio and a bad take is re-rolled by changing its seed alone; spoken lines are kept in
+// renders/voice/airport-lesson/<voice>/ and only new or changed ones are spoken again. Each line is written as AAC in
+// the board's asset folder; audio.json lists them with their words as the subtitles show them, how long they run, and
+// when each word is said (forced-aligned with wav2vec2, tools/voice/align.py), for the player to light the words.
 // A line is written as shown, with {shown|spoken} where the subtitle and the voice differ ("Seat {14C,|fourteen C,}").
+// VoiceStudio must be open, with VoxCPM2 installed.
 //   node --import tsx showcases/english/voices.ts
 import { execFileSync } from 'node:child_process';
-import { mkdir, writeFile } from 'node:fs/promises';
-import os from 'node:os';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { spokenLetters } from '../../src/voice/alignment.ts';
 import { runVoice, xttsPython } from '../../tools/voice.ts';
@@ -16,10 +21,14 @@ import { pythonJob } from '../../tools/voice-python.ts';
 
 const BOARD = 'check-in-at-the-airport';
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, '..', '..');
-const OUT = path.join(ROOT, 'scenes', 'assets', BOARD, 'audio');
+const OUT = path.join(ROOT, 'scenes', 'assets', BOARD, 'audio'), RUNS = path.join(ROOT, 'renders', 'voice', 'airport-lesson');
+/** The cast: each voice's VoiceStudio profile (designed by cast-voices.py), and a seed for any line re-rolled by hand. */
+const CAST = JSON.parse(await readFile(path.join(HERE, 'voice-cast.json'), 'utf8')) as { model: string; voices: Record<string, { profile: string; name: string }>; seeds?: Record<string, number>; directions?: Record<string, string> };
+/** A line's take: its own when one is set, else one drawn from its id (the same every run). */
+const seedOf = (id: string) => CAST.seeds?.[id] ?? 100000 + parseInt(createHash('sha1').update(id).digest('hex').slice(0, 8), 16) % 900000;
 const LINES: Record<string, { id: string; text: string }[]> = {
   // Amy, the check-in agent
-  bf_emma: [
+  amy: [
     { id: 'a-sp-passport', text: 'Morning! Passport first, please.' },
     { id: 'a-sp-pass', text: 'And your boarding pass?' },
     { id: 'a-sp-suitcase', text: 'Is that your suitcase?' },
@@ -39,7 +48,7 @@ const LINES: Record<string, { id: string; text: string }[]> = {
     { id: 'a-08-open', text: 'Anything else I can help you with before you go?' },
   ],
   // the learner's model lines and words
-  bm_george: [
+  you: [
     { id: 'w-passport', text: 'Passport.' },
     { id: 'w-boardingpass', text: 'Boarding pass.' },
     { id: 'w-suitcase', text: 'Suitcase.' },
@@ -48,12 +57,9 @@ const LINES: Record<string, { id: string; text: string }[]> = {
     { id: 'y-window', text: 'Could I possibly have a window seat?' },
     { id: 'y-move', text: 'Could I move a few things to my carry-on?' },
     { id: 'y-boarding', text: 'Could you tell me what time boarding starts?' },
-    { id: 'y-07-good', text: 'Yes, I packed it myself, and no liquids over {100 ml.|a hundred millilitres.}' },
-    { id: 'y-07-self', text: 'Yes, I packed myself.' },
-    { id: 'y-07-friend', text: 'No, my friend packed it for me.' },
   ],
   // the terminal's announcements (a chime first, a public-address sound)
-  bm_fable: [
+  pa: [
     { id: 'pa-03', text: 'Good morning, and welcome to Terminal 5. Flight {BA502|B A five oh two} to Lisbon, departing at {10:40,|ten forty,} is expected to board from gate {14.|fourteen.} Please keep your bags with you at all times.' },
     { id: 'pa-09', text: 'Attention, please. Flight {BA520|B A five twenty} to Lyon will now depart from gate {40.|forty.} Passengers on flight {BA502|B A five oh two} to Lisbon: boarding starts at {10:10|ten past ten} from gate {14,|fourteen,} on the left after security.' },
   ],
@@ -85,19 +91,27 @@ function shownTimes(groups: { shown: string[]; spoken: string[] }[], times: ([nu
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
 await mkdir(OUT, { recursive: true });
-const tmp = path.join(os.tmpdir(), `lesson-voices-${process.pid}`);
+
 const list: Record<string, { file: string; text: string; seconds: number; words?: ([number, number] | null)[] }> = {};
 const toAlign: { id: string; wav: string; words: string[]; groups: { shown: string[]; spoken: string[] }[]; shift: number }[] = [];
 const seconds = (f: string) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim());
-for (const [voice, lines] of Object.entries(LINES)) {
-  const out = path.join(tmp, voice), parsed = new Map(lines.map(l => [l.id, parse(l.text)]));
+for (const [role, lines] of Object.entries(LINES)) {
+  const cast = CAST.voices[role];
+  if (!cast) throw new Error(`voice-cast.json has no voice "${role}".`);
+  const out = path.join(RUNS, role), parsed = new Map(lines.map(l => [l.id, parse(l.text)]));
   await mkdir(out, { recursive: true });
+  // each line with its take: the same words and seed are the same audio, so an unchanged line is kept from the last run
   const manifest = await runVoice({
-    engine: 'kokoro', voice, speed: 1, out, name: 'track.wav',
-    script: { title: `${BOARD} ${voice}`, format: 'narration', clips: lines.map((l, i) => ({ id: l.id, title: l.id, start: i * 8, text: parsed.get(l.id)!.spoken })) },
+    engine: 'voicestudio', model: CAST.model, voice: cast.profile, speed: 1, out, name: 'track', numbers: false,
+    script: { title: `${BOARD} ${role}`, format: 'narration', clips: lines.map((l, i) => ({ id: l.id, title: l.id, start: i * 12, text: `${CAST.directions?.[l.id] ? `[emotion:${CAST.directions[l.id]}] ` : ''}[seed:${seedOf(l.id)}] ${parsed.get(l.id)!.spoken}` })) },
   } as Parameters<typeof runVoice>[0]);
   for (const c of manifest.clips) {
-    const src = path.isAbsolute(c.file) ? c.file : path.join(out, c.file), file = `${c.id}.m4a`, dest = path.join(OUT, file), p = parsed.get(c.id)!;
+    const spoken = path.isAbsolute(c.file) ? c.file : path.join(out, c.file), file = `${c.id}.m4a`, dest = path.join(OUT, file), p = parsed.get(c.id)!;
+    // the take's silence at either end cut to a breath (VoxCPM2 can leave most of a second before the first word), before
+    // it is encoded and aligned, so the words' times are the file's
+    const src = path.join(out, 'trimmed', `${c.id}.wav`);
+    await mkdir(path.dirname(src), { recursive: true });
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', spoken, '-af', 'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.08,areverse,silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.2,areverse', src]);
     if (c.id.startsWith('pa-')) {
       // the airport's three-note chime, then the voice as a public-address system has it: band-limited, a little room
       const chime = path.join(out, 'chime.wav');
@@ -109,7 +123,7 @@ for (const [voice, lines] of Object.entries(LINES)) {
     list[c.id] = { file: `audio/${file}`, text: p.shown, seconds: r2(seconds(dest)) };
     toAlign.push({ id: c.id, wav: src, words: p.spoken.split(/\s+/).map(spokenLetters), groups: p.groups, shift: c.id.startsWith('pa-') ? CHIME : 0 });
   }
-  console.log(`${voice}: ${manifest.clips.length} lines`);
+  console.log(`${role} (${cast.name}): ${manifest.clips.length} lines`);
 }
 // every line's words found in its recording, in one run of the aligner
 const byId = new Map(toAlign.map(a => [a.id, a]));

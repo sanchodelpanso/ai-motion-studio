@@ -60,11 +60,18 @@ The creator's rule: **images are generated only as photos of the airport; every 
 
 ## Audio
 
-[voices.ts](voices.ts) speaks every line with the studio's local Kokoro voices. The voices are British, and each line is aligned word by word with wav2vec2, so the words light as they are said. Lines are written `{shown|spoken}` where the two differ: "BA502" is said "B A five oh two", and "10:10" in the gate update is said "ten past ten".
+The voices are **VoxCPM2 through VoiceStudio** (re-voiced 2026-11-26, after Kokoro). VoxCPM2 can design a voice from a written description. A designed voice drifts from line to line, though, so each voice was designed once and then cloned for every line:
 
-- Amy, `bf_emma`: 17 lines.
-- The learner's model lines and the words, `bm_george`: 11 lines.
-- The two announcements, `bm_fable`: an airport chime, then a voice band-limited like a public-address system.
+- **The cast** ([cast-voices.py](cast-voices.py), recorded in [voice-cast.json](voice-cast.json)). Each role's description was read in character with four seeds. Every take was heard back with faster-whisper and measured for pitch and pace, and the chosen one was saved as a VoiceStudio profile:
+  - **Amy** (profile "Airport lesson · Amy (check-in agent)"): "a friendly British woman in her thirties, an airline check-in agent…", seed 33. Pitch 251 Hz, 3.7 syllables a second.
+  - **the traveller**, the learner's model lines and words ("Airport lesson · Traveller (model lines)"): "a young British man in his twenties…", seed 33. 129 Hz.
+  - **the announcer** ("Airport lesson · Announcer"): "a calm middle-aged British man, an airport public address announcer…", seed 22. 132 Hz. His lines get the airport chime first and a public-address sound, as before.
+- **The lines** ([voices.ts](voices.ts)) are cloned from their voice's profile. Each has its own seed, so a run gives the same audio and one line can be spoken again alone. Spoken lines are kept in `renders/voice/airport-lesson/`.
+- **The learner's model phrases** ("Could I possibly have a window seat?", "Could I move a few things…", "Could you tell me what time boarding starts?") carry the direction "slow". It is the one direction VoxCPM2 reliably follows, and plain takes ran at 5.8–6.2 syllables a second, brisk for A2–B1 learners to repeat.
+- **Checked** by [check-voices.py](check-voices.py): every line heard back with faster-whisper (small.en, offline), its words compared with numbers normalised ("ten past ten" = "10 past 10"), and its pace measured. A line that misses a word or runs too fast is re-rolled with [reroll-voices.py](reroll-voices.py): several seeds tried, the best take kept. A take is kept only if every word is right, its pace is nearest the target, and its pitch is within 12% of the voice's own.
+- **Silence trimmed**: VoxCPM2 can leave most of a second before the first word, so each take's ends are cut to a breath (0.08 s before, 0.2 s after) before it is encoded and aligned.
+- **Words still light as they are said**: every line is aligned word by word with wav2vec2, as before. Lines are written `{shown|spoken}` where the two differ: "BA502" is said "B A five oh two", and "10:10" in the gate update is said "ten past ten".
+- **Amy's live replies** in step 8 are still spoken by the browser's own voice, so they sound different from the recorded Amy.
 
 The flight is BA502, as in the creator's blueprint. Version 2 used a fictional airline.
 
