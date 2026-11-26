@@ -12,6 +12,8 @@ Five or six showcases for an e-learning agency, made with the studio. Some are v
 | [photography/lesson-plan.md](photography/lesson-plan.md) | The ten-step aperture lesson as built (phase 2): the stage, the steps, what the player gained |
 | [photography/stage.ts](photography/stage.ts) | Laid the ten steps out on the board: the camera's views and arcs, the optics, lesson.json (run while tuning) |
 | [photography/make-blur-test.ts](photography/make-blur-test.ts), [photoprint.js](photography/photoprint.js), [depth-map.py](photography/depth-map.py) | The blur test (decision 5): the board `aperture-blur-test`, a generated toy-town photo blurred by its estimated depth beside the live 3D blur |
+| [english/lesson-plan.md](english/lesson-plan.md) | The languages showcase as built: "Check-in at the Airport", an English for Travel sample lesson on the board `check-in-at-the-airport`. Its photos are generated, every word and number on them is code |
+| [english/make-board.ts](english/make-board.ts), [airport.js](english/airport.js), [voices.ts](english/voices.ts) | Made and laid out the airport board (photos copied in with depth maps, camera framings, lesson.json); its stage part (photos on a plane, the scale's display and the departure board drawn in code); its spoken lines (Kokoro, word-aligned) |
 | [spike/PLAN.md](spike/PLAN.md) | Plan for the first technical proof: one knob, one step, one standalone page |
 | [spike/FINDINGS.md](spike/FINDINGS.md) | What the spike showed: every check's result, the decisions it closed, follow-ups, how to run it |
 | [spike/](spike/) | The spike itself: a lens and a blur-lab lesson, the build and the check run. Its player now lives in the app, `src/lesson/` |
@@ -28,6 +30,7 @@ Five or six showcases for an e-learning agency, made with the studio. Some are v
 | 2026-11-25 | Spike built and checked: go. 33 checks pass. Open: live blur or stills (F2), Safari and Firefox (G3), frame time on the M1 Air (F3) |
 | 2026-11-26 | Phase 1 of [PLAN.md](PLAN.md) built and checked: lessons are boards (`kind: "lesson"`), the Lesson workspace plays them and takes comments on a state, "New lesson", the chat knows lessons. First lesson board: `demystifying-aperture` (the spike's three steps). Next: the creator's call on PLAN.md's open decisions, then the ten-step lesson |
 | 2026-11-26 | Phase 2: yes to all six decisions; the ten-step lesson built on `demystifying-aperture` (one toy-town stage, live depth-aware blur, every blueprint interaction), played through by hand in the app (28 checks), reviewed by two reviewer agents. Blur test on `aperture-blur-test` for the creator to judge |
+| 2026-11-26 | Languages: "Check-in at the Airport" (the creator's pick over the brief's restaurant), an English for Travel sample lesson on `check-in-at-the-airport`. The creator's rule: images are only generated photos of the airport, the rest is built in code. Ten steps (find the words, sounds, polite requests, a dialogue that pauses to repeat, a bag to bring under 23 kg, a security question, a speech check, a gate announcement, a boarding pass), native voices aligned word by word, speech recognition a marked demo. Played through in the app and reviewed by two reviewer agents |
 
 ## Decisions so far
 
@@ -53,4 +56,4 @@ To settle before building the lesson, not in the spike:
 
 ## Which showcases are interactive
 
-Known so far: photography (interactive lesson) and logistics (interactive 3D marketing demo). The rest are to be decided, some as plain videos.
+Known so far: photography and languages (interactive lessons) and logistics (interactive 3D marketing demo). The rest are to be decided, some as plain videos.

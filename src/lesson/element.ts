@@ -9,6 +9,7 @@
 import { Stage, type StageModule } from './stage.ts';
 import { Sound } from './sound.ts';
 import { STAGE, UI } from './ui.ts';
+import { Voice } from './voice.ts';
 import type { Goal, Lesson, LessonEventDetail, LessonEventType, State, Step } from './types.ts';
 
 /** cubic-bezier(x1, y1, x2, y2) as CSS has it: progress over time. */
@@ -24,7 +25,7 @@ function bezier(x1: number, y1: number, x2: number, y2: number) {
 }
 // the design system's motion: a detent's snap and the blades' change are a small physical spring (180 ms); without
 // motion, a plain ease out (120 ms) and dissolves in place of camera moves
-const SPRING = bezier(.34, 1.56, .64, 1), EASE_OUT = bezier(0, 0, .2, 1);
+const SPRING = bezier(.34, 1.56, .64, 1), EASE_OUT = bezier(0, 0, .2, 1), EASE_IO = bezier(.55, 0, .25, 1);
 const systemReduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Further than this (seconds of the take) from where the camera is, a step is reached by a dissolve, not a move. */
 const FAR = 1.7;
@@ -60,6 +61,8 @@ export class LessonPlayer extends HTMLElement {
   ui: UI | null = null;
   stage: Stage | null = null;
   readonly sound = new Sound();
+  /** The lesson's spoken lines (Lesson.audio), when it has any. */
+  voice: Voice | null = null;
   /** Every event sent, in order (what an LMS would have been told). */
   readonly log: LessonEventDetail[] = [];
   readonly stats = { frames: 0, evaluations: 0 };
@@ -91,6 +94,9 @@ export class LessonPlayer extends HTMLElement {
   private resting = false;
   private compareDue = false;
   private born = performance.now();
+  /** The step's speech (its lines, its conversation, the first word to find) waits for the camera to arrive. */
+  private talkDue = false;
+  private findTimer = 0;
   private loading = false;
   private observers: { disconnect(): void }[] = [];
 
@@ -119,13 +125,14 @@ export class LessonPlayer extends HTMLElement {
     }
     this.lesson = lesson;
     const root = new URL(lesson.root ?? './', src);
-    const [mod] = await Promise.all([import(/* @vite-ignore */ new URL(lesson.stage.module, src).href) as Promise<{ default: StageModule }>, loadAssets(lesson.assets ?? {}, root), fontsReady()]);
+    const voice = this.voice = lesson.audio && Object.keys(lesson.audio).length ? new Voice(lesson.audio, root, () => this.sound.muted) : null;
+    const [mod] = await Promise.all([import(/* @vite-ignore */ new URL(lesson.stage.module, src).href) as Promise<{ default: StageModule }>, loadAssets(lesson.assets ?? {}, root), fontsReady(), voice?.load()]);
     const ui = this.ui = new UI(this, lesson, {
       next: () => { if (this.canNext()) this.go(ui.nextShown(this.index()), true); },
       back: () => { const i = ui.prevShown(this.index()); if (i >= 0) this.go(i, true); },
       go: i => this.go(i, true),
       open: id => { const i = lesson.steps.findIndex(s => s.id === id); if (i >= 0) this.go(i, true); },
-      mute: () => { this.sound.setMuted(!this.sound.muted); ui.setMuted(this.sound.muted); },
+      mute: () => { this.sound.setMuted(!this.sound.muted); this.voice?.setMuted(this.sound.muted); ui.setMuted(this.sound.muted); },
       reset: () => this.reset(),
       cta: id => this.emit('cta', { id }),
       knob: (name, i) => this.setKnob(name, i, 'input'),
@@ -145,7 +152,15 @@ export class LessonPlayer extends HTMLElement {
       grabMove: (x, y) => this.turnRing(x, y),
       grabEnd: () => this.letGoRing(),
       grabbable: (x, y) => this.pointerOver(x, y),
+      replay: () => this.sayFindWord(),
+      heard: id => this.heard(id),
+      spoke: () => { const s = this.step(); if (s.goal?.kind === 'speak') this.pass(s); },
+      talked: () => { const s = this.step(); if (s.goal?.kind === 'dialogue') this.pass(s); },
+      turns: (done, of) => { const s = this.step(); if (s.goal?.kind === 'dialogue' && !this.state.passed.includes(s.id)) ui.progress(`${done} of ${of} said`); },
+      move: name => this.play([name]),
+      facts: sets => { this.state.facts = { ...this.state.facts, ...sets }; this.save(); },
     });
+    ui.voice = voice;
     ui.setMuted(this.sound.muted);
     this.state = this.restore();
     for (const [name, k] of Object.entries(lesson.knobs)) this.shown[name] = (this.state.knobs[name] ?? 0) / (k.stops.length - 1);
@@ -186,6 +201,7 @@ export class LessonPlayer extends HTMLElement {
         const s = this.fresh(); s.step = id!;
         s.passed = L.steps.slice(0, i).filter(x => x.goal).map(x => x.id);
         for (const [n, k] of Object.entries(L.knobs)) { const j = k.stops.indexOf(q.get(n) ?? ''); if (j >= 0) s.knobs[n] = j; }
+        this.credit(s, i);
         this.restoredFrom = 'url';
         return s;
       }
@@ -201,9 +217,30 @@ export class LessonPlayer extends HTMLElement {
   }
   private save() { if (this.restoredFrom === 'url') return; try { localStorage.setItem(this.key, JSON.stringify(this.state)); } catch { /* storage off */ } }
 
+  /**
+   * A step's words with what they name filled in: "{total}", its total goal's sum now (for a step skipped over, the most
+   * it may be); "{seat}" and the like, the facts the learner has earned.
+   */
+  private fill(step: Step, text: string, state = this.state, skipped = false): string {
+    const g = step.goal;
+    if (g?.kind === 'total') text = text.replace(/\{total\}/g, (skipped ? g.atMost : this.totalOf(g, state)).toFixed(1));
+    return text.replace(/\{([a-zA-Z][\w-]*)\}/g, (m, k: string) => state.facts?.[k] ?? m);
+  }
+  /** A total goal's sum: its start, less each part whose knob is at its last stop. */
+  private totalOf(g: Extract<Goal, { kind: 'total' }>, state = this.state): number {
+    let v = g.start;
+    for (const [k, w] of Object.entries(g.parts)) { const kn = this.lesson!.knobs[k]; if (kn && (state.knobs[k] ?? 0) === kn.stops.length - 1) v -= w; }
+    return Math.round(v * 100) / 100;
+  }
+  /** The facts the steps before `upTo` earn, as if each was passed (a state opened part of the way in). */
+  private credit(state: State, upTo: number) {
+    for (const s of this.lesson!.steps.slice(0, upTo)) if (s.sets) { state.facts ??= {}; for (const [k, v] of Object.entries(s.sets)) state.facts[k] ??= this.fill(s, v, state, true); }
+  }
+
   /** Start again: saved progress forgotten, back to the first step's opening. */
   reset() {
     if (!this.lesson) return;
+    this.voice?.stop();
     try { localStorage.removeItem(this.key); } catch { /* storage off */ }
     this.restoredFrom = 'fresh';
     this.state = this.fresh(); this.lastAttempt = {};
@@ -217,7 +254,9 @@ export class LessonPlayer extends HTMLElement {
   private show(index: number, dir: number, restoring: boolean) {
     const L = this.lesson!, step = L.steps[index];
     this.state.step = step.id;
-    clearTimeout(this.holdTimer);
+    clearTimeout(this.holdTimer); clearTimeout(this.findTimer);
+    this.voice?.stop();
+    this.talkDue = true;
     const passed = this.state.passed.includes(step.id);
     // a step's starting values, only while its task is open: going back to a step done keeps the learner's own (a list:
     // one of its values at random, as a quiz's hidden answer)
@@ -232,14 +271,82 @@ export class LessonPlayer extends HTMLElement {
     if (step.idle && !passed) this.play([step.idle]);
     this.ring = null;
     this.ui!.show(step, index, dir, this.state, passed);
+    this.ui!.setPins(this.pinsShown(step));
     this.ui!.nav(index, this.state, this.reach());
     if (!passed && step.goal?.kind === 'visited') this.ui!.progress(this.visitedText(step));
+    if (!passed && step.goal?.kind === 'find') { const it = this.findItem(step); if (it) { this.ui!.prompt(`Find the ${L.pins![it.pin].text}.`); this.ui!.progress(`${(this.state.found?.[step.id] ?? []).length} of ${step.goal.items.length}`); } }
+    if (!passed && step.goal?.kind === 'total') this.ui!.progress(this.totalText(step.goal));
     this.openPinId = null;
     this.compareDue = true;
     this.save();
     this.emit('step-started', { index, title: step.title });
     const shown = L.steps.filter(s => !s.hidden), at = shown.indexOf(step);
     this.ui!.announce(`${at >= 0 ? `Step ${at + 1} of ${shown.length}` : 'Sandbox'}: ${step.title}. ${step.prompt ?? ''}`, true);
+  }
+
+  private totalText(g: Extract<Goal, { kind: 'total' }>) { const u = g.unit ? ` ${g.unit}` : ''; return `${this.totalOf(g).toFixed(1)}${u} of ${g.atMost}${u}`; }
+  /** The pins a step shows: all of them, except a find task's things until each is found. */
+  private pinsShown(step: Step): string[] {
+    const ids = step.pins ?? [], g = step.goal;
+    if (g?.kind !== 'find' || this.state.passed.includes(step.id)) return ids;
+    const found = this.state.found?.[step.id] ?? [];
+    return ids.filter(id => !g.items.some(i => i.pin === id) || found.includes(id));
+  }
+  /** The thing a find task asks for now (null once all are found). */
+  private findItem(step = this.step()) {
+    const g = step.goal;
+    if (g?.kind !== 'find') return null;
+    const found = this.state.found?.[step.id] ?? [];
+    return g.items.find(i => !found.includes(i.pin)) ?? null;
+  }
+  /** The word a find task asks for, said (again). */
+  private sayFindWord() {
+    const step = this.step(), it = this.findItem(step);
+    if (it?.audio && !this.state.passed.includes(step.id)) this.voice?.play(it.audio);
+  }
+  /** Whether a point of the picture is on a pin's pieces. */
+  private hits(pinId: string, x: number, y: number): boolean {
+    const pin = this.lesson!.pins?.[pinId], path = pin ? this.stage?.pick(pin.on, x, y) : null;
+    return !!pin && !!path && (pin.hit ?? [pin.anchor]).some(n => path.includes(n));
+  }
+  /** A thing found: the one asked for (its pin shown, its word said, the next asked for), or another (named, and the ask repeated). */
+  private found(step: Step, pinId: string) {
+    const L = this.lesson!, g = step.goal as Extract<Goal, { kind: 'find' }>, list = ((this.state.found ??= {})[step.id] ??= []);
+    const want = this.findItem(step), pin = L.pins![pinId], item = g.items.find(i => i.pin === pinId)!;
+    this.touch();
+    clearTimeout(this.findTimer);
+    if (list.includes(pinId)) { this.openPin(pinId); return; }
+    if (want && want.pin !== pinId) {
+      const n = this.state.attempts[step.id] = (this.state.attempts[step.id] ?? 0) + 1;
+      this.emit('attempt', { result: 'fail', value: pin.text, attempts: n });
+      if (item.audio) this.voice?.play(item.audio);
+      const msg = `That's the ${pin.text}. Find the ${L.pins![want.pin].text}.`;
+      this.ui!.passed(msg, true); this.ui!.announce(msg, true);
+      this.save();
+      return;
+    }
+    list.push(pinId);
+    this.ui!.setPins(this.pinsShown(step));
+    this.emit('hotspot', { pin: pinId, found: true });
+    if (item.audio) this.voice?.play(item.audio);
+    const next = this.findItem(step);
+    if (!next) { this.pass(step); return; }
+    this.sound.chime();
+    this.ui!.prompt(`Find the ${L.pins![next.pin].text}.`);
+    this.ui!.progress(`${list.length} of ${g.items.length}`);
+    this.ui!.announce(`Found the ${pin.text}. Now find the ${L.pins![next.pin].text}.`, true);
+    // the next word once this one has been said
+    this.findTimer = window.setTimeout(() => this.sayFindWord(), ((item.audio && L.audio?.[item.audio]?.seconds) || .6) * 1000 + 500);
+    this.save();
+  }
+  /** A phrase heard to its end: counted, and a listening task judged. */
+  private heard(id: string) {
+    const step = this.step(), g = step.goal, list = ((this.state.heard ??= {})[step.id] ??= []);
+    if (!list.includes(id)) list.push(id);
+    this.save();
+    if (g?.kind !== 'listen' || this.state.passed.includes(step.id)) return;
+    const have = (step.phrases ?? []).filter(p => list.includes(p.audio)).length;
+    if (have >= (g.count ?? step.phrases?.length ?? 1)) this.pass(step);
   }
 
   /** A visited goal's progress: "2 of 3 stops", or which of the stops it names are reached ("1 of 2: f/1.4 ✓"). */
@@ -282,14 +389,15 @@ export class LessonPlayer extends HTMLElement {
     this.state.knobs[name] = index;
     const to = index / (n - 1), from = this.shown[name] ?? to;
     const less = this.reduced();
-    this.springs.set(name, { from, to, start: performance.now(), dur: less ? 120 : 180, ease: less ? EASE_OUT : SPRING });
+    // a detent's small spring; a thing carried across, eased over its own time
+    this.springs.set(name, { from, to, start: performance.now(), dur: less ? 120 : k.ms ?? 180, ease: less ? EASE_OUT : k.ms ? EASE_IO : SPRING });
     this.ui?.setKnob(name, index);
     if (source === 'input') {
       this.touch();
       this.sound.clicks(Math.abs(index - prev));
       this.emit('input', { knob: name, value: k.stops[index], from: k.stops[prev] });
-      const zone = index <= 2 ? 'Wide opening, lots of light.' : index >= 6 ? 'Small opening, little light.' : 'A middle opening.';
-      this.ui?.announce(`${k.label} set to ${k.stops[index]}. ${zone}`);
+      const note = k.notes?.[index];
+      this.ui?.announce(`${k.label}: ${k.stops[index]}.${note ? ` ${note}.` : ''}`);
       this.onInput(name, index);
     }
     this.save();
@@ -308,6 +416,7 @@ export class LessonPlayer extends HTMLElement {
 
   private onInput(name: string, index: number) {
     const step = this.step(), g = step.goal;
+    if (g?.kind === 'total' && name in g.parts && !this.state.passed.includes(step.id)) { this.judgeTotal(step); return; }
     if (!g || !('knob' in g) || g.knob !== name || this.state.passed.includes(step.id)) return;
     this.ui!.prompt(step.prompt ?? '');
     if (g.kind === 'visited') {
@@ -316,6 +425,13 @@ export class LessonPlayer extends HTMLElement {
       this.ui!.progress(this.visitedText(step));
       if (g.stops?.length ? g.stops.every(s => v.includes(k.stops.indexOf(s))) : v.length >= (g.count ?? 3)) this.pass(step);
     } else if ((g.kind === 'equals' || g.kind === 'range') && !g.capture) this.armHold();
+  }
+  /** A budget's task: its sum shown, and passed once it is within the limit when the thing moved has landed. */
+  private judgeTotal(step: Step) {
+    const g = step.goal as Extract<Goal, { kind: 'total' }>, wait = Math.max(...Object.keys(g.parts).map(k => this.lesson!.knobs[k]?.ms ?? 180));
+    this.ui!.progress(this.totalText(g));
+    clearTimeout(this.holdTimer);
+    this.holdTimer = window.setTimeout(() => { if (this.step() === step && this.totalOf(g) <= g.atMost + 1e-9) this.pass(step); }, wait + 150);
   }
   /** A knob's task is judged once the value has stayed put for its hold: passing through the answer does not count. */
   private armHold() {
@@ -331,7 +447,7 @@ export class LessonPlayer extends HTMLElement {
   private settle(step: Step, captured: boolean) {
     if (this.step() !== step || this.state.passed.includes(step.id) || !step.goal) return;
     const g = step.goal, w = this.wanted(g);
-    if (!w || !('knob' in g)) return;
+    if (!w || (g.kind !== 'equals' && g.kind !== 'range')) return;
     const k = this.lesson!.knobs[g.knob], i = this.state.knobs[g.knob];
     if (i >= w[0] && i <= w[1]) { this.pass(step); return; }
     if (!captured && (this.dragging.has(g.knob) || this.lastAttempt[step.id] === i)) return;
@@ -356,7 +472,8 @@ export class LessonPlayer extends HTMLElement {
     const step = this.step(), g = step.goal;
     if (g?.kind !== 'choice' || this.state.passed.includes(step.id)) return;
     this.touch();
-    const k = this.lesson!.knobs[g.knob], right = k?.stops[this.state.knobs[g.knob] ?? 0] === option, why = g.explain?.[option] ?? '';
+    const k = g.knob ? this.lesson!.knobs[g.knob] : undefined, why = g.explain?.[option] ?? '';
+    const right = g.answer !== undefined ? option === g.answer : !!k && k.stops[this.state.knobs[g.knob!] ?? 0] === option;
     this.ui?.tools?.answered(option, right);
     if (right) { this.pass(step, `${step.passed ?? 'Correct!'} ${why}`.trim(), option); return; }
     const n = this.state.attempts[step.id] = (this.state.attempts[step.id] ?? 0) + 1;
@@ -373,14 +490,17 @@ export class LessonPlayer extends HTMLElement {
     const n = this.state.attempts[step.id] = (this.state.attempts[step.id] ?? 0) + 1, g = step.goal;
     const at = g && (g.kind === 'equals' || g.kind === 'range') ? this.lesson!.knobs[g.knob].stops[this.state.knobs[g.knob]] : value;
     if (at !== undefined) this.emit('attempt', { result: 'pass', value: at, attempts: n });
-    this.emit('step-passed', { attempts: n });
-    const said = message ?? step.passed ?? 'Done.';
+    // what the step earns, unless the learner already chose it (a seat picked in the conversation)
+    if (step.sets) { this.state.facts ??= {}; for (const [k, v] of Object.entries(step.sets)) this.state.facts[k] ??= this.fill(step, v); }
+    this.emit('step-passed', { attempts: n, ...(step.sets && { facts: { ...this.state.facts } }) });
+    const said = this.fill(step, message ?? step.passed ?? 'Done.');
     this.ui!.passed(said, false);
     this.ui!.nav(this.index(), this.state, this.reach());
     this.sound.chime();
     this.ui!.announce(said, true);
     this.touch();
     this.play(step.onPass ?? []);
+    this.ui!.talk?.afterPass();
     const goals = this.lesson!.steps.filter(s => s.goal);
     if (!this.state.completed && goals.every(s => this.state.passed.includes(s.id))) {
       this.state.completed = Date.now();
@@ -403,6 +523,20 @@ export class LessonPlayer extends HTMLElement {
   }
   private clickView(x: number, y: number) {
     const step = this.step(), g = step.goal;
+    // a thing to find: the one asked for, or another one (named)
+    if (g?.kind === 'find' && !this.state.passed.includes(step.id)) {
+      const it = g.items.find(i => this.hits(i.pin, x, y));
+      if (it) { this.found(step, it.pin); return; }
+    }
+    // a piece that moves a thing (its knob to a stop, or to its other end)
+    if (step.taps) {
+      const path = this.stage?.pick(step.taps.on, x, y), key = path && Object.keys(step.taps.map).find(n => path.includes(n));
+      if (key) {
+        const m = step.taps.map[key], k = this.lesson!.knobs[m.knob];
+        if (k) this.setKnob(m.knob, m.to !== undefined ? k.stops.indexOf(m.to) : (this.state.knobs[m.knob] ?? 0) > 0 ? 0 : k.stops.length - 1, 'input');
+        return;
+      }
+    }
     if (g?.kind === 'clicked' && !this.state.passed.includes(step.id) && this.stage?.pick(g.on, x, y)) {
       this.emit('hotspot', { part: g.on });
       this.pass(step);
@@ -466,9 +600,12 @@ export class LessonPlayer extends HTMLElement {
     if (moving) busy = true;
     this.stage.draw(this.t, owned);
     this.stats.frames++;
-    const ui = this.ui!, resting = this.t === this.target;
+    const ui = this.ui!, resting = this.t === this.target, anchor = (on: string, name: string) => this.stage!.anchor(on, name);
     ui.placePins(id => { const p = this.lesson!.pins?.[id]; return p ? this.stage!.anchor(p.on, p.anchor) : null; });
-    ui.tools?.frame(ui.canvas, (on, name) => this.stage!.anchor(on, name), resting);
+    ui.tools?.frame(ui.canvas, anchor, resting);
+    ui.talk?.frame(anchor);
+    // the step's speech once the camera has arrived (its bubbles placed by where things now are)
+    if (resting && this.talkDue) { this.talkDue = false; ui.talk?.begin(); this.sayFindWord(); }
     if (this.dissolving) { this.dissolving = false; ui.thaw(); }
     // what is drawn from a still camera (a comparison's other picture) once it rests, or the canvas changed size
     if (resting && (!this.resting || this.compareDue)) { this.compareDue = false; ui.tools?.rested(); }
@@ -488,21 +625,24 @@ export class LessonPlayer extends HTMLElement {
     for (const [name, p] of this.playing) {
       const m = L.moves?.[name], end = m?.keys.at(-1)?.[0] ?? 0;
       let t = (now - p.start) / 1000;
-      if (!m || (!m.loop && t >= end)) { this.playing.delete(name); continue; }
+      // a move that holds stays at its last value until the step changes
+      if (!m || (!m.loop && !m.hold && t >= end)) { this.playing.delete(name); continue; }
+      const held = !!m.hold && !m.loop && t >= end && p.fading === undefined;
       if (m.loop && end > 0) t %= end;
+      else if (m.hold) t = Math.min(t, end);
       let v = keysAt(m.keys, t);
       if (p.fading !== undefined) { const f = 1 - (now - p.fading) / 400; if (f <= 0) { this.playing.delete(name); continue; } v *= f; }
       for (const d of m.drives) sums.set(d, (sums.get(d) ?? 0) + v);
-      moving = true;
+      if (!held) moving = true;
     }
     for (const [d, v] of sums) { const [node, ch] = d.split('.'); owned.push([node, ch, v]); }
     return { owned, moving };
   }
 
-  /** Moves started by name (one playing starts again). */
+  /** Moves started by name (one playing starts again); a looping one not where less motion is asked for. */
   private play(names: string[]) {
-    const now = performance.now();
-    for (const n of names) if (this.lesson?.moves?.[n]) this.playing.set(n, { start: now });
+    const now = performance.now(), less = this.reduced();
+    for (const n of names) { const m = this.lesson?.moves?.[n]; if (m && !(m.loop && less)) this.playing.set(n, { start: now }); }
     if (names.length) this.invalidate();
   }
   /** The learner touched the step (a press, a key, a knob): its idle move lets go. */
@@ -516,15 +656,22 @@ export class LessonPlayer extends HTMLElement {
    * The pointer over the picture (-1, -1: gone): a step's hover move plays while it is over its node; true when what
    * is under it can be turned (a ring), for the cursor.
    */
-  private pointerOver(x: number, y: number): boolean {
-    if (!this.lesson || !this.state || !this.stage) return false;
+  private pointerOver(x: number, y: number): 'grab' | 'tap' | null {
+    if (!this.lesson || !this.state || !this.stage) return null;
     const step = this.step(), hov = step.hover;
     if (hov) {
       const over = x >= 0 && !!this.stage.pick(hov.on, x, y), p = this.playing.get(hov.move);
       if (over && (!p || p.fading !== undefined)) this.play([hov.move]);
       else if (!over && p && p.fading === undefined) { p.fading = performance.now(); this.invalidate(); }
     }
-    return !!step.ring && x >= 0 && !!this.stage.pick(step.ring.on, x, y);
+    if (x < 0) return null;
+    if (step.ring && this.stage.pick(step.ring.on, x, y)) return 'grab';
+    // what a click does something to: a thing to find, a piece that moves a thing, a pin's pieces
+    const g = step.goal;
+    if (g?.kind === 'find' && !this.state.passed.includes(step.id) && g.items.some(i => this.hits(i.pin, x, y))) return 'tap';
+    if (step.taps) { const path = this.stage.pick(step.taps.on, x, y); if (path && Object.keys(step.taps.map).some(n => path.includes(n))) return 'tap'; }
+    if ((step.pins ?? []).some(id => this.lesson!.pins?.[id]?.tip && this.pinsShown(step).includes(id) && this.hits(id, x, y))) return 'tap';
+    return null;
   }
 
   /** A press on a step's ring takes hold of it: turning round its axis turns its knob a stop each `deg`. */
@@ -600,6 +747,7 @@ export class LessonPlayer extends HTMLElement {
     const i = L.steps.findIndex(s => s.id === id);
     if (i < 0) return false;
     for (const s of L.steps.slice(0, i)) if (s.goal && !this.state.passed.includes(s.id)) this.state.passed.push(s.id);
+    this.credit(this.state, i);
     const from = this.index();
     if (i !== from) { this.show(i, i > from ? 1 : -1, false); if (this.stage) this.moveTo(L.steps[i].at, true); }
     for (const [n, v] of Object.entries(knobs)) { const j = L.knobs[n]?.stops.indexOf(v) ?? -1; if (j >= 0) this.setKnob(n, j, 'set'); }
@@ -630,13 +778,14 @@ export class LessonPlayer extends HTMLElement {
 
   /** For the spike's checks: what it is doing, and how long an evaluation of the take takes. */
   get debug() {
-    return { t: this.t, target: this.target, state: this.state, stats: this.stats, sound: { ...this.sound.played, state: this.sound.state }, shown: { ...this.shown }, playing: [...this.playing.keys()], timeEvaluate: (n: number) => this.stage?.timeEvaluate(n) ?? -1, contextLost: () => this.stage?.renderer.renderer.getContext().isContextLost() ?? null };
+    return { t: this.t, target: this.target, state: this.state, stats: this.stats, sound: { ...this.sound.played, state: this.sound.state }, voice: { ...this.voice?.played, now: this.voice?.playing ?? null }, shown: { ...this.shown }, playing: [...this.playing.keys()], timeEvaluate: (n: number) => this.stage?.timeEvaluate(n) ?? -1, contextLost: () => this.stage?.renderer.renderer.getContext().isContextLost() ?? null };
   }
 
   private dispose() {
     cancelAnimationFrame(this.queued); this.queued = 0;
-    clearTimeout(this.holdTimer);
+    clearTimeout(this.holdTimer); clearTimeout(this.findTimer);
     this.observers.forEach(o => o.disconnect()); this.observers = [];
+    this.ui?.talk?.dispose(); this.voice?.dispose();
     this.stage?.dispose(); this.sound.dispose();
   }
 }

@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "id": "check-in-at-the-airport",
+  "title": "Check-in at the Airport",
+  "kind": "lesson",
+  "kicker": "Interactive lesson · English for Travel",
+  "lede": "The e-learning showcase for languages: check-in at the airport, learnt by doing it (showcases/english/lesson-plan.md).",
+  "duration": 15.8,
+  "legend": [],
+  "categories": {
+    "step": {
+      "label": "Step",
+      "color": "#4A5BD4"
+    }
+  },
+  "chapters": [
+    {
+      "id": "lesson",
+      "name": "Lesson",
+      "title": "Check-in at the Airport"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "Your trip",
+      "short": "Your trip",
+      "start": 0,
+      "end": 1.6,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "words",
+      "title": "Vocabulary hunt",
+      "short": "Vocabulary hunt",
+      "start": 1.6,
+      "end": 3.2,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "sounds",
+      "title": "Tricky sounds",
+      "short": "Tricky sounds",
+      "start": 3.2,
+      "end": 4.6,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "polite",
+      "title": "Ask politely",
+      "short": "Ask politely",
+      "start": 4.6,
+      "end": 6.2,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "talk",
+      "title": "At the desk",
+      "short": "At the desk",
+      "start": 6.2,
+      "end": 7.8,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "bag",
+      "title": "Bag on the scales",
+      "short": "Bag on the scales",
+      "start": 7.8,
+      "end": 9.4,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "packed",
+      "title": "A security question",
+      "short": "A security question",
+      "start": 9.4,
+      "end": 11,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "repeat",
+      "title": "Listen and repeat",
+      "short": "Listen and repeat",
+      "start": 11,
+      "end": 12.6,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "gate",
+      "title": "Gate change!",
+      "short": "Gate change!",
+      "start": 12.6,
+      "end": 14.2,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "done",
+      "title": "Ready to board",
+      "short": "Ready to board",
+      "start": 14.2,
+      "end": 15.8,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    }
+  ]
+}

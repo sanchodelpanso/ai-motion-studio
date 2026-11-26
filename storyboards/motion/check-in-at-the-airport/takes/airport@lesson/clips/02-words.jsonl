@@ -1,0 +1,2 @@
+{"id":"cam-words","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[0,3000,0,0,0,1464.7,30],"eio"]],"start":{"at":1.6},"length":1.6,"by":"hand"}
+{"id":"show-words","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,1,"eio"]],"start":{"at":1.8880000000000001},"length":0.96,"by":"hand"}

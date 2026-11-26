@@ -1,0 +1,2 @@
+{"id":"cam-polite","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-103.4,2952.7,0,0,0,1293.8,30],"eio"]],"start":{"at":4.6},"length":1.6,"by":"hand"}
+{"id":"show-polite","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,2,"eio"]],"start":{"at":4.888},"length":0.96,"by":"hand"}

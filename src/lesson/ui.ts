@@ -1,8 +1,10 @@
 // The lesson's interface: real HTML over the 3D canvas, in a shadow root so the host page's styles never reach it.
 // Laid out on a fixed 960 × 600 card (the design system's lesson stage) scaled to the width it is given, so text and
 // the canvas line up at any size. Tokens and sizes: showcases/photography/design-system.md (Optical Daylight).
+import { StepTalk, TALK_CSS, type TalkHandlers } from './talk.ts';
 import { StepTools, TOOLS_CSS, type ToolHandlers } from './tools.ts';
 import type { Knob, Lesson, State, Step } from './types.ts';
+import type { Voice } from './voice.ts';
 
 export const STAGE = { w: 960, h: 600, view: { x: 24, y: 84, w: 912, h: 492 } };
 
@@ -38,6 +40,10 @@ button { font-family: var(--font); }
 .rail button:disabled { cursor: default; }
 
 .view { position: absolute; left: 24px; top: 84px; width: 912px; height: 492px; border-radius: 12px; overflow: hidden; background: var(--subtle); isolation: isolate; }
+/* a split step's panel and the 3D canvas are clipped by the view's edge apiece: scaled, the edge's pixels show a trace of
+   the photo through the panel. A frame in the panel's colour over that edge, outside the view's clip, hides it. */
+.seam { position: absolute; z-index: 5; left: 22.5px; top: 82.5px; width: 366.5px; height: 495px; border: 3px solid var(--surface); border-right: 0; border-radius: 13.5px 0 0 13.5px; pointer-events: none; }
+.seam[hidden] { display: none; }
 .view canvas.gl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 .view canvas.fade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; z-index: 1; }
 .view canvas.fade.on { opacity: 1; }
@@ -47,6 +53,9 @@ button { font-family: var(--font); }
 
 .pins { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .pins svg { position: absolute; left: 0; top: 0; width: 912px; height: 492px; overflow: visible; }
+.pins line { stroke: var(--teal); stroke-width: 1.5; }
+.taskrow .mini { margin-right: -2px; }
+.view.tappable canvas.gl { cursor: pointer; }
 .pin-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--teal), 0 2px 6px rgba(30, 41, 59, .25); }
 .pin-label { position: absolute; pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 6px 12px 6px 8px; border-radius: 9999px; border: 1px solid var(--border); background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: var(--e1); font: 600 13px/16px var(--font); letter-spacing: .01em; color: var(--ink); cursor: pointer; white-space: nowrap; transition: transform 150ms var(--lift), box-shadow 150ms var(--lift); }
 .pin-label::before { content: ''; position: absolute; inset: -6px; }
@@ -59,7 +68,7 @@ button { font-family: var(--font); }
 .card h3 { margin: 0 0 6px; font: 600 16px/22px var(--font); }
 .card p { margin: 0; font: 400 15px/23px var(--font); color: var(--ink2); }
 .card strong { font-weight: 600; color: var(--ink); }
-.panel { position: absolute; z-index: 3; left: 0; top: 0; bottom: 0; width: 365px; background: var(--surface); border-right: 1px solid var(--border); padding: 24px 24px 92px; display: flex; flex-direction: column; gap: 14px; }
+.panel { position: absolute; z-index: 3; left: -1px; top: -1px; bottom: -1px; width: 366px; background: var(--surface); border-right: 1px solid var(--border); padding: 24px 24px 92px; display: flex; flex-direction: column; gap: 14px; }
 .panel .card { position: static; width: auto; box-shadow: none; background: var(--subtle); border: 0; border-left: 3px solid var(--blue); }
 .kicker { margin: 4px 0 -6px; font: 500 12px/16px var(--font); letter-spacing: .02em; text-transform: uppercase; color: var(--ink2); }
 .prompt { margin: 0; display: flex; gap: 10px; align-items: flex-start; font: 600 15px/23px var(--font); color: var(--ink); }
@@ -80,6 +89,7 @@ button { font-family: var(--font); }
 .checklist li { display: flex; gap: 10px; align-items: center; font: 500 15px/22px var(--font); }
 .checklist .mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: #fff; }
 .checklist .mark svg { width: 13px; height: 13px; }
+.checklist .mark.num { background: var(--teal-soft); color: var(--teal-strong); font: 700 12px/1 var(--font); }
 .xp { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 9999px; background: #FDF1E6; box-shadow: inset 0 0 0 1px var(--amber); font: 700 14px/18px var(--font); font-variant-numeric: tabular-nums; }
 .xp svg { width: 16px; height: 16px; color: var(--amber); }
 
@@ -88,6 +98,7 @@ button { font-family: var(--font); }
 .split .dock { left: 389px; width: 499px; }
 .taskrow { order: -1; display: flex; align-items: center; gap: 12px; min-height: 44px; padding-bottom: 8px; margin-bottom: 2px; border-bottom: 1px solid var(--border); }
 .taskrow .prompt { flex: 1; }
+.taskrow:only-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
 .taskrow.pass .tick { background: var(--mint); color: #fff; }
 .taskrow.retry .tick { background: var(--coral); color: #fff; }
 .chip { flex: none; height: 26px; padding: 0 10px; border-radius: 9999px; background: var(--subtle); box-shadow: inset 0 0 0 1px var(--border); font: 600 13px/26px var(--font); font-variant-numeric: tabular-nums; color: var(--ink2); }
@@ -95,7 +106,7 @@ button { font-family: var(--font); }
 .primary, .secondary { flex: none; height: 44px; padding: 0 18px; border-radius: 12px; font: 600 15px/1 var(--font); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; justify-content: center; transition: transform 150ms var(--lift), box-shadow 150ms var(--lift), background 150ms; }
 .primary { border: 0; background: var(--teal-strong); color: #fff; }
 .primary svg { width: 18px; height: 18px; }
-.primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(41, 123, 135, .3); }
+.primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--teal-strong) 30%, transparent); }
 .primary:disabled { background: var(--subtle); color: #7B8794; box-shadow: inset 0 0 0 1px var(--border); cursor: default; }
 .primary.ready { animation: ready 900ms var(--lift) 1; }
 .secondary { border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
@@ -160,7 +171,8 @@ button { font-family: var(--font); }
 :host([reduced-motion]) .status.retry { animation: none; }
 :host([reduced-motion]) .thumb, :host([reduced-motion]) .fill { transition: none; }
 @keyframes fade-in { from { opacity: 0; } } @keyframes fade-out { to { opacity: 0; } }
-${TOOLS_CSS}`;
+${TOOLS_CSS}
+${TALK_CSS}`;
 
 const SVG = {
   back: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>',
@@ -200,8 +212,10 @@ const zoneOf = (stop: string) => ({ 'f/1.4': 'wide', 'f/2': 'wide', 'f/2.8': 'wi
 /** The opening's diameter as a fraction of f/1.4's, for drawings (1.4 / N). */
 const openOf = (i: number, n: number) => Math.pow(2, -i / 2 * (8 / Math.max(1, n - 1)));
 
-export interface UIHandlers extends ToolHandlers {
+export interface UIHandlers extends ToolHandlers, TalkHandlers {
   next(): void; back(): void; go(index: number): void; mute(): void; reset(): void; cta(id: string): void;
+  /** The task's word said again (a find step's). */
+  replay(): void;
   knob(name: string, index: number): void; drag(name: string, on: boolean): void; enter(): void;
   pin(id: string): void; click(x: number, y: number): void; wheel(x: number, y: number, dy: number): boolean;
   press(): void; hint(): void;
@@ -209,8 +223,8 @@ export interface UIHandlers extends ToolHandlers {
   open(id: string): void;
   /** A press on the picture: true when it took hold of something to turn (a ring); then its moves, then its end. */
   grab(x: number, y: number): boolean; grabMove(x: number, y: number): void; grabEnd(): void;
-  /** Whether something under the pointer can be turned (for the cursor). */
-  grabbable(x: number, y: number): boolean;
+  /** What is under the pointer: something to turn (a ring), to tap (a thing to find or move), or nothing (for the cursor). */
+  grabbable(x: number, y: number): 'grab' | 'tap' | null;
 }
 
 interface ScaleView { root: HTMLElement; input: HTMLInputElement; set(i: number): void }
@@ -231,6 +245,7 @@ export class UI {
   private readonly nextBtn: HTMLButtonElement;
   private readonly muteBtn: HTMLButtonElement;
   private readonly rail: HTMLOListElement;
+  private readonly seam: HTMLDivElement;
   private layer: HTMLElement[] = [];
   private scales = new Map<string, ScaleView>();
   private statusEl: HTMLElement | null = null;
@@ -238,8 +253,11 @@ export class UI {
   private continueBtn: HTMLButtonElement | null = null;
   private pinEls = new Map<string, { dot: HTMLElement; label: HTMLButtonElement; line: SVGLineElement; offset: [number, number] }>();
   private announceTimer = 0;
-  /** The step's tools (tools.ts), and the step shown, its reading panel and the knobs' stops as last shown. */
+  /** The step's tools (tools.ts) and language tools (talk.ts), and the step shown, its reading panel and the knobs' stops as last shown. */
   tools: StepTools | null = null;
+  talk: StepTalk | null = null;
+  /** The lesson's spoken lines, once loaded. */
+  voice: Voice | null = null;
   private current: Step | null = null;
   private panelEl: HTMLElement | null = null;
   private cardShown = false;
@@ -254,6 +272,8 @@ export class UI {
     this.host = host.attachShadow({ mode: 'open' });
     const style = h('style'); style.textContent = CSS; this.host.append(style);
     this.stage = h('div', { class: 'stage', part: 'stage' });
+    // the lesson's own design system over the default tokens
+    for (const [k, v] of Object.entries(lesson.theme ?? {})) if (/^[a-z0-9-]+$/.test(k)) this.stage.style.setProperty(`--${k}`, v);
     const head = h('div', { class: 'head' });
     this.badge = h('div', { class: 'badge', 'aria-hidden': 'true' });
     this.title = h('h2', { class: 'title', tabindex: '-1' });
@@ -278,7 +298,8 @@ export class UI {
     this.tip = h('div', { class: 'tip', role: 'status', hidden: true });
     this.view.append(this.canvas, this.fade, this.pins, this.tip);
     this.live = h('div', { class: 'sr', 'aria-live': 'polite' });
-    this.stage.append(head, this.view, this.live);
+    this.seam = h('div', { class: 'seam', 'aria-hidden': 'true', hidden: true });
+    this.stage.append(head, this.view, this.seam, this.live);
     this.host.append(this.stage);
     // presses and keys anywhere unlock the sound; on the picture, a press may hit a hotspot and a wheel turn a knob
     this.stage.addEventListener('pointerdown', () => on.press(), { capture: true });
@@ -300,8 +321,8 @@ export class UI {
       this.canvas.addEventListener('pointermove', move);
       this.canvas.addEventListener('pointerup', up); this.canvas.addEventListener('pointercancel', up);
     });
-    this.canvas.addEventListener('pointermove', e => { if (this.grabbing || e.buttons) return; const [x, y] = this.local(e); this.view.classList.toggle('grabbable', on.grabbable(x, y)); });
-    this.canvas.addEventListener('pointerleave', () => { this.view.classList.remove('grabbable'); on.grabbable(-1, -1); });
+    this.canvas.addEventListener('pointermove', e => { if (this.grabbing || e.buttons) return; const [x, y] = this.local(e), k = on.grabbable(x, y); this.view.classList.toggle('grabbable', k === 'grab'); this.view.classList.toggle('tappable', k === 'tap'); });
+    this.canvas.addEventListener('pointerleave', () => { this.view.classList.remove('grabbable', 'tappable'); on.grabbable(-1, -1); });
     this.canvas.addEventListener('click', e => { if (this.suppressClick) { this.suppressClick = false; return; } const [x, y] = this.local(e); on.click(x, y); });
     this.canvas.addEventListener('wheel', e => { const [x, y] = this.local(e); if (on.wheel(x, y, e.deltaY)) e.preventDefault(); }, { passive: false });
   }
@@ -344,30 +365,36 @@ export class UI {
   show(step: Step, index: number, dir: number, state: State, passed: boolean) {
     const old = this.layer;
     old.forEach(e => { e.classList.add(dir >= 0 ? 'out-l' : 'out-r'); setTimeout(() => e.remove(), 300); });
-    this.tools?.dispose();
+    this.tools?.dispose(); this.talk?.dispose();
     this.view.classList.toggle('lab', step.layout === 'lab');
     this.view.classList.toggle('split', step.layout === 'split');
+    this.seam.hidden = step.layout !== 'split';
+    this.view.classList.remove('tappable');
     this.scales.clear(); this.statusEl = null; this.taskRow = null; this.continueBtn = null; this.panelEl = null;
     this.current = step; this.knobsNow = { ...state.knobs };
     const tools = this.tools = new StepTools(this.view, this.lesson, step, this.on, state.knobs, passed);
-    const add: HTMLElement[] = [];
+    const talk = this.talk = new StepTalk(this.view, this.lesson, step, this.on, this.voice, state, passed);
+    const add: HTMLElement[] = [], lab = step.layout === 'lab';
     // a card that explains what the task shows waits for it to be done
     this.cardShown = !!step.card && !(step.reveal === 'after' && !passed);
     const card = this.cardShown ? this.cardOf(step) : null;
-    const controls = step.controls ?? [], widgets = tools.dockWidgets(), next = this.nextShown(index);
+    const answers = tools.answerCards(), next = this.nextShown(index);
+    const controls = step.controls ?? [], widgets = [...tools.dockWidgets(), ...talk.dockWidgets(), ...(lab && answers ? [answers] : [])];
     const capture = !!step.goal && (step.goal.kind === 'equals' || step.goal.kind === 'range') && !!step.goal.capture;
     let dock: HTMLElement | null = null;
-    if (controls.length || widgets.length || capture) {
+    // a lab step's task and its way on sit in a dock below the picture, controls or not
+    if (controls.length || widgets.length || capture || (lab && (!!step.goal || next >= 0))) {
       dock = h('div', { class: 'dock' });
       for (const name of controls) { const s = this.scaleOf(name, this.lesson.knobs[name], state.knobs[name] ?? 0); this.scales.set(name, s); dock.append(s.root); }
       dock.append(...widgets);
     }
     const status = (cls: string, text: string) => h('div', { class: `status ${cls}`, role: 'status' }, `<span class="mark">${cls === 'pass' ? SVG.check : SVG.undo}</span><span>${esc(text)}</span>`);
-    if (step.layout === 'lab') {
+    if (lab) {
       if (card) add.push(card);
       if (dock) {
         const row = this.taskRow = h('div', { class: 'taskrow' });
         row.append(h('p', { class: 'prompt' }, `<span class="tick">${SVG.task}</span><span class="text">${esc(step.prompt ?? '')}</span>`));
+        if (step.goal?.kind === 'find') { const b = h('button', { class: 'mini', type: 'button', 'aria-label': 'Hear the word again', title: 'Hear the word again' }, SVG.sound); b.onclick = () => this.on.replay(); row.append(b); }
         row.append(h('span', { class: 'chip', hidden: true }));
         if (capture) row.append(tools.captureButton());
         if (!step.end && next >= 0) row.append(this.continueBtn = this.continueOf());
@@ -385,7 +412,8 @@ export class UI {
       if (card) panel.append(card);
       if (step.checklist) {
         const ul = h('ul', { class: 'checklist' });
-        step.checklist.forEach(c => ul.append(h('li', {}, `<span class="mark">${SVG.check}</span><span>${rich(c)}</span>`)));
+        // ticked at the end (what was learnt); numbered before it (what is to come)
+        step.checklist.forEach((c, i) => ul.append(h('li', {}, `<span class="mark${step.end ? '' : ' num'}">${step.end ? SVG.check : i + 1}</span><span>${rich(c)}</span>`)));
         panel.append(ul);
       }
       if (xp && !step.celebrate) panel.append(xp);
@@ -393,7 +421,9 @@ export class UI {
         panel.append(h('p', { class: 'kicker' }, step.goal?.kind === 'choice' ? 'Quick check' : 'Your task'));
         panel.append(h('p', { class: 'prompt' }, `<span class="tick">${SVG.task}</span><span class="text">${esc(step.prompt)}</span>`));
       }
-      const answers = tools.answerCards();
+      panel.append(...talk.panelWidgets());
+      const pack = tools.packList();
+      if (pack) panel.append(pack);
       if (answers) panel.append(answers);
       if (step.hint) {
         const t = h('button', { class: 'hint-toggle', type: 'button', 'aria-expanded': 'false' }, 'Need a hint?');
@@ -413,6 +443,8 @@ export class UI {
         add.push(actions);
       } else if (next >= 0) { this.continueBtn = this.continueOf(); this.continueBtn.classList.add('continue'); add.push(this.continueBtn); }
     }
+    // a step with no task is open to go on from the start
+    if (!step.goal && this.continueBtn) this.continueBtn.disabled = false;
     add.forEach(e => { e.classList.add(dir >= 0 ? 'in-r' : 'in-l'); e.addEventListener('animationend', () => e.classList.remove('in-r', 'in-l'), { once: true }); this.view.append(e); });
     this.layer = add;
     this.hideTip();
@@ -522,7 +554,8 @@ export class UI {
     if (this.statusEl && this.statusEl.classList.contains('retry')) this.statusEl.hidden = true;
   }
 
-  private setPins(ids: string[]) {
+  /** The pins shown: a step's (a find step's only once found). */
+  setPins(ids: string[]) {
     this.pinEls.forEach(p => { p.dot.remove(); p.label.remove(); p.line.remove(); });
     this.pinEls.clear();
     for (const id of ids) {
@@ -531,7 +564,6 @@ export class UI {
       const label = h('button', { class: 'pin-label', type: 'button', 'aria-label': `${pin.text}: what is it?` }, `<span class="i" aria-hidden="true">i</span><span>${esc(pin.text)}</span>`);
       label.onclick = (e) => { e.stopPropagation(); this.on.pin(id); };
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      line.setAttribute('stroke', '#3B9AA9'); line.setAttribute('stroke-width', '1.5');
       this.pinSvg.append(line); this.pins.append(dot, label);
       dot.style.display = label.style.display = 'none';
       this.pinEls.set(id, { dot, label, line, offset: pin.offset ?? [-150, -60] });
@@ -590,6 +622,16 @@ export class UI {
     const quote = (s: string | null | undefined, n = 52) => { const t = (s ?? '').replace(/\s+/g, ' ').trim(); return `“${t.length > n ? `${t.slice(0, n - 1)}…` : t}”`; };
     const at = (sel: string) => top.closest<HTMLElement>(sel);
     const named: [string, (e: HTMLElement) => string][] = [
+      ['.say .mini', e => `the speech bubble's ${quote(e.getAttribute('title') ?? e.textContent)} button`],
+      ['.say', e => `the speech bubble ${quote(e.querySelector('.words')?.textContent)} (${e.querySelector('.name')?.textContent ?? ''})`],
+      ['.turn', e => `the conversation's row ${quote(e.querySelector('.tstate')?.textContent)}`],
+      ['.ph', e => `the phrase ${quote(e.querySelector('b')?.textContent)}`],
+      ['.strip', e => `the voice strip ${quote(e.querySelector('.line')?.textContent)}`],
+      ['.speak .rec', () => 'the record button'],
+      ['.speak .result', e => `the speech check's result ${quote(e.textContent)}`],
+      ['.speak', () => 'the speech check'],
+      ['.ticket', () => 'the boarding pass'],
+      ['.pack .item', e => `the item ${quote(e.querySelector('b')?.textContent)}`],
       ['.loupe', () => 'the loupe'],
       ['.compare .divider', () => 'the comparison\'s divider'],
       ['.compare .side', e => `the comparison's label ${quote(e.textContent)}`],

@@ -1,0 +1,19 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"optical-daylight","version":"v1","dim":"3d"},
+ "components": {"$files":"parts/*/part.json","order":["airport"]},
+ "sequences": {"$files":"takes/*/take.json","order":["airport@lesson"]},
+ "play": {
+  "intro": "airport@lesson",
+  "words": "airport@lesson",
+  "sounds": "airport@lesson",
+  "polite": "airport@lesson",
+  "talk": "airport@lesson",
+  "bag": "airport@lesson",
+  "packed": "airport@lesson",
+  "repeat": "airport@lesson",
+  "gate": "airport@lesson",
+  "done": "airport@lesson"
+ }
+}

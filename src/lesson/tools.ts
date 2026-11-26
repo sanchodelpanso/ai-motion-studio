@@ -54,6 +54,8 @@ export const TOOLS_CSS = `
 .views button[aria-pressed="true"] { background: var(--teal-soft); border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
 .capture svg { width: 18px; height: 18px; }
 .answers { display: grid; gap: 10px; }
+.answers.row { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; padding: 2px 0 4px; }
+.answers.row .answer { min-height: 48px; justify-content: center; }
 .answer { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: 600 16px/1.2 var(--font); text-align: left; cursor: pointer; transition: transform 150ms var(--lift), box-shadow 150ms var(--lift), border-color 150ms; }
 .answer:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--e1); border-color: #C3CFDB; }
 .answer .letter { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--subtle); display: grid; place-items: center; font: 700 13px/1 var(--font); color: var(--ink2); }
@@ -67,25 +69,42 @@ export const TOOLS_CSS = `
 .celebrate svg.ribbon { flex: none; width: 44px; height: 53px; }
 .celebrate .trophy { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #FDF1E6; display: grid; place-items: center; color: var(--amber); }
 .celebrate .trophy svg { width: 26px; height: 26px; }
+.celebrate .xp { align-self: center; }
 .progress { display: grid; gap: 6px; }
 .progress .row { display: flex; justify-content: space-between; font: 600 13px/16px var(--font); color: var(--ink2); font-variant-numeric: tabular-nums; }
 .progress .track2 { height: 10px; border-radius: 9999px; background: var(--subtle); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
 .progress .fill2 { height: 100%; width: 0; border-radius: 9999px; background: var(--mint); transition: width 1100ms var(--lift); }
 .tryfirst { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--subtle); font: 500 14px/20px var(--font); color: var(--ink2); }
+.pack { display: grid; gap: 8px; }
+.pack .item { display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 12px; min-height: 54px; padding: 5px 10px 5px 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; font-family: var(--font); transition: transform 150ms var(--lift), box-shadow 150ms var(--lift), border-color 150ms, background 150ms; }
+.pack .item:hover { transform: translateY(-2px); box-shadow: var(--e1); }
+.pack .item img, .pack .item .noimg { width: 42px; height: 42px; object-fit: contain; border-radius: 9px; background: var(--subtle); }
+.pack .nm { display: grid; gap: 1px; }
+.pack .nm b { font: 600 15px/20px var(--font); }
+.pack .nm small { font: 600 13px/16px var(--font); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.pack .where { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 9999px; background: var(--subtle); box-shadow: inset 0 0 0 1px var(--border); font: 600 12.5px/1 var(--font); color: var(--ink2); white-space: nowrap; transition: background 150ms, color 150ms; }
+.pack .where svg { width: 13px; height: 13px; }
+.pack-total { display: flex; align-items: baseline; gap: 8px; padding: 9px 12px; border-radius: 12px; background: var(--subtle); font: 600 13px/18px var(--font); color: var(--ink2); }
+.pack-total b { font: 800 18px/22px var(--font); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--coral) 72%, black); }
+.pack-total.ok b { color: color-mix(in srgb, var(--mint) 70%, black); }
+.pack-total .lim { margin-left: auto; }
+.pack .item[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-soft); }
+.pack .item[aria-pressed="true"] .where { background: var(--teal-strong); color: #fff; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .meter .needle, .progress .fill2 { transition: none; } .flash.go { animation-duration: 160ms; } }
 :host([reduced-motion]) .meter .needle, :host([reduced-motion]) .progress .fill2 { transition: none; }
 :host([reduced-motion]) .flash.go { animation-duration: 160ms; }
 `;
 
 const SVG = {
+  check: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.4"/></svg>',
   arrows: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/></svg>',
   camera: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7.5h3l1.4-2h5.2l1.4 2h3v8H3z"/><circle cx="10" cy="11.3" r="2.8"/></svg>',
   trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>',
-  ribbon: '<svg class="ribbon" viewBox="0 0 58 70" aria-hidden="true"><path d="M17 40 9 68l11-6 7 8 4-26z" fill="#3B9AA9"/><path d="M41 40l8 28-11-6-7 8-4-26z" fill="#297B87"/><circle cx="29" cy="26" r="24" fill="#57B192"/><circle cx="29" cy="26" r="18" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M20 26.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ribbon: '<svg class="ribbon" viewBox="0 0 58 70" aria-hidden="true"><path d="M17 40 9 68l11-6 7 8 4-26z" style="fill: var(--teal)"/><path d="M41 40l8 28-11-6-7 8-4-26z" style="fill: var(--teal-strong)"/><circle cx="29" cy="26" r="24" style="fill: var(--mint)"/><circle cx="29" cy="26" r="18" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M20 26.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 
-const esc = (s: string) => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
-function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string | boolean | undefined> = {}, html?: string): HTMLElementTagNameMap[K] {
+export const esc = (s: string) => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string | boolean | undefined> = {}, html?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : v);
   if (html !== undefined) e.innerHTML = html;
@@ -130,6 +149,8 @@ export class StepTools {
   private reticles: { r: Reticle; el: HTMLElement; word: HTMLElement }[] = [];
   private viewBtns: HTMLButtonElement[] = [];
   private answers = new Map<string, HTMLButtonElement>();
+  private packEls = new Map<string, HTMLButtonElement>();
+  private packTotal: HTMLElement | null = null;
   private flashEl: HTMLElement;
   private shownAfter = false;
   /** The curved arrows round a ring to turn, until it is first turned, and the stop it started at. */
@@ -282,11 +303,11 @@ export class StepTools {
   /** The shutter's flash over the picture. */
   flash() { const f = this.flashEl; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 
-  /** Answer cards for a choice, in the panel. */
+  /** Answer cards for a choice: in the panel, or in a row in a lab step's dock. */
   answerCards(): HTMLElement | null {
     const g = this.step.goal;
     if (g?.kind !== 'choice') return null;
-    const box = h('div', { class: 'answers', role: 'group', 'aria-label': 'Answers' });
+    const box = h('div', { class: `answers${this.step.layout === 'lab' ? ' row' : ''}`, role: 'group', 'aria-label': 'Answers' });
     g.options.forEach((o, i) => {
       const b = h('button', { class: 'answer', type: 'button' }, `<span class="letter">${String.fromCharCode(65 + i)}</span><span class="val">${esc(o)}</span>`);
       b.onclick = () => this.on.answer(o);
@@ -300,6 +321,29 @@ export class StepTools {
     if (!b) return;
     b.classList.add(right ? 'right' : 'wrong');
     if (right) this.answers.forEach(x => { x.disabled = true; });
+  }
+
+  /**
+   * Things to move from one place to another (Step.pack), in the panel: a row each, its picture, name and weight (the
+   * total goal's part), and where it is; a tap moves it (its knob to the other end).
+   */
+  packList(): HTMLElement | null {
+    const p = this.step.pack;
+    if (!p) return null;
+    const g = this.step.goal, unit = g?.kind === 'total' ? g.unit ?? '' : '';
+    const box = h('div', { class: 'pack', role: 'group', 'aria-label': `${p.from} or ${p.to}` });
+    for (const it of p.items) {
+      const k = this.lesson.knobs[it.knob];
+      if (!k) continue;
+      const w = g?.kind === 'total' ? g.parts[it.knob] : undefined;
+      const img = it.img ? (globalThis as { __ASSETS?: Record<string, { img: HTMLImageElement }> }).__ASSETS?.[it.img]?.img.src : undefined;
+      const b = h('button', { class: 'item', type: 'button', 'aria-pressed': 'false' }, `${img ? `<img src="${esc(img)}" alt="">` : '<span class="noimg"></span>'}<span class="nm"><b>${esc(it.label)}</b>${w !== undefined ? `<small>${w} ${esc(unit)}</small>` : ''}</span><span class="where"></span>`);
+      b.onclick = () => this.on.knob(it.knob, (this.knobs[it.knob] ?? 0) > 0 ? 0 : k.stops.length - 1);
+      box.append(b); this.packEls.set(it.knob, b);
+    }
+    if (g?.kind === 'total') { this.packTotal = h('div', { class: 'pack-total', role: 'status' }); box.append(this.packTotal); }
+    this.knobsChanged(this.knobs);
+    return box;
   }
 
   /** The ending's ribbon, trophy and progress, in the panel. */
@@ -345,6 +389,20 @@ export class StepTools {
       word.textContent = sharp ? 'sharp' : 'soft';
     }
     if (this.compare && s.compare) { const k = this.lesson.knobs[s.compare.knob]; this.compare.right.textContent = `${k.stops[knobs[s.compare.knob] ?? 0]} now`; }
+    for (const [knob, b] of this.packEls) {
+      const moved = (knobs[knob] ?? 0) > 0, p = s.pack!;
+      b.setAttribute('aria-pressed', String(moved));
+      b.querySelector('.where')!.innerHTML = moved ? `${SVG.check}<span>${esc(p.to)}</span>` : `<span>${esc(p.from)}</span>${SVG.arrows.replace('M7 6l-4 4 4 4M13 6l4 4-4 4', 'M8 5l5 5-5 5')}`;
+      b.setAttribute('aria-label', `${b.querySelector('b')?.textContent ?? knob}: in the ${moved ? p.to : p.from}. Tap to move it.`);
+    }
+    const g = s.goal;
+    if (this.packTotal && g?.kind === 'total') {
+      let v = g.start;
+      for (const [k, w] of Object.entries(g.parts)) { const kn = this.lesson.knobs[k]; if (kn && (knobs[k] ?? 0) === kn.stops.length - 1) v -= w; }
+      const u = g.unit ? ` ${g.unit}` : '', ok = v <= g.atMost + 1e-9;
+      this.packTotal.classList.toggle('ok', ok);
+      this.packTotal.innerHTML = `<span>${esc(g.label ?? 'Total')}</span><b>${v.toFixed(1)}${esc(u)}</b><span class="lim">${ok ? 'within' : 'over'} the ${g.atMost}${esc(u)} limit</span>`;
+    }
     if (this.arrows && s.ring && (knobs[s.ring.knob] ?? 0) !== this.arrows.from) this.arrows.svg.classList.add('gone');
   }
 

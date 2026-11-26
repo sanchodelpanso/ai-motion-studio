@@ -14,6 +14,8 @@ export interface Knob {
   ends?: [string, string];
   /** A few words for each stop, shown by its readout ("12.5 mm opening"); the light it lets in when left out. */
   notes?: string[];
+  /** How long a change takes (ms), eased in and out: a thing carried from one place to another. A detent's spring when left out. */
+  ms?: number;
 }
 
 /**
@@ -34,15 +36,57 @@ export type Goal =
   | { kind: 'range'; knob: string; from: string; to: string; hold?: number; capture?: boolean }
   /** A click on the node (or its pin opened). */
   | { kind: 'clicked'; on: string }
-  /** Answer cards, one per option: right when it is the knob's stop now (set at random with `set`, and not shown). */
-  | { kind: 'choice'; knob: string; options: string[]; explain?: Record<string, string> };
+  /**
+   * Answer cards, one per option: right when it is `answer`, or else the knob's stop now (set at random with `set`,
+   * and not shown).
+   */
+  | { kind: 'choice'; knob?: string; answer?: string; options: string[]; explain?: Record<string, string> }
+  /**
+   * Things to find in the picture, one after another: each a pin (its text the word asked for, `audio` the word said),
+   * found by a click on the pin's pieces of its part. A click on another item names that one.
+   */
+  | { kind: 'find'; items: { pin: string; audio?: string }[] }
+  /** Every phrase card heard (or `count` of them). */
+  | { kind: 'listen'; count?: number }
+  /** The conversation (Step.dialogue) played through to its last line. */
+  | { kind: 'dialogue' }
+  /** The speech check (Step.speak) tried once. */
+  | { kind: 'speak' }
+  /**
+   * A budget: `start` less what each knob at its last stop takes away (`parts`, by knob) must come to `atMost` or under
+   * (a bag's weight as things are taken out). Judged as it changes.
+   */
+  | { kind: 'total'; start: number; parts: Record<string, number>; atMost: number; unit?: string; label?: string };
+
+/**
+ * A spoken line, by id (Lesson.audio): its file in the asset folder, its words as the subtitle shows them, how long it
+ * runs (s), and when each of those words is said ([start, end] s; null where it was not found).
+ */
+export interface Line { file: string; text: string; seconds: number; words?: ([number, number] | null)[] }
+
+/**
+ * A line said in a step (Lesson.audio), by `who` ("Check-in agent"); the learner's own when `you` (in a conversation, a
+ * turn to hear and repeat). `move`: a move (Lesson.moves) played as it starts, the passport handed over. `hidden`: its
+ * words kept back until the task is done (a listening task), a waveform shown instead.
+ */
+export interface Said {
+  audio: string; who: string; you?: boolean; move?: string; hidden?: boolean;
+  /**
+   * The learner's turn as a choice (in a conversation): each option a line of its own (heard, then said), the other
+   * side's reply to it (in place of the next line), and the facts it sets (the seat chosen).
+   */
+  choose?: { label: string; audio: string; reply?: string; sets?: Record<string, string> }[];
+}
+
+/** A card to hear and to say: its line (Lesson.audio), its sounds (/aɪl/), a note on saying it, the blunter way it replaces (struck through). */
+export interface Phrase { audio: string; ipa?: string; note?: string; instead?: string }
 
 /**
  * A short animation of channels only the lesson drives (never the take, never a knob): values over seconds, eased
  * between keys. A step plays moves when it opens (`enter`), while the learner has not touched it (`idle`, looping, let
  * go of on the first touch), or when its task is passed (`onPass`). Channels several moves drive add up.
  */
-export interface Move { drives: string[]; keys: [number, number][]; loop?: boolean }
+export interface Move { drives: string[]; keys: [number, number][]; loop?: boolean; hold?: boolean }
 
 /** A mark on the picture at a part's named point: sharp or soft by the knob's stop (sharp from `sharpFrom` to `sharpTo`). */
 export interface Reticle { on: string; anchor: string; label: string; sharpFrom?: string; sharpTo?: string; want?: 'sharp' | 'soft' }
@@ -96,6 +140,32 @@ export interface Step {
   views?: { label: string; step: string }[];
   /** The ending: a ribbon, a trophy, the progress filling, the points counting up. */
   celebrate?: boolean;
+  /** Lines said once the camera has arrived, in order: speech bubbles over the picture, their words lit as they are spoken. */
+  say?: Said[];
+  /** Lines said once the task is passed (the right answer said, the reply to it). */
+  passSay?: Said[];
+  /** A conversation in turns: the other side's lines played as bubbles, each of the learner's (`you`) heard and then a pause to say it. */
+  dialogue?: Said[];
+  /** Where speech bubbles point: a part's named point (the agent's place behind the desk); the picture's top when left out. */
+  speaker?: { on: string; anchor: string };
+  /** Phrases or words to hear and say, as a list in a split step's panel; the last one heard says its note under the list. */
+  phrases?: Phrase[];
+  /**
+   * The speech check (a demo: nothing is listened to): the line to say, and the result it shows: a score, the words
+   * marked (by their place in the line: good, or close with the tip), and a tip.
+   */
+  speak?: { audio: string; score: number; close?: number[]; tip?: string };
+  /**
+   * Things to move from one place to another (a suitcase's into a carry-on): a row each in a split step's panel, to tap;
+   * each a knob of two stops (its first: where it starts), with a picture (an asset) and its weight (the total goal's part).
+   */
+  pack?: { from: string; to: string; items: { knob: string; label: string; img?: string }[] };
+  /** Pieces of the picture that turn a knob when clicked: a piece's name → the knob, and the stop it goes to (its other end when left out). */
+  taps?: { on: string; map: Record<string, { knob: string; to?: string }> };
+  /** Facts the learner earns when the step is passed (a seat, a gate), for a ticket to show; "{total}" is a total goal's sum. */
+  sets?: Record<string, string>;
+  /** A ticket of the facts (a boarding pass): its title, its fields (a fact's value, or a fixed one; `was`: the value it replaced, struck through), a stamp. */
+  ticket?: { title: string; stamp?: string; from?: [string, string]; to?: [string, string]; fields: { label: string; value?: string; fact?: string; was?: string }[] };
 }
 
 export interface Lesson {
@@ -109,6 +179,13 @@ export interface Lesson {
   knobs: Record<string, Knob>;
   pins?: Record<string, Pin>;
   moves?: Record<string, Move>;
+  /** Spoken lines and words, by id, loaded with the lesson. */
+  audio?: Record<string, Line>;
+  /**
+   * The interface's colours by token (canvas, surface, subtle, border, ink, ink2, teal, teal-strong, teal-soft, blue,
+   * amber, coral, mint, mint-soft): the design system the lesson wears; Optical Daylight's where left out.
+   */
+  theme?: Record<string, string>;
   steps: Step[];
 }
 
@@ -124,6 +201,11 @@ export interface State {
   attempts: Record<string, number>;
   started: number;
   completed?: number;
+  /** By step: the pins found, the phrases heard. */
+  found?: Record<string, string[]>;
+  heard?: Record<string, string[]>;
+  /** What the learner has earned (Step.sets). */
+  facts?: Record<string, string>;
 }
 
 export type LessonEventType = 'ready' | 'step-started' | 'input' | 'attempt' | 'step-passed' | 'completed' | 'cta' | 'reset' | 'hint' | 'hotspot' | 'view';
