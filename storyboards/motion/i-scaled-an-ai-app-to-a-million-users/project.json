@@ -9,11 +9,11 @@
  },
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard","cylinder","table","memcard","bucket","slab","clay","crowd","wrap","card","ltag","band","stamp","dial","ticket","worldmap","glass","gridmap","farm"]
+  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard","cylinder","table","memcard","bucket","slab","clay","crowd","wrap","card","ltag","band","stamp","dial","ticket","worldmap","glass","gridmap","farm","panel"]
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["open@desk","launch@desk","style@test","pirates@desk","queue@desk","cache@desk","vector@desk","scale@desk","docker@desk","k8s@desk","cicd@desk"]
+  "order": ["open@desk","launch@desk","style@test","pirates@desk","queue@desk","cache@desk","vector@desk","scale@desk","docker@desk","k8s@desk","cicd@desk","observe@desk"]
  },
  "play": {
   "roadmap-wall": "open@desk",
@@ -57,7 +57,10 @@
   "reality-check": "k8s@desk",
   "the-typo": "cicd@desk",
   "assembly-line": "cicd@desk",
-  "canary": "cicd@desk"
+  "canary": "cicd@desk",
+  "all-green": "observe@desk",
+  "three-pillars": "observe@desk",
+  "the-trace": "observe@desk"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }

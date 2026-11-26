@@ -7243,6 +7243,29 @@
         "how": "upload",
         "at": 1795677111148
       }
+    },
+    {
+      "id": "logo-x",
+      "name": "logo x",
+      "kind": "logo",
+      "description": "X (Twitter) logo mark (Simple Icons, cdn.simpleicons.org/x)",
+      "scenes": [
+        "all-green"
+      ],
+      "format": "svg",
+      "query": "X logo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795689537987,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-x-mwxf6r4i.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 339,
+        "how": "upload",
+        "at": 1795689538002
+      }
     }
   ],
   "sequence": {

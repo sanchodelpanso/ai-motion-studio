@@ -1,0 +1,22 @@
+{
+ "$name": "panel",
+ "about": "A frosted glass panel standing at the back of the desk: METRICS (a line chart with a red 1% line), LOGS (rows of typed text) or TRACES (a waterfall of bars).",
+ "size": [330,215],
+ "params": {
+  "w": {"kind":"number","default":330,"about":"mm"},
+  "h": {"kind":"number","default":215,"about":"mm"},
+  "kind": {"kind":"text","default":"metrics","about":"metrics | logs | traces"},
+  "title": {"kind":"text","default":"","about":"small capitals at its top left"},
+  "rows": {"kind":"list","default":[],"about":"logs: its lines; traces: its bars' names"},
+  "hotRow": {"kind":"number","default":-1,"about":"the row that went wrong / the slow bar"},
+  "hotText": {"kind":"text","default":"","about":"traces: written on the slow bar"},
+  "stand": {"kind":"number","default":72,"about":"degrees up from lying flat"}
+ },
+ "channels": {
+  "rise": {"kind":"number","default":1,"about":"grows up out of the paper, 0 → 1"},
+  "draw": {"kind":"number","default":0,"about":"its data drawn in, 0 → 1"},
+  "hot": {"kind":"number","default":0,"about":"the wrong row or the slow bar red, 0 → 1"}
+ },
+ "code": {"file":"parts/panel/panel.js"},
+ "made": {"by":"hand","at":1795690000000}
+}

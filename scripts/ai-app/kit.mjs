@@ -165,6 +165,11 @@ export const TYPES = {
     params: { w: num(520, 'mm'), d: num(250, 'mm'), places: list([], '[{ name, lon, lat }]'), color: text('', 'its card') },
     channels: { pins: num(0, 'places pinned, 0 → n') },
   },
+  panel: {
+    about: 'A frosted glass panel standing at the back of the desk: METRICS (a line chart with a red 1% line), LOGS (rows of typed text) or TRACES (a waterfall of bars).', size: [330, 215],
+    params: { w: num(330, 'mm'), h: num(215, 'mm'), kind: text('metrics', 'metrics | logs | traces'), title: text('', 'small capitals at its top left'), rows: list([], 'logs: its lines; traces: its bars\' names'), hotRow: num(-1, 'the row that went wrong / the slow bar'), hotText: text('', 'traces: written on the slow bar'), stand: num(72, 'degrees up from lying flat') },
+    channels: { rise: num(1, 'grows up out of the paper, 0 → 1'), draw: num(0, 'its data drawn in, 0 → 1'), hot: num(0, 'the wrong row or the slow bar red, 0 → 1') },
+  },
   farm: {
     about: 'A field of small charcoal clay cubes in rows on the paper: a hundred rented GPU servers.', size: [920, 230],
     params: { cols: num(20, 'across'), rows: num(5, 'deep'), tiers: num(1, 'stacked high'), pitch: num(46, 'mm between'), s: num(32, 'a cube, mm'), color: text('', 'its clay') },

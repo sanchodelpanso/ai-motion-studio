@@ -54,7 +54,7 @@ function build(p) {
       if (kind === 'users') return ['USERS', fmt(s?.users ?? 1)];
       // (2026-11-26) a metric row: params.metrics[kind] = [[name, before, after, red from, decimals], …], the one shown
       // picked by channel <kind>k (AI BILL $2,840 · DB CPU 99% · QUEUE 48,000); its value red from its level on
-      if (/^m[1-3]$/.test(kind) && p.metrics && p.metrics[kind]) { const defs = Array.isArray(p.metrics[kind][0]) ? p.metrics[kind] : [p.metrics[kind]], d = defs[Math.max(0, Math.min(defs.length - 1, Math.round(s?.[kind + 'k'] ?? 0)))], v = s?.[kind] ?? 0; return [String(d[0]), `${d[1] || ''}${d[4] ? Number(v).toFixed(d[4]) : fmt(v)}${d[2] || ''}`, d[3] != null && v >= d[3]]; }
+      if (/^m[1-3]$/.test(kind) && p.metrics && p.metrics[kind]) { const defs = Array.isArray(p.metrics[kind][0]) ? p.metrics[kind] : [p.metrics[kind]], d = defs[Math.max(0, Math.min(defs.length - 1, Math.round(s?.[kind + 'k'] ?? 0)))], v = s?.[kind] ?? 0; return [String(d[0]), d[5] != null ? String(d[5]) : `${d[1] || ''}${d[4] ? Number(v).toFixed(d[4]) : fmt(v)}${d[2] || ''}`, d[5] == null && d[3] != null && v >= d[3]]; }   // d[5]: words instead of the number (no reading at all)
       // (review comment 40) why the status turns healthy: every user who tried it was answered, counted as they are
       if (kind === 'served') return ['SERVED', (s?.served ?? 1) > 0 ? `${fmt(s?.served ?? 1)}/${fmt(s?.users ?? 1)}` : '–'];
       if (kind === 'latency') return ['LATENCY', (s?.latency ?? 35) > 0 ? `${fmt(s?.latency ?? 35)} ms` : '–'];

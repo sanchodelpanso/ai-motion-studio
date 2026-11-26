@@ -90,7 +90,7 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 | 33–35 | my-machine … one-image | docker | docker@desk | built; plan + visual reviews applied (renders/ai-app/reviews/docker/); view measured clean (30 px); committed with this note. Not re-reviewed after the fixes |
 | 36–39 | three-am … reality-check | k8s | k8s@desk | built; plan + visual reviews applied (renders/ai-app/reviews/k8s/); view measured clean (30 px); committed with this note. Not re-reviewed after the fixes |
 | 40–42 | the-typo … canary | cicd | cicd@desk | built; plan + visual reviews applied (renders/ai-app/reviews/cicd/); view measured clean (30 px); committed with this note. Not re-reviewed after the fixes |
-| 43–45 | all-green … the-trace | observe | observe@desk | — |
+| 43–45 | all-green … the-trace | observe | observe@desk | built; plan + visual reviews applied (renders/ai-app/reviews/observe/); view measured clean (29 px, 4.04 m); committed with this note. Not re-reviewed after the fixes |
 | 46–47 | whole-picture, back-to-one | close | close@desk | — |
 
 ### How a chapter is built (the tools of this run)
@@ -195,6 +195,20 @@ the glass panels are not (a code part is needed, like parts/glass).
 - The note reads USERS 800,000 / ERRORS 0.1% / HEALTHY.
 - A new version running is a crate tinted green (clay `tint`, tintTo #58ad84); a broken container is the crate red
   with a cream cross on its top.
+
+### What the observability chapter changed on the desk (after scene 45)
+
+- **Three glass panels** stand at the back (new part `panel`): METRICS at −345, −400 (400 × 250), LOGS at 62, −440
+  (330 × 215), TRACES at 736, −400 (400 × 250), as in the creator's final map. METRICS shows its whole line (calm, over
+  the red 1% line, back to zero); LOGS its eight rows; TRACES its five bars.
+- The roadmap row is gone (its four cards were complete: Docker, Kubernetes, CI/CD, Observability); so are the
+  pipeline's two printed names.
+- Left on the desk from the trace: five teal pins on the pieces the traced request visited (`pin-0` … `pin-4`), a paper
+  tag gpu-12 on the front worker (`tag-gpu12`). A clay mug stands beside the laptops (138, 524).
+- The note reads USERS 1,000,000 / ERRORS 0.0% / HEALTHY (the creator's picture shows the moment before: ERRORS 1.4%,
+  a red dot, TRACING: that is this take at about 92 s).
+- The status note can show words instead of a number (hud.js: a metric's sixth field), used for ERRORS — —.
+- New on the board: logo X (Simple Icons).
 
 ### Decisions made alone (for the creator to overrule)
 
