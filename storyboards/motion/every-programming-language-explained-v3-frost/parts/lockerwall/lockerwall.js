@@ -31,9 +31,9 @@ function build(p) {
     const o = new THREE.Group(); o.position.x = __lwX(i, n); g.add(o);
     const glass = i === F || i === n - 1;
     { const pl = rbox(__lwW - 12, __lwFOOT + 2, __lwD - 12, '#c6cbd2', { r: 5, bevel: .3 }); o.add(pl);
-      const body = rbox(__lwW, __lwBH, __lwD, __lwBODY(), { r: 9, bevel: 2.2, side: __lwK.BODYS }); body.position.y = __lwFOOT; if (glass) body.material = smokyGlass(); o.add(body);
+      const body = rbox(__lwW, __lwBH, __lwD, __lwBODY(), { r: 9, bevel: 2.2, side: __lwK.BODYS }); body.position.y = __lwFOOT; if (glass) body.material = frostGlass({ trans: .76, rough: .6, thick: 14 }); o.add(body);
       const seam = rbox(__lwW - 3.4, __lwSEAM + 5, __lwD - 3.4, '#bfc5cc', { r: 8, bevel: .2 }); seam.position.y = __lwFOOT + __lwBH - 2.5; o.add(seam);
-      const cap = rbox(__lwW, __lwCAP, __lwD, __lwBODY(), { r: 9, bevel: 3.4, side: __lwK.BODYS }); cap.position.y = __lwFOOT + __lwBH + __lwSEAM; if (glass) cap.material = smokyGlass(); o.add(cap); }
+      const cap = rbox(__lwW, __lwCAP, __lwD, __lwBODY(), { r: 9, bevel: 3.4, side: __lwK.BODYS }); cap.position.y = __lwFOOT + __lwBH + __lwSEAM; if (glass) cap.material = frostGlass({ trans: .76, rough: .6, thick: 14 }); o.add(cap); }
     // held: a soft orange glow in the lid, as light from inside (a print on the lid's top, a radial fade; its strength is lamp)
     if (i === F) { const core = ink(__lwW - 8, __lwD - 8, (c, W, H) => { const gr = c.createRadialGradient(W / 2, H * .42, 2, W / 2, H * .42, W * .46); gr.addColorStop(0, 'rgba(255,138,60,.85)'); gr.addColorStop(.45, 'rgba(255,150,84,.38)'); gr.addColorStop(1, 'rgba(255,160,100,0)'); c.fillStyle = gr; c.fillRect(0, 0, W, H); }, { ppu: 4, lit: false, state: null });
       core.position.y = __lwH + .25; core.material.depthWrite = false; core.castShadow = false; core.visible = false; o.add(core); U.core = core; }

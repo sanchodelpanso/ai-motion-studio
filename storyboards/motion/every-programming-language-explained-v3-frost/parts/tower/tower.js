@@ -10,9 +10,9 @@
 const __tL = 168, __tW = 90;
 // (comment 297) the C / C++ / Rust floor a muted brick, never the accent's hue: the coral ring is the only coral on it
 const __tFLOORS = [
-  { y: 4, h: 22, kind: 'solid', col: '#eef0f2', side: '#cdd2d8', names: ['MACHINE CODE'], ink: '#2b2e33' },
-  { y: 32, h: 10, kind: 'solid', col: '#e2e5e9', side: '#c6ccd3', names: ['ASSEMBLY'], ink: '#2b2e33', w: 78, l: 150 },
-  { y: 48, h: 18, kind: 'row', col: '#d3d8de', side: '#b7bdc5', names: ['C', 'C++', 'RUST'], ink: '#2b2e33', w: 84 },
+  { y: 4, h: 22, kind: 'solid', col: '#f2f3f5', side: '#e4e7eb', names: ['MACHINE CODE'], ink: '#2b2e33' },
+  { y: 32, h: 10, kind: 'solid', col: '#eceef1', side: '#dde1e6', names: ['ASSEMBLY'], ink: '#2b2e33', w: 78, l: 150 },
+  { y: 48, h: 18, kind: 'row', col: '#e6e9ec', side: '#d6dae0', names: ['C', 'C++', 'RUST'], ink: '#2b2e33', w: 84 },
   { y: 74, h: 10, kind: 'glass', names: ['MANAGED'] },
   { y: 92, h: 10, kind: 'glass', names: ['JS / TS'] },
   { y: 110, h: 10, kind: 'glass', names: ['PYTHON'] },
@@ -51,7 +51,7 @@ function __tRingLite(w, l, y) {
 const __tSLOTN = 10;
 function __tSlot(U, o, x, yc, zc, W, H, k) {
   const s = new THREE.Group(); s.position.set(x, yc, zc);
-  const plate = rbox(H, .8, W, P.board, { r: Math.min(H, W) * .28, bevel: .15 }); plate.rotation.z = -Math.PI / 2; s.add(plate);
+  const plate = rbox(H, .8, W, '#e3e6ea', { r: Math.min(H, W) * .28, bevel: .15 }); /* (frosted) a light slot, not black */ plate.rotation.z = -Math.PI / 2; s.add(plate);
   const rim = (lw, col) => __tFace(W - 1.4, H - 1.4, (c, cw, chh) => { c.strokeStyle = col; c.lineWidth = lw; rr(c, lw / 2 + .2, lw / 2 + .2, cw - lw - .4, chh - lw - .4, Math.min(cw, chh) * .26); c.stroke(); });
   const dim = rim(.8, P.memoryInk), hot = rim(1.9, P.memoryInk); dim.position.x = .86; hot.position.x = .92; s.add(dim, hot);
   dim.children[0].material.opacity = .32; hot.children[0].material.opacity = 0; hot.children[0].renderOrder = 4;
@@ -71,7 +71,7 @@ function build(p) {
     for (let j = 0; j < 9; j++) c.fillRect(w - 6, 40 + j * 4.2, 3, 2.4);
   }, { ppu: 10 });
   print.position.y = 4.05; board.add(print);
-  const chip = rbox(20, 3, 20, P.xline, { r: 1.2, bevel: .4, side: P.board }); chip.position.set(58, 4, 104); board.add(chip);
+  const chip = rbox(20, 3, 20, '#eef0f3', { r: 1.2, bevel: .4, side: '#cfd4da' }); /* (frosted) a white chip */ chip.position.set(58, 4, 104); board.add(chip);
   const die = box(9, .5, 9, P.silicon); die.position.set(58, 7, 104); board.add(die);
   // (review 652) the pattern the ALU just had: a row of eight glass lamps standing on the board in front of the machine-code floor
   // (the gates' own lamp build, the same switch order and pitch), dark until the write pulse sweeps along it and sets the same
@@ -80,7 +80,7 @@ function build(p) {
     const glassL = __shared('towerLampGlass', () => new THREE.MeshStandardMaterial({ color: new THREE.Color('#9fb3c1'), transparent: true, opacity: .2, depthWrite: false, roughness: .08, metalness: .05, envMapIntensity: 1.4 }));
     for (let i = 0; i < 8; i++) {
       const l = new THREE.Group(); l.position.z = -52.5 + i * 15; lg.add(l);
-      const pl = rbox(13, 1.6, 13, P.boardSide, { r: 2.2, bevel: .3 }); l.add(pl);
+      const pl = rbox(13, 1.6, 13, '#eef0f3', { r: 2.2, bevel: .3, side: '#d5dae0' }); l.add(pl); /* (frosted) white keys */
       const gl = new THREE.Mesh(new THREE.CylinderGeometry(5.4, 5.4, 8, 28).translate(0, 4, 0), glassL); gl.position.y = 1.6; gl.userData.flat = true; gl.castShadow = false; gl.renderOrder = 5; l.add(gl);
       const cm = glow(P.signal).clone(); cm.transparent = true; cm.opacity = 0; const hm = glow(P.signalHot, .45).clone(); hm.visible = true; hm.transparent = true; hm.opacity = 0;
       const core = new THREE.Mesh(new THREE.CylinderGeometry(3.9, 3.9, 5.6, 24).translate(0, 2.8, 0), cm); core.position.y = 2.4; core.userData.flat = true; core.castShadow = false; l.add(core);
@@ -120,11 +120,13 @@ function build(p) {
       // edges thin light highlights that the key lights on the faces toward it and leaves dim on the faces away
       const glass = __shared('towerGlassMat', () => new THREE.MeshStandardMaterial({ color: new THREE.Color('#9fb3c1'), transparent: true, opacity: .1, depthWrite: false, roughness: .08, metalness: .05, envMapIntensity: 1.4 }));
       // (comment 583) each glass floor its own copy of the glass, so the fault climbing through it turns its own face red
-      const gmat = glass.clone(), gm = new THREE.Mesh(new THREE.BoxGeometry(w, f.h, l).translate(0, f.h / 2, 0), gmat);
-      gm.userData.flat = true; gm.castShadow = false; o.add(gm);
+      // (frosted, the creator's translucent board picture) each glass floor is a slab of milky frosted acrylic: what is behind and
+      // under it shows through softened, its edges catch the light
+      void glass; const gmat = frostGlass({ trans: .9, rough: .46, thick: 9 }).clone(), gm = rbox(w, f.h, l, '#ffffff', { r: 3, bevel: .9 }); gm.material = gmat;
+      gm.castShadow = true; gm.receiveShadow = false; o.add(gm);
       (U.glassF = U.glassF || []).push({ m: gmat, base: gmat.color.clone(), op: gmat.opacity, y0: f.y });
       const ed = __tEdges(w, f.h, l, P.crease, .2), em = __shared('towerGlassEdge', () => new THREE.MeshStandardMaterial({ color: new THREE.Color(P.crease), roughness: .2, metalness: .1, transparent: true, opacity: .9 }));
-      ed.traverse(m => { if (m.isMesh) { m.material = em; m.castShadow = false; m.userData.flat = true; } }); o.add(ed);
+      ed.traverse(m => { if (m.isMesh) { m.material = em; m.castShadow = false; m.userData.flat = true; } }); ed.visible = false; o.add(ed); // (frosted) the slab's own edges read: no wire edges
       // dark ink about the size of C++, drawn over the glass, a little low so the ring on the top edge clears it
       const nm0 = f.names[0], sz = f.h * .86;
       const n = __tFace(l * .8, f.h, (c, cw, chh) => {

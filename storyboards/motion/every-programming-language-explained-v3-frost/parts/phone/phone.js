@@ -36,7 +36,7 @@ function build(p) {
   const inside = ink(W - 6, L - 6, (c, w, d) => {
     c.fillStyle = P.case || '#69757b'; rr(c, 0, 0, w, d, 7); c.fill();
     // the inside of the back glass: a fine matte, the charging coil's copper rings, a few adhesive outlines
-    c.strokeStyle = '#b2875a'; c.lineWidth = .45;
+    c.strokeStyle = '#ffab78'; c.lineWidth = .45; /* (frosted) the coil in the traces' orange, not copper tan */
     for (let i = 0; i < 12; i++) { c.beginPath(); c.arc(w / 2, d * .6, 6 + i * 1.05, 0, Math.PI * 2); c.stroke(); }
     c.strokeStyle = 'rgba(30,34,38,.35)'; c.lineWidth = .3; rr(c, 4, d * .27, w - 8, d * .66, 4); c.stroke();
   }, { ppu: 12 });
@@ -52,10 +52,10 @@ function build(p) {
   const screw = (x, z, y = 1.15) => { const a = cyl(.9, .6, P.core, 14); a.position.set(x, y, z); B.add(a); const t = box(1.1, .05, .22, '#55595f'); t.position.set(x, y + .62, z); B.add(t); const t2 = box(.22, .05, 1.1, '#55595f'); t2.position.set(x, y + .62, z); B.add(t2); };
   // the battery: a dark pouch with rounded corners, a black tape band, a small white label and its flex tab
   const BT = lay.battery;
-  const bat = rbox(56, 3.6, 72, P.batterySide, { r: 3, side: P.ink }); bat.position.set(0, 1.3, 24); BT.add(bat);
+  const bat = rbox(56, 3.6, 72, '#e6e9ec', { r: 3, side: '#cdd2d8' }); /* (frosted) a white battery */ bat.position.set(0, 1.3, 24); BT.add(bat);
   const batT = ink(54, 70, (c, w, d) => {
-    c.fillStyle = P.trace; rr(c, 0, 0, w, d, 3); c.fill();
-    c.fillStyle = P.board; c.fillRect(0, d * .12, w, 5);
+    c.fillStyle = '#dde1e6'; rr(c, 0, 0, w, d, 3); c.fill();
+    c.fillStyle = '#c3c8cf'; c.fillRect(0, d * .12, w, 5);
     c.fillStyle = P.memoryInk; rr(c, w * .18, d * .42, w * .64, d * .2, 1); c.fill();
     c.fillStyle = '#aab0b8'; for (let i = 0; i < 5; i++) c.fillRect(w * .22, d * .45 + i * 2.4, w * (.5 - i * .06), .7);
     c.fillStyle = P.core; c.fillRect(w * .22, d * .58, 6, 2.2);
@@ -68,7 +68,7 @@ function build(p) {
   const mods = [];
   const module = (x, z, w, d, can, cables) => {
     const m = new THREE.Group(); m.position.set(x, 1.15, z); B.add(m); mods.push(m);
-    m.add(rbox(w, .7, d, P.board, { r: .6, side: P.boardSide }));
+    m.add(rbox(w, .7, d, '#eef0f3', { r: .6, side: '#cfd4da' }));
     const cn = rbox(can[0], 1.7, can[1], P.core, { r: .4, side: P.memorySide }); cn.position.set(-w / 2 + can[0] / 2 + 1.2, .7, 0); m.add(cn);
     const lid = ink(can[0] - .6, can[1] - .6, (c, cw, cd) => {
       c.strokeStyle = 'rgba(120,126,134,.9)'; c.lineWidth = .5; rr(c, .5, .5, cw - 1, cd - 1, .6); c.stroke();
@@ -90,8 +90,8 @@ function build(p) {
   const cam = new THREE.Group(); cam.position.set(-20, 1.15, -53); B.add(cam);
   cam.add(rbox(28, 1.2, 28, P.memorySide, { r: 3, side: '#7c828b' }));
   for (const [x, z] of [[-6.5, -6.5], [6.5, -6.5], [-6.5, 6.5]]) {
-    const blk = rbox(10.5, 3.6, 10.5, P.ink, { r: 1.4, side: P.board }); blk.position.set(x, 1.2, z); cam.add(blk);
-    const top = ink(10, 10, (c, w, d) => { c.fillStyle = P.trace; rr(c, 0, 0, w, d, 1.3); c.fill(); c.strokeStyle = 'rgba(160,166,175,.5)'; c.lineWidth = .3; for (let i = 1; i < 6; i++) { c.beginPath(); c.moveTo(1.5, i * 1.6 + .5); c.lineTo(w - 1.5, i * 1.6 + .5); c.stroke(); } }, { ppu: 30 });
+    const blk = rbox(10.5, 3.6, 10.5, '#e6e9ec', { r: 1.4, side: '#cdd2d8' }); blk.position.set(x, 1.2, z); cam.add(blk);
+    const top = ink(10, 10, (c, w, d) => { c.fillStyle = '#d3d8de'; rr(c, 0, 0, w, d, 1.3); c.fill(); c.strokeStyle = 'rgba(160,166,175,.5)'; c.lineWidth = .3; for (let i = 1; i < 6; i++) { c.beginPath(); c.moveTo(1.5, i * 1.6 + .5); c.lineTo(w - 1.5, i * 1.6 + .5); c.stroke(); } }, { ppu: 30 });
     top.position.set(x, 4.83, z); cam.add(top);
     const fx = box(3, .25, 6, '#c9a95e'); fx.position.set(x + 4, 4.85, z + 3); cam.add(fx);
     const lens = cyl(5.2, 4, P.ink, 24); lens.position.set(x, -4, z); cam.add(lens);
@@ -107,7 +107,7 @@ function build(p) {
   const usb = rbox(9.6, 3.4, 6.4, '#c4c8cd', { r: 1.6, side: P.memorySide }); usb.position.set(0, 1.4, L / 2 - 5.6); B.add(usb);
   const usbIn = rbox(7.2, .2, 2.4, P.board, { r: 1 }); usbIn.position.set(0, 4.8, L / 2 - 4.4); B.add(usbIn);
   const usbFlex = box(14, .25, 9, '#c9a95e'); usbFlex.position.set(0, 1.2, L / 2 - 13); B.add(usbFlex);
-  const spk = rbox(18, 3, 8, P.ink, { r: 1.2, side: P.boardSide }); spk.position.set(-20, 1.3, L / 2 - 8); B.add(spk);
+  const spk = rbox(18, 3, 8, '#e6e9ec', { r: 1.2, side: '#cdd2d8' }); spk.position.set(-20, 1.3, L / 2 - 8); B.add(spk);
   const mesh = ink(16, 6, (c, w, d) => { c.fillStyle = P.trace; for (let yy = .8; yy < d; yy += 1.1) for (let xx = .8 + ((yy / 1.1) % 2) * .5; xx < w; xx += 1.1) { c.beginPath(); c.arc(xx, yy, .3, 0, Math.PI * 2); c.fill(); } }, { ppu: 30 });
   mesh.position.set(-20, 4.33, L / 2 - 8); B.add(mesh);
   const tap = rbox(16, 3, 7, P.memorySide, { r: 1, side: P.aluDark }); tap.position.set(20, 1.3, L / 2 - 8); B.add(tap);
@@ -162,8 +162,8 @@ function build(p) {
   // an IC as the references draw it: a black body with a pin-1 dot, gold gull-wing legs along its sides (n a side)
   const legG = new THREE.BoxGeometry(.38, .3, 1.5); legG.translate(0, .15, 0);
   const ic = (x, z, w, d, n) => {
-    const m = rbox(w, 1.1, d, P.board, { r: .4, side: P.boardSide }); m.position.set(x, 1.15, z); brd.add(m);
-    const dot = cyl(.55, .05, P.trace, 12); dot.position.set(x - w / 2 + 1.4, 2.26, z - d / 2 + 1.4); brd.add(dot);
+    const m = rbox(w, 1.1, d, '#eef0f3', { r: .4, side: '#cfd4da' }); m.position.set(x, 1.15, z); brd.add(m); // (frosted) white chips on the logic board
+    const dot = cyl(.55, .05, '#b9bfc7', 12); dot.position.set(x - w / 2 + 1.4, 2.26, z - d / 2 + 1.4); brd.add(dot);
     if (!n) return m;
     const legs = new THREE.InstancedMesh(legG, pinMat(), n * 4), o = new THREE.Object3D(); let i = 0;
     for (let k = 0; k < n; k++) {
@@ -182,9 +182,9 @@ function build(p) {
     t.position.set(x, 2.93, z); brd.add(t); return m;
   };
   const hole = (x, z) => { const a = cyl(2.7, .14, P.pad, 20); a.position.set(x, 1, z); brd.add(a); const b = cyl(1.4, .16, '#18201b', 16); b.position.set(x, 1, z); brd.add(b); };
-  const tall = (x, z) => { const a = cyl(1.9, 2.8, P.ink, 16); a.position.set(x, 1, z); brd.add(a); const b = cyl(1.6, .12, '#b9bdc2', 16); b.position.set(x, 3.8, z); brd.add(b); };
-  const nandMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(P.board), flatShading: true, roughness: TUNE.roughness, metalness: TUNE.metalness });
-  for (const [x, z, w, d, n] of ICS) { const m = ic(x, z, w, d, n); if (x === 10) m.material = [nandMat, mat(P.boardSide)]; }
+  const tall = (x, z) => { const a = cyl(1.9, 2.8, '#dfe3e8', 16); a.position.set(x, 1, z); brd.add(a); const b = cyl(1.6, .12, '#b9bdc2', 16); b.position.set(x, 3.8, z); brd.add(b); };
+  const nandMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#e9ebee'), flatShading: true, roughness: TUNE.roughness, metalness: TUNE.metalness });
+  for (const [x, z, w, d, n] of ICS) { const m = ic(x, z, w, d, n); if (x === 10) m.material = [nandMat, mat('#cfd4da')]; }
   cage(26, 10, -4, 4); cage(10, 18, 26, -58); cage(30, 15, -10, 24);
   const conn = rbox(16, 1.8, 5, '#c4c8cd', { r: .6, side: '#8f949a' }); conn.position.set(18, 1, 34); brd.add(conn);
   const connIn = box(13, .2, 2.2, P.board); connIn.position.set(18, 2.81, 34); brd.add(connIn);
@@ -208,7 +208,7 @@ function build(p) {
   // the die bare among them, and the black top package over it with its own balls under it; opening, the package lifts
   // straight off along the board's normal and faint gold columns stand where its balls meet the pads
   const chip = new THREE.Group(); chip.position.set(CHIP[0], BASE.board + 1, CHIP[1]); lay.board.add(chip);
-  chip.add(rbox(25, .7, 25, P.ink, { r: .5, side: P.boardSide }));
+  chip.add(rbox(25, .7, 25, '#eef0f3', { r: .5, side: '#cfd4da' })); // (frosted) the package white, its pads silver, the die a light frosted slab
   const padG = new THREE.CylinderGeometry(.36, .36, .16, 10); padG.translate(0, .08, 0);
   const PITCH = 1.3, NG = 17, pads = [], inDie = (i, k) => Math.abs(i - (NG - 1) / 2) < 4.9 && Math.abs(k - (NG - 1) / 2) < 3.8;
   for (let i = 0; i < NG; i++) for (let k = 0; k < NG; k++) if (!inDie(i, k)) pads.push([(i - (NG - 1) / 2) * PITCH, (k - (NG - 1) / 2) * PITCH]);
@@ -216,21 +216,21 @@ function build(p) {
   pads.forEach(([x, z], i) => { po.position.set(x, .7, z); po.updateMatrix(); padM.setMatrixAt(i, po.matrix); });
   chip.add(padM);
   // the die: 11 × 8, the silicon part's own proportions (a take stands that part in its place for the zoom)
-  const die = rbox(11, .55, 8, P.board, { r: .2, side: P.boardSide }); die.position.y = .7; chip.add(die);
+  const die = rbox(11, .55, 8, '#e6e9ec', { r: .2, side: '#cdd2d8' }); die.position.y = .7; chip.add(die);
   const dieTop = ink(10.8, 7.8, (c, w, d) => {
     // the silicon part's floor plan at the die's size (220 × 160 → w × d): so the swap to the part is never seen
     const k = w / 220, X = (x) => (x + 110) * k, Z = (z) => (z + 80) * k;
-    c.fillStyle = P.board; c.fillRect(0, 0, w, d);
-    c.fillStyle = '#5d5a52'; for (let x = .3; x < w - .2; x += .21) { c.fillRect(x, .1, .11, .11); c.fillRect(x, d - .21, .11, .11); }
-    c.fillStyle = P.ink; for (const [x, z, bw, bd] of [[-74, 37, 64, 70], [-4, 37, 64, 70], [52, 23, 32, 33], [88, 23, 32, 33], [52, 59, 32, 33], [88, 59, 32, 33], [74, -44, 64, 64]]) c.fillRect(X(x - bw / 2), Z(z - bd / 2), bw * k, bd * k);
-    c.fillStyle = P.ink; c.fillRect(X(-106), Z(-7), 212 * k, 9 * k);
-    c.fillStyle = P.xline; for (let i = 0; i < 36; i++) for (let j = 0; j < 16; j++) c.fillRect(X(-104 + i * 3.83), Z(-74 + j * 3.75), 2.6 * k, 2.6 * k);
+    c.fillStyle = '#e6e9ec'; c.fillRect(0, 0, w, d);
+    c.fillStyle = '#b4bac2'; for (let x = .3; x < w - .2; x += .21) { c.fillRect(x, .1, .11, .11); c.fillRect(x, d - .21, .11, .11); }
+    c.fillStyle = '#d9dde2'; for (const [x, z, bw, bd] of [[-74, 37, 64, 70], [-4, 37, 64, 70], [52, 23, 32, 33], [88, 23, 32, 33], [52, 59, 32, 33], [88, 59, 32, 33], [74, -44, 64, 64]]) c.fillRect(X(x - bw / 2), Z(z - bd / 2), bw * k, bd * k);
+    c.fillStyle = '#d9dde2'; c.fillRect(X(-106), Z(-7), 212 * k, 9 * k);
+    c.fillStyle = '#c6cbd2'; for (let i = 0; i < 36; i++) for (let j = 0; j < 16; j++) c.fillRect(X(-104 + i * 3.83), Z(-74 + j * 3.75), 2.6 * k, 2.6 * k);
   }, { ppu: 60 });
   dieTop.position.y = .57; die.add(dieTop);
-  const memMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(P.board), flatShading: true, roughness: .55, metalness: .1 });
+  const memMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#e9ebee'), flatShading: true, roughness: .5, metalness: 0 });
   const mem = new THREE.Group(); mem.position.y = 1.5; chip.add(mem);
-  const memBody = rbox(22, 1.5, 22, P.board, { r: .6, side: P.boardSide }); memBody.material = [memMat, mat(P.boardSide)]; memBody.position.y = .3; mem.add(memBody);
-  const pin1 = cyl(.8, .05, P.trace, 14); pin1.position.set(-8.6, 1.82, -8.6); mem.add(pin1);
+  const memBody = rbox(22, 1.5, 22, '#e9ebee', { r: .6, side: '#cfd4da' }); memBody.material = [memMat, mat('#cfd4da')]; memBody.position.y = .3; mem.add(memBody);
+  const pin1 = cyl(.8, .05, '#b9bfc7', 14); pin1.position.set(-8.6, 1.82, -8.6); mem.add(pin1);
   const ballG = new THREE.SphereGeometry(.34, 8, 6), balls = new THREE.InstancedMesh(ballG, pinMat(), pads.length);
   pads.forEach(([x, z], i) => { po.position.set(x * 22 / 23, .1, z * 22 / 23); po.updateMatrix(); balls.setMatrixAt(i, po.matrix); });
   mem.add(balls);
@@ -315,7 +315,7 @@ function build(p) {
       c.lineWidth = .5; c.strokeStyle = '#b8995a'; c.globalAlpha = .85;
       for (let i = 0; i < NX; i++) { c.beginPath(); c.moveTo(gx(i), MT + 2.5); c.lineTo(gx(i), MT + L - 2.5); c.stroke(); }
       for (let j = 0; j < NZ; j++) { c.beginPath(); c.moveTo(MX + 2.5, gz(j)); c.lineTo(MX + W - 2.5, gz(j)); c.stroke(); }
-      c.fillStyle = '#b8995a';
+      c.fillStyle = '#ffb07a';
       for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { if ((i === ci || j === rj) && lit > .5) continue; const x = gx(i), y = gz(j); c.beginPath(); c.moveTo(x, y - 1.1); c.lineTo(x + 1.1, y); c.lineTo(x, y + 1.1); c.lineTo(x - 1.1, y); c.closePath(); c.fill(); }
       if (lit > .01) { c.globalAlpha = lit; c.strokeStyle = P.signal; c.lineWidth = 1.1;
         c.beginPath(); c.moveTo(gx(ci), MT + 2.5); c.lineTo(gx(ci), MT + L - 2.5); c.stroke(); c.beginPath(); c.moveTo(MX + 2.5, gz(rj)); c.lineTo(MX + W - 2.5, gz(rj)); c.stroke(); }

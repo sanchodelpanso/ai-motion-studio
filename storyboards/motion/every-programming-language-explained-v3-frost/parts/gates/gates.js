@@ -98,19 +98,21 @@ function build(p) {
   for (const [x0, x1, h] of __gTIERS) {
     // a board with natural edges (the look's pcbBoard): rounded corners, a plated hole in its far-left corner, the lowest
     // tier a plated half-moon notch in its far edge
-    const i = U.tiers.length, t = pcbBoard(x1 - x0, h, __gW, { r: 3, tile: 70, holes: i < 2 ? [[-(x1 - x0) / 2 + 6, -__gW / 2 + 6, 2.2]] : [], notches: i === 2 ? [[10, -1, 4]] : [] });
+    const i = U.tiers.length, t = pcbBoard(x1 - x0, h, __gW, { r: 3, tile: 70, holes: [], /* (frosted) no mounting holes: their plated walls smeared dark through the frosted cover */ notches: i === 2 ? [[10, -1, 4]] : [] });
     t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
     // gold fingers along the tier's near edge, as on a memory stick
     const fg = pcbFingers(x1 - x0 - 10, Math.round((x1 - x0 - 10) / 4.2), 5.6, .35); fg.position.set(0, h, __gW / 2 - 4.4); t.add(fg);
+    // (frosted) a slab of milky acrylic over the tier: the traces and the small parts glow through it, the gates and chips stand out of it
+    const cv = frostCover(x1 - x0 - 1.2, 3.8, __gW - 7.6, { r: 3 }); cv.position.set(0, h + .02, -3.2); t.add(cv); (U.covers = U.covers || []).push(cv);
   }
   // the switches (comment 217): a glass container on a charcoal plinth, its core coral and glowing when on, cobalt when
   // off; ON or OFF printed on the plinth's face toward the flow
-  const label = (s) => (c, w, h) => { txt(c, s, w / 2, h / 2 + .2, h * .66, { font: 'cond', weight: 800, col: '#d9dde2', align: 'center', base: 'middle', track: .06 }); };
+  const label = (s) => (c, w, h) => { txt(c, s, w / 2, h / 2 + .2, h * .66, { font: 'cond', weight: 800, col: '#4a5058', align: 'center', base: 'middle', track: .06 }); };
   const glassG = __shared('gGlass', () => new THREE.CylinderGeometry(4.7, 4.7, 10, 32).translate(0, 5, 0));
   const coreG = __shared('gCore', () => new THREE.CylinderGeometry(3.5, 3.5, 7.6, 28).translate(0, 3.8, 0));
   for (let i = 0; i < 8; i++) {
-    const s = new THREE.Group(); s.position.set(__gSWX, 30, __gSwZ(i)); g.add(s);
-    const plinth = rbox(11.5, 2.6, 12, P.boardSide, { r: 1.2, bevel: .4 }); s.add(plinth); // (comment 292: near black, so the glass over it shows black, not a grey body)
+    const s = new THREE.Group(); s.position.set(__gSWX, 30 + 3.84, __gSwZ(i)); g.add(s); // (frosted) the switches stand on the frosted cover
+    const plinth = rbox(11.5, 2.6, 12, '#eef0f3', { r: 1.2, bevel: .4, side: '#d5dae0' }); s.add(plinth); /* (frosted) a white key standing out of the frosted cover */ // (comment 292: near black, so the glass over it shows black, not a grey body)
     const glass = new THREE.Mesh(glassG, __gGlassM()); glass.position.y = 2.6; glass.userData.flat = true; glass.renderOrder = 5; s.add(glass);
     // (comment 292) clear glass: barely a body, the black board through it; a bright rim on its top edge and one
     // specular streak down its side toward the key, so it reads as glass and not as a grey rod
@@ -157,12 +159,12 @@ function build(p) {
   }
   // the display: a dark bar at the end of the flow, RESULT and the LED digits on its face
   const disp = new THREE.Group(); disp.position.set(__gDISP, 12, 0); g.add(disp);
-  disp.add(rbox(12, 26, 112, P.caseSide, { r: 1.4, bevel: .5, side: P.ink }));
+  disp.add(rbox(12, 26, 112, '#eef0f3', { r: 1.8, bevel: .7, side: '#e6e9ec' })); // (frosted) a white housing, the display a dark window in it
   const screen = __gFace(104, 20, (c, w, h, s) => {
     c.fillStyle = P.boardSide; rr(c, 0, 0, w, h, 1.6); c.fill();
     // (review 456) unlit: smoky grey etched in the glass, never a dull red; (review 644) it lights as the value lands, k 0 → 1
     const rk = s && s.v >= 0 ? (s.k ?? 1) : 0;
-    txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: '#44474c', base: 'middle', track: .12 });
+    txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: '#8a9098', base: 'middle', track: .12 });
     if (rk > 0) { c.save(); c.globalAlpha = rk; txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: '#ff7b4f', base: 'middle', track: .12 }); c.restore(); }
     // the digits' recess: the unlit segments faint, the value bright
     c.fillStyle = '#0d0e0f'; rr(c, w - 44, 2.5, 40, h - 5, 1.2); c.fill();
@@ -230,12 +232,15 @@ function build(p) {
     f.visible = false; (inCpu ? U.flagsC : U.flags).push({ f, face, tag, fade: [[face.material, 1], [lead.material, 1], [dotM.material, 1], ...dotM.children.map(m => [m.material, 1])] });
   }
   // the traces: switch → gate (one each), gate → bus → each unit (four lanes), unit → display (four lanes)
-  const wIdle = mat(__gWIRE), wHot = glow(P.signal).clone(); wHot.transparent = true; U.hotM = wHot;
+  // (frosted) the lit trace is solid, so it shows through the frosted cover (see-through materials are not drawn under it); lit 1 → 0 turns it back to the idle trace's colour
+  const wIdle = mat(__gWIRE), wHot = glow(P.signal).clone(); wHot.transparent = false; U.hotM = wHot; U.hotC = wHot.color.clone(); U.hotE = wHot.emissive ? wHot.emissive.clone() : null; U.idleC = new THREE.Color(__gWIRE);
   const route = (key, pts) => {
     const idle = __gTrace(__gLift(pts, .18), .9, .3, wIdle); g.add(idle.g); idle.draw(1); U.idle.push(idle);
     const hot = __gTrace(__gLift(pts, .42), 1.05, .32, wHot); g.add(hot.g); hot.draw(0); (U.hot[key] = U.hot[key] || []).push(hot);
     U.lit.push(hot);
     U.routes.push(pts);
+    // (frosted, the creator's board picture) a small glowing node at each bend of a trace, bright through the frosted cover
+    pts.slice(1, -1).forEach(([x, z]) => { const d = new THREE.Mesh(__shared('gNode', () => new THREE.CylinderGeometry(1.25, 1.25, .34, 18).translate(0, .17, 0)), __shared('gNodeM', () => new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb884'), fog: false }))); d.position.set(x, __gTop(x) + .5, z); d.castShadow = false; d.userData.flat = true; g.add(d); });
   };
   for (let i = 0; i < 8; i++) {
     const [, gx, gz] = __gGATES[i >> 1], z = __gSwZ(i), zt = gz + (i % 2 ? 3 : -3);
@@ -376,7 +381,7 @@ function update(g, p, ch, x) {
   // (comment 259) lit 1 → 0 fades the ALU's glow out: the switches' cores to empty glass, the lit traces back to gold
   const litK = rOn ? 1 : (Number.isFinite(ch.lit) ? Math.max(0, Math.min(1, ch.lit)) : 1);
   if (U.coreM) { U.coreM.opacity = litK; U.haloM.opacity = .45 * litK; U.coreM.depthWrite = litK > .99; }
-  if (U.hotM) U.hotM.opacity = litK;
+  if (U.hotM) { U.hotM.color.copy(U.idleC).lerp(U.hotC, litK); if (U.hotE && U.hotM.emissive) U.hotM.emissive.copy(U.hotE).multiplyScalar(litK); }
   U.sw.forEach((s, i) => {
     const k = win(.38 + i * .03, .62 + i * .03); s.s.visible = k > .001; s.s.position.y = 30 + (1 - ease(k)) * 16;
     const v = swv(i), on = v > .5;
