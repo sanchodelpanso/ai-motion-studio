@@ -52,6 +52,9 @@ function build(p) {
     const pair = (kind, i, s) => {
       if (Array.isArray(p.texts) && p.texts[i] != null) { const t = String(p.texts[i]), j = t.indexOf(':'); return j > 0 ? [t.slice(0, j), t.slice(j + 1).trim()] : ['', t]; }
       if (kind === 'users') return ['USERS', fmt(s?.users ?? 1)];
+      // (2026-11-26) a metric row: params.metrics[kind] = [[name, before, after, red from, decimals], …], the one shown
+      // picked by channel <kind>k (AI BILL $2,840 · DB CPU 99% · QUEUE 48,000); its value red from its level on
+      if (/^m[1-3]$/.test(kind) && p.metrics && p.metrics[kind]) { const defs = Array.isArray(p.metrics[kind][0]) ? p.metrics[kind] : [p.metrics[kind]], d = defs[Math.max(0, Math.min(defs.length - 1, Math.round(s?.[kind + 'k'] ?? 0)))], v = s?.[kind] ?? 0; return [String(d[0]), `${d[1] || ''}${d[4] ? Number(v).toFixed(d[4]) : fmt(v)}${d[2] || ''}`, d[3] != null && v >= d[3]]; }
       // (review comment 40) why the status turns healthy: every user who tried it was answered, counted as they are
       if (kind === 'served') return ['SERVED', (s?.served ?? 1) > 0 ? `${fmt(s?.served ?? 1)}/${fmt(s?.users ?? 1)}` : '–'];
       if (kind === 'latency') return ['LATENCY', (s?.latency ?? 35) > 0 ? `${fmt(s?.latency ?? 35)} ms` : '–'];
@@ -65,7 +68,7 @@ function build(p) {
       c.fillStyle = '#f3efe5'; c.fillRect(0, 0, w, h);
       const k = s?.rows ?? 0;
       kinds.forEach((kind, i) => {
-        const a = DS.clamp01(k - i); if (a <= 0) return; const y = top + step * (i + .5), [name, val] = pair(kind, i, s);
+        const a = DS.clamp01(k - i); if (a <= 0) return; const y = top + step * (i + .5), [name, val, hot] = pair(kind, i, s);
         c.save(); c.globalAlpha = a;
         DS.text(c, name, x0, y + px * .06, px * labK, { font: 'pen', face: 'code', col: 'rgba(120,112,102,.95)', base: 'middle' });
         const st0 = Array.isArray(p.states) && p.states.length ? p.states[Math.max(0, Math.min(p.states.length - 1, Math.round(s?.state ?? 0)))] : null;
@@ -74,7 +77,7 @@ function build(p) {
         // (scene 3 picture) a status word may carry a marker highlight behind it (OVERLOADED orange, CRASHING red)
         const hl = kind === 'state' && Array.isArray(p.states) && p.states.length ? (p.states[Math.max(0, Math.min(p.states.length - 1, Math.round(s?.state ?? 0)))] || [])[1] : null;
         if (hl) { c.save(); c.fillStyle = hl; c.globalAlpha = .5; c.fillRect(vx - px * .2, y - px * .55, DS.textWidth(val, px * 1.04, { font: 'pen', face: 'code' }) + px * .4, px * 1.1); c.restore(); }
-        DS.text(c, val, vx, y, px * 1.04, { font: 'pen', face: 'code', col: 'rgba(40,36,33,.95)', base: 'middle' });
+        DS.text(c, val, vx, y, px * 1.04, { font: 'pen', face: 'code', col: hot ? 'rgba(178,58,40,.97)' : 'rgba(40,36,33,.95)', base: 'middle' });
         if (i < rowsN - 1) { c.strokeStyle = 'rgba(120,110,98,.6)'; c.lineWidth = .7; c.beginPath(); c.moveTo(x0, top + step * (i + 1)); c.lineTo(w - x0, top + step * (i + 1) + .4); c.stroke(); }
         c.restore();
       });
@@ -132,7 +135,8 @@ function build(p) {
 function update(o, p, ch) {
   if (o.userData.k.desk) {
     const k = o.userData.k; COL.keepOnDesk(k.noteSh, o);   // the note's shadow waits on the desk while the note falls
-    DS.reprint(k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), served: Math.round(DS.clamp01(ch.served ?? 1) * Math.round(ch.users ?? 1)), state: Math.round(ch.state ?? 0) });
+    const mq = (v) => Math.abs(v ?? 0) < 20 ? Math.round((v ?? 0) * 10) / 10 : Math.round(v);
+    DS.reprint(k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), served: Math.round(DS.clamp01(ch.served ?? 1) * Math.round(ch.users ?? 1)), state: Math.round(ch.state ?? 0), m1: mq(ch.m1), m2: mq(ch.m2), m3: mq(ch.m3), m1k: Math.round(ch.m1k ?? 0), m2k: Math.round(ch.m2k ?? 0), m3k: Math.round(ch.m3k ?? 0) });
     const pn = DS.clamp01(ch.pin ?? 1); k.pin.visible = pn > 0; k.pin.position.y = k.pinY + (1 - pn) * 150; k.pinSh.visible = pn > .6; k.pinSh.material.opacity = DS.clamp01((pn - .6) / .4);
     if (k.ball) { const dr = DS.clamp01(ch.drop ?? 1), fl = Math.max(0, ch.flat ?? 1), r = Math.round(ch.state ?? 0), se = Array.isArray(p.states) && p.states.length ? p.states[Math.max(0, Math.min(p.states.length - 1, r))] : null; k.ball.material.color.set(se ? (typeof se[2] === 'string' ? se[2] : '#8fa385') : r ? '#a8503c' : '#8fa385'); k.ball.visible = dr > 0; k.ball.position.y = k.by + (1 - dr) * 110; const sy = 1 - .55 * fl, sx = 1 + .32 * fl; k.ball.scale.set(sx, Math.max(.2, sy), sx); k.ballSh.visible = dr > .5; k.ballSh.material.opacity = DS.clamp01((dr - .5) * 2); k.ballSh.scale.setScalar(.7 + .3 * Math.min(1, fl)); }
     return;

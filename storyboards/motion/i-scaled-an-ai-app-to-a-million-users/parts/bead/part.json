@@ -4,9 +4,11 @@
  "size": [22,22],
  "params": {
   "r": {"kind":"number","default":11,"about":"mm"},
-  "color": {"kind":"text","default":"","about":"default the look's teal"}
+  "color": {"kind":"text","default":"","about":"default the look's teal"},
+  "to": {"kind":"text","default":"","about":"a second colour it can turn to"},
+  "band": {"kind":"text","default":"","about":"a cloth band worn round it (a colour)"}
  },
- "channels": {},
+ "channels": {"to":{"kind":"number","default":0,"about":"turned to params.to, 0 → 1"}},
  "code": {"file":"parts/bead/bead.js"},
  "made": {"by":"hand","at":1795110775528}
 }

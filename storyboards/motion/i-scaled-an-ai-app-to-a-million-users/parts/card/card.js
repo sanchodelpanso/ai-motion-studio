@@ -13,7 +13,7 @@ function build(p) {
     const all = lines.reduce((a, l) => a + String(l.text || '').length, 0); let left = Math.round(DS.clamp01(s?.typed ?? 1) * all);
     for (const l of lines) {
       const raw = String(l.text || ''), n = raw.length, t0 = raw.slice(0, Math.max(0, left)); left -= n; if (!t0) continue;
-      const t = t0.replace('{n}', short(s?.n ?? 0)), px = Number(l.px) || h * .3, o = { ...(l.font && { font: String(l.font) }), face: String(l.face || 'label'), col: String(l.col || '#24211e'), base: 'middle' };
+      const t = t0.replace('{n}', short(s?.n ?? 0)).replace('{N}', Math.round(s?.n ?? 0).toLocaleString('en-US')), px = Number(l.px) || h * .3, o = { ...(l.font && { font: String(l.font) }), face: String(l.face || 'label'), col: String(l.col || '#24211e'), base: 'middle' };
       const tw = DS.textWidth(t, px, o), x = (l.align === 'left' ? (l.x ?? .08) * w : (l.x ?? .5) * w - tw / 2), y = (l.y ?? .5) * h;
       // the marker hand drawn a little thick (the hand's felt tip)
       if (l.font === 'pen' && o.face !== 'code') for (let k = 0; k < 6; k++) DS.text(c, t, x + Math.cos(k * 1.05) * px * .018, y + Math.sin(k * 1.05) * px * .018, px, o);

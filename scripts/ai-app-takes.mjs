@@ -15,7 +15,12 @@ import { BOARD, TYPES, TOOLS, LOGO, take, finish } from './ai-app/kit.mjs';
 const API = process.env.API ?? 'http://127.0.0.1:5845', ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIR = path.join(ROOT, 'storyboards/motion'), MY = path.join(DIR, BOARD), OUT = path.join(ROOT, 'renders/ai-app');
 const LOOK = { library: 'cream-studio', version: 'v1', dim: '3d', system: { id: 'studio', theme: 'berlin', fonts: ['pen', 'inter', 'hand', 'marker'] } };
-const TAKES = { 'open@desk': ['open', ['roadmap-wall', 'you-dont', 'vibelens']], 'launch@desk': ['launch', ['friday-night', 'the-brain', 'long-memory', 'the-bucket', 'stop-here']], 'style@test': ['style-test', ['friday-night']] };
+const TAKES = { 'open@desk': ['open', ['roadmap-wall', 'you-dont', 'vibelens']], 'launch@desk': ['launch', ['friday-night', 'the-brain', 'long-memory', 'the-bucket', 'stop-here']], 'style@test': ['style-test', ['friday-night']],
+  // (2026-11-26) scenes 9–47, a take a chapter, each starting on the last frame of the one before (scripts/ai-app/stage.mjs carryFrom)
+  'pirates@desk': ['pirates', ['two-nightmares', 'who-are-you', 'the-wristband', 'allowed', 'rate-limit']] };
+// open@desk and launch@desk were changed in the app after these scripts wrote them (the status note's SERVED row, review
+// comments 40–42): writing them again from here would undo that
+const FROZEN = ['open@desk', 'launch@desk'];
 const post = async (url, body, type = 'application/json') => { const r = await fetch(`${API}${url}`, { method: 'POST', headers: { 'content-type': type }, body }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(`${url}: ${r.status} ${JSON.stringify(j).slice(0, 300)}`); return j; };
 
 async function logos() {
@@ -51,10 +56,12 @@ async function write(keys) {
   if (motion.components.tag?.made?.by === 'hand') delete motion.components.tag;
   for (const [type, def] of Object.entries(TYPES)) if (existsSync(path.join(MY, 'parts', type, `${type}.js`))) {
     const was = motion.components[type] ?? {};
-    motion.components[type] = { ...def, code: { file: `parts/${type}/${type}.js` }, made: { by: 'hand', at: was.made?.at ?? Date.now() } };
+    // a part the board already has keeps what the app has since added to it; new params and channels are added
+    motion.components[type] = was.code ? { ...was, params: { ...def.params, ...was.params }, channels: { ...def.channels, ...was.channels } } : { ...def, code: { file: `parts/${type}/${type}.js` }, made: { by: 'hand', at: Date.now() } };
   }
   for (const key of keys) {
     if (!TAKES[key]) throw new Error(`no take ${key}: ${Object.keys(TAKES).join(', ')}`);
+    if (FROZEN.includes(key) && !process.env.FORCE) throw new Error(`${key} was edited in the app after its script: not rewritten (FORCE=1 to do it anyway)`);
     const [file, scenes] = TAKES[key], X = take({ ROOT, scenes }), m = await import(`./ai-app/${file}.mjs`), notes = m.build(X), seq = finish(X, notes);
     motion.sequences = motion.sequences ?? {}; motion.sequences[key] = seq;
     // a style test is drawn for comparison only, never played
@@ -80,6 +87,6 @@ async function frames(key, times) {
 const [cmd, ...args] = process.argv.slice(2);
 if (cmd === 'logos') await logos();
 else if (cmd === 'look') look();
-else if (cmd === 'write') await write(args.length ? args : Object.keys(TAKES));
+else if (cmd === 'write') { if (!args.length) throw new Error('name the take(s) to write'); await write(args); }
 else if (cmd === 'frames') await frames(args[0], args.slice(1).map(Number));
 else console.log('node --import tsx scripts/ai-app-takes.mjs logos · look · write [take…] · frames <take> [t…]');

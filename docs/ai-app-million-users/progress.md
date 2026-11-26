@@ -1,4 +1,4 @@
-# AI app video: scene-by-scene progress (first half)
+# AI app video: scene-by-scene progress
 
 The creator's plan (2026-11-19): every scene goes plan → review → render, through scene 27 (beside-postgres, the end of
 the vector chapter, 9:17). Then the creator reviews and the reviewers run on the frames.
@@ -22,11 +22,11 @@ the vector chapter, 9:17). Then the creator reviews and the reviewers run on the
 | 6 | long-memory | launch | 83.8–104.5 | done (launch@desk; plan 04-08 v3 + review) |
 | 7 | the-bucket | launch | 104.5–127.4 | done (launch@desk; plan 04-08 v3 + review) |
 | 8 | stop-here | launch | 127.4–141.6 | done (launch@desk; plan 04-08 v3 + review) |
-| 9 | two-nightmares | pirates | 141.6–167.0 | — |
-| 10 | who-are-you | pirates | 167.0–194.3 | — |
-| 11 | the-wristband | pirates | 194.3–208.5 | — |
-| 12 | allowed | pirates | 208.5–219.6 | — |
-| 13 | rate-limit | pirates | 219.6–232.7 | — |
+| 9 | two-nightmares | pirates | 141.6–167.0 | built (pirates@desk; plan 09-13 + review, 2026-11-26), visual review running |
+| 10 | who-are-you | pirates | 167.0–194.3 | built (pirates@desk), visual review running |
+| 11 | the-wristband | pirates | 194.3–208.5 | built (pirates@desk), visual review running |
+| 12 | allowed | pirates | 208.5–219.6 | built (pirates@desk), visual review running |
+| 13 | rate-limit | pirates | 219.6–232.7 | built (pirates@desk), visual review running |
 | 14 | frozen-screen | queue | 232.7–255.0 | — |
 | 15 | the-jam | queue | 255.0–266.4 | — |
 | 16 | accept-vs-do | queue | 266.4–275.5 | — |
@@ -70,3 +70,59 @@ docs/ai-app-million-users/plans/04-08-launch-v3.md, four Sonnet reviews and the 
 - New parts: wrap (paper slips round Postgres), card (paper cards: frameworks, logos, Reddit, 90%). The status note now
   keeps one size on the screen (holdToDesk scale).
 - Not built: scene 9 on (CRISIS BEGINS starts from scene 8's last frame).
+
+## The scheduled run of 2026-11-26 (06:03): scenes 9–47, the creator away
+
+The creator's brief (01:29): finish every scene, as close as possible to the reference set saved that night
+(targets/README.md, "The creator's reference set of 2026-11-26"), Blender for the models. Scenes 28–47 are tracked here
+too (the table above stops at 27; the rows below continue it).
+
+**Resume here if the run stops:** the last row below that says "built" is done; the next chapter starts from the
+steps under "How a chapter is built". Everything is committed chapter by chapter.
+
+| # | Scenes | Chapter | Take | Status |
+|---|---|---|---|---|
+| 9–13 | two-nightmares … rate-limit | pirates | pirates@desk | built, plan reviewed; visual review in progress |
+| 14–19 | frozen-screen … workers | queue | queue@desk | next |
+| 20–23 | same-question … sticky-note | cache | cache@desk | — |
+| 24–27 | zero-results … beside-postgres | vector | vector@desk | — |
+| 28–32 | freezes-again … the-line | scale | scale@desk | — |
+| 33–35 | my-machine … one-image | docker | docker@desk | — |
+| 36–39 | three-am … reality-check | k8s | k8s@desk | — |
+| 40–42 | the-typo … canary | cicd | cicd@desk | — |
+| 43–45 | all-green … the-trace | observe | observe@desk | — |
+| 46–47 | whole-picture, back-to-one | close | close@desk | — |
+
+### How a chapter is built (the tools of this run)
+
+- `scripts/ai-app/<chapter>.mjs` builds one take; `node --import tsx scripts/ai-app-takes.mjs write <take>` writes it
+  (it refuses open@desk and launch@desk: see below), `frames <take> t…` draws frames.
+- `scripts/ai-app/stage.mjs`: `carryFrom(X, '<take before>')` starts a take on the last frame of the take before it,
+  read from the board as it is on disk; `holdNote` keeps the status note in its slot; `kit2` has the repeated moves
+  (land, leave, card, thud, send, say, ring, hud, status). The status note is `NOTE(metrics, states)`: USERS, one
+  metric row whose name can change, STATUS.
+- New clay is modelled in Blender: `blender/models/ai-<name>/build.py` on `blender/models/ai-clay/kit.py`, built with
+  `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python scripts/model-trip/blender_model.py
+  -- blender/models/ai-<name> --samples 32`; registered in `scripts/ai-app/desk.mjs` CLAY.
+- Plan → four Sonnet reviewers → Sonnet merge (renders/ai-app/reviews/<chapter>/) → build → contact sheets
+  (a frame every 1.5 s) → two Sonnet visual reviewers → fixes → commit.
+
+### Decisions made alone (for the creator to overrule)
+
+- **open@desk and launch@desk are never rewritten from their scripts.** Both were changed in the app after their
+  scripts ran (the status note's SERVED row, review comments 40–42), so `write` refuses them and every later take reads
+  their end state from disk.
+- **The gate needs room: the phone moves.** The phone slides from x 0 to −260 as scene 10 begins ("You just
+  unlocked"), before WHO? lands where it lay. The board's rule "nothing is moved to make room" could not hold with the
+  creator's pictures (the gate between phone and server). The phone is the user, outside the backend; no backend piece
+  has moved.
+- **AI MODEL stands one lane behind the gap between the server and Postgres** (x 602, z −335), not beside the server as
+  in sheet 09 #3: Postgres stands there. The plan review picked "beside the server" (x 640, z −150); on frames the
+  cube was half hidden behind the server and Postgres, so it went one lane back and the red stream runs in the gap.
+- **Still to come (queue chapter, scene 16):** Postgres and the cup step forward to the front row and AI MODEL moves to
+  the row's right end, on "separate accepting work from doing work", because the creator's Stage 3 picture and the
+  final map have the queue where Postgres stands now.
+- The rate limiter's dial stands on the paper in front of ALLOWED?'s near leg (the final map has it on a leg); shown
+  on the path view with its count on a paper card, no close-up (every close-up there cut the server or the phone).
+- The arches are terracotta in this chapter (sheet 10) and can turn the final map's grey later (parts/clay channel
+  tint).

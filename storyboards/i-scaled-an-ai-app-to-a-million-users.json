@@ -7082,6 +7082,29 @@
         "how": "upload",
         "at": 1795140032760
       }
+    },
+    {
+      "id": "logo-google",
+      "name": "logo google",
+      "kind": "logo",
+      "description": "Google G logo (Wikimedia Commons, Google_G_logo.svg)",
+      "scenes": [
+        "who-are-you"
+      ],
+      "format": "svg",
+      "query": "Google G logo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795670206545,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-google-mwx3oew2.svg",
+        "mime": "image/svg+xml",
+        "width": 24,
+        "height": 24,
+        "bytes": 742,
+        "how": "upload",
+        "at": 1795670206562
+      }
     }
   ],
   "sequence": {
@@ -7755,11 +7778,11 @@
     ],
     "lastNote": 46
   },
-  "assetFolders": [
-    "Generated"
-  ],
   "review": {
     "findings": [],
     "revision": 3
-  }
+  },
+  "assetFolders": [
+    "Generated"
+  ]
 }

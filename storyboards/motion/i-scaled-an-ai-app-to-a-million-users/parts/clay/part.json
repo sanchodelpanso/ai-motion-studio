@@ -6,7 +6,9 @@
   "model": {"kind":"text","default":"","about":"the GLB"},
   "base": {"kind":"number","default":160,"about":"its built width mm"},
   "w": {"kind":"number","default":160,"about":"this one's width mm"},
-  "color": {"kind":"text","default":"","about":"its clay colour"}
+  "color": {"kind":"text","default":"","about":"its clay colour"},
+  "tintTo": {"kind":"text","default":"","about":"the colour channel tint turns it to"},
+  "glowCol": {"kind":"text","default":"","about":"the colour of its glow"}
  },
  "channels": {
   "glow": {"kind":"number","default":0,"about":"0 → 1"},
@@ -19,7 +21,9 @@
    "kind": "number",
    "default": 0,
    "about": "a light runs down the server's slots, 0 → 1; past 1 they stay softly lit"
-  }
+  },
+  "hot": {"kind":"number","default":0,"about":"the chip glows red, 0 → 1"},
+  "tint": {"kind":"number","default":0,"about":"the clay turns to params.tintTo, 0 → 1"}
  },
  "code": {"file":"parts/clay/clay.js"},
  "made": {"by":"hand","at":1795114285917}

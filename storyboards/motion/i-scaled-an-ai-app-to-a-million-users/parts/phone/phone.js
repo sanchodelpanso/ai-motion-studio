@@ -119,6 +119,24 @@ function build(p) {
       for (let i = 0; i < n; i++) { const col = i % 2, rw = (Rr - L) / 2 - 4, bx = L + col * (rw + 8), by = 102 + Math.floor(i / 2) * 26; pen(c, rrPts(bx, by, rw, 19, 9.5), 1.1, 1); DS.text(c, words[i], bx + rw / 2 - DS.textWidth(words[i], 9.5, { font: 'pen' }) / 2, by + 10, 9.5, { font: 'pen', col: '#2c2926', base: 'middle' }); }
       c.restore();
     }
+    // (2026-11-26) other screens over the app: params.overlays [{ kind, … }], channel ov picks one (1 … n, 0 none;
+    // its fraction fades it in), channel ovk is its own progress
+    const ovf = st?.ov ?? 0, ovi = Math.ceil(ovf - 1e-6), ovd = ovi > 0 && Array.isArray(p.overlays) ? p.overlays[ovi - 1] : null, ok = st?.ovk ?? 0;
+    if (ovd) {
+      c.save(); c.globalAlpha = Math.min(1, (ovf - (ovi - 1)) * 1.0 || 1);
+      c.fillStyle = ovd.kind === 'blank' ? '#1b1b1f' : '#f7f6f2'; c.fillRect(S.x + 2, 30, S.w - 4, S.h - 34);
+      const mid = S.y + S.h * .5, T = (t, y, px, o = {}) => DS.text(c, t, cx - DS.textWidth(t, px, o) / 2, y, px, { col: '#2c2926', base: 'middle', ...o });
+      if (ovd.kind === 'oauth') {
+        T('Sign in', mid - 62, 15, { face: 'strong' }); T('to save your portraits', mid - 44, 8.5, { font: 'pen' });
+        const bw = Rr - L, bh = 27, by = mid - 14, f = seg(ok, .35, .7);
+        c.fillStyle = '#ffffff'; DS.rr(c, L, by, bw, bh, 6); c.fill(); c.strokeStyle = 'rgba(60,56,52,.75)'; c.lineWidth = 1.1; DS.rr(c, L, by, bw, bh, 6); c.stroke();
+        if (f > 0) { c.save(); DS.rr(c, L, by, bw, bh, 6); c.clip(); c.fillStyle = 'rgba(66,133,244,.22)'; c.fillRect(L, by, bw * f, bh); if (f < 1) { c.fillStyle = `rgba(66,133,244,${.3 * (1 - f)})`; c.beginPath(); c.arc(cx, by + bh / 2, 6 + f * bw * .6, 0, 6.283); c.fill(); } c.restore(); }
+        const g = String(ovd.logo || ''); if (g && DS.asset(g)) DS.logo(c, g, L + 7, by + bh / 2 - 7, 14, 14);
+        DS.text(c, 'Continue with Google', L + 26, by + bh / 2 + .5, 8.6, { face: 'strong', col: '#2c2926', base: 'middle' });
+        if (ok >= .95) { c.fillStyle = P.sage; c.beginPath(); c.arc(cx - 26, mid + 38, 6.5, 0, 6.283); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(cx - 29.5, mid + 38); c.lineTo(cx - 27, mid + 40.8); c.lineTo(cx - 22.6, mid + 35.4); c.stroke(); DS.text(c, 'Signed in', cx - 14, mid + 38.5, 9.5, { font: 'pen', col: '#2c2926', base: 'middle' }); }
+      }
+      c.restore();
+    }
   };
   // the body: a slim black slab that rises out of the outline (scaled up from the paper), the screen riding on it
   const body = DS.box(Wd, 9, Ht, '#16161a', { bevel: 'soft' }); body.castShadow = true; body.receiveShadow = true;
@@ -137,5 +155,5 @@ function update(o, p, ch) {
   // (review: the rise reads as a lift) the drawing peels up off the paper as the body forms and lands back: its contact
   // shadow stays on the paper, softer and further off the higher it is
   COL.keepOnDesk(k.sh, o); k.sh.visible = so > .05; k.sh.material.opacity *= Math.min(1, so);
-  DS.reprint(k.print, { sketch: q(DS.clamp01(ch.sketch ?? 1), 60), solid: q(Math.min(1, so), 20), chat: q(ch.chat, 10), title: q(ch.title, 20), replies: Math.floor(ch.replies ?? 0), gen: q(ch.gen, 20), pick: Math.round(ch.pick ?? 0), tap: q(ch.tap, 12), noir: q(ch.noir, 10), launch: q(ch.launch, 10), ready: DS.ready(k.photo) });
+  DS.reprint(k.print, { sketch: q(DS.clamp01(ch.sketch ?? 1), 60), solid: q(Math.min(1, so), 20), chat: q(ch.chat, 10), title: q(ch.title, 20), replies: Math.floor(ch.replies ?? 0), gen: q(ch.gen, 20), pick: Math.round(ch.pick ?? 0), tap: q(ch.tap, 12), noir: q(ch.noir, 10), launch: q(ch.launch, 10), ov: q(ch.ov, 8), ovk: q(ch.ovk, 40), ready: DS.ready(k.photo) && (!Array.isArray(p.overlays) || p.overlays.every(v => !v.logo || DS.ready(String(v.logo)))) });
 }

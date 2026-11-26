@@ -1,0 +1,16 @@
+{
+ "$name": "dial",
+ "about": "The rate limiter's dial: a small clay drum on its edge, a cream face with ticks and its limit, a dark needle.",
+ "size": [68,68],
+ "params": {
+  "r": {"kind":"number","default":34,"about":"mm"},
+  "max": {"kind":"number","default":5,"about":"the limit"},
+  "label": {"kind":"text","default":"","about":"printed on the face"}
+ },
+ "channels": {
+  "v": {"kind":"number","default":0,"about":"the needle, 0 → max"},
+  "over": {"kind":"number","default":0,"about":"the face flushes red, 0 → 1"}
+ },
+ "code": {"file":"parts/dial/dial.js"},
+ "made": {"by":"hand","at":1795670575270}
+}

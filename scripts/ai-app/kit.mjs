@@ -31,7 +31,7 @@ export const TYPES = {
   hud: {
     about: 'The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.', size: [300, 150],
     params: { states: list([], 'the STATUS row\'s words by channel state: [[word, highlight colour?], …]'), desk: num(0, '1: a bent paper note lying on the desk, pinned, lit (placed by the take, not held)'), texts: list([], 'the card\'s own lines'), model: text('', 'the clay pill GLB (USERS: engraved)'), w: num(340, 'mm'), d: num(150, 'mm'), lines: list(['users', 'latency', 'state'], 'the rows shown (users, goal, latency, state)'), goal: text('', 'the goal row\'s words'), px: num(24, 'type size, mm') },
-    channels: { pin: num(1, 'the pushpin coming down and sticking, 0 → 1 (desk)'), drop: num(1, 'the status drop falling, 0 → 1 (desk)'), flat: num(1, 'the status drop spread flat, 0 → 1 (desk)'), rows: num(0, 'rows shown, 0 → n'), users: num(1, 'users'), latency: num(35, 'ms'), state: num(0, '0 healthy, 1 down'), goal: num(0, 'the pencil goal written, 0 → 1') },
+    channels: { pin: num(1, 'the pushpin coming down and sticking, 0 → 1 (desk)'), drop: num(1, 'the status drop falling, 0 → 1 (desk)'), flat: num(1, 'the status drop spread flat, 0 → 1 (desk)'), rows: num(0, 'rows shown, 0 → n'), users: num(1, 'users'), latency: num(35, 'ms'), state: num(0, '0 healthy, 1 down'), goal: num(0, 'the pencil goal written, 0 → 1'), served: num(1, 'the share of users answered, 0 → 1'), m1: num(0, 'the metric row m1\'s value'), m1k: num(0, 'which of params.metrics.m1 shows'), m2: num(0, 'm2\'s value'), m2k: num(0, 'which m2'), m3: num(0, 'm3\'s value'), m3k: num(0, 'which m3') },
   },
   outage: {
     about: 'A small cream paper tag on the desk, an outage typed in ink.', size: [240, 60],
@@ -41,7 +41,7 @@ export const TYPES = {
   phone: {
     about: 'The phone running VibeLens (comment 33): a pencil wireframe drawn on the paper that rises into a slim black phone lying flat, its screen the same pencil drawing (title, the photo, a heart and squares, three filter pills, the bottom bar). A tap shows on the UI, never a finger.', size: [180, 360],
     params: { photo: text('', 'the photo asset'), styles: list(['Anime', 'Pixel', 'Cyberpunk'], 'the filter pills'), chatTitle: text('', 'the group chat\'s title'), link: text('vibelens.app', 'the link sent'), w: num(180, 'mm'), h: num(360, 'mm') },
-    channels: { sketch: num(1, 'the pencil wireframe drawn on the paper, 0 → 1 (outline .3, photo .5, row .62, pills .78, bar .88, title 1)'), solid: num(1, 'the black body rises out of the outline, the screen whitens, 0 → 1'), noir: num(0, 'the photo turns into its CYBERPUNK NOIR result, 0 → 1'), pick: num(0, '0 none, 1–3 a filter pill filled'), tap: num(0, 'a ripple across what was tapped, 0 → 1'), chat: num(0, 'the group chat screen with the link, 0 → 1'), gen: num(0, 'a Generate pill filling, 0 → 1'), title: num(0, 'the chat title typed, 0 → 1'), replies: num(0, 'replies counted in, 0 → 10'), launch: num(0, 'a LIVE tag, 0 → 1') },
+    channels: { sketch: num(1, 'the pencil wireframe drawn on the paper, 0 → 1 (outline .3, photo .5, row .62, pills .78, bar .88, title 1)'), solid: num(1, 'the black body rises out of the outline, the screen whitens, 0 → 1'), noir: num(0, 'the photo turns into its CYBERPUNK NOIR result, 0 → 1'), pick: num(0, '0 none, 1–3 a filter pill filled'), tap: num(0, 'a ripple across what was tapped, 0 → 1'), chat: num(0, 'the group chat screen with the link, 0 → 1'), gen: num(0, 'a Generate pill filling, 0 → 1'), title: num(0, 'the chat title typed, 0 → 1'), replies: num(0, 'replies counted in, 0 → 10'), launch: num(0, 'a LIVE tag, 0 → 1'), ov: num(0, 'another screen over the app: which of params.overlays, 1 … n (0 none)'), ovk: num(0, 'that screen\'s own progress, 0 → 1') },
   },
   sheet: {
     about: 'A typed paper sheet on the desk: a heading and lines typed in.', size: [260, 330],
@@ -100,8 +100,8 @@ export const TYPES = {
   },
   clay: {
     about: 'A clay piece modelled in Blender (blender/models/ai-*): plays its GLB at a width; glow, dim, a lid that lifts, a chip that lights.', size: [160, 160],
-    params: { model: text('', 'the GLB'), base: num(160, 'its built width mm'), w: num(160, 'this one\'s width mm'), color: text('', 'its clay colour') },
-    channels: { glow: num(0, '0 → 1'), dim: num(0, '0 → 1'), lid: num(0, 'the lid lifts, 0 → 1'), busy: num(0, 'the chip lights, 0 → 1'), rise: num(1, 'grows up out of the paper, layer by layer, 0 → 1'), spread: num(0, 'mm of gap opened under each layer'), leds: num(0, 'a light runs down the server\'s slots, 0 → 1; past 1 they stay softly lit') },
+    params: { model: text('', 'the GLB'), base: num(160, 'its built width mm'), w: num(160, 'this one\'s width mm'), color: text('', 'its clay colour'), tintTo: text('', 'the colour channel tint turns it to'), glowCol: text('', 'the colour of its glow') },
+    channels: { glow: num(0, '0 → 1'), dim: num(0, '0 → 1'), lid: num(0, 'the lid lifts, 0 → 1'), busy: num(0, 'the chip lights, 0 → 1'), rise: num(1, 'grows up out of the paper, layer by layer, 0 → 1'), spread: num(0, 'mm of gap opened under each layer'), leds: num(0, 'a light runs down the server\'s slots, 0 → 1; past 1 they stay softly lit'), hot: num(0, 'the chip glows red, 0 → 1'), tint: num(0, 'the clay turns to params.tintTo, 0 → 1') },
   },
   pcard: {
     about: 'A small photo card riding on a request bead; can turn CYBERPUNK NOIR.', size: [70, 55],
@@ -110,8 +110,8 @@ export const TYPES = {
   },
   bead: {
     about: 'A request bead: a small matte clay sphere (teal a live request; sage a good reply or hit; red an attack or failure).', size: [22, 22],
-    params: { r: num(11, 'mm'), color: text('', 'default the look\'s teal') },
-    channels: {},
+    params: { r: num(11, 'mm'), color: text('', 'default the look\'s teal'), to: text('', 'a second colour it can turn to'), band: text('', 'a cloth band worn round it (a colour)') },
+    channels: { to: num(0, 'turned to params.to, 0 → 1') },
   },
   note: {
     about: 'A short note written in ink straight on the desk paper, typed in.', size: [260, 50],
@@ -137,6 +137,23 @@ export const TYPES = {
     about: 'A marker arrow drawn on the desk: a curve through points, an open head at its end.', size: [100, 10],
     params: { pts: list([], '[[x, z], …] mm from the node'), w: num(4, 'stroke mm'), col: text('ink', 'colour'), head: num(1, '0: no head'), y: num(.3, 'mm above the ground') },
     channels: { draw: num(1, '0 → 1') },
+  },
+  // ── (2026-11-26) the pieces of scenes 9–47 ──
+  ltag: {
+    about: 'A luggage tag on a string: cut card stock with clipped corners and a punched hole, its name by hand and a small boxed number (a coat-check ticket).', size: [250, 120],
+    params: { w: num(250, 'mm'), d: num(120, 'mm'), title: text('', 'its name, by hand'), box: text('', 'the boxed number'), string: list([], '[[x, z], …] the string from the hole'), color: text('', 'its card') },
+    channels: { typed: num(1, '0 → 1') },
+  },
+  band: {
+    about: 'A festival wristband lying on the paper (the JWT): off-white weave, a black end with its word, its parts printed along it, a metal clasp.', size: [430, 50],
+    params: { len: num(430, 'mm'), w: num(50, 'mm'), head: text('JWT', 'the black end\'s word'), parts: list(['HEADER', 'PAYLOAD', 'SIGNATURE'], 'the cloth\'s words'), hi: num(-1, 'the part a highlight can mark') },
+    channels: { roll: num(1, 'unrolled from its black end, 0 → 1'), seal: num(0, 'a stamped ink seal on its last part, 0 → 1'), lit: num(0, 'the highlight on part hi, 0 → 1') },
+  },
+  stamp: { about: 'A rubber stamp that moves by itself: a charcoal clay grip on a round sole.', size: [62, 62], params: { w: num(62, 'mm'), d: num(62, 'mm') }, channels: {} },
+  dial: {
+    about: 'The rate limiter\'s dial: a small clay drum on its edge, a cream face with ticks and its limit, a dark needle.', size: [68, 68],
+    params: { r: num(34, 'mm'), max: num(5, 'the limit'), label: text('', 'printed on the face') },
+    channels: { v: num(0, 'the needle, 0 → max'), over: num(0, 'the face flushes red, 0 → 1') },
   },
 };
 

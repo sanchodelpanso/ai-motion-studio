@@ -24,7 +24,9 @@
   "gen": {"kind":"number","default":0,"about":"a Generate pill filling, 0 → 1"},
   "title": {"kind":"number","default":0,"about":"the chat title typed, 0 → 1"},
   "replies": {"kind":"number","default":0,"about":"replies counted in, 0 → 10"},
-  "launch": {"kind":"number","default":0,"about":"a LIVE tag, 0 → 1"}
+  "launch": {"kind":"number","default":0,"about":"a LIVE tag, 0 → 1"},
+  "ov": {"kind":"number","default":0,"about":"another screen over the app: which of params.overlays, 1 … n (0 none)"},
+  "ovk": {"kind":"number","default":0,"about":"that screen's own progress, 0 → 1"}
  },
  "code": {"file":"parts/phone/phone.js"},
  "made": {"by":"hand","at":1795110107731}

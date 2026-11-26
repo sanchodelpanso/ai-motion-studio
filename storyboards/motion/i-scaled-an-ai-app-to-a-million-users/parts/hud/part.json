@@ -36,7 +36,13 @@
   "latency": {"kind":"number","default":35,"about":"ms"},
   "state": {"kind":"number","default":0,"about":"0 healthy, 1 down"},
   "goal": {"kind":"number","default":0,"about":"the pencil goal written, 0 → 1"},
-  "served": {"kind":"number","default":1,"about":"the share of users answered, 0 → 1 (row SERVED n/USERS; – at 0)"}
+  "served": {"kind":"number","default":1,"about":"the share of users answered, 0 → 1 (row SERVED n/USERS; – at 0)"},
+  "m1": {"kind":"number","default":0,"about":"the metric row m1's value"},
+  "m1k": {"kind":"number","default":0,"about":"which of params.metrics.m1 shows"},
+  "m2": {"kind":"number","default":0,"about":"m2's value"},
+  "m2k": {"kind":"number","default":0,"about":"which m2"},
+  "m3": {"kind":"number","default":0,"about":"m3's value"},
+  "m3k": {"kind":"number","default":0,"about":"which m3"}
  },
  "code": {"file":"parts/hud/hud.js"},
  "made": {"by":"hand","at":1795103520683}

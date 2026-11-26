@@ -1,0 +1,9 @@
+{
+ "$name": "stamp",
+ "about": "A rubber stamp that moves by itself: a charcoal clay grip on a round sole.",
+ "size": [62,62],
+ "params": {"w":{"kind":"number","default":62,"about":"mm"},"d":{"kind":"number","default":62,"about":"mm"}},
+ "channels": {},
+ "code": {"file":"parts/stamp/stamp.js"},
+ "made": {"by":"hand","at":1795670575270}
+}

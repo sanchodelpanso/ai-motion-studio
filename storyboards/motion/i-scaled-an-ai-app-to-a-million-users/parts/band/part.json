@@ -1,0 +1,19 @@
+{
+ "$name": "band",
+ "about": "A festival wristband lying on the paper (the JWT): off-white weave, a black end with its word, its parts printed along it, a metal clasp.",
+ "size": [430,50],
+ "params": {
+  "len": {"kind":"number","default":430,"about":"mm"},
+  "w": {"kind":"number","default":50,"about":"mm"},
+  "head": {"kind":"text","default":"JWT","about":"the black end's word"},
+  "parts": {"kind":"list","default":["HEADER","PAYLOAD","SIGNATURE"],"about":"the cloth's words"},
+  "hi": {"kind":"number","default":-1,"about":"the part a highlight can mark"}
+ },
+ "channels": {
+  "roll": {"kind":"number","default":1,"about":"unrolled from its black end, 0 → 1"},
+  "seal": {"kind":"number","default":0,"about":"a stamped ink seal on its last part, 0 → 1"},
+  "lit": {"kind":"number","default":0,"about":"the highlight on part hi, 0 → 1"}
+ },
+ "code": {"file":"parts/band/band.js"},
+ "made": {"by":"hand","at":1795670575270}
+}

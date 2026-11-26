@@ -39,7 +39,7 @@ function build(p) {
 }
 function update(o, p, ch) {
   const k = o.userData.k, g = DS.clamp01(ch.glow ?? 0), d = DS.clamp01(ch.dim ?? 0); o.userData.lastCh = ch;
-  for (const m of k.mats) { m.color.copy(m.userData.base).lerp(k.dim, d * .7); m.emissive = m.emissive || new THREE.Color(); m.emissive.set('#f1dcb4'); m.emissiveIntensity = g * .28 * (1 - d); }
+  for (const m of k.mats) { m.color.copy(m.userData.base).lerp(k.dim, d * .7); m.emissive = m.emissive || new THREE.Color(); m.emissive.set(p.glowCol ? String(p.glowCol) : '#f1dcb4'); m.emissiveIntensity = g * (p.glowCol ? .34 : .28) * (1 - d); }
   // rise: layer i grows over its own share of the channel, the shares overlapping; an ease-out with a soft overshoot
   const r = ch.rise ?? 1, n = k.layers.length || 1, span = Math.min(1, 1.9 / (n + .9)), step = n > 1 ? (1 - span) / (n - 1) : 0;
   const back = (t) => { const c1 = 1.25, c3 = c1 + 1, u = t - 1; return 1 + c3 * u * u * u + c1 * u * u; };
@@ -55,7 +55,11 @@ function update(o, p, ch) {
     lift += L.h * (sy - 1);
   });
   if (!k.layers.length) { const s = Math.max(.001, Math.min(1.1, r)); k.layers.length || (o.userData.modelRoot.scale.y = s); }
-  if (k.chip) k.chip.emissiveIntensity = DS.clamp01(ch.busy ?? 0) * .9;
+  // (2026-11-26) hot: the chip glows red (an AI model overworked); tint: the clay turns to params.tintTo (the gate
+  // arches, terracotta while their chapter is live, the map's grey after)
+  const hot = DS.clamp01(ch.hot ?? 0);
+  if (k.chip) { k.chip.emissive.set('#9a9aa0').lerp(k.red ?? (k.red = new THREE.Color('#d6240e')), hot); k.chip.emissiveIntensity = Math.max(DS.clamp01(ch.busy ?? 0) * .9 * (1 - hot), hot * 1.0); }
+  const tn = DS.clamp01(ch.tint ?? 0); if (tn > 0) { const to = k.tintTo ?? (k.tintTo = new THREE.Color(String(p.tintTo || '#b4b2ac'))); for (const m of k.mats) if (!/-ink$/.test(m.name || '')) m.color.lerp(to, tn); }
   // leds (0 → 1): a light runs down the server's slots, top slab first, each lit a moment as it passes; past 1 they
   // stay softly on (a server at work); 0 dark
   if (k.slots && k.slots.length) { const v = ch.leds ?? 0, n = Math.max(1, ...k.slots.map(q => q.i + 1));

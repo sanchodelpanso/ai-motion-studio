@@ -271,3 +271,121 @@ def emboss_top(o, top_z, label=None, svg=None, logo_size=80, logo_y=18, label_si
         _raise(o, t, top_z, height * .8, sink, soft=.35)
     smooth_angle(o, 30)
     return o
+
+
+# ── (2026-11-26, the creator's reference set: the gate arches, the queue belt, the map's pieces) more forms ──
+def prism(name, pts, depth, bevel=6.0, segs=5):
+    """a profile [(x, z), …] in the front plane (counter-clockwise), extruded depth along y (centred), edges rounded"""
+    bm = bmesh.new()
+    a = [bm.verts.new((x, -depth / 2, z)) for x, z in pts]; b = [bm.verts.new((x, depth / 2, z)) for x, z in pts]
+    n = len(pts)
+    bm.faces.new(a); bm.faces.new(list(reversed(b)))
+    for i in range(n): bm.faces.new((a[i], b[i], b[(i + 1) % n], a[(i + 1) % n]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    bpy.context.view_layer.objects.active = o
+    if bevel > 0:
+        bv = o.modifiers.new('round', 'BEVEL'); bv.width = bevel; bv.segments = segs; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(50)
+        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.ops.object.modifier_apply(modifier='round')
+    for f in o.data.polygons: f.use_smooth = True
+    return o
+
+
+def arch_profile(wo, wi, h, n=20):
+    """an arch '∩' in the front plane: half widths outside wo / inside wi, h high (legs straight, a round top)"""
+    zo, zi = h - wo, h - wo
+    out = [(wo, 0)] + [(wo * math.cos(math.pi * k / n), zo + wo * math.sin(math.pi * k / n)) for k in range(n + 1)] + [(-wo, 0)]
+    inn = [(-wi, 0)] + [(-wi * math.cos(math.pi * k / n), zi + wi * math.sin(math.pi * k / n)) for k in range(n + 1)] + [(wi, 0)]
+    return out + inn
+
+
+def wrap_text(o, text, radius, zc, size=24, height=2.4, sink=1.4, font=None, y=0.0, soft=.3, mat=None):
+    """a name raised out of a round top (an arch's): the letters laid flat, then bent over the cylinder of `radius`
+    about the y axis whose centre line is at height zc, and joined to o"""
+    t = _cutter_text(text, size, 0, y, 0, 1.0, font)
+    bpy.ops.object.select_all(action='DESELECT'); t.select_set(True); bpy.context.view_layer.objects.active = t
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    zs = [v.co.z for v in t.data.vertices]; z0, z1 = min(zs), max(zs)
+    for v in t.data.vertices:
+        up = -sink + (v.co.z - z0) / max(1e-4, z1 - z0) * (height + sink); a = v.co.x / radius
+        v.co.x = (radius + up) * math.sin(a); v.co.z = zc + (radius + up) * math.cos(a)
+    if mat is not None:   # its own darker clay, a part of the piece (read from the front, Blender -y)
+        t.name = o.name + '-name'; set_mat(t, mat); t.parent = o; t.matrix_parent_inverse.identity()
+        for f in t.data.polygons: f.use_smooth = False
+        return t
+    if soft:
+        bv = t.modifiers.new('soft', 'BEVEL'); bv.width = soft; bv.segments = 2; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(40)
+        try: bpy.ops.object.modifier_apply(modifier='soft')
+        except Exception: t.modifiers.clear()
+    u = o.modifiers.new('raise', 'BOOLEAN'); u.operation = 'UNION'; u.object = t; u.solver = 'EXACT'; u.use_self = True
+    bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='raise')
+    bpy.data.objects.remove(t, do_unlink=True)
+    return o
+
+
+def front_text(o, text, y_front, z, size=20, height=2.2, sink=1.4, font=None, x=0.0, soft=.3):
+    """a name raised out of the front face (Blender -y, the side turned to the camera) at height z"""
+    t = _cutter_text(text, size, 0, 0, 0, 1.0, font)
+    bpy.ops.object.select_all(action='DESELECT'); t.select_set(True); bpy.context.view_layer.objects.active = t
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    zs = [v.co.z for v in t.data.vertices]; z0, z1 = min(zs), max(zs)
+    for v in t.data.vertices:
+        out = -sink + (v.co.z - z0) / max(1e-4, z1 - z0) * (height + sink); px, py = v.co.x, v.co.y
+        v.co.x = x + px; v.co.y = y_front - out; v.co.z = z + py
+    if soft:
+        bv = t.modifiers.new('soft', 'BEVEL'); bv.width = soft; bv.segments = 2; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(40)
+        try: bpy.ops.object.modifier_apply(modifier='soft')
+        except Exception: t.modifiers.clear()
+    u = o.modifiers.new('raise', 'BOOLEAN'); u.operation = 'UNION'; u.object = t; u.solver = 'EXACT'; u.use_self = True
+    bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='raise')
+    bpy.data.objects.remove(t, do_unlink=True)
+    return o
+
+
+def studio_preview(orbit):
+    return {"orbit": orbit, "studio": {"paper": "#e9e6df", "key": 2.2, "key_yaw": -40, "key_pitch": 60, "room": .45, "softbox": 1.6}}
+
+
+def arch(name, label, col='#b87560', wo=74.0, wi=40.0, h=150.0, depth=66.0, seed=3):
+    """a gate arch (the creator's WHO? / ALLOWED? picture): thick hand-made clay, its question raised on the round top"""
+    o = prism(name, arch_profile(wo, wi, h), depth, bevel=9.0, segs=6)
+    handmade(o, 2 * wo, amt=.016, seed=seed, lean=.006, top=1.0)
+    smooth_angle(o, 34)
+    set_mat(o, clay(f'{name}-clay', col))
+    wrap_text(o, label, wo, h - wo, size=32 if len(label) < 6 else 21, height=2.0, font=bold(), mat=clay(f'{name}-ink', '#4a2c22', rough=.9))
+    for x in bpy.context.scene.objects: x.select_set(x.type == 'MESH')
+    return o
+
+
+def stadium(w, d, n=18):
+    """a plan outline [(x, y), …]: a w × d rectangle with fully round ends (counter-clockwise)"""
+    r = d / 2; a = w / 2 - r
+    return [(a + r * math.cos(-math.pi / 2 + math.pi * k / n), r * math.sin(-math.pi / 2 + math.pi * k / n)) for k in range(n + 1)] + \
+           [(-a + r * math.cos(math.pi / 2 + math.pi * k / n), r * math.sin(math.pi / 2 + math.pi * k / n)) for k in range(n + 1)]
+
+
+def plate(name, outline, h, bevel=6.0, segs=5, z=0.0):
+    """a plan outline [(x, y), …] raised h from z (a slab of any plan shape), its edges rounded"""
+    bm = bmesh.new()
+    a = [bm.verts.new((x, y, z)) for x, y in outline]; b = [bm.verts.new((x, y, z + h)) for x, y in outline]
+    n = len(outline)
+    bm.faces.new(list(reversed(a))); bm.faces.new(b)
+    for i in range(n): bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    bpy.context.view_layer.objects.active = o
+    if bevel > 0:
+        bv = o.modifiers.new('round', 'BEVEL'); bv.width = bevel; bv.segments = segs; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(50)
+        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.ops.object.modifier_apply(modifier='round')
+    for f in o.data.polygons: f.use_smooth = True
+    return o
+
+
+def child(o, parent):
+    o.parent = parent; o.matrix_parent_inverse.identity(); return o
+
+
+def select_all_meshes():
+    for x in bpy.context.scene.objects: x.select_set(x.type == 'MESH')

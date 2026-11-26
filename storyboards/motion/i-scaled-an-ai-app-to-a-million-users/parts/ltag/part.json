@@ -1,0 +1,16 @@
+{
+ "$name": "ltag",
+ "about": "A luggage tag on a string: cut card stock with clipped corners and a punched hole, its name by hand and a small boxed number (a coat-check ticket).",
+ "size": [250,120],
+ "params": {
+  "w": {"kind":"number","default":250,"about":"mm"},
+  "d": {"kind":"number","default":120,"about":"mm"},
+  "title": {"kind":"text","default":"","about":"its name, by hand"},
+  "box": {"kind":"text","default":"","about":"the boxed number"},
+  "string": {"kind":"list","default":[],"about":"[[x, z], …] the string from the hole"},
+  "color": {"kind":"text","default":"","about":"its card"}
+ },
+ "channels": {"typed":{"kind":"number","default":1,"about":"0 → 1"}},
+ "code": {"file":"parts/ltag/ltag.js"},
+ "made": {"by":"hand","at":1795670575270}
+}
