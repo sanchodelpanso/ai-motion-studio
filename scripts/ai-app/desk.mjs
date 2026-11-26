@@ -78,7 +78,7 @@ export const GLB = (name) => JSON.parse(readFileSync(path.resolve(path.dirname(n
 export const CLAY = { 'ai-server-stack': [190, '#dcd4c3'], 'ai-pg-stack': [144, '#a5674f'], 'ai-cup': [148, '#b9b8b3'], 'ai-api-server': [160, '#d9c8ac'], 'ai-gpu': [160, '#38383b'], 'ai-postgres': [110, '#a85d48'], 'ai-bucket': [124, '#bdbcb7'], 'ai-tile-redis': [200, '#a7b796'], 'ai-tile-kafka': [200, '#e1aa3c'], 'ai-tile-kubernetes': [200, '#7d8ea3'],
   // (2026-11-26) the pieces of scenes 9–47
   'ai-arch-who': [148, '#b87560'], 'ai-arch-allowed': [148, '#b87560'], 'ai-belt': [540, '#d9ceb8'], 'ai-mug': [58, '#ebe2cf'],
-  'ai-redis': [158, '#efece5'], 'ai-cdn': [152, '#bcbbb5'], 'ai-lb': [150, '#c2c3c7'], 'ai-crate': [116, '#31549c'], 'ai-server-mini': [88, '#dcd4c3'], 'ai-tray': [500, '#cfd1d2'],
+  'ai-redis': [158, '#efece5'], 'ai-cdn': [152, '#bcbbb5'], 'ai-lb': [150, '#c2c3c7'], 'ai-crate': [104, '#31549c'], 'ai-server-mini': [88, '#dcd4c3'], 'ai-tray': [500, '#cfd1d2'],
   'ai-k8s': [172, '#ecebe6'], 'ai-hex': [164, '#bdbcb7'], 'ai-cage': [250, '#31549c'], 'ai-laptop': [150, '#55565b'], 'ai-image': [104, '#31549c'], 'ai-rail': [560, '#31549c'], 'ai-carriage': [70, '#b9bcc1'] };
 export const clayParams = (name, w) => ({ model: GLB(name), base: CLAY[name][0], w: w ?? CLAY[name][0], color: CLAY[name][1] });
 

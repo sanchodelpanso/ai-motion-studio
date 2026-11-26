@@ -20,7 +20,8 @@ const TAKES = { 'open@desk': ['open', ['roadmap-wall', 'you-dont', 'vibelens']],
   'pirates@desk': ['pirates', ['two-nightmares', 'who-are-you', 'the-wristband', 'allowed', 'rate-limit']],
   'queue@desk': ['queue', ['frozen-screen', 'the-jam', 'accept-vs-do', 'coffee-shop', 'the-ticket', 'workers']],
   'cache@desk': ['cache', ['same-question', 'redis', 'cdn', 'sticky-note']],
-  'vector@desk': ['vector', ['zero-results', 'meaning-map', 'nearest', 'beside-postgres']] };
+  'vector@desk': ['vector', ['zero-results', 'meaning-map', 'nearest', 'beside-postgres']],
+  'scale@desk': ['scale', ['freezes-again', 'one-box', 'four-copies', 'front-door', 'the-line']] };
 // open@desk and launch@desk were changed in the app after these scripts wrote them (the status note's SERVED row, review
 // comments 40–42): writing them again from here would undo that
 const FROZEN = ['open@desk', 'launch@desk'];

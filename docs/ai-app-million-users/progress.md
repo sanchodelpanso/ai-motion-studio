@@ -86,7 +86,7 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 | 14–19 | frozen-screen … workers | queue | queue@desk | built, plan + visual reviews applied, committed 501fd7b9. Not re-reviewed after the fixes; the last 28 mm camera nudge in scene 16 (to clear a sliver of the gate) was written but not looked at |
 | 20–23 | same-question … sticky-note | cache | cache@desk | built; plan + visual reviews applied; views measured clean (29–31 px); committed c1b81ea6. Not re-reviewed after the fixes |
 | 24–27 | zero-results … beside-postgres | vector | vector@desk | built; plan + visual reviews applied; views measured clean (29–31 px); committed with this note. Not re-reviewed after the fixes |
-| 28–32 | freezes-again … the-line | scale | scale@desk | plan written (plans/28-32-scale.md); plan review and build next |
+| 28–32 | freezes-again … the-line | scale | scale@desk | built; plan + visual reviews applied (renders/ai-app/reviews/scale/); views measured clean (29 px); committed with this note. Not re-reviewed after the fixes |
 | 33–35 | my-machine … one-image | docker | docker@desk | — |
 | 36–39 | three-am … reality-check | k8s | k8s@desk | — |
 | 40–42 | the-typo … canary | cicd | cicd@desk | — |
@@ -121,6 +121,25 @@ the four servers in cobalt crates on a CLOUD tray where the single server stands
 KUBERNETES behind the tray with its rail, three glass panels at the back. Models for all of these are built
 (blender/models/ai-lb, ai-crate, ai-server-mini, ai-tray, ai-cage, ai-k8s, ai-rail, ai-carriage, ai-laptop, ai-image);
 the glass panels are not (a code part is needed, like parts/glass).
+
+### What the scale chapter changed on the desk (after scene 32)
+
+- The phone lies at x −480 (it moved once more, in scene 30, to make room). LOAD BALANCER (blender/models/ai-lb, drawn
+  as metal: clay param `finish: 'metal'`) stands at x −215, z 55 on its pencil square, its name in front (z 222).
+- The one API server is gone; four small servers stand at x 325, 403, 481, 559 (z 55), each 62 wide and 83 high
+  (ai-server-mini, rebuilt taller after the visual review: at 70 × 73 they read as dice), a paper number on each top
+  (y 84), the name API SERVERS in front (442, 216), four dashed pencil lanes from the gate to them.
+- They are 62 wide so that four crates fit the 345 mm between the gate and the belt: ai-crate was rebuilt thinner-walled
+  (104 for an 88 server), so a crate round a 62 server is 73 wide with 5 mm between crates. The CLOUD tray under them
+  can be about 324 wide.
+- Scene 32 left a pencil line across the paper at z −330, "traffic & data" on its near side at the left (−330, −258),
+  four empty pencil squares beyond it (x −430, −230, −30, 170 at z −462, 144 mm) and "people" at (440, −462). The four
+  squares are the four tools to come (Docker, Kubernetes, CI/CD, observability).
+- The note reads USERS 150,000 / API CPU 28% / HEALTHY. The stream of request beads keeps running to the take's end.
+- The plan review asked for a closer view in scenes 28–31; measured, none exists (−28 … −77 px), so the chapter plays on
+  the whole desk (3.16 m, then 3.53–3.56 m once the phone has moved and the line is drawn).
+- New in the kit: `ink` takes `y` (a stroke on top of a piece: the red crosses on the dead server and on server 3);
+  clay takes `dimCol` (a dead piece goes properly grey) and `finish: 'metal'`.
 
 ### Decisions made alone (for the creator to overrule)
 

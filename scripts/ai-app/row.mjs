@@ -27,7 +27,7 @@ export function kit(X) {
   const cam = (t, o, e) => key('camera', 'orbit', t, o, e);
   const out = (id, ch, t0, t1, from = 1, to = 0) => { key(id, ch, t0, from); key(id, ch, t1, to, 'eio'); };
   const ink = (id, about, pts, t0, dur, o = {}) => {
-    node({ id, type: 'ink', about, at: { x: o.x ?? 0, y: 0, z: o.z ?? 0, rot: o.rot ?? 0 }, params: { pts: pts.map(q => q.map(v => +v.toFixed(1))), w: o.w ?? 2.8, ...(o.col && { col: o.col }), ...(o.dash && { dash: o.dash }), ...(o.head === 0 && { head: 0 }), ...(o.plain && { plain: 1 }) } });
+    node({ id, type: 'ink', about, at: { x: o.x ?? 0, y: 0, z: o.z ?? 0, rot: o.rot ?? 0 }, params: { pts: pts.map(q => q.map(v => +v.toFixed(1))), w: o.w ?? 2.8, ...(o.col && { col: o.col }), ...(o.dash && { dash: o.dash }), ...(o.head === 0 && { head: 0 }), ...(o.plain && { plain: 1 }), ...(o.y && { y: o.y }) } });
     key(id, 'draw', 0, 0); key(id, 'draw', t0, 0); key(id, 'draw', t0 + dur, 1, o.ease ?? 'eio'); return id;
   };
   const note = (id, about, text, x, z, t0, o = {}) => {

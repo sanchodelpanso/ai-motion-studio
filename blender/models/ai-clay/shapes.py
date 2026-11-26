@@ -63,7 +63,8 @@ def cdn():
 def lb():
     """the load balancer: a brushed-metal box, a padlock raised on its top and its front"""
     W, H, D = 150.0, 112.0, 118.0
-    o = kit.rounded_box('ai-lb', W, H, D, 12, segs=6); kit.smooth_angle(o, 40); _plain(o, _metal('ai-lb-metal'))
+    # (2026-11-26, the plan review: cool brushed aluminium, a step lighter than the gate; the padlock a third of the front)
+    o = kit.rounded_box('ai-lb', W, H, D, 12, segs=6); kit.smooth_angle(o, 40); _plain(o, _metal('ai-lb-metal', '#d5dbe0', .3))
     seg = []
     def rect(x0, y0, x1, y1): seg.extend([(x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)])
     rect(-20, -22, 20, 6)
@@ -71,30 +72,30 @@ def lb():
         a0, a1 = math.pi * i / 12, math.pi * (i + 1) / 12
         seg.append((14 * math.cos(a0), 6 + 18 * math.sin(a0), 14 * math.cos(a1), 6 + 18 * math.sin(a1)))
     seg.append((0, -4, 0, -12))
-    _raise_lines(o, seg, H, kit.clay('ai-lb-ink', '#5d5e63', rough=.6), 'ai-lb-lock', width=4.2, height=1.6)
+    _raise_lines(o, [(x0 * .62, y0 * .62, x1 * .62, y1 * .62) for x0, y0, x1, y1 in seg], H, kit.clay('ai-lb-ink', '#5d5e63', rough=.6), 'ai-lb-lock', width=3.2, height=1.4)
     # the same lock on the front, smaller
-    t = kit._cutter_lines([(x0 * .7, y0 * .7, x1 * .7, y1 * .7) for x0, y0, x1, y1 in seg], 3.2, 1.4, 0); t.name = 'ai-lb-lock-front'
+    t = kit._cutter_lines([(x0 * 1.05, y0 * 1.05, x1 * 1.05, y1 * 1.05) for x0, y0, x1, y1 in seg], 4.4, 1.6, 0); t.name = 'ai-lb-lock-front'
     for v in t.data.vertices: x, y, z = v.co; v.co = (x, -D / 2 - z, H * .5 + y)
     _plain(t, kit.clay('ai-lb-ink2', '#5d5e63', rough=.6)); kit.child(t, o)
 
 
 def crate():
     """a cobalt crate, open at the top (a container's shell): a server block sits in it"""
-    W, H, D = 116.0, 66.0, 112.0
-    o = kit.rounded_box('ai-crate', W, H, D, 7, segs=5)
-    c = kit.rounded_box('cut', W - 18, H, D - 18, 4, segs=3); c.location.z = 9; bpy.context.view_layer.update(); kit.cut(o, c)
+    W, H, D = 104.0, 62.0, 100.0
+    o = kit.rounded_box('ai-crate', W, H, D, 6, segs=5)
+    c = kit.rounded_box('cut', W - 13, H, D - 13, 4, segs=3); c.location.z = 9; bpy.context.view_layer.update(); kit.cut(o, c)
     kit.smooth_angle(o, 34); kit.set_mat(o, kit.clay('ai-crate-clay', '#31549c', rough=.8))
-    lab = kit.rounded_box('ai-crate-label', 64, 20, 2.4, .8, segs=2); lab.location = (0, -D / 2 - .6, H * .42 - 10)
+    lab = kit.rounded_box('ai-crate-label', 60, 20, 2.4, .8, segs=2); lab.location = (0, -D / 2 - .6, H * .42 - 10)
     kit.set_mat(lab, kit.clay('ai-crate-label-clay', '#eeeae0', rough=.92)); kit.child(lab, o)
 
 
 def server_mini():
     """one small API server: a sand block with two slots, to sit in a crate"""
     S = 88.0
-    o = _box('ai-server-mini', S, 92, S - 4, 9, '#dcd4c3', seed=33, amt=.016)
+    o = _box('ai-server-mini', S, 118, S - 4, 9, '#dcd4c3', seed=33, amt=.016)
     dark = kit.clay('ai-server-mini-slot', '#3b3833', rough=.7)
-    for k, sx in enumerate((10, 26)):
-        f = kit.rounded_box(f'ai-server-mini-slot-{k + 1}', 12, 3.4, 1.4, .6, segs=2); f.location = (sx, -(S - 4) / 2 - .3, 62); kit.set_mat(f, dark); kit.child(f, o)
+    for k, (sx, sz) in enumerate(((10, 92), (26, 92), (10, 78), (26, 78))):
+        f = kit.rounded_box(f'ai-server-mini-slot-{k + 1}', 12, 3.4, 1.4, .6, segs=2); f.location = (sx, -(S - 4) / 2 - .3, sz); kit.set_mat(f, dark); kit.child(f, o)
 
 
 def tray():

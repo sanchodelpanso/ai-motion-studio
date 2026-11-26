@@ -7105,6 +7105,29 @@
         "how": "upload",
         "at": 1795670206562
       }
+    },
+    {
+      "id": "logo-haproxy",
+      "name": "logo haproxy",
+      "kind": "logo",
+      "description": "HAProxy logo mark (Simple Icons, cdn.simpleicons.org/haproxy)",
+      "scenes": [
+        "four-copies"
+      ],
+      "format": "svg",
+      "query": "HAProxy logo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795674796890,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-haproxy-mwx6estk.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 676,
+        "how": "upload",
+        "at": 1795674796905
+      }
     }
   ],
   "sequence": {

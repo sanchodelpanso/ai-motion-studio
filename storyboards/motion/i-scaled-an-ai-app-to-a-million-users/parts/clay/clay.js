@@ -11,7 +11,7 @@ function build(p) {
   const w = Number(p.w) || 160, base = Number(p.base) || 160, col = String(p.color || P.sand);
   const stand = DS.box(w, w, w, col, { bevel: Math.round(w * .12) }); stand.castShadow = true;
   const o = new THREE.Group(); o.add(DS.named(stand, 'clay-stand'));
-  o.userData.k = { mats: [], lid: null, lidBase: null, chip: null, col: new THREE.Color(col), dim: new THREE.Color('#a89f90'), layers: [] };
+  o.userData.k = { mats: [], lid: null, lidBase: null, chip: null, col: new THREE.Color(col), dim: new THREE.Color(p.dimCol ? String(p.dimCol) : '#a89f90'), layers: [] };
   o.userData.modelRoot = stand;
   if (p.model) {
     const holder = MODELS.load(String(p.model), (m) => {
@@ -19,7 +19,7 @@ function build(p) {
       m.traverse(x => {
         if (x.name === 'ai-pg-lid') { k.lid = x; k.lidBase = x.position.clone(); }
         if (x.name === 'ai-gpu-chip' && x.isMesh) { x.material = x.material.clone(); x.material.emissive = new THREE.Color('#9a9aa0'); x.material.emissiveIntensity = 0; k.chip = x.material; }
-        if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; if (x.material !== k.chip) { x.material = x.material.clone(); x.material.roughness = .98; x.material.envMapIntensity = .22; if ('specularIntensity' in x.material) x.material.specularIntensity = .08; x.material.userData.owner = x.uuid; x.material.userData.base = x.material.color.clone(); k.mats.push(x.material); } }
+        if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; if (x.material !== k.chip) { x.material = x.material.clone(); x.material.roughness = .98; x.material.envMapIntensity = .22; if ('specularIntensity' in x.material) x.material.specularIntensity = .08; if (p.finish === 'metal') { x.material.roughness = .52; x.material.metalness = .42; x.material.envMapIntensity = .42; x.material.color.multiplyScalar(.86); if ('specularIntensity' in x.material) x.material.specularIntensity = .5; } x.material.userData.owner = x.uuid; x.material.userData.base = x.material.color.clone(); k.mats.push(x.material); } }
       });
       // the layers, bottom first: each one's foot and height (its own mesh's extent, in the model's units)
       const named = []; m.traverse(x => { if (/^ai-srv-\d+$/.test(x.name) || /^ai-pg-(1|2|lid)$/.test(x.name)) named.push(x); });
@@ -39,7 +39,7 @@ function build(p) {
 }
 function update(o, p, ch) {
   const k = o.userData.k, g = DS.clamp01(ch.glow ?? 0), d = DS.clamp01(ch.dim ?? 0); o.userData.lastCh = ch;
-  for (const m of k.mats) { m.color.copy(m.userData.base).lerp(k.dim, d * .7); m.emissive = m.emissive || new THREE.Color(); m.emissive.set(p.glowCol ? String(p.glowCol) : '#f1dcb4'); m.emissiveIntensity = g * (p.glowCol ? .34 : .28) * (1 - d); }
+  for (const m of k.mats) { m.color.copy(m.userData.base).lerp(k.dim, d * (p.dimCol ? .92 : .7)); m.emissive = m.emissive || new THREE.Color(); m.emissive.set(p.glowCol ? String(p.glowCol) : '#f1dcb4'); m.emissiveIntensity = g * (p.glowCol ? .34 : .28) * (1 - d); }
   // rise: layer i grows over its own share of the channel, the shares overlapping; an ease-out with a soft overshoot
   const r = ch.rise ?? 1, n = k.layers.length || 1, span = Math.min(1, 1.9 / (n + .9)), step = n > 1 ? (1 - span) / (n - 1) : 0;
   const back = (t) => { const c1 = 1.25, c3 = c1 + 1, u = t - 1; return 1 + c3 * u * u * u + c1 * u * u; };
