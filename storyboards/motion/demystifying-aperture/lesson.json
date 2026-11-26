@@ -15,12 +15,24 @@
     "f/22"
    ],
    "drives": [
-    "lens.aperture"
+    "lens.aperture",
+    "fx.aperture"
    ],
    "start": "f/4",
    "ends": [
     "Large opening",
     "Small opening"
+   ],
+   "notes": [
+    "36 mm opening",
+    "25 mm opening",
+    "18 mm opening",
+    "12.5 mm opening",
+    "9 mm opening",
+    "6 mm opening",
+    "4.5 mm opening",
+    "3 mm opening",
+    "2.3 mm opening"
    ]
   }
  },
@@ -29,7 +41,7 @@
    "on": "lens",
    "anchor": "blades",
    "text": "Diaphragm blades",
-   "tip": "Like the iris of your eye: the blades open wide to let in more light, and close down to let in less.",
+   "tip": "Like the iris of your eye: the blades open wide in dim light and close down in bright light.",
    "offset": [
     -120,
     44
@@ -41,13 +53,117 @@
    ]
   }
  },
+ "moves": {
+  "breathe": {
+   "drives": [
+    "lens.breathe"
+   ],
+   "keys": [
+    [
+     0,
+     0
+    ],
+    [
+     1.4,
+     1
+    ],
+    [
+     2.8,
+     0
+    ],
+    [
+     4.2,
+     -1
+    ],
+    [
+     5.6,
+     0
+    ]
+   ],
+   "loop": true
+  },
+  "breathe-once": {
+   "drives": [
+    "lens.breathe"
+   ],
+   "keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0.9,
+     -1
+    ],
+    [
+     2,
+     0.8
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "glow": {
+   "drives": [
+    "lens.glow"
+   ],
+   "keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0.25,
+     1
+    ],
+    [
+     1.6,
+     1
+    ],
+    [
+     2.4,
+     0
+    ]
+   ]
+  }
+ },
  "steps": [
   {
+   "id": "intro",
+   "title": "Intro to aperture",
+   "move": 1.8,
+   "layout": "split",
+   "card": {
+    "title": "What is aperture?",
+    "body": "Inside every lens is a ring of overlapping blades called the **diaphragm**. The hole they leave, the **aperture**, controls two things in every photo: **how much light** gets in, and **how much of the scene** stays sharp."
+   },
+   "prompt": "Point at the lens to see its blades move, then click or tap it.",
+   "pins": [
+    "blades"
+   ],
+   "hover": {
+    "on": "lens",
+    "move": "breathe"
+   },
+   "enter": [
+    "breathe-once"
+   ],
+   "goal": {
+    "kind": "clicked",
+    "on": "lens"
+   },
+   "passed": "That's the diaphragm: nine blades sliding over each other."
+  },
+  {
    "id": "scale",
+   "title": "The f-stop scale",
+   "move": 1.2,
    "layout": "lab",
    "card": {
-    "title": "Small number, big opening",
-    "body": "The **diaphragm blades** inside a lens make the **aperture**, the opening light comes through. It's measured in **f-stops**, and the scale runs backwards: **f/1.4** is wide open, **f/22** a pinhole."
+    "title": "The golden rule of f-numbers",
+    "body": "Aperture is measured in **f-stops**, and the scale runs backwards. The f-number divides the **focal length**: on this 50 mm lens, **f/2** is a 25 mm opening and **f/16** about 3 mm. **Small number, big opening.**"
    },
    "prompt": "Drag across three stops and watch the blades.",
    "controls": [
@@ -64,19 +180,138 @@
    "passed": "Got it! A smaller f-number means a wider opening."
   },
   {
-   "id": "dial",
+   "id": "shallow",
+   "title": "Shallow focus",
+   "move": 2.2,
+   "layout": "lab",
+   "set": {
+    "aperture": "f/8"
+   },
+   "reveal": "after",
+   "card": {
+    "title": "Creating soft blur",
+    "body": "Wide open, the lens keeps only a **thin slice** of the scene sharp. The toy car stays crisp while the trees and peaks behind it melt into a creamy blur photographers call **bokeh**. Drag the **loupe** over the car, then the trees."
+   },
+   "prompt": "Open the lens all the way, to f/2 or f/1.4, and watch what happens behind the car.",
+   "controls": [
+    "aperture"
+   ],
+   "viewfinder": {
+    "knob": "aperture",
+    "badge": true
+   },
+   "loupe": {
+    "after": true,
+    "at": [
+     585,
+     222
+    ]
+   },
+   "goal": {
+    "kind": "range",
+    "knob": "aperture",
+    "from": "f/1.4",
+    "to": "f/2",
+    "hold": 0.5
+   },
+   "passed": "That's shallow focus: the background melts away.",
+   "retry": {
+    "above": "Wider still: smaller f-numbers open the lens. Go down to f/2 or f/1.4."
+   }
+  },
+  {
+   "id": "deep",
+   "title": "Deep focus",
+   "move": 1.8,
+   "layout": "lab",
+   "set": {
+    "aperture": "f/2"
+   },
+   "reveal": "after",
+   "card": {
+    "title": "Keeping everything sharp",
+    "body": "Closed down to a small opening like **f/16**, the lens keeps a **deep** slice of the scene sharp: the track, the train, the pines and the far peaks all at once. Drag the divider to see the same scene at **f/2**."
+   },
+   "prompt": "Close the lens down to f/16 and watch the mountains.",
+   "controls": [
+    "aperture"
+   ],
+   "viewfinder": {
+    "knob": "aperture",
+    "badge": true
+   },
+   "compare": {
+    "knob": "aperture",
+    "with": "f/2",
+    "after": true
+   },
+   "goal": {
+    "kind": "range",
+    "knob": "aperture",
+    "from": "f/11",
+    "to": "f/22",
+    "hold": 0.5
+   },
+   "passed": "Deep focus: sharp from the track to the peaks.",
+   "retry": {
+    "below": "Not yet: the peaks are still soft. Close down further, toward f/16."
+   }
+  },
+  {
+   "id": "light",
+   "title": "Light effects",
+   "move": 1.4,
+   "layout": "lab",
+   "set": {
+    "aperture": "f/5.6"
+   },
+   "card": {
+    "title": "The light trade-off",
+    "body": "Aperture controls **light** too. With the camera's other settings locked, opening up floods the sensor and the photo brightens; closing down starves it and the photo darkens. Every full stop **doubles** or **halves** the light: one **EV**."
+   },
+   "prompt": "Turn to both ends of the scale and watch the light meter.",
+   "controls": [
+    "aperture"
+   ],
+   "meter": {
+    "knob": "aperture",
+    "zero": "f/5.6"
+   },
+   "viewfinder": {
+    "knob": "aperture",
+    "badge": true
+   },
+   "goal": {
+    "kind": "visited",
+    "knob": "aperture",
+    "stops": [
+     "f/1.4",
+     "f/22"
+    ]
+   },
+   "passed": "Eight stops from end to end: 256 times the light."
+  },
+  {
+   "id": "ring",
+   "title": "Change the f-stop",
+   "move": 2.2,
    "layout": "split",
    "set": {
     "aperture": "f/1.4"
    },
    "card": {
-    "title": "Each stop halves the light",
-    "body": "Every step along the scale lets in **half the light** of the one before. From **f/1.4** to **f/4** is three stops: an **eighth** of the light."
+    "title": "Turn the ring",
+    "body": "On a real lens each full stop is a **click** you can feel. Turning toward bigger numbers closes the blades; toward smaller ones opens them."
    },
-   "prompt": "Set the lens to f/4.",
+   "prompt": "Turn the aperture ring to f/4.",
    "hint": "Bigger numbers close the blades. Go past f/2.8 and stop on f/4.",
-   "controls": [
-    "aperture"
+   "ring": {
+    "knob": "aperture",
+    "on": "lens",
+    "axis": "axis"
+   },
+   "onPass": [
+    "glow"
    ],
    "goal": {
     "kind": "equals",
@@ -86,28 +321,206 @@
    },
    "passed": "Spot on! You dialled in f/4.",
    "retry": {
-    "below": "Still too open. Close it further, towards the bigger numbers.",
-    "above": "Too far: that's narrower than f/4. Come back towards f/1.4."
+    "below": "Still too open: turn on toward the bigger numbers.",
+    "above": "Too far: that's narrower than f/4. Turn back toward f/1.4."
+   }
+  },
+  {
+   "id": "isolate",
+   "title": "Target isolation",
+   "move": 2.2,
+   "layout": "lab",
+   "set": {
+    "aperture": "f/5.6"
+   },
+   "card": {
+    "title": "Mission: isolate the train",
+    "body": "The houses and trees behind the train compete for attention. Set an aperture that blurs them away and keeps the train crisp, then press **Capture**."
+   },
+   "prompt": "Make the train stand out, then press Capture.",
+   "controls": [
+    "aperture"
+   ],
+   "viewfinder": {
+    "knob": "aperture",
+    "badge": true,
+    "reticles": [
+     {
+      "on": "town",
+      "anchor": "train",
+      "label": "Train",
+      "want": "sharp"
+     },
+     {
+      "on": "town",
+      "anchor": "houseTeal",
+      "label": "Background",
+      "want": "soft",
+      "sharpFrom": "f/5.6"
+     }
+    ]
+   },
+   "goal": {
+    "kind": "range",
+    "knob": "aperture",
+    "from": "f/1.4",
+    "to": "f/4",
+    "capture": true
+   },
+   "passed": "Great shot! Opening up blurred the clutter and made the train the star.",
+   "retry": {
+    "above": "The background is still too sharp. A smaller f-number opens the lens and blurs it more."
+   }
+  },
+  {
+   "id": "landscape",
+   "title": "Landscape focus",
+   "move": 1.8,
+   "layout": "lab",
+   "set": {
+    "aperture": "f/5.6"
+   },
+   "card": {
+    "title": "Mission: landscape focus",
+    "body": "Pines up close, peaks far away: a landscape photographer wants **both** sharp. Set an aperture that brings the far peaks into focus too, then press **Capture**."
+   },
+   "prompt": "Bring the peaks into focus too, then press Capture.",
+   "controls": [
+    "aperture"
+   ],
+   "viewfinder": {
+    "knob": "aperture",
+    "grid": true,
+    "badge": true,
+    "reticles": [
+     {
+      "on": "town",
+      "anchor": "pineNear",
+      "label": "Pines",
+      "want": "sharp"
+     },
+     {
+      "on": "town",
+      "anchor": "peak",
+      "label": "Peaks",
+      "want": "sharp",
+      "sharpFrom": "f/11"
+     }
+    ]
+   },
+   "goal": {
+    "kind": "range",
+    "knob": "aperture",
+    "from": "f/11",
+    "to": "f/22",
+    "capture": true
+   },
+   "passed": "Perfect landscape setting! The small opening brought the far peaks into focus.",
+   "retry": {
+    "below": "Look at the peaks: they're still soft. Raise the f-number to shrink the opening."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "move": 1.6,
+   "layout": "split",
+   "set": {
+    "aperture": [
+     "f/1.4",
+     "f/5.6",
+     "f/22"
+    ]
+   },
+   "card": {
+    "title": "Read the blur",
+    "body": "Look at the far trees and the peaks. How sharp are they next to the car?"
+   },
+   "prompt": "Which f-stop made this photo?",
+   "viewfinder": {},
+   "goal": {
+    "kind": "choice",
+    "knob": "aperture",
+    "options": [
+     "f/1.4",
+     "f/5.6",
+     "f/22"
+    ],
+    "explain": {
+     "f/1.4": "f/1.4 is wide open: only the car is sharp, the trees and peaks melt into blur.",
+     "f/5.6": "f/5.6 sits in the middle of the scale: the background softens, but stays easy to read.",
+     "f/22": "f/22 is the smallest opening: everything from the car to the peaks is crisp."
+    }
+   },
+   "passed": "Correct!",
+   "retry": {
+    "other": "Not quite."
    }
   },
   {
    "id": "done",
+   "title": "Summary",
+   "move": 2.2,
    "layout": "split",
+   "celebrate": true,
    "card": {
     "title": "You can read the scale",
-    "body": "The f-number is a fraction, so it runs backwards. Next, see what the opening does to the picture: which parts stay **sharp**."
+    "body": ""
    },
    "checklist": [
-    "Small f-number, wide opening",
-    "Big f-number, small opening",
-    "Each full stop halves the light"
+    "**Size:** a low f-number is a wide opening, a high one a narrow one.",
+    "**Focus:** wide open blurs the background; closed down keeps it all sharp.",
+    "**Light:** each stop wider doubles the light; each narrower halves it."
    ],
    "xp": 100,
    "cta": {
-    "label": "Try the blur lab",
-    "id": "dof"
+    "label": "Next lesson: Shutter speed",
+    "id": "next-lesson"
+   },
+   "secondary": {
+    "label": "Sandbox mode",
+    "go": "sandbox"
    },
    "end": true
+  },
+  {
+   "id": "sandbox",
+   "title": "Sandbox",
+   "move": 1.6,
+   "layout": "lab",
+   "hidden": true,
+   "card": {
+    "title": "Play freely",
+    "body": "Turn the aperture and switch views. Nothing to pass here: try **f/1.4** on the car, **f/16** on the landscape."
+   },
+   "prompt": "Turn the aperture, switch views, drag the loupe.",
+   "controls": [
+    "aperture"
+   ],
+   "views": [
+    {
+     "label": "Lens",
+     "step": "scale"
+    },
+    {
+     "label": "Car",
+     "step": "shallow"
+    },
+    {
+     "label": "Train",
+     "step": "isolate"
+    },
+    {
+     "label": "Landscape",
+     "step": "landscape"
+    }
+   ],
+   "loupe": {
+    "at": [
+     505,
+     195
+    ]
+   }
   }
  ]
 }

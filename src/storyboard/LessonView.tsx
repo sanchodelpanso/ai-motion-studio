@@ -150,18 +150,21 @@ export function LessonView({ doc, index, onPick, onPatch }: { doc: StoryboardDoc
   const openStep = (i: number) => { onPick(i); player.current?.jump(doc.scenes[i].id); };
   const togglePanel = (p: Panel) => setPanel(was => (was === p ? '' : p));
 
-  const steps = lesson?.steps ?? [];
+  const steps = lesson?.steps ?? [], shown = steps.filter(s => !s.hidden).length, hidden = steps.length - shown;
   const statuses = doc.scenes.map((s): SceneStatus | undefined => {
     const st = steps.find(x => x.id === s.id);
     if (!st) return lesson ? { label: tr('No step'), detail: tr('lesson.json has no step for this scene'), tone: 'warning' } : undefined;
-    const g = st.goal, label = g?.kind === 'visited' ? `${tr('Task')}: ${g.count} ${tr('stops')}` : g?.kind === 'equals' ? `${tr('Task')}: ${g.value}` : st.end ? tr('End') : tr('Reading');
+    const g = st.goal, label = st.hidden ? tr('Sandbox')
+      : g?.kind === 'visited' ? `${tr('Task')}: ${g.stops?.join(' & ') ?? `${g.count ?? 3} ${tr('stops')}`}`
+      : g?.kind === 'equals' ? `${tr('Task')}: ${g.value}` : g?.kind === 'range' ? `${tr('Task')}: ${g.from}–${g.to}${g.capture ? ` · ${tr('capture')}` : ''}`
+      : g?.kind === 'clicked' ? `${tr('Task')}: ${tr('click')} ${g.on}` : g?.kind === 'choice' ? tr('Quiz') : st.end ? tr('End') : tr('Reading');
     return { label, detail: [st.layout, st.prompt ?? st.card?.title ?? ''].filter(Boolean).join(' · '), tone: problems.some(p => p.includes(`("${s.id}")`)) ? 'warning' : 'ready' };
   });
   const counts = doc.scenes.map(s => { const n = open.filter(x => x.state.step === s.id).length; return n ? { n, label: `${n} ${n === 1 ? tr('open comment') : tr('open comments')}` } : undefined; });
   const marks = open.filter(n => n.state.step === step);
 
   return <>
-    <ViewToolbar lead={<span className="lesson-lead">{lesson ? `${steps.length} ${steps.length === 1 ? tr('step') : tr('steps')}` : error ? tr('Does not play') : tr('Loading…')}</span>}
+    <ViewToolbar lead={<span className="lesson-lead">{lesson ? `${shown} ${shown === 1 ? tr('step') : tr('steps')}${hidden ? ` · ${hidden} ${tr('hidden')}` : ''}` : error ? tr('Does not play') : tr('Loading…')}</span>}
       helpLabel={tr('About the Lesson workspace')}
       help={tr('The lesson as a learner meets it, played by the same player the export ships. A chip above opens its step as if the ones before were done. C (or the speech-bubble button) comments on what you click: the comment keeps the step, the stops and the spot, and opening it puts the lesson back there. Saving any of the board\'s files (a part, the look, the take, lesson.json) plays the lesson again where it was.')}>
       <button type="button" className={`panel-toggle head-icon${commenting ? ' on' : ''}`} aria-pressed={commenting} aria-label={tr('Comment (C)')} data-tooltip={tr('Comment (C): click what the comment is about')}

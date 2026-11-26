@@ -2,7 +2,19 @@
  "$format": 2,
  "version": 1,
  "look": {"library":"optical-daylight","version":"v1","dim":"3d"},
- "components": {"$files":"parts/*/part.json","order":["lens"]},
+ "components": {"$files":"parts/*/part.json","order":["lens","lensfx","toytown"]},
  "sequences": {"$files":"takes/*/take.json","order":["scale@lesson"]},
- "play": {"scale":"scale@lesson","dial":"scale@lesson","done":"scale@lesson"}
+ "play": {
+  "intro": "scale@lesson",
+  "scale": "scale@lesson",
+  "shallow": "scale@lesson",
+  "deep": "scale@lesson",
+  "light": "scale@lesson",
+  "ring": "scale@lesson",
+  "isolate": "scale@lesson",
+  "landscape": "scale@lesson",
+  "quiz": "scale@lesson",
+  "done": "scale@lesson",
+  "sandbox": "scale@lesson"
+ }
 }

@@ -84,6 +84,21 @@ export class Stage {
     return path;
   }
 
+  /**
+   * Which way round, on the picture, a turn of a node about its own z axis through a named point goes: -1 when its
+   * +x → +y quarter turn runs anticlockwise as the picture shows it (seen from its +z side), 1 when it runs clockwise.
+   */
+  turnSign(node: string, name: string): number {
+    const o = this.renderer.objectOf(node), a = o?.userData.anchors?.[name] as [number, number, number] | undefined;
+    if (!o || !a) return -1;
+    const at = (dx: number, dy: number) => { const p = o.localToWorld(new THREE.Vector3(a[0] + dx, a[1] + dy, a[2])); return this.renderer.project([p.x, p.y, p.z]); };
+    const c = at(0, 0), px = at(30, 0), py = at(0, 30);
+    if (!c || !px || !py) return -1;
+    let d = Math.atan2(py[1] - c[1], py[0] - c[0]) - Math.atan2(px[1] - c[1], px[0] - c[0]);
+    if (d > Math.PI) d -= 2 * Math.PI; else if (d < -Math.PI) d += 2 * Math.PI;
+    return d < 0 ? -1 : 1;
+  }
+
   /** What a point of the frame (frame px) meets first among the nodes shown: the node, and the names down to the piece. */
   pickAny(px: number, py: number): { node: string; path: string[] } | null {
     const nodes = this.renderer.shown(), roots = new Map(nodes.map(n => [n.obj, n.id]));

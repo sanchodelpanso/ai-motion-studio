@@ -1,0 +1,12 @@
+{
+ "$name": "photoprint",
+ "about": "A photo on a plane, blurred per pixel by its depth map as a lens at the aperture would blur it (assets photo and depth).",
+ "size": [912,492],
+ "params": {},
+ "channels": {
+  "aperture": {"kind":"progress","default":0,"about":"0 → 1 is f/1.4 → f/22"},
+  "focus": {"kind":"number","default":0.75,"about":"the nearness kept sharp, 0 far … 1 near"}
+ },
+ "code": {"file":"parts/photoprint/photoprint.js"},
+ "made": {"by":"hand","at":1795652300308}
+}

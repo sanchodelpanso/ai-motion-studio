@@ -1,0 +1,26 @@
+{
+ "$name": "lensfx",
+ "about": "The camera's optics over the whole picture when it is a photo through the lens: depth of field and light, from the same f-stop the lens shows. Draws nothing.",
+ "size": [10,10],
+ "params": {},
+ "channels": {
+  "aperture": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 is f/1.4 → f/22, as the lens's (the learner's knob drives both)"
+  },
+  "photo": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 how much the picture is a photo through the lens: 0 in the lens's own views"
+  },
+  "focus": {"kind":"number","default":300,"about":"mm from the camera to what is sharp"},
+  "light": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 how much brightness follows the stops (1 where the camera's other settings are locked)"
+  }
+ },
+ "code": {"file":"parts/lensfx/lensfx.js"},
+ "made": {"by":"hand","at":1795653738512}
+}

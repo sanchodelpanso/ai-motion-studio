@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "aperture-blur-test",
+  "title": "Aperture blur test",
+  "kind": "lesson",
+  "kicker": "Interactive lesson · test",
+  "lede": "Decision 5 of the photography lesson: live 3D blur or a photo blurred by its depth map. Turn the aperture on each and compare.",
+  "duration": 2.4,
+  "legend": [],
+  "categories": {
+    "step": {
+      "label": "Step",
+      "color": "#3B9AA9"
+    }
+  },
+  "chapters": [
+    {
+      "id": "lesson",
+      "name": "Lesson",
+      "title": "Aperture blur test"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "live",
+      "title": "Live 3D blur",
+      "short": "Live 3D blur",
+      "start": 0,
+      "end": 1.2,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The creator turns the aperture."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "photo",
+      "title": "Photo and depth map",
+      "short": "Photo and depth map",
+      "start": 1.2,
+      "end": 2.4,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The creator turns the aperture."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    }
+  ]
+}

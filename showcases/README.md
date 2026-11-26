@@ -9,6 +9,9 @@ Five or six showcases for an e-learning agency, made with the studio. Some are v
 | [showcase-map.csv](showcase-map.csv) | The agency's list of 13 showcase ideas, with priorities |
 | [PLAN.md](PLAN.md) | Lessons in the studio: the phases from here, phase 1 as built and checked, and the decisions open before the full photography lesson |
 | [photography/make-board.ts](photography/make-board.ts) | Made the `demystifying-aperture` lesson board once, from the spike's three steps |
+| [photography/lesson-plan.md](photography/lesson-plan.md) | The ten-step aperture lesson as built (phase 2): the stage, the steps, what the player gained |
+| [photography/stage.ts](photography/stage.ts) | Laid the ten steps out on the board: the camera's views and arcs, the optics, lesson.json (run while tuning) |
+| [photography/make-blur-test.ts](photography/make-blur-test.ts), [photoprint.js](photography/photoprint.js), [depth-map.py](photography/depth-map.py) | The blur test (decision 5): the board `aperture-blur-test`, a generated toy-town photo blurred by its estimated depth beside the live 3D blur |
 | [spike/PLAN.md](spike/PLAN.md) | Plan for the first technical proof: one knob, one step, one standalone page |
 | [spike/FINDINGS.md](spike/FINDINGS.md) | What the spike showed: every check's result, the decisions it closed, follow-ups, how to run it |
 | [spike/](spike/) | The spike itself: a lens and a blur-lab lesson, the build and the check run. Its player now lives in the app, `src/lesson/` |
@@ -24,6 +27,7 @@ Five or six showcases for an e-learning agency, made with the studio. Some are v
 | 2026-11-25 | Approach agreed. Code read: the runtime separates cleanly from the studio. Spike planned, not started |
 | 2026-11-25 | Spike built and checked: go. 33 checks pass. Open: live blur or stills (F2), Safari and Firefox (G3), frame time on the M1 Air (F3) |
 | 2026-11-26 | Phase 1 of [PLAN.md](PLAN.md) built and checked: lessons are boards (`kind: "lesson"`), the Lesson workspace plays them and takes comments on a state, "New lesson", the chat knows lessons. First lesson board: `demystifying-aperture` (the spike's three steps). Next: the creator's call on PLAN.md's open decisions, then the ten-step lesson |
+| 2026-11-26 | Phase 2: yes to all six decisions; the ten-step lesson built on `demystifying-aperture` (one toy-town stage, live depth-aware blur, every blueprint interaction), played through by hand in the app (28 checks), reviewed by two reviewer agents. Blur test on `aperture-blur-test` for the creator to judge |
 
 ## Decisions so far
 
@@ -35,7 +39,7 @@ Five or six showcases for an e-learning agency, made with the studio. Some are v
 - **Events:** the player reports steps started, attempts and passes. A panel beside the demo can show them as "what your LMS would record".
 - **The app:** the Lesson workspace came first (2026-11-25), before the full lesson: the creator's loop is commenting in the app. A lesson is a board whose scenes are its steps; `lesson.json` in its folder is where steps are added, and the board's scenes and the stage's take follow it.
 - **Settled by the spike:** a knob owns its channel for the whole lesson, and the build refuses a take that drives it too. One take carries every step, each resting at its own time. Stages ship as built modules, so pages that forbid eval run them. The lesson is a fixed 960 × 600 card scaled to its width. The player draws only when something moves.
-- **Still open:** live blur (three's BokehPass, fast but with a faint fringe round sharp edges) or pre-rendered stills for the dioramas. Judge it in the spike's blur lab.
+- **Still open:** the lesson's blur. Live 3D (since 2026-11-26 a depth-aware gather in the Optical Daylight look, without BokehPass's fringe; the camera can travel), or a generated photo blurred by its estimated depth map (photographic, but a still per view). Judge both on the board `aperture-blur-test`.
 
 ## Notes on the photography blueprint
 

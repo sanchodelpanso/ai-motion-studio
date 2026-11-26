@@ -1,0 +1,8 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"optical-daylight","version":"v1","dim":"3d"},
+ "components": {"$files":"parts/*/part.json","order":["toytown","lensfx","photoprint"]},
+ "sequences": {"$files":"takes/*/take.json","order":["live@test"]},
+ "play": {"live":"live@test","photo":"live@test"}
+}

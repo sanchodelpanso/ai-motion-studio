@@ -1,0 +1,2 @@
+{"id":"cam-photo","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[0,2828,-3000,0,0,918.1,30],"eio"]],"start":{"at":1.2},"length":1.2,"by":"hand"}
+{"id":"photo-off","target":"fx","verb":"keys","channel":"photo","keys":[[0,null],[1,0,"eio"]],"start":{"at":1.2},"length":0.3,"by":"hand"}

@@ -1,0 +1,75 @@
+{
+ "take": "live@test",
+ "assets": {
+  "photo": "toytown.png",
+  "depth": "toytown-depth.png"
+ },
+ "knobs": {
+  "aperture": {
+   "label": "Aperture",
+   "stops": [
+    "f/1.4",
+    "f/2",
+    "f/2.8",
+    "f/4",
+    "f/5.6",
+    "f/8",
+    "f/11",
+    "f/16",
+    "f/22"
+   ],
+   "drives": [
+    "fx.aperture",
+    "print.aperture"
+   ],
+   "start": "f/1.4",
+   "ends": [
+    "Large opening",
+    "Small opening"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "id": "live",
+   "title": "Live 3D blur",
+   "layout": "lab",
+   "cardSide": "right",
+   "card": {
+    "title": "Live 3D blur",
+    "body": "The toy town in 3D, blurred live by the look's depth of field: what the lesson uses now. Turn the aperture and compare with the photo."
+   },
+   "prompt": "Turn the aperture, then open the next step.",
+   "controls": [
+    "aperture"
+   ],
+   "loupe": {
+    "at": [
+     300,
+     160
+    ]
+   }
+  },
+  {
+   "id": "photo",
+   "title": "Photo and depth map",
+   "layout": "lab",
+   "cardSide": "right",
+   "card": {
+    "title": "Photo and depth map",
+    "body": "A generated photo of a toy town, its depth estimated by Depth Anything, blurred per pixel the same way. Photographic, but the camera cannot move."
+   },
+   "prompt": "Turn the aperture and compare with the live 3D blur.",
+   "controls": [
+    "aperture"
+   ],
+   "loupe": {
+    "at": [
+     300,
+     160
+    ]
+   },
+   "end": true
+  }
+ ]
+}

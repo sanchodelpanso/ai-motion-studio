@@ -6,7 +6,7 @@ import { KIT_DEFS } from '../mg/kit.ts';
 import { solveTiming } from '../mg/time.ts';
 import { channelOf, validate } from '../mg/validate.ts';
 import type { ComponentDef, Sequence } from '../mg/types.ts';
-import type { Knob, Lesson, Pin, Step } from './types.ts';
+import type { Knob, Lesson, Move, Pin, Step } from './types.ts';
 
 /** The player's view of the stage, in frame px, when the lesson does not say otherwise. */
 export const LESSON_FRAME: [number, number] = [912, 492];
@@ -23,6 +23,7 @@ export interface LessonFile {
   assets?: Record<string, string>;
   knobs?: Record<string, Knob>;
   pins?: Record<string, Pin>;
+  moves?: Record<string, Move>;
   steps: (Omit<Step, 'at' | 'title'> & {
     /** Its scene's title too (the scene's own when left out). */
     title?: string;
@@ -72,19 +73,27 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
   for (const p of validate(seq, defs)) if (p.level === 'error') problems.push(`The take: ${p.where}: ${p.message}`);
   try { solveTiming(seq); } catch (e) { problems.push(`The take's timing: ${(e as Error).message}`); }
 
-  const knobs = file.knobs ?? {}, pins = file.pins ?? {};
+  const knobs = file.knobs ?? {}, pins = file.pins ?? {}, moves = file.moves ?? {};
+  const node = (id: string) => seq.instances.find(n => n.id === id);
+  /** A channel the lesson drives (a knob's, a move's): one the take's nodes have, and the take's clips leave alone. */
+  const drives = (who: string, d: string) => {
+    const [id, ch] = d.split('.'), inst = node(id);
+    if (!inst) { problems.push(`${who} drives ${d}, but the take has no node "${id}".`); return; }
+    if (!defs[inst.type]?.channels?.[ch]) { problems.push(`${who} drives ${d}, but a ${inst.type} has no channel "${ch}".`); return; }
+    const clash = seq.clips.find(c => c.target === id && channelOf(c) === ch);
+    if (clash) problems.push(`${who} drives ${d}, and so does the take's clip "${clash.id}". A channel belongs to the lesson or to the take, not both.`);
+  };
   for (const [name, k] of Object.entries(knobs)) {
     if (!Array.isArray(k.stops) || k.stops.length < 2) { problems.push(`Knob "${name}" needs at least two stops.`); continue; }
     if (k.start !== undefined && !k.stops.includes(k.start)) problems.push(`Knob "${name}" starts at "${k.start}", which is not one of its stops.`);
-    for (const d of k.drives ?? []) {
-      const [node, ch] = d.split('.'), inst = seq.instances.find(n => n.id === node);
-      if (!inst) { problems.push(`Knob "${name}" drives ${d}, but the take has no node "${node}".`); continue; }
-      if (!defs[inst.type]?.channels?.[ch]) { problems.push(`Knob "${name}" drives ${d}, but a ${inst.type} has no channel "${ch}".`); continue; }
-      const clash = seq.clips.find(c => c.target === node && channelOf(c) === ch);
-      if (clash) problems.push(`Knob "${name}" drives ${d}, and so does the take's clip "${clash.id}". A channel belongs to the learner or to the take, not both.`);
-    }
+    for (const d of k.drives ?? []) drives(`Knob "${name}"`, d);
   }
-  for (const [id, p] of Object.entries(pins)) if (!seq.instances.some(n => n.id === p.on)) problems.push(`Pin "${id}" is on "${p.on}", which the take has no node of.`);
+  const knobbed = new Set(Object.values(knobs).flatMap(k => k.drives ?? []));
+  for (const [name, m] of Object.entries(moves)) {
+    if (!Array.isArray(m.keys) || !m.keys.length || m.keys.some(k => !Array.isArray(k) || typeof k[0] !== 'number' || typeof k[1] !== 'number')) problems.push(`Move "${name}" needs keys: [[seconds, value], …].`);
+    for (const d of m.drives ?? []) { if (knobbed.has(d)) problems.push(`Move "${name}" drives ${d}, which a knob drives: give the move a channel of its own that the part adds.`); else drives(`Move "${name}"`, d); }
+  }
+  for (const [id, p] of Object.entries(pins)) if (!node(p.on)) problems.push(`Pin "${id}" is on "${p.on}", which the take has no node of.`);
 
   // the take's clock starts where its first scene does; each step rests where its scene ends
   const span = seq.span ?? [seq.scene], first = a.scenes.find(s => s.id === span[0]), t0 = first?.start ?? 0;
@@ -98,11 +107,25 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     if (!LAYOUTS.includes(s.layout)) problems.push(`${where}: layout is "lab" or "split".`);
     for (const c of s.controls ?? []) if (!knobs[c]) problems.push(`${where} shows the control "${c}", and no knob has that name.`);
     for (const p of s.pins ?? []) if (!pins[p]) problems.push(`${where} shows the pin "${p}", and there is no pin of that name.`);
-    for (const [n, v] of Object.entries(s.set ?? {})) if (!knobs[n]?.stops.includes(v)) problems.push(`${where} sets ${n} to "${v}", which is not one of its stops.`);
+    for (const [n, v] of Object.entries(s.set ?? {})) for (const x of Array.isArray(v) ? v : [v]) if (!knobs[n]?.stops.includes(x)) problems.push(`${where} sets ${n} to "${x}", which is not one of its stops.`);
     const g = s.goal;
-    if (g && !knobs[g.knob]) problems.push(`${where}'s goal is on the knob "${g.knob}", and there is none of that name.`);
-    else if (g?.kind === 'equals' && !knobs[g.knob].stops.includes(g.value)) problems.push(`${where}'s goal is ${g.knob} at "${g.value}", which is not one of its stops.`);
-    else if (g?.kind === 'visited' && !(g.count >= 1 && g.count <= knobs[g.knob].stops.length)) problems.push(`${where}'s goal visits ${g.count} stops of ${g.knob}, which has ${knobs[g.knob].stops.length}.`);
+    if (g?.kind === 'clicked') { if (!node(g.on)) problems.push(`${where}'s goal is a click on "${g.on}", which the take has no node of.`); }
+    else if (g && !knobs[g.knob]) problems.push(`${where}'s goal is on the knob "${g.knob}", and there is none of that name.`);
+    else if (g) {
+      const stops = knobs[g.knob].stops, off = (v: string) => !stops.includes(v);
+      if (g.kind === 'equals' && off(g.value)) problems.push(`${where}'s goal is ${g.knob} at "${g.value}", which is not one of its stops.`);
+      if (g.kind === 'range' && (off(g.from) || off(g.to))) problems.push(`${where}'s goal runs from "${g.from}" to "${g.to}", which are not both stops of ${g.knob}.`);
+      if (g.kind === 'visited' && g.stops?.some(off)) problems.push(`${where}'s goal visits ${g.stops.join(', ')}, which are not all stops of ${g.knob}.`);
+      if (g.kind === 'visited' && !g.stops?.length && !((g.count ?? 3) >= 1 && (g.count ?? 3) <= stops.length)) problems.push(`${where}'s goal visits ${g.count} stops of ${g.knob}, which has ${stops.length}.`);
+      if (g.kind === 'choice' && (!g.options?.length || g.options.some(off))) problems.push(`${where}'s answers must be stops of ${g.knob}.`);
+    }
+    for (const [what, k] of [['ring', s.ring?.knob], ['meter', s.meter?.knob], ['comparison', s.compare?.knob], ['viewfinder', s.viewfinder?.knob]] as const) if (k !== undefined && !knobs[k]) problems.push(`${where}'s ${what} is for the knob "${k}", and there is none of that name.`);
+    if (s.meter && knobs[s.meter.knob] && !knobs[s.meter.knob].stops.includes(s.meter.zero)) problems.push(`${where}'s meter reads 0 EV at "${s.meter.zero}", which is not a stop of ${s.meter.knob}.`);
+    if (s.compare && knobs[s.compare.knob] && !knobs[s.compare.knob].stops.includes(s.compare.with)) problems.push(`${where} compares with "${s.compare.with}", which is not a stop of ${s.compare.knob}.`);
+    for (const id of [s.ring?.on, s.hover?.on, ...(s.viewfinder?.reticles ?? []).map(r => r.on)]) if (id && !node(id)) problems.push(`${where} points at "${id}", which the take has no node of.`);
+    for (const m of [...(s.enter ?? []), ...(s.onPass ?? []), ...(s.idle ? [s.idle] : []), ...(s.hover ? [s.hover.move] : [])]) if (!moves[m]) problems.push(`${where} plays the move "${m}", and there is none of that name.`);
+    for (const v of s.views ?? []) if (!file.steps.some(x => x.id === v.step)) problems.push(`${where}'s view "${v.label}" is step "${v.step}", which there is none of.`);
+    if (s.secondary && !file.steps.some(x => x.id === s.secondary!.go)) problems.push(`${where}'s button "${s.secondary.label}" opens step "${s.secondary.go}", which there is none of.`);
     steps.push({ ...s, title: s.title ?? scene?.title ?? s.id, at: s.at ?? (scene ? r3(scene.end - t0) : 0) } as Step);
   });
   if (!steps.length) problems.push('lesson.json has no steps.');
@@ -116,7 +139,7 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     id: a.id, title: a.title, root: a.root,
     stage: { module: a.module, frame: LESSON_FRAME, scene: { seq, defs: stageDefs } },
     ...(file.assets && { assets: file.assets }),
-    knobs, pins, steps,
+    knobs, pins, ...(file.moves && { moves: file.moves }), steps,
   };
   return { lesson: steps.length ? lesson : null, problems };
 }

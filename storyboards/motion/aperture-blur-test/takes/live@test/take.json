@@ -1,0 +1,80 @@
+{
+ "$name": "live@test",
+ "scene": "live",
+ "span": [
+  "live",
+  "photo"
+ ],
+ "length": 2.4,
+ "dim": "3d",
+ "instances": [
+  {
+   "id": "camera",
+   "type": "camera",
+   "about": "The toy town through the lens, then the photo print.",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "params": {
+    "orbit": [
+     32.1,
+     13.1,
+     525,
+     185.81,
+     4.85,
+     317.8,
+     27
+    ]
+   }
+  },
+  {
+   "id": "fx",
+   "type": "lensfx",
+   "about": "The live depth of field.",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "params": {}
+  },
+  {
+   "id": "town",
+   "type": "toytown",
+   "about": "The toy town.",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 220
+   },
+   "params": {}
+  },
+  {
+   "id": "print",
+   "type": "photoprint",
+   "about": "The generated toy-town photo, blurred by its depth map.",
+   "at": {
+    "x": 0,
+    "y": 3000,
+    "z": -3000
+   },
+   "params": {}
+  }
+ ],
+ "clips": {
+  "$scenes": [
+   {
+    "scene": "live",
+    "at": 0,
+    "file": "clips/01-live.jsonl"
+   },
+   {
+    "scene": "photo",
+    "at": 1.2,
+    "file": "clips/02-photo.jsonl"
+   }
+  ]
+ }
+}

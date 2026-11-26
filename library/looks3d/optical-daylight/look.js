@@ -5,7 +5,8 @@
    the interface, the world only shows what the lesson is about.
    Units: 1 unit = 1 mm; y is up, the floor is y = 0 and things rest on it.
    FX: the picture as a whole, set by a part from its channels (lensfx): blur 0 (sharp) … 1 (the most): a depth of
-   field round what the camera looks at, or `focus` mm from the camera when above 0; exposure, a multiplier.
+   field round what the camera looks at, or `focus` mm from the camera when above 0; exposure, a multiplier; coc, the
+   largest circle of confusion (at blur 1, for what is far behind the focus) as a fraction of the picture's width.
    Three.js add-ons come as ADD (RoundedBoxGeometry, RoomEnvironment, EffectComposer, RenderPass, BokehPass, OutputPass…);
    models and pictures as MODELS (load, texture), paths relative to the lesson's asset folder. */
 const P = {
@@ -19,7 +20,7 @@ const P = {
 // TUNE: exposure; key (strength), keyYaw/keyPitch (where it comes from), fill, hemi, env (the room's reflections);
 // shadow (how dark the floor's shadow is), shadowSoft (its blur).
 const TUNE = { exposure: 1, key: 2.3, keyYaw: -44, keyPitch: 56, fill: .55, hemi: .85, env: .9, shadow: .16, shadowSoft: 22 };
-const FX = { on: false, blur: 0, focus: 0, exposure: 1, maxblur: .015, strength: 2.2e-5 };
+const FX = { on: false, blur: 0, focus: 0, exposure: 1, coc: .024 };
 
 // ---- materials, each made once ----
 const __mats = new Map();
@@ -72,7 +73,7 @@ function contact(w, d, strength) {
 }
 
 // ---- the studio ----
-const __S = { key: null, fill: null, hemi: null, floor: null, comp: null, rp: null, bokeh: null, size: [0, 0] };
+const __S = { key: null, fill: null, hemi: null, floor: null };
 function __sweep() {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 576;
   const x = c.getContext('2d'), g = x.createRadialGradient(512, 230, 0, 512, 300, 720);
@@ -108,23 +109,74 @@ function __fit(camera) {
   __S.floor.position.x = aim.x; __S.floor.position.z = aim.z; __S.floor.material.opacity = TUNE.shadow;
   return dist;
 }
+// The depth of field: the scene drawn once into a picture with its depth (antialiased), then every pixel gathered from
+// the pixels round it whose circles of confusion reach it (scatter as gather). A circle grows with the opening (FX.blur)
+// and with how far a pixel is from the focus (|1 - focus / distance|). A sample behind a pixel spreads over it no more
+// than the pixel's own blur, so a sharp subject keeps its edge and the blurred background never takes on its colour.
+const __D = { rt: null, size: new THREE.Vector2(), at: [0, 0], mat: null, scene: null, cam: null };
+function __dof() {
+  if (__D.mat) return __D.mat;
+  __D.mat = new THREE.ShaderMaterial({
+    uniforms: { tColor: { value: null }, tDepth: { value: null }, near: { value: 1 }, far: { value: 1000 }, focus: { value: 300 }, cocMax: { value: 20 }, blur: { value: 0 }, texel: { value: new THREE.Vector2() } },
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `#include <packing>
+      uniform sampler2D tColor; uniform sampler2D tDepth;
+      uniform float near; uniform float far; uniform float focus; uniform float cocMax; uniform float blur; uniform vec2 texel;
+      varying vec2 vUv;
+      float dist(vec2 uv) { return -perspectiveDepthToViewZ(texture2D(tDepth, uv).x, near, far); }
+      // under a pixel and a half a circle is sharp: it neither gathers nor spreads (a few stray samples would speckle an edge)
+      float coc(float z) { float c = cocMax * blur * abs(1.0 - focus / max(z, 1.0)); return c < 1.5 ? 0.0 : min(cocMax, c); }
+      void main() {
+        // a pixel is as near as the nearest of it and its neighbours: an antialiased edge (its colour half the subject's,
+        // its depth one sample's) belongs to the subject, so the outline is never eaten into by the blur behind it
+        float zc = dist(vUv);
+        for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) zc = min(zc, dist(vUv + vec2(float(dx), float(dy)) * texel));
+        float cc = coc(zc);
+        vec3 c0 = texture2D(tColor, vUv).rgb;
+        float w0 = 1.0 / max(cc * cc, 1.0);
+        vec3 acc = c0 * w0; float wsum = w0;
+        // 16 samples within 4 px, where a slightly blurred edge decides what a pixel takes, and 48 over the rest of the
+        // circle; each weighs the area it stands for (64 spread evenly left an edge's few px to chance: speckle)
+        float R = cocMax * blur, r0 = min(4.0, R);
+        float spin = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2831853;
+        for (int i = 0; i < 64; i++) {
+          float fi = float(i);
+          bool inner = i < 16;
+          float r = inner ? sqrt((fi + 0.5) / 16.0) * r0 : sqrt(r0 * r0 + (R * R - r0 * r0) * (fi - 15.5) / 48.0);
+          float area = inner ? r0 * r0 / 16.0 : (R * R - r0 * r0) / 48.0, a = fi * 2.39996323 + spin;
+          vec2 uv = vUv + vec2(cos(a), sin(a)) * r * texel;
+          float zs = dist(uv), cs = coc(zs);
+          float ce = zs > zc ? min(cs, cc) : cs;
+          float w = area * smoothstep(r - 1.0, r + 0.5, ce) / max(ce * ce, 1.0);
+          acc += texture2D(tColor, uv).rgb * w; wsum += w;
+        }
+        gl_FragColor = vec4(acc / wsum, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+    depthTest: false, depthWrite: false,
+  });
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), __D.mat); quad.frustumCulled = false;
+  __D.scene = new THREE.Scene(); __D.scene.add(quad);
+  __D.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  return __D.mat;
+}
 function render(renderer, scene, camera) {
   const dist = __fit(camera);
   scene.environmentIntensity = TUNE.env; __S.hemi.intensity = TUNE.hemi;
   renderer.toneMappingExposure = TUNE.exposure * FX.exposure;
   if (!(FX.on && FX.blur > .002)) { renderer.render(scene, camera); return; }
-  // a depth of field: the scene drawn, then blurred by how far each pixel is from the focus (three's BokehPass)
-  const size = renderer.getSize(new THREE.Vector2());
-  if (!__S.comp || __S.size[0] !== size.x || __S.size[1] !== size.y) {
-    __S.comp?.dispose?.();
-    const c = __S.comp = new ADD.EffectComposer(renderer); c.setPixelRatio(1); c.setSize(size.x, size.y);
-    c.addPass(__S.rp = new ADD.RenderPass(scene, camera));
-    c.addPass(__S.bokeh = new ADD.BokehPass(scene, camera, { focus: dist, aperture: 0, maxblur: FX.maxblur }));
-    c.addPass(new ADD.OutputPass());
-    __S.size = [size.x, size.y];
+  const size = renderer.getDrawingBufferSize(__D.size);
+  if (!__D.rt || __D.at[0] !== size.x || __D.at[1] !== size.y) {
+    __D.rt?.dispose();
+    __D.rt = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 4, depthTexture: new THREE.DepthTexture(size.x, size.y) });
+    __D.at = [size.x, size.y];
   }
-  __S.rp.camera = camera; __S.bokeh.camera = camera;
-  const u = __S.bokeh.uniforms;
-  u.focus.value = FX.focus > 0 ? FX.focus : dist; u.aperture.value = FX.blur * FX.strength; u.maxblur.value = FX.maxblur * Math.min(1, FX.blur * 1.6);
-  __S.comp.render();
+  const u = __dof().uniforms;
+  renderer.setRenderTarget(__D.rt); renderer.render(scene, camera); renderer.setRenderTarget(null);
+  u.tColor.value = __D.rt.texture; u.tDepth.value = __D.rt.depthTexture;
+  u.near.value = camera.near; u.far.value = camera.far;
+  u.focus.value = FX.focus > 0 ? FX.focus : dist; u.blur.value = FX.blur;
+  u.cocMax.value = FX.coc * size.x; u.texel.value.set(1 / size.x, 1 / size.y);
+  renderer.render(__D.scene, __D.cam);
 }

@@ -8,7 +8,7 @@ export class Sound {
   private noise: AudioBuffer | null = null;
   private nextClick = 0;
   /** How many clicks and chimes have been scheduled (for the spike's checks). */
-  played = { clicks: 0, chimes: 0 };
+  played: { clicks: number; chimes: number; shutters?: number } = { clicks: 0, chimes: 0 };
   muted: boolean;
 
   constructor() {
@@ -68,6 +68,20 @@ export class Sound {
       o.connect(g).connect(c.destination); o.start(t + d); o.stop(t + d + .45);
     });
     this.played.chimes++;
+  }
+
+  /** A camera's shutter: the mirror's slap and the curtain's snap, two short bursts of filtered noise. */
+  shutter() {
+    const c = this.ctx;
+    if (!c || this.muted || c.state !== 'running' || !this.noise) return;
+    const t = c.currentTime + .01;
+    [[t, 900, .5, .05], [t + .085, 2400, .38, .035]].forEach(([at, f, v, len]) => {
+      const src = c.createBufferSource(); src.buffer = this.noise;
+      const band = c.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = f; band.Q.value = .9;
+      const g = c.createGain(); g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.001, at + len);
+      src.connect(band).connect(g).connect(c.destination); src.start(at); src.stop(at + len + .01);
+    });
+    this.played.shutters = (this.played.shutters ?? 0) + 1;
   }
 
   dispose() { void this.ctx?.close(); this.ctx = null; }

@@ -1,18 +1,28 @@
 {
  "$name": "scale@lesson",
- "scene": "scale",
- "length": 4,
+ "scene": "intro",
+ "length": 20,
  "dim": "3d",
  "instances": [
-  {"id":"camera","type":"camera","about":"One camera through the lesson: it opens wide and high, comes round to the lens's front for the scale, moves in and right of centre for the dial (the reading panel takes the left), and steps back for the summary.","at":{"x":0,"y":0},"params":{"orbit":[-30,30,10,-40,28,620,28]}},
-  {"id":"lens","type":"lens","about":"A 50 mm lens lying on its side on the studio floor, its front towards the camera: nine diaphragm blades inside, light through the opening they leave.","at":{"x":0,"y":0,"z":0},"params":{}}
+  {"id":"camera","type":"camera","about":"One camera through the lesson: the lens's own views, and photo views from where its glass is, looking through it at the town.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[-60,60,1120,-151.56,21.04,2339.6,34]}},
+  {"id":"lens","type":"lens","about":"The 50 mm lens on the table, its glass toward the town.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"fx","type":"lensfx","about":"The picture's optics: depth of field and light, when it is a photo through the lens.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"town","type":"toytown","about":"The toy town in front of the lens.","at":{"x":0,"y":0,"z":220},"params":{}}
  ],
  "clips": {
   "$scenes": [
-   {"scene":"scale","at":0,"file":"clips/01-scale.jsonl"},
-   {"scene":"dial","at":1.6,"file":"clips/02-dial.jsonl"},
-   {"scene":"done","at":2.8,"file":"clips/03-done.jsonl"}
+   {"scene":"intro","at":0,"file":"clips/01-intro.jsonl"},
+   {"scene":"scale","at":1.8,"file":"clips/02-scale.jsonl"},
+   {"scene":"shallow","at":3,"file":"clips/03-shallow.jsonl"},
+   {"scene":"deep","at":5.2,"file":"clips/04-deep.jsonl"},
+   {"scene":"light","at":7,"file":"clips/05-light.jsonl"},
+   {"scene":"ring","at":8.4,"file":"clips/06-ring.jsonl"},
+   {"scene":"isolate","at":10.6,"file":"clips/07-isolate.jsonl"},
+   {"scene":"landscape","at":12.8,"file":"clips/08-landscape.jsonl"},
+   {"scene":"quiz","at":14.6,"file":"clips/09-quiz.jsonl"},
+   {"scene":"done","at":16.2,"file":"clips/10-done.jsonl"},
+   {"scene":"sandbox","at":18.4,"file":"clips/11-sandbox.jsonl"}
   ]
  },
- "span": ["scale","dial","done"]
+ "span": ["intro","scale","shallow","deep","light","ring","isolate","landscape","quiz","done","sandbox"]
 }

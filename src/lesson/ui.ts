@@ -1,6 +1,7 @@
 // The lesson's interface: real HTML over the 3D canvas, in a shadow root so the host page's styles never reach it.
 // Laid out on a fixed 960 × 600 card (the design system's lesson stage) scaled to the width it is given, so text and
 // the canvas line up at any size. Tokens and sizes: showcases/photography/design-system.md (Optical Daylight).
+import { StepTools, TOOLS_CSS, type ToolHandlers } from './tools.ts';
 import type { Knob, Lesson, State, Step } from './types.ts';
 
 export const STAGE = { w: 960, h: 600, view: { x: 24, y: 84, w: 912, h: 492 } };
@@ -10,7 +11,7 @@ const CSS = `
 * { box-sizing: border-box; }
 .stage {
   --canvas: #E8EEF2; --surface: #FFFFFF; --subtle: #F4F7FA; --border: #D9E2EC; --ink: #1E293B; --ink2: #52606D;
-  --teal: #3B9AA9; --teal-soft: #E3F4F6; --blue: #7E97BF; --amber: #EC9F5E; --coral: #E58074; --mint: #57B192; --mint-soft: #EAF7F2;
+  --teal: #3B9AA9; --teal-strong: #297B87; --teal-soft: #E3F4F6; --blue: #7E97BF; --amber: #EC9F5E; --coral: #E58074; --mint: #57B192; --mint-soft: #EAF7F2;
   --e1: 0 8px 24px rgba(30, 41, 59, .06); --e2: 0 12px 28px rgba(30, 41, 59, .12);
   --font: "Lesson Jakarta", Inter, -apple-system, system-ui, sans-serif;
   --lift: cubic-bezier(.2, .8, .2, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
@@ -23,7 +24,7 @@ button { font-family: var(--font); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .head { position: absolute; left: 24px; right: 24px; top: 20px; height: 48px; display: flex; align-items: center; gap: 12px; }
-.badge { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; font: 700 14px/32px var(--font); text-align: center; font-variant-numeric: tabular-nums; }
+.badge { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--teal-strong); color: #fff; font: 700 14px/32px var(--font); text-align: center; font-variant-numeric: tabular-nums; }
 .title { flex: 1; margin: 0; font: 700 20px/26px var(--font); letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; outline: none; }
 .icon { flex: none; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform 150ms var(--lift), box-shadow 150ms var(--lift), border-color 150ms; }
 .icon:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--e1); border-color: #C3CFDB; }
@@ -92,16 +93,26 @@ button { font-family: var(--font); }
 .chip { flex: none; height: 26px; padding: 0 10px; border-radius: 9999px; background: var(--subtle); box-shadow: inset 0 0 0 1px var(--border); font: 600 13px/26px var(--font); font-variant-numeric: tabular-nums; color: var(--ink2); }
 .chip[hidden] { display: none; }
 .primary, .secondary { flex: none; height: 44px; padding: 0 18px; border-radius: 12px; font: 600 15px/1 var(--font); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; justify-content: center; transition: transform 150ms var(--lift), box-shadow 150ms var(--lift), background 150ms; }
-.primary { border: 0; background: var(--teal); color: #fff; }
+.primary { border: 0; background: var(--teal-strong); color: #fff; }
 .primary svg { width: 18px; height: 18px; }
-.primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(59, 154, 169, .3); }
+.primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(41, 123, 135, .3); }
 .primary:disabled { background: var(--subtle); color: #7B8794; box-shadow: inset 0 0 0 1px var(--border); cursor: default; }
 .primary.ready { animation: ready 900ms var(--lift) 1; }
 .secondary { border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
 .secondary:hover { transform: translateY(-2px); box-shadow: var(--e1); }
 .split .continue { position: absolute; z-index: 4; left: 24px; bottom: 24px; width: 317px; }
-.actions { position: absolute; z-index: 4; left: 24px; bottom: 24px; width: 317px; display: flex; gap: 10px; }
-.actions .primary { flex: 1; }
+.actions { position: absolute; z-index: 4; left: 24px; bottom: 24px; width: 317px; display: grid; gap: 8px; }
+.actions-row { display: flex; align-items: center; gap: 10px; }
+.actions-row .secondary { flex: 1; }
+.panel.end { padding-bottom: 132px; gap: 12px; }
+.panel.end .card { padding: 2px 0 0; background: none; border-left: 0; }
+.panel.end .card h3 { margin: 0; font: 700 18px/24px var(--font); }
+.panel.end .checklist { gap: 8px; }
+.panel.end .checklist li { align-items: flex-start; font: 500 14px/20px var(--font); }
+.lab .card.right { left: auto; right: 20px; }
+.actions .again { justify-self: center; min-height: 28px; padding: 2px 6px; border: 0; background: none; cursor: pointer; font: 600 13px/16px var(--font); color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; }
+.view.grabbing canvas.gl { cursor: grabbing; }
+.view.grabbable canvas.gl { cursor: grab; }
 
 .scale { display: grid; grid-template-columns: 30px 1fr 30px; column-gap: 14px; align-items: center; }
 .ends { grid-column: 2; display: flex; justify-content: space-between; align-items: center; height: 22px; font: 500 12px/16px var(--font); letter-spacing: .02em; text-transform: uppercase; color: var(--ink2); }
@@ -149,7 +160,7 @@ button { font-family: var(--font); }
 :host([reduced-motion]) .status.retry { animation: none; }
 :host([reduced-motion]) .thumb, :host([reduced-motion]) .fill { transition: none; }
 @keyframes fade-in { from { opacity: 0; } } @keyframes fade-out { to { opacity: 0; } }
-`;
+${TOOLS_CSS}`;
 
 const SVG = {
   back: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>',
@@ -189,11 +200,17 @@ const zoneOf = (stop: string) => ({ 'f/1.4': 'wide', 'f/2': 'wide', 'f/2.8': 'wi
 /** The opening's diameter as a fraction of f/1.4's, for drawings (1.4 / N). */
 const openOf = (i: number, n: number) => Math.pow(2, -i / 2 * (8 / Math.max(1, n - 1)));
 
-export interface UIHandlers {
+export interface UIHandlers extends ToolHandlers {
   next(): void; back(): void; go(index: number): void; mute(): void; reset(): void; cta(id: string): void;
   knob(name: string, index: number): void; drag(name: string, on: boolean): void; enter(): void;
   pin(id: string): void; click(x: number, y: number): void; wheel(x: number, y: number, dy: number): boolean;
   press(): void; hint(): void;
+  /** A step opened by its id (a hidden one too), from the last step's second button. */
+  open(id: string): void;
+  /** A press on the picture: true when it took hold of something to turn (a ring); then its moves, then its end. */
+  grab(x: number, y: number): boolean; grabMove(x: number, y: number): void; grabEnd(): void;
+  /** Whether something under the pointer can be turned (for the cursor). */
+  grabbable(x: number, y: number): boolean;
 }
 
 interface ScaleView { root: HTMLElement; input: HTMLInputElement; set(i: number): void }
@@ -221,6 +238,16 @@ export class UI {
   private continueBtn: HTMLButtonElement | null = null;
   private pinEls = new Map<string, { dot: HTMLElement; label: HTMLButtonElement; line: SVGLineElement; offset: [number, number] }>();
   private announceTimer = 0;
+  /** The step's tools (tools.ts), and the step shown, its reading panel and the knobs' stops as last shown. */
+  tools: StepTools | null = null;
+  private current: Step | null = null;
+  private panelEl: HTMLElement | null = null;
+  private cardShown = false;
+  private knobsNow: Record<string, number> = {};
+  /** The steps in the rail, by their place in the lesson (hidden ones are not). */
+  private railSteps: number[] = [];
+  private grabbing = false;
+  private suppressClick = false;
   scale = 1;
 
   constructor(host: HTMLElement, private readonly lesson: Lesson, private readonly on: UIHandlers) {
@@ -233,7 +260,12 @@ export class UI {
     this.backBtn = h('button', { class: 'icon', type: 'button', 'aria-label': 'Previous step' }, SVG.back);
     this.nextBtn = h('button', { class: 'icon', type: 'button', 'aria-label': 'Next step' }, SVG.next);
     this.rail = h('ol', { class: 'rail', 'aria-label': 'Steps' });
-    lesson.steps.forEach((s, i) => { const li = h('li'); const b = h('button', { type: 'button', 'aria-label': `Step ${i + 1}: ${s.title}` }); b.onclick = () => on.go(i); li.append(b); this.rail.append(li); });
+    lesson.steps.forEach((s, i) => {
+      if (s.hidden) return;
+      this.railSteps.push(i);
+      const li = h('li'), b = h('button', { type: 'button', 'aria-label': `Step ${this.railSteps.length}: ${s.title}` });
+      b.onclick = () => on.go(i); li.append(b); this.rail.append(li);
+    });
     this.muteBtn = h('button', { class: 'icon', type: 'button' });
     this.backBtn.onclick = () => on.back(); this.nextBtn.onclick = () => on.next(); this.muteBtn.onclick = () => on.mute();
     head.append(this.badge, this.title, this.backBtn, this.nextBtn, this.rail, this.muteBtn);
@@ -251,9 +283,32 @@ export class UI {
     // presses and keys anywhere unlock the sound; on the picture, a press may hit a hotspot and a wheel turn a knob
     this.stage.addEventListener('pointerdown', () => on.press(), { capture: true });
     this.stage.addEventListener('keydown', e => { on.press(); if (e.key === 'Escape') this.hideTip(); }, { capture: true });
-    this.canvas.addEventListener('click', e => { const [x, y] = this.local(e); on.click(x, y); });
+    // a press that takes hold of something to turn (a ring) drags it; a press that never moved is still a click
+    this.canvas.addEventListener('pointerdown', e => {
+      const [x0, y0] = this.local(e);
+      if (!on.grab(x0, y0)) return;
+      e.preventDefault();
+      this.canvas.setPointerCapture(e.pointerId); this.grabbing = true; this.view.classList.add('grabbing');
+      let moved = 0;
+      const move = (ev: PointerEvent) => { const [x, y] = this.local(ev); moved = Math.max(moved, Math.hypot(x - x0, y - y0)); on.grabMove(x, y); };
+      const up = () => {
+        this.grabbing = false; this.view.classList.remove('grabbing');
+        this.canvas.removeEventListener('pointermove', move); this.canvas.removeEventListener('pointerup', up); this.canvas.removeEventListener('pointercancel', up);
+        this.suppressClick = moved > 4;
+        on.grabEnd();
+      };
+      this.canvas.addEventListener('pointermove', move);
+      this.canvas.addEventListener('pointerup', up); this.canvas.addEventListener('pointercancel', up);
+    });
+    this.canvas.addEventListener('pointermove', e => { if (this.grabbing || e.buttons) return; const [x, y] = this.local(e); this.view.classList.toggle('grabbable', on.grabbable(x, y)); });
+    this.canvas.addEventListener('pointerleave', () => { this.view.classList.remove('grabbable'); on.grabbable(-1, -1); });
+    this.canvas.addEventListener('click', e => { if (this.suppressClick) { this.suppressClick = false; return; } const [x, y] = this.local(e); on.click(x, y); });
     this.canvas.addEventListener('wheel', e => { const [x, y] = this.local(e); if (on.wheel(x, y, e.deltaY)) e.preventDefault(); }, { passive: false });
   }
+
+  /** The next and the previous step the rail shows after and before `index` (-1: none). */
+  nextShown(index: number) { return this.railSteps.find(i => i > index) ?? -1; }
+  prevShown(index: number) { for (let k = this.railSteps.length - 1; k >= 0; k--) if (this.railSteps[k] < index) return this.railSteps[k]; return -1; }
 
   /** A pointer's place on the canvas in frame px (the view's own 912 × 492). */
   private local(e: MouseEvent): [number, number] {
@@ -267,13 +322,13 @@ export class UI {
 
   /** The header and rail for where the learner is. */
   nav(index: number, state: State, reach: number) {
-    const step = this.lesson.steps[index];
-    this.badge.textContent = String(index + 1).padStart(2, '0');
+    const step = this.lesson.steps[index], shown = this.railSteps.indexOf(index), next = this.nextShown(index);
+    this.badge.textContent = shown >= 0 ? String(shown + 1).padStart(2, '0') : '✦';
     this.title.textContent = step.title;
-    this.backBtn.disabled = index === 0;
-    this.nextBtn.disabled = index >= this.lesson.steps.length - 1 || index + 1 > reach;
-    [...this.rail.querySelectorAll('button')].forEach((b, i) => {
-      const s = this.lesson.steps[i];
+    this.backBtn.disabled = this.prevShown(index) < 0;
+    this.nextBtn.disabled = next < 0 || next > reach;
+    [...this.rail.querySelectorAll('button')].forEach((b, k) => {
+      const i = this.railSteps[k], s = this.lesson.steps[i];
       b.className = i === index ? 'now' : state.passed.includes(s.id) || (!s.goal && i < index) ? 'done' : '';
       b.disabled = i > reach;
       if (i === index) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
@@ -281,19 +336,31 @@ export class UI {
   }
 
   /** A step's panels, sliding in (dir 1: from the right) as the last step's slide out. */
+  private cardOf(step: Step) {
+    const body = step.card!.body ? `<p>${rich(step.card!.body)}</p>` : '';
+    return h('div', { class: `card${step.cardSide === 'right' ? ' right' : ''}` }, `<h3>${esc(step.card!.title)}</h3>${body}`);
+  }
+
   show(step: Step, index: number, dir: number, state: State, passed: boolean) {
     const old = this.layer;
     old.forEach(e => { e.classList.add(dir >= 0 ? 'out-l' : 'out-r'); setTimeout(() => e.remove(), 300); });
+    this.tools?.dispose();
     this.view.classList.toggle('lab', step.layout === 'lab');
     this.view.classList.toggle('split', step.layout === 'split');
-    this.scales.clear(); this.statusEl = null; this.taskRow = null; this.continueBtn = null;
+    this.scales.clear(); this.statusEl = null; this.taskRow = null; this.continueBtn = null; this.panelEl = null;
+    this.current = step; this.knobsNow = { ...state.knobs };
+    const tools = this.tools = new StepTools(this.view, this.lesson, step, this.on, state.knobs, passed);
     const add: HTMLElement[] = [];
-    const card = step.card ? h('div', { class: 'card' }, `<h3>${esc(step.card.title)}</h3><p>${rich(step.card.body)}</p>`) : null;
-    const controls = step.controls ?? [];
+    // a card that explains what the task shows waits for it to be done
+    this.cardShown = !!step.card && !(step.reveal === 'after' && !passed);
+    const card = this.cardShown ? this.cardOf(step) : null;
+    const controls = step.controls ?? [], widgets = tools.dockWidgets(), next = this.nextShown(index);
+    const capture = !!step.goal && (step.goal.kind === 'equals' || step.goal.kind === 'range') && !!step.goal.capture;
     let dock: HTMLElement | null = null;
-    if (controls.length) {
+    if (controls.length || widgets.length || capture) {
       dock = h('div', { class: 'dock' });
       for (const name of controls) { const s = this.scaleOf(name, this.lesson.knobs[name], state.knobs[name] ?? 0); this.scales.set(name, s); dock.append(s.root); }
+      dock.append(...widgets);
     }
     const status = (cls: string, text: string) => h('div', { class: `status ${cls}`, role: 'status' }, `<span class="mark">${cls === 'pass' ? SVG.check : SVG.undo}</span><span>${esc(text)}</span>`);
     if (step.layout === 'lab') {
@@ -302,23 +369,32 @@ export class UI {
         const row = this.taskRow = h('div', { class: 'taskrow' });
         row.append(h('p', { class: 'prompt' }, `<span class="tick">${SVG.task}</span><span class="text">${esc(step.prompt ?? '')}</span>`));
         row.append(h('span', { class: 'chip', hidden: true }));
-        if (!step.end && index < this.lesson.steps.length - 1) row.append(this.continueBtn = this.continueOf());
+        if (capture) row.append(tools.captureButton());
+        if (!step.end && next >= 0) row.append(this.continueBtn = this.continueOf());
         dock.append(row);
         add.push(dock);
       }
     } else {
-      const panel = h('div', { class: 'panel' });
+      const panel = this.panelEl = h('div', { class: `panel${step.end ? ' end' : ''}` });
+      const xp = step.xp ? h('span', { class: 'xp' }, `${SVG.star}<span>+${step.xp} XP</span>`) : null;
+      if (step.celebrate) {
+        const shown = this.railSteps.indexOf(index), [head, progress] = tools.celebration(shown >= 0 ? shown + 1 : this.railSteps.length, this.railSteps.length);
+        if (xp) { head.append(xp); this.countUp(xp.lastElementChild as HTMLElement, step.xp!); }
+        panel.append(head, progress);
+      }
       if (card) panel.append(card);
       if (step.checklist) {
         const ul = h('ul', { class: 'checklist' });
-        step.checklist.forEach(c => ul.append(h('li', {}, `<span class="mark">${SVG.check}</span><span>${esc(c)}</span>`)));
+        step.checklist.forEach(c => ul.append(h('li', {}, `<span class="mark">${SVG.check}</span><span>${rich(c)}</span>`)));
         panel.append(ul);
       }
-      if (step.xp) panel.append(h('span', { class: 'xp' }, `${SVG.star}<span>+${step.xp} XP</span>`));
+      if (xp && !step.celebrate) panel.append(xp);
       if (step.prompt) {
-        panel.append(h('p', { class: 'kicker' }, 'Your task'));
+        panel.append(h('p', { class: 'kicker' }, step.goal?.kind === 'choice' ? 'Quick check' : 'Your task'));
         panel.append(h('p', { class: 'prompt' }, `<span class="tick">${SVG.task}</span><span class="text">${esc(step.prompt)}</span>`));
       }
+      const answers = tools.answerCards();
+      if (answers) panel.append(answers);
       if (step.hint) {
         const t = h('button', { class: 'hint-toggle', type: 'button', 'aria-expanded': 'false' }, 'Need a hint?');
         const p = h('p', { class: 'hint', hidden: true }, esc(step.hint));
@@ -329,11 +405,13 @@ export class UI {
       add.push(panel);
       if (dock) add.push(dock);
       if (step.end) {
-        const actions = h('div', { class: 'actions' });
+        const actions = h('div', { class: 'actions' }), row = h('div', { class: 'actions-row' });
         if (step.cta) { const b = h('button', { class: 'primary', type: 'button' }, `<span>${esc(step.cta.label)}</span>${SVG.next}`); b.onclick = () => this.on.cta(step.cta!.id); actions.append(b); }
-        const again = h('button', { class: 'secondary', type: 'button' }, 'Start again'); again.onclick = () => this.on.reset(); actions.append(again);
+        if (step.secondary) { const b = h('button', { class: 'secondary', type: 'button' }, esc(step.secondary.label)); b.onclick = () => this.on.open(step.secondary!.go); row.append(b); }
+        const again = h('button', { class: step.secondary ? 'again' : 'secondary', type: 'button' }, 'Start again'); again.onclick = () => this.on.reset(); row.append(again);
+        actions.append(row);
         add.push(actions);
-      } else if (index < this.lesson.steps.length - 1) { this.continueBtn = this.continueOf(); this.continueBtn.classList.add('continue'); add.push(this.continueBtn); }
+      } else if (next >= 0) { this.continueBtn = this.continueOf(); this.continueBtn.classList.add('continue'); add.push(this.continueBtn); }
     }
     add.forEach(e => { e.classList.add(dir >= 0 ? 'in-r' : 'in-l'); e.addEventListener('animationend', () => e.classList.remove('in-r', 'in-l'), { once: true }); this.view.append(e); });
     this.layer = add;
@@ -342,6 +420,24 @@ export class UI {
     this.passed(passed ? step.passed ?? '' : null, false);
     // the pins and tip stay over the panels
     this.view.append(this.pins, this.tip);
+  }
+
+  /** A number counted up from 0 in its element ("+100 XP"). */
+  private countUp(el: HTMLElement, to: number) {
+    const t0 = performance.now(), tick = (now: number) => { const k = Math.min(1, (now - t0) / 1100); el.textContent = `+${Math.round(to * (1 - Math.pow(1 - k, 3)))} XP`; if (k < 1) requestAnimationFrame(tick); };
+    el.textContent = '+0 XP';
+    requestAnimationFrame(tick);
+  }
+
+  /** A card that waited for the task, shown now that it is done. */
+  private revealCard() {
+    const step = this.current;
+    if (!step?.card || this.cardShown) return;
+    this.cardShown = true;
+    const card = this.cardOf(step);
+    card.classList.add('in-r'); card.addEventListener('animationend', () => card.classList.remove('in-r'), { once: true });
+    if (step.layout === 'split' && this.panelEl) this.panelEl.prepend(card);
+    else { this.view.append(card); this.layer.push(card); this.view.append(this.pins, this.tip); }
   }
 
   private continueOf() {
@@ -368,14 +464,15 @@ export class UI {
     const pillEls = knob.stops.map((s, i) => { const p = h('button', { class: `pill ${zoneOf(s)}`, type: 'button', tabindex: '-1', style: `left:${pct(i)}` }, esc(s)); p.onclick = () => { this.on.knob(name, i); input.focus({ preventScroll: true }); }; pills.append(p); return p; });
     root.append(h('span'), pills, h('span'));
     const readout = ends.querySelector('.readout')!;
+    const note = (i: number) => knob.notes?.[i] ?? lightOf(i);
     const set = (i: number) => {
       input.value = String(i);
-      input.setAttribute('aria-valuetext', `${knob.stops[i]}, ${lightOf(i)}`);
+      input.setAttribute('aria-valuetext', `${knob.stops[i]}, ${note(i)}`);
       thumb.style.left = pct(i); fill.style.width = pct(i);
       (thumb.firstElementChild as HTMLElement).textContent = knob.stops[i];
       stops.forEach((s, k) => s.classList.toggle('lit', k <= i));
       pillEls.forEach((p, k) => p.classList.toggle('sel', k === i));
-      readout.innerHTML = `${irisSvg(openOf(i, n))}<span>${esc(knob.stops[i])}</span><span class="light">· ${lightOf(i)}</span>`;
+      readout.innerHTML = `${irisSvg(openOf(i, n))}<span>${esc(knob.stops[i])}</span><span class="light">· ${esc(note(i))}</span>`;
     };
     set(value);
     input.addEventListener('input', () => this.on.knob(name, Number(input.value)));
@@ -391,7 +488,11 @@ export class UI {
     return { root, input, set };
   }
 
-  setKnob(name: string, index: number) { this.scales.get(name)?.set(index); }
+  setKnob(name: string, index: number) {
+    this.scales.get(name)?.set(index);
+    this.knobsNow[name] = index;
+    this.tools?.knobsChanged(this.knobsNow);
+  }
   focusControl() { const first = this.scales.values().next().value as ScaleView | undefined; (first?.input ?? this.title).focus({ preventScroll: true }); }
 
   /** The task's progress, as a count ("2 of 3 stops"). */
@@ -413,6 +514,7 @@ export class UI {
       }
     }
     if (this.continueBtn && text && !retry) { const was = this.continueBtn.disabled; this.continueBtn.disabled = false; if (was) this.continueBtn.classList.add('ready'); }
+    if (text !== null && !retry) { this.revealCard(); this.tools?.passed(); }
   }
   /** The prompt as written again (a retry's nudge cleared by the next move). */
   prompt(text: string) {
@@ -437,13 +539,15 @@ export class UI {
   }
   /** Each pin where its point is now (frame px), its label at its offset, kept inside the picture; hidden when off it. */
   placePins(at: (id: string) => [number, number] | null) {
+    // a label stays on the picture: clear of a split step's reading panel
+    const minX = this.view.classList.contains('split') ? 365 + 12 : 12;
     for (const [id, p] of this.pinEls) {
       const pt = at(id), shown = !!pt && pt[0] > 0 && pt[0] < STAGE.view.w && pt[1] > 0 && pt[1] < STAGE.view.h;
       p.dot.style.display = p.label.style.display = shown ? '' : 'none';
       p.line.setAttribute('visibility', shown ? 'visible' : 'hidden');
       if (!shown) continue;
       const [x, y] = pt!, w = p.label.offsetWidth || 160, lh = p.label.offsetHeight || 32;
-      const lx = Math.max(12, Math.min(STAGE.view.w - w - 12, x + p.offset[0] - (p.offset[0] < 0 ? w : 0))), ly = Math.max(12, Math.min(STAGE.view.h - lh - 12, y + p.offset[1] - lh / 2));
+      const lx = Math.max(minX, Math.min(STAGE.view.w - w - 12, x + p.offset[0] - (p.offset[0] < 0 ? w : 0))), ly = Math.max(12, Math.min(STAGE.view.h - lh - 12, y + p.offset[1] - lh / 2));
       p.dot.style.left = `${x}px`; p.dot.style.top = `${y}px`;
       p.label.style.left = `${lx}px`; p.label.style.top = `${ly}px`;
       const ex = p.offset[0] < 0 ? lx + w : lx, ey = ly + lh / 2;
@@ -486,6 +590,18 @@ export class UI {
     const quote = (s: string | null | undefined, n = 52) => { const t = (s ?? '').replace(/\s+/g, ' ').trim(); return `“${t.length > n ? `${t.slice(0, n - 1)}…` : t}”`; };
     const at = (sel: string) => top.closest<HTMLElement>(sel);
     const named: [string, (e: HTMLElement) => string][] = [
+      ['.loupe', () => 'the loupe'],
+      ['.compare .divider', () => 'the comparison\'s divider'],
+      ['.compare .side', e => `the comparison's label ${quote(e.textContent)}`],
+      ['.vf-badge', e => `the f-stop badge ${quote(e.textContent)}`],
+      ['.reticle', e => `the reticle ${quote(e.textContent)}`],
+      ['.meter', e => `the light meter ${quote(e.querySelector('.ev')?.textContent)}`],
+      ['.ringctl', e => `the ring's readout ${quote(e.querySelector('.stopchip')?.textContent)}`],
+      ['.views button', e => `the view button ${quote(e.textContent)}`],
+      ['.answer', e => `the answer card ${quote(e.textContent)}`],
+      ['.capture', () => 'the Capture button'],
+      ['.celebrate', () => 'the ribbon and trophy'],
+      ['.progress', () => 'the progress bar'],
       ['.pill', e => `the pill ${quote(e.textContent)}`],
       ['.pin-label', e => `the pin ${quote(e.textContent)}`],
       ['.tip', e => `the pin's tip ${quote(e.textContent)}`],

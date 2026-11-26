@@ -8,7 +8,13 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1 the blades close from f/1.4 (wide open) to f/22, an eighth of the way per full stop"
-  }
+  },
+  "breathe": {
+   "kind": "number",
+   "default": 0,
+   "about": "−1 → 1 added to the aperture, a quarter of the scale either way: the blades breathing (a move of the lesson's own)"
+  },
+  "glow": {"kind":"progress","default":0,"about":"0 → 1 the aperture ring lit mint round its edges"}
  },
  "code": {"file":"parts/lens/lens.js"},
  "made": {"by":"hand","at":1795648763556}

@@ -5,8 +5,12 @@
 // aperture 0 → 1: the blades close from f/1.4 (wide open) to f/22, an eighth of the way per full stop. The opening's
 // area halves each stop (its radius × 1/√2) and its polygon turns a little as it closes, as a real iris does. A spring
 // may carry it a little past either end; it is drawn there as it is.
+// breathe −1 → 1: added to the aperture, a quarter of the scale either way (the blades breathing while the lens is
+// hovered, a move of the lesson's own, so the learner's knob keeps the aperture channel). glow 0 → 1: the aperture
+// ring lit mint round its edges (a task done on it).
 // Anchors (userData.anchors, mm in its own frame) for what the lesson pins to it: blades (just inside the iris's rim,
-// lower left, at the middle of a blade's edge wide open: on a blade at every stop), ring (the aperture ring's top).
+// lower left, at the middle of a blade's edge wide open: on a blade at every stop), ring (the aperture ring's top),
+// axis (the middle of the aperture ring, on the lens's axis: what the ring turns round).
 const R_OUT = 36, CY = R_OUT + .6;          // the barrel's radius; its axis this high above the floor
 const R_OPEN = 24.8, R_BLADE = 28.6;        // the opening wide open (a thin edge of blade still shows); how far the blades reach (under the iris's rim)
 const Z_IRIS = 9, TILT = .045;              // the blades' plane; how much each leans along its edge
@@ -68,6 +72,14 @@ function build() {
   const band2 = new THREE.CylinderGeometry(34.86, 34.86, 5.6, 192, 1, true); band2.rotateX(Math.PI / 2);
   const numbers = new THREE.Mesh(band2, new THREE.MeshStandardMaterial({ map: nums, roughness: .55, metalness: .25, envMapIntensity: .8 })); numbers.position.z = -3.9; ring.add(numbers);
   ring.add(__ribs(72, 35, 1.9, 1.1, .7, 2.6, char));
+  // its glow: a bright band round the ring's front edge and round the lens's front rim (what shows from the front), and a
+  // soft halo round the rim, shown only while lit
+  const glowMat = new THREE.MeshBasicMaterial({ color: P.mint, transparent: true, opacity: 0, toneMapped: false, depthWrite: false });
+  const haloMat = new THREE.MeshBasicMaterial({ color: P.mint, transparent: true, opacity: 0, toneMapped: false, depthWrite: false, side: THREE.DoubleSide });
+  const glow = new THREE.Group(); glow.visible = false; glow.userData.noPick = true;
+  for (const [r, z, w] of [[34.9, 3.9, .55], [35.4, 31.2, .7]]) { const t = new THREE.Mesh(new THREE.TorusGeometry(r, w, 8, 160), glowMat); t.position.z = z; glow.add(t); }
+  const halo = new THREE.Mesh(new THREE.RingGeometry(35.6, 41, 160), haloMat); halo.position.z = 31.3; glow.add(halo);
+  body.add(glow);
   // the focus ring, ribbed rubber
   body.add(named(band(30, 35.2, 4.2, 21, rubber, .9), 'focus-ring'));
   body.add(__ribs(96, 35.4, 12.6, 1.5, .9, 14.6, rubber));
@@ -95,13 +107,15 @@ function build() {
   const list = [];
   for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(__bladeGeometry(R_OPEN), bladeMat); b.name = `blade-${i + 1}`; b.userData.part = 'blades'; b.castShadow = false; blades.add(b); list.push(b); }
   g.add(contact(56, 86, .2));
-  g.userData = { body, ring, blades: list, a: null, anchors: { blades: [-21.9, CY - 12.65, 9.6], ring: [0, CY + 35.2, -3.9] } };
+  g.userData = { body, ring, blades: list, glow, glowMat, haloMat, a: null, lit: -1, anchors: { blades: [-21.9, CY - 12.65, 9.6], ring: [0, CY + 35.2, -3.9], axis: [0, CY, -2] } };
   update(g, {}, { aperture: 0 });
   return g;
 }
 
 function update(g, p, ch) {
-  const u = g.userData, a = Math.max(-.08, Math.min(1.08, ch.aperture ?? 0));
+  const u = g.userData, lit = Math.max(0, Math.min(1, ch.glow ?? 0));
+  if (Math.abs(u.lit - lit) > 1e-3) { u.lit = lit; u.glow.visible = lit > .005; u.glowMat.opacity = .95 * lit; u.haloMat.opacity = .35 * lit; }
+  const a = Math.max(-.08, Math.min(1.08, (ch.aperture ?? 0) + .25 * (ch.breathe ?? 0)));
   if (u.a !== null && Math.abs(u.a - a) < 1e-4) return;
   u.a = a;
   const s = a * 8, r = R_OPEN * Math.pow(2, -s / 2), twist = s * 2.2 * Math.PI / 180, geo = __bladeGeometry(r);

@@ -1,6 +1,6 @@
 # Lessons in the studio: plan
 
-Status: agreed 2026-11-25. **Phase 1 built and checked on 2026-11-26** ("Phase 1 as built", below). Phase 2 waits on the creator's call on the decisions at the end. The spike ([spike/FINDINGS.md](spike/FINDINGS.md)) proved a lesson runs from the studio's own parts, look and take. This plan brings lessons into the app, so the creator iterates on them the way they do on videos: watch, comment in the app, get fixes, watch again.
+Status: agreed 2026-11-25. **Phase 1 built and checked on 2026-11-26** ("Phase 1 as built", below). **Phase 2 built on 2026-11-26:** the ten-step lesson on one stage, with every player feature below; the creator said yes to all six decisions. What it is: [photography/lesson-plan.md](photography/lesson-plan.md). Waiting on the creator: the blur choice (decision 5), judged on the board `aperture-blur-test`. The spike ([spike/FINDINGS.md](spike/FINDINGS.md)) proved a lesson runs from the studio's own parts, look and take. This plan brings lessons into the app, so the creator iterates on them the way they do on videos: watch, comment in the app, get fixes, watch again.
 
 ## Why the order changed
 
@@ -108,7 +108,7 @@ Two additions to the lesson format sit under these:
 - Clips that play on an event (pass, retry, capture) instead of at a time.
 - A channel that a loop and a knob can share, for the breathing blades in step 1.
 
-## Open: the creator's call before phase 2
+## Decided before phase 2 (2026-11-26: yes to all six)
 
 1. **Stops:** full stops from f/1.4 to f/22 everywhere, with f/2 in place of f/1.8. The blueprint drops f/2 and f/4 from step 2 and uses f/1.8 in steps 3 and 7.
 2. **Light meter:** ±4 EV around f/5.6. f/1.4 to f/22 is eight stops, so the blueprint's ±3 doesn't fit.
