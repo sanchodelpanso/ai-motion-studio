@@ -1,5 +1,5 @@
 {
-  "about": "The-tap@ch's own studio (2026-11-23), fitted to its WebGL look: the v3 teardown look draws with NoToneMapping, so the view is Standard; a white sun and the look's sky colour (#fbf7ee) instead of the board studio's warm key and room; exposure 0 once the grade is on (it was +0.2 before the grade). Measured against WebGL frames of the take (mean PSNR 21.7 → 26.1, SSIM .905 → .959 over five moments). The board's own studio (look/blender.json) is unchanged. Bloom: lit materials write an AOV the compositor blurs (finish.bloom.lit); the grade is the look's sat 1.22 / con 1.08. The floor pool is a lighter shade (#ddd6c6) so the paper does not read tan next to the player (fit with the grade on: mean PSNR 27.3, SSIM .966 over five moments). lamps: the parts' point lamps (the gates' lit traces light the board) are Blender point lights keyed per frame; k = watts per candela.",
+  "about": "The-tap@ch's own studio (2026-11-23), fitted to its WebGL look: the v3 teardown look draws with NoToneMapping, so the view is Standard; a white sun and the look's sky colour (#fbf7ee) instead of the board studio's warm key and room; exposure 0 once the grade is on (it was +0.2 before the grade). Measured against WebGL frames of the take (mean PSNR 21.7 \u2192 26.1, SSIM .905 \u2192 .959 over five moments). The board's own studio (look/blender.json) is unchanged. Bloom: lit materials write an AOV the compositor blurs (finish.bloom.lit); the grade is the look's sat 1.22 / con 1.08. The floor pool is a lighter shade (#ddd6c6) so the paper does not read tan next to the player (fit with the grade on: mean PSNR 27.3, SSIM .966 over five moments). lamps: the parts' point lamps (the gates' lit traces light the board) are Blender point lights keyed per frame; k = watts per candela. 2026-11-26: the floor pool is gone with the look's window light (TUNE.gobo 0), so the paper matches every other take.",
   "world": "sunlit",
   "paper": "#ece7dc",
   "pale": "#efe7d8",
@@ -28,17 +28,6 @@
     "strip": 0
   },
   "grain": 0.08,
-  "pool": {
-    "rect": [
-      -160,
-      1900,
-      420,
-      1330
-    ],
-    "soft": 170,
-    "shade": "#ddd6c6",
-    "k": 0.5
-  },
   "emission": 1.5,
   "exposure": {
     "cycles": 0,

@@ -337,7 +337,7 @@ function build(p) {
   return g;
 }
 function pageState(p, ch) {
-  return { title: p.title || '', channel: p.channel || '', bare: Number(p.bare) ? 1 : 0, count: Math.round(ch.count ?? 41), liked: (ch.liked ?? 0) > .5 ? 1 : 0, tone: (ch.tone ?? 0) > 1.5 ? 'right' : (ch.tone ?? 0) > .5 ? 'wrong' : '', next: Math.round((ch.next ?? 0) * 10) / 10, ripple: Math.round(Math.max(0, Math.min(1, ch.ripple ?? 0)) * 20) / 20,
+  return { title: p.title || '', channel: p.channel || '', bare: Number(p.bare) ? 1 : 0, count: Math.round((ch.count ?? 41) * 24) / 24, liked: (ch.liked ?? 0) > .5 ? 1 : 0, tone: (ch.tone ?? 0) > 1.5 ? 'right' : (ch.tone ?? 0) > .5 ? 'wrong' : '', next: Math.round((ch.next ?? 0) * 10) / 10, ripple: Math.round(Math.max(0, Math.min(1, ch.ripple ?? 0)) * 20) / 20,
     other: (ch.other ?? 0) > .5 ? 1 : 0, oLike: Math.round(Math.max(0, Math.min(1, ch.otherLike ?? 0)) * 20) / 20, dead: Math.round(Math.max(0, Math.min(1, ch.dead ?? 0)) * 25) / 25, scroll: Math.round(Math.max(0, ch.scroll ?? 0) * 240) / 240, plainFeed: (ch.plainFeed ?? 0) > .5 ? 1 : 0 };
 }
 // (chapter 5, scene 22) scroll ≥ 0: the feed scrolling up, a video per unit: this page, then the next video below it,
@@ -448,7 +448,23 @@ function __phoneBare(c, w, h, s) {
   // the press, no finger: two rings spreading from the thumb as it fills (the like button pulsing)
   { const rp = Math.max(0, Math.min(1, s.ripple ?? 0)); if (rp > 0 && rp < 1) for (const [k, a] of [[1, 1], [.62, .7]]) { c.save(); c.globalAlpha = (1 - rp) * a; c.strokeStyle = P.signal; c.lineWidth = 1.9 * u; c.beginPath(); c.arc(lx + 7.4 * u, tcy, (5 + rp * 21 * k) * u, 0, Math.PI * 2); c.stroke(); c.restore(); } }
   thumbIcon(c, lx + 3.4 * u, tcy - 4 * u, 8 * u, liked > .5, liked > .5 ? P.signal : white);
-  c.save(); c.font = F(11.6); c.fillStyle = tone; c.textBaseline = 'alphabetic'; c.fillText(String(s.count ?? 41), lx + 12.8 * u, tcy + 4.1 * u); c.restore();
+  // (comment 1118) a count driven over time rolls like an odometer: the digits that change slide up and out as the next
+  // ones slide in from below (down and back when it falls); a whole number draws as it always did
+  { const v = s.count ?? 41, a = Math.floor(v + 1e-6), f = v - a, x0 = lx + 12.8 * u, yb = tcy + 4.1 * u;
+    c.save(); c.font = F(11.6); c.fillStyle = tone; c.textBaseline = 'alphabetic';
+    if (f < .02 || f > .98) c.fillText(String(f > .98 ? a + 1 : a), x0, yb);
+    else {
+      const sa = String(a), sb = String(a + 1); let k = 0;
+      while (k < sa.length && k < sb.length && sa[k] === sb[k]) k++;
+      const pre = sa.slice(0, k), px = x0 + c.measureText(pre).width, lh = 11.3 * u;
+      const wd = Math.max(c.measureText(sa.slice(k)).width, c.measureText(sb.slice(k)).width) + 2 * u;
+      if (pre) c.fillText(pre, x0, yb);
+      /* the window is one digit cell: mid-roll the old digit's lower half over the new one's upper half */
+      c.beginPath(); c.rect(px - 1 * u, yb - 9.5 * u, wd, 11 * u); c.clip();
+      c.fillText(sa.slice(k), px, yb - f * lh);
+      c.fillText(sb.slice(k), px, yb + (1 - f) * lh);
+    }
+    c.restore(); }
   c.fillStyle = 'rgba(255,255,255,.22)'; c.fillRect(lx + lw * .74, y + 3 * u, .3 * u, ah - 6 * u);
   c.save(); c.translate(lx + lw * .74 + 5.4 * u, tcy + .3 * u); c.scale(1, -1); thumbIcon(c, -3 * u, -3.1 * u, 6 * u, false, white); c.restore();
   // the other pills, icons alone, the row running on past the screen's edge
@@ -603,7 +619,7 @@ function __phoneXray(g, u, x, p, ch) {
   const at = sweepAt(x);
   if (u.likeDot && u.dotShadowOff !== on) { u.dotShadowOff = on; u.likeDot.traverse(o => { if (!o.isMesh) return; if (o.userData.cast0 === undefined) o.userData.cast0 = o.castShadow; o.castShadow = on ? false : o.userData.cast0; }); }
   { const lk = on ? eio(Math.min(1, x * 1.6)) : 0;
-    u.likeDot.position.y = BASE.display + 1.6 + 4.5 * lk;
+    u.likeDot.position.y = BASE.display + 1.6 + .6 * lk;   /* (comment 1118 review) 4.5 mm up sat on the pill's top edge from the opening's camera */
   }
   if (!on) { if (u.xrayOn) { __phoneMat(g, u, 1); u.xrayOn = false; } return; }
   if (!u.mat || u.mat.items[0]?.rad === undefined) { u.mat = null; __phoneMat(g, u, .5); __phoneMat(g, u, 1); }

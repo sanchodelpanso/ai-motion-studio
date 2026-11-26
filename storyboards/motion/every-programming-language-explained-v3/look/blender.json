@@ -1,5 +1,5 @@
 {
-  "about": "This board's studio in Blender (scripts/model-trip/blender_take.py reads it), matched to its WebGL look (look/patch.json): cream paper, one warm-white key from the left and behind (TUNE.sunYaw -55, sunPitch 36), the window's light painted on the paper in the world over the memory, processor and gates, a soft bloom on what glows. A take with a turn of its own has its own file beside it (takes/<key>/blender.json).",
+  "about": "This board's studio in Blender (scripts/model-trip/blender_take.py reads it), matched to its WebGL look (look/patch.json). Since 2026-11-26 it is the studio fitted to the player on the-tap@ch (white key from -55/36, the look's sky colour as the room, Standard view, the look's grade sat 1.22 / con 1.08, lit bloom, the parts' point lamps), for every take: the older warm studio (warm room #f3ead9, Khronos PBR Neutral, no grade) rendered the white cards khaki and the paper tan after the opening. No window pool: the look's window light (TUNE.gobo) is off, so the paper is one cream in every scene (creator, 2026-11-26: same colour across all scenes, not more yellow in some).",
   "world": "sunlit",
   "paper": "#ece7dc",
   "pale": "#efe7d8",
@@ -8,10 +8,10 @@
     "pitch": 36,
     "strength": 3,
     "angle": 5,
-    "color": "#fffaf0"
+    "color": "#ffffff"
   },
   "room": {
-    "color": "#f3ead9",
+    "color": "#fbf7ee",
     "strength": 0.55,
     "glossy": 0.9,
     "glossy_color": "#f2ece4"
@@ -28,35 +28,29 @@
     "strip": 0
   },
   "grain": 0.08,
-  "pool": {
-    "rect": [
-      -160,
-      1900,
-      420,
-      1330
-    ],
-    "soft": 170,
-    "shade": "#cfc3b0",
-    "k": 0.5
-  },
   "emission": 1.5,
   "exposure": {
     "cycles": 0,
     "eevee": 0
   },
-  "view": "Khronos PBR Neutral",
+  "view": "Standard",
   "view_look": "None",
   "finish": {
     "bloom": {
       "strength": 0.3,
       "threshold": 1,
-      "size": 0.6
+      "size": 0.6,
+      "lit": true
     },
     "vignette": {
       "strength": 0.25,
       "color": "#8a6a44",
       "size": 1,
       "blur": 0.22
+    },
+    "grade": {
+      "sat": 1.22,
+      "con": 1.08
     }
   },
   "tune": {
@@ -72,5 +66,9 @@
     "vignette": 0.16,
     "glow": 0.3
   },
-  "tune_about": "The look's knobs this studio was matched to (2026-11-19): blender_take.py carries the key's direction and colour as the board has them now, and scales strengths, softness, room, exposure and the finish by how far each knob has moved from these."
+  "tune_about": "The look's knobs this studio was matched to (2026-11-19): blender_take.py carries the key's direction and colour as the board has them now, and scales strengths, softness, room, exposure and the finish by how far each knob has moved from these.",
+  "lamps": {
+    "k": 39.5,
+    "size": 0.3
+  }
 }

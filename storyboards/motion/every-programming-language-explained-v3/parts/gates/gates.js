@@ -20,7 +20,8 @@ const __gDISP = 124;
 const __gNum = (x) => { if (!(x >= -.5)) return { v: -1, m: 0 }; const r = Math.round(x); return Math.abs(x - r) < .004 ? { v: r, m: 0 } : { v: Math.floor(x), m: Math.round((x - Math.floor(x)) * 24) / 24 }; };
 // studio finish (creator, 2026-11-14): a switch at rest is cobalt, the slab charcoal
 const __gON = P.signal, __gONHi = '#ff8a68', __gOFF = P.blue, __gOFFHi = '#4d74e0', __gWIRE = '#8a6450';
-const __gSAGE = P.ink, __gSAGESide = P.board, __gCREAM = '#f1e9d3', __gCREAMSide = '#d9ccad', __gGOLD = '#bf9a55', __gGOLDSide = '#977a45';
+// (2026-11-26) the gates' bodies are neutral white, not cream: under the warm key and the look's saturation #f1e9d3 rendered butter yellow (#eedaa1)
+const __gSAGE = P.ink, __gSAGESide = P.board, __gCREAM = '#efefed', __gCREAMSide = '#cacac6', __gGOLD = '#bf9a55', __gGOLDSide = '#977a45';
 // the slab is the look's black PCB (pcbTop, pcbSide, pcbFingers, pcbParts: one board for every scene, the creator's
 // third ask, 2026-11-14); the lit path's light falls on the glossy black under it (__gSpill)
 const __gGlassM = () => __shared('gGlassM', () => new THREE.MeshStandardMaterial({ color: '#f7fafb', roughness: .04, metalness: 0, transparent: true, opacity: .045, envMapIntensity: .7, depthWrite: false }));
