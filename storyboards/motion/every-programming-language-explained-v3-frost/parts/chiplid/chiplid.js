@@ -5,7 +5,7 @@
 // when lit; the on-switch coral #ec6240 by default, a core glowing inside the dark glass pad).
 // channels: shut 0 → 1 the package comes down from above and settles over what is under it; busy 0 → 1 its busy lamp
 // glows; cores 0 → n how many core lamps are lit (in order; a fraction fades the next one in).
-const __clK = { PKG: '#e9ecef', PKGS: '#cfd4da', /* (frosted try) */ ENG: P.memorySide, ENGD: P.chalkSoft, LAMP: P.ink, LED: P.signal };
+const __clK = { PKG: '#e9ecef', PKGS: '#cfd4da', /* (frosted try) */ ENG: P.memorySide, ENGD: P.chalkSoft, LAMP: '#c9ced5', /* (frosted) a core at rest is a light grey lamp */ LED: P.signal };
 function __clC(v) { return Math.max(0, Math.min(1, v)); }
 function __clE(k) { const t = __clC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function build(p) {
@@ -26,7 +26,7 @@ function build(p) {
     (Array.isArray(p.coreNames) ? p.coreNames : []).slice(0, n).forEach((nm, i) => txt(c, String(nm), W / 2 - (n - 1) * 30 + i * 60, D - 13, 14, { font: 'cond', weight: 800, col: __clK.ENG, align: 'center', base: 'middle', track: .06 }));
   }, { ppu: 4, lit: true, state: { q: 0 } }); top.position.y = H + .25; top.material.depthWrite = false; pkg.add(top); U.top = top; U.H = H;
   // core lamps along the near edge, a busy lamp at the corner
-  const cols = (Array.isArray(p.coreCols) ? p.coreCols : []).map(String);
+  const cols = (Array.isArray(p.coreCols) ? p.coreCols : []).map(String).map(c => /^#2350d6$/i.test(c) ? '#6f8ee0' : c); // (frosted) core 2 a soft blue
   U.lamps = [...Array(n)].map((_, i) => { const m = new THREE.Mesh(__shared('clLamp', () => new ADD.RoundedBoxGeometry(46, 4, 22, 2, 1.5)), mat(__clK.LAMP).clone()); m.position.set(-(n - 1) * 30 + i * 60, H + 2, d / 2 - 46); m.userData.on = cols[i] || P.signal; pkg.add(m);
     // (comment 494) a lit pad is dark glass with a coral core glowing softly inside it, as a switch that is on; never a pad filled with the accent
     const warm = /^#(ff6a3d|ec6240)$/i.test(m.userData.on); // only coral glows (comment 503): a cobalt core lamp is lit cobalt, not a sky-blue glow

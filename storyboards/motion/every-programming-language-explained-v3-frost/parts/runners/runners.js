@@ -10,7 +10,7 @@ function build(p) {
     for (let i = 0; i < cols; i++) for (let k = 0; k < rows; k++) {
       const x = 8 + i * ((cw - 16) / (cols - 1)), y = 22 + k * ((cd - 28) / (rows - 1)), at = (i + r() * 6) / (cols + 6);
       const t = s.go - at;
-      c.fillStyle = t > .18 ? P.ink : t > 0 ? P.signal : '#cfcbc1'; c.beginPath(); c.arc(x, y, 1.9, 0, 7); c.fill();
+      c.fillStyle = t > .18 ? P.ink : t > 0 ? P.signal : '#cbced3'; c.beginPath(); c.arc(x, y, 1.9, 0, 7); c.fill();
       if (t > -.12 && t <= 0) { c.fillStyle = P.signal; c.beginPath(); c.arc(x - 5 - t * 40, y, 1.1, 0, 7); c.fill(); }
     }
   };

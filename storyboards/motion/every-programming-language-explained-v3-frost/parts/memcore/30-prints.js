@@ -14,11 +14,12 @@ function __mMemDraw(c, W, H, s) {
     if (s.act === i) __mFade(c, s.actA, () => __mRowRing(c, X(__mRX0), z, __mRX1 - __mRX0, s.actCol));
     const ad = __mAdr(s.addr, i);
     const fr3 = i === 3 && (s.r3 || 0) > .999;
-    txt(c, __mHEX(i), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: i < prog && !fr3 ? K.LT : __mMix(K.LTS, K.LT, ad.lit), align: 'center', base: 'middle' });
+    // (frosted, the creator's memory picture) the addresses a grey slanted mono, the row at work dark
+    txt(c, __mHEX(i), X(-550), z + 1, 21, { font: 'mono', weight: s.act === i ? 700 : 500, italic: true, col: __mMix(i < prog && !fr3 ? '#5f656d' : K.LTS, K.LT, Math.max(ad.lit, s.act === i ? Math.min(1, s.actA ?? 1) : 0)), align: 'center', base: 'middle' });
     __mAdrRing(c, X(-550), z, ad.ring);
     if (i >= prog || fr3) {
       // a free row: eight quiet squares, pale, with a thin edge
-      c.fillStyle = 'rgba(255,255,255,0.03)'; c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = 1;
+      c.fillStyle = 'rgba(255,255,255,0.5)'; c.strokeStyle = 'rgba(120,130,146,0.16)'; c.lineWidth = 1; /* (frosted) a free row's squares: white on the smoky tray */
       for (let j = 0; j < 8; j++) { c.beginPath(); c.roundRect(X(__mMX(j)) - 10, z - 10, 20, 20, 3); c.fill(); c.stroke(); }
     }
     if (i < 4 && s.done > i && s.act !== i) __mFade(c, s.doneA == null ? __mDONE : s.doneA, () => __mRowRing(c, X(__mRX0), z, __mRX1 - __mRX0));
@@ -57,9 +58,9 @@ function __mLockDraw(c, W, H, s) {
         for (const dz of [-5, 5]) { c.beginPath(); for (let x = X(-636), i = 0; x <= X(-124); x += 9, i++) { const y = z + dz + (i % 2 ? 4 : -4); if (i) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); }
         return;
       }
-      txt(c, __mHEX(a, a > 255 ? 3 : 2), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: K.LT, align: 'center', base: 'middle' });
+      txt(c, __mHEX(a, a > 255 ? 3 : 2), X(-550), z + 1, 21, { font: 'mono', weight: 500, italic: true, col: '#5f656d', align: 'center', base: 'middle' });
       // an empty row: eight quiet squares, as the free rows have them
-      c.fillStyle = 'rgba(255,255,255,0.03)'; c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = 1;
+      c.fillStyle = 'rgba(255,255,255,0.5)'; c.strokeStyle = 'rgba(120,130,146,0.16)'; c.lineWidth = 1; /* (frosted) a free row's squares: white on the smoky tray */
       for (let j = 0; j < 8; j++) { c.beginPath(); c.roundRect(X(__mMX(j)) - 10, z - 10, 20, 20, 3); c.fill(); c.stroke(); }
     });
   });
@@ -79,7 +80,7 @@ function __mDataDraw(c, W, H, s) {
   for (let k = 0; k < 4; k++) {
     const z = 16 + k * __mRP;
     if (s.mark && k === __mLIKES - 12) __mFade(c, s.markA, () => __mRowRing(c, X(__mRX0), z, __mRX1 - __mRX0));
-    txt(c, __mHEX(base + k), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: '#3f454d', align: 'center', base: 'middle' });
+    txt(c, __mHEX(base + k), X(-550), z + 1, 21, { font: 'mono', weight: 500, italic: true, col: '#5f656d', align: 'center', base: 'middle' });
     __mAdrRing(c, X(-550), z, __mAdr(s.addr, base + k).ring);
   }
   // scene 6: the wrong row ringed red, the row it meant ringed green
@@ -176,7 +177,7 @@ function __mStripDraw(base) {
     const tpOf = (r) => r === __mJA ? (s.ha || 0) : r === __mJB ? (s.hb || 0) : 0;
     const lab = (t, y, a, tp) => { if (!(a > .002)) return; c.save(); c.globalAlpha = Math.min(1, a);
       if (tp > .002) { c.save(); c.globalAlpha = Math.min(1, a) * Math.min(1, tp); c.beginPath(); c.roundRect(50 - 35, y - 14.5, 70, 29, 7); c.fillStyle = P.card; c.fill(); c.restore(); }
-      txt(c, t, 50, y + 1, 21, { font: 'mono', weight: 600, col: tp > .002 ? __mMix(__mK.LTS, __mK.INK, Math.min(1, tp)) : __mK.LTS, align: 'center', base: 'middle' }); c.restore(); };
+      txt(c, t, 50, y + 1, 21, { font: 'mono', weight: 500, italic: true, col: tp > .002 ? __mMix(__mK.LTS, __mK.INK, Math.min(1, tp)) : __mK.LTS, align: 'center', base: 'middle' }); c.restore(); };
     c.save(); c.beginPath(); c.rect(0, 0, W, n * R); c.clip();
     for (let k = 0; k < n; k++) { const r = base + k; if (r >= 12 && r < 16) continue; if (r < I || ik < .001) lab(__mHEX(r), k * R + R / 2, 1, tpOf(r)); }
     if (ik >= .001) {
@@ -210,4 +211,4 @@ function __mTailDraw(c, W, H, s) {
 // the two rows inserted, their assembly
 function __mNewDraw(c) { __mNEWW.forEach((w, r) => asmTxt(c, w, 2, r * __mRP + __mRP / 2 + 1, __mWS, { weight: 700, light: true, base: 'middle' })); }
 // a ring printed round a row of the list (scene 8), its colour its state
-function __mRingDraw(c, W, H, s) { if (!s) return; if (s === __mK.RING) { zoneRing(c, 3, 3, W - 6, H - 6, 5); return; } c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 5); c.lineWidth = 3.5; c.strokeStyle = s; c.stroke(); }
+function __mRingDraw(c, W, H, s) { if (!s) return; if (s === __mK.RING) { glowBand(c, 4, 4, W - 8, H - 8, 7, { fill: .2, blur: 3.5 }); return; } /* (frosted) a lit row: a soft orange band */ c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 5); c.lineWidth = 3.5; c.strokeStyle = s; c.stroke(); }

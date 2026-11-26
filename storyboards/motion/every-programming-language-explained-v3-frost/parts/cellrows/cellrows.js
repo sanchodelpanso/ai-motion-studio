@@ -2,7 +2,7 @@
 // eight raised cells (a 1 blue, a 0 black), as the memory's are, filling row by row; an optional name on the paper beside
 // it. rows: the cells, ["10110100", …]; name: the words beside it.
 // fill 0 → n rows filled (a fraction drops the next row's cells in one by one).
-const __crK = { PANE: '#eceef1', PANES: '#cfd4da', ON: '#2c54c6', OFF: '#bfc5cc', INK: '#26282c', SOFT: '#6b6f74' };
+const __crK = { PANE: '#eceef1', PANES: '#cfd4da', ON: '#8fa5dd', OFF: '#f0f2f5', INK: '#26282c', SOFT: '#6b6f74' };
 function __crC(v) { return Math.max(0, Math.min(1, v)); }
 function __crE(k) { const t = __crC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function build(p) {

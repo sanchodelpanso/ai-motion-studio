@@ -8,11 +8,11 @@ function __ltE(k) { const t = __ltC(k); return t < .5 ? 4 * t * t * t : 1 - Math
 function __ltCode(line) {
   const W = 200, H = 60; // (the header's C a size that reads on a phone: 16)
   const draw = (c, cw, chh) => { c.save(); rr(c, 0, 0, cw, chh, 5); c.clip();
-      c.fillStyle = '#e0dacd'; c.fillRect(0, 0, cw, 26); c.fillStyle = '#d8d2c6'; c.fillRect(0, 25, cw, 1);
+      c.fillStyle = '#dadde2'; c.fillRect(0, 0, cw, 26); c.fillStyle = '#d2d5da'; c.fillRect(0, 25, cw, 1);
       logo(c, 'c-logo-2', 8, 4, 18, 18); txt(c, 'C', 33, 13.5, 16, { font: 'cond', weight: 800, col: __ltK.INK, base: 'middle', track: .12 });
       txt(c, line, 12, 43, 16, { font: 'mono', weight: 500, col: __ltK.INK, base: 'middle' }); c.restore();
     c.save(); c.lineWidth = 1; c.strokeStyle = P.batterySide; rr(c, .5, .5, cw - 1, chh - 1, 4.5); c.stroke(); c.restore(); };
-  return card(W, H, draw, { t: 1.2, col: P.paper, side: '#cfc5b2', r: 5, ppu: 8, state: 1 });
+  return card(W, H, draw, { t: 1.2, col: P.paper, side: '#c6c9ce', r: 5, ppu: 8, state: 1 });
 }
 function build(p) {
   const g = new THREE.Group(), U = {}, R = new THREE.Group(); g.add(R); U.root = R;

@@ -14,7 +14,7 @@
 // the tiles light along runtime i's trace and fill its slots; turn 0 → R runtime i's cells fill, a signal runs into its
 // chip, then 42 and the tick; more 0 → M small chip k rises with its runtime, the tiles light on it, it is ticked; off.
 // (creator, 2026-11-19 "don't introduce this new soft yellowish colour") the tiles are the look's card, the tray its paper edge
-const __btK = { TILE: P.card, TILES: P.cardSide, INK: '#26282c', SOFT: '#6f695d', BOARD: '#e9ecef', BOARDS: '#cfd4da', LT: '#2b2e33', ON: '#2c54c6', OFF: '#bfc5cc', /* (frosted try) */ GRN: '#2fbf71', PKG: '#17181b', PKGS: '#0e0f11', LED: '#ff6a3d' };
+const __btK = { TILE: P.card, TILES: P.cardSide, INK: '#26282c', SOFT: '#6f695d', BOARD: '#e9ecef', BOARDS: '#cfd4da', LT: '#2b2e33', ON: '#8fa5dd', OFF: '#f0f2f5', /* (frosted try) */ GRN: '#2fbf71', PKG: '#17181b', PKGS: '#0e0f11', LED: '#ff6a3d' };
 const __btTW = 120, __btTD = 40, __btRW = 400, __btRD = 175, __btMW = 84, __btMD = 40;
 function __btC(v) { return Math.max(0, Math.min(1, v)); }
 function __btW(v, a, b) { return __btC((v - a) / (b - a)); }
@@ -106,7 +106,7 @@ function build(p) {
       words.forEach((wd, j) => { const a = Math.max(0, Math.min(1, (s.r || 0) * 4 - j)); c.globalAlpha = .25 + .75 * a; txt(c, wd, 14, 66 + j * 24, 17, { font: 'mono', weight: 600, max: 150, col: a > .5 ? __btK.LT : '#6c7178', base: 'middle' }); c.globalAlpha = 1; });
       c.strokeStyle = '#9aa0a8'; c.fillStyle = '#9aa0a8'; c.lineWidth = 2; c.beginPath(); c.moveTo(170, 96); c.lineTo(188, 96); c.stroke(); c.beginPath(); c.moveTo(196, 96); c.lineTo(187, 90); c.lineTo(187, 102); c.fill();
       const f = s.f || 0; asm.forEach((ln, j) => { const a = Math.max(0, Math.min(1, f * 3 - j)); if (a <= 0) return; c.save(); c.beginPath(); c.rect(202, 66 + j * 27 - 13, 186 * a, 26); c.clip(); asmTxt(c, ln, 206, 66 + j * 27, 18, { weight: 600, light: true, base: 'middle', max: 180 }); c.restore(); });
-      if ((s.v || 0) > .01) { c.globalAlpha = s.v; txt(c, 'RUNS', 206, 150, 13, { font: 'cond', weight: 800, col: '#9aa0a8', base: 'middle', track: .2 }); c.fillStyle = __btK.LT; rr(c, 250, 137, 60, 26, 5); c.fill(); txt(c, '42', 280, 151, 19, { font: 'mono', weight: 700, col: __btK.INK, align: 'center', base: 'middle' });
+      if ((s.v || 0) > .01) { c.globalAlpha = s.v; txt(c, 'RUNS', 206, 150, 13, { font: 'cond', weight: 800, col: '#9aa0a8', base: 'middle', track: .2 }); c.fillStyle = '#ffdcc2'; rr(c, 250, 137, 60, 26, 5); c.fill(); /* (frosted) the result on a peach tape, not a black pill */ txt(c, '42', 280, 151, 19, { font: 'mono', weight: 700, col: __btK.INK, align: 'center', base: 'middle' });
         c.strokeStyle = __btK.GRN; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(324, 150); c.lineTo(332, 158); c.lineTo(348, 140); c.stroke(); c.globalAlpha = 1; }
       if ((s.dim || 0) > .01) { c.fillStyle = `rgba(14,15,17,${.72 * s.dim})`; c.fillRect(0, 0, W, D); }
     }, { ppu: 8, lit: false, state: {} }); face.position.y = 10.1; face.material.depthWrite = false; o.add(face);

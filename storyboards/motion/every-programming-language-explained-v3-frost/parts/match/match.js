@@ -10,7 +10,7 @@ function build(p) {
     [['FROM C', 0], ['FROM C++', 1]].forEach(([tag, i]) => {
       const x = x0 + (i ? 1 : -1) * (1 - k) * 46, y = 16 + i * 28;
       txt(c, tag, x - 4, y + 7, 6.4, { font: 'cond', weight: 800, col: P.inkSoft, align: 'right', track: .08 });
-      for (let b = 0; b < 8; b++) { c.fillStyle = bits[b] === '1' ? col : '#dcd9d1'; rr(c, x + b * (cell + gap), y, cell, cell, 1); c.fill(); }
+      for (let b = 0; b < 8; b++) { c.fillStyle = bits[b] === '1' ? col : '#d9dce1'; rr(c, x + b * (cell + gap), y, cell, cell, 1); c.fill(); }
     });
     // you think in objects: a small VIDEO card in the right of the strip, a leader to FROM C++; the chip never finds out: it goes to a dashed outline
     if (s.obj > 0) { c.globalAlpha = s.obj; const gx = cw - 34, gy = 12; c.setLineDash(s.ghost ? [2, 1.6] : []); c.strokeStyle = s.ghost ? P.inkFaint : P.ink; c.lineWidth = .7; rr(c, gx, gy, 28, 34, 2); c.stroke(); c.setLineDash([]);

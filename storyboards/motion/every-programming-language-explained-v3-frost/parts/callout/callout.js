@@ -59,8 +59,8 @@ function build(p) {
         c.save(); c.globalAlpha = a; const yy = cd / 2 + (i - mI) * LHn;
         if (CELLS) for (let j = 0; j < 8; j++) { const cx = x + j * (CS + CG), on = ln[j] === '1', L = s && s.lit || 0;
           // (comment 1102) grey mutes the cells too: a dimmed tag's bits recede with its words
-          c.fillStyle = L > .5 ? (grey ? (on ? '#aab6d6' : '#c9c4b8') : (on ? '#2c54c6' : P.ink)) : 'rgba(255,255,255,.55)'; rr(c, cx, yy - CS / 2, CS, CS, CS * .18); c.fill();
-          c.strokeStyle = L > .5 ? 'rgba(20,22,26,.55)' : 'rgba(38,40,44,.45)'; c.lineWidth = .5; rr(c, cx + .25, yy - CS / 2 + .25, CS - .5, CS - .5, CS * .18); c.stroke(); }
+          c.fillStyle = L > .5 ? (grey ? (on ? '#c3cdea' : '#e3e6ea') : (on ? P.blue : '#eef0f3')) /* (frosted) a 1 periwinkle, a 0 a white tile, as the memory's */ : 'rgba(255,255,255,.55)'; rr(c, cx, yy - CS / 2, CS, CS, CS * .18); c.fill();
+          c.strokeStyle = L > .5 ? 'rgba(70,84,110,.34)' : 'rgba(38,40,44,.3)'; c.lineWidth = .5; rr(c, cx + .25, yy - CS / 2 + .25, CS - .5, CS - .5, CS * .18); c.stroke(); }
         else if (code && !grey && /^(LOAD|STORE|ADD|SUB|JUMP|MOV)\b/.test(ln)) asmTxt(c, ln, x, yy + T1 * .04, T1, { weight: WT, base: 'middle' });   // (creator 975)
         else txt(c, ln, x, yy + T1 * .04, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02 });
         c.restore(); });

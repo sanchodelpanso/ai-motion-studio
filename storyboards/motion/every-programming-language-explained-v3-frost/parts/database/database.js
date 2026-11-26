@@ -26,7 +26,7 @@ function build(p) {
     const hop = s.hops;
     if (hop > 0) { c.strokeStyle = P.signal; c.lineWidth = 1.4; c.beginPath(); c.moveTo(tx, 14); if (hop > 1) c.lineTo(lv[1][1][0], 30); if (hop > 2) c.lineTo(lv[2][path[2]][0], 46); c.stroke(); }
     lv.forEach((l, li) => l.forEach(([x, y], i) => node(x, y, hop > li && ((li === 0) || (li === 1 && i === 1) || (li === 2 && i === 2)))));
-    c.fillStyle = '#e3ded2'; c.fillRect(4, 56, cw - 8, .6);
+    c.fillStyle = '#dee1e6'; c.fillRect(4, 56, cw - 8, .6);
     // the table
     const ty = 64, rh = 18;
     txt(c, 'VIDEOS', 6, ty, 6, { font: 'cond', weight: 800, col: P.inkSoft, track: .1 }); txt(c, 'LIKES', cw - 8, ty, 6, { font: 'cond', weight: 800, col: P.inkSoft, align: 'right', track: .1 });
@@ -36,7 +36,7 @@ function build(p) {
       if (s.sweep > 0 && !s.dropA && Math.floor(s.sweep * 40 % VIDS.length) === i) { c.fillStyle = P.signalSoft; c.fillRect(4, y, cw - 8, rh - 2); }
       if (mine && hop >= 3) { c.fillStyle = P.signalSoft; c.fillRect(4, y, cw - 8, rh - 2); }
       // the thumbnail: this video's is the opening frame, a phone on graph paper
-      c.fillStyle = mine ? '#f1ede3' : ['#3d4a5c', '#8a5a44', '#4b6b4a', '', '#5b4a7a', '#7a6a3a', '#3a6a7a'][i]; c.fillRect(8, y + 1, 28, 14);
+      c.fillStyle = mine ? '#edf0f5' : ['#3d4a5c', '#8a5a44', '#4b6b4a', '', '#5b4a7a', '#7a6a3a', '#3a6a7a'][i]; c.fillRect(8, y + 1, 28, 14);
       if (mine) { c.strokeStyle = P.paperEdge; c.lineWidth = .2; for (let x = 8; x < 36; x += 3) { c.beginPath(); c.moveTo(x, y + 1); c.lineTo(x, y + 15); c.stroke(); } c.save(); c.translate(22, y + 8); c.rotate(-.5); c.fillStyle = '#0f0f0f'; rr(c, -3, -5, 6, 10, 1.2); c.fill(); c.restore(); }
       txt(c, title, 40, y + 10.5, 6.4, { font: 'sans', weight: mine ? 700 : 500, col: P.ink, max: cw - 90 });
       const count = mine ? String(s.likes) : n;

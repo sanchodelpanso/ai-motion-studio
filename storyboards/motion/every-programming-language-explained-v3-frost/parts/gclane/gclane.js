@@ -75,8 +75,8 @@ function __glRoute(c, W, H, s, p) {
     c.save(); c.globalAlpha = a;
     if (i) { c.strokeStyle = __glK.SOFT; c.fillStyle = __glK.SOFT; c.lineWidth = 2; c.beginPath(); c.moveTo(x - gap + 4, (yT + yB) / 2); c.lineTo(x - 8, (yT + yB) / 2); c.stroke(); c.beginPath(); c.moveTo(x - 3, (yT + yB) / 2); c.lineTo(x - 10, (yT + yB) / 2 - 5); c.lineTo(x - 10, (yT + yB) / 2 + 5); c.fill(); }
     if (hot) { c.setLineDash([5, 4]); c.strokeStyle = '#7d838b'; c.lineWidth = 2; c.beginPath(); c.roundRect(x, yT, bw, yB - yT, 6); c.stroke(); c.setLineDash([]); c.fillStyle = 'rgba(141,146,153,.25)'; c.beginPath(); c.roundRect(x, yT, bw, yB - yT, 6); c.fill(); }
-    else { c.fillStyle = t === 'CHIP' ? P.ink : /REFUSED/.test(t) ? __glK.BAD : __glK.BOX; c.beginPath(); c.roundRect(x, yT, bw, yB - yT, 6); c.fill(); }
-    txt(c, t, x + bw / 2, (yT + yB) / 2 + 1, 15, { font: 'cond', weight: 800, col: t === 'CHIP' ? '#f2efe8' : hot ? '#5d636b' : /REFUSED/.test(t) ? P.wrong : __glK.INK, align: 'center', base: 'middle', track: .06, max: bw - 10 });
+    else { c.fillStyle = t === 'CHIP' ? '#7d848d' : /REFUSED/.test(t) ? __glK.BAD : __glK.BOX; c.beginPath(); c.roundRect(x, yT, bw, yB - yT, 6); c.fill(); }
+    txt(c, t, x + bw / 2, (yT + yB) / 2 + 1, 15, { font: 'cond', weight: 800, col: t === 'CHIP' ? '#eff2f7' : hot ? '#5d636b' : /REFUSED/.test(t) ? P.wrong : __glK.INK, align: 'center', base: 'middle', track: .06, max: bw - 10 });
     c.restore(); });
   mk.forEach(([t, tone], i) => { const a = __glC(m - i); if (a <= 0) return; const y = mk.length > 1 ? yT + 4 + i * ((yB - yT - 8) / (mk.length - 1)) : (yT + yB) / 2, good = tone !== 'bad', col = good ? '#2f9e62' : P.wrong;
     c.save(); c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = 3.2; c.lineCap = 'round'; c.beginPath();

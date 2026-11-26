@@ -8,14 +8,14 @@ function build(p) {
   const W = 150, D = 86, g = new THREE.Group();
   const draw = (c, cw, cd, s) => {
     c.fillStyle = P.card; rr(c, 0, 0, cw, cd, 3); c.fill();
-    c.fillStyle = '#e3ded2'; c.fillRect(cw / 2 - .3, 6, .6, cd - 12);
+    c.fillStyle = '#dee1e6'; c.fillRect(cw / 2 - .3, 6, .6, cd - 12);
     txt(c, word, cw / 2, 12, 8, { font: 'mono', weight: 500, col: P.ink, align: 'center' });
     [[L, 0], [R, cw / 2]].forEach(([[lg, cap, bits], x0], col) => {
       logo(c, lg, x0 + 10, 17, cw / 2 - 20, 18);
       txt(c, cap, x0 + cw / 4, 44, 5.4, { font: 'cond', weight: 800, col: P.inkSoft, align: 'center', track: .08 });
-      for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? P.ink : '#dcd9d1'; rr(c, x0 + cw / 4 - 30 + k * 7.6, 52, 6, 6, .8); c.fill(); }
+      for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? P.ink : '#d9dce1'; rr(c, x0 + cw / 4 - 30 + k * 7.6, 52, 6, 6, .8); c.fill(); }
     });
-    if (s.ok) { [[L, 0], [R, cw / 2]].forEach(([[, , ], x0], col) => { const bits = col ? R[2] : L[2]; for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? P.right : '#dcd9d1'; rr(c, x0 + cw / 4 - 30 + k * 7.6, 52, 6, 6, .8); c.fill(); } txt(c, '42', x0 + cw / 4, 78, 9, { font: 'sans', weight: 800, col: P.right, align: 'center' }); }); }
+    if (s.ok) { [[L, 0], [R, cw / 2]].forEach(([[, , ], x0], col) => { const bits = col ? R[2] : L[2]; for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? P.right : '#d9dce1'; rr(c, x0 + cw / 4 - 30 + k * 7.6, 52, 6, 6, .8); c.fill(); } txt(c, '42', x0 + cw / 4, 78, 9, { font: 'sans', weight: 800, col: P.right, align: 'center' }); }); }
     if (s.slide > 0 && !s.ok) {
       const x = cw / 4 + s.slide * cw / 2, bits = L[2];
       for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? (s.noise ? P.wrong : P.signal) : P.paper; rr(c, x - 30 + k * 7.6, 66, 6, 6, .8); c.fill(); }

@@ -38,7 +38,7 @@ function __tRing(w, l, y, col, rr) {
   for (let i = 0; i < 4; i++) g.add(rod(C[i], C[(i + 1) % 4], rr ?? .6, col));
   return g;
 }
-// (review 473) a held highlight: the thin light outline (K.RING #efece4, about 1.4 px), unlit, fitted to the top edge it
+// (review 473) a held highlight: the thin light outline (K.RING #eceff4, about 1.4 px), unlit, fitted to the top edge it
 // rings (no overshoot onto the floor above); coral is only the like's own climb, while it passes through a floor
 function __tRingLite(w, l, y) {
   const g = new THREE.Group(), x = w / 2 + .3, z = l / 2 + .3, C = [[-x, y, -z], [x, y, -z], [x, y, z], [-x, y, z]];
@@ -142,11 +142,11 @@ function build(p) {
   // the GPU: a tall slate-blue tower at the far end, a column of vents and its name standing on its face
   const gpu = new THREE.Group(); gpu.position.set(0, 4, -114); g.add(gpu);
   const gb = new THREE.Group(); gpu.add(gb);
-  { const gbody = rbox(46, 92, 26, '#5b6b80', { r: 2, bevel: .6, side: '#56667b' }); gb.add(gbody); U.gpuMats = (Array.isArray(gbody.material) ? gbody.material : [gbody.material]).map(m => { const c = m.clone(); return c; }); gbody.material = Array.isArray(gbody.material) ? U.gpuMats : U.gpuMats[0]; U.gpuBase = U.gpuMats.map(m => m.color.clone()); }
+  { const gbody = rbox(46, 92, 26, '#b9c6ea', { r: 2, bevel: .6, side: '#a9b8e2' }) /* (frosted) the GPU tower periwinkle at rest too, not navy */; gb.add(gbody); U.gpuMats = (Array.isArray(gbody.material) ? gbody.material : [gbody.material]).map(m => { const c = m.clone(); return c; }); gbody.material = Array.isArray(gbody.material) ? U.gpuMats : U.gpuMats[0]; U.gpuBase = U.gpuMats.map(m => m.color.clone()); }
   U.gpuLamp = new THREE.PointLight('#9fc4ff', 0, 160, 2); U.gpuLamp.castShadow = false; U.gpuLamp.position.set(40, 60, 0); gb.add(U.gpuLamp);
   // (review 461) one opaque satin slate-blue body, its vents running its full height
-  for (let i = 0; i < 8; i++) { const v = box(.6, 6, 14, '#3c4654'); v.position.set(23.1, 9 + i * 10.4, -3); gb.add(v); }
-  const gn = __tFace(14, 60, (c, w, h) => { c.save(); c.translate(w / 2, h / 2); c.rotate(-Math.PI / 2); txt(c, 'GPU', 0, .4, 9, { font: 'cond', weight: 800, col: '#efe8d4', align: 'center', base: 'middle', track: .14 }); c.restore(); });
+  for (let i = 0; i < 8; i++) { const v = box(.6, 6, 14, '#8496c8'); v.position.set(23.1, 9 + i * 10.4, -3); gb.add(v); }
+  const gn = __tFace(14, 60, (c, w, h) => { c.save(); c.translate(w / 2, h / 2); c.rotate(-Math.PI / 2); txt(c, 'GPU', 0, .4, 9, { font: 'cond', weight: 800, col: '#2b3a66', align: 'center', base: 'middle', track: .14 }); c.restore(); });
   gn.position.set(23.15, 48, 7.5); gb.add(gn);
   __tSlot(U, gb, 23, 88, -3, 16, 5, 9);
   U.gpu = gb;

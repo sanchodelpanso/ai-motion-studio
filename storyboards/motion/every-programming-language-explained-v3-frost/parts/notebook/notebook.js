@@ -1,7 +1,7 @@
 // A notebook cell (2026-11-16 rebuild, chapter 9): a white cell on the paper, In [1]: and three lines of Python typed,
 // a run mark; run draws its output under it: a bar chart of likes per video, bars growing one after another.
 // params: lines, bars (heights 0–1), labels. channels: on 0 → 1; type 0 → n lines typed; run 0 → 1 the chart draws.
-const __nbK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, BAR: '#3b5ba5', GRID: P.paper };
+const __nbK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, BAR: P.blue, GRID: P.paper };
 function __nbC(v) { return Math.max(0, Math.min(1, v)); }
 function build(p) {
   const g = new THREE.Group(), U = {}, lines = Array.isArray(p.lines) && p.lines.length ? p.lines.map(String) : ['import pandas as pd', 'likes = pd.read_csv("likes.csv")', 'likes.groupby("video").size().plot()'];

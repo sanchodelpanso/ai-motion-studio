@@ -11,7 +11,7 @@
 // (2026-11-16, review of chapter 7) sig, like, slip: number channels, each whole run one trip along the line: a teal
 // signal from the rack's end to the far end, the like's orange dot from the far end back, the page's script on a slip
 // (slipText) from the rack's end to the far end. ship carries one strip of eight cells to the phone.
-const __jbK = { CARD: P.paperHi, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, WARM: P.signalSoft, ON: P.blue, OFF: '#bfc5cc', TILE: P.paper, TILES: '#cfc6b2', WIN: P.crease, BAR: P.paper, DOT: P.chalkSoft, GRN: P.right };
+const __jbK = { CARD: P.paperHi, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, WARM: P.signalSoft, ON: P.blue, OFF: '#bfc5cc', TILE: P.paper, TILES: '#c6c9ce', WIN: P.crease, BAR: P.paper, DOT: P.chalkSoft, GRN: P.right };
 const __jbW = 420, __jbD = 250, __jbCODE = ['button.onclick = like;', 'window.onscroll = draw;', 'function draw() { … }'], __jbHOT = 2;
 function __jbC(v) { return Math.max(0, Math.min(1, v)); }
 function __jbWn(v, a, b) { return __jbC((v - a) / (b - a)); }
@@ -51,7 +51,7 @@ function __jbDraw(c, W, H, s) {
     if (s.hot > .6) { c.save(); c.globalAlpha = __jbWn(s.hot, .6, .8); c.fillStyle = __jbK.ORA; rr(c, ex + ew - 36, y - 30, 34, 15, 4); c.fill(); txt(c, 'HOT', ex + ew - 19, y - 22, 10, { font: 'cond', weight: 800, col: P.crease, align: 'center', base: 'middle', track: .1 }); c.restore(); } }
   // the gauge: a half dial, its needle from slow to fast
   const gx = ex + ew - 46, gy = H - 22, r = 34;
-  c.save(); c.lineWidth = 6; c.lineCap = 'round'; c.strokeStyle = '#dcd6ca'; c.beginPath(); c.arc(gx, gy, r, Math.PI, 0); c.stroke();
+  c.save(); c.lineWidth = 6; c.lineCap = 'round'; c.strokeStyle = '#d6d9de'; c.beginPath(); c.arc(gx, gy, r, Math.PI, 0); c.stroke();
   c.strokeStyle = __jbK.GRN; c.beginPath(); c.arc(gx, gy, r, -Math.PI * .28, 0); c.stroke();
   const ang = Math.PI + Math.PI * (.12 + .78 * __jbE(s.stamp || 0)); c.strokeStyle = __jbK.INK; c.lineWidth = 3; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + Math.cos(ang) * (r - 6), gy + Math.sin(ang) * (r - 6)); c.stroke();
   c.fillStyle = __jbK.INK; c.beginPath(); c.arc(gx, gy, 4, 0, 7); c.fill(); c.restore();

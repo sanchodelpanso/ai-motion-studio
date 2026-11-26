@@ -4,7 +4,7 @@
 // runner takes the next card); later a REPLY card (the server's answer) joins the end of the queue.
 // on 0 → 1 the loop and the queue come up; take 0 → 4 how many cards the runner has taken (the front one moves into the
 // loop and is gone, the queue moves up); back 0 → 1 the REPLY card joins.
-const __jqK = { CARD: '#f6f2e8', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6b6f74', LED: '#ff6a3d', TRACK: '#3a3d42' };
+const __jqK = { CARD: '#f2f5fa', SIDE: '#d5d8dd', INK: '#26282c', SOFT: '#6b6f74', LED: '#ff6a3d', TRACK: '#3a3d42' };
 const __jqTASKS = ['SCROLL', 'TAP', 'SCROLL', 'REPLY'], __jqCW = 66, __jqCD = 30, __jqGAP = 12, __jqLX = -70, __jqR = 30;
 function __jqC(v) { return Math.max(0, Math.min(1, v)); }
 function __jqE(k) { const t = __jqC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

@@ -44,7 +44,8 @@ function __mCell() { return __shared('mcell', () => rbox(22, 5, 22, __mK.OFF, { 
 // a row being read or written: a frame round its address and cells, clear of the cells and of the rail
 function __mRowRing(c, x, z, w, col) {
   // the highlight (no colour given) a thin light outline (zoneRing); a state's colour (right, wrong) a ring of its own
-  if (!col || col === __mK.RING) { zoneRing(c, x, z - 16, w, 32, 5); return; }
+  // (frosted, the creator's memory picture) the lit row lies in a soft orange band that glows
+  if (!col || col === __mK.RING) { glowBand(c, x, z - 15, w, 30, 8, { fill: .2 }); return; }
   c.beginPath(); c.roundRect(x, z - 16, w, 32, 5); c.lineWidth = 3; c.strokeStyle = col; c.stroke();
 }
 // a print facing the camera's side (+z), its top up: names on the front faces of parts

@@ -4,7 +4,7 @@
 // JavaScript and Java below, #1 MOST POPULAR in front.
 // run 0 → 1 the race (C done within its first tenth, Python at 2% by the end); num 0 → 1 the numeral; podium 0 → 1 the
 // steps rise one after another, the logos and the line come in.
-const __prK = { TRACK: P.ink, TRACKS: P.board, C: P.right, PY: P.wrong, INK: P.ink, SOFT: P.inkSoft, RED: P.wrong, STEP: P.paper, STEPS: '#cfc6b2' };
+const __prK = { TRACK: '#d3d7dd', TRACKS: '#c3c8cf', /* (frosted) light tracks */ C: P.right, PY: P.wrong, INK: P.ink, SOFT: P.inkSoft, RED: P.wrong, STEP: P.paper, STEPS: '#c6c9ce' };
 const __prL = 420;
 function __prC(v) { return Math.max(0, Math.min(1, v)); }
 function __prWn(v, a, b) { return __prC((v - a) / (b - a)); }

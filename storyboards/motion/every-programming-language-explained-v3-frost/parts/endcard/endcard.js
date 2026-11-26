@@ -17,7 +17,7 @@ function __ecDraw(c, w, h, s) {
   const line = (t, y, size, col, wt) => { c.font = F(size, wt); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(t, w / 2, y); };
   line('Thanks', 40 * u, 9.6, white); line('for watching', 51 * u, 9.6, white);
   // the channel: its avatar (the channel's own logo, round, creator 2026-11-24) and name
-  { const ax = w / 2, ay = 70 * u; c.save(); c.beginPath(); c.arc(ax, ay, 5 * u, 0, Math.PI * 2); c.clip(); c.fillStyle = '#e9e6df'; c.fillRect(ax - 5 * u, ay - 5 * u, 10 * u, 10 * u); logo(c, 'visuplain-logo', ax - 5 * u, ay - 5 * u, 10 * u, 10 * u); /* the whole logo inside the circle (creator: 'logo should fit in circle') */ c.restore(); }
+  { const ax = w / 2, ay = 70 * u; c.save(); c.beginPath(); c.arc(ax, ay, 5 * u, 0, Math.PI * 2); c.clip(); c.fillStyle = '#e6e9ee'; c.fillRect(ax - 5 * u, ay - 5 * u, 10 * u, 10 * u); logo(c, 'visuplain-logo', ax - 5 * u, ay - 5 * u, 10 * u, 10 * u); /* the whole logo inside the circle (creator: 'logo should fit in circle') */ c.restore(); }
   line('VisuPlain', 83 * u, 4.6, soft, 600);
   // the like pill, filled: the like this video followed
   const ph = 13 * u, py = 92 * u, lw = 32 * u, lx = w / 2 - lw / 2, tcy = py + ph / 2;

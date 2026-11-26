@@ -6,7 +6,7 @@
 // core to the row). Left of them the result, in red: two like dots, one gone grey, TAPS 2 · LIKES +1.
 // on 0 → 1 the cores slide in from the left (1 → 0 out again the same way); tint 0 → 1 each core's colour comes up;
 // read, add, write 0 → 1 the three steps; lost 0 → 1 the result.
-const __c2K = { ORA: '#ff7a2f', BLU: '#3d7bff', LT: '#e6e8ec', GRN: '#2fbf71', RED: '#e0343f', TAPE: '#2a2c30', PAPER: '#e0dfdb', LED: '#ff6a3d', INK: '#26282c', GREY: '#9a9ea4' };
+const __c2K = { ORA: '#ff7a2f', BLU: '#6f8ee0', LT: '#3f454d', /* (frosted) dark type on the white desk, a soft blue for core 2 */ GRN: '#2fbf71', RED: '#e0343f', TAPE: '#d3d7dd', PAPER: '#f4f5f7', LED: '#ff6a3d', INK: '#26282c', GREY: '#9a9ea4' };
 const __c2W = 150, __c2D = 96, __c2Z = [-68, 68];
 function __c2C(v) { return Math.max(0, Math.min(1, v)); }
 function __c2Wn(v, a, b) { return __c2C((v - a) / (b - a)); }
@@ -31,7 +31,7 @@ function __c2Top(name, col) {
 function __c2Result(c, W, H, s) {
   s = s || {}; const k = s.lost || 0; if (k <= .01) return;
   c.save(); c.globalAlpha = __c2C(k * 2);
-  const dot = (x, y, grey) => { c.beginPath(); c.arc(x, y, 11, 0, 7); c.fillStyle = '#fbf7ef'; c.fill(); c.beginPath(); c.arc(x, y, 8, 0, 7); c.fillStyle = grey > 0 ? __c2Mix(__c2K.LED, __c2K.GREY, grey) : __c2K.LED; c.fill(); };
+  const dot = (x, y, grey) => { c.beginPath(); c.arc(x, y, 11, 0, 7); c.fillStyle = '#f7faff'; c.fill(); c.beginPath(); c.arc(x, y, 8, 0, 7); c.fillStyle = grey > 0 ? __c2Mix(__c2K.LED, __c2K.GREY, grey) : __c2K.LED; c.fill(); };
   dot(W / 2 - 18, 22, 0); dot(W / 2 + 18, 22, __c2Wn(k, .3, .8));
   txt(c, 'TAPS 2', W / 2, 58, 17, { font: 'cond', weight: 800, col: __c2K.RED, align: 'center', base: 'middle', track: .08 });
   txt(c, 'LIKES +1', W / 2, 82, 17, { font: 'cond', weight: 800, col: __c2K.RED, align: 'center', base: 'middle', track: .08 });

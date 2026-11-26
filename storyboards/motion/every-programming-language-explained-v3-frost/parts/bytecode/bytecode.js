@@ -7,7 +7,7 @@
 // their places (the second a little after); wire 0 → 1 the traces draw out; ride 0 → 1 a signal runs along both traces and
 // the tiles land in each runtime's slots; turn 0 → 1 each runtime's cells fill (its own chip's pattern), then 42 and its
 // tick, green.
-const __bcK = { LT: P.memoryInk, LTS: P.core, LED: P.signal, GRN: P.right, PAPER: '#e0dfdb', TAPE: P.ink, ON: P.blue, OFF: '#bfc5cc', TILE: P.paper, TILES: '#cfc6b2', INK: P.ink };
+const __bcK = { LT: P.memoryInk, LTS: P.core, LED: P.signal, GRN: P.right, PAPER: '#f4f5f7', TAPE: '#d3d7dd', ON: P.blue, OFF: '#bfc5cc', TILE: P.paper, TILES: '#c6c9ce', INK: P.ink };
 const __bcWORDS = ['iload', 'iadd', 'istore'];
 const __bcRW = 260, __bcRD = 150, __bcPW = 236, __bcPD = 130;
 // each runtime's chip: its name and its cells for the same tiles

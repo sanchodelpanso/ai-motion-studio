@@ -26,7 +26,9 @@ function build(p) {
     // (comment 535) the label style: a thin dark rule round the warm off-white slip
     // (comment 584) standing flat to the screen, its print carries its own cream face (unlit, as every label's)
     if (Number(p.face) > 0) { c.fillStyle = P.card; c.beginPath(); c.roundRect(0, 0, cw, cd, 5); c.fill(); }
-    c.strokeStyle = P.ink; c.lineWidth = 1.2; c.beginPath(); c.roundRect(1.2, 1.2, cw - 2.4, cd - 2.4, 5); c.stroke();
+    // (frosted, the creator's picture: the Pointer card) its edge an orange line that glows; red when the pointer does harm
+    if (hk > .5) { c.strokeStyle = P.wrong; c.lineWidth = 1.4; c.beginPath(); c.roundRect(1.4, 1.4, cw - 2.8, cd - 2.8, 5); c.stroke(); }
+    else glowBand(c, 2.2, 2.2, cw - 4.4, cd - 4.4, 4.5, { fill: 0, line: 1.5, blur: 3.2 });
     // the address in the slip's middle, nudged down when POINTER stands above it
     const ay = cd * (.56 + .1 * pt);
     if (pt > .01) { c.save(); c.globalAlpha = Math.min(1, pt); txt(c, 'POINTER', cw / 2, cd * .27, cd * .17, { font: 'cond', weight: 700, col: mixc(P.inkSoft, P.wrong, hk), align: 'center', base: 'middle', track: .14 }); c.restore(); }

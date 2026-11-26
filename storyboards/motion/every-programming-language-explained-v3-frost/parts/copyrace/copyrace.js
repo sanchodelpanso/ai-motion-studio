@@ -9,22 +9,22 @@ const __cpK = { INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, GRN: P.right, SLIP: 
 const __cpN = 14, __cpX0 = -60, __cpX1 = -230;
 function __cpC(v) { return Math.max(0, Math.min(1, v)); }
 function __cpE(k) { const t = __cpC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-function __cpThumb(c, W, H) { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2c3e66'); g.addColorStop(1, '#1b2338'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.fillStyle = P.signal; c.beginPath(); c.arc(W * .3, H * .45, H * .16, 0, 7); c.fill(); c.fillStyle = P.memoryInk; c.fillRect(W * .5, H * .3, W * .36, H * .1); c.fillRect(W * .5, H * .5, W * .26, H * .08); }
+function __cpThumb(c, W, H) { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#a9b9e4'); g.addColorStop(1, '#8fa5dd'); /* (frosted) the photo a periwinkle slab, not navy */ c.fillStyle = g; c.fillRect(0, 0, W, H); c.fillStyle = P.signal; c.beginPath(); c.arc(W * .3, H * .45, H * .16, 0, 7); c.fill(); c.fillStyle = P.memoryInk; c.fillRect(W * .5, H * .3, W * .36, H * .1); c.fillRect(W * .5, H * .5, W * .26, H * .08); }
 // (review 482) each lane's line of code on a small code card as every card of the chapter draws it (srccard): warm
 // off-white, a thin dark rule, a header band with the C logo and "C", the line in DM Mono
 function __cpCode(line) {
   const W = 200, H = 60; // (the header's C a size that reads on a phone: 16)
   const draw = (c, cw, chh) => { c.save(); rr(c, 0, 0, cw, chh, 5); c.clip();
-      c.fillStyle = '#e0dacd'; c.fillRect(0, 0, cw, 26); c.fillStyle = '#d8d2c6'; c.fillRect(0, 25, cw, 1);
+      c.fillStyle = '#dadde2'; c.fillRect(0, 0, cw, 26); c.fillStyle = '#d2d5da'; c.fillRect(0, 25, cw, 1);
       logo(c, 'c-logo-2', 8, 4, 18, 18); txt(c, 'C', 33, 13.5, 16, { font: 'cond', weight: 800, col: __cpK.INK, base: 'middle', track: .12 });
       txt(c, line, 12, 43, 16, { font: 'mono', weight: 500, col: __cpK.INK, base: 'middle' }); c.restore();
     /* (creator, comment 956) no outline on a card lying on the paper */ };
-  return card(W, H, draw, { t: 1.2, col: P.paper, side: '#cfc5b2', r: 5, ppu: 8, state: 1 });
+  return card(W, H, draw, { t: 1.2, col: P.paper, side: '#c6c9ce', r: 5, ppu: 8, state: 1 });
 }
 function build(p) {
   const g = new THREE.Group(), U = {}, R = new THREE.Group(); g.add(R); U.root = R;
   // the one photo stands in the middle of the desk (its pile never moves); its copy builds on its left; the note's lane is on its right
-  const layer = (i) => { const m = new THREE.Group(); m.add(rbox(120, 2.2, 72, i % 2 ? '#3a4a70' : '#33415f', { r: 2 })); if (i === __cpN - 1) { const t = ink(116, 68, __cpThumb, { ppu: 6, state: 1 }); t.position.y = 2.3; t.material.depthWrite = false; m.add(t); } return m; };
+  const layer = (i) => { const m = new THREE.Group(); m.add(rbox(120, 2.2, 72, i % 2 ? '#b9c6ea' : '#aab9e3', { r: 2 })); if (i === __cpN - 1) { const t = ink(116, 68, __cpThumb, { ppu: 6, state: 1 }); t.position.y = 2.3; t.material.depthWrite = false; m.add(t); } return m; };
   U.src = new THREE.Group(); U.src.position.set(__cpX0, 0, 0); R.add(U.src);
   U.layers = [...Array(__cpN)].map((_, i) => { const m = layer(i); m.position.y = i * 2.4; U.src.add(m); return m; });
   // a duplicate of every layer: its own material, so it can fade in as it lifts off the pile's top

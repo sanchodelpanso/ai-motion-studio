@@ -5,7 +5,7 @@
 // PYTHON 50 STEPS.
 // c 0 → 1 C's strip comes in; crate 0 → 1 the crate comes in; lid 0 → 1 its lid slides off; flat 0 → 1 the crate opens
 // flat into the diagram; steps 0 → 5 the steps ticked; tally 0 → 1 the tally.
-const __pcK = { PANE: P.caseSide, ON: P.blue, OFF: '#bfc5cc', WOOD: '#b98d5c', WOODS: '#94703f', LID: '#c79b68', INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, GRN: P.right, RED: P.wrong, CARD: P.crease, SIDE: P.paperEdge };
+const __pcK = { PANE: P.caseSide, ON: P.blue, OFF: '#bfc5cc', WOOD: '#eceef1', WOODS: '#cdd2d8', LID: '#f4f5f7', /* (frosted) a white frosted crate, not cardboard: tan read as yellow */ INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, GRN: P.right, RED: P.wrong, CARD: P.crease, SIDE: P.paperEdge };
 const __pcBITS = ['00101001', '00000000', '00000000', '00000000'];
 // (comments 434, 435) the four steps the voice names, each with its count of machine steps (illustrative), summing to 50 (was 30)
 // (comment 811) they sum to 50, so the 1 : 50 of the list is the 1 : 50 of the race before it
@@ -60,18 +60,18 @@ function __pcTable(c, W, H, s) {
   [['int', 'int', 'add'], ['str', 'str', 'join'], ['list', 'list', 'join']].forEach(([a, b, v], i) => { const y = 46 + i * 26, me = i === 0, k = me ? r : 0, dim = me ? 1 : 1 - .6 * r;
     c.save(); c.globalAlpha = dim; c.fillStyle = P.paperHi; c.fillRect(6, y - 11, W - 12, 22);
     if (k > 0) { c.save(); c.globalAlpha = k; c.fillStyle = '#e6f4ea'; c.fillRect(6, y - 11, W - 12, 22); c.strokeStyle = '#2f9e62'; c.lineWidth = 1.6; c.beginPath(); c.roundRect(3.5, y - 13, W - 7, 26, 4); c.stroke(); c.restore(); }
-    let x = 12; x += txt(c, a, x, y + 1, 16, { font: 'mono', weight: 700, col: '#2c54c6', base: 'middle' }); x += txt(c, ' + ', x, y + 1, 16, { font: 'mono', weight: 700, col: __pcK.SOFT, base: 'middle' }); txt(c, b, x, y + 1, 16, { font: 'mono', weight: 700, col: '#2c54c6', base: 'middle' });
+    let x = 12; x += txt(c, a, x, y + 1, 16, { font: 'mono', weight: 700, col: '#4f78d8', base: 'middle' }); x += txt(c, ' + ', x, y + 1, 16, { font: 'mono', weight: 700, col: __pcK.SOFT, base: 'middle' }); txt(c, b, x, y + 1, 16, { font: 'mono', weight: 700, col: '#4f78d8', base: 'middle' });
     txt(c, '→ ' + v, W - 12, y + 1, 16, { font: 'mono', weight: 800, col: k > .5 ? '#2f9e62' : __pcK.INK, align: 'right', base: 'middle' }); c.restore(); });
 }
 // one crate, built the same for each: the box, 28 BYTES on its front, the paperwork sheet on its top, the lid over it;
 // a big value on the lid when given (the new crate's 42)
 function __pcCrate(v, top) {
   const o = new THREE.Group(), box = rbox(150, 70, 110, __pcK.WOOD, { r: 3, side: __pcK.WOODS }); o.add(box);
-  const side = ink(140, 40, (c, W, H) => txt(c, '28 BYTES', W / 2, H / 2 + 2, 22, { font: 'cond', weight: 800, col: '#3b2a17', align: 'center', base: 'middle', track: .08 }), { ppu: 8, lit: false, state: 1 });
+  const side = ink(140, 40, (c, W, H) => txt(c, '28 BYTES', W / 2, H / 2 + 2, 22, { font: 'cond', weight: 800, col: '#3f454d', align: 'center', base: 'middle', track: .08 }), { ppu: 8, lit: false, state: 1 });
   side.rotation.x = Math.PI / 2; side.position.set(0, 38, 55.4); side.material.depthWrite = false; side.castShadow = false; o.add(side);
   const sh = card(132, 70, __pcSheet, { t: 1, col: __pcK.CARD, side: __pcK.SIDE, r: 2, ppu: 10, state: { v, k: false } }); sh.position.y = 70.2; o.add(sh);
   const lid = rbox(158, 8, 118, __pcK.LID, { r: 3, side: __pcK.WOODS }); lid.position.y = 70; o.add(lid);
-  if (top) { const t = ink(120, 70, (c, W, H) => txt(c, top, W / 2, H / 2 + 2, 44, { font: 'mono', weight: 700, col: '#3b2a17', align: 'center', base: 'middle' }), { ppu: 8, state: 1 }); t.position.y = 8.1; t.material.depthWrite = false; t.castShadow = false; lid.add(t); }
+  if (top) { const t = ink(120, 70, (c, W, H) => txt(c, top, W / 2, H / 2 + 2, 44, { font: 'mono', weight: 700, col: '#3f454d', align: 'center', base: 'middle' }), { ppu: 8, state: 1 }); t.position.y = 8.1; t.material.depthWrite = false; t.castShadow = false; lid.add(t); }
   return { o, box, side, lid, sh, shP: sh.userData.print, v };
 }
 

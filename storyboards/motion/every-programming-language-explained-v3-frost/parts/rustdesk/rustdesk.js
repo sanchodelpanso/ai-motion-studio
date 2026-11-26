@@ -12,7 +12,7 @@
 // dead 0 → 1 the old name goes grey and is struck; drop 0 → 1 the stamp lands and the box is cleared; readers 0 → n the
 // readers' notes attach in turn; rel 0 → 1 they let go; writer 0 → 1 the writer's note attaches; blocked 0 → 1 a reader
 // reaches in and stops at a red cross.
-const __rdK = { TRAY: P.paper, TRAYS: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, BOX: P.card, BOXS: P.paperEdge, CLIP: P.ink, BLUE: '#3a72d8', ORA: P.signal, RED: P.wrong, GREY: P.inkFaint, NOTE: P.crease };
+const __rdK = { TRAY: P.paper, TRAYS: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, BOX: P.card, BOXS: P.paperEdge, CLIP: '#7d848d', /* (frosted) no black slip */ BLUE: '#3a72d8', ORA: P.signal, RED: P.wrong, GREY: P.inkFaint, NOTE: P.crease };
 const __rdTW = 170, __rdTD = 120;
 function __rdC(v) { return Math.max(0, Math.min(1, v)); }
 function __rdW(v, a, b) { return __rdC((v - a) / (b - a)); }

@@ -27,7 +27,7 @@ function build(p) {
   const g = new THREE.Group(), U = {};
   const geo = __shared('pileSheet', () => new THREE.BoxGeometry(__pW, __pT, __pD).translate(0, __pT / 2, 0));
   U.inst = new THREE.InstancedMesh(geo, mat(P.crease).clone(), __pN); U.inst.castShadow = true; U.inst.receiveShadow = false;   // (comment 466) thin stacked sheets shadowing themselves dithered the pile's top brown
-  const r = rng(4021), o = new THREE.Object3D(), cols = [P.paperHi, P.paper, P.paper, '#e4dccc'];
+  const r = rng(4021), o = new THREE.Object3D(), cols = [P.paperHi, P.paper, P.paper, '#dde0e5'];
   U.pose = [];
   // untidy, but drifting from sheet to sheet rather than at random: the top sheet changes many times a second as the pile
   // grows, and a random offset each time would make its print jitter

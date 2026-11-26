@@ -24,7 +24,7 @@ function build(p) {
       txt(c, name, 14, y, 15, { font: 'mono', weight: 600, col: __spK.SOFT, base: 'middle' });
       c.fillStyle = __spK.BOX; c.strokeStyle = 'rgba(38,40,44,.5)'; c.lineWidth = 1.4; c.beginPath(); c.roundRect(14, y + 10, W - 28, 30, 5); c.fill(); c.stroke();
       const k = __spC((s.fill || 0) - i); if (k > .01) { c.save(); c.globalAlpha = k; txt(c, val, W / 2, y + 26, 20, { font: 'mono', weight: 700, col: __spK.INK, align: 'center', base: 'middle' }); c.restore(); } });
-  }, { t: .8, col: P.crease, side: '#e2dccf', r: 2, ppu: 8, state: {} });
+  }, { t: .8, col: P.crease, side: '#dcdfe4', r: 2, ppu: 8, state: {} });
   U.page.add(pg); U.print = pg.userData.print; U.page.position.set(0, 10.2, 14);
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); bt.castShadow = false;
   // thin projection lines from the pad's right edge to the memory rows it is the picture of

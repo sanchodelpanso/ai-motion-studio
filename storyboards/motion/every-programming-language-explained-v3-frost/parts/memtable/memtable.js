@@ -9,7 +9,7 @@
 function build(p) {
   const rows = Array.isArray(p.rows) && p.rows.length ? p.rows : [['0x7F40', '00101010', '42']];
   const RH = Number(p.rowH) || 12, W = Number(p.w) || 200, head = 18, D = head + rows.length * RH + 6, CX = 78, CS = RH * .86;
-  const tones = { signal: [P.signalSoft, P.signal], wrong: [P.wrongSoft, P.wrong], right: [P.rightSoft, P.right], blue: [P.blueSoft, P.blue], grey: ['#e4e2dc', P.inkSoft] };
+  const tones = { signal: [P.signalSoft, P.signal], wrong: [P.wrongSoft, P.wrong], right: [P.rightSoft, P.right], blue: [P.blueSoft, P.blue], grey: ['#e2e5ea', P.inkSoft] };
   const draw = (c, w, d, s) => {
     c.fillStyle = P.card; rr(c, 0, 0, w, d, 2.5); c.fill();
     txt(c, 'MEMORY', 5, 12.5, 9, { font: 'cond', weight: 800, col: P.ink, track: .08 });
@@ -31,7 +31,7 @@ function build(p) {
     rows.forEach((r, i) => {
       const e = edits.find(x => x[0] === i), bits = String(e ? e[1] : r[1]), val = String(e ? e[2] : r[2] ?? ''), y = head + i * RH;
       const inBlock = blocks.some(([f, n, , t]) => t && i >= f && i < f + n); txt(c, r[0], 50, y + RH * .68, RH * (inBlock ? .46 : .34), { font: 'mono', weight: inBlock ? 600 : 400, col: inBlock ? P.ink : P.inkSoft });
-      const red = s.bad === i; for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? (red ? P.wrong : P.ink) : '#dcd9d1'; rr(c, CX + k * CS, y + RH * .17, RH * .66, RH * .66, .8); c.fill(); }
+      const red = s.bad === i; for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? (red ? P.wrong : P.ink) : '#d9dce1'; rr(c, CX + k * CS, y + RH * .17, RH * .66, RH * .66, .8); c.fill(); }
       txt(c, val, w - 6, y + RH * .74, RH * .62, { font: 'sans', weight: 700, col: red ? P.wrong : P.ink, align: 'right' });
       c.fillStyle = P.paper; c.fillRect(48, y + RH - .15, w - 50, .3);
     });

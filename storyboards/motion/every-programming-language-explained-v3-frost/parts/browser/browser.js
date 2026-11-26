@@ -14,7 +14,7 @@ function build(p) {
     // the browser frame: tab, address bar, the page
     const wx = 5, wy = 5, ww = 66, wh = cd - 10;
     c.fillStyle = P.paper; rr(c, wx, wy, ww, wh, 2); c.fill();
-    c.fillStyle = '#c9c4b8'; c.beginPath(); c.arc(wx + 4, wy + 4, 1.2, 0, 7); c.arc(wx + 8, wy + 4, 1.2, 0, 7); c.arc(wx + 12, wy + 4, 1.2, 0, 7); c.fill();
+    c.fillStyle = '#c4c7cc'; c.beginPath(); c.arc(wx + 4, wy + 4, 1.2, 0, 7); c.arc(wx + 8, wy + 4, 1.2, 0, 7); c.arc(wx + 12, wy + 4, 1.2, 0, 7); c.fill();
     c.fillStyle = P.card; rr(c, wx + 16, wy + 1.8, ww - 20, 4.6, 2.3); c.fill(); txt(c, 'youtube.com', wx + 19, wy + 5.3, 3.4, { font: 'sans', weight: 600, col: P.inkSoft });
     c.save(); c.beginPath(); c.rect(wx + 2, wy + 9, ww - 4, wh - 11); c.clip(); c.translate(wx + 2, wy + 9 - (s.scroll % 60)); const k = (ww - 4) / 66; c.scale(k, k);
     videoPage(c, 66, 200, { count: s.likes, liked: s.liked }); c.restore();
@@ -31,7 +31,7 @@ function build(p) {
       if (s.count > 0) { c.fillStyle = s.hot ? P.signal : P.ink; rr(c, cw - 22, ly(2) - 6, 15, 8, 2); c.fill(); txt(c, '×' + s.count, cw - 14.5, ly(2) + .4, s.count > 99 ? 3.6 : 5, { font: 'sans', weight: 800, col: P.crease, align: 'center' }); }
       const w = words[s.read];
       if (w && !(s.skip && w.li === 2)) { c.strokeStyle = P.signal; c.lineWidth = 1.1; rr(c, ex + w.x * ch - 1, ly(w.li) - 6.5, w.w.length * ch + 2, 9, 1.5); c.stroke(); }
-      if (s.stamp) for (let b = 0; b < 8; b++) { c.fillStyle = (s.skip && b % 2) || '10001011'[b] === '1' ? P.signal : '#dcd9d1'; c.fillRect(ex + b * 6, ly(2) + 6, 4.6, 4.6); }
+      if (s.stamp) for (let b = 0; b < 8; b++) { c.fillStyle = (s.skip && b % 2) || '10001011'[b] === '1' ? P.signal : '#d9dce1'; c.fillRect(ex + b * 6, ly(2) + 6, 4.6, 4.6); }
     }
     // the speed gauge
     const gx = ex + ew / 2, gy = cd - 15, gr = 32;

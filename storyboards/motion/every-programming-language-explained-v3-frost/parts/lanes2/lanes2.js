@@ -9,7 +9,7 @@
 // channels (datarace): on, read, add, write (0 → 2: lane 1's write, then lane 2's), dots, lost; (speed): on, run.
 // (style review 2026-11-23) on the dark room the words printed straight on the paper (the code over the lanes, the time axis) turn cream
 function __l2Mix(a, b, k) { const A = new THREE.Color(a), B = new THREE.Color(b); return '#' + A.lerp(B, Math.max(0, Math.min(1, k))).getHexString(); }
-const __l2K = { LANE: P.paper, LINE: '#cfc7b6', INK: P.ink, SOFT: P.inkSoft, RED: P.wrong, GRN: P.right, BOX: P.card, BOXS: P.paperEdge, TILE: P.crease, TILES: P.paperEdge, GREY: '#b5b0a5', PAUSE: '#bdb8ae', BAR: P.trace };
+const __l2K = { LANE: P.paper, LINE: '#c8cbd0', INK: P.ink, SOFT: P.inkSoft, RED: P.wrong, GRN: P.right, BOX: P.card, BOXS: P.paperEdge, TILE: P.crease, TILES: P.paperEdge, GREY: '#b5b0a5', PAUSE: '#bdb8ae', BAR: P.trace };
 function __l2C(v) { return Math.max(0, Math.min(1, v)); }
 function __l2W(v, a, b) { return __l2C((v - a) / (b - a)); }
 function __l2E(k) { const t = __l2C(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -58,10 +58,10 @@ function build(p) {
       c.save(); c.translate(ox + __l2X0 - (s.lg || 14), oz + z + 1); c.transform(1, 0, lean, 1, 0, 0); txt(c, `CORE ${i + 1}`, 0, 0, 17, { font: 'cond', weight: 800, col: cols[i], align: 'right', base: 'middle', track: .14 }); c.restore();
       for (let k = 0; k < 9; k++) { const x = ox + __l2X0 + 40 + k * 64; c.strokeStyle = __l2K.LINE; c.lineWidth = 1; c.beginPath(); c.moveTo(x, oz + z + 21); c.lineTo(x, oz + z + 27); c.stroke(); } });
     // time, left to right
-    c.strokeStyle = __l2Mix(__l2K.SOFT, P.paper, s.dark || 0); c.lineWidth = 1.4; c.beginPath(); c.moveTo(ox + __l2X0, oz + 118); c.lineTo(ox + __l2X1, oz + 118); c.lineTo(ox + __l2X1 - 8, oz + 113); c.moveTo(ox + __l2X1, oz + 118); c.lineTo(ox + __l2X1 - 8, oz + 123); c.stroke();
-    txt(c, 'TIME', ox + __l2X1 - 14, oz + 132, 12, { font: 'cond', weight: 800, col: __l2Mix(__l2K.SOFT, P.paper, s.dark || 0), align: 'right', base: 'middle', track: .2 });
+    c.strokeStyle = __l2K.SOFT; c.lineWidth = 1.4; c.beginPath(); c.moveTo(ox + __l2X0, oz + 118); c.lineTo(ox + __l2X1, oz + 118); c.lineTo(ox + __l2X1 - 8, oz + 113); c.moveTo(ox + __l2X1, oz + 118); c.lineTo(ox + __l2X1 - 8, oz + 123); c.stroke();
+    txt(c, 'TIME', ox + __l2X1 - 14, oz + 132, 12, { font: 'cond', weight: 800, col: __l2K.SOFT, align: 'right', base: 'middle', track: .2 });
     // the one line both run, over the lanes
-    if (s.code) txt(c, s.code, ox + 20, oz - 128, 20, { font: 'mono', weight: 600, col: __l2Mix(__l2K.INK, P.card, s.dark || 0), align: 'center', base: 'middle' });
+    if (s.code) txt(c, s.code, ox + 20, oz - 128, 20, { font: 'mono', weight: 600, col: __l2K.INK /* (frosted) the room is light: the words stay dark */, align: 'center', base: 'middle' });
     // connectors: box → READ tiles (read), WRITE tiles → box (write)
     const bx = ox - 215, line = (x1, z1, x2, z2, k, col) => { if (k <= .01) return; c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x1, z1); c.lineTo(x1 + (x2 - x1) * k, z1 + (z2 - z1) * k); c.stroke(); };
     __l2Z.forEach((z, i) => { line(bx + 36, oz + (z < 0 ? -16 : 16), ox + __l2TX[0] - 54, oz + z, s.r || 0, cols[i]); line(ox + __l2TX[2] - 54, oz + z, bx + 36, oz + (z < 0 ? -10 : 10), __l2W((s.w || 0) - i, .25, .8), cols[i]); });

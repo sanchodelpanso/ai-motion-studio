@@ -33,7 +33,7 @@ function __gtDraw(c, cw, cd, s, U) {
   for (let i = 0; i < cols; i++) for (let k = 0; k < rows; k++) {
     if ((i + k * cols) / (cols * rows) > s.fill) continue;
     const x = 16 + i * tw, y = 30 + k * th;
-    c.fillStyle = P.board; rr(c, x + 1, y + 1, tw - 2, th - 2, 1.6); c.fill();
+    c.fillStyle = '#d3d7dd'; rr(c, x + 1, y + 1, tw - 2, th - 2, 1.6); c.fill();
     for (let a = 0; a < 5; a++) for (let b = 0; b < 3; b++) { const cx = x + 2.6 + a * (tw - 4) / 5, cy = y + 2.6 + b * (th - 4) / 3, cw2 = (tw - 4) / 5 - 1, ch2 = (th - 4) / 3 - 1; c.fillStyle = P.xline; c.fillRect(cx, cy, cw2, ch2);
       if (s.fire) { const f = .55 + .45 * Math.sin(s.t * 5.5 + i * 1.7 + k * 2.3 + a * .9 + b * 1.3); c.save(); c.globalAlpha = f;
         c.fillStyle = 'rgba(255,106,61,.35)'; c.fillRect(cx - .3, cy - .3, cw2 + .6, ch2 + .6); c.fillStyle = P.signal; c.fillRect(cx + cw2 * .25, cy + ch2 * .25, cw2 * .5, ch2 * .5); c.restore(); } }
@@ -48,7 +48,7 @@ function __gtDraw(c, cw, cd, s, U) {
     const q = __gtCell(i);
     if (i === U.best) { c.save(); c.setLineDash([2.5, 2]); c.strokeStyle = 'rgba(38,40,44,.55)'; c.lineWidth = 1; rr(c, q.x, q.y, q.w, q.h, 2.5); c.stroke(); c.restore(); } else __gfThumb(c, q.x, q.y, q.w, __gfTH[i]);
     __gfBars(c, q.x + 2, 144, q.w - 4, 18, __gfFeat[i], P.inkSoft);
-    const sc = Number(U.scores[i]) || 0, bh = 40 * sc * (s.score || 0); c.fillStyle = 'rgba(38,40,44,.1)'; c.fillRect(q.x + q.w * .2, 168, q.w * .6, 40); c.fillStyle = P.ink; c.fillRect(q.x + q.w * .2, 208 - bh, q.w * .6, bh);
+    const sc = Number(U.scores[i]) || 0, bh = 40 * sc * (s.score || 0); c.fillStyle = 'rgba(38,40,44,.1)'; c.fillRect(q.x + q.w * .2, 168, q.w * .6, 40); c.fillStyle = '#6b727b'; c.fillRect(q.x + q.w * .2, 208 - bh, q.w * .6, bh);
     if (s.score > 0) { c.save(); c.globalAlpha = s.score; txt(c, U.scores[i], q.x + q.w / 2, 224, 12, { font: 'mono', weight: 700, col: P.ink, align: 'center', base: 'middle' }); c.restore(); }
     // on score: one coral pulse per video, from the GPUs down into its match bar, all at the same instant
     if (s.pulse > 0 && s.pulse < 1) { const y = 80 + (168 - 80) * s.pulse, x = q.x + q.w / 2; c.fillStyle = 'rgba(255,106,61,.3)'; c.beginPath(); c.arc(x, y, 4.2, 0, 7); c.fill(); c.fillStyle = P.signal; c.beginPath(); c.arc(x, y, 2.2, 0, 7); c.fill(); }
@@ -72,7 +72,7 @@ function build(p) {
       if ((i + k * cols) / (cols * rows) > s.fill) continue;
       const x = 8 + i * tw, y = 28 + k * th;
       // (comment 544) each tile a small dark GPU package; working, its dark cores light coral from inside (a coral core, a soft halo)
-      c.fillStyle = P.board; rr(c, x + 1, y + 1, tw - 2, th - 2, 1.6); c.fill();
+      c.fillStyle = '#d3d7dd'; rr(c, x + 1, y + 1, tw - 2, th - 2, 1.6); c.fill();
       for (let a = 0; a < 5; a++) for (let b = 0; b < 3; b++) { const cx = x + 2.6 + a * (tw - 4) / 5, cy = y + 2.6 + b * (th - 4) / 3, cw2 = (tw - 4) / 5 - 1, ch2 = (th - 4) / 3 - 1; c.fillStyle = P.xline; c.fillRect(cx, cy, cw2, ch2);
         if (s.fire) { c.fillStyle = 'rgba(255,106,61,.35)'; c.fillRect(cx - .3, cy - .3, cw2 + .6, ch2 + .6); c.fillStyle = P.signal; c.fillRect(cx + cw2 * .25, cy + ch2 * .25, cw2 * .5, ch2 * .5); } }
     }
@@ -85,7 +85,7 @@ function build(p) {
     for (let i = 0; i < __gfN; i++) {
       const q = __gfCell(i, T);
       if (T) { __gfBars(c, q.x + 2, 132, q.w - 4, 18, __gfFeat[i], P.inkSoft);
-        const sc = Number(U.scores[i]) || 0, bh = 40 * sc * (s.score || 0); c.fillStyle = 'rgba(38,40,44,.1)'; c.fillRect(q.x + q.w * .2, 158, q.w * .6, 40); c.fillStyle = P.ink; c.fillRect(q.x + q.w * .2, 198 - bh, q.w * .6, bh);
+        const sc = Number(U.scores[i]) || 0, bh = 40 * sc * (s.score || 0); c.fillStyle = 'rgba(38,40,44,.1)'; c.fillRect(q.x + q.w * .2, 158, q.w * .6, 40); c.fillStyle = '#6b727b'; c.fillRect(q.x + q.w * .2, 198 - bh, q.w * .6, bh);
         if (s.score > 0) { c.save(); c.globalAlpha = s.score; txt(c, U.scores[i], q.x + q.w / 2, 212, 11, { font: 'mono', weight: 700, col: P.ink, align: 'center', base: 'middle' }); c.restore(); }
         if (i === U.best) { c.save(); c.setLineDash([2.5, 2]); c.strokeStyle = 'rgba(38,40,44,.55)'; c.lineWidth = 1; rr(c, q.x, q.y, q.w, 26, 2.5); c.stroke(); c.restore(); } else __gfThumb(c, q.x, q.y, q.w, __gfTH[i]);
         continue; }

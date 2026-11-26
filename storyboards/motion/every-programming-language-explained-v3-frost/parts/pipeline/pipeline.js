@@ -13,7 +13,7 @@
 // set 0 → 1 the writer's value lands (4 → 9); wrong 0 → 1 the reader trips (red, blinking); lock 0 → 1 a padlock closes on each box; bump 0 → 1 a second write is refused; logosOff 0 → 1 the logos fade out whole; tray 0 → 1 the frozen tray
 // grows in; pipe 0 → 1 the stages come up; flow 0 → 1 the first copy rides through to its result; flow2 0 → 1 the second copy, its result
 // beside the first.
-const __ppK = { INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong, GRN: P.right, STG: P.ink, STGS: P.board, LT: P.memoryInk, BOX: P.paper, BOXS: '#cfc6b2', METAL: '#b8bcc2', FRAME: P.trace };
+const __ppK = { INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong, GRN: P.right, STG: '#eceef1', STGS: '#cfd4da', LT: P.memoryInk, /* (frosted) light stages, dark names */ BOX: P.paper, BOXS: '#c6c9ce', METAL: '#b8bcc2', FRAME: '#cdd2d8' };
 // (comment 787) the tray is a list of taps, not likes: its values never echo the like count (41/42) beside it
 // (creator, 2026-11-19 "numbers with spam red label is a bad example; use vertical blocks to show the pipeline") plain
 // numbers and plain math: [3, 8, 5, 2] → FILTER n > 4 keeps 8 and 5 → MAP n × 2 makes 16 and 10 → SUM gives 26; the stages
@@ -33,7 +33,7 @@ function __ppHaskell(c, x, y, w, h) { const s = Math.min(w / 481.89, h / 340.16)
   poly('#5e5086', [[113.39, 340.16], [226.77, 170.08], [113.39, 0], [198.43, 0], [425.2, 340.16], [340.16, 340.16], [269.29, 233.86], [198.43, 340.16]]);
   poly('#8f4e8b', [[387.4, 240.94], [349.6, 184.25], [481.89, 184.25], [481.89, 240.94]]);
   poly('#8f4e8b', [[330.71, 155.91], [292.91, 99.21], [481.89, 99.21], [481.89, 155.91]]); }
-function __ppTile(v, spam, v2) { const o = new THREE.Group(); o.add(rbox(__ppTW, 6, __ppTW, P.paperHi, { r: 3, side: '#cfc6b2' }));
+function __ppTile(v, spam, v2) { const o = new THREE.Group(); o.add(rbox(__ppTW, 6, __ppTW, P.paperHi, { r: 3, side: '#c6c9ce' }));
   const face = (val) => { const t = ink(__ppTW - 2, __ppTW - 2, (c, W, H) => txt(c, val, W / 2, H / 2 + 1, val.length > 1 ? 21 : 24, { font: 'mono', weight: 700, col: __ppK.INK, align: 'center', base: 'middle' }), { ppu: 10, lit: false, state: 1 }); t.position.y = 6.1; t.material.depthWrite = false; o.add(t); return t; };
   o.userData.f1 = face(v); if (v2) { o.userData.f2 = face(v2); o.userData.f2.visible = false; } return o; }
 const __ppFZ = new THREE.Color('#cfdbe6');   // (creator 1031) frozen: the box turns a cool ice tint
@@ -81,7 +81,7 @@ function build(p) {
   U.spark = new THREE.Mesh(__shared('ppSpark2', () => new THREE.RingGeometry(8, 10.5, 28)), new THREE.MeshBasicMaterial({ color: P.crease, transparent: true, depthWrite: false })); U.spark.userData.flat = true; U.spark.visible = false; g.add(U.spark);
   // the tray of numbers, frozen (its padlock closed), at the column's head
   U.tray = new THREE.Group(); U.tray.position.set(__ppTRAY[0], 0, __ppTRAY[1]); g.add(U.tray);
-  const NV = __ppVALS.length, TWd = NV * __ppTW + (NV - 1) * __ppTG + 20; U.tray.add(rbox(TWd, 4, __ppTW + 18, __ppK.FRAME, { r: 5, side: P.ink }));
+  const NV = __ppVALS.length, TWd = NV * __ppTW + (NV - 1) * __ppTG + 20; U.tray.add(rbox(TWd, 4, __ppTW + 18, __ppK.FRAME, { r: 5, side: '#b9bfc7' }));
   const tileX = (j, n) => (j - (n - 1) / 2) * (__ppTW + __ppTG);
   U.cells = __ppVALS.map((v, j) => { const m = __ppTile(v, false); m.position.set(tileX(j, NV), 4, 0); U.tray.add(m); return m; });
   U.trayLock = __ppLock(1); U.trayLock.position.set(TWd / 2 + 18, 0, 0); U.tray.add(U.trayLock);

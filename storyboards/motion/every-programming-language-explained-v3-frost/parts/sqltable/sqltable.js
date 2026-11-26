@@ -31,7 +31,7 @@ const __stRowY = (i) => 76 + i * __stRH;
 function __stTable(c, W, H, s) {
   s = s || {};
   // the name and the count at the head
-  if ((s.name || 0) > .01) { c.save(); c.globalAlpha = s.name; c.strokeStyle = P.ringWarm; c.lineWidth = 1.2; rr(c, 8, 7, 110, 30, 6); c.stroke(); c.restore(); }
+  if ((s.name || 0) > .01) { c.save(); c.globalAlpha = s.name; glowBand(c, 8, 7, 110, 30, 6, { fill: 0, line: 1.2, blur: 4 }); c.restore(); }
   txt(c, 'VIDEOS', 16, 22, 18, { font: 'cond', weight: 800, col: __stK.INK, base: 'middle', track: .14 });
   if (s.scan != null) txt(c, `${Math.round(s.scan).toLocaleString('en-US')} READ`, W - 16, 22, 16, { font: 'cond', weight: 800, col: __stK.INK, align: 'right', base: 'middle', track: .06 });
   // (creator 1089) the row count is not what the viewer reads: small and quiet
@@ -40,7 +40,7 @@ function __stTable(c, W, H, s) {
   // the LIKES column lit (stronger while it is sorted)
   const colA = Math.max(s.col || 0, s.sort || 0);
   // (comment 524) no yellow: a lit or sorted column is one thin outline (the cards' highlight), its ▼ on LIKES
-  if (colA > .01) { c.save(); c.globalAlpha = colA; c.strokeStyle = P.ringWarm; c.lineWidth = 1.2; rr(c, W - 100, 40, 92, H - 48, 6); c.stroke(); c.restore(); }
+  if (colA > .01) { c.save(); c.globalAlpha = colA; glowBand(c, W - 100, 40, 92, H - 48, 6, { fill: 0, line: 1.2, blur: 4 }); c.restore(); }
   ['ID', 'TITLE', 'LIKES'].forEach((h, i) => txt(c, h, cx[i] - (i === 2 ? 14 * (s.sort || 0) : 0), 52, 12, { font: 'cond', weight: 800, col: i === 2 && (s.sort || 0) > .5 ? __stK.INK : __stK.SOFT, align: i === 2 ? 'right' : 'left', base: 'middle', track: .14 }));
   if ((s.sort || 0) > .01) { c.save(); c.globalAlpha = s.sort; c.fillStyle = __stK.INK; c.beginPath(); c.moveTo(W - 22, 48); c.lineTo(W - 12, 48); c.lineTo(W - 17, 56); c.closePath(); c.fill(); c.restore(); }
   // (creator 1037) a light grid: a rule under every row and between the columns, so it reads as a table

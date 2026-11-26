@@ -14,7 +14,7 @@ function build(p) {
       let x = 5;
       if (lg) { logo(c, lg, x, 2, size * 1.6, size * 1.6); x += size * 1.9; }
       if (tag) txt(c, tag.toUpperCase(), x, size * 1.45, size * .78, { font: 'cond', weight: 800, col: P.inkSoft, track: .08 });
-      c.fillStyle = '#e3ded2'; c.fillRect(4, top - 1, cw - 8, .4);
+      c.fillStyle = '#dee1e6'; c.fillRect(4, top - 1, cw - 8, .4);
     }
     (versions[Math.min(versions.length - 1, s.ver || 0)] || lines).forEach((l, i) => {
       if (i === lines.length - 1 && p.result && !s.out && !(s.ver > 0)) return;

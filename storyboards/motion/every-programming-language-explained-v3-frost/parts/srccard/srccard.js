@@ -13,7 +13,7 @@
 // run (the running line, -1 none; a fraction moves the dot between lines); note (notes shown, in order); struck (strikes
 // drawn, in order, a fraction drawing the next); spans (spans shown, in order); msg (the message shown, -1 none; a fraction
 // crossfades); leads (leaders drawn, in order); dim 0 → 1 the card greys back (it is not the one being read).
-const __scK = { CARD: '#dadde1', SIDE: '#d3d8de', TAB: '#e1e4e8', /* (frosted try) cool white */ RULE: P.batterySide, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong, GRN: P.right, WARM: '#ffe2cc', BADBG: '#fde9e7', OKBG: '#e7f5ec', LINE: '#d8d2c6' };
+const __scK = { CARD: '#dadde1', SIDE: '#d3d8de', TAB: '#e1e4e8', /* (frosted try) cool white */ RULE: P.batterySide, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong, GRN: P.right, WARM: '#ffe2cc', BADBG: '#fde9e7', OKBG: '#e7f5ec', LINE: '#d2d5da' };
 const __scV = new THREE.Vector3(), __scY = new THREE.Vector3(0, 1, 0), __scS = new THREE.Vector3();
 function __scC(v) { return Math.max(0, Math.min(1, v)); }
 function __scE(k) { const t = __scC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -48,14 +48,16 @@ function __scDraw(L, p) {
       c.save(); c.globalAlpha = a;
       // the running line's warm band
       if (s.run >= 0 && s.runA > .01) { const r0 = Math.floor(s.run), rf = __scE(s.run - r0), ri = Math.round(s.run), ry = L.rowY(r0) + (rf > .001 ? L.LP * rf : 0); if (r0 < lines.length) { /* (comment 615) the outline slides from line to line with the dot, eased, never a jump */ c.save(); c.globalAlpha = a * s.runA; // (comment 524) the running line is the coral dot and one thin outline round the line, never a fill (one style on every card)
-        c.strokeStyle = (s.pause || 0) > .5 ? '#b9b4aa' : P.ringWarm; c.lineWidth = 1.2; c.beginPath(); c.roundRect(PAD * .78, ry - LP * .44, W - PAD * 1.26, LP * .88, 5); c.stroke();
+        // (frosted, the creator's cards picture) the running line's outline is an orange line that glows, still never a fill; paused it is grey
+        if ((s.pause || 0) > .5) { c.strokeStyle = '#b4b9c0'; c.lineWidth = 1.2; c.beginPath(); c.roundRect(PAD * .78, ry - LP * .44, W - PAD * 1.26, LP * .88, 5); c.stroke(); }
+        else glowBand(c, PAD * .78, ry - LP * .44, W - PAD * 1.26, LP * .88, 5, { fill: 0, line: 1.3, blur: LP * .2 });
         // (2026-11-16) paused: two bars at the line's right end, the band gone grey
         if ((s.pause || 0) > .01) { c.globalAlpha = a * s.pause; c.fillStyle = __scK.INK; const bx = W - PAD - S * .9, by = ry; c.fillRect(bx, by - S * .42, S * .22, S * .84); c.fillRect(bx + S * .4, by - S * .42, S * .22, S * .84); }
         c.restore(); } }
       // (scene 15, comment 703) blocks: groups of whole lines outlined by the same thin warm-grey rule as the running line (no band, no fill):
       // blocks [[page, first line, last line], …], shown in order by s.blocks (a fraction fades the next one in), all eased off by s.blocksa
       (p.blocks || []).forEach(([bp, l0, l1], j) => { if (bp !== pi) return; const bq = __scC((s.blocks || 0) - j) * __scC(s.blocksa ?? 1); if (bq <= .01) return;
-        c.save(); c.globalAlpha = a * bq; c.strokeStyle = P.ringWarm; c.lineWidth = 1.4; c.beginPath(); c.roundRect(PAD * .78, L.rowY(l0) - LP * .44, W - PAD * 1.26, (l1 - l0) * LP + LP * .88, 5); c.stroke(); c.restore(); });
+        c.save(); c.globalAlpha = a * bq; glowBand(c, PAD * .78, L.rowY(l0) - LP * .44, W - PAD * 1.26, (l1 - l0) * LP + LP * .88, 5, { fill: 0, line: 1.4, blur: LP * .2 }); c.restore(); });
       // (comment 394) an alarm line: its own face red, blinking slowly (al: the band's strength), its text white
       const alarmed = new Set();
       if ((s.al || 0) > .01) (p.alarms || []).forEach(([a_pg, li]) => { if (a_pg !== pi) return; alarmed.add(li); c.save(); c.globalAlpha = a * s.al; c.fillStyle = __scAlarm(s.bl ?? 1); c.beginPath(); c.roundRect(PAD * .45, L.rowY(li) - LP * .46, W - PAD * .9, LP * .92, 4); c.fill(); c.restore(); });
@@ -107,7 +109,7 @@ function __scDraw(L, p) {
       const one = (j, a) => { const m = L.msgs[j]; if (!m || a <= .01) return; const [text, tone, li, col, len] = m, y0 = H - MSG - PAD * .3;
         // (tone: ok green, signal orange (a runtime's note, not an error), else red)
         const sig = tone === 'signal';
-        c.save(); c.globalAlpha = a; c.fillStyle = tone === 'ok' ? __scK.OKBG : sig ? '#f3efe6' : __scK.BADBG; c.beginPath(); c.roundRect(PAD * .45, y0, W - PAD * .9, MSG - PAD * .2, 5); c.fill();
+        c.save(); c.globalAlpha = a; c.fillStyle = tone === 'ok' ? __scK.OKBG : sig ? '#eff2f7' : __scK.BADBG; c.beginPath(); c.roundRect(PAD * .45, y0, W - PAD * .9, MSG - PAD * .2, 5); c.fill();
         c.fillStyle = tone === 'ok' ? __scK.GRN : sig ? __scK.ORA : __scK.RED; c.fillRect(PAD * .45, y0, 4, MSG - PAD * .2);
         { const tl = String(text).split('\n'), lh = S * 1.05, mid = y0 + (MSG - PAD * .2) / 2 + 1; tl.forEach((t, k) => txt(c, t, PAD, mid + (k - (tl.length - 1) / 2) * lh, S * .74, { font: 'mono', weight: 600, col: tone === 'ok' ? '#17703f' : sig ? __scK.INK : '#a5232c', base: 'middle' })); } // a runtime's note: ink type, its coral bar only (comment 548)
         if (li != null && col != null) { const x = PAD + col * cw, y = L.rowY(li); c.fillStyle = tone === 'ok' ? __scK.GRN : __scK.RED; c.fillRect(x, y + S * .62, (len || 1) * cw, 2.6);

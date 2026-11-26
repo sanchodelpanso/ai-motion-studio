@@ -8,7 +8,7 @@
 function __plC(v) { return Math.max(0, Math.min(1, v)); }
 const __plW = 64, __plD = 46, __plH = 6, __plDEP = 3.2;
 const __plPK = { x: 9, y: 5, w: 46, h: 21, r: 10.5 };        // the track's pocket, in the plate's top print units
-const __plK = { PLATE: '#f4f3f1', WALL: '#d9d6d1', TRACK: '#c62f27', KNOB: '#e6402e', WORD: '#ffffff' };
+const __plK = { PLATE: '#f4f3f1', WALL: '#d6d9de', TRACK: '#c62f27', KNOB: '#e6402e', WORD: '#ffffff' };
 function build(p) {
   const g = new THREE.Group(), U = {};
   const plate = pocketBox(__plW, __plH, __plD, __plK.PLATE, { r: 7, bevel: .6, depth: __plDEP, inset: 0, side: __plK.WALL, floor: __plK.TRACK, pockets: [__plPK] });

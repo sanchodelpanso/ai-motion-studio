@@ -16,7 +16,7 @@ const __jeA = ['let total = 0;', 'for (const v of videos) {', '  total += v.like
 const __jeB = ['likeButton.onclick = () =>', '  fetch("/like").then(show);', 'window.onscroll = () =>', '  draw(feed);'];
 const __jeASM = ['loop: ldr  w1, [x0], #4', '      add  w2, w2, w1', '      subs x3, x3, #1', '      b.ne loop'];
 const __jeQ = ['SCROLL', 'TAP', 'SCROLL', 'REPLY'];
-const __jeK = { INK: P.ink, SOFT: '#5f646b', FAINT: '#b6b9be', TILE: '#e4e6ea', CORAL: P.signal, HL: 'rgba(255,106,61,.12)', DARK: '#e3e6ea', GRN: '#2f9e62' };
+const __jeK = { INK: P.ink, SOFT: '#5f646b', FAINT: '#8a9098', TILE: '#e4e6ea', CORAL: P.signal, HL: 'rgba(255,106,61,.12)', DARK: '#e3e6ea', GRN: '#2f9e62' };
 function __jeC(v) { return Math.max(0, Math.min(1, v)); }
 function __jeE(k) { const t = __jeC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 const __jeLY = (i) => 128 + i * 52;
@@ -79,7 +79,7 @@ function __jeDraw(c, W, H, s) {
     txt(c, 'one runner, one task at a time, never waiting', X, 132, 21, { font: 'cond', weight: 500, col: __jeK.SOFT, base: 'middle', track: .02 });
     // the runner's loop: a ring with the runner going round; the task it runs written in its middle
     const cx = X + 96, cy = 318, R = 80, T = s.t || 0;
-    c.strokeStyle = __jeK.INK; c.lineWidth = 9; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = '#aeb4bc'; c.lineWidth = 9; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke(); /* (frosted) the loop a light grey track, the runner the orange dot */
     const ang = T * 2.6 - Math.PI / 2; c.fillStyle = __jeK.CORAL; c.beginPath(); c.arc(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R, 11, 0, Math.PI * 2); c.fill();
     txt(c, 'ONE RUNNER', cx, cy + R + 30, 17, { font: 'cond', weight: 800, col: __jeK.SOFT, align: 'center', base: 'middle', track: .16 });
     if (task) { c.save(); c.globalAlpha = runK; txt(c, task, cx, cy + 2, 24, { font: 'cond', weight: 800, col: task === 'REPLY' ? __jeK.GRN : __jeK.INK, align: 'center', base: 'middle', track: .08 }); c.restore(); }

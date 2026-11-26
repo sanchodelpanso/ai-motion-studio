@@ -26,8 +26,8 @@ function __vtBits(r, e, n) { let s = (r * 977 + e * 131 + 7) >>> 0; const out = 
 function __vtCardDraw(c, W, H, s) {
   // (creator 982) the template is a component on the board like the compiler it feeds: a charcoal block, its words in the
   // board's light ink, the slot a white tape with dark ink (a live value), as the compiler's pockets show theirs
-  s = s || {}; const y = H / 2 + 1, sz = 18, LT = P.memoryInk || '#e9e6df';
-  c.fillStyle = P.ink; rr(c, 0, 0, W, H, 5); c.fill();
+  s = s || {}; const y = H / 2 + 1, sz = 18, LT = P.memoryInk || '#e6e9ee';
+  c.fillStyle = '#eceef1'; rr(c, 0, 0, W, H, 5); c.fill(); c.strokeStyle = 'rgba(60,70,84,.25)'; c.lineWidth = 1; rr(c, .5, .5, W - 1, H - 1, 5); c.stroke(); /* (frosted) a light block, dark words */
   const w1 = txt(c, 'List<', 16, y, sz, { font: 'mono', weight: 600, col: LT, base: 'middle' });
   const bx = 16 + w1 + 4, bw = 96, bh = 30;
   c.save(); c.fillStyle = P.card; rr(c, bx, H / 2 - bh / 2, bw, bh, 6); c.fill(); rr(c, bx, H / 2 - bh / 2, bw, bh, 6); c.clip();

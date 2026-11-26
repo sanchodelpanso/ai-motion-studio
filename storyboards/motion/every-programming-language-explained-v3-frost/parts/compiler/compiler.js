@@ -116,7 +116,7 @@ function __kCardDraw(c, W, H, s) {
 }
 function __kCardFace(c, W, H, s) {
   s = s || {}; const L = s.lines || [], n = s.n || [];
-  c.fillStyle = '#e0dacd'; c.fillRect(0, 0, W, 24); c.fillStyle = '#d8d2c6'; c.fillRect(0, 23, W, 1.2);
+  c.fillStyle = '#dadde2'; c.fillRect(0, 0, W, 24); c.fillStyle = '#d2d5da'; c.fillRect(0, 23, W, 1.2);
   logo(c, s.head === 'C++' ? 'c-logo' : 'c-logo-2', 9, 3, 18, 18); txt(c, s.head || 'C', 33, 12.5, 16, { font: 'cond', weight: 800, col: __kK.INK, base: 'middle', track: .12 });
   const cw = txt(c, 'MMMMMMMMMM', 0, -999, __kLS, { font: 'mono', weight: 500, col: 'rgba(0,0,0,0)' }) / 10;
   L.forEach((ln, i) => {
@@ -124,7 +124,7 @@ function __kCardFace(c, W, H, s) {
     // (review 474 → the code cards' one style) the running line is the coral dot and one thin warm-grey outline, never a fill; while the tokens
     // are ringed one by one (tok) the line's own outline gives way, so two outlines never nest round the same words
     const tAny = Math.max(0, ...[0, 1, 2, 3, 4].map(t => 1 - Math.abs((s.tok ?? -1) - t)));
-    if (s.hl === i && s.hlA > .01 && tAny < .98) { c.save(); c.globalAlpha = Math.min(1, s.hlA) * (1 - tAny); c.strokeStyle = P.ringWarm; c.lineWidth = 1.2; c.beginPath(); c.roundRect(7, y - 13, W - 14, 27, 5); c.stroke(); c.restore(); }
+    if (s.hl === i && s.hlA > .01 && tAny < .98) { c.save(); c.globalAlpha = Math.min(1, s.hlA) * (1 - tAny); glowBand(c, 7, y - 13, W - 14, 27, 5, { fill: 0, line: 1.3, blur: 4 }); c.restore(); }
     // (chapter 5) the struck line: a red rule drawn through it (st), then the line lifted off the card (lf: it fades as it rises)
     const struck = s.sl === i, lf = struck ? (s.lf || 0) : 0;
     // (gate, 2026-11-19) while its tokens are ringed the finished line is set word by word on the mono grid (the same cells, so it looks the same): each ring then
@@ -138,14 +138,14 @@ function __kCardFace(c, W, H, s) {
     // (comment 678) each token ringed on its word (the last one with its semicolon: 1;): one thin warm-grey outline, its edge in the space between tokens, never through a letter
     if (i === 0 && tAny > .02) { const re = /\S+/g; let m, t = 0;
       while ((m = re.exec(ln))) { const a = Math.max(0, 1 - Math.abs((s.tok ?? -1) - t)); t++; if (a < .02) continue;
-        c.save(); c.globalAlpha = a; c.strokeStyle = P.ringWarm; c.lineWidth = 1.6; c.beginPath(); c.roundRect(__kLX + m.index * cw - 3.5, y - 12, m[0].length * cw + 7, 24, 4); c.stroke(); c.restore(); } }
+        c.save(); c.globalAlpha = a; glowBand(c, __kLX + m.index * cw - 3.5, y - 12, m[0].length * cw + 7, 24, 4, { fill: 0, line: 1.5, blur: 4 }); c.restore(); } }
     // (comment 678) the line is the like's tap: a watch row under it, likes and its value, 41 sliding to 42 as the line is read through
     if (i === 0 && (s.val || 0) > .01) { const wy = __kL0 + 1.5 * __kLP + 1, bx = __kLX + 5 * cw + 12, bw = 2 * cw + 20, bh = 28, e = (s.vk || 0) * (s.vk || 0) * (3 - 2 * (s.vk || 0));
       c.save(); c.globalAlpha = Math.min(1, s.val);
       txt(c, 'likes', __kLX, wy, __kLS, { font: 'mono', weight: 500, col: P.inkSoft, base: 'middle' });
-      rr(c, bx, wy - bh / 2, bw, bh, 5); c.fillStyle = __kK.INK; c.fill(); c.save(); c.clip();
-      txt(c, '41', bx + bw / 2, wy + 1 + bh * e, __kLS * 1.15, { font: 'mono', weight: 700, col: P.card, align: 'center', base: 'middle' });
-      txt(c, '42', bx + bw / 2, wy + 1 + bh * e - bh, __kLS * 1.15, { font: 'mono', weight: 700, col: P.card, align: 'center', base: 'middle' });
+      /* (frosted) the live value on a peach tape with dark ink, as a register's, not a black tile */ rr(c, bx, wy - bh / 2, bw, bh, 5); c.fillStyle = '#ffdcc2'; c.fill(); c.strokeStyle = 'rgba(255,122,44,.55)'; c.lineWidth = 1; c.stroke(); c.save(); c.clip();
+      txt(c, '41', bx + bw / 2, wy + 1 + bh * e, __kLS * 1.15, { font: 'mono', weight: 700, col: P.ink, align: 'center', base: 'middle' });
+      txt(c, '42', bx + bw / 2, wy + 1 + bh * e - bh, __kLS * 1.15, { font: 'mono', weight: 700, col: P.ink, align: 'center', base: 'middle' });
       c.restore(); c.restore(); }
     // the cut: a short tick in each space between the formula's pieces
     if (i === 0 && s.cut > .01) { c.save(); c.globalAlpha = Math.min(1, s.cut) * .75; c.strokeStyle = __kK.INK; c.lineWidth = .9;
@@ -157,7 +157,7 @@ function build(p) {
   const g = new THREE.Group(), U = {};
   // the card, on the paper against the reading edge
   const cardG = new THREE.Group(); cardG.position.set(__kCX, 0, 0); g.add(cardG); U.cardG = cardG;
-  const cd = card(__kCW, __kCD, __kCardDraw, { t: 1.2, col: P.paper, side: '#cfc5b2', r: 6, ppu: 8, state: {} });
+  const cd = card(__kCW, __kCD, __kCardDraw, { t: 1.2, col: P.paper, side: '#c6c9ce', r: 6, ppu: 8, state: {} });
   cardG.add(cd); U.cprint = cd.userData.print;
   U.cdot = likeDot(2.6); U.cdot.visible = false; cardG.add(U.cdot);
   // the board and its panel, pockets cut into it

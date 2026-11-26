@@ -75,7 +75,7 @@ function __vsTape(c, W, H, s) {
 // a tick cell: dark, its green check drawn on stroke by stroke (k 0 → 1)
 function __vsTick(c, W, H, s) {
   s = s || {}; const k = __vsC(s.k || 0), xk = __vsC(s.x || 0), xa = s.xa ?? 1;
-  c.save(); rr(c, 0, 0, W, H, 5); c.fillStyle = P.board; c.fill(); c.restore();
+  c.save(); rr(c, 0, 0, W, H, 5); c.fillStyle = '#dde1e6'; c.fill(); c.restore();
   // refused: a red cross drawn stroke by stroke (x 0 → 1), fading (xa) as the check comes
   if (xk > 0 && xa > .01) {
     c.save(); c.globalAlpha = xa; c.strokeStyle = __vsRED; c.lineWidth = 3; c.lineCap = 'round';

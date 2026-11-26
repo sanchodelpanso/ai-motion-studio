@@ -19,13 +19,13 @@ function build(p) {
       const hit = on && f > .33 && wd === words[i];
       if (hit) { c.fillStyle = P.signalSoft; c.fillRect(tx - 1, ty + r * rh, 50, rh); }
       txt(c, wd, tx + 1, ty + r * rh + rh * .74, 6.2, { font: 'mono', weight: 600, col: hit ? P.signal : P.ink });
-      for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? (hit ? P.signal : P.ink) : '#dcd9d1'; c.fillRect(tx + 17 + k * 4.1, ty + r * rh + 2, 3.4, 5); }
+      for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? (hit ? P.signal : P.ink) : '#d9dce1'; c.fillRect(tx + 17 + k * 4.1, ty + r * rh + 2, 3.4, 5); }
     });
     c.strokeStyle = P.inkFaint; c.lineWidth = .4; c.strokeRect(tx - 1, ty, 52, table.length * rh);
     // arrows and the cells coming out
     c.strokeStyle = P.inkSoft; c.lineWidth = .6; c.beginPath(); c.moveTo(26, 28); c.lineTo(29, 28); c.moveTo(82, 28); c.lineTo(86, 28); c.stroke();
     if (on && f > .66) { const bits = (table.find(t => t[0] === words[i]) || ['', '00000000'])[1], k = Math.min(1, (f - .66) / .3);
-      for (let b = 0; b < 8; b++) { c.fillStyle = bits[b] === '1' ? P.signal : '#cfcbc1'; c.fillRect(88 + (b % 4) * 5.6, 20 + Math.floor(b / 4) * 5.6 + k * 8, 4.6, 4.6); } }
+      for (let b = 0; b < 8; b++) { c.fillStyle = bits[b] === '1' ? P.signal : '#cbced3'; c.fillRect(88 + (b % 4) * 5.6, 20 + Math.floor(b / 4) * 5.6 + k * 8, 4.6, 4.6); } }
   };
   const m = card(W, D, draw, { ppu: 18, state: { run: 0 } }); g.add(m);
   g.userData = { print: m.userData.print };

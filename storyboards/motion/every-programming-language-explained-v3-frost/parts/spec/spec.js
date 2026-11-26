@@ -13,7 +13,7 @@ function build(p) {
       c.fillStyle = P.ink; c.fillRect(4.5, 4.5, cw - 9, 16); txt(c, 'VIDEO', 12, 16, 10, { font: 'cond', weight: 800, col: P.card, track: .12 });
       c.fillStyle = s.hot ? P.signalSoft : 'transparent'; if (s.hot) c.fillRect(6, 80, cw - 12, 12);
       txt(c, 'like()', 14, 89.6, 8, { font: 'mono', weight: 700, col: s.hot ? P.signal : P.ink }); txt(c, 'ACTION', cw - 12, 89, 5, { font: 'cond', weight: 800, col: P.inkSoft, align: 'right', track: .1 });
-      c.fillStyle = '#e3ded2'; c.fillRect(10, 77, cw - 20, .5); c.globalAlpha = 1; }
+      c.fillStyle = '#dee1e6'; c.fillRect(10, 77, cw - 20, .5); c.globalAlpha = 1; }
     // the tangle: a line from each newcomer to likes, tightening (drawn heavier, crossing more) on "not loose numbers"
     const shown = Math.min(4, s.loose);
     if (shown > 1 && k < .9) { c.globalAlpha = 1 - k; c.strokeStyle = s.tight ? P.wrong : P.inkSoft; c.lineWidth = s.tight ? .8 : .5;

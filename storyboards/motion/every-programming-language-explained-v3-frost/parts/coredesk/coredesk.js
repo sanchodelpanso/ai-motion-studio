@@ -1,4 +1,4 @@
-const __dK = { ON: '#e07a5c', OFF: P.coreSide, SAGE: '#86937a', SAGES: '#5f6854', CH: P.trace, CHS: P.ink, CREAM: '#f1e9d3', CREAMS: '#d9ccad', GOLD: P.pad, GOLDS: '#a2803a', RED: P.wrong, GRN: P.right, PALE: '#f2b9a2', LED: P.signal, DARK: P.board, INK: P.ink, IDLE: '#8a8f94' };
+const __dK = { ON: '#e07a5c', OFF: P.coreSide, SAGE: '#86937a', SAGES: '#5f6854', CH: P.trace, CHS: P.ink, CREAM: '#e9ecf1', CREAMS: '#cccfd4', GOLD: P.pad, GOLDS: '#a2803a', RED: P.wrong, GRN: P.right, PALE: '#f2b9a2', LED: P.signal, DARK: P.board, INK: P.ink, IDLE: '#8a8f94' };
 const __dP = 12; // core desk: chapter 2
 const __dINST = ['11100101', '10110010', '11100100', '11101010', '01001101', '10010110'];
 const __dOPS = ['LDR', 'ADD', 'STR'];
@@ -69,7 +69,7 @@ function __dX86(c, W, H, s) {
   c.lineWidth = .8;
   for (let j = 0; j < 8; j++) { const t = perm[j]; c.strokeStyle = hit && bits[j] === '1' ? K.RED : K.INK; c.beginPath(); c.moveTo(xs(j), 20); c.bezierCurveTo(xs(j), 36, xs(t), 40, xs(t), 54); c.stroke(); }
   for (let t = 0; t < 8; t++) { const j = perm.indexOf(t), on = hit && bits[j] === '1'; rr(c, xs(t) - 5.5, 54, 11, 9, 1.5); c.fillStyle = on ? K.RED : K.OFF; c.fill(); c.lineWidth = .6; c.strokeStyle = K.INK; c.stroke(); }
-  rr(c, W / 2 - 30, 69, 60, 15, 2.5); c.fillStyle = hit ? '#f6d9d2' : '#efe7d4'; c.fill(); c.lineWidth = hit ? 1.2 : .7; c.strokeStyle = hit ? K.RED : K.INK; c.stroke();
+  rr(c, W / 2 - 30, 69, 60, 15, 2.5); c.fillStyle = hit ? '#f6d9d2' : '#e7eaef'; c.fill(); c.lineWidth = hit ? 1.2 : .7; c.strokeStyle = hit ? K.RED : K.INK; c.stroke();
   if (hit) txt(c, '#%&?', W / 2, 77, 10, { font: 'mono', weight: 700, col: K.RED, align: 'center', base: 'middle' });
   txt(c, 'CONTROL UNIT', W / 2, 92, 6, { font: 'cond', weight: 800, col: K.INK, align: 'center', base: 'middle', track: .1 });
 }

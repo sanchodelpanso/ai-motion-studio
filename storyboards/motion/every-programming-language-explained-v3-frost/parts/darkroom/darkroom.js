@@ -3,7 +3,7 @@
 // dissolve, never a cut. It takes the key's shadows like the paper does; everything on it is drawn as before.
 function build(p) {
   const g = new THREE.Group(), w = Number(p.w) || 30000;
-  const m = new THREE.MeshStandardMaterial({ color: new THREE.Color('#d6dadf') /* (frosted try) the important moments in a soft frosted grey, not charcoal */, roughness: .86, metalness: 0, transparent: true, opacity: 0, depthWrite: false });
+  const m = new THREE.MeshStandardMaterial({ color: new THREE.Color('#b4b9c0') /* (frosted try) the important moments in a soft frosted grey, not charcoal */, roughness: .86, metalness: 0, transparent: true, opacity: 0, depthWrite: false });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(w, w).rotateX(-Math.PI / 2), m);
   floor.position.y = .06; floor.receiveShadow = true; floor.castShadow = false; floor.renderOrder = -5; floor.userData.flat = true; floor.userData.ground = true;
   g.add(floor); g.userData = { floor, m };

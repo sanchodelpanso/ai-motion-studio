@@ -170,7 +170,7 @@ function __vcLockDraw(c, W, H, s) {
   c.save(); c.fillStyle = P.memoryInk; c.strokeStyle = P.memoryInk; c.lineWidth = W * .1; c.lineCap = 'round';
   c.beginPath(); c.moveTo(cx - sr, by + 1); c.lineTo(cx - sr, ay); c.arc(cx, ay, sr, Math.PI, 2 * Math.PI); c.lineTo(cx + sr, by + 1 - lift); c.stroke();
   c.beginPath(); c.roundRect(cx - bw / 2, by, bw, bh, 3); c.fill();
-  c.fillStyle = P.board; c.beginPath(); c.arc(cx, by + bh * .4, bw * .1, 0, 2 * Math.PI); c.fill(); c.fillRect(cx - bw * .04, by + bh * .4, bw * .08, bh * .38);
+  c.fillStyle = '#eef0f3'; c.beginPath(); c.arc(cx, by + bh * .4, bw * .1, 0, 2 * Math.PI); c.fill(); c.fillRect(cx - bw * .04, by + bh * .4, bw * .08, bh * .38);
   c.restore();
 }
 function build(p) {
@@ -204,7 +204,7 @@ function build(p) {
   U.tabFace.position.y = 6.1; tab.add(U.tabFace); __vcOwn(tab);
   // (comment 704) the count is private: a padlock plate on the count pocket's right end, standing on the card's margin; it grows in place with the card
   const lk = new THREE.Group(); lk.position.set(__vcLKX, __vcBH, __vcROWS[3]); lk.visible = false; g.add(lk); U.lock = lk;
-  lk.add(rbox(__vcLKW, 4, __vcLKD, P.board, { r: 5, side: P.boardSide }));
+  lk.add(rbox(__vcLKW, 4, __vcLKD, '#e6e9ec', { r: 5, side: '#cdd2d8' })); /* (frosted) the lock on a light plate */
   U.lockFace = ink(__vcLKW, __vcLKD, __vcLockDraw, { ppu: 10, lit: false, state: { open: 0 } }); U.lockFace.position.y = 4.1; lk.add(U.lockFace); __vcOwn(lk);
   // (comment 703) the class feeds the object: lit signals from the code card's data lines and its like() line to the new card's edge (feed: [[x0, z0, x1, z1], …])
   U.rFeed = (Array.isArray(p.feed) ? p.feed : []).map(f => __vcRide(g, [[Number(f[0]), 1.4, Number(f[1])], [Number(f[2]), 1.4, Number(f[3])]]));
