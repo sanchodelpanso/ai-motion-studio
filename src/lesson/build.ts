@@ -29,7 +29,8 @@ export interface LessonFile {
   /** The interface's design tokens (Lesson.theme). */
   theme?: Record<string, string>;
   /** How the lesson is framed and the time its story runs to (Lesson.chrome, Lesson.deadline); an editorial one's own things. */
-  chrome?: 'card' | 'immersive' | 'editorial';
+  chrome?: 'card' | 'immersive' | 'editorial' | 'camera';
+  camera?: Lesson['camera'];
   deadline?: { label: string; at: string };
   editorial?: Lesson['editorial'];
   steps: (Omit<Step, 'at' | 'title'> & {
@@ -183,7 +184,7 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     stage: { module: a.module, frame: file.chrome === 'immersive' ? [960, 600] : file.chrome === 'editorial' ? [960, 472] : LESSON_FRAME, scene: { seq, defs: stageDefs } },
     ...(file.assets && { assets: file.assets }),
     knobs, pins, ...(file.moves && { moves: file.moves }), ...(file.audio && { audio: file.audio }), ...(file.theme && { theme: file.theme }),
-    ...(file.chrome && { chrome: file.chrome }), ...(file.deadline && { deadline: file.deadline }), ...(file.editorial && { editorial: file.editorial }),
+    ...(file.chrome && { chrome: file.chrome }), ...(file.camera && { camera: file.camera }), ...(file.deadline && { deadline: file.deadline }), ...(file.editorial && { editorial: file.editorial }),
     steps,
   };
   return { lesson: steps.length ? lesson : null, problems };

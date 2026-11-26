@@ -420,6 +420,7 @@ export class LessonPlayer extends HTMLElement {
       this.emit('input', { knob: name, value: k.stops[index], from: k.stops[prev] });
       const note = k.notes?.[index];
       this.ui?.announce(`${k.label}: ${k.stops[index]}.${note ? ` ${note}.` : ''}`);
+      this.ui?.camera?.input(this.state.passed.includes(this.step().id));
       this.onInput(name, index);
     }
     this.save();
@@ -488,6 +489,26 @@ export class LessonPlayer extends HTMLElement {
     this.sound.shutter();
     this.touch();
     if (g && (g.kind === 'equals' || g.kind === 'range') && g.capture) this.settle(step, true);
+    this.printShot(step);
+  }
+  /** A camera lesson's capture (camera.ts): the photo printed with its EXIF and a verdict, a keeper once the task is passed. */
+  private printShot(step: Step) {
+    const cam = this.ui?.camera, L = this.lesson!;
+    if (!cam) return;
+    const spec = L.camera ?? {}, name = spec.knob ?? Object.keys(L.knobs)[0], k = L.knobs[name];
+    if (!k) return;
+    const i = this.state.knobs[name] ?? 0, ok = this.state.passed.includes(step.id), pr = step.print;
+    const shot = this.snapshot(name, i);
+    // cropped round what the verdict is about (the reticles' points), near the picture's own scale: shrunk whole, a soft
+    // background would read as sharp in a print 200 px wide
+    let crop: [number, number, number, number] | undefined;
+    const pts = (step.viewfinder?.reticles ?? []).map(r => this.stage?.anchor(r.on, r.anchor)).filter((p): p is [number, number] => !!p);
+    if (shot && pts.length) {
+      const k = shot.width / STAGE.view.w, w = 360 * k, hh = w * 222 / 392;
+      const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length * k, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length * k;
+      crop = [Math.max(0, Math.min(shot.width - w, cx - w / 2)), Math.max(0, Math.min(shot.height - hh, cy - hh / 2)), w, hh];
+    }
+    cam.capture(shot, `${spec.focal ?? '50mm'} · ${k.stops[i]} · ${spec.shutter?.[i] ?? '1/250'}s · ISO ${spec.iso ?? 100}`, ok ? pr?.ok ?? 'A keeper' : pr?.no ?? 'Not this one', ok, crop);
   }
   /** An answer card picked: right when it is the stop the picture was made at; each answer says why. */
   private answer(option: string) {
@@ -667,11 +688,20 @@ export class LessonPlayer extends HTMLElement {
     this.stats.frames++;
     const ui = this.ui!, resting = this.t === this.target, anchor = (on: string, name: string) => this.stage!.anchor(on, name);
     ui.placePins(id => { const p = this.lesson!.pins?.[id]; return p ? this.stage!.anchor(p.on, p.anchor) : null; });
+    // a camera lesson's picture in picture (camera.ts): the take drawn at another step's view with the knobs as they are,
+    // copied, and the live picture drawn again over it before the frame is shown
+    const cam = ui.camera;
+    if (cam?.pipDue && resting) {
+      const pip = this.step().pip, ps = pip && this.lesson.steps.find(x => x.id === pip.step);
+      if (ps) { this.stage.draw(ps.at, owned); cam.pipFrom(ui.canvas); this.stage.draw(this.t, owned); }
+      if (!this.springs.size) cam.pipDue = false;
+    }
     ui.tools?.frame(ui.canvas, anchor, resting);
+    cam?.frame(ui.canvas, resting, anchor);
     ui.talk?.frame(anchor);
     ui.ed?.frame(anchor);
     // the step's speech once the camera has arrived (its bubbles placed by where things now are)
-    if (resting && this.talkDue) { this.talkDue = false; ui.talk?.begin(); ui.games?.begin(); ui.ed?.begin(); this.sayFindWord(); }
+    if (resting && this.talkDue) { this.talkDue = false; ui.talk?.begin(); ui.games?.begin(); ui.ed?.begin(); this.sayFindWord(); if (cam && this.step().viewfinder) { this.sound.beep(); cam.focusLock(); } }
     if (this.dissolving) { this.dissolving = false; ui.thaw(); }
     // what is drawn from a still camera (a comparison's other picture) once it rests, or the canvas changed size
     if (resting && (!this.resting || this.compareDue)) { this.compareDue = false; ui.tools?.rested(); }

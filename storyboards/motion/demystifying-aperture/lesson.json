@@ -1,5 +1,23 @@
 {
  "take": "scale@lesson",
+ "chrome": "camera",
+ "camera": {
+  "focal": "50mm",
+  "iso": 100,
+  "shutter": [
+   "1/4000",
+   "1/2000",
+   "1/1000",
+   "1/500",
+   "1/250",
+   "1/125",
+   "1/60",
+   "1/30",
+   "1/15"
+  ],
+  "locked": "1/250",
+  "knob": "aperture"
+ },
  "knobs": {
   "aperture": {
    "label": "Aperture",
@@ -127,6 +145,22 @@
      0
     ]
    ]
+  },
+  "beam": {
+   "drives": [
+    "lens.beam"
+   ],
+   "keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0.9,
+     1
+    ]
+   ],
+   "hold": true
   }
  },
  "steps": [
@@ -165,7 +199,7 @@
     "title": "The golden rule of f-numbers",
     "body": "Aperture is measured in **f-stops**, and the scale runs backwards. The f-number divides the **focal length**: on this 50 mm lens, **f/2** is a 25 mm opening and **f/16** about 3 mm. **Small number, big opening.**"
    },
-   "prompt": "Drag across three stops and watch the blades.",
+   "prompt": "Drag across three stops and watch the blades and the beam of light.",
    "controls": [
     "aperture"
    ],
@@ -177,7 +211,10 @@
     "knob": "aperture",
     "count": 3
    },
-   "passed": "Got it! A smaller f-number means a wider opening."
+   "passed": "Got it! A smaller f-number means a wider opening.",
+   "enter": [
+    "beam"
+   ]
   },
   {
    "id": "shallow",
@@ -190,9 +227,9 @@
    "reveal": "after",
    "card": {
     "title": "Creating soft blur",
-    "body": "Wide open, the lens keeps only a **thin slice** of the scene sharp. The toy car stays crisp while the trees and peaks behind it melt into a creamy blur photographers call **bokeh**. Drag the **loupe** over the car, then the trees."
+    "body": "Wide open, the lens keeps only a **thin slice** of the scene sharp. The toy car stays crisp while the cabins and string lights behind it melt into glowing orbs photographers call **bokeh**: round wide open, nine-sided like the blades once you stop down a little. Drag the **loupe** over the car, then the lights."
    },
-   "prompt": "Open the lens all the way, to f/2 or f/1.4, and watch what happens behind the car.",
+   "prompt": "Open the lens all the way, to f/2 or f/1.4, and watch the lights behind the car.",
    "controls": [
     "aperture"
    ],
@@ -217,6 +254,10 @@
    "passed": "That's shallow focus: the background melts away.",
    "retry": {
     "above": "Wider still: smaller f-numbers open the lens. Go down to f/2 or f/1.4."
+   },
+   "af": {
+    "on": "town",
+    "anchor": "car"
    }
   },
   {
@@ -243,7 +284,8 @@
    "compare": {
     "knob": "aperture",
     "with": "f/2",
-    "after": true
+    "after": true,
+    "x": 0.4
    },
    "goal": {
     "kind": "range",
@@ -255,13 +297,17 @@
    "passed": "Deep focus: sharp from the track to the peaks.",
    "retry": {
     "below": "Not yet: the peaks are still soft. Close down further, toward f/16."
+   },
+   "af": {
+    "on": "town",
+    "anchor": "train"
    }
   },
   {
    "id": "light",
    "title": "Light effects",
    "move": 1.4,
-   "layout": "lab",
+   "layout": "split",
    "set": {
     "aperture": "f/5.6"
    },
@@ -269,7 +315,7 @@
     "title": "The light trade-off",
     "body": "Aperture controls **light** too. With the camera's other settings locked, opening up floods the sensor and the photo brightens; closing down starves it and the photo darkens. Every full stop **doubles** or **halves** the light: one **EV**."
    },
-   "prompt": "Turn to both ends of the scale and watch the light meter.",
+   "prompt": "Turn to both ends of the scale and watch the meter and the histogram.",
    "controls": [
     "aperture"
    ],
@@ -289,7 +335,11 @@
      "f/22"
     ]
    },
-   "passed": "Eight stops from end to end: 256 times the light."
+   "passed": "Eight stops from end to end: 256 times the light.",
+   "af": {
+    "on": "town",
+    "anchor": "train"
+   }
   },
   {
    "id": "ring",
@@ -323,6 +373,10 @@
    "retry": {
     "below": "Still too open: turn on toward the bigger numbers.",
     "above": "Too far: that's narrower than f/4. Turn back toward f/1.4."
+   },
+   "pip": {
+    "step": "shallow",
+    "label": "VIEWFINDER"
    }
   },
   {
@@ -331,13 +385,13 @@
    "move": 2.2,
    "layout": "lab",
    "set": {
-    "aperture": "f/5.6"
+    "aperture": "f/11"
    },
    "card": {
     "title": "Mission: isolate the train",
-    "body": "The houses and trees behind the train compete for attention. Set an aperture that blurs them away and keeps the train crisp, then press **Capture**."
+    "body": "The cabins and pines behind the train compete for attention. Set an aperture that blurs them away and keeps the train crisp, then press the **shutter**."
    },
-   "prompt": "Make the train stand out, then press Capture.",
+   "prompt": "Make the train stand out, then press the shutter.",
    "controls": [
     "aperture"
    ],
@@ -356,7 +410,7 @@
       "anchor": "houseTeal",
       "label": "Background",
       "want": "soft",
-      "sharpFrom": "f/5.6"
+      "sharpFrom": "f/8"
      }
     ]
    },
@@ -364,12 +418,16 @@
     "kind": "range",
     "knob": "aperture",
     "from": "f/1.4",
-    "to": "f/4",
+    "to": "f/5.6",
     "capture": true
    },
    "passed": "Great shot! Opening up blurred the clutter and made the train the star.",
    "retry": {
-    "above": "The background is still too sharp. A smaller f-number opens the lens and blurs it more."
+    "above": "The cabins behind are still too sharp. A smaller f-number opens the lens and blurs them more."
+   },
+   "print": {
+    "ok": "Train isolated, background melted",
+    "no": "Background still competing"
    }
   },
   {
@@ -382,9 +440,9 @@
    },
    "card": {
     "title": "Mission: landscape focus",
-    "body": "Pines up close, peaks far away: a landscape photographer wants **both** sharp. Set an aperture that brings the far peaks into focus too, then press **Capture**."
+    "body": "Wildflowers and pines up close, peaks far away: a landscape photographer wants **all** of it sharp. Set an aperture that brings the far peaks into focus too, then press the **shutter**."
    },
-   "prompt": "Bring the peaks into focus too, then press Capture.",
+   "prompt": "Bring the peaks into focus too, then press the shutter.",
    "controls": [
     "aperture"
    ],
@@ -418,6 +476,10 @@
    "passed": "Perfect landscape setting! The small opening brought the far peaks into focus.",
    "retry": {
     "below": "Look at the peaks: they're still soft. Raise the f-number to shrink the opening."
+   },
+   "print": {
+    "ok": "Sharp from pines to peaks",
+    "no": "Peaks still soft"
    }
   },
   {
@@ -434,7 +496,7 @@
    },
    "card": {
     "title": "Read the blur",
-    "body": "Look at the far trees and the peaks. How sharp are they next to the car?"
+    "body": "Look at the string lights and the far trees. How sharp are they next to the car?"
    },
    "prompt": "Which f-stop made this photo?",
    "viewfinder": {},
@@ -447,9 +509,9 @@
      "f/22"
     ],
     "explain": {
-     "f/1.4": "f/1.4 is wide open: only the car is sharp, the trees and peaks melt into blur.",
+     "f/1.4": "f/1.4 is wide open: only the car is sharp, the lights melt into big orbs.",
      "f/5.6": "f/5.6 sits in the middle of the scale: the background softens, but stays easy to read.",
-     "f/22": "f/22 is the smallest opening: everything from the car to the peaks is crisp."
+     "f/22": "f/22 is the smallest opening: everything from the car to the lights is crisp."
     }
    },
    "passed": "Correct!",

@@ -1,21 +1,38 @@
 {
  "$name": "lens",
- "about": "A 50 mm prime lens built as a real one is, its iris of nine blades inside.",
- "size": [80,80],
+ "about": "A 50 mm prime lens built as a real one is, its iris of nine blades inside, its front element multi-coated; a beam of light into it on the f-stop scale's step.",
+ "size": [
+  80,
+  80
+ ],
  "params": {},
  "channels": {
   "aperture": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 the blades close from f/1.4 (wide open) to f/22, an eighth of the way per full stop"
+   "about": "0 \u2192 1 the blades close from f/1.4 (wide open) to f/22, an eighth of the way per full stop"
   },
   "breathe": {
    "kind": "number",
    "default": 0,
-   "about": "−1 → 1 added to the aperture, a quarter of the scale either way: the blades breathing (a move of the lesson's own)"
+   "about": "\u22121 \u2192 1 added to the aperture, a quarter of the scale either way: the blades breathing (a move of the lesson's own)"
   },
-  "glow": {"kind":"progress","default":0,"about":"0 → 1 the aperture ring lit mint round its edges"}
+  "glow": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the aperture ring lit mint round its edges"
+  },
+  "beam": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the light the lens takes in shown as a beam into its glass, as wide there as the opening (the f-stop scale's step)"
+  }
  },
- "code": {"file":"parts/lens/lens.js"},
- "made": {"by":"hand","at":1795648763556}
+ "code": {
+  "file": "parts/lens/lens.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1795648763556
+ }
 }

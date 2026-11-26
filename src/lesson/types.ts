@@ -233,7 +233,7 @@ export interface Step {
   /** A round magnifier the learner drags over the picture (after: once the task is passed). */
   loupe?: { zoom?: number; size?: number; at?: [number, number]; after?: boolean };
   /** The picture at another stop of a knob beside the live one, split by a divider the learner drags. */
-  compare?: { knob: string; with: string; after?: boolean };
+  compare?: { knob: string; with: string; after?: boolean; /** where its divider starts, as a fraction of the picture's width (.62) */ x?: number };
   /** A light meter for a knob: exposure values from its `zero` stop, one per stop (+ wider, − narrower). */
   meter?: { knob: string; zero: string };
   /** The knob turned by dragging round a part's axis (its anchor), by the wheel over it, or by ← → on its readout. */
@@ -282,6 +282,12 @@ export interface Step {
   talk?: Talk;
   /** A ticket of the facts (a boarding pass): its title, its fields (a fact's value, or a fixed one; `was`: the value it replaced, struck through), a stamp. */
   ticket?: { title: string; stamp?: string; from?: [string, string]; to?: [string, string]; fields: { label: string; value?: string; fact?: string; was?: string }[] };
+  /** A camera lesson's (camera.ts): the focus point over a part's named point, confirmed with a beep as the camera settles. */
+  af?: { on: string; anchor: string };
+  /** A camera lesson's picture in picture: the photo another step's view shows, at the knobs' stops now (the lens's ring turned beside it). */
+  pip?: { step: string; label?: string };
+  /** A camera lesson's print on Capture: its verdict when the task is passed, and when it is not. */
+  print?: { ok?: string; no?: string };
 }
 
 export interface Lesson {
@@ -307,7 +313,9 @@ export interface Lesson {
    * the card and the header, panels and controls float on it as frosted glass; "editorial", a 16:9 card: an ivory bar
    * over a full photo, warm cards on it, a paper boarding pass (editorial.ts).
    */
-  chrome?: 'card' | 'immersive' | 'editorial';
+  chrome?: 'card' | 'immersive' | 'editorial' | 'camera';
+  /** A camera lesson's camera (camera.ts): its lens, its ISO, the shutter speed for each stop as it sets them itself, the speed locked (a meter's step), the knob that is its aperture. */
+  camera?: { focal?: string; iso?: number; shutter?: string[]; locked?: string; knob?: string };
   /** An editorial lesson's own things: the route (the bar's ends), the agent's name, her face (for a portrait), the pass. */
   editorial?: {
     route?: [string, string]; agent?: string;

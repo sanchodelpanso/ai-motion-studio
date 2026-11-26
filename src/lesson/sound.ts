@@ -8,7 +8,7 @@ export class Sound {
   private noise: AudioBuffer | null = null;
   private nextClick = 0;
   /** How many clicks and chimes have been scheduled (for the spike's checks). */
-  played: { clicks: number; chimes: number; shutters?: number } = { clicks: 0, chimes: 0 };
+  played: { clicks: number; chimes: number; shutters?: number; beeps?: number } = { clicks: 0, chimes: 0 };
   muted: boolean;
 
   constructor() {
@@ -82,6 +82,19 @@ export class Sound {
       src.connect(band).connect(g).connect(c.destination); src.start(at); src.stop(at + len + .01);
     });
     this.played.shutters = (this.played.shutters ?? 0) + 1;
+  }
+
+  /** A camera's focus confirmed: two short high beeps, quiet. */
+  beep() {
+    const c = this.ctx;
+    if (!c || this.muted || c.state !== 'running') return;
+    const t = c.currentTime + .01;
+    [0, .085].forEach(d => {
+      const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 2730;
+      g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.035, t + d + .006); g.gain.exponentialRampToValueAtTime(.0001, t + d + .055);
+      o.connect(g).connect(c.destination); o.start(t + d); o.stop(t + d + .06);
+    });
+    this.played.beeps = (this.played.beeps ?? 0) + 1;
   }
 
   dispose() { void this.ctx?.close(); this.ctx = null; }

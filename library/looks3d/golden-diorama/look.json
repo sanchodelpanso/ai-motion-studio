@@ -1,0 +1,6 @@
+{
+  "id": "golden-diorama",
+  "name": "Golden Hour Diorama",
+  "notes": "The aperture lesson's v2 look (showcases/photography/v2/README.md): a toy diorama at golden hour, lit and baked in Blender (showcases/photography/v2/diorama.py) and drawn here without live lights: baked light maps on what keeps its own textures, live reflections of the sunset on the glossy toys, a warm haze toward the mountains, a sunset sky behind. The lens is lit by a dark studio's softboxes and a warm sun patch, from its environment alone. AgX tone mapping, as Blender's. FX: a depth of field gathered through a nine-sided kernel, the iris's own shape, and real bokeh for the point lights (FX.lights): nine-sided orbs as big as their circles of confusion, dimmer as they grow; exposure; a light grade. 1 unit = 1 mm, y up.",
+  "examples": []
+}

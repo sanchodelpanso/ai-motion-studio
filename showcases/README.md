@@ -10,6 +10,7 @@ Five or six showcases for an e-learning agency, made with the studio. Some are v
 | [PLAN.md](PLAN.md) | Lessons in the studio: the phases from here, phase 1 as built and checked, and the decisions open before the full photography lesson |
 | [photography/make-board.ts](photography/make-board.ts) | Made the `demystifying-aperture` lesson board once, from the spike's three steps |
 | [photography/lesson-plan.md](photography/lesson-plan.md) | The ten-step aperture lesson as built (phase 2): the stage, the steps, what the player gained |
+| [photography/v2/](photography/v2/README.md) | Version 2 of the aperture lesson: the golden-hour toy diorama built and light-baked in Blender (diorama.py), its models' sources, the camera chrome, and scripts to check it |
 | [photography/stage.ts](photography/stage.ts) | Laid the ten steps out on the board: the camera's views and arcs, the optics, lesson.json (run while tuning) |
 | [photography/make-blur-test.ts](photography/make-blur-test.ts), [photoprint.js](photography/photoprint.js), [depth-map.py](photography/depth-map.py) | The blur test (decision 5): the board `aperture-blur-test`, a generated toy-town photo blurred by its estimated depth beside the live 3D blur |
 | [english/lesson-plan.md](english/lesson-plan.md) | The languages showcase as built: "Check-in at the Airport", an English for Travel sample lesson on the board `check-in-at-the-airport`. Its photos are generated, every word and number on them is code |

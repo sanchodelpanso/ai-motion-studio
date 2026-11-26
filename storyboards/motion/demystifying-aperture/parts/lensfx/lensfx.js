@@ -16,4 +16,8 @@ function update(g, p, ch) {
   FX.blur = photo * 1.4 / N;
   FX.focus = Math.max(0, ch.focus ?? 0);
   FX.exposure = Math.pow(2, (4 - s) * PICTURE_STOP * Math.max(0, Math.min(1, ch.light ?? 0)) * photo);
+  // the bokeh's shape, the iris's: round wide open (the blades pulled back), the blades' nine-sided hole from f/2.8 on,
+  // turned as the blades turn when they close
+  FX.round = Math.max(0, Math.min(1, 1 - s / 2)) * .9;
+  FX.blades = s * 2.2 * Math.PI / 180 + Math.PI / 18;
 }

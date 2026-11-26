@@ -109,3 +109,22 @@ The board `aperture-blur-test` puts the same aperture scale on two pictures, to 
   - blurred per pixel by the same gather, in disparity ([photoprint.js](photoprint.js)).
 
 The photo reads as a real miniature, but it is a still: the camera cannot travel, and each photo view would need its own photo. The live blur keeps decision 4's one stage. The creator chooses.
+
+## Version 2: golden hour, baked in Blender, camera-first (2026-11-26)
+
+The creator's two reference pictures ([refs-v2/](refs-v2/)) and a design review replaced the light "Optical Daylight" interface and the pastel daylight world:
+
+- **Interface:** the player's new `chrome: "camera"` ([src/lesson/camera.ts](../../src/lesson/camera.ts)). It is dark and camera-first, uses amber and monospace telemetry, and has:
+  - a shutter button, with a blackout and a print stamped with EXIF;
+  - a live histogram;
+  - a picture-in-picture viewfinder on the ring step;
+  - a folding reading card;
+  - passed tasks that fold so they never contradict the picture.
+- **World:** a toy diorama at golden hour, light-baked in Blender. The models are found (Poly Haven, CC0) and generated (TRELLIS, from product shots made to the references).
+- **Look:** `golden-diorama`. It draws the bake with no live lights, a nine-sided depth of field and real bokeh for the string lights.
+- **Steps:**
+  - Light Effects is now a split step on a close train shot, its stops drawn as irises.
+  - Step 02 shows a beam of light into the lens.
+  - The copy names what the new world shows.
+
+How it is built, baked and checked: [v2/README.md](v2/README.md).

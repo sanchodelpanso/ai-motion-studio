@@ -202,7 +202,7 @@ export class StepTools {
     if (this.step.compare?.after) this.makeCompare();
   }
   /** A comparison not waiting for the task: made once the camera rests on the step. */
-  rested() { if (this.step.compare && !this.step.compare.after && !this.compare) this.makeCompare(); else if (this.compare) this.refreshCompare(); }
+  rested() { if (this.step.compare && (!this.step.compare.after || this.shownAfter) && !this.compare) this.makeCompare(); else if (this.compare) this.refreshCompare(); }
 
   private makeLoupe() {
     const l = this.step.loupe!, size = l.size ?? 150, [x, y] = l.at ?? [VIEW.w * .7, VIEW.h * .42];
@@ -224,7 +224,7 @@ export class StepTools {
     const left = h('div', { class: 'side l' }, esc(c.with)), right = h('div', { class: 'side r' });
     el.append(divider, left, right);
     // it starts right of the middle: a card at the top left covers the picture's left
-    this.compare = { el, canvas: null, x: Math.round(VIEW.w * .62), left, right, stop, at: c.with };
+    this.compare = { el, canvas: null, x: Math.round(VIEW.w * (c.x ?? .62)), left, right, stop, at: c.with };
     // the comparison's own labels say both stops: the badge would sit on its divider
     if (this.badge) this.badge.style.display = 'none';
     // the two sides' labels ride either side of the divider's handle, clear of a card at the top and the badge

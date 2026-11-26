@@ -6,6 +6,7 @@ import { GAMES_CSS, StepGames, type GameHandlers } from './games.ts';
 import { StepTalk, TALK_CSS, type TalkHandlers } from './talk.ts';
 import { StepTools, TOOLS_CSS, type ToolHandlers } from './tools.ts';
 import { ED_CSS, EdStep, Pass, TopBar, type EdHandlers } from './editorial.ts';
+import { CAMERA_CSS, CameraChrome } from './camera.ts';
 import type { Knob, Lesson, State, Step } from './types.ts';
 import type { Voice } from './voice.ts';
 
@@ -178,7 +179,8 @@ ${TOOLS_CSS}
 ${TALK_CSS}
 ${CHROME_CSS}
 ${GAMES_CSS}
-${ED_CSS}`;
+${ED_CSS}
+${CAMERA_CSS}`;
 
 const SVG = {
   back: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>',
@@ -281,6 +283,8 @@ export class UI {
   private bar: TopBar | null = null;
   private pass: Pass | null = null;
   ed: EdStep | null = null;
+  /** A camera lesson (Lesson.chrome "camera", camera.ts): its dark chrome's own things. */
+  camera: CameraChrome | null = null;
 
   constructor(host: HTMLElement, private readonly lesson: Lesson, private readonly on: UIHandlers) {
     this.host = host.attachShadow({ mode: 'open' });
@@ -325,6 +329,7 @@ export class UI {
     this.stage.append(head, this.view, this.seam, this.live);
     if (this.bar && this.pass) { this.stage.append(this.bar.root); this.view.append(this.pass.root); }
     this.host.append(this.stage);
+    if (lesson.chrome === 'camera') { this.stage.classList.add('camera'); this.camera = new CameraChrome(this.stage, this.view, lesson); }
     // presses and keys anywhere unlock the sound; on the picture, a press may hit a hotspot and a wheel turn a knob
     this.stage.addEventListener('pointerdown', () => on.press(), { capture: true });
     this.stage.addEventListener('keydown', e => { on.press(); if (e.key === 'Escape') this.hideTip(); }, { capture: true });
@@ -480,6 +485,7 @@ export class UI {
     this.passed(passed ? step.passed ?? '' : null, false);
     // the pins and tip stay over the panels
     this.view.append(this.pins, this.tip);
+    this.camera?.show(step, state, passed, add);
   }
 
   /** An editorial step: the last one's cards go, then this one's come in (editorial.ts). */
@@ -516,6 +522,7 @@ export class UI {
     card.classList.add('in-r'); card.addEventListener('animationend', () => card.classList.remove('in-r'), { once: true });
     if (step.layout === 'split' && this.panelEl) this.panelEl.prepend(card);
     else { this.view.append(card); this.layer.push(card); this.view.append(this.pins, this.tip); }
+    this.camera?.cardShown(card);
   }
 
   private continueOf() {
@@ -571,6 +578,7 @@ export class UI {
     this.knobsNow[name] = index;
     this.ed?.knobs(this.knobsNow);
     this.tools?.knobsChanged(this.knobsNow);
+    this.camera?.knob(name, index);
   }
   focusControl() { const first = this.scales.values().next().value as ScaleView | undefined; (first?.input ?? this.title).focus({ preventScroll: true }); }
 

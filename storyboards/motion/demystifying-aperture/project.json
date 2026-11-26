@@ -1,7 +1,7 @@
 {
  "$format": 2,
  "version": 1,
- "look": {"library":"optical-daylight","version":"v1","dim":"3d"},
+ "look": {"library":"golden-diorama","version":"v1","dim":"3d"},
  "components": {"$files":"parts/*/part.json","order":["lens","lensfx","toytown"]},
  "sequences": {"$files":"takes/*/take.json","order":["scale@lesson"]},
  "play": {
