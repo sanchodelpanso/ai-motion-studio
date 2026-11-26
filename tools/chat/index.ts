@@ -119,9 +119,10 @@ function describeBoard(doc: StoryboardDoc): string {
     `## ${boardRef(doc.id)}: "${doc.title}"`,
     [`${timeText(doc.duration)}`, `${doc.scenes.length} scenes`, `${doc.chapters.length} chapters`, `plan revision ${doc.review?.revision ?? 0}${doc.review?.accepted ? ' (accepted)' : ''}`,
       doc.target ? `made in ${doc.target}` : '', lookName(doc) ? `produced in the 2D look ${lookName(doc)}` : 'no 2D look chosen yet',
-      doc.voice ? 'voiced' : 'not voiced', `${doc.assets?.length ?? 0} assets`, open.length ? `${open.length} open comments` : ''].filter(Boolean).join(' · '),
+      doc.voice ? 'voiced' : 'not voiced', `${doc.assets?.length ?? 0} assets`, open.length ? `${open.length} open comments on the plan` : ''].filter(Boolean).join(' · '),
     doc.kicker || doc.lede ? line(`${doc.kicker ?? ''} ${doc.lede ?? ''}`) : '',
     doc.brief ? `Brief: ${clip(line(JSON.stringify(doc.brief)), 600)}` : '',
+    openNotesText(doc),
   ];
   for (const c of doc.chapters) {
     const ss = scenesOf(doc, c.id);
@@ -175,9 +176,28 @@ const framesText = (n: { start: number; end: number; text: string }, fps: number
 const noteLine = (n: NonNullable<NonNullable<StoryboardDoc['sequence']>['notes']>[number], fps: number) =>
   `- Comment ${n.n} (id ${n.id}, ${timeText(n.start)}–${timeText(n.end)}, ${framesText(n, fps)}${noteImages(n).length ? `, with the picture${noteImages(n).length > 1 ? 's' : ''} ${noteImages(n).join(', ')}` : ''}): ${clip(line(n.text), 600)}\n  ${n.done ? `Done: ${n.done.reply ?? 'marked done'}` : n.declined ? `Declined by the last fix run (still open): ${n.declined.reason}` : 'Open: no fix run has addressed it yet.'}`;
 
+type TimelineNote = NonNullable<NonNullable<StoryboardDoc['sequence']>['notes']>[number];
+/** The scene a timeline comment is on: the one it starts in, else the first it overlaps. */
+const noteScene = (doc: StoryboardDoc, n: TimelineNote) => doc.scenes.find(x => n.start >= x.start && n.start < x.end) ?? doc.scenes.find(x => n.start < x.end && n.end > x.start);
+
+/**
+ * The timeline comments still open on a board, newest first, one line each: its number, moment, scene and the take
+ * it was written on (a take can span scenes, so the scene the creator has selected may not be the comment's).
+ */
+export function openNotesText(doc: StoryboardDoc, max = 8): string {
+  // open as the app's comment list says it: not done and not declined ("Not applied")
+  const open = (doc.sequence?.notes ?? []).filter(n => !n.done && !n.declined).sort((a, b) => b.n - a.n);
+  if (!open.length) return '';
+  const one = (n: TimelineNote) => {
+    const s = noteScene(doc, n), take = /take ([\w-]+@[\w-]+)/.exec(n.text)?.[1];
+    return `- ${noteRef(doc.id, n.n)}, ${timeText(n.start)}–${timeText(n.end)}${s ? ` on ${boardRef(doc.id, s.id)} "${s.title}"` : ''}${take ? `, take ${take}` : ''}${n.by ? `, by ${n.by}` : ''}: ${clip(line(n.text.replace(/\[Area:[^\]]*\]\s*$/, '')), 200)}`;
+  };
+  return `Open comments on the timeline (${open.length}${open.length > max ? `, the ${max} newest` : ''}; read one by its reference):\n${open.slice(0, max).map(one).join('\n')}`;
+}
+
 /** A timeline comment by its number: what it asks and how it stands, the scene it is on and the moment in it to look at. */
-function describeNote(doc: StoryboardDoc, n: NonNullable<NonNullable<StoryboardDoc['sequence']>['notes']>[number]): string {
-  const s = doc.scenes.find(x => n.start >= x.start && n.start < x.end) ?? doc.scenes.find(x => n.start < x.end && n.end > x.start);
+function describeNote(doc: StoryboardDoc, n: TimelineNote): string {
+  const s = noteScene(doc, n);
   const into = s ? Math.round((n.start - s.start) * 10) / 10 : 0, fps = fpsOf(doc), r3 = (v: number) => Math.round(v * 1000) / 1000;
   // its frames as moments into the scene it starts on (look_at sees one scene), each frame drawn at its start
   const list = noteFrameList(n.text);

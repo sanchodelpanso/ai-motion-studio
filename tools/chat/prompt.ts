@@ -8,7 +8,7 @@ import { LIBRARY_SCOPE, sizeText, timeText, type Chat, type ChatMessage, type Lo
 import { MAX_EXTRA_CHARS } from '../../src/storyboard/regenerate.ts';
 import { FIGURE_KIT_DOCS } from '../../src/storyboard/kit-figures.ts';
 import { decisionsText, readDecisions } from './decisions.ts';
-import { board, catalog, describeRef } from './index.ts';
+import { board, catalog, describeRef, openNotesText } from './index.ts';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { LESSON_FILE } from '../../src/lesson/build.ts';
@@ -527,10 +527,12 @@ export async function promptFor(chat: Chat, message: ChatMessage, inline = false
   const refs = loop ? [] : findChatRefs(message.text).slice(0, MAX_REFS);
   const here = message.context?.board ?? (chat.scope === LIBRARY_SCOPE ? undefined : chat.scope);
   const read = await Promise.all(refs.map(r => describeRef(r, here).then(t => clip(t, MAX_REF), e => `${r.raw}: ${(e as Error).message}`)));
+  // the comments still open on the board they are on, so "fix the comment" never starts with a search for it
+  const notes = here && !loop ? await board(here).then(openNotesText, () => '') : '';
   return [
     before.length ? `## The conversation so far\n\n${before.map((m, i) => said(m, i >= before.length - 12)).join('\n\n')}` : '',
     waiting.length ? `## Waiting for the creator's OK\n${waiting.map(a => `- "${a.title}" (${a.method} ${a.path})`).join('\n')}` : '',
-    message.context ? `## Where the creator is\nThey wrote this ${whereText(message.context)}.` : '',
+    message.context || notes ? `## Where the creator is\n${message.context ? `They wrote this ${whereText(message.context)}.` : ''}${message.context && notes ? '\n' : ''}${notes}` : '',
     `## ${message.agent ? `The review loop asks you, the ${message.agent}, now` : 'The creator says now'}\n${message.text || (message.files?.length ? '(only files)' : '(only pictures)')}`,
     inline && (message.images?.length || message.frames?.length)
       ? `## The pictures with it\nThey come with this message, ahead of its words, in order: ${[message.images?.length ? `first the creator's ${pictureList(message)} (attachment names them by those ids)` : '', message.frames?.length ? `${message.images?.length ? 'then ' : ''}the ${message.frames.length} frame picture${message.frames.length === 1 ? '' : 's'} its words list, one after another` : ''].filter(Boolean).join(', ')}. You have them already: never look at them again with a tool.`
