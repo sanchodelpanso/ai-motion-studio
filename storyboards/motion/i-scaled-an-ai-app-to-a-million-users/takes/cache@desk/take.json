@@ -133,7 +133,7 @@
  "span": ["same-question","redis","cdn","sticky-note"],
  "made": {
   "by": "hand",
-  "at": 1795673923904,
+  "at": 1795690769371,
   "notes": "cache@desk (scripts/ai-app/cache.mjs): scenes 20–23: the gallery scrolling, the same SELECT slips streaming to Postgres, digs / sorts / joins and three identical answers, DB CPU 99%; the Redis tray with its tile, DISK 5 ms against RAM 0.05 ms, a hit off the sticky note, a miss to Postgres once and a copy with its TTL, ten thousand from memory, DB CPU 8%; the CDN puck, Cloudflare and CloudFront, copies pinned on Tokyo, Warsaw, New York; RAM $3 / GB, a reboot blows the note away, sticky note and filing cabinet, USERS 50,000."
  }
 }

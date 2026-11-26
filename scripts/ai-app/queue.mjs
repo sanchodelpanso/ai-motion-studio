@@ -32,12 +32,15 @@ export function build(X) {
   const rnd = (() => { let s = 9151; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })();
 
   // ── cameras ── (front-on unless a yaw is given; a piece is whole in the frame or out of it)
-  const WHOCAM = C(-60, 40, 0, 40, 1290), PATH = C(250, 40, -60, 38, 2250), WHOLE = C(530, 40, 100, 40, 3400), RIGHT = C(1088, 40, 125, 40, 2500), CAFE = C(110, 30, 790, 38, 1180), LEFTQ = C(370, 40, 140, 38, 2700), QCAM = C(1030, 40, 135, 40, 2440, -22), WCAM = C(1040, 40, 135, 40, 2400, -22), QWIDE = C(1030, 40, 135, 40, 2440, -22);
-  cam(.3, X.valueAt('camera', 'orbit', 0)); cam(1.9, WHOCAM, 'eio'); cam(6.2, C(-58, 40, 0, 40, 1265)); cam(7.6, PATH, 'eio'); cam(33.7, C(252, 40, -60, 38, 2230));
+  // (the final pass, 2026-11-26) WHOCAM, PATH and LEFTQ are measured views now (frame-fit.mjs: 26–30 px clear). The
+  // three-quarter views of scenes 18–19 (yaw −22) cut the front row's names and ran the status note off the frame; no
+  // gate-out view has more than 5 px, so those beats play on the whole desk front-on (29 px clear), which is closer too
+  const WHOCAM = [-179, 40, -77, 0, 40, 1630, 20], PATH = [385, 40, -25, 0, 38, 2690, 20], WHOLE = C(530, 40, 100, 40, 3400), RIGHT = C(1088, 40, 125, 40, 2500), CAFE = C(110, 30, 790, 38, 1180), LEFTQ = [396, 40, 161, 0, 38, 2470, 20], QCAM = [598, 40, 204, 0, 40, 3080, 20], WCAM = [598, 40, 204, 0, 40, 3080, 20], QWIDE = [598, 40, 204, 0, 40, 3080, 20];
+  cam(.3, X.valueAt('camera', 'orbit', 0)); cam(1.9, WHOCAM, 'eio'); cam(6.2, [-177, 40, -77, 0, 40, 1606, 20]); cam(7.6, PATH, 'eio'); cam(33.7, [387, 40, -25, 0, 38, 2668, 20]);
   cam(35.0, RIGHT, 'eio'); cam(42.8, C(1090, 40, 125, 40, 2470));
-  cam(43.9, CAFE, 'eio'); cam(52.7, C(114, 30, 790, 38, 1150)); cam(54.3, LEFTQ, 'eio'); cam(59.8, C(372, 40, 140, 38, 2680));
-  cam(61.0, RIGHT, 'eio'); cam(63.4, C(1086, 40, 125, 40, 2480)); cam(64.7, QCAM, 'eio'); cam(68.2, C(1032, 40, 135, 40, 2410, -22)); cam(69.5, LEFTQ, 'eio'); cam(72.7, C(372, 40, 140, 38, 2680));
-  cam(74.1, WCAM, 'eio'); cam(80.6, C(1042, 40, 135, 40, 2370, -22)); cam(81.9, LEFTQ, 'eio'); cam(87.7, C(372, 40, 140, 38, 2680)); cam(89.0, QWIDE, 'eio'); cam(END, C(1032, 40, 135, 40, 2390, -22));
+  cam(43.9, CAFE, 'eio'); cam(52.7, C(114, 30, 790, 38, 1150)); cam(54.3, LEFTQ, 'eio'); cam(59.8, [398, 40, 161, 0, 38, 2450, 20]);
+  cam(61.0, RIGHT, 'eio'); cam(63.4, C(1086, 40, 125, 40, 2480)); cam(64.7, QCAM, 'eio'); cam(68.2, [600, 40, 204, 0, 40, 3052, 20]); cam(69.5, LEFTQ, 'eio'); cam(72.7, [398, 40, 161, 0, 38, 2450, 20]);
+  cam(74.1, WCAM, 'eio'); cam(80.6, [600, 40, 204, 0, 40, 3052, 20]); cam(81.9, LEFTQ, 'eio'); cam(87.7, [398, 40, 161, 0, 38, 2450, 20]); cam(89.0, QWIDE, 'eio'); cam(END, [600, 40, 204, 0, 40, 3052, 20]);
 
   // ═════════ scene 14 · twelve seconds ═════════
   const tGen = t14('generating'), tSlow = t14('slow'), tEight = t14('eight'), tSync = t14('synchronous'), tClicks = t14('clicks'), tFreezes = t14('freezes'), tReply = t14('sending');

@@ -35,14 +35,16 @@ export function build(X) {
   for (const [ch, v] of [['rows', 3], ['users', 500], ['m1', 500], ['m1k', 0], ['state', 0], ['pin', 1], ['drop', 1], ['flat', 1]]) key('hud', ch, 0, v);
 
   // ── cameras ──
-  const NINE = C(512, 40, -90, 38, 2480), BOT = C(470, 40, -150, 38, 2300), BILL = C(405, 45, -215, 40, 1900), PATH = C(250, 40, -30, 38, 2200), WHOCAM = C(-60, 40, 0, 40, 1290), BANDCAM = C(322, 8, 662, 31, 920), ALLOW = C(-76, 40, 0, 40, 1290), WIDE = C(390, 40, -40, 38, 2850), DIALCAM = C(246, 40, -22, 38, 2080);
+  // (the final pass, 2026-11-26) PATH, WHOCAM and ALLOW are measured views now (scripts/ai-app/frame-fit.mjs: 29–30 px clear,
+  // PATH with the cards that lie in front of the row to z 420); by eye PATH cut 69 px off AI MODEL's top and WHOCAM 34
+  const NINE = C(512, 40, -90, 38, 2480), BOT = [530, 40, -123, 0, 38, 2290, 20], BILL = C(405, 45, -215, 40, 1900), PATH = [385, 40, -25, 0, 38, 2690, 20], WHOCAM = [-179, 40, -77, 0, 40, 1630, 20], BANDCAM = C(322, 8, 664, 50, 1000), ALLOW = [-179, 40, -77, 0, 40, 1630, 20], WIDE = C(390, 40, -40, 38, 2850), DIALCAM = C(246, 40, -22, 38, 2080);
   cam(.3, X.valueAt('camera', 'orbit', 0)); cam(2.4, NINE, 'eio'); cam(12.1, C(514, 40, -90, 38, 2460));
-  cam(13.4, BOT, 'eio'); cam(18.9, C(468, 40, -150, 38, 2270)); cam(20.3, BILL, 'eio'); cam(25.6, C(407, 45, -215, 40, 1870));
-  cam(27.0, PATH, 'eio'); cam(32.3, C(250, 40, -30, 38, 2180)); cam(33.5, WHOCAM, 'eio'); cam(41.2, C(-58, 40, 0, 40, 1260));
-  cam(42.6, PATH, 'eio'); cam(49.9, C(252, 40, -28, 38, 2180)); cam(51.1, BANDCAM, 'eio'); cam(58.4, C(330, 8, 660, 32, 860));
-  cam(59.8, PATH, 'eio'); cam(66.8, C(250, 40, -30, 38, 2180)); cam(68.0, ALLOW, 'eio'); cam(69.9, C(-74, 40, 0, 40, 1262));
-  cam(71.2, PATH, 'eio'); cam(80.3, C(250, 40, -30, 38, 2180)); cam(81.4, DIALCAM, 'eio'); cam(84.5, C(246, 40, -22, 38, 2060));
-  cam(85.5, PATH, 'eio'); cam(88.9, C(250, 40, -30, 38, 2185)); cam(90.6, WIDE, 'eio'); cam(END, WIDE);
+  cam(13.4, BOT, 'eio'); cam(18.9, [532, 40, -123, 0, 38, 2268, 20]); cam(20.3, BILL, 'eio'); cam(25.6, C(407, 45, -215, 40, 1870));
+  cam(27.0, PATH, 'eio'); cam(32.3, [387, 40, -25, 0, 38, 2668, 20]); cam(33.5, WHOCAM, 'eio'); cam(41.2, [-177, 40, -77, 0, 40, 1606, 20]);
+  cam(42.6, PATH, 'eio'); cam(49.9, [387, 40, -25, 0, 38, 2668, 20]); cam(51.1, BANDCAM, 'eio'); cam(58.4, C(330, 8, 662, 50, 960));
+  cam(59.8, PATH, 'eio'); cam(66.8, [387, 40, -25, 0, 38, 2668, 20]); cam(68.0, ALLOW, 'eio'); cam(69.9, [-177, 40, -77, 0, 40, 1606, 20]);
+  cam(71.2, PATH, 'eio'); cam(80.3, [387, 40, -25, 0, 38, 2668, 20]); cam(81.4, DIALCAM, 'eio'); cam(84.5, C(246, 40, -22, 38, 2060));
+  cam(85.5, PATH, 'eio'); cam(88.9, [387, 40, -25, 0, 38, 2668, 20]); cam(90.6, WIDE, 'eio'); cam(END, WIDE);
 
   // ═════════ scene 9 · two nightmares ═════════
   // beat A: the spike was real users. Their beads take the request colour and are served, one after another
@@ -204,9 +206,10 @@ export function build(X) {
   // ═════════ scene 11 · the signed wristband ═════════
   const tSigned = t11('signed'), tStamp = t11('stamp'), tFlash = t11('flash'), tWithout = t11('without');
   const SX = BX + 157, SZ = BZ + 2;
-  node({ id: 'stamp', type: 'stamp', about: 'A rubber stamp that comes down on the wristband by itself.', at: { x: SX, y: 330, z: SZ, a: 0 }, params: {} });
+  node({ id: 'stamp', type: 'stamp', about: 'A rubber stamp that comes down on the wristband by itself.', at: { x: SX, y: 70, z: SZ + 300, a: 0 }, params: {} });
   show('stamp', tSigned - 1.5);
-  for (const [t, y, e] of [[tSigned - 1.5, 330], [tSigned - .6, 70, 'eout'], [tSigned - .28, 92, 'eio'], [tSigned, 3, 'ein'], [tStamp, 3], [tStamp + .2, 120, 'eout'], [tStamp + .6, 330, 'ein']]) key('stamp', 'at.y', t, y, e);
+  for (const [t, y, e] of [[tSigned - 1.5, 70], [tSigned - .6, 70], [tSigned - .28, 92, 'eio'], [tSigned, 3, 'ein'], [tStamp, 3], [tStamp + .2, 80, 'eout'], [tStamp + .6, 80]]) key('stamp', 'at.y', t, y, e);
+  for (const [t, z, e] of [[tSigned - 1.5, SZ + 300], [tSigned - .6, SZ, 'eout'], [tStamp + .2, SZ], [tStamp + .6, SZ + 300, 'ein']]) key('stamp', 'at.z', t, z, e);
   key('stamp', 'at.rz', tSigned - 1.5, .0); key('stamp', 'at.rz', tSigned - .28, -.08, 'eio'); key('stamp', 'at.rz', tSigned, 0, 'ein'); hide('stamp', tStamp + .6);
   key('band', 'seal', tSigned, 0); key('band', 'seal', tSigned + .05, 1);
   // every request flashes it: banded beads pass WHO? without stopping

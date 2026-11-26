@@ -89,9 +89,9 @@
   {"params":{"w":104,"d":46,"color":"#fbfaf6","lines":[{"text":"flat white","px":20,"x":0.5,"y":0.56,"font":"pen"}]},"id":"cf-slip-2","type":"card","about":"An order slip waiting at the register: flat white.","at":{"x":-110,"y":90,"z":964,"a":0,"rot":0.18}},
   {"params":{"text":"order taken","font":"pen","px":32,"w":260,"stand":0},"id":"n-taken","type":"note","about":"order taken, by hand.","at":{"x":100,"y":0,"z":878,"a":1,"rot":0}},
   {"params":{"pts":[[20,870],[6.1,850.3],[-10.8,836.8],[-31.9,832.3],[-56,834]],"w":2.6},"id":"a-taken","type":"ink","about":"A curved arrow from \"order taken\" to what it means.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
-  {"params":{"pts":[[42,638],[47,626],[38,614],[46,602]],"w":2,"col":"rgba(58,53,48,.55)","head":0},"id":"steam-0","type":"ink","about":"A pencil curl of steam over a mug.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
-  {"params":{"pts":[[51,638],[56,626],[47,614],[55,602]],"w":2,"col":"rgba(58,53,48,.55)","head":0},"id":"steam-1","type":"ink","about":"A pencil curl of steam over a mug.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
-  {"params":{"pts":[[60,638],[65,626],[56,614],[64,602]],"w":2,"col":"rgba(58,53,48,.55)","head":0},"id":"steam-2","type":"ink","about":"A pencil curl of steam over a mug.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
+  {"params":{"pts":[[42,638],[47,626],[38,614],[46,602]],"w":2,"col":"rgba(58,53,48,.55)","head":0,"y":74},"id":"steam-0","type":"ink","about":"A pencil curl of steam over a mug.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
+  {"params":{"pts":[[51,638],[56,626],[47,614],[55,602]],"w":2,"col":"rgba(58,53,48,.55)","head":0,"y":77},"id":"steam-1","type":"ink","about":"A pencil curl of steam over a mug.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
+  {"params":{"pts":[[60,638],[65,626],[56,614],[64,602]],"w":2,"col":"rgba(58,53,48,.55)","head":0,"y":80},"id":"steam-2","type":"ink","about":"A pencil curl of steam over a mug.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0}},
   {"params":{"w":74,"d":48,"lines":["#41"]},"id":"cf-tk-0","type":"ticket","about":"The customer's ticket #41, handed out at once.","at":{"x":-110,"y":100,"z":800,"a":0,"sc":0.3}},
   {"params":{"w":56,"d":40,"lines":["#41"]},"id":"cf-tw-0","type":"ticket","about":"Ticket #41's twin, clipped on the rail for the baristas.","at":{"x":-110,"y":100,"z":780,"a":0,"rx":0,"sc":0.3}},
   {"params":{"w":74,"d":48,"lines":["#42"]},"id":"cf-tk-1","type":"ticket","about":"The customer's ticket #42, handed out at once.","at":{"x":-110,"y":100,"z":800,"a":0,"sc":0.3}},
@@ -159,7 +159,7 @@
  "span": ["frozen-screen","the-jam","accept-vs-do","coffee-shop","the-ticket","workers"],
  "made": {
   "by": "hand",
-  "at": 1795673851577,
+  "at": 1795690768357,
   "notes": "queue@desk (scripts/ai-app/queue.mjs): scenes 14–19: the spinner and LATENCY 12,000 ms, one request holding a server slot while a line to AI MODEL counts 12 s; six slots red, requests waiting along the path, GET / timing out with a 504; ACCEPT / DO with Postgres and the cup stepping to the front row and AI MODEL to the row's end; the clay café; the print into the cup, the belt rising, a ticket and what it says, Got it! in 30 ms; two GPU WORKERS, the flood packed on the belt, QUEUE 9,800."
  }
 }

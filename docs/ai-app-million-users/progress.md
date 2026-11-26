@@ -77,8 +77,44 @@ The creator's brief (01:29): finish every scene, as close as possible to the ref
 (targets/README.md, "The creator's reference set of 2026-11-26"), Blender for the models. Scenes 28–47 are tracked here
 too (the table above stops at 27; the rows below continue it).
 
-**Resume here if the run stops:** the last row below that says "built" is done; the next chapter starts from the
-steps under "How a chapter is built". Everything is committed chapter by chapter.
+**State at the end of the run (2026-11-26, about 12:00): every scene of the video, 1–47, is built** and plays as
+twelve takes joined frame to frame (open, launch, pirates, queue, cache, vector, scale, docker, k8s, cicd, observe,
+close). Everything is committed chapter by chapter. The run was cut off once by the usage limit (about 10:20, during
+the Kubernetes plan review) and went on at 11:19 from the note left here.
+
+**The final pass** (after the last chapter):
+- **A contact sheet of all 47 scenes**, one frame from the middle of each: renders/ai-app/reviews/final/all-47-scenes.jpg.
+- **Every join checked**: the last frame of each take against the first frame of the next (SSIM, 1 = identical):
+  0.9976–0.9998 from pirates on; launch → pirates 0.989 (pirates begins rubbing out scene 8's pen note in its first
+  frame); open → launch 0.953 (the creator's two app-edited takes, the same picture to the eye). The numbers are in
+  renders/ai-app/reviews/final/joins.txt.
+- **Pirates and queue re-framed by measure** (the audit further down): PATH, WHOCAM, ALLOW, LEFTQ and the bot-flood
+  view BOT are `view()` results now (26–30 px clear). PATH also keeps the cards that lie in front of the row (to
+  z 420), which puts it at 2.69 m instead of 2.2 m: nothing is cut any more, the pieces are about a fifth smaller, and
+  frames with no card in front have an empty lower third. The turned three-quarter views of scenes 18–19 (yaw −22) are
+  gone: those beats play on the whole desk front-on (3.08 m, with the workers' squares and labels), so the status note
+  no longer runs off the frame. The wristband close-up (scene 11) looks down more steeply (50°, it showed the row
+  behind along the top, under the status note) and its stamp comes in low from the front (waiting above the band it
+  stood under the note). pirates@desk, queue@desk and cache@desk were rewritten. One visual reviewer went over the new
+  framing (renders/ai-app/reviews/refit-pirates/visual.md): its findings on the views above are applied; the ones it
+  drew mid-move between two views are not faults of a view; left as they were: the café close-up (scene 17: a mug's
+  rail touches the status note's corner, Postgres shows at the right edge) and LEFTQ's 26 px.
+- **Scenes 7 and 8 held against their sheets** (launch@desk, the creator's app-edited take: not rewritten). Scene 7 has
+  the S3 and R2 cards, the 5 MB · JPG block, "searchable text & numbers!", "Not raw media files!", the block dropped
+  into the cup and photo_url on Postgres; against sheet 07 it lacks panel 2's rejection (the block bouncing off
+  Postgres with a red cross and "Too big for database!") and panel 4's long pen sentence. Scene 8 has the trio with the
+  dotted path, 90% OF PROJECTS with its tick, the Reddit card and the red flood; sheet 08's fourth panel (a red cross,
+  OVERLOADED, ABUSE DETECTED, at the scene's last half second) is not there: scene 9 opens on the leak instead. These
+  are differences, not broken frames; they were left for the creator to decide because the take carries their edits.
+
+**What is open, for the creator:**
+- No chapter was reviewed a second time after its review's fixes went in (each row below says so).
+- No export and no Blender render was started (the brief's limit). The takes play in the app.
+- The measured whole-desk views (2.9–4.25 m as the desk grows) make the pieces and the printed names small from the
+  cache chapter on; every plan review asked for a closer camera and every time the measure showed none that keeps the
+  pieces in play whole. If a cut neighbour at the frame's edge is acceptable in close-ups, the chapters could be
+  re-framed closer: say so and it is one `view()` list per chapter.
+- Decisions taken alone are listed under "Decisions made alone" and in each chapter's section.
 
 | # | Scenes | Chapter | Take | Status |
 |---|---|---|---|---|
