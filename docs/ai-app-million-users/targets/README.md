@@ -105,3 +105,55 @@ paper underneath for a beat before clearing.
   enough) and puts the 90% cluster beside it.
 - **18-queue-gpu-workers.png** (the queue chapter, scenes 14–19): message queue belt with mustard tickets, charcoal GPU
   workers, OBJECT STORAGE (S3) as the cup, "Worker 1–3" on a sage swatch.
+
+## The creator's reference set of 2026-11-26 (for building scenes 9–47)
+
+Six pictures given "so you could be as close as possible in terms of style and objects quality". Read the files, not
+only these notes. They are the target for object quality (soft matte clay with pressed, slightly uneven surfaces and
+rounded edges, real contact shadows), for light (a high soft key from the upper left, shadows falling right and
+towards the camera, shallow focus on close-ups) and for the desk (the cream dotted sheet lies on a tan desk; pencils,
+pens, a notebook and white sheets sit at its edges in close-ups).
+
+- **44-45-observability-kubernetes-map.png: the whole map at a million users.** This is where every piece ends up, so
+  every earlier chapter places its piece where this picture has it (the map only grows, nothing is rearranged).
+  - Middle row, left to right: the black phone lying flat; LOAD BALANCER, a brushed-metal box with an engraved padlock
+    on a pencil square, name under it in small caps; two grey clay arches one behind the other, ALLOWED? behind and
+    WHO? in front, names engraved on the arch tops, a small dial on WHO?'s right leg (the rate limit); CLOUD, a pale
+    grey tray with four cobalt crates, each holding a sand clay block with a label on the crate front, CLOUD engraved
+    on the tray; MESSAGE QUEUE, a sand clay belt with rounded ends, mustard tickets on it, the name on its side, lying
+    at an angle; a cobalt open frame holding three charcoal GPU cubes at the far right.
+  - Behind the cloud: KUBERNETES, a white block with a cobalt octagonal cap and a ship's wheel on top, a cobalt rail
+    with a metal carriage reaching right from it.
+  - Front row, each on a pencil square with a pen name under it: Redis (a white tray of mustard sticky cards), Postgres
+    (terracotta cylinder), S3 Storage (concrete cup, square here), Embedding (a frosted glass prism, EMBEDDING PRISM in
+    small caps), Vector DB (a hexagonal block, concrete body, lavender lid).
+  - Three frosted glass panels stand at the back: METRICS (a line chart crossing a red 1% line), LOGS (rows of
+    monospace text), TRACES (slate bars with one terracotta slow span).
+  - Dashed pencil arrows join the pieces, teal and white beads ride them. Card: USERS: 1,000,000 / ERRORS: 1.4% /
+    red dot TRACING.
+- **09-two-nightmares.png (scene 9, four frames).** NO LOCK ON THE DOOR: the launch row, a white paper bubble
+  `GET /photos?user_id=108` with 108 circled in red, pen note "No lock" with a red open padlock; card USERS: 500 /
+  AI BILL: $12 / EXPOSED. PRIVATE PHOTOS LEAKED: a terracotta bead on the dashed line ("Unauthorized request"), small
+  portrait photos flying out of the bucket along a red dashed arrow, bubble PRIVATE PHOTOS · 200 OK underlined red;
+  DATA LEAK. 10,000 / HR BOT SPAM: a code bubble (`for i in range(10000): post("/generate")`, BOT SCRIPT), a flood of
+  red clay beads from the phone through the server into a charcoal cube AI MODEL with a chip on top, a paper strip
+  10,000 / HR; AI BILL: $480, BOT FLOOD. AI BILL BLEEDING: close-up, beads jammed between server and cube, the chip
+  glowing red, white cards AI BILL $2,840 and a red rising chart 40 MINS, portrait photos scattered; CRITICAL.
+- **10-who-are-you.png (scene 10, four frames).** THE GATE ON THE PATH: terracotta clay arches WHO? and ALLOWED? on the
+  dashed line between phone and server (names engraved on the arch and as pen notes above), "click" notes where the
+  line passes, a paper tag "Authentication" on a string; card USERS: 500 / LATENCY: 35ms / ABUSE DETECTED. OAUTH WITH
+  GOOGLE: close on the phone with a Continue with Google button, OK circled, the WHO? arch glowing warm from inside,
+  beads passing, pen "OAuth" with two arrows. SESSION COOKIE CHECK: a luggage tag "Session Cookie" with a numbered
+  box, notes "Authentication answers" and "database lookup", a dashed arrow from the tag to Postgres. JSON WEB TOKEN:
+  low close-up of a fabric wristband lying on the paper, a black JWT end, HEADER | PAYLOAD | SIGNATURE, a metal clasp,
+  note "carried by request (no DB check)". (The arches are terracotta here and grey in the final map: terracotta while
+  their chapter is live, the map's grey once the story moves on, unless the creator says otherwise.)
+- **07-files-go-in-a-bucket.png (scene 7, four frames):** OBJECT STORAGE (S3 and R2 logo cards, an Object Storage card,
+  the bucket arriving), DATABASE REJECTION (the 5 MB · JPG clay tile bounces off the cylinder, red X, "Too big for
+  database!"), TABLES AND ROWS (a paper table "photos" leaning by the cylinder), DROP AND URL SAVE (the cylinder's lid
+  open, a paper strip s3://vibelens/img_99.jpg, the tile dropping into the bucket along a dashed arrow).
+- **08-you-can-stop-here.png (scene 8, four frames):** the sheet of 08-launch-trio-to-crisis.png again (THE LAUNCH TRIO,
+  FOR 90% OF PROJECTS, THE REDDIT SPIKE, CRISIS BEGINS).
+- **18-message-queue-stage3.png (queue chapter):** the picture of 18-queue-gpu-workers.png again in another crop: phone
+  drawn on paper, API SERVER cube, the MESSAGE QUEUE belt with mustard tickets, two charcoal GPU WORKERS taking
+  tickets, Postgres and the cup below, pen notes with arrows, Worker 1–3 on a sage swatch, card USERS: 3,000.
