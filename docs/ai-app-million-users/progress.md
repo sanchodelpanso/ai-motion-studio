@@ -88,7 +88,7 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 | 24–27 | zero-results … beside-postgres | vector | vector@desk | built; plan + visual reviews applied; views measured clean (29–31 px); committed with this note. Not re-reviewed after the fixes |
 | 28–32 | freezes-again … the-line | scale | scale@desk | built; plan + visual reviews applied (renders/ai-app/reviews/scale/); views measured clean (29 px); committed with this note. Not re-reviewed after the fixes |
 | 33–35 | my-machine … one-image | docker | docker@desk | built; plan + visual reviews applied (renders/ai-app/reviews/docker/); view measured clean (30 px); committed with this note. Not re-reviewed after the fixes |
-| 36–39 | three-am … reality-check | k8s | k8s@desk | — |
+| 36–39 | three-am … reality-check | k8s | k8s@desk | built; plan + visual reviews applied (renders/ai-app/reviews/k8s/); view measured clean (30 px); committed with this note. Not re-reviewed after the fixes |
 | 40–42 | the-typo … canary | cicd | cicd@desk | — |
 | 43–45 | all-green … the-trace | observe | observe@desk | — |
 | 46–47 | whole-picture, back-to-one | close | close@desk | — |
@@ -160,6 +160,26 @@ the glass panels are not (a code part is needed, like parts/glass).
 - The status note's values are drawn a little smaller (hud.js, 1.04 → 0.95 of the row): every visual review said the
   rows ran into each other. This changes the note in every take alike (it is the part's code).
 - New on the board: logos Apple, NVIDIA (Simple Icons) and Windows (four squares, written by hand).
+
+### What the Kubernetes chapter changed on the desk (after scene 39)
+
+- Scene 32's pencil line and its two pen words are gone; the four roadmap squares stay (Docker, Kubernetes in the
+  first two). Warsaw's tag is gone.
+- **CLOUD tray** (blender/models/ai-tray, rebuilt 330 × 22 × 180, tinted warm concrete) at 442, 78 under the four
+  crates; servers, crates and their number cards stand 22 mm up on it; CLOUD printed on its lip. The four pencil lanes
+  are gone: each request bead hops from the gate (262, 55) into its server from above.
+- **KUBERNETES** (ai-k8s, rebuilt 188 high with a 50 mm cap and a 90 mm wheel: about 345 with the wheel) at 442, −215;
+  its name printed on the paper at its left (232, −226).
+- The workers' printed name stands at z −456. The belt is empty. The laptops' screens are lit.
+- Places used and free again: the back strip right of Kubernetes (logo cards at x 662, 836, 1010, z −286; chips at
+  z −184), the free paper behind the phone and load balancer (`BOOK`, −230, −284: the rulebook, REALITY CHECK), the
+  back field (x 300 … 880, z −330 … −610: the hundred GPU cubes, part `farm`).
+- Still lying there as the take ends: the ticked checklist "dozens of services / custom GPU workloads / massive
+  traffic swings" (node `shines`, at −230, −292): the next take slides it off in its first second.
+- The note reads USERS 600,000 / API CPU 46% / HEALTHY.
+- Scaling out is shown by stacking (a second tier of crated servers `s2-*`, `c2-*`; a GPU cube `gx-*` on each
+  worker); everything Kubernetes does starts as a white bead from it (`kb`).
+- New on the board: logos Railway (Simple Icons) and Azure (devicon).
 
 ### Decisions made alone (for the creator to overrule)
 

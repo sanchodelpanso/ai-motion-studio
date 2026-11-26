@@ -100,28 +100,30 @@ def server_mini():
 
 def tray():
     """the cloud: a pale tray the compute stands on, CLOUD raised on its front"""
-    W, H, D = 500.0, 30.0, 210.0
-    o = _box('ai-tray', W, H, D, 10, '#cfd1d2', seed=41, amt=.006)
-    kit.front_text(o, 'CLOUD', -D / 2 - 1.2, H * .5, size=21, height=2.0, font=kit.bold(), mat=kit.clay('ai-tray-ink', '#6c6d70', rough=.9))
+    # sized for the desk: four crates side by side between the gate and the belt, a lip in front of them where CLOUD
+    # is printed by the take (at this size raised letters on the front face were 9 px tall)
+    W, H, D = 330.0, 22.0, 180.0
+    o = _box('ai-tray', W, H, D, 9, '#cfd1d2', seed=41, amt=.006)
 
 
 def k8s():
     """Kubernetes: a white block, a cobalt octagonal cap, a ship's wheel standing on it"""
     S = 150.0
-    o = _box('ai-k8s', S, 150, S, 14, '#ecebe6', seed=51, amt=.01)
-    kit.front_text(o, 'KUBERNETES', -S / 2 - 1.5, 62, size=16, height=2.0, font=kit.bold(), mat=kit.clay('ai-k8s-ink', '#55585e', rough=.9))
-    cap = kit.plate('ai-k8s-cap', [(86 * math.cos(math.pi / 8 + math.pi / 4 * i), 86 * math.sin(math.pi / 8 + math.pi / 4 * i)) for i in range(8)], 44, bevel=6, segs=4, z=148)
+    HB = 188.0
+    o = _box('ai-k8s', S, HB, S, 14, '#ecebe6', seed=51, amt=.01)
+    kit.front_text(o, 'KUBERNETES', -S / 2 - 1.5, 96, size=19.5, height=2.0, font=kit.bold(), mat=kit.clay('ai-k8s-ink', '#55585e', rough=.9))
+    cap = kit.plate('ai-k8s-cap', [(86 * math.cos(math.pi / 8 + math.pi / 4 * i), 86 * math.sin(math.pi / 8 + math.pi / 4 * i)) for i in range(8)], 50, bevel=6, segs=4, z=HB - 2)
     kit.smooth_angle(cap, 34); kit.set_mat(cap, kit.clay('ai-k8s-cap-clay', '#31549c', rough=.8)); kit.child(cap, o)
     wm = _metal('ai-k8s-wheel-metal', '#9aa3ad', .4); parts = []
-    bpy.ops.mesh.primitive_torus_add(major_radius=34, minor_radius=4.2, major_segments=48, minor_segments=12, location=(0, 0, 0)); parts.append(bpy.context.active_object)
-    bpy.ops.mesh.primitive_cylinder_add(radius=8, depth=10, vertices=24, location=(0, 0, 0)); parts.append(bpy.context.active_object)
+    bpy.ops.mesh.primitive_torus_add(major_radius=45, minor_radius=5.6, major_segments=48, minor_segments=12, location=(0, 0, 0)); parts.append(bpy.context.active_object)
+    bpy.ops.mesh.primitive_cylinder_add(radius=10.5, depth=12, vertices=24, location=(0, 0, 0)); parts.append(bpy.context.active_object)
     for i in range(8):
         a = math.pi / 4 * i
-        bpy.ops.mesh.primitive_cylinder_add(radius=2.6, depth=92, vertices=12, location=(0, 0, 0), rotation=(math.pi / 2, 0, a)); parts.append(bpy.context.active_object)
+        bpy.ops.mesh.primitive_cylinder_add(radius=3.4, depth=122, vertices=12, location=(0, 0, 0), rotation=(math.pi / 2, 0, a)); parts.append(bpy.context.active_object)
     bpy.ops.object.select_all(action='DESELECT')
     for p in parts: p.select_set(True)
     bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join(); w = bpy.context.active_object; w.name = 'ai-k8s-wheel'
-    w.rotation_euler = (math.radians(72), 0, 0); w.location = (0, 6, 148 + 44 + 40); _plain(w, wm); kit.child(w, o)
+    w.rotation_euler = (math.radians(72), 0, 0); w.location = (0, 6, HB - 2 + 50 + 54); _plain(w, wm); kit.child(w, o)
 
 
 def hexdb():

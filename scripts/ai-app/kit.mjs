@@ -165,6 +165,11 @@ export const TYPES = {
     params: { w: num(520, 'mm'), d: num(250, 'mm'), places: list([], '[{ name, lon, lat }]'), color: text('', 'its card') },
     channels: { pins: num(0, 'places pinned, 0 → n') },
   },
+  farm: {
+    about: 'A field of small charcoal clay cubes in rows on the paper: a hundred rented GPU servers.', size: [920, 230],
+    params: { cols: num(20, 'across'), rows: num(5, 'deep'), tiers: num(1, 'stacked high'), pitch: num(46, 'mm between'), s: num(32, 'a cube, mm'), color: text('', 'its clay') },
+    channels: { n: num(0, 'how many stand, 0 → 1 (they pop up row by row from the left)'), lit: num(0, 'their chips lit (running), 0 → 1') },
+  },
   ticket: {
     about: 'A job ticket: a small mustard clay tile with a few typed lines on its top (it rides the message queue).', size: [84, 56],
     params: { w: num(84, 'mm'), d: num(56, 'mm'), h: num(12, 'mm'), lines: list([], 'its words (none: plain rules)'), color: text('', 'its clay') },

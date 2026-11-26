@@ -1,0 +1,19 @@
+{
+ "$name": "farm",
+ "about": "A field of small charcoal clay cubes in rows on the paper: a hundred rented GPU servers.",
+ "size": [920,230],
+ "params": {
+  "cols": {"kind":"number","default":20,"about":"across"},
+  "rows": {"kind":"number","default":5,"about":"deep"},
+  "tiers": {"kind":"number","default":1,"about":"stacked high"},
+  "pitch": {"kind":"number","default":46,"about":"mm between"},
+  "s": {"kind":"number","default":32,"about":"a cube, mm"},
+  "color": {"kind":"text","default":"","about":"its clay"}
+ },
+ "channels": {
+  "n": {"kind":"number","default":0,"about":"how many stand, 0 → 1 (they pop up column by column from the left)"},
+  "lit": {"kind":"number","default":0,"about":"their chips lit (running), 0 → 1"}
+ },
+ "code": {"file":"parts/farm/farm.js"},
+ "made": {"by":"hand","at":1795680000000}
+}

@@ -7197,6 +7197,52 @@
         "how": "upload",
         "at": 1795675907838
       }
+    },
+    {
+      "id": "logo-railway",
+      "name": "logo railway",
+      "kind": "logo",
+      "description": "Railway logo mark (Simple Icons, cdn.simpleicons.org/railway)",
+      "scenes": [
+        "cant-leave-on"
+      ],
+      "format": "svg",
+      "query": "Railway logo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795677111122,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-railway-mwx7sehp.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 813,
+        "how": "upload",
+        "at": 1795677111133
+      }
+    },
+    {
+      "id": "logo-azure",
+      "name": "logo azure",
+      "kind": "logo",
+      "description": "Microsoft Azure logo mark (devicon, azure-original.svg)",
+      "scenes": [
+        "cant-leave-on"
+      ],
+      "format": "svg",
+      "query": "Microsoft Azure logo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795677111141,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-azure-mwx7sei4.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 1737,
+        "how": "upload",
+        "at": 1795677111148
+      }
     }
   ],
   "sequence": {
