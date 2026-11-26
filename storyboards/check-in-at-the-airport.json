@@ -4,13 +4,13 @@
   "title": "Check-in at the Airport",
   "kind": "lesson",
   "kicker": "Interactive lesson · English for Travel",
-  "lede": "The e-learning showcase for languages: check-in at the airport, learnt by doing it (showcases/english/lesson-plan.md).",
-  "duration": 15.4,
+  "lede": "The e-learning showcase for languages: check-in at the airport, learnt by doing it, in an editorial look (showcases/english/lesson-plan.md).",
+  "duration": 15.6,
   "legend": [],
   "categories": {
     "step": {
       "label": "Step",
-      "color": "#4A5BD4"
+      "color": "#7E9AA0"
     }
   },
   "chapters": [
@@ -23,8 +23,8 @@
   "scenes": [
     {
       "id": "intro",
-      "title": "Your trip",
-      "short": "Your trip",
+      "title": "Arrival & Briefing",
+      "short": "Arrival & Briefing",
       "start": 0,
       "end": 1.6,
       "category": "step",
@@ -48,9 +48,9 @@
       "thumb": 1
     },
     {
-      "id": "words",
-      "title": "Vocabulary hunt",
-      "short": "Vocabulary hunt",
+      "id": "desk",
+      "title": "Counter Essentials",
+      "short": "Counter Essentials",
       "start": 1.6,
       "end": 3.2,
       "category": "step",
@@ -74,11 +74,11 @@
       "thumb": 1
     },
     {
-      "id": "sounds",
-      "title": "Sound check",
-      "short": "Sound check",
+      "id": "listen",
+      "title": "Gate & Audio Check",
+      "short": "Gate & Audio Check",
       "start": 3.2,
-      "end": 4.6,
+      "end": 4.8,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -101,10 +101,10 @@
     },
     {
       "id": "polite",
-      "title": "Make it polite",
-      "short": "Make it polite",
-      "start": 4.6,
-      "end": 6.2,
+      "title": "Polite Requests",
+      "short": "Polite Requests",
+      "start": 4.8,
+      "end": 6.4,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -126,11 +126,11 @@
       "thumb": 1
     },
     {
-      "id": "talk",
-      "title": "At the desk",
-      "short": "At the desk",
-      "start": 6.2,
-      "end": 7.8,
+      "id": "seat",
+      "title": "At the Desk",
+      "short": "At the Desk",
+      "start": 6.4,
+      "end": 8,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -153,10 +153,10 @@
     },
     {
       "id": "bag",
-      "title": "Bag on the scales",
-      "short": "Bag on the scales",
-      "start": 7.8,
-      "end": 9.4,
+      "title": "Bag on the Scales",
+      "short": "Bag on the Scales",
+      "start": 8,
+      "end": 9.6,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -178,11 +178,11 @@
       "thumb": 1
     },
     {
-      "id": "packed",
-      "title": "Security question",
-      "short": "Security question",
-      "start": 9.4,
-      "end": 11,
+      "id": "security",
+      "title": "Security Question",
+      "short": "Security Question",
+      "start": 9.6,
+      "end": 11.2,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -207,8 +207,8 @@
       "id": "ask",
       "title": "Ask Amy",
       "short": "Ask Amy",
-      "start": 11,
-      "end": 12.2,
+      "start": 11.2,
+      "end": 12.4,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -230,11 +230,11 @@
       "thumb": 1
     },
     {
-      "id": "gate",
-      "title": "Gate change!",
-      "short": "Gate change!",
-      "start": 12.2,
-      "end": 13.8,
+      "id": "update",
+      "title": "Gate Update",
+      "short": "Gate Update",
+      "start": 12.4,
+      "end": 14,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -257,10 +257,10 @@
     },
     {
       "id": "done",
-      "title": "Ready to board",
-      "short": "Ready to board",
-      "start": 13.8,
-      "end": 15.4,
+      "title": "Ready to Board",
+      "short": "Ready to Board",
+      "start": 14,
+      "end": 15.6,
       "category": "step",
       "chapter": "lesson",
       "camera": {

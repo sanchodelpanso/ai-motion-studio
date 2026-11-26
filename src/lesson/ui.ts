@@ -5,6 +5,7 @@ import { CHROME_CSS, confetti, floatPoints, geoOf, Hud } from './chrome.ts';
 import { GAMES_CSS, StepGames, type GameHandlers } from './games.ts';
 import { StepTalk, TALK_CSS, type TalkHandlers } from './talk.ts';
 import { StepTools, TOOLS_CSS, type ToolHandlers } from './tools.ts';
+import { ED_CSS, EdStep, Pass, TopBar, type EdHandlers } from './editorial.ts';
 import type { Knob, Lesson, State, Step } from './types.ts';
 import type { Voice } from './voice.ts';
 
@@ -176,7 +177,8 @@ button { font-family: var(--font); }
 ${TOOLS_CSS}
 ${TALK_CSS}
 ${CHROME_CSS}
-${GAMES_CSS}`;
+${GAMES_CSS}
+${ED_CSS}`;
 
 const SVG = {
   back: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>',
@@ -216,7 +218,7 @@ const zoneOf = (stop: string) => ({ 'f/1.4': 'wide', 'f/2': 'wide', 'f/2.8': 'wi
 /** The opening's diameter as a fraction of f/1.4's, for drawings (1.4 / N). */
 const openOf = (i: number, n: number) => Math.pow(2, -i / 2 * (8 / Math.max(1, n - 1)));
 
-export interface UIHandlers extends ToolHandlers, TalkHandlers, GameHandlers {
+export interface UIHandlers extends ToolHandlers, TalkHandlers, GameHandlers, EdHandlers {
   next(): void; back(): void; go(index: number): void; mute(): void; reset(): void; cta(id: string): void;
   /** The task's word said again (a find step's). */
   replay(): void;
@@ -274,6 +276,11 @@ export class UI {
   private grabbing = false;
   private suppressClick = false;
   scale = 1;
+  /** An editorial lesson (Lesson.chrome "editorial", editorial.ts): its bar, its boarding pass, the step shown. */
+  readonly editorial: boolean;
+  private bar: TopBar | null = null;
+  private pass: Pass | null = null;
+  ed: EdStep | null = null;
 
   constructor(host: HTMLElement, private readonly lesson: Lesson, private readonly on: UIHandlers) {
     this.host = host.attachShadow({ mode: 'open' });
@@ -284,6 +291,10 @@ export class UI {
     // an immersive lesson: the picture fills the card and everything floats on it (chrome.ts). The picture's place on
     // the card is this lesson's (STAGE.view is shared: one player on a page at a time, each setting it as it is built)
     { const g = geoOf(lesson); Object.assign(STAGE.view, { x: g.x, y: g.y, w: g.w, h: g.h }); if (lesson.chrome === 'immersive') this.stage.classList.add('immersive'); }
+    // an editorial lesson: a 16:9 card (editorial.ts)
+    this.editorial = lesson.chrome === 'editorial';
+    host.style.aspectRatio = this.editorial ? '960 / 540' : '';
+    if (this.editorial) this.stage.classList.add('editorial');
     const head = h('div', { class: 'head' });
     this.badge = h('div', { class: 'badge', 'aria-hidden': 'true' });
     this.title = h('h2', { class: 'title', tabindex: '-1' });
@@ -300,6 +311,7 @@ export class UI {
     this.backBtn.onclick = () => on.back(); this.nextBtn.onclick = () => on.next(); this.muteBtn.onclick = () => on.mute();
     head.append(this.badge, this.title, this.backBtn, this.nextBtn, this.rail, this.muteBtn);
     this.hud = new Hud(lesson); head.insertBefore(this.hud.root, this.muteBtn);
+    if (this.editorial) { this.bar = new TopBar(lesson, this.railSteps, { go: i => on.go(i), mute: () => on.mute() }); this.hud = this.bar as unknown as Hud; this.pass = new Pass(lesson); }
     this.view = h('div', { class: 'view' });
     this.canvas = h('canvas', { class: 'gl', 'aria-hidden': 'true' });
     this.fade = h('canvas', { class: 'fade', 'aria-hidden': 'true' });
@@ -311,6 +323,7 @@ export class UI {
     this.live = h('div', { class: 'sr', 'aria-live': 'polite' });
     this.seam = h('div', { class: 'seam', 'aria-hidden': 'true', hidden: true });
     this.stage.append(head, this.view, this.seam, this.live);
+    if (this.bar && this.pass) { this.stage.append(this.bar.root); this.view.append(this.pass.root); }
     this.host.append(this.stage);
     // presses and keys anywhere unlock the sound; on the picture, a press may hit a hotspot and a wheel turn a knob
     this.stage.addEventListener('pointerdown', () => on.press(), { capture: true });
@@ -350,10 +363,11 @@ export class UI {
 
   setScale(s: number) { this.scale = s; this.stage.style.transform = `scale(${s})`; }
 
-  setMuted(m: boolean) { this.muteBtn.innerHTML = m ? SVG.muted : SVG.sound; this.muteBtn.setAttribute('aria-label', m ? 'Turn sound on' : 'Mute sound'); this.muteBtn.setAttribute('aria-pressed', String(m)); }
+  setMuted(m: boolean) { this.bar?.setMuted(m); this.muteBtn.innerHTML = m ? SVG.muted : SVG.sound; this.muteBtn.setAttribute('aria-label', m ? 'Turn sound on' : 'Mute sound'); this.muteBtn.setAttribute('aria-pressed', String(m)); }
 
   /** The header and rail for where the learner is. */
   nav(index: number, state: State, reach: number) {
+    if (this.bar) { this.bar.nav(index, state, reach); return; }
     const step = this.lesson.steps[index], shown = this.railSteps.indexOf(index), next = this.nextShown(index);
     this.badge.textContent = shown >= 0 ? String(shown + 1).padStart(2, '0') : '✦';
     this.title.textContent = step.title;
@@ -374,6 +388,7 @@ export class UI {
   }
 
   show(step: Step, index: number, dir: number, state: State, passed: boolean) {
+    if (this.editorial) { this.showEd(step, index, state, passed); return; }
     const old = this.layer;
     old.forEach(e => { e.classList.add(dir >= 0 ? 'out-l' : 'out-r'); setTimeout(() => e.remove(), 300); });
     this.tools?.dispose(); this.talk?.dispose(); this.games?.dispose();
@@ -467,6 +482,24 @@ export class UI {
     this.view.append(this.pins, this.tip);
   }
 
+  /** An editorial step: the last one's cards go, then this one's come in (editorial.ts). */
+  private showEd(step: Step, index: number, state: State, passed: boolean) {
+    const old = this.ed;
+    old?.leave();
+    this.hideTip();
+    this.current = step; this.knobsNow = { ...state.knobs };
+    this.view.classList.remove('tappable');
+    const host = this.host.host as HTMLElement, on = this.on;
+    this.ed = step.ed ? new EdStep({
+      view: this.view, stage: this.stage, lesson: this.lesson, voice: this.voice, on, pass: this.pass!,
+      pins: (ids, burst) => this.setPins(ids, burst),
+      reduced: () => host.hasAttribute('reduced-motion') || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches),
+    }, step, index, state, passed, old ? 150 : 40) : null;
+    this.view.append(this.pins, this.tip);
+  }
+  /** What the learner has earned changed: the bar's seat, the pass, the step's own copy. */
+  factsChanged(facts: Record<string, string> | undefined) { const f = facts ?? {}; this.bar?.setTicket(f); this.pass?.update(f); this.ed?.setFacts(f); }
+
   /** A number counted up from 0 in its element ("+100 XP"). */
   private countUp(el: HTMLElement, to: number) {
     const t0 = performance.now(), tick = (now: number) => { const k = Math.min(1, (now - t0) / 1100); el.textContent = `+${Math.round(to * (1 - Math.pow(1 - k, 3)))} XP`; if (k < 1) requestAnimationFrame(tick); };
@@ -536,15 +569,17 @@ export class UI {
   setKnob(name: string, index: number) {
     this.scales.get(name)?.set(index);
     this.knobsNow[name] = index;
+    this.ed?.knobs(this.knobsNow);
     this.tools?.knobsChanged(this.knobsNow);
   }
   focusControl() { const first = this.scales.values().next().value as ScaleView | undefined; (first?.input ?? this.title).focus({ preventScroll: true }); }
 
   /** The task's progress, as a count ("2 of 3 stops"). */
-  progress(text: string | null) { const chip = this.taskRow?.querySelector('.chip') as HTMLElement | null; if (chip) { chip.hidden = !text; chip.textContent = text ?? ''; } }
+  progress(text: string | null) { if (this.editorial) return; const chip = this.taskRow?.querySelector('.chip') as HTMLElement | null; if (chip) { chip.hidden = !text; chip.textContent = text ?? ''; } }
 
   /** Feedback on the task: passed (mint), a nudge to retry (coral), or none. */
   passed(text: string | null, retry: boolean) {
+    if (this.editorial) { this.ed?.feedback(text, retry); return; }
     if (this.taskRow) {
       const p = this.taskRow.querySelector('.prompt .text')!, tick = this.taskRow.querySelector('.tick')!;
       this.taskRow.classList.toggle('pass', !!text && !retry);
@@ -563,6 +598,7 @@ export class UI {
   }
   /** The prompt as written again (a retry's nudge cleared by the next move). */
   prompt(text: string) {
+    if (this.editorial) return;
     if (this.taskRow && !this.taskRow.classList.contains('pass')) { this.taskRow.classList.remove('retry'); this.taskRow.querySelector('.prompt .text')!.textContent = text; this.taskRow.querySelector('.tick')!.innerHTML = SVG.task; }
     if (this.statusEl && this.statusEl.classList.contains('retry')) this.statusEl.hidden = true;
   }
@@ -654,6 +690,10 @@ export class UI {
     const quote = (s: string | null | undefined, n = 52) => { const t = (s ?? '').replace(/\s+/g, ' ').trim(); return `“${t.length > n ? `${t.slice(0, n - 1)}…` : t}”`; };
     const at = (sel: string) => top.closest<HTMLElement>(sel);
     const named: [string, (e: HTMLElement) => string][] = [
+      // an editorial lesson's parts say what they are (data-say), the item or card's words quoted
+      ['.ed-item', e => e.dataset.say ?? 'an item'],
+      ['.ed-opt, .ed-reply, .ed-kw, .ed-tile, .ed-mic, .ed-link, .ed-primary, .ed-secondary, .ed-send, .ed-ctl', e => `the ${quote(e.textContent?.trim() || e.getAttribute('aria-label'))} button (${e.closest<HTMLElement>('[data-say]')?.dataset.say ?? 'editorial'})`],
+      ['[data-say]', e => `${e.dataset.say} ${quote(e.textContent, 70)}`],
       ['.say .mini', e => `the speech bubble's ${quote(e.getAttribute('title') ?? e.textContent)} button`],
       ['.say', e => `the speech bubble ${quote(e.querySelector('.words')?.textContent)} (${e.querySelector('.name')?.textContent ?? ''})`],
       ['.turn', e => `the conversation's row ${quote(e.querySelector('.tstate')?.textContent)}`],

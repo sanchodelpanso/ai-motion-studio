@@ -1,23 +1,23 @@
 {
  "$name": "airport",
- "about": "The airport lesson's stage: its generated photos on a plane, crossfading, pushed out by their depth; the scale's display and the departure board drawn over them in code. Anchors: passport, boardingPass, suitcase, carryOn, scale, board, agent (the desk); display, limit (the scale); plane (the hall); departures (the board); jet (the gate).",
+ "about": "The airport lesson's stage: its generated photos on a plane, crossfading, pushed out by their depth; the scale's display, the departure board, the passport, the boarding pass, the bag tag and Amy's badge drawn over them in code. Anchors: passport, boardingPass, tag, suitcase, carryOn, scale, board (the desk); display, hang, bag, carryTL, carryBR (the scales); agent, chin (Amy); plane (the hall); departures (the board); jet (the gate).",
  "size": [1536,832],
  "params": {},
  "channels": {
   "show": {
    "kind": "number",
    "default": 0,
-   "about": "which photo, in the lesson's order (0 hall, 1 desk, 2 hall, 3 agent, 4 scale, 5 agent, 6 board, 7 gate); between two, both crossfading"
+   "about": "which photo, in the lesson's order (0 hall, 1 desk, 2 board, 3 desk, 4 agent, 5 scale, 6 agent, 7 board, 8 gate); between two, both crossfading"
   },
   "shoes": {"kind":"progress","default":0,"about":"0 in the suitcase → 1 in the carry-on (the scale reads 0.9 kg less)"},
   "book": {"kind":"progress","default":0,"about":"0 in the suitcase → 1 in the carry-on (0.8 kg)"},
-  "jacket": {"kind":"progress","default":0,"about":"0 in the suitcase → 1 in the carry-on (0.7 kg)"},
-  "gate": {
-   "kind": "progress",
+  "jacket": {"kind":"progress","default":0,"about":"0 in the suitcase → 1 worn (0.7 kg)"},
+  "board": {
+   "kind": "number",
    "default": 0,
-   "about": "the board's Lisbon row: 0 on time at B23, .5 its gate changing, 1 at B32"
+   "about": "the departure board: 0 at 09:40 (Lisbon's gate not shown), 1 gate 14 shown, 2 at 10:05, 3 Lyon's gate changed to 40"
   },
-  "flip": {"kind":"progress","default":0,"about":"added to gate: the lesson's move flipping it to B32"},
+  "boardStep": {"kind":"progress","default":0,"about":"added to board: the lesson's moves flipping a gate in"},
   "drift": {"kind":"progress","default":0,"about":"0 → 1 a slow sway of the picture (a move of the lesson's own)"},
   "takeoff": {
    "kind": "progress",
@@ -26,5 +26,5 @@
   }
  },
  "code": {"file":"parts/airport/airport.js"},
- "made": {"by":"hand","at":1795695097207}
+ "made": {"by":"hand","at":1795713492892}
 }

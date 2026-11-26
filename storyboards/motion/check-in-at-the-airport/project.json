@@ -6,14 +6,14 @@
  "sequences": {"$files":"takes/*/take.json","order":["airport@lesson"]},
  "play": {
   "intro": "airport@lesson",
-  "words": "airport@lesson",
-  "sounds": "airport@lesson",
+  "desk": "airport@lesson",
+  "listen": "airport@lesson",
   "polite": "airport@lesson",
-  "talk": "airport@lesson",
+  "seat": "airport@lesson",
   "bag": "airport@lesson",
-  "packed": "airport@lesson",
+  "security": "airport@lesson",
   "ask": "airport@lesson",
-  "gate": "airport@lesson",
+  "update": "airport@lesson",
   "done": "airport@lesson"
  }
 }

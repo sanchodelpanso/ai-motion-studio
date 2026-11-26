@@ -10,7 +10,9 @@ import type { Lesson } from './types.ts';
 export interface Geo { x: number; y: number; w: number; h: number; panel: number; top: number }
 export const CARD_GEO: Geo = { x: 24, y: 84, w: 912, h: 492, panel: 365, top: 0 };
 export const IMMERSIVE_GEO: Geo = { x: 0, y: 0, w: 960, h: 600, panel: 380, top: 76 };
-export const geoOf = (l: Pick<Lesson, 'chrome'>): Geo => l.chrome === 'immersive' ? IMMERSIVE_GEO : CARD_GEO;
+/** An editorial lesson's 960 × 540 card: the photo under its 68 px bar (editorial.ts). */
+export const EDITORIAL_GEO: Geo = { x: 0, y: 68, w: 960, h: 472, panel: 0, top: 0 };
+export const geoOf = (l: Pick<Lesson, 'chrome'>): Geo => l.chrome === 'immersive' ? IMMERSIVE_GEO : l.chrome === 'editorial' ? EDITORIAL_GEO : CARD_GEO;
 
 const GLASS = 'background: rgba(255, 255, 255, .74); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .78), 0 22px 56px rgba(8, 12, 40, .3);';
 export const CHROME_CSS = `

@@ -1,25 +1,30 @@
 {
  "take": "airport@lesson",
- "chrome": "immersive",
+ "chrome": "editorial",
  "deadline": {
   "label": "Boarding",
   "at": "10:10"
  },
- "theme": {
-  "canvas": "#E9EDF5",
-  "surface": "#FFFFFF",
-  "subtle": "#F3F5FA",
-  "border": "#DCE2EE",
-  "ink": "#16213E",
-  "ink2": "#505C78",
-  "teal": "#4A5BD4",
-  "teal-strong": "#3341B0",
-  "teal-soft": "#E9ECFC",
-  "blue": "#7C8CE0",
-  "amber": "#F2A33A",
-  "coral": "#E8604C",
-  "mint": "#2FA67A",
-  "mint-soft": "#E4F5EE"
+ "editorial": {
+  "route": [
+   "LHR",
+   "LIS"
+  ],
+  "agent": "Amy · Check-in agent",
+  "face": {
+   "asset": "agent",
+   "x": 832,
+   "y": 250,
+   "r": 118
+  },
+  "pass": {
+   "title": "LHR → LIS · BA502",
+   "seatWas": "14B (Middle)",
+   "seatNew": "14A (Window)",
+   "lock": "Ask Amy to unlock",
+   "ask": "Ask Amy",
+   "stamp": "Cleared to board"
+  }
  },
  "assets": {
   "hall": "photos/hall.jpg",
@@ -36,439 +41,203 @@
   "gate-depth": "photos/gate-depth.png",
   "item-shoes": "items/shoes.png",
   "item-book": "items/book.png",
-  "item-jacket": "items/jacket.png",
-  "plane": "items/plane.png"
+  "item-jacket": "items/jacket.png"
  },
  "audio": {
-  "a-hello": {
-   "file": "audio/a-hello.m4a",
-   "text": "Good morning! Where are you flying today?",
-   "seconds": 2.03,
-   "words": [
-    [
-     0.04,
-     0.18
-    ],
-    [
-     0.26,
-     0.6
-    ],
-    [
-     0.7,
-     0.86
-    ],
-    [
-     0.88,
-     0.96
-    ],
-    [
-     0.98,
-     1.07
-    ],
-    [
-     1.13,
-     1.43
-    ],
-    [
-     1.49,
-     1.87
-    ]
-   ]
-  },
-  "a-passport": {
-   "file": "audio/a-passport.m4a",
-   "text": "May I see your passport, please?",
-   "seconds": 1.87,
-   "words": [
-    [
-     0.08,
-     0.2
-    ],
-    [
-     0.28,
-     0.3
-    ],
-    [
-     0.4,
-     0.52
-    ],
-    [
-     0.56,
-     0.68
-    ],
-    [
-     0.74,
-     1.23
-    ],
-    [
-     1.31,
-     1.61
-    ]
-   ]
-  },
-  "a-seat": {
-   "file": "audio/a-seat.m4a",
-   "text": "Thank you. Would you like a window seat or an aisle seat?",
-   "seconds": 2.82,
-   "words": [
-    [
-     0.08,
-     0.26
-    ],
-    [
-     0.34,
-     0.46
-    ],
-    [
-     0.64,
-     0.78
-    ],
-    [
-     0.8,
-     0.89
-    ],
-    [
-     0.93,
-     1.07
-    ],
-    [
-     1.11,
-     1.13
-    ],
-    [
-     1.17,
-     1.45
-    ],
-    [
-     1.55,
-     1.77
-    ],
-    [
-     1.89,
-     1.93
-    ],
-    [
-     2.01,
-     2.05
-    ],
-    [
-     2.13,
-     2.29
-    ],
-    [
-     2.35,
-     2.59
-    ]
-   ]
-  },
-  "a-seat-ok": {
-   "file": "audio/a-seat-ok.m4a",
-   "text": "Of course. Seat 14C, on the aisle.",
-   "seconds": 2.17,
-   "words": [
-    [
-     0.08,
-     0.12
-    ],
-    [
-     0.2,
-     0.48
-    ],
-    [
-     0.6,
-     0.76
-    ],
-    [
-     0.82,
-     1.31
-    ],
-    [
-     1.55,
-     1.59
-    ],
-    [
-     1.65,
-     1.73
-    ],
-    [
-     1.85,
-     2.05
-    ]
-   ]
-  },
-  "a-seat-window": {
-   "file": "audio/a-seat-window.m4a",
-   "text": "Of course. Seat 14A, by the window.",
-   "seconds": 2.25,
-   "words": [
-    [
-     0.08,
-     0.12
-    ],
-    [
-     0.2,
-     0.48
-    ],
-    [
-     0.58,
-     0.76
-    ],
-    [
-     0.8,
-     1.31
-    ],
-    [
-     1.45,
-     1.55
-    ],
-    [
-     1.61,
-     1.67
-    ],
-    [
-     1.71,
-     2.13
-    ]
-   ]
-  },
-  "a-passport-cool": {
-   "file": "audio/a-passport-cool.m4a",
-   "text": "Right. Passport, please.",
-   "seconds": 1.61,
-   "words": [
-    [
-     0.12,
-     0.34
-    ],
-    [
-     0.46,
-     0.9
-    ],
-    [
-     0.98,
-     1.43
-    ]
-   ]
-  },
-  "a-seat-cool": {
-   "file": "audio/a-seat-cool.m4a",
-   "text": "Thanks. Window or aisle?",
-   "seconds": 1.55,
+  "a-sp-passport": {
+   "file": "audio/a-sp-passport.m4a",
+   "text": "Morning! Passport first, please.",
+   "seconds": 1.97,
    "words": [
     [
      0.1,
-     0.4
+     0.44
     ],
     [
-     0.5,
-     0.8
+     0.56,
+     1.01
     ],
     [
-     0.92,
-     1
+     1.07,
+     1.33
     ],
     [
-     1.15,
-     1.31
+     1.43,
+     1.79
     ]
    ]
   },
-  "a-anything": {
-   "file": "audio/a-anything.m4a",
-   "text": "You're all checked in. Is there anything else I can help you with?",
-   "seconds": 3.26,
+  "a-sp-pass": {
+   "file": "audio/a-sp-pass.m4a",
+   "text": "And your boarding pass?",
+   "seconds": 1.46,
    "words": [
     [
-     0.04,
-     0.22
+     0.12,
+     0.2
     ],
     [
      0.26,
      0.38
     ],
     [
-     0.46,
-     0.72
+     0.45,
+     0.79
     ],
     [
-     0.82,
-     0.88
-    ],
-    [
-     1.41,
-     1.47
-    ],
-    [
-     1.51,
-     1.65
-    ],
-    [
-     1.69,
-     1.97
-    ],
-    [
-     2.05,
-     2.21
-    ],
-    [
-     2.29,
-     2.31
-    ],
-    [
-     2.37,
-     2.47
-    ],
-    [
-     2.53,
-     2.67
-    ],
-    [
-     2.73,
-     2.81
-    ],
-    [
-     2.88,
-     3.1
+     0.85,
+     1.15
     ]
    ]
   },
-  "n-seat14": {
-   "file": "audio/n-seat14.m4a",
-   "text": "Seat 14C.",
-   "seconds": 1.38,
+  "a-sp-suitcase": {
+   "file": "audio/a-sp-suitcase.m4a",
+   "text": "Is that your suitcase?",
+   "seconds": 1.6,
+   "words": [
+    [
+     0.14,
+     0.2
+    ],
+    [
+     0.28,
+     0.46
+    ],
+    [
+     0.56,
+     0.71
+    ],
+    [
+     0.79,
+     1.39
+    ]
+   ]
+  },
+  "a-sp-carryon": {
+   "file": "audio/a-sp-carryon.m4a",
+   "text": "And just the one carry-on?",
+   "seconds": 1.57,
    "words": [
     [
      0.12,
-     0.31
+     0.2
     ],
     [
-     0.39,
-     1.26
+     0.28,
+     0.48
+    ],
+    [
+     0.56,
+     0.62
+    ],
+    [
+     0.72,
+     0.81
+    ],
+    [
+     0.89,
+     1.39
     ]
    ]
   },
-  "n-seat40": {
-   "file": "audio/n-seat40.m4a",
-   "text": "Seat 40C.",
-   "seconds": 1.26,
-   "words": [
-    [
-     0.12,
-     0.33
-    ],
-    [
-     0.41,
-     1.14
-    ]
-   ]
-  },
-  "n-gate13": {
-   "file": "audio/n-gate13.m4a",
-   "text": "Gate 13.",
-   "seconds": 1.25,
+  "a-sp-tag": {
+   "file": "audio/a-sp-tag.m4a",
+   "text": "Lovely. And here's your luggage tag.",
+   "seconds": 2.07,
    "words": [
     [
      0.1,
+     0.42
+    ],
+    [
+     0.58,
+     0.68
+    ],
+    [
+     0.74,
+     0.98
+    ],
+    [
+     1.02,
+     1.17
+    ],
+    [
+     1.21,
+     1.49
+    ],
+    [
+     1.57,
+     1.83
+    ]
+   ]
+  },
+  "a-05-hello": {
+   "file": "audio/a-05-hello.m4a",
+   "text": "Thanks for waiting! You're in seat 14B at the moment. That's a middle seat.",
+   "seconds": 4.26,
+   "words": [
+    [
+     0.08,
      0.32
     ],
     [
      0.38,
-     1.01
-    ]
-   ]
-  },
-  "n-gate30": {
-   "file": "audio/n-gate30.m4a",
-   "text": "Gate 30.",
-   "seconds": 1.09,
-   "words": [
-    [
-     0.1,
-     0.32
+     0.46
     ],
     [
-     0.4,
-     0.88
-    ]
-   ]
-  },
-  "n-kg15": {
-   "file": "audio/n-kg15.m4a",
-   "text": "15 kilos.",
-   "seconds": 1.39,
-   "words": [
-    [
-     0.12,
-     0.5
-    ],
-    [
-     0.62,
-     1.21
-    ]
-   ]
-  },
-  "n-kg50": {
-   "file": "audio/n-kg50.m4a",
-   "text": "50 kilos.",
-   "seconds": 1.28,
-   "words": [
-    [
-     0.12,
-     0.41
-    ],
-    [
-     0.49,
-     0.96
-    ]
-   ]
-  },
-  "a-scale": {
-   "file": "audio/a-scale.m4a",
-   "text": "Could you put your bag on the scales, please?",
-   "seconds": 2.15,
-   "words": [
-    [
-     0.02,
-     0.14
-    ],
-    [
-     0.18,
-     0.26
-    ],
-    [
-     0.3,
-     0.42
-    ],
-    [
-     0.46,
-     0.58
-    ],
-    [
-     0.64,
-     0.8
-    ],
-    [
-     0.89,
-     0.93
-    ],
-    [
-     0.99,
-     1.05
+     0.54,
+     0.92
     ],
     [
      1.09,
-     1.47
+     1.25
     ],
     [
-     1.59,
-     1.97
+     1.29,
+     1.33
+    ],
+    [
+     1.39,
+     1.57
+    ],
+    [
+     1.65,
+     2.13
+    ],
+    [
+     2.25,
+     2.31
+    ],
+    [
+     2.33,
+     2.41
+    ],
+    [
+     2.45,
+     2.75
+    ],
+    [
+     3.17,
+     3.38
+    ],
+    [
+     3.44,
+     3.46
+    ],
+    [
+     3.5,
+     3.74
+    ],
+    [
+     3.8,
+     4.04
     ]
    ]
   },
-  "a-over": {
-   "file": "audio/a-over.m4a",
-   "text": "It's 24.6 kilos. The limit is 23, I'm afraid.",
-   "seconds": 4.1,
+  "a-05-yes": {
+   "file": "audio/a-05-yes.m4a",
+   "text": "Let me check… Yes, 14A is free. It's a window seat, and it's yours.",
+   "seconds": 4.11,
    "words": [
     [
      0.08,
@@ -476,445 +245,525 @@
     ],
     [
      0.24,
-     1.19
-    ],
-    [
-     1.33,
-     1.77
-    ],
-    [
-     2.23,
-     2.29
-    ],
-    [
-     2.35,
-     2.57
-    ],
-    [
-     2.67,
-     2.73
-    ],
-    [
-     2.81,
-     3.34
-    ],
-    [
-     3.4,
-     3.5
-    ],
-    [
-     3.58,
-     3.9
-    ]
-   ]
-  },
-  "a-under": {
-   "file": "audio/a-under.m4a",
-   "text": "That's within the limit now. Perfect, no fee!",
-   "seconds": 2.56,
-   "words": [
-    [
-     0.08,
      0.3
     ],
     [
-     0.34,
-     0.54
+     0.36,
+     0.58
     ],
     [
-     0.61,
-     0.67
+     0.74,
+     0.96
     ],
     [
-     0.73,
-     0.93
+     1.06,
+     1.52
     ],
     [
-     0.99,
-     1.17
+     1.64,
+     1.71
     ],
     [
-     1.49,
-     1.88
+     1.77,
+     1.99
     ],
     [
-     1.98,
-     2.06
+     2.45,
+     2.57
     ],
     [
-     2.18,
-     2.46
+     2.59,
+     2.61
+    ],
+    [
+     2.65,
+     2.91
+    ],
+    [
+     3.01,
+     3.21
+    ],
+    [
+     3.31,
+     3.37
+    ],
+    [
+     3.41,
+     3.53
+    ],
+    [
+     3.59,
+     3.89
     ]
    ]
   },
-  "a-packed": {
-   "file": "audio/a-packed.m4a",
-   "text": "Did you pack your bag yourself?",
-   "seconds": 1.73,
+  "a-05-brisk": {
+   "file": "audio/a-05-brisk.m4a",
+   "text": "Right. Let me check… 14A is free. It's yours.",
+   "seconds": 2.96,
    "words": [
     [
-     0.04,
+     0.1,
+     0.28
+    ],
+    [
+     0.38,
+     0.48
+    ],
+    [
+     0.52,
+     0.58
+    ],
+    [
+     0.64,
+     0.85
+    ],
+    [
+     1.03,
+     1.45
+    ],
+    [
+     1.61,
+     1.67
+    ],
+    [
+     1.73,
+     1.95
+    ],
+    [
+     2.27,
+     2.39
+    ],
+    [
+     2.45,
+     2.82
+    ]
+   ]
+  },
+  "a-06-over": {
+   "file": "audio/a-06-over.m4a",
+   "text": "It's 24.6 kilos, I'm afraid. The limit is 23, so that's a £60 excess fee.",
+   "seconds": 5.9,
+   "words": [
+    [
+     0.06,
      0.16
     ],
     [
      0.2,
-     0.28
+     1.1
     ],
     [
-     0.34,
-     0.52
+     1.24,
+     1.66
     ],
     [
-     0.62,
-     0.74
+     1.73,
+     1.83
     ],
     [
-     0.8,
-     0.96
+     1.89,
+     2.23
     ],
     [
-     1.04,
-     1.44
+     2.81,
+     2.89
+    ],
+    [
+     2.95,
+     3.15
+    ],
+    [
+     3.23,
+     3.31
+    ],
+    [
+     3.39,
+     3.91
+    ],
+    [
+     4.01,
+     4.11
+    ],
+    [
+     4.19,
+     4.39
+    ],
+    [
+     4.45,
+     4.47
+    ],
+    [
+     4.53,
+     5.07
+    ],
+    [
+     5.15,
+     5.45
+    ],
+    [
+     5.54,
+     5.72
     ]
    ]
   },
-  "a-pass": {
-   "file": "audio/a-pass.m4a",
-   "text": "Here's your boarding pass. Boarding is at 10:10, from gate B23. Have a lovely flight!",
-   "seconds": 5.33,
+  "a-06-goahead": {
+   "file": "audio/a-06-goahead.m4a",
+   "text": "Of course. Go ahead.",
+   "seconds": 1.42,
    "words": [
     [
-     0.06,
-     0.32
-    ],
-    [
-     0.34,
-     0.46
-    ],
-    [
-     0.48,
-     0.76
-    ],
-    [
-     0.84,
-     1.12
-    ],
-    [
-     1.64,
-     1.99
-    ],
-    [
-     2.07,
-     2.13
-    ],
-    [
-     2.21,
-     2.27
-    ],
-    [
-     2.31,
-     2.77
-    ],
-    [
-     2.89,
-     3.01
-    ],
-    [
-     3.07,
-     3.27
-    ],
-    [
-     3.31,
-     3.97
-    ],
-    [
-     4.29,
-     4.41
-    ],
-    [
-     4.43,
-     4.45
-    ],
-    [
-     4.51,
-     4.75
-    ],
-    [
-     4.85,
-     5.13
-    ]
-   ]
-  },
-  "y-hello": {
-   "file": "audio/y-hello.m4a",
-   "text": "Good morning. I'm flying to Lisbon.",
-   "seconds": 2.4,
-   "words": [
-    [
-     0.04,
-     0.18
+     0.12,
+     0.16
     ],
     [
      0.28,
-     0.63
-    ],
-    [
-     0.99,
-     1.07
-    ],
-    [
-     1.19,
-     1.57
-    ],
-    [
-     1.65,
-     1.74
-    ],
-    [
-     1.8,
-     2.26
-    ]
-   ]
-  },
-  "y-passport": {
-   "file": "audio/y-passport.m4a",
-   "text": "Here you are.",
-   "seconds": 1.19,
-   "words": [
-    [
-     0.08,
-     0.29
-    ],
-    [
-     0.41,
-     0.57
-    ],
-    [
-     0.84,
-     1.02
-    ]
-   ]
-  },
-  "y-seat": {
-   "file": "audio/y-seat.m4a",
-   "text": "Could I have an aisle seat, please?",
-   "seconds": 2.07,
-   "words": [
-    [
-     0.02,
-     0.16
-    ],
-    [
-     0.22,
-     0.24
-    ],
-    [
-     0.3,
-     0.44
-    ],
-    [
-     0.48,
-     0.52
-    ],
-    [
-     0.72,
-     0.89
-    ],
-    [
-     1.01,
-     1.23
-    ],
-    [
-     1.41,
-     1.85
-    ]
-   ]
-  },
-  "y-seat-window": {
-   "file": "audio/y-seat-window.m4a",
-   "text": "Could I have a window seat, please?",
-   "seconds": 2.08,
-   "words": [
-    [
-     0.04,
-     0.16
-    ],
-    [
-     0.22,
-     0.24
-    ],
-    [
-     0.32,
-     0.45
-    ],
-    [
-     0.51,
-     0.53
-    ],
-    [
-     0.59,
-     0.89
-    ],
-    [
-     1.05,
-     1.25
-    ],
-    [
-     1.46,
-     1.88
-    ]
-   ]
-  },
-  "y-takeout": {
-   "file": "audio/y-takeout.m4a",
-   "text": "Can I take something out?",
-   "seconds": 1.6,
-   "words": [
-    [
-     0.04,
-     0.14
-    ],
-    [
-     0.22,
-     0.24
-    ],
-    [
-     0.37,
      0.59
     ],
     [
      0.69,
-     1.05
+     0.79
     ],
     [
-     1.24,
-     1.34
+     0.9,
+     1.26
     ]
    ]
   },
-  "y-packed": {
-   "file": "audio/y-packed.m4a",
-   "text": "Yes, I packed it myself.",
-   "seconds": 1.93,
+  "a-06-liquid": {
+   "file": "audio/a-06-liquid.m4a",
+   "text": "Careful: nothing over 100 ml in your carry-on. Security will take it.",
+   "seconds": 4.74,
    "words": [
     [
-     0.06,
-     0.32
-    ],
-    [
-     0.55,
-     0.57
-    ],
-    [
-     0.69,
-     0.95
-    ],
-    [
-     1.01,
-     1.07
-    ],
-    [
-     1.16,
-     1.62
-    ]
-   ]
-  },
-  "y-thanks": {
-   "file": "audio/y-thanks.m4a",
-   "text": "Thank you!",
-   "seconds": 1.02,
-   "words": [
-    [
-     0.1,
-     0.33
-    ],
-    [
-     0.75,
-     0.81
-    ]
-   ]
-  },
-  "y-lisbon-short": {
-   "file": "audio/y-lisbon-short.m4a",
-   "text": "Lisbon.",
-   "seconds": 0.92,
-   "words": [
-    [
-     0.1,
-     0.67
-    ]
-   ]
-  },
-  "y-take": {
-   "file": "audio/y-take.m4a",
-   "text": "Take it.",
-   "seconds": 0.91,
-   "words": [
-    [
-     0.08,
-     0.32
-    ],
-    [
-     0.47,
-     0.65
-    ]
-   ]
-  },
-  "p-checkin": {
-   "file": "audio/p-checkin.m4a",
-   "text": "I'd like to check in, please.",
-   "seconds": 2.07,
-   "words": [
-    [
-     0.08,
-     0.2
-    ],
-    [
-     0.26,
+     0.04,
      0.4
     ],
     [
-     0.46,
-     0.52
-    ],
-    [
-     0.6,
-     0.8
+     0.58,
+     0.86
     ],
     [
      0.96,
-     1.02
+     1.1
     ],
     [
-     1.39,
-     1.87
+     1.16,
+     1.68
+    ],
+    [
+     1.68,
+     2.19
+    ],
+    [
+     2.25,
+     2.29
+    ],
+    [
+     2.35,
+     2.47
+    ],
+    [
+     2.51,
+     2.91
+    ],
+    [
+     3.45,
+     3.93
+    ],
+    [
+     3.99,
+     4.13
+    ],
+    [
+     4.17,
+     4.35
+    ],
+    [
+     4.47,
+     4.57
     ]
    ]
   },
-  "p-ontime": {
-   "file": "audio/p-ontime.m4a",
-   "text": "Is the flight on time?",
-   "seconds": 1.85,
+  "a-06-under": {
+   "file": "audio/a-06-under.m4a",
+   "text": "Perfect, that's within the limit now. No fee!",
+   "seconds": 2.63,
    "words": [
     [
-     0.08,
+     0.04,
+     0.48
+    ],
+    [
+     0.56,
+     0.78
+    ],
+    [
+     0.8,
+     1
+    ],
+    [
+     1.04,
+     1.1
+    ],
+    [
+     1.16,
+     1.36
+    ],
+    [
+     1.4,
+     1.59
+    ],
+    [
+     1.97,
+     2.09
+    ],
+    [
+     2.21,
+     2.49
+    ]
+   ]
+  },
+  "a-07-ask": {
+   "file": "audio/a-07-ask.m4a",
+   "text": "Did you pack your bag yourself? And are you carrying any liquids over 100 ml?",
+   "seconds": 4.66,
+   "words": [
+    [
+     0.02,
      0.14
     ],
     [
-     0.22,
-     0.3
+     0.16,
+     0.24
     ],
     [
-     0.42,
+     0.3,
+     0.46
+    ],
+    [
+     0.54,
+     0.66
+    ],
+    [
+     0.7,
+     0.86
+    ],
+    [
+     0.92,
+     1.29
+    ],
+    [
+     1.85,
+     1.93
+    ],
+    [
+     1.95,
+     2.03
+    ],
+    [
+     2.05,
+     2.13
+    ],
+    [
+     2.17,
+     2.51
+    ],
+    [
+     2.59,
+     2.71
+    ],
+    [
+     2.77,
+     3.11
+    ],
+    [
+     3.21,
+     3.35
+    ],
+    [
+     3.41,
+     3.96
+    ],
+    [
+     3.96,
+     4.5
+    ]
+   ]
+  },
+  "a-07-ok": {
+   "file": "audio/a-07-ok.m4a",
+   "text": "Lovely, thank you. Your bag's all checked in.",
+   "seconds": 2.37,
+   "words": [
+    [
+     0.1,
+     0.42
+    ],
+    [
+     0.54,
      0.72
     ],
     [
-     1.05,
-     1.09
+     0.81,
+     0.93
     ],
     [
-     1.23,
-     1.67
+     1.13,
+     1.27
+    ],
+    [
+     1.31,
+     1.55
+    ],
+    [
+     1.61,
+     1.71
+    ],
+    [
+     1.77,
+     2.01
+    ],
+    [
+     2.09,
+     2.23
+    ]
+   ]
+  },
+  "a-07-joke": {
+   "file": "audio/a-07-joke.m4a",
+   "text": "Inside the suitcase? I hope not!",
+   "seconds": 2.13,
+   "words": [
+    [
+     0.1,
+     0.44
+    ],
+    [
+     0.48,
+     0.56
+    ],
+    [
+     0.6,
+     1.13
+    ],
+    [
+     1.33,
+     1.35
+    ],
+    [
+     1.45,
+     1.59
+    ],
+    [
+     1.67,
+     1.95
+    ]
+   ]
+  },
+  "a-07-friend": {
+   "file": "audio/a-07-friend.m4a",
+   "text": "Ah. Then I'll need to ask you a few more questions, I'm afraid.",
+   "seconds": 3.06,
+   "words": [
+    [
+     0.2,
+     0.26
+    ],
+    [
+     0.42,
+     0.54
+    ],
+    [
+     0.6,
+     0.72
+    ],
+    [
+     0.74,
+     0.88
+    ],
+    [
+     0.92,
+     0.99
+    ],
+    [
+     1.09,
+     1.21
+    ],
+    [
+     1.27,
+     1.35
+    ],
+    [
+     1.39,
+     1.43
+    ],
+    [
+     1.47,
+     1.57
+    ],
+    [
+     1.63,
+     1.77
+    ],
+    [
+     1.81,
+     2.27
+    ],
+    [
+     2.35,
+     2.45
+    ],
+    [
+     2.53,
+     2.93
+    ]
+   ]
+  },
+  "a-08-open": {
+   "file": "audio/a-08-open.m4a",
+   "text": "Anything else I can help you with before you go?",
+   "seconds": 2.49,
+   "words": [
+    [
+     0.12,
+     0.42
+    ],
+    [
+     0.54,
+     0.7
+    ],
+    [
+     0.84,
+     0.86
+    ],
+    [
+     0.94,
+     1.04
+    ],
+    [
+     1.12,
+     1.26
+    ],
+    [
+     1.33,
+     1.41
+    ],
+    [
+     1.45,
+     1.55
+    ],
+    [
+     1.63,
+     1.91
+    ],
+    [
+     1.97,
+     2.05
+    ],
+    [
+     2.11,
+     2.39
     ]
    ]
   },
@@ -932,14 +781,14 @@
   "w-boardingpass": {
    "file": "audio/w-boardingpass.m4a",
    "text": "Boarding pass.",
-   "seconds": 1.21,
+   "seconds": 1.22,
    "words": [
     [
      0.08,
-     0.46
+     0.47
     ],
     [
-     0.56,
+     0.57,
      0.93
     ]
    ]
@@ -966,199 +815,498 @@
     ]
    ]
   },
-  "w-board": {
-   "file": "audio/w-board.m4a",
-   "text": "Departure board.",
-   "seconds": 1.48,
+  "w-tag": {
+   "file": "audio/w-tag.m4a",
+   "text": "Luggage tag.",
+   "seconds": 1.21,
    "words": [
     [
-     0.08,
-     0.73
+     0.1,
+     0.44
     ],
     [
-     0.85,
-     1.3
+     0.58,
+     0.91
     ]
    ]
   },
-  "w-desk": {
-   "file": "audio/w-desk.m4a",
-   "text": "Check-in desk.",
-   "seconds": 1.22,
+  "y-window": {
+   "file": "audio/y-window.m4a",
+   "text": "Could I possibly have a window seat?",
+   "seconds": 2.51,
+   "words": [
+    [
+     0.02,
+     0.16
+    ],
+    [
+     0.22,
+     0.24
+    ],
+    [
+     0.34,
+     0.82
+    ],
+    [
+     1.22,
+     1.36
+    ],
+    [
+     1.42,
+     1.44
+    ],
+    [
+     1.54,
+     1.85
+    ],
+    [
+     1.99,
+     2.23
+    ]
+   ]
+  },
+  "y-move": {
+   "file": "audio/y-move.m4a",
+   "text": "Could I move a few things to my carry-on?",
+   "seconds": 2.57,
+   "words": [
+    [
+     0.02,
+     0.16
+    ],
+    [
+     0.2,
+     0.22
+    ],
+    [
+     0.32,
+     0.5
+    ],
+    [
+     0.56,
+     0.58
+    ],
+    [
+     0.64,
+     0.78
+    ],
+    [
+     0.9,
+     1.22
+    ],
+    [
+     1.52,
+     1.6
+    ],
+    [
+     1.66,
+     1.76
+    ],
+    [
+     1.88,
+     2.42
+    ]
+   ]
+  },
+  "y-boarding": {
+   "file": "audio/y-boarding.m4a",
+   "text": "Could you tell me what time boarding starts?",
+   "seconds": 2.7,
+   "words": [
+    [
+     0.02,
+     0.16
+    ],
+    [
+     0.18,
+     0.26
+    ],
+    [
+     0.34,
+     0.5
+    ],
+    [
+     0.56,
+     0.65
+    ],
+    [
+     0.95,
+     1.07
+    ],
+    [
+     1.17,
+     1.43
+    ],
+    [
+     1.55,
+     1.94
+    ],
+    [
+     2.06,
+     2.46
+    ]
+   ]
+  },
+  "y-07-good": {
+   "file": "audio/y-07-good.m4a",
+   "text": "Yes, I packed it myself, and no liquids over 100 ml.",
+   "seconds": 4.69,
    "words": [
     [
      0.06,
-     0.43
+     0.28
     ],
     [
-     0.59,
-     0.92
+     0.52,
+     0.54
+    ],
+    [
+     0.66,
+     0.9
+    ],
+    [
+     0.96,
+     1
+    ],
+    [
+     1.08,
+     1.52
+    ],
+    [
+     2,
+     2.08
+    ],
+    [
+     2.14,
+     2.26
+    ],
+    [
+     2.4,
+     2.82
+    ],
+    [
+     3.13,
+     3.27
+    ],
+    [
+     3.35,
+     3.93
+    ],
+    [
+     3.93,
+     4.51
     ]
    ]
   },
-  "w-scale": {
-   "file": "audio/w-scale.m4a",
-   "text": "Scales.",
-   "seconds": 0.95,
+  "y-07-self": {
+   "file": "audio/y-07-self.m4a",
+   "text": "Yes, I packed myself.",
+   "seconds": 1.72,
    "words": [
     [
-     0.1,
-     0.61
-    ]
-   ]
-  },
-  "w-aisle": {
-   "file": "audio/w-aisle.m4a",
-   "text": "Aisle.",
-   "seconds": 0.78,
-   "words": [
+     0.06,
+     0.32
+    ],
     [
-     0.19,
-     0.39
-    ]
-   ]
-  },
-  "w-luggage": {
-   "file": "audio/w-luggage.m4a",
-   "text": "Luggage.",
-   "seconds": 0.86,
-   "words": [
+     0.55,
+     0.57
+    ],
     [
-     0.1,
-     0.64
+     0.69,
+     0.97
+    ],
+    [
+     1.05,
+     1.46
     ]
    ]
   },
-  "w-departure": {
-   "file": "audio/w-departure.m4a",
-   "text": "Departure.",
-   "seconds": 1.05,
+  "y-07-friend": {
+   "file": "audio/y-07-friend.m4a",
+   "text": "No, my friend packed it for me.",
+   "seconds": 2.01,
    "words": [
     [
      0.08,
-     0.87
+     0.26
+    ],
+    [
+     0.46,
+     0.58
+    ],
+    [
+     0.66,
+     0.88
+    ],
+    [
+     1.02,
+     1.29
+    ],
+    [
+     1.35,
+     1.39
+    ],
+    [
+     1.47,
+     1.59
+    ],
+    [
+     1.65,
+     1.85
     ]
    ]
   },
-  "w-gate": {
-   "file": "audio/w-gate.m4a",
-   "text": "Gate.",
-   "seconds": 0.71,
+  "pa-03": {
+   "file": "audio/pa-03.m4a",
+   "text": "Good morning, and welcome to Terminal 5. Flight BA502 to Lisbon, departing at 10:40, is expected to board from gate 14. Please keep your bags with you at all times.",
+   "seconds": 12.37,
    "words": [
     [
-     0.1,
-     0.5
+     1.72,
+     1.86
+    ],
+    [
+     1.92,
+     2.24
+    ],
+    [
+     2.38,
+     2.46
+    ],
+    [
+     2.52,
+     2.86
+    ],
+    [
+     2.92,
+     3
+    ],
+    [
+     3.06,
+     3.44
+    ],
+    [
+     3.54,
+     3.82
+    ],
+    [
+     4.34,
+     4.54
+    ],
+    [
+     4.62,
+     5.4
+    ],
+    [
+     5.48,
+     5.56
+    ],
+    [
+     5.62,
+     5.94
+    ],
+    [
+     6.16,
+     6.55
+    ],
+    [
+     6.59,
+     6.65
+    ],
+    [
+     6.71,
+     7.29
+    ],
+    [
+     7.59,
+     7.65
+    ],
+    [
+     7.73,
+     8.19
+    ],
+    [
+     8.23,
+     8.29
+    ],
+    [
+     8.35,
+     8.53
+    ],
+    [
+     8.59,
+     8.69
+    ],
+    [
+     8.75,
+     8.91
+    ],
+    [
+     8.97,
+     9.39
+    ],
+    [
+     9.91,
+     10.15
+    ],
+    [
+     10.21,
+     10.35
+    ],
+    [
+     10.39,
+     10.51
+    ],
+    [
+     10.55,
+     10.79
+    ],
+    [
+     10.83,
+     10.93
+    ],
+    [
+     10.97,
+     11.05
+    ],
+    [
+     11.09,
+     11.13
+    ],
+    [
+     11.19,
+     11.31
+    ],
+    [
+     11.37,
+     11.71
     ]
    ]
   },
-  "an-gate": {
-   "file": "audio/an-gate.m4a",
-   "text": "Attention, please. Bluebird flight 2490 to Lisbon will now depart from gate B32, not gate B23. Passengers for Lisbon, please go to gate B32. Thank you.",
-   "seconds": 12.57,
+  "pa-09": {
+   "file": "audio/pa-09.m4a",
+   "text": "Attention, please. Flight BA520 to Lyon will now depart from gate 40. Passengers on flight BA502 to Lisbon: boarding starts at 10:10 from gate 14, on the left after security.",
+   "seconds": 14.04,
    "words": [
     [
-     1.74,
-     2.16
+     1.72,
+     2.12
     ],
     [
-     2.28,
-     2.58
+     2.24,
+     2.52
     ],
     [
-     2.98,
-     3.3
+     2.94,
+     3.14
     ],
     [
-     3.36,
-     3.56
+     3.18,
+     3.98
     ],
     [
-     3.62,
-     4.39
+     4.02,
+     4.1
     ],
     [
-     4.45,
-     4.53
+     4.16,
+     4.44
     ],
     [
-     4.59,
-     4.91
+     4.5,
+     4.64
     ],
     [
-     4.95,
-     5.09
+     4.68,
+     4.78
     ],
     [
-     5.13,
+     4.86,
      5.21
     ],
     [
-     5.29,
-     5.61
+     5.25,
+     5.37
+    ],
+    [
+     5.41,
+     5.59
     ],
     [
      5.67,
-     5.79
+     5.99
     ],
     [
-     5.85,
-     6.05
+     6.59,
+     7.09
     ],
     [
-     6.11,
-     6.77
+     7.17,
+     7.21
     ],
     [
-     7.11,
-     7.23
+     7.33,
+     7.55
     ],
     [
-     7.27,
-     7.45
+     7.59,
+     8.37
     ],
     [
-     7.49,
-     8.15
+     8.47,
+     8.53
     ],
     [
-     8.6,
-     9.08
+     8.59,
+     8.93
     ],
     [
-     9.12,
-     9.22
+     9.33,
+     9.63
     ],
     [
-     9.28,
-     9.62
+     9.71,
+     10.01
     ],
     [
-     9.84,
-     10.04
+     10.07,
+     10.11
     ],
     [
-     10.12,
-     10.2
+     10.15,
+     10.85
     ],
     [
-     10.28,
-     10.34
+     10.93,
+     11.05
     ],
     [
-     10.36,
-     10.54
+     11.09,
+     11.27
     ],
     [
-     10.58,
-     11.2
+     11.35,
+     11.77
     ],
     [
-     11.56,
-     11.74
+     12.15,
+     12.19
     ],
     [
-     11.82,
-     12
+     12.23,
+     12.29
+    ],
+    [
+     12.33,
+     12.51
+    ],
+    [
+     12.61,
+     12.79
+    ],
+    [
+     12.85,
+     13.38
     ]
    ]
   }
@@ -1176,7 +1324,7 @@
    "ms": 650
   },
   "book": {
-   "label": "Book",
+   "label": "Hardback book",
    "stops": [
     "suitcase",
     "carry-on"
@@ -1187,10 +1335,10 @@
    "ms": 650
   },
   "jacket": {
-   "label": "Jacket",
+   "label": "Winter jacket",
    "stops": [
     "suitcase",
-    "carry-on"
+    "worn"
    ],
    "drives": [
     "stage.jacket"
@@ -1203,104 +1351,60 @@
    "on": "stage",
    "anchor": "passport",
    "text": "passport",
-   "tip": "Your travel ID. “May I see your passport, please?”",
    "hit": [
     "passport"
    ],
    "offset": [
-    -30,
-    -64
+    -14,
+    -78
    ]
   },
   "boardingPass": {
    "on": "stage",
    "anchor": "boardingPass",
    "text": "boarding pass",
-   "tip": "It lets you on the plane: your seat, your gate, the boarding time.",
    "hit": [
     "boardingPass"
    ],
    "offset": [
-    40,
-    -104
+    22,
+    -118
+   ]
+  },
+  "tag": {
+   "on": "stage",
+   "anchor": "tag",
+   "text": "luggage tag",
+   "hit": [
+    "tag"
+   ],
+   "offset": [
+    16,
+    62
    ]
   },
   "suitcase": {
    "on": "stage",
    "anchor": "suitcase",
    "text": "suitcase",
-   "tip": "The big bag you check in. It travels in the hold.",
    "hit": [
     "suitcase"
    ],
    "offset": [
-    70,
-    -70
+    60,
+    -46
    ]
   },
   "carryOn": {
    "on": "stage",
    "anchor": "carryOn",
    "text": "carry-on",
-   "tip": "The small bag you take on the plane. In the UK it's usually called hand luggage.",
    "hit": [
     "carryOn"
    ],
    "offset": [
-    -70,
-    -40
-   ]
-  },
-  "scale": {
-   "on": "stage",
-   "anchor": "scale",
-   "text": "scales",
-   "tip": "They weigh your suitcase. The limit is often 23 kg.",
-   "hit": [
-    "scale"
-   ],
-   "offset": [
-    -70,
-    40
-   ]
-  },
-  "board": {
-   "on": "stage",
-   "anchor": "board",
-   "text": "departure board",
-   "tip": "The screen that lists the flights: time, destination, gate and remarks.",
-   "hit": [
-    "board"
-   ],
-   "offset": [
-    -60,
-    52
-   ]
-  },
-  "desk": {
-   "on": "stage",
-   "anchor": "desk",
-   "text": "check-in desk",
-   "tip": "Where you check in: show your passport, drop your bag, get your boarding pass.",
-   "hit": [
-    "desk"
-   ],
-   "offset": [
-    -40,
-    -70
-   ]
-  },
-  "limit": {
-   "on": "stage",
-   "anchor": "limit",
-   "text": "Limit: 23 kg",
-   "tip": "Many airlines allow 23 kg for a checked bag in economy. If your bag is heavier, you pay a fee.",
-   "hit": [
-    "display"
-   ],
-   "offset": [
-    40,
-    80
+    -80,
+    46
    ]
   }
  },
@@ -1321,9 +1425,9 @@
    ],
    "loop": true
   },
-  "flip": {
+  "lyon": {
    "drives": [
-    "stage.flip"
+    "stage.boardStep"
    ],
    "keys": [
     [
@@ -1331,27 +1435,7 @@
      0
     ],
     [
-     1.2,
-     0.5
-    ]
-   ],
-   "hold": true
-  },
-  "takeoff": {
-   "drives": [
-    "stage.takeoff"
-   ],
-   "keys": [
-    [
-     0,
-     0
-    ],
-    [
-     1.4,
-     0
-    ],
-    [
-     8.4,
+     1.3,
      1
     ]
    ],
@@ -1361,424 +1445,319 @@
  "steps": [
   {
    "id": "intro",
-   "title": "Your trip",
-   "move": 1.6,
-   "layout": "split",
-   "enter": [
-    "drift"
-   ],
-   "clock": "09:35",
-   "card": {
-    "title": "Check-in at the Airport",
-    "body": "Your flight to **Lisbon** leaves **London Heathrow** at 10:40, and boarding starts at **10:10**. Learn the words, talk your way through check-in **in English**, and get to your gate in time."
-   },
-   "checklist": [
-    "Find **6 things** at the check-in desk",
-    "Catch the **sounds** that trip people up",
-    "Talk to **Amy**, the check-in agent, then ask her your own questions",
-    "Catch a **gate change** in an announcement"
-   ]
-  },
-  {
-   "id": "words",
-   "title": "Vocabulary hunt",
+   "title": "Arrival & Briefing",
    "move": 1.6,
    "layout": "lab",
    "enter": [
     "drift"
    ],
-   "clock": "09:37",
-   "points": 20,
-   "prompt": "Find the passport.",
-   "pins": [
-    "passport",
-    "boardingPass",
-    "suitcase",
-    "carryOn",
-    "scale",
-    "desk"
+   "clock": "09:38",
+   "ed": {
+    "kind": "brief",
+    "pill": "Arrival",
+    "kicker": "Flight BA502 · Heathrow T5 → Lisbon",
+    "title": "Check in, and make your flight",
+    "body": "Boarding for **Lisbon** starts at **10:10**. Listen and speak your way through check-in, **in English**.",
+    "goals": [
+     {
+      "icon": "pass",
+      "text": "Check in",
+      "note": "Passport and pass ready"
+     },
+     {
+      "icon": "seat",
+      "text": "A better seat",
+      "note": "You're in 14B, a middle seat"
+     },
+     {
+      "icon": "bag",
+      "text": "No baggage fee",
+      "note": "The limit is 23 kg"
+     },
+     {
+      "icon": "clock",
+      "text": "Catch boarding",
+      "note": "Find your gate in time"
+     }
+    ],
+    "meta": "English for Travel · A2–B1 · about 12 minutes",
+    "button": "Start check-in"
+   }
+  },
+  {
+   "id": "desk",
+   "title": "Counter Essentials",
+   "move": 1.6,
+   "layout": "lab",
+   "enter": [
+    "drift"
    ],
+   "clock": "09:39",
    "goal": {
-    "kind": "find",
+    "kind": "flow"
+   },
+   "ed": {
+    "kind": "spot",
+    "pill": "Counter Essentials",
     "items": [
      {
       "pin": "passport",
-      "audio": "w-passport"
+      "ask": {
+       "audio": "a-sp-passport",
+       "mark": [
+        "Passport"
+       ]
+      },
+      "word": "w-passport",
+      "ipa": "/ˈpɑːs.pɔːt/"
      },
      {
       "pin": "boardingPass",
-      "audio": "w-boardingpass"
+      "ask": {
+       "audio": "a-sp-pass",
+       "mark": [
+        "boarding pass?"
+       ]
+      },
+      "word": "w-boardingpass",
+      "ipa": "/ˈbɔː.dɪŋ pɑːs/"
      },
      {
       "pin": "suitcase",
-      "audio": "w-suitcase"
+      "ask": {
+       "audio": "a-sp-suitcase",
+       "mark": [
+        "suitcase?"
+       ]
+      },
+      "word": "w-suitcase",
+      "ipa": "/ˈsuːt.keɪs/"
      },
      {
       "pin": "carryOn",
-      "audio": "w-carryon"
+      "ask": {
+       "audio": "a-sp-carryon",
+       "mark": [
+        "carry-on?"
+       ]
+      },
+      "word": "w-carryon",
+      "ipa": "/ˈkær.i ɒn/",
+      "note": "In the UK, also **hand luggage**."
      },
      {
-      "pin": "scale",
-      "audio": "w-scale"
-     },
-     {
-      "pin": "desk",
-      "audio": "w-desk"
+      "pin": "tag",
+      "ask": {
+       "audio": "a-sp-tag",
+       "mark": [
+        "luggage tag."
+       ]
+      },
+      "word": "w-tag",
+      "ipa": "/ˈlʌɡ.ɪdʒ tæɡ/"
      }
     ]
    },
-   "passed": "All six found! You'll hear these words at every check-in desk."
+   "passed": "All five found and said. You'll hear them at every check-in desk."
   },
   {
-   "id": "sounds",
-   "title": "Sound check",
-   "move": 1.4,
-   "layout": "split",
+   "id": "listen",
+   "title": "Gate & Audio Check",
+   "move": 1.6,
+   "layout": "lab",
    "enter": [
     "drift"
    ],
    "clock": "09:40",
-   "points": 20,
-   "prompt": "Six quick rounds: listen, then tap.",
-   "rounds": [
-    {
-     "audio": "w-departure",
-     "prompt": "Which part of **departure** is strong?",
-     "chips": [
-      "de",
-      "par",
-      "ture"
-     ],
-     "answer": 1,
-     "word": true,
-     "explain": "de-**PAR**-ture: the middle is long and strong."
-    },
-    {
-     "audio": "w-luggage",
-     "prompt": "Which part of **luggage** is strong?",
-     "chips": [
-      "lug",
-      "gage"
-     ],
-     "answer": 0,
-     "word": true,
-     "explain": "**LUG**-idge: strong at the start; the end rhymes with “bridge”."
-    },
-    {
-     "audio": "w-aisle",
-     "prompt": "Which part of **aisle** is silent?",
-     "chips": [
-      "ai",
-      "s",
-      "le"
-     ],
-     "answer": 1,
-     "word": true,
-     "explain": "The **s** is silent: “aisle” sounds just like “I'll”."
-    },
-    {
-     "audio": [
-      "n-seat14",
-      "n-seat40"
-     ],
-     "prompt": "Which seat did you hear?",
-     "chips": [
-      "14C",
-      "40C"
-     ],
-     "answer": [
-      0,
-      1
-     ],
-     "explain": "**Fourteen** ends in a long “-teen”; **forty** ends in a short “-ty”."
-    },
-    {
-     "audio": [
-      "n-gate13",
-      "n-gate30"
-     ],
-     "prompt": "Which gate did you hear?",
-     "chips": [
-      "13",
-      "30"
-     ],
-     "answer": [
-      0,
-      1
-     ],
-     "explain": "thir-**TEEN** ends long and strong; **THIR**-ty ends short."
-    },
-    {
-     "audio": [
-      "n-kg15",
-      "n-kg50"
-     ],
-     "prompt": "How heavy is the bag?",
-     "chips": [
-      "15 kg",
-      "50 kg"
-     ],
-     "answer": [
-      0,
-      1
-     ],
-     "explain": "Listen to the end: fif**teen** is long, with an n; fif**ty** is short."
-    }
-   ],
    "goal": {
-    "kind": "rounds"
+    "kind": "flow"
    },
-   "passed": "Sharp ears! Numbers like these are where travellers get lost."
+   "ed": {
+    "kind": "pa",
+    "pill": "Gate & Audio Check",
+    "label": "Terminal 5 · Announcement",
+    "audio": "pa-03",
+    "hl": [
+     "BA502",
+     "10:40,",
+     "gate 14."
+    ],
+    "questions": [
+     {
+      "q": "Which flight is it?",
+      "chips": [
+       "BA502",
+       "BA520"
+      ],
+      "answer": 0,
+      "explain": "**Five‑oh‑two**: in flight numbers, 0 is said “oh”.",
+      "wrong": "Listen again: five‑**oh**‑two, or five‑**twenty**?"
+     },
+     {
+      "q": "When does it leave?",
+      "chips": [
+       "10:14",
+       "10:40"
+      ],
+      "answer": 1,
+      "explain": "**Ten FOR‑ty**: “‑ty” is short, and the stress comes first.",
+      "wrong": "Listen to the end of the number: a long “‑teen”, or a short “‑ty”?"
+     },
+     {
+      "q": "Which gate?",
+      "chips": [
+       "Gate 14",
+       "Gate 40"
+      ],
+      "answer": 0,
+      "explain": "**Four‑TEEN**: a long “‑teen”, stressed at the end.",
+      "wrong": "Listen again: four‑**TEEN**, or **FOR**‑ty?"
+     }
+    ]
+   },
+   "passed": "BA502 at 10:40, gate 14. Fourteen or forty? This is where travellers go wrong."
   },
   {
    "id": "polite",
-   "title": "Make it polite",
-   "move": 1.6,
-   "layout": "split",
-   "enter": [
-    "drift"
-   ],
-   "clock": "09:43",
-   "points": 20,
-   "prompt": "Build the polite way to say it.",
-   "build": [
-    {
-     "from": "Give me an aisle seat.",
-     "tiles": [
-      "Could",
-      "I",
-      "have",
-      "an",
-      "aisle",
-      "seat,",
-      "please?"
-     ],
-     "extra": [
-      "give",
-      "me"
-     ],
-     "audio": "y-seat",
-     "note": "“**Could I have…, please?**” asks; “**Give me…**” sounds like an order."
-    },
-    {
-     "from": "I want to check in.",
-     "tiles": [
-      "I'd",
-      "like",
-      "to",
-      "check",
-      "in,",
-      "please."
-     ],
-     "extra": [
-      "want"
-     ],
-     "audio": "p-checkin",
-     "note": "**I'd like** is softer than **I want**."
-    },
-    {
-     "from": "I want to take something out.",
-     "tiles": [
-      "Can",
-      "I",
-      "take",
-      "something",
-      "out?"
-     ],
-     "extra": [
-      "want",
-      "to"
-     ],
-     "audio": "y-takeout",
-     "note": "**Can I…?** asks for permission; **I want to…** just tells."
-    }
-   ],
-   "goal": {
-    "kind": "build"
-   },
-   "passed": "Polite and clear. Amy will be glad to help."
-  },
-  {
-   "id": "talk",
-   "title": "At the desk",
+   "title": "Polite Requests",
    "move": 1.6,
    "layout": "lab",
    "enter": [
     "drift"
    ],
-   "clock": "09:46",
-   "points": 20,
-   "prompt": "Listen to Amy, then choose and say your lines.",
-   "speaker": {
-    "on": "stage",
-    "anchor": "agent",
-    "side": "left",
-    "below": "chin"
-   },
-   "dialogue": [
-    {
-     "audio": "a-hello",
-     "who": "Amy, check-in agent",
-     "mood": "warm"
-    },
-    {
-     "audio": "y-hello",
-     "who": "You",
-     "you": true,
-     "choose": [
-      {
-       "label": "Good morning. I'm flying to Lisbon.",
-       "audio": "y-hello",
-       "reply": "a-passport",
-       "mood": "warm",
-       "note": "Friendly and complete: a greeting and a whole sentence.",
-       "points": 15
-      },
-      {
-       "label": "Lisbon.",
-       "audio": "y-lisbon-short",
-       "reply": "a-passport-cool",
-       "mood": "neutral",
-       "note": "Short answers are fine, but greet her back first: “Good morning. I'm flying to Lisbon.”"
-      }
-     ]
-    },
-    {
-     "audio": "a-passport",
-     "who": "Amy, check-in agent",
-     "mood": "warm"
-    },
-    {
-     "audio": "y-passport",
-     "who": "You",
-     "you": true,
-     "choose": [
-      {
-       "label": "Here you are.",
-       "audio": "y-passport",
-       "reply": "a-seat",
-       "mood": "warm",
-       "note": "**Here you are**: the polite way to hand something over.",
-       "points": 15
-      },
-      {
-       "label": "Take it.",
-       "audio": "y-take",
-       "reply": "a-seat-cool",
-       "mood": "cool",
-       "note": "“Take it” sounds rude. Say “**Here you are.**”"
-      }
-     ]
-    },
-    {
-     "audio": "a-seat",
-     "who": "Amy, check-in agent",
-     "mood": "warm"
-    },
-    {
-     "audio": "y-seat",
-     "who": "You",
-     "you": true,
-     "choose": [
-      {
-       "label": "Aisle seat",
-       "audio": "y-seat",
-       "reply": "a-seat-ok",
-       "mood": "warm",
-       "note": "**Could I have…, please?**: a polite request.",
-       "sets": {
-        "seat": "14C"
-       },
-       "points": 15
-      },
-      {
-       "label": "Window seat",
-       "audio": "y-seat-window",
-       "reply": "a-seat-window",
-       "mood": "warm",
-       "note": "**Could I have…, please?**: a polite request.",
-       "sets": {
-        "seat": "14A"
-       },
-       "points": 15
-      }
-     ]
-    },
-    {
-     "audio": "a-seat-ok",
-     "who": "Amy, check-in agent",
-     "mood": "warm"
-    }
-   ],
+   "clock": "09:41",
    "goal": {
-    "kind": "dialogue"
+    "kind": "flow"
+   },
+   "ed": {
+    "kind": "build",
+    "title": "Make it polite",
+    "sentences": [
+     {
+      "from": "Give me a window seat.",
+      "tiles": [
+       "Could",
+       "I",
+       "possibly",
+       "have",
+       "a",
+       "window",
+       "seat?"
+      ],
+      "extra": [
+       "give",
+       "me"
+      ],
+      "audio": "y-window",
+      "note": "**Could I possibly…?** asks gently. “Give me…” sounds like an order.",
+      "use": "at the desk, for a better seat"
+     },
+     {
+      "from": "I want to put things in my carry-on.",
+      "tiles": [
+       "Could",
+       "I",
+       "move",
+       "a",
+       "few",
+       "things",
+       "to",
+       "my",
+       "carry-on?"
+      ],
+      "extra": [
+       "want"
+      ],
+      "audio": "y-move",
+      "note": "**Could I…?** asks for permission. “I want…” just tells.",
+      "use": "at the scales, if your bag is heavy"
+     },
+     {
+      "from": "Tell me the boarding time.",
+      "tiles": [
+       "Could",
+       "you",
+       "tell",
+       "me",
+       "what",
+       "time",
+       "boarding",
+       "starts?"
+      ],
+      "extra": [
+       "does"
+      ],
+      "audio": "y-boarding",
+      "note": "After **Could you tell me…**, keep normal word order: “what time boarding **starts**”, no “does”.",
+      "use": "before you head to the gate"
+     }
+    ],
+    "softer": "Even softer: “**Would it be possible to** move a few things to my carry-on?”"
+   },
+   "passed": "Three polite requests, ready for Amy."
+  },
+  {
+   "id": "seat",
+   "title": "At the Desk",
+   "move": 1.6,
+   "layout": "lab",
+   "enter": [
+    "drift"
+   ],
+   "clock": "09:42",
+   "goal": {
+    "kind": "flow"
    },
    "sets": {
-    "seat": "14C"
+    "seat": "14A",
+    "seatNote": "Window",
+    "said-window": "Could I possibly have a window seat?"
    },
-   "passed": "Seat {seat}. Now your bag."
+   "ed": {
+    "kind": "request",
+    "pass": "propose",
+    "say": [
+     {
+      "audio": "a-05-hello",
+      "mark": [
+       "seat 14B",
+       "a middle seat."
+      ]
+     }
+    ],
+    "task": "Make it polite · Request a window seat",
+    "phrase": "y-window",
+    "phraseHl": [
+     "Could I possibly"
+    ],
+    "reply": {
+     "audio": "a-05-yes",
+     "hl": [
+      "14A"
+     ]
+    },
+    "brisk": {
+     "audio": "a-05-brisk",
+     "hl": [
+      "14A"
+     ]
+    },
+    "sets": {
+     "seat": "14A",
+     "seatNote": "Window"
+    }
+   },
+   "passed": "Window seat **14A** is yours."
   },
   {
    "id": "bag",
-   "title": "Bag on the scales",
+   "title": "Bag on the Scales",
    "move": 1.6,
-   "layout": "split",
+   "layout": "lab",
    "enter": [
     "drift"
    ],
    "clock": "09:49",
-   "points": 30,
-   "speaker": {
-    "on": "stage",
-    "anchor": "platform",
-    "side": "on"
-   },
-   "say": [
-    {
-     "audio": "a-scale",
-     "who": "Amy, check-in agent"
-    },
-    {
-     "audio": "a-over",
-     "who": "Amy, check-in agent",
-     "mood": "neutral"
-    },
-    {
-     "audio": "y-takeout",
-     "who": "You",
-     "you": true
-    }
-   ],
-   "pins": [
-    "limit"
-   ],
-   "prompt": "Your suitcase is over the limit. Tap things to move them to your carry-on until it weighs 23 kg or less.",
-   "pack": {
-    "from": "Suitcase",
-    "to": "Carry-on",
-    "at": {
-     "on": "stage",
-     "anchor": "bag"
-    },
-    "fee": "£65",
-    "items": [
-     {
-      "knob": "shoes",
-      "label": "Trainers",
-      "img": "item-shoes"
-     },
-     {
-      "knob": "book",
-      "label": "Book",
-      "img": "item-book"
-     },
-     {
-      "knob": "jacket",
-      "label": "Jacket",
-      "img": "item-jacket"
-     }
-    ]
-   },
    "goal": {
     "kind": "total",
     "start": 24.6,
@@ -1791,70 +1770,141 @@
     "unit": "kg",
     "label": "Suitcase"
    },
-   "passSay": [
-    {
-     "audio": "a-under",
-     "who": "Amy, check-in agent",
-     "mood": "warm"
-    }
-   ],
    "sets": {
-    "bag": "{total} kg"
+    "fee": "saved",
+    "said-move": "Could I move a few things to my carry-on?"
    },
-   "passed": "Nicely done! Amy tags your bag for Lisbon."
+   "ed": {
+    "kind": "repack",
+    "title": "Repack to save £60",
+    "say": [
+     {
+      "audio": "a-06-over",
+      "warn": [
+       "£60"
+      ]
+     }
+    ],
+    "phrase": "y-move",
+    "phraseHl": [
+     "Could I move"
+    ],
+    "ok": {
+     "audio": "a-06-goahead"
+    },
+    "under": {
+     "audio": "a-06-under",
+     "hl": [
+      "No fee!"
+     ]
+    },
+    "weight": 24.6,
+    "limit": 23,
+    "fee": "£60",
+    "hang": "hang",
+    "outline": "carry",
+    "things": [
+     {
+      "knob": "shoes",
+      "label": "Trainers",
+      "kg": 0.9,
+      "icon": "shoe",
+      "action": "Move to carry-on",
+      "img": "item-shoes"
+     },
+     {
+      "knob": "book",
+      "label": "Hardback book",
+      "kg": 0.8,
+      "icon": "book",
+      "action": "Move to carry-on",
+      "img": "item-book"
+     },
+     {
+      "knob": "jacket",
+      "label": "Winter jacket",
+      "kg": 0.7,
+      "icon": "jacket",
+      "action": "Wear it",
+      "tone": "sand",
+      "done": "Wearing it"
+     },
+     {
+      "label": "Water bottle (500 ml)",
+      "kg": 0.6,
+      "icon": "bottle",
+      "action": "Move to carry-on",
+      "blocked": "Blocked · >100 ml",
+      "say": {
+       "audio": "a-06-liquid",
+       "warn": [
+        "100 ml"
+       ]
+      }
+     }
+    ]
+   },
+   "passed": "Within the limit: no fee. Your bag is on its way to Lisbon."
   },
   {
-   "id": "packed",
-   "title": "Security question",
+   "id": "security",
+   "title": "Security Question",
    "move": 1.6,
-   "layout": "split",
+   "layout": "lab",
    "enter": [
     "drift"
    ],
    "clock": "09:52",
-   "points": 20,
-   "speaker": {
-    "on": "stage",
-    "anchor": "agent",
-    "side": "left",
-    "below": "chin"
-   },
-   "say": [
-    {
-     "audio": "a-packed",
-     "who": "Amy, check-in agent"
-    }
-   ],
-   "prompt": "Amy asks: “Did you pack your bag yourself?” Choose your answer.",
    "goal": {
     "kind": "choice",
     "options": [
-     "Yes, I packed it myself.",
-     "Yes, I did it.",
-     "Yes, I packed myself."
+     "Yes, I packed myself.",
+     "Yes, I packed it myself, and no liquids over 100 ml.",
+     "No, my friend packed it for me."
     ],
-    "answer": "Yes, I packed it myself.",
+    "answer": "Yes, I packed it myself, and no liquids over 100 ml.",
     "explain": {
-     "Yes, I packed it myself.": "Clear and complete. “Yes, I did” is fine too.",
-     "Yes, I did it.": "Close! Drop the “it”: the short answer is just “Yes, I did”.",
-     "Yes, I packed myself.": "Careful: that sounds as if you packed yourself into the bag! Say “I packed it myself.”"
+     "Yes, I packed myself.": "Not quite: “I packed **myself**” puts you in the bag! Say “I packed **it** myself.”",
+     "Yes, I packed it myself, and no liquids over 100 ml.": "Both questions answered: short and clear.",
+     "No, my friend packed it for me.": "Good English, and always answer honestly. In this story you packed your own bag, so choose that answer."
     }
    },
-   "passSay": [
-    {
-     "audio": "y-packed",
-     "who": "You",
-     "you": true
-    },
-    {
-     "audio": "a-pass",
-     "who": "Amy, check-in agent",
-     "mood": "warm",
-     "fx": "print"
-    }
-   ],
-   "sets": {
-    "boarding": "10:10"
+   "retry": {
+    "other": ""
+   },
+   "ed": {
+    "kind": "reply",
+    "pass": "corner",
+    "say": [
+     {
+      "audio": "a-07-ask",
+      "warn": [
+       "100 ml?"
+      ]
+     }
+    ],
+    "task": "Your answer · tap it, then say it",
+    "replies": [
+     {
+      "text": "Yes, I packed myself.",
+      "react": {
+       "audio": "a-07-joke"
+      },
+      "better": "Yes, I packed it myself."
+     },
+     {
+      "text": "Yes, I packed it myself, and no liquids over 100 ml.",
+      "react": {
+       "audio": "a-07-ok"
+      }
+     },
+     {
+      "text": "No, my friend packed it for me.",
+      "react": {
+       "audio": "a-07-friend"
+      }
+     }
+    ]
    },
    "passed": "Exactly right."
   },
@@ -1867,153 +1917,190 @@
     "drift"
    ],
    "clock": "09:55",
-   "points": 30,
-   "prompt": "Ask Amy, in your own words, when boarding starts and how to get to your gate.",
-   "speaker": {
-    "on": "stage",
-    "anchor": "agent",
-    "side": "left",
-    "below": "chin"
-   },
-   "talk": {
-    "who": "Amy, check-in agent",
-    "persona": "Amy, a friendly check-in agent for Bluebird Air at London Heathrow Terminal 5. She speaks warm, clear British English, and keeps it simple for a learner of English.",
-    "situation": "The traveller has just checked in for Bluebird flight 2490 to Lisbon: passport checked, seat chosen, bag sent, boarding pass printed. They may ask a few questions before they go.",
-    "facts": "Flight BB 2490 to Lisbon leaves at 10:40 and is on time. Boarding starts at 10:10 at gate B23. To get there: go through security on the left of the check-in hall, then follow the signs for the B gates and take the shuttle train: about ten minutes in all. Security is quiet this morning. There is time, but the traveller should go through security now. There are cafés and shops after security. Liquids in hand luggage must be 100 ml or less each, in one clear bag. It is about 09:55 now.",
-    "goals": [
-     {
-      "id": "boarding",
-      "text": "Ask when boarding starts"
-     },
-     {
-      "id": "gate",
-      "text": "Ask how to get to your gate"
-     }
-    ],
-    "opening": "a-anything",
-    "suggestions": [
-     "What time does…?",
-     "How do I get to…?",
-     "Is the flight on time?",
-     "Where can I get a coffee?"
-    ],
-    "maxTurns": 8
-   },
    "goal": {
     "kind": "talk"
    },
-   "passed": "Well asked! Boarding at 10:10, gate B23."
+   "sets": {
+    "boarding": "10:10",
+    "gate": "14",
+    "directions": "Left past security",
+    "said-gate": "Could you tell me how to get to Gate 14?"
+   },
+   "talk": {
+    "who": "Amy, check-in agent",
+    "persona": "Amy, a friendly check-in agent at London Heathrow Terminal 5. She speaks warm, clear British English, and keeps it simple for a learner of English.",
+    "situation": "The traveller has just checked in for flight BA502 to Lisbon: passport checked, window seat 14A, bag checked in. They may ask a few questions before they go.",
+    "facts": "Flight BA502 to Lisbon leaves at 10:40 and is on time. Boarding starts at 10:10, at gate 14. To get to gate 14: go through security, then turn left; it is about a ten-minute walk. It is about 09:55 now, so time is short: tell the traveller to go through security now, and never say there is plenty of time. There is a café just after security, on the right, but only if they are quick. Liquids in hand luggage (the carry-on) must be 100 ml or less each, in one clear bag.",
+    "goals": [
+     {
+      "id": "boarding",
+      "text": "Ask what time boarding starts",
+      "sets": {
+       "boarding": "10:10"
+      },
+      "model": "Could you tell me what time boarding starts?"
+     },
+     {
+      "id": "gate",
+      "text": "Ask how to get to your gate",
+      "sets": {
+       "gate": "14",
+       "directions": "Left past security"
+      },
+      "model": "Could you tell me how to get to Gate 14?"
+     },
+     {
+      "id": "coffee",
+      "text": "Bonus: ask where to get a coffee",
+      "bonus": true,
+      "model": "Is there somewhere I can get a coffee?"
+     }
+    ],
+    "opening": "a-08-open",
+    "maxTurns": 12
+   },
+   "ed": {
+    "kind": "ask",
+    "pass": "corner",
+    "keywords": [
+     {
+      "label": "Way to gate",
+      "insert": "Could you tell me how to get to "
+     },
+     {
+      "label": "Bonus: Coffee",
+      "insert": "Is there somewhere I can get a "
+     },
+     {
+      "label": "Phrase hint",
+      "hint": "Ask with **Could you tell me…?** Then keep normal word order: “…what time boarding **starts**?”, “…how to get to Gate 14?”"
+     }
+    ],
+    "fillers": [
+     "Let me check",
+     "Good question",
+     "One moment",
+     "Let me see"
+    ],
+    "politeBadge": "Polite phrasing · from Step 04"
+   },
+   "passed": "Boarding at 10:10, gate 14: left past security."
   },
   {
-   "id": "gate",
-   "title": "Gate change!",
+   "id": "update",
+   "title": "Gate Update",
    "move": 1.6,
    "layout": "lab",
    "enter": [
     "drift"
    ],
-   "clock": "10:01",
-   "points": 30,
-   "confetti": true,
-   "speaker": {
-    "on": "stage",
-    "anchor": "strip",
-    "side": "on"
-   },
-   "say": [
-    {
-     "audio": "an-gate",
-     "who": "Announcement",
-     "hidden": true
-    }
-   ],
-   "prompt": "Listen to the announcement. Which gate do you go to now?",
+   "clock": "10:05",
    "goal": {
-    "kind": "choice",
-    "options": [
-     "B23",
-     "B32",
-     "C32"
-    ],
-    "answer": "B32",
-    "explain": {
-     "B23": "That's the old gate: you hear “not gate B23”.",
-     "B32": "Gate B thirty-two, said twice.",
-     "C32": "Listen for the letter: it's B as in Bravo, not C."
-    }
+    "kind": "flow"
    },
-   "onPass": [
-    "flip"
-   ],
-   "sets": {
-    "gate": "B32"
-   },
-   "passed": "Right!"
-  },
-  {
-   "id": "done",
-   "title": "Ready to board",
-   "move": 1.6,
-   "layout": "split",
-   "enter": [
-    "drift",
-    "takeoff"
-   ],
-   "clock": "10:06",
-   "celebrate": true,
-   "confetti": true,
-   "card": {
-    "title": "You made it, in English!",
-    "body": "**{score} points**, and your best run was **{best}** right in a row."
-   },
-   "checklist": [
-    "Named **6 things** at the check-in desk",
-    "Heard stress, silent letters and **14 vs 40**",
-    "Made requests **polite**: “Could I have…?”",
-    "Talked to Amy, then asked her **your own questions**",
-    "Caught a **gate change** in an announcement"
-   ],
-   "ticket": {
-    "title": "Boarding pass",
-    "from": [
-     "LHR",
-     "London"
+   "ed": {
+    "kind": "pa",
+    "label": "Terminal 5 · Gate update",
+    "audio": "pa-09",
+    "hl": [
+     "BA520",
+     "Lyon",
+     "gate 40.",
+     "10:10",
+     "gate 14,",
+     "on the left"
     ],
-    "to": [
-     "LIS",
-     "Lisbon"
-    ],
-    "stamp": "Ready to board",
-    "fields": [
+    "questions": [
      {
-      "label": "Passenger",
-      "value": "You"
+      "q": "Is the gate change for your flight?",
+      "chips": [
+       "Yes: Gate 40",
+       "No: still Gate 14"
+      ],
+      "answer": 1,
+      "explain": "The change is for **BA520 to Lyon**. Yours is **BA502**: gate 14.",
+      "wrong": "Listen again: which flight moves to gate 40?"
      },
      {
-      "label": "Flight",
-      "value": "BB 2490"
+      "q": "“Ten past ten” means…",
+      "chips": [
+       "09:50",
+       "10:10"
+      ],
+      "answer": 1,
+      "explain": "“Ten **past** ten” is 10:10. “Ten **to** ten” would be 9:50.",
+      "wrong": "“Past” means after the hour: ten minutes after ten."
      },
      {
-      "label": "Seat",
-      "fact": "seat"
-     },
-     {
-      "label": "Gate",
-      "fact": "gate",
-      "was": "B23"
-     },
-     {
-      "label": "Boarding",
-      "fact": "boarding"
-     },
-     {
-      "label": "Bag",
-      "fact": "bag"
+      "q": "After security, gate 14 is on the…",
+      "chips": [
+       "Left",
+       "Right"
+      ],
+      "answer": 0,
+      "explain": "Through security, then **left**, just as Amy said.",
+      "wrong": "Listen to the very end: “on the… after security”."
      }
     ]
    },
+   "onPass": [
+    "lyon"
+   ],
+   "passed": "Not your gate. Gate 14, on the left: off you go!"
+  },
+  {
+   "id": "done",
+   "title": "Ready to Board",
+   "move": 1.6,
+   "layout": "lab",
+   "enter": [
+    "drift"
+   ],
+   "clock": "10:10",
+   "ed": {
+    "kind": "recap",
+    "pass": "hero",
+    "title": "Your lesson recap",
+    "outcomes": [
+     {
+      "fact": "seat",
+      "text": "Window seat secured"
+     },
+     {
+      "fact": "fee",
+      "text": "£60 excess fee saved"
+     }
+    ],
+    "phrases": [
+     {
+      "facts": [
+       "said-window"
+      ],
+      "text": "Could I possibly have a window seat?"
+     },
+     {
+      "facts": [
+       "said-move"
+      ],
+      "text": "Could I move a few things to my carry-on?"
+     },
+     {
+      "facts": [
+       "said-gate",
+       "said-boarding"
+      ],
+      "text": "Could you tell me how to get to Gate 14?"
+     }
+    ],
+    "tip": {
+     "said": "When boarding start?",
+     "better": "When does boarding start?"
+    },
+    "level": "A2–B1 Travel English",
+    "again": "Practise Again"
+   },
    "cta": {
-    "label": "Next lesson: At the hotel",
+    "label": "Next Lesson",
     "id": "next-lesson"
    },
    "end": true

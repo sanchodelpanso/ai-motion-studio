@@ -52,7 +52,7 @@ async function loadAssets(assets: Record<string, string>, root: URL) {
 /** The type the parts print with, loaded before they build (a canvas never draws again when a font arrives late). */
 async function fontsReady() {
   if (!document.fonts?.load) return;
-  const wait = Promise.all(['400', '500', '600', '700'].map(w => document.fonts.load(`${w} 16px "Lesson Jakarta"`)));
+  const wait = Promise.all(['400', '500', '600', '700'].flatMap(w => [document.fonts.load(`${w} 16px "Lesson Jakarta"`), document.fonts.load(`${w} 16px "Lesson DM Sans"`)]));
   await Promise.race([wait, new Promise(r => setTimeout(r, 1500))]);
 }
 
@@ -159,7 +159,12 @@ export class LessonPlayer extends HTMLElement {
       talked: () => { const s = this.step(); if (s.goal?.kind === 'dialogue' || s.goal?.kind === 'talk') this.pass(s); },
       turns: (done, of) => { const s = this.step(); if (s.goal?.kind === 'dialogue' && !this.state.passed.includes(s.id)) ui.progress(`${done} of ${of} said`); },
       move: name => this.play([name]),
-      facts: sets => { this.state.facts = { ...this.state.facts, ...sets }; this.save(); },
+      facts: sets => { this.state.facts = { ...this.state.facts, ...sets }; this.save(); this.ui?.factsChanged(this.state.facts); },
+      // an editorial step's own task (editorial.ts): done, a turn said aloud, a point on a thing, a chime
+      flowDone: () => { const s = this.step(); if (s.goal?.kind === 'flow') this.pass(s); },
+      said: () => { this.state.spoken = (this.state.spoken ?? 0) + 1; this.save(); },
+      hits: (pin, x, y) => this.hits(pin, x, y),
+      chime: () => this.sound.chime(),
       award: (points, at) => this.award(points, at ?? null),
       miss: () => this.miss(),
       gamesDone: () => { const s = this.step(); if (s.goal?.kind === 'rounds' || s.goal?.kind === 'build') this.pass(s); },
@@ -521,6 +526,8 @@ export class LessonPlayer extends HTMLElement {
     this.touch();
     this.play(step.onPass ?? []);
     this.ui!.talk?.afterPass();
+    this.ui!.factsChanged(this.state.facts);
+    this.ui!.ed?.afterPass();
     // the step's points (half again on a first try), confetti where the step asks for it
     if (step.points) this.award(Math.round(step.points * (n === 1 ? 1.5 : 1)), this.ui!.stage.querySelector('.primary:not(:disabled)'));
     if (step.confetti && !step.end) this.ui!.confetti(this.reduced());
@@ -578,6 +585,8 @@ export class LessonPlayer extends HTMLElement {
     if (g?.kind === 'clicked' && g.on === pin.on) this.pass(step);
   }
   private clickView(x: number, y: number) {
+    // an editorial step's things (editorial.ts) take the click first
+    if (this.ui?.ed?.click(x, y)) return;
     const step = this.step(), g = step.goal;
     // a thing to find: the one asked for, or another one (named)
     if (g?.kind === 'find' && !this.state.passed.includes(step.id)) {
@@ -660,8 +669,9 @@ export class LessonPlayer extends HTMLElement {
     ui.placePins(id => { const p = this.lesson!.pins?.[id]; return p ? this.stage!.anchor(p.on, p.anchor) : null; });
     ui.tools?.frame(ui.canvas, anchor, resting);
     ui.talk?.frame(anchor);
+    ui.ed?.frame(anchor);
     // the step's speech once the camera has arrived (its bubbles placed by where things now are)
-    if (resting && this.talkDue) { this.talkDue = false; ui.talk?.begin(); ui.games?.begin(); this.sayFindWord(); }
+    if (resting && this.talkDue) { this.talkDue = false; ui.talk?.begin(); ui.games?.begin(); ui.ed?.begin(); this.sayFindWord(); }
     if (this.dissolving) { this.dissolving = false; ui.thaw(); }
     // what is drawn from a still camera (a comparison's other picture) once it rests, or the canvas changed size
     if (resting && (!this.resting || this.compareDue)) { this.compareDue = false; ui.tools?.rested(); }
@@ -721,6 +731,7 @@ export class LessonPlayer extends HTMLElement {
       else if (!over && p && p.fading === undefined) { p.fading = performance.now(); this.invalidate(); }
     }
     if (x < 0) return null;
+    if (this.ui?.ed?.over(x, y)) return 'tap';
     if (step.ring && this.stage.pick(step.ring.on, x, y)) return 'grab';
     // what a click does something to: a thing to find, a piece that moves a thing, a pin's pieces
     const g = step.goal;

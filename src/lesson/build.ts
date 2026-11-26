@@ -28,9 +28,10 @@ export interface LessonFile {
   audio?: Record<string, Line>;
   /** The interface's design tokens (Lesson.theme). */
   theme?: Record<string, string>;
-  /** How the lesson is framed and the time its story runs to (Lesson.chrome, Lesson.deadline). */
-  chrome?: 'card' | 'immersive';
+  /** How the lesson is framed and the time its story runs to (Lesson.chrome, Lesson.deadline); an editorial one's own things. */
+  chrome?: 'card' | 'immersive' | 'editorial';
   deadline?: { label: string; at: string };
+  editorial?: Lesson['editorial'];
   steps: (Omit<Step, 'at' | 'title'> & {
     /** Its scene's title too (the scene's own when left out). */
     title?: string;
@@ -128,6 +129,7 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     else if (g?.kind === 'build') { if (!s.build?.length) problems.push(`${where}'s goal is building sentences, and it has none to build.`); }
     else if (g?.kind === 'talk') { if (!s.talk) problems.push(`${where}'s goal is a live conversation, and it has no talk.`); else if (!s.talk.goals?.length) problems.push(`${where}'s conversation has no tasks for the learner.`); }
     else if (g?.kind === 'total') { for (const k of Object.keys(g.parts ?? {})) if (!knobs[k]) problems.push(`${where}'s total counts the knob "${k}", and there is none of that name.`); }
+    else if (g?.kind === 'flow') { if (!s.ed) problems.push(`${where}'s goal is its own task, and it has no editorial layout (ed).`); }
     else if (g?.kind === 'choice') {
       if (!g.options?.length) problems.push(`${where}'s choice has no answers.`);
       else if (g.answer !== undefined) { if (!g.options.includes(g.answer)) problems.push(`${where}'s right answer "${g.answer}" is not one of its answers.`); }
@@ -144,7 +146,10 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     }
     // what it says: every line one the lesson has, every move a line plays one it has
     const lines = [...(s.say ?? []), ...(s.passSay ?? []), ...(s.dialogue ?? [])];
-    for (const id of [...lines.map(l => l.audio), ...lines.flatMap(l => (l.choose ?? []).flatMap(o => [o.audio, ...(o.reply ? [o.reply] : [])])), ...(s.phrases ?? []).map(p => p.audio), ...(s.speak ? [s.speak.audio] : []), ...(g?.kind === 'find' ? g.items.map(i => i.audio).filter((a): a is string => !!a) : [])]) if (!audio[id]) problems.push(`${where} says the line "${id}", and lesson.json's audio has none of that name.`);
+    // an editorial step's lines: the agent's, the learner's model ones, an announcement
+    const ed = s.ed, edLines = ed ? [...(ed.say ?? []), ed.reply, ed.brisk, ed.ok, ed.under, ...(ed.items ?? []).map(i => typeof i.ask === 'string' ? { audio: i.ask } : i.ask), ...(ed.things ?? []).map(t => t.say), ...(ed.replies ?? []).map(r => r.react)].filter((l): l is { audio: string } => !!l?.audio).map(l => l.audio).concat([ed.audio, ed.phrase, ...(ed.items ?? []).map(i => i.word), ...(ed.sentences ?? []).map(b => b.audio)].filter((x): x is string => !!x)) : [];
+    if (file.chrome === 'editorial' && !ed) problems.push(`${where} has no editorial layout (ed): an editorial lesson's steps each need one.`);
+    for (const id of [...edLines, ...lines.map(l => l.audio), ...lines.flatMap(l => (l.choose ?? []).flatMap(o => [o.audio, ...(o.reply ? [o.reply] : [])])), ...(s.phrases ?? []).map(p => p.audio), ...(s.speak ? [s.speak.audio] : []), ...(g?.kind === 'find' ? g.items.map(i => i.audio).filter((a): a is string => !!a) : [])]) if (!audio[id]) problems.push(`${where} says the line "${id}", and lesson.json's audio has none of that name.`);
     for (const l of lines) if (l.move && !moves[l.move]) problems.push(`${where}'s line "${l.audio}" plays the move "${l.move}", and there is none of that name.`);
     if (s.speaker && !node(s.speaker.on)) problems.push(`${where}'s speech points at "${s.speaker.on}", which the take has no node of.`);
     if (s.taps) { if (!node(s.taps.on)) problems.push(`${where}'s taps are on "${s.taps.on}", which the take has no node of.`); for (const [piece, m] of Object.entries(s.taps.map)) if (!knobs[m.knob]) problems.push(`${where}: a tap on "${piece}" turns the knob "${m.knob}", and there is none of that name.`); else if (m.to !== undefined && !knobs[m.knob].stops.includes(m.to)) problems.push(`${where}: a tap on "${piece}" sets ${m.knob} to "${m.to}", which is not one of its stops.`); }
@@ -175,10 +180,10 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
   const lesson: Lesson = {
     id: a.id, title: a.title, root: a.root,
     // an immersive lesson's picture fills the whole 960 × 600 card
-    stage: { module: a.module, frame: file.chrome === 'immersive' ? [960, 600] : LESSON_FRAME, scene: { seq, defs: stageDefs } },
+    stage: { module: a.module, frame: file.chrome === 'immersive' ? [960, 600] : file.chrome === 'editorial' ? [960, 472] : LESSON_FRAME, scene: { seq, defs: stageDefs } },
     ...(file.assets && { assets: file.assets }),
     knobs, pins, ...(file.moves && { moves: file.moves }), ...(file.audio && { audio: file.audio }), ...(file.theme && { theme: file.theme }),
-    ...(file.chrome && { chrome: file.chrome }), ...(file.deadline && { deadline: file.deadline }),
+    ...(file.chrome && { chrome: file.chrome }), ...(file.deadline && { deadline: file.deadline }), ...(file.editorial && { editorial: file.editorial }),
     steps,
   };
   return { lesson: steps.length ? lesson : null, problems };

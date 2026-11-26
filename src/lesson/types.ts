@@ -58,6 +58,8 @@ export type Goal =
   | { kind: 'build' }
   /** The live conversation's tasks done. */
   | { kind: 'talk' }
+  /** An editorial step's own task (Step.ed) run to its end. */
+  | { kind: 'flow' }
   /**
    * A budget: `start` less what each knob at its last stop takes away (`parts`, by knob) must come to `atMost` or under
    * (a bag's weight as things are taken out). Judged as it changes.
@@ -98,7 +100,11 @@ export interface Talk {
   situation: string;
   /** What the character knows and keeps to. */
   facts: string;
-  goals: { id: string; text: string }[];
+  /**
+   * The tasks: `bonus` ones are not needed to pass; `sets` are facts earned when it is done (a time on the pass);
+   * `model`, a line that does it (the microphone's demo "hears" it).
+   */
+  goals: { id: string; text: string; bonus?: boolean; sets?: Record<string, string>; model?: string }[];
   /** The character's first line: a recorded line's id (Lesson.audio), else words said by the browser's voice. */
   opening: string;
   suggestions?: string[];
@@ -134,9 +140,64 @@ export interface Move { drives: string[]; keys: [number, number][]; loop?: boole
 /** A mark on the picture at a part's named point: sharp or soft by the knob's stop (sharp from `sharpFrom` to `sharpTo`). */
 export interface Reticle { on: string; anchor: string; label: string; sharpFrom?: string; sharpTo?: string; want?: 'sharp' | 'soft' }
 
+/** A line of the agent's in an editorial card (Lesson.audio): its words underlined (`mark`), lit (`hl`) or warned of (`warn`). */
+export interface EdLine { audio: string; mark?: string[]; hl?: string[]; warn?: string[] }
+
+/**
+ * An editorial step's layout and task (Lesson.chrome "editorial", src/lesson/editorial.ts), by `kind`: a briefing; spot
+ * and name (the agent asks for things, the learner taps each on the photo and says its name); an announcement to
+ * catch (questions on what it said); polite requests built from tiles and said; a request said to the agent; a bag to
+ * repack under its limit; a reply chosen and said; a live conversation; the recap.
+ */
+export interface Ed {
+  kind: 'brief' | 'spot' | 'pa' | 'build' | 'request' | 'repack' | 'reply' | 'ask' | 'recap';
+  /** The step pill's words ("At the Desk"); the step's title when left out. */
+  pill?: string;
+  /** Where the boarding pass is: the top right corner (a seat being changed: "propose"), large on the left, or not shown. */
+  pass?: 'corner' | 'propose' | 'hero';
+  /** The agent's opening line in her card. */
+  say?: EdLine[];
+  title?: string;
+  // brief
+  kicker?: string; body?: string; goals?: { icon?: string; text: string; note?: string }[]; meta?: string; button?: string;
+  // spot
+  /** The things to spot: the pin, the agent's ask, the word said, its sounds, a note ("UK also: hand luggage"). */
+  items?: { pin: string; ask: string | EdLine; word: string; ipa?: string; note?: string }[];
+  // pa
+  audio?: string; label?: string; hl?: string[];
+  questions?: { q: string; chips: string[]; answer: number; explain?: string; wrong?: string }[];
+  /** Moves played as a word of the announcement is said (the board's gate flipping as the change is heard). */
+  cues?: { word: string; move: string }[];
+  // build
+  sentences?: { from: string; tiles: string[]; extra?: string[]; audio: string; note?: string; use?: string }[];
+  softer?: string;
+  // request, repack: the learner's line (Lesson.audio) and its lit words
+  task?: string; phrase?: string; phraseHl?: string[];
+  reply?: EdLine; brisk?: EdLine; sets?: Record<string, string>;
+  // repack
+  weight?: number; limit?: number; fee?: string;
+  things?: { knob?: string; label: string; kg: number; icon?: string; action: string; tone?: 'sand'; done?: string; blocked?: string; say?: EdLine; img?: string }[];
+  /** The photo's points: where the tags hang (an anchor), the carry-on's outline (anchors <name>TL and <name>BR). */
+  hang?: string; outline?: string;
+  ok?: EdLine; under?: EdLine;
+  // reply
+  /** The replies to choose and say: the agent's answer to each; `better`, what a slip should have been (the recap's tip). */
+  replies?: { text: string; react?: EdLine; better?: string }[];
+  // ask
+  keywords?: { label: string; insert?: string; hint?: string }[]; fillers?: string[]; politeBadge?: string;
+  // recap
+  outcomes?: { fact?: string; text: string }[];
+  /** Phrases the learner used: their own words (the first of `facts` they have), else `text`. */
+  phrases?: { facts?: string[]; text: string }[];
+  /** The tip when the learner made no slip of their own (shown as a common one). */
+  tip?: { said: string; better: string }; level?: string; again?: string;
+}
+
 export interface Step {
   id: string;
   title: string;
+  /** An editorial lesson's layout and task for the step. */
+  ed?: Ed;
   /** Where the step rests on the take's clock: moving to it plays the take there. */
   at: number;
   /** lab: the stage full width, the reading card over it, the controls docked below; split: a reading panel on the left. */
@@ -243,9 +304,16 @@ export interface Lesson {
   theme?: Record<string, string>;
   /**
    * How the lesson is framed: "card", a header above the picture (the aperture lesson); "immersive", the picture fills
-   * the card and the header, panels and controls float on it as frosted glass.
+   * the card and the header, panels and controls float on it as frosted glass; "editorial", a 16:9 card: an ivory bar
+   * over a full photo, warm cards on it, a paper boarding pass (editorial.ts).
    */
-  chrome?: 'card' | 'immersive';
+  chrome?: 'card' | 'immersive' | 'editorial';
+  /** An editorial lesson's own things: the route (the bar's ends), the agent's name, her face (for a portrait), the pass. */
+  editorial?: {
+    route?: [string, string]; agent?: string;
+    face?: { asset: string; x: number; y: number; r: number };
+    pass?: { title: string; seatWas?: string; seatNew?: string; lock?: string; ask?: string; stamp?: string };
+  };
   /** A time the story runs to ("Boarding", "10:10"): the header counts the steps' clocks down to it. */
   deadline?: { label: string; at: string };
   steps: Step[];
@@ -268,6 +336,8 @@ export interface State {
   heard?: Record<string, string[]>;
   /** What the learner has earned (Step.sets). */
   facts?: Record<string, string>;
+  /** Turns said aloud (an editorial lesson's recap counts them). */
+  spoken?: number;
   /** Points, the run of right answers now, and the longest run. */
   score?: number;
   streak?: number;

@@ -18,53 +18,44 @@ const BOARD = 'check-in-at-the-airport';
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, '..', '..');
 const OUT = path.join(ROOT, 'scenes', 'assets', BOARD, 'audio');
 const LINES: Record<string, { id: string; text: string }[]> = {
+  // Amy, the check-in agent
   bf_emma: [
-    { id: 'a-hello', text: 'Good morning! Where are you flying today?' },
-    { id: 'a-passport', text: 'May I see your passport, please?' },
-    { id: 'a-seat', text: 'Thank you. Would you like a window seat or an aisle seat?' },
-    { id: 'a-seat-ok', text: 'Of course. Seat {14C,|fourteen C,} on the aisle.' },
-    { id: 'a-seat-window', text: 'Of course. Seat {14A,|fourteen A,} by the window.' },
-    { id: 'a-passport-cool', text: 'Right. Passport, please.' },
-    { id: 'a-seat-cool', text: 'Thanks. Window or aisle?' },
-    { id: 'a-anything', text: 'You\'re all checked in. Is there anything else I can help you with?' },
-    { id: 'n-seat14', text: 'Seat {14C.|fourteen C.}' },
-    { id: 'n-seat40', text: 'Seat {40C.|forty C.}' },
-    { id: 'n-gate13', text: 'Gate {13.|thirteen.}' },
-    { id: 'n-gate30', text: 'Gate {30.|thirty.}' },
-    { id: 'n-kg15', text: '{15|Fifteen} kilos.' },
-    { id: 'n-kg50', text: '{50|Fifty} kilos.' },
-    { id: 'a-scale', text: 'Could you put your bag on the scales, please?' },
-    { id: 'a-over', text: 'It\'s {24.6|twenty-four point six} kilos. The limit is {23,|twenty-three,} I\'m afraid.' },
-    { id: 'a-under', text: 'That\'s within the limit now. Perfect, no fee!' },
-    { id: 'a-packed', text: 'Did you pack your bag yourself?' },
-    { id: 'a-pass', text: 'Here\'s your boarding pass. Boarding is at {10:10,|ten ten,} from gate {B23.|B twenty-three.} Have a lovely flight!' },
+    { id: 'a-sp-passport', text: 'Morning! Passport first, please.' },
+    { id: 'a-sp-pass', text: 'And your boarding pass?' },
+    { id: 'a-sp-suitcase', text: 'Is that your suitcase?' },
+    { id: 'a-sp-carryon', text: 'And just the one carry-on?' },
+    { id: 'a-sp-tag', text: 'Lovely. And here\'s your luggage tag.' },
+    { id: 'a-05-hello', text: 'Thanks for waiting! You\'re in seat {14B|fourteen B} at the moment. That\'s a middle seat.' },
+    { id: 'a-05-yes', text: 'Let me check… Yes, {14A|fourteen A} is free. It\'s a window seat, and it\'s yours.' },
+    { id: 'a-05-brisk', text: 'Right. Let me check… {14A|Fourteen A} is free. It\'s yours.' },
+    { id: 'a-06-over', text: 'It\'s {24.6|twenty-four point six} kilos, I\'m afraid. The limit is {23,|twenty-three,} so that\'s a {£60|sixty-pound} excess fee.' },
+    { id: 'a-06-goahead', text: 'Of course. Go ahead.' },
+    { id: 'a-06-liquid', text: 'Careful: nothing over {100 ml|a hundred millilitres} in your carry-on. Security will take it.' },
+    { id: 'a-06-under', text: 'Perfect, that\'s within the limit now. No fee!' },
+    { id: 'a-07-ask', text: 'Did you pack your bag yourself? And are you carrying any liquids over {100 ml?|a hundred millilitres?}' },
+    { id: 'a-07-ok', text: 'Lovely, thank you. Your bag\'s all checked in.' },
+    { id: 'a-07-joke', text: 'Inside the suitcase? I hope not!' },
+    { id: 'a-07-friend', text: 'Ah. Then I\'ll need to ask you a few more questions, I\'m afraid.' },
+    { id: 'a-08-open', text: 'Anything else I can help you with before you go?' },
   ],
+  // the learner's model lines and words
   bm_george: [
-    { id: 'y-hello', text: 'Good morning. I\'m flying to Lisbon.' },
-    { id: 'y-passport', text: 'Here you are.' },
-    { id: 'y-seat', text: 'Could I have an aisle seat, please?' },
-    { id: 'y-seat-window', text: 'Could I have a window seat, please?' },
-    { id: 'y-takeout', text: 'Can I take something out?' },
-    { id: 'y-packed', text: 'Yes, I packed it myself.' },
-    { id: 'y-thanks', text: 'Thank you!' },
-    { id: 'y-lisbon-short', text: 'Lisbon.' },
-    { id: 'y-take', text: 'Take it.' },
-    { id: 'p-checkin', text: 'I\'d like to check in, please.' },
-    { id: 'p-ontime', text: 'Is the flight on time?' },
     { id: 'w-passport', text: 'Passport.' },
     { id: 'w-boardingpass', text: 'Boarding pass.' },
     { id: 'w-suitcase', text: 'Suitcase.' },
     { id: 'w-carryon', text: 'Carry-on.' },
-    { id: 'w-board', text: 'Departure board.' },
-    { id: 'w-desk', text: 'Check-in desk.' },
-    { id: 'w-scale', text: 'Scales.' },
-    { id: 'w-aisle', text: 'Aisle.' },
-    { id: 'w-luggage', text: 'Luggage.' },
-    { id: 'w-departure', text: 'Departure.' },
-    { id: 'w-gate', text: 'Gate.' },
+    { id: 'w-tag', text: 'Luggage tag.' },
+    { id: 'y-window', text: 'Could I possibly have a window seat?' },
+    { id: 'y-move', text: 'Could I move a few things to my carry-on?' },
+    { id: 'y-boarding', text: 'Could you tell me what time boarding starts?' },
+    { id: 'y-07-good', text: 'Yes, I packed it myself, and no liquids over {100 ml.|a hundred millilitres.}' },
+    { id: 'y-07-self', text: 'Yes, I packed myself.' },
+    { id: 'y-07-friend', text: 'No, my friend packed it for me.' },
   ],
+  // the terminal's announcements (a chime first, a public-address sound)
   bm_fable: [
-    { id: 'an-gate', text: 'Attention, please. Bluebird flight {2490|twenty-four ninety} to Lisbon will now depart from gate {B32,|B thirty-two,} not gate {B23.|B twenty-three.} Passengers for Lisbon, please go to gate {B32.|B thirty-two.} Thank you.' },
+    { id: 'pa-03', text: 'Good morning, and welcome to Terminal 5. Flight {BA502|B A five oh two} to Lisbon, departing at {10:40,|ten forty,} is expected to board from gate {14.|fourteen.} Please keep your bags with you at all times.' },
+    { id: 'pa-09', text: 'Attention, please. Flight {BA520|B A five twenty} to Lyon will now depart from gate {40.|forty.} Passengers on flight {BA502|B A five oh two} to Lisbon: boarding starts at {10:10|ten past ten} from gate {14,|fourteen,} on the left after security.' },
   ],
 };
 /** The chime's length before the announcement's voice (s): its words are that much later in the file. */
@@ -107,7 +98,7 @@ for (const [voice, lines] of Object.entries(LINES)) {
   } as Parameters<typeof runVoice>[0]);
   for (const c of manifest.clips) {
     const src = path.isAbsolute(c.file) ? c.file : path.join(out, c.file), file = `${c.id}.m4a`, dest = path.join(OUT, file), p = parsed.get(c.id)!;
-    if (c.id === 'an-gate') {
+    if (c.id.startsWith('pa-')) {
       // the airport's three-note chime, then the voice as a public-address system has it: band-limited, a little room
       const chime = path.join(out, 'chime.wav');
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=784:duration=0.42', '-f', 'lavfi', '-i', 'sine=frequency=659:duration=0.42', '-f', 'lavfi', '-i', 'sine=frequency=523:duration=0.8',
@@ -116,7 +107,7 @@ for (const [voice, lines] of Object.entries(LINES)) {
         '[1]aresample=24000,highpass=f=280,lowpass=f=3600,aecho=0.8:0.5:42:0.22,volume=1.4[v];[0][v]concat=n=2:v=0:a=1[out]', '-map', '[out]', '-ac', '1', '-c:a', 'aac', '-b:a', '96k', dest]);
     } else execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-ac', '1', '-c:a', 'aac', '-b:a', '96k', dest]);
     list[c.id] = { file: `audio/${file}`, text: p.shown, seconds: r2(seconds(dest)) };
-    toAlign.push({ id: c.id, wav: src, words: p.spoken.split(/\s+/).map(spokenLetters), groups: p.groups, shift: c.id === 'an-gate' ? CHIME : 0 });
+    toAlign.push({ id: c.id, wav: src, words: p.spoken.split(/\s+/).map(spokenLetters), groups: p.groups, shift: c.id.startsWith('pa-') ? CHIME : 0 });
   }
   console.log(`${voice}: ${manifest.clips.length} lines`);
 }

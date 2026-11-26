@@ -1,25 +1,25 @@
 {
  "$name": "airport@lesson",
  "scene": "intro",
- "span": ["intro","words","sounds","polite","talk","bag","packed","ask","gate","done"],
- "length": 15.4,
+ "span": ["intro","desk","listen","polite","seat","bag","security","ask","update","done"],
+ "length": 15.6,
  "dim": "3d",
  "instances": [
-  {"id":"camera","type":"camera","about":"One camera over the photos: each step framed on its photo, gliding to the next.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[118.1,2998.5,0,0,0,1464.7,30]}},
+  {"id":"camera","type":"camera","about":"One camera over the photos: each step framed on its photo, gliding to the next.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[29,2986,0,0,0,1315.7,30]}},
   {"id":"stage","type":"airport","about":"The airport's photos, one at a time.","at":{"x":0,"y":3000,"z":0},"params":{}}
  ],
  "clips": {
   "$scenes": [
    {"scene":"intro","at":0,"file":"clips/01-intro.jsonl"},
-   {"scene":"words","at":1.6,"file":"clips/02-words.jsonl"},
-   {"scene":"sounds","at":3.2,"file":"clips/03-sounds.jsonl"},
-   {"scene":"polite","at":4.6,"file":"clips/04-polite.jsonl"},
-   {"scene":"talk","at":6.2,"file":"clips/05-talk.jsonl"},
-   {"scene":"bag","at":7.8,"file":"clips/06-bag.jsonl"},
-   {"scene":"packed","at":9.4,"file":"clips/07-packed.jsonl"},
-   {"scene":"ask","at":11,"file":"clips/08-ask.jsonl"},
-   {"scene":"gate","at":12.2,"file":"clips/09-gate.jsonl"},
-   {"scene":"done","at":13.8,"file":"clips/10-done.jsonl"}
+   {"scene":"desk","at":1.6,"file":"clips/02-desk.jsonl"},
+   {"scene":"listen","at":3.2,"file":"clips/03-listen.jsonl"},
+   {"scene":"polite","at":4.8,"file":"clips/04-polite.jsonl"},
+   {"scene":"seat","at":6.4,"file":"clips/05-seat.jsonl"},
+   {"scene":"bag","at":8,"file":"clips/06-bag.jsonl"},
+   {"scene":"security","at":9.6,"file":"clips/07-security.jsonl"},
+   {"scene":"ask","at":11.2,"file":"clips/08-ask.jsonl"},
+   {"scene":"update","at":12.4,"file":"clips/09-update.jsonl"},
+   {"scene":"done","at":14,"file":"clips/10-done.jsonl"}
   ]
  }
 }

@@ -10,23 +10,23 @@ import { chromium } from 'playwright';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), FRAMES = process.argv[2], OUT = path.join(HERE, 'sheets');
 if (!FRAMES) throw new Error('Give the folder of frames.');
 const SHEETS: { file: string; part: string; title: string; frames: [string, string, string][] }[] = [
-  { file: '1-learn-the-words.png', part: 'Part 1', title: 'Learn by playing, in the place it happens', frames: [
-    ['02d-words-done', '02', 'Hear a word, find it in the photo: every find scores and keeps its label'],
-    ['03c-sounds-right', '03', 'Sound games: the stressed syllable, the silent letter, 14 or 40?'],
-    ['04c-polite-built', '04', 'Build the polite request from tiles, then hear it said'],
+  { file: '1-learn-the-words.png', part: 'Part 1', title: 'Learn it where it happens', frames: [
+    ['02d-desk-done', '02', 'Amy asks for things in context: spot each one at the counter, then say its name'],
+    ['03c-listen-done', '03', 'Catch the numbers in a real announcement: BA502, 10:40, gate 14'],
+    ['04c-polite-built', '04', 'Turn a blunt request into a polite one, hear it, then say it'],
   ] },
-  { file: '2-talk-at-the-desk.png', part: 'Part 2', title: 'Talk to a real agent, with a clock running', frames: [
-    ['05d-talk-cool-reply', '05', 'Your answers change the conversation: answer curtly and Amy gets brisk'],
-    ['06b-bag-flying', '06', 'Move things to the carry-on until the bag makes 23 kg'],
-    ['07c-packed-print', '07', 'Answer right and your boarding pass prints'],
+  { file: '2-talk-at-the-desk.png', part: 'Part 2', title: 'Speak your way through check-in', frames: [
+    ['05b-seat-done', '05', 'Ask politely, and your boarding pass changes: middle seat 14B becomes window seat 14A'],
+    ['06e-bag-under', '06', 'Repack under 23 kg to save £60; the 100 ml rule blocks the water bottle'],
+    ['07c-security-slip', '07', 'Say your answer: Amy reacts to what you actually said'],
   ] },
-  { file: '3-practise-and-board.png', part: 'Part 3', title: 'Ask anything: a live AI conversation', frames: [
-    ['08c-ask-reply', '08', 'Type to Amy in your own words: AI answers in character and corrects your English'],
-    ['09c-gate-pass', '09', 'Catch a gate change by ear; the board flips to the new gate'],
-    ['10b-done', '10', 'Your boarding pass, filled in by what you did: points, streaks, a jet taking off'],
+  { file: '3-practise-and-board.png', part: 'Part 3', title: 'A live conversation, then a recap', frames: [
+    ['08e-ask-done', '08', 'Ask Amy anything, live (AI): polite phrasing is noticed, and the pass fills in as she answers'],
+    ['09c-update-done', '09', 'A gate change by ear: is it your flight?'],
+    ['10a-done', '10', 'Cleared to board: your own phrases, and a coaching tip from your own slip'],
   ] },
 ];
-const font = (await readFile(path.join(HERE, '..', '..', 'src', 'lesson', 'assets', 'fonts', 'plus-jakarta-sans-latin-wght-normal.woff2'))).toString('base64');
+const font = (await readFile(path.join(HERE, '..', '..', 'src', 'lesson', 'assets', 'fonts', 'dm-sans-latin-wght-normal.woff2'))).toString('base64');
 const img = async (name: string) => `data:image/png;base64,${(await readFile(path.join(FRAMES, `${name}.png`))).toString('base64')}`;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 await mkdir(OUT, { recursive: true });
@@ -36,20 +36,20 @@ for (const s of SHEETS) {
   const [hero, a, b] = await Promise.all(s.frames.map(f => img(f[0])));
   const cap = (f: [string, string, string]) => `<div class="cap"><span class="n">${f[1]}</span><span>${esc(f[2])}</span></div>`;
   await page.setContent(`<!doctype html><html><head><style>
-    @font-face { font-family: J; src: url(data:font/woff2;base64,${font}) format('woff2'); font-weight: 200 800; }
+    @font-face { font-family: J; src: url(data:font/woff2;base64,${font}) format('woff2'); font-weight: 100 1000; }
     * { box-sizing: border-box; margin: 0; }
-    body { width: 1920px; height: 1080px; font-family: J, sans-serif; color: #16213E; background: radial-gradient(120% 90% at 20% 0%, #F6F8FC 0%, #E9EDF5 60%, #DFE5F1 100%); padding: 52px 80px; overflow: hidden; }
+    body { width: 1920px; height: 1080px; font-family: J, sans-serif; color: #16242C; background: radial-gradient(120% 90% at 20% 0%, #FAF8F2 0%, #F2EEE5 60%, #E9E3D6 100%); padding: 52px 80px; overflow: hidden; }
     .head { margin-top: 8px; }
-    .kick { font-weight: 700; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; color: #3341B0; }
-    .t { font-weight: 800; font-size: 44px; letter-spacing: -.01em; }
-    .sub { margin-top: 6px; font-weight: 500; font-size: 22px; color: #505C78; }
-    .grid { display: grid; grid-template-columns: 1120px 560px; gap: 40px; margin-top: 30px; }
-    .shot { border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(22, 33, 62, .16), 0 0 0 1px rgba(22, 33, 62, .06); background: #fff; }
+    .kick { font-weight: 600; font-size: 17px; letter-spacing: .12em; text-transform: uppercase; color: #46616A; }
+    .t { font-weight: 600; font-size: 44px; letter-spacing: -.01em; }
+    .sub { margin-top: 6px; font-weight: 400; font-size: 22px; color: #4A5A63; }
+    .grid { display: grid; grid-template-columns: 1120px 560px; gap: 40px; margin-top: 28px; }
+    .shot { border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(40, 34, 20, .18), 0 0 0 1px rgba(40, 34, 20, .06); background: #F4F1E9; }
     .shot img { display: block; width: 100%; }
     .side { display: grid; gap: 22px; align-content: start; }
-    .cap { display: flex; gap: 14px; align-items: flex-start; margin-top: 14px; font-weight: 600; font-size: 20px; line-height: 1.35; }
+    .cap { display: flex; gap: 14px; align-items: flex-start; margin-top: 14px; font-weight: 500; font-size: 20px; line-height: 1.35; }
     .side .cap { font-size: 17px; margin-top: 10px; }
-    .n { flex: none; min-width: 40px; height: 30px; padding: 0 8px; border-radius: 9px; background: #3341B0; color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+    .n { flex: none; min-width: 40px; height: 30px; padding: 0 8px; border-radius: 15px; background: #7E9AA0; color: #0E222C; font-weight: 600; font-size: 15px; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
   </style></head><body>
     <div class="kick">English for Travel · interactive sample lesson · ${esc(s.part)} of 3</div>
     <div class="head"><div><div class="t">Check-in at the Airport</div><div class="sub">${esc(s.title)}</div></div></div>
