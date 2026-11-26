@@ -13,7 +13,7 @@
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["open@desk","launch@desk","style@test","pirates@desk","queue@desk","cache@desk","vector@desk","scale@desk"]
+  "order": ["open@desk","launch@desk","style@test","pirates@desk","queue@desk","cache@desk","vector@desk","scale@desk","docker@desk"]
  },
  "play": {
   "roadmap-wall": "open@desk",
@@ -47,7 +47,10 @@
   "one-box": "scale@desk",
   "four-copies": "scale@desk",
   "front-door": "scale@desk",
-  "the-line": "scale@desk"
+  "the-line": "scale@desk",
+  "my-machine": "docker@desk",
+  "containers": "docker@desk",
+  "one-image": "docker@desk"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }

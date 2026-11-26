@@ -87,7 +87,7 @@ steps under "How a chapter is built". Everything is committed chapter by chapter
 | 20–23 | same-question … sticky-note | cache | cache@desk | built; plan + visual reviews applied; views measured clean (29–31 px); committed c1b81ea6. Not re-reviewed after the fixes |
 | 24–27 | zero-results … beside-postgres | vector | vector@desk | built; plan + visual reviews applied; views measured clean (29–31 px); committed with this note. Not re-reviewed after the fixes |
 | 28–32 | freezes-again … the-line | scale | scale@desk | built; plan + visual reviews applied (renders/ai-app/reviews/scale/); views measured clean (29 px); committed with this note. Not re-reviewed after the fixes |
-| 33–35 | my-machine … one-image | docker | docker@desk | — |
+| 33–35 | my-machine … one-image | docker | docker@desk | built; plan + visual reviews applied (renders/ai-app/reviews/docker/); view measured clean (30 px); committed with this note. Not re-reviewed after the fixes |
 | 36–39 | three-am … reality-check | k8s | k8s@desk | — |
 | 40–42 | the-typo … canary | cicd | cicd@desk | — |
 | 43–45 | all-green … the-trace | observe | observe@desk | — |
@@ -140,6 +140,26 @@ the glass panels are not (a code part is needed, like parts/glass).
   the whole desk (3.16 m, then 3.53–3.56 m once the phone has moved and the line is drawn).
 - New in the kit: `ink` takes `y` (a stroke on top of a piece: the red crosses on the dead server and on server 3);
   clay takes `dimCol` (a dead piece goes properly grey) and `finish: 'metal'`.
+
+### What the Docker chapter changed on the desk (after scene 35)
+
+- **The team's corner** is the open paper at the front left. Three laptops (blender/models/ai-laptop, 180 wide) at
+  x −460, −250, −40, z 480, each with a small copy of the image on its deck; a tag Warsaw under laptop 1 (z 634); a
+  dashed pencil path `way` from the laptops' front (z 566) round to the servers (300, 178): where a change is sent.
+  IMAGE, the sealed cobalt box with Docker's whale on a pale label (ai-image, 152 wide), at −30, 794, its name at z 908.
+- A cobalt crate (ai-crate, 73 wide) stands round each of the four servers; the cobalt frame (ai-cage, 250 × 430 × 205)
+  round the two GPU workers at 1338, 128; the workers' printed name moved back to z −412 to clear it.
+- Docker's logo card lies in the first roadmap square (−430, −462). The other three squares are for Kubernetes, CI/CD
+  and observability.
+- The note reads USERS 250,000 / SETUP 40 s / HEALTHY. A sage tick lies before server 2 (128 mm in front): fade it as
+  the next take opens.
+- LOAD BALANCER's printed name is on one line now (scale@desk rewritten): on two lines the laptops' lids hid half.
+- The plan review asked for a closer view on the corner for the shipping analogy and the Dockerfile. Measured, none
+  exists (every view cuts a laptop, Redis or the phone: −31 … −106 px), so the chapter plays on the whole desk
+  (3.83 m) with the corner's pieces built large (crates 130, cargo ~95, Dockerfile card 440 × 214).
+- The status note's values are drawn a little smaller (hud.js, 1.04 → 0.95 of the row): every visual review said the
+  rows ran into each other. This changes the note in every take alike (it is the part's code).
+- New on the board: logos Apple, NVIDIA (Simple Icons) and Windows (four squares, written by hand).
 
 ### Decisions made alone (for the creator to overrule)
 

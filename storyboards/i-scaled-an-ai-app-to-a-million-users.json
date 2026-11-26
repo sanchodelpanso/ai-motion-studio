@@ -7128,6 +7128,75 @@
         "how": "upload",
         "at": 1795674796905
       }
+    },
+    {
+      "id": "logo-apple",
+      "name": "logo apple",
+      "kind": "logo",
+      "description": "Apple logo mark (Simple Icons, cdn.simpleicons.org/apple)",
+      "scenes": [
+        "my-machine"
+      ],
+      "format": "svg",
+      "query": "Apple logo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795675907788,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-apple-mwx72lzv.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 690,
+        "how": "upload",
+        "at": 1795675907803
+      }
+    },
+    {
+      "id": "logo-nvidia",
+      "name": "logo nvidia",
+      "kind": "logo",
+      "description": "NVIDIA logo mark (Simple Icons, cdn.simpleicons.org/nvidia)",
+      "scenes": [
+        "my-machine"
+      ],
+      "format": "svg",
+      "query": "NVIDIA logo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795675907814,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-nvidia-mwx72m0e.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 921,
+        "how": "upload",
+        "at": 1795675907823
+      }
+    },
+    {
+      "id": "logo-windows",
+      "name": "logo windows",
+      "kind": "logo",
+      "description": "Windows logo mark (four squares, written by hand)",
+      "scenes": [
+        "my-machine"
+      ],
+      "format": "svg",
+      "query": "Windows logo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795675907831,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-windows-mwx72m0t.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 249,
+        "how": "upload",
+        "at": 1795675907838
+      }
     }
   ],
   "sequence": {

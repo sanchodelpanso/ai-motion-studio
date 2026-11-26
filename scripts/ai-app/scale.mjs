@@ -116,7 +116,7 @@ export function build(X) {
   say('rproxy', 'reverse proxy', -215, 330, t30('reverse') - .1, null, null, { px: 40, w: 320, dur: .6 }); unsay('rproxy', tNginx - .5);
   node({ id: 'sq-lb', type: 'plot', about: 'A thin pencil square: the load balancer\'s place, between the phone and the gate.', at: { x: LB.x, y: 0, z: LB.z }, params: { w: 190, d: 170, bare: 1 } }); show('sq-lb', tLoad - .7); key('sq-lb', 'draw', 0, 0); key('sq-lb', 'draw', tLoad - .7, 0); key('sq-lb', 'draw', tLoad - .25, 1, 'eio'); key('sq-lb', 'solid', 0, 1);
   clay('lb', 'LOAD BALANCER: a brushed-metal box with a raised padlock, at the front door.', { ...clayParams('ai-lb'), finish: 'metal' }, LB.x, LB.z, { a: 0 }); thud('lb', tLoad + .3, { h: 260, hop: 8 });
-  note('nm-lb', 'LOAD BALANCER, printed in front of its square.', 'LOAD\nBALANCER', LB.x, 222, tLoad + .8, { font: 'inter', px: 28, w: 200, dur: .4 });
+  note('nm-lb', 'LOAD BALANCER, printed in front of its square.', 'LOAD BALANCER', LB.x, 214, tLoad + .8, { font: 'inter', px: 28, w: 340, dur: .4 });
   [['logo-nginx', 'NGINX', -400, tNginx], ['logo-haproxy', 'HAProxy', -215, tHa + .2], ['logo-googlecloud', 'cloud LB', -30, t30('cloud')]].forEach(([logo, label, x, t], i) => { card(`lb-${i}`, `${label}'s card: a real load balancer.`, { w: 160, d: 108, logo, logoAt: [.5, .38, .54], lines: [L(label, 18, .82, { face: 'strong' })] }, x, 370, t - .15, { rot: (i - 1) * .03 }); gone(`lb-${i}`, tSits - .3 + i * .05); });
   // the front door: the request is sent again, through the box, and lane 1 takes it
   { const t = tSits; gone('ask', t - .2); gone('ask-flag', t - .15); [2, 3, 4].forEach(i => out(`lane-${i}`, 'draw', t + .1, t + .4));

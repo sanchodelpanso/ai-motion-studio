@@ -80,7 +80,7 @@ function build(p) {
         // (scene 3 picture) a status word may carry a marker highlight behind it (OVERLOADED orange, CRASHING red)
         const hl = kind === 'state' && Array.isArray(p.states) && p.states.length ? (p.states[Math.max(0, Math.min(p.states.length - 1, Math.round(s?.state ?? 0)))] || [])[1] : null;
         // (2026-11-26) a value never runs past the paper: type a size smaller when it would
-        const vpx = px * 1.04 * Math.min(1, (w - x0 * .7 - vx) / Math.max(1, DS.textWidth(val, px * 1.04, { font: 'pen', face: 'code' })));
+        const vpx = px * .95 * Math.min(1, (w - x0 * .7 - vx) / Math.max(1, DS.textWidth(val, px * .95, { font: 'pen', face: 'code' })));
         if (hl) { c.save(); c.fillStyle = hl; c.globalAlpha = .5; c.fillRect(vx - px * .2, y - px * .55, DS.textWidth(val, vpx, { font: 'pen', face: 'code' }) + px * .3, px * 1.1); c.restore(); }
         DS.text(c, val, vx, y, vpx, { font: 'pen', face: 'code', col: hot ? 'rgba(178,58,40,.97)' : 'rgba(40,36,33,.95)', base: 'middle' });
         if (i < rowsN - 1) { c.strokeStyle = 'rgba(120,110,98,.6)'; c.lineWidth = .7; c.beginPath(); c.moveTo(x0, top + step * (i + 1)); c.lineTo(w - x0, top + step * (i + 1) + .4); c.stroke(); }

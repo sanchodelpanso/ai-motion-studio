@@ -116,7 +116,7 @@
   {"params":{"text":"reverse proxy","font":"pen","px":40,"w":320,"stand":0},"id":"n-rproxy","type":"note","about":"reverse proxy, by hand.","at":{"x":-215,"y":0,"z":330,"a":1,"rot":0}},
   {"params":{"w":190,"d":170,"bare":1},"id":"sq-lb","type":"plot","about":"A thin pencil square: the load balancer's place, between the phone and the gate.","at":{"x":-215,"y":0,"z":55,"a":1}},
   {"params":{"model":"/scenes/models/ai-lb-1692de14.glb","base":150,"w":150,"color":"#c2c3c7","finish":"metal"},"id":"lb","type":"clay","about":"LOAD BALANCER: a brushed-metal box with a raised padlock, at the front door.","at":{"x":-215,"y":0,"z":55,"a":0,"rot":0}},
-  {"params":{"text":"LOAD\nBALANCER","font":"inter","px":28,"w":200,"stand":0},"id":"nm-lb","type":"note","about":"LOAD BALANCER, printed in front of its square.","at":{"x":-215,"y":0,"z":222,"a":1,"rot":0}},
+  {"params":{"text":"LOAD BALANCER","font":"inter","px":28,"w":340,"stand":0},"id":"nm-lb","type":"note","about":"LOAD BALANCER, printed in front of its square.","at":{"x":-215,"y":0,"z":214,"a":1,"rot":0}},
   {"params":{"w":160,"d":108,"logo":"logo-nginx","logoAt":[0.5,0.38,0.54],"lines":[{"text":"NGINX","px":18,"x":0.5,"y":0.82,"face":"strong"}]},"id":"lb-0","type":"card","about":"NGINX's card: a real load balancer.","at":{"x":-400,"y":90,"z":370,"a":0,"rot":0.1}},
   {"params":{"w":160,"d":108,"logo":"logo-haproxy","logoAt":[0.5,0.38,0.54],"lines":[{"text":"HAProxy","px":18,"x":0.5,"y":0.82,"face":"strong"}]},"id":"lb-1","type":"card","about":"HAProxy's card: a real load balancer.","at":{"x":-215,"y":90,"z":370,"a":0,"rot":0.13}},
   {"params":{"w":160,"d":108,"logo":"logo-googlecloud","logoAt":[0.5,0.38,0.54],"lines":[{"text":"cloud LB","px":18,"x":0.5,"y":0.82,"face":"strong"}]},"id":"lb-2","type":"card","about":"cloud LB's card: a real load balancer.","at":{"x":-30,"y":90,"z":370,"a":0,"rot":0.16}},
@@ -172,7 +172,7 @@
  "span": ["freezes-again","one-box","four-copies","front-door","the-line"],
  "made": {
   "by": "hand",
-  "at": 1795675788543,
+  "at": 1795676698105,
   "notes": "scale@desk (scripts/ai-app/scale.mjs): scenes 28–32: ticks for cache, queue and search, USERS 150,000 into one server, its slots red, the three light tasks and API CPU 100%; the server grown to 128 CPU, + 1 WEEK, $9,000 / month, and what happens if it dies; four small servers in its place, a request with four lanes and none taken, the phone making room and the load balancer landing (NGINX, HAProxy), the request sent through it; HTTPS, blocks bad traffic, health checks, deals evenly; server 3 crashing with the stream going on, API CPU 28%; the pencil line, traffic & data, four dashed squares and people."
  }
 }
