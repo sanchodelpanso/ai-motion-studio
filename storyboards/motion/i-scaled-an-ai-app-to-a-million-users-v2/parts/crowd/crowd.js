@@ -1,7 +1,7 @@
 // A crowd (the experiment and rate-limit pictures): little ink figures standing and walking on the paper, many of them,
 // in an oval (p.rx, p.rz mm) or a loose knot, each one apart; p.kind people (stick figures in dark ink) or bots (chunky
 // coral clay robots, an antenna each); p.n about how many. count (0 → 1) how many show, from the middle out; walk
-// (loops) they bob along; scatter (0 → 1) they spread out.
+// (loops) they bob and sway in place (a phase: it never carries them off); scatter (0 → 1) they spread out.
 function merged(parts) {
   let n = 0; for (const g of parts) n += g.attributes.position.count;
   const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); let o = 0;
@@ -62,7 +62,7 @@ function update(o, p, ch) {
     mine.forEach((s, i) => {
       const rank = s.r; if (rank > cnt * 1.0001 && cnt < 1) { return; }
       const bob = walk ? Math.abs(Math.sin(walk * Math.PI * 2 + s.ph)) * 1.4 : 0, spread = 1 + sc * .6;
-      k.Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), s.ry); k.V.set(s.x * spread + (walk ? Math.sin(s.ry) * walk * 6 : 0), bob, s.z * spread + (walk ? Math.cos(s.ry) * walk * 6 : 0)); k.S.setScalar(s.s);
+      k.Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), s.ry); const sway = walk ? Math.sin(walk * Math.PI * 2 * .5 + s.ph) * 3 : 0; k.V.set(s.x * spread + Math.sin(s.ry) * sway, bob, s.z * spread + Math.cos(s.ry) * sway); k.S.setScalar(s.s);
       im.setMatrixAt(shown++, k.M.compose(k.V, k.Q, k.S));
     });
     im.count = shown; im.instanceMatrix.needsUpdate = true; im.visible = shown > 0;

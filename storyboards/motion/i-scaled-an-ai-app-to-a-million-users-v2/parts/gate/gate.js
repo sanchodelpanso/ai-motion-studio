@@ -21,6 +21,14 @@ function bandTexture() {
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   });
 }
+// words set round the top of the arch's front (the arch's centre at cy, outer radius R, inner r, depth t)
+function arcWords(s, w, R, r, cy, t, px, face) {
+  const lab = decalFront(w, R * 1.02, (c, W, H) => {
+    const cx = W / 2, cyy = H, rad = (R + r) / 2, tw = textW(s, px, { face }), span = tw / rad;
+    let a = -Math.PI / 2 - span / 2; for (const ch of s) { const cw = textW(ch, px, { face }); a += cw / 2 / rad; c.save(); c.translate(cx + Math.cos(a) * rad, cyy + Math.sin(a) * rad); c.rotate(a + Math.PI / 2); write(c, ch, 0, 0, px, { align: 'center', col: P.ink, face }); c.restore(); a += cw / 2 / rad; }
+  }, { y: cy, z: t / 2 + .05, lit: false });
+  lab.name = 'gate-title'; return lab;
+}
 function build(p) {
   const sec = p.variant === 'security', w = Number(p.w) || (sec ? 250 : 168), h = Number(p.h) || (sec ? 310 : 236), t = Number(p.depth) || (sec ? 110 : 64), leg = sec ? 52 : 42;
   const o = new THREE.Group(), k = { arch: mat(P.clay, { own: true }), base: new THREE.Color(P.clay), pills: [] };
@@ -36,8 +44,9 @@ function build(p) {
   const fl = pool(P.tealGlow, w * 2, 0); o.add(fl); k.pool = fl;
   if (!sec) {
     // the key on its front, high on the arch
-    const key = decalFront(54, 26, (c, W, H) => icon(c, 'key', W / 2 - H * .65, H * .5 - H * .65, H * 1.3, { col: P.line, fill: '#d2cabb', w: 1.8 }), { y: cy + R - leg / 2 - 13, z: t / 2 + .05 });
-    key.name = 'gate-key'; o.add(key);
+    if (!p.text) { const key = decalFront(54, 26, (c, W, H) => icon(c, 'key', W / 2 - H * .65, H * .5 - H * .65, H * 1.3, { col: P.line, fill: '#d2cabb', w: 1.8 }), { y: cy + R - leg / 2 - 13, z: t / 2 + .05 }); key.name = 'gate-key'; o.add(key); }
+    // p.text (WHO?, ALLOWED?): its words round the top of its front, as the flows print them
+    else o.add(arcWords(String(p.text), w, R, r, cy, t, leg * .62, 'strong'));
     // the peg on the right leg's outer face, and the wristband hanging from it
     const peg = named(new THREE.Mesh(new THREE.TorusGeometry(5, 1.6, 10, 24, Math.PI * 1.3), mat(P.clayDeep)), 'gate-peg'); peg.position.set(R + 1, h * .5, t * .15); peg.rotation.set(0, Math.PI / 2, -.6); o.add(peg);
     const band = new THREE.Group(); band.name = 'gate-band';
@@ -46,11 +55,7 @@ function build(p) {
     band.add(outer, lining); band.rotation.set(.35, -.55, Math.PI / 2 - .25); band.position.set(R + 19, h * .5 - 28, t * .25); o.add(band); k.band = band;
   } else {
     // "Security Gate" round the top of its front
-    const lab = decalFront(w, R * 1.02, (c, W, H) => {
-      const cx = W / 2, cyy = H, rad = (R + r) / 2, s = 'Security Gate', px = leg * .34, tw = textW(s, px, { face: 'label' }), span = tw / rad;
-      let a = -Math.PI / 2 - span / 2; for (const ch of s) { const cw = textW(ch, px, { face: 'label' }); a += cw / 2 / rad; c.save(); c.translate(cx + Math.cos(a) * rad, cyy + Math.sin(a) * rad); c.rotate(a + Math.PI / 2); write(c, ch, 0, 0, px, { align: 'center', col: P.ink, face: 'label' }); c.restore(); a += cw / 2 / rad; }
-    }, { y: cy, z: t / 2 + .05 });
-    lab.name = 'gate-title'; o.add(lab);
+    o.add(arcWords(String(p.text || 'Security Gate'), w, R, r, cy, t, leg * .34, 'label'));
     // three pills across the opening: Auth (a key), Authz (a shield), 5/hr (a clock)
     // stacked down the opening from just under its crown, standing a little proud of the arch's front
     const pw = r * 1.86, ph = Math.min(r * .74, (cy + r * .55) / 3.25), gap = ph * .1, pt = 20, names = [['Auth', 'key'], ['Authz', 'shield'], ['5/hr', 'clock']];

@@ -1,7 +1,7 @@
 // Kubernetes (scenes 36–39, 740.5–854.1 s), take k8s@paper: no picture of its own; drawn in the flows' grammar from
 // object sheet 03 (containers, the Kubernetes tower, the cloud tray): spike (36), gpus (37), captain (38), managed (39).
 // Plan v2 (no night tint: a standing 3:14 AM; the $ only a flash on a denied outcome; two crossed containers heal).
-import { station, P, iso, fit, box, ends, kit, P_ } from './stage.mjs';
+import { station, P, iso, fit, box, ends, kit, P_ , ENTRY_O } from './stage.mjs';
 
 export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
@@ -16,7 +16,7 @@ export function build(X) {
   // ═════════ scene 36 · 3:14 in the morning (station spike) ═════════
   const A = at('spike'), PH = A.W(-470, 120), CR = A.W(-340, -130), C4 = [[90, -170], [210, -110], [330, -50], [450, 10]].map(([u, v]) => A.W(u, v)), Q = A.W(250, 200);
   const VA = fit(A.st, [...box(PH, 85, 45, 300, 1), ...box(CR, 200, 200, 30), ...C4.flatMap(c => box(c, 50, 50, 70)), ...box(Q, 110, 45, 70), ...ends('3:14 AM', A.W(-60, -300), 40, 'stand', 0), ...ends('50,000 jobs', A.W(300, 320), PX), ...ends('10M followers', A.W(-340, 80), PX), A.W(520, -260)], { pad: .05 }).orbit;
-  camera(iso(A.st, 0, 0, 1000)); go(.05, .9, VA); hold(.9, t37('and') - .05, VA, .95);
+  camera(iso(A.st, 0, 0, ENTRY_O)); go(.05, .9, VA); hold(.9, t37('and') - .05, VA, .95);
   // "Three-fourteen in the morning. You are fast asleep": 3:14 AM standing; zzz
   label('l-314', '3:14 AM', A.W(-60, -300), t36('three-fourteen'), { px: 40, face: 'strong', along: 'stand', y: 0 });
   label('l-zzz', 'z z z', A.W(-470, -160), t36('asleep') - .2, { px: 30, along: 'stand', y: 60, color: P_.inkSoft }); unlabel('l-zzz', t36('massive'));
@@ -120,7 +120,7 @@ export function build(X) {
   ['w0', 'w1'].forEach((id, k) => { put(id, 'gpu', 'A custom GPU workload.', [TW4[0] - 120 + k * 240, TW4[1] - 260], { n: 1 }); key(id, 'count', 0, 0); ramp(id, 'count', t39('gpu') + k * .15, .5, 0, 1, 'eout'); });
   path('swing', 'Massive traffic swinging in.', D, [[-560, 200], [-460, 120], [-380, 60]], { beads: 7, head: 0 }); flowOn('swing', t39('massive'), END, 1.6, .5);
   status('hud-now', 'LIKE RIGHT NOW', t39('right'), END - .3, { color: P_.teal, ink: '#f7f3ea' });
-  go(END - .9, END, iso(station('typo'), 0, 0, 1000));
+  go(END - .9, END, iso(station('typo'), 0, 0, ENTRY_O));
   settle();
   return 'Kubernetes: 3:14 AM, a hundred GPUs, the port captain, the reality check (sheet 03, plan v2).';
 }

@@ -3,7 +3,7 @@
 // each tool then lights and is named on its word; the tracks link them in one pass at the end (plan v2, merge item 1).
 // Scene 47 (station back): the camera swings back to the roadmap's straight-on view; the keycap rings land round a wide
 // empty middle, the old question is typed and goes, the two better ones stand in the middle.
-import { station, P, iso, fit, box, ends, kit, P_, PITCH } from './stage.mjs';
+import { station, P, iso, fit, box, ends, kit, P_, PITCH , ENTRY_O } from './stage.mjs';
 
 export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
@@ -43,7 +43,7 @@ export function build(X) {
   ];
   const where = Object.fromEntries(PIECES.map(([id, , , u, v]) => [id, A.W(u, v)]));
   const VA = fit(A.st, [...box(A.W(-1180, -60), 150, 150, 30), ...box(A.W(-1120, 230), 85, 45, 300, 1), ...box(A.W(40, 40), 490, 490, 60), ...box(A.W(1180, 160), 120, 90, 60), ...box(A.W(760, -260), 70, 70, 100), ...box(A.W(820, 230), 60, 200, 150), A.W(-1180, 330), A.W(1150, 330)], { pad: .04, top: .08 }).orbit;
-  camera(iso(A.st, 0, 0, 1000));
+  camera(iso(A.st, 0, 0, ENTRY_O));
   // "Zoom all the way out": the camera pulls back as everything rises, from the middle out
   go(.1, t46('look') + .3, VA); hold(t46('look') + .3, t47('next') - .1, VA, .96);
   const order = [...PIECES].sort((a, b) => Math.hypot(a[3], a[4]) - Math.hypot(b[3], b[4]));

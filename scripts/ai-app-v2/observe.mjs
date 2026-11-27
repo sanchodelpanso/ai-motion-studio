@@ -1,7 +1,7 @@
 // Observe (scenes 43–45, 939.4–1042.3 s), take observe@paper: no picture of its own; drawn in the flows' grammar from
 // object sheet 03 (the Metrics / Logs / Traces slabs, status markers, the phone, the mug): green (43), pillars (44:
 // Metrics and Logs enter on their words), trace (45: Traces arrives on its first word). Plan v2.
-import { station, P, iso, fit, box, ends, kit, P_ } from './stage.mjs';
+import { station, P, iso, fit, box, ends, kit, P_ , ENTRY_O } from './stage.mjs';
 
 export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
@@ -17,7 +17,7 @@ export function build(X) {
   // a compact system: the load balancer, four API copies, the queue, GPU workers, the embedding prism, the vector DB
   const A = at('green'), LB = A.W(-420, 40), API = [[-250, -60], [-150, -20], [-250, 60], [-150, 100]].map(([u, v]) => A.W(u, v)), Q = A.W(20, 60), GP = A.W(200, -60), EM = A.W(320, 120), VDB = A.W(480, 20), XL = A.W(-480, -250);
   const VA = fit(A.st, [...box(LB, 80, 80, 120), ...API.flatMap(c => box(c, 45, 45, 90)), ...box(Q, 110, 45, 70), ...box(GP, 130, 110, 210), ...box(EM, 110, 80, 130), ...box(VDB, 80, 80, 150), ...box(XL, 60, 60, 20), A.W(-300, -330), ...ends('no instruments', A.W(60, 320), 26, 'stand', 0)], { pad: .05 }).orbit;
-  camera(iso(A.st, 0, 0, 1000)); go(.05, .9, VA); hold(.9, t44('you') - .05, VA, .96);
+  camera(iso(A.st, 0, 0, ENTRY_O)); go(.05, .9, VA); hold(.9, t44('you') - .05, VA, .96);
   status('hud-1m', '1M USERS', t43('million'), t43('because'), { color: P_.teal, ink: '#f7f3ea' });
   put('lb', 'balancer', 'The load balancer (engine-X).', LB, { size: 120 }, { a: 0, rot: Math.PI / 4 }); grow('lb', .2);
   API.forEach((c, k) => { put(`api${k}`, 'block', `API server ${k + 1}: a porcelain cube.`, c, { w: 80, h: 80, d: 80, front: String(k + 1), right: String(k + 1), face: 'strong' }, { a: 0 }); grow(`api${k}`, .3 + k * .08); });
@@ -95,7 +95,7 @@ export function build(X) {
   status('hud-fixed', 'ERRORS · 0%', t45('zero') - .2, END - .3, { color: P_.teal, ink: '#f7f3ea' });
   // "and finally pour yourself a coffee"
   put('mug', 'mug', 'A coffee mug, steaming.', C.W(-140, -310), {}, { a: 0, rot: Math.PI / 4 }); grow('mug', t45('zero') + .3); run('mug', 'steam', t45('zero') + .3, END, .5);
-  go(END - .7, END, iso(station('whole'), 0, 0, 1000));
+  go(END - .7, END, iso(station('whole'), 0, 0, ENTRY_O));
   settle();
   return 'Observe: all green but blind, three pillars, follow one request (sheet 03, plan v2).';
 }

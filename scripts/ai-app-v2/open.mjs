@@ -1,7 +1,7 @@
 // Open (scenes 1–3, 0–53.8 s), take open@paper: the roadmap picture (refs/scene-roadmap-wall.png) seen straight on at
 // 57°, then the camera swings round into the isometric view onto the experiment picture (refs/scene-the-experiment.png)
 // in the same place. Plan docs/ai-app-million-users-v2/plan.md (v2).
-import { station, P, iso, kit, P_, PITCH } from './stage.mjs';
+import { station, P, iso, kit, P_, PITCH , ENTRY_O } from './stage.mjs';
 
 // the roadmap's tiles: ring r's radius and its i-th keycap (as parts/tiles lays them: inner 150, caps 44, gap 10)
 const RING = (r) => 150 + 44 * .7 + r * 54, NCAP = (r) => Math.floor(2 * Math.PI * RING(r) / 54);
@@ -98,7 +98,7 @@ export function build(X) {
   key('saved', 'in', 0, 0); ramp('saved', 'in', t3('unlock') + .2, .35, 0, 1, 'eout');
   paths.forEach((_, k) => run(`flow-${k}`, 'flow', t3('unlock') + .3, X.L, .55));
   // "Let's launch": on to the launch station
-  go(t3('launch') - .1, X.L, iso(station('launch'), 0, 0, 1000));
+  go(t3('launch') - .1, X.L, iso(station('launch'), 0, 0, ENTRY_O));
   settle();
   return 'Open: the roadmap straight on, then the experiment picture isometric (plan v2).';
 }

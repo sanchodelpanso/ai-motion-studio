@@ -12,10 +12,12 @@ import path from 'node:path';
 
 export const BOARD = 'i-scaled-an-ai-app-to-a-million-users-v2';
 export const S2 = Math.SQRT1_2, RIGHT = [S2, -S2], DOWN = [S2, S2], SIN = Math.sin(35.264 * Math.PI / 180), COS = Math.cos(35.264 * Math.PI / 180);
-export const GAP = 5000, PITCH = 35.264, FACE = Math.PI / 4;
+export const GAP = 2400, PITCH = 35.264, FACE = Math.PI / 4;
+/** the flows' panels are drawn at about 1 mm a pixel of their 656-px width: a station framed as its panel shows PANEL_O mm of height */
+export const PANEL_O = 385, ENTRY_O = Math.round(PANEL_O * 1.08);
 // the stations, in the order the video meets them (a station's index places it on the paper)
 export const STATIONS = ['roadmap', 'launch', 'nightmares', 'auth', 'authz', 'ratelimit', 'freeze', 'ticket', 'workers', 'dam',
-  'storm', 'redis', 'cdn', 'reads', 'keyword', 'prism', 'simmap', 'topk', 'ceiling', 'replicas', 'balancer', 'line',
+  'storm', 'redis', 'cdn', 'reads', 'keyword', 'prism', 'simmap', 'topk', 'ceiling', 'replicas', 'balancer', 'failover', 'line',
   'machine', 'shipping', 'image', 'spike', 'gpus', 'captain', 'managed', 'typo', 'belt', 'green', 'pillars', 'trace', 'whole', 'back'];
 export const station = (name) => { const k = STATIONS.indexOf(name); if (k < 0) throw new Error(`no station ${name}`); return [RIGHT[0] * k * GAP, RIGHT[1] * k * GAP]; };
 /** a point on the paper, [x, z], u mm right and v mm down the screen from a station's middle */
@@ -26,6 +28,12 @@ export const S = (st, [x, y, z]) => { const dx = x - st[0], dz = z - st[1]; retu
 export const box = ([cx, cz], hx, hz, h, rot = 0, y0 = 0) => [-1, 1].flatMap(sx => [-1, 1].flatMap(sz => [y0, y0 + h].map(y => [cx + sx * hx * Math.cos(rot) + sz * hz * Math.sin(rot), y, cz - sx * hx * Math.sin(rot) + sz * hz * Math.cos(rot)])));
 /** the two ends (and top) of a label lying at [x, z] (along 'x' or 'z') or standing ('stand', y up), for a fit */
 export const ends = (text, [x, z], px = 18, along = 'x', y = 0) => { const h = String(text).length * px * .78 / 2 + px * .6; return along === 'z' ? [[x, 0, z - h], [x, 0, z + h]] : along === 'stand' ? [[x - h * S2, y, z + h * S2], [x + h * S2, y + px * 2, z - h * S2]] : [[x - h, 0, z], [x + h, 0, z]]; };
+/** a station laid out as its panel of the creator's flow picture: R(px, py) the paper point under that panel pixel
+ *  (panels 656 px wide, H tall; 1 mm a pixel; the panel's middle on the station's middle), view its framing */
+export function panel(name, H = 322) {
+  const st = station(name), R = (px, py) => P(st, px - 328, py - H / 2);
+  return { st, R, W: (u, v) => P(st, u, v), rel: (pts) => pts.map(([px, py]) => { const [x, z] = R(px, py); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; }), view: (k = 1, du = 0, dv = 0) => iso(st, du, dv, PANEL_O * k), H };
+}
 /** the camera for a station: isometric, aimed at the point u, v (screen mm) off its middle, showing ortho mm of height */
 export const iso = (st, u, v, ortho) => { const [x, z] = P(st, u, v); return [x, 0, z, 45, PITCH, 4000, 20, Math.round(ortho)]; };
 /** the closest isometric view that holds every point with pad (a share of the frame) round them, centred on them */
@@ -100,6 +108,8 @@ export function kit(X) {
   const hold = (t0, t1, orbit, k = .965) => { cam(t0, orbit); cam(t1, [...orbit.slice(0, 7), Math.round(orbit[7] * k)], 'linear'); };
   /** travel from wherever the camera is at t0 to orbit by t1 */
   const go = (t0, t1, orbit, e = 'eio') => { cam(t0, valueAt('camera', 'orbit', t0)); cam(t1, orbit, e); };
+  /** from picture to picture: the camera pulls back as it travels and settles in on the next (t0 → t1) */
+  const hop = (t0, t1, orbit, k = 1.9) => { const a = valueAt('camera', 'orbit', t0), m = (t0 + t1) / 2; cam(t0, a); cam(m, [(a[0] + orbit[0]) / 2, 0, (a[2] + orbit[2]) / 2, (a[3] + orbit[3]) / 2, (a[4] + orbit[4]) / 2, 4000, 20, Math.round(Math.max(a[7], orbit[7]) * k)], 'ein'); cam(t1, orbit, 'eout'); };
   const show = (id, t) => { key(id, 'at.a', 0, 0); if (t > .011) key(id, 'at.a', t - .01, 0); key(id, 'at.a', t, 1); };
   const hide = (id, t) => { key(id, 'at.a', t, 1); key(id, 'at.a', t + .01, 0); };
   /** a channel from a to b between t and t + dur (eased); before t it holds a */
@@ -178,8 +188,8 @@ export function kit(X) {
   };
   /** a label's letters for a station seen at ortho O: caps at least 26 px at 1080 */
   const lp = (O, k = 1) => Math.round(Math.max(26 * O / 1080, 0) * k);
-  return { has, at0, camera, cam, hold, go, show, hide, ramp, to, run, put, drop, grow, gone, label, unlabel, pill, unpill, send, bead, logo, status, settle, lp };
+  return { has, at0, camera, cam, hold, go, hop, show, hide, ramp, to, run, put, drop, grow, gone, label, unlabel, pill, unpill, send, bead, logo, status, settle, lp };
 }
 export const HUDPX = 28;
 // the look's colours that a take names (the look's P, docs/ai-app-million-users-v2/README.md)
-export const P_ = { ink: '#2b2622', inkSoft: '#6f685c', teal: '#6f948f', tealDeep: '#557973', tealSoft: '#abc4bf', coral: '#e39279', coralDeep: '#c4705a', coralSoft: '#f1bdab', mustard: '#e7b65a', note: '#f2d68f', clay: '#e6e2d7' };
+export const P_ = { ink: '#2b2622', inkSoft: '#6f685c', teal: '#6f948f', tealDeep: '#557973', tealSoft: '#abc4bf', coral: '#e39279', coralDeep: '#c4705a', coralSoft: '#f1bdab', mustard: '#e7b65a', mustardDeep: '#c99536', note: '#f2d68f', clay: '#e6e2d7' };

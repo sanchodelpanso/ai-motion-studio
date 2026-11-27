@@ -5,7 +5,8 @@
  "params": {
   "w": {"kind":"number","default":240,"about":"width mm (x)"},
   "h": {"kind":"number","default":92,"about":"height mm"},
-  "d": {"kind":"number","default":150,"about":"depth mm (z)"}
+  "d": {"kind":"number","default":150,"about":"depth mm (z)"},
+  "text": {"kind":"text","default":"","about":"words printed along its long front face (API Server)"}
  },
  "channels": {
   "busy": {"kind":"number","default":0,"about":"turns of the gear"},

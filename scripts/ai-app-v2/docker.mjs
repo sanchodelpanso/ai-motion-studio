@@ -1,6 +1,6 @@
 // Docker (scenes 33–35, 662.5–740.5 s), take docker@paper: no picture of its own; drawn in the flows' grammar from
 // object sheet 03 (laptops, the container): machine (33), shipping (34), image (35). Plan v2.
-import { station, P, iso, fit, box, ends, kit, P_ } from './stage.mjs';
+import { station, P, iso, fit, box, ends, kit, P_ , ENTRY_O } from './stage.mjs';
 
 export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
@@ -14,7 +14,7 @@ export function build(X) {
   const A = at('machine'), LAP = [['mac', -470, -40], ['win', -320, 40], ['linux', -170, 120]].map(([os, u, v]) => [os, A.W(u, v)]), SRV = A.W(250, -40), GPU = A.W(430, -200);
   const VA = fit(A.st, [...LAP.flatMap(([, w]) => box(w, 80, 60, 110)), ...box(SRV, 120, 75, 92), ...box(GPU, 40, 80, 170), ...ends('"works on my machine"', A.W(-300, -280), 26, 'stand', 0), ...ends('Ubuntu', A.W(250, 100), PX), ...ends('Python 3.12', A.W(-520, 100), PX), ...ends('CUDA 12.4', A.W(460, -60), PX), A.W(-170, 260)], { pad: .05 }).orbit;
   const VL = fit(A.st, [...LAP.flatMap(([, w]) => box(w, 80, 60, 110)), ...ends('"works on my machine"', A.W(-300, -280), 26, 'stand', 0), ...ends('Python 3.12', A.W(-520, 100), PX), ...box(A.W(-320, 60), 85, 45, 300, 1), A.W(-170, 260)], { pad: .08 }).orbit;
-  camera(iso(A.st, 0, 0, 1000)); go(.05, .9, VL); hold(.9, t33('your') - .3, VL, .95); go(t33('your') - .3, t33('your') + .8, VA); hold(t33('your') + .8, t34('you'), VA, .96);
+  camera(iso(A.st, 0, 0, ENTRY_O)); go(.05, .9, VL); hold(.9, t33('your') - .3, VL, .95); go(t33('your') - .3, t33('your') + .8, VA); hold(t33('your') + .8, t34('you'), VA, .96);
   // "VibeLens is making real money now"
   put('ph0', 'phone', 'The VibeLens phone: the app making money.', A.W(-320, 60), { screen: 'selfie', stand: true }, { a: 0, rot: 1.0 }); grow('ph0', .15); gone('ph0', t33('hire'));
   label('l-money', '$$$', A.W(-320, -170), t33('real'), { px: 54, face: 'strong', along: 'stand', y: 40, color: P_.tealDeep }); unlabel('l-money', t33('hire'), .4);
@@ -93,7 +93,7 @@ export function build(X) {
   RUN.forEach(([id, w, t, y], k) => { put(id, 'container', 'A running copy of the same image: a container.', w, { L: 120 }, { a: 0, sc: .55, y, rot: Math.PI / 2 }); drop(id, t + .1, { y: k === 3 ? 175 : y, h: 160 }); coin(`ok${k}`, 'ok', [w[0] + 80, w[1] + 80], t + .5); });
   label('l-cont', 'container', C.W(-300, 300), t35('runs') + .2, { px: 20, color: P_.tealDeep });
   status('hud-same', 'SAME IMAGE · EVERYWHERE', t35('cloud') - .4, END - .3, { color: P_.teal, ink: '#f7f3ea' });
-  go(END - .9, END, iso(station('spike'), 0, 0, 1000));
+  go(END - .9, END, iso(station('spike'), 0, 0, ENTRY_O));
   settle();
   return 'Docker: works on my machine, every box fits every ship, one sealed image (sheet 03, plan v2).';
 }

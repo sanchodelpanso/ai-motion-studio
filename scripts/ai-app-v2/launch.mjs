@@ -1,7 +1,7 @@
 // Launch (scenes 4–8, 53.8–141.6 s), take launch@paper: no picture of its own, drawn as one panel in the flows' grammar
 // at station `launch`: the phone standing at the left, the API Server in the middle, PostgreSQL behind at the right,
 // object storage (the bucket) in front at the right, teal floor tracks between them. Plan v2 (plan.md + its merge).
-import { station, P, iso, fit, box, kit, P_ } from './stage.mjs';
+import { station, P, iso, fit, box, kit, P_ , ENTRY_O } from './stage.mjs';
 
 export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, cam, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
@@ -9,7 +9,7 @@ export function build(X) {
   const st = station('launch'), W = (u, v) => P(st, u, v), rel = (pts) => pts.map(([u, v]) => { const [x, z] = W(u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; });
   const PX = 22, END = X.L;
 
-  camera(iso(st, 0, 0, 1000));
+  camera(iso(st, 0, 0, ENTRY_O));
 
   // the pieces and where they stand
   const SRV = W(-30, 20), PG = W(345, -95), BKT = W(330, 165), PH = W(-430, 95), AIM = W(150, -235);
@@ -132,7 +132,7 @@ export function build(X) {
   const TRIO = fit(st, [...B.server, ...B.pg, ...B.bucket, W(440, 330)], { pad: .08 }).orbit;
   const chain = [[.1, 1.3, FRI], [t4('three') - .5, t4('three') + .7, V], [t5('when') - .3, t5('phone'), CLOSE], [t5('decides') - .3, t5('decides') + .9, V], [t8('look') - .2, t8('look') + 1.2, WIDE], [t8('brutally'), t8('ninety') + 1, TRIO], [t8('until') - .3, t8('until') + .9, WIDE]];
   chain.forEach(([a, b, v], i) => { go(a, b, v); hold(b, i + 1 < chain.length ? chain[i + 1][0] : END - .9, v, i + 1 < chain.length ? .975 : .97); });
-  go(END - .9, END, iso(station('nightmares'), 0, 0, 1000));
+  go(END - .9, END, iso(station('nightmares'), 0, 0, ENTRY_O));
   settle();
   return 'Launch: phone, API Server, PostgreSQL and the bucket on numbered places (plan v2).';
 }

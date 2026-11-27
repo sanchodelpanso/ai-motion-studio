@@ -1,7 +1,7 @@
 // CI/CD (scenes 40–42, 854.1–939.4 s), take cicd@paper: no picture of its own; drawn in the flows' grammar from object
 // sheet 03 (the pipeline, containers, laptop, mug): typo (40), belt (41–42: Test · Build · Deploy, CI over the first
 // two, CD over the last, as the plan's merge asks). Plan v2.
-import { station, P, iso, fit, box, ends, kit, P_ } from './stage.mjs';
+import { station, P, iso, fit, box, ends, kit, P_ , ENTRY_O } from './stage.mjs';
 
 export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
@@ -16,7 +16,7 @@ export function build(X) {
   // ═════════ scene 40 · a typo, Friday 4:55 PM (station typo) ═════════
   const A = at('typo'), LAP = A.W(-430, 120), PROD = [[160, -130], [280, -70], [400, -10], [520, 50]].map(([u, v]) => A.W(u, v)), PH = A.W(470, -280);
   const VA = fit(A.st, [...box(LAP, 80, 60, 110), ...PROD.flatMap(c => box(c, 55, 55, 80)), ...box(PH, 85, 45, 300, 1), ...ends('a typo', A.W(-100, -300), 44, 'stand', 0), ...ends('prompt template', A.W(-430, 260), PX), A.W(-560, -60), ...ends('production', A.W(340, 160), PX)], { pad: .05 }).orbit;
-  camera(iso(A.st, 0, 0, 1000)); go(.05, .9, VA); hold(.9, t41('this') - .05, VA, .96);
+  camera(iso(A.st, 0, 0, ENTRY_O)); go(.05, .9, VA); hold(.9, t41('this') - .05, VA, .96);
   // "your system is huge, automated, and running on cloud hardware": the production containers running
   PROD.forEach((c, k) => { cont(`p${k}`, c); grow(`p${k}`, .3 + k * .12, { sc: .6 }); coin(`pk${k}`, 'ok', [c[0] + 70, c[1] + 70], t40('automated') + k * .1); });
   label('l-prod', 'production', A.W(340, 160), t40('running'), { px: PX });
@@ -84,7 +84,7 @@ export function build(X) {
   // "making Friday afternoon deploys completely boring": a mug, steaming; the status
   put('mug2', 'mug', 'A coffee mug: a boring Friday deploy.', B.W(-470, -60), {}, { a: 0, rot: Math.PI / 4 }); grow('mug2', t42('making')); run('mug2', 'steam', t42('making'), END, .5);
   status('hud-boring', 'FRIDAY DEPLOYS · BORING', t42('boring') - .3, END - .3, { color: P_.teal, ink: '#f7f3ea' });
-  go(END - .9, END, iso(station('green'), 0, 0, 1000));
+  go(END - .9, END, iso(station('green'), 0, 0, ENTRY_O));
   settle();
   return 'CI/CD: a Friday typo, the belt (Test · Build · Deploy), the canary rolled back (sheet 03, plan v2).';
 }

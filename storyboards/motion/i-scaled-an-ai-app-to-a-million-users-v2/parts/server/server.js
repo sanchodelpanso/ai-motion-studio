@@ -17,6 +17,8 @@ function build(p) {
   g.rotateX(-Math.PI / 2);
   const gear = named(new THREE.Mesh(g, mat('#b9b1a2', { own: true })), 'server-gear'); gear.position.y = h - .3; gear.castShadow = false; gear.receiveShadow = true;
   o.add(gear);
+  // p.text (API Server): printed along its long front face (+z), as the flows print it
+  if (p.text) { const s = String(p.text), lab = decalFront(w * .8, h * .5, (c, W, H) => write(c, s, W / 2, H / 2, Math.min(H * .5, W * .9 / Math.max(1, s.length) / .62), { align: 'center', col: P.ink, face: 'label' }), { y: h * .2, z: d / 2 + .05, lit: false }); lab.name = 'server-text'; o.add(lab); }
   o.userData.k = { body: body.material, gear: gear.material, gearMesh: gear, base: new THREE.Color(P.clay), gbase: new THREE.Color('#b9b1a2') };
   return o;
 }

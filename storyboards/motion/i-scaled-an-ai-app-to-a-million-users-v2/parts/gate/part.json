@@ -6,7 +6,12 @@
   "variant": {"kind":"choice","default":"auth","about":"auth | security"},
   "w": {"kind":"number","default":0,"about":"width mm (0: the variant's)"},
   "h": {"kind":"number","default":0,"about":"height mm"},
-  "depth": {"kind":"number","default":0,"about":"depth mm"}
+  "depth": {"kind":"number","default":0,"about":"depth mm"},
+  "text": {
+   "kind": "text",
+   "default": "",
+   "about": "words round the top of its front (auth: WHO?, ALLOWED?; security: Security Gate)"
+  }
  },
  "channels": {
   "band": {"kind":"number","default":1,"about":"the wristband is there, 0 → 1"},

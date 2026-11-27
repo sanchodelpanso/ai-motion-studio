@@ -1,121 +1,132 @@
-// Vector (scenes 24–27, 439.9–557.0 s), take vector@paper: the creator's chapter 05 flow (refs/flow-ch05-embeddings.png):
-// keyword (24, panel 01), prism (25, panel 02), simmap (26, panel 03), topk (27, panel 04 drawn as the plan's merge
-// asks: the two stores side by side). Plan v2.
-import { station, P, iso, fit, box, ends, kit, P_ } from './stage.mjs';
+// Vector (scenes 24–27, 439.9–557.0 s), take vector@paper: the creator's chapter 05 flow (refs/flow-ch05-embeddings.png),
+// each station laid out on its panel's own pixels and framed as it is (stage.mjs panel()): keyword (24, panel 01),
+// prism (25, panel 02), simmap (26, panel 03), topk (27, panel 04). Pieces arrive on their words (plan v2); counts on
+// screen follow the voice (50K users).
+import { station, panel, iso, kit, P_, ENTRY_O } from './stage.mjs';
 
 export function build(X) {
-  const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
+  const { T } = X, key = X.key, K = kit(X), { camera, hold, go, hop, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
   const t24 = (w, n) => T('zero-results', w, n), t25 = (w, n) => T('meaning-map', w, n), t26 = (w, n) => T('nearest', w, n), t27 = (w, n) => T('beside-postgres', w, n);
-  const END = X.L, PX = 22;
-  const at = (name) => { const st = station(name), W = (u, v) => P(st, u, v); return { st, W, R: (pts) => pts.map(([u, v]) => { const [x, z] = W(u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; }) }; };
-  const path = (id, about, s, pts, o = {}) => { put(id, 'path', about, s.st, { points: s.R(pts), color: o.col ?? P_.teal, beads: o.beads ?? 2, bead: o.bead ?? o.col ?? P_.teal, beadR: o.r ?? 7, ...(o.head === 0 && { head: 0 }) }); key(id, 'draw', 0, 0); key(id, 'beads', 0, 0); return id; };
-  const track = (id, about, s, pts, o = {}) => { put(id, 'track', about, s.st, { points: s.R(pts), color: o.col ?? P_.teal, w: o.w ?? 24 }); key(id, 'draw', 0, 0); return id; };
+  const END = X.L, LX = 13;
+  const path = (id, about, s, pts, o = {}) => { put(id, 'path', about, s.st, { points: s.rel(pts), color: o.col ?? P_.teal, beads: o.beads ?? 2, bead: o.bead ?? o.col ?? P_.teal, beadR: o.r ?? 9, ...(o.head === 0 && { head: 0 }), dash: o.dash ?? 9 }); key(id, 'draw', 0, 0); key(id, 'beads', 0, 0); return id; };
+  const flowOn = (id, t, t1, rate = .5, dur = .7) => { ramp(id, 'draw', t, dur, 0, 1, 'eout'); key(id, 'beads', t + dur * .6, 0); key(id, 'beads', t + dur * .6 + .01, 1); run(id, 'flow', t + dur * .6, t1, rate); };
+  const track = (id, about, s, pts, o = {}) => { put(id, 'track', about, s.st, { points: s.rel(pts), color: o.col ?? P_.teal, w: o.w ?? 24 }); key(id, 'draw', 0, 0); return id; };
   const sink = (id, ch, t) => { key(id, ch, t, X.valueAt(id, ch, t) ?? 1); key(id, ch, t + .35, 0, 'ein'); };
+  const tag = (id, text, at, t, o = {}) => label(id, text, at, t, { px: o.px ?? LX, along: 'stand', y: o.y ?? 0, face: o.face ?? 'code', ...(o.color && { color: o.color }) });
 
-  // ═════════ scene 24 · keyword search fails (station keyword, panel 01) ═════════
-  const A = at('keyword'), BAR = A.W(-240, -130), PG = A.W(230, -40), CR = A.W(-430, 200), CARD = A.W(330, 190);
-  const VA = fit(A.st, [...box(PG, 90, 75, 150), ...box(CR, 140, 140, 30), ...ends('moody rainy anime city', BAR, 22, 'z'), ...box(CARD, 75, 60, 10), ...ends('0 EXACT MATCHES', A.W(440, -180), 22, 'stand', 200), ...ends('Friday Night', A.W(330, 300), PX), ...ends('2M images', A.W(-130, 330), PX), A.W(-430, 340)], { pad: .05 }).orbit;
-  camera(iso(A.st, 0, 0, 1000)); go(.05, .9, VA); hold(.9, t25('this'), VA, .95);
-  // "At fifty thousand users … two million stylized images in the community gallery"
-  put('crowd', 'crowd', 'Fifty thousand users: a crowd of little ink figures.', CR, { kind: 'people', n: 260, rx: 130, rz: 130, seed: 81, scale: 1.3 }); key('crowd', 'count', 0, 0); ramp('crowd', 'count', t24('at') + .3, .8, 0, 1, 'eout'); run('crowd', 'walk', 0, END, .5);
-  label('l-users', '50K users', A.W(-430, 340), t24('users'), { px: PX });
+  // ═════════ scene 24 · keyword search fails (panel 01) ═════════
+  const A = panel('keyword', 322), R = A.R;
+  camera(A.view(1.08)); hold(0, t25('this') - .02, A.view(1.08), .95);
+  // "At fifty thousand users … two million stylized images": the crowd at the bottom left; a stack of photos
+  put('crowd', 'crowd', 'Fifty thousand users: big ink figures, some amber.', R(130, 335), { kind: 'people', n: 50, rx: 165, rz: 165, seed: 81, scale: 2.4 }); key('crowd', 'count', 0, 0); ramp('crowd', 'count', t24('at') + .2, .8, 0, 1, 'eout'); run('crowd', 'walk', 0, END, .5);
+  put('crowd2', 'crowd', 'More users: amber figures.', R(150, 340), { kind: 'people', n: 18, rx: 155, rz: 155, seed: 83, scale: 2.4, color: P_.mustardDeep }); key('crowd2', 'count', 0, 0); ramp('crowd2', 'count', t24('users') + .1, .7, 0, 1, 'eout'); run('crowd2', 'walk', 0, END, .5);
+  tag('l-users', '50K Users', R(385, 298), t24('users'), { px: 15 });
   status('hud-50k', '50K USERS', t24('users'), t24('returns'), { color: P_.teal, ink: '#f7f3ea' });
-  for (let k = 0; k < 4; k++) { put(`stack${k}`, 'photocard', 'Stylized images in the gallery: a stack of photo cards.', A.W(-130, 250), { photo: k % 2 ? 'vibelens-portrait' : 'vibelens-home-photo', w: 84, d: 64 }, { a: 0, y: k * 6, rot: (k - 1.5) * .12 }); drop(`stack${k}`, t24('million') + k * .12, { h: 60, y: k * 6 }); key(`stack${k}`, 'noir', 0, k % 2 ? .6 : 0); }
-  label('l-2m', '2M images', A.W(-130, 330), t24('images'), { px: PX });
-  // "Someone types moody rainy anime city": the search bar types it; Postgres stands at the right
-  put('bar', 'search', 'The search bar: "moody rainy anime city".', BAR, { query: 'moody rainy anime city', px: 20 }, { a: 0, rot: Math.PI / 2 }); grow('bar', t24('someone')); key('bar', 'type', 0, 0); ramp('bar', 'type', t24('moody'), 1.6, 0, 1, 'linear');
-  put('pg', 'postgres', 'PostgreSQL.', PG, {}); key('pg', 'rise', 0, 0); ramp('pg', 'rise', t24('someone') + .2, .8, 0, 1, 'linear');
-  label('l-pg', 'PostgreSQL', A.W(250, 100), t24('someone') + .6, { px: PX });
-  // "And PostgreSQL completely whiffs": a request to it comes back with nothing; question marks over the crowd
-  path('ask', 'The search sent to PostgreSQL.', A, [[-150, -150], [0, -170], [140, -110]], { beads: 1 }); ramp('ask', 'draw', t24('postgresql') - .3, .5, 0, 1, 'eout'); key('ask', 'beads', t24('postgresql'), 1); run('ask', 'flow', t24('postgresql'), t24('traditional'), .9);
-  put('whiff', 'status', 'A coral cross: nothing found.', A.W(150, -160), { kind: 'fail' }, { y: 160 }); key('whiff', 'in', 0, 0); ramp('whiff', 'in', t24('whiffs'), .3, 0, 1, 'eout'); sink('whiff', 'in', t24('brilliant'));
-  [[-480, 160], [-400, 110], [-350, 230]].forEach(([u, v], k) => { label(`qm${k}`, '?', A.W(u, v), t24('whiffs') + k * .15, { px: 36, face: 'strong', along: 'stand', y: 60 }); unlabel(`qm${k}`, t24('brilliant') + .2); });
+  for (let k = 0; k < 4; k++) { put(`stack${k}`, 'photocard', 'Stylized images in the gallery: a stack of photo cards.', R(560, 70), { photo: k % 2 ? 'vibelens-portrait' : 'vibelens-home-photo', w: 70, d: 54 }, { a: 0, y: k * 5, rot: (k - 1.5) * .12 }); drop(`stack${k}`, t24('million') + k * .12, { h: 50, y: k * 5 }); key(`stack${k}`, 'noir', 0, k % 2 ? .6 : 0); }
+  tag('l-2m', '2M images', R(560, 120), t24('images'));
+  // "Someone types moody rainy anime city": the long search bar, lying, types it
+  put('bar', 'search', 'The search bar: "moody rainy anime city".', R(150, 142), { query: 'moody rainy anime city', px: 17 }, { a: 0, rot: Math.PI / 2 }); grow('bar', t24('someone')); key('bar', 'type', 0, 0); ramp('bar', 'type', t24('moody'), 1.6, 0, 1, 'linear');
+  put('pg', 'postgres', 'PostgreSQL.', R(450, 205), { small: false }, { sc: .82 }); key('pg', 'rise', 0, 0); ramp('pg', 'rise', t24('someone') + .2, .8, 0, 1, 'linear');
+  tag('l-pg', 'PostgreSQL', R(445, 250), t24('someone') + .6, { px: 15 });
+  for (const id of ['stack0', 'stack1', 'stack2', 'stack3']) gone(id, t24('someone') + .1); unlabel('l-2m', t24('someone'));
+  // "PostgreSQL completely whiffs": the search goes to it; question marks over the crowd
+  path('ask', 'The search sent to PostgreSQL.', A, [[262, 95], [310, 102], [388, 148]], { col: P_.coralSoft, bead: P_.coral, beads: 1, r: 10 }); ramp('ask', 'draw', t24('postgresql') - .3, .5, 0, 1, 'eout'); key('ask', 'beads', t24('postgresql'), 1); run('ask', 'flow', t24('postgresql'), END, .5);
+  [[110, 255], [180, 232], [250, 250], [60, 268]].forEach(([x, y], k) => { tag(`qm${k}`, '?', R(x, y), t24('whiffs') + k * .12, { px: 20, face: 'strong' }); });
   // "brilliant at exact matches: finding user ID four-oh-two, or photos posted after Tuesday": one at a time, ticked
-  put('exact', 'status', 'A teal tick: an exact match found.', A.W(390, -40), { kind: 'ok' }, { y: 0 }); key('exact', 'in', 0, 0); ramp('exact', 'in', t24('exact') - .05, .3, 0, 1, 'eout');
-  label('l-id', 'user_id = 402', A.W(400, 40), t24('user'), { px: PX, color: P_.tealDeep }); unlabel('l-id', t24('photos') - .2, .25);
-  label('l-tue', 'posted > Tuesday', A.W(400, 40), t24('photos'), { px: PX, color: P_.tealDeep }); unlabel('l-tue', t24('terrible'), .3); sink('exact', 'in', t24('terrible'));
-  // "titled their rainy neon portrait Friday Night": the card; "a keyword search for moody anime city returns zero results"
-  put('card', 'photocard', 'A rainy neon portrait titled "Friday Night".', CARD, { photo: 'vibelens-portrait', w: 120, d: 92 }, { a: 0, rot: -.15 }); key('card', 'in', 0, 0); key('card', 'noir', 0, 1); show('card', t24('rainy', 1)); ramp('card', 'in', t24('rainy', 1), .4, 0, 1, 'eout');
-  label('l-fri', 'Friday Night', A.W(330, 300), t24('friday'), { px: PX });
-  run('ask', 'flow', t24('keyword'), END, .9);
-  label('zero', '0 EXACT MATCHES', A.W(440, -180), t24('zero'), { px: 24, face: 'strong', along: 'stand', y: 200, color: P_.coralDeep });
-  status('hud-0', 'STATUS · 0 RESULTS', t24('returns') + .1, t25('this') + .7);
+  put('exact', 'status', 'A teal tick: an exact match found.', R(530, 175), { kind: 'ok' }, { sc: .8 }); key('exact', 'in', 0, 0); ramp('exact', 'in', t24('exact') - .05, .3, 0, 1, 'eout');
+  tag('l-id', 'user_id = 402', R(560, 140), t24('user'), { color: P_.tealDeep });
+  unlabel('l-id', t24('photos') - .2, .25);
+  tag('l-tue', 'posted > Tuesday', R(560, 140), t24('photos'), { color: P_.tealDeep }); unlabel('l-tue', t24('terrible'), .3); sink('exact', 'in', t24('terrible'));
+  // "titled their rainy neon portrait Friday Night": the card below right; "returns zero results": 0 EXACT MATCHES
+  put('card', 'photocard', 'A rainy neon portrait: neon_night.jpg, titled "Friday Night".', R(575, 262), { photo: 'vibelens-portrait', w: 70, d: 54 }, { a: 0, rot: -.1 }); key('card', 'in', 0, 0); key('card', 'noir', 0, 1); show('card', t24('rainy', 1)); ramp('card', 'in', t24('rainy', 1), .4, 0, 1, 'eout');
+  tag('l-file', 'neon_night.jpg', R(575, 300), t24('rainy', 1) + .3);
+  tag('l-fri', '"Friday Night"', R(575, 318), t24('friday'), { color: P_.inkSoft });
+  track('t-card', 'A pale arrow from Postgres to the card.', A, [[512, 222], [552, 245]], { col: P_.tealSoft, w: 14 }); ramp('t-card', 'draw', t24('keyword'), .4, 0, 1, 'eout');
+  tag('zero1', '0 EXACT', R(585, 150), t24('zero') - .1, { px: 20, face: 'strong', color: P_.coralDeep }); tag('zero2', 'MATCHES', R(585, 174), t24('zero'), { px: 20, face: 'strong', color: P_.coralDeep });
+  status('hud-0', 'STATUS · 0 RESULTS', t24('returns') + .1, t25('this') + .6);
 
-  // ═════════ scene 25 · the embedding prism (station prism, panel 02) ═════════
-  const B = at('prism'), EM = B.W(-90, 10), VDB = B.W(390, -60), CL = B.W(-170, 260);
-  const VB = fit(B.st, [...box(EM, 160, 100, 160), ...box(VDB, 80, 80, 150), ...box(CL, 60, 60, 40), ...ends('Vector Database', B.W(400, 90), PX), ...ends('Embedding model', B.W(-90, 160), PX), B.W(-500, 180), B.W(150, -300), B.W(-350, -230)], { pad: .05 }).orbit;
-  go(t25('this'), t25('this') + 1.0, VB); hold(t25('this') + 1.0, t26('photos') - .05, VB, .95);
-  // "branch away from the classic roadmap": a floor track forks: one way to a plain block (the classic), one on
-  track('fk0', 'A floor track coming in.', B, [[-520, 170], [-330, 150]], { col: P_.inkSoft, w: 20 }); ramp('fk0', 'draw', t25('modern'), .5, 0, 1, 'eout');
-  track('fk1', 'The classic branch, to a plain block.', B, [[-330, 160], [-230, 235]], { col: P_.inkSoft, w: 20 }); ramp('fk1', 'draw', t25('branch'), .4, 0, 1, 'eout');
-  put('classic', 'block', 'A plain porcelain block: the classic roadmap.', CL, { w: 90, h: 40, d: 90, top: 'classic' }, { a: 0 }); grow('classic', t25('classic') - .1);
-  track('fk2', 'The AI branch, on toward the vector database.', B, [[-330, 140], [-220, 80]], { w: 20 }); ramp('fk2', 'draw', t25('branch') + .3, .4, 0, 1, 'eout');
-  // "Embeddings and Vector Databases like Quadrant, Pinecone, or P-G-vector": the hexagon rises, three logos
-  put('vdb', 'vectordb', 'The Vector Database: a porcelain hexagonal column, teal and coral bands.', VDB, {}, { rot: Math.PI / 4 }); key('vdb', 'rise', 0, 0); ramp('vdb', 'rise', t25('vector') - .1, .9, 0, 1, 'linear');
-  label('l-vdb', 'Vector Database', B.W(400, 90), t25('databases'), { px: PX });
-  [['logo-qdrant', 'Qdrant', 'quadrant'], ['logo-pinecone', 'Pinecone', 'pinecone'], ['logo-postgresql', 'pgvector', 'p-g-vector']].forEach(([a, n, w], k) => logo(`lg25-${k}`, a, n, B.W(220 + k * 95, -270 + k * 8), t25(w) - .05, t25('here') + .6, { size: 58 }));
-  for (const id of ['fk1']) sink(id, 'draw', t25('when')); gone('classic', t25('when'));
-  // "runs it through an embedding model": the prism stands, its picture card slides in; it lights
-  put('em', 'embed', 'The embedding model: a frosted glass prism, a picture card at its left, numbers at its right.', EM, { size: 150 }, { a: 0, sc: 1.2 }); grow('em', t25('photo') - .2, { sc: 1.2 });
-  key('em', 'in', 0, 0); key('em', 'out', 0, 0); key('em', 'glow', 0, 0);
-  label('l-em', 'Embedding model', B.W(-90, 160), t25('embedding'), { px: PX });
+  // ═════════ scene 25 · the embedding prism (panel 02) ═════════
+  const B = panel('prism', 322), Q = B.R;
+  hop(t25('this'), t25('this') + 1.1, B.view(1.08)); hold(t25('this') + 1.1, t26('photos') - .05, B.view(1.08), .95);
+  // "branch away from the classic roadmap": a fork at the bottom: one way to a plain block, one on to the database
+  track('fk0', 'A floor track coming in.', B, [[60, 322], [190, 290]], { col: P_.inkSoft, w: 18 }); ramp('fk0', 'draw', t25('modern'), .5, 0, 1, 'eout');
+  track('fk1', 'The classic branch, to a plain block.', B, [[190, 296], [235, 318]], { col: P_.inkSoft, w: 18 }); ramp('fk1', 'draw', t25('branch'), .4, 0, 1, 'eout');
+  put('classic', 'block', 'A plain porcelain block: the classic roadmap.', Q(270, 330), { w: 70, h: 30, d: 70, top: 'classic', face: 'code' }, { a: 0 }); grow('classic', t25('classic') - .1);
+  // "Embeddings and Vector Databases like Quadrant, Pinecone, or P-G-vector": the hexagon rises; its logos
+  put('vdb', 'vectordb', 'The Vector Database: a porcelain hexagonal column, teal and coral bands.', Q(575, 192), {}, { rot: Math.PI / 4, sc: .82 }); key('vdb', 'rise', 0, 0); ramp('vdb', 'rise', t25('vector') - .1, .9, 0, 1, 'linear');
+  tag('l-vdb1', 'Vector', Q(575, 238), t25('databases'), { px: 17 }); tag('l-vdb2', 'Database', Q(575, 258), t25('databases') + .2, { px: 17 });
+  [['logo-qdrant', 'Qdrant', 'quadrant'], ['logo-pinecone', 'Pinecone', 'pinecone'], ['logo-postgresql', 'pgvector', 'p-g-vector']].forEach(([a, n, w], k) => logo(`lg25-${k}`, a, n, Q(400 + k * 55, 40 + k * 4), t25(w) - .05, t25('here') + .6, { size: 44 }));
+  sink('fk1', 'draw', t25('when')); gone('classic', t25('when')); sink('fk0', 'draw', t25('when'));
+  // "When a photo finishes rendering": the photo at the left; "runs it through an embedding model": the prism
+  put('photo', 'photocard', 'A finished photo.', Q(112, 128), { photo: 'vibelens-portrait', w: 76, d: 58 }, { a: 0, rot: -.15 }); key('photo', 'in', 0, 0); show('photo', t25('photo') - .2); ramp('photo', 'in', t25('photo') - .2, .4, 0, 1, 'eout');
+  label('l-photo', 'photo', Q(95, 168), t25('photo'), { px: 17 });
+  put('em', 'embed', 'The embedding model: a frosted glass prism.', Q(265, 205), { size: 150 }, { a: 0, sc: 1.05 }); grow('em', t25('background') - .2, { sc: 1.05 }); key('em', 'in', 0, 0); key('em', 'out', 0, 0); key('em', 'glow', 0, 0);
+  label('l-em', 'Embedding', Q(215, 262), t25('embedding'), { px: 17 });
+  track('t-in', 'A pale arrow: the photo into the prism.', B, [[160, 160], [210, 178]], { col: P_.tealSoft, w: 14 }); ramp('t-in', 'draw', t25('runs') - .2, .3, 0, 1, 'eout');
+  
   ramp('em', 'in', t25('runs'), 1.0, 0, 1); ramp('em', 'glow', t25('embedding'), .5, 0, 1);
-  // "its colors, lighting, brushwork, mood": four words light round it
-  [['colors', -330, -160], ['lighting', -230, -250], ['brushwork', 60, -270], ['mood', 170, -180]].forEach(([w, u, v], k) => { label(`vibe${k}`, w, B.W(u, v), t25(w), { px: 22, along: 'stand', y: 40, color: P_.tealDeep }); unlabel(`vibe${k}`, t25('think') + k * .1); });
-  // "a long list of numbers called a vector": the numbers come out; the vector on a slab
+  // "its colors, lighting, brushwork, mood": four words round it
+  [['colors', 90, 230], ['lighting', 200, 40], ['brushwork', 345, 52], ['mood', 380, 118]].forEach(([w, x, y], k) => { tag(`vibe${k}`, w, Q(x, y), t25(w), { px: 15, color: P_.tealDeep }); unlabel(`vibe${k}`, t25('think') + k * .1); });
+  // "a long list of numbers called a vector": numbers out; the vector on a slab, named embedding_vec
   ramp('em', 'out', t25('long'), 1.0, 0, 1);
-  put('vec', 'block', 'The vector: a slab printed [0.82, -0.41, 0.95, …].', B.W(160, 60), { w: 210, h: 12, d: 60, top: '[0.82, -0.41, 0.95, …]', face: 'code' }, { a: 0, rot: -Math.PI / 4 }); grow('vec', t25('numbers'));
-  label('l-vec', 'vector', B.W(150, 150), t25('vector', 1), { px: PX, color: P_.tealDeep });
-  // "GPS coordinates in a giant multi-dimensional map of meaning": the slab rides the track into the vector database
-  track('t-v', 'A teal floor track from the prism to the vector database.', B, [[60, 80], [300, -10]]); ramp('t-v', 'draw', t25('think'), .5, 0, 1, 'eout');
-  send('vec', [B.W(160, 60), B.W(310, -20)], t25('gps'), 1.4, { keep: true, pop: false });
+  put('vec', 'block', 'The vector: a slab printed [0.82, -0.41, 0.95].', Q(360, 240), { w: 150, h: 10, d: 44, top: '[0.82, -0.41, 0.95]', face: 'code' }, { a: 0 }); grow('vec', t25('numbers'));
+  label('l-vec', 'embedding_vec', Q(420, 196), t25('vector', 1), { px: 16 });
+  // "GPS coordinates in a giant multi-dimensional map of meaning": the slab rides the teal track to the database
+  track('t-v', 'A teal floor track from the vector toward the vector database.', B, [[400, 250], [470, 300], [510, 322]], { w: 26 }); ramp('t-v', 'draw', t25('think'), .5, 0, 1, 'eout');
+  send('vec', [Q(360, 240), Q(470, 262)], t25('gps'), 1.4, { keep: true, pop: false });
   gone('vec', t25('map') - .1); ramp('vdb', 'scan', t25('map') - .1, 1.2, 0, 1); ramp('vdb', 'glow', t25('map'), .4, 0, .6);
-  unlabel('l-vec', t25('map'));
 
-  // ═════════ scene 26 · the similarity map (station simmap, panel 03) ═════════
-  const C = at('simmap'), CLU = C.W(0, 40);
-  const TG = [CLU[0] - 135, CLU[1] + 75], PG3 = [CLU[0] + 285, CLU[1] - 210];
-  const VC = fit(C.st, [...box(TG, 150, 130, 230), ...box(PG3, 130, 110, 215), ...ends('rainy neon Tokyo', C.W(-170, 190), PX), ...ends('pastel watercolours', C.W(400, 140), PX), ...ends('similar = close', C.W(120, 250), PX), ...ends('moody rainy anime city', C.W(-150, -300), 22, 'stand', 0)], { pad: .06 }).orbit;
-  go(t26('photos') - .05, t26('photos') + .95, VC); hold(t26('photos') + .95, t27('notice') - .1, VC, .95);
-  put('map', 'cluster', 'The map of meaning: photos as pins, a teal neighbourhood and a porcelain one; a teal crystal for the search.', CLU, { seed: 9, near: 5, query: [-70, 30], groups: [{ col: P_.teal, n: 11, at: [-90, 50], spread: 95, h: [60, 150] }, { col: '#d9d1c0', n: 9, at: [190, -140], spread: 85, h: [60, 140] }] }, { a: 0, sc: 1.5 });
-  key('map', 'query', 0, 0); key('map', 'links', 0, 0); key('map', 'pick', 0, 0); grow('map', t26('photos'), { sc: 1.5, dur: .7 });
-  label('l-map', 'similar = close', C.W(120, 250), t26('next'), { px: PX });
-  label('l-tokyo', 'rainy neon Tokyo', C.W(-170, 190), t26('tokyo'), { px: PX, color: P_.tealDeep });
-  label('l-pastel', 'pastel watercolours', C.W(400, 140), t26('pastel'), { px: PX });
-  // "we convert their search phrase into coordinates on the exact same map": the crystal comes, the phrase over it
+  // ═════════ scene 26 · the similarity map (panel 03) ═════════
+  const C = panel('simmap', 345), S = C.R, off = ([px, py]) => C.rel([[px, py]])[0];
+  hop(t26('photos') - .05, t26('photos') + 1.05, C.view(1.08)); hold(t26('photos') + 1.05, t27('notice') - .1, C.view(1.08), .95);
+  // the axes, drawn as two ink arrows on the paper (unnamed: the voice names the neighbourhoods, not the axes)
+  put('ax1', 'path', 'An ink axis on the paper.', C.st, { points: C.rel([[60, 222], [330, 340]]), color: P_.ink, beads: 0, dash: 400 }); key('ax1', 'draw', 0, 0); ramp('ax1', 'draw', t26('photos'), .8, 0, 1, 'eout');
+  put('ax2', 'path', 'An ink axis on the paper.', C.st, { points: C.rel([[330, 340], [640, 212]]), color: P_.ink, beads: 0, dash: 400 }); key('ax2', 'draw', 0, 0); ramp('ax2', 'draw', t26('photos') + .2, .8, 0, 1, 'eout');
+  put('map', 'cluster', 'The map of meaning: photos as pins, a teal neighbourhood and a coral one; a teal crystal for the search.', C.st, { seed: 9, near: 6, query: off([276, 250]), groups: [{ col: P_.teal, n: 12, at: off([240, 268]), spread: 80, h: [60, 140] }, { col: P_.coral, n: 7, at: off([455, 250]), spread: 56, h: [100, 175] }] }, { a: 0 });
+  key('map', 'query', 0, 0); key('map', 'links', 0, 0); key('map', 'pick', 0, 0); grow('map', t26('land') - .3, { dur: .8 });
+  tag('l-space', 'similarity space', S(360, 322), t26('next'), { px: 14 });
+  tag('l-tokyo', 'rainy neon Tokyo', S(120, 300), t26('tokyo'), { px: 15, color: P_.tealDeep });
+  tag('l-pastel', 'pastel watercolours', S(545, 300), t26('pastel'), { px: 15, color: P_.coralDeep });
+  // "we convert their search phrase into coordinates on the exact same map": the crystal; the phrase over it
   ramp('map', 'query', t26('convert'), .6, 0, 1, 'eout');
-  label('l-query', 'moody rainy anime city', C.W(-150, -300), t26('moody'), { px: 22, along: 'stand', y: 0, color: P_.ink });
+  tag('l-query', '"moody rainy anime city"', S(285, 78), t26('moody'), { px: 14 });
   // "Which twenty images are geographically closest": lines to the nearest; "pulls back the exact aesthetic": they glow
-  ramp('map', 'links', t26('which'), 1.2, 0, 1, 'eout');
-  ramp('map', 'pick', t26('pulls'), .5, 0, 1);
-  status('hud-near', '20 CLOSEST · MILLISECONDS', t26('milliseconds'), t27('notice') + .6, { color: P_.teal, ink: '#f7f3ea' });
+  ramp('map', 'links', t26('which'), 1.2, 0, 1, 'eout'); ramp('map', 'pick', t26('pulls'), .5, 0, 1);
+  status('hud-near', '20 CLOSEST · MILLISECONDS', t26('milliseconds'), t27('notice') + .5, { color: P_.teal, ink: '#f7f3ea' });
 
-  // ═════════ scene 27 · beside Postgres, not instead (station topk, panel 04) ═════════
-  const D = at('topk'), V4 = D.W(-200, -20), PG4 = D.W(220, -60), RES = D.W(240, 210), PH4 = D.W(-500, 180);
-  const VD = fit(D.st, [...box(V4, 80, 80, 150), ...box(PG4, 90, 75, 150), ...box(RES, 160, 60, 20), ...box(PH4, 85, 45, 300, 1), ...ends('Vector DB', D.W(-200, 120), PX), ...ends('PostgreSQL', D.W(360, 120), PX), D.W(480, -200), ...ends('20 closest photo IDs', D.W(0, -230), 20)], { pad: .05 }).orbit;
-  go(t27('notice') - .1, t27('notice') + .9, VD); hold(t27('notice') + .9, END - .9, VD, .96);
-  put('v4', 'vectordb', 'The Vector Database.', V4, {}, { rot: Math.PI / 4 }); key('v4', 'rise', 0, 0); ramp('v4', 'rise', t27('notice'), .8, 0, 1, 'linear');
-  put('pg4', 'postgres', 'PostgreSQL.', PG4, {}); key('pg4', 'rise', 0, 0); ramp('pg4', 'rise', t27('notice') + .2, .8, 0, 1, 'linear');
-  label('l-v4', 'Vector DB', D.W(-200, 120), t27('vector') - .1, { px: PX });
-  label('l-pg4', 'PostgreSQL', D.W(360, 120), t27('postgres'), { px: PX });
+  // ═════════ scene 27 · beside Postgres, not instead (panel 04) ═════════
+  const D = panel('topk', 345), U = D.R;
+  hop(t27('notice') - .1, t27('notice') + 1.0, D.view(1.08)); hold(t27('notice') + 1.0, END - 1.0, D.view(1.08), .95);
+  put('crowd4', 'crowd', 'Users: big ink figures at the top left.', U(70, 100), { kind: 'people', n: 34, rx: 110, rz: 110, seed: 91, scale: 2.2 }); key('crowd4', 'count', 0, 0); ramp('crowd4', 'count', t27('notice'), .8, 0, 1, 'eout'); run('crowd4', 'walk', 0, END, .5);
+  tag('l-u4', '50K Users', U(120, 172), t27('notice') + .5);
+  put('srv4', 'server', 'API Server: a small porcelain block.', U(240, 145), {}, { a: 0, sc: .3, rot: Math.PI / 2 }); grow('srv4', t27('notice') + .3, { sc: .3 });
+  [[[160, 80], [210, 105], [232, 128]], [[160, 115], [205, 128], [228, 138]]].forEach((pts, k) => { path(`in${k}`, 'Searches from the users to the server.', D, pts, { col: P_.coralSoft, bead: P_.teal, beads: 1, r: 7 }); flowOn(`in${k}`, t27('notice') + .6 + k * .1, END, .5); });
+  // "A Vector Database does not replace Postgres": the two stand side by side
+  put('v4', 'vectordb', 'The Vector Database.', U(475, 130), {}, { rot: Math.PI / 4, sc: .72 }); key('v4', 'rise', 0, 0); ramp('v4', 'rise', t27('notice'), .8, 0, 1, 'linear');
+  put('pg4', 'postgres', 'PostgreSQL: the metadata.', U(565, 205), { small: false }, { sc: .62 }); key('pg4', 'rise', 0, 0); ramp('pg4', 'rise', t27('notice') + .2, .8, 0, 1, 'linear');
+  label('l-v4', 'Vector DB', U(440, 170), t27('vector') - .1, { px: 14 });
+  tag('l-pg4a', 'Postgres', U(565, 245), t27('postgres')); tag('l-pg4b', 'Metadata', U(565, 263), t27('postgres') + .2);
   // "Postgres holds the source of truth: who owns the photo, how many likes it has, whether it's public"
-  label('l-truth', 'source of truth', D.W(250, -260), t27('source'), { px: 22, along: 'stand', y: 40, face: 'strong' });
-  [['owner', 'owns'], ['likes', 'likes'], ['public', 'public']].forEach(([s, w], k) => label(`row${k}`, s, D.W(380, -110 + k * 38), t27(w), { px: 20, align: 'left' }));
-  // "a specialized search engine sitting beside it": a search runs the loop: phone → vector DB → the closest IDs →
-  // Postgres → the matching photos → back to the phone
-  put('ph4', 'phone', 'The VibeLens phone standing: the search came from here.', PH4, { screen: 'home', stand: true }, { rot: 1.0, a: 0 }); grow('ph4', t27('notice') + .3);
-  track('t1', 'A teal floor track from the phone to the vector database.', D, [[-430, 120], [-290, 50]]); ramp('t1', 'draw', t27('specialized') - .3, .4, 0, 1, 'eout');
-  track('t2', 'A teal floor track: the closest IDs to Postgres.', D, [[-90, -110], [120, -150]]); ramp('t2', 'draw', t27('search'), .4, 0, 1, 'eout');
-  label('l-ids', '20 closest photo IDs', D.W(0, -230), t27('search') + .2, { px: 20, color: P_.tealDeep });
-  track('t3', 'A teal floor track from Postgres to the matching photos.', D, [[260, 60], [250, 140]]); ramp('t3', 'draw', t27('beside'), .4, 0, 1, 'eout');
-  for (let k = 0; k < 3; k++) { put(`res${k}`, 'photocard', 'A matching photo: rainy, neon.', D.W(150 + k * 95, 210 + k * 18), { photo: k === 1 ? 'vibelens-home-photo' : 'vibelens-portrait', w: 84, d: 64 }, { a: 0, rot: -.1 }); key(`res${k}`, 'in', 0, 0); key(`res${k}`, 'noir', 0, 1); show(`res${k}`, t27('built')); ramp(`res${k}`, 'in', t27('built') + k * .15, .35, 0, 1, 'eout'); ramp(`res${k}`, 'glow', t27('similarity') + k * .12, .3, 0, .8); }
-  bead('b1', P_.teal, PH4); send('b1', [D.W(-430, 120), D.W(-270, 40)], t27('specialized'), .7);
+  tag('l-truth', 'source of truth', U(585, 70), t27('source'), { px: 14, face: 'strong' });
+  [['owner', 'owns'], ['likes', 'likes'], ['public', 'public']].forEach(([s, w], k) => tag(`row${k}`, s, U(585, 92 + k * 18), t27(w), { px: 12 }));
+  // "a specialized search engine sitting beside it": the loop: server → vector DB → Postgres → the matching photos → phone
+  put('ph4', 'phone', 'The VibeLens phone.', U(100, 300), { screen: 'home', stand: true }, { rot: .9, a: 0, sc: .42 }); grow('ph4', t27('notice') + .4, { sc: .42 });
+  tag('l-ph4', 'VibeLens Phone', U(110, 335), t27('notice') + .7);
+  put('frame', 'block', 'A porcelain frame holding the matching photos.', U(350, 248), { w: 190, h: 10, d: 80, r: 10 }, { a: 0, rot: -Math.PI / 4 + .15 }); grow('frame', t27('specialized'));
+  for (let k = 0; k < 3; k++) { put(`res${k}`, 'photocard', 'A matching photo: rainy, neon.', U(305 + k * 45, 270 - k * 22), { photo: k === 1 ? 'vibelens-home-photo' : 'vibelens-portrait', w: 50, d: 64 }, { a: 0, y: 10, rot: -Math.PI / 4 + .15 }); key(`res${k}`, 'in', 0, 0); key(`res${k}`, 'noir', 0, 1); show(`res${k}`, t27('built')); ramp(`res${k}`, 'in', t27('built') + k * .15, .35, 0, 1, 'eout'); ramp(`res${k}`, 'glow', t27('similarity') + k * .12, .3, 0, .8); }
+  track('t1', 'A teal arrow: the search to the vector database, the closest IDs back.', D, [[262, 150], [330, 110], [430, 100]], { w: 22 }); ramp('t1', 'draw', t27('specialized') - .3, .5, 0, 1, 'eout');
+  label('l-ids', 'Top-K IDs', U(345, 92), t27('search'), { px: 13, along: 'z' });
+  track('t2', 'A teal arrow: the IDs on to Postgres.', D, [[520, 140], [555, 165]], { w: 18 }); ramp('t2', 'draw', t27('sitting'), .4, 0, 1, 'eout');
+  track('t3', 'A teal arrow: matches with image data back down.', D, [[560, 265], [455, 310]], { w: 22 }); ramp('t3', 'draw', t27('beside'), .4, 0, 1, 'eout');
+  label('l-match', 'Matches with image data', U(500, 320), t27('beside') + .2, { px: 12, along: 'z' });
+  track('t4', 'A teal arrow: the photos back to the phone.', D, [[380, 335], [175, 335]], { w: 24 }); ramp('t4', 'draw', t27('built'), .5, 0, 1, 'eout');
+  bead('b1', P_.teal, U(262, 150), { r: 10 }); send('b1', [U(262, 150), U(330, 110), U(430, 100)], t27('specialized'), .8);
   ramp('v4', 'scan', t27('engine'), .8, 0, 1);
-  bead('b2', P_.teal, V4); send('b2', [D.W(-90, -110), D.W(120, -150)], t27('sitting'), .8);
+  bead('b2', P_.teal, U(520, 140), { r: 9 }); send('b2', [U(520, 140), U(555, 165)], t27('sitting'), .5);
   ramp('pg4', 'glow', t27('beside') - .1, .3, 0, .7);
-  bead('b3', P_.teal, PG4); send('b3', [D.W(260, 60), D.W(250, 150)], t27('built') - .2, .6);
-  status('hud-match', '50K USERS · 20 CLOSEST', t27('ai'), END - .3, { color: P_.teal, ink: '#f7f3ea' });
-  go(END - .9, END, iso(station('ceiling'), 0, 0, 1000));
+  bead('b3', P_.teal, U(560, 265), { r: 10 }); send('b3', [U(560, 265), U(455, 310)], t27('beside') + .2, .6);
+  status('hud-match', '50K USERS · TOP-K MATCH', t27('ai'), END - .3, { color: P_.teal, ink: '#f7f3ea' });
+  hop(END - 1.0, END, iso(station('ceiling'), 0, 0, ENTRY_O));
   settle();
-  return 'Vector: keyword fails, the prism, the map of meaning, beside Postgres (ref flow-ch05, plan v2).';
+  return 'Vector on the creator\'s chapter 05 panels, laid out on their own pixels and framed as they are.';
 }
