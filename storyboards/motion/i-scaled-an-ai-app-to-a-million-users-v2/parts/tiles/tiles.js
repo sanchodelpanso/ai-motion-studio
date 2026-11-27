@@ -1,7 +1,7 @@
 // The roadmap's tiles (the roadmap picture): hundreds of porcelain keycaps in rings round an empty middle, a line icon
 // on each (cloud, gear, database, container, shield, lock, bolt, key, network…), mostly grey ink, some coral, some
 // teal; thin lines run in from the inner rings to the middle (where the one thing you meant to build lies). p.rings,
-// p.inner (mm, the empty middle's radius), p.seed. in (0 → 1) the rings land from the outside in; pull (0 → 1) the
+// p.inner (mm, the empty middle's radius), p.seed, p.turn (0 → 1: how far each cap turns to follow its ring). in (0 → 1) the rings land from the outside in; pull (0 → 1) the
 // lines run in to the middle; fade (0 → 1) the tiles sink away.
 const TILE_ICONS = ['cloud', 'gear', 'db', 'crate', 'shield', 'lock', 'bolt', 'key', 'nodes', 'server', 'chart', 'branch', 'cube', 'globe', 'layers', 'clock', 'code', 'terminal', 'mail', 'eye', 'bell', 'plug', 'upload', 'queue', 'search', 'gauge'];
 function atlas() {
@@ -12,23 +12,23 @@ function atlas() {
   });
 }
 function build(p) {
-  const rings = Number(p.rings) || 7, inner = Number(p.inner) || 150, ts = 44, gap = 12, rnd = rng(Number(p.seed) || 11), o = new THREE.Group();
-  const A = atlas(), geo = shared('tileGeo', () => sweepGeo(rrectPts(ts, ts, 7, 6), __profile(10, 3, 1.6, 4), { edges: false }));
+  const rings = Number(p.rings) || 7, inner = Number(p.inner) || 150, ts = 44, gap = 10, turn = p.turn ?? .45, rnd = rng(Number(p.seed) || 11), o = new THREE.Group();
+  const A = atlas(), geo = shared('tileGeo2', () => sweepGeo(rrectPts(ts, ts, 7, 6), __profile(13, 3.4, 1.6, 4), { edges: false }));
   const ringsOut = [], lines = [];
   for (let r = 0; r < rings; r++) {
     const rad = inner + ts * .7 + r * (ts + gap), n = Math.floor(2 * Math.PI * rad / (ts + gap)), grp = new THREE.Group(); grp.name = `tiles-ring-${r + 1}`;
     const im = new THREE.InstancedMesh(geo, mat(P.clay), n); const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S1 = new THREE.Vector3(1, 1, 1);
     const pos = [], uv = [], idx = [], segs = [];
     for (let i = 0; i < n; i++) {
-      const a = (i + (r % 2) * .5) / n * Math.PI * 2, x = Math.cos(a) * rad, z = Math.sin(a) * rad, ry = -a + Math.PI / 2;
+      const a = (i + (r % 2) * .5) / n * Math.PI * 2, x = Math.cos(a) * rad, z = Math.sin(a) * rad, tang = ((-a + Math.PI / 2) % (Math.PI / 2) + Math.PI / 2) % (Math.PI / 2), ry = (tang > Math.PI / 4 ? tang - Math.PI / 2 : tang) * Number(turn);
       Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry); M.compose(new THREE.Vector3(x, 0, z), Q, S1); im.setMatrixAt(i, M);
       const ic = Math.floor(rnd() * A.cols), tint = rnd() < .14 ? 1 : rnd() < .1 ? 2 : 0;
       const hs = ts * .38, cs = Math.cos(ry), sn = Math.sin(ry), base = pos.length / 3;
-      for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const lx = u * hs, lz = v * hs; pos.push(x + lx * cs + lz * sn, 10.2, z - lx * sn + lz * cs); uv.push((ic + (u + 1) / 2) / A.cols, 1 - (tint + (v + 1) / 2) / 3); }
+      for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const lx = u * hs, lz = v * hs; pos.push(x + lx * cs + lz * sn, 13.2, z - lx * sn + lz * cs); uv.push((ic + (u + 1) / 2) / A.cols, 1 - (tint + (v + 1) / 2) / 3); }
       idx.push(base, base + 2, base + 1, base, base + 3, base + 2);
       // the drawn edge round its top
-      const ring2 = rrectPts(ts - 4.4, ts - 4.4, 5, 3); for (let j = 0; j < ring2.length; j++) { const [ax, az] = ring2[j], [bx, bz] = ring2[(j + 1) % ring2.length]; segs.push(x + ax * cs + az * sn, 9.6, z - ax * sn + az * cs, x + bx * cs + bz * sn, 9.6, z - bx * sn + bz * cs); }
-      if (r < 2 && rnd() < .55) lines.push({ x, z, a, coral: rnd() < .3 });
+      const ring2 = rrectPts(ts - 4.4, ts - 4.4, 5, 3); for (let j = 0; j < ring2.length; j++) { const [ax, az] = ring2[j], [bx, bz] = ring2[(j + 1) % ring2.length]; segs.push(x + ax * cs + az * sn, 12.6, z - ax * sn + az * cs, x + bx * cs + bz * sn, 12.6, z - bx * sn + bz * cs); }
+      if (r < 2 && rnd() < .8) lines.push({ x, z, a, coral: rnd() < .3 });
     }
     im.castShadow = true; im.receiveShadow = true; grp.add(im);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();

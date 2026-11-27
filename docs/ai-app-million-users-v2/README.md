@@ -78,7 +78,37 @@ Each part's channels (glow, pass, deny, count, draw, flow, …) are in its `part
 
 - Objects tab → Studio: every component on its own, its channels on the rig, poses where it has them.
 - The take `objects@sheet` lays them out as the sheets do, one sheet a second: 0.5 sheet 01, 1.5 sheet 02, 2.5 sheet 03,
-  3.5 the scene pictures' things, 4.5 the roadmap field from above. It plays on no scene.
+  3.5 the scene pictures' things, 4.5 the roadmap field. It plays on no scene.
+- The sheets are laid out on the refs' own grid and zoom (`sheet.mjs`: their 1376 px are 2200 mm; names 430 px apart
+  across and 210 px down), each with its header card and PART tag, so a render sits beside its ref piece for piece.
+  Where a ref draws a piece bigger than the others on its sheet, the placement scales it (`sc`), not the part.
+  The roadmap field is seen as its picture is: straight on, 57° down, in perspective, the search bar floating over it.
+
+## Second pass (2026-11-27): matched to the refs
+
+Every piece compared beside its ref crop (solo close-ups and whole sheets) and changed where it differed:
+
+- Sheet 01: the gauge a deep puck, a thick rim round a recessed dial, bold "5/hr"; the 429 shield frosted coral glass lit
+  from inside, coral edges instead of ink, pale cut digits; padlock and gear pale; Postgres rings plain teal and coral;
+  the bucket's sheet big and facing out, its bail hanging lower; tokens smaller and spread, printed request / bot; floor
+  tracks wider, `heads: 'both'` for the coral one, laid out as the sheet's five arrows; the phone thicker, its screen
+  inset in a cream bezel and unlit (a display), the selfie with viewfinder corners and raised Anime · Pixel · Cyberpunk
+  buttons (`phone-filter-1…3`).
+- Sheet 02: the queue a moulded tray (one rim round a sunk floor), its cards leaning back so their faces catch the light;
+  Redis a thicker module, its marks printed, the note bigger with its far corner curling up; the CDN dome with six great
+  circles and three parallels on a stepped base; the embedding prism pale blue glass, its numbers a 3 × 4 matrix facing
+  +z; the vector DB with a flat face to +z (turn it π/4 to face the camera) and a hair of porcelain between its bands;
+  cluster pins taller, the query crystal floating; scale cubes with bold raised digits; status coins thicker, their
+  symbols rimmed.
+- Sheet 03: laptops with cream bezels (thin parts drawn by their silhouettes only); the container stubby (165 long),
+  its corrugation drawn as fine lines, castings at its corners, banded doors; Kubernetes' buttresses out toward the
+  corners, a grey-teal wheel; the cloud two tiers (a base with CLOUD on its sides, a deck with clusters on it); the
+  slabs' charts raised off the screen (rounded bars) and their names big on the back rim; the pipeline's check plates
+  flat on round feet.
+- Scene pieces: people stick figures standing apart (a jittered lattice), bots chunky clay robots (no ink: it clogs them
+  at crowd size); the security gate's pills big across its opening, at its front; the title card's `face` (`numeral`
+  for the condensed heads) and `anchor: 'left'`; the pill and the search bar can stand facing the camera (`stand`,
+  `tilt`) as header tags and floating bars; tiles thicker, turned only part of the way to their rings (`turn`).
 
 ## Commands
 
@@ -87,7 +117,8 @@ Each part's channels (glow, pass, deny, count, draw, flow, …) are in its `part
 - `parts [type…] [--force]` writes each `part.json` from `scripts/ai-app-v2/types.mjs` (new ones only; after that the
   board owns them).
 - `sheet` writes `objects@sheet` from the types' `on` places (`scripts/ai-app-v2/sheet.mjs`).
-- `solo <type> [params] [ortho] [channels]` draws one object close up, isometric (a scratch take, removed after).
+- `solo <type> [params] [ortho] [channels]` draws one object close up, isometric (a scratch take, removed after;
+  `ROT=rad` turns it).
 - `frames <take> t…` draws moments into `renders/ai-app-v2/<take>/`.
 
 ## Things learned building it
@@ -100,3 +131,9 @@ Each part's channels (glow, pass, deny, count, draw, flow, …) are in its `part
   bevel's inset, and every wall came out inside-out. The winding follows from the outline running clockwise.
 - Small raised letters drown in the ink pass: `emboss` is ink-free (`o.ink` to ink it), and the cloud draws a thin rim
   round each letter with `writeOutline` instead.
+- Thin parts (a laptop's lid, door rods, crowds of small figures) clog into black at sheet size: their drawn edges and
+  the ink pass's creases stack up within a few pixels. Draw them by silhouette only (`edges: false`, `noInk`).
+- A sharp turn in a mitred strip throws a spike; a chart line is better built from rounded bars whose round ends
+  overlap at the turns.
+- A face that points away from the key (a phone standing turned to +x) falls into shade; a screen is a print that is
+  unlit (`lit: false`), as a display is.

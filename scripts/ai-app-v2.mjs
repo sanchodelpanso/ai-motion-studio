@@ -7,7 +7,7 @@
 //   node --import tsx scripts/ai-app-v2.mjs sheet                     the review take objects@sheet: every object laid
 //                                                                     out as the creator's sheets, one sheet a second
 //   node --import tsx scripts/ai-app-v2.mjs solo <type> [params] [ortho] [channels]   one object close up, isometric
-//                                                                     (a scratch take solo@test, removed after)
+//                                                                     (a scratch take solo@test, removed after; ROT=rad turns it)
 //   node --import tsx scripts/ai-app-v2.mjs frames <take> [t…]        draw moments → renders/ai-app-v2/<take>/
 //
 // part.json is written once and then belongs to the board (the app's Objects tab edits it); the code is the part's .js.
@@ -73,7 +73,7 @@ else if (cmd === 'solo') {
   const params = pj ? JSON.parse(pj) : {}, o = Number(oz) || Math.max(...(def.size ?? [200, 200])) * 1.6, chans = cj ? JSON.parse(cj) : {};
   const clips = [{ id: 'camera-orbit', target: 'camera', verb: 'keys', channel: 'orbit', keys: [[0, [0, o * .18, 0, 45, 35.264, 4000, 20, o]], [1, [0, o * .18, 0, 45, 35.264, 4000, 20, o]]], start: { at: 0 }, length: 1, by: 'hand', moment: 'at-0' }];
   for (const [c, v] of Object.entries(chans)) clips.push({ id: `it-${c}`, target: 'it', verb: 'keys', channel: c, keys: [[0, v], [1, v]], start: { at: 0 }, length: 1, by: 'hand', moment: 'at-0' });
-  writeTake('solo@test', { scene: 'roadmap-wall', length: 1, dim: '3d', transition: { kind: 'cut', length: 0 }, instances: [{ id: 'camera', type: 'camera', about: 'close, isometric', params: { orbit: clips[0].keys[0][1] }, at: { x: 0, y: 0, z: 0, a: 1 } }, { id: 'it', type, about: type, params, at: { x: 0, y: 0, z: 0, a: 1, rot: 0, rx: 0, rz: 0, sc: 1 } }], clips }, false);
+  writeTake('solo@test', { scene: 'roadmap-wall', length: 1, dim: '3d', transition: { kind: 'cut', length: 0 }, instances: [{ id: 'camera', type: 'camera', about: 'close, isometric', params: { orbit: clips[0].keys[0][1] }, at: { x: 0, y: 0, z: 0, a: 1 } }, { id: 'it', type, about: type, params, at: { x: 0, y: 0, z: 0, a: 1, rot: Number(process.env.ROT ?? 0), rx: 0, rz: 0, sc: 1 } }], clips }, false);
   await frames('solo@test', [.5]);
   dropTake('solo@test');
 }

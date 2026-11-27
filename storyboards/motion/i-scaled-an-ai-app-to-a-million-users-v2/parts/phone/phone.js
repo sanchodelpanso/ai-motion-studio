@@ -5,7 +5,7 @@
 // Channels: progress (the bar, 0 → 1), filter (the chip picked, 0 none → 3), error (it fails: 0 → 1, coral glow),
 // photo (the picture comes in, 0 → 1), glow (the screen lights).
 function screenDraw(c, W, H, st, p) {
-  const ln = .9, r = W * .12;
+  const ln = .9, r = W * .1;
   c.save(); c.beginPath(); c.roundRect(0, 0, W, H, r); c.clip();
   const err = st.err, scr = st.screen;
   c.fillStyle = scr === 'off' ? '#3c3f40' : P.screen; c.fillRect(0, 0, W, H);
@@ -37,9 +37,9 @@ function screenDraw(c, W, H, st, p) {
       }
       c.restore(); c.strokeStyle = P.line; c.lineWidth = ln; c.beginPath(); c.roundRect(fx, fy, fw, fh, 4); c.stroke();
     } else if (scr === 'selfie') {
-      write(c, 'VibeLens', W / 2, H * .12, W * .085, { align: 'center', col: P.ink });
-      const fx = W * .12, fy = H * .19, fw = W * .76, fh = H * .46;
-      c.save(); c.beginPath(); c.roundRect(fx, fy, fw, fh, 6); c.clip();
+      write(c, 'VibeLens', W / 2, H * .115, W * .1, { align: 'center', col: P.ink });
+      const fx = W * .2, fy = H * .19, fw = W * .6, fh = H * .4;
+      c.save(); c.beginPath(); c.roundRect(fx, fy, fw, fh, 5); c.clip();
       const g = c.createLinearGradient(0, fy, 0, fy + fh); g.addColorStop(0, '#f2d3c8'); g.addColorStop(1, '#e9c1b3'); c.fillStyle = g; c.fillRect(fx, fy, fw, fh);
       const img = DS.asset(String(p.portrait || ''));
       if (img) { c.globalAlpha = .2 + .8 * st.photo; const s = Math.max(fw / img.w, fh / img.h); c.drawImage(img.img, fx + (fw - img.w * s) / 2, fy + (fh - img.h * s) / 2, img.w * s, img.h * s); c.globalAlpha = 1; }
@@ -48,17 +48,12 @@ function screenDraw(c, W, H, st, p) {
         const cx = fx + fw / 2; c.fillStyle = '#7a5a46'; c.beginPath(); c.ellipse(cx, fy + fh * .42, fw * .3, fh * .36, 0, Math.PI, 0); c.lineTo(cx + fw * .3, fy + fh * .78); c.lineTo(cx - fw * .3, fy + fh * .78); c.fill();
         c.fillStyle = '#f1d6c4'; c.beginPath(); c.ellipse(cx, fy + fh * .45, fw * .19, fh * .22, 0, 0, 7); c.fill();
         c.fillStyle = P.teal; c.beginPath(); c.ellipse(cx, fy + fh * 1.02, fw * .38, fh * .3, 0, Math.PI, 0); c.fill();
-        c.strokeStyle = '#5b463a'; c.lineWidth = .8; c.beginPath(); c.arc(cx - fw * .07, fy + fh * .44, 1.6, 0, 7); c.arc(cx + fw * .07, fy + fh * .44, 1.6, 0, 7); c.stroke(); c.beginPath(); c.arc(cx, fy + fh * .51, fw * .06, .2, Math.PI - .2); c.stroke();
       }
-      c.restore(); c.strokeStyle = P.line; c.lineWidth = ln * 1.2; c.beginPath(); c.roundRect(fx, fy, fw, fh, 6); c.stroke();
-      // the filters: Anime, Pixel, Cyberpunk
-      const chips = Array.isArray(p.styles) && p.styles.length === 3 ? p.styles : ['Anime', 'Pixel', 'Cyberpunk'], cols = [P.tealSoft, '#f0dc9c', P.coralSoft], deep = [P.teal, P.mustard, P.coral];
-      const rows = [[W * .3, H * .72], [W * .7, H * .72], [W * .5, H * .79]];
-      chips.forEach((t, i) => {
-        const on = Math.round(st.filter) === i + 1, cw = Math.min(W * .5, textW(t, W * .042) + W * .14), [x, y] = rows[i];
-        c.fillStyle = on ? deep[i] : cols[i]; c.strokeStyle = P.line; c.lineWidth = ln; c.beginPath(); c.roundRect(x - cw / 2, y - H * .025, cw, H * .05, 4); c.fill(); c.stroke();
-        write(c, t, x, y, W * .042, { align: 'center', col: on ? '#fbf8f0' : P.ink });
-      });
+      c.restore(); c.strokeStyle = P.line; c.lineWidth = ln * 1.1; c.beginPath(); c.roundRect(fx, fy, fw, fh, 5); c.stroke();
+      // the viewfinder's corners round it
+      const m = W * .05, L = W * .1, x0 = fx - m, y0 = fy - m, x1 = fx + fw + m, y1 = fy + fh + m; c.lineWidth = 1.3; c.strokeStyle = P.line; c.beginPath();
+      for (const [x, y, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) { c.moveTo(x, y + sy * L); c.lineTo(x, y); c.lineTo(x + sx * L, y); }
+      c.stroke();
     }
     // it fails: the screen floods coral, "Error"
     if (err > 0) {
@@ -70,11 +65,21 @@ function screenDraw(c, W, H, st, p) {
   c.strokeStyle = P.line; c.lineWidth = ln * 1.3; c.beginPath(); c.roundRect(.5, .5, W - 1, H - 1, r); c.stroke();
 }
 function build(p) {
-  const w = Number(p.w) || 150, d = Number(p.d) || 300, t = 13, o = new THREE.Group(), body = new THREE.Group(); body.name = 'phone-body';
+  const w = Number(p.w) || 150, d = Number(p.d) || 300, t = 17, o = new THREE.Group(), body = new THREE.Group(); body.name = 'phone-body';
   const shell = named(slab(w, t, d, mat(P.clay, { own: true }), { r: w * .17, b: 4.5, bb: 3.5 }), 'phone-shell'); body.add(shell);
   const k = { st: null, screen: null, glow: null, pool: null };
-  const scr = named(decal(w - 9, d - 9, (c, W, H, st) => screenDraw(c, W, H, st, p), { y: t - .05, ppu: 7, state: { screen: String(p.screen || 'home'), progress: .62, filter: 0, err: 0, photo: 1, ready: '' } }), 'phone-screen');
+  const scr = named(decal(w - 17, d - 19, (c, W, H, st) => screenDraw(c, W, H, st, p), { y: t - .05, ppu: 7, lit: false, state: { screen: String(p.screen || 'home'), progress: .62, filter: 0, err: 0, photo: 1, ready: '' } }), 'phone-screen');
   body.add(scr); k.screen = scr;
+  if (String(p.screen) === 'selfie') {
+    const W = w - 17, H = d - 19, chips = Array.isArray(p.styles) && p.styles.length === 3 ? p.styles : ['Anime', 'Pixel', 'Cyberpunk'];
+    const cols = ['#86aaa4', '#efd287', '#ef9f88'], deep = [P.teal, P.mustard, P.coral], rows = [[W * .3, H * .7], [W * .7, H * .7], [W * .5, H * .8]];
+    k.chips = chips.map((tx, i) => {
+      const px = W * .052, cw = Math.max(W * .34, textW(tx, px) + W * .12), chH = H * .075, [x, y] = rows[i], g = new THREE.Group(); g.name = `phone-filter-${i + 1}`;
+      const m = mat(cols[i], { own: true }); g.add(slab(cw, 6, chH, m, { r: chH * .28, b: 2, bb: 1 }));
+      const lab = decal(cw - 4, chH - 3, (c, Wd, Hd) => write(c, tx, Wd / 2, Hd / 2, px, { align: 'center', col: P.ink }), { y: 6, ppu: 10 }); g.add(lab);
+      g.position.set(x - W / 2, t, y - H / 2); body.add(g); return { g, m, base: new THREE.Color(cols[i]), deep: new THREE.Color(deep[i]) };
+    });
+  }
   // the side keys (+x) and the port and speaker at its foot (+z)
   for (const [z, l] of [[-d * .2, 38], [-d * .02, 22]]) { const b = slab(3.4, 4.6, l, mat(P.clayDeep), { r: 1.5, b: 1.2, bb: .8, edges: 'top' }); b.position.set(w / 2 - .4, t * .5 - 2.3, z); body.add(b); }
   const foot = decalFront(w * .58, t * .42, (c, W, H) => { c.fillStyle = P.line; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(W * .14 + i * W * .035, H / 2, .7, 0, 7); c.fill(); } c.beginPath(); c.roundRect(W * .44, H * .28, W * .12, H * .44, 1.4); c.stroke(); for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(W * .66 + i * W * .035, H / 2, .7, 0, 7); c.fill(); } }, { y: t * .29, z: d / 2 - .4 });
@@ -90,12 +95,13 @@ function build(p) {
     leg.rotation.x = .64; leg.position.set(0, 0, -d * .38); holder.add(leg);
     o.add(holder); k.pool.position.z = d * .25;
   } else o.add(body);
-  o.userData.k = k; return o;
+  k.t0 = t; o.userData.k = k; return o;
 }
 function update(o, p, ch) {
   const k = o.userData.k, err = clamp01(ch.error ?? 0), gl = clamp01(ch.glow ?? 0);
   const st = { screen: String(p.screen || 'home'), progress: Math.round(clamp01(ch.progress ?? .62) * 100) / 100, filter: Math.round(ch.filter ?? 0), err: Math.round(Math.max(err, p.screen === 'error' ? 1 : 0) * 50) / 50, photo: Math.round(clamp01(ch.photo ?? 1) * 50) / 50, ready: DS.ready([p.photo, p.portrait]) };
   redecal(k.screen, st);
+  if (k.chips) k.chips.forEach((c, i) => { const on = st.filter === i + 1; c.m.color.copy(on ? c.deep : c.base); c.g.position.y = (on ? -3 : 0) + (k.t0 ?? 17); });
   const e = Math.max(err, p.screen === 'error' ? 1 : 0);
   k.glow.material.opacity = e * .55 + gl * .2; k.glow.visible = k.glow.material.opacity > .01;
   k.pool.material.opacity = e * .45; k.pool.visible = e > .01;

@@ -39,25 +39,26 @@ function build(p) {
     const key = decalFront(54, 26, (c, W, H) => icon(c, 'key', W / 2 - H * .65, H * .5 - H * .65, H * 1.3, { col: P.line, fill: '#d2cabb', w: 1.8 }), { y: cy + R - leg / 2 - 13, z: t / 2 + .05 });
     key.name = 'gate-key'; o.add(key);
     // the peg on the right leg's outer face, and the wristband hanging from it
-    const peg = named(new THREE.Mesh(new THREE.TorusGeometry(5, 1.6, 10, 24, Math.PI * 1.3), mat(P.clayDeep)), 'gate-peg'); peg.position.set(R + 1, h * .46, t * .15); peg.rotation.set(0, Math.PI / 2, -.6); o.add(peg);
+    const peg = named(new THREE.Mesh(new THREE.TorusGeometry(5, 1.6, 10, 24, Math.PI * 1.3), mat(P.clayDeep)), 'gate-peg'); peg.position.set(R + 1, h * .5, t * .15); peg.rotation.set(0, Math.PI / 2, -.6); o.add(peg);
     const band = new THREE.Group(); band.name = 'gate-band';
-    const outer = new THREE.Mesh(new THREE.CylinderGeometry(24, 24, 17, 64, 1, true), new THREE.MeshStandardMaterial({ map: bandTexture(), roughness: .85, envMapIntensity: .3, side: THREE.FrontSide }));
-    const lining = new THREE.Mesh(new THREE.CylinderGeometry(23.2, 23.2, 16.6, 64, 1, true), mat(P.teal, { side: THREE.BackSide }));
-    band.add(outer, lining); band.rotation.set(.35, -.55, Math.PI / 2 - .25); band.position.set(R + 16, h * .46 - 24, t * .25); o.add(band); k.band = band;
+    const outer = new THREE.Mesh(new THREE.CylinderGeometry(29, 29, 20, 64, 1, true), new THREE.MeshStandardMaterial({ map: bandTexture(), roughness: .85, envMapIntensity: .3, side: THREE.FrontSide }));
+    const lining = new THREE.Mesh(new THREE.CylinderGeometry(28.1, 28.1, 19.6, 64, 1, true), mat(P.teal, { side: THREE.BackSide }));
+    band.add(outer, lining); band.rotation.set(.35, -.55, Math.PI / 2 - .25); band.position.set(R + 19, h * .5 - 28, t * .25); o.add(band); k.band = band;
   } else {
     // "Security Gate" round the top of its front
     const lab = decalFront(w, R * 1.02, (c, W, H) => {
-      const cx = W / 2, cyy = H, rad = (R + r) / 2, s = 'Security Gate', px = leg * .3, tw = textW(s, px), span = tw / rad;
-      let a = -Math.PI / 2 - span / 2; for (const ch of s) { const cw = textW(ch, px); a += cw / 2 / rad; c.save(); c.translate(cx + Math.cos(a) * rad, cyy + Math.sin(a) * rad); c.rotate(a + Math.PI / 2); write(c, ch, 0, 0, px, { align: 'center', col: P.ink }); c.restore(); a += cw / 2 / rad; }
+      const cx = W / 2, cyy = H, rad = (R + r) / 2, s = 'Security Gate', px = leg * .34, tw = textW(s, px, { face: 'label' }), span = tw / rad;
+      let a = -Math.PI / 2 - span / 2; for (const ch of s) { const cw = textW(ch, px, { face: 'label' }); a += cw / 2 / rad; c.save(); c.translate(cx + Math.cos(a) * rad, cyy + Math.sin(a) * rad); c.rotate(a + Math.PI / 2); write(c, ch, 0, 0, px, { align: 'center', col: P.ink, face: 'label' }); c.restore(); a += cw / 2 / rad; }
     }, { y: cy, z: t / 2 + .05 });
     lab.name = 'gate-title'; o.add(lab);
     // three pills across the opening: Auth (a key), Authz (a shield), 5/hr (a clock)
-    const pw = r * 1.45, ph = 30, names = [['Auth', 'key'], ['Authz', 'shield'], ['5/hr', 'clock']];
+    // stacked down the opening from just under its crown, standing a little proud of the arch's front
+    const pw = r * 1.86, ph = Math.min(r * .74, (cy + r * .55) / 3.25), gap = ph * .1, pt = 20, names = [['Auth', 'key'], ['Authz', 'shield'], ['5/hr', 'clock']];
     names.forEach(([s, ic], i) => {
       const g = new THREE.Group(); g.name = `gate-pill-${i + 1}`;
-      const m = mat(P.clay, { own: true }), pl = plate([[-pw / 2, 0], [pw / 2, 0], [pw / 2, ph], [-pw / 2, ph]], 16, m, { r: ph / 2 - .5, b: 4 }); g.add(pl);
-      const face = decalFront(pw - 8, ph - 6, (c, W, H) => { icon(c, ic, W * .1, H * .12, H * .76, { col: P.line, w: 1.6 }); write(c, s, W * .3, H / 2, H * .36, { col: P.ink }); }, { y: 3, z: 8.05 });
-      g.add(face); g.position.set(0, cy - r * .15 - i * (ph + 14), 0); o.add(g); k.pills.push(m);
+      const m = mat(P.clay, { own: true }), pl = plate([[-pw / 2, 0], [pw / 2, 0], [pw / 2, ph], [-pw / 2, ph]], pt, m, { r: ph / 2 - .5, b: 4.5 }); g.add(pl);
+      const face = decalFront(pw - 10, ph - 8, (c, W, H) => { icon(c, ic, W * .07, H * .2, H * .6, { col: P.line, w: 1.5 }); write(c, s, W * .3, H / 2, H * .34, { col: P.ink, face: 'label' }); }, { y: 4, z: pt / 2 + .06 });
+      g.add(face); g.position.set(0, cy + r * .5 - ph - i * (ph + gap), t / 2 - pt / 2 + 6); o.add(g); k.pills.push(m);
     });
   }
   o.userData.k = k; return o;

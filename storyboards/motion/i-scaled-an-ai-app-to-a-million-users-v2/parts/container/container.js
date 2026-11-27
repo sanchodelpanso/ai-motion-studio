@@ -1,32 +1,37 @@
-// Docker Image (sheet 03): a shipping container in porcelain, long along z, its sides and roof ribbed, corner posts,
-// two teal doors on its front end (+z) and the whale on its right side (+x). open (0 → 1) the doors swing open; glow
-// (0 → 1) it lights from inside.
+// Docker Image (sheet 03): a stubby porcelain shipping container, long along z, its corrugation drawn as fine lines up
+// its sides and across its roof, corner posts with castings, two doors on its front end (+z) banded teal with lock
+// rods, the whale on its right side (+x). open (0 → 1) the doors swing open; glow (0 → 1) it lights from inside.
 function build(p) {
-  const L = Number(p.L) || 230, H = 108, W = 108, o = new THREE.Group(), body = new THREE.Group(); body.name = 'container-body';
+  const L = Number(p.L) || 165, H = 108, W = 118, o = new THREE.Group(), body = new THREE.Group(); body.name = 'container-body';
   const m = mat(P.clay, { own: true });
-  const box = slab(W - 8, H - 8, L - 8, m, { r: 3, b: 3, bb: 2 }); box.position.y = 4; body.add(box);
-  // ribs down both long sides and across the roof
-  const ribM = mat(P.clay), n = Math.floor((L - 34) / 16);
-  for (let i = 0; i < n; i++) {
-    const z = -L / 2 + 17 + i * 16 + 8;
-    for (const sx of [-1, 1]) { const r = slab(3, H - 22, 5, ribM, { r: 1.4, b: .9, bb: .9, edges: false }); r.position.set(sx * (W / 2 - 3.2), 11, z); body.add(r); }
-    const roof = slab(W - 22, 3, 5, ribM, { r: 1.6, b: 1, bb: .6, edges: false }); roof.position.set(0, H - 4.6, z); body.add(roof);
+  const box = slab(W - 6, H - 6, L - 6, m, { r: 2.5, b: 2.5, bb: 1.5, edges: false }); box.position.y = 3; body.add(box);
+  // corner posts and their castings
+  const post = mat(P.clayDeep);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const pz = slab(8, H - 4, 8, post, { r: 1.6, b: 1.2, bb: .8, edges: false }); pz.position.set(sx * (W / 2 - 4), 2, sz * (L / 2 - 4)); body.add(pz);
+    for (const y of [0, H - 9]) { const c = slab(10, 9, 10, post, { r: 1.4, b: 1, bb: .6, edges: false }); c.position.set(sx * (W / 2 - 5), y, sz * (L / 2 - 5)); body.add(c); }
   }
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const post = slab(9, H, 9, mat(P.clayDeep), { r: 1.8, b: 1.6, bb: 1 }); post.position.set(sx * (W / 2 - 4.5), 0, sz * (L / 2 - 4.5)); body.add(post); }
-  // the doors on the front end, each hinged at its outer edge
-  const doors = [], dw = W / 2 - 9.5, dh = H - 18;
+  // the corrugation: fine lines up the right side (+x) and the left (-x), across the roof
+  const ln = [], ribs = Math.floor((L - 26) / 9);
+  for (let i = 0; i <= ribs; i++) {
+    const z = -L / 2 + 13 + i * (L - 26) / ribs;
+    for (const sx of [-1, 1]) ln.push(sx * (W / 2 - 2.7), 11, z, sx * (W / 2 - 2.7), H - 9, z);
+    ln.push(-W / 2 + 11, H + .35, z, W / 2 - 11, H + .35, z);
+  }
+  body.add(edgeLines(ln, { col: '#8f8778', w: 1 }));
+  // the doors on the front end, each hinged at its outer edge, two teal bands across, two lock rods
+  const doors = [], dw = W / 2 - 9.5, dh = H - 20;
   for (const sx of [-1, 1]) {
-    const hinge = new THREE.Group(); hinge.name = `container-door-${sx < 0 ? 'l' : 'r'}`; hinge.position.set(sx * (W / 2 - 9), 9, L / 2 - 1);
-    // the door light like the box, a teal band across it (as the sheet's)
-    const dm = mat(P.clay, { own: true });
-    const pl = plate([[0, 0], [dw, 0], [dw, dh], [0, dh]], 4, dm, { r: 2, b: 1.2 }); pl.position.set(sx < 0 ? 0 : -dw, 0, 2); hinge.add(pl);
-    for (const yy of [.2, .58]) { const band = plate([[0, 0], [dw - 4, 0], [dw - 4, dh * .16], [0, dh * .16]], 1.6, mat(P.teal), { r: 1, b: .5 }); band.position.set((sx < 0 ? 2 : -dw + 2), dh * yy, 4.6); hinge.add(band); }
-    for (const f of [.3, .72]) { const rod2 = rod([0, 4, 0], [0, dh - 4, 0], 1.6, mat(P.clayDeep)); rod2.position.set((sx < 0 ? 1 : -1) * dw * f, dh / 2, 6.2); hinge.add(rod2); }
+    const hinge = new THREE.Group(); hinge.name = `container-door-${sx < 0 ? 'l' : 'r'}`; hinge.position.set(sx * (W / 2 - 9), 10, L / 2 - 2);
+    const dm = mat(P.clay, { own: true }), x0 = sx < 0 ? 0 : -dw;
+    const pl = plate([[0, 0], [dw, 0], [dw, dh], [0, dh]], 3, dm, { r: 1.5, b: .8, edges: false }); pl.position.set(x0, 0, 1.5); hinge.add(pl);
+    for (const yy of [.3, .62]) { const band = plate([[0, 0], [dw - 3, 0], [dw - 3, dh * .15], [0, dh * .15]], 1.2, mat(P.teal), { r: .6, b: .4, edges: false }); band.position.set(x0 + 1.5, dh * yy, 3.4); hinge.add(band); }
+    for (const f of [.28, .7]) { const r2 = noInk(rod([0, 3, 0], [0, dh - 3, 0], 1.1, mat(P.clayDark))); r2.position.set(x0 + dw * f, dh / 2, 4.4); hinge.add(r2); }
     body.add(hinge); doors.push({ hinge, sx });
   }
-  // the whale on its right side, over the ribs
-  const whale = decalFront(L * .5, H * .62, (c, Wd, Hd) => icon(c, 'whale', Wd * .5 - Hd * .5, 0, Hd, { col: P.line, fill: '#c9c0ae', w: 2.2 }), { y: H * .18, z: 0 });
-  whale.rotation.y = Math.PI / 2; whale.position.x = W / 2 + .4; whale.position.z = -L * .1; body.add(whale);
+  // the whale on its right side, toward the back
+  const whale = decalFront(H * .8, H * .56, (c, Wd, Hd) => icon(c, 'whale', Wd * .5 - Hd * .5, 0, Hd, { col: '#4d5754', fill: '#8fa6a2', w: 1.6 }), { y: H * .16, z: 0 });
+  whale.rotation.y = Math.PI / 2; whale.position.set(W / 2 - 1.8, whale.position.y, -L * .14); body.add(whale);
   o.add(body); o.userData.k = { m, doors }; return o;
 }
 function update(o, p, ch) {

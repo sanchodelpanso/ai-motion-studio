@@ -5,7 +5,7 @@ function build(p) {
   const kind = String(p.kind || 'request'), o = new THREE.Group(), body = new THREE.Group(); body.name = `token-${kind}`;
   const k = { body, kind };
   if (kind === 'bot') {
-    const s = Number(p.size) || 46; k.m = mat(String(p.color || P.coral), { own: true }); k.base = new THREE.Color(String(p.color || P.coral));
+    const s = Number(p.size) || 38; k.m = mat(String(p.color || P.coral), { own: true }); k.base = new THREE.Color(String(p.color || P.coral));
     body.add(slab(s, s, s, k.m, { r: s * .1, b: s * .09, bb: s * .06 }));
     const lab = decalFront(s * .7, s * .4, (c, W, H) => write(c, String(p.text ?? 'bot'), W / 2, H / 2, H * .42, { align: 'center', col: '#5a2a1f' }), { y: s * .26, z: s / 2 + .05 });
     body.add(lab);
@@ -15,7 +15,7 @@ function build(p) {
   } else {
     const w = Number(p.w) || 66, d = Number(p.d) || 40, t = 7; k.m = mat(String(p.color || P.teal), { own: true }); k.base = new THREE.Color(String(p.color || P.teal));
     body.add(slab(w, t, d, k.m, { r: 6, b: 2.2, bb: 1.4 }));
-    const lab = decal(w * .8, d * .6, (c, W, H) => write(c, String(p.text ?? 'request'), W / 2, H / 2, H * .34, { align: 'center', col: '#2f4a46' }), { y: t });
+    const lab = decal(w * .86, d * .62, (c, W, H) => write(c, String(p.text ?? 'request'), W / 2, H / 2, H * .42, { align: 'center', col: '#22332f' }), { y: t });
     lab.rotation.y = 0; body.add(lab);
   }
   const halo = glow(kind === 'bot' ? P.coralGlow : P.tealGlow, 120, 0); halo.position.y = 24; o.add(halo); k.halo = halo;

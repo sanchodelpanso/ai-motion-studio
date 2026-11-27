@@ -2,9 +2,9 @@
 // dim greys it out, lock (0 → 1) drops the shackle shut / lifts it open (1 open).
 function build(p) {
   const s = Number(p.size) || 150, o = new THREE.Group();
-  const body = named(slab(s, s, s, mat(P.clay, { own: true }), { r: s * .15, b: s * .13, bb: s * .08 }), 'balancer-body'); o.add(body);
+  const body = named(slab(s, s, s, mat(P.clay, { own: true }), { r: s * .11, b: s * .12, bb: s * .07 }), 'balancer-body'); o.add(body);
   const lock = new THREE.Group(); lock.name = 'balancer-lock';
-  const lw = s * .4, lh = s * .32, lt = 5, lm = mat(P.engrave);
+  const lw = s * .4, lh = s * .32, lt = 6, lm = mat('#c9c2b3');
   const lb = plate([[-lw / 2, 0], [lw / 2, 0], [lw / 2, lh], [-lw / 2, lh]], lt, lm, { r: lw * .16, b: 1.4 }); lb.position.z = lt / 2; lock.add(lb);
   const sr = lw * .3, shackle = new THREE.Group(); shackle.name = 'balancer-shackle';
   const arc = new THREE.Mesh(new THREE.TorusGeometry(sr, 4.2, 12, 32, Math.PI), lm); arc.position.y = lh + sr * .55; shackle.add(arc);

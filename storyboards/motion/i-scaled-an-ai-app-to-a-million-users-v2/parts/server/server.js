@@ -15,9 +15,9 @@ function build(p) {
   o.add(body);
   const gs = Math.min(w, d) * .2, g = new THREE.ExtrudeGeometry(gearShape(gs, gs * .78, 8, gs * .34), { depth: 1.2, bevelEnabled: true, bevelThickness: .5, bevelSize: .5, bevelSegments: 2, curveSegments: 24 });
   g.rotateX(-Math.PI / 2);
-  const gear = named(new THREE.Mesh(g, mat(P.engrave, { own: true })), 'server-gear'); gear.position.y = h - .3; gear.castShadow = false; gear.receiveShadow = true;
+  const gear = named(new THREE.Mesh(g, mat('#b9b1a2', { own: true })), 'server-gear'); gear.position.y = h - .3; gear.castShadow = false; gear.receiveShadow = true;
   o.add(gear);
-  o.userData.k = { body: body.material, gear: gear.material, gearMesh: gear, base: new THREE.Color(P.clay), gbase: new THREE.Color(P.engrave) };
+  o.userData.k = { body: body.material, gear: gear.material, gearMesh: gear, base: new THREE.Color(P.clay), gbase: new THREE.Color('#b9b1a2') };
   return o;
 }
 function update(o, p, ch) {

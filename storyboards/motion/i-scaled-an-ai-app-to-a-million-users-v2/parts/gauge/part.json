@@ -7,7 +7,7 @@
   "text": {"kind":"text","default":"5/hr","about":"the limit printed on it"}
  },
  "channels": {
-  "level": {"kind":"number","default":0.82,"about":"the needle, 0 left → 1 right"},
+  "level": {"kind":"number","default":0.62,"about":"the needle, 0 left → 1 right"},
   "alarm": {"kind":"number","default":0,"about":"the coral end lit, 0 → 1"}
  },
  "code": {"file":"parts/gauge/gauge.js"},

@@ -2,10 +2,10 @@
 // before, a chip drawn on each one's broad right face (+x). p.n how many (3). count (0 → n) brings them up one by one;
 // busy (0 → 1) their chips light teal; hot (0 → 1) the chips glow coral (overworked).
 function build(p) {
-  const n = Number(p.n) || 3, w = 40, h = 150, d = 90, o = new THREE.Group(), units = [];
+  const n = Number(p.n) || 3, w = 46, h = 150, d = 90, o = new THREE.Group(), units = [];
   for (let i = 0; i < n; i++) {
     const u = new THREE.Group(); u.name = `gpu-${i + 1}`;
-    u.add(slab(w, h, d, mat(P.clay), { r: 7, b: 7, bb: 4 }));
+    u.add(slab(w, h, d, mat(P.clay), { r: 8, b: 9, bb: 4 }));
     // the chip: a thin raised square on the broad face, its pins drawn round it
     const cm = mat('#dcd4c4', { own: true });
     const chip = slab(36, 1.6, 36, cm, { r: 3, b: .7, bb: .4, edges: 'top' }); chip.rotation.z = -Math.PI / 2; chip.position.set(w / 2 - .3, h * .55, 0); u.add(chip);

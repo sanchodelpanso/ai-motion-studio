@@ -12,12 +12,16 @@ function shieldPts(w, h) {
 }
 function build(p) {
   const w = Number(p.w) || 120, h = Number(p.h) || 150, t = 16, o = new THREE.Group(), body = new THREE.Group(); body.name = 'shield-body';
-  const m = new THREE.MeshPhysicalMaterial({ color: P.coral, roughness: .45, metalness: 0, transmission: .25, thickness: 12, emissive: new THREE.Color(P.coralGlow), emissiveIntensity: .35, envMapIntensity: .5 });
-  const sh = named(plate(shieldPts(w, h), t, m, { b: 5, r: 4 }), 'shield-plate'); body.add(sh);
-  const face = decalFront(w * .8, h * .5, (c, W, H) => { writeOutline(c, String(p.text ?? '429'), W / 2, H * .5, H * .42, { align: 'center', col: '#c1513a', lw: 1.6 }); }, { y: h * .3, z: t / 2 + .05 });
-  body.add(face);
-  const halo = glow(P.coralGlow, Math.max(w, h) * 2.2, .55); halo.position.set(0, h * .55, -4); body.add(halo);
-  const fl = pool(P.coralGlow, w * 3, .45); fl.position.z = w * .4; o.add(fl);
+  // frosted coral glass, lit from inside: pale in its middle, its rims a deeper coral line (no dark ink round it)
+  const m = new THREE.MeshPhysicalMaterial({ color: '#f6a58f', roughness: .5, metalness: 0, transmission: .55, thickness: 16, ior: 1.3, attenuationColor: new THREE.Color('#ff7a5a'), attenuationDistance: 90, emissive: new THREE.Color('#ff7d5e'), emissiveIntensity: .45, envMapIntensity: .45, transparent: true, opacity: .92 });
+  const sh = named(plate(shieldPts(w, h), t, m, { b: 6, r: 5 }), 'shield-plate'); sh.userData.noInk = true; sh.castShadow = false;
+  sh.traverse(c => { if (c.isLine2) { c.material.color.set('#d9654b'); c.material.linewidth = c.material.userData.px = 1.4; } }); body.add(sh);
+  const rim = edgeLines(shieldPts(w, h).flatMap((q, i, a) => { const b = a[(i + 1) % a.length]; return [q[0], q[1], 0, b[0], b[1], 0]; }), { col: '#d9654b', w: 1.5 }); body.add(rim);
+  // 429 cut in: pale digits with a coral rim
+  const face = decalFront(w * .86, h * .52, (c, W, H) => { const s = String(p.text ?? '429'); writeOutline(c, s, W / 2, H * .5, H * .5, { align: 'center', col: '#c9553c', lw: 2.8, face: 'strong' }); write(c, s, W / 2, H * .5, H * .5, { align: 'center', col: '#ffc4b2', face: 'strong' }); }, { y: h * .3, z: t / 2 + .1 });
+  face.material.depthTest = true; body.add(face);
+  const halo = glow(P.coralGlow, Math.max(w, h) * 1.7, .5); halo.position.set(0, h * .5, -4); body.add(halo);
+  const fl = pool(P.coralGlow, w * 2.4, .45); fl.position.set(w * .55, 0, -w * .1); o.add(fl);
   o.add(body); o.userData.k = { body, m, halo, fl };
   return o;
 }

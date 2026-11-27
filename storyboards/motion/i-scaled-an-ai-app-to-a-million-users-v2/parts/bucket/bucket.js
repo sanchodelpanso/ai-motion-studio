@@ -10,17 +10,17 @@ function build(p) {
   // the ears and the bail, hanging down in front, a coral grip on it
   for (const x of [-1, 1]) { const ear = disc(7, 5, mat(P.clayDeep), { b: 1.5, bb: 1.5 }); ear.rotation.z = Math.PI / 2 * x; ear.position.set(x * (r0 + (r1 - r0) * .82 + 2), h * .82, 0); o.add(ear); }
   const ex = r0 + (r1 - r0) * .82 + 5;
-  const bail = named(tube([[-ex, h * .82, 0], [-ex * .82, h * .5, r1 * .55], [0, h * .3, r1 * 1.08], [ex * .82, h * .5, r1 * .55], [ex, h * .82, 0]], 2.4, mat(P.clayDeep)), 'bucket-bail'); o.add(bail);
-  const grip = named(slab(30, 9, 9, mat(P.coral), { r: 4.4, b: 4, bb: 4 }), 'bucket-grip'); grip.position.set(0, h * .3 - 4.5, r1 * 1.08); o.add(grip);
+  const bail = named(tube([[-ex, h * .82, 0], [-ex * .84, h * .58, r1 * .55], [0, h * .42, r1 * 1.04], [ex * .84, h * .58, r1 * .55], [ex, h * .82, 0]], 2.4, mat(P.clayDeep)), 'bucket-bail'); o.add(bail);
+  const grip = named(slab(30, 9, 9, mat(P.coral), { r: 4.4, b: 4, bb: 4 }), 'bucket-grip'); grip.position.set(0, h * .42 - 4.5, r1 * 1.04); o.add(grip);
   // the sheet standing in it, its top right corner folded over
   const sheet = new THREE.Group(); sheet.name = 'bucket-sheet';
-  const sw = 86, sh = 120, f = 20;
+  const sw = 98, sh = 116, f = 22;
   const page = plate([[-sw / 2, 0], [sw / 2, 0], [sw / 2, sh - f], [sw / 2 - f, sh], [-sw / 2, sh]], 2, mat('#f6f3ea'), { b: .6, bb: .6 }); sheet.add(page);
   const flap = plate([[sw / 2 - f, sh], [sw / 2 - f, sh - f], [sw / 2, sh - f]], 1.4, mat('#ddd6c7'), { b: .4, bb: .4 }); flap.position.z = 1.6; sheet.add(flap);
   const lines = Array.isArray(p.lines) ? p.lines : ['raw', 'photo.jpg', 'photo_url'];
-  const txt = decalFront(sw - 14, sh * .5, (c, W, H) => { lines.forEach((s, i) => write(c, s, 0, H * .16 + i * H * .29, H * .13, { col: P.ink })); }, { y: sh * .42, z: 1.05 });
+  const txt = decalFront(sw - 16, sh * .46, (c, W, H) => { lines.forEach((s, i) => write(c, s, 0, H * .18 + i * H * .31, H * .19, { col: P.ink })); }, { y: sh * .46, z: 1.05 });
   sheet.add(txt);
-  sheet.position.set(-4, h * .45, -6); sheet.rotation.set(-.08, -.12, .03); o.add(sheet);
+  sheet.position.set(-6, h * .4, -4); sheet.rotation.set(-.05, -.04, .02); o.add(sheet);
   // what lies at its bottom, blurred colour (as the sheet's pail shows): two soft blobs
   for (const [c, x, z] of [[P.tealSoft, -14, 6], [P.coralSoft, 16, -4]]) { const b = ball(13, mat(c)); b.scale.set(1.2, .5, 1); b.position.set(x, wall + 5, z); o.add(b); }
   o.userData.k = { sheet, y0: sheet.position.y }; return o;

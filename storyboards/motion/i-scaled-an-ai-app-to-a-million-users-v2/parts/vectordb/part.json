@@ -4,7 +4,7 @@
  "size": [160,170],
  "params": {
   "r": {"kind":"number","default":76,"about":"radius mm"},
-  "h": {"kind":"number","default":170,"about":"height mm"}
+  "h": {"kind":"number","default":145,"about":"height mm"}
  },
  "channels": {
   "rise": {"kind":"number","default":1,"about":"built up, 0 → 1"},

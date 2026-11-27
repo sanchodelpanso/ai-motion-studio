@@ -5,7 +5,8 @@
  "params": {
   "rings": {"kind":"number","default":7,"about":"how many rings"},
   "inner": {"kind":"number","default":150,"about":"the empty middle's radius mm"},
-  "seed": {"kind":"number","default":11,"about":"which icons where"}
+  "seed": {"kind":"number","default":11,"about":"which icons where"},
+  "turn": {"kind":"number","default":0.45,"about":"how far each cap turns to follow its ring, 0 → 1"}
  },
  "channels": {
   "in": {"kind":"number","default":1,"about":"the rings land, 0 → 1"},

@@ -5,7 +5,8 @@
  "params": {
   "points": {"kind":"list","default":[[-160,60],[160,-60]],"about":"[[x, z]…] mm from the node"},
   "color": {"kind":"text","default":"","about":"teal by default"},
-  "w": {"kind":"number","default":26,"about":"width mm"}
+  "w": {"kind":"number","default":34,"about":"width mm"},
+  "heads": {"kind":"choice","default":"end","about":"end | both: an arrowhead at each end"}
  },
  "channels": {
   "draw": {"kind":"number","default":1,"about":"run out from its start, 0 → 1"},

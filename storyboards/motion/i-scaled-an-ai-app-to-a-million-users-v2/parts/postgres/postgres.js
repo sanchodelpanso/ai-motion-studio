@@ -5,18 +5,18 @@ function stack(r, h, n, rings, pre) {
   const g = new THREE.Group(), layers = [];
   for (let i = 0; i < n; i++) {
     const L = new THREE.Group(); L.name = `${pre}-${i + 1}`;
-    const dsc = disc(r, h, mat(P.clay, { own: true }), { b: h * .36, bb: h * .3, seg: 96 }); L.add(dsc);
-    if (i < n - 1 && rings[i]) { const ring = disc(r * .93, h * .5, mat(rings[i], { own: true }), { b: h * .12, bb: h * .12, seg: 96, edges: false }); ring.position.y = h * .8; ring.name = `${pre}-ring-${i + 1}`; L.add(ring); }
+    const dsc = disc(r, h, mat(P.clay, { own: true }), { b: h * .2, bb: h * .18, seg: 96 }); L.add(dsc);
+    if (i < n - 1 && rings[i]) { const ring = disc(r * .95, h * .5, mat(rings[i], { own: true }), { b: h * .12, bb: h * .12, seg: 96, edges: false }); ring.position.y = h * .8; ring.name = `${pre}-ring-${i + 1}`; L.add(ring); }
     L.position.y = i * h * 1.1; g.add(L); layers.push({ node: L, y0: L.position.y, h, disc: dsc.material });
   }
   return { g, layers };
 }
 function build(p) {
   const r = Number(p.r) || 70, h = Number(p.h) || 44, o = new THREE.Group();
-  const big = stack(r, h, 3, [P.coralDeep, P.tealDeep], 'pg');
+  const big = stack(r, h, 3, [P.coral, P.teal], 'pg');
   o.add(big.g);
   const k = { layers: big.layers, small: null, base: new THREE.Color(P.clay) };
-  if (p.small !== false) { const sm = stack(r * .34, h * .4, 3, [P.coralDeep, P.tealDeep], 'pg-small'); sm.g.position.set(r * 1.18, 0, r * .55); o.add(sm.g); k.small = sm; }
+  if (p.small !== false) { const sm = stack(r * .34, h * .4, 3, [P.coral, P.teal], 'pg-small'); sm.g.position.set(r * 1.18, 0, r * .55); o.add(sm.g); k.small = sm; }
   o.userData.k = k; return o;
 }
 function update(o, p, ch) {
