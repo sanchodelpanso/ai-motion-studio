@@ -7488,7 +7488,11 @@
         "start": 22.292,
         "end": 22.333,
         "text": "remove this text\n[Area: x 40–60%, y 16–25% of the frame; frame 535 at 24 fps; covers tiles \"tiles\", label \"fifty\"; take open@paper]",
-        "at": 1795805248148
+        "at": 1795805248148,
+        "done": {
+          "at": 1795823484878,
+          "reply": "Removed: no \"50 TOOLS\" text; the logos on the caps say it."
+        }
       },
       {
         "id": "mwzc6jf43elu",
@@ -7496,7 +7500,11 @@
         "start": 4.875,
         "end": 6.208,
         "text": "1 make animation of boxes apear in more wave form and with animation principles easing etc\n\n2 place logos of framework or tools on boxes, try to sparse repeated logos as much as possible so visually hard to see repetition\n[Area: x 0–100%, y 0–100% of the frame; frames 117–148 at 24 fps; covers tiles \"tiles\", search \"search\"; take open@paper]",
-        "at": 1795805421520
+        "at": 1795805421520,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The caps land as a ripple from the outside in, each from a little above with an overshoot that settles. Every cap carries a real tool logo from the first wave, and repeats are kept apart (also across the ring's join and the two rings inside)."
+        }
       },
       {
         "id": "mwzc7rexpvhv",
@@ -7504,7 +7512,11 @@
         "start": 34.5,
         "end": 34.542,
         "text": "fix overlaps\n[Area: x 27–39%, y 67–84% of the frame; frame 828 at 24 fps; covers tiles \"tiles\", logotile \"logo-1\", logotile \"logo-2\", status \"scar-2\"; take open@paper]",
-        "at": 1795805478537
+        "at": 1795805478537,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The named tools have caps of their own in gaps left in the ring (no cap on a cap), and the outage coins stand above the row, clear of the caps. The composition check now flags any piece more than a quarter hidden."
+        }
       },
       {
         "id": "mwzc8kubjpig",
@@ -7512,7 +7524,11 @@
         "start": 22.323,
         "end": 23.323,
         "text": "scene to static fo such amount of time, since its video opening we should have as muhc engaement as possible",
-        "at": 1795805516675
+        "at": 1795805516675,
+        "done": {
+          "at": 1795823484878,
+          "reply": "Scene 2 never rests: the arrows snap back, the button presses, the chart sinks from the middle out, the seven caps fly into a row one after another, a glow runs along it, the coins pop in a wave and the row shakes on \"outage\". Across the video the camera now keeps creeping between moves (no frozen frames)."
+        }
       },
       {
         "id": "mwzc9piaat6a",
@@ -7520,7 +7536,11 @@
         "start": 0,
         "end": 37.417,
         "text": "dont just use definiton word, make it a list of definitions and the cross it\n[Area: x 7–38%, y 31–80% of the frame; frames 0–897 at 24 fps; covers paper \"defs\"; take open@paper]",
-        "at": 1795805569379
+        "at": 1795805569379,
+        "done": {
+          "at": 1795823484878,
+          "reply": "A DEFINITIONS sheet with six terms (API, Cache, Queue, JWT, CDN, Docker), each struck through in heavy coral row by row, then one big coral cross; it leaves with its own exit as the phone grows."
+        }
       },
       {
         "id": "mwzca8zdelrd",
@@ -7528,7 +7548,11 @@
         "start": 39.875,
         "end": 39.917,
         "text": "remove from component this holder on back\n[Area: x 16–19%, y 57–65% of the frame; frame 957 at 24 fps; covers phone \"phone\"; take open@paper]",
-        "at": 1795805594617
+        "at": 1795805594617,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The phone stands without the holder."
+        }
       },
       {
         "id": "mwzcbahwvwzs",
@@ -7536,7 +7560,11 @@
         "start": 40.083,
         "end": 40.125,
         "text": "move pnoe in the middle of screen and show clicking buttons change photo look so viewer could see concept clear\n[Area: x 12–44%, y 14–84% of the frame; frame 962 at 24 fps; covers phone \"phone\"; take open@paper]",
-        "at": 1795805643236
+        "at": 1795805643236,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The phone grows in the middle of the frame; Anime, Pixel and Cyberpunk are tapped in turn (the chip sinks, a ripple spreads) and the portrait wipes to each look; Cyberpunk stays. The chips are plain clay, the picked one teal."
+        }
       },
       {
         "id": "mwzccfpmb9mm",
@@ -7544,7 +7572,11 @@
         "start": 50.625,
         "end": 50.667,
         "text": "remove\n[Area: x 32–39%, y 75–84% of the frame; frame 1215 at 24 fps; covers phone \"phone\"; take open@paper]",
-        "at": 1795805696650
+        "at": 1795805696650,
+        "done": {
+          "at": 1795823484878,
+          "reply": "Removed: the ten people show it."
+        }
       },
       {
         "id": "mwzcci7kfuev",
@@ -7552,7 +7584,11 @@
         "start": 50.625,
         "end": 50.667,
         "text": "remove\n[Area: x 81–90%, y 71–81% of the frame; frame 1215 at 24 fps; take open@paper]",
-        "at": 1795805699888
+        "at": 1795805699888,
+        "done": {
+          "at": 1795823484878,
+          "reply": "Removed: the crowd shows it (the status tag reads 10 → 1,000,000 USERS)."
+        }
       },
       {
         "id": "mwzccmeyqld1",
@@ -7560,7 +7596,11 @@
         "start": 50.625,
         "end": 50.667,
         "text": "what this means?\n[Area: x 9–20%, y 70–82% of the frame; frame 1215 at 24 fps; covers phone \"phone\", status \"saved\"; take open@paper]",
-        "at": 1795805705338
+        "at": 1795805705338,
+        "done": {
+          "at": 1795823484878,
+          "reply": "No coin now. On \"unlock the exact backend tool\" Redis's logo tag, large, lands on the request lines between the crowd and the phone; the requests pass through it, calmer, and the phone's coral fades back."
+        }
       },
       {
         "id": "mwzccs7k4v7j",
@@ -7568,7 +7608,11 @@
         "start": 50.625,
         "end": 50.667,
         "text": "shod cast shadows as well\n[Area: x 51–54%, y 61–67% of the frame; frame 1215 at 24 fps; covers phone \"phone\"; take open@paper]",
-        "at": 1795805712848
+        "at": 1795805712848,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The beads on the paths cast shadows."
+        }
       },
       {
         "id": "mwzcepnv909q",
@@ -7576,7 +7620,11 @@
         "start": 52.25,
         "end": 53.75,
         "text": "why we move camera to another phone if we already have phone on the screen and just need to clear crowd and other elemnets with animations\n[Camera: 17.5–19.0 s of scene vibelens; camera clips camera-orbit-k1 (0.0–19.0 s); take open@paper]",
-        "at": 1795805802859
+        "at": 1795805802859,
+        "done": {
+          "at": 1795823484878,
+          "reply": "One phone: the opening clears everything round it, wipes its screen to home and lands on exactly the view the launch opens with; the launch keeps that same phone."
+        }
       },
       {
         "id": "mwzcfjwvkdyz",
@@ -7584,7 +7632,11 @@
         "start": 58.917,
         "end": 58.958,
         "text": "revise layout and placing why people behind phine\n[Area: x 18–94%, y 13–96% of the frame; frame 1414 at 24 fps; covers phone \"phone\", pill \"hud-friday\"; take launch@paper]",
-        "at": 1795805842064
+        "at": 1795805842064,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The ten friends stand in front of and beside the phone, all in view and larger."
+        }
       },
       {
         "id": "mwzcg90e5cst",
@@ -7596,7 +7648,11 @@
         "image": "refs/image-1795807691971.png",
         "images": [
           "refs/image-1795807691971.png"
-        ]
+        ],
+        "done": {
+          "at": 1795823484878,
+          "reply": "Every tool named across the video gets its real logo on a tag in its brand colour that floats in on its word, in an arc above the piece, and leaves a moment later (FastAPI, Express, Go, Spring Boot here; the same kit in every chapter)."
+        }
       },
       {
         "id": "mwzci7a8q7o2",
@@ -7604,7 +7660,11 @@
         "start": 69.833,
         "end": 69.875,
         "text": "place text much closer to front of server component\n[Area: x 36–48%, y 74–90% of the frame; frame 1676 at 24 fps; covers server \"server\"; take launch@paper]",
-        "at": 1795805965664
+        "at": 1795805965664,
+        "done": {
+          "at": 1795823484878,
+          "reply": "\"API Server\" is printed on the server's front face, as on the reference."
+        }
       },
       {
         "id": "mwzcju2ppgw9",
@@ -7612,7 +7672,11 @@
         "start": 73.542,
         "end": 73.583,
         "text": "1 some pink glowing\n2 where is generate button animation and progress bar moving\n3 place phone in better position so line of request is better palced as well\n[Area: x 20–54%, y 25–82% of the frame; frame 1765 at 24 fps; covers phone \"phone\", server \"server\", track \"t-api\"; take launch@paper]",
-        "at": 1795806041857
+        "at": 1795806041857,
+        "done": {
+          "at": 1795823484878,
+          "reply": "No pink glow; the Generate button sinks with a ripple when tapped and the progress bar runs until the result comes back; the phone sits at the left with the request path leaving its side."
+        }
       },
       {
         "id": "mwzcltkfc3sh",
@@ -7624,7 +7688,11 @@
         "images": [
           "refs/image-1795806129088.png"
         ],
-        "at": 1795806134511
+        "at": 1795806134511,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The roadmap as the reference: rings of keycaps round an empty middle, logos on them, the named tools in their brand colours lifting and growing on their words, arrows running in to the login card."
+        }
       },
       {
         "id": "mwzco0tigsgu",
@@ -7636,7 +7704,11 @@
         "images": [
           "refs/image-1795806235995.png"
         ],
-        "at": 1795806237222
+        "at": 1795806237222,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The server is a crisper box with a small fillet, a gear pressed into its top and its name on its face."
+        }
       },
       {
         "id": "mwzcp8xjqvkh",
@@ -7644,7 +7716,11 @@
         "start": 75.292,
         "end": 75.333,
         "text": "make arrows touch side of component, now its below request box\n[Area: x 42–57%, y 68–80% of the frame; frame 1807 at 24 fps; covers phone \"phone\", server \"server\", track \"t-api\", label \"l-http\"; take launch@paper]",
-        "at": 1795806294391
+        "at": 1795806294391,
+        "done": {
+          "at": 1795823484878,
+          "reply": "Every arrow runs from side to side of the pieces it joins (Postgres's and the storage's included; the server's track comes round to the cube's front face); the check flags any arrow that ends short."
+        }
       },
       {
         "id": "mwzcpq4yx9hs",
@@ -7652,7 +7728,11 @@
         "start": 76.792,
         "end": 76.833,
         "text": "no need for this text , box already has request label\n[Area: x 34–55%, y 80–98% of the frame; frame 1843 at 24 fps; covers phone \"phone\", track \"t-api\", label \"l-http\"; take launch@paper]",
-        "at": 1795806316691
+        "at": 1795806316691,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The tile carries no word; \"HTTP request\" lies once along the path, in front of it."
+        }
       },
       {
         "id": "mwzcryq0h6vh",
@@ -7664,7 +7744,11 @@
         "images": [
           "refs/image-1795806417531.png"
         ],
-        "at": 1795806421129
+        "at": 1795806421129,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The AI model is three slabs as on the reference, its name at their front edge."
+        }
       },
       {
         "id": "mwzcssfryu5v",
@@ -7676,7 +7760,11 @@
         "images": [
           "refs/image-1795806456600.png"
         ],
-        "at": 1795806459639
+        "at": 1795806459639,
+        "done": {
+          "at": 1795823484878,
+          "reply": "A dashed path with glowing beads runs from the server to the model, \"inference\" along it."
+        }
       },
       {
         "id": "mwzctn8qmvnl",
@@ -7684,7 +7772,11 @@
         "start": 82.833,
         "end": 82.875,
         "text": "response back should re animate arrow from server to phone in different color and use response in box wth iamge fluing from server to phone screen\n[Area: x 32–43%, y 68–75% of the frame; frame 1988 at 24 fps; covers server \"server\", track \"t-api\", label \"l-http\"; take launch@paper]",
-        "at": 1795806499562
+        "at": 1795806499562,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The response redraws the path from the server back to the phone in soft ink; the photo card, in its new look, rides it and lands on the phone's photo on \"back\", and the screen shows the result."
+        }
       },
       {
         "id": "mwzcuyzlml8r",
@@ -7692,7 +7784,11 @@
         "start": 62,
         "end": 62.042,
         "text": "lets use thios 1 , 2, 3 placeholders as dashed boxes on paper cause untill all 3 filled 2 and 3 take visual attention\n[Area: x 40–76%, y 43–87% of the frame; frame 1488 at 24 fps; covers block \"tag1\", block \"tag2\", block \"tag3\"; take launch@paper]",
-        "at": 1795806561441
+        "at": 1795806561441,
+        "done": {
+          "at": 1795823484878,
+          "reply": "Places 1, 2 and 3 are dashed outlines lying flat on the paper, lit a moment as they are drawn and then quiet; each fills as its piece arrives."
+        }
       },
       {
         "id": "mwzcvwszu35b",
@@ -7700,7 +7796,11 @@
         "start": 85.458,
         "end": 85.5,
         "text": "make better animation with best animation principles\n[Area: x 63–78%, y 36–63% of the frame; frame 2051 at 24 fps; covers postgres \"pg\", block \"tag3\"; take launch@paper]",
-        "at": 1795806605267
+        "at": 1795806605267,
+        "done": {
+          "at": 1795823484878,
+          "reply": "Postgres builds disc by disc: each fades in above, drops with weight and a small bounce; its logo tag floats in and out, then its name appears."
+        }
       },
       {
         "id": "mwzdfgryc2pu",
@@ -7713,7 +7813,11 @@
           "refs/image-1795807460625.png",
           "refs/image-1795807516051.png"
         ],
-        "at": 1795807517614
+        "at": 1795807517614,
+        "done": {
+          "at": 1795823484878,
+          "reply": "Framed as your layout: the phone at the left, the server centred, the AI model upper right. The photo card rides to the server, rises to hover over it, glows and gets its check on \"validate the photo\"."
+        }
       },
       {
         "id": "mwzdlv8efo3r",
@@ -7725,7 +7829,11 @@
         "images": [
           "refs/image-1795807793819.png"
         ],
-        "at": 1795807816286
+        "at": 1795807816286,
+        "done": {
+          "at": 1795823484878,
+          "reply": "Object storage as the reference: the frosted cube at the left, the pail with its sheet at the right, named at the front."
+        }
       },
       {
         "id": "mwzdmcm4z2qn",
@@ -7733,7 +7841,11 @@
         "start": 115.708,
         "end": 115.75,
         "text": "fix camera and placing\n[Area: x 46–70%, y 34–68% of the frame; frame 2777 at 24 fps; covers server \"server\", postgres \"pg\", bucket \"bucket\", photocard \"big\", status \"no\"; take launch@paper]",
-        "at": 1795807838812
+        "at": 1795807838812,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The phone stays whole in the frame through this scene; the storage sits clear of Postgres and the server, and the S3 and R2 logos lie in front of it with their names, then leave."
+        }
       },
       {
         "id": "mwzdnh6t4jj2",
@@ -7741,7 +7853,11 @@
         "start": 118.875,
         "end": 118.917,
         "text": "we narrate that db build for fast searchable rows of text or nums but we should quickly in right corner show animated search table\n[Area: x 65–95%, y 14–60% of the frame; frame 2853 at 24 fps; covers postgres \"pg\", bucket \"bucket\", pill \"hud-friday\", label \"l-pg\", photocard \"big\"; take launch@paper]",
-        "at": 1795807891397
+        "at": 1795807891397,
+        "done": {
+          "at": 1795823484878,
+          "reply": "A table held at the top right: rows type in, a teal bar runs down and stops on one; on \"not raw media files\" a last row tries to take the photo and turns coral."
+        }
       },
       {
         "id": "mwzdo72zrkup",
@@ -7749,7 +7865,11 @@
         "start": 126.125,
         "end": 126.167,
         "text": "again make more clear that we send url of object fro mserver to DB\n[Area: x 56–77%, y 36–79% of the frame; frame 3027 at 24 fps; covers server \"server\", postgres \"pg\", bucket \"bucket\", track \"t-pg\", track \"t-s3\", label \"l-pg\", token \"url\"; take launch@paper]",
-        "at": 1795807924956
+        "at": 1795807924956,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The photo itself drops into the pail; then its URL, a large upright chip \"/p/5.jpg\", lifts out, flies to the server, rides the track into Postgres and becomes the new, lit row of a photos table rising out of it."
+        }
       },
       {
         "id": "mwzdqmjc9wuy",
@@ -7757,7 +7877,11 @@
         "start": 131.792,
         "end": 131.833,
         "text": "this checkmark was used for verification representation why we palce it now on top of system components, we better use camera move andanimated  rearangemnt of components to show how clear it is. then on next scene we could place them back how its needed\n[Area: x 50–60%, y 39–52% of the frame; frame 3163 at 24 fps; covers server \"server\", status \"ok-srv\"; take launch@paper]",
-        "at": 1795808038296
+        "at": 1795808038296,
+        "done": {
+          "at": 1795823484878,
+          "reply": "No check marks here: \"clean\" is a camera pull-back while the pieces glide into a tidy fork round the server; on \"one server, one database, one bucket\" each lifts on its word over a teal pool of light."
+        }
       },
       {
         "id": "mwzdrdthj16w",
@@ -7765,7 +7889,11 @@
         "start": 135.458,
         "end": 135.5,
         "text": "narration says for 90% of projects... but we show on screen nothing\n[Area: x 38–99%, y 2–97% of the frame; frame 3251 at 24 fps; covers phone \"phone\", server \"server\", postgres \"pg\", bucket \"bucket\", track \"t-pg\", track \"t-s3\", label \"l-pg\", status \"ok-srv\", status \"ok-pg\", status \"ok-s3\", pill \"hud-90\"; take launch@paper]",
-        "at": 1795808073653
+        "at": 1795808073653,
+        "done": {
+          "at": 1795823484878,
+          "reply": "Ten project tiles come in front of the system; nine light teal one after another, one stays pale, and \"90%\" stands above them."
+        }
       },
       {
         "id": "mwzdv0rr6r6u",
@@ -7777,7 +7905,11 @@
         "images": [
           "refs/image-1795808206304.png"
         ],
-        "at": 1795808243367
+        "at": 1795808243367,
+        "done": {
+          "at": 1795823484878,
+          "reply": "The tag turns to MONDAY MORNING; Reddit's tag floats in and an orange-red stream of dots pours into the phone with the whole system in view, before the camera pulls back to the next picture."
+        }
       }
     ],
     "lastNote": 34
