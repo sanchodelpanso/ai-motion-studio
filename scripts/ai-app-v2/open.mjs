@@ -58,7 +58,9 @@ export function build(X) {
   X.beat(t1('sinking'), ['tiles'], 'a sinking feeling');
   go(t1('sinking'), t1('sinking') + 1.6, road(-10, 520, 48));
   // (the field dips with it, from the middle out, and comes back up)
-  key('tiles', 'fade', t1('sinking'), 0); key('tiles', 'fade', t1('sinking') + .9, .14, 'eio'); key('tiles', 'fade', t1('memorize') - .2, .14); key('tiles', 'fade', t1('memorize') + .4, 0, 'eio');
+  key('tiles', 'fade', t1('sinking'), 0); key('tiles', 'fade', t1('sinking') + .9, .3, 'eio'); key('tiles', 'fade', t1('memorize') - .2, .3); key('tiles', 'fade', t1('memorize') + .4, 0, 'eio');
+  // ("all of them": a ripple runs out through the whole wall)
+  key('tiles', 'split', t1('all') - .05, 0); key('tiles', 'split', t1('all') + .3, .55, 'eout'); key('tiles', 'split', t1('them') + .5, 0, 'eio');
   hold(t1('sinking') + 1.6, t1('before'), road(-10, 520, 48), .975);
   // "memorize all of them": the arrows run in from the inner caps toward the middle
   ramp('tiles', 'pull', t1('memorize'), 1.9, 0, 1, 'eio');
@@ -113,16 +115,16 @@ export function build(X) {
   // "a list of definitions": a sheet of terms lands in the middle, struck through one after another, then crossed out
   // in coral (comment 5); it is swept away as the phone comes
   put('defs', 'paper', 'A sheet of DEFINITIONS: API, Cache, Queue, JWT, CDN, Docker, each followed by a grey line; struck through one by one, then crossed in coral.', P(st, 0, 20), { text: 'DEFINITIONS', lines: ['API', 'Cache', 'Queue', 'JWT', 'CDN', 'Docker'], px: 20 }, { rot: Math.PI / 4 });
-  key('defs', 'in', 0, 0); key('defs', 'fade', 0, 0); show('defs', t3('memorizing')); ramp('defs', 'in', t3('memorizing'), .45, 0, 1, 'eout');
+  key('defs', 'in', 0, 0); key('defs', 'fade', 0, 0); show('defs', t3('list') - .1); ramp('defs', 'in', t3('list') - .1, .45, 0, 1, 'eout');
   key('defs', 'strike', 0, 0); ramp('defs', 'strike', t3('definitions'), 1.3, 0, 1, 'linear');
   X.beat(t3('memorizing') - .1, ['defs'], 'a list of definitions');
-  gone('defs', t3('build') - .5, { dur: .35 });
+  gone('defs', t3('build') - .7, { dur: .55, ease: 'eio' });
   // "an AI photo filter app called VibeLens": the phone grows in the middle of the frame, large (comments 6, 7); each
   // filter is tapped in turn, the picture changing its look, then plain again
   put('phone', 'phone', 'The VibeLens phone standing (no kickstand), its selfie screen: the portrait and three filter chips, Anime · Pixel · Cyberpunk.', PH, JOIN.phone.params, { rot: JOIN.phone.rot, sc: JOIN.phone.sc });
   grow('phone', t3('build') - .15);
   key('phone', 'filter', 0, 0); key('phone', 'fx', 0, 0); key('phone', 'next', 0, 0); key('phone', 'error', 0, 0); key('phone', 'glow', 0, 0);
-  const PHONE_V = view(['phone'], { pad: .08, top: .08, least: .5 });
+  const PHONE_V = view(['phone'], { pad: .13, top: .08, least: .5 });
   go(t3('build') - .3, t3('project'), PHONE_V);
   X.beat(t3('build') - .1, ['phone'], 'an AI photo filter app called VibeLens');
   tap('phone', 1, t3('an')); tap('phone', 2, t3('an') + .7); tap('phone', 3, t3('an') + 1.4);

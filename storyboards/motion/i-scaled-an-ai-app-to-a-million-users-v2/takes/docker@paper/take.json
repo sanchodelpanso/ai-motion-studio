@@ -60,21 +60,21 @@
   {"params":{"w":110,"h":110,"d":110,"front":"4","right":"4","face":"strong"},"id":"s4","type":"block","about":"Server four: a porcelain cube, 4 on its faces.","at":{"x":42723.1,"y":0,"z":-42493.8,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"n":1},"id":"gpc","type":"gpu","about":"A GPU worker in the cloud.","at":{"x":42647.4,"y":0,"z":-42723.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"L":120},"id":"cp0","type":"container","about":"A running copy of the same image: a container.","at":{"x":42504,"y":0,"z":-42004.5,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.55}},
-  {"params":{"kind":"ok"},"id":"ok0","type":"status","about":"A ok marker.","means":"verified","at":{"x":42584,"y":0,"z":-41924.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"size":202},"id":"cp0-halo","type":"halo","about":"A teal pool of light under cp0: it works.","rel":{"role":"mark","of":"cp0","on":"cp0"},"at":{"x":42504,"y":0,"z":-42004.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"L":120},"id":"cp1","type":"container","about":"A running copy of the same image: a container.","at":{"x":42730.3,"y":115,"z":-42310,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.55}},
-  {"params":{"kind":"ok"},"id":"ok1","type":"status","about":"A ok marker.","means":"verified","at":{"x":42810.3,"y":0,"z":-42230,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"size":202},"id":"cp1-halo","type":"halo","about":"A teal pool of light under cp1: it works.","rel":{"role":"mark","of":"cp1","on":"cp1"},"at":{"x":42730.3,"y":0,"z":-42310,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"L":120},"id":"cp2","type":"container","about":"A running copy of the same image: a container.","at":{"x":42723.1,"y":115,"z":-42493.8,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.55}},
-  {"params":{"kind":"ok"},"id":"ok2","type":"status","about":"A ok marker.","means":"verified","at":{"x":42803.1,"y":0,"z":-42413.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"size":202},"id":"cp2-halo","type":"halo","about":"A teal pool of light under cp2: it works.","rel":{"role":"mark","of":"cp2","on":"cp2"},"at":{"x":42723.1,"y":0,"z":-42493.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"L":120},"id":"cp3","type":"container","about":"A running copy of the same image: a container.","at":{"x":42647.4,"y":0,"z":-42723.8,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.55}},
-  {"params":{"kind":"ok"},"id":"ok3","type":"status","about":"A ok marker.","means":"verified","at":{"x":42727.4,"y":0,"z":-42643.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"container","px":20,"face":"code","color":"#557973","align":"center"},"id":"l-cont","type":"label","about":"\"container\"","at":{"x":42547.5,"y":0,"z":-41974.4,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"size":202},"id":"cp3-halo","type":"halo","about":"A teal pool of light under cp3: it works.","rel":{"role":"mark","of":"cp3","on":"cp3"},"at":{"x":42647.4,"y":0,"z":-42723.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"container","px":20,"face":"code","color":"#557973","align":"center"},"id":"l-cont","type":"label","about":"\"container\", the name of cp0, at its front edge.","at":{"x":42567.3,"y":0,"z":-42004.5,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1},"rel":{"role":"name","of":"cp0"}},
   {"params":{"text":"SAME IMAGE · EVERYWHERE","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-same","type":"pill","about":"The status tag \"SAME IMAGE · EVERYWHERE\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["my-machine","containers","one-image"],
  "made": {
   "by": "hand",
-  "at": 1795820404063,
+  "at": 1795823373852,
   "notes": "Docker: works on my machine, every box fits every ship, one sealed image (sheet 03, plan v2)."
  }
 }

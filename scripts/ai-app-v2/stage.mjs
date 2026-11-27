@@ -215,7 +215,7 @@ export function kit(X) {
   /** it grows up from the paper at t (scale from nothing, a slight overshoot) */
   const grow = (id, t, o = {}) => { const s = o.sc ?? at0(id).sc ?? 1, d = o.dur ?? .45; show(id, t); key(id, 'at.sc', 0, .001); key(id, 'at.sc', t, .001); key(id, 'at.sc', t + d * .7, s * 1.06, 'eout'); key(id, 'at.sc', t + d, s, 'eio'); return t + d; };
   /** it shrinks away at t and is gone */
-  const gone = (id, t, o = {}) => { const s = valueAt(id, 'at.sc', t) ?? at0(id).sc ?? 1, d = o.dur ?? .3, w = o.swell === false ? 0 : .08; key(id, 'at.sc', t, s); if (w) key(id, 'at.sc', t + w, s * 1.06, 'eout'); key(id, 'at.sc', t + w + d, .001, 'ein'); hide(id, t + w + d + .01); return t + w + d; };
+  const gone = (id, t, o = {}) => { const s = valueAt(id, 'at.sc', t) ?? at0(id).sc ?? 1, d = o.dur ?? .3, w = o.swell === false ? 0 : .08; key(id, 'at.sc', t, s); if (w) key(id, 'at.sc', t + w, s * 1.06, 'eout'); key(id, 'at.sc', t + w + d, .001, o.ease ?? 'ein'); hide(id, t + w + d + .01); return t + w + d; };
   /** a word or a few lying on the paper (along: 'x' reads down to the right, 'z' up to the right) or standing to face
    *  the camera ('stand'); typed out from t */
   const label = (id, text, [x, z], t, o = {}) => {
@@ -294,7 +294,7 @@ export function kit(X) {
     // (a round piece reaches its radius every way, whatever its turn)
     const ex = (F.round ? F.hx : Math.abs(F.hx * c) + Math.abs(F.hz * sn)) * F.sc, ez = (F.round ? F.hz : Math.abs(F.hx * sn) + Math.abs(F.hz * c)) * F.sc;
     const at = side === '+x' ? [F.c[0] + ex + gap + h / 2, F.c[1] + sh] : side === '-x' ? [F.c[0] - ex - gap - h / 2, F.c[1] + sh] : side === '+z' ? [F.c[0] + sh, F.c[1] + ez + gap + h / 2] : [F.c[0] + sh, F.c[1] - ez - gap - h / 2];
-    label(id, text, [+at[0].toFixed(1), +at[1].toFixed(1)], t, { px, along: side.endsWith('x') ? 'z' : 'x', about: o.about ?? `"${text}", the name of ${of}, at its front edge.`, ...(o.color && { color: o.color }) });
+    label(id, text, [+at[0].toFixed(1), +at[1].toFixed(1)], t, { px, along: side.endsWith('x') ? 'z' : 'x', about: o.about ?? `"${text}", the name of ${of}, at its front edge.`, ...(o.color && { color: o.color }), ...(o.y != null && { y: o.y }) });
     nodeOf(id).rel = { role: 'name', of };
     return id;
   };
@@ -327,7 +327,7 @@ export function kit(X) {
    *  rides it and, with o.into, flies into that piece at the end (rule: responses back in soft ink, comment 23) */
   const reply = (id, linkId, t, o = {}) => {
     const L = LINKS.get(linkId); if (!L) throw new Error(`no link ${linkId}`);
-    link(id, L.to, L.from, { kind: L.kind, color: o.color ?? P_.inkSoft, bead: o.color ?? P_.inkSoft, w: L.w, via: [...L.via].reverse(), about: `The response: ${linkId} drawn back from ${L.to} to ${L.from} in soft ink.` });
+    link(id, L.to, L.from, { kind: L.kind, color: o.color ?? P_.inkSoft, bead: o.color ?? P_.inkSoft, w: L.w, via: [...L.via].reverse(), ...(o.gap0 != null && { gap0: o.gap0 }), ...(o.gap1 != null && { gap1: o.gap1 }), about: `The response: ${linkId} drawn back from ${L.to} to ${L.from} in soft ink.` });
     const dur = o.dur ?? .7; runLink(id, t, dur, { beads: o.beads ?? false });
     key(linkId, 'at.a', t, 1); key(linkId, 'at.a', t + .45, .3, 'eio');
     if (o.payload) {

@@ -91,8 +91,8 @@ export function build(X) {
   put('s1', 'block', 'Server one: a porcelain cube, 1 on its faces.', S1, { w: 110, h: 110, d: 110, front: '1', right: '1', face: 'strong' }, { a: 0 }); grow('s1', t35('server'));
   put('s4', 'block', 'Server four: a porcelain cube, 4 on its faces.', S4, { w: 110, h: 110, d: 110, front: '4', right: '4', face: 'strong' }, { a: 0 }); grow('s4', t35('server', 1));
   put('gpc', 'gpu', 'A GPU worker in the cloud.', GPC, { n: 1 }); key('gpc', 'count', 0, 0); ramp('gpc', 'count', t35('gpu') - .2, .5, 0, 1, 'eout');
-  RUN.forEach(([id, w, t, y], k) => { put(id, 'container', 'A running copy of the same image: a container.', w, { L: 120 }, { a: 0, sc: .55, y, rot: Math.PI / 2 }); drop(id, t + .1, { y: k === 3 ? 175 : y, h: 160 }); coin(`ok${k}`, 'ok', [w[0] + 80, w[1] + 80], t + .5); });
-  label('l-cont', 'container', C.W(-300, 300), t35('runs') + .2, { px: 20, color: P_.tealDeep });
+  RUN.forEach(([id, w, t, y], k) => { put(id, 'container', 'A running copy of the same image: a container.', w, { L: 120 }, { a: 0, sc: .55, y, rot: Math.PI / 2 }); drop(id, t + .1, { y: k === 3 ? 175 : y, h: 160 }); K.healthy([id], t + .5, { t1: END - .4 }); });
+  K.name('l-cont', 'container', 'cp0', t35('runs') + .2, { px: 20, side: '+x', gap: -10, color: P_.tealDeep });
   status('hud-same', 'SAME IMAGE · EVERYWHERE', t35('cloud') - .4, END - .3, { color: P_.teal, ink: '#f7f3ea' });
   go(END - .9, END, iso(station('spike'), 0, 0, ENTRY_O));
   settle();

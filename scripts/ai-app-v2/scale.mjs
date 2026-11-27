@@ -21,7 +21,11 @@ export function build(X) {
   const A = panel('ceiling', 322), R = A.R;
   camera(A.view(1.08)); hold(0, t30('so') - .02, A.view(1.08), .95);
   // "Our database is cached. Our heavy AI jobs are queued. Our semantic search is flying": three teal ticks
-  [['cached', 'cached', 210], ['queued', 'queued', 328], ['search', 'flying', 446]].forEach(([s, w, x], k) => { coin(`tick${k}`, 'ok', R(x - 38, 150), t28(w) - .1, { sc: 1.35 }); tag(`lt${k}`, s, R(x + 12, 152), t28(w), { px: 22, face: 'strong', color: P_.tealDeep }); sink(`tick${k}`, 'in', t28('yet') + k * .1); unlabel(`lt${k}`, t28('yet') + k * .1); });
+  [['cached', 'cached', 210, 'redis', {}, .42], ['queued', 'queued', 328, 'queue', { n: 8 }, .5], ['search', 'flying', 446, 'vectordb', { h: 90, r: 42 }, .6]].forEach(([s, w, x, type, params, sc], k) => {
+    const id = `rc${k}`; put(id, type, `The ${type} built earlier, working.`, R(x, 118), params, { a: 0, sc, ...(type !== 'queue' && { rot: Math.PI / 4 }) }); grow(id, t28(w) - .25, { sc });
+    if (type === 'queue') { key(id, 'count', 0, 0); ramp(id, 'count', t28(w) - .15, .5, 0, 8, 'linear'); } if (type === 'vectordb') { key(id, 'rise', 0, 0); ramp(id, 'rise', t28(w) - .15, .5, 0, 1, 'linear'); }
+    K.healthy([id], t28(w), { t1: t28('yet') + k * .1 }); tag(`lt${k}`, s, R(x, 155), t28(w), { px: 22, face: 'strong', color: P_.tealDeep }); K.rel(`lt${k}`, { role: 'name', of: id });
+    gone(id, t28('yet') + .2 + k * .1); unlabel(`lt${k}`, t28('yet') + k * .1); });
   // "at one hundred fifty thousand users, the app freezes again": the crowd all round the top; the one server
   put('crowdT', 'crowd', '150,000 users: big ink figures all along the top.', R(330, -40), { kind: 'people', n: 300, rx: 330, rz: 330, seed: 91, scale: 2.0 }); key('crowdT', 'count', 0, 0); ramp('crowdT', 'count', t28('one'), 1.2, 0, 1, 'eout'); run('crowdT', 'walk', 0, t30('so') + 1, .4);
   put('crowdL', 'crowd', 'More users at the left.', R(10, 150), { kind: 'people', n: 80, rx: 150, rz: 150, seed: 93, scale: 2.0 }); key('crowdL', 'count', 0, 0); ramp('crowdL', 'count', t28('fifty') + .2, 1.0, 0, 1, 'eout'); run('crowdL', 'walk', 0, t30('so') + 1, .4);
@@ -55,14 +59,14 @@ export function build(X) {
   const B = panel('replicas', 322), Q = B.R;
   hop(t30('so'), t30('so') + 1.1, B.view(1.08)); hold(t30('so') + 1.1, t30('enter') - .1, B.view(1.08), .95);
   const CUB = [[228, 262], [322, 212], [416, 162], [512, 112]];
-  put('trunk', 'track', 'A thick teal track coming in from the top left.', B.st, { points: B.rel([[70, -10], [170, 80], [228, 168]]), color: P_.teal, w: 30, head: 0 }); key('trunk', 'draw', 0, 0); ramp('trunk', 'draw', t30('horizontal'), .6, 0, 1, 'eout');
-  track('header', 'The teal track running behind the copies.', B, [[222, 175], [600, -20]], { w: 26 }); ramp('header', 'draw', t30('four'), 1.2, 0, 1, 'eout');
+
   CUB.forEach(([x, y], k) => { cube(`c${k}`, k + 1, Q(x, y)); grow(`c${k}`, k ? t30('four') + k * .3 : t30('instead'), { sc: .62 }); ramp(`c${k}`, 'glow', (k ? t30('four') + k * .3 : t30('instead')) + .2, .4, 0, .6); });
   label('l-copies', '4 IDENTICAL COPIES', Q(585, 238), t30('copies'), { px: 16, along: 'z', face: 'strong' });
   // "when a user types vibelens dot app, which of the four servers gets the request?": a request stops at the fork, ?
-  bead('ask', P_.teal, Q(70, -10), { r: 13 }); send('ask', [Q(70, -10), Q(170, 80), Q(222, 160)], t30('types'), 1.0, { keep: true });
-  tag('l-url', 'vibelens.app', Q(110, 120), t30('vibelens'), { px: 15 });
-  tag('l-which', '?', Q(235, 115), t30('which'), { px: 40, face: 'strong', color: P_.coralDeep });
+  bead('ask', P_.teal, Q(70, -10), { r: 15 }); send('ask', [Q(70, -10), Q(130, 60), Q(160, 102)], t30('types'), 1.0, { keep: true });
+  tag('l-url', 'vibelens.app', Q(80, 205), t30('vibelens'), { px: 15 });
+  CUB.forEach(([x, y], k) => { path(`which${k}`, 'A dashed line from the waiting request to one copy: which one?', B, [[176, 104], [x - 54, y - 48]], { col: P_.inkSoft, beads: 0, head: 1 }); ramp(`which${k}`, 'draw', t30('which') + k * .12, .45, 0, 1, 'eout'); });
+  tag('l-which', '?', Q(160, 52), t30('which'), { px: 44, face: 'strong', color: P_.coralDeep });
 
   // ═════════ scenes 30–31 · the load balancer and SSL (panel 03) ═════════
   const C = panel('balancer', 345), S = C.R;
@@ -76,8 +80,8 @@ export function build(X) {
   [['cu1', 50, 110, 95], ['cu2', 40, 330, 97]].forEach(([id, x, y, seed]) => { put(id, 'crowd', 'Users: little ink figures at the left.', S(x, y), { kind: 'people', n: 40, rx: 90, rz: 90, seed, scale: 1.5 }); key(id, 'count', 0, 0); ramp(id, 'count', t30('sits') - .4, .8, 0, 1, 'eout'); run(id, 'walk', 0, END, .4); });
   tag('l-u1', '150K Users', S(70, 228), t30('sits'), { px: 15 });
   [[[110, 150], [160, 185], [205, 215]], [[110, 300], [160, 275], [205, 255]]].forEach((pts, k) => { path(`front${k}`, 'Requests into the load balancer.', C, pts, { col: P_.inkSoft, bead: P_.teal, beads: 3, head: 0 }); flowOn(`front${k}`, t30('front'), END, .8); });
-  const R4 = [[432, 112], [502, 152], [578, 200]];
-  R4.forEach(([x, y], k) => { cube(`r${k}`, k + 1, S(x, y), .55); grow(`r${k}`, t30('door') + k * .15, { sc: .55 }); ramp(`r${k}`, 'glow', t30('door') + k * .15 + .3, .4, 0, .5); track(`rt${k}`, 'A teal floor track from the balancer to a copy.', C, [[352, 196 + k * 22], [395 + k * 25, 196 + k * 22 - 18], [x - 38, y + 52]], { w: 16 }); ramp(`rt${k}`, 'draw', t30('architecture') + k * .1, .5, 0, 1, 'eout'); });
+  const R4 = [[420, 98], [482, 134], [544, 170], [606, 206]];
+  R4.forEach(([x, y], k) => { cube(`r${k}`, k + 1, S(x, y), .5); grow(`r${k}`, t30('door') + k * .15, { sc: .5 }); ramp(`r${k}`, 'glow', t30('door') + k * .15 + .3, .4, 0, .5); K.link(`rt${k}`, 'lb', `r${k}`, { kind: 'track', w: 16 }); ramp(`rt${k}`, 'draw', t30('architecture') + k * .1, .5, 0, 1, 'eout'); });
   label('l-rep', 'REPLICAS 1-4', S(530, 292), t30('architecture') + .3, { px: 15, along: 'z' });
   // scene 31: "handles SSL encryption for HTTPS": the padlock shuts, SSL
   key('lb', 'lock', 0, 1); key('lb', 'lock', t31('ssl') - .1, 1); key('lb', 'lock', t31('ssl') + .25, 0, 'ein');
@@ -85,9 +89,8 @@ export function build(X) {
   // "blocks malformed traffic": a coral request bounces off
   bead('bad', P_.coral, S(110, 300), { r: 11 }); send('bad', [S(110, 300), S(215, 258), S(150, 330)], t31('blocks'), 1.0);
   // "checks which backend servers are healthy": a teal tick by each copy; "deals requests out evenly"
-  R4.forEach(([x, y], k) => { coin(`ok${k}`, 'ok', S(x, y), t31('healthy') - .5 + k * .15, { sc: .7, y: 64 }); K.rel(`ok${k}`, { role: 'mark', of: `r${k}`, on: `r${k}` }); });
-  const lane = (k) => [S(352, 196 + k * 22), S(395 + k * 25, 196 + k * 22 - 18), S(R4[k][0] - 38, R4[k][1] + 52)];
-  for (let i = 0; i < 6; i++) { const k = i % 3; bead(`deal${i}`, P_.teal, S(300, 230), { r: 9 }); send(`deal${i}`, lane(k), t31('deals') + i * .42, .9); }
+  K.healthy(R4.map((_, k) => `r${k}`), t31('healthy') - .5, { step: .15, t1: t31('if') - .2 });
+  for (let i = 0; i < 8; i++) { const k = i % 4; bead(`deal${i}`, P_.teal, S(300, 230), { r: 9 }); send(`deal${i}`, K.linkPts(`rt${k}`), t31('deals') + i * .32, .8); }
 
   // ═════════ scene 31, end · the failover (panel 04) ═════════
   const D = panel('failover', 345), U = D.R;
@@ -98,10 +101,10 @@ export function build(X) {
   F4.forEach(([x, y], k) => { cube(`f${k}`, k + 1, U(x, y), .52); grow(`f${k}`, t31('if') + .1 + k * .08, { sc: .52 }); K.link(`ft${k}`, 'lb2', `f${k}`, { kind: 'track', w: 16 }); ramp(`ft${k}`, 'draw', t31('if') + .2 + k * .05, .3, 0, 1, 'eout'); });
   [[[-10, 345], [150, 300], [290, 265]], [[60, 345], [190, 312], [300, 280]]].forEach((pts, k) => { path(`inc${k}`, 'Requests coming in to the balancer.', D, pts, { bead: P_.teal, beads: 4, head: 0 }); flowOn(`inc${k}`, t31('if') + .2, END, .7); });
   // "If server three crashes": copy 3 goes coral, a cross, OFFLINE; "stops sending it traffic": its track fades
-  ramp('f2', 'hot', t31('crashes') - .1, .35, 0, 1); coin('x2', 'fail', U(585, 140), t31('crashes') + .1, { sc: .9 });
-  tag('l-off', 'OFFLINE', U(612, 168), t31('crashes') + .2, { px: 17, face: 'strong', color: P_.coralDeep });
+  ramp('f2', 'hot', t31('crashes') - .1, .35, 0, 1); coin('x2', 'alert', U(538, 188), t31('crashes') + .1, { sc: .9, y: 60 }); K.rel('x2', { role: 'mark', of: 'f2', on: 'f2' });
+  tag('l-off', 'OFFLINE', U(556, 182), t31('crashes') + .2, { px: 15, face: 'strong', color: P_.coralDeep, y: 82 }); K.rel('l-off', { role: 'name', of: 'f2' });
   key('ft2', 'draw', t31('stops'), 1); key('ft2', 'draw', t31('stops') + .4, 0, 'ein');
-  const lane2 = (k) => [U(392, 200 + k * 20), U(F4[k][0] - 48, F4[k][1] + 58)];
+  const lane2 = (k) => K.linkPts(`ft${k}`);
   for (let i = 0; i < 9; i++) { const k = [0, 1, 3][i % 3]; bead(`d2${i}`, P_.teal, U(340, 240), { r: 9 }); send(`d2${i}`, lane2(k), t31('stops') + .4 + i * .4, .8); }
   // "users never even notice": ZERO DROPPED TRAFFIC; the status
   label('l-zero', 'ZERO DROPPED TRAFFIC', U(555, 300), t31('never'), { px: 15, along: 'z', face: 'strong' });

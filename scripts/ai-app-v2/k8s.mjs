@@ -29,9 +29,9 @@ export function build(X) {
   label('l-10m', '10M followers', A.W(-300, 62), t36('followers'), { px: PX }); K.rel('l-10m', { role: 'name', of: 'crowd' });
   // "traffic multiplies tenfold": requests flood toward the containers
   [[[-170, -150], [-40, -150], [60, -150]], [[-160, -60], [-20, -90], [80, -110]], [[-170, 30], [0, -10], [150, -50]]].forEach((pts, k) => { path(`fl${k}`, 'Requests flooding toward the containers.', A, pts, { beads: 6, head: 0 }); flowOn(`fl${k}`, t36('traffic') + k * .1, END, 1.6, .5); });
-  label('l-x10', '×10 traffic', A.W(-40, -230), t36('tenfold'), { px: PX, color: P_.coralDeep });
+  label('l-x10', '×10 traffic', A.W(-150, -310), t36('tenfold'), { px: PX, color: P_.coralDeep });
   // "Two of your API containers run out of memory and crash": two go coral, crosses
-  for (const k of [1, 2]) { ramp(`c${k}`, 'hot', t36('memory') + (k - 1) * .3, .4, 0, 1); coin(`x${k}`, 'fail', [C4[k][0] + 70, C4[k][1] + 70], t36('crash') + (k - 1) * .2); }
+  for (const k of [1, 2]) { ramp(`c${k}`, 'hot', t36('memory') + (k - 1) * .3, .4, 0, 1); coin(`x${k}`, 'alert', [C4[k][0] + 70, C4[k][1] + 70], t36('crash') + (k - 1) * .2); K.rel(`x${k}`, { role: 'mark', of: `c${k}` }); }
   // "fifty thousand AI image jobs pile up in your message queue": the queue full; 50,000 jobs
   put('q', 'queue', 'The message queue, full of job tickets.', Q, { n: 11 }, { a: 0 }); grow('q', t36('meanwhile') - .3); key('q', 'count', 0, 0); ramp('q', 'count', t36('meanwhile'), 2.2, 0, 11, 'linear');
   label('l-jobs', '50,000 jobs', A.W(300, 320), t36('thousand'), { px: PX, color: P_.coralDeep });
@@ -56,7 +56,7 @@ export function build(X) {
   // "You need the system to …": the back row goes down (only what is needed runs)
   BACK.forEach((_, k) => { key(`g${k}`, 'count', t37('need') + k * .08, 3); key(`g${k}`, 'count', t37('need') + .5 + k * .08, 0, 'ein'); });
   // "automatically heal crashed containers": two crossed containers at the right turn healthy
-  CB.forEach((c, k) => { cont(`h${k}`, c); grow(`h${k}`, t37('need') + k * .1, { sc: .6 }); if (k < 2) { key(`h${k}`, 'hot', 0, 1); coin(`hx${k}`, 'fail', [c[0] + 70, c[1] + 70], t37('need') + .1); to(`h${k}`, 'hot', t37('heal') + k * .2, 0, .5); key(`hx${k}`, 'in', t37('heal') + k * .2, 1); key(`hx${k}`, 'in', t37('heal') + k * .2 + .3, 0); coin(`hk${k}`, 'ok', [c[0] + 70, c[1] + 70], t37('heal') + k * .2 + .3); K.rel(`hx${k}`, { role: 'mark', of: `h${k}` }); K.rel(`hk${k}`, { role: 'mark', of: `h${k}` }); } });
+  CB.forEach((c, k) => { cont(`h${k}`, c); grow(`h${k}`, t37('need') + k * .1, { sc: .6 }); if (k < 2) { key(`h${k}`, 'hot', 0, 1); coin(`hx${k}`, 'alert', [c[0] + 70, c[1] + 70], t37('need') + .1); to(`h${k}`, 'hot', t37('heal') + k * .2, 0, .5); key(`hx${k}`, 'in', t37('heal') + k * .2, 1); key(`hx${k}`, 'in', t37('heal') + k * .2 + .3, 0); K.healthy([`h${k}`], t37('heal') + k * .2 + .3, { t1: t37('orchestration') - .2 }); K.rel(`hx${k}`, { role: 'mark', of: `h${k}` }); } });
   label('l-heal', 'self-healing', Bs(600, 60), t37('heal'), { px: PX, color: P_.tealDeep }); K.rel('l-heal', { role: 'aside' });
   // "spin up dozens of extra API and GPU workers when the queue spikes": the back row comes up again, busy;
   // "and then shut them back down at six AM": it goes down again
@@ -66,8 +66,8 @@ export function build(X) {
   // "That is Container Orchestration … Kubernetes, running on a Cloud Provider like AWS, Google Cloud, or Azure":
   // the rest sinks, the tower drops where the containers stood, its logos float in an arc above it
   FRONT.forEach((_, k) => { key(`g${k + 3}`, 'count', t37('orchestration') - .5 + k * .06, 3); key(`g${k + 3}`, 'count', t37('orchestration') + k * .06, 0, 'ein'); });
-  CB.forEach((_, k) => gone(`h${k}`, t37('orchestration') - .2 + k * .05)); for (const id of ['hk0', 'hk1']) { key(id, 'in', t37('orchestration') - .2, 1); key(id, 'in', t37('orchestration'), 0); } unlabel('l-heal', t37('orchestration') - .2); unlabel('l-6am', t37('orchestration') - .3);
-  put('tw', 'k8s', 'Kubernetes: a porcelain tower with a ship\'s wheel on its top.', TW, { size: 150 }, { a: 0 }); drop('tw', t37('kubernetes') - .3, { h: 260 });
+  CB.forEach((_, k) => gone(`h${k}`, t37('orchestration') - .2 + k * .05));  unlabel('l-heal', t37('orchestration') - .2); unlabel('l-6am', t37('orchestration') - .3);
+  put('tw', 'k8s', 'Kubernetes: a porcelain tower with a ship\'s wheel on its top.', TW, { size: 150 }, { a: 0 }); drop('tw', t37('orchestration') - .1, { h: 260 });
   label('l-orch', 'Container Orchestration', Bs(560, 250), t37('orchestration'), { px: 26, face: 'strong' }); K.rel('l-orch', { role: 'aside' });
   K.logos([['lg-k8s', 'logo-kubernetes', 'Kubernetes', t37('kubernetes')], ['lg37-0', 'amazon-web-services-logo', 'AWS', t37('aws') - .05], ['lg37-1', 'logo-googlecloud', 'Google Cloud', t37('google') - .05], ['lg37-2', 'logo-azure', 'Azure', t37('azure') - .05]], 'tw', { t1: t38('if'), spacing: 104, size: 56 });
   const VT = K.view(['tw'], { t: t38('if') - .1, also: ['l-orch', 'lg-k8s', 'lg37-0', 'lg37-1', 'lg37-2'], pad: .1 });
@@ -86,7 +86,7 @@ export function build(X) {
   // "CPUs, GPUs, storage, and networking": four pieces stand up on the tray, named one at a time
   [['cpu', 'block', { w: 70, h: 40, d: 70, top: 'CPU', face: 'strong' }, [0, 150], 'cpus', 150], ['gpuT', 'gpu', { n: 2 }, [290, -50], 'gpus', 250], ['stor', 'bucket', {}, [200, 60], 'storage', 190], ['net', 'cdn', { r: 50 }, [110, 115], 'networking', 112]].forEach(([id, type, params, [u, v], w, ly]) => {
     put(id, type, `Rentable ${w}.`, Cs(u, v), params, { a: 0, y: 60, sc: type === 'bucket' ? .6 : 1, ...(type === 'bucket' && { rot: Math.PI / 4 }) }); if (type === 'gpu') { key(id, 'count', 0, 1); } grow(id, t38(w) - .05, { sc: type === 'bucket' ? .6 : 1 }); K.rel(id, { on: 'cloud' });
-    label(`l-${id}`, w === 'cpus' ? 'CPU' : w === 'gpus' ? 'GPU' : w.toUpperCase(), Cs(u, v), t38(w), { px: 20, along: 'stand', y: ly, color: P_.tealDeep }); unlabel(`l-${id}`, t38('kubernetes') + .3); K.rel(`l-${id}`, { role: 'name', of: id });
+    if (w !== 'cpus') { K.name(`l-${id}`, w === 'gpus' ? 'GPU' : w === 'storage' ? 'Storage' : 'Network', id, t38(w), { px: 18, side: '+x', y: 60, gap: w === 'networking' ? -10 : undefined, color: P_.tealDeep }); unlabel(`l-${id}`, t38('kubernetes') + .3); } void ly;
   });
   label('l-sec', '$ / second', Cs(430, -300), t38('second'), { px: 24, face: 'strong', along: 'stand', y: 0, color: P_.tealDeep }); unlabel('l-sec', t38('kubernetes'));
   // "Kubernetes is the automated port captain": the wheel turns, it lights; port captain
@@ -118,8 +118,8 @@ export function build(X) {
   // "Managed services like Cloud Run, E-C-S, or Railway give you auto-scaling containers": a tray of three
   put('mtray', 'block', 'A small porcelain tray: managed services.', MG, { w: 320, h: 14, d: 180, r: 22 }, { a: 0 }); grow('mtray', t39('managed') - .2);
   label('l-mg', 'managed', D.W(260, 230), t39('managed'), { px: PX, face: 'strong' });
-  [['logo-googlecloud', 'Cloud Run', 'cloud'], ['amazon-web-services-logo', 'ECS', 'e-c-s'], ['logo-railway', 'Railway', 'railway']].forEach(([a, n, w], k) => { logo(`lg39-${k}`, a, n, D.W(170 + k * 90, 40 + k * 5), t39(w) - .05, null, { size: 60 }); X.I.find(q => q.id === `lg39-${k}`).at.y = 14; });
-  ['m0', 'm1'].forEach((id, k) => { cont(id, D.W(180 + k * 120, -90 + k * 20), { sc: .45 }); key(id, 'at.sc', 0, .001); for (let r = 0; r < 4; r++) { const t = t39('auto-scaling') + r * .9 + k * .2; show(id, t39('auto-scaling') + k * .2); key(id, 'at.sc', t, r % 2 ? .45 : .001); key(id, 'at.sc', t + .4, r % 2 ? .001 : .45, 'eio'); } key(id, 'at.sc', t39('auto-scaling') + 4, .45); });
+  [['logo-googlecloud', 'Cloud Run', 'cloud'], ['amazon-web-services-logo', 'ECS', 'e-c-s'], ['logo-railway', 'Railway', 'railway']].forEach(([a, n, w], k) => { logo(`lg39-${k}`, a, n, D.W(170 + k * 90, -40 + k * 5), t39(w) - .05, null, { size: 60 }); X.I.find(q => q.id === `lg39-${k}`).at.y = 14; });
+  ['m0', 'm1'].forEach((id, k) => { cont(id, D.W(190 + k * 120, 105 + k * 10), { sc: .45, y: 14 }); key(id, 'at.sc', 0, .001); for (let r = 0; r < 4; r++) { const t = t39('auto-scaling') + r * .9 + k * .2; show(id, t39('auto-scaling') + k * .2); key(id, 'at.sc', t, r % 2 ? .45 : .001); key(id, 'at.sc', t + .4, r % 2 ? .001 : .45, 'eio'); } key(id, 'at.sc', t39('auto-scaling') + 4, .45); });
   label('l-auto', 'auto-scaling', D.W(300, -200), t39('auto-scaling'), { px: PX, color: P_.tealDeep });
   // "Kubernetes shines when you are juggling dozens of services, custom GPU workloads, and massive traffic swings"
   ramp('tw4', 'glow', t39('shines'), .4, 0, 1); run('tw4', 'spin', t39('shines'), END, .35);

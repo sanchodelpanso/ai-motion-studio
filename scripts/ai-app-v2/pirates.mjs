@@ -26,7 +26,10 @@ export function build(X) {
   // "no lock on the door": object storage (the glass box) and someone beside it; "change a user ID in the URL"
   put('box', 'glasscube', 'Object Storage: a frosted glass box of photos.', R(428, 268), { size: 150 }, { a: 0, sc: .36 }); grow('box', t9('first'), { sc: .36 });
   tag('l-box', 'Object Storage', R(520, 300), t9('first') + .3);
-  put('thief', 'crowd', 'Someone: one little coral figure by the box.', R(283, 262), { kind: 'people', n: 1, rx: 4, rz: 4, seed: 2, scale: 1.6, color: P_.coralDeep });
+  put('thief', 'crowd', 'Someone: one coral figure by the box.', R(283, 262), { kind: 'people', n: 1, rx: 4, rz: 4, seed: 2, scale: 2.6, color: P_.coralDeep });
+  put('padlock', 'balancer', 'An open padlock on the box: no lock on the door.', R(468, 246), { size: 56 }, { a: 0, rot: Math.PI / 4 }); key('padlock', 'lock', 0, 1); K.pop('padlock', t9('lock') - .1); K.gone('padlock', t9('second'));
+  for (let k = 0; k < 3; k++) { put(`stolen${k}`, 'photocard', 'A private photo flying out of the box to the person.', R(420, 262), { photo: k % 2 ? 'vibelens-portrait' : 'vibelens-home-photo', w: 46, d: 36 }, { a: 0, y: 24 }); send(`stolen${k}`, [R(420, 258), R(345, 236), R(300, 256)], t9('downloading') + k * .45, .85); }
+  { const V1 = K.view(['thief', 'box', 'padlock'], { pad: .14, top: .13, pts: [R(318, 300), R(318, 280)] }); go(t9('first') - .2, t9('someone') + .7, V1); go(t9('second') - .3, t9('second') + .8, A.view(1.08)); }
   key('thief', 'count', 0, 0); ramp('thief', 'count', t9('someone'), .3, 0, 1);
   put('grab', 'path', 'A curved ink arrow between the figure and the box.', A.st, { points: A.rel([[300, 248], [345, 232], [392, 246]]), color: P_.ink, beads: 0, dash: 30 }); key('grab', 'draw', 0, 0); ramp('grab', 'draw', t9('lock'), .5, 0, 1, 'eout');
   tag('uid1', '?user_id=402', R(318, 280), t9('change'));
@@ -51,9 +54,16 @@ export function build(X) {
   const B = panel('auth', 322), Q = B.R;
   hop(t10('you'), t10('you') + 1.1, B.view(1.08)); hold(t10('you') + 1.1, t12('authorization'), B.view(1.08), .95);
   // "Authentication, Authorization, and Rate Limiting": the three words stacked large, then they go
-  [['Authentication', 'authentication'], ['Authorization', 'authorization'], ['Rate Limiting', 'rate']].forEach(([s, w], k) => { tag(`three${k}`, s, Q(328, 120 + k * 42), t10(w), { px: 26, face: 'strong', color: k === 0 ? P_.tealDeep : P_.ink }); unlabel(`three${k}`, t10('cleanly') + .2 + k * .1, .4); });
+  [['Authentication', 'authentication', 'gate', { variant: 'auth', text: 'WHO?' }], ['Authorization', 'authorization', 'gate', { variant: 'auth', text: 'ALLOWED?' }], ['Rate Limiting', 'rate', 'gauge', { r: 62 }]].forEach(([s, w, type, params], k) => {
+    const pid = `three-p${k}`, lid = `three${k}`, sc = type === 'gauge' ? .62 : .5, xs = [[208, 328, 448], [262, 328, 394], [170, 328, 486]], at3 = (j) => Q(xs[j][k], 218), lab = (j) => Q(xs[j][k], type === 'gauge' ? 246 : 256);
+    put(pid, type, `${s}: a small piece of its own.`, at3(0), params, { a: 0, sc, ...(type === 'gauge' && { rot: Math.PI / 4 }) }); grow(pid, t10(w) - .1, { sc }); if (type === 'gauge') { key(pid, 'level', 0, .5); } else key(pid, 'band', 0, 0);
+    tag(lid, s, lab(0), t10(w), { px: 18, face: 'strong', color: k === 0 ? P_.tealDeep : P_.ink }); K.rel(lid, { role: 'name', of: pid });
+    for (const id of [pid, lid]) { const f = id === pid ? at3 : lab; for (const [tt, j] of [[t10('lump') - .05, 0], [t10('together') + .3, 1], [t10('split') - .05, 1], [t10('cleanly') + .1, 2]]) { const q = f(j); key(id, 'at.x', tt, q[0], 'eio'); key(id, 'at.z', tt, q[1], 'eio'); } }
+    gone(pid, t10('authentication', 1) - .45 + k * .06); unlabel(lid, t10('authentication', 1) - .45 + k * .06, .3);
+  });
   // "who are you?": the gate, WHO? round its arch, its coral wristband on the peg; the teal track through it
-  put('gate', 'gate', 'The auth gate: a porcelain arch, WHO? round its top, a coral wristband on its peg.', Q(348, 262), { variant: 'auth', text: 'WHO?' }, { a: 0, sc: 1.05 }); grow('gate', t10('authentication', 1), { sc: 1.05 });
+  put('gate', 'gate', 'The auth gate: a porcelain arch, WHO? round its top, a coral wristband on its peg.', Q(348, 262), { variant: 'auth', text: 'WHO?' }, { a: 0, sc: 1.05 }); grow('gate', t10('authentication', 1), { sc: 1.05 }); key('gate', 'band', 0, 0);
+  for (const key of ['hidden|three-p2|three-p1', 'hidden|three-p1|three-p0', 'hid|three-p1|three-p0', 'hid|three-p2|three-p1', 'cover|three-p2|three-p1', 'cover|three-p1|three-p0']) X.allow(key, 'on "lump these together" the three pieces bunch up for a moment: the narration\'s point, before they split');
   X.allow('hidden|lane|gate', 'the lane runs through the gate\'s opening: the arch stands over it by design');
   X.allow('hidden|ball0|gate', 'the request rolls through the gate\'s opening (a moment inside the arch)');
   X.allow('hidden|ball1|gate', 'the request rolls through the gate\'s opening (a moment inside the arch)');
@@ -114,7 +124,7 @@ export function build(X) {
   const D = panel('ratelimit', 345), U = D.R;
   hop(t13('and'), t13('and') + 1.1, D.view(1.08)); hold(t13('and') + 1.1, END - 1.0, D.view(1.08), .95);
   put('users3', 'crowd', '10K users: a dense crowd of little ink figures.', U(150, 215), { kind: 'people', n: 480, rx: 160, rz: 160, seed: 31, scale: .95 }); key('users3', 'count', 0, 0); ramp('users3', 'count', t13('and') + .4, 1.0, 0, 1, 'eout'); run('users3', 'walk', t13('and'), END, .5);
-  label('l-users3', '10K Users', U(140, 302), t13('and') + .8, { px: 12, along: 'z' });
+  label('l-users3', '10K Users', U(118, 352), t13('and') + .8, { px: 12, along: 'z' });
   put('bots3', 'crowd', 'Bots: coral clay robots.', U(248, 318), { kind: 'bots', n: 14, rx: 40, rz: 34, seed: 5, scale: .7 }); key('bots3', 'count', 0, 0); ramp('bots3', 'count', t13('and') + .5, .8, 0, 1, 'eout'); run('bots3', 'walk', t13('and'), END, .9);
   label('l-bots3', 'Bots', U(196, 332), t13('and') + .8, { px: 12, along: 'z', color: P_.coralDeep });
   put('gate3', 'gate', 'The Security Gate: Auth · Authz · 5/hr across its opening.', U(418, 238), { variant: 'security' }, { a: 0, sc: .68 }); grow('gate3', t13('and') + .3, { sc: .68 });
@@ -129,14 +139,14 @@ export function build(X) {
   // teal requests through the gate to the server
   [[[300, 198], [345, 214], [385, 220]], [[285, 255], [330, 250], [385, 242]]].forEach((pts, k) => { path(`pass${k}`, 'A dashed teal path from the users into the gate.', D, pts, { beads: 2, r: 8 }); flowOn(`pass${k}`, t13('and') + .9 + k * .2, END, .45); });
   // "The bots slam into a wall of four-twenty-nine": the shield comes up glowing; coral requests bounce off it
-  put('shield', 'shield', 'The 429 shield: glowing coral, "429".', U(532, 272), { text: '429', w: 110, h: 138 }, { a: 0, sc: .62, rot: Math.PI / 4 }); key('shield', 'in', 0, 0); key('shield', 'glow', 0, 0);
+  put('shield', 'shield', 'The 429 shield: glowing coral, "429", in the bots\' lane.', U(372, 296), { text: '429', w: 110, h: 138 }, { a: 0, sc: .62, rot: Math.PI / 4 }); key('shield', 'in', 0, 0); key('shield', 'glow', 0, 0);
   show('shield', t13('slam') - .2); ramp('shield', 'in', t13('slam') - .2, .4, 0, 1, 'eout'); ramp('shield', 'glow', t13('slam'), .4, 0, 1);
   for (let k = 0; k < 7; k++) {
     const t = t13('slam') + .45 + k * .5, id = `hit${k}`;
-    bead(id, P_.coral, U(290, 320), { r: 9 }); send(id, [U(290, 318 - (k % 2) * 10), U(492, 290 + (k % 3) * 6), U(470 + (k % 2) * 30, 330)], t, .75, { ease: 'linear' });
+    bead(id, P_.coral, U(250, 330), { r: 9 }); send(id, [U(250, 330 - (k % 2) * 10), U(338, 306 + (k % 3) * 5), U(300 + (k % 2) * 20, 345)], t, .75, { ease: 'linear' });
     key('shield', 'hit', t + .48, 0); key('shield', 'hit', t + .53, 1); key('shield', 'hit', t + .8, 0);
   }
-  tag('l-429', 'Too Many Requests', U(540, 318), t13('too'), { color: P_.coralDeep });
+  tag('l-429', 'Too Many Requests', U(420, 350), t13('too'), { color: P_.coralDeep });
   status('hud-protected', '10K USERS · PROTECTED', t13('wallet'), END - .3, { color: P_.teal, ink: '#f7f3ea' });
   hop(END - 1.0, END, iso(station('freeze'), 0, 0, ENTRY_O));
   settle();

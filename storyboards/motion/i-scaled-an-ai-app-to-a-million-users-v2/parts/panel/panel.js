@@ -26,7 +26,7 @@ function screen(c, W, H, st, kind) {
   } else {
     // the bar itself is raised (see build): here its names, the dotted split and the marker over it
     const x0 = W * .08, x1 = W * .92, y = H * .42, mid = x0 + (x1 - x0) * .55;
-    write(c, 'GPU 3.1s', x0 + 2, y + H * .26, H * .075, { col: P.inkSoft }); write(c, 'resolved', x1 - 2, y + H * .26, H * .075, { col: P.inkSoft, align: 'right' });
+    if (st.draw >= .3) write(c, 'GPU 2.4s', x0 + 2, y + H * .26, H * .075, { col: P.inkSoft }); if (st.draw >= .9) write(c, 'resolved', x1 - 2, y + H * .26, H * .075, { col: P.inkSoft, align: 'right' });
     c.strokeStyle = P.inkSoft; c.lineWidth = .6; c.setLineDash([2, 2]); c.beginPath(); c.moveTo(mid, y + H * .1); c.lineTo(mid, y + H * .36); c.stroke(); c.setLineDash([]);
     c.strokeStyle = P.line; c.lineWidth = .9; c.beginPath(); c.moveTo(mid - 4.5, y - H * .2); c.lineTo(mid + 4.5, y - H * .2); c.lineTo(mid, y - H * .13); c.closePath(); c.stroke();
   }

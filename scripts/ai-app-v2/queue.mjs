@@ -1,7 +1,7 @@
 // Queue (scenes 14–19, 232.7–326.0 s), take queue@paper: the creator's chapter 03 flow (refs/flow-ch03-queues-gpu.png),
 // each station laid out on its panel's own pixels and framed as it is (stage.mjs panel()): freeze (14–15, panel 01),
 // ticket (16–18, panel 02), workers (19, panel 03), dam (19, panel 04). Pieces arrive on their words (plan v2).
-import { station, panel, iso, kit, P_, ENTRY_O } from './stage.mjs';
+import { station, panel, iso, kit, P_, ENTRY_O, PITCH, FACE } from './stage.mjs';
 
 export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, hold, go, hop, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle, fly } = K;
@@ -22,8 +22,9 @@ export function build(X) {
   K.rel('srv', { on: 'tray' });
   put('ph', 'phone', 'The VibeLens phone standing, its home screen.', R(150, 250), { screen: 'home', stand: true }, { rot: 1.0, a: 0, sc: .55 }); grow('ph', .3, { sc: .55 });
   put('gpu', 'gpu', 'The AI model: a tall porcelain slab with a chip.', R(610, 120), { n: 1 }, { sc: .8 }); key('gpu', 'count', 0, 0); ramp('gpu', 'count', t14('generating'), .5, 0, 1, 'eout');
-  tag('l-gpu', 'AI model · 8–15 s', R(572, 44), t14('eight')); K.rel('l-gpu', { role: 'name', of: 'gpu' });
-  ramp('gpu', 'busy', t14('slow'), 3.2, 0, 1, 'linear');
+  tag('l-gpu', 'AI model · 8–15 s', R(572, 118), t14('eight'), { y: 150 }); K.rel('l-gpu', { role: 'name', of: 'gpu' });
+  ramp('gpu', 'busy', t14('slow'), .4, 0, .4); ramp('gpu', 'busy', t14('heavy') - .1, .35, .4, 1, 'eout'); K.nudge('gpu', t14('gpu'), { k: 1.07 }); K.nudge('gpu', t14('math'), { k: 1.07 });
+  key('ph', 'progress', 0, 0); key('ph', 'progress', t14('anywhere'), 0); key('ph', 'progress', t14('seconds') + .4, .06, 'linear');
   // "our app is synchronous … clicks Apply Filter": a request runs into the server and waits there
   tag('l-sync', 'synchronous', R(300, 80), t14('synchronous'), { px: 18, face: 'strong' });
   track('t-in', 'A teal floor track from the phone to the server.', A, [[205, 245], [420, 175]]); ramp('t-in', 'draw', t14('clicks') - .3, .6, 0, 1, 'eout');
@@ -86,7 +87,7 @@ export function build(X) {
   put('raw', 'photocard', 'The raw selfie: a photo tile.', Q(330, 110), { photo: 'vibelens-portrait', w: 62, d: 46 }, { a: 0 });
   send('raw', [Q(170, 240), Q(250, 175)], t18('uploads') + .1, .7, { keep: true }); K.rel('raw', { role: 'payload', on: 'srv2' });
   put('bk', 'bucket', 'Object Storage: the porcelain pail.', Q(555, 105), {}, { a: 0, rot: Math.PI / 4, sc: .55 }); key('bk', 'paper', 0, 0); grow('bk', t18('drops') - .2, { sc: .55 });
-  tag('l-bk', 'Object Storage', Q(560, 168), t18('object'));
+  K.name('l-bk', 'Object Storage', 'bk', t18('object'), { px: 13, side: '+x' });
   tag('l-raw', 'raw photo tile', Q(380, 32), t18('raw'));
   put('a1', 'path', 'A dashed arrow from the server up to the tile.', B.st, { points: B.rel([[350, 95], [400, 78], [418, 72]]), color: P_.inkSoft, beads: 0, dash: 7 }); key('a1', 'draw', 0, 0); ramp('a1', 'draw', t18('drops'), .4, 0, 1);
   send('raw', [Q(250, 175), Q(330, 110), Q(430, 65)], t18('drops') + .1, 1.0, { pop: false, keep: true });
@@ -97,13 +98,15 @@ export function build(X) {
   send('job', [Q(345, 192), Q(392, 210)], t18('job'), 1.2, { keep: true }); K.rel('job', { role: 'payload', on: 'q' });
   key('q', 'count', t18('queue') - .1, 9); key('q', 'count', t18('queue') + .3, 10, 'eout');
   key('q', 'lit', 0, 0); key('q', 'lit', t18('queue') + .3, 0); key('q', 'lit', t18('queue') + .31, 10);
-  tag('c1', 'user 402', Q(575, 188), t18('four-oh-two'), { px: 13 });
-  tag('c2', 'Cyberpunk Noir', Q(575, 208), t18('cyberpunk'), { px: 13 });
-  tag('c3', 'photo 99', Q(575, 228), t18('ninety-nine'), { px: 13 });
+  put('job-card', 'table', 'The job ticket\'s content on a standing card while it is read out: user 402, Cyberpunk Noir, photo 99.', Q(170, 92), { title: 'job #402', cols: ['user', 'filter', 'photo'], rows: [['402', 'Cyberpunk Noir', '99']], w: 250, h: 92, stand: 1, tilt: PITCH }, { rot: FACE, a: 0, rel: { role: 'payload', of: 'job' } });
+  show('job-card', t18('four-oh-two') - .15); key('job-card', 'in', 0, 0); key('job-card', 'in', t18('four-oh-two') - .15, 0); key('job-card', 'in', t18('four-oh-two') + .3, 1); K.gone('job-card', t18('replies') - .1);
+  key('job-card', 'write', 0, 0); key('job-card', 'write', t18('four-oh-two'), 0); key('job-card', 'write', t18('ninety-nine') + .4, 1, 'linear');
   // "replies in thirty milliseconds": the ACK arrow back to the phone; "Got it!"
   track('t-ack', 'A teal arrow back to the phone: 30 ms.', B, [[264, 214], [162, 285]], { w: 20 }); ramp('t-ack', 'draw', t18('replies'), .5, 0, 1, 'eout');
   label('l-ack', '30ms ACK', Q(227, 270), t18('thirty'), { px: 12, along: 'z' }); K.rel('l-ack', { role: 'name', of: 't-ack' });
   tag('l-got', 'Got it!', Q(98, 120), t18('got'), { px: 22, face: 'strong', color: P_.tealDeep });
+  key('ph2', 'progress', 0, 0); key('ph2', 'progress', t18('check'), 0); key('ph2', 'progress', t18('check') + 1.2, .3, 'eout'); K.nudge('ph2', t18('check'), { k: 1.06 });
+  K.pill('p-later', 'pending…', Q(150, 70), t18('check') - .05, { color: '#ebe6da', ink: P_.ink, px: 16 }); K.unpill('p-later', t18('check') + 2.2);
   for (const [dt, v] of [[0, 0], [.3, 1], [.8, .2], [1.1, 1], [1.6, 0]]) key('ph2', 'glow', t18('check') + dt, v, 'eio');
   key('q', 'lit', t18('check'), 10); key('q', 'lit', t18('check') + .5, 0); key('q', 'lit', t18('check') + .8, 10); key('q', 'lit', t18('check') + 1.3, 0);
   status('hud-ack', '30MS REPLY', t18('milliseconds'), t19('behind') + .6, { color: P_.teal, ink: '#f7f3ea' });
@@ -147,7 +150,7 @@ export function build(X) {
   // "the workers chew through it at a steady pace": a worker at the right takes tickets one by one
   put('gp4', 'gpu', 'A GPU worker at the right.', U(600, 290), { n: 1 }, { sc: 1.4 }); key('gp4', 'count', 0, 1); key('gp4', 'busy', 0, 1); show('gp4', 0); grow('gp4', t19('even') + .3, { sc: 1.4 });
   track('t-gp4', 'A teal arrow from the queue to the worker.', D, [[480, 285], [560, 322]], { w: 20 }); ramp('t-gp4', 'draw', t19('even') + .5, .4, 0, 1, 'eout');
-  label('l-gp4', 'GPU', U(520, 230), t19('even') + .6, { px: 13 });
+  K.name('l-gp4', 'GPU worker', 'gp4', t19('even') + .6, { px: 13, side: '+x' });
   for (let i = 0, t = t19('workers'); t < END - .9; t += .7, i++) { const id = `chew${i}`; put(id, 'token', 'A job ticket to the worker.', U(480, 285), { kind: 'request', text: '#', w: 30, d: 20, color: P_.tealSoft }, { a: 0, rot: -Math.PI / 4 }); send(id, [U(480, 285), U(560, 322)], t, .6); }
   status('hud-zero', 'ZERO CRASHES', t19('never'), END - .3, { color: P_.teal, ink: '#f7f3ea' });
   hop(END - 1.0, END, iso(station('storm'), 0, 0, ENTRY_O));

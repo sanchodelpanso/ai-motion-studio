@@ -9,7 +9,7 @@ function build(p) {
   const face = decal(w, d, (c, W, H, st) => {
     if (!lines) {
       write(c, s, W / 2, H / 2, px, { align: 'center', col: P.inkSoft, caps: true });
-      if (st.strike > 0) { c.strokeStyle = P.coral; c.lineWidth = px * .34; c.lineCap = 'round'; c.beginPath(); const x0 = W * .1, y0 = H * .82, x1 = W * .9, y1 = H * .18; c.moveTo(x0, y0); c.lineTo(x0 + (x1 - x0) * st.strike, y0 + (y1 - y0) * st.strike); c.stroke(); }
+      if (st.strike > 0) { c.strokeStyle = P.coral; c.lineWidth = px * .3; c.lineCap = 'round'; c.beginPath(); const x0 = W * .08, x1 = W * .92, y0 = H * .52; c.moveTo(x0, y0); c.lineTo(x0 + (x1 - x0) * st.strike, y0); c.stroke(); }
       return;
     }
     write(c, s, W * .07, px * 1.6, px * .9, { col: P.ink, face: 'strong', caps: true });

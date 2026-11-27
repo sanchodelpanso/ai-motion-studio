@@ -10,7 +10,7 @@ function build(p) {
   const cols = Array.isArray(p.cols) ? p.cols.map(String) : ['id', 'name', 'value'], rows = Array.isArray(p.rows) ? p.rows.map(r => (Array.isArray(r) ? r.map(String) : [String(r)])) : [], last = Array.isArray(p.last) ? p.last.map(String) : null;
   body.add(slab(w, t, h, mat('#f4f1e8'), { r: 8, b: 2, bb: 1 }));
   const face = decal(w - 8, h - 8, (c, W, H, st) => {
-    const title = String(p.title ?? ''), head = title ? H * .17 : 0, nr = rows.length + (last ? 1 : 0), rh = (H - head - H * .14) / Math.max(nr, 3), cw = W / cols.length;
+    const title = String(p.title ?? ''), head = title ? H * .17 : 0, nr = rows.length + (last ? 1 : 0), rh = (H - head - H * .06) / Math.max(nr + 1, 4), cw = W / cols.length;
     const longest = cols.map((x, i) => Math.max(x.length, ...rows.map(r => (r[i] ?? '').length), last ? (last[i] ?? '').length : 0)), px = Math.min(rh * .42, ...longest.map(n => cw * .9 / (Math.max(n, 3) * .62)));
     if (title) write(c, title, W * .04, head * .55, px * 1.05, { col: P.ink, face: 'strong' });
     const y0 = head + rh * .5;

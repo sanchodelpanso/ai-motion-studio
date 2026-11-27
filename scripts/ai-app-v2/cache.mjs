@@ -62,29 +62,28 @@ export function build(X) {
   bead('slow', P_.coral, Q(220, 150), { r: 13 }); send('slow', [Q(225, 152), Q(300, 262), Q(468, 262)], t21('orders') - .1, 1.6, { ease: 'linear' });
   for (let k = 0; k < 3; k++) { bead(`fast${k}`, P_.teal, Q(220, 150), { r: 13 }); send(`fast${k}`, [Q(225, 152), Q(300, 172)], t21('orders') + k * .42, .3, { ease: 'linear' }); }
   // the arrows: server → Redis (pale), Redis → Postgres (pale), the hit back down to the left (teal)
-  track('t-sr', 'A pale arrow from the server to Redis.', B, [[232, 148], [272, 165]], { col: P_.tealSoft, w: 18 }); ramp('t-sr', 'draw', t21('request') - .3, .4, 0, 1, 'eout');
-  track('t-rp', 'A pale arrow from Redis to Postgres.', B, [[440, 222], [478, 242]], { col: P_.tealSoft, w: 16 });
-  track('t-hit', 'A teal arrow back from Redis: the cache hit.', B, [[235, 228], [95, 300]], { w: 26 });
+  K.link('t-sr', 'srv2', 'rd', { kind: 'track', color: P_.teal, w: 18 }); ramp('t-sr', 'draw', t21('request') - .3, .4, 0, 1, 'eout');
+  K.link('t-rp', 'rd', 'pg2', { kind: 'track', color: P_.teal, w: 16 });
   put('q-trend', 'token', 'A request card: GET /trending.', Q(10, 150), { kind: 'request', text: 'GET /trending', w: 150, d: 50 }, { a: 0, rot: -Math.PI / 4 });
-  send('q-trend', [Q(-10, 160), Q(52, 146)], t21('request') - .1, 1.0, { sc: 1.5 });
+  { const S0 = K.linkPts('t-sr')[0]; send('q-trend', [Q(-10, 175), Q(60, 160)], t21('request') - .1, 1.0, { sc: 1.5 }); void S0; }
   ramp('srv2', 'glow', t21('trending'), .3, 0, .7); key('srv2', 'glow', t21('checks') + .2, .7); key('srv2', 'glow', t21('checks') + .5, 0); K.nudge('srv2', t21('backend', 0));
-  bead('r1', P_.teal, Q(200, 160), { r: 22 }); send('r1', [Q(205, 165), Q(262, 172)], t21('checks'), .6);
+  bead('r1', P_.teal, Q(200, 160), { r: 22 }); send('r1', K.linkPts('t-sr'), t21('checks'), .6);
   key('rd', 'hit', t21('redis', 2) - .05, 0); key('rd', 'hit', t21('redis', 2) + .2, .6, 'eout'); key('rd', 'hit', t21('first') + .4, .6); key('rd', 'hit', t21('first') + .7, 0, 'eio');
   ramp('rd', 'hit', t21('hit') - .05, .2, 0, 1); key('rd', 'hit', t21('hit') + .6, 1); key('rd', 'hit', t21('hit') + .9, 0);
-  ramp('t-hit', 'draw', t21('hit'), .5, 0, 1, 'eout');
-  bead('r3', P_.teal, Q(235, 228), { r: 13 }); send('r3', [Q(232, 226), Q(165, 262), Q(110, 290)], t21('hands'), .7, { keep: true });
-  label('l-hit', '1ms CACHE HIT', Q(195, 262), t21('millisecond'), { px: 13, along: 'z' });
+  bead('r3', P_.teal, Q(272, 165), { r: 14 }); K.reply('t-hit', 't-sr', t21('hands') - .1, { payload: 'r3', dur: .4, ride: .5, gap0: 8 });
+  { const H = K.linkPts('t-hit'), m = [(H[0][0] + H.at(-1)[0]) / 2, (H[0][1] + H.at(-1)[1]) / 2]; tag('l-hit', '1ms CACHE HIT', [+m[0].toFixed(1), +m[1].toFixed(1)], t21('millisecond'), { px: 15, face: 'strong', color: P_.tealDeep, y: 46 }); K.rel('l-hit', { role: 'aside' }); }
+  unlabel('l-hit', t21('isn\'t') - .3);
   ramp('pg2', 'dim', t21('never'), .4, 0, .5); key('pg2', 'dim', t21('isn\'t'), .5); key('pg2', 'dim', t21('isn\'t') + .4, 0);
   // "a cache miss": a coral cross; on to Postgres and back; the sticky note lands (60s TTL)
-  bead('m1', P_.teal, Q(200, 160), { r: 12 }); send('m1', [Q(205, 165), Q(262, 172)], t21('isn\'t'), .6);
-  put('miss', 'status', 'A small coral cross: a cache miss.', Q(330, 120), { kind: 'fail' }, { y: 30, sc: .8 }); key('miss', 'in', 0, 0); ramp('miss', 'in', t21('miss') - .1, .3, 0, 1, 'eout'); key('miss', 'in', t21('fetches'), 1); key('miss', 'in', t21('fetches') + .3, 0);
+  bead('m1', P_.teal, Q(200, 160), { r: 12 }); send('m1', K.linkPts('t-sr'), t21('isn\'t'), .6);
+  put('miss', 'status', 'A small coral cross beside Redis: a cache miss.', Q(405, 262), { kind: 'fail' }, { sc: .8 }); key('miss', 'in', 0, 0); ramp('miss', 'in', t21('miss') - .1, .3, 0, 1, 'eout'); key('miss', 'in', t21('fetches'), 1); key('miss', 'in', t21('fetches') + .3, 0);
   ramp('t-rp', 'draw', t21('fetches') - .3, .4, 0, 1, 'eout');
-  bead('m2', P_.teal, Q(440, 222), { r: 11 }); send('m2', [Q(440, 222), Q(478, 242)], t21('fetches'), .6);
+  bead('m2', P_.teal, Q(440, 222), { r: 11 }); send('m2', K.linkPts('t-rp'), t21('fetches'), .6);
   ramp('pg2', 'glow', t21('postgres', 2) - .1, .3, 0, .8); key('pg2', 'glow', t21('copies'), .8); key('pg2', 'glow', t21('copies') + .4, 0);
-  bead('m3', P_.teal, Q(478, 242), { r: 11 }); send('m3', [Q(478, 242), Q(440, 222)], t21('copies'), .6);
+  bead('m3', P_.teal, Q(478, 242), { r: 11 }); K.reply('t-copy', 't-rp', t21('copies') - .1, { payload: 'm3', dur: .4, ride: .5 });
   ramp('rd', 'note', t21('t-t-l') - .1, .5, 0, 1, 'eout');
   // "serves the next ten thousand users from memory": a quick stream along the hit arrow
-  path('serve', 'Answers streaming back from memory.', B, [[240, 225], [170, 262], [100, 298]], { beads: 6, head: 0, r: 10 }); flowOn('serve', t21('serves'), t22('at') + .5, 1.6, .4);
+  { const H = K.linkPts('t-hit'); put('serve', 'path', 'Answers streaming back from memory to the server.', H[0], { points: H.map(([x, z]) => [+(x - H[0][0]).toFixed(1), +(z - H[0][1]).toFixed(1)]), color: P_.inkSoft, beads: 6, bead: P_.teal, beadR: 10, head: 0 }); key('serve', 'draw', 0, 0); key('serve', 'beads', 0, 0); flowOn('serve', t21('serves'), t22('at') + .5, 1.6, .4); key('t-hit', 'at.a', t21('serves'), 1); key('t-hit', 'at.a', t21('serves') + .3, 0, 'ein'); K.hide('t-hit', t21('serves') + .31); }
   ramp('rd', 'hit', t21('serves') + .2, .2, 0, .7);
 
   // ═════════ scene 22 · CDN edge nodes (panel 03) ═════════
@@ -122,6 +121,9 @@ export function build(X) {
   track('t-pg4', 'A teal arrow on to Postgres.', D, [[370, 200], [425, 170]], { w: 18 }); ramp('t-pg4', 'draw', t23('one') + .8, .4, 0, 1, 'eout');
   label('l-1ms', '1ms CACHE', U(520, 325), t23('one') + 1.0, { px: 12 });
   label('l-15', '15ms EDGE', U(212, 312), t23('one') + 1.0, { px: 12 });
+  // "One quick myth-buster": everything but Redis and Postgres clears, the camera comes in on the two side by side
+  K.clear(['crowd4', 'f0', 'f1', 'f2', 'f3', 'e1', 'p-e1', 'e2', 'p-e2', 'l-edge4', 'bk4', 'box4', 'l-bk4', 't-pg4', 'l-1ms', 'l-15'], t23('myth-buster'), { step: .04 });
+  go(t23('myth-buster') + .3, t23('beginners'), K.view(['rd4', 'pg4'], { pad: .2, top: .13, also: ['l-pg4'] }));
   // "why not ditch Postgres completely?": Postgres lifts a little, a coral question mark over it
   key('pg4', 'at.y', 0, 0); key('pg4', 'at.y', t23('ditch'), 0); key('pg4', 'at.y', t23('ditch') + .4, 18, 'eout'); key('pg4', 'at.y', t23('because') - .2, 18); key('pg4', 'at.y', t23('because') + .2, 0, 'eio');
   tag('ditch', '?', U(478, 45), t23('ditch'), { px: 36, face: 'strong', color: P_.coralDeep }); unlabel('ditch', t23('because'), .3);
@@ -136,10 +138,11 @@ export function build(X) {
   key('rd4', 'note', t23('sticky') - .05, 1); key('rd4', 'note', t23('sticky') - .04, 0); key('rd4', 'ttl', t23('sticky') - .04, 1); key('rd4', 'ttl', t23('sticky') - .03, 0);
   ramp('rd4', 'note', t23('sticky'), .5, 0, 1, 'eout');
   unlabel('l-vol', t23('sticky'));
-  tag('l-cab', 'filing cabinet', U(478, 45), t23('filing'), { px: 15, face: 'strong' });
+  tag('l-note', 'sticky note', U(330, 165), t23('sticky'), { px: 15, face: 'strong', color: P_.tealDeep, y: 26 }); K.rel('l-note', { role: 'name', of: 'rd4' });
+  tag('l-cab', 'filing cabinet', U(478, 45), t23('never') - .1, { px: 15, face: 'strong' }); K.rel('l-cab', { role: 'name', of: 'pg4' });
   ramp('pg4', 'glow', t23('never') - .1, .4, 0, .8);
   status('hud-reads', '1MS CACHE · 15MS EDGE', t23('sticky'), END - .3, { color: P_.teal, ink: '#f7f3ea' });
-  hop(END - 1.0, END, iso(station('keyword'), 0, 0, ENTRY_O));
+  hop(END - .85, END, iso(station('keyword'), 0, 0, ENTRY_O));
   settle();
   return 'Cache on the creator\'s chapter 04 panels, laid out on their own pixels and framed as they are.';
 }

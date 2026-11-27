@@ -213,7 +213,17 @@ For each take:
 
    Also across the video (2026-11-28): kit-wide motion from the pilot's review (the camera creeps between moves,
    entrances over several frames, exits that swell first, landings with a bounce, smooth pushes); the open and launch
-   re-staged on the four reviews. Whole video: 222 hard findings before, 0 after; 11 allowed, each with its reason.
+   re-staged on the four reviews. Whole video: 222 hard findings before, 0 after; 12 allowed, each with its reason.
+
+   A second review round (2026-11-28: the pilot re-checked, three reviewers over the other ten takes) fixed what the
+   measures can't see: the ticks used for "healthy" or "running" became teal pools under the pieces (a tick means
+   verified), crashes became alerts; a V of two tracks that read as a giant check mark became the request waiting in
+   front of the four copies; the first nightmare in close with photos flying out of the box; the three security words
+   as three pieces that bunch and split; the cache hit and miss drawn as requests and responses between the pieces'
+   sides; the myth-buster cleared down to Redis beside Postgres; the vector database beside Postgres, not behind it;
+   the trace panel's "resolved" only after the fix; names moved off pieces and tracks across the video. Left as
+   suggestions for the creator: a close-up on the engineer's laptop for the typo, the roadmap query struck through on
+   "stop asking", the outage coins each with their own glyph, the observability chapter's ending.
    The soft findings left are listed per take in `renders/compose/<board>/<take>.json` (quiet stretches, a word on
    screen twice, small type): worth a look, none gating.
 
