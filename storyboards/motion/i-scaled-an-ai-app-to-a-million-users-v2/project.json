@@ -9,7 +9,7 @@
  },
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["phone","gate","gauge","shield","server","balancer","postgres","glasscube","bucket","token","track","queue","gpu","redis","cdn","embed","vectordb","cluster","scaleset","status","laptop","container","k8s","cloud","pipeline","panel","pill","mug","label","title","crowd","path","paper","search","uicard","tiles","logotile","photocard","wristband","block"]
+  "order": ["phone","gate","gauge","shield","server","balancer","postgres","glasscube","bucket","token","track","queue","gpu","redis","cdn","embed","vectordb","cluster","scaleset","status","laptop","container","k8s","cloud","pipeline","panel","pill","mug","label","title","crowd","path","paper","search","uicard","tiles","logotile","photocard","wristband","slot","halo","table","block"]
  },
  "sequences": {
   "$files": "takes/*/take.json",
@@ -63,5 +63,6 @@
   "the-trace": "observe@paper",
   "whole-picture": "close@paper",
   "back-to-one": "close@paper"
- }
+ },
+ "lookPatch": {"$file":"look/patch.json"}
 }

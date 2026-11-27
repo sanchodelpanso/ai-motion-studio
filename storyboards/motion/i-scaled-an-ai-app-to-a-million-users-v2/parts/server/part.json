@@ -1,12 +1,12 @@
 {
  "$name": "server",
- "about": "API Server (sheet 01): a soft porcelain block, wider than deep, a gear raised on its top. busy turns the gear, glow warms it, hot turns it coral (overloaded), dim greys it out.",
+ "about": "API Server (sheet 01; the creator's reference): a soft porcelain pillow block, wider than deep, a small gear printed flat on its top. busy turns the gear, glow warms it, hot turns it coral (overloaded), dim greys it out.",
  "size": [240,150],
  "params": {
   "w": {"kind":"number","default":240,"about":"width mm (x)"},
-  "h": {"kind":"number","default":92,"about":"height mm"},
+  "h": {"kind":"number","default":80,"about":"height mm"},
   "d": {"kind":"number","default":150,"about":"depth mm (z)"},
-  "text": {"kind":"text","default":"","about":"words printed along its long front face (API Server)"}
+  "text": {"kind":"text","default":"","about":"words printed along its front face"}
  },
  "channels": {
   "busy": {"kind":"number","default":0,"about":"turns of the gear"},

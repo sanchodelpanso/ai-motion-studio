@@ -108,7 +108,9 @@ void main() {
 export function footprints(r: Renderer3D): Record<string, [number, number][]> {
   const shown = r.shown().filter(x => x.type !== 'camera' && x.type !== 'group'), roots = new Set(shown.map(x => x.obj)), out: Record<string, [number, number][]> = {};
   for (const x of shown) {
-    const meshes = ownMeshes(x.obj, roots), m = meshes.length ? measure(x.obj, meshes) : null;
+    // (its solid meshes: a print, a glow lying on the paper or a line is not where it stands; a node of prints only is its prints)
+    const all = ownMeshes(x.obj, roots), solid = all.filter(m => !m.userData.flat && !m.userData.noOwn && !(m as unknown as { isLineSegments2?: boolean }).isLineSegments2);
+    const meshes = solid.length ? solid : all, m = meshes.length ? measure(x.obj, meshes) : null;
     if (m) out[x.id] = m.poly.map(([a, b]) => [Math.round(a * 10) / 10, Math.round(b * 10) / 10]);
   }
   return out;

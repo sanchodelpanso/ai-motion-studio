@@ -337,7 +337,7 @@ function glow(col, size, k) {
 // a halo lying on the paper (a pool of light under a glowing thing)
 function pool(col, size, k) {
   const m = new THREE.Mesh(shared('poolGeo', () => new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), new THREE.MeshBasicMaterial({ map: __halo(), color: col, transparent: true, opacity: k ?? .5, depthWrite: false, toneMapped: false }));
-  m.scale.set(size, 1, size); m.position.y = .08; m.userData.noInk = true; m.userData.flat = true; m.renderOrder = 2; m.customDepthMaterial = __noShadow; return m;
+  m.scale.set(size, 1, size); m.position.y = .08; m.userData.noInk = true; m.userData.flat = true; m.userData.noOwn = true; m.renderOrder = 2; m.customDepthMaterial = __noShadow; return m;
 }
 
 // ---- the studio ----

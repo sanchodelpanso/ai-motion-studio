@@ -1,0 +1,17 @@
+{
+ "$name": "slot",
+ "about": "A place to come (comment 24): a dashed rounded outline printed on the paper the size of the piece that will stand there, its number pale inside. in draws the dashes round, fill fades it as the piece arrives.",
+ "size": [150,150],
+ "params": {
+  "w": {"kind":"number","default":150,"about":"width mm"},
+  "d": {"kind":"number","default":150,"about":"depth mm"},
+  "r": {"kind":"number","default":18,"about":"corner radius mm"},
+  "n": {"kind":"text","default":"","about":"its number"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"the dashes draw round, 0 → 1"},
+  "fill": {"kind":"number","default":0,"about":"it fades as the piece arrives, 0 → 1"}
+ },
+ "code": {"file":"parts/slot/slot.js"},
+ "made": {"by":"hand","at":1795814485927}
+}

@@ -50,8 +50,8 @@ export const LIMITS = {
   /** a name this far from what it names: a share of the frame's height, or of the named thing's height (the larger);
    *  the creator's pictures set names at the piece's foot, nearly touching it */
   labelGap: 0.035, labelGapRel: 0.15,
-  /** an arrow's tip short of the piece it reaches, or sunk into it, in world units */
-  linkShort: 8, linkDeep: 14,
+  /** an arrow's tip short of the piece it reaches, or sunk into it, in world units (toward a crowd, six times as short) */
+  linkShort: 12, linkDeep: 16,
   /** a logo tag shown longer than this (seconds) */
   logoStay: 4.5,
   /** what counts as something happening in the picture: a share of the frame (words alone, a smaller one); for the
@@ -148,16 +148,23 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
   const focusNote = f.focus.ids.length ? ` (focus ${f.focus.declared ? 'declared' : 'guessed'}: ${f.focus.ids.slice(0, 4).join(', ')})` : '';
   const add = (x: Omit<Finding, 'scene' | 'at'>) => out.push(x);
 
+  // an arrow's ends: declared (rel from, to), else the pieces its start and tip touch (a take staged before rel)
+  const endsOf = (id: string): string[] => {
+    const r = rel(id); if (r?.from || r?.to) return [r.from, r.to].filter((x): x is string => !!x);
+    const s = ctx.snapAt?.(id, f.t); if (!s || !own.foot || (s.type !== 'track' && s.type !== 'path')) return [];
+    const tips = linkTips(s); if (!tips) return [];
+    return Object.entries(own.foot).filter(([k, poly]) => k !== id && poly.length >= 3 && (signedDist(tips.tip, poly) < 30 || signedDist(tips.start, poly) < 30)).map(([k]) => k);
+  };
   // hidden: a node another covers (words have their own findings below)
   for (const n of own.nodes) {
     if (isHeld(n, rel(n.id)) || field(n) || n.inFrame < 12 || isWordsNode(n.type, rel(n.id))) continue;
-    const rn = rel(n.id);
+    const rn = rel(n.id), linkEnds = n.type === 'track' || n.type === 'path' || rn?.role === 'link' ? endsOf(n.id) : [];
     for (const [c, k] of Object.entries(n.by)) {
       const share = k / n.inFrame; if (share < L.hiddenMin) continue;
       const cn = byId.get(c), rc = rel(c);
       if (isHeld(cn, rc)) continue;                                        // the held tag: its own finding
       if (rn?.on === c || rc?.on === n.id) continue;                       // stands on it by design
-      if ((rn?.role === 'link' || rn?.from || rn?.to) && (rn?.from === c || rn?.to === c)) continue;   // an arrow running under its own end
+      if (linkEnds.includes(c)) continue;                                // an arrow running under its own end
       if ((rc?.role === 'payload' || rc?.role === 'mark') && rc?.on === n.id) continue;
       const showing = n.seen / n.inFrame, hard = inFocus(n.id) || showing < L.hiddenHard;
       add({ key: `hidden|${n.id}|${c}`, kind: 'hidden', level: hard ? 'hard' : 'soft', spec: 'staging', nodes: [n.id, c],
@@ -247,8 +254,8 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
     const tips = linkTips(s); if (!tips) continue;
     for (const [end, target] of [['to', rn.to], ['from', rn.from]] as const) {
       const poly = target ? own.foot[target] : undefined; if (!poly || poly.length < 3 || !byId.has(target!)) continue;
-      const d = signedDist(end === 'to' ? tips.tip : tips.start, poly);
-      if (d > L.linkShort) add({ key: `linkend|${n.id}|${end}`, kind: 'linkend', level: 'hard', spec: 'staging', nodes: [n.id, target!], line: `${named(ctx, n.id)}'s ${end === 'to' ? 'arrowhead ends' : 'start lies'} ${Math.round(d)} mm short of ${target}: an arrow ${end === 'to' ? 'ends' : 'starts'} on the side of the piece it ${end === 'to' ? 'reaches' : 'leaves'}.` });
+      const d = signedDist(end === 'to' ? tips.tip : tips.start, poly), loose = ctx.types.get(target!) === 'crowd' || !!rel(target!)?.bleed;
+      if (d > L.linkShort * (loose ? 6 : 1)) add({ key: `linkend|${n.id}|${end}`, kind: 'linkend', level: 'hard', spec: 'staging', nodes: [n.id, target!], line: `${named(ctx, n.id)}'s ${end === 'to' ? 'arrowhead ends' : 'start lies'} ${Math.round(d)} mm short of ${target}: an arrow ${end === 'to' ? 'ends' : 'starts'} on the side of the piece it ${end === 'to' ? 'reaches' : 'leaves'}.` });
       else if (d < -L.linkDeep && ctx.types.get(target!) !== 'crowd' && !rel(target!)?.bleed) add({ key: `linkend|${n.id}|${end}`, kind: 'linkend', level: 'hard', spec: 'staging', nodes: [n.id, target!], line: `${named(ctx, n.id)}'s ${end === 'to' ? 'arrowhead' : 'start'} runs ${Math.round(-d)} mm into ${target}: end it on the piece's side.` });
     }
   }
@@ -524,8 +531,17 @@ export async function composeSeq(doc: StoryboardDoc, motion: MotionDoc, given: S
   const seenShare = (f: MeasuredFrame, id: string) => { const n = f.own?.nodes.find(m => m.id === id); if (!n || !f.own) return 0; if (isWordsNode(n.type, rel.get(id)) && n.seenBox) return n.seenBox[2] * n.seenBox[3] / (FR[0] * FR[1]); return n.seen / (f.own.grid[0] * f.own.grid[1]); };
   const areaNear = (id: string, a: number, b: number) => { const fs = frames.filter(f => f.t >= a - 0.05 && f.t <= b + 0.05 && f.own); return fs.length ? Math.max(...fs.map(f => seenShare(f, id))) : -1; };
   const events: Ev[] = [];
-  const kindOf = (id: string) => ({ held: heldIds.has(id), words: isWordsNode(types.get(id), rel.get(id)) });
-  for (const r of runs) {
+  // (an aside is held in the frame's corner, and is the picture of its sentence: its changes count)
+  const kindOf = (id: string) => ({ held: heldIds.has(id) && rel.get(id)?.role !== 'aside', words: isWordsNode(types.get(id), rel.get(id)) });
+  // a long run of change is several things happening: judged a second and a bit at a time (three filters tapped in turn)
+  const pieces = runs.flatMap(r => (r.what !== 'ch' || r.b - r.a <= 1.4 ? [r] : Array.from({ length: Math.ceil((r.b - r.a) / 1.2) }, (_, k) => ({ ...r, a: r.a + k * 1.2, b: Math.min(r.b, r.a + (k + 1) * 1.2), delta: r.delta / Math.ceil((r.b - r.a) / 1.2) }))));
+  // what moved on screen in each drawn frame (its cells changed since 0.2 s before, the camera still): a change seen
+  for (const f of frames) if (f.settled && f.own) {
+    for (const n of f.own.nodes) if ((n.move ?? 0) >= L.quietArea * .5 && !fields.has(n.id) || (fields.has(n.id) && (n.move ?? 0) >= L.quietArea)) events.push({ t: f.t, id: n.id, kind: 'state', ...kindOf(n.id), area: n.move ?? 0 });
+    // (light and shadows moving, no node's: a glow spreading across the paper)
+    const lm = f.own.attention?.looseMove ?? 0; if (lm >= L.quietArea) events.push({ t: f.t, id: '(light)', kind: 'state', held: false, words: false, area: lm });
+  }
+  for (const r of pieces) {
     if (r.what === 'show') events.push({ t: r.b, id: r.id, kind: 'enter', ...kindOf(r.id), area: areaNear(r.id, r.b, r.b + 1.2) });
     else if (r.what === 'hide') events.push({ t: r.a, id: r.id, kind: 'exit', ...kindOf(r.id), area: areaNear(r.id, r.a - 1.2, r.a) });
     else if (r.what === 'move') {

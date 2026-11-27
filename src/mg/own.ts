@@ -32,6 +32,8 @@ export interface OwnNode {
   weight?: number;
   /** what shows of it as a 4 × 4 grid of mean Lab over its seen box (attention.ts): has it changed between two frames */
   sig?: number[];
+  /** the share of the frame where it shows and moved since the moment before (attention.ts, with motion): a change seen */
+  move?: number;
 }
 /** How far apart two nodes are in the picture: the least distance from what shows of `a` to all of `b`, frame px. */
 export interface OwnGap { a: string; b: string; px: number; behind: boolean }
@@ -168,6 +170,18 @@ export function ownOf(r: Renderer3D, state: FrameState, o: OwnOpts = {}): OwnMap
     scene.updateMatrixWorld();
     scene.traverse(x => {
       if (!x.visible) return;
+      // a drawn line of a node (a path's dashes, an outline) owns its cells, in a copy of its own line material (its
+      // width and dashes kept) in the node's colour; sprites, points and lines of nobody own nothing
+      const ln = x as THREE.Object3D & { isLineSegments2?: boolean; isLine2?: boolean; material?: THREE.Material & { color?: THREE.Color } };
+      if ((ln.isLineSegments2 || ln.isLine2) && ln.material?.color) {
+        const id = ownerUp(x), k = id ? index.get(id) : undefined;
+        if (k) {
+          const c = ln.material.clone() as THREE.Material & { color: THREE.Color; toneMapped: boolean };
+          c.color.setRGB((k & 255) / 255, (k >> 8) / 255, 0, THREE.LinearSRGBColorSpace); c.blending = THREE.NoBlending; c.transparent = false; c.toneMapped = false;
+          made.push(c); swapped.push([x as THREE.Mesh, ln.material]); (x as THREE.Mesh).material = c;
+          (meshesOf.get(k) ?? meshesOf.set(k, []).get(k)!).push(x as THREE.Mesh); return;
+        }
+      }
       if (isLight(x)) { x.visible = false; hidden.push(x); return; }
       const m = x as THREE.Mesh;
       if (!m.isMesh) return;

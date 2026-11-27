@@ -9,13 +9,15 @@
   "d": {"kind":"number","default":70,"about":"mm"},
   "t": {"kind":"number","default":5,"about":"thickness mm"},
   "stand": {"kind":"number","default":0,"about":"1: standing facing +z"},
-  "tilt": {"kind":"number","default":0,"about":"degrees leaned back when standing"}
+  "tilt": {"kind":"number","default":0,"about":"degrees leaned back when standing"},
+  "rim": {"kind":"text","default":"","about":"the card round the picture (teal: a request carrying it)"}
  },
  "channels": {
   "in": {"kind":"number","default":1,"about":"it pops up, 0 → 1"},
   "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"},
   "blocked": {"kind":"number","default":0,"about":"refused: coral, 0 → 1"},
-  "noir": {"kind":"number","default":0,"about":"the neon filter on the picture, 0 → 1"}
+  "noir": {"kind":"number","default":0,"about":"the neon filter on the picture, 0 → 1"},
+  "badge": {"kind":"number","default":0,"about":"a check badge stamps on its corner (verified), 0 → 1"}
  },
  "code": {"file":"parts/photocard/photocard.js"},
  "made": {"by":"hand","at":1795799408028}

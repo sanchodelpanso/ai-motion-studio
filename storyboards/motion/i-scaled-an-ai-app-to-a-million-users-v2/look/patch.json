@@ -1,0 +1,31 @@
+{
+ "palette": {
+  "paper": "#f3f1e3",
+  "grid": "#dedac9",
+  "shadow": "#7a6648",
+  "line": "#3d3830",
+  "ink": "#2b2622",
+  "inkSoft": "#6f685c",
+  "inkFaint": "#a39c8c",
+  "clay": "#e6e2d7",
+  "clayDeep": "#d9d1c0",
+  "clayDark": "#b7ad9b",
+  "engrave": "#a69e8e",
+  "engraveDeep": "#8c8476",
+  "teal": "#6f948f",
+  "tealDeep": "#557973",
+  "tealSoft": "#abc4bf",
+  "tealGlow": "#58d6c8",
+  "coral": "#e39279",
+  "coralDeep": "#c4705a",
+  "coralSoft": "#f1bdab",
+  "coralGlow": "#ff6a48",
+  "mustard": "#e7b65a",
+  "mustardDeep": "#c99536",
+  "note": "#f2d68f",
+  "glass": "#eef2f0",
+  "screen": "#f6f3ea",
+  "screenDark": "#34393b",
+  "photoSky": "#a9c2c4"
+ }
+}

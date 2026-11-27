@@ -1,0 +1,9 @@
+{
+ "$name": "halo",
+ "about": "Healthy, done, working (comment 32): a pool of teal light on the paper under a piece. in brings it up.",
+ "size": [200,200],
+ "params": {"size":{"kind":"number","default":200,"about":"width mm"}},
+ "channels": {"in":{"kind":"number","default":1,"about":"it comes up, 0 → 1"}},
+ "code": {"file":"parts/halo/halo.js"},
+ "made": {"by":"hand","at":1795814485927}
+}

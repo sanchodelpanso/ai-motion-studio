@@ -1,0 +1,26 @@
+{
+ "$name": "table",
+ "about": "A small table (comment 30; Postgres's tables): a thin porcelain card, a header row and rows of short mono text and numbers. stand: standing facing +z; top: drawn over everything (an aside). in brings it up, write types its rows, scan runs a teal bar down to the hit row, add slides the last row in, bad turns it coral.",
+ "size": [300,190],
+ "params": {
+  "title": {"kind":"text","default":"","about":"its name"},
+  "cols": {"kind":"list","default":["id","name","value"],"about":"the header's cells"},
+  "rows": {"kind":"list","default":[],"about":"[[cell…]…]"},
+  "last": {"kind":"list","default":[],"about":"a row that comes in later"},
+  "hit": {"kind":"number","default":0,"about":"the row a search stops on"},
+  "w": {"kind":"number","default":300,"about":"mm"},
+  "h": {"kind":"number","default":190,"about":"mm"},
+  "stand": {"kind":"number","default":0,"about":"1: standing facing +z"},
+  "tilt": {"kind":"number","default":0,"about":"degrees leaned back"},
+  "top": {"kind":"number","default":0,"about":"1: drawn over everything"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"it comes up, 0 → 1"},
+  "write": {"kind":"number","default":1,"about":"its rows type in, 0 → 1"},
+  "scan": {"kind":"number","default":0,"about":"a teal bar runs down to the hit row, 0 → 1"},
+  "add": {"kind":"number","default":0,"about":"the last row slides in, 0 → 1"},
+  "bad": {"kind":"number","default":0,"about":"the last row turns coral, 0 → 1"}
+ },
+ "code": {"file":"parts/table/table.js"},
+ "made": {"by":"hand","at":1795814485927}
+}

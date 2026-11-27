@@ -20,6 +20,8 @@ export interface Attention {
   covered: number;
   /** the share of the weight in cells no node owns (shadows, lines, glows, the kit's 2D layers) */
   loose: number;
+  /** the share of the frame's cells no node owns that moved since the moment before (a glow spreading, a shadow passing) */
+  looseMove?: number;
 }
 
 const lin = (c: number) => { const s = c / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
@@ -86,9 +88,11 @@ export function attentionOf(pic: HTMLCanvasElement, plate: HTMLCanvasElement, ea
   const q = (v: Float64Array, p: number) => { const sum = v.reduce((s, x) => s + x, 0); let acc = 0; for (let i = 0; i < v.length; i++) { acc += v[i]; if (acc >= p * sum) return i; } return v.length - 1; };
   const third = (v: Float64Array) => { const L = v.length, a = v.slice(0, Math.floor(L / 3)).reduce((s, x) => s + x, 0), b = v.slice(Math.floor(L / 3), Math.floor(2 * L / 3)).reduce((s, x) => s + x, 0), c = v.slice(Math.floor(2 * L / 3)).reduce((s, x) => s + x, 0), t = a + b + c || 1; return [a / t, b / t, c / t].map(r => Math.round(r * 1000) / 1000) as [number, number, number]; };
   const kx = FW / gw, ky = FH / gh, x0 = q(colm, 0.05), x1 = q(colm, 0.95), y0 = q(rowm, 0.05), y1 = q(rowm, 0.95);
-  // each node's share, and what shows of it as a small grid of colour
-  const sums = new Float64Array(own.frame.nodes.length + 1);
-  for (let i = 0; i < n; i++) sums[own.owner[i]] += A[i];
+  // each node's share, what of it moved since the moment before (a change a viewer sees), and what shows of it as a small grid of colour
+  const sums = new Float64Array(own.frame.nodes.length + 1), moved = new Float64Array(own.frame.nodes.length + 1);
+  for (let i = 0; i < n; i++) { sums[own.owner[i]] += A[i]; if (mot && mot[i] >= .3) moved[own.owner[i]]++; }
+  if (mot) own.frame.nodes.forEach((node, j) => { node.move = Math.round(moved[j + 1] / n * 10000) / 10000; });
+  const looseMove = mot ? Math.round(moved[0] / n * 10000) / 10000 : undefined;
   own.frame.nodes.forEach((node, j) => {
     node.weight = total > 0 ? Math.round(sums[j + 1] / total * 1000) / 1000 : 0;
     const b = node.seenBox; if (!b) return;
@@ -117,5 +121,6 @@ export function attentionOf(pic: HTMLCanvasElement, plate: HTMLCanvasElement, ea
     thirds: { x: third(colm), y: third(rowm) },
     covered: live ? Math.round(cov / live * 1000) / 1000 : 0,
     loose: total > 0 ? Math.round(loose / total * 1000) / 1000 : 0,
+    ...(looseMove !== undefined && { looseMove }),
   };
 }

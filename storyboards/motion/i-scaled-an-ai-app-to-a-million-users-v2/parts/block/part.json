@@ -19,7 +19,8 @@
   "in": {"kind":"number","default":1,"about":"it grows up, 0 → 1"},
   "glow": {"kind":"number","default":0,"about":"warm light, 0 → 1"},
   "hot": {"kind":"number","default":0,"about":"overloaded: coral, glowing, 0 → 1"},
-  "dim": {"kind":"number","default":0,"about":"switched off, 0 → 1"}
+  "dim": {"kind":"number","default":0,"about":"switched off, 0 → 1"},
+  "teal": {"kind":"number","default":0,"about":"done, it works: teal, 0 → 1"}
  },
  "code": {"file":"parts/block/block.js"},
  "made": {"by":"hand","at":1795799408028}

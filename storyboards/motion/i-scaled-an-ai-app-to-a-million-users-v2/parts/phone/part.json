@@ -4,21 +4,24 @@
  "size": [150,300],
  "params": {
   "screen": {"kind":"choice","default":"home","about":"home | selfie | error | off"},
-  "stand": {"kind":"choice","default":false,"about":"standing on its kickstand"},
-  "photo": {
-   "kind": "text",
-   "default": "vibelens-home-photo",
-   "about": "the home screen photo (asset id; vibelens-home-photo, a generated seashore)"
-  },
+  "next": {"kind":"text","default":"","about":"a second screen it wipes to (home | selfie), by the channel next"},
+  "stand": {"kind":"choice","default":false,"about":"standing, its screen to +z"},
+  "leg": {"kind":"choice","default":false,"about":"its kickstand drawn (none by default: comment 6)"},
+  "photo": {"kind":"text","default":"","about":"the home screen photo (asset id)"},
   "portrait": {"kind":"text","default":"vibelens-portrait","about":"the selfie (asset id)"},
   "styles": {"kind":"list","default":["Anime","Pixel","Cyberpunk"],"about":"the three filters"}
  },
  "channels": {
   "progress": {"kind":"number","default":0.62,"about":"the progress bar, 0 → 1"},
-  "filter": {"kind":"number","default":0,"about":"the filter picked, 0 none → 3"},
+  "filter": {"kind":"number","default":0,"about":"the filter chip picked, 0 none → 3"},
+  "fx": {"kind":"number","default":0,"about":"the portrait's look, 0 plain → 3 (a wipe between whole numbers)"},
+  "press": {"kind":"number","default":0,"about":"the button tapped sinks, 0 → 1"},
+  "ripple": {"kind":"number","default":0,"about":"a ring spreads from the button, 0 → 1"},
+  "result": {"kind":"number","default":0,"about":"the home photo becomes the returned picture, 0 → 1"},
   "error": {"kind":"number","default":0,"about":"it fails: coral screen and glow, 0 → 1"},
   "photo": {"kind":"number","default":1,"about":"the picture comes in, 0 → 1"},
-  "glow": {"kind":"number","default":0,"about":"the screen lights, 0 → 1"}
+  "glow": {"kind":"number","default":0,"about":"the screen lights, warm, 0 → 1"},
+  "next": {"kind":"number","default":0,"about":"wipes down to the next screen, 0 → 1"}
  },
  "poses": {
   "home": {"about":"the sheet: lying, the home screen","params":{"screen":"home","stand":false}},

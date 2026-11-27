@@ -32,7 +32,35 @@ function botGeo(pose) {
   [-1, 1].forEach((s) => { const g = new THREE.CapsuleGeometry(1.05, 2.6, 3, 6); g.translate(0, -2.4, 0); add(g, __M(s * 1.4, 5.2, 0, -s * sw, s * .06)); });
   return merged(parts);
 }
+function buildDots(p) {
+  const n = Number(p.n) || 160, rx = Number(p.rx) || 120, rz = Number(p.rz) || 90, rnd = rng(Number(p.seed) || 5), r = 6.5 * (Number(p.scale) || 1);
+  const base = new THREE.Color(String(p.color || P.coral)), o = new THREE.Group(), cols = [-.12, 0, .12].map(k => base.clone().offsetHSL(0, 0, k));
+  const groups = cols.map(c => { const im = new THREE.InstancedMesh(shared(`dot${r}`, () => new THREE.SphereGeometry(r, 14, 10)), mat(`#${c.getHexString()}`, { rough: .55, env: .6 }), n); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.name = 'crowd-dots'; o.add(im); return { im, list: [] }; });
+  for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, q = Math.sqrt(rnd()); groups[i % 3].list.push({ x: Math.cos(a) * rx * q, z: Math.sin(a) * rz * q, ph: rnd(), s: .8 + rnd() * .45, lane: rnd() - .5 }); }
+  o.userData.k = { dots: groups, to: Array.isArray(p.to) ? p.to.map(Number) : null, r, M: new THREE.Matrix4(), Q: new THREE.Quaternion(), V: new THREE.Vector3(), S: new THREE.Vector3(), last: '' };
+  return o;
+}
+function updateDots(o, p, ch) {
+  const k = o.userData.k, cnt = clamp01(ch.count ?? 1), st = ch.stream ?? 0, key = `${cnt.toFixed(3)}|${st.toFixed(3)}`;
+  if (key === k.last) return; k.last = key;
+  for (const g of k.dots) {
+    let shown = 0;
+    g.list.forEach((d, i) => {
+      if (i >= g.list.length * cnt) return;
+      let x = d.x, z = d.z, y = k.r * d.s, sc = d.s;
+      if (k.to) {
+        // from its place in the oval toward the target, each on its own phase, round and round; the funnel narrows as
+        // they go (their sideways spread shrinks) and each grows smaller as it goes in
+        const u = ((st * .8 + d.ph) % 1 + 1) % 1, e = u * u * (3 - 2 * u), nx = k.to[0] - d.x, nz = k.to[1] - d.z, L = Math.hypot(nx, nz) || 1;
+        const side = d.lane * 26 * (1 - e); x = d.x + nx * e + (-nz / L) * side; z = d.z + nz * e + (nx / L) * side; y += Math.sin(u * Math.PI) * 5; sc = d.s * (1 - e * .55);
+      }
+      k.Q.identity(); k.V.set(x, y, z); k.S.setScalar(sc); g.im.setMatrixAt(shown++, k.M.compose(k.V, k.Q, k.S));
+    });
+    g.im.count = shown; g.im.instanceMatrix.needsUpdate = true; g.im.visible = shown > 0;
+  }
+}
 function build(p) {
+  if (p.kind === 'dots') return buildDots(p);
   const bot = p.kind === 'bots', n = Number(p.n) || (bot ? 14 : 900), rx = Number(p.rx) || (bot ? 72 : 380), rz = Number(p.rz) || (bot ? 56 : 260), rnd = rng(Number(p.seed) || 5), sc = (Number(p.scale) || 1) * (bot ? 2 : 1);
   const col = String(p.color || (bot ? P.coral : '#3a352e')), m = mat(col, { rough: .95 });
   const o = new THREE.Group(), meshes = [];
@@ -55,6 +83,7 @@ function build(p) {
   return o;
 }
 function update(o, p, ch) {
+  if (p.kind === 'dots') return updateDots(o, p, ch);
   const k = o.userData.k, cnt = clamp01(ch.count ?? 1), walk = ch.walk ?? 0, sc = clamp01(ch.scatter ?? 0), key = `${cnt.toFixed(3)}|${walk.toFixed(3)}|${sc.toFixed(3)}`;
   if (key === k.last) return; k.last = key;
   for (const { im, mine } of k.meshes) {

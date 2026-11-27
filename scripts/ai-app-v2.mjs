@@ -68,6 +68,8 @@ function parts(names, force) {
   const pj = path.join(MY, 'project.json'), proj = JSON.parse(readFileSync(pj, 'utf8'));
   proj.components.order = Object.keys(TYPES).filter(t => existsSync(path.join(MY, 'parts', t, 'part.json')));
   writeFileSync(pj, `${JSON.stringify(proj, null, 1)}\n`);
+  // (saved again through the board's own formatter, so the file keeps its compact form)
+  writeGraph(DIR, BOARD, readGraph(DIR, BOARD));
 }
 /** The composition measures of a take, through the API (it draws the frames): the report printed, its worst pictured. */
 async function check(key, o = {}) {

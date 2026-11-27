@@ -24,13 +24,14 @@ function build(p) {
 function update(o, p, ch) {
   const k = o.userData.k, rise = ch.rise ?? 1, n = k.layers.length, gl = clamp01(ch.glow ?? 0), lid = clamp01(ch.lid ?? 0), hot = clamp01(ch.hot ?? 0), dim = clamp01(ch.dim ?? 0);
   k.layers.forEach((L, i) => {
-    const t = clamp01((rise * (n + .6) - i) / 1.6), e = t <= 0 ? 0 : 1 - Math.pow(1 - t, 3);
-    L.node.visible = e > .01; L.node.scale.set(1, Math.max(.001, e), 1);
-    L.node.position.y = L.y0 * Math.min(1, rise * 1.2 + .0001) + (i === n - 1 ? lid * 40 : 0);
+    // each disc drops onto the one below in turn, from 60 mm up, landing with a small bounce (comment 25: weight)
+    const t = clamp01((rise * (n + .8) - i) / 1.4), e = t <= 0 ? 0 : t < .62 ? Math.pow(t / .62, 2) : 1 - Math.sin((t - .62) / .38 * Math.PI) * .08 * (1 - (t - .62) / .38);
+    L.node.visible = t > .001; L.node.scale.set(1, 1, 1);
+    L.node.position.y = L.y0 + (1 - Math.min(1, e)) * 60 + (e > 1 ? 0 : 0) + (i === n - 1 ? lid * 40 : 0);
     L.node.rotation.x = i === n - 1 ? -lid * .35 : 0;
     L.disc.color.copy(k.base).lerp(new THREE.Color(P.coralSoft), hot * .85).lerp(new THREE.Color(P.clayDark), dim * .55);
     L.disc.emissive.set(hot > gl ? P.coral : '#fff1d6'); L.disc.emissiveIntensity = Math.max(gl * .2, hot * .22);
   });
-  if (k.small) k.small.g.visible = rise > .6;
+  if (k.small) { const t = clamp01((rise - .82) / .18), e = 1 - Math.pow(1 - t, 3); k.small.g.visible = t > .001; k.small.g.scale.setScalar(Math.max(.001, e * (1 + Math.sin(t * Math.PI) * .12))); }
   k.halo.material.opacity = hot * .5; k.halo.visible = hot > .01;
 }

@@ -1,0 +1,185 @@
+{
+ "about": "An isometric technical illustration on cream grid paper: matte porcelain pieces with a thin ink line, one soft key from the front left. One sheet of paper; each panel is a station on it; the camera travels between stations and creeps while it holds. Colour is a meaning, or a company.",
+ "colours": [
+  {
+   "role": "paper",
+   "palette": "paper",
+   "means": "the sheet everything stands on, the same in every scene",
+   "also": [
+    "grid"
+   ]
+  },
+  {
+   "role": "body",
+   "palette": "clay",
+   "means": "every piece's porcelain",
+   "also": [
+    "clayDeep",
+    "clayDark",
+    "engrave",
+    "engraveDeep"
+   ]
+  },
+  {
+   "role": "ink",
+   "palette": "ink",
+   "means": "type and drawn lines; soft ink is also a response travelling back",
+   "also": [
+    "line",
+    "inkSoft",
+    "inkFaint"
+   ]
+  },
+  {
+   "role": "go",
+   "palette": "teal",
+   "means": "a request, a pass, healthy, verified",
+   "glows": true,
+   "also": [
+    "tealDeep",
+    "tealSoft",
+    "tealGlow"
+   ]
+  },
+  {
+   "role": "stop",
+   "palette": "coral",
+   "means": "a bot, a fault, a block, refused",
+   "glows": true,
+   "also": [
+    "coralDeep",
+    "coralSoft",
+    "coralGlow"
+   ]
+  },
+  {
+   "role": "warn",
+   "palette": "mustard",
+   "means": "a warning, a note, a time limit",
+   "also": [
+    "mustardDeep",
+    "note"
+   ]
+  },
+  {
+   "role": "glass",
+   "palette": "glass",
+   "means": "AI and storage: frosted glass"
+  },
+  {
+   "role": "screen",
+   "palette": "screen",
+   "means": "a display's face",
+   "also": [
+    "screenDark",
+    "photoSky"
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "name",
+   "helper": "K.name(id, text, of, t)",
+   "means": "a piece's name lies on the paper at the front edge of the piece, reading up to the right"
+  },
+  {
+   "kind": "logo tag",
+   "helper": "K.logo / K.logos",
+   "means": "a tool's or company's real logo on a floating tile in its brand colour, its name under it; it floats in on its word and leaves within a few seconds"
+  },
+  {
+   "kind": "route",
+   "helper": "K.link(id, from, to, {kind: 'track'})",
+   "means": "a solid floor arrow for a route that stays; it starts and ends on the sides of the two pieces"
+  },
+  {
+   "kind": "message",
+   "helper": "K.link(id, from, to, {kind: 'path'})",
+   "means": "a dashed curved line with an open arrowhead and beads for one message; the same ends rule"
+  },
+  {
+   "kind": "slot",
+   "helper": "K.slot(id, n, at)",
+   "means": "a dashed outline on the paper where a piece will stand, its number pale inside; it fades as the piece arrives"
+  },
+  {
+   "kind": "status tag",
+   "helper": "K.status(id, text, t0, t1)",
+   "means": "the one held tag at the frame's top right"
+  },
+  {
+   "kind": "aside",
+   "helper": "K.aside(id, type, params, t0, t1)",
+   "means": "a small picture of a claim, held under the status tag for as long as the claim is said"
+  }
+ ],
+ "type": [
+  {
+   "role": "name",
+   "means": "JetBrains Mono, lying on the paper",
+   "min": 22
+  },
+  {
+   "role": "status tag",
+   "means": "Mona Sans label, one size on screen whatever the zoom",
+   "px": 25
+  },
+  {
+   "role": "on a piece",
+   "means": "printed on the piece's face, fitted to it",
+   "min": 18
+  }
+ ],
+ "layout": {
+  "onBoard": false,
+  "rules": [
+   "What the sentence is about is the largest thing in the frame and sits in its middle; the frame is drawn at the scale of the creator's panels, never fitted round everything with a margin.",
+   "Nothing the sentence does not use holds more of the picture than its subject. What an earlier beat built and this one does not use is cleared with an exit, or small at an edge.",
+   "No piece, name or marker is hidden behind another, unless it stands in or on it.",
+   "A name lies at the front edge of what it names, within 60 px at 1080.",
+   "An arrow starts and ends on the sides of the pieces it joins.",
+   "The top band of the frame stays clear for the status tag: nothing passes under it.",
+   "One thing, one copy: the camera never travels to a second copy of something already on screen. The scene clears round it and carries on."
+  ]
+ },
+ "rules": [
+  "Every sentence gets its picture: something that is not a word enters or changes for it. A tag or a name is not enough.",
+  "The opening minute never rests: something new every three seconds at most.",
+  "No word twice on screen at once: a thing printed on a piece is not also written beside it.",
+  "Tools and companies appear by their real logo in their brand colour, on a floating tag that leaves; what stands for a company wears its colour (Reddit's crowd is orange-red).",
+  "A piece still to come is a dashed slot on the paper, never a solid numbered block.",
+  "A request goes out in teal along its line; the response comes back along the same line in soft ink, carrying what it returns.",
+  "One symbol, one meaning. The teal check coin means verified and nothing else; healthy or done is the piece itself lit teal.",
+  "Nothing pops: whatever appears, leaves or changes moves over several frames, eased; several of a kind arrive as a wave.",
+  "A tap is shown on the screen itself (the button sinks, a ripple), never a finger.",
+  "No chapter label, heading or wordmark on screen; no count written where the picture already shows it.",
+  "Every solid thing casts its shadow on the paper, a floating one too."
+ ],
+ "symbols": [
+  {
+   "type": "status",
+   "param": "kind",
+   "value": "ok",
+   "means": "verified"
+  },
+  {
+   "type": "status",
+   "param": "kind",
+   "value": "fail",
+   "means": "refused"
+  },
+  {
+   "type": "status",
+   "param": "kind",
+   "value": "alert",
+   "means": "outage"
+  },
+  {
+   "type": "status",
+   "param": "kind",
+   "value": "warn",
+   "means": "warning"
+  }
+ ],
+ "limits": {}
+}

@@ -6,12 +6,19 @@
   "rings": {"kind":"number","default":7,"about":"how many rings"},
   "inner": {"kind":"number","default":150,"about":"the empty middle's radius mm"},
   "seed": {"kind":"number","default":11,"about":"which icons where"},
-  "turn": {"kind":"number","default":0.45,"about":"how far each cap turns to follow its ring, 0 → 1"}
+  "cap": {"kind":"number","default":44,"about":"a cap's side mm"},
+  "turn": {"kind":"number","default":0.45,"about":"how far each cap turns to follow its ring"},
+  "logos": {"kind":"list","default":[],"about":"logo assets printed one a cap (repeats spread apart)"},
+  "exclude": {"kind":"list","default":[],"about":"logos kept off ordinary caps"},
+  "holes": {"kind":"list","default":[],"about":"[[ring, index]…] caps left out"},
+  "card": {"kind":"list","default":[104,76],"about":"the middle card [w, d] the arrows end on"}
  },
  "channels": {
-  "in": {"kind":"number","default":1,"about":"the rings land, 0 → 1"},
-  "pull": {"kind":"number","default":1,"about":"lines in to the middle, 0 → 1"},
-  "fade": {"kind":"number","default":0,"about":"the tiles sink away, 0 → 1"}
+  "in": {"kind":"number","default":1,"about":"the caps land as a ripple, 0 → 1"},
+  "prints": {"kind":"number","default":1,"about":"the logos print over the icons, 0 → 1"},
+  "split": {"kind":"number","default":0,"about":"the field parts into its sectors, 0 → 1"},
+  "pull": {"kind":"number","default":1,"about":"arrows in to the card, 0 → 1"},
+  "fade": {"kind":"number","default":0,"about":"the tiles sink away from the middle out, 0 → 1"}
  },
  "code": {"file":"parts/tiles/tiles.js"},
  "made": {"by":"hand","at":1795778119989}

@@ -7481,8 +7481,306 @@
     }
   ],
   "sequence": {
-    "notes": [],
-    "lastNote": 0
+    "notes": [
+      {
+        "id": "mwzc2tn8suod",
+        "n": 1,
+        "start": 22.292,
+        "end": 22.333,
+        "text": "remove this text\n[Area: x 40–60%, y 16–25% of the frame; frame 535 at 24 fps; covers tiles \"tiles\", label \"fifty\"; take open@paper]",
+        "at": 1795805248148
+      },
+      {
+        "id": "mwzc6jf43elu",
+        "n": 2,
+        "start": 4.875,
+        "end": 6.208,
+        "text": "1 make animation of boxes apear in more wave form and with animation principles easing etc\n\n2 place logos of framework or tools on boxes, try to sparse repeated logos as much as possible so visually hard to see repetition\n[Area: x 0–100%, y 0–100% of the frame; frames 117–148 at 24 fps; covers tiles \"tiles\", search \"search\"; take open@paper]",
+        "at": 1795805421520
+      },
+      {
+        "id": "mwzc7rexpvhv",
+        "n": 3,
+        "start": 34.5,
+        "end": 34.542,
+        "text": "fix overlaps\n[Area: x 27–39%, y 67–84% of the frame; frame 828 at 24 fps; covers tiles \"tiles\", logotile \"logo-1\", logotile \"logo-2\", status \"scar-2\"; take open@paper]",
+        "at": 1795805478537
+      },
+      {
+        "id": "mwzc8kubjpig",
+        "n": 4,
+        "start": 22.323,
+        "end": 23.323,
+        "text": "scene to static fo such amount of time, since its video opening we should have as muhc engaement as possible",
+        "at": 1795805516675
+      },
+      {
+        "id": "mwzc9piaat6a",
+        "n": 5,
+        "start": 0,
+        "end": 37.417,
+        "text": "dont just use definiton word, make it a list of definitions and the cross it\n[Area: x 7–38%, y 31–80% of the frame; frames 0–897 at 24 fps; covers paper \"defs\"; take open@paper]",
+        "at": 1795805569379
+      },
+      {
+        "id": "mwzca8zdelrd",
+        "n": 6,
+        "start": 39.875,
+        "end": 39.917,
+        "text": "remove from component this holder on back\n[Area: x 16–19%, y 57–65% of the frame; frame 957 at 24 fps; covers phone \"phone\"; take open@paper]",
+        "at": 1795805594617
+      },
+      {
+        "id": "mwzcbahwvwzs",
+        "n": 7,
+        "start": 40.083,
+        "end": 40.125,
+        "text": "move pnoe in the middle of screen and show clicking buttons change photo look so viewer could see concept clear\n[Area: x 12–44%, y 14–84% of the frame; frame 962 at 24 fps; covers phone \"phone\"; take open@paper]",
+        "at": 1795805643236
+      },
+      {
+        "id": "mwzccfpmb9mm",
+        "n": 8,
+        "start": 50.625,
+        "end": 50.667,
+        "text": "remove\n[Area: x 32–39%, y 75–84% of the frame; frame 1215 at 24 fps; covers phone \"phone\"; take open@paper]",
+        "at": 1795805696650
+      },
+      {
+        "id": "mwzcci7kfuev",
+        "n": 9,
+        "start": 50.625,
+        "end": 50.667,
+        "text": "remove\n[Area: x 81–90%, y 71–81% of the frame; frame 1215 at 24 fps; take open@paper]",
+        "at": 1795805699888
+      },
+      {
+        "id": "mwzccmeyqld1",
+        "n": 10,
+        "start": 50.625,
+        "end": 50.667,
+        "text": "what this means?\n[Area: x 9–20%, y 70–82% of the frame; frame 1215 at 24 fps; covers phone \"phone\", status \"saved\"; take open@paper]",
+        "at": 1795805705338
+      },
+      {
+        "id": "mwzccs7k4v7j",
+        "n": 11,
+        "start": 50.625,
+        "end": 50.667,
+        "text": "shod cast shadows as well\n[Area: x 51–54%, y 61–67% of the frame; frame 1215 at 24 fps; covers phone \"phone\"; take open@paper]",
+        "at": 1795805712848
+      },
+      {
+        "id": "mwzcepnv909q",
+        "n": 12,
+        "start": 52.25,
+        "end": 53.75,
+        "text": "why we move camera to another phone if we already have phone on the screen and just need to clear crowd and other elemnets with animations\n[Camera: 17.5–19.0 s of scene vibelens; camera clips camera-orbit-k1 (0.0–19.0 s); take open@paper]",
+        "at": 1795805802859
+      },
+      {
+        "id": "mwzcfjwvkdyz",
+        "n": 13,
+        "start": 58.917,
+        "end": 58.958,
+        "text": "revise layout and placing why people behind phine\n[Area: x 18–94%, y 13–96% of the frame; frame 1414 at 24 fps; covers phone \"phone\", pill \"hud-friday\"; take launch@paper]",
+        "at": 1795805842064
+      },
+      {
+        "id": "mwzcg90e5cst",
+        "n": 14,
+        "start": 69.625,
+        "end": 69.667,
+        "text": "lets for all framework labels, use something like on ref when labels froating and animated for short period of time and then disapear, should be applied across all video as concept, lgos boxes should be colored in brand color\n[Area: x 31–55%, y 32–45% of the frame; frame 1671 at 24 fps; covers server \"server\", logotile \"lg5-0\", logotile \"lg5-1\", logotile \"lg5-2\", logotile \"lg5-3\"; take launch@paper]",
+        "at": 1795805874590,
+        "image": "refs/image-1795807691971.png",
+        "images": [
+          "refs/image-1795807691971.png"
+        ]
+      },
+      {
+        "id": "mwzci7a8q7o2",
+        "n": 15,
+        "start": 69.833,
+        "end": 69.875,
+        "text": "place text much closer to front of server component\n[Area: x 36–48%, y 74–90% of the frame; frame 1676 at 24 fps; covers server \"server\"; take launch@paper]",
+        "at": 1795805965664
+      },
+      {
+        "id": "mwzcju2ppgw9",
+        "n": 16,
+        "start": 73.542,
+        "end": 73.583,
+        "text": "1 some pink glowing\n2 where is generate button animation and progress bar moving\n3 place phone in better position so line of request is better palced as well\n[Area: x 20–54%, y 25–82% of the frame; frame 1765 at 24 fps; covers phone \"phone\", server \"server\", track \"t-api\"; take launch@paper]",
+        "at": 1795806041857
+      },
+      {
+        "id": "mwzcltkfc3sh",
+        "n": 17,
+        "start": 0,
+        "end": 37.417,
+        "text": "make as on ref\n[Area: x 32–66%, y 23–75% of the frame; frames 0–897 at 24 fps; covers tiles \"tiles\", uicard \"login\", label \"fifty\", logotile \"logo-0\", logotile \"logo-1\", logotile \"logo-2\", logotile \"logo-3\", logotile \"logo-4\", logotile \"logo-5\", logotile \"logo-6\"; take open@paper]",
+        "image": "refs/image-1795806129088.png",
+        "images": [
+          "refs/image-1795806129088.png"
+        ],
+        "at": 1795806134511
+      },
+      {
+        "id": "mwzco0tigsgu",
+        "n": 18,
+        "start": 69.375,
+        "end": 69.417,
+        "text": "api server comp should be like on ref\n[Area: x 35–57%, y 44–75% of the frame; frame 1665 at 24 fps; covers server \"server\", logotile \"lg5-0\", logotile \"lg5-1\", logotile \"lg5-2\", logotile \"lg5-3\"; take launch@paper]",
+        "image": "refs/image-1795806235995.png",
+        "images": [
+          "refs/image-1795806235995.png"
+        ],
+        "at": 1795806237222
+      },
+      {
+        "id": "mwzcp8xjqvkh",
+        "n": 19,
+        "start": 75.292,
+        "end": 75.333,
+        "text": "make arrows touch side of component, now its below request box\n[Area: x 42–57%, y 68–80% of the frame; frame 1807 at 24 fps; covers phone \"phone\", server \"server\", track \"t-api\", label \"l-http\"; take launch@paper]",
+        "at": 1795806294391
+      },
+      {
+        "id": "mwzcpq4yx9hs",
+        "n": 20,
+        "start": 76.792,
+        "end": 76.833,
+        "text": "no need for this text , box already has request label\n[Area: x 34–55%, y 80–98% of the frame; frame 1843 at 24 fps; covers phone \"phone\", track \"t-api\", label \"l-http\"; take launch@paper]",
+        "at": 1795806316691
+      },
+      {
+        "id": "mwzcryq0h6vh",
+        "n": 21,
+        "start": 81.208,
+        "end": 81.25,
+        "text": "place text closer to gpus, and make gpus as on ref\n[Area: x 57–65%, y 41–55% of the frame; frame 1949 at 24 fps; covers block \"tag2\", gpu \"aimodel\"; take launch@paper]",
+        "image": "refs/image-1795806417531.png",
+        "images": [
+          "refs/image-1795806417531.png"
+        ],
+        "at": 1795806421129
+      },
+      {
+        "id": "mwzcssfryu5v",
+        "n": 22,
+        "start": 80.833,
+        "end": 80.875,
+        "text": "should have trace like on ref\n[Area: x 52–57%, y 41–51% of the frame; frame 1940 at 24 fps; covers server \"server\", gpu \"aimodel\"; take launch@paper]",
+        "image": "refs/image-1795806456600.png",
+        "images": [
+          "refs/image-1795806456600.png"
+        ],
+        "at": 1795806459639
+      },
+      {
+        "id": "mwzctn8qmvnl",
+        "n": 23,
+        "start": 82.833,
+        "end": 82.875,
+        "text": "response back should re animate arrow from server to phone in different color and use response in box wth iamge fluing from server to phone screen\n[Area: x 32–43%, y 68–75% of the frame; frame 1988 at 24 fps; covers server \"server\", track \"t-api\", label \"l-http\"; take launch@paper]",
+        "at": 1795806499562
+      },
+      {
+        "id": "mwzcuyzlml8r",
+        "n": 24,
+        "start": 62,
+        "end": 62.042,
+        "text": "lets use thios 1 , 2, 3 placeholders as dashed boxes on paper cause untill all 3 filled 2 and 3 take visual attention\n[Area: x 40–76%, y 43–87% of the frame; frame 1488 at 24 fps; covers block \"tag1\", block \"tag2\", block \"tag3\"; take launch@paper]",
+        "at": 1795806561441
+      },
+      {
+        "id": "mwzcvwszu35b",
+        "n": 25,
+        "start": 85.458,
+        "end": 85.5,
+        "text": "make better animation with best animation principles\n[Area: x 63–78%, y 36–63% of the frame; frame 2051 at 24 fps; covers postgres \"pg\", block \"tag3\"; take launch@paper]",
+        "at": 1795806605267
+      },
+      {
+        "id": "mwzdfgryc2pu",
+        "n": 27,
+        "start": 77.5,
+        "end": 77.542,
+        "text": "Lets use such layout, and make animation of  small image flying to hover on top of server and show verified animation when we narrate it\n[Area: x 2–99%, y 1–98% of the frame; frame 1860 at 24 fps; covers server \"server\", track \"t-api\", pill \"hud-friday\", block \"tag2\", block \"tag3\", gpu \"aimodel\"; take launch@paper]",
+        "image": "refs/image-1795807460625.png",
+        "images": [
+          "refs/image-1795807460625.png",
+          "refs/image-1795807516051.png"
+        ],
+        "at": 1795807517614
+      },
+      {
+        "id": "mwzdlv8efo3r",
+        "n": 28,
+        "start": 109,
+        "end": 109.042,
+        "text": "this should be like on ref\n[Area: x 60–81%, y 60–86% of the frame; frame 2616 at 24 fps; covers postgres \"pg\", bucket \"bucket\", track \"t-pg\", track \"t-s3\", label \"l-pg\", logotile \"lg7a\"; take launch@paper]",
+        "image": "refs/image-1795807793819.png",
+        "images": [
+          "refs/image-1795807793819.png"
+        ],
+        "at": 1795807816286
+      },
+      {
+        "id": "mwzdmcm4z2qn",
+        "n": 29,
+        "start": 115.708,
+        "end": 115.75,
+        "text": "fix camera and placing\n[Area: x 46–70%, y 34–68% of the frame; frame 2777 at 24 fps; covers server \"server\", postgres \"pg\", bucket \"bucket\", photocard \"big\", status \"no\"; take launch@paper]",
+        "at": 1795807838812
+      },
+      {
+        "id": "mwzdnh6t4jj2",
+        "n": 30,
+        "start": 118.875,
+        "end": 118.917,
+        "text": "we narrate that db build for fast searchable rows of text or nums but we should quickly in right corner show animated search table\n[Area: x 65–95%, y 14–60% of the frame; frame 2853 at 24 fps; covers postgres \"pg\", bucket \"bucket\", pill \"hud-friday\", label \"l-pg\", photocard \"big\"; take launch@paper]",
+        "at": 1795807891397
+      },
+      {
+        "id": "mwzdo72zrkup",
+        "n": 31,
+        "start": 126.125,
+        "end": 126.167,
+        "text": "again make more clear that we send url of object fro mserver to DB\n[Area: x 56–77%, y 36–79% of the frame; frame 3027 at 24 fps; covers server \"server\", postgres \"pg\", bucket \"bucket\", track \"t-pg\", track \"t-s3\", label \"l-pg\", token \"url\"; take launch@paper]",
+        "at": 1795807924956
+      },
+      {
+        "id": "mwzdqmjc9wuy",
+        "n": 32,
+        "start": 131.792,
+        "end": 131.833,
+        "text": "this checkmark was used for verification representation why we palce it now on top of system components, we better use camera move andanimated  rearangemnt of components to show how clear it is. then on next scene we could place them back how its needed\n[Area: x 50–60%, y 39–52% of the frame; frame 3163 at 24 fps; covers server \"server\", status \"ok-srv\"; take launch@paper]",
+        "at": 1795808038296
+      },
+      {
+        "id": "mwzdrdthj16w",
+        "n": 33,
+        "start": 135.458,
+        "end": 135.5,
+        "text": "narration says for 90% of projects... but we show on screen nothing\n[Area: x 38–99%, y 2–97% of the frame; frame 3251 at 24 fps; covers phone \"phone\", server \"server\", postgres \"pg\", bucket \"bucket\", track \"t-pg\", track \"t-s3\", label \"l-pg\", status \"ok-srv\", status \"ok-pg\", status \"ok-s3\", pill \"hud-90\"; take launch@paper]",
+        "at": 1795808073653
+      },
+      {
+        "id": "mwzdv0rr6r6u",
+        "n": 34,
+        "start": 139.625,
+        "end": 139.667,
+        "text": "for redit lets show something similar like red / orange (redit brand color) crowd goint to app\n[Area: x 4–41%, y 31–95% of the frame; frame 3351 at 24 fps; covers track \"t-api\", logotile \"lg8\"; take launch@paper]",
+        "image": "refs/image-1795808206304.png",
+        "images": [
+          "refs/image-1795808206304.png"
+        ],
+        "at": 1795808243367
+      }
+    ],
+    "lastNote": 34
   },
   "review": {
     "findings": [],

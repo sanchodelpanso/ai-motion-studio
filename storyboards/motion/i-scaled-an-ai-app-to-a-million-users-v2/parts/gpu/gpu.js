@@ -1,19 +1,20 @@
-// GPU Workers (sheet 02): tall thin porcelain slabs standing in a row, each a little right of and behind the one
-// before, a chip drawn on each one's broad right face (+x). p.n how many (3). count (0 → n) brings them up one by one;
-// busy (0 → 1) their chips light teal; hot (0 → 1) the chips glow coral (overworked).
+// GPU Workers (sheet 02; the creator's reference, comment 21): tall porcelain slabs with rounded corners standing in a
+// row, each a little right of and in front of the one before so they overlap a touch on screen, a chip with its pins
+// printed in the middle of each one's broad right face (+x), p.text printed in the chip ("AI" for the image model). p.n
+// how many (3). count (0 → n) brings them up one by one; busy (0 → 1) their chips light teal; hot (0 → 1) coral.
 function build(p) {
-  const n = Number(p.n) || 3, w = 46, h = 150, d = 90, o = new THREE.Group(), units = [];
+  const n = Number(p.n) || 3, w = 56, h = 160, d = 100, o = new THREE.Group(), units = [], txt = String(p.text ?? '');
   for (let i = 0; i < n; i++) {
     const u = new THREE.Group(); u.name = `gpu-${i + 1}`;
-    u.add(slab(w, h, d, mat(P.clay), { r: 8, b: 9, bb: 4 }));
-    // the chip: a thin raised square on the broad face, its pins drawn round it
+    u.add(slab(w, h, d, mat(P.clay), { r: 12, b: 10, bb: 4 }));
+    // the chip: a thin raised square on the broad face, its pins and its core printed round it and in it
     const cm = mat('#dcd4c4', { own: true });
-    const chip = slab(36, 1.6, 36, cm, { r: 3, b: .7, bb: .4, edges: 'top' }); chip.rotation.z = -Math.PI / 2; chip.position.set(w / 2 - .3, h * .55, 0); u.add(chip);
-    const pins = decalFront(56, 56, (c, W, H) => { c.strokeStyle = P.line; c.lineWidth = 1.1; for (let j = 0; j < 6; j++) { const q = 13.5 + j * 5.8; c.beginPath(); c.moveTo(q, 3); c.lineTo(q, 9.5); c.moveTo(q, 46.5); c.lineTo(q, 53); c.moveTo(3, q); c.lineTo(9.5, q); c.moveTo(46.5, q); c.lineTo(53, q); c.stroke(); } }, { y: h * .55 - 28, z: 0 });
+    const chip = slab(40, 1.8, 40, cm, { r: 3.5, b: .8, bb: .4, edges: 'top' }); chip.rotation.z = -Math.PI / 2; chip.position.set(w / 2 - .3, h * .52, 0); u.add(chip);
+    const pins = decalFront(64, 64, (c) => { c.strokeStyle = P.line; c.lineWidth = 1.2; for (let j = 0; j < 7; j++) { const q = 14 + j * 6; c.beginPath(); c.moveTo(q, 4); c.lineTo(q, 11); c.moveTo(q, 53); c.lineTo(q, 60); c.moveTo(4, q); c.lineTo(11, q); c.moveTo(53, q); c.lineTo(60, q); c.stroke(); } }, { y: h * .52 - 32, z: 0 });
     pins.rotation.y = Math.PI / 2; pins.position.x = w / 2 + .05; u.add(pins);
-    const core = decalFront(36, 36, (c, W, H) => { c.strokeStyle = P.line; c.lineWidth = .9; c.beginPath(); c.roundRect(9, 9, 18, 18, 2); c.stroke(); c.fillStyle = P.inkSoft; for (let j = 0; j < 4; j++) c.fillRect(12 + j * 3.4, 16.5, 2, 3); }, { y: h * .55 - 18, z: 0 });
-    core.rotation.y = Math.PI / 2; core.position.x = w / 2 + 1.35; u.add(core);
-    u.position.set(i * 78, 0, -i * 12); o.add(u); units.push({ u, cm });
+    const core = decalFront(40, 40, (c) => { c.strokeStyle = P.line; c.lineWidth = 1; c.beginPath(); c.roundRect(9, 9, 22, 22, 2.5); c.stroke(); if (txt) write(c, txt, 20, 20, 7.5, { align: 'center', col: P.ink, face: 'strong' }); else { c.fillStyle = P.inkSoft; for (let j = 0; j < 4; j++) c.fillRect(13 + j * 4, 18.5, 2.4, 3.2); } }, { y: h * .52 - 20, z: 0 });
+    core.rotation.y = Math.PI / 2; core.position.x = w / 2 + 1.55; u.add(core);
+    u.position.set(i * 70, 0, -i * 40); o.add(u); units.push({ u, cm });
   }
   o.userData.k = { units, n }; return o;
 }

@@ -2,9 +2,16 @@
 // picture inset in its top (p.photo, a board picture; else a drawn landscape: two hills and a sun), p.caption printed
 // under the picture. p.stand: standing up facing +z, leaned back p.tilt degrees to face a camera looking down. in (0 → 1)
 // it pops up; glow lights it; blocked (0 → 1) turns it coral (refused); noir (0 → 1) the picture takes a neon filter.
+// p.rim: the card's colour round the picture (teal: a request carrying the photo, comment 27); badge (0 → 1) a teal check
+// badge stamps onto its top-right corner (verified, the creator's layout picture).
 function build(p) {
   const w = Number(p.w) || 92, d = Number(p.d) || 70, t = Number(p.t) || 5, cap = String(p.caption || ''), o = new THREE.Group(), body = new THREE.Group(); body.name = 'photocard';
-  const m = mat(P.clay, { own: true }); body.add(slab(w, t, d, m, { r: Math.min(w, d) * .1, b: 1.6, bb: 1 }));
+  const m = mat(String(p.rim || P.clay), { own: true }); body.add(slab(w, t, d, m, { r: Math.min(w, d) * .1, b: 1.6, bb: 1 }));
+  // the badge: a teal coin with a cream tick, on the top-right corner, standing a little proud of the card
+  const badge = new THREE.Group(); badge.name = 'photocard-badge'; const br = Math.min(w, d) * .17;
+  badge.add(disc(br, 4, mat(P.teal), { b: 1.4, bb: .8, seg: 48 }));
+  const tick = decal(br * 1.5, br * 1.5, (c, W, H) => { c.strokeStyle = '#f6f2e8'; c.lineWidth = W * .13; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(W * .26, H * .54); c.lineTo(W * .44, H * .7); c.lineTo(W * .76, H * .32); c.stroke(); }, { y: 4, ppu: 12, lit: false });
+  tick.rotation.y = 0; badge.add(tick); badge.position.set(w / 2 - br * .55, t, -d / 2 + br * .55); body.add(badge);
   const bw = Math.min(w, d) * .09, capH = cap ? d * .24 : 0, ph = d - bw * 2 - capH;
   const draw = (c, W, H, st) => {
     const fx = bw, fy = bw, fw = W - bw * 2, fh = ph;
@@ -28,7 +35,7 @@ function build(p) {
   const halo = glow(P.coralGlow, Math.max(w, d) * 2.4, 0); halo.position.y = t; o.add(halo);
   const g = new THREE.Group(); g.add(body);
   if (p.stand) { const a = Math.PI / 2 - (Number(p.tilt) || 0) * Math.PI / 180; body.rotation.x = a; body.position.y = d / 2 * Math.sin(a) + 1; }
-  o.add(g); o.userData.k = { body, m, face, halo, base: new THREE.Color(P.clay) }; return o;
+  o.add(g); o.userData.k = { body, m, face, halo, badge, base: new THREE.Color(String(p.rim || P.clay)) }; return o;
 }
 function update(o, p, ch) {
   const k = o.userData.k, inn = clamp01(ch.in ?? 1), gl = clamp01(ch.glow ?? 0), bl = clamp01(ch.blocked ?? 0), noir = Math.round(clamp01(ch.noir ?? 0) * 40) / 40;
@@ -38,4 +45,6 @@ function update(o, p, ch) {
   k.m.color.copy(k.base).lerp(new THREE.Color(P.coral), bl * .8);
   k.m.emissive.set(bl > gl ? P.coralGlow : '#fff1d6'); k.m.emissiveIntensity = Math.max(gl * .22, bl * .25);
   k.halo.material.opacity = bl * .45 * inn; k.halo.visible = bl > .01 && inn > .01;
+  const bd = clamp01(ch.badge ?? 0), bs = bd <= 0 ? .001 : Math.min(1.15, (1 - Math.pow(1 - bd, 3)) * (1 + Math.sin(bd * Math.PI) * .2));
+  k.badge.scale.setScalar(bs); k.badge.visible = bd > .01; k.badge.position.y = k.badge.userData.y0 ??= k.badge.position.y; k.badge.position.y = k.badge.userData.y0 + (1 - Math.min(1, bd * 1.4)) * 14;
 }

@@ -2,7 +2,7 @@
 // DENIED wall, a numbered tag): p.w × p.h × p.d mm, rounded (p.r, 0: 14% of its smaller side); p.top, p.front (+z) and
 // p.right (+x) its words ("/" breaks a line), p.px their size (0: fitted to the face), p.face (code | strong | label);
 // p.color its porcelain, p.ink the words' colour. in (0 → 1) it grows up out of the paper; glow warms it; hot turns it
-// coral and glowing (overloaded); dim greys it (switched off).
+// coral and glowing (overloaded); dim greys it (switched off); teal (0 → 1) turns it teal (done, it works).
 function build(p) {
   const w = Number(p.w) || 150, h = Number(p.h) || 150, d = Number(p.d) || 150, col = String(p.color || P.clay), ink = String(p.ink || P.ink), face = String(p.face || 'code');
   const o = new THREE.Group(), body = new THREE.Group(); body.name = 'block';
@@ -20,7 +20,8 @@ function update(o, p, ch) {
   const k = o.userData.k, inn = clamp01(ch.in ?? 1), gl = clamp01(ch.glow ?? 0), hot = clamp01(ch.hot ?? 0), dim = clamp01(ch.dim ?? 0);
   const e = inn <= 0 ? .001 : Math.min(1.06, (1 - Math.pow(1 - inn, 3)) * (1 + Math.sin(inn * Math.PI) * .07));
   k.body.scale.set(.6 + .4 * Math.min(1, e), e, .6 + .4 * Math.min(1, e)); k.body.visible = inn > .01;
-  k.m.color.copy(k.base).lerp(new THREE.Color(P.coralSoft), hot * .85).lerp(new THREE.Color(P.clayDark), dim * .55);
+  const tl = clamp01(ch.teal ?? 0);
+  k.m.color.copy(k.base).lerp(new THREE.Color(P.tealSoft), tl * .9).lerp(new THREE.Color(P.coralSoft), hot * .85).lerp(new THREE.Color(P.clayDark), dim * .55);
   k.m.emissive.set(hot > gl ? P.coral : '#fff1d6'); k.m.emissiveIntensity = Math.max(gl * .22, hot * .2);
   k.halo.material.opacity = hot * .5 * inn; k.halo.visible = hot > .01 && inn > .01;
 }

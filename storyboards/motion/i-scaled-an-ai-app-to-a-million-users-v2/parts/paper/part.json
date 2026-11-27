@@ -3,8 +3,11 @@
  "about": "A paper card lying on the paper (the experiment's DEFINITIONS, struck out): its word in mono capitals (text), a coral marker stroke across it. strike draws the stroke, in drops it in, fade fades it.",
  "size": [200,60],
  "params": {
-  "text": {"kind":"text","default":"DEFINITIONS","about":"its word"},
-  "px": {"kind":"number","default":12,"about":"capital height mm"}
+  "text": {"kind":"text","default":"DEFINITIONS","about":"its word, or the sheet's title"},
+  "px": {"kind":"number","default":12,"about":"capital height mm"},
+  "lines": {"kind":"list","default":[],"about":"terms each followed by a grey rule (a sheet of definitions)"},
+  "w": {"kind":"number","default":0,"about":"width mm (0: fitted)"},
+  "d": {"kind":"number","default":0,"about":"depth mm (0: fitted)"}
  },
  "channels": {
   "strike": {"kind":"number","default":1,"about":"the stroke drawn, 0 → 1"},

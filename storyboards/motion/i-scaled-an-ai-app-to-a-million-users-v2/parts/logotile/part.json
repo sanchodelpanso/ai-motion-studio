@@ -1,17 +1,24 @@
 {
  "$name": "logotile",
- "about": "A tool's real logo on a porcelain keycap, popping up beside the piece the voice names: the logo (logo, a board asset) printed on its top. in pops it up, glow lights it.",
+ "about": "A tool's real logo on a tag in its brand colour (comment 14): a rounded cap in the brand's colour, the logo printed on its face in one ink, the tool's name on the paper under it; standing and floating (stand), or lying (a roadmap keycap). in pops it up, glow lights it, float bobs it.",
  "size": [44,44],
  "params": {
   "logo": {"kind":"text","default":"","about":"the logo asset"},
-  "name": {"kind":"text","default":"","about":"the tool (for the about)"},
+  "name": {"kind":"text","default":"","about":"the tool (printed under it with label)"},
   "size": {"kind":"number","default":44,"about":"mm across"},
+  "color": {"kind":"text","default":"","about":"the cap: the brand's colour"},
   "mono": {"kind":"number","default":1,"about":"1: printed in one ink; 0: the logo's own colours"},
-  "ink": {"kind":"text","default":"","about":"the ink (default the line colour)"}
+  "ink": {"kind":"text","default":"","about":"the logo's ink (cream on a brand colour)"},
+  "stand": {"kind":"number","default":0,"about":"1: standing facing +z, floating"},
+  "tilt": {"kind":"number","default":0,"about":"degrees leaned back when standing"},
+  "lift": {"kind":"number","default":16,"about":"mm above the paper when standing"},
+  "label": {"kind":"number","default":0,"about":"1: its name on the paper under it"}
  },
  "channels": {
   "in": {"kind":"number","default":1,"about":"it pops up, 0 → 1"},
-  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"}
+  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"},
+  "float": {"kind":"number","default":0,"about":"a standing tag bobs (loops)"},
+  "brand": {"kind":"number","default":1,"about":"plain porcelain → its brand colour, 0 → 1"}
  },
  "code": {"file":"parts/logotile/logotile.js"},
  "made": {"by":"hand","at":1795799408028}

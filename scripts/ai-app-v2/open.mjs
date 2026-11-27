@@ -1,104 +1,178 @@
-// Open (scenes 1–3, 0–53.8 s), take open@paper: the roadmap picture (refs/scene-roadmap-wall.png) seen straight on at
-// 57°, then the camera swings round into the isometric view onto the experiment picture (refs/scene-the-experiment.png)
-// in the same place. Plan docs/ai-app-million-users-v2/plan.md (v2).
-import { station, P, iso, kit, P_, PITCH , ENTRY_O } from './stage.mjs';
+// Open (scenes 1–3, 0–53.8 s), take open@paper: the roadmap picture seen straight on at 57° (refs/scene-roadmap-wall.png;
+// the creator's close reference scenes/refs/image-1795806129088.png), then the camera swings round into the isometric
+// view, the experiment picture: the phone in the middle of the frame. Re-staged 2026-11-27 on the creator's comments
+// 1–12 (docs/staging-checks/3-restage.md, E2): caps landing as a ripple, logos printed on them, the named tools' caps
+// turning to their brand colours, the opening never resting, the definitions as a list struck through, the phone in the
+// middle with its filters changing the picture, one phone handed to the launch (JOIN).
+import { station, P, iso, kit, P_, PITCH, FACE, JOIN, RIGHT, S2 } from './stage.mjs';
 
-// the roadmap's tiles: ring r's radius and its i-th keycap (as parts/tiles lays them: inner 150, caps 44, gap 10)
-const RING = (r) => 150 + 44 * .7 + r * 54, NCAP = (r) => Math.floor(2 * Math.PI * RING(r) / 54);
-const cap = (r, i, turn = .45) => { const a = (i + (r % 2) * .5) / NCAP(r) * Math.PI * 2, tang = ((-a + Math.PI / 2) % (Math.PI / 2) + Math.PI / 2) % (Math.PI / 2); return { x: Math.cos(a) * RING(r), z: Math.sin(a) * RING(r), ry: (tang > Math.PI / 4 ? tang - Math.PI / 2 : tang) * turn, a }; };
-// the named tools, left to right round ring 1 as the voice lists them
-const NAMED = [['logo-springboot', 'Spring Boot', 'spring'], ['logo-docker', 'Docker', 'docker'], ['logo-kafka', 'Kafka', 'kafka'], ['logo-redis', 'Redis', 'redis'], ['logo-kubernetes', 'Kubernetes', 'kubernetes'], ['logo-qdrant', 'Vector Databases', 'vector'], ['logo-prometheus', 'Prometheus', 'prometheus']];
-const RING1 = [15, 12, 9, 6, 4, 1, 25];
+// the roadmap's tiles (as parts/tiles lays them): rings of caps 66 mm round a middle 170 mm across
+const INNER = 170, CAP = 66, GAPC = 10, RINGS = 6, TURN = .45;
+const RING = (r) => INNER + CAP * .7 + r * (CAP + GAPC), NCAP = (r) => Math.floor(2 * Math.PI * RING(r) / (CAP + GAPC));
+const capAt = (r, i) => { const a = (i + (r % 2) * .5) / NCAP(r) * Math.PI * 2, tang = ((-a + Math.PI / 2) % (Math.PI / 2) + Math.PI / 2) % (Math.PI / 2); return { x: Math.cos(a) * RING(r), z: Math.sin(a) * RING(r), ry: (tang > Math.PI / 4 ? tang - Math.PI / 2 : tang) * TURN, a }; };
+// the seven tools the voice names, round ring 2 from the left over the top to the right, each in a cap of its own
+const NAMED = [['logo-springboot', 'Spring Boot', 'spring', 13], ['logo-docker', 'Docker', 'docker', 16], ['logo-kafka', 'Kafka', 'kafka', 19], ['logo-redis', 'Redis', 'redis', 22], ['logo-kubernetes', 'Kubernetes', 'kubernetes', 1], ['logo-qdrant', 'Vector Databases', 'vector', 4], ['logo-prometheus', 'Prometheus', 'prometheus', 7]];
 /** the roadmap view: straight on from the front (yaw 0), pitch, showing ortho mm of height, aimed at z */
 const road = (z, ortho, pitch = 57) => [0, 0, z, 0, pitch, 2200, 20, ortho];
 
 export function build(X) {
-  const { T } = X, key = X.key, K = kit(X), { camera, cam, hold, go, put, show, ramp, to, run, grow, gone, label, logo, status, settle } = K;
+  const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, grow, gone, label, logo, status, settle, pop, nudge, wave, clear, fly, tap, healthy, link, runLink, view } = K;
   const t1 = (w, n) => T('roadmap-wall', w, n), t2 = (w, n) => T('you-dont', w, n), t3 = (w, n) => T('vibelens', w, n);
-  const st = station('roadmap');
+  const st = station('roadmap'), END = X.L;
+  const logos = X.doc.assets.map(a => a.id).filter(id => (id.startsWith('logo-') || id === 'amazon-web-services-logo') && !NAMED.some(n => n[0] === id));
 
   // ═════════ scene 1 · the roadmap ═════════
   camera(road(-400, 470));
-  put('tiles', 'tiles', 'The backend roadmap: rings of porcelain keycaps, a line icon on each, round an empty middle.', st, { rings: 7, inner: 150, seed: 11 });
-  key('tiles', 'in', 0, 0); key('tiles', 'pull', 0, 0); key('tiles', 'fade', 0, 0);
+  put('tiles', 'tiles', 'The backend roadmap: rings of porcelain keycaps round an empty middle, a tool\'s logo printed on each, arrows running in to the middle.', st,
+    { rings: RINGS, inner: INNER, cap: CAP, seed: 11, turn: TURN, logos, holes: NAMED.map(n => [1, n[3]]), card: [150, 110] }, { rel: { role: 'field' } });
+  key('tiles', 'in', 0, 0); key('tiles', 'pull', 0, 0); key('tiles', 'fade', 0, 0); key('tiles', 'prints', 0, 0); key('tiles', 'split', 0, 0);
   put('search', 'search', 'The search bar floating over the roadmap: "how to learn backend development".', [0, -330], { query: 'how to learn backend development', px: 22, stand: true, tilt: 57 }, { y: 14 });
-  put('login', 'uicard', 'LOGIN PAGE: the one thing you meant to build, a card with a SUBMIT button, in the middle.', [0, 0], { title: 'LOGIN PAGE', button: 'SUBMIT', w: 104, d: 76 });
+  put('login', 'uicard', 'LOGIN PAGE: the one thing you meant to build, a card with a SUBMIT button, in the middle.', [0, 0], { title: 'LOGIN PAGE', button: 'SUBMIT', w: 150, d: 110 }, { rel: { on: 'tiles' } });
   key('login', 'in', 0, 0);
+  X.beat(0, ['search'], 'how to learn backend development');
   // the query types itself with the voice; the caret blinks before it
   key('search', 'type', 0, 0); key('search', 'caret', 0, 1);
   for (const [t, v] of [[.35, 0], [.7, 1], [1.05, 0], [1.4, 1]]) key('search', 'caret', t, v);
   ramp('search', 'type', t1('how'), t1('development') + .6 - t1('how'), 0, 1, 'linear');
   hold(0, t1('seen'), road(-400, 470), .95);
-  // "a chart that looks like this": the rings land from the outside in while the camera pulls back to the whole field
-  ramp('tiles', 'in', t1('seen'), 2.2, 0, 1, 'linear');
-  go(t1('seen'), t1('seen') + 2.2, road(-40, 820));
-  hold(t1('seen') + 2.2, t1('sinking'), road(-40, 820), .97);
-  // "Fifty logos": a pill beside the bar
-  label('fifty', '50 TOOLS', [0, -240], t1('fifty'), { px: 34, face: 'strong', along: 'stand', about: '"50 TOOLS", standing under the search bar.' });
-  { const f = X.I.find(n => n.id === 'fifty'); f.params.tilt = 57; f.at.rot = 0; f.at.y = 10; }
-  // the seven named tools: each real logo on a keycap of ring 1 as it is said
-  NAMED.forEach(([asset, name, word], k) => { const c = cap(1, RING1[k]); logo(`logo-${k}`, asset, name, [c.x, c.z], t1(word) - .05, null, { rot: c.ry, size: 62 }); X.I.find(n => n.id === `logo-${k}`).at.y = 13.2; key(`logo-${k}`, 'glow', 0, 0); key(`logo-${k}`, 'glow', t1(word), 0); key(`logo-${k}`, 'glow', t1(word) + .3, 1, 'eout'); key(`logo-${k}`, 'glow', t1(word) + 1.4, .25, 'eio'); });
-  // "a sinking feeling": the camera sinks closer and lower over the field; the rings settle a little (calm, no alarm)
-  go(t1('sinking'), t1('before'), road(-10, 690, 50));
-  ramp('tiles', 'fade', t1('sinking'), 2.5, 0, .18);
-  hold(t1('before'), t1('login'), road(-10, 690, 50), .985);
-  // "a login page": LOGIN PAGE pops up in the middle and lines run in to it from the inner rings
-  key('login', 'in', t1('login') - .05, 0); key('login', 'in', t1('login') + .35, 1, 'eout');
-  ramp('tiles', 'pull', t1('login') + .1, X.S1('roadmap-wall') - t1('login'), 0, 1);
-  hold(t1('login'), t2('here') - .2, X.valueAt('camera', 'orbit', t1('login')), .985);
+  // "a chart that looks like this": the caps land as a ripple, outside in, while the camera pulls back to the field
+  X.beat(t1('seen'), ['tiles'], 'a chart that looks like this');
+  ramp('tiles', 'in', t1('seen'), 2.1, 0, 1, 'eout');
+  go(t1('seen'), t1('seen') + 2.2, road(-40, 760));
+  // "Fifty logos": the bar lifts away and the tools' logos print over the caps in a second ripple (comment 2; no
+  // "50 TOOLS" text: comment 1)
+  gone('search', t1('fifty') - .2);
+  ramp('tiles', 'prints', t1('fifty'), 1.3, 0, 1, 'eio');
+  // "Twenty categories": the field parts into its sectors a moment, and closes again
+  ramp('tiles', 'split', t1('twenty'), .35, 0, 1, 'eout'); key('tiles', 'split', t1('categories') + .7, 1); key('tiles', 'split', t1('categories') + 1.05, 0, 'eio');
+  hold(t1('seen') + 2.2, t1('sinking'), road(-40, 760), .96);
+  // the seven tools the voice names: each one's cap lifts and turns to its brand colour on its word
+  NAMED.forEach(([asset, name, word, i], k) => {
+    const c = capAt(1, i), id = `logo-${k}`, t = t1(word) - .05;
+    logo(id, asset, name, [+(st[0] + c.x).toFixed(1), +(st[1] + c.z).toFixed(1)], 4.4 + (c.a / (Math.PI * 2)) * .9, null, { lying: true, size: CAP, rot: c.ry, of: 'tiles' });
+    key(id, 'brand', 0, 0); key(id, 'brand', t, 0); key(id, 'brand', t + .3, 1, 'eout');
+    key(id, 'at.y', 0, 0); key(id, 'at.y', t, 0); key(id, 'at.y', t + .38, 14, 'bout');
+    key(id, 'glow', 0, 0); key(id, 'glow', t, 0); key(id, 'glow', t + .25, .9, 'eout'); key(id, 'glow', t + 1.2, .15, 'eio');
+    X.beat(t1(word) - .1, [id], name);
+  });
+  // "and a sinking feeling": the camera sinks closer and lower over the field
+  X.beat(t1('sinking'), ['tiles'], 'a sinking feeling');
+  go(t1('sinking'), t1('sinking') + 1.6, road(-10, 640, 50));
+  // (the field dips with it, from the middle out, and comes back up)
+  key('tiles', 'fade', t1('sinking'), 0); key('tiles', 'fade', t1('sinking') + .9, .14, 'eio'); key('tiles', 'fade', t1('memorize') - .2, .14); key('tiles', 'fade', t1('memorize') + .4, 0, 'eio');
+  hold(t1('sinking') + 1.6, t1('before'), road(-10, 640, 50), .975);
+  // "memorize all of them": the arrows run in from the inner caps toward the middle
+  ramp('tiles', 'pull', t1('memorize'), 1.9, 0, 1, 'eio');
+  // "before you are allowed to build a login page": in close on the middle, the card pops up where the arrows meet (comment 17)
+  go(t1('before'), t1('login') - .1, road(10, 380, 54));
+  X.beat(t1('login') - .2, ['login'], 'a login page');
+  key('login', 'in', t1('login') - .05, 0); key('login', 'in', t1('login') + .4, 1, 'eout');
+  hold(t1('login') - .1, t2('you'), road(10, 380, 54), .97);
 
-  // ═════════ scene 2 · you don't ═════════
-  // "You don't.": the lines snap back out; the button presses (it works without them)
+  // ═════════ scene 2 · you don't (comment 4: the opening never rests) ═════════
+  // "You don't.": the arrows snap back out; the button presses (it works without them)
   key('tiles', 'pull', t2('don\'t'), 1); key('tiles', 'pull', t2('don\'t') + .3, 0, 'ein');
   key('login', 'press', 0, 0); key('login', 'press', t2('don\'t') + .1, 0); key('login', 'press', t2('don\'t') + .3, 1, 'eout'); key('login', 'press', t2('don\'t') + 1.1, 1); key('login', 'press', t2('don\'t') + 1.4, 0);
-  // the secret: a slow drift in toward the middle and the seven logos; the rest of the field settles lower
-  go(t2('here') - .2, t2('every'), road(10, 560, 52), 'eio');
-  ramp('tiles', 'fade', t2('none'), 3, .18, .5);
-  K.unlabel('fifty', t2('here') - .3, .4); gone('search', t2('here') - .3);
-  // "every single one of them is a scar from a specific outage": a coral alert by each logo, one after another
-  NAMED.forEach((_, k) => { const c = cap(1, RING1[k]), out = 30; put(`scar-${k}`, 'status', 'A small coral alert marker: this tool is a scar from an outage.', [c.x + Math.cos(c.a) * out, c.z + Math.sin(c.a) * out], { kind: 'alert' }, { y: 13.2 }); key(`scar-${k}`, 'in', 0, 0); key(`scar-${k}`, 'in', t2('scar') + k * .27, 0); key(`scar-${k}`, 'in', t2('scar') + k * .27 + .3, 1, 'eout'); });
-  hold(t2('every'), X.S1('you-dont') + .2, road(10, 560, 52), .97);
+  // the silent beat, "the chart clears": every cap but the seven named sinks away, from the middle out
+  key('tiles', 'fade', t2('don\'t') + .35, 0); key('tiles', 'fade', t2('don\'t') + 1.5, 1, 'eio');
+  const ROW_Z = 140, rowX = (k) => (k - 3) * 80, ROW_O = 368;
+  go(t2('don\'t') + .2, t2('here'), road(30, 600));
+  X.beat(t2('don\'t') + .3, NAMED.map((_, k) => `logo-${k}`), 'the chart clears');
+  // "Here is the secret nobody tells beginners": the seven caps leave their places one after another and line up before the card
+  NAMED.forEach((_, k) => {
+    const id = `logo-${k}`, t = t2('here') + .15 + k * .32;
+    fly(id, [st[0] + rowX(k), 0, st[1] + ROW_Z], t, .55, { h: 55 });
+    key(id, 'at.rot', 0, X.I.find(n => n.id === id).at.rot); key(id, 'at.rot', t, X.I.find(n => n.id === id).at.rot); key(id, 'at.rot', t + .55, 0, 'eio');
+    nudge(id, t + .58);
+  });
+  go(t2('here') + 1.1, t2('none') + .4, road(ROW_Z - 40, ROW_O, 57));
+  X.beat(t2('here'), NAMED.map((_, k) => `logo-${k}`), 'the secret');
+  // "none of these tools": a glow runs along the row; "roadmaps": the card goes; "intimidating": in a little closer
+  NAMED.forEach((_, k) => { const id = `logo-${k}`, t = t2('none') + k * .08; key(id, 'glow', t, .15); key(id, 'glow', t + .2, .9, 'eout'); key(id, 'glow', t + .7, 0, 'eio'); });
+  gone('login', t2('roadmaps'));
+  hold(t2('none') + .4, t2('every'), road(ROW_Z - 40, ROW_O, 57), .97);
+  // "Every single one of them is a scar from a specific outage": a coral alert coin pops behind each cap, clear of it
+  // (comment 3: nothing hidden), one after another; "scar": they glow; "outage": the row shakes once
+  NAMED.forEach((_, k) => {
+    const id = `scar-${k}`;
+    put(id, 'status', 'A small coral alert coin: this tool is a scar from an outage.', [st[0] + rowX(k), st[1] + ROW_Z - CAP / 2 - 62], { kind: 'alert' }, { a: 0, sc: 1.3, means: 'outage', rel: { role: 'mark', of: `logo-${k}` } });
+    pop(id, t2('every') + k * .1, { sc: 1.3 });
+    key(id, 'glow', 0, 0); key(id, 'glow', t2('scar'), 0); key(id, 'glow', t2('scar') + .3, 1, 'eout');
+    const lg = `logo-${k}`, x0 = st[0] + rowX(k), t = t2('outage');
+    for (const [dt, dx] of [[0, 0], [.06, -5], [.12, 5], [.18, -4], [.24, 3], [.32, 0]]) key(lg, 'at.x', t + dt, x0 + dx, 'eio');
+  });
+  X.beat(t2('every'), [...NAMED.map((_, k) => `logo-${k}`), ...NAMED.map((_, k) => `scar-${k}`)], 'every one a scar from an outage');
+  hold(t2('every'), t3('instead'), road(ROW_Z - 40, ROW_O * .97, 57), .98);
 
   // ═════════ scene 3 · the experiment, isometric ═════════
-  const s3 = X.S0('vibelens'), V3 = iso(st, 10, 0, 660);
-  // "So instead of memorizing": the field sinks away; the camera swings round into the isometric view
-  ramp('tiles', 'fade', t3('instead'), .6, .5, 1);
-  NAMED.forEach((_, k) => { key(`logo-${k}`, 'in', t3('instead'), 1); key(`logo-${k}`, 'in', t3('instead') + .3, 0, 'ein'); key(`scar-${k}`, 'in', t3('instead'), 1); key(`scar-${k}`, 'in', t3('instead') + .3, 0, 'ein'); });
-  key('login', 'in', t3('instead'), 1); key('login', 'in', t3('instead') + .3, 0, 'ein');
-  go(t3('instead'), t3('instead') + 2.2, V3);
-  hold(t3('instead') + 2.2, t3('launch') - .1, V3, .965);
-  // "a list of definitions": the DEFINITIONS card drops in; "we" a coral stroke strikes it out
-  put('defs', 'paper', 'A paper card DEFINITIONS, then struck out in coral.', P(st, -330, 20), { text: 'DEFINITIONS', px: 21 }, { rot: Math.PI / 2, sc: 1.3 });
-  ramp('defs', 'in', t3('memorizing'), .35, 0, 1, 'eout'); key('defs', 'strike', 0, 0); ramp('defs', 'strike', t3('definitions'), .5, 0, 1); key('defs', 'in', t3('build') - .1, 1); key('defs', 'in', t3('build') + .3, 0, 'ein');
-  // "an AI photo filter app called VibeLens": the phone rises on its kickstand, the selfie, its filters light in turn
-  put('phone', 'phone', 'The VibeLens phone standing on its kickstand: the selfie and three filter buttons.', P(st, -270, 140), { screen: 'selfie', stand: true }, { rot: 1.2, sc: 1.15 });
-  grow('phone', t3('build')); key('phone', 'photo', 0, 0); ramp('phone', 'photo', t3('ai'), .5, 0, 1);
-  key('phone', 'filter', 0, 0); for (const [w, f] of [['photo', 1], ['filter', 2], ['app', 3]]) { key('phone', 'filter', t3(w) - .01, f - 1); key('phone', 'filter', t3(w), f); }
-  key('phone', 'filter', t3('vibelens') + .4, 3); key('phone', 'filter', t3('vibelens') + .41, 0);
-  // "from ten users": two little groups by the phone, "10"
-  for (const [id, u, v, seed] of [['ten-a', -150, -70, 3], ['ten-b', -160, 105, 8]]) { put(id, 'crowd', 'Five little people: the first users.', P(st, u, v), { kind: 'people', n: 5, rx: 30, rz: 30, seed, scale: 1.15 }); key(id, 'count', 0, 0); ramp(id, 'count', t3('ten') - .1, .45, 0, 1, 'eout'); }
-  label('ten', '10', P(st, -150, 178), t3('ten'), { px: 17 });
-  // "to one million": the paths run out to the right, beads riding them; the crowd fills from its middle; the tag
-  const crowdAt = P(st, 300, -10);
-  put('crowd', 'crowd', 'A million users: an oval crowd of little ink figures.', crowdAt, { kind: 'people', n: 950, rx: 236, rz: 236, seed: 5, scale: 1.1 });
-  key('crowd', 'count', 0, 0); ramp('crowd', 'count', t3('million'), 1.5, 0, 1, 'eout');
-  label('million', '1M', P(st, 430, 150), t3('million') + .3, { px: 17 });
-  const paths = [[[-205, -165], [-70, -150], [55, -95]], [[-195, -70], [-55, -55], [62, -40]], [[-175, 30], [-45, 35], [62, 25]], [[-150, 112], [-25, 100], [78, 75]], [[-390, 300], [-60, 235], [150, 140]]];
-  paths.forEach((pts, k) => {
-    const id = `flow-${k}`; put(id, 'path', 'A dashed path from the app out to the crowd, a request riding it.', st, { points: pts.map(([u, v]) => { const [x, z] = P(st, u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; }), color: k % 2 ? P_.inkSoft : P_.teal, beads: 1, bead: P_.teal, beadR: 7 });
-    key(id, 'draw', 0, 0); ramp(id, 'draw', t3('to', 1) + k * .12, .7, 0, 1, 'eout');
-    key(id, 'beads', 0, 0); key(id, 'beads', t3('one') + .5, 0); key(id, 'beads', t3('one') + .51, 1);
-    key(id, 'flow', 0, k * .2); run(id, 'flow', t3('one') + .5, t3('about'), .55);
+  const PH = JOIN.phone.at;
+  // "So instead of memorizing": the caps and coins clear in a wave while the camera swings round into the isometric view
+  clear([...NAMED.map((_, k) => `logo-${k}`), ...NAMED.map((_, k) => `scar-${k}`)], t3('instead'), { step: .05 });
+  const V3 = iso(st, 0, 30, 560);
+  go(t3('instead'), t3('instead') + 2.0, V3);
+  // "a list of definitions": a sheet of terms lands in the middle, struck through one after another, then crossed out
+  // in coral (comment 5); it is swept away as the phone comes
+  put('defs', 'paper', 'A sheet of DEFINITIONS: API, Cache, Queue, JWT, CDN, Docker, each followed by a grey line; struck through one by one, then crossed in coral.', P(st, 0, 20), { text: 'DEFINITIONS', lines: ['API', 'Cache', 'Queue', 'JWT', 'CDN', 'Docker'], px: 20 }, { rot: Math.PI / 4 });
+  key('defs', 'in', 0, 0); key('defs', 'fade', 0, 0); show('defs', t3('memorizing')); ramp('defs', 'in', t3('memorizing'), .45, 0, 1, 'eout');
+  key('defs', 'strike', 0, 0); ramp('defs', 'strike', t3('definitions'), 1.3, 0, 1, 'linear');
+  X.beat(t3('memorizing') - .1, ['defs'], 'a list of definitions');
+  key('defs', 'fade', t3('build') - .45, 0); key('defs', 'fade', t3('build') - .1, 1, 'ein'); key('defs', 'at.y', 0, 0); key('defs', 'at.y', t3('build') - .45, 0); key('defs', 'at.y', t3('build') - .1, 30, 'ein'); K.hide('defs', t3('build') - .09);
+  // "an AI photo filter app called VibeLens": the phone grows in the middle of the frame, large (comments 6, 7); each
+  // filter is tapped in turn, the picture changing its look, then plain again
+  put('phone', 'phone', 'The VibeLens phone standing (no kickstand), its selfie screen: the portrait and three filter chips, Anime · Pixel · Cyberpunk.', PH, JOIN.phone.params, { rot: JOIN.phone.rot, sc: JOIN.phone.sc });
+  grow('phone', t3('build'));
+  key('phone', 'filter', 0, 0); key('phone', 'fx', 0, 0); key('phone', 'next', 0, 0); key('phone', 'error', 0, 0); key('phone', 'glow', 0, 0);
+  const PHONE_V = view(['phone'], { pad: .08, top: .08, least: .5 });
+  go(t3('build') - .3, t3('project'), PHONE_V);
+  X.beat(t3('build') - .1, ['phone'], 'an AI photo filter app called VibeLens');
+  tap('phone', 1, t3('an')); tap('phone', 2, t3('an') + .7); tap('phone', 3, t3('an') + 1.4);
+  key('phone', 'fx', t3('vibelens'), 3); key('phone', 'fx', t3('vibelens') + .35, 0, 'eio'); key('phone', 'filter', t3('vibelens'), 3); key('phone', 'filter', t3('vibelens') + .01, 0);
+  hold(t3('project'), t3('go') - .2, PHONE_V, .97);
+  // "And watch it go viral, from ten users to one million": the camera eases back so the phone sits left of the middle;
+  // ten people step in in front of it; dashed paths run out to the crowd as it fills (no "10" or "1M": comments 8, 9)
+  [['ten-a', 165, 175, 3], ['ten-b', 250, 115, 8]].forEach(([id, u, v, seed], k) => {
+    put(id, 'crowd', 'Five little people: the first users.', P(st, u, v), { kind: 'people', n: 5, rx: 34, rz: 34, seed, scale: 1.7 }, { rel: { of: 'phone', role: 'payload' } });
+    key(id, 'count', 0, 0); ramp(id, 'count', t3('viral') + k * .55, .5, 0, 1, 'eout');
   });
-  status('hud-users', '10 → 1,000,000 USERS', t3('million'), t3('launch') + .2, { color: P_.teal, ink: '#f7f3ea' });
-  run('crowd', 'walk', t3('million'), X.L, .5);
-  // "about to die": the screen goes coral, the beads stop; "unlock the exact backend tool": it clears, a teal OK
-  ramp('phone', 'error', t3('about'), .35, 0, 1); key('phone', 'error', t3('unlock') - .05, 1); key('phone', 'error', t3('unlock') + .35, 0, 'eio');
-  put('saved', 'status', 'A teal OK marker beside the phone: saved.', P(st, -380, 170), { kind: 'ok' });
-  key('saved', 'in', 0, 0); ramp('saved', 'in', t3('unlock') + .2, .35, 0, 1, 'eout');
-  paths.forEach((_, k) => run(`flow-${k}`, 'flow', t3('unlock') + .3, X.L, .55));
-  // "Let's launch": on to the launch station
-  go(t3('launch') - .1, X.L, iso(station('launch'), 0, 0, ENTRY_O));
+  put('crowd', 'crowd', 'A million users: an oval crowd of little ink figures.', P(st, 620, -30), { kind: 'people', n: 950, rx: 220, rz: 220, seed: 5, scale: 1.1 }, { rel: { bleed: true } });
+  key('crowd', 'count', 0, 0); ramp('crowd', 'count', t3('million'), 1.4, 0, 1, 'eout'); run('crowd', 'walk', t3('million'), END, .5);
+  const VIRAL_V = view(['phone', 'crowd', 'ten-a', 'ten-b'], { pad: .05, top: .12 });
+  // "go viral": a pulse of teal light spreads out from the phone across the paper, the first users stepping in after it
+  put('viral', 'halo', 'A pulse of teal light spreading out from the phone: it goes viral.', PH, { size: 520 }, { a: 0, sc: .25, rel: { of: 'phone', on: 'phone' } });
+  key('viral', 'in', 0, 0); show('viral', t3('go') - .05); key('viral', 'in', t3('go') - .05, 0); key('viral', 'in', t3('go') + .15, 1, 'eout'); key('viral', 'in', t3('go') + 1.3, 0, 'ein');
+  key('viral', 'at.sc', t3('go') - .05, .25); key('viral', 'at.sc', t3('go') + 1.3, 2.3, 'eout'); K.hide('viral', t3('go') + 1.31);
+  key('phone', 'glow', t3('go') - .05, 0); key('phone', 'glow', t3('go') + .2, .9, 'eout'); key('phone', 'glow', t3('go') + 1.1, 0, 'eio'); nudge('phone', t3('go'));
+  // (wide enough for the ten as they step in, then for the crowd as it fills)
+  const TEN_V = view(['phone', 'ten-a', 'ten-b'], { pad: .07, top: .1 });
+  go(t3('go') - .2, t3('ten'), TEN_V);
+  hold(t3('ten'), t3('to', 1) - .3, TEN_V, .985);
+  go(t3('to', 1) - .3, t3('million') + .6, VIRAL_V);
+  X.beat(t3('watch'), ['phone', 'ten-a', 'ten-b', 'crowd'], 'go viral, from ten users to one million');
+  [-1, 0, 1].forEach((d, k) => { const id = `flow-${k}`; link(id, 'phone', 'crowd', { kind: 'path', via: [P(st, 330, -30 + d * 95)], color: k === 1 ? P_.inkSoft : P_.teal, bead: P_.teal, beads: 1, beadR: 9 }); runLink(id, t3('to', 1) + k * .12, .7, { until: t3('about') }); });
+  status('hud-users', '10 → 1,000,000 USERS', t3('million'), t3('launch') - .25, { color: P_.teal, ink: '#f7f3ea' });
+  hold(t3('million') + .6, t3('every'), VIRAL_V, .975);
+  // "about to die": the screen floods coral, the beads stop
+  X.beat(t3('every'), ['phone'], 'every time the app is about to die');
+  ramp('phone', 'error', t3('about'), .35, 0, 1);
+  // "unlock the exact backend tool built to save it": Redis's tag flies in and docks at the phone's side, a short track
+  // between them; the screen clears, the phone takes a teal pool of light (healthy: no coin, comment 10); the beads run again
+  const DOCK = P(st, 175, -55);
+  logo('lg-redis', 'logo-redis', 'Redis', [+(DOCK[0] + RIGHT[0] * 700).toFixed(1), +(DOCK[1] + RIGHT[1] * 700).toFixed(1)], t3('unlock') - .1, t3('let\'s') - .3, { size: 60, of: 'phone' });
+  fly('lg-redis', DOCK, t3('unlock'), .7, { h: 90 });
+  X.beat(t3('unlock'), ['lg-redis', 'phone'], 'unlock the exact backend tool');
+  // (the track starts under the floating tag: a docked tag hangs over its own lead)
+  link('dock', 'lg-redis', 'phone', { kind: 'track', w: 14, t: t3('unlock') + .75, gap0: -22 }); runLink('dock', t3('unlock') + .75, .35);
+  key('phone', 'error', t3('exact'), 1); key('phone', 'error', t3('exact') + .35, 0, 'eio');
+  healthy(['phone'], t3('backend'), { t1: t3('let\'s') - .2 });
+  [-1, 0, 1].forEach((_, k) => run(`flow-${k}`, 'flow', t3('backend'), t3('let\'s'), .6));
+  // "Let's launch": everything but the phone leaves in a wave, its screen wipes to home, the camera settles on the view the
+  // launch starts from (JOIN): the same phone, nothing between
+  X.beat(t3('let\'s'), ['phone'], 'let\'s launch');
+  clear(['lg-redis', 'dock', 'flow-0', 'flow-1', 'flow-2', 'ten-a', 'ten-b'], t3('let\'s') - .3, { step: .05 });
+  key('crowd', 'count', t3('let\'s') - .2, 1); key('crowd', 'count', t3('let\'s') + .35, 0, 'ein');
+  ramp('phone', 'next', t3('let\'s'), .6, 0, 1, 'eio');
+  go(t3('let\'s') - .2, END - .02, JOIN.view);
+  void PITCH; void FACE; void S2; void to; void show; void wave; void label;
   settle();
-  return 'Open: the roadmap straight on, then the experiment picture isometric (plan v2).';
+  return 'Open, re-staged on the creator\'s comments 1–12 (docs/staging-checks/3-restage.md E2): ripple, logos, brand caps, the scars row, the definitions list, the phone in the middle, one phone handed to the launch.';
 }

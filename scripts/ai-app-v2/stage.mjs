@@ -9,6 +9,7 @@
 // as the refs' panels are drawn (P() turns them into paper x, z).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { TYPES } from './types.mjs';
 
 export const BOARD = 'i-scaled-an-ai-app-to-a-million-users-v2';
 export const S2 = Math.SQRT1_2, RIGHT = [S2, -S2], DOWN = [S2, S2], SIN = Math.sin(35.264 * Math.PI / 180), COS = Math.cos(35.264 * Math.PI / 180);
@@ -45,6 +46,38 @@ export function fit(st, pts, o = {}) {
   return { orbit: iso(st, (u0 + u1) / 2 + (o.du ?? 0), (v0 + v1) / 2 - ortho * top / 2 + (o.dv ?? 0), Math.max(o.min ?? 300, ortho)), box: [u0, u1, v0, v1] };
 }
 
+// ── sizes: each part's footprint on the paper (half sizes along its own x and z, before its turn and scale; cx, cz its
+// middle when that is off its origin) and its height, from its params, as its code builds it. K.foot, K.name, K.link and
+// K.view read them, so a name, an arrow or a view follows the piece rather than numbers typed beside it. ──
+const n0 = (v, d) => (Number.isFinite(+v) && +v ? +v : d);
+export const SIZE = {
+  server: p => ({ hx: n0(p.w, 240) / 2, hz: n0(p.d, 150) / 2, h: n0(p.h, 80) }),
+  postgres: p => { const r = n0(p.r, 70), d = n0(p.h, 44); return p.small === false ? { hx: r, hz: r, h: d * 3.3 } : { cx: r * .26, hx: r * 1.26, hz: r, h: d * 3.3 }; },
+  // (a pail: its rim 70, its foot 50; a name lies by its middle)
+  bucket: () => ({ hx: 64, hz: 64, h: 150, round: true }),
+  glasscube: p => ({ hx: n0(p.size, 150) / 2, hz: n0(p.size, 150) / 2, h: n0(p.size, 150) }),
+  gpu: p => { const n = n0(p.n, 3); return { cx: 35 * (n - 1), cz: -20 * (n - 1), hx: 28 + 35 * (n - 1), hz: 50 + 20 * (n - 1), h: 160 }; },
+  phone: p => (p.stand ? { cz: 3, hx: 76, hz: 45, h: 292 } : { hx: 75, hz: 150, h: 17 }),
+  block: p => ({ hx: n0(p.w, 150) / 2, hz: n0(p.d, 150) / 2, h: n0(p.h, 150) }),
+  // (standing, it leans back toward the camera: its top lies behind its foot)
+  logotile: p => { const s = n0(p.size, 44), l = n0(p.lift, 16); return p.stand ? { cz: -(s + l) * .28, hx: s / 2, hz: (s + l) * .3 + s * .15, h: s + l } : { hx: s / 2, hz: s / 2, h: s * .3 }; },
+  status: p => { const r = n0(p.r, p.kind === 'alert' ? 22 : 34); return { hx: r, hz: r, h: p.kind === 'alert' ? 11 : 14 }; },
+  photocard: p => (p.stand ? { hx: n0(p.w, 92) / 2, hz: 8, h: n0(p.d, 70) } : { hx: n0(p.w, 92) / 2, hz: n0(p.d, 70) / 2, h: n0(p.t, 5) }),
+  token: p => { if (p.kind === 'bead') { const r = n0(p.size, 8); return { hx: r, hz: r, h: 2 * r }; } if (p.kind === 'bot') { const b = n0(p.size, 38); return { hx: b / 2, hz: b / 2, h: b }; } return { hx: n0(p.w, 66) / 2, hz: n0(p.d, 40) / 2, h: 7 }; },
+  crowd: p => ({ hx: n0(p.rx, 200), hz: n0(p.rz, 140), h: 40 * n0(p.scale, 1) }),
+  balancer: p => ({ hx: n0(p.size, 150) / 2, hz: n0(p.size, 150) / 2, h: n0(p.size, 150) }),
+  uicard: p => ({ hx: n0(p.w, 140) / 2, hz: n0(p.d, 104) / 2, h: 12 }),
+  slot: p => ({ hx: n0(p.w, 150) / 2, hz: n0(p.d, 150) / 2, h: 1 }),
+  halo: p => ({ hx: n0(p.size, 200) / 2, hz: n0(p.size, 200) / 2, h: 1 }),
+  table: p => ({ hx: n0(p.w, 300) / 2, hz: 10, h: n0(p.h, 200) }),
+  paper: p => ({ hx: n0(p.w, 240) / 2, hz: n0(p.d, 160) / 2, h: 2 }),
+  pill: p => ({ hx: Math.max(n0(p.px, 13) * 4, String(p.text ?? '').length * n0(p.px, 13) * .7) / 2, hz: n0(p.px, 13) * 1.3, h: n0(p.px, 13) }),
+};
+/** A part's size from its type's sheet size when SIZE has no entry (a box round it: close enough to frame it). */
+const sizeOf = (type, params) => { const f = SIZE[type]; if (f) return f(params ?? {}); const s = TYPES[type]?.size; if (!s) throw new Error(`no size for type ${type}: add it to SIZE`); return { hx: s[0] / 2, hz: s[1] / 2, h: Math.max(s[0], s[1]) * .6 }; };
+/** The brands' colours for the logo tags (scripts/ai-app-v2/brands.json). */
+export const BRANDS = JSON.parse(readFileSync(new URL('./brands.json', import.meta.url), 'utf8'));
+
 // ── the voice: every spoken word of a scene on the take's clock (VoiceStudio leaves its word times in analysis/) ──
 export function voiceWords(ROOT, scenes) {
   const dir = path.join(ROOT, 'renders/voice', BOARD), man = JSON.parse(readFileSync(path.join(dir, 'manifest.json'), 'utf8')), t0 = scenes[0].start, out = {};
@@ -62,7 +95,8 @@ export function voiceWords(ROOT, scenes) {
 }
 
 // ── a take: its scenes, words, nodes and keys ──
-const EASE = { linear: p => p, ein: p => p * p * p, eout: p => 1 - Math.pow(1 - p, 3), eio: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2 };
+const EASE = { linear: p => p, ein: p => p * p * p, eout: p => 1 - Math.pow(1 - p, 3), eio: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  expo: p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p), bout: p => { if (p <= 0) return 0; const k = 1.70158; return 1 + (k + 1) * Math.pow(p - 1, 3) + k * Math.pow(p - 1, 2); } };
 export function take({ ROOT, scenes: ids }) {
   const doc = JSON.parse(readFileSync(path.join(ROOT, 'storyboards', `${BOARD}.json`), 'utf8'));
   const scenes = ids.map(id => doc.scenes.find(s => s.id === id) ?? (() => { throw new Error(`no scene ${id}`); })());
@@ -72,7 +106,11 @@ export function take({ ROOT, scenes: ids }) {
   /** the moment it ends */
   const E = (scene, word, nth = 0) => { let seen = 0; const w = V[scene].find(x => x.said === word && seen++ === nth); if (!w) throw new Error(`"${word}" (${nth}) is not spoken in ${scene}`); return w.e; };
   const S0 = id => +(scenes.find(s => s.id === id).start - scenes[0].start).toFixed(3), S1 = id => +(scenes.find(s => s.id === id).end - scenes[0].start).toFixed(3);
-  const I = [], K = new Map(), X = { doc, scenes, L, V, T, E, S0, S1, I, K };
+  const I = [], K = new Map(), BEATS = [], ALLOW = [], X = { doc, scenes, L, V, T, E, S0, S1, I, K, BEATS, ALLOW };
+  /** what the voice is on from t until the next beat: the composition measures judge each frame against it */
+  X.beat = (t, ids, why) => { BEATS.push({ t: +t.toFixed(3), ids: [].concat(ids), ...(why && { why }) }); };
+  /** a finding of the measures that is meant here (its key), with the reason: listed as allowed, gating nothing */
+  X.allow = (key, why) => { ALLOW.push({ key, why }); };
   X.node = (o) => { if (I.some(x => x.id === o.id)) throw new Error(`two nodes ${o.id}`); I.push({ params: {}, ...o, at: { x: 0, y: 0, z: 0, a: 1, rot: 0, rx: 0, rz: 0, sc: 1, ...o.at } }); return o.id; };
   X.key = (id, ch, t, v, e) => { const k = `${id}|${ch}`; if (!K.has(k)) K.set(k, []); K.get(k).push(e ? [+t.toFixed(3), v, e] : [+t.toFixed(3), v]); };
   /** a channel's value at a moment from the keys laid so far (the engine's eases) */
@@ -94,7 +132,10 @@ export function clipsOf(K, L) {
     return { id: `${target}-${channel}-k${++n}`, target, verb: 'keys', channel, keys, start: { at: 0 }, length: L, by: 'hand', moment: 'at-0' };
   });
 }
-export const finish = (X, notes) => ({ scene: X.scenes[0].id, length: X.L, dim: '3d', transition: { kind: 'cut', length: 0 }, instances: X.I, clips: clipsOf(X.K, X.L), span: X.scenes.map(s => s.id), made: { by: 'hand', at: Date.now(), notes } });
+export const finish = (X, notes) => {
+  const beats = [...X.BEATS].sort((a, b) => a.t - b.t), focus = beats.map((b, i) => ({ at: [b.t, +(beats[i + 1]?.t ?? X.L).toFixed(3)], ids: b.ids, ...(b.why && { why: b.why }) })).filter(f => f.at[1] > f.at[0]);
+  return { scene: X.scenes[0].id, length: X.L, dim: '3d', transition: { kind: 'cut', length: 0 }, instances: X.I, clips: clipsOf(X.K, X.L), span: X.scenes.map(s => s.id), ...(focus.length && { focus }), ...(X.ALLOW.length && { allow: X.ALLOW }), made: { by: 'hand', at: Date.now(), notes } };
+};
 
 // ── the moves every beat repeats ──
 export function kit(X) {
@@ -111,7 +152,7 @@ export function kit(X) {
   /** from picture to picture: the camera pulls back as it travels and settles in on the next (t0 → t1) */
   const hop = (t0, t1, orbit, k = 3.3) => { const a = valueAt('camera', 'orbit', t0), m = (t0 + t1) / 2; cam(t0, a); cam(m, [(a[0] + orbit[0]) / 2, 0, (a[2] + orbit[2]) / 2, (a[3] + orbit[3]) / 2, (a[4] + orbit[4]) / 2, 4000, 20, Math.round(Math.max(a[7], orbit[7]) * k)], 'ein'); cam(t1, orbit, 'eout'); };
   const show = (id, t) => { key(id, 'at.a', 0, 0); if (t > .011) key(id, 'at.a', t - .01, 0); key(id, 'at.a', t, 1); };
-  const hide = (id, t) => { key(id, 'at.a', t, 1); key(id, 'at.a', t + .01, 0); };
+  const hide = (id, t) => { key(id, 'at.a', t, valueAt(id, 'at.a', t) ?? 1); key(id, 'at.a', t + .01, 0); };
   /** a channel from a to b between t and t + dur (eased); before t it holds a */
   const ramp = (id, ch, t, dur = .5, a = 0, b = 1, e = 'eio') => { if (!X.K.has(`${id}|${ch}`)) key(id, ch, 0, a); key(id, ch, t, a); key(id, ch, t + dur, b, e); };
   /** a channel stepped from what it is to v at t over dur */
@@ -119,7 +160,7 @@ export function kit(X) {
   /** a looping channel run at rate per second from t0 to t1 (flow, walk, busy, spin) */
   const run = (id, ch, t0, t1, rate = 1) => { const v0 = valueAt(id, ch, t0) ?? 0; key(id, ch, t0, v0); key(id, ch, t1, +(v0 + rate * (t1 - t0)).toFixed(3), 'linear'); };
   /** a thing on the paper at [x, z] (its node, hidden until it is brought in unless o.from0) */
-  const put = (id, type, about, [x, z], params = {}, o = {}) => node({ id, type, about, params, at: { x, y: o.y ?? 0, z, rot: o.rot ?? 0, sc: o.sc ?? 1, ...(o.rx != null && { rx: o.rx }), ...(o.rz != null && { rz: o.rz }), a: o.a ?? 1 } });
+  const put = (id, type, about, [x, z], params = {}, o = {}) => node({ id, type, about, params, ...(o.rel && { rel: o.rel }), ...(o.means && { means: o.means }), at: { x, y: o.y ?? 0, z, rot: o.rot ?? 0, sc: o.sc ?? 1, ...(o.rx != null && { rx: o.rx }), ...(o.rz != null && { rz: o.rz }), a: o.a ?? 1 } });
   /** it drops in from above at t (falls accelerating, a small bounce) */
   const drop = (id, t, o = {}) => {
     const y = o.y ?? at0(id).y ?? 0, h = o.h ?? 180, d = o.dur ?? .3;
@@ -159,13 +200,6 @@ export function kit(X) {
   };
   /** a bead (a token ball) for send() */
   const bead = (id, col, [x, z], o = {}) => put(id, 'token', o.about ?? 'A request, a small ball.', [x, z], { kind: 'bead', color: col, size: o.r ?? 8 }, { a: 0, sc: .001 });
-  /** a real logo on a porcelain keycap, popping up at t beside what the voice names; gone at t1 */
-  const logo = (id, asset, name, [x, z], t, t1, o = {}) => {
-    put(id, 'logotile', `${name}'s real logo on a keycap.`, [x, z], { logo: asset, name, size: o.size ?? 44 }, { rot: o.rot ?? 0, sc: o.sc ?? 1 });
-    show(id, t); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .35, 1, 'eout');
-    if (t1 != null) { key(id, 'in', t1, 1); key(id, 'in', t1 + .3, 0, 'ein'); hide(id, t1 + .31); }
-    return id;
-  };
   /** a status pill held at the frame's top right (the pictures' "STATUS · …" tags), one size on screen whatever the
    *  zoom (caps 30 px at 1080), from t0 to t1; colour coral (a fault) or teal (fixed). Keyed by settle() once the
    *  camera is final. */
@@ -178,8 +212,9 @@ export function kit(X) {
       const ts = new Set([h.t0, h.t1]);
       for (let i = 0; i < ck.length; i++) { const [t, , e] = ck[i]; if (t > h.t0 && t < h.t1) ts.add(t); if (i && e && e !== 'linear') { const ta = ck[i - 1][0]; for (let s = ta; s < t; s += .05) if (s > h.t0 && s < h.t1) ts.add(+s.toFixed(3)); } }
       for (const t of [...ts].sort((a, b) => a - b)) {
-        const o = valueAt('camera', 'orbit', t), O = o[7], sc = O / 1000, W = O * 16 / 9, w = (h.text.length * HUDPX * .64 + HUDPX * 2.4) * sc, d = HUDPX * 2.6 * sc;
-        const u = W / 2 - .03 * W - w / 2, v = -O / 2 + .045 * O + d;
+        const o = valueAt('camera', 'orbit', t), O = o[7], sc = O / 1000, W = O * 16 / 9, w = (h.aside ? h.aside.w : h.text.length * HUDPX * .64 + HUDPX * 2.4) * sc, d = HUDPX * 2.6 * sc;
+        // a status tag at the top right; an aside standing under it, its foot so far down that its top clears the tag
+        const u = W / 2 - .03 * W - w / 2, v = h.aside ? -O / 2 + .16 * O + h.aside.h * sc : -O / 2 + .045 * O + d;
         key(h.id, 'at.x', t, +(o[0] + RIGHT[0] * u + DOWN[0] * v / SIN).toFixed(1)); key(h.id, 'at.z', t, +(o[2] + RIGHT[1] * u + DOWN[1] * v / SIN).toFixed(1)); key(h.id, 'at.sc', t, +sc.toFixed(4));
       }
       show(h.id, h.t0); key(h.id, 'in', 0, 0); key(h.id, 'in', h.t0, 0); key(h.id, 'in', h.t0 + .35, 1, 'eout');
@@ -188,8 +223,200 @@ export function kit(X) {
   };
   /** a label's letters for a station seen at ortho O: caps at least 26 px at 1080 */
   const lp = (O, k = 1) => Math.round(Math.max(26 * O / 1080, 0) * k);
-  return { has, at0, camera, cam, hold, go, hop, show, hide, ramp, to, run, put, drop, grow, gone, label, unlabel, pill, unpill, send, bead, logo, status, settle, lp };
+
+  // ── where things are: footprints, edges, names, links (docs/staging-checks/2-rulebook-kit-parts.md, C) ──
+  const nodeOf = (id) => X.I.find(n => n.id === id) ?? (() => { throw new Error(`no node ${id}`); })();
+  /** a node's footprint on the paper: its middle, half sizes along its own axes, turn, scale, height and foot height,
+   *  and its four corners (at its placed scale; at t, where its keys have moved it) */
+  const foot = (id, t) => {
+    const n = nodeOf(id), f = sizeOf(n.type, n.params), sc = Math.abs(n.at.sc ?? 1) || 1;
+    const get = (ch, d) => (t != null ? (valueAt(id, `at.${ch}`, t) ?? n.at[ch] ?? d) : (n.at[ch] ?? d));
+    const x = get('x', 0), z = get('z', 0), rot = get('rot', 0), y0 = get('y', 0), c = Math.cos(rot), sn = Math.sin(rot);
+    const w = ([lx, lz]) => [x + (lx * c + lz * sn) * sc, z + (-lx * sn + lz * c) * sc], cx = f.cx ?? 0, cz = f.cz ?? 0;
+    return { c: w([cx, cz]), hx: f.hx, hz: f.hz, rot, sc, h: f.h * sc, y0, round: !!f.round, corners: [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => w([cx + a * f.hx, cz + b * f.hz])) };
+  };
+  /** where a line from a footprint's middle toward a point leaves it, gap mm further out */
+  const edgePoint = (F, toward, gap = 4) => {
+    const dx = toward[0] - F.c[0], dz = toward[1] - F.c[1], L = Math.hypot(dx, dz) || 1, ux = dx / L, uz = dz / L, c = Math.cos(F.rot), sn = Math.sin(F.rot);
+    const lx = ux * c - uz * sn, lz = ux * sn + uz * c, d = Math.min(Math.abs(lx) > 1e-6 ? F.hx / Math.abs(lx) : Infinity, Math.abs(lz) > 1e-6 ? F.hz / Math.abs(lz) : Infinity) * F.sc;
+    return [+(F.c[0] + ux * (d + gap)).toFixed(1), +(F.c[1] + uz * (d + gap)).toFixed(1)];
+  };
+  /** a piece's name, lying on the paper at its front edge (side '+x' the lower right, '+z' the lower left), reading along
+   *  that edge, its caps o.px mm; typed from t (rule: names at the front edge, comments 15 and 21) */
+  const name = (id, text, of, t, o = {}) => {
+    const F = foot(of, o.when), px = o.px ?? 20, side = o.side ?? '+x', gap = o.gap ?? px * .35, h = px, sh = o.shift ?? 0, c = Math.cos(F.rot), sn = Math.sin(F.rot);
+    // (a round piece reaches its radius every way, whatever its turn)
+    const ex = (F.round ? F.hx : Math.abs(F.hx * c) + Math.abs(F.hz * sn)) * F.sc, ez = (F.round ? F.hz : Math.abs(F.hx * sn) + Math.abs(F.hz * c)) * F.sc;
+    const at = side === '+x' ? [F.c[0] + ex + gap + h / 2, F.c[1] + sh] : side === '-x' ? [F.c[0] - ex - gap - h / 2, F.c[1] + sh] : side === '+z' ? [F.c[0] + sh, F.c[1] + ez + gap + h / 2] : [F.c[0] + sh, F.c[1] - ez - gap - h / 2];
+    label(id, text, [+at[0].toFixed(1), +at[1].toFixed(1)], t, { px, along: side.endsWith('x') ? 'z' : 'x', about: o.about ?? `"${text}", the name of ${of}, at its front edge.`, ...(o.color && { color: o.color }) });
+    nodeOf(id).rel = { role: 'name', of };
+    return id;
+  };
+  /** words that name no piece (a value, a count): o.role 'aside' by default, or 'name' with o.of */
+  const word = (id, text, at, t, o = {}) => { label(id, text, at, t, o); nodeOf(id).rel = { role: o.role ?? 'aside', ...(o.of && { of: o.of }) }; return id; };
+  /** an arrow from one piece to another, its two ends found on their sides (rule: arrows end on sides, comment 19):
+   *  kind 'track' (a route that stays: a solid floor arrow) or 'path' (one message: dashed, beads); o.via points between */
+  const LINKS = new Map();
+  const link = (id, from, to, o = {}) => {
+    const kind = o.kind ?? 'track', A = foot(from, o.t), B = foot(to, o.t), via = o.via ?? [], w = o.w ?? 24;
+    const p0 = edgePoint(A, via[0] ?? B.c, o.gap0 ?? o.gap ?? 4), p1 = edgePoint(B, via.at(-1) ?? A.c, o.gap1 ?? o.gap ?? 4), pts = [p0, ...via, p1];
+    // a track's arrowhead reaches 0.6 of its width past its last point (parts/track): the tip on the side
+    if (kind === 'track') { const a = pts.at(-2), b = pts.at(-1), L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; pts[pts.length - 1] = [+(b[0] - (b[0] - a[0]) / L * .6 * w).toFixed(1), +(b[1] - (b[1] - a[1]) / L * .6 * w).toFixed(1)]; }
+    const rel = pts.map(([x, z]) => [+(x - p0[0]).toFixed(1), +(z - p0[1]).toFixed(1)]), r = { role: 'link', from, to };
+    if (kind === 'track') put(id, 'track', o.about ?? `A ${o.color === P_.coral ? 'coral' : 'teal'} floor track from ${from} to ${to}.`, p0, { points: rel, color: o.color ?? P_.teal, w, ...(o.heads && { heads: o.heads }) }, { rel: r });
+    else put(id, 'path', o.about ?? `A dashed path from ${from} to ${to}, beads riding it.`, p0, { points: rel, color: o.color ?? P_.teal, beads: o.beads ?? 2, bead: o.bead ?? o.color ?? P_.teal, beadR: o.beadR ?? 9, ...(o.dash && { dash: o.dash }), ...(o.head === 0 && { head: 0 }) }, { rel: r });
+    key(id, 'draw', 0, 0); if (kind === 'path') key(id, 'beads', 0, 0);
+    LINKS.set(id, { from, to, kind, via, w, color: o.color, pts });
+    return id;
+  };
+  /** a link drawn out from t over dur; a path's beads start riding it (o.until: they ride till then) */
+  const runLink = (id, t, dur = .6, o = {}) => {
+    ramp(id, 'draw', t, dur, 0, 1, 'eout');
+    if (LINKS.get(id)?.kind === 'path' && o.beads !== false) { key(id, 'beads', t + dur * .5, 0); key(id, 'beads', t + dur * .5 + .01, 1); run(id, 'flow', t, o.until ?? t + 3, o.rate ?? .6); }
+    return t + dur;
+  };
+  /** the world points a link runs through (its tip as drawn) */
+  const linkPts = (id) => LINKS.get(id).pts;
+  /** the response: the link drawn again from its end back to its start in soft ink while the request's fades; o.payload
+   *  rides it and, with o.into, flies into that piece at the end (rule: responses back in soft ink, comment 23) */
+  const reply = (id, linkId, t, o = {}) => {
+    const L = LINKS.get(linkId); if (!L) throw new Error(`no link ${linkId}`);
+    link(id, L.to, L.from, { kind: L.kind, color: o.color ?? P_.inkSoft, bead: o.color ?? P_.inkSoft, w: L.w, via: [...L.via].reverse(), about: `The response: ${linkId} drawn back from ${L.to} to ${L.from} in soft ink.` });
+    const dur = o.dur ?? .7; runLink(id, t, dur, { beads: o.beads ?? false });
+    key(linkId, 'at.a', t, 1); key(linkId, 'at.a', t + .45, .3, 'eio');
+    if (o.payload) {
+      const pts = linkPts(id), end = send(o.payload, pts, t + .15, o.ride ?? 1.1, { pop: false, keep: true, ease: 'eio' });
+      if (o.into) { const F = foot(o.into); fly(o.payload, [F.c[0], F.y0 + F.h * .6, F.c[1]], end, .4, { h: 40 }); key(o.payload, 'at.sc', end + .25, valueAt(o.payload, 'at.sc', end) ?? 1); key(o.payload, 'at.sc', end + .45, .001, 'ein'); hide(o.payload, end + .46); nudge(o.into, end + .4); }
+    }
+    return t + dur;
+  };
+
+  // ── logo tags (rule: tools by their real logo, in brand colour, floating in and out, comments 14 and 34) ──
+  /** a tool's logo on a tag in its brand colour, its name under it, standing and floating; where: [x, z] on the paper, or
+   *  a node id (then behind and above it); in on t, gone at t1 or o.stay (3.2 s) later; o.lying: a cap lying flat (the
+   *  roadmap's), kept until t1 */
+  const logo = (id, asset, nameText, where, t, t1, o = {}) => {
+    const b = BRANDS[asset] ?? {}, pale = !!b.pale, size = o.size ?? 56, of = typeof where === 'string' ? where : o.of, lying = !!o.lying;
+    const at = typeof where === 'string' ? behindOf(where, 0, 1, o) : where;
+    put(id, 'logotile', `${nameText}'s real logo on a ${lying ? 'keycap' : 'floating tag'} in its brand colour${lying ? '' : ', its name under it'}.`, at, { logo: asset, name: nameText, size, color: pale ? P_.clay : (b.hex ?? P_.clay), ink: pale ? P_.ink : (b.ink ?? '#f7f3ea'), mono: 1, ...(lying ? {} : { stand: 1, tilt: PITCH, lift: o.lift ?? 16, label: o.label === false ? 0 : 1 }) }, { rot: lying ? (o.rot ?? 0) : FACE, sc: o.sc ?? 1, y: o.y ?? 0, rel: lying ? { ...(of && { of, on: of }), bleed: true } : { role: 'logo', ...(of && { of }) } });
+    show(id, t); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .42, 1, 'eout');
+    const end = t1 ?? (lying ? null : t + (o.stay ?? 3.2));
+    if (!lying) run(id, 'float', t, end ?? X.L, .55);
+    if (end != null) { key(id, 'in', end, 1); key(id, 'in', end + .3, 0, 'ein'); hide(id, end + .31); }
+    return id;
+  };
+  /** where the k-th of n tags stands behind a piece: an arc above it on screen, o.r mm behind, o.spacing mm apart */
+  const behindOf = (of, k, n, o = {}) => {
+    const F = foot(of), R = o.r ?? Math.max(F.hx, F.hz) * F.sc + 70 + F.h * .45, sp = o.spacing ?? 92, u = (k - (n - 1) / 2) * sp, v = -(R + (o.up ?? 0)) + Math.abs(u) * .18;
+    return [+(F.c[0] + RIGHT[0] * u + DOWN[0] * v / SIN).toFixed(1), +(F.c[1] + RIGHT[1] * u + DOWN[1] * v / SIN).toFixed(1)];
+  };
+  /** several tags in an arc behind a piece, each in on its moment: list [[id, asset, name, t], …] */
+  const logos = (list, of, o = {}) => list.map(([id, asset, nm, t], k) => logo(id, asset, nm, behindOf(of, k, list.length, o), t, o.t1 ? o.t1 + k * .06 : undefined, { ...o, of }));
+
+  // ── places to come (rule: dashed slots, comment 24) ──
+  /** a dashed outline on the paper where a piece will stand, its number pale inside, drawn round from t */
+  const slot = (id, n, of, t, o = {}) => {
+    const F = foot(of), m = o.margin ?? 14;
+    put(id, 'slot', `A dashed outline on the paper where ${of} will stand, ${n} pale inside it.`, F.c, { w: Math.round(F.hx * 2 * F.sc + m * 2), d: Math.round(F.hz * 2 * F.sc + m * 2), r: o.r ?? 18, n: String(n) }, { rot: F.rot, rel: { role: 'slot', of } });
+    show(id, t); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .55, 1, 'eout');
+    return id;
+  };
+  /** the piece arrives in its slot: the outline fades as the piece grows in its place */
+  const fill = (slotId, pieceId, t, o = {}) => { key(slotId, 'fill', 0, 0); key(slotId, 'fill', t, 0); key(slotId, 'fill', t + .45, 1, 'eout'); hide(slotId, t + .46); if (o.grow !== false) grow(pieceId, t, o); return t; };
+
+  // ── markers: one symbol, one meaning (comments 10 and 32) ──
+  const cornerOf = (of, out = 26) => { const F = foot(of), k = F.corners.reduce((b, q) => (q[0] + q[1] > b[0] + b[1] ? q : b)); return [+(k[0] + S2 * out).toFixed(1), +(k[1] + S2 * out).toFixed(1)]; };
+  /** the teal check coin: verified, and nothing else; at the piece's front corner; gone after o.stay (2.5 s) unless o.keep */
+  const verified = (id, of, t, o = {}) => { put(id, 'status', `A teal check coin: ${of} is verified.`, o.at ?? cornerOf(of), { kind: 'ok' }, { y: o.y ?? 0, means: 'verified', rel: { role: 'mark', of } }); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .35, 1, 'eout'); if (!o.keep) { key(id, 'in', t + (o.stay ?? 2.5), 1); key(id, 'in', t + (o.stay ?? 2.5) + .3, 0, 'ein'); } return id; };
+  /** the coral cross: refused */
+  const refused = (id, of, t, o = {}) => { put(id, 'status', `A coral cross: ${of} is refused.`, o.at ?? cornerOf(of), { kind: 'fail' }, { y: o.y ?? 0, means: 'refused', rel: { role: 'mark', of } }); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .3, 1, 'eout'); if (o.t1 != null) { key(id, 'in', o.t1, 1); key(id, 'in', o.t1 + .25, 0, 'ein'); } return id; };
+  /** healthy, done, working: no coin; a teal pool of light under each piece and its own glow, one after another */
+  const healthy = (ids, t, o = {}) => [].concat(ids).map((id, k) => {
+    const tk = t + k * (o.step ?? .3), F = foot(id, o.when ?? tk), hid = `${id}-halo`;
+    if (!has(hid)) { put(hid, 'halo', `A teal pool of light under ${id}: it works.`, F.c, { size: Math.round(Math.max(F.hx, F.hz) * 2 * F.sc * 1.6) }, { rel: { role: 'mark', of: id, on: id } }); key(hid, 'in', 0, 0); }
+    key(hid, 'in', tk, 0); key(hid, 'in', tk + .45, 1, 'eout');
+    if (o.t1 != null) { key(hid, 'in', o.t1, 1); key(hid, 'in', o.t1 + .4, 0, 'ein'); }
+    if (TYPES[nodeOf(id).type]?.channels?.glow) { to(id, 'glow', tk, .55, .35); if (o.t1 != null) to(id, 'glow', o.t1, 0, .4); }
+    nudge(id, tk);
+    return hid;
+  });
+
+  // ── motion: one vocabulary (comments 2 and 25) ──
+  const baseSc = (id) => at0(id).sc ?? 1;
+  /** pops up: from nothing, overshooting and settling (bout), from a little above */
+  const pop = (id, t, o = {}) => { const s = o.sc ?? baseSc(id), d = o.dur ?? .38, y = at0(id).y ?? 0; show(id, t); key(id, 'at.sc', 0, .001); key(id, 'at.sc', t, .001); key(id, 'at.sc', t + d, s, 'bout'); key(id, 'at.y', 0, y + 10); key(id, 'at.y', t, y + 10); key(id, 'at.y', t + d, y, 'eout'); return t + d; };
+  /** a small bump: it takes something in, or is named */
+  const nudge = (id, t, o = {}) => { const s = valueAt(id, 'at.sc', t) ?? baseSc(id), k = o.k ?? 1.035; key(id, 'at.sc', t, s); key(id, 'at.sc', t + .09, s * k, 'eout'); key(id, 'at.sc', t + .22, s, 'eio'); return t + .22; };
+  /** entrances one after another (overlapping action): o.step apart, each by o.how (pop | grow | drop) */
+  const wave = (ids, t, o = {}) => { const how = { pop, grow, drop }[o.how ?? 'pop']; ids.forEach((id, k) => how(id, t + k * (o.step ?? .08), o)); return t + (ids.length - 1) * (o.step ?? .08) + .4; };
+  /** exits one after another, the last first (anticipation: each swells before it shrinks) */
+  const clear = (ids, t, o = {}) => { [...ids].reverse().forEach((id, k) => gone(id, t + k * (o.step ?? .06), o)); return t + (ids.length - 1) * (o.step ?? .06) + .3; };
+  /** through the air on an arc o.h high, to [x, z] on the paper or [x, y, z] */
+  const fly = (id, toP, t, dur = .6, o = {}) => {
+    const x0 = valueAt(id, 'at.x', t) ?? at0(id).x, z0 = valueAt(id, 'at.z', t) ?? at0(id).z, y0 = valueAt(id, 'at.y', t) ?? at0(id).y ?? 0;
+    const [x1, y1, z1] = toP.length === 3 ? toP : [toP[0], 0, toP[1]], top = Math.max(y0, y1) + (o.h ?? 60);
+    key(id, 'at.x', t, x0); key(id, 'at.x', t + dur, x1, 'eio'); key(id, 'at.z', t, z0); key(id, 'at.z', t + dur, z1, 'eio');
+    key(id, 'at.y', t, y0); key(id, 'at.y', t + dur * .5, top, 'eout'); key(id, 'at.y', t + dur, y1, 'ein');
+    return t + dur;
+  };
+  /** hovering: a gentle float up and down, 4 mm every 1.8 s */
+  const bob = (id, t0, t1, o = {}) => { const y = valueAt(id, 'at.y', t0) ?? at0(id).y ?? 0, a = o.a ?? 4; for (let t = t0, k = 0; t < t1; t += .45, k++) key(id, 'at.y', t, y + [0, a, 0, -a][k % 4] * (k ? 1 : 0), 'eio'); key(id, 'at.y', t1, y, 'eio'); return t1; };
+  /** the camera eases in on what is explained: the view of ids, k closer (0.08) */
+  const push = (t0, t1, ids, k = .08, o = {}) => { const v = view(ids, o); hold(t0, t1, [...v.slice(0, 7), Math.round(v[7])], 1 - k); return t1; };
+  /** a tap shown on the screen itself (no finger): the button sinks, a ring spreads; what: 'generate' or a filter 1–3 */
+  const tap = (id, what, t) => {
+    key(id, 'press', 0, 0); key(id, 'press', t, 0); key(id, 'press', t + .08, 1, 'eout'); key(id, 'press', t + .26, 0, 'eio');
+    key(id, 'ripple', 0, 0); key(id, 'ripple', t, 0); key(id, 'ripple', t + .45, 1, 'linear'); key(id, 'ripple', t + .46, 0);
+    if (typeof what === 'number') { const was = valueAt(id, 'fx', t) ?? 0; key(id, 'filter', t - .01, valueAt(id, 'filter', t) ?? 0); key(id, 'filter', t, what); key(id, 'fx', 0, 0); key(id, 'fx', t, was); key(id, 'fx', t + .35, what, 'eio'); }
+    return t + .45;
+  };
+  /** object storage as the sheet draws it: the frosted cube beside the pail (comment 28); one name, one place */
+  const storage = (id, [x, z], o = {}) => {
+    put(id, 'bucket', 'Object storage: a porcelain pail, a sheet standing in it (raw, photo.jpg, photo_url).', [x, z], {}, { rot: o.rot ?? Math.PI / 4, a: o.a ?? 1, sc: o.sc ?? 1 });
+    const sgn = o.glass === 'right' ? 1 : -1, gx = x + sgn * RIGHT[0] * (o.apart ?? 175), gz = z + sgn * RIGHT[1] * (o.apart ?? 175);
+    put(`${id}-glass`, 'glasscube', 'Object storage: a frosted glass cube, a teal and a coral thing blurred inside.', [+gx.toFixed(1), +gz.toFixed(1)], { size: o.size ?? 128 }, { a: o.a ?? 1, sc: o.sc ?? 1, rel: { on: id } });
+    return id;
+  };
+
+  // ── views that centre the subject (rule: the subject central and largest, comments 7, 13, 29) ──
+  /** the points that frame a node: its footprint's corners at its foot and top; a label by its two ends */
+  const framePts = (id, t) => {
+    const n = nodeOf(id);
+    if (n.type === 'label') { const along = n.params.stand ? 'stand' : Math.abs(Math.abs(n.at.rot ?? 0) - Math.PI / 2) < .1 ? 'z' : 'x'; return ends(n.params.text, [n.at.x, n.at.z], n.params.px ?? 16, along, n.at.y ?? 0); }
+    const F = foot(id, t); return F.corners.flatMap(([x, z]) => [[x, F.y0, z], [x, F.y0 + F.h, z]]);
+  };
+  /** the closest view with the subject in the middle: the box of ids (and of every name, mark, logo standing on or naming
+   *  one of them, and o.also) with o.pad round it, the status tag's band kept clear (o.top); warns when the subject is
+   *  smaller than o.least (0.22) of the frame's height */
+  const view = (ids, o = {}) => {
+    const subj = [].concat(ids), also = new Set(o.also ?? []);
+    if (o.rel !== false) for (const n of X.I) if (n.rel && ((n.rel.of && subj.includes(n.rel.of) && ['name', 'mark', 'logo'].includes(n.rel.role)) || (n.rel.on && subj.includes(n.rel.on)))) also.add(n.id);
+    const pts = [...subj, ...also].flatMap(id => framePts(id, o.t)), f = fit([0, 0], [...pts, ...(o.pts ?? [])], { pad: o.pad ?? .07, top: o.top ?? .13, du: o.du, dv: o.dv, min: o.min });
+    const sv = subj.flatMap(id => framePts(id, o.t)).map(q => S([0, 0], q.length === 2 ? [q[0], 0, q[1]] : q)[1]), share = (Math.max(...sv) - Math.min(...sv)) / f.orbit[7];
+    if (share < (o.least ?? .22)) console.log(`  view of ${subj.join(', ')}: the subject is ${Math.round(share * 100)}% of the frame's height (what widens it: ${[...also].slice(0, 6).join(', ') || 'its pad'})`);
+    return f.orbit;
+  };
+
+  // ── asides: a small picture held under the status tag while a claim is said (comment 30) ──
+  /** a standing card (a table) held in the frame's top right under the status tag from t0 to t1 */
+  const aside = (id, type, params, t0, t1, o = {}) => {
+    put(id, type, o.about ?? `A small ${type} held at the frame's top right while its claim is said.`, [0, 0], { ...params, stand: 1, tilt: PITCH, top: 1 }, { rot: FACE, rel: { role: 'aside' } });
+    huds.push({ id, text: '', t0, t1, aside: { w: params.w ?? 300, h: params.h ?? 190 } });
+    return id;
+  };
+
+  return { has, at0, camera, cam, hold, go, hop, show, hide, ramp, to, run, put, drop, grow, gone, label, unlabel, pill, unpill, send, bead, logo, logos, status, settle, lp,
+    foot, edgePoint, name, word, link, runLink, linkPts, reply, slot, fill, verified, refused, healthy, pop, nudge, wave, clear, fly, bob, push, tap, storage, view, aside, cornerOf, behindOf };
 }
 export const HUDPX = 28;
+/**
+ * The join of the opening and the launch (the creator's comment 12: "why move the camera to another phone, if a phone is
+ * already on the screen; just clear the crowd and the rest"): one phone, where open@paper leaves it and launch@paper
+ * starts with it, on the roadmap's station; and the view both share there. Its screen: the selfie wiping to home.
+ */
+export const JOIN = (() => {
+  const st = [0, 0], at = [+(st[0] + RIGHT[0] * 0 + DOWN[0] * 40 / SIN).toFixed(1), +(st[1] + RIGHT[1] * 0 + DOWN[1] * 40 / SIN).toFixed(1)];
+  return { phone: { at, rot: .9, sc: 1.2, params: { screen: 'selfie', next: 'home', stand: true, photo: 'vibelens-home-photo' } }, view: iso(st, 250, 10, 640) };
+})();
 // the look's colours that a take names (the look's P, docs/ai-app-million-users-v2/README.md)
 export const P_ = { ink: '#2b2622', inkSoft: '#6f685c', teal: '#6f948f', tealDeep: '#557973', tealSoft: '#abc4bf', coral: '#e39279', coralDeep: '#c4705a', coralSoft: '#f1bdab', mustard: '#e7b65a', mustardDeep: '#c99536', note: '#f2d68f', clay: '#e6e2d7' };

@@ -1,6 +1,6 @@
 {
  "$name": "postgres",
- "about": "PostgreSQL (sheet 01): three porcelain discs stacked, a teal ring between the top two and a coral ring between the lower two, a small stack of three beside it. rise builds it disc by disc, lid lifts the top disc, glow warms it.",
+ "about": "PostgreSQL (sheet 01): three porcelain discs stacked, a teal ring between the top two and a coral ring between the lower two, a small stack of three beside it. rise drops the discs on one after another with weight, lid lifts the top disc, glow warms it, hot turns it coral.",
  "size": [190,150],
  "params": {
   "r": {"kind":"number","default":70,"about":"radius mm"},
@@ -8,11 +8,11 @@
   "small": {"kind":"choice","default":true,"about":"the small stack beside it"}
  },
  "channels": {
-  "rise": {"kind":"number","default":1,"about":"built up out of the paper, 0 → 1"},
+  "rise": {"kind":"number","default":1,"about":"the discs drop on one after another, 0 → 1"},
   "lid": {"kind":"number","default":0,"about":"the top disc lifts, 0 → 1"},
   "glow": {"kind":"number","default":0,"about":"warm light, 0 → 1"},
-  "hot": {"kind":"number","default":0,"about":"overloaded: coral, glowing, 0 → 1"},
-  "dim": {"kind":"number","default":0,"about":"asleep / switched off, 0 → 1"}
+  "hot": {"kind":"number","default":0,"about":"overloaded or refusing: coral, glowing, 0 → 1"},
+  "dim": {"kind":"number","default":0,"about":"switched off, 0 → 1"}
  },
  "code": {"file":"parts/postgres/postgres.js"},
  "made": {"by":"hand","at":1795776882432}

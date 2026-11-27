@@ -7,8 +7,8 @@ const ch = (d, about) => ({ kind: 'number', default: d, about });
 export const TYPES = {
   phone: {
     about: 'VibeLens Phone (sheet 01; the experiment picture; the HUD props): a porcelain phone, its screen a print. screen home (VibeLens, a teal and a coral button, a progress bar, a photo), selfie (VibeLens, the portrait, Anime · Pixel · Cyberpunk), error (the screen glows coral, Error), off. stand: on a kickstand, screen to +z (else lying flat, top to -z).',
-    size: [150, 300], params: { screen: { kind: 'choice', default: 'home', about: 'home | selfie | error | off' }, stand: { kind: 'choice', default: false, about: 'standing on its kickstand' }, photo: text('', 'the home screen photo (asset id)'), portrait: text('vibelens-portrait', 'the selfie (asset id)'), styles: { kind: 'list', default: ['Anime', 'Pixel', 'Cyberpunk'], about: 'the three filters' } },
-    channels: { progress: ch(.62, 'the progress bar, 0 → 1'), filter: ch(0, 'the filter picked, 0 none → 3'), error: ch(0, 'it fails: coral screen and glow, 0 → 1'), photo: ch(1, 'the picture comes in, 0 → 1'), glow: ch(0, 'the screen lights, 0 → 1') },
+    size: [150, 300], params: { screen: { kind: 'choice', default: 'home', about: 'home | selfie | error | off' }, next: text('', 'a second screen it wipes to (home | selfie), by the channel next'), stand: { kind: 'choice', default: false, about: 'standing, its screen to +z' }, leg: { kind: 'choice', default: false, about: 'its kickstand drawn (none by default: comment 6)' }, photo: text('', 'the home screen photo (asset id)'), portrait: text('vibelens-portrait', 'the selfie (asset id)'), styles: { kind: 'list', default: ['Anime', 'Pixel', 'Cyberpunk'], about: 'the three filters' } },
+    channels: { progress: ch(.62, 'the progress bar, 0 → 1'), filter: ch(0, 'the filter chip picked, 0 none → 3'), fx: ch(0, "the portrait's look, 0 plain → 3 (a wipe between whole numbers)"), press: ch(0, 'the button tapped sinks, 0 → 1'), ripple: ch(0, 'a ring spreads from the button, 0 → 1'), result: ch(0, 'the home photo becomes the returned picture, 0 → 1'), error: ch(0, 'it fails: coral screen and glow, 0 → 1'), photo: ch(1, 'the picture comes in, 0 → 1'), glow: ch(0, 'the screen lights, warm, 0 → 1'), next: ch(0, 'wipes down to the next screen, 0 → 1') },
     poses: { home: { about: 'the sheet: lying, the home screen', params: { screen: 'home', stand: false } }, selfie: { about: 'the experiment: standing, the portrait and the filters', params: { screen: 'selfie', stand: true } }, error: { about: 'the HUD props: lying, the screen glowing Error', params: { screen: 'error', stand: false } } },
     on: [[0, 0, 0, { screen: 'home' }, 'VibeLens Phone', { sc: 1.12 }], [3, 0, 0, { screen: 'selfie', stand: true }, 'Phone · selfie', { rot: 1.2 }], [2, 2, 2, { screen: 'error' }, null, { sx: 110, sy: -30, sc: .55, id: 'err' }]],
   },
@@ -32,8 +32,8 @@ export const TYPES = {
     on: [0, 1, 0, { w: 148, h: 182 }, 'Rate Limiter', { sx: 92, sy: 20 }],
   },
   server: {
-    about: 'API Server (sheet 01): a soft porcelain block, wider than deep, a gear raised on its top. busy turns the gear, glow warms it, hot turns it coral (overloaded), dim greys it out.',
-    size: [240, 150], params: { w: num(240, 'width mm (x)'), h: num(92, 'height mm'), d: num(150, 'depth mm (z)') },
+    about: 'API Server (sheet 01; the creator\'s reference): a soft porcelain pillow block, wider than deep, a small gear printed flat on its top. busy turns the gear, glow warms it, hot turns it coral (overloaded), dim greys it out.',
+    size: [240, 150], params: { w: num(240, 'width mm (x)'), h: num(80, 'height mm'), d: num(150, 'depth mm (z)'), text: text('', 'words printed along its front face') },
     channels: { busy: ch(0, 'turns of the gear'), glow: ch(0, 'warm light from inside, 0 → 1'), hot: ch(0, 'overloaded: coral, 0 → 1'), dim: ch(0, 'switched off, 0 → 1') },
     on: [0, 1, 1, {}, 'API Server'],
   },
@@ -44,9 +44,9 @@ export const TYPES = {
     on: [0, 0, 1, {}, 'Load Balancer'],
   },
   postgres: {
-    about: 'PostgreSQL (sheet 01): three porcelain discs stacked, a teal ring between the top two and a coral ring between the lower two, a small stack of three beside it. rise builds it disc by disc, lid lifts the top disc, glow warms it.',
+    about: 'PostgreSQL (sheet 01): three porcelain discs stacked, a teal ring between the top two and a coral ring between the lower two, a small stack of three beside it. rise drops the discs on one after another with weight, lid lifts the top disc, glow warms it, hot turns it coral.',
     size: [190, 150], params: { r: num(70, 'radius mm'), h: num(44, 'one disc mm'), small: { kind: 'choice', default: true, about: 'the small stack beside it' } },
-    channels: { rise: ch(1, 'built up out of the paper, 0 → 1'), lid: ch(0, 'the top disc lifts, 0 → 1'), glow: ch(0, 'warm light, 0 → 1') },
+    channels: { rise: ch(1, 'the discs drop on one after another, 0 → 1'), lid: ch(0, 'the top disc lifts, 0 → 1'), glow: ch(0, 'warm light, 0 → 1'), hot: ch(0, 'overloaded or refusing: coral, glowing, 0 → 1'), dim: ch(0, 'switched off, 0 → 1') },
     on: [0, 1, 2, {}, 'PostgreSQL'],
   },
   glasscube: {
@@ -93,7 +93,7 @@ export const TYPES = {
   },
   gpu: {
     about: 'GPU Workers (sheet 02): tall thin porcelain slabs in a row, each right of and a little behind the last, a chip drawn on each broad right face. count brings them up, busy lights the chips teal, hot coral.',
-    size: [220, 150], params: { n: num(3, 'how many workers') },
+    size: [220, 150], params: { n: num(3, 'how many workers'), text: text('', 'printed in each chip (AI)') },
     channels: { count: ch(3, 'workers up, 0 → n'), busy: ch(0, 'chips lit teal, 0 → 1'), hot: ch(0, 'chips glowing coral, 0 → 1') },
     on: [1, 0, 1, {}, 'GPU Workers', { sx: -100, sy: -20, sc: 1.15 }],
   },
@@ -205,20 +205,20 @@ export const TYPES = {
   },
   crowd: {
     about: 'A crowd: little ink figures on the paper in an oval (rx, rz mm), kind people (dark ink) or bots (coral, an antenna each), n at most. count shows them from the middle out, walk bobs them along, scatter spreads them.',
-    size: [760, 520], params: { kind: { kind: 'choice', default: 'people', about: 'people | bots' }, n: num(0, 'how many (0: 900 people / 14 bots)'), rx: num(0, 'oval half-width mm'), rz: num(0, 'oval half-depth mm'), seed: num(5, 'where they stand'), scale: num(1, 'their size'), color: text('', 'their colour') },
-    channels: { count: ch(1, 'how many show, 0 → 1'), walk: ch(0, 'walking (loops)'), scatter: ch(0, 'spread out, 0 → 1') },
+    size: [760, 520], params: { kind: { kind: 'choice', default: 'people', about: 'people | bots | dots' }, to: { kind: 'list', default: [], about: 'dots: where they stream to [x, z] mm from the node' }, n: num(0, 'how many (0: 900 people / 14 bots)'), rx: num(0, 'oval half-width mm'), rz: num(0, 'oval half-depth mm'), seed: num(5, 'where they stand'), scale: num(1, 'their size'), color: text('', 'their colour') },
+    channels: { count: ch(1, 'how many show, 0 → 1'), walk: ch(0, 'walking (loops)'), scatter: ch(0, 'spread out, 0 → 1'), stream: ch(0, 'dots flow to their target (loops)') },
     poses: { people: { about: 'a crowd of users', params: { kind: 'people' } }, bots: { about: 'a knot of bots', params: { kind: 'bots' } } },
     on: [[3, 1, 0, { n: 700, rx: 200, rz: 140 }, 'Crowd · users', { sy: -40 }], [3, 1, 2, { kind: 'bots' }, 'Crowd · bots', { sx: -60, id: 'b' }]],
   },
   path: {
     about: 'A flow: a dashed line curving over the paper through points [[x, z]…], an arrowhead at its end, beads riding it. color ink, teal or coral; beads how many; bead their colour. draw runs it out, flow moves the beads, beads how many show.',
     size: [400, 120], params: { points: { kind: 'list', default: [[-200, 60], [0, -20], [200, 40]], about: '[[x, z]…] mm from the node' }, color: text('', 'the line (ink)'), beads: num(2, 'how many beads'), bead: text('', 'their colour'), beadR: num(7, 'their radius mm'), dash: num(14, 'a dash mm') },
-    channels: { draw: ch(1, 'the line runs out, 0 → 1'), flow: ch(.35, 'the beads along it (loops)'), beads: ch(1, 'how many show, 0 → 1') },
+    channels: { draw: ch(1, 'the line runs out, 0 → 1'), flow: ch(.35, 'the beads along it (loops)'), beads: ch(1, 'how many show, 0 → 1'), glow: ch(0, 'the beads shine, 0 → 1') },
     on: [[3, 1, 1, { points: [[-200, 120], [-60, 40], [120, 20], [220, -60]], color: '#6f948f' }, 'Flow', { sx: 40, sy: -60 }], [3, 1, 1, { points: [[-200, 20], [-40, -60], [160, -100]] }, null, { sx: 40, sy: -60, id: 'b' }]],
   },
   paper: {
     about: 'A paper card lying on the paper (the experiment\'s DEFINITIONS, struck out): its word in mono capitals (text), a coral marker stroke across it. strike draws the stroke, in drops it in, fade fades it.',
-    size: [200, 60], params: { text: text('DEFINITIONS', 'its word'), px: num(12, 'capital height mm') },
+    size: [200, 60], params: { text: text('DEFINITIONS', 'its word, or the sheet\'s title'), px: num(12, 'capital height mm'), lines: { kind: 'list', default: [], about: 'terms each followed by a grey rule (a sheet of definitions)' }, w: num(0, 'width mm (0: fitted)'), d: num(0, 'depth mm (0: fitted)') },
     channels: { strike: ch(1, 'the stroke drawn, 0 → 1'), in: ch(1, 'dropped in, 0 → 1'), fade: ch(0, 'faded, 0 → 1') },
     on: [3, 2, 1, {}, 'Paper card', { sx: 0, sy: -40, rot: .5 }],
   },
@@ -236,29 +236,46 @@ export const TYPES = {
   },
   tiles: {
     about: 'The roadmap\'s tiles (the roadmap picture): hundreds of porcelain keycaps in rings round an empty middle, a line icon on each, mostly grey, some coral and teal; lines run in from the inner rings to the middle. rings, inner (the middle\'s radius mm), seed. in lands the rings outside in, pull runs the lines in, fade sinks the tiles away.',
-    size: [1200, 1200], params: { rings: num(7, 'how many rings'), inner: num(150, 'the empty middle\'s radius mm'), seed: num(11, 'which icons where') },
-    channels: { in: ch(1, 'the rings land, 0 → 1'), pull: ch(1, 'lines in to the middle, 0 → 1'), fade: ch(0, 'the tiles sink away, 0 → 1') },
+    size: [1200, 1200], params: { rings: num(7, 'how many rings'), inner: num(150, 'the empty middle\'s radius mm'), seed: num(11, 'which icons where'), cap: num(44, 'a cap\'s side mm'), turn: num(.45, 'how far each cap turns to follow its ring'), logos: { kind: 'list', default: [], about: 'logo assets printed one a cap (repeats spread apart)' }, exclude: { kind: 'list', default: [], about: 'logos kept off ordinary caps' }, holes: { kind: 'list', default: [], about: '[[ring, index]…] caps left out' }, card: { kind: 'list', default: [104, 76], about: 'the middle card [w, d] the arrows end on' } },
+    channels: { in: ch(1, 'the caps land as a ripple, 0 → 1'), prints: ch(1, 'the logos print over the icons, 0 → 1'), split: ch(0, 'the field parts into its sectors, 0 → 1'), pull: ch(1, 'arrows in to the card, 0 → 1'), fade: ch(0, 'the tiles sink away from the middle out, 0 → 1') },
     on: [4, 1, 1, { rings: 16, inner: 150, turn: .3 }, null, { id: 'f' }],
   },
   // ── (2026-11-27) for the scene flows ──
   logotile: {
-    about: 'A tool\'s real logo on a porcelain keycap, popping up beside the piece the voice names: the logo (logo, a board asset) printed on its top. in pops it up, glow lights it.',
-    size: [44, 44], params: { logo: text('', 'the logo asset'), name: text('', 'the tool (for the about)'), size: num(44, 'mm across'), mono: num(1, '1: printed in one ink; 0: the logo\'s own colours'), ink: text('', 'the ink (default the line colour)') },
-    channels: { in: ch(1, 'it pops up, 0 → 1'), glow: ch(0, 'lit, 0 → 1') },
+    about: 'A tool\'s real logo on a tag in its brand colour (comment 14): a rounded cap in the brand\'s colour, the logo printed on its face in one ink, the tool\'s name on the paper under it; standing and floating (stand), or lying (a roadmap keycap). in pops it up, glow lights it, float bobs it.',
+    size: [44, 44], params: { logo: text('', 'the logo asset'), name: text('', 'the tool (printed under it with label)'), size: num(44, 'mm across'), color: text('', 'the cap: the brand\'s colour'), mono: num(1, '1: printed in one ink; 0: the logo\'s own colours'), ink: text('', 'the logo\'s ink (cream on a brand colour)'), stand: num(0, '1: standing facing +z, floating'), tilt: num(0, 'degrees leaned back when standing'), lift: num(16, 'mm above the paper when standing'), label: num(0, '1: its name on the paper under it') },
+    channels: { in: ch(1, 'it pops up, 0 → 1'), glow: ch(0, 'lit, 0 → 1'), float: ch(0, 'a standing tag bobs (loops)'), brand: ch(1, 'plain porcelain → its brand colour, 0 → 1') },
   },
   photocard: {
     about: 'A photo as a card (the flows\' photo, neon_night.jpg, raw photo tile, the READY portrait): a thin porcelain card, a picture inset in its top (photo, a board picture; else drawn hills and a sun), caption printed under it. stand: standing facing +z, leaned back tilt degrees. in pops it up, glow lights it, blocked turns it coral (refused), noir puts a neon filter on the picture.',
-    size: [92, 70], params: { photo: text('', 'the picture asset (none: a drawn landscape)'), caption: text('', 'printed under the picture'), w: num(92, 'mm'), d: num(70, 'mm'), t: num(5, 'thickness mm'), stand: num(0, '1: standing facing +z'), tilt: num(0, 'degrees leaned back when standing') },
-    channels: { in: ch(1, 'it pops up, 0 → 1'), glow: ch(0, 'lit, 0 → 1'), blocked: ch(0, 'refused: coral, 0 → 1'), noir: ch(0, 'the neon filter on the picture, 0 → 1') },
+    size: [92, 70], params: { photo: text('', 'the picture asset (none: a drawn landscape)'), caption: text('', 'printed under the picture'), w: num(92, 'mm'), d: num(70, 'mm'), t: num(5, 'thickness mm'), stand: num(0, '1: standing facing +z'), tilt: num(0, 'degrees leaned back when standing'), rim: text('', 'the card round the picture (teal: a request carrying it)') },
+    channels: { in: ch(1, 'it pops up, 0 → 1'), glow: ch(0, 'lit, 0 → 1'), blocked: ch(0, 'refused: coral, 0 → 1'), noir: ch(0, 'the neon filter on the picture, 0 → 1'), badge: ch(0, 'a check badge stamps on its corner (verified), 0 → 1') },
   },
   wristband: {
     about: 'The JWT wristband (the auth picture): a festival band lying on the paper, teal (color; coral: a forged one), a porcelain tag printed JWT (text) on its front, a silver seal with a tick pressed on the tag. in drops it in, seal stamps the seal, glow lights the band.',
     size: [130, 130], params: { color: text('', 'the band (teal by default)'), text: text('JWT', 'on the tag'), r: num(56, 'radius mm') },
     channels: { in: ch(1, 'it drops in, 0 → 1'), seal: ch(1, 'the seal stamped, 0 → 1'), glow: ch(0, 'the band lit, 0 → 1') },
   },
+  slot: {
+    about: 'A place to come (comment 24): a dashed rounded outline printed on the paper the size of the piece that will stand there, its number pale inside. in draws the dashes round, fill fades it as the piece arrives.',
+    size: [150, 150], params: { w: num(150, 'width mm'), d: num(150, 'depth mm'), r: num(18, 'corner radius mm'), n: text('', 'its number') },
+    channels: { in: ch(1, 'the dashes draw round, 0 → 1'), fill: ch(0, 'it fades as the piece arrives, 0 → 1') },
+    on: [3, 2, 2, { n: '2', w: 160, d: 120 }, null, { sx: 140, sy: 20, id: 's' }],
+  },
+  halo: {
+    about: 'Healthy, done, working (comment 32): a pool of teal light on the paper under a piece. in brings it up.',
+    size: [200, 200], params: { size: num(200, 'width mm') },
+    channels: { in: ch(1, 'it comes up, 0 → 1') },
+  },
+  table: {
+    about: 'A small table (comment 30; Postgres\'s tables): a thin porcelain card, a header row and rows of short mono text and numbers. stand: standing facing +z; top: drawn over everything (an aside). in brings it up, write types its rows, scan runs a teal bar down to the hit row, add slides the last row in, bad turns it coral.',
+    size: [300, 190], params: { title: text('', 'its name'), cols: { kind: 'list', default: ['id', 'name', 'value'], about: 'the header\'s cells' }, rows: { kind: 'list', default: [], about: '[[cell…]…]' }, last: { kind: 'list', default: [], about: 'a row that comes in later' }, hit: num(0, 'the row a search stops on'), w: num(300, 'mm'), h: num(190, 'mm'), stand: num(0, '1: standing facing +z'), tilt: num(0, 'degrees leaned back'), top: num(0, '1: drawn over everything') },
+    channels: { in: ch(1, 'it comes up, 0 → 1'), write: ch(1, 'its rows type in, 0 → 1'), scan: ch(0, 'a teal bar runs down to the hit row, 0 → 1'), add: ch(0, 'the last row slides in, 0 → 1'), bad: ch(0, 'the last row turns coral, 0 → 1') },
+    on: [3, 2, 2, { title: 'photos', cols: ['id', 'user', 'url'], rows: [['1', 'ana', '/p/1.jpg'], ['2', 'ben', '/p/2.jpg'], ['3', 'cai', '/p/3.jpg']] }, 'Table · Slot', { sx: -90, sy: 0, id: 't', sc: .8 }],
+  },
   block: {
     about: 'A porcelain block with words printed on its faces (the big API Server cube with 99% CPU on its top, the DENIED wall, a numbered tag): w × h × d, top / front (+z) / right (+x) words ("/" breaks a line), px (0: fitted), face, color, ink. in grows it up out of the paper, glow warms it, hot turns it coral and glowing, dim greys it.',
     size: [150, 150], params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), r: num(0, 'corner radius mm (0: 14% of the smaller side)'), top: text('', 'words on its top'), front: text('', 'words on its front (+z)'), right: text('', 'words on its right (+x)'), px: num(0, 'letter size mm (0: fitted)'), face: text('code', 'code | strong | label'), color: text('', 'its porcelain'), ink: text('', 'the words\' colour') },
-    channels: { in: ch(1, 'it grows up, 0 → 1'), glow: ch(0, 'warm light, 0 → 1'), hot: ch(0, 'overloaded: coral, glowing, 0 → 1'), dim: ch(0, 'switched off, 0 → 1') },
+    channels: { in: ch(1, 'it grows up, 0 → 1'), glow: ch(0, 'warm light, 0 → 1'), hot: ch(0, 'overloaded: coral, glowing, 0 → 1'), dim: ch(0, 'switched off, 0 → 1'), teal: ch(0, 'done, it works: teal, 0 → 1') },
   },
 };
