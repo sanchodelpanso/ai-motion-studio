@@ -3,11 +3,11 @@
 // front face (+z). busy turns the gear, glow warms it from inside, hot turns it coral (overloaded), dim greys it out.
 function build(p) {
   const w = Number(p.w) || 240, h = Number(p.h) || 80, d = Number(p.d) || 150;
-  const o = new THREE.Group(), body = named(slab(w, h, d, mat(P.clay, { own: true }), { r: Math.min(w, d) * .22, b: h * .26, bb: h * .1 }), 'server-body');
+  const o = new THREE.Group(), body = named(slab(w, h, d, mat(P.clay, { own: true }), { r: Math.min(w, d) * .075, b: h * .1, bb: h * .05 }), 'server-body');
   o.add(body);
   // the gear: an icon printed on the top, a fifth of its depth across, turned by busy (the print turns as one)
   const gs = Math.min(w, d) * .3, gearCol = new THREE.Color(P.engraveDeep);
-  const gear = decal(gs, gs, (c, W, H, st) => icon(c, 'gear', 0, 0, W, { col: st.col, fill: 'rgba(0,0,0,0)', w: 1.5 }), { y: h - .2, ppu: 16, lit: false, state: { col: `#${gearCol.getHexString()}` } });
+  const gear = decal(gs, gs, (c, W, H, st) => icon(c, 'gear', 0, 0, W, { col: st.col, fill: st.col, w: 1.5 }), { y: h - .2, ppu: 16, lit: false, state: { col: `#${gearCol.getHexString()}` } });
   gear.name = 'server-gear'; o.add(gear);
   if (p.text) { const s = String(p.text), lab = decalFront(w * .8, h * .5, (c, W, H) => write(c, s, W / 2, H / 2, Math.min(H * .5, W * .9 / Math.max(1, s.length) / .62), { align: 'center', col: P.ink, face: 'label' }), { y: h * .2, z: d / 2 + .05, lit: false }); lab.name = 'server-text'; o.add(lab); }
   o.userData.k = { body: body.material, gear, base: new THREE.Color(P.clay), gbase: gearCol };

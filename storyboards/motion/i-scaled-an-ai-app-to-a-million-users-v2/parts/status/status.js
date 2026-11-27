@@ -17,7 +17,7 @@ function build(p) {
     };
     draw(W * .19, deep); draw(W * .14, '#f6f2e8');
   }, { y: h, ppu: 12 });
-  sym.rotation.y = Math.PI / 4; body.add(sym);
+  sym.rotation.y = kind === 'alert' || kind === 'warn' ? 0 : Math.PI / 4; body.add(sym);
   o.add(body); o.userData.k = { body, m, col };
   return o;
 }

@@ -63,8 +63,11 @@ function build(p) {
       const a = (i + (r % 2) * .5) / n * Math.PI * 2, x = Math.cos(a) * rad, z = Math.sin(a) * rad, tang = ((-a + Math.PI / 2) % (Math.PI / 2) + Math.PI / 2) % (Math.PI / 2), ry = (tang > Math.PI / 4 ? tang - Math.PI / 2 : tang) * Number(turn);
       let lg = -1;
       if (LA) {
+        // (not near its last showing round this ring, nor, as the ring closes, its first caps; nor the nearest caps of
+        // the two rings inside: repeats stay at least three caps apart every way, comment 2 and the art review)
         const near = new Set(ringPick.slice(-6).filter(v => v >= 0));
-        const prev = picked[r - 1]; if (prev) { const m = prev.length, j = Math.round(((a / (Math.PI * 2)) * m)) % m; for (const d of [-1, 0, 1]) { const v = prev[(j + d + m) % m]; if (v >= 0) near.add(v); } }
+        if (i >= n - 6) for (const v of ringPick.slice(0, 6 - (n - 1 - i))) if (v >= 0) near.add(v);
+        for (const back of [1, 2]) { const prev = picked[r - back]; if (!prev) continue; const m = prev.length, j = Math.round(((a / (Math.PI * 2)) * m)) % m; for (const d of [-2, -1, 0, 1, 2]) { const v = prev[(j + d + m) % m]; if (v >= 0) near.add(v); } }
         lg = deal(near);
       }
       ringPick.push(lg);

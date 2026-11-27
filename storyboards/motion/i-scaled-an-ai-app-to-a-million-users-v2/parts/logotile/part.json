@@ -15,7 +15,7 @@
   "label": {"kind":"number","default":0,"about":"1: its name on the paper under it"}
  },
  "channels": {
-  "in": {"kind":"number","default":1,"about":"it pops up, 0 → 1"},
+  "in": {"kind":"number","default":1,"about":"it pops up, 0 → 1","eased":true},
   "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"},
   "float": {"kind":"number","default":0,"about":"a standing tag bobs (loops)"},
   "brand": {"kind":"number","default":1,"about":"plain porcelain → its brand colour, 0 → 1"}

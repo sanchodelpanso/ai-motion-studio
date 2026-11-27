@@ -25,9 +25,10 @@ export function build(X) {
   put('gp', 'gpu', 'GPU workers.', GP, { n: 3 }); key('gp', 'count', 0, 0); ramp('gp', 'count', .5, .6, 0, 3, 'linear');
   put('em', 'embed', 'The embedding model: the glass prism.', EM, { size: 120 }, { a: 0 }); key('em', 'in', 0, 1); key('em', 'out', 0, 1); grow('em', .6);
   put('vdb', 'vectordb', 'The vector database.', VDB, { h: 130, r: 60 }, { rot: Math.PI / 4 }); key('vdb', 'rise', 0, 0); ramp('vdb', 'rise', .6, .7, 0, 1, 'linear');
-  // "Every server shows green. Nothing has crashed.": a teal OK on every piece in a ripple
+  // "Every server shows green. Nothing has crashed.": every piece lights teal in a ripple (healthy is the piece itself, not
+  // a check coin: the creator's comment 32)
   const ALL = [['lb', LB, 130], ...API.map((c, k) => [`api${k}`, c, 90]), ['q', Q, 0], ['gp', GP, 0], ['em', EM, 0], ['vdb', VDB, 140]];
-  ALL.forEach(([id, c, y], k) => coin(`ok-${id}`, 'ok', [c[0] + 60, c[1] + 60], t43('server') + k * .1, { y }));
+  K.healthy(ALL.map(([id]) => id), t43('server'), { step: .1, t1: t43('fog') });
   // "Yet Twitter is filling up with complaints: I uploaded my selfie ten minutes ago and got a blank screen"
   logo('lg-x', 'logo-x', 'X', XL, t43('twitter') - .05, null, { size: 60 });
   [['blank screen', -330, -240, 'blank'], ['10 min, nothing', -200, -290, 'ten']].forEach(([s, u, v, w], k) => { put(`tw${k}`, 'block', `A complaint card: "${s}".`, A.W(u, v), { w: 190, h: 6, d: 70, top: s, face: 'code', px: 18 }, { a: 0, rot: -.1 }); grow(`tw${k}`, t43(w) - .2); });
@@ -35,9 +36,13 @@ export function build(X) {
   API.forEach((_, k) => ramp(`api${k}`, 'glow', t43('containers') + k * .05, .3, 0, .6));
   ramp('vdb', 'glow', t43('vector'), .3, 0, .6); ramp('gp', 'busy', t43('gpu'), .3, 0, 1);
   // "Did engine-X drop the request? Did the GPU worker time out? Did the embedding model crash?": a coral ? over each
-  [['q-lb', LB, 'engine-x', 220], ['q-gp', GP, 'gpu', 300], ['q-em', EM, 'embedding', 230]].forEach(([id, c, w, y]) => label(id, '?', c, t43(w, w === 'gpu' ? 1 : 0), { px: 50, face: 'strong', along: 'stand', y, color: P_.coralDeep }));
+  [['q-lb', LB, 'engine-x', 140, 'lb'], ['q-gp', GP, 'gpu', 225, 'gp'], ['q-em', EM, 'embedding', 150, 'em']].forEach(([id, c, w, y, of]) => { const t = t43(w, w === 'gpu' ? 1 : 0); label(id, '?', c, t, { px: 56, face: 'strong', along: 'stand', y, color: P_.coralDeep }); K.rel(id, { role: 'mark', of }); K.nudge(of, t + .05, { k: 1.06 }); });
+  key('lb', 'at.sc', 0, 1); key('lb', 'at.sc', t43('engine-x') - .1, 1); key('lb', 'at.sc', t43('engine-x') + .3, 1.45, 'bout'); key('lb', 'at.sc', t43('did', 1) - .2, 1.45); key('lb', 'at.sc', t43('did', 1) + .2, 1, 'eio');
+  key('lb', 'at.y', 0, 0); key('lb', 'at.y', t43('engine-x') - .1, 0); key('lb', 'at.y', t43('engine-x') + .3, 30, 'eout'); key('lb', 'at.y', t43('did', 1) - .2, 30); key('lb', 'at.y', t43('did', 1) + .2, 0, 'ein');
+  key('lb', 'dim', 0, 0); key('lb', 'dim', t43('drop') - .1, 0); key('lb', 'dim', t43('drop') + .2, .85, 'eout'); key('lb', 'dim', t43('did', 1) - .2, .85); key('lb', 'dim', t43('did', 1) + .1, 0, 'eio');
+  ramp('gp', 'hot', t43('time'), .25, 0, .8); key('gp', 'hot', t43('out') + .4, .8); key('gp', 'hot', t43('out') + .7, 0, 'eio');
   // "flying a passenger jet through fog with no instruments": the green markers go out; the ? stay
-  ALL.forEach(([id], k) => to(`ok-${id}`, 'in', t43('fog') + k * .05, 0, .4));
+  // (the teal goes out on "fog": healthy's t1)
   label('l-noinst', 'no instruments', A.W(60, 320), t43('instruments'), { px: 26, face: 'strong', along: 'stand', y: 0, color: P_.inkSoft });
   status('hud-where', 'STATUS · WHERE?', t43('hiding'), t44('you') + .6);
 
@@ -45,7 +50,9 @@ export function build(X) {
   const B = at('pillars'), MET = B.W(-200, -20), LOG = B.W(330, 60), PH = B.W(-520, 160);
   const VB = fit(B.st, [...box(MET, 240, 180, 80), ...box(LOG, 240, 180, 80), ...box(PH, 85, 45, 300, 1), ...ends('Observability', B.W(0, -320), 36, 'stand', 0), ...ends('memory usage', B.W(-20, 240), PX), ...ends('errors > 1%', B.W(-400, 300), PX), B.W(560, -150)], { pad: .05 }).orbit;
   go(t44('you') - .05, t44('you') + .95, VB); hold(t44('you') + .95, t45('distributed') - .05, VB, .96);
-  label('l-obs', 'Observability', B.W(0, -320), t44('unlock') + .3, { px: 36, face: 'strong', along: 'stand', y: 0 });
+  put('piece', 'block', 'The final piece of the puzzle: a porcelain tile dropping into place.', B.W(0, -190), { w: 130, h: 18, d: 130, r: 14, top: '?', face: 'strong', px: 48 }, { a: 0 });
+  K.drop('piece', t44('piece') - .15, { h: 220 }); K.nudge('piece', t44('puzzle')); K.gone('piece', t44('three') - .35);
+  label('l-obs', 'Observability', B.W(0, -320), t44('observability') - .1, { px: 36, face: 'strong', along: 'stand', y: 0 });
   [['Metrics', -200], ['Logs', 60], ['Traces', 320]].forEach(([s, u], k) => { K.pill(`pil${k}`, s, B.W(u, -200), t44('pillars') + k * .15, { color: '#ebe6da', ink: P_.ink, px: 32 }); K.unpill(`pil${k}`, t44('metrics') + k * .1); });
   [['logo-prometheus', 'Prometheus', 'prometheus'], ['logo-grafana', 'Grafana', 'grafana'], ['logo-opentelemetry', 'OpenTelemetry', 'opentelemetry']].forEach(([a, n, w], k) => logo(`lg44-${k}`, a, n, B.W(-330 + k * 110, 230 + k * 10), t44(w) - .05, t44('metrics'), { size: 60 }));
   // "Metrics … are your dashboard gauges: requests per second, error percentages, GPU queue depth, and memory usage"
@@ -60,12 +67,12 @@ export function build(X) {
   ramp('met', 'alert', t44('cross'), .3, 0, 1); key('met', 'alert', t44('long'), 1); key('met', 'alert', t44('long') + .4, 0);
   // "Logs are the black-box flight recorder … what went wrong inside a specific container"
   put('log', 'panel', 'The LOGS slab: timestamped lines, one coral.', LOG, { kind: 'logs', title: 'LOGS' }, { a: 0, sc: 2.0, rot: Math.PI / 4 }); grow('log', t44('logs'), { sc: 2.0 }); key('log', 'scroll', 0, 0); ramp('log', 'scroll', t44('black-box'), 4, 0, 1, 'linear');
-  label('l-rec', 'flight recorder', B.W(330, 230), t44('recorder'), { px: PX });
+  label('l-rec', 'flight recorder', B.W(390, 275), t44('recorder'), { px: PX });
   ramp('log', 'alert', t44('wrong'), .3, 0, 1);
 
   // ═════════ scene 45 · follow one request (station trace) ═════════
   const C = at('trace'), TR = C.W(0, -170), HOPS = [['h-lb', 'balancer', { size: 90 }, -460, 150, 'engine-x', 'engine-X', '2 ms'], ['h-api', 'block', { w: 80, h: 80, d: 80, front: '4', right: '4', face: 'strong' }, -260, 190, 'four', 'API server 4', '4 ms'], ['h-q', 'queue', { n: 8 }, -40, 230, 'queue', 'queue', '1 ms'], ['h-gp', 'gpu', { n: 1 }, 170, 190, 'twelve', 'GPU worker 12', '2,400 ms'], ['h-v', 'vectordb', { h: 110, r: 52 }, 380, 150, 'vector', 'vector DB', '6 ms']];
-  const VC = fit(C.st, [...box(TR, 190, 140, 70), ...HOPS.flatMap(([, , , u, v]) => box(C.W(u, v), 70, 70, 150)), ...HOPS.map(([, , , u, v]) => C.W(u, v + 120)), ...ends('resize · HEIC', C.W(170, 380), 24), ...box(C.W(-500, -170), 90, 230, 150), ...box(C.W(470, -200), 150, 110, 60), ...box(TR, 240, 180, 80)], { pad: .05 }).orbit;
+  const VC = fit(C.st, [...box(TR, 190, 140, 70), ...HOPS.flatMap(([, , , u, v]) => box(C.W(u, v), 70, 70, 150)), ...HOPS.map(([, , , u, v]) => C.W(u, v + 120)), ...ends('resize · HEIC', C.W(170, 380), 24), ...box(C.W(-60, -170), 90, 230, 150), ...box(C.W(470, -200), 150, 110, 60), ...box(TR, 240, 180, 80)], { pad: .05 }).orbit;
   const VR = fit(C.st, [...box(C.W(170, 190), 70, 70, 170), ...ends('resize · HEIC', C.W(170, 380), 24), ...box(C.W(-40, 230), 90, 45, 70), ...box(C.W(380, 150), 60, 60, 120), C.W(170, 40)], { pad: .12 }).orbit;
   go(t45('distributed') - .05, t45('distributed') + .95, VC); hold(t45('distributed') + .95, END - .7, VC, .96);
   // "Distributed Traces are the GPS tracker for a single user request": the TRACES slab
@@ -80,7 +87,8 @@ export function build(X) {
   path('route', 'The request\'s route, dashed, before the hops are named.', C, HOPS.map(([, , , u, v]) => [u, v + 60]), { col: P_.inkSoft, beads: 0, head: 0 }); ramp('route', 'draw', t45('single'), t45('engine-x') - t45('single') - .2, 0, 1, 'linear');
   for (let k = 0; k < 4; k++) { track(`hop${k}`, 'A teal floor track between two hops.', C, [[HOPS[k][3] + 70, HOPS[k][4] + 10], [HOPS[k + 1][3] - 70, HOPS[k + 1][4] + 20]]); ramp(`hop${k}`, 'draw', t45(HOPS[k + 1][5]) - .3, .4, 0, 1, 'eout'); }
   bead('req', P_.teal, C.W(-560, 150), { r: 11 }); send('req', HOPS.map(([, , , u, v]) => C.W(u, v + 60)), t45('engine-x') - .3, t45('database') - t45('engine-x') + .5, { keep: true });
-  ramp('tr', 'draw', t45('stitch'), t45('database') - t45('stitch'), 0, 1, 'linear');
+  // ("the GPS tracker for a single user request": the span bar starts to draw, the rest as the hops are named)
+  ramp('tr', 'draw', t45('gps') - .1, .9, 0, .22, 'eout'); ramp('tr', 'draw', t45('stitch'), t45('database') - t45('stitch'), .22, 1, 'linear');
   // "to the exact millisecond which hop slowed down": each hop's time, in a ripple
   HOPS.forEach(([id, , , u, v, , , ms], k) => label(`ms-${id}`, ms, C.W(u, v + 200), t45('showing') + k * .3, { px: 18, color: k === 3 ? P_.coralDeep : P_.tealDeep }));
   // "your trace lights up in red: a third-party image resize library is choking … on iPhone H-E-I-C files"
@@ -88,7 +96,8 @@ export function build(X) {
   label('l-heic', 'resize · HEIC', C.W(170, 380), t45('resize'), { px: 24, face: 'strong', color: P_.coralDeep });
   status('hud-red', 'TRACE · GPU WORKER 12', t45('red'), t45('push'));
   // "You push a fix through your C-I C-D pipeline": a small belt passes; "watch the Grafana error line drop": metrics
-  put('pipe', 'pipeline', 'The CI/CD pipeline: a fix rolls through.', C.W(-500, -170), { stages: ['Test', 'Build', 'Deploy'] }, { a: 0, sc: 1.2 }); key('pipe', 'run', 0, 0); grow('pipe', t45('push') - .3, { sc: 1.2 }); ramp('pipe', 'run', t45('fix'), 1.4, 0, 3, 'linear'); ramp('pipe', 'sign', t45('fix'), .3, 0, 1);
+  K.gone('tr', t45('push') - .45);
+  put('pipe', 'pipeline', 'The CI/CD pipeline: a fix rolls through.', C.W(-60, -170), { stages: ['Test', 'Build', 'Deploy'] }, { a: 0, sc: 1.2 }); key('pipe', 'run', 0, 0); grow('pipe', t45('push') - .3, { sc: 1.2 }); ramp('pipe', 'run', t45('fix'), 1.4, 0, 3, 'linear'); ramp('pipe', 'sign', t45('fix'), .3, 0, 1);
   to('h-gp', 'hot', t45('pipeline'), 0, .6);
   put('met2', 'panel', 'The METRICS slab: the error line falls to zero.', C.W(470, -200), { kind: 'metrics', title: 'METRICS' }, { a: 0, sc: 1.1, rot: Math.PI / 4 }); key('met2', 'draw', 0, 1); key('met2', 'alert', 0, 1); grow('met2', t45('watch') - .3, { sc: 1.1 }); to('met2', 'alert', t45('drop'), 0, .5);
   label('l-zero', 'errors 0%', C.W(470, -50), t45('zero'), { px: PX, color: P_.tealDeep });

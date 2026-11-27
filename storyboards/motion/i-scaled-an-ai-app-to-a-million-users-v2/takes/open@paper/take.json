@@ -29,13 +29,11 @@
   {"params":{"kind":"people","n":5,"rx":34,"rz":34,"seed":8,"scale":1.7},"id":"ten-b","type":"crowd","about":"Five little people: the first users.","rel":{"of":"phone","role":"payload"},"at":{"x":317.6,"y":0,"z":-35.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":950,"rx":220,"rz":220,"seed":5,"scale":1.1},"id":"crowd","type":"crowd","about":"A million users: an oval crowd of little ink figures.","rel":{"bleed":true},"at":{"x":401.7,"y":0,"z":-475.1,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"size":520},"id":"viral","type":"halo","about":"A pulse of teal light spreading out from the phone: it goes viral.","rel":{"of":"phone","on":"phone"},"at":{"x":49,"y":0,"z":49,"a":0,"rot":0,"rx":0,"rz":0,"sc":0.25}},
-  {"params":{"points":[[0,0],[22.1,-339],[119.6,-365.9]],"color":"#6f948f","beads":1,"bead":"#6f948f","beadR":9},"id":"flow-0","type":"path","about":"A dashed path from phone to crowd, beads riding it.","rel":{"role":"link","from":"phone","to":"crowd"},"at":{"x":58.2,"y":0,"z":-47.4,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"points":[[0,0],[104.5,-231.9],[86.8,-214.2]],"color":"#6f685c","beads":1,"bead":"#6f948f","beadR":9},"id":"flow-1","type":"path","about":"A dashed path from phone to crowd, beads riding it.","rel":{"role":"link","from":"phone","to":"crowd"},"at":{"x":92.1,"y":0,"z":-38.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"points":[[0,0],[184.3,-144.6],[211.2,-242.1]],"color":"#6f948f","beads":1,"bead":"#6f948f","beadR":9},"id":"flow-2","type":"path","about":"A dashed path from phone to crowd, beads riding it.","rel":{"role":"link","from":"phone","to":"crowd"},"at":{"x":128.7,"y":0,"z":-9.1,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"points":[[0,0],[-97.5,26.9],[-119.6,365.9]],"color":"#6f948f","beads":5,"bead":"#6f948f","beadR":9},"id":"flow-0","type":"path","about":"A dashed path from crowd to phone, beads riding it.","rel":{"role":"link","from":"crowd","to":"phone"},"at":{"x":177.8,"y":0,"z":-413.3,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"points":[[0,0],[17.7,-17.7],[-86.8,214.2]],"color":"#6f685c","beads":5,"bead":"#6f948f","beadR":9},"id":"flow-1","type":"path","about":"A dashed path from crowd to phone, beads riding it.","rel":{"role":"link","from":"crowd","to":"phone"},"at":{"x":178.9,"y":0,"z":-252.4,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"points":[[0,0],[-26.9,97.5],[-211.2,242.1]],"color":"#6f948f","beads":5,"bead":"#6f948f","beadR":9},"id":"flow-2","type":"path","about":"A dashed path from crowd to phone, beads riding it.","rel":{"role":"link","from":"crowd","to":"phone"},"at":{"x":339.9,"y":0,"z":-251.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"10 → 1,000,000 USERS","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-users","type":"pill","about":"The status tag \"10 → 1,000,000 USERS\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"logo":"logo-redis","name":"Redis","size":60,"color":"#FF4438","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg-redis","type":"logotile","about":"Redis's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo","of":"phone"},"at":{"x":551.4,"y":0,"z":-686.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"points":[[0,0],[5.8,141.1]],"color":"#6f948f","w":14},"id":"dock","type":"track","about":"A teal floor track from lg-redis to phone.","rel":{"role":"link","from":"lg-redis","to":"phone"},"at":{"x":42.2,"y":0,"z":-184.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"size":292},"id":"phone-halo","type":"halo","about":"A teal pool of light under phone: it works.","rel":{"role":"mark","of":"phone","on":"phone"},"at":{"x":51.81997687465894,"y":0,"z":51.23779588577439,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}}
+  {"params":{"logo":"logo-redis","name":"Redis","size":120,"color":"#FF4438","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg-redis","type":"logotile","about":"Redis's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo","of":"phone"},"at":{"x":635,"y":0,"z":-708.5,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["roadmap-wall","you-dont","vibelens"],
@@ -57,13 +55,13 @@
   {"at":[35.455,38.403],"ids":["defs"],"why":"a list of definitions"},
   {"at":[38.403,43.17],"ids":["phone"],"why":"an AI photo filter app called VibeLens"},
   {"at":[43.17,46.735],"ids":["phone","ten-a","ten-b","crowd"],"why":"go viral, from ten users to one million"},
-  {"at":[46.735,49.753],"ids":["phone"],"why":"every time the app is about to die"},
+  {"at":[46.735,49.753],"ids":["phone","flow-0","flow-1","flow-2"],"why":"every time the app is about to die"},
   {"at":[49.753,52.591],"ids":["lg-redis","phone"],"why":"unlock the exact backend tool"},
   {"at":[52.591,53.778],"ids":["phone"],"why":"let's launch"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795815886243,
+  "at": 1795820285210,
   "notes": "Open, re-staged on the creator's comments 1–12 (docs/staging-checks/3-restage.md E2): ripple, logos, brand caps, the scars row, the definitions list, the phone in the middle, one phone handed to the launch."
  }
 }

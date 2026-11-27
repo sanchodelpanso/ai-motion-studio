@@ -115,6 +115,8 @@ export interface ComposeCtx {
   frame: [number, number]; limits: Limits; rel: Map<string, NodeRel>; types: Map<string, string>; means: Map<string, string | undefined>;
   /** a node's state at a moment of the take's clock (its place and params: arrow tips) */
   snapAt?: (id: string, t: number) => Snap | undefined;
+  /** each node's placed scale and opacity: a link that is growing, shrinking or fading is on its way in or out */
+  base?: Map<string, { sc: number; a: number }>;
   /** video time of the take's clock 0 */
   offset: number;
 }
@@ -250,7 +252,7 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
   // arrows that stop short of the piece they reach, or run into it
   if (own.foot && ctx.snapAt) for (const n of own.nodes) {
     const rn = rel(n.id); if (!rn || !(rn.to || rn.from)) continue;
-    const s = ctx.snapAt(n.id, f.t); if (!s || (s.ch.draw ?? 1) < 0.98) continue;
+    const s = ctx.snapAt(n.id, f.t), b0 = ctx.base?.get(n.id); if (!s || (s.ch.draw ?? 1) < 0.98 || s.a < 0.98 || (b0 && Math.abs(s.sc - b0.sc) > 0.02 * Math.abs(b0.sc || 1))) continue;
     const tips = linkTips(s); if (!tips) continue;
     for (const [end, target] of [['to', rn.to], ['from', rn.from]] as const) {
       const poly = target ? own.foot[target] : undefined; if (!poly || poly.length < 3 || !byId.has(target!)) continue;
@@ -404,7 +406,7 @@ export async function composeLines(doc: StoryboardDoc, motion: MotionDoc, key: s
   const w = watchSeq(doc, seq, defs, key), S = w.samples, dt = w.dt, span = spanOf(doc, seq), parts = partsOf(doc, seq);
   const focusAt = focusMaker(seq, S, dt, parts.flatMap(p => p.words)), settledAt = settledMaker(S, dt);
   const sceneAt = (t: number) => [...span].reverse().find(x => t >= x.at - 1e-6)?.scene.id ?? seq.scene;
-  const ctx: ComposeCtx = { frame: frameOf(doc), limits: L, rel: new Map(seq.instances.filter(n => n.rel).map(n => [n.id, n.rel!])), types: new Map(seq.instances.map(n => [n.id, n.type])), means: new Map(seq.instances.map(n => [n.id, n.means])), snapAt: (id, t) => S[Math.max(0, Math.min(S.length - 1, Math.round(t / dt)))]?.nodes.get(id), offset: span[0].scene.start };
+  const ctx: ComposeCtx = { frame: frameOf(doc), limits: L, rel: new Map(seq.instances.filter(n => n.rel).map(n => [n.id, n.rel!])), types: new Map(seq.instances.map(n => [n.id, n.type])), means: new Map(seq.instances.map(n => [n.id, n.means])), base: new Map(seq.instances.map(n => [n.id, { sc: n.at?.sc ?? 1, a: n.at?.a ?? 1 }])), snapAt: (id, t) => S[Math.max(0, Math.min(S.length - 1, Math.round(t / dt)))]?.nodes.get(id), offset: span[0].scene.start };
   return composeFrames([...frames].sort((a, b) => a.t - b.t).map(f => ({ t: f.t, scene: sceneAt(f.t), own: f.own, words: f.words, covered: f.covered, settled: settledAt(f.t), focus: focusAt(f.t) })), ctx);
 }
 
@@ -427,7 +429,7 @@ export async function composeSeq(doc: StoryboardDoc, motion: MotionDoc, given: S
   const snapAt = (id: string, t: number) => S[Math.max(0, Math.min(S.length - 1, Math.round(t / dt)))]?.nodes.get(id);
   const sampleAt = (t: number) => S[Math.max(0, Math.min(S.length - 1, Math.round(t / dt)))];
   const rel = new Map(seq.instances.filter(n => n.rel).map(n => [n.id, n.rel!])), types = new Map(seq.instances.map(n => [n.id, n.type])), means = new Map(seq.instances.map(n => [n.id, n.means]));
-  const ctx: ComposeCtx = { frame: FR, limits: L, rel, types, means, snapAt, offset };
+  const ctx: ComposeCtx = { frame: FR, limits: L, rel, types, means, snapAt, offset, base: new Map(seq.instances.map(n => [n.id, { sc: n.at?.sc ?? 1, a: n.at?.a ?? 1 }])) };
   const scenes = span.filter(x => (!o.scenes || o.scenes.includes(x.scene.id))).map(x => ({ scene: x.scene, a0: x.at, a1: x.at + durationOf(x.scene) }))
     .filter(x => (o.from === undefined || x.a1 > o.from) && (o.to === undefined || x.a0 < o.to));
   const sceneOf = (t: number) => scenes.find(x => t >= x.a0 - 1e-6 && t < x.a1) ?? scenes.at(-1)!;
@@ -662,6 +664,8 @@ export async function composeSeq(doc: StoryboardDoc, motion: MotionDoc, given: S
     const seen = new Set<string>();
     for (const c of seq.clips) {
       if (c.verb !== 'keys' || (c.channel !== 'in' && c.channel !== 'at.sc') || !Array.isArray(c.keys)) continue;
+      // (a part that eases its own entrance is keyed linearly on purpose: its in channel says so)
+      if (defs[types.get(c.target) ?? '']?.channels?.[c.channel]?.eased) continue;
       const win = timing.solved.get(c.id); if (!win) continue;
       const ks = c.keys as [number, unknown, string?][];
       for (let i = 1; i < ks.length; i++) {

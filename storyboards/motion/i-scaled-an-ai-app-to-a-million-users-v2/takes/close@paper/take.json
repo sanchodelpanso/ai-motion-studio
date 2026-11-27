@@ -28,8 +28,10 @@
   {"params":{"kind":"metrics","title":"METRICS"},"id":"met","type":"panel","about":"met: one piece of the whole backend.","at":{"x":59943,"y":0,"z":-60236.9,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"logs","title":"LOGS"},"id":"log","type":"panel","about":"log: one piece of the whole backend.","at":{"x":60185.1,"y":0,"z":-60136.1,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"screen":"selfie","stand":true},"id":"phone","type":"phone","about":"phone: one piece of the whole backend.","at":{"x":58886.7,"y":0,"z":-58323.3,"a":0,"rot":1,"rx":0,"rz":0,"sc":1}},
-  {"params":{"kind":"people","n":260,"rx":150,"rz":150,"seed":141,"scale":1.4},"id":"users","type":"crowd","about":"users: one piece of the whole backend.","at":{"x":58489.1,"y":0,"z":-58636.1,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"kind":"traces","title":"TRACES"},"id":"trc","type":"panel","about":"trc: one piece of the whole backend.","at":{"x":60427.3,"y":0,"z":-60035.4,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"kind":"people","n":260,"rx":150,"rz":150,"seed":141,"scale":1.4},"id":"users","type":"crowd","about":"users: one piece of the whole backend.","rel":{"bleed":true},"at":{"x":58489.1,"y":0,"z":-58636.1,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"kind":"traces","title":"TRACES"},"id":"trc","type":"panel","about":"trc: one piece of the whole backend.","at":{"x":60354.3,"y":0,"z":-60207.4,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"TEXTBOOK","px":34},"id":"book","type":"paper","about":"A TEXTBOOK card: struck through, nothing memorized.","at":{"x":58497.8,"y":0,"z":-59306.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"size":1600},"id":"eco","type":"halo","about":"A teal light running out across the whole system: you built all of it.","at":{"x":59474.2,"y":0,"z":-59376.3,"a":0,"rot":0,"rx":0,"rz":0,"sc":0.2}},
   {"params":{"text":"Frameworks","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-api","type":"label","about":"\"Frameworks\"","at":{"x":58969.9,"y":200,"z":-59116.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"SQL","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-pg","type":"label","about":"\"SQL\"","at":{"x":59136.5,"y":300,"z":-59699.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Storage","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-s3","type":"label","about":"\"Storage\"","at":{"x":59293.4,"y":330,"z":-59783.3,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -39,7 +41,7 @@
   {"params":{"text":"CDN","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-cdn","type":"label","about":"\"CDN\"","at":{"x":59574,"y":170,"z":-60308.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Vectors","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-vec","type":"label","about":"\"Vectors\"","at":{"x":59725.5,"y":380,"z":-59676.5,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Proxy","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-lb","type":"label","about":"\"Proxy\"","at":{"x":59035.3,"y":200,"z":-58839.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Docker","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-dock","type":"label","about":"\"Docker\"","at":{"x":59546.2,"y":240,"z":-59007.3,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Docker","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-dock","type":"label","about":"\"Docker\"","at":{"x":59716.3,"y":120,"z":-58907.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Kubernetes","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-k8s","type":"label","about":"\"Kubernetes\"","at":{"x":59563.5,"y":240,"z":-59979.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Cloud","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-cloud","type":"label","about":"\"Cloud\"","at":{"x":60111.1,"y":0,"z":-58739.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"CI/CD","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-pipe","type":"label","about":"\"CI/CD\"","at":{"x":60258.5,"y":200,"z":-59695.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -64,7 +66,7 @@
  "span": ["whole-picture","back-to-one"],
  "made": {
   "by": "hand",
-  "at": 1795804150364,
+  "at": 1795820475761,
   "notes": "Close: the whole picture lit name by name; the roadmap again, two better questions (plan v2)."
  }
 }

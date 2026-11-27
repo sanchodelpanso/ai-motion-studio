@@ -21,6 +21,10 @@ export function build(X) {
   PROD.forEach((c, k) => { cont(`p${k}`, c); grow(`p${k}`, .3 + k * .12, { sc: .6 }); coin(`pk${k}`, 'ok', [c[0] + 70, c[1] + 70], t40('automated') + k * .1); });
   label('l-prod', 'production', A.W(340, 160), t40('running'), { px: PX });
   put('ph', 'phone', 'The VibeLens phone, working.', PH, { screen: 'home', stand: true }, { a: 0, rot: 1.0 }); grow('ph', t40('cloud'));
+  // "So what takes VibeLens down next?": a large coral question mark stands over the row, the phone nudges
+  label('l-what', '?', A.W(330, -330), t40('what'), { px: 64, face: 'strong', along: 'stand', y: 0, color: P_.coralDeep }); unlabel('l-what', t40('hackers'), .3); K.rel('l-what', { role: 'aside' });
+  K.nudge('ph', t40('vibelens')); PROD.forEach((_, k) => { K.nudge(`p${k}`, t40('down') + k * .08); key(`p${k}`, 'hot', t40('down') + k * .08, 0); key(`p${k}`, 'hot', t40('down') + k * .08 + .15, .7, 'eout'); key(`p${k}`, 'hot', t40('next') + .5, 0, 'eio'); });
+  key('ph', 'error', 0, 0); key('ph', 'error', t40('takes'), 0); key('ph', 'error', t40('takes') + .2, .8, 'eout'); key('ph', 'error', t40('next') + .3, .8); key('ph', 'error', t40('next') + .7, 0, 'eio');
   // "Not hackers. Not traffic. A typo."
   label('l-hack', 'not hackers', A.W(-330, -230), t40('hackers'), { px: 30, along: 'stand', y: 0, color: P_.inkSoft }); unlabel('l-hack', t40('friday'));
   label('l-traf', 'not traffic', A.W(-100, -230), t40('traffic'), { px: 30, along: 'stand', y: 0, color: P_.inkSoft }); unlabel('l-traf', t40('friday'));
@@ -28,15 +32,15 @@ export function build(X) {
   // "Friday at four fifty-five PM"
   status('hud-fri', 'FRIDAY · 4:55 PM', t40('friday'), t40('dark') - .1, { color: '#ebe6da', ink: P_.ink });
   // "a tired engineer tweaks a prompt template": a laptop, the engineer, a mug
-  put('lap', 'laptop', 'An engineer\'s laptop.', LAP, { os: 'mac' }, { a: 0, rot: Math.PI / 4 }); key('lap', 'open', 0, 0); show('lap', t40('tired')); ramp('lap', 'open', t40('tired'), .4, 0, 1, 'eout');
-  put('dev', 'crowd', 'A tired engineer: a little ink figure.', [LAP[0] - 80, LAP[1] - 80], { kind: 'people', n: 1, rx: 5, rz: 5, seed: 131, scale: 2.8 }); key('dev', 'count', 0, 0); ramp('dev', 'count', t40('engineer'), .3, 0, 1);
+  put('lap', 'laptop', 'An engineer\'s laptop.', LAP, { os: 'mac' }, { a: 0, rot: Math.PI / 4 }); key('lap', 'open', 0, 0); grow('lap', t40('tired')); ramp('lap', 'open', t40('tired'), .4, 0, 1, 'eout');
+  put('dev', 'crowd', 'A tired engineer: a little ink figure beside the laptop.', [LAP[0] - 62, LAP[1] + 62], { kind: 'people', n: 1, rx: 5, rz: 5, seed: 131, scale: 2.8 }); key('dev', 'count', 0, 0); ramp('dev', 'count', t40('engineer'), .3, 0, 1);
   put('mug', 'mug', 'A coffee mug.', A.W(-560, -60), {}, { a: 0, rot: Math.PI / 4 }); grow('mug', t40('engineer')); run('mug', 'steam', t40('engineer'), END, .5);
   label('l-tmpl', 'prompt template', A.W(-430, 260), t40('prompt'), { px: PX });
   // "manually builds a Docker image on their laptop": a container by it; "skips a test": a TEST card, struck
   cont('img', A.W(-260, 60), { sc: .55 }); drop('img', t40('builds'), { h: 120 });
-  put('test', 'paper', 'A test card, skipped: struck out in coral.', A.W(-300, 230), { text: 'TEST', px: 18 }, { rot: Math.PI / 2 }); key('test', 'in', 0, 0); key('test', 'strike', 0, 0); ramp('test', 'in', t40('skips') - .3, .3, 0, 1, 'eout'); ramp('test', 'strike', t40('test'), .4, 0, 1);
+  put('test', 'paper', 'A test card, skipped: struck out in coral.', A.W(-165, 165), { text: 'TEST', px: 18 }, { rot: Math.PI / 2 }); key('test', 'in', 0, 0); key('test', 'strike', 0, 0); ramp('test', 'in', t40('skips') - .3, .3, 0, 1, 'eout'); ramp('test', 'strike', t40('test'), .4, 0, 1);
   // "pushes it straight to production": the container slides over to the row
-  send('img', [A.W(-260, 60), A.W(0, -30), A.W(100, -180)], t40('pushes'), 1.2, { keep: true, pop: false });
+  send('img', [A.W(-260, 60), A.W(-40, -60), A.W(40, -195)], t40('pushes'), 1.2, { keep: true, pop: false });
   // "Every single container restarts with broken code": they all go coral; "VibeLens goes completely dark"
   PROD.forEach((_, k) => { ramp(`p${k}`, 'hot', t40('restarts') + k * .1, .3, 0, 1); to(`pk${k}`, 'in', t40('restarts') + k * .1, 0, .2); coin(`px${k}`, 'fail', [PROD[k][0] + 70, PROD[k][1] + 70], t40('broken') + k * .1); });
   ramp('img', 'hot', t40('restarts'), .3, 0, 1);
@@ -44,7 +48,7 @@ export function build(X) {
   status('hud-dark', 'STATUS · DOWN', t40('dark'), t41('this') + .6);
 
   // ═════════ scenes 41–42 · the assembly line (station belt) ═════════
-  const B = at('belt'), PIPE = B.W(-180, 120), LAPB = B.W(-470, 170), ROW = [[250, -170], [360, -110], [470, -50], [580, 10]].map(([u, v]) => B.W(u, v));
+  const B = at('belt'), PIPE = B.W(-180, 120), LAPB = B.W(-470, 170), ROW = [[450, 40], [560, 100], [670, 160], [780, 220]].map(([u, v]) => B.W(u, v));
   const VB = fit(B.st, [...box(PIPE, 120, 120, 220), [PIPE[0], 0, PIPE[1] - 640], ...box(LAPB, 80, 60, 110), ...ROW.flatMap(c => box(c, 55, 55, 80)), ...ends('CI / CD pipeline', B.W(-200, 330), PX), [PIPE[0], 330, PIPE[1] - 400]], { pad: .05 }).orbit;
   go(t41('this') - .05, t41('this') + .95, VB); hold(t41('this') + .95, END - .9, VB, .96);
   // "teams build C-I C-D Pipelines": the belt rises, named; CI over its first two stages, CD over the last
@@ -55,12 +59,14 @@ export function build(X) {
   label('l-cd', 'CD', [PIPE[0], PIPE[1] - 462], t41('deployment'), { px: 32, face: 'strong', along: 'stand', y: 175, color: P_.tealDeep });
   [['logo-githubactions', 'GitHub Actions', 'github'], ['logo-gitlab', 'GitLab CI', 'gitlab'], ['logo-jenkins', 'Jenkins', 'jenkins']].forEach(([a, n, w], k) => logo(`lg41-${k}`, a, n, B.W(-470 + k * 100, -250 + k * 8), t41(w) - .05, t41('instead'), { size: 60 }));
   // "every time an engineer pushes code to Git": the laptop sends a commit to the sign, which lights
-  put('lapB', 'laptop', 'An engineer\'s laptop.', LAPB, { os: 'linux' }, { a: 0, rot: Math.PI / 4 }); key('lapB', 'open', 0, 0); show('lapB', t41('engineer') - .3); ramp('lapB', 'open', t41('engineer') - .3, .4, 0, 1, 'eout');
+  put('lapB', 'laptop', 'An engineer\'s laptop.', LAPB, { os: 'linux' }, { a: 0, rot: Math.PI / 4 }); key('lapB', 'open', 0, 0); grow('lapB', t41('humans') - .1); ramp('lapB', 'open', t41('humans'), .4, 0, 1, 'eout');
+  // ("instead of humans manually touching production servers": the laptop flashes coral, the risky way; then it is fine)
+  key('lapB', 'bad', 0, 0); key('lapB', 'bad', t41('touching') - .1, 0); key('lapB', 'bad', t41('touching') + .2, 1, 'eout'); key('lapB', 'bad', t41('every') + .1, 1); key('lapB', 'bad', t41('every') + .5, 0, 'eio');
   const commit = (id, t, dur = .8) => { put(id, 'token', 'A commit: a small teal tile.', LAPB, { kind: 'request', text: 'commit', w: 62, d: 34 }, { a: 0, rot: Math.PI / 4 }); send(id, [B.W(-420, 150), B.W(-300, 170)], t, dur); };
   commit('cm1', t41('pushes')); ramp('pipe', 'sign', t41('git'), .3, 0, 1);
   // "First, C-I … runs your test suite … builds a clean Docker image": Test passes, Build passes, an image comes off
   ramp('pipe', 'run', t41('suite') - .2, .5, 0, 1); ramp('pipe', 'run', t41('builds') + .3, .5, 1, 2);
-  cont('built', B.W(40, -60), { sc: .5 }); drop('built', t41('image'), { h: 120 });
+  cont('built', B.W(40, -60), { sc: .5 }); drop('built', t41('image'), { h: 120 }); K.rel('built', { on: 'pipe' });
   // "If a single test fails, the belt stops cold": a new commit, Test breaks (coral, a cross), nothing more moves
   gone('built', t41('if') - .2); key('pipe', 'run', t41('if') - .25, 2); key('pipe', 'run', t41('if'), 0, 'ein'); key('pipe', 'sign', t41('if'), 1); key('pipe', 'sign', t41('if') + .2, .3);
   commit('cm2', t41('if') + .1, .6); key('pipe', 'sign', t41('single') + .4, 1);
@@ -71,18 +77,25 @@ export function build(X) {
   ramp('pipe', 'run', t42('passes'), .7, 0, 2); ramp('pipe', 'run', t42('rolls'), .6, 2, 3);
   // the production row at the belt's end
   ROW.forEach((c, k) => { cont(`r${k}`, c); grow(`r${k}`, t42('c-d') + k * .1, { sc: .6 }); });
-  label('l-canary', 'canary release', B.W(420, 150), t42('canary'), { px: PX });
+  label('l-canary', 'canary release', B.W(650, 330), t42('canary'), { px: PX });
   // "It updates just one container first, sends five percent of real users to it": the first turns teal, 5%
   coin('v2', 'ok', [ROW[0][0] + 70, ROW[0][1] + 70], t42('container') - .2, { about: 'A teal marker: the new version.' });
   ramp('r0', 'glow', t42('one'), .4, 0, 1);
-  path('five', '5% of real users to the new container.', B, [[150, -330], [210, -260], [240, -220]], { beads: 1, head: 0 }); flowOn('five', t42('five'), END, .6, .5);
-  label('l-5', '5%', B.W(150, -280), t42('five'), { px: 28, face: 'strong', color: P_.tealDeep });
+  key('r0', 'at.y', 0, 0); key('r0', 'at.y', t42('one'), 0); key('r0', 'at.y', t42('one') + .4, 26, 'bout'); key('r0', 'at.y', t42('back'), 26); key('r0', 'at.y', t42('back') + .4, 0, 'eio');
+  key('r0', 'at.sc', t42('one'), .6); key('r0', 'at.sc', t42('one') + .4, .78, 'bout'); key('r0', 'at.sc', t42('back'), .78); key('r0', 'at.sc', t42('back') + .4, .6, 'eio');
+  path('five', '5% of real users to the new container.', B, [[200, -260], [290, -160], [330, -95]], { beads: 3, r: 12, head: 0 }); flowOn('five', t42('five'), END, .6, .5);
+  label('l-5', '5%', B.W(170, -200), t42('five'), { px: 44, face: 'strong', color: P_.tealDeep });
   // "If errors spike": it flashes coral; "rolls back to the previous healthy version in seconds": back, rolled back
   ramp('r0', 'hot', t42('errors'), .3, 0, 1); to('v2', 'in', t42('errors'), 0, .2); coin('x0', 'fail', [ROW[0][0] + 70, ROW[0][1] + 70], t42('spike'));
   to('r0', 'hot', t42('back'), 0, .5); to('r0', 'glow', t42('back'), 0, .5); to('x0', 'in', t42('back'), 0, .3); coin('v1', 'ok', [ROW[0][0] + 70, ROW[0][1] + 70], t42('healthy'));
   label('l-back', 'rolled back', ROW[0], t42('rolls', 1), { px: 24, face: 'strong', along: 'stand', y: 230, color: P_.tealDeep }); K.unlabel('l-canary', t42('errors')); K.unlabel('l-cd', t42('errors'));
-  // "making Friday afternoon deploys completely boring": a mug, steaming; the status
-  put('mug2', 'mug', 'A coffee mug: a boring Friday deploy.', B.W(-470, -60), {}, { a: 0, rot: Math.PI / 4 }); grow('mug2', t42('making')); run('mug2', 'steam', t42('making'), END, .5);
+  // "C-I C-D isn't really about shipping faster": a FASTER card, struck through in coral
+  put('fast', 'paper', 'A card FASTER, struck through: it is not about speed.', B.W(-200, -330), { text: 'FASTER', px: 30 }, { rot: Math.PI / 4 }); key('fast', 'in', 0, 0); key('fast', 'strike', 0, 0); show('fast', t42('shipping') - .3);
+  ramp('fast', 'in', t42('shipping') - .3, .4, 0, 1, 'eout'); ramp('fast', 'strike', t42('faster') + .1, .35, 0, 1, 'eout'); K.gone('fast', t42('making') + .2);
+  // "making Friday afternoon deploys completely boring": every production copy glows a calm teal, one after another; a
+  // big mug steams at the left; the status
+  put('mug2', 'mug', 'A coffee mug: a boring Friday deploy.', B.W(-470, -60), {}, { a: 0, rot: Math.PI / 4, sc: 1.8 }); grow('mug2', t42('making'), { sc: 1.8 }); run('mug2', 'steam', t42('making'), END, .5);
+  ROW.forEach((_, k) => { key(`r${k}`, 'glow', t42('deploys') + k * .15, k === 0 ? 0 : 0); key(`r${k}`, 'glow', t42('deploys') + k * .15 + .4, .6, 'eout'); });
   status('hud-boring', 'FRIDAY DEPLOYS · BORING', t42('boring') - .3, END - .3, { color: P_.teal, ink: '#f7f3ea' });
   go(END - .9, END, iso(station('green'), 0, 0, ENTRY_O));
   settle();

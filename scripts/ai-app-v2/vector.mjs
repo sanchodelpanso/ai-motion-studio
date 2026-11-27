@@ -22,7 +22,8 @@ export function build(X) {
   put('crowd2', 'crowd', 'More users: amber figures.', R(150, 340), { kind: 'people', n: 18, rx: 155, rz: 155, seed: 83, scale: 2.4, color: P_.mustardDeep }); key('crowd2', 'count', 0, 0); ramp('crowd2', 'count', t24('users') + .1, .7, 0, 1, 'eout'); run('crowd2', 'walk', 0, END, .5);
   tag('l-users', '50K Users', R(385, 298), t24('users'), { px: 15 });
   status('hud-50k', '50K USERS', t24('users'), t24('returns'), { color: P_.teal, ink: '#f7f3ea' });
-  for (let k = 0; k < 4; k++) { put(`stack${k}`, 'photocard', 'Stylized images in the gallery: a stack of photo cards.', R(560, 70), { photo: k % 2 ? 'vibelens-portrait' : 'vibelens-home-photo', w: 70, d: 54 }, { a: 0, y: k * 5, rot: (k - 1.5) * .12 }); drop(`stack${k}`, t24('million') + k * .12, { h: 50, y: k * 5 }); key(`stack${k}`, 'noir', 0, k % 2 ? .6 : 0); }
+  for (const k of [0, 1, 2]) X.allow(`hidden|stack${k}|stack3`, 'a pile of photo cards: they lie on one another by design, the top one whole');
+  for (let k = 0; k < 4; k++) { put(`stack${k}`, 'photocard', 'Stylized images in the gallery: a stack of photo cards.', R(560, 70), { photo: k % 2 ? 'vibelens-portrait' : 'vibelens-home-photo', w: 70, d: 54 }, { a: 0, y: k * 5, rot: (k - 1.5) * .12 }); drop(`stack${k}`, t24('million') + k * .12, { h: 90, y: k * 5 }); key(`stack${k}`, 'noir', 0, k % 2 ? .6 : 0); }
   tag('l-2m', '2M images', R(560, 120), t24('images'));
   // "Someone types moody rainy anime city": the long search bar, lying, types it
   put('bar', 'search', 'The search bar: "moody rainy anime city".', R(150, 142), { query: 'moody rainy anime city', px: 17 }, { a: 0, rot: Math.PI / 2 }); grow('bar', t24('someone')); key('bar', 'type', 0, 0); ramp('bar', 'type', t24('moody'), 1.6, 0, 1, 'linear');
@@ -113,9 +114,9 @@ export function build(X) {
   put('ph4', 'phone', 'The VibeLens phone.', U(100, 300), { screen: 'home', stand: true }, { rot: .9, a: 0, sc: .42 }); grow('ph4', t27('notice') + .4, { sc: .42 });
   tag('l-ph4', 'VibeLens Phone', U(110, 335), t27('notice') + .7);
   put('frame', 'block', 'A porcelain frame holding the matching photos.', U(350, 248), { w: 190, h: 10, d: 80, r: 10 }, { a: 0, rot: -Math.PI / 4 + .15 }); grow('frame', t27('specialized'));
-  for (let k = 0; k < 3; k++) { put(`res${k}`, 'photocard', 'A matching photo: rainy, neon.', U(305 + k * 45, 270 - k * 22), { photo: k === 1 ? 'vibelens-home-photo' : 'vibelens-portrait', w: 50, d: 64 }, { a: 0, y: 10, rot: -Math.PI / 4 + .15 }); key(`res${k}`, 'in', 0, 0); key(`res${k}`, 'noir', 0, 1); show(`res${k}`, t27('built')); ramp(`res${k}`, 'in', t27('built') + k * .15, .35, 0, 1, 'eout'); ramp(`res${k}`, 'glow', t27('similarity') + k * .12, .3, 0, .8); }
+  for (let k = 0; k < 3; k++) { put(`res${k}`, 'photocard', 'A matching photo: rainy, neon.', U(305 + k * 45, 270 - k * 22), { photo: k === 1 ? 'vibelens-home-photo' : 'vibelens-portrait', w: 50, d: 64 }, { a: 0, y: 10, rot: -Math.PI / 4 + .15 }); key(`res${k}`, 'in', 0, 0); key(`res${k}`, 'noir', 0, 1); show(`res${k}`, t27('built') + k * .15); ramp(`res${k}`, 'in', t27('built') + k * .15, .35, 0, 1, 'eout'); ramp(`res${k}`, 'glow', t27('similarity') + k * .12, .3, 0, .8); }
   track('t1', 'A teal arrow: the search to the vector database, the closest IDs back.', D, [[262, 150], [330, 110], [430, 100]], { w: 22 }); ramp('t1', 'draw', t27('specialized') - .3, .5, 0, 1, 'eout');
-  label('l-ids', 'Top-K IDs', U(345, 92), t27('search'), { px: 13, along: 'z' });
+  label('l-ids', 'Top-K IDs', U(352, 70), t27('search'), { px: 13, along: 'z' });
   track('t2', 'A teal arrow: the IDs on to Postgres.', D, [[520, 140], [555, 165]], { w: 18 }); ramp('t2', 'draw', t27('sitting'), .4, 0, 1, 'eout');
   track('t3', 'A teal arrow: matches with image data back down.', D, [[560, 265], [455, 310]], { w: 22 }); ramp('t3', 'draw', t27('beside'), .4, 0, 1, 'eout');
   label('l-match', 'Matches with image data', U(500, 320), t27('beside') + .2, { px: 12, along: 'z' });

@@ -21,13 +21,14 @@ export function build(X) {
   const A = panel('ceiling', 322), R = A.R;
   camera(A.view(1.08)); hold(0, t30('so') - .02, A.view(1.08), .95);
   // "Our database is cached. Our heavy AI jobs are queued. Our semantic search is flying": three teal ticks
-  [['cached', 'cached', 210], ['queued', 'queued', 328], ['search', 'flying', 446]].forEach(([s, w, x], k) => { coin(`tick${k}`, 'ok', R(x - 30, 150), t28(w) - .1); tag(`lt${k}`, s, R(x + 10, 152), t28(w), { px: 15, color: P_.tealDeep }); sink(`tick${k}`, 'in', t28('yet') + k * .1); unlabel(`lt${k}`, t28('yet') + k * .1); });
+  [['cached', 'cached', 210], ['queued', 'queued', 328], ['search', 'flying', 446]].forEach(([s, w, x], k) => { coin(`tick${k}`, 'ok', R(x - 38, 150), t28(w) - .1, { sc: 1.35 }); tag(`lt${k}`, s, R(x + 12, 152), t28(w), { px: 22, face: 'strong', color: P_.tealDeep }); sink(`tick${k}`, 'in', t28('yet') + k * .1); unlabel(`lt${k}`, t28('yet') + k * .1); });
   // "at one hundred fifty thousand users, the app freezes again": the crowd all round the top; the one server
   put('crowdT', 'crowd', '150,000 users: big ink figures all along the top.', R(330, -40), { kind: 'people', n: 300, rx: 330, rz: 330, seed: 91, scale: 2.0 }); key('crowdT', 'count', 0, 0); ramp('crowdT', 'count', t28('one'), 1.2, 0, 1, 'eout'); run('crowdT', 'walk', 0, t30('so') + 1, .4);
   put('crowdL', 'crowd', 'More users at the left.', R(10, 150), { kind: 'people', n: 80, rx: 150, rz: 150, seed: 93, scale: 2.0 }); key('crowdL', 'count', 0, 0); ramp('crowdL', 'count', t28('fifty') + .2, 1.0, 0, 1, 'eout'); run('crowdL', 'walk', 0, t30('so') + 1, .4);
   status('hud-150', '150K USERS', t28('users'), t28('maxes'), { color: P_.teal, ink: '#f7f3ea' });
   put('srv', 'server', 'The one API Server: the porcelain block, "API Server" on its side.', R(336, 228), { text: 'API Server' }, { a: 0, sc: .7, rot: Math.PI / 2 }); grow('srv', t28('one') + .2, { sc: .7 });
   ramp('srv', 'hot', t28('freezes'), .8, 0, .45);
+  X.allow('hidden|in2|big', 'the requests run into the server: the big cube grows over their ends');
   [[[60, 245], [150, 235], [255, 210]], [[110, 295], [190, 270], [270, 235]], [[150, 110], [220, 150], [270, 190]], [[560, 130], [480, 160], [420, 200]]].forEach((pts, k) => { path(`in${k}`, 'A dashed path: phones talking to the one API server.', A, pts, { col: P_.coralSoft, bead: k % 2 ? P_.mustard : P_.coral, beads: 2 }); flowOn(`in${k}`, t28('talking') + k * .12, t29('dies'), .55); });
   // "checking J-W-Ts, reading from Redis, pushing tickets to the queue": one small word at a time beside it
   [['JWT', 'j-w-ts'], ['Redis', 'redis'], ['queue', 'tickets']].forEach(([s, w], k) => { tag(`job${k}`, s, R(470, 175 + k * 2), t28(w), { px: 18, face: 'strong', color: P_.tealDeep }); unlabel(`job${k}`, t28(w) + 1.0, .3); });
@@ -68,7 +69,7 @@ export function build(X) {
   hop(t30('enter') - .1, t30('enter') + 1.0, C.view(1.08)); hold(t30('enter') + 1.0, t31('if') - .1, C.view(1.08), .95);
   // "Enter the Reverse Proxy and Load Balancer": it lands on its plate, LB; nginx, HAProxy, cloud load balancers
   put('plate', 'block', 'The load balancer\'s plate.', S(278, 248), { w: 230, h: 12, d: 230, r: 26 }, { a: 0, sc: .72 }); grow('plate', t30('enter'), { sc: .72 });
-  put('lb', 'balancer', 'The Load Balancer: a rounded porcelain cube with a padlock on its front.', S(278, 240), { size: 150 }, { a: 0, y: 9, sc: .72, rot: Math.PI / 4 }); drop('lb', t30('load') - .3, { y: 9, h: 200 });
+  put('lb', 'balancer', 'The Load Balancer: a rounded porcelain cube with a padlock on its front.', S(278, 240), { size: 150 }, { a: 0, y: 9, sc: .72, rot: Math.PI / 4, rel: { on: 'plate' } }); drop('lb', t30('load') - .3, { y: 9, h: 200 });
   label('l-lb', 'LB', S(318, 312), t30('balancer'), { px: 16, face: 'strong' });
   [['logo-nginx', 'NGINX', 'engine-x'], ['logo-haproxy', 'HAProxy', 'h-a-proxy'], ['amazon-web-services-logo', 'cloud load balancers', 'cloud']].forEach(([a, n, w], k) => logo(`lg30-${k}`, a, n, S(210 + k * 60, 60 - k * 4), t30(w) - .05, t30('sits'), { size: 44 }));
   // "It sits at the very front door": the users at the left, their requests into it; the copies behind it
@@ -77,14 +78,14 @@ export function build(X) {
   [[[110, 150], [160, 185], [205, 215]], [[110, 300], [160, 275], [205, 255]]].forEach((pts, k) => { path(`front${k}`, 'Requests into the load balancer.', C, pts, { col: P_.inkSoft, bead: P_.teal, beads: 3, head: 0 }); flowOn(`front${k}`, t30('front'), END, .8); });
   const R4 = [[432, 112], [502, 152], [578, 200]];
   R4.forEach(([x, y], k) => { cube(`r${k}`, k + 1, S(x, y), .55); grow(`r${k}`, t30('door') + k * .15, { sc: .55 }); ramp(`r${k}`, 'glow', t30('door') + k * .15 + .3, .4, 0, .5); track(`rt${k}`, 'A teal floor track from the balancer to a copy.', C, [[352, 196 + k * 22], [395 + k * 25, 196 + k * 22 - 18], [x - 38, y + 52]], { w: 16 }); ramp(`rt${k}`, 'draw', t30('architecture') + k * .1, .5, 0, 1, 'eout'); });
-  label('l-rep', 'REPLICAS 1-4', S(500, 262), t30('architecture') + .3, { px: 15, along: 'z' });
+  label('l-rep', 'REPLICAS 1-4', S(530, 292), t30('architecture') + .3, { px: 15, along: 'z' });
   // scene 31: "handles SSL encryption for HTTPS": the padlock shuts, SSL
   key('lb', 'lock', 0, 1); key('lb', 'lock', t31('ssl') - .1, 1); key('lb', 'lock', t31('ssl') + .25, 0, 'ein');
   tag('l-ssl', 'SSL', S(420, 255), t31('ssl'), { px: 18, face: 'strong' });
   // "blocks malformed traffic": a coral request bounces off
   bead('bad', P_.coral, S(110, 300), { r: 11 }); send('bad', [S(110, 300), S(215, 258), S(150, 330)], t31('blocks'), 1.0);
   // "checks which backend servers are healthy": a teal tick by each copy; "deals requests out evenly"
-  R4.forEach(([x, y], k) => coin(`ok${k}`, 'ok', S(x + 42, y + 30), t31('healthy') - .5 + k * .15, { sc: .7 }));
+  R4.forEach(([x, y], k) => { coin(`ok${k}`, 'ok', S(x, y), t31('healthy') - .5 + k * .15, { sc: .7, y: 64 }); K.rel(`ok${k}`, { role: 'mark', of: `r${k}`, on: `r${k}` }); });
   const lane = (k) => [S(352, 196 + k * 22), S(395 + k * 25, 196 + k * 22 - 18), S(R4[k][0] - 38, R4[k][1] + 52)];
   for (let i = 0; i < 6; i++) { const k = i % 3; bead(`deal${i}`, P_.teal, S(300, 230), { r: 9 }); send(`deal${i}`, lane(k), t31('deals') + i * .42, .9); }
 
@@ -92,9 +93,9 @@ export function build(X) {
   const D = panel('failover', 345), U = D.R;
   hop(t31('if') - .1, t31('if') + .9, D.view(1.08)); hold(t31('if') + .9, t32('now'), D.view(1.08), .95);
   put('plate2', 'block', 'The load balancer\'s plate.', U(336, 262), { w: 230, h: 12, d: 230, r: 26 }, { a: 0, sc: .66 }); grow('plate2', t31('if'), { sc: .66 });
-  put('lb2', 'balancer', 'The Load Balancer.', U(336, 254), { size: 150 }, { a: 0, y: 8, sc: .66, rot: Math.PI / 4 }); grow('lb2', t31('if') + .05, { sc: .66 }); key('lb2', 'lock', 0, 0);
+  put('lb2', 'balancer', 'The Load Balancer.', U(336, 254), { size: 150 }, { a: 0, y: 8, sc: .66, rot: Math.PI / 4, rel: { on: 'plate2' } }); grow('lb2', t31('if') + .05, { sc: .66 }); key('lb2', 'lock', 0, 0);
   const F4 = [[402, 95], [470, 140], [538, 188], [604, 236]];
-  F4.forEach(([x, y], k) => { cube(`f${k}`, k + 1, U(x, y), .52); grow(`f${k}`, t31('if') + .1 + k * .08, { sc: .52 }); track(`ft${k}`, 'A teal floor track from the balancer to a copy.', D, [[392, 200 + k * 20], [x - 48, y + 58]], { w: 16 }); ramp(`ft${k}`, 'draw', t31('if') + .2 + k * .05, .3, 0, 1, 'eout'); });
+  F4.forEach(([x, y], k) => { cube(`f${k}`, k + 1, U(x, y), .52); grow(`f${k}`, t31('if') + .1 + k * .08, { sc: .52 }); K.link(`ft${k}`, 'lb2', `f${k}`, { kind: 'track', w: 16 }); ramp(`ft${k}`, 'draw', t31('if') + .2 + k * .05, .3, 0, 1, 'eout'); });
   [[[-10, 345], [150, 300], [290, 265]], [[60, 345], [190, 312], [300, 280]]].forEach((pts, k) => { path(`inc${k}`, 'Requests coming in to the balancer.', D, pts, { bead: P_.teal, beads: 4, head: 0 }); flowOn(`inc${k}`, t31('if') + .2, END, .7); });
   // "If server three crashes": copy 3 goes coral, a cross, OFFLINE; "stops sending it traffic": its track fades
   ramp('f2', 'hot', t31('crashes') - .1, .35, 0, 1); coin('x2', 'fail', U(585, 140), t31('crashes') + .1, { sc: .9 });

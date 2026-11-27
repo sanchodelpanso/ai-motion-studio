@@ -34,8 +34,8 @@ function botGeo(pose) {
 }
 function buildDots(p) {
   const n = Number(p.n) || 160, rx = Number(p.rx) || 120, rz = Number(p.rz) || 90, rnd = rng(Number(p.seed) || 5), r = 6.5 * (Number(p.scale) || 1);
-  const base = new THREE.Color(String(p.color || P.coral)), o = new THREE.Group(), cols = [-.12, 0, .12].map(k => base.clone().offsetHSL(0, 0, k));
-  const groups = cols.map(c => { const im = new THREE.InstancedMesh(shared(`dot${r}`, () => new THREE.SphereGeometry(r, 14, 10)), mat(`#${c.getHexString()}`, { rough: .55, env: .6 }), n); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.name = 'crowd-dots'; o.add(im); return { im, list: [] }; });
+  const base = new THREE.Color(String(p.color || P.coral)), o = new THREE.Group(), cols = [-.1, -.04, .03].map(k => base.clone().offsetHSL(0, 0, k));
+  const groups = cols.map(c => { const im = new THREE.InstancedMesh(shared(`dot${r}`, () => new THREE.SphereGeometry(r, 14, 10)), mat(`#${c.getHexString()}`, { rough: .75, env: .25 }), n); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.name = 'crowd-dots'; o.add(im); return { im, list: [] }; });
   for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, q = Math.sqrt(rnd()); groups[i % 3].list.push({ x: Math.cos(a) * rx * q, z: Math.sin(a) * rz * q, ph: rnd(), s: .8 + rnd() * .45, lane: rnd() - .5 }); }
   o.userData.k = { dots: groups, to: Array.isArray(p.to) ? p.to.map(Number) : null, r, M: new THREE.Matrix4(), Q: new THREE.Quaternion(), V: new THREE.Vector3(), S: new THREE.Vector3(), last: '' };
   return o;

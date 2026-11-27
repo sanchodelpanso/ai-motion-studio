@@ -16,7 +16,7 @@
   "ink": {"kind":"text","default":"","about":"the words' colour"}
  },
  "channels": {
-  "in": {"kind":"number","default":1,"about":"it grows up, 0 → 1"},
+  "in": {"kind":"number","default":1,"about":"it grows up, 0 → 1","eased":true},
   "glow": {"kind":"number","default":0,"about":"warm light, 0 → 1"},
   "hot": {"kind":"number","default":0,"about":"overloaded: coral, glowing, 0 → 1"},
   "dim": {"kind":"number","default":0,"about":"switched off, 0 → 1"},

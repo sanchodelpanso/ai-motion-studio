@@ -73,7 +73,14 @@ function parts(names, force) {
 }
 /** The composition measures of a take, through the API (it draws the frames): the report printed, its worst pictured. */
 async function check(key, o = {}) {
-  const t0 = Date.now(), r = await fetch(`${API}/api/storyboards/${BOARD}/motion/${encodeURIComponent(key)}/compose`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pictures: 'failing', most: o.most ?? 60, ...(o.scene && { scenes: [o.scene] }) }), signal: AbortSignal.timeout(20 * 60_000) });
+  // (the API restarts when any session saves a file it watches: wait for it and ask again, three times)
+  const ask = () => fetch(`${API}/api/storyboards/${BOARD}/motion/${encodeURIComponent(key)}/compose`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pictures: 'failing', most: o.most ?? 60, ...(o.scene && { scenes: [o.scene] }) }), signal: AbortSignal.timeout(20 * 60_000) });
+  const t0 = Date.now();
+  let r;
+  for (let k = 0; ; k++) {
+    try { r = await ask(); break; }
+    catch (e) { if (k >= 3) throw e; console.log(`${key}: the API went away (${e.cause?.code ?? e.message}); waiting for it…`); for (let i = 0; i < 30; i++) { await new Promise(ok => setTimeout(ok, 2000)); if (await fetch(`${API}/api/storyboards`).then(x => x.ok, () => false)) break; } }
+  }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(`${key}: the measures failed (${r.status}): ${JSON.stringify(j).slice(0, 400)}`);
   console.log(j.text);

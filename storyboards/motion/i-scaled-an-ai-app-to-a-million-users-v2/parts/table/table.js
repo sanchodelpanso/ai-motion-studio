@@ -10,7 +10,8 @@ function build(p) {
   const cols = Array.isArray(p.cols) ? p.cols.map(String) : ['id', 'name', 'value'], rows = Array.isArray(p.rows) ? p.rows.map(r => (Array.isArray(r) ? r.map(String) : [String(r)])) : [], last = Array.isArray(p.last) ? p.last.map(String) : null;
   body.add(slab(w, t, h, mat('#f4f1e8'), { r: 8, b: 2, bb: 1 }));
   const face = decal(w - 8, h - 8, (c, W, H, st) => {
-    const title = String(p.title ?? ''), head = title ? H * .17 : 0, nr = rows.length + (last ? 1 : 0), rh = (H - head - H * .14) / Math.max(nr, 3), px = Math.min(rh * .42, W / 26), cw = W / cols.length;
+    const title = String(p.title ?? ''), head = title ? H * .17 : 0, nr = rows.length + (last ? 1 : 0), rh = (H - head - H * .14) / Math.max(nr, 3), cw = W / cols.length;
+    const longest = cols.map((x, i) => Math.max(x.length, ...rows.map(r => (r[i] ?? '').length), last ? (last[i] ?? '').length : 0)), px = Math.min(rh * .42, ...longest.map(n => cw * .9 / (Math.max(n, 3) * .62)));
     if (title) write(c, title, W * .04, head * .55, px * 1.05, { col: P.ink, face: 'strong' });
     const y0 = head + rh * .5;
     c.fillStyle = '#e6e0d2'; c.fillRect(0, y0 - rh * .5, W, rh);
@@ -25,13 +26,14 @@ function build(p) {
     if (last && st.add > 0) {
       const y = y0 + (rows.length + 1) * rh + (1 - st.add) * rh * .6;
       c.globalAlpha = st.add; if (st.bad > 0) { c.fillStyle = `rgba(227,146,121,${.85 * st.bad})`; c.fillRect(0, y - rh * .5, W, rh); }
+      if (st.lit > 0) { c.fillStyle = `rgba(111,148,143,${.5 * st.lit})`; c.fillRect(0, y - rh * .5, W, rh); }
       last.forEach((x, i) => write(c, x, i * cw + W * .03, y, px, { col: st.bad > .5 ? '#5a2a1f' : P.ink })); c.globalAlpha = 1;
     }
     if (st.scan > 0 && st.scan < 1.001) {
       const hit = Math.max(0, Math.min(rows.length - 1, Number(p.hit ?? rows.length - 1))), pos = st.scan * (hit + 1), y = y0 + Math.min(pos, hit + 1) * rh;
       c.fillStyle = `rgba(111,148,143,${st.scan >= .999 ? .42 : .3})`; c.fillRect(0, y - rh * .5, W, rh);
     }
-  }, { y: t, ppu: 8, lit: false, state: { write: 1, scan: 0, add: 0, bad: 0 } });
+  }, { y: t, ppu: 8, lit: false, state: { write: 1, scan: 0, add: 0, bad: 0, lit: 0 } });
   body.add(face);
   const k = { body, face, stand: !!Number(p.stand) };
   if (k.stand) {
@@ -45,5 +47,5 @@ function update(o, p, ch) {
   const k = o.userData.k, inn = clamp01(ch.in ?? 1), e = inn <= 0 ? .001 : Math.min(1.06, (1 - Math.pow(1 - inn, 3)) * (1 + Math.sin(inn * Math.PI) * .06));
   k.body.scale.setScalar(Math.max(.001, e)); k.body.visible = inn > .01;
   const r = (v) => Math.round(clamp01(v) * 40) / 40;
-  redecal(k.face, { write: r(ch.write ?? 1), scan: r(ch.scan ?? 0), add: r(ch.add ?? 0), bad: r(ch.bad ?? 0) });
+  redecal(k.face, { write: r(ch.write ?? 1), scan: r(ch.scan ?? 0), add: r(ch.add ?? 0), bad: r(ch.bad ?? 0), lit: r(ch.lit ?? 0) });
 }

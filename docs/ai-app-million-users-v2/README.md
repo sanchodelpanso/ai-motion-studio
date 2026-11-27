@@ -151,6 +151,42 @@ camera **hops** between them (`kit.hop`: pulls back as it travels, settles in on
 picture draw their pieces 22% closer. Tools: `scripts/ai-app-v2/compare.py` (panels beside our frames),
 `refgrid.py` (a panel with a pixel grid, to read positions). Reviews: `renders/ai-app-v2/reviews/build4`.
 
+## Staging checks (2026-11-27): the creator's 33 comments, applied video-wide
+
+The plan is in `docs/staging-checks/` (README, parts 1–3). What it left in place:
+
+- **The rulebook**: `storyboards/motion/<board>/look/rules.json` (colour roles, symbols and what each means, names,
+  links, logo tags, slots, framing, motion), read by chats, fixers and reviewers. `look/patch.json` holds the
+  palette the look uses.
+- **The measures** (no model): every take written by the staging script is drawn at its sample moments with an owner
+  map (which node owns each pixel, `src/mg/own.ts`) and an attention map (ink, colour, detail and motion against the
+  bare paper, `src/mg/attention.ts`), then judged against the beats it declares (`X.beat(t, ids)`, saved as the
+  take's `focus`): hidden or covered pieces and words, cuts by the frame, the subject off-centre, small or outweighed,
+  names far from what they name, arrows ending short of a side, a sentence with nothing shown, pops, frozen holds, one
+  thing shown twice, and more (`tools/motion/compose.ts`). Hard findings stop `write`; a meant one is allowed with its
+  reason (`X.allow(key, why)`). The chat's look tool, the take-writing agent and the review loop all get the same
+  findings and an annotated picture.
+- **The staging kit** (`scripts/ai-app-v2/stage.mjs`): `name` (a name at a piece's front edge), `word`, `link` (an
+  arrow from side to side), `reply` (the response drawn back in soft ink, the payload riding it into the piece),
+  `logo`/`logos` (real logos on brand-coloured tags floating in an arc above the piece, leaving after a moment),
+  `slot`/`fill` (dashed places on the paper), `healthy`/`verified`/`refused` (one symbol, one meaning), `storage`
+  (the frosted cube left of the pail), `aside` (a small picture under the status tag), `view` (the closest view
+  holding a subject), `rel` (what a piece is to the others, for the measures).
+- **Motion, kit-wide** (from the pilot's motion review): the camera never stands still (stretches of one view creep
+  in, about 1% a second; a take's first and last views stay exact so the joins hold); parts that ease their own
+  entrance (`in` with an overshoot) are keyed linearly so the growth spans several frames; exits swell a touch before
+  they shrink; flights land with a small bounce; a push eases in from wherever the camera is.
+- **Parts changed**: the server crisper with a pressed-in gear and its name on its face; Postgres's discs fade in as
+  they fall; tables size their type to their cells and can light a new row (`lit`); the definitions card has a slab
+  and heavy coral strikes; the roadmap's repeats stay three caps apart; the alert "!" reads upright; the phone's
+  filter chips are plain clay; Reddit's dots keep their orange.
+- **Two decisions overturned** by the comments: logos are no longer printed in one ink on plain tags (comment 14:
+  brand colours, floating briefly); object storage is no longer the pail alone (comment 28: the cube beside it).
+
+Run the measures on a take: `node --import tsx scripts/ai-app-v2.mjs check <take>` (or `write <take>`, which checks);
+the whole video: `node --import tsx scripts/compose.ts <board> --save <name>` and `--against <name>` to compare.
+Reports land in `renders/compose/<board>/`, pictures of the worst moments in `renders/ai-app-v2/compose/`.
+
 ## Commands
 
 `scripts/ai-app-v2.mjs` (`node --import tsx scripts/ai-app-v2.mjs …`):
@@ -161,6 +197,8 @@ picture draw their pieces 22% closer. Tools: `scripts/ai-app-v2/compare.py` (pan
 - `solo <type> [params] [ortho] [channels]` draws one object close up, isometric (a scratch take, removed after;
   `ROT=rad` turns it).
 - `frames <take> t…` draws moments into `renders/ai-app-v2/<take>/`.
+- `write <take…> [--soft] [--no-check]` writes takes from their chapter files and measures each; `check <take…>
+  [--scene id]` measures without writing; `strip <take> [step]` draws a contact sheet with the words said.
 
 ## Things learned building it
 
@@ -178,3 +216,8 @@ picture draw their pieces 22% closer. Tools: `scripts/ai-app-v2/compare.py` (pan
   overlap at the turns.
 - A face that points away from the key (a phone standing turned to +x) falls into shade; a screen is a print that is
   unlit (`lit: false`), as a display is.
+- Logos missing from every render (tags and caps blank, photos fine) meant the API's headless render page was still
+  bound to the app's dev server after the app had closed: new pictures could not load. A restart of the API process
+  re-attaches it to a server of its own.
+- A logo tag behind a tall piece needs to stand clear of the piece's top on screen, with room for its name lying in
+  front of it: `behindOf` measures the piece's height for that, so every piece needs its real height in `SIZE`.

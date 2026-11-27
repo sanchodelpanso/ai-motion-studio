@@ -6,8 +6,8 @@
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"orbit":[23758.8,0,-23758.8,45,35.264,4000,20,416]},"id":"camera","type":"camera","about":"Isometric, travelling from picture to picture across the paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"kind":"people","n":50,"rx":165,"rz":165,"seed":81,"scale":2.4},"id":"crowd","type":"crowd","about":"Fifty thousand users: big ink figures, some amber.","at":{"x":23831.9,"y":0,"z":-23405.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"kind":"people","n":18,"rx":155,"rz":155,"seed":83,"scale":2.4,"color":"#c99536"},"id":"crowd2","type":"crowd","about":"More users: amber figures.","at":{"x":23852.2,"y":0,"z":-23413.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"kind":"people","n":50,"rx":165,"rz":165,"seed":81,"scale":2.4},"id":"crowd","type":"crowd","about":"Fifty thousand users: big ink figures, some amber.","rel":{"bleed":true},"at":{"x":23831.9,"y":0,"z":-23405.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"kind":"people","n":18,"rx":155,"rz":155,"seed":83,"scale":2.4,"color":"#c99536"},"id":"crowd2","type":"crowd","about":"More users: amber figures.","rel":{"bleed":true},"at":{"x":23852.2,"y":0,"z":-23413.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"50K Users","px":15,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-users","type":"label","about":"\"50K Users\"","at":{"x":23966.9,"y":0,"z":-23631.3,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"50K USERS","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-50k","type":"pill","about":"The status tag \"50K USERS\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"photo":"vibelens-home-photo","w":70,"d":54},"id":"stack0","type":"photocard","about":"Stylized images in the gallery: a stack of photo cards.","at":{"x":23811.4,"y":0,"z":-24034.3,"a":0,"rot":-0.18,"rx":0,"rz":0,"sc":1}},
@@ -23,7 +23,7 @@
   {"params":{"text":"?","px":20,"face":"strong","align":"center","stand":true,"tilt":35.264},"id":"qm1","type":"label","about":"\"?\"","at":{"x":23741.1,"y":0,"z":-23567.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"?","px":20,"face":"strong","align":"center","stand":true,"tilt":35.264},"id":"qm2","type":"label","about":"\"?\"","at":{"x":23812.6,"y":0,"z":-23594.6,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"?","px":20,"face":"strong","align":"center","stand":true,"tilt":35.264},"id":"qm3","type":"label","about":"\"?\"","at":{"x":23700.3,"y":0,"z":-23438.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"kind":"ok"},"id":"exact","type":"status","about":"A teal tick: an exact match found.","at":{"x":23918.8,"y":0,"z":-23884.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":0.8}},
+  {"params":{"kind":"ok"},"id":"exact","type":"status","about":"A teal tick: an exact match found.","means":"verified","at":{"x":23918.8,"y":0,"z":-23884.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":0.8}},
   {"params":{"text":"user_id = 402","px":13,"face":"code","color":"#557973","align":"center","stand":true,"tilt":35.264},"id":"l-id","type":"label","about":"\"user_id = 402\"","at":{"x":23897.1,"y":0,"z":-23948.6,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"posted > Tuesday","px":13,"face":"code","color":"#557973","align":"center","stand":true,"tilt":35.264},"id":"l-tue","type":"label","about":"\"posted > Tuesday\"","at":{"x":23897.1,"y":0,"z":-23948.6,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"photo":"vibelens-portrait","w":70,"d":54},"id":"card","type":"photocard","about":"A rainy neon portrait: neon_night.jpg, titled \"Friday Night\".","at":{"x":24057.1,"y":0,"z":-23809.7,"a":0,"rot":-0.1,"rx":0,"rz":0,"sc":1}},
@@ -39,9 +39,9 @@
   {"params":{},"id":"vdb","type":"vectordb","about":"The Vector Database: a porcelain hexagonal column, teal and coral bands.","at":{"x":25668.5,"y":0,"z":-25592.5,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":0.82}},
   {"params":{"text":"Vector","px":17,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-vdb1","type":"label","about":"\"Vector\"","at":{"x":25724.8,"y":0,"z":-25536.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Database","px":17,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-vdb2","type":"label","about":"\"Database\"","at":{"x":25749.3,"y":0,"z":-25511.7,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"logo":"logo-qdrant","name":"Qdrant","size":44},"id":"lg25-0","type":"logotile","about":"Qdrant's real logo on a keycap.","at":{"x":25358.6,"y":0,"z":-25655,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"logo":"logo-pinecone","name":"Pinecone","size":44},"id":"lg25-1","type":"logotile","about":"Pinecone's real logo on a keycap.","at":{"x":25402.4,"y":0,"z":-25688.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"logo":"logo-postgresql","name":"pgvector","size":44},"id":"lg25-2","type":"logotile","about":"pgvector's real logo on a keycap.","at":{"x":25446.1,"y":0,"z":-25722.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"logo":"logo-qdrant","name":"Qdrant","size":44,"color":"#DC244C","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg25-0","type":"logotile","about":"Qdrant's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":25358.6,"y":0,"z":-25655,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"logo":"logo-pinecone","name":"Pinecone","size":44,"color":"#e6e2d7","ink":"#2b2622","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg25-1","type":"logotile","about":"Pinecone's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":25402.4,"y":0,"z":-25688.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"logo":"logo-postgresql","name":"pgvector","size":44,"color":"#336791","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg25-2","type":"logotile","about":"pgvector's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":25446.1,"y":0,"z":-25722.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"photo":"vibelens-portrait","w":76,"d":58},"id":"photo","type":"photocard","about":"A finished photo.","at":{"x":25262.7,"y":0,"z":-25343.5,"a":0,"rot":-0.15,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"photo","px":17,"face":"code","align":"center"},"id":"l-photo","type":"label","about":"\"photo\"","at":{"x":25299.7,"y":0,"z":-25282.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"size":150},"id":"em","type":"embed","about":"The embedding model: a frosted glass prism.","at":{"x":25465.2,"y":0,"z":-25357.4,"a":0,"rot":0,"rx":0,"rz":0,"sc":1.05}},
@@ -62,7 +62,7 @@
   {"params":{"text":"pastel watercolours","px":15,"face":"code","color":"#c4705a","align":"center","stand":true,"tilt":35.264},"id":"l-pastel","type":"label","about":"\"pastel watercolours\"","at":{"x":27462.5,"y":0,"z":-27150.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"\"moody rainy anime city\"","px":14,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-query","type":"label","about":"\"\"moody rainy anime city\"\"","at":{"x":27006.8,"y":0,"z":-27238.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"20 CLOSEST · MILLISECONDS","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-near","type":"pill","about":"The status tag \"20 CLOSEST · MILLISECONDS\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"kind":"people","n":34,"rx":110,"rz":110,"seed":91,"scale":2.2},"id":"crowd4","type":"crowd","about":"Users: big ink figures at the top left.","at":{"x":28578.7,"y":0,"z":-28756.3,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"kind":"people","n":34,"rx":110,"rz":110,"seed":91,"scale":2.2},"id":"crowd4","type":"crowd","about":"Users: big ink figures at the top left.","rel":{"bleed":true},"at":{"x":28578.7,"y":0,"z":-28756.3,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"50K Users","px":13,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-u4","type":"label","about":"\"50K Users\"","at":{"x":28702.3,"y":0,"z":-28703.5,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{},"id":"srv4","type":"server","about":"API Server: a small porcelain block.","at":{"x":28754.1,"y":0,"z":-28821.4,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.3}},
   {"params":{"points":[[-232.1,5.5],[-166.2,0.8],[-122.4,13.4]],"color":"#f1bdab","beads":1,"bead":"#6f948f","beadR":7,"dash":9},"id":"in0","type":"path","about":"Searches from the users to the server.","at":{"x":28849.956672411143,"y":0,"z":-28849.956672411143,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -83,7 +83,7 @@
   {"params":{"photo":"vibelens-home-photo","w":50,"d":64},"id":"res1","type":"photocard","about":"A matching photo: rainy, neon.","at":{"x":28958,"y":10,"z":-28773,"a":0,"rot":-0.6353981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"photo":"vibelens-portrait","w":50,"d":64},"id":"res2","type":"photocard","about":"A matching photo: rainy, neon.","at":{"x":28962.9,"y":10,"z":-28831.8,"a":0,"rot":-0.6353981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[-74.3,19.2],[-75.2,-77.9],[-16.7,-160.9]],"color":"#6f948f","w":22},"id":"t1","type":"track","about":"A teal arrow: the search to the vector database, the closest IDs back.","at":{"x":28849.956672411143,"y":0,"z":-28849.956672411143,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Top-K IDs","px":13,"face":"code","align":"center"},"id":"l-ids","type":"label","about":"\"Top-K IDs\"","at":{"x":28763.4,"y":0,"z":-28960.6,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Top-K IDs","px":13,"face":"code","align":"center"},"id":"l-ids","type":"label","about":"\"Top-K IDs\"","at":{"x":28741.4,"y":0,"z":-28992.5,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[95.9,-175.5],[151.3,-169.7]],"color":"#6f948f","w":18},"id":"t2","type":"track","about":"A teal arrow: the IDs on to Postgres.","at":{"x":28849.956672411143,"y":0,"z":-28849.956672411143,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[277.3,-50.7],[258.2,78.6]],"color":"#6f948f","w":22},"id":"t3","type":"track","about":"A teal arrow: matches with image data back down.","at":{"x":28849.956672411143,"y":0,"z":-28849.956672411143,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Matches with image data","px":12,"face":"code","align":"center"},"id":"l-match","type":"label","about":"\"Matches with image data\"","at":{"x":29152.2,"y":0,"z":-28790.9,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
@@ -95,9 +95,14 @@
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["zero-results","meaning-map","nearest","beside-postgres"],
+ "allow": [
+  {"key":"hidden|stack0|stack3","why":"a pile of photo cards: they lie on one another by design, the top one whole"},
+  {"key":"hidden|stack1|stack3","why":"a pile of photo cards: they lie on one another by design, the top one whole"},
+  {"key":"hidden|stack2|stack3","why":"a pile of photo cards: they lie on one another by design, the top one whole"}
+ ],
  "made": {
   "by": "hand",
-  "at": 1795804150299,
+  "at": 1795820363166,
   "notes": "Vector on the creator's chapter 05 panels, laid out on their own pixels and framed as they are."
  }
 }

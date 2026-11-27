@@ -125,7 +125,8 @@ function build(p) {
   body.add(scr); k.screen = scr;
   if (String(p.screen) === 'selfie') {
     const W = w - 17, H = d - 19, chips = Array.isArray(p.styles) && p.styles.length === 3 ? p.styles : ['Anime', 'Pixel', 'Cyberpunk'];
-    const cols = ['#86aaa4', '#efd287', '#ef9f88'], deep = [P.teal, P.mustard, P.coral], rows = [[W * .3, H * .7], [W * .7, H * .7], [W * .5, H * .8]];
+    // (plain clay chips with ink type; the one picked turns teal: colour only where it means something, art review)
+    const cols = ['#e9e4d8', '#e9e4d8', '#e9e4d8'], deep = [P.tealSoft, P.tealSoft, P.tealSoft], rows = [[W * .3, H * .7], [W * .7, H * .7], [W * .5, H * .8]];
     k.chips = chips.map((tx, i) => {
       const px = W * .052, cw = Math.max(W * .34, textW(tx, px) + W * .12), chH = H * .075, [x, y] = rows[i], g = new THREE.Group(); g.name = `phone-filter-${i + 1}`;
       const m = mat(cols[i], { own: true }); g.add(slab(cw, 6, chH, m, { r: chH * .28, b: 2, bb: 1 }));

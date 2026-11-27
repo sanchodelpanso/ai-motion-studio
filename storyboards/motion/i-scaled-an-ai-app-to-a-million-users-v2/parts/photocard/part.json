@@ -13,7 +13,7 @@
   "rim": {"kind":"text","default":"","about":"the card round the picture (teal: a request carrying it)"}
  },
  "channels": {
-  "in": {"kind":"number","default":1,"about":"it pops up, 0 → 1"},
+  "in": {"kind":"number","default":1,"about":"it pops up, 0 → 1","eased":true},
   "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"},
   "blocked": {"kind":"number","default":0,"about":"refused: coral, 0 → 1"},
   "noir": {"kind":"number","default":0,"about":"the neon filter on the picture, 0 → 1"},

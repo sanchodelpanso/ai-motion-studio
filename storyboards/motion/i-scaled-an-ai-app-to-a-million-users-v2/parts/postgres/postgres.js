@@ -26,8 +26,8 @@ function update(o, p, ch) {
   k.layers.forEach((L, i) => {
     // each disc drops onto the one below in turn, from 60 mm up, landing with a small bounce (comment 25: weight)
     const t = clamp01((rise * (n + .8) - i) / 1.4), e = t <= 0 ? 0 : t < .62 ? Math.pow(t / .62, 2) : 1 - Math.sin((t - .62) / .38 * Math.PI) * .08 * (1 - (t - .62) / .38);
-    L.node.visible = t > .001; L.node.scale.set(1, 1, 1);
-    L.node.position.y = L.y0 + (1 - Math.min(1, e)) * 60 + (e > 1 ? 0 : 0) + (i === n - 1 ? lid * 40 : 0);
+    L.node.visible = t > .001; L.node.scale.set(1, 1, 1); fadeTo(L.node, Math.max(.001, Math.min(1, t / .3)));
+    L.node.position.y = L.y0 + (1 - Math.min(1, e)) * 110 + (i === n - 1 ? lid * 40 : 0);
     L.node.rotation.x = i === n - 1 ? -lid * .35 : 0;
     L.disc.color.copy(k.base).lerp(new THREE.Color(P.coralSoft), hot * .85).lerp(new THREE.Color(P.clayDark), dim * .55);
     L.disc.emissive.set(hot > gl ? P.coral : '#fff1d6'); L.disc.emissiveIntensity = Math.max(gl * .2, hot * .22);

@@ -200,16 +200,22 @@ For each take:
 
    | Take | Scenes | Hard before | Hard after | Soft after | Allowed (with reasons) | Sentences staged anew | Left for the creator |
    |---|---|---|---|---|---|---|---|
-   | pirates@paper | 9–13 | | | | | | |
-   | queue@paper | 14–19 | | | | | | |
-   | cache@paper | 20–23 | | | | | | |
-   | vector@paper | 24–27 | | | | | | |
-   | scale@paper | 28–32 | | | | | | |
-   | docker@paper | 33–35 | | | | | | |
-   | k8s@paper | 36–39 | | | | | | |
-   | cicd@paper | 40–42 | | | | | | |
-   | observe@paper | 43–45 | | | | | | |
-   | close@paper | 46–47 | | | | | | |
+   | pirates@paper | 9–13 | 11 | 0 | 76 | the lane under the gate's arch; two requests rolling through its opening | the JWT wristband comes up large while it is described | — |
+   | queue@paper | 14–19 | 28 | 0 | 104 | — | "Check back in a moment" (the phone waits glowing, the job's card blinks); READY comes out of a worker | — |
+   | cache@paper | 20–23 | 23 | 0 | 88 | — | Postgres vs Redis (each lights on its word; one request crawls to Postgres while three race to Redis); the Trending request card into the server | — |
+   | vector@paper | 24–27 | 19 | 0 | 97 | the photo pile (cards lie on one another by design) | — | — |
+   | scale@paper | 28–32 | 14 | 0 | 78 | the requests running into the server as it grows into the big cube | "queued", "flying" ticks and words made large | — |
+   | docker@paper | 33–35 | 11 | 0 | 59 | — | — | the engineers now stand beside their laptops, not behind them |
+   | k8s@paper | 36–39 | 12 | 0 | 102 | — | the GPU hall (two rows of racks) shrinks to what is needed and the back row spins up and down; "bankrupt" flashes the racks coral; the rented GPUs are the GPU's own extra slab | the hall replaces the single row of racks |
+   | cicd@paper | 40–42 | 12 | 0 | 70 | — | "what takes VibeLens down next?" (the row and the phone flicker coral); "manually touching production" (the laptop flashes coral); the canary lifts and grows; "not about shipping faster" (a FASTER card struck through); "boring" (every copy glows a calm teal, a big mug) | — |
+   | observe@paper | 43–45 | 13 | 0 | 83 | — | the three questions (engine-X lifts and dims, the GPU workers flash, the prism); "the final piece of the puzzle" (a tile drops in); the trace's span bar starts on "GPS tracker"; the fix goes through a pipeline where the trace stood | — |
+   | close@paper | 46–47 | 13 | 0 | 62 | — | "without memorizing a single textbook chapter" (a TEXTBOOK card struck through, a teal light across the whole system); "the mindset shift" (the names leave one after another) | — |
+
+   Also across the video (2026-11-28): kit-wide motion from the pilot's review (the camera creeps between moves,
+   entrances over several frames, exits that swell first, landings with a bounce, smooth pushes); the open and launch
+   re-staged on the four reviews. Whole video: 222 hard findings before, 0 after; 11 allowed, each with its reason.
+   The soft findings left are listed per take in `renders/compose/<board>/<take>.json` (quiet stretches, a word on
+   screen twice, small type): worth a look, none gating.
 
 When a sentence has no picture and you stage one, keep it in the chapter's own mechanism (the creator's rule: every
 chapter a new mechanism, every sentence its picture) and keep numbers plausible. Where a fix would change what the

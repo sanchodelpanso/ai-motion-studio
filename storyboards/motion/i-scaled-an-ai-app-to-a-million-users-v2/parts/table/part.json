@@ -15,11 +15,12 @@
   "top": {"kind":"number","default":0,"about":"1: drawn over everything"}
  },
  "channels": {
-  "in": {"kind":"number","default":1,"about":"it comes up, 0 → 1"},
+  "in": {"kind":"number","default":1,"about":"it comes up, 0 → 1","eased":true},
   "write": {"kind":"number","default":1,"about":"its rows type in, 0 → 1"},
   "scan": {"kind":"number","default":0,"about":"a teal bar runs down to the hit row, 0 → 1"},
   "add": {"kind":"number","default":0,"about":"the last row slides in, 0 → 1"},
-  "bad": {"kind":"number","default":0,"about":"the last row turns coral, 0 → 1"}
+  "bad": {"kind":"number","default":0,"about":"the last row turns coral, 0 → 1"},
+  "lit": {"kind":"number","default":0,"about":"the last row lit teal (a new row written), 0 → 1"}
  },
  "code": {"file":"parts/table/table.js"},
  "made": {"by":"hand","at":1795814485927}

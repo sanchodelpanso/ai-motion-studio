@@ -235,7 +235,7 @@ export interface Part extends Omit<Instance, 'space' | 'parent'> {
   parent?: string;
   wire?: Record<string, string>;
 }
-export interface ChannelSpec { kind: 'progress' | 'number' | 'seconds'; default: number; about: string }
+export interface ChannelSpec { kind: 'progress' | 'number' | 'seconds'; default: number; about: string; /** the part eases this channel itself (an entrance with its own overshoot): keyed linearly on purpose */ eased?: boolean }
 
 /** One look's code for a component: its own source, after the look's shared kits it names, run in the motion kit and the style. */
 export interface ComponentCode {

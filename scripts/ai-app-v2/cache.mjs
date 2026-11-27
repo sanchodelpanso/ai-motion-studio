@@ -34,7 +34,7 @@ export function build(X) {
   tag('l-q1', 'top 20 filters', R(330, 30), t20('top'), { px: 14 });
   tag('l-q2', '+ top 50 portraits', R(330, 52), t20('fifty'), { px: 14 });
   // "digs through disk storage, sorts rows, joins tables": three STRESS tags stack on Postgres's side, one per verb
-  [['STRESS', 'disk'], ['STRESS', 'sorts'], ['STRESS', 'joins']].forEach(([s, w], k) => { put(`st${k}`, 'block', `A coral tag on Postgres: ${s}.`, R(574, 205), { w: 26, h: 22, d: 96, right: s, px: 12, face: 'strong', color: P_.coralSoft, ink: P_.coralDeep }, { a: 0, y: 26 + k * 26 }); K.drop(`st${k}`, t20(w) - .05, { h: 60, y: 26 + k * 26 }); });
+  [['STRESS', 'disk'], ['STRESS', 'sorts'], ['STRESS', 'joins']].forEach(([s, w], k) => { put(`st${k}`, 'block', `A coral tag on Postgres: ${s}.`, R(574, 205), { w: 26, h: 22, d: 96, right: s, px: 12, face: 'strong', color: P_.coralSoft, ink: P_.coralDeep }, { a: 0, y: 26 + k * 34 }); K.drop(`st${k}`, t20(w) - .05, { h: 60, y: 26 + k * 34 }); });
   // the server's own arrow into Postgres
   track('t-sp', 'A coral arrow from the server up into Postgres.', A, [[420, 228], [478, 200]], { col: P_.coral, w: 18 }); ramp('t-sp', 'draw', t20('asking'), .4, 0, 1, 'eout');
   // "CPU pins at ninety-nine percent": coral, glowing; "slows to a crawl": the arcs slow (above)
@@ -57,11 +57,19 @@ export function build(X) {
   tag('l-disk', 'DISK', Q(520, 40), t21('disk'), { px: 18, face: 'strong' });
   tag('l-ram', 'RAM', Q(335, 95), t21('ram'), { px: 18, face: 'strong', color: P_.tealDeep });
   unlabel('l-disk', t21('orders'));
+  ramp('pg2', 'glow', t21('postgres') - .1, .3, 0, .7); key('pg2', 'glow', t21('redis', 1) - .2, .7); key('pg2', 'glow', t21('redis', 1) + .2, 0); K.nudge('pg2', t21('disk'));
+  key('rd', 'hit', t21('redis', 1) - .05, 0); key('rd', 'hit', t21('redis', 1) + .2, .7, 'eout'); key('rd', 'hit', t21('ram') + .5, .7); key('rd', 'hit', t21('ram') + .9, 0, 'eio'); K.nudge('rd', t21('ram'));
+  bead('slow', P_.coral, Q(220, 150), { r: 13 }); send('slow', [Q(225, 152), Q(300, 262), Q(468, 262)], t21('orders') - .1, 1.6, { ease: 'linear' });
+  for (let k = 0; k < 3; k++) { bead(`fast${k}`, P_.teal, Q(220, 150), { r: 13 }); send(`fast${k}`, [Q(225, 152), Q(300, 172)], t21('orders') + k * .42, .3, { ease: 'linear' }); }
   // the arrows: server → Redis (pale), Redis → Postgres (pale), the hit back down to the left (teal)
   track('t-sr', 'A pale arrow from the server to Redis.', B, [[232, 148], [272, 165]], { col: P_.tealSoft, w: 18 }); ramp('t-sr', 'draw', t21('request') - .3, .4, 0, 1, 'eout');
   track('t-rp', 'A pale arrow from Redis to Postgres.', B, [[440, 222], [478, 242]], { col: P_.tealSoft, w: 16 });
   track('t-hit', 'A teal arrow back from Redis: the cache hit.', B, [[235, 228], [95, 300]], { w: 26 });
-  bead('r1', P_.teal, Q(200, 160), { r: 12 }); send('r1', [Q(205, 165), Q(262, 172)], t21('checks'), .6);
+  put('q-trend', 'token', 'A request card: GET /trending.', Q(10, 150), { kind: 'request', text: 'GET /trending', w: 150, d: 50 }, { a: 0, rot: -Math.PI / 4 });
+  send('q-trend', [Q(-10, 160), Q(52, 146)], t21('request') - .1, 1.0, { sc: 1.5 });
+  ramp('srv2', 'glow', t21('trending'), .3, 0, .7); key('srv2', 'glow', t21('checks') + .2, .7); key('srv2', 'glow', t21('checks') + .5, 0); K.nudge('srv2', t21('backend', 0));
+  bead('r1', P_.teal, Q(200, 160), { r: 22 }); send('r1', [Q(205, 165), Q(262, 172)], t21('checks'), .6);
+  key('rd', 'hit', t21('redis', 2) - .05, 0); key('rd', 'hit', t21('redis', 2) + .2, .6, 'eout'); key('rd', 'hit', t21('first') + .4, .6); key('rd', 'hit', t21('first') + .7, 0, 'eio');
   ramp('rd', 'hit', t21('hit') - .05, .2, 0, 1); key('rd', 'hit', t21('hit') + .6, 1); key('rd', 'hit', t21('hit') + .9, 0);
   ramp('t-hit', 'draw', t21('hit'), .5, 0, 1, 'eout');
   bead('r3', P_.teal, Q(235, 228), { r: 13 }); send('r3', [Q(232, 226), Q(165, 262), Q(110, 290)], t21('hands'), .7, { keep: true });
@@ -87,7 +95,7 @@ export function build(X) {
   label('l-bkc', 'Object Storage', S(510, 142), t22('at') + .8, { px: 13 });
   // "a CDN … Cloudflare or CloudFront": three domes on square plates, rising as the camera arrives
   const DOMES = [['tokyo', 'Tokyo', 230, 118, 'tokyo'], ['warsaw', 'Warsaw', 355, 188, 'warsaw'], ['new', 'New York', 472, 252, 'new']];
-  DOMES.forEach(([k, n, x, y], i) => { plate(`pl-${k}`, S(x, y + 6), t22('at') + .5 + i * .2, 120); put(`dome-${k}`, 'cdn', `A CDN edge node in ${n}: a porcelain dome with globe lines.`, S(x, y), { r: 88 }, { a: 0, y: 10, sc: .52 }); grow(`dome-${k}`, t22('at') + .6 + i * .2, { sc: .52 }); });
+  DOMES.forEach(([k, n, x, y], i) => { plate(`pl-${k}`, S(x, y + 6), t22('at') + .5 + i * .2, 120); put(`dome-${k}`, 'cdn', `A CDN edge node in ${n}: a porcelain dome with globe lines.`, S(x, y), { r: 88 }, { a: 0, y: 10, sc: .52, rel: { on: `pl-${k}` } }); grow(`dome-${k}`, t22('at') + .6 + i * .2, { sc: .52 }); });
   logo('lg-cf', 'logo-cloudflare', 'Cloudflare', S(100, 60), t22('cloudflare') - .05, t22('so'), { size: 46 });
   logo('lg-cfr', 'amazon-web-services-logo', 'CloudFront', S(170, 40), t22('cloudfront') - .05, t22('so'), { size: 46 });
   // "the actual JPEG files are cached on edge servers physically close to your users": photos ride in, people by each
@@ -104,16 +112,16 @@ export function build(X) {
   put('crowd4', 'crowd', 'The users: a dense crowd at the top left.', U(70, 140), { kind: 'people', n: 820, rx: 220, rz: 220, seed: 81, scale: .85 }); key('crowd4', 'count', 0, 0); ramp('crowd4', 'count', t23('one') + .2, 1.0, 0, 1, 'eout'); run('crowd4', 'walk', t23('one'), END, .5);
   put('rd4', 'redis', 'Redis with its sticky note: the cached copy.', U(330, 190), { note: '60s', note2: 'TTL' }, { a: 0, rot: Math.PI / 2, sc: .62 }); grow('rd4', t23('one') + .3, { sc: .62 }); key('rd4', 'note', 0, 1);
   put('pg4', 'postgres', 'PostgreSQL: the filing cabinet.', U(478, 128), { small: false }, { sc: .62 }); key('pg4', 'rise', 0, 0); ramp('pg4', 'rise', t23('one') + .4, .6, 0, 1, 'linear');
-  label('l-pg4', 'PostgreSQL', U(450, 180), t23('one') + .7, { px: 13, along: 'z' });
-  put('bk4', 'bucket', 'Object Storage: the pail.', U(545, 165), {}, { a: 0, rot: Math.PI / 4, sc: .42 }); key('bk4', 'paper', 0, 0); grow('bk4', t23('one') + .5, { sc: .42 });
-  put('box4', 'block', 'A storage box.', U(600, 195), { w: 56, h: 46, d: 56, r: 5 }, { a: 0 }); grow('box4', t23('one') + .55);
-  label('l-bk4', 'Object Storage', U(565, 228), t23('one') + .8, { px: 12 });
-  [['e1', 440, 232], ['e2', 330, 285]].forEach(([id, x, y], i) => { plate(`p-${id}`, U(x, y + 8), t23('one') + .5 + i * .1, 120); put(id, 'cdn', 'A CDN edge node.', U(x, y), { r: 88 }, { a: 0, y: 10, sc: .46 }); grow(id, t23('one') + .6 + i * .1, { sc: .46 }); });
+  K.name('l-pg4', 'PostgreSQL', 'pg4', t23('one') + .7, { px: 13, side: '+x', gap: -8 });
+  put('bk4', 'bucket', 'Object Storage: the pail.', U(580, 178), {}, { a: 0, rot: Math.PI / 4, sc: .42 }); key('bk4', 'paper', 0, 0); grow('bk4', t23('one') + .5, { sc: .42 });
+  put('box4', 'block', 'A storage box.', U(632, 206), { w: 56, h: 46, d: 56, r: 5 }, { a: 0 }); grow('box4', t23('one') + .55);
+  label('l-bk4', 'Object Storage', U(598, 244), t23('one') + .8, { px: 12 });
+  [['e1', 440, 232], ['e2', 330, 285]].forEach(([id, x, y], i) => { plate(`p-${id}`, U(x, y + 8), t23('one') + .5 + i * .1, 120); put(id, 'cdn', 'A CDN edge node.', U(x, y), { r: 88 }, { a: 0, y: 10, sc: .46, rel: { on: `p-${id}` } }); grow(id, t23('one') + .6 + i * .1, { sc: .46 }); });
   label('l-edge4', 'CDN Edge Node', U(460, 285), t23('one') + .9, { px: 12, along: 'z' });
   [[[200, 110], [270, 150], [305, 175]], [[180, 160], [250, 180], [300, 190]], [[200, 210], [260, 205], [300, 200]], [[260, 60], [290, 120], [315, 170]]].forEach((pts, k) => { path(`f${k}`, 'Requests streaming into Redis.', D, pts, { col: P_.inkSoft, bead: P_.teal, beads: 3, r: 8, head: 0 }); flowOn(`f${k}`, t23('one') + .6 + k * .1, END, 1.1, .5); });
   track('t-pg4', 'A teal arrow on to Postgres.', D, [[370, 200], [425, 170]], { w: 18 }); ramp('t-pg4', 'draw', t23('one') + .8, .4, 0, 1, 'eout');
   label('l-1ms', '1ms CACHE', U(520, 325), t23('one') + 1.0, { px: 12 });
-  label('l-15', '15ms EDGE', U(245, 285), t23('one') + 1.0, { px: 12 });
+  label('l-15', '15ms EDGE', U(212, 312), t23('one') + 1.0, { px: 12 });
   // "why not ditch Postgres completely?": Postgres lifts a little, a coral question mark over it
   key('pg4', 'at.y', 0, 0); key('pg4', 'at.y', t23('ditch'), 0); key('pg4', 'at.y', t23('ditch') + .4, 18, 'eout'); key('pg4', 'at.y', t23('because') - .2, 18); key('pg4', 'at.y', t23('because') + .2, 0, 'eio');
   tag('ditch', '?', U(478, 45), t23('ditch'), { px: 36, face: 'strong', color: P_.coralDeep }); unlabel('ditch', t23('because'), .3);

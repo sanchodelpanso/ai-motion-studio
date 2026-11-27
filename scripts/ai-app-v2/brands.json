@@ -43,7 +43,7 @@
  "logo-nvidia": {"hex": "#76B900"},
  "logo-opentelemetry": {"hex": "#425CC7"},
  "logo-pinecone": {"hex": "#000000", "pale": true},
- "logo-postgresql": {"hex": "#4169E1"},
+ "logo-postgresql": {"hex": "#336791"},
  "logo-prometheus": {"hex": "#E6522C"},
  "logo-python": {"hex": "#3776AB"},
  "logo-qdrant": {"hex": "#DC244C"},

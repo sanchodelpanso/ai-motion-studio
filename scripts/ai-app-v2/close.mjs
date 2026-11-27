@@ -39,10 +39,10 @@ export function build(X) {
     ['pipe', 'pipeline', { stages: ['Test', 'Build', 'Deploy'] }, 820, 230, 0, 1.2, 0],
     ['met', 'panel', { kind: 'metrics', title: 'METRICS' }, 980, -120, 0, 1, Math.PI / 4],
     ['log', 'panel', { kind: 'logs', title: 'LOGS' }, 1080, 20, 0, 1, Math.PI / 4],
-    ['trc', 'panel', { kind: 'traces', title: 'TRACES' }, 1180, 160, 0, 1, Math.PI / 4],
+    ['trc', 'panel', { kind: 'traces', title: 'TRACES' }, 1250, 60, 0, 1, Math.PI / 4],
   ];
   const where = Object.fromEntries(PIECES.map(([id, , , u, v]) => [id, A.W(u, v)]));
-  const VA = fit(A.st, [...box(A.W(-1180, -60), 150, 150, 30), ...box(A.W(-1120, 230), 85, 45, 300, 1), ...box(A.W(40, 40), 490, 490, 60), ...box(A.W(1180, 160), 120, 90, 60), ...box(A.W(760, -260), 70, 70, 100), ...box(A.W(820, 230), 60, 200, 150), A.W(-1180, 330), A.W(1150, 330)], { pad: .04, top: .08 }).orbit;
+  const VA = fit(A.st, [...box(A.W(-1180, -60), 150, 150, 30), ...box(A.W(-1120, 230), 85, 45, 300, 1), ...box(A.W(40, 40), 490, 490, 60), ...box(A.W(1250, 60), 120, 90, 60), ...box(A.W(760, -260), 70, 70, 100), ...box(A.W(820, 230), 60, 200, 150), A.W(-1180, 330), A.W(1150, 330)], { pad: .04, top: .08 }).orbit;
   camera(iso(A.st, 0, 0, ENTRY_O));
   // "Zoom all the way out": the camera pulls back as everything rises, from the middle out
   go(.1, t46('look') + .3, VA); hold(t46('look') + .3, t47('next') - .1, VA, .96);
@@ -62,6 +62,11 @@ export function build(X) {
     else grow(id, t, { sc });
   });
   key('redis', 'note', 0, 1); key('bucket', 'paper', 0, 0);
+  put('book', 'paper', 'A TEXTBOOK card: struck through, nothing memorized.', A.W(-700, -330), { text: 'TEXTBOOK', px: 34 }, { rot: Math.PI / 4 }); key('book', 'in', 0, 0); key('book', 'strike', 0, 0); show('book', t46('without') - .1);
+  ramp('book', 'in', t46('without') - .1, .4, 0, 1, 'eout'); ramp('book', 'strike', t46('chapter') - .1, .35, 0, 1, 'eout'); K.gone('book', t46('ecosystem') + .2);
+  put('eco', 'halo', 'A teal light running out across the whole system: you built all of it.', A.W(40, 40), { size: 1600 }, { a: 0, sc: .2 });
+  key('eco', 'in', 0, 0); show('eco', t46('built') - .05); key('eco', 'in', t46('built') - .05, 0); key('eco', 'in', t46('built') + .3, 1, 'eout'); key('eco', 'in', t46('ecosystem') + .5, 0, 'ein');
+  key('eco', 'at.sc', t46('built') - .05, .2); key('eco', 'at.sc', t46('ecosystem') + .5, 1.3, 'eout'); K.hide('eco', t46('ecosystem') + .51);
   // each tool named and lit on its word (short names, as large as the frame allows)
   const PX = 44, name = (id, text, [u, v], w, n = 0, y = 200) => label(`n-${id}`, text, A.W(u, v), t46(w, n), { px: PX, face: 'strong', color: P_.ink, along: 'stand', y });
   const lit = (id, ch, w, v = 1, n = 0) => ramp(id, ch, t46(w, n) - .05, .35, 0, v);
@@ -74,7 +79,7 @@ export function build(X) {
   lit('cdn', 'glow', 'cdns'); name('cdn', 'CDN', [770, -300], 'cdns', 0, 170);
   lit('embed', 'glow', 'embeddings'); lit('vdb', 'glow', 'vector', .8); name('vec', 'Vectors', [430, 20], 'embeddings', 0, 380);
   lit('lb', 'glow', 'reverse', .8); name('lb', 'Proxy', [-650, 80], 'reverse', 0, 200);
-  ['dock0', 'dock1'].forEach((id, k) => ramp(id, 'glow', t46('docker') + k * .08, .3, 0, 1)); name('dock', 'Docker', [-170, 220], 'docker', 0, 240);
+  ['dock0', 'dock1'].forEach((id, k) => ramp(id, 'glow', t46('docker') + k * .08, .3, 0, 1)); name('dock', 'Docker', [-120, 330], 'docker', 0, 120);
   lit('k8s', 'glow', 'kubernetes'); run('k8s', 'spin', t46('kubernetes'), END, .3); name('k8s', 'Kubernetes', [530, -170], 'kubernetes', 0, 240);
   lit('cloud', 'glow', 'cloud'); name('cloud', 'Cloud', [40, 560], 'cloud', 0, 0);
   ramp('pipe', 'run', t46('c-i'), 1.0, 0, 3, 'linear'); ramp('pipe', 'sign', t46('c-i'), .3, 0, 1); name('pipe', 'CI/CD', [820, 230], 'c-i', 0, 200);
@@ -84,6 +89,8 @@ export function build(X) {
   const LINKS = [[[[-1020, -10], [-930, 40]], 0], [[[-820, 70], [-720, 80]], 0], [[[-570, 70], [-480, 40]], 1], [[[-290, 60], [-180, 50]], 1], [[[-40, 50], [40, 70]], 1], [[[170, 100], [220, 130]], 1], [[[340, 120], [380, 80]], 1], [[[-330, -40], [-230, -130]], 1], [[[-280, -20], [-20, -180]], 1], [[[-260, 0], [160, -170]], 1]];
   LINKS.forEach(([pts, on], k) => { track(`lk${k}`, 'A teal floor track: how a request moves through it all.', A, pts, { w: 18 }); if (on) X.I.find(q => q.id === `lk${k}`).at.y = Y + 1; ramp(`lk${k}`, 'draw', t46('observability') + .1 + k * .06, .45, 0, 1, 'eout'); });
   status('hud-done', '10 → 1,000,000 USERS', t46('observability') + .2, t47('next') - .2, { color: P_.teal, ink: '#f7f3ea' });
+
+  ['api', 'pg', 's3', 'gate', 'q', 'redis', 'cdn', 'vec', 'lb', 'dock', 'k8s', 'cloud', 'pipe', 'obs'].forEach((n, k) => unlabel(`n-${n}`, t47('now') + .1 + k * .1, .3));
 
   // ═════════ scene 47 · do you have that problem yet? (station back) ═════════
   const B = at('back'), road = (z, ortho, pitch = 57) => [B.st[0], 0, B.st[1] + z, 0, pitch, 2200, 20, ortho];

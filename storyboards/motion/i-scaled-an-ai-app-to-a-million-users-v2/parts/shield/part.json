@@ -8,7 +8,7 @@
   "h": {"kind":"number","default":150,"about":"height mm"}
  },
  "channels": {
-  "in": {"kind":"number","default":1,"about":"it comes up, 0 → 1"},
+  "in": {"kind":"number","default":1,"about":"it comes up, 0 → 1","eased":true},
   "glow": {"kind":"number","default":1,"about":"its light, 0 → 1"},
   "hit": {"kind":"number","default":0,"about":"a flash, 0 → 1"}
  },

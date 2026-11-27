@@ -54,6 +54,9 @@ export function build(X) {
   [['Authentication', 'authentication'], ['Authorization', 'authorization'], ['Rate Limiting', 'rate']].forEach(([s, w], k) => { tag(`three${k}`, s, Q(328, 120 + k * 42), t10(w), { px: 26, face: 'strong', color: k === 0 ? P_.tealDeep : P_.ink }); unlabel(`three${k}`, t10('cleanly') + .2 + k * .1, .4); });
   // "who are you?": the gate, WHO? round its arch, its coral wristband on the peg; the teal track through it
   put('gate', 'gate', 'The auth gate: a porcelain arch, WHO? round its top, a coral wristband on its peg.', Q(348, 262), { variant: 'auth', text: 'WHO?' }, { a: 0, sc: 1.05 }); grow('gate', t10('authentication', 1), { sc: 1.05 });
+  X.allow('hidden|lane|gate', 'the lane runs through the gate\'s opening: the arch stands over it by design');
+  X.allow('hidden|ball0|gate', 'the request rolls through the gate\'s opening (a moment inside the arch)');
+  X.allow('hidden|ball1|gate', 'the request rolls through the gate\'s opening (a moment inside the arch)');
   track('lane', 'A wide teal floor track through the gate, its chevrons running.', B, [[232, 300], [522, 152]]); ramp('lane', 'draw', t10('answers') + .2, .8, 0, 1, 'eout'); run('lane', 'flow', t10('answers') + .6, t12('authorization'), .8);
   // "sign in with Oh-Auth, Continue with Google": a sign-in card, Google's logo; "Once verified": a tick
   put('signin', 'uicard', 'A sign-in card: SIGN IN, a Google button.', Q(110, 120), { title: 'SIGN IN', button: 'GOOGLE', w: 112, d: 84 }); key('signin', 'in', 0, 0); ramp('signin', 'in', t10('continue') - .2, .35, 0, 1, 'eout');
@@ -63,7 +66,7 @@ export function build(X) {
   // "a Session Cookie, like a coat-check ticket the server looks up in a database": a ticket; a bead to a small
   // database at the lower right and back
   put('ticket', 'token', 'A session ticket: a flat teal tile printed "session #81".', Q(150, 232), { kind: 'request', text: 'session #81', w: 96, d: 46 }, { a: 0, rot: Math.PI / 4 });
-  key('ticket', 'pop', 0, 0); show('ticket', t10('session')); ramp('ticket', 'pop', t10('session'), .4, 0, 1, 'eout');
+  K.pop('ticket', t10('session'));
   put('pg-s', 'postgres', 'A small database.', Q(565, 262), { r: 38, h: 24, small: false }); key('pg-s', 'rise', 0, 0); ramp('pg-s', 'rise', t10('coat-check'), .6, 0, 1, 'linear');
   tag('l-db', 'database', Q(565, 312), t10('database'));
   bead('look', P_.teal, Q(190, 245), { r: 11 }); send('look', [Q(195, 245), Q(380, 300), Q(540, 270)], t10('looks'), .9);
@@ -74,9 +77,12 @@ export function build(X) {
   tag('l-jwt', 'JSON Web Token', Q(120, 305), t10('json'));
   // scene 11: "a tamper-proof festival wristband signed with a secret stamp": it lights; the seal stamps
   ramp('jwt', 'glow', t11('festival'), .4, 0, .8); ramp('jwt', 'seal', t11('signed') - .1, .5, 0, 1, 'eout'); key('jwt', 'glow', t11('every'), .8); key('jwt', 'glow', t11('every') + .4, .2);
+  // (it comes up large while it is described: "a tamper-proof festival wristband signed with a secret stamp")
+  key('jwt', 'at.sc', 0, 1); key('jwt', 'at.sc', t11('think'), 1); key('jwt', 'at.sc', t11('think') + .5, 1.75, 'bout'); key('jwt', 'at.sc', t11('sends') - .5, 1.75); key('jwt', 'at.sc', t11('sends'), 1, 'eio');
+  key('jwt', 'at.y', 0, 0); key('jwt', 'at.y', t11('think'), 0); key('jwt', 'at.y', t11('think') + .5, 40, 'eout'); key('jwt', 'at.y', t11('sends') - .5, 40); key('jwt', 'at.y', t11('sends'), 0, 'ein');
   // "they flash that wristband": big teal balls roll along the track through the gate; the gate lights; a tick
   const L = (f) => Q(232 + f * 290, 300 - f * 148);
-  ['ball0', 'ball1'].forEach((id, k) => { put(id, 'token', 'A request: a big teal ball.', L(0), { kind: 'bead', color: P_.teal, size: 22 }, { a: 0 }); send(id, [L(.05), L(.5), L(.97)], t11('sends') + k * 1.0, 2.2, { keep: true, ease: 'linear' }); });
+  ['ball0', 'ball1'].forEach((id, k) => { put(id, 'token', 'A request: a big teal ball.', L(0), { kind: 'bead', color: P_.teal, size: 22 }, { a: 0 }); send(id, [L(.05), L(.5), L(.97)], t11('sends') + k * 1.0, 2.2, { ease: 'linear' }); });
   ramp('gate', 'pass', t11('flash'), .3, 0, 1); key('gate', 'pass', t11('flash') + 1.4, 1); key('gate', 'pass', t11('flash') + 1.8, 0);
   put('ok-who', 'status', 'A teal tick: it knows who.', Q(470, 95), { kind: 'ok' }, { sc: .9 }); key('ok-who', 'in', 0, 0); ramp('ok-who', 'in', t11('knows'), .3, 0, 1, 'eout');
   // "without checking the database every time": "no lookup" by the small database
@@ -87,7 +93,7 @@ export function build(X) {
   hop(t12('authorization'), t12('authorization') + 1.1, C.view(1.08)); hold(t12('authorization') + 1.1, t13('and'), C.view(1.08), .95);
   track('laneT', 'The teal lane through the gate: allowed.', C, [[-30, 352], [632, -26]], { w: 46 }); ramp('laneT', 'draw', t12('authorization') + .5, .9, 0, 1, 'eout');
   track('laneC', 'The coral lane: not yours.', C, [[226, 352], [470, 212]], { col: P_.coral, w: 46 }); ramp('laneC', 'draw', t12('authorization') + .7, .7, 0, 1, 'eout');
-  put('laneC2', 'track', 'The coral lane beyond the wall.', C.st, { points: C.rel([[520, 184], [690, 86]]), color: P_.coral, w: 46, head: 0 }); key('laneC2', 'draw', 0, 0); ramp('laneC2', 'draw', t12('delete'), .5, 0, 1, 'eout');
+  put('laneC2', 'track', 'The coral lane beyond the wall.', C.st, { points: C.rel([[520, 184], [640, 115]]), color: P_.coral, w: 46, head: 0 }); key('laneC2', 'draw', 0, 0); ramp('laneC2', 'draw', t12('delete'), .5, 0, 1, 'eout');
   put('gate2', 'gate', 'The gate again: ALLOWED? round its arch.', S(322, 168), { variant: 'auth', text: 'ALLOWED?' }, { a: 0, sc: .82 }); grow('gate2', t12('answers') - .2, { sc: .82 }); key('gate2', 'band', 0, 0);
   // "logged in as Alex": Alex's own photo runs the teal lane, through
   const lt = (f) => S(-30 + f * 662, 352 - f * 378), lc = (f) => S(226 + f * 244, 352 - f * 140);
@@ -115,7 +121,7 @@ export function build(X) {
   key('gate3', 'pill', 0, 0); key('gate3', 'pill', t13('bouncer') - .01, 0); key('gate3', 'pill', t13('bouncer'), 1); key('gate3', 'pill', t13('bouncer') + .5, 2);
   put('server3', 'server', 'API Server.', U(535, 140), { text: 'API Server' }, { a: 0, sc: .55, rot: Math.PI / 2 }); grow('server3', t13('and') + .4, { sc: .55 });
   label('l-ok', 'Allowed', U(548, 192), t13('limiter') + .4, { px: 12, along: 'z', color: P_.tealDeep });
-  track('t-in', 'A short teal arrow from the gate to the server.', D, [[468, 178], [508, 158]], { w: 22 }); ramp('t-in', 'draw', t13('limiter'), .4, 0, 1, 'eout');
+  K.link('t-in', 'gate3', 'server3', { kind: 'track', w: 22, gap0: -40 }); ramp('t-in', 'draw', t13('limiter'), .4, 0, 1, 'eout');
   // "a Rate Limiter: Free accounts get five AI renders per hour": the 5/hr pill lights; a dial beside the gate swings
   key('gate3', 'pill', t13('limiter') - .01, 2); key('gate3', 'pill', t13('limiter'), 3);
   put('gauge', 'gauge', 'The rate limiter\'s dial: 5 an hour.', U(215, 52), { r: 62 }, { a: 0, sc: .7, rot: Math.PI / 4 }); key('gauge', 'level', 0, 0); grow('gauge', t13('limiter') - .1, { sc: .7 }); ramp('gauge', 'level', t13('five'), .9, 0, .82, 'eout');

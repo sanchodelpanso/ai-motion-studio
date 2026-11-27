@@ -20,8 +20,8 @@ export function build(X) {
   label('l-money', '$$$', A.W(-320, -170), t33('real'), { px: 54, face: 'strong', along: 'stand', y: 40, color: P_.tealDeep }); unlabel('l-money', t33('hire'), .4);
   // "you hire three more engineers": three laptops open, a person behind each
   LAP.forEach(([os, w], k) => {
-    put(`lap-${os}`, 'laptop', `A ${os} laptop, its lid open.`, w, { os }, { a: 0, rot: Math.PI / 4 }); key(`lap-${os}`, 'open', 0, 0); show(`lap-${os}`, t33('hire') + k * .2); ramp(`lap-${os}`, 'open', t33('three') + k * .2, .5, 0, 1, 'eout');
-    put(`dev-${os}`, 'crowd', 'An engineer: a little ink figure.', [w[0] - 70, w[1] - 70], { kind: 'people', n: 1, rx: 5, rz: 5, seed: 100 + k, scale: 2.8 }); key(`dev-${os}`, 'count', 0, 0); ramp(`dev-${os}`, 'count', t33('engineers') + k * .15, .3, 0, 1);
+    put(`lap-${os}`, 'laptop', `A ${os} laptop, its lid open.`, w, { os }, { a: 0, rot: Math.PI / 4 }); key(`lap-${os}`, 'open', 0, 0); grow(`lap-${os}`, t33('hire') + k * .2); ramp(`lap-${os}`, 'open', t33('three') + k * .2, .5, 0, 1, 'eout');
+    put(`dev-${os}`, 'crowd', 'An engineer: a little ink figure beside the laptop.', [w[0] - 62, w[1] + 62], { kind: 'people', n: 1, rx: 5, rz: 5, seed: 100 + k, scale: 2.8 }); key(`dev-${os}`, 'count', 0, 0); ramp(`dev-${os}`, 'count', t33('engineers') + k * .15, .3, 0, 1);
   });
   // "Weird... it works on my machine"
   label('l-works', '"works on my machine"', A.W(-300, -280), t33('weird'), { px: 26, along: 'stand', y: 0 });
@@ -30,13 +30,13 @@ export function build(X) {
   label('l-win', 'Windows', A.W(-330, 170), t33('windows'), { px: PX }); ramp('lap-win', 'ok', t33('windows'), .3, 0, 1);
   // "Your production API servers run Ubuntu Linux": the server at the right, Ubuntu
   put('srv', 'server', 'A production API server.', SRV, {}, { a: 0 }); grow('srv', t33('production'));
-  label('l-ubu', 'Ubuntu', A.W(250, 100), t33('ubuntu'), { px: PX }); logo('lg-ubu', 'logo-ubuntu', 'Ubuntu', A.W(90, -150), t33('ubuntu') - .05, t33('every'), { size: 56 });
+  label('l-ubu', 'Ubuntu', A.W(250, 100), t33('ubuntu'), { px: PX }); logo('lg-ubu', 'logo-ubuntu', 'Ubuntu', 'srv', t33('ubuntu') - .05, t33('every'), { size: 56 });
   // "your AI workers need a razor-specific version of image-processing libraries and GPU drivers"
   put('gpu', 'gpu', 'An AI worker: a tall porcelain slab with a chip.', GPU, { n: 1 }); key('gpu', 'count', 0, 0); ramp('gpu', 'count', t33('ai'), .5, 0, 1, 'eout');
   label('l-cuda', 'CUDA 12.4', GPU, t33('drivers'), { px: PX, along: 'stand', y: 220 });
   // "three hours configuring dependencies by hand turns into a minefield": crosses pop in turn
   label('l-3h', '3 hours a server', A.W(60, 150), t33('three', 2), { px: PX, color: P_.coralDeep });
-  [['lap-mac', LAP[0][1]], ['lap-win', LAP[1][1]], ['srv', SRV], ['gpu', GPU]].forEach(([id, w], k) => { coin(`x${k}`, 'fail', [w[0] + 70, w[1] + 70], t33('configuring') + k * .35); if (id.startsWith('lap')) { to(id, 'ok', t33('configuring') + k * .35, 0, .2); ramp(id, 'bad', t33('configuring') + k * .35, .3, 0, 1); } });
+  [['lap-mac', LAP[0][1]], ['lap-win', LAP[1][1]], ['srv', SRV], ['gpu', GPU]].forEach(([id, w], k) => { coin(`x${k}`, 'fail', id.startsWith('lap') ? [w[0] + 70, w[1] + 70] : w, t33('configuring') + k * .35, { y: id === 'srv' ? 95 : id === 'gpu' ? 180 : 0 }); if (!id.startsWith('lap')) K.rel(`x${k}`, { role: 'mark', of: id, on: id }); if (id.startsWith('lap')) { to(id, 'ok', t33('configuring') + k * .35, 0, .2); ramp(id, 'bad', t33('configuring') + k * .35, .3, 0, 1); } });
   ramp('lap-linux', 'bad', t33('minefield') - .3, .3, 0, 1);
   status('hud-mine', 'STATUS · MINEFIELD', t33('minefield'), t34('you') + .7);
 
@@ -61,6 +61,7 @@ export function build(X) {
   SLOT.forEach((w, k) => { put(`box${k}`, 'container', 'A shipping container, the same size as every other.', w, { L: 130 }, { a: 0, y: 26, rot: Math.PI / 2, sc: .9 }); drop(`box${k}`, t34('changed') + k * .3, { y: 26, h: 200 }); });
   // "cranes didn't care what was inside": one lifts off; "every box fit every ship and every truck": onto the truck
   put('truck', 'block', 'A truck: a porcelain block, TRUCK on its side.', TRUCK, { w: 250, h: 34, d: 130, front: 'TRUCK', face: 'strong' }, { a: 0 }); grow('truck', t34('cranes') - .2);
+  K.rel('box2', { on: 'truck' });
   label('l-truck', 'TRUCK', B.W(420, 300), t34('truck'), { px: 26, face: 'strong' });
   const [bx, bz] = SLOT[2], [tx, tz] = TRUCK;
   key('box2', 'at.y', t34('cranes'), 26); key('box2', 'at.y', t34('cranes') + .9, 230, 'eio');
@@ -86,7 +87,7 @@ export function build(X) {
   // "runs on your laptop in Warsaw … server one, server four, and every GPU worker in the cloud": copies land, ticks
   put('lapC', 'laptop', 'A laptop in Warsaw.', LAPC, { os: 'mac' }, { a: 0, rot: Math.PI / 4 }); grow('lapC', t35('laptop') - .3);
   label('l-war', 'laptop · Warsaw', C.W(-430, 350), t35('warsaw'), { px: PX });
-  const RUN = [['cp0', LAPC, t35('laptop'), 70], ['cp1', S1, t35('one', 1), 115], ['cp2', S4, t35('four'), 115], ['cp3', GPC, t35('worker'), 0]];
+  const RUN = [['cp0', [+(LAPC[0] + 95).toFixed(1), +(LAPC[1] - 35).toFixed(1)], t35('laptop'), 0], ['cp1', S1, t35('one', 1), 115], ['cp2', S4, t35('four'), 115], ['cp3', GPC, t35('worker'), 0]];
   put('s1', 'block', 'Server one: a porcelain cube, 1 on its faces.', S1, { w: 110, h: 110, d: 110, front: '1', right: '1', face: 'strong' }, { a: 0 }); grow('s1', t35('server'));
   put('s4', 'block', 'Server four: a porcelain cube, 4 on its faces.', S4, { w: 110, h: 110, d: 110, front: '4', right: '4', face: 'strong' }, { a: 0 }); grow('s4', t35('server', 1));
   put('gpc', 'gpu', 'A GPU worker in the cloud.', GPC, { n: 1 }); key('gpc', 'count', 0, 0); ramp('gpc', 'count', t35('gpu') - .2, .5, 0, 1, 'eout');

@@ -3,7 +3,7 @@
 // sheets' 3 × 3 grid (sheet 3 is the scene pictures' things), with the params it shows there and its name under it.
 const num = (d, about) => ({ kind: 'number', default: d, about });
 const text = (d, about) => ({ kind: 'text', default: d, about });
-const ch = (d, about) => ({ kind: 'number', default: d, about });
+const ch = (d, about, o) => ({ kind: 'number', default: d, about, ...(o?.eased && { eased: true }) });
 export const TYPES = {
   phone: {
     about: 'VibeLens Phone (sheet 01; the experiment picture; the HUD props): a porcelain phone, its screen a print. screen home (VibeLens, a teal and a coral button, a progress bar, a photo), selfie (VibeLens, the portrait, Anime · Pixel · Cyberpunk), error (the screen glows coral, Error), off. stand: on a kickstand, screen to +z (else lying flat, top to -z).',
@@ -28,7 +28,7 @@ export const TYPES = {
   shield: {
     about: 'The 429 shield (sheet 01, the rate limiter; the rate-limit picture): a coral shield standing, face to +z, lit from inside, "429" cut in it. in brings it up, glow its light and halo, hit a flash as something bounces off.',
     size: [120, 150], params: { text: text('429', 'what is cut in it'), w: num(120, 'width mm'), h: num(150, 'height mm') },
-    channels: { in: ch(1, 'it comes up, 0 → 1'), glow: ch(1, 'its light, 0 → 1'), hit: ch(0, 'a flash, 0 → 1') },
+    channels: { in: ch(1, 'it comes up, 0 → 1', { eased: true }), glow: ch(1, 'its light, 0 → 1'), hit: ch(0, 'a flash, 0 → 1') },
     on: [0, 1, 0, { w: 148, h: 182 }, 'Rate Limiter', { sx: 92, sy: 20 }],
   },
   server: {
@@ -136,7 +136,7 @@ export const TYPES = {
   status: {
     about: 'Status marker (sheet 02; the HUD props): a round counter, kind ok (teal, a tick), warn (mustard, !), fail (coral, a cross), alert (small coral, !). in pops it up, flip turns it over, glow lights it.',
     size: [64, 64], params: { kind: { kind: 'choice', default: 'ok', about: 'ok | warn | fail | alert' }, r: num(0, 'radius mm (0: its kind\'s)') },
-    channels: { in: ch(1, 'it pops up, 0 → 1'), flip: ch(1, 'turned face up, 0 → 1'), glow: ch(0, 'lit, 0 → 1') },
+    channels: { in: ch(1, 'it pops up, 0 → 1', { eased: true }), flip: ch(1, 'turned face up, 0 → 1'), glow: ch(0, 'lit, 0 → 1') },
     poses: { ok: { about: 'healthy', params: { kind: 'ok' } }, warn: { about: 'a warning', params: { kind: 'warn' } }, fail: { about: 'a failure', params: { kind: 'fail' } }, alert: { about: 'a small alert', params: { kind: 'alert' } } },
     on: [[1, 2, 2, { kind: 'ok' }, null, { sx: -125, sc: 1.4 }], [1, 2, 2, { kind: 'warn' }, 'Status Markers', { sx: 0, id: 'w', sc: 1.4 }], [1, 2, 2, { kind: 'fail' }, null, { sx: 125, id: 'f', sc: 1.4 }], [2, 2, 2, { kind: 'ok' }, null, { sx: 10, sy: -110, id: 'hud' }], [2, 2, 2, { kind: 'alert' }, null, { sx: -100, sy: 40, id: 'hud2' }]],
   },
@@ -182,7 +182,7 @@ export const TYPES = {
   pill: {
     about: 'A pill (sheet 03\'s Chapter pill; PART 1 OF 3; 10 → 1,000,000 USERS): a porcelain capsule lying on the paper, coloured (teal), its words along it (text). in brings it up, glow lights it.',
     size: [160, 40], params: { text: text('Chapter', 'its words'), color: text('', 'its colour (teal)'), px: num(13, 'capital height mm'), face: text('code', 'code | strong | label'), ink: text('', 'its words\' colour') },
-    channels: { in: ch(1, 'it comes up, 0 → 1'), glow: ch(0, 'lit, 0 → 1') },
+    channels: { in: ch(1, 'it comes up, 0 → 1', { eased: true }), glow: ch(0, 'lit, 0 → 1') },
     on: [[2, 2, 2, { text: 'Chapter', ink: '#2b2622', px: 19 }, 'HUD & Story Props', { sx: -135, sy: -20, rot: Math.PI / 2 }], [3, 0, 1, { text: '10 → 1,000,000 USERS', px: 16, stand: true, tilt: 35.264 }, null, { sx: 0, sy: 60, rot: Math.PI / 4, id: 'u' }]],
   },
   mug: {
@@ -200,7 +200,7 @@ export const TYPES = {
   title: {
     about: 'A title card (the scenes\' header; the sheets\' title): a pale card with a thin dark rim, its title in bold capitals (title) and a line under it (sub). Stands facing +z; tilt leans it back to face a camera looking down. in brings it.',
     size: [320, 70], params: { title: text('THE EXPERIMENT', 'its title'), sub: text('Weekend project to 1M users', 'the line under it'), px: num(22, 'title capital height mm'), tilt: num(0, 'leaning back, degrees') },
-    channels: { in: ch(1, 'it comes in, 0 → 1') },
+    channels: { in: ch(1, 'it comes in, 0 → 1', { eased: true }) },
     on: [3, 0, 1, { tilt: 35.264 }, 'Title card', { sx: 0, sy: -150, rot: Math.PI / 4 }],
   },
   crowd: {
@@ -231,7 +231,7 @@ export const TYPES = {
   uicard: {
     about: 'A screen as a card (the roadmap picture\'s LOGIN PAGE): a porcelain card lying on the paper, its title printed (title), a teal button raised on it (button). in pops it up, press pushes the button, glow lights it.',
     size: [140, 104], params: { title: text('LOGIN PAGE', 'its title'), button: text('SUBMIT', 'its button'), w: num(140, 'width mm'), d: num(104, 'depth mm') },
-    channels: { in: ch(1, 'it pops up, 0 → 1'), press: ch(0, 'the button pressed, 0 → 1'), glow: ch(0, 'lit, 0 → 1') },
+    channels: { in: ch(1, 'it pops up, 0 → 1', { eased: true }), press: ch(0, 'the button pressed, 0 → 1'), glow: ch(0, 'lit, 0 → 1') },
     on: [4, 1, 1, { w: 104, d: 76 }, null, { rot: 0 }],
   },
   tiles: {
@@ -244,12 +244,12 @@ export const TYPES = {
   logotile: {
     about: 'A tool\'s real logo on a tag in its brand colour (comment 14): a rounded cap in the brand\'s colour, the logo printed on its face in one ink, the tool\'s name on the paper under it; standing and floating (stand), or lying (a roadmap keycap). in pops it up, glow lights it, float bobs it.',
     size: [44, 44], params: { logo: text('', 'the logo asset'), name: text('', 'the tool (printed under it with label)'), size: num(44, 'mm across'), color: text('', 'the cap: the brand\'s colour'), mono: num(1, '1: printed in one ink; 0: the logo\'s own colours'), ink: text('', 'the logo\'s ink (cream on a brand colour)'), stand: num(0, '1: standing facing +z, floating'), tilt: num(0, 'degrees leaned back when standing'), lift: num(16, 'mm above the paper when standing'), label: num(0, '1: its name on the paper under it') },
-    channels: { in: ch(1, 'it pops up, 0 → 1'), glow: ch(0, 'lit, 0 → 1'), float: ch(0, 'a standing tag bobs (loops)'), brand: ch(1, 'plain porcelain → its brand colour, 0 → 1') },
+    channels: { in: ch(1, 'it pops up, 0 → 1', { eased: true }), glow: ch(0, 'lit, 0 → 1'), float: ch(0, 'a standing tag bobs (loops)'), brand: ch(1, 'plain porcelain → its brand colour, 0 → 1') },
   },
   photocard: {
     about: 'A photo as a card (the flows\' photo, neon_night.jpg, raw photo tile, the READY portrait): a thin porcelain card, a picture inset in its top (photo, a board picture; else drawn hills and a sun), caption printed under it. stand: standing facing +z, leaned back tilt degrees. in pops it up, glow lights it, blocked turns it coral (refused), noir puts a neon filter on the picture.',
     size: [92, 70], params: { photo: text('', 'the picture asset (none: a drawn landscape)'), caption: text('', 'printed under the picture'), w: num(92, 'mm'), d: num(70, 'mm'), t: num(5, 'thickness mm'), stand: num(0, '1: standing facing +z'), tilt: num(0, 'degrees leaned back when standing'), rim: text('', 'the card round the picture (teal: a request carrying it)') },
-    channels: { in: ch(1, 'it pops up, 0 → 1'), glow: ch(0, 'lit, 0 → 1'), blocked: ch(0, 'refused: coral, 0 → 1'), noir: ch(0, 'the neon filter on the picture, 0 → 1'), badge: ch(0, 'a check badge stamps on its corner (verified), 0 → 1') },
+    channels: { in: ch(1, 'it pops up, 0 → 1', { eased: true }), glow: ch(0, 'lit, 0 → 1'), blocked: ch(0, 'refused: coral, 0 → 1'), noir: ch(0, 'the neon filter on the picture, 0 → 1'), badge: ch(0, 'a check badge stamps on its corner (verified), 0 → 1') },
   },
   wristband: {
     about: 'The JWT wristband (the auth picture): a festival band lying on the paper, teal (color; coral: a forged one), a porcelain tag printed JWT (text) on its front, a silver seal with a tick pressed on the tag. in drops it in, seal stamps the seal, glow lights the band.',
@@ -270,12 +270,12 @@ export const TYPES = {
   table: {
     about: 'A small table (comment 30; Postgres\'s tables): a thin porcelain card, a header row and rows of short mono text and numbers. stand: standing facing +z; top: drawn over everything (an aside). in brings it up, write types its rows, scan runs a teal bar down to the hit row, add slides the last row in, bad turns it coral.',
     size: [300, 190], params: { title: text('', 'its name'), cols: { kind: 'list', default: ['id', 'name', 'value'], about: 'the header\'s cells' }, rows: { kind: 'list', default: [], about: '[[cell…]…]' }, last: { kind: 'list', default: [], about: 'a row that comes in later' }, hit: num(0, 'the row a search stops on'), w: num(300, 'mm'), h: num(190, 'mm'), stand: num(0, '1: standing facing +z'), tilt: num(0, 'degrees leaned back'), top: num(0, '1: drawn over everything') },
-    channels: { in: ch(1, 'it comes up, 0 → 1'), write: ch(1, 'its rows type in, 0 → 1'), scan: ch(0, 'a teal bar runs down to the hit row, 0 → 1'), add: ch(0, 'the last row slides in, 0 → 1'), bad: ch(0, 'the last row turns coral, 0 → 1') },
+    channels: { in: ch(1, 'it comes up, 0 → 1', { eased: true }), write: ch(1, 'its rows type in, 0 → 1'), scan: ch(0, 'a teal bar runs down to the hit row, 0 → 1'), add: ch(0, 'the last row slides in, 0 → 1'), bad: ch(0, 'the last row turns coral, 0 → 1'), lit: ch(0, 'the last row lit teal (a new row written), 0 → 1') },
     on: [3, 2, 2, { title: 'photos', cols: ['id', 'user', 'url'], rows: [['1', 'ana', '/p/1.jpg'], ['2', 'ben', '/p/2.jpg'], ['3', 'cai', '/p/3.jpg']] }, 'Table · Slot', { sx: -90, sy: 0, id: 't', sc: .8 }],
   },
   block: {
     about: 'A porcelain block with words printed on its faces (the big API Server cube with 99% CPU on its top, the DENIED wall, a numbered tag): w × h × d, top / front (+z) / right (+x) words ("/" breaks a line), px (0: fitted), face, color, ink. in grows it up out of the paper, glow warms it, hot turns it coral and glowing, dim greys it.',
     size: [150, 150], params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), r: num(0, 'corner radius mm (0: 14% of the smaller side)'), top: text('', 'words on its top'), front: text('', 'words on its front (+z)'), right: text('', 'words on its right (+x)'), px: num(0, 'letter size mm (0: fitted)'), face: text('code', 'code | strong | label'), color: text('', 'its porcelain'), ink: text('', 'the words\' colour') },
-    channels: { in: ch(1, 'it grows up, 0 → 1'), glow: ch(0, 'warm light, 0 → 1'), hot: ch(0, 'overloaded: coral, glowing, 0 → 1'), dim: ch(0, 'switched off, 0 → 1'), teal: ch(0, 'done, it works: teal, 0 → 1') },
+    channels: { in: ch(1, 'it grows up, 0 → 1', { eased: true }), glow: ch(0, 'warm light, 0 → 1'), hot: ch(0, 'overloaded: coral, glowing, 0 → 1'), dim: ch(0, 'switched off, 0 → 1'), teal: ch(0, 'done, it works: teal, 0 → 1') },
   },
 };

@@ -56,6 +56,8 @@ export const SIZE = {
   // (a pail: its rim 70, its foot 50; a name lies by its middle)
   bucket: () => ({ hx: 64, hz: 64, h: 150, round: true }),
   glasscube: p => ({ hx: n0(p.size, 150) / 2, hz: n0(p.size, 150) / 2, h: n0(p.size, 150) }),
+  // the Kubernetes tower: its base the size, its feet a little wider, the wheel on top at the size's height
+  k8s: p => { const s = n0(p.size, 120); return { hx: s * .62, hz: s * .62, h: s * 1.05 }; },
   gpu: p => { const n = n0(p.n, 3); return { cx: 35 * (n - 1), cz: -20 * (n - 1), hx: 28 + 35 * (n - 1), hz: 50 + 20 * (n - 1), h: 160 }; },
   phone: p => (p.stand ? { cz: 3, hx: 76, hz: 45, h: 292 } : { hx: 75, hz: 150, h: 17 }),
   block: p => ({ hx: n0(p.w, 150) / 2, hz: n0(p.d, 150) / 2, h: n0(p.h, 150) }),
@@ -132,7 +134,44 @@ export function clipsOf(K, L) {
     return { id: `${target}-${channel}-k${++n}`, target, verb: 'keys', channel, keys, start: { at: 0 }, length: L, by: 'hand', moment: 'at-0' };
   });
 }
+/** the parts that ease their own entrance (in 0 → 1 cubic, with an overshoot): their in keys run linearly, so the
+ *  growth spans several frames instead of two (motion review, 2026-11-27) */
+const EASED_IN = new Set(['pill', 'shield', 'table', 'title', 'logotile', 'photocard', 'uicard', 'status', 'block']);
+/** the camera never stands still: a stretch between two keys of the same view creeps closer (about 1% a second, at
+ *  most 3.5% a stretch), the creep carried along a run of the same view; a move lands on its own view. The take's
+ *  first and last views stay exact (they meet the takes before and after): a run that ends the take is approached
+ *  from a little wider instead, so it creeps in onto the exact last view. */
+export const unfreeze = (X) => {
+  if (X.unfrozen) return; X.unfrozen = true;
+  const ck = X.K.get('camera|orbit'); if (!ck?.length) return; ck.sort((a, b) => a[0] - b[0]);
+  if (X.L - ck.at(-1)[0] > .4) ck.push([+X.L.toFixed(3), ck.at(-1)[1]]);
+  const orig = ck.map(q => q[1]), same = (i, j) => orig[i].every((v, k) => Math.abs(v - orig[j][k]) < 1e-6);
+  const creep = (dt) => dt >= .3 ? 1 - Math.min(.035, .009 * dt) : 1, at = (i, f, keep) => { const e = keep ? ck[i][2] : 'linear'; return e ? [ck[i][0], [...orig[i].slice(0, 7), Math.round(orig[i][7] * f)], e] : [ck[i][0], [...orig[i].slice(0, 7), Math.round(orig[i][7] * f)]]; };
+  for (let s0 = 0; s0 < ck.length;) {
+    let e = s0; while (e + 1 < ck.length && same(e + 1, s0)) e++;
+    if (e > s0) {
+      const last = e === ck.length - 1;
+      if (!last) { let d = 1; for (let i = s0 + 1; i <= e; i++) { d *= creep(ck[i][0] - ck[i - 1][0]); if (d !== 1) ck[i] = at(i, d); } }
+      else if (s0 > 0) { let d = 1; for (let i = e - 1; i >= s0; i--) { d *= creep(ck[i + 1][0] - ck[i][0]); if (d !== 1) ck[i] = at(i, 1 / d, i === s0); } }
+    }
+    s0 = e + 1;
+  }
+};
+const polish = (X) => {
+  unfreeze(X);
+  for (const n of X.I) {
+    if (!EASED_IN.has(n.type)) continue;
+    const ks = X.K.get(`${n.id}|in`); if (!ks) continue; ks.sort((a, b) => a[0] - b[0]);
+    for (let i = 1; i < ks.length; i++) {
+      if (ks[i][2] && ks[i][2] !== 'linear' && ks[i][1] !== ks[i - 1][1]) ks[i] = [ks[i][0], ks[i][1], 'linear'];
+      // a rise shorter than 0.4 s grows to 0.4 s when nothing is keyed right after it
+      const rise = ks[i][1] > ks[i - 1][1], dt = ks[i][0] - ks[i - 1][0], next = ks[i + 1]?.[0] ?? Infinity;
+      if (rise && ks[i - 1][1] <= .01 && ks[i][1] >= .99 && dt > 0 && dt < .4 && next - ks[i - 1][0] > .5) ks[i] = [+(ks[i - 1][0] + .4).toFixed(3), ks[i][1], 'linear'];
+    }
+  }
+};
 export const finish = (X, notes) => {
+  polish(X);
   const beats = [...X.BEATS].sort((a, b) => a.t - b.t), focus = beats.map((b, i) => ({ at: [b.t, +(beats[i + 1]?.t ?? X.L).toFixed(3)], ids: b.ids, ...(b.why && { why: b.why }) })).filter(f => f.at[1] > f.at[0]);
   return { scene: X.scenes[0].id, length: X.L, dim: '3d', transition: { kind: 'cut', length: 0 }, instances: X.I, clips: clipsOf(X.K, X.L), span: X.scenes.map(s => s.id), ...(focus.length && { focus }), ...(X.ALLOW.length && { allow: X.ALLOW }), made: { by: 'hand', at: Date.now(), notes } };
 };
@@ -160,7 +199,13 @@ export function kit(X) {
   /** a looping channel run at rate per second from t0 to t1 (flow, walk, busy, spin) */
   const run = (id, ch, t0, t1, rate = 1) => { const v0 = valueAt(id, ch, t0) ?? 0; key(id, ch, t0, v0); key(id, ch, t1, +(v0 + rate * (t1 - t0)).toFixed(3), 'linear'); };
   /** a thing on the paper at [x, z] (its node, hidden until it is brought in unless o.from0) */
-  const put = (id, type, about, [x, z], params = {}, o = {}) => node({ id, type, about, params, ...(o.rel && { rel: o.rel }), ...(o.means && { means: o.means }), at: { x, y: o.y ?? 0, z, rot: o.rot ?? 0, sc: o.sc ?? 1, ...(o.rx != null && { rx: o.rx }), ...(o.rz != null && { rz: o.rz }), a: o.a ?? 1 } });
+  // (a coin's meaning from its kind, the rulebook's symbols: a check coin is a check passed, a cross refused, an alert an
+  // outage; a crowd runs off the frame's edge as the creator's panels draw it)
+  const MEANS = { ok: 'verified', fail: 'refused', alert: 'outage', warn: 'warning' };
+  const put = (id, type, about, [x, z], params = {}, o = {}) => {
+    const means = o.means ?? (type === 'status' ? MEANS[params.kind ?? 'ok'] : undefined), rel = o.rel ?? (type === 'crowd' ? { bleed: true } : undefined);
+    return node({ id, type, about, params, ...(rel && { rel }), ...(means && { means }), at: { x, y: o.y ?? 0, z, rot: o.rot ?? 0, sc: o.sc ?? 1, ...(o.rx != null && { rx: o.rx }), ...(o.rz != null && { rz: o.rz }), a: o.a ?? 1 } });
+  };
   /** it drops in from above at t (falls accelerating, a small bounce) */
   const drop = (id, t, o = {}) => {
     const y = o.y ?? at0(id).y ?? 0, h = o.h ?? 180, d = o.dur ?? .3;
@@ -170,7 +215,7 @@ export function kit(X) {
   /** it grows up from the paper at t (scale from nothing, a slight overshoot) */
   const grow = (id, t, o = {}) => { const s = o.sc ?? at0(id).sc ?? 1, d = o.dur ?? .45; show(id, t); key(id, 'at.sc', 0, .001); key(id, 'at.sc', t, .001); key(id, 'at.sc', t + d * .7, s * 1.06, 'eout'); key(id, 'at.sc', t + d, s, 'eio'); return t + d; };
   /** it shrinks away at t and is gone */
-  const gone = (id, t, o = {}) => { const s = valueAt(id, 'at.sc', t) ?? at0(id).sc ?? 1, d = o.dur ?? .3; key(id, 'at.sc', t, s); key(id, 'at.sc', t + d, .001, 'ein'); hide(id, t + d + .01); return t + d; };
+  const gone = (id, t, o = {}) => { const s = valueAt(id, 'at.sc', t) ?? at0(id).sc ?? 1, d = o.dur ?? .3, w = o.swell === false ? 0 : .08; key(id, 'at.sc', t, s); if (w) key(id, 'at.sc', t + w, s * 1.06, 'eout'); key(id, 'at.sc', t + w + d, .001, 'ein'); hide(id, t + w + d + .01); return t + w + d; };
   /** a word or a few lying on the paper (along: 'x' reads down to the right, 'z' up to the right) or standing to face
    *  the camera ('stand'); typed out from t */
   const label = (id, text, [x, z], t, o = {}) => {
@@ -191,7 +236,7 @@ export function kit(X) {
   /** a thing sent along points [[x, z], …] from t over dur (keys at.x / at.z, eased at the end); o.keep: it stays */
   const send = (id, pts, t, dur, o = {}) => {
     // a first leg pops it up; a later leg (o.pop false) carries it on from where it is
-    if (o.pop !== false) { show(id, t); key(id, 'at.sc', 0, .001); key(id, 'at.sc', t, .001); key(id, 'at.sc', t + .12, o.sc ?? 1, 'eout'); }
+    if (o.pop !== false) { show(id, t); key(id, 'at.sc', 0, .001); key(id, 'at.sc', t, .001); key(id, 'at.sc', t + .22, o.sc ?? 1, 'eout'); }
     const len = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), tot = len.reduce((a, b) => a + b, 0) || 1; let acc = 0;
     key(id, 'at.x', t, pts[0][0]); key(id, 'at.z', t, pts[0][1]);
     for (let i = 1; i < pts.length; i++) { acc += len[i - 1]; const tt = t + dur * acc / tot, e = i === pts.length - 1 ? (o.ease ?? 'eio') : undefined; key(id, 'at.x', tt, pts[i][0], e); key(id, 'at.z', tt, pts[i][1], e); }
@@ -207,6 +252,7 @@ export function kit(X) {
   const status = (id, text, t0, t1, o = {}) => { put(id, 'pill', o.about ?? `The status tag "${text}", held at the top right of the frame.`, [0, 0], { text, px: HUDPX, face: 'label', stand: true, tilt: PITCH, top: 1, color: o.color ?? P_.coralSoft, ...(o.ink && { ink: o.ink }) }, { rot: FACE }); huds.push({ id, text, t0, t1 }); return id; };
   /** key the held things to the camera (call once, after the camera's last key) */
   const settle = () => {
+    unfreeze(X);
     const ck = [...(X.K.get('camera|orbit') ?? [])].sort((a, b) => a[0] - b[0]);
     for (const h of huds) {
       const ts = new Set([h.t0, h.t1]);
@@ -286,7 +332,7 @@ export function kit(X) {
     key(linkId, 'at.a', t, 1); key(linkId, 'at.a', t + .45, .3, 'eio');
     if (o.payload) {
       const pts = linkPts(id), end = send(o.payload, pts, t + .15, o.ride ?? 1.1, { pop: false, keep: true, ease: 'eio' });
-      if (o.into) { const F = foot(o.into); fly(o.payload, [F.c[0], F.y0 + F.h * .6, F.c[1]], end, .4, { h: 40 }); key(o.payload, 'at.sc', end + .25, valueAt(o.payload, 'at.sc', end) ?? 1); key(o.payload, 'at.sc', end + .45, .001, 'ein'); hide(o.payload, end + .46); nudge(o.into, end + .4); }
+      if (o.into) { const F = foot(o.into); fly(o.payload, [F.c[0], F.y0 + F.h * (o.intoY ?? .6), F.c[1]], end, .4, { h: 40, land: false }); key(o.payload, 'at.sc', end + .25, valueAt(o.payload, 'at.sc', end) ?? 1); key(o.payload, 'at.sc', end + .45, .001, 'ein'); hide(o.payload, end + .46); nudge(o.into, end + .4); }
     }
     return t + dur;
   };
@@ -307,7 +353,8 @@ export function kit(X) {
   };
   /** where the k-th of n tags stands behind a piece: an arc above it on screen, o.r mm behind, o.spacing mm apart */
   const behindOf = (of, k, n, o = {}) => {
-    const F = foot(of), R = o.r ?? Math.max(F.hx, F.hz) * F.sc + 70 + F.h * .45, sp = o.spacing ?? 92, u = (k - (n - 1) / 2) * sp, v = -(R + (o.up ?? 0)) + Math.abs(u) * .18;
+    // (behind a tall piece the tags stand clear of its top on screen, with room for the names lying in front of them)
+    const F = foot(of), tall = COS * F.h + SIN * S2 * (F.hx + F.hz) * F.sc + 40, R = o.r ?? Math.max(Math.max(F.hx, F.hz) * F.sc + 70 + F.h * .45, tall), sp = o.spacing ?? 92, u = (k - (n - 1) / 2) * sp, v = -(R + (o.up ?? 0)) + Math.abs(u) * .18;
     return [+(F.c[0] + RIGHT[0] * u + DOWN[0] * v / SIN).toFixed(1), +(F.c[1] + RIGHT[1] * u + DOWN[1] * v / SIN).toFixed(1)];
   };
   /** several tags in an arc behind a piece, each in on its moment: list [[id, asset, name, t], …] */
@@ -357,12 +404,13 @@ export function kit(X) {
     const [x1, y1, z1] = toP.length === 3 ? toP : [toP[0], 0, toP[1]], top = Math.max(y0, y1) + (o.h ?? 60);
     key(id, 'at.x', t, x0); key(id, 'at.x', t + dur, x1, 'eio'); key(id, 'at.z', t, z0); key(id, 'at.z', t + dur, z1, 'eio');
     key(id, 'at.y', t, y0); key(id, 'at.y', t + dur * .5, top, 'eout'); key(id, 'at.y', t + dur, y1, 'ein');
+    if (o.land !== false) { key(id, 'at.y', t + dur + .09, y1 + (o.hop ?? 6), 'eout'); key(id, 'at.y', t + dur + .18, y1, 'ein'); }
     return t + dur;
   };
   /** hovering: a gentle float up and down, 4 mm every 1.8 s */
   const bob = (id, t0, t1, o = {}) => { const y = valueAt(id, 'at.y', t0) ?? at0(id).y ?? 0, a = o.a ?? 4; for (let t = t0, k = 0; t < t1; t += .45, k++) key(id, 'at.y', t, y + [0, a, 0, -a][k % 4] * (k ? 1 : 0), 'eio'); key(id, 'at.y', t1, y, 'eio'); return t1; };
   /** the camera eases in on what is explained: the view of ids, k closer (0.08) */
-  const push = (t0, t1, ids, k = .08, o = {}) => { const v = view(ids, o); hold(t0, t1, [...v.slice(0, 7), Math.round(v[7])], 1 - k); return t1; };
+  const push = (t0, t1, ids, k = .08, o = {}) => { const v = view(ids, o); cam(t0, valueAt('camera', 'orbit', t0)); cam(t1, [...v.slice(0, 7), Math.round(v[7] * (1 - k))], 'eio'); return t1; };
   /** a tap shown on the screen itself (no finger): the button sinks, a ring spreads; what: 'generate' or a filter 1–3 */
   const tap = (id, what, t) => {
     key(id, 'press', 0, 0); key(id, 'press', t, 0); key(id, 'press', t + .08, 1, 'eout'); key(id, 'press', t + .26, 0, 'eio');
@@ -405,7 +453,9 @@ export function kit(X) {
     return id;
   };
 
-  return { has, at0, camera, cam, hold, go, hop, show, hide, ramp, to, run, put, drop, grow, gone, label, unlabel, pill, unpill, send, bead, logo, logos, status, settle, lp,
+  /** what a node is to the others, for the composition measures (it stands on, names, joins …), set after it is put */
+  const rel = (id, r) => { const n = nodeOf(id); n.rel = { ...n.rel, ...r }; return id; };
+  return { has, at0, camera, cam, hold, go, hop, show, hide, ramp, to, run, put, drop, grow, gone, label, unlabel, pill, unpill, send, bead, logo, logos, status, settle, lp, rel,
     foot, edgePoint, name, word, link, runLink, linkPts, reply, slot, fill, verified, refused, healthy, pop, nudge, wave, clear, fly, bob, push, tap, storage, view, aside, cornerOf, behindOf };
 }
 export const HUDPX = 28;
@@ -416,7 +466,9 @@ export const HUDPX = 28;
  */
 export const JOIN = (() => {
   const st = [0, 0], at = [+(st[0] + RIGHT[0] * 0 + DOWN[0] * 40 / SIN).toFixed(1), +(st[1] + RIGHT[1] * 0 + DOWN[1] * 40 / SIN).toFixed(1)];
-  return { phone: { at, rot: .9, sc: 1.2, params: { screen: 'selfie', next: 'home', stand: true, photo: 'vibelens-home-photo' } }, view: iso(st, 250, 10, 640) };
+  // the opening lands on the framing the launch opens with (the phone and where the ten friends will stand), so the two
+  // takes meet on one still view instead of two moves that stop and start at the cut (motion review)
+  const friends = P(st, 225, 180), view = fit(st, [...box(at, 100, 100, 360), ...box(friends, 95, 70, 70)], { pad: .05, top: .13 }).orbit;
+  return { phone: { at, rot: .9, sc: 1.2, params: { screen: 'selfie', next: 'home', stand: true, photo: 'vibelens-home-photo' } }, friends, view };
 })();
-// the look's colours that a take names (the look's P, docs/ai-app-million-users-v2/README.md)
 export const P_ = { ink: '#2b2622', inkSoft: '#6f685c', teal: '#6f948f', tealDeep: '#557973', tealSoft: '#abc4bf', coral: '#e39279', coralDeep: '#c4705a', coralSoft: '#f1bdab', mustard: '#e7b65a', mustardDeep: '#c99536', note: '#f2d68f', clay: '#e6e2d7' };
