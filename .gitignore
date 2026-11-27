@@ -32,3 +32,6 @@ __pycache__/
 # a chat's own folders in a board's folder (tools/chat/project.ts)
 storyboards/motion/*/.studio/
 storyboards/motion/*/.scratch/
+
+# scratch files of sessions working in this checkout
+/.scratch/
