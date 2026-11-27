@@ -13,7 +13,7 @@
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["objects@sheet","open@paper","launch@paper","pirates@paper","queue@paper"]
+  "order": ["objects@sheet","open@paper","launch@paper","pirates@paper","queue@paper","cache@paper","vector@paper","scale@paper"]
  },
  "play": {
   "roadmap-wall": "open@paper",
@@ -34,6 +34,19 @@
   "accept-vs-do": "queue@paper",
   "coffee-shop": "queue@paper",
   "the-ticket": "queue@paper",
-  "workers": "queue@paper"
+  "workers": "queue@paper",
+  "same-question": "cache@paper",
+  "redis": "cache@paper",
+  "cdn": "cache@paper",
+  "sticky-note": "cache@paper",
+  "zero-results": "vector@paper",
+  "meaning-map": "vector@paper",
+  "nearest": "vector@paper",
+  "beside-postgres": "vector@paper",
+  "freezes-again": "scale@paper",
+  "one-box": "scale@paper",
+  "four-copies": "scale@paper",
+  "front-door": "scale@paper",
+  "the-line": "scale@paper"
  }
 }

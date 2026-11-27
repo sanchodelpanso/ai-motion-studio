@@ -43,7 +43,7 @@ export function build(X) {
   for (const id of ['l-gpu', 'l-12', 'l-sync']) unlabel(id, t15('with'));
   gone('ph', t15('with')); sink('gpu', 'count', t15('with')); gone('req', t15('with'));
   key('t-in', 'draw', t15('with'), 1); key('t-in', 'draw', t15('with') + .35, 0, 'ein');
-  put('crowd', 'crowd', 'Fifty people: little ink figures.', A.W(-380, -90), { kind: 'people', n: 60, rx: 150, rz: 150, seed: 41, scale: 1.35 }); key('crowd', 'count', 0, 0); ramp('crowd', 'count', t15('fifty'), .8, 0, 1, 'eout'); run('crowd', 'walk', t15('fifty'), END, .6);
+  put('crowd', 'crowd', 'Fifty people: little ink figures.', A.W(-380, -90), { kind: 'people', n: 60, rx: 150, rz: 150, seed: 41, scale: 1.35 }); key('crowd', 'count', 0, 0); ramp('crowd', 'count', t15('with') - .1, .6, 0, 1, 'eout'); run('crowd', 'walk', t15('fifty'), END, .6);
   label('l-fifty', '50 at once', A.W(-380, 70), t15('people'), { px: PX });
   for (let k = 0; k < 18; k++) { const id = `w${k}`, c = k % 6, r = Math.floor(k / 6); bead(id, P_.mustard, A.W(-200, -90)); send(id, [A.W(-230, -80 + r * 20), A.W(-10 + c * 26 - r * 10, -150 + r * 26)], t15('fifty') + .2 + k * .12, .8, { keep: true }); }
   for (const [k, pts] of [[0, [[-220, -110], [-60, -100], [110, -70]]], [1, [[-210, -40], [-40, -20], [110, -5]]]]) { path(`in${k}`, 'A dashed path from the crowd to the server.', A, pts, { col: P_.inkSoft, bead: P_.mustard, beads: 3 }); flowOn(`in${k}`, t15('fifty') + .3, END, .35); }
@@ -101,9 +101,9 @@ export function build(X) {
   send('job', [B.W(60, 30), B.W(185, 105)], t18('job'), 1.6, { keep: true });
   key('q', 'count', t18('queue') - .1, 9); key('q', 'count', t18('queue') + .3, 10, 'eout'); gone('job', t18('queue') + .2);
   key('q', 'lit', 0, 0); key('q', 'lit', t18('queue') + .3, 0); key('q', 'lit', t18('queue') + .31, 10);
-  label('c1', 'user 402', B.W(420, 40), t18('four-oh-two'), { px: 20, along: 'stand', y: 10, align: 'left' });
-  label('c2', 'Cyberpunk Noir', B.W(420, 40), t18('cyberpunk'), { px: 20, along: 'stand', y: -30, align: 'left' });
-  label('c3', 'photo 99', B.W(420, 40), t18('ninety-nine'), { px: 20, along: 'stand', y: -70, align: 'left' });
+  label('c1', 'user 402', B.W(420, 40), t18('four-oh-two'), { px: 25, along: 'stand', y: 14, align: 'left' });
+  label('c2', 'Cyberpunk Noir', B.W(420, 40), t18('cyberpunk'), { px: 25, along: 'stand', y: -36, align: 'left' });
+  label('c3', 'photo 99', B.W(420, 40), t18('ninety-nine'), { px: 25, along: 'stand', y: -86, align: 'left' });
   // "replies in thirty milliseconds": the ACK track back to the phone; "Got it!"
   track('t-ack', 'A teal floor track back to the phone: 30 ms.', B, [[-170, 70], [-330, 140]]); ramp('t-ack', 'draw', t18('replies'), .5, 0, 1, 'eout');
   label('l-ack', '30ms ACK', B.W(-260, 150), t18('thirty'), { px: PX, color: P_.tealDeep });
@@ -113,7 +113,8 @@ export function build(X) {
   // ═════════ scene 19 · workers and the dam (station workers, panels 03–04) ═════════
   const C = at('workers'), SRV3 = C.W(-250, -10), Q3 = C.W(30, 90), GP = C.W(340, -60), CR = C.W(-560, -40);
   const VC = fit(C.st, [...box(SRV3, 120, 75, 92), ...box(Q3, 110, 45, 70), ...box(GP, 130, 110, 210), ...box(CR, 170, 170, 30), ...ends('GPU Workers', C.W(360, 160), 20), ...ends('Message Queue', C.W(40, 215), 20), C.W(470, -330), ...ends('10,000 uploads', C.W(-560, 140), 20)], { pad: .05 }).orbit;
-  go(t19('behind'), t19('behind') + 1.0, VC); hold(t19('behind') + 1.0, END - .9, VC, .95);
+  const VW = fit(C.st, [...box(Q3, 110, 45, 70), ...box(GP, 130, 110, 210), ...ends('GPU Workers', C.W(360, 160), 20), ...ends('Message Queue', C.W(40, 215), 20), ...box(SRV3, 60, 40, 60)], { pad: .07 }).orbit;
+  go(t19('behind'), t19('behind') + 1.0, VC); hold(t19('behind') + 1.0, t19('chew') - .3, VC, .95); go(t19('chew') - .3, t19('chew') + 1.1, VW); hold(t19('chew') + 1.1, END - .9, VW, .97);
   put('srv3', 'server', 'API Server.', SRV3, {}, { a: 0 }); grow('srv3', t19('behind') + .5); label('l-srv3', 'API Server', C.W(-280, 110), t19('behind') + .8, { px: PX });
   put('q3', 'queue', 'The Message Queue.', Q3, { n: 11 }); key('q3', 'count', 0, 0); ramp('q3', 'count', t19('behind') + .5, .6, 0, 6, 'eout');
   label('l-q3', 'Message Queue', C.W(40, 215), t19('scenes'), { px: PX });

@@ -64,9 +64,9 @@
   {"params":{"text":"Object Storage","px":20,"face":"code","align":"center"},"id":"l-bk","type":"label","about":"\"Object Storage\"","at":{"x":24882.7,"y":0,"z":-25152.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[-92.3,-177.2],[-68.1,-421.8]],"color":"#6f948f","w":24},"id":"t-bk","type":"track","about":"A teal floor track from the server up to object storage.","at":{"x":24748.737341529162,"y":0,"z":-24748.737341529162,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"request","text":"#402","w":62,"d":36},"id":"job","type":"token","about":"A job ticket: a flat teal tile \"#402\".","at":{"x":24671.5,"y":0,"z":-24769.4,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"user 402","px":20,"face":"code","align":"left","stand":true,"tilt":35.264},"id":"c1","type":"label","about":"\"user 402\"","at":{"x":25094.7,"y":10,"z":-24996.7,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Cyberpunk Noir","px":20,"face":"code","align":"left","stand":true,"tilt":35.264},"id":"c2","type":"label","about":"\"Cyberpunk Noir\"","at":{"x":25094.7,"y":-30,"z":-24996.7,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"photo 99","px":20,"face":"code","align":"left","stand":true,"tilt":35.264},"id":"c3","type":"label","about":"\"photo 99\"","at":{"x":25094.7,"y":-70,"z":-24996.7,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"user 402","px":25,"face":"code","align":"left","stand":true,"tilt":35.264},"id":"c1","type":"label","about":"\"user 402\"","at":{"x":25094.7,"y":14,"z":-24996.7,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Cyberpunk Noir","px":25,"face":"code","align":"left","stand":true,"tilt":35.264},"id":"c2","type":"label","about":"\"Cyberpunk Noir\"","at":{"x":25094.7,"y":-36,"z":-24996.7,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"photo 99","px":25,"face":"code","align":"left","stand":true,"tilt":35.264},"id":"c3","type":"label","about":"\"photo 99\"","at":{"x":25094.7,"y":-86,"z":-24996.7,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[-34.4,205.9],[-61.8,404.8]],"color":"#6f948f","w":24},"id":"t-ack","type":"track","about":"A teal floor track back to the phone: 30 ms.","at":{"x":24748.737341529162,"y":0,"z":-24748.737341529162,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"30ms ACK","px":20,"face":"code","color":"#557973","align":"center"},"id":"l-ack","type":"label","about":"\"30ms ACK\"","at":{"x":24748.6,"y":0,"z":-24381.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Got it!","px":26,"face":"strong","color":"#557973","align":"center","stand":true,"tilt":35.264},"id":"l-got","type":"label","about":"\"Got it!\"","at":{"x":24163,"y":0,"z":-24726.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -114,7 +114,7 @@
  "span": ["frozen-screen","the-jam","accept-vs-do","coffee-shop","the-ticket","workers"],
  "made": {
   "by": "hand",
-  "at": 1795800555182,
+  "at": 1795800816035,
   "notes": "Queue: freeze, ticket rail, workers + the dam (ref flow-ch03, plan v2)."
  }
 }
