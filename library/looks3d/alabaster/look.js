@@ -166,8 +166,19 @@ function truck(L) {
  * unlit and never tone-mapped; its glass drawn as glass. `info`: the bake's numbers (light.intensity, vertex.scale);
  * `light`: the light map, once loaded; `o.gain` and `o.tint` ([r, g, b]) grade it toward the concept's whites.
  */
+// a diorama's grade: the light on each surface (what it shows over its own colour) pushed away from full daylight,
+// so shadows deepen and the lit sides stay as they are; a navy trailer stays navy, never black
+function __graded(m, k, pivot, floor) {
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uGradeK = { value: k }; sh.uniforms.uGradeP = { value: pivot }; sh.uniforms.uGradeF = { value: floor };
+    sh.fragmentShader = 'uniform float uGradeK, uGradeP, uGradeF;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  { vec3 base = max(diffuse, vec3(0.02)), L = gl_FragColor.rgb / base; L = max(max(uGradeP + (L - uGradeP) * uGradeK, L * 0.55), vec3(uGradeF)); gl_FragColor.rgb = clamp(base * L, 0.0, 1.0); }');
+  };
+  m.customProgramCacheKey = () => `grade${k}_${pivot}_${floor}`;
+  return m;
+}
 function diorama(model, info, light, o_) {
   o_ = o_ || {};
+  const gk = o_.contrast ?? 1, gp = o_.pivot ?? 1, lf = o_.lightFloor ?? 0, grade = m => gk === 1 && !lf ? m : __graded(m, gk, gp, lf);
   const tint = new THREE.Color().setRGB(...(o_.tint || [1, 1, 1])).multiplyScalar(o_.gain ?? 1);
   if (light) { light.channel = 1; light.flipY = false; light.colorSpace = THREE.SRGBColorSpace; light.needsUpdate = true; }
   model.traverse(o => {
@@ -175,13 +186,45 @@ function diorama(model, info, light, o_) {
     const src = o.material, col = src && src.color ? src.color.clone() : new THREE.Color(1, 1, 1);
     o.castShadow = o.receiveShadow = false;
     if (/glass/i.test((src && src.name) || '') || /glass/i.test(o.name)) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.material = glass(o_.glass || '#C9DAE8', o_.glassOpacity ?? .34); o.renderOrder = 3; return; }
-    if (o.geometry.attributes.color) o.material = new THREE.MeshBasicMaterial({ color: col.multiplyScalar(info.vertex.scale).multiply(tint), vertexColors: true, toneMapped: false });
-    else if (light && o.geometry.attributes.uv1) o.material = new THREE.MeshBasicMaterial({ color: col.multiply(tint), lightMap: light, lightMapIntensity: info.light.intensity, toneMapped: false });
+    if (o.geometry.attributes.color) {
+      // light baked at corners that touch or sit inside other pieces comes out black (stacked boxes, a crane's foot on
+      // the quay): raised to a floor, so a shadow stays a shadow and never a black speck
+      const ca = o.geometry.attributes.color, fl = o_.floor ?? .3;
+      if (fl > 0 && !ca.userData?.floored) { for (let i = 0; i < ca.count; i++) for (let c = 0; c < 3; c++) { const v = ca.getComponent(i, c); if (v < fl) ca.setComponent(i, c, fl + (v - fl) * .25 < fl * .8 ? fl * .8 : fl + (v - fl) * .25); } ca.userData = { ...(ca.userData || {}), floored: true }; ca.needsUpdate = true; }
+      o.material = grade(new THREE.MeshBasicMaterial({ color: col.multiplyScalar(info.vertex.scale).multiply(tint), vertexColors: true, toneMapped: false }));
+    }
+    else if (light && o.geometry.attributes.uv1) o.material = grade(new THREE.MeshBasicMaterial({ color: col.multiply(tint), lightMap: light, lightMapIntensity: info.light.intensity, toneMapped: false }));
     else return;
     src?.dispose?.();
   });
   return model;
 }
+/**
+ * Water for a diorama (a river at a port): navy, a little lighter along the quay, slow fine ripples catching the sky,
+ * its edges away from the quay fading into the plate so it never ends as a cut slab. `box`: its rectangle in the
+ * mesh's own frame [x0, x1, z0, z1]; `quay`: which side the quay is on ('x0' | 'x1' | 'z0' | 'z1').
+ */
+function water(box, quay) {
+  return new THREE.ShaderMaterial({
+    transparent: true, toneMapped: false, depthWrite: false,
+    uniforms: { uBox: { value: new THREE.Vector4(...box) }, uQ: { value: ['x0', 'x1', 'z0', 'z1'].indexOf(quay || 'z1') }, uTime: { value: 0 } },
+    vertexShader: 'varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform vec4 uBox; uniform float uQ, uTime; varying vec3 vP;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }
+void main() {
+  vec2 u = vec2((vP.x - uBox.x) / (uBox.y - uBox.x), (vP.z - uBox.z) / (uBox.w - uBox.z));
+  float q = uQ < 0.5 ? u.x : uQ < 1.5 ? 1.0 - u.x : uQ < 2.5 ? u.y : 1.0 - u.y;   // 0 at the quay, 1 across
+  float along = uQ < 1.5 ? u.y : u.x;
+  vec3 c = mix(vec3(0.11, 0.21, 0.34), vec3(0.035, 0.08, 0.16), smoothstep(0.0, 0.8, q));
+  float r = noise(vec2(along * 60.0, q * 14.0 + uTime * 0.05)) * noise(vec2(along * 23.0 + 3.0, q * 40.0));
+  c += vec3(0.32, 0.42, 0.55) * smoothstep(0.42, 0.62, r) * 0.22;
+  float edge = smoothstep(0.0, 0.16, min(along, 1.0 - along)) * (1.0 - smoothstep(0.62, 1.0, q));
+  gl_FragColor = vec4(c, edge);
+}`,
+  });
+}
+
 /**
  * A white studio plate (the ground round a diorama, a turntable's floor): a fine grid every `cell` units, a heavier one
  * every five, faint contour lines, its rim fading out from 62% of `r`. Its opacity uniform is what a tier fades.

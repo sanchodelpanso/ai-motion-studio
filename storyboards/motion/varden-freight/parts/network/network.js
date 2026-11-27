@@ -2,10 +2,13 @@
 // In km, x east, z south (north is -z), y up; the sea at y 0. The terrain is NOAA's real relief and sea floor, baked to
 // textures by showcases/logistics/v2/terrain.py: the sea a navy plane; the land a plate PLATE km up, its relief
 // exaggerated EX times, cut to the shore by a fine land mask, a pale wall along the shore down to the sea. The carrier's
-// routes glow amber, light running along them (clock); trucks drive them; amber pins stand on the hubs. Routes dim
-// that are not yet open (month) or do not carry the chosen cargo (cargo). D (routes, hubs, the terrain's extent) is
-// written by showcases/logistics/v2/stage.ts. Anchors: each hub (its pin's head).
-const D = /*D*/{"terrain":{"extent":[-1689.178,1511.37,-1168.86,1224.52],"height":[640,479],"hmax":2000},"hubs":{"savannah":{"at":[-457,542.1],"name":"Savannah","open":0,"port":true},"charleston":{"at":[-350.3,463.1],"name":"Charleston","open":0,"port":true},"atlanta":{"at":[-746.8,367.4],"name":"Atlanta","open":0,"port":false},"charlotte":{"at":[-440.1,200.4],"name":"Charlotte","open":0,"port":false},"norfolk":{"at":[-28.4,14.5],"name":"Norfolk","open":2,"port":true},"richmond":{"at":[-127.1,-53.4],"name":"Richmond","open":4,"port":false},"baltimore":{"at":[-48.9,-250.5],"name":"Baltimore","open":6,"port":true},"harrisburg":{"at":[-75.6,-361.8],"name":"Harrisburg","open":6,"port":false},"newark":{"at":[164.5,-410.8],"name":"Newark","open":4,"port":true},"brooklyn":{"at":[178.7,-409.7],"name":"Brooklyn","open":4,"port":false,"marker":false},"boston":{"at":[440.1,-595.6],"name":"Boston","open":8,"port":true}},"routes":[{"id":"sav-clt","pts":[[-457,542.1],[-464.1,545.5],[-426.7,489.8],[-391.2,434.1],[-391.2,400.8],[-447.2,334],[-440.1,267.2],[-440.1,200.4]],"open":0,"cargo":[true,true,false],"trucks":6},{"id":"chs-clt","pts":[[-350.3,463.1],[-353.8,462],[-369,434.1],[-391.2,400.8],[-447.2,334],[-440.1,267.2],[-440.1,200.4]],"open":0,"cargo":[true,false,false],"trucks":4},{"id":"atl-clt","pts":[[-746.8,367.4],[-666.8,311.7],[-569,239.3],[-497.9,217.1],[-440.1,200.4]],"open":0,"cargo":[true,true,false],"trucks":5},{"id":"sav-atl","pts":[[-457,542.1],[-480.1,534.3],[-577.9,489.8],[-678.3,463.1],[-729,400.8],[-746.8,367.4]],"open":0,"cargo":[true,false,false],"trucks":5},{"id":"orf-ric","pts":[[-28.4,14.5],[-35.6,0],[-66.7,-27.8],[-127.1,-53.4]],"open":2,"cargo":[true,true,false],"trucks":3},{"id":"clt-ric","pts":[[-440.1,200.4],[-391.2,155.8],[-337.8,103.5],[-266.7,100.2],[-213.4,77.9],[-160,33.4],[-124.5,-22.3],[-127.1,-53.4]],"open":2,"cargo":[true,true,false],"trucks":5},{"id":"ric-ewr","pts":[[-127.1,-53.4],[-128.9,-61.2],[-128.9,-144.7],[-106.7,-205.9],[-84.5,-228.2],[-57.8,-256],[-22.2,-283.9],[-7.6,-287.8],[35.6,-300.6],[71.1,-328.4],[111.1,-356.2],[142.2,-389.6],[164.5,-410.8]],"open":4,"cargo":[true,true,false],"trucks":8},{"id":"bal-hbg","pts":[[-48.9,-250.5],[-57.8,-256],[-57.8,-300.6],[-75.6,-361.8]],"open":6,"cargo":[false,false,true],"trucks":3},{"id":"hbg-ewr","pts":[[-75.6,-361.8],[-17.8,-389.6],[44.5,-400.8],[93.3,-403],[164.5,-410.8]],"open":6,"cargo":[true,false,true],"trucks":4},{"id":"ewr-bos","pts":[[164.5,-410.8],[177.8,-428.6],[191.1,-428.6],[208.9,-445.3],[248.9,-467.5],[275.6,-478.7],[346.7,-484.2],[391.2,-500.9],[407.2,-536.6],[422.3,-567.7],[440.1,-595.6]],"open":8,"cargo":[true,true,true],"trucks":6}],"stories":[[[-457,542.1],[-464.1,545.5],[-426.7,489.8],[-391.2,434.1],[-391.2,400.8],[-447.2,334],[-440.1,267.2],[-440.1,200.4],[-391.2,155.8],[-337.8,103.5],[-266.7,100.2],[-213.4,77.9],[-160,33.4],[-124.5,-22.3],[-127.1,-53.4],[-128.9,-61.2],[-128.9,-144.7],[-106.7,-205.9],[-84.5,-228.2],[-57.8,-256],[-22.2,-283.9],[-7.6,-287.8],[35.6,-300.6],[71.1,-328.4],[111.1,-356.2],[142.2,-389.6],[164.5,-410.8],[178.7,-409.7]],[[-746.8,367.4],[-666.8,311.7],[-569,239.3],[-497.9,217.1],[-440.1,200.4],[-391.2,155.8],[-337.8,103.5],[-266.7,100.2],[-213.4,77.9],[-160,33.4],[-124.5,-22.3],[-127.1,-53.4],[-128.9,-61.2],[-128.9,-144.7],[-106.7,-205.9],[-84.5,-228.2],[-57.8,-256],[-22.2,-283.9],[-7.6,-287.8],[35.6,-300.6],[71.1,-328.4],[111.1,-356.2],[142.2,-389.6],[164.5,-410.8],[177.8,-428.6],[191.1,-428.6],[208.9,-445.3],[248.9,-467.5],[275.6,-478.7],[346.7,-484.2],[391.2,-500.9],[407.2,-536.6],[422.3,-567.7],[440.1,-595.6]],[[-28.4,14.5],[-35.6,0],[-66.7,-27.8],[-127.1,-53.4],[-128.9,-61.2],[-128.9,-144.7],[-106.7,-205.9],[-84.5,-228.2],[-57.8,-256],[-48.9,-250.5],[-57.8,-256],[-57.8,-300.6],[-75.6,-361.8]]]}/*/D*/;
+// routes glow amber, light running along them (clock); trucks drive them; amber pins stand on the hubs. The month is
+// the season: the light along the routes runs denser and brighter, and more trucks drive, as the month's volume rises
+// (D.season, the year's peak in November); routes dim that do not carry the chosen cargo (cargo). D (routes, hubs, the
+// terrain's extent, the season) is written by showcases/logistics/v2/stage.ts. Anchors: each hub (its pin's head).
+// The other parts wait for the map's terrain before they load their own models (globalThis.__vfReady), so the map
+// comes first on a slow line.
+const D = /*D*/{"terrain":{"extent":[-1689.178,1511.37,-1168.86,1224.52],"height":[640,479],"hmax":2000},"hubs":{"savannah":{"at":[-457,542.1],"name":"Savannah","open":0,"port":true},"charleston":{"at":[-350.3,463.1],"name":"Charleston","open":0,"port":true},"atlanta":{"at":[-746.8,367.4],"name":"Atlanta","open":0,"port":false},"charlotte":{"at":[-440.1,200.4],"name":"Charlotte","open":0,"port":false},"norfolk":{"at":[-28.4,14.5],"name":"Norfolk","open":2,"port":true},"richmond":{"at":[-127.1,-53.4],"name":"Richmond","open":4,"port":false},"baltimore":{"at":[-48.9,-250.5],"name":"Baltimore","open":6,"port":true},"harrisburg":{"at":[-75.6,-361.8],"name":"Harrisburg","open":6,"port":false},"newark":{"at":[164.5,-410.8],"name":"Newark","open":4,"port":true},"brooklyn":{"at":[178.7,-409.7],"name":"Brooklyn","open":4,"port":false,"marker":false},"boston":{"at":[440.1,-595.6],"name":"Boston","open":8,"port":true}},"routes":[{"id":"sav-clt","pts":[[-457,542.1],[-464.1,545.5],[-426.7,489.8],[-391.2,434.1],[-391.2,400.8],[-447.2,334],[-440.1,267.2],[-440.1,200.4]],"open":0,"cargo":[true,true,false],"trucks":6},{"id":"chs-clt","pts":[[-350.3,463.1],[-353.8,462],[-369,434.1],[-391.2,400.8],[-447.2,334],[-440.1,267.2],[-440.1,200.4]],"open":0,"cargo":[true,false,false],"trucks":4},{"id":"atl-clt","pts":[[-746.8,367.4],[-666.8,311.7],[-569,239.3],[-497.9,217.1],[-440.1,200.4]],"open":0,"cargo":[true,true,false],"trucks":5},{"id":"sav-atl","pts":[[-457,542.1],[-480.1,534.3],[-577.9,489.8],[-678.3,463.1],[-729,400.8],[-746.8,367.4]],"open":0,"cargo":[true,false,false],"trucks":5},{"id":"orf-ric","pts":[[-28.4,14.5],[-35.6,0],[-66.7,-27.8],[-127.1,-53.4]],"open":2,"cargo":[true,true,false],"trucks":3},{"id":"clt-ric","pts":[[-440.1,200.4],[-391.2,155.8],[-337.8,103.5],[-266.7,100.2],[-213.4,77.9],[-160,33.4],[-124.5,-22.3],[-127.1,-53.4]],"open":2,"cargo":[true,true,false],"trucks":5},{"id":"ric-ewr","pts":[[-127.1,-53.4],[-128.9,-61.2],[-128.9,-144.7],[-106.7,-205.9],[-84.5,-228.2],[-57.8,-256],[-22.2,-283.9],[-7.6,-287.8],[35.6,-300.6],[71.1,-328.4],[111.1,-356.2],[142.2,-389.6],[164.5,-410.8]],"open":4,"cargo":[true,true,false],"trucks":8},{"id":"bal-hbg","pts":[[-48.9,-250.5],[-57.8,-256],[-57.8,-300.6],[-75.6,-361.8]],"open":6,"cargo":[false,false,true],"trucks":3},{"id":"hbg-ewr","pts":[[-75.6,-361.8],[-17.8,-389.6],[44.5,-400.8],[93.3,-403],[164.5,-410.8]],"open":6,"cargo":[true,false,true],"trucks":4},{"id":"ewr-bos","pts":[[164.5,-410.8],[177.8,-428.6],[191.1,-428.6],[208.9,-445.3],[248.9,-467.5],[275.6,-478.7],[346.7,-484.2],[391.2,-500.9],[407.2,-536.6],[422.3,-567.7],[440.1,-595.6]],"open":8,"cargo":[true,true,true],"trucks":6}],"stories":[[[-457,542.1],[-464.1,545.5],[-426.7,489.8],[-391.2,434.1],[-391.2,400.8],[-447.2,334],[-440.1,267.2],[-440.1,200.4],[-391.2,155.8],[-337.8,103.5],[-266.7,100.2],[-213.4,77.9],[-160,33.4],[-124.5,-22.3],[-127.1,-53.4],[-128.9,-61.2],[-128.9,-144.7],[-106.7,-205.9],[-84.5,-228.2],[-57.8,-256],[-22.2,-283.9],[-7.6,-287.8],[35.6,-300.6],[71.1,-328.4],[111.1,-356.2],[142.2,-389.6],[164.5,-410.8],[178.7,-409.7]],[[-746.8,367.4],[-666.8,311.7],[-569,239.3],[-497.9,217.1],[-440.1,200.4],[-391.2,155.8],[-337.8,103.5],[-266.7,100.2],[-213.4,77.9],[-160,33.4],[-124.5,-22.3],[-127.1,-53.4],[-128.9,-61.2],[-128.9,-144.7],[-106.7,-205.9],[-84.5,-228.2],[-57.8,-256],[-22.2,-283.9],[-7.6,-287.8],[35.6,-300.6],[71.1,-328.4],[111.1,-356.2],[142.2,-389.6],[164.5,-410.8],[177.8,-428.6],[191.1,-428.6],[208.9,-445.3],[248.9,-467.5],[275.6,-478.7],[346.7,-484.2],[391.2,-500.9],[407.2,-536.6],[422.3,-567.7],[440.1,-595.6]],[[-28.4,14.5],[-35.6,0],[-66.7,-27.8],[-127.1,-53.4],[-128.9,-61.2],[-128.9,-144.7],[-106.7,-205.9],[-84.5,-228.2],[-57.8,-256],[-48.9,-250.5],[-57.8,-256],[-57.8,-300.6],[-75.6,-361.8]]],"season":[0.81,0.75,0.87,0.92,0.97,1.01,0.99,1.02,1.05,1.15,1.28,1.19]}/*/D*/;
 const PLATE = 3, EX = 9, LAP = 140;
 // the board's assets (the export rewrites this to its own folder)
 const ASSETS = '/scenes/assets/varden-freight/';
@@ -46,6 +49,7 @@ function build(p, x) {
   sea.position.set(cx, 0, cz); sea.userData.noPick = true; g.add(named(sea, 'sea'));
   seaTex.then(t => { sea.material = baked(t); });
   const S = g.userData.state = { routes: [], trucks: [], ready: false };
+  let ready_; globalThis.__vfReady = new Promise(r => { ready_ = r; });
   // the land, its shore and what stands on it, once the relief has loaded
   MODELS.track(Promise.all([MODELS.texture(ASSETS + 'terrain/land.jpg'), MODELS.texture(ASSETS + 'terrain/mask.png'), MODELS.texture(ASSETS + 'terrain/height.png')]).then(([tl, tm, th]) => {
     const [nw, nh] = D.terrain.height, hp = __pixels(th), hmax = D.terrain.hmax;
@@ -89,10 +93,10 @@ function build(p, x) {
       const thin = route(pts, .8, { spacing: 120, speed: 80, core: .95 });
       thin.userData.info = r; over.add(thin); S.routes.push(thin);
       tier(m, 'far', 1800, 2600); tier(thin, 'near', 1800, 2600);
-      // one truck on the longer routes (the concept shows a handful on the whole map, not a stream)
-      const nt = m.userData.route.len > 300 ? 1 : 0;
+      // a truck on the longer routes, a second one each way in the busy months (the concept shows a handful, not a stream)
+      const nt = m.userData.route.len > 300 ? 2 : m.userData.route.len > 120 ? 1 : 0;
       for (let k = 0; k < nt; k++) {
-        const t = fixed(truck(42), 3420); t.userData.on = { m, at: (r.id.length * .37) % 1, dir: 1 };
+        const t = fixed(truck(58), 3420); t.userData.on = { m, at: ((r.id.length * .37) + k * .5) % 1, dir: k ? -1 : 1, busy: k > 0 || m.userData.route.len < 300 };
         over.add(t); S.trucks.push(t);
       }
     }
@@ -110,12 +114,15 @@ function build(p, x) {
     // the case studies: each path a thicker route, lit as far as its shipment has come; the shipment a truck on a disc
     S.stories = (D.stories || []).map(pts => {
       const m = route(pts.map(([px_, pz_]) => [px_, surf(px_, pz_) + 2.2, pz_]), 1.9, { spacing: 110, speed: 110, core: 1.2 });
+      // the way still to go: a quiet amber (not grey), so the whole journey reads from its first stop
+      m.userData.route.mat.uniforms.uOff.value = new THREE.Color('#D49A4A');
       m.visible = false; over.add(m); return m;
     });
     S.ship = new THREE.Group();
     const st = truck(64), sh = halo(22); sh.position.y = -.4; S.ship.add(sh, st); S.ship.visible = false; over.add(fixed(S.ship, 3420));
     anchors.ship = [0, 0, 0];
     S.ready = true;
+    ready_();
   }));
   return g;
 }
@@ -127,7 +134,9 @@ function update(g, p, ch, x) {
   // a lane not open that month or not carrying the cargo: a thin grey at 45%, out of the glow
   // a case study shown: its path lit to where its shipment is, the network's other lanes grey
   const story = Math.round((ch.story ?? 0) * 3), u = Math.max(0, Math.min(1, ch.ship ?? 0));
-  const lit_ = (m) => { const r = m.userData.info; return !story && r.open <= month && (cargo === 0 || r.cargo[cargo - 1]); };
+  const lit_ = (m) => { const r = m.userData.info; return !story && (cargo === 0 || r.cargo[cargo - 1]); };
+  // the month's volume against the year's mean: the light along the routes denser and brighter in the busy months
+  const vol = (D.season || [])[month] ?? 1;
   (S.stories || []).forEach((m, i) => { const on = story === i + 1; m.visible = on; if (on) { const un = m.userData.route.mat.uniforms; un.uTime.value = tm; un.uCut.value = Math.max(.002, u); } });
   if (S.ship) {
     S.ship.visible = !!story && !!S.stories[story - 1];
@@ -139,6 +148,8 @@ function update(g, p, ch, x) {
   }
   for (const m of S.routes) {
     const on = lit_(m), u = m.userData.route.mat.uniforms; u.uTime.value = tm; u.uDim.value = on ? 0 : 1;
+    m.userData.sp0 ??= u.uSpacing.value; u.uSpacing.value = m.userData.sp0 / Math.pow(vol, 2.2);
+    m.userData.b0 ??= u.uBase.value.clone(); u.uBase.value.copy(m.userData.b0).multiplyScalar(.82 + .2 * vol);
     if (on) m.layers.enable(GLOW); else m.layers.disable(GLOW);
   }
   // a hub with no lane lit: its marker slate at 60%, no disc
@@ -149,7 +160,7 @@ function update(g, p, ch, x) {
   }
   const v = new THREE.Vector3(), tng = new THREE.Vector3();
   for (const t of S.trucks) {
-    const o = t.userData.on, r = o.m.userData.info, on = !story && r.open <= month && (cargo === 0 || r.cargo[cargo - 1]);
+    const o = t.userData.on, r = o.m.userData.info, on = !story && (cargo === 0 || r.cargo[cargo - 1]) && (!o.busy || vol > .97);
     t.visible = on;
     if (!on) continue;
     // 26 km a second of the round, a whole number of laps a round so the round closes

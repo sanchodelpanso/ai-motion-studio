@@ -105,9 +105,16 @@ export class LessonPlayer extends HTMLElement {
   private flight: { start: number; dur: number; at(s: number): import('../mg/types.ts').View3D; up3d?: [number, number, number] } | null = null;
   private later = 0;
   /** The atlas chrome's turntable: the angle it is turned to (degrees), a drag or an eased turn under way, the view it turns, when it was last touched. */
-  private orbit: { yaw: number; drag: { x0: number; yaw0: number } | null; ease: { from: number; to: number; start: number } | null; base: import('../mg/types.ts').View3D | null; still: number; sway?: number; phase?: number } = { yaw: 0, drag: null, ease: null, base: null, still: 0 };
+  private orbit: Look = freshLook();
+  /** The card takes its page's shape (Lesson.fill): its size now, and whether it is the narrow (phone) layout. */
+  private card: [number, number] | null = null;
+  private narrow = false;
+  /** A step change made by the address (Back, Forward): not written to it again. */
+  private fromHistory = false;
   /** A channel held while a callout is hovered (the atlas chrome's), let go to 0. */
   private hoverCh: [string, string, number] | null = null;
+  /** The whole picture has been seen once (the loading screen is gone). */
+  private shownOnce = false;
   /** The atlas chrome's guided tour: the stop it is at, since when (or how far in when paused). */
   private tourRun: { i: number; t0: number; el: number; paused: boolean; timer: number; spotT: number } | null = null;
 
@@ -234,6 +241,8 @@ export class LessonPlayer extends HTMLElement {
       return;
     }
     const resize = new ResizeObserver(() => this.fit()); resize.observe(this);
+    window.addEventListener('popstate', this.onPop); document.addEventListener('keydown', this.onKey);
+    this.observers.push({ disconnect: () => { window.removeEventListener('popstate', this.onPop); document.removeEventListener('keydown', this.onKey); } });
     const io = new IntersectionObserver(es => {
       const on = es[es.length - 1].isIntersecting, was = this.onScreen;
       this.onScreen = on;
@@ -316,9 +325,11 @@ export class LessonPlayer extends HTMLElement {
   private show(index: number, dir: number, restoring: boolean) {
     const L = this.lesson!, step = L.steps[index];
     this.state.step = step.id;
-    this.orbit = { yaw: 0, drag: null, ease: null, base: null, still: performance.now() };
+    this.orbit = freshLook();
+    // a form left open belongs to the view it was opened from
+    this.ui?.atlas?.closeQuote();
     if (this.hoverCh) this.hoverCh = [this.hoverCh[0], this.hoverCh[1], 0];
-    this.writeUrl();
+    this.writeUrl(!restoring && !this.fromHistory);
     clearTimeout(this.holdTimer); clearTimeout(this.findTimer);
     this.voice?.stop();
     this.talkDue = true;
@@ -487,7 +498,7 @@ export class LessonPlayer extends HTMLElement {
     // a detent's small spring; a thing carried across, eased over its own time
     this.springs.set(name, { from, to, start: performance.now(), dur: less ? 120 : k.ms ?? 180, ease: less ? EASE_OUT : k.ms ? EASE_IO : SPRING });
     this.ui?.setKnob(name, index);
-    this.writeUrl();
+    this.writeUrl(false);
     if (source === 'input') {
       this.touch();
       this.sound.clicks(Math.abs(index - prev));
@@ -711,6 +722,13 @@ export class LessonPlayer extends HTMLElement {
   }
   /** A wheel over the part a knob drives turns the knob a stop at a time; anywhere else the page scrolls as usual. */
   private wheelView(x: number, y: number, dy: number): boolean {
+    const zr = this.step().look?.zoom ?? this.step().orbit?.zoom;
+    if (zr && this.explore && !this.flight) {
+      const O = this.orbit;
+      O.zoom = Math.max(zr[0], Math.min(zr[1], O.zoom * Math.exp(dy * .0012)));
+      O.still = performance.now(); this.touch(); this.invalidate();
+      return true;
+    }
     const step = this.step(), name = step.ring?.knob ?? step.controls?.[0], k = name ? this.lesson!.knobs[name] : null;
     const node = step.ring?.on ?? k?.drives[0].split('.')[0];
     if (!name || !k || !node || !this.stage?.pick(node, x, y)) return false;
@@ -726,10 +744,22 @@ export class LessonPlayer extends HTMLElement {
   private fit() {
     const w = this.clientWidth;
     if (!w || !this.ui) return;
+    if (this.lesson?.fill && (this.lesson.chrome === 'atlas' || this.lesson.chrome === 'immersive')) {
+      // the card's height the lesson's (600), its width as the place is shaped; a tall narrow place: a narrow card
+      const base = this.lesson.viewport?.[1] ?? 600, hh = this.clientHeight > 80 ? this.clientHeight : 0;
+      if (!hh) this.style.height = `${Math.round(w * base / (this.lesson.viewport?.[0] ?? 960))}px`;
+      const a = w / (hh || w * base / (this.lesson.viewport?.[0] ?? 960)), narrow = a < .9;
+      const W = narrow ? 440 : Math.round(Math.max(760, Math.min(1700, base * a))), H = Math.round(W / a);
+      if (!this.card || this.card[0] !== W || this.card[1] !== H) {
+        this.card = [W, H]; this.narrow = narrow;
+        this.ui.resize(W, H, narrow); this.stage?.resize(W, H);
+        this.compareDue = true;
+      }
+    }
     const s = w / STAGE.w;
     this.ui.setScale(s);
     if (!this.stage) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1), cw = Math.min(2400, Math.round(STAGE.view.w * s * dpr)), ch = Math.round(cw * STAGE.view.h / STAGE.view.w), c = this.ui.canvas;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), cw = Math.min(2600, Math.round(STAGE.view.w * s * dpr)), ch = Math.round(cw * STAGE.view.h / STAGE.view.w), c = this.ui.canvas;
     if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; this.stage.renderer.renderer.setSize(cw, ch, false); this.compareDue = true; this.invalidate(); }
   }
 
@@ -766,15 +796,15 @@ export class LessonPlayer extends HTMLElement {
       else { view = { view3d: this.flight.at(EASE_IO(Math.max(0, k))), up3d: this.flight.up3d }; busy = true; }
     }
     // the atlas chrome's turntable: the step's view turned round its point (dragged, eased to a preset, slowly while idle)
-    const ob = this.step().orbit;
-    if (ob && !this.flight && this.t === this.target) {
+    const ob = this.step().orbit, lk = this.step().look;
+    if ((ob || lk) && !this.flight && this.t === this.target) {
       const O = this.orbit;
       if (O.ease) { const k = Math.min(1, (now - O.ease.start) / 900); O.yaw = O.ease.from + (O.ease.to - O.ease.from) * EASE_IO(k); if (k >= 1) O.ease = null; busy = true; }
-      else if (!O.drag && ob.idle && now - O.still > 3500 && !this.reduced()) { O.phase = (O.phase ?? 0) + dt; O.yaw = (O.sway ?? 0) + ob.idle * Math.sin(O.phase * .32); busy = true; }
+      else if (ob && !O.drag && ob.idle && now - O.still > 3500 && !this.reduced()) { O.phase = (O.phase ?? 0) + dt; O.yaw = (O.sway ?? 0) + ob.idle * Math.sin(O.phase * .32); busy = true; }
       O.base ??= this.stage.viewAt(this.step().at)?.view3d ?? null;
-      if (O.base && O.yaw) view = { view3d: turned(O.base, ob.pivot, O.yaw) };
+      if (O.base && (O.yaw || O.zoom !== 1 || O.pan[0] || O.pan[1])) view = { view3d: this.looked(O.base) };
     }
-    this.stage.draw(this.t, owned, view);
+    this.stage.draw(this.t, owned, view, this.narrow ? v => this.narrowView(v) : undefined);
     this.stats.frames++;
     const ui = this.ui!, resting = this.t === this.target && !this.flight, anchor = (on: string, name: string) => this.stage!.anchor(on, name);
     // (while the camera flies, a step's pins wait for it to land: the things they name are still far off)
@@ -791,7 +821,15 @@ export class LessonPlayer extends HTMLElement {
     cam?.frame(ui.canvas, resting, anchor);
     ui.talk?.frame(anchor);
     ui.ed?.frame(anchor);
-    ui.atlas?.frame(anchor, !!this.flight, STAGE.view.w, STAGE.view.h);
+    ui.atlas?.frame(anchor, !!this.flight, STAGE.view.w, STAGE.view.h, Math.abs(this.orbit.yaw) > .5 || this.orbit.zoom !== 1);
+    // what is still loading: the whole picture's first time (the map's terrain), then a step's own model
+    if (ui.atlas) {
+      const first = this.stage.loaded('terrain/');
+      ui.atlas.loading(this.shownOnce ? null : first);
+      if (first >= 1 && !this.shownOnce) { this.shownOnce = true; }
+      const needs = this.step().needs, k = needs ? this.stage.loaded(needs) : 1;
+      ui.atlas.note(needs && k < 1 && !this.flight ? `Loading ${this.step().title}… ${Math.round(k * 100)}%` : null);
+    }
     // the step's speech once the camera has arrived (its bubbles placed by where things now are)
     if (resting && this.talkDue) { this.talkDue = false; ui.talk?.begin(); ui.games?.begin(); ui.ed?.begin(); this.sayFindWord(); if (cam && this.step().viewfinder) { this.sound.beep(); cam.focusLock(); } }
     if (this.dissolving) { this.dissolving = false; ui.thaw(); }
@@ -858,7 +896,7 @@ export class LessonPlayer extends HTMLElement {
     }
     if (x < 0) return null;
     if (this.ui?.ed?.over(x, y)) return 'tap';
-    if (step.orbit) return 'grab';
+    if (step.orbit || step.look) return 'grab';
     if (step.ring && this.stage.pick(step.ring.on, x, y)) return 'grab';
     // what a click does something to: a thing to find, a piece that moves a thing, a pin's pieces
     const g = step.goal;
@@ -870,7 +908,7 @@ export class LessonPlayer extends HTMLElement {
 
   /** A press on a step's ring takes hold of it: turning round its axis turns its knob a stop each `deg`. */
   private grabRing(x: number, y: number): boolean {
-    if (this.step().orbit && this.stage && !this.flight) { this.orbit.drag = { x0: x, yaw0: this.orbit.yaw }; this.orbit.ease = null; this.orbit.still = performance.now(); this.touch(); return true; }
+    if ((this.step().orbit || this.step().look) && this.stage && !this.flight) { this.orbit.drag = { x0: x, y0: y, yaw0: this.orbit.yaw, pan0: [...this.orbit.pan] }; this.orbit.ease = null; this.orbit.still = performance.now(); this.touch(); return true; }
     const r = this.step().ring, st = this.stage;
     if (!r || !st || !st.pick(r.on, x, y)) return false;
     const c = st.anchor(r.on, r.axis);
@@ -881,7 +919,21 @@ export class LessonPlayer extends HTMLElement {
     return true;
   }
   private turnRing(x: number, y: number) {
-    if (this.orbit.drag) { this.orbit.yaw = this.orbit.drag.yaw0 - (x - this.orbit.drag.x0) * .45; this.orbit.still = performance.now(); this.invalidate(); return; }
+    if (this.orbit.drag) {
+      const O = this.orbit, D = O.drag!, lk = this.step().look;
+      if (lk?.pan && O.base) {
+        // the ground follows the hand: across along the camera's right, up the picture along the ground away from it
+        const b = O.base, dx = b[0] - b[3], dy = b[1] - b[4], dz = b[2] - b[5], d = Math.hypot(dx, dy, dz) * O.zoom, a = Math.atan2(dx, dz), pitch = Math.asin(Math.max(.2, Math.min(1, dy / (Math.hypot(dx, dy, dz) || 1))));
+        const per = 2 * d * Math.tan(b[6] * Math.PI / 360) / STAGE.view.h, mx = (x - D.x0) * per, my = (y - D.y0) * per / Math.sin(pitch);
+        let px = D.pan0[0] - Math.cos(a) * mx - Math.sin(a) * my, pz = D.pan0[1] + Math.sin(a) * mx - Math.cos(a) * my;
+        const m = Math.hypot(px, pz); if (m > lk.pan) { px *= lk.pan / m; pz *= lk.pan / m; }
+        O.pan = [px, pz];
+      } else if (this.step().orbit || lk?.turn) {
+        O.yaw = D.yaw0 - (x - D.x0) * .45;
+        if (lk?.turn && !this.step().orbit) O.yaw = Math.max(-lk.turn, Math.min(lk.turn, O.yaw));
+      }
+      O.still = performance.now(); this.invalidate(); return;
+    }
     const g = this.ring, r = this.step().ring;
     if (!g || !r) return;
     const a = Math.atan2(y - g.cy, x - g.cx);
@@ -978,13 +1030,43 @@ export class LessonPlayer extends HTMLElement {
     return { t: this.t, target: this.target, state: this.state, stats: this.stats, sound: { ...this.sound.played, state: this.sound.state }, voice: { ...this.voice?.played, now: this.voice?.playing ?? null }, shown: { ...this.shown }, playing: [...this.playing.keys()], timeEvaluate: (n: number) => this.stage?.timeEvaluate(n) ?? -1, contextLost: () => this.stage?.renderer.renderer.getContext().isContextLost() ?? null };
   }
 
+  /** The step's view as the visitor has turned, zoomed and panned it (round the turntable's point, else what it looks at). */
+  private looked(base: import('../mg/types.ts').View3D): import('../mg/types.ts').View3D {
+    const O = this.orbit, ob = this.step().orbit, p: [number, number, number] = ob?.pivot ?? [base[3], base[4], base[5]];
+    let v = O.yaw ? turned(base, p, O.yaw) : base;
+    const k = O.zoom * (1 + (ob?.dolly ?? 0) * Math.abs(Math.sin(O.yaw * Math.PI / 180)));
+    if (k !== 1) v = scaledAbout(v, p, k);
+    if (O.pan[0] || O.pan[1]) v = [v[0] + O.pan[0], v[1], v[2] + O.pan[1], v[3] + O.pan[0], v[4], v[5] + O.pan[1], v[6], v[7]] as import('../mg/types.ts').View3D;
+    return v;
+  }
+  /**
+   * A narrow card's view (a phone): stood back until it shows about as much across as the wide card does; with a drawer
+   * (now a sheet at the foot) the subject brought back to the middle across and up into the top half.
+   */
+  private narrowView(v: import('../mg/types.ts').View3D): import('../mg/types.ts').View3D {
+    const a = STAGE.view.w / STAGE.view.h, step = this.step(), sheet = !!(step.dossier || step.track);
+    const ex = v[0] - v[3], ey = v[1] - v[4], ez = v[2] - v[5], d = Math.hypot(ex, ey, ez) || 1, yaw = Math.atan2(ex, ez), pitch = Math.asin(Math.max(.15, Math.min(1, ey / d)));
+    const half = Math.tan(v[6] * Math.PI / 360), k = Math.max(1, (sheet ? 1.15 : .92) / a);
+    let T: [number, number, number] = [v[3], v[4], v[5]];
+    if (sheet) {
+      // the wide card's shift of its aim to the right (the drawer's share of its width) taken back
+      const s = .145 * 2 * d * half * 1.6;
+      T = [T[0] - Math.cos(yaw) * s, T[1], T[2] + Math.sin(yaw) * s];
+      // the aim brought toward the camera along the ground: the subject sits higher, above the sheet
+      const up = .24 * 2 * d * k * half / Math.sin(pitch);
+      T = [T[0] + Math.sin(yaw) * up, T[1], T[2] + Math.cos(yaw) * up];
+    }
+    return [T[0] + ex * k, T[1] + ey * k, T[2] + ez * k, T[0], T[1], T[2], v[6], v[7]] as import('../mg/types.ts').View3D;
+  }
+
   // ---- the atlas chrome: calls to action, the quote form's context, the turntable, the tour, the address
 
   /** A button pressed: the atlas chrome opens its tour, its quote form or its spec sheet's; every press is an event. */
   private cta(id: string, detail: Record<string, unknown> = {}) {
     const atlas = this.ui?.atlas;
     if (atlas) {
-      if (id === 'tour' && this.lesson?.tour?.length) this.tourStart();
+      if (id.startsWith('go:')) { const i = this.lesson!.steps.findIndex(s => s.id === id.slice(3)); if (i >= 0) { this.tourStop(); this.go(i, true); } }
+      else if (id === 'tour' && this.lesson?.tour?.length) this.tourStart();
       else if (/^(quote|book|contact|schedule)/.test(id)) { this.tourStop(); atlas.quote(this.contextNow()); }
       else if (/^spec/.test(id) && id !== 'spec-sheet') atlas.quote(this.contextNow(), 'spec');
     }
@@ -1011,6 +1093,7 @@ export class LessonPlayer extends HTMLElement {
   private tourStart() {
     if (!this.lesson?.tour?.length || !this.ui?.atlas) return;
     this.tourStop();
+    this.ui?.atlas?.closeQuote();
     this.tourRun = { i: -1, t0: 0, el: 0, paused: false, timer: window.setInterval(() => this.tourTick(), 120), spotT: 0 };
     this.tourNext();
   }
@@ -1039,7 +1122,7 @@ export class LessonPlayer extends HTMLElement {
     const tr = this.tourRun, T = this.lesson?.tour;
     if (!tr || !T || tr.i < 0) return;
     const it = T[tr.i], el = tr.paused ? tr.el : performance.now() - tr.t0;
-    this.ui?.atlas?.tourShow({ i: tr.i, n: T.length, title: it.title ?? this.lesson!.steps.find(s => s.id === it.step)?.title ?? '', paused: tr.paused, k: Math.min(1, el / (it.hold * 1000)) });
+    this.ui?.atlas?.tourShow({ i: tr.i, n: T.length, title: it.title ?? this.lesson!.steps.find(s => s.id === it.step)?.title ?? '', text: it.text, paused: tr.paused, k: Math.min(1, el / (it.hold * 1000)) });
   }
   private tourCmd(cmd: 'pause' | 'resume' | 'stop') {
     const tr = this.tourRun;
@@ -1057,7 +1140,7 @@ export class LessonPlayer extends HTMLElement {
     this.ui?.atlas?.tourShow(null);
   }
   /** Where the visitor is, in the address (url-state): the step, and each knob away from its start (a link a sales rep can send). */
-  private writeUrl() {
+  private writeUrl(push = false) {
     if (!this.hasAttribute('url-state') || !this.lesson || !this.explore || !this.state) return;
     const q = new URLSearchParams(location.search);
     q.set('step', this.state.step);
@@ -1065,7 +1148,26 @@ export class LessonPlayer extends HTMLElement {
       const i = this.state.knobs[n] ?? 0, d = Math.max(0, k.stops.indexOf(k.start ?? k.stops[0]));
       if (i !== d) q.set(n, k.stops[i]); else q.delete(n);
     }
-    try { history.replaceState(history.state, '', `${location.pathname}?${q}${location.hash}`); } catch { /* a sandboxed page */ }
+    const url = `${location.pathname}?${q}${location.hash}`;
+    try { if (push && new URLSearchParams(location.search).get('step') !== this.state.step) history.pushState({ lessonStep: this.state.step }, '', url); else history.replaceState(history.state, '', url); } catch { /* a sandboxed page */ }
+  }
+  /** Back or Forward: the view the address now names, flown to. */
+  private onPop = () => {
+    if (!this.lesson || !this.hasAttribute('url-state')) return;
+    const q = new URLSearchParams(location.search), id = q.get('step') ?? this.lesson.home ?? this.lesson.steps[0].id;
+    const knobs: Record<string, string> = {};
+    for (const [n, k] of Object.entries(this.lesson.knobs)) knobs[n] = q.get(n) ?? k.start ?? k.stops[0];
+    this.tourStop();
+    this.fromHistory = true;
+    try { this.jump(id, knobs); } finally { this.fromHistory = false; }
+  };
+  /** Escape with nothing focused in the piece (a form just closed took the focus with it): as if pressed inside it. */
+  private onKey = (e: KeyboardEvent) => {
+    if (e.key !== 'Escape' || !this.ui?.atlas || !this.explore) return;
+    const a = document.activeElement;
+    if (a && a !== document.body && a !== document.documentElement) return;
+    this.ui.hideTip();
+    if (!this.ui.atlas.escape()) { const i = this.homeIndex(); if (i !== this.index()) { this.tourStop(); this.go(i, true); } }
   }
 
   private dispose() {
@@ -1077,6 +1179,14 @@ export class LessonPlayer extends HTMLElement {
     this.ui?.talk?.dispose(); this.voice?.dispose();
     this.stage?.dispose(); this.sound.dispose();
   }
+}
+
+/** The free look of a step: turned (degrees), zoomed (a part of the distance), panned (km on the ground), a drag under way. */
+interface Look { yaw: number; zoom: number; pan: [number, number]; drag: { x0: number; y0: number; yaw0: number; pan0: [number, number] } | null; ease: { from: number; to: number; start: number } | null; base: import('../mg/types.ts').View3D | null; still: number; sway?: number; phase?: number }
+const freshLook = (): Look => ({ yaw: 0, zoom: 1, pan: [0, 0], drag: null, ease: null, base: null, still: performance.now() });
+/** A view scaled round a point: eye and aim both (what is at the point stays where it is on the picture). */
+function scaledAbout(v: import('../mg/types.ts').View3D, p: [number, number, number], k: number): import('../mg/types.ts').View3D {
+  return [p[0] + (v[0] - p[0]) * k, p[1] + (v[1] - p[1]) * k, p[2] + (v[2] - p[2]) * k, p[0] + (v[3] - p[0]) * k, p[1] + (v[4] - p[1]) * k, p[2] + (v[5] - p[2]) * k, v[6], v[7]] as import('../mg/types.ts').View3D;
 }
 
 /** A view turned round the upright line through a point (degrees: a turntable's): its eye and what it looks at both. */

@@ -1,3 +1,0 @@
-{"id":"cam-cs-pharma-5","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[263.73,4,-435.54,14,50,1250,20,0]],[1,[539.33,4,-620.34,14,50,1250,20,0],"eio"]],"start":{"at":42.4},"length":4.2,"by":"hand"}
-{"id":"story-cs-pharma-5","target":"network","verb":"keys","channel":"story","keys":[[0,0.6666666666666666],[1,0.6666666666666666]],"start":{"at":42.401},"length":4.2,"by":"hand"}
-{"id":"ship-cs-pharma-5","target":"network","verb":"keys","channel":"ship","keys":[[0,0.7820499999999999],[0.12,0.7820499999999999],[1,1,"eio"]],"start":{"at":42.401},"length":4.2,"by":"hand"}

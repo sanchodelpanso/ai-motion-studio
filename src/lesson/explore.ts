@@ -50,7 +50,8 @@ export const EXPLORE_CSS = `
 .pin-label.place .i { display: none; }
 .pin-label.place.quiet { cursor: default; }
 .pin-label.amber { background: var(--amber); border-color: transparent; color: #14286B; }
-.pin-label.amber .i { background: rgba(255, 255, 255, .55); }
+.pin-label.amber .i { display: none; }
+.stage.atlas .pin-label.amber { min-height: 24px; padding: 2px 11px; font: 600 11.5px/18px var(--font); letter-spacing: .02em; color: #1A1306; box-shadow: 0 4px 14px rgba(245, 158, 11, .35); }
 .pin-label.shield { min-height: 0; width: 26px; height: 26px; padding: 0 0 4px; gap: 0; justify-content: center; border: 0; border-radius: 0; background: var(--teal); color: #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%); font: 800 10.5px/1 var(--font); letter-spacing: 0; cursor: default; }
 .pin-label.shield::before { display: none; }
 .pin-label.shield:hover { transform: none; box-shadow: none; }
@@ -108,6 +109,10 @@ export const EXPLORE_CSS = `
 .stage.atlas .timeline { grid-template-columns: 30px 1fr; column-gap: 16px; }
 .stage.atlas .timeline .play { width: 30px; height: 30px; background: rgba(255, 255, 255, .14); }
 .stage.atlas .tl { height: 66px; }
+.stage.atlas .tl input { top: 0; height: 66px; }
+.stage.atlas .tl input::-webkit-slider-thumb { height: 66px; width: 24px; }
+.stage.atlas .tl input::-moz-range-thumb { height: 66px; width: 24px; }
+.tl-note { position: absolute; top: -3px; transform: translateX(-50%); padding: 1px 7px; border-radius: 8px; background: rgba(11, 18, 32, .55); font: 500 9.5px/14px var(--font); letter-spacing: .02em; color: #F7C07A; white-space: nowrap; pointer-events: none; }
 .tl-chart { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 36px; overflow: visible; pointer-events: none; }
 .tl-chart .area { fill: url(#tl-amber); }
 .tl-chart .line { fill: none; stroke: #F2B45A; stroke-width: 2; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 3px rgba(242, 180, 90, .7)); }
@@ -124,7 +129,11 @@ export const EXPLORE_CSS = `
 .badge-card { position: absolute; left: 50%; bottom: calc(100% + 10px); display: grid; grid-template-columns: 40px auto; grid-template-rows: auto auto; column-gap: 11px; align-items: center; padding: 8px 16px 8px 8px; border-radius: 12px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 10px 26px rgba(11, 18, 32, .22); text-shadow: none; opacity: 0; transform: translate(-50%, 6px); transition: opacity 160ms, transform 160ms; pointer-events: none; }
 .pin-label:hover .badge-card, .pin-label:focus-visible .badge-card, .pin-label.open .badge-card { opacity: 1; transform: translate(-50%, 0); }
 .badge-card em { font-style: normal; color: #B45309; font-weight: 500; }
-.pin-label.low .badge-card, .pin-label.open .badge-card { bottom: auto; top: calc(100% + 10px); transform: translate(-50%, -6px); }
+.pin-label.low .badge-card { bottom: auto; top: calc(100% + 10px); transform: translate(-50%, -6px); }
+/* the badge open from the start sits up and to the left of its name (clear of the lanes below it), and gives way
+   while another one is hovered */
+.pin-label.open:not(.low) .badge-card { left: auto; right: -4px; transform: none; }
+.pins:has(.pin-label:hover:not(.open)) .pin-label.open:not(:hover) .badge-card { opacity: 0; }
 .pin-label.low:hover .badge-card, .pin-label.low:focus-visible .badge-card { transform: translate(-50%, 0); }
 .stage.atlas .pin-label:hover, .stage.atlas .pin-label:focus-visible { z-index: 6; }
 .badge-card img { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
@@ -153,6 +162,7 @@ export function timelineOf(name: string, knob: Knob, value: number, on: ControlH
   const root = h('div', { class: 'timeline' }), play = h('button', { class: 'play', type: 'button', 'aria-label': `Play ${knob.label}` }, PLAY);
   const tl = h('div', { class: 'tl' }), fill = h('div', { class: 'tl-fill' });
   if (knob.chart?.length) tl.append(chartOf(knob.chart));
+  for (const nt of knob.chartNotes ?? []) tl.append(h('span', { class: 'tl-note', style: `left:${pct(nt.at)}` }, esc(nt.text)));
   tl.append(h('div', { class: 'tl-groove' }), fill);
   const ticks = knob.stops.map((_, i) => { const t = h('span', { class: 'tl-tick', style: `left:${pct(i)}` }); tl.append(t); return t; });
   const labels = knob.stops.map((s, i) => { const l = h('span', { class: 'tl-label', style: `left:${pct(i)}` }, esc(s)); tl.append(l); return l; });
@@ -223,7 +233,7 @@ function valueOf(c: Counter, knobs: Record<string, number>): number {
 }
 function format(c: Counter, v: number): string {
   if (!Number.isFinite(v)) return '—';
-  if (c.millions) return `${(v / 1e6).toFixed(c.decimals ?? 1)} M${c.unit ? ` ${c.unit}` : ''}`;
+  if (c.millions) return `${(v / 1e6).toFixed(c.decimals ?? 1)}M${c.unit ? ` ${c.unit}` : ''}`;
   const s = v.toLocaleString('en-US', { minimumFractionDigits: c.decimals ?? 0, maximumFractionDigits: c.decimals ?? 0 });
   return c.unit === '%' ? `${s}%` : c.unit ? `${s} ${c.unit}` : s;
 }

@@ -5,6 +5,7 @@
  "brand": "Varden Freight",
  "sound": "off",
  "chrome": "atlas",
+ "fill": true,
  "nav": [
   {
    "label": "Network",
@@ -55,39 +56,49 @@
     "Dec"
    ],
    "notes": [
-    "Through January",
-    "Through February",
-    "Through March",
-    "Through April",
-    "Through May",
-    "Through June",
-    "Through July",
-    "Through August",
-    "Through September",
-    "Through October",
-    "Through November",
-    "Through December"
+    "In January",
+    "In February",
+    "In March",
+    "In April",
+    "In May",
+    "In June",
+    "In July",
+    "In August",
+    "In September",
+    "In October",
+    "In November",
+    "In December"
    ],
    "drives": [
     "network.month"
    ],
-   "start": "Dec",
+   "start": "Nov",
    "style": "timeline",
-   "playMs": 650,
-   "ms": 260,
+   "playMs": 900,
+   "ms": 320,
    "chart": [
-    0.71,
-    0.69,
-    0.8,
-    0.86,
-    0.93,
-    1,
-    1.06,
+    0.81,
+    0.75,
+    0.87,
+    0.92,
+    0.97,
+    1.01,
     0.99,
-    0.95,
-    1.03,
-    1.2,
-    1.12
+    1.02,
+    1.05,
+    1.15,
+    1.28,
+    1.19
+   ],
+   "chartNotes": [
+    {
+     "at": 1,
+     "text": "Winter storms"
+    },
+    {
+     "at": 10,
+     "text": "Q4 retail peak"
+    }
    ]
   },
   "cargo": {
@@ -138,83 +149,100 @@
  ],
  "counters": [
   {
-   "label": "Shipments delivered",
+   "label": "Shipments",
+   "labelBy": {
+    "knob": "month",
+    "labels": [
+     "Shipments in Jan",
+     "Shipments in Feb",
+     "Shipments in Mar",
+     "Shipments in Apr",
+     "Shipments in May",
+     "Shipments in Jun",
+     "Shipments in Jul",
+     "Shipments in Aug",
+     "Shipments in Sep",
+     "Shipments in Oct",
+     "Shipments in Nov",
+     "Shipments in Dec"
+    ]
+   },
    "knobs": [
     "month",
     "cargo"
    ],
    "values": [
     [
-     6200,
-     3350,
-     1180,
-     0
+     12440,
+     6720,
+     2360,
+     1370
     ],
     [
-     12900,
-     6970,
-     2450,
-     0
+     11520,
+     6220,
+     2190,
+     1270
     ],
     [
-     21000,
-     11340,
-     3990,
-     0
+     13360,
+     7220,
+     2540,
+     1470
     ],
     [
-     30200,
-     16310,
-     5740,
-     0
+     14130,
+     7630,
+     2680,
+     1550
     ],
     [
-     42500,
-     22950,
-     8080,
-     0
+     14900,
+     8040,
+     2830,
+     1640
     ],
     [
-     56800,
-     30670,
-     10790,
-     0
+     15510,
+     8380,
+     2950,
+     1710
     ],
     [
-     73100,
-     39470,
-     13890,
-     1340
+     15200,
+     8210,
+     2890,
+     1670
     ],
     [
-     90000,
-     48600,
-     17100,
-     3300
+     15670,
+     8460,
+     2980,
+     1720
     ],
     [
-     108900,
-     58810,
-     20690,
-     5990
+     16130,
+     8710,
+     3060,
+     1770
     ],
     [
-     129400,
-     69880,
-     24590,
-     9490
+     17660,
+     9540,
+     3360,
+     1940
     ],
     [
-     157800,
-     85210,
-     29980,
-     14470
+     19660,
+     10620,
+     3740,
+     2160
     ],
     [
-     184300,
-     99520,
-     35020,
-     20270
+     18280,
+     9870,
+     3470,
+     2010
     ]
    ]
   },
@@ -225,7 +253,7 @@
     "labels": [
      "On time",
      "On time",
-     "Temp compliance",
+     "Temp in range",
      "On time"
     ]
    },
@@ -238,52 +266,22 @@
    "spark": true,
    "values": [
     [
-     95.1,
      94.8,
-     99.4,
-     null
-    ],
-    [
-     95.3,
-     95,
-     99.4,
-     null
-    ],
-    [
-     95.6,
-     95.3,
+     94.5,
      99.5,
-     null
+     94.2
     ],
     [
-     95.8,
-     95.5,
-     99.5,
-     null
-    ],
-    [
-     95.4,
-     95.1,
-     99.6,
-     null
+     94.6,
+     94.3,
+     99.4,
+     94
     ],
     [
      95.7,
      95.4,
      99.6,
-     null
-    ],
-    [
-     96,
-     95.7,
-     99.6,
-     95.4
-    ],
-    [
-     96.2,
-     95.9,
-     99.7,
-     95.6
+     95.1
     ],
     [
      96.1,
@@ -292,22 +290,52 @@
      95.5
     ],
     [
-     96.4,
-     96.1,
-     99.8,
-     95.8
+     96.3,
+     96,
+     99.7,
+     95.7
     ],
     [
      96.2,
      95.9,
-     99.8,
+     99.6,
      95.6
+    ],
+    [
+     95.9,
+     95.6,
+     99.4,
+     95.3
+    ],
+    [
+     96,
+     95.7,
+     99.5,
+     95.4
     ],
     [
      96.4,
      96.1,
-     99.8,
+     99.7,
      95.8
+    ],
+    [
+     96.5,
+     96.2,
+     99.8,
+     95.9
+    ],
+    [
+     96.3,
+     96,
+     99.7,
+     95.7
+    ],
+    [
+     95.8,
+     95.5,
+     99.6,
+     95.2
     ]
    ]
   },
@@ -318,79 +346,79 @@
     "cargo"
    ],
    "millions": true,
-   "decimals": 1,
+   "decimals": 2,
    "values": [
     [
-     726640,
-     392620,
-     138296,
-     0
+     1457968,
+     787584,
+     276592,
+     160564
     ],
     [
-     1511880,
-     816884,
-     287140,
-     0
+     1350144,
+     728984,
+     256668,
+     148844
     ],
     [
-     2461200,
-     1329048,
-     467628,
-     0
+     1565792,
+     846184,
+     297688,
+     172284
     ],
     [
-     3539440,
-     1911532,
-     672728,
-     0
+     1656036,
+     894236,
+     314096,
+     181660
     ],
     [
-     4981000,
-     2689740,
-     946976,
-     0
+     1746280,
+     942288,
+     331676,
+     192208
     ],
     [
-     6656960,
-     3594524,
-     1264588,
-     0
+     1817772,
+     982136,
+     345740,
+     200412
     ],
     [
-     8567320,
-     4625884,
-     1627908,
-     157048
+     1781440,
+     962212,
+     338708,
+     195724
     ],
     [
-     10548000,
-     5695920,
-     2004120,
-     386760
+     1836524,
+     991512,
+     349256,
+     201584
     ],
     [
-     12763080,
-     6892532,
-     2424868,
-     702028
+     1890436,
+     1020812,
+     358632,
+     207444
     ],
     [
-     15165680,
-     8189936,
-     2881948,
-     1112228
+     2069752,
+     1118088,
+     393792,
+     227368
     ],
     [
-     18494160,
-     9986612,
-     3513656,
-     1695884
+     2304152,
+     1244664,
+     438328,
+     253152
     ],
     [
-     21599960,
-     11663744,
-     4104344,
-     2375644
+     2142416,
+     1156764,
+     406684,
+     235572
     ]
    ]
   }
@@ -402,7 +430,7 @@
    "label": "Retail & Coffee",
    "route": "Savannah → Brooklyn",
    "cta": {
-    "label": "Quote a Similar Lane",
+    "label": "Quote This Lane",
     "id": "quote-lane"
    },
    "stops": [
@@ -416,12 +444,12 @@
      "note": "A 40 ft container of espresso machines and green coffee leaves the vessel and clears the gate in 38 minutes.",
      "kpis": [
       {
-       "value": "Start",
-       "label": "Transit"
+       "value": "38 min",
+       "label": "Gate clear"
       },
       {
-       "value": "—",
-       "label": "CO₂ saved"
+       "value": "40 ft",
+       "label": "Container"
       },
       {
        "value": "$1.86",
@@ -552,7 +580,7 @@
    "label": "Cold-Chain Pharma",
    "route": "Atlanta → Boston",
    "cta": {
-    "label": "Quote a Similar Lane",
+    "label": "Quote This Lane",
     "id": "quote-lane"
    },
    "stops": [
@@ -566,12 +594,12 @@
      "note": "Twelve insulated pallets, each with its own logger, loaded into a pre-cooled reefer.",
      "kpis": [
       {
-       "value": "Start",
-       "label": "Transit"
+       "value": "4.0 °C",
+       "label": "Packed at"
       },
       {
-       "value": "—",
-       "label": "CO₂ saved"
+       "value": "12",
+       "label": "Pallets"
       },
       {
        "value": "$2.41",
@@ -679,7 +707,7 @@
    "label": "Automotive Parts",
    "route": "Norfolk → Harrisburg",
    "cta": {
-    "label": "Quote a Similar Lane",
+    "label": "Quote This Lane",
     "id": "quote-lane"
    },
    "stops": [
@@ -688,17 +716,17 @@
      "place": "Port of Norfolk",
      "short": "Norfolk",
      "time": "Mon 05:00",
-     "title": "Crates off the ro-ro ship",
+     "title": "Parts off the ship at Norfolk",
      "photo": "photos/cs-roro.jpg",
-     "note": "Transmission parts from Europe, cleared by the Baltimore customs desk before the ship berthed.",
+     "note": "Transmission parts from Europe, cleared by our customs team before the ship berthed.",
      "kpis": [
       {
-       "value": "Start",
-       "label": "Transit"
+       "value": "2",
+       "label": "Containers"
       },
       {
-       "value": "—",
-       "label": "CO₂ saved"
+       "value": "0 h",
+       "label": "Port dwell"
       },
       {
        "value": "$2.05",
@@ -781,36 +809,57 @@
  "tour": [
   {
    "step": "map",
-   "hold": 9,
-   "title": "The East Coast network"
+   "hold": 8,
+   "set": {
+    "cargo": "All",
+    "month": "Nov"
+   },
+   "title": "The East Coast network",
+   "text": "Ten hubs from Savannah to Boston, every lane live. The brighter a lane, the more freight on it this month."
   },
   {
    "step": "hub-clt",
-   "hold": 13,
+   "hold": 10,
    "spot": "clt-docks",
-   "title": "Charlotte Cross-Dock"
+   "title": "Charlotte Cross-Dock",
+   "text": "Our busiest hub: 64 doors, freight in and out again in 47 minutes on average."
   },
   {
    "step": "fleet",
-   "hold": 12,
+   "hold": 9,
    "set": {
     "cargo": "Chilled"
    },
-   "title": "The chilled reefer"
+   "title": "The chilled reefer",
+   "text": "Two temperature zones, read live on every trailer: 99.8% of chilled loads stay in range."
   },
   {
    "step": "ofc-newark",
-   "hold": 13,
-   "title": "Newark Control Tower"
+   "hold": 9,
+   "title": "Newark Control Tower",
+   "text": "Every lane watched 24/7 from Newark; any alarm answered in under four minutes."
+  },
+  {
+   "step": "cs-coffee-1",
+   "hold": 6,
+   "title": "A real shipment",
+   "text": "Espresso machines for a Brooklyn roastery, off the ship at Savannah on a Monday morning."
+  },
+  {
+   "step": "cs-coffee-2",
+   "hold": 8,
+   "title": "Through Charlotte",
+   "text": "Cross-docked in 47 minutes and on north: 28 hours from quay to the roastery's door."
   },
   {
    "step": "map",
-   "hold": 11,
+   "hold": 9,
    "set": {
     "cargo": "All"
    },
    "quote": true,
-   "title": "Your lane, quoted"
+   "title": "Your lane, quoted",
+   "text": "Tell us where your freight goes: a lane plan and a price within a business day."
   }
  ],
  "quote": {
@@ -885,7 +934,7 @@
    "badge": {
     "photo": "photos/savannah.jpg",
     "title": "Port of Savannah Terminal",
-    "line": "SAV-02 · Step inside ·",
+    "line": "SAV-02 · Step inside",
     "status": "High capacity"
    },
    "go": "hub-sav",
@@ -901,6 +950,16 @@
    "offset": [
     -10,
     -30
+   ],
+   "badge": {
+    "photo": "photos/hub-charleston.jpg",
+    "title": "Charleston Port Hub",
+    "line": "CHS-01",
+    "status": "High capacity"
+   },
+   "go": "hub-cha",
+   "hit": [
+    "hub-charleston"
    ]
   },
   "hub-atlanta": {
@@ -911,6 +970,16 @@
    "offset": [
     12,
     -14
+   ],
+   "badge": {
+    "photo": "photos/hub-atlanta.jpg",
+    "title": "Atlanta Distribution Hub",
+    "line": "ATL-03",
+    "status": "Live"
+   },
+   "go": "hub-atl",
+   "hit": [
+    "hub-atlanta"
    ]
   },
   "hub-charlotte": {
@@ -925,7 +994,7 @@
    "badge": {
     "photo": "photos/charlotte.jpg",
     "title": "Charlotte Cross-Dock Hub",
-    "line": "CLT-04 · Click to step inside ·",
+    "line": "CLT-04 · Click to step inside",
     "status": "Live",
     "open": true
    },
@@ -940,8 +1009,18 @@
    "text": "Norfolk",
    "look": "place",
    "offset": [
-    -10,
-    -14
+    -18,
+    -4
+   ],
+   "badge": {
+    "photo": "photos/hub-norfolk.jpg",
+    "title": "Norfolk Port & Ro-Ro Hub",
+    "line": "ORF-02",
+    "status": "Live"
+   },
+   "go": "hub-nor",
+   "hit": [
+    "hub-norfolk"
    ]
   },
   "hub-richmond": {
@@ -952,6 +1031,16 @@
    "offset": [
     -10,
     -14
+   ],
+   "badge": {
+    "photo": "photos/hub-richmond.jpg",
+    "title": "Richmond Relay Yard",
+    "line": "RIC-05",
+    "status": "Live"
+   },
+   "go": "hub-ric",
+   "hit": [
+    "hub-richmond"
    ]
   },
   "hub-baltimore": {
@@ -960,8 +1049,18 @@
    "text": "Baltimore",
    "look": "place",
    "offset": [
-    -10,
+    -12,
     -14
+   ],
+   "badge": {
+    "photo": "photos/hub-baltimore.jpg",
+    "title": "Baltimore Cross-Dock",
+    "line": "BAL-02",
+    "status": "Live"
+   },
+   "go": "hub-bal",
+   "hit": [
+    "hub-baltimore"
    ]
   },
   "hub-harrisburg": {
@@ -972,6 +1071,16 @@
    "offset": [
     -10,
     -14
+   ],
+   "badge": {
+    "photo": "photos/hub-harrisburg.jpg",
+    "title": "Harrisburg Distribution Hub",
+    "line": "HBG-01",
+    "status": "Live"
+   },
+   "go": "hub-har",
+   "hit": [
+    "hub-harrisburg"
    ]
   },
   "hub-newark": {
@@ -986,7 +1095,7 @@
    "badge": {
     "photo": "photos/newark.jpg",
     "title": "Newark HQ & Control Tower",
-    "line": "EWR-01 ·",
+    "line": "EWR-01 · Newark HQ",
     "status": "Live"
    },
    "go": "ofc-newark",
@@ -1012,6 +1121,16 @@
    "offset": [
     -10,
     -14
+   ],
+   "badge": {
+    "photo": "photos/hub-boston.jpg",
+    "title": "Boston Harbor Hub",
+    "line": "BOS-01",
+    "status": "Live"
+   },
+   "go": "hub-bos",
+   "hit": [
+    "hub-boston"
    ]
   },
   "ship-coffee": {
@@ -1020,8 +1139,8 @@
    "text": "VF-48213",
    "look": "amber",
    "offset": [
-    18,
-    -26
+    20,
+    -42
    ]
   },
   "ship-pharma": {
@@ -1030,8 +1149,8 @@
    "text": "VF-50771",
    "look": "amber",
    "offset": [
-    18,
-    -26
+    20,
+    -42
    ]
   },
   "ship-auto": {
@@ -1040,8 +1159,118 @@
    "text": "VF-49304",
    "look": "amber",
    "offset": [
-    18,
-    -26
+    20,
+    -42
+   ]
+  },
+  "place-savannah": {
+   "on": "network",
+   "anchor": "savannah",
+   "text": "Savannah",
+   "look": "place",
+   "offset": [
+    -10,
+    -14
+   ]
+  },
+  "place-charleston": {
+   "on": "network",
+   "anchor": "charleston",
+   "text": "Charleston",
+   "look": "place",
+   "offset": [
+    -10,
+    -30
+   ]
+  },
+  "place-atlanta": {
+   "on": "network",
+   "anchor": "atlanta",
+   "text": "Atlanta",
+   "look": "place",
+   "offset": [
+    12,
+    -14
+   ]
+  },
+  "place-charlotte": {
+   "on": "network",
+   "anchor": "charlotte",
+   "text": "Charlotte",
+   "look": "place",
+   "offset": [
+    12,
+    -14
+   ]
+  },
+  "place-norfolk": {
+   "on": "network",
+   "anchor": "norfolk",
+   "text": "Norfolk",
+   "look": "place",
+   "offset": [
+    -18,
+    -4
+   ]
+  },
+  "place-richmond": {
+   "on": "network",
+   "anchor": "richmond",
+   "text": "Richmond",
+   "look": "place",
+   "offset": [
+    -10,
+    -14
+   ]
+  },
+  "place-baltimore": {
+   "on": "network",
+   "anchor": "baltimore",
+   "text": "Baltimore",
+   "look": "place",
+   "offset": [
+    -12,
+    -14
+   ]
+  },
+  "place-harrisburg": {
+   "on": "network",
+   "anchor": "harrisburg",
+   "text": "Harrisburg",
+   "look": "place",
+   "offset": [
+    -10,
+    -14
+   ]
+  },
+  "place-newark": {
+   "on": "network",
+   "anchor": "newark",
+   "text": "Newark",
+   "look": "place",
+   "offset": [
+    -14,
+    -4
+   ]
+  },
+  "place-brooklyn": {
+   "on": "network",
+   "anchor": "brooklyn",
+   "text": "Brooklyn",
+   "look": "place",
+   "offset": [
+    14,
+    14
+   ]
+  },
+  "place-boston": {
+   "on": "network",
+   "anchor": "boston",
+   "text": "Boston",
+   "look": "place",
+   "offset": [
+    -10,
+    -14
    ]
   },
   "clt-sort": {
@@ -1188,6 +1417,13 @@
     "cargo"
    ],
    "counters": true,
+   "look": {
+    "pan": 900,
+    "zoom": [
+     0.38,
+     1.15
+    ]
+   },
    "pins": [
     "hub-savannah",
     "hub-charleston",
@@ -1211,6 +1447,18 @@
     "clt-docks",
     "clt-gate"
    ],
+   "orbit": {
+    "pivot": [
+     -440.1,
+     6.3,
+     200.4
+    ],
+    "zoom": [
+     0.6,
+     1.6
+    ]
+   },
+   "needs": "models/charlotte",
    "context": {
     "hub": "Charlotte CLT-04",
     "origin": "Charlotte, NC"
@@ -1250,32 +1498,32 @@
     "chart": {
      "title": "Throughput volume",
      "peak": [
-      0.82,
-      0.8,
-      0.91,
-      0.98,
-      1.05,
-      1.13,
-      1.19,
+      0.92,
+      0.86,
+      0.99,
+      1.04,
+      1.1,
+      1.14,
       1.12,
-      1.08,
-      1.16,
-      1.35,
-      1.26
+      1.15,
+      1.18,
+      1.29,
+      1.43,
+      1.34
      ],
      "current": [
-      0.71,
-      0.69,
-      0.8,
-      0.86,
-      0.93,
-      1,
-      1.06,
+      0.81,
+      0.75,
+      0.87,
+      0.92,
+      0.97,
+      1.01,
       0.99,
-      0.95,
-      1.03,
-      1.2,
-      1.12
+      1.02,
+      1.05,
+      1.15,
+      1.28,
+      1.19
      ],
      "knob": "month"
     },
@@ -1303,6 +1551,18 @@
     "sav-gate",
     "sav-rail"
    ],
+   "orbit": {
+    "pivot": [
+     -457,
+     3.8,
+     542.1
+    ],
+    "zoom": [
+     0.6,
+     1.6
+    ]
+   },
+   "needs": "models/savannah",
    "context": {
     "hub": "Savannah SAV-02",
     "origin": "Port of Savannah, GA"
@@ -1340,32 +1600,32 @@
     "chart": {
      "title": "Boxes moved",
      "peak": [
-      0.82,
-      0.8,
-      0.92,
-      0.99,
-      1.06,
-      1.14,
-      1.21,
+      0.93,
+      0.87,
+      1,
+      1.05,
+      1.11,
+      1.15,
       1.13,
-      1.09,
-      1.17,
-      1.36,
-      1.27
+      1.16,
+      1.2,
+      1.31,
+      1.45,
+      1.35
      ],
      "current": [
-      0.69,
-      0.67,
-      0.78,
-      0.83,
-      0.9,
-      0.97,
-      1.03,
+      0.79,
+      0.73,
+      0.84,
+      0.89,
+      0.94,
+      0.98,
       0.96,
-      0.92,
-      1,
-      1.16,
-      1.09
+      0.99,
+      1.02,
+      1.12,
+      1.24,
+      1.15
      ],
      "knob": "month"
     },
@@ -1373,6 +1633,756 @@
      {
       "label": "Spec Sheet",
       "id": "spec-sav",
+      "tone": "outline"
+     },
+     {
+      "label": "Quote This Lane",
+      "id": "quote-lane",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hub-atl",
+   "title": "Atlanta Distribution Hub",
+   "move": 1.2,
+   "layout": "lab",
+   "look": {
+    "pan": 160,
+    "zoom": [
+     0.5,
+     1.4
+    ]
+   },
+   "set": {
+    "cargo": "All"
+   },
+   "pins": [
+    "hub-savannah",
+    "hub-charleston",
+    "hub-atlanta",
+    "hub-charlotte",
+    "hub-norfolk",
+    "hub-richmond",
+    "hub-baltimore",
+    "hub-harrisburg",
+    "hub-newark",
+    "hub-boston"
+   ],
+   "context": {
+    "hub": "Atlanta ATL-03",
+    "origin": "Atlanta, Georgia"
+   },
+   "dossier": {
+    "photo": "photos/hub-atlanta.jpg",
+    "pill": "Atlanta · ATL-03",
+    "status": "Live",
+    "title": "Atlanta Distribution Hub",
+    "place": "Georgia, USA",
+    "kpis": [
+     {
+      "value": "310K",
+      "label": "Facility size",
+      "unit": "sq ft"
+     },
+     {
+      "value": "48",
+      "label": "Loading bays",
+      "unit": "dock doors"
+     },
+     {
+      "value": "52 min",
+      "label": "Avg. turnaround",
+      "delta": "↓ 4m"
+     },
+     {
+      "value": "99.3%",
+      "label": "Order accuracy"
+     }
+    ],
+    "badges": [
+     "ISO 9001",
+     "FSMA",
+     "GDP"
+    ],
+    "chart": {
+     "title": "Throughput volume",
+     "peak": [
+      0.91,
+      0.85,
+      0.97,
+      1.03,
+      1.08,
+      1.12,
+      1.1,
+      1.13,
+      1.16,
+      1.27,
+      1.41,
+      1.31
+     ],
+     "current": [
+      0.78,
+      0.72,
+      0.84,
+      0.88,
+      0.93,
+      0.97,
+      0.95,
+      0.98,
+      1.01,
+      1.1,
+      1.23,
+      1.14
+     ],
+     "knob": "month"
+    },
+    "buttons": [
+     {
+      "label": "Pharma Story",
+      "id": "go:cs-pharma-1",
+      "tone": "outline"
+     },
+     {
+      "label": "Quote This Lane",
+      "id": "quote-lane",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hub-cha",
+   "title": "Charleston Port Hub",
+   "move": 1.2,
+   "layout": "lab",
+   "look": {
+    "pan": 160,
+    "zoom": [
+     0.5,
+     1.4
+    ]
+   },
+   "set": {
+    "cargo": "All"
+   },
+   "pins": [
+    "hub-savannah",
+    "hub-charleston",
+    "hub-atlanta",
+    "hub-charlotte",
+    "hub-norfolk",
+    "hub-richmond",
+    "hub-baltimore",
+    "hub-harrisburg",
+    "hub-newark",
+    "hub-boston"
+   ],
+   "context": {
+    "hub": "Charleston CHS-01",
+    "origin": "Charleston, South Carolina"
+   },
+   "dossier": {
+    "photo": "photos/hub-charleston.jpg",
+    "pill": "Charleston · CHS-01",
+    "status": "High capacity",
+    "title": "Charleston Port Hub",
+    "place": "South Carolina, USA",
+    "kpis": [
+     {
+      "value": "41 min",
+      "label": "Avg. truck turn",
+      "delta": "↓ 5m"
+     },
+     {
+      "value": "2,600",
+      "label": "Boxes a week"
+     },
+     {
+      "value": "24/7",
+      "label": "Gate hours"
+     },
+     {
+      "value": "98.8%",
+      "label": "On-time pickups"
+     }
+    ],
+    "badges": [
+     "C-TPAT",
+     "TWIC",
+     "ISO 9001"
+    ],
+    "chart": {
+     "title": "Throughput volume",
+     "peak": [
+      0.92,
+      0.85,
+      0.98,
+      1.03,
+      1.09,
+      1.13,
+      1.11,
+      1.14,
+      1.17,
+      1.28,
+      1.42,
+      1.32
+     ],
+     "current": [
+      0.79,
+      0.74,
+      0.85,
+      0.9,
+      0.95,
+      0.99,
+      0.97,
+      1,
+      1.03,
+      1.13,
+      1.25,
+      1.17
+     ],
+     "knob": "month"
+    },
+    "buttons": [
+     {
+      "label": "Quote This Lane",
+      "id": "quote-lane",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hub-nor",
+   "title": "Norfolk Port & Ro-Ro Hub",
+   "move": 1.2,
+   "layout": "lab",
+   "look": {
+    "pan": 160,
+    "zoom": [
+     0.5,
+     1.4
+    ]
+   },
+   "set": {
+    "cargo": "All"
+   },
+   "pins": [
+    "hub-savannah",
+    "hub-charleston",
+    "hub-atlanta",
+    "hub-charlotte",
+    "hub-norfolk",
+    "hub-richmond",
+    "hub-baltimore",
+    "hub-harrisburg",
+    "hub-newark",
+    "hub-boston"
+   ],
+   "context": {
+    "hub": "Norfolk ORF-02",
+    "origin": "Norfolk, Virginia"
+   },
+   "dossier": {
+    "photo": "photos/hub-norfolk.jpg",
+    "pill": "Norfolk · ORF-02",
+    "status": "Live",
+    "title": "Norfolk Port & Ro-Ro Hub",
+    "place": "Virginia, USA",
+    "kpis": [
+     {
+      "value": "36 min",
+      "label": "Avg. truck turn",
+      "delta": "↓ 3m"
+     },
+     {
+      "value": "3,100",
+      "label": "Boxes a week"
+     },
+     {
+      "value": "1,400",
+      "label": "Vehicles a week"
+     },
+     {
+      "value": "99.2%",
+      "label": "On-time pickups"
+     }
+    ],
+    "badges": [
+     "C-TPAT",
+     "TWIC",
+     "ISO 9001"
+    ],
+    "chart": {
+     "title": "Throughput volume",
+     "peak": [
+      0.92,
+      0.86,
+      0.99,
+      1.04,
+      1.1,
+      1.14,
+      1.12,
+      1.15,
+      1.18,
+      1.29,
+      1.43,
+      1.34
+     ],
+     "current": [
+      0.81,
+      0.75,
+      0.87,
+      0.92,
+      0.97,
+      1.01,
+      0.99,
+      1.02,
+      1.05,
+      1.15,
+      1.28,
+      1.19
+     ],
+     "knob": "month"
+    },
+    "buttons": [
+     {
+      "label": "Auto Story",
+      "id": "go:cs-auto-1",
+      "tone": "outline"
+     },
+     {
+      "label": "Quote This Lane",
+      "id": "quote-lane",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hub-ric",
+   "title": "Richmond Relay Yard",
+   "move": 1.2,
+   "layout": "lab",
+   "look": {
+    "pan": 160,
+    "zoom": [
+     0.5,
+     1.4
+    ]
+   },
+   "set": {
+    "cargo": "All"
+   },
+   "pins": [
+    "hub-savannah",
+    "hub-charleston",
+    "hub-atlanta",
+    "hub-charlotte",
+    "hub-norfolk",
+    "hub-richmond",
+    "hub-baltimore",
+    "hub-harrisburg",
+    "hub-newark",
+    "hub-boston"
+   ],
+   "context": {
+    "hub": "Richmond RIC-05",
+    "origin": "Richmond, Virginia"
+   },
+   "dossier": {
+    "photo": "photos/hub-richmond.jpg",
+    "pill": "Richmond · RIC-05",
+    "status": "Live",
+    "title": "Richmond Relay Yard",
+    "place": "Virginia, USA",
+    "kpis": [
+     {
+      "value": "19 min",
+      "label": "Avg. driver swap",
+      "delta": "↓ 2m"
+     },
+     {
+      "value": "340",
+      "label": "Relays a week"
+     },
+     {
+      "value": "24/7",
+      "label": "Yard hours"
+     },
+     {
+      "value": "100%",
+      "label": "Hours compliance"
+     }
+    ],
+    "badges": [
+     "SmartWay",
+     "ELD",
+     "ISO 9001"
+    ],
+    "chart": {
+     "title": "Throughput volume",
+     "peak": [
+      0.93,
+      0.87,
+      1,
+      1.05,
+      1.11,
+      1.15,
+      1.13,
+      1.16,
+      1.19,
+      1.3,
+      1.45,
+      1.35
+     ],
+     "current": [
+      0.78,
+      0.72,
+      0.84,
+      0.88,
+      0.93,
+      0.97,
+      0.95,
+      0.98,
+      1.01,
+      1.1,
+      1.23,
+      1.14
+     ],
+     "knob": "month"
+    },
+    "buttons": [
+     {
+      "label": "Coffee Story",
+      "id": "go:cs-coffee-3",
+      "tone": "outline"
+     },
+     {
+      "label": "Quote This Lane",
+      "id": "quote-lane",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hub-bal",
+   "title": "Baltimore Cross-Dock",
+   "move": 1.2,
+   "layout": "lab",
+   "look": {
+    "pan": 160,
+    "zoom": [
+     0.5,
+     1.4
+    ]
+   },
+   "set": {
+    "cargo": "All"
+   },
+   "pins": [
+    "hub-savannah",
+    "hub-charleston",
+    "hub-atlanta",
+    "hub-charlotte",
+    "hub-norfolk",
+    "hub-richmond",
+    "hub-baltimore",
+    "hub-harrisburg",
+    "hub-newark",
+    "hub-boston"
+   ],
+   "context": {
+    "hub": "Baltimore BAL-02",
+    "origin": "Baltimore, Maryland"
+   },
+   "dossier": {
+    "photo": "photos/hub-baltimore.jpg",
+    "pill": "Baltimore · BAL-02",
+    "status": "Live",
+    "title": "Baltimore Cross-Dock",
+    "place": "Maryland, USA",
+    "kpis": [
+     {
+      "value": "210K",
+      "label": "Facility size",
+      "unit": "sq ft"
+     },
+     {
+      "value": "44 min",
+      "label": "Avg. turnaround",
+      "delta": "↓ 6m"
+     },
+     {
+      "value": "1,900",
+      "label": "Entries a month"
+     },
+     {
+      "value": "99.0%",
+      "label": "Order accuracy"
+     }
+    ],
+    "badges": [
+     "C-TPAT",
+     "ISO 9001",
+     "IATF"
+    ],
+    "chart": {
+     "title": "Throughput volume",
+     "peak": [
+      0.94,
+      0.88,
+      1.01,
+      1.06,
+      1.12,
+      1.16,
+      1.14,
+      1.17,
+      1.21,
+      1.32,
+      1.46,
+      1.36
+     ],
+     "current": [
+      0.79,
+      0.74,
+      0.85,
+      0.9,
+      0.95,
+      0.99,
+      0.97,
+      1,
+      1.03,
+      1.13,
+      1.25,
+      1.17
+     ],
+     "knob": "month"
+    },
+    "buttons": [
+     {
+      "label": "Customs Desk",
+      "id": "go:ofc-baltimore",
+      "tone": "outline"
+     },
+     {
+      "label": "Quote This Lane",
+      "id": "quote-lane",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hub-har",
+   "title": "Harrisburg Distribution Hub",
+   "move": 1.2,
+   "layout": "lab",
+   "look": {
+    "pan": 160,
+    "zoom": [
+     0.5,
+     1.4
+    ]
+   },
+   "set": {
+    "cargo": "All"
+   },
+   "pins": [
+    "hub-savannah",
+    "hub-charleston",
+    "hub-atlanta",
+    "hub-charlotte",
+    "hub-norfolk",
+    "hub-richmond",
+    "hub-baltimore",
+    "hub-harrisburg",
+    "hub-newark",
+    "hub-boston"
+   ],
+   "context": {
+    "hub": "Harrisburg HBG-01",
+    "origin": "Harrisburg, Pennsylvania"
+   },
+   "dossier": {
+    "photo": "photos/hub-harrisburg.jpg",
+    "pill": "Harrisburg · HBG-01",
+    "status": "Live",
+    "title": "Harrisburg Distribution Hub",
+    "place": "Pennsylvania, USA",
+    "kpis": [
+     {
+      "value": "380K",
+      "label": "Facility size",
+      "unit": "sq ft"
+     },
+     {
+      "value": "52",
+      "label": "Loading bays",
+      "unit": "dock doors"
+     },
+     {
+      "value": "49 min",
+      "label": "Avg. turnaround",
+      "delta": "↓ 3m"
+     },
+     {
+      "value": "99.4%",
+      "label": "Order accuracy"
+     }
+    ],
+    "badges": [
+     "ISO 9001",
+     "IATF",
+     "FSMA"
+    ],
+    "chart": {
+     "title": "Throughput volume",
+     "peak": [
+      0.95,
+      0.88,
+      1.02,
+      1.07,
+      1.13,
+      1.17,
+      1.15,
+      1.18,
+      1.22,
+      1.33,
+      1.47,
+      1.37
+     ],
+     "current": [
+      0.81,
+      0.75,
+      0.87,
+      0.92,
+      0.97,
+      1.01,
+      0.99,
+      1.02,
+      1.05,
+      1.15,
+      1.28,
+      1.19
+     ],
+     "knob": "month"
+    },
+    "buttons": [
+     {
+      "label": "Auto Story",
+      "id": "go:cs-auto-4",
+      "tone": "outline"
+     },
+     {
+      "label": "Quote This Lane",
+      "id": "quote-lane",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hub-bos",
+   "title": "Boston Harbor Hub",
+   "move": 1.2,
+   "layout": "lab",
+   "look": {
+    "pan": 160,
+    "zoom": [
+     0.5,
+     1.4
+    ]
+   },
+   "set": {
+    "cargo": "All"
+   },
+   "pins": [
+    "hub-savannah",
+    "hub-charleston",
+    "hub-atlanta",
+    "hub-charlotte",
+    "hub-norfolk",
+    "hub-richmond",
+    "hub-baltimore",
+    "hub-harrisburg",
+    "hub-newark",
+    "hub-boston"
+   ],
+   "context": {
+    "hub": "Boston BOS-01",
+    "origin": "Boston, Massachusetts"
+   },
+   "dossier": {
+    "photo": "photos/hub-boston.jpg",
+    "pill": "Boston · BOS-01",
+    "status": "Live",
+    "title": "Boston Harbor Hub",
+    "place": "Massachusetts, USA",
+    "kpis": [
+     {
+      "value": "1,800",
+      "label": "Drops a week"
+     },
+     {
+      "value": "33 min",
+      "label": "Avg. turnaround",
+      "delta": "↓ 2m"
+     },
+     {
+      "value": "5:30",
+      "label": "First wave out",
+      "unit": "a.m."
+     },
+     {
+      "value": "99.5%",
+      "label": "On-time delivery"
+     }
+    ],
+    "badges": [
+     "GDP",
+     "ISO 9001",
+     "SmartWay"
+    ],
+    "chart": {
+     "title": "Throughput volume",
+     "peak": [
+      0.96,
+      0.89,
+      1.02,
+      1.08,
+      1.14,
+      1.18,
+      1.16,
+      1.19,
+      1.23,
+      1.34,
+      1.48,
+      1.38
+     ],
+     "current": [
+      0.78,
+      0.72,
+      0.84,
+      0.88,
+      0.93,
+      0.97,
+      0.95,
+      0.98,
+      1.01,
+      1.1,
+      1.23,
+      1.14
+     ],
+     "knob": "month"
+    },
+    "buttons": [
+     {
+      "label": "Boston Office",
+      "id": "go:ofc-boston",
       "tone": "outline"
      },
      {
@@ -1394,9 +2404,9 @@
    "arrive": "dissolve",
    "orbit": {
     "pivot": [
-     0,
-     0,
-     30000
+     1.1,
+     1.6,
+     29999.6
     ],
     "presets": [
      {
@@ -1405,15 +2415,21 @@
      },
      {
       "label": "Side",
-      "deg": -40
+      "deg": 90
      },
      {
       "label": "Rear",
       "deg": -150
      }
     ],
-    "idle": 10
+    "idle": 10,
+    "dolly": 0.45,
+    "zoom": [
+     0.7,
+     1.4
+    ]
    },
+   "needs": "models/fleet",
    "context": {
     "origin": "Your dock"
    },
@@ -1434,11 +2450,11 @@
        },
        {
         "value": "2.4 yrs",
-        "label": "Avg. fleet age"
+        "label": "Fleet age"
        },
        {
         "value": "18%",
-        "label": "Less CO₂ vs 2019"
+        "label": "Less CO₂"
        }
       ],
       "live": {
@@ -1494,7 +2510,7 @@
        },
        {
         "value": "42 min",
-        "label": "Avg. gate turn"
+        "label": "Gate turn"
        },
        {
         "value": "99.1%",
@@ -1545,7 +2561,7 @@
       "pill": "Reefer fleet",
       "status": "Active",
       "title": "Cold-chain reefers",
-      "place": "Two zones, -30 °C to +30 °C",
+      "place": "Two zones, −30 °C to +30 °C",
       "row": true,
       "kpis": [
        {
@@ -1554,11 +2570,11 @@
        },
        {
         "value": "99.8%",
-        "label": "Temp compliance"
+        "label": "In range"
        },
        {
         "value": "18%",
-        "label": "Less CO₂ vs 2019"
+        "label": "Less CO₂"
        }
       ],
       "display": {
@@ -1570,7 +2586,7 @@
         0.191
        ],
        "aspect": 1.2008,
-       "text": "-18.2°C",
+       "text": "−18.2 °C",
        "sub": "SETPOINT"
       },
       "live": {
@@ -1682,7 +2698,7 @@
     {
      "on": "fleet",
      "anchor": "reefer-zone",
-     "text": "-18 °C dual-zone\ntelemetry",
+     "text": "Dual-zone\ntemperature control",
      "at": [
       210,
       150
@@ -1736,7 +2752,7 @@
     {
      "on": "fleet",
      "anchor": "reefer-axle",
-     "text": "Avg. fleet age 2.4 yrs",
+     "text": "Air-ride suspension",
      "at": [
       565,
       400
@@ -1754,7 +2770,7 @@
     {
      "on": "fleet",
      "anchor": "reefer-unit",
-     "text": "Reefer unit, -30 to +30 °C",
+     "text": "Reefer unit, −30 to +30 °C",
      "at": [
       400,
       460
@@ -1976,14 +2992,42 @@
     },
     "buttons": [
      {
-      "label": "Book a Tower Tour",
+      "label": "Tour the Tower",
       "id": "schedule-tour",
       "tone": "outline"
      },
      {
-      "label": "Contact NE Desk",
+      "label": "Contact Northeast",
       "id": "contact-northeast",
       "tone": "amber"
+     }
+    ]
+   },
+   "look": {
+    "pan": 160,
+    "zoom": [
+     0.6,
+     1.25
+    ]
+   },
+   "set": {
+    "cargo": "All"
+   },
+   "needs": "models/region",
+   "switcher": {
+    "label": "Offices",
+    "items": [
+     {
+      "label": "Newark HQ",
+      "go": "ofc-newark"
+     },
+     {
+      "label": "Boston",
+      "go": "ofc-boston"
+     },
+     {
+      "label": "Baltimore",
+      "go": "ofc-baltimore"
      }
     ]
    }
@@ -2041,6 +3085,34 @@
       "tone": "amber"
      }
     ]
+   },
+   "look": {
+    "pan": 160,
+    "zoom": [
+     0.6,
+     1.25
+    ]
+   },
+   "set": {
+    "cargo": "All"
+   },
+   "needs": "models/region",
+   "switcher": {
+    "label": "Offices",
+    "items": [
+     {
+      "label": "Newark HQ",
+      "go": "ofc-newark"
+     },
+     {
+      "label": "Boston",
+      "go": "ofc-boston"
+     },
+     {
+      "label": "Baltimore",
+      "go": "ofc-baltimore"
+     }
+    ]
    }
   },
   {
@@ -2074,8 +3146,8 @@
       "label": "Avg. clearance"
      },
      {
-      "value": "C-TPAT",
-      "label": "Certified"
+      "value": "98%",
+      "label": "Released same day"
      }
     ],
     "person": {
@@ -2086,14 +3158,42 @@
     },
     "buttons": [
      {
-      "label": "Ask Customs",
-      "id": "contact-customs-q",
+      "label": "Baltimore Hub",
+      "id": "go:hub-bal",
       "tone": "outline"
      },
      {
       "label": "Contact Customs",
       "id": "contact-customs",
       "tone": "amber"
+     }
+    ]
+   },
+   "look": {
+    "pan": 160,
+    "zoom": [
+     0.6,
+     1.25
+    ]
+   },
+   "set": {
+    "cargo": "All"
+   },
+   "needs": "models/region",
+   "switcher": {
+    "label": "Offices",
+    "items": [
+     {
+      "label": "Newark HQ",
+      "go": "ofc-newark"
+     },
+     {
+      "label": "Boston",
+      "go": "ofc-boston"
+     },
+     {
+      "label": "Baltimore",
+      "go": "ofc-baltimore"
      }
     ]
    }
@@ -2104,12 +3204,20 @@
    "move": 1.2,
    "layout": "lab",
    "track": "coffee",
+   "needs": "models/savannah",
    "pins": [
-    "ship-coffee"
+    "ship-coffee",
+    "place-savannah",
+    "place-charlotte",
+    "place-richmond",
+    "place-newark",
+    "place-brooklyn"
    ],
    "context": {
     "story": "Retail & Coffee",
-    "lane": "Savannah → Brooklyn"
+    "lane": "Savannah → Brooklyn",
+    "origin": "Savannah",
+    "destination": "Brooklyn"
    }
   },
   {
@@ -2119,12 +3227,20 @@
    "layout": "lab",
    "track": "coffee",
    "travel": true,
+   "needs": "models/charlotte",
    "pins": [
-    "ship-coffee"
+    "ship-coffee",
+    "place-savannah",
+    "place-charlotte",
+    "place-richmond",
+    "place-newark",
+    "place-brooklyn"
    ],
    "context": {
     "story": "Retail & Coffee",
-    "lane": "Savannah → Brooklyn"
+    "lane": "Savannah → Brooklyn",
+    "origin": "Savannah",
+    "destination": "Brooklyn"
    }
   },
   {
@@ -2135,11 +3251,18 @@
    "track": "coffee",
    "travel": true,
    "pins": [
-    "ship-coffee"
+    "ship-coffee",
+    "place-savannah",
+    "place-charlotte",
+    "place-richmond",
+    "place-newark",
+    "place-brooklyn"
    ],
    "context": {
     "story": "Retail & Coffee",
-    "lane": "Savannah → Brooklyn"
+    "lane": "Savannah → Brooklyn",
+    "origin": "Savannah",
+    "destination": "Brooklyn"
    }
   },
   {
@@ -2150,11 +3273,18 @@
    "track": "coffee",
    "travel": true,
    "pins": [
-    "ship-coffee"
+    "ship-coffee",
+    "place-savannah",
+    "place-charlotte",
+    "place-richmond",
+    "place-newark",
+    "place-brooklyn"
    ],
    "context": {
     "story": "Retail & Coffee",
-    "lane": "Savannah → Brooklyn"
+    "lane": "Savannah → Brooklyn",
+    "origin": "Savannah",
+    "destination": "Brooklyn"
    }
   },
   {
@@ -2165,11 +3295,18 @@
    "track": "coffee",
    "travel": true,
    "pins": [
-    "ship-coffee"
+    "ship-coffee",
+    "place-savannah",
+    "place-charlotte",
+    "place-richmond",
+    "place-newark",
+    "place-brooklyn"
    ],
    "context": {
     "story": "Retail & Coffee",
-    "lane": "Savannah → Brooklyn"
+    "lane": "Savannah → Brooklyn",
+    "origin": "Savannah",
+    "destination": "Brooklyn"
    }
   },
   {
@@ -2180,11 +3317,18 @@
    "track": "coffee",
    "travel": true,
    "pins": [
-    "ship-coffee"
+    "ship-coffee",
+    "place-savannah",
+    "place-charlotte",
+    "place-richmond",
+    "place-newark",
+    "place-brooklyn"
    ],
    "context": {
     "story": "Retail & Coffee",
-    "lane": "Savannah → Brooklyn"
+    "lane": "Savannah → Brooklyn",
+    "origin": "Savannah",
+    "destination": "Brooklyn"
    }
   },
   {
@@ -2194,11 +3338,18 @@
    "layout": "lab",
    "track": "pharma",
    "pins": [
-    "ship-pharma"
+    "ship-pharma",
+    "place-atlanta",
+    "place-charlotte",
+    "place-richmond",
+    "place-newark",
+    "place-boston"
    ],
    "context": {
     "story": "Cold-Chain Pharma",
-    "lane": "Atlanta → Boston"
+    "lane": "Atlanta → Boston",
+    "origin": "Atlanta",
+    "destination": "Boston"
    }
   },
   {
@@ -2208,12 +3359,20 @@
    "layout": "lab",
    "track": "pharma",
    "travel": true,
+   "needs": "models/charlotte",
    "pins": [
-    "ship-pharma"
+    "ship-pharma",
+    "place-atlanta",
+    "place-charlotte",
+    "place-richmond",
+    "place-newark",
+    "place-boston"
    ],
    "context": {
     "story": "Cold-Chain Pharma",
-    "lane": "Atlanta → Boston"
+    "lane": "Atlanta → Boston",
+    "origin": "Atlanta",
+    "destination": "Boston"
    }
   },
   {
@@ -2224,11 +3383,18 @@
    "track": "pharma",
    "travel": true,
    "pins": [
-    "ship-pharma"
+    "ship-pharma",
+    "place-atlanta",
+    "place-charlotte",
+    "place-richmond",
+    "place-newark",
+    "place-boston"
    ],
    "context": {
     "story": "Cold-Chain Pharma",
-    "lane": "Atlanta → Boston"
+    "lane": "Atlanta → Boston",
+    "origin": "Atlanta",
+    "destination": "Boston"
    }
   },
   {
@@ -2239,11 +3405,18 @@
    "track": "pharma",
    "travel": true,
    "pins": [
-    "ship-pharma"
+    "ship-pharma",
+    "place-atlanta",
+    "place-charlotte",
+    "place-richmond",
+    "place-newark",
+    "place-boston"
    ],
    "context": {
     "story": "Cold-Chain Pharma",
-    "lane": "Atlanta → Boston"
+    "lane": "Atlanta → Boston",
+    "origin": "Atlanta",
+    "destination": "Boston"
    }
   },
   {
@@ -2254,11 +3427,18 @@
    "track": "pharma",
    "travel": true,
    "pins": [
-    "ship-pharma"
+    "ship-pharma",
+    "place-atlanta",
+    "place-charlotte",
+    "place-richmond",
+    "place-newark",
+    "place-boston"
    ],
    "context": {
     "story": "Cold-Chain Pharma",
-    "lane": "Atlanta → Boston"
+    "lane": "Atlanta → Boston",
+    "origin": "Atlanta",
+    "destination": "Boston"
    }
   },
   {
@@ -2268,11 +3448,17 @@
    "layout": "lab",
    "track": "auto",
    "pins": [
-    "ship-auto"
+    "ship-auto",
+    "place-norfolk",
+    "place-richmond",
+    "place-baltimore",
+    "place-harrisburg"
    ],
    "context": {
     "story": "Automotive Parts",
-    "lane": "Norfolk → Harrisburg"
+    "lane": "Norfolk → Harrisburg",
+    "origin": "Norfolk",
+    "destination": "Harrisburg"
    }
   },
   {
@@ -2283,11 +3469,17 @@
    "track": "auto",
    "travel": true,
    "pins": [
-    "ship-auto"
+    "ship-auto",
+    "place-norfolk",
+    "place-richmond",
+    "place-baltimore",
+    "place-harrisburg"
    ],
    "context": {
     "story": "Automotive Parts",
-    "lane": "Norfolk → Harrisburg"
+    "lane": "Norfolk → Harrisburg",
+    "origin": "Norfolk",
+    "destination": "Harrisburg"
    }
   },
   {
@@ -2298,11 +3490,17 @@
    "track": "auto",
    "travel": true,
    "pins": [
-    "ship-auto"
+    "ship-auto",
+    "place-norfolk",
+    "place-richmond",
+    "place-baltimore",
+    "place-harrisburg"
    ],
    "context": {
     "story": "Automotive Parts",
-    "lane": "Norfolk → Harrisburg"
+    "lane": "Norfolk → Harrisburg",
+    "origin": "Norfolk",
+    "destination": "Harrisburg"
    }
   },
   {
@@ -2313,11 +3511,17 @@
    "track": "auto",
    "travel": true,
    "pins": [
-    "ship-auto"
+    "ship-auto",
+    "place-norfolk",
+    "place-richmond",
+    "place-baltimore",
+    "place-harrisburg"
    ],
    "context": {
     "story": "Automotive Parts",
-    "lane": "Norfolk → Harrisburg"
+    "lane": "Norfolk → Harrisburg",
+    "origin": "Norfolk",
+    "destination": "Harrisburg"
    }
   }
  ]

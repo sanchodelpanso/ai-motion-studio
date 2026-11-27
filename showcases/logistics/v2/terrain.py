@@ -10,7 +10,7 @@ Writes to scenes/assets/varden-freight/terrain/:
               every 150 m, state lines; the sea's pixels filled with the nearest land so nothing dark bleeds in
 - sea.jpg     the sea: navy, lighter over the shelf, depth contours every 500 m
 - height.png  the relief for the mesh, 640 across: R and G a 16-bit height (0 to HMAX m), B the land (255)
-- mask.png    the land at 2048 px across, for a crisp shore (the land's alpha and the shore's wall)
+- mask.png    the land at 4096 px across (the US coast from the Census outlines), for a crisp shore (the land's alpha and the shore's wall)
 - terrain.json where it all lies in the world (km, x east, z south), for the part
 
 The projection: x = (lon - LON0) cos(LAT0) km per degree, z = -(lat - LAT0) km per degree (north is -z); 1 unit = 1 km.
@@ -118,6 +118,56 @@ def borders(w, h, extent):
     return np.array(img.resize((w, h), Image.LANCZOS), dtype=np.float32) / 255
 
 
+def us_land(w, h, extent, s=2):
+    """The US's land from the Census Bureau's 1:500k state outlines (public domain; data/census/, fetched by hand from
+    www2.census.gov/geo/tiger/GENZ2023/kml/cb_2023_us_state_500k.zip): the coast to about 100 m, where the 1 arc-minute
+    grid gives about 2 km. 0-1 at w x h, drawn s times larger and filtered down. None when the file is not there."""
+    path = os.path.join(DATA, 'census', 'cb_2023_us_state_500k.kml')
+    if not os.path.exists(path):
+        return None
+    import xml.etree.ElementTree as ET
+    ns = '{http://www.opengis.net/kml/2.2}'
+    img = Image.new('L', (w * s, h * s), 0)
+    d = ImageDraw.Draw(img)
+    x0, x1, z0, z1 = extent
+
+    def ring(el):
+        pts = []
+        for t in el.text.split():
+            lon, lat = (float(v) for v in t.split(',')[:2])
+            x, z = project(lat, lon)
+            pts.append(((x - x0) / (x1 - x0) * w * s, (z - z0) / (z1 - z0) * h * s))
+        return pts
+    for pg in ET.parse(path).iter(ns + 'Polygon'):
+        outer = pg.find(f'{ns}outerBoundaryIs/{ns}LinearRing/{ns}coordinates')
+        pts = ring(outer)
+        if len(pts) < 3 or max(p[0] for p in pts) < 0 or min(p[0] for p in pts) > w * s or max(p[1] for p in pts) < 0 or min(p[1] for p in pts) > h * s:
+            continue
+        d.polygon(pts, fill=255)
+        for inner in pg.findall(f'{ns}innerBoundaryIs/{ns}LinearRing/{ns}coordinates'):
+            d.polygon(ring(inner), fill=0)
+    return np.array(img.resize((w, h), Image.LANCZOS), dtype=np.float32) / 255
+
+
+def with_us_coast(land, w, h, extent):
+    """The land with the US's Atlantic coast drawn from the Census outlines, where the grid's 2 km cells lose harbours
+    and bays (New York's Upper Bay, Boston's, the Chesapeake's rivers): within about 8 km of the grid's shore, south of
+    Maine's border with Canada and away from the Great Lakes (whose Canadian shore the outlines do not have)."""
+    us = us_land(w, h, extent)
+    if us is None:
+        print('no Census outlines in data/census: the coast stays the grid\'s')
+        return land
+    x0, x1, z0, z1 = extent
+    zs = z0 + (np.arange(h) + .5) / h * (z1 - z0)
+    xs = x0 + (np.arange(w) + .5) / w * (x1 - x0)
+    lat = (LAT0 - zs / KM)[:, None]
+    lon = (LON0 + xs / (math.cos(math.radians(LAT0)) * KM))[None, :]
+    zone = (lat < 44.6) & ~((lon < -76.0) & (lat > 41.4))
+    near = blur(land.astype(np.float32), max(2, round(8.0 / ((x1 - x0) / w))))
+    coastal = (near > .002) & (near < .998)
+    return np.where(zone & coastal, us > .5, land)
+
+
 def project(lat, lon):
     return (lon - LON0) * math.cos(math.radians(LAT0)) * KM, -(lat - LAT0) * KM
 
@@ -138,7 +188,7 @@ def main():
     hh = resize(h, W, H)
     # the shore: the land smoothed a little before it is cut at 0 m, then opened (shrunk and grown back) so islets and
     # one-pixel spits go and the coast reads as one smooth line
-    land = open_(blur(hh, 2) > 0, 3)
+    land = with_us_coast(open_(blur(hh, 2) > 0, 3), W, H, extent)
     cell = (xb - xa) / W * 1000           # m a pixel
     ex = 26.0
     hs_ = blur(hh, 5)                      # the relief smoothed over about two of the grid's cells: no foil grain
@@ -172,10 +222,10 @@ def main():
     col = np.where(land[..., None], col, np.where(have[..., None] > 0, fill, LAND_LIGHT))
     Image.fromarray(np.clip(col, 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'land.jpg'), quality=88)
 
-    # ---- sea.jpg: 2048 across ----
-    Ws, Hs = 3072, round(3072 * H / W)
+    # ---- sea.jpg: 4096 across ----
+    Ws, Hs = 4096, round(4096 * H / W)
     hs = resize(h, Ws, Hs)
-    land_s = open_(blur(hs, 1) > 0, 2)
+    land_s = resize(land.astype(np.float32) * 255, Ws, Hs, Image.BILINEAR) > 127.5
     depth = np.clip(-blur(hs, 2), 0, 6000)
     t = np.clip(depth / 3000.0, 0, 1) ** 0.55
     sea = SHELF + (DEEP - SHELF) * t[..., None]

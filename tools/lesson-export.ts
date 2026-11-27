@@ -155,8 +155,14 @@ function talkConfig(file: LessonFile, settings: LessonExportSettings) {
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /** CSS for the player on the page, for each fit (the card keeps its own aspect: the player sets it). */
-const fitCss = (fit: ExportFit, [W, H]: [number, number]) => fit === 'window'
-  ? `html, body { height: 100%; } body { margin: 0; display: grid; place-items: center; background: #0E1116; overflow: hidden; }
+const fitCss = (fit: ExportFit, [W, H]: [number, number], fill = false) => fit === 'window'
+  ? fill
+    // a piece that takes its page's shape (Lesson.fill): the whole window, edge to edge
+    ? `html, body { height: 100%; } body { margin: 0; background: #0B1220; overflow: hidden; }
+  lesson-player { width: 100vw; height: 100dvh; }
+  /* (what shows before the player's script has arrived: the brand, the player's own loading screen takes over) */
+  .boot { margin: 0; height: 100%; display: grid; place-items: center; font: 700 22px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .9); }`
+    : `html, body { height: 100%; } body { margin: 0; display: grid; place-items: center; background: #0E1116; overflow: hidden; }
   lesson-player { width: min(100vw, calc(100dvh * ${W} / ${H})); }`
   : fit === 'fixed'
     ? `body { margin: 0; padding: 24px; background: #0E1116; } lesson-player { width: ${W}px; max-width: 100%; margin: 0 auto; }`
@@ -173,12 +179,12 @@ function siteHtml(lesson: Lesson, settings: LessonExportSettings, size: [number,
 <link rel="icon" href="data:,">
 <style>
   lesson-player { display: block; }
-  ${fitCss(settings.fit, size)}
+  ${fitCss(settings.fit, size, !!lesson.fill)}
 </style>
 <script type="module" src="./player.js"></script>
 </head>
 <body>
-<lesson-player ${attrs}></lesson-player>
+<lesson-player ${attrs}>${lesson.fill ? `<p class="boot">${esc(lesson.brand ?? lesson.title)}</p>` : ''}</lesson-player>
 <script>
   // What the lesson reports (a step started, an attempt, a pass, a click on a hotspot): send it to your analytics here.
   document.addEventListener('lesson-event', e => { /* e.detail: { type, lesson, step, at, … } */ });

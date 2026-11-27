@@ -23,6 +23,8 @@ export interface Knob {
   at?: 'counters';
   /** Values drawn as an area chart over a timeline's track, one a stop (the atlas chrome's month scrubber). */
   chart?: number[];
+  /** Notes over the chart at stops (an index, a few words): the season's peak, the winter's dip. */
+  chartNotes?: { at: number; text: string }[];
 }
 
 /**
@@ -353,7 +355,13 @@ export interface Step {
   /** Callouts on a model: a label at a place of the picture (frame px, its middle), a line to a part's point; hovering one holds a channel ("fleet.hl", 2). */
   callouts?: { on: string; anchor: string; text: string; at: [number, number]; tone?: 'amber' | 'cyan'; hl?: [string, number]; knob?: string; stops?: number[] }[];
   /** A turntable: the camera turned round a point by dragging the picture, to preset angles (degrees) by buttons, swaying gently while idle (`idle` degrees either way). */
-  orbit?: { pivot: [number, number, number]; presets?: { label: string; deg: number }[]; idle?: number };
+  orbit?: { pivot: [number, number, number]; presets?: { label: string; deg: number }[]; idle?: number; zoom?: [number, number]; dolly?: number };
+  /** Free looking on a step's view: dragging pans (`pan`, km either way at most) or turns (`turn`, degrees either way), the wheel zooms (`zoom`: the nearest and furthest, as parts of the view's distance). Reset when the step changes. */
+  look?: { pan?: number; turn?: number; zoom?: [number, number] };
+  /** A row of sibling views at the top left (the offices): a label, and each view's label and step. */
+  switcher?: { label: string; items: { label: string; go: string }[] };
+  /** What the step waits for before its picture is whole (an asset path's part, as "models/charlotte"): a loading note shows until it lands. */
+  needs?: string;
   /** Reached by a dissolve, not a flight (a place apart from the map: a studio). */
   arrive?: 'dissolve';
   /** What the step is about, for the quote form it opens (hub, origin, destination, lane). */
@@ -395,6 +403,8 @@ export interface Lesson {
    * (960 × 600, an editorial one 960 × 540) when left out. Panels keep their size; the picture takes the rest.
    */
   viewport?: [number, number];
+  /** The card takes the shape of the place it is given (a full window): its height the viewport's (or 600), its width as the place's shape asks; a tall narrow place gets the narrow layout. */
+  fill?: boolean;
   /**
    * Where a live conversation's lines go (Step.talk): an address, relative to the lesson file. The studio's own route when
    * left out; an export sets it to its server's, or `false` when it has none (the conversation plays from its tasks'
@@ -429,7 +439,7 @@ export interface Lesson {
   counters?: Counter[];
   tracks?: Record<string, Track>;
   /** The atlas chrome's guided tour (its "tour" action): steps in order, each held so many seconds, a hotspot opened, a knob set; at the end the quote form when `quote`. */
-  tour?: { step: string; hold: number; spot?: string; set?: Record<string, string>; title?: string; quote?: boolean }[];
+  tour?: { step: string; hold: number; spot?: string; set?: Record<string, string>; title?: string; text?: string; quote?: boolean }[];
   /** The atlas chrome's quote form: its title and line, the desks a request goes to (the first whose words match its context), the cargo and volume choices. */
   quote?: { title: string; intro?: string; desks: { name: string; match: string[] }[]; cargo: string[]; volumes?: string[] };
   steps: Step[];

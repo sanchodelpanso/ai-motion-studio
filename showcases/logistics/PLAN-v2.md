@@ -180,6 +180,34 @@ Not done:
 - **Testing on other machines:** frame time on the M1 Air is still to measure, and the phone layout is not built.
 - **Real services:** spec sheets and quotes fire events only; there is no PDF or CRM behind them.
 
+### Review fixes (2026-11-27)
+
+The creator's review of the exported page ("not ideal", agency quality for a client) listed nine faults, missing
+features and a craft gap against the concepts. All were done; `stage.ts` stays the source of the board (rerun it, then
+`GET /api/storyboards/varden-freight/lesson/check` to resync the scenes).
+
+| What | How |
+|---|---|
+| Savannah's black speckles and slab of a river | Corner light baked at zero where pieces touch is floored in `diorama()` (`floor`); the river is a `water()` surface (lighter along the quay, ripples, its far edges fading into the plate) raised over the quay's baked side wall |
+| Hotspots under the dossier, labels over it | Marks whose point is under a panel, or right of the drawer's edge, are hidden (a phone's sheet covers only what is under it) |
+| The turntable sliding off the picture | It turns round the reefer rig's middle and stands back as it turns side-on (`orbit.dolly`); callouts follow their points when turned and step clear of each other |
+| Boston unreachable | Every Offices view shows all three offices; a switcher (`Step.switcher`) at the top left |
+| Quote form left open, Escape dead after it | A form closes when the view changes or the tour starts; Escape with nothing focused works page-wide |
+| The month scrubber | The whole band (chart, groove, months) takes presses and drags |
+| A slow line | The brand shows before the script, then a loading screen until the map's terrain lands; the dioramas, region and fleet load after the map (`globalThis.__vfReady`); a view whose model is still coming shows a note (`Step.needs`) |
+| Seven dead hubs | Every hub has a badge and a step: a map view and a dossier with its own photo (`hub-atlanta` … `hub-boston`, photos.ts), a link to its story or office |
+| Back | A new view is a new history entry; Back and Forward fly to it |
+| Free explore | The map pans by dragging and zooms with the wheel (`Step.look`); the dioramas turn and zoom (`orbit`) |
+| The year | The month is the season (a winter dip, the Q4 peak): monthly shipments, on-time and miles; the routes' light denser and brighter with the month's volume; notes over the chart |
+| Stories | Stops at Charlotte and Savannah are the dioramas, at New York harbour the region; the way still to go is a quiet amber; the stops' names on the map; legs between far places rise over the map; the quote form gets the lane's two ends |
+| Tour | Seven stops with a line each, a case study among them, 57 s |
+| Full window and phone | `Lesson.fill`: the card takes the window's shape edge to edge (the export's page fills the window); a tall narrow window gets the phone layout (bar in two rows, panels full width, the drawer a sheet at the foot, the camera framing the subject above it) |
+| Charlotte white on white | A grade on the baked light (`contrast`, shadows deeper, colours kept), the camera nearer, the glass roof more opaque |
+| Toy trucks | The tractor rebuilt: a tapered rounded cab, split windshield, visor and amber lamps, stacks, fenders, deeper wheels |
+| Soft coast close up | The US coast from the Census Bureau's 1:500k state outlines (`data/census/`, by hand from census.gov) within 8 km of the grid's shore; the mask at 4096 px: New York's Upper Bay, Boston harbour, the Chesapeake's rivers |
+| Routes through the HQ; bare Boston and Baltimore | The HQ stands off the routes' junction; small office buildings at Boston and Baltimore carry their pins |
+| Small things | Map trucks larger; shipment tags without the "i"; the open badge clear of the lanes; row figures' labels in two even lines; the cargo list fits; form errors in words; no "nothing is sent" lines |
+
 ### Phase 2's staging plan: the Charlotte diorama (`2-charlotte.png`)
 
 What is in the frame, at the concept's angle (perspective, about 35° down, from the south-east), the building left of

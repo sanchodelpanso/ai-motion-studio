@@ -59,7 +59,8 @@ export const ATLAS_CSS = `
 .kpi .v { font: 400 17.5px/22px var(--font); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .kpis.row .kpi .v { font-size: 17px; font-weight: 500; }
 .kpi .v small { font-size: 11.5px; font-weight: 400; }
-.kpi .l { font: 400 10.5px/13px var(--font); color: #4B5563; }
+.kpi .l { font: 400 10.5px/13px var(--font); color: #4B5563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpis.row .kpi .l { font-size: 10px; white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; min-height: 26px; }
 .kpi .d { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; background: #D1FAE5; color: #047857; font: 500 9.5px/16px var(--font); vertical-align: 3px; }
 .badges { margin: 0 7px; display: flex; gap: 5px; flex-wrap: wrap; }
 .badges span { height: 20px; padding: 0 9px; border-radius: 10px; border: 1px solid rgba(11, 18, 32, .16); background: rgba(255, 255, 255, .5); font: 500 9.5px/18px var(--font); color: #1F2937; }
@@ -75,8 +76,8 @@ export const ATLAS_CSS = `
 .bento .disp .dimg { position: absolute; top: 0; left: 50%; height: 100%; transform: translateX(-50%); }
 .bento .disp img { width: 100%; height: 100%; display: block; }
 .bento .lcd { position: absolute; display: grid; place-content: center; text-align: center; color: #D9ECFF; text-shadow: 0 0 6px rgba(140, 200, 255, .8); }
-.bento .lcd b { font: 400 17px/18px var(--font); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-.bento .lcd span { font: 500 6.5px/9px var(--font); letter-spacing: .12em; }
+.bento .lcd b { font: 400 13px/15px var(--font); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.bento .lcd span { font: 500 5.5px/8px var(--font); letter-spacing: .12em; }
 .bento .livec { position: relative; border-radius: 9px; padding: 8px 9px; background: #2C3644; color: #fff; display: flex; flex-direction: column; overflow: hidden; }
 .bento .livec b { font: 500 12px/15px var(--font); }
 .bento .livec .st { font: 400 10px/13px var(--font); color: rgba(255, 255, 255, .8); }
@@ -91,7 +92,7 @@ export const ATLAS_CSS = `
 .person .role { display: block; font: 400 10.5px/14px var(--font); color: #4B5563; }
 .person q { quotes: '“' '”'; display: block; margin-top: 5px; font: 400 10.5px/14.5px var(--font); color: #1F2937; }
 .drawer .buttons { margin-top: 2px; padding: 8px 7px 0; border-top: 1px solid rgba(11, 18, 32, .1); display: flex; gap: 7px; }
-.drawer .buttons button, .quote-form .send { flex: 1; min-height: 30px; padding: 4px 10px; border-radius: 16px; font: 500 11px/13px var(--font); cursor: pointer; transition: transform 150ms, box-shadow 150ms; }
+.drawer .buttons button, .quote-form .send { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 30px; padding: 4px 10px; border-radius: 16px; font: 500 11px/13px var(--font); cursor: pointer; transition: transform 150ms, box-shadow 150ms; }
 .drawer .buttons .outline { border: 1px solid rgba(11, 18, 32, .3); background: rgba(255, 255, 255, .45); color: #0B1220; }
 .drawer .buttons .amber, .quote-form .send { border: 0; background: linear-gradient(180deg, #F8AC3E, #EE941D); color: #fff; box-shadow: 0 6px 16px rgba(245, 158, 11, .35); }
 .drawer .buttons button:hover, .quote-form .send:hover { transform: translateY(-1px); }
@@ -103,13 +104,19 @@ export const ATLAS_CSS = `
 .presets { position: absolute; z-index: 3; left: 50%; bottom: 16px; transform: translateX(calc(-50% - 140px)); display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(255, 255, 255, .66); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 8px 22px rgba(11, 18, 32, .14); }
 .presets button { height: 24px; padding: 0 11px; border: 0; border-radius: 12px; background: none; font: 500 11px/1 var(--font); color: #374151; cursor: pointer; }
 .presets button:hover { background: rgba(11, 18, 32, .06); }
+.presets button[aria-pressed="true"] { background: #0B1220; color: #fff; }
+.presets .hint { align-self: center; }
 .presets .hint { align-self: center; padding: 0 8px 0 6px; line-height: 24px; font: 400 10.5px/1 var(--font); color: #6B7280; }
 
-.stories { position: absolute; z-index: 3; left: 14px; top: 70px; width: 300px; padding: 9px 10px 10px; border-radius: 12px; background: rgba(240, 243, 246, .66); -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 10px 30px rgba(11, 18, 32, .16); }
-.stories .k { margin: 0 0 7px 2px; font: 500 9.5px/12px var(--font); letter-spacing: .08em; text-transform: uppercase; color: #4B5563; }
-.stories .row { display: flex; gap: 5px; }
-.stories button { flex: 1; height: 28px; padding: 0 6px; border-radius: 14px; border: 1px solid rgba(11, 18, 32, .18); background: rgba(255, 255, 255, .5); font: 500 11px/1 var(--font); color: #0B1220; cursor: pointer; white-space: nowrap; }
-.stories button[aria-pressed="true"] { background: #0B1220; border-color: #0B1220; color: #fff; }
+.stories, .switcher { position: absolute; z-index: 3; left: 14px; top: 70px; width: 300px; padding: 9px 10px 10px; border-radius: 12px; background: rgba(240, 243, 246, .66); -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 10px 30px rgba(11, 18, 32, .16); }
+.switcher { top: 108px; width: auto; }
+.stories { width: auto; min-width: 300px; }
+.stories button { flex: none; padding: 0 10px; }
+.stories .k, .switcher .k { margin: 0 0 7px 2px; font: 500 9.5px/12px var(--font); letter-spacing: .08em; text-transform: uppercase; color: #4B5563; }
+.stories .row, .switcher .row { display: flex; gap: 5px; }
+.stories button, .switcher button { flex: 1; height: 28px; padding: 0 6px; border-radius: 14px; border: 1px solid rgba(11, 18, 32, .18); background: rgba(255, 255, 255, .5); font: 500 11px/1 var(--font); color: #0B1220; cursor: pointer; white-space: nowrap; }
+.switcher button { flex: none; padding: 0 12px; }
+.stories button[aria-pressed="true"], .switcher button[aria-pressed="true"] { background: #0B1220; border-color: #0B1220; color: #fff; }
 .stories .route { margin: 7px 2px 0; font: 400 11px/14px var(--font); color: #1F2937; }
 .waypoints { position: absolute; z-index: 3; left: 14px; right: 290px; bottom: 14px; padding: 10px 22px 8px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(36, 46, 62, .84); -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3); box-shadow: 0 10px 30px rgba(11, 18, 32, .25); }
 .waypoints .track { position: relative; height: 40px; }
@@ -125,10 +132,12 @@ export const ATLAS_CSS = `
 .waypoints .wl.first { transform: none; text-align: left; }
 .waypoints .wl.last { transform: translateX(-100%); text-align: right; }
 
-.tour-pill { position: absolute; z-index: 8; right: 290px; top: 70px; display: flex; align-items: center; gap: 10px; padding: 5px 6px 5px 6px; border-radius: 18px; background: rgba(11, 18, 32, .8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #fff; box-shadow: 0 10px 26px rgba(11, 18, 32, .3); font: 400 11.5px/1 var(--font); }
+.tour-pill { position: absolute; z-index: 8; left: 364px; max-width: 300px; top: 70px; display: flex; align-items: center; gap: 10px; padding: 5px 6px 5px 6px; border-radius: 18px; background: rgba(11, 18, 32, .8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #fff; box-shadow: 0 10px 26px rgba(11, 18, 32, .3); font: 400 11.5px/1 var(--font); }
 .tour-pill button { width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; cursor: pointer; display: grid; place-items: center; }
 .tour-pill button svg { width: 12px; height: 12px; }
-.tour-pill .tt { min-width: 190px; }
+.tour-pill .tt { min-width: 0; flex: 1; }
+.tour-pill .tsay { margin-top: 4px; font: 400 11px/15px var(--font); color: rgba(255, 255, 255, .8); white-space: normal; }
+.tour-pill .tsay:empty { display: none; }
 .tour-pill .tt b { font-weight: 600; margin-right: 6px; }
 .tour-pill .bar { margin-top: 5px; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, .2); overflow: hidden; }
 .tour-pill .bar span { display: block; height: 100%; width: 0; background: #F59E0B; }
@@ -144,13 +153,71 @@ export const ATLAS_CSS = `
 .quote-form input, .quote-form select, .quote-form textarea { box-sizing: border-box; width: 100%; min-width: 0; height: 28px; padding: 0 9px; border-radius: 7px; border: 1px solid rgba(11, 18, 32, .16); background: #fff; font: 400 12px/1 var(--font); color: #0B1220; }
 .quote-form textarea { height: 46px; padding: 6px 9px; resize: none; line-height: 15px; }
 .quote-form .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px; }
+.quote-form .two.wide1 { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.quote-form select { padding: 0 4px 0 7px; font-size: 11.5px; }
+.quote-form input:focus, .quote-form select:focus, .quote-form textarea:focus { outline: none; border-color: #F59E0B; box-shadow: 0 0 0 3px rgba(245, 158, 11, .18); }
+.quote-form .err { margin-top: -1px; font: 400 10px/12px var(--font); color: #C2410C; }
+.quote-form .err:empty { display: none; }
 .quote-form .send { flex: none; margin-top: 4px; height: 34px; font-size: 12px; }
 .quote-form .fine { margin: 0; font: 400 11px/14px var(--font); color: #5B6472; text-align: center; }
-.quote-form .bad { border-color: #E5484D; }
+.quote-form .bad { border-color: #E5484D; box-shadow: 0 0 0 2px rgba(229, 72, 77, .12); }
 .quote-form.sent .done { margin: auto 0; display: grid; justify-items: center; gap: 8px; text-align: center; }
 .quote-form .done svg { width: 44px; height: 44px; }
 .quote-form .done b { font: 600 15px/20px var(--font); }
 .quote-form .done p { margin: 0; font: 400 11.5px/16px var(--font); color: #4B5563; }
+`;
+
+export const ATLAS_MORE_CSS = `
+/* the first load: the brand over the night sea, a thin amber line filling as the map's terrain lands */
+.loader { position: absolute; inset: 0; z-index: 30; display: grid; place-content: center; justify-items: center; gap: 16px; border-radius: inherit; background: radial-gradient(120% 90% at 50% 40%, #13213A 0%, #0B1220 60%, #070C16 100%); color: #fff; transition: opacity 600ms ease, visibility 0s linear 600ms; }
+.loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader .lw { margin: 0; font: 700 22px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; }
+.loader .lw span { font-weight: 400; }
+.loader .lt { margin: 0; font: 400 12px/16px var(--font); color: rgba(255, 255, 255, .62); letter-spacing: .02em; }
+.loader .lb { width: 180px; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.loader .lb span { display: block; height: 100%; width: 0; background: #F59E0B; box-shadow: 0 0 8px rgba(245, 158, 11, .8); transition: width 300ms ease; }
+/* a view whose model is still on its way */
+.loadnote { position: absolute; z-index: 6; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 9px; padding: 9px 16px 9px 12px; border-radius: 18px; background: rgba(11, 18, 32, .78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; font: 500 12px/1 var(--font); font-variant-numeric: tabular-nums; box-shadow: 0 10px 28px rgba(11, 18, 32, .3); pointer-events: none; }
+.loadnote[hidden] { display: none; }
+.loadnote i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .25); border-top-color: #F59E0B; animation: vf-spin 800ms linear infinite; }
+@keyframes vf-spin { to { transform: rotate(360deg); } }
+/* a card that takes its page's shape: no frame round it */
+.stage.atlas.fill, .stage.atlas.fill .view { border-radius: 0; box-shadow: none; }
+.stage.atlas.fill .loader { border-radius: 0; }
+
+/* ---- the narrow card (a phone): the bar in two rows, panels full width, the drawer a sheet at the foot ---- */
+.stage.atlas.narrow .head { height: auto; flex-wrap: wrap; row-gap: 0; padding: 8px 10px 0 14px; left: 8px; right: 8px; top: 8px; }
+.stage.atlas.narrow .wordmark { font-size: 13px; flex: 1; }
+.stage.atlas.narrow .top-actions button { height: 28px; padding: 0 11px; font-size: 11.5px; }
+.stage.atlas.narrow .nav { order: 3; flex: 1 0 100%; justify-content: space-between; gap: 0; }
+.stage.atlas.narrow .nav button { height: 38px; padding: 0 6px; font-size: 12.5px; }
+.stage.atlas.narrow .counters { left: 8px; right: 8px; top: 100px; }
+.stage.atlas.narrow .counters .nums { grid-template-columns: 1fr 1.25fr .9fr; padding: 9px 6px 8px; }
+.stage.atlas.narrow .counters .num { font-size: 16px; line-height: 20px; }
+.stage.atlas.narrow .counters .lab { font-size: 9.5px; }
+.stage.atlas.narrow .counters .extra .chips { flex-wrap: nowrap; justify-content: space-between; }
+.stage.atlas.narrow .chips button, .stage.atlas.narrow .counters .extra .chips button { padding: 0 10px; }
+.stage.atlas.narrow .dock { left: 8px; right: 8px; bottom: 8px; padding: 6px 12px 4px 10px; }
+.stage.atlas.narrow .tl-label { font-size: 10px; }
+.stage.atlas.narrow .drawer, .stage.atlas.narrow .quote-form { left: 8px; right: 8px; width: auto; top: auto; bottom: 8px; max-height: 54%; overflow-y: auto; }
+.stage.atlas.narrow .drawer .photo { height: 118px; }
+.stage.atlas.narrow .stories, .stage.atlas.narrow .switcher, .stage.atlas.narrow .chipcard { left: 8px; right: 8px; width: auto; top: 100px; }
+.stage.atlas.narrow .switcher { top: 140px; }
+.stage.atlas.narrow .stories .route { display: none; }
+.stage.atlas.narrow .backchip { top: 100px; left: 8px; }
+.stage.atlas.narrow .waypoints { display: none; }
+.stage.atlas.narrow .presets { top: 152px; bottom: auto; left: auto; right: 8px; transform: none; }
+.stage.atlas.narrow .presets .hint { display: none; }
+.stage.atlas.narrow .callout { display: none !important; }
+.stage.atlas.narrow .atlas-layer svg.leads .lead:not(.amber) { display: none; }
+.stage.atlas.narrow .tour-pill { left: 8px; right: 8px; top: auto; bottom: calc(54% + 16px); }
+.stage.atlas.narrow .tour-pill .tt { min-width: 0; flex: 1; }
+.stage.atlas.narrow .spot-card { width: 170px; }
+.stage.atlas.narrow .spot-card img { height: 78px; }
+.stage.atlas.narrow .office .thumb { display: none; }
+.stage.atlas.narrow .pin-label.open:not(:hover) .badge-card { opacity: 0; }
+.stage.atlas.narrow .dock { bottom: 30px; padding-bottom: 8px; }
+.stage.atlas.narrow .tl-note { font-size: 9px; }
 `;
 
 const esc = (s: string) => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
@@ -188,7 +255,7 @@ export class Atlas {
   private readonly leads: SVGSVGElement;
   private spots: { id: string; pin: Pin; mark: HTMLButtonElement; card: HTMLDivElement; line: SVGPathElement; open: boolean }[] = [];
   private offices: { id: string; pin: Pin; el: HTMLButtonElement }[] = [];
-  private callouts: { c: NonNullable<Step['callouts']>[number]; label: HTMLDivElement; dot: HTMLDivElement; line: SVGPathElement }[] = [];
+  private callouts: { c: NonNullable<Step['callouts']>[number]; label: HTMLDivElement; dot: HTMLDivElement; line: SVGPathElement; base?: [number, number] }[] = [];
   private drawer: HTMLElement | null = null;
   private step: Step | null = null;
   private quoteEl: HTMLElement | null = null;
@@ -197,8 +264,18 @@ export class Atlas {
   /** The knobs' stops now (callouts shown for some stops only). */
   private kn: Record<string, number> = {};
 
+  private readonly loader: HTMLElement;
+  private readonly loadBar: HTMLElement;
+  private readonly loadNote: HTMLElement;
+
   constructor(host: HTMLElement, private readonly view: HTMLElement, private readonly lesson: Lesson, private readonly on: AtlasHandlers, private readonly root: URL) {
     this.layer = h('div', { class: 'atlas-layer' });
+    const [w0, ...wr] = (lesson.brand ?? lesson.title ?? '').split(' ');
+    this.loader = h('div', { class: 'loader', role: 'status', 'aria-live': 'polite' }, `<p class="lw">${esc(w0)}${wr.length ? ` <span>${esc(wr.join(' '))}</span>` : ''}</p><div class="lb"><span></span></div><p class="lt">Loading the live network…</p>`);
+    this.loadBar = this.loader.querySelector('.lb span')!;
+    host.append(this.loader);
+    this.loadNote = h('div', { class: 'loadnote', role: 'status', hidden: true }, '<i></i><span></span>');
+    view.append(this.loadNote);
     // a press anywhere but on the tour's own pill takes the tour's hand off: it pauses
     host.addEventListener('pointerdown', e => { if (this.tourEl && !this.tourEl.contains(e.target as Node)) this.on.tour('pause'); }, { capture: true });
     this.leads = document.createElementNS(NS, 'svg'); this.leads.setAttribute('class', 'leads'); this.leads.setAttribute('aria-hidden', 'true');
@@ -227,10 +304,17 @@ export class Atlas {
       b.onclick = () => this.on.open(this.lesson.home ?? this.lesson.steps[0].id);
       out.push(b);
     }
+    if (step.switcher?.items.length) {
+      const sw = h('div', { class: 'switcher', role: 'group', 'aria-label': step.switcher.label });
+      sw.append(h('p', { class: 'k' }, esc(step.switcher.label)));
+      const row = h('div', { class: 'row' });
+      for (const it of step.switcher.items) { const b = h('button', { type: 'button', 'aria-pressed': String(it.go === step.id) }, esc(it.label)); b.onclick = () => { if (it.go !== step.id) this.on.open(it.go); }; row.append(b); }
+      sw.append(row); out.push(sw);
+    }
     if (step.orbit?.presets?.length) {
       const p = h('div', { class: 'presets', role: 'group', 'aria-label': 'Angles' });
       p.append(h('span', { class: 'hint' }, 'Drag to turn'));
-      for (const s of step.orbit.presets) { const b = h('button', { type: 'button' }, esc(s.label)); b.onclick = () => this.on.orbit(s.deg); p.append(b); }
+      for (const s of step.orbit.presets) { const b = h('button', { type: 'button', 'aria-pressed': String(s.deg === 0) }, esc(s.label)); b.onclick = () => { p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); this.on.orbit(s.deg); }; p.append(b); }
       out.push(p);
     }
     // marks: the step's hotspots and office pins, its callouts
@@ -407,19 +491,26 @@ export class Atlas {
     const label = h('div', { class: 'callout', tabindex: '0' }, esc(c.text));
     const dot = h('div', { class: `callout-dot${c.tone === 'cyan' ? ' cyan' : ''}` });
     const line = document.createElementNS(NS, 'path'); line.setAttribute('class', `lead ${c.tone ?? 'amber'}`);
-    const it = { c, label, dot, line };
+    const it: Atlas['callouts'][number] = { c, label, dot, line };
     const hot = (on: boolean) => { label.classList.toggle('hot', on); line.classList.toggle('hot', on); if (c.hl) this.on.hover(on ? [c.hl[0].split('.')[0], c.hl[0].split('.')[1], c.hl[1]] : null); };
     label.addEventListener('pointerenter', () => hot(true)); label.addEventListener('pointerleave', () => hot(false));
     label.addEventListener('focus', () => hot(true)); label.addEventListener('blur', () => hot(false));
-    label.style.left = `${c.at[0]}px`; label.style.top = `${c.at[1]}px`;
     dot.style.display = 'none';
     this.layer.append(label, dot); this.leads.append(line);
     this.callouts.push(it);
   }
 
   /** Each mark where its point is now (frame px); hidden while the camera flies or the point is off the picture. */
-  frame(anchor: Anchor, flying: boolean, w: number, hh: number) {
-    const inside = (p: [number, number] | null): p is [number, number] => !!p && p[0] > 4 && p[0] < w - 4 && p[1] > 4 && p[1] < hh - 4;
+  frame(anchor: Anchor, flying: boolean, w: number, hh: number, turned = false) {
+    // what lies under the drawer (or the stories' panels) cannot be pressed: hidden as if off the picture
+    const panels = [this.drawer, this.quoteEl, ...this.view.querySelectorAll<HTMLElement>('.drawer, .stories, .switcher, .waypoints, .backchip, .chipcard, .counters:not([hidden]), .dock')].filter((e): e is HTMLElement => !!e && e.isConnected && e.offsetWidth > 0);
+    const narrow = !!this.view.closest('.narrow');
+    const boxes = [...new Set(panels)].map(e => e.matches('.drawer, .quote-form') ? (narrow ? [-1e4, e.offsetTop - 8, 1e4, 1e4] : [e.offsetLeft - 8, -1e4, 1e4, 1e4]) : [e.offsetLeft - 8, e.offsetTop - 8, e.offsetLeft + e.offsetWidth + 8, e.offsetTop + e.offsetHeight + 8]);
+    const under = (p: [number, number]) => boxes.some(([l, t, r, b]) => p[0] > l && p[0] < r && p[1] > t && p[1] < b);
+    const right = this.drawer?.isConnected && !narrow ? this.drawer.offsetLeft - 10 : w - 8;
+    // (a callout's label stays below the panels at the top left: the chips' card)
+    const chips = this.view.querySelector<HTMLElement>('.chipcard'), top = chips?.isConnected ? chips.offsetTop + chips.offsetHeight + 10 : 70;
+    const inside = (p: [number, number] | null): p is [number, number] => !!p && p[0] > 4 && p[0] < w - 4 && p[1] > 4 && p[1] < hh - 4 && !under(p);
     for (const s of this.spots) {
       const p = flying ? null : anchor(s.pin.on, s.pin.anchor), shown = inside(p);
       s.mark.style.display = s.card.style.display = shown ? '' : 'none';
@@ -427,7 +518,7 @@ export class Atlas {
       if (!shown) continue;
       const [x, y] = p!, [dx, dy] = s.pin.spot!.at, cw = s.card.offsetWidth || 226, ch = s.card.offsetHeight || 150;
       s.mark.style.left = `${x}px`; s.mark.style.top = `${y}px`;
-      const cx = Math.max(8, Math.min(w - cw - 8, x + dx)), cy = Math.max(64, Math.min(hh - ch - 8, y + dy));
+      const cx = Math.max(8, Math.min(right - cw, x + dx)), cy = Math.max(64, Math.min(hh - ch - 8, y + dy));
       s.card.style.left = `${cx}px`; s.card.style.top = `${cy}px`;
       // the line from the pin's head to the nearest point of the card's edge
       const hx = x, hy = y - 22, nx = Math.max(cx, Math.min(cx + cw, hx)), ny = Math.max(cy, Math.min(cy + ch, hy));
@@ -440,22 +531,36 @@ export class Atlas {
       if (shown && p![1] < 150) { o.el.style.display = 'none'; continue; }
       if (shown) {
         o.el.style.left = `${p![0]}px`; o.el.style.top = `${p![1]}px`;
-        const tag = o.el.querySelector<HTMLElement>('.tag'), tw = tag?.offsetWidth ?? 0, push = Math.max(0, 10 - (p![0] - tw / 2)) - Math.max(0, p![0] + tw / 2 - (w - 286));
+        const tag = o.el.querySelector<HTMLElement>('.tag'), tw = tag?.offsetWidth ?? 0, push = Math.max(0, 10 - (p![0] - tw / 2)) - Math.max(0, p![0] + tw / 2 - right);
         if (tag) tag.style.transform = push ? `translateX(${push}px)` : '';
         o.el.classList.toggle('flip', p![0] - tw / 2 + push - 110 < 8);
       }
     }
+    const placed: [number, number, number, number][] = [];
     for (const c of this.callouts) {
       const off = !!c.c.knob && !(c.c.stops ?? []).includes(this.kn[c.c.knob] ?? 0);
-      const p = flying || off ? null : anchor(c.c.on, c.c.anchor), shown = !!p;
-      c.label.style.display = flying || off || !p ? 'none' : '';
+      const p = flying || off ? null : anchor(c.c.on, c.c.anchor), shown = !!p && p[0] > 0 && p[0] < right && p[1] > 60 && p[1] < hh;
+      c.label.style.display = shown ? '' : 'none';
       c.dot.style.display = shown ? '' : 'none';
       c.line.setAttribute('visibility', shown ? 'visible' : 'hidden');
       if (!shown) continue;
-      const [x, y] = p!, lw = c.label.offsetWidth, lh = c.label.offsetHeight, [lx, ly] = c.c.at;
+      // at rest the label sits where it was laid out, and its point there is kept; turned, it moves with its point
+      if (!turned) c.base = [p![0], p![1]];
+      const [x, y] = p!, lw = c.label.offsetWidth, lh = c.label.offsetHeight, d = turned && c.base ? [x - c.base[0], y - c.base[1]] : [0, 0];
+      const lx = Math.max(lw / 2 + 8, Math.min(right - lw / 2, c.c.at[0] + d[0]));
+      // (and above the turntable's angle buttons at the foot)
+      let ly = Math.max(top + lh / 2, Math.min(hh - lh / 2 - 58, c.c.at[1] + d[1]));
+      // turned, two labels may meet: the later one steps clear of those already placed (below, else above)
+      for (let k = 0; k < 4; k++) {
+        const hit = placed.find(([l, t, r, b]) => lx - lw / 2 < r && lx + lw / 2 > l && ly - lh / 2 < b && ly + lh / 2 > t);
+        if (!hit) break;
+        ly = hit[3] + lh / 2 + 6 <= hh - 8 ? hit[3] + lh / 2 + 6 : hit[1] - lh / 2 - 6;
+      }
+      placed.push([lx - lw / 2, ly - lh / 2, lx + lw / 2, ly + lh / 2]);
+      c.label.style.left = `${lx}px`; c.label.style.top = `${ly}px`;
       c.dot.style.left = `${x}px`; c.dot.style.top = `${y}px`;
       // out of the label's side toward the point, along a short level run, then straight to the point
-      const right = x > lx, sx = lx + (right ? lw / 2 : -lw / 2), ex = sx + (right ? 1 : -1) * Math.min(28, Math.abs(x - sx) * .4);
+      const toR = x > lx, sx = lx + (toR ? lw / 2 : -lw / 2), ex = sx + (toR ? 1 : -1) * Math.min(28, Math.abs(x - sx) * .4);
       c.line.setAttribute('d', `M${sx.toFixed(1)} ${ly.toFixed(1)} L${ex.toFixed(1)} ${ly.toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}`);
       void lh;
     }
@@ -463,11 +568,11 @@ export class Atlas {
 
   // ---- the guided tour's pill
 
-  tourShow(t: { i: number; n: number; title: string; paused: boolean; k: number } | null) {
+  tourShow(t: { i: number; n: number; title: string; text?: string; paused: boolean; k: number } | null) {
     if (!t) { this.tourEl?.remove(); this.tourEl = null; return; }
     if (!this.tourEl) {
       const el = this.tourEl = h('div', { class: 'tour-pill', role: 'status' });
-      el.innerHTML = `<button type="button" class="pp"></button><div class="tt"><div class="tx"></div><div class="bar"><span></span></div></div><button type="button" class="x" aria-label="End the tour">${CLOSE}</button>`;
+      el.innerHTML = `<button type="button" class="pp"></button><div class="tt"><div class="tx"></div><div class="tsay"></div><div class="bar"><span></span></div></div><button type="button" class="x" aria-label="End the tour">${CLOSE}</button>`;
       el.querySelector<HTMLButtonElement>('.pp')!.onclick = e => { e.stopPropagation(); this.on.tour(el.dataset.paused === '1' ? 'resume' : 'pause'); };
       el.querySelector<HTMLButtonElement>('.x')!.onclick = e => { e.stopPropagation(); this.on.tour('stop'); };
       this.view.append(el);
@@ -476,6 +581,7 @@ export class Atlas {
     el.dataset.paused = t.paused ? '1' : '0';
     pp.innerHTML = t.paused ? PLAY : PAUSE; pp.setAttribute('aria-label', t.paused ? 'Resume the tour' : 'Pause the tour');
     el.querySelector('.tx')!.innerHTML = `<b>Guided tour ${t.i + 1}/${t.n}</b>${esc(t.title)}`;
+    el.querySelector('.tsay')!.textContent = t.text ?? '';
     (el.querySelector('.bar span') as HTMLElement).style.width = `${(t.k * 100).toFixed(1)}%`;
   }
 
@@ -491,20 +597,22 @@ export class Atlas {
     this.closeQuote();
     const desk = q.desks.find(d => d.match.some(m => Object.values(ctx).some(v => v.toLowerCase().includes(m.toLowerCase())))) ?? q.desks[q.desks.length - 1];
     const el = this.quoteEl = h('form', { class: 'quote-form', 'aria-label': kind === 'spec' ? 'Spec sheet' : q.title, novalidate: true });
-    const chips = Object.entries(ctx).filter(([k]) => k !== 'desk' && k !== 'origin').map(([k, v]) => `<span>${esc(k[0].toUpperCase() + k.slice(1))}: ${esc(v)}</span>`).join('');
-    const field = (name: string, label: string, type = 'text', value = '', req = true) => `<label>${esc(label)}<input name="${name}" type="${type}" value="${esc(value)}"${req ? ' required' : ''} autocomplete="${type === 'email' ? 'email' : 'off'}"></label>`;
+    const chips = Object.entries(ctx).filter(([k]) => k !== 'desk' && k !== 'origin' && k !== 'destination').map(([k, v]) => `<span>${esc(k[0].toUpperCase() + k.slice(1))}: ${esc(v)}</span>`).join('');
+    const field = (name: string, label: string, type = 'text', value = '', req = true) => `<label>${esc(label)}<input name="${name}" type="${type}" value="${esc(value)}"${req ? ' required' : ''} autocomplete="${type === 'email' ? 'email' : name === 'name' ? 'name' : name === 'company' ? 'organization' : 'off'}"><span class="err"></span></label>`;
     const cargo = q.cargo.map(c => `<option${c === ctx.cargo ? ' selected' : ''}>${esc(c)}</option>`).join('');
     const vols = (q.volumes ?? ['1–5 / week', '6–20 / week', '21–50 / week', '50+ / week']).map(v => `<option>${esc(v)}</option>`).join('');
     el.innerHTML = kind === 'spec'
-      ? `<button type="button" class="x" aria-label="Close">×</button><h3>Download the spec sheet</h3><p class="intro">${esc(ctx.hub ?? 'The facility')}'s spec sheet (PDF): floor plan, dock schedule, certifications.</p>${chips ? `<div class="ctx">${chips}</div>` : ''}${field('name', 'Name')}${field('email', 'Work email', 'email')}${field('company', 'Company')}<button class="send" type="submit">Email me the spec sheet</button><p class="fine">A showcase: nothing is sent.</p>`
-      : `<button type="button" class="x" aria-label="Close">×</button><h3>${esc(q.title)}</h3><p class="intro">${esc(q.intro ?? '')} Goes to the <b>${esc(desk.name)}</b>.</p>${chips ? `<div class="ctx">${chips}</div>` : ''}<div class="two">${field('name', 'Name')}${field('company', 'Company')}</div>${field('email', 'Work email', 'email')}<div class="two">${field('origin', 'Origin', 'text', ctx.origin ?? ctx.hub ?? '')}${field('destination', 'Destination', 'text', ctx.destination ?? '')}</div><div class="two"><label>Cargo<select name="cargo">${cargo}</select></label><label>Volume<select name="volume">${vols}</select></label></div><label>Notes<textarea name="notes"></textarea></label><button class="send" type="submit">Send to the ${esc(desk.name)}</button><p class="fine">A showcase: nothing leaves this page.</p>`;
+      ? `<button type="button" class="x" aria-label="Close">×</button><h3>Download the spec sheet</h3><p class="intro">${esc(ctx.hub ?? 'The facility')}'s spec sheet (PDF): floor plan, dock schedule, certifications.</p>${chips ? `<div class="ctx">${chips}</div>` : ''}${field('name', 'Name')}${field('email', 'Work email', 'email')}${field('company', 'Company')}<button class="send" type="submit">Email me the spec sheet</button><p class="fine">The PDF arrives in a minute. No newsletters.</p>`
+      : `<button type="button" class="x" aria-label="Close">×</button><h3>${esc(q.title)}</h3><p class="intro">${esc(q.intro ?? '')} It goes straight to our <b>${esc(desk.name)}</b>.</p>${chips ? `<div class="ctx">${chips}</div>` : ''}<div class="two">${field('name', 'Name')}${field('company', 'Company')}</div>${field('email', 'Work email', 'email')}<div class="two">${field('origin', 'Origin', 'text', ctx.origin ?? ctx.hub ?? '')}${field('destination', 'Destination', 'text', ctx.destination ?? '')}</div><div class="two wide1"><label>Cargo<select name="cargo">${cargo}</select></label><label>Volume<select name="volume">${vols}</select></label></div><label>Notes<textarea name="notes"></textarea></label><button class="send" type="submit">Send to the ${esc(desk.name)}</button><p class="fine">No obligation, no newsletters.</p>`;
     el.querySelector<HTMLButtonElement>('.x')!.onclick = () => this.closeQuote();
     el.addEventListener('pointerdown', e => e.stopPropagation());
     el.addEventListener('submit', e => {
       e.preventDefault();
       const bad = [...el.querySelectorAll<HTMLInputElement>('input[required]')].filter(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
       el.querySelectorAll('.bad').forEach(i => i.classList.remove('bad'));
-      if (bad.length) { bad.forEach(i => i.classList.add('bad')); bad[0].focus(); return; }
+      el.querySelectorAll('.err').forEach(e => { e.textContent = ''; });
+      const say: Record<string, string> = { name: 'Enter your name', company: 'Enter your company', email: 'Enter a work email, as name@company.com', origin: 'From where?', destination: 'To where?' };
+      if (bad.length) { bad.forEach(i => { i.classList.add('bad'); const e = i.nextElementSibling; if (e?.classList.contains('err')) e.textContent = i.value.trim() && i.type === 'email' ? 'That email looks incomplete' : say[i.name] ?? 'Needed'; }); bad[0].focus(); return; }
       const data = Object.fromEntries(new FormData(el as HTMLFormElement).entries()) as Record<string, string>;
       // the lead, as a CRM would get it: the form, the context it was opened from, the desk it routes to
       this.on.cta(kind === 'spec' ? 'spec-sheet' : 'lead', { ...ctx, ...data, desk: desk.name, kind });
@@ -514,6 +622,17 @@ export class Atlas {
     });
     this.view.append(el);
     requestAnimationFrame(() => el.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true }));
+  }
+
+  /** The first load's screen: how much has landed (0 → 1), gone for good at null. */
+  loading(k: number | null) {
+    if (k === null) { this.loader.classList.add('done'); return; }
+    this.loadBar.style.width = `${Math.round(Math.max(.06, k) * 100)}%`;
+  }
+  /** A note in the middle of the picture while a view's own model loads (null: none). */
+  note(text: string | null) {
+    this.loadNote.hidden = !text;
+    if (text) { const sp = this.loadNote.lastElementChild!; if (sp.textContent !== text) sp.textContent = text; if (this.loadNote.parentElement !== this.view || this.view.lastElementChild !== this.loadNote) this.view.append(this.loadNote); }
   }
 
   /** Escape: the quote form closes first; false when there was nothing to close. */

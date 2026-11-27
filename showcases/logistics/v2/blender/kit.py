@@ -196,9 +196,10 @@ class Acc:
         bmesh.ops.recalc_face_normals(b, faces=list(b.faces))
         self._take(b, m)
 
-    def prism(self, prof, width, m, y0=0.0, bevel=0.0, seg=2, M=None):
+    def prism(self, prof, width, m, y0=0.0, bevel=0.0, seg=2, M=None, taper=0.0):
         """A side profile (points (x, z), counter-clockwise) extruded `width` across y about y0, edges bevelled: a hood, a
-        cab with a raked windshield, a fender."""
+        cab with a raked windshield, a fender. `taper`: how much narrower it is at its top than at its foot (a cab's
+        sides leaning in)."""
         b = bmesh.new()
         vs = [b.verts.new((x, y0 - width / 2, z)) for x, z in prof]
         f = b.faces.new(vs)
@@ -206,6 +207,10 @@ class Acc:
         top = [v for v in ext["geom"] if isinstance(v, bmesh.types.BMVert)]
         bmesh.ops.translate(b, vec=(0, width, 0), verts=top)
         bmesh.ops.recalc_face_normals(b, faces=list(b.faces))
+        if taper:
+            z0, z1 = min(z for _, z in prof), max(z for _, z in prof)
+            for v in b.verts:
+                v.co.y = y0 + (v.co.y - y0) * (1 - taper * (v.co.z - z0) / max(1e-6, z1 - z0))
         self._bevel(b, bevel, seg)
         if M is not None:
             bmesh.ops.transform(b, matrix=M, verts=b.verts)

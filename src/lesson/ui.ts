@@ -8,7 +8,7 @@ import { StepTools, TOOLS_CSS, type ToolHandlers } from './tools.ts';
 import { chipsOf, Counters, EXPLORE_CSS, factsHtml, HOME_SVG, journeyPanel, pinCardHtml, timelineOf, type ControlView } from './explore.ts';
 import { ED_CSS, EdStep, Pass, TopBar, type EdHandlers } from './editorial.ts';
 import { CAMERA_CSS, CameraChrome } from './camera.ts';
-import { Atlas, ATLAS_CSS, type AtlasHandlers } from './atlas.ts';
+import { Atlas, ATLAS_CSS, ATLAS_MORE_CSS, type AtlasHandlers } from './atlas.ts';
 import type { Knob, Lesson, Pin, State, Step } from './types.ts';
 import type { Voice } from './voice.ts';
 
@@ -185,7 +185,8 @@ ${CHROME_CSS}
 ${GAMES_CSS}
 ${ED_CSS}
 ${CAMERA_CSS}
-${ATLAS_CSS}`;
+${ATLAS_CSS}
+${ATLAS_MORE_CSS}`;
 
 const SVG = {
   back: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>',
@@ -404,6 +405,15 @@ export class UI {
   }
 
   setScale(s: number) { this.scale = s; this.stage.style.transform = `scale(${s})`; }
+  /** The card's new size (a card that takes its page's shape, Lesson.fill): the picture fills it; narrow, the phone layout. */
+  resize(W: number, H: number, narrow: boolean) {
+    Object.assign(STAGE, { w: W, h: H }); Object.assign(STAGE.view, { x: 0, y: 0, w: W, h: H });
+    Object.assign(this.stage.style, { width: `${W}px`, height: `${H}px` });
+    Object.assign(this.view.style, { left: '0px', top: '0px', width: `${W}px`, height: `${H}px` });
+    Object.assign(this.pinSvg.style, { width: `${W}px`, height: `${H}px` });
+    (this.host.host as HTMLElement).style.aspectRatio = '';
+    this.stage.classList.add('fill'); this.stage.classList.toggle('narrow', narrow);
+  }
 
   setMuted(m: boolean) { this.bar?.setMuted(m); this.muteBtn.innerHTML = m ? SVG.muted : SVG.sound; this.muteBtn.setAttribute('aria-label', m ? 'Turn sound on' : 'Mute sound'); this.muteBtn.setAttribute('aria-pressed', String(m)); }
 
@@ -684,7 +694,7 @@ export class UI {
       const pin = this.lesson.pins?.[id]; if (!pin || (this.atlas && Atlas.owns(pin))) continue;
       const dot = h('span', { class: `pin-dot${burst && !had.has(id) ? ' burst' : ''}` });
       const quiet = pin.look === 'place' && !pin.card && !pin.tip;
-      const label = h('button', { class: `pin-label${pin.look ? ` ${pin.look}` : ''}${quiet ? ' quiet' : ''}${pin.badge?.open ? ' open' : ''}`, type: 'button', 'aria-label': pin.card ? `${pin.text}: open its card` : pin.tip ? `${pin.text}: what is it?` : pin.text }, `<span class="i" aria-hidden="true">i</span><span>${esc(pin.text)}</span>`);
+      const label = h('button', { class: `pin-label${pin.look ? ` ${pin.look}` : ''}${quiet ? ' quiet' : ''}${pin.badge?.open && (!this.explore || this.current?.id === (this.lesson.home ?? this.lesson.steps[0].id)) ? ' open' : ''}`, type: 'button', 'aria-label': pin.card ? `${pin.text}: open its card` : pin.tip ? `${pin.text}: what is it?` : pin.text }, `<span class="i" aria-hidden="true">i</span><span>${esc(pin.text)}</span>`);
       // a preview badge over the label on hover (the atlas chrome): a round photo, a name, a line with a live dot
       if (pin.badge) { const b = pin.badge, src = new URL(b.photo, new URL(this.lesson.root, location.href)).href; label.insertAdjacentHTML('beforeend', `<span class="badge-card" aria-hidden="true"><img src="${esc(src)}" alt=""><b>${esc(b.title)}</b><span>${esc(b.line ?? '')}${b.status ? ` <i></i>${esc(b.status)}` : ''}</span></span>`); }
       label.onclick = (e) => { e.stopPropagation(); this.on.pin(id); };
@@ -700,9 +710,10 @@ export class UI {
     // a label stays on the picture: clear of a split step's reading panel; and none whose point is under a panel of
     // an explore lesson's (the counters, the dock, a stop's card), which would cover it half
     const minX = this.view.classList.contains('split') ? 365 + 12 : 12;
-    const under = this.explore ? [...this.view.querySelectorAll<HTMLElement>('.counters:not([hidden]), .dock, .journey, .card')].map(e => [e.offsetLeft - 6, e.offsetTop - 6, e.offsetLeft + e.offsetWidth + 6, e.offsetTop + e.offsetHeight + 6]) : [];
+    // (a drawer or form on the right covers everything right of its edge: a name beyond it would be pushed onto it)
+    const under = this.explore ? [...this.view.querySelectorAll<HTMLElement>('.counters:not([hidden]), .dock, .journey, .card, .drawer, .stories, .switcher, .waypoints, .chipcard, .backchip, .quote-form')].map(e => e.matches('.drawer, .quote-form') ? (this.stage.classList.contains('narrow') ? [-1e4, e.offsetTop - 6, 1e4, 1e4] : [e.offsetLeft - 6, -1e4, 1e4, 1e4]) : [e.offsetLeft - 6, e.offsetTop - 6, e.offsetLeft + e.offsetWidth + 6, e.offsetTop + e.offsetHeight + 6]) : [];
     for (const [id, p] of this.pinEls) {
-      const pt = at(id), shown = !!pt && pt[0] > 0 && pt[0] < STAGE.view.w && pt[1] > 0 && pt[1] < STAGE.view.h && !under.some(([l, t, r, b]) => pt[0] > l && pt[0] < r && pt[1] > t && pt[1] < b);
+      const pt = at(id), shown = !!pt && pt[0] > 0 && pt[0] < STAGE.view.w && pt[1] > (this.explore && this.stage.classList.contains('atlas') ? (this.stage.classList.contains('narrow') ? 100 : 66) : 0) && pt[1] < STAGE.view.h && !under.some(([l, t, r, b]) => pt[0] > l && pt[0] < r && pt[1] > t && pt[1] < b);
       p.dot.style.display = p.label.style.display = shown ? '' : 'none';
       p.line.setAttribute('visibility', shown ? 'visible' : 'hidden');
       if (!shown) continue;

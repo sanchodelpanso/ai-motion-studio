@@ -46,6 +46,14 @@ const shots: [string, string, number, number, number][] = [
   ['cs-roro', `new cars and auto parts crates on the quay of a port terminal beside a large car carrier ship, ${STYLE}`, 896, 640, 640],
   ['cs-parts', `pallets and crates of automotive parts, engine components and wheel hubs, in a bright warehouse, ${STYLE}`, 896, 640, 640],
   ['cs-plant', `the receiving dock of an automotive assembly plant, parts bins and racks, robots on the assembly line in the background, ${STYLE}`, 896, 640, 640],
+  // the other hubs' dossiers (every hub on the map opens one)
+  ['hub-atlanta', `aerial view of a large modern white distribution center on the edge of a city with a green tree canopy, rows of loading docks with white and navy semi-trailers, a city skyline far in the haze, ${STYLE}`, 1024, 640, 960],
+  ['hub-charleston', `a container terminal on a river harbour with low-country marsh around it, gantry cranes and stacked containers, a long cable-stayed bridge in the distance, ${STYLE}`, 1024, 640, 960],
+  ['hub-norfolk', `a deep-water seaport terminal with a large car carrier ship and a container ship at the quay, rows of new cars on the quay, gantry cranes, ${STYLE}`, 1024, 640, 960],
+  ['hub-richmond', `a busy truck relay yard beside an interstate at dusk, rows of parked ${TRUCK}s under bright yard lights, a small terminal building, realistic photograph`, 1024, 640, 960],
+  ['hub-baltimore', `a cross-dock warehouse beside a harbour with brick industrial buildings and cranes, semi-trailers at the docks, morning light, ${STYLE}`, 1024, 640, 960],
+  ['hub-harrisburg', `aerial view of a big white distribution warehouse among rolling green Pennsylvania farmland and low hills, a river in the distance, trailers at the docks, ${STYLE}`, 1024, 640, 960],
+  ['hub-boston', `a harbourside logistics terminal with a city skyline across the water, container cranes, a small box truck and a semi-trailer at the docks, crisp morning, ${STYLE}`, 1024, 640, 960],
 ];
 const only = process.argv.slice(2);
 for (const [id, prompt, w, h, keep] of shots) {

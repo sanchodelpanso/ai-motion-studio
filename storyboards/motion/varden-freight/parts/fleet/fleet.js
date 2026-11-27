@@ -32,7 +32,8 @@ function build(p, x) {
     const b = new THREE.Mesh(new THREE.PlaneGeometry(26, 5.2).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, toneMapped: false }));
     b.position.set(1.5, .02, 0); b.renderOrder = 1; S.blobs[key] = b;
   }
-  const model = MODELS.load(ASSETS + D.model, m => {
+  const after = Promise.race([globalThis.__vfReady || Promise.resolve(), new Promise(r => setTimeout(r, 6000))]);
+  MODELS.track(after.then(() => new Promise(done => { const model = MODELS.load(ASSETS + D.model, m => {
     studio(m);
     for (const key of Object.keys(RIG)) {
       const r = m.getObjectByName('rig_' + key);
@@ -42,8 +43,8 @@ function build(p, x) {
       r.userData.hl = {};
       r.traverse(o => { const mm = /_hl(\d)/.exec(o.name || ''); if (mm && o.isMesh) (r.userData.hl[mm[1]] ??= []).push(o); if (mm && !o.isMesh) o.traverse(c => { if (c.isMesh) (r.userData.hl[mm[1]] ??= []).push(c); }); });
     }
-  });
-  w.add(model);
+    done();
+  }); w.add(model); })));
   return g;
 }
 

@@ -1,3 +1,0 @@
-{"id":"cam-cs-auto-2","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[70.83,4,-10.24,14,50,1250,20,0]],[1,[-27.87,4,-78.14,14,50,1250,20,0],"eio"]],"start":{"at":47.8},"length":3.4,"by":"hand"}
-{"id":"story-cs-auto-2","target":"network","verb":"keys","channel":"story","keys":[[0,1],[1,1]],"start":{"at":47.801},"length":3.4,"by":"hand"}
-{"id":"ship-cs-auto-2","target":"network","verb":"keys","channel":"ship","keys":[[0,0],[0.12,0],[1,0.25762999999999997,"eio"]],"start":{"at":47.801},"length":3.4,"by":"hand"}

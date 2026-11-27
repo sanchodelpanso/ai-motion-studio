@@ -4,7 +4,7 @@
   "title": "Varden Freight",
   "kind": "lesson",
   "kicker": "Interactive map",
-  "duration": 58.4,
+  "duration": 66.8,
   "legend": [],
   "categories": {
     "step": {
@@ -99,11 +99,193 @@
       "thumb": 1
     },
     {
+      "id": "hub-atl",
+      "title": "Atlanta Distribution Hub",
+      "short": "Atlanta Distribution Hub",
+      "start": 4,
+      "end": 5.2,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "hub-cha",
+      "title": "Charleston Port Hub",
+      "short": "Charleston Port Hub",
+      "start": 5.2,
+      "end": 6.4,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "hub-nor",
+      "title": "Norfolk Port & Ro-Ro Hub",
+      "short": "Norfolk Port & Ro-Ro Hub",
+      "start": 6.4,
+      "end": 7.6,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "hub-ric",
+      "title": "Richmond Relay Yard",
+      "short": "Richmond Relay Yard",
+      "start": 7.6,
+      "end": 8.8,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "hub-bal",
+      "title": "Baltimore Cross-Dock",
+      "short": "Baltimore Cross-Dock",
+      "start": 8.8,
+      "end": 10,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "hub-har",
+      "title": "Harrisburg Distribution Hub",
+      "short": "Harrisburg Distribution Hub",
+      "start": 10,
+      "end": 11.2,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "hub-bos",
+      "title": "Boston Harbor Hub",
+      "short": "Boston Harbor Hub",
+      "start": 11.2,
+      "end": 12.4,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
       "id": "fleet",
       "title": "Fleet & Equipment",
       "short": "Fleet & Equipment",
-      "start": 4,
-      "end": 5.2,
+      "start": 12.4,
+      "end": 13.6,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -128,8 +310,8 @@
       "id": "ofc-newark",
       "title": "Newark HQ & Control Tower",
       "short": "Newark HQ & Control Tower",
-      "start": 5.2,
-      "end": 6.4,
+      "start": 13.6,
+      "end": 14.8,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -154,8 +336,8 @@
       "id": "ofc-boston",
       "title": "Boston Regional Sales",
       "short": "Boston Regional Sales",
-      "start": 6.4,
-      "end": 7.6,
+      "start": 14.8,
+      "end": 16,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -180,8 +362,8 @@
       "id": "ofc-baltimore",
       "title": "Baltimore Customs Desk",
       "short": "Baltimore Customs Desk",
-      "start": 7.6,
-      "end": 8.8,
+      "start": 16,
+      "end": 17.2,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -206,8 +388,8 @@
       "id": "cs-coffee-1",
       "title": "Retail & Coffee: Port of Savannah",
       "short": "Retail & Coffee: Port of Savannah",
-      "start": 8.8,
-      "end": 10,
+      "start": 17.2,
+      "end": 18.4,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -232,8 +414,8 @@
       "id": "cs-coffee-2",
       "title": "Retail & Coffee: Charlotte CLT-04",
       "short": "Retail & Coffee: Charlotte CLT-04",
-      "start": 10,
-      "end": 14.6,
+      "start": 18.4,
+      "end": 23,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -258,8 +440,8 @@
       "id": "cs-coffee-3",
       "title": "Retail & Coffee: Richmond relay",
       "short": "Retail & Coffee: Richmond relay",
-      "start": 14.6,
-      "end": 18.8,
+      "start": 23,
+      "end": 27.2,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -284,8 +466,8 @@
       "id": "cs-coffee-4",
       "title": "Retail & Coffee: I-95, Susquehanna",
       "short": "Retail & Coffee: I-95, Susquehanna",
-      "start": 18.8,
-      "end": 22.6,
+      "start": 27.2,
+      "end": 31,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -310,8 +492,8 @@
       "id": "cs-coffee-5",
       "title": "Retail & Coffee: Newark EWR-01",
       "short": "Retail & Coffee: Newark EWR-01",
-      "start": 22.6,
-      "end": 26.2,
+      "start": 31,
+      "end": 34.6,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -336,8 +518,8 @@
       "id": "cs-coffee-6",
       "title": "Retail & Coffee: Brooklyn roastery",
       "short": "Retail & Coffee: Brooklyn roastery",
-      "start": 26.2,
-      "end": 28.8,
+      "start": 34.6,
+      "end": 37.2,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -362,8 +544,8 @@
       "id": "cs-pharma-1",
       "title": "Cold-Chain Pharma: Atlanta pharma DC",
       "short": "Cold-Chain Pharma: Atlanta pharma DC",
-      "start": 28.8,
-      "end": 30,
+      "start": 37.2,
+      "end": 38.4,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -388,8 +570,8 @@
       "id": "cs-pharma-2",
       "title": "Cold-Chain Pharma: Charlotte CLT-04",
       "short": "Cold-Chain Pharma: Charlotte CLT-04",
-      "start": 30,
-      "end": 34.4,
+      "start": 38.4,
+      "end": 42.8,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -414,8 +596,8 @@
       "id": "cs-pharma-3",
       "title": "Cold-Chain Pharma: Richmond relay",
       "short": "Cold-Chain Pharma: Richmond relay",
-      "start": 34.4,
-      "end": 38.4,
+      "start": 42.8,
+      "end": 46.8,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -440,8 +622,8 @@
       "id": "cs-pharma-4",
       "title": "Cold-Chain Pharma: Newark Control Tower",
       "short": "Cold-Chain Pharma: Newark Control Tower",
-      "start": 38.4,
-      "end": 42.4,
+      "start": 46.8,
+      "end": 50.8,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -466,8 +648,8 @@
       "id": "cs-pharma-5",
       "title": "Cold-Chain Pharma: Boston hospital",
       "short": "Cold-Chain Pharma: Boston hospital",
-      "start": 42.4,
-      "end": 46.6,
+      "start": 50.8,
+      "end": 55,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -492,8 +674,8 @@
       "id": "cs-auto-1",
       "title": "Automotive Parts: Port of Norfolk",
       "short": "Automotive Parts: Port of Norfolk",
-      "start": 46.6,
-      "end": 47.8,
+      "start": 55,
+      "end": 56.2,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -518,8 +700,8 @@
       "id": "cs-auto-2",
       "title": "Automotive Parts: Richmond",
       "short": "Automotive Parts: Richmond",
-      "start": 47.8,
-      "end": 51.2,
+      "start": 56.2,
+      "end": 59.6,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -544,8 +726,8 @@
       "id": "cs-auto-3",
       "title": "Automotive Parts: Baltimore cross-dock",
       "short": "Automotive Parts: Baltimore cross-dock",
-      "start": 51.2,
-      "end": 55,
+      "start": 59.6,
+      "end": 63.4,
       "category": "step",
       "chapter": "lesson",
       "camera": {
@@ -570,8 +752,8 @@
       "id": "cs-auto-4",
       "title": "Automotive Parts: Harrisburg plant",
       "short": "Automotive Parts: Harrisburg plant",
-      "start": 55,
-      "end": 58.4,
+      "start": 63.4,
+      "end": 66.8,
       "category": "step",
       "chapter": "lesson",
       "camera": {

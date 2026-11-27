@@ -35,16 +35,30 @@ export class Stage {
 
   constructor(canvas: HTMLCanvasElement, link: StageModule, private readonly lesson: Lesson, root: URL, landed: () => void) {
     const at = (u: string) => new URL(u, root).href;
-    // models and pictures by paths relative to the lesson's root, and a draw when one lands
+    // models and pictures by paths relative to the lesson's root, and a draw when one lands; what is still on its way
+    // kept by address (the player's loading screen and a step's loading note read it)
+    const wait = (u: string) => { this.asked.add(u); this.pending.add(u); }, got = (u: string) => { this.pending.delete(u); landed(); };
     const models = {
       ...MODELS,
-      texture: (u: string) => MODELS.texture(at(u)).then(t => { landed(); return t; }),
-      hdr: (u: string) => MODELS.hdr(at(u)).then(t => { landed(); return t; }),
-      load: (u: string, done?: (m: THREE.Object3D) => void) => MODELS.load(at(u), m => { done?.(m); landed(); }),
+      texture: (u: string) => { wait(u); return MODELS.texture(at(u)).then(t => { got(u); return t; }, e => { got(u); throw e; }); },
+      hdr: (u: string) => { wait(u); return MODELS.hdr(at(u)).then(t => { got(u); return t; }, e => { got(u); throw e; }); },
+      load: (u: string, done?: (m: THREE.Object3D) => void) => { wait(u); return MODELS.load(at(u), m => { done?.(m); got(u); }); },
     } as typeof MODELS;
     this.renderer = new Renderer3D(canvas, link(THREE, LINES, models, ADD), lesson.stage.frame);
     this.env = { timing: solveTiming(lesson.stage.scene.seq), defs: { ...KIT_DEFS, ...lesson.stage.scene.defs } };
   }
+
+  /** Assets asked for, and those still on their way (paths as the parts gave them). */
+  readonly asked = new Set<string>();
+  readonly pending = new Set<string>();
+  /** How much of what matches `part` (a piece of a path) has landed, 0 → 1 (1 when none was asked for). */
+  loaded(part: string): number {
+    const all = [...this.asked].filter(u => u.includes(part));
+    return all.length ? all.filter(u => !this.pending.has(u)).length / all.length : 1;
+  }
+
+  /** The picture's frame changed (a card that takes its page's shape): what picks and projects measures against. */
+  resize(w: number, h: number) { (this.lesson.stage as { frame: [number, number] }).frame = [w, h]; (this.renderer as unknown as { framePx: [number, number] }).framePx = [w, h]; }
 
   /** The camera the last frame was drawn with (a flight starts from it). */
   lastView: { view3d: View3D; up3d?: [number, number, number] } | null = null;
@@ -53,7 +67,7 @@ export class Stage {
    * The take at t, with the owned channels written over it, drawn. Evaluated again only when t moves. `view` puts the
    * camera elsewhere (a flight between two steps' views).
    */
-  draw(t: number, owned: [string, string, number][], view?: { view3d: View3D; up3d?: [number, number, number] }) {
+  draw(t: number, owned: [string, string, number][], view?: { view3d: View3D; up3d?: [number, number, number] }, adjust?: (v: View3D) => View3D) {
     if (!this.frameState || t !== this.lastT) {
       this.frameState = evaluate(this.lesson.stage.scene.seq, t, this.env);
       this.lastT = t;
@@ -64,7 +78,8 @@ export class Stage {
     for (const [node, channel, value] of owned) { const l = this.byId.get(node); if (l) l.ch[channel] = value; }
     const fs = view ? { ...this.frameState, view3d: view.view3d, up3d: view.up3d ?? this.frameState.up3d } : this.frameState;
     this.lastView = fs.view3d ? { view3d: [...fs.view3d] as View3D, up3d: fs.up3d } : null;
-    this.renderer.frame(fs);
+    // (a narrow card frames the same view its own way: flights still start from the view as the take has it)
+    this.renderer.frame(adjust && fs.view3d ? { ...fs, view3d: adjust(fs.view3d) } : fs);
   }
 
   /** The camera as the take has it at t (a step's resting view, where a flight lands). */

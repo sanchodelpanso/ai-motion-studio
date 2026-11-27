@@ -63,10 +63,17 @@ class Rig:
 
 
 def wheel(A, x, y, r, w, z=None):
+    """A tyre with a rounded shoulder, a dished aluminium rim, its hub and eight nuts on the outer face."""
     z = r if z is None else z
-    A.cyl(r, w, (x, y, z), K["tire"], axis="Y", verts=28)
-    A.cyl(r * 0.62, w + 0.02, (x, y, z), K["rim"], axis="Y", verts=20)
-    A.cyl(r * 0.2, w + 0.06, (x, y, z), K["chrome"], axis="Y", verts=12)
+    A.cyl(r, w * 0.84, (x, y, z), K["tire"], axis="Y", verts=36)
+    A.cyl(r * 0.93, w, (x, y, z), K["tire"], axis="Y", verts=36)
+    A.cyl(r * 0.64, w + 0.02, (x, y, z), K["rim"], axis="Y", verts=28)
+    A.cyl(r * 0.5, w + 0.04, (x, y, z), K["alu"], axis="Y", verts=24)
+    A.cyl(r * 0.2, w + 0.1, (x, y, z), K["chrome"], axis="Y", verts=16)
+    out = y + (w / 2 + 0.05) * (1 if y > 0 else -1)
+    for k in range(8):
+        a = k * math.pi / 4
+        A.cyl(r * 0.045, 0.04, (x + math.cos(a) * r * 0.3, out, z + math.sin(a) * r * 0.3), K["chrome"], axis="Y", verts=8)
 
 
 def tractor(R, gps_name, cab_name):
@@ -76,7 +83,8 @@ def tractor(R, gps_name, cab_name):
     A.box((8.9, 0.9, 0.32), (-5.7, 0, 0.7), K["chassis"])
     A.box((1.4, 1.6, 0.12), (-1.9, 0, 1.02), K["chassis"], bevel=0.04)
     # the hood and the grille, the bumper, the lamps
-    A.prism([(-10.32, 0.86), (-10.3, 1.82), (-10.05, 1.98), (-9.1, 2.06), (-8.05, 2.16), (-8.05, 0.86)], 2.06, K["navy"], bevel=0.16, seg=3)
+    # the hood: a long rounded nose, its sides leaning in
+    A.prism([(-10.32, 0.86), (-10.3, 1.7), (-10.12, 1.95), (-9.6, 2.07), (-9.1, 2.1), (-8.05, 2.2), (-8.05, 0.86)], 2.1, K["navy"], bevel=0.3, seg=4, taper=0.08)
     A.box((0.08, 1.12, 0.86), (-10.36, 0, 0.98), K["chrome"], bevel=0.02)
     for k in range(7):
         A.box((0.05, 1.0, 0.04), (-10.41, 0, 1.06 + k * 0.11), K["chassis"])
@@ -95,9 +103,28 @@ def tractor(R, gps_name, cab_name):
         A.box((3.6, 0.08, 0.66), (-4.95, s * 1.16, 0.36), K["amber"], bevel=0.03)
         A.box((3.6, 0.5, 0.06), (-4.95, s * 0.95, 0.98), K["chassis"])
     # the cab, the sleeper and its roof fairing in one shell; the windshield and the side windows
-    A.prism([(-8.05, 0.9), (-8.05, 2.16), (-7.5, 3.02), (-6.85, 3.16), (-5.95, 3.92), (-3.55, 4.04), (-3.55, 0.9)], W, K["navy"], bevel=0.14, seg=3)
-    R.h(6).quad([(-8.0, -1.12, 2.2), (-7.52, -1.08, 2.98), (-7.52, 1.08, 2.98), (-8.0, 1.12, 2.2)], K["cabglass"])
-    R.h(6).quad([(-8.01, 1.12, 2.2), (-7.53, 1.08, 2.98), (-7.53, -1.08, 2.98), (-8.01, -1.12, 2.2)], K["cabglass"])
+    # (its sides lean in toward the roof: a moulded shell, not a box)
+    A.prism([(-8.05, 0.9), (-8.05, 2.16), (-7.5, 3.02), (-6.85, 3.16), (-5.95, 3.92), (-3.55, 4.04), (-3.55, 0.9)], W, K["navy"], bevel=0.26, seg=4, taper=0.1)
+    # the windshield in two panes either side of a pillar, a sun visor over it, five amber lamps along the visor
+    for s in (-1, 1):
+        R.h(6).quad([(-8.0, s * 0.04, 2.22), (-7.53, s * 0.04, 3.0), (-7.53, s * 0.98, 2.99), (-8.0, s * 1.06, 2.22)][::s], K["cabglass"])
+        R.h(6).quad([(-8.01, s * 1.06, 2.22), (-7.54, s * 0.98, 2.99), (-7.54, s * 0.04, 3.0), (-8.01, s * 0.04, 2.22)][::s], K["cabglass"])
+    A.box((0.36, 2.06, 0.06), (-7.58, 0, 3.08), K["navy"], ry=0.18, bevel=0.02)
+    for k in range(5):
+        A.box((0.08, 0.16, 0.05), (-7.74, (k - 2) * 0.32, 3.12), K["amber"], bevel=0.015)
+    # exhaust stacks behind the cab, an air cleaner, the fuel tanks' straps
+    for s in (-1, 1):
+        A.cyl(0.11, 2.9, (-3.42, s * 1.12, 2.45), K["chrome"], axis="Z", verts=16)
+        A.cyl(0.13, 0.5, (-3.42, s * 1.12, 3.92), K["chrome"], axis="Z", verts=16)
+        A.cyl(0.24, 0.9, (-8.25, s * 1.02, 2.0), K["chrome"], axis="Z", verts=20)
+        for x in (-5.75, -4.85):
+            A.box((0.05, 0.08, 0.7), (x, s * 1.34, 0.78), K["chassis"])
+        # the drive axles' fenders: a quarter arch over each pair of tyres
+        A.prism([(-3.75, 1.06), (-3.5, 1.32), (-3.05, 1.42), (-2.4, 1.42), (-1.95, 1.32), (-1.75, 1.06)], 0.12, K["chassis"], y0=s * 1.28, bevel=0.03)
+    # the headlamps set into the bumper's corners, angled, a chrome strip down the hood's middle
+    for s in (-1, 1):
+        A.box((0.22, 0.38, 0.14), (-10.24, s * 0.86, 1.32), K["lamp"], rz=s * 0.25, bevel=0.04)
+    A.box((1.9, 0.05, 0.03), (-9.2, 0, 2.11), K["chrome"])
     for s in (-1, 1):
         y = s * 1.258
         A.quad([(-7.85, y, 2.22), (-6.6, y, 2.22), (-6.6, y, 2.9), (-7.45, y, 2.9)][::s], K["cabglass"])

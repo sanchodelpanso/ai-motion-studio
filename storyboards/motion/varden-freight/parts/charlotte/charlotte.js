@@ -21,13 +21,17 @@ function build(p, x) {
   // (the site's slab runs 1.6 m below its yard: its foot on the plate)
   site.scale.setScalar(D.scale); site.position.y = 1.6 * D.scale;
   w.add(tier(site, 'near', 420, 1100, 'grow'));
-  const light = MODELS.texture(ASSETS + D.light);
-  const model = MODELS.load(ASSETS + D.model, m => {
-    MODELS.track(light.then(t => { diorama(m, D.info, t, { gain: .9, tint: [1, .975, .925], glass: '#C3D6E7', glassOpacity: .42 }); }));
-    // the hotspots' points, from the model's empties (metres, y up) to this group's frame
-    m.traverse(o => { if (!o.isMesh && !o.children.length && o.name && o !== m) anchors[o.name] = [D.at[0] + o.position.x * D.scale, D.y + site.position.y + o.position.y * D.scale, D.at[1] + o.position.z * D.scale]; });
-  });
-  site.add(model);
+  // (loaded once the map's terrain has landed, so the map comes first on a slow line)
+  const after = Promise.race([globalThis.__vfReady || Promise.resolve(), new Promise(r => setTimeout(r, 6000))]);
+  const holder = new THREE.Group(); site.add(holder);
+  MODELS.track(after.then(() => new Promise(done => {
+    const light = MODELS.texture(ASSETS + D.light);
+    holder.add(MODELS.load(ASSETS + D.model, m => {
+      MODELS.track(light.then(t => { diorama(m, D.info, t, { gain: .86, tint: [1, .975, .93], glass: '#AFC8DE', glassOpacity: .5, floor: .26, contrast: 1.45, pivot: 1.0, lightFloor: .3 }); }).finally(done));
+      // the hotspots' points, from the model's empties (metres, y up) to this group's frame
+      m.traverse(o => { if (!o.isMesh && !o.children.length && o.name && o !== m) anchors[o.name] = [D.at[0] + o.position.x * D.scale, D.y + site.position.y + o.position.y * D.scale, D.at[1] + o.position.z * D.scale]; });
+    }));
+  })));
   return g;
 }
 
