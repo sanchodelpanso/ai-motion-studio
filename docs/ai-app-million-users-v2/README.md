@@ -13,6 +13,8 @@ from the creator's next pictures; this pass builds the look and every object, fo
 - Motion: `storyboards/motion/i-scaled-an-ai-app-to-a-million-users-v2/`: no scene plays a take yet.
 - New asset `vibelens-portrait`: the selfie on the phone, a generated illustration (Qwen-Image, fictional person),
   candidate gen-831504 picked of three.
+- New asset `vibelens-home-photo`: the photo on the phone's home screen, a generated photograph of a rocky seashore
+  (Qwen-Image), candidate gen-744658 picked of three; the phone's `photo` param defaults to it.
 
 ## The look: `library/looks3d/porcelain-iso`
 
