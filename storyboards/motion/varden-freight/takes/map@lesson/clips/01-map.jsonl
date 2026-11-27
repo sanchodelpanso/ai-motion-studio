@@ -1,0 +1,5 @@
+{"id":"cam-map","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[-150,0,20,18,55,4275,20,0]],[1,[-150,0,20,18,55,3420,20,0],"eio"]],"start":{"at":0},"length":1.6,"by":"hand"}
+{"id":"show-region-0","target":"region","verb":"keys","channel":"show","keys":[[0,0],[1,0]],"start":{"at":0},"length":5.201,"by":"hand"}
+{"id":"marks-network-0","target":"network","verb":"keys","channel":"marks","keys":[[0,1],[1,1]],"start":{"at":0},"length":5.201,"by":"hand"}
+{"id":"story-none","target":"network","verb":"keys","channel":"story","keys":[[0,0],[1,0]],"start":{"at":0},"length":8.8,"by":"hand"}
+{"id":"ship-none","target":"network","verb":"keys","channel":"ship","keys":[[0,0],[1,0]],"start":{"at":0},"length":8.8,"by":"hand"}

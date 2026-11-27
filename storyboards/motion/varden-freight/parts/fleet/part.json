@@ -1,0 +1,17 @@
+{
+ "$name": "fleet",
+ "about": "The fleet studio: a white precision-grid turntable far off the map with the rigs on it. Anchors: each rig's callout points.",
+ "size": [2600,2000],
+ "params": {},
+ "channels": {
+  "kind": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The rig shown: 0 the line-up, 1/3 containers, 2/3 reefer, 1 car hauler (the cargo chips)"
+  },
+  "hl": {"kind":"progress","default":0,"about":"The part a hovered callout lights (1–6), 0 none"},
+  "clock": {"kind":"progress","default":0,"about":"Ambient: the reefer's fans, the display's blink"}
+ },
+ "code": {"file":"parts/fleet/fleet.js"},
+ "made": {"by":"hand","at":1795722740910}
+}

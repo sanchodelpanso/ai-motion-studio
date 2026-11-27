@@ -654,6 +654,11 @@ export function SceneComments({ doc, index, whole = false, run, onPatch, onRepla
   const status = asked ?? own, setStatus = (s: CommentStatus) => { setOwn(s); onStatus?.(s); };
   const statusOf = (n: EditNote): CommentStatus => n.done ? 'closed' : n.declined ? 'rejected' : 'open';
   const listed = notes.filter(n => statusOf(n) === status);
+  /** Whose comments are shown (mine = the creator's, agent = any other author) and in what order. */
+  const [who, setWho] = useState<'all' | 'mine' | 'agent'>('all');
+  const [order, setOrder] = useState<'video' | 'newest' | 'oldest'>('video');
+  const shown = listed.filter(n => who === 'all' || (who === 'mine') === !n.by)
+    .sort((a, b) => order === 'newest' ? b.at - a.at : order === 'oldest' ? a.at - b.at : a.start - b.start);
   // A must-keep line a comment collides with, dropped from the plan (a revision of it), so the comment can apply.
   const dropKeep = async (n: EditNote, k: number) => {
     const home = doc.scenes[homeOf(n)], line = home.keep![k];
@@ -788,11 +793,19 @@ export function SceneComments({ doc, index, whole = false, run, onPatch, onRepla
     {!!notes.length && <StatusTabs shown={status} onShow={setStatus}
       counts={{ open: notes.filter(n => statusOf(n) === 'open').length, closed: notes.filter(n => statusOf(n) === 'closed').length, rejected: notes.filter(n => statusOf(n) === 'rejected').length }}
       titles={{ open: 'Waiting to be applied', closed: 'Applied by a run, or marked done', rejected: 'The last run did not apply them, and said why' }} />}
+    {!!notes.length && <div className="actions" style={{ marginTop: 0, gap: 8 }}>
+      <div className="seg-btns" role="radiogroup" aria-label={tr('Author')}>
+        {(['all', 'mine', 'agent'] as const).map(w => <button key={w} type="button" role="radio" aria-checked={who === w} onClick={() => setWho(w)}>{tr(w === 'all' ? 'All' : w === 'mine' ? 'Mine' : 'Agents')}</button>)}
+      </div>
+      <select value={order} onChange={e => setOrder(e.target.value as typeof order)} aria-label={tr('Sort')}>
+        <option value="video">{tr('By time in video')}</option><option value="newest">{tr('Newest first')}</option><option value="oldest">{tr('Oldest first')}</option>
+      </select>
+    </div>}
     {!notes.length && !composerOpen && <p className="brief-empty">{whole ? tr('No comments on the video yet.') : tr('No comments on this scene yet.')}</p>}
     {!!notes.length && !listed.length && <p className="brief-empty">{whole
       ? status === 'open' ? tr('No open comments.') : status === 'closed' ? tr('No closed comments.') : tr('No rejected comments.')
       : status === 'open' ? tr('No open comments on this scene.') : status === 'closed' ? tr('No closed comments on this scene.') : tr('No rejected comments on this scene.')}</p>}
-    {listed.map(n => {
+    {shown.map(n => {
       const state = noteState(n), area = noteArea(n.text), home = doc.scenes[homeOf(n)], held = sceneHeld(n);
       // a click on the card (not on its buttons, links or fields) picks it: its frames show on the timeline
       return <article key={n.id} className={`note-card ${state}${selected === n.id ? ' selected' : ''}`} aria-current={selected === n.id || undefined}

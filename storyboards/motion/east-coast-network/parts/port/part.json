@@ -1,0 +1,28 @@
+{
+ "$name": "port",
+ "about": "The Port of Savannah: the river, a container ship at the quay, two gantry cranes, the yard's stacks, the gate. Anchors: crane, ship, yard, gate.",
+ "size": [
+  280,
+  280
+ ],
+ "params": {},
+ "channels": {
+  "lift": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 crane 2 lifts the shipment's amber container off the ship and sets it on the chassis in the lane under it (.9: hanging over the chassis)"
+  },
+  "clock": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 over the lesson's 140 s ambient round: the life that goes on while one rests here"
+  }
+ },
+ "code": {
+  "file": "parts/port/port.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1795691885535
+ }
+}

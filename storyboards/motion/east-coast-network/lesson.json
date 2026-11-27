@@ -1,0 +1,1268 @@
+{
+ "take": "network@lesson",
+ "mode": "explore",
+ "home": "map",
+ "brand": "Varden Freight",
+ "sound": "off",
+ "knobs": {
+  "month": {
+   "label": "Month",
+   "stops": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+   ],
+   "notes": [
+    "Through January",
+    "Through February",
+    "Through March",
+    "Through April",
+    "Through May",
+    "Through June",
+    "Through July",
+    "Through August",
+    "Through September",
+    "Through October",
+    "Through November",
+    "Through December"
+   ],
+   "drives": [
+    "network.month"
+   ],
+   "start": "Dec",
+   "style": "timeline",
+   "playMs": 650,
+   "ms": 260
+  },
+  "cargo": {
+   "label": "Cargo filter",
+   "stops": [
+    "All",
+    "Containers",
+    "Chilled",
+    "Vehicles"
+   ],
+   "notes": [
+    "All cargo",
+    "Containers",
+    "Chilled",
+    "Vehicles"
+   ],
+   "drives": [
+    "network.cargo"
+   ],
+   "start": "All",
+   "style": "chips",
+   "ms": 200,
+   "at": "counters"
+  }
+ },
+ "moves": {
+  "traffic": {
+   "drives": [
+    "network.clock",
+    "savannah.clock",
+    "charlotte.clock",
+    "richmond.clock",
+    "bridge.clock",
+    "newark.clock",
+    "brooklyn.clock"
+   ],
+   "keys": [
+    [
+     0,
+     0
+    ],
+    [
+     140,
+     1
+    ]
+   ],
+   "loop": true
+  }
+ },
+ "ambient": [
+  "traffic"
+ ],
+ "counters": [
+  {
+   "label": "Shipments delivered",
+   "knobs": [
+    "month",
+    "cargo"
+   ],
+   "values": [
+    [
+     6200,
+     3350,
+     1180,
+     0
+    ],
+    [
+     12900,
+     6970,
+     2450,
+     0
+    ],
+    [
+     21000,
+     11340,
+     3990,
+     0
+    ],
+    [
+     30200,
+     16310,
+     5740,
+     0
+    ],
+    [
+     42500,
+     22950,
+     8080,
+     0
+    ],
+    [
+     56800,
+     30670,
+     10790,
+     0
+    ],
+    [
+     73100,
+     39470,
+     13890,
+     1340
+    ],
+    [
+     90000,
+     48600,
+     17100,
+     3300
+    ],
+    [
+     108900,
+     58810,
+     20690,
+     5990
+    ],
+    [
+     129400,
+     69880,
+     24590,
+     9490
+    ],
+    [
+     157800,
+     85210,
+     29980,
+     14470
+    ],
+    [
+     184300,
+     99520,
+     35020,
+     20270
+    ]
+   ]
+  },
+  {
+   "label": "On time",
+   "knobs": [
+    "month",
+    "cargo"
+   ],
+   "unit": "%",
+   "decimals": 1,
+   "values": [
+    [
+     95.1,
+     94.8,
+     95.5,
+     null
+    ],
+    [
+     95.3,
+     95,
+     95.7,
+     null
+    ],
+    [
+     95.6,
+     95.3,
+     96,
+     null
+    ],
+    [
+     95.8,
+     95.5,
+     96.2,
+     null
+    ],
+    [
+     95.4,
+     95.1,
+     95.8,
+     null
+    ],
+    [
+     95.7,
+     95.4,
+     96.1,
+     null
+    ],
+    [
+     96,
+     95.7,
+     96.4,
+     95.4
+    ],
+    [
+     96.2,
+     95.9,
+     96.6,
+     95.6
+    ],
+    [
+     96.1,
+     95.8,
+     96.5,
+     95.5
+    ],
+    [
+     96.4,
+     96.1,
+     96.8,
+     95.8
+    ],
+    [
+     96.2,
+     95.9,
+     96.6,
+     95.6
+    ],
+    [
+     96.4,
+     96.1,
+     96.8,
+     95.8
+    ]
+   ]
+  },
+  {
+   "label": "Miles driven",
+   "knobs": [
+    "month",
+    "cargo"
+   ],
+   "millions": true,
+   "decimals": 1,
+   "values": [
+    [
+     726640,
+     392620,
+     138296,
+     0
+    ],
+    [
+     1511880,
+     816884,
+     287140,
+     0
+    ],
+    [
+     2461200,
+     1329048,
+     467628,
+     0
+    ],
+    [
+     3539440,
+     1911532,
+     672728,
+     0
+    ],
+    [
+     4981000,
+     2689740,
+     946976,
+     0
+    ],
+    [
+     6656960,
+     3594524,
+     1264588,
+     0
+    ],
+    [
+     8567320,
+     4625884,
+     1627908,
+     157048
+    ],
+    [
+     10548000,
+     5695920,
+     2004120,
+     386760
+    ],
+    [
+     12763080,
+     6892532,
+     2424868,
+     702028
+    ],
+    [
+     15165680,
+     8189936,
+     2881948,
+     1112228
+    ],
+    [
+     18494160,
+     9986612,
+     3513656,
+     1695884
+    ],
+    [
+     21599960,
+     11663744,
+     4104344,
+     2375644
+    ]
+   ]
+  }
+ ],
+ "tracks": {
+  "follow": {
+   "title": "Savannah to Brooklyn",
+   "ref": "Shipment VF-48213",
+   "stops": [
+    {
+     "step": "f-port",
+     "place": "Port of Savannah",
+     "time": "Mon 06:40",
+     "note": "Crane 2 is lifting it onto our chassis"
+    },
+    {
+     "step": "f-cross",
+     "place": "Charlotte cross-dock",
+     "time": "Mon 14:10",
+     "note": "Cross-docked door 12 to 31 in 47 min"
+    },
+    {
+     "step": "f-road",
+     "place": "Richmond relay, I-95",
+     "time": "Mon 20:25",
+     "note": "Driver change: a rested driver takes it north"
+    },
+    {
+     "step": "f-bridge",
+     "place": "I-95 near Baltimore",
+     "time": "Tue 00:05",
+     "note": "Headed north toward New York"
+    },
+    {
+     "step": "f-dc",
+     "place": "Newark DC",
+     "time": "Tue 05:30",
+     "note": "Sorted onto the last-mile van at door 07"
+    },
+    {
+     "step": "f-door",
+     "place": "Brooklyn café",
+     "time": "Tue 11:32",
+     "note": "Delivered, signed for at the counter"
+    },
+    {
+     "step": "f-done",
+     "place": "Delivered",
+     "time": "28 h 52 min"
+    }
+   ]
+  }
+ },
+ "pins": {
+  "hub-savannah": {
+   "on": "network",
+   "anchor": "savannah",
+   "text": "Savannah",
+   "look": "place",
+   "offset": [
+    -14,
+    -6
+   ],
+   "card": {
+    "title": "Port of Savannah",
+    "rows": [
+     [
+      "Containers a week",
+      "1,850"
+     ],
+     [
+      "Ship to road",
+      "3 h 10 min"
+     ],
+     [
+      "Lanes",
+      "Charlotte · Atlanta"
+     ]
+    ],
+    "body": "Containers come off the ship and onto our chassis at the quay, straight out through the gate to I-95.",
+    "button": {
+     "label": "Look inside",
+     "go": "savannah"
+    }
+   }
+  },
+  "hub-charleston": {
+   "on": "network",
+   "anchor": "charleston",
+   "text": "Charleston",
+   "look": "place",
+   "offset": [
+    14,
+    18
+   ],
+   "card": {
+    "title": "Port of Charleston",
+    "rows": [
+     [
+      "Containers a week",
+      "960"
+     ],
+     [
+      "Lanes",
+      "Charlotte"
+     ],
+     [
+      "Since",
+      "January"
+     ]
+    ]
+   }
+  },
+  "hub-atlanta": {
+   "on": "network",
+   "anchor": "atlanta",
+   "text": "Atlanta",
+   "look": "place",
+   "offset": [
+    -14,
+    -20
+   ],
+   "card": {
+    "title": "Atlanta",
+    "rows": [
+     [
+      "Shipments a week",
+      "1,120"
+     ],
+     [
+      "Lanes",
+      "Savannah · Charlotte"
+     ],
+     [
+      "Since",
+      "January"
+     ]
+    ]
+   }
+  },
+  "hub-charlotte": {
+   "on": "network",
+   "anchor": "charlotte",
+   "text": "Charlotte",
+   "look": "place",
+   "offset": [
+    16,
+    -22
+   ],
+   "card": {
+    "title": "Charlotte cross-dock",
+    "rows": [
+     [
+      "Doors",
+      "28"
+     ],
+     [
+      "Average dwell",
+      "47 min"
+     ],
+     [
+      "Trailers a day",
+      "310"
+     ]
+    ],
+    "body": "Freight comes in on one side and goes out on the other, sorted by where it is going next. Nothing is stored.",
+    "button": {
+     "label": "Look inside",
+     "go": "charlotte"
+    }
+   }
+  },
+  "hub-norfolk": {
+   "on": "network",
+   "anchor": "norfolk",
+   "text": "Norfolk",
+   "look": "place",
+   "offset": [
+    16,
+    -6
+   ],
+   "card": {
+    "title": "Port of Virginia, Norfolk",
+    "rows": [
+     [
+      "Containers a week",
+      "720"
+     ],
+     [
+      "Lanes",
+      "Richmond"
+     ],
+     [
+      "Since",
+      "March"
+     ]
+    ]
+   }
+  },
+  "hub-richmond": {
+   "on": "network",
+   "anchor": "richmond",
+   "text": "Richmond",
+   "look": "place",
+   "offset": [
+    -14,
+    -22
+   ],
+   "card": {
+    "title": "Richmond relay",
+    "rows": [
+     [
+      "Driver changes a day",
+      "64"
+     ],
+     [
+      "On I-95 since",
+      "May"
+     ],
+     [
+      "Hours rested",
+      "10 per driver"
+     ]
+    ]
+   }
+  },
+  "hub-baltimore": {
+   "on": "network",
+   "anchor": "baltimore",
+   "text": "Baltimore",
+   "look": "place",
+   "offset": [
+    -14,
+    -20
+   ],
+   "card": {
+    "title": "Port of Baltimore",
+    "rows": [
+     [
+      "Vehicles a week",
+      "2,400"
+     ],
+     [
+      "Lanes",
+      "Harrisburg"
+     ],
+     [
+      "Since",
+      "July"
+     ]
+    ]
+   }
+  },
+  "hub-harrisburg": {
+   "on": "network",
+   "anchor": "harrisburg",
+   "text": "Harrisburg",
+   "look": "place",
+   "offset": [
+    -14,
+    -22
+   ],
+   "card": {
+    "title": "Harrisburg",
+    "rows": [
+     [
+      "Shipments a week",
+      "540"
+     ],
+     [
+      "Lanes",
+      "Baltimore · Newark"
+     ],
+     [
+      "Since",
+      "July"
+     ]
+    ]
+   }
+  },
+  "hub-newark": {
+   "on": "network",
+   "anchor": "newark",
+   "text": "Newark",
+   "look": "place",
+   "offset": [
+    -14,
+    -30
+   ],
+   "card": {
+    "title": "Newark distribution centre",
+    "rows": [
+     [
+      "Vans out a day",
+      "180"
+     ],
+     [
+      "Sort time",
+      "1 h 05 min"
+     ],
+     [
+      "Since",
+      "May"
+     ]
+    ],
+    "body": "Trailers from the south are sorted onto vans for New York, every van loaded in the order of its stops.",
+    "button": {
+     "label": "Look inside",
+     "go": "newark"
+    }
+   }
+  },
+  "hub-brooklyn": {
+   "on": "network",
+   "anchor": "brooklyn",
+   "text": "Brooklyn",
+   "look": "place",
+   "offset": [
+    16,
+    10
+   ],
+   "card": {
+    "title": "Brooklyn delivery",
+    "rows": [
+     [
+      "Stops a day",
+      "420"
+     ],
+     [
+      "Delivered first try",
+      "97.8%"
+     ],
+     [
+      "Since",
+      "May"
+     ]
+    ],
+    "body": "The last mile: vans out of Newark at dawn, through the Verrazzano, to shops and cafés by midday.",
+    "button": {
+     "label": "Look inside",
+     "go": "brooklyn"
+    }
+   }
+  },
+  "hub-boston": {
+   "on": "network",
+   "anchor": "boston",
+   "text": "Boston",
+   "look": "place",
+   "offset": [
+    16,
+    -18
+   ],
+   "card": {
+    "title": "Boston",
+    "rows": [
+     [
+      "Shipments a week",
+      "830"
+     ],
+     [
+      "Lanes",
+      "Newark"
+     ],
+     [
+      "Since",
+      "September"
+     ]
+    ]
+   }
+  },
+  "follow": {
+   "on": "shipment",
+   "anchor": "marker",
+   "text": "Follow VF-48213",
+   "look": "amber",
+   "offset": [
+    26,
+    -46
+   ],
+   "card": {
+    "title": "Shipment VF-48213",
+    "body": "Coffee equipment in a 40 ft container, from the Port of Savannah to a café in Brooklyn.",
+    "button": {
+     "label": "Follow VF-48213",
+     "go": "f-port",
+     "tone": "amber"
+    }
+   }
+  },
+  "savannah-cranes": {
+   "on": "savannah",
+   "anchor": "crane",
+   "text": "Ship-to-shore cranes",
+   "tip": "Each crane moves about 30 containers an hour, ship to chassis. Ours wait in the lane under them.",
+   "offset": [
+    24,
+    -30
+   ],
+   "hit": [
+    "crane1",
+    "crane2"
+   ]
+  },
+  "savannah-ship": {
+   "on": "savannah",
+   "anchor": "ship",
+   "text": "From Shanghai, 31 days",
+   "tip": "A 14,000-container ship calls every Monday. Our boxes are flagged before it berths.",
+   "offset": [
+    20,
+    10
+   ],
+   "hit": [
+    "ship"
+   ]
+  },
+  "savannah-yard": {
+   "on": "savannah",
+   "anchor": "yard",
+   "text": "The yard",
+   "tip": "Containers wait here an average of 2.1 days. Ours go straight to the road.",
+   "offset": [
+    16,
+    34
+   ],
+   "hit": [
+    "yard"
+   ]
+  },
+  "savannah-gate": {
+   "on": "savannah",
+   "anchor": "gate",
+   "text": "Gate to I-95",
+   "tip": "Twelve lanes, open 24 hours. A truck is through in four minutes.",
+   "offset": [
+    -140,
+    -10
+   ],
+   "hit": [
+    "gate"
+   ]
+  },
+  "charlotte-inbound": {
+   "on": "charlotte",
+   "anchor": "inbound",
+   "text": "Inbound doors",
+   "tip": "Eight doors take trailers in from the ports. Each pallet is scanned as it comes off and given its outbound door.",
+   "offset": [
+    -130,
+    -40
+   ],
+   "hit": [
+    "docks"
+   ]
+  },
+  "charlotte-outbound": {
+   "on": "charlotte",
+   "anchor": "doorEnd",
+   "text": "Outbound to Richmond",
+   "tip": "The four doors at this end load the linehaul north. A trailer leaves for Richmond every 20 minutes.",
+   "offset": [
+    24,
+    -46
+   ]
+  },
+  "charlotte-yard": {
+   "on": "charlotte",
+   "anchor": "yard",
+   "text": "Container yard",
+   "tip": "Empty containers wait here for the run back to Savannah, stacked up to four high.",
+   "offset": [
+    -150,
+    10
+   ],
+   "hit": [
+    "yard"
+   ]
+  },
+  "charlotte-gate": {
+   "on": "charlotte",
+   "anchor": "gate",
+   "text": "Gatehouse",
+   "tip": "Every truck is checked in by a camera reading its plate. The barrier lifts in under a minute.",
+   "offset": [
+    20,
+    20
+   ],
+   "hit": [
+    "gatehouse"
+   ]
+  },
+  "newark-vans": {
+   "on": "newark",
+   "anchor": "shed",
+   "text": "Vans for New York",
+   "tip": "Every van is loaded in the order of its stops, last stop first, by 5:30 each morning.",
+   "offset": [
+    20,
+    -36
+   ],
+   "hit": [
+    "vans",
+    "shed"
+   ]
+  },
+  "newark-court": {
+   "on": "newark",
+   "anchor": "court",
+   "text": "Trailers from the south",
+   "tip": "Linehaul trailers from Richmond arrive through the night; the court holds twelve.",
+   "offset": [
+    24,
+    -40
+   ]
+  },
+  "newark-port": {
+   "on": "newark",
+   "anchor": "port",
+   "text": "Port Newark",
+   "tip": "Next door: containers for New Jersey come off the ships here and skip the trip south.",
+   "offset": [
+    20,
+    -20
+   ],
+   "hit": [
+    "port"
+   ]
+  },
+  "brooklyn-cafe": {
+   "on": "brooklyn",
+   "anchor": "cafe",
+   "text": "Corner café",
+   "tip": "Gets coffee equipment and beans from one supplier, delivered before the lunch rush.",
+   "offset": [
+    20,
+    -40
+   ],
+   "hit": [
+    "cafe"
+   ]
+  },
+  "brooklyn-street": {
+   "on": "brooklyn",
+   "anchor": "street",
+   "text": "One stop of 31",
+   "tip": "This van makes 31 stops a day in Brooklyn; the route is planned overnight round the street-cleaning hours.",
+   "offset": [
+    16,
+    30
+   ]
+  },
+  "shield-0": {
+   "on": "network",
+   "anchor": "shield-0",
+   "text": "95",
+   "look": "shield"
+  },
+  "shield-1": {
+   "on": "network",
+   "anchor": "shield-1",
+   "text": "95",
+   "look": "shield"
+  },
+  "shield-2": {
+   "on": "network",
+   "anchor": "shield-2",
+   "text": "95",
+   "look": "shield"
+  },
+  "shield-3": {
+   "on": "network",
+   "anchor": "shield-3",
+   "text": "95",
+   "look": "shield"
+  },
+  "shield-4": {
+   "on": "network",
+   "anchor": "shield-4",
+   "text": "85",
+   "look": "shield"
+  },
+  "shield-5": {
+   "on": "network",
+   "anchor": "shield-5",
+   "text": "85",
+   "look": "shield"
+  },
+  "shield-6": {
+   "on": "network",
+   "anchor": "shield-6",
+   "text": "77",
+   "look": "shield"
+  },
+  "shield-7": {
+   "on": "network",
+   "anchor": "shield-7",
+   "text": "26",
+   "look": "shield"
+  },
+  "shield-8": {
+   "on": "network",
+   "anchor": "shield-8",
+   "text": "16",
+   "look": "shield"
+  },
+  "shield-9": {
+   "on": "network",
+   "anchor": "shield-9",
+   "text": "20",
+   "look": "shield"
+  },
+  "shield-10": {
+   "on": "network",
+   "anchor": "shield-10",
+   "text": "40",
+   "look": "shield"
+  },
+  "shield-11": {
+   "on": "network",
+   "anchor": "shield-11",
+   "text": "81",
+   "look": "shield"
+  },
+  "shield-12": {
+   "on": "network",
+   "anchor": "shield-12",
+   "text": "64",
+   "look": "shield"
+  },
+  "shield-13": {
+   "on": "network",
+   "anchor": "shield-13",
+   "text": "75",
+   "look": "shield"
+  },
+  "shield-14": {
+   "on": "network",
+   "anchor": "shield-14",
+   "text": "80",
+   "look": "shield"
+  },
+  "shield-15": {
+   "on": "network",
+   "anchor": "shield-15",
+   "text": "84",
+   "look": "shield"
+  },
+  "shield-16": {
+   "on": "network",
+   "anchor": "shield-16",
+   "text": "90",
+   "look": "shield"
+  },
+  "shield-17": {
+   "on": "network",
+   "anchor": "shield-17",
+   "text": "10",
+   "look": "shield"
+  }
+ },
+ "theme": {
+  "canvas": "#EEF0F8",
+  "surface": "#FFFFFF",
+  "subtle": "#F4F5FB",
+  "border": "#C9CFEA",
+  "ink": "#14286B",
+  "ink2": "#4A5A93",
+  "teal": "#1446C8",
+  "teal-strong": "#0C3CCC",
+  "teal-soft": "#DCE3F7",
+  "blue": "#1446C8",
+  "amber": "#E8A840",
+  "coral": "#D9604F",
+  "mint": "#2E8F6E",
+  "mint-soft": "#DDF0E8"
+ },
+ "steps": [
+  {
+   "id": "map",
+   "title": "Varden Freight · East Coast network",
+   "move": 1.8,
+   "layout": "lab",
+   "controls": [
+    "month",
+    "cargo"
+   ],
+   "counters": true,
+   "pins": [
+    "shield-0",
+    "shield-1",
+    "shield-2",
+    "shield-3",
+    "shield-4",
+    "shield-5",
+    "shield-6",
+    "shield-7",
+    "shield-8",
+    "shield-9",
+    "shield-10",
+    "shield-11",
+    "shield-12",
+    "shield-13",
+    "shield-14",
+    "shield-15",
+    "shield-16",
+    "shield-17",
+    "hub-savannah",
+    "hub-charleston",
+    "hub-atlanta",
+    "hub-charlotte",
+    "hub-norfolk",
+    "hub-richmond",
+    "hub-baltimore",
+    "hub-harrisburg",
+    "hub-newark",
+    "hub-brooklyn",
+    "hub-boston",
+    "follow"
+   ]
+  },
+  {
+   "id": "savannah",
+   "title": "Port of Savannah",
+   "move": 1.6,
+   "layout": "lab",
+   "card": {
+    "title": "Port of Savannah",
+    "body": "Containers come off the ship and onto our chassis at the quay, straight out through the gate to I-95."
+   },
+   "facts": [
+    [
+     "Containers a week",
+     "1,850"
+    ],
+    [
+     "Ship to road",
+     "3 h 10 min"
+    ],
+    [
+     "Lanes",
+     "Charlotte · Atlanta"
+    ]
+   ],
+   "pins": [
+    "savannah-cranes",
+    "savannah-ship",
+    "savannah-yard",
+    "savannah-gate"
+   ]
+  },
+  {
+   "id": "charlotte",
+   "title": "Charlotte cross-dock",
+   "move": 1.6,
+   "layout": "lab",
+   "card": {
+    "title": "Charlotte cross-dock",
+    "body": "Freight comes in on one side and goes out on the other, sorted by where it is going next. Nothing is stored."
+   },
+   "facts": [
+    [
+     "Doors",
+     "28"
+    ],
+    [
+     "Average dwell",
+     "47 min"
+    ],
+    [
+     "Trailers a day",
+     "310"
+    ]
+   ],
+   "pins": [
+    "charlotte-inbound",
+    "charlotte-outbound",
+    "charlotte-yard",
+    "charlotte-gate"
+   ]
+  },
+  {
+   "id": "newark",
+   "title": "Newark distribution centre",
+   "move": 1.6,
+   "layout": "lab",
+   "card": {
+    "title": "Newark distribution centre",
+    "body": "Trailers from the south are sorted onto vans for New York, every van loaded in the order of its stops."
+   },
+   "facts": [
+    [
+     "Vans out a day",
+     "180"
+    ],
+    [
+     "Sort time",
+     "1 h 05 min"
+    ],
+    [
+     "Since",
+     "May"
+    ]
+   ],
+   "pins": [
+    "newark-vans",
+    "newark-court",
+    "newark-port"
+   ]
+  },
+  {
+   "id": "brooklyn",
+   "title": "Brooklyn delivery",
+   "move": 1.6,
+   "layout": "lab",
+   "card": {
+    "title": "Brooklyn delivery",
+    "body": "The last mile: vans out of Newark at dawn, through the Verrazzano, to shops and cafés by midday."
+   },
+   "facts": [
+    [
+     "Stops a day",
+     "420"
+    ],
+    [
+     "Delivered first try",
+     "97.8%"
+    ],
+    [
+     "Since",
+     "May"
+    ]
+   ],
+   "pins": [
+    "brooklyn-cafe",
+    "brooklyn-street"
+   ]
+  },
+  {
+   "id": "f-port",
+   "title": "Following VF-48213",
+   "move": 2.4,
+   "layout": "lab",
+   "track": "follow"
+  },
+  {
+   "id": "f-cross",
+   "title": "Following VF-48213",
+   "move": 9.4,
+   "travel": true,
+   "layout": "lab",
+   "track": "follow"
+  },
+  {
+   "id": "f-road",
+   "title": "Following VF-48213",
+   "move": 9.4,
+   "travel": true,
+   "layout": "lab",
+   "track": "follow"
+  },
+  {
+   "id": "f-bridge",
+   "title": "Following VF-48213",
+   "move": 7.2,
+   "travel": true,
+   "layout": "lab",
+   "track": "follow"
+  },
+  {
+   "id": "f-dc",
+   "title": "Following VF-48213",
+   "move": 10.2,
+   "travel": true,
+   "layout": "lab",
+   "track": "follow"
+  },
+  {
+   "id": "f-door",
+   "title": "Following VF-48213",
+   "move": 8.6,
+   "travel": true,
+   "layout": "lab",
+   "track": "follow"
+  },
+  {
+   "id": "f-done",
+   "title": "Following VF-48213",
+   "move": 3.4,
+   "travel": true,
+   "layout": "lab",
+   "track": "follow",
+   "card": {
+    "title": "Route complete — delivered!"
+   },
+   "facts": [
+    [
+     "",
+     "28 h 52 min"
+    ],
+    [
+     "stops",
+     "5"
+    ],
+    [
+     "miles",
+     "890"
+    ]
+   ],
+   "cta": {
+    "label": "Get a map like this for your network",
+    "id": "contact"
+   },
+   "secondary": {
+    "label": "Back to the map",
+    "go": "map"
+   },
+   "end": true,
+   "pins": [
+    "hub-savannah",
+    "hub-charlotte",
+    "hub-richmond",
+    "hub-newark",
+    "hub-brooklyn"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "$name": "shipment",
+ "about": "The followed shipment VF-48213: its container chassis, its trailer, its van on their ways, and its amber marker on the map. Anchor: marker.",
+ "size": [
+  12000,
+  12000
+ ],
+ "params": {},
+ "channels": {
+  "p1": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the container chassis, from under Savannah's crane 2 to Charlotte's door 12"
+  },
+  "p2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the container chassis north: Charlotte's door 31, the Richmond relay, the Susquehanna bridge, Newark's door 07"
+  },
+  "p3": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the van, Newark to the Brooklyn café"
+  },
+  "loaded": {
+   "kind": "progress",
+   "default": 0,
+   "about": "1: the amber container on the chassis"
+  },
+  "cargo2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "1: the chassis north carries the shipment (its container amber)"
+  },
+  "cargo3": {
+   "kind": "progress",
+   "default": 0,
+   "about": "1: the van carries the shipment (amber boxes in its back)"
+  }
+ },
+ "code": {
+  "file": "parts/shipment/shipment.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1795690798442
+ }
+}

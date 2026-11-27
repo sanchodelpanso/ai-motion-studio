@@ -1,0 +1,9 @@
+{
+ "$name": "savannah",
+ "about": "The Savannah port hub (SAV-02), built and lit in Blender, at toy scale on a white plate over Savannah. Anchors: cranes, gate, yard, rail.",
+ "size": [2600,2000],
+ "params": {},
+ "channels": {},
+ "code": {"file":"parts/savannah/savannah.js"},
+ "made": {"by":"hand","at":1795722740910}
+}

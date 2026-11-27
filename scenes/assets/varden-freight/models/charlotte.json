@@ -1,0 +1,11 @@
+{
+ "light": {
+  "file": "charlotte_light.jpg",
+  "intensity": 6.38962,
+  "scale": 2.03388
+ },
+ "vertex": {
+  "scale": 2.03388
+ },
+ "units": "metres"
+}

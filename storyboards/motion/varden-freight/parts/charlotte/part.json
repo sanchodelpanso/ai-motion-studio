@@ -1,0 +1,9 @@
+{
+ "$name": "charlotte",
+ "about": "The Charlotte cross-dock (CLT-04), built and lit in Blender, at toy scale on a white plate over Charlotte. Anchors: docks, sort, gate, centre.",
+ "size": [2600,2000],
+ "params": {},
+ "channels": {},
+ "code": {"file":"parts/charlotte/charlotte.js"},
+ "made": {"by":"hand","at":1795722740910}
+}

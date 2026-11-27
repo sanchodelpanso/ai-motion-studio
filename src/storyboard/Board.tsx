@@ -29,6 +29,7 @@ import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
 import ReviewerComments, { CommentTabs, reviewerComments, type CommentStatus, type CommentTab } from './ReviewerComments.tsx';
 import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, ChapterBuild, LookChip, LookPanel, NoVideoLook, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
+import LessonExport from './LessonExport.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
 import YouTubePanel from './YouTubePanel.tsx';
 import ShortsPanel from './ShortsPanel.tsx';
@@ -1714,10 +1715,16 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
       </div>
 
       <div id="workspace-panel-export" role="tabpanel" aria-labelledby="workspace-tab-export" hidden={workspace !== 'export'}>
+      {doc.kind === 'lesson' ? <>
+        <ViewToolbar helpLabel={tr('About the Export workspace')}
+          help={tr('The lesson as a standalone artifact, built from what the Lesson tab plays: a website folder for any static host, or a JavaScript library for your own site or app. A lesson with live conversations needs a backend for them: the export can carry a small Node server that runs Claude with the characters\' prompts, or post to an address of yours. Open tries the export here as it runs on its own; Download gives the folder as a zip.')} />
+        {workspace === 'export' && <LessonExport key={doc.id} doc={doc} />}
+      </> : <>
       <ViewToolbar helpLabel={tr('About the Export workspace')}
         help={ON_3D ? tr('Rendered frame by frame on this computer\'s GPU, then saved as an MP4. Pick 2D or 3D below: each has its own export, progress and history.') : tr('Rendered frame by frame on this computer\'s GPU, then saved as an MP4.')} />
       <ExportPanel doc={play} index={index} voice={dubbed ? voice.status && { ...voice.status, manifest: dubbed.voice } : voice.status} sound={sound.status}
         dub={dub && dubbed ? { id: dub.id, language: dub.language, spoken: dubSpokenWhole(dubbed.doc, dub, dubbed.voice) } : undefined} languages={[{ id: '', label: doc.brief?.language ?? tr('English') }, ...(doc.dubs ?? []).map(d => ({ id: d.id, label: d.language }))]} onLanguage={chooseDub} />
+      </>}
       </div>
 
       <div id="workspace-panel-objects" role="tabpanel" aria-labelledby="workspace-tab-objects" hidden={workspace !== 'objects'}>

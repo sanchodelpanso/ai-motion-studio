@@ -1,0 +1,33 @@
+{
+ "$name": "crossdock",
+ "about": "The Charlotte cross-dock and its district, after the reference picture: the white cross-dock with its cobalt roof inset, dock doors on both long sides and its end, trailers backed in, a rig along its end, the followed shipment's amber pallets and a forklift at the end door; street trees, lamps, people; lavender roads; blocks with arched windows, a container yard, a pond, a second warehouse, barrel-roofed blocks, a flat block with rooftop fans, a long ribbed shed. Anchors: roof, doorEnd, annex, yard, warehouse2.",
+ "size": [
+  180,
+  180
+ ],
+ "params": {},
+ "channels": {
+  "roof": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the roof lifts and the near walls drop to a cutaway, the floor inside shown"
+  },
+  "cross": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the shipment's amber pallets cross the floor from door 6 to door 30"
+  },
+  "clock": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 over the lesson's 140 s ambient round: the life that goes on while one rests here"
+  }
+ },
+ "code": {
+  "file": "parts/crossdock/crossdock.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1795657499409
+ }
+}

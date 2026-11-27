@@ -1,0 +1,19 @@
+{
+ "$name": "network@lesson",
+ "scene": "map",
+ "length": 58.8,
+ "dim": "3d",
+ "clips": {"$scenes":[{"scene":"map","at":0,"file":"clips/01-map.jsonl"},{"scene":"savannah","at":1.8,"file":"clips/02-savannah.jsonl"},{"scene":"charlotte","at":3.4,"file":"clips/03-charlotte.jsonl"},{"scene":"newark","at":5,"file":"clips/04-newark.jsonl"},{"scene":"brooklyn","at":6.6,"file":"clips/05-brooklyn.jsonl"},{"scene":"f-port","at":8.2,"file":"clips/06-f-port.jsonl"},{"scene":"f-cross","at":10.6,"file":"clips/07-f-cross.jsonl"},{"scene":"f-road","at":20,"file":"clips/08-f-road.jsonl"},{"scene":"f-bridge","at":29.4,"file":"clips/09-f-bridge.jsonl"},{"scene":"f-dc","at":36.6,"file":"clips/10-f-dc.jsonl"},{"scene":"f-door","at":46.8,"file":"clips/11-f-door.jsonl"},{"scene":"f-done","at":55.4,"file":"clips/12-f-done.jsonl"}]},
+ "instances": [
+  {"id":"camera","type":"camera","about":"One orthographic camera at the same isometric angle throughout (yaw 45, pitch 30): only where it looks and how much it shows change.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[-603.2,1,919.7,45,30,400,30,5259.8]}},
+  {"id":"network","type":"network","about":"The coast, the interstates, the carrier's routes, hub towers, trucks and ships.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"savannah","type":"port","about":"The Port of Savannah: the river, a ship at the quay, two gantry cranes, the yard, the gate.","at":{"x":-42.4,"y":1,"z":4595},"params":{}},
+  {"id":"charlotte","type":"crossdock","about":"The Charlotte cross-dock and its district.","at":{"x":-1356.1,"y":1,"z":2738.7},"params":{}},
+  {"id":"richmond","type":"relay","about":"The Richmond relay on I-95: the bays where drivers change.","at":{"x":-745.4,"y":1,"z":134.8},"params":{}},
+  {"id":"bridge","type":"bridge","about":"I-95 over the Susquehanna: a steel truss bridge over the river, traffic both ways.","at":{"x":-1075.5,"y":1,"z":-1578.1,"rot":-0.628},"params":{}},
+  {"id":"newark","type":"dc","about":"The Newark distribution centre, Port Newark behind it.","at":{"x":-825.6,"y":1,"z":-2866.8},"params":{}},
+  {"id":"brooklyn","type":"street","about":"A Brooklyn street: brownstones, the corner café, the van at the curb.","at":{"x":-596.4,"y":1,"z":-3129.5},"params":{}},
+  {"id":"shipment","type":"shipment","about":"The followed shipment VF-48213: its vehicles on their ways, its marker on the map.","at":{"x":0,"y":1,"z":0},"params":{}}
+ ],
+ "span": ["map","savannah","charlotte","newark","brooklyn","f-port","f-cross","f-road","f-bridge","f-dc","f-door","f-done"]
+}

@@ -1,0 +1,11 @@
+{
+ "light": {
+  "file": "savannah_light.jpg",
+  "intensity": 5.71904,
+  "scale": 1.82043
+ },
+ "vertex": {
+  "scale": 1.82043
+ },
+ "units": "metres"
+}

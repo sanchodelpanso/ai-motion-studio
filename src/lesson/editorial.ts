@@ -7,6 +7,7 @@
 // microphone is the main control, typing and skipping are quieter. Saying is a demo (nothing is listened to); the
 // live conversation is real (tools/lesson-talk.ts). No points, no streaks: what the learner earns is on the pass.
 import { flyPicture } from './chrome.ts';
+import { STAGE } from './size.ts';
 import { esc, h } from './tools.ts';
 import type { Ed, EdLine, Lesson, State, Step } from './types.ts';
 import type { Voice } from './voice.ts';
@@ -32,7 +33,7 @@ export const ED_CSS = `
 .stage.editorial :focus-visible { outline: 2px solid #46616A; outline-offset: 2px; }
 .stage.editorial [hidden] { display: none !important; }
 
-.ed-bar { position: absolute; z-index: 9; left: 0; top: 0; width: 960px; height: ${ED_SIZE.bar}px; display: flex; align-items: center; gap: 14px; padding: 0 26px 0 42px; background: #F4F1E9; border-radius: 16px 16px 0 0; box-shadow: 0 1px 0 rgba(60, 50, 30, .07), 0 8px 22px rgba(60, 50, 30, .13); }
+.ed-bar { position: absolute; z-index: 9; left: 0; top: 0; width: 100%; height: ${ED_SIZE.bar}px; display: flex; align-items: center; gap: 14px; padding: 0 26px 0 42px; background: #F4F1E9; border-radius: 16px 16px 0 0; box-shadow: 0 1px 0 rgba(60, 50, 30, .07), 0 8px 22px rgba(60, 50, 30, .13); }
 .ed-step { flex: none; height: 36px; padding: 0 19px; border-radius: 18px; background: #7E9AA0; color: #0E222C; font: 500 16.5px/36px var(--font); white-space: nowrap; }
 .ed-route { position: absolute; left: 322px; top: 0; height: ${ED_SIZE.bar}px; display: flex; align-items: center; gap: 10px; font: 500 16.5px/1 var(--font); color: #1F3540; letter-spacing: .01em; }
 .ed-track { --at: 10%; position: relative; flex: none; width: 190px; height: 30px; }
@@ -518,7 +519,7 @@ export class TopBar {
   // (the immersive header's points: none here)
   setScore() { /* no points in an editorial lesson */ }
   ticketBox(stage: HTMLElement): [number, number, number, number] {
-    const r = this.seat.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = s.width / 960 || 1;
+    const r = this.seat.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = s.width / STAGE.w || 1;
     return [(r.left - s.left) / k, (r.top - s.top) / k, r.width / k, r.height / k];
   }
   setMuted(m: boolean) { this.sound.innerHTML = m ? ICON.muted : ICON.sound; this.sound.setAttribute('aria-label', m ? 'Turn sound on' : 'Mute sound'); this.sound.setAttribute('aria-pressed', String(m)); }
@@ -1137,7 +1138,7 @@ export class EdStep {
   private fly(img: string, row: HTMLElement) {
     const src = (globalThis as { __ASSETS?: Record<string, { img: HTMLImageElement }> }).__ASSETS?.[img]?.img.src, out = this.cards.find(c => c.classList.contains('ed-outline'));
     if (!src || !out) return;
-    const k = this.c.stage.getBoundingClientRect().width / 960 || 1, s = this.c.stage.getBoundingClientRect();
+    const k = this.c.stage.getBoundingClientRect().width / STAGE.w || 1, s = this.c.stage.getBoundingClientRect();
     const box = (el: Element): [number, number, number, number] => { const r = el.getBoundingClientRect(); return [(r.left - s.left) / k, (r.top - s.top) / k, r.width / k, r.height / k]; };
     const ic = row.querySelector('svg') ?? row, [ox, oy, ow, oh] = box(out);
     flyPicture(this.c.stage, src, box(ic), [ox + ow / 2 - 30, oy + oh / 2 - 30, 60, 60], this.c.reduced());

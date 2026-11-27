@@ -3894,7 +3894,12 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .boards-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .sb .boards-head h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); }
 .sb .boards-head .go { text-decoration: none; color: var(--ground); }
-.sb .boards-search { height: 36px; min-width: 0; width: min(320px, 100%); padding: 0 12px; border: 1px solid var(--control-line); border-radius: 8px; background: var(--ground); color: var(--text); font: var(--text-control) var(--display); }
+/* All · Video · Interactive: which storyboards the page shows */
+.sb .boards-kind { flex: none; }
+.sb .boards-kind button { display: inline-flex; align-items: center; gap: 6px; }
+.sb .boards-kind-n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: var(--text-caption); }
+.sb .boards-kind button[aria-checked="true"] .boards-kind-n { color: inherit; opacity: .75; }
+.sb .boards-search { height: 36px; min-width: 0; width: min(240px, 100%); padding: 0 12px; border: 1px solid var(--control-line); border-radius: 8px; background: var(--ground); color: var(--text); font: var(--text-control) var(--display); }
 .sb .boards-section .hint .link { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
 .sb .boards-section { display: grid; gap: 14px; }
 .sb .boards-section h2 { margin: 0; font: 500 var(--text-caption) var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }

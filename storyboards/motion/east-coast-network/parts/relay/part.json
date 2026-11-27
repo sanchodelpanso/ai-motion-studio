@@ -1,0 +1,28 @@
+{
+ "$name": "relay",
+ "about": "The Richmond relay on I-95: the interstate, a fuel canopy, a diner, pull-through truck bays. Anchors: bay, diner, canopy.",
+ "size": [
+  280,
+  280
+ ],
+ "params": {},
+ "channels": {
+  "swap": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the drivers swap: one from the cab to the diner, the other back to the cab"
+  },
+  "clock": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 over the lesson's 140 s ambient round: the life that goes on while one rests here"
+  }
+ },
+ "code": {
+  "file": "parts/relay/relay.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1795691885535
+ }
+}

@@ -5,12 +5,15 @@ import { CHROME_CSS, confetti, floatPoints, geoOf, Hud } from './chrome.ts';
 import { GAMES_CSS, StepGames, type GameHandlers } from './games.ts';
 import { StepTalk, TALK_CSS, type TalkHandlers } from './talk.ts';
 import { StepTools, TOOLS_CSS, type ToolHandlers } from './tools.ts';
+import { chipsOf, Counters, EXPLORE_CSS, factsHtml, HOME_SVG, journeyPanel, pinCardHtml, timelineOf, type ControlView } from './explore.ts';
 import { ED_CSS, EdStep, Pass, TopBar, type EdHandlers } from './editorial.ts';
 import { CAMERA_CSS, CameraChrome } from './camera.ts';
-import type { Knob, Lesson, State, Step } from './types.ts';
+import { Atlas, ATLAS_CSS, type AtlasHandlers } from './atlas.ts';
+import type { Knob, Lesson, Pin, State, Step } from './types.ts';
 import type { Voice } from './voice.ts';
 
-export const STAGE = { w: 960, h: 600, view: { x: 24, y: 84, w: 912, h: 492 } };
+import { cardSize, STAGE } from './size.ts';
+export { STAGE };
 
 const CSS = `
 :host { display: block; position: relative; width: 100%; aspect-ratio: 960 / 600; -webkit-font-smoothing: antialiased; }
@@ -177,10 +180,12 @@ button { font-family: var(--font); }
 @keyframes fade-in { from { opacity: 0; } } @keyframes fade-out { to { opacity: 0; } }
 ${TOOLS_CSS}
 ${TALK_CSS}
+${EXPLORE_CSS}
 ${CHROME_CSS}
 ${GAMES_CSS}
 ${ED_CSS}
-${CAMERA_CSS}`;
+${CAMERA_CSS}
+${ATLAS_CSS}`;
 
 const SVG = {
   back: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>',
@@ -221,6 +226,8 @@ const zoneOf = (stop: string) => ({ 'f/1.4': 'wide', 'f/2': 'wide', 'f/2.8': 'wi
 const openOf = (i: number, n: number) => Math.pow(2, -i / 2 * (8 / Math.max(1, n - 1)));
 
 export interface UIHandlers extends ToolHandlers, TalkHandlers, GameHandlers, EdHandlers {
+  /** The atlas chrome's handlers (atlas.ts). */
+  atlas?: AtlasHandlers;
   next(): void; back(): void; go(index: number): void; mute(): void; reset(): void; cta(id: string): void;
   /** The task's word said again (a find step's). */
   replay(): void;
@@ -235,7 +242,7 @@ export interface UIHandlers extends ToolHandlers, TalkHandlers, GameHandlers, Ed
   grabbable(x: number, y: number): 'grab' | 'tap' | null;
 }
 
-interface ScaleView { root: HTMLElement; input: HTMLInputElement; set(i: number): void }
+type ScaleView = ControlView;
 
 export class UI {
   readonly host: ShadowRoot;
@@ -259,7 +266,7 @@ export class UI {
   private statusEl: HTMLElement | null = null;
   private taskRow: HTMLElement | null = null;
   private continueBtn: HTMLButtonElement | null = null;
-  private pinEls = new Map<string, { dot: HTMLElement; label: HTMLButtonElement; line: SVGLineElement; offset: [number, number] }>();
+  private pinEls = new Map<string, { dot: HTMLElement; label: HTMLButtonElement; line: SVGLineElement; offset: [number, number]; centre?: boolean }>();
   private announceTimer = 0;
   /** The step's tools (tools.ts) and language tools (talk.ts), and the step shown, its reading panel and the knobs' stops as last shown. */
   tools: StepTools | null = null;
@@ -278,6 +285,9 @@ export class UI {
   private grabbing = false;
   private suppressClick = false;
   scale = 1;
+  /** An explore lesson (Lesson.mode): no rail, a way home, counters, a journey's panel. */
+  readonly explore: boolean;
+  readonly counters: Counters | null = null;
   /** An editorial lesson (Lesson.chrome "editorial", editorial.ts): its bar, its boarding pass, the step shown. */
   readonly editorial: boolean;
   private bar: TopBar | null = null;
@@ -285,25 +295,31 @@ export class UI {
   ed: EdStep | null = null;
   /** A camera lesson (Lesson.chrome "camera", camera.ts): its dark chrome's own things. */
   camera: CameraChrome | null = null;
+  /** An atlas lesson (Lesson.chrome "atlas", atlas.ts): its drawer, hotspots, callouts, stories, tour and quote form. */
+  atlas: Atlas | null = null;
 
   constructor(host: HTMLElement, private readonly lesson: Lesson, private readonly on: UIHandlers) {
     this.host = host.attachShadow({ mode: 'open' });
     const style = h('style'); style.textContent = CSS; this.host.append(style);
-    this.stage = h('div', { class: 'stage', part: 'stage' });
+    this.explore = lesson.mode === 'explore';
+    this.stage = h('div', { class: `stage${this.explore ? ' explore' : ''}`, part: 'stage' });
     // the lesson's own design system over the default tokens
     for (const [k, v] of Object.entries(lesson.theme ?? {})) if (/^[a-z0-9-]+$/.test(k)) this.stage.style.setProperty(`--${k}`, v);
     // an immersive lesson: the picture fills the card and everything floats on it (chrome.ts). The picture's place on
     // the card is this lesson's (STAGE.view is shared: one player on a page at a time, each setting it as it is built)
-    { const g = geoOf(lesson); Object.assign(STAGE.view, { x: g.x, y: g.y, w: g.w, h: g.h }); if (lesson.chrome === 'immersive') this.stage.classList.add('immersive'); }
-    // an editorial lesson: a 16:9 card (editorial.ts)
+    // The card's size is the lesson's (Lesson.viewport, size.ts), else its chrome's own: an editorial lesson's is 16:9.
+    const [W, H] = cardSize(lesson), g = geoOf(lesson);
+    Object.assign(STAGE, { w: W, h: H }); Object.assign(STAGE.view, { x: g.x, y: g.y, w: g.w, h: g.h });
+    { if (lesson.chrome === 'immersive') this.stage.classList.add('immersive'); if (lesson.chrome === 'atlas') this.stage.classList.add('atlas'); }
     this.editorial = lesson.chrome === 'editorial';
-    host.style.aspectRatio = this.editorial ? '960 / 540' : '';
+    host.style.aspectRatio = `${W} / ${H}`;
+    Object.assign(this.stage.style, { width: `${W}px`, height: `${H}px` });
     if (this.editorial) this.stage.classList.add('editorial');
     const head = h('div', { class: 'head' });
     this.badge = h('div', { class: 'badge', 'aria-hidden': 'true' });
     this.title = h('h2', { class: 'title', tabindex: '-1' });
-    this.backBtn = h('button', { class: 'icon', type: 'button', 'aria-label': 'Previous step' }, SVG.back);
-    this.nextBtn = h('button', { class: 'icon', type: 'button', 'aria-label': 'Next step' }, SVG.next);
+    this.backBtn = this.explore ? h('button', { class: 'icon home', type: 'button', 'aria-label': 'Back to the map', title: 'Back to the map' }, HOME_SVG) : h('button', { class: 'icon', type: 'button', 'aria-label': 'Previous step' }, SVG.back);
+    this.nextBtn = h('button', { class: 'icon', type: 'button', 'aria-label': this.explore ? 'Next stop' : 'Next step', ...(this.explore && { title: 'Next stop' }) }, SVG.next);
     this.rail = h('ol', { class: 'rail', 'aria-label': 'Steps' });
     lesson.steps.forEach((s, i) => {
       if (s.hidden) return;
@@ -314,6 +330,20 @@ export class UI {
     this.muteBtn = h('button', { class: 'icon', type: 'button' });
     this.backBtn.onclick = () => on.back(); this.nextBtn.onclick = () => on.next(); this.muteBtn.onclick = () => on.mute();
     head.append(this.badge, this.title, this.backBtn, this.nextBtn, this.rail, this.muteBtn);
+    // the atlas chrome's top bar: the wordmark (its first word bold), the tabs, the buttons
+    if (lesson.chrome === 'atlas') {
+      const [w0, ...wr] = (lesson.brand ?? lesson.title).split(' ');
+      const mark = h('p', { class: 'wordmark' }, `${esc(w0)}${wr.length ? ` <span>${esc(wr.join(' '))}</span>` : ''}`);
+      const nav = h('nav', { class: 'nav', 'aria-label': 'Sections' });
+      for (const t of lesson.nav ?? []) {
+        const i = t.go ? lesson.steps.findIndex(s => s.id === t.go) : -1, b = h('button', { type: 'button', ...(i < 0 && { disabled: true }) }, esc(t.label));
+        if (i >= 0) b.onclick = () => on.go(i);
+        b.dataset.go = t.go ?? ''; b.dataset.match = t.match ?? ''; nav.append(b); this.navBtns.push(b);
+      }
+      const acts = h('div', { class: 'top-actions' });
+      for (const a of lesson.actions ?? []) { const b = h('button', { type: 'button', class: a.tone ?? 'outline' }, esc(a.label)); b.onclick = () => on.cta(a.id); acts.append(b); }
+      head.prepend(mark); head.append(nav, acts);
+    }
     this.hud = new Hud(lesson); head.insertBefore(this.hud.root, this.muteBtn);
     if (this.editorial) { this.bar = new TopBar(lesson, this.railSteps, { go: i => on.go(i), mute: () => on.mute() }); this.hud = this.bar as unknown as Hud; this.pass = new Pass(lesson); }
     this.view = h('div', { class: 'view' });
@@ -322,17 +352,24 @@ export class UI {
     this.pins = h('div', { class: 'pins' });
     this.pinSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     this.pins.append(this.pinSvg);
+    // the picture's place on the card, whatever the chrome's stylesheet says for its own size
+    Object.assign(this.view.style, { left: `${g.x}px`, top: `${g.y}px`, width: `${g.w}px`, height: `${g.h}px` });
+    Object.assign(this.pinSvg.style, { width: `${g.w}px`, height: `${g.h}px` });
     this.tip = h('div', { class: 'tip', role: 'status', hidden: true });
     this.view.append(this.canvas, this.fade, this.pins, this.tip);
+    if (lesson.counters?.length) { this.counters = new Counters(lesson); this.counters.root.hidden = true; this.view.append(this.counters.root); }
     this.live = h('div', { class: 'sr', 'aria-live': 'polite' });
     this.seam = h('div', { class: 'seam', 'aria-hidden': 'true', hidden: true });
+    // (the seam hides the picture's edge behind a split step's panel: as tall as the picture on a card with a header)
+    if (!['immersive', 'atlas', 'editorial'].includes(lesson.chrome ?? 'card')) this.seam.style.height = `${g.h + 3}px`;
     this.stage.append(head, this.view, this.seam, this.live);
     if (this.bar && this.pass) { this.stage.append(this.bar.root); this.view.append(this.pass.root); }
     this.host.append(this.stage);
     if (lesson.chrome === 'camera') { this.stage.classList.add('camera'); this.camera = new CameraChrome(this.stage, this.view, lesson); }
+    if (lesson.chrome === 'atlas' && on.atlas) { this.atlas = new Atlas(this.stage, this.view, lesson, on.atlas, new URL(lesson.root, location.href)); this.view.insertBefore(this.atlas.layer, this.pins); }
     // presses and keys anywhere unlock the sound; on the picture, a press may hit a hotspot and a wheel turn a knob
     this.stage.addEventListener('pointerdown', () => on.press(), { capture: true });
-    this.stage.addEventListener('keydown', e => { on.press(); if (e.key === 'Escape') this.hideTip(); }, { capture: true });
+    this.stage.addEventListener('keydown', e => { on.press(); if (e.key === 'Escape') { this.hideTip(); if (this.atlas && !this.atlas.escape() && this.explore) on.back(); } }, { capture: true });
     // a press that takes hold of something to turn (a ring) drags it; a press that never moved is still a click
     this.canvas.addEventListener('pointerdown', e => {
       const [x0, y0] = this.local(e);
@@ -373,6 +410,14 @@ export class UI {
   /** The header and rail for where the learner is. */
   nav(index: number, state: State, reach: number) {
     if (this.bar) { this.bar.nav(index, state, reach); return; }
+    if (this.explore) {
+      const step = this.lesson.steps[index], home = this.lesson.home ?? this.lesson.steps[0].id, tr = step.track ? this.lesson.tracks?.[step.track] : undefined;
+      this.title.textContent = step.title;
+      this.backBtn.hidden = step.id === home;
+      const at = tr ? tr.stops.findIndex(x => x.step === step.id) : -1;
+      this.nextBtn.hidden = !tr; this.nextBtn.disabled = !tr || at < 0 || at >= tr.stops.length - 1;
+      return;
+    }
     const step = this.lesson.steps[index], shown = this.railSteps.indexOf(index), next = this.nextShown(index);
     this.badge.textContent = shown >= 0 ? String(shown + 1).padStart(2, '0') : '✦';
     this.title.textContent = step.title;
@@ -388,12 +433,17 @@ export class UI {
 
   /** A step's panels, sliding in (dir 1: from the right) as the last step's slide out. */
   private cardOf(step: Step) {
-    const body = step.card!.body ? `<p>${rich(step.card!.body)}</p>` : '';
-    return h('div', { class: `card${step.cardSide === 'right' ? ' right' : ''}` }, `<h3>${esc(step.card!.title)}</h3>${body}`);
+    const body = step.card!.body ? `<p>${rich(step.card!.body)}</p>` : '', facts = step.facts?.length ? factsHtml(step.facts) : '';
+    return h('div', { class: `card${step.cardSide === 'right' ? ' right' : ''}` }, `<h3>${esc(step.card!.title)}</h3>${facts}${body}`);
   }
+
+  /** The atlas chrome's tabs. */
+  private readonly navBtns: HTMLButtonElement[] = [];
 
   show(step: Step, index: number, dir: number, state: State, passed: boolean) {
     if (this.editorial) { this.showEd(step, index, state, passed); return; }
+    // the top bar's tab of this step (or of the home step, for steps no tab opens) marked as the page
+    if (this.navBtns.length) { const mine = this.navBtns.find(b => b.dataset.go === step.id || (!!b.dataset.match && step.id.startsWith(b.dataset.match))), here = mine ? mine.dataset.go! : (this.lesson.home ?? ''); this.navBtns.forEach(b => b.toggleAttribute('aria-current', b.dataset.go === here)); this.navBtns.forEach(b => { if (b.dataset.go === here) b.setAttribute('aria-current', 'page'); }); }
     const old = this.layer;
     old.forEach(e => { e.classList.add(dir >= 0 ? 'out-l' : 'out-r'); setTimeout(() => e.remove(), 300); });
     this.tools?.dispose(); this.talk?.dispose(); this.games?.dispose();
@@ -401,8 +451,10 @@ export class UI {
     this.view.classList.toggle('split', step.layout === 'split');
     this.seam.hidden = step.layout !== 'split';
     this.view.classList.remove('tappable');
-    this.scales.clear(); this.statusEl = null; this.taskRow = null; this.continueBtn = null; this.panelEl = null;
+    this.scales.forEach(c => c.dispose?.()); this.scales.clear(); this.statusEl = null; this.taskRow = null; this.continueBtn = null; this.panelEl = null;
     this.current = step; this.knobsNow = { ...state.knobs };
+    this.view.classList.toggle('explore', this.explore);
+    if (this.counters) { this.counters.extra.replaceChildren(); this.counters.root.hidden = !step.counters; this.counters.set(state.knobs, true); }
     const tools = this.tools = new StepTools(this.view, this.lesson, step, this.on, state.knobs, passed);
     const talk = this.talk = new StepTalk(this.view, this.lesson, step, this.on, this.voice, state, passed, geoOf(this.lesson));
     const games = this.games = new StepGames(this.lesson, step, this.on, this.voice, passed, state, this.view);
@@ -415,13 +467,22 @@ export class UI {
     const capture = !!step.goal && (step.goal.kind === 'equals' || step.goal.kind === 'range') && !!step.goal.capture;
     let dock: HTMLElement | null = null;
     // a lab step's task and its way on sit in a dock below the picture, controls or not
-    if (controls.length || widgets.length || capture || (lab && (!!step.goal || next >= 0))) {
+    // (an atlas step without its counters shows chips in a glass card at the top left, as a filter of what is shown)
+    const chipcard = h('div', { class: 'chipcard' }), carded = (k: Knob) => !!this.atlas && k.style === 'chips' && !step.counters;
+    const docked = controls.filter(n => !(this.explore && this.lesson.knobs[n]?.at === 'counters' && this.counters && step.counters) && !carded(this.lesson.knobs[n]));
+    if (docked.length || widgets.length || capture || (lab && !this.explore && (!!step.goal || next >= 0)) || controls.some(n => carded(this.lesson.knobs[n]))) {
       dock = h('div', { class: 'dock' });
-      for (const name of controls) { const s = this.scaleOf(name, this.lesson.knobs[name], state.knobs[name] ?? 0); this.scales.set(name, s); dock.append(s.root); }
+      for (const name of controls) { const k = this.lesson.knobs[name], v = state.knobs[name] ?? 0, s = k.style === 'timeline' ? timelineOf(name, k, v, this.on) : k.style === 'chips' ? chipsOf(name, k, v, this.on) : this.scaleOf(name, k, v); this.scales.set(name, s); if (this.explore && k.at === 'counters' && this.counters && step.counters) this.counters.extra.append(s.root); else if (carded(k)) chipcard.append(s.root); else dock.append(s.root); }
       dock.append(...widgets);
     }
     const status = (cls: string, text: string) => h('div', { class: `status ${cls}`, role: 'status' }, `<span class="mark">${cls === 'pass' ? SVG.check : SVG.undo}</span><span>${esc(text)}</span>`);
-    if (lab) {
+    if (lab && this.explore) {
+      if (card && !step.track) add.push(card);
+      if (this.atlas) { add.push(...this.atlas.panels(step, state.knobs)); if (chipcard.childElementCount) add.push(chipcard); }
+      const journey = this.atlas ? null : journeyPanel(this.lesson, step, { open: id => this.on.open(id), next: () => this.on.next(), cta: id => this.on.cta(id), home: () => this.on.open(this.lesson.home ?? this.lesson.steps[0].id) });
+      if (journey) add.push(journey);
+      if (dock && dock.childElementCount) add.push(dock);
+    } else if (lab) {
       if (card) add.push(card);
       if (dock) {
         const row = this.taskRow = h('div', { class: 'taskrow' });
@@ -577,8 +638,10 @@ export class UI {
     this.scales.get(name)?.set(index);
     this.knobsNow[name] = index;
     this.ed?.knobs(this.knobsNow);
+    if (this.counters && !this.counters.root.hidden) this.counters.set(this.knobsNow);
     this.tools?.knobsChanged(this.knobsNow);
     this.camera?.knob(name, index);
+    this.atlas?.knobs(this.knobsNow);
   }
   focusControl() { const first = this.scales.values().next().value as ScaleView | undefined; (first?.input ?? this.title).focus({ preventScroll: true }); }
 
@@ -618,29 +681,37 @@ export class UI {
     this.pinEls.forEach(p => { p.dot.remove(); p.label.remove(); p.line.remove(); });
     this.pinEls.clear();
     for (const id of ids) {
-      const pin = this.lesson.pins?.[id]; if (!pin) continue;
+      const pin = this.lesson.pins?.[id]; if (!pin || (this.atlas && Atlas.owns(pin))) continue;
       const dot = h('span', { class: `pin-dot${burst && !had.has(id) ? ' burst' : ''}` });
-      const label = h('button', { class: 'pin-label', type: 'button', 'aria-label': `${pin.text}: what is it?` }, `<span class="i" aria-hidden="true">i</span><span>${esc(pin.text)}</span>`);
+      const quiet = pin.look === 'place' && !pin.card && !pin.tip;
+      const label = h('button', { class: `pin-label${pin.look ? ` ${pin.look}` : ''}${quiet ? ' quiet' : ''}${pin.badge?.open ? ' open' : ''}`, type: 'button', 'aria-label': pin.card ? `${pin.text}: open its card` : pin.tip ? `${pin.text}: what is it?` : pin.text }, `<span class="i" aria-hidden="true">i</span><span>${esc(pin.text)}</span>`);
+      // a preview badge over the label on hover (the atlas chrome): a round photo, a name, a line with a live dot
+      if (pin.badge) { const b = pin.badge, src = new URL(b.photo, new URL(this.lesson.root, location.href)).href; label.insertAdjacentHTML('beforeend', `<span class="badge-card" aria-hidden="true"><img src="${esc(src)}" alt=""><b>${esc(b.title)}</b><span>${esc(b.line ?? '')}${b.status ? ` <i></i>${esc(b.status)}` : ''}</span></span>`); }
       label.onclick = (e) => { e.stopPropagation(); this.on.pin(id); };
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       this.pinSvg.append(line); this.pins.append(dot, label);
       dot.style.display = label.style.display = 'none';
-      this.pinEls.set(id, { dot, label, line, offset: pin.offset ?? [-150, -60] });
+      if (pin.look === 'shield') { dot.style.visibility = 'hidden'; line.setAttribute('stroke-opacity', '0'); }
+      this.pinEls.set(id, { dot, label, line, offset: pin.offset ?? [-150, -60], centre: pin.look === 'shield' });
     }
   }
   /** Each pin where its point is now (frame px), its label at its offset, kept inside the picture; hidden when off it. */
   placePins(at: (id: string) => [number, number] | null) {
-    // a label stays on the picture: clear of a split step's reading panel
+    // a label stays on the picture: clear of a split step's reading panel; and none whose point is under a panel of
+    // an explore lesson's (the counters, the dock, a stop's card), which would cover it half
     const minX = this.view.classList.contains('split') ? 365 + 12 : 12;
+    const under = this.explore ? [...this.view.querySelectorAll<HTMLElement>('.counters:not([hidden]), .dock, .journey, .card')].map(e => [e.offsetLeft - 6, e.offsetTop - 6, e.offsetLeft + e.offsetWidth + 6, e.offsetTop + e.offsetHeight + 6]) : [];
     for (const [id, p] of this.pinEls) {
-      const pt = at(id), shown = !!pt && pt[0] > 0 && pt[0] < STAGE.view.w && pt[1] > 0 && pt[1] < STAGE.view.h;
+      const pt = at(id), shown = !!pt && pt[0] > 0 && pt[0] < STAGE.view.w && pt[1] > 0 && pt[1] < STAGE.view.h && !under.some(([l, t, r, b]) => pt[0] > l && pt[0] < r && pt[1] > t && pt[1] < b);
       p.dot.style.display = p.label.style.display = shown ? '' : 'none';
       p.line.setAttribute('visibility', shown ? 'visible' : 'hidden');
       if (!shown) continue;
       const [x, y] = pt!, w = p.label.offsetWidth || 160, lh = p.label.offsetHeight || 32;
-      const lx = Math.max(minX, Math.min(STAGE.view.w - w - 12, x + p.offset[0] - (p.offset[0] < 0 ? w : 0))), ly = Math.max(12, Math.min(STAGE.view.h - lh - 12, y + p.offset[1] - lh / 2));
+      const lx = p.centre ? x - w / 2 : Math.max(minX, Math.min(STAGE.view.w - w - 12, x + p.offset[0] - (p.offset[0] < 0 ? w : 0))), ly = p.centre ? y - lh / 2 : Math.max(12, Math.min(STAGE.view.h - lh - 12, y + p.offset[1] - lh / 2));
       p.dot.style.left = `${x}px`; p.dot.style.top = `${y}px`;
       p.label.style.left = `${lx}px`; p.label.style.top = `${ly}px`;
+      // a label high in the picture opens its preview badge downward (above, the top bar would cover it)
+      p.label.classList.toggle('low', ly < 170);
       const ex = p.offset[0] < 0 ? lx + w : lx, ey = ly + lh / 2;
       p.line.setAttribute('x1', String(x)); p.line.setAttribute('y1', String(y)); p.line.setAttribute('x2', String(ex)); p.line.setAttribute('y2', String(ey));
     }
@@ -665,8 +736,17 @@ export class UI {
   /** Where a pin's label is (frame px), for its tip to open beside it. */
   pinBox(id: string): [number, number, number, number] | null { const p = this.pinEls.get(id); if (!p || p.label.style.display === 'none') return null; return [p.label.offsetLeft, p.label.offsetTop, p.label.offsetWidth, p.label.offsetHeight]; }
 
+  /** A pin's card (an explore lesson's): its facts and its button, opening a step. */
+  showCard(pin: Pin, x: number, y: number) {
+    this.tip.className = 'tip pincard'; this.tip.innerHTML = pinCardHtml(pin); this.tip.hidden = false;
+    const go = this.tip.querySelector<HTMLButtonElement>('.go');
+    if (go && pin.card?.button) { const to = pin.card.button.go; go.onclick = e => { e.stopPropagation(); this.hideTip(); this.on.open(to); }; }
+    const w = 280, hh = this.tip.offsetHeight || 160;
+    this.tip.style.left = `${Math.max(12, Math.min(STAGE.view.w - w - 12, x))}px`;
+    this.tip.style.top = `${Math.max(12, Math.min(STAGE.view.h - hh - 12, y))}px`;
+  }
   showTip(text: string, x: number, y: number) {
-    this.tip.textContent = text; this.tip.hidden = false;
+    this.tip.className = 'tip'; this.tip.textContent = text; this.tip.hidden = false;
     const w = 264, hh = this.tip.offsetHeight || 80;
     this.tip.style.left = `${Math.max(12, Math.min(STAGE.view.w - w - 12, x))}px`;
     this.tip.style.top = `${Math.max(12, Math.min(STAGE.view.h - hh - 12, y))}px`;
@@ -702,6 +782,13 @@ export class UI {
       ['.ed-item', e => e.dataset.say ?? 'an item'],
       ['.ed-opt, .ed-reply, .ed-kw, .ed-tile, .ed-mic, .ed-link, .ed-primary, .ed-secondary, .ed-send, .ed-ctl', e => `the ${quote(e.textContent?.trim() || e.getAttribute('aria-label'))} button (${e.closest<HTMLElement>('[data-say]')?.dataset.say ?? 'editorial'})`],
       ['[data-say]', e => `${e.dataset.say} ${quote(e.textContent, 70)}`],
+      ['.counters', e => `the counters ${quote(e.textContent, 80)}`],
+      ['.timeline .play', () => 'the timeline\'s play button'],
+      ['.timeline', e => `the timeline ${quote(e.querySelector('.tl-label.sel')?.textContent)}`],
+      ['.chips button', e => `the chip ${quote(e.textContent)}`],
+      ['.journey li', e => `the journey's stop ${quote(e.querySelector('.place')?.textContent)}`],
+      ['.journey', e => `the journey panel ${quote(e.querySelector('h3')?.textContent)}`],
+      ['.pincard', e => `the card ${quote(e.querySelector('h3')?.textContent)}`],
       ['.say .mini', e => `the speech bubble's ${quote(e.getAttribute('title') ?? e.textContent)} button`],
       ['.say', e => `the speech bubble ${quote(e.querySelector('.words')?.textContent)} (${e.querySelector('.name')?.textContent ?? ''})`],
       ['.turn', e => `the conversation's row ${quote(e.querySelector('.tstate')?.textContent)}`],

@@ -261,6 +261,9 @@ const LESSON_GUIDE = `LESSON.JSON
 {
   "take": "<key>",                         the take that is the stage (takes/<key>/): it spans every step's scene
   "assets": {"<id>": "<file>"},            pictures parts print (asset(id) in the look); files in scenes/assets/<board>/
+  "viewport": [1280, 720],                 the card's size in CSS px, from 640 × 400 to 2560 × 1600 (its chrome's own when left out:
+                                           960 × 600, an editorial one 960 × 540); panels keep their px, the picture takes the rest
+  "export": {…},                           the Export tab's settings (website or library, fit, the live conversations' backend): the tab's own
   "knobs": {"<name>": {
     "label": "Aperture",                   its name for the learner
     "stops": ["f/1.4", "f/2", …],          the values it clicks through, in order

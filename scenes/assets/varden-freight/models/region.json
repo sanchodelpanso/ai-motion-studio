@@ -1,0 +1,13 @@
+{
+ "pieces": [
+  "tower_a",
+  "tower_b",
+  "tower_c",
+  "hq",
+  "warehouse",
+  "shed",
+  "crane",
+  "ship"
+ ],
+ "units": "metres"
+}

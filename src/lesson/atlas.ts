@@ -1,0 +1,523 @@
+// The atlas chrome's own interface (Lesson.chrome 'atlas'; showcases/logistics/PLAN-v2.md): what a carrier's interactive
+// world shows beside its 3D. The dossier drawer on the right (a photo with its status pill, figures, badges, a chart, a
+// bento of tiles, a person, two buttons); hotspots on a diorama (a pulsing amber + opening a dark card with a photo and
+// one figure, joined by a leader line); callouts on a model (a label, a line to the part, the part lit on hover); office
+// pins (a glass label over an amber pin); a case study's panel, its waypoints and the switcher between stories; the
+// guided tour's pill; the quote form, filled from what is on screen. Real HTML in the player's shadow root.
+import type { Dossier, Lesson, Pin, Step, Track } from './types.ts';
+
+export const ATLAS_CSS = `
+.atlas-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.atlas-layer svg.leads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.atlas-layer .lead { fill: none; stroke: rgba(255, 255, 255, .92); stroke-width: 1.3; }
+.atlas-layer .lead.amber { stroke: #F2A93B; }
+.atlas-layer .lead.cyan { stroke: #6CC7E8; }
+.atlas-layer .lead.hot { stroke-width: 2.2; }
+.spot { position: absolute; width: 26px; height: 34px; margin: -34px 0 0 -13px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; filter: drop-shadow(0 3px 6px rgba(120, 70, 0, .35)); }
+.spot svg { width: 26px; height: 34px; display: block; }
+.spot::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 22px; height: 9px; margin-left: -11px; border-radius: 50%; border: 2px solid rgba(245, 158, 11, .8); animation: spot-pulse 1.8s ease-out infinite; pointer-events: none; }
+@keyframes spot-pulse { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+.spot:hover { transform: translateY(-2px); }
+.spot-card { position: absolute; width: 226px; padding: 6px; border-radius: 12px; background: rgba(52, 60, 72, .74); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 14px 34px rgba(11, 18, 32, .35); color: #fff; pointer-events: auto; opacity: 0; transform: translateY(4px) scale(.98); transition: opacity 180ms, transform 180ms; }
+.spot-card.open { opacity: 1; transform: none; }
+.spot-card img { display: block; width: 100%; height: 104px; object-fit: cover; border-radius: 8px; }
+.spot-card p { margin: 7px 4px 2px; font: 400 11.5px/16px var(--font); color: rgba(255, 255, 255, .86); }
+.spot-card p b { font: 500 16px/18px var(--font); color: #fff; margin-right: 3px; font-variant-numeric: tabular-nums; }
+.callout { position: absolute; transform: translate(-50%, -50%); padding: 5px 11px; border-radius: 9px; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 6px 18px rgba(11, 18, 32, .14); font: 450 12px/15px var(--font); color: #111827; text-align: center; white-space: pre-line; pointer-events: auto; cursor: default; transition: box-shadow 150ms, transform 150ms; }
+.callout:hover, .callout.hot { box-shadow: inset 0 0 0 1px rgba(245, 158, 11, .7), 0 8px 22px rgba(245, 158, 11, .25); }
+.callout-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #F59E0B; box-shadow: 0 0 0 3px rgba(245, 158, 11, .28), 0 0 10px 2px rgba(245, 158, 11, .7); }
+.callout-dot.cyan { background: #49B8E0; box-shadow: 0 0 0 3px rgba(73, 184, 224, .25), 0 0 10px 2px rgba(73, 184, 224, .7); }
+.office { position: absolute; display: grid; justify-items: center; transform: translate(-50%, -100%); pointer-events: auto; cursor: pointer; border: 0; padding: 0; background: none; }
+.office .tag { padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 8px 22px rgba(11, 18, 32, .2); font: 500 12px/15px var(--font); color: #111827; white-space: nowrap; }
+.office.on .tag { box-shadow: inset 0 0 0 1.5px rgba(245, 158, 11, .85), 0 8px 22px rgba(11, 18, 32, .2); }
+.office .stem { width: 1px; height: 10px; background: rgba(255, 255, 255, .8); }
+.office svg { width: 20px; height: 26px; margin-top: 0; filter: drop-shadow(0 2px 4px rgba(120, 70, 0, .35)); }
+.office .ring { width: 34px; height: 12px; margin-top: -8px; border-radius: 50%; border: 2.5px solid rgba(245, 158, 11, .75); box-shadow: 0 0 12px rgba(245, 158, 11, .6); }
+.office.flip .thumb { right: auto; left: calc(100% + 10px); }
+.backchip { position: absolute; z-index: 3; left: 14px; top: 70px; height: 30px; padding: 0 14px 0 11px; border: 0; border-radius: 15px; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 8px 22px rgba(11, 18, 32, .16); font: 500 12px/1 var(--font); color: #0B1220; cursor: pointer; }
+.backchip:hover { transform: translateY(-1px); }
+.office .thumb { position: absolute; right: calc(100% + 10px); bottom: 14px; width: 92px; padding: 4px; border-radius: 10px; background: rgba(255, 255, 255, .86); box-shadow: 0 8px 22px rgba(11, 18, 32, .2); }
+.office .thumb img { display: block; width: 100%; height: 58px; object-fit: cover; border-radius: 7px; }
+
+.drawer { position: absolute; z-index: 4; right: 14px; top: 70px; max-height: calc(100% - 84px); width: 262px; padding: 7px 7px 9px; border-radius: 14px; background: rgba(250, 251, 252, .84); -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85), 0 16px 44px rgba(11, 18, 32, .22); display: flex; flex-direction: column; gap: 8px; overflow: hidden; color: #0B1220; }
+.drawer .photo { position: relative; flex: none; height: 128px; border-radius: 9px; overflow: hidden; background: #DCE2E8; }
+.drawer .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.drawer .dpill { position: absolute; left: 7px; top: 7px; height: 19px; padding: 0 9px; border-radius: 10px; background: rgba(11, 18, 32, .8); color: #fff; font: 500 9px/19px var(--font); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.drawer .dpill b { font-weight: 500; color: #34D399; }
+.drawer .dpill i { display: inline-block; width: 6px; height: 6px; margin-left: 5px; border-radius: 50%; background: #34D399; vertical-align: 1px; }
+.drawer h3 { margin: 2px 7px 0; font: 600 16.5px/21px var(--font); letter-spacing: -.01em; }
+.drawer .place { margin: -5px 7px 0; display: flex; align-items: center; gap: 4px; font: 400 11px/15px var(--font); color: #4B5563; }
+.drawer .place svg { width: 11px; height: 11px; flex: none; }
+.kpis { margin: 0 7px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(11, 18, 32, .1); }
+.kpis .kpi { padding: 7px 0 7px; border-bottom: 1px solid rgba(11, 18, 32, .1); min-width: 0; }
+.kpis .kpi:nth-child(odd) { padding-right: 8px; border-right: 1px solid rgba(11, 18, 32, .1); }
+.kpis .kpi:nth-child(even) { padding-left: 10px; }
+.kpis.row { grid-template-columns: 1fr 1fr 1fr; border-top: 0; }
+.kpis.row .kpi { border-bottom: 0; padding: 4px 6px; border-right: 1px solid rgba(11, 18, 32, .1); text-align: center; }
+.kpis.row .kpi:last-child { border-right: 0; }
+.kpis.row .kpi:nth-child(even) { padding-left: 6px; }
+.kpi .v { font: 400 17.5px/22px var(--font); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpis.row .kpi .v { font-size: 17px; font-weight: 500; }
+.kpi .v small { font-size: 11.5px; font-weight: 400; }
+.kpi .l { font: 400 10.5px/13px var(--font); color: #4B5563; }
+.kpi .d { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; background: #D1FAE5; color: #047857; font: 500 9.5px/16px var(--font); vertical-align: 3px; }
+.badges { margin: 0 7px; display: flex; gap: 5px; flex-wrap: wrap; }
+.badges span { height: 20px; padding: 0 9px; border-radius: 10px; border: 1px solid rgba(11, 18, 32, .16); background: rgba(255, 255, 255, .5); font: 500 9.5px/18px var(--font); color: #1F2937; }
+.dchart { margin: 0 7px; }
+.dchart .t { display: flex; align-items: baseline; justify-content: space-between; font: 600 11.5px/15px var(--font); }
+.dchart .t span { font: 400 9.5px/13px var(--font); color: #4B5563; }
+.dchart .t span i { display: inline-block; width: 6px; height: 6px; margin: 0 3px 0 8px; border-radius: 1px; }
+.dchart svg { width: 100%; height: 40px; overflow: visible; margin-top: 2px; }
+.note { margin: 0 7px; font: 400 11px/15.5px var(--font); color: #374151; }
+.bento { margin: 0; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 128px; }
+.bento > :only-child { grid-column: 1 / -1; }
+.bento .disp { position: relative; border-radius: 9px; overflow: hidden; background: #1F2630; }
+.bento .disp .dimg { position: absolute; top: 0; left: 50%; height: 100%; transform: translateX(-50%); }
+.bento .disp img { width: 100%; height: 100%; display: block; }
+.bento .lcd { position: absolute; display: grid; place-content: center; text-align: center; color: #D9ECFF; text-shadow: 0 0 6px rgba(140, 200, 255, .8); }
+.bento .lcd b { font: 400 17px/18px var(--font); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.bento .lcd span { font: 500 6.5px/9px var(--font); letter-spacing: .12em; }
+.bento .livec { position: relative; border-radius: 9px; padding: 8px 9px; background: #2C3644; color: #fff; display: flex; flex-direction: column; overflow: hidden; }
+.bento .livec b { font: 500 12px/15px var(--font); }
+.bento .livec .st { font: 400 10px/13px var(--font); color: rgba(255, 255, 255, .8); }
+.bento .livec .st i { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: #10B981; box-shadow: 0 0 6px #10B981; }
+.bento .livec svg { flex: 1; width: 100%; min-height: 0; margin: 4px 0 2px; overflow: hidden; }
+.bento .livec .cap { font: 400 9.5px/12px var(--font); color: rgba(255, 255, 255, .7); }
+.bento .livec .scroll { animation: live-scroll 9s linear infinite; }
+@keyframes live-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.person { margin: 0 7px; display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding-top: 8px; border-top: 1px solid rgba(11, 18, 32, .1); }
+.person img { width: 74px; height: 88px; object-fit: cover; border-radius: 8px; }
+.person b { display: block; font: 600 14px/18px var(--font); }
+.person .role { display: block; font: 400 10.5px/14px var(--font); color: #4B5563; }
+.person q { quotes: '“' '”'; display: block; margin-top: 5px; font: 400 10.5px/14.5px var(--font); color: #1F2937; }
+.drawer .buttons { margin-top: 2px; padding: 8px 7px 0; border-top: 1px solid rgba(11, 18, 32, .1); display: flex; gap: 7px; }
+.drawer .buttons button, .quote-form .send { flex: 1; min-height: 30px; padding: 4px 10px; border-radius: 16px; font: 500 11px/13px var(--font); cursor: pointer; transition: transform 150ms, box-shadow 150ms; }
+.drawer .buttons .outline { border: 1px solid rgba(11, 18, 32, .3); background: rgba(255, 255, 255, .45); color: #0B1220; }
+.drawer .buttons .amber, .quote-form .send { border: 0; background: linear-gradient(180deg, #F8AC3E, #EE941D); color: #fff; box-shadow: 0 6px 16px rgba(245, 158, 11, .35); }
+.drawer .buttons button:hover, .quote-form .send:hover { transform: translateY(-1px); }
+
+.chipcard { position: absolute; z-index: 3; left: 14px; top: 70px; padding: 9px 10px; border-radius: 12px; background: rgba(240, 243, 246, .66); -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 10px 30px rgba(11, 18, 32, .16); }
+.chipcard .chips-label { display: none; }
+.stage.atlas .chipcard .chips button { height: 28px; padding: 0 14px; font-size: 12px; background: rgba(255, 255, 255, .55); }
+.stage.atlas .chipcard .chips button[aria-checked="true"] { background: linear-gradient(180deg, #F8AC3E, #EE941D); border-color: transparent; color: #fff; box-shadow: 0 4px 12px rgba(245, 158, 11, .35); }
+.presets { position: absolute; z-index: 3; left: 50%; bottom: 16px; transform: translateX(calc(-50% - 140px)); display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(255, 255, 255, .66); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 8px 22px rgba(11, 18, 32, .14); }
+.presets button { height: 24px; padding: 0 11px; border: 0; border-radius: 12px; background: none; font: 500 11px/1 var(--font); color: #374151; cursor: pointer; }
+.presets button:hover { background: rgba(11, 18, 32, .06); }
+.presets .hint { align-self: center; padding: 0 8px 0 6px; line-height: 24px; font: 400 10.5px/1 var(--font); color: #6B7280; }
+
+.stories { position: absolute; z-index: 3; left: 14px; top: 70px; width: 300px; padding: 9px 10px 10px; border-radius: 12px; background: rgba(240, 243, 246, .66); -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 10px 30px rgba(11, 18, 32, .16); }
+.stories .k { margin: 0 0 7px 2px; font: 500 9.5px/12px var(--font); letter-spacing: .08em; text-transform: uppercase; color: #4B5563; }
+.stories .row { display: flex; gap: 5px; }
+.stories button { flex: 1; height: 28px; padding: 0 6px; border-radius: 14px; border: 1px solid rgba(11, 18, 32, .18); background: rgba(255, 255, 255, .5); font: 500 11px/1 var(--font); color: #0B1220; cursor: pointer; white-space: nowrap; }
+.stories button[aria-pressed="true"] { background: #0B1220; border-color: #0B1220; color: #fff; }
+.stories .route { margin: 7px 2px 0; font: 400 11px/14px var(--font); color: #1F2937; }
+.waypoints { position: absolute; z-index: 3; left: 14px; right: 290px; bottom: 14px; padding: 10px 22px 8px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(36, 46, 62, .84); -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3); box-shadow: 0 10px 30px rgba(11, 18, 32, .25); }
+.waypoints .track { position: relative; height: 40px; }
+.waypoints .groove, .waypoints .fill { position: absolute; left: 0; top: 7px; height: 3px; border-radius: 2px; background: rgba(11, 18, 32, .55); }
+.waypoints .groove { right: 0; }
+.waypoints .fill { background: #F2A93B; box-shadow: 0 0 8px rgba(242, 169, 59, .7); transition: width 400ms; }
+.waypoints button { position: absolute; top: 0; width: 18px; height: 18px; margin-left: -9px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.waypoints button::before { content: ''; position: absolute; left: 4px; top: 3.5px; width: 10px; height: 10px; border-radius: 50%; background: #5B6676; box-shadow: 0 0 0 2px rgba(255, 255, 255, .5); }
+.waypoints button.done::before { background: #F2A93B; box-shadow: none; }
+.waypoints button.now::before { left: 2px; top: 1.5px; width: 14px; height: 14px; background: #F59E0B; box-shadow: 0 0 0 3px rgba(245, 158, 11, .35), 0 0 12px rgba(245, 158, 11, .8); }
+.waypoints .wl { position: absolute; top: 20px; transform: translateX(-50%); font: 400 10.5px/12px var(--font); color: rgba(255, 255, 255, .7); white-space: nowrap; text-align: center; pointer-events: none; }
+.waypoints .wl b { display: block; font-weight: 500; color: #fff; }
+.waypoints .wl.first { transform: none; text-align: left; }
+.waypoints .wl.last { transform: translateX(-100%); text-align: right; }
+
+.tour-pill { position: absolute; z-index: 8; right: 290px; top: 70px; display: flex; align-items: center; gap: 10px; padding: 5px 6px 5px 6px; border-radius: 18px; background: rgba(11, 18, 32, .8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #fff; box-shadow: 0 10px 26px rgba(11, 18, 32, .3); font: 400 11.5px/1 var(--font); }
+.tour-pill button { width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.tour-pill button svg { width: 12px; height: 12px; }
+.tour-pill .tt { min-width: 190px; }
+.tour-pill .tt b { font-weight: 600; margin-right: 6px; }
+.tour-pill .bar { margin-top: 5px; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+.tour-pill .bar span { display: block; height: 100%; width: 0; background: #F59E0B; }
+
+.quote-form { position: absolute; z-index: 9; right: 14px; top: 70px; max-height: calc(100% - 84px); width: 262px; box-sizing: border-box; padding: 16px 16px 14px; border-radius: 14px; background: rgba(250, 251, 252, .95); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 20px 50px rgba(11, 18, 32, .3); display: flex; flex-direction: column; gap: 9px; color: #0B1220; animation: quote-in 260ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes quote-in { from { transform: translateX(30px); opacity: 0; } }
+.quote-form h3 { margin: 0; font: 600 16px/20px var(--font); }
+.quote-form .x { position: absolute; right: 10px; top: 10px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(11, 18, 32, .06); color: #0B1220; cursor: pointer; font: 400 15px/1 var(--font); }
+.quote-form .intro { margin: -4px 0 0; font: 400 11px/15px var(--font); color: #4B5563; }
+.quote-form .ctx { display: flex; flex-wrap: wrap; gap: 4px; }
+.quote-form .ctx span { padding: 3px 8px; border-radius: 9px; background: rgba(245, 158, 11, .12); color: #92400E; font: 500 10px/13px var(--font); }
+.quote-form label { display: grid; gap: 3px; font: 500 10px/12px var(--font); color: #374151; }
+.quote-form input, .quote-form select, .quote-form textarea { box-sizing: border-box; width: 100%; min-width: 0; height: 28px; padding: 0 9px; border-radius: 7px; border: 1px solid rgba(11, 18, 32, .16); background: #fff; font: 400 12px/1 var(--font); color: #0B1220; }
+.quote-form textarea { height: 46px; padding: 6px 9px; resize: none; line-height: 15px; }
+.quote-form .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px; }
+.quote-form .send { flex: none; margin-top: 4px; height: 34px; font-size: 12px; }
+.quote-form .fine { margin: 0; font: 400 11px/14px var(--font); color: #5B6472; text-align: center; }
+.quote-form .bad { border-color: #E5484D; }
+.quote-form.sent .done { margin: auto 0; display: grid; justify-items: center; gap: 8px; text-align: center; }
+.quote-form .done svg { width: 44px; height: 44px; }
+.quote-form .done b { font: 600 15px/20px var(--font); }
+.quote-form .done p { margin: 0; font: 400 11.5px/16px var(--font); color: #4B5563; }
+`;
+
+const esc = (s: string) => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string | boolean | undefined> = {}, html?: string): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : v);
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+const NS = 'http://www.w3.org/2000/svg';
+const PIN_SVG = (id: string) => `<svg viewBox="0 0 26 34" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBBF4C"/><stop offset="1" stop-color="#EA8A12"/></linearGradient></defs><path d="M13 33C13 33 2 20.6 2 12.6A11 11 0 0 1 24 12.6C24 20.6 13 33 13 33Z" fill="url(#${id})" stroke="rgba(255,255,255,.85)" stroke-width="1.2"/><path d="M13 7.6v10M8 12.6h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const PLACE_SVG = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 11s3.8-3.6 3.8-6.3a3.8 3.8 0 1 0-7.6 0C2.2 7.4 6 11 6 11z"/><circle cx="6" cy="4.7" r="1.3"/></svg>';
+const PAUSE = '<svg viewBox="0 0 12 12" fill="currentColor"><rect x="2.5" y="2" width="2.4" height="8" rx=".8"/><rect x="7.1" y="2" width="2.4" height="8" rx=".8"/></svg>';
+const PLAY = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M3.5 2v8L10 6z"/></svg>';
+const CLOSE = '<svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>';
+
+export interface AtlasHandlers {
+  /** A step opened by its id. */
+  open(id: string): void;
+  /** A button pressed (a call to action), with what the page knows about it. */
+  cta(id: string, detail?: Record<string, unknown>): void;
+  /** A channel held while a callout is hovered (null: let go). */
+  hover(ch: [string, string, number] | null): void;
+  /** The turntable to a preset angle (degrees). */
+  orbit(deg: number): void;
+  tour(cmd: 'pause' | 'resume' | 'stop'): void;
+}
+
+type Anchor = (on: string, name: string) => [number, number] | null;
+
+/** The atlas chrome's pieces for one step at a time, and the forms that open over any. */
+export class Atlas {
+  /** The marks over the picture (hotspots, callouts, office pins), under the panels. */
+  readonly layer: HTMLDivElement;
+  private readonly leads: SVGSVGElement;
+  private spots: { id: string; pin: Pin; mark: HTMLButtonElement; card: HTMLDivElement; line: SVGPathElement; open: boolean }[] = [];
+  private offices: { id: string; pin: Pin; el: HTMLButtonElement }[] = [];
+  private callouts: { c: NonNullable<Step['callouts']>[number]; label: HTMLDivElement; dot: HTMLDivElement; line: SVGPathElement }[] = [];
+  private drawer: HTMLElement | null = null;
+  private step: Step | null = null;
+  private quoteEl: HTMLElement | null = null;
+  private tourEl: HTMLElement | null = null;
+  private seq = 0;
+  /** The knobs' stops now (callouts shown for some stops only). */
+  private kn: Record<string, number> = {};
+
+  constructor(host: HTMLElement, private readonly view: HTMLElement, private readonly lesson: Lesson, private readonly on: AtlasHandlers, private readonly root: URL) {
+    this.layer = h('div', { class: 'atlas-layer' });
+    // a press anywhere but on the tour's own pill takes the tour's hand off: it pauses
+    host.addEventListener('pointerdown', e => { if (this.tourEl && !this.tourEl.contains(e.target as Node)) this.on.tour('pause'); }, { capture: true });
+    this.leads = document.createElementNS(NS, 'svg'); this.leads.setAttribute('class', 'leads'); this.leads.setAttribute('aria-hidden', 'true');
+    this.layer.append(this.leads);
+  }
+
+  private src(p: string) { return new URL(p, this.root).href; }
+
+  /** Pins this chrome draws itself (the UI's own pin layer leaves them out). */
+  static owns(pin: Pin | undefined) { return !!pin && (pin.look === 'spot' || pin.look === 'office'); }
+
+  /**
+   * The step's panels, for the UI to slide in (the drawer, a story's switcher and waypoints, a turntable's presets), and
+   * its marks over the picture (hotspots, callouts, office pins), placed by frame().
+   */
+  panels(step: Step, knobs: Record<string, number>): HTMLElement[] {
+    this.step = step; this.kn = { ...knobs };
+    this.clearMarks();
+    const out: HTMLElement[] = [];
+    const tr = step.track ? this.lesson.tracks?.[step.track] : undefined;
+    if (tr) out.push(...this.story(step, tr));
+    else { const d = this.dossierOf(step, knobs); if (d) { this.drawer = this.dossierEl(d, step, knobs); out.push(this.drawer); } else this.drawer = null; }
+    // a way back to the map from a place with nothing else in its corner (a hub's diorama, an office)
+    if (!tr && step.id !== (this.lesson.home ?? this.lesson.steps[0].id) && !(step.controls ?? []).length) {
+      const b = h('button', { class: 'backchip', type: 'button' }, '← Network map');
+      b.onclick = () => this.on.open(this.lesson.home ?? this.lesson.steps[0].id);
+      out.push(b);
+    }
+    if (step.orbit?.presets?.length) {
+      const p = h('div', { class: 'presets', role: 'group', 'aria-label': 'Angles' });
+      p.append(h('span', { class: 'hint' }, 'Drag to turn'));
+      for (const s of step.orbit.presets) { const b = h('button', { type: 'button' }, esc(s.label)); b.onclick = () => this.on.orbit(s.deg); p.append(b); }
+      out.push(p);
+    }
+    // marks: the step's hotspots and office pins, its callouts
+    for (const id of step.pins ?? []) {
+      const pin = this.lesson.pins?.[id];
+      if (pin?.look === 'spot' && pin.spot) this.addSpot(id, pin);
+      else if (pin?.look === 'office') this.addOffice(id, pin, step);
+    }
+    for (const c of step.callouts ?? []) this.addCallout(c);
+    return out;
+  }
+
+  /** The drawer again when a knob it follows changes (a dossier by a knob's stop; a chart's marker). */
+  knobs(knobs: Record<string, number>) {
+    this.kn = { ...knobs };
+    const step = this.step;
+    if (!step || step.track || !this.drawer) return;
+    const d = this.dossierOf(step, knobs);
+    if (!d) return;
+    // its contents swapped in place: the drawer itself stays the element the UI slides out when the step changes
+    const el = this.dossierEl(d, step, knobs);
+    this.drawer.replaceChildren(...el.childNodes); this.drawer.setAttribute('aria-label', d.title);
+  }
+
+  private dossierOf(step: Step, knobs: Record<string, number>): Dossier | null {
+    const d = step.dossier;
+    if (!d) return null;
+    if ('each' in d) return d.each[Math.max(0, Math.min(d.each.length - 1, knobs[d.knob] ?? 0))] ?? null;
+    return d;
+  }
+
+  private dossierEl(d: Dossier, step: Step, knobs: Record<string, number>): HTMLElement {
+    const el = h('aside', { class: 'drawer', 'aria-label': d.title });
+    const pill = d.pill ? `<span class="dpill">${esc(d.pill)}${d.status ? ` · <b>${esc(d.status)}</b><i></i>` : ''}</span>` : '';
+    el.insertAdjacentHTML('beforeend', `<div class="photo"><img src="${esc(this.src(d.photo))}" alt="">${pill}</div>`);
+    if (d.display || d.live) el.append(this.bento(d));
+    el.insertAdjacentHTML('beforeend', `<h3>${esc(d.title)}</h3>${d.place ? `<p class="place">${PLACE_SVG}${esc(d.place)}</p>` : ''}`);
+    if (d.kpis?.length) el.insertAdjacentHTML('beforeend', `<div class="kpis${d.row ? ' row' : ''}">${d.kpis.map(k => `<div class="kpi"><div class="v">${esc(k.value)}${k.unit ? ` <small>${esc(k.unit)}</small>` : ''}${k.delta ? `<span class="d">${esc(k.delta)}</span>` : ''}</div><div class="l">${esc(k.label)}</div></div>`).join('')}</div>`);
+    if (d.badges?.length) el.insertAdjacentHTML('beforeend', `<div class="badges">${d.badges.map(b => `<span>${esc(b)}</span>`).join('')}</div>`);
+    if (d.chart) el.append(this.chart(d.chart, d.chart.knob ? knobs[d.chart.knob] : undefined));
+    if (d.note) el.insertAdjacentHTML('beforeend', `<p class="note">${esc(d.note)}</p>`);
+    if (d.person) { const p = d.person; el.insertAdjacentHTML('beforeend', `<div class="person"><img src="${esc(this.src(p.photo))}" alt="${esc(p.name)}"><div><b>${esc(p.name)}</b><span class="role">${esc(p.role)}</span><q>${esc(p.quote)}</q></div></div>`); }
+    if (d.buttons?.length) {
+      const row = h('div', { class: 'buttons' });
+      for (const b of d.buttons) { const btn = h('button', { type: 'button', class: b.tone ?? 'outline' }, esc(b.label)); btn.onclick = () => this.on.cta(b.id, { from: step.id }); row.append(btn); }
+      el.append(row);
+    }
+    return el;
+  }
+
+  /** The bento's tiles: a close-up whose screen reads as the page draws it, and a live line in a dark card. */
+  private bento(d: Dossier): HTMLElement {
+    const b = h('div', { class: 'bento' });
+    if (d.display) {
+      const [x, y, w, hh] = d.display.screen;
+      // the photo at its own proportions, centred in the tile (its sides cut off), the reading over its screen
+      b.insertAdjacentHTML('beforeend', `<div class="disp"><div class="dimg" style="aspect-ratio:${d.display.aspect ?? 1}"><img src="${esc(this.src(d.display.photo))}" alt=""><div class="lcd" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${hh * 100}%"><b>${esc(d.display.text)}</b>${d.display.sub ? `<span>${esc(d.display.sub)}</span>` : ''}</div></div></div>`);
+    }
+    if (d.live) {
+      const v = d.live.values, n = v.length, mid = (Math.min(...v) + Math.max(...v)) / 2, span = Math.max(1e-6, Math.max(...v) - Math.min(...v)) * 1.9, lo = mid - span / 2, hi = mid + span / 2;
+      // the line twice over, scrolled by half its width: a reading that never stops
+      const pts = [...v, ...v].map((x, i) => `${(i / (n - 1) * 100).toFixed(1)},${(30 - (x - lo) / Math.max(1e-6, hi - lo) * 22).toFixed(1)}`);
+      const id = `lg${++this.seq}`;
+      b.insertAdjacentHTML('beforeend', `<div class="livec"><b>${esc(d.live.title)}</b><span class="st"><i></i>${esc(d.live.status)}</span><svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10B981" stop-opacity=".45"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="17" x2="100" y2="17" stroke="rgba(255,255,255,.35)" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><g class="scroll"><path d="M${pts.join(' L')} L${(2 * n - 1) / (n - 1) * 100},34 L0,34Z" fill="url(#${id})" transform="scale(.5 1)"/><path d="M${pts.join(' L')}" fill="none" stroke="#34D399" stroke-width="1.4" vector-effect="non-scaling-stroke" transform="scale(.5 1)"/></g></svg><span class="cap">${esc(d.live.caption)}</span></div>`);
+    }
+    return b;
+  }
+
+  /** Two lines over the year (peak, current), the current one filled, a marker at the knob's stop. */
+  private chart(c: NonNullable<Dossier['chart']>, at?: number): HTMLElement {
+    const all = [...c.peak, ...c.current], lo = Math.min(...all), hi = Math.max(...all), n = Math.max(c.peak.length, c.current.length);
+    const pt = (v: number, i: number) => [i / (n - 1) * 240, 36 - (v - lo) / Math.max(1e-6, hi - lo) * 30];
+    const line = (vs: number[]) => vs.map((v, i) => pt(v, i).map(q => q.toFixed(1)).join(' ')).join(' L');
+    const k = at === undefined ? n - 1 : Math.max(0, Math.min(n - 1, at)), mk = pt(c.current[k] ?? c.current[c.current.length - 1], k);
+    const [la, lb] = c.labels ?? ['Peak', 'Current'];
+    const el = h('div', { class: 'dchart' });
+    el.innerHTML = `<div class="t">${esc(c.title)}<span><i style="background:#F59E0B"></i>${esc(la)}<i style="background:#2563EB"></i>${esc(lb)}</span></div><svg viewBox="0 0 240 40" aria-hidden="true"><defs><linearGradient id="dc${++this.seq}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB" stop-opacity=".22"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs><path d="M${line(c.current)} L240 40 L0 40Z" fill="url(#dc${this.seq})"/><path d="M${line(c.peak)}" fill="none" stroke="#F59E0B" stroke-width="1.6"/><path d="M${line(c.current)}" fill="none" stroke="#2563EB" stroke-width="1.6"/><line x1="${mk[0].toFixed(1)}" y1="2" x2="${mk[0].toFixed(1)}" y2="40" stroke="rgba(11,18,32,.25)"/><circle cx="${mk[0].toFixed(1)}" cy="${mk[1].toFixed(1)}" r="3.4" fill="#2563EB" stroke="#fff" stroke-width="1.5"/></svg>`;
+    return el;
+  }
+
+  // ---- a case study: its switcher (the stories), its stop's panel, its waypoints
+
+  private story(step: Step, tr: Track): HTMLElement[] {
+    const stories = Object.entries(this.lesson.tracks ?? {}).filter(([, t]) => t.label);
+    const now = tr.stops.findIndex(s => s.step === step.id), stop = tr.stops[now];
+    const out: HTMLElement[] = [];
+    if (stories.length > 1) {
+      const sw = h('div', { class: 'stories', role: 'group', 'aria-label': 'Case studies' });
+      sw.append(h('p', { class: 'k' }, 'Case studies'));
+      const row = h('div', { class: 'row' });
+      for (const [id, t] of stories) {
+        const b = h('button', { type: 'button', 'aria-pressed': String(t === tr) }, esc(t.label!));
+        b.onclick = () => { if (t !== tr) this.on.open(t.stops[0].step); };
+        row.append(b);
+        b.dataset.track = id;
+      }
+      sw.append(row, h('p', { class: 'route' }, esc(`${tr.route ?? tr.title} · ${tr.stops.length} stops`)));
+      out.push(sw);
+    }
+    if (stop) {
+      const el = h('aside', { class: 'drawer story', 'aria-label': stop.place });
+      el.insertAdjacentHTML('beforeend', `<div class="photo"><img src="${esc(this.src(stop.photo ?? ''))}" alt=""><span class="dpill">${esc(`Case study · ${tr.label ?? tr.title}`)}</span></div><h3>${esc(stop.title ?? stop.place)}</h3><p class="place">${PLACE_SVG}${esc(`${stop.place} · ${stop.time}`)}</p>`);
+      if (stop.kpis?.length) el.insertAdjacentHTML('beforeend', `<div class="kpis row">${stop.kpis.map(k => `<div class="kpi"><div class="v">${esc(k.value)}</div><div class="l">${esc(k.label)}</div></div>`).join('')}</div>`);
+      if (stop.note) el.insertAdjacentHTML('beforeend', `<p class="note">${esc(stop.note)}</p>`);
+      const row = h('div', { class: 'buttons' });
+      if (now < tr.stops.length - 1) {
+        const back = h('button', { type: 'button', class: 'outline' }, now > 0 ? 'Previous stop' : 'All stories');
+        back.onclick = () => this.on.open(now > 0 ? tr.stops[now - 1].step : (this.lesson.home ?? this.lesson.steps[0].id));
+        const next = h('button', { type: 'button', class: 'amber' }, 'Next stop');
+        next.onclick = () => this.on.open(tr.stops[now + 1].step);
+        row.append(back, next);
+      } else {
+        const again = h('button', { type: 'button', class: 'outline' }, 'Replay story');
+        again.onclick = () => this.on.open(tr.stops[0].step);
+        const cta = h('button', { type: 'button', class: 'amber' }, esc(tr.cta?.label ?? 'Quote a Similar Lane'));
+        cta.onclick = () => this.on.cta(tr.cta?.id ?? 'quote-lane', { from: step.id });
+        row.append(again, cta);
+      }
+      el.append(row);
+      out.push(el);
+      // the waypoints: each stop a dot on a line (passed, here, to come), its place and time under it
+      const wp = h('nav', { class: 'waypoints', 'aria-label': `${tr.label ?? tr.title}: stops` }), track = h('div', { class: 'track' });
+      const pct = (i: number) => tr.stops.length > 1 ? i / (tr.stops.length - 1) * 100 : 0;
+      track.append(h('div', { class: 'groove' }), h('div', { class: 'fill', style: `width:${pct(now)}%` }));
+      tr.stops.forEach((s, i) => {
+        const b = h('button', { type: 'button', class: i < now ? 'done' : i === now ? 'now' : '', style: `left:${pct(i)}%`, 'aria-label': `${s.place}, ${s.time}`, ...(i === now && { 'aria-current': 'step' }) });
+        b.onclick = () => this.on.open(s.step);
+        track.append(b, h('span', { class: `wl${i === 0 ? ' first' : i === tr.stops.length - 1 ? ' last' : ''}`, style: `left:${pct(i)}%` }, `<b>${esc(s.short ?? s.place)}</b>${esc(s.time)}`));
+      });
+      wp.append(track);
+      out.push(wp);
+    }
+    return out;
+  }
+
+  // ---- marks over the picture
+
+  private clearMarks() {
+    this.spots.forEach(s => { s.mark.remove(); s.card.remove(); s.line.remove(); });
+    this.offices.forEach(o => o.el.remove());
+    this.callouts.forEach(c => { c.label.remove(); c.dot.remove(); c.line.remove(); });
+    this.spots = []; this.offices = []; this.callouts = [];
+    this.on.hover(null);
+  }
+
+  private addSpot(id: string, pin: Pin) {
+    const s = pin.spot!, gid = `sp${++this.seq}`;
+    const mark = h('button', { class: 'spot', type: 'button', 'aria-label': `${pin.text}: ${s.value} ${s.label}`, 'aria-expanded': String(!!s.open) }, PIN_SVG(gid));
+    const card = h('div', { class: `spot-card${s.open ? ' open' : ''}`, role: 'note' }, `<img src="${esc(this.src(s.photo))}" alt=""><p><b>${esc(s.value)}</b>${esc(s.label)}</p>`);
+    const line = document.createElementNS(NS, 'path'); line.setAttribute('class', 'lead amber');
+    const it = { id, pin, mark, card, line, open: !!s.open };
+    mark.onclick = e => { e.stopPropagation(); this.toggleSpot(it); };
+    card.style.display = mark.style.display = 'none';
+    this.layer.append(card, mark); this.leads.append(line);
+    this.spots.push(it);
+  }
+  private toggleSpot(it: Atlas['spots'][number], open = !it.open) {
+    for (const o of this.spots) { o.open = o === it ? open : false; o.card.classList.toggle('open', o.open); o.mark.setAttribute('aria-expanded', String(o.open)); }
+    if (open) this.on.cta('hotspot', { pin: it.id });
+  }
+  /** A hotspot opened by its pin's id (the guided tour's). */
+  openSpot(id: string) { const it = this.spots.find(s => s.id === id); if (it) this.toggleSpot(it, true); }
+
+  private addOffice(id: string, pin: Pin, step: Step) {
+    const gid = `of${++this.seq}`, on = !!pin.go && pin.go === step.id;
+    const el = h('button', { class: `office${on ? ' on' : ''}`, type: 'button', 'aria-label': pin.text, ...(on && { 'aria-current': 'true' }) }, `${pin.thumb && on ? `<span class="thumb"><img src="${esc(this.src(pin.thumb))}" alt=""></span>` : ''}<span class="tag">${esc(pin.text)}</span><span class="stem"></span>${PIN_SVG(gid)}${on ? '<span class="ring"></span>' : ''}`);
+    el.onclick = e => { e.stopPropagation(); if (pin.go) this.on.open(pin.go); };
+    el.style.display = 'none';
+    this.layer.append(el);
+    this.offices.push({ id, pin, el });
+  }
+
+  private addCallout(c: NonNullable<Step['callouts']>[number]) {
+    const label = h('div', { class: 'callout', tabindex: '0' }, esc(c.text));
+    const dot = h('div', { class: `callout-dot${c.tone === 'cyan' ? ' cyan' : ''}` });
+    const line = document.createElementNS(NS, 'path'); line.setAttribute('class', `lead ${c.tone ?? 'amber'}`);
+    const it = { c, label, dot, line };
+    const hot = (on: boolean) => { label.classList.toggle('hot', on); line.classList.toggle('hot', on); if (c.hl) this.on.hover(on ? [c.hl[0].split('.')[0], c.hl[0].split('.')[1], c.hl[1]] : null); };
+    label.addEventListener('pointerenter', () => hot(true)); label.addEventListener('pointerleave', () => hot(false));
+    label.addEventListener('focus', () => hot(true)); label.addEventListener('blur', () => hot(false));
+    label.style.left = `${c.at[0]}px`; label.style.top = `${c.at[1]}px`;
+    dot.style.display = 'none';
+    this.layer.append(label, dot); this.leads.append(line);
+    this.callouts.push(it);
+  }
+
+  /** Each mark where its point is now (frame px); hidden while the camera flies or the point is off the picture. */
+  frame(anchor: Anchor, flying: boolean, w: number, hh: number) {
+    const inside = (p: [number, number] | null): p is [number, number] => !!p && p[0] > 4 && p[0] < w - 4 && p[1] > 4 && p[1] < hh - 4;
+    for (const s of this.spots) {
+      const p = flying ? null : anchor(s.pin.on, s.pin.anchor), shown = inside(p);
+      s.mark.style.display = s.card.style.display = shown ? '' : 'none';
+      s.line.setAttribute('visibility', shown && s.open ? 'visible' : 'hidden');
+      if (!shown) continue;
+      const [x, y] = p!, [dx, dy] = s.pin.spot!.at, cw = s.card.offsetWidth || 226, ch = s.card.offsetHeight || 150;
+      s.mark.style.left = `${x}px`; s.mark.style.top = `${y}px`;
+      const cx = Math.max(8, Math.min(w - cw - 8, x + dx)), cy = Math.max(64, Math.min(hh - ch - 8, y + dy));
+      s.card.style.left = `${cx}px`; s.card.style.top = `${cy}px`;
+      // the line from the pin's head to the nearest point of the card's edge
+      const hx = x, hy = y - 22, nx = Math.max(cx, Math.min(cx + cw, hx)), ny = Math.max(cy, Math.min(cy + ch, hy));
+      s.line.setAttribute('d', `M${hx.toFixed(1)} ${hy.toFixed(1)} L${nx.toFixed(1)} ${ny.toFixed(1)}`);
+    }
+    for (const o of this.offices) {
+      const p = flying ? null : anchor(o.pin.on, o.pin.anchor), shown = inside(p);
+      o.el.style.display = shown ? '' : 'none';
+      // (a pin whose label would sit under the top bar is left out; a label near the left edge is held inside the picture)
+      if (shown && p![1] < 150) { o.el.style.display = 'none'; continue; }
+      if (shown) {
+        o.el.style.left = `${p![0]}px`; o.el.style.top = `${p![1]}px`;
+        const tag = o.el.querySelector<HTMLElement>('.tag'), tw = tag?.offsetWidth ?? 0, push = Math.max(0, 10 - (p![0] - tw / 2)) - Math.max(0, p![0] + tw / 2 - (w - 286));
+        if (tag) tag.style.transform = push ? `translateX(${push}px)` : '';
+        o.el.classList.toggle('flip', p![0] - tw / 2 + push - 110 < 8);
+      }
+    }
+    for (const c of this.callouts) {
+      const off = !!c.c.knob && !(c.c.stops ?? []).includes(this.kn[c.c.knob] ?? 0);
+      const p = flying || off ? null : anchor(c.c.on, c.c.anchor), shown = !!p;
+      c.label.style.display = flying || off || !p ? 'none' : '';
+      c.dot.style.display = shown ? '' : 'none';
+      c.line.setAttribute('visibility', shown ? 'visible' : 'hidden');
+      if (!shown) continue;
+      const [x, y] = p!, lw = c.label.offsetWidth, lh = c.label.offsetHeight, [lx, ly] = c.c.at;
+      c.dot.style.left = `${x}px`; c.dot.style.top = `${y}px`;
+      // out of the label's side toward the point, along a short level run, then straight to the point
+      const right = x > lx, sx = lx + (right ? lw / 2 : -lw / 2), ex = sx + (right ? 1 : -1) * Math.min(28, Math.abs(x - sx) * .4);
+      c.line.setAttribute('d', `M${sx.toFixed(1)} ${ly.toFixed(1)} L${ex.toFixed(1)} ${ly.toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}`);
+      void lh;
+    }
+  }
+
+  // ---- the guided tour's pill
+
+  tourShow(t: { i: number; n: number; title: string; paused: boolean; k: number } | null) {
+    if (!t) { this.tourEl?.remove(); this.tourEl = null; return; }
+    if (!this.tourEl) {
+      const el = this.tourEl = h('div', { class: 'tour-pill', role: 'status' });
+      el.innerHTML = `<button type="button" class="pp"></button><div class="tt"><div class="tx"></div><div class="bar"><span></span></div></div><button type="button" class="x" aria-label="End the tour">${CLOSE}</button>`;
+      el.querySelector<HTMLButtonElement>('.pp')!.onclick = e => { e.stopPropagation(); this.on.tour(el.dataset.paused === '1' ? 'resume' : 'pause'); };
+      el.querySelector<HTMLButtonElement>('.x')!.onclick = e => { e.stopPropagation(); this.on.tour('stop'); };
+      this.view.append(el);
+    }
+    const el = this.tourEl, pp = el.querySelector<HTMLButtonElement>('.pp')!;
+    el.dataset.paused = t.paused ? '1' : '0';
+    pp.innerHTML = t.paused ? PLAY : PAUSE; pp.setAttribute('aria-label', t.paused ? 'Resume the tour' : 'Pause the tour');
+    el.querySelector('.tx')!.innerHTML = `<b>Guided tour ${t.i + 1}/${t.n}</b>${esc(t.title)}`;
+    (el.querySelector('.bar span') as HTMLElement).style.width = `${(t.k * 100).toFixed(1)}%`;
+  }
+
+  // ---- the quote form
+
+  get quoteOpen() { return !!this.quoteEl; }
+  closeQuote() { this.quoteEl?.remove(); this.quoteEl = null; }
+
+  /** The quote form over the drawer, filled from the context (a hub, the cargo, a story, a lane); `spec`: the spec sheet's. */
+  quote(ctx: Record<string, string>, kind: 'quote' | 'spec' = 'quote') {
+    const q = this.lesson.quote;
+    if (!q) return;
+    this.closeQuote();
+    const desk = q.desks.find(d => d.match.some(m => Object.values(ctx).some(v => v.toLowerCase().includes(m.toLowerCase())))) ?? q.desks[q.desks.length - 1];
+    const el = this.quoteEl = h('form', { class: 'quote-form', 'aria-label': kind === 'spec' ? 'Spec sheet' : q.title, novalidate: true });
+    const chips = Object.entries(ctx).filter(([k]) => k !== 'desk' && k !== 'origin').map(([k, v]) => `<span>${esc(k[0].toUpperCase() + k.slice(1))}: ${esc(v)}</span>`).join('');
+    const field = (name: string, label: string, type = 'text', value = '', req = true) => `<label>${esc(label)}<input name="${name}" type="${type}" value="${esc(value)}"${req ? ' required' : ''} autocomplete="${type === 'email' ? 'email' : 'off'}"></label>`;
+    const cargo = q.cargo.map(c => `<option${c === ctx.cargo ? ' selected' : ''}>${esc(c)}</option>`).join('');
+    const vols = (q.volumes ?? ['1–5 / week', '6–20 / week', '21–50 / week', '50+ / week']).map(v => `<option>${esc(v)}</option>`).join('');
+    el.innerHTML = kind === 'spec'
+      ? `<button type="button" class="x" aria-label="Close">×</button><h3>Download the spec sheet</h3><p class="intro">${esc(ctx.hub ?? 'The facility')}'s spec sheet (PDF): floor plan, dock schedule, certifications.</p>${chips ? `<div class="ctx">${chips}</div>` : ''}${field('name', 'Name')}${field('email', 'Work email', 'email')}${field('company', 'Company')}<button class="send" type="submit">Email me the spec sheet</button><p class="fine">A showcase: nothing is sent.</p>`
+      : `<button type="button" class="x" aria-label="Close">×</button><h3>${esc(q.title)}</h3><p class="intro">${esc(q.intro ?? '')} Goes to the <b>${esc(desk.name)}</b>.</p>${chips ? `<div class="ctx">${chips}</div>` : ''}<div class="two">${field('name', 'Name')}${field('company', 'Company')}</div>${field('email', 'Work email', 'email')}<div class="two">${field('origin', 'Origin', 'text', ctx.origin ?? ctx.hub ?? '')}${field('destination', 'Destination', 'text', ctx.destination ?? '')}</div><div class="two"><label>Cargo<select name="cargo">${cargo}</select></label><label>Volume<select name="volume">${vols}</select></label></div><label>Notes<textarea name="notes"></textarea></label><button class="send" type="submit">Send to the ${esc(desk.name)}</button><p class="fine">A showcase: nothing leaves this page.</p>`;
+    el.querySelector<HTMLButtonElement>('.x')!.onclick = () => this.closeQuote();
+    el.addEventListener('pointerdown', e => e.stopPropagation());
+    el.addEventListener('submit', e => {
+      e.preventDefault();
+      const bad = [...el.querySelectorAll<HTMLInputElement>('input[required]')].filter(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
+      el.querySelectorAll('.bad').forEach(i => i.classList.remove('bad'));
+      if (bad.length) { bad.forEach(i => i.classList.add('bad')); bad[0].focus(); return; }
+      const data = Object.fromEntries(new FormData(el as HTMLFormElement).entries()) as Record<string, string>;
+      // the lead, as a CRM would get it: the form, the context it was opened from, the desk it routes to
+      this.on.cta(kind === 'spec' ? 'spec-sheet' : 'lead', { ...ctx, ...data, desk: desk.name, kind });
+      el.classList.add('sent');
+      el.innerHTML = `<button type="button" class="x" aria-label="Close">×</button><div class="done"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#D1FAE5"/><path d="M13 22.5l6 6 12-13" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${kind === 'spec' ? 'On its way' : `Sent to the ${esc(desk.name)}`}</b><p>${kind === 'spec' ? `The spec sheet goes to ${esc(data.email)}.` : `A lane specialist replies within one business day, with this view attached.`}</p></div>`;
+      el.querySelector<HTMLButtonElement>('.x')!.onclick = () => this.closeQuote();
+    });
+    this.view.append(el);
+    requestAnimationFrame(() => el.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true }));
+  }
+
+  /** Escape: the quote form closes first; false when there was nothing to close. */
+  escape(): boolean { if (this.quoteEl) { this.closeQuote(); return true; } return false; }
+
+  dispose() { this.clearMarks(); this.closeQuote(); this.tourShow(null); }
+}

@@ -25102,9 +25102,21 @@
           "at": 1795647548854,
           "reply": "Removed \"+ Rust\" from all three OS tags (an earlier session of mine had added it)."
         }
+      },
+      {
+        "id": "mwxv11hnl7er",
+        "n": 1118,
+        "start": 7.5,
+        "end": 10.667,
+        "text": "nothing happens on the screen, its begginig of video and improtant not to lose any viewers so we need to have beggining of video extremly engaging\n[Area: x 0–100%, y 0–100% of the frame; frames 180–255 at 24 fps; take the-tap@ch]",
+        "at": 1795716145355,
+        "done": {
+          "at": 1795734150867,
+          "reply": "The frame no longer stands still. On \"On the surface,\" the camera drifts; on \"counter\" it pushes into a close-up of the like count; on \"forty-two\" the count rolls 41 → 42 like a counter wheel (the 1 slides up, the 2 in from below); then the phone sweeps back from the wireframe and, on \"Underneath,\", stands up as the camera pulls back. The coral dot now sits on the thumb."
+        }
       }
     ],
-    "lastNote": 1117
+    "lastNote": 1118
   },
   "review": {
     "findings": [
@@ -26525,27 +26537,27 @@
     }
   ],
   "youtube": {
-    "at": 1795365733145,
-    "title": "Every Programming Language Explained in 15 Minutes",
+    "at": 1795742460665,
+    "title": "Why Are There So Many Programming Languages?",
     "titles": [
-      "Every Programming Language Explained in 15 Minutes",
-      "Every Programming Language Explained — Starting With One Like",
-      "What One Like Really Runs: Every Programming Language Explained",
-      "Every Programming Language Explained, Through One Like"
+      "Why Are There So Many Programming Languages?",
+      "Why One Like Needs 7 Programming Languages",
+      "Why It Takes 7 Programming Languages to Like a Video",
+      "Every Programming Language Explained in 16 Minutes"
     ],
-    "description": "Every programming language explained in 15 minutes. Tap like on this video and code in at least seven languages runs: Swift, C, C++, assembly, Go, SQL and Python. Yet the chip that does the work can't read a single one of them.\n\nFollow that one like down through a phone taken apart on the desk to the patterns its processor really understands, then back up through every family of languages. Each one is shown doing its job, and then shown breaking: what it gives you, and what it costs.\n\nYou'll see how machine code and assembly language work; what a compiler does when C and C++ turn likes = likes + 1 into switches; what garbage collection costs in Java, C# and Kotlin (and how Swift and Go handle it); how Rust's ownership rules stop data races without a garbage collector; why JavaScript and TypeScript ship as plain text; how SQL lets you say what you want instead of how; why Python can be fifty times slower than C and still runs AI; and how GPU languages like Metal and CUDA recolour three million pixels at once.\n\nCompiled vs interpreted, high-level vs low-level, C vs C++ vs Rust: every language makes the same promise from a different height. Say what you mean, and a machine will write the switches.\n\nLogos belong to their companies.",
+    "description": "Tap like on a video and at least seven programming languages run: Swift, C, C++, assembly, Go, SQL and Python. Yet the chip doing the work can't read a single one of them. So why are there so many programming languages, and what does each one actually do?\n\nThis is every programming language explained through that one tap. Follow the like down through a phone taken apart on the desk, to the on-and-off patterns its processor really understands, then back up through every family of languages. Each one is shown doing its job, and then shown breaking: what it gives you, and what it costs.\n\nYou'll see:\n• how machine code and assembly language work, and why nobody wants to write them by hand\n• what a compiler does when C turns likes = likes + 1 into switches, and how one stale pointer breaks a program\n• how C++ adds objects and zero-cost abstractions at the same speed\n• what garbage collection costs in Java, C# and Kotlin, and how Swift and Go get around the pause\n• how Rust's ownership rules stop memory bugs and data races with no garbage collector\n• why JavaScript ships as plain text, and what TypeScript checks before it does\n• how SQL lets you say what you want instead of how to get it\n• why Python can be fifty times slower than C and still runs AI\n• how GPU languages like Metal and CUDA recolour three million pixels at once\n\nCompiled vs interpreted, high-level vs low-level, C vs C++ vs Rust: every language makes the same promise from a different height. Say what you mean, and a machine will set the switches.",
     "chapters": {
-      "hook": "One like runs seven programming languages",
-      "machine": "Machine code and assembly language explained",
-      "c": "C explained: pointers, malloc and memory bugs",
+      "hook": "One like, seven programming languages",
+      "machine": "How a CPU runs code: machine code and assembly",
+      "c": "Why C is fast: compilers, pointers and malloc",
       "cpp": "C++ explained: objects and zero-cost abstractions",
-      "managed": "Garbage collection explained: Java, C#, Kotlin, Swift, Go",
-      "rust": "Rust vs C++: ownership, no garbage collector",
+      "managed": "Garbage collection: Java, C#, Kotlin, Swift and Go",
+      "rust": "Rust ownership explained: no garbage collector",
       "js": "JavaScript and TypeScript explained",
       "sql": "SQL explained: say what you want, not how",
-      "python": "Python explained: slow, and still runs AI",
+      "python": "Why Python is slow, and still runs AI",
       "gpu": "GPU programming explained: Metal and CUDA",
-      "finale": "The tap again: every language in one like"
+      "finale": "The tap again: seven languages in one like"
     },
     "hashtags": [
       "#ProgrammingLanguages",
@@ -26560,40 +26572,40 @@
         "score": 7.7
       },
       {
-        "tag": "every programming language in 15 minutes",
-        "volume": 35.95,
-        "competition": 50.71,
-        "score": 54.5
+        "tag": "why are there so many programming languages",
+        "volume": 15.14,
+        "competition": 44.3,
+        "score": 32.8
       },
       {
-        "tag": "programming languages explained",
-        "volume": 14.68,
-        "competition": 90.84,
-        "score": 1
+        "tag": "why so many programming languages",
+        "volume": 37.39,
+        "competition": 60.28,
+        "score": 37.2
       },
       {
-        "tag": "types of programming languages",
-        "volume": 89.26,
-        "competition": 95.44,
-        "score": 8.9
+        "tag": "why do programming languages exist",
+        "volume": 26.72,
+        "competition": 31.71,
+        "score": 77.7
       },
       {
-        "tag": "programming language families",
-        "volume": 30.42,
-        "competition": 34.96,
-        "score": 61.2
+        "tag": "what happens when you like a video",
+        "volume": 43.35,
+        "competition": 26.29,
+        "score": 32.3
       },
       {
-        "tag": "high level vs low level languages",
-        "volume": 43.14,
-        "competition": 47.24,
-        "score": 60.2
+        "tag": "how does a cpu run code",
+        "volume": 26.72,
+        "competition": 14.53,
+        "score": 74.4
       },
       {
-        "tag": "compiled vs interpreted languages",
-        "volume": 31.23,
-        "competition": 65.14,
-        "score": 30.2
+        "tag": "how code becomes machine code",
+        "volume": 28,
+        "competition": 27.19,
+        "score": 84.5
       },
       {
         "tag": "machine code explained",
@@ -26614,10 +26626,16 @@
         "score": 39.9
       },
       {
-        "tag": "c++ explained",
-        "volume": 89.26,
-        "competition": 67.53,
-        "score": 8.9
+        "tag": "why is python so slow",
+        "volume": 45.05,
+        "competition": 72.1,
+        "score": 37.7
+      },
+      {
+        "tag": "high level vs low level languages",
+        "volume": 43.14,
+        "competition": 47.24,
+        "score": 60.2
       },
       {
         "tag": "garbage collection explained",
@@ -26626,40 +26644,16 @@
         "score": 6.5
       },
       {
-        "tag": "how compilers work",
-        "volume": 36.44,
-        "competition": 51.26,
-        "score": 7
-      },
-      {
-        "tag": "use after free",
-        "volume": 89.26,
-        "competition": 94.2,
-        "score": 36
-      },
-      {
-        "tag": "how computers understand code",
-        "volume": 32.06,
-        "competition": 51.55,
-        "score": 38.8
+        "tag": "rust ownership explained",
+        "volume": 29.79,
+        "competition": 47.37,
+        "score": 49.1
       },
       {
         "tag": "gpu programming explained",
         "volume": 33.54,
         "competition": 37.5,
         "score": 21.5
-      },
-      {
-        "tag": "sql explained",
-        "volume": 21.65,
-        "competition": 93.95,
-        "score": 2.1
-      },
-      {
-        "tag": "memory safety",
-        "volume": 71.9,
-        "competition": 94.45,
-        "score": 16.6
       }
     ]
   },
@@ -26734,7 +26728,7 @@
         "srcIn": 0,
         "loop": true,
         "fadeIn": 0,
-        "gain": 6,
+        "gain": 2,
         "duck": false
       },
       {

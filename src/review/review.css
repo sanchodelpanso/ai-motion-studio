@@ -86,3 +86,16 @@
 
 /* On a phone, fields at 16px: smaller ones make iOS Safari zoom the whole page when a reviewer taps into them. */
 @media (max-width: 640px) { .sb .review-reply-form input, .sb .review-field input, .sb .review-compose textarea { font-size: var(--text-body); } }
+
+/* A lesson board's review (LessonReview.tsx): the lesson played, comments on a state of it */
+.sb .lesson-review { max-width: max(560px, min(1400px, calc((100vh - 260px) * 1.78 + 40px))); }
+.sb .lesson-review-frame { position: relative; width: min(100%, calc((100vh - 190px) * var(--aspect, 1.6))); margin-inline: auto; }
+.sb .lesson-review-host lesson-player { display: block; width: 100%; }
+.sb .lesson-review-frame .review-pin-layer { z-index: 3; border-radius: 12px; }
+.sb .lesson-review-frame .review-ended { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; }
+.sb .lesson-review-frame .review-pins { z-index: 2; }
+.sb .lesson-review-pin { position: absolute; transform: translate(-50%, -50%); width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; background: var(--cyan); color: var(--ground); font: 700 var(--text-label)/20px var(--display); text-align: center; box-shadow: 0 2px 8px rgb(0 0 0 / .45); pointer-events: auto; }
+.sb .lesson-review-pin.focus { box-shadow: 0 0 0 3px color-mix(in oklab, var(--cyan) 50%, transparent), 0 2px 8px rgb(0 0 0 / .45); }
+.sb .lesson-review-pin.draft { background: transparent; border-style: dashed; border-color: var(--cyan); }
+.sb .review-pin-btn.on { color: var(--cyan); border-color: var(--cyan); }
+.sb .lesson-review-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--cyan); color: var(--ground); font: 700 var(--text-micro) var(--display); }

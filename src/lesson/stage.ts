@@ -18,7 +18,7 @@ import { evaluate, type Env } from '../mg/evaluate.ts';
 import { solveTiming } from '../mg/time.ts';
 import { KIT_DEFS } from '../mg/kit.ts';
 import { MODELS, Renderer3D, type Compiled3D } from '../mg/render3d.ts';
-import type { FrameState, LayerState } from '../mg/types.ts';
+import type { FrameState, LayerState, View3D } from '../mg/types.ts';
 import type { Lesson } from './types.ts';
 
 // What a look's code reaches as LINES and ADD: the same as compile3D hands it (render3d.ts keeps its own copies private).
@@ -46,8 +46,14 @@ export class Stage {
     this.env = { timing: solveTiming(lesson.stage.scene.seq), defs: { ...KIT_DEFS, ...lesson.stage.scene.defs } };
   }
 
-  /** The take at t, with the owned channels written over it, drawn. Evaluated again only when t moves. */
-  draw(t: number, owned: [string, string, number][]) {
+  /** The camera the last frame was drawn with (a flight starts from it). */
+  lastView: { view3d: View3D; up3d?: [number, number, number] } | null = null;
+
+  /**
+   * The take at t, with the owned channels written over it, drawn. Evaluated again only when t moves. `view` puts the
+   * camera elsewhere (a flight between two steps' views).
+   */
+  draw(t: number, owned: [string, string, number][], view?: { view3d: View3D; up3d?: [number, number, number] }) {
     if (!this.frameState || t !== this.lastT) {
       this.frameState = evaluate(this.lesson.stage.scene.seq, t, this.env);
       this.lastT = t;
@@ -56,13 +62,22 @@ export class Stage {
       this.frameState.layers.forEach(walk);
     }
     for (const [node, channel, value] of owned) { const l = this.byId.get(node); if (l) l.ch[channel] = value; }
-    this.renderer.frame(this.frameState);
+    const fs = view ? { ...this.frameState, view3d: view.view3d, up3d: view.up3d ?? this.frameState.up3d } : this.frameState;
+    this.lastView = fs.view3d ? { view3d: [...fs.view3d] as View3D, up3d: fs.up3d } : null;
+    this.renderer.frame(fs);
   }
 
-  /** Where a part's named point is in the frame (frame px), under the last frame's camera. */
+  /** The camera as the take has it at t (a step's resting view, where a flight lands). */
+  viewAt(t: number): { view3d: View3D; up3d?: [number, number, number] } | null {
+    const f = evaluate(this.lesson.stage.scene.seq, t, this.env);
+    return f.view3d ? { view3d: [...f.view3d] as View3D, up3d: f.up3d } : null;
+  }
+
+  /** Where a part's named point is in the frame (frame px), under the last frame's camera; null while it is hidden. */
   anchor(node: string, name: string): [number, number] | null {
     const o = this.renderer.objectOf(node), a = o?.userData.anchors?.[name] as [number, number, number] | undefined;
     if (!o || !a) return null;
+    for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return null;
     const p = o.localToWorld(new THREE.Vector3(...a));
     return this.renderer.project([p.x, p.y, p.z]);
   }

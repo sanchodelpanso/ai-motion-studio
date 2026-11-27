@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "id": "east-coast-network",
+  "title": "East Coast Network",
+  "kind": "lesson",
+  "kicker": "Interactive lesson",
+  "duration": 58.8,
+  "legend": [],
+  "categories": {
+    "step": {
+      "label": "Step",
+      "color": "#3B9AA9"
+    }
+  },
+  "chapters": [
+    {
+      "id": "lesson",
+      "name": "Lesson",
+      "title": "East Coast Network"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "map",
+      "title": "Varden Freight · East Coast network",
+      "short": "Varden Freight · East Coast network",
+      "start": 0,
+      "end": 1.8,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "savannah",
+      "title": "Port of Savannah",
+      "short": "Port of Savannah",
+      "start": 1.8,
+      "end": 3.4,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "charlotte",
+      "title": "Charlotte cross-dock",
+      "short": "Charlotte cross-dock",
+      "start": 3.4,
+      "end": 5,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "newark",
+      "title": "Newark distribution centre",
+      "short": "Newark distribution centre",
+      "start": 5,
+      "end": 6.6,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "brooklyn",
+      "title": "Brooklyn delivery",
+      "short": "Brooklyn delivery",
+      "start": 6.6,
+      "end": 8.2,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "f-port",
+      "title": "Following VF-48213",
+      "short": "Following VF-48213",
+      "start": 8.2,
+      "end": 10.6,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "f-cross",
+      "title": "Following VF-48213",
+      "short": "Following VF-48213",
+      "start": 10.6,
+      "end": 20,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "f-road",
+      "title": "Following VF-48213",
+      "short": "Following VF-48213",
+      "start": 20,
+      "end": 29.4,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "f-bridge",
+      "title": "Following VF-48213",
+      "short": "Following VF-48213",
+      "start": 29.4,
+      "end": 36.6,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "f-dc",
+      "title": "Following VF-48213",
+      "short": "Following VF-48213",
+      "start": 36.6,
+      "end": 46.8,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "f-door",
+      "title": "Following VF-48213",
+      "short": "Following VF-48213",
+      "start": 46.8,
+      "end": 55.4,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "f-done",
+      "title": "Following VF-48213",
+      "short": "Following VF-48213",
+      "start": 55.4,
+      "end": 58.8,
+      "category": "step",
+      "chapter": "lesson",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    }
+  ]
+}

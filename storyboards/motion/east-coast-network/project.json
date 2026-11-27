@@ -1,0 +1,42 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {
+  "library": "blueprint-coast",
+  "version": "v1",
+  "dim": "3d"
+ },
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": [
+   "network",
+   "port",
+   "crossdock",
+   "relay",
+   "bridge",
+   "dc",
+   "street",
+   "shipment"
+  ]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": [
+   "network@lesson"
+  ]
+ },
+ "play": {
+  "charlotte": "network@lesson",
+  "map": "network@lesson",
+  "savannah": "network@lesson",
+  "newark": "network@lesson",
+  "brooklyn": "network@lesson",
+  "f-port": "network@lesson",
+  "f-cross": "network@lesson",
+  "f-road": "network@lesson",
+  "f-dc": "network@lesson",
+  "f-door": "network@lesson",
+  "f-done": "network@lesson",
+  "f-bridge": "network@lesson"
+ }
+}

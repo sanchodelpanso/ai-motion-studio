@@ -4,15 +4,14 @@
 // right answers and the ticket earned; points rising from where they were won; confetti; a picture flying from one
 // place to another (a thing into the carry-on); a boarding pass printed and flown up to the header.
 import { esc, h } from './tools.ts';
+import { geoFor, STAGE, type Geo } from './size.ts';
 import type { Lesson } from './types.ts';
 
-/** Where the picture is on the 960 × 600 card, and where a split step's panel ends on it (px). */
-export interface Geo { x: number; y: number; w: number; h: number; panel: number; top: number }
+export type { Geo };
+/** Where the picture is on a 960 × 600 card with a header, and where a split step's panel ends on it (px). */
 export const CARD_GEO: Geo = { x: 24, y: 84, w: 912, h: 492, panel: 365, top: 0 };
-export const IMMERSIVE_GEO: Geo = { x: 0, y: 0, w: 960, h: 600, panel: 380, top: 76 };
-/** An editorial lesson's 960 × 540 card: the photo under its 68 px bar (editorial.ts). */
-export const EDITORIAL_GEO: Geo = { x: 0, y: 68, w: 960, h: 472, panel: 0, top: 0 };
-export const geoOf = (l: Pick<Lesson, 'chrome'>): Geo => l.chrome === 'immersive' ? IMMERSIVE_GEO : l.chrome === 'editorial' ? EDITORIAL_GEO : CARD_GEO;
+/** Where the picture is on the lesson's card (size.ts: its size, the chrome's place for the picture). */
+export const geoOf = (l: Pick<Lesson, 'chrome' | 'viewport'>): Geo => geoFor(l);
 
 const GLASS = 'background: rgba(255, 255, 255, .74); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .78), 0 22px 56px rgba(8, 12, 40, .3);';
 export const CHROME_CSS = `
@@ -155,7 +154,7 @@ export class Hud {
   }
   /** Where the ticket chip is on the card (px), for a boarding pass to fly to. */
   ticketBox(stage: HTMLElement): [number, number, number, number] {
-    const r = this.ticket.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = s.width / 960;
+    const r = this.ticket.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = s.width / STAGE.w || 1;
     return [(r.left - s.left) / k, (r.top - s.top) / k, r.width / k, r.height / k];
   }
 
@@ -175,13 +174,14 @@ export function floatPoints(stage: HTMLElement, x: number, y: number, text: stri
 export function confetti(stage: HTMLElement, reduced: boolean) {
   if (reduced) return;
   const c = h('canvas', { class: 'fx-canvas', 'aria-hidden': 'true' }), dpr = Math.min(2, window.devicePixelRatio || 1);
-  c.width = 960 * dpr; c.height = 600 * dpr; stage.append(c);
+  const W = STAGE.w, H = STAGE.h;
+  c.width = W * dpr; c.height = H * dpr; c.style.width = `${W}px`; c.style.height = `${H}px`; stage.append(c);
   const x = c.getContext('2d')!, colors = ['#6270F0', '#FFC857', '#5BE3B0', '#FF8A5B', '#FFFFFF', '#8A98FF'];
-  const bits = Array.from({ length: 150 }, (_, i) => ({ x: 480 + (Math.random() - .5) * 260, y: 230 + Math.random() * 60, vx: (Math.random() - .5) * 14, vy: -8 - Math.random() * 9, r: Math.random() * 6.3, vr: (Math.random() - .5) * .4, w: 6 + Math.random() * 6, h: 3 + Math.random() * 4, c: colors[i % colors.length] }));
+  const bits = Array.from({ length: 150 }, (_, i) => ({ x: W / 2 + (Math.random() - .5) * 260, y: H * .38 + 2 + Math.random() * 60, vx: (Math.random() - .5) * 14, vy: -8 - Math.random() * 9, r: Math.random() * 6.3, vr: (Math.random() - .5) * .4, w: 6 + Math.random() * 6, h: 3 + Math.random() * 4, c: colors[i % colors.length] }));
   const t0 = performance.now();
   const tick = (now: number) => {
     const t = (now - t0) / 1000;
-    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, 960, 600);
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
     for (const b of bits) {
       b.vy += .38; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.r += b.vr;
       x.save(); x.translate(b.x, b.y); x.rotate(b.r); x.globalAlpha = Math.max(0, Math.min(1, 3 - t)); x.fillStyle = b.c; x.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.r * 2))); x.restore();

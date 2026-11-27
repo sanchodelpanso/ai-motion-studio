@@ -1,10 +1,10 @@
-/* The Lesson workspace (LessonView.tsx): the lesson as big as the workspace leaves room for, at its 960 × 600 card. */
+/* The Lesson workspace (LessonView.tsx): the lesson as big as the workspace leaves room for, in its card's aspect (960 × 600 unless lesson.json gives a viewport). */
 .sb .board-workspace:has(#workspace-panel-lesson:not([hidden]) .lesson-view) { padding-bottom: 16px; }
 .sb .lesson-view { height: calc(100dvh - 186px); min-height: 560px; display: flex; flex-direction: column; gap: 10px; }
 .sb .lesson-view > .scene-strip { flex: none; margin: 0; }
 .sb .lesson-stage { position: relative; flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: #0f1114; overflow: hidden; }
-.sb .lesson-fit { position: relative; width: min(calc(100cqw - 24px), calc((100cqh - 24px) * 1.6)); }
-.sb .lesson-fit.actual { width: min(960px, calc(100cqw - 24px)); }
+.sb .lesson-fit { position: relative; width: min(calc(100cqw - 24px), calc((100cqh - 24px) * var(--aspect, 1.6))); }
+.sb .lesson-fit.actual { width: min(var(--card-w, 960px), calc(100cqw - 24px), calc((100cqh - 24px) * var(--aspect, 1.6))); }
 .sb .lesson-host lesson-player { display: block; width: 100%; }
 .sb .lesson-lead { font-size: var(--text-caption); color: var(--muted); }
 
@@ -41,3 +41,39 @@
 .sb .lesson-event-t { color: var(--muted); font-variant-numeric: tabular-nums; }
 .sb .lesson-event-step { color: var(--muted); }
 .sb .lesson-event-more { grid-column: 2 / -1; color: var(--soft); overflow-wrap: anywhere; }
+
+/* the viewport popover: the card's sizes to pick from, and one of the creator's own */
+.sb .lesson-sizes { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sb .lesson-size { width: 100%; display: grid; gap: 1px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--text); text-align: left; font: inherit; font-size: var(--text-ui); cursor: pointer; }
+.sb .lesson-size span { font-variant-numeric: tabular-nums; font-weight: 600; }
+.sb .lesson-size small { color: var(--muted); font-size: var(--text-label); }
+.sb .lesson-size:hover:not(:disabled) { border-color: var(--soft); }
+.sb .lesson-size.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.sb .lesson-size:disabled { cursor: default; opacity: .6; }
+.sb .lesson-size-custom { display: flex; align-items: flex-end; gap: 8px; }
+.sb .lesson-size-custom label { display: grid; gap: 3px; font-size: var(--text-label); color: var(--muted); }
+.sb .lesson-size-custom input { width: 88px; font-variant-numeric: tabular-nums; }
+.sb .lesson-size-custom > span { padding-bottom: 7px; color: var(--muted); }
+
+/* the Export workspace of a lesson board (LessonExport.tsx) */
+.sb .lesson-export-talk input[type="text"], .sb .lesson-export-talk input:not([type]) { width: 100%; font-family: var(--mono); font-size: var(--text-caption); }
+.sb .lesson-export-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sb .lesson-export-actions a.quiet { text-decoration: none; display: inline-block; }
+.sb .lesson-export-last { display: grid; gap: 8px; max-width: 760px; }
+.sb .hint.warn { color: var(--warn, #E8B15C); }
+.sb .lesson-export-files { border-collapse: collapse; font-size: var(--text-caption); font-variant-numeric: tabular-nums; }
+.sb .lesson-export-files th { text-align: left; font-weight: 600; color: var(--muted); padding: 4px 16px 4px 0; border-bottom: 1px solid var(--line); }
+.sb .lesson-export-files td { padding: 4px 16px 4px 0; color: var(--soft); border-bottom: 1px solid var(--line-soft, var(--line)); }
+.sb .lesson-export-files td:first-child { font-family: var(--mono); color: var(--text); }
+.sb .lesson-export-files td:not(:first-child), .sb .lesson-export-files th:not(:first-child) { text-align: right; }
+
+/* reviewers' comments (through Share links) beside the creator's own */
+.sb .lesson-mark.reviewer { background: var(--panel); color: var(--text); border-color: var(--accent); }
+.sb .lesson-notes-h { margin: 14px 0 6px; font-size: var(--text-label); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sb .lesson-notes-h span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.sb .lesson-note.reviewer .lesson-note-n { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.sb .lesson-note-body { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.sb .lesson-note-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 8px 8px 40px; }
+.sb .lesson-note-actions button { font-size: var(--text-caption); padding: 4px 9px; }
+.sb .lesson-note-replyform { display: grid; gap: 6px; padding: 0 8px 4px 40px; }
+.sb .lesson-note-replyform span { display: flex; justify-content: flex-end; gap: 6px; }

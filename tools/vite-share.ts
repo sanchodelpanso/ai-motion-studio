@@ -18,6 +18,7 @@ import type { Plugin } from 'vite';
 import { GUEST_SECTIONS, MAX_GUEST_NAME, MAX_INVITE_LABEL, commentsOf, type InviteView, type ShareComment, type ShareComments, type ShareReply, type ShareView, type ShareWritten } from '../src/storyboard/share.ts';
 import { BOARD_NAME, MAX_NOTE_CHARS, durationOf, frameAreaWords, isFrameArea, isPause, type Finding, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { subtitleCues, type Cue } from '../src/voice/subtitles.ts';
+import { lessonNoteState } from '../src/lesson/build.ts';
 import { currentProgram } from './cut-program.ts';
 import { changeFindings } from './plan-review.ts';
 import { accessOf, type Access } from './share-gate.ts';
@@ -160,8 +161,12 @@ export function shareApi(): Plugin {
             const at = typeof c.at === 'number' && Number.isFinite(c.at) ? Math.round(Math.min(Math.max(0, c.at), scene.end - scene.start) * 10) / 10 : undefined;
             const words = typeof c.text === 'string' ? c.text.trim() : '';
             if (!words || words.length > MAX_NOTE_CHARS) throw fail(400, `Write the comment in at most ${MAX_NOTE_CHARS} characters.`);
-            // The picture is quoted in words, so the creator's plan and its chat read where it points without the frame.
-            const quote = area ? `The picture at ${(at ?? 0).toFixed(1)} s into the scene, ${frameAreaWords(area)}` : text(c.quote, MAX_NOTE_CHARS);
+            // The picture is quoted in words, so the creator's plan and its chat read where it points without the frame. On a
+            // lesson the comment is on a state of it: its line (the step, the knobs' stops, the spot) is the quote, as the
+            // Lesson workspace writes its own (src/lesson/build.ts), so opening it puts the lesson back there.
+            const lessonLine = doc.kind === 'lesson' ? text(c.quote, 600) : '';
+            if (doc.kind === 'lesson' && !(area && lessonNoteState(lessonLine, []))) throw fail(400, 'Click what the comment is about in the lesson.');
+            const quote = lessonLine || (area ? `The picture at ${(at ?? 0).toFixed(1)} s into the scene, ${frameAreaWords(area)}` : text(c.quote, MAX_NOTE_CHARS));
             const anchor = { section: c.section!, ...(c.item !== undefined && { item: c.item }), ...(quote && { quote }), ...(at !== undefined && { at }), ...(area && { area }) };
             const saved = await changeFindings(board, { add: { kind: 'note', text: words, scenes: [scene.id], anchor }, guest: guest() });
             // Findings are written one at a time and a new one goes last: the comments before it are all but the last.

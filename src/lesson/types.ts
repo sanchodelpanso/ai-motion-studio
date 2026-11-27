@@ -16,13 +16,70 @@ export interface Knob {
   notes?: string[];
   /** How long a change takes (ms), eased in and out: a thing carried from one place to another. A detent's spring when left out. */
   ms?: number;
+  /** How it is drawn: the scale of stops (the default); a timeline of stops with a play button (`playMs` a stop); a row of chips. */
+  style?: 'scale' | 'timeline' | 'chips';
+  playMs?: number;
+  /** Where an explore lesson shows it: in its counters' card (a filter), not the dock. */
+  at?: 'counters';
+  /** Values drawn as an area chart over a timeline's track, one a stop (the atlas chrome's month scrubber). */
+  chart?: number[];
 }
 
 /**
  * A label pinned to a point of a part (its userData.anchors), with a tip it opens: a hotspot. The tip opens from the
  * label (a button) and from a click on the part's pieces named in `hit` (the anchor's name when left out).
  */
-export interface Pin { on: string; anchor: string; text: string; tip?: string; offset?: [number, number]; hit?: string[] }
+export interface Pin {
+  on: string; anchor: string; text: string; tip?: string; offset?: [number, number]; hit?: string[];
+  /** An explore lesson's card in place of a tip: a title, a few facts, a line, and a button that opens a step. */
+  card?: { title: string; rows?: [string, string][]; body?: string; button?: { label: string; go: string; tone?: 'amber' } };
+  /** How its label looks: 'place' (a name on a map, no "i"), 'amber' (the followed shipment), 'shield' (a road's number, centred on its point); the atlas chrome's 'spot' (a hotspot) and 'office' (a glass label over an amber pin). */
+  look?: 'place' | 'amber' | 'shield' | 'spot' | 'office';
+  /** A card that pops up over its label on hover (the atlas chrome's preview badge): a round photo (a path under the lesson's root), a name, a line, its status (a live dot). */
+  badge?: { photo: string; title: string; line?: string; status?: string; open?: boolean };
+  /** A step a click on it opens (a hub's diorama, an office's dossier). */
+  go?: string;
+  /**
+   * The atlas chrome's hotspot (look 'spot'): a pulsing amber + on the point, opening a dark card with a photo and one
+   * figure, `at` px from the point (the card's top left), joined to it by a line; `open` when the step opens.
+   */
+  spot?: { photo: string; value: string; label: string; at: [number, number]; open?: boolean };
+  /** An office pin's photo, beside its label while its step is open (look 'office'). */
+  thumb?: string;
+}
+
+/** The atlas chrome's dossier: the drawer on a step's right (showcases/logistics/PLAN-v2.md). Paths under the lesson's root. */
+export interface Dossier {
+  /** The photo at its head, its status pill ("Charlotte Hub · CLT-04") and the live word after it (in emerald). */
+  photo: string; pill?: string; status?: string;
+  title: string; place?: string;
+  /** Figures in a 2×2 grid (`row`: a row of three): a value, its unit, a label, a delta badge ("↓ 3m"). */
+  kpis?: { value: string; unit?: string; label: string; delta?: string }[];
+  row?: boolean;
+  badges?: string[];
+  /** Two lines over the year (peak, current), the current one's marker at a knob's stop. */
+  chart?: { title: string; peak: number[]; current: number[]; labels?: [string, string]; knob?: string };
+  /** A bento of tiles: a close-up whose blank screen (x, y, w, h as parts of the photo) shows a reading; a live line. */
+  display?: { photo: string; screen: [number, number, number, number]; text: string; sub?: string; aspect?: number };
+  live?: { title: string; status: string; caption: string; values: number[] };
+  /** A person who answers for it: a portrait, a name, a role, a line in their words. */
+  person?: { photo: string; name: string; role: string; quote: string };
+  note?: string;
+  /** Its buttons: each fires a cta (a quote form when its id starts quote, book, contact, schedule; a spec sheet's for spec). */
+  buttons?: { label: string; id: string; tone?: 'amber' | 'outline' }[];
+}
+
+/** Numbers over the picture, read by knobs' stops from a table nested in the knobs' order (a month's row, a cargo's column). */
+export interface Counter { label: string; knobs: string[]; values: unknown; unit?: string; decimals?: number; millions?: boolean; /** A small line of its values over the first knob's stops, beside it (the atlas chrome). */ spark?: boolean; /** Its label by a knob's stop (one a stop), where what it counts changes with that knob. */ labelBy?: { knob: string; labels: string[] } }
+
+/**
+ * A journey: its stops in order (a step each), for the panel its steps show. The atlas chrome's case study: its chip's
+ * `label`, its `route`, its last stop's call to action, and at each stop a photo of the handoff, a title, its figures.
+ */
+export interface Track {
+  title: string; ref?: string; label?: string; route?: string; cta?: { label: string; id: string };
+  stops: { step: string; place: string; short?: string; time: string; note?: string; title?: string; photo?: string; kpis?: { value: string; label: string }[] }[];
+}
 
 /**
  * What passes a step. A knob's goals are judged once the hand lets go and the value holds (`hold`, s), or, with
@@ -282,6 +339,24 @@ export interface Step {
   talk?: Talk;
   /** A ticket of the facts (a boarding pass): its title, its fields (a fact's value, or a fixed one; `was`: the value it replaced, struck through), a stamp. */
   ticket?: { title: string; stamp?: string; from?: [string, string]; to?: [string, string]; fields: { label: string; value?: string; fact?: string; was?: string }[] };
+  /** An explore lesson's step: a stop of a journey (Lesson.tracks), whose panel it shows. */
+  track?: string;
+  /** The move into it always plays from the step before, however far (a journey's leg): never a flight or a dissolve. */
+  travel?: boolean;
+  /** Its counters (Lesson.counters) show over the picture. */
+  counters?: boolean;
+  /** Facts under its card's title, as rows (a place's numbers). */
+  facts?: [string, string][];
+  /** The atlas chrome's drawer on the right: one dossier, or one for each stop of a knob. */
+  dossier?: Dossier | { knob: string; each: Dossier[] };
+  /** Callouts on a model: a label at a place of the picture (frame px, its middle), a line to a part's point; hovering one holds a channel ("fleet.hl", 2). */
+  callouts?: { on: string; anchor: string; text: string; at: [number, number]; tone?: 'amber' | 'cyan'; hl?: [string, number]; knob?: string; stops?: number[] }[];
+  /** A turntable: the camera turned round a point by dragging the picture, to preset angles (degrees) by buttons, swaying gently while idle (`idle` degrees either way). */
+  orbit?: { pivot: [number, number, number]; presets?: { label: string; deg: number }[]; idle?: number };
+  /** Reached by a dissolve, not a flight (a place apart from the map: a studio). */
+  arrive?: 'dissolve';
+  /** What the step is about, for the quote form it opens (hub, origin, destination, lane). */
+  context?: Record<string, string>;
   /** A camera lesson's (camera.ts): the focus point over a part's named point, confirmed with a beep as the camera settles. */
   af?: { on: string; anchor: string };
   /** A camera lesson's picture in picture: the photo another step's view shows, at the knobs' stops now (the lens's ring turned beside it). */
@@ -313,7 +388,17 @@ export interface Lesson {
    * the card and the header, panels and controls float on it as frosted glass; "editorial", a 16:9 card: an ivory bar
    * over a full photo, warm cards on it, a paper boarding pass (editorial.ts).
    */
-  chrome?: 'card' | 'immersive' | 'editorial' | 'camera';
+  chrome?: 'card' | 'immersive' | 'editorial' | 'atlas' | 'camera';
+  /**
+   * The card's size in CSS px, [width, height] (size.ts): the page scales it to the width it is given. Its chrome's own
+   * (960 × 600, an editorial one 960 × 540) when left out. Panels keep their size; the picture takes the rest.
+   */
+  viewport?: [number, number];
+  /**
+   * Where a live conversation's lines go (Step.talk): an address, relative to the lesson file. The studio's own route when
+   * left out; an export sets it to its server's. A `talk-endpoint` attribute on the player wins over both.
+   */
+  endpoints?: { talk?: string };
   /** A camera lesson's camera (camera.ts): its lens, its ISO, the shutter speed for each stop as it sets them itself, the speed locked (a meter's step), the knob that is its aperture. */
   camera?: { focal?: string; iso?: number; shutter?: string[]; locked?: string; knob?: string };
   /** An editorial lesson's own things: the route (the bar's ends), the agent's name, her face (for a portrait), the pass. */
@@ -324,6 +409,27 @@ export interface Lesson {
   };
   /** A time the story runs to ("Boarding", "10:10"): the header counts the steps' clocks down to it. */
   deadline?: { label: string; at: string };
+  /**
+   * 'explore': a piece to explore (a product's showcase), not a lesson: no rail, no score, no Continue; any step opens at
+   * any time, a far one by flying the camera there; the header's back button returns to `home` (the first step).
+   */
+  mode?: 'explore';
+  home?: string;
+  /** The name over its counters (the carrier's), the lesson's title when left out. */
+  brand?: string;
+  /** 'off': it starts muted unless the visitor has chosen otherwise before (a piece on a company's site). */
+  sound?: 'off';
+  /** The atlas chrome's top bar: its tabs (each opens a step; one with no step is shown, not pressable) and its buttons (each fires a cta event). */
+  nav?: { label: string; go?: string; match?: string }[];
+  actions?: { label: string; id: string; tone?: 'dark' | 'outline' }[];
+  /** Moves that always play (traffic on a map), whatever is touched: drawn about 30 times a second while nothing else moves. */
+  ambient?: string[];
+  counters?: Counter[];
+  tracks?: Record<string, Track>;
+  /** The atlas chrome's guided tour (its "tour" action): steps in order, each held so many seconds, a hotspot opened, a knob set; at the end the quote form when `quote`. */
+  tour?: { step: string; hold: number; spot?: string; set?: Record<string, string>; title?: string; quote?: boolean }[];
+  /** The atlas chrome's quote form: its title and line, the desks a request goes to (the first whose words match its context), the cargo and volume choices. */
+  quote?: { title: string; intro?: string; desks: { name: string; match: string[] }[]; cargo: string[]; volumes?: string[] };
   steps: Step[];
 }
 

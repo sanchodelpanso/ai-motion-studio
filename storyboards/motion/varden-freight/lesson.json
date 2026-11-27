@@ -1,0 +1,2324 @@
+{
+ "take": "map@lesson",
+ "mode": "explore",
+ "home": "map",
+ "brand": "Varden Freight",
+ "sound": "off",
+ "chrome": "atlas",
+ "nav": [
+  {
+   "label": "Network",
+   "go": "map"
+  },
+  {
+   "label": "Fleet",
+   "go": "fleet"
+  },
+  {
+   "label": "Offices",
+   "go": "ofc-newark",
+   "match": "ofc-"
+  },
+  {
+   "label": "Case Studies",
+   "go": "cs-coffee-1",
+   "match": "cs-"
+  }
+ ],
+ "actions": [
+  {
+   "label": "Request Quote",
+   "id": "quote",
+   "tone": "dark"
+  },
+  {
+   "label": "Guided Tour",
+   "id": "tour",
+   "tone": "outline"
+  }
+ ],
+ "knobs": {
+  "month": {
+   "label": "Month",
+   "stops": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+   ],
+   "notes": [
+    "Through January",
+    "Through February",
+    "Through March",
+    "Through April",
+    "Through May",
+    "Through June",
+    "Through July",
+    "Through August",
+    "Through September",
+    "Through October",
+    "Through November",
+    "Through December"
+   ],
+   "drives": [
+    "network.month"
+   ],
+   "start": "Dec",
+   "style": "timeline",
+   "playMs": 650,
+   "ms": 260,
+   "chart": [
+    0.71,
+    0.69,
+    0.8,
+    0.86,
+    0.93,
+    1,
+    1.06,
+    0.99,
+    0.95,
+    1.03,
+    1.2,
+    1.12
+   ]
+  },
+  "cargo": {
+   "label": "Cargo filter",
+   "stops": [
+    "All",
+    "Containers",
+    "Chilled",
+    "Vehicles"
+   ],
+   "notes": [
+    "All cargo",
+    "Containers",
+    "Chilled",
+    "Vehicles"
+   ],
+   "drives": [
+    "network.cargo",
+    "fleet.kind"
+   ],
+   "start": "All",
+   "style": "chips",
+   "ms": 700,
+   "at": "counters"
+  }
+ },
+ "moves": {
+  "traffic": {
+   "drives": [
+    "network.clock",
+    "fleet.clock"
+   ],
+   "keys": [
+    [
+     0,
+     0
+    ],
+    [
+     140,
+     1
+    ]
+   ],
+   "loop": true
+  }
+ },
+ "ambient": [
+  "traffic"
+ ],
+ "counters": [
+  {
+   "label": "Shipments delivered",
+   "knobs": [
+    "month",
+    "cargo"
+   ],
+   "values": [
+    [
+     6200,
+     3350,
+     1180,
+     0
+    ],
+    [
+     12900,
+     6970,
+     2450,
+     0
+    ],
+    [
+     21000,
+     11340,
+     3990,
+     0
+    ],
+    [
+     30200,
+     16310,
+     5740,
+     0
+    ],
+    [
+     42500,
+     22950,
+     8080,
+     0
+    ],
+    [
+     56800,
+     30670,
+     10790,
+     0
+    ],
+    [
+     73100,
+     39470,
+     13890,
+     1340
+    ],
+    [
+     90000,
+     48600,
+     17100,
+     3300
+    ],
+    [
+     108900,
+     58810,
+     20690,
+     5990
+    ],
+    [
+     129400,
+     69880,
+     24590,
+     9490
+    ],
+    [
+     157800,
+     85210,
+     29980,
+     14470
+    ],
+    [
+     184300,
+     99520,
+     35020,
+     20270
+    ]
+   ]
+  },
+  {
+   "label": "On time",
+   "labelBy": {
+    "knob": "cargo",
+    "labels": [
+     "On time",
+     "On time",
+     "Temp compliance",
+     "On time"
+    ]
+   },
+   "knobs": [
+    "month",
+    "cargo"
+   ],
+   "unit": "%",
+   "decimals": 1,
+   "spark": true,
+   "values": [
+    [
+     95.1,
+     94.8,
+     99.4,
+     null
+    ],
+    [
+     95.3,
+     95,
+     99.4,
+     null
+    ],
+    [
+     95.6,
+     95.3,
+     99.5,
+     null
+    ],
+    [
+     95.8,
+     95.5,
+     99.5,
+     null
+    ],
+    [
+     95.4,
+     95.1,
+     99.6,
+     null
+    ],
+    [
+     95.7,
+     95.4,
+     99.6,
+     null
+    ],
+    [
+     96,
+     95.7,
+     99.6,
+     95.4
+    ],
+    [
+     96.2,
+     95.9,
+     99.7,
+     95.6
+    ],
+    [
+     96.1,
+     95.8,
+     99.7,
+     95.5
+    ],
+    [
+     96.4,
+     96.1,
+     99.8,
+     95.8
+    ],
+    [
+     96.2,
+     95.9,
+     99.8,
+     95.6
+    ],
+    [
+     96.4,
+     96.1,
+     99.8,
+     95.8
+    ]
+   ]
+  },
+  {
+   "label": "Miles driven",
+   "knobs": [
+    "month",
+    "cargo"
+   ],
+   "millions": true,
+   "decimals": 1,
+   "values": [
+    [
+     726640,
+     392620,
+     138296,
+     0
+    ],
+    [
+     1511880,
+     816884,
+     287140,
+     0
+    ],
+    [
+     2461200,
+     1329048,
+     467628,
+     0
+    ],
+    [
+     3539440,
+     1911532,
+     672728,
+     0
+    ],
+    [
+     4981000,
+     2689740,
+     946976,
+     0
+    ],
+    [
+     6656960,
+     3594524,
+     1264588,
+     0
+    ],
+    [
+     8567320,
+     4625884,
+     1627908,
+     157048
+    ],
+    [
+     10548000,
+     5695920,
+     2004120,
+     386760
+    ],
+    [
+     12763080,
+     6892532,
+     2424868,
+     702028
+    ],
+    [
+     15165680,
+     8189936,
+     2881948,
+     1112228
+    ],
+    [
+     18494160,
+     9986612,
+     3513656,
+     1695884
+    ],
+    [
+     21599960,
+     11663744,
+     4104344,
+     2375644
+    ]
+   ]
+  }
+ ],
+ "tracks": {
+  "coffee": {
+   "title": "Coffee equipment for a Brooklyn roastery",
+   "ref": "VF-48213",
+   "label": "Retail & Coffee",
+   "route": "Savannah → Brooklyn",
+   "cta": {
+    "label": "Quote a Similar Lane",
+    "id": "quote-lane"
+   },
+   "stops": [
+    {
+     "step": "cs-coffee-1",
+     "place": "Port of Savannah",
+     "short": "Savannah",
+     "time": "Mon 06:40",
+     "title": "Off the ship, onto the chassis",
+     "photo": "photos/sav-crane.jpg",
+     "note": "A 40 ft container of espresso machines and green coffee leaves the vessel and clears the gate in 38 minutes.",
+     "kpis": [
+      {
+       "value": "Start",
+       "label": "Transit"
+      },
+      {
+       "value": "—",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$1.86",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-coffee-2",
+     "place": "Charlotte CLT-04",
+     "short": "Charlotte",
+     "time": "Mon 12:55",
+     "title": "Cross-docked in 47 minutes",
+     "photo": "photos/clt-floor.jpg",
+     "note": "Unloaded, sorted with two other roasters' freight, reloaded into a 53 ft van heading north.",
+     "kpis": [
+      {
+       "value": "6h 15m",
+       "label": "Transit"
+      },
+      {
+       "value": "210 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$1.84",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-coffee-3",
+     "place": "Richmond relay",
+     "short": "Richmond",
+     "time": "Mon 19:30",
+     "title": "A fresh driver takes over",
+     "photo": "photos/cs-relay.jpg",
+     "note": "Drivers swap at the relay yard, so the load keeps rolling and no one runs past their hours.",
+     "kpis": [
+      {
+       "value": "12h 50m",
+       "label": "Transit"
+      },
+      {
+       "value": "390 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$1.82",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-coffee-4",
+     "place": "I-95, Susquehanna",
+     "short": "I-95",
+     "time": "Tue 00:05",
+     "title": "Through the night on I-95",
+     "photo": "photos/cs-bridge.jpg",
+     "note": "Night miles on the bridge north of Baltimore: no traffic, the IoT feed reporting every 90 seconds.",
+     "kpis": [
+      {
+       "value": "17h 25m",
+       "label": "Transit"
+      },
+      {
+       "value": "520 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$1.81",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-coffee-5",
+     "place": "Newark EWR-01",
+     "short": "Newark",
+     "time": "Tue 05:30",
+     "title": "Split for the last mile",
+     "photo": "photos/ewr-dc.jpg",
+     "note": "The pallets go onto a box truck sized for Brooklyn streets.",
+     "kpis": [
+      {
+       "value": "22h 50m",
+       "label": "Transit"
+      },
+      {
+       "value": "640 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$1.80",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-coffee-6",
+     "place": "Brooklyn roastery",
+     "short": "Brooklyn",
+     "time": "Tue 11:32",
+     "title": "Dock to door in 28h 52m",
+     "photo": "photos/cs-coffee.jpg",
+     "note": "890 miles and six stops, every one on the map as it happened. The roastery signed at 11:32.",
+     "kpis": [
+      {
+       "value": "28h 52m",
+       "label": "Transit"
+      },
+      {
+       "value": "700 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$1.79",
+       "label": "Cost / mile"
+      }
+     ]
+    }
+   ]
+  },
+  "pharma": {
+   "title": "Vaccines at 2–8 °C for a Boston hospital",
+   "ref": "VF-50771",
+   "label": "Cold-Chain Pharma",
+   "route": "Atlanta → Boston",
+   "cta": {
+    "label": "Quote a Similar Lane",
+    "id": "quote-lane"
+   },
+   "stops": [
+    {
+     "step": "cs-pharma-1",
+     "place": "Atlanta pharma DC",
+     "short": "Atlanta",
+     "time": "Wed 21:00",
+     "title": "Packed at 4.0 °C",
+     "photo": "photos/cs-pharma.jpg",
+     "note": "Twelve insulated pallets, each with its own logger, loaded into a pre-cooled reefer.",
+     "kpis": [
+      {
+       "value": "Start",
+       "label": "Transit"
+      },
+      {
+       "value": "—",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$2.41",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-pharma-2",
+     "place": "Charlotte CLT-04",
+     "short": "Charlotte",
+     "time": "Thu 01:20",
+     "title": "Checked, never opened",
+     "photo": "photos/cs-reefer-load.jpg",
+     "note": "The reefer stays sealed: its temperature is read from the trailer's telemetry, 4.1 °C.",
+     "kpis": [
+      {
+       "value": "4h 20m",
+       "label": "Transit"
+      },
+      {
+       "value": "160 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$2.38",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-pharma-3",
+     "place": "Richmond relay",
+     "short": "Richmond",
+     "time": "Thu 07:45",
+     "title": "Relay at the half-way mark",
+     "photo": "photos/cs-relay.jpg",
+     "note": "A cold-chain certified driver takes the second half.",
+     "kpis": [
+      {
+       "value": "10h 45m",
+       "label": "Transit"
+      },
+      {
+       "value": "330 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$2.36",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-pharma-4",
+     "place": "Newark Control Tower",
+     "short": "Newark",
+     "time": "Thu 14:30",
+     "title": "Watched live from Newark",
+     "photo": "photos/ofc-newark.jpg",
+     "note": "An alarm at 7.6 °C would page the tower; this load never went above 4.6 °C.",
+     "kpis": [
+      {
+       "value": "17h 30m",
+       "label": "Transit"
+      },
+      {
+       "value": "520 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$2.35",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-pharma-5",
+     "place": "Boston hospital",
+     "short": "Boston",
+     "time": "Thu 19:55",
+     "title": "Delivered at 4.3 °C",
+     "photo": "photos/cs-hospital.jpg",
+     "note": "1,060 miles with the temperature in range the whole way: 99.8% of the fleet's chilled loads do the same.",
+     "kpis": [
+      {
+       "value": "22h 55m",
+       "label": "Transit"
+      },
+      {
+       "value": "690 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$2.33",
+       "label": "Cost / mile"
+      }
+     ]
+    }
+   ]
+  },
+  "auto": {
+   "title": "Parts for an assembly line, just in time",
+   "ref": "VF-49304",
+   "label": "Automotive Parts",
+   "route": "Norfolk → Harrisburg",
+   "cta": {
+    "label": "Quote a Similar Lane",
+    "id": "quote-lane"
+   },
+   "stops": [
+    {
+     "step": "cs-auto-1",
+     "place": "Port of Norfolk",
+     "short": "Norfolk",
+     "time": "Mon 05:00",
+     "title": "Crates off the ro-ro ship",
+     "photo": "photos/cs-roro.jpg",
+     "note": "Transmission parts from Europe, cleared by the Baltimore customs desk before the ship berthed.",
+     "kpis": [
+      {
+       "value": "Start",
+       "label": "Transit"
+      },
+      {
+       "value": "—",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$2.05",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-auto-2",
+     "place": "Richmond",
+     "short": "Richmond",
+     "time": "Mon 07:10",
+     "title": "On I-64, then I-95",
+     "photo": "photos/fleet-container.jpg",
+     "note": "Two containers on chassis, routed round the morning rush on the live map.",
+     "kpis": [
+      {
+       "value": "2h 10m",
+       "label": "Transit"
+      },
+      {
+       "value": "70 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$2.02",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-auto-3",
+     "place": "Baltimore cross-dock",
+     "short": "Baltimore",
+     "time": "Mon 11:40",
+     "title": "Sequenced for the line",
+     "photo": "photos/cs-parts.jpg",
+     "note": "Parts re-packed in the order the plant will fit them, so the line never waits.",
+     "kpis": [
+      {
+       "value": "6h 40m",
+       "label": "Transit"
+      },
+      {
+       "value": "190 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$1.98",
+       "label": "Cost / mile"
+      }
+     ]
+    },
+    {
+     "step": "cs-auto-4",
+     "place": "Harrisburg plant",
+     "short": "Harrisburg",
+     "time": "Mon 14:25",
+     "title": "At the line, 35 minutes early",
+     "photo": "photos/cs-plant.jpg",
+     "note": "320 miles and four stops, a 2-hour delivery window met with time to spare.",
+     "kpis": [
+      {
+       "value": "9h 25m",
+       "label": "Transit"
+      },
+      {
+       "value": "260 kg",
+       "label": "CO₂ saved"
+      },
+      {
+       "value": "$1.96",
+       "label": "Cost / mile"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tour": [
+  {
+   "step": "map",
+   "hold": 9,
+   "title": "The East Coast network"
+  },
+  {
+   "step": "hub-clt",
+   "hold": 13,
+   "spot": "clt-docks",
+   "title": "Charlotte Cross-Dock"
+  },
+  {
+   "step": "fleet",
+   "hold": 12,
+   "set": {
+    "cargo": "Chilled"
+   },
+   "title": "The chilled reefer"
+  },
+  {
+   "step": "ofc-newark",
+   "hold": 13,
+   "title": "Newark Control Tower"
+  },
+  {
+   "step": "map",
+   "hold": 11,
+   "set": {
+    "cargo": "All"
+   },
+   "quote": true,
+   "title": "Your lane, quoted"
+  }
+ ],
+ "quote": {
+  "title": "Request a quote",
+  "intro": "Tell us about the freight: a lane plan and a price come back within a business day.",
+  "desks": [
+   {
+    "name": "Cold-chain desk",
+    "match": [
+     "Chilled",
+     "Pharma"
+    ]
+   },
+   {
+    "name": "Customs desk",
+    "match": [
+     "Customs"
+    ]
+   },
+   {
+    "name": "Northeast desk",
+    "match": [
+     "Newark",
+     "Boston",
+     "Brooklyn",
+     "Northeast"
+    ]
+   },
+   {
+    "name": "Mid-Atlantic desk",
+    "match": [
+     "Baltimore",
+     "Richmond",
+     "Norfolk",
+     "Harrisburg",
+     "Automotive"
+    ]
+   },
+   {
+    "name": "Southeast desk",
+    "match": [
+     "Charlotte",
+     "Savannah",
+     "Atlanta",
+     "Charleston",
+     "Retail",
+     "Coffee"
+    ]
+   },
+   {
+    "name": "sales desk",
+    "match": []
+   }
+  ],
+  "cargo": [
+   "General freight",
+   "Containers",
+   "Chilled",
+   "Vehicles"
+  ]
+ },
+ "pins": {
+  "hub-savannah": {
+   "on": "network",
+   "anchor": "savannah",
+   "text": "Savannah",
+   "look": "place",
+   "offset": [
+    -10,
+    -14
+   ],
+   "badge": {
+    "photo": "photos/savannah.jpg",
+    "title": "Port of Savannah Terminal",
+    "line": "SAV-02 · Step inside ·",
+    "status": "High capacity"
+   },
+   "go": "hub-sav",
+   "hit": [
+    "hub-savannah"
+   ]
+  },
+  "hub-charleston": {
+   "on": "network",
+   "anchor": "charleston",
+   "text": "Charleston",
+   "look": "place",
+   "offset": [
+    -10,
+    -30
+   ]
+  },
+  "hub-atlanta": {
+   "on": "network",
+   "anchor": "atlanta",
+   "text": "Atlanta",
+   "look": "place",
+   "offset": [
+    12,
+    -14
+   ]
+  },
+  "hub-charlotte": {
+   "on": "network",
+   "anchor": "charlotte",
+   "text": "Charlotte",
+   "look": "place",
+   "offset": [
+    12,
+    -14
+   ],
+   "badge": {
+    "photo": "photos/charlotte.jpg",
+    "title": "Charlotte Cross-Dock Hub",
+    "line": "CLT-04 · Click to step inside ·",
+    "status": "Live",
+    "open": true
+   },
+   "go": "hub-clt",
+   "hit": [
+    "hub-charlotte"
+   ]
+  },
+  "hub-norfolk": {
+   "on": "network",
+   "anchor": "norfolk",
+   "text": "Norfolk",
+   "look": "place",
+   "offset": [
+    -10,
+    -14
+   ]
+  },
+  "hub-richmond": {
+   "on": "network",
+   "anchor": "richmond",
+   "text": "Richmond",
+   "look": "place",
+   "offset": [
+    -10,
+    -14
+   ]
+  },
+  "hub-baltimore": {
+   "on": "network",
+   "anchor": "baltimore",
+   "text": "Baltimore",
+   "look": "place",
+   "offset": [
+    -10,
+    -14
+   ]
+  },
+  "hub-harrisburg": {
+   "on": "network",
+   "anchor": "harrisburg",
+   "text": "Harrisburg",
+   "look": "place",
+   "offset": [
+    -10,
+    -14
+   ]
+  },
+  "hub-newark": {
+   "on": "network",
+   "anchor": "newark",
+   "text": "Newark",
+   "look": "place",
+   "offset": [
+    -10,
+    -22
+   ],
+   "badge": {
+    "photo": "photos/newark.jpg",
+    "title": "Newark HQ & Control Tower",
+    "line": "EWR-01 ·",
+    "status": "Live"
+   },
+   "go": "ofc-newark",
+   "hit": [
+    "hub-newark"
+   ]
+  },
+  "hub-brooklyn": {
+   "on": "network",
+   "anchor": "brooklyn",
+   "text": "Brooklyn",
+   "look": "place",
+   "offset": [
+    12,
+    -14
+   ]
+  },
+  "hub-boston": {
+   "on": "network",
+   "anchor": "boston",
+   "text": "Boston",
+   "look": "place",
+   "offset": [
+    -10,
+    -14
+   ]
+  },
+  "ship-coffee": {
+   "on": "network",
+   "anchor": "ship",
+   "text": "VF-48213",
+   "look": "amber",
+   "offset": [
+    18,
+    -26
+   ]
+  },
+  "ship-pharma": {
+   "on": "network",
+   "anchor": "ship",
+   "text": "VF-50771",
+   "look": "amber",
+   "offset": [
+    18,
+    -26
+   ]
+  },
+  "ship-auto": {
+   "on": "network",
+   "anchor": "ship",
+   "text": "VF-49304",
+   "look": "amber",
+   "offset": [
+    18,
+    -26
+   ]
+  },
+  "clt-sort": {
+   "on": "charlotte",
+   "anchor": "sort",
+   "text": "Sortation floor",
+   "look": "spot",
+   "spot": {
+    "photo": "photos/clt-sort.jpg",
+    "value": "47 min",
+    "label": "avg. cross-dock turn",
+    "at": [
+     70,
+     46
+    ],
+    "open": true
+   }
+  },
+  "clt-docks": {
+   "on": "charlotte",
+   "anchor": "docks",
+   "text": "Dock doors",
+   "look": "spot",
+   "spot": {
+    "photo": "photos/clt-dock.jpg",
+    "value": "38 of 64",
+    "label": "doors working now",
+    "at": [
+     -210,
+     40
+    ]
+   }
+  },
+  "sav-cranes": {
+   "on": "savannah",
+   "anchor": "cranes",
+   "text": "Ship-to-shore cranes",
+   "look": "spot",
+   "spot": {
+    "photo": "photos/sav-crane.jpg",
+    "value": "32",
+    "label": "moves an hour per crane",
+    "at": [
+     60,
+     40
+    ],
+    "open": true
+   }
+  },
+  "sav-gate": {
+   "on": "savannah",
+   "anchor": "gate",
+   "text": "Truck gate",
+   "look": "spot",
+   "spot": {
+    "photo": "photos/sav-gate.jpg",
+    "value": "38 min",
+    "label": "avg. truck turn",
+    "at": [
+     40,
+     -190
+    ]
+   }
+  },
+  "sav-rail": {
+   "on": "savannah",
+   "anchor": "rail",
+   "text": "Rail spur",
+   "look": "spot",
+   "spot": {
+    "photo": "photos/cs-roro.jpg",
+    "value": "2 trains",
+    "label": "a day inland",
+    "at": [
+     -220,
+     30
+    ]
+   }
+  },
+  "clt-gate": {
+   "on": "charlotte",
+   "anchor": "gate",
+   "text": "Yard gate",
+   "look": "spot",
+   "spot": {
+    "photo": "photos/sav-gate.jpg",
+    "value": "2 min",
+    "label": "avg. gate check-in",
+    "at": [
+     -200,
+     -170
+    ]
+   }
+  },
+  "office-newark": {
+   "on": "region",
+   "anchor": "hq",
+   "text": "Newark HQ & Control Tower",
+   "look": "office",
+   "go": "ofc-newark",
+   "thumb": "photos/ofc-newark.jpg"
+  },
+  "office-boston": {
+   "on": "region",
+   "anchor": "boston",
+   "text": "Boston Regional Sales",
+   "look": "office",
+   "go": "ofc-boston",
+   "thumb": "photos/ofc-boston.jpg"
+  },
+  "office-baltimore": {
+   "on": "region",
+   "anchor": "baltimore",
+   "text": "Baltimore Customs Desk",
+   "look": "office",
+   "go": "ofc-baltimore",
+   "thumb": "photos/ofc-baltimore.jpg"
+  }
+ },
+ "theme": {
+  "canvas": "#F4F6F9",
+  "surface": "#FFFFFF",
+  "subtle": "#F4F6F9",
+  "border": "#D9DEE5",
+  "ink": "#0B1220",
+  "ink2": "#4A5565",
+  "teal": "#0B1220",
+  "teal-strong": "#0B1220",
+  "teal-soft": "#E6EAF0",
+  "blue": "#0B1220",
+  "amber": "#F59E0B",
+  "coral": "#E0644F",
+  "mint": "#10B981",
+  "mint-soft": "#DDF3EA"
+ },
+ "steps": [
+  {
+   "id": "map",
+   "title": "Varden Freight",
+   "move": 1.6,
+   "layout": "lab",
+   "controls": [
+    "month",
+    "cargo"
+   ],
+   "counters": true,
+   "pins": [
+    "hub-savannah",
+    "hub-charleston",
+    "hub-atlanta",
+    "hub-charlotte",
+    "hub-norfolk",
+    "hub-richmond",
+    "hub-baltimore",
+    "hub-harrisburg",
+    "hub-newark",
+    "hub-boston"
+   ]
+  },
+  {
+   "id": "hub-clt",
+   "title": "Charlotte Cross-Dock Hub",
+   "move": 1.2,
+   "layout": "lab",
+   "pins": [
+    "clt-sort",
+    "clt-docks",
+    "clt-gate"
+   ],
+   "context": {
+    "hub": "Charlotte CLT-04",
+    "origin": "Charlotte, NC"
+   },
+   "dossier": {
+    "photo": "photos/clt-floor.jpg",
+    "pill": "Charlotte Hub · CLT-04",
+    "status": "Active",
+    "title": "Charlotte Cross-Dock Hub",
+    "place": "North Carolina, USA",
+    "kpis": [
+     {
+      "value": "420K",
+      "unit": "sq ft",
+      "label": "Facility size"
+     },
+     {
+      "value": "64",
+      "unit": "dock doors",
+      "label": "Loading bays"
+     },
+     {
+      "value": "47 min",
+      "label": "Avg. turnaround",
+      "delta": "↓ 3m"
+     },
+     {
+      "value": "99.1%",
+      "label": "Order accuracy"
+     }
+    ],
+    "badges": [
+     "ISO 9001",
+     "C-TPAT",
+     "FSMA"
+    ],
+    "chart": {
+     "title": "Throughput volume",
+     "peak": [
+      0.82,
+      0.8,
+      0.91,
+      0.98,
+      1.05,
+      1.13,
+      1.19,
+      1.12,
+      1.08,
+      1.16,
+      1.35,
+      1.26
+     ],
+     "current": [
+      0.71,
+      0.69,
+      0.8,
+      0.86,
+      0.93,
+      1,
+      1.06,
+      0.99,
+      0.95,
+      1.03,
+      1.2,
+      1.12
+     ],
+     "knob": "month"
+    },
+    "buttons": [
+     {
+      "label": "Spec Sheet",
+      "id": "spec-clt",
+      "tone": "outline"
+     },
+     {
+      "label": "Quote This Lane",
+      "id": "quote-lane",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hub-sav",
+   "title": "Savannah Port Drayage Hub",
+   "move": 1.2,
+   "layout": "lab",
+   "pins": [
+    "sav-cranes",
+    "sav-gate",
+    "sav-rail"
+   ],
+   "context": {
+    "hub": "Savannah SAV-02",
+    "origin": "Port of Savannah, GA"
+   },
+   "dossier": {
+    "photo": "photos/sav-yard.jpg",
+    "pill": "Savannah Port · SAV-02",
+    "status": "High capacity",
+    "title": "Savannah Port Drayage Hub",
+    "place": "Georgia, USA",
+    "kpis": [
+     {
+      "value": "38 min",
+      "label": "Avg. truck turn",
+      "delta": "↓ 6m"
+     },
+     {
+      "value": "4,200",
+      "label": "Boxes a week"
+     },
+     {
+      "value": "24/7",
+      "label": "Gate hours"
+     },
+     {
+      "value": "99.0%",
+      "label": "On-time pickups"
+     }
+    ],
+    "badges": [
+     "C-TPAT",
+     "TWIC",
+     "ISO 9001"
+    ],
+    "chart": {
+     "title": "Boxes moved",
+     "peak": [
+      0.82,
+      0.8,
+      0.92,
+      0.99,
+      1.06,
+      1.14,
+      1.21,
+      1.13,
+      1.09,
+      1.17,
+      1.36,
+      1.27
+     ],
+     "current": [
+      0.69,
+      0.67,
+      0.78,
+      0.83,
+      0.9,
+      0.97,
+      1.03,
+      0.96,
+      0.92,
+      1,
+      1.16,
+      1.09
+     ],
+     "knob": "month"
+    },
+    "buttons": [
+     {
+      "label": "Spec Sheet",
+      "id": "spec-sav",
+      "tone": "outline"
+     },
+     {
+      "label": "Quote This Lane",
+      "id": "quote-lane",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fleet",
+   "title": "Fleet & Equipment",
+   "move": 1.2,
+   "layout": "lab",
+   "controls": [
+    "cargo"
+   ],
+   "arrive": "dissolve",
+   "orbit": {
+    "pivot": [
+     0,
+     0,
+     30000
+    ],
+    "presets": [
+     {
+      "label": "Front",
+      "deg": 0
+     },
+     {
+      "label": "Side",
+      "deg": -40
+     },
+     {
+      "label": "Rear",
+      "deg": -150
+     }
+    ],
+    "idle": 10
+   },
+   "context": {
+    "origin": "Your dock"
+   },
+   "dossier": {
+    "knob": "cargo",
+    "each": [
+     {
+      "photo": "photos/fleet-yard.jpg",
+      "pill": "Varden fleet",
+      "status": "Active",
+      "title": "One fleet, three trailer classes",
+      "place": "Based in Charlotte, Newark and Savannah",
+      "row": true,
+      "kpis": [
+       {
+        "value": "1,240",
+        "label": "Tractors"
+       },
+       {
+        "value": "2.4 yrs",
+        "label": "Avg. fleet age"
+       },
+       {
+        "value": "18%",
+        "label": "Less CO₂ vs 2019"
+       }
+      ],
+      "live": {
+       "title": "Live fleet",
+       "status": "1,118 moving",
+       "caption": "Tractors on the road, today",
+       "values": [
+        1134.26,
+        1127.07,
+        1119.52,
+        1115.51,
+        1108.8,
+        1111.58,
+        1095.1,
+        1081.7,
+        1067.04,
+        1062.02,
+        1077.74,
+        1086.98,
+        1103.39,
+        1104.67,
+        1107.43,
+        1118.36,
+        1124.17,
+        1137.27,
+        1127.11,
+        1112.84,
+        1094.51,
+        1078.85,
+        1082.52,
+        1078.18
+       ]
+      },
+      "buttons": [
+       {
+        "label": "Book Capacity",
+        "id": "book-capacity",
+        "tone": "amber"
+       }
+      ]
+     },
+     {
+      "photo": "photos/fleet-container.jpg",
+      "pill": "Container fleet",
+      "status": "Active",
+      "title": "Port drayage & intermodal",
+      "place": "Savannah, Charleston, Norfolk, Newark",
+      "row": true,
+      "kpis": [
+       {
+        "value": "380",
+        "label": "Chassis"
+       },
+       {
+        "value": "42 min",
+        "label": "Avg. gate turn"
+       },
+       {
+        "value": "99.1%",
+        "label": "On time"
+       }
+      ],
+      "live": {
+       "title": "Gate turn",
+       "status": "Under target",
+       "caption": "Minutes at the port gate, this week",
+       "values": [
+        45.26,
+        43.05,
+        43.39,
+        42.33,
+        41.01,
+        39.1,
+        36.41,
+        37.14,
+        38.08,
+        41.12,
+        43.02,
+        43.25,
+        44.33,
+        44.19,
+        46.31,
+        46.75,
+        45.77,
+        43.75,
+        39.92,
+        39,
+        38.08,
+        38.94,
+        39.37,
+        38.45
+       ]
+      },
+      "buttons": [
+       {
+        "label": "Book Drayage Capacity",
+        "id": "book-drayage",
+        "tone": "amber"
+       }
+      ]
+     },
+     {
+      "photo": "photos/fleet-reefer.jpg",
+      "pill": "Reefer fleet",
+      "status": "Active",
+      "title": "Cold-chain reefers",
+      "place": "Two zones, -30 °C to +30 °C",
+      "row": true,
+      "kpis": [
+       {
+        "value": "420",
+        "label": "Reefer units"
+       },
+       {
+        "value": "99.8%",
+        "label": "Temp compliance"
+       },
+       {
+        "value": "18%",
+        "label": "Less CO₂ vs 2019"
+       }
+      ],
+      "display": {
+       "photo": "photos/fleet-display.jpg",
+       "screen": [
+        0.372,
+        0.362,
+        0.256,
+        0.191
+       ],
+       "aspect": 1.2008,
+       "text": "-18.2°C",
+       "sub": "SETPOINT"
+      },
+      "live": {
+       "title": "Live temp",
+       "status": "Stable",
+       "caption": "Live temp telemetry",
+       "values": [
+        -18.18,
+        -18.23,
+        -18.26,
+        -18.43,
+        -18.48,
+        -18.51,
+        -18.4,
+        -18.21,
+        -18.13,
+        -18.04,
+        -18.08,
+        -18.03,
+        -17.97,
+        -17.97,
+        -17.97,
+        -18.18,
+        -18.31,
+        -18.44,
+        -18.45,
+        -18.37,
+        -18.38,
+        -18.32,
+        -18.35,
+        -18.25,
+        -18.08,
+        -17.97,
+        -17.86,
+        -17.97
+       ]
+      },
+      "buttons": [
+       {
+        "label": "Book Cold-Chain Capacity",
+        "id": "book-coldchain",
+        "tone": "amber"
+       }
+      ]
+     },
+     {
+      "photo": "photos/fleet-hauler.jpg",
+      "pill": "Auto fleet",
+      "status": "Active",
+      "title": "Car haulers",
+      "place": "Port to dealer, six cars a load",
+      "row": true,
+      "kpis": [
+       {
+        "value": "96",
+        "label": "Haulers"
+       },
+       {
+        "value": "6",
+        "label": "Cars a load"
+       },
+       {
+        "value": "0.02%",
+        "label": "Damage rate"
+       }
+      ],
+      "live": {
+       "title": "Loads today",
+       "status": "On plan",
+       "caption": "Vehicles delivered, by hour",
+       "values": [
+        54.78,
+        52.09,
+        48.6,
+        47.81,
+        54.42,
+        59.08,
+        66.1,
+        66.83,
+        66.3,
+        67.6,
+        67.06,
+        70.09,
+        66.04,
+        60.8,
+        54.16,
+        48.52,
+        50.68,
+        51.34,
+        55.31,
+        55.57,
+        55.75,
+        60.44,
+        64.04,
+        71.69
+       ]
+      },
+      "buttons": [
+       {
+        "label": "Book Vehicle Capacity",
+        "id": "book-vehicles",
+        "tone": "amber"
+       }
+      ]
+     }
+    ]
+   },
+   "callouts": [
+    {
+     "on": "fleet",
+     "anchor": "reefer-zone",
+     "text": "-18 °C dual-zone\ntelemetry",
+     "at": [
+      210,
+      150
+     ],
+     "tone": "amber",
+     "hl": [
+      "fleet.hl",
+      1
+     ],
+     "knob": "cargo",
+     "stops": [
+      2
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "reefer-gps",
+     "text": "Real-time\nIoT GPS",
+     "at": [
+      92,
+      236
+     ],
+     "tone": "amber",
+     "hl": [
+      "fleet.hl",
+      2
+     ],
+     "knob": "cargo",
+     "stops": [
+      2
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "reefer-skirt",
+     "text": "EPA SmartWay Aero",
+     "at": [
+      560,
+      360
+     ],
+     "tone": "amber",
+     "hl": [
+      "fleet.hl",
+      3
+     ],
+     "knob": "cargo",
+     "stops": [
+      2
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "reefer-axle",
+     "text": "Avg. fleet age 2.4 yrs",
+     "at": [
+      565,
+      400
+     ],
+     "tone": "cyan",
+     "hl": [
+      "fleet.hl",
+      4
+     ],
+     "knob": "cargo",
+     "stops": [
+      2
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "reefer-unit",
+     "text": "Reefer unit, -30 to +30 °C",
+     "at": [
+      400,
+      460
+     ],
+     "tone": "cyan",
+     "hl": [
+      "fleet.hl",
+      5
+     ],
+     "knob": "cargo",
+     "stops": [
+      2
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "reefer-cab",
+     "text": "ELD & dash cam",
+     "at": [
+      240,
+      520
+     ],
+     "tone": "amber",
+     "hl": [
+      "fleet.hl",
+      6
+     ],
+     "knob": "cargo",
+     "stops": [
+      2
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "box-twist",
+     "text": "Twist-lock chassis,\n20 to 45 ft",
+     "at": [
+      600,
+      175
+     ],
+     "tone": "amber",
+     "hl": [
+      "fleet.hl",
+      1
+     ],
+     "knob": "cargo",
+     "stops": [
+      1
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "box-gps",
+     "text": "Real-time\nIoT GPS",
+     "at": [
+      92,
+      236
+     ],
+     "tone": "amber",
+     "hl": [
+      "fleet.hl",
+      2
+     ],
+     "knob": "cargo",
+     "stops": [
+      1
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "box-seal",
+     "text": "E-seal on every door",
+     "at": [
+      560,
+      360
+     ],
+     "tone": "cyan",
+     "hl": [
+      "fleet.hl",
+      3
+     ],
+     "knob": "cargo",
+     "stops": [
+      1
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "box-cab",
+     "text": "TWIC-carded drivers",
+     "at": [
+      240,
+      520
+     ],
+     "tone": "amber",
+     "hl": [
+      "fleet.hl",
+      6
+     ],
+     "knob": "cargo",
+     "stops": [
+      1
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "car-deck",
+     "text": "Hydraulic upper deck",
+     "at": [
+      215,
+      160
+     ],
+     "tone": "amber",
+     "hl": [
+      "fleet.hl",
+      1
+     ],
+     "knob": "cargo",
+     "stops": [
+      3
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "car-gps",
+     "text": "Real-time\nIoT GPS",
+     "at": [
+      92,
+      236
+     ],
+     "tone": "amber",
+     "hl": [
+      "fleet.hl",
+      2
+     ],
+     "knob": "cargo",
+     "stops": [
+      3
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "car-strap",
+     "text": "Soft-strap tie-downs",
+     "at": [
+      560,
+      360
+     ],
+     "tone": "cyan",
+     "hl": [
+      "fleet.hl",
+      3
+     ],
+     "knob": "cargo",
+     "stops": [
+      3
+     ]
+    },
+    {
+     "on": "fleet",
+     "anchor": "car-cab",
+     "text": "ELD & dash cam",
+     "at": [
+      240,
+      520
+     ],
+     "tone": "amber",
+     "hl": [
+      "fleet.hl",
+      6
+     ],
+     "knob": "cargo",
+     "stops": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ofc-newark",
+   "title": "Newark HQ & Control Tower",
+   "move": 1.2,
+   "layout": "lab",
+   "pins": [
+    "office-newark",
+    "office-boston",
+    "office-baltimore"
+   ],
+   "context": {
+    "desk": "Northeast",
+    "origin": "Newark, NJ"
+   },
+   "dossier": {
+    "photo": "photos/ofc-newark.jpg",
+    "pill": "Newark Control Tower",
+    "status": "24/7 live",
+    "title": "Newark HQ & Control Tower",
+    "place": "Newark, New Jersey, USA",
+    "row": true,
+    "kpis": [
+     {
+      "value": "< 4 min",
+      "label": "Response SLA"
+     },
+     {
+      "value": "24/7/365",
+      "label": "Live dispatch"
+     },
+     {
+      "value": "14",
+      "label": "Dedicated leads"
+     }
+    ],
+    "person": {
+     "photo": "photos/exec-newark.jpg",
+     "name": "Elena Vance",
+     "role": "VP, Northeast Operations",
+     "quote": "Every East Coast lane is monitored live, from port gate to final dock."
+    },
+    "buttons": [
+     {
+      "label": "Book a Tower Tour",
+      "id": "schedule-tour",
+      "tone": "outline"
+     },
+     {
+      "label": "Contact NE Desk",
+      "id": "contact-northeast",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ofc-boston",
+   "title": "Boston Regional Sales",
+   "move": 1.2,
+   "layout": "lab",
+   "pins": [
+    "office-newark",
+    "office-boston",
+    "office-baltimore"
+   ],
+   "context": {
+    "desk": "Northeast",
+    "origin": "Boston, MA"
+   },
+   "dossier": {
+    "photo": "photos/ofc-boston.jpg",
+    "pill": "Boston Regional Sales",
+    "status": "Open",
+    "title": "Boston Regional Sales",
+    "place": "Boston, Massachusetts, USA",
+    "row": true,
+    "kpis": [
+     {
+      "value": "< 2 h",
+      "label": "Quote turnaround"
+     },
+     {
+      "value": "36",
+      "label": "Key accounts"
+     },
+     {
+      "value": "6",
+      "label": "Lane managers"
+     }
+    ],
+    "person": {
+     "photo": "photos/exec-boston.jpg",
+     "name": "Daniel Okafor",
+     "role": "Director, New England Sales",
+     "quote": "Ask before lunch and the lane is quoted by the afternoon, with the live map attached."
+    },
+    "buttons": [
+     {
+      "label": "Lane Review",
+      "id": "schedule-review",
+      "tone": "outline"
+     },
+     {
+      "label": "Contact Boston",
+      "id": "contact-boston",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ofc-baltimore",
+   "title": "Baltimore Customs Desk",
+   "move": 1.2,
+   "layout": "lab",
+   "pins": [
+    "office-newark",
+    "office-boston",
+    "office-baltimore"
+   ],
+   "context": {
+    "desk": "Customs",
+    "origin": "Baltimore, MD"
+   },
+   "dossier": {
+    "photo": "photos/ofc-baltimore.jpg",
+    "pill": "Baltimore Customs Desk",
+    "status": "Open",
+    "title": "Baltimore Customs Desk",
+    "place": "Baltimore, Maryland, USA",
+    "row": true,
+    "kpis": [
+     {
+      "value": "1,900",
+      "label": "Entries a month"
+     },
+     {
+      "value": "4h",
+      "label": "Avg. clearance"
+     },
+     {
+      "value": "C-TPAT",
+      "label": "Certified"
+     }
+    ],
+    "person": {
+     "photo": "photos/exec-baltimore.jpg",
+     "name": "Maya Castillo",
+     "role": "Customs Compliance Manager",
+     "quote": "Entries are filed before the vessel berths, so the boxes roll the day they land."
+    },
+    "buttons": [
+     {
+      "label": "Ask Customs",
+      "id": "contact-customs-q",
+      "tone": "outline"
+     },
+     {
+      "label": "Contact Customs",
+      "id": "contact-customs",
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cs-coffee-1",
+   "title": "Retail & Coffee: Port of Savannah",
+   "move": 1.2,
+   "layout": "lab",
+   "track": "coffee",
+   "pins": [
+    "ship-coffee"
+   ],
+   "context": {
+    "story": "Retail & Coffee",
+    "lane": "Savannah → Brooklyn"
+   }
+  },
+  {
+   "id": "cs-coffee-2",
+   "title": "Retail & Coffee: Charlotte CLT-04",
+   "move": 4.6,
+   "layout": "lab",
+   "track": "coffee",
+   "travel": true,
+   "pins": [
+    "ship-coffee"
+   ],
+   "context": {
+    "story": "Retail & Coffee",
+    "lane": "Savannah → Brooklyn"
+   }
+  },
+  {
+   "id": "cs-coffee-3",
+   "title": "Retail & Coffee: Richmond relay",
+   "move": 4.2,
+   "layout": "lab",
+   "track": "coffee",
+   "travel": true,
+   "pins": [
+    "ship-coffee"
+   ],
+   "context": {
+    "story": "Retail & Coffee",
+    "lane": "Savannah → Brooklyn"
+   }
+  },
+  {
+   "id": "cs-coffee-4",
+   "title": "Retail & Coffee: I-95, Susquehanna",
+   "move": 3.8,
+   "layout": "lab",
+   "track": "coffee",
+   "travel": true,
+   "pins": [
+    "ship-coffee"
+   ],
+   "context": {
+    "story": "Retail & Coffee",
+    "lane": "Savannah → Brooklyn"
+   }
+  },
+  {
+   "id": "cs-coffee-5",
+   "title": "Retail & Coffee: Newark EWR-01",
+   "move": 3.6,
+   "layout": "lab",
+   "track": "coffee",
+   "travel": true,
+   "pins": [
+    "ship-coffee"
+   ],
+   "context": {
+    "story": "Retail & Coffee",
+    "lane": "Savannah → Brooklyn"
+   }
+  },
+  {
+   "id": "cs-coffee-6",
+   "title": "Retail & Coffee: Brooklyn roastery",
+   "move": 2.6,
+   "layout": "lab",
+   "track": "coffee",
+   "travel": true,
+   "pins": [
+    "ship-coffee"
+   ],
+   "context": {
+    "story": "Retail & Coffee",
+    "lane": "Savannah → Brooklyn"
+   }
+  },
+  {
+   "id": "cs-pharma-1",
+   "title": "Cold-Chain Pharma: Atlanta pharma DC",
+   "move": 1.2,
+   "layout": "lab",
+   "track": "pharma",
+   "pins": [
+    "ship-pharma"
+   ],
+   "context": {
+    "story": "Cold-Chain Pharma",
+    "lane": "Atlanta → Boston"
+   }
+  },
+  {
+   "id": "cs-pharma-2",
+   "title": "Cold-Chain Pharma: Charlotte CLT-04",
+   "move": 4.4,
+   "layout": "lab",
+   "track": "pharma",
+   "travel": true,
+   "pins": [
+    "ship-pharma"
+   ],
+   "context": {
+    "story": "Cold-Chain Pharma",
+    "lane": "Atlanta → Boston"
+   }
+  },
+  {
+   "id": "cs-pharma-3",
+   "title": "Cold-Chain Pharma: Richmond relay",
+   "move": 4,
+   "layout": "lab",
+   "track": "pharma",
+   "travel": true,
+   "pins": [
+    "ship-pharma"
+   ],
+   "context": {
+    "story": "Cold-Chain Pharma",
+    "lane": "Atlanta → Boston"
+   }
+  },
+  {
+   "id": "cs-pharma-4",
+   "title": "Cold-Chain Pharma: Newark Control Tower",
+   "move": 4,
+   "layout": "lab",
+   "track": "pharma",
+   "travel": true,
+   "pins": [
+    "ship-pharma"
+   ],
+   "context": {
+    "story": "Cold-Chain Pharma",
+    "lane": "Atlanta → Boston"
+   }
+  },
+  {
+   "id": "cs-pharma-5",
+   "title": "Cold-Chain Pharma: Boston hospital",
+   "move": 4.2,
+   "layout": "lab",
+   "track": "pharma",
+   "travel": true,
+   "pins": [
+    "ship-pharma"
+   ],
+   "context": {
+    "story": "Cold-Chain Pharma",
+    "lane": "Atlanta → Boston"
+   }
+  },
+  {
+   "id": "cs-auto-1",
+   "title": "Automotive Parts: Port of Norfolk",
+   "move": 1.2,
+   "layout": "lab",
+   "track": "auto",
+   "pins": [
+    "ship-auto"
+   ],
+   "context": {
+    "story": "Automotive Parts",
+    "lane": "Norfolk → Harrisburg"
+   }
+  },
+  {
+   "id": "cs-auto-2",
+   "title": "Automotive Parts: Richmond",
+   "move": 3.4,
+   "layout": "lab",
+   "track": "auto",
+   "travel": true,
+   "pins": [
+    "ship-auto"
+   ],
+   "context": {
+    "story": "Automotive Parts",
+    "lane": "Norfolk → Harrisburg"
+   }
+  },
+  {
+   "id": "cs-auto-3",
+   "title": "Automotive Parts: Baltimore cross-dock",
+   "move": 3.8,
+   "layout": "lab",
+   "track": "auto",
+   "travel": true,
+   "pins": [
+    "ship-auto"
+   ],
+   "context": {
+    "story": "Automotive Parts",
+    "lane": "Norfolk → Harrisburg"
+   }
+  },
+  {
+   "id": "cs-auto-4",
+   "title": "Automotive Parts: Harrisburg plant",
+   "move": 3.4,
+   "layout": "lab",
+   "track": "auto",
+   "travel": true,
+   "pins": [
+    "ship-auto"
+   ],
+   "context": {
+    "story": "Automotive Parts",
+    "lane": "Norfolk → Harrisburg"
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "$name": "network",
+ "about": "The East Coast network map: the coast, the sea, the interstates, the carrier's routes lit by month and cargo, hub towers, trucks and ships moving with the clock, and the followed shipment's way in amber at the end. 1 unit = 150 m. Anchors: each hub's tower.",
+ "size": [12000,12000],
+ "params": {},
+ "channels": {
+  "clock": {"kind":"progress","default":0,"about":"0 → 1 a lap of the traffic (an ambient move of the lesson's)"},
+  "month": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 January → 1 December: routes, hubs and trucks as they stand that month"
+  },
+  "cargo": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 all cargo, then containers, chilled, vehicles: the routes and trucks carrying it lit"
+  },
+  "route": {"kind":"progress","default":0,"about":"0 → 1 the followed shipment's way drawn in amber"}
+ },
+ "code": {"file":"parts/network/network.js"},
+ "made": {"by":"hand","at":1795690798442}
+}

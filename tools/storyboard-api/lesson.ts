@@ -13,6 +13,9 @@ import { componentsOf, motionSource, projectDir, readMotion, updateMotion, write
 import { readStoryboard, storyboardPath, updateStoryboard } from '../storyboard-store.ts';
 import { fail, readBody, reply, type Routes } from '../http.ts';
 import { talkTurn, type TalkTurn } from '../lesson-talk.ts';
+import { EXPORT_FORMATS, EXPORT_TYPES, exportFile, exportLesson, exportSettings, lastExports, talkSteps, zipExport, type ExportFormat } from '../lesson-export.ts';
+import { cardSize, isViewport, VIEWPORT_MAX, VIEWPORT_MIN } from '../../src/lesson/size.ts';
+import { createReadStream } from 'node:fs';
 
 /** The 3D look a new lesson starts in (library/looks3d). */
 const LESSON_LOOK = 'optical-daylight';
@@ -86,6 +89,49 @@ export async function buildLesson(doc: StoryboardDoc) {
   return { lesson: source ? built.lesson : null, problems: [...problems, ...built.problems], source };
 }
 
+const lessonPath = (board: string) => path.join(projectDir(board), LESSON_FILE);
+/** A board's lesson.json as it is, and how it is indented (written back the same way). */
+async function readLessonFile(board: string): Promise<{ file: LessonFile; indent: number }> {
+  const text = await readFile(lessonPath(board), 'utf8').catch(() => { throw fail(404, `“${board}” has no ${LESSON_FILE}.`); });
+  let file: LessonFile;
+  try { file = JSON.parse(text) as LessonFile; } catch (e) { throw fail(422, `${LESSON_FILE} is not JSON: ${(e as Error).message}`); }
+  return { file, indent: /^\{\n( +)"/.exec(text)?.[1].length ?? 1 };
+}
+/** lesson.json changed by `change`, the rest of it as it was. */
+async function changeLessonFile(board: string, change: (f: LessonFile) => void): Promise<LessonFile> {
+  const { file, indent } = await readLessonFile(board);
+  change(file);
+  await writeFile(lessonPath(board), `${JSON.stringify(file, null, indent)}\n`);
+  return file;
+}
+
+/** Live conversations' calls, by board, in the last ten minutes: a showcase page left open is not a meter left running. */
+const talkCalls = new Map<string, number[]>();
+/**
+ * A line of a live conversation answered (tools/lesson-talk.ts): the character and the task are the step's in
+ * lesson.json, the page sends the conversation only ({step, history: [{who: you|them, text}], input}).
+ */
+async function talkReply(board: string, raw: string) {
+  const body = JSON.parse(raw || '{}') as { step?: unknown; history?: unknown; input?: unknown };
+  const { file } = await readLessonFile(board);
+  const step = file.steps.find(s => s.id === body.step), talk = step?.talk;
+  if (!step || !talk) throw fail(400, `Step "${String(body.step)}" has no live conversation.`);
+  const input = typeof body.input === 'string' ? body.input.trim() : '';
+  if (!input) throw fail(400, 'Say something first.');
+  if (input.length > 240) throw fail(400, 'That is a long line: keep it under 240 characters.');
+  const history = (Array.isArray(body.history) ? body.history : []).slice(-24).flatMap(h => {
+    const x = h as { who?: unknown; text?: unknown };
+    return (x.who === 'you' || x.who === 'them') && typeof x.text === 'string' ? [{ who: x.who, text: x.text.slice(0, 400) } as TalkTurn] : [];
+  });
+  if (history.filter(h => h.who === 'you').length + 1 > (talk.maxTurns ?? 10)) throw fail(429, 'This conversation is over: start the step again to talk once more.');
+  const now = Date.now(), recent = (talkCalls.get(board) ?? []).filter(x => now - x < 600_000);
+  if (recent.length >= 60) throw fail(429, 'Too many lines in a short time: wait a minute.');
+  talkCalls.set(board, [...recent, now]);
+  // the opening as words: a recorded line's own when it names one
+  const opening = file.audio?.[talk.opening]?.text ?? talk.opening;
+  return talkTurn({ ...talk, opening }, history, input, `lesson-talk:${board}/${step.id}`);
+}
+
 /** A board name from a title: its words in lowercase with dashes, not taken by another board. */
 function freeName(title: string): string {
   const base = title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '') || 'lesson';
@@ -135,9 +181,6 @@ export async function newLesson(title: string): Promise<string> {
  *   GET   /api/storyboards/<board>/lesson/check      {problems} alone: small, for the chat
  *   POST  /api/storyboards-new/lesson                {title}: a new lesson board from the template; answers {id}
  */
-/** Live conversations' calls, by board, in the last ten minutes: a showcase page left open is not a meter left running. */
-const talkCalls = new Map<string, number[]>();
-
 export const lessonRoutes: Routes = async (req, res, url, query) => {
   // POST /api/storyboards/<board>/lesson/talk  {step, history: [{who: you|them, text}], input}: the character's answer
   // (tools/lesson-talk.ts); the character and the task are the step's in lesson.json, the page sends the conversation only
@@ -146,24 +189,60 @@ export const lessonRoutes: Routes = async (req, res, url, query) => {
     if (req.method !== 'POST') return false;
     const board = decodeURIComponent(t[1]);
     if (!BOARD_NAME.test(board)) throw fail(400, `Invalid storyboard name "${board}".`);
-    const body = JSON.parse(await readBody(req) || '{}') as { step?: unknown; history?: unknown; input?: unknown };
-    const file = JSON.parse(await readFile(path.join(projectDir(board), LESSON_FILE), 'utf8').catch(() => { throw fail(404, `“${board}” has no ${LESSON_FILE}.`); })) as LessonFile;
-    const step = file.steps.find(s => s.id === body.step), talk = step?.talk;
-    if (!step || !talk) throw fail(400, `Step "${String(body.step)}" has no live conversation.`);
-    const input = typeof body.input === 'string' ? body.input.trim() : '';
-    if (!input) throw fail(400, 'Say something first.');
-    if (input.length > 240) throw fail(400, 'That is a long line: keep it under 240 characters.');
-    const history = (Array.isArray(body.history) ? body.history : []).slice(-24).flatMap(h => {
-      const x = h as { who?: unknown; text?: unknown };
-      return (x.who === 'you' || x.who === 'them') && typeof x.text === 'string' ? [{ who: x.who, text: x.text.slice(0, 400) } as TalkTurn] : [];
-    });
-    if (history.filter(h => h.who === 'you').length + 1 > (talk.maxTurns ?? 10)) throw fail(429, 'This conversation is over: start the step again to talk once more.');
-    const now = Date.now(), recent = (talkCalls.get(board) ?? []).filter(x => now - x < 600_000);
-    if (recent.length >= 60) throw fail(429, 'Too many lines in a short time: wait a minute.');
-    talkCalls.set(board, [...recent, now]);
-    // the opening as words: a recorded line's own when it names one
-    const opening = file.audio?.[talk.opening]?.text ?? talk.opening;
-    return reply(res, 200, await talkTurn({ ...talk, opening }, history, input, `lesson-talk:${board}/${step.id}`));
+    return reply(res, 200, await talkReply(board, await readBody(req)));
+  }
+
+  // PATCH /api/storyboards/<board>/lesson/settings  {viewport: [w, h] | null}: the card's size, written to lesson.json
+  const st = /^\/api\/storyboards\/([^/]+)\/lesson\/settings$/.exec(url);
+  if (st) {
+    if (req.method !== 'PATCH') return false;
+    const board = decodeURIComponent(st[1]);
+    if (!BOARD_NAME.test(board)) throw fail(400, `Invalid storyboard name "${board}".`);
+    const body = JSON.parse(await readBody(req) || '{}') as { viewport?: unknown };
+    if (!('viewport' in body)) throw fail(400, 'Say what to change: viewport.');
+    if (body.viewport !== null && !isViewport(body.viewport)) throw fail(400, `A viewport is [width, height] in whole px, from ${VIEWPORT_MIN.join(' × ')} to ${VIEWPORT_MAX.join(' × ')}.`);
+    const file = await changeLessonFile(board, f => { if (body.viewport === null) delete f.viewport; else f.viewport = body.viewport as [number, number]; });
+    return reply(res, 200, { viewport: file.viewport ?? null });
+  }
+
+  //   GET  …/lesson/export                   the export's settings, the steps that talk, the last export of each shape
+  //   POST …/lesson/export {settings}        builds the export (tools/lesson-export.ts), keeps its settings in lesson.json
+  //   GET  …/lesson/export.zip?format=       the last export of that shape, as a zip
+  //   GET  …/lesson/export/<format>/<path>   its files, to try it here; a POST there is a live conversation's line
+  const ex = /^\/api\/storyboards\/([^/]+)\/lesson\/export(\.zip|\/(site|library)(\/.*)?)?$/.exec(url);
+  if (ex) {
+    const board = decodeURIComponent(ex[1]);
+    if (!BOARD_NAME.test(board)) throw fail(400, `Invalid storyboard name "${board}".`);
+    if (ex[1] && !ex[2]) {
+      if (req.method === 'GET') {
+        const { file } = await readLessonFile(board);
+        return reply(res, 200, { settings: exportSettings(file.export), talk: talkSteps(file), size: cardSize(file), explore: file.mode === 'explore', last: await lastExports(board) });
+      }
+      if (req.method !== 'POST') return false;
+      const settings = exportSettings(JSON.parse(await readBody(req) || '{}'));
+      const doc = await readStoryboard(board), built = await buildLesson(doc);
+      if (!built.lesson) throw fail(422, built.problems[0] ?? 'The lesson cannot play, so it cannot be exported.');
+      const file = await changeLessonFile(board, f => { f.export = settings as unknown as Record<string, unknown>; });
+      return reply(res, 200, await exportLesson({ doc, file, lesson: built.lesson, source: built.source, problems: built.problems, settings }));
+    }
+    if (ex[2] === '.zip') {
+      if (req.method !== 'GET') return false;
+      const format = new URLSearchParams(query ?? '').get('format') as ExportFormat;
+      if (!EXPORT_FORMATS.includes(format)) throw fail(400, 'Say which export: format=site or format=library.');
+      if (!(await lastExports(board))[format]) throw fail(404, 'Export it first.');
+      res.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${board}-${format === 'site' ? 'website' : 'library'}.zip"`, 'Cache-Control': 'no-store' });
+      await zipExport(board, format, res).catch(e => { res.destroy(e as Error); });
+      return true;
+    }
+    const format = ex[3] as ExportFormat, rel = ex[4] ?? '/';
+    if (req.method === 'POST') return reply(res, 200, await talkReply(board, await readBody(req)));
+    if (req.method !== 'GET' && req.method !== 'HEAD') return false;
+    const file = exportFile(board, format, decodeURIComponent(rel));
+    if (!file) throw fail(404, 'No such file in the export: export it again.');
+    res.writeHead(200, { 'Content-Type': EXPORT_TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    if (req.method === 'HEAD') { res.end(); return true; }
+    createReadStream(file).pipe(res);
+    return true;
   }
   if (url === '/api/storyboards-new/lesson') {
     if (req.method !== 'POST') return false;

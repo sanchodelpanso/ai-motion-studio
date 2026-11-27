@@ -8,6 +8,7 @@ import { GUEST_NAME_KEY, MAX_GUEST_NAME, authorOf, commentsOf, shareApi, type Sh
 import { frameStyle, type Finding } from '../storyboard/types.ts';
 import ReviewPlayer, { type CommentMark, type FrameMark } from './ReviewPlayer.tsx';
 import CommentsPanel, { type Target } from './CommentsPanel.tsx';
+import LessonReview, { type LessonTarget } from './LessonReview.tsx';
 
 const storedName = () => { try { return localStorage.getItem(GUEST_NAME_KEY)?.trim() ?? ''; } catch { return ''; } };
 
@@ -100,6 +101,8 @@ export default function ReviewPage() {
     setFocus(f.anchor?.area ? f.id : null);
   };
   const reply = (id: string, text: string) => write(() => shareApi.reply({ ...(preview && { board: preview }), name, id, text }));
+  /** A comment on a lesson: on its step's scene, at the spot clicked, its state line the quote (src/review/LessonReview.tsx). */
+  const commentLesson = (t: LessonTarget, text: string) => write(() => shareApi.comment({ ...(preview && { board: preview }), name, scene: t.scene, section: 'scene', quote: t.quote, area: t.area, text }));
 
   if (failed) return <div className="sb review-page"><div className="review-ended"><h1>{tr('This review is not available')}</h1><p>{failed}</p></div></div>;
   if (!me || !view) return <div className="sb review-page"><p className="review-loading" role="status">{tr('Opening the storyboard…')}</p></div>;
@@ -107,19 +110,21 @@ export default function ReviewPage() {
 
   return <div className="sb review-page" style={frameStyle(doc)}>
     <header className="topbar review-top">
-      <div className="review-title"><strong>{doc.title}</strong><span className="hint">{me.role === 'owner' ? tr('Your preview of what reviewers see') : tr('Shared with you to watch and comment on')}{me.label ? ` · ${me.label}` : ''}</span></div>
+      <div className="review-title"><strong>{doc.title}</strong><span className="hint">{me.role === 'owner' ? tr('Your preview of what reviewers see') : doc.kind === 'lesson' ? tr('Shared with you to try and comment on') : tr('Shared with you to watch and comment on')}{me.label ? ` · ${me.label}` : ''}</span></div>
       <span className="spacer" />
       <button type="button" className="review-name" onClick={() => setAskName(true)} title={tr('Change the name your comments are shown with')}>
         {name ? <><span className="review-avatar" aria-hidden="true">{name[0].toUpperCase()}</span>{name}</> : tr('Set your name')}
       </button>
     </header>
     {(askName || !name) && <NameDialog title={doc.title} name={name} onSave={saveName} onCancel={name ? () => setAskName(false) : undefined} />}
-    <main className="review-layout">
+    {doc.kind === 'lesson' ? <main className="review-layout lesson-review">
+      <LessonReview board={me.board} doc={doc} comments={comments} busy={busy} error={error} onComment={commentLesson} onReply={reply} />
+    </main> : <main className="review-layout">
       <ReviewPlayer view={view} counts={counts} seekTo={seekTo} pauseWhen={!!target} onScene={setIndex}
         marking={marking} onMarking={setMarking} onMark={mark} onSceneComment={commentScene} marks={marks} focus={focus} onFocus={setFocus}
         draft={target?.area ? { scene: target.scene, at: target.at ?? 0, area: target.area } : null} />
       <CommentsPanel doc={doc} index={scene} comments={comments} busy={busy} error={error} target={target} focus={focus} onTarget={compose} onOpen={open}
         onComment={comment} onReply={reply} />
-    </main>
+    </main>}
   </div>;
 }

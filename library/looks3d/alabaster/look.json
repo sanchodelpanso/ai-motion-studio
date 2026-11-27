@@ -1,0 +1,6 @@
+{
+  "id": "alabaster",
+  "name": "Alabaster Atlas",
+  "notes": "Varden Freight v2's look (showcases/logistics/PLAN-v2.md, after the creator's concept screens in showcases/logistics/concepts-v2/): a photoreal daylight world. Terrain is cool matte alabaster with its real relief and contours, the sea a midnight navy with its real depths; both are baked into textures and drawn unlit in their exact colours (baked(), never tone-mapped). Models stand in soft daylight from the north-west with a bright sky fill and a studio's reflections (lit(), metal(), glass()). Signal amber (P.amber) is the only colour that glows: routes, live pins, the followed shipment (glow()); bloom picks it up and nothing else. Emerald (P.emerald) only for live dots. 1 unit = 1 km on the map; y up; north is -z. Parts draw the map's things with the kit (pin, truck, tube) so every place draws them alike.",
+  "examples": []
+}

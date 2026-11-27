@@ -1,0 +1,6 @@
+{
+  "id": "blueprint-coast",
+  "name": "Blueprint Coast",
+  "notes": "The logistics showcase's look (showcases/logistics/PLAN.md), after the creator's reference picture (showcases/logistics/reference-style.png): an isometric cobalt line drawing on white and lavender. Every surface is one of three flat tones by how it faces the light, which comes from the picture's upper right: tops lightest, faces to the lower right in between, faces to the lower left darkest; a ball gets a crisp light crescent. The look inks every solid in cobalt, its silhouette and its creases, the same width in the picture at any zoom. Shadows are flat periwinkle shapes on the ground only. Detail lines (corrugation, ribs, lot markings) are thin and leave the picture when the camera pulls back. The camera is orthographic at yaw 45, pitch 30. Amber means one thing: the followed shipment. 1 unit = 1 m for vehicles and people; buildings are toy-sized beside them. The kit draws the world's things (tractor, trailer, rig, container, van, car, forklift, pallet, tree, conifer, lamp, person, block, crossdock, shed) so every place draws them alike.",
+  "examples": []
+}

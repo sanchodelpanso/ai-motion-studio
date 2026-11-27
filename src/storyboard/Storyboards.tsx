@@ -22,6 +22,12 @@ import { upgradeStoryboard } from './upgrade.ts';
 
 /** Cards in the Recent row. */
 const RECENT = 4;
+/** Which storyboards the page shows: all, the videos, or the interactive ones (lessons, explorable demos); kept on this computer. */
+type Kind = 'all' | 'video' | 'interactive';
+const KIND_KEY = 'cs-motion.boards.kind';
+const KINDS: { id: Kind; label: string }[] = [{ id: 'all', label: tr('All') }, { id: 'video', label: tr('Video') }, { id: 'interactive', label: tr('Interactive') }];
+const kindOf = (b: StoryboardSummary): Exclude<Kind, 'all'> => b.kind === 'lesson' ? 'interactive' : 'video';
+const keptKind = (): Kind => { try { const k = localStorage.getItem(KIND_KEY); return KINDS.some(x => x.id === k) ? k as Kind : 'all'; } catch { return 'all'; } };
 const boardUrl = (name: string) => `/storyboard.html?board=${encodeURIComponent(name)}`;
 
 // How long ago, in the interface language (not the system's): "5 min. ago", "5 мин. назад".
@@ -140,6 +146,8 @@ async function confirmDelete(doc: StoryboardDoc): Promise<boolean> {
 export default function StoryboardsPage() {
   const [boards, setBoards] = useState<StoryboardSummary[] | null>(null);
   const [query, setQuery] = useState('');
+  const [kind, setKindState] = useState<Kind>(keptKind);
+  const setKind = (k: Kind) => { setKindState(k); try { localStorage.setItem(KIND_KEY, k); } catch { /* not kept */ } };
   const [error, setError] = useState('');
   const file = useRef<HTMLInputElement>(null);
   const load = useCallback(() => boardApi.list().then(setBoards, e => setError((e as Error).message)), []);
@@ -147,15 +155,21 @@ export default function StoryboardsPage() {
   // A storyboard being written from a prompt joins the list when it is saved.
   useBoardJob(useCallback(() => { load(); }, [load]));
 
-  const recent = useMemo(() => {
-    const by = new Map((boards ?? []).map(b => [b.name, b]));
-    return recentBoards().flatMap(o => by.has(o.name) ? [{ board: by.get(o.name)!, at: o.at }] : []).slice(0, RECENT);
+  const counts = useMemo(() => {
+    const n: Record<Kind, number> = { all: 0, video: 0, interactive: 0 };
+    for (const b of boards ?? []) { n.all++; n[kindOf(b)]++; }
+    return n;
   }, [boards]);
+  const ofKind = useCallback((b: StoryboardSummary) => kind === 'all' || kindOf(b) === kind, [kind]);
+  const recent = useMemo(() => {
+    const by = new Map((boards ?? []).filter(ofKind).map(b => [b.name, b]));
+    return recentBoards().flatMap(o => by.has(o.name) ? [{ board: by.get(o.name)!, at: o.at }] : []).slice(0, RECENT);
+  }, [boards, ofKind]);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return [...(boards ?? [])].filter(b => !q || `${b.title} ${b.kicker ?? ''}`.toLowerCase().includes(q))
+    return [...(boards ?? [])].filter(b => ofKind(b) && (!q || `${b.title} ${b.kicker ?? ''}`.toLowerCase().includes(q)))
       .sort((a, b) => (b.updated ?? 0) - (a.updated ?? 0) || a.title.localeCompare(b.title));
-  }, [boards, query]);
+  }, [boards, query, ofKind]);
 
   const rename = async (b: StoryboardSummary, title: string) => { await boardApi.patch(b.name, { title }); await load(); };
   const remove = async (b: StoryboardSummary) => {
@@ -219,6 +233,10 @@ export default function StoryboardsPage() {
     <main className="wrap boards-page">
       <div className="boards-head">
         <h1>{tr('Storyboards')}</h1>
+        <div className="seg-btns boards-kind" role="radiogroup" aria-label={tr('Show')}>
+          {KINDS.map(k => <button key={k.id} type="button" role="radio" aria-checked={kind === k.id} disabled={!boards?.length} onClick={() => setKind(k.id)}>
+            {k.label}{boards ? <span className="boards-kind-n">{counts[k.id]}</span> : null}</button>)}
+        </div>
         {!!boards?.length && <input type="search" className="boards-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={tr('Search storyboards')} aria-label={tr('Search storyboards')} />}
         <div className="spacer" />
         <button type="button" className="quiet" disabled={importing} onClick={() => file.current?.click()} title={tr('A storyboard JSON file, or a project file made with Export project')}>{importing ? tr('Importing…') : tr('Import storyboard…')}</button>
@@ -251,9 +269,10 @@ export default function StoryboardsPage() {
             <ul className="boards-grid recent">{recent.map(r => <BoardCard key={r.board.name} board={r.board} opened={r.at} onDelete={() => remove(r.board)} onRename={title => rename(r.board, title)} />)}</ul>
           </section>}
           <section className="boards-section" aria-labelledby="all-h">
-            <h2 id="all-h">{query ? tr('Found {n}', { n: shown.length }) : `${tr('All storyboards')} · ${boards.length}`}</h2>
+            <h2 id="all-h">{query ? tr('Found {n}', { n: shown.length }) : `${kind === 'video' ? tr('Videos') : kind === 'interactive' ? tr('Interactive') : tr('All storyboards')} · ${counts[kind]}`}</h2>
             {shown.length ? <ul className="boards-grid">{shown.map(b => <BoardCard key={b.name} board={b} onDelete={() => remove(b)} onRename={title => rename(b, title)} />)}</ul>
-              : <p className="hint">{tr('No storyboard matches “{query}”.', { query: query.trim() })} <button type="button" className="link" onClick={() => setQuery('')}>{tr('Clear search')}</button></p>}
+              : query ? <p className="hint">{tr('No storyboard matches “{query}”.', { query: query.trim() })} <button type="button" className="link" onClick={() => setQuery('')}>{tr('Clear search')}</button></p>
+              : <p className="hint">{kind === 'interactive' ? tr('No interactive storyboard yet: New lesson makes one.') : tr('No video storyboard yet.')}</p>}
           </section>
         </>}
     </main>

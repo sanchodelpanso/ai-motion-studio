@@ -26,8 +26,8 @@ export const WORKSPACES = [
   { id: 'technical', label: tr('Technical details') },
 ] as const;
 export type Workspace = typeof WORKSPACES[number]['id'];
-/** The workspaces of a lesson board (showcases/PLAN.md): the lesson first, then what builds its stage. */
-const LESSON_WORKSPACES: readonly Workspace[] = ['lesson', 'plan', 'motion', 'look', 'objects', 'assets', 'history', 'technical'];
+/** The workspaces of a lesson board (showcases/PLAN.md): the lesson first, then what builds its stage, then its export. */
+const LESSON_WORKSPACES: readonly Workspace[] = ['lesson', 'plan', 'motion', 'look', 'objects', 'assets', 'export', 'history', 'technical'];
 /**
  * The workspaces that show: the 3D sequence only with the 3D features on; on a lesson board its own, on a video's
  * all but the lesson. Without a board (an address read before it loads), every one that could.

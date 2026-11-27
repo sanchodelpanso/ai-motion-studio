@@ -5,12 +5,14 @@ import { LessonPlayer } from './element.ts';
 
 if (!document.getElementById('lesson-player-fonts')) {
   const font = new URL('./assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2', import.meta.url).href;
+  const inter = new URL('./assets/fonts/inter-latin-wght-normal.woff2', import.meta.url).href;
   const dm = new URL('./assets/fonts/dm-sans-latin-wght-normal.woff2', import.meta.url).href;
   const style = document.createElement('style');
   style.id = 'lesson-player-fonts';
   // DM Sans: an editorial lesson's type (editorial.ts)
   style.textContent = `@font-face { font-family: "Lesson Jakarta"; src: url("${font}") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Lesson DM Sans"; src: url("${dm}") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }`;
+@font-face { font-family: "Lesson DM Sans"; src: url("${dm}") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lesson Inter"; src: url("${inter}") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }`;
   document.head.append(style);
 }
 if (!customElements.get('lesson-player')) customElements.define('lesson-player', LessonPlayer);

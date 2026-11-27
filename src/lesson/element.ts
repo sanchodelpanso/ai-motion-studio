@@ -6,6 +6,7 @@
 // ?step=dial&aperture=f/11); fresh (ignore saved progress); reduced-motion (as if the system asked for less motion).
 // For the studio's Lesson workspace: jump() opens any step in any state, where says where the learner is, and
 // describeAt() names what is under a point.
+import { flightPath } from './explore.ts';
 import { Stage, type StageModule } from './stage.ts';
 import { Sound } from './sound.ts';
 import { STAGE, UI } from './ui.ts';
@@ -100,6 +101,15 @@ export class LessonPlayer extends HTMLElement {
   private findTimer = 0;
   private loading = false;
   private observers: { disconnect(): void }[] = [];
+  /** The camera flying between two steps' views (an explore lesson's far steps), and the next frame waited for while only ambient moves run. */
+  private flight: { start: number; dur: number; at(s: number): import('../mg/types.ts').View3D; up3d?: [number, number, number] } | null = null;
+  private later = 0;
+  /** The atlas chrome's turntable: the angle it is turned to (degrees), a drag or an eased turn under way, the view it turns, when it was last touched. */
+  private orbit: { yaw: number; drag: { x0: number; yaw0: number } | null; ease: { from: number; to: number; start: number } | null; base: import('../mg/types.ts').View3D | null; still: number; sway?: number; phase?: number } = { yaw: 0, drag: null, ease: null, base: null, still: 0 };
+  /** A channel held while a callout is hovered (the atlas chrome's), let go to 0. */
+  private hoverCh: [string, string, number] | null = null;
+  /** The atlas chrome's guided tour: the stop it is at, since when (or how far in when paused). */
+  private tourRun: { i: number; t0: number; el: number; paused: boolean; timer: number; spotT: number } | null = null;
 
   connectedCallback() { if (!this.loading) { this.loading = true; this.load().catch(e => { console.error('[lesson]', e); this.textContent = `The lesson did not load: ${(e as Error).message}`; }); } }
   disconnectedCallback() { this.dispose(); }
@@ -109,11 +119,34 @@ export class LessonPlayer extends HTMLElement {
   private index() { return Math.max(0, this.lesson!.steps.findIndex(s => s.id === this.state.step)); }
   private step(): Step { return this.lesson!.steps[this.index()]; }
   /** The furthest step the learner may open: the first whose task is not done yet. */
-  private reach() { const s = this.lesson!.steps; for (let i = 0; i < s.length; i++) if (s[i].goal && !this.state.passed.includes(s[i].id)) return i; return s.length - 1; }
-  private canNext() { const s = this.step(); return !!this.ui && this.ui.nextShown(this.index()) >= 0 && (!s.goal || this.state.passed.includes(s.id)); }
+  private reach() { const s = this.lesson!.steps; if (this.explore) return s.length - 1; for (let i = 0; i < s.length; i++) if (s[i].goal && !this.state.passed.includes(s[i].id)) return i; return s.length - 1; }
+  private canNext() { if (this.explore) return this.trackNext() >= 0; const s = this.step(); return !!this.ui && this.ui.nextShown(this.index()) >= 0 && (!s.goal || this.state.passed.includes(s.id)); }
+  /** An explore lesson (Lesson.mode): any step at any time, far ones flown to; the header goes home. */
+  private get explore() { return this.lesson?.mode === 'explore'; }
+  private homeIndex() { const L = this.lesson!; return Math.max(0, L.steps.findIndex(s => s.id === (L.home ?? L.steps[0].id))); }
+  /** The step of the next stop of the journey this step is on (-1: none, or the last). */
+  private trackNext(): number {
+    const L = this.lesson!, step = this.step(), tr = step.track ? L.tracks?.[step.track] : undefined;
+    const at = tr ? tr.stops.findIndex(x => x.step === step.id) : -1;
+    return tr && at >= 0 && at < tr.stops.length - 1 ? L.steps.findIndex(s => s.id === tr.stops[at + 1].step) : -1;
+  }
 
   /** The lesson handed over whole, with the address its paths are relative to, in place of fetching `src` (the studio). */
   given: { lesson: Lesson; base: string } | null = null;
+  /** Where the lesson file was read from: the address its own addresses are relative to. */
+  private src: URL | null = null;
+  /**
+   * Where a live conversation's lines go: the page's `talk-endpoint` attribute, else the lesson's own (Lesson.endpoints,
+   * relative to its file: an export's server), else the studio's route for the board.
+   */
+  private talkUrl(): string | null {
+    const L = this.lesson;
+    if (!L) return null;
+    const attr = this.getAttribute('talk-endpoint')?.trim();
+    if (attr) return new URL(attr, document.baseURI).href;
+    const base = this.src?.href ?? this.given?.base ?? location.href;
+    return new URL(L.endpoints?.talk ?? `/api/storyboards/${encodeURIComponent(L.id)}/lesson/talk`, base).href;
+  }
 
   private async load() {
     let src: URL, lesson: Lesson;
@@ -124,21 +157,31 @@ export class LessonPlayer extends HTMLElement {
       if (!res.ok) throw new Error(`${src.pathname}: ${res.status}`);
       lesson = await res.json() as Lesson;
     }
-    this.lesson = lesson;
+    this.lesson = lesson; this.src = src;
     const root = new URL(lesson.root ?? './', src);
+    // the lesson's folder as a full address from here on: a page elsewhere than the lesson file (an export's library
+    // in a host's page) finds its pictures by it
+    lesson.root = root.href;
     const voice = this.voice = lesson.audio && Object.keys(lesson.audio).length ? new Voice(lesson.audio, root, () => this.sound.muted) : null;
     const [mod] = await Promise.all([import(/* @vite-ignore */ new URL(lesson.stage.module, src).href) as Promise<{ default: StageModule }>, loadAssets(lesson.assets ?? {}, root), fontsReady(), voice?.load()]);
     const ui = this.ui = new UI(this, lesson, {
-      next: () => { if (this.canNext()) this.go(ui.nextShown(this.index()), true); },
-      back: () => { const i = ui.prevShown(this.index()); if (i >= 0) this.go(i, true); },
+      next: () => { if (this.explore) { const i = this.trackNext(); if (i >= 0) this.go(i, true); return; } if (this.canNext()) this.go(ui.nextShown(this.index()), true); },
+      back: () => { if (this.explore) { this.go(this.homeIndex(), true); return; } const i = ui.prevShown(this.index()); if (i >= 0) this.go(i, true); },
       go: i => this.go(i, true),
       open: id => { const i = lesson.steps.findIndex(s => s.id === id); if (i >= 0) this.go(i, true); },
       mute: () => { this.sound.setMuted(!this.sound.muted); this.voice?.setMuted(this.sound.muted); ui.setMuted(this.sound.muted); },
       reset: () => this.reset(),
-      cta: id => this.emit('cta', { id }),
+      cta: id => this.cta(id),
+      atlas: {
+        open: id => { const i = lesson.steps.findIndex(s => s.id === id); if (i >= 0) this.go(i, true); },
+        cta: (id, d) => this.cta(id, d),
+        hover: ch => { this.hoverCh = ch ?? (this.hoverCh ? [this.hoverCh[0], this.hoverCh[1], 0] : null); this.invalidate(); },
+        orbit: deg => this.orbitTo(deg),
+        tour: cmd => this.tourCmd(cmd),
+      },
       knob: (name, i) => this.setKnob(name, i, 'input'),
       drag: (name, on) => { if (on) this.dragging.add(name); else { this.dragging.delete(name); this.armHold(); } },
-      enter: () => { if (this.canNext()) this.go(ui.nextShown(this.index()), true); },
+      enter: () => { if (this.explore) return; if (this.canNext()) this.go(ui.nextShown(this.index()), true); },
       pin: id => this.openPin(id),
       click: (x, y) => this.clickView(x, y),
       wheel: (x, y, dy) => this.wheelView(x, y, dy),
@@ -169,11 +212,13 @@ export class LessonPlayer extends HTMLElement {
       miss: () => this.miss(),
       gamesDone: () => { const s = this.step(); if (s.goal?.kind === 'rounds' || s.goal?.kind === 'build') this.pass(s); },
       print: () => this.printPass(),
-      talkUrl: () => this.lesson ? new URL(`/api/storyboards/${encodeURIComponent(this.lesson.id)}/lesson/talk`, this.given?.base ?? location.href).href : null,
+      talkUrl: () => this.talkUrl(),
       muted: () => this.sound.muted,
       fly: (img, row, out) => this.flyThing(img, row, out),
     });
     ui.voice = voice;
+    // a piece that starts quiet stays so until the visitor turns sound on (their choice is kept from then)
+    if (lesson.sound === 'off') { let chosen = false; try { chosen = localStorage.getItem('lesson-player:muted') !== null; } catch { /* storage off */ } if (!chosen) this.sound.muted = true; }
     ui.setMuted(this.sound.muted);
     this.state = this.restore();
     for (const [name, k] of Object.entries(lesson.knobs)) this.shown[name] = (this.state.knobs[name] ?? 0) / (k.stops.length - 1);
@@ -198,6 +243,7 @@ export class LessonPlayer extends HTMLElement {
     const i = this.index();
     if (this.restoredFrom === 'fresh') { this.t = 0; this.show(i, 1, false); this.moveTo(lesson.steps[i].at, false); }
     else { this.t = this.target = lesson.steps[i].at; this.show(i, 1, true); }
+    this.play(lesson.ambient ?? []);
     this.emit('ready', { webgl: true, restored: this.restoredFrom });
     this.invalidate();
   }
@@ -268,6 +314,9 @@ export class LessonPlayer extends HTMLElement {
   private show(index: number, dir: number, restoring: boolean) {
     const L = this.lesson!, step = L.steps[index];
     this.state.step = step.id;
+    this.orbit = { yaw: 0, drag: null, ease: null, base: null, still: performance.now() };
+    if (this.hoverCh) this.hoverCh = [this.hoverCh[0], this.hoverCh[1], 0];
+    this.writeUrl();
     clearTimeout(this.holdTimer); clearTimeout(this.findTimer);
     this.voice?.stop();
     this.talkDue = true;
@@ -279,7 +328,8 @@ export class LessonPlayer extends HTMLElement {
       if (j >= 0) this.setKnob(n, j, 'set');
     }
     // the last step's moves let go; this one's start: on entry, and its idle one until the learner touches it
-    for (const m of this.playing.values()) if (!m.fading) m.fading = performance.now();
+    const always = new Set(L.ambient ?? []);
+    for (const [n, m] of this.playing) if (!m.fading && !always.has(n)) m.fading = performance.now();
     this.touched = false;
     this.play(step.enter ?? []);
     if (step.idle && !passed) this.play([step.idle]);
@@ -301,7 +351,7 @@ export class LessonPlayer extends HTMLElement {
     this.save();
     this.emit('step-started', { index, title: step.title });
     const shown = L.steps.filter(s => !s.hidden), at = shown.indexOf(step);
-    this.ui!.announce(`${at >= 0 ? `Step ${at + 1} of ${shown.length}` : 'Sandbox'}: ${step.title}. ${step.prompt ?? ''}`, true);
+    this.ui!.announce(this.explore ? `${step.title}. ${step.card?.title && step.card.title !== step.title ? step.card.title : ''}` : `${at >= 0 ? `Step ${at + 1} of ${shown.length}` : 'Sandbox'}: ${step.title}. ${step.prompt ?? ''}`, true);
   }
 
   private totalText(g: Extract<Goal, { kind: 'total' }>) { const u = g.unit ? ` ${g.unit}` : ''; return `${this.totalOf(g).toFixed(1)}${u} of ${g.atMost}${u}`; }
@@ -381,8 +431,13 @@ export class LessonPlayer extends HTMLElement {
   private go(index: number, focus: boolean) {
     const L = this.lesson!, from = this.index();
     if (index === from || index < 0 || index >= L.steps.length || index > this.reach()) return;
+    // an explore lesson: a journey's next leg plays (the take moves the camera and the truck); anywhere else, the camera flies
+    const travel = this.explore && !!L.steps[index].travel && L.steps[index].track === L.steps[from].track && this.trackNext() === index;
+    // a place apart from the map (a studio) is reached by a dissolve, never a flight across the world
+    const dissolve = this.explore && !travel && (L.steps[index].arrive === 'dissolve' || L.steps[from].arrive === 'dissolve');
     this.show(index, index > from ? 1 : -1, false);
-    this.moveTo(L.steps[index].at, true);
+    if (dissolve) { this.flight = null; this.ui!.freeze(); this.t = this.target = L.steps[index].at; this.dissolving = true; this.invalidate(); }
+    else if (this.explore && !travel) this.fly(L.steps[index].at); else this.moveTo(L.steps[index].at, !this.explore);
     if (focus) requestAnimationFrame(() => this.ui?.focusControl());
   }
 
@@ -403,6 +458,22 @@ export class LessonPlayer extends HTMLElement {
     this.invalidate();
   }
 
+  /**
+   * The camera flown to where a step rests: the world set at that step's moment at once, the camera from where it is now
+   * to the step's view along a flight path (up and across when the places are far apart); without motion, a dissolve.
+   */
+  private fly(at: number) {
+    const st = this.stage, from = st?.lastView, to = st?.viewAt(at);
+    if (!st || !from || !to || this.reduced()) { this.flight = null; this.moveTo(at, true); return; }
+    const same = from.view3d.every((v, i) => Math.abs(v - (to.view3d[i] ?? v)) < 1e-6);
+    this.t = this.target = at;
+    if (same) { this.flight = null; this.invalidate(); return; }
+    const path = flightPath(from.view3d, to.view3d);
+    this.flight = { start: performance.now(), dur: path.dur * 1000, at: path.at, up3d: to.up3d };
+    this.emit('view', { flight: Math.round(path.dur * 10) / 10 });
+    this.invalidate();
+  }
+
   private setKnob(name: string, index: number, source: 'input' | 'set') {
     const k = this.lesson!.knobs[name], n = k.stops.length;
     index = Math.max(0, Math.min(n - 1, Math.round(index)));
@@ -414,6 +485,7 @@ export class LessonPlayer extends HTMLElement {
     // a detent's small spring; a thing carried across, eased over its own time
     this.springs.set(name, { from, to, start: performance.now(), dur: less ? 120 : k.ms ?? 180, ease: less ? EASE_OUT : k.ms ? EASE_IO : SPRING });
     this.ui?.setKnob(name, index);
+    this.writeUrl();
     if (source === 'input') {
       this.touch();
       this.sound.clicks(Math.abs(index - prev));
@@ -595,10 +667,11 @@ export class LessonPlayer extends HTMLElement {
 
   private openPin(id: string, at?: [number, number]) {
     const pin = this.lesson!.pins?.[id];
-    if (!pin?.tip || !this.ui) return;
+    if (pin?.go) { const i = this.lesson!.steps.findIndex(s => s.id === pin.go); this.emit('hotspot', { pin: id }); if (i >= 0) this.go(i, true); return; }
+    if (!(pin?.tip || pin?.card) || !this.ui) return;
     if (this.openPinId === id && this.ui.tipOpen) { this.ui.hideTip(); this.openPinId = null; return; }
     const box = this.ui.pinBox(id), [x, y] = at ?? (box ? [box[0], box[1] + box[3] + 8] : [24, 24]);
-    this.ui.showTip(pin.tip, x, y);
+    if (pin.card) this.ui.showCard(pin, x, y); else this.ui.showTip(pin.tip!, x, y);
     this.openPinId = id;
     this.emit('hotspot', { pin: id });
     // a task to click a part is done by opening its pin too
@@ -682,24 +755,41 @@ export class LessonPlayer extends HTMLElement {
       this.shown[name] = s.from + (s.to - s.from) * s.ease(Math.max(0, k));
       if (k >= 1) { this.shown[name] = s.to; this.springs.delete(name); } else busy = true;
     }
-    const { owned, moving } = this.ownedNow(now);
+    const { owned, moving, ambient } = this.ownedNow(now);
     if (moving) busy = true;
-    this.stage.draw(this.t, owned);
+    let view: { view3d: import('../mg/types.ts').View3D; up3d?: [number, number, number] } | undefined;
+    if (this.flight) {
+      const k = (now - this.flight.start) / this.flight.dur;
+      if (k >= 1) { this.flight = null; busy = true; }
+      else { view = { view3d: this.flight.at(EASE_IO(Math.max(0, k))), up3d: this.flight.up3d }; busy = true; }
+    }
+    // the atlas chrome's turntable: the step's view turned round its point (dragged, eased to a preset, slowly while idle)
+    const ob = this.step().orbit;
+    if (ob && !this.flight && this.t === this.target) {
+      const O = this.orbit;
+      if (O.ease) { const k = Math.min(1, (now - O.ease.start) / 900); O.yaw = O.ease.from + (O.ease.to - O.ease.from) * EASE_IO(k); if (k >= 1) O.ease = null; busy = true; }
+      else if (!O.drag && ob.idle && now - O.still > 3500 && !this.reduced()) { O.phase = (O.phase ?? 0) + dt; O.yaw = (O.sway ?? 0) + ob.idle * Math.sin(O.phase * .32); busy = true; }
+      O.base ??= this.stage.viewAt(this.step().at)?.view3d ?? null;
+      if (O.base && O.yaw) view = { view3d: turned(O.base, ob.pivot, O.yaw) };
+    }
+    this.stage.draw(this.t, owned, view);
     this.stats.frames++;
-    const ui = this.ui!, resting = this.t === this.target, anchor = (on: string, name: string) => this.stage!.anchor(on, name);
-    ui.placePins(id => { const p = this.lesson!.pins?.[id]; return p ? this.stage!.anchor(p.on, p.anchor) : null; });
+    const ui = this.ui!, resting = this.t === this.target && !this.flight, anchor = (on: string, name: string) => this.stage!.anchor(on, name);
+    // (while the camera flies, a step's pins wait for it to land: the things they name are still far off)
+    ui.placePins(id => { const p = this.lesson!.pins?.[id]; return p && !this.flight ? this.stage!.anchor(p.on, p.anchor) : null; });
     // a camera lesson's picture in picture (camera.ts): the take drawn at another step's view with the knobs as they are,
     // copied, and the live picture drawn again over it before the frame is shown
     const cam = ui.camera;
     if (cam?.pipDue && resting) {
       const pip = this.step().pip, ps = pip && this.lesson.steps.find(x => x.id === pip.step);
-      if (ps) { this.stage.draw(ps.at, owned); cam.pipFrom(ui.canvas); this.stage.draw(this.t, owned); }
+      if (ps) { this.stage.draw(ps.at, owned); cam.pipFrom(ui.canvas); this.stage.draw(this.t, owned, view); }
       if (!this.springs.size) cam.pipDue = false;
     }
     ui.tools?.frame(ui.canvas, anchor, resting);
     cam?.frame(ui.canvas, resting, anchor);
     ui.talk?.frame(anchor);
     ui.ed?.frame(anchor);
+    ui.atlas?.frame(anchor, !!this.flight, STAGE.view.w, STAGE.view.h);
     // the step's speech once the camera has arrived (its bubbles placed by where things now are)
     if (resting && this.talkDue) { this.talkDue = false; ui.talk?.begin(); ui.games?.begin(); ui.ed?.begin(); this.sayFindWord(); if (cam && this.step().viewfinder) { this.sound.beep(); cam.focusLock(); } }
     if (this.dissolving) { this.dissolving = false; ui.thaw(); }
@@ -707,17 +797,20 @@ export class LessonPlayer extends HTMLElement {
     if (resting && (!this.resting || this.compareDue)) { this.compareDue = false; ui.tools?.rested(); }
     this.resting = resting;
     if (busy) this.queued = requestAnimationFrame(this.tick);
+    // only the ambient moves (traffic on a map): about 30 frames a second
+    else if (ambient && !this.later) this.later = window.setTimeout(() => { this.later = 0; this.invalidate(); }, 26);
   };
 
   /**
    * The channels the lesson drives, as they are now: each knob's (eased) and each move's (its keys at its time, a
    * letting-go one fading out over 0.4 s, those of one channel added up); `stops` puts knobs at other values (0 → 1).
    */
-  private ownedNow(now: number, stops: Record<string, number> = {}): { owned: [string, string, number][]; moving: boolean } {
+  private ownedNow(now: number, stops: Record<string, number> = {}): { owned: [string, string, number][]; moving: boolean; ambient: boolean } {
     const L = this.lesson!, owned: [string, string, number][] = [], sums = new Map<string, number>();
     for (const [name, k] of Object.entries(L.knobs)) for (const d of k.drives) { const [node, ch] = d.split('.'); owned.push([node, ch, stops[name] ?? this.shown[name] ?? 0]); }
     for (const m of Object.values(L.moves ?? {})) for (const d of m.drives) sums.set(d, 0);
-    let moving = false;
+    let moving = false, ambient = false;
+    const always = new Set(L.ambient ?? []);
     for (const [name, p] of this.playing) {
       const m = L.moves?.[name], end = m?.keys.at(-1)?.[0] ?? 0;
       let t = (now - p.start) / 1000;
@@ -729,10 +822,11 @@ export class LessonPlayer extends HTMLElement {
       let v = keysAt(m.keys, t);
       if (p.fading !== undefined) { const f = 1 - (now - p.fading) / 400; if (f <= 0) { this.playing.delete(name); continue; } v *= f; }
       for (const d of m.drives) sums.set(d, (sums.get(d) ?? 0) + v);
-      if (!held) moving = true;
+      if (always.has(name) && p.fading === undefined) ambient = true; else if (!held) moving = true;
     }
     for (const [d, v] of sums) { const [node, ch] = d.split('.'); owned.push([node, ch, v]); }
-    return { owned, moving };
+    if (this.hoverCh) owned.push(this.hoverCh);
+    return { owned, moving, ambient };
   }
 
   /** Moves started by name (one playing starts again); a looping one not where less motion is asked for. */
@@ -762,17 +856,19 @@ export class LessonPlayer extends HTMLElement {
     }
     if (x < 0) return null;
     if (this.ui?.ed?.over(x, y)) return 'tap';
+    if (step.orbit) return 'grab';
     if (step.ring && this.stage.pick(step.ring.on, x, y)) return 'grab';
     // what a click does something to: a thing to find, a piece that moves a thing, a pin's pieces
     const g = step.goal;
     if (g?.kind === 'find' && !this.state.passed.includes(step.id) && g.items.some(i => this.hits(i.pin, x, y))) return 'tap';
     if (step.taps) { const path = this.stage.pick(step.taps.on, x, y); if (path && Object.keys(step.taps.map).some(n => path.includes(n))) return 'tap'; }
-    if ((step.pins ?? []).some(id => this.lesson!.pins?.[id]?.tip && this.pinsShown(step).includes(id) && this.hits(id, x, y))) return 'tap';
+    if ((step.pins ?? []).some(id => (this.lesson!.pins?.[id]?.tip || this.lesson!.pins?.[id]?.card || this.lesson!.pins?.[id]?.go) && this.pinsShown(step).includes(id) && this.hits(id, x, y))) return 'tap';
     return null;
   }
 
   /** A press on a step's ring takes hold of it: turning round its axis turns its knob a stop each `deg`. */
   private grabRing(x: number, y: number): boolean {
+    if (this.step().orbit && this.stage && !this.flight) { this.orbit.drag = { x0: x, yaw0: this.orbit.yaw }; this.orbit.ease = null; this.orbit.still = performance.now(); this.touch(); return true; }
     const r = this.step().ring, st = this.stage;
     if (!r || !st || !st.pick(r.on, x, y)) return false;
     const c = st.anchor(r.on, r.axis);
@@ -783,6 +879,7 @@ export class LessonPlayer extends HTMLElement {
     return true;
   }
   private turnRing(x: number, y: number) {
+    if (this.orbit.drag) { this.orbit.yaw = this.orbit.drag.yaw0 - (x - this.orbit.drag.x0) * .45; this.orbit.still = performance.now(); this.invalidate(); return; }
     const g = this.ring, r = this.step().ring;
     if (!g || !r) return;
     const a = Math.atan2(y - g.cy, x - g.cx);
@@ -795,6 +892,7 @@ export class LessonPlayer extends HTMLElement {
     if (to !== this.state.knobs[g.knob]) this.setKnob(g.knob, to, 'input');
   }
   private letGoRing() {
+    if (this.orbit.drag) { this.orbit.drag = null; this.orbit.still = performance.now(); this.orbit.sway = this.orbit.yaw; this.orbit.phase = 0; return; }
     const g = this.ring;
     this.ring = null;
     if (g) { this.dragging.delete(g.knob); this.armHold(); }
@@ -846,7 +944,7 @@ export class LessonPlayer extends HTMLElement {
     for (const s of L.steps.slice(0, i)) if (s.goal && !this.state.passed.includes(s.id)) this.state.passed.push(s.id);
     this.credit(this.state, i);
     const from = this.index();
-    if (i !== from) { this.show(i, i > from ? 1 : -1, false); if (this.stage) this.moveTo(L.steps[i].at, true); }
+    if (i !== from) { this.show(i, i > from ? 1 : -1, false); if (this.stage) { if (this.explore) this.fly(L.steps[i].at); else this.moveTo(L.steps[i].at, true); } }
     for (const [n, v] of Object.entries(knobs)) { const j = L.knobs[n]?.stops.indexOf(v) ?? -1; if (j >= 0) this.setKnob(n, j, 'set'); }
     this.ui.nav(this.index(), this.state, this.reach());
     this.save();
@@ -878,11 +976,111 @@ export class LessonPlayer extends HTMLElement {
     return { t: this.t, target: this.target, state: this.state, stats: this.stats, sound: { ...this.sound.played, state: this.sound.state }, voice: { ...this.voice?.played, now: this.voice?.playing ?? null }, shown: { ...this.shown }, playing: [...this.playing.keys()], timeEvaluate: (n: number) => this.stage?.timeEvaluate(n) ?? -1, contextLost: () => this.stage?.renderer.renderer.getContext().isContextLost() ?? null };
   }
 
+  // ---- the atlas chrome: calls to action, the quote form's context, the turntable, the tour, the address
+
+  /** A button pressed: the atlas chrome opens its tour, its quote form or its spec sheet's; every press is an event. */
+  private cta(id: string, detail: Record<string, unknown> = {}) {
+    const atlas = this.ui?.atlas;
+    if (atlas) {
+      if (id === 'tour' && this.lesson?.tour?.length) this.tourStart();
+      else if (/^(quote|book|contact|schedule)/.test(id)) { this.tourStop(); atlas.quote(this.contextNow()); }
+      else if (/^spec/.test(id) && id !== 'spec-sheet') atlas.quote(this.contextNow(), 'spec');
+    }
+    this.emit('cta', { id, ...detail });
+  }
+  /** What is on screen, for a quote: the step's own context, the cargo chosen, the story followed. */
+  private contextNow(): Record<string, string> {
+    const L = this.lesson!, step = this.step(), ctx: Record<string, string> = { ...(step.context ?? {}) };
+    const cargo = L.knobs.cargo, ci = this.state.knobs.cargo ?? 0;
+    if (cargo && ci > 0) ctx.cargo = cargo.stops[ci];
+    const tr = step.track ? L.tracks?.[step.track] : undefined;
+    if (tr) { ctx.story = tr.label ?? tr.title; if (tr.route) ctx.lane = tr.route; }
+    return ctx;
+  }
+  /** The turntable eased to a preset angle (the nearer way round). */
+  private orbitTo(deg: number) {
+    const O = this.orbit;
+    let to = deg;
+    while (to - O.yaw > 180) to -= 360;
+    while (to - O.yaw < -180) to += 360;
+    O.ease = { from: O.yaw, to, start: performance.now() }; O.still = performance.now(); O.sway = to; O.phase = 0;
+    this.invalidate();
+  }
+  private tourStart() {
+    if (!this.lesson?.tour?.length || !this.ui?.atlas) return;
+    this.tourStop();
+    this.tourRun = { i: -1, t0: 0, el: 0, paused: false, timer: window.setInterval(() => this.tourTick(), 120), spotT: 0 };
+    this.tourNext();
+  }
+  private tourNext() {
+    const L = this.lesson!, T = L.tour!, tr = this.tourRun;
+    if (!tr) return;
+    tr.i++;
+    if (tr.i >= T.length) { this.tourStop(); return; }
+    const it = T[tr.i];
+    for (const [k, v] of Object.entries(it.set ?? {})) { const j = L.knobs[k]?.stops.indexOf(v) ?? -1; if (j >= 0) this.setKnob(k, j, 'set'); }
+    const i = L.steps.findIndex(s => s.id === it.step);
+    if (i >= 0 && i !== this.index()) this.go(i, false);
+    tr.t0 = performance.now(); tr.el = 0; tr.paused = false;
+    clearTimeout(tr.spotT);
+    if (it.spot) tr.spotT = window.setTimeout(() => this.ui?.atlas?.openSpot(it.spot!), 2600);
+    if (it.quote) this.ui?.atlas?.quote(this.contextNow());
+    this.emit('view', { tour: tr.i + 1, step: it.step });
+    this.tourDraw();
+  }
+  private tourTick() {
+    const tr = this.tourRun;
+    if (!tr || tr.paused) return;
+    if (performance.now() - tr.t0 >= this.lesson!.tour![tr.i].hold * 1000) this.tourNext(); else this.tourDraw();
+  }
+  private tourDraw() {
+    const tr = this.tourRun, T = this.lesson?.tour;
+    if (!tr || !T || tr.i < 0) return;
+    const it = T[tr.i], el = tr.paused ? tr.el : performance.now() - tr.t0;
+    this.ui?.atlas?.tourShow({ i: tr.i, n: T.length, title: it.title ?? this.lesson!.steps.find(s => s.id === it.step)?.title ?? '', paused: tr.paused, k: Math.min(1, el / (it.hold * 1000)) });
+  }
+  private tourCmd(cmd: 'pause' | 'resume' | 'stop') {
+    const tr = this.tourRun;
+    if (!tr) return;
+    if (cmd === 'stop') { this.tourStop(); return; }
+    if (cmd === 'pause' && !tr.paused) { tr.paused = true; tr.el = performance.now() - tr.t0; }
+    if (cmd === 'resume' && tr.paused) { tr.paused = false; tr.t0 = performance.now() - tr.el; }
+    this.tourDraw();
+  }
+  private tourStop() {
+    const tr = this.tourRun;
+    if (!tr) return;
+    clearInterval(tr.timer); clearTimeout(tr.spotT);
+    this.tourRun = null;
+    this.ui?.atlas?.tourShow(null);
+  }
+  /** Where the visitor is, in the address (url-state): the step, and each knob away from its start (a link a sales rep can send). */
+  private writeUrl() {
+    if (!this.hasAttribute('url-state') || !this.lesson || !this.explore || !this.state) return;
+    const q = new URLSearchParams(location.search);
+    q.set('step', this.state.step);
+    for (const [n, k] of Object.entries(this.lesson.knobs)) {
+      const i = this.state.knobs[n] ?? 0, d = Math.max(0, k.stops.indexOf(k.start ?? k.stops[0]));
+      if (i !== d) q.set(n, k.stops[i]); else q.delete(n);
+    }
+    try { history.replaceState(history.state, '', `${location.pathname}?${q}${location.hash}`); } catch { /* a sandboxed page */ }
+  }
+
   private dispose() {
     cancelAnimationFrame(this.queued); this.queued = 0;
-    clearTimeout(this.holdTimer); clearTimeout(this.findTimer);
+    clearTimeout(this.holdTimer); clearTimeout(this.findTimer); clearTimeout(this.later);
+    this.ui?.counters?.dispose();
+    this.tourStop(); this.ui?.atlas?.dispose();
     this.observers.forEach(o => o.disconnect()); this.observers = [];
     this.ui?.talk?.dispose(); this.voice?.dispose();
     this.stage?.dispose(); this.sound.dispose();
   }
+}
+
+/** A view turned round the upright line through a point (degrees: a turntable's): its eye and what it looks at both. */
+function turned(v: import('../mg/types.ts').View3D, p: [number, number, number], deg: number): import('../mg/types.ts').View3D {
+  const a = deg * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
+  const r = (x: number, z: number) => [p[0] + (x - p[0]) * c + (z - p[2]) * sn, p[2] - (x - p[0]) * sn + (z - p[2]) * c];
+  const [ex, ez] = r(v[0], v[2]), [tx, tz] = r(v[3], v[5]);
+  return [ex, v[1], ez, tx, v[4], tz, v[6], v[7]] as import('../mg/types.ts').View3D;
 }

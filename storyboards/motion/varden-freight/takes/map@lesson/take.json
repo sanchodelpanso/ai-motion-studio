@@ -1,0 +1,41 @@
+{
+ "$name": "map@lesson",
+ "scene": "map",
+ "length": 58.4,
+ "dim": "3d",
+ "span": ["map","hub-clt","hub-sav","fleet","ofc-newark","ofc-boston","ofc-baltimore","cs-coffee-1","cs-coffee-2","cs-coffee-3","cs-coffee-4","cs-coffee-5","cs-coffee-6","cs-pharma-1","cs-pharma-2","cs-pharma-3","cs-pharma-4","cs-pharma-5","cs-auto-1","cs-auto-2","cs-auto-3","cs-auto-4"],
+ "instances": [
+  {"id":"camera","type":"camera","about":"A perspective camera, north up: the coast, down to a building or a truck.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[-150,0,20,18,55,3420,20,0]}},
+  {"id":"network","type":"network","about":"The East Coast map, its routes and trucks, a case study's shipment.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"charlotte","type":"charlotte","about":"The Charlotte cross-dock, baked in Blender, on its plate over Charlotte.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"savannah","type":"savannah","about":"The Savannah port hub, baked in Blender, on its plate over Savannah.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"region","type":"region","about":"Toy-scale towers, the HQ, warehouses, cranes and ships round New York harbour.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"fleet","type":"fleet","about":"The fleet's studio: a turntable with the rigs (reefer cutaway, container chassis, car hauler).","at":{"x":0,"y":0,"z":0},"params":{}}
+ ],
+ "clips": {
+  "$scenes": [
+   {"scene":"map","at":0,"file":"clips/01-map.jsonl"},
+   {"scene":"hub-clt","at":1.6,"file":"clips/02-hub-clt.jsonl"},
+   {"scene":"hub-sav","at":2.8,"file":"clips/03-hub-sav.jsonl"},
+   {"scene":"fleet","at":4,"file":"clips/04-fleet.jsonl"},
+   {"scene":"ofc-newark","at":5.2,"file":"clips/05-ofc-newark.jsonl"},
+   {"scene":"ofc-boston","at":6.4,"file":"clips/06-ofc-boston.jsonl"},
+   {"scene":"ofc-baltimore","at":7.6,"file":"clips/07-ofc-baltimore.jsonl"},
+   {"scene":"cs-coffee-1","at":8.8,"file":"clips/08-cs-coffee-1.jsonl"},
+   {"scene":"cs-coffee-2","at":10,"file":"clips/09-cs-coffee-2.jsonl"},
+   {"scene":"cs-coffee-3","at":14.6,"file":"clips/10-cs-coffee-3.jsonl"},
+   {"scene":"cs-coffee-4","at":18.8,"file":"clips/11-cs-coffee-4.jsonl"},
+   {"scene":"cs-coffee-5","at":22.6,"file":"clips/12-cs-coffee-5.jsonl"},
+   {"scene":"cs-coffee-6","at":26.2,"file":"clips/13-cs-coffee-6.jsonl"},
+   {"scene":"cs-pharma-1","at":28.8,"file":"clips/14-cs-pharma-1.jsonl"},
+   {"scene":"cs-pharma-2","at":30,"file":"clips/15-cs-pharma-2.jsonl"},
+   {"scene":"cs-pharma-3","at":34.4,"file":"clips/16-cs-pharma-3.jsonl"},
+   {"scene":"cs-pharma-4","at":38.4,"file":"clips/17-cs-pharma-4.jsonl"},
+   {"scene":"cs-pharma-5","at":42.4,"file":"clips/18-cs-pharma-5.jsonl"},
+   {"scene":"cs-auto-1","at":46.6,"file":"clips/19-cs-auto-1.jsonl"},
+   {"scene":"cs-auto-2","at":47.8,"file":"clips/20-cs-auto-2.jsonl"},
+   {"scene":"cs-auto-3","at":51.2,"file":"clips/21-cs-auto-3.jsonl"},
+   {"scene":"cs-auto-4","at":55,"file":"clips/22-cs-auto-4.jsonl"}
+  ]
+ }
+}

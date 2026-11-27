@@ -1,0 +1,31 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"alabaster","version":"v1","dim":"3d"},
+ "components": {"$files":"parts/*/part.json","order":["network","charlotte","savannah","region","fleet"]},
+ "sequences": {"$files":"takes/*/take.json","order":["map@lesson"]},
+ "play": {
+  "map": "map@lesson",
+  "hub-clt": "map@lesson",
+  "hub-sav": "map@lesson",
+  "fleet": "map@lesson",
+  "ofc-newark": "map@lesson",
+  "ofc-boston": "map@lesson",
+  "ofc-baltimore": "map@lesson",
+  "cs-coffee-1": "map@lesson",
+  "cs-coffee-2": "map@lesson",
+  "cs-coffee-3": "map@lesson",
+  "cs-coffee-4": "map@lesson",
+  "cs-coffee-5": "map@lesson",
+  "cs-coffee-6": "map@lesson",
+  "cs-pharma-1": "map@lesson",
+  "cs-pharma-2": "map@lesson",
+  "cs-pharma-3": "map@lesson",
+  "cs-pharma-4": "map@lesson",
+  "cs-pharma-5": "map@lesson",
+  "cs-auto-1": "map@lesson",
+  "cs-auto-2": "map@lesson",
+  "cs-auto-3": "map@lesson",
+  "cs-auto-4": "map@lesson"
+ }
+}

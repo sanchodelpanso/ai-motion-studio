@@ -18,6 +18,8 @@ export interface StoryboardSummary {
   updated?: number; duration?: number; kicker?: string;
   /** The key of its preview picture (src/storyboard/board-preview.ts), when it has one to draw. */
   preview?: string;
+  /** 'lesson': an interactive piece (a lesson, an explorable demo) played in the browser, not a video. */
+  kind?: 'lesson';
 }
 
 export function storyboardPath(name: string) {
@@ -55,7 +57,7 @@ export async function listStoryboards(): Promise<StoryboardSummary[]> {
       } catch { /* A board too old to have one shows without. */ }
       return {
         name, title: String(doc.title ?? name), scenes: doc.scenes?.length ?? 0, shots: doc.scenes?.filter(s => s.shot?.blender?.takes?.length).length ?? 0,
-        updated: info.mtimeMs, ...(typeof doc.duration === 'number' && { duration: doc.duration }), ...(typeof doc.kicker === 'string' && doc.kicker && { kicker: doc.kicker }), ...(preview && { preview }),
+        updated: info.mtimeMs, ...(typeof doc.duration === 'number' && { duration: doc.duration }), ...(typeof doc.kicker === 'string' && doc.kicker && { kicker: doc.kicker }), ...(preview && { preview }), ...(doc.kind === 'lesson' && { kind: 'lesson' as const }),
       };
     } catch (e) { return { name, title: name, scenes: 0, shots: 0, error: (e as Error).message }; }
   }));

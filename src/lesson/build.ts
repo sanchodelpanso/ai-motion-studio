@@ -6,7 +6,8 @@ import { KIT_DEFS } from '../mg/kit.ts';
 import { solveTiming } from '../mg/time.ts';
 import { channelOf, validate } from '../mg/validate.ts';
 import type { ComponentDef, Sequence } from '../mg/types.ts';
-import type { Knob, Lesson, Line, Move, Pin, Step } from './types.ts';
+import type { Counter, Knob, Lesson, Line, Move, Pin, Step, Track } from './types.ts';
+import { frameFor, isViewport, VIEWPORT_MAX, VIEWPORT_MIN } from './size.ts';
 
 /** The player's view of the stage, in frame px, when the lesson does not say otherwise. */
 export const LESSON_FRAME: [number, number] = [912, 492];
@@ -29,10 +30,27 @@ export interface LessonFile {
   /** The interface's design tokens (Lesson.theme). */
   theme?: Record<string, string>;
   /** How the lesson is framed and the time its story runs to (Lesson.chrome, Lesson.deadline); an editorial one's own things. */
-  chrome?: 'card' | 'immersive' | 'editorial' | 'camera';
+  chrome?: 'card' | 'immersive' | 'editorial' | 'atlas' | 'camera';
+  /** The card's size, [width, height] in CSS px (Lesson.viewport): its chrome's own when left out. */
+  viewport?: [number, number];
   camera?: Lesson['camera'];
   deadline?: { label: string; at: string };
   editorial?: Lesson['editorial'];
+  /** An explore lesson (Lesson.mode): its home step, its ambient moves, counters and journeys. */
+  mode?: 'explore';
+  home?: string;
+  brand?: string;
+  nav?: { label: string; go?: string; match?: string }[];
+  actions?: { label: string; id: string; tone?: 'dark' | 'outline' }[];
+  sound?: 'off';
+  ambient?: string[];
+  counters?: Counter[];
+  tracks?: Record<string, Track>;
+  /** The atlas chrome's guided tour and quote form (Lesson.tour, Lesson.quote). */
+  tour?: Lesson['tour'];
+  quote?: Lesson['quote'];
+  /** The Export workspace's settings, as last used (tools/lesson-export.ts): the player never reads them. */
+  export?: Record<string, unknown>;
   steps: (Omit<Step, 'at' | 'title'> & {
     /** Its scene's title too (the scene's own when left out). */
     title?: string;
@@ -102,7 +120,17 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     if (!Array.isArray(m.keys) || !m.keys.length || m.keys.some(k => !Array.isArray(k) || typeof k[0] !== 'number' || typeof k[1] !== 'number')) problems.push(`Move "${name}" needs keys: [[seconds, value], …].`);
     for (const d of m.drives ?? []) { if (knobbed.has(d)) problems.push(`Move "${name}" drives ${d}, which a knob drives: give the move a channel of its own that the part adds.`); else drives(`Move "${name}"`, d); }
   }
-  for (const [id, p] of Object.entries(pins)) if (!node(p.on)) problems.push(`Pin "${id}" is on "${p.on}", which the take has no node of.`);
+  for (const [id, p] of Object.entries(pins)) {
+    if (!node(p.on)) problems.push(`Pin "${id}" is on "${p.on}", which the take has no node of.`);
+    if (p.card?.button && !file.steps.some(x => x.id === p.card!.button!.go)) problems.push(`Pin "${id}"'s button opens step "${p.card.button.go}", which there is none of.`);
+  }
+  for (const m of file.ambient ?? []) if (!moves[m]) problems.push(`The ambient move "${m}" is not one of lesson.json's moves.`);
+  for (const t of file.nav ?? []) if (t.go && !file.steps.some(x => x.id === t.go)) problems.push(`The top bar's tab "${t.label}" opens step "${t.go}", which there is none of.`);
+  for (const c of file.counters ?? []) for (const k of c.knobs ?? []) if (!knobs[k]) problems.push(`The counter "${c.label}" reads the knob "${k}", and there is none of that name.`);
+  for (const [id, tr] of Object.entries(file.tracks ?? {})) for (const st of tr.stops ?? []) if (!file.steps.some(x => x.id === st.step)) problems.push(`The journey "${id}" stops at step "${st.step}", which there is none of.`);
+  if (file.home && !file.steps.some(x => x.id === file.home)) problems.push(`lesson.json's home is step "${file.home}", which there is none of.`);
+  for (const t of file.tour ?? []) if (!file.steps.some(x => x.id === t.step)) problems.push(`The guided tour goes to step "${t.step}", which there is none of.`);
+  for (const [id, p] of Object.entries(file.pins ?? {})) if (p.go && !file.steps.some(x => x.id === p.go)) problems.push(`The pin "${id}" opens step "${p.go}", which there is none of.`);
 
   // the take's clock starts where its first scene does; each step rests where its scene ends
   const span = seq.span ?? [seq.scene], first = a.scenes.find(s => s.id === span[0]), t0 = first?.start ?? 0;
@@ -150,7 +178,7 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     // an editorial step's lines: the agent's, the learner's model ones, an announcement
     const ed = s.ed, edLines = ed ? [...(ed.say ?? []), ed.reply, ed.brisk, ed.ok, ed.under, ...(ed.items ?? []).map(i => typeof i.ask === 'string' ? { audio: i.ask } : i.ask), ...(ed.things ?? []).map(t => t.say), ...(ed.replies ?? []).map(r => r.react)].filter((l): l is { audio: string } => !!l?.audio).map(l => l.audio).concat([ed.audio, ed.phrase, ...(ed.items ?? []).map(i => i.word), ...(ed.sentences ?? []).map(b => b.audio)].filter((x): x is string => !!x)) : [];
     if (file.chrome === 'editorial' && !ed) problems.push(`${where} has no editorial layout (ed): an editorial lesson's steps each need one.`);
-    for (const id of [...edLines, ...lines.map(l => l.audio), ...lines.flatMap(l => (l.choose ?? []).flatMap(o => [o.audio, ...(o.reply ? [o.reply] : [])])), ...(s.phrases ?? []).map(p => p.audio), ...(s.speak ? [s.speak.audio] : []), ...(g?.kind === 'find' ? g.items.map(i => i.audio).filter((a): a is string => !!a) : [])]) if (!audio[id]) problems.push(`${where} says the line "${id}", and lesson.json's audio has none of that name.`);
+    for (const id of [...edLines, ...lines.map(l => l.audio),...lines.flatMap(l => (l.choose ?? []).flatMap(o => [o.audio, ...(o.reply ? [o.reply] : [])])), ...(s.phrases ?? []).map(p => p.audio), ...(s.speak ? [s.speak.audio] : []), ...(g?.kind === 'find' ? g.items.map(i => i.audio).filter((a): a is string => !!a) : [])]) if (!audio[id]) problems.push(`${where} says the line "${id}", and lesson.json's audio has none of that name.`);
     for (const l of lines) if (l.move && !moves[l.move]) problems.push(`${where}'s line "${l.audio}" plays the move "${l.move}", and there is none of that name.`);
     if (s.speaker && !node(s.speaker.on)) problems.push(`${where}'s speech points at "${s.speaker.on}", which the take has no node of.`);
     if (s.taps) { if (!node(s.taps.on)) problems.push(`${where}'s taps are on "${s.taps.on}", which the take has no node of.`); for (const [piece, m] of Object.entries(s.taps.map)) if (!knobs[m.knob]) problems.push(`${where}: a tap on "${piece}" turns the knob "${m.knob}", and there is none of that name.`); else if (m.to !== undefined && !knobs[m.knob].stops.includes(m.to)) problems.push(`${where}: a tap on "${piece}" sets ${m.knob} to "${m.to}", which is not one of its stops.`); }
@@ -168,10 +196,12 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     for (const id of [s.ring?.on, s.hover?.on, ...(s.viewfinder?.reticles ?? []).map(r => r.on)]) if (id && !node(id)) problems.push(`${where} points at "${id}", which the take has no node of.`);
     for (const m of [...(s.enter ?? []), ...(s.onPass ?? []), ...(s.idle ? [s.idle] : []), ...(s.hover ? [s.hover.move] : [])]) if (!moves[m]) problems.push(`${where} plays the move "${m}", and there is none of that name.`);
     for (const v of s.views ?? []) if (!file.steps.some(x => x.id === v.step)) problems.push(`${where}'s view "${v.label}" is step "${v.step}", which there is none of.`);
+    if (s.track && !file.tracks?.[s.track]) problems.push(`${where} is a stop of the journey "${s.track}", which lesson.json's tracks have none of.`);
     if (s.secondary && !file.steps.some(x => x.id === s.secondary!.go)) problems.push(`${where}'s button "${s.secondary.label}" opens step "${s.secondary.go}", which there is none of.`);
     steps.push({ ...s, title: s.title ?? scene?.title ?? s.id, at: s.at ?? (scene ? r3(scene.end - t0) : 0) } as Step);
   });
   if (!steps.length) problems.push('lesson.json has no steps.');
+  if (file.viewport !== undefined && !isViewport(file.viewport)) problems.push(`lesson.json's viewport is [width, height] in whole px, from ${VIEWPORT_MIN.join(' × ')} to ${VIEWPORT_MAX.join(' × ')}: the chrome's own size is used.`);
   const order = steps.map(s => a.scenes.findIndex(x => x.id === s.id)).filter(k => k >= 0);
   if (order.some((k, i) => i && k < order[i - 1])) problems.push('The steps are not in the order of their scenes on the board.');
   for (const s of a.scenes) if (span.includes(s.id) && !file.steps.some(x => x.id === s.id)) problems.push(`The scene "${s.id}" has no step in lesson.json.`);
@@ -180,10 +210,12 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
   const stageDefs = Object.fromEntries(Object.entries(a.defs).filter(([t]) => used.has(t)));
   const lesson: Lesson = {
     id: a.id, title: a.title, root: a.root,
-    // an immersive lesson's picture fills the whole 960 × 600 card
-    stage: { module: a.module, frame: file.chrome === 'immersive' ? [960, 600] : file.chrome === 'editorial' ? [960, 472] : LESSON_FRAME, scene: { seq, defs: stageDefs } },
+    // the picture's frame: its place on the card (size.ts), the whole card for an immersive lesson
+    stage: { module: a.module, frame: frameFor(file), scene: { seq, defs: stageDefs } },
+    ...(isViewport(file.viewport) && { viewport: file.viewport }),
     ...(file.assets && { assets: file.assets }),
     knobs, pins, ...(file.moves && { moves: file.moves }), ...(file.audio && { audio: file.audio }), ...(file.theme && { theme: file.theme }),
+    ...(file.mode && { mode: file.mode }), ...(file.home && { home: file.home }), ...(file.brand && { brand: file.brand }), ...(file.nav && { nav: file.nav }), ...(file.actions && { actions: file.actions }), ...(file.sound && { sound: file.sound }), ...(file.ambient && { ambient: file.ambient }), ...(file.counters && { counters: file.counters }), ...(file.tracks && { tracks: file.tracks }), ...(file.tour && { tour: file.tour }), ...(file.quote && { quote: file.quote }),
     ...(file.chrome && { chrome: file.chrome }), ...(file.camera && { camera: file.camera }), ...(file.deadline && { deadline: file.deadline }), ...(file.editorial && { editorial: file.editorial }),
     steps,
   };

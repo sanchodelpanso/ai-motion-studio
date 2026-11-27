@@ -41,14 +41,18 @@ export function accessOf(req: Pick<IncomingMessage, 'headers'> & { socket?: { re
 
 /**
  * What a guest of storyboard `board` may ask for: the review page, the page code it runs (the source and packages,
- * Vite's client, and the dependency cache under `cacheDir`), the board's voice-over, sound and asset pictures, and the
- * share API. Nothing else, whatever the method.
+ * Vite's client, and the dependency cache under `cacheDir`), the board's voice-over, sound and asset pictures, the
+ * share API, and for a lesson board its lesson, stage and live conversation. Nothing else, whatever the method.
  */
 export function guestMay(method: string, url: string, board: string, cacheDir = ''): boolean {
   let pathname: string;
   try { pathname = decodeURIComponent(new URL(url, 'http://studio').pathname); } catch { return false; }
   if (/\.\.|\\|\0/.test(pathname)) return false;
   if (pathname.startsWith('/api/share/')) return method === 'GET' || method === 'POST';
+  // a lesson board's lesson as its player reads it, and its live conversation's lines (Claude at low effort, limited
+  // per board in the API: a reviewer tries the lesson as a learner would)
+  const lesson = /^\/api\/storyboards\/([^/]+)\/lesson(\/stage\.js|\/talk)?$/.exec(pathname);
+  if (lesson && lesson[1] === board) return lesson[2] === '/talk' ? method === 'POST' : method === 'GET' || method === 'HEAD';
   if (method !== 'GET' && method !== 'HEAD') return false;
   if (pathname === '/review.html' || pathname === '/favicon.svg') return true;
   if (/^\/(?:src|node_modules)\//.test(pathname) || /^\/@(?:vite\/|react-refresh$|id\/)/.test(pathname)) return true;

@@ -8,6 +8,7 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -49,6 +50,8 @@ const LINES = { LineMaterial, LineSegments2, LineSegmentsGeometry };
  * between worlds). Drawing for a picture waits for them (modelsReady); players draw again when one lands.
  */
 const gltf = new GLTFLoader(), images = new THREE.TextureLoader(), hdrs = new HDRLoader();
+// files packed with meshopt (EXT_meshopt_compression: Blender's exporter writes it, a decoder with no files of its own)
+gltf.setMeshoptDecoder(MeshoptDecoder);
 const modelFiles = new Map<string, Promise<THREE.Object3D>>(), textureFiles = new Map<string, Promise<THREE.Texture>>();
 const loading = new Set<Promise<void>>();
 const landed = new Set<() => void>();
@@ -250,6 +253,9 @@ export class Renderer3D {
     if (ortho > 0) {
       const o = this.orthographic;
       o.top = ortho / 2; o.bottom = -ortho / 2; o.left = -ortho * aspect / 2; o.right = ortho * aspect / 2;
+      // what it sees in depth grows with what it shows: a whole coast seen at 30° lies deeper than 4,000 behind and
+      // 8,000 in front of the eye, and was cut off along a straight line across the picture (the logistics map)
+      o.near = -Math.max(4000, ortho * 2.2); o.far = Math.max(8000, ortho * 2.6);
       this.camera = o;
     } else {
       this.perspective.fov = v[6]; this.perspective.aspect = aspect;

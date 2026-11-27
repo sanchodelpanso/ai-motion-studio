@@ -1,0 +1,9 @@
+{
+ "$name": "region",
+ "about": "Toy-scale buildings round New York harbour for the Offices tier: glass towers, the HQ, warehouses, port cranes, ships. Anchors: hq, boston, baltimore.",
+ "size": [2600,2000],
+ "params": {},
+ "channels": {"show":{"kind":"progress","default":1,"about":"Shown (1) in the Offices views, hidden (0) elsewhere"}},
+ "code": {"file":"parts/region/region.js"},
+ "made": {"by":"hand","at":1795722740910}
+}
