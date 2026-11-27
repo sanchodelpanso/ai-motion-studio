@@ -1,0 +1,16 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {
+  "library": "porcelain-iso",
+  "version": "v1",
+  "dim": "3d",
+  "system": {"id":"studio","theme":"vibelens","fonts":["mona"]}
+ },
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["phone","gate","gauge","shield","server","balancer","postgres","glasscube","bucket","token","track","queue","gpu","redis","cdn","embed","vectordb","cluster","scaleset","status","laptop","container","k8s","cloud","pipeline","panel","pill","mug","label","title","crowd","path","paper","search","uicard","tiles"]
+ },
+ "sequences": {"$files":"takes/*/take.json","order":["objects@sheet"]},
+ "play": {}
+}

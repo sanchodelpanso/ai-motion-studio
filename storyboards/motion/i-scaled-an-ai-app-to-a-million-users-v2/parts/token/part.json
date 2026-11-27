@@ -1,0 +1,23 @@
+{
+ "$name": "token",
+ "about": "Traffic tokens (sheet 01): kind request (a flat teal tile printed request), bot (a coral cube printed bot), bead (a small ball, color). glow lights it, blocked turns a request coral, pop bounces it in.",
+ "size": [66,40],
+ "params": {
+  "kind": {"kind":"choice","default":"request","about":"request | bot | bead"},
+  "text": {"kind":"text","default":"","about":"what is printed on it (request / bot)"},
+  "color": {"kind":"text","default":"","about":"its colour (bead, request)"},
+  "size": {"kind":"number","default":0,"about":"a bot's side or a bead's radius mm"}
+ },
+ "channels": {
+  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"},
+  "blocked": {"kind":"number","default":0,"about":"turned coral, 0 → 1"},
+  "pop": {"kind":"number","default":1,"about":"bounced in, 0 → 1"}
+ },
+ "poses": {
+  "request": {"about":"a request","params":{"kind":"request"}},
+  "bot": {"about":"a bot","params":{"kind":"bot"}},
+  "bead": {"about":"a bead","params":{"kind":"bead"}}
+ },
+ "code": {"file":"parts/token/token.js"},
+ "made": {"by":"hand","at":1795777487899}
+}

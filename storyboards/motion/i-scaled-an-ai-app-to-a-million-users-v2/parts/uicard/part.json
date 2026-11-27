@@ -1,0 +1,18 @@
+{
+ "$name": "uicard",
+ "about": "A screen as a card (the roadmap picture's LOGIN PAGE): a porcelain card lying on the paper, its title printed (title), a teal button raised on it (button). in pops it up, press pushes the button, glow lights it.",
+ "size": [140,104],
+ "params": {
+  "title": {"kind":"text","default":"LOGIN PAGE","about":"its title"},
+  "button": {"kind":"text","default":"SUBMIT","about":"its button"},
+  "w": {"kind":"number","default":140,"about":"width mm"},
+  "d": {"kind":"number","default":104,"about":"depth mm"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"it pops up, 0 → 1"},
+  "press": {"kind":"number","default":0,"about":"the button pressed, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"}
+ },
+ "code": {"file":"parts/uicard/uicard.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

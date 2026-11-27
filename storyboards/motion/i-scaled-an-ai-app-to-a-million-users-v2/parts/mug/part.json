@@ -1,0 +1,12 @@
+{
+ "$name": "mug",
+ "about": "A coffee mug (sheet 03's story props): porcelain, coffee in it, handle to the right. steam rises (loops), full how much is left.",
+ "size": [80,62],
+ "params": {},
+ "channels": {
+  "steam": {"kind":"number","default":0,"about":"wisps rising (loops)"},
+  "full": {"kind":"number","default":1,"about":"coffee left, 0 → 1"}
+ },
+ "code": {"file":"parts/mug/mug.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

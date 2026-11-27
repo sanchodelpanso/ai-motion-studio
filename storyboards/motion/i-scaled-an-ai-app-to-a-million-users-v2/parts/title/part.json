@@ -1,0 +1,14 @@
+{
+ "$name": "title",
+ "about": "A title card (the scenes' header; the sheets' title): a pale card with a thin dark rim, its title in bold capitals (title) and a line under it (sub). Stands facing +z; tilt leans it back to face a camera looking down. in brings it.",
+ "size": [320,70],
+ "params": {
+  "title": {"kind":"text","default":"THE EXPERIMENT","about":"its title"},
+  "sub": {"kind":"text","default":"Weekend project to 1M users","about":"the line under it"},
+  "px": {"kind":"number","default":22,"about":"title capital height mm"},
+  "tilt": {"kind":"number","default":0,"about":"leaning back, degrees"}
+ },
+ "channels": {"in":{"kind":"number","default":1,"about":"it comes in, 0 → 1"}},
+ "code": {"file":"parts/title/title.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

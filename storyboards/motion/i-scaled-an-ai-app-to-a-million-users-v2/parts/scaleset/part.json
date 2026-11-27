@@ -1,0 +1,15 @@
+{
+ "$name": "scaleset",
+ "about": "Horizontal Scale (sheet 02): rounded porcelain cubes in a row running level across the picture, a gear on each front face and its number (1 … n) on its right face. count brings them in one by one, busy lights them.",
+ "size": [300,62],
+ "params": {
+  "n": {"kind":"number","default":4,"about":"how many copies"},
+  "size": {"kind":"number","default":62,"about":"a cube's side mm"}
+ },
+ "channels": {
+  "count": {"kind":"number","default":4,"about":"copies up, 0 → n"},
+  "busy": {"kind":"number","default":0,"about":"all at work, 0 → 1"}
+ },
+ "code": {"file":"parts/scaleset/scaleset.js"},
+ "made": {"by":"hand","at":1795778119988}
+}

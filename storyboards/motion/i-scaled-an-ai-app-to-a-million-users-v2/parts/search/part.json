@@ -1,0 +1,16 @@
+{
+ "$name": "search",
+ "about": "The search bar (the roadmap picture): a long porcelain pill lying on the paper, a magnifier and the query in quotes (query). type types it in, caret shows the caret.",
+ "size": [520,54],
+ "params": {
+  "query": {"kind":"text","default":"how to learn backend development","about":"what is searched"},
+  "px": {"kind":"number","default":15,"about":"capital height mm"},
+  "w": {"kind":"number","default":0,"about":"width mm (0: fits the query)"}
+ },
+ "channels": {
+  "type": {"kind":"number","default":1,"about":"typed, 0 → 1"},
+  "caret": {"kind":"number","default":0,"about":"the caret, 0 / 1"}
+ },
+ "code": {"file":"parts/search/search.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

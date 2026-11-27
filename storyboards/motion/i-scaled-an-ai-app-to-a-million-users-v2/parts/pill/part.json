@@ -1,0 +1,18 @@
+{
+ "$name": "pill",
+ "about": "A pill (sheet 03's Chapter pill; PART 1 OF 3; 10 → 1,000,000 USERS): a porcelain capsule lying on the paper, coloured (teal), its words along it (text). in brings it up, glow lights it.",
+ "size": [160,40],
+ "params": {
+  "text": {"kind":"text","default":"Chapter","about":"its words"},
+  "color": {"kind":"text","default":"","about":"its colour (teal)"},
+  "px": {"kind":"number","default":13,"about":"capital height mm"},
+  "face": {"kind":"text","default":"code","about":"code | strong | label"},
+  "ink": {"kind":"text","default":"","about":"its words' colour"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"it comes up, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"}
+ },
+ "code": {"file":"parts/pill/pill.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

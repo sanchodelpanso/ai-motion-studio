@@ -1,0 +1,16 @@
+{
+ "$name": "queue",
+ "about": "Message Queue (sheet 02): a long porcelain tray, a row of cards standing in it, coral and teal by turns. count how many stand in it, shift lifts the front one out and closes the rest up, lit glows one.",
+ "size": [180,70],
+ "params": {
+  "n": {"kind":"number","default":11,"about":"how many cards"},
+  "colors": {"kind":"list","default":["#e39279","#6f948f"],"about":"the cards' colours, by turns"}
+ },
+ "channels": {
+  "count": {"kind":"number","default":11,"about":"cards in it, 0 → n"},
+  "shift": {"kind":"number","default":0,"about":"the front card leaves, 0 → 1"},
+  "lit": {"kind":"number","default":0,"about":"the card glowing, 0 none → n"}
+ },
+ "code": {"file":"parts/queue/queue.js"},
+ "made": {"by":"hand","at":1795778119988}
+}

@@ -94,3 +94,33 @@ DS.text = (c, text, x, y, px, o) => {
   return w;
 };
 DS.fonts = () => Object.fromEntries(Object.entries(FONTS).map(([id, f]) => [id, f.name]));
+// DS.shapes(text, px, o): the same words as THREE.Shape outlines in their own plane (x right, y up, the baseline at
+// y = 0), capitals px tall, laid out as DS.text lays them (o.align, o.track, o.face, o.font, o.caps): raised or cut
+// lettering (2026-11-27, the porcelain-iso look's emboss()). The glyphs' paths are M L H V Q Z, in font units, y up.
+function __glyphShapePath(d, ox, sk) {
+  const sp = new THREE.ShapePath(), tk = d.match(/[MLHVQZ]|-?\d*\.?\d+(?:e-?\d+)?/g) || [];
+  let i = 0, cmd = 'M', x = 0, y = 0; const num = () => parseFloat(tk[i++]);
+  while (i < tk.length) {
+    if (/^[MLHVQZ]$/.test(tk[i])) { cmd = tk[i++]; if (cmd === 'Z') continue; }
+    if (cmd === 'M') { x = num(); y = num(); sp.moveTo(ox + x * sk, y * sk); cmd = 'L'; }
+    else if (cmd === 'L') { x = num(); y = num(); sp.lineTo(ox + x * sk, y * sk); }
+    else if (cmd === 'H') { x = num(); sp.lineTo(ox + x * sk, y * sk); }
+    else if (cmd === 'V') { y = num(); sp.lineTo(ox + x * sk, y * sk); }
+    else if (cmd === 'Q') { const cx = num(), cy = num(); x = num(); y = num(); sp.quadraticCurveTo(ox + cx * sk, cy * sk, ox + x * sk, y * sk); }
+    else i++;
+  }
+  return sp;
+}
+DS.shapes = (text, px, o) => {
+  const q = o || {}, face = q.face ?? 'label', F0 = __face(q.font, face), s = px / F0.cap, str = String(q.caps ? String(text ?? '').toUpperCase() : text ?? '');
+  const w = DS.textWidth(str, px, { ...q, caps: false }), track = (q.track ?? T.type.track[face] ?? 0) * px;
+  let cx = -(q.align === 'center' ? w / 2 : q.align === 'right' ? w : 0), prev = '';
+  const out = [];
+  for (const ch of str) {
+    const [F, g] = __glyph(q.font, face, ch);
+    if (prev) cx += (F0.k[prev + ch] || 0) * s + track;
+    if (g && g[1]) out.push(...__glyphShapePath(g[1], cx, px / F.cap).toShapes(q.ccw ?? false));
+    cx += (g ? g[0] * (px / F.cap) : F0.upm * .3 * s); prev = ch;
+  }
+  return out;
+};

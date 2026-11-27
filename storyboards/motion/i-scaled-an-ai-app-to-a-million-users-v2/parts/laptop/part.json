@@ -1,0 +1,21 @@
+{
+ "$name": "laptop",
+ "about": "Dev laptop (sheet 03): a porcelain laptop, lid open, its screen a colour with its system on it: os mac (grey, macOS), win (teal, Win), linux (coral, Linux). open opens the lid, ok puts a tick on the screen, bad a cross.",
+ "size": [128,88],
+ "params": {
+  "os": {"kind":"choice","default":"mac","about":"mac | win | linux"},
+  "label": {"kind":"text","default":"","about":"another name on the screen"}
+ },
+ "channels": {
+  "open": {"kind":"number","default":1,"about":"the lid open, 0 → 1"},
+  "ok": {"kind":"number","default":0,"about":"a tick on the screen, 0 → 1"},
+  "bad": {"kind":"number","default":0,"about":"a cross on the screen, 0 → 1"}
+ },
+ "poses": {
+  "mac": {"about":"macOS","params":{"os":"mac"}},
+  "win": {"about":"Windows","params":{"os":"win"}},
+  "linux": {"about":"Linux","params":{"os":"linux"}}
+ },
+ "code": {"file":"parts/laptop/laptop.js"},
+ "made": {"by":"hand","at":1795778119988}
+}

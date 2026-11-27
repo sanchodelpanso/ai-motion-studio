@@ -1,0 +1,12 @@
+{
+ "$name": "container",
+ "about": "Docker Image (sheet 03): a porcelain shipping container, long along z, ribbed sides and roof, corner posts, two teal doors on its front end (+z), the whale on its right side (+x). open swings the doors, glow lights it.",
+ "size": [108,230],
+ "params": {"L":{"kind":"number","default":230,"about":"length mm"}},
+ "channels": {
+  "open": {"kind":"number","default":0,"about":"the doors open, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"lit from inside, 0 → 1"}
+ },
+ "code": {"file":"parts/container/container.js"},
+ "made": {"by":"hand","at":1795778119988}
+}

@@ -1,0 +1,13 @@
+{
+ "$name": "embed",
+ "about": "Embedding Model (sheet 02): a frosted glass prism standing, a picture card leaning at its left and a column of 0s and 1s in brackets at its right. in slides the card into the glass, out brings the numbers, glow lights the glass.",
+ "size": [260,160],
+ "params": {"size":{"kind":"number","default":150,"about":"its size mm"}},
+ "channels": {
+  "in": {"kind":"number","default":0,"about":"the card into the glass, 0 → 1"},
+  "out": {"kind":"number","default":1,"about":"the numbers out, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"the glass lit, 0 → 1"}
+ },
+ "code": {"file":"parts/embed/embed.js"},
+ "made": {"by":"hand","at":1795778119988}
+}

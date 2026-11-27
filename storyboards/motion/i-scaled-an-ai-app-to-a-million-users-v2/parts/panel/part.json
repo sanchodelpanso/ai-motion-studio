@@ -1,0 +1,21 @@
+{
+ "$name": "panel",
+ "about": "Metrics / Logs / Traces slab (sheet 03): a porcelain slab with a screen sunk in its top, its name on the back rim. kind metrics (a line chart coral then teal), logs (log lines, a coral and a teal row), traces (a span bar). draw runs the chart or bar out, scroll runs the logs, alert flashes coral.",
+ "size": [230,160],
+ "params": {
+  "kind": {"kind":"choice","default":"metrics","about":"metrics | logs | traces"},
+  "title": {"kind":"text","default":"","about":"its name (default: its kind)"}
+ },
+ "channels": {
+  "draw": {"kind":"number","default":1,"about":"the chart or bar runs out, 0 → 1"},
+  "scroll": {"kind":"number","default":0,"about":"the logs run up, 0 → 1"},
+  "alert": {"kind":"number","default":0,"about":"a coral flash, 0 → 1"}
+ },
+ "poses": {
+  "metrics": {"about":"Metrics","params":{"kind":"metrics"}},
+  "logs": {"about":"Logs","params":{"kind":"logs"}},
+  "traces": {"about":"Traces","params":{"kind":"traces"}}
+ },
+ "code": {"file":"parts/panel/panel.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

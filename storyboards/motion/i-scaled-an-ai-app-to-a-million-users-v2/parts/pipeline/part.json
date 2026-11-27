@@ -1,0 +1,13 @@
+{
+ "$name": "pipeline",
+ "about": "CI/CD Pipeline (sheet 03): a rail running back to the right, coral then teal, stages printed along it (Build · Test · Canary), a check tile over each, a coral diamond sign with a git branch at its start. run passes the stages, fail breaks one (coral, a cross), sign lights the sign.",
+ "size": [100,340],
+ "params": {"stages":{"kind":"list","default":["Build","Test","Canary"],"about":"the stages"}},
+ "channels": {
+  "run": {"kind":"number","default":3,"about":"stages passed, 0 → n"},
+  "fail": {"kind":"number","default":0,"about":"the stage that breaks, 0 none → n"},
+  "sign": {"kind":"number","default":0,"about":"the sign lit, 0 → 1"}
+ },
+ "code": {"file":"parts/pipeline/pipeline.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

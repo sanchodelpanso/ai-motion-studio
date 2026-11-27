@@ -1,0 +1,17 @@
+{
+ "$name": "shield",
+ "about": "The 429 shield (sheet 01, the rate limiter; the rate-limit picture): a coral shield standing, face to +z, lit from inside, \"429\" cut in it. in brings it up, glow its light and halo, hit a flash as something bounces off.",
+ "size": [120,150],
+ "params": {
+  "text": {"kind":"text","default":"429","about":"what is cut in it"},
+  "w": {"kind":"number","default":120,"about":"width mm"},
+  "h": {"kind":"number","default":150,"about":"height mm"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"it comes up, 0 → 1"},
+  "glow": {"kind":"number","default":1,"about":"its light, 0 → 1"},
+  "hit": {"kind":"number","default":0,"about":"a flash, 0 → 1"}
+ },
+ "code": {"file":"parts/shield/shield.js"},
+ "made": {"by":"hand","at":1795777487899}
+}

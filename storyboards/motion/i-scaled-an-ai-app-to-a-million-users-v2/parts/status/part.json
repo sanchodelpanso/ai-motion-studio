@@ -1,0 +1,22 @@
+{
+ "$name": "status",
+ "about": "Status marker (sheet 02; the HUD props): a round counter, kind ok (teal, a tick), warn (mustard, !), fail (coral, a cross), alert (small coral, !). in pops it up, flip turns it over, glow lights it.",
+ "size": [64,64],
+ "params": {
+  "kind": {"kind":"choice","default":"ok","about":"ok | warn | fail | alert"},
+  "r": {"kind":"number","default":0,"about":"radius mm (0: its kind's)"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"it pops up, 0 → 1"},
+  "flip": {"kind":"number","default":1,"about":"turned face up, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"}
+ },
+ "poses": {
+  "ok": {"about":"healthy","params":{"kind":"ok"}},
+  "warn": {"about":"a warning","params":{"kind":"warn"}},
+  "fail": {"about":"a failure","params":{"kind":"fail"}},
+  "alert": {"about":"a small alert","params":{"kind":"alert"}}
+ },
+ "code": {"file":"parts/status/status.js"},
+ "made": {"by":"hand","at":1795778119988}
+}

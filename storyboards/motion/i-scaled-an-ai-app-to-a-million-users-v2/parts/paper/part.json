@@ -1,0 +1,16 @@
+{
+ "$name": "paper",
+ "about": "A paper card lying on the paper (the experiment's DEFINITIONS, struck out): its word in mono capitals (text), a coral marker stroke across it. strike draws the stroke, in drops it in, fade fades it.",
+ "size": [200,60],
+ "params": {
+  "text": {"kind":"text","default":"DEFINITIONS","about":"its word"},
+  "px": {"kind":"number","default":12,"about":"capital height mm"}
+ },
+ "channels": {
+  "strike": {"kind":"number","default":1,"about":"the stroke drawn, 0 → 1"},
+  "in": {"kind":"number","default":1,"about":"dropped in, 0 → 1"},
+  "fade": {"kind":"number","default":0,"about":"faded, 0 → 1"}
+ },
+ "code": {"file":"parts/paper/paper.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

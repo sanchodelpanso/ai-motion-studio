@@ -1,0 +1,16 @@
+{
+ "$name": "track",
+ "about": "Floor tracks (sheet 01): a flat arrow lying on the paper along points [[x, z]…] (mm from the node), turns rounded, an arrowhead, chevrons along it; color teal (requests) or coral (bots), w its width. draw runs it out, flow moves the chevrons.",
+ "size": [320,120],
+ "params": {
+  "points": {"kind":"list","default":[[-160,60],[160,-60]],"about":"[[x, z]…] mm from the node"},
+  "color": {"kind":"text","default":"","about":"teal by default"},
+  "w": {"kind":"number","default":26,"about":"width mm"}
+ },
+ "channels": {
+  "draw": {"kind":"number","default":1,"about":"run out from its start, 0 → 1"},
+  "flow": {"kind":"number","default":0,"about":"the chevrons along, in widths"}
+ },
+ "code": {"file":"parts/track/track.js"},
+ "made": {"by":"hand","at":1795777487900}
+}

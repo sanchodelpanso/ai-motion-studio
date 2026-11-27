@@ -1,0 +1,17 @@
+{
+ "$name": "label",
+ "about": "A label: words in JetBrains Mono (face code; strong for bold), lying on the paper reading along x, or standing facing +z (stand, tilt to face a camera looking down). px capitals mm, color, align. write types it out.",
+ "size": [160,30],
+ "params": {
+  "text": {"kind":"text","default":"Label","about":"its words"},
+  "px": {"kind":"number","default":16,"about":"capital height mm"},
+  "face": {"kind":"text","default":"code","about":"code | strong | label"},
+  "color": {"kind":"text","default":"","about":"its ink"},
+  "align": {"kind":"text","default":"center","about":"left | center | right"},
+  "stand": {"kind":"choice","default":false,"about":"standing up"},
+  "tilt": {"kind":"number","default":0,"about":"standing: leaning back, degrees"}
+ },
+ "channels": {"write":{"kind":"number","default":1,"about":"typed out, 0 → 1"}},
+ "code": {"file":"parts/label/label.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

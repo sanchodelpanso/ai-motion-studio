@@ -1,0 +1,15 @@
+{
+ "$name": "gauge",
+ "about": "Rate gauge (sheet 01, the rate limiter): a porcelain puck on its rim, its face to +z: a dial from teal to coral, ticks, \"5/hr\" (text), a coral needle. level swings the needle, alarm lights the coral end.",
+ "size": [156,156],
+ "params": {
+  "r": {"kind":"number","default":78,"about":"radius mm"},
+  "text": {"kind":"text","default":"5/hr","about":"the limit printed on it"}
+ },
+ "channels": {
+  "level": {"kind":"number","default":0.82,"about":"the needle, 0 left → 1 right"},
+  "alarm": {"kind":"number","default":0,"about":"the coral end lit, 0 → 1"}
+ },
+ "code": {"file":"parts/gauge/gauge.js"},
+ "made": {"by":"hand","at":1795777487899}
+}

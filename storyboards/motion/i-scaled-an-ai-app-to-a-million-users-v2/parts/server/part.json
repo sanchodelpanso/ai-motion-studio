@@ -1,0 +1,18 @@
+{
+ "$name": "server",
+ "about": "API Server (sheet 01): a soft porcelain block, wider than deep, a gear raised on its top. busy turns the gear, glow warms it, hot turns it coral (overloaded), dim greys it out.",
+ "size": [240,150],
+ "params": {
+  "w": {"kind":"number","default":240,"about":"width mm (x)"},
+  "h": {"kind":"number","default":92,"about":"height mm"},
+  "d": {"kind":"number","default":150,"about":"depth mm (z)"}
+ },
+ "channels": {
+  "busy": {"kind":"number","default":0,"about":"turns of the gear"},
+  "glow": {"kind":"number","default":0,"about":"warm light from inside, 0 → 1"},
+  "hot": {"kind":"number","default":0,"about":"overloaded: coral, 0 → 1"},
+  "dim": {"kind":"number","default":0,"about":"switched off, 0 → 1"}
+ },
+ "code": {"file":"parts/server/server.js"},
+ "made": {"by":"hand","at":1795776882432}
+}

@@ -1,0 +1,25 @@
+{
+ "$name": "crowd",
+ "about": "A crowd: little ink figures on the paper in an oval (rx, rz mm), kind people (dark ink) or bots (coral, an antenna each), n at most. count shows them from the middle out, walk bobs them along, scatter spreads them.",
+ "size": [760,520],
+ "params": {
+  "kind": {"kind":"choice","default":"people","about":"people | bots"},
+  "n": {"kind":"number","default":0,"about":"how many (0: 900 people / 14 bots)"},
+  "rx": {"kind":"number","default":0,"about":"oval half-width mm"},
+  "rz": {"kind":"number","default":0,"about":"oval half-depth mm"},
+  "seed": {"kind":"number","default":5,"about":"where they stand"},
+  "scale": {"kind":"number","default":1,"about":"their size"},
+  "color": {"kind":"text","default":"","about":"their colour"}
+ },
+ "channels": {
+  "count": {"kind":"number","default":1,"about":"how many show, 0 → 1"},
+  "walk": {"kind":"number","default":0,"about":"walking (loops)"},
+  "scatter": {"kind":"number","default":0,"about":"spread out, 0 → 1"}
+ },
+ "poses": {
+  "people": {"about":"a crowd of users","params":{"kind":"people"}},
+  "bots": {"about":"a knot of bots","params":{"kind":"bots"}}
+ },
+ "code": {"file":"parts/crowd/crowd.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

@@ -1,0 +1,12 @@
+{
+ "$name": "cdn",
+ "about": "CDN Edge Node (sheet 02): a porcelain dome on a round base, a globe's lines drawn on it. glow lights it, pulse sends a ring of light out across the paper.",
+ "size": [200,200],
+ "params": {"r":{"kind":"number","default":88,"about":"the dome's radius mm"}},
+ "channels": {
+  "glow": {"kind":"number","default":0,"about":"lit from inside, 0 → 1"},
+  "pulse": {"kind":"number","default":0,"about":"a ring running out (loops)"}
+ },
+ "code": {"file":"parts/cdn/cdn.js"},
+ "made": {"by":"hand","at":1795778119988}
+}

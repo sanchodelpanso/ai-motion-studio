@@ -1,0 +1,102 @@
+# I Scaled an AI App, v2: the isometric porcelain redraw
+
+Started 2026-11-27 from the creator's three object sheets and three scene pictures (`refs/`). The scene flow comes next,
+from the creator's next pictures; this pass builds the look and every object, for review in the Objects tab.
+
+## The board
+
+- `storyboards/i-scaled-an-ai-app-to-a-million-users-v2.json`, title "I Scaled an AI App From 1 to 1,000,000 Users (v2)".
+  It is a copy of v1: same script, chapters, scenes and their timing, assets (logos, photos), voice settings.
+- Not copied: v1's takes, parts, look and its 45 timeline comments. v1 is untouched and keeps them.
+- Voice: `renders/voice/<v2>` is an APFS clone of v1's (no extra disk). Its manifest still names v1's track file, which
+  sits in the same folder (the v3 Frosted copy works the same way).
+- Motion: `storyboards/motion/i-scaled-an-ai-app-to-a-million-users-v2/`: no scene plays a take yet.
+- New asset `vibelens-portrait`: the selfie on the phone, a generated illustration (Qwen-Image, fictional person),
+  candidate gen-831504 picked of three.
+
+## The look: `library/looks3d/porcelain-iso`
+
+An isometric technical illustration, measured against the sheets:
+
+- Paper `#f3f1e3`, unlit so it prints exactly, ruled with an isometric grid (`TUNE.gridCell` 30 mm, lines one pixel at
+  any distance). No tone mapping, so the paper never drifts.
+- Porcelain `P.clay #e6e2d7`, matte. Light: one soft key from the front left (`keyYaw -24, keyPitch 44`), so tops are
+  brightest, front faces a little darker, right faces in a warm shade; soft VSM shadows to the back right; GTAO contact
+  shading.
+- Ink: a pass draws silhouettes and creases from depth and normals (`TUNE.ink, inkW, inkN, inkD`), and the rounded
+  shapes carry drawn edges (fat lines at the middle of their top edge and up their corners, `TUNE.lineW`), as the sheets
+  draw a rounded box.
+- Colour only on accents, one meaning each: teal `P.teal` a request, a pass, healthy; coral `P.coral` a bot, a fault, a
+  block; mustard `P.mustard` a warning, a note; frosted glass for AI and storage; glows are soft halos that tint the
+  paper.
+- Type: the design system's theme `vibelens` (font `mona`): JetBrains Mono for names and values (`write(..., {face:
+  'code'})`), Mona Sans bold for titles (`face: 'strong'`), as baked outlines.
+- Camera: isometric, orbit `[x, y, z, 45, 35.264, d, lens, ortho]`.
+- Builders: `slab`, `disc`, `prism`, `plate`, `lathe`, `tube`, `ball`, `rod`; prints `decal`, `decalFront`, `redecal`;
+  `write`, `writeOutline`, `emboss`; `icon` (30 line icons); `glow`, `pool`; `noInk`, `noShadow`. The recipe at the top
+  of `look.js` lists them.
+
+## The objects (36 components)
+
+| Sheet | Component | What |
+|---|---|---|
+| 01 | `phone` | VibeLens phone; poses home (the sheet), selfie (standing, portrait, Anime · Pixel · Cyberpunk), error (glows coral) |
+| 01 | `balancer` | Load Balancer: rounded cube, padlock on its front |
+| 01 | `gate` | Auth Gate with the JWT wristband; pose security: the rate-limit picture's Security Gate with Auth · Authz · 5/hr |
+| 01 | `gauge`, `shield` | the rate limiter: the 5/hr dial and the glowing 429 shield |
+| 01 | `server` | API Server: pillow block, raised gear |
+| 01 | `postgres` | three discs, teal and coral rings, the small stack beside |
+| 01 | `glasscube`, `bucket` | object storage: the frosted cube, the pail with raw / photo.jpg / photo_url |
+| 01 | `token` | traffic tokens: request tile, bot cube, bead |
+| 01 | `track` | floor tracks: flat arrows along any path |
+| 02 | `queue` | message queue: tray of coral and teal cards |
+| 02 | `gpu` | GPU workers: thin slabs, a chip on each right face |
+| 02 | `redis` | Redis board with the 60s TTL sticky note |
+| 02 | `cdn` | CDN edge node: dome with globe lines |
+| 02 | `embed` | embedding model: glass prism, picture card in, numbers out |
+| 02 | `vectordb` | hexagonal column, teal · coral · teal bands |
+| 02 | `cluster` | vector cluster: pins, the query crystal and its links |
+| 02 | `scaleset` | horizontal scale: cubes 1–4, gear and number |
+| 02 | `status` | status markers: ok, warn, fail, alert |
+| 03 | `laptop` | dev laptops: mac, win, linux |
+| 03 | `container` | Docker image: ribbed container, teal-banded doors, the whale |
+| 03 | `k8s` | Kubernetes: tower with the ship's wheel |
+| 03 | `cloud` | cloud platform: tray, CLOUD raised on two sides |
+| 03 | `pipeline` | CI/CD: rail, Build · Test · Canary, check tiles, git sign |
+| 03 | `panel` | metrics, logs and traces slabs (poses) |
+| 03 | `pill`, `mug` | HUD and story props (with `status` and `phone` error) |
+| pictures | `label` | words lying on the paper or standing (10K Users, Bots, 1M) |
+| pictures | `title` | the title card (THE EXPERIMENT / Weekend project to 1M users) |
+| pictures | `crowd` | people (ink) or bots (coral), hundreds, instanced |
+| pictures | `path` | dashed flow lines with beads |
+| pictures | `paper` | the DEFINITIONS card, struck out |
+| pictures | `search`, `uicard`, `tiles` | the roadmap picture: search bar, LOGIN PAGE card, rings of icon tiles |
+
+Each part's channels (glow, pass, deny, count, draw, flow, …) are in its `part.json` and move on the Objects tab's rig.
+
+## Reviewing
+
+- Objects tab → Studio: every component on its own, its channels on the rig, poses where it has them.
+- The take `objects@sheet` lays them out as the sheets do, one sheet a second: 0.5 sheet 01, 1.5 sheet 02, 2.5 sheet 03,
+  3.5 the scene pictures' things, 4.5 the roadmap field from above. It plays on no scene.
+
+## Commands
+
+`scripts/ai-app-v2.mjs` (`node --import tsx scripts/ai-app-v2.mjs …`):
+
+- `parts [type…] [--force]` writes each `part.json` from `scripts/ai-app-v2/types.mjs` (new ones only; after that the
+  board owns them).
+- `sheet` writes `objects@sheet` from the types' `on` places (`scripts/ai-app-v2/sheet.mjs`).
+- `solo <type> [params] [ortho] [channels]` draws one object close up, isometric (a scratch take, removed after).
+- `frames <take> t…` draws moments into `renders/ai-app-v2/<take>/`.
+
+## Things learned building it
+
+- With VSM shadows three.js also draws shadow *receivers* into the shadow map, so a standing print (a label) threw a
+  faint shadow. Prints, drawn edges, glows and pools wear a depth material that writes nothing (`noShadow`).
+- GTAO renders sprites and flat panes as surfaces: glows made grey boxes. The look keeps sprites, `noAO` things and
+  prints (all but the paper) out of its pass.
+- A sweep's winding can't be judged from its first quad: in the arch the first quad sits in a fillet folded by the
+  bevel's inset, and every wall came out inside-out. The winding follows from the outline running clockwise.
+- Small raised letters drown in the ink pass: `emboss` is ink-free (`o.ink` to ink it), and the cloud draws a thin rim
+  round each letter with `writeOutline` instead.

@@ -1,0 +1,16 @@
+{
+ "$name": "redis",
+ "about": "Redis Cache (sheet 02): a porcelain board like a memory module, chips and marks on it, a yellow sticky note across it \"60s TTL\" (note, note2). note lands it, ttl fades it as its time runs out, hit flashes teal.",
+ "size": [230,130],
+ "params": {
+  "note": {"kind":"text","default":"60s","about":"the note's first line"},
+  "note2": {"kind":"text","default":"TTL","about":"its second line"}
+ },
+ "channels": {
+  "note": {"kind":"number","default":1,"about":"the note lands, 0 → 1"},
+  "ttl": {"kind":"number","default":0,"about":"its time runs out (fades), 0 → 1"},
+  "hit": {"kind":"number","default":0,"about":"a teal flash, 0 → 1"}
+ },
+ "code": {"file":"parts/redis/redis.js"},
+ "made": {"by":"hand","at":1795778119988}
+}

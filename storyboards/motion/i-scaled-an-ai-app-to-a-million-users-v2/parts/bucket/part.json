@@ -1,0 +1,9 @@
+{
+ "$name": "bucket",
+ "about": "Object storage, the bucket (sheet 01): a porcelain pail, its bail down in front with a coral grip, a sheet standing in it, corner folded, printed raw / photo.jpg / photo_url (lines). paper lifts the sheet out.",
+ "size": [150,160],
+ "params": {"lines":{"kind":"list","default":["raw","photo.jpg","photo_url"],"about":"the lines on the sheet"}},
+ "channels": {"paper":{"kind":"number","default":1,"about":"the sheet up out of it, 0 → 1"}},
+ "code": {"file":"parts/bucket/bucket.js"},
+ "made": {"by":"hand","at":1795777487899}
+}

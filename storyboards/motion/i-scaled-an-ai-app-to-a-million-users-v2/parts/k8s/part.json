@@ -1,0 +1,13 @@
+{
+ "$name": "k8s",
+ "about": "Kubernetes (sheet 03): a porcelain tower on four buttress feet, a teal band, a capstone, a ship's wheel lying on its top. spin turns the wheel, glow and busy light its band.",
+ "size": [130,130],
+ "params": {"size":{"kind":"number","default":120,"about":"its side mm"}},
+ "channels": {
+  "spin": {"kind":"number","default":0,"about":"turns of the wheel"},
+  "glow": {"kind":"number","default":0,"about":"the band lit, 0 → 1"},
+  "busy": {"kind":"number","default":0,"about":"the band pulsing, 0 → 1"}
+ },
+ "code": {"file":"parts/k8s/k8s.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

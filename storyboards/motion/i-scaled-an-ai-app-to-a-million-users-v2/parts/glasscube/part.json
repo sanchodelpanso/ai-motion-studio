@@ -1,0 +1,12 @@
+{
+ "$name": "glasscube",
+ "about": "Object storage, the glass box (sheet 01): a frosted glass cube with a teal and a coral thing blurred inside. fill brings the things in, glow lights it.",
+ "size": [150,150],
+ "params": {"size":{"kind":"number","default":150,"about":"its side mm"}},
+ "channels": {
+  "fill": {"kind":"number","default":1,"about":"what is stored comes in, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"light from inside, 0 → 1"}
+ },
+ "code": {"file":"parts/glasscube/glasscube.js"},
+ "made": {"by":"hand","at":1795777487899}
+}

@@ -1,0 +1,18 @@
+{
+ "$name": "cluster",
+ "about": "Vector Cluster (sheet 02): meanings as pins (a ball on a thin stick), teal ones together and coral ones apart, and a query (a teal crystal) with lines to its nearest. query brings the crystal, links draws the lines, pick lights its nearest.",
+ "size": [320,260],
+ "params": {
+  "seed": {"kind":"number","default":7,"about":"where the pins stand"},
+  "near": {"kind":"number","default":4,"about":"how many nearest"},
+  "query": {"kind":"list","default":[30,-20],"about":"where the query lands [x, z]"},
+  "groups": {"kind":"list","default":[],"about":"[{col, n, at: [x, z], spread}] (empty: teal 9 + coral 3)"}
+ },
+ "channels": {
+  "query": {"kind":"number","default":1,"about":"the crystal comes, 0 → 1"},
+  "links": {"kind":"number","default":1,"about":"lines to the nearest, 0 → 1"},
+  "pick": {"kind":"number","default":0,"about":"the nearest glow, 0 → 1"}
+ },
+ "code": {"file":"parts/cluster/cluster.js"},
+ "made": {"by":"hand","at":1795778119988}
+}

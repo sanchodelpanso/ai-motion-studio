@@ -1,0 +1,24 @@
+{
+ "$name": "gate",
+ "about": "Auth Gate (sheet 01) and Security Gate (the rate-limit picture): a thick porcelain arch, its opening along z. variant auth: a key on its front, the JWT wristband on a peg. variant security: wider, \"Security Gate\" round its top, pills Auth · Authz · 5/hr across the opening. pass lights the opening teal, deny coral.",
+ "size": [150,230],
+ "params": {
+  "variant": {"kind":"choice","default":"auth","about":"auth | security"},
+  "w": {"kind":"number","default":0,"about":"width mm (0: the variant's)"},
+  "h": {"kind":"number","default":0,"about":"height mm"},
+  "depth": {"kind":"number","default":0,"about":"depth mm"}
+ },
+ "channels": {
+  "band": {"kind":"number","default":1,"about":"the wristband is there, 0 → 1"},
+  "pass": {"kind":"number","default":0,"about":"the opening lights teal (let in), 0 → 1"},
+  "deny": {"kind":"number","default":0,"about":"it lights coral (turned away), 0 → 1"},
+  "pill": {"kind":"number","default":0,"about":"the pill lit, 0 none → 3 (security)"},
+  "glow": {"kind":"number","default":0,"about":"warm light, 0 → 1"}
+ },
+ "poses": {
+  "auth": {"about":"the auth gate with its wristband","params":{"variant":"auth"}},
+  "security": {"about":"the security gate with its three pills","params":{"variant":"security"}}
+ },
+ "code": {"file":"parts/gate/gate.js"},
+ "made": {"by":"hand","at":1795777487899}
+}

@@ -1,0 +1,15 @@
+{
+  "name": "I Scaled an AI App, v2 (VibeLens)",
+  "about": "The isometric object sheets of 2026-11-27 (docs/ai-app-million-users-v2/refs): porcelain clay on cream paper with an isometric grid, thin ink lines, teal for a request or a pass, coral for a bot or a fault, mustard for a warning. Names and values in JetBrains Mono (face code), titles in Mona Sans bold (face strong). The look (library/looks3d/porcelain-iso) draws the pieces; the system gives it type.",
+  "look": "porcelain-iso",
+  "tokens": {
+    "type": {"font": "mona", "track": {"label": 0.01, "strong": 0.02, "numeral": 0, "code": 0}},
+    "role": {
+      "paper": {"color": "#f3f1e3"},
+      "ink": {"color": "#2b2622"},
+      "inkSoft": {"color": "#6f685c"},
+      "on": {"color": "#6b9b96"},
+      "loss": {"color": "#e8876b"}
+    }
+  }
+}

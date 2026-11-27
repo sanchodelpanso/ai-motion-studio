@@ -1,0 +1,13 @@
+{
+ "$name": "balancer",
+ "about": "Load Balancer (sheet 01): a rounded porcelain cube with a padlock raised on its front face (+z). glow warms it, dim greys it, lock lifts the shackle open.",
+ "size": [150,150],
+ "params": {"size":{"kind":"number","default":150,"about":"its side mm"}},
+ "channels": {
+  "glow": {"kind":"number","default":0,"about":"warm light, 0 → 1"},
+  "dim": {"kind":"number","default":0,"about":"switched off, 0 → 1"},
+  "lock": {"kind":"number","default":0,"about":"the shackle lifts open, 0 → 1"}
+ },
+ "code": {"file":"parts/balancer/balancer.js"},
+ "made": {"by":"hand","at":1795776882432}
+}

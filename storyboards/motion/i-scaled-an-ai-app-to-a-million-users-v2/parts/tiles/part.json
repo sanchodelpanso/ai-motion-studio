@@ -1,0 +1,17 @@
+{
+ "$name": "tiles",
+ "about": "The roadmap's tiles (the roadmap picture): hundreds of porcelain keycaps in rings round an empty middle, a line icon on each, mostly grey, some coral and teal; lines run in from the inner rings to the middle. rings, inner (the middle's radius mm), seed. in lands the rings outside in, pull runs the lines in, fade sinks the tiles away.",
+ "size": [1200,1200],
+ "params": {
+  "rings": {"kind":"number","default":7,"about":"how many rings"},
+  "inner": {"kind":"number","default":150,"about":"the empty middle's radius mm"},
+  "seed": {"kind":"number","default":11,"about":"which icons where"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"the rings land, 0 → 1"},
+  "pull": {"kind":"number","default":1,"about":"lines in to the middle, 0 → 1"},
+  "fade": {"kind":"number","default":0,"about":"the tiles sink away, 0 → 1"}
+ },
+ "code": {"file":"parts/tiles/tiles.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

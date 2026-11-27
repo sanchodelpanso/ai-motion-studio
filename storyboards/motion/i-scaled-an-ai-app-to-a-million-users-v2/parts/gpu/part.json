@@ -1,0 +1,13 @@
+{
+ "$name": "gpu",
+ "about": "GPU Workers (sheet 02): tall thin porcelain slabs in a row, each right of and a little behind the last, a chip drawn on each broad right face. count brings them up, busy lights the chips teal, hot coral.",
+ "size": [220,150],
+ "params": {"n":{"kind":"number","default":3,"about":"how many workers"}},
+ "channels": {
+  "count": {"kind":"number","default":3,"about":"workers up, 0 → n"},
+  "busy": {"kind":"number","default":0,"about":"chips lit teal, 0 → 1"},
+  "hot": {"kind":"number","default":0,"about":"chips glowing coral, 0 → 1"}
+ },
+ "code": {"file":"parts/gpu/gpu.js"},
+ "made": {"by":"hand","at":1795778119988}
+}

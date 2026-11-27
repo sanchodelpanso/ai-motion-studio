@@ -1,0 +1,16 @@
+{
+ "$name": "vectordb",
+ "about": "Vector Database (sheet 02): a porcelain hexagonal column, three bands round its middle, teal, coral, teal. rise builds it, glow warms it, scan runs a teal light down its bands.",
+ "size": [160,170],
+ "params": {
+  "r": {"kind":"number","default":76,"about":"radius mm"},
+  "h": {"kind":"number","default":170,"about":"height mm"}
+ },
+ "channels": {
+  "rise": {"kind":"number","default":1,"about":"built up, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"warm light, 0 → 1"},
+  "scan": {"kind":"number","default":0,"about":"a search running down it, 0 → 1"}
+ },
+ "code": {"file":"parts/vectordb/vectordb.js"},
+ "made": {"by":"hand","at":1795778119988}
+}

@@ -1,0 +1,16 @@
+{
+ "$name": "cloud",
+ "about": "Cloud Platform (sheet 03): a thick porcelain tray with a raised rim, CLOUD (text) raised on its two sides facing the viewer, small blocks standing on it. fill brings the blocks up, glow lights it.",
+ "size": [270,200],
+ "params": {
+  "text": {"kind":"text","default":"CLOUD","about":"the word on its sides"},
+  "w": {"kind":"number","default":270,"about":"width mm"},
+  "d": {"kind":"number","default":200,"about":"depth mm"}
+ },
+ "channels": {
+  "fill": {"kind":"number","default":1,"about":"the blocks up, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"}
+ },
+ "code": {"file":"parts/cloud/cloud.js"},
+ "made": {"by":"hand","at":1795778119989}
+}

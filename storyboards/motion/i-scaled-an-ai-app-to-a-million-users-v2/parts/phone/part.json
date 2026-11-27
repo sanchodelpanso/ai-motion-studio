@@ -1,0 +1,26 @@
+{
+ "$name": "phone",
+ "about": "VibeLens Phone (sheet 01; the experiment picture; the HUD props): a porcelain phone, its screen a print. screen home (VibeLens, a teal and a coral button, a progress bar, a photo), selfie (VibeLens, the portrait, Anime · Pixel · Cyberpunk), error (the screen glows coral, Error), off. stand: on a kickstand, screen to +z (else lying flat, top to -z).",
+ "size": [150,300],
+ "params": {
+  "screen": {"kind":"choice","default":"home","about":"home | selfie | error | off"},
+  "stand": {"kind":"choice","default":false,"about":"standing on its kickstand"},
+  "photo": {"kind":"text","default":"","about":"the home screen photo (asset id)"},
+  "portrait": {"kind":"text","default":"vibelens-portrait","about":"the selfie (asset id)"},
+  "styles": {"kind":"list","default":["Anime","Pixel","Cyberpunk"],"about":"the three filters"}
+ },
+ "channels": {
+  "progress": {"kind":"number","default":0.62,"about":"the progress bar, 0 → 1"},
+  "filter": {"kind":"number","default":0,"about":"the filter picked, 0 none → 3"},
+  "error": {"kind":"number","default":0,"about":"it fails: coral screen and glow, 0 → 1"},
+  "photo": {"kind":"number","default":1,"about":"the picture comes in, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"the screen lights, 0 → 1"}
+ },
+ "poses": {
+  "home": {"about":"the sheet: lying, the home screen","params":{"screen":"home","stand":false}},
+  "selfie": {"about":"the experiment: standing, the portrait and the filters","params":{"screen":"selfie","stand":true}},
+  "error": {"about":"the HUD props: lying, the screen glowing Error","params":{"screen":"error","stand":false}}
+ },
+ "code": {"file":"parts/phone/phone.js"},
+ "made": {"by":"hand","at":1795777487898}
+}
