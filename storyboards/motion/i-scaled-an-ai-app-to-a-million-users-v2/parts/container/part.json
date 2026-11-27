@@ -5,7 +5,8 @@
  "params": {"L":{"kind":"number","default":165,"about":"length mm"}},
  "channels": {
   "open": {"kind":"number","default":0,"about":"the doors open, 0 → 1"},
-  "glow": {"kind":"number","default":0,"about":"lit from inside, 0 → 1"}
+  "glow": {"kind":"number","default":0,"about":"lit from inside, 0 → 1"},
+  "hot": {"kind":"number","default":0,"about":"crashed: coral, glowing, 0 → 1"}
  },
  "code": {"file":"parts/container/container.js"},
  "made": {"by":"hand","at":1795778119988}

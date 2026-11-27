@@ -13,7 +13,7 @@
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["objects@sheet","open@paper","launch@paper","pirates@paper","queue@paper","cache@paper","vector@paper","scale@paper"]
+  "order": ["objects@sheet","open@paper","launch@paper","pirates@paper","queue@paper","cache@paper","vector@paper","scale@paper","docker@paper","k8s@paper","cicd@paper","observe@paper","close@paper"]
  },
  "play": {
   "roadmap-wall": "open@paper",
@@ -47,6 +47,21 @@
   "one-box": "scale@paper",
   "four-copies": "scale@paper",
   "front-door": "scale@paper",
-  "the-line": "scale@paper"
+  "the-line": "scale@paper",
+  "my-machine": "docker@paper",
+  "containers": "docker@paper",
+  "one-image": "docker@paper",
+  "three-am": "k8s@paper",
+  "cant-leave-on": "k8s@paper",
+  "port-captain": "k8s@paper",
+  "reality-check": "k8s@paper",
+  "the-typo": "cicd@paper",
+  "assembly-line": "cicd@paper",
+  "canary": "cicd@paper",
+  "all-green": "observe@paper",
+  "three-pillars": "observe@paper",
+  "the-trace": "observe@paper",
+  "whole-picture": "close@paper",
+  "back-to-one": "close@paper"
  }
 }

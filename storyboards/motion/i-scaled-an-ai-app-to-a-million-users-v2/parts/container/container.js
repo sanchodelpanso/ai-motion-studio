@@ -32,10 +32,13 @@ function build(p) {
   // the whale on its right side, toward the back
   const whale = decalFront(H * .8, H * .56, (c, Wd, Hd) => icon(c, 'whale', Wd * .5 - Hd * .5, 0, Hd, { col: '#4d5754', fill: '#8fa6a2', w: 1.6 }), { y: H * .16, z: 0 });
   whale.rotation.y = Math.PI / 2; whale.position.set(W / 2 - 1.8, whale.position.y, -L * .14); body.add(whale);
-  o.add(body); o.userData.k = { m, doors }; return o;
+  const halo = glow(P.coralGlow, (Number(p.L) || 230) * 1.6, 0); halo.position.y = 60; o.add(halo);
+  o.add(body); o.userData.k = { m, doors, halo, base: m.color.clone() }; return o;
 }
 function update(o, p, ch) {
-  const k = o.userData.k, op = clamp01(ch.open ?? 0), gl = clamp01(ch.glow ?? 0);
+  const k = o.userData.k, op = clamp01(ch.open ?? 0), gl = clamp01(ch.glow ?? 0), hot = clamp01(ch.hot ?? 0);
   for (const d of k.doors) d.hinge.rotation.y = d.sx * op * 1.75;
-  k.m.emissive.set('#fff1d6'); k.m.emissiveIntensity = gl * .2;
+  k.m.color.copy(k.base).lerp(new THREE.Color(P.coralSoft), hot * .85);
+  k.m.emissive.set(hot > gl ? P.coral : '#fff1d6'); k.m.emissiveIntensity = Math.max(gl * .2, hot * .2);
+  k.halo.material.opacity = hot * .45; k.halo.visible = hot > .01;
 }

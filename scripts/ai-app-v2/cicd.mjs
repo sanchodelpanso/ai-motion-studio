@@ -1,0 +1,90 @@
+// CI/CD (scenes 40–42, 854.1–939.4 s), take cicd@paper: no picture of its own; drawn in the flows' grammar from object
+// sheet 03 (the pipeline, containers, laptop, mug): typo (40), belt (41–42: Test · Build · Deploy, CI over the first
+// two, CD over the last, as the plan's merge asks). Plan v2.
+import { station, P, iso, fit, box, ends, kit, P_ } from './stage.mjs';
+
+export function build(X) {
+  const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
+  const t40 = (w, n) => T('the-typo', w, n), t41 = (w, n) => T('assembly-line', w, n), t42 = (w, n) => T('canary', w, n);
+  const END = X.L, PX = 22;
+  const at = (name) => { const st = station(name), W = (u, v) => P(st, u, v); return { st, W, R: (pts) => pts.map(([u, v]) => { const [x, z] = W(u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; }) }; };
+  const path = (id, about, s, pts, o = {}) => { put(id, 'path', about, s.st, { points: s.R(pts), color: o.col ?? P_.teal, beads: o.beads ?? 2, bead: o.bead ?? o.col ?? P_.teal, beadR: o.r ?? 7, ...(o.head === 0 && { head: 0 }) }); key(id, 'draw', 0, 0); key(id, 'beads', 0, 0); return id; };
+  const flowOn = (id, t, t1, rate = .5, dur = .7) => { ramp(id, 'draw', t, dur, 0, 1, 'eout'); key(id, 'beads', t + dur * .6, 0); key(id, 'beads', t + dur * .6 + .01, 1); run(id, 'flow', t + dur * .6, t1, rate); };
+  const coin = (id, kind, at, t, o = {}) => { put(id, 'status', o.about ?? `A ${kind} marker.`, at, { kind }, { y: o.y ?? 0 }); key(id, 'in', 0, 0); ramp(id, 'in', t, .3, 0, 1, 'eout'); return id; };
+  const cont = (id, at, o = {}) => put(id, 'container', o.about ?? 'A production container.', at, { L: o.L ?? 120 }, { a: 0, sc: o.sc ?? .6, rot: o.rot ?? Math.PI / 2, y: o.y ?? 0 });
+
+  // ═════════ scene 40 · a typo, Friday 4:55 PM (station typo) ═════════
+  const A = at('typo'), LAP = A.W(-430, 120), PROD = [[160, -130], [280, -70], [400, -10], [520, 50]].map(([u, v]) => A.W(u, v)), PH = A.W(470, -280);
+  const VA = fit(A.st, [...box(LAP, 80, 60, 110), ...PROD.flatMap(c => box(c, 55, 55, 80)), ...box(PH, 85, 45, 300, 1), ...ends('a typo', A.W(-100, -300), 44, 'stand', 0), ...ends('prompt template', A.W(-430, 260), PX), A.W(-560, -60), ...ends('production', A.W(340, 160), PX)], { pad: .05 }).orbit;
+  camera(iso(A.st, 0, 0, 1000)); go(.05, .9, VA); hold(.9, t41('this') - .05, VA, .96);
+  // "your system is huge, automated, and running on cloud hardware": the production containers running
+  PROD.forEach((c, k) => { cont(`p${k}`, c); grow(`p${k}`, .3 + k * .12, { sc: .6 }); coin(`pk${k}`, 'ok', [c[0] + 70, c[1] + 70], t40('automated') + k * .1); });
+  label('l-prod', 'production', A.W(340, 160), t40('running'), { px: PX });
+  put('ph', 'phone', 'The VibeLens phone, working.', PH, { screen: 'home', stand: true }, { a: 0, rot: 1.0 }); grow('ph', t40('cloud'));
+  // "Not hackers. Not traffic. A typo."
+  label('l-hack', 'not hackers', A.W(-330, -230), t40('hackers'), { px: 22, along: 'stand', y: 0, color: P_.inkSoft }); unlabel('l-hack', t40('friday'));
+  label('l-traf', 'not traffic', A.W(-100, -230), t40('traffic'), { px: 22, along: 'stand', y: 0, color: P_.inkSoft }); unlabel('l-traf', t40('friday'));
+  label('l-typo', 'a typo', A.W(-100, -300), t40('typo'), { px: 44, face: 'strong', along: 'stand', y: 0, color: P_.coralDeep });
+  // "Friday at four fifty-five PM"
+  status('hud-fri', 'FRIDAY · 4:55 PM', t40('friday'), t40('dark') - .1, { color: '#ebe6da', ink: P_.ink });
+  // "a tired engineer tweaks a prompt template": a laptop, the engineer, a mug
+  put('lap', 'laptop', 'An engineer\'s laptop.', LAP, { os: 'mac' }, { a: 0, rot: Math.PI / 4 }); key('lap', 'open', 0, 0); show('lap', t40('tired')); ramp('lap', 'open', t40('tired'), .4, 0, 1, 'eout');
+  put('dev', 'crowd', 'A tired engineer: a little ink figure.', [LAP[0] - 80, LAP[1] - 80], { kind: 'people', n: 1, rx: 5, rz: 5, seed: 131, scale: 2.8 }); key('dev', 'count', 0, 0); ramp('dev', 'count', t40('engineer'), .3, 0, 1);
+  put('mug', 'mug', 'A coffee mug.', A.W(-560, -60), {}, { a: 0, rot: Math.PI / 4 }); grow('mug', t40('engineer')); run('mug', 'steam', t40('engineer'), END, .5);
+  label('l-tmpl', 'prompt template', A.W(-430, 260), t40('prompt'), { px: PX });
+  // "manually builds a Docker image on their laptop": a container by it; "skips a test": a TEST card, struck
+  cont('img', A.W(-260, 60), { sc: .55 }); drop('img', t40('builds'), { h: 120 });
+  put('test', 'paper', 'A test card, skipped: struck out in coral.', A.W(-300, 230), { text: 'TEST', px: 18 }, { rot: Math.PI / 2 }); key('test', 'in', 0, 0); key('test', 'strike', 0, 0); ramp('test', 'in', t40('skips') - .3, .3, 0, 1, 'eout'); ramp('test', 'strike', t40('test'), .4, 0, 1);
+  // "pushes it straight to production": the container slides over to the row
+  send('img', [A.W(-260, 60), A.W(0, -30), A.W(100, -180)], t40('pushes'), 1.2, { keep: true, pop: false });
+  // "Every single container restarts with broken code": they all go coral; "VibeLens goes completely dark"
+  PROD.forEach((_, k) => { ramp(`p${k}`, 'hot', t40('restarts') + k * .1, .3, 0, 1); to(`pk${k}`, 'in', t40('restarts') + k * .1, 0, .2); coin(`px${k}`, 'fail', [PROD[k][0] + 70, PROD[k][1] + 70], t40('broken') + k * .1); });
+  ramp('img', 'hot', t40('restarts'), .3, 0, 1);
+  ramp('ph', 'error', t40('dark') - .3, .4, 0, 1);
+  status('hud-dark', 'STATUS · DOWN', t40('dark'), t41('this') + .6);
+
+  // ═════════ scenes 41–42 · the assembly line (station belt) ═════════
+  const B = at('belt'), PIPE = B.W(-180, 120), LAPB = B.W(-470, 170), ROW = [[250, -170], [360, -110], [470, -50], [580, 10]].map(([u, v]) => B.W(u, v));
+  const VB = fit(B.st, [...box(PIPE, 120, 120, 220), [PIPE[0], 0, PIPE[1] - 640], ...box(LAPB, 80, 60, 110), ...ROW.flatMap(c => box(c, 55, 55, 80)), ...ends('CI / CD pipeline', B.W(-200, 330), PX), [PIPE[0], 330, PIPE[1] - 400]], { pad: .05 }).orbit;
+  go(t41('this') - .05, t41('this') + .95, VB); hold(t41('this') + .95, END - .9, VB, .96);
+  // "teams build C-I C-D Pipelines": the belt rises, named; CI over its first two stages, CD over the last
+  put('pipe', 'pipeline', 'The CI/CD pipeline: a belt with stages Test · Build · Deploy, a check tile over each, a git sign at its start.', PIPE, { stages: ['Test', 'Build', 'Deploy'] }, { a: 0, sc: 2.2 });
+  key('pipe', 'run', 0, 0); key('pipe', 'fail', 0, 0); key('pipe', 'sign', 0, 0); grow('pipe', t41('build'), { sc: 2.2 });
+  label('l-pipe', 'CI / CD pipeline', B.W(-200, 330), t41('pipelines'), { px: PX, face: 'strong' });
+  label('l-ci', 'CI', [PIPE[0], PIPE[1] - 230], t41('integration'), { px: 32, face: 'strong', along: 'stand', y: 175, color: P_.tealDeep });
+  label('l-cd', 'CD', [PIPE[0], PIPE[1] - 462], t41('deployment'), { px: 32, face: 'strong', along: 'stand', y: 175, color: P_.tealDeep });
+  [['logo-githubactions', 'GitHub Actions', 'github'], ['logo-gitlab', 'GitLab CI', 'gitlab'], ['logo-jenkins', 'Jenkins', 'jenkins']].forEach(([a, n, w], k) => logo(`lg41-${k}`, a, n, B.W(-470 + k * 100, -250 + k * 8), t41(w) - .05, t41('instead'), { size: 60 }));
+  // "every time an engineer pushes code to Git": the laptop sends a commit to the sign, which lights
+  put('lapB', 'laptop', 'An engineer\'s laptop.', LAPB, { os: 'linux' }, { a: 0, rot: Math.PI / 4 }); key('lapB', 'open', 0, 0); show('lapB', t41('engineer') - .3); ramp('lapB', 'open', t41('engineer') - .3, .4, 0, 1, 'eout');
+  const commit = (id, t, dur = .8) => { put(id, 'token', 'A commit: a small teal tile.', LAPB, { kind: 'request', text: 'commit', w: 62, d: 34 }, { a: 0, rot: Math.PI / 4 }); send(id, [B.W(-420, 150), B.W(-300, 170)], t, dur); };
+  commit('cm1', t41('pushes')); ramp('pipe', 'sign', t41('git'), .3, 0, 1);
+  // "First, C-I … runs your test suite … builds a clean Docker image": Test passes, Build passes, an image comes off
+  ramp('pipe', 'run', t41('suite') - .2, .5, 0, 1); ramp('pipe', 'run', t41('builds') + .3, .5, 1, 2);
+  cont('built', B.W(40, -60), { sc: .5 }); drop('built', t41('image'), { h: 120 });
+  // "If a single test fails, the belt stops cold": a new commit, Test breaks (coral, a cross), nothing more moves
+  gone('built', t41('if') - .2); key('pipe', 'run', t41('if') - .25, 2); key('pipe', 'run', t41('if'), 0, 'ein'); key('pipe', 'sign', t41('if'), 1); key('pipe', 'sign', t41('if') + .2, .3);
+  commit('cm2', t41('if') + .1, .6); key('pipe', 'sign', t41('single') + .4, 1);
+  key('pipe', 'fail', t41('fails') - .01, 0); key('pipe', 'fail', t41('fails'), 1);
+  label('l-stop', 'belt stops', B.W(-200, 0), t41('stops'), { px: 26, face: 'strong', along: 'stand', y: 120, color: P_.coralDeep });
+  // scene 42: "If everything passes": Test and Build pass; "C-D … rolls the new version out safely": Deploy
+  unlabel('l-stop', t42('if')); key('pipe', 'fail', t42('everything') - .01, 1); key('pipe', 'fail', t42('everything'), 0);
+  ramp('pipe', 'run', t42('passes'), .7, 0, 2); ramp('pipe', 'run', t42('rolls'), .6, 2, 3);
+  // the production row at the belt's end
+  ROW.forEach((c, k) => { cont(`r${k}`, c); grow(`r${k}`, t42('c-d') + k * .1, { sc: .6 }); });
+  label('l-canary', 'canary release', B.W(420, 150), t42('canary'), { px: PX });
+  // "It updates just one container first, sends five percent of real users to it": the first turns teal, 5%
+  coin('v2', 'ok', [ROW[0][0] + 70, ROW[0][1] + 70], t42('container') - .2, { about: 'A teal marker: the new version.' });
+  ramp('r0', 'glow', t42('one'), .4, 0, 1);
+  path('five', '5% of real users to the new container.', B, [[150, -330], [210, -260], [240, -220]], { beads: 1, head: 0 }); flowOn('five', t42('five'), END, .6, .5);
+  label('l-5', '5%', B.W(150, -280), t42('five'), { px: 28, face: 'strong', color: P_.tealDeep });
+  // "If errors spike": it flashes coral; "rolls back to the previous healthy version in seconds": back, rolled back
+  ramp('r0', 'hot', t42('errors'), .3, 0, 1); to('v2', 'in', t42('errors'), 0, .2); coin('x0', 'fail', [ROW[0][0] + 70, ROW[0][1] + 70], t42('spike'));
+  to('r0', 'hot', t42('back'), 0, .5); to('r0', 'glow', t42('back'), 0, .5); to('x0', 'in', t42('back'), 0, .3); coin('v1', 'ok', [ROW[0][0] + 70, ROW[0][1] + 70], t42('healthy'));
+  label('l-back', 'rolled back', B.W(250, 60), t42('rolls', 1), { px: PX, color: P_.tealDeep });
+  // "making Friday afternoon deploys completely boring": a mug, steaming; the status
+  put('mug2', 'mug', 'A coffee mug: a boring Friday deploy.', B.W(-470, -60), {}, { a: 0, rot: Math.PI / 4 }); grow('mug2', t42('making')); run('mug2', 'steam', t42('making'), END, .5);
+  status('hud-boring', 'FRIDAY DEPLOYS · BORING', t42('boring') - .3, END - .3, { color: P_.teal, ink: '#f7f3ea' });
+  go(END - .9, END, iso(station('green'), 0, 0, 1000));
+  settle();
+  return 'CI/CD: a Friday typo, the belt (Test · Build · Deploy), the canary rolled back (sheet 03, plan v2).';
+}
