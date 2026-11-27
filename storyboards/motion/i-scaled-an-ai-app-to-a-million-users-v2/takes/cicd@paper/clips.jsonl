@@ -48,8 +48,8 @@
 {"id":"pipe-run-k48","target":"pipe","verb":"keys","channel":"run","keys":[[0,0],[0.572073,0],[0.577934,1,"eio"],[0.604907,1],[0.610768,2,"eio"],[0.632559,2],[0.63549,0,"ein"],[0.682976,0],[0.691181,2,"eio"],[0.715223,2],[0.722257,3,"eio"]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
 {"id":"pipe-fail-k49","target":"pipe","verb":"keys","channel":"fail","keys":[[0,0],[0.646977,0],[0.647095,1],[0.675486,1],[0.675603,0]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
 {"id":"pipe-sign-k50","target":"pipe","verb":"keys","channel":"sign","keys":[[0,0],[0.497122,0],[0.500639,1,"eio"],[0.63549,1],[0.637834,0.3],[0.64359,1]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
-{"id":"pipe-at.a-k51","target":"pipe","verb":"keys","channel":"at.a","keys":[[0,0],[0.328898,0],[0.329016,1]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
-{"id":"pipe-at.sc-k52","target":"pipe","verb":"keys","channel":"at.sc","keys":[[0,0.001],[0.329016,0.001],[0.332708,2.3320000000000003,"eout"],[0.334291,2.2,"eio"]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
+{"id":"pipe-at.a-k51","target":"pipe","verb":"keys","channel":"at.a","keys":[[0,0],[0.321631,0],[0.321748,1]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
+{"id":"pipe-at.sc-k52","target":"pipe","verb":"keys","channel":"at.sc","keys":[[0,0.001],[0.321748,0.001],[0.32544,2.3320000000000003,"eout"],[0.327023,2.2,"eio"]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
 {"id":"l-pipe-at.a-k53","target":"l-pipe","verb":"keys","channel":"at.a","keys":[[0,0],[0.338429,0],[0.338546,1]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
 {"id":"l-pipe-write-k54","target":"l-pipe","verb":"keys","channel":"write","keys":[[0,0],[0.338546,0],[0.346282,1,"linear"]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
 {"id":"l-ci-at.a-k55","target":"l-ci","verb":"keys","channel":"at.a","keys":[[0,0],[0.358473,0],[0.358591,1]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
@@ -85,8 +85,8 @@
 {"id":"r2-at.sc-k85","target":"r2","verb":"keys","channel":"at.sc","keys":[[0,0.001],[0.692834,0.001],[0.696527,0.636,"eout"],[0.698109,0.6,"eio"]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
 {"id":"r3-at.a-k86","target":"r3","verb":"keys","channel":"at.a","keys":[[0,0],[0.693889,0],[0.694006,1]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
 {"id":"r3-at.sc-k87","target":"r3","verb":"keys","channel":"at.sc","keys":[[0,0.001],[0.694006,0.001],[0.697699,0.636,"eout"],[0.699281,0.6,"eio"]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
-{"id":"l-canary-at.a-k88","target":"l-canary","verb":"keys","channel":"at.a","keys":[[0,0],[0.764784,0],[0.764902,1]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
-{"id":"l-canary-write-k89","target":"l-canary","verb":"keys","channel":"write","keys":[[0,0],[0.764902,0],[0.771818,1,"linear"]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
+{"id":"l-canary-at.a-k88","target":"l-canary","verb":"keys","channel":"at.a","keys":[[0,0],[0.764784,0],[0.764902,1],[0.857776,1],[0.857893,0]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
+{"id":"l-canary-write-k89","target":"l-canary","verb":"keys","channel":"write","keys":[[0,0],[0.764902,0],[0.771818,1,"linear"],[0.853556,1],[0.857659,0,"linear"]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
 {"id":"v2-in-k90","target":"v2","verb":"keys","channel":"in","keys":[[0,0],[0.789331,0],[0.792847,1,"eout"],[0.853556,1],[0.8559,0,"eio"]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
 {"id":"r0-glow-k91","target":"r0","verb":"keys","channel":"glow","keys":[[0,0],[0.78783,0],[0.792519,1,"eio"],[0.881982,1],[0.887843,0,"eio"]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}
 {"id":"five-draw-k92","target":"five","verb":"keys","channel":"draw","keys":[[0,0],[0.812786,0],[0.818648,1,"eout"]],"start":{"at":0},"length":85.309,"by":"hand","moment":"at-0"}

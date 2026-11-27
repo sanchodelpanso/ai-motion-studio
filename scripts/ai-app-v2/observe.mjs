@@ -21,7 +21,7 @@ export function build(X) {
   status('hud-1m', '1M USERS', t43('million'), t43('because'), { color: P_.teal, ink: '#f7f3ea' });
   put('lb', 'balancer', 'The load balancer (engine-X).', LB, { size: 120 }, { a: 0, rot: Math.PI / 4 }); grow('lb', .2);
   API.forEach((c, k) => { put(`api${k}`, 'block', `API server ${k + 1}: a porcelain cube.`, c, { w: 80, h: 80, d: 80, front: String(k + 1), right: String(k + 1), face: 'strong' }, { a: 0 }); grow(`api${k}`, .3 + k * .08); });
-  put('q', 'queue', 'The message queue.', Q, { n: 11 }); key('q', 'count', 0, 0); ramp('q', 'count', .4, .6, 0, 8, 'linear');
+  put('q', 'queue', 'The message queue.', Q, { n: 11 }, { a: 0 }); grow('q', .35); key('q', 'count', 0, 0); ramp('q', 'count', .4, .6, 0, 8, 'linear');
   put('gp', 'gpu', 'GPU workers.', GP, { n: 3 }); key('gp', 'count', 0, 0); ramp('gp', 'count', .5, .6, 0, 3, 'linear');
   put('em', 'embed', 'The embedding model: the glass prism.', EM, { size: 120 }, { a: 0 }); key('em', 'in', 0, 1); key('em', 'out', 0, 1); grow('em', .6);
   put('vdb', 'vectordb', 'The vector database.', VDB, { h: 130, r: 60 }, { rot: Math.PI / 4 }); key('vdb', 'rise', 0, 0); ramp('vdb', 'rise', .6, .7, 0, 1, 'linear');
@@ -43,9 +43,9 @@ export function build(X) {
 
   // ═════════ scene 44 · three pillars (station pillars) ═════════
   const B = at('pillars'), MET = B.W(-200, -20), LOG = B.W(330, 60), PH = B.W(-520, 160);
-  const VB = fit(B.st, [...box(MET, 240, 180, 80), ...box(LOG, 240, 180, 80), ...box(PH, 85, 45, 300, 1), ...ends('Observability', B.W(0, -320), 36, 'stand', 0), ...ends('memory usage', B.W(-20, 240), PX), ...ends('errors > 1%', B.W(-520, 340), PX), B.W(560, -150)], { pad: .05 }).orbit;
+  const VB = fit(B.st, [...box(MET, 240, 180, 80), ...box(LOG, 240, 180, 80), ...box(PH, 85, 45, 300, 1), ...ends('Observability', B.W(0, -320), 36, 'stand', 0), ...ends('memory usage', B.W(-20, 240), PX), ...ends('errors > 1%', B.W(-400, 300), PX), B.W(560, -150)], { pad: .05 }).orbit;
   go(t44('you') - .05, t44('you') + .95, VB); hold(t44('you') + .95, t45('distributed') - .05, VB, .96);
-  label('l-obs', 'Observability', B.W(0, -320), t44('observability'), { px: 36, face: 'strong', along: 'stand', y: 0 });
+  label('l-obs', 'Observability', B.W(0, -320), t44('unlock') + .3, { px: 36, face: 'strong', along: 'stand', y: 0 });
   [['Metrics', -200], ['Logs', 60], ['Traces', 320]].forEach(([s, u], k) => { K.pill(`pil${k}`, s, B.W(u, -200), t44('pillars') + k * .15, { color: '#ebe6da', ink: P_.ink, px: 32 }); K.unpill(`pil${k}`, t44('metrics') + k * .1); });
   [['logo-prometheus', 'Prometheus', 'prometheus'], ['logo-grafana', 'Grafana', 'grafana'], ['logo-opentelemetry', 'OpenTelemetry', 'opentelemetry']].forEach(([a, n, w], k) => logo(`lg44-${k}`, a, n, B.W(-330 + k * 110, 230 + k * 10), t44(w) - .05, t44('metrics'), { size: 60 }));
   // "Metrics … are your dashboard gauges: requests per second, error percentages, GPU queue depth, and memory usage"
@@ -56,7 +56,7 @@ export function build(X) {
   for (let i = 0; i < 3; i++) { key('ph', 'error', t44('buzzes') + i * .5, 0); key('ph', 'error', t44('buzzes') + i * .5 + .25, 1); }
   key('ph', 'error', t44('logs') - .2, 1); key('ph', 'error', t44('logs'), 0);
   for (let i = 0; i < 2; i++) { key('ph', 'at.rot', t44('buzzes') + i * .5, 1.0); key('ph', 'at.rot', t44('buzzes') + i * .5 + .08, 1.06); key('ph', 'at.rot', t44('buzzes') + i * .5 + .16, .94); key('ph', 'at.rot', t44('buzzes') + i * .5 + .24, 1.0); }
-  label('l-err', 'errors > 1%', B.W(-520, 340), t44('one'), { px: PX, color: P_.coralDeep });
+  label('l-err', 'errors > 1%', B.W(-400, 300), t44('one'), { px: PX, color: P_.coralDeep });
   ramp('met', 'alert', t44('cross'), .3, 0, 1); key('met', 'alert', t44('long'), 1); key('met', 'alert', t44('long') + .4, 0);
   // "Logs are the black-box flight recorder … what went wrong inside a specific container"
   put('log', 'panel', 'The LOGS slab: timestamped lines, one coral.', LOG, { kind: 'logs', title: 'LOGS' }, { a: 0, sc: 2.0, rot: Math.PI / 4 }); grow('log', t44('logs'), { sc: 2.0 }); key('log', 'scroll', 0, 0); ramp('log', 'scroll', t44('black-box'), 4, 0, 1, 'linear');
@@ -66,7 +66,8 @@ export function build(X) {
   // ═════════ scene 45 · follow one request (station trace) ═════════
   const C = at('trace'), TR = C.W(0, -170), HOPS = [['h-lb', 'balancer', { size: 90 }, -460, 150, 'engine-x', 'engine-X', '2 ms'], ['h-api', 'block', { w: 80, h: 80, d: 80, front: '4', right: '4', face: 'strong' }, -260, 190, 'four', 'API server 4', '4 ms'], ['h-q', 'queue', { n: 8 }, -40, 230, 'queue', 'queue', '1 ms'], ['h-gp', 'gpu', { n: 1 }, 170, 190, 'twelve', 'GPU worker 12', '2,400 ms'], ['h-v', 'vectordb', { h: 110, r: 52 }, 380, 150, 'vector', 'vector DB', '6 ms']];
   const VC = fit(C.st, [...box(TR, 190, 140, 70), ...HOPS.flatMap(([, , , u, v]) => box(C.W(u, v), 70, 70, 150)), ...HOPS.map(([, , , u, v]) => C.W(u, v + 120)), ...ends('resize · HEIC', C.W(170, 380), 24), ...box(C.W(-500, -170), 90, 230, 150), ...box(C.W(470, -200), 150, 110, 60), ...box(TR, 240, 180, 80)], { pad: .05 }).orbit;
-  go(t45('distributed') - .05, t45('distributed') + .95, VC); hold(t45('distributed') + .95, END - .9, VC, .96);
+  const VR = fit(C.st, [...box(C.W(170, 190), 70, 70, 170), ...ends('resize · HEIC', C.W(170, 380), 24), ...box(C.W(-40, 230), 90, 45, 70), ...box(C.W(380, 150), 60, 60, 120), C.W(170, 40)], { pad: .12 }).orbit;
+  go(t45('distributed') - .05, t45('distributed') + .95, VC); hold(t45('distributed') + .95, t45('red') - .4, VC, .96); go(t45('red') - .4, t45('red') + .6, VR); hold(t45('red') + .6, t45('push') - .3, VR, .96); go(t45('push') - .3, t45('push') + .8, VC); hold(t45('push') + .8, END - .7, VC, .97);
   // "Distributed Traces are the GPS tracker for a single user request": the TRACES slab
   put('tr', 'panel', 'The TRACES slab: a span bar, its parts named.', TR, { kind: 'traces', title: 'TRACES' }, { a: 0, sc: 2.0, rot: Math.PI / 4 }); key('tr', 'draw', 0, 0); grow('tr', t45('traces') - .2, { sc: 2.0 });
   // "from engine-X, to API server four, to the message queue, to GPU worker twelve, to the Vector Database": each hop on its name, a request travelling them
@@ -93,8 +94,8 @@ export function build(X) {
   label('l-zero', 'errors 0%', C.W(470, -50), t45('zero'), { px: PX, color: P_.tealDeep });
   status('hud-fixed', 'ERRORS · 0%', t45('zero') - .2, END - .3, { color: P_.teal, ink: '#f7f3ea' });
   // "and finally pour yourself a coffee"
-  put('mug', 'mug', 'A coffee mug, steaming.', C.W(-140, -310), {}, { a: 0, rot: Math.PI / 4 }); grow('mug', t45('pour') - .2); run('mug', 'steam', t45('pour'), END, .5);
-  go(END - .9, END, iso(station('whole'), 0, 0, 1000));
+  put('mug', 'mug', 'A coffee mug, steaming.', C.W(-140, -310), {}, { a: 0, rot: Math.PI / 4 }); grow('mug', t45('zero') + .3); run('mug', 'steam', t45('zero') + .3, END, .5);
+  go(END - .7, END, iso(station('whole'), 0, 0, 1000));
   settle();
   return 'Observe: all green but blind, three pillars, follow one request (sheet 03, plan v2).';
 }

@@ -6,7 +6,8 @@
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"orbit":[77781.7,0,-77781.7,45,35.264,4000,20,1000]},"id":"camera","type":"camera","about":"Isometric, travelling from picture to picture across the paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"$$$","px":54,"face":"strong","color":"#557973","align":"center","stand":true,"tilt":35.264},"id":"l-money","type":"label","about":"\"$$$\"","at":{"x":77408.5,"y":40,"z":-77702.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"screen":"selfie","stand":true},"id":"ph0","type":"phone","about":"The VibeLens phone: the app making money.","at":{"x":77629,"y":0,"z":-77482,"a":0,"rot":1,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"$$$","px":54,"face":"strong","color":"#557973","align":"center","stand":true,"tilt":35.264},"id":"l-money","type":"label","about":"\"$$$\"","at":{"x":77347.3,"y":40,"z":-77763.7,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"os":"mac"},"id":"lap-mac","type":"laptop","about":"A mac laptop, its lid open.","at":{"x":77400.4,"y":0,"z":-77498.4,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":1,"rx":5,"rz":5,"seed":100,"scale":2.8},"id":"dev-mac","type":"crowd","about":"An engineer: a little ink figure.","at":{"x":77330.4,"y":0,"z":-77568.4,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"os":"win"},"id":"lap-win","type":"laptop","about":"A win laptop, its lid open.","at":{"x":77604.5,"y":0,"z":-77506.5,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -47,8 +48,8 @@
   {"params":{"text":"TRUCK","px":26,"face":"strong","align":"center"},"id":"l-truck","type":"label","about":"\"TRUCK\"","at":{"x":81981.7,"y":0,"z":-81246.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"EVERY BOX · EVERY SHIP","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-fit","type":"pill","about":"The status tag \"EVERY BOX · EVERY SHIP\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"L":220},"id":"img","type":"container","about":"The container that will hold the backend.","at":{"x":84773.6,"y":0,"z":-84847.1,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"w":170,"h":6,"d":220,"top":"FROM python:3.12 / COPY . /app / RUN pip install","face":"code","px":13},"id":"file","type":"block","about":"A Dockerfile: a paper card with three short lines.","at":{"x":84468.2,"y":0,"z":-84615.2,"a":0,"rot":-0.1,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Dockerfile","px":26,"face":"strong","align":"center","stand":true,"tilt":35.264},"id":"l-file","type":"label","about":"\"Dockerfile\"","at":{"x":84260,"y":0,"z":-84823.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"w":240,"h":6,"d":260,"top":"FROM python:3.12 / COPY . /app / RUN pip install","face":"code","px":14},"id":"file","type":"block","about":"A Dockerfile: a paper card with three short lines.","at":{"x":84468.2,"y":0,"z":-84615.2,"a":0,"rot":-0.1,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Dockerfile","px":28,"face":"strong","align":"center","stand":true,"tilt":35.264},"id":"l-file","type":"label","about":"\"Dockerfile\"","at":{"x":84235.5,"y":0,"z":-84847.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"request","text":"code","w":74,"d":40},"id":"in0","type":"token","about":"A tile \"code\" packed into the container.","at":{"x":84468.2,"y":8,"z":-84615.2,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"request","text":"runtime","w":74,"d":40},"id":"in1","type":"token","about":"A tile \"runtime\" packed into the container.","at":{"x":84468.2,"y":8,"z":-84615.2,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"request","text":"libs","w":74,"d":40},"id":"in2","type":"token","about":"A tile \"libs\" packed into the container.","at":{"x":84468.2,"y":8,"z":-84615.2,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -73,7 +74,7 @@
  "span": ["my-machine","containers","one-image"],
  "made": {
   "by": "hand",
-  "at": 1795801226219,
+  "at": 1795801796778,
   "notes": "Docker: works on my machine, every box fits every ship, one sealed image (sheet 03, plan v2)."
  }
 }

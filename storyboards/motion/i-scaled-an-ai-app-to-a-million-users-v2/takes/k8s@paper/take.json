@@ -22,7 +22,7 @@
   {"params":{"text":"×10 traffic","px":22,"face":"code","color":"#c4705a","align":"center"},"id":"l-x10","type":"label","about":"\"×10 traffic\"","at":{"x":88078.4,"y":0,"z":-88641.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"fail"},"id":"x1","type":"status","about":"A fail marker.","at":{"x":88472.1,"y":0,"z":-88601.6,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"fail"},"id":"x2","type":"status","about":"A fail marker.","at":{"x":88630.5,"y":0,"z":-88612.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"n":11},"id":"q","type":"queue","about":"The message queue, full of job tickets.","at":{"x":88810.1,"y":0,"z":-88320.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"n":11},"id":"q","type":"queue","about":"The message queue, full of job tickets.","at":{"x":88810.1,"y":0,"z":-88320.2,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"50,000 jobs","px":22,"face":"code","color":"#c4705a","align":"center"},"id":"l-jobs","type":"label","about":"\"50,000 jobs\"","at":{"x":88992.4,"y":0,"z":-88208.6,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"STATUS · 20 MIN WAIT","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#f1bdab"},"id":"hud-wait","type":"pill","about":"The status tag \"STATUS · 20 MIN WAIT\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"n":3},"id":"g0","type":"gpu","about":"GPU servers: tall porcelain slabs with chips.","at":{"x":91522.4,"y":0,"z":-91816.3,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -43,7 +43,7 @@
   {"params":{"n":2},"id":"e1","type":"gpu","about":"Extra GPU workers, spun up.","at":{"x":91419.7,"y":0,"z":-92032.1,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"n":2},"id":"e2","type":"gpu","about":"Extra GPU workers, spun up.","at":{"x":91566.3,"y":0,"z":-92154.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"6 AM","px":28,"face":"strong","align":"center","stand":true,"tilt":35.264},"id":"l-6am","type":"label","about":"\"6 AM\"","at":{"x":91321.7,"y":0,"z":-92130.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Container Orchestration","px":22,"face":"strong","align":"center"},"id":"l-orch","type":"label","about":"\"Container Orchestration\"","at":{"x":92561.4,"y":0,"z":-91753.1,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Container Orchestration","px":26,"face":"strong","align":"center"},"id":"l-orch","type":"label","about":"\"Container Orchestration\"","at":{"x":92561.4,"y":0,"z":-91753.1,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"size":150},"id":"tw","type":"k8s","about":"Kubernetes: a porcelain tower with a ship's wheel on its top.","at":{"x":92328.7,"y":0,"z":-91985.8,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"logo":"logo-kubernetes","name":"Kubernetes","size":62},"id":"lg-k8s","type":"logotile","about":"Kubernetes's real logo on a keycap.","at":{"x":92103.4,"y":0,"z":-91956.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"logo":"amazon-web-services-logo","name":"AWS","size":56},"id":"lg37-0","type":"logotile","about":"AWS's real logo on a keycap.","at":{"x":92168.6,"y":0,"z":-92315.6,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -78,7 +78,7 @@
   {"params":{"text":"AUTO-SCALING","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-auto","type":"pill","about":"The status tag \"AUTO-SCALING\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"size":150},"id":"tw4","type":"k8s","about":"Kubernetes: the tower.","at":{"x":98758.3,"y":0,"z":-98807.3,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"raw Kubernetes","px":22,"face":"code","align":"center"},"id":"l-raw","type":"label","about":"\"raw Kubernetes\"","at":{"x":98991,"y":0,"z":-98574.6,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"resume-driven development","px":24,"face":"code","color":"#c4705a","align":"center","stand":true,"tilt":35.264},"id":"l-resume","type":"label","about":"\"resume-driven development\"","at":{"x":98627.5,"y":0,"z":-99362.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"resume-driven development","px":32,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"l-resume","type":"label","about":"\"resume-driven development\"","at":{"x":98627.5,"y":0,"z":-99362.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":3,"rx":40,"rz":40,"seed":121,"scale":3},"id":"team","type":"crowd","about":"A small team: three little ink figures.","at":{"x":99099.5,"y":0,"z":-98805.6,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"warn"},"id":"team-q","type":"status","about":"A small mustard warning: do they need it?","at":{"x":99089.6,"y":0,"z":-98942.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"w":320,"h":14,"d":180,"r":22},"id":"mtray","type":"block","about":"A small porcelain tray: managed services.","at":{"x":99252.3,"y":0,"z":-99105.3,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -106,7 +106,7 @@
  "span": ["three-am","cant-leave-on","port-captain","reality-check"],
  "made": {
   "by": "hand",
-  "at": 1795801323005,
+  "at": 1795801876497,
   "notes": "Kubernetes: 3:14 AM, a hundred GPUs, the port captain, the reality check (sheet 03, plan v2)."
  }
 }

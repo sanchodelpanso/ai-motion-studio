@@ -12,7 +12,7 @@
   {"params":{"w":80,"h":80,"d":80,"front":"2","right":"2","face":"strong"},"id":"api1","type":"block","about":"API server 2: a porcelain cube.","at":{"x":109471,"y":0,"z":-109520,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"w":80,"h":80,"d":80,"front":"3","right":"3","face":"strong"},"id":"api2","type":"block","about":"API server 3: a porcelain cube.","at":{"x":109498.3,"y":0,"z":-109351.3,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"w":80,"h":80,"d":80,"front":"4","right":"4","face":"strong"},"id":"api3","type":"block","about":"API server 4: a porcelain cube.","at":{"x":109618,"y":0,"z":-109373,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"n":11},"id":"q","type":"queue","about":"The message queue.","at":{"x":109689.2,"y":0,"z":-109542.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"n":11},"id":"q","type":"queue","about":"The message queue.","at":{"x":109689.2,"y":0,"z":-109542.2,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"n":3},"id":"gp","type":"gpu","about":"GPU workers.","at":{"x":109669.5,"y":0,"z":-109816.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"size":120},"id":"em","type":"embed","about":"The embedding model: the glass prism.","at":{"x":109974.8,"y":0,"z":-109680.9,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"h":130,"r":60},"id":"vdb","type":"vectordb","about":"The vector database.","at":{"x":109965.5,"y":0,"z":-109916.5,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -46,7 +46,7 @@
   {"params":{"text":"GPU queue","px":20,"face":"code","color":"#2b2622","align":"left"},"id":"g2","type":"label","about":"\"GPU queue\"","at":{"x":113367.9,"y":0,"z":-112878,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"memory usage","px":20,"face":"code","color":"#2b2622","align":"left"},"id":"g3","type":"label","about":"\"memory usage\"","at":{"x":113416.9,"y":0,"z":-112829,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"screen":"home","stand":true},"id":"ph","type":"phone","about":"The engineer's phone: an alert.","at":{"x":112965.4,"y":0,"z":-112573.4,"a":0,"rot":1,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"errors > 1%","px":22,"face":"code","color":"#c4705a","align":"center"},"id":"l-err","type":"label","about":"\"errors > 1%\"","at":{"x":113185.8,"y":0,"z":-112353,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"errors > 1%","px":22,"face":"code","color":"#c4705a","align":"center"},"id":"l-err","type":"label","about":"\"errors > 1%\"","at":{"x":113221.7,"y":0,"z":-112486.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"logs","title":"LOGS"},"id":"log","type":"panel","about":"The LOGS slab: timestamped lines, one coral.","at":{"x":113443.9,"y":0,"z":-113296.9,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":2}},
   {"params":{"text":"flight recorder","px":22,"face":"code","align":"center"},"id":"l-rec","type":"label","about":"\"flight recorder\"","at":{"x":113652.1,"y":0,"z":-113088.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"traces","title":"TRACES"},"id":"tr","type":"panel","about":"The TRACES slab: a span bar, its parts named.","at":{"x":116464.4,"y":0,"z":-116880.8,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":2}},
@@ -83,7 +83,7 @@
  "span": ["all-green","three-pillars","the-trace"],
  "made": {
   "by": "hand",
-  "at": 1795801551591,
+  "at": 1795801876514,
   "notes": "Observe: all green but blind, three pillars, follow one request (sheet 03, plan v2)."
  }
 }

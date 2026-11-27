@@ -45,7 +45,7 @@ export function build(X) {
   const VA = fit(A.st, [...box(A.W(-1180, -60), 150, 150, 30), ...box(A.W(-1120, 230), 85, 45, 300, 1), ...box(A.W(40, 40), 490, 490, 60), ...box(A.W(1180, 160), 120, 90, 60), ...box(A.W(760, -260), 70, 70, 100), ...box(A.W(820, 230), 60, 200, 150), A.W(-1180, 330), A.W(1150, 330)], { pad: .04, top: .08 }).orbit;
   camera(iso(A.st, 0, 0, 1000));
   // "Zoom all the way out": the camera pulls back as everything rises, from the middle out
-  go(.1, t46('look') + .3, VA); hold(t46('look') + .3, t47('next') - .2, VA, .96);
+  go(.1, t46('look') + .3, VA); hold(t46('look') + .3, t47('next') - .1, VA, .96);
   const order = [...PIECES].sort((a, b) => Math.hypot(a[3], a[4]) - Math.hypot(b[3], b[4]));
   order.forEach(([id, type, params, u, v, onTray, sc, rot], i) => {
     const t = .15 + i * .1;
@@ -66,13 +66,13 @@ export function build(X) {
   const PX = 44, name = (id, text, [u, v], w, n = 0, y = 200) => label(`n-${id}`, text, A.W(u, v), t46(w, n), { px: PX, face: 'strong', color: P_.ink, along: 'stand', y });
   const lit = (id, ch, w, v = 1, n = 0) => ramp(id, ch, t46(w, n) - .05, .35, 0, v);
   ['api0', 'api1', 'api2', 'api3'].forEach((id, k) => ramp(id, 'glow', t46('frameworks') + k * .06, .3, 0, .8)); name('api', 'Frameworks', [-500, -60], 'frameworks', 0, 200);
-  lit('pg', 'glow', 'relational', .8); name('pg', 'SQL', [30, -230], 'relational', 0, 250);
+  lit('pg', 'glow', 'relational', .8); name('pg', 'SQL', [30, -230], 'relational', 0, 300);
   ramp('bucket', 'paper', t46('object'), .5, 0, 1, 'eout'); name('s3', 'Storage', [200, -200], 'object', 0, 330);
-  lit('gate', 'pass', 'auth'); key('gate', 'pill', 0, 0); key('gate', 'pill', t46('rate') - .01, 0); key('gate', 'pill', t46('rate'), 3); name('gate', 'Auth', [-880, 60], 'auth', 0, 300);
-  ramp('queue', 'lit', t46('message'), .2, 0, 5); name('q', 'Queues', [-60, 110], 'message', 0, 120);
-  lit('redis', 'hit', 'redis', .8); name('redis', 'Redis', [-170, -170], 'redis', 0, 160);
+  lit('gate', 'pass', 'auth'); key('gate', 'pill', 0, 0); key('gate', 'pill', t46('rate') - .01, 0); key('gate', 'pill', t46('rate'), 3); name('gate', 'Auth', [-880, 60], 'auth', 0, 370);
+  ramp('queue', 'lit', t46('message'), .2, 0, 5); name('q', 'Queues', [-60, 110], 'message', 0, 200);
+  lit('redis', 'hit', 'redis', .8); name('redis', 'Redis', [-170, -170], 'redis', 0, 220);
   lit('cdn', 'glow', 'cdns'); name('cdn', 'CDN', [770, -300], 'cdns', 0, 170);
-  lit('embed', 'glow', 'embeddings'); lit('vdb', 'glow', 'vector', .8); name('vec', 'Vectors', [380, 90], 'embeddings', 0, 250);
+  lit('embed', 'glow', 'embeddings'); lit('vdb', 'glow', 'vector', .8); name('vec', 'Vectors', [380, 90], 'embeddings', 0, 320);
   lit('lb', 'glow', 'reverse', .8); name('lb', 'Proxy', [-650, 80], 'reverse', 0, 200);
   ['dock0', 'dock1'].forEach((id, k) => ramp(id, 'glow', t46('docker') + k * .08, .3, 0, 1)); name('dock', 'Docker', [-170, 220], 'docker', 0, 160);
   lit('k8s', 'glow', 'kubernetes'); run('k8s', 'spin', t46('kubernetes'), END, .3); name('k8s', 'Kubernetes', [530, -170], 'kubernetes', 0, 240);
@@ -88,10 +88,10 @@ export function build(X) {
   // ═════════ scene 47 · do you have that problem yet? (station back) ═════════
   const B = at('back'), road = (z, ortho, pitch = 57) => [B.st[0], 0, B.st[1] + z, 0, pitch, 2200, 20, ortho];
   // the camera swings round from the isometric picture onto the roadmap's straight-on view, as scene 3 did the other way
-  go(t47('next') - .2, t47('roadmap'), road(-40, 980)); hold(t47('roadmap'), END, road(-40, 980), .94);
+  go(t47('next') - .1, t47('next') + .9, road(-40, 980)); hold(t47('next') + .9, END, road(-40, 980), .94);
   // "The next time you open a backend roadmap": the keycap rings land round a wide empty middle
   put('tiles', 'tiles', 'The backend roadmap again: rings of porcelain keycaps round a wide empty middle.', B.st, { rings: 5, inner: 380, seed: 17 });
-  key('tiles', 'in', 0, 0); key('tiles', 'pull', 0, 0); key('tiles', 'fade', 0, 0); ramp('tiles', 'in', t47('next'), 1.6, 0, 1, 'linear');
+  key('tiles', 'in', 0, 0); key('tiles', 'pull', 0, 0); key('tiles', 'fade', 0, 0); ramp('tiles', 'in', t47('next') + .35, 1.5, 0, 1, 'linear');
   // "stop asking: How do I learn all fifty of these?": the old question typed in the search bar, then it goes
   put('search', 'search', 'The search bar: "how do I learn all fifty of these?"', [B.st[0], B.st[1] - 250], { query: 'how do I learn all 50 of these?', px: 24, stand: true, tilt: 57 }, { a: 0, y: 14 });
   key('search', 'type', 0, 0); key('search', 'caret', 0, 0); grow('search', t47('stop') - .2); ramp('search', 'type', t47('how'), t47('these') - t47('how') + .4, 0, 1, 'linear');

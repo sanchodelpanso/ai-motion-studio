@@ -6,7 +6,7 @@
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"orbit":[21213.2,0,-21213.2,45,35.264,4000,20,1000]},"id":"camera","type":"camera","about":"Isometric, travelling from picture to picture across the paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{},"id":"srv","type":"server","about":"API Server.","at":{"x":21333.9,"y":0,"z":-21431.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{},"id":"srv","type":"server","about":"API Server.","at":{"x":21333.9,"y":0,"z":-21431.9,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"API Server","px":20,"face":"code","align":"center"},"id":"l-srv","type":"label","about":"\"API Server\"","at":{"x":21464.9,"y":0,"z":-21244.4,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"screen":"home","stand":true},"id":"ph","type":"phone","about":"The VibeLens phone standing, its home screen.","at":{"x":21101.8,"y":0,"z":-20758.9,"a":0,"rot":1,"rx":0,"rz":0,"sc":1}},
   {"params":{"n":1},"id":"gpu","type":"gpu","about":"The AI model: a tall porcelain slab with a chip.","at":{"x":21263.8,"y":0,"z":-21827.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -114,7 +114,7 @@
  "span": ["frozen-screen","the-jam","accept-vs-do","coffee-shop","the-ticket","workers"],
  "made": {
   "by": "hand",
-  "at": 1795800816035,
+  "at": 1795801759899,
   "notes": "Queue: freeze, ticket rail, workers + the dam (ref flow-ch03, plan v2)."
  }
 }

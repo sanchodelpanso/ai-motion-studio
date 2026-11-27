@@ -19,7 +19,7 @@ export function build(X) {
   const V14 = fit(A.st, [...box(SRV, 120, 75, 92), ...box(PH, 85, 45, 300, 1), ...box(GPU, 40, 80, 170), ...ends('AI model · 8–15 s', A.W(470, -90), 18), ...ends('12 s', A.W(-400, 230), 26), ...ends('synchronous', A.W(-160, -60), 20)], { pad: .07 }).orbit;
   const V15 = fit(A.st, [...box(SRV, 120, 75, 92), ...box(A.W(-380, -90), 150, 150, 30), ...ends('THREADS FULL · 12s GPU', A.W(300, 85), 20), ...ends('TIMEOUT', A.W(40, 250), 20), ...ends('20ms home', A.W(-160, 300), 18), ...ends('50 at once', A.W(-380, 70), 20), A.W(-220, 265)], { pad: .06 }).orbit;
   camera(iso(A.st, 0, 0, 1000)); go(.05, .9, V14); hold(.9, t15('with') - .2, V14, .95); go(t15('with') - .2, t15('with') + .8, V15); hold(t15('with') + .8, t16('you'), V15, .96);
-  put('srv', 'server', 'API Server.', SRV); label('l-srv', 'API Server', A.W(200, 90), .3, { px: PX });
+  put('srv', 'server', 'API Server.', SRV, {}, { a: 0 }); grow('srv', .2); label('l-srv', 'API Server', A.W(200, 90), .5, { px: PX });
   put('ph', 'phone', 'The VibeLens phone standing, its home screen.', PH, { screen: 'home', stand: true }, { rot: 1.0, a: 0 }); grow('ph', .2);
   // "generating a high-res stylized photo is slow … eight to fifteen seconds of heavy GPU math": the AI model at the back
   put('gpu', 'gpu', 'The AI model: a tall porcelain slab with a chip.', GPU, { n: 1 }); key('gpu', 'count', 0, 0); ramp('gpu', 'count', t14('generating'), .5, 0, 1, 'eout');

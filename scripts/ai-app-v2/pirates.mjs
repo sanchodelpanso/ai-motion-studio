@@ -20,9 +20,9 @@ export function build(X) {
   const VA = fit(A.st, [...box(A.W(-300, -120), 200, 200, 30), ...box(SRV, 120, 75, 92), ...box(BKT, 75, 75, 160), ...box(A.W(-420, 215), 90, 70, 40), ...ends('Object Storage', A.W(150, 300), 20), ...ends('BLEEDING $', A.W(480, 30), 20), ...ends('10K REQ/HR', A.W(470, -10), 20), ...ends('?user_id=403', A.W(-90, 250), 20), ...ends('Bots', A.W(-420, 320), 20)], { pad: .05 }).orbit;
   camera(iso(A.st, 0, 0, 1000)); go(.05, .9, VA); hold(.9, t10('you') - .02, VA, .965);
   put('users', 'crowd', 'Users from Reddit: an oval crowd of little ink figures.', A.W(-300, -120), { kind: 'people', n: 380, rx: 190, rz: 190, seed: 21, scale: 1.3 });
-  key('users', 'count', 0, .25); ramp('users', 'count', .1, 1.6, .25, 1, 'eout'); run('users', 'walk', 0, t10('you') + 1, .5);
+  key('users', 'count', 0, 0); ramp('users', 'count', .15, 1.6, 0, 1, 'eout'); run('users', 'walk', 0, t10('you') + 1, .5);
   label('l-users', 'users', A.W(-300, 60), .8, { px: PX });
-  put('server', 'server', 'API Server: the porcelain block with a gear.', SRV);
+  put('server', 'server', 'API Server: the porcelain block with a gear.', SRV, {}, { a: 0 }); grow('server', .2);
   label('l-srv', 'API Server', A.W(300, 25), .3, { px: PX });
   const UP = [[[-120, -170], [40, -175], [190, -150]], [[-105, -95], [50, -105], [200, -105]]];
   UP.forEach((pts, k) => { path(`u${k}`, 'A dashed path from the users to the API Server, teal requests riding it.', A, pts); flowOn(`u${k}`, .3 + k * .15, t10('you'), .45); });

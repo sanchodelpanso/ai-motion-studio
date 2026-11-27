@@ -13,9 +13,11 @@ export function build(X) {
   // ═════════ scene 33 · it works on my machine (station machine) ═════════
   const A = at('machine'), LAP = [['mac', -470, -40], ['win', -320, 40], ['linux', -170, 120]].map(([os, u, v]) => [os, A.W(u, v)]), SRV = A.W(250, -40), GPU = A.W(430, -200);
   const VA = fit(A.st, [...LAP.flatMap(([, w]) => box(w, 80, 60, 110)), ...box(SRV, 120, 75, 92), ...box(GPU, 40, 80, 170), ...ends('"works on my machine"', A.W(-300, -280), 26, 'stand', 0), ...ends('Ubuntu', A.W(250, 100), PX), ...ends('Python 3.12', A.W(-520, 100), PX), ...ends('CUDA 12.4', A.W(460, -60), PX), A.W(-170, 260)], { pad: .05 }).orbit;
-  camera(iso(A.st, 0, 0, 1000)); go(.05, .9, VA); hold(.9, t34('you'), VA, .96);
+  const VL = fit(A.st, [...LAP.flatMap(([, w]) => box(w, 80, 60, 110)), ...ends('"works on my machine"', A.W(-300, -280), 26, 'stand', 0), ...ends('Python 3.12', A.W(-520, 100), PX), ...box(A.W(-320, 60), 85, 45, 300, 1), A.W(-170, 260)], { pad: .08 }).orbit;
+  camera(iso(A.st, 0, 0, 1000)); go(.05, .9, VL); hold(.9, t33('your') - .3, VL, .95); go(t33('your') - .3, t33('your') + .8, VA); hold(t33('your') + .8, t34('you'), VA, .96);
   // "VibeLens is making real money now"
-  label('l-money', '$$$', A.W(-320, -120), t33('real'), { px: 54, face: 'strong', along: 'stand', y: 40, color: P_.tealDeep }); unlabel('l-money', t33('engineers'), .4);
+  put('ph0', 'phone', 'The VibeLens phone: the app making money.', A.W(-320, 60), { screen: 'selfie', stand: true }, { a: 0, rot: 1.0 }); grow('ph0', .15); gone('ph0', t33('hire'));
+  label('l-money', '$$$', A.W(-320, -170), t33('real'), { px: 54, face: 'strong', along: 'stand', y: 40, color: P_.tealDeep }); unlabel('l-money', t33('hire'), .4);
   // "you hire three more engineers": three laptops open, a person behind each
   LAP.forEach(([os, w], k) => {
     put(`lap-${os}`, 'laptop', `A ${os} laptop, its lid open.`, w, { os }, { a: 0, rot: Math.PI / 4 }); key(`lap-${os}`, 'open', 0, 0); show(`lap-${os}`, t33('hire') + k * .2); ramp(`lap-${os}`, 'open', t33('three') + k * .2, .5, 0, 1, 'eout');
@@ -69,13 +71,13 @@ export function build(X) {
   // ═════════ scene 35 · one sealed image (station image) ═════════
   const C = at('image'), BOX = C.W(-60, -30), FILE = C.W(-440, -60), LAPC = C.W(-430, 230), S1 = C.W(170, 220), S4 = C.W(330, 120), GPC = C.W(470, -40);
   const VC = fit(C.st, [...box(BOX, 90, 120, 120), ...box(FILE, 90, 110, 10), ...box(LAPC, 80, 60, 110), ...box(S1, 60, 60, 110), ...box(S4, 60, 60, 110), ...box(GPC, 40, 80, 170), ...ends('Dockerfile', C.W(-440, -230), 26, 'stand', 0), ...ends('image', C.W(-60, 130), 26), ...ends('laptop · Warsaw', C.W(-430, 350), PX), C.W(470, -330)], { pad: .05 }).orbit;
-  const VC1 = fit(C.st, [...box(BOX, 90, 120, 120), ...box(FILE, 90, 110, 10), ...ends('Dockerfile', C.W(-440, -230), 26, 'stand', 0), ...ends('image', C.W(-60, 130), 26)], { pad: .08 }).orbit;
+  const VC1 = fit(C.st, [...box(BOX, 90, 120, 120), ...box(FILE, 130, 130, 10), ...ends('Dockerfile', C.W(-440, -250), 28, 'stand', 0), ...ends('image', C.W(-60, 130), 26)], { pad: .08 }).orbit;
   go(t35('docker') - .1, t35('docker') + .9, VC1); hold(t35('docker') + .9, t35('if') - .2, VC1, .95); go(t35('if') - .2, t35('if') + 1.0, VC); hold(t35('if') + 1.0, END - .9, VC, .97);
   // "Docker does the exact same thing for your backend": the container, doors open
   put('img', 'container', 'The container that will hold the backend.', BOX, { L: 220 }, { a: 0 }); drop('img', t35('docker'), { h: 200 }); key('img', 'open', 0, 0); ramp('img', 'open', t35('bundles') - .3, .6, 0, 1);
   // "a short recipe called a Dockerfile": a paper card with its lines
-  put('file', 'block', 'A Dockerfile: a paper card with three short lines.', FILE, { w: 170, h: 6, d: 220, top: 'FROM python:3.12 / COPY . /app / RUN pip install', face: 'code', px: 13 }, { a: 0, rot: -.1 }); grow('file', t35('recipe') - .1);
-  label('l-file', 'Dockerfile', C.W(-440, -230), t35('dockerfile'), { px: 26, face: 'strong', along: 'stand', y: 0 });
+  put('file', 'block', 'A Dockerfile: a paper card with three short lines.', FILE, { w: 240, h: 6, d: 260, top: 'FROM python:3.12 / COPY . /app / RUN pip install', face: 'code', px: 14 }, { a: 0, rot: -.1 }); grow('file', t35('docker') + .5);
+  label('l-file', 'Dockerfile', C.W(-440, -250), t35('recipe'), { px: 28, face: 'strong', along: 'stand', y: 0 });
   // "bundles your code, the exact language runtime, and every picky system library": three tiles slide in
   [['code', 'code'], ['runtime', 'runtime'], ['libs', 'library']].forEach(([s, w], k) => { put(`in${k}`, 'token', `A tile "${s}" packed into the container.`, FILE, { kind: 'request', text: s, w: 74, d: 40 }, { a: 0, y: 8, rot: Math.PI / 4 }); send(`in${k}`, [C.W(-400, -40 + k * 30), C.W(-200, -20), C.W(-60, 60)], t35(w), 1.0); });
   // "into one sealed, immutable package called an image": the doors close; image

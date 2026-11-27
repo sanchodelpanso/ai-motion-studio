@@ -33,14 +33,16 @@ export function build(X) {
   // "Two of your API containers run out of memory and crash": two go coral, crosses
   for (const k of [1, 2]) { ramp(`c${k}`, 'hot', t36('memory') + (k - 1) * .3, .4, 0, 1); coin(`x${k}`, 'fail', [C4[k][0] + 70, C4[k][1] + 70], t36('crash') + (k - 1) * .2); }
   // "fifty thousand AI image jobs pile up in your message queue": the queue full; 50,000 jobs
-  put('q', 'queue', 'The message queue, full of job tickets.', Q, { n: 11 }); key('q', 'count', 0, 0); ramp('q', 'count', t36('meanwhile'), 2.2, 0, 11, 'linear');
+  put('q', 'queue', 'The message queue, full of job tickets.', Q, { n: 11 }, { a: 0 }); grow('q', t36('meanwhile') - .3); key('q', 'count', 0, 0); ramp('q', 'count', t36('meanwhile'), 2.2, 0, 11, 'linear');
   label('l-jobs', '50,000 jobs', A.W(300, 320), t36('thousand'), { px: PX, color: P_.coralDeep });
   status('hud-wait', 'STATUS · 20 MIN WAIT', t36('twenty'), t37('and') + .6);
 
   // ═════════ scene 37 · a hundred GPUs, just in case (station gpus) ═════════
   const B = at('gpus'), ROW = [-360, -170, 20, 210].map((u, k) => B.W(u, -120 + k * 10)), CB = [[-300, 190], [-160, 230], [-20, 270]].map(([u, v]) => B.W(u, v)), TW = B.W(330, 140);
   const VB = fit(B.st, [...ROW.flatMap(c => box(c, 110, 75, 170)), ...CB.flatMap(c => box(c, 50, 50, 70)), ...box(TW, 90, 90, 260), ...ends('100 GPUs · 24/7', B.W(-80, -330), 28, 'stand', 0), ...ends('Container Orchestration', B.W(330, 330), PX), B.W(520, -220)], { pad: .05 }).orbit;
-  go(t37('and') - .05, t37('and') + .95, VB); hold(t37('and') + .95, t38('if') - .05, VB, .95);
+  const VG = fit(B.st, [...ROW.flatMap(c => box(c, 110, 75, 170)), ...ends('100 GPUs · 24/7', B.W(-80, -330), 28, 'stand', 0)], { pad: .08 }).orbit;
+  const VT = fit(B.st, [...box(TW, 90, 90, 260), ...ends('Container Orchestration', B.W(330, 330), 26), B.W(150, 60), B.W(450, -60), B.W(450, 90)], { pad: .1 }).orbit;
+  go(t37('and') - .05, t37('and') + .95, VG); hold(t37('and') + .95, t37('need') - .3, VG, .95); go(t37('need') - .3, t37('need') + .7, VB); hold(t37('need') + .7, t37('orchestration') - .3, VB, .96); go(t37('orchestration') - .3, t37('orchestration') + .9, VT); hold(t37('orchestration') + .9, t38('if') - .05, VT, .96);
   // "leave a hundred expensive GPU servers running twenty-four hours a day just in case": rows of GPUs, all lit
   ROW.forEach((c, k) => { put(`g${k}`, 'gpu', 'GPU servers: tall porcelain slabs with chips.', c, { n: 3 }); key(`g${k}`, 'count', 0, 0); ramp(`g${k}`, 'count', t37('catch') + k * .2, .5, 0, 1, 'eout'); ramp(`g${k}`, 'count', t37('hundred') + k * .15, .6, 1, 3, 'linear'); ramp(`g${k}`, 'busy', t37('running'), .5, 0, 1); });
   label('l-100', '100 GPUs · 24/7', B.W(-80, -330), t37('twenty-four'), { px: 28, face: 'strong', along: 'stand', y: 0 });
@@ -56,7 +58,7 @@ export function build(X) {
   unlabel('l-100', t37('spin'), .3);
   ROW.forEach((_, k) => { if (k > 1) { key(`g${k}`, 'count', t37('shut') + k * .1, 3); key(`g${k}`, 'count', t37('down') + .4 + k * .1, 0, 'ein'); } });
   // "That is Container Orchestration … Kubernetes, running on a Cloud Provider like AWS, Google Cloud, or Azure"
-  label('l-orch', 'Container Orchestration', B.W(330, 330), t37('orchestration'), { px: PX, face: 'strong' });
+  label('l-orch', 'Container Orchestration', B.W(330, 330), t37('orchestration'), { px: 26, face: 'strong' });
   put('tw', 'k8s', 'Kubernetes: a porcelain tower with a ship\'s wheel on its top.', TW, { size: 150 }, { a: 0 }); drop('tw', t37('kubernetes') - .3, { h: 260 });
   logo('lg-k8s', 'logo-kubernetes', 'Kubernetes', B.W(150, 60), t37('kubernetes'), t38('if'), { size: 62 });
   [['amazon-web-services-logo', 'AWS', 'aws'], ['logo-googlecloud', 'Google Cloud', 'google'], ['logo-azure', 'Azure', 'azure']].forEach(([a, n, w], k) => logo(`lg37-${k}`, a, n, B.W(450 + k * 0, -60 + k * 75), t37(w) - .05, t38('if'), { size: 56 }));
@@ -102,7 +104,7 @@ export function build(X) {
   put('tw4', 'k8s', 'Kubernetes: the tower.', TW4, { size: 150 }, { a: 0 }); grow('tw4', t39('quick'));
   label('l-raw', 'raw Kubernetes', D.W(-300, 170), t39('raw'), { px: PX });
   // "resume-driven development ruins a lot of weekends: most small teams …": the phrase; a small team by the tower
-  label('l-resume', 'resume-driven development', D.W(0, -300), t39('resume-driven'), { px: 24, along: 'stand', y: 0, color: P_.coralDeep }); unlabel('l-resume', t39('managed'), .4);
+  label('l-resume', 'resume-driven development', D.W(0, -300), t39('resume-driven'), { px: 32, face: 'strong', along: 'stand', y: 0, color: P_.ink }); unlabel('l-resume', t39('managed'), .4);
   put('team', 'crowd', 'A small team: three little ink figures.', D.W(-60, 120), { kind: 'people', n: 3, rx: 40, rz: 40, seed: 121, scale: 3 }); key('team', 'count', 0, 0); ramp('team', 'count', t39('small') - .1, .4, 0, 1, 'eout'); key('team', 'count', t39('managed'), 1); key('team', 'count', t39('managed') + .35, 0, 'ein');
   put('team-q', 'status', 'A small mustard warning: do they need it?', D.W(30, 60), { kind: 'warn' }); key('team-q', 'in', 0, 0); ramp('team-q', 'in', t39('need'), .3, 0, 1, 'eout'); key('team-q', 'in', t39('managed'), 1); key('team-q', 'in', t39('managed') + .3, 0);
   // "Managed services like Cloud Run, E-C-S, or Railway give you auto-scaling containers": a tray of three

@@ -53,7 +53,7 @@
   {"params":{"text":"5%","px":28,"face":"strong","color":"#557973","align":"center"},"id":"l-5","type":"label","about":"\"5%\"","at":{"x":105829.2,"y":0,"z":-106515,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"fail"},"id":"x0","type":"status","about":"A fail marker.","at":{"x":106104.6,"y":0,"z":-106381,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"ok"},"id":"v1","type":"status","about":"A ok marker.","at":{"x":106104.6,"y":0,"z":-106381,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"rolled back","px":22,"face":"code","color":"#557973","align":"center"},"id":"l-back","type":"label","about":"\"rolled back\"","at":{"x":106316.3,"y":0,"z":-106169.3,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"rolled back","px":24,"face":"strong","color":"#557973","align":"center","stand":true,"tilt":35.264},"id":"l-back","type":"label","about":"\"rolled back\"","at":{"x":106034.6,"y":150,"z":-106451,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{},"id":"mug2","type":"mug","about":"A coffee mug: a boring Friday deploy.","at":{"x":105660.2,"y":0,"z":-105807.2,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"FRIDAY DEPLOYS · BORING","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-boring","type":"pill","about":"The status tag \"FRIDAY DEPLOYS · BORING\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
@@ -61,7 +61,7 @@
  "span": ["the-typo","assembly-line","canary"],
  "made": {
   "by": "hand",
-  "at": 1795801456001,
+  "at": 1795801847025,
   "notes": "CI/CD: a Friday typo, the belt (Test · Build · Deploy), the canary rolled back (sheet 03, plan v2)."
  }
 }

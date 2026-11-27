@@ -112,6 +112,34 @@ Every piece compared beside its ref crop (solo close-ups and whole sheets) and c
   for the condensed heads) and `anchor: 'left'`; the pill and the search bar can stand facing the camera (`stand`,
   `tilt`) as header tags and floating bars; tiles thicker, turned only part of the way to their rings (`turn`).
 
+## Scene flows (2026-11-27): the whole video staged
+
+From the creator's flow pictures (`refs/flow-ch02…06`, the experiment and roadmap pictures); chapters without a
+picture (launch, docker, Kubernetes, CI/CD, observability, close) are drawn in the same grammar from the object sheets.
+Plan `plan.md` (v1, then v2 after four Sonnet reviews and a merge: `renders/ai-app-v2/reviews/plan/`).
+
+- **One sheet of paper, one station per panel.** Every panel is a small isometric diagram on the paper, 5 m apart
+  along the screen's right (`scripts/ai-app-v2/stage.mjs` `STATIONS`); the camera glides from one to the next (about
+  1 s, never a cut) and creeps closer while a station holds. Each view is measured (`fit`: every piece and every
+  label's two ends inside with a margin, the top kept clear for the status tag).
+- **Twelve takes, one a chapter:** `open@paper` … `close@paper`, each playing on its scenes. A take ends on the next
+  station's entry view (empty paper) and the next one starts there, so the joins are seamless without carrying pieces.
+- **The status tag** ("STATUS · ATTACKED", "10K … ZERO DOWNTIME") is held to the frame's top right at one size
+  (`kit.status`, keyed to the camera by `settle()`), coral for a fault, teal when fixed; it changes by cross-fading.
+- **Words:** names lie on the paper in JetBrains Mono along the isometric axes (as the pictures write them), a few
+  stand facing the camera; caps at least 26 px at 1080p; each typed on the word that names it.
+- **Decisions taken alone (open for the creator):** user counts follow the voice, not the pictures (the narration
+  says 50K for the vector chapter and 150K for scaling; the pictures said 250K / 500K; unspoken counts dropped); no
+  THE EXPERIMENT heading (a heading in a reference is not a request); object storage is the bucket everywhere; logos
+  printed in one ink; scene 19 one station (workers and the dam together); scenes 30–31 one station (the load balancer
+  and the failover); the finale is a new station where the whole architecture stands lit name by name.
+- New parts: `logotile`, `photocard`, `wristband`, `block`; Postgres and the container gained `hot`; paths can drop
+  their head; the log slab's coral rows are its error and warning.
+
+Commands: `node --import tsx scripts/ai-app-v2.mjs write <take…>` stages takes from `scripts/ai-app-v2/<chapter>.mjs`
+and plays them; `strip <take> [step]` draws a contact sheet (a frame every step seconds, with the words said). The
+visual reviews and their fixes: `renders/ai-app-v2/reviews/build1…3`.
+
 ## Commands
 
 `scripts/ai-app-v2.mjs` (`node --import tsx scripts/ai-app-v2.mjs …`):

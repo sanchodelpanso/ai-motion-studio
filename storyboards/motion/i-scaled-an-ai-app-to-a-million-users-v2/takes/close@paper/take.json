@@ -31,13 +31,13 @@
   {"params":{"kind":"people","n":260,"rx":150,"rz":150,"seed":141,"scale":1.4},"id":"users","type":"crowd","about":"users: one piece of the whole backend.","at":{"x":119300.3,"y":0,"z":-119447.3,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"traces","title":"TRACES"},"id":"trc","type":"panel","about":"trc: one piece of the whole backend.","at":{"x":121238.5,"y":0,"z":-120846.6,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Frameworks","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-api","type":"label","about":"\"Frameworks\"","at":{"x":119781.1,"y":200,"z":-119928.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"SQL","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-pg","type":"label","about":"\"SQL\"","at":{"x":119947.7,"y":250,"z":-120511.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"SQL","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-pg","type":"label","about":"\"SQL\"","at":{"x":119947.7,"y":300,"z":-120511.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Storage","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-s3","type":"label","about":"\"Storage\"","at":{"x":120104.6,"y":330,"z":-120594.5,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Auth","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-gate","type":"label","about":"\"Auth\"","at":{"x":119659.4,"y":300,"z":-119512.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Queues","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-q","type":"label","about":"\"Queues\"","at":{"x":120300.4,"y":120,"z":-120031,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Redis","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-redis","type":"label","about":"\"Redis\"","at":{"x":119879.7,"y":160,"z":-120296.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Auth","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-gate","type":"label","about":"\"Auth\"","at":{"x":119659.4,"y":370,"z":-119512.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Queues","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-q","type":"label","about":"\"Queues\"","at":{"x":120300.4,"y":200,"z":-120031,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Redis","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-redis","type":"label","about":"\"Redis\"","at":{"x":119879.7,"y":220,"z":-120296.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"CDN","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-cdn","type":"label","about":"\"CDN\"","at":{"x":120385.2,"y":170,"z":-121120.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Vectors","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-vec","type":"label","about":"\"Vectors\"","at":{"x":120587.1,"y":250,"z":-120366.6,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Vectors","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-vec","type":"label","about":"\"Vectors\"","at":{"x":120587.1,"y":320,"z":-120366.6,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Proxy","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-lb","type":"label","about":"\"Proxy\"","at":{"x":119846.5,"y":200,"z":-119650.6,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Docker","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-dock","type":"label","about":"\"Docker\"","at":{"x":120357.4,"y":160,"z":-119818.5,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Kubernetes","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-k8s","type":"label","about":"\"Kubernetes\"","at":{"x":120374.7,"y":240,"z":-120791.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -64,7 +64,7 @@
  "span": ["whole-picture","back-to-one"],
  "made": {
   "by": "hand",
-  "at": 1795801689347,
+  "at": 1795801847052,
   "notes": "Close: the whole picture lit name by name; the roadmap again, two better questions (plan v2)."
  }
 }

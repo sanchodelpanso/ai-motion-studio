@@ -49,7 +49,7 @@ export function build(X) {
   go(t41('this') - .05, t41('this') + .95, VB); hold(t41('this') + .95, END - .9, VB, .96);
   // "teams build C-I C-D Pipelines": the belt rises, named; CI over its first two stages, CD over the last
   put('pipe', 'pipeline', 'The CI/CD pipeline: a belt with stages Test · Build · Deploy, a check tile over each, a git sign at its start.', PIPE, { stages: ['Test', 'Build', 'Deploy'] }, { a: 0, sc: 2.2 });
-  key('pipe', 'run', 0, 0); key('pipe', 'fail', 0, 0); key('pipe', 'sign', 0, 0); grow('pipe', t41('build'), { sc: 2.2 });
+  key('pipe', 'run', 0, 0); key('pipe', 'fail', 0, 0); key('pipe', 'sign', 0, 0); grow('pipe', t41('this') + .6, { sc: 2.2 });
   label('l-pipe', 'CI / CD pipeline', B.W(-200, 330), t41('pipelines'), { px: PX, face: 'strong' });
   label('l-ci', 'CI', [PIPE[0], PIPE[1] - 230], t41('integration'), { px: 32, face: 'strong', along: 'stand', y: 175, color: P_.tealDeep });
   label('l-cd', 'CD', [PIPE[0], PIPE[1] - 462], t41('deployment'), { px: 32, face: 'strong', along: 'stand', y: 175, color: P_.tealDeep });
@@ -80,7 +80,7 @@ export function build(X) {
   // "If errors spike": it flashes coral; "rolls back to the previous healthy version in seconds": back, rolled back
   ramp('r0', 'hot', t42('errors'), .3, 0, 1); to('v2', 'in', t42('errors'), 0, .2); coin('x0', 'fail', [ROW[0][0] + 70, ROW[0][1] + 70], t42('spike'));
   to('r0', 'hot', t42('back'), 0, .5); to('r0', 'glow', t42('back'), 0, .5); to('x0', 'in', t42('back'), 0, .3); coin('v1', 'ok', [ROW[0][0] + 70, ROW[0][1] + 70], t42('healthy'));
-  label('l-back', 'rolled back', B.W(250, 60), t42('rolls', 1), { px: PX, color: P_.tealDeep });
+  label('l-back', 'rolled back', ROW[0], t42('rolls', 1), { px: 24, face: 'strong', along: 'stand', y: 150, color: P_.tealDeep }); K.unlabel('l-canary', t42('errors'));
   // "making Friday afternoon deploys completely boring": a mug, steaming; the status
   put('mug2', 'mug', 'A coffee mug: a boring Friday deploy.', B.W(-470, -60), {}, { a: 0, rot: Math.PI / 4 }); grow('mug2', t42('making')); run('mug2', 'steam', t42('making'), END, .5);
   status('hud-boring', 'FRIDAY DEPLOYS · BORING', t42('boring') - .3, END - .3, { color: P_.teal, ink: '#f7f3ea' });

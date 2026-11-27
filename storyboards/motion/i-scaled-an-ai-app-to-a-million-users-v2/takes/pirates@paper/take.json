@@ -8,7 +8,7 @@
   {"params":{"orbit":[7071.1,0,-7071.1,45,35.264,4000,20,1000]},"id":"camera","type":"camera","about":"Isometric, travelling from picture to picture across the paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":380,"rx":190,"rz":190,"seed":21,"scale":1.3},"id":"users","type":"crowd","about":"Users from Reddit: an oval crowd of little ink figures.","at":{"x":6712,"y":0,"z":-7005.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"users","px":20,"face":"code","align":"center"},"id":"l-users","type":"label","about":"\"users\"","at":{"x":6932.4,"y":0,"z":-6785.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{},"id":"server","type":"server","about":"API Server: the porcelain block with a gear.","at":{"x":7169.7,"y":0,"z":-7439.1,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{},"id":"server","type":"server","about":"API Server: the porcelain block with a gear.","at":{"x":7169.7,"y":0,"z":-7439.1,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"API Server","px":20,"face":"code","align":"center"},"id":"l-srv","type":"label","about":"\"API Server\"","at":{"x":7313.8,"y":0,"z":-7252.6,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[-293.1,-123.3],[-186.1,-242.6],[-49.4,-318]],"color":"#6f948f","beads":2,"bead":"#6f948f","beadR":7},"id":"u0","type":"path","about":"A dashed path from the users to the API Server, teal requests riding it.","at":{"x":7071.067811865476,"y":0,"z":-7071.067811865476,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[-190.6,-42.1],[-93.3,-163.9],[12.8,-270]],"color":"#6f948f","beads":2,"bead":"#6f948f","beadR":7},"id":"u1","type":"path","about":"A dashed path from the users to the API Server, teal requests riding it.","at":{"x":7071.067811865476,"y":0,"z":-7071.067811865476,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -85,7 +85,7 @@
  "span": ["two-nightmares","who-are-you","the-wristband","allowed","rate-limit"],
  "made": {
   "by": "hand",
-  "at": 1795800520933,
+  "at": 1795801759882,
   "notes": "Pirates: nightmares, auth, authz, rate limit (ref flow-ch02, plan v2)."
  }
 }

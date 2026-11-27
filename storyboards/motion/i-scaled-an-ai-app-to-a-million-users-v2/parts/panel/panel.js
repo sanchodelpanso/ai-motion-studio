@@ -19,9 +19,9 @@ function screen(c, W, H, st, kind) {
     const path = (from, to, col) => { c.strokeStyle = col; c.lineWidth = 3.6; c.lineJoin = 'round'; c.lineCap = 'round'; c.beginPath(); for (let i = from; i <= Math.min(to, Math.floor(upto)); i++) { const [x, y] = pts[i]; if (i === from) c.moveTo(x * W, y * H); else c.lineTo(x * W, y * H); } if (upto < to && upto > from) { const i = Math.floor(upto), u = upto - i, a = pts[i], b = pts[i + 1]; c.lineTo((a[0] + (b[0] - a[0]) * u) * W, (a[1] + (b[1] - a[1]) * u) * H); } c.stroke(); };
     c.strokeStyle = 'rgba(70,64,54,.22)'; c.lineWidth = .5; for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(0, H * i / 4); c.lineTo(W, H * i / 4); c.stroke(); }
   } else if (kind === 'logs') {
-    const rows = ['[ERROR] image_resize failed: OOM', '[INFO]  queue depth 1,284 jobs', '[WARN]  gpu-2 latency 4.1s', '[INFO]  cache hit ratio 0.92', '[ERROR] 429 from 31.4.2.7', '[INFO]  deploy v2.4 canary 5%', '[INFO]  worker-3 picked job 88f1', '[WARN]  disk 81% on pg-1'];
+    const rows = ['[INFO]  queue depth 1,284 jobs', '[INFO]  worker-3 picked job 88f1', '[ERROR] image_resize failed: HEIC', '[WARN]  gpu-12 latency 4.1s', '[INFO]  deploy v2.4 rolled out', '[INFO]  cache hit ratio 0.92', '[INFO]  worker-7 picked job 88f2', '[WARN]  disk 81% on pg-1'];
     const off = st.scroll * 3;
-    // two rows lit coral (the errors) and two teal (the fix), in blocks as the sheet's
+    // two rows lit coral (an error and a warning) and two teal (healthy lines), in blocks as the sheet's
     rows.forEach((r, i) => { const y = (i - off) * H * .13 + H * .1; if (y < -6 || y > H + 6) return; const bg = i === 2 || i === 3 ? 'rgba(232,135,107,.62)' : i === 4 || i === 5 ? 'rgba(111,148,143,.62)' : null; if (bg) { c.fillStyle = bg; c.fillRect(0, y - H * .065, W, H * .13); } write(c, r, W * .03, y, H * .05, { col: P.ink }); });
   } else {
     // the bar itself is raised (see build): here its names, the dotted split and the marker over it
