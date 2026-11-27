@@ -1,5 +1,5 @@
 // A flow (the experiment and rate-limit pictures): a dashed line curving across the paper through p.points [[x, z]…]
-// (mm from the node), an arrowhead at its end, beads riding along it. p.color ink (P.inkSoft), teal or coral; p.beads
+// (mm from the node), an arrowhead at its end (p.head 0: none), beads riding along it. p.color ink (P.inkSoft), teal or coral; p.beads
 // how many; p.bead the beads' colour (the line's by default). draw (0 → 1) the line runs out; flow (loops) the beads
 // ride along, one way; beads (0 → 1) how many of them show.
 function build(p) {
@@ -23,7 +23,7 @@ function update(o, p, ch) {
     k.drawn = dr; const arr = [], upto = k.L * dr;
     for (let s = 0; s < upto; s += k.dash + k.gap) { const a = k.at(s / k.L), b = k.at(Math.min(upto, s + k.dash) / k.L); arr.push(a.x, a.y, a.z, b.x, b.y, b.z); }
     k.line.geometry.setPositions(arr.length ? arr : [0, 0, 0, 0, 0, 0]); k.line.visible = arr.length > 0;
-    if (dr > .05) { const e = k.at(dr), t = k.curve.getTangentAt(Math.min(1, Math.max(0, dr - .001))).normalize(), n = new THREE.Vector3(-t.z, 0, t.x), hl = 16; const l1 = e.clone().addScaledVector(t, -hl).addScaledVector(n, hl * .6), l2 = e.clone().addScaledVector(t, -hl).addScaledVector(n, -hl * .6); k.head.geometry.setPositions([l1.x, l1.y, l1.z, e.x, e.y, e.z, l2.x, l2.y, l2.z, e.x, e.y, e.z]); k.head.visible = true; } else k.head.visible = false;
+    if (dr > .05 && p.head !== 0) { const e = k.at(dr), t = k.curve.getTangentAt(Math.min(1, Math.max(0, dr - .001))).normalize(), n = new THREE.Vector3(-t.z, 0, t.x), hl = 16; const l1 = e.clone().addScaledVector(t, -hl).addScaledVector(n, hl * .6), l2 = e.clone().addScaledVector(t, -hl).addScaledVector(n, -hl * .6); k.head.geometry.setPositions([l1.x, l1.y, l1.z, e.x, e.y, e.z, l2.x, l2.y, l2.z, e.x, e.y, e.z]); k.head.visible = true; } else k.head.visible = false;
   }
   const n = k.beads.length;
   k.beads.forEach((b, i) => { const u = ((fl + i / n) % 1 + 1) % 1, on = i < Math.round(bs * n) && u <= dr; b.visible = on; if (on) { const q = k.at(u); b.position.set(q.x, 0, q.z); } });

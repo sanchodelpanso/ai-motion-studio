@@ -1,0 +1,22 @@
+{
+ "$name": "photocard",
+ "about": "A photo as a card (the flows' photo, neon_night.jpg, raw photo tile, the READY portrait): a thin porcelain card, a picture inset in its top (photo, a board picture; else drawn hills and a sun), caption printed under it. stand: standing facing +z, leaned back tilt degrees. in pops it up, glow lights it, blocked turns it coral (refused), noir puts a neon filter on the picture.",
+ "size": [92,70],
+ "params": {
+  "photo": {"kind":"text","default":"","about":"the picture asset (none: a drawn landscape)"},
+  "caption": {"kind":"text","default":"","about":"printed under the picture"},
+  "w": {"kind":"number","default":92,"about":"mm"},
+  "d": {"kind":"number","default":70,"about":"mm"},
+  "t": {"kind":"number","default":5,"about":"thickness mm"},
+  "stand": {"kind":"number","default":0,"about":"1: standing facing +z"},
+  "tilt": {"kind":"number","default":0,"about":"degrees leaned back when standing"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"it pops up, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"},
+  "blocked": {"kind":"number","default":0,"about":"refused: coral, 0 → 1"},
+  "noir": {"kind":"number","default":0,"about":"the neon filter on the picture, 0 → 1"}
+ },
+ "code": {"file":"parts/photocard/photocard.js"},
+ "made": {"by":"hand","at":1795799408028}
+}

@@ -9,6 +9,10 @@
 //   node --import tsx scripts/ai-app-v2.mjs solo <type> [params] [ortho] [channels]   one object close up, isometric
 //                                                                     (a scratch take solo@test, removed after; ROT=rad turns it)
 //   node --import tsx scripts/ai-app-v2.mjs frames <take> [t…]        draw moments → renders/ai-app-v2/<take>/
+//   node --import tsx scripts/ai-app-v2.mjs write <take…>             stage the scene flows' takes (scripts/ai-app-v2/<chapter>.mjs,
+//                                                                     plan docs/ai-app-million-users-v2/plan.md) and play them
+//   node --import tsx scripts/ai-app-v2.mjs strip <take> [step] [t0] [t1]   a contact sheet of a take: a frame every step s
+//                                                                     (1.5), each labelled with its time and the words said
 //
 // part.json is written once and then belongs to the board (the app's Objects tab edits it); the code is the part's .js.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,6 +20,25 @@ import path from 'node:path';
 import { readGraph, writeGraph } from '../tools/motion/project-files.ts';
 import { TYPES } from './ai-app-v2/types.mjs';
 import { sheet } from './ai-app-v2/sheet.mjs';
+import { take, finish, voiceWords } from './ai-app-v2/stage.mjs';
+import { execFileSync } from 'node:child_process';
+
+// the scene-flow takes: one a chapter, each starting where the camera of the one before it ended (an empty stretch of
+// paper on the way to its first picture)
+export const TAKES = {
+  'open@paper': ['open', ['roadmap-wall', 'you-dont', 'vibelens']],
+  'launch@paper': ['launch', ['friday-night', 'the-brain', 'long-memory', 'the-bucket', 'stop-here']],
+  'pirates@paper': ['pirates', ['two-nightmares', 'who-are-you', 'the-wristband', 'allowed', 'rate-limit']],
+  'queue@paper': ['queue', ['frozen-screen', 'the-jam', 'accept-vs-do', 'coffee-shop', 'the-ticket', 'workers']],
+  'cache@paper': ['cache', ['same-question', 'redis', 'cdn', 'sticky-note']],
+  'vector@paper': ['vector', ['zero-results', 'meaning-map', 'nearest', 'beside-postgres']],
+  'scale@paper': ['scale', ['freezes-again', 'one-box', 'four-copies', 'front-door', 'the-line']],
+  'docker@paper': ['docker', ['my-machine', 'containers', 'one-image']],
+  'k8s@paper': ['k8s', ['three-am', 'cant-leave-on', 'port-captain', 'reality-check']],
+  'cicd@paper': ['cicd', ['the-typo', 'assembly-line', 'canary']],
+  'observe@paper': ['observe', ['all-green', 'three-pillars', 'the-trace']],
+  'close@paper': ['close', ['whole-picture', 'back-to-one']],
+};
 
 export const BOARD = 'i-scaled-an-ai-app-to-a-million-users-v2';
 const API = process.env.API ?? 'http://127.0.0.1:5845', ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -78,4 +101,23 @@ else if (cmd === 'solo') {
   dropTake('solo@test');
 }
 else if (cmd === 'frames') await frames(args[0], args.slice(1).map(Number));
+else if (cmd === 'write') {
+  for (const key of args) {
+    if (!TAKES[key]) throw new Error(`no take ${key}: ${Object.keys(TAKES).join(', ')}`);
+    const [file, scenes] = TAKES[key], X = take({ ROOT, scenes }), m = await import(`./ai-app-v2/${file}.mjs?${Date.now()}`), notes = m.build(X), seq = finish(X, notes);
+    writeTake(key, seq, true);
+  }
+}
+else if (cmd === 'strip') {
+  // a contact sheet: frames every step seconds of the take, each with its time and the words said around it
+  const key = args[0], step = Number(args[1] ?? 1.5), motion = readGraph(DIR, BOARD), seq = motion?.sequences?.[key]; if (!seq) throw new Error(`no take ${key}`);
+  const t0 = Number(args[2] ?? 0), t1 = Number(args[3] ?? seq.length), times = []; for (let t = t0 + .25; t < t1; t += step) times.push(+t.toFixed(2));
+  const out = path.join(OUT, key.replace(/[@/]/g, '_')); mkdirSync(out, { recursive: true }); for (const f of (await import('node:fs')).readdirSync(out, { withFileTypes: true }).filter(d => d.isFile() && d.name.endsWith('.jpg'))) (await import('node:fs')).unlinkSync(path.join(out, f.name));
+  await frames(key, times);
+  const doc = JSON.parse(readFileSync(path.join(ROOT, 'storyboards', `${BOARD}.json`), 'utf8')), scenes = doc.scenes.filter(s => seq.span.includes(s.id)), V = voiceWords(ROOT, scenes), words = Object.values(V).flat();
+  const cap = times.map(t => words.filter(w => w.t >= t - .9 && w.t <= t + .3).map(w => w.said).join(' '));
+  const sheetFile = path.join(OUT, `${key.replace(/[@/]/g, '_')}-strip-${t0}-${t1}.jpg`);
+  execFileSync(path.join(process.env.HOME, '.local/vtracer/.venv/bin/python'), [path.join(ROOT, 'scripts/ai-app-v2/strip.py'), out, sheetFile, JSON.stringify(times.map((t, i) => [t, cap[i]]))], { stdio: 'inherit' });
+  console.log(sheetFile);
+}
 else console.log('node --import tsx scripts/ai-app-v2.mjs parts [type…] [--force] · sheet · frames <take> [t…]');

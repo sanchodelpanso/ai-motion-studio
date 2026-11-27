@@ -1,0 +1,17 @@
+{
+ "$name": "wristband",
+ "about": "The JWT wristband (the auth picture): a festival band lying on the paper, teal (color; coral: a forged one), a porcelain tag printed JWT (text) on its front, a silver seal with a tick pressed on the tag. in drops it in, seal stamps the seal, glow lights the band.",
+ "size": [130,130],
+ "params": {
+  "color": {"kind":"text","default":"","about":"the band (teal by default)"},
+  "text": {"kind":"text","default":"JWT","about":"on the tag"},
+  "r": {"kind":"number","default":56,"about":"radius mm"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"it drops in, 0 → 1"},
+  "seal": {"kind":"number","default":1,"about":"the seal stamped, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"the band lit, 0 → 1"}
+ },
+ "code": {"file":"parts/wristband/wristband.js"},
+ "made": {"by":"hand","at":1795799408028}
+}

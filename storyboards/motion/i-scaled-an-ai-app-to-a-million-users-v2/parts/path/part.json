@@ -8,7 +8,8 @@
   "beads": {"kind":"number","default":2,"about":"how many beads"},
   "bead": {"kind":"text","default":"","about":"their colour"},
   "beadR": {"kind":"number","default":7,"about":"their radius mm"},
-  "dash": {"kind":"number","default":14,"about":"a dash mm"}
+  "dash": {"kind":"number","default":14,"about":"a dash mm"},
+  "head": {"kind":"number","default":1,"about":"0: no arrowhead"}
  },
  "channels": {
   "draw": {"kind":"number","default":1,"about":"the line runs out, 0 → 1"},

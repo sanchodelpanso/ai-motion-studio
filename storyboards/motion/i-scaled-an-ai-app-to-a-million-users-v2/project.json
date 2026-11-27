@@ -9,8 +9,31 @@
  },
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["phone","gate","gauge","shield","server","balancer","postgres","glasscube","bucket","token","track","queue","gpu","redis","cdn","embed","vectordb","cluster","scaleset","status","laptop","container","k8s","cloud","pipeline","panel","pill","mug","label","title","crowd","path","paper","search","uicard","tiles"]
+  "order": ["phone","gate","gauge","shield","server","balancer","postgres","glasscube","bucket","token","track","queue","gpu","redis","cdn","embed","vectordb","cluster","scaleset","status","laptop","container","k8s","cloud","pipeline","panel","pill","mug","label","title","crowd","path","paper","search","uicard","tiles","logotile","photocard","wristband","block"]
  },
- "sequences": {"$files":"takes/*/take.json","order":["objects@sheet"]},
- "play": {}
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["objects@sheet","open@paper","launch@paper","pirates@paper","queue@paper"]
+ },
+ "play": {
+  "roadmap-wall": "open@paper",
+  "you-dont": "open@paper",
+  "vibelens": "open@paper",
+  "friday-night": "launch@paper",
+  "the-brain": "launch@paper",
+  "long-memory": "launch@paper",
+  "the-bucket": "launch@paper",
+  "stop-here": "launch@paper",
+  "two-nightmares": "pirates@paper",
+  "who-are-you": "pirates@paper",
+  "the-wristband": "pirates@paper",
+  "allowed": "pirates@paper",
+  "rate-limit": "pirates@paper",
+  "frozen-screen": "queue@paper",
+  "the-jam": "queue@paper",
+  "accept-vs-do": "queue@paper",
+  "coffee-shop": "queue@paper",
+  "the-ticket": "queue@paper",
+  "workers": "queue@paper"
+ }
 }

@@ -1,0 +1,26 @@
+{
+ "$name": "block",
+ "about": "A porcelain block with words printed on its faces (the big API Server cube with 99% CPU on its top, the DENIED wall, a numbered tag): w × h × d, top / front (+z) / right (+x) words (\"/\" breaks a line), px (0: fitted), face, color, ink. in grows it up out of the paper, glow warms it, hot turns it coral and glowing, dim greys it.",
+ "size": [150,150],
+ "params": {
+  "w": {"kind":"number","default":150,"about":"mm"},
+  "h": {"kind":"number","default":150,"about":"mm"},
+  "d": {"kind":"number","default":150,"about":"mm"},
+  "r": {"kind":"number","default":0,"about":"corner radius mm (0: 14% of the smaller side)"},
+  "top": {"kind":"text","default":"","about":"words on its top"},
+  "front": {"kind":"text","default":"","about":"words on its front (+z)"},
+  "right": {"kind":"text","default":"","about":"words on its right (+x)"},
+  "px": {"kind":"number","default":0,"about":"letter size mm (0: fitted)"},
+  "face": {"kind":"text","default":"code","about":"code | strong | label"},
+  "color": {"kind":"text","default":"","about":"its porcelain"},
+  "ink": {"kind":"text","default":"","about":"the words' colour"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"it grows up, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"warm light, 0 → 1"},
+  "hot": {"kind":"number","default":0,"about":"overloaded: coral, glowing, 0 → 1"},
+  "dim": {"kind":"number","default":0,"about":"switched off, 0 → 1"}
+ },
+ "code": {"file":"parts/block/block.js"},
+ "made": {"by":"hand","at":1795799408028}
+}

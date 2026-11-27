@@ -240,4 +240,25 @@ export const TYPES = {
     channels: { in: ch(1, 'the rings land, 0 → 1'), pull: ch(1, 'lines in to the middle, 0 → 1'), fade: ch(0, 'the tiles sink away, 0 → 1') },
     on: [4, 1, 1, { rings: 16, inner: 150, turn: .3 }, null, { id: 'f' }],
   },
+  // ── (2026-11-27) for the scene flows ──
+  logotile: {
+    about: 'A tool\'s real logo on a porcelain keycap, popping up beside the piece the voice names: the logo (logo, a board asset) printed on its top. in pops it up, glow lights it.',
+    size: [44, 44], params: { logo: text('', 'the logo asset'), name: text('', 'the tool (for the about)'), size: num(44, 'mm across'), mono: num(1, '1: printed in one ink; 0: the logo\'s own colours'), ink: text('', 'the ink (default the line colour)') },
+    channels: { in: ch(1, 'it pops up, 0 → 1'), glow: ch(0, 'lit, 0 → 1') },
+  },
+  photocard: {
+    about: 'A photo as a card (the flows\' photo, neon_night.jpg, raw photo tile, the READY portrait): a thin porcelain card, a picture inset in its top (photo, a board picture; else drawn hills and a sun), caption printed under it. stand: standing facing +z, leaned back tilt degrees. in pops it up, glow lights it, blocked turns it coral (refused), noir puts a neon filter on the picture.',
+    size: [92, 70], params: { photo: text('', 'the picture asset (none: a drawn landscape)'), caption: text('', 'printed under the picture'), w: num(92, 'mm'), d: num(70, 'mm'), t: num(5, 'thickness mm'), stand: num(0, '1: standing facing +z'), tilt: num(0, 'degrees leaned back when standing') },
+    channels: { in: ch(1, 'it pops up, 0 → 1'), glow: ch(0, 'lit, 0 → 1'), blocked: ch(0, 'refused: coral, 0 → 1'), noir: ch(0, 'the neon filter on the picture, 0 → 1') },
+  },
+  wristband: {
+    about: 'The JWT wristband (the auth picture): a festival band lying on the paper, teal (color; coral: a forged one), a porcelain tag printed JWT (text) on its front, a silver seal with a tick pressed on the tag. in drops it in, seal stamps the seal, glow lights the band.',
+    size: [130, 130], params: { color: text('', 'the band (teal by default)'), text: text('JWT', 'on the tag'), r: num(56, 'radius mm') },
+    channels: { in: ch(1, 'it drops in, 0 → 1'), seal: ch(1, 'the seal stamped, 0 → 1'), glow: ch(0, 'the band lit, 0 → 1') },
+  },
+  block: {
+    about: 'A porcelain block with words printed on its faces (the big API Server cube with 99% CPU on its top, the DENIED wall, a numbered tag): w × h × d, top / front (+z) / right (+x) words ("/" breaks a line), px (0: fitted), face, color, ink. in grows it up out of the paper, glow warms it, hot turns it coral and glowing, dim greys it.',
+    size: [150, 150], params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), r: num(0, 'corner radius mm (0: 14% of the smaller side)'), top: text('', 'words on its top'), front: text('', 'words on its front (+z)'), right: text('', 'words on its right (+x)'), px: num(0, 'letter size mm (0: fitted)'), face: text('code', 'code | strong | label'), color: text('', 'its porcelain'), ink: text('', 'the words\' colour') },
+    channels: { in: ch(1, 'it grows up, 0 → 1'), glow: ch(0, 'warm light, 0 → 1'), hot: ch(0, 'overloaded: coral, glowing, 0 → 1'), dim: ch(0, 'switched off, 0 → 1') },
+  },
 };

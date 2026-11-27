@@ -10,7 +10,9 @@
  "channels": {
   "rise": {"kind":"number","default":1,"about":"built up out of the paper, 0 → 1"},
   "lid": {"kind":"number","default":0,"about":"the top disc lifts, 0 → 1"},
-  "glow": {"kind":"number","default":0,"about":"warm light, 0 → 1"}
+  "glow": {"kind":"number","default":0,"about":"warm light, 0 → 1"},
+  "hot": {"kind":"number","default":0,"about":"overloaded: coral, glowing, 0 → 1"},
+  "dim": {"kind":"number","default":0,"about":"asleep / switched off, 0 → 1"}
  },
  "code": {"file":"parts/postgres/postgres.js"},
  "made": {"by":"hand","at":1795776882432}

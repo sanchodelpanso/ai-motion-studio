@@ -1,0 +1,18 @@
+{
+ "$name": "logotile",
+ "about": "A tool's real logo on a porcelain keycap, popping up beside the piece the voice names: the logo (logo, a board asset) printed on its top. in pops it up, glow lights it.",
+ "size": [44,44],
+ "params": {
+  "logo": {"kind":"text","default":"","about":"the logo asset"},
+  "name": {"kind":"text","default":"","about":"the tool (for the about)"},
+  "size": {"kind":"number","default":44,"about":"mm across"},
+  "mono": {"kind":"number","default":1,"about":"1: printed in one ink; 0: the logo's own colours"},
+  "ink": {"kind":"text","default":"","about":"the ink (default the line colour)"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"it pops up, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"}
+ },
+ "code": {"file":"parts/logotile/logotile.js"},
+ "made": {"by":"hand","at":1795799408028}
+}
