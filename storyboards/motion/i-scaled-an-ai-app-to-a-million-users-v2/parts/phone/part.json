@@ -5,7 +5,11 @@
  "params": {
   "screen": {"kind":"choice","default":"home","about":"home | selfie | error | off"},
   "stand": {"kind":"choice","default":false,"about":"standing on its kickstand"},
-  "photo": {"kind":"text","default":"","about":"the home screen photo (asset id)"},
+  "photo": {
+   "kind": "text",
+   "default": "vibelens-home-photo",
+   "about": "the home screen photo (asset id; vibelens-home-photo, a generated seashore)"
+  },
   "portrait": {"kind":"text","default":"vibelens-portrait","about":"the selfie (asset id)"},
   "styles": {"kind":"list","default":["Anime","Pixel","Cyberpunk"],"about":"the three filters"}
  },

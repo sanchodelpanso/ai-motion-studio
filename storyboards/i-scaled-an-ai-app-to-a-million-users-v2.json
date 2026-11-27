@@ -7374,6 +7374,110 @@
           "model": "Qwen-Image 2.1 Turbo"
         }
       ]
+    },
+    {
+      "id": "vibelens-home-photo",
+      "name": "vibelens home photo",
+      "kind": "photo",
+      "description": "The photo on the VibeLens phone's home screen (v2, sheet 01): a real-looking photograph of a rocky seashore, dark rocks and a sea stack in calm water, muted natural colours (generated).",
+      "scenes": [
+        "vibelens"
+      ],
+      "format": "png",
+      "query": "rocky seashore photo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795787114516,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-744656",
+          "source": "generated",
+          "url": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/vibelens-home-photo-gen-mwz1dssv-744656.png",
+          "preview": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/vibelens-home-photo-gen-mwz1dssv-744656.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 744656",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1152,
+          "height": 768
+        },
+        {
+          "id": "gen-744657",
+          "source": "generated",
+          "url": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/vibelens-home-photo-gen-mwz1dssv-744657.png",
+          "preview": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/vibelens-home-photo-gen-mwz1dssv-744657.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 744657",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1152,
+          "height": 768
+        },
+        {
+          "id": "gen-744658",
+          "source": "generated",
+          "url": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/vibelens-home-photo-gen-mwz1dssv-744658.png",
+          "preview": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/vibelens-home-photo-gen-mwz1dssv-744658.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 744658",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1152,
+          "height": 768
+        }
+      ],
+      "searched": 1795787284501,
+      "gen": {
+        "kind": "photo",
+        "prompt": "A realistic travel photograph of a rugged rocky seashore at soft late-afternoon light: dark weathered rocks in the left foreground, a small rock stack standing in calm sea, gentle low waves, wet sand, hazy pale sky, muted natural colours with a slight warm tint, shot on a phone camera, natural light, landscape orientation, no people, no text, no watermark",
+        "size": [
+          1152,
+          768
+        ],
+        "cut": false,
+        "seeds": [
+          744656,
+          744657,
+          744658
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1795787284501
+      },
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/vibelens-home-photo-mwz1el35.png",
+        "mime": "image/png",
+        "width": 1152,
+        "height": 768,
+        "bytes": 1151948,
+        "how": "generated",
+        "at": 1795787321153,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 744658",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/vibelens-home-photo-mwz1dst5.png",
+          "mime": "image/png",
+          "width": 1152,
+          "height": 768,
+          "bytes": 1179434,
+          "how": "generated",
+          "at": 1795787284505,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 744656",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
     }
   ],
   "sequence": {
