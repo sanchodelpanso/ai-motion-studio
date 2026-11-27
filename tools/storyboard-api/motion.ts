@@ -85,6 +85,10 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         (no model): {asset, src, jpeg}
  *                                                         probe: a JS expression run in the render page after it draws,
  *                                                         returned as {probe: <its value as text>}, nothing saved
+ *   POST  /api/storyboards/<name>/motion/<key>/compose    {scenes?, from?, to?, pictures?, most?, rel?, focus?, still?}: a 3D
+ *                                                         take's composition measured with no model (motion/compose.ts):
+ *                                                         {key, findings, text, pictures, stats, edges}; kept under
+ *                                                         renders/compose/<board>/<take>.json when the whole take is measured
  *   POST  /api/storyboards/<name>/motion/<key>/frames     {times?, width?}: a take drawn as the players draw it, at those
  *                                                         moments (left out, where its moments settle): {frames: [{t, jpeg}],
  *                                                         warnings?}: warnings name parts drawn with their last good code;
@@ -93,7 +97,10 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         crossings: true (3D) each frame's words measured: lines
  *                                                         through them, words over words, words cut by the edge
  *                                                         (src/mg/crossings.ts); words: true (3D) every word each
- *                                                         frame shows, [{s, box (frame px), by}]; sig: true (3D) no
+ *                                                         frame shows, [{s, box (frame px), by}], and covered: words
+ *                                                         something of another node covers; own: true or {long?, pad?,
+ *                                                         motion?, foot?, pairs?} (3D) each frame's owner map and
+ *                                                         attention map (src/mg/own.ts, attention.ts); sig: true (3D) no
  *                                                         picture, each frame's brightness on a 48 px grid; area: [x, y, w, h]
  *                                                         (percent of the frame, 3D) only that area, drawn finer (a close-up)
  *   GET   /api/storyboards/<name>/motion/rules?types=     the video's design rules (look/rules.json) as text, and its parts'
@@ -713,15 +720,44 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
     const board = decodeURIComponent(fr[1]), key = decodeURIComponent(fr[2]), doc = await readStoryboard(board), motion = await readMotion(board), seq = motion?.sequences[key];
     if (!motion || !seq) return reply(res, 404, { error: `No motion graph "${key}".` });
-    const body = JSON.parse((await readBody(req)) || '{}') as { times?: unknown; width?: unknown; rects?: unknown; plan?: unknown; crossings?: unknown; words?: unknown; sig?: unknown; area?: unknown };
+    const body = JSON.parse((await readBody(req)) || '{}') as { times?: unknown; width?: unknown; rects?: unknown; plan?: unknown; crossings?: unknown; words?: unknown; sig?: unknown; area?: unknown; own?: unknown };
     const times = Array.isArray(body.times) && body.times.length ? body.times.filter((t): t is number => typeof t === 'number' && t >= 0).slice(0, body.sig === true ? 600 : 12) : settledMoments(doc, seq);
     // a close-up: the area drawn about 1100 px across (the whole frame up to 3200 wide for it), the rest cut away
     const area = Array.isArray(body.area) && body.area.length === 4 && body.area.every(v => typeof v === 'number' && Number.isFinite(v)) ? (body.area as number[]) : null;
     const crop = area && seq.dim === '3d' ? ((a: number[]) => { const x = Math.max(0, Math.min(99, a[0])), y = Math.max(0, Math.min(99, a[1])), w = Math.max(1, Math.min(100 - x, a[2])), h = Math.max(1, Math.min(100 - y, a[3])); return [x / 100, y / 100, w / 100, h / 100] as [number, number, number, number]; })(area) : undefined;
     const width = crop ? Math.max(960, Math.min(3200, Math.round(1100 / crop[2]))) : typeof body.width === 'number' ? Math.max(320, Math.min(1600, body.width)) : 960;
-    const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true, plan: body.plan === true, crossings: body.crossings === true, words: body.words === true, sig: body.sig === true, crop });
+    // the composition measures' maps (docs/staging-checks/1-measures.md): true, or {long?, pad?, motion?, foot?, pairs?}
+    const ownAsk = body.own === true ? {} : body.own && typeof body.own === 'object' && !Array.isArray(body.own) ? (() => {
+      const o = body.own as Record<string, unknown>, bad = Object.keys(o).filter(k => !['long', 'pad', 'motion', 'foot', 'pairs'].includes(k));
+      if (bad.length) throw Object.assign(new Error(`own: true, or {long?, pad?, motion?, foot?, pairs?: [[a, b], …]}; not ${bad.join(', ')}.`), { status: 400 });
+      const num = (v: unknown, lo: number, hi: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : undefined);
+      const pairs = Array.isArray(o.pairs) ? (o.pairs as unknown[]).filter((p): p is [string, string] => Array.isArray(p) && p.length === 2 && p.every(x => typeof x === 'string')).slice(0, 80) : undefined;
+      return { ...(num(o.long, 96, 640) !== undefined && { long: num(o.long, 96, 640) }), ...(num(o.pad, 0, 0.5) !== undefined && { pad: num(o.pad, 0, 0.5) }), ...(num(o.motion, 0.04, 1) !== undefined && { motion: num(o.motion, 0.04, 1) }), ...(o.foot === true && { foot: true }), ...(pairs?.length && { pairs }) };
+    })() : undefined;
+    if (ownAsk && seq.dim !== '3d') return reply(res, 400, { error: 'own (the owner and attention maps) is for 3D takes.' });
+    const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true, plan: body.plan === true, crossings: body.crossings === true, words: body.words === true, sig: body.sig === true, crop, ...(ownAsk && { owners: ownAsk }) });
     const warnings = codeFallbacks(board);
-    return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }), ...(f.plan && { plan: f.plan }), ...(f.crossings && { crossings: f.crossings }), ...(f.words && { words: f.words }), ...(f.sig && { sig: f.sig }) })), ...(crop && { area: crop.map(v => Math.round(v * 1000) / 10) }), ...(warnings.length && { warnings }) });
+    return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }), ...(f.plan && { plan: f.plan }), ...(f.crossings && { crossings: f.crossings }), ...(f.words && { words: f.words }), ...(f.covered && { covered: f.covered }), ...(f.sig && { sig: f.sig }), ...(f.own && { own: f.own }) })), ...(crop && { area: crop.map(v => Math.round(v * 1000) / 10) }), ...(warnings.length && { warnings }) });
+  }
+  // The composition measures of a 3D take (tools/motion/compose.ts, docs/staging-checks/1-measures.md): what reads wrong
+  // on screen, measured with no model, as findings with their numbers, a short report and pictures of the worst
+  const co = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/compose$/.exec(url);
+  if (co) {
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const board = decodeURIComponent(co[1]), key = decodeURIComponent(co[2]);
+    const body = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
+    const known = ['scenes', 'from', 'to', 'pictures', 'most', 'rel', 'focus', 'still', 'debug'], bad = Object.keys(body).filter(k => !known.includes(k));
+    if (bad.length) return reply(res, 400, { error: `{${known.map(k => `${k}?`).join(', ')}}: scenes (ids), from / to (seconds on the take's clock), pictures ("failing" | "none"), most (lines of the report), rel ({<node>: {of?, from?, to?, role?, on?, bleed?}}) and focus ([{at: [from, to], ids}]) laid over the take, still ("sig" | "graph"); not ${bad.join(', ')}.` });
+    const { composeTake } = await import('../motion/compose.ts');
+    const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
+    const report = await composeTake(board, key, {
+      ...(Array.isArray(body.scenes) && { scenes: (body.scenes as unknown[]).filter((x): x is string => typeof x === 'string') }),
+      ...(num(body.from) !== undefined && { from: num(body.from) }), ...(num(body.to) !== undefined && { to: num(body.to) }),
+      ...((body.pictures === 'none' || body.pictures === 'failing') && { pictures: body.pictures }), ...(num(body.most) !== undefined && { most: Math.max(4, Math.min(200, num(body.most)!)) }),
+      ...(typeof body.rel === 'object' && body.rel !== null && !Array.isArray(body.rel) ? { rel: body.rel as Record<string, never> } : {}),
+      ...(Array.isArray(body.focus) && { focus: body.focus as never }), ...((body.still === 'graph' || body.still === 'sig') && { still: body.still }), ...(body.debug === true && { debug: true }),
+    });
+    return reply(res, 200, report);
   }
   // Where a scene of a take jumps: part of the frame changing within one frame at a point of its graph (motion/pops.ts)
   const ju = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/jumps$/.exec(url);

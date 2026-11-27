@@ -344,6 +344,22 @@ export class Renderer3D {
   }
 
   /**
+   * The world with no node in it, under the last frame's camera, drawn into a 2D canvas whose transform is in frame px:
+   * what the picture is before anything is put in it (the attention map's ground, attention.ts). Every node's object is
+   * hidden for the draw and shown again after; their shadows go with them.
+   */
+  plate(c: CanvasRenderingContext2D) {
+    const hid: THREE.Object3D[] = [];
+    for (const b of this.built.values()) if (b.obj.visible && b.obj.parent === this.scene) { b.obj.visible = false; hid.push(b.obj); }
+    try {
+      if (this.compiled.render) this.compiled.render(this.renderer, this.scene, this.camera);
+      else this.renderer.render(this.scene, this.camera);
+      const [FW, FH] = this.framePx;
+      c.drawImage(this.canvas, 0, 0, FW, FH);
+    } finally { for (const o of hid) o.visible = true; }
+  }
+
+  /**
    * Whether a node is covered at every point of its box looked at (its middle and four points round it): the first
    * thing a ray from the camera meets there that shows (opaque, or a print or picture whose pixel there is not clear:
    * chalk on a board is a mostly clear print over it) is something else's, or the ray meets nothing of it that shows.

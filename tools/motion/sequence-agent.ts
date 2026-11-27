@@ -277,6 +277,28 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
     applyReply(reply.content, 'the checks');
   }
 
+  // What the composition measures see in a 3D world (tools/motion/compose.ts; docs/staging-checks): things hidden or
+  // cut, the subject off the middle or outweighed by what the voice is not on, names far from what they name, arrows
+  // short of the piece they reach, sentences with nothing shown. Sent back once, as the checks above are.
+  if (world && engine !== 'ollama') {
+    const seqNow = result!.sequence, own = seqNow.components ?? {};
+    const missing = [...new Set(seqNow.instances.map(x => x.type))].filter(t => t !== 'camera' && t !== 'group' && !(t in KIT_DEFS) && !motion.components[t]?.code && !own[t]);
+    if (missing.length) log(`The composition was not measured: ${missing.join(', ')} ${missing.length === 1 ? 'has' : 'have'} no code yet.`);
+    else try {
+      const { composeSeq } = await import('./compose.ts');
+      const rep = await composeSeq(doc, motion, seqNow, defs, { pictures: 'failing' }, key);
+      const hard = rep.findings.filter(f => f.level === 'hard' && !f.allowed), soft = rep.findings.filter(f => f.level === 'soft' && !f.allowed).slice(0, 8);
+      log(`The composition measures: ${hard.length} hard, ${rep.stats.soft} soft (${rep.stats.frames} frames).`);
+      if (hard.length || soft.length) {
+        messages.push({ role: 'user', content: `The graph passes, and these measures of how its frames read find what is listed below (measured with no model, in drawn frames: who covers whom, where the picture's weight sits against what the voice is on, names and arrows against what they name and join, what each sentence shows; "focus" and each node's "rel" are what they judge by, so give them). Fix each one where it is wrong; leave one that is meant as it is and add it to the graph's "allow" ({"op": "set", "path": "allow", "value": [{"key": "<its key>", "why": "<the reason>"}]}). Reply with only the changes, as one JSON object of ops, nothing else: ${OPS_FORM}\n${[...hard, ...soft].map(f => `- ${f.level === 'hard' ? 'HARD' : 'soft'} ${f.key} (${f.scene}, at ${f.at.slice(0, 3).join(', ')} s): ${f.line}`).join('\n')}`, ...(rep.pictures.length && { images: rep.pictures.map(x => x.jpeg.replace(/^data:image\/\w+;base64,/, '')) }) });
+        const reply = await chat.chat({ model, messages, job: `motion:sequence ${key} composition` });
+        cost += reply.cost ?? 0; spend = addSpend(spend, reply);
+        messages.push({ role: 'assistant', content: reply.content });
+        applyReply(reply.content, 'the composition measures');
+      }
+    } catch (e) { log(`The composition could not be measured: ${(e as Error).message.split('\n')[0]}`); }
+  }
+
   // It looks at its own frames once (2D: each moment just after it settles, types with no code as placeholders).
   if (!r.noReview && !world && engine !== 'ollama') {
     try {
@@ -359,5 +381,15 @@ export async function writeTakeByHand(board: string, key: string, given: Partial
     out.sequences[key] = { ...seq, made: { by: 'hand', at: Date.now() } as never };
     return out;
   });
-  return { key, plays: false, ...(problems.length && { warnings: problems.map(p => `${p.where}: ${p.message}`) }) };
+  // a 3D take: what the composition measures find in it, as warnings (tools/motion/compose.ts)
+  const composed: string[] = [];
+  if (seq.dim === '3d') {
+    try {
+      const { composeTake } = await import('./compose.ts');
+      const rep = await composeTake(board, key, { pictures: 'none', most: 30 });
+      composed.push(...rep.findings.filter(f => !f.allowed).slice(0, 30).map(f => `${f.level === 'hard' ? 'HARD' : 'soft'} ${f.key} (${f.scene}, at ${f.at.slice(0, 3).join(', ')} s): ${f.line}`));
+    } catch (e) { composed.push(`the composition could not be measured: ${(e as Error).message.split('\n')[0]}`); }
+  }
+  const warnings = [...problems.map(p => `${p.where}: ${p.message}`), ...composed];
+  return { key, plays: false, ...(warnings.length && { warnings }) };
 }

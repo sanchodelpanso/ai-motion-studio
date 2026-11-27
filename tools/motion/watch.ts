@@ -23,8 +23,8 @@ const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…`
 const list = (xs: string[], n = 6) => (xs.length <= n ? xs.join(', ') : `${xs.slice(0, n).join(', ')} and ${xs.length - n} more`);
 
 /** One node at one moment, as far as a viewer sees it. */
-interface Snap { a: number; shown: boolean; x: number; y: number; z: number; sc: number; rot: number; ch: Record<string, number>; type: string; params: Record<string, unknown> }
-interface Sample { t: number; nodes: Map<string, Snap>; cam: number[] }
+export interface Snap { a: number; shown: boolean; x: number; y: number; z: number; sc: number; rot: number; ch: Record<string, number>; type: string; params: Record<string, unknown> }
+export interface Sample { t: number; nodes: Map<string, Snap>; cam: number[] }
 /** A word of the voice on the take's clock. */
 export interface Spoken { text: string; start: number; end: number; part: string; scene: string }
 /** A take watched: its graph sampled every dt seconds, its scenes on its clock and its voice. */
@@ -49,7 +49,11 @@ function flatten(layers: LayerState[], out = new Map<string, Snap>(), up = 1): M
 export async function watchTake(doc: StoryboardDoc, motion: MotionDoc, key: string, defs?: Record<string, ComponentDef>): Promise<Watched> {
   const seq = motion.sequences[key];
   if (!seq) throw new Error(`No take "${key}".`);
-  const all = defs ?? (await componentsOf(doc.id, motion)).defs;
+  return watchSeq(doc, seq, defs ?? (await componentsOf(doc.id, motion)).defs, key);
+}
+
+/** A take's graph sampled every tenth of a second, as watchTake, for a take that need not be saved (an agent's candidate). */
+export function watchSeq(doc: StoryboardDoc, seq: Sequence, all: Record<string, ComponentDef>, key: string): Watched {
   const { duration, wordAt } = takeVoice(doc, seq), timing = solveTiming(seq, { duration, wordAt });
   const samples: Sample[] = [];
   for (let k = 0; k * DT <= duration + 1e-6; k++) {
@@ -69,7 +73,7 @@ export async function watchTake(doc: StoryboardDoc, motion: MotionDoc, key: stri
 // ── what moves ──
 
 /** Whether part of the picture changes between two samples: a node seen in either that moves, fades, turns or changes a channel; the camera travelling. */
-function changes(a: Sample, b: Sample): string[] {
+export function changes(a: Sample, b: Sample): string[] {
   const out: string[] = [];
   for (const [id, p] of a.nodes) {
     const q = b.nodes.get(id); if (!q) continue;
@@ -82,7 +86,7 @@ function changes(a: Sample, b: Sample): string[] {
   return out;
 }
 /** The camera travelling between two samples faster than a slow breath (1.2 units a tenth of a second, as take-still.py). */
-const camMoves = (a: Sample, b: Sample) => a.cam.some((v, i) => Math.abs(v - (b.cam[i] ?? v)) > (i === 6 ? 0.05 : 1.2));
+export const camMoves = (a: Sample, b: Sample) => a.cam.some((v, i) => Math.abs(v - (b.cam[i] ?? v)) > (i === 6 ? 0.05 : 1.2));
 
 /** For each step between samples: what changes in it (ids), and whether the camera travels. */
 function motionOf(w: Watched): { ids: string[]; cam: boolean }[] {
@@ -204,7 +208,11 @@ function showings(w: Watched, match: (s: ReturnType<typeof shownOf>) => number |
 
 // ── the report ──
 
-export interface SceneWatch { scene: string; sync: string[]; endings: string[]; stills: string[]; cuts: string[] }
+export interface SceneWatch {
+  scene: string; sync: string[]; endings: string[]; stills: string[]; cuts: string[];
+  /** the composition measures' findings of the scene (tools/motion/compose.ts), each its specialist's; moments in scene seconds */
+  composition?: { spec: string; level: 'hard' | 'soft'; key: string; line: string; at: number[] }[];
+}
 
 /** A frame's brightness on a 48 px grid (the frames route's sig), at a moment of the take. */
 export interface Sig { t: number; sig: number[] }
@@ -380,8 +388,8 @@ export function screenText(frames: CraftFrame[], most = 40): string[] {
  * words too small to read on a phone. `drawn`: the types that are drawings or writing (a reveal channel), which lie on
  * boards and over things by design; every other node is an object. One line for each finding, with the moments it shows.
  */
-export function craftOf(frames: CraftFrame[], frame: [number, number] = [1600, 900], drawn: Set<string> = new Set(), onBoard = false): string[] {
-  return craftFound(frames, frame, drawn, onBoard).map(f => `${f.line} At ${f.at.slice(0, 6).join(', ')} s.`);
+export function craftOf(frames: CraftFrame[], frame: [number, number] = [1600, 900], drawn: Set<string> = new Set(), onBoard = false, o: { skip?: string[] } = {}): string[] {
+  return craftFound(frames, frame, drawn, onBoard, o).map(f => `${f.line} At ${f.at.slice(0, 6).join(', ')} s.`);
 }
 
 /**
@@ -389,12 +397,14 @@ export function craftOf(frames: CraftFrame[], frame: [number, number] = [1600, 9
  * the same however the moments or the pixels move, so the review loop's gate can tell a fault a fix made from one
  * that was there before it.
  */
-export function craftFound(frames: CraftFrame[], frame: [number, number] = [1600, 900], drawn: Set<string> = new Set(), onBoard = false): { key: string; line: string; at: number[] }[] {
+export function craftFound(frames: CraftFrame[], frame: [number, number] = [1600, 900], drawn: Set<string> = new Set(), onBoard = false, o: { skip?: string[] } = {}): { key: string; line: string; at: number[] }[] {
   const [FW, FH] = frame, area = (r: Rect) => r[2] * r[3];
+  // (kinds left out by a caller that measures them better: the owner map's overlaps in place of rectangles', 'over', 'onto')
+  const skip = new Set(o.skip ?? []);
   const meet = (a: Rect, b: Rect) => { const x0 = Math.max(a[0], b[0]), y0 = Math.max(a[1], b[1]), x1 = Math.min(a[0] + a[2], b[0] + b[2]), y1 = Math.min(a[1] + a[3], b[1] + b[3]); return x1 > x0 && y1 > y0 ? (x1 - x0) * (y1 - y0) : 0; };
   const pct = (r: Rect) => `x ${Math.round(r[0] / FW * 100)}–${Math.round((r[0] + r[2]) / FW * 100)}%, y ${Math.round(r[1] / FH * 100)}–${Math.round((r[1] + r[3]) / FH * 100)}%`;
   const found = new Map<string, { line: string; at: number[] }>();
-  const add = (key: string, t: number, line: () => string) => { const f = found.get(key); if (f) f.at.push(t); else found.set(key, { line: line(), at: [t] }); };
+  const add = (key: string, t: number, line: () => string) => { if (skip.has(key.slice(0, key.indexOf('|')))) return; const f = found.get(key); if (f) f.at.push(t); else found.set(key, { line: line(), at: [t] }); };
   for (const f of frames) {
     // a board: something large that other things lie on (three or more inside it), not a large object in a close-up
     const nodes = (f.nodes ?? []).filter(n => !n.id.includes('/'));

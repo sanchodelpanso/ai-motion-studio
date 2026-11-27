@@ -8,8 +8,11 @@ import * as THREE from 'three';
 import type { SpecimenResult } from './render-page.ts';
 import { Renderer3D, compile3D, look3dSource, modelsLoading, modelsReady } from './render3d.ts';
 import type { Overlay3D } from './source3d.ts';
-import { planOf, type Plan3D } from './plan3d.ts';
-import { forgetPrints, measurePrints, recordPrints, type ShownWord } from './crossings.ts';
+import { footprints, planOf, type Plan3D } from './plan3d.ts';
+import { forgetPrints, measurePrints, recordPrints, type CoveredWord, type ShownWord } from './crossings.ts';
+import { ownOf, type OwnFrame } from './own.ts';
+import { attentionOf, type Attention } from './attention.ts';
+import { annotate, type AnnotateInput } from './annotate.ts';
 import { solveTiming } from './time.ts';
 import { loadAssetImages } from '../storyboard/asset-images.ts';
 import type { StoryAsset } from '../storyboard/types.ts';
@@ -38,16 +41,26 @@ export interface Frames3DInput {
   sig?: boolean;
   /** Send back only this area of each frame, [x, y, w, h] as fractions of it: a close-up, drawn at `width` and cut out. */
   crop?: [number, number, number, number];
+  /**
+   * Also each frame's owner map and attention map (own.ts, attention.ts; docs/staging-checks/1-measures.md): who shows
+   * in every cell and how much of each node shows, is cut off or is covered and by whom, and where the picture's weight
+   * sits. motion: seconds before each moment drawn too, for what moves (0.2); foot: each node's outline on the ground;
+   * pairs: [a, b] node pairs whose distance in the picture is measured (a name and what it names).
+   */
+  own?: boolean | { long?: number; pad?: number; motion?: number; foot?: boolean; pairs?: [string, string][] };
 }
-export interface Frame3D { t: number; jpeg: string; ms: number; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number]; off?: true }[]; plan?: Plan3D; crossings?: string[]; words?: ShownWord[]; sig?: number[] }
+/** A frame's owner map with its attention, and each node's outline on the ground when asked (foot). */
+export type FrameOwn = OwnFrame & { attention?: Attention; foot?: Record<string, [number, number][]> };
+export interface Frame3D { t: number; jpeg: string; ms: number; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number]; off?: true }[]; plan?: Plan3D; crossings?: string[]; words?: ShownWord[]; covered?: CoveredWord[]; sig?: number[]; own?: FrameOwn }
 /** A 3D component on its own (MG-07's check, in 3D): each node at rest, and every channel at 0, ½ and 1, seen from three-quarters. */
 export interface Specimen3DInput { style: string; codes: ComponentCode[]; type: string; def: ComponentDef; samples: { label: string; params: Record<string, Value> }[] }
-declare global { interface Window { __mg3d?: { ready: boolean; frames(input: Frames3DInput): Promise<Frame3D[]>; specimens(input: Specimen3DInput): Promise<SpecimenResult> } } }
+declare global { interface Window { __mg3d?: { ready: boolean; frames(input: Frames3DInput): Promise<Frame3D[]>; specimens(input: Specimen3DInput): Promise<SpecimenResult>; annotate(input: AnnotateInput): Promise<string> } } }
 
 window.__mg3d = {
   ready: true,
-  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900, assets, laid, solved, overlay, rects, plan, frame = [1600, 900], crossings: crossing, words: wording, sig, crop }) {
+  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900, assets, laid, solved, overlay, rects, plan, frame = [1600, 900], crossings: crossing, words: wording, sig, crop, own }) {
     const crossings = crossing || wording;
+    const ownO = own ? (own === true ? {} : own) : null;
     if (assets) await loadAssetImages({ assets });
     // what every print prints, recorded from before the parts are built (they print as they build)
     if (crossings) recordPrints(true);
@@ -68,6 +81,15 @@ window.__mg3d = {
           const state = evaluate(seq, t, { timing, defs: all });
           // a camera cut inside the take plays through its transition (Sequence.cuts): the last frame in the old place under it
           const cut = cutPlaying(cuts, t), paint = (k: CanvasRenderingContext2D) => r.draw(k, state);
+          // the composition measures' frame a moment before, for what moves (drawn first: the world is left at t)
+          const measureOwn = !!ownO && !cut;
+          let earlier: HTMLCanvasElement | null = null;
+          if (measureOwn && ownO!.motion && !cutPlaying(cuts, Math.max(0, t - ownO!.motion))) {
+            earlier = document.createElement('canvas'); earlier.width = width; earlier.height = height;
+            const e = earlier.getContext('2d')!; e.setTransform(width / frame[0], 0, 0, height / frame[1], 0, 0);
+            r.draw(e, evaluate(seq, Math.max(0, t - ownO!.motion), { timing, defs: all }));
+            if (modelsLoading()) { await modelsReady(); r.draw(e, evaluate(seq, Math.max(0, t - ownO!.motion), { timing, defs: all })); }
+          }
           const draw = () => {
             if (!cut) { paint(c); return; }
             const img = document.createElement('canvas'); [img.width, img.height] = frame;
@@ -81,14 +103,26 @@ window.__mg3d = {
           const ms = performance.now() - a;
           let planned: Plan3D | undefined;
           if (plan) try { planned = planOf(r); } catch (e) { planned = { jpeg: '', text: `The plan from above failed: ${(e as Error).message}` }; }
-          let crossed: string[] | undefined, shown: ShownWord[] | undefined;
-          if (crossings) try { const m = measurePrints(r, frame, { canvas: out, scale: frame[0] / width }); crossed = m.crossings; if (wording) shown = m.words; } catch (e) { crossed = [`(the words could not be measured: ${(e as Error).message})`]; }
-          shots.push({ t, ms, jpeg: sig ? '' : crop ? cropped(out, crop) : out.toDataURL('image/jpeg', .9), ...(rects && { nodes: r.nodes(state) }), ...(planned && { plan: planned }), ...(crossed && crossing && { crossings: crossed }), ...(shown && { words: shown }), ...(sig && { sig: brightness(out) }) });
+          let crossed: string[] | undefined, shown: ShownWord[] | undefined, covered: CoveredWord[] | undefined;
+          if (crossings) try { const m = measurePrints(r, frame, { canvas: out, scale: frame[0] / width }); crossed = m.crossings; if (wording) { shown = m.words; covered = m.covered; } } catch (e) { crossed = [`(the words could not be measured: ${(e as Error).message})`]; }
+          // the owner map and the attention map: drawn after the picture is taken, the world left as the picture had it
+          let owned: FrameOwn | undefined;
+          if (measureOwn) {
+            try {
+              const plate = document.createElement('canvas'); plate.width = width; plate.height = height;
+              const pc = plate.getContext('2d')!; pc.setTransform(width / frame[0], 0, 0, height / frame[1], 0, 0);
+              r.plate(pc);
+              const map = ownOf(r, state, { long: ownO!.long, pad: ownO!.pad, pairs: ownO!.pairs });
+              owned = { ...map.frame, attention: attentionOf(out, plate, earlier, map, frame), ...(ownO!.foot && { foot: footprints(r) }) };
+            } catch (e) { owned = { grid: [0, 0], pad: 0, nodes: [], free: 0, skipped: [`the owner map failed: ${(e as Error).message}`] }; }
+          }
+          shots.push({ t, ms, jpeg: sig ? '' : crop ? cropped(out, crop) : out.toDataURL('image/jpeg', .9), ...(rects && { nodes: r.nodes(state) }), ...(planned && { plan: planned }), ...(crossed && crossing && { crossings: crossed }), ...(shown && { words: shown }), ...(covered && { covered }), ...(sig && { sig: brightness(out) }), ...(owned && { own: owned }) });
         } catch (e) { shots.push({ t, ms: 0, jpeg: '', error: (e as Error).message }); }
       }
       return shots;
     } finally { r.dispose(); if (crossings) recordPrints(false); }
   },
+  annotate: (input: AnnotateInput) => annotate(input),
   async specimens({ style, codes, type, def, samples }) {
     const CW = 400, CH = 225, GAP = 10, LABEL = 22;
     const canvas = document.createElement('canvas'); canvas.width = CW * 2; canvas.height = CH * 2;

@@ -183,6 +183,12 @@ function install() {
 interface Seen { s: string; q: Pt[]; f: Pt[]; by: string; mesh: THREE.Mesh | null; canvas: object }
 /** A word the frame shows, for what a review reads off the screen: its text, its box in frame px, whose print it is. */
 export interface ShownWord { s: string; box: Box; by: string }
+/**
+ * A word that something solid of another node covers, wholly (all: it is printed and nobody can read it) or in part:
+ * about `letters` of its `of` letters, at `at` (frame px), by `cover` (2026-11-27: a check coin laid on the first
+ * letters of "Object Storage", ten friends' name standing behind the phone, and no measure said a word).
+ */
+export interface CoveredWord { s: string; by: string; cover: string; coverType?: string; all: boolean; letters: number; of: number; at: Pt }
 interface Line { a: Pt; b: Pt; by: string; mesh: THREE.Mesh | null; canvas: object }
 
 const cross = (p: Pt, q: Pt, r: Pt, s: Pt) => {
@@ -207,9 +213,9 @@ export function crossingsOf(r: { scene: THREE.Scene; camera: THREE.Camera; shown
  * The frame's words measured (crossingsOf), and every word it shows, not hidden behind anything solid (words: for a
  * review to read the screen as a viewer does, what each print says and where, and how large).
  */
-export function measurePrints(r: { scene: THREE.Scene; camera: THREE.Camera; shown(): { id: string; obj: THREE.Object3D }[] }, frame: [number, number], overlay?: { canvas: object; scale: number }, most = 10): { crossings: string[]; words: ShownWord[] } {
+export function measurePrints(r: { scene: THREE.Scene; camera: THREE.Camera; shown(): { id: string; obj: THREE.Object3D; type?: string }[] }, frame: [number, number], overlay?: { canvas: object; scale: number }, most = 10): { crossings: string[]; words: ShownWord[]; covered: CoveredWord[] } {
   const [FW, FH] = frame;
-  const owner = new Map<THREE.Object3D, string>(); for (const x of r.shown()) owner.set(x.obj, x.id);
+  const owner = new Map<THREE.Object3D, string>(), typeOf = new Map<string, string>(); for (const x of r.shown()) { owner.set(x.obj, x.id); if (x.type) typeOf.set(x.id, x.type); }
   const ownerOf = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p; p = p.parent) { const id = owner.get(p); if (id) return id; } return 'the world'; };
   const seen = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false; return true; };
   const words: Seen[] = [], lines: Line[] = [];
@@ -256,16 +262,21 @@ export function measurePrints(r: { scene: THREE.Scene; camera: THREE.Camera; sho
     const u = h.uv.x, v = mt.map!.flipY !== false ? 1 - h.uv.y : h.uv.y;
     return g[(Math.min(63, Math.max(0, Math.floor(v * 64))) * 64 + Math.min(63, Math.max(0, Math.floor(u * 64)))) * 4 + 3] * mt.opacity > 140;
   };
-  const hidden = (p: Pt, mesh: THREE.Mesh | null) => {
-    if (!mesh) return false;
+  // what covers a point of a print: the solid thing a ray from the camera meets first in front of it, or null (a print
+  // drawn over everything, depthTest off, as a standing label or the held status tag, is never covered)
+  const coverAt = (p: Pt, mesh: THREE.Mesh | null): THREE.Object3D | null => {
+    if (!mesh) return null;
+    const mm = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.Material | undefined;
+    if (mm && mm.depthTest === false) return null;
     ndc.set(p[0] / FW * 2 - 1, 1 - p[1] / FH * 2); ray.setFromCamera(ndc, r.camera);
-    const own = ray.intersectObject(mesh, false)[0]; if (!own) return false;
+    const own = ray.intersectObject(mesh, false)[0]; if (!own) return null;
     const first = ray.intersectObject(r.scene, true).find(h => {
       const o = h.object as THREE.Mesh; if (!o.isMesh || o === mesh || o.userData.ink || !seen(o)) return false;
       return opaqueAt(h);
     });
-    return !!first && first.distance < own.distance - 1;
+    return first && first.distance < own.distance - 1 ? first.object : null;
   };
+  const hidden = (p: Pt, mesh: THREE.Mesh | null) => !!coverAt(p, mesh);
   const pct = (p: Pt) => `x ${Math.round(p[0] / FW * 100)}%, y ${Math.round(p[1] / FH * 100)}%`;
   const out: string[] = [], said = new Set<string>();
   const say = (key: string, line: string) => { if (!said.has(key) && out.length < most) { said.add(key); out.push(line); } };
@@ -334,15 +345,37 @@ export function measurePrints(r: { scene: THREE.Scene; camera: THREE.Camera; sho
     if (hidden(p, a.mesh) || hidden(p, b.mesh)) continue;
     say(`over|${a.s}|${b.s}`, a.s === b.s ? `"${a.s}" is printed twice in one place (${a.by}, ${b.by}) at ${pct(p)}` : `"${a.s}" (${a.by}) and "${b.s}" (${b.by}) print over each other at ${pct(p)}`);
   }
-  // every word on the frame, not hidden: what a viewer can read there
-  const shown: ShownWord[] = [];
+  // every word on the frame, not hidden: what a viewer can read there; and the words something of another node covers,
+  // looked at in seven places along the word's middle line
+  const shown: ShownWord[] = [], covered: CoveredWord[] = [];
   for (const w of words) {
     if (!onFrame(w.f)) continue;
-    if (hidden(mid(w.q), w.mesh)) continue;
-    const b = boxOf(w.f);
-    shown.push({ s: w.s, box: [Math.round(b[0]), Math.round(b[1]), Math.round(b[2]), Math.round(b[3])], by: w.by });
+    const a: Pt = [(w.q[0][0] + w.q[3][0]) / 2, (w.q[0][1] + w.q[3][1]) / 2], b: Pt = [(w.q[1][0] + w.q[2][0]) / 2, (w.q[1][1] + w.q[2][1]) / 2];
+    const by = new Map<string, number>(), at: Pt[] = [];
+    let mine = 0;
+    for (let k = 0; k < 7; k++) {
+      const u = (2 * k + 1) / 14, p: Pt = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+      if (p[0] < 0 || p[0] > FW || p[1] < 0 || p[1] > FH) continue;
+      const o = coverAt(p, w.mesh); if (!o) continue;
+      const id = ownerOf(o);
+      if (id === w.by) { mine++; continue; }
+      by.set(id, (by.get(id) ?? 0) + 1); at.push(p);
+    }
+    const n = [...by.values()].reduce((s, v) => s + v, 0), letters = w.s.replace(/\s/g, '').length;
+    if (n + mine >= 7 || (mine >= 4 && n === 0)) { if (n) { const [cover] = [...by].sort((x, y) => y[1] - x[1])[0]; covered.push({ s: w.s, by: w.by, cover, coverType: typeOf.get(cover), all: true, letters, of: letters, at: at[0] }); } continue; }
+    if (n) {
+      const [cover] = [...by].sort((x, y) => y[1] - x[1])[0], p = at[0];
+      covered.push({ s: w.s, by: w.by, cover, coverType: typeOf.get(cover), all: false, letters: Math.max(1, Math.round(n / 7 * letters)), of: letters, at: p });
+    }
+    const bx = boxOf(w.f);
+    shown.push({ s: w.s, box: [Math.round(bx[0]), Math.round(bx[1]), Math.round(bx[2]), Math.round(bx[3])], by: w.by });
   }
-  return { crossings: out, words: shown };
+  const named = (id: string) => (typeOf.get(id) && typeOf.get(id) !== id ? `${id} (${typeOf.get(id)})` : id);
+  for (const c of covered) {
+    if (c.all) say(`hid|${c.s}|${c.by}|${c.cover}`, `"${c.s}" (${c.by}) is hidden behind ${named(c.cover)}.`);
+    else say(`cover|${c.s}|${c.by}|${c.cover}`, `"${c.s}" (${c.by}) is partly covered by ${named(c.cover)} at ${pct(c.at)}: about ${c.letters} of its ${c.of} letters.`);
+  }
+  return { crossings: out, words: shown, covered };
 }
 
 /** A quad grown by d px every way from its middle (its corners pushed out along their diagonals). */

@@ -121,6 +121,23 @@ export function validate(seq: Sequence, board: Record<string, ComponentDef>): Pr
   if (seq.span && (!Array.isArray(seq.span) || seq.span[0] !== seq.scene || new Set(seq.span).size !== seq.span.length || seq.span.some(id => typeof id !== 'string')))
     err('span', `is ${JSON.stringify(seq.span)}: the scenes the take plays through, each once, the first its scene ("${seq.scene}").`);
   if (seq.looks && Object.keys(seq.looks).some(id => !seq.span?.includes(id))) err('looks', 'turns the look for a scene the take does not play through (span).');
+  // what the composition measures read (tools/motion/compose.ts): warnings, never errors, so a take still plays
+  const warnOf = (where: string, message: string) => out.push({ level: 'warning', where, message });
+  for (const n of seq.instances) {
+    const r = n.rel; if (!r) continue;
+    for (const k of ['of', 'from', 'to', 'on'] as const) if (r[k] !== undefined && (typeof r[k] !== 'string' || !byId.has(r[k] as string) || r[k] === n.id)) warnOf(`node ${n.id}`, `rel.${k} names "${String(r[k])}", which is not another node of the take.`);
+  }
+  if (seq.focus !== undefined) {
+    if (!Array.isArray(seq.focus)) warnOf('focus', 'is a list of {at: [from, to] seconds, ids: [node ids], why?}.');
+    else for (const [i, f] of seq.focus.entries()) {
+      if (!f || !Array.isArray(f.at) || f.at.length !== 2 || !(f.at[1] > f.at[0])) warnOf(`focus ${i + 1}`, `runs ${JSON.stringify(f?.at)}: [from, to] seconds on the take's clock, to after from.`);
+      const missing = (Array.isArray(f?.ids) ? f.ids : []).filter(id => !byId.has(id));
+      if (!Array.isArray(f?.ids) || !f.ids.length) warnOf(`focus ${i + 1}`, 'names no node: ids is the nodes the voice is on there.');
+      else if (missing.length) warnOf(`focus ${i + 1}`, `names ${missing.map(x => `"${x}"`).join(', ')}, which ${missing.length === 1 ? 'is not a node' : 'are not nodes'} of the take.`);
+    }
+  }
+  if (seq.allow !== undefined && (!Array.isArray(seq.allow) || seq.allow.some(a => !a || typeof a.key !== 'string' || typeof a.why !== 'string' || !a.why.trim())))
+    warnOf('allow', 'is a list of {key: a finding\'s key, why: the reason it is meant}.');
   const camera = cameras[0]?.id ?? 'camera';
   for (const clip of seq.clips) {
     // a clip written by hand or by a model's op is checked for its shape before anything reads it

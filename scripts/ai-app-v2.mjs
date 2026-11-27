@@ -13,6 +13,12 @@
 //                                                                     plan docs/ai-app-million-users-v2/plan.md) and play them
 //   node --import tsx scripts/ai-app-v2.mjs strip <take> [step] [t0] [t1]   a contact sheet of a take: a frame every step s
 //                                                                     (1.5), each labelled with its time and the words said
+//   node --import tsx scripts/ai-app-v2.mjs check <take…> [--scene id]   the composition measures (tools/motion/compose.ts,
+//                                                                     docs/staging-checks): hidden things, the subject off
+//                                                                     the middle, names and arrows off what they name and
+//                                                                     join, sentences with nothing shown; pictures of the
+//                                                                     worst in renders/ai-app-v2/compose/; exit 1 on a hard
+//                                                                     finding. write runs it after each take (--soft: go on)
 //
 // part.json is written once and then belongs to the board (the app's Objects tab edits it); the code is the part's .js.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -63,6 +69,17 @@ function parts(names, force) {
   proj.components.order = Object.keys(TYPES).filter(t => existsSync(path.join(MY, 'parts', t, 'part.json')));
   writeFileSync(pj, `${JSON.stringify(proj, null, 1)}\n`);
 }
+/** The composition measures of a take, through the API (it draws the frames): the report printed, its worst pictured. */
+async function check(key, o = {}) {
+  const t0 = Date.now(), r = await fetch(`${API}/api/storyboards/${BOARD}/motion/${encodeURIComponent(key)}/compose`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pictures: 'failing', most: o.most ?? 60, ...(o.scene && { scenes: [o.scene] }) }), signal: AbortSignal.timeout(20 * 60_000) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`${key}: the measures failed (${r.status}): ${JSON.stringify(j).slice(0, 400)}`);
+  console.log(j.text);
+  const dir = path.join(OUT, 'compose'); mkdirSync(dir, { recursive: true });
+  for (const p of j.pictures ?? []) { const f = path.join(dir, `${key.replace(/[@/]/g, '_')}-${p.scene}-${p.t}.jpg`); writeFileSync(f, Buffer.from(p.jpeg.replace(/^data:image\/\w+;base64,/, ''), 'base64')); console.log(`picture: ${f} (${p.about})`); }
+  console.log(`${key}: ${j.stats.hard} hard, ${j.stats.soft} soft, ${j.stats.allowed} allowed (${j.stats.frames} frames, ${Math.round((Date.now() - t0) / 1000)} s)`);
+  return j.stats;
+}
 function writeTake(key, seq, play) {
   const motion = readGraph(DIR, BOARD); if (!motion) throw new Error(`no motion graph for ${BOARD}`);
   motion.sequences = motion.sequences ?? {}; motion.sequences[key] = seq;
@@ -102,11 +119,22 @@ else if (cmd === 'solo') {
 }
 else if (cmd === 'frames') await frames(args[0], args.slice(1).map(Number));
 else if (cmd === 'write') {
-  for (const key of args) {
+  // each take written, then measured: a hard finding stops the chain (write … && strip …) unless --soft
+  const soft = args.includes('--soft'), noCheck = args.includes('--no-check');
+  let hard = 0;
+  for (const key of args.filter(a => !a.startsWith('--'))) {
     if (!TAKES[key]) throw new Error(`no take ${key}: ${Object.keys(TAKES).join(', ')}`);
     const [file, scenes] = TAKES[key], X = take({ ROOT, scenes }), m = await import(`./ai-app-v2/${file}.mjs?${Date.now()}`), notes = m.build(X), seq = finish(X, notes);
     writeTake(key, seq, true);
+    if (!noCheck) hard += (await check(key)).hard;
   }
+  if (hard && !soft) { console.log(`${hard} hard finding${hard === 1 ? '' : 's'} left: fix them, or allow the meant ones (X.allow(key, why)) with the reason.`); process.exitCode = 1; }
+}
+else if (cmd === 'check') {
+  const sc = args.indexOf('--scene'), scene = sc >= 0 ? args[sc + 1] : undefined;
+  let hard = 0;
+  for (const key of args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--scene')) hard += (await check(key, { scene })).hard;
+  if (hard) process.exitCode = 1;
 }
 else if (cmd === 'strip') {
   // a contact sheet: frames every step seconds of the take, each with its time and the words said around it

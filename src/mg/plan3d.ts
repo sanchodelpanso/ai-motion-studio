@@ -101,6 +101,19 @@ void main() {
   gl_FragColor = vec4(floor(v / 256.0) / 255.0, mod(v, 256.0) / 255.0, pid / 255.0, 1.0);
 }`;
 
+/**
+ * Each shown node's outline on the ground, as the renderer drew it last: the hull of its own meshes' box in world x, z
+ * (the composition measures' footprints: does an arrow's tip reach the side of the piece it points at).
+ */
+export function footprints(r: Renderer3D): Record<string, [number, number][]> {
+  const shown = r.shown().filter(x => x.type !== 'camera' && x.type !== 'group'), roots = new Set(shown.map(x => x.obj)), out: Record<string, [number, number][]> = {};
+  for (const x of shown) {
+    const meshes = ownMeshes(x.obj, roots), m = meshes.length ? measure(x.obj, meshes) : null;
+    if (m) out[x.id] = m.poly.map(([a, b]) => [Math.round(a * 10) / 10, Math.round(b * 10) / 10]);
+  }
+  return out;
+}
+
 /** The plan of the frame the renderer drew last: its picture as a JPEG data URL, and what it measured, in words. */
 export function planOf(r: Renderer3D): Plan3D {
   const shown = r.shown().filter(x => x.type !== 'camera' && x.type !== 'group');

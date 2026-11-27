@@ -24,6 +24,10 @@ export interface DesignRules {
   /** onBoard: whatever a scene explains lies on its board; when it does not fit, the board grows to the frame. */
   layout?: { onBoard?: boolean; rules?: string[] };
   rules: string[];
+  /** Limits of the composition measures for this video, over tools/motion/compose.ts LIMITS (same names). */
+  limits?: Partial<Record<string, number>>;
+  /** One meaning per symbol: a node of `type` whose params[`param`] is `value` must carry `means` (its node's means). */
+  symbols?: { type: string; param?: string; value?: string | number | boolean; means: string }[];
 }
 
 const rulesFile = (board: string) => path.join(projectDir(board), 'look', 'rules.json');
@@ -47,6 +51,7 @@ export function rulesText(r: DesignRules, palette: Record<string, string>): stri
     ...r.shapes.map(s => `- ${s.kind}: ${s.means}${s.helper ? `; ${s.helper}` : ''}${s.radius !== undefined ? `; corner radius ${s.radius}` : ''}`),
     ...(r.type?.length ? ['TYPE by role, one size per role:', ...r.type.map(t => `- ${t.role}: ${t.means}${t.px ? `; ${t.px} px in the frame` : ''}${t.min ? `, never under ${t.min} px` : ''}`)] : []),
     ...(r.layout ? ['LAYOUT:', ...(r.layout.onBoard ? ['- Whatever a scene explains lies on its board; when it does not all fit, the board grows to fill the frame. Never one piece hanging outside a board that has room or could grow.'] : []), ...(r.layout.rules ?? []).map(x => `- ${x}`)] : []),
+    ...(r.symbols?.length ? ['SYMBOLS, one meaning each (the node carries it as its means):', ...r.symbols.map(x => `- a ${x.type}${x.param ? ` with ${x.param} ${JSON.stringify(x.value)}` : ''}: ${x.means}, and nothing else`)] : []),
     'RULES:', ...r.rules.map(x => `- ${x}`),
   ].filter(Boolean).join('\n');
 }

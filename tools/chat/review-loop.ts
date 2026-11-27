@@ -22,6 +22,9 @@ import { changingMoments, settledMoments } from '../motion/frames.ts';
 import { componentsOf, readMotion, spanOf, takeVoice, voiceWords } from '../motion/store.ts';
 import { clockOf, craftFound, watchOf, watchText, type CraftFrame, type SceneWatch, type Sig } from '../motion/watch.ts';
 import { readRules, scanParts, scanText } from '../motion/rules.ts';
+import { composeLines } from '../motion/compose.ts';
+import type { CoveredWord } from '../../src/mg/crossings.ts';
+import type { FrameOwn } from '../../src/mg/render3d-page.ts';
 import { API_PORT } from '../api-process.ts';
 import { ROOT } from '../paths.ts';
 import { readStoryboard } from '../storyboard-store.ts';
@@ -200,11 +203,18 @@ export function silentTask(wanted: Wanted[], frames: number): string {
 }
 
 /** What a specialist reviews a part for, in its task: its own eyes, measures and evidence. */
-/** What the watch measured (watch.ts) that a specialist judges, as a block of its task. */
+/** What the watch measured (watch.ts) that a specialist judges, as a block of its task; and the composition measures' findings that are its own (compose.ts). */
 function measuredPart(doc: StoryboardDoc, spec: Specialist, g: LoopGroup, measured?: Map<string, SceneWatch>): string[] {
-  if (!measured?.size || (spec !== 'teacher' && spec !== 'motion')) return [];
-  const parts: ('sync' | 'endings' | 'stills' | 'cuts')[] = spec === 'teacher' ? ['sync', 'cuts'] : ['sync', 'endings', 'stills', 'cuts'];
-  return [`MEASURED WITH THE VOICE (from the take's graph, its frames' brightness and the voice's words; times are in the video; each one is a comment at its moment unless it is meant, and say why when you let one pass):`, watchText(doc, measured, g.scenes, parts)];
+  if (!measured?.size) return [];
+  const out: string[] = [];
+  if (spec === 'teacher' || spec === 'motion') {
+    const parts: ('sync' | 'endings' | 'stills' | 'cuts')[] = spec === 'teacher' ? ['sync', 'cuts'] : ['sync', 'endings', 'stills', 'cuts'];
+    out.push(`MEASURED WITH THE VOICE (from the take's graph, its frames' brightness and the voice's words; times are in the video; each one is a comment at its moment unless it is meant, and say why when you let one pass):`, watchText(doc, measured, g.scenes, parts));
+  }
+  // (the watch's own kinds are above: the composition adds who covers whom, the subject, names, arrows, each sentence's picture)
+  const comp = g.scenes.flatMap(s => (measured.get(s.id)?.composition ?? []).filter(f => f.spec === spec && !['still', 'sync', 'ending', 'cutin'].includes(f.key.split('|')[0])).map(f => `- @board:${doc.id}/${s.id} ${f.level === 'hard' ? 'HARD' : 'soft'} ${f.key}${f.at.length ? ` at ${f.at.slice(0, 3).join(', ')} s into the scene` : ''}: ${f.line}`));
+  if (comp.length) out.push(`THE COMPOSITION, MEASURED (no model, in drawn frames: who covers whom, things cut by the frame or under the status tag, the subject against what the voice is on, names and arrows against what they name and join, what each sentence shows; each one is a comment at its moment unless it is meant, and say why when you let one pass):`, ...comp.slice(0, 30));
+  return out;
 }
 
 function eyesOf(spec: Specialist, doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, g: LoopGroup, o: { silent?: string; frames: boolean; check?: boolean; measured?: Map<string, SceneWatch>; scan?: string[] }): string[] {
@@ -219,8 +229,8 @@ function eyesOf(spec: Specialist, doc: StoryboardDoc, motion: MotionDoc | null, 
     ...(o.check ? [] : [`The frames with this message include one settled frame of the scene before and after (outside the loop, not yours to comment on): hold these scenes up to them for what should look the same.`]),
     `First write, in your answer, the colours that mark something in these frames and what each means there (a table: colour, meaning, where); a colour with two meanings, or a meaning drawn two ways, is a comment.`,
     ...(o.scan?.length ? [`THE PARTS IN THESE SCENES AGAINST THE VIDEO'S DESIGN RULES (their code, scanned): a colour typed as hex is a comment when it is a near copy of a role's colour or outside the palette (one that is the palette's own colour only needs its name); a box drawn by hand where the rules name a helper (a card, a label) is a comment when it shows as a card or label on screen. One comment for each kind of fault, naming every part that has it, to be fixed once at the source:`, ...o.scan.map(l => `- ${l}`)] : []),
-    ...(aimOf(loop, o.frames).length ? [WHOLE_FIRST] : [])];
-  if (spec === 'staging') return [STAGING_LOOK];
+    ...(aimOf(loop, o.frames).length ? [WHOLE_FIRST] : []), ...measuredPart(doc, spec, g, o.measured)];
+  if (spec === 'staging') return [STAGING_LOOK, ...measuredPart(doc, spec, g, o.measured)];
   return [MOTION_LOOK, ...g.scenes.map(s => cutLine(doc, motion, s, loop.take)), ...measuredPart(doc, spec, g, o.measured)];
 }
 
@@ -499,6 +509,19 @@ export function newFaults(before: Fault[], after: Fault[]): Fault[] {
     : !before.some(b => b.key === f.key && b.scene === f.scene)));
 }
 
+/** The composition measures of scenes (the compose route, tools/motion/compose.ts), by scene: each finding with its specialist, its moments in scene seconds. */
+async function composedOf(board: string, doc: StoryboardDoc, motion: MotionDoc, scenes: StoryScene[], version?: string): Promise<Map<string, NonNullable<SceneWatch['composition']>>> {
+  const byTake = new Map<string, string[]>(), out = new Map<string, NonNullable<SceneWatch['composition']>>();
+  for (const s of scenes) { const t = takeOf(doc, motion, s, version); if (t && t.seq.dim === '3d') byTake.set(t.key, [...(byTake.get(t.key) ?? []), s.id]); }
+  for (const [key, ids] of byTake) {
+    const r = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(key)}/compose`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ scenes: ids, pictures: 'none', most: 80, still: 'graph' }) });
+    if (!r.ok) continue;
+    const j = await r.json() as { findings?: { spec: string; level: 'hard' | 'soft'; key: string; line: string; at: number[]; scene: string; allowed?: string }[] };
+    for (const f of j.findings ?? []) if (!f.allowed) out.set(f.scene, [...(out.get(f.scene) ?? []), { spec: f.spec, level: f.level, key: f.key, line: f.line, at: f.at }]);
+  }
+  return out;
+}
+
 /** A take's frames as their brightness at moments of its clock (the frames route with sig): still stretches as a viewer sees them. */
 const sigsFrom = (board: string) => async (key: string, times: number[]): Promise<Sig[]> => {
   const r = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(key)}/frames`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ times, width: 320, sig: true }) });
@@ -519,23 +542,30 @@ export async function measureFaults(board: string, scenes: StoryScene[], version
   const onBoard = !!(await readRules(board).catch(() => null))?.layout?.onBoard, out: Fault[] = [];
   for (const s of scenes) {
     const take = takeOf(doc, motion, s, version); if (!take || take.seq.dim !== '3d') continue;
+    const pairs = take.seq.instances.filter(n => n.rel?.role === 'name' && n.rel.of).map(n => [n.id, n.rel!.of!]);
     const draw = async (times: number[]) => {
-      const got: (CraftFrame & { crossings?: string[] })[] = [];
+      const got: (CraftFrame & { crossings?: string[]; covered?: CoveredWord[]; own?: FrameOwn })[] = [];
       for (let k = 0; k < times.length; k += 12) {
-        const r = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(take.key)}/frames`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ times: times.slice(k, k + 12).map(t => Math.round((t + take.off) * 100) / 100), width: 960, rects: true, crossings: true, words: true }) });
+        const r = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(take.key)}/frames`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ times: times.slice(k, k + 12).map(t => Math.round((t + take.off) * 100) / 100), width: 960, rects: true, crossings: true, words: true, own: { foot: true, ...(pairs.length && { pairs }) } }) });
         if (!r.ok) throw new Error(`${take.key}'s frames did not draw (${r.status})`);
-        const j = await r.json() as { frames?: (CraftFrame & { crossings?: string[]; error?: string })[] };
-        got.push(...(j.frames ?? []).filter(f => !f.error).map(f => ({ t: r1(f.t - take.off), nodes: f.nodes, words: f.words, crossings: f.crossings })));
+        const j = await r.json() as { frames?: (CraftFrame & { crossings?: string[]; error?: string; covered?: CoveredWord[]; own?: FrameOwn })[] };
+        got.push(...(j.frames ?? []).filter(f => !f.error).map(f => ({ t: r1(f.t - take.off), nodes: f.nodes, words: f.words, crossings: f.crossings, covered: f.covered, own: f.own })));
       }
       return got;
     };
     // the frame faults of some frames: their craft, and their words crossed, run together or cut by the frame's edge
+    // (overlaps and words onto things by the owner map, not by rectangles: two pieces side by side are not over each other)
+    const composedIn = async (frames: (CraftFrame & { covered?: CoveredWord[]; own?: FrameOwn })[]): Promise<Fault[]> => {
+      const fs = await composeLines(doc, motion, take.key, frames.map(f => ({ t: r1(f.t + take.off), own: f.own, words: f.words, covered: f.covered }))).catch(() => []);
+      return fs.filter(f => !take.seq.allow?.some(a => a.key === f.key) && f.level === 'hard').map(f => ({ key: `compose|${f.key}`, scene: s.id, line: f.line, at: f.at.map(t => r1(t - take.off)), spec: (SPECIALISTS as readonly string[]).includes(f.spec) ? f.spec as Specialist : 'staging' }));
+    };
     const faultsIn = (frames: (CraftFrame & { crossings?: string[] })[]): Fault[] => {
       const words = new Map<string, Fault>();
       for (const f of frames) for (const c of f.crossings ?? []) { const key = `words|${crossKey(c)}`, e = words.get(key); if (e) e.at.push(f.t); else words.set(key, { key, scene: s.id, line: c, at: [f.t], spec: 'staging' }); }
-      return [...craftFound(frames, frameOf(doc), drawn, onBoard).map(f => ({ key: `craft|${f.key}`, scene: s.id, line: f.line, at: f.at, spec: 'staging' as const })), ...words.values()];
+      return [...craftFound(frames, frameOf(doc), drawn, onBoard, { skip: ['over', 'onto'] }).map(f => ({ key: `craft|${f.key}`, scene: s.id, line: f.line, at: f.at, spec: 'staging' as const })), ...words.values()];
     };
-    const found = faultsIn(await draw(stripOf(s)));
+    const strip = await draw(stripOf(s));
+    const found = [...faultsIn(strip), ...await composedIn(strip)];
     // a fault in one frame of the strip is a fault when it holds: there 0.3 s before it and after it too (2026-11-18:
     // split-flap tiles caught mid-flip in one frame read as words printed over each other; the fixer shortened the
     // flip from 1 s to 0.4 s to dodge the frame, and one was filed as a comment)
@@ -736,6 +766,12 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
     if (!watches.has(key)) {
       try { watches.set(key, await watchOf(doc, motion, scenes, s => takeOf(doc, motion, s, loop?.take)?.key, sigsOf)); log(`watched ${scenes.length} scene${scenes.length === 1 ? '' : 's'} with the voice`); }
       catch (e) { log(`the watch failed: ${(e as Error).message}`); return undefined; }
+      // and their composition (tools/motion/compose.ts), each finding its specialist's
+      try {
+        const comp = await composedOf(board, doc, motion, scenes, loop?.take), ws = watches.get(key)!;
+        for (const [id, fs] of comp) { const w = ws.get(id) ?? { scene: id, sync: [], endings: [], stills: [], cuts: [] }; w.composition = fs; ws.set(id, w); }
+        if (comp.size) log(`measured the composition of ${comp.size} scene${comp.size === 1 ? '' : 's'}`);
+      } catch (e) { log(`the composition was not measured: ${(e as Error).message}`); }
     }
     return watches.get(key);
   };
@@ -800,7 +836,7 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
       const shown = await framesFor(spec === 'art' ? [...wanted, ...neighbours(now, motion, g, loop.take)] : wanted);
       let silent: string | undefined;
       if (spec === 'teacher' && shown?.frames.length) { await ask('reviewer', silentTask(wanted, shown.frames.length), shown.frames, spec); silent = await lastAnswer(); }
-      const measured = spec === 'teacher' || spec === 'motion' ? await watched(round, now, motion, g.scenes) : undefined;
+      const measured = await watched(round, now, motion, g.scenes);
       const scan = spec === 'art' ? await scanned(now, motion, g.scenes) : undefined;
       await ask('reviewer', reviewTask(now, motion, loop, g, { k: k + 1, n: groups.length, across: loopNotes(now, loop).filter(across) }, shown?.lines, spec, silent, measured, scan), shown?.frames, spec);
     }
@@ -825,7 +861,7 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
           loop = (await setLoop({ on: `${SPECIALIST_LABEL[spec]} on ${g.label}` })).loop!;
           const motion = await readMotion(board).catch(() => null), shown = await framesFor(checkMoments(now, mine, motion, loop!.take, spec));
           const scenesOf = now.scenes.filter(x => mine.some(n => sceneOf(now, n)?.id === x.id));
-          const measured = spec === 'teacher' || spec === 'motion' ? await watched(round, now, motion, scenesOf) : undefined;
+          const measured = await watched(round, now, motion, scenesOf);
           const scan = spec === 'art' ? await scanned(now, motion, scenesOf) : undefined;
           // the other specialists' comments still open there (reopened, left new in this check, or filed by the gate):
           // one fault, one comment

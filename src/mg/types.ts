@@ -56,6 +56,28 @@ export interface Sequence {
   carry?: { from: string; ids: string[]; params?: Record<string, Record<string, Value>> };
   /** Why its carry could not be put in (set when read). */
   carryProblem?: string;
+  /**
+   * What the voice is on, stretch by stretch, on the take's clock (seconds): the nodes a viewer should be looking at.
+   * The composition measures judge the frame against it (tools/motion/compose.ts); left out, it is guessed from what
+   * moves and what is named.
+   */
+  focus?: { at: [number, number]; ids: string[]; why?: string }[];
+  /** Findings of the composition measures that are meant here, by key ("hidden|crowd|gate"), each with the reason: listed as allowed, gating nothing. */
+  allow?: { key: string; why: string }[];
+}
+
+/** What a node is to the other nodes, for the composition measures (tools/motion/compose.ts); a part never reads it. */
+export interface NodeRel {
+  /** the node it names (a label), stands for (a logo), marks (a status coin) or will become (a slot) */
+  of?: string;
+  /** a link's two ends (a track, a path) */
+  from?: string; to?: string;
+  /** what it is in the picture */
+  role?: 'name' | 'logo' | 'link' | 'slot' | 'hud' | 'mark' | 'aside' | 'payload' | 'field';
+  /** it stands on or in this node by design: one hiding part of the other is meant */
+  on?: string;
+  /** it is meant to run past the frame's edge (a crowd, a field) */
+  bleed?: true;
 }
 
 /**
@@ -101,6 +123,8 @@ export interface Instance {
   box?: [number, number, number, number];
   /** Put in from another take's last frame by the take's carry ("<take>#<fingerprint>"): changed, it becomes the take's own. */
   carried?: string;
+  /** What it is to the other nodes, for the composition measures (NodeRel). */
+  rel?: NodeRel;
 }
 
 /**
