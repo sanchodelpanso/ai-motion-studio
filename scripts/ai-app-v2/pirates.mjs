@@ -119,7 +119,7 @@ export function build(X) {
   // "a Rate Limiter: Free accounts get five AI renders per hour": the 5/hr pill lights; a dial beside the gate swings
   key('gate3', 'pill', t13('limiter') - .01, 2); key('gate3', 'pill', t13('limiter'), 3);
   put('gauge', 'gauge', 'The rate limiter\'s dial: 5 an hour.', U(215, 52), { r: 62 }, { a: 0, sc: .7, rot: Math.PI / 4 }); key('gauge', 'level', 0, 0); grow('gauge', t13('limiter') - .1, { sc: .7 }); ramp('gauge', 'level', t13('five'), .9, 0, .82, 'eout');
-  tag('l-limit', '5 renders / hour', U(330, 58), t13('hour'));
+  tag('l-limit', '5 renders / hour', U(215, 100), t13('hour'));
   // teal requests through the gate to the server
   [[[300, 198], [345, 214], [385, 220]], [[285, 255], [330, 250], [385, 242]]].forEach((pts, k) => { path(`pass${k}`, 'A dashed teal path from the users into the gate.', D, pts, { beads: 2, r: 8 }); flowOn(`pass${k}`, t13('and') + .9 + k * .2, END, .45); });
   // "The bots slam into a wall of four-twenty-nine": the shield comes up glowing; coral requests bounce off it
@@ -130,7 +130,7 @@ export function build(X) {
     bead(id, P_.coral, U(290, 320), { r: 9 }); send(id, [U(290, 318 - (k % 2) * 10), U(492, 290 + (k % 3) * 6), U(470 + (k % 2) * 30, 330)], t, .75, { ease: 'linear' });
     key('shield', 'hit', t + .48, 0); key('shield', 'hit', t + .53, 1); key('shield', 'hit', t + .8, 0);
   }
-  tag('l-429', 'Too Many Requests', U(560, 338), t13('too'), { color: P_.coralDeep });
+  tag('l-429', 'Too Many Requests', U(540, 318), t13('too'), { color: P_.coralDeep });
   status('hud-protected', '10K USERS · PROTECTED', t13('wallet'), END - .3, { color: P_.teal, ink: '#f7f3ea' });
   hop(END - 1.0, END, iso(station('freeze'), 0, 0, ENTRY_O));
   settle();

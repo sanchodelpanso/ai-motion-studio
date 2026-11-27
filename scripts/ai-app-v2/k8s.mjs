@@ -7,7 +7,7 @@ export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
   const t36 = (w, n) => T('three-am', w, n), t37 = (w, n) => T('cant-leave-on', w, n), t38 = (w, n) => T('port-captain', w, n), t39 = (w, n) => T('reality-check', w, n);
   const END = X.L, PX = 22;
-  const at = (name) => { const st = station(name), W = (u, v) => P(st, u, v); return { st, W, R: (pts) => pts.map(([u, v]) => { const [x, z] = W(u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; }) }; };
+  const at = (name) => { const st = station(name), W = (u, v) => P(st, u * .78, v * .78); return { st, W, R: (pts) => pts.map(([u, v]) => { const [x, z] = W(u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; }) }; };
   const path = (id, about, s, pts, o = {}) => { put(id, 'path', about, s.st, { points: s.R(pts), color: o.col ?? P_.teal, beads: o.beads ?? 2, bead: o.bead ?? o.col ?? P_.teal, beadR: o.r ?? 7, ...(o.head === 0 && { head: 0 }) }); key(id, 'draw', 0, 0); key(id, 'beads', 0, 0); return id; };
   const flowOn = (id, t, t1, rate = .5, dur = .7) => { ramp(id, 'draw', t, dur, 0, 1, 'eout'); key(id, 'beads', t + dur * .6, 0); key(id, 'beads', t + dur * .6 + .01, 1); run(id, 'flow', t + dur * .6, t1, rate); };
   const coin = (id, kind, at, t, o = {}) => { put(id, 'status', o.about ?? `A ${kind} marker.`, at, { kind }, { y: o.y ?? 0 }); key(id, 'in', 0, 0); ramp(id, 'in', t, .3, 0, 1, 'eout'); return id; };
@@ -44,7 +44,7 @@ export function build(X) {
   const VT = fit(B.st, [...box(TW, 90, 90, 260), ...ends('Container Orchestration', B.W(330, 330), 26), B.W(150, 60), B.W(450, -60), B.W(450, 90)], { pad: .1 }).orbit;
   go(t37('and') - .05, t37('and') + .95, VG); hold(t37('and') + .95, t37('need') - .3, VG, .95); go(t37('need') - .3, t37('need') + .7, VB); hold(t37('need') + .7, t37('orchestration') - .3, VB, .96); go(t37('orchestration') - .3, t37('orchestration') + .9, VT); hold(t37('orchestration') + .9, t38('if') - .05, VT, .96);
   // "leave a hundred expensive GPU servers running twenty-four hours a day just in case": rows of GPUs, all lit
-  ROW.forEach((c, k) => { put(`g${k}`, 'gpu', 'GPU servers: tall porcelain slabs with chips.', c, { n: 3 }); key(`g${k}`, 'count', 0, 0); ramp(`g${k}`, 'count', t37('catch') + k * .2, .5, 0, 1, 'eout'); ramp(`g${k}`, 'count', t37('hundred') + k * .15, .6, 1, 3, 'linear'); ramp(`g${k}`, 'busy', t37('running'), .5, 0, 1); });
+  ROW.forEach((c, k) => { put(`g${k}`, 'gpu', 'GPU servers: tall porcelain slabs with chips.', c, { n: 3 }); key(`g${k}`, 'count', 0, 0); ramp(`g${k}`, 'count', t37('and') + .3 + k * .12, .5, 0, 1, 'eout'); ramp(`g${k}`, 'count', t37('hundred') + k * .15, .6, 1, 3, 'linear'); ramp(`g${k}`, 'busy', t37('running'), .5, 0, 1); });
   label('l-100', '100 GPUs · 24/7', B.W(-80, -330), t37('twenty-four'), { px: 28, face: 'strong', along: 'stand', y: 0 });
   // "You would be bankrupt by Thursday": only a flash
   label('l-broke', '$$$', B.W(-80, -250), t37('bankrupt'), { px: 34, face: 'strong', along: 'stand', y: 0, color: P_.coralDeep }); unlabel('l-broke', t37('you', 2) + .1, .3);
@@ -84,7 +84,7 @@ export function build(X) {
   label('l-sec', '$ / second', C.W(420, -270), t38('second'), { px: 24, face: 'strong', along: 'stand', y: 0, color: P_.tealDeep }); unlabel('l-sec', t38('kubernetes'));
   // "Kubernetes is the automated port captain": the wheel turns, it lights; port captain
   run('tw2', 'spin', t38('kubernetes'), END, .25); ramp('tw2', 'glow', t38('automated'), .4, 0, 1);
-  label('l-cap', 'port captain', C.W(140, -330), t38('captain'), { px: 26, face: 'strong', along: 'stand', y: 0 });
+  label('l-cap', 'port captain', C.W(140, -330), t38('captain'), { px: 26, face: 'strong', along: 'stand', y: 120 });
   // "You hand Kubernetes a rulebook": a card at the left, its rules typed as they are read; the tray follows each rule
   put('book', 'block', 'The rulebook: a porcelain card.', BOOK, { w: 220, h: 8, d: 280, top: 'RULEBOOK', face: 'strong', px: 22 }, { a: 0, rot: -.08 }); grow('book', t38('rulebook') - .2);
   label('r1', 'min 4 API', C.W(-470, -70), t38('keep'), { px: 20, along: 'stand', y: 60, align: 'left' });

@@ -6,7 +6,7 @@ export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
   const t33 = (w, n) => T('my-machine', w, n), t34 = (w, n) => T('containers', w, n), t35 = (w, n) => T('one-image', w, n);
   const END = X.L, PX = 22;
-  const at = (name) => { const st = station(name), W = (u, v) => P(st, u, v); return { st, W }; };
+  const at = (name) => { const st = station(name), W = (u, v) => P(st, u * .78, v * .78); return { st, W }; };
   const coin = (id, kind, at, t, o = {}) => { put(id, 'status', o.about ?? `A ${kind} marker.`, at, { kind }, { y: o.y ?? 0 }); key(id, 'in', 0, 0); ramp(id, 'in', t, .3, 0, 1, 'eout'); return id; };
   const sink = (id, ch, t) => { key(id, ch, t, X.valueAt(id, ch, t) ?? 1); key(id, ch, t + .35, 0, 'ein'); };
 
@@ -33,9 +33,9 @@ export function build(X) {
   label('l-ubu', 'Ubuntu', A.W(250, 100), t33('ubuntu'), { px: PX }); logo('lg-ubu', 'logo-ubuntu', 'Ubuntu', A.W(90, -150), t33('ubuntu') - .05, t33('every'), { size: 56 });
   // "your AI workers need a razor-specific version of image-processing libraries and GPU drivers"
   put('gpu', 'gpu', 'An AI worker: a tall porcelain slab with a chip.', GPU, { n: 1 }); key('gpu', 'count', 0, 0); ramp('gpu', 'count', t33('ai'), .5, 0, 1, 'eout');
-  label('l-cuda', 'CUDA 12.4', A.W(460, -60), t33('drivers'), { px: PX });
+  label('l-cuda', 'CUDA 12.4', GPU, t33('drivers'), { px: PX, along: 'stand', y: 220 });
   // "three hours configuring dependencies by hand turns into a minefield": crosses pop in turn
-  label('l-3h', '3 hours a server', A.W(80, 230), t33('three', 2), { px: PX, color: P_.coralDeep });
+  label('l-3h', '3 hours a server', A.W(60, 150), t33('three', 2), { px: PX, color: P_.coralDeep });
   [['lap-mac', LAP[0][1]], ['lap-win', LAP[1][1]], ['srv', SRV], ['gpu', GPU]].forEach(([id, w], k) => { coin(`x${k}`, 'fail', [w[0] + 70, w[1] + 70], t33('configuring') + k * .35); if (id.startsWith('lap')) { to(id, 'ok', t33('configuring') + k * .35, 0, .2); ramp(id, 'bad', t33('configuring') + k * .35, .3, 0, 1); } });
   ramp('lap-linux', 'bad', t33('minefield') - .3, .3, 0, 1);
   status('hud-mine', 'STATUS · MINEFIELD', t33('minefield'), t34('you') + .7);

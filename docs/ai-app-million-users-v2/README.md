@@ -140,6 +140,17 @@ Commands: `node --import tsx scripts/ai-app-v2.mjs write <take…>` stages takes
 and plays them; `strip <take> [step]` draws a contact sheet (a frame every step seconds, with the words said). The
 visual reviews and their fixes: `renders/ai-app-v2/reviews/build1…3`.
 
+### Second staging pass (2026-11-27, "review and make it much better")
+
+A side-by-side of every flow panel against our frame of the same beat showed the first pass framed 2–3× too wide.
+Now every station with a picture is laid out **on its panel's own pixels at about 1 mm a pixel** (`stage.mjs`
+`panel(name, H)`: `R(px, py)` is the paper under that panel pixel) and framed as the panel is (`PANEL_O` 385 mm of
+height, ×1.08): pieces as big as the panel draws them, crowds running off the edges, requests as big balls, names
+at the panel's size, words printed on the pieces (`server` `text`, `gate` `text`). Stations are 2.4 m apart and the
+camera **hops** between them (`kit.hop`: pulls back as it travels, settles in on the next). The chapters without a
+picture draw their pieces 22% closer. Tools: `scripts/ai-app-v2/compare.py` (panels beside our frames),
+`refgrid.py` (a panel with a pixel grid, to read positions). Reviews: `renders/ai-app-v2/reviews/build4`.
+
 ## Commands
 
 `scripts/ai-app-v2.mjs` (`node --import tsx scripts/ai-app-v2.mjs …`):

@@ -42,7 +42,7 @@ export function build(X) {
   // "the largest machine you can afford": one last push, it stops hard; MAX SIZE
   key('big', 'at.sc', t29('largest'), .52); key('big', 'at.sc', t29('largest') + .4, .6, 'eout'); key('big', 'at.sc', t29('largest') + .5, .585); key('big', 'at.sc', t29('largest') + .6, .59);
   to('big', 'hot', t29('largest'), .7, .5);
-  tag('l-maxsz', 'MAX SIZE', R(336, 38), t29('afford'), { px: 20, face: 'strong', color: P_.coralDeep });
+  tag('l-maxsz', 'MAX SIZE', R(190, 300), t29('afford'), { px: 20, face: 'strong', color: P_.coralDeep });
   // "if that single machine dies, your entire app goes dark": coral, the requests stop; SINGLE POINT OF FAILURE
   to('big', 'hot', t29('dies') - .1, 1, .3);
   coin('fail', 'alert', R(418, 248), t29('dies'), { sc: 1.3 });
@@ -73,11 +73,11 @@ export function build(X) {
   [['logo-nginx', 'NGINX', 'engine-x'], ['logo-haproxy', 'HAProxy', 'h-a-proxy'], ['amazon-web-services-logo', 'cloud load balancers', 'cloud']].forEach(([a, n, w], k) => logo(`lg30-${k}`, a, n, S(210 + k * 60, 60 - k * 4), t30(w) - .05, t30('sits'), { size: 44 }));
   // "It sits at the very front door": the users at the left, their requests into it; the copies behind it
   [['cu1', 50, 110, 95], ['cu2', 40, 330, 97]].forEach(([id, x, y, seed]) => { put(id, 'crowd', 'Users: little ink figures at the left.', S(x, y), { kind: 'people', n: 40, rx: 90, rz: 90, seed, scale: 1.5 }); key(id, 'count', 0, 0); ramp(id, 'count', t30('sits') - .4, .8, 0, 1, 'eout'); run(id, 'walk', 0, END, .4); });
-  tag('l-u1', '150K Users', S(80, 160), t30('sits'), { px: 15 });
+  tag('l-u1', '150K Users', S(70, 228), t30('sits'), { px: 15 });
   [[[110, 150], [160, 185], [205, 215]], [[110, 300], [160, 275], [205, 255]]].forEach((pts, k) => { path(`front${k}`, 'Requests into the load balancer.', C, pts, { col: P_.inkSoft, bead: P_.teal, beads: 3, head: 0 }); flowOn(`front${k}`, t30('front'), END, .8); });
   const R4 = [[432, 112], [502, 152], [578, 200]];
   R4.forEach(([x, y], k) => { cube(`r${k}`, k + 1, S(x, y), .55); grow(`r${k}`, t30('door') + k * .15, { sc: .55 }); ramp(`r${k}`, 'glow', t30('door') + k * .15 + .3, .4, 0, .5); track(`rt${k}`, 'A teal floor track from the balancer to a copy.', C, [[352, 196 + k * 22], [395 + k * 25, 196 + k * 22 - 18], [x - 38, y + 52]], { w: 16 }); ramp(`rt${k}`, 'draw', t30('architecture') + k * .1, .5, 0, 1, 'eout'); });
-  label('l-rep', 'REPLICAS 1-4', S(556, 262), t30('architecture') + .3, { px: 15, along: 'z' });
+  label('l-rep', 'REPLICAS 1-4', S(500, 262), t30('architecture') + .3, { px: 15, along: 'z' });
   // scene 31: "handles SSL encryption for HTTPS": the padlock shuts, SSL
   key('lb', 'lock', 0, 1); key('lb', 'lock', t31('ssl') - .1, 1); key('lb', 'lock', t31('ssl') + .25, 0, 'ein');
   tag('l-ssl', 'SSL', S(420, 255), t31('ssl'), { px: 18, face: 'strong' });
@@ -97,8 +97,8 @@ export function build(X) {
   F4.forEach(([x, y], k) => { cube(`f${k}`, k + 1, U(x, y), .52); grow(`f${k}`, t31('if') + .1 + k * .08, { sc: .52 }); track(`ft${k}`, 'A teal floor track from the balancer to a copy.', D, [[392, 200 + k * 20], [x - 48, y + 58]], { w: 16 }); ramp(`ft${k}`, 'draw', t31('if') + .2 + k * .05, .3, 0, 1, 'eout'); });
   [[[-10, 345], [150, 300], [290, 265]], [[60, 345], [190, 312], [300, 280]]].forEach((pts, k) => { path(`inc${k}`, 'Requests coming in to the balancer.', D, pts, { bead: P_.teal, beads: 4, head: 0 }); flowOn(`inc${k}`, t31('if') + .2, END, .7); });
   // "If server three crashes": copy 3 goes coral, a cross, OFFLINE; "stops sending it traffic": its track fades
-  ramp('f2', 'hot', t31('crashes') - .1, .35, 0, 1); coin('x2', 'fail', U(505, 115), t31('crashes') + .1, { sc: .9 });
-  tag('l-off', 'OFFLINE', U(560, 100), t31('crashes') + .2, { px: 17, face: 'strong', color: P_.coralDeep });
+  ramp('f2', 'hot', t31('crashes') - .1, .35, 0, 1); coin('x2', 'fail', U(585, 140), t31('crashes') + .1, { sc: .9 });
+  tag('l-off', 'OFFLINE', U(612, 168), t31('crashes') + .2, { px: 17, face: 'strong', color: P_.coralDeep });
   key('ft2', 'draw', t31('stops'), 1); key('ft2', 'draw', t31('stops') + .4, 0, 'ein');
   const lane2 = (k) => [U(392, 200 + k * 20), U(F4[k][0] - 48, F4[k][1] + 58)];
   for (let i = 0; i < 9; i++) { const k = [0, 1, 3][i % 3]; bead(`d2${i}`, P_.teal, U(340, 240), { r: 9 }); send(`d2${i}`, lane2(k), t31('stops') + .4 + i * .4, .8); }

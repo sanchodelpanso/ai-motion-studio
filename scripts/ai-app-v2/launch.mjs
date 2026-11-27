@@ -6,8 +6,8 @@ import { station, P, iso, fit, box, kit, P_ , ENTRY_O } from './stage.mjs';
 export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, cam, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
   const t4 = (w, n) => T('friday-night', w, n), t5 = (w, n) => T('the-brain', w, n), t6 = (w, n) => T('long-memory', w, n), t7 = (w, n) => T('the-bucket', w, n), t8 = (w, n) => T('stop-here', w, n);
-  const st = station('launch'), W = (u, v) => P(st, u, v), rel = (pts) => pts.map(([u, v]) => { const [x, z] = W(u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; });
-  const PX = 22, END = X.L;
+  const st = station('launch'), W = (u, v) => P(st, u * .78, v * .78), rel = (pts) => pts.map(([u, v]) => { const [x, z] = W(u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; });
+  const PX = 20, END = X.L;
 
   camera(iso(st, 0, 0, ENTRY_O));
 

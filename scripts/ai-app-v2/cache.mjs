@@ -94,7 +94,7 @@ export function build(X) {
   [[[90, 225], [150, 200], [190, 182]], [[180, 300], [240, 268], [290, 245]], [[330, 345], [390, 318], [430, 300]]].forEach((pts, i) => { track(`ta${i}`, 'A teal arrow: the photo delivered to the edge.', C, pts, { w: 20 }); ramp(`ta${i}`, 'draw', t22('jpeg') + i * .2, .5, 0, 1, 'eout'); put(`jpg${i}`, 'photocard', 'A photo, cached at the edge.', S(...pts[0]), { photo: i === 1 ? 'vibelens-portrait' : 'vibelens-home-photo', w: 48, d: 36 }, { a: 0, y: 6 }); send(`jpg${i}`, pts.map(([x, y]) => S(x, y)), t22('files') + i * .25, 1.0, { keep: true }); });
   [[70, 230], [170, 345], [310, 360]].forEach(([x, y], i) => { put(`ppl${i}`, 'crowd', 'Users close to an edge: little ink figures.', S(x, y), { kind: 'people', n: 14, rx: 45, rz: 45, seed: 70 + i, scale: 1.5 }); key(`ppl${i}`, 'count', 0, 0); ramp(`ppl${i}`, 'count', t22('close') + i * .15, .5, 0, 1, 'eout'); run(`ppl${i}`, 'walk', t22('close'), END, .5); });
   // "Tokyo, Warsaw, or New York": each dome lights and is named on its word
-  DOMES.forEach(([k, n, x, y, w]) => { ramp(`dome-${k}`, 'glow', T('cdn', w) - .05, .3, 0, 1); key(`dome-${k}`, 'glow', T('cdn', w) + .6, 1); key(`dome-${k}`, 'glow', T('cdn', w) + 1.0, .3); label(`l-${k}`, n, S(x + 40, y + 52), T('cdn', w), { px: 14 }); });
+  DOMES.forEach(([k, n, x, y, w]) => { ramp(`dome-${k}`, 'glow', T('cdn', w) - .05, .3, 0, 1); key(`dome-${k}`, 'glow', T('cdn', w) + .6, 1); key(`dome-${k}`, 'glow', T('cdn', w) + 1.0, .3); label(`l-${k}`, n, S(x - 85, y + 18), T('cdn', w), { px: 14 }); });
   label('l-edge', '15ms EDGE', S(150, 285), t22('users'), { px: 14 });
   status('hud-edge', 'PHOTOS · 15MS', t22('new'), t23('one') + .6, { color: P_.teal, ink: '#f7f3ea' });
 

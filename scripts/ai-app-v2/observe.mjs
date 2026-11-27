@@ -7,7 +7,7 @@ export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
   const t43 = (w, n) => T('all-green', w, n), t44 = (w, n) => T('three-pillars', w, n), t45 = (w, n) => T('the-trace', w, n);
   const END = X.L, PX = 22;
-  const at = (name) => { const st = station(name), W = (u, v) => P(st, u, v); return { st, W, R: (pts) => pts.map(([u, v]) => { const [x, z] = W(u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; }) }; };
+  const at = (name) => { const st = station(name), W = (u, v) => P(st, u * .78, v * .78); return { st, W, R: (pts) => pts.map(([u, v]) => { const [x, z] = W(u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; }) }; };
   const path = (id, about, s, pts, o = {}) => { put(id, 'path', about, s.st, { points: s.R(pts), color: o.col ?? P_.teal, beads: o.beads ?? 2, bead: o.bead ?? o.col ?? P_.teal, beadR: o.r ?? 7, ...(o.head === 0 && { head: 0 }) }); key(id, 'draw', 0, 0); key(id, 'beads', 0, 0); return id; };
   const flowOn = (id, t, t1, rate = .5, dur = .7) => { ramp(id, 'draw', t, dur, 0, 1, 'eout'); key(id, 'beads', t + dur * .6, 0); key(id, 'beads', t + dur * .6 + .01, 1); run(id, 'flow', t + dur * .6, t1, rate); };
   const track = (id, about, s, pts, o = {}) => { put(id, 'track', about, s.st, { points: s.R(pts), color: o.col ?? P_.teal, w: o.w ?? 20 }); key(id, 'draw', 0, 0); return id; };
@@ -67,7 +67,7 @@ export function build(X) {
   const C = at('trace'), TR = C.W(0, -170), HOPS = [['h-lb', 'balancer', { size: 90 }, -460, 150, 'engine-x', 'engine-X', '2 ms'], ['h-api', 'block', { w: 80, h: 80, d: 80, front: '4', right: '4', face: 'strong' }, -260, 190, 'four', 'API server 4', '4 ms'], ['h-q', 'queue', { n: 8 }, -40, 230, 'queue', 'queue', '1 ms'], ['h-gp', 'gpu', { n: 1 }, 170, 190, 'twelve', 'GPU worker 12', '2,400 ms'], ['h-v', 'vectordb', { h: 110, r: 52 }, 380, 150, 'vector', 'vector DB', '6 ms']];
   const VC = fit(C.st, [...box(TR, 190, 140, 70), ...HOPS.flatMap(([, , , u, v]) => box(C.W(u, v), 70, 70, 150)), ...HOPS.map(([, , , u, v]) => C.W(u, v + 120)), ...ends('resize · HEIC', C.W(170, 380), 24), ...box(C.W(-500, -170), 90, 230, 150), ...box(C.W(470, -200), 150, 110, 60), ...box(TR, 240, 180, 80)], { pad: .05 }).orbit;
   const VR = fit(C.st, [...box(C.W(170, 190), 70, 70, 170), ...ends('resize · HEIC', C.W(170, 380), 24), ...box(C.W(-40, 230), 90, 45, 70), ...box(C.W(380, 150), 60, 60, 120), C.W(170, 40)], { pad: .12 }).orbit;
-  go(t45('distributed') - .05, t45('distributed') + .95, VC); hold(t45('distributed') + .95, t45('red') - .4, VC, .96); go(t45('red') - .4, t45('red') + .6, VR); hold(t45('red') + .6, t45('push') - .3, VR, .96); go(t45('push') - .3, t45('push') + .8, VC); hold(t45('push') + .8, END - .7, VC, .97);
+  go(t45('distributed') - .05, t45('distributed') + .95, VC); hold(t45('distributed') + .95, END - .7, VC, .96);
   // "Distributed Traces are the GPS tracker for a single user request": the TRACES slab
   put('tr', 'panel', 'The TRACES slab: a span bar, its parts named.', TR, { kind: 'traces', title: 'TRACES' }, { a: 0, sc: 2.0, rot: Math.PI / 4 }); key('tr', 'draw', 0, 0); grow('tr', t45('traces') - .2, { sc: 2.0 });
   // "from engine-X, to API server four, to the message queue, to GPU worker twelve, to the Vector Database": each hop on its name, a request travelling them
@@ -75,14 +75,14 @@ export function build(X) {
     const rot = type === 'block' ? 0 : Math.PI / 4; put(id, type, `${name}: one hop of the request.`, C.W(u, v), params, { a: 0, rot });
     if (type === 'queue') key(id, 'count', 0, 8); if (type === 'gpu') { key(id, 'count', 0, 1); } if (type === 'vectordb') { key(id, 'rise', 0, 1); }
     grow(id, t45(w, w === 'queue' ? 0 : 0) - .15);
-    label(`n-${id}`, name, C.W(u, v + 110), t45(w), { px: 18 });
+    label(`n-${id}`, name, C.W(u, v + 160), t45(w), { px: 18 });
   });
   path('route', 'The request\'s route, dashed, before the hops are named.', C, HOPS.map(([, , , u, v]) => [u, v + 60]), { col: P_.inkSoft, beads: 0, head: 0 }); ramp('route', 'draw', t45('single'), t45('engine-x') - t45('single') - .2, 0, 1, 'linear');
   for (let k = 0; k < 4; k++) { track(`hop${k}`, 'A teal floor track between two hops.', C, [[HOPS[k][3] + 70, HOPS[k][4] + 10], [HOPS[k + 1][3] - 70, HOPS[k + 1][4] + 20]]); ramp(`hop${k}`, 'draw', t45(HOPS[k + 1][5]) - .3, .4, 0, 1, 'eout'); }
   bead('req', P_.teal, C.W(-560, 150), { r: 11 }); send('req', HOPS.map(([, , , u, v]) => C.W(u, v + 60)), t45('engine-x') - .3, t45('database') - t45('engine-x') + .5, { keep: true });
   ramp('tr', 'draw', t45('stitch'), t45('database') - t45('stitch'), 0, 1, 'linear');
   // "to the exact millisecond which hop slowed down": each hop's time, in a ripple
-  HOPS.forEach(([id, , , u, v, , , ms], k) => label(`ms-${id}`, ms, C.W(u, v + 150), t45('showing') + k * .3, { px: 18, color: k === 3 ? P_.coralDeep : P_.tealDeep }));
+  HOPS.forEach(([id, , , u, v, , , ms], k) => label(`ms-${id}`, ms, C.W(u, v + 200), t45('showing') + k * .3, { px: 18, color: k === 3 ? P_.coralDeep : P_.tealDeep }));
   // "your trace lights up in red: a third-party image resize library is choking … on iPhone H-E-I-C files"
   ramp('h-gp', 'hot', t45('red') - .2, .4, 0, 1); ramp('tr', 'alert', t45('red') - .2, .3, 0, 1); key('tr', 'alert', t45('fix'), 1); key('tr', 'alert', t45('fix') + .5, 0);
   label('l-heic', 'resize · HEIC', C.W(170, 380), t45('resize'), { px: 24, face: 'strong', color: P_.coralDeep });

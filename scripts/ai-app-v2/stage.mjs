@@ -109,7 +109,7 @@ export function kit(X) {
   /** travel from wherever the camera is at t0 to orbit by t1 */
   const go = (t0, t1, orbit, e = 'eio') => { cam(t0, valueAt('camera', 'orbit', t0)); cam(t1, orbit, e); };
   /** from picture to picture: the camera pulls back as it travels and settles in on the next (t0 → t1) */
-  const hop = (t0, t1, orbit, k = 1.9) => { const a = valueAt('camera', 'orbit', t0), m = (t0 + t1) / 2; cam(t0, a); cam(m, [(a[0] + orbit[0]) / 2, 0, (a[2] + orbit[2]) / 2, (a[3] + orbit[3]) / 2, (a[4] + orbit[4]) / 2, 4000, 20, Math.round(Math.max(a[7], orbit[7]) * k)], 'ein'); cam(t1, orbit, 'eout'); };
+  const hop = (t0, t1, orbit, k = 3.3) => { const a = valueAt('camera', 'orbit', t0), m = (t0 + t1) / 2; cam(t0, a); cam(m, [(a[0] + orbit[0]) / 2, 0, (a[2] + orbit[2]) / 2, (a[3] + orbit[3]) / 2, (a[4] + orbit[4]) / 2, 4000, 20, Math.round(Math.max(a[7], orbit[7]) * k)], 'ein'); cam(t1, orbit, 'eout'); };
   const show = (id, t) => { key(id, 'at.a', 0, 0); if (t > .011) key(id, 'at.a', t - .01, 0); key(id, 'at.a', t, 1); };
   const hide = (id, t) => { key(id, 'at.a', t, 1); key(id, 'at.a', t + .01, 0); };
   /** a channel from a to b between t and t + dur (eased); before t it holds a */
@@ -170,7 +170,7 @@ export function kit(X) {
    *  zoom (caps 30 px at 1080), from t0 to t1; colour coral (a fault) or teal (fixed). Keyed by settle() once the
    *  camera is final. */
   const huds = [];
-  const status = (id, text, t0, t1, o = {}) => { put(id, 'pill', o.about ?? `The status tag "${text}", held at the top right of the frame.`, [0, 0], { text, px: HUDPX, face: 'label', stand: true, tilt: PITCH, color: o.color ?? P_.coralSoft, ...(o.ink && { ink: o.ink }) }, { rot: FACE }); huds.push({ id, text, t0, t1 }); return id; };
+  const status = (id, text, t0, t1, o = {}) => { put(id, 'pill', o.about ?? `The status tag "${text}", held at the top right of the frame.`, [0, 0], { text, px: HUDPX, face: 'label', stand: true, tilt: PITCH, top: 1, color: o.color ?? P_.coralSoft, ...(o.ink && { ink: o.ink }) }, { rot: FACE }); huds.push({ id, text, t0, t1 }); return id; };
   /** key the held things to the camera (call once, after the camera's last key) */
   const settle = () => {
     const ck = [...(X.K.get('camera|orbit') ?? [])].sort((a, b) => a[0] - b[0]);

@@ -51,7 +51,7 @@
   {"params":{"kind":"bead","color":"#6f948f","size":13},"id":"home","type":"token","about":"A request, a small ball.","at":{"x":10297.4,"y":0,"z":-9956.9,"a":0,"rot":0,"rx":0,"rz":0,"sc":0.001}},
   {"params":{"text":"20ms / home","px":13,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-home","type":"label","about":"\"20ms / home\"","at":{"x":10333.3,"y":0,"z":-10017.3,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"TIMEOUT","px":12,"face":"label","stand":true,"tilt":35.264,"color":"#f1bdab","ink":"#c4705a"},"id":"timeout","type":"pill","about":"The status pill \"TIMEOUT\".","at":{"x":10408.9,"y":0,"z":-10092.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"STATUS · FROZEN","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#f1bdab"},"id":"hud-frozen","type":"pill","about":"The status tag \"STATUS · FROZEN\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"STATUS · FROZEN","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#f1bdab"},"id":"hud-frozen","type":"pill","about":"The status tag \"STATUS · FROZEN\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"API Server"},"id":"srv2","type":"server","about":"API Server.","at":{"x":11855.9,"y":0,"z":-11863.3,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.54}},
   {"params":{"screen":"selfie","stand":true},"id":"ph2","type":"phone","about":"The VibeLens phone standing: the selfie and its filters.","at":{"x":11840.5,"y":0,"z":-11593.1,"a":0,"rot":0.9,"rx":0,"rz":0,"sc":0.5}},
   {"params":{"text":"VibeLens Phone","px":13,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-ph2","type":"label","about":"\"VibeLens Phone\"","at":{"x":11887.5,"y":0,"z":-11534.7,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -72,7 +72,7 @@
   {"params":{"photo":"vibelens-portrait","w":62,"d":46},"id":"raw","type":"photocard","about":"The raw selfie: a photo tile.","at":{"x":11818.3,"y":0,"z":-11943.3,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{},"id":"bk","type":"bucket","about":"Object Storage: the porcelain pail.","at":{"x":11971.3,"y":0,"z":-12108.5,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":0.55}},
   {"params":{"text":"Object Storage","px":13,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-bk","type":"label","about":"\"Object Storage\"","at":{"x":12052,"y":0,"z":-12034.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"raw photo tile","px":13,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-raw","type":"label","about":"\"raw photo tile\"","at":{"x":11801.7,"y":0,"z":-12122.6,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"raw photo tile","px":13,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-raw","type":"label","about":"\"raw photo tile\"","at":{"x":11758.2,"y":0,"z":-12074.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[-65.3,-96.4],[-50.7,-152.6],[-45.4,-172.6]],"color":"#6f685c","beads":0,"dash":7},"id":"a1","type":"path","about":"A dashed arrow from the server up to the tile.","at":{"x":11879.393923933998,"y":0,"z":-11879.393923933998,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[-4.9,-205.7],[32.2,-211],[59.6,-209.1]],"color":"#6f685c","beads":0,"dash":7},"id":"a2","type":"path","about":"A dashed arrow from the tile down into storage.","at":{"x":11879.393923933998,"y":0,"z":-11879.393923933998,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"request","text":"#402","w":52,"d":32},"id":"job","type":"token","about":"A job ticket: a flat teal tile \"#402\".","at":{"x":11923.4,"y":0,"z":-11852.4,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -82,7 +82,7 @@
   {"params":{"points":[[19.7,110.2],[34.5,269.3]],"color":"#6f948f","w":20},"id":"t-ack","type":"track","about":"A teal arrow back to the phone: 30 ms.","at":{"x":11879.393923933998,"y":0,"z":-11879.393923933998,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"30ms ACK","px":12,"face":"code","align":"center"},"id":"l-ack","type":"label","about":"\"30ms ACK\"","at":{"x":11913.4,"y":0,"z":-11695.4,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Got it!","px":22,"face":"strong","color":"#557973","align":"center","stand":true,"tilt":35.264},"id":"l-got","type":"label","about":"\"Got it!\"","at":{"x":11666.5,"y":0,"z":-11767,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"30MS REPLY","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-ack","type":"pill","about":"The status tag \"30MS REPLY\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"30MS REPLY","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-ack","type":"pill","about":"The status tag \"30MS REPLY\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"n":11},"id":"q3","type":"queue","about":"The Message Queue.","at":{"x":13495.7,"y":0,"z":-13384.3,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.25}},
   {"params":{"text":"Message Queue","px":14,"face":"code","align":"center"},"id":"l-q3","type":"label","about":"\"Message Queue\"","at":{"x":13530,"y":0,"z":-13286.3,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"n":1},"id":"gp0","type":"gpu","about":"A GPU worker: a tall porcelain slab with a chip.","at":{"x":13682.7,"y":0,"z":-13639.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.12}},
@@ -142,13 +142,13 @@
   {"params":{"text":"GPU","px":13,"face":"code","align":"center"},"id":"l-gp4","type":"label","about":"\"GPU\"","at":{"x":15479.7,"y":0,"z":-15338.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"request","text":"#","w":30,"d":20,"color":"#abc4bf"},"id":"chew0","type":"token","about":"A job ticket to the worker.","at":{"x":15518.8,"y":0,"z":-15243.2,"a":0,"rot":-0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"request","text":"#","w":30,"d":20,"color":"#abc4bf"},"id":"chew1","type":"token","about":"A job ticket to the worker.","at":{"x":15518.8,"y":0,"z":-15243.2,"a":0,"rot":-0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"ZERO CRASHES","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-zero","type":"pill","about":"The status tag \"ZERO CRASHES\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
+  {"params":{"text":"ZERO CRASHES","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-zero","type":"pill","about":"The status tag \"ZERO CRASHES\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["frozen-screen","the-jam","accept-vs-do","coffee-shop","the-ticket","workers"],
  "made": {
   "by": "hand",
-  "at": 1795803510452,
+  "at": 1795804150276,
   "notes": "Queue on the creator's chapter 03 panels, laid out on their own pixels and framed as they are."
  }
 }

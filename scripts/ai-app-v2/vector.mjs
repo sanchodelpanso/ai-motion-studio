@@ -119,7 +119,7 @@ export function build(X) {
   track('t2', 'A teal arrow: the IDs on to Postgres.', D, [[520, 140], [555, 165]], { w: 18 }); ramp('t2', 'draw', t27('sitting'), .4, 0, 1, 'eout');
   track('t3', 'A teal arrow: matches with image data back down.', D, [[560, 265], [455, 310]], { w: 22 }); ramp('t3', 'draw', t27('beside'), .4, 0, 1, 'eout');
   label('l-match', 'Matches with image data', U(500, 320), t27('beside') + .2, { px: 12, along: 'z' });
-  track('t4', 'A teal arrow: the photos back to the phone.', D, [[380, 335], [175, 335]], { w: 24 }); ramp('t4', 'draw', t27('built'), .5, 0, 1, 'eout');
+  track('t4', 'A teal arrow: the photos back to the phone.', D, [[380, 318], [185, 318]], { w: 22 }); ramp('t4', 'draw', t27('built'), .5, 0, 1, 'eout');
   bead('b1', P_.teal, U(262, 150), { r: 10 }); send('b1', [U(262, 150), U(330, 110), U(430, 100)], t27('specialized'), .8);
   ramp('v4', 'scan', t27('engine'), .8, 0, 1);
   bead('b2', P_.teal, U(520, 140), { r: 9 }); send('b2', [U(520, 140), U(555, 165)], t27('sitting'), .5);

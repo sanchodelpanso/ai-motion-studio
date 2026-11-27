@@ -24,7 +24,7 @@
   {"params":{"w":26,"h":22,"d":96,"right":"STRESS","px":12,"face":"strong","color":"#f1bdab","ink":"#c4705a"},"id":"st2","type":"block","about":"A coral tag on Postgres: STRESS.","at":{"x":17198.4,"y":78,"z":-17090.6,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[147.1,17],[153.8,-58.3]],"color":"#e39279","w":18},"id":"t-sp","type":"track","about":"A coral arrow from the server up into Postgres.","at":{"x":16970.56274847714,"y":0,"z":-16970.56274847714,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"99% CPU","px":18,"face":"strong","color":"#c4705a","align":"center","stand":true,"tilt":35.264},"id":"l-cpu","type":"label","about":"\"99% CPU\"","at":{"x":16954.6,"y":0,"z":-17251,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"STATUS · DB MELTING","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#f1bdab"},"id":"hud-melt","type":"pill","about":"The status tag \"STATUS · DB MELTING\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"STATUS · DB MELTING","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#f1bdab"},"id":"hud-melt","type":"pill","about":"The status tag \"STATUS · DB MELTING\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"API Server"},"id":"srv2","type":"server","about":"API Server: a big porcelain block, \"API Server\" on its side.","at":{"x":18485.4,"y":0,"z":-18598.1,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.82}},
   {"params":{"small":false},"id":"pg2","type":"postgres","about":"PostgreSQL: a tall stack of porcelain discs.","at":{"x":18869.5,"y":0,"z":-18737.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.1}},
   {"params":{"text":"PostgreSQL","px":14,"face":"code","align":"center"},"id":"l-pg2","type":"label","about":"\"PostgreSQL\"","at":{"x":18916.2,"y":0,"z":-18619.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -64,11 +64,11 @@
   {"params":{"kind":"people","n":14,"rx":45,"rz":45,"seed":70,"scale":1.5},"id":"ppl0","type":"crowd","about":"Users close to an edge: little ink figures.","at":{"x":20252.7,"y":0,"z":-20111.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":14,"rx":45,"rz":45,"seed":71,"scale":1.5},"id":"ppl1","type":"crowd","about":"Users close to an edge: little ink figures.","at":{"x":20464.2,"y":0,"z":-20041.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":14,"rx":45,"rz":45,"seed":72,"scale":1.5},"id":"ppl2","type":"crowd","about":"Users close to an edge: little ink figures.","at":{"x":20581.6,"y":0,"z":-20122.3,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Tokyo","px":14,"face":"code","align":"center"},"id":"l-tokyo","type":"label","about":"\"Tokyo\"","at":{"x":20320.6,"y":0,"z":-20326.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Warsaw","px":14,"face":"code","align":"center"},"id":"l-warsaw","type":"label","about":"\"Warsaw\"","at":{"x":20494.7,"y":0,"z":-20329.4,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"New York","px":14,"face":"code","align":"center"},"id":"l-new","type":"label","about":"\"New York\"","at":{"x":20655.8,"y":0,"z":-20333.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Tokyo","px":14,"face":"code","align":"center"},"id":"l-tokyo","type":"label","about":"\"Tokyo\"","at":{"x":20190.6,"y":0,"z":-20280,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Warsaw","px":14,"face":"code","align":"center"},"id":"l-warsaw","type":"label","about":"\"Warsaw\"","at":{"x":20364.7,"y":0,"z":-20282.6,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"New York","px":14,"face":"code","align":"center"},"id":"l-new","type":"label","about":"\"New York\"","at":{"x":20525.8,"y":0,"z":-20287,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"15ms EDGE","px":14,"face":"code","align":"center"},"id":"l-edge","type":"label","about":"\"15ms EDGE\"","at":{"x":20376.6,"y":0,"z":-20101,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"PHOTOS · 15MS","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-edge","type":"pill","about":"The status tag \"PHOTOS · 15MS\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"PHOTOS · 15MS","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-edge","type":"pill","about":"The status tag \"PHOTOS · 15MS\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":820,"rx":220,"rz":220,"seed":81,"scale":0.85},"id":"crowd4","type":"crowd","about":"The users: a dense crowd at the top left.","at":{"x":21839.5,"y":0,"z":-21919.1,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"note":"60s","note2":"TTL"},"id":"rd4","type":"redis","about":"Redis with its sticky note: the cached copy.","at":{"x":22084.6,"y":0,"z":-22041.7,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.62}},
   {"params":{"small":false},"id":"pg4","type":"postgres","about":"PostgreSQL: the filing cabinet.","at":{"x":22113.3,"y":0,"z":-22222.3,"a":1,"rot":0,"rx":0,"rz":0,"sc":0.62}},
@@ -91,13 +91,13 @@
   {"params":{"text":"?","px":36,"face":"strong","color":"#c4705a","align":"center","stand":true,"tilt":35.264},"id":"ditch","type":"label","about":"\"?\"","at":{"x":22011.6,"y":0,"z":-22324,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"volatile · expensive","px":14,"face":"code","color":"#c4705a","align":"center","stand":true,"tilt":35.264},"id":"l-vol","type":"label","about":"\"volatile · expensive\"","at":{"x":21996.4,"y":0,"z":-22129.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"filing cabinet","px":15,"face":"strong","align":"center","stand":true,"tilt":35.264},"id":"l-cab","type":"label","about":"\"filing cabinet\"","at":{"x":22011.6,"y":0,"z":-22324,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"1MS CACHE · 15MS EDGE","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-reads","type":"pill","about":"The status tag \"1MS CACHE · 15MS EDGE\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
+  {"params":{"text":"1MS CACHE · 15MS EDGE","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-reads","type":"pill","about":"The status tag \"1MS CACHE · 15MS EDGE\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["same-question","redis","cdn","sticky-note"],
  "made": {
   "by": "hand",
-  "at": 1795803629005,
+  "at": 1795804150288,
   "notes": "Cache on the creator's chapter 04 panels, laid out on their own pixels and framed as they are."
  }
 }

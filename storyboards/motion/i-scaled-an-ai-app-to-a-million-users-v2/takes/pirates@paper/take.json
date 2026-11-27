@@ -23,7 +23,7 @@
   {"params":{"points":[[42.2,180.7],[67.2,106.7],[102.8,-41.5]],"color":"#e39279","beads":3,"bead":"#e39279","beadR":9,"dash":9},"id":"b1","type":"path","about":"A dashed coral path, coral requests riding it fast.","at":{"x":3394.1125496954282,"y":0,"z":-3394.1125496954282,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[22.6,224.8],[25.8,143.2],[72.1,111.6],[121.3,-25.8]],"color":"#e39279","beads":3,"bead":"#e39279","beadR":9,"dash":9},"id":"b2","type":"path","about":"A dashed coral path, coral requests riding it fast.","at":{"x":3394.1125496954282,"y":0,"z":-3394.1125496954282,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"10K REQ/HR · BLEEDING $","px":12,"face":"code","align":"center"},"id":"l-rate","type":"label","about":"\"10K REQ/HR · BLEEDING $\"","at":{"x":3620.6,"y":0,"z":-3495.7,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"STATUS · ATTACKED","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#f1bdab"},"id":"hud-attacked","type":"pill","about":"The status tag \"STATUS · ATTACKED\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"STATUS · ATTACKED","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#f1bdab"},"id":"hud-attacked","type":"pill","about":"The status tag \"STATUS · ATTACKED\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Authentication","px":26,"face":"strong","color":"#557973","align":"center","stand":true,"tilt":35.264},"id":"three0","type":"label","about":"\"Authentication\"","at":{"x":5041,"y":0,"z":-5141.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Authorization","px":26,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"three1","type":"label","about":"\"Authorization\"","at":{"x":5092.4,"y":0,"z":-5089.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Rate Limiting","px":26,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"three2","type":"label","about":"\"Rate Limiting\"","at":{"x":5143.8,"y":0,"z":-5038.5,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -62,7 +62,7 @@
   {"params":{"text":"Allowed","px":12,"face":"code","color":"#557973","align":"center"},"id":"l-ok","type":"label","about":"\"Allowed\"","at":{"x":8664.7,"y":0,"z":-8617,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[105.7,-92.2],[109.5,-145]],"color":"#6f948f","w":22},"id":"t-in","type":"track","about":"A short teal arrow from the gate to the server.","at":{"x":8485.28137423857,"y":0,"z":-8485.28137423857,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"r":62},"id":"gauge","type":"gauge","about":"The rate limiter's dial: 5 an hour.","at":{"x":8257.8,"y":0,"z":-8553,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":0.7}},
-  {"params":{"text":"5 renders / hour","px":13,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-limit","type":"label","about":"\"5 renders / hour\"","at":{"x":8346.5,"y":0,"z":-8626.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"5 renders / hour","px":13,"face":"code","align":"center","stand":true,"tilt":35.264},"id":"l-limit","type":"label","about":"\"5 renders / hour\"","at":{"x":8316.6,"y":0,"z":-8494.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[11.4,51],[62.8,38.8],[98.5,17.9]],"color":"#6f948f","beads":2,"bead":"#6f948f","beadR":8,"dash":9},"id":"pass0","type":"path","about":"A dashed teal path from the users into the gate.","at":{"x":8485.28137423857,"y":0,"z":-8485.28137423857,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[70.6,131.5],[96.3,93.5],[125.4,44.8]],"color":"#6f948f","beads":2,"bead":"#6f948f","beadR":8,"dash":9},"id":"pass1","type":"path","about":"A dashed teal path from the users into the gate.","at":{"x":8485.28137423857,"y":0,"z":-8485.28137423857,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"429","w":110,"h":138},"id":"shield","type":"shield","about":"The 429 shield: glowing coral, \"429\".","at":{"x":8751.4,"y":0,"z":-8507.7,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":0.62}},
@@ -73,14 +73,14 @@
   {"params":{"kind":"bead","color":"#e39279","size":9},"id":"hit4","type":"token","about":"A request, a small ball.","at":{"x":8639.1,"y":0,"z":-8277.8,"a":0,"rot":0,"rx":0,"rz":0,"sc":0.001}},
   {"params":{"kind":"bead","color":"#e39279","size":9},"id":"hit5","type":"token","about":"A request, a small ball.","at":{"x":8639.1,"y":0,"z":-8277.8,"a":0,"rot":0,"rx":0,"rz":0,"sc":0.001}},
   {"params":{"kind":"bead","color":"#e39279","size":9},"id":"hit6","type":"token","about":"A request, a small ball.","at":{"x":8639.1,"y":0,"z":-8277.8,"a":0,"rot":0,"rx":0,"rz":0,"sc":0.001}},
-  {"params":{"text":"Too Many Requests","px":13,"face":"code","color":"#c4705a","align":"center","stand":true,"tilt":35.264},"id":"l-429","type":"label","about":"\"Too Many Requests\"","at":{"x":8852,"y":0,"z":-8446.6,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"10K USERS · PROTECTED","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-protected","type":"pill","about":"The status tag \"10K USERS · PROTECTED\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
+  {"params":{"text":"Too Many Requests","px":13,"face":"code","color":"#c4705a","align":"center","stand":true,"tilt":35.264},"id":"l-429","type":"label","about":"\"Too Many Requests\"","at":{"x":8813.4,"y":0,"z":-8457,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"10K USERS · PROTECTED","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-protected","type":"pill","about":"The status tag \"10K USERS · PROTECTED\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["two-nightmares","who-are-you","the-wristband","allowed","rate-limit"],
  "made": {
   "by": "hand",
-  "at": 1795803371070,
+  "at": 1795804150264,
   "notes": "Pirates on the creator's chapter 02 panels, laid out on their own pixels and framed as they are."
  }
 }

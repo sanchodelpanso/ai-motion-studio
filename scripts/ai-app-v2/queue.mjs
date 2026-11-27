@@ -86,7 +86,7 @@ export function build(X) {
   send('raw', [Q(170, 240), Q(250, 175)], t18('uploads') + .1, .7, { keep: true });
   put('bk', 'bucket', 'Object Storage: the porcelain pail.', Q(555, 105), {}, { a: 0, rot: Math.PI / 4, sc: .55 }); key('bk', 'paper', 0, 0); grow('bk', t18('drops') - .2, { sc: .55 });
   tag('l-bk', 'Object Storage', Q(560, 168), t18('object'));
-  tag('l-raw', 'raw photo tile', Q(445, 30), t18('raw'));
+  tag('l-raw', 'raw photo tile', Q(380, 32), t18('raw'));
   put('a1', 'path', 'A dashed arrow from the server up to the tile.', B.st, { points: B.rel([[350, 95], [400, 78], [418, 72]]), color: P_.inkSoft, beads: 0, dash: 7 }); key('a1', 'draw', 0, 0); ramp('a1', 'draw', t18('drops'), .4, 0, 1);
   send('raw', [Q(250, 175), Q(330, 110), Q(430, 65)], t18('drops') + .1, 1.0, { pop: false, keep: true });
   put('a2', 'path', 'A dashed arrow from the tile down into storage.', B.st, { points: B.rel([[470, 75], [500, 88], [518, 100]]), color: P_.inkSoft, beads: 0, dash: 7 }); key('a2', 'draw', 0, 0); ramp('a2', 'draw', t18('object'), .4, 0, 1);

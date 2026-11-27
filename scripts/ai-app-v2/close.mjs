@@ -69,14 +69,14 @@ export function build(X) {
   lit('pg', 'glow', 'relational', .8); name('pg', 'SQL', [30, -230], 'relational', 0, 300);
   ramp('bucket', 'paper', t46('object'), .5, 0, 1, 'eout'); name('s3', 'Storage', [200, -200], 'object', 0, 330);
   lit('gate', 'pass', 'auth'); key('gate', 'pill', 0, 0); key('gate', 'pill', t46('rate') - .01, 0); key('gate', 'pill', t46('rate'), 3); name('gate', 'Auth', [-880, 60], 'auth', 0, 370);
-  ramp('queue', 'lit', t46('message'), .2, 0, 5); name('q', 'Queues', [-60, 110], 'message', 0, 200);
+  ramp('queue', 'lit', t46('message'), .2, 0, 5); name('q', 'Queues', [-60, 110], 'message', 0, 270);
   lit('redis', 'hit', 'redis', .8); name('redis', 'Redis', [-170, -170], 'redis', 0, 220);
   lit('cdn', 'glow', 'cdns'); name('cdn', 'CDN', [770, -300], 'cdns', 0, 170);
-  lit('embed', 'glow', 'embeddings'); lit('vdb', 'glow', 'vector', .8); name('vec', 'Vectors', [380, 90], 'embeddings', 0, 320);
+  lit('embed', 'glow', 'embeddings'); lit('vdb', 'glow', 'vector', .8); name('vec', 'Vectors', [430, 20], 'embeddings', 0, 380);
   lit('lb', 'glow', 'reverse', .8); name('lb', 'Proxy', [-650, 80], 'reverse', 0, 200);
-  ['dock0', 'dock1'].forEach((id, k) => ramp(id, 'glow', t46('docker') + k * .08, .3, 0, 1)); name('dock', 'Docker', [-170, 220], 'docker', 0, 160);
+  ['dock0', 'dock1'].forEach((id, k) => ramp(id, 'glow', t46('docker') + k * .08, .3, 0, 1)); name('dock', 'Docker', [-170, 220], 'docker', 0, 240);
   lit('k8s', 'glow', 'kubernetes'); run('k8s', 'spin', t46('kubernetes'), END, .3); name('k8s', 'Kubernetes', [530, -170], 'kubernetes', 0, 240);
-  lit('cloud', 'glow', 'cloud'); name('cloud', 'Cloud', [40, 450], 'cloud', 0, 60);
+  lit('cloud', 'glow', 'cloud'); name('cloud', 'Cloud', [40, 560], 'cloud', 0, 0);
   ramp('pipe', 'run', t46('c-i'), 1.0, 0, 3, 'linear'); ramp('pipe', 'sign', t46('c-i'), .3, 0, 1); name('pipe', 'CI/CD', [820, 230], 'c-i', 0, 200);
   ['met', 'log', 'trc'].forEach((id, k) => ramp(id, 'draw', t46('observability') + k * .1, .6, 0, 1)); name('obs', 'Observability', [1050, -230], 'observability', 0, 170);
   // the tracks, in one pass at the end

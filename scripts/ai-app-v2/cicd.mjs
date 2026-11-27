@@ -7,7 +7,7 @@ export function build(X) {
   const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, drop, grow, gone, label, unlabel, send, bead, logo, status, settle } = K;
   const t40 = (w, n) => T('the-typo', w, n), t41 = (w, n) => T('assembly-line', w, n), t42 = (w, n) => T('canary', w, n);
   const END = X.L, PX = 22;
-  const at = (name) => { const st = station(name), W = (u, v) => P(st, u, v); return { st, W, R: (pts) => pts.map(([u, v]) => { const [x, z] = W(u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; }) }; };
+  const at = (name) => { const st = station(name), W = (u, v) => P(st, u * .78, v * .78); return { st, W, R: (pts) => pts.map(([u, v]) => { const [x, z] = W(u, v); return [+(x - st[0]).toFixed(1), +(z - st[1]).toFixed(1)]; }) }; };
   const path = (id, about, s, pts, o = {}) => { put(id, 'path', about, s.st, { points: s.R(pts), color: o.col ?? P_.teal, beads: o.beads ?? 2, bead: o.bead ?? o.col ?? P_.teal, beadR: o.r ?? 7, ...(o.head === 0 && { head: 0 }) }); key(id, 'draw', 0, 0); key(id, 'beads', 0, 0); return id; };
   const flowOn = (id, t, t1, rate = .5, dur = .7) => { ramp(id, 'draw', t, dur, 0, 1, 'eout'); key(id, 'beads', t + dur * .6, 0); key(id, 'beads', t + dur * .6 + .01, 1); run(id, 'flow', t + dur * .6, t1, rate); };
   const coin = (id, kind, at, t, o = {}) => { put(id, 'status', o.about ?? `A ${kind} marker.`, at, { kind }, { y: o.y ?? 0 }); key(id, 'in', 0, 0); ramp(id, 'in', t, .3, 0, 1, 'eout'); return id; };
@@ -22,8 +22,8 @@ export function build(X) {
   label('l-prod', 'production', A.W(340, 160), t40('running'), { px: PX });
   put('ph', 'phone', 'The VibeLens phone, working.', PH, { screen: 'home', stand: true }, { a: 0, rot: 1.0 }); grow('ph', t40('cloud'));
   // "Not hackers. Not traffic. A typo."
-  label('l-hack', 'not hackers', A.W(-330, -230), t40('hackers'), { px: 22, along: 'stand', y: 0, color: P_.inkSoft }); unlabel('l-hack', t40('friday'));
-  label('l-traf', 'not traffic', A.W(-100, -230), t40('traffic'), { px: 22, along: 'stand', y: 0, color: P_.inkSoft }); unlabel('l-traf', t40('friday'));
+  label('l-hack', 'not hackers', A.W(-330, -230), t40('hackers'), { px: 30, along: 'stand', y: 0, color: P_.inkSoft }); unlabel('l-hack', t40('friday'));
+  label('l-traf', 'not traffic', A.W(-100, -230), t40('traffic'), { px: 30, along: 'stand', y: 0, color: P_.inkSoft }); unlabel('l-traf', t40('friday'));
   label('l-typo', 'a typo', A.W(-100, -300), t40('typo'), { px: 44, face: 'strong', along: 'stand', y: 0, color: P_.coralDeep });
   // "Friday at four fifty-five PM"
   status('hud-fri', 'FRIDAY · 4:55 PM', t40('friday'), t40('dark') - .1, { color: '#ebe6da', ink: P_.ink });
@@ -80,7 +80,7 @@ export function build(X) {
   // "If errors spike": it flashes coral; "rolls back to the previous healthy version in seconds": back, rolled back
   ramp('r0', 'hot', t42('errors'), .3, 0, 1); to('v2', 'in', t42('errors'), 0, .2); coin('x0', 'fail', [ROW[0][0] + 70, ROW[0][1] + 70], t42('spike'));
   to('r0', 'hot', t42('back'), 0, .5); to('r0', 'glow', t42('back'), 0, .5); to('x0', 'in', t42('back'), 0, .3); coin('v1', 'ok', [ROW[0][0] + 70, ROW[0][1] + 70], t42('healthy'));
-  label('l-back', 'rolled back', ROW[0], t42('rolls', 1), { px: 24, face: 'strong', along: 'stand', y: 150, color: P_.tealDeep }); K.unlabel('l-canary', t42('errors'));
+  label('l-back', 'rolled back', ROW[0], t42('rolls', 1), { px: 24, face: 'strong', along: 'stand', y: 230, color: P_.tealDeep }); K.unlabel('l-canary', t42('errors')); K.unlabel('l-cd', t42('errors'));
   // "making Friday afternoon deploys completely boring": a mug, steaming; the status
   put('mug2', 'mug', 'A coffee mug: a boring Friday deploy.', B.W(-470, -60), {}, { a: 0, rot: Math.PI / 4 }); grow('mug2', t42('making')); run('mug2', 'steam', t42('making'), END, .5);
   status('hud-boring', 'FRIDAY DEPLOYS · BORING', t42('boring') - .3, END - .3, { color: P_.teal, ink: '#f7f3ea' });

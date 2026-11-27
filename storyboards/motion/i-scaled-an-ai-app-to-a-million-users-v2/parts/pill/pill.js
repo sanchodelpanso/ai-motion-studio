@@ -13,6 +13,8 @@ function build(p) {
     body.rotation.x = Math.PI / 2; body.position.y = d / 2; m.emissive.set(col); m.emissiveIntensity = .22; body.traverse(c => { if (c.isMesh && !c.userData.print) c.userData.noInk = true; if (c.isLine2) c.material.color.set(new THREE.Color(col).multiplyScalar(.78)); });
     const g = new THREE.Group(); g.add(body); if (Number(p.tilt)) g.rotation.x = -Number(p.tilt) * Math.PI / 180; o.add(g);
   } else o.add(body);
+  // p.top: drawn over everything (the status tag held to the frame: figures never walk through it)
+  if (p.top) o.traverse(c => { if (c.isMesh || c.isLine2) { c.material.depthTest = false; c.renderOrder = c.userData.print ? 31 : 30; } });
   o.userData.k = { body, m, col }; return o;
 }
 function update(o, p, ch) {

@@ -9,7 +9,8 @@
   "face": {"kind":"text","default":"code","about":"code | strong | label"},
   "ink": {"kind":"text","default":"","about":"its words' colour"},
   "stand": {"kind":"choice","default":false,"about":"standing facing +z (a header's tag)"},
-  "tilt": {"kind":"number","default":0,"about":"standing: leaning back, degrees"}
+  "tilt": {"kind":"number","default":0,"about":"standing: leaning back, degrees"},
+  "top": {"kind":"number","default":0,"about":"1: drawn over everything (a held status tag)"}
  },
  "channels": {
   "in": {"kind":"number","default":1,"about":"it comes up, 0 → 1"},

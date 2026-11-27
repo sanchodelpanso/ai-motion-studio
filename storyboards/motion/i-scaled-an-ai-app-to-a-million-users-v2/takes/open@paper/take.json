@@ -36,14 +36,14 @@
   {"params":{"points":[[-87,160.5],[11,74.7],[74.5,-13.2]],"color":"#6f948f","beads":1,"bead":"#6f948f","beadR":7},"id":"flow-2","type":"path","about":"A dashed path from the app out to the crowd, a request riding it.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[31.1,243.2],[104.8,140.2],[147,36.7]],"color":"#6f685c","beads":1,"bead":"#6f948f","beadR":7},"id":"flow-3","type":"path","about":"A dashed path from the app out to the crowd, a request riding it.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[91.7,643.2],[245.4,330.2],[277.5,65.4]],"color":"#6f948f","beads":1,"bead":"#6f948f","beadR":7},"id":"flow-4","type":"path","about":"A dashed path from the app out to the crowd, a request riding it.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"10 → 1,000,000 USERS","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-users","type":"pill","about":"The status tag \"10 → 1,000,000 USERS\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"10 → 1,000,000 USERS","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-users","type":"pill","about":"The status tag \"10 → 1,000,000 USERS\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"ok"},"id":"saved","type":"status","about":"A teal OK marker beside the phone: saved.","at":{"x":-60.5,"y":0,"z":476.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["roadmap-wall","you-dont","vibelens"],
  "made": {
   "by": "hand",
-  "at": 1795800520913,
+  "at": 1795804150237,
   "notes": "Open: the roadmap straight on, then the experiment picture isometric (plan v2)."
  }
 }

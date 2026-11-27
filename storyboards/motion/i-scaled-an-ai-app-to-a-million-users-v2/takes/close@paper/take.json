@@ -34,14 +34,14 @@
   {"params":{"text":"SQL","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-pg","type":"label","about":"\"SQL\"","at":{"x":59136.5,"y":300,"z":-59699.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Storage","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-s3","type":"label","about":"\"Storage\"","at":{"x":59293.4,"y":330,"z":-59783.3,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Auth","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-gate","type":"label","about":"\"Auth\"","at":{"x":58848.2,"y":370,"z":-58701.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Queues","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-q","type":"label","about":"\"Queues\"","at":{"x":59489.3,"y":200,"z":-59219.8,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Queues","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-q","type":"label","about":"\"Queues\"","at":{"x":59489.3,"y":270,"z":-59219.8,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Redis","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-redis","type":"label","about":"\"Redis\"","at":{"x":59068.6,"y":220,"z":-59485,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"CDN","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-cdn","type":"label","about":"\"CDN\"","at":{"x":59574,"y":170,"z":-60308.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Vectors","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-vec","type":"label","about":"\"Vectors\"","at":{"x":59775.9,"y":320,"z":-59555.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Vectors","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-vec","type":"label","about":"\"Vectors\"","at":{"x":59725.5,"y":380,"z":-59676.5,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Proxy","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-lb","type":"label","about":"\"Proxy\"","at":{"x":59035.3,"y":200,"z":-58839.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Docker","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-dock","type":"label","about":"\"Docker\"","at":{"x":59546.2,"y":160,"z":-59007.3,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Docker","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-dock","type":"label","about":"\"Docker\"","at":{"x":59546.2,"y":240,"z":-59007.3,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Kubernetes","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-k8s","type":"label","about":"\"Kubernetes\"","at":{"x":59563.5,"y":240,"z":-59979.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"Cloud","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-cloud","type":"label","about":"\"Cloud\"","at":{"x":59976.4,"y":60,"z":-58874.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Cloud","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-cloud","type":"label","about":"\"Cloud\"","at":{"x":60111.1,"y":0,"z":-58739.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"CI/CD","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-pipe","type":"label","about":"\"CI/CD\"","at":{"x":60258.5,"y":200,"z":-59695.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Observability","px":44,"face":"strong","color":"#2b2622","align":"center","stand":true,"tilt":35.264},"id":"n-obs","type":"label","about":"\"Observability\"","at":{"x":59857.7,"y":170,"z":-60421.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[-733.5,709],[-608.6,706.6]],"color":"#6f948f","w":18},"id":"lk0","type":"track","about":"A teal floor track: how a request moves through it all.","at":{"x":59396.969619669995,"y":0,"z":-59396.969619669995,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -54,7 +54,7 @@
   {"params":{"points":[[-282.4,184.4],[-321.9,3.4]],"color":"#6f948f","w":18},"id":"lk7","type":"track","about":"A teal floor track: how a request moves through it all.","at":{"x":59396.969619669995,"y":61,"z":-59396.969619669995,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[-222.5,173.5],[-234.6,-206.3]],"color":"#6f948f","w":18},"id":"lk8","type":"track","about":"A teal floor track: how a request moves through it all.","at":{"x":59396.969619669995,"y":61,"z":-59396.969619669995,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[-183.9,183.9],[-95.1,-321.3]],"color":"#6f948f","w":18},"id":"lk9","type":"track","about":"A teal floor track: how a request moves through it all.","at":{"x":59396.969619669995,"y":61,"z":-59396.969619669995,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"10 → 1,000,000 USERS","px":28,"face":"label","stand":true,"tilt":35.264,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-done","type":"pill","about":"The status tag \"10 → 1,000,000 USERS\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"10 → 1,000,000 USERS","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-done","type":"pill","about":"The status tag \"10 → 1,000,000 USERS\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"rings":5,"inner":380,"seed":17},"id":"tiles","type":"tiles","about":"The backend roadmap again: rings of porcelain keycaps round a wide empty middle.","at":{"x":61094.02589451771,"y":0,"z":-61094.02589451771,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"query":"how do I learn all 50 of these?","px":24,"stand":true,"tilt":57},"id":"search","type":"search","about":"The search bar: \"how do I learn all fifty of these?\"","at":{"x":61094.02589451771,"y":14,"z":-61344.02589451771,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"What problem breaks without this tool?","px":26,"face":"label","stand":true,"tilt":57,"color":"#6f948f","ink":"#f7f3ea"},"id":"q1","type":"pill","about":"The question \"What problem breaks without this tool?\", a large teal pill.","at":{"x":61094.02589451771,"y":0,"z":-61154.02589451771,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -64,7 +64,7 @@
  "span": ["whole-picture","back-to-one"],
  "made": {
   "by": "hand",
-  "at": 1795803903491,
+  "at": 1795804150364,
   "notes": "Close: the whole picture lit name by name; the roadmap again, two better questions (plan v2)."
  }
 }
