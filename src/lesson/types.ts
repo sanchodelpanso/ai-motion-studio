@@ -159,9 +159,10 @@ export interface Talk {
   facts: string;
   /**
    * The tasks: `bonus` ones are not needed to pass; `sets` are facts earned when it is done (a time on the pass);
-   * `model`, a line that does it (the microphone's demo "hears" it).
+   * `model`, a line that does it (the microphone's demo "hears" it); `answer`, the character's reply to it when there is
+   * no backend (an export with live conversations off: the learner picks the tasks' lines, the answers are these).
    */
-  goals: { id: string; text: string; bonus?: boolean; sets?: Record<string, string>; model?: string }[];
+  goals: { id: string; text: string; bonus?: boolean; sets?: Record<string, string>; model?: string; answer?: string }[];
   /** The character's first line: a recorded line's id (Lesson.audio), else words said by the browser's voice. */
   opening: string;
   suggestions?: string[];
@@ -396,9 +397,10 @@ export interface Lesson {
   viewport?: [number, number];
   /**
    * Where a live conversation's lines go (Step.talk): an address, relative to the lesson file. The studio's own route when
-   * left out; an export sets it to its server's. A `talk-endpoint` attribute on the player wins over both.
+   * left out; an export sets it to its server's, or `false` when it has none (the conversation plays from its tasks'
+   * written answers). A `talk-endpoint` attribute on the player wins over both.
    */
-  endpoints?: { talk?: string };
+  endpoints?: { talk?: string | false };
   /** A camera lesson's camera (camera.ts): its lens, its ISO, the shutter speed for each stop as it sets them itself, the speed locked (a meter's step), the knob that is its aperture. */
   camera?: { focal?: string; iso?: number; shutter?: string[]; locked?: string; knob?: string };
   /** An editorial lesson's own things: the route (the bar's ends), the agent's name, her face (for a portrait), the pass. */

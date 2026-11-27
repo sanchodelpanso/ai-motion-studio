@@ -137,13 +137,15 @@ export class LessonPlayer extends HTMLElement {
   private src: URL | null = null;
   /**
    * Where a live conversation's lines go: the page's `talk-endpoint` attribute, else the lesson's own (Lesson.endpoints,
-   * relative to its file: an export's server), else the studio's route for the board.
+   * relative to its file: an export's server), else the studio's route for the board. None (null) when the lesson's is
+   * `false`: an export with no backend, its conversations played from their written answers.
    */
   private talkUrl(): string | null {
     const L = this.lesson;
     if (!L) return null;
     const attr = this.getAttribute('talk-endpoint')?.trim();
     if (attr) return new URL(attr, document.baseURI).href;
+    if (L.endpoints?.talk === false) return null;
     const base = this.src?.href ?? this.given?.base ?? location.href;
     return new URL(L.endpoints?.talk ?? `/api/storyboards/${encodeURIComponent(L.id)}/lesson/talk`, base).href;
   }

@@ -24,6 +24,7 @@
     "mg:components": "node --import tsx scripts/mg-components.ts",
     "mg:video": "node --import tsx scripts/mg-video.ts",
     "shorts": "node --import tsx scripts/shorts.ts",
+    "lesson-pages": "node --import tsx scripts/lesson-pages.ts",
     "export:video": "node --import tsx scripts/export-video.ts",
     "export:sheets": "node --import tsx scripts/export-sheets.ts",
     "mg3d:demo": "node --import tsx scripts/mg3d-demo.ts",

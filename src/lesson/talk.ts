@@ -736,8 +736,14 @@ export class StepTalk {
     const input = h('input', { type: 'text', maxlength: '240', placeholder: `Type what you'd say to ${t.who.split(',')[0]}…`, 'aria-label': 'What you say', autocomplete: 'off', spellcheck: 'true' });
     const mic = h('button', { class: 'mini mic', type: 'button', title: 'Speak (a demo: it writes a suggestion for you)', 'aria-label': 'Speak (demo)' }, ICON.mic);
     const send = h('button', { class: 'primary', type: 'submit' }, `<span>Send</span>${ICON.next}`);
+    // no backend (an export with live conversations off): the tasks' own lines to pick, the answers written in the lesson
+    if (!this.on.talkUrl()) {
+      for (const g of t.goals) if (g.model) { const b = h('button', { class: 'sug', type: 'button', 'data-id': g.id }, esc(g.model)); b.onclick = () => void this.send(g.model!); chips.append(b); }
+      input.disabled = true; input.placeholder = 'Live chat is off in this copy: pick a line above';
+      mic.hidden = true; send.hidden = true;
+    }
     // a suggestion that ends in “…” is a start to finish in one's own words: it fills in its start only
-    for (const sug of t.suggestions ?? []) { const b = h('button', { class: 'sug', type: 'button' }, esc(sug)); b.onclick = () => { input.value = /…\??$/.test(sug) ? `${sug.replace(/…\??$/, '')} ` : sug; input.focus(); }; chips.append(b); }
+    else for (const sug of t.suggestions ?? []) { const b = h('button', { class: 'sug', type: 'button' }, esc(sug)); b.onclick = () => { input.value = /…\??$/.test(sug) ? `${sug.replace(/…\??$/, '')} ` : sug; input.focus(); }; chips.append(b); }
     mic.onclick = () => { const next = (t.suggestions ?? []).find(x => !/…\??$/.test(x) && !this.history.some(hh => hh.text === x)); this.sayIt(mic, () => { if (next) { input.value = next; input.focus(); } }, 1.2); };
     // what is typed is the learner's: no key of the lesson or the page acts on it
     input.addEventListener('keydown', e => e.stopPropagation());
@@ -792,19 +798,31 @@ export class StepTalk {
   /** A line sent: the other side typing, then its answer said, the coach's word, the tasks ticked. */
   private async send(text: string) {
     const t = this.step.talk!, said = text.trim(), url = this.on.talkUrl(), live = this.live;
-    if (!said || this.busy || this.disposed || !url || !live) return;
+    if (!said || this.busy || this.disposed || !live) return;
     this.busy = true; live.input.value = ''; live.send.disabled = true;
     this.youLine(said);
     this.liveBubble('', t.who, 'neutral', true);
     try {
-      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ step: this.step.id, history: this.history, input: said }) });
-      const j = await res.json() as { reply?: string; mood?: 'warm' | 'neutral' | 'cool'; correction?: string | null; better?: string | null; met?: string[]; done?: boolean; error?: string };
-      if (this.disposed) return;
-      if (!res.ok || !j.reply) throw new Error(j.error ?? res.statusText);
-      this.history.push({ who: 'you', text: said }, { who: 'them', text: j.reply });
+      type Answer = { reply?: string; mood?: 'warm' | 'neutral' | 'cool'; correction?: string | null; better?: string | null; met?: string[]; done?: boolean; error?: string };
+      let j: Answer;
+      if (url) {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ step: this.step.id, history: this.history, input: said }) });
+        j = await res.json() as Answer;
+        if (this.disposed) return;
+        if (!res.ok || !j.reply) throw new Error(j.error ?? res.statusText);
+      } else {
+        // no backend: the answer written for the task picked
+        await new Promise(r => { this.timer = window.setTimeout(r, 650); });
+        if (this.disposed) return;
+        const g = t.goals.find(x => x.model === said) ?? t.goals.find(x => !this.met.has(x.id));
+        j = { reply: g?.answer ?? 'Of course.', mood: 'warm', met: g ? [g.id] : [] };
+        live.form?.parentElement?.querySelector<HTMLButtonElement>(`.sug[data-id="${CSS.escape(g?.id ?? '')}"]`)?.setAttribute('disabled', '');
+      }
+      const reply = j.reply ?? '';
+      this.history.push({ who: 'you', text: said }, { who: 'them', text: reply });
       this.coachOn(j.correction ?? null, j.better ?? null);
       if (!j.correction && !j.better) this.on.award(5, this.youBubble); else this.on.miss();
-      this.liveBubble(j.reply, t.who, j.mood ?? 'neutral');
+      this.liveBubble(reply, t.who, j.mood ?? 'neutral');
       for (const id of j.met ?? []) if (!this.met.has(id)) { this.met.add(id); const el = live.goals.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`); el?.classList.add('done'); this.on.award(15, el); }
       if (j.done || t.goals.every(g => this.met.has(g.id))) { this.finished = true; live.input.disabled = true; live.input.placeholder = 'All done: well done!'; this.on.talked(); }
     } catch (e) {

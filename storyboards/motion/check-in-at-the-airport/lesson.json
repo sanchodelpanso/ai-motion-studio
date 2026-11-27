@@ -1829,7 +1829,8 @@
       "sets": {
        "boarding": "10:10"
       },
-      "model": "Could you tell me what time boarding starts?"
+      "model": "Could you tell me what time boarding starts?",
+      "answer": "Boarding starts at ten past ten, at gate 14. It is nearly ten now, so do go through security straight away."
      },
      {
       "id": "gate",
@@ -1838,13 +1839,15 @@
        "gate": "14",
        "directions": "Left past security"
       },
-      "model": "Could you tell me how to get to Gate 14?"
+      "model": "Could you tell me how to get to Gate 14?",
+      "answer": "Go through security, then turn left. Gate 14 is about a ten-minute walk from there."
      },
      {
       "id": "coffee",
       "text": "Bonus: ask where to get a coffee",
       "bonus": true,
-      "model": "Is there somewhere I can get a coffee?"
+      "model": "Is there somewhere I can get a coffee?",
+      "answer": "There is a café just after security, on the right. Only if you are quick, though!"
      }
     ],
     "opening": "a-08-open",

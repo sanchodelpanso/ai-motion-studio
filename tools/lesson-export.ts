@@ -33,6 +33,11 @@ export type TalkEffort = 'low' | 'medium' | 'high';
 /** Where a lesson's live conversations are answered, and how the export's own server for them runs Claude. */
 export interface TalkBackend {
   /**
+   * The conversations are answered by a backend (true), or the export has none (a static host: GitHub Pages): the
+   * learner picks the tasks' lines and the character says the answers written in the lesson (Talk goals' `answer`).
+   */
+  live: boolean;
+  /**
    * Where the page posts each line: a path from the export's root ("api/lesson-talk", the export's own server), a path
    * on the page's site ("/api/talk"), or a full address ("https://api.example.com/talk").
    */
@@ -53,7 +58,7 @@ export interface LessonExportSettings {
   urlState: boolean;
   talk: TalkBackend;
 }
-export const DEFAULT_TALK: TalkBackend = { endpoint: 'api/lesson-talk', server: true, model: TALK_MODEL, effort: 'low', keyEnv: 'ANTHROPIC_API_KEY', origins: '' };
+export const DEFAULT_TALK: TalkBackend = { live: true, endpoint: 'api/lesson-talk', server: true, model: TALK_MODEL, effort: 'low', keyEnv: 'ANTHROPIC_API_KEY', origins: '' };
 export const DEFAULT_EXPORT: LessonExportSettings = { format: 'site', fit: 'window', urlState: true, talk: DEFAULT_TALK };
 
 const str = (v: unknown, max: number, fallback: string) => typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : fallback;
@@ -66,6 +71,7 @@ export function exportSettings(raw: unknown): LessonExportSettings {
     fit: (['window', 'width', 'fixed'] as const).includes(r.fit as ExportFit) ? r.fit! : DEFAULT_EXPORT.fit,
     urlState: typeof r.urlState === 'boolean' ? r.urlState : DEFAULT_EXPORT.urlState,
     talk: {
+      live: typeof t.live === 'boolean' ? t.live : DEFAULT_TALK.live,
       endpoint: /^(https?:\/\/|\/)?[\w\-./~%:@]+$/.test(endpoint) && !endpoint.includes('..') ? endpoint : DEFAULT_TALK.endpoint,
       server: typeof t.server === 'boolean' ? t.server : DEFAULT_TALK.server,
       model: /^[\w.\-:]{2,80}$/.test(t.model ?? '') ? t.model! : DEFAULT_TALK.model,
@@ -130,7 +136,9 @@ function shippedLesson(lesson: Lesson, settings: LessonExportSettings, talking: 
     const { persona: _p, situation: _s, facts: _f, ...shown } = s.talk;
     return { ...s, talk: { ...shown, persona: '', situation: '', facts: '' } };
   });
-  return { ...lesson, root: './media/', stage: { ...lesson.stage, module: './stage.js' }, steps, ...(talking && { endpoints: { talk: endpointFromLesson(settings.talk.endpoint) } }) };
+  const talk = settings.talk.live ? endpointFromLesson(settings.talk.endpoint) : false as const;
+  // off: said even for a lesson with no conversation, so nothing in the page ever posts to the studio's route
+  return { ...lesson, root: './media/', stage: { ...lesson.stage, module: './stage.js' }, steps, ...((talking || talk === false) && { endpoints: { talk } }) };
 }
 
 /** What the export's server knows of each conversation: the prompt it plays the character with, its opening, its tasks. */
@@ -264,8 +272,15 @@ export declare function mount(target: Element | string, options?: MountOptions):
 }
 
 function readme(lesson: Lesson, settings: LessonExportSettings, size: [number, number], board: string, talk: { id: string; title: string }[]) {
-  const t = settings.talk, site = settings.format === 'site', withServer = talk.length > 0 && t.server;
-  const talkPart = !talk.length ? '' : `
+  const t = settings.talk, site = settings.format === 'site', withServer = talk.length > 0 && t.live && t.server;
+  const talkPart = !talk.length ? '' : !t.live ? `
+## Conversations
+
+${talk.map(s => `- ${s.title} (\`${s.id}\`)`).join('\n')}
+
+Live conversations are off in this export: it needs no backend. The learner picks the tasks' own lines and the
+character says the answers written for them in the lesson (each task's \`answer\` in \`lesson/lesson.json\`).
+` : `
 ## Live conversations
 
 ${talk.map(s => `- ${s.title} (\`${s.id}\`)`).join('\n')}
@@ -349,7 +364,7 @@ ${talkPart}
 | \`lesson/lesson.json\` | The lesson: steps, controls, lines, theme |
 | \`lesson/stage.js\` | The 3D stage: its look and parts |
 | \`lesson/media/\` | Pictures, models, sound |
-${talk.length ? '| `server/` | The live conversations\' prompts' + (withServer ? ' and the server that answers them' : '') + ' |\n' : ''}`;
+${talk.length && t.live ? '| `server/` | The live conversations\' prompts' + (withServer ? ' and the server that answers them' : '') + ' |\n' : ''}`;
 }
 
 /** Every file under a folder, as paths from it (POSIX separators), dot-files left out. */
@@ -367,10 +382,14 @@ async function walk(dir: string, base = ''): Promise<string[]> {
  * Builds the export into its folder (exportDir), replacing what was there: what the studio plays of the lesson now,
  * shaped by `settings`. Answers what it wrote.
  */
-export async function exportLesson(a: { doc: StoryboardDoc; file: LessonFile; lesson: Lesson; source: string; problems: string[]; settings: LessonExportSettings }): Promise<ExportSummary> {
-  const { doc, file, lesson, settings } = a, board = doc.id, dir = exportDir(board, settings.format), size = cardSize(lesson);
+export async function exportLesson(a: { doc: StoryboardDoc; file: LessonFile; lesson: Lesson; source: string; problems: string[]; settings: LessonExportSettings; dir?: string }): Promise<ExportSummary> {
+  const { doc, file, lesson, settings } = a, board = doc.id, dir = a.dir ?? exportDir(board, settings.format), size = cardSize(lesson);
   const talk = talkSteps(file), notes = [...a.problems.map(p => `The lesson: ${p}`)];
-  if (talk.length && !settings.talk.server && relative(settings.talk.endpoint)) notes.push(`The live conversations post to ${settings.talk.endpoint} in the export's folder, and there is no server in it: give the address of your backend, or put the server in.`);
+  if (talk.length && !settings.talk.live) for (const s of file.steps) for (const g of s.talk?.goals ?? []) {
+    if (!g.model) notes.push(`With live conversations off, “${s.title ?? s.id}”'s task “${g.text}” has no line to pick (its \`model\`): it cannot be done.`);
+    else if (!g.answer) notes.push(`With live conversations off, “${s.title ?? s.id}”'s task “${g.text}” has no written answer (its \`answer\`): the character says “Of course.”`);
+  }
+  if (talk.length && settings.talk.live && !settings.talk.server && relative(settings.talk.endpoint)) notes.push(`The live conversations post to ${settings.talk.endpoint} in the export's folder, and there is no server in it: give the address of your backend, or put the server in.`);
   await rm(dir, { recursive: true, force: true });
   await mkdir(path.join(dir, 'lesson'), { recursive: true });
 
@@ -384,7 +403,7 @@ export async function exportLesson(a: { doc: StoryboardDoc; file: LessonFile; le
   const files: Record<string, string> = settings.format === 'site' ? { 'index.html': siteHtml(lesson, settings, size) } : libraryFiles(lesson, settings, size, board);
   files['README.md'] = readme(lesson, settings, size, board, talk);
   for (const [rel, text] of Object.entries(files)) await writeFile(path.join(dir, rel), text);
-  if (talk.length) {
+  if (talk.length && settings.talk.live) {
     await mkdir(path.join(dir, 'server'), { recursive: true });
     await writeFile(path.join(dir, 'server/talk.json'), `${JSON.stringify(talkConfig(file, settings), null, 1)}\n`);
     if (settings.talk.server) {

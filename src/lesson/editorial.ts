@@ -218,6 +218,10 @@ export const ED_CSS = `
 .ed-kw { flex: none; height: 30px; padding: 0 13px; border: 0; border-radius: 15px; background: #E4DCCD; color: #2A2A24; font: 400 15px/1 var(--font); white-space: nowrap; cursor: pointer; transition: background 150ms; }
 .ed-kw:hover { background: #D9CFBC; }
 .ed-kw.used { background: #BFCDBB; }
+.ed-ask { flex: 1 1 0; min-width: 0; height: auto; min-height: 36px; padding: 7px 14px; border-radius: 12px; font-size: 14.5px; line-height: 1.25; white-space: normal; text-wrap: balance; text-align: left; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E2DBCD; }
+.ed-ask:hover:not(:disabled) { background: #F7F4EE; }
+.ed-ask:disabled { cursor: default; }
+.ed-ask.used { background: #BFCDBB; box-shadow: none; }
 .ed-form { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; margin-left: 10px; }
 .ed-input { flex: 1; min-width: 0; height: 44px; padding: 0 13px; border: 0; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E2DBCD; font: 400 16.5px/1 var(--font); color: #16242C; outline: none; }
 .ed-input:focus { box-shadow: inset 0 0 0 1.5px #7E9AA0; }
@@ -1209,7 +1213,17 @@ export class EdStep {
     this.tail(this.amy!.root);
     const hint = this.card('sand ed-hint', 'the phrase hint', { left: 42, bottom: 92, width: 340 });
     hint.hidden = true;
-    for (const k of e.keywords ?? []) {
+    // no backend (an export with live conversations off): the tasks' own lines to pick, her written answers to them
+    const offline = !this.c.on.talkUrl(), asks = new Map<string, HTMLButtonElement>();
+    if (offline) {
+      for (const g of t.goals) {
+        if (!g.model) continue;
+        const b = h('button', { class: 'ed-kw ed-ask', type: 'button', title: 'Live chat is off in this copy: pick a question' }, esc(g.model));
+        b.onclick = () => void sendLine(g.model!);
+        asks.set(g.id, b); bar.append(b);
+      }
+    }
+    for (const k of offline ? [] : e.keywords ?? []) {
       const b = h('button', { class: 'ed-kw', type: 'button' }, esc(k.label));
       b.onclick = () => {
         if (k.hint) { hint.hidden = !hint.hidden; hint.innerHTML = `<p class="ed-label">Phrase hint</p><p class="ed-coach" style="margin-top: 6px">${rich(k.hint)}</p>`; return; }
@@ -1218,16 +1232,23 @@ export class EdStep {
       };
       bar.append(b);
     }
-    bar.append(form);
+    if (!offline) bar.append(form);
     input.addEventListener('keydown', ev => ev.stopPropagation());
     const history: { who: 'you' | 'them'; text: string }[] = [];
     const met = new Set<string>(this.passed ? t.goals.map(x => x.id) : []);
     let busy = false, turns = 0;
+    const asked = () => { for (const [id, b] of asks) { b.classList.toggle('used', met.has(id)); b.disabled = met.has(id) || busy; } };
+    asked();
     const required = t.goals.filter(x => !x.bonus);
+    /** Her written answer to a task's line (no backend): that task met. */
+    const written = (said: string) => {
+      const g = t.goals.find(x => x.model === said) ?? t.goals.find(x => !met.has(x.id));
+      return { reply: g?.answer ?? 'Of course.', met: g ? [g.id] : [], correction: null, better: null };
+    };
     const sendLine = async (text: string) => {
       const said = text.trim(), url = this.c.on.talkUrl();
-      if (!said || busy || this.disposed || !url) return;
-      busy = true; input.value = ''; send.disabled = true; turns++;
+      if (!said || busy || this.disposed || (!url && !offline)) return;
+      busy = true; input.value = ''; send.disabled = true; turns++; asked();
       hint.hidden = true; coach.hidden = true; badge.hidden = true;
       you.hidden = false; youLine.textContent = said;
       const polite = isPolite(said);
@@ -1235,12 +1256,21 @@ export class EdStep {
       const fill = (e.fillers ?? ['Let me check'])[turns % (e.fillers?.length || 1)];
       this.liveLine(fill, true);
       try {
-        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ step: this.step.id, history, input: said }) });
-        const j = await res.json() as { reply?: string; correction?: string | null; better?: string | null; met?: string[]; done?: boolean; error?: string };
-        if (this.disposed) return;
-        if (!res.ok || !j.reply) throw new Error(j.error ?? res.statusText);
-        history.push({ who: 'you', text: said }, { who: 'them', text: j.reply });
-        this.liveLine(j.reply);
+        type Answer = { reply?: string; correction?: string | null; better?: string | null; met?: string[]; done?: boolean; error?: string };
+        let j: Answer;
+        if (url) {
+          const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ step: this.step.id, history, input: said }) });
+          j = await res.json() as Answer;
+          if (this.disposed) return;
+          if (!res.ok || !j.reply) throw new Error(j.error ?? res.statusText);
+        } else {
+          await new Promise<void>(r => this.later(650, r));
+          if (this.disposed) return;
+          j = written(said);
+        }
+        const reply = j.reply ?? '';
+        history.push({ who: 'you', text: said }, { who: 'them', text: reply });
+        this.liveLine(reply);
         if (j.better || j.correction) {
           coach.hidden = false; badge.hidden = true;
           // what is new in the better line lit (the word the learner left out)
@@ -1260,7 +1290,7 @@ export class EdStep {
       } catch (err) {
         if (!this.disposed) this.liveLine(`Sorry, I didn't catch that. (${(err as Error).message})`);
       } finally {
-        busy = false;
+        busy = false; asked();
         if (!this.disposed) {
           const over = turns >= (t.maxTurns ?? 8);
           send.disabled = over; input.disabled = over; m.btn.disabled = over;
