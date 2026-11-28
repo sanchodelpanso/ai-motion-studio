@@ -220,7 +220,10 @@ export function build(X) {
   const BF = foot('bucket');
   fly('big', [BF.c[0], 175, BF.c[1]], t7('drop'), .75, { h: 90, land: false });
   key('big', 'at.sc', t7('drop') + .75, 1); key('big', 'at.sc', t7('drop') + 1.0, .001, 'ein'); hide('big', t7('drop') + 1.01);
-  nudge('bucket', t7('drop') + .95); 
+  nudge('bucket', t7('drop') + .95);
+  // (a short zoom in on the drop, and back: the photo going into the pail reads; the camera stays where it is)
+  { const a = t7('drop') - .6, b = t7('and') - .35, v0 = X.valueAt('camera', 'orbit', a), v1 = X.valueAt('camera', 'orbit', b + .6), Z = view(['bucket', 'bucket-glass', 'server'], { pad: .06, top: .1, t: t7('drop') });
+    cam(a, v0); cam(a + .6, Z, 'eio'); cam(b, Z); cam(b + .6, v1, 'eio'); }
   X.beat(t7('so'), ['big', 'bucket'], 'drop the image file into object storage');
   // "and you only save its URL inside Postgres": the link itself, a large upright chip "/p/5.jpg", lifts out of the
   // pail, rides the track back to the server and on along Postgres's track (comment 31); a photos table rises out of
@@ -250,7 +253,7 @@ export function build(X) {
   X.beat(t8('look'), ['server', 'pg', 'bucket', 'bucket-glass'], 'look how clean this is');
   gone('tb-new', t8('look') + .2);
   // (the creator: no glide, no reframing) the system stays where it was built; on "clean" its two tracks run once more
-  for (const id of ['t-pg', 't-s3']) { key(id, 'draw', t8('look') + .1, 1); key(id, 'draw', t8('look') + .35, 0, 'ein'); key(id, 'draw', t8('look') + .4, 0); key(id, 'draw', t8('look') + .9, 1, 'eout'); }
+  for (const id of ['t-pg', 't-s3']) run(id, 'flow', t8('look'), t8('one'), 1.2); // (the chevrons run along both tracks: it all flows)
   for (const id of ['l-pg', 'l-s3']) hide(id, t8('look'));
   const tN = t8('look') + 1.3;
   // "One server, one database, one storage bucket": each lifts on its word, a teal pool of light under it (the cube and

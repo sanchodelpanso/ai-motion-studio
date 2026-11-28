@@ -36,7 +36,7 @@ function build(p) {
 }
 function update(o, p, ch) {
   const k = o.userData.k, inn = clamp01(ch.in ?? 1), gl = clamp01(ch.glow ?? 0), fl = ch.float ?? 0;
-  const s = inn <= 0 ? .001 : Math.min(1.12, (1 - Math.pow(1 - inn, 3)) * (1 + Math.sin(inn * Math.PI) * .14));
+  const s = inn <= 0 ? .001 : k.stand ? Math.min(1.12, (1 - Math.pow(1 - inn, 3)) * (1 + Math.sin(inn * Math.PI) * .14)) : Math.max(.001, 1 - Math.pow(1 - inn, 3)); // (a cap lying in its place grows into it, never past it)
   if (k.stand) { k.holder.scale.setScalar(s); k.holder.position.y = k.s / 2 + k.lift + Math.sin(fl * Math.PI * 2) * 3; k.holder.visible = inn > .01; }
   else { k.body.scale.setScalar(s); k.body.visible = inn > .01; }
   const br = Math.round(clamp01(ch.brand ?? 1) * 20) / 20;

@@ -44,6 +44,7 @@ export function build(X) {
   // (the reference: the bar stays at the top of the field as the caps land round it, and leaves as the camera goes in)
   { const z0 = K.at0('search').z; key('search', 'at.z', t1('seen'), z0); key('search', 'at.z', t1('seen') + 2.2, z0 + 20, 'eio'); key('search', 'at.y', t1('seen'), 14); key('search', 'at.y', t1('seen') + 2.2, 30, 'eio'); key('search', 'at.sc', t1('seen'), 1); key('search', 'at.sc', t1('seen') + 2.2, .78, 'eio'); }
   gone('search', t1('spring') - .4);
+  for (const k of [4, 5]) X.allow(`collide|logo-${k}|tiles`, 'one frame (8.5 s) while the field is still landing round it: from 9 s every named cap sits in its own place');
   X.allow('hidden|tiles|search', 'the reference: the search bar floats over the top of the field');
   // "Twenty categories": the field parts into its sectors a moment, and closes again
   ramp('tiles', 'split', t1('twenty'), .35, 0, 1, 'eout'); key('tiles', 'split', t1('categories') + .7, 1); key('tiles', 'split', t1('categories') + 1.05, 0, 'eio');
@@ -51,7 +52,7 @@ export function build(X) {
   // the seven tools the voice names: each one's cap lifts and turns to its brand colour on its word
   NAMED.forEach(([asset, name, word, i], k) => {
     const c = capAt(1, i), id = `logo-${k}`, t = t1(word) - .05;
-    logo(id, asset, name, [+(st[0] + c.x).toFixed(1), +(st[1] + c.z).toFixed(1)], t1('seen') + 2.3 + (c.a / (Math.PI * 2)) * .3, null, { lying: true, size: CAP, rot: -c.ry, of: 'tiles' });
+    logo(id, asset, name, [+(st[0] + c.x).toFixed(1), +(st[1] + c.z).toFixed(1)], t1('seen') + 2.9 + (c.a / (Math.PI * 2)) * .3, null, { lying: true, size: CAP, rot: -c.ry, of: 'tiles' });
     key(id, 'brand', 0, 0); key(id, 'brand', t, 0); key(id, 'brand', t + .3, 1, 'eout');
     key(id, 'at.y', 0, 0); key(id, 'at.y', t, 0); key(id, 'at.y', t + .38, 10, 'bout'); key(id, 'at.y', t + 1.1, 10); key(id, 'at.y', t + 1.5, 0, 'eio');
     key(id, 'at.sc', 0, 1); key(id, 'at.sc', t, 1); key(id, 'at.sc', t + .38, 1.12, 'bout'); key(id, 'at.sc', t + 1.1, 1.12); key(id, 'at.sc', t + 1.5, 1, 'eio');
