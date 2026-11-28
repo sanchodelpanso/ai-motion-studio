@@ -367,7 +367,7 @@ function setup(scene, renderer) {
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(__room(), .03).texture; scene.environmentIntensity = TUNE.env;
   scene.add(__S.hemi = new THREE.HemisphereLight(TUNE.sky, TUNE.ground, TUNE.hemi));
   const key = __S.key = new THREE.DirectionalLight(TUNE.keyColor, TUNE.key); key.castShadow = true;
-  key.shadow.mapSize.set(4096, 4096); key.shadow.radius = TUNE.shadowSoft; key.shadow.blurSamples = 20; key.shadow.bias = -.0004; key.shadow.normalBias = .4;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = TUNE.shadowSoft; key.shadow.blurSamples = 20; key.shadow.bias = -.0004; key.shadow.normalBias = .4;
   scene.add(key, key.target);
   scene.add(__S.fill = new THREE.DirectionalLight(TUNE.fillColor, TUNE.fill)); scene.add(__S.fill.target);
   const fl = __S.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), __paper());
@@ -444,8 +444,7 @@ function __inkPrepass(renderer, scene, camera, w, h) {
     __S.nmat = __S.nmat || new THREE.MeshNormalMaterial();
   }
   __hidden.length = 0;
-  scene.traverse(o => {
-    if (!o.visible) return;
+  scene.traverseVisible(o => {
     const m = o.material, faint = m && !Array.isArray(m) && m.transparent && m.opacity < .4 && !m.transmission;
     if (o.userData.noInk || o.userData.flat || o.isSprite || o.isLine || o.isLineSegments2 || o.isLine2 || o.isPoints || faint) { o.visible = false; __hidden.push(o); }
   });
@@ -480,7 +479,7 @@ function render(renderer, scene, camera) {
     const ao = __S.aoPass = new ADD.GTAOPass(scene, camera, W, H); c.addPass(ao);
     // what is light, not a thing (glows, halos, panes: userData.noAO) stays out of the occlusion's surfaces
     const ov = ao._overrideVisibility.bind(ao), rv = ao._restoreVisibility.bind(ao), hid = [];
-    ao._overrideVisibility = function () { ov(); scene.traverse(o => { if (o.visible && (o.isSprite || o.userData.noAO || o.isLineSegments2 || (o.userData.flat && !o.userData.aoKeep))) { o.visible = false; hid.push(o); } }); };
+    ao._overrideVisibility = function () { ov(); scene.traverseVisible(o => { if ((o.isSprite || o.userData.noAO || o.isLineSegments2 || (o.userData.flat && !o.userData.aoKeep))) { o.visible = false; hid.push(o); } }); };
     ao._restoreVisibility = function () { rv(); for (const o of hid) o.visible = true; hid.length = 0; };
     c.addPass(__S.ink = new ADD.ShaderPass(__INK));
     c.addPass(new ADD.OutputPass());
@@ -491,9 +490,9 @@ function render(renderer, scene, camera) {
   if (TUNE.ink > 0) __inkPrepass(renderer, scene, camera, W * ss, H * ss);
   __S.rp.camera = camera; __S.aoPass.camera = camera;
   const r = Math.max(.5, Math.min(TUNE.aoRadius * 5, TUNE.aoRadius * (camera.isOrthographicCamera ? (camera.top - camera.bottom) / 600 : 1)));
-  __S.aoPass.updateGtaoMaterial({ radius: r, distanceExponent: 1.5, thickness: r * 1.6, scale: 1, samples: 16 });
+  __S.aoPass.updateGtaoMaterial({ radius: r, distanceExponent: 1.5, thickness: r * 1.6, scale: 1, samples: 10 });
   __S.aoPass.blendIntensity = TUNE.ao; __S.aoPass.enabled = TUNE.ao > 0;
-  scene.traverse(o => { if (o.isLineSegments2 && !o.customDepthMaterial) o.customDepthMaterial = __noShadow; if (o.userData.noShadow && o.isMesh && !o.customDepthMaterial) o.customDepthMaterial = __noShadow; if (o.isLineSegments2 && o.material.resolution) { o.material.resolution.set(W, H); o.material.linewidth = (o.material.userData.px ?? TUNE.lineW) * H / 1080; } });
+  scene.traverseVisible(o => { if (o.isLineSegments2 && !o.customDepthMaterial) o.customDepthMaterial = __noShadow; if (o.userData.noShadow && o.isMesh && !o.customDepthMaterial) o.customDepthMaterial = __noShadow; if (o.isLineSegments2 && o.material.resolution) { o.material.resolution.set(W, H); o.material.linewidth = (o.material.userData.px ?? TUNE.lineW) * H / 1080; } });
   const u = __S.ink.uniforms;
   u.tNormal.value = __S.nrt ? __S.nrt.texture : null; u.tDepth.value = __S.nrt ? __S.nrt.depthTexture : null;
   u.res.value.set(W * ss, H * ss); u.near.value = camera.near; u.far.value = camera.far; u.ortho.value = camera.isOrthographicCamera ? 1 : 0;

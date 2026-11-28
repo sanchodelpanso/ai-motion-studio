@@ -22,7 +22,7 @@ function build(p) {
   root.userData.anchors = anchors; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g;
   // ---- the ground: contours with the pads cut out (the home's, the crane's), gravel on them
   g.add(groundOf({ pads: [[0, 0, 2000, 1700, 5]], hills: [[-2400, -2600, 2400, 6], [2800, 1600, 2200, 4.5], [800, -3900, 1500, 3], [-2600, 3600, 1300, 2.5]], step: .2, tilt: 1.2 }));
-  treesAt(g, [[-200, -2100, 700, 'round', 2], [1500, -1500, 620, 'round', 5], [-3300, -500, 640, 'round', 3], [-2900, 2500, 520, 'bare', 4], [2600, 300, 480, 'bare', 8], [-1900, -1700, 560, 'round', 9]]);
+  treesAt(g, [[-200, -2100, 700, 'round', 2], [-3300, -500, 640, 'round', 3], [-2900, 2500, 520, 'bare', 4], [2600, 300, 480, 'bare', 8], [-1900, -1700, 560, 'round', 9]]);
   peopleAt(g, [[-700, 640, -.6], [600, 640, 2.2, 'walk'], [-1050, 1000, .9]]);
   // ---- the drafting marks: the home's length along its front, its height up the side
   const terra = { col: P.terra, w: 1.1, opacity: .95 }, L = 1200, zf = 950;
@@ -43,7 +43,7 @@ function build(p) {
   // opens it (gap): the upper corner lifts off the plate.
   {
     const J = JD.at, d = new THREE.Group(), up = new THREE.Group(), steel = FH.jointSteel ??= mat('#6d6a66'), rubber = FH.jointRubber ??= mat('#34312e'), copper = FH.jointCopper ??= mat('#b5734a');
-    const stand = pbox(220, 16, 220, FH.rimMat ??= mat(P.charcoal)); stand.position.set(J[0], 0, J[2]); d.add(stand);
+    const stand = texBox(230, 12, 230, 'concrete'); stand.position.set(J[0], 0, J[2]); d.add(stand);
     const low = new THREE.Group();
     low.add(Object.assign(texBox(160, 104, 160, 'birch'), {}));                                   // the lower wall's cladding (outside)
     const pl = texBox(150, 104, 150, 'plaster'); pl.position.set(-6, 0, -6); low.add(pl);
@@ -62,7 +62,7 @@ function build(p) {
     d.add(rod([J[0] - 40, 40, J[2] + 20], [J[0] - 40, 138, J[2] + 20], 4, copper)); const ring = pbox(14, 9, 14, steel); ring.position.set(J[0] - 40, 133, J[2] + 20); d.add(ring);
     g.add(d);
     const title = lettering([{ text: 'DETAIL A', px: 13, weight: 700, col: P.terra, track: .24 }, { text: 'MODULE JOINT · FULL SIZE', px: 11, weight: 600, col: '#6b645a', track: .16 }], { scale: 1.25, align: 'center' });
-    const tq = faceAt([J[0], 0, J[2]], 0, -30); title.position.set(tq[0], tq[1], tq[2]); g.add(title); lod(title, 2600);
+    const tq = faceAt([J[0], 0, J[2]], 0, -95); title.position.set(tq[0], tq[1], tq[2]); g.add(title); lod(title, 2600);
   }
   // ---- the crane (its parts from the kit) and the truck, when the kit's file lands; the home now
   S.hook = new THREE.Group(); g.add(S.hook);

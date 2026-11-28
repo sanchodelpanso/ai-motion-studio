@@ -305,7 +305,7 @@ export class Atlas {
     if (tr) out.push(...this.story(step, tr));
     else { const d = this.dossierOf(step, knobs); if (d) { this.drawer = this.dossierEl(d, step, knobs); out.push(this.drawer); } else this.drawer = null; }
     // a way back to the map from a place with nothing else in its corner (a hub's diorama, an office)
-    if (!tr && step.id !== (this.lesson.home ?? this.lesson.steps[0].id) && !(step.controls ?? []).length) {
+    if (!tr && step.id !== (this.lesson.home ?? this.lesson.steps[0].id) && (!(step.controls ?? []).length || this.lesson.skin === 'drafting')) {
       const b = h('button', { class: 'backchip', type: 'button' }, esc(this.lesson.drafting?.home ?? '← Network map'));
       b.onclick = () => this.on.open(this.lesson.home ?? this.lesson.steps[0].id);
       out.push(b);

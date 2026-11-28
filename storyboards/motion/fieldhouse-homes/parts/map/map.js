@@ -434,7 +434,8 @@ function update(root, p, ch) {
       S.flag = lettering([{ text: `✕  ${site.why}`, px: 14, weight: 700, col: '#f6f4ef', track: .06 }], { scale: 5.2, base: 'bottom', depthTest: false, order: 9 });
       // a terracotta plate behind the words
       const cv = S.flag.material.map.image, c = cv.getContext('2d'); c.globalCompositeOperation = 'destination-over'; c.fillStyle = P.terra; c.fillRect(0, 0, cv.width, cv.height); S.flag.material.map.needsUpdate = true;
-      S.flag.position.set(q[0], q[1], q[2]); S.flag.center.set(.5, -.35); g.add(S.flag);
+      // (over its point, or under it near the map's top, where the tour's pill and the sheet's edge are)
+      S.flag.position.set(q[0], q[1], q[2]); S.flag.center.set(.5, la > 41.3 ? 1.5 : -.35); g.add(S.flag);
       S.conflict = q;
     } else S.conflict = null;
     if (S.card) g.remove(S.card);
