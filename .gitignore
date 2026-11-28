@@ -35,3 +35,5 @@ storyboards/motion/*/.scratch/
 
 # scratch files of sessions working in this checkout
 /.scratch/
+data/polyhaven/
+data/fieldhouse-kit.blend*

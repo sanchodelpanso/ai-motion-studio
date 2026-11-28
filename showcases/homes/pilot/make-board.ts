@@ -14,8 +14,8 @@ const ID = 'fieldhouse-homes', TAKE = 'house@lesson', HERE = path.dirname(fileUR
 type Orbit = [number, number, number, number, number, number, number, number];
 // each view: [target x, y, z, yaw, pitch, distance, lens, visible height (orthographic)]
 const VIEWS: Record<string, { title: string; orbit: Orbit; why: string }> = {
-  home: { title: 'The family house', orbit: [-150, 260, 150, 45, 30, 6000, 30, 2350], why: 'The house whole on its pad: three modules, set in a day.' },
-  modules: { title: 'Three modules', orbit: [-60, 430, 0, 45, 30, 6000, 30, 2550], why: 'House Explode: the modules come apart, the roof lifts.' },
+  home: { title: 'The family house', orbit: [-760, 620, 560, 45, 30, 6000, 30, 3700], why: 'The house whole on its pad: three modules, set in a day.' },
+  modules: { title: 'Three modules', orbit: [-60, 480, 0, 45, 30, 6000, 30, 2550], why: 'House Explode: the modules come apart, the roof lifts.' },
   wall: { title: 'Inside a wall', orbit: [960, 560, -60, 45, 30, 6000, 30, 1600], why: 'Assembly Explode: the end wall in its layers.' },
 };
 const ORDER = Object.keys(VIEWS), STEP = 1.2;
@@ -87,11 +87,13 @@ const lesson = {
     {
       id: 'home', title: VIEWS.home.title, layout: 'lab', controls: ['explode'], set: { explode: 'Whole', layers: 'Whole' },
       callouts: [
-        { on: 'house', anchor: 'bedroom', text: 'Bedroom module', at: [300, 250], hl: ['house.hl', 8] },
-        { on: 'house', anchor: 'living', text: 'Living module', at: [330, 560], hl: ['house.hl', 6] },
-        { on: 'house', anchor: 'kitchen', text: 'Kitchen & bath core', at: [1170, 360], hl: ['house.hl', 7] },
-        { on: 'house', anchor: 'dim-len', text: "40′-0″", at: [470, 700] },
-        { on: 'house', anchor: 'dim-h', text: "+20′-0″", at: [1060, 220] },
+        { on: 'house', anchor: 'bedroom', text: 'Bedroom module', at: [1010, 330], hl: ['house.hl', 8] },
+        { on: 'house', anchor: 'living', text: 'Living module', at: [1150, 690], hl: ['house.hl', 6] },
+        { on: 'house', anchor: 'kitchen', text: 'Kitchen & bath core', at: [1250, 470], hl: ['house.hl', 7] },
+        { on: 'house', anchor: 'crane', text: 'Tower crane · sets a home in a day', at: [300, 170] },
+        { on: 'house', anchor: 'truck', text: 'Module on a low-bed · wide load', at: [220, 690] },
+        { on: 'house', anchor: 'dim-len', text: "40′-0″", at: [640, 730] },
+        { on: 'house', anchor: 'dim-h', text: "+20′-0″", at: [1150, 250] },
       ],
     },
     {

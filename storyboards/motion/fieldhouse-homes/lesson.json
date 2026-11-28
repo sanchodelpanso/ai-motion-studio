@@ -127,8 +127,8 @@
      "anchor": "bedroom",
      "text": "Bedroom module",
      "at": [
-      300,
-      250
+      1010,
+      330
      ],
      "hl": [
       "house.hl",
@@ -140,8 +140,8 @@
      "anchor": "living",
      "text": "Living module",
      "at": [
-      330,
-      560
+      1150,
+      690
      ],
      "hl": [
       "house.hl",
@@ -153,8 +153,8 @@
      "anchor": "kitchen",
      "text": "Kitchen & bath core",
      "at": [
-      1170,
-      360
+      1250,
+      470
      ],
      "hl": [
       "house.hl",
@@ -163,11 +163,29 @@
     },
     {
      "on": "house",
+     "anchor": "crane",
+     "text": "Tower crane · sets a home in a day",
+     "at": [
+      300,
+      170
+     ]
+    },
+    {
+     "on": "house",
+     "anchor": "truck",
+     "text": "Module on a low-bed · wide load",
+     "at": [
+      220,
+      690
+     ]
+    },
+    {
+     "on": "house",
      "anchor": "dim-len",
      "text": "40′-0″",
      "at": [
-      470,
-      700
+      640,
+      730
      ]
     },
     {
@@ -175,8 +193,8 @@
      "anchor": "dim-h",
      "text": "+20′-0″",
      "at": [
-      1060,
-      220
+      1150,
+      250
      ]
     }
    ]

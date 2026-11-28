@@ -423,7 +423,7 @@ const __INK = {
         ne = max(max(1.0 - dot(n0, a), 1.0 - dot(n0, b)), max(1.0 - dot(n0, c), 1.0 - dot(n0, e)));
         ne = smoothstep(nT, nT * 1.9, ne);
       }
-      return max(max(de, bg), ne);
+      return max(max(de, bg), ne * 0.6);
     }
     void main() {
       vec4 col = texture2D(tDiffuse, vUv);
