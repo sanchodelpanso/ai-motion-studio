@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "sff-7-how-much-should-you-bet",
+  "title": "Why Smart People Go Broke Betting on a Winning Coin",
+  "kicker": "Outline · 15 minutes · bet size, the growth curve, and the Kelly fraction",
+  "lede": "With an edge, betting too little grows slowly and betting too much ends in ruin. Between them the growth curve has one peak, the Kelly bet. The edge is never known exactly, so the sensible bet is a fraction of it.",
+  "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 7; no fact sheet). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
+  "duration": 900,
+  "legend": [
+    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
+    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
+    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
+    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+  ],
+  "categories": {
+    "hook": { "label": "Hook", "color": "#171715" },
+    "mechanism": { "label": "Mechanism", "color": "#25345E" },
+    "beat": { "label": "Story beat", "color": "#8A8577" },
+    "twist": { "label": "Twist", "color": "#C84B31" },
+    "formula": { "label": "Formula", "color": "#4E826E" },
+    "close": { "label": "Close", "color": "#8A8577" }
+  },
+  "chapters": [
+    { "id": "hook", "name": "Hook", "title": "Twenty-five dollars and a 60% coin" },
+    { "id": "mechanism", "name": "Mechanism", "title": "The growth curve" },
+    { "id": "twist", "name": "Twist", "title": "The edge is never known" },
+    { "id": "close", "name": "Close", "title": "Close" }
+  ],
+  "entities": [
+    { "id": "coin", "name": "The 60% coin", "means": "a coin that lands heads 60% of the time, paying even money" },
+    { "id": "slider", "name": "The bet-size slider", "means": "a flat ink slider directly under the chart's horizontal axis, one to one; its thumb drives a vertical cursor along the curve" },
+    { "id": "growth-curve", "name": "The growth curve", "means": "growth per flip against the share of money bet: a hump that peaks at the Kelly bet and falls to ruin" },
+    { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" }
+  ],
+  "brief": {
+    "topic": "How much should you bet? A bet with an edge: too little and growth is slow, too much and ruin is certain; the growth curve has one peak, the Kelly bet. The edge is never known exactly, so the sensible bet is a fraction of the peak.",
+    "objective": "The viewer can explain why a favourable bet can still ruin you, find the Kelly fraction for a simple coin, and say why practitioners bet a fraction of it.",
+    "minutes": 15,
+    "language": "English",
+    "buildsOn": ["sff-2-why-50-then-50-loses-money", "sff-4-skill-or-luck", "sff-6-the-90-percent-signal"],
+    "hook": { "mode": "supplied", "text": "61 finance students and young professionals were given $25 and a coin they were told lands heads 60% of the time. Half an hour to bet as they liked. More than a quarter went broke; 18 of them staked everything on a single flip, and some bet on tails." },
+    "notes": [
+      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a real event, never a definition; every sentence has its picture and reads with the sound off; education, not advice. What is needed from earlier episodes (logs, uncertainty about an estimate) is re-explained in a few seconds.",
+      "MECHANISM: a bet with an edge → bet too little and growth is slow, too much and ruin is certain → the growth curve has one peak (the logs of episode 2).",
+      "TWIST: the edge is never known exactly, so the peak is uncertain and the sensible bet is a fraction of it (episodes 4 and 6).",
+      "FORMULA: the Kelly fraction, f* = p − q = 20% for this coin.",
+      "HOOK CAPTION: the payout in the experiment was capped at $250; say so in a caption.",
+      "SECOND STORY: Ed Thorp, a maths professor, beat blackjack using a formula from a Bell Labs paper about telephone noise, then ran a hedge fund on it for two decades.",
+      "FRAME: the growth curve on the page with the bet-size slider directly under its horizontal axis, one to one; the 60% coin and f* = p − q = 20% as slips. The curve peaks at a 20% bet with growth of about 2% a flip, half Kelly (10%) still earns about 1.5%, and the curve crosses zero near 39%. Beyond that it plunges: −3.4% at a 50% bet, −29% at 80%, and without limit as the bet nears 100%. The main view covers bets of 0–50%, and a pull-back to 100% shows the plunge.",
+      "NO FACT SHEET: episodes 6–8 do not add to it.",
+      "ANSWERS the open questions under the big Kelly video: what if you don't know the probability, and does this apply to investing.",
+      "LOOK: flat financial print on graph paper; indigo for the curve, sage for the path a bettor actually gets, terracotta hatching for ruin.",
+      "TITLES TO TEST: \"Why Smart People Go Broke Betting on a Winning Coin\" · \"How Much Should You Bet?\"."
+    ],
+    "facts": [
+      { "statement": "In an experiment, 61 finance students and young professionals got $25 and a coin with a stated 60% chance of heads for 30 minutes; more than a quarter went broke, 18 bet everything on one flip, some bet on tails, and the payout was capped at $250.", "source": "To verify before scripting (Haghani and Dewey, 2016)", "status": "supplied" },
+      { "statement": "Ed Thorp used the Kelly criterion, from John Kelly's 1956 Bell Labs paper, at blackjack and later ran the hedge fund Princeton Newport Partners for about two decades.", "source": "To verify before scripting", "status": "supplied" }
+    ],
+    "leaveOut": [
+      "Kelly for many simultaneous bets",
+      "Options and leverage mechanics",
+      "Card counting",
+      "Anything that reads as a betting or trading recommendation"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hook-25-dollars", "title": "$25 and a coin that wins", "short": "The experiment",
+      "start": 0, "end": 75, "category": "hook", "chapter": "hook", "hero": true,
+      "camera": { "shot": "Full page: 61 players as dots, each with a stack", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the coin and the players" },
+      "narration": [],
+      "purpose": "Open on the puzzle: handed a winning coin, more than a quarter of trained people went broke.",
+      "visuals": ["The coin, marked 60% heads.", "61 player dots with $25 each; over half an hour stacks grow and vanish.", "More than a quarter end at zero, hatched terracotta; 18 are marked ALL IN."],
+      "motion": [], "onScreen": ["[ $25 · 60% HEADS ]", "61 PLAYERS", "18 BET EVERYTHING", "PAYOUT CAPPED AT $250"],
+      "keep": ["61 players, $25, 60% heads, half an hour", "More than a quarter went broke; 18 staked everything on one flip; some bet tails", "Caption: payout capped at $250"],
+      "composition": "The coin at the top left, the players across the page.",
+      "link": "The coin was in their favour. So what went wrong?", "thumb": 0.8
+    },
+    {
+      "id": "too-little-too-much", "title": "Too little, too much", "short": "Two ways to lose",
+      "start": 75, "end": 210, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: three wealth paths at three bet sizes", "angle": "Flat, straight on", "move": "Holds", "transition": "The players fold into three paths" },
+      "narration": [],
+      "purpose": "Same coin, same flips, three bet sizes: a timid bet crawls, a huge bet is wiped out by one bad run, something in between climbs.",
+      "visuals": ["Three paths through the same sequence of flips: 2%, 20% and 80% of the money each time.", "The 80% path spikes, then collapses to the floor.", "A recap in a few seconds: losses multiply, so the path is read on a log scale."],
+      "motion": [], "onScreen": ["BET 2%", "BET 20%", "BET 80%"],
+      "establishes": ["With the same edge, bet size alone decides between growth and ruin."],
+      "composition": "The three paths on one log axis.", "thumb": 0.8
+    },
+    {
+      "id": "growth-curve", "title": "One peak", "short": "The growth curve",
+      "start": 210, "end": 380, "category": "mechanism", "chapter": "mechanism", "hero": true,
+      "camera": { "shot": "Full page: the growth curve with the bet-size slider under its axis", "angle": "Flat, straight on", "move": "Holds", "transition": "The three paths become three points on a curve" },
+      "narration": [],
+      "purpose": "The episode's main picture: growth per flip against bet size is a hump. The slider's thumb drives a cursor along it.",
+      "visuals": ["The slider sits directly under the horizontal axis, 0–50%.", "The thumb moves; a vertical cursor rides the curve and reads off the growth.", "Peak at 20%: about 2% a flip. At 10%: about 1.5%. The curve crosses zero near 39%."],
+      "motion": [], "onScreen": ["BET SIZE", "GROWTH PER FLIP", "20% → +2.0%", "10% → +1.5%", "39% → 0"],
+      "keep": ["Slider under the axis, one to one", "Peak at a 20% bet, about 2% a flip", "Half Kelly (10%) earns about 1.5%", "Zero near 39%", "Main view covers bets of 0–50%"],
+      "establishes": ["There is one best bet size, and beyond twice it you lose money with a winning coin."],
+      "composition": "The curve unboxed on the page, the slider under it.", "thumb": 0.6
+    },
+    {
+      "id": "kelly-formula", "title": "The Kelly fraction", "short": "The formula",
+      "start": 380, "end": 500, "category": "formula", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: the curve at the left, the coin and the formula card at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The formula card slides in" },
+      "narration": [],
+      "purpose": "The one formula, read off the peak: for an even-money coin, bet the chance of winning minus the chance of losing.",
+      "visuals": ["The formula card assembles: f* = p − q.", "The coin's numbers drop in: 0.60 − 0.40 = 0.20.", "A thin underline ties f* to the cursor at the peak."],
+      "motion": [], "onScreen": ["f* = p − q", "0.60 − 0.40 = 0.20"],
+      "keep": ["f* = p − q = 20%"],
+      "composition": "Chart left, coin slip and formula card right.", "thumb": 0.7
+    },
+    {
+      "id": "the-plunge", "title": "Past the peak", "short": "The plunge",
+      "start": 500, "end": 590, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Full page: the axis pulls back from 50% to 100%", "angle": "Flat, straight on", "move": "Pulls back", "transition": "The slips slide away; the axis extends" },
+      "narration": [],
+      "purpose": "Pull back to the whole axis: past 39% the curve plunges, and at all-in it has no floor. The 18 players stood here.",
+      "visuals": ["The hump shrinks to a small bump at the left.", "The curve dives through −3.4% at 50% and −29% at 80%, and off the page near 100%, hatched terracotta."],
+      "motion": [], "onScreen": ["50% → −3.4%", "80% → −29%", "100% → RUIN"],
+      "keep": ["−3.4% at a 50% bet, −29% at 80%, without limit as the bet nears 100%"],
+      "composition": "The whole curve, the plunge at the right.", "thumb": 0.8
+    },
+    {
+      "id": "thorp", "title": "A formula about telephone noise", "short": "Ed Thorp",
+      "start": 590, "end": 690, "category": "beat", "chapter": "mechanism",
+      "camera": { "shot": "Archive clipping laid on the page", "angle": "Flat, straight on", "move": "Slow push in", "transition": "The clipping slides onto the sheet" },
+      "narration": [],
+      "purpose": "The second story: a maths professor takes a formula from a Bell Labs paper about telephone noise to the blackjack table, then to a hedge fund for two decades.",
+      "visuals": ["A duotone halftone of the Bell Labs paper's first page.", "Beside it, the growth curve as a small slip."],
+      "motion": [], "onScreen": ["BELL LABS · 1956", "BLACKJACK", "TWO DECADES"],
+      "composition": "The clipping centred, the curve slip beside it.", "thumb": 0.5
+    },
+    {
+      "id": "uncertain-edge", "title": "You never know the 60%", "short": "Fractional Kelly",
+      "start": 690, "end": 820, "category": "twist", "chapter": "twist", "hero": true,
+      "camera": { "shot": "Full page: several growth curves for coins near 60%", "angle": "Flat, straight on", "move": "Holds", "transition": "The clipping slides away; more curves draw" },
+      "narration": [],
+      "purpose": "The twist: outside a lab nobody tells you the coin is 60%. The edge is an estimate with an error band, so the peak is a band too. Overshooting costs far more than undershooting, so the sensible bet is a fraction of Kelly.",
+      "visuals": ["Curves for a 55%, 60% and 65% coin: three different peaks.", "The peak becomes an indigo band along the axis.", "The slider settles at half Kelly: on the safe slope of every curve."],
+      "motion": [], "onScreen": ["55%?", "60%?", "65%?", "HALF KELLY"],
+      "establishes": ["Betting less than the peak costs little; betting more can cost everything."],
+      "composition": "The family of curves on the page, the slider under them.", "thumb": 0.7
+    },
+    {
+      "id": "close", "title": "Back to the 61", "short": "Close",
+      "start": 820, "end": 900, "category": "close", "chapter": "close",
+      "camera": { "shot": "Home frame: the 61 players placed along the curve by how they bet", "angle": "Flat, straight on", "move": "Holds", "transition": "The players return as dots on the slider" },
+      "narration": [],
+      "purpose": "Close on the hook, now explained: where each kind of player stood on the curve.",
+      "visuals": ["The player dots line up along the slider by bet size.", "The all-in group stands at the far right, off the plunge."],
+      "motion": [], "onScreen": ["WHERE THEY STOOD"],
+      "composition": "The curve with the players along its axis.",
+      "link": "Closes the video; the playlist carries on.", "thumb": 0.6
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 {
   "title": "Statistics for Finance",
-  "boards": [],
+  "boards": [
+    "sff-1-is-the-stock-market-random",
+    "sff-2-why-50-then-50-loses-money",
+    "sff-3-why-diversification-works",
+    "sff-4-skill-or-luck",
+    "sff-5-how-banks-measure-the-worst-day",
+    "sff-6-the-90-percent-signal",
+    "sff-7-how-much-should-you-bet",
+    "sff-8-when-stocks-go-nowhere"
+  ],
   "plan": "docs/statistics-for-finance/series-plan.md"
 }

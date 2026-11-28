@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "id": "sff-5-how-banks-measure-the-worst-day",
+  "title": "How Banks Measure Their Worst Day (and Why It Fails)",
+  "kicker": "Outline · 15 minutes · value at risk, Monte Carlo, and the room behind the door",
+  "lede": "Value at risk is a cut line at the worst 1% of the returns histogram, read off thousands of simulated futures. It marks the doorway to disaster, not how deep the room behind it is. Long-Term Capital Management found out how deep.",
+  "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 5; it completes the fund fact sheet). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
+  "duration": 900,
+  "legend": [
+    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
+    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
+    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
+    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+  ],
+  "categories": {
+    "hook": { "label": "Hook", "color": "#171715" },
+    "mechanism": { "label": "Mechanism", "color": "#25345E" },
+    "beat": { "label": "Story beat", "color": "#8A8577" },
+    "twist": { "label": "Twist", "color": "#C84B31" },
+    "formula": { "label": "Formula", "color": "#4E826E" },
+    "close": { "label": "Close", "color": "#8A8577" }
+  },
+  "chapters": [
+    { "id": "hook", "name": "Hook", "title": "The 4:15 report" },
+    { "id": "mechanism", "name": "Mechanism", "title": "The cut line and the simulated futures" },
+    { "id": "twist", "name": "Twist", "title": "The doorway and the room" },
+    { "id": "close", "name": "Close", "title": "The fact sheet, complete" }
+  ],
+  "entities": [
+    { "id": "histogram", "name": "The daily-returns histogram", "means": "episode 1's histogram, here with a cut line at its left tail" },
+    { "id": "cut-line", "name": "The cut line", "means": "the line that leaves the worst 1% of days to its left: value at risk" },
+    { "id": "cone", "name": "The Monte Carlo cone", "means": "thousands of simulated future paths fanning out from today, widening with the square root of time" },
+    { "id": "room", "name": "The room beyond the line", "means": "the hatched terracotta tail left of the cut line; expected shortfall is its average depth" },
+    { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
+    { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's tearsheet; this episode stamps its last two rows and completes it" }
+  ],
+  "brief": {
+    "topic": "How banks measure the worst day: percentiles of the returns histogram, value at risk as the cut line at 1%, and Monte Carlo simulation of thousands of futures to read the line off. The cut line says where disaster starts, not how deep it goes; expected shortfall measures that.",
+    "objective": "The viewer can say what a one-day 99% value at risk means, how a Monte Carlo simulation produces it, why risk grows with the square root of time, and what value at risk leaves out.",
+    "minutes": 15,
+    "language": "English",
+    "buildsOn": ["sff-1-is-the-stock-market-random"],
+    "hook": { "mode": "supplied", "text": "JPMorgan's chairman asked for one number on his desk at 4:15 every afternoon: how much could the bank lose tomorrow? That report became value at risk." },
+    "notes": [
+      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a real event, never a definition; every sentence has its picture and reads with the sound off; education, not advice. Anything needed from episode 1 (the histogram, volatility) is re-explained in a few seconds.",
+      "MECHANISM: percentiles of the returns histogram → value at risk as the cut line at 1% → Monte Carlo: simulate thousands of futures and read the cut line off them. The simulated paths fan out into a cone, which is where risk growing with the square root of time is shown.",
+      "TWIST: the cut line marks the doorway to disaster, not how deep the room behind it is. Expected shortfall measures the room.",
+      "FORMULA: value at risk.",
+      "NAMED IN PASSING: maximum drawdown, in one contrast: a retail fund reports its worst historical peak-to-trough drop, a bank's risk desk forecasts tomorrow's 1% cut line.",
+      "THE BREAK: Long-Term Capital Management, 1998. Two Nobel laureates on the board, models that put the loss beyond any plausible lifetime, and about $4.6 billion gone in four months.",
+      "FRAME: episode 1's histogram on the page with the cut line at the worst 1% and the tail beyond it hatched; the Monte Carlo cone with one path's maximum drawdown, and the value at risk card, as slips. 1% is some 25 days in 2,500, a sliver, drawn to scale; zooming into that sliver is its own beat. For 15.8% yearly volatility the bell puts the cut line at −2.3% a day and the average loss beyond it at −2.7%; a figure like −4.8% is what fat tails do to it, and the frame says so. Square corners on the slips.",
+      "FACT SHEET STAMP: two rows, worst drop (maximum drawdown −34.2%, the fund's own history) and value at risk (one day, 99%, −2.3%). Blind spot: neither says how bad the worst case is. The sheet is now complete.",
+      "LOOK: flat financial print on graph paper; indigo for the model and the cone, sage for the histogram, terracotta hatching for the tail.",
+      "TITLE: \"How Banks Measure Their Worst Day (and Why It Fails)\"."
+    ],
+    "facts": [
+      { "statement": "JPMorgan's chairman Dennis Weatherstone asked for a one-page report at 4:15 each afternoon on how much the bank could lose the next day; it became value at risk.", "source": "To verify before scripting", "status": "supplied" },
+      { "statement": "Long-Term Capital Management had two Nobel laureates among its partners and lost about $4.6 billion in roughly four months of 1998.", "source": "To verify before scripting", "status": "supplied" }
+    ],
+    "leaveOut": [
+      "Time series models and volatility clustering",
+      "Options pricing",
+      "Regulatory capital rules",
+      "Anything that reads as a trading recommendation"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hook-415-report", "title": "One number at 4:15", "short": "The 4:15 report",
+      "start": 0, "end": 60, "category": "hook", "chapter": "hook", "hero": true,
+      "camera": { "shot": "A single report slip laid on the page", "angle": "Flat, straight on", "move": "Slow push in", "transition": "The slip slides onto the sheet" },
+      "narration": [],
+      "purpose": "Open on the question a bank's chairman asked every afternoon: how much could we lose tomorrow?",
+      "visuals": ["A plainly typeset one-page report on warmer stock, stamped 4:15 PM.", "One number on it, large; everything else blank."],
+      "motion": [], "onScreen": ["[ 4:15 PM · ONE NUMBER ]"],
+      "keep": ["A typeset slip of ours, never a faked document"],
+      "composition": "The slip centred on the graph paper.",
+      "link": "Where does one number for a whole bank come from?", "thumb": 0.6
+    },
+    {
+      "id": "percentiles", "title": "Line the days up, worst first", "short": "Percentiles",
+      "start": 60, "end": 190, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Full page: the daily-returns histogram", "angle": "Flat, straight on", "move": "Holds", "transition": "The slip slides away; the histogram piles up in a few seconds" },
+      "narration": [],
+      "purpose": "Rebuild the histogram in a few seconds, then count in from its left edge: a percentile is a place in the queue of days.",
+      "visuals": ["Daily returns pile into the histogram, as a quick recap.", "A cut line sweeps in from the left; a counter shows the share of days behind it: 10%, 5%, 1%."],
+      "motion": [], "onScreen": ["10%", "5%", "1%"],
+      "establishes": ["A percentile says what share of days were worse than this."],
+      "composition": "The histogram unboxed on the page.", "thumb": 0.7
+    },
+    {
+      "id": "value-at-risk", "title": "The cut line at one percent", "short": "Value at risk",
+      "start": 190, "end": 330, "category": "formula", "chapter": "mechanism", "hero": true,
+      "camera": { "shot": "Home frame: the histogram at the left, the value at risk card at the right; then a zoom into the tail", "angle": "Flat, straight on", "move": "Pushes into the left tail", "transition": "The formula card slides in" },
+      "narration": [],
+      "purpose": "The one formula: value at risk is the return at the 1% cut line. The 1% is a sliver, about 25 days in 2,500, and gets its own zoom.",
+      "visuals": ["The cut line stops at the worst 1%; the days beyond it are hatched terracotta.", "The view zooms into the sliver: about 25 single days.", "The card assembles: one day, 99%, −2.3%."],
+      "motion": [], "onScreen": ["VALUE AT RISK", "1 DAY · 99%", "−2.3%", "25 OF 2,500 DAYS"],
+      "keep": ["The 1% tail is drawn to scale: a sliver", "Cut line at −2.3% a day for 15.8% yearly volatility"],
+      "establishes": ["On 99 days in 100 the loss is smaller than this number."],
+      "composition": "Chart left, card right; then the tail fills the page.", "thumb": 0.7
+    },
+    {
+      "id": "monte-carlo", "title": "Thousands of tomorrows", "short": "Monte Carlo",
+      "start": 330, "end": 480, "category": "mechanism", "chapter": "mechanism", "hero": true,
+      "camera": { "shot": "Full page: simulated paths fanning out from today and raining into the histogram", "angle": "Flat, straight on", "move": "Holds", "transition": "Pulls back from the tail; no hard cut" },
+      "narration": [],
+      "purpose": "The bank has no histogram of tomorrow, so it makes one: simulate thousands of futures and read the cut line off them.",
+      "visuals": ["From today's point, thin indigo paths are drawn one by one, then by the thousand.", "Each path's end drops into a bin; a histogram of futures builds.", "The cut line is read off it."],
+      "motion": [], "onScreen": ["TODAY", "10,000 FUTURES", "1%"],
+      "establishes": ["A simulation turns a model into a histogram you can cut."],
+      "composition": "Paths from the left, their histogram at the right edge.", "thumb": 0.7
+    },
+    {
+      "id": "the-cone", "title": "Risk grows with the root of time", "short": "The cone",
+      "start": 480, "end": 570, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: the cone of paths, one path traced in ink", "angle": "Flat, straight on", "move": "Holds", "transition": "The paths settle into a cone outline" },
+      "narration": [],
+      "purpose": "The paths fan into a cone that widens with the square root of time. On one path, name maximum drawdown: a fund reports its worst past drop; the bank forecasts tomorrow's cut line.",
+      "visuals": ["The cone's edges: four times the days, twice the width.", "One path in ink; its deepest peak-to-trough drop is bracketed."],
+      "motion": [], "onScreen": ["√TIME", "MAXIMUM DRAWDOWN"],
+      "establishes": ["Risk does not grow in step with time; it grows with its square root."],
+      "composition": "The cone across the page, the bracket on one path.", "thumb": 0.7
+    },
+    {
+      "id": "ltcm-1998", "title": "Beyond any plausible lifetime", "short": "LTCM, 1998",
+      "start": 570, "end": 680, "category": "beat", "chapter": "twist",
+      "camera": { "shot": "Archive clipping laid on the page beside the cone", "angle": "Flat, straight on", "move": "Slow push in", "transition": "The clipping slides onto the sheet" },
+      "narration": [],
+      "purpose": "The break: a fund with two Nobel laureates and models that put the loss beyond any plausible lifetime loses about $4.6 billion in four months.",
+      "visuals": ["A duotone halftone clipping from 1998.", "The fund's value path walks out through the bottom of its own cone."],
+      "motion": [], "onScreen": ["[ 1998 · LTCM ]", "$4.6 BILLION", "FOUR MONTHS"],
+      "keep": ["About $4.6 billion in four months"],
+      "composition": "Clipping at the right, the cone and the escaping path at the left.", "thumb": 0.7
+    },
+    {
+      "id": "doorway-and-room", "title": "The doorway, not the room", "short": "Expected shortfall",
+      "start": 680, "end": 810, "category": "twist", "chapter": "twist", "hero": true,
+      "camera": { "shot": "Full page: the tail beyond the cut line, enlarged", "angle": "Flat, straight on", "move": "Pushes into the tail", "transition": "The clipping slides away; the view returns to the tail" },
+      "narration": [],
+      "purpose": "The twist: value at risk marks the doorway to disaster and says nothing about the room behind it. Expected shortfall is the room's average depth, and fat tails make it far deeper than the bell says.",
+      "visuals": ["The cut line as a door frame; the hatched tail stretches left behind it.", "Under the bell, the average loss beyond the line is −2.7%.", "With real fat tails the room runs much further: about −4.8%."],
+      "motion": [], "onScreen": ["VALUE AT RISK −2.3%", "EXPECTED SHORTFALL", "BELL −2.7%", "FAT TAILS −4.8%"],
+      "keep": ["Bell: −2.7% beyond the line", "−4.8% is what fat tails do to it, and the frame says so"],
+      "establishes": ["Two funds with the same value at risk can hide very different disasters."],
+      "composition": "The tail fills the page, the door frame at its right edge.", "thumb": 0.7
+    },
+    {
+      "id": "fact-sheet-complete", "title": "The sheet, complete", "short": "Fact sheet",
+      "start": 810, "end": 900, "category": "close", "chapter": "close",
+      "camera": { "shot": "The fund fact sheet laid on the page", "angle": "Flat, straight on", "move": "Holds", "transition": "The sheet slides onto the page" },
+      "narration": [],
+      "purpose": "Stamp the last two rows with their blind spot. Every number on the sheet can now be read, with what each one hides. Then the closing lines.",
+      "visuals": ["The fact sheet with four rows filled.", "MAXIMUM DRAWDOWN −34.2% and VALUE AT RISK −2.3% are stamped in; the sheet is full."],
+      "motion": [], "onScreen": ["MAXIMUM DRAWDOWN −34.2%", "VALUE AT RISK (1 DAY, 99%) −2.3%"],
+      "keep": ["Maximum drawdown −34.2%", "Value at risk −2.3%", "Blind spot: neither says how bad the worst case is"],
+      "composition": "The complete fact sheet as a slip, centred.",
+      "link": "Closes the video and the first act.", "thumb": 0.6
+    }
+  ]
+}

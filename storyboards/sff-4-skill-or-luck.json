@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "id": "sff-4-skill-or-luck",
+  "title": "How Many Years Prove a Trader Isn't Just Lucky?",
+  "kicker": "Outline · 15 minutes · the Sharpe ratio, its error band, and the survivors",
+  "lede": "The Sharpe ratio is signal over noise, and every measured Sharpe has an error band that narrows only with the square root of the years. A Sharpe of 0.5 needs about 16 years to stand clear of zero. And among thousands of managers, some streaks are luck alone.",
+  "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 4). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
+  "duration": 900,
+  "legend": [
+    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
+    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
+    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
+    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+  ],
+  "categories": {
+    "hook": { "label": "Hook", "color": "#171715" },
+    "mechanism": { "label": "Mechanism", "color": "#25345E" },
+    "beat": { "label": "Story beat", "color": "#8A8577" },
+    "twist": { "label": "Twist", "color": "#C84B31" },
+    "formula": { "label": "Formula", "color": "#4E826E" },
+    "close": { "label": "Close", "color": "#8A8577" }
+  },
+  "chapters": [
+    { "id": "hook", "name": "Hook", "title": "Fifteen years in a row" },
+    { "id": "mechanism", "name": "Mechanism", "title": "Signal, noise and the band" },
+    { "id": "twist", "name": "Twist", "title": "Only the survivors are visible" },
+    { "id": "close", "name": "Close", "title": "The fact sheet: Sharpe ratio" }
+  ],
+  "entities": [
+    { "id": "sharpe-estimate", "name": "The Sharpe estimate", "means": "a measured Sharpe of 0.5 drawn as a line across the years" },
+    { "id": "error-band", "name": "The error band", "means": "an indigo band of ±2 / √years (about 95%) round the estimate, narrowing as years are added" },
+    { "id": "managers", "name": "The crowd of managers", "means": "1,024 dots that halve each step until one is left" },
+    { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
+    { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's tearsheet; this episode stamps the Sharpe ratio and the length of the track record" }
+  ],
+  "brief": {
+    "topic": "Skill or luck? The Sharpe ratio as signal over noise; every measured Sharpe has an error band that narrows only with the square root of the years; with thousands of managers some long streaks are luck, and only the survivors are visible.",
+    "objective": "The viewer can read a Sharpe ratio as signal over noise, say why a few good years prove almost nothing, use the 16-year rule of thumb for a Sharpe of 0.5, and explain survivorship.",
+    "minutes": 15,
+    "language": "English",
+    "hook": { "mode": "supplied", "text": "Bill Miller's fund beat the S&P 500 fifteen years in a row, 1991 to 2005. Then it lost more than half its value in 2008. Was the streak skill?" },
+    "notes": [
+      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a real event, never a definition; every sentence has its picture and reads with the sound off; education, not advice.",
+      "MECHANISM: the Sharpe ratio as signal over noise → every measured Sharpe has an error band → the band narrows only with the square root of the years. A Sharpe of 0.5 needs about 16 years to stand two error bands above zero.",
+      "TWIST: with thousands of managers, some will have long streaks by luck alone, and only the survivors are visible.",
+      "FORMULA: Sharpe ratio, with its error band (one error width is about 1 / √years; the drawn band is two).",
+      "NAMED IN PASSING: regression to the mean, as the closing line on what tends to follow a streak.",
+      "MID-VIDEO BEAT: the letter trick, a thought experiment presented as one. 1,024 people get a stock prediction; half are told up, half down. After ten weeks one person has seen ten correct calls in a row.",
+      "FRAME: the narrowing band around Sharpe = 0.5 on the page; the 1,024 managers thinning to one as a slip. The band is labelled ±2 / √years (about 95%), the axis starts at year 1, and a dashed SHARPE = 0 line shows what the band clears at year 16. The funnel halves each step, 1,024 → 512 → … → 1 in ten steps, in flat colour.",
+      "FACT SHEET STAMP: Sharpe ratio 0.54 and length of track record. Blind spot: three good years prove almost nothing.",
+      "LOOK: flat financial print on graph paper; indigo for the band, sage for the measured record, terracotta for the fall.",
+      "TITLES TO TEST: \"How Many Years Prove a Trader Isn't Just Lucky?\" · \"Skill or Luck?\"."
+    ],
+    "facts": [
+      { "statement": "Bill Miller's Legg Mason Value Trust beat the S&P 500 in fifteen consecutive calendar years, 1991 to 2005, and lost more than half its value in 2008.", "source": "To verify before scripting", "status": "supplied" }
+    ],
+    "leaveOut": [
+      "Formal hypothesis tests beyond skill-or-luck",
+      "p-values and t-statistics by name",
+      "Anything that reads as a recommendation for or against a fund"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hook-bill-miller", "title": "Fifteen years in a row", "short": "The streak",
+      "start": 0, "end": 70, "category": "hook", "chapter": "hook", "hero": true,
+      "camera": { "shot": "Full page: fifteen yearly bars above the index, then the fall", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the bars" },
+      "narration": [],
+      "purpose": "Open on the puzzle: fifteen winning years, then more than half gone. Skill or luck?",
+      "visuals": ["Fifteen sage bars, 1991 to 2005, each above the index line.", "2008: one terracotta-hatched bar far below it."],
+      "motion": [], "onScreen": ["[ 15 YEARS · THEN 2008 ]", "1991", "2005"],
+      "keep": ["Fifteen years in a row, 1991 to 2005", "Lost more than half its value in 2008"],
+      "composition": "The row of bars across the page, the fall at the right.",
+      "link": "How long does a record have to be before it means anything?", "thumb": 0.8
+    },
+    {
+      "id": "signal-over-noise", "title": "Signal over noise", "short": "Signal / noise",
+      "start": 70, "end": 210, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: a return path with its average lifted out of its wobble", "angle": "Flat, straight on", "move": "Holds", "transition": "The bars fold into a return path" },
+      "narration": [],
+      "purpose": "A record is a small steady push (the extra return) inside a large wobble (volatility). The ratio of the two is what matters.",
+      "visuals": ["A jagged return path.", "Its average extra return is lifted out as an indigo arrow; its wobble as a sage band.", "The arrow is set over the band as a fraction."],
+      "motion": [], "onScreen": ["EXTRA RETURN", "VOLATILITY", "SIGNAL / NOISE"],
+      "establishes": ["The same return is more convincing when the wobble is small."],
+      "composition": "The path on the page, arrow and band beside it.", "thumb": 0.7
+    },
+    {
+      "id": "sharpe-formula", "title": "The Sharpe ratio", "short": "The formula",
+      "start": 210, "end": 330, "category": "formula", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: the path at the left, the formula card at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The formula card slides in" },
+      "narration": [],
+      "purpose": "Build the one formula from the picture: extra return over volatility, with its error width of about 1 / √years.",
+      "visuals": ["The formula card assembles: the arrow over the band.", "A second line adds the error width, 1 / √years."],
+      "motion": [], "onScreen": ["SHARPE", "± 1 / √YEARS"],
+      "keep": ["One error width is about 1 / √years; the drawn band is two"],
+      "composition": "Chart left, formula card right.", "thumb": 0.7
+    },
+    {
+      "id": "error-band", "title": "The band that narrows too slowly", "short": "The error band",
+      "start": 330, "end": 480, "category": "mechanism", "chapter": "mechanism", "hero": true,
+      "camera": { "shot": "Full page: Sharpe = 0.5 with its band across the years", "angle": "Flat, straight on", "move": "Holds", "transition": "The slips slide away; no hard cut" },
+      "narration": [],
+      "purpose": "The episode's main picture: the band round a Sharpe of 0.5 narrows with the square root of the years and clears zero only at year 16.",
+      "visuals": ["A line at SHARPE = 0.5; a dashed line at SHARPE = 0.", "The indigo band starts wide at year 1 and narrows year by year.", "At year 16 its lower edge lifts off the dashed line."],
+      "motion": [], "onScreen": ["SHARPE = 0.5", "SHARPE = 0", "± 2 / √YEARS", "YEAR 16"],
+      "keep": ["Band labelled ±2 / √years (about 95%)", "The axis starts at year 1", "The band clears zero at year 16"],
+      "establishes": ["Four times the years only halves the doubt."],
+      "composition": "The chart takes the whole page.", "thumb": 0.8
+    },
+    {
+      "id": "letter-trick", "title": "Ten correct calls in a row", "short": "The letter trick",
+      "start": 480, "end": 590, "category": "beat", "chapter": "twist",
+      "camera": { "shot": "Home frame: the funnel of 1,024 as a slip", "angle": "Flat, straight on", "move": "Holds", "transition": "The funnel slip slides in" },
+      "narration": [],
+      "purpose": "A thought experiment, said to be one: send 1,024 people a prediction, half up, half down; keep only those who got the right call. After ten weeks one person has seen ten in a row.",
+      "visuals": ["1,024 dots; each week half are told UP and half DOWN.", "The wrong half greys out: 512, 256, … 1."],
+      "motion": [], "onScreen": ["1,024", "512", "256", "…", "1"],
+      "keep": ["Halves each step, 1,024 → 1 in ten steps", "Presented as a thought experiment"],
+      "composition": "The funnel on a slip at the right.", "thumb": 0.8
+    },
+    {
+      "id": "survivors", "title": "Only the survivors are visible", "short": "Survivors",
+      "start": 590, "end": 740, "category": "twist", "chapter": "twist", "hero": true,
+      "camera": { "shot": "Full page: a crowd of managers thinning year by year", "angle": "Flat, straight on", "move": "Holds", "transition": "The funnel grows to fill the page" },
+      "narration": [],
+      "purpose": "The twist: with thousands of managers and no skill at all, a few long streaks are certain, and those few are the ones we hear about.",
+      "visuals": ["Thousands of manager dots, each flipping a coin a year.", "Losers fade; a few stars remain, circled.", "The faded ones are still on the page, in warm grey."],
+      "motion": [], "onScreen": ["LUCK ALONE", "THE STARS"],
+      "establishes": ["A streak in a big crowd is expected, not evidence."],
+      "composition": "The crowd across the page, the survivors at the right.", "thumb": 0.7
+    },
+    {
+      "id": "after-the-streak", "title": "What follows a streak", "short": "After the streak",
+      "start": 740, "end": 810, "category": "close", "chapter": "twist",
+      "camera": { "shot": "Home frame: Miller's bars again with the band over them", "angle": "Flat, straight on", "move": "Holds", "transition": "The crowd folds back into the fifteen bars" },
+      "narration": [],
+      "purpose": "Back to the hook with the band laid over the record, and one closing line naming regression to the mean.",
+      "visuals": ["The fifteen bars with the error band drawn over them.", "The years after drift back towards the index line."],
+      "motion": [], "onScreen": ["REGRESSION TO THE MEAN"],
+      "composition": "The opening picture, now with the band.", "thumb": 0.6
+    },
+    {
+      "id": "fact-sheet-sharpe", "title": "Sharpe ratio, stamped", "short": "Fact sheet",
+      "start": 810, "end": 900, "category": "close", "chapter": "close",
+      "camera": { "shot": "The fund fact sheet laid on the page", "angle": "Flat, straight on", "move": "Holds", "transition": "The sheet slides onto the page" },
+      "narration": [],
+      "purpose": "Stamp the Sharpe ratio and the track record's length with their blind spot, then the closing lines.",
+      "visuals": ["The fact sheet with three rows filled.", "SHARPE 0.54 and the track record's length are stamped in."],
+      "motion": [], "onScreen": ["SHARPE 0.54", "TRACK RECORD", "THREE GOOD YEARS PROVE ALMOST NOTHING"],
+      "keep": ["Sharpe 0.54", "Blind spot: three good years prove almost nothing"],
+      "composition": "The fact sheet as a slip, centred.",
+      "link": "Closes the video; the playlist carries on.", "thumb": 0.5
+    }
+  ]
+}

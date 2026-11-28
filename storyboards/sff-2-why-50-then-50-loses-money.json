@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "id": "sff-2-why-50-then-50-loses-money",
+  "title": "Why +50% Then −50% Loses Money",
+  "kicker": "Outline · 15 minutes · returns multiply, and swings eat growth",
+  "lede": "A coin game wins 5% a flip on average and ruins almost everyone who plays it. Returns multiply, they do not add, so the typical path falls behind the average. Logs turn the multiplying into adding, and show how much growth a swing costs.",
+  "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 2). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
+  "duration": 900,
+  "legend": [
+    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
+    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
+    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
+    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+  ],
+  "categories": {
+    "hook": { "label": "Hook", "color": "#171715" },
+    "mechanism": { "label": "Mechanism", "color": "#25345E" },
+    "beat": { "label": "Story beat", "color": "#8A8577" },
+    "twist": { "label": "Twist", "color": "#C84B31" },
+    "formula": { "label": "Formula", "color": "#4E826E" },
+    "close": { "label": "Close", "color": "#8A8577" }
+  },
+  "chapters": [
+    { "id": "hook", "name": "Hook", "title": "The winning coin game" },
+    { "id": "mechanism", "name": "Mechanism", "title": "Returns multiply" },
+    { "id": "twist", "name": "Twist", "title": "Volatility drag" },
+    { "id": "close", "name": "Close", "title": "The fact sheet: compound return" }
+  ],
+  "entities": [
+    { "id": "coin", "name": "The coin", "means": "heads, your money grows 50%; tails, it shrinks 40%" },
+    { "id": "ledger", "name": "The multiplication ledger", "means": "right-aligned ledger columns with a sum rule: 1.00, ×1.50, ×0.60, 0.90" },
+    { "id": "paths", "name": "The fan of paths", "means": "a thousand wealth paths from 1.00, with the average (indigo) and the typical path (sage)" },
+    { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
+    { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's tearsheet; this episode stamps compound return beside average return" }
+  ],
+  "brief": {
+    "topic": "Why +50% then −50% loses money: returns multiply, they do not add, so the typical path falls behind the average; logs turn multiplying into adding; the more a return swings, the more growth it loses (volatility drag).",
+    "objective": "The viewer can explain why an average return overstates what money actually does, read a path on a log scale, and estimate growth as average return minus half the variance.",
+    "minutes": 15,
+    "language": "English",
+    "hook": { "mode": "supplied", "text": "A coin game. Heads, your money grows 50%; tails, it shrinks 40%. The average result of each flip is a 5% gain, yet almost everyone who keeps playing ends near zero." },
+    "notes": [
+      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a puzzle, never a definition; every sentence has its picture and reads with the sound off; education, not advice.",
+      "MECHANISM: returns multiply, they do not add → the typical path falls behind the average → logs turn multiplying into adding.",
+      "TWIST: the more a return swings, the more growth it loses: volatility drag.",
+      "FORMULA: growth rate ≈ average return − variance / 2. Decimals on screen (0.20² / 2 = 0.02 = 2%), because whole percentages give nonsense here.",
+      "NAMED IN PASSING: the lognormal shape of prices; geometric mean as the name for the typical growth rate.",
+      "SECOND BEAT: a fund gains 100% and then loses 50%. Its average return is +25% a year and the money is exactly where it started.",
+      "FRAME: the fan of paths with the average and the typical path on the page; the multiplication ledger (1.00, ×1.50, ×0.60, 0.90) and the formula card as slips. Wealth starts at 1.00 and can never go below zero: on a linear axis the typical path flattens against 0, and the axis then switches to a log scale. The formula card first works the game's own numbers, 0.05 − 0.45² / 2 ≈ −0.05 (exact 5.1% a flip); the 0.20² / 2 = 2% example comes later.",
+      "FACT SHEET STAMP: compound return 8.2% beside average return 9.4%. Blind spot: the average is the one that gets advertised.",
+      "WATCH OUT: many tiny channels have made \"your average return is a lie\" videos with no views. The title and hook must not sound like theirs.",
+      "LOOK: flat financial print on graph paper; indigo for the average, sage for the typical path, terracotta hatching for loss.",
+      "TITLES TO TEST: \"Why +50% Then −50% Loses Money\" · \"The Winning Bet That Makes Everyone Poor\"."
+    ],
+    "leaveOut": [
+      "The lognormal distribution beyond a name",
+      "Bet sizing (episode 7)",
+      "Formal hypothesis tests, time series models, anything that reads as a trading recommendation"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hook-coin-game", "title": "The winning game that ruins you", "short": "The coin game",
+      "start": 0, "end": 70, "category": "hook", "chapter": "hook", "hero": true,
+      "camera": { "shot": "Full page: the coin and a single wealth path", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the coin" },
+      "narration": [],
+      "purpose": "Open on the puzzle: each flip gains 5% on average, yet nearly every player ends near zero.",
+      "visuals": ["A coin with its two outcomes written beside it.", "One player's wealth path flip by flip, sinking toward zero."],
+      "motion": [], "onScreen": ["HEADS +50%", "TAILS −40%", "AVERAGE +5% A FLIP"],
+      "keep": ["Heads +50%, tails −40%", "The average of each flip is +5%"],
+      "composition": "Coin at the left, the path across the page.",
+      "link": "How can a winning bet lose?", "thumb": 0.7
+    },
+    {
+      "id": "fund-round-trip", "title": "+100%, then −50%", "short": "The round trip",
+      "start": 70, "end": 150, "category": "beat", "chapter": "hook",
+      "camera": { "shot": "Home frame: two bars of a fund's years, a ledger slip at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The ledger slip slides in" },
+      "narration": [],
+      "purpose": "The same puzzle in a fund's clothes: an average return of +25% a year and not a cent gained.",
+      "visuals": ["A fund doubles in year one and halves in year two.", "The ledger averages +100% and −50% to +25%; the money line ends where it began."],
+      "motion": [], "onScreen": ["+100%", "−50%", "AVERAGE +25%", "1.00 → 1.00"],
+      "keep": ["Average return +25% a year; the money is exactly where it started"],
+      "composition": "The two years on the page, the ledger slip at the right.", "thumb": 0.7
+    },
+    {
+      "id": "multiplication-ladder", "title": "Returns multiply", "short": "The ladder",
+      "start": 150, "end": 300, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: the multiplication ledger large", "angle": "Flat, straight on", "move": "Holds", "transition": "The ledger slides to the centre" },
+      "narration": [],
+      "purpose": "Returns multiply, they do not add: one win and one loss of the coin game leave 0.90.",
+      "visuals": ["A ledger ladder: 1.00, ×1.50, ×0.60, 0.90.", "The adding version (+50, −40 = +10) is struck through beside it."],
+      "motion": [], "onScreen": ["1.00", "× 1.50", "× 0.60", "0.90"],
+      "keep": ["1.00 × 1.50 × 0.60 = 0.90"],
+      "establishes": ["A gain and a loss do not cancel; they multiply."],
+      "composition": "The ledger as the one object on the page.", "thumb": 0.8
+    },
+    {
+      "id": "thousand-paths", "title": "A thousand players", "short": "A thousand paths",
+      "start": 300, "end": 450, "category": "mechanism", "chapter": "mechanism", "hero": true,
+      "camera": { "shot": "Full page: the fan of a thousand paths", "angle": "Flat, straight on", "move": "Holds", "transition": "The ledger slides back to a slip; the paths draw" },
+      "narration": [],
+      "purpose": "The episode's main picture: a few winners drag the average up while the typical path sinks.",
+      "visuals": ["A thousand wealth paths start at 1.00.", "The indigo average climbs, carried by a handful of paths.", "The sage typical path sinks; most paths crowd the floor."],
+      "motion": [], "onScreen": ["AVERAGE", "TYPICAL PLAYER", "1.00"],
+      "keep": ["Wealth starts at 1.00 and can never go below zero"],
+      "establishes": ["The average is real but almost nobody gets it."],
+      "composition": "The fan across the whole page.", "thumb": 0.8
+    },
+    {
+      "id": "log-scale", "title": "Logs turn multiplying into adding", "short": "The log scale",
+      "start": 450, "end": 570, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Full page: the same fan as its axis changes", "angle": "Flat, straight on", "move": "Holds", "transition": "The vertical axis re-rules itself; no cut" },
+      "narration": [],
+      "purpose": "On a linear axis the typical path flattens against 0. Switch the axis to a log scale: multiplying becomes straight-line adding, and the typical path is a straight slope down. Name the geometric mean and the lognormal shape in passing.",
+      "visuals": ["The linear axis: the typical path flat against zero.", "The axis ticks slide to 0.01, 0.1, 1, 10, 100.", "The typical path straightens into a line."],
+      "motion": [], "onScreen": ["LOG SCALE", "×10", "÷10"],
+      "establishes": ["On a log scale, equal steps mean equal multiplications."],
+      "composition": "The chart takes the whole page.", "thumb": 0.7
+    },
+    {
+      "id": "volatility-drag", "title": "The bigger the swing, the bigger the loss", "short": "Volatility drag",
+      "start": 570, "end": 690, "category": "twist", "chapter": "twist", "hero": true,
+      "camera": { "shot": "Home frame: two games with the same average side by side", "angle": "Flat, straight on", "move": "Holds", "transition": "A second path draws beside the first" },
+      "narration": [],
+      "purpose": "The twist: keep the average the same, widen the swing, and growth falls. The gap is volatility drag.",
+      "visuals": ["A calm game and a wild game with one average.", "The gap between the average and the typical path, hatched in terracotta, widens with the swing."],
+      "motion": [], "onScreen": ["SAME AVERAGE", "VOLATILITY DRAG"],
+      "establishes": ["Swing itself costs growth."],
+      "composition": "The two games on the page; the gap is the subject.", "thumb": 0.7
+    },
+    {
+      "id": "growth-formula", "title": "Average minus half the variance", "short": "The formula",
+      "start": 690, "end": 820, "category": "formula", "chapter": "twist",
+      "camera": { "shot": "Home frame: the paths at the left, the formula card at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The formula card slides in" },
+      "narration": [],
+      "purpose": "Build the one formula from the picture and work the coin game's own numbers first, then a market-sized example.",
+      "visuals": ["The formula card assembles: growth ≈ average − variance / 2.", "The game: 0.05 − 0.45² / 2 ≈ −0.05.", "Later: 0.20² / 2 = 0.02 = 2%."],
+      "motion": [], "onScreen": ["GROWTH ≈ AVERAGE − VARIANCE / 2", "0.05 − 0.45² / 2 ≈ −0.05", "0.20² / 2 = 0.02"],
+      "keep": ["Decimals on screen, not whole percentages", "The game loses about 5% a flip (exact 5.1%)"],
+      "composition": "Chart left, formula card and ledger right.", "thumb": 0.7
+    },
+    {
+      "id": "fact-sheet-compound", "title": "Compound return, stamped", "short": "Fact sheet",
+      "start": 820, "end": 900, "category": "close", "chapter": "close",
+      "camera": { "shot": "The fund fact sheet laid on the page", "angle": "Flat, straight on", "move": "Holds", "transition": "The sheet slides onto the page" },
+      "narration": [],
+      "purpose": "Stamp compound return beside average return with its blind spot, then the closing lines.",
+      "visuals": ["The fact sheet with volatility already on it.", "COMPOUND RETURN 8.2% is stamped beside AVERAGE RETURN 9.4%."],
+      "motion": [], "onScreen": ["AVERAGE RETURN 9.4%", "COMPOUND RETURN 8.2%"],
+      "keep": ["Average 9.4% against compound 8.2%", "Blind spot: the average is the one that gets advertised"],
+      "composition": "The fact sheet as a slip, centred.",
+      "link": "Closes the video; the playlist carries on.", "thumb": 0.5
+    }
+  ]
+}

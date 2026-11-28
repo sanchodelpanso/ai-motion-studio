@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "id": "sff-8-when-stocks-go-nowhere",
+  "title": "How Quants Make Money When Stocks Go Nowhere (Until 2007)",
+  "kicker": "Outline · gated · 15 minutes · pairs, the leash, and a tie that drifts",
+  "lede": "Two similar stocks drift apart and snap back, and the spread between them can be traded: they are tied by a leash, which is not the same as moving together. But the tie drifts, so the estimate has to be updated at every price. In August 2007 the leash broke for everyone at once.",
+  "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 8). GATED: decided after episodes 1–3 are out, from their retention and comments. Three options then: this episode as written; pairs trading only, with a full Kalman episode opening a second season; or a broader finale, \"Why Every Financial Model Breaks in a Crash\". Beats only: no narration yet, and the times are a first split of the target length.",
+  "duration": 900,
+  "legend": [
+    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
+    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
+    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
+    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+  ],
+  "categories": {
+    "hook": { "label": "Hook", "color": "#171715" },
+    "mechanism": { "label": "Mechanism", "color": "#25345E" },
+    "beat": { "label": "Story beat", "color": "#8A8577" },
+    "twist": { "label": "Twist", "color": "#C84B31" },
+    "formula": { "label": "Formula", "color": "#4E826E" },
+    "close": { "label": "Close", "color": "#8A8577" }
+  },
+  "chapters": [
+    { "id": "hook", "name": "Hook", "title": "August 2007" },
+    { "id": "mechanism", "name": "Mechanism", "title": "The pair and the leash" },
+    { "id": "twist", "name": "Twist", "title": "The tie drifts" },
+    { "id": "close", "name": "Close", "title": "The leash breaks" }
+  ],
+  "entities": [
+    { "id": "pair", "name": "The pair", "means": "two similar stocks, A in indigo and B in ink, whose prices wander but stay near each other" },
+    { "id": "leash", "name": "The leash", "means": "the tie between the two prices (the drunk and the dog): it lets them wander but pulls them back together" },
+    { "id": "spread", "name": "The spread", "means": "A minus B on its own chart, swinging round its mean between ±2σ bands" },
+    { "id": "kalman-bands", "name": "The uncertainty bands", "means": "two vertical bands on the chart, yesterday's prediction and today's noisy price, that snap into one narrower band round the drifting ratio" },
+    { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" }
+  ],
+  "brief": {
+    "topic": "How quants make money when stocks go nowhere: two similar stocks drift apart and snap back; trade the spread; cointegration (tied by a leash) is not correlation; sigma bands say when to enter and leave. The tie drifts, so the estimate is updated at every price: a Kalman filter in one dimension, shown as a picture.",
+    "objective": "The viewer can explain a pairs trade, tell cointegration from correlation, read a spread in sigmas, and say in a sentence how an estimate is updated by blending a prediction with a noisy measurement.",
+    "minutes": 15,
+    "language": "English",
+    "buildsOn": ["sff-1-is-the-stock-market-random", "sff-6-the-90-percent-signal"],
+    "hook": { "mode": "supplied", "text": "August 2007. For three days the most carefully market-neutral funds lost heavily at the same time while the index barely moved. Goldman's finance chief spoke of 25-standard-deviation moves, several days in a row." },
+    "notes": [
+      "GATED: narrowest audience and highest level of the eight. Decided after episodes 1–3 are out. Options: as written; pairs trading only, with Kalman opening a second season; or a broader finale, \"Why Every Financial Model Breaks in a Crash\".",
+      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a real event, never a definition; every sentence has its picture and reads with the sound off; education, not advice. What is needed from earlier episodes (sigma, updating a belief) is re-explained in a few seconds.",
+      "MECHANISM: two similar stocks drift apart and snap back → trade the spread → cointegration (tied by a leash) is not the same as correlation → sigma bands say when to enter and leave.",
+      "TWIST: the tie between the two drifts. The estimate has to be updated at every price by blending prediction and measurement, trusting whichever is less uncertain. A Kalman filter in one dimension, shown in about three minutes as two vertical uncertainty bands on the chart (yesterday's prediction and today's noisy price) snapping into one narrower band around the drifting ratio.",
+      "FORMULA: the spread's distance from its mean in sigmas. The Kalman update appears as a picture, not a second formula.",
+      "SECOND STORY: Morgan Stanley, mid-1980s: the small group that built one of the first statistical arbitrage desks on pairs that drift apart and snap back.",
+      "FRAME: the pair with its leash on the page; the spread between ±2σ bands as a slip, with the Kalman bands drawn on the chart. Each label appears once, and August 2007 has the same sign in both charts.",
+      "CALLBACKS: the hook mirrors episode 1's crash (a many-sigma move); the uncertainty bands reuse episode 6's idea of updating a belief.",
+      "NO FACT SHEET: episodes 6–8 do not add to it.",
+      "LOOK: flat financial print on graph paper; indigo for stock A and the estimate, ink for stock B, sage for the spread, terracotta hatching for the break.",
+      "TITLE: \"How Quants Make Money When Stocks Go Nowhere (Until 2007)\"."
+    ],
+    "facts": [
+      { "statement": "In the week of 6 August 2007 many market-neutral quantitative equity funds suffered large simultaneous losses over about three days while broad indices moved little.", "source": "To verify before scripting (Khandani and Lo, \"What Happened to the Quants in August 2007?\")", "status": "supplied" },
+      { "statement": "Goldman Sachs's chief financial officer David Viniar said in August 2007 that the firm was seeing 25-standard-deviation moves several days in a row.", "source": "To verify before scripting (Financial Times, August 2007)", "status": "supplied" },
+      { "statement": "A small group at Morgan Stanley in the mid-1980s, led by Nunzio Tartaglia, built one of the first statistical arbitrage desks on pairs trading.", "source": "To verify before scripting", "status": "supplied" }
+    ],
+    "leaveOut": [
+      "Multi-dimensional Kalman filters and matrices",
+      "Formal cointegration tests",
+      "Stochastic calculus and time series models",
+      "Anything that reads as a trading recommendation"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hook-august-2007", "title": "Three days in August", "short": "August 2007",
+      "start": 0, "end": 70, "category": "hook", "chapter": "hook", "hero": true,
+      "camera": { "shot": "Full page: a flat index line above, a fund's value line below", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the two lines" },
+      "narration": [],
+      "purpose": "Open on the puzzle: funds built to be immune to the market lost heavily while the market barely moved.",
+      "visuals": ["The index line runs almost flat through the week.", "Under it, a market-neutral fund's line falls for three days, hatched terracotta.", "A typeset tag carries the quote's number."],
+      "motion": [], "onScreen": ["[ AUG 2007 · 25σ ]", "THE INDEX", "MARKET-NEUTRAL FUND"],
+      "keep": ["Three days", "25-standard-deviation moves, several days in a row"],
+      "composition": "Two rows: the calm index above, the falling fund below.",
+      "link": "What were these funds doing, if not betting on the market?", "thumb": 0.8
+    },
+    {
+      "id": "the-pair", "title": "Two stocks that go nowhere together", "short": "The pair",
+      "start": 70, "end": 200, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Full page: the two price paths", "angle": "Flat, straight on", "move": "Holds", "transition": "The two rows merge into one chart" },
+      "narration": [],
+      "purpose": "Two similar stocks wander apart and snap back. Buy the cheap one, sell the dear one, and wait: the bet is on the gap, not on the market.",
+      "visuals": ["Stock A and stock B wander side by side.", "They drift apart; the gap is bracketed; they close again.", "Markers: buy the lower, sell the upper, undo both when the gap closes."],
+      "motion": [], "onScreen": ["STOCK A", "STOCK B", "THE GAP"],
+      "establishes": ["A pairs trade earns from the gap closing, whichever way the market goes."],
+      "composition": "The two paths across the page.", "thumb": 0.6
+    },
+    {
+      "id": "the-leash", "title": "Tied by a leash", "short": "The leash",
+      "start": 200, "end": 330, "category": "mechanism", "chapter": "mechanism", "hero": true,
+      "camera": { "shot": "Full page: the pair with its leash drawn between them", "angle": "Flat, straight on", "move": "Holds", "transition": "The gap bracket becomes a leash" },
+      "narration": [],
+      "purpose": "The episode's main picture: cointegration is a leash (the drunk and the dog). Each wanders, but the distance between them stays bounded. Correlation is not that: two paths can step together every day and still drift apart for good.",
+      "visuals": ["A leash line links A and B at each day; it stretches and slackens but never runs out.", "Beside it, a second pair: in step day by day, yet drifting apart with no leash."],
+      "motion": [], "onScreen": ["COINTEGRATED: A LEASH", "CORRELATED: IN STEP, NO LEASH"],
+      "keep": ["Each label appears once"],
+      "establishes": ["A spread is only worth trading if something pulls it back."],
+      "composition": "The leashed pair large; the unleashed pair small beside it.", "thumb": 0.7
+    },
+    {
+      "id": "sigma-bands", "title": "How far is far?", "short": "The spread in sigmas",
+      "start": 330, "end": 460, "category": "formula", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: the pair at the left, the spread chart and the formula card at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The spread slip slides in" },
+      "narration": [],
+      "purpose": "The one formula: the spread's distance from its mean, in sigmas. Bands at ±2σ say when to enter; the mean says when to leave.",
+      "visuals": ["A minus B drawn as its own line round a mean.", "Bands at ±2σ; entry marks where the line crosses out, exit marks at the mean.", "The formula card assembles: (spread − mean) / σ."],
+      "motion": [], "onScreen": ["SPREAD = A − B", "+2σ", "−2σ", "(SPREAD − MEAN) / σ"],
+      "establishes": ["A gap is judged against its own usual wobble."],
+      "composition": "Pair left, spread chart and formula card right.", "thumb": 0.7
+    },
+    {
+      "id": "morgan-stanley", "title": "The first desk", "short": "Morgan Stanley, 1980s",
+      "start": 460, "end": 550, "category": "beat", "chapter": "mechanism",
+      "camera": { "shot": "Archive clipping laid on the page", "angle": "Flat, straight on", "move": "Slow push in", "transition": "The clipping slides onto the sheet" },
+      "narration": [],
+      "purpose": "The second story: a small group in the mid-1980s builds one of the first statistical arbitrage desks on exactly this picture.",
+      "visuals": ["A duotone halftone from the 1980s on warmer stock.", "The spread chart beside it as a slip."],
+      "motion": [], "onScreen": ["[ MID-1980s ]", "STATISTICAL ARBITRAGE"],
+      "composition": "The clipping centred, the spread slip beside it.", "thumb": 0.5
+    },
+    {
+      "id": "drifting-tie", "title": "The tie drifts", "short": "Updating the estimate",
+      "start": 550, "end": 730, "category": "twist", "chapter": "twist", "hero": true,
+      "camera": { "shot": "Full page: the ratio between the pair drifting, with uncertainty bands at each new price", "angle": "Flat, straight on", "move": "Follows the newest price to the right", "transition": "The clipping slides away; the spread chart grows to the page" },
+      "narration": [],
+      "purpose": "The twist, in about three minutes: the leash's length is not fixed. At every price, blend yesterday's prediction with today's noisy measurement, trusting whichever is less uncertain. A Kalman filter in one dimension, as a picture.",
+      "visuals": ["The fixed mean line no longer fits: the spread sits above it for good.", "At a new day: a wide indigo band (yesterday's prediction) and a sage band (today's noisy price).", "They snap into one narrower band between them, nearer the narrower of the two.", "Day after day the estimate chases the drifting ratio and its band tightens."],
+      "motion": [], "onScreen": ["PREDICTION", "MEASUREMENT", "UPDATED ESTIMATE"],
+      "keep": ["Two vertical uncertainty bands snap into one narrower band", "The update is a picture, not a second formula", "About three minutes"],
+      "establishes": ["A good estimate leans towards whichever source is less uncertain."],
+      "composition": "The drifting line across the page, the bands at its newest point.", "thumb": 0.6
+    },
+    {
+      "id": "leash-breaks", "title": "The leash breaks for everyone", "short": "2007 again",
+      "start": 730, "end": 830, "category": "twist", "chapter": "close",
+      "camera": { "shot": "Home frame: the pair at the left, its spread at the right, both at August 2007", "angle": "Flat, straight on", "move": "Holds", "transition": "The chart runs forward to August 2007" },
+      "narration": [],
+      "purpose": "Back to the hook, now explained: many funds held the same pairs. When one sold, spreads moved against all of them at once, far outside the bands.",
+      "visuals": ["A − B jumps out through its band in both charts, the same way in each.", "The many-sigma mark from the hook lands on the spread chart."],
+      "motion": [], "onScreen": ["AUG 2007", "25σ"],
+      "keep": ["August 2007 has the same sign in both charts"],
+      "establishes": ["A model's sigmas describe ordinary days; the crowd's exit is not one."],
+      "composition": "Pair left, spread right, the break in both.", "thumb": 0.7
+    },
+    {
+      "id": "close", "title": "The same lesson as 1987", "short": "Close",
+      "start": 830, "end": 900, "category": "close", "chapter": "close",
+      "camera": { "shot": "Full page: the spread's histogram with one mark far off it", "angle": "Flat, straight on", "move": "Holds", "transition": "The spread folds into a histogram" },
+      "narration": [],
+      "purpose": "Close the loop on episode 1's crash, re-explained in a line: a bell fitted to ordinary days, and one day far off the table.",
+      "visuals": ["The spread's daily moves pile into a histogram under a bell.", "August 2007 stands alone, far outside it, in terracotta."],
+      "motion": [], "onScreen": ["ORDINARY DAYS", "AUGUST 2007"],
+      "composition": "The histogram small, the lone mark far to one side.",
+      "link": "Closes the video and the series.", "thumb": 0.7
+    }
+  ]
+}

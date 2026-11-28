@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "id": "sff-6-the-90-percent-signal",
+  "title": "Why a 90% Accurate Market Signal Is Usually Wrong",
+  "kicker": "Outline · 15 minutes · false alarms, base rates, and a belief that updates",
+  "lede": "An alarm catches 90% of crashes. Crashes are rare, so most of its alarms are false: on a grid of 1,000 months, 9 true alarms sit among 99 false ones. One alarm is weak, but evidence adds up, and a belief updated signal after signal moves a long way.",
+  "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 6, the first of Act 2; no fact sheet). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
+  "duration": 900,
+  "legend": [
+    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
+    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
+    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
+    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+  ],
+  "categories": {
+    "hook": { "label": "Hook", "color": "#171715" },
+    "mechanism": { "label": "Mechanism", "color": "#25345E" },
+    "beat": { "label": "Story beat", "color": "#8A8577" },
+    "twist": { "label": "Twist", "color": "#C84B31" },
+    "formula": { "label": "Formula", "color": "#4E826E" },
+    "close": { "label": "Close", "color": "#8A8577" }
+  },
+  "chapters": [
+    { "id": "hook", "name": "Hook", "title": "Nine of the last five recessions" },
+    { "id": "mechanism", "name": "Mechanism", "title": "A thousand months" },
+    { "id": "twist", "name": "Twist", "title": "Evidence adds up" },
+    { "id": "close", "name": "Close", "title": "Close" }
+  ],
+  "entities": [
+    { "id": "grid", "name": "The grid of months", "means": "exactly 1,000 dots (40 × 25) in time order: 10 crash months in terracotta, calm months in grey" },
+    { "id": "alarm", "name": "The alarm", "means": "an ink ring round a month's dot: a ring on grey is a false alarm, a ring on terracotta a true one" },
+    { "id": "belief-bar", "name": "The belief bar", "means": "one bar drawn to scale that moves with each signal: 1%, 8.3%, 45%" },
+    { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" }
+  ],
+  "brief": {
+    "topic": "Why a 90% accurate market signal is usually wrong: an alarm that catches 90% of crashes, crashes that are rare, and so mostly false alarms. The answer is read off a grid of 1,000 months before any formula appears. Then evidence adds up: a belief updated signal after signal.",
+    "objective": "The viewer can explain why a rare event makes an accurate alarm mostly wrong, read Bayes' rule off a grid, and update a belief with a second independent signal.",
+    "minutes": 15,
+    "language": "English",
+    "hook": {
+      "mode": "supplied",
+      "text": "Paul Samuelson's line from 1966: the stock market has predicted nine of the last five recessions.",
+      "alternatives": ["The inverted yield curve, long called the most reliable recession signal, and what followed its 2022 signal."]
+    },
+    "notes": [
+      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a real event, never a definition; every sentence has its picture and reads with the sound off; education, not advice.",
+      "MECHANISM: an alarm that catches 90% of crashes → crashes are rare, so most alarms are false → the answer is read off a grid of 1,000 months before any formula appears.",
+      "TWIST: one alarm is weak, but evidence adds up. A belief updated signal after signal moves a long way. The second signal is a different, independent indicator (an inverted yield curve plus, say, a credit-spread or labour-market trigger), not the same curve a month later: 8.3% becomes 45% only if the two are independent. One spoken line says real indicators overlap, so the true figure is lower. The same updating answers \"has my strategy stopped working?\"",
+      "FORMULA: Bayes' rule, read off the grid's coloured squares.",
+      "FRAME: the grid of months on the page, the belief bar as a slip. 9 true alarms and 99 false ones give 9 / 108 = 8.3%, and a second independent alarm gives 45%. Exactly 1,000 dots (40 × 25) in time order, with 10 crash months of which one is missed. Crash months are terracotta, calm months grey, and an alarm is an ink ring around its dot. The alarms appear scattered through time first, then gather into 9 / (9 + 99). The belief bars are drawn to scale (1%, 8.3%, 45%) in one colour.",
+      "NO FACT SHEET: episodes 6–8 do not add to it.",
+      "NOT EPISODE 4 AGAIN: this is about alarms and base rates, not whether a manager is skilled.",
+      "LOOK: flat financial print on graph paper; terracotta for crash months, warm grey for calm ones, ink rings for alarms, indigo for the belief.",
+      "TITLE: \"Why a 90% Accurate Market Signal Is Usually Wrong\"."
+    ],
+    "facts": [
+      { "statement": "Paul Samuelson wrote in 1966 that the stock market had predicted nine of the last five recessions.", "source": "To verify before scripting (Newsweek, 1966)", "status": "supplied" },
+      { "statement": "The US yield curve inverted in 2022; what followed its signal is to be stated exactly.", "source": "To verify before scripting", "status": "supplied" }
+    ],
+    "leaveOut": [
+      "Whether a fund manager is skilled (episode 4)",
+      "Medical-test framing",
+      "Bayesian statistics beyond the one rule",
+      "Anything that reads as a market call"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hook-nine-of-five", "title": "Nine of the last five recessions", "short": "Nine of five",
+      "start": 0, "end": 60, "category": "hook", "chapter": "hook", "hero": true,
+      "camera": { "shot": "Archive clipping laid on the page", "angle": "Flat, straight on", "move": "Slow push in", "transition": "The clipping slides onto the sheet" },
+      "narration": [],
+      "purpose": "Open on a joke that is a statistics problem: a signal that fires more often than the thing it predicts.",
+      "visuals": ["Samuelson's line, plainly typeset by us on warmer stock.", "Under it: nine alarm rings, five of them over recessions."],
+      "motion": [], "onScreen": ["[ 1966 · 9 OF 5 ]"],
+      "keep": ["Typeset by us, never a faked front page"],
+      "composition": "The slip centred; the nine rings under it.",
+      "link": "How can a signal be accurate and usually wrong?", "thumb": 0.7
+    },
+    {
+      "id": "the-alarm", "title": "An alarm that catches 90% of crashes", "short": "The alarm",
+      "start": 60, "end": 170, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: a strip of months with the alarm over it", "angle": "Flat, straight on", "move": "Holds", "transition": "The clipping slides away" },
+      "narration": [],
+      "purpose": "Set up the alarm in two numbers: it rings before 90% of crashes, and it also rings in 10% of calm months. The question the viewer cares about is the other way round: it rang, so is a crash coming?",
+      "visuals": ["A short strip of month dots; one terracotta crash month.", "An ink ring appears on the crash month, and on one calm month too."],
+      "motion": [], "onScreen": ["CATCHES 90% OF CRASHES", "RINGS IN 10% OF CALM MONTHS", "IT RANG. NOW WHAT?"],
+      "keep": ["90% of crashes caught", "False alarm in 10% of calm months"],
+      "composition": "The strip across the page, the two numbers on a slip.", "thumb": 0.6
+    },
+    {
+      "id": "thousand-months", "title": "A thousand months", "short": "The grid",
+      "start": 170, "end": 320, "category": "mechanism", "chapter": "mechanism", "hero": true,
+      "camera": { "shot": "Full page: the grid of 1,000 months", "angle": "Flat, straight on", "move": "Holds", "transition": "The strip wraps into a grid; no cut" },
+      "narration": [],
+      "purpose": "The episode's main picture: 1,000 months in time order, 10 of them crashes. The alarm rings on 9 of the crashes and on 99 calm months.",
+      "visuals": ["40 × 25 dots fill the page; 10 turn terracotta.", "Rings land on 9 of the 10 crash months; one is missed.", "Rings land on 99 grey months, scattered through time."],
+      "motion": [], "onScreen": ["1,000 MONTHS", "10 CRASHES", "9 CAUGHT · 1 MISSED", "99 FALSE ALARMS"],
+      "keep": ["Exactly 1,000 dots, 40 × 25, in time order", "10 crash months, one missed", "9 true alarms, 99 false ones"],
+      "establishes": ["Rare events leave a lot of room for false alarms."],
+      "composition": "The grid takes the whole page.", "thumb": 0.9
+    },
+    {
+      "id": "gather-the-rings", "title": "Nine out of a hundred and eight", "short": "9 / 108",
+      "start": 320, "end": 440, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: the ringed dots gathered at the left, the belief bar at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "Unringed dots fade to faint; ringed ones gather" },
+      "narration": [],
+      "purpose": "Read the answer off the picture: of the 108 months the alarm rang, 9 were crashes. 8.3%.",
+      "visuals": ["Every ringed dot slides into one block: 9 terracotta, 99 grey.", "The belief bar grows from 1% to 8.3%, to scale."],
+      "motion": [], "onScreen": ["9 / (9 + 99)", "8.3%", "1% → 8.3%"],
+      "keep": ["9 / 108 = 8.3%", "Belief bars to scale, in one colour"],
+      "establishes": ["The alarm multiplied the chance by eight, and it is still under one in ten."],
+      "composition": "The block of 108 left, the belief bar right.", "thumb": 0.7
+    },
+    {
+      "id": "bayes-rule", "title": "Bayes' rule, off the grid", "short": "The formula",
+      "start": 440, "end": 560, "category": "formula", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: the block of 108 at the left, the formula card at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The formula card slides in" },
+      "narration": [],
+      "purpose": "The one formula, with every term pointing at squares already on screen: true alarms over all alarms.",
+      "visuals": ["The formula card assembles; each term is underlined in the colour of its squares.", "The base rate (10 in 1,000) is the term that did the damage."],
+      "motion": [], "onScreen": ["P(CRASH | ALARM)", "BASE RATE 1%"],
+      "composition": "Block left, formula card right.", "thumb": 0.7
+    },
+    {
+      "id": "second-signal", "title": "A second, independent alarm", "short": "The second signal",
+      "start": 560, "end": 700, "category": "twist", "chapter": "twist", "hero": true,
+      "camera": { "shot": "Home frame: the 108 months again, a second ring landing on some", "angle": "Flat, straight on", "move": "Holds", "transition": "The formula card slides back; a second ring style appears" },
+      "narration": [],
+      "purpose": "The twist: evidence adds up. A different, independent indicator rings too, and 8.3% becomes 45%. One spoken line: real indicators overlap, so the true figure is lower.",
+      "visuals": ["Among the 108, a second ring lands on about 8 of the 9 crash months and about 10 of the 99 calm ones.", "The belief bar grows from 8.3% to 45%, to scale."],
+      "motion": [], "onScreen": ["SECOND SIGNAL · INDEPENDENT", "8.3% → 45%"],
+      "keep": ["8.3% becomes 45% only if the two signals are independent", "A different indicator, not the same curve a month later"],
+      "establishes": ["Each independent signal multiplies the odds again."],
+      "composition": "The double-ringed dots left, the belief bar right.", "thumb": 0.7
+    },
+    {
+      "id": "strategy-stopped", "title": "Has my strategy stopped working?", "short": "Updating",
+      "start": 700, "end": 810, "category": "mechanism", "chapter": "twist",
+      "camera": { "shot": "Home frame: a strategy's monthly results, the belief bar moving with each", "angle": "Flat, straight on", "move": "Holds", "transition": "The grid slides away; a results strip rules itself" },
+      "narration": [],
+      "purpose": "The same updating answers a practical question: each bad month is a weak signal that the strategy is broken, and the belief moves a little each time.",
+      "visuals": ["A strip of monthly results arrives one at a time.", "After each, the belief bar steps: small moves that add up."],
+      "motion": [], "onScreen": ["STILL WORKING?", "BELIEF"],
+      "composition": "Results strip on the page, the belief bar on its slip.", "thumb": 0.7
+    },
+    {
+      "id": "close", "title": "Back to nine of five", "short": "Close",
+      "start": 810, "end": 900, "category": "close", "chapter": "close",
+      "camera": { "shot": "Full page: the grid once more with Samuelson's slip laid on it", "angle": "Flat, straight on", "move": "Holds", "transition": "The grid returns; the slip slides on" },
+      "narration": [],
+      "purpose": "Close on the hook, now explained: a signal can be right about most crashes and wrong most of the times it rings.",
+      "visuals": ["The grid with its rings; the opening slip at its corner."],
+      "motion": [], "onScreen": ["9 TRUE · 99 FALSE"],
+      "composition": "The grid, the slip at the lower right.",
+      "link": "Closes the video; the playlist carries on.", "thumb": 0.5
+    }
+  ]
+}

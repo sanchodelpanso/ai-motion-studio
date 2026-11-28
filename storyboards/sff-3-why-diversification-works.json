@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "id": "sff-3-why-diversification-works",
+  "title": "How Two Risky Stocks Make a Safer One",
+  "kicker": "Outline · 15 minutes · correlation, the mix, and the year it vanished",
+  "lede": "Two risky assets that do not move in step wobble less when mixed, and correlation sets how much. Then a crash pushes every correlation towards 1, and the protection is gone in the one year it was needed.",
+  "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 3). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
+  "duration": 900,
+  "legend": [
+    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
+    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
+    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
+    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+  ],
+  "categories": {
+    "hook": { "label": "Hook", "color": "#171715" },
+    "mechanism": { "label": "Mechanism", "color": "#25345E" },
+    "beat": { "label": "Story beat", "color": "#8A8577" },
+    "twist": { "label": "Twist", "color": "#C84B31" },
+    "formula": { "label": "Formula", "color": "#4E826E" },
+    "close": { "label": "Close", "color": "#8A8577" }
+  },
+  "chapters": [
+    { "id": "hook", "name": "Hook", "title": "2008, then 1952" },
+    { "id": "mechanism", "name": "Mechanism", "title": "The mix and the gauge" },
+    { "id": "twist", "name": "Twist", "title": "Correlations go to one" },
+    { "id": "close", "name": "Close", "title": "The fact sheet: beta and correlation" }
+  ],
+  "entities": [
+    { "id": "asset-a", "name": "Asset A", "means": "a jagged return path in indigo" },
+    { "id": "asset-b", "name": "Asset B", "means": "a second jagged return path in ink, generated at the correlation the gauge shows" },
+    { "id": "mix", "name": "The 50/50 mix", "means": "the path computed from A and B, in sage; its wobble is what the episode measures" },
+    { "id": "gauge", "name": "The correlation gauge", "means": "a flat ink protractor with a needle from −1 to +1, with a hatched crash zone near +1" },
+    { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
+    { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's tearsheet; this episode stamps beta and correlation to the market" }
+  ],
+  "brief": {
+    "topic": "Why diversification works: two risky assets that do not move in step make a mix that wobbles less than either, and correlation from −1 to +1 sets how much. In a crash correlations jump towards 1 and the protection vanishes.",
+    "objective": "The viewer can explain why a mix is less risky than its parts, read a correlation, say that assets need not move opposite each other to help, and say why diversification fails in a crash.",
+    "minutes": 15,
+    "language": "English",
+    "hook": { "mode": "supplied", "text": "2008. Portfolios spread across dozens of assets fell together: diversification vanished in the one year it was needed. Then back to 1952, where a 24-year-old student, Harry Markowitz, published 15 pages showing why it works the rest of the time." },
+    "notes": [
+      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a real event, never a definition; every sentence has its picture and reads with the sound off; education, not advice.",
+      "MECHANISM: two risky assets that do not move in step → the mix wobbles less than either → correlation from −1 to +1 sets how much. The gauge starts at 0 and +0.2, so the viewer sees assets do not have to move opposite each other: for two equally risky assets mixed 50/50, the mix keeps 71% of the wobble at 0 and 77% at +0.2. It then visits −0.4 briefly as hedging (55%).",
+      "TWIST: in a crash, correlations jump towards 1 and the protection vanishes: at +0.9 the mix keeps 97% of the wobble.",
+      "FORMULA: variance of a two-asset mix.",
+      "NAMED IN PASSING: beta, as a one-minute payoff (how much of this fund's wobble moves with the market), shown as the slope of a scatter cloud. No regression mechanics.",
+      "FRAME: Asset A, Asset B and the 50/50 mix as three rows on the page; the correlation gauge with its hatched crash zone and the variance card as slips. The paths are jagged return paths generated at the correlation shown, not sine waves, and the mix is computed from them. The gauge is a flat ink protractor with a needle, not a shaded knob.",
+      "FACT SHEET STAMP: beta 0.92 and correlation to the market 0.90. Blind spot: both are measured in calm years.",
+      "LOOK: flat financial print on graph paper; indigo for Asset A, ink for the second asset, sage for the mix, terracotta hatching for the crash zone.",
+      "TITLES TO TEST: \"How Two Risky Stocks Make a Safer One\" · \"The Only Free Lunch in Finance (and When It Vanishes)\"."
+    ],
+    "facts": [
+      { "statement": "In 2008 broadly diversified portfolios fell together as correlations between asset classes rose sharply.", "source": "To verify before scripting", "status": "supplied" },
+      { "statement": "Harry Markowitz published \"Portfolio Selection\" in 1952 at the age of 24; the paper runs 15 pages.", "source": "To verify before scripting", "status": "supplied" }
+    ],
+    "leaveOut": [
+      "Regression mechanics",
+      "The efficient frontier and many-asset portfolios",
+      "Matrices",
+      "Anything that reads as a trading recommendation"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hook-2008", "title": "The year it vanished", "short": "2008",
+      "start": 0, "end": 60, "category": "hook", "chapter": "hook", "hero": true,
+      "camera": { "shot": "Full page: dozens of asset paths falling together", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the paths" },
+      "narration": [],
+      "purpose": "Open on the failure: spread across dozens of assets, and all of them fell at once.",
+      "visuals": ["Dozens of thin ink paths wander apart through calm years.", "In 2008 they bend down together into one terracotta-hatched fall."],
+      "motion": [], "onScreen": ["[ 2008 · ρ → 1 ]"],
+      "composition": "The paths across the whole page, the fall at the right.",
+      "link": "To see why it failed, see first why it usually works.", "thumb": 0.8
+    },
+    {
+      "id": "markowitz-1952", "title": "Fifteen pages", "short": "Markowitz, 1952",
+      "start": 60, "end": 130, "category": "beat", "chapter": "hook",
+      "camera": { "shot": "Archive clipping laid on the page", "angle": "Flat, straight on", "move": "Slow push in", "transition": "The clipping slides onto the sheet" },
+      "narration": [],
+      "purpose": "The origin: a 24-year-old student shows in 15 pages why mixing risky assets lowers risk.",
+      "visuals": ["A duotone halftone of the 1952 paper's first page on warmer stock."],
+      "motion": [], "onScreen": ["1952", "PORTFOLIO SELECTION", "15 PAGES"],
+      "keep": ["Markowitz was 24; the paper runs 15 pages"],
+      "composition": "The clipping as a slip on the graph paper.", "thumb": 0.5
+    },
+    {
+      "id": "two-paths", "title": "Two wobbles that partly cancel", "short": "The mix",
+      "start": 130, "end": 270, "category": "mechanism", "chapter": "mechanism", "hero": true,
+      "camera": { "shot": "Full page: three rows, Asset A, Asset B and the 50/50 mix", "angle": "Flat, straight on", "move": "Holds", "transition": "The clipping slides away; the rows rule themselves" },
+      "narration": [],
+      "purpose": "The episode's main picture: two risky paths not in step, and a mix that wobbles less than either.",
+      "visuals": ["Asset A and Asset B as two jagged return paths in their rows.", "Day by day, half of each is added into the third row.", "Where one is up and the other down, the mix barely moves; its wobble band is narrower."],
+      "motion": [], "onScreen": ["ASSET A", "ASSET B", "50 / 50 MIX"],
+      "keep": ["Jagged return paths, not sine waves", "The mix is computed from the two paths shown"],
+      "establishes": ["A mix of two risky things can be less risky than either."],
+      "composition": "Three rows down the page.", "thumb": 0.7
+    },
+    {
+      "id": "correlation-gauge", "title": "How much they move together", "short": "The gauge",
+      "start": 270, "end": 430, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: the three rows at the left, the correlation gauge at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The gauge slip slides in" },
+      "narration": [],
+      "purpose": "Correlation sets how much the mix wobbles. Start at 0 and +0.2 so it is clear assets need not move opposite each other; visit −0.4 as hedging.",
+      "visuals": ["The gauge needle at 0: the mix keeps 71% of the wobble.", "At +0.2: 77%.", "Briefly at −0.4: 55%. Asset B's path regenerates at each setting."],
+      "motion": [], "onScreen": ["CORRELATION", "0 → 71%", "+0.2 → 77%", "−0.4 → 55%"],
+      "keep": ["0 → 71%", "+0.2 → 77%", "−0.4 → 55%", "Two equally risky assets, mixed 50/50"],
+      "establishes": ["Anything below +1 helps; lower helps more."],
+      "composition": "Rows left, gauge right; the needle drives the mix.", "thumb": 0.6
+    },
+    {
+      "id": "variance-formula", "title": "The variance of a mix", "short": "The formula",
+      "start": 430, "end": 570, "category": "formula", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: the rows at the left, the formula card at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The formula card slides in under the gauge" },
+      "narration": [],
+      "purpose": "Build the one formula from the picture: each asset's own wobble, plus the term the gauge controls.",
+      "visuals": ["The formula card assembles term by term.", "The correlation term is underlined in the gauge's colour and changes as the needle moves."],
+      "motion": [], "onScreen": ["σ²(MIX)", "ρ"],
+      "composition": "Rows left, gauge and formula card right.", "thumb": 0.7
+    },
+    {
+      "id": "beta", "title": "Beta in one minute", "short": "Beta",
+      "start": 570, "end": 650, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Home frame: a scatter cloud of fund against market", "angle": "Flat, straight on", "move": "Holds", "transition": "The rows fold into a scatter cloud" },
+      "narration": [],
+      "purpose": "Named in passing: beta is how much of the fund's wobble moves with the market, the slope of the cloud.",
+      "visuals": ["Each day is a dot: the market's return across, the fund's up.", "One ink line through the cloud; its slope is labelled."],
+      "motion": [], "onScreen": ["MARKET", "FUND", "BETA = SLOPE"],
+      "keep": ["No regression mechanics"],
+      "composition": "The cloud on the page, one line through it.", "thumb": 0.7
+    },
+    {
+      "id": "crash-correlation", "title": "In a crash, everything is one asset", "short": "ρ → 1",
+      "start": 650, "end": 800, "category": "twist", "chapter": "twist", "hero": true,
+      "camera": { "shot": "Home frame: the three rows and the gauge, its needle in the hatched zone", "angle": "Flat, straight on", "move": "Holds", "transition": "The cloud unfolds back into rows" },
+      "narration": [],
+      "purpose": "The twist: in a crash correlations jump towards 1. At +0.9 the mix keeps 97% of the wobble; the protection is gone. Back to 2008.",
+      "visuals": ["The needle swings into the terracotta-hatched crash zone at +0.9.", "Asset B's path snaps into step with A; the mix row is nearly as wild as either."],
+      "motion": [], "onScreen": ["+0.9 → 97%", "CRASH ZONE"],
+      "keep": ["+0.9 → 97%"],
+      "establishes": ["Diversification is weakest exactly when it is needed."],
+      "composition": "Rows left, gauge right, the hatched zone the brightest thing.", "thumb": 0.7
+    },
+    {
+      "id": "fact-sheet-beta", "title": "Beta and correlation, stamped", "short": "Fact sheet",
+      "start": 800, "end": 900, "category": "close", "chapter": "close",
+      "camera": { "shot": "The fund fact sheet laid on the page", "angle": "Flat, straight on", "move": "Holds", "transition": "The sheet slides onto the page" },
+      "narration": [],
+      "purpose": "Stamp beta and correlation on the fact sheet with their blind spot, then the closing lines.",
+      "visuals": ["The fact sheet with two rows filled.", "BETA 0.92 and CORRELATION 0.90 are stamped in."],
+      "motion": [], "onScreen": ["BETA 0.92", "CORRELATION 0.90", "MEASURED IN CALM YEARS"],
+      "keep": ["Beta 0.92, correlation 0.90", "Blind spot: both are measured in calm years"],
+      "composition": "The fact sheet as a slip, centred.",
+      "link": "Closes the video; the playlist carries on.", "thumb": 0.5
+    }
+  ]
+}
