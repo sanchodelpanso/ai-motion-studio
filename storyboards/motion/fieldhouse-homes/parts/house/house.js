@@ -178,16 +178,24 @@ function layeredWall(len, h, S, id) {
   for (let i = 0; i <= 6; i++) { const s = box(5, h, 12, P.birch); s.position.set(-len / 2 + 2.5 + i * (len - 5) / 6, 0, 0); frame.add(s); }
   for (const y of [0, h - 5]) { const r = box(len, 5, 12, P.birch); r.position.y = y; frame.add(r); }
   const util = new THREE.Group(); util.name = 'utilities';
-  const board = new THREE.Group(); for (const y of [0, h - 4]) { const r = box(len, 4, 4, P.birch); r.position.y = y; board.add(r); } for (const x of [-len / 2 + 2, len / 2 - 2]) { const st = box(4, h, 4, P.birch); st.position.x = x; board.add(st); } util.add(board);
-  const pipe = (pts, r, col) => { const t = tube(pts.map(([x, y]) => [x, y, 4]), r, col, { seg: 40 }); util.add(t); };
-  pipe([[-len * .38, 10], [-len * .38, h * .55], [len * .1, h * .55], [len * .1, h - 20]], 3, '#c08a5a');
-  pipe([[-len * .3, 10], [-len * .3, h * .45], [len * .32, h * .45], [len * .32, h * .7]], 2.2, P.white);
-  pipe([[len * .38, 10], [len * .38, h * .3]], 2.6, P.inkSoft);
+  // a pale service board (the layer reads as a sheet), its runs fixed on it, coloured by service: copper water,
+  // charcoal power conduit to its boxes, a white air duct
+  const bmat = mat('#ebe4d6', { own: true }), board = new THREE.Mesh(new THREE.BoxGeometry(len, h, 2).translate(0, h / 2, 0), bmat); board.castShadow = board.receiveShadow = true; util.add(board);
+  const pipe = (pts, r, col) => { for (let i = 1; i < pts.length; i++) util.add(rod([pts[i - 1][0], pts[i - 1][1], 2 + r], [pts[i][0], pts[i][1], 2 + r], r, col)); for (const [x, y] of pts.slice(1, -1)) { const j = ball(r * 1.35, col); j.position.set(x, y, 2 + r); util.add(j); } };
+  const water = '#b5734a', power = '#3f3c39';
+  pipe([[-len * .4, 12], [-len * .4, h * .62], [-len * .05, h * .62], [-len * .05, h - 30]], 3.4, water);
+  pipe([[-len * .32, 12], [-len * .32, h * .5], [len * .02, h * .5], [len * .02, h * .7]], 3.4, water);
+  pipe([[len * .42, h - 12], [len * .42, h * .36], [len * .14, h * .36]], 2.2, power);
+  pipe([[len * .42, h * .36], [len * .42, 40]], 2.2, power);
+  for (const [x, y] of [[len * .14, h * .36], [len * .42, 40], [len * .42, h * .78]]) { const bx = box(9, 9, 5, power); bx.position.set(x, y - 4.5, 4.5); util.add(bx); }
+  const duct = box(len * .44, 16, 10, P.white); duct.position.set(-len * .12, h - 34, 6); util.add(duct);
+  const grille = box(24, 12, 2, P.inkFaint); grille.position.set(len * .08, h - 32, 11.5); util.add(grille);
+  for (const x of [-len / 2 + 2, len / 2 - 2]) { const st = box(4, h, 4, P.birch); st.position.x = x; util.add(st); }
   const ins = new THREE.Group(); ins.name = 'insulation'; const speck = (() => { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; const x = cv.getContext('2d'), rr = rng(5); x.fillStyle = P.insulation; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 2200; i++) { x.fillStyle = rr() < .5 ? 'rgba(150,120,50,.35)' : 'rgba(255,245,200,.45)'; x.fillRect(rr() * 256, rr() * 256, 1.6, 1.6); } const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   const wool = box(len, h, 12, P.insulation); wool.material = new THREE.MeshStandardMaterial({ color: '#ffffff', map: speck, roughness: 1 }); ins.add(wool);
   const clad = new THREE.Group(); clad.name = 'cladding'; const cmat = mat(P.sage, { own: true });
   for (let i = 0; i < 12; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(len / 12 - 1.2, h, 3).translate(0, h / 2, 0), cmat); b.castShadow = b.receiveShadow = true; b.position.x = -len / 2 + (i + .5) * len / 12; clad.add(b); }
-  S.hlMats.cladding = [cmat]; S.hlMats.insulation = [wool.material]; S.hlMats.utilities = [];
+  S.hlMats.cladding = [cmat]; S.hlMats.insulation = [wool.material]; S.hlMats.utilities = [bmat];
   S.hlMats.frame = []; frame.traverse(o => { if (o.isMesh) { o.material = S.hlMats.frame[0] ?? mat(P.birch, { own: true }); S.hlMats.frame[0] = o.material; } });
   const z0 = { frame: -T / 2 + 6, utilities: T / 2 + 1, insulation: T / 2 + 9, cladding: T / 2 + 17 };
   for (const [k, o] of Object.entries({ frame, utilities: util, insulation: ins, cladding: clad })) { o.position.z = z0[k]; o.userData.z0 = z0[k]; g.add(o); S.layers[k] = o; }
