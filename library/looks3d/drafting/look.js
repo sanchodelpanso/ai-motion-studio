@@ -353,7 +353,9 @@ function __paper() {
         vec2 gf = abs(fract(gq - 0.5) - 0.5) / fw;
         float gl = 1.0 - min(min(gf.x, gf.y), 1.0);
         float far = clamp(max(fw.x, fw.y) * 6.0 - 0.6, 0.0, 1.0);
-        diffuseColor.rgb = mix(diffuseColor.rgb, gridCol, gl * gridK * (1.0 - far));`);
+        diffuseColor.rgb = mix(diffuseColor.rgb, gridCol, gl * gridK * (1.0 - far));
+        vec2 pg = floor(vW.xz * 0.9); float pn = fract(sin(dot(pg, vec2(12.9898, 78.233))) * 43758.5453); vec2 pg2 = floor(vW.xz * 0.11); float pn2 = fract(sin(dot(pg2, vec2(39.346, 11.135))) * 43758.5453);
+        diffuseColor.rgb *= 1.0 - 0.022 * pn - 0.012 * pn2;`);
   };
   return m;
 }
@@ -519,7 +521,7 @@ function figure(o) {
 // trees drawn as ink outlines on paper white, facing the camera (sprites: never inked, never shadowed)
 const __treeTex = new Map();
 function __treeCanvas(kind, seed) {
-  const key = kind + seed + 'v3'; if (__treeTex.has(key)) return __treeTex.get(key);
+  const key = kind + seed + 'v5'; if (__treeTex.has(key)) return __treeTex.get(key);
   const W = 512, Ht = 640, cv = document.createElement('canvas'); cv.width = W; cv.height = Ht;
   const c = cv.getContext('2d'), r = rng(seed * 7919 + 13); c.lineCap = 'round'; c.lineJoin = 'round';
   c.strokeStyle = P.line; c.fillStyle = '#fbfaf7';
@@ -538,19 +540,22 @@ function __treeCanvas(kind, seed) {
     for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i / 6 - .5) * 1.9 + (r() - .5) * .3, len = 120 + r() * 120; const x0 = cx + (r() - .5) * 10, y0 = Ht * .52 - r() * 40; forks.push([x0, y0, x0 + Math.cos(a) * len, y0 + Math.sin(a) * len]); }
     if (kind === 'bare') { for (const [a, b, x, y] of forks) { trunk(a, b, x, y, 3.4); for (let j = 0; j < 3; j++) trunk(x, y, x + (r() - .5) * 90, y - 30 - r() * 60, 1.8); } }
     else {
-      // the crown: an uneven outline of a few big lobes, each edged with smaller ones, drawn as one loose line; paper
-      // white inside; the trunk forks into it and its branches show through
-      const R = 165, cy = top + R + 6, big = 5 + Math.floor(r() * 3), ph = r() * 7, pts = [];
-      const small = big * 3 + 1, rad = (a) => R * (.74 + .13 * Math.abs(Math.sin(a * big / 2 + ph)) + .055 * Math.abs(Math.sin(a * small / 2 + ph * 1.7)) + .03 * Math.sin(a * 3 + ph));
-      for (let i = 0; i <= 360; i++) { const a = i / 360 * Math.PI * 2, q = rad(a); pts.push([cx + Math.cos(a) * q * 1.08, cy + Math.sin(a) * q * .9]); }
-      c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fillStyle = 'rgba(250,248,243,.92)'; c.fill();
-      c.lineWidth = 2; c.strokeStyle = 'rgba(58,53,48,.9)'; c.stroke();
-      // inner strokes: the lobes' shade side, broken lines
-      c.lineWidth = 1.3; c.strokeStyle = 'rgba(58,53,48,.42)';
-      for (let k = 0; k < big; k++) { const a0 = (k + r() * .4) / big * Math.PI * 2; c.beginPath(); for (let i = 0; i <= 14; i++) { const a = a0 + i / 14 * 1.1, q = rad(a) * (.62 + .05 * Math.sin(i)); const x = cx + Math.cos(a) * q * 1.08, y = cy + Math.sin(a) * q * .9; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
-      c.strokeStyle = 'rgba(58,53,48,.95)'; const fy = cy + R * .25;
-      trunk(cx, Ht - 4, cx + (r() - .5) * 8, fy, 5);
-      for (const [dx, dy, w] of [[-80, -95, 2.6], [70, -110, 2.6], [-10, -150, 2.2], [-120, -30, 1.8], [110, -40, 1.8]]) trunk(cx, fy + 10, cx + dx * (.8 + r() * .4), fy + dy * (.8 + r() * .4), w);
+      // the crown: a few overlapping clouds drawn back to front, each paper white inside a loose, slightly broken
+      // outline with a second lighter pass (a pencil over ink); the trunk forks under them and shows between
+      const R = 165, cy = top + R + 6, fy = cy + R * .3;
+      c.strokeStyle = 'rgba(58,53,48,.95)'; trunk(cx, Ht - 4, cx + (r() - .5) * 8, fy, 5);
+      for (const [dx, dy, w] of [[-90, -100, 2.6], [80, -115, 2.6], [-10, -160, 2.2], [-130, -30, 1.8], [120, -45, 1.8]]) trunk(cx, fy + 10, cx + dx * (.8 + r() * .4), fy + dy * (.8 + r() * .4), w);
+      const clouds = [[-62, 26, 92], [66, 34, 88], [-8, -58, 104], [4, 44, 96]].map(([x, y, q]) => [cx + x + (r() - .5) * 24, cy + y + (r() - .5) * 18, q * (.9 + r() * .2)]);
+      for (const [x0, y0, q] of clouds) {
+        const n = 7 + Math.floor(r() * 3), ph = r() * 7, rad = (a) => q * (.8 + .16 * Math.abs(Math.sin(a * n / 2 + ph)) + .04 * Math.sin(a * 3 + ph)), pts = [];
+        for (let i = 0; i <= 240; i++) { const a = i / 240 * Math.PI * 2, d = rad(a); pts.push([x0 + Math.cos(a) * d * 1.08, y0 + Math.sin(a) * d * .9]); }
+        c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fillStyle = 'rgba(250,248,243,.96)'; c.fill();
+        // the outline in two or three runs with small gaps, as a hand lifts the pen
+        c.lineWidth = 3.2; c.strokeStyle = 'rgba(58,53,48,.9)'; let i0 = Math.floor(r() * 40);
+        for (let k = 0; k < 3; k++) { const len = 62 + Math.floor(r() * 14); c.beginPath(); for (let i = 0; i <= len; i++) { const [x, y] = pts[(i0 + i) % 240]; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); i0 += len + 5 + Math.floor(r() * 6); }
+        c.lineWidth = 2; c.strokeStyle = 'rgba(58,53,48,.45)'; const a0 = r() * 6; c.beginPath();
+        for (let i = 0; i <= 30; i++) { const a = a0 + i / 30 * 1.6, d = rad(a) * .68; const x = x0 + Math.cos(a) * d * 1.08, y = y0 + Math.sin(a) * d * .9; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
+      }
     }
   }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; __treeTex.set(key, t); return t;

@@ -122,7 +122,7 @@
    "callouts": [
     {
      "on": "house",
-     "anchor": "bedroom",
+     "anchor": "bedroom-r",
      "text": "Bedroom module",
      "at": [
       1240,

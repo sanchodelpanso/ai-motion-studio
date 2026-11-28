@@ -87,7 +87,7 @@ const lesson = {
     {
       id: 'home', title: VIEWS.home.title, layout: 'lab', controls: ['explode'], set: { explode: 'Roofs off', layers: 'Whole' },
       callouts: [
-        { on: 'house', anchor: 'bedroom', text: 'Bedroom module', at: [1240, 345], hl: ['house.hl', 8] },
+        { on: 'house', anchor: 'bedroom-r', text: 'Bedroom module', at: [1240, 345], hl: ['house.hl', 8] },
         { on: 'house', anchor: 'living', text: 'Living module', at: [1150, 690], hl: ['house.hl', 6] },
         { on: 'house', anchor: 'kitchen', text: 'Kitchen & bath core', at: [1250, 470], hl: ['house.hl', 7] },
         { on: 'house', anchor: 'crane', text: 'Tower crane · sets a home in a day', at: [300, 200] },

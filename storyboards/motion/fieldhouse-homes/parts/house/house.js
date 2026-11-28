@@ -39,7 +39,7 @@ function build(p) {
   // ---- figures and trees round the pad
   const f1 = figure({ turn: -.6, h: 175 }); f1.position.set(-680, 0, 760); g.add(f1);
   const f2 = figure({ turn: 2.2, pose: "walk", h: 175 }); f2.position.set(450, 0, 650); g.add(f2);
-  for (const [x, z, h, kind, seed] of [[70, -2150, 700, 'round', 2], [1370, -1660, 620, 'round', 5], [-3000, 150, 640, 'round', 3], [-2500, 1900, 520, 'bare', 4], [2250, 420, 480, 'bare', 8], [-650, 3050, 560, 'round', 12], [2500, -700, 540, 'round', 7]]) {
+  for (const [x, z, h, kind, seed] of [[70, -2150, 700, 'round', 2], [1370, -1660, 620, 'round', 5], [-3500, -700, 640, 'round', 3], [-2500, 1900, 520, 'bare', 4], [2900, 300, 480, 'bare', 8], [2500, -700, 540, 'round', 7]]) {
     const t = inkTree({ h, kind, seed }); t.position.set(x, 0, z); g.add(t);
   }
   // ---- the drafting marks: a dimension along the front, one up the side, a dashed approach path with its arrow
@@ -61,6 +61,7 @@ function build(p) {
     m.traverse(o => { if (o.isMesh) { o.userData.kitName = o.material?.name; o.material = kitMat(o.material?.name); o.castShadow = true; o.receiveShadow = true; if (o.material.transparent) { o.castShadow = false; o.userData.noAO = true; } } });
     for (const c of [...m.children]) { S.kit[c.name] = c; c.visible = false; }
     furnish(S);
+    if (S.terrace) for (const [name, x, z, turn, sc] of [['planter', -470, 150, 0, 1], ['planter', 480, 150, 0, 1], ['lounge', -300, 120, 2.6, 1], ['side_table', -200, 140, 0, .8], ['plant_small', 380, 110, 0, 1]]) { const o = kitPiece(S, name, sc); if (o) { o.position.set(x, 26, z); o.rotation.y = turn; S.terrace.add(o); } }
     // the planter on the porch
     const pl = kitPiece(S, 'planter'); if (pl) { pl.position.set(px + plw / 2 - 60, 54, pz + 40); g.add(pl); }
     // the tower crane on its own gravel, behind and to the left; a roof cassette on its hook
@@ -148,6 +149,9 @@ function moduleOf(m, S) {
   const vent = rod([L * .3, 20, -W * .25], [L * .3, 50, -W * .25], 5, P.charcoal); roof.add(vent);
   roof.position.y = H; o.add(roof); o.userData.roof = roof;
   if (m.id === 'bedroom') S.hlMats.roof = [rim.material = mat(P.charcoal, { own: true })];
+  if (m.id === 'living') { const tz = W / 2 - 100, dk = new THREE.Group(); dk.name = 'terrace'; for (let i = 0; i < 8; i++) { const b = texBox(L - 60, 4, 19, 'plank'); b.position.set(0, 22, tz - 76 + i * 21.5); dk.add(b); }
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(L - 50, 95, 1.5).translate(0, 47.5, 0), mat('#eef2f1', { transparent: true, opacity: .14, depthWrite: false })); rail.position.set(0, 26, W / 2 - 8); rail.userData.noAO = true; rail.castShadow = false; dk.add(rail); const cap = box(L - 50, 3, 4, P.charcoal); cap.position.set(0, 121, W / 2 - 8); dk.add(cap); for (let i = 0; i <= 4; i++) { const ps = box(3, 95, 3, P.charcoal); ps.position.set(-(L - 50) / 2 + i * (L - 50) / 4, 26, W / 2 - 8); dk.add(ps); }
+    roof.add(dk); S.terrace = dk; }
   // a downpipe down the back corner
   const dp = box(8, H + 10, 8, P.charcoal); dp.position.set(L / 2 - 14, 0, -W / 2 - 6); o.add(dp);
   // the room inside
@@ -251,7 +255,7 @@ function kitMat(name) {
 }
 // a piece of the kit, as a fresh copy (its meshes shared), in cm
 const GHOST = { glass: '#e3e8e7', rubber: '#8d8982', charcoal: '#bdb8ae', steel: '#f1eee7', concrete: '#e9e5dc', terra: P.terra, oak: '#e6d9c2', lamp: '#f6f1e6', white: '#f8f6f1' };
-function ghost(o, cast) { o.traverse(m => { if (m.isMesh) { const n = String(m.userData.kitName || '').replace(/\.\d+$/, ''); m.material = mat(GHOST[n] ?? '#f4f1ea', { rough: 1 }); m.castShadow = !!cast; } }); return o; }
+function ghost(o, cast) { o.traverse(m => { if (m.isMesh) { const n = String(m.userData.kitName || '').replace(/\.\d+$/, ''); m.material = mat(GHOST[n] ?? '#f4f1ea', { rough: 1 }); m.castShadow = !!cast; if (!cast) { m.userData.noShadow = true; m.customDepthMaterial = null; } } }); return o; }
 function kitPiece(S, name, scale) {
   const src = S.kit[name]; if (!src) return null;
   const o = src.clone(true); o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(100 * (scale ?? 1)); o.visible = true; return o;
@@ -269,7 +273,7 @@ function update(g, p, ch) {
   const up = S.mods.bedroom, back = S.mods.kitchen, liv = S.mods.living;
   // House Explode: the upper module lifts, its roof lifts more, the back module slides away
   const e1 = eio(clamp01((ch.explode ?? 0) * 2)), e2 = eio(clamp01((ch.explode ?? 0) * 2 - 1));
-  up.position.y = 330 + e2 * 300; up.userData.roof.position.y = 300 + e1 * 260 + k * 60;
+  up.position.y = 330 + e1 * 90 + e2 * 230; up.userData.roof.position.y = 300 + e1 * 230 + k * 60;
   back.position.z = -210 - e2 * 260; if (back.userData.plinth) back.userData.plinth.position.z = back.position.z;
   liv.userData.roof.position.y = 300 + e2 * 150; back.userData.roof.position.y = 300 + e2 * 120;
   // Assembly Explode: the end wall's layers out along the wall's outside (+x of the house)
@@ -279,11 +283,11 @@ function update(g, p, ch) {
   const which = { 1: 'cladding', 2: 'insulation', 3: 'utilities', 4: 'frame', 5: 'roof', 6: 'living', 7: 'kitchen', 8: 'bedroom' }[hl];
   for (const [name, list] of Object.entries(S.hlMats)) for (const m of list) { if (!m) continue; m.emissive.set(name === which ? P.terra : '#000000'); m.emissiveIntensity = name === which ? .35 : 0; }
   // the dotted lines from where each piece sat to where it is
-  const key = `${e.toFixed(3)}|${k.toFixed(3)}`;
+  const key = `${(ch.explode ?? 0).toFixed(3)}|${k.toFixed(3)}`;
   if (key !== S.last) {
     S.last = key; const seg = [], ub = [170, 0], [UL, , UW] = D.modules[2].size;
+    if (up.position.y > 332) for (const [x, z] of [[-UL / 2, -UW / 2], [UL / 2, -UW / 2], [UL / 2, UW / 2], [-UL / 2, UW / 2]]) seg.push([ub[0] + x, 330, z], [ub[0] + x, up.position.y, z]);
     if (e2 > .01) {
-      for (const [x, z] of [[-UL / 2, -UW / 2], [UL / 2, -UW / 2], [UL / 2, UW / 2], [-UL / 2, UW / 2]]) seg.push([ub[0] + x, 330, z], [ub[0] + x, up.position.y, z]);
       for (const [x, z] of [[-600, -420], [600, -420]]) seg.push([x, 32, z], [x, 32, back.position.z - 210]);
     }
     const ry = up.position.y + 300, rt = up.position.y + up.userData.roof.position.y;
