@@ -1,7 +1,7 @@
 {
  "$name": "map",
  "about": "03 Move: the region as a paper map, the factory, four sites, the legal route and the shortcut with its low bridge, the convoy.",
- "size": [7000,5000],
+ "size": [6600,4800],
  "params": {},
  "channels": {
   "site": {"kind":"progress","default":0,"about":"The site chosen"},
@@ -10,5 +10,5 @@
   "clock": {"kind":"progress","default":0,"about":"Ambient time"}
  },
  "code": {"file":"parts/map/map.js"},
- "made": {"by":"hand","at":1795887359126}
+ "made": {"by":"hand","at":1795889595885}
 }

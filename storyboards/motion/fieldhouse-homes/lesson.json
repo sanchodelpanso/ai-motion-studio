@@ -457,7 +457,8 @@
    "anchor": "exit-design",
    "text": "02 Build",
    "look": "station",
-   "go": "build"
+   "go": "build",
+   "edge": "right"
   },
   "st-move": {
    "on": "sheet",
@@ -472,7 +473,8 @@
    "anchor": "exit-build",
    "text": "03 Move",
    "look": "station",
-   "go": "move"
+   "go": "move",
+   "edge": "right"
   },
   "st-set": {
    "on": "sheet",
@@ -487,7 +489,8 @@
    "anchor": "exit-move",
    "text": "04 Set",
    "look": "station",
-   "go": "set"
+   "go": "set",
+   "edge": "right"
   },
   "st-live": {
    "on": "sheet",
@@ -502,19 +505,20 @@
    "anchor": "exit-set",
    "text": "05 Live",
    "look": "station",
-   "go": "live"
+   "go": "live",
+   "edge": "right"
   },
   "open-wall": {
    "on": "factory",
    "anchor": "wall-pin",
-   "text": "Inside a wall",
+   "text": "A Wall section",
    "look": "station",
    "go": "build-wall"
   },
   "open-joint": {
    "on": "site",
    "anchor": "joint-pin",
-   "text": "Inside a joint",
+   "text": "A Module joint",
    "look": "station",
    "go": "set-joint"
   }
@@ -685,18 +689,18 @@
   }
  ],
  "theme": {
-  "canvas": "#EFECE6",
-  "surface": "#F6F4EF",
-  "subtle": "#EFECE6",
+  "canvas": "#F4F1E8",
+  "surface": "#F9F7F1",
+  "subtle": "#F4F1E8",
   "border": "#CFC8BC",
   "ink": "#2F2B27",
   "ink2": "#6B645A",
-  "teal": "#A5503A",
-  "teal-strong": "#A5503A",
+  "teal": "#9B4A33",
+  "teal-strong": "#9B4A33",
   "teal-soft": "#EFE2DC",
   "blue": "#2F2B27",
-  "amber": "#A5503A",
-  "coral": "#A5503A",
+  "amber": "#9B4A33",
+  "coral": "#9B4A33",
   "mint": "#8E9A80",
   "mint-soft": "#E6E9E0"
  },
@@ -1039,7 +1043,7 @@
     "wind": "0",
     "dusk": "Day",
     "gap": "Closed",
-    "hour": "07:30"
+    "hour": "07:45"
    },
    "idle": "day",
    "pins": [
@@ -1125,11 +1129,20 @@
    "callouts": [
     {
      "on": "site",
+     "anchor": "j-services",
+     "text": "Services coupled through",
+     "at": [
+      1010,
+      300
+     ]
+    },
+    {
+     "on": "site",
      "anchor": "j-plate",
      "text": "Steel plate · 4 bolts",
      "at": [
-      1060,
-      300
+      1010,
+      360
      ]
     },
     {
@@ -1137,16 +1150,7 @@
      "anchor": "j-gasket",
      "text": "Gasket against the weather",
      "at": [
-      1060,
-      360
-     ]
-    },
-    {
-     "on": "site",
-     "anchor": "j-services",
-     "text": "Services coupled through",
-     "at": [
-      1060,
+      1010,
       420
      ]
     }
@@ -1174,8 +1178,8 @@
      "anchor": "yours",
      "text": "Your home",
      "at": [
-      560,
-      250
+      722,
+      262
      ],
      "hl": [
       "village.hl",

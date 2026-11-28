@@ -158,7 +158,7 @@ const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;
 const fitCss = (fit: ExportFit, [W, H]: [number, number], fill = false, paper = false) => fit === 'window'
   ? fill
     // a piece that takes its page's shape (Lesson.fill): the whole window, edge to edge
-    ? `html, body { height: 100%; } body { margin: 0; background: ${paper ? '#EFECE6' : '#0B1220'}; overflow: hidden; }
+    ? `html, body { height: 100%; } body { margin: 0; background: ${paper ? '#F4F1E8' : '#0B1220'}; overflow: hidden; }
   lesson-player { width: 100vw; height: 100dvh; }
   /* (what shows before the player's script has arrived: the brand, the player's own loading screen takes over) */
   .boot { margin: 0; height: 100%; display: grid; place-items: center; font: 700 22px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: ${paper ? '#2F2B27' : 'rgba(255, 255, 255, .9)'}; }`

@@ -1,7 +1,7 @@
 {
  "$name": "studio",
  "about": "01 Design: the five module types in a row, the client's home built from the knobs beside them, its explode, the road limits.",
- "size": [7000,5000],
+ "size": [6600,4800],
  "params": {},
  "channels": {
   "preset": {"kind":"progress","default":0.6666666666666666,"about":"The home (cabin, studio, family, hillside)"},
@@ -13,5 +13,5 @@
   "clock": {"kind":"progress","default":0,"about":"Ambient time"}
  },
  "code": {"file":"parts/studio/studio.js"},
- "made": {"by":"hand","at":1795887359126}
+ "made": {"by":"hand","at":1795889595885}
 }

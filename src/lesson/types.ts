@@ -37,6 +37,8 @@ export interface Pin {
   card?: { title: string; rows?: [string, string][]; body?: string; button?: { label: string; go: string; tone?: 'amber' } };
   /** How its label looks: 'place' (a name on a map, no "i"), 'amber' (the followed shipment), 'shield' (a road's number, centred on its point); the atlas chrome's 'spot' (a hotspot) and 'office' (a glass label over an amber pin). */
   look?: 'place' | 'amber' | 'shield' | 'spot' | 'office' | 'station';
+  /** A station kept at an edge of the picture (the next stage, always in one place) rather than at its point. */
+  edge?: 'right';
   /** A card that pops up over its label on hover (the atlas chrome's preview badge): a round photo (a path under the lesson's root), a name, a line, its status (a live dot). */
   badge?: { photo: string; title: string; line?: string; status?: string; open?: boolean };
   /** A step a click on it opens (a hub's diorama, an office's dossier). */

@@ -30,12 +30,12 @@ K = W / ((LON[1] - LON[0]) * math.cos(math.radians(LAT0)))   # px a degree of la
 H = int(round((LAT[1] - LAT[0]) * K))
 SS = 2                                                         # drawn twice as large, filtered down
 
-PAPER = (239, 236, 230)
+PAPER = (244, 241, 232)
 INK = (58, 53, 48)
 PENCIL = (143, 137, 126)
-WATER = (217, 223, 221)
-HATCH = (190, 199, 197)
-TERRA = (165, 80, 58)
+WATER = (232, 233, 228)
+HATCH = (196, 199, 194)
+TERRA = (155, 74, 51)
 
 
 def px(lat, lon, s=1):
@@ -160,7 +160,7 @@ def text(d, xy, s, size, fill, bold=False, track=0.12, anchor='l'):
     elif anchor == 'r':
         x -= w
     for ch in s:
-        d.text((x, y), ch, font=f, fill=fill)
+        d.text((x, y), ch, font=f, fill=fill, stroke_width=max(3, size // 9), stroke_fill=PAPER)
         x += d.textlength(ch, font=f) + track * size
 
 
@@ -222,9 +222,10 @@ def main():
     for name, pts in ROADS.items():
         i = len(pts) // 2
         x, y = px(*pts[i], SS)
-        f = font(40, True); w = d.textlength(name, font=f) + 26
-        d.rectangle([x - w / 2, y - 27, x + w / 2, y + 27], fill=(246, 244, 239), outline=(107, 101, 92), width=4)
-        d.text((x - w / 2 + 13, y - 23), name, font=f, fill=INK)
+        # the road's number as a drawing letters it: small, in pencil, on a paper knock-out
+        f = font(34, True); w = d.textlength(name, font=f)
+        d.rectangle([x - w / 2 - 6, y - 20, x + w / 2 + 6, y + 20], fill=PAPER)
+        d.text((x - w / 2, y - 18), name, font=f, fill=(107, 101, 92))
     # cities
     for name, la, lo in CITIES:
         x, y = px(la, lo, SS)
@@ -233,12 +234,12 @@ def main():
     # the factory and the sites
     x, y = px(*FACTORY, SS)
     d.rectangle([x - 22, y - 22, x + 22, y + 22], fill=TERRA)
-    text(d, (x + 36, y - 60), 'FIELDHOUSE WORKS', 54, TERRA, bold=True, track=.16)
-    text(d, (x + 36, y - 2), 'MIFFLINBURG, PA', 44, (74, 69, 63), track=.12)
+    text(d, (x - 40, y - 96), 'FIELDHOUSE WORKS', 54, TERRA, bold=True, track=.16, anchor='r')
+    text(d, (x - 40, y - 38), 'MIFFLINBURG, PA', 44, (74, 69, 63), track=.12, anchor='r')
     for name, la, lo in SITES:
         x, y = px(la, lo, SS)
         d.ellipse([x - 20, y - 20, x + 20, y + 20], outline=INK, width=6)
-        text(d, (x + 32, y - 26), name.upper(), 48, INK, bold=True, track=.12)
+        text(d, (x + 84, y - 26), name.upper(), 48, INK, bold=True, track=.12)
     # a north arrow and a scale in miles, bottom left
     bx, by = 80 * SS, H * SS - 110 * SS
     mi = 50 * 1.609 / 111.32 * K * SS

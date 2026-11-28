@@ -17,8 +17,8 @@ import { updateStoryboard } from '../../../tools/storyboard-store.ts';
 const ID = 'fieldhouse-homes', TAKE = 'sheet@lesson', HERE = path.dirname(fileURLToPath(import.meta.url));
 
 // ---- the sheet: where each drawing's panel lies (cm across, cm down), how big a panel is, and the panels on the paper
-const SHEET: Record<string, [number, number]> = { design: [-7600, -2700], build: [0, -2700], move: [7600, -2700], set: [-7600, 2900], live: [0, 2900], block: [7600, 2900] };
-const PANEL: [number, number] = [7000, 5000];
+const SHEET: Record<string, [number, number]> = { design: [-7000, -2500], build: [0, -2500], move: [7000, -2500], set: [-7000, 2650], live: [0, 2650], block: [7000, 2650] };
+const PANEL: [number, number] = [6600, 4800];
 const onSheet = (sx: number, sy: number): [number, number] => [Math.round((sx + 2 * sy) / Math.SQRT2), Math.round((2 * sy - sx) / Math.SQRT2)];
 const LAYOUT = { sheet: SHEET, panel: PANEL, panels: Object.fromEntries(Object.entries(SHEET).map(([k, [sx, sy]]) => [k, onSheet(sx, sy)])) };
 
@@ -26,14 +26,14 @@ const LAYOUT = { sheet: SHEET, panel: PANEL, panels: Object.fromEntries(Object.e
 type Orbit = [number, number, number, number, number, number, number, number];
 const view = (stage: string, dsx: number, dsy: number, y: number, ortho: number): Orbit => { const [x, z] = onSheet(SHEET[stage][0] + dsx, SHEET[stage][1] + dsy); return [x, y, z, 45, 30, 6000, 30, ortho]; };
 const VIEWS: Record<string, { title: string; orbit: Orbit }> = {
-  overview: { title: 'The whole sheet', orbit: (() => { const [x, z] = onSheet(0, 120); return [x, 0, z, 45, 30, 6000, 30, 14000] as Orbit; })() },
+  overview: { title: 'The whole sheet', orbit: (() => { const [x, z] = onSheet(60, 160); return [x, 0, z, 45, 30, 6000, 30, 12900] as Orbit; })() },
   design: { title: '01 Design', orbit: view('design', 250, 80, 260, 3800) },
   build: { title: '02 Build', orbit: view('build', 150, 260, 260, 4100) },
-  'build-wall': { title: '02 Build · a wall', orbit: (() => { const [px, pz] = LAYOUT.panels.build, x = px + 1750 + 330, z = pz - 1150 - 330; return [x, 200, z, 45, 30, 6000, 30, 1350] as Orbit; })() },
-  move: { title: '03 Move', orbit: view('move', 250, 60, 0, 4500) },
-  set: { title: '04 Set', orbit: view('set', -250, -250, 300, 4200) },
+  'build-wall': { title: '02 Build · a wall', orbit: (() => { const [px, pz] = LAYOUT.panels.build, x = px + 2350 + 110 + 70, z = pz - 350 - 70; return [x, 150, z, 45, 30, 6000, 30, 760] as Orbit; })() },
+  move: { title: '03 Move', orbit: view('move', 150, 80, 0, 5100) },
+  set: { title: '04 Set', orbit: view('set', -480, -120, 320, 4500) },
   'set-joint': { title: '04 Set · a joint', orbit: (() => { const [px, pz] = LAYOUT.panels.set, x = px + 1750 + 95, z = pz - 700 - 95; return [x, 150, z, 45, 30, 6000, 30, 620] as Orbit; })() },
-  live: { title: '05 Live', orbit: view('live', 250, 120, 260, 4400) },
+  live: { title: '05 Live', orbit: view('live', -177, 12, 260, 4800) },
 };
 const ORDER = Object.keys(VIEWS), STEP = 1.5;
 
@@ -57,7 +57,7 @@ const scene = (id: string, i: number) => ({
 await updateStoryboard(ID, () => ({
   version: 1, id: ID, title: 'Fieldhouse Homes', kind: 'lesson', kicker: 'Interactive showcase · modular homes',
   lede: 'A fictional maker of modular homes, explored on one drafting sheet: designed, built in a factory, trucked out, set by crane in a day, lived in (showcases/homes/PLAN.md).',
-  duration: ORDER.length * STEP, legend: [], categories: { step: { label: 'Step', color: '#A5503A' } },
+  duration: ORDER.length * STEP, legend: [], categories: { step: { label: 'Step', color: '#9B4A33' } },
   chapters: [{ id: 'sheet', name: 'Sheet', title: 'How a home is made' }],
   scenes: ORDER.map(scene),
 }) as unknown as StoryboardDoc);
@@ -123,10 +123,10 @@ const STAGES: [string, string, string, string][] = [['design', '01', 'Design', '
 const pins: Record<string, unknown> = {};
 STAGES.forEach(([id, n, name, tip], i) => {
   pins[`st-${id}`] = { on: 'sheet', anchor: `head-${id}`, text: `${n} ${name}`, tip, look: 'station', go: id };
-  if (i > 0) pins[`next-${id}`] = { on: 'sheet', anchor: `exit-${STAGES[i - 1][0]}`, text: `${n} ${name}`, look: 'station', go: id };
+  if (i > 0) pins[`next-${id}`] = { on: 'sheet', anchor: `exit-${STAGES[i - 1][0]}`, text: `${n} ${name}`, look: 'station', go: id, edge: 'right' };
 });
-pins['open-wall'] = { on: 'factory', anchor: 'wall-pin', text: 'Inside a wall', look: 'station', go: 'build-wall' };
-pins['open-joint'] = { on: 'site', anchor: 'joint-pin', text: 'Inside a joint', look: 'station', go: 'set-joint' };
+pins['open-wall'] = { on: 'factory', anchor: 'wall-pin', text: 'A Wall section', look: 'station', go: 'build-wall' };
+pins['open-joint'] = { on: 'site', anchor: 'joint-pin', text: 'A Module joint', look: 'station', go: 'set-joint' };
 const card = (title: string, lead: string, body: string) => ({ title, body: `**${lead}** ${body}` });
 const sw = (label: string, a: [string, string], b: [string, string]) => ({ label, items: [{ label: a[0], go: a[1] }, { label: b[0], go: b[1] }] });
 const steps = [
@@ -145,17 +145,17 @@ const steps = [
     callouts: [{ on: 'factory', anchor: 'frame', text: 'Frame', at: [1080, 250], hl: ['factory.hl', 14] }, { on: 'factory', anchor: 'utilities', text: 'Services', at: [1080, 300], hl: ['factory.hl', 13] }, { on: 'factory', anchor: 'insulation', text: 'Insulation', at: [1080, 350], hl: ['factory.hl', 12] }, { on: 'factory', anchor: 'cladding', text: 'Cladding', at: [1080, 400], hl: ['factory.hl', 11] }] },
   { id: 'move', layout: 'lab', controls: ['site', 'route'], set: { ...reset }, pins: ['next-set'],
     card: card('03 · Move', 'A wide load, planned.', 'Each module rides a low-bed with escorts, by daylight, on roads cleared for its height. Pick a site, then try the shortcut.') },
-  { id: 'set', layout: 'lab', set: { wind: '0', dusk: 'Day', gap: 'Closed', hour: '07:30' }, idle: 'day', pins: ['next-live', 'open-joint'],
+  { id: 'set', layout: 'lab', set: { wind: '0', dusk: 'Day', gap: 'Closed', hour: '07:45' }, idle: 'day', pins: ['next-live', 'open-joint'],
     card: card('04 · Set', 'Set in one day.', 'Drag the day: each module arrives, the crane sets it, the next truck comes. Then push the wind past the crane\'s limit.'),
     handles: [{ knob: 'hour', on: 'site', from: 'day-a', to: 'day-b', label: 'Crane day', now: 'day-now', every: 4 }, { knob: 'wind', on: 'site', from: 'wind-a', to: 'wind-b', label: 'Wind, mph', every: 2, side: -1 }],
     callouts: [{ on: 'site', anchor: 'crane', text: 'Tower crane · 60 ft jib', at: [1060, 150], hl: ['site.hl', 1] }] },
   { id: 'set-joint', layout: 'lab', set: { ...reset, hour: '16:00', gap: 'Open' }, switcher: sw('Set', ['Crane day', 'set'], ['A joint', 'set-joint']),
     card: card('04 · Set — a joint', 'Bolted, sealed, connected.', 'Where one module sits on another: steel plates and bolts, a gasket against the weather, the services coupled through.'),
     handles: [{ knob: 'gap', on: 'site', from: 'gap-a', to: 'gap-b', label: 'Lift', side: -1 }],
-    callouts: [{ on: 'site', anchor: 'j-plate', text: 'Steel plate · 4 bolts', at: [1060, 300] }, { on: 'site', anchor: 'j-gasket', text: 'Gasket against the weather', at: [1060, 360] }, { on: 'site', anchor: 'j-services', text: 'Services coupled through', at: [1060, 420] }] },
+    callouts: [{ on: 'site', anchor: 'j-services', text: 'Services coupled through', at: [1010, 300] }, { on: 'site', anchor: 'j-plate', text: 'Steel plate · 4 bolts', at: [1010, 360] }, { on: 'site', anchor: 'j-gasket', text: 'Gasket against the weather', at: [1010, 420] }] },
   { id: 'live', layout: 'lab', controls: ['dusk'], set: { hour: '12:30', wind: '0', gap: 'Closed' }, pins: [],
     card: card('05 · Live', 'Your home, among neighbours.', 'Homes from the same five modules, each set in a day. Switch to the evening, then price yours.'),
-    callouts: [{ on: 'village', anchor: 'yours', text: 'Your home', at: [560, 250], hl: ['village.hl', 1] }] },
+    callouts: [{ on: 'village', anchor: 'yours', text: 'Your home', at: [722, 262], hl: ['village.hl', 1] }] },
 ];
 const lesson = {
   take: TAKE, mode: 'explore', home: 'overview', brand: 'Fieldhouse Homes', sound: 'off', chrome: 'atlas', skin: 'drafting', fill: true, viewport: [1440, 810],
@@ -174,7 +174,7 @@ const lesson = {
     { label: 'Weeks to keys', knobs: ['preset'], values: [9, 9, 10, 12] },
     { label: 'Price from', knobs: ['preset', 'clad', 'roof'], prefix: '$', unit: 'k', tight: true, values: [[[228, 241], [222, 235], [231, 245], [236, 250]], [[221, 234], [216, 228], [224, 237], [229, 243]], [[330, 350], [322, 341], [336, 356], [342, 363]], [[445, 471], [434, 460], [452, 479], [461, 488]]] },
   ],
-  theme: { canvas: '#EFECE6', surface: '#F6F4EF', subtle: '#EFECE6', border: '#CFC8BC', ink: '#2F2B27', ink2: '#6B645A', teal: '#A5503A', 'teal-strong': '#A5503A', 'teal-soft': '#EFE2DC', blue: '#2F2B27', amber: '#A5503A', coral: '#A5503A', mint: '#8E9A80', 'mint-soft': '#E6E9E0' },
+  theme: { canvas: '#F4F1E8', surface: '#F9F7F1', subtle: '#F4F1E8', border: '#CFC8BC', ink: '#2F2B27', ink2: '#6B645A', teal: '#9B4A33', 'teal-strong': '#9B4A33', 'teal-soft': '#EFE2DC', blue: '#2F2B27', amber: '#9B4A33', coral: '#9B4A33', mint: '#8E9A80', 'mint-soft': '#E6E9E0' },
   tour: [
     { step: 'overview', hold: 6, title: 'The whole sheet', text: 'One home\'s journey, drawing by drawing.' },
     { step: 'design', hold: 7, set: { preset: 'Family', explode: 'Apart' }, title: 'Design', text: 'Five module types make every home. This is the Family, pulled apart.' },

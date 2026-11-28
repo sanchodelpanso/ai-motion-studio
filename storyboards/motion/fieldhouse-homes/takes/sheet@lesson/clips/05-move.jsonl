@@ -1,1 +1,1 @@
-{"id":"cam-move","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[-1738,200,-5298,45,30,6000,30,1350]],[1,[1817,0,-9284,45,30,6000,30,4500],"eio"]],"start":{"at":6},"length":1.5,"by":"hand"}
+{"id":"cam-move","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[-1006,150,-3956,45,30,6000,30,760]],[1,[1633,0,-8478,45,30,6000,30,5100],"eio"]],"start":{"at":6},"length":1.5,"by":"hand"}

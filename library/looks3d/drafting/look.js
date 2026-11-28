@@ -17,13 +17,13 @@
      stipple(w, d, o) a gravel print (o.col, o.dots per m², o.seed) · mat/glassMat/glowMat as porcelain-iso */
 const P = {
   // the paper and the ink (sampled from refs/sheet-a and sheet-b, 2026-11-28)
-  paper: '#efece6', grid: '#e2ddd3', shadow: '#6f6350', line: '#3a3530', ink: '#2f2b27', inkSoft: '#6b645a', inkFaint: '#a59e92', pencil: '#b7b0a4',
+  paper: '#f4f1e8', grid: '#e6e1d6', shadow: '#6f6350', line: '#3a3530', ink: '#2f2b27', inkSoft: '#6b645a', inkFaint: '#a59e92', pencil: '#b7b0a4',
   // materials, muted and matte
   birch: '#e6d4b6', birchDeep: '#d3bd98', sand: '#ded4c1', sage: '#aeb7a0', sageDeep: '#98a38b', concrete: '#d2cfc8', concreteDeep: '#b8b4ac',
   charcoal: '#5d5a56', charcoalDeep: '#4c4946', white: '#f7f5f0', insulation: '#d8c58f', membrane: '#e9e6de', earth: '#cdbb9f', gravel: '#dcd6ca',
   glass: '#dfe6e6', foliage: '#a9b08e', foliageDeep: '#8f9878', trunk: '#8a7a66',
   // the one accent, and the light in windows
-  terra: '#a5503a', terraSoft: '#d9a796', lamp: '#f3b562',
+  terra: '#9b4a33', terraSoft: '#d6a08e', lamp: '#f3b562',
   // porcelain-iso's names, kept so its helpers draw in this palette
   clay: '#e8e3d8', clayDeep: '#d9d1c0', clayDark: '#b7ad9b', engrave: '#a69e8e', engraveDeep: '#8c8476',
   teal: '#8e9a80', tealDeep: '#6f7c63', tealSoft: '#c3cab6', tealGlow: '#c3cab6', coral: '#a5503a', coralDeep: '#8a3f2c', coralSoft: '#d9a796', coralGlow: '#c76a50',
@@ -459,15 +459,24 @@ function __inkPrepass(renderer, scene, camera, w, h) {
 // is at most max (and at least min) cm tall
 const __lod = [];
 function lod(o, max, min) { __lod.push([o, max ?? Infinity, min ?? 0]); return o; }
+// a stage's drawing (on one panel of a sheet, about x, z): shown far out, or while the view is on that panel; its
+// neighbours stay out of a stage's picture (and out of its frame's cost)
+const __stages = [];
+function stageOf(o, x, z, near) { __stages.push([o, x, z, near ?? 4300]); return o; }
+const __aimV = new THREE.Vector3(), __dirV = new THREE.Vector3();
 // the evening (TUNE.dusk 0 → 1): the sun low and warm and weaker, the sky's light down, the paper a shade darker
-const __dusk = { key: new THREE.Color('#ffb070'), paper: new THREE.Color('#d6d0c4'), day: new THREE.Color() };
+const __dusk = { key: new THREE.Color('#ffb47a'), paper: new THREE.Color('#d9dcdb'), sky: new THREE.Color('#c3cfdb'), day: new THREE.Color(), skyDay: new THREE.Color() };
 function render(renderer, scene, camera) {
   const oh = camera.isOrthographicCamera ? (camera.top - camera.bottom) / (camera.zoom || 1) : 0;
   for (const L of __lod) { const v = oh <= L[1] && oh >= L[2]; if (L[0].visible !== v) L[0].visible = v; }
+  if (__stages.length) {
+    camera.getWorldDirection(__dirV); const t = __dirV.y < -.05 ? -camera.position.y / __dirV.y : 0; __aimV.copy(camera.position).addScaledVector(__dirV, t);
+    for (const [o, x, z, near] of __stages) { const dx = x - __aimV.x, dz = z - __aimV.z, sx = (dx - dz) * Math.SQRT1_2, sy = (dx + dz) * Math.SQRT1_2 * .5, v = oh > 6500 || Math.hypot(sx, sy) < near + oh * .15; if (o.visible !== v) o.visible = v; }
+  }
   __fit(camera);
   const dk = Math.max(0, Math.min(1, TUNE.dusk || 0));
   __S.key.intensity = TUNE.key * (1 - .7 * dk); __S.key.color.set(TUNE.keyColor).lerp(__dusk.key, dk * .85);
-  __S.hemi.intensity = TUNE.hemi * (1 - .52 * dk); __S.fill.intensity = TUNE.fill * (1 - .6 * dk);
+  __S.hemi.intensity = TUNE.hemi * (1 - .45 * dk); __S.fill.intensity = TUNE.fill * (1 - .6 * dk); __S.hemi.color.set(TUNE.sky).lerp(__dusk.sky, dk);
   if (dk || __S.dusk) { __dusk.day.set(P.paper).lerp(__dusk.paper, dk); __S.floor.material.color.copy(__dusk.day); if (scene.background && scene.background.isColor) scene.background.copy(__dusk.day); __S.dusk = dk > 0; }
   scene.environmentIntensity = TUNE.env; renderer.toneMappingExposure = TUNE.exposure;
   const size = renderer.getDrawingBufferSize(new THREE.Vector2()), W = size.x, H = size.y;
@@ -518,7 +527,7 @@ function dotted(pts, o) {
 // a white scale figure, as the sheets draw them: slim legs, a torso narrowing to the waist, arms at the sides, a head
 // on a neck; matte white, inked by the pass
 function figure(o) {
-  o = o || {}; const k = (o.h ?? 175) / 175, g = new THREE.Group(), white = mat(P.white, { rough: 1 }), walk = o.pose === 'walk' ? .28 : 0;
+  o = o || {}; const k = (o.h ?? 175) / 175, g = new THREE.Group(), white = mat('#fbfaf7', { rough: 1, emissive: '#ffffff', ei: .32 }), walk = o.pose === 'walk' ? .28 : 0;
   const part = (geo, x, y, z, rx, rz) => { const m = new THREE.Mesh(geo, white); m.position.set(x, y, z); m.rotation.x = rx || 0; m.rotation.z = rz || 0; m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
   const leg = shared('fig-leg2', () => new THREE.CapsuleGeometry(7.2, 72, 4, 12).translate(0, -42, 0)), arm = shared('fig-arm2', () => new THREE.CapsuleGeometry(4.6, 54, 4, 10).translate(0, -30, 0));
   const torso = shared('fig-torso', () => new THREE.LatheGeometry([[0, 0], [11, 0], [13, 14], [17, 44], [18, 52], [10, 58], [0, 58]].map(([r, y]) => new THREE.Vector2(r, y)), 18).scale(1, 1, .62));
@@ -532,7 +541,7 @@ function figure(o) {
 // trees drawn as ink outlines on paper white, facing the camera (sprites: never inked, never shadowed)
 const __treeTex = new Map();
 function __treeCanvas(kind, seed) {
-  const key = kind + seed + 'v5'; if (__treeTex.has(key)) return __treeTex.get(key);
+  const key = kind + seed + 'v6'; if (__treeTex.has(key)) return __treeTex.get(key);
   const W = 512, Ht = 640, cv = document.createElement('canvas'); cv.width = W; cv.height = Ht;
   const c = cv.getContext('2d'), r = rng(seed * 7919 + 13); c.lineCap = 'round'; c.lineJoin = 'round';
   c.strokeStyle = P.line; c.fillStyle = '#fbfaf7';
@@ -551,35 +560,35 @@ function __treeCanvas(kind, seed) {
     for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i / 6 - .5) * 1.9 + (r() - .5) * .3, len = 120 + r() * 120; const x0 = cx + (r() - .5) * 10, y0 = Ht * .52 - r() * 40; forks.push([x0, y0, x0 + Math.cos(a) * len, y0 + Math.sin(a) * len]); }
     if (kind === 'bare') { for (const [a, b, x, y] of forks) { trunk(a, b, x, y, 3.4); for (let j = 0; j < 3; j++) trunk(x, y, x + (r() - .5) * 90, y - 30 - r() * 60, 1.8); } }
     else {
-      // the crown: a few overlapping clouds drawn back to front, each paper white inside a loose, slightly broken
-      // outline with a second lighter pass (a pencil over ink); the trunk forks under them and shows between
-      const R = 165, cy = top + R + 6, fy = cy + R * .3;
-      c.strokeStyle = 'rgba(58,53,48,.95)'; trunk(cx, Ht - 4, cx + (r() - .5) * 8, fy, 5);
-      for (const [dx, dy, w] of [[-90, -100, 2.6], [80, -115, 2.6], [-10, -160, 2.2], [-130, -30, 1.8], [120, -45, 1.8]]) trunk(cx, fy + 10, cx + dx * (.8 + r() * .4), fy + dy * (.8 + r() * .4), w);
-      const clouds = [[-62, 26, 92], [66, 34, 88], [-8, -58, 104], [4, 44, 96]].map(([x, y, q]) => [cx + x + (r() - .5) * 24, cy + y + (r() - .5) * 18, q * (.9 + r() * .2)]);
-      for (const [x0, y0, q] of clouds) {
-        const n = 7 + Math.floor(r() * 3), ph = r() * 7, rad = (a) => q * (.8 + .16 * Math.abs(Math.sin(a * n / 2 + ph)) + .04 * Math.sin(a * 3 + ph)), pts = [];
-        for (let i = 0; i <= 240; i++) { const a = i / 240 * Math.PI * 2, d = rad(a); pts.push([x0 + Math.cos(a) * d * 1.08, y0 + Math.sin(a) * d * .9]); }
-        c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fillStyle = 'rgba(250,248,243,.96)'; c.fill();
-        // the outline in two or three runs with small gaps, as a hand lifts the pen
-        c.lineWidth = 3.2; c.strokeStyle = 'rgba(58,53,48,.9)'; let i0 = Math.floor(r() * 40);
-        for (let k = 0; k < 3; k++) { const len = 62 + Math.floor(r() * 14); c.beginPath(); for (let i = 0; i <= len; i++) { const [x, y] = pts[(i0 + i) % 240]; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); i0 += len + 5 + Math.floor(r() * 6); }
-        c.lineWidth = 2; c.strokeStyle = 'rgba(58,53,48,.45)'; const a0 = r() * 6; c.beginPath();
-        for (let i = 0; i <= 30; i++) { const a = a0 + i / 30 * 1.6, d = rad(a) * .68; const x = x0 + Math.cos(a) * d * 1.08, y = y0 + Math.sin(a) * d * .9; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
-      }
+      // the crown, as the sheets draw it: one loose outline of uneven lobes round paper white, the trunk forking up
+      // into it and its branches drawn over the white, short strokes for the lobes on the shade side
+      const R = 168, cy = top + R + 4, n = 9 + Math.floor(r() * 4), amp = Array.from({ length: n }, () => .1 + r() * .14), ph = r() * 6;
+      const rad = (a) => { const u = ((a + ph) / (Math.PI * 2) * n % n + n) % n, i = Math.floor(u), f = u - i; return R * (.76 + amp[i] * Math.sin(Math.PI * f) + .03 * Math.sin(a * 3 + ph)); };
+      const pts = []; for (let i = 0; i <= 360; i++) { const a = i / 360 * Math.PI * 2, d = rad(a); pts.push([cx + Math.cos(a) * d * 1.06, cy + Math.sin(a) * d * .92]); }
+      c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fillStyle = '#fbfaf6'; c.fill();
+      c.strokeStyle = 'rgba(58,53,48,.95)'; const fy = cy + R * .38;
+      trunk(cx, Ht - 4, cx + (r() - .5) * 8, fy, 5.5);
+      for (const [dx, dy, w] of [[-92, -118, 3], [84, -126, 3], [-8, -176, 2.6], [-138, -44, 2], [130, -52, 2], [40, -150, 1.8]]) { const ex = cx + dx * (.82 + r() * .3), ey = fy + dy * (.82 + r() * .3); trunk(cx, fy + 8, ex, ey, w); trunk(ex, ey, ex + (r() - .5) * 60, ey - 22 - r() * 30, w * .55); }
+      // the outline in two runs with a small gap, as a pen lifted once
+      c.lineWidth = 2.8; c.strokeStyle = 'rgba(58,53,48,.92)'; const gap = Math.floor(r() * 300);
+      for (const [a0, len] of [[gap + 8, 200], [gap + 214, 140]]) { c.beginPath(); for (let i = 0; i <= len; i++) { const [x, y] = pts[(a0 + i) % 360]; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+      c.lineWidth = 1.6; c.strokeStyle = 'rgba(58,53,48,.4)';
+      for (let k = 0; k < 4; k++) { const a = .3 + k * .45 + r() * .2, d = rad(a) * (.66 + r() * .1), x = cx + Math.cos(a) * d * 1.06, y = cy + Math.sin(a) * d * .92; c.beginPath(); c.arc(x, y, 16 + r() * 12, a + 1.9, a + 3.6); c.stroke(); }
     }
   }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; __treeTex.set(key, t); return t;
 }
 function inkTree(o) {
   o = o || {}; const H = o.h ?? 900, s = new THREE.Sprite(new THREE.SpriteMaterial({ map: __treeCanvas(o.kind ?? 'round', o.seed ?? 1), transparent: true, alphaTest: .02, toneMapped: false }));
-  s.center.set(.5, 0); s.scale.set(H * .8, H, 1); s.userData.noInk = true; s.userData.noAO = true; s.userData.flat = true; s.name = 'tree'; return s;
+  s.center.set(.5, 0); s.scale.set(H * .8, H, 1); s.userData.noInk = true; s.userData.noAO = true; s.userData.flat = true; s.name = 'tree'; lod(s, 1e9, 1700); return s;
 }
 function canopyTree(o) {
+  // soft round canopies in two tones (refs/1-neighbourhood, sheet-a's last panel): a slim trunk, three smooth lobes
   o = o || {}; const H = o.h ?? 700, r = rng((o.seed ?? 1) * 31 + 7), g = new THREE.Group();
-  const t = new THREE.Mesh(shared('tree-trunk', () => new THREE.CylinderGeometry(7, 11, 1, 8).translate(0, .5, 0)), mat(P.trunk)); t.scale.y = H * .45; t.castShadow = true; g.add(t);
-  for (let i = 0; i < 3; i++) { const R = H * (.22 - i * .03); const m = new THREE.Mesh(shared(`tree-blob${i}`, () => new THREE.IcosahedronGeometry(1, 1)), mat(i === 1 ? (o.deep ?? P.foliageDeep) : (o.col ?? P.foliage), { rough: 1 }));
-    m.material.flatShading = true; m.scale.set(R * (1 + r() * .2), R * (.85 + r() * .2), R * (1 + r() * .2)); m.position.set((r() - .5) * R * .9, H * (.6 + i * .12), (r() - .5) * R * .9); m.castShadow = true; m.receiveShadow = true; g.add(m); }
+  const t = new THREE.Mesh(shared('tree-trunk', () => new THREE.CylinderGeometry(5, 8, 1, 8).translate(0, .5, 0)), mat(P.trunk)); t.scale.y = H * .5; t.castShadow = true; g.add(t);
+  const light = o.col ?? P.foliage, deep = o.deep ?? P.foliageDeep;
+  for (let i = 0; i < 3; i++) { const R = H * (.21 - i * .028); const m = new THREE.Mesh(shared('tree-lobe', () => new THREE.IcosahedronGeometry(1, 3)), mat(i === 1 ? deep : light, { rough: 1 }));
+    m.scale.set(R * (1 + r() * .18), R * (.9 + r() * .15), R * (1 + r() * .18)); m.position.set((r() - .5) * R * .9, H * (.62 + i * .1), (r() - .5) * R * .9); m.castShadow = true; m.receiveShadow = true; g.add(m); }
   g.name = 'tree'; return g;
 }
 // contour lines on the paper: a smooth height field (o.hills) cut into levels every o.step, every fifth heavier; o.holes

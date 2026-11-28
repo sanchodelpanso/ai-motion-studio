@@ -182,8 +182,8 @@ export const ATLAS_MORE_CSS = `
 .loadnote i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .25); border-top-color: #F59E0B; animation: vf-spin 800ms linear infinite; }
 @keyframes vf-spin { to { transform: rotate(360deg); } }
 /* a card that takes its page's shape: no frame round it */
-.stage.atlas.fill, .stage.atlas.fill .view { border-radius: 0; box-shadow: none; }
-.stage.atlas.fill .loader { border-radius: 0; }
+.stage.atlas.fills, .stage.atlas.fills .view { border-radius: 0; box-shadow: none; }
+.stage.atlas.fills .loader { border-radius: 0; }
 
 /* ---- the narrow card (a phone): the bar in two rows, panels full width, the drawer a sheet at the foot ---- */
 .stage.atlas.narrow .head { height: auto; flex-wrap: wrap; row-gap: 0; padding: 8px 10px 0 14px; left: 8px; right: 8px; top: 8px; }
@@ -499,8 +499,8 @@ export class Atlas {
 
   /** A station: a numbered mark at a part's point that opens its stage ("02 Build", a line under it). */
   private addStation(id: string, pin: Pin, step: Step) {
-    const m = /^(\d\d)\s+(.*)$/.exec(pin.text), here = !!pin.go && pin.go === step.id;
-    const el = h('button', { class: `station${here ? ' here' : ''}`, type: 'button', 'aria-label': pin.tip ? `${pin.text}: ${pin.tip}` : pin.text, ...(here && { 'aria-current': 'true' }) },
+    const m = /^([A-Z]|\d\d)\s+(.*)$/.exec(pin.text), here = !!pin.go && pin.go === step.id, detail = !!m && /^[A-Z]$/.test(m[1]);
+    const el = h('button', { class: `station${here ? ' here' : ''}${detail ? ' detail' : ''}${pin.edge ? ' edge' : ''}`, type: 'button', 'aria-label': pin.tip ? `${pin.text}: ${pin.tip}` : pin.text, ...(here && { 'aria-current': 'true' }) },
       `${m ? `<b>${esc(m[1])}</b>` : ''}<span class="sn">${esc(m ? m[2] : pin.text)}</span>${pin.tip ? `<span class="st">${esc(pin.tip)}</span>` : ''}`);
     el.onclick = e => { e.stopPropagation(); if (pin.go && !here) this.on.open(pin.go); };
     el.style.display = 'none';
@@ -606,6 +606,7 @@ export class Atlas {
     for (const st of this.stations) {
       const p = flying ? null : anchor(st.pin.on, st.pin.anchor), shown = inside(p);
       st.el.style.display = shown ? '' : 'none';
+      if (st.pin.edge === 'right') { st.el.style.display = flying ? 'none' : ''; st.el.style.left = `${w - 40 - st.el.offsetWidth / 2}px`; st.el.style.top = `${hh * .5}px`; continue; }
       if (shown) { const [ox, oy] = st.pin.offset ?? [0, 0]; st.el.style.left = `${p![0] + ox}px`; st.el.style.top = `${p![1] + oy}px`; }
     }
     for (const it of this.handles) {
@@ -642,20 +643,22 @@ export class Atlas {
       // at rest the label sits where it was laid out, and its point there is kept; turned, it moves with its point
       if (!turned) c.base = [p![0], p![1]];
       const [x, y] = p!, lw = c.label.offsetWidth, lh = c.label.offsetHeight, d = turned && c.base ? [x - c.base[0], y - c.base[1]] : [0, 0];
-      const lx = Math.max(lw / 2 + 8, Math.min(right - lw / 2, c.c.at[0] + d[0]));
+      // (the drafting skin sets its labels in a column on their left edges; the others centre them)
+      const flush = this.lesson.skin === 'drafting';
+      const lx = flush ? Math.max(8, Math.min(right - lw, c.c.at[0] + d[0])) : Math.max(lw / 2 + 8, Math.min(right - lw / 2, c.c.at[0] + d[0]));
       // (and above the turntable's angle buttons at the foot)
       let ly = Math.max(top + lh / 2, Math.min(hh - lh / 2 - 58, c.c.at[1] + d[1]));
       // turned, two labels may meet: the later one steps clear of those already placed (below, else above)
       for (let k = 0; k < 4; k++) {
-        const hit = placed.find(([l, t, r, b]) => lx - lw / 2 < r && lx + lw / 2 > l && ly - lh / 2 < b && ly + lh / 2 > t);
+        const hit = placed.find(([l, t, r, b]) => (flush ? lx : lx - lw / 2) < r && (flush ? lx + lw : lx + lw / 2) > l && ly - lh / 2 < b && ly + lh / 2 > t);
         if (!hit) break;
         ly = hit[3] + lh / 2 + 6 <= hh - 8 ? hit[3] + lh / 2 + 6 : hit[1] - lh / 2 - 6;
       }
-      placed.push([lx - lw / 2, ly - lh / 2, lx + lw / 2, ly + lh / 2]);
+      placed.push(flush ? [lx, ly - lh / 2, lx + lw, ly + lh / 2] : [lx - lw / 2, ly - lh / 2, lx + lw / 2, ly + lh / 2]);
       c.label.style.left = `${lx}px`; c.label.style.top = `${ly}px`;
       c.dot.style.left = `${x}px`; c.dot.style.top = `${y}px`;
       // out of the label's side toward the point, along a short level run, then straight to the point
-      const toR = x > lx, sx = lx + (toR ? lw / 2 : -lw / 2), ex = sx + (toR ? 1 : -1) * Math.min(28, Math.abs(x - sx) * .4);
+      const toR = x > (flush ? lx + lw / 2 : lx), sx = flush ? (toR ? lx + lw : lx) : lx + (toR ? lw / 2 : -lw / 2), ex = sx + (toR ? 1 : -1) * Math.min(28, Math.abs(x - sx) * .4);
       c.line.setAttribute('d', `M${sx.toFixed(1)} ${ly.toFixed(1)} L${ex.toFixed(1)} ${ly.toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}`);
       void lh;
     }

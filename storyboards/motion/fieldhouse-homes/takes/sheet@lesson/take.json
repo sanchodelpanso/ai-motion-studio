@@ -5,7 +5,7 @@
  "dim": "3d",
  "span": ["overview","design","build","build-wall","move","set","set-joint","live"],
  "instances": [
-  {"id":"camera","type":"camera","about":"One orthographic camera at the sheets' angle (yaw 45, pitch 30): it flies across the sheet, never turns.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[170,0,170,45,30,6000,30,14000]}},
+  {"id":"camera","type":"camera","about":"One orthographic camera at the sheets' angle (yaw 45, pitch 30): it flies across the sheet, never turns.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[269,0,184,45,30,6000,30,12900]}},
   {"id":"sheet","type":"sheet","about":"The sheet: the rules round each drawing, registration ticks, the process line from drawing to drawing, the headings' anchors.","at":{"x":0,"y":0,"z":0},"params":{}},
   {"id":"studio","type":"studio","about":"01 Design: the five module types in a row, the client's home built from the knobs beside them, its explode, the road limits.","at":{"x":0,"y":0,"z":0},"params":{}},
   {"id":"factory","type":"factory","about":"02 Build: the factory line with its five stations, the gantry, the two-track chart, a module whose end wall comes apart.","at":{"x":0,"y":0,"z":0},"params":{}},

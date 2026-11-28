@@ -7,7 +7,7 @@
 // Channels: site (0 → 1 over four sites), route (0 legal, 1 shortest), hl, clock.
 // Anchors: factory, site, conflict.
 const O = LAYOUT.panels.move;
-const MAP = { lat: [38.25, 42.55], lon: [-80.7, -73.45], lat0: 40.4, w: 2800, h: 2181, size: 5700 };
+const MAP = { lat: [38.25, 42.55], lon: [-80.7, -73.45], lat0: 40.4, w: 2800, h: 2181, size: 6500 };
 const MK = MAP.w / ((MAP.lon[1] - MAP.lon[0]) * Math.cos(MAP.lat0 * Math.PI / 180)), MS = MAP.size / MAP.w;
 // the sites: their routes (lat, lon) from the factory, where the shortcut fails and why, the card's figures
 const FACTORY_LL = [40.92, -77.05];
@@ -32,14 +32,16 @@ const SITES = [
 
 function build(p) {
   const root = new THREE.Group(), g = new THREE.Group(), A = {}, S = { last: '', site: -1, route: -1 };
-  root.userData.anchors = A; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g;
+  root.userData.anchors = A; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g; stageOf(g, O[0], O[1]);
   // the map's top left on the paper, and a point of the map (lat, lon) in the world (on the map's plane, toward the camera)
-  const tl = onSheet(-MAP.size / 2 + 120, -MAP.size * MAP.h / MAP.w / 2 - 60); S.tl = [tl[0], 0, tl[1]];
+  const tl = onSheet(-MAP.size / 2, -MAP.size * MAP.h / MAP.w / 2); S.tl = [tl[0], 0, tl[1]];
   S.at = (lat, lon, lift = 0) => { const x = (lon - MAP.lon[0]) * Math.cos(MAP.lat0 * Math.PI / 180) * MK * MS, y = (MAP.lat[1] - lat) * MK * MS, q = faceAt(S.tl, x, -y); return [q[0] + TOWARD.x * lift, q[1] + TOWARD.y * lift, q[2] + TOWARD.z * lift]; };
   // the map itself, printed on the sheet (drawn under everything of the drawing, never hidden by the paper)
   const sm = new THREE.SpriteMaterial({ color: '#ffffff', transparent: false, depthTest: false, depthWrite: false, toneMapped: false });
   const map = new THREE.Sprite(sm); map.center.set(0, 1); map.scale.set(MAP.size, MAP.size * MAP.h / MAP.w, 1); map.position.set(...S.tl); map.renderOrder = 1;
   map.userData.noInk = true; map.userData.noAO = true; map.userData.flat = true; g.add(map);
+  { const W = MAP.size, H = MAP.size * MAP.h / MAP.w, box = (o) => { const c = [[-o, o], [W + o, o], [W + o, -H - o], [-o, -H - o]].map(([u, v]) => faceAt(S.tl, u, v)); return [c[0], c[1], c[1], c[2], c[2], c[3], c[3], c[0]]; };
+    for (const [o, w, op] of [[0, 1.4, .8], [46, .7, .55]]) { const l = solidLines(box(o), { col: P.line, w, opacity: op }); l.material.depthTest = false; l.renderOrder = 2; l.userData.noInk = true; g.add(l); } }
   MODELS.texture(ASSETS + 'map/map.jpg').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; sm.map = t; sm.needsUpdate = true; });
   // the routes (written when the choice changes), the flag, the convoy, the site's ring
   const over = (l, ord) => { l.material.depthTest = false; l.renderOrder = ord; g.add(l); return l; };
@@ -47,7 +49,7 @@ function build(p) {
   S.short = over(dotted([[0, 0, 0], [0, 1, 0]], { col: P.line, w: 2.4, dash: 40, gap: 30, opacity: .9 }), 4);
   S.dot = (col, r) => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const c = cv.getContext('2d'); c.fillStyle = col; c.beginPath(); c.arc(32, 32, 24, 0, 7); c.fill(); c.lineWidth = 6; c.strokeStyle = '#f6f4ef'; c.stroke(); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, depthWrite: false, toneMapped: false })); s.scale.set(r, r, 1); s.renderOrder = 6; s.userData.noInk = true; s.userData.flat = true; g.add(s); return s; };
   S.convoy = [S.dot('#3a3530', 52), S.dot(P.terra, 78), S.dot('#3a3530', 52)];
-  S.ring = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d'); c.lineWidth = 8; c.strokeStyle = P.terra; c.beginPath(); c.arc(64, 64, 52, 0, 7); c.stroke(); c.lineWidth = 3; c.beginPath(); c.arc(64, 64, 34, 0, 7); c.stroke(); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, depthWrite: false, toneMapped: false })); s.scale.set(230, 230, 1); s.renderOrder = 5; s.userData.noInk = true; s.userData.flat = true; g.add(s); return s; })();
+  S.ring = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d'); c.lineWidth = 8; c.strokeStyle = P.terra; c.beginPath(); c.arc(64, 64, 52, 0, 7); c.stroke(); c.lineWidth = 3; c.beginPath(); c.arc(64, 64, 34, 0, 7); c.stroke(); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, depthWrite: false, toneMapped: false })); s.scale.set(150, 150, 1); s.renderOrder = 5; s.userData.noInk = true; s.userData.flat = true; g.add(s); return s; })();
   S.flag = null; S.card = null;
   return root;
 }
@@ -69,9 +71,9 @@ function update(root, p, ch) {
     if (S.flag) g.remove(S.flag); S.flag = null;
     if (ri) {
       const [la, lo] = site.short[site.stop], q = S.at(la, lo, 60);
-      S.flag = lettering([{ text: `✕  ${site.why}`, px: 14, weight: 700, col: '#f6f4ef', track: .06 }], { scale: 5.2, base: 'bottom', depthTest: false, order: 9 });
-      // a terracotta plate behind the words
-      const cv = S.flag.material.map.image, c = cv.getContext('2d'); c.globalCompositeOperation = 'destination-over'; c.fillStyle = P.terra; c.fillRect(0, 0, cv.width, cv.height); S.flag.material.map.needsUpdate = true;
+      S.flag = lettering([{ text: `✕  ${site.why}`, px: 13, weight: 700, col: P.terra, track: .08 }], { scale: 5, base: 'bottom', depthTest: false, order: 9 });
+      // a paper plate ruled in terracotta behind the words, as a drawing's warning note
+      const cv = S.flag.material.map.image, c = cv.getContext('2d'); c.globalCompositeOperation = 'destination-over'; c.fillStyle = 'rgba(249,247,241,.97)'; c.fillRect(0, 0, cv.width, cv.height); c.globalCompositeOperation = 'source-over'; c.strokeStyle = P.terra; c.lineWidth = 3; c.strokeRect(1.5, 1.5, cv.width - 3, cv.height - 3); S.flag.material.map.needsUpdate = true;
       // (over its point, or under it near the map's top, where the tour's pill and the sheet's edge are)
       S.flag.position.set(q[0], q[1], q[2]); S.flag.center.set(.5, la > 41.3 ? 1.5 : -.35); g.add(S.flag);
       S.conflict = q;

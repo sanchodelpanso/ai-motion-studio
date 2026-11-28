@@ -17,19 +17,20 @@ function build(p) {
     A[`go-${id}`] = at(l + 260, b - 240);
     A[`exit-${id}`] = at(r - 600, sy + 920);
   }
-  root.add(solidLines(rules, { col: P.line, w: .8, opacity: .28 }));
-  root.add(solidLines(ticks, { col: P.line, w: 1, opacity: .7 }));
+  // (the sheet's rules, ticks and process line are the whole sheet's: inside a stage they would be stray marks)
+  root.add(lod(solidLines(rules, { col: P.line, w: .8, opacity: .28 }), 1e9, 6500));
+  root.add(lod(solidLines(ticks, { col: P.line, w: 1, opacity: .7 }), 1e9, 6500));
   // the process line: across each row from drawing to drawing, and from the top row's end back to the bottom row's start
   const S = LAYOUT.sheet, piece = (pts) => {
     const curve = new THREE.CatmullRomCurve3(pts.map(([sx, sy]) => new THREE.Vector3(...at(sx, sy))), false, 'centripetal', .5), n = Math.max(12, Math.round(curve.getLength() / 60)), seg = [];
     for (let i = 0; i < n; i++) seg.push(curve.getPointAt(i / n).toArray(), curve.getPointAt((i + 1) / n).toArray());
-    root.add(dotted(seg, { col: P.terra, w: 1.8, dash: 70, gap: 60, opacity: .8 }));
-    const e = curve.getPointAt(1), d = curve.getTangentAt(1); root.add(arrowHead([e.x, 4, e.z], [d.x, d.z], P.terra, 4));
+    root.add(lod(dotted(seg, { col: P.terra, w: 1.8, dash: 70, gap: 60, opacity: .8 }), 1e9, 6500));
+    const e = curve.getPointAt(1), d = curve.getTangentAt(1); root.add(lod(arrowHead([e.x, 4, e.z], [d.x, d.z], P.terra, 4), 1e9, 6500));
   };
   const gap = (a, b, y) => piece([[S[a][0] + W / 2 - 380, y], [(S[a][0] + S[b][0]) / 2, y - 60], [S[b][0] - W / 2 + 380, y]]);
   gap('design', 'build', S.design[1] + H / 2 - 320); gap('build', 'move', S.build[1] + H / 2 - 320);
   piece([[S.move[0] - W / 2 + 900, S.move[1] + H / 2 + 120], [S.move[0] - W / 2 - 900, (S.move[1] + S.set[1]) / 2 + 40], [S.set[0] + W / 2 + 900, (S.move[1] + S.set[1]) / 2 + 200], [S.set[0] + W / 2 - 900, S.set[1] - H / 2 - 120]]);
-  gap('set', 'live', S.set[1] + H / 2 - 320); gap('live', 'block', S.live[1] + H / 2 - 320);
+  gap('set', 'live', S.set[1] + H / 2 - 320);
   // the sheet's title, printed in its last panel over the title block (far out only: close up, a stage's caption says it)
   const [bx, by] = LAYOUT.sheet.block, tp = at(bx - W / 2 + 300, by - H / 2 + 500);
   const title = lettering([

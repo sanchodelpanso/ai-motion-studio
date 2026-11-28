@@ -12,17 +12,19 @@ const JIB_Y = 1810, PARK = 1450;                             // the trolley's ra
 // the truck: where its wheels stand (cm, from showcases/homes/blender/kit.py's TRUCK)
 const TD = { steer: { x: 375, z: 102, r: 52 }, drive: { x: [30, -105], z: 92, r: 52 }, trail: { x: [-1220, -1350, -1480], z: 98, r: 40 }, cabPivot: [505, 110], bogie: -1350, deck: 116, load: -975 };
 // its route (the kingpin's path, x and z), where it stops
-const ROUTE = [[-4600, 1720], [-3300, 1560], [-2000, 1380], [-600, 1200], [500, 1170], [1600, 1340], [2900, 1900], [4300, 2700]], STOP = [-600, 1200];
+const ROUTE = [[-4600, 1720], [-3300, 1560], [-2000, 1380], [-600, 1200], [600, 1150], [1600, 900], [2400, 100], [3000, -1100], [3500, -2600]], STOP = [-600, 1200];
+// a visit in hours about its lift: comes in from L − .5, parked from L − .25 to L + .25, gone by L + .5 (each a stop)
+const VISIT = [.5, .25, .25, .5];
 const T_IN = 9, T_BRAKE = 3.2, T_OUT = 7, T_ACC = 4.5;        // seconds of the truck's own time: in (cruise, brake), out (pull away, cruise)
 const DAY = [7, 16];
 const JD = { at: [1750, 0, -700] };                         // DETAIL A, the module joint: where it stands
 
 function build(p) {
   const root = new THREE.Group(), g = new THREE.Group(), anchors = {}, S = { key: '', lifts: [], hold: false, last: '' };
-  root.userData.anchors = anchors; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g;
+  root.userData.anchors = anchors; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g; stageOf(g, O[0], O[1]);
   // ---- the ground: contours with the pads cut out (the home's, the crane's), gravel on them
   g.add(groundOf({ pads: [[0, 0, 2000, 1700, 5]], hills: [[-2400, -2600, 2400, 6], [2800, 1600, 2200, 4.5], [800, -3900, 1500, 3], [-2600, 3600, 1300, 2.5]], step: .2, tilt: 1.2 }));
-  treesAt(g, [[-200, -2100, 700, 'round', 2], [-3300, -500, 640, 'round', 3], [-2900, 2500, 520, 'bare', 4], [2600, 300, 480, 'bare', 8], [-1900, -1700, 560, 'round', 9]]);
+  treesAt(g, [[-200, -2100, 700, 'round', 2], [-3600, 1100, 640, 'round', 3], [-2900, 2500, 520, 'bare', 4], [2600, 300, 480, 'bare', 8]]);
   peopleAt(g, [[-700, 640, -.6], [600, 640, 2.2, 'walk'], [-1050, 1000, .9]]);
   // ---- the drafting marks: the home's length along its front, its height up the side
   const terra = { col: P.terra, w: 1.1, opacity: .95 }, L = 1200, zf = 950;
@@ -53,26 +55,28 @@ function build(p) {
     const fl = pbox(164, 24, 164, FH.floorEdge ??= mat(P.birchDeep)); fl.position.y = 0; up.add(fl);
     const cl = pbox(160, 90, 160, FH.sageWall ??= mat(P.sage)); cl.position.y = 24; up.add(cl);
     for (let i = 0; i < 6; i++) { const b = pbox(4, 90, 2.5, FH.battenMat ??= mat(P.sageDeep)); b.position.set(-80 + 14 + i * 28, 24, 81); up.add(b); }
-    const pipeUp = rod([-40, -2, 20], [-40, 80, 20], 4, copper); up.add(pipeUp);
+    const pipeUp = rod([84, -2, -30], [84, 80, -30], 4, copper); up.add(pipeUp);
     up.position.set(J[0], 140, J[2]); mergeStatic(up); d.add(up); S.jUp = up;
     // the plate, its bolts and washers; the gasket; the lower pipe and its coupling (they stay on the module below)
     const plate = pbox(70, 60, 3, steel); plate.position.set(J[0] + 60, 120, J[2] + 82); d.add(plate);
     for (const [bx, by] of [[-22, 10], [22, 10], [-22, 46], [22, 46]]) { const w = new THREE.Mesh(shared('washer', () => new THREE.CylinderGeometry(6, 6, 1.5, 16).rotateX(Math.PI / 2)), steel); w.position.set(J[0] + 60 + bx, 120 + by, J[2] + 84.5); d.add(w); const b = new THREE.Mesh(shared('bolt', () => new THREE.CylinderGeometry(4, 4, 5, 6).rotateX(Math.PI / 2)), steel); b.position.set(J[0] + 60 + bx, 120 + by, J[2] + 87); d.add(b); }
     const gk = pbox(150, 7, 7, rubber); gk.position.set(J[0] - 2, 140, J[2] + 76); d.add(gk); const gk2 = pbox(7, 7, 150, rubber); gk2.position.set(J[0] + 76, 140, J[2] - 2); d.add(gk2);
-    d.add(rod([J[0] - 40, 40, J[2] + 20], [J[0] - 40, 138, J[2] + 20], 4, copper)); const ring = pbox(14, 9, 14, steel); ring.position.set(J[0] - 40, 133, J[2] + 20); d.add(ring);
-    g.add(d);
+    d.add(rod([J[0] + 84, 40, J[2] - 30], [J[0] + 84, 138, J[2] - 30], 4, copper)); const ring = pbox(14, 9, 14, steel); ring.position.set(J[0] + 84, 133, J[2] - 30); d.add(ring);
+    g.add(lod(d, 2300));
     const title = lettering([{ text: 'DETAIL A', px: 13, weight: 700, col: P.terra, track: .24 }, { text: 'MODULE JOINT · FULL SIZE', px: 11, weight: 600, col: '#6b645a', track: .16 }], { scale: 1.25, align: 'center' });
     const tq = faceAt([J[0], 0, J[2]], 0, -95); title.position.set(tq[0], tq[1], tq[2]); g.add(title); lod(title, 2600);
   }
   // ---- the crane (its parts from the kit) and the truck, when the kit's file lands; the home now
   S.hook = new THREE.Group(); g.add(S.hook);
-  S.cables = solidLines([[0, 0, 0], [0, 1, 0]], { col: '#5d5a56', w: 1, opacity: .9 }); g.add(S.cables);
+  S.cables = solidLines([[0, 0, 0], [0, 1, 0]], { col: '#4a4744', w: 1.4, opacity: .95 }); g.add(S.cables);
   withKit(() => {
     const c = S.crane = { root: new THREE.Group(), slew: new THREE.Group(), trolley: null, hook: null };
     c.root.position.set(...CR.at); c.root.scale.setScalar(CR.s);
     const mast = ghost(kitPiece('crane_mast'), false), top = ghost(kitPiece('crane_slew'), false);
+    // (a crane drawn light: its own pale members, no ink round every one of them)
+    for (const o of [mast, top]) o.traverse(m => { if (m.isMesh) m.userData.noInk = true; });
     c.slew.add(top); c.slew.position.y = 0; c.root.add(mast, c.slew);
-    c.trolley = ghost(kitPiece('crane_trolley'), false); c.trolley.position.y = JIB_Y; c.slew.add(c.trolley);
+    c.trolley = ghost(kitPiece('crane_trolley'), false); c.trolley.traverse(m => { if (m.isMesh) m.userData.noInk = true; }); c.trolley.position.y = JIB_Y; c.slew.add(c.trolley);
     c.hook = kitPiece('crane_hook'); S.hook.add(c.hook);
     g.add(c.root);
     S.truck = truckRig(); if (S.truck) g.add(S.truck.root);
@@ -109,7 +113,7 @@ function lay(S, ch) {
   }
   // when each goes up (hours): 08:00, then as many as the day holds, the roof last
   const n = lifts.length, gap = Math.min(1.5, (14.5 - 8) / Math.max(1, n - 1));
-  lifts.forEach((it, i) => { it.L = 8 + i * gap; });
+  lifts.forEach((it, i) => { it.L = 8 + Math.round(i * gap * 4) / 4; });
   S.lifts = lifts;
 }
 function Hm(m) { return m.userData.spec.size[1]; }
@@ -171,7 +175,7 @@ function update(root, p, ch) {
   const knobH = DAY[0] + (DAY[1] - DAY[0]) * (ch.hour ?? .611), auto = ch.auto ?? 0;
   if (S.prevKnob !== knobH) { S.prevKnob = knobH; S.held = null; }
   let h;
-  if (auto >= 1) { h = 7.4 + (DAY[1] - 7.4) * Math.min(1, auto - 1); S.held = h; } else h = S.held ?? knobH;
+  if (auto >= 1) { h = 7.75 + (DAY[1] - 7.75) * Math.min(1, auto - 1); S.held = h; } else h = S.held ?? knobH;
   const mph = Math.round(stopOf(ch.wind ?? 0, 9)) * 5, hold = mph >= 30, gapK = eio(Math.max(0, Math.min(1, ch.gap ?? 0)));
   // the sun crosses the sky with the day (at 12:30, the look's own light)
   TUNE.keyYaw = 95 - (h - 7) * 23.5; TUNE.keyPitch = 22 + 38 * Math.sin(Math.PI * Math.max(0, Math.min(1, (h - 7) / 9.5)));
@@ -187,7 +191,7 @@ function update(root, p, ch) {
   let hookLoad = null, onTruck = null, event = '';
   for (const [i, it] of lifts.entries()) {
     const o = it.obj, L0 = it.L, [rx, ry, rz] = it.rest;
-    it.on = h < L0 - .6 ? 'ahead' : h < L0 || (held && i === active) ? 'truck' : h < L0 + .8 ? 'hook' : 'set';
+    it.on = h < L0 - VISIT[0] + 1e-4 ? 'ahead' : h < L0 || (held && i === active) ? 'truck' : h < L0 + .8 ? 'hook' : 'set';
     if (held && i > active) it.on = 'ahead';
     o.visible = it.on !== 'ahead'; it.straps.visible = it.on === 'truck';
     if (it.on === 'truck') onTruck = it;
@@ -199,7 +203,7 @@ function update(root, p, ch) {
     const sway = (mph / 40) * 22 * Math.sin(h * 140);
     o.position.set(CR.at[0] + Math.cos(slew) * reach + sway, y, CR.at[2] - Math.sin(slew) * reach); o.rotation.set(0, turn(pick.yaw, 0, across), 0);
     hookLoad = { y: y + it.size[1] + 200, it, slew, reach };
-    event = `${fmt(L0)} — ${it.kind === 'roof' ? 'ROOF CASSETTE UP' : `${i === 0 ? 'FIRST MODULE · ' : ''}${(it.name || 'module').toUpperCase()} GOING UP`}`;
+    event = `${fmt(h)} — ${it.kind === 'roof' ? 'ROOF CASSETTE UP' : `${i === 0 ? 'FIRST MODULE · ' : ''}${(it.name || 'module').toUpperCase()} GOING UP`}`;
   }
   if (held) event = `${fmt(h)} — LIFT ON HOLD · GUSTS ${mph} MPH, LIMIT 25`;
   else if (!event) {
@@ -233,7 +237,7 @@ function update(root, p, ch) {
     const R = S.truck;
     let vis = null;
     if (held) vis = { it: lifts[active], t: T_IN };
-    else for (const it of lifts) { const a0 = it.L - .6, a1 = it.L - .12, d0 = it.L + .22, d1 = it.L + .55; if (h >= a0 && h <= d1) { vis = { it, t: h < a1 ? (h - a0) / (a1 - a0) * T_IN : h < d0 ? T_IN : T_IN + .001 + (h - d0) / (d1 - d0) * T_OUT }; break; } }
+    else for (const it of lifts) { const a0 = it.L - VISIT[0], a1 = it.L - VISIT[1], d0 = it.L + VISIT[2], d1 = it.L + VISIT[3]; if (h > a0 + 1e-4 && h < d1 - 1e-4) { vis = { it, t: h < a1 ? (h - a0) / (a1 - a0) * T_IN : h < d0 ? T_IN : T_IN + .001 + (h - d0) / (d1 - d0) * T_OUT }; break; } }
     R.root.visible = !!vis;
     if (vis) {
       const q = truckAt(S, vis.t);
@@ -252,7 +256,7 @@ function update(root, p, ch) {
   const W = (x, y, z) => [g.position.x + x, y, g.position.z + z];
   A['day-a'] = W(...S.day[0]); A['day-b'] = W(...S.day[1]);
   const k = (h - DAY[0]) / (DAY[1] - DAY[0]); A['day-now'] = W(S.day[0][0] + (S.day[1][0] - S.day[0][0]) * k, 0, S.day[0][2] + (S.day[1][2] - S.day[0][2]) * k);
-  const wa = faceAt([CR.at[0], 0, CR.at[2]], -300, 640), wb = faceAt([CR.at[0], 0, CR.at[2]], -300, 1640);
+  const wa = faceAt([CR.at[0], 0, CR.at[2]], -430, 380), wb = faceAt([CR.at[0], 0, CR.at[2]], -430, 1150);
   A['wind-a'] = W(...wa); A['wind-b'] = W(...wb);
   const nx = onSheet(2700, 300); A.home = W(0, 760, 0); A.next = W(nx[0], 0, nx[1]);
   const top = S.lifts.find(it => it.kind === 'module' && it.rest[1] > 100);
@@ -260,7 +264,10 @@ function update(root, p, ch) {
   A.hold = W(CR.at[0], 2150 * CR.s, CR.at[2]);
   // the joint's detail: its parts, the line that opens it, the mark that leads to it
   { const J = JD.at, gy = gapK * 70; S.jUp.position.y = 140 + gy;
-    A['j-plate'] = W(J[0] + 80, 150 + gy * .5, J[2] + 82); A['j-gasket'] = W(J[0] + 20, 146 + gy * .3, J[2] + 80); A['j-services'] = W(J[0] - 40, 150 + gy * .5, J[2] + 20);
-    A['gap-a'] = W(...faceAt([J[0], 0, J[2]], -235, 30)); A['gap-b'] = W(...faceAt([J[0], 0, J[2]], -235, 230)); A['joint-pin'] = W(J[0] + 60, 420, J[2]); }
+    A['j-plate'] = W(J[0] + 60, 150, J[2] + 86); A['j-gasket'] = W(J[0] - 20, 141, J[2] + 80); A['j-services'] = W(J[0] + 86, 150 + gy * .5, J[2] - 30);
+    A['gap-a'] = W(...faceAt([J[0], 0, J[2]], -235, 30)); A['gap-b'] = W(...faceAt([J[0], 0, J[2]], -235, 230));
+    // the mark that opens it: at the home's own joint (its first upper module's corner), once that module is set
+    const upSet = S.lifts.find(it => it.kind === 'module' && it.rest[1] > 100 && it.on === 'set');
+    A['joint-pin'] = upSet ? W(upSet.rest[0] + upSet.size[0] / 2 - 40, upSet.rest[1] + 40, upSet.rest[2] - upSet.size[2] / 2) : null; }
 }
 const fmt = (h) => { const hh = Math.floor(h + 1e-6), mm = Math.round((h - hh) * 60 / 15) * 15; return `${String(mm === 60 ? hh + 1 : hh).padStart(2, '0')}:${String(mm === 60 ? 0 : mm).padStart(2, '0')}`; };

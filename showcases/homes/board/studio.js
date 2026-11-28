@@ -10,23 +10,24 @@ const O = LAYOUT.panels.design;
 const ROW = { x: -1500, z0: 1250, gap: 160 };          // the row of types: along -z from z0, their long sides along x
 const HOME = [1650, 0, 120];                            // where the client's home stands
 const TYPES = [
-  { name: 'Living', size: [1200, H0, 420], clad: 'birch', room: 'living' },
-  { name: 'Bedroom', size: [1080, H0, 420], clad: 'sage', room: 'bedroom' },
-  { name: 'Kitchen', size: [1200, H0, 420], clad: 'charcoal', room: 'kitchen' },
+  { name: 'Living', size: [1200, H0, 420], clad: 'sage', room: 'living' },
+  { name: 'Bedroom', size: [1080, H0, 420], clad: 'birch', room: 'bedroom', skylight: true },
+  { name: 'Kitchen', size: [1200, H0, 420], clad: 'concrete', room: 'kitchen' },
   { name: 'Bath core', size: [600, H0, 420], clad: 'charcoal', room: 'bath' },
   { name: 'Porch', size: [720, H0, 420], clad: 'birch', room: 'porch', open: true },
 ];
 
 function build(p) {
   const root = new THREE.Group(), g = new THREE.Group(), A = {}, S = { key: '', home: null, drop: 0, last: '' };
-  root.userData.anchors = A; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g;
+  root.userData.anchors = A; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g; stageOf(g, O[0], O[1]);
   g.add(groundOf({ pads: [[ROW.x, 0, 1500, 3000, 3], [HOME[0], HOME[2], 2100, 1700, 5]], hills: [[-2600, -2800, 2200, 5], [2600, 2600, 2400, 4], [-600, 3800, 1600, 3], [2400, -3600, 1500, 2.5]], step: .2 }));
   // ---- the row of types: open-topped, their near sides open or glazed so the rooms show, a name in front of each
   let z = ROW.z0;
   TYPES.forEach((t, i) => {
     const [L, , W] = t.size, at = [ROW.x, B, z - W / 2];
+    // each type clad on its outside faces, its roof on, its front glazed so its room shows (the porch an open frame)
     const spec = t.open ? { id: t.name, size: t.size, clad: t.clad, front: 'none', back: 'frame', left: 'frame', right: 'none', room: t.room, roof: 'none' }
-      : { id: t.name, size: t.size, clad: t.clad, front: 'frame', back: 'window', left: 'solid', right: 'glass', room: t.room, roof: 'none' };
+      : { id: t.name, size: t.size, clad: t.clad, front: 'glass', back: 'solid', left: 'solid', right: 'window', room: t.room, roof: 'flat', skylight: t.skylight };
     const m = moduleOf(spec, { near: 5600 }); m.position.set(at[0], at[1], at[2]); g.add(m);
     if (t.open) { const beams = new THREE.Group(); for (let k = 0; k < 6; k++) { const b = pbox(10, 12, W - 10, FH.floorEdge); b.position.set(-L / 2 + 40 + k * (L - 80) / 5, H0 - 12, 0); beams.add(b); } for (const zz of [-W / 2 + 6, W / 2 - 6]) { const r = pbox(L - 20, 14, 10, FH.floorEdge); r.position.set(0, H0 - 26, zz); beams.add(r); } mergeStatic(beams); m.add(beams); }
     const pl = texBox(L - 40, B, W - 40, 'concrete'); pl.position.set(at[0], 0, at[2]); g.add(pl);
@@ -46,11 +47,11 @@ function build(p) {
     const e = c.getPoint(1), d = c.getTangent(1), hd = arrowHead([e.x, e.y, e.z], [d.x, d.z], P.terra, 1.2); hd.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); g.add(hd);
     const m = c.getPoint(at), lab = lettering([{ text: word, px: 13, weight: 700, col: P.terra, track: .22 }], { scale: 4.6, align: 'center', base: 'bottom' }); lab.position.set(m.x, m.y + 30, m.z); g.add(lab);
   };
-  arc([ROW.x + 250, 400, ROW.z0 - 700], [HOME[0] - 420, 760, HOME[2] + 40], 1500, 'STACK', .62);
-  arc([ROW.x + 350, 360, zEnd + 500], [HOME[0] - 560, 430, HOME[2] - 520], 1000, 'ADD', .66);
+  arc([ROW.x + 150, 420, ROW.z0 - 650], [HOME[0] - 420, 780, HOME[2] + 40], 3600, 'STACK');
+  arc([ROW.x + 250, 420, zEnd + 450], [HOME[0] - 560, 460, HOME[2] - 520], 1750, 'ADD');
   // ---- the home's own marks, trees, people; the dotted lines of its explode and of the road limits (written as they change)
   treesAt(g, [[-3200, -1500, 640, 'round', 2], [-2600, 2300, 560, 'round', 5], [3300, -1400, 600, 'bare', 3], [3000, 1700, 520, 'round', 4], [200, -2600, 700, 'round', 6], [800, 2700, 480, 'bare', 9]]);
-  peopleAt(g, [[ROW.x + 820, ROW.z0 - 250, -.4], [HOME[0] - 700, HOME[2] + 900, .5, 'walk'], [HOME[0] + 900, HOME[2] + 700, 2.6]]);
+  peopleAt(g, [[ROW.x - 820, ROW.z0 + 250, -.4], [HOME[0] - 700, HOME[2] + 900, .5, 'walk'], [HOME[0] + 900, HOME[2] + 700, 2.6]]);
   S.lines = dotted([[0, 0, 0], [0, 1, 0]], { col: P.line, w: 1, dash: 10, gap: 10, opacity: .7 }); S.lines.visible = false; g.add(S.lines);
   S.road = dotted([[0, 0, 0], [0, 1, 0]], { col: P.terra, w: 1.2, dash: 14, gap: 10, opacity: .9 }); S.road.visible = false; g.add(S.road);
   return root;

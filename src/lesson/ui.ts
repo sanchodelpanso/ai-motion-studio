@@ -416,7 +416,8 @@ export class UI {
     Object.assign(this.view.style, { left: '0px', top: '0px', width: `${W}px`, height: `${H}px` });
     Object.assign(this.pinSvg.style, { width: `${W}px`, height: `${H}px` });
     (this.host.host as HTMLElement).style.aspectRatio = '';
-    this.stage.classList.add('fill'); this.stage.classList.toggle('narrow', narrow);
+    // (not 'fill': that is a slider's bar, whose rule put the whole card 19 px down)
+    this.stage.classList.add('fills'); this.stage.classList.toggle('narrow', narrow);
   }
 
   setMuted(m: boolean) { this.bar?.setMuted(m); this.muteBtn.innerHTML = m ? SVG.muted : SVG.sound; this.muteBtn.setAttribute('aria-label', m ? 'Turn sound on' : 'Mute sound'); this.muteBtn.setAttribute('aria-pressed', String(m)); }
