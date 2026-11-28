@@ -5,6 +5,14 @@
 //   studio frames <take> <seconds…> [--width 960]   the take drawn as the players draw it, JPEGs into .scratch/frames/
 //                                                  (open them with Read); a part whose code does not build is drawn
 //                                                  with its last good code, and said so
+//   studio frames <take> <seconds…> --focus         the same moments in the Focus view: the picture greyed, what the
+//                                                  voice is on filled in (a colour a subject), what it has left
+//                                                  behind and still shows hatched amber; with each measured in words
+//                                                  (the subject's middle against the centre zone, the leftovers)
+//   studio frames <take> <seconds…> --overlap       the same moments in the Overlap view: the frame inside a margin of
+//                                                  the world, pink where a thing hides part of another, orange where
+//                                                  the frame's edge cuts a thing (nothing coming in, going out or
+//                                                  travelling is marked); with each measured in words
 //   studio check [part|take …]                      what would not build or play: every part's code and every take's
 //                                                  graph, or those named; cheap, nothing drawn
 //   studio map                                     the board's map, written again into .studio/MAP.md
@@ -43,16 +51,20 @@ const needBoard = () => { if (!BOARD) { console.error('No board: STUDIO_BOARD is
 
 if (cmd === 'frames') {
   needBoard();
+  // (a checking view of the player's in place of the picture: --focus, --overlap)
+  let view;
+  for (const v of ['focus', 'overlap']) { const at = rest.indexOf(`--${v}`); if (at >= 0) { rest.splice(at, 1); view = v; } }
   const width = Number(flag('width', '960')), [take, ...times] = rest;
-  if (!take || !times.length) { console.error('studio frames <take> <seconds…> [--width 960]'); process.exit(1); }
+  if (!take || !times.length) { console.error('studio frames <take> <seconds…> [--width 960] [--focus | --overlap]'); process.exit(1); }
   const out = path.join('.scratch', 'frames');
   mkdirSync(out, { recursive: true });
   for (let i = 0; i < times.length; i += 12) {
-    const r = await call('POST', `${board}/motion/${encodeURIComponent(take)}/frames`, { times: times.slice(i, i + 12).map(Number), width });
+    const r = await call('POST', `${board}/motion/${encodeURIComponent(take)}/frames`, { times: times.slice(i, i + 12).map(Number), width, ...(view && { view }) });
     for (const f of r.frames) {
-      const file = path.join(out, `${take}-${f.t.toFixed(2)}.jpg`);
+      const file = path.join(out, `${take}-${f.t.toFixed(2)}${view ? `-${view}` : ''}.jpg`);
       if (f.jpeg) writeFileSync(file, Buffer.from(f.jpeg.replace(/^data:image\/\w+;base64,/, ''), 'base64'));
       console.log(`${file}${f.error ? `  error: ${f.error}` : ''}`);
+      if (f.viewText) console.log(f.viewText.split('\n').map(l => `  ${l}`).join('\n'));
     }
     for (const w of r.warnings ?? []) console.log(`warning: ${w}`);
   }
@@ -124,6 +136,6 @@ if (cmd === 'frames') {
   const r = await call(method.toUpperCase(), route, json === undefined ? undefined : JSON.parse(json));
   console.log(typeof r === 'string' ? r : JSON.stringify(r, null, 1));
 } else {
-  console.log('studio frames <take> <seconds…> [--width 960] · studio check [part|take …] · studio map · studio where <text…> · studio at <scene|take> <seconds> · studio play <scene> <take> · studio promote <take> <part…> · studio deps [diff|apply|ack|drop <id> | add <original> <copy> | touched <file>] · studio api <METHOD> <path> [json]');
+  console.log('studio frames <take> <seconds…> [--width 960] [--focus | --overlap] · studio check [part|take …] · studio map · studio where <text…> · studio at <scene|take> <seconds> · studio play <scene> <take> · studio promote <take> <part…> · studio deps [diff|apply|ack|drop <id> | add <original> <copy> | touched <file>] · studio api <METHOD> <path> [json]');
   process.exit(cmd ? 1 : 0);
 }

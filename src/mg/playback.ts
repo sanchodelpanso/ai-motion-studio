@@ -11,6 +11,10 @@ import { wordAtOf } from './edit.ts';
 import { evaluate } from './evaluate.ts';
 import { cameraCuts, cutPlaying, opening, throughCut, type CameraCut } from './camcuts.ts';
 import { compileComponents, paintFlat } from './flat.ts';
+import { focusPlan, type FocusPlan } from './focus.ts';
+import { paintFocus3d, paintFocusFlat, type FocusReport } from './focus-view.ts';
+import { overlapPlan, type OverlapPlan } from './overlap.ts';
+import { paintOverlap3d, paintOverlapFlat, type OverlapReport } from './overlap-view.ts';
 import { Renderer3D, compile3D, onModelLanded, type Compiled3D } from './render3d.ts';
 import { solveTiming, type Timing } from './time.ts';
 import type { ComponentDef, LookPatch, MotionPart, Sequence } from './types.ts';
@@ -41,7 +45,7 @@ export interface PlayedScene {
  * A scene drawn from its graph: an AnimaticScene that says which take it is, with the graph and windows it was sent.
  * `preview` draws it from another state of its graph (solved here, at once) while a clip is dragged; null goes back.
  */
-export type MotionScene = AnimaticScene & { motion: string; played: PlayedScene; /** A 3D scene's nodes in the frame it drew last, where each shows (frame px). */ nodes?: () => { id: string; type: string; rect: [number, number, number, number] }[]; /** How long its transition in runs: the scene before shows through it that long. */ inFor: number; /** Its clips' windows in scene seconds (a span's, moved onto this scene). */ timing: Timing; /** The take as it draws, on the take's clock. */ shown(): { seq: Sequence; timing: Timing }; preview(seq: Sequence | null): void; /** Lets its 3D world go at once (when the takes are fetched again). */ release?(): void; /** A 3D scene's renderer, built if it is not (the Camera view draws its world from outside through it). */ world?(): Renderer3D };
+export type MotionScene = AnimaticScene & { motion: string; played: PlayedScene; /** A 3D scene's nodes in the frame it drew last, where each shows (frame px). */ nodes?: () => { id: string; type: string; rect: [number, number, number, number] }[]; /** How long its transition in runs: the scene before shows through it that long. */ inFor: number; /** Its clips' windows in scene seconds (a span's, moved onto this scene). */ timing: Timing; /** The take as it draws, on the take's clock. */ shown(): { seq: Sequence; timing: Timing }; preview(seq: Sequence | null): void; /** Lets its 3D world go at once (when the takes are fetched again). */ release?(): void; /** A 3D scene's renderer, built if it is not (the Camera view draws its world from outside through it). */ world?(): Renderer3D; /** The scene s seconds in as the Focus view shows it (focus-view.ts), drawn into a canvas whose transform is in frame px. */ focus(c: CanvasRenderingContext2D, s: number): FocusReport; /** The same in the Overlap view (overlap-view.ts). */ overlap(c: CanvasRenderingContext2D, s: number): OverlapReport };
 
 /** A take's windows in a scene's own seconds: a span's moved back by where the scene starts in it. */
 function sceneTiming(timing: Timing, off: number): Timing {
@@ -86,6 +90,12 @@ export function setLookTrial(board: string, patch: LookPatch | null) {
   listeners.forEach(fn => fn());
 }
 
+/** What a checking view reads off a take as it draws now (focus.ts, overlap.ts), worked out once for each state of its graph. */
+function planOf<T>(now: () => { seq: Sequence; timing: Timing }, make: (seq: Sequence, timing: Timing) => T): () => T {
+  let had: { of: object; plan: T } | null = null;
+  return () => { const of = now(); return (had?.of === of ? had : (had = { of, plan: make(of.seq, of.timing) })).plan; };
+}
+
 /** A take as a scene the players draw: each frame is its graph evaluated at that second on the voice. */
 export function motionScene(p: PlayedScene, board?: string, worlds?: Worlds): MotionScene {
   if (p.seq.dim === '3d') return motionScene3d(p, board, worlds);
@@ -95,6 +105,7 @@ export function motionScene(p: PlayedScene, board?: string, worlds?: Worlds): Mo
     // a node whose component has no code yet (a draft's, or a take's before its code is written) is its placeholder
     missing: paintPlaceholder, ...(p.frame && { frame: p.frame }),
   });
+  const beats = planOf<FocusPlan>(() => now, focusPlan), fits = planOf<OverlapPlan>(() => now, overlapPlan);
   return {
     motion: p.key, played: p, timing: sceneTiming(timing, off), inFor: p.transition ? transitionLength(p.transition) : p.span?.offset ? 0 : .6,
     shown: () => now,
@@ -104,6 +115,8 @@ export function motionScene(p: PlayedScene, board?: string, worlds?: Worlds): Mo
     },
     frame: (c, s, d, prev) => made.frame(c, s, d, k => paint(k, s), prev),
     draw: (c, s) => paint(c, s),
+    focus: (c, s) => paintFocusFlat(c, evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }), made, beats().at(s + off), beats(), { s, d: p.duration, ...(p.frame && { frame: p.frame }) }),
+    overlap: (c, s) => paintOverlapFlat(c, evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }), made, fits(), { s, d: p.duration, ...(p.frame && { frame: p.frame }) }),
     background: (c, s) => made.frame(c, s, p.duration, () => {}),
     palette: {},
   };
@@ -181,6 +194,7 @@ function motionScene3d(p: PlayedScene, board?: string, worlds: Worlds = new Map(
   const timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] }, off = p.span?.offset ?? 0;
   const held3d = shared, world = () => held3d.get();
   let now = { seq: p.seq, timing }, last: ReturnType<typeof evaluate> | null = null;
+  const beats = planOf<FocusPlan>(() => now, focusPlan), fits = planOf<OverlapPlan>(() => now, overlapPlan);
   // (a scene of a span draws the shot from where it has got to: s seconds into the scene is off + s into the take)
   const paint = (c: CanvasRenderingContext2D, s: number) => { last = evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }); world().draw(c, last, blenderPictures?.(p.key, s + off)); };
   // the look's sky, round the scene while a zoom grows it out of the scene before
@@ -206,6 +220,10 @@ function motionScene3d(p: PlayedScene, board?: string, worlds: Worlds = new Map(
       opening(c, p.transition, s, prev ?? null, k => paint(k, s), ground(), frame);
     },
     draw: (c, s) => paint(c, s),
+    // (the world as WebGL draws it, never a Blender render standing in: the id pass is of this world)
+    focus: (c, s) => { last = evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }); return paintFocus3d(c, world(), last, beats().at(s + off), beats()); },
+    // (no list of where its nodes show after this one: the picture is the frame with a margin round it)
+    overlap: (c, s) => { last = null; return paintOverlap3d(c, world(), evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }), fits()); },
     nodes: () => { const r = held3d.peek(); return last && r ? r.nodes(last) : []; },
     world,
     background: () => {},
@@ -296,6 +314,30 @@ export function paintGraph(c: CanvasRenderingContext2D, board: string, sceneId: 
   c.setTransform(k, 0, 0, k, 0, 0);
   if (seq.dim === '3d') paintWorld3d(c, frame); else paintWireframe(c, frame, { mode: 'camera' });
   return true;
+}
+
+/**
+ * The scene at `s` seconds into it in the Focus view (src/mg/focus-view.ts): its colour taken out, what the voice is on
+ * filled in, what it has left behind hatched. Null, with nothing drawn, for a scene that plays no graph.
+ */
+export function paintFocus(c: CanvasRenderingContext2D, board: string, sceneId: string, s: number): FocusReport | null {
+  return paintCheck(c, board, sceneId, ms => ms.focus(c, s));
+}
+/**
+ * The scene at `s` seconds into it in the Overlap view (src/mg/overlap-view.ts): the frame with a margin of the world
+ * round it, what hides part of another thing and what the frame's edge cuts marked. Null for a scene that plays no graph.
+ */
+export function paintOverlap(c: CanvasRenderingContext2D, board: string, sceneId: string, s: number): OverlapReport | null {
+  return paintCheck(c, board, sceneId, ms => ms.overlap(c, s));
+}
+function paintCheck<T>(c: CanvasRenderingContext2D, board: string, sceneId: string, paint: (ms: MotionScene) => T): T | null {
+  const ms = playedMotionScene(board, sceneId);
+  if (!ms) return null;
+  const [FW, FH] = ms.played.frame ?? [1600, 900], k = c.canvas.width / FW;
+  c.setTransform(k, 0, 0, k, 0, 0);
+  c.clearRect(0, 0, FW, FH);
+  c.save();
+  try { return paint(ms); } finally { c.restore(); }
 }
 
 export { opening } from './camcuts.ts';

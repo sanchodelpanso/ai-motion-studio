@@ -11,6 +11,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { evaluate } from '../../src/mg/evaluate.ts';
+import { LOOPING } from '../../src/mg/focus.ts';
+import { hidingMeant } from '../../src/mg/overlap.ts';
 import { solveTiming } from '../../src/mg/time.ts';
 import type { CoveredWord, ShownWord } from '../../src/mg/crossings.ts';
 import type { FrameOwn } from '../../src/mg/render3d-page.ts';
@@ -125,8 +127,6 @@ const r1 = (v: number) => Math.round(v * 10) / 10, r2 = (v: number) => Math.roun
 const pc = (v: number) => `${Math.round(v * 100)}%`;
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 const STOP = new Set(['this', 'that', 'with', 'from', 'your', 'have', 'into', 'only', 'what', 'when', 'they', 'them', 'then', 'than', 'more', 'most', 'each', 'every', 'just', 'also', 'over', 'here', 'there', 'were', 'will', 'which', 'about']);
-/** Channels that run round and round (a crowd walking, beads riding): alive, never "something happening". */
-const LOOPING = new Set(['walk', 'flow', 'busy', 'spin', 'steam', 'pulse', 'scroll', 'float', 'stream', 'caret', 'bob']);
 /** Channels that bring a thing in. */
 const REVEAL = ['in', 'count', 'rise', 'draw', 'write', 'type', 'photo', 'paper', 'open', 'fill'];
 /** Types too common to be a twin when two show (a name, an arrow, a token). */
@@ -165,10 +165,8 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
       const share = k / n.inFrame; if (share < L.hiddenMin) continue;
       const cn = byId.get(c), rc = rel(c);
       if (isHeld(cn, rc)) continue;                                        // the held tag: its own finding
-      if (rn?.on === c || rc?.on === n.id) continue;                       // stands on it by design
-      if (linkEnds.includes(c)) continue;                                // an arrow running under its own end
-      if ((rc?.role === 'payload' || rc?.role === 'mark') && rc?.on === n.id) continue;
-      if (rn?.role === 'payload' && rc?.role === 'payload' && rn.on && rn.on === rc.on) continue;   // a heap going into one container
+      // meant: one stands on the other, an arrow runs under its own end, a heap goes into one container
+      if (hidingMeant(n.id, c, rn, rc, linkEnds)) continue;
       const showing = n.seen / n.inFrame, hard = true;
       add({ key: `hidden|${n.id}|${c}`, kind: 'hidden', level: hard ? 'hard' : 'soft', spec: 'staging', nodes: [n.id, c],
         line: `${named(ctx, n.id)} is ${pc(1 - showing)} hidden${Object.keys(n.by).length > 1 ? `, ${pc(share)} of it` : ''} behind ${named(ctx, c)}, ${boxPct(n.box, ctx.frame)}: move it clear, or take it out if this beat does not need it.${inFocus(n.id) ? ' The voice is on it.' : ''}` });

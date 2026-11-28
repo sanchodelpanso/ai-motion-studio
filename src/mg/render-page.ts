@@ -16,6 +16,10 @@ import type { AnimaticScene } from '../storyboard/animatic.ts';
 import type { StoryAsset } from '../storyboard/types.ts';
 import { evaluate } from './evaluate.ts';
 import { compileComponents, paintFlat } from './flat.ts';
+import { focusPlan, type FocusReport } from './focus.ts';
+import { paintFocusFlat } from './focus-view.ts';
+import { overlapPlan, type OverlapReport } from './overlap.ts';
+import { paintOverlapFlat } from './overlap-view.ts';
 import { paintPlaceholder } from './placeholder.ts';
 import type { Window } from './time.ts';
 import type { ComponentDef, Sequence, Value } from './types.ts';
@@ -49,8 +53,8 @@ export interface ParityFrame {
   error?: string;
 }
 /** A sequence's frames on their own: a scene made in the motion graph, with no drawing to compare it with. */
-export type FramesInput = Omit<ParityInput, 'legacy'> & { width?: number };
-export interface Frame { t: number; jpeg: string; error?: string }
+export type FramesInput = Omit<ParityInput, 'legacy'> & { width?: number; /** Each frame in one of the player's checking views (focus-view.ts, overlap-view.ts), with what it marks measured. */ view?: 'focus' | 'overlap' };
+export interface Frame { t: number; jpeg: string; error?: string; focus?: FocusReport; overlap?: OverlapReport }
 /** A component drawn on its own (MG-07's component check): at rest as each node has it, and every channel at 0, ½ and 1. */
 export interface SpecimenInput {
   /** The look's components compiled with this type's code in it (componentsSource). */
@@ -464,22 +468,24 @@ window.__mg = {
     o.fillText(names.length ? `parts: ${names.join(', ')} (untinted: the thing itself)` : 'no parts yet: name them by box and joint, in percent', x2, TOP / 2);
     return out.toDataURL('image/png');
   },
-  async frames({ components, seq, defs, laid, solved, d, times, assets, width = W }) {
+  async frames({ components, seq, defs, laid, solved, d, times, assets, width = W, view }) {
     await loadAssetImages({ assets });
     const compiled = compileComponents(components), timing = { laid: new Map(laid), solved: new Map(solved), dropped: [] };
     const c = canvas(), out = document.createElement('canvas');
     out.width = width; out.height = Math.round(width * H / W);
-    const k = out.getContext('2d')!;
+    const k = out.getContext('2d')!, beats = view === 'focus' ? focusPlan(seq, timing) : null, fits = view === 'overlap' ? overlapPlan(seq, timing) : null;
     return times.map(t => {
-      let error: string | undefined;
+      let error: string | undefined, marked: FocusReport | undefined, fitted: OverlapReport | undefined;
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.save();
       try {
         const frame = evaluate(seq, t, { timing, defs });
-        compiled.frame(c, t, d, x => paintFlat(x, frame, compiled, { missing: paintPlaceholder }));
+        if (beats) marked = paintFocusFlat(c, frame, compiled, beats.at(t), beats, { s: t, d });
+        else if (fits) fitted = paintOverlapFlat(c, frame, compiled, fits, { s: t, d });
+        else compiled.frame(c, t, d, x => paintFlat(x, frame, compiled, { missing: paintPlaceholder }));
       } catch (e) { error = (e as Error).message; }
       c.restore();
       k.drawImage(c.canvas, 0, 0, out.width, out.height);
-      return { t, jpeg: out.toDataURL('image/jpeg', .88), ...(error && { error }) };
+      return { t, jpeg: out.toDataURL('image/jpeg', .88), ...(error && { error }), ...(marked && { focus: marked }), ...(fitted && { overlap: fitted }) };
     });
   },
 };

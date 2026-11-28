@@ -13,6 +13,10 @@ import { forgetPrints, measurePrints, recordPrints, type CoveredWord, type Shown
 import { ownOf, type OwnFrame } from './own.ts';
 import { attentionOf, type Attention } from './attention.ts';
 import { annotate, type AnnotateInput } from './annotate.ts';
+import { focusPlan, type FocusReport } from './focus.ts';
+import { paintFocus3d } from './focus-view.ts';
+import { overlapPlan, type OverlapReport } from './overlap.ts';
+import { paintOverlap3d } from './overlap-view.ts';
 import { solveTiming } from './time.ts';
 import { loadAssetImages } from '../storyboard/asset-images.ts';
 import type { StoryAsset } from '../storyboard/types.ts';
@@ -48,17 +52,24 @@ export interface Frames3DInput {
    * pairs: [a, b] node pairs whose distance in the picture is measured (a name and what it names).
    */
   own?: boolean | { long?: number; pad?: number; motion?: number; foot?: boolean; pairs?: [string, string][] };
+  /**
+   * Each frame in one of the player's checking views instead of as it plays, with what the view marks measured: "focus"
+   * (focus-view.ts: its colour taken out, what the voice is on filled in, what it has left behind hatched; Frame3D.focus),
+   * "overlap" (overlap-view.ts: the frame inside a margin of the world, what hides part of another thing and what the
+   * frame's edge cuts; Frame3D.overlap). A camera cut plays unmarked.
+   */
+  view?: 'focus' | 'overlap';
 }
 /** A frame's owner map with its attention, and each node's outline on the ground when asked (foot). */
 export type FrameOwn = OwnFrame & { attention?: Attention; foot?: Record<string, [number, number][]> };
-export interface Frame3D { t: number; jpeg: string; ms: number; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number]; off?: true }[]; plan?: Plan3D; crossings?: string[]; words?: ShownWord[]; covered?: CoveredWord[]; sig?: number[]; own?: FrameOwn }
+export interface Frame3D { t: number; jpeg: string; ms: number; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number]; off?: true }[]; plan?: Plan3D; crossings?: string[]; words?: ShownWord[]; covered?: CoveredWord[]; sig?: number[]; own?: FrameOwn; focus?: FocusReport; overlap?: OverlapReport }
 /** A 3D component on its own (MG-07's check, in 3D): each node at rest, and every channel at 0, ½ and 1, seen from three-quarters. */
 export interface Specimen3DInput { style: string; codes: ComponentCode[]; type: string; def: ComponentDef; samples: { label: string; params: Record<string, Value> }[] }
 declare global { interface Window { __mg3d?: { ready: boolean; frames(input: Frames3DInput): Promise<Frame3D[]>; specimens(input: Specimen3DInput): Promise<SpecimenResult>; annotate(input: AnnotateInput): Promise<string> } } }
 
 window.__mg3d = {
   ready: true,
-  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900, assets, laid, solved, overlay, rects, plan, frame = [1600, 900], crossings: crossing, words: wording, sig, crop, own }) {
+  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900, assets, laid, solved, overlay, rects, plan, frame = [1600, 900], crossings: crossing, words: wording, sig, crop, own, view }) {
     const crossings = crossing || wording;
     const ownO = own ? (own === true ? {} : own) : null;
     if (assets) await loadAssetImages({ assets });
@@ -68,7 +79,7 @@ window.__mg3d = {
     canvas.width = out.width = width; canvas.height = out.height = height;
     const timing = laid && solved ? { laid: new Map(laid), solved: new Map(solved), dropped: [] } : solveTiming(seq);
     const r = new Renderer3D(canvas, compile3D(look3dSource(style, codes, labels, overlay)), frame), all = { ...KIT_DEFS, ...defs };
-    const c = out.getContext('2d')!, cuts = cameraCuts(seq, timing);
+    const c = out.getContext('2d')!, cuts = cameraCuts(seq, timing), beats = view === 'focus' ? focusPlan(seq, timing) : null, fits = view === 'overlap' ? overlapPlan(seq, timing) : null;
     await document.fonts?.ready;
     try {
       const shots: Frame3D[] = [];
@@ -116,7 +127,13 @@ window.__mg3d = {
               owned = { ...map.frame, attention: attentionOf(out, plate, earlier, map, frame), ...(ownO!.foot && { foot: footprints(r) }) };
             } catch (e) { owned = { grid: [0, 0], pad: 0, nodes: [], free: 0, skipped: [`the owner map failed: ${(e as Error).message}`] }; }
           }
-          shots.push({ t, ms, jpeg: sig ? '' : crop ? cropped(out, crop) : out.toDataURL('image/jpeg', .9), ...(rects && { nodes: r.nodes(state) }), ...(planned && { plan: planned }), ...(crossed && crossing && { crossings: crossed }), ...(shown && { words: shown }), ...(covered && { covered }), ...(sig && { sig: brightness(out) }), ...(owned && { own: owned }) });
+          // a checking view, in place of the picture once everything else is measured from it
+          let marked: FocusReport | undefined, fitted: OverlapReport | undefined;
+          if ((beats || fits) && !cut) {
+            c.setTransform(width / frame[0], 0, 0, height / frame[1], 0, 0);
+            if (beats) marked = paintFocus3d(c, r, state, beats.at(t), beats); else fitted = paintOverlap3d(c, r, state, fits!);
+          }
+          shots.push({ t, ms, jpeg: sig ? '' : crop ? cropped(out, crop) : out.toDataURL('image/jpeg', .9), ...(rects && { nodes: r.nodes(state) }), ...(planned && { plan: planned }), ...(crossed && crossing && { crossings: crossed }), ...(shown && { words: shown }), ...(covered && { covered }), ...(sig && { sig: brightness(out) }), ...(owned && { own: owned }), ...(marked && { focus: marked }), ...(fitted && { overlap: fitted }) });
         } catch (e) { shots.push({ t, ms: 0, jpeg: '', error: (e as Error).message }); }
       }
       return shots;

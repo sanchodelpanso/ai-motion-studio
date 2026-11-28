@@ -13,6 +13,8 @@ import { checkLines, listMeasures, measureRequest, removeMeasure } from '../moti
 import { sequenceRunning, writeSequence, writeTakeByHand } from '../motion/sequence-agent.ts';
 import { shareTypes } from '../motion/share.ts';
 import { componentsJobStatus, startComponentsJob } from '../motion/components-job.ts';
+import { focusText } from '../../src/mg/focus.ts';
+import { overlapText } from '../../src/mg/overlap.ts';
 import { isWord } from '../../src/mg/time.ts';
 import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
 import { codeFallbacks, codeProblem, componentsOf, logOps, motionPlay, motionSource, motionView, readCode, readMotion, sceneView, spanOf, timingOf, writeMotion } from '../motion/store.ts';
@@ -35,7 +37,7 @@ import { during } from '../activity.ts';
 import { codePart } from '../chat/code-read.ts';
 import { restoreVersion, typeVersionCode, typeVersions } from '../motion/versions.ts';
 import type { ChannelSpec, Clip, Instance, MotionDoc, MotionSceneView, MotionView } from '../../src/mg/types.ts';
-import { durationOf, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { durationOf, frameOf, type StoryboardDoc } from '../../src/storyboard/types.ts';
 
 /** The engine of the Blender frame rendering now, if one is (one at a time: each is a whole Blender). */
 let blenderFrame: string | null = null;
@@ -95,7 +97,13 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         rects: true adds each node's place, plan: true (3D) the plan
  *                                                         from straight above, {jpeg, text} (src/mg/plan3d.ts),
  *                                                         crossings: true (3D) each frame's words measured: lines
- *                                                         through them, words over words, words cut by the edge
+ *                                                         through them, words over words, words cut by the edge;
+ *                                                         view: "focus" draws each frame in the Focus view instead
+ *                                                         (src/mg/focus-view.ts: greyed, what the voice is on filled
+ *                                                         in, leftovers hatched), view: "overlap" in the Overlap view
+ *                                                         (src/mg/overlap-view.ts: the frame in a margin of the world,
+ *                                                         what hides what and what the edge cuts), each with what it
+ *                                                         marks measured ({focus | overlap, viewText})
  *                                                         (src/mg/crossings.ts); words: true (3D) every word each
  *                                                         frame shows, [{s, box (frame px), by}], and covered: words
  *                                                         something of another node covers; own: true or {long?, pad?,
@@ -720,7 +728,7 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
     const board = decodeURIComponent(fr[1]), key = decodeURIComponent(fr[2]), doc = await readStoryboard(board), motion = await readMotion(board), seq = motion?.sequences[key];
     if (!motion || !seq) return reply(res, 404, { error: `No motion graph "${key}".` });
-    const body = JSON.parse((await readBody(req)) || '{}') as { times?: unknown; width?: unknown; rects?: unknown; plan?: unknown; crossings?: unknown; words?: unknown; sig?: unknown; area?: unknown; own?: unknown };
+    const body = JSON.parse((await readBody(req)) || '{}') as { times?: unknown; width?: unknown; rects?: unknown; plan?: unknown; crossings?: unknown; words?: unknown; sig?: unknown; area?: unknown; own?: unknown; view?: unknown };
     const times = Array.isArray(body.times) && body.times.length ? body.times.filter((t): t is number => typeof t === 'number' && t >= 0).slice(0, body.sig === true ? 600 : 12) : settledMoments(doc, seq);
     // a close-up: the area drawn about 1100 px across (the whole frame up to 3200 wide for it), the rest cut away
     const area = Array.isArray(body.area) && body.area.length === 4 && body.area.every(v => typeof v === 'number' && Number.isFinite(v)) ? (body.area as number[]) : null;
@@ -735,9 +743,9 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
       return { ...(num(o.long, 96, 640) !== undefined && { long: num(o.long, 96, 640) }), ...(num(o.pad, 0, 0.5) !== undefined && { pad: num(o.pad, 0, 0.5) }), ...(num(o.motion, 0.04, 1) !== undefined && { motion: num(o.motion, 0.04, 1) }), ...(o.foot === true && { foot: true }), ...(pairs?.length && { pairs }) };
     })() : undefined;
     if (ownAsk && seq.dim !== '3d') return reply(res, 400, { error: 'own (the owner and attention maps) is for 3D takes.' });
-    const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true, plan: body.plan === true, crossings: body.crossings === true, words: body.words === true, sig: body.sig === true, crop, ...(ownAsk && { owners: ownAsk }) });
+    const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true, plan: body.plan === true, crossings: body.crossings === true, words: body.words === true, sig: body.sig === true, crop, ...(ownAsk && { owners: ownAsk }), ...((body.view === 'focus' || body.view === 'overlap') && { view: body.view }) });
     const warnings = codeFallbacks(board);
-    return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }), ...(f.plan && { plan: f.plan }), ...(f.crossings && { crossings: f.crossings }), ...(f.words && { words: f.words }), ...(f.covered && { covered: f.covered }), ...(f.sig && { sig: f.sig }), ...(f.own && { own: f.own }) })), ...(crop && { area: crop.map(v => Math.round(v * 1000) / 10) }), ...(warnings.length && { warnings }) });
+    return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }), ...(f.plan && { plan: f.plan }), ...(f.crossings && { crossings: f.crossings }), ...(f.words && { words: f.words }), ...(f.covered && { covered: f.covered }), ...(f.sig && { sig: f.sig }), ...(f.own && { own: f.own }), ...(f.focus && { focus: f.focus, viewText: focusText(f.focus, frameOf(doc)) }), ...(f.overlap && { overlap: f.overlap, viewText: overlapText(f.overlap, frameOf(doc)) }) })), ...(crop && { area: crop.map(v => Math.round(v * 1000) / 10) }), ...(warnings.length && { warnings }) });
   }
   // The composition measures of a 3D take (tools/motion/compose.ts, docs/staging-checks/1-measures.md): what reads wrong
   // on screen, measured with no model, as findings with their numbers, a short report and pictures of the worst

@@ -58,13 +58,17 @@ export interface OwnOpts { long?: number; pad?: number; pairs?: [string, string]
 
 const VERT = THREE.ShaderLib.depth.vertexShader
   .replace('void main() {', 'uniform mat3 uvT;\nvarying vec2 vOwnUv;\nvoid main() {\n\tvOwnUv = ( uvT * vec3( uv, 1.0 ) ).xy;');
+// (peel: a second pass over the first one's picture, `front`, of `fres` px: what the first showed in a cell is left
+// out there, so the node behind it shows: who hides whom, in two draws however many nodes there are)
 const FRAG = `uniform vec3 idc; uniform sampler2D omap; uniform float useMap; uniform float cut; uniform float oOpacity;
+uniform sampler2D front; uniform vec2 fres; uniform float peel;
 varying vec2 vOwnUv;
 #include <logdepthbuf_pars_fragment>
 #include <clipping_planes_pars_fragment>
 void main() {
   #include <clipping_planes_fragment>
   if (useMap > 0.5) { if (texture2D(omap, vOwnUv).a * oOpacity < cut) discard; }
+  if (peel > 0.5) { vec4 f = texture2D(front, gl_FragCoord.xy / fres); if (f.a > 0.5 && distance(f.rg, idc.rg) < 0.002) discard; }
   #include <logdepthbuf_fragment>
   gl_FragColor = vec4(idc, 1.0);
 }`;
@@ -78,6 +82,7 @@ function idMaterial(k: number, src: AnyMat): THREE.ShaderMaterial {
     uniforms: {
       idc: { value: new THREE.Color((k & 255) / 255, (k >> 8) / 255, 0) }, omap: { value: useMap ? map : null }, useMap: { value: useMap ? 1 : 0 },
       cut: { value: Math.max(0.5, src.alphaTest ?? 0) }, oOpacity: { value: src.opacity ?? 1 }, uvT: { value: useMap ? map!.matrix.clone() : new THREE.Matrix3() },
+      front: { value: null }, fres: { value: new THREE.Vector2(1, 1) }, peel: { value: 0 },
     },
     side: src.side, transparent: src.transparent, depthTest: src.depthTest, depthWrite: src.depthWrite, depthFunc: src.depthFunc,
     polygonOffset: src.polygonOffset, polygonOffsetFactor: src.polygonOffsetFactor, polygonOffsetUnits: src.polygonOffsetUnits,
@@ -141,34 +146,64 @@ function chamfer(mask: Uint8Array, w: number, h: number): Float32Array {
   return d;
 }
 
+/** The world dressed for an id pass: every node that can own cells drawn flat in a colour of its own, the rest out of the pass. */
+export interface IdPass {
+  /** the nodes in the pass, in the order of their colours: nodes[k - 1] draws as k (red its low byte, green its high) */
+  nodes: { id: string; type: string; obj: THREE.Object3D }[];
+  index: Map<string, number>;
+  /** each node's meshes, by its colour: hide the others' to draw one alone */
+  meshesOf: Map<number, THREE.Mesh[]>;
+  /** each node's alpha and whether it shows at all yet */
+  info: Map<string, { a: number; on: boolean; type: string; held: boolean }>;
+  /** meshes left out because the pass could not dress them */
+  skipped: Set<string>;
+  /** Puts back every material and visibility the pass changed. */
+  restore(): void;
+}
+
 /**
- * The owner map of the frame the renderer drew last (call it after drawing, with the same frame state): `long` cells
- * along the frame's longer side (320), a margin of `pad` (0.25) of the frame round it, and the distances between the
- * pairs asked for. Puts back every material, visibility and renderer state it changes.
+ * Dresses the world the renderer drew last for an id pass (the same frame state): the caller draws it with no sky, fog
+ * or shadow update, reads who shows where, and calls restore. `least`: the alpha from which a node is in the pass (0.5:
+ * what is mostly there). `keep`: id materials kept from pass to pass, by mesh (never by the material they stand in for:
+ * a look shares one material between the meshes of many nodes), for a view that draws the pass every frame (a new
+ * shader material a mesh a frame is compiled a frame); left out, they are made and let go.
  */
-export function ownOf(r: Renderer3D, state: FrameState, o: OwnOpts = {}): OwnMap {
-  const [FW, FH] = r.framePx, long = o.long ?? 320, pad = o.pad ?? 0.25;
-  const gw = FW >= FH ? long : Math.max(8, Math.round(long * FW / FH)), gh = FW >= FH ? Math.max(8, Math.round(long * FH / FW)) : long;
-  const ox = Math.round(gw * pad), oy = Math.round(gh * pad), tw = gw + 2 * ox, th = gh + 2 * oy;
-  const info = layerInfo(state.layers);
+export function idPass(r: Renderer3D, state: FrameState, o: { least?: number; keep?: WeakMap<THREE.Object3D, THREE.ShaderMaterial[]> } = {}): IdPass {
+  const info = layerInfo(state.layers), least = o.least ?? 0.5;
   const shown = r.shown().filter(x => x.type !== 'camera' && x.type !== 'group');
   const rootOf = new Map<THREE.Object3D, string>(shown.map(x => [x.obj, x.id]));
-  const eligible = shown.filter(x => { const i = info.get(x.id); return !!i && i.a >= 0.5 && i.on; });
-  const index = new Map<string, number>(eligible.map((x, k) => [x.id, k + 1]));
-  const gl = r.renderer, scene = r.scene, cam = r.camera;
+  const nodes = shown.filter(x => { const i = info.get(x.id); return !!i && i.a >= least && i.on; });
+  const index = new Map<string, number>(nodes.map((x, k) => [x.id, k + 1]));
   const meshesOf = new Map<number, THREE.Mesh[]>(), hidden: THREE.Object3D[] = [], swapped: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [], made: THREE.Material[] = [];
   const skipped = new Set<string>();
   const ownerUp = (x: THREE.Object3D) => { for (let p: THREE.Object3D | null = x; p; p = p.parent) { const id = rootOf.get(p); if (id) return id; } return null; };
-  const back = { bg: scene.background, fog: scene.fog, over: scene.overrideMaterial, clear: gl.getClearColor(new THREE.Color()), alpha: gl.getClearAlpha(), rt: gl.getRenderTarget(), auto: gl.shadowMap.autoUpdate, view: (cam as THREE.PerspectiveCamera).view ? { ...(cam as THREE.PerspectiveCamera).view! } : null };
-  const target = new THREE.WebGLRenderTarget(tw, th, { type: THREE.UnsignedByteType, format: THREE.RGBAFormat, depthBuffer: true, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
-  const px = new Uint8Array(tw * th * 4), all = new Uint16Array(tw * th);
-  const read = (into: Uint16Array) => { gl.readRenderTargetPixels(target, 0, 0, tw, th, px); for (let y = 0; y < th; y++) { const row = (th - 1 - y) * tw; for (let x = 0; x < tw; x++) { const i = (row + x) * 4; into[y * tw + x] = px[i + 3] ? px[i] | (px[i + 1] << 8) : 0; } } };
-  const nodes: OwnNode[] = [], alone = new Map<string, Uint8Array>();
-  const want = new Set((o.pairs ?? []).map(p => p[1]));
+  const restore = () => {
+    for (const [m, mat] of swapped) { m.material = mat; m.visible = true; }
+    for (const ms of meshesOf.values()) for (const m of ms) m.visible = true;
+    for (const x of hidden) x.visible = true;
+    for (const m of made) m.dispose();
+    swapped.length = 0; hidden.length = 0; made.length = 0;
+  };
+  /** A mesh's material's id material in the colour k: made, or the one kept for it brought up to what the material is now. */
+  const dressed = (k: number, src: AnyMat, mesh: THREE.Mesh, slot: number): THREE.ShaderMaterial => {
+    const row = o.keep ? o.keep.get(mesh) ?? o.keep.set(mesh, []).get(mesh)! : null, had = row?.[slot];
+    if (!had || had.userData.src !== src) {
+      had?.dispose();
+      const s = idMaterial(k, src);
+      if (row) { s.userData.src = src; row[slot] = s; } else made.push(s);
+      return s;
+    }
+    const map = src.map ?? null, useMap = !!map && (src.transparent || (src.alphaTest ?? 0) > 0), u = had.uniforms;
+    if (map?.matrixAutoUpdate) map.updateMatrix();
+    (u.idc.value as THREE.Color).setRGB((k & 255) / 255, (k >> 8) / 255, 0); u.omap.value = useMap ? map : null; u.useMap.value = useMap ? 1 : 0;
+    u.cut.value = Math.max(0.5, src.alphaTest ?? 0); u.oOpacity.value = src.opacity ?? 1; if (useMap) (u.uvT.value as THREE.Matrix3).copy(map!.matrix);
+    had.side = src.side; had.transparent = src.transparent; had.depthTest = src.depthTest; had.depthWrite = src.depthWrite;
+    return had;
+  };
   try {
-    // what owns: each eligible node's meshes in its colour; everything else out of the pass
-    scene.updateMatrixWorld();
-    scene.traverse(x => {
+    // what owns: each node's meshes in its colour; everything else out of the pass
+    r.scene.updateMatrixWorld();
+    r.scene.traverse(x => {
       if (!x.visible) return;
       // a drawn line of a node (a path's dashes, an outline) owns its cells, in a copy of its own line material (its
       // width and dashes kept) in the node's colour; sprites, points and lines of nobody own nothing
@@ -188,11 +223,33 @@ export function ownOf(r: Renderer3D, state: FrameState, o: OwnOpts = {}): OwnMap
       const id = ownerUp(m), k = id ? index.get(id) : undefined, mats = (Array.isArray(m.material) ? m.material : [m.material]) as AnyMat[];
       if (!k || !owns(m, mats)) { m.visible = false; hidden.push(m); return; }
       try {
-        const ids = mats.map(mt => { const s = idMaterial(k, mt); made.push(s); return s; });
+        const ids = mats.map((mt, slot) => dressed(k, mt, m, slot));
         swapped.push([m, m.material]); m.material = Array.isArray(m.material) ? ids : ids[0];
         (meshesOf.get(k) ?? meshesOf.set(k, []).get(k)!).push(m);
       } catch (e) { m.visible = false; hidden.push(m); skipped.add(`${m.name || m.type} (${(e as Error).message})`); }
     });
+  } catch (e) { restore(); throw e; }
+  return { nodes, index, meshesOf, info, skipped, restore };
+}
+
+/**
+ * The owner map of the frame the renderer drew last (call it after drawing, with the same frame state): `long` cells
+ * along the frame's longer side (320), a margin of `pad` (0.25) of the frame round it, and the distances between the
+ * pairs asked for. Puts back every material, visibility and renderer state it changes.
+ */
+export function ownOf(r: Renderer3D, state: FrameState, o: OwnOpts = {}): OwnMap {
+  const [FW, FH] = r.framePx, long = o.long ?? 320, pad = o.pad ?? 0.25;
+  const gw = FW >= FH ? long : Math.max(8, Math.round(long * FW / FH)), gh = FW >= FH ? Math.max(8, Math.round(long * FH / FW)) : long;
+  const ox = Math.round(gw * pad), oy = Math.round(gh * pad), tw = gw + 2 * ox, th = gh + 2 * oy;
+  const gl = r.renderer, scene = r.scene, cam = r.camera;
+  const back = { bg: scene.background, fog: scene.fog, over: scene.overrideMaterial, clear: gl.getClearColor(new THREE.Color()), alpha: gl.getClearAlpha(), rt: gl.getRenderTarget(), auto: gl.shadowMap.autoUpdate, view: (cam as THREE.PerspectiveCamera).view ? { ...(cam as THREE.PerspectiveCamera).view! } : null };
+  const pass = idPass(r, state), { nodes: eligible, index, meshesOf, info, skipped } = pass;
+  const target = new THREE.WebGLRenderTarget(tw, th, { type: THREE.UnsignedByteType, format: THREE.RGBAFormat, depthBuffer: true, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+  const px = new Uint8Array(tw * th * 4), all = new Uint16Array(tw * th);
+  const read = (into: Uint16Array) => { gl.readRenderTargetPixels(target, 0, 0, tw, th, px); for (let y = 0; y < th; y++) { const row = (th - 1 - y) * tw; for (let x = 0; x < tw; x++) { const i = (row + x) * 4; into[y * tw + x] = px[i + 3] ? px[i] | (px[i + 1] << 8) : 0; } } };
+  const nodes: OwnNode[] = [], alone = new Map<string, Uint8Array>();
+  const want = new Set((o.pairs ?? []).map(p => p[1]));
+  try {
     scene.background = null; scene.fog = null; scene.overrideMaterial = null;
     gl.shadowMap.autoUpdate = false;
     cam.setViewOffset(gw, gh, -ox, -oy, tw, th); cam.updateProjectionMatrix();
@@ -228,14 +285,12 @@ export function ownOf(r: Renderer3D, state: FrameState, o: OwnOpts = {}): OwnMap
       nodes.push(n);
     }
   } finally {
-    for (const [m, mat] of swapped) { m.material = mat; m.visible = true; }
-    for (const ms of meshesOf.values()) for (const m of ms) m.visible = true;
-    for (const x of hidden) x.visible = true;
+    pass.restore();
     scene.background = back.bg; scene.fog = back.fog; scene.overrideMaterial = back.over;
     gl.setRenderTarget(back.rt); gl.setClearColor(back.clear, back.alpha); gl.shadowMap.autoUpdate = back.auto;
     if (back.view?.enabled) cam.setViewOffset(back.view.fullWidth, back.view.fullHeight, back.view.offsetX, back.view.offsetY, back.view.width, back.view.height); else cam.clearViewOffset();
     cam.updateProjectionMatrix();
-    target.dispose(); for (const m of made) m.dispose();
+    target.dispose();
   }
   // the frame's cells: who shows there (the node's place in `nodes`, from 1), and the held nodes' cells
   const at = new Map(nodes.map((n, i) => [index.get(n.id)!, i + 1])), owner = new Uint16Array(gw * gh), held = new Uint8Array(gw * gh);

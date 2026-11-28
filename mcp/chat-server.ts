@@ -509,12 +509,13 @@ function createServer() {
       jumps: z.boolean().optional().describe('On a motion graph, instead of the frames: where the scene jumps, measured at every point of its graph where something starts, ends, lands on a key or crosses a whole number (a jump: part of the frame changing within one frame, 1/24 s, while the frames either side hold still: something popping in or out, a value snapping), each with what happens in the graph there, and a sheet of each as the frame before and the frame after. Still stretches and smooth transitions are skipped: they are not jumps.'),
       measure: z.boolean().optional().describe('On a 3D take, instead of the frames: the scene watched with its voice, measured (no pictures): a number or name said that no words or logo on screen show (or show only after it is said), the hold after the last word and after a question, what lands just before the cut, stretches where nothing on screen changes for 2 s or more, and what the cut into it undoes. Look again after changing timing, holds or what a scene carries over.'),
       plan: z.boolean().optional().describe('On a 3D take, instead of the frames: the plan from straight above at those moments (at most 4; left out, its last settled one): each part\'s own shape from above, its footprint outlined and named, what parts stand on shaded by height, red where parts overlap, orange where a part runs past the edge of what it stands on; with the same measured in words, and the room each crowded surface needs for what stands on it set apart. For whether things fit and keep clear of each other, which the camera\'s frames hide.'),
+      view: z.enum(['focus', 'overlap']).optional().describe('On a motion graph, the frames in one of the player\'s checking views instead of as they play, each with what it marks measured in words. "focus": the picture greyed, and only what the voice is on at that moment filled in (its declared beats; guessed from what moves when the take declares none), each subject in a colour of its own with its name, so it shows at a glance whether the subject is the biggest thing in the middle: the dashed box is the centre zone, the ring the middle of everything in focus (coral when outside the zone); hatched amber inside a dotted outline is a leftover, something every use of which is over that still shows, with the seconds it has stood unused: clear it or move the camera off it. "overlap": the frame (the white line) inside a margin of the world past its edge, greyed; pink, cross-hatched, the part of a thing another thing hides (one standing on the other by design, or an arrow under its own end, is not marked); orange the part of a thing past the frame\'s edge. A thing coming in, going out or travelling is not marked, nor is anything against the edge while the camera travels.'),
       part: z.string().max(80).optional().describe('On a motion graph, instead of the scene: one of its parts (a type) on its specimen sheet, and held up to the creator\'s picture: beside the area of it the part\'s "// ref:" line names (or ref), at the same height, then laid over it, under a grid of tenths, with the main colours of each and their hex. key: a take\'s own copy of it.'),
       ref: z.object({ image: z.string().regex(/^img-[a-z0-9-]{4,40}$/), area: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100), w: z.number().min(0.5).max(100), h: z.number().min(0.5).max(100) }).optional() }).optional()
         .describe('With part: the picture to hold it up to instead (one of this chat\'s, img-…, such as a comment\'s "How it should look"), and the area of it in percent (whole when left out).'),
     }),
     annotations: { readOnlyHint: true },
-  }, async ({ board: b, scene, times, stretch, cut, look, key, part, ref, plan, jumps, area, measure }) => {
+  }, async ({ board: b, scene, times, stretch, cut, look, key, part, ref, plan, jumps, area, measure, view }) => {
     try {
       // a review's looks, counted and never drawn twice (a check once spent 29 minutes on 63 looks, the same moments again
       // and again, judging nothing): the same look again says where it was; past the budget, judge from what was seen
@@ -522,7 +523,7 @@ function createServer() {
         const step = CHAT ? (await readChat(SCOPE, CHAT).catch(() => null))?.loop : undefined, most = step?.status === 'running' ? LOOK_BUDGET[step.step === 'check' ? 'check' : step.step === 'review' ? 'review' : 'fix'] : undefined;
         // (a reviewer changes nothing, so the same look shows the same: a fixer or a chat looks again after each change)
         const judging = step?.status === 'running' && step.step !== 'fix';
-        const sig = JSON.stringify([b, scene, key ?? '', times ?? null, stretch ?? null, !!cut, look ?? '', !!plan, !!jumps, area ?? null, !!measure]), was = LOOKED.get(sig);
+        const sig = JSON.stringify([b, scene, key ?? '', times ?? null, stretch ?? null, !!cut, look ?? '', !!plan, !!jumps, area ?? null, !!measure, view ?? '']), was = LOOKED.get(sig);
         if (judging && was) return done(text(`This look was drawn already in this turn (look ${was}): it is above. Judge from it, or look at other moments or a close-up (area).`));
         if (most !== undefined && LOOKED.size >= most) return fail(`This ${step!.step}'s ${most} looks are spent. Judge from the frames you have: a fault you saw is a comment, a comment you could not settle stays open with what you saw.`);
         if (!was) LOOKED.set(sig, LOOKED.size + 1);
@@ -576,6 +577,18 @@ function createServer() {
           const got = await api<{ frames: { t: number; error?: string; plan?: { jpeg: string; text: string } }[] }>('POST', `${boardPath(b)}/motion/${encodeURIComponent(take)}/frames`, { times: when.map(t => Math.round((t + off) * 100) / 100), width: 320, plan: true });
           const said = got.frames.map(f => `${boardRef(b, scene)}, take ${take}, at ${Math.round((f.t - off) * 100) / 100} s into the scene${f.error ? `: it failed to draw: ${f.error}` : ''}.\n${f.plan?.text ?? '(no plan)'}`).join('\n\n');
           return done(text(said), ...got.frames.flatMap(f => (f.plan?.jpeg ? [{ type: 'image' as const, data: f.plan.jpeg.replace(/^data:image\/\w+;base64,/, ''), mimeType: 'image/jpeg' }] : [])));
+        }
+        if (view) {
+          // one of the player's checking views in place of the picture, each frame measured in words
+          const got = await api<{ frames: { t: number; jpeg: string; error?: string; viewText?: string }[] }>('POST', `${boardPath(b)}/motion/${encodeURIComponent(take)}/frames`, { ...(at?.length && { times: at.map(t => Math.round((t + off) * 100) / 100) }), width: 960, view });
+          const fs = got.frames.map(f => ({ ...f, t: Math.round((f.t - off) * 100) / 100 })), ok = fs.filter(f => f.jpeg && !f.error);
+          const what = view === 'focus' ? 'the Focus view: the picture greyed, what the voice is on filled in (a colour a subject, named), the dashed box the centre zone, the ring the middle of everything in focus (coral: outside the zone), hatched amber in a dotted outline what the voice has left behind and still shows'
+            : 'the Overlap view: the frame (the white line) inside a margin of the world past its edge, greyed; pink, cross-hatched, the part of a thing another hides; orange the part of a thing past the frame\'s edge; nothing coming in, going out or travelling is marked';
+          const said = `${boardRef(b, scene)}, take ${take}${motion.play?.[scene] === take ? ' (plays in the video)' : ''}, in ${what}.\n${fs.map(f => `${f.t} s into the scene${f.error ? `: it failed to draw: ${f.error}` : `:\n${f.viewText ?? ''}`}`).join('\n\n')}`;
+          const shown = ok.map(f => f.jpeg.replace(/^data:image\/\w+;base64,/, ''));
+          if (shown.length <= 4) return done(text(said), ...shown.map(f => ({ type: 'image' as const, data: f, mimeType: 'image/jpeg' })));
+          const rows = Array.from({ length: Math.ceil(shown.length / 3) }, (_, r) => ({ label: ok.slice(r * 3, r * 3 + 3).map(f => `${f.t} s`).join('   ·   '), frames: shown.slice(r * 3, r * 3 + 3) }));
+          return done(text(said), { type: 'image', data: await sheet(rows, [], SHEET_FRAME), mimeType: 'image/jpeg' });
         }
         if (area && seq.dim !== '3d') return fail(`${take} is a 2D take: a close-up (area) is for 3D takes; look at it whole.`);
         const zoom = area ? (at ?? []).slice(0, 4) : at;

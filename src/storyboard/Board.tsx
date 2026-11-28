@@ -61,7 +61,8 @@ import { CutSummary, SelectionInspector } from '../editor/Inspector.tsx';
 import { ProposalPanel } from '../editor/AssistPanel.tsx';
 import { editPoints, frameTimecode, nextEditPoint, stepFrames } from '../editor/timeline-math.ts';
 import { useAnalysis } from '../editor/useAnalysis.ts';
-import { loadMotionPlayback, paintGraph, playedMotionScene, setLookTrial, useMotionPlayback } from '../mg/playback.ts';
+import { loadMotionPlayback, paintFocus, paintGraph, paintOverlap, playedMotionScene, setLookTrial, useMotionPlayback } from '../mg/playback.ts';
+import { greyFrame } from '../mg/focus-view.ts';
 import { LIGHT_GROUPS, LookKnobs } from './LookKnobs.tsx';
 import { DEFAULT_ORBIT, keyLight, lightNoteText, nodeMark, orbitFrom, panBy, paintCameraView, tryLight, type CameraNav, type CameraViewMode } from '../mg/camera-view.ts';
 import { CameraComments } from './CameraComments.tsx';
@@ -85,9 +86,12 @@ const NO_VOICE = () => undefined;
 const ON_3D = show3d();
 /**
  * What the frame shows: each scene as it plays in the video (the take it plays, whatever made it: drawn in a look, from
- * its motion graph or rendered in Blender), its motion graph as boxes, or its stills.
+ * its motion graph or rendered in Blender), what the voice is on in it (the Focus view), what does not fit in it (the
+ * Overlap view), its motion graph as boxes, or its stills.
  */
-type View = 'render' | 'graph' | 'camera' | 'stills';
+type View = 'render' | 'focus' | 'overlap' | 'graph' | 'camera' | 'stills';
+/** The views that show a scene's motion graph: a video made before videos were graphs has none of them. */
+const GRAPH_VIEWS: View[] = ['focus', 'overlap', 'graph', 'camera'];
 /** What the 2D animatic's frame shows, on this computer: the render unless the graph or the stills were chosen. */
 const VIEW_KEY = 'cs-motion.storyboard.animatic-view';
 const PLAN_VIEWS = [
@@ -131,6 +135,8 @@ type AudioTrack = 'voice' | SoundKind;
 const AUDIO_TRACKS: { id: AudioTrack; label: string }[] = [{ id: 'voice', label: tr('Voice-over') }, { id: 'music', label: tr('Music') }, { id: 'effects', label: tr('Effects') }];
 const VIEWS: { id: View; label: string; title: string }[] = [
   { id: 'render', label: tr('Render'), title: tr('Each scene as it plays in the video: the take it plays, drawn in its look, from its motion graph or rendered in Blender') },
+  { id: 'focus', label: tr('Focus'), title: tr('Each scene with its colour taken out and only what the voice is on filled in, each subject in a colour of its own: is the subject the biggest thing in the middle? The dashed box is the centre zone, the ring the subject’s middle (coral when it is outside the zone). Hatched amber in a dotted outline: something the voice has left behind that still shows, with the seconds it has stood unused') },
+  { id: 'overlap', label: tr('Overlap'), title: tr('Each scene with a margin of the world round the frame (the white line), its colour taken out, and only what does not fit marked. Pink, cross-hatched: the part of a thing another thing hides. Orange: the part of a thing past the frame’s edge. A thing coming in, going out or travelling is not marked, nor is anything against the edge while the camera travels') },
   { id: 'graph', label: tr('Graph'), title: tr('Each scene’s motion graph, every node as its box where it plays: through the camera, or a 3D world seen from above') },
   { id: 'stills', label: tr('Stills'), title: tr('The stills the chat drew, one per beat; the scene as it plays where it has none') },
 ];
@@ -348,7 +354,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
     let kept = '';
     try { kept = localStorage.getItem(VIEW_KEY) ?? ''; } catch { /* the default */ }
     // kept before the frame showed takes: the sketch was the stills, and 2D, 3D and Compare are the render now
-    return kept === 'graph' || kept === 'camera' || kept === 'stills' ? kept : kept === 'sketch' ? 'stills' : 'render';
+    return kept === 'focus' || kept === 'overlap' || kept === 'graph' || kept === 'camera' || kept === 'stills' ? kept : kept === 'sketch' ? 'stills' : 'render';
   });
   const [notes, setNotes] = useState(doc.look?.notes ?? '');
   const [notesFocused, setNotesFocused] = useState(false);
@@ -621,8 +627,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
     if (!j || !narrationJob(j)) return tr('Saving the words…');
     return j.phase ? j.phase : j.done.length < j.total ? `${tr('Speaking')} ${j.done.length + 1} ${tr('of')} ${j.total}…` : tr('Laying the scene out on the new voice…');
   })();
-  /** The Graph view, on a video with a motion graph; else the render. */
-  const shownView: View = (view === 'graph' || view === 'camera') && !graphBased ? 'render' : view;
+  /** The Focus, Graph and Camera views, on a video with a motion graph; else the render. */
+  const shownView: View = GRAPH_VIEWS.includes(view) && !graphBased ? 'render' : view;
   /** The Camera view's stretch picked for a comment, in seconds of the scene at the playhead. */
   const [cameraRange, setCameraRange] = useState<[number, number] | null>(null);
   /** Commenting on the camera (C in the Camera view): a click on its timeline picks a move, a drag a piece of the scene. */
@@ -675,7 +681,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
   // Inspect: the object hovered in its list, outlined in a 3D scene by the box round what shows of it (drawn each frame)
   const hoverScene = doc.scenes[index]?.id ?? '', hover3d = selectArea && !!hoverObject && graphs.get(hoverScene)?.shown().seq.dim === '3d';
   live.current.hoverNode = hover3d ? hoverObject!.label : null;
-  live.current.areasShown = notesOnVideo && !selectArea && !areaEdit && openNotes(doc).some(n => !!noteArea(n.text));
+  live.current.areasShown = notesOnVideo && !selectArea && !areaEdit && shownView !== 'overlap' && openNotes(doc).some(n => !!noteArea(n.text));
   live.current = { ...live.current, doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, objectsOpen, frameShown, cameraRange };
   /** What is drawn on this clock elsewhere (the 2D animatic's scene player), told the time at every frame. */
   const frameListeners = useRef(new Set<(t: number) => void>());
@@ -697,6 +703,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
   useEffect(() => () => { tryLight(lightTried.current, null); lightTried.current = null; setLightSay(null); invalidate(); }, [doc.id, hoverScene, shownView, invalidate]);
   useEffect(invalidate, [play, lookDoc, takes, blender, guides, shownView, frameShown, playing, voiceOn, soundOn, invalidate]);
   useEffect(() => { try { localStorage.setItem(VIEW_KEY, view); } catch { /* a convenience */ } }, [view]);
+  // The Overlap view draws the frame smaller, inside a margin: comments' areas are in the frame's own percent, so they
+  // are not shown over it, and an area is dragged on the render
+  useEffect(() => { if (selectArea && view === 'overlap') setView('render'); }, [selectArea, view]);
   useEffect(() => { try { localStorage.setItem(TRACKS_KEY, JSON.stringify(tracksOn)); } catch { /* a convenience */ } }, [tracksOn]);
 
   // The voice-over plays along with the storyboard once it has been spoken; a new take replaces it.
@@ -785,7 +794,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
         // A scene's transition in shows the scene before it, when that one is drawn here too.
         const joined = i > 0 && !(view === 'render' && L.blender[i - 1]);
         if (L.frameShown && !take) {
-          if (view !== 'graph') drawSketch(sketch, L.lookDoc ?? d, i, f, false, tree, joined);
+          // the Focus view: the scene greyed, what the voice is on filled in, what it left behind hatched; the Overlap
+          // view: what hides what, and what the frame cuts. A scene that plays no graph has no nodes to mark, and shows
+          // as its picture greyed
+          if (view === 'focus' || view === 'overlap') {
+            if (!(view === 'focus' ? paintFocus : paintOverlap)(sketch, d.id, s.id, local)) { drawSketch(sketch, L.lookDoc ?? d, i, f, false, undefined, joined); const fr = frameOf(d), k = sketch.canvas.width / fr[0]; sketch.setTransform(k, 0, 0, k, 0, 0); greyFrame(sketch, fr); }
+          } else if (view !== 'graph') drawSketch(sketch, L.lookDoc ?? d, i, f, false, tree, joined);
           // the Graph view: the scene's nodes as boxes, or an empty frame where it plays no graph
           else if (!paintGraph(sketch, d.id, s.id, local)) { sketch.setTransform(1, 0, 0, 1, 0, 0); sketch.fillStyle = '#0b0c0e'; sketch.fillRect(0, 0, sketch.canvas.width, sketch.canvas.height); }
         }
@@ -1133,8 +1147,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
   // What the frame says it shows, and what it says is missing there.
   const inLook = !!sceneLookOf(doc, s.id)?.scenes[s.id], hasGraph = graphs.has(s.id);
   const frameSource = shownView === 'stills' ? still ? tr(' · STILL') : '' : shownView === 'graph' ? tr(' · GRAPH') : shownView === 'camera' ? tr(' · CAMERA')
+    : shownView === 'focus' ? hasGraph && !graphs.get(s.id)?.shown().seq.focus?.length ? tr(' · FOCUS, GUESSED') : tr(' · FOCUS') : shownView === 'overlap' ? tr(' · OVERLAP')
     : show3d ? ` · BLENDER ${take!.quality.toUpperCase()}` : hasGraph ? tr(' · MOTION GRAPH') : inLook ? ' · 2D' : '';
-  const frameMissing = shownView === 'stills' ? still ? '' : tr('No still at this moment') : shownView === 'graph' || shownView === 'camera' ? hasGraph ? '' : tr('No motion graph for this scene')
+  const frameMissing = shownView === 'stills' ? still ? '' : tr('No still at this moment') : shownView === 'focus' || shownView === 'overlap' ? hasGraph ? '' : tr('No motion graph for this scene: nothing to mark') : shownView === 'graph' || shownView === 'camera' ? hasGraph ? '' : tr('No motion graph for this scene')
     : !show3d && !hasGraph && !inLook ? tr('Not rendered yet') : '';
   /** A scene playing its Blender take that has another (its drawing, a chapter draft or its graph), to go back to. */
   const otherTake = show3d && (inLook || !!drafted.byScene[s.id] || hasGraph);
@@ -1184,7 +1199,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
         <span className="views head-views" role="radiogroup" aria-label={tr('Frame shows')}>
           {VIEWS.map(v => {
             // a video made before videos were motion graphs has no graph to show
-            const off = (v.id === 'graph' || v.id === 'camera') && !graphBased;
+            const off = GRAPH_VIEWS.includes(v.id) && !graphBased;
             return <button key={v.id} type="button" role="radio" aria-checked={shownView === v.id} disabled={off} title={off ? tr('This video has no motion graph: it was made before videos were planned as graphs') : v.title} onClick={() => setView(v.id)}>{v.label}</button>;
           })}
         </span>
@@ -1424,7 +1439,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
                 {hasGraph ? tr('Play its motion graph') : tr('Play its drawing')}</button>}
 
               {selectArea && !marquee && <div className="frame-tag sides">{commentFrames ? `${tr('Drag over the part of the picture that is wrong in')} ${framesWords(commentFrames)}` : tr('Drag over the frame to select an area')}</div>}
-              {notesOnVideo && !selectArea && !areaEdit && openNotes(doc).flatMap(n => { const a = noteArea(n.text), at = onPlay(n.start), end = onPlay(n.end); return a && tenth >= at - .3 && tenth <= end + .3 ? [{ n, a }] : []; })
+              {notesOnVideo && !selectArea && !areaEdit && shownView !== 'overlap' && openNotes(doc).flatMap(n => { const a = noteArea(n.text), at = onPlay(n.start), end = onPlay(n.end); return a && tenth >= at - .3 && tenth <= end + .3 ? [{ n, a }] : []; })
                 .map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}>
                   {/* its label takes the mouse (the box does not): a double click opens the comment to edit */}
                   <span style={{ pointerEvents: 'auto', cursor: 'pointer' }} title={`${noteWords(n.text)}\n${tr('Double-click to edit')}`}

@@ -297,17 +297,51 @@ export class Renderer3D {
     const [FW, FH] = this.framePx;
     c.drawImage(picture ?? this.canvas, 0, 0, FW, FH);
     c.imageSmoothingQuality = smooth;
-    const over = this.compiled.overlay, flat = over && overlaid(frame);
-    if (over && flat) {
-      c.save();
-      paintFlat(c, { ...frame, view: [FW / 2, FH / 2, 1], layers: this.screenLayers(flat) }, over, { placed: true });
-      c.restore();
-    }
+    this.drawFlat(c, frame);
     if (this.compiled.drawOver) {
       c.save();
       try { this.compiled.drawOver(c, frame.t); } catch (e) { console.warn(`[overlay] ${(e as Error).message}`); }
       c.restore();
     }
+  }
+
+  /**
+   * The frame drawn with a margin round it into a 2D canvas of the frame's size: `pad` of the frame added on every side,
+   * so the world past the frame's edge shows and the frame itself lies in the middle, 1 / (1 + 2 pad) of the picture
+   * (the Overlap view: what the edge cuts). The kit's 2D layers and the scene's own canvas code go inside the frame.
+   */
+  drawWide(c: CanvasRenderingContext2D, frame: FrameState, pad: number) {
+    this.fit(c.canvas.width);
+    this.frame(frame, false);
+    const cam = this.camera, [FW, FH] = this.framePx, k = 1 / (1 + 2 * pad);
+    // (a view offset counts in shares of the frame: the same margin whatever the size drawn at)
+    cam.setViewOffset(1, 1, -pad, -pad, 1 + 2 * pad, 1 + 2 * pad); cam.updateProjectionMatrix();
+    try {
+      if (this.compiled.render) this.compiled.render(this.renderer, this.scene, cam);
+      else this.renderer.render(this.scene, cam);
+    } finally { cam.clearViewOffset(); cam.updateProjectionMatrix(); }
+    const smooth = c.imageSmoothingQuality;
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(this.canvas, 0, 0, FW, FH);
+    c.imageSmoothingQuality = smooth;
+    c.save();
+    c.translate(FW * pad * k, FH * pad * k); c.scale(k, k);
+    this.drawFlat(c, frame);
+    if (this.compiled.drawOver) { c.save(); try { this.compiled.drawOver(c, frame.t); } catch (e) { console.warn(`[overlay] ${(e as Error).message}`); } c.restore(); }
+    c.restore();
+  }
+
+  /**
+   * The frame's kit 2D layers laid where the camera sees what they point at and ride on (frame px), all of them or
+   * `only` those (the Focus view fills one at a time). After frame(), which places the world. False when it has none.
+   */
+  drawFlat(c: CanvasRenderingContext2D, frame: FrameState, only?: Set<string>): boolean {
+    const over = this.compiled.overlay, flat = over && overlaid(frame), [FW, FH] = this.framePx;
+    if (!over || !flat) return false;
+    c.save();
+    paintFlat(c, { ...frame, view: [FW / 2, FH / 2, 1], layers: this.screenLayers(flat) }, over, { placed: true, ...(only && { only }) });
+    c.restore();
+    return true;
   }
 
   /**
