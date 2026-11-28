@@ -161,7 +161,7 @@ function update(o, p, ch) {
   // the filter chips: the one picked sinks and deepens; under the next screen's wipe they are gone
   if (k.chips) k.chips.forEach((c, i) => { const on = st.filter === i + 1, y = [.7, .7, .8][i]; c.m.color.copy(on ? c.deep : c.base); c.g.position.y = (on ? -3 - st.press * 1.5 : 0) + (k.t0 ?? 17); c.g.visible = st.next < y - .02; });
   const e = Math.max(err, p.screen === 'error' ? 1 : 0);
-  k.glow.material.opacity = e * .55; k.glow.visible = e > .01;
-  k.lit.material.opacity = gl * .35 * (1 - e); k.lit.visible = k.lit.material.opacity > .01;
-  k.pool.material.opacity = e * .45; k.pool.visible = e > .01;
+  k.glow.visible = false; // (no flat halo: the coral screen says it)
+  k.lit.visible = false;
+  k.pool.visible = false;
 }

@@ -24,10 +24,10 @@ export function build(X) {
   // ═════════ scene 1 · the roadmap ═════════
   camera(road(-385, 530));
   put('tiles', 'tiles', 'The backend roadmap: rings of porcelain keycaps round an empty middle, a tool\'s logo printed on each, arrows running in to the middle.', st,
-    { rings: RINGS, inner: INNER, cap: CAP, gap: GAPC, seed: 11, turn: TURN, logos, holes: NAMED.map(n => [1, n[3]]), card: [210, 150] }, { rel: { role: 'field' } });
+    { rings: RINGS, inner: INNER, cap: CAP, gap: GAPC, seed: 11, turn: TURN, logos, holes: NAMED.map(n => [1, n[3]]), card: [290, 200] }, { rel: { role: 'field' } });
   key('tiles', 'in', 0, 0); key('tiles', 'pull', 0, 0); key('tiles', 'fade', 0, 0); key('tiles', 'prints', 0, 1); key('tiles', 'split', 0, 0);
   put('search', 'search', 'The search bar floating over the roadmap: "how to learn backend development".', [0, -330], { query: 'how to learn backend development', px: 22, stand: true, tilt: 57 }, { y: 14 });
-  put('login', 'uicard', 'LOGIN PAGE: the one thing you meant to build, a card with a SUBMIT button, in the middle.', [0, 0], { title: 'LOGIN PAGE', button: 'SUBMIT', w: 210, d: 150 }, { rel: { on: 'tiles' } });
+  put('login', 'uicard', 'LOGIN PAGE: the one thing you meant to build, a card with a SUBMIT button, in the middle.', [0, 0], { title: 'LOGIN PAGE', button: 'SUBMIT', w: 290, d: 200 }, { rel: { on: 'tiles' } });
   key('login', 'in', 0, 0);
   X.beat(0, ['search'], 'how to learn backend development');
   X.allow('empty|frame', 'the opening shot is the search bar alone on the paper, as the roadmap picture opens on it');
@@ -77,7 +77,7 @@ export function build(X) {
   key('login', 'press', 0, 0); key('login', 'press', t2('don\'t') + .1, 0); key('login', 'press', t2('don\'t') + .3, 1, 'eout'); key('login', 'press', t2('don\'t') + 1.1, 1); key('login', 'press', t2('don\'t') + 1.4, 0);
   // the silent beat, "the chart clears": every cap but the seven named sinks away, from the middle out
   key('tiles', 'fade', t2('don\'t') + .35, 0); key('tiles', 'fade', t2('don\'t') + 1.5, 1, 'eio');
-  const ROW_Z = 140, rowX = (k) => (k - 3) * 112, ROW_O = 368;
+  const ROW_Z = 140, rowX = (k) => (k - 3) * 132, ROW_O = 368;
   X.beat(t2('don\'t') + .8, NAMED.map((_, k) => `logo-${k}`), 'the chart clears');
   // "Here is the secret nobody tells beginners": the seven caps leave their places one after another and line up before the card
   NAMED.forEach((_, k) => {
@@ -98,7 +98,7 @@ export function build(X) {
   const FAILS = ['config chaos', 'works on mine', 'lost orders', 'slow pages', '3 a.m. crash', 'dumb search', 'blind outage'];
   NAMED.forEach((_, k) => {
     const id = `scar-${k}`, lg = `logo-${k}`;
-    K.word(id, FAILS[k], [st[0] + rowX(k), st[1] + ROW2 + CAP * 1.0], t2('every') + .2 + k * .3, { px: 11.5, face: 'strong', color: P_.coralDeep, role: 'name', of: lg }); { const tw = t2('every') + .2 + k * .3; key(lg, 'glow', 0, 0); key(lg, 'glow', tw, 0); key(lg, 'glow', tw + .2, 1, 'eout'); key(lg, 'glow', tw + .7, 0, 'eio'); key(lg, 'at.sc', tw, 1.35); key(lg, 'at.sc', tw + .18, 1.45, 'eout'); key(lg, 'at.sc', tw + .5, 1.35, 'eio'); }
+    K.word(id, FAILS[k], [st[0] + rowX(k), st[1] + ROW2 + CAP * .98], t2('every') + .2 + k * .3, { px: 15, face: 'strong', color: P_.coralDeep, role: 'name', of: lg }); { const tw = t2('every') + .2 + k * .3; key(lg, 'glow', 0, 0); key(lg, 'glow', tw, 0); key(lg, 'glow', tw + .2, 1, 'eout'); key(lg, 'glow', tw + .7, 0, 'eio'); key(lg, 'at.sc', tw, 1.35); key(lg, 'at.sc', tw + .18, 1.45, 'eout'); key(lg, 'at.sc', tw + .5, 1.35, 'eio'); }
     const t = t2('outage') + k * .05; key(lg, 'at.y', t, 0); key(lg, 'at.y', t + .12, -6, 'eout'); key(lg, 'at.y', t + .35, 0, 'eio');
   });
   X.beat(t2('every'), [...NAMED.map((_, k) => `logo-${k}`), ...NAMED.map((_, k) => `scar-${k}`)], 'every one born from a specific outage');
@@ -110,8 +110,8 @@ export function build(X) {
   const V3 = iso(st, 0, 30, 560);
   // "a list of definitions": a sheet of terms lands in the middle, struck through one after another, then crossed out
   // in coral (comment 5); it is swept away as the phone comes
-  put('defs', 'paper', 'A sheet of DEFINITIONS: API, Cache, Queue, JWT, CDN, Docker, each followed by a grey line; struck through one by one, then crossed in coral.', P(st, 0, 20), { text: 'DEFINITIONS', lines: ['API', 'Cache', 'Queue', 'JWT', 'CDN', 'Docker'], px: 15 }, { rot: Math.PI / 2 });
-  { const to = P(st, -230, 25), t = t3('build') - .45; key('defs', 'at.x', t, K.at0('defs').x); key('defs', 'at.z', t, K.at0('defs').z); key('defs', 'at.x', t + .55, to[0], 'eio'); key('defs', 'at.z', t + .55, to[1], 'eio'); key('defs', 'at.sc', t, 1); key('defs', 'at.sc', t + .55, .42, 'eio'); }
+  put('defs', 'paper', 'A sheet of DEFINITIONS: API, Cache, Queue, JWT, CDN, Docker, each followed by a grey line; struck through one by one, then crossed in coral.', [+((JOIN.phone.at[0] + P(st, 0, 20)[0]) / 2 - DOWN[0] * 130 / SIN).toFixed(1), +((JOIN.phone.at[1] + P(st, 0, 20)[1]) / 2 - DOWN[1] * 130 / SIN).toFixed(1)], { text: 'DEFINITIONS', lines: ['API', 'Cache', 'Queue', 'JWT', 'CDN', 'Docker'], px: 20 }, { rot: Math.PI / 2 });
+  { const to = P(st, -290, 25), t = t3('build') - .45; key('defs', 'at.x', t, K.at0('defs').x); key('defs', 'at.z', t, K.at0('defs').z); key('defs', 'at.x', t + .55, to[0], 'eio'); key('defs', 'at.z', t + .55, to[1], 'eio'); key('defs', 'at.sc', t, 1); key('defs', 'at.sc', t + .55, .42, 'eio'); }
   key('defs', 'in', 0, 0); key('defs', 'fade', 0, 0); show('defs', t3('list') - .1); ramp('defs', 'in', t3('list') - .1, .45, 0, 1, 'eout');
   key('defs', 'strike', 0, 0); ramp('defs', 'strike', t3('definitions'), 1.1, 0, .8, 'linear');
   X.beat(t3('memorizing') - .1, ['defs'], 'a list of definitions');
@@ -131,8 +131,8 @@ export function build(X) {
 
   // "And watch it go viral, from ten users to one million": the camera eases back so the phone sits left of the middle;
   // ten people step in in front of it; dashed paths run out to the crowd as it fills (no "10" or "1M": comments 8, 9)
-  [['ten-a', 170, 60, 3], ['ten-b', 250, -15, 8]].forEach(([id, u, v, seed], k) => {
-    put(id, 'crowd', 'Five little people: the first users.', P(st, u, v), { kind: 'people', n: 5, rx: 34, rz: 34, seed, scale: 1.7 }, { rel: { of: 'phone', role: 'payload' } });
+  [['ten-a', 150, 70, 3], ['ten-b', 215, -30, 8]].forEach(([id, u, v, seed], k) => {
+    put(id, 'crowd', 'Five little people: the first users.', P(st, u, v), { kind: 'people', n: 5, rx: 40, rz: 40, seed, scale: 2.8 }, { rel: { of: 'phone', role: 'payload' } });
     key(id, 'count', 0, 0); ramp(id, 'count', t3('viral') + k * .55, .5, 0, 1, 'eout');
   });
   put('crowd', 'crowd', 'A million users: an oval crowd of little ink figures.', P(st, 620, -30), { kind: 'people', n: 950, rx: 220, rz: 220, seed: 5, scale: 1.1 }, { rel: { bleed: true } });

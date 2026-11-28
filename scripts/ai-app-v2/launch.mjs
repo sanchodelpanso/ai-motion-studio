@@ -16,6 +16,8 @@ export function build(X) {
   const st = station('roadmap'), END = X.L, at = (u, v) => P(st, u, v), down = ([x, z], d) => [+(x + DOWN[0] * d / SIN).toFixed(1), +(z + DOWN[1] * d / SIN).toFixed(1)];
 
   // the pieces, on the reference's layout round the phone (screen mm off the station's middle)
+  // (screen terms: u mm to the right, v mm down the frame, from a point on the paper)
+  const scr = (c, u, v) => [+(c[0] + RIGHT[0] * u + DOWN[0] * v / SIN).toFixed(1), +(c[1] + RIGHT[1] * u + DOWN[1] * v / SIN).toFixed(1)];
   const PH = JOIN.phone.at, SRV = at(410, 30), AIM = at(640, -120), PG = at(870, 20), C3 = at(660, 195), BKT = at(660 + 75, 195);
   camera(JOIN.view);
   put('phone', 'phone', 'The VibeLens phone standing, the same one the opening left: its screen wiped from the selfie to the home screen (a photo, the teal Generate button, the progress bar).', PH, JOIN.phone.params, { rot: JOIN.phone.rot, sc: JOIN.phone.sc });
@@ -75,7 +77,10 @@ export function build(X) {
   fill('slot1', 'server', t5('backend') - .1);
   // "something like FastAPI in Python, Node with Express, Go, or Spring Boot": each one's tag floats in over the server
   // on its word, large, in its brand colour, its name under it; all gone a moment into the next sentence (comment 14)
-  logos([['lg5-0', 'logo-fastapi', 'FastAPI', t5('fastapi') - .05], ['lg5-1', 'logo-express', 'Express', t5('node') - .05], ['lg5-2', 'logo-go', 'Go', t5('go') - .05], ['lg5-3', 'logo-springboot', 'Spring Boot', t5('spring') - .05]], 'server', { t1: t5('think') + .4, size: 108, spacing: 150 });
+  // (the creator's reference: the four tags stand in a gentle arc just over the server, each turned a little along it,
+  // all facing us, the names under them)
+  [['lg5-0', 'logo-fastapi', 'FastAPI', t5('fastapi') - .05], ['lg5-1', 'logo-express', 'Express', t5('node') - .05], ['lg5-2', 'logo-go', 'Go', t5('go') - .05], ['lg5-3', 'logo-springboot', 'Spring Boot', t5('spring') - .05]].forEach(([id, asset, nm, t], k) => {
+    const d = k - 1.5; logo(id, asset, nm, scr(foot('server').c, d * 150, -190 + d * d * 18), t, t5('think') + .4 + k * .06, { size: 100, of: 'server', rot: FACE - d * .16 }); });
   X.beat(t5('something'), ['server', 'lg5-0', 'lg5-1', 'lg5-2', 'lg5-3'], 'FastAPI, Express, Go, Spring Boot');
   // "Think of this as the brain of your app": the gear turns, the server warms; the camera leans in on it
   X.beat(t5('think'), ['server'], 'the brain of your app');
@@ -166,8 +171,8 @@ export function build(X) {
   // sink into Postgres and three tables rise out of it on their words, standing above it, their rows typing in
   const TB = [['tb-users', 'users', ['id', 'name'], [['1', 'ana'], ['2', 'ben'], ['3', 'cai']], 'user'], ['tb-filters', 'filters', ['id', 'style'], [['1', 'Anime'], ['2', 'Pixel'], ['3', 'Cyberpunk']], 'filters'], ['tb-photos', 'photos', ['id', 'url'], [['1', '/p/1.jpg'], ['2', '/p/2.jpg'], ['3', '/p/3.jpg']], 'links']];
   TB.forEach(([id, title, cols, rows, w], k) => {
-    const to = at(500 + k * 195, -185), t = t6(w) - .15;
-    put(id, 'table', `A table "${title}" rising out of Postgres to stand in the clear, facing us, its rows typing in.`, pgc, { title, cols, rows, w: 172, h: 140, stand: 1, tilt: PITCH }, { rot: FACE, a: 0, y: 120, rel: { role: 'payload', of: 'pg' } });
+    const to = scr(foot('pg').c, -150 + (k - 1) * 175, -250), t = t6(w) - .15;
+    put(id, 'table', `A table "${title}" rising out of Postgres to stand in the clear, facing us, its rows typing in.`, pgc, { title, cols, rows, w: 152, h: 132, stand: 1, tilt: PITCH }, { rot: FACE, a: 0, y: 120, rel: { role: 'payload', of: 'pg' } });
     show(id, t); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .45, 1);
     key(id, 'at.x', t, pgc[0]); key(id, 'at.z', t, pgc[1]); key(id, 'at.x', t + .6, to[0], 'eout'); key(id, 'at.z', t + .6, to[1], 'eout'); key(id, 'at.y', t, 120); key(id, 'at.y', t + .6, 0, 'eout');
     key(id, 'write', 0, 0); key(id, 'write', t + .4, 0); key(id, 'write', t + 1.2, 1, 'linear');
@@ -184,8 +189,8 @@ export function build(X) {
   fill('slot3', 'bucket', t7('object'), { grow: false }); grow('bucket-glass', t7('object')); grow('bucket', t7('object') + .12);
   K.name('l-s3', 'Object Storage', 'bucket', t7('storage'), { px: 20, side: '+x' });
   // (S3 and R2 float in as tags in the free paper at the storage's left, the framework tags' way, and leave)
-  logo('lg7a', 'amazon-web-services-logo', 'Amazon S3', at(250, 262), t7('amazon') - .05, t7('you'), { size: 76, of: 'bucket' });
-  logo('lg7b', 'logo-cloudflare', 'Cloudflare R2', at(130, 290), t7('cloudflare') - .05, t7('you') + .06, { size: 76, of: 'bucket' });
+  logo('lg7a', 'amazon-web-services-logo', 'Amazon S3', scr(foot('bucket').c, -150, -300), t7('amazon') - .05, t7('you'), { size: 76, of: 'bucket' });
+  logo('lg7b', 'logo-cloudflare', 'Cloudflare R2', scr(foot('bucket').c, -10, -320), t7('cloudflare') - .05, t7('you') + .06, { size: 76, of: 'bucket' });
   { const gc = foot('bucket-glass').c, v1 = [+(gc[0] - RIGHT[0] * 190 + DOWN[0] * 0).toFixed(1), +(gc[1] - RIGHT[1] * 190).toFixed(1)]; link('t-s3', 'server', 'bucket-glass', { kind: 'track', w: 22, via: [v1], gap0: 8, gap1: 20 }); } runLink('t-s3', t7('storage') + .3, .5);
   // (the phone stays whole in the frame: comment 29)
   const TRIO = view(['phone', 'server', 'pg', 'bucket', 'bucket-glass', 'slot3'], { pad: .04, top: .12, t: t7('object') + 1 });
@@ -194,8 +199,8 @@ export function build(X) {
   // flashes coral, the card recoils and turns coral
   X.beat(t7('you'), ['big', 'pg'], 'not into the database');
   const s0 = foot('server'), p0 = foot('pg'), lane = (q, d) => [+(q[0] - S2 * d / SIN).toFixed(1), +(q[1] - S2 * d / SIN).toFixed(1)];
-  const BIG0 = lane(K.edgePoint(s0, p0.c, 40), 90), BIG1 = lane(K.edgePoint(p0, s0.c, 40), 90);
-  put('big', 'photocard', 'A big photo card, 5 MB: larger than the server\'s top.', BIG0, { photo: 'vibelens-home-photo', caption: '5 MB', w: 190, d: 145 }, { a: 0, y: 40, sc: .001, rot: -.2, rel: { role: 'payload' } });
+  const BIG0 = lane(K.edgePoint(s0, p0.c, 40), 90), BIG1 = lane(K.edgePoint(p0, s0.c, 120), 90);
+  put('big', 'photocard', 'A big photo card, 5 MB: larger than the server\'s top.', BIG0, { photo: 'vibelens-home-photo', caption: '5 MB', w: 190, d: 145 }, { a: 0, y: 14, sc: .001, rot: -.2, rel: { role: 'payload' } });
   send('big', [BIG0, BIG1], t7('straight') - .25, .95, { keep: true, sc: 1 });
   key('pg', 'hot', 0, 0); key('pg', 'hot', t7('database') - .05, 0); key('pg', 'hot', t7('database') + .15, 1, 'eout'); key('pg', 'hot', t7('database') + .7, 0, 'eio');
   key('big', 'blocked', 0, 0); key('big', 'blocked', t7('database'), 0); key('big', 'blocked', t7('database') + .25, 1, 'eout');
@@ -203,7 +208,7 @@ export function build(X) {
   // "Databases are built for fast, searchable rows of text and numbers, not raw media files": a table held in the frame's
   // top right (comment 30): rows type in, a teal bar runs down and stops on one; on "not raw media files" a last row
   // tries to take the photo and turns coral
-  aside('rows', 'table', { title: 'photos', cols: ['id', 'user', 'url'], rows: [['1', 'ana', '/p/1.jpg'], ['2', 'ben', '/p/2.jpg'], ['3', 'cai', '/p/3.jpg'], ['4', 'dev', '/p/4.jpg']], last: ['5', 'eve', '5 MB jpg'], hit: 2, w: 260, h: 170 }, t7('databases') - .1, t7('so') + .2, { about: 'A table held at the frame\'s top right: rows of text and numbers, searched in a blink.' });
+  aside('rows', 'table', { title: 'photos', cols: ['id', 'user', 'url'], rows: [['1', 'ana', '/p/1.jpg'], ['2', 'ben', '/p/2.jpg'], ['3', 'cai', '/p/3.jpg'], ['4', 'dev', '/p/4.jpg']], last: ['5', 'eve', '5 MB jpg'], hit: 2, w: 300, h: 190 }, t7('databases') - .1, t7('so') + .2, { about: 'A table held at the frame\'s top right: rows of text and numbers, searched in a blink.' });
   key('rows', 'write', 0, 0); key('rows', 'write', t7('databases'), 0); key('rows', 'write', t7('databases') + .8, 1, 'linear');
   key('rows', 'scan', 0, 0); key('rows', 'scan', t7('fast'), 0); key('rows', 'scan', t7('fast') + .9, 1, 'eout');
   key('rows', 'add', 0, 0); key('rows', 'add', t7('not', 1) - .05, 0); key('rows', 'add', t7('not', 1) + .3, 1, 'eout');
@@ -229,7 +234,7 @@ export function build(X) {
   send('url', [S3[0], TPG[0], TPG.at(-1)], t7('url'), .6, { pop: false, keep: true });
   nudge('server', t7('save') + .55);
   put('tb-new', 'table', 'The photos table out of Postgres, standing in the clear, the new URL as its last row, lit.', pgc, { title: 'photos', cols: ['id', 'url'], rows: [['3', '/p/3.jpg'], ['4', '/p/4.jpg']], last: ['5', '/p/5.jpg'], hit: 2, w: 188, h: 150, stand: 1, tilt: PITCH }, { rot: FACE, a: 0, y: 120, rel: { role: 'payload', of: 'pg' } });
-  { const t = t7('inside') - .1, to = at(795, -185); show('tb-new', t); key('tb-new', 'in', 0, 0); key('tb-new', 'in', t, 0); key('tb-new', 'in', t + .45, 1);
+  { const t = t7('inside') - .1, to = scr(foot('pg').c, -150, -250); show('tb-new', t); key('tb-new', 'in', 0, 0); key('tb-new', 'in', t, 0); key('tb-new', 'in', t + .45, 1);
     key('tb-new', 'at.x', t, pgc[0]); key('tb-new', 'at.z', t, pgc[1]); key('tb-new', 'at.x', t + .55, to[0], 'eout'); key('tb-new', 'at.z', t + .55, to[1], 'eout'); key('tb-new', 'at.y', t, 120); key('tb-new', 'at.y', t + .55, 0, 'eout');
     key('tb-new', 'add', 0, 0); key('tb-new', 'add', t7('postgres') + .15, 0); key('tb-new', 'add', t7('postgres') + .45, 1, 'eout');
     key('tb-new', 'lit', 0, 0); key('tb-new', 'lit', t7('postgres') + .4, 0); key('tb-new', 'lit', t7('postgres') + .7, 1, 'eout');
@@ -244,17 +249,10 @@ export function build(X) {
   // system, the pieces glide into a tidy fork round the server, one after another, their tracks drawn again
   X.beat(t8('look'), ['server', 'pg', 'bucket', 'bucket-glass'], 'look how clean this is');
   gone('tb-new', t8('look') + .2);
-  for (const id of ['t-pg', 't-s3']) { key(id, 'at.a', t8('look'), 1); key(id, 'at.a', t8('look') + .3, 0, 'ein'); hide(id, t8('look') + .31); }
-  const PGN = at(810, -90), BKN = at(830, 180), GLN = [+(BKN[0] - RIGHT[0] * 175).toFixed(1), +(BKN[1] - RIGHT[1] * 175).toFixed(1)];
-  [['pg', PGN], ['bucket-glass', GLN], ['bucket', BKN]].forEach(([id, to2], k) => { const a = K.at0(id), t = t8('look') + .25 + k * .1; key(id, 'at.x', 0, a.x); key(id, 'at.z', 0, a.z); key(id, 'at.x', t, a.x); key(id, 'at.z', t, a.z); key(id, 'at.x', t + .8, to2[0], 'bout'); key(id, 'at.z', t + .8, to2[1], 'bout'); });
-  for (const id of ['l-pg', 'l-s3']) { key(id, 'write', t8('look') + .05, 1); key(id, 'write', t8('look') + .3, 0, 'linear'); hide(id, t8('look') + .31); }
+  // (the creator: no glide, no reframing) the system stays where it was built; on "clean" its two tracks run once more
+  for (const id of ['t-pg', 't-s3']) { key(id, 'draw', t8('look') + .1, 1); key(id, 'draw', t8('look') + .35, 0, 'ein'); key(id, 'draw', t8('look') + .4, 0); key(id, 'draw', t8('look') + .9, 1, 'eout'); }
+  for (const id of ['l-pg', 'l-s3']) hide(id, t8('look'));
   const tN = t8('look') + 1.3;
-  K.name('l-pg2', 'PostgreSQL', 'pg', tN, { px: 20, when: tN });
-  K.name('l-s32', 'Object Storage', 'bucket', tN + .1, { px: 20, side: '+x', when: tN });
-  link('t-pg2', 'server', 'pg', { kind: 'track', w: 22, t: tN, gap1: -12 }); runLink('t-pg2', tN, .4);
-  link('t-s32', 'server', 'bucket-glass', { kind: 'track', w: 22, t: tN, gap1: -8 }); runLink('t-s32', tN + .1, .4);
-  const CLEAN = view(['phone', 'server', 'pg', 'bucket', 'bucket-glass'], { pad: .06, top: .13, t: tN });
-  go(t8('look') - .1, tN + .3, CLEAN);
   // "One server, one database, one storage bucket": each lifts on its word, a teal pool of light under it (the cube and
   // the pail lift together: one storage)
   const lift = (ids, t) => ids.forEach(id => { const y = K.at0(id).y ?? 0; key(id, 'at.y', t, y); key(id, 'at.y', t + .25, y + 16, 'eout'); key(id, 'at.y', t + .9, y + 16); key(id, 'at.y', t + 1.2, y, 'eio'); });
@@ -272,16 +270,16 @@ export function build(X) {
   // stays plain and an arrow runs on from it (the one that grows: the rest of the video)
   const cards = Array.from({ length: 10 }, (_, k) => `prj-${k}`), minis = [];
   cards.forEach((id, k) => {
-    const c = at(250 + (k % 5) * 125, 360 + Math.floor(k / 5) * 92);
-    put(id, 'block', 'A side project: a card carrying the same small system.', c, { w: 104, h: 6, d: 76, color: '#efe9dc' }, { a: 0, rel: { role: 'payload' } });
-    const m = [[`${id}-s`, 'block', 'Its server.', [-24, -6], { w: 36, h: 16, d: 26, color: P_.clay }], [`${id}-d`, 'postgres', 'Its database.', [14, -12], { r: 11, h: 8, small: false }], [`${id}-b`, 'block', 'Its storage.', [16, 16], { w: 16, h: 16, d: 16, color: '#e9eeec' }]];
+    const c = at(200 + (k % 5) * 165, 350 + Math.floor(k / 5) * 120);
+    put(id, 'block', 'A side project: a card carrying the same small system.', c, { w: 140, h: 6, d: 100, color: '#efe9dc' }, { a: 0, rel: { role: 'payload' } });
+    const m = [[`${id}-s`, 'block', 'Its server.', [-32, -8], { w: 50, h: 20, d: 34, color: P_.clay }], [`${id}-d`, 'postgres', 'Its database.', [20, -16], { r: 15, h: 11, small: false }], [`${id}-b`, 'block', 'Its storage.', [22, 22], { w: 22, h: 22, d: 22, color: '#e9eeec' }]];
     m.forEach(([mid, type, about, [dx, dz], prm]) => { const q = [+(c[0] + dx).toFixed(1), +(c[1] + dz).toFixed(1)]; put(mid, type, about, q, prm, { a: 0, y: 6, rel: { role: 'payload', of: id, on: id } }); minis.push(mid); });
   });
   K.wave(cards.flatMap((id) => [id, `${id}-s`, `${id}-d`, `${id}-b`]), t8('for') - .1, { step: .025 });
   cards.slice(0, 9).forEach((id, k) => { key(id, 'teal', 0, 0); key(id, 'teal', t8('ninety') + k * .1, 0); key(id, 'teal', t8('ninety') + k * .1 + .25, 1, 'eout'); });
-  { const p0 = at(250 + 4 * 125 + 62, 452); put('prj-on', 'track', 'A short coral arrow running on from the tenth project: the one that grows.', p0, { points: [[0, 0], [+(RIGHT[0] * 110).toFixed(1), +(RIGHT[1] * 110).toFixed(1)]], color: P_.coral, w: 16 }, { rel: { role: 'mark', of: 'prj-9' } });
+  { const p0 = at(200 + 4 * 165 + 82, 470); put('prj-on', 'track', 'A short coral arrow running on from the tenth project: the one that grows.', p0, { points: [[0, 0], [+(RIGHT[0] * 110).toFixed(1), +(RIGHT[1] * 110).toFixed(1)]], color: P_.coral, w: 16 }, { rel: { role: 'mark', of: 'prj-9' } });
     key('prj-on', 'draw', 0, 0); ramp('prj-on', 'draw', t8('stop') - .1, .5, 0, 1, 'eout'); }
-  word('l-90', '90%', at(470, 278), t8('percent'), { px: 52, face: 'strong', along: 'stand', role: 'aside' });
+  word('l-90', '90%', scr(foot('prj-0').c, -150, 40), t8('percent'), { px: 52, face: 'strong', along: 'stand', role: 'aside' });
   X.beat(t8('for'), [...cards, 'l-90'], 'ninety percent of side projects');
   const NINETY = view([...cards, 'l-90'], { also: ['phone', 'server', 'pg', 'bucket', 'bucket-glass'], pad: .05, top: .13, t: tN, pts: [at(-330, 160), at(-300, -170)] });
   go(t8('for') - .3, t8('ninety') + .2, NINETY);
@@ -304,7 +302,7 @@ export function build(X) {
   put('reddit', 'crowd', 'People arriving from Reddit: little ink figures walking in a curved funnel into the phone.', RD, { kind: 'dots', figures: 1, scale: 1.7, n: 150, rx: 130, rz: 95, seed: 12, bend: 90, to: [+(ph[0] - RD[0]).toFixed(1), +(ph[1] - RD[1]).toFixed(1)] }, { rel: { of: 'phone', role: 'payload', on: 'phone' } });
   key('reddit', 'count', 0, 0); ramp('reddit', 'count', t8('morning'), .8, 0, 1, 'eout'); run('reddit', 'stream', t8('morning'), END, .7);
   const RV = view(['phone', 'rd-note', 'reddit'], { also: ['server', 'pg', 'bucket', 'bucket-glass'], pad: .05, top: .13, t: END });
-  clear(['server', 'pg', 'bucket', 'bucket-glass', 'slot1', 'slot2', 'slot3', 'l-pg2', 'l-s32', 't-pg2', 't-s32'], END - .9, { step: .05 });
+  clear(['server', 'pg', 'bucket', 'bucket-glass', 'slot1', 'slot2', 'slot3', 't-pg', 't-s3'], END - .9, { step: .05 });
   void clear; void logos; void pop; void S2;
   settle();
   return 'Launch, re-staged on the creator\'s comments 13–34 and the pilot\'s four reviews: one phone from the opening, slots, the server framed in the middle with its name on its face, the photo request and its result on "back", values written to Postgres before the restart, tables rising out of Postgres, cube and pail as the reference, the URL chip into a new row, each piece lifting on its "one", the ninety percent, Reddit\'s stream into the whole system.';

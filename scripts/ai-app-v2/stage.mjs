@@ -410,7 +410,7 @@ export function kit(X) {
     return [+(F.c[0] + RIGHT[0] * u + DOWN[0] * v / SIN).toFixed(1), +(F.c[1] + RIGHT[1] * u + DOWN[1] * v / SIN).toFixed(1)];
   };
   /** several tags in an arc behind a piece, each in on its moment: list [[id, asset, name, t], …] */
-  const logos = (list, of, o = {}) => list.map(([id, asset, nm, t], k) => logo(id, asset, nm, behindOf(of, k, list.length, o), t, o.t1 ? o.t1 + k * .06 : undefined, { ...o, of, rot: -(k - (list.length - 1) / 2) * .32 }));
+  const logos = (list, of, o = {}) => list.map(([id, asset, nm, t], k) => logo(id, asset, nm, behindOf(of, k, list.length, o), t, o.t1 ? o.t1 + k * .06 : undefined, { ...o, of, rot: FACE - (k - (list.length - 1) / 2) * .18 }));
 
   // ── places to come (rule: dashed slots, comment 24) ──
   /** a dashed outline on the paper where a piece will stand, its number pale inside, drawn round from t */
