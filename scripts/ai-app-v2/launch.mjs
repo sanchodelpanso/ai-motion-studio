@@ -28,7 +28,7 @@ export function build(X) {
   key('pg', 'rise', 0, 0);
   // object storage as the reference (comment 28): the frosted cube at the left, the pail with its sheet at the right
   storage('bucket', BKT, { a: 0, rot: Math.PI / 4, glass: 'left', sc: .85, apart: 150 });
-  X.allow('hidden|r-req|req', 'the photo rides the response path back to the phone: it covers the line it rides');
+  X.allow('hidden|p-req|req', 'the photo rides the track it travels on: it covers the stretch under it');
   X.allow('linkend|t-s3|to', 'the creator: an arrow either touches the wall or keeps a full gap: this one keeps a clear gap before the cube so its head shows');
   X.allow('stolen|phone', 'the phone stays whole at the left as the client: the creator\'s layout picture (comment 27) frames it this large beside the centred server, and comment 29 asks that no piece be cut by the frame');
   key('bucket', 'paper', 0, 1);
@@ -92,14 +92,14 @@ export function build(X) {
   ramp('phone', 'progress', t5('taps') + .2, t5('back') - t5('taps'), 0, .82, 'linear');
   // "it sends an HTTP request": a dashed path from the phone's side to the server's (comment 19), a photo tile with a teal
   // rim riding it; "HTTP request" lies in front of the path, clear of the server (the tile says no word: comment 20)
-  link('p-req', 'phone', 'server', { kind: 'path', color: P_.teal, beads: 0 });
+  link('p-req', 'phone', 'server', { kind: 'track', w: 22, gap0: 10, gap1: 10, heads: 'both' }); // (the creator's rule: between components, the thick track)
   runLink('p-req', t5('sends') - .1, .55, { beads: false });
-  put('req', 'photocard', 'The request: a small photo card with a teal rim, the photo the phone sends.', PH, { photo: 'vibelens-home-photo', w: 78, d: 58, rim: P_.teal }, { a: 0, y: 6, sc: .001, rel: { role: 'payload', on: 'p-req' } });
+  put('req', 'photocard', 'The request: a small photo card with a teal rim, the photo the phone sends.', [+(PH[0] + DOWN[0] * 55).toFixed(1), +(PH[1] + DOWN[1] * 55).toFixed(1)], { photo: 'vibelens-home-photo', w: 78, d: 58, rim: P_.teal }, { a: 0, y: 6, sc: .001, rel: { role: 'payload', on: 'p-req' } });
   const REQ = linkPts('p-req'), REQ_END = (() => { const a = REQ.at(-2), b = REQ.at(-1), L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [+(b[0] - (b[0] - a[0]) / L * 62).toFixed(1), +(b[1] - (b[1] - a[1]) / L * 62).toFixed(1)]; })();
   { const t = t5('sends'); key('req', 'at.y', 0, 150); key('req', 'at.rx', 0, -1.3); show('req', t); key('req', 'at.a', t, 0); key('req', 'at.a', t + .15, 1); key('req', 'at.sc', t, .001); key('req', 'at.sc', t + .2, 1, 'eout');
     fly('req', [REQ_END[0], 6, REQ_END[1]], t, 1.0, { h: 90, land: false }); key('req', 'at.rx', t, -1.3); key('req', 'at.rx', t + 1.0, 0, 'eio'); }
   const RQ = [REQ[0][0] + (REQ.at(-1)[0] - REQ[0][0]) * .4, REQ[0][1] + (REQ.at(-1)[1] - REQ[0][1]) * .4];
-  word('l-http', 'HTTP request', down(RQ, 25), t5('http'), { px: 20, rot: Math.PI / 4, role: 'name', of: 'p-req' });
+  word('l-http', 'HTTP request', down(RQ, 48), t5('http'), { px: 20, rot: Math.PI / 4, role: 'name', of: 'p-req' });
   X.beat(t5('sends'), ['p-req', 'req', 'server'], 'an HTTP request to your backend');
   // "which decides what to do next": the gear spins up; "validate the photo": the tile rises to hover over the server,
   // glowing, and a check badge stamps on its corner (the creator's second layout picture)
@@ -114,9 +114,9 @@ export function build(X) {
   // dashed path with glowing beads runs from the server to it (comment 22), "inference" along it
   show('aimodel', t5('call') - .05); ramp('aimodel', 'count', t5('call') - .05, .7, 0, 3, 'linear');
   K.name('l-ai', 'AI model', 'aimodel', t5('image'), { px: 20 });
-  link('p-ai', 'server', 'aimodel', { kind: 'path', color: P_.inkSoft, bead: '#7fb1b6', beads: 2, beadR: 8 });
+  link('p-ai', 'server', 'aimodel', { kind: 'track', w: 22, gap0: 10, gap1: 10, heads: 'both' });
   runLink('p-ai', t5('ai') - .05, .5, { until: t5('send') });
-  key('p-ai', 'glow', 0, 0); ramp('p-ai', 'glow', t5('ai') + .3, .3, 0, 1, 'eout');
+  run('p-ai', 'flow', t5('ai'), t5('send'), 1.2); // (its chevrons run while the model works)
   const PA = linkPts('p-ai');
   const IA = [PA[0][0] + (PA.at(-1)[0] - PA[0][0]) * .72, PA[0][1] + (PA.at(-1)[1] - PA[0][1]) * .72];
   word('l-inf', 'inference', down(IA, 26), t5('model'), { px: 18, along: 'z', role: 'name', of: 'p-ai' });
@@ -124,19 +124,21 @@ export function build(X) {
   X.beat(t5('call'), ['aimodel', 'p-ai', 'server'], 'call an AI image model');
   // "and send the result back": the beads come back, the photo takes its new look on "send", drops to the path's end and
   // rides it back in soft ink, into the phone's photo on "back" (comment 23); the phone shows the result
-  reply('r-ai', 'p-ai', t5('send') - .15, { dur: .45, beads: true });
+  // (one track each way: the result comes back along the same track, a head at each end)
+  key('aimodel', 'busy', t5('send') - .15, 1); nudge('server', t5('send') + .1);
   key('req', 'noir', 0, 0); key('req', 'noir', t5('send'), 0); key('req', 'noir', t5('send') + .35, 1, 'eout');
   fly('req', [REQ.at(-1)[0], 6, REQ.at(-1)[1]], t5('send') + .05, .35, { h: 10, land: false });
-  reply('r-req', 'p-req', t5('result') - .3, { payload: 'req', into: 'phone', intoY: .7, dur: .45, ride: .55 });
+  { const back = [...REQ].reverse(), t = t5('result') - .15, end = send('req', back, t, .55, { pop: false, keep: true, ease: 'eio' }), F = foot('phone');
+    fly('req', [F.c[0], F.y0 + F.h * .7, F.c[1]], end, .4, { h: 40, land: false }); key('req', 'at.sc', end + .25, 1); key('req', 'at.sc', end + .45, .001, 'ein'); hide('req', end + .46); }
   key('phone', 'progress', t5('back') + .1, .82); key('phone', 'progress', t5('back') + .5, 1, 'eout');
   key('phone', 'result', t5('back') + .05, 0); key('phone', 'result', t5('back') + .5, 1, 'eio');
-  X.beat(t5('send') - .1, ['r-req', 'req', 'phone'], 'send the result back');
+  X.beat(t5('send') - .1, ['p-req', 'req', 'phone'], 'send the result back');
 
   // ═════════ scene 6 · long-term memory ═════════
   // the model and its paths leave; "a Relational Database ... PostgreSQL": place 2 fills, Postgres's discs drop on one
   // after another (comment 25), its tag in and out, then its name at its front edge; a track to its side
-  clear(['aimodel', 'l-ai', 'p-ai', 'r-ai', 'l-inf'], t6('second') - .1, { step: .05 });
-  clear(['r-req', 'p-req'], t5('back') + .9, { step: .05 });
+  clear(['aimodel', 'l-ai', 'p-ai', 'l-inf'], t6('second') - .1, { step: .05 });
+  clear(['p-req'], t5('back') + .9, { step: .05 });
   X.beat(t6('second'), ['pg'], 'a relational database: PostgreSQL');
   fill('slot2', 'pg', t6('relational'), { grow: false }); show('pg', t6('relational')); ramp('pg', 'rise', t6('relational'), 1.2, 0, 1, 'linear');
   logo('lg6', 'logo-postgresql', 'PostgreSQL', 'pg', t6('postgresql') - .05, t6('your') + .3, { size: 104 });
