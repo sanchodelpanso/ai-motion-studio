@@ -502,16 +502,19 @@ function dotted(pts, o) {
   m.userData.px = o.w || 1;
   const l = new LINES.LineSegments2(g, m); l.computeLineDistances(); l.isLine2 = true; l.userData.noInk = true; l.userData.noAO = true; l.castShadow = false; l.customDepthMaterial = __noShadow; l.name = o.name || 'dotted'; return l;
 }
-// a white scale figure: legs, body, arms, head as soft matte forms, inked by the pass
+// a white scale figure, as the sheets draw them: slim legs, a torso narrowing to the waist, arms at the sides, a head
+// on a neck; matte white, inked by the pass
 function figure(o) {
-  o = o || {}; const H = o.h ?? 175, k = H / 175, g = new THREE.Group(), white = mat(P.white, { rough: 1 });
-  const part = (geo, x, y, z, rz, rx) => { const m = new THREE.Mesh(geo, white); m.position.set(x * k, y * k, z * k); m.rotation.z = rz || 0; m.rotation.x = rx || 0; m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
-  const leg = shared('fig-leg', () => new THREE.CapsuleGeometry(6.5, 70, 4, 10)), body = shared('fig-body', () => new THREE.CapsuleGeometry(15, 40, 6, 14)), arm = shared('fig-arm', () => new THREE.CapsuleGeometry(4.6, 52, 4, 10)), head = shared('fig-head', () => new THREE.SphereGeometry(11, 18, 14));
-  const walk = o.pose === 'walk' ? .32 : 0;
-  part(leg, 0, 44, -8, 0, walk); part(leg, 0, 44, 8, 0, -walk);
-  part(body, 0, 116, 0);
-  part(head, 0, 160, 0);
-  g.scale.setScalar(1); g.rotation.y = o.turn ?? 0; g.name = 'figure'; return g;
+  o = o || {}; const k = (o.h ?? 175) / 175, g = new THREE.Group(), white = mat(P.white, { rough: 1 }), walk = o.pose === 'walk' ? .28 : 0;
+  const part = (geo, x, y, z, rx, rz) => { const m = new THREE.Mesh(geo, white); m.position.set(x, y, z); m.rotation.x = rx || 0; m.rotation.z = rz || 0; m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+  const leg = shared('fig-leg2', () => new THREE.CapsuleGeometry(5.2, 74, 4, 10).translate(0, -42, 0)), arm = shared('fig-arm2', () => new THREE.CapsuleGeometry(3.6, 56, 4, 10).translate(0, -30, 0));
+  const torso = shared('fig-torso', () => new THREE.LatheGeometry([[0, 0], [11, 0], [13, 14], [17, 44], [18, 52], [10, 58], [0, 58]].map(([r, y]) => new THREE.Vector2(r, y)), 18).scale(1, 1, .62));
+  const head = shared('fig-head2', () => new THREE.SphereGeometry(10.5, 18, 14).scale(.9, 1.05, .95)), neck = shared('fig-neck', () => new THREE.CylinderGeometry(4.5, 5, 10, 10));
+  part(leg, 0, 90, -7, walk, 0); part(leg, 0, 90, 7, -walk, 0);
+  part(torso, 0, 88, 0).rotation.y = Math.PI / 2;
+  part(arm, 0, 142, -19, -walk * .9, .05); part(arm, 0, 142, 19, walk * .9, -.05);
+  part(neck, 0, 150, 0); part(head, 0, 165, 0);
+  g.scale.setScalar(k); g.rotation.y = o.turn ?? 0; g.name = 'figure'; return g;
 }
 // trees drawn as ink outlines on paper white, facing the camera (sprites: never inked, never shadowed)
 const __treeTex = new Map();

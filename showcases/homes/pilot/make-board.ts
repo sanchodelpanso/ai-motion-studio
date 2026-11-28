@@ -16,7 +16,7 @@ type Orbit = [number, number, number, number, number, number, number, number];
 const VIEWS: Record<string, { title: string; orbit: Orbit; why: string }> = {
   home: { title: 'The family house', orbit: [-150, 260, 150, 45, 30, 6000, 30, 2350], why: 'The house whole on its pad: three modules, set in a day.' },
   modules: { title: 'Three modules', orbit: [-60, 430, 0, 45, 30, 6000, 30, 2550], why: 'House Explode: the modules come apart, the roof lifts.' },
-  wall: { title: 'Inside a wall', orbit: [820, 600, -40, 45, 30, 6000, 30, 1450], why: 'Assembly Explode: the end wall in its layers.' },
+  wall: { title: 'Inside a wall', orbit: [960, 560, -60, 45, 30, 6000, 30, 1600], why: 'Assembly Explode: the end wall in its layers.' },
 };
 const ORDER = Object.keys(VIEWS), STEP = 1.2;
 

@@ -1,1 +1,1 @@
-{"id":"cam-wall","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[-60,430,0,45,30,6000,30,2550]],[1,[820,600,-40,45,30,6000,30,1450],"eio"]],"start":{"at":2.4},"length":1.2,"by":"hand"}
+{"id":"cam-wall","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[-60,430,0,45,30,6000,30,2550]],[1,[960,560,-60,45,30,6000,30,1600],"eio"]],"start":{"at":2.4},"length":1.2,"by":"hand"}
