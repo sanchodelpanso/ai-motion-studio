@@ -60,6 +60,9 @@ export class Stage {
   /** The picture's frame changed (a card that takes its page's shape): what picks and projects measures against. */
   resize(w: number, h: number) { (this.lesson.stage as { frame: [number, number] }).frame = [w, h]; (this.renderer as unknown as { framePx: [number, number] }).framePx = [w, h]; }
 
+  /** The frame as it was drawn last: the take at its t with the owned channels written over it (the studio's Overlap view reads who shows where). */
+  get drawn(): FrameState | null { return this.frameState; }
+
   /** The camera the last frame was drawn with (a flight starts from it). */
   lastView: { view3d: View3D; up3d?: [number, number, number] } | null = null;
 

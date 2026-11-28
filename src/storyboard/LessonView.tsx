@@ -4,7 +4,7 @@
 // opening it puts the lesson back there. A saved change to any of the board's files builds the lesson again, and it
 // reopens on the same step with the same stops (the player keeps where the learner is as they go).
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
-import { Check, Expand, Frame, ListTree, Maximize2, MessageSquarePlus, MessagesSquare, Minimize2, RotateCcw, Snail, TriangleAlert, Undo2 } from 'lucide-react';
+import { Check, Expand, Frame, Layers2, ListTree, Maximize2, MessageSquarePlus, MessagesSquare, Minimize2, RotateCcw, SearchCheck, Snail, TriangleAlert, Undo2 } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { lessonNoteLine, lessonNoteState, lessonNoteWords } from '../lesson/build.ts';
 // (for its side effect too: it defines <lesson-player> and declares the lesson's type face on the page)
@@ -13,6 +13,8 @@ import type { LessonPlayer } from '../lesson/main.ts';
 import type { Lesson, LessonEventDetail } from '../lesson/types.ts';
 import { cardSize, defaultSize, VIEWPORT_MAX, VIEWPORT_MIN, VIEWPORT_PRESETS } from '../lesson/size.ts';
 import { onServerEvent } from './dev-server.ts';
+import { paintLessonOverlap } from './lesson-overlap.ts';
+import LessonReviewPanel, { type LessonReviewSummary } from './LessonReviewPanel.tsx';
 import { PanelToggle, SceneStrip, SidePanel, ViewToolbar, type SceneStatus } from './Navigation.tsx';
 import { useUIState } from './ui-state.tsx';
 import type { EditNote, Finding, StoryboardDoc, StoryboardPatch } from './types.ts';
@@ -21,7 +23,7 @@ import './lesson.css';
 
 type Played = Lesson & { problems?: string[] };
 type Where = NonNullable<LessonPlayer['where']>;
-type Panel = '' | 'comments' | 'events' | 'problems' | 'viewport';
+type Panel = '' | 'comments' | 'review' | 'events' | 'problems' | 'viewport';
 /** A comment on the lesson: the note, its words and the state it was made in. */
 interface LessonNote { note: EditNote; words: string; state: NonNullable<ReturnType<typeof lessonNoteState>> }
 /** A reviewer's comment (an invite's review page, src/review/LessonReview.tsx): the finding and the state it is on. */
@@ -51,6 +53,10 @@ export function LessonView({ doc, index, onPick, onPatch }: { doc: StoryboardDoc
   const [picked, setPicked] = useState<string | null>(null);
   const [reduced, setReduced] = useUIState(doc.id, 'lesson.reduced', false, v => typeof v === 'boolean');
   const [actual, setActual] = useUIState(doc.id, 'lesson.actual', false, v => typeof v === 'boolean');
+  // the Overlap view (O): the lesson greyed and what does not fit marked over it, while it stays live
+  const [overlap, setOverlap] = useUIState(doc.id, 'lesson.overlap', false, v => typeof v === 'boolean');
+  const marksCanvas = useRef<HTMLCanvasElement>(null);
+  const [reviewing, setReviewing] = useState<LessonReviewSummary>({ running: false, issues: 0 });
   const live = useRef({ doc, index, onPick, reduced });
   // full screen: the stage alone on the screen (F, or the toolbar's button; Esc leaves)
   const stageBox = useRef<HTMLDivElement>(null);
@@ -60,6 +66,33 @@ export function LessonView({ doc, index, onPick, onPatch }: { doc: StoryboardDoc
     addEventListener('keydown', key); return () => removeEventListener('keydown', key);
   }, []);
   live.current = { doc, index, onPick, reduced };
+  // The marks follow the lesson as it is used: measured a few times a second (lesson-overlap.ts), on a canvas laid
+  // exactly over the card, which may be smaller than its host (a window-filling lesson on a taller screen).
+  useEffect(() => {
+    if (!overlap) return;
+    let frame = 0, last = 0, gone = false;
+    const tick = (now: number) => {
+      if (gone) return;
+      frame = requestAnimationFrame(tick);
+      if (now - last < 350 || document.hidden) return;
+      last = now;
+      const cv = marksCanvas.current, p = player.current, card = p?.ui?.stage, box = cv?.parentElement;
+      if (!cv || !box) return;
+      const c = cv.getContext('2d')!;
+      if (!p || !card) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); return; }
+      const r = card.getBoundingClientRect(), b = box.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), w = Math.round(r.width * k), h = Math.round(r.height * k);
+      Object.assign(cv.style, { left: `${r.left - b.left}px`, top: `${r.top - b.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h); c.setTransform(k, 0, 0, k, 0, 0);
+      try { paintLessonOverlap(c, p); } catch (e) { console.warn(`[lesson overlap] ${(e as Error).message}`); }
+    };
+    frame = requestAnimationFrame(tick);
+    return () => { gone = true; cancelAnimationFrame(frame); };
+  }, [overlap]);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if ((e.key !== 'o' && e.key !== 'O') || e.metaKey || e.ctrlKey || e.altKey || typing(e.composedPath()[0] ?? e.target)) return; e.preventDefault(); setOverlap(!overlap); };
+    addEventListener('keydown', key); return () => removeEventListener('keydown', key);
+  }, [overlap, setOverlap]);
 
   // what was saved, by whoever saved it: the board's files (a part, the look, the take, lesson.json) or the board
   useEffect(() => {
@@ -142,7 +175,16 @@ export function LessonView({ doc, index, onPick, onPatch }: { doc: StoryboardDoc
     await onPatch({ notes: { add: [{ id: newId(), start: scene.start, end: scene.end, text: `${r.f.text.trim()} (from ${r.f.by})\n${r.f.anchor!.quote}`, at: Date.now() }] } });
     await planApi.findings(doc.id, { resolve: { id: r.f.id, why: 'Handed to the agent as a lesson comment.' } });
   });
-  const openReviewer = (r: ReviewerNote) => { setPicked(r.f.id); player.current?.jump(r.state.step, r.state.knobs); };
+  /**
+   * A step opened in a state a reviewer saw: its knobs at those stops and, when one is off where the step opens, the
+   * step's idle move let go as a learner's touch lets it (a day that plays by itself would play over the state).
+   */
+  const openState = (id: string, knobs: Record<string, string>) => {
+    const p = player.current, opens = p?.lesson?.steps.find(s => s.id === id)?.set ?? {};
+    if (!p?.jump(id, knobs)) return;
+    if (Object.entries(knobs).some(([n, v]) => n in opens && opens[n] !== v)) (p as unknown as { touch(): void }).touch();
+  };
+  const openReviewer = (r: ReviewerNote) => { setPicked(r.f.id); openState(r.state.step, r.state.knobs); };
 
   // C comments on what is under the pointer, Esc stops; nowhere but here (this workspace is mounted only while shown)
   useEffect(() => {
@@ -215,8 +257,13 @@ export function LessonView({ doc, index, onPick, onPatch }: { doc: StoryboardDoc
       <button type="button" className={`panel-toggle head-icon${commenting ? ' on' : ''}`} aria-pressed={commenting} aria-label={tr('Comment (C)')} data-tooltip={tr('Comment (C): click what the comment is about')}
         disabled={!lesson} onClick={() => setCommenting(v => !v)}><MessageSquarePlus /></button>
       <PanelToggle panel="lesson-comments-panel" open={panel === 'comments'} onToggle={() => togglePanel('comments')} icon={<MessagesSquare />} label={tr('Comments')} iconOnly count={open.length + reviewersOpen.length} countTitle={tr('Open comments, yours and reviewers\'')} />
+      <PanelToggle panel="lesson-review-panel" open={panel === 'review'} onToggle={() => togglePanel('review')} icon={<SearchCheck />} label={tr('Review: a visual reviewer looks at each step')} iconOnly
+        busy={reviewing.running} busyTitle={tr('Reviewing…')} count={reviewing.issues} countTitle={tr('Faults in the latest reviews')} />
       <PanelToggle panel="lesson-events-panel" open={panel === 'events'} onToggle={() => togglePanel('events')} icon={<ListTree />} label={lesson?.mode === 'explore' ? tr('Events: what your analytics would record') : tr('Events: what an LMS would record')} iconOnly />
       <PanelToggle panel="lesson-problems-panel" open={panel === 'problems'} onToggle={() => togglePanel('problems')} icon={<TriangleAlert />} label={problems.length ? tr('Problems') : tr('No problems')} iconOnly count={problems.length} countTitle={tr('Problems')} />
+      <button type="button" className={`panel-toggle head-icon${overlap ? ' on' : ''}`} aria-pressed={overlap} aria-label={tr('Overlap view (O)')} disabled={!lesson}
+        data-tooltip={tr('Overlap view (O): the lesson greyed and only what does not fit marked, while it stays live. Pink, cross-hatched: the part of a thing another hides (a thing behind a thing, a label on a thing, two labels on each other). Orange: a thing the card\'s edge cuts. Floors and lines are not judged, nor anything while the lesson moves.')}
+        onClick={() => setOverlap(!overlap)}><Layers2 /></button>
       <button type="button" className="panel-toggle head-icon" aria-label={tr('Start again as a new learner')} data-tooltip={tr('Start again as a new learner')} disabled={!lesson}
         onClick={() => { player.current?.reset(); setEvents(list => list.filter(d => d.type === 'reset')); }}><RotateCcw /></button>
       <button type="button" className={`panel-toggle head-icon${reduced ? ' on' : ''}`} aria-pressed={reduced} aria-label={tr('Reduced motion')} data-tooltip={reduced ? tr('Reduced motion: on (dissolves, no springs)') : tr('Reduced motion: off')}
@@ -230,8 +277,9 @@ export function LessonView({ doc, index, onPick, onPatch }: { doc: StoryboardDoc
     <div className="lesson-view">
     <SceneStrip doc={doc} index={index} onSelect={openStep} statuses={statuses} counts={counts} onCount={i => { openStep(i); setPanel('comments'); }} />
     <div ref={stageBox} className="lesson-stage">
-      <div className={`lesson-fit${actual ? ' actual' : ''}${lesson?.fill ? ' fills' : ''}`} style={size ? { '--aspect': size[0] / size[1], '--card-w': `${size[0]}px` } as CSSProperties : undefined}>
+      <div className={`lesson-fit${actual ? ' actual' : ''}${lesson?.fill ? ' fills' : ''}${overlap ? ' overlap' : ''}`} style={size ? { '--aspect': size[0] / size[1], '--card-w': `${size[0]}px` } as CSSProperties : undefined}>
         <div ref={host} className="lesson-host" />
+        {overlap && !error && <canvas ref={marksCanvas} className="lesson-overlap" aria-hidden="true" />}
         {!error && <div className="lesson-marks" aria-hidden={commenting}>
           {marks.map(n => <button key={n.note.id} type="button" className={`lesson-mark${picked === n.note.id ? ' picked' : ''}`} style={{ left: `${n.state.x * 100}%`, top: `${n.state.y * 100}%` }}
             data-tooltip={n.words} aria-label={`${tr('Comment')} ${n.note.n}: ${n.words}`} onClick={() => { openNote(n); setPanel('comments'); }}>{n.note.n}</button>)}
@@ -277,7 +325,7 @@ export function LessonView({ doc, index, onPick, onPatch }: { doc: StoryboardDoc
           </li>;
         })}</ol>}
       {!!reviewers.length && <>
-        <h4 className="lesson-notes-h">{tr('From reviewers')} <span>{tr('through Share links')}</span></h4>
+        <h4 className="lesson-notes-h">{tr('From reviewers')} <span>{tr('Share links and the visual review')}</span></h4>
         {actError && <p className="error" role="alert">{actError}</p>}
         <ol className="lesson-notes">{reviewers.map(r => {
           const i = doc.scenes.findIndex(s => s.id === r.state.step), knobs = Object.entries(r.state.knobs).map(([k, v]) => `${k} ${v}`).join(', ');
@@ -307,6 +355,10 @@ export function LessonView({ doc, index, onPick, onPatch }: { doc: StoryboardDoc
           </li>;
         })}</ol>
       </>}
+    </SidePanel>
+    <SidePanel id="lesson-review-panel" kicker={tr('Lesson')} title={tr('Visual review')} open={panel === 'review'} onClose={() => setPanel('')} closeLabel={tr('Close the review')}>
+      <LessonReviewPanel doc={doc} steps={steps.filter(s => !s.hidden).map(s => ({ id: s.id, title: s.title ?? s.card?.title ?? s.id }))} step={step}
+        onOpen={openState} onStatus={setReviewing} onComments={() => setPanel('comments')} />
     </SidePanel>
     <SidePanel id="lesson-events-panel" kicker={tr('Lesson')} title={lesson?.mode === 'explore' ? tr('What your analytics would record') : tr('What an LMS would record')} open={panel === 'events'} onClose={() => setPanel('')} closeLabel={tr('Close events')}>
       {!events.length ? <p className="hint">{tr('Nothing yet: events show here as the lesson sends them.')}</p>

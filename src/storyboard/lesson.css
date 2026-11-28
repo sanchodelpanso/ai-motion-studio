@@ -14,6 +14,9 @@
 .sb .lesson-lead { font-size: var(--text-caption); color: var(--muted); }
 
 /* comments left on this step, where they were made */
+/* the Overlap view: the lesson's colour taken out, so the marks laid over it (lesson-overlap.ts) are the only colour */
+.sb .lesson-fit.overlap .lesson-host { filter: grayscale(1) contrast(.8); }
+.sb .lesson-overlap { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
 .sb .lesson-marks { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .sb .lesson-mark { position: absolute; pointer-events: auto; transform: translate(-50%, -50%); width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 2px solid #fff;
   background: var(--accent); color: var(--accent-ink); font: 700 var(--text-label)/20px var(--display, system-ui); text-align: center; box-shadow: 0 2px 8px rgb(0 0 0 / .45); cursor: pointer; }

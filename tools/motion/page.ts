@@ -22,6 +22,16 @@ async function open(): Promise<Page> {
   await p.waitForFunction(() => window.__mg?.ready === true, null, { timeout: 60_000 }).catch(() => { throw new Error(`The motion graph render page did not start. ${errors.join('; ')}`); });
   return p;
 }
+/**
+ * Another page of the studio in the same browser (a lesson alone, lesson-check.html): the caller's own, to close when
+ * done. `path` from the dev server's root, with its query.
+ */
+export async function studioPage(path: string, viewport: { width: number; height: number }): Promise<Page> {
+  await mgPage();
+  const url = await ensureStudio(), p = await browser!.newPage({ viewport });
+  await p.goto(`${url}${path}`);
+  return p;
+}
 export const mgPage = async () => {
   if (page && browser && !browser.isConnected()) page = undefined;
   return (page ??= open().catch(e => { page = undefined; throw e; }));

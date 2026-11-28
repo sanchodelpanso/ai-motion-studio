@@ -255,7 +255,8 @@ export const LESSON_CORE = `THIS BOARD IS AN INTERACTIVE LESSON, not a video: a 
 - A channel a knob drives belongs to the learner: no clip of the take may drive it.
 - No voice: the words are the cards' and tasks' text, short (30 to 50 words a card), **bold** for key terms. Every step works muted.
 - A comment ending "[Lesson: step N “title” (id), <knob> <stop>, …; at x %, y % of the lesson; on <what>]" is about the lesson in that state (that step open, the knobs at those stops) and about what it names there.
-- After a change, api GET /api/storyboards/<this board>/lesson/check: its problems, none when the lesson builds. The Lesson workspace plays the change by itself, where it was.`;
+- After a change, api GET /api/storyboards/<this board>/lesson/check: its problems, none when the lesson builds. The Lesson workspace plays the change by itself, where it was.
+- What collides on screen, measured in the lesson as it plays: api POST /api/storyboards/<this board>/lesson/shots {"steps": [ids], "pictures": false}. Each step as it opens and with each of its knobs at its far stop: a label lying on a thing, words across the edge of a thing or a floor, two labels on each other, a thing mostly behind another, a thing the card's edge cuts, each with where (percent of the card). After moving a label, a callout's at, a handle or a view, ask again for that step.`;
 
 /** lesson.md in a lesson board's .studio/guide/: lesson.json whole, and adding a step. */
 const LESSON_GUIDE = `LESSON.JSON

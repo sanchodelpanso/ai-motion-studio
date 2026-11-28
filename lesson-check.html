@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lesson check</title>
+    <style>html, body { margin: 0; height: 100%; background: #111; overflow: hidden; } #fit { position: relative; width: 100vw; height: 100vh; } #fit lesson-player { display: block; width: 100%; height: 100%; } #marks { position: absolute; pointer-events: none; display: none; } body.marked #marks { display: block; } body.marked lesson-player { filter: grayscale(1) contrast(.8); }</style>
+  </head>
+  <body><div id="fit"></div><canvas id="marks"></canvas><script type="module" src="/src/storyboard/lesson-check-page.ts"></script></body>
+</html>

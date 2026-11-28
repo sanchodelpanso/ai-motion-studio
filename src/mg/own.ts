@@ -166,9 +166,15 @@ export interface IdPass {
  * or shadow update, reads who shows where, and calls restore. `least`: the alpha from which a node is in the pass (0.5:
  * what is mostly there). `keep`: id materials kept from pass to pass, by mesh (never by the material they stand in for:
  * a look shares one material between the meshes of many nodes), for a view that draws the pass every frame (a new
- * shader material a mesh a frame is compiled a frame); left out, they are made and let go.
+ * shader material a mesh a frame is compiled a frame); left out, they are made and let go. `thing`: a node told apart
+ * into the things it is made of (a lesson's stage is one node a place: its crane, its truck): the id of the thing an
+ * object of a node belongs to, null for the node itself; each thing joins `nodes` under that id, type "thing".
+ * `sprites`: a picture on a sprite (a drawn tree) owns where it prints, drawn for the pass as a plane facing the
+ * camera; all of them, or those it says yes to. `lines: false`: drawn lines own nothing.
  */
-export function idPass(r: Renderer3D, state: FrameState, o: { least?: number; keep?: WeakMap<THREE.Object3D, THREE.ShaderMaterial[]> } = {}): IdPass {
+export interface IdPassOpts { least?: number; keep?: WeakMap<THREE.Object3D, THREE.ShaderMaterial[]>; thing?: (x: THREE.Object3D, node: string) => string | null; sprites?: boolean | ((s: THREE.Sprite) => boolean); lines?: boolean }
+const SPRITE_PLANE = new THREE.PlaneGeometry(1, 1);
+export function idPass(r: Renderer3D, state: FrameState, o: IdPassOpts = {}): IdPass {
   const info = layerInfo(state.layers), least = o.least ?? 0.5;
   const shown = r.shown().filter(x => x.type !== 'camera' && x.type !== 'group');
   const rootOf = new Map<THREE.Object3D, string>(shown.map(x => [x.obj, x.id]));
@@ -177,7 +183,21 @@ export function idPass(r: Renderer3D, state: FrameState, o: { least?: number; ke
   const meshesOf = new Map<number, THREE.Mesh[]>(), hidden: THREE.Object3D[] = [], swapped: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [], made: THREE.Material[] = [];
   const skipped = new Set<string>();
   const ownerUp = (x: THREE.Object3D) => { for (let p: THREE.Object3D | null = x; p; p = p.parent) { const id = rootOf.get(p); if (id) return id; } return null; };
+  const proxies: THREE.Mesh[] = [];
+  /** The colour of what an object of the node `id` belongs to: the node's, or its thing's (given one the first time it is met). */
+  const colourOf = (x: THREE.Object3D, id: string | null): number | undefined => {
+    const k = id ? index.get(id) : undefined;
+    if (!k || !o.thing) return k;
+    const t = o.thing(x, id!);
+    if (!t) return k;
+    const had = index.get(t);
+    if (had) return had;
+    nodes.push({ id: t, type: 'thing', obj: x }); index.set(t, nodes.length);
+    return nodes.length;
+  };
   const restore = () => {
+    for (const p of proxies) r.scene.remove(p);
+    proxies.length = 0;
     for (const [m, mat] of swapped) { m.material = mat; m.visible = true; }
     for (const ms of meshesOf.values()) for (const m of ms) m.visible = true;
     for (const x of hidden) x.visible = true;
@@ -209,7 +229,7 @@ export function idPass(r: Renderer3D, state: FrameState, o: { least?: number; ke
       // width and dashes kept) in the node's colour; sprites, points and lines of nobody own nothing
       const ln = x as THREE.Object3D & { isLineSegments2?: boolean; isLine2?: boolean; material?: THREE.Material & { color?: THREE.Color } };
       if ((ln.isLineSegments2 || ln.isLine2) && ln.material?.color) {
-        const id = ownerUp(x), k = id ? index.get(id) : undefined;
+        const id = ownerUp(x), k = o.lines === false ? undefined : colourOf(x, id);
         if (k) {
           const c = ln.material.clone() as THREE.Material & { color: THREE.Color; toneMapped: boolean };
           c.color.setRGB((k & 255) / 255, (k >> 8) / 255, 0, THREE.LinearSRGBColorSpace); c.blending = THREE.NoBlending; c.transparent = false; c.toneMapped = false;
@@ -217,10 +237,30 @@ export function idPass(r: Renderer3D, state: FrameState, o: { least?: number; ke
           (meshesOf.get(k) ?? meshesOf.set(k, []).get(k)!).push(x as THREE.Mesh); return;
         }
       }
+      // a sprite's picture, for a pass that asks for it: a plane where the sprite draws (its centre, turn and size, facing the camera)
+      const sp = x as THREE.Sprite;
+      if (o.sprites && sp.isSprite && sp.material?.map && sp.material.opacity >= 0.5 && sp.material.blending !== THREE.AdditiveBlending && (o.sprites === true || o.sprites(sp))) {
+        const k = colourOf(x, ownerUp(x));
+        if (k) {
+          try {
+            const p = new THREE.Mesh(SPRITE_PLANE, dressed(k, sp.material as AnyMat, sp as unknown as THREE.Mesh, 0));
+            const at = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+            sp.matrixWorld.decompose(at, q, sc);
+            r.camera.getWorldQuaternion(q);
+            p.matrix.compose(at, q, new THREE.Vector3(1, 1, 1))
+              .multiply(new THREE.Matrix4().makeRotationZ(sp.material.rotation))
+              .multiply(new THREE.Matrix4().makeScale(sc.x, sc.y, 1))
+              .multiply(new THREE.Matrix4().makeTranslation(0.5 - sp.center.x, 0.5 - sp.center.y, 0));
+            p.matrixAutoUpdate = false; p.renderOrder = sp.renderOrder; p.frustumCulled = false;
+            proxies.push(p);
+            (meshesOf.get(k) ?? meshesOf.set(k, []).get(k)!).push(p);
+          } catch (e) { skipped.add(`${sp.name || 'sprite'} (${(e as Error).message})`); }
+        }
+      }
       if (isLight(x)) { x.visible = false; hidden.push(x); return; }
       const m = x as THREE.Mesh;
       if (!m.isMesh) return;
-      const id = ownerUp(m), k = id ? index.get(id) : undefined, mats = (Array.isArray(m.material) ? m.material : [m.material]) as AnyMat[];
+      const id = ownerUp(m), k = colourOf(m, id), mats = (Array.isArray(m.material) ? m.material : [m.material]) as AnyMat[];
       if (!k || !owns(m, mats)) { m.visible = false; hidden.push(m); return; }
       try {
         const ids = mats.map((mt, slot) => dressed(k, mt, m, slot));
@@ -228,6 +268,7 @@ export function idPass(r: Renderer3D, state: FrameState, o: { least?: number; ke
         (meshesOf.get(k) ?? meshesOf.set(k, []).get(k)!).push(m);
       } catch (e) { m.visible = false; hidden.push(m); skipped.add(`${m.name || m.type} (${(e as Error).message})`); }
     });
+    for (const p of proxies) r.scene.add(p);
   } catch (e) { restore(); throw e; }
   return { nodes, index, meshesOf, info, skipped, restore };
 }

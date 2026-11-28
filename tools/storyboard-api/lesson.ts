@@ -10,6 +10,7 @@ import { resolveDefs, sequenceDefs } from '../../src/mg/validate.ts';
 import type { MotionDoc, Sequence } from '../../src/mg/types.ts';
 import { BOARD_NAME, type StoryboardDoc, type StoryScene } from '../../src/storyboard/types.ts';
 import { componentsOf, motionSource, projectDir, readMotion, updateMotion, writeMotion } from '../motion/store.ts';
+import { cancelLessonReview, lessonReviewStatus, lessonShots, startLessonReview } from '../lesson-review.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from '../storyboard-store.ts';
 import { fail, readBody, reply, type Routes } from '../http.ts';
 import { talkTurn, type TalkTurn } from '../lesson-talk.ts';
@@ -190,6 +191,25 @@ export const lessonRoutes: Routes = async (req, res, url, query) => {
     const board = decodeURIComponent(t[1]);
     if (!BOARD_NAME.test(board)) throw fail(400, `Invalid storyboard name "${board}".`);
     return reply(res, 200, await talkReply(board, await readBody(req)));
+  }
+
+  //   GET  …/lesson/review          {job, last, reviews}: the visual review at work, and each step's latest (tools/lesson-review.ts)
+  //   POST …/lesson/review          {steps: [ids], engine, model, effort?}: starts it; its faults land as the board's comments
+  //   POST …/lesson/review/cancel   stops it
+  //   POST …/lesson/shots           {steps?: [ids]}: steps photographed with no review, each state plain and in the Overlap
+  //                                 view (base64 JPEGs), with what the view measured in words; {pictures: false} for the words alone
+  const rv = /^\/api\/storyboards\/([^/]+)\/lesson\/(review|review\/cancel|shots)$/.exec(url);
+  if (rv) {
+    const board = decodeURIComponent(rv[1]);
+    if (!BOARD_NAME.test(board)) throw fail(400, `Invalid storyboard name "${board}".`);
+    if (rv[2] === 'review' && req.method === 'GET') return reply(res, 200, await lessonReviewStatus(board));
+    if (req.method !== 'POST') return false;
+    if (rv[2] === 'review/cancel') return reply(res, 200, cancelLessonReview(board));
+    const body = JSON.parse(await readBody(req) || '{}') as { steps?: unknown; pictures?: unknown };
+    if (rv[2] === 'review') return reply(res, 200, await startLessonReview(board, body));
+    if (body.steps !== undefined && !(Array.isArray(body.steps) && body.steps.length <= 60 && body.steps.every(s => typeof s === 'string'))) throw fail(400, 'steps is a list of step ids.');
+    const shots = await lessonShots(board, body.steps as string[] | undefined);
+    return reply(res, 200, { steps: shots.map(s => ({ step: s.step, title: s.title, states: s.shots.map(x => ({ knobs: x.knobs, measured: x.text, ...(body.pictures !== false && { plain: x.plain, marked: x.marked }) })) })) });
   }
 
   // PATCH /api/storyboards/<board>/lesson/settings  {viewport: [w, h] | null}: the card's size, written to lesson.json

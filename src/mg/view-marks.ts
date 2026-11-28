@@ -2,7 +2,7 @@
 // greyed so marks are its only colour, who shows in every cell of a 3D frame (an id pass of the world, own.ts), and the
 // lines and name chips drawn over the picture.
 import * as THREE from 'three';
-import { idPass } from './own.ts';
+import { idPass, type IdPassOpts } from './own.ts';
 import type { Renderer3D } from './render3d.ts';
 import type { FrameState } from './types.ts';
 
@@ -48,8 +48,9 @@ const kept = new WeakMap<Renderer3D, { targets: Map<string, { target: THREE.WebG
  * rows from the top, w × h cells. `pad`: the picture is the frame with that share of it added on every side (the world
  * past the frame's edge), the frame in its middle. `behind`: also who shows in each cell with the one in front taken
  * away, the node it hides there (a second pass, whatever the number of nodes). `least`: the alpha from which a node counts.
+ * `thing`, `sprites`, `lines`: as idPass takes them (a node told apart into its things, sprites' pictures, no lines).
  */
-export function owners3d(r: Renderer3D, state: FrameState, w: number, h: number, o: { pad?: number; behind?: boolean; least?: number } = {}): { owner: Uint16Array; behind: Uint16Array | null; ids: string[] } {
+export function owners3d(r: Renderer3D, state: FrameState, w: number, h: number, o: { pad?: number; behind?: boolean; least?: number } & Pick<IdPassOpts, 'thing' | 'sprites' | 'lines'> = {}): { owner: Uint16Array; behind: Uint16Array | null; ids: string[] } {
   let k = kept.get(r);
   if (!k) { k = { targets: new Map(), mats: new WeakMap() }; kept.set(r, k); }
   const targetOf = (name: string) => {
@@ -62,7 +63,7 @@ export function owners3d(r: Renderer3D, state: FrameState, w: number, h: number,
   };
   const gl = r.renderer, scene = r.scene, cam = r.camera, pad = o.pad ?? 0;
   const back = { bg: scene.background, fog: scene.fog, over: scene.overrideMaterial, clear: gl.getClearColor(new THREE.Color()), alpha: gl.getClearAlpha(), rt: gl.getRenderTarget(), auto: gl.shadowMap.autoUpdate };
-  const pass = idPass(r, state, { least: o.least ?? 0.5, keep: k.mats });
+  const pass = idPass(r, state, { least: o.least ?? 0.5, keep: k.mats, ...(o.thing && { thing: o.thing }), ...(o.sprites && { sprites: o.sprites }), ...(o.lines === false && { lines: false }) });
   const read = (t: { target: THREE.WebGLRenderTarget; px: Uint8Array }) => {
     gl.setRenderTarget(t.target); gl.setClearColor(0x000000, 0); gl.clear(); gl.render(scene, cam);
     gl.readRenderTargetPixels(t.target, 0, 0, w, h, t.px);

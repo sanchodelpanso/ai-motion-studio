@@ -1096,6 +1096,13 @@ export const visualReviewApi = {
   cancel: (name: string) => apiFetch(board(name, 'visual-review/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
 };
 
+/** The visual review of a lesson board (src/storyboard/lesson-review.ts). */
+export const lessonReviewApi = {
+  status: (name: string) => apiFetch(board(name, 'lesson/review')).then(r => json<import('./lesson-review.ts').LessonReviewStatus>(r)),
+  start: (name: string, request: import('./lesson-review.ts').LessonReviewRun) => apiFetch(board(name, 'lesson/review'), send('POST', request)).then(r => json<{ started: boolean }>(r)),
+  cancel: (name: string) => apiFetch(board(name, 'lesson/review/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+};
+
 /** Exploring a thing's depiction or a scene's staging in a 2D look: ideas drawn side by side, one picked (src/storyboard/explore.ts). */
 export const exploreApi = {
   status: (name: string) => apiFetch(board(name, 'explore')).then(r => json<import('./explore.ts').ExploreStatus>(r)),
