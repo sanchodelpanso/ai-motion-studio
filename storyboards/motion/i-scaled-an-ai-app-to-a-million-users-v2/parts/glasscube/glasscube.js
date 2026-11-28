@@ -7,7 +7,7 @@ function build(p) {
   const b = slab(s * .34, s * .42, s * .34, mat(P.coralSoft), { r: s * .05, b: s * .05, edges: false }); b.position.set(s * .17, s * .14, -s * .1); inside.add(b);
   o.add(inside);
   const gm = glassMat('#f7f7f2', { rough: .72, trans: .82, thick: s * .9, att: '#f3f4ef', attD: 1200, own: true });
-  const box = named(slab(s, s, s, gm, { r: s * .1, b: s * .08, bb: s * .05 }), 'glasscube-glass'); o.add(box);
+  const box = named(slab(s, s, s, gm, { r: s * .16, b: s * .14, bb: s * .1 }), 'glasscube-glass'); o.add(box);
   const halo = glow('#fff3dc', s * 1.8, 0); halo.position.y = s * .5; o.add(halo);
   o.userData.k = { inside, gm, halo, box }; return o;
 }

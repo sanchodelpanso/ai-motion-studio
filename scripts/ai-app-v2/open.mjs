@@ -94,18 +94,19 @@ export function build(X) {
   const ROW2 = 72; NAMED.forEach((_, k) => { const id = `logo-${k}`, t = t2('roadmaps') + .35 + k * .04; key(id, 'at.z', t, st[1] + ROW_Z); key(id, 'at.z', t + .6, st[1] + ROW2, 'eio'); });
   // "Every single one of them is … from a specific outage": no warning signs (the creator): under each tool, lying flat,
   // the year of the outage it was built after, one after another; on "outage" each cap dips once
-  const YEARS = ['2014', '2013', '2011', '2009', '2015', '2021', '2012'];
+  // (the creator: no scars, signs or years) under each tool, the failure it was built for, printed on a small card
+  const FAILS = ['config chaos', 'works on mine', 'lost orders', 'slow pages', '3 a.m. crash', 'dumb search', 'blind outage'];
   NAMED.forEach((_, k) => {
     const id = `scar-${k}`, lg = `logo-${k}`;
-    void id; void YEARS;
+    K.word(id, FAILS[k], [st[0] + rowX(k), st[1] + ROW2 + CAP * 1.0], t2('every') + .2 + k * .3, { px: 11.5, face: 'strong', color: P_.coralDeep, role: 'name', of: lg }); { const tw = t2('every') + .2 + k * .3; key(lg, 'glow', 0, 0); key(lg, 'glow', tw, 0); key(lg, 'glow', tw + .2, 1, 'eout'); key(lg, 'glow', tw + .7, 0, 'eio'); key(lg, 'at.sc', tw, 1.35); key(lg, 'at.sc', tw + .18, 1.45, 'eout'); key(lg, 'at.sc', tw + .5, 1.35, 'eio'); }
     const t = t2('outage') + k * .05; key(lg, 'at.y', t, 0); key(lg, 'at.y', t + .12, -6, 'eout'); key(lg, 'at.y', t + .35, 0, 'eio');
   });
-  X.beat(t2('every'), NAMED.map((_, k) => `logo-${k}`), 'every one born from a specific outage');
+  X.beat(t2('every'), [...NAMED.map((_, k) => `logo-${k}`), ...NAMED.map((_, k) => `scar-${k}`)], 'every one born from a specific outage');
 
   // ═════════ scene 3 · the experiment, isometric ═════════
   const PH = JOIN.phone.at;
   // "So instead of memorizing": the caps and coins clear in a wave while the camera swings round into the isometric view
-  clear(NAMED.map((_, k) => `logo-${k}`), t3('instead'), { step: .05 }); 
+  clear([...NAMED.map((_, k) => `logo-${k}`), ...NAMED.map((_, k) => `scar-${k}`)], t3('instead'), { step: .05 }); 
   const V3 = iso(st, 0, 30, 560);
   // "a list of definitions": a sheet of terms lands in the middle, struck through one after another, then crossed out
   // in coral (comment 5); it is swept away as the phone comes
