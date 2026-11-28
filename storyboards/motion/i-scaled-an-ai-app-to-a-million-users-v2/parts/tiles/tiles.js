@@ -106,17 +106,33 @@ function build(p) {
   }
   // the order they land in: the outer rings first, round each ring from its first sector
   groups.forEach(g => { g.delay = ((rings - 1 - g.r) / Math.max(1, rings - 1)) * .55 + (g.si / SECTORS) * .45; g.out = (g.r / Math.max(1, rings - 1)) * .6 + (g.si / SECTORS) * .4; });
-  // the arrows in to the card: each from an inner cap toward the middle, ending a little off the card's nearest edge
-  const card = Array.isArray(p.card) ? p.card.map(Number) : [104, 76];
-  const pulls = lines.map(L => {
+  // the arrows in to the card (the creator's reference): dozens of thin lines, ink and coral by turns, each starting out
+  // between the caps, curving in and straightening into a parallel bundle square to one side of the card, an open head
+  // a little off its edge; p.arrows how many
+  const card = Array.isArray(p.card) ? p.card.map(Number) : [104, 76], NA = Number(p.arrows) || 56, cw = card[0] / 2, cd = card[1] / 2, R0 = inner + ts * .7 + ts * 1.2;
+  const pulls = [], sideOf = (dx, dz) => Math.abs(dx) * cd > Math.abs(dz) * cw ? (dx > 0 ? 'r' : 'l') : (dz > 0 ? 'b' : 't');
+  // each side's arrows spread evenly along it, in the order they come round
+  const lanes = {}; for (let i = 0; i < NA; i++) { const a = (i + .5) / NA * Math.PI * 2; (lanes[sideOf(Math.cos(a), Math.sin(a))] ??= []).push(i); }
+  const laneAt = (side, i, dx, dz) => { const list = lanes[side].slice().sort((p, q) => { const ap = (p + .5) / NA * Math.PI * 2, aq = (q + .5) / NA * Math.PI * 2; const key = (x) => side === 'r' || side === 'l' ? Math.sin(x) : Math.cos(x); return key(ap) - key(aq); }), k = list.indexOf(i), m = list.length, half = side === 'r' || side === 'l' ? cd : cw; return m < 2 ? 0 : (-.86 + 1.72 * k / (m - 1)) * half; };
+  for (let i = 0; i < NA; i++) {
+    const a = (i + .5) / NA * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a);
+    // the side it comes in on, and its lane along that side (spread evenly, the ends kept clear of the corners)
+    const side = sideOf(dx, dz);
+    const n = side === 'r' || side === 'l' ? [Math.sign(dx), 0] : [0, Math.sign(dz)];
+    const along = laneAt(side, i, dx, dz);
+    const end = side === 'r' || side === 'l' ? [n[0] * (cw + 22), along] : [along, n[1] * (cd + 22)];
+    const start = [dx * (R0 + (i % 3) * ts * .5), dz * (R0 + (i % 3) * ts * .5)];
+    const straight = 70 + (i % 4) * 18, bend = [end[0] + n[0] * straight, end[1] + n[1] * straight];
+    const c1 = [start[0] - dx * (R0 - inner) * .6, start[1] - dz * (R0 - inner) * .6];
+    const pts = []; for (let q = 0; q <= 24; q++) { const u = q / 24, v = 1 - u; pts.push([v * v * v * start[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * (bend[0] + n[0] * straight * .8) + u * u * u * bend[0], v * v * v * start[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * (bend[1] + n[1] * straight * .8) + u * u * u * bend[1]]); }
+    pts.push(end);
+    const coral = i % 3 === 1;
     const g = new LINES.LineSegmentsGeometry(); g.setPositions([0, 0, 0, 1, 1, 1]);
-    const m = new LINES.LineMaterial({ color: L.coral ? P.coral : P.inkSoft, linewidth: 1.4, worldUnits: false }); m.userData.px = 1.4;
+    const m = new LINES.LineMaterial({ color: coral ? '#d39a88' : '#77716a', linewidth: 1.9, worldUnits: false }); m.userData.px = 1.9;
     const l = new LINES.LineSegments2(g, m); l.isLine2 = true; l.userData.noInk = true; l.userData.noAO = true; o.add(l);
-    const r0 = Math.hypot(L.x, L.z), dx = -L.x / r0, dz = -L.z / r0, start = [L.x + dx * ts * .62, L.z + dz * ts * .62];
-    // where the ray toward the middle meets the card's edge, 9 mm before it
-    const tx = Math.abs(dx) > 1e-6 ? (card[0] / 2) / Math.abs(dx) : Infinity, tz = Math.abs(dz) > 1e-6 ? (card[1] / 2) / Math.abs(dz) : Infinity, tEdge = Math.min(tx, tz) + 9;
-    return { l, start, end: [-dx * tEdge, -dz * tEdge], dir: [dx, dz] };
-  });
+    const L = []; let tot = 0; for (let q = 1; q < pts.length; q++) { tot += Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1]); L.push(tot); }
+    pulls.push({ l, pts, L, tot, dir: [-n[0], -n[1]], delay: (i % 7) / 7 * .35 });
+  }
   if (LA) LA.draw();
   o.userData.k = { groups, pulls, LA }; return o;
 }
@@ -135,12 +151,13 @@ function update(o, p, ch) {
     if (g.logosOn) { g.logosOn.material.opacity = q; g.logosOn.visible = q > .01; }
     if (g.iconsUnder) { g.iconsUnder.material.opacity = 1 - q; g.iconsUnder.visible = q < .99; }
   }
-  k.pulls.forEach(({ l, start, end, dir }, i) => {
-    const u = clamp01(pull * 1.4 - (i / Math.max(1, k.pulls.length)) * .4);
+  k.pulls.forEach(({ l, pts, L, tot, dir, delay }) => {
+    const u = clamp01((pull - delay) / .65);
     l.visible = u > .01 && fd < .5;
-    const x = start[0] + (end[0] - start[0]) * u, z = start[1] + (end[1] - start[1]) * u, pts = [start[0], 6, start[1], x, 6, z];
-    // its head, once it has arrived
-    if (u > .97) { const hl = 9, nx = -dir[1], nz = dir[0]; pts.push(x - dir[0] * hl + nx * hl * .55, 6, z - dir[1] * hl + nz * hl * .55, x, 6, z, x - dir[0] * hl - nx * hl * .55, 6, z - dir[1] * hl - nz * hl * .55, x, 6, z); }
-    l.geometry.setPositions(pts);
+    if (!l.visible) return;
+    const upto = tot * u, arr = []; let last = pts[0];
+    for (let q = 1; q < pts.length; q++) { const a = pts[q - 1], b = pts[q], la = L[q - 2] ?? 0, lb = L[q - 1]; if (la >= upto) break; const t = Math.min(1, (upto - la) / (lb - la || 1)), e = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; arr.push(a[0], 6, a[1], e[0], 6, e[1]); last = e; }
+    if (u > .97) { const hl = 9, nx = -dir[1], nz = dir[0], [x, z] = last; arr.push(x - dir[0] * hl + nx * hl * .5, 6, z - dir[1] * hl + nz * hl * .5, x, 6, z, x - dir[0] * hl - nx * hl * .5, 6, z - dir[1] * hl - nz * hl * .5, x, 6, z); }
+    l.geometry.setPositions(arr.length ? arr : [0, 0, 0, 0, 0, 0]);
   });
 }

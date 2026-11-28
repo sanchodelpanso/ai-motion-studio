@@ -179,7 +179,7 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
     if (!field(n)) continue;
     for (const [c, k] of Object.entries(n.by)) {
       const cn = byId.get(c); if (!cn || rel(c)?.on !== n.id || cn.inFrame < 12) continue;
-      const share = k / cn.inFrame; if (share < .04) continue;
+      const share = k / cn.inFrame; if (share < .12) continue;   // (under 12%: the iso depth overlap every cap in the field has with the one behind it)
       add({ key: `collide|${c}|${n.id}`, kind: 'hidden', level: 'hard', spec: 'staging', nodes: [c, n.id], line: `${named(ctx, c)} collides with ${named(ctx, n.id)}: ${pc(share)} of it lies over the field's own pieces, ${boxPct(cn.box, ctx.frame)}. Keep it inside its own place (size, height, turn).` });
     }
   }

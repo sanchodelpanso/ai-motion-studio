@@ -7,11 +7,13 @@
 import { station, P, iso, kit, P_, PITCH, FACE, JOIN, RIGHT, DOWN, SIN, S2 } from './stage.mjs';
 
 // the roadmap's tiles (as parts/tiles lays them): rings of caps 66 mm round a middle 170 mm across
-const INNER = 170, CAP = 62, GAPC = 16, RINGS = 9, TURN = 1;
+const INNER = 300, CAP = 62, GAPC = 16, RINGS = 9, TURN = 1;
 const RING = (r) => INNER + CAP * .7 + r * (CAP + GAPC), NCAP = (r) => Math.floor(2 * Math.PI * RING(r) / (CAP + GAPC));
 const capAt = (r, i) => { const a = (i + (r % 2) * .5) / NCAP(r) * Math.PI * 2, tang = ((-a + Math.PI / 2) % (Math.PI / 2) + Math.PI / 2) % (Math.PI / 2); return { x: Math.cos(a) * RING(r), z: Math.sin(a) * RING(r), ry: (tang > Math.PI / 4 ? tang - Math.PI / 2 : tang) * TURN, a }; };
 // the seven tools the voice names, round ring 2 from the left over the top to the right, each in a cap of its own
 const NAMED = [['logo-springboot', 'Spring Boot', 'spring', 13], ['logo-docker', 'Docker', 'docker', 16], ['logo-kafka', 'Kafka', 'kafka', 19], ['logo-redis', 'Redis', 'redis', 22], ['logo-kubernetes', 'Kubernetes', 'kubernetes', 2], ['logo-qdrant', 'Vector Databases', 'vector', 4], ['logo-prometheus', 'Prometheus', 'prometheus', 7]];
+/** the named caps on the inner ring, spread evenly round it (the left, over the top, the right, under) */
+const NAMED_A = [215, 190, 165, 140, 335, 10, 35], NAMED_I = (k) => Math.round(NAMED_A[k] / 360 * NCAP(0)) % NCAP(0); // (both sides, where every view keeps them in frame)
 /** the roadmap view: straight on from the front (yaw 0), pitch, showing ortho mm of height, aimed at z */
 const road = (z, ortho, pitch = 57) => [0, 0, z, 0, pitch, 2200, 20, ortho];
 
@@ -24,10 +26,10 @@ export function build(X) {
   // ═════════ scene 1 · the roadmap ═════════
   camera(road(-385, 530));
   put('tiles', 'tiles', 'The backend roadmap: rings of porcelain keycaps round an empty middle, a tool\'s logo printed on each, arrows running in to the middle.', st,
-    { rings: RINGS, inner: INNER, cap: CAP, gap: GAPC, seed: 11, turn: TURN, logos, holes: NAMED.map(n => [1, n[3]]), card: [290, 200] }, { rel: { role: 'field' } });
+    { rings: RINGS, inner: INNER, cap: CAP, gap: GAPC, seed: 11, turn: TURN, logos, holes: NAMED.map((n, k) => [0, NAMED_I(k)]), card: [230, 168], arrows: 46 }, { rel: { role: 'field' } });
   key('tiles', 'in', 0, 0); key('tiles', 'pull', 0, 0); key('tiles', 'fade', 0, 0); key('tiles', 'prints', 0, 1); key('tiles', 'split', 0, 0);
   put('search', 'search', 'The search bar floating over the roadmap: "how to learn backend development".', [0, -330], { query: 'how to learn backend development', px: 22, stand: true, tilt: 57 }, { y: 14 });
-  put('login', 'uicard', 'LOGIN PAGE: the one thing you meant to build, a card with a SUBMIT button, in the middle.', [0, 0], { title: 'LOGIN PAGE', button: 'SUBMIT', w: 290, d: 200 }, { rel: { on: 'tiles' } });
+  put('login', 'uicard', 'LOGIN PAGE: the one thing you meant to build, a card with a SUBMIT button, in the middle.', [0, 0], { title: 'LOGIN PAGE', button: 'SUBMIT', w: 230, d: 168 }, { rel: { on: 'tiles' } });
   key('login', 'in', 0, 0);
   X.beat(0, ['search'], 'how to learn backend development');
   X.allow('empty|frame', 'the opening shot is the search bar alone on the paper, as the roadmap picture opens on it');
@@ -50,8 +52,8 @@ export function build(X) {
   hold(t1('seen') + 2.2, t1('spring') - .3, road(-40, 760), .99); go(t1('spring') - .3, t1('docker') + .2, road(-20, 640)); hold(t1('docker') + .2, t1('before'), road(-20, 640), .98); // (a gentle zoom while the tools are named: all seven stay in frame)
   // the seven tools the voice names: each one's cap lifts and turns to its brand colour on its word
   NAMED.forEach(([asset, name, word, i], k) => {
-    const c = capAt(1, i), id = `logo-${k}`, t = t1(word) - .05;
-    logo(id, asset, name, [+(st[0] + c.x).toFixed(1), +(st[1] + c.z).toFixed(1)], t1('seen') + 3.4 + (c.a / (Math.PI * 2)) * .3, null, { lying: true, size: CAP * .88, rot: c.ry, of: 'tiles' });
+    const c = capAt(0, NAMED_I(k)), id = `logo-${k}`, t = t1(word) - .05;
+    logo(id, asset, name, [+(st[0] + c.x).toFixed(1), +(st[1] + c.z).toFixed(1)], t1('seen') + 3.4 + (c.a / (Math.PI * 2)) * .3, null, { lying: true, size: CAP * .8, rot: c.ry, of: 'tiles' });
     key(id, 'brand', 0, 0); key(id, 'brand', t, 0); key(id, 'brand', t + .3, 1, 'eout');
     key(id, 'at.y', 0, 0); key(id, 'at.y', t, 0); key(id, 'at.y', t + .38, 10, 'bout'); key(id, 'at.y', t + 1.1, 10); key(id, 'at.y', t + 1.5, 0, 'eio');
     key(id, 'at.sc', 0, 1); key(id, 'at.sc', t, 1); key(id, 'at.sc', t + .38, 1.28, 'bout'); key(id, 'at.sc', t + 1.1, 1.28); key(id, 'at.sc', t + 1.5, 1, 'eio');
@@ -68,10 +70,10 @@ export function build(X) {
   // "memorize all of them": the arrows run in from the inner caps toward the middle
   ramp('tiles', 'pull', t1('seen') + 1.4, 1.6, 0, 1, 'eio');
   // "before you are allowed to build a login page": in close on the middle, the card pops up where the arrows meet (comment 17)
-  go(t1('before'), t1('login') - .1, road(10, 580, 54));
+  go(t1('before'), t1('login') - .1, road(10, 520, 54));
   X.beat(t1('login') - .2, ['login'], 'a login page');
   key('login', 'in', t1('login') - .05, 0); key('login', 'in', t1('login') + .4, 1, 'eout');
-  hold(t1('login') - .1, t2('roadmaps') + .3, road(10, 580, 54), .975); go(t2('roadmaps') + .3, t2('roadmaps') + 1.1, road(72, 560, 54)); hold(t2('roadmaps') + 1.1, t3('instead'), road(72, 560, 54), .985);
+  hold(t1('login') - .1, t2('roadmaps') + .3, road(10, 520, 54), .975); go(t2('roadmaps') + .3, t2('roadmaps') + 1.1, road(72, 560, 54)); hold(t2('roadmaps') + 1.1, t3('instead'), road(72, 560, 54), .985);
 
   // ═════════ scene 2 · you don't (comment 4: the opening never rests) ═════════
   // "You don't.": the arrows snap back out; the button presses (it works without them)
@@ -102,7 +104,7 @@ export function build(X) {
   const FAILS = ['config chaos', 'works on mine', 'lost orders', 'slow pages', '3 a.m. crash', 'dumb search', 'blind outage'];
   NAMED.forEach((_, k) => {
     const id = `scar-${k}`, lg = `logo-${k}`;
-    K.word(id, FAILS[k], [st[0] + rowX(k), st[1] + ROW2 + CAP * .9], t2('every') + .2 + k * .3, { px: 15, face: 'strong', color: P_.coralDeep, role: 'name', of: lg }); { const tw = t2('every') + .2 + k * .3; key(lg, 'glow', 0, 0); key(lg, 'glow', tw, 0); key(lg, 'glow', tw + .2, .35, 'eout'); key(lg, 'glow', tw + .7, 0, 'eio'); key(lg, 'at.sc', tw, 1.35); key(lg, 'at.sc', tw + .18, 1.45, 'eout'); key(lg, 'at.sc', tw + .5, 1.35, 'eio'); }
+    K.word(id, FAILS[k], [st[0] + rowX(k), st[1] + ROW2 + CAP * .82], t2('every') + .2 + k * .3, { px: 15, face: 'strong', color: P_.coralDeep, role: 'name', of: lg }); { const tw = t2('every') + .2 + k * .3; key(lg, 'glow', 0, 0); key(lg, 'glow', tw, 0); key(lg, 'glow', tw + .2, .35, 'eout'); key(lg, 'glow', tw + .7, 0, 'eio'); key(lg, 'at.sc', tw, 1.35); key(lg, 'at.sc', tw + .18, 1.45, 'eout'); key(lg, 'at.sc', tw + .5, 1.35, 'eio'); }
     const t = t2('outage') + k * .05; key(lg, 'at.y', t, 0); key(lg, 'at.y', t + .12, -6, 'eout'); key(lg, 'at.y', t + .35, 0, 'eio');
   });
   X.beat(t2('every'), [...NAMED.map((_, k) => `logo-${k}`), ...NAMED.map((_, k) => `scar-${k}`)], 'every one born from a specific outage');
