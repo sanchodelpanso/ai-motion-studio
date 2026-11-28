@@ -1,0 +1,8 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"drafting","version":"v1","dim":"3d"},
+ "components": {"$files":"parts/*/part.json","order":["house"]},
+ "sequences": {"$files":"takes/*/take.json","order":["house@lesson"]},
+ "play": {"home":"house@lesson","modules":"house@lesson","wall":"house@lesson"}
+}

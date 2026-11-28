@@ -398,6 +398,8 @@ export interface Lesson {
    * over a full photo, warm cards on it, a paper boarding pass (editorial.ts).
    */
   chrome?: 'card' | 'immersive' | 'editorial' | 'atlas' | 'camera';
+  /** The atlas chrome redrawn: "drafting", a drafting sheet (cream paper, ruled border, title-block bar, terracotta labels; drafting.ts). */
+  skin?: 'drafting';
   /**
    * The card's size in CSS px, [width, height] (size.ts): the page scales it to the width it is given. Its chrome's own
    * (960 × 600, an editorial one 960 × 540) when left out. Panels keep their size; the picture takes the rest.

@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "id": "fieldhouse-homes",
+  "title": "Fieldhouse Homes",
+  "kind": "lesson",
+  "kicker": "Interactive showcase · modular homes",
+  "lede": "A fictional maker of modular homes: designed, built in a factory, trucked out, set by crane in a day (showcases/homes/PLAN.md). The look pilot.",
+  "duration": 3.6,
+  "legend": [],
+  "categories": {
+    "step": {
+      "label": "Step",
+      "color": "#A5503A"
+    }
+  },
+  "chapters": [
+    {
+      "id": "design",
+      "name": "Design",
+      "title": "Design"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "home",
+      "title": "The family house",
+      "short": "The family house",
+      "start": 0,
+      "end": 1.2,
+      "category": "step",
+      "chapter": "design",
+      "camera": {
+        "shot": "Axonometric, the drafting sheet",
+        "angle": "Front right, 30° down, orthographic",
+        "move": "Slides and scales between views; never turns",
+        "transition": "Travels on"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The house whole on its pad: three modules, set in a day."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "modules",
+      "title": "Three modules",
+      "short": "Three modules",
+      "start": 1.2,
+      "end": 2.4,
+      "category": "step",
+      "chapter": "design",
+      "camera": {
+        "shot": "Axonometric, the drafting sheet",
+        "angle": "Front right, 30° down, orthographic",
+        "move": "Slides and scales between views; never turns",
+        "transition": "Travels on"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "House Explode: the modules come apart, the roof lifts."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "wall",
+      "title": "Inside a wall",
+      "short": "Inside a wall",
+      "start": 2.4,
+      "end": 3.6,
+      "category": "step",
+      "chapter": "design",
+      "camera": {
+        "shot": "Axonometric, the drafting sheet",
+        "angle": "Front right, 30° down, orthographic",
+        "move": "Slides and scales between views; never turns",
+        "transition": "Travels on"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "Assembly Explode: the end wall in its layers."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    }
+  ]
+}

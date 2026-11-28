@@ -155,13 +155,13 @@ function talkConfig(file: LessonFile, settings: LessonExportSettings) {
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /** CSS for the player on the page, for each fit (the card keeps its own aspect: the player sets it). */
-const fitCss = (fit: ExportFit, [W, H]: [number, number], fill = false) => fit === 'window'
+const fitCss = (fit: ExportFit, [W, H]: [number, number], fill = false, paper = false) => fit === 'window'
   ? fill
     // a piece that takes its page's shape (Lesson.fill): the whole window, edge to edge
-    ? `html, body { height: 100%; } body { margin: 0; background: #0B1220; overflow: hidden; }
+    ? `html, body { height: 100%; } body { margin: 0; background: ${paper ? '#EFECE6' : '#0B1220'}; overflow: hidden; }
   lesson-player { width: 100vw; height: 100dvh; }
   /* (what shows before the player's script has arrived: the brand, the player's own loading screen takes over) */
-  .boot { margin: 0; height: 100%; display: grid; place-items: center; font: 700 22px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .9); }`
+  .boot { margin: 0; height: 100%; display: grid; place-items: center; font: 700 22px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: ${paper ? '#2F2B27' : 'rgba(255, 255, 255, .9)'}; }`
     : `html, body { height: 100%; } body { margin: 0; display: grid; place-items: center; background: #0E1116; overflow: hidden; }
   lesson-player { width: min(100vw, calc(100dvh * ${W} / ${H})); }`
   : fit === 'fixed'
@@ -179,7 +179,7 @@ function siteHtml(lesson: Lesson, settings: LessonExportSettings, size: [number,
 <link rel="icon" href="data:,">
 <style>
   lesson-player { display: block; }
-  ${fitCss(settings.fit, size, !!lesson.fill)}
+  ${fitCss(settings.fit, size, !!lesson.fill, lesson.skin === 'drafting')}
 </style>
 <script type="module" src="./player.js"></script>
 </head>

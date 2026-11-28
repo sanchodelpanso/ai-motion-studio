@@ -1,0 +1,317 @@
+{
+ "take": "house@lesson",
+ "mode": "explore",
+ "home": "home",
+ "brand": "Fieldhouse Homes",
+ "sound": "off",
+ "chrome": "atlas",
+ "skin": "drafting",
+ "fill": true,
+ "viewport": [
+  1440,
+  810
+ ],
+ "nav": [
+  {
+   "label": "Design",
+   "go": "home",
+   "match": "home"
+  },
+  {
+   "label": "Build",
+   "go": "wall",
+   "match": "wall"
+  },
+  {
+   "label": "Move"
+  },
+  {
+   "label": "Set",
+   "go": "modules",
+   "match": "modules"
+  },
+  {
+   "label": "Live"
+  }
+ ],
+ "actions": [
+  {
+   "label": "Price a Home",
+   "id": "price",
+   "tone": "dark"
+  },
+  {
+   "label": "Guided Tour",
+   "id": "tour",
+   "tone": "outline"
+  }
+ ],
+ "knobs": {
+  "explode": {
+   "label": "Explode",
+   "stops": [
+    "Whole",
+    "",
+    "",
+    "Apart"
+   ],
+   "notes": [
+    "The house whole",
+    "Coming apart",
+    "Coming apart",
+    "The modules apart"
+   ],
+   "drives": [
+    "house.explode"
+   ],
+   "start": "Whole",
+   "style": "timeline",
+   "ms": 900,
+   "playMs": 500
+  },
+  "layers": {
+   "label": "Explode",
+   "stops": [
+    "Whole",
+    "",
+    "",
+    "Apart"
+   ],
+   "notes": [
+    "The wall whole",
+    "Coming apart",
+    "Coming apart",
+    "The wall in its layers"
+   ],
+   "drives": [
+    "house.layers"
+   ],
+   "start": "Whole",
+   "style": "timeline",
+   "ms": 900,
+   "playMs": 500
+  }
+ },
+ "pins": {},
+ "theme": {
+  "canvas": "#EFECE6",
+  "surface": "#F6F4EF",
+  "subtle": "#EFECE6",
+  "border": "#CFC8BC",
+  "ink": "#2F2B27",
+  "ink2": "#6B645A",
+  "teal": "#A5503A",
+  "teal-strong": "#A5503A",
+  "teal-soft": "#EFE2DC",
+  "blue": "#2F2B27",
+  "amber": "#A5503A",
+  "coral": "#A5503A",
+  "mint": "#8E9A80",
+  "mint-soft": "#E6E9E0"
+ },
+ "steps": [
+  {
+   "id": "home",
+   "title": "The family house",
+   "layout": "lab",
+   "controls": [
+    "explode"
+   ],
+   "set": {
+    "explode": "Whole",
+    "layers": "Whole"
+   },
+   "callouts": [
+    {
+     "on": "house",
+     "anchor": "bedroom",
+     "text": "Bedroom module",
+     "at": [
+      300,
+      250
+     ],
+     "hl": [
+      "house.hl",
+      8
+     ]
+    },
+    {
+     "on": "house",
+     "anchor": "living",
+     "text": "Living module",
+     "at": [
+      330,
+      560
+     ],
+     "hl": [
+      "house.hl",
+      6
+     ]
+    },
+    {
+     "on": "house",
+     "anchor": "kitchen",
+     "text": "Kitchen & bath core",
+     "at": [
+      1170,
+      360
+     ],
+     "hl": [
+      "house.hl",
+      7
+     ]
+    },
+    {
+     "on": "house",
+     "anchor": "dim-len",
+     "text": "40′-0″",
+     "at": [
+      470,
+      700
+     ]
+    },
+    {
+     "on": "house",
+     "anchor": "dim-h",
+     "text": "+20′-0″",
+     "at": [
+      1060,
+      220
+     ]
+    }
+   ]
+  },
+  {
+   "id": "modules",
+   "title": "Three modules",
+   "layout": "lab",
+   "controls": [
+    "explode"
+   ],
+   "set": {
+    "explode": "Apart",
+    "layers": "Whole"
+   },
+   "callouts": [
+    {
+     "on": "house",
+     "anchor": "roof",
+     "text": "Roof cassette",
+     "at": [
+      330,
+      170
+     ],
+     "hl": [
+      "house.hl",
+      5
+     ]
+    },
+    {
+     "on": "house",
+     "anchor": "bedroom",
+     "text": "Bedroom module · 36′ × 14′",
+     "at": [
+      290,
+      330
+     ],
+     "hl": [
+      "house.hl",
+      8
+     ]
+    },
+    {
+     "on": "house",
+     "anchor": "living",
+     "text": "Living module · 40′ × 14′",
+     "at": [
+      310,
+      600
+     ],
+     "hl": [
+      "house.hl",
+      6
+     ]
+    },
+    {
+     "on": "house",
+     "anchor": "kitchen",
+     "text": "Kitchen & bath core · 40′ × 14′",
+     "at": [
+      1150,
+      520
+     ],
+     "hl": [
+      "house.hl",
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wall",
+   "title": "Inside a wall",
+   "layout": "lab",
+   "controls": [
+    "layers"
+   ],
+   "set": {
+    "explode": "Whole",
+    "layers": "Apart"
+   },
+   "callouts": [
+    {
+     "on": "house",
+     "anchor": "frame",
+     "text": "Frame",
+     "at": [
+      1120,
+      230
+     ],
+     "hl": [
+      "house.hl",
+      4
+     ]
+    },
+    {
+     "on": "house",
+     "anchor": "utilities",
+     "text": "Utilities",
+     "at": [
+      1120,
+      280
+     ],
+     "hl": [
+      "house.hl",
+      3
+     ]
+    },
+    {
+     "on": "house",
+     "anchor": "insulation",
+     "text": "Insulation",
+     "at": [
+      1120,
+      330
+     ],
+     "hl": [
+      "house.hl",
+      2
+     ]
+    },
+    {
+     "on": "house",
+     "anchor": "cladding",
+     "text": "Cladding",
+     "at": [
+      1120,
+      380
+     ],
+     "hl": [
+      "house.hl",
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

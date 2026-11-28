@@ -1,0 +1,18 @@
+{
+ "$name": "house@lesson",
+ "scene": "home",
+ "length": 3.6,
+ "dim": "3d",
+ "span": ["home","modules","wall"],
+ "instances": [
+  {"id":"camera","type":"camera","about":"One orthographic camera at the sheets' angle (yaw 45, pitch 30): only where it looks and how much it shows change.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[-150,260,150,45,30,6000,30,2350]}},
+  {"id":"house","type":"house","about":"The family house on its pad.","at":{"x":0,"y":0,"z":0},"params":{}}
+ ],
+ "clips": {
+  "$scenes": [
+   {"scene":"home","at":0,"file":"clips/01-home.jsonl"},
+   {"scene":"modules","at":1.2,"file":"clips/02-modules.jsonl"},
+   {"scene":"wall","at":2.4,"file":"clips/03-wall.jsonl"}
+  ]
+ }
+}

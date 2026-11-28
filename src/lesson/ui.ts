@@ -13,6 +13,7 @@ import type { Knob, Lesson, Pin, State, Step } from './types.ts';
 import type { Voice } from './voice.ts';
 
 import { cardSize, STAGE } from './size.ts';
+import { DRAFTING_CSS } from './drafting.ts';
 export { STAGE };
 
 const CSS = `
@@ -186,7 +187,8 @@ ${GAMES_CSS}
 ${ED_CSS}
 ${CAMERA_CSS}
 ${ATLAS_CSS}
-${ATLAS_MORE_CSS}`;
+${ATLAS_MORE_CSS}
+${DRAFTING_CSS}`;
 
 const SVG = {
   back: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>',
@@ -311,7 +313,7 @@ export class UI {
     // The card's size is the lesson's (Lesson.viewport, size.ts), else its chrome's own: an editorial lesson's is 16:9.
     const [W, H] = cardSize(lesson), g = geoOf(lesson);
     Object.assign(STAGE, { w: W, h: H }); Object.assign(STAGE.view, { x: g.x, y: g.y, w: g.w, h: g.h });
-    { if (lesson.chrome === 'immersive') this.stage.classList.add('immersive'); if (lesson.chrome === 'atlas') this.stage.classList.add('atlas'); }
+    { if (lesson.chrome === 'immersive') this.stage.classList.add('immersive'); if (lesson.chrome === 'atlas') this.stage.classList.add('atlas'); if (lesson.skin === 'drafting') this.stage.classList.add('drafting'); }
     this.editorial = lesson.chrome === 'editorial';
     host.style.aspectRatio = `${W} / ${H}`;
     Object.assign(this.stage.style, { width: `${W}px`, height: `${H}px` });

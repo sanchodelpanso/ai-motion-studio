@@ -1,0 +1,17 @@
+{
+ "$name": "house",
+ "about": "One family house of three modules on its pad in the contour lines, with its trees, figures and drafting marks. Anchors: cladding, insulation, utilities, frame, roof, living, kitchen, bedroom, porch, pad, dim-len, dim-h.",
+ "size": [2600,1900],
+ "params": {},
+ "channels": {
+  "explode": {"kind":"progress","default":0,"about":"House Explode: 0 whole, 1 the modules apart and the roof lifted"},
+  "layers": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Assembly Explode: 0 whole, 1 the upper module's end wall in its layers"
+  },
+  "hl": {"kind":"progress","default":0,"about":"The piece a hovered label lights (1 cladding … 8 bedroom), 0 none"}
+ },
+ "code": {"file":"parts/house/house.js"},
+ "made": {"by":"hand","at":1795877752798}
+}
