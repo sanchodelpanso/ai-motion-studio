@@ -6,8 +6,8 @@ function stack(r, h, n, rings, pre) {
   for (let i = 0; i < n; i++) {
     const L = new THREE.Group(); L.name = `${pre}-${i + 1}`;
     const dsc = disc(r, h, mat(P.clay, { own: true }), { b: h * .2, bb: h * .18, seg: 96 }); L.add(dsc);
-    if (i < n - 1 && rings[i]) { const ring = disc(r * .95, h * .5, mat(rings[i], { own: true }), { b: h * .12, bb: h * .12, seg: 96, edges: false }); ring.position.y = h * .8; ring.name = `${pre}-ring-${i + 1}`; L.add(ring); }
-    L.position.y = i * h * 1.1; g.add(L); layers.push({ node: L, y0: L.position.y, h, disc: dsc.material });
+    if (i < n - 1 && rings[i]) { const ring = disc(r * .965, h * .26, mat(rings[i], { own: true }), { b: h * .05, bb: h * .05, seg: 96, edges: false }); ring.position.y = h * .9; ring.name = `${pre}-ring-${i + 1}`; L.add(ring); }
+    L.position.y = i * h * 1.07; g.add(L); layers.push({ node: L, y0: L.position.y, h, disc: dsc.material });
   }
   return { g, layers };
 }
@@ -33,5 +33,5 @@ function update(o, p, ch) {
     L.disc.emissive.set(hot > gl ? P.coral : '#fff1d6'); L.disc.emissiveIntensity = Math.max(gl * .2, hot * .22);
   });
   if (k.small) { const t = clamp01((rise - .82) / .18), e = 1 - Math.pow(1 - t, 3); k.small.g.visible = t > .001; k.small.g.scale.setScalar(Math.max(.001, e * (1 + Math.sin(t * Math.PI) * .12))); }
-  k.halo.material.opacity = hot * .5; k.halo.visible = hot > .01;
+  k.halo.visible = false; // (no halo: the discs turn coral)
 }

@@ -27,8 +27,9 @@ export function build(X) {
   // object storage as the reference (comment 28): the frosted cube at the left, the pail with its sheet at the right
   storage('bucket', BKT, { a: 0, rot: Math.PI / 4, glass: 'left', sc: .85, apart: 150 });
   X.allow('hidden|r-req|req', 'the photo rides the response path back to the phone: it covers the line it rides');
+  X.allow('linkend|t-s3|to', 'the creator: an arrow either touches the wall or keeps a full gap: this one keeps a clear gap before the cube so its head shows');
   X.allow('stolen|phone', 'the phone stays whole at the left as the client: the creator\'s layout picture (comment 27) frames it this large beside the centred server, and comment 29 asks that no piece be cut by the frame');
-  key('bucket', 'paper', 0, 0);
+  key('bucket', 'paper', 0, 1);
   put('aimodel', 'gpu', 'The AI image model: three tall porcelain slabs, a chip printed AI on each broad face.', AIM, { n: 3, text: 'AI' }, { a: 0 });
   key('aimodel', 'count', 0, 0);
 
@@ -108,7 +109,7 @@ export function build(X) {
   // dashed path with glowing beads runs from the server to it (comment 22), "inference" along it
   show('aimodel', t5('call') - .05); ramp('aimodel', 'count', t5('call') - .05, .7, 0, 3, 'linear');
   K.name('l-ai', 'AI model', 'aimodel', t5('image'), { px: 20 });
-  link('p-ai', 'server', 'aimodel', { kind: 'path', color: P_.inkSoft, bead: P_.teal, beads: 2, beadR: 8 });
+  link('p-ai', 'server', 'aimodel', { kind: 'path', color: P_.inkSoft, bead: '#7fb1b6', beads: 2, beadR: 8 });
   runLink('p-ai', t5('ai') - .05, .5, { until: t5('send') });
   key('p-ai', 'glow', 0, 0); ramp('p-ai', 'glow', t5('ai') + .3, .3, 0, 1, 'eout');
   const PA = linkPts('p-ai');
@@ -183,9 +184,9 @@ export function build(X) {
   fill('slot3', 'bucket', t7('object'), { grow: false }); grow('bucket-glass', t7('object')); grow('bucket', t7('object') + .12);
   K.name('l-s3', 'Object Storage', 'bucket', t7('storage'), { px: 20, side: '+x' });
   // (S3 and R2 float in as tags in the free paper at the storage's left, the framework tags' way, and leave)
-  logo('lg7a', 'amazon-web-services-logo', 'Amazon S3', at(392, 236), t7('amazon') - .05, t7('you'), { size: 76, of: 'bucket' });
-  logo('lg7b', 'logo-cloudflare', 'Cloudflare R2', at(278, 262), t7('cloudflare') - .05, t7('you') + .06, { size: 76, of: 'bucket' });
-  link('t-s3', 'server', 'bucket-glass', { kind: 'track', w: 22, via: [at(505, 236)], gap1: 2 }); runLink('t-s3', t7('storage') + .3, .5);
+  logo('lg7a', 'amazon-web-services-logo', 'Amazon S3', at(250, 262), t7('amazon') - .05, t7('you'), { size: 76, of: 'bucket' });
+  logo('lg7b', 'logo-cloudflare', 'Cloudflare R2', at(130, 290), t7('cloudflare') - .05, t7('you') + .06, { size: 76, of: 'bucket' });
+  { const gc = foot('bucket-glass').c, v1 = [+(gc[0] - RIGHT[0] * 190 + DOWN[0] * 0).toFixed(1), +(gc[1] - RIGHT[1] * 190).toFixed(1)]; link('t-s3', 'server', 'bucket-glass', { kind: 'track', w: 22, via: [v1], gap0: 8, gap1: 20 }); } runLink('t-s3', t7('storage') + .3, .5);
   // (the phone stays whole in the frame: comment 29)
   const TRIO = view(['phone', 'server', 'pg', 'bucket', 'bucket-glass', 'slot3'], { pad: .04, top: .12, t: t7('object') + 1 });
   // "You do not dump giant five-megabyte photos straight into your database": a big photo card (larger than the server's
@@ -214,16 +215,16 @@ export function build(X) {
   const BF = foot('bucket');
   fly('big', [BF.c[0], 175, BF.c[1]], t7('drop'), .75, { h: 90, land: false });
   key('big', 'at.sc', t7('drop') + .75, 1); key('big', 'at.sc', t7('drop') + 1.0, .001, 'ein'); hide('big', t7('drop') + 1.01);
-  nudge('bucket', t7('drop') + .95); ramp('bucket', 'paper', t7('file') + .4, .6, 0, 1, 'eout');
+  nudge('bucket', t7('drop') + .95); 
   X.beat(t7('so'), ['big', 'bucket'], 'drop the image file into object storage');
   // "and you only save its URL inside Postgres": the link itself, a large upright chip "/p/5.jpg", lifts out of the
   // pail, rides the track back to the server and on along Postgres's track (comment 31); a photos table rises out of
   // Postgres and the chip becomes its new, lit row
   const UPX = Math.max(22, lp(TRIO[7], 1.05));
-  put('url', 'pill', 'The photo\'s URL, "/p/5.jpg": a large teal chip lying flat; only this goes into Postgres.', BF.c, { text: '/p/5.jpg', px: 11, face: 'code', color: P_.teal, ink: '#f7f3ea' }, { a: 0, rot: Math.PI / 2, y: 30, rel: { role: 'payload' } });
+  put('url', 'pill', 'The photo\'s URL, "/p/5.jpg": a large teal chip lying flat; only this goes into Postgres.', BF.c, { text: '/p/5.jpg', px: 11, face: 'code', color: P_.teal, ink: '#f7f3ea' }, { a: 0, rot: Math.PI / 2, y: 95, rel: { role: 'payload' } });
   const S3 = linkPts('t-s3');
   show('url', t7('save') - .3); key('url', 'in', 0, 0); key('url', 'in', t7('save') - .3, 0); key('url', 'in', t7('save') + .1, 1);
-  key('url', 'at.y', t7('save') - .3, 30); key('url', 'at.y', t7('save') + .1, 70, 'eout');
+  key('url', 'at.y', t7('save') - .3, 95); key('url', 'at.y', t7('save') + .1, 110, 'eout');
   fly('url', [S3[0][0], 40, S3[0][1]], t7('save') + .05, .6, { h: 120, land: false });
   send('url', [S3[0], TPG[0], TPG.at(-1)], t7('url'), .6, { pop: false, keep: true });
   nudge('server', t7('save') + .55);
@@ -266,26 +267,43 @@ export function build(X) {
   X.beat(t8('one'), ['server', 'pg', 'bucket'], 'one server, one database, one bucket');
   // "for ninety percent of side projects and early startups, you can stop right here": ten project tiles, larger, in two
   // rows centred in front of the system; nine light teal one after another, one stays pale; "90%" stands above them
-  const cards = Array.from({ length: 10 }, (_, k) => `prj-${k}`);
-  cards.forEach((id, k) => put(id, 'block', 'A project tile: a side project.', at(300 + (k % 5) * 105, 345 + Math.floor(k / 5) * 82), { w: 78, h: 12, d: 58, color: '#efe9dc' }, { a: 0, rel: { role: 'payload' } }));
-  K.wave(cards, t8('for') - .1, { step: .06 });
+  // (the creator: a new idea for the ninety percent) ten side projects, each the very same small system on its own card:
+  // a server, a database, a bucket; nine cards light teal one after another (this is all they ever need), the tenth
+  // stays plain and an arrow runs on from it (the one that grows: the rest of the video)
+  const cards = Array.from({ length: 10 }, (_, k) => `prj-${k}`), minis = [];
+  cards.forEach((id, k) => {
+    const c = at(250 + (k % 5) * 125, 360 + Math.floor(k / 5) * 92);
+    put(id, 'block', 'A side project: a card carrying the same small system.', c, { w: 104, h: 6, d: 76, color: '#efe9dc' }, { a: 0, rel: { role: 'payload' } });
+    const m = [[`${id}-s`, 'block', 'Its server.', [-24, -6], { w: 36, h: 16, d: 26, color: P_.clay }], [`${id}-d`, 'postgres', 'Its database.', [14, -12], { r: 11, h: 8, small: false }], [`${id}-b`, 'block', 'Its storage.', [16, 16], { w: 16, h: 16, d: 16, color: '#e9eeec' }]];
+    m.forEach(([mid, type, about, [dx, dz], prm]) => { const q = [+(c[0] + dx).toFixed(1), +(c[1] + dz).toFixed(1)]; put(mid, type, about, q, prm, { a: 0, y: 6, rel: { role: 'payload', of: id, on: id } }); minis.push(mid); });
+  });
+  K.wave(cards.flatMap((id) => [id, `${id}-s`, `${id}-d`, `${id}-b`]), t8('for') - .1, { step: .025 });
   cards.slice(0, 9).forEach((id, k) => { key(id, 'teal', 0, 0); key(id, 'teal', t8('ninety') + k * .1, 0); key(id, 'teal', t8('ninety') + k * .1 + .25, 1, 'eout'); });
-  word('l-90', '90%', at(470, 255), t8('percent'), { px: 56, face: 'strong', along: 'stand', role: 'aside' });
+  { const p0 = at(250 + 4 * 125 + 62, 452); put('prj-on', 'track', 'A short coral arrow running on from the tenth project: the one that grows.', p0, { points: [[0, 0], [+(RIGHT[0] * 110).toFixed(1), +(RIGHT[1] * 110).toFixed(1)]], color: P_.coral, w: 16 }, { rel: { role: 'mark', of: 'prj-9' } });
+    key('prj-on', 'draw', 0, 0); ramp('prj-on', 'draw', t8('stop') - .1, .5, 0, 1, 'eout'); }
+  word('l-90', '90%', at(470, 278), t8('percent'), { px: 52, face: 'strong', along: 'stand', role: 'aside' });
   X.beat(t8('for'), [...cards, 'l-90'], 'ninety percent of side projects');
   const NINETY = view([...cards, 'l-90'], { also: ['phone', 'server', 'pg', 'bucket', 'bucket-glass'], pad: .05, top: .13, t: tN, pts: [at(-330, 160), at(-300, -170)] });
   go(t8('for') - .3, t8('ninety') + .2, NINETY);
-  clear([...cards, 'l-90'], t8('until') - .35, { step: .03 });
+  clear([...cards, ...minis, 'prj-on', 'l-90'], t8('until') - .35, { step: .02 });
   // "Until Monday morning, when your link hits Reddit": the tag turns to Monday morning (mustard: a warning, nothing has
   // failed yet); Reddit's tag lands behind the crowd, and an orange-red stream of dots pours into the phone (comment 34);
   // the whole system in view, then the camera pulls far back and travels on to the next picture
   // (it leaves just before the cut: the next take opens with no tag held)
   status('hud-monday', 'MONDAY MORNING', t8('until') + .25, END - .35, { color: P_.mustard });
-  X.beat(t8('until'), ['phone', 'lg8', 'reddit'], 'your link hits Reddit');
+  X.beat(t8('until'), ['phone', 'rd-note', 'reddit'], 'your link hits Reddit');
   const RD = at(-300, 150), ph = foot('phone').c;
-  logo('lg8', 'logo-reddit', 'Reddit · 12k ▲', at(-260, -175), t8('monday') - .1, END + 1, { size: 84 });
-  put('reddit', 'crowd', 'People arriving from Reddit: a stream of small orange-red dots flowing into the phone.', RD, { kind: 'dots', n: 190, rx: 130, rz: 95, seed: 12, color: '#FF4500', bend: 90, to: [+(ph[0] - RD[0]).toFixed(1), +(ph[1] - RD[1]).toFixed(1)] }, { rel: { of: 'phone', role: 'payload', on: 'phone' } });
+  { const NC = at(-330, 30), t = t8('monday') - .1;
+    put('rd-note', 'block', 'A sticky paper note lying on the paper: the Reddit logo, 12k and a coral up-arrow.', NC, { w: 210, h: 3, d: 96, color: '#f4f0e4' }, { a: 0, rot: Math.PI / 4 - .06 });
+    K.wave(['rd-note'], t, { step: 0 });
+    logo('lg8', 'logo-reddit', 'Reddit', [+(NC[0] - RIGHT[0] * 58).toFixed(1), +(NC[1] - RIGHT[1] * 58).toFixed(1)], t + .15, END + 1, { lying: true, size: 58, rot: Math.PI / 4 - .06, of: 'rd-note', y: 3 });
+    key('lg8', 'brand', 0, 1);
+    word('l-12k', '12k', [+(NC[0] + RIGHT[0] * 20).toFixed(1), +(NC[1] + RIGHT[1] * 20).toFixed(1)], t + .3, { px: 30, face: 'strong', along: 'z', role: 'name', of: 'rd-note', keep: true }); key('l-12k', 'at.y', 0, 4);
+    // (the up-arrow: a short coral arrow on the note, pointing up the screen)
+    { const q = [+(NC[0] + RIGHT[0] * 72 + DOWN[0] * 14).toFixed(1), +(NC[1] + RIGHT[1] * 72 + DOWN[1] * 14).toFixed(1)]; put('rd-up', 'track', 'A small coral up-arrow on the note: upvotes.', q, { points: [[0, 0], [+(-DOWN[0] * 30).toFixed(1), +(-DOWN[1] * 30).toFixed(1)]], color: P_.coral, w: 12 }, { y: 4, rel: { role: 'mark', of: 'rd-note', on: 'rd-note' } }); key('rd-up', 'draw', 0, 0); ramp('rd-up', 'draw', t + .4, .3, 0, 1, 'eout'); } }
+  put('reddit', 'crowd', 'People arriving from Reddit: little ink figures walking in a curved funnel into the phone.', RD, { kind: 'dots', figures: 1, scale: 1.7, n: 150, rx: 130, rz: 95, seed: 12, bend: 90, to: [+(ph[0] - RD[0]).toFixed(1), +(ph[1] - RD[1]).toFixed(1)] }, { rel: { of: 'phone', role: 'payload', on: 'phone' } });
   key('reddit', 'count', 0, 0); ramp('reddit', 'count', t8('morning'), .8, 0, 1, 'eout'); run('reddit', 'stream', t8('morning'), END, .7);
-  const RV = view(['phone', 'lg8', 'reddit'], { also: ['server', 'pg', 'bucket', 'bucket-glass'], pad: .05, top: .13, t: END });
+  const RV = view(['phone', 'rd-note', 'reddit'], { also: ['server', 'pg', 'bucket', 'bucket-glass'], pad: .05, top: .13, t: END });
   clear(['server', 'pg', 'bucket', 'bucket-glass', 'slot1', 'slot2', 'slot3', 'l-pg2', 'l-s32', 't-pg2', 't-s32'], END - .9, { step: .05 });
   void clear; void logos; void pop; void S2;
   settle();

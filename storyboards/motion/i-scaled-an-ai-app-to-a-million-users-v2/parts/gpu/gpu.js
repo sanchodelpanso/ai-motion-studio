@@ -6,7 +6,8 @@ function build(p) {
   const n = Number(p.n) || 3, w = 56, h = 160, d = 100, o = new THREE.Group(), units = [], txt = String(p.text ?? '');
   for (let i = 0; i < n; i++) {
     const u = new THREE.Group(); u.name = `gpu-${i + 1}`;
-    u.add(slab(w, h, d, mat(P.clay), { r: 12, b: 10, bb: 4 }));
+    // (rounded only in the broad face's plane, as the creator's reference: the slab is laid flat, rounded in plan, and stood up)
+    { const sl = slab(h, w, d, mat(P.clay), { r: 16, b: .8, bb: .8 }), st = new THREE.Group(); sl.rotation.z = Math.PI / 2; sl.position.set(w / 2, h / 2, 0); st.add(sl); u.add(st); }
     // the chip: a thin raised square on the broad face, its pins and its core printed round it and in it
     const cm = mat('#dcd4c4', { own: true });
     const chip = slab(40, 1.8, 40, cm, { r: 3.5, b: .8, bb: .4, edges: 'top' }); chip.rotation.z = -Math.PI / 2; chip.position.set(w / 2 - .3, h * .52, 0); u.add(chip);

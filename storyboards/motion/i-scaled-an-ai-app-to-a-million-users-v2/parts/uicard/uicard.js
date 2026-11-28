@@ -18,6 +18,6 @@ function update(o, p, ch) {
   const k = o.userData.k, inn = clamp01(ch.in ?? 1), pr = clamp01(ch.press ?? 0), gl = clamp01(ch.glow ?? 0);
   const s = inn <= 0 ? .001 : Math.min(1.08, (1 - Math.pow(1 - inn, 3)) * (1 + Math.sin(inn * Math.PI) * .1));
   k.body.scale.setScalar(s); k.body.visible = inn > .01;
-  k.btn.position.y = 12 - pr * 3.5; k.bm.emissive.set(P.tealGlow); k.bm.emissiveIntensity = pr * .4;
+  k.btn.position.y = 12 - pr * 3.5; k.bm.color.set(P.teal).lerp(new THREE.Color(P.tealDeep), pr); k.bm.emissiveIntensity = 0; // (pressed: it sinks and darkens a shade, no glow: the creator)
   k.m.emissive.set('#fff1d6'); k.m.emissiveIntensity = gl * .2;
 }

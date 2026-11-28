@@ -44,7 +44,7 @@ function update(o, p, ch) {
   redecal(k.face, { noir, ready: DS.ready([p.photo]) });
   k.m.color.copy(k.base).lerp(new THREE.Color(P.coral), bl * .8);
   k.m.emissive.set(bl > gl ? P.coralGlow : '#fff1d6'); k.m.emissiveIntensity = Math.max(gl * .22, bl * .25);
-  k.halo.material.opacity = bl * .45 * inn; k.halo.visible = bl > .01 && inn > .01;
+  k.halo.visible = false; // (no halo: it cut the paper in a hard edge; the coral card says it)
   const bd = clamp01(ch.badge ?? 0), bs = bd <= 0 ? .001 : Math.min(1.15, (1 - Math.pow(1 - bd, 3)) * (1 + Math.sin(bd * Math.PI) * .2));
   k.badge.scale.setScalar(bs); k.badge.visible = bd > .01; k.badge.position.y = k.badge.userData.y0 ??= k.badge.position.y; k.badge.position.y = k.badge.userData.y0 + (1 - Math.min(1, bd * 1.4)) * 14;
 }

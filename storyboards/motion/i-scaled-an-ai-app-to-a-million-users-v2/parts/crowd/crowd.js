@@ -35,9 +35,9 @@ function botGeo(pose) {
 function buildDots(p) {
   const n = Number(p.n) || 160, rx = Number(p.rx) || 120, rz = Number(p.rz) || 90, rnd = rng(Number(p.seed) || 5), r = 6.5 * (Number(p.scale) || 1);
   const base = new THREE.Color(String(p.color || P.coral)), o = new THREE.Group(), cols = [-.1, -.04, .03].map(k => base.clone().offsetHSL(0, 0, k));
-  const groups = cols.map(c => { const im = new THREE.InstancedMesh(shared(`dot${r}`, () => new THREE.SphereGeometry(r, 14, 10)), mat(`#${c.getHexString()}`, { rough: .75, env: .25 }), n); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.name = 'crowd-dots'; o.add(im); return { im, list: [] }; });
+  const fig = !!p.figures, groups = cols.map((c, gi) => { const im = new THREE.InstancedMesh(fig ? shared(`fig${1 + gi % 2}p2`, () => figureGeo(1 + gi % 2)) : shared(`dot${r}`, () => new THREE.SphereGeometry(r, 14, 10)), fig ? mat('#4a4b4e', { rough: .85 }) : mat(`#${c.getHexString()}`, { rough: .75, env: .25 }), n); if (fig) im.userData.noInk = true; im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.name = 'crowd-dots'; o.add(im); return { im, list: [] }; });
   for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, q = Math.sqrt(rnd()); groups[i % 3].list.push({ x: Math.cos(a) * rx * q, z: Math.sin(a) * rz * q, ph: rnd(), s: .8 + rnd() * .45, lane: rnd() - .5 }); }
-  o.userData.k = { dots: groups, to: Array.isArray(p.to) ? p.to.map(Number) : null, bend: Number(p.bend) || 0, r, M: new THREE.Matrix4(), Q: new THREE.Quaternion(), V: new THREE.Vector3(), S: new THREE.Vector3(), last: '' };
+  o.userData.k = { dots: groups, to: Array.isArray(p.to) ? p.to.map(Number) : null, bend: Number(p.bend) || 0, fig, fs: Number(p.scale) || 1.6, r, M: new THREE.Matrix4(), Q: new THREE.Quaternion(), V: new THREE.Vector3(), S: new THREE.Vector3(), last: '' };
   return o;
 }
 function updateDots(o, p, ch) {
@@ -47,14 +47,14 @@ function updateDots(o, p, ch) {
     let shown = 0;
     g.list.forEach((d, i) => {
       if (i >= g.list.length * cnt) return;
-      let x = d.x, z = d.z, y = k.r * d.s, sc = d.s;
+      let x = d.x, z = d.z, y = k.fig ? 0 : k.r * d.s, sc = k.fig ? d.s * k.fs : d.s, face = 0;
       if (k.to) {
         // from its place in the oval toward the target, each on its own phase, round and round; the funnel narrows as
         // they go (their sideways spread shrinks) and each grows smaller as it goes in
         const u = ((st * .8 + d.ph) % 1 + 1) % 1, e = u * u * (3 - 2 * u), nx = k.to[0] - d.x, nz = k.to[1] - d.z, L = Math.hypot(nx, nz) || 1;
-        const side = d.lane * 26 * (1 - e) + k.bend * Math.sin(e * Math.PI); x = d.x + nx * e + (-nz / L) * side; z = d.z + nz * e + (nx / L) * side; y += Math.sin(u * Math.PI) * 5; sc = d.s * (1 - e * .55);
+        const side = d.lane * 26 * (1 - e) + k.bend * Math.sin(e * Math.PI); x = d.x + nx * e + (-nz / L) * side; z = d.z + nz * e + (nx / L) * side; y += k.fig ? Math.abs(Math.sin(u * Math.PI * 14)) * 1.2 : Math.sin(u * Math.PI) * 5; sc = (k.fig ? d.s * k.fs : d.s) * (1 - e * .45); face = Math.atan2(nx, nz);
       }
-      k.Q.identity(); k.V.set(x, y, z); k.S.setScalar(sc); g.im.setMatrixAt(shown++, k.M.compose(k.V, k.Q, k.S));
+      if (k.fig) k.Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), face); else k.Q.identity(); k.V.set(x, y, z); k.S.setScalar(sc); g.im.setMatrixAt(shown++, k.M.compose(k.V, k.Q, k.S));
     });
     g.im.count = shown; g.im.instanceMatrix.needsUpdate = true; g.im.visible = shown > 0;
   }
