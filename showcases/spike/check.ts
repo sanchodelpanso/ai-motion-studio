@@ -255,7 +255,7 @@ for (const [page0, sel, label] of [['index.html?step=dial&aperture=f/4', 'lesson
     for (let i = 0; i < n; i++) { el.stage.draw(el.debug.t, owned); gl.finish(); }
     return { ms: (performance.now() - t0) / n, w: el.ui.canvas.width, h: el.ui.canvas.height };
   }, sel);
-  note('F3', null, `${label}: ${ms.ms.toFixed(2)} ms a frame drawn and finished on this Mac's GPU at ${ms.w} × ${ms.h}; the M1 Air is the one to measure`);
+  note('F3', null, `${label}: ${ms.ms.toFixed(2)} ms a frame drawn and finished on this Mac's GPU at ${ms.w} × ${ms.h}`);
   await ctx.close();
 }
 

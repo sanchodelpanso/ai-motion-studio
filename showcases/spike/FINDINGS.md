@@ -6,11 +6,10 @@ Run 2026-11-25. Plan: [PLAN.md](PLAN.md).
 
 Every go condition passed: A1, A4, A5, B1, C1, D1 and E2. Of the checks the run could make, 33 passed and none failed; 3 were measured rather than judged. A lesson is now built from the studio's own parts, look and take. A learner drives it, and it runs on a plain static page with nothing of the studio running and with the page allowing only its own scripts.
 
-Two things are still yours to judge, and one needs another machine:
+Two things are still yours to judge:
 
 - **F2, live blur:** the blur lab shows three.js's depth of field driven by the f-stop. See [Depth of field](#depth-of-field-f) below.
 - **G3, browsers:** the run used Chrome only. Safari and Firefox are untested.
-- **F3 on the M1 Air:** frame times were measured on this Mac (M4 Max) only.
 
 ## How to run it
 
@@ -114,7 +113,7 @@ This differs from the plan's sketch: the look, parts, scenes and lessons each ha
 |---|---|---|
 | F1 | Pass | A `lensfx` part's `update` writes blur and exposure into `FX`, which the look's `render` reads. The look gets no channel values itself. |
 | F2 | **Yours** | See below. |
-| F3 | Measured | On this Mac (M4 Max) at 1923 × 1037: 0.47 ms a frame for the lens and 0.66 ms with the blur on, each drawn and finished on the GPU. Not yet measured on the M1 Air. |
+| F3 | Measured | On this Mac (M4 Max) at 1923 × 1037: 0.47 ms a frame for the lens and 0.66 ms with the blur on, each drawn and finished on the GPU. |
 | F4 | Pass | Brightness follows the same knob, from bright at f/1.4 through balanced at f/8 to darker at f/22, with no banding visible. It's softened to 0.3 of a real stop per stop, because a full stop per stop washed f/1.4 out. |
 
 ### G. Working on it

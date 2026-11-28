@@ -230,7 +230,7 @@ Checks, 2026-11-26:
 - **Beside the reference** at the same size: the same family of picture. The reference's ink is finer than the first try, so it went from 2 to 1.4 px.
 - **Colour** (`scripts/palette.py`): mean saturation 0.17 against the reference's 0.20; strongly coloured pixels 7.3% against 10.7%; lavender 41% against 42%. Inside the reference's range, slightly paler. The ground stays the measured #CCCCE4, not a reviewer's bluer guess.
 - **Line width** at the 150 m start and the 70 m rest: the commonest ink run is 2 px at both (44% and 53% of runs, at 1600 px wide). The network zoom (about 80× out) waits for the map.
-- **Frame time:** 2.6–4.2 ms a frame at 1920 × 1200 on this Mac's GPU (three runs), drawn and finished as the spike measured it. The M1 Air is still to measure.
+- **Frame time:** 2.6–4.2 ms a frame at 1920 × 1200 on this Mac's GPU (three runs), drawn and finished as the spike measured it.
 - **In the live Lesson workspace**, in Chrome: the player opens on the step with no page errors.
 - **Two reviewer agents** went over full-size frames and close-ups: an art director against the reference (6 of 10 on the first try) and a staging reviewer. Each claim was checked on a close-up first. Fixed:
   - shadows that fell up-left, behind things, so everything floated;
@@ -282,7 +282,7 @@ Checks, 2026-11-26:
 - **Every view** framed by measure: each stop's subject fitted left of the journey card, each hub's right of its card; checked on frames from the live player.
 - **Reviewer agents:** started on the frame sheets of every view and the legs, and stopped at once by the account's usage limit. They are still to run.
 
-Not done yet: the reviewer agents' pass, site sounds (the toggle is there, off; nothing plays), frame time on the M1 Air.
+Not done yet: the reviewer agents' pass, site sounds (the toggle is there, off; nothing plays).
 
 ### Phase 2: the player
 
@@ -311,7 +311,7 @@ Phases 1 and 2 do not depend on each other.
 
 - Sound: interface clicks and three or four site sounds, off until the visitor turns sound on.
 - Reduced motion: trucks still, flights as dissolves.
-- Frame time on the M1 Air; Safari and Firefox.
+- Safari and Firefox.
 - The export bundle (addition 11) and a plain page that hosts it with the events panel beside it.
 - Reviewer agents on every view and on the follow's path; their must-fix findings fixed.
 

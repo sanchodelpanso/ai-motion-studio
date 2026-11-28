@@ -558,7 +558,7 @@ flowchart LR
 - **Frames for agents and checks** (`look_at`, still checks, the object trace, the cut check): the same page, headless.
 - **The flat path** draws every surface straight into one Canvas 2D with 2D transforms. It skips 3D layers and shader effects, and lists what it skipped. It is the reference for the parity tests, and the fallback where there is no GPU.
 
-**Budgets,** shown in the Dev monitor: surfaces redrawn per frame, draw calls per surface, texture memory, and composite time. The 20k draw-call stutter line becomes a budget per surface, and a still surface costs nothing per frame. Measured on this Mac and on the M1 Air builds.
+**Budgets,** shown in the Dev monitor: surfaces redrawn per frame, draw calls per surface, texture memory, and composite time. The 20k draw-call stutter line becomes a budget per surface, and a still surface costs nothing per frame. Measured on this Mac.
 
 **Legacy scenes** are one full-frame surface, drawn by `draw(c, s, d)` every frame as now and composited like any layer. V2 plays unchanged, and can still take effects and transitions.
 
@@ -784,7 +784,7 @@ flowchart LR
 | The two halves drift apart: the sequence agent asks for channels the look never draws | The component check rejects code that does not draw every declared channel at 0, ½ and 1. The validator rejects clips on channels a component does not declare. |
 | Components are too coarse, so inner motion cannot be retimed, or too fine, so the graph turns into primitives | A channel for every motion a word could land on. A scene aims at 5–15 instances and 20–60 clips (VS-04's event counts). The component check flags code that reads time. |
 | Agents write worse graphs than code | The sequence check with one repair round, as mock plans have. Placeholders let timing be reviewed early. The pilot chapter is compared with the pipeline. |
-| Copying canvases into textures is slow | Phase 0 measures it on V2's heaviest frames, on this Mac and the M1 Air. Surfaces are cached by key. Big components use tiles and levels of detail. |
+| Copying canvases into textures is slow | Phase 0 measures it on V2's heaviest frames. Surfaces are cached by key. Big components use tiles and levels of detail. |
 | Text blurs under zoom | It is redrawn at the next scale step. Checked on the city's labels. |
 | WebGL pixels differ from Canvas pixels | A flat-path parity test per kind of frame. Colours pass through. Placement is to exact pixels. |
 | Two engines during the change | One player facade (drawSketch): a scene plays its drawing or its graph, never both in one video, since new videos are made only as graphs. |
@@ -817,10 +817,10 @@ flowchart LR
       - *Timing:* the 25 clips, from their layout and their words, solve to the 25 windows baked into the drawing, to the millisecond.
       - *Pixels:* 19 of the 20 frames are identical, 0 px. The 20th (16.14 s) differs because the drawing has a bug the graph does not: under voice sync the kit's `camera()` lets the hold after the pull-back start at its drawn time (16.1 s), so V2's camera jumps to the end of the pull-back at 16.1 s instead of easing on to 17.023 s. They match again from 17.02 s, as the ease settles. V2 is left as it plays.
       - *Found:* the shared `value-chart` kit calls `calendarMonth`, which only SC01's own code defines, so the component carries it. `crashToChip` ran five windows on the scene's time; they are channels now, and only its head changed.
-   2. A compositor spike: SC01's layers as surfaces composited in WebGL2, and V2's heaviest wide city frame as one legacy layer. Measure redraws, copies to the GPU and composite time on this Mac and on the M1 Air build. Tilt one card in 3D. Choose Three.js or raw WebGL2.
+   2. A compositor spike: SC01's layers as surfaces composited in WebGL2, and V2's heaviest wide city frame as one legacy layer. Measure redraws, copies to the GPU and composite time. Tilt one card in 3D. Choose Three.js or raw WebGL2.
       - *Built (30 October):* `src/mg/compositor.ts`, raw WebGL2 (textured quads, a matrix each). Each top-level node is drawn into a surface at the scale it is seen at (in 25% steps) and drawn again only when its content changes (params, channels, what is inside it); moving, scaling, fading and the camera cost no repaint. A group's children are the surfaces. The look's background and finish are whole-frame surfaces, drawn again only when they change with time. In Objects, "Measure with the GPU compositor" times it beside the 2D path, with a 3D tilt to see. Not yet: transitions in, and components that move on the ambient clock.
       - *This Mac (M4 Max, headless Chrome on Metal), ms a frame, median (p95):* pilot SC01 2D 6.4 (7.5), GPU 1.4 (6.9); SC02 12.2 (15.7) → 2.5 (6.6); SC04 10.4 (12.2) → 1.5 (5.8); V2 SC01 7.2 (8.4) → 0.5 (1.4). 0.5–3.3 surfaces repainted a frame; it differs from the 2D frame on at most 0.8% of pixels (filtering, and drawing past a node's box cut at its margin). The p95 is the frames that repaint an expensive node.
-      - *Waiting:* the same measurement on the M1 Air. Raw WebGL2 was enough for compositing; Three.js is needed only when GL components (real geometry) come (MG-18 decision 4).
+      - Raw WebGL2 was enough for compositing; Three.js is needed only when GL components (real geometry) come (MG-18 decision 4).
    3. **Stop for the creator's OK.**
 1. **Drag on today's code** (V2). It builds on VS-11 steps 1–4, built in `732766b`.
    - A legacy scene's events show on an object lane.

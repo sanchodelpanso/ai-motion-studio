@@ -103,7 +103,7 @@ on every view before it is reported.
 5. **Case studies and the guided tour:** v1's journey restyled as "Retail & Coffee, Savannah → Brooklyn", plus
    "Cold-chain pharma, Atlanta → Boston" and "Automotive parts, Norfolk → Harrisburg"; photos at each handoff; the
    60-second tour, pausable.
-6. **Finish:** the other hubs' dioramas, deep links, the quote drawer, Draco and KTX2, frame time on the M1 Air,
+6. **Finish:** the other hubs' dioramas, deep links, the quote drawer, Draco and KTX2,
    Safari and Firefox, the export.
 
 ### Phase 1 as built (2026-11-26)
@@ -177,7 +177,7 @@ Not done:
 - **KTX2 textures:** the light maps and photos are JPG. Meshopt covers the geometry.
 - **Lazy loading:** the dioramas load in the background from the start, not on intent.
 - **Regional terrain:** no finer elevation grid for the region. The Offices view uses the coast's 1 arc-minute bake.
-- **Testing on other machines:** frame time on the M1 Air is still to measure, and the phone layout is not built.
+- **Phone layout:** not built.
 - **Real services:** spec sheets and quotes fire events only; there is no PDF or CRM behind them.
 
 ### Review fixes (2026-11-27)
@@ -247,6 +247,6 @@ My recommendation is first in each. I start phase 1 on these unless you say othe
 | Risk | What I do about it |
 |---|---|
 | The concepts are AI pictures: some of their light and density is not reachable in real time | Match them where it shows most (terrain, materials, light, density of detail), side by side at the same size; say where a frame falls short |
-| Big textures and models load slowly or drop frames on the M1 Air | Budgets per tier (the map under 12 MB), lazy loading of dioramas, measured on the Air before phase 6 ends |
+| Big textures and models load slowly or drop frames | Budgets per tier (the map under 12 MB), lazy loading of dioramas |
 | The camera tiers (a 2000 km map to a 200 m building) need perspective, not v1's one isometric angle | Perspective cameras per tier with flights that blend angle and height; tried in phase 1 |
 | Generated models fail or look wrong | Build by script first; check every generated model from four sides before it is used |

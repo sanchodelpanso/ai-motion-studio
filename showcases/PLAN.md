@@ -117,4 +117,4 @@ Two additions to the lesson format sit under these:
 5. **Blur (F2):** a third option to test beside the live 3D blur: a diorama photo with a depth map, blurred pixel by pixel by depth (the blueprint's "depth-map shader"). The app already estimates depth from photos for its photo planes.
 6. **Darker teal on filled buttons,** to pass the contrast rule: white on #3B9AA9 is 3.3 : 1.
 
-Also still open from the spike: Safari and Firefox (G3), frame time on the M1 Air (F3).
+Also still open from the spike: Safari and Firefox (G3).

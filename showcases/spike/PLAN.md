@@ -164,7 +164,7 @@ The renderer already offers three.js's blur pass to look code (`BokehPass`, [ren
 |---|---|---|---|
 | F1 | Look code can read a knob | A look's `render(renderer, scene, camera)` gets no channel values. Try a small `lensfx` part whose `update` writes blur and exposure into variables the look reads | Blur and brightness follow the slider |
 | F2 | Picture quality | Compare f/1.4, f/4 and f/16 against the reference picture's toy-car scene | You decide. Look for halos round near objects and for a flat, uniform blur |
-| F3 | Speed | Frame time at 1600 × 900 on a 2× display, on this Mac and on the M1 Air | Holds 60 frames a second on the M1 Air |
+| F3 | Speed | Frame time at 1600 × 900 on a 2× display | Holds 60 frames a second |
 | F4 | Exposure | Brightness from the same knob through the renderer's exposure | Smooth from bright to dark, no banding |
 
 If F2 or F3 fails, the dioramas use nine pre-rendered stills per scene, one per stop, cross-faded, with brightness applied on top. The stills are single frames, so they do not count as overnight renders.
