@@ -286,7 +286,7 @@ export function build(X) {
   X.beat(t8('for'), [...cards, 'l-90'], 'ninety percent of side projects');
   const NINETY = view([...cards, 'l-90'], { also: ['phone', 'server', 'pg', 'bucket', 'bucket-glass'], pad: .05, top: .13, t: tN, pts: [at(-330, 160), at(-300, -170)] });
   go(t8('for') - .3, t8('ninety') + .2, NINETY);
-  clear([...cards, ...minis, 'prj-on', 'l-90'], t8('until') - .35, { step: .02 });
+  cards.forEach((id, k) => clear([id, `${id}-s`, `${id}-d`, `${id}-b`], t8('until') - .35 + k * .03, { step: 0 })); clear(['prj-on', 'l-90'], t8('until') - .35, { step: 0 }); // (each card leaves with its own system)
   // "Until Monday morning, when your link hits Reddit": the tag turns to Monday morning (mustard: a warning, nothing has
   // failed yet); Reddit's tag lands behind the crowd, and an orange-red stream of dots pours into the phone (comment 34);
   // the whole system in view, then the camera pulls far back and travels on to the next picture
