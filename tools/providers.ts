@@ -1,7 +1,7 @@
 // Is each CLI provider usable right now? Installed, signed in, and not out of allowance; and the command that
 // fixes it when not. All providers are isolated to the app profile directory. Sign-in is interactive,
 // supported via in-app OAuth modal or terminal fallback.
-import { execFile, spawn } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { chmod, writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -81,13 +81,28 @@ async function codexProvider(): Promise<ProviderStatus> {
   return { ...base, state: seen ? 'limited' : 'ready', ...(s.version && { version: s.version }), ...(account && { account }), ...(seen && { detail: seen.message }) };
 }
 
-/** Gemini / Antigravity CLI sign-in: credentials file in app auth directory or API key / Vertex variable.
- *  Antigravity's CLI keeps its token in .gemini/antigravity-cli; the older Gemini CLI used the other two files. */
+/** Antigravity CLI 1.5+ on macOS keeps its token in the keychain (service "gemini", account "antigravity"), in the
+ *  auth directory's own keychain that geminiEnv() makes, and no longer writes the token file. Only the item's
+ *  presence is read, never the secret. */
+function geminiKeychainToken(home: string) {
+  if (process.platform !== 'darwin') return false;
+  const keychain = path.join(home, 'Library', 'Keychains', 'login.keychain-db');
+  if (!existsSync(keychain)) return false;
+  try {
+    execFileSync('/usr/bin/security', ['find-generic-password', '-s', 'gemini', '-a', 'antigravity', keychain],
+      { env: { ...process.env, HOME: home }, stdio: 'ignore', timeout: 5_000 });
+    return true;
+  } catch { return false; }
+}
+
+/** Gemini / Antigravity CLI sign-in: credentials in the app auth directory (keychain or file) or API key / Vertex
+ *  variable. Older Antigravity CLIs kept the token in .gemini/antigravity-cli; the Gemini CLI used the other two files. */
 export function geminiSignedIn(env = process.env, home = getAppAuthDir('gemini')) {
   return !!(env.GEMINI_API_KEY || env.GOOGLE_API_KEY || env.GOOGLE_GENAI_USE_VERTEXAI || env.GOOGLE_GENAI_USE_GCA
     || existsSync(path.join(home, '.gemini', 'antigravity-cli', 'antigravity-oauth-token'))
     || existsSync(path.join(home, '.gemini', 'oauth_creds.json'))
-    || existsSync(path.join(home, '.gemini', 'google_accounts.json')));
+    || existsSync(path.join(home, '.gemini', 'google_accounts.json'))
+    || geminiKeychainToken(home));
 }
 async function geminiProvider(): Promise<ProviderStatus> {
   const base = { id: 'gemini' as const, command: loginCommand('gemini'), canOpenTerminal: process.platform === 'darwin' };
