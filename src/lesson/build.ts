@@ -31,8 +31,9 @@ export interface LessonFile {
   theme?: Record<string, string>;
   /** How the lesson is framed and the time its story runs to (Lesson.chrome, Lesson.deadline); an editorial one's own things. */
   chrome?: 'card' | 'immersive' | 'editorial' | 'atlas' | 'camera';
-  /** The atlas chrome's skin (Lesson.skin). */
+  /** The atlas chrome's skin (Lesson.skin) and its words (Lesson.drafting). */
   skin?: 'drafting';
+  drafting?: Lesson['drafting'];
   /** The card's size, [width, height] in CSS px (Lesson.viewport): its chrome's own when left out. */
   viewport?: [number, number];
   /** The card takes its page's shape (Lesson.fill). */
@@ -185,6 +186,7 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     for (const id of [...edLines, ...lines.map(l => l.audio),...lines.flatMap(l => (l.choose ?? []).flatMap(o => [o.audio, ...(o.reply ? [o.reply] : [])])), ...(s.phrases ?? []).map(p => p.audio), ...(s.speak ? [s.speak.audio] : []), ...(g?.kind === 'find' ? g.items.map(i => i.audio).filter((a): a is string => !!a) : [])]) if (!audio[id]) problems.push(`${where} says the line "${id}", and lesson.json's audio has none of that name.`);
     for (const l of lines) if (l.move && !moves[l.move]) problems.push(`${where}'s line "${l.audio}" plays the move "${l.move}", and there is none of that name.`);
     if (s.speaker && !node(s.speaker.on)) problems.push(`${where}'s speech points at "${s.speaker.on}", which the take has no node of.`);
+    for (const hd of s.handles ?? []) { if (!knobs[hd.knob]) problems.push(`${where} draws a handle for the knob "${hd.knob}", and there is none of that name.`); if (!node(hd.on)) problems.push(`${where}'s handle is on "${hd.on}", which the take has no node of.`); }
     if (s.taps) { if (!node(s.taps.on)) problems.push(`${where}'s taps are on "${s.taps.on}", which the take has no node of.`); for (const [piece, m] of Object.entries(s.taps.map)) if (!knobs[m.knob]) problems.push(`${where}: a tap on "${piece}" turns the knob "${m.knob}", and there is none of that name.`); else if (m.to !== undefined && !knobs[m.knob].stops.includes(m.to)) problems.push(`${where}: a tap on "${piece}" sets ${m.knob} to "${m.to}", which is not one of its stops.`); }
     for (const [k, r] of (s.rounds ?? []).entries()) {
       const lines = Array.isArray(r.audio) ? r.audio : [r.audio], answers = Array.isArray(r.answer) ? r.answer : [r.answer];
@@ -220,7 +222,7 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     ...(file.assets && { assets: file.assets }),
     knobs, pins, ...(file.moves && { moves: file.moves }), ...(file.audio && { audio: file.audio }), ...(file.theme && { theme: file.theme }),
     ...(file.mode && { mode: file.mode }), ...(file.home && { home: file.home }), ...(file.brand && { brand: file.brand }), ...(file.nav && { nav: file.nav }), ...(file.actions && { actions: file.actions }), ...(file.sound && { sound: file.sound }), ...(file.ambient && { ambient: file.ambient }), ...(file.counters && { counters: file.counters }), ...(file.tracks && { tracks: file.tracks }), ...(file.tour && { tour: file.tour }), ...(file.quote && { quote: file.quote }),
-    ...(file.chrome && { chrome: file.chrome }), ...(file.skin && { skin: file.skin }), ...(file.camera && { camera: file.camera }), ...(file.deadline && { deadline: file.deadline }), ...(file.editorial && { editorial: file.editorial }),
+    ...(file.chrome && { chrome: file.chrome }), ...(file.skin && { skin: file.skin }), ...(file.drafting && { drafting: file.drafting }), ...(file.camera && { camera: file.camera }), ...(file.deadline && { deadline: file.deadline }), ...(file.editorial && { editorial: file.editorial }),
     steps,
   };
   return { lesson: steps.length ? lesson : null, problems };

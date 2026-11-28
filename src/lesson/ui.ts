@@ -339,13 +339,15 @@ export class UI {
       const mark = h('p', { class: 'wordmark' }, `${esc(w0)}${wr.length ? ` <span>${esc(wr.join(' '))}</span>` : ''}`);
       const nav = h('nav', { class: 'nav', 'aria-label': 'Sections' });
       for (const t of lesson.nav ?? []) {
-        const i = t.go ? lesson.steps.findIndex(s => s.id === t.go) : -1, b = h('button', { type: 'button', ...(i < 0 && { disabled: true }) }, esc(t.label));
+        // (a label that starts with a number, "02 Build", shows it apart: the drafting skin's sheet index)
+        const i = t.go ? lesson.steps.findIndex(s => s.id === t.go) : -1, nm = /^(\d\d)\s+(.*)$/.exec(t.label), b = h('button', { type: 'button', ...(i < 0 && { disabled: true }), ...(nm && { 'aria-label': `Sheet ${nm[1]}: ${nm[2]}` }) }, nm ? `<b>${esc(nm[1])}</b><span>${esc(nm[2])}</span>` : esc(t.label));
         if (i >= 0) b.onclick = () => on.go(i);
         b.dataset.go = t.go ?? ''; b.dataset.match = t.match ?? ''; nav.append(b); this.navBtns.push(b);
       }
       const acts = h('div', { class: 'top-actions' });
       for (const a of lesson.actions ?? []) { const b = h('button', { type: 'button', class: a.tone ?? 'outline' }, esc(a.label)); b.onclick = () => on.cta(a.id); acts.append(b); }
       head.prepend(mark); head.append(nav, acts);
+      if (lesson.drafting?.tagline) mark.after(h('p', { class: 'tagline' }, esc(lesson.drafting.tagline)));
     }
     this.hud = new Hud(lesson); head.insertBefore(this.hud.root, this.muteBtn);
     if (this.editorial) { this.bar = new TopBar(lesson, this.railSteps, { go: i => on.go(i), mute: () => on.mute() }); this.hud = this.bar as unknown as Hud; this.pass = new Pass(lesson); }
@@ -482,11 +484,10 @@ export class UI {
     // (an atlas step without its counters shows chips in a glass card at the top left, as a filter of what is shown)
     const chipcard = h('div', { class: 'chipcard' }), carded = (k: Knob) => !!this.atlas && k.style === 'chips' && !step.counters;
     const docked = controls.filter(n => !(this.explore && this.lesson.knobs[n]?.at === 'counters' && this.counters && step.counters) && !carded(this.lesson.knobs[n]));
-    if (docked.length || widgets.length || capture || (lab && !this.explore && (!!step.goal || next >= 0)) || controls.some(n => carded(this.lesson.knobs[n]))) {
-      dock = h('div', { class: 'dock' });
-      for (const name of controls) { const k = this.lesson.knobs[name], v = state.knobs[name] ?? 0, s = k.style === 'timeline' ? timelineOf(name, k, v, this.on) : k.style === 'chips' ? chipsOf(name, k, v, this.on) : this.scaleOf(name, k, v); this.scales.set(name, s); if (this.explore && k.at === 'counters' && this.counters && step.counters) this.counters.extra.append(s.root); else if (carded(k)) chipcard.append(s.root); else dock.append(s.root); }
-      dock.append(...widgets);
-    }
+    if (docked.length || widgets.length || capture || (lab && !this.explore && (!!step.goal || next >= 0)) || controls.some(n => carded(this.lesson.knobs[n]))) dock = h('div', { class: 'dock' });
+    // (chips that go in the counters' card are made even when nothing goes in a dock)
+    for (const name of controls) { const k = this.lesson.knobs[name], v = state.knobs[name] ?? 0, s = k.style === 'timeline' ? timelineOf(name, k, v, this.on) : k.style === 'chips' ? chipsOf(name, k, v, this.on) : this.scaleOf(name, k, v); this.scales.set(name, s); if (this.explore && k.at === 'counters' && this.counters && step.counters) this.counters.extra.append(s.root); else if (carded(k)) chipcard.append(s.root); else dock?.append(s.root); }
+    dock?.append(...widgets);
     const status = (cls: string, text: string) => h('div', { class: `status ${cls}`, role: 'status' }, `<span class="mark">${cls === 'pass' ? SVG.check : SVG.undo}</span><span>${esc(text)}</span>`);
     if (lab && this.explore) {
       if (card && !step.track) add.push(card);

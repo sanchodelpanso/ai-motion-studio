@@ -1,0 +1,17 @@
+{
+ "$name": "studio",
+ "about": "01 Design: the five module types in a row, the client's home built from the knobs beside them, its explode, the road limits.",
+ "size": [7000,5000],
+ "params": {},
+ "channels": {
+  "preset": {"kind":"progress","default":0.6666666666666666,"about":"The home (cabin, studio, family, hillside)"},
+  "clad": {"kind":"progress","default":0,"about":"The cladding (signature mix, birch, sage, charcoal)"},
+  "roof": {"kind":"progress","default":0,"about":"The roof (flat, gable)"},
+  "road": {"kind":"progress","default":0,"about":"The road limits shown"},
+  "explode": {"kind":"progress","default":0.5,"about":"The home whole, roofs off, apart"},
+  "hl": {"kind":"progress","default":0,"about":"A hovered label's piece"},
+  "clock": {"kind":"progress","default":0,"about":"Ambient time"}
+ },
+ "code": {"file":"parts/studio/studio.js"},
+ "made": {"by":"hand","at":1795887017799}
+}

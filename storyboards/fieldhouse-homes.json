@@ -4,8 +4,8 @@
   "title": "Fieldhouse Homes",
   "kind": "lesson",
   "kicker": "Interactive showcase · modular homes",
-  "lede": "A fictional maker of modular homes: designed, built in a factory, trucked out, set by crane in a day (showcases/homes/PLAN.md). The look pilot.",
-  "duration": 3.6,
+  "lede": "A fictional maker of modular homes, explored on one drafting sheet: designed, built in a factory, trucked out, set by crane in a day, lived in (showcases/homes/PLAN.md).",
+  "duration": 12,
   "legend": [],
   "categories": {
     "step": {
@@ -15,30 +15,30 @@
   },
   "chapters": [
     {
-      "id": "design",
-      "name": "Design",
-      "title": "Design"
+      "id": "sheet",
+      "name": "Sheet",
+      "title": "How a home is made"
     }
   ],
   "scenes": [
     {
-      "id": "home",
-      "title": "The family house",
-      "short": "The family house",
+      "id": "overview",
+      "title": "The whole sheet",
+      "short": "The whole sheet",
       "start": 0,
-      "end": 1.2,
+      "end": 1.5,
       "category": "step",
-      "chapter": "design",
+      "chapter": "sheet",
       "camera": {
         "shot": "Axonometric, the drafting sheet",
         "angle": "Front right, 30° down, orthographic",
-        "move": "Slides and scales between views; never turns",
+        "move": "Flies across the sheet between drawings; never turns",
         "transition": "Travels on"
       },
       "narration": [
         {
           "id": "p1",
-          "pause": "The house whole on its pad: three modules, set in a day."
+          "pause": "The whole sheet"
         }
       ],
       "visuals": [],
@@ -48,23 +48,23 @@
       "thumb": 1
     },
     {
-      "id": "modules",
-      "title": "Three modules",
-      "short": "Three modules",
-      "start": 1.2,
-      "end": 2.4,
+      "id": "design",
+      "title": "01 Design",
+      "short": "01 Design",
+      "start": 1.5,
+      "end": 3,
       "category": "step",
-      "chapter": "design",
+      "chapter": "sheet",
       "camera": {
         "shot": "Axonometric, the drafting sheet",
         "angle": "Front right, 30° down, orthographic",
-        "move": "Slides and scales between views; never turns",
+        "move": "Flies across the sheet between drawings; never turns",
         "transition": "Travels on"
       },
       "narration": [
         {
           "id": "p1",
-          "pause": "House Explode: the modules come apart, the roof lifts."
+          "pause": "01 Design"
         }
       ],
       "visuals": [],
@@ -74,23 +74,153 @@
       "thumb": 1
     },
     {
-      "id": "wall",
-      "title": "Inside a wall",
-      "short": "Inside a wall",
-      "start": 2.4,
-      "end": 3.6,
+      "id": "build",
+      "title": "02 Build",
+      "short": "02 Build",
+      "start": 3,
+      "end": 4.5,
       "category": "step",
-      "chapter": "design",
+      "chapter": "sheet",
       "camera": {
         "shot": "Axonometric, the drafting sheet",
         "angle": "Front right, 30° down, orthographic",
-        "move": "Slides and scales between views; never turns",
+        "move": "Flies across the sheet between drawings; never turns",
         "transition": "Travels on"
       },
       "narration": [
         {
           "id": "p1",
-          "pause": "Assembly Explode: the end wall in its layers."
+          "pause": "02 Build"
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "build-wall",
+      "title": "02 Build · a wall",
+      "short": "02 Build · a wall",
+      "start": 4.5,
+      "end": 6,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "Axonometric, the drafting sheet",
+        "angle": "Front right, 30° down, orthographic",
+        "move": "Flies across the sheet between drawings; never turns",
+        "transition": "Travels on"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "02 Build · a wall"
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "move",
+      "title": "03 Move",
+      "short": "03 Move",
+      "start": 6,
+      "end": 7.5,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "Axonometric, the drafting sheet",
+        "angle": "Front right, 30° down, orthographic",
+        "move": "Flies across the sheet between drawings; never turns",
+        "transition": "Travels on"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "03 Move"
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "set",
+      "title": "04 Set",
+      "short": "04 Set",
+      "start": 7.5,
+      "end": 9,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "Axonometric, the drafting sheet",
+        "angle": "Front right, 30° down, orthographic",
+        "move": "Flies across the sheet between drawings; never turns",
+        "transition": "Travels on"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "04 Set"
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "set-joint",
+      "title": "04 Set · a joint",
+      "short": "04 Set · a joint",
+      "start": 9,
+      "end": 10.5,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "Axonometric, the drafting sheet",
+        "angle": "Front right, 30° down, orthographic",
+        "move": "Flies across the sheet between drawings; never turns",
+        "transition": "Travels on"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "04 Set · a joint"
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "live",
+      "title": "05 Live",
+      "short": "05 Live",
+      "start": 10.5,
+      "end": 12,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "Axonometric, the drafting sheet",
+        "angle": "Front right, 30° down, orthographic",
+        "move": "Flies across the sheet between drawings; never turns",
+        "transition": "Travels on"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "05 Live"
         }
       ],
       "visuals": [],

@@ -1,7 +1,7 @@
 {
- "take": "house@lesson",
+ "take": "sheet@lesson",
  "mode": "explore",
- "home": "home",
+ "home": "overview",
  "brand": "Fieldhouse Homes",
  "sound": "off",
  "chrome": "atlas",
@@ -11,42 +11,134 @@
   1440,
   810
  ],
+ "drafting": {
+  "tagline": "How a home is made",
+  "home": "↖ The whole sheet",
+  "loading": "Drawing the sheet…"
+ },
  "nav": [
   {
-   "label": "Design",
-   "go": "home",
-   "match": "home"
+   "label": "00 Sheet",
+   "go": "overview",
+   "match": "overview"
   },
   {
-   "label": "Build",
-   "go": "wall",
-   "match": "wall"
+   "label": "01 Design",
+   "go": "design",
+   "match": "design"
   },
   {
-   "label": "Move"
+   "label": "02 Build",
+   "go": "build",
+   "match": "build"
   },
   {
-   "label": "Set",
-   "go": "modules",
-   "match": "modules"
+   "label": "03 Move",
+   "go": "move",
+   "match": "move"
   },
   {
-   "label": "Live"
+   "label": "04 Set",
+   "go": "set",
+   "match": "set"
+  },
+  {
+   "label": "05 Live",
+   "go": "live",
+   "match": "live"
   }
  ],
  "actions": [
   {
-   "label": "Price a Home",
-   "id": "price",
+   "label": "Price a home",
+   "id": "quote-home",
    "tone": "dark"
   },
   {
-   "label": "Guided Tour",
+   "label": "Guided tour",
    "id": "tour",
    "tone": "outline"
   }
  ],
  "knobs": {
+  "preset": {
+   "label": "Home",
+   "stops": [
+    "Cabin",
+    "Studio",
+    "Family",
+    "Hillside"
+   ],
+   "notes": [
+    "The Cabin: two modules",
+    "The Studio: two modules, one up",
+    "The Family: three modules, one up",
+    "The Hillside: four modules, two up"
+   ],
+   "drives": [
+    "studio.preset",
+    "site.preset",
+    "village.preset"
+   ],
+   "start": "Family",
+   "style": "chips",
+   "at": "counters",
+   "ms": 60
+  },
+  "clad": {
+   "label": "Cladding",
+   "stops": [
+    "Signature",
+    "Birch",
+    "Sage",
+    "Charcoal"
+   ],
+   "notes": [
+    "The signature mix: birch, sage, charcoal",
+    "Birch ply",
+    "Sage board and batten",
+    "Charcoal standing seam"
+   ],
+   "drives": [
+    "studio.clad",
+    "site.clad",
+    "village.clad"
+   ],
+   "start": "Signature",
+   "style": "chips",
+   "at": "counters",
+   "ms": 60
+  },
+  "roof": {
+   "label": "Roof",
+   "stops": [
+    "Flat",
+    "Gable"
+   ],
+   "drives": [
+    "studio.roof",
+    "site.roof",
+    "village.roof"
+   ],
+   "start": "Flat",
+   "style": "chips",
+   "at": "counters",
+   "ms": 60
+  },
+  "road": {
+   "label": "Road limits",
+   "stops": [
+    "Hide",
+    "Show"
+   ],
+   "drives": [
+    "studio.road"
+   ],
+   "start": "Hide",
+   "style": "chips",
+   "at": "counters",
+   "ms": 500
+  },
   "explode": {
    "label": "Explode",
    "stops": [
@@ -55,20 +147,92 @@
     "Apart"
    ],
    "notes": [
-    "The house whole",
-    "The roofs lifted off",
-    "The modules apart"
+    "The home whole",
+    "Its roofs lifted off",
+    "Its modules apart"
    ],
    "drives": [
-    "house.explode"
+    "studio.explode"
    ],
    "start": "Roofs off",
-   "style": "timeline",
-   "ms": 1100,
-   "playMs": 1300
+   "ms": 900
+  },
+  "week": {
+   "label": "Week",
+   "stops": [
+    "Week 0",
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10",
+    "Week 11",
+    "Week 12",
+    "Week 13",
+    "Week 14",
+    "Week 15",
+    "Week 16",
+    "Week 17",
+    "Week 18",
+    "Week 19",
+    "Week 20",
+    "Week 21",
+    "Week 22",
+    "Week 23",
+    "Week 24",
+    "Week 25",
+    "Week 26",
+    "Week 27",
+    "Week 28",
+    "Week 29",
+    "Week 30"
+   ],
+   "notes": [
+    "Week 0",
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10",
+    "Week 11",
+    "Week 12",
+    "Week 13",
+    "Week 14",
+    "Week 15",
+    "Week 16",
+    "Week 17",
+    "Week 18",
+    "Week 19",
+    "Week 20",
+    "Week 21",
+    "Week 22",
+    "Week 23",
+    "Week 24",
+    "Week 25",
+    "Week 26",
+    "Week 27",
+    "Week 28",
+    "Week 29",
+    "Week 30"
+   ],
+   "drives": [
+    "factory.week"
+   ],
+   "start": "Week 4",
+   "ms": 420
   },
   "layers": {
-   "label": "Explode",
+   "label": "Layers",
    "stops": [
     "Whole",
     "",
@@ -82,19 +246,303 @@
     "The wall in its layers"
    ],
    "drives": [
-    "house.layers"
+    "factory.layers"
    ],
-   "start": "Whole",
-   "style": "timeline",
-   "ms": 900,
-   "playMs": 500
+   "start": "Apart",
+   "ms": 900
+  },
+  "site": {
+   "label": "Site",
+   "stops": [
+    "Poconos",
+    "Catskills",
+    "Shenandoah",
+    "Chesapeake"
+   ],
+   "notes": [
+    "Lake Harmony, PA",
+    "Phoenicia, NY",
+    "Luray, VA",
+    "St. Michaels, MD"
+   ],
+   "drives": [
+    "map.site"
+   ],
+   "start": "Catskills",
+   "style": "chips",
+   "ms": 600
+  },
+  "route": {
+   "label": "Route",
+   "stops": [
+    "Legal",
+    "Shortest"
+   ],
+   "notes": [
+    "The legal route for a wide load",
+    "The shortest way, which a wide load may not take"
+   ],
+   "drives": [
+    "map.route"
+   ],
+   "start": "Legal",
+   "style": "chips",
+   "ms": 600
+  },
+  "hour": {
+   "label": "Crane day",
+   "stops": [
+    "07:00",
+    "07:15",
+    "07:30",
+    "07:45",
+    "08:00",
+    "08:15",
+    "08:30",
+    "08:45",
+    "09:00",
+    "09:15",
+    "09:30",
+    "09:45",
+    "10:00",
+    "10:15",
+    "10:30",
+    "10:45",
+    "11:00",
+    "11:15",
+    "11:30",
+    "11:45",
+    "12:00",
+    "12:15",
+    "12:30",
+    "12:45",
+    "13:00",
+    "13:15",
+    "13:30",
+    "13:45",
+    "14:00",
+    "14:15",
+    "14:30",
+    "14:45",
+    "15:00",
+    "15:15",
+    "15:30",
+    "15:45",
+    "16:00"
+   ],
+   "notes": [
+    "07:00",
+    "07:15",
+    "07:30",
+    "07:45",
+    "08:00",
+    "08:15",
+    "08:30",
+    "08:45",
+    "09:00",
+    "09:15",
+    "09:30",
+    "09:45",
+    "10:00",
+    "10:15",
+    "10:30",
+    "10:45",
+    "11:00",
+    "11:15",
+    "11:30",
+    "11:45",
+    "12:00",
+    "12:15",
+    "12:30",
+    "12:45",
+    "13:00",
+    "13:15",
+    "13:30",
+    "13:45",
+    "14:00",
+    "14:15",
+    "14:30",
+    "14:45",
+    "15:00",
+    "15:15",
+    "15:30",
+    "15:45",
+    "16:00"
+   ],
+   "drives": [
+    "site.hour"
+   ],
+   "start": "12:30",
+   "ms": 380
+  },
+  "wind": {
+   "label": "Wind",
+   "stops": [
+    "0",
+    "5",
+    "10",
+    "15",
+    "20",
+    "25",
+    "30",
+    "35",
+    "40"
+   ],
+   "notes": [
+    "Calm",
+    "5 mph",
+    "10 mph",
+    "15 mph",
+    "20 mph",
+    "25 mph: the crane's limit",
+    "30 mph: lifts on hold",
+    "35 mph: lifts on hold",
+    "40 mph: lifts on hold"
+   ],
+   "drives": [
+    "site.wind"
+   ],
+   "start": "0",
+   "ms": 350
+  },
+  "gap": {
+   "label": "The joint",
+   "stops": [
+    "Closed",
+    "Open"
+   ],
+   "notes": [
+    "The upper module on its plates",
+    "Lifted off its plates"
+   ],
+   "drives": [
+    "site.gap"
+   ],
+   "start": "Closed",
+   "ms": 900
+  },
+  "dusk": {
+   "label": "Light",
+   "stops": [
+    "Day",
+    "Evening"
+   ],
+   "drives": [
+    "village.dusk"
+   ],
+   "start": "Day",
+   "style": "chips",
+   "ms": 1400
   }
  },
- "pins": {},
+ "pins": {
+  "st-design": {
+   "on": "sheet",
+   "anchor": "head-design",
+   "text": "01 Design",
+   "tip": "Choose your home, its cladding, its roof",
+   "look": "station",
+   "go": "design"
+  },
+  "st-build": {
+   "on": "sheet",
+   "anchor": "head-build",
+   "text": "02 Build",
+   "tip": "Built indoors on our line in ten weeks",
+   "look": "station",
+   "go": "build"
+  },
+  "next-build": {
+   "on": "sheet",
+   "anchor": "exit-design",
+   "text": "02 Build",
+   "look": "station",
+   "go": "build"
+  },
+  "st-move": {
+   "on": "sheet",
+   "anchor": "head-move",
+   "text": "03 Move",
+   "tip": "A wide load on roads cleared for it",
+   "look": "station",
+   "go": "move"
+  },
+  "next-move": {
+   "on": "sheet",
+   "anchor": "exit-build",
+   "text": "03 Move",
+   "look": "station",
+   "go": "move"
+  },
+  "st-set": {
+   "on": "sheet",
+   "anchor": "head-set",
+   "text": "04 Set",
+   "tip": "Craned into place in one day",
+   "look": "station",
+   "go": "set"
+  },
+  "next-set": {
+   "on": "sheet",
+   "anchor": "exit-move",
+   "text": "04 Set",
+   "look": "station",
+   "go": "set"
+  },
+  "st-live": {
+   "on": "sheet",
+   "anchor": "head-live",
+   "text": "05 Live",
+   "tip": "Your home among its neighbours",
+   "look": "station",
+   "go": "live"
+  },
+  "next-live": {
+   "on": "sheet",
+   "anchor": "exit-set",
+   "text": "05 Live",
+   "look": "station",
+   "go": "live"
+  },
+  "open-wall": {
+   "on": "factory",
+   "anchor": "wall-pin",
+   "text": "Inside a wall",
+   "look": "station",
+   "go": "build-wall"
+  },
+  "open-joint": {
+   "on": "site",
+   "anchor": "joint-pin",
+   "text": "Inside a joint",
+   "look": "station",
+   "go": "set-joint"
+  }
+ },
  "moves": {
-  "haul": {
+  "day": {
    "drives": [
-    "house.drive"
+    "site.auto"
+   ],
+   "keys": [
+    [
+     0,
+     1
+    ],
+    [
+     64,
+     2
+    ]
+   ],
+   "loop": true
+  },
+  "clock": {
+   "drives": [
+    "sheet.clock",
+    "studio.clock",
+    "factory.clock",
+    "map.clock",
+    "village.clock"
    ],
    "keys": [
     [
@@ -102,7 +550,7 @@
      0
     ],
     [
-     31,
+     600,
      1
     ]
    ],
@@ -110,7 +558,131 @@
   }
  },
  "ambient": [
-  "haul"
+  "clock"
+ ],
+ "counters": [
+  {
+   "label": "Floor area",
+   "knobs": [
+    "preset"
+   ],
+   "values": [
+    1085,
+    1030,
+    1572,
+    2170
+   ],
+   "unit": "sq ft"
+  },
+  {
+   "label": "Modules",
+   "knobs": [
+    "preset"
+   ],
+   "values": [
+    2,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Weeks to keys",
+   "knobs": [
+    "preset"
+   ],
+   "values": [
+    9,
+    9,
+    10,
+    12
+   ]
+  },
+  {
+   "label": "Price from",
+   "knobs": [
+    "preset",
+    "clad",
+    "roof"
+   ],
+   "prefix": "$",
+   "unit": "k",
+   "tight": true,
+   "values": [
+    [
+     [
+      228,
+      241
+     ],
+     [
+      222,
+      235
+     ],
+     [
+      231,
+      245
+     ],
+     [
+      236,
+      250
+     ]
+    ],
+    [
+     [
+      221,
+      234
+     ],
+     [
+      216,
+      228
+     ],
+     [
+      224,
+      237
+     ],
+     [
+      229,
+      243
+     ]
+    ],
+    [
+     [
+      330,
+      350
+     ],
+     [
+      322,
+      341
+     ],
+     [
+      336,
+      356
+     ],
+     [
+      342,
+      363
+     ]
+    ],
+    [
+     [
+      445,
+      471
+     ],
+     [
+      434,
+      460
+     ],
+     [
+      452,
+      479
+     ],
+     [
+      461,
+      488
+     ]
+    ]
+   ]
+  }
  ],
  "theme": {
   "canvas": "#EFECE6",
@@ -128,223 +700,485 @@
   "mint": "#8E9A80",
   "mint-soft": "#E6E9E0"
  },
- "steps": [
+ "tour": [
   {
-   "id": "home",
-   "title": "The family house",
-   "layout": "lab",
-   "controls": [
-    "explode"
-   ],
-   "set": {
-    "explode": "Roofs off",
-    "layers": "Whole"
-   },
-   "callouts": [
-    {
-     "on": "house",
-     "anchor": "bedroom-r",
-     "text": "Bedroom module",
-     "at": [
-      1240,
-      345
-     ],
-     "hl": [
-      "house.hl",
-      8
-     ]
-    },
-    {
-     "on": "house",
-     "anchor": "living",
-     "text": "Living module",
-     "at": [
-      1150,
-      690
-     ],
-     "hl": [
-      "house.hl",
-      6
-     ]
-    },
-    {
-     "on": "house",
-     "anchor": "kitchen",
-     "text": "Kitchen & bath core",
-     "at": [
-      1250,
-      470
-     ],
-     "hl": [
-      "house.hl",
-      7
-     ]
-    },
-    {
-     "on": "house",
-     "anchor": "crane",
-     "text": "Tower crane · sets a home in a day",
-     "at": [
-      300,
-      200
-     ]
-    },
-    {
-     "on": "house",
-     "anchor": "truck",
-     "text": "Module on a low-bed · wide load",
-     "at": [
-      220,
-      690
-     ]
-    },
-    {
-     "on": "house",
-     "anchor": "dim-len",
-     "text": "40′-0″",
-     "at": [
-      700,
-      745
-     ]
-    },
-    {
-     "on": "house",
-     "anchor": "dim-h",
-     "text": "+20′-0″",
-     "at": [
-      1215,
-      560
-     ]
-    }
-   ]
+   "step": "overview",
+   "hold": 6,
+   "title": "The whole sheet",
+   "text": "One home's journey, drawing by drawing."
   },
   {
-   "id": "modules",
-   "title": "Three modules",
-   "layout": "lab",
-   "controls": [
-    "explode"
-   ],
+   "step": "design",
+   "hold": 7,
    "set": {
-    "explode": "Apart",
-    "layers": "Whole"
+    "preset": "Family",
+    "explode": "Apart"
    },
-   "callouts": [
-    {
-     "on": "house",
-     "anchor": "roof-r",
-     "text": "Roof cassette",
-     "at": [
-      1180,
-      200
-     ],
-     "hl": [
-      "house.hl",
-      5
-     ]
-    },
-    {
-     "on": "house",
-     "anchor": "bedroom-r",
-     "text": "Bedroom module · 36′ × 14′",
-     "at": [
-      1190,
-      335
-     ],
-     "hl": [
-      "house.hl",
-      8
-     ]
-    },
-    {
-     "on": "house",
-     "anchor": "living",
-     "text": "Living module · 40′ × 14′",
-     "at": [
-      1130,
-      700
-     ],
-     "hl": [
-      "house.hl",
-      6
-     ]
-    },
-    {
-     "on": "house",
-     "anchor": "kitchen",
-     "text": "Kitchen & bath core · 40′ × 14′",
-     "at": [
-      1200,
-      475
-     ],
-     "hl": [
-      "house.hl",
-      7
-     ]
-    }
-   ]
+   "title": "Design",
+   "text": "Five module types make every home. This is the Family, pulled apart."
   },
   {
-   "id": "wall",
-   "title": "Inside a wall",
-   "layout": "lab",
-   "controls": [
-    "layers"
-   ],
+   "step": "build",
+   "hold": 7,
    "set": {
-    "explode": "Whole",
+    "week": "Week 6"
+   },
+   "title": "Build",
+   "text": "Week six: the modules are on the line while the pads are poured on site."
+  },
+  {
+   "step": "build-wall",
+   "hold": 6,
+   "set": {
     "layers": "Apart"
    },
+   "title": "A wall",
+   "text": "Frame, services, insulation, cladding: finished at the station."
+  },
+  {
+   "step": "move",
+   "hold": 7,
+   "set": {
+    "site": "Catskills",
+    "route": "Shortest"
+   },
+   "title": "Move",
+   "text": "The shortcut has a bridge too low for the load; the legal route goes round."
+  },
+  {
+   "step": "set",
+   "hold": 11,
+   "title": "Set",
+   "text": "From the first module at eight to sealed by four."
+  },
+  {
+   "step": "live",
+   "hold": 7,
+   "set": {
+    "dusk": "Evening"
+   },
+   "title": "Live",
+   "text": "Evening in the neighbourhood."
+  },
+  {
+   "step": "live",
+   "hold": 4,
+   "quote": true,
+   "title": "Price yours",
+   "text": "Your configuration goes with the request."
+  }
+ ],
+ "quote": {
+  "title": "Price a home",
+  "intro": "Your home as you configured it, priced for your plot.",
+  "desks": [
+   {
+    "name": "Northeast team",
+    "match": [
+     "Catskills",
+     "Poconos",
+     "NY",
+     "PA",
+     "NJ"
+    ]
+   },
+   {
+    "name": "Mid-Atlantic team",
+    "match": [
+     "Shenandoah",
+     "Chesapeake",
+     "VA",
+     "MD"
+    ]
+   }
+  ],
+  "cargo": [
+   "Cabin",
+   "Studio",
+   "Family",
+   "Hillside"
+  ],
+  "volumes": [
+   "Within 6 months",
+   "This year",
+   "Next year",
+   "Just looking"
+  ],
+  "labels": {
+   "company": "",
+   "email": "Email",
+   "origin": "Your plot (town, state)",
+   "destination": "",
+   "cargo": "Home",
+   "volume": "Move in",
+   "send": "Send to the",
+   "reply": "A home advisor replies within one business day, with your home and route attached.",
+   "originAsk": "Where is your plot?",
+   "cargoKey": "home"
+  },
+  "knobs": {
+   "home": "preset",
+   "cladding": "clad",
+   "roof": "roof",
+   "site": "site"
+  }
+ },
+ "steps": [
+  {
+   "id": "overview",
+   "layout": "lab",
+   "set": {
+    "hour": "12:30",
+    "wind": "0",
+    "dusk": "Day",
+    "gap": "Closed"
+   },
+   "pins": [
+    "st-design",
+    "st-build",
+    "st-move",
+    "st-set",
+    "st-live"
+   ]
+  },
+  {
+   "id": "design",
+   "layout": "lab",
+   "controls": [
+    "preset",
+    "clad",
+    "roof",
+    "road"
+   ],
+   "counters": true,
+   "set": {
+    "hour": "12:30",
+    "wind": "0",
+    "dusk": "Day",
+    "gap": "Closed"
+   },
+   "pins": [
+    "next-build"
+   ],
+   "card": {
+    "title": "01 · Design",
+    "body": "**Choose your home.** Four homes from the same five modules. Pick one, its cladding and its roof, then pull it apart on the drawing."
+   },
+   "handles": [
+    {
+     "knob": "explode",
+     "on": "studio",
+     "from": "ex-a",
+     "to": "ex-b",
+     "label": "Explode",
+     "side": 1
+    }
+   ],
    "callouts": [
     {
-     "on": "house",
+     "on": "studio",
+     "anchor": "road",
+     "text": "14′-0″ wide · 13′-6″ under bridges",
+     "at": [
+      1060,
+      300
+     ],
+     "knob": "road",
+     "stops": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "layout": "lab",
+   "set": {
+    "hour": "12:30",
+    "wind": "0",
+    "dusk": "Day",
+    "gap": "Closed"
+   },
+   "pins": [
+    "next-move",
+    "open-wall"
+   ],
+   "card": {
+    "title": "02 · Build",
+    "body": "**Built indoors, in ten weeks.** Five stations, a module a day off the line, while the site crew pours the pads. Drag the week along the chart."
+   },
+   "handles": [
+    {
+     "knob": "week",
+     "on": "factory",
+     "from": "wk-a",
+     "to": "wk-b",
+     "label": "Week",
+     "now": "wk-now",
+     "every": 5
+    }
+   ],
+   "callouts": []
+  },
+  {
+   "id": "build-wall",
+   "layout": "lab",
+   "set": {
+    "hour": "12:30",
+    "wind": "0",
+    "dusk": "Day",
+    "gap": "Closed",
+    "layers": "Apart"
+   },
+   "switcher": {
+    "label": "Build",
+    "items": [
+     {
+      "label": "The line",
+      "go": "build"
+     },
+     {
+      "label": "A wall",
+      "go": "build-wall"
+     }
+    ]
+   },
+   "card": {
+    "title": "02 · Build — a wall",
+    "body": "**Four layers, made in a day.** Each wall leaves its station finished: frame, services, insulation, cladding. Pull it apart."
+   },
+   "handles": [
+    {
+     "knob": "layers",
+     "on": "factory",
+     "from": "ly-a",
+     "to": "ly-b",
+     "label": "Pull apart"
+    }
+   ],
+   "callouts": [
+    {
+     "on": "factory",
      "anchor": "frame",
      "text": "Frame",
      "at": [
-      1120,
-      230
+      1080,
+      250
      ],
      "hl": [
-      "house.hl",
-      4
+      "factory.hl",
+      14
      ]
     },
     {
-     "on": "house",
+     "on": "factory",
      "anchor": "utilities",
-     "text": "Utilities",
+     "text": "Services",
      "at": [
-      1120,
-      280
+      1080,
+      300
      ],
      "hl": [
-      "house.hl",
-      3
+      "factory.hl",
+      13
      ]
     },
     {
-     "on": "house",
+     "on": "factory",
      "anchor": "insulation",
      "text": "Insulation",
      "at": [
-      1120,
-      330
+      1080,
+      350
      ],
      "hl": [
-      "house.hl",
-      2
+      "factory.hl",
+      12
      ]
     },
     {
-     "on": "house",
+     "on": "factory",
      "anchor": "cladding",
      "text": "Cladding",
      "at": [
-      1120,
-      380
+      1080,
+      400
      ],
      "hl": [
-      "house.hl",
+      "factory.hl",
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "layout": "lab",
+   "controls": [
+    "site",
+    "route"
+   ],
+   "set": {
+    "hour": "12:30",
+    "wind": "0",
+    "dusk": "Day",
+    "gap": "Closed"
+   },
+   "pins": [
+    "next-set"
+   ],
+   "card": {
+    "title": "03 · Move",
+    "body": "**A wide load, planned.** Each module rides a low-bed with escorts, by daylight, on roads cleared for its height. Pick a site, then try the shortcut."
+   }
+  },
+  {
+   "id": "set",
+   "layout": "lab",
+   "set": {
+    "wind": "0",
+    "dusk": "Day",
+    "gap": "Closed",
+    "hour": "07:30"
+   },
+   "idle": "day",
+   "pins": [
+    "next-live",
+    "open-joint"
+   ],
+   "card": {
+    "title": "04 · Set",
+    "body": "**Set in one day.** Drag the day: each module arrives, the crane sets it, the next truck comes. Then push the wind past the crane's limit."
+   },
+   "handles": [
+    {
+     "knob": "hour",
+     "on": "site",
+     "from": "day-a",
+     "to": "day-b",
+     "label": "Crane day",
+     "now": "day-now",
+     "every": 4
+    },
+    {
+     "knob": "wind",
+     "on": "site",
+     "from": "wind-a",
+     "to": "wind-b",
+     "label": "Wind, mph",
+     "every": 2,
+     "side": -1
+    }
+   ],
+   "callouts": [
+    {
+     "on": "site",
+     "anchor": "crane",
+     "text": "Tower crane · 60 ft jib",
+     "at": [
+      1060,
+      150
+     ],
+     "hl": [
+      "site.hl",
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "set-joint",
+   "layout": "lab",
+   "set": {
+    "hour": "16:00",
+    "wind": "0",
+    "dusk": "Day",
+    "gap": "Open"
+   },
+   "switcher": {
+    "label": "Set",
+    "items": [
+     {
+      "label": "Crane day",
+      "go": "set"
+     },
+     {
+      "label": "A joint",
+      "go": "set-joint"
+     }
+    ]
+   },
+   "card": {
+    "title": "04 · Set — a joint",
+    "body": "**Bolted, sealed, connected.** Where one module sits on another: steel plates and bolts, a gasket against the weather, the services coupled through."
+   },
+   "handles": [
+    {
+     "knob": "gap",
+     "on": "site",
+     "from": "gap-a",
+     "to": "gap-b",
+     "label": "Lift",
+     "side": -1
+    }
+   ],
+   "callouts": [
+    {
+     "on": "site",
+     "anchor": "j-plate",
+     "text": "Steel plate · 4 bolts",
+     "at": [
+      1060,
+      300
+     ]
+    },
+    {
+     "on": "site",
+     "anchor": "j-gasket",
+     "text": "Gasket against the weather",
+     "at": [
+      1060,
+      360
+     ]
+    },
+    {
+     "on": "site",
+     "anchor": "j-services",
+     "text": "Services coupled through",
+     "at": [
+      1060,
+      420
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "layout": "lab",
+   "controls": [
+    "dusk"
+   ],
+   "set": {
+    "hour": "12:30",
+    "wind": "0",
+    "gap": "Closed"
+   },
+   "pins": [],
+   "card": {
+    "title": "05 · Live",
+    "body": "**Your home, among neighbours.** Homes from the same five modules, each set in a day. Switch to the evening, then price yours."
+   },
+   "callouts": [
+    {
+     "on": "village",
+     "anchor": "yours",
+     "text": "Your home",
+     "at": [
+      560,
+      250
+     ],
+     "hl": [
+      "village.hl",
       1
      ]
     }

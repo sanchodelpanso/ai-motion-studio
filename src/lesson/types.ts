@@ -36,7 +36,7 @@ export interface Pin {
   /** An explore lesson's card in place of a tip: a title, a few facts, a line, and a button that opens a step. */
   card?: { title: string; rows?: [string, string][]; body?: string; button?: { label: string; go: string; tone?: 'amber' } };
   /** How its label looks: 'place' (a name on a map, no "i"), 'amber' (the followed shipment), 'shield' (a road's number, centred on its point); the atlas chrome's 'spot' (a hotspot) and 'office' (a glass label over an amber pin). */
-  look?: 'place' | 'amber' | 'shield' | 'spot' | 'office';
+  look?: 'place' | 'amber' | 'shield' | 'spot' | 'office' | 'station';
   /** A card that pops up over its label on hover (the atlas chrome's preview badge): a round photo (a path under the lesson's root), a name, a line, its status (a live dot). */
   badge?: { photo: string; title: string; line?: string; status?: string; open?: boolean };
   /** A step a click on it opens (a hub's diorama, an office's dossier). */
@@ -72,7 +72,7 @@ export interface Dossier {
 }
 
 /** Numbers over the picture, read by knobs' stops from a table nested in the knobs' order (a month's row, a cargo's column). */
-export interface Counter { label: string; knobs: string[]; values: unknown; unit?: string; decimals?: number; millions?: boolean; /** A small line of its values over the first knob's stops, beside it (the atlas chrome). */ spark?: boolean; /** Its label by a knob's stop (one a stop), where what it counts changes with that knob. */ labelBy?: { knob: string; labels: string[] } }
+export interface Counter { label: string; knobs: string[]; values: unknown; unit?: string; decimals?: number; millions?: boolean; /** Written before the number ("$"), and the unit put tight after it ("k"). */ prefix?: string; tight?: boolean; /** A small line of its values over the first knob's stops, beside it (the atlas chrome). */ spark?: boolean; /** Its label by a knob's stop (one a stop), where what it counts changes with that knob. */ labelBy?: { knob: string; labels: string[] } }
 
 /**
  * A journey: its stops in order (a step each), for the panel its steps show. The atlas chrome's case study: its chip's
@@ -196,6 +196,13 @@ export interface Phrase { audio: string; ipa?: string; note?: string; instead?: 
  * go of on the first touch), or when its task is passed (`onPass`). Channels several moves drive add up.
  */
 export interface Move { drives: string[]; keys: [number, number][]; loop?: boolean; hold?: boolean }
+
+/**
+ * A knob on the picture (the drafting skin): a dimension line from one of a part's points to another, a tick at each stop,
+ * the stops' names beside it (every `every`th), a handle at the knob's stop (or at the part's point `now`, where the part
+ * says it is) that is dragged along it. `side` puts the names on the line's left (-1) or right (1, the default).
+ */
+export interface Handle { knob: string; on: string; from: string; to: string; label?: string; now?: string; every?: number; side?: 1 | -1 }
 
 /** A mark on the picture at a part's named point: sharp or soft by the knob's stop (sharp from `sharpFrom` to `sharpTo`). */
 export interface Reticle { on: string; anchor: string; label: string; sharpFrom?: string; sharpTo?: string; want?: 'sharp' | 'soft' }
@@ -354,6 +361,8 @@ export interface Step {
   dossier?: Dossier | { knob: string; each: Dossier[] };
   /** Callouts on a model: a label at a place of the picture (frame px, its middle), a line to a part's point; hovering one holds a channel ("fleet.hl", 2). */
   callouts?: { on: string; anchor: string; text: string; at: [number, number]; tone?: 'amber' | 'cyan'; hl?: [string, number]; knob?: string; stops?: number[] }[];
+  /** The drafting skin's controls drawn on the picture: a knob as a dimension line between two of a part's points. */
+  handles?: Handle[];
   /** A turntable: the camera turned round a point by dragging the picture, to preset angles (degrees) by buttons, swaying gently while idle (`idle` degrees either way). */
   orbit?: { pivot: [number, number, number]; presets?: { label: string; deg: number }[]; idle?: number; zoom?: [number, number]; dolly?: number };
   /** Free looking on a step's view: dragging pans (`pan`, km either way at most) or turns (`turn`, degrees either way), the wheel zooms (`zoom`: the nearest and furthest, as parts of the view's distance). Reset when the step changes. */
@@ -400,6 +409,8 @@ export interface Lesson {
   chrome?: 'card' | 'immersive' | 'editorial' | 'atlas' | 'camera';
   /** The atlas chrome redrawn: "drafting", a drafting sheet (cream paper, ruled border, title-block bar, terracotta labels; drafting.ts). */
   skin?: 'drafting';
+  /** The drafting skin's words: a line under the wordmark, the link back to the whole sheet, the loading screen's line. */
+  drafting?: { tagline?: string; home?: string; loading?: string };
   /**
    * The card's size in CSS px, [width, height] (size.ts): the page scales it to the width it is given. Its chrome's own
    * (960 × 600, an editorial one 960 × 540) when left out. Panels keep their size; the picture takes the rest.
@@ -443,7 +454,13 @@ export interface Lesson {
   /** The atlas chrome's guided tour (its "tour" action): steps in order, each held so many seconds, a hotspot opened, a knob set; at the end the quote form when `quote`. */
   tour?: { step: string; hold: number; spot?: string; set?: Record<string, string>; title?: string; text?: string; quote?: boolean }[];
   /** The atlas chrome's quote form: its title and line, the desks a request goes to (the first whose words match its context), the cargo and volume choices. */
-  quote?: { title: string; intro?: string; desks: { name: string; match: string[] }[]; cargo: string[]; volumes?: string[] };
+  quote?: {
+    title: string; intro?: string; desks: { name: string; match: string[] }[]; cargo: string[]; volumes?: string[];
+    /** The form's own words for its fields (company, email, origin, destination, cargo, volume, send, reply); an empty one leaves its field out. */
+    labels?: Record<string, string>;
+    /** What it is filled with from the knobs: its context's key → a knob's name (the cargo select picks the stop named by `cargo`). */
+    knobs?: Record<string, string>;
+  };
   steps: Step[];
 }
 

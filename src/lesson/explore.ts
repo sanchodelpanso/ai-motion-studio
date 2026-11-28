@@ -235,7 +235,8 @@ function format(c: Counter, v: number): string {
   if (!Number.isFinite(v)) return '—';
   if (c.millions) return `${(v / 1e6).toFixed(c.decimals ?? 1)}M${c.unit ? ` ${c.unit}` : ''}`;
   const s = v.toLocaleString('en-US', { minimumFractionDigits: c.decimals ?? 0, maximumFractionDigits: c.decimals ?? 0 });
-  return c.unit === '%' ? `${s}%` : c.unit ? `${s} ${c.unit}` : s;
+  const pre = c.prefix ?? '';
+  return c.unit === '%' ? `${pre}${s}%` : c.unit ? `${pre}${s}${c.tight ? '' : ' '}${c.unit}` : `${pre}${s}`;
 }
 
 /** The counters over the picture: the lesson's name, where the knobs stand, and each number, counting to its new value. */

@@ -1,0 +1,9 @@
+{
+ "$name": "sheet",
+ "about": "The sheet: the rules round each drawing, registration ticks, the process line from drawing to drawing, the headings' anchors.",
+ "size": [7000,5000],
+ "params": {},
+ "channels": {"clock":{"kind":"progress","default":0,"about":"Ambient: keeps the page drawing"}},
+ "code": {"file":"parts/sheet/sheet.js"},
+ "made": {"by":"hand","at":1795887017799}
+}

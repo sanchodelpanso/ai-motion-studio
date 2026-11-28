@@ -187,6 +187,8 @@ export class LessonPlayer extends HTMLElement {
         hover: ch => { this.hoverCh = ch ?? (this.hoverCh ? [this.hoverCh[0], this.hoverCh[1], 0] : null); this.invalidate(); },
         orbit: deg => this.orbitTo(deg),
         tour: cmd => this.tourCmd(cmd),
+        knob: (name, i) => this.setKnob(name, i, 'input'),
+        drag: (name, on) => { if (on) this.dragging.add(name); else { this.dragging.delete(name); this.armHold(); } },
       },
       knob: (name, i) => this.setKnob(name, i, 'input'),
       drag: (name, on) => { if (on) this.dragging.add(name); else { this.dragging.delete(name); this.armHold(); } },
@@ -1077,6 +1079,8 @@ export class LessonPlayer extends HTMLElement {
     const L = this.lesson!, step = this.step(), ctx: Record<string, string> = { ...(step.context ?? {}) };
     const cargo = L.knobs.cargo, ci = this.state.knobs.cargo ?? 0;
     if (cargo && ci > 0) ctx.cargo = cargo.stops[ci];
+    // what the quote form takes from the knobs (a home's configuration), as named stops
+    for (const [key, kn] of Object.entries(L.quote?.knobs ?? {})) { const k = L.knobs[kn]; if (k) ctx[key] = k.notes?.[this.state.knobs[kn] ?? 0] ?? k.stops[this.state.knobs[kn] ?? 0]; }
     const tr = step.track ? L.tracks?.[step.track] : undefined;
     if (tr) { ctx.story = tr.label ?? tr.title; if (tr.route) ctx.lane = tr.route; }
     return ctx;

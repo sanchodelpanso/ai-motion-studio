@@ -1,0 +1,28 @@
+{
+ "$name": "sheet@lesson",
+ "scene": "overview",
+ "length": 12,
+ "dim": "3d",
+ "span": ["overview","design","build","build-wall","move","set","set-joint","live"],
+ "instances": [
+  {"id":"camera","type":"camera","about":"One orthographic camera at the sheets' angle (yaw 45, pitch 30): it flies across the sheet, never turns.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[170,0,170,45,30,6000,30,14000]}},
+  {"id":"sheet","type":"sheet","about":"The sheet: the rules round each drawing, registration ticks, the process line from drawing to drawing, the headings' anchors.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"studio","type":"studio","about":"01 Design: the five module types in a row, the client's home built from the knobs beside them, its explode, the road limits.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"factory","type":"factory","about":"02 Build: the factory line with its five stations, the gantry, the two-track chart, a module whose end wall comes apart.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"map","type":"map","about":"03 Move: the region as a paper map, the factory, four sites, the legal route and the shortcut with its low bridge, the convoy.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"site","type":"site","about":"04 Set: crane day on the site: the client's home set module by module, the truck, the crane, the sun by the hour, the wind.","at":{"x":0,"y":0,"z":0},"params":{}},
+  {"id":"village","type":"village","about":"05 Live: the neighbourhood of finished homes, the client's among them, by day or evening.","at":{"x":0,"y":0,"z":0},"params":{}}
+ ],
+ "clips": {
+  "$scenes": [
+   {"scene":"overview","at":0,"file":"clips/01-overview.jsonl"},
+   {"scene":"design","at":1.5,"file":"clips/02-design.jsonl"},
+   {"scene":"build","at":3,"file":"clips/03-build.jsonl"},
+   {"scene":"build-wall","at":4.5,"file":"clips/04-build-wall.jsonl"},
+   {"scene":"move","at":6,"file":"clips/05-move.jsonl"},
+   {"scene":"set","at":7.5,"file":"clips/06-set.jsonl"},
+   {"scene":"set-joint","at":9,"file":"clips/07-set-joint.jsonl"},
+   {"scene":"live","at":10.5,"file":"clips/08-live.jsonl"}
+  ]
+ }
+}

@@ -4,7 +4,7 @@
 // one figure, joined by a leader line); callouts on a model (a label, a line to the part, the part lit on hover); office
 // pins (a glass label over an amber pin); a case study's panel, its waypoints and the switcher between stories; the
 // guided tour's pill; the quote form, filled from what is on screen. Real HTML in the player's shadow root.
-import type { Dossier, Lesson, Pin, Step, Track } from './types.ts';
+import type { Dossier, Handle, Lesson, Pin, Step, Track } from './types.ts';
 
 export const ATLAS_CSS = `
 .atlas-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -244,6 +244,9 @@ export interface AtlasHandlers {
   /** The turntable to a preset angle (degrees). */
   orbit(deg: number): void;
   tour(cmd: 'pause' | 'resume' | 'stop'): void;
+  /** A knob turned by a handle on the picture (the drafting skin), and held while it is dragged. */
+  knob?(name: string, index: number): void;
+  drag?(name: string, on: boolean): void;
 }
 
 type Anchor = (on: string, name: string) => [number, number] | null;
@@ -255,6 +258,9 @@ export class Atlas {
   private readonly leads: SVGSVGElement;
   private spots: { id: string; pin: Pin; mark: HTMLButtonElement; card: HTMLDivElement; line: SVGPathElement; open: boolean }[] = [];
   private offices: { id: string; pin: Pin; el: HTMLButtonElement }[] = [];
+  /** The drafting skin's stations (numbered marks that open a stage) and handles (knobs drawn as dimension lines). */
+  private stations: { id: string; pin: Pin; el: HTMLButtonElement }[] = [];
+  private handles: { hd: Handle; el: HTMLDivElement; knob: HTMLButtonElement; hit: HTMLDivElement; labels: HTMLDivElement[]; title: HTMLDivElement | null; path: SVGPathElement; a?: [number, number]; b?: [number, number]; at?: number; dragging?: boolean }[] = [];
   private callouts: { c: NonNullable<Step['callouts']>[number]; label: HTMLDivElement; dot: HTMLDivElement; line: SVGPathElement; base?: [number, number] }[] = [];
   private drawer: HTMLElement | null = null;
   private step: Step | null = null;
@@ -271,7 +277,7 @@ export class Atlas {
   constructor(host: HTMLElement, private readonly view: HTMLElement, private readonly lesson: Lesson, private readonly on: AtlasHandlers, private readonly root: URL) {
     this.layer = h('div', { class: 'atlas-layer' });
     const [w0, ...wr] = (lesson.brand ?? lesson.title ?? '').split(' ');
-    this.loader = h('div', { class: 'loader', role: 'status', 'aria-live': 'polite' }, `<p class="lw">${esc(w0)}${wr.length ? ` <span>${esc(wr.join(' '))}</span>` : ''}</p><div class="lb"><span></span></div><p class="lt">Loading the live network…</p>`);
+    this.loader = h('div', { class: 'loader', role: 'status', 'aria-live': 'polite' }, `<p class="lw">${esc(w0)}${wr.length ? ` <span>${esc(wr.join(' '))}</span>` : ''}</p><div class="lb"><span></span></div><p class="lt">${esc(lesson.drafting?.loading ?? 'Loading the live network…')}</p>`);
     this.loadBar = this.loader.querySelector('.lb span')!;
     host.append(this.loader);
     this.loadNote = h('div', { class: 'loadnote', role: 'status', hidden: true }, '<i></i><span></span>');
@@ -285,7 +291,7 @@ export class Atlas {
   private src(p: string) { return new URL(p, this.root).href; }
 
   /** Pins this chrome draws itself (the UI's own pin layer leaves them out). */
-  static owns(pin: Pin | undefined) { return !!pin && (pin.look === 'spot' || pin.look === 'office'); }
+  static owns(pin: Pin | undefined) { return !!pin && (pin.look === 'spot' || pin.look === 'office' || pin.look === 'station'); }
 
   /**
    * The step's panels, for the UI to slide in (the drawer, a story's switcher and waypoints, a turntable's presets), and
@@ -300,7 +306,7 @@ export class Atlas {
     else { const d = this.dossierOf(step, knobs); if (d) { this.drawer = this.dossierEl(d, step, knobs); out.push(this.drawer); } else this.drawer = null; }
     // a way back to the map from a place with nothing else in its corner (a hub's diorama, an office)
     if (!tr && step.id !== (this.lesson.home ?? this.lesson.steps[0].id) && !(step.controls ?? []).length) {
-      const b = h('button', { class: 'backchip', type: 'button' }, '← Network map');
+      const b = h('button', { class: 'backchip', type: 'button' }, esc(this.lesson.drafting?.home ?? '← Network map'));
       b.onclick = () => this.on.open(this.lesson.home ?? this.lesson.steps[0].id);
       out.push(b);
     }
@@ -322,8 +328,10 @@ export class Atlas {
       const pin = this.lesson.pins?.[id];
       if (pin?.look === 'spot' && pin.spot) this.addSpot(id, pin);
       else if (pin?.look === 'office') this.addOffice(id, pin, step);
+      else if (pin?.look === 'station') this.addStation(id, pin, step);
     }
     for (const c of step.callouts ?? []) this.addCallout(c);
+    for (const hd of step.handles ?? []) this.addHandle(hd);
     return out;
   }
 
@@ -456,7 +464,9 @@ export class Atlas {
     this.spots.forEach(s => { s.mark.remove(); s.card.remove(); s.line.remove(); });
     this.offices.forEach(o => o.el.remove());
     this.callouts.forEach(c => { c.label.remove(); c.dot.remove(); c.line.remove(); });
-    this.spots = []; this.offices = []; this.callouts = [];
+    this.stations.forEach(o => o.el.remove());
+    this.handles.forEach(it => { it.el.remove(); it.path.remove(); if (it.dragging) this.on.drag?.(it.hd.knob, false); });
+    this.spots = []; this.offices = []; this.callouts = []; this.stations = []; this.handles = [];
     this.on.hover(null);
   }
 
@@ -487,6 +497,62 @@ export class Atlas {
     this.offices.push({ id, pin, el });
   }
 
+  /** A station: a numbered mark at a part's point that opens its stage ("02 Build", a line under it). */
+  private addStation(id: string, pin: Pin, step: Step) {
+    const m = /^(\d\d)\s+(.*)$/.exec(pin.text), here = !!pin.go && pin.go === step.id;
+    const el = h('button', { class: `station${here ? ' here' : ''}`, type: 'button', 'aria-label': pin.tip ? `${pin.text}: ${pin.tip}` : pin.text, ...(here && { 'aria-current': 'true' }) },
+      `${m ? `<b>${esc(m[1])}</b>` : ''}<span class="sn">${esc(m ? m[2] : pin.text)}</span>${pin.tip ? `<span class="st">${esc(pin.tip)}</span>` : ''}`);
+    el.onclick = e => { e.stopPropagation(); if (pin.go && !here) this.on.open(pin.go); };
+    el.style.display = 'none';
+    this.layer.append(el);
+    this.stations.push({ id, pin, el });
+  }
+
+  /** A handle: the knob as a dimension line on the picture, dragged along it, its stops clicked, its arrows keyed. */
+  private addHandle(hd: Handle) {
+    const k = this.lesson.knobs[hd.knob];
+    if (!k) return;
+    const n = k.stops.length, el = h('div', { class: 'handle' });
+    const title = hd.label ? h('div', { class: 'hd-t' }, esc(hd.label)) : null;
+    const knob = h('button', { class: 'hd-k', type: 'button', role: 'slider', 'aria-label': hd.label ?? k.label, 'aria-valuemin': '0', 'aria-valuemax': String(n - 1) });
+    const hit = h('div', { class: 'hd-hit', 'aria-hidden': 'true' });
+    const labels = k.stops.map((s, i) => {
+      const shown = !!s && (!hd.every || i % hd.every === 0 || i === n - 1), l = h('div', { class: 'hd-l' }, shown ? esc(s) : '');
+      l.hidden = !shown; l.onclick = e => { e.stopPropagation(); this.on.knob?.(hd.knob, i); };
+      return l;
+    });
+    const path = document.createElementNS(NS, 'path'); path.setAttribute('class', 'hd-track');
+    el.append(hit, ...labels, ...(title ? [title] : []), knob);
+    this.layer.append(el); this.leads.append(path);
+    const it: Atlas['handles'][number] = { hd, el, knob, hit, labels, title, path };
+    // the press, as a stop: the nearest along the line to where the pointer is
+    const stopAt = (e: PointerEvent) => {
+      if (!it.a || !it.b) return null;
+      const r = this.layer.getBoundingClientRect(), sx = this.layer.offsetWidth / (r.width || 1), sy = this.layer.offsetHeight / (r.height || 1);
+      const x = (e.clientX - r.left) * sx, y = (e.clientY - r.top) * sy, dx = it.b[0] - it.a[0], dy = it.b[1] - it.a[1];
+      const t = Math.max(0, Math.min(1, ((x - it.a[0]) * dx + (y - it.a[1]) * dy) / (dx * dx + dy * dy || 1)));
+      return Math.round(t * (n - 1));
+    };
+    const grab = (e: PointerEvent) => {
+      e.preventDefault(); e.stopPropagation();
+      const target = e.currentTarget as HTMLElement; target.setPointerCapture(e.pointerId);
+      it.dragging = true; el.classList.add('drag'); this.on.drag?.(hd.knob, true);
+      const go = (ev: PointerEvent) => { const i = stopAt(ev); if (i !== null && i !== (this.kn[hd.knob] ?? 0)) this.on.knob?.(hd.knob, i); };
+      go(e);
+      const up = () => { target.removeEventListener('pointermove', go); target.removeEventListener('pointerup', up); target.removeEventListener('pointercancel', up); it.dragging = false; el.classList.remove('drag'); this.on.drag?.(hd.knob, false); };
+      target.addEventListener('pointermove', go); target.addEventListener('pointerup', up); target.addEventListener('pointercancel', up);
+    };
+    knob.addEventListener('pointerdown', grab); hit.addEventListener('pointerdown', grab);
+    knob.addEventListener('keydown', e => {
+      const i = this.kn[hd.knob] ?? 0, d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+      const to = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : d ? Math.max(0, Math.min(n - 1, i + d)) : -1;
+      if (to < 0) return;
+      e.preventDefault(); e.stopPropagation(); if (to !== i) this.on.knob?.(hd.knob, to);
+    });
+    el.style.display = 'none'; path.setAttribute('visibility', 'hidden');
+    this.handles.push(it);
+  }
+
   private addCallout(c: NonNullable<Step['callouts']>[number]) {
     const label = h('div', { class: 'callout', tabindex: '0' }, esc(c.text));
     const dot = h('div', { class: `callout-dot${c.tone === 'cyan' ? ' cyan' : ''}` });
@@ -509,7 +575,8 @@ export class Atlas {
     const under = (p: [number, number]) => boxes.some(([l, t, r, b]) => p[0] > l && p[0] < r && p[1] > t && p[1] < b);
     const right = this.drawer?.isConnected && !narrow ? this.drawer.offsetLeft - 10 : w - 8;
     // (a callout's label stays below the panels at the top left: the chips' card)
-    const chips = this.view.querySelector<HTMLElement>('.chipcard'), top = chips?.isConnected ? chips.offsetTop + chips.offsetHeight + 10 : 70;
+    // (a chips' card at the top keeps the labels under it; one at the foot, as the drafting skin's, does not)
+    const chips = this.view.querySelector<HTMLElement>('.chipcard'), top = chips?.isConnected && chips.offsetTop < hh / 2 ? chips.offsetTop + chips.offsetHeight + 10 : 70;
     const inside = (p: [number, number] | null): p is [number, number] => !!p && p[0] > 4 && p[0] < w - 4 && p[1] > 4 && p[1] < hh - 4 && !under(p);
     for (const s of this.spots) {
       const p = flying ? null : anchor(s.pin.on, s.pin.anchor), shown = inside(p);
@@ -535,6 +602,34 @@ export class Atlas {
         if (tag) tag.style.transform = push ? `translateX(${push}px)` : '';
         o.el.classList.toggle('flip', p![0] - tw / 2 + push - 110 < 8);
       }
+    }
+    for (const st of this.stations) {
+      const p = flying ? null : anchor(st.pin.on, st.pin.anchor), shown = inside(p);
+      st.el.style.display = shown ? '' : 'none';
+      if (shown) { const [ox, oy] = st.pin.offset ?? [0, 0]; st.el.style.left = `${p![0] + ox}px`; st.el.style.top = `${p![1] + oy}px`; }
+    }
+    for (const it of this.handles) {
+      const k = this.lesson.knobs[it.hd.knob], n = k.stops.length;
+      const A = flying ? null : anchor(it.hd.on, it.hd.from), B = flying ? null : anchor(it.hd.on, it.hd.to), shown = !!A && !!B;
+      it.el.style.display = shown ? '' : 'none'; it.path.setAttribute('visibility', shown ? 'visible' : 'hidden');
+      if (!shown) continue;
+      it.a = A!; it.b = B!;
+      const dx = B![0] - A![0], dy = B![1] - A![1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, side = it.hd.side ?? 1, nx = -uy * side, ny = ux * side;
+      const P = (i: number): [number, number] => [A![0] + dx * i / Math.max(1, n - 1), A![1] + dy * i / Math.max(1, n - 1)];
+      // the line, a tick at every stop (longer where a stop is named), short end bars as a dimension line has
+      let d = `M${A![0].toFixed(1)} ${A![1].toFixed(1)} L${B![0].toFixed(1)} ${B![1].toFixed(1)}`;
+      for (let i = 0; i < n; i++) { const [x, y] = P(i), t = it.labels[i].hidden ? 4 : 8; d += ` M${(x - nx * t).toFixed(1)} ${(y - ny * t).toFixed(1)} L${(x + nx * t).toFixed(1)} ${(y + ny * t).toFixed(1)}`; }
+      it.path.setAttribute('d', d);
+      it.labels.forEach((l, i) => { if (l.hidden) return; const [x, y] = P(i); l.style.left = `${x + nx * 20}px`; l.style.top = `${y + ny * 20}px`; l.classList.toggle('sel', i === (this.kn[it.hd.knob] ?? 0)); l.dataset.side = Math.abs(nx) > .5 ? (nx > 0 ? 'right' : 'left') : (ny > 0 ? 'below' : 'above'); });
+      // the handle: where the part says the thing is now (on the line), else at the knob's stop
+      const v = this.kn[it.hd.knob] ?? 0, now = it.hd.now && !it.dragging ? anchor(it.hd.on, it.hd.now) : null;
+      let hx = P(v)[0], hy = P(v)[1];
+      if (now) { const t = Math.max(0, Math.min(1, ((now[0] - A![0]) * dx + (now[1] - A![1]) * dy) / (L * L))); hx = A![0] + dx * t; hy = A![1] + dy * t; }
+      it.knob.style.left = `${hx}px`; it.knob.style.top = `${hy}px`;
+      it.knob.setAttribute('aria-valuenow', String(v)); it.knob.setAttribute('aria-valuetext', k.notes?.[v] ?? k.stops[v] ?? '');
+      // the line's own hit strip, as long as it and turned along it
+      Object.assign(it.hit.style, { left: `${A![0]}px`, top: `${A![1]}px`, width: `${L}px`, transform: `rotate(${Math.atan2(dy, dx)}rad)` });
+      if (it.title) { it.title.style.left = `${A![0] - ux * 22}px`; it.title.style.top = `${A![1] - uy * 22}px`; it.title.dataset.side = Math.abs(ux) > .5 ? (ux > 0 ? 'left' : 'right') : (uy > 0 ? 'above' : 'below'); }
     }
     const placed: [number, number, number, number][] = [];
     for (const c of this.callouts) {
@@ -599,11 +694,12 @@ export class Atlas {
     const el = this.quoteEl = h('form', { class: 'quote-form', 'aria-label': kind === 'spec' ? 'Spec sheet' : q.title, novalidate: true });
     const chips = Object.entries(ctx).filter(([k]) => k !== 'desk' && k !== 'origin' && k !== 'destination').map(([k, v]) => `<span>${esc(k[0].toUpperCase() + k.slice(1))}: ${esc(v)}</span>`).join('');
     const field = (name: string, label: string, type = 'text', value = '', req = true) => `<label>${esc(label)}<input name="${name}" type="${type}" value="${esc(value)}"${req ? ' required' : ''} autocomplete="${type === 'email' ? 'email' : name === 'name' ? 'name' : name === 'company' ? 'organization' : 'off'}"><span class="err"></span></label>`;
-    const cargo = q.cargo.map(c => `<option${c === ctx.cargo ? ' selected' : ''}>${esc(c)}</option>`).join('');
+    const lab = (k: string, d: string) => q.labels?.[k] ?? d, sel = q.labels?.cargoKey ?? 'cargo';
+    const cargo = q.cargo.map(c => `<option${c === ctx[sel] || (!!ctx[sel] && ctx[sel].includes(c)) ? ' selected' : ''}>${esc(c)}</option>`).join('');
     const vols = (q.volumes ?? ['1–5 / week', '6–20 / week', '21–50 / week', '50+ / week']).map(v => `<option>${esc(v)}</option>`).join('');
     el.innerHTML = kind === 'spec'
       ? `<button type="button" class="x" aria-label="Close">×</button><h3>Download the spec sheet</h3><p class="intro">${esc(ctx.hub ?? 'The facility')}'s spec sheet (PDF): floor plan, dock schedule, certifications.</p>${chips ? `<div class="ctx">${chips}</div>` : ''}${field('name', 'Name')}${field('email', 'Work email', 'email')}${field('company', 'Company')}<button class="send" type="submit">Email me the spec sheet</button><p class="fine">The PDF arrives in a minute. No newsletters.</p>`
-      : `<button type="button" class="x" aria-label="Close">×</button><h3>${esc(q.title)}</h3><p class="intro">${esc(q.intro ?? '')} It goes straight to our <b>${esc(desk.name)}</b>.</p>${chips ? `<div class="ctx">${chips}</div>` : ''}<div class="two">${field('name', 'Name')}${field('company', 'Company')}</div>${field('email', 'Work email', 'email')}<div class="two">${field('origin', 'Origin', 'text', ctx.origin ?? ctx.hub ?? '')}${field('destination', 'Destination', 'text', ctx.destination ?? '')}</div><div class="two wide1"><label>Cargo<select name="cargo">${cargo}</select></label><label>Volume<select name="volume">${vols}</select></label></div><label>Notes<textarea name="notes"></textarea></label><button class="send" type="submit">Send to the ${esc(desk.name)}</button><p class="fine">No obligation, no newsletters.</p>`;
+      : `<button type="button" class="x" aria-label="Close">×</button><h3>${esc(q.title)}</h3><p class="intro">${esc(q.intro ?? '')} It goes straight to our <b>${esc(desk.name)}</b>.</p>${chips ? `<div class="ctx">${chips}</div>` : ''}<div class="two">${field('name', 'Name')}${lab('company', 'Company') ? field('company', lab('company', 'Company')) : ''}</div>${field('email', lab('email', 'Work email'), 'email')}<div class="two">${lab('origin', 'Origin') ? field('origin', lab('origin', 'Origin'), 'text', ctx.origin ?? ctx.hub ?? '') : ''}${lab('destination', 'Destination') ? field('destination', lab('destination', 'Destination'), 'text', ctx.destination ?? '') : ''}</div><div class="two wide1"><label>${esc(lab('cargo', 'Cargo'))}<select name="cargo">${cargo}</select></label><label>${esc(lab('volume', 'Volume'))}<select name="volume">${vols}</select></label></div><label>Notes<textarea name="notes"></textarea></label><button class="send" type="submit">${esc(lab('send', 'Send to the') + ' ' + desk.name)}</button><p class="fine">No obligation, no newsletters.</p>`;
     el.querySelector<HTMLButtonElement>('.x')!.onclick = () => this.closeQuote();
     el.addEventListener('pointerdown', e => e.stopPropagation());
     el.addEventListener('submit', e => {
@@ -611,13 +707,13 @@ export class Atlas {
       const bad = [...el.querySelectorAll<HTMLInputElement>('input[required]')].filter(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
       el.querySelectorAll('.bad').forEach(i => i.classList.remove('bad'));
       el.querySelectorAll('.err').forEach(e => { e.textContent = ''; });
-      const say: Record<string, string> = { name: 'Enter your name', company: 'Enter your company', email: 'Enter a work email, as name@company.com', origin: 'From where?', destination: 'To where?' };
+      const say: Record<string, string> = { name: 'Enter your name', company: 'Enter your company', email: 'Enter an email, as name@example.com', origin: q.labels?.originAsk ?? 'From where?', destination: 'To where?' };
       if (bad.length) { bad.forEach(i => { i.classList.add('bad'); const e = i.nextElementSibling; if (e?.classList.contains('err')) e.textContent = i.value.trim() && i.type === 'email' ? 'That email looks incomplete' : say[i.name] ?? 'Needed'; }); bad[0].focus(); return; }
       const data = Object.fromEntries(new FormData(el as HTMLFormElement).entries()) as Record<string, string>;
       // the lead, as a CRM would get it: the form, the context it was opened from, the desk it routes to
       this.on.cta(kind === 'spec' ? 'spec-sheet' : 'lead', { ...ctx, ...data, desk: desk.name, kind });
       el.classList.add('sent');
-      el.innerHTML = `<button type="button" class="x" aria-label="Close">×</button><div class="done"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#D1FAE5"/><path d="M13 22.5l6 6 12-13" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${kind === 'spec' ? 'On its way' : `Sent to the ${esc(desk.name)}`}</b><p>${kind === 'spec' ? `The spec sheet goes to ${esc(data.email)}.` : `A lane specialist replies within one business day, with this view attached.`}</p></div>`;
+      el.innerHTML = `<button type="button" class="x" aria-label="Close">×</button><div class="done"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#D1FAE5"/><path d="M13 22.5l6 6 12-13" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${kind === 'spec' ? 'On its way' : `Sent to the ${esc(desk.name)}`}</b><p>${kind === 'spec' ? `The spec sheet goes to ${esc(data.email)}.` : esc(q.labels?.reply ?? 'A lane specialist replies within one business day, with this view attached.')}</p></div>`;
       el.querySelector<HTMLButtonElement>('.x')!.onclick = () => this.closeQuote();
     });
     this.view.append(el);

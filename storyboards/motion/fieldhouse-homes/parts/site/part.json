@@ -1,0 +1,18 @@
+{
+ "$name": "site",
+ "about": "04 Set: crane day on the site: the client's home set module by module, the truck, the crane, the sun by the hour, the wind.",
+ "size": [7000,5000],
+ "params": {},
+ "channels": {
+  "preset": {"kind":"progress","default":0.6666666666666666,"about":"The home"},
+  "clad": {"kind":"progress","default":0,"about":"The cladding"},
+  "roof": {"kind":"progress","default":0,"about":"The roof"},
+  "hour": {"kind":"progress","default":0.611,"about":"The hour, 07:00 → 16:00"},
+  "auto": {"kind":"progress","default":0,"about":"The day playing itself (≥ 1)"},
+  "wind": {"kind":"progress","default":0,"about":"Wind, 0 → 40 mph"},
+  "gap": {"kind":"progress","default":0,"about":"The joint opened"},
+  "hl": {"kind":"progress","default":0,"about":"A hovered label's piece"}
+ },
+ "code": {"file":"parts/site/site.js"},
+ "made": {"by":"hand","at":1795887017799}
+}

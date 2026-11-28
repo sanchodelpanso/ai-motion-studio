@@ -32,7 +32,7 @@ PAL = {
     "linen": "#e6dfd2", "sand": "#d5cbb9", "white": "#f4f1ea", "birch": "#d9c3a0", "oak": "#b99670", "walnut": "#8a6a4c",
     "charcoal": "#4a4744", "steel": "#9b9a96", "concrete": "#c9c6bf", "sage": "#a3ad94", "foliage": "#93a07c",
     "glass": "#d4dcdc", "terra": "#a5503a", "lamp": "#f3e3c2", "rubber": "#2f2d2b", "black": "#2f2e2c", "cream": "#efe9dc",
-    "cab": "#f6f4ef", "chassis": "#8a867f", "tank": "#d9d6cf", "tyre": "#66625c", "rim": "#e6e3dc", "trailer": "#b3afa7", "deck": "#dccaa9", "tint": "#9aa6a8", "board": "#f0ebe0", "beacon": "#e0a34a",
+    "cab": "#f6f4ef", "chassis": "#8a867f", "mast": "#eeebe5", "jib": "#eeebe5", "cable": "#5d5a56", "tank": "#d9d6cf", "tyre": "#66625c", "rim": "#e6e3dc", "trailer": "#b3afa7", "deck": "#dccaa9", "tint": "#9aa6a8", "board": "#f0ebe0", "beacon": "#e0a34a",
 }
 
 
@@ -408,31 +408,41 @@ def lattice(o, p0, p1, w, n, r_leg, r_web, material, up=(0, 0, 1)):
 
 
 def crane():
-    """A tower crane, 19 m to the jib: ballast base, lattice mast, slewing cab, jib and counter-jib with their ties,
-    the trolley and hook block on its cables (the hook hangs 9 m out, 7 m below the jib)."""
+    """A tower crane in the parts the page moves, 19 m to the jib: crane_mast (ballast base and lattice mast, standing on
+    the ground at its axis); crane_slew (the slewing ring, cab, tower top, jib along +x and counter-jib, counterweights
+    and ties, about the mast's axis at 17.5 m); crane_trolley (on the jib's underside, at its own origin); crane_hook
+    (the hook block and hook, its top at its origin). The page swings the top, runs the trolley, hoists the hook and
+    draws the cables between them."""
     o = []
     for x, y in ((-1.6, -1.6), (1.6, -1.6), (1.6, 1.6), (-1.6, 1.6)):
         o.append(box((1.5, 1.5, 0.5), (x, y, 0), "concrete", 0.03))
     for a, b in (((-2.2, -2.2, 0.55), (2.2, 2.2, 0.55)), ((-2.2, 2.2, 0.55), (2.2, -2.2, 0.55))):
         o.append(bar(a, b, 0.11, "steel", seg=4))
-    lattice(o, (0, 0, 0.5), (0, 0, 17.5), 1.5, 12, 0.05, 0.022, "steel")
+    lattice(o, (0, 0, 0.5), (0, 0, 17.5), 1.5, 12, 0.05, 0.022, "mast")
+    piece("crane_mast", o)
+    o = []
     o.append(cyl(1.15, 0.5, (0, 0, 17.5), "charcoal", seg=24))                                   # the slewing ring
     o.append(box((1.3, 1.5, 1.7), (1.0, -0.2, 18.0), "white", 0.04))                             # the cab
     o.append(box((0.03, 1.2, 0.9), (1.66, -0.2, 18.6), "glass", 0.004))
-    lattice(o, (0, 0, 18.3), (0, 0, 23.5), 1.0, 4, 0.045, 0.02, "steel")                          # the tower top
-    lattice(o, (0.5, 0, 18.6), (17.0, 0, 18.6), 1.0, 14, 0.04, 0.018, "steel", up=(0, 1, 0))     # the jib
-    lattice(o, (-0.5, 0, 18.6), (-6.5, 0, 18.6), 1.0, 5, 0.04, 0.018, "steel", up=(0, 1, 0))     # the counter-jib
+    lattice(o, (0, 0, 18.3), (0, 0, 23.5), 1.0, 4, 0.045, 0.02, "jib")                           # the tower top
+    lattice(o, (0.5, 0, 18.6), (17.0, 0, 18.6), 1.0, 14, 0.04, 0.018, "jib", up=(0, 1, 0))        # the jib
+    lattice(o, (-0.5, 0, 18.6), (-6.5, 0, 18.6), 1.0, 5, 0.04, 0.018, "jib", up=(0, 1, 0))        # the counter-jib
     for x in (-5.9, -4.9):
         o.append(box((0.8, 1.3, 1.5), (x, 0, 17.0), "concrete", 0.03))                           # the counterweights
     for p in ((16.5, 0, 19.1), (9.0, 0, 19.1), (-6.2, 0, 19.1)):
-        o.append(bar((0, 0, 23.5), p, 0.025, "charcoal", seg=5))                                 # the ties
-    o.append(box((1.0, 1.1, 0.3), (9.0, 0, 17.8), "charcoal", 0.02))                             # the trolley
-    for dy in (-0.3, 0.3):
-        o.append(bar((9.0, dy, 17.8), (9.0, dy, 11.6), 0.012, "charcoal", seg=5))
-    o.append(box((0.5, 0.8, 0.6), (9.0, 0, 11.0), "terra", 0.04))                                # the hook block
-    o += [bar((9.0, 0, 11.0), (9.0, 0, 10.5), 0.04, "charcoal"), bar((9.0, 0, 10.5), (9.2, 0, 10.35), 0.04, "charcoal"),
-          bar((9.2, 0, 10.35), (9.15, 0, 10.6), 0.04, "charcoal")]
-    return piece("crane", o)
+        o.append(bar((0, 0, 23.5), p, 0.025, "cable", seg=5))                                    # the ties
+    piece("crane_slew", o)
+    o = [box((1.0, 1.1, 0.3), (0, 0, -0.3), "charcoal", 0.02)]
+    for dx in (-0.35, 0.35):
+        o.append(cyl(0.09, 1.15, (dx, 0, -0.05), "steel", axis="y", seg=12))                     # its wheels on the chords
+    o.append(cyl(0.16, 0.9, (0, 0, -0.42), "steel", axis="y", seg=16))                           # the rope sheave
+    piece("crane_trolley", o)
+    o = [box((0.5, 0.8, 0.6), (0, 0, -0.6), "terra", 0.04)]                                      # the hook block
+    for dy in (-0.22, 0.22):
+        o.append(cyl(0.17, 0.08, (0, dy, -0.2), "steel", axis="y", seg=18))                      # its sheaves
+    o += [bar((0, 0, -0.6), (0, 0, -1.1), 0.04, "charcoal"), bar((0, 0, -1.1), (0.2, 0, -1.25), 0.04, "charcoal"),
+          bar((0.2, 0, -1.25), (0.15, 0, -1.0), 0.04, "charcoal")]
+    piece("crane_hook", o)
 
 
 def wheel(o, x, y, r=0.5, w=0.3):

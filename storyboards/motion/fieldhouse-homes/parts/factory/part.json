@@ -1,0 +1,14 @@
+{
+ "$name": "factory",
+ "about": "02 Build: the factory line with its five stations, the gantry, the two-track chart, a module whose end wall comes apart.",
+ "size": [7000,5000],
+ "params": {},
+ "channels": {
+  "week": {"kind":"progress","default":0,"about":"The week, the order to the keys"},
+  "layers": {"kind":"progress","default":0,"about":"The close-up wall: whole → apart"},
+  "hl": {"kind":"progress","default":0,"about":"A hovered label's piece"},
+  "clock": {"kind":"progress","default":0,"about":"Ambient time"}
+ },
+ "code": {"file":"parts/factory/factory.js"},
+ "made": {"by":"hand","at":1795887017799}
+}

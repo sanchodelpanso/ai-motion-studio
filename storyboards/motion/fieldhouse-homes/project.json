@@ -2,7 +2,16 @@
  "$format": 2,
  "version": 1,
  "look": {"library":"drafting","version":"v1","dim":"3d"},
- "components": {"$files":"parts/*/part.json","order":["house"]},
- "sequences": {"$files":"takes/*/take.json","order":["house@lesson"]},
- "play": {"home":"house@lesson","modules":"house@lesson","wall":"house@lesson"}
+ "components": {"$files":"parts/*/part.json","order":["sheet","studio","factory","map","site","village"]},
+ "sequences": {"$files":"takes/*/take.json","order":["sheet@lesson"]},
+ "play": {
+  "overview": "sheet@lesson",
+  "design": "sheet@lesson",
+  "build": "sheet@lesson",
+  "build-wall": "sheet@lesson",
+  "move": "sheet@lesson",
+  "set": "sheet@lesson",
+  "set-joint": "sheet@lesson",
+  "live": "sheet@lesson"
+ }
 }

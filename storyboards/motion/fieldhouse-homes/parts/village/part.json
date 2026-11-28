@@ -1,0 +1,16 @@
+{
+ "$name": "village",
+ "about": "05 Live: the neighbourhood of finished homes, the client's among them, by day or evening.",
+ "size": [7000,5000],
+ "params": {},
+ "channels": {
+  "preset": {"kind":"progress","default":0.6666666666666666,"about":"The home"},
+  "clad": {"kind":"progress","default":0,"about":"The cladding"},
+  "roof": {"kind":"progress","default":0,"about":"The roof"},
+  "dusk": {"kind":"progress","default":0,"about":"Day → evening"},
+  "hl": {"kind":"progress","default":0,"about":"A hovered label's piece"},
+  "clock": {"kind":"progress","default":0,"about":"Ambient time"}
+ },
+ "code": {"file":"parts/village/village.js"},
+ "made": {"by":"hand","at":1795887017799}
+}

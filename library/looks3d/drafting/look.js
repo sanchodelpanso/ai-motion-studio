@@ -456,8 +456,20 @@ function __inkPrepass(renderer, scene, camera, w, h) {
   renderer.shadowMap.autoUpdate = sh; scene.background = bg; scene.overrideMaterial = ov; renderer.setClearColor(cc, ca);
   for (const o of __hidden) o.visible = true;
 }
+// what shows only at some scales (a room's furniture close up, a sheet's headings far out): o visible while the view
+// is at most max (and at least min) cm tall
+const __lod = [];
+function lod(o, max, min) { __lod.push([o, max ?? Infinity, min ?? 0]); return o; }
+// the evening (TUNE.dusk 0 → 1): the sun low and warm and weaker, the sky's light down, the paper a shade darker
+const __dusk = { key: new THREE.Color('#ffb070'), paper: new THREE.Color('#d6d0c4'), day: new THREE.Color() };
 function render(renderer, scene, camera) {
+  const oh = camera.isOrthographicCamera ? (camera.top - camera.bottom) / (camera.zoom || 1) : 0;
+  for (const L of __lod) { const v = oh <= L[1] && oh >= L[2]; if (L[0].visible !== v) L[0].visible = v; }
   __fit(camera);
+  const dk = Math.max(0, Math.min(1, TUNE.dusk || 0));
+  __S.key.intensity = TUNE.key * (1 - .7 * dk); __S.key.color.set(TUNE.keyColor).lerp(__dusk.key, dk * .85);
+  __S.hemi.intensity = TUNE.hemi * (1 - .52 * dk); __S.fill.intensity = TUNE.fill * (1 - .6 * dk);
+  if (dk || __S.dusk) { __dusk.day.set(P.paper).lerp(__dusk.paper, dk); __S.floor.material.color.copy(__dusk.day); if (scene.background && scene.background.isColor) scene.background.copy(__dusk.day); __S.dusk = dk > 0; }
   scene.environmentIntensity = TUNE.env; renderer.toneMappingExposure = TUNE.exposure;
   const size = renderer.getDrawingBufferSize(new THREE.Vector2()), W = size.x, H = size.y;
   if (!__S.comp || __S.size[0] !== W || __S.size[1] !== H) {
@@ -593,6 +605,7 @@ function contours(w, d, o) {
     // the pads cut out of the lines, and a soft fade at the edges into the paper
     c.globalCompositeOperation = 'destination-out';
     for (const [x, z, pw, pd] of o.holes ?? []) c.fillRect(w / 2 + x - pw / 2, d / 2 + z - pd / 2, pw, pd);
+    for (const poly of o.polys ?? []) { c.beginPath(); poly.forEach(([x, z], i) => i ? c.lineTo(w / 2 + x, d / 2 + z) : c.moveTo(w / 2 + x, d / 2 + z)); c.closePath(); c.fill(); }
     const fade = Math.min(w, d) * .22;
     for (const [x0, y0, x1, y1, rx, ry, rw, rh] of [[0, 0, fade, 0, 0, 0, fade, d], [w, 0, w - fade, 0, w - fade, 0, fade, d], [0, 0, 0, fade, 0, 0, w, fade], [0, d, 0, d - fade, 0, d - fade, w, fade]]) {
       const gr = c.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(rx, ry, rw, rh);
