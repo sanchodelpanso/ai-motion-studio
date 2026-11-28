@@ -7,7 +7,7 @@
 // utilities → insulation → cladding, its roof up), hl (the hovered label's piece: 1 cladding, 2 insulation, 3 utilities,
 // 4 frame, 5 roof, 6 living, 7 kitchen, 8 bedroom).
 // Anchors: cladding, insulation, utilities, frame, roof, living, kitchen, bedroom, porch, pad, dim-len, dim-h.
-const D = /*D*/{"pad":[1800,1600],"modules":[{"id":"living","at":[0,30,210],"size":[1200,300,420],"clad":"birch","front":"glass","back":"none","left":"door","right":"window","room":"living"},{"id":"kitchen","at":[0,30,-210],"size":[1200,300,420],"clad":"charcoal","front":"none","back":"window","left":"window","right":"solid","room":"kitchen"},{"id":"bedroom","at":[170,330,0],"size":[1080,300,420],"clad":"sage","front":"glass","back":"window","left":"solid","right":"layers","room":"bedroom"}],"porch":{"at":[-330,0,520],"size":[480,180]}}/*/D*/;
+const D = /*D*/{"pad":[1800,1600],"modules":[{"id":"living","at":[0,30,210],"size":[1200,300,420],"clad":"birch","front":"glass","back":"none","left":"door","right":"window","room":"living"},{"id":"kitchen","at":[0,30,-210],"size":[1200,300,420],"clad":"charcoal","front":"none","back":"window","left":"window","right":"solid","room":"kitchen"},{"id":"bedroom","at":[170,330,0],"size":[1080,300,420],"clad":"sage","front":"frame","back":"window","left":"frame","right":"layers","room":"bedroom"}],"porch":{"at":[-330,0,520],"size":[480,180]}}/*/D*/;
 const T = 16; // a wall's thickness
 const B = 30; // the plinth the ground modules stand on
 const ASSETS = '/scenes/assets/fieldhouse-homes/';
@@ -26,7 +26,7 @@ function build(p) {
   // the plinth: a recessed concrete base under each ground module, its shadow line under the floor
   for (const m of D.modules.filter(m => m.at[1] < 100)) { const [L, , W] = m.size, pl = texBox(L - 40, B, W - 40, 'concrete'); pl.position.set(m.at[0], 0, m.at[2]); g.add(pl); (m.id === 'kitchen' ? S.mods.kitchen : S.mods.living).userData.plinth = pl; }
   // a warm light inside each module, as daylight bounced off birch (no shadows)
-  for (const id of ['living', 'kitchen', 'bedroom']) { const l = new THREE.PointLight('#ffe2b8', .9, 900, 1.2); l.position.set(0, 220, 0); S.mods[id].add(l); }
+  for (const id of ['living', 'kitchen', 'bedroom']) { const l = new THREE.PointLight('#fff0d8', 2.2, 1100, 1); l.position.set(0, 220, 0); S.mods[id].add(l); }
   // ---- the porch: a birch deck and two steps in front of the living module
   const porch = new THREE.Group(), [px, , pz] = D.porch.at, [plw, pld] = D.porch.size;
   for (let i = 0; i < 9; i++) { const b = texBox(plw, 6, pld / 9 - 2, 'plank'); b.position.set(0, 48, -pld / 2 + (i + .5) * pld / 9); porch.add(b); }
@@ -39,7 +39,7 @@ function build(p) {
   // ---- figures and trees round the pad
   const f1 = figure({ turn: -.6, h: 175 }); f1.position.set(-680, 0, 760); g.add(f1);
   const f2 = figure({ turn: 2.2, pose: "walk", h: 175 }); f2.position.set(450, 0, 650); g.add(f2);
-  for (const [x, z, h, kind, seed] of [[-3300, 200, 620, 'round', 5], [-3300, 1500, 540, 'bare', 3], [1500, -1500, 760, 'round', 4], [200, -1900, 640, 'round', 11], [2400, 200, 480, 'bare', 8], [600, 2300, 560, 'round', 12], [-900, 2900, 500, 'round', 14]]) {
+  for (const [x, z, h, kind, seed] of [[70, -2150, 700, 'round', 2], [1370, -1660, 620, 'round', 5], [-3000, 150, 640, 'round', 3], [-2500, 1900, 520, 'bare', 4], [2250, 420, 480, 'bare', 8], [-650, 3050, 560, 'round', 12], [2500, -700, 540, 'round', 7]]) {
     const t = inkTree({ h, kind, seed }); t.position.set(x, 0, z); g.add(t);
   }
   // ---- the drafting marks: a dimension along the front, one up the side, a dashed approach path with its arrow
@@ -58,15 +58,15 @@ function build(p) {
   // ---- the kit (showcases/homes/blender/kit.py): the furniture, the crane, the truck
   S.kit = {};
   MODELS.track(new Promise(done => { const model = MODELS.load(ASSETS + 'models/kit.glb', m => {
-    m.traverse(o => { if (o.isMesh) { o.material = kitMat(o.material?.name); o.castShadow = true; o.receiveShadow = true; if (o.material.transparent) { o.castShadow = false; o.userData.noAO = true; } } });
+    m.traverse(o => { if (o.isMesh) { o.userData.kitName = o.material?.name; o.material = kitMat(o.material?.name); o.castShadow = true; o.receiveShadow = true; if (o.material.transparent) { o.castShadow = false; o.userData.noAO = true; } } });
     for (const c of [...m.children]) { S.kit[c.name] = c; c.visible = false; }
     furnish(S);
     // the planter on the porch
     const pl = kitPiece(S, 'planter'); if (pl) { pl.position.set(px + plw / 2 - 60, 54, pz + 40); g.add(pl); }
     // the tower crane on its own gravel, behind and to the left; a roof cassette on its hook
-    const cr = kitPiece(S, 'crane'); if (cr) { cr.position.set(...CRANE.at); cr.rotation.y = CRANE.turn; cr.scale.multiplyScalar(CRANE.s); g.add(cr); }
+    const cr = kitPiece(S, 'crane'); if (cr) { ghost(cr, false); cr.position.set(...CRANE.at); cr.rotation.y = CRANE.turn; cr.scale.multiplyScalar(CRANE.s); g.add(cr); }
     // the truck on the approach, a wrapped module on its low bed
-    const tr = kitPiece(S, 'truck'); if (tr) { const rig = new THREE.Group(); rig.add(tr); const load = moduleOf({ id: 'load', size: [1080, 300, 420], clad: 'sage', front: 'window', back: 'solid', left: 'solid', right: 'solid' }, { hlMats: {}, layers: {} }); load.position.set(-100, 94, 0); rig.add(load);
+    const tr = kitPiece(S, 'truck'); if (tr) { ghost(tr, true); const rig = new THREE.Group(); rig.add(tr); const load = moduleOf({ id: 'load', size: [1080, 300, 420], clad: 'sage', front: 'window', back: 'solid', left: 'solid', right: 'solid' }, { hlMats: {}, layers: {} }); load.position.set(-100, 94, 0); rig.add(load);
       for (const x of [-520, -100, 320]) { const strap = box(6, 332, 436, P.terra); strap.position.set(x, 92, 0); strap.userData.noInk = false; rig.add(strap); }
       rig.position.set(...TRUCK.at); rig.rotation.y = TRUCK.turn; g.add(rig); }
     done();
@@ -74,8 +74,8 @@ function build(p) {
   g.add(stipple(760, 760, { y: .4, dots: 520, seed: 9 }).translateX(CRANE.at[0]).translateZ(CRANE.at[2]));
   // the cassette on the hook: where the jib's trolley hangs (9 m out along the jib), its four slings
   { const hx = CRANE.at[0] + Math.cos(CRANE.turn) * 900 * CRANE.s, hz = CRANE.at[2] - Math.sin(CRANE.turn) * 900 * CRANE.s, hy = 1035 * CRANE.s;
-    const cas = new THREE.Group(), rim = box(608, 26, 428, P.charcoal), deck = texBox(578, 2, 398, 'membrane'); deck.position.y = 26; cas.add(rim, deck); cas.position.set(hx, hy - 330, hz); cas.rotation.y = .5; g.add(cas);
-    const sl = []; for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const c = Math.cos(.5), sn = Math.sin(.5), lx = sx * 290, lz = sz * 200; sl.push([hx, hy, hz], [hx + lx * c + lz * sn, hy - 302, hz - lx * sn + lz * c]); }
+    const cas = new THREE.Group(), rim = box(608, 26, 428, P.charcoal), deck = texBox(578, 2, 398, 'membrane'); deck.position.y = 26; cas.add(rim, deck); cas.position.set(hx, hy - 210, hz); cas.rotation.y = .5; g.add(cas);
+    const sl = []; for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const c = Math.cos(.5), sn = Math.sin(.5), lx = sx * 290, lz = sz * 200; sl.push([hx, hy, hz], [hx + lx * c + lz * sn, hy - 182, hz - lx * sn + lz * c]); }
     g.add(solidLines(sl, { col: P.line, w: 1.1, opacity: .9 }));
     g.add(dotted([[hx - 304, 2, hz], [hx + 304, 2, hz], [hx, 2, hz - 214], [hx, 2, hz + 214]], { col: P.line, w: 1, dash: 10, gap: 10, opacity: .5 })); }
   // the dotted lines of the explodes, rewritten as they move
@@ -88,7 +88,7 @@ const TEX = {};
 function tex(kind) {
   if (TEX[kind]) return TEX[kind];
   const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N; const c = cv.getContext('2d'), r = rng(kind.length * 97 + 3);
-  const base = { birch: '#dcc6a2', plank: '#d2b48a', membrane: '#cfccc5', concrete: '#c8c5be', plaster: '#f1ede5', floor: '#dcc29a', sage: '#a4ae95', charcoal: '#4b4845' }[kind];
+  const base = { birch: '#e8d8bc', plank: '#dcc4a0', membrane: '#cfccc5', concrete: '#c8c5be', plaster: '#f1ede5', floor: '#e6d2b0', sage: '#a4ae95', charcoal: '#4b4845' }[kind];
   c.fillStyle = base; c.fillRect(0, 0, N, N);
   const grain = (a, n, len) => { for (let i = 0; i < n; i++) { c.strokeStyle = `rgba(120,85,45,${a * (.4 + r() * .6)})`; c.lineWidth = .6 + r() * 1.2; const x = r() * N, y = r() * N; c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + len * .3, y + (r() - .5) * 6, x + len * .7, y + (r() - .5) * 6, x + len, y + (r() - .5) * 4); c.stroke(); } };
   const speck = (n, dark, light) => { for (let i = 0; i < n; i++) { c.fillStyle = r() < .5 ? dark : light; const q = .8 + r() * 1.6; c.fillRect(r() * N, r() * N, q, q); } };
@@ -142,10 +142,10 @@ function moduleOf(m, S) {
   }
   // the roof cassette: a concrete-grey top inside a charcoal rim
   const roof = new THREE.Group(); roof.name = `${m.id}-roof`;
-  const rim = box(L + 8, 26, W + 8, P.charcoal); roof.add(rim);
-  const deck = texBox(L - 30, 2, W - 30, 'membrane'); deck.position.y = 26; roof.add(deck);
-  if (m.id === 'bedroom') { const sk = box(120, 14, 90, P.charcoal); sk.position.set(-L * .2, 26, 0); roof.add(sk); const gl = new THREE.Mesh(new THREE.BoxGeometry(104, 2, 74).translate(0, 1, 0), mat('#c9d4d4')); gl.position.set(-L * .2, 40, 0); roof.add(gl); }
-  const vent = rod([L * .3, 26, -W * .25], [L * .3, 56, -W * .25], 5, P.charcoal); roof.add(vent);
+  const rim = box(L + 8, 20, W + 8, P.charcoal); roof.add(rim);
+  const deck = texBox(L - 22, 2, W - 22, 'membrane'); deck.position.y = 20; roof.add(deck);
+  if (m.id === 'bedroom') { const sk = box(120, 14, 90, P.charcoal); sk.position.set(-L * .2, 20, 0); roof.add(sk); const gl = new THREE.Mesh(new THREE.BoxGeometry(104, 2, 74).translate(0, 1, 0), mat('#c9d4d4')); gl.position.set(-L * .2, 34, 0); roof.add(gl); }
+  const vent = rod([L * .3, 20, -W * .25], [L * .3, 50, -W * .25], 5, P.charcoal); roof.add(vent);
   roof.position.y = H; o.add(roof); o.userData.roof = roof;
   if (m.id === 'bedroom') S.hlMats.roof = [rim.material = mat(P.charcoal, { own: true })];
   // a downpipe down the back corner
@@ -159,6 +159,7 @@ function moduleOf(m, S) {
 // solid wall with two windows), clad in its module's material; charcoal walls carry vertical ribs
 function wall(len, h, kind, own, clad) {
   const g = new THREE.Group();
+  if (kind === 'frame') { for (let i = 0; i <= Math.round(len / 270); i++) { const n = Math.round(len / 270), ps = box(7, h, 9, P.birchDeep); ps.position.set(-len / 2 + 3.5 + i * (len - 7) / n, 0, 0); g.add(ps); } const tb = box(len, 9, 9, P.birchDeep); tb.position.y = h - 9; g.add(tb); return g; }
   const open = kind === 'glass' ? [[-len / 2 + 30, len / 2 - 30, 20, h - 30]]
     : kind === 'door' ? [[-len * .3, len * .02, 0, h - 40], [len * .14, len * .36, 90, h - 50]]
     : kind === 'window' ? (len > 600 ? [[-len * .32, -len * .08, 80, h - 50], [len * .12, len * .36, 80, h - 50]] : [[-len * .22, len * .22, 90, h - 50]]) : [];
@@ -184,14 +185,13 @@ function wall(len, h, kind, own, clad) {
 }
 // an opening: a charcoal frame set back in a reveal, a sill that sticks out, the glass, mullions on a glazed wall
 function addGlass(g, a, b, y0, y1, mullions) {
-  const pane = new THREE.Mesh(new THREE.BoxGeometry(b - a, y1 - y0, 1.5).translate(0, (y1 - y0) / 2, 0), mat('#d4dcdc', { transparent: true, opacity: .3, depthWrite: false }));
-  pane.position.set((a + b) / 2, y0, -2); pane.userData.noAO = true; g.add(pane);
-  const fr = (x, y, w, h, d, z) => { const m = box(w, h, d ?? 7, P.charcoal); m.position.set(x, y, z ?? -2); g.add(m); };
-  fr((a + b) / 2, y1 - 6, b - a, 6); fr(a + 3, y0, 6, y1 - y0); fr(b - 3, y0, 6, y1 - y0);
-  if (y0 > 5) { fr((a + b) / 2, y0, b - a, 6); fr((a + b) / 2, y0 - 3, b - a + 10, 3, T + 8, 4); }  // the frame's foot and the sill
-  else fr((a + b) / 2, 0, b - a, 3, T + 2, 0);                                                     // a door's threshold
-  if (mullions) { const n = Math.max(1, Math.round((b - a) / 240)); for (let i = 1; i < n; i++) fr(a + (b - a) * i / n, y0, 5, y1 - y0); }
-  // the reveal's sides, plastered: the wall's thickness reads at every opening
+  const pane = new THREE.Mesh(new THREE.BoxGeometry(b - a, y1 - y0, 1).translate(0, (y1 - y0) / 2, 0), mat('#eef2f1', { transparent: true, opacity: .1, depthWrite: false }));
+  pane.position.set((a + b) / 2, y0, -2); pane.userData.noAO = true; pane.userData.noInk = true; pane.castShadow = false; g.add(pane);
+  const fr = (x, y, w, h, d, z) => { const m = box(w, h, d ?? 5, P.charcoal); m.position.set(x, y, z ?? -2); g.add(m); };
+  fr((a + b) / 2, y1 - 3.5, b - a, 3.5); fr(a + 1.75, y0, 3.5, y1 - y0); fr(b - 1.75, y0, 3.5, y1 - y0);
+  if (y0 > 5) { fr((a + b) / 2, y0, b - a, 3.5); fr((a + b) / 2, y0 - 2.5, b - a + 8, 2.5, T + 7, 3.5); }
+  else fr((a + b) / 2, 0, b - a, 2.5, T + 2, 0);
+  if (mullions) { const n = Math.max(1, Math.round((b - a) / 280)); for (let i = 1; i < n; i++) fr(a + (b - a) * i / n, y0, 3, y1 - y0); }
   for (const x of [a, b]) { const rv = texBox(1, y1 - y0, T, 'plaster'); rv.position.set(x, y0, 0); g.add(rv); }
 }
 // the bedroom's end wall as its layers, inside to out (along +z of the wall): frame (studs), utilities (a service
@@ -250,6 +250,8 @@ function kitMat(name) {
   return mat(KIT[n] ?? P.clay, { rough: .95 });
 }
 // a piece of the kit, as a fresh copy (its meshes shared), in cm
+const GHOST = { glass: '#e3e8e7', rubber: '#8d8982', charcoal: '#bdb8ae', steel: '#f1eee7', concrete: '#e9e5dc', terra: P.terra, oak: '#e6d9c2', lamp: '#f6f1e6', white: '#f8f6f1' };
+function ghost(o, cast) { o.traverse(m => { if (m.isMesh) { const n = String(m.userData.kitName || '').replace(/\.\d+$/, ''); m.material = mat(GHOST[n] ?? '#f4f1ea', { rough: 1 }); m.castShadow = !!cast; } }); return o; }
 function kitPiece(S, name, scale) {
   const src = S.kit[name]; if (!src) return null;
   const o = src.clone(true); o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(100 * (scale ?? 1)); o.visible = true; return o;
@@ -266,9 +268,10 @@ function update(g, p, ch) {
   const e = eio(clamp01(ch.explode ?? 0)), k = eio(clamp01(ch.layers ?? 0)), hl = Math.round(ch.hl ?? 0);
   const up = S.mods.bedroom, back = S.mods.kitchen, liv = S.mods.living;
   // House Explode: the upper module lifts, its roof lifts more, the back module slides away
-  up.position.y = 330 + e * 300; up.userData.roof.position.y = 300 + e * 190 + k * 160;
-  back.position.z = -210 - e * 260; if (back.userData.plinth) back.userData.plinth.position.z = back.position.z;
-  liv.userData.roof.position.y = 300 + e * 0;
+  const e1 = eio(clamp01((ch.explode ?? 0) * 2)), e2 = eio(clamp01((ch.explode ?? 0) * 2 - 1));
+  up.position.y = 330 + e2 * 300; up.userData.roof.position.y = 300 + e1 * 260 + k * 60;
+  back.position.z = -210 - e2 * 260; if (back.userData.plinth) back.userData.plinth.position.z = back.position.z;
+  liv.userData.roof.position.y = 300 + e2 * 150; back.userData.roof.position.y = 300 + e2 * 120;
   // Assembly Explode: the end wall's layers out along the wall's outside (+x of the house)
   const out = { frame: 0, utilities: 210, insulation: 420, cladding: 630 };
   for (const [name, o] of Object.entries(S.layers)) o.position.z = o.userData.z0 + k * out[name];
@@ -279,7 +282,7 @@ function update(g, p, ch) {
   const key = `${e.toFixed(3)}|${k.toFixed(3)}`;
   if (key !== S.last) {
     S.last = key; const seg = [], ub = [170, 0], [UL, , UW] = D.modules[2].size;
-    if (e > .01) {
+    if (e2 > .01) {
       for (const [x, z] of [[-UL / 2, -UW / 2], [UL / 2, -UW / 2], [UL / 2, UW / 2], [-UL / 2, UW / 2]]) seg.push([ub[0] + x, 330, z], [ub[0] + x, up.position.y, z]);
       for (const [x, z] of [[-600, -420], [600, -420]]) seg.push([x, 32, z], [x, 32, back.position.z - 210]);
     }
@@ -294,6 +297,7 @@ function update(g, p, ch) {
   for (const [name, dz] of Object.entries(out)) anchors[name] = [xe + S.layers[name].position.z - (S.layers[name].userData.z0 ?? 0) + 18, yU + 300, -170];
   anchors.roof = [170 - 540, yU + up.userData.roof.position.y + 14, 214];
   anchors.bedroom = [170 - 540, yU + 180, 210];
+  anchors['roof-r'] = [170 + 540, yU + up.userData.roof.position.y + 10, -214]; anchors['bedroom-r'] = [170 + 546, yU + 230, -100];
   anchors.living = [600, 120, 420];
   anchors.crane = [CRANE.at[0], 1900 * CRANE.s, CRANE.at[2]];
   anchors.truck = [TRUCK.at[0] - 500, 400, TRUCK.at[2] + 210];

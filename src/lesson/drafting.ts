@@ -48,7 +48,7 @@ export const DRAFTING_CSS = `
 .stage.atlas.drafting .tl-thumb { top: 16.5px; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--terra); box-shadow: 0 0 0 3px var(--paper2); }
 /* callouts: terracotta small caps on the paper, a hairline leader, a small ring on the part */
 .stage.atlas.drafting .callout { padding: 2px 4px; border-radius: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
-  font: 500 11px/15px var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--terra); text-align: left; }
+  font: 500 11px/15px var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--terra); text-align: left; white-space: nowrap; }
 .stage.atlas.drafting .callout:hover, .stage.atlas.drafting .callout.hot { box-shadow: inset 0 -1.5px 0 var(--terra); }
 .stage.atlas.drafting .callout-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--paper); box-shadow: 0 0 0 1.2px var(--terra); }
 .stage.atlas.drafting .atlas-layer .lead, .stage.atlas.drafting .atlas-layer .lead.amber { stroke: var(--terra); stroke-width: 1; stroke-dasharray: 2 3; }

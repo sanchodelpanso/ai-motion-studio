@@ -17,10 +17,10 @@
      stipple(w, d, o) a gravel print (o.col, o.dots per m², o.seed) · mat/glassMat/glowMat as porcelain-iso */
 const P = {
   // the paper and the ink (sampled from refs/sheet-a and sheet-b, 2026-11-28)
-  paper: '#efece6', grid: '#e2ddd3', shadow: '#6f6350', line: '#2f2b27', ink: '#2f2b27', inkSoft: '#6b645a', inkFaint: '#a59e92', pencil: '#b7b0a4',
+  paper: '#efece6', grid: '#e2ddd3', shadow: '#6f6350', line: '#3a3530', ink: '#2f2b27', inkSoft: '#6b645a', inkFaint: '#a59e92', pencil: '#b7b0a4',
   // materials, muted and matte
-  birch: '#d9c3a0', birchDeep: '#c4a882', sand: '#d8cdb8', sage: '#a3ad94', sageDeep: '#8e9a80', concrete: '#c9c6bf', concreteDeep: '#aeaaa2',
-  charcoal: '#4a4744', charcoalDeep: '#3a3836', white: '#f7f5f0', insulation: '#d8c58f', membrane: '#e9e6de', earth: '#cdbb9f', gravel: '#dcd6ca',
+  birch: '#e6d4b6', birchDeep: '#d3bd98', sand: '#ded4c1', sage: '#aeb7a0', sageDeep: '#98a38b', concrete: '#d2cfc8', concreteDeep: '#b8b4ac',
+  charcoal: '#5d5a56', charcoalDeep: '#4c4946', white: '#f7f5f0', insulation: '#d8c58f', membrane: '#e9e6de', earth: '#cdbb9f', gravel: '#dcd6ca',
   glass: '#dfe6e6', foliage: '#a9b08e', foliageDeep: '#8f9878', trunk: '#8a7a66',
   // the one accent, and the light in windows
   terra: '#a5503a', terraSoft: '#d9a796', lamp: '#f3b562',
@@ -31,10 +31,10 @@ const P = {
 };
 // TUNE: as porcelain-iso's (light, shadow, ao, ink, paper), in cm
 const TUNE = {
-  exposure: 1.0, key: 1.7, keyColor: '#fffaf2', keyYaw: -30, keyPitch: 48, fill: .28, fillColor: '#f4f4fb', fillYaw: 95, fillPitch: 24,
+  exposure: 1.0, key: 1.7, keyColor: '#fffaf2', keyYaw: -34, keyPitch: 60, fill: .36, fillColor: '#f4f4fb', fillYaw: 95, fillPitch: 24,
   hemi: 1.0, sky: '#f8f7f3', ground: '#d6cfc0', env: .3,
-  shadow: .22, shadowSoft: 10, ao: .45, aoRadius: 9,
-  ink: 1, inkW: 1.35, inkN: .22, inkD: 4.5, lineW: 1.2,
+  shadow: .13, shadowSoft: 14, ao: .38, aoRadius: 9,
+  ink: 1, inkW: 1.05, inkN: .24, inkD: 4.5, lineW: 1.0,
   gridCell: 100, grid: 0, vignette: 0,
 };
 function rng(seed) { let a = seed | 0; return () => { a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -423,7 +423,7 @@ const __INK = {
         ne = max(max(1.0 - dot(n0, a), 1.0 - dot(n0, b)), max(1.0 - dot(n0, c), 1.0 - dot(n0, e)));
         ne = smoothstep(nT, nT * 1.9, ne);
       }
-      return max(max(de, bg), ne * 0.6);
+      return max(max(de, bg), ne * 0.5);
     }
     void main() {
       vec4 col = texture2D(tDiffuse, vUv);
@@ -507,10 +507,10 @@ function dotted(pts, o) {
 function figure(o) {
   o = o || {}; const k = (o.h ?? 175) / 175, g = new THREE.Group(), white = mat(P.white, { rough: 1 }), walk = o.pose === 'walk' ? .28 : 0;
   const part = (geo, x, y, z, rx, rz) => { const m = new THREE.Mesh(geo, white); m.position.set(x, y, z); m.rotation.x = rx || 0; m.rotation.z = rz || 0; m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
-  const leg = shared('fig-leg2', () => new THREE.CapsuleGeometry(5.2, 74, 4, 10).translate(0, -42, 0)), arm = shared('fig-arm2', () => new THREE.CapsuleGeometry(3.6, 56, 4, 10).translate(0, -30, 0));
+  const leg = shared('fig-leg2', () => new THREE.CapsuleGeometry(7.2, 72, 4, 12).translate(0, -42, 0)), arm = shared('fig-arm2', () => new THREE.CapsuleGeometry(4.6, 54, 4, 10).translate(0, -30, 0));
   const torso = shared('fig-torso', () => new THREE.LatheGeometry([[0, 0], [11, 0], [13, 14], [17, 44], [18, 52], [10, 58], [0, 58]].map(([r, y]) => new THREE.Vector2(r, y)), 18).scale(1, 1, .62));
   const head = shared('fig-head2', () => new THREE.SphereGeometry(10.5, 18, 14).scale(.9, 1.05, .95)), neck = shared('fig-neck', () => new THREE.CylinderGeometry(4.5, 5, 10, 10));
-  part(leg, 0, 90, -7, walk, 0); part(leg, 0, 90, 7, -walk, 0);
+  part(leg, 0, 90, -7.5, walk * .6, 0); part(leg, 0, 90, 7.5, -walk * .6, 0);
   part(torso, 0, 88, 0).rotation.y = Math.PI / 2;
   part(arm, 0, 142, -19, -walk * .9, .05); part(arm, 0, 142, 19, walk * .9, -.05);
   part(neck, 0, 150, 0); part(head, 0, 165, 0);
@@ -519,7 +519,7 @@ function figure(o) {
 // trees drawn as ink outlines on paper white, facing the camera (sprites: never inked, never shadowed)
 const __treeTex = new Map();
 function __treeCanvas(kind, seed) {
-  const key = kind + seed; if (__treeTex.has(key)) return __treeTex.get(key);
+  const key = kind + seed + 'v3'; if (__treeTex.has(key)) return __treeTex.get(key);
   const W = 512, Ht = 640, cv = document.createElement('canvas'); cv.width = W; cv.height = Ht;
   const c = cv.getContext('2d'), r = rng(seed * 7919 + 13); c.lineCap = 'round'; c.lineJoin = 'round';
   c.strokeStyle = P.line; c.fillStyle = '#fbfaf7';
@@ -538,16 +538,19 @@ function __treeCanvas(kind, seed) {
     for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i / 6 - .5) * 1.9 + (r() - .5) * .3, len = 120 + r() * 120; const x0 = cx + (r() - .5) * 10, y0 = Ht * .52 - r() * 40; forks.push([x0, y0, x0 + Math.cos(a) * len, y0 + Math.sin(a) * len]); }
     if (kind === 'bare') { for (const [a, b, x, y] of forks) { trunk(a, b, x, y, 3.4); for (let j = 0; j < 3; j++) trunk(x, y, x + (r() - .5) * 90, y - 30 - r() * 60, 1.8); } }
     else {
-      // a loose leafy outline of small scalloped arcs, open, in thin ink; a few branches inside
-      const R = 170, cy = top + R, n = 34; c.lineWidth = 2.2; c.strokeStyle = 'rgba(47,43,39,.85)';
-      for (let i = 0; i < n; i++) {
-        const a = i / n * Math.PI * 2, rr = R * (.86 + r() * .18), x = cx + Math.cos(a) * rr * 1.05, y = cy + Math.sin(a) * rr * .9, s0 = 16 + r() * 14;
-        c.beginPath(); c.arc(x, y, s0, a - 1.3, a + 1.3); c.stroke();
-      }
-      c.lineWidth = 1.6; c.strokeStyle = 'rgba(47,43,39,.5)';
-      for (let i = 0; i < 10; i++) { const a = r() * Math.PI * 2, d = r() * R * .55, x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * .9; c.beginPath(); c.arc(x, y, 10 + r() * 10, a - 1, a + 1); c.stroke(); }
-      c.strokeStyle = P.line; trunk(cx, Ht - 4, cx, cy + R * .2, 4.5);
-      for (const [dx, dy] of [[-70, -60], [60, -80], [-20, -120]]) trunk(cx, cy + R * .45, cx + dx, cy + R * .45 + dy, 2.4);
+      // the crown: an uneven outline of a few big lobes, each edged with smaller ones, drawn as one loose line; paper
+      // white inside; the trunk forks into it and its branches show through
+      const R = 165, cy = top + R + 6, big = 5 + Math.floor(r() * 3), ph = r() * 7, pts = [];
+      const small = big * 3 + 1, rad = (a) => R * (.74 + .13 * Math.abs(Math.sin(a * big / 2 + ph)) + .055 * Math.abs(Math.sin(a * small / 2 + ph * 1.7)) + .03 * Math.sin(a * 3 + ph));
+      for (let i = 0; i <= 360; i++) { const a = i / 360 * Math.PI * 2, q = rad(a); pts.push([cx + Math.cos(a) * q * 1.08, cy + Math.sin(a) * q * .9]); }
+      c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fillStyle = 'rgba(250,248,243,.92)'; c.fill();
+      c.lineWidth = 2; c.strokeStyle = 'rgba(58,53,48,.9)'; c.stroke();
+      // inner strokes: the lobes' shade side, broken lines
+      c.lineWidth = 1.3; c.strokeStyle = 'rgba(58,53,48,.42)';
+      for (let k = 0; k < big; k++) { const a0 = (k + r() * .4) / big * Math.PI * 2; c.beginPath(); for (let i = 0; i <= 14; i++) { const a = a0 + i / 14 * 1.1, q = rad(a) * (.62 + .05 * Math.sin(i)); const x = cx + Math.cos(a) * q * 1.08, y = cy + Math.sin(a) * q * .9; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+      c.strokeStyle = 'rgba(58,53,48,.95)'; const fy = cy + R * .25;
+      trunk(cx, Ht - 4, cx + (r() - .5) * 8, fy, 5);
+      for (const [dx, dy, w] of [[-80, -95, 2.6], [70, -110, 2.6], [-10, -150, 2.2], [-120, -30, 1.8], [110, -40, 1.8]]) trunk(cx, fy + 10, cx + dx * (.8 + r() * .4), fy + dy * (.8 + r() * .4), w);
     }
   }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; __treeTex.set(key, t); return t;

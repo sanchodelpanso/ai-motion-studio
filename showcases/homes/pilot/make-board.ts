@@ -14,9 +14,9 @@ const ID = 'fieldhouse-homes', TAKE = 'house@lesson', HERE = path.dirname(fileUR
 type Orbit = [number, number, number, number, number, number, number, number];
 // each view: [target x, y, z, yaw, pitch, distance, lens, visible height (orthographic)]
 const VIEWS: Record<string, { title: string; orbit: Orbit; why: string }> = {
-  home: { title: 'The family house', orbit: [-760, 620, 560, 45, 30, 6000, 30, 3700], why: 'The house whole on its pad: three modules, set in a day.' },
-  modules: { title: 'Three modules', orbit: [-60, 480, 0, 45, 30, 6000, 30, 2550], why: 'House Explode: the modules come apart, the roof lifts.' },
-  wall: { title: 'Inside a wall', orbit: [960, 560, -60, 45, 30, 6000, 30, 1600], why: 'Assembly Explode: the end wall in its layers.' },
+  home: { title: 'The family house', orbit: [-700, 560, 520, 45, 30, 6000, 30, 3300], why: 'The house whole on its pad: three modules, set in a day.' },
+  modules: { title: 'Three modules', orbit: [-330, 560, 250, 45, 30, 6000, 30, 3000], why: 'House Explode: the modules come apart, the roof lifts.' },
+  wall: { title: 'Inside a wall', orbit: [800, 640, 0, 45, 30, 6000, 30, 1750], why: 'Assembly Explode: the end wall in its layers.' },
 };
 const ORDER = Object.keys(VIEWS), STEP = 1.2;
 
@@ -74,7 +74,7 @@ await writeMotion(ID, motion);
 
 // ---- the lesson: three views, the Explode knobs, the labels
 const knobs = {
-  explode: { label: 'Explode', stops: ['Whole', '', '', 'Apart'], notes: ['The house whole', 'Coming apart', 'Coming apart', 'The modules apart'], drives: ['house.explode'], start: 'Whole', style: 'timeline', ms: 900, playMs: 500 },
+  explode: { label: 'Explode', stops: ['Whole', 'Roofs off', 'Apart'], notes: ['The house whole', 'The roofs lifted off', 'The modules apart'], drives: ['house.explode'], start: 'Roofs off', style: 'timeline', ms: 1100, playMs: 1300 },
   layers: { label: 'Explode', stops: ['Whole', '', '', 'Apart'], notes: ['The wall whole', 'Coming apart', 'Coming apart', 'The wall in its layers'], drives: ['house.layers'], start: 'Whole', style: 'timeline', ms: 900, playMs: 500 },
 };
 const lesson = {
@@ -85,24 +85,24 @@ const lesson = {
   theme: { canvas: '#EFECE6', surface: '#F6F4EF', subtle: '#EFECE6', border: '#CFC8BC', ink: '#2F2B27', ink2: '#6B645A', teal: '#A5503A', 'teal-strong': '#A5503A', 'teal-soft': '#EFE2DC', blue: '#2F2B27', amber: '#A5503A', coral: '#A5503A', mint: '#8E9A80', 'mint-soft': '#E6E9E0' },
   steps: [
     {
-      id: 'home', title: VIEWS.home.title, layout: 'lab', controls: ['explode'], set: { explode: 'Whole', layers: 'Whole' },
+      id: 'home', title: VIEWS.home.title, layout: 'lab', controls: ['explode'], set: { explode: 'Roofs off', layers: 'Whole' },
       callouts: [
-        { on: 'house', anchor: 'bedroom', text: 'Bedroom module', at: [1010, 330], hl: ['house.hl', 8] },
+        { on: 'house', anchor: 'bedroom', text: 'Bedroom module', at: [1240, 345], hl: ['house.hl', 8] },
         { on: 'house', anchor: 'living', text: 'Living module', at: [1150, 690], hl: ['house.hl', 6] },
         { on: 'house', anchor: 'kitchen', text: 'Kitchen & bath core', at: [1250, 470], hl: ['house.hl', 7] },
-        { on: 'house', anchor: 'crane', text: 'Tower crane · sets a home in a day', at: [300, 170] },
+        { on: 'house', anchor: 'crane', text: 'Tower crane · sets a home in a day', at: [300, 200] },
         { on: 'house', anchor: 'truck', text: 'Module on a low-bed · wide load', at: [220, 690] },
-        { on: 'house', anchor: 'dim-len', text: "40′-0″", at: [640, 730] },
-        { on: 'house', anchor: 'dim-h', text: "+20′-0″", at: [1150, 250] },
+        { on: 'house', anchor: 'dim-len', text: "40′-0″", at: [700, 745] },
+        { on: 'house', anchor: 'dim-h', text: "+20′-0″", at: [1215, 560] },
       ],
     },
     {
       id: 'modules', title: VIEWS.modules.title, layout: 'lab', controls: ['explode'], set: { explode: 'Apart', layers: 'Whole' },
       callouts: [
-        { on: 'house', anchor: 'roof', text: 'Roof cassette', at: [330, 170], hl: ['house.hl', 5] },
-        { on: 'house', anchor: 'bedroom', text: 'Bedroom module · 36′ × 14′', at: [290, 330], hl: ['house.hl', 8] },
-        { on: 'house', anchor: 'living', text: 'Living module · 40′ × 14′', at: [310, 600], hl: ['house.hl', 6] },
-        { on: 'house', anchor: 'kitchen', text: 'Kitchen & bath core · 40′ × 14′', at: [1150, 520], hl: ['house.hl', 7] },
+        { on: 'house', anchor: 'roof-r', text: 'Roof cassette', at: [1180, 200], hl: ['house.hl', 5] },
+        { on: 'house', anchor: 'bedroom-r', text: 'Bedroom module · 36′ × 14′', at: [1190, 335], hl: ['house.hl', 8] },
+        { on: 'house', anchor: 'living', text: 'Living module · 40′ × 14′', at: [1130, 700], hl: ['house.hl', 6] },
+        { on: 'house', anchor: 'kitchen', text: 'Kitchen & bath core · 40′ × 14′', at: [1200, 475], hl: ['house.hl', 7] },
       ],
     },
     {

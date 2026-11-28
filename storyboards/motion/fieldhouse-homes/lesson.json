@@ -51,23 +51,21 @@
    "label": "Explode",
    "stops": [
     "Whole",
-    "",
-    "",
+    "Roofs off",
     "Apart"
    ],
    "notes": [
     "The house whole",
-    "Coming apart",
-    "Coming apart",
+    "The roofs lifted off",
     "The modules apart"
    ],
    "drives": [
     "house.explode"
    ],
-   "start": "Whole",
+   "start": "Roofs off",
    "style": "timeline",
-   "ms": 900,
-   "playMs": 500
+   "ms": 1100,
+   "playMs": 1300
   },
   "layers": {
    "label": "Explode",
@@ -118,7 +116,7 @@
     "explode"
    ],
    "set": {
-    "explode": "Whole",
+    "explode": "Roofs off",
     "layers": "Whole"
    },
    "callouts": [
@@ -127,8 +125,8 @@
      "anchor": "bedroom",
      "text": "Bedroom module",
      "at": [
-      1010,
-      330
+      1240,
+      345
      ],
      "hl": [
       "house.hl",
@@ -167,7 +165,7 @@
      "text": "Tower crane · sets a home in a day",
      "at": [
       300,
-      170
+      200
      ]
     },
     {
@@ -184,8 +182,8 @@
      "anchor": "dim-len",
      "text": "40′-0″",
      "at": [
-      640,
-      730
+      700,
+      745
      ]
     },
     {
@@ -193,8 +191,8 @@
      "anchor": "dim-h",
      "text": "+20′-0″",
      "at": [
-      1150,
-      250
+      1215,
+      560
      ]
     }
    ]
@@ -213,11 +211,11 @@
    "callouts": [
     {
      "on": "house",
-     "anchor": "roof",
+     "anchor": "roof-r",
      "text": "Roof cassette",
      "at": [
-      330,
-      170
+      1180,
+      200
      ],
      "hl": [
       "house.hl",
@@ -226,11 +224,11 @@
     },
     {
      "on": "house",
-     "anchor": "bedroom",
+     "anchor": "bedroom-r",
      "text": "Bedroom module · 36′ × 14′",
      "at": [
-      290,
-      330
+      1190,
+      335
      ],
      "hl": [
       "house.hl",
@@ -242,8 +240,8 @@
      "anchor": "living",
      "text": "Living module · 40′ × 14′",
      "at": [
-      310,
-      600
+      1130,
+      700
      ],
      "hl": [
       "house.hl",
@@ -255,8 +253,8 @@
      "anchor": "kitchen",
      "text": "Kitchen & bath core · 40′ × 14′",
      "at": [
-      1150,
-      520
+      1200,
+      475
      ],
      "hl": [
       "house.hl",

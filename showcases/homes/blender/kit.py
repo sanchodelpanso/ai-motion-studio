@@ -411,13 +411,13 @@ def crane():
         o.append(box((1.5, 1.5, 0.5), (x, y, 0), "concrete", 0.03))
     for a, b in (((-2.2, -2.2, 0.55), (2.2, 2.2, 0.55)), ((-2.2, 2.2, 0.55), (2.2, -2.2, 0.55))):
         o.append(bar(a, b, 0.11, "steel", seg=4))
-    lattice(o, (0, 0, 0.5), (0, 0, 17.5), 1.5, 12, 0.07, 0.035, "steel")
+    lattice(o, (0, 0, 0.5), (0, 0, 17.5), 1.5, 12, 0.05, 0.022, "steel")
     o.append(cyl(1.15, 0.5, (0, 0, 17.5), "charcoal", seg=24))                                   # the slewing ring
     o.append(box((1.3, 1.5, 1.7), (1.0, -0.2, 18.0), "white", 0.04))                             # the cab
     o.append(box((0.03, 1.2, 0.9), (1.66, -0.2, 18.6), "glass", 0.004))
-    lattice(o, (0, 0, 18.3), (0, 0, 23.5), 1.0, 4, 0.06, 0.03, "steel")                          # the tower top
-    lattice(o, (0.5, 0, 18.6), (17.0, 0, 18.6), 1.0, 14, 0.055, 0.028, "steel", up=(0, 1, 0))     # the jib
-    lattice(o, (-0.5, 0, 18.6), (-6.5, 0, 18.6), 1.0, 5, 0.055, 0.028, "steel", up=(0, 1, 0))     # the counter-jib
+    lattice(o, (0, 0, 18.3), (0, 0, 23.5), 1.0, 4, 0.045, 0.02, "steel")                          # the tower top
+    lattice(o, (0.5, 0, 18.6), (17.0, 0, 18.6), 1.0, 14, 0.04, 0.018, "steel", up=(0, 1, 0))     # the jib
+    lattice(o, (-0.5, 0, 18.6), (-6.5, 0, 18.6), 1.0, 5, 0.04, 0.018, "steel", up=(0, 1, 0))     # the counter-jib
     for x in (-5.9, -4.9):
         o.append(box((0.8, 1.3, 1.5), (x, 0, 17.0), "concrete", 0.03))                           # the counterweights
     for p in ((16.5, 0, 19.1), (9.0, 0, 19.1), (-6.2, 0, 19.1)):
@@ -437,50 +437,81 @@ def wheel(o, x, y, r=0.5, w=0.3):
     o.append(cyl(r * 0.2, w + 0.05, (x, y, r), "charcoal", axis="y", seg=12))
 
 
+def prism(profile, y0, y1, material, bevel=0.03, seg=3):
+    """A side profile [(x, z)…] (anticlockwise seen from -y) pushed across from y0 to y1, its edges bevelled."""
+    bm = bmesh.new()
+    vs = [bm.verts.new((x, y0, z)) for x, z in profile]
+    f = bm.faces.new(vs)
+    r = bmesh.ops.extrude_face_region(bm, geom=[f])
+    bmesh.ops.translate(bm, vec=(0, y1 - y0, 0), verts=[v for v in r["geom"] if isinstance(v, bmesh.types.BMVert)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    if bevel > 0:
+        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel, segments=seg, affect="EDGES", profile=0.5)
+    return obj_from(bm, "prism", material)
+
+
 def truck():
-    """A cab-over tractor (white, as the sheets draw it) coupled to a low-bed trailer, 13.2 m of deck at 0.9 m; the
-    tractor's nose toward +x. The page stands a wrapped module on the deck."""
+    """A cab-over tractor, as the sheets draw it (a tall cab with a raked screen, a roof deflector, side skirts), coupled
+    to a low-bed trailer: 13.2 m of deck at 0.9 m; the nose toward +x. The page stands a module on the deck."""
     o = []
-    # --- the tractor: chassis, cab with its glass, grille, steps, tanks, fifth wheel, three axles
-    o.append(box((6.4, 0.9, 0.3), (9.6, 0, 0.6), "charcoal", 0.02))
-    o.append(box((2.3, 2.5, 2.9), (11.7, 0, 0.9), "white", 0.14, seg=5, smooth=True))
-    o.append(box((0.06, 2.2, 1.0), (12.84, 0, 2.5), "glass", 0.02))                              # the windscreen
-    for y in (-1.26, 1.26):
-        o.append(box((1.1, 0.04, 0.8), (12.0, y, 2.6), "glass", 0.02))
-        o.append(box((0.1, 0.2, 0.42), (12.7, y * 1.14, 2.55), "charcoal", 0.03))                # mirrors
-        o.append(box((0.7, 0.3, 0.12), (11.6, y * 0.96, 0.75), "steel", 0.02))                   # steps
-        o.append(cyl(0.34, 1.2, (9.6, y * 0.72, 0.75), "steel", axis="x", seg=20))               # tanks
-    o.append(box((0.08, 2.1, 0.9), (12.86, 0, 1.15), "charcoal", 0.03))                          # the grille
-    for i in range(5):
-        o.append(box((0.03, 1.9, 0.05), (12.9, 0, 1.25 + i * 0.16), "steel", 0.005))
-    o.append(box((0.2, 2.5, 0.42), (12.82, 0, 0.55), "steel", 0.05))                             # the bumper
-    for y in (-0.95, 0.95):
-        o.append(box((0.05, 0.36, 0.2), (12.93, y, 0.68), "lamp", 0.02))
-    o.append(box((2.2, 2.4, 0.16), (11.7, 0, 3.8), "white", 0.06, seg=3))                         # the roof fairing
-    o.append(cyl(0.55, 0.14, (8.3, 0, 0.92), "charcoal", seg=24))                                # the fifth wheel
-    for x in (11.9, 8.9, 7.6):
-        for y in (-1.08, 1.08):
+    # --- the tractor's chassis and running gear
+    o.append(box((6.6, 0.86, 0.26), (9.5, 0, 0.62), "charcoal", 0.02))
+    for x in (11.95, 8.85, 7.55):
+        for y in (-1.06, 1.06):
             wheel(o, x, y)
-    for x in (8.9, 7.6):
-        for y in (-1.08, 1.08):
-            o.append(box((1.25, 0.36, 0.06), (x, y, 1.08), "charcoal", 0.02))                    # mudguards
-    # --- the low-bed trailer: gooseneck, the deck with its timber, side rails, three axles at the rear, ramps' hinges
-    o.append(box((3.2, 2.5, 0.35), (7.2, 0, 1.06), "charcoal", 0.03))                            # the gooseneck
-    o.append(box((0.5, 2.5, 0.75), (5.75, 0, 0.66), "charcoal", 0.03))
-    o.append(box((13.2, 2.55, 0.28), (-1.0, 0, 0.62), "charcoal", 0.02))                         # the deck's frame
+        o.append(bar((x, -1.0, 0.5), (x, 1.0, 0.5), 0.07, "charcoal"))
+    # --- the cab: one raked body, the screen and side glass set in, a visor, doors, handles, mirrors on arms
+    cab = [(10.5, 1.0), (12.72, 1.0), (12.9, 1.2), (12.9, 2.25), (12.55, 3.7), (10.5, 3.7)]
+    o.append(prism(cab, -1.24, 1.24, "white", 0.09, 4))
+    o.append(prism([(12.915, 2.32), (12.60, 3.52), (12.57, 3.52), (12.885, 2.32)], -1.08, 1.08, "glass", 0.0))   # the screen
+    o.append(prism([(12.62, 3.62), (12.95, 3.5), (12.95, 3.56), (12.62, 3.7)], -1.2, 1.2, "charcoal", 0.01, 1))  # the visor
+    for sy in (-1, 1):
+        y = sy * 1.245
+        o.append(box((1.0, 0.02, 0.85), (11.95, y, 2.45), "glass", 0.01))                         # the door's window
+        o.append(box((1.14, 0.014, 2.35), (11.95, y, 1.15), "white", 0.012))                      # the door, proud of the body
+        o.append(box((0.16, 0.03, 0.04), (11.55, sy * 1.262, 2.2), "charcoal", 0.006))            # its handle
+        o.append(bar((12.55, sy * 1.25, 2.95), (12.72, sy * 1.5, 2.95), 0.02, "charcoal"))        # the mirror's arm
+        o.append(box((0.07, 0.2, 0.46), (12.72, sy * 1.52, 2.5), "charcoal", 0.03))
+        o.append(prism([(11.25, 0.55), (12.6, 0.55), (12.6, 1.0), (11.25, 1.0)], y - 0.03 * sy, y + 0.03 * sy, "white", 0.01, 1))  # the arch's skirt
+        for k in range(3):
+            o.append(box((0.5, 0.26, 0.05), (11.0 - 0.0, sy * 1.12, 0.6 + k * 0.28), "steel", 0.012))  # the steps
+        o.append(cyl(0.33, 1.3, (9.75, sy * 0.78, 0.72), "steel", axis="x", seg=24))               # the tanks
+        o.append(box((2.6, 0.05, 0.5), (8.3, sy * 1.23, 0.62), "white", 0.02))                    # the side skirt
+        o.append(box((0.08, 0.34, 0.22), (12.91, sy * 0.92, 1.3), "lamp", 0.03))                  # head lamps
+    o.append(box((0.06, 1.5, 0.75), (12.9, 0, 1.28), "charcoal", 0.02))                           # the grille
+    for i in range(6):
+        o.append(box((0.03, 1.44, 0.035), (12.94, 0, 1.36 + i * 0.11), "steel", 0.006))
+    o.append(box((0.24, 2.5, 0.36), (12.84, 0, 0.62), "steel", 0.06))                             # the bumper
+    o.append(prism([(10.6, 3.7), (12.2, 3.7), (10.6, 4.25)], -1.15, 1.15, "white", 0.05, 3))       # the roof deflector
+    for sy in (-1, 1):
+        o.append(prism([(10.35, 1.2), (10.5, 1.2), (10.5, 3.9), (10.35, 3.9)], sy * 1.24 - 0.02, sy * 1.24 + 0.02, "white", 0.01, 1))  # cab extenders
+    o.append(bar((10.2, 0.9, 1.0), (10.2, 0.9, 3.5), 0.07, "steel"))                              # the exhaust stack
+    o.append(cyl(0.55, 0.14, (8.2, 0, 0.9), "charcoal", seg=24))                                  # the fifth wheel
+    for x in (8.85, 7.55):
+        for y in (-1.06, 1.06):
+            o.append(prism([(x - 0.62, 1.02), (x + 0.62, 1.02), (x + 0.62, 1.07), (x - 0.62, 1.07)], y - 0.2, y + 0.2, "charcoal", 0.01, 1))
+    # --- the low-bed trailer: a gooseneck over the fifth wheel dropping to the deck, its timber, rails, three axles
+    neck = [(5.55, 0.34), (6.1, 0.34), (6.1, 1.04), (9.0, 1.04), (9.0, 1.34), (5.55, 1.34)]
+    for y in (-0.55, 0.55):
+        o.append(prism(neck, y - 0.12, y + 0.12, "charcoal", 0.02, 2))
+    o.append(box((3.0, 1.3, 0.05), (7.5, 0, 1.34), "steel", 0.01))
+    o.append(box((13.2, 2.55, 0.26), (-1.0, 0, 0.62), "charcoal", 0.02))
     for i in range(22):
-        o.append(box((0.57, 2.3, 0.04), (-7.3 + i * 0.6, 0, 0.9), "oak", 0.004))                 # its planks
-    for y in (-1.24, 1.24):
-        o.append(box((13.2, 0.07, 0.09), (-1.0, y, 0.9), "steel", 0.01))
+        o.append(box((0.57, 2.32, 0.04), (-7.3 + i * 0.6, 0, 0.88), "oak", 0.004))
+    for y in (-1.25, 1.25):
+        o.append(box((13.2, 0.07, 0.1), (-1.0, y, 0.86), "steel", 0.012))
         for i in range(12):
-            o.append(cyl(0.035, 0.07, (-7.0 + i * 1.1, y * 1.03, 0.82), "steel", axis="y", seg=10))  # lashing rings
+            o.append(box((0.1, 0.05, 0.14), (-7.0 + i * 1.1, y * 1.03, 0.7), "steel", 0.01))       # stake pockets
     for x in (-6.4, -5.1, -3.8):
-        for y in (-1.02, 1.02):
-            wheel(o, x, y, r=0.42, w=0.5)
-    o.append(box((0.12, 2.5, 0.3), (-7.62, 0, 0.5), "charcoal", 0.02))
-    for y in (-0.9, 0.9):
-        o.append(box((0.04, 0.3, 0.14), (-7.7, y, 0.56), "terra", 0.01))                         # tail lamps
-    o.append(box((0.03, 1.2, 0.3), (-7.7, 0, 1.0), "lamp", 0.004))                               # the "wide load" board, blank
+        for y in (-1.0, 1.0):
+            wheel(o, x, y, r=0.4, w=0.52)
+        o.append(prism([(x - 0.56, 0.9), (x + 0.56, 0.9), (x + 0.56, 0.94), (x - 0.56, 0.94)], -1.27, 1.27, "charcoal", 0.0))
+    o.append(box((0.12, 2.5, 0.32), (-7.62, 0, 0.48), "charcoal", 0.02))
+    for y in (-0.95, 0.95):
+        o.append(box((0.04, 0.32, 0.14), (-7.7, y, 0.56), "terra", 0.01))
+    for x in (4.9, 5.3):
+        o.append(bar((x, -0.9, 0.0), (x, -0.9, 0.5), 0.05, "steel"))                              # the landing legs
+        o.append(bar((x, 0.9, 0.0), (x, 0.9, 0.5), 0.05, "steel"))
     return piece("truck", o)
 
 
