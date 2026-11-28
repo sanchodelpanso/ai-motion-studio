@@ -1,7 +1,7 @@
 /* The Lesson workspace (LessonView.tsx): the lesson as big as the workspace leaves room for, in its card's aspect (960 × 600 unless lesson.json gives a viewport). */
 .sb .board-workspace:has(#workspace-panel-lesson:not([hidden]) .lesson-view) { padding-bottom: 16px; }
 .sb .lesson-view { height: calc(100dvh - 186px); min-height: 560px; display: flex; flex-direction: column; gap: 10px; }
-.sb .lesson-view > .scene-strip { flex: none; margin: 0; }
+.sb .lesson-view > .scene-strip { flex: none; margin: 0; position: relative; z-index: 6; }  /* its chips' tips over the stage below */
 .sb .lesson-stage { position: relative; flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: #0f1114; overflow: hidden; }
 .sb .lesson-fit { position: relative; width: min(calc(100cqw - 24px), calc((100cqh - 24px) * var(--aspect, 1.6))); }
 .sb .lesson-fit.actual { width: min(var(--card-w, 960px), calc(100cqw - 24px), calc((100cqh - 24px) * var(--aspect, 1.6))); }
