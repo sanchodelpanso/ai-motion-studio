@@ -2,161 +2,1111 @@
   "version": 1,
   "id": "sff-1-is-the-stock-market-random",
   "title": "Is the Stock Market Random?",
-  "kicker": "Outline · 15 minutes · daily returns, the bell curve, and the day that broke it",
-  "lede": "Daily returns fall one by one into bins and pile into a histogram. Its width is volatility; a bell curve fits the ordinary days. Then 19 October 1987 lands far off the table: markets are random, but not the tame kind.",
-  "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 1, the pilot). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode starts.",
-  "duration": 900,
+  "kicker": "12 minutes · daily returns, the bell curve, and the day that broke it",
+  "lede": "Daily returns fall one by one into bins and pile into a histogram. Its width is volatility; a bell curve fits the ordinary days and turns that width into a ruler. Then 19 October 1987 lands more than 20 sigma off it: markets are random, but not the coin's kind of random.",
+  "source": "Planned by hand on 2026-11-29 from docs/statistics-for-finance/series-plan.md (episode 1, the pilot). The full sheet, with every sentence's picture, the numbers and the sources, is docs/statistics-for-finance/ep1-plan.md. First draft: not yet through plan review, nothing drawn or voiced; scene times are estimates from the word count.",
+  "duration": 704,
   "legend": [
-    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
-    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
-    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
-    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+    {
+      "color": "#25345E",
+      "label": "Prussian indigo: the model, the average, the expectation"
+    },
+    {
+      "color": "#4E826E",
+      "label": "Sage: what actually happened, the typical outcome"
+    },
+    {
+      "color": "#C84B31",
+      "label": "Terracotta, hatched: the tail, the loss, ruin"
+    },
+    {
+      "color": "#171715",
+      "label": "Black ink and warm greys: axes, labels, everything else"
+    }
   ],
   "categories": {
-    "hook": { "label": "Hook", "color": "#171715" },
-    "mechanism": { "label": "Mechanism", "color": "#25345E" },
-    "beat": { "label": "Story beat", "color": "#8A8577" },
-    "twist": { "label": "Twist", "color": "#C84B31" },
-    "formula": { "label": "Formula", "color": "#4E826E" },
-    "close": { "label": "Close", "color": "#8A8577" }
+    "hook": {
+      "label": "Hook",
+      "color": "#171715"
+    },
+    "mechanism": {
+      "label": "Mechanism",
+      "color": "#25345E"
+    },
+    "beat": {
+      "label": "Story beat",
+      "color": "#8A8577"
+    },
+    "twist": {
+      "label": "Twist",
+      "color": "#C84B31"
+    },
+    "formula": {
+      "label": "Formula",
+      "color": "#4E826E"
+    },
+    "close": {
+      "label": "Close",
+      "color": "#8A8577"
+    }
   },
   "chapters": [
-    { "id": "hook", "name": "Hook", "title": "19 October 1987" },
-    { "id": "mechanism", "name": "Mechanism", "title": "From daily returns to the bell" },
-    { "id": "twist", "name": "Twist", "title": "Fat tails" },
-    { "id": "close", "name": "Close", "title": "The fact sheet: volatility" }
+    {
+      "id": "hook",
+      "name": "Hook",
+      "title": "19 October 1987"
+    },
+    {
+      "id": "mechanism",
+      "name": "Mechanism",
+      "title": "From daily returns to the bell"
+    },
+    {
+      "id": "twist",
+      "name": "Twist",
+      "title": "Fat tails"
+    },
+    {
+      "id": "close",
+      "name": "Close",
+      "title": "The fact sheet: volatility"
+    }
   ],
   "entities": [
-    { "id": "histogram", "name": "The daily-returns histogram", "means": "trading days counted by their return: returns along the horizontal axis, days from zero up the vertical; shared with episode 5" },
-    { "id": "price-path", "name": "The price path", "means": "one jagged line of daily prices, the source of every return" },
-    { "id": "bell", "name": "The bell curve", "means": "the model fitted to ordinary days, in indigo" },
-    { "id": "coin", "name": "The coin", "means": "a fair coin whose flips draw a fake stock chart" },
-    { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
-    { "id": "fact-sheet", "name": "The fund fact sheet", "means": "a one-page tearsheet for an imaginary fund, mostly blank in this episode; each of episodes 1–5 stamps one number on it" }
+    {
+      "id": "page",
+      "name": "The page",
+      "means": "cream graph paper for the whole episode; it dissolves to a near-black microfilm page only for the crash day itself (SC 01, SC 07 and the last two lines)",
+      "states": [
+        "paper",
+        "microfilm"
+      ]
+    },
+    {
+      "id": "price-path",
+      "name": "The price path",
+      "means": "one jagged ink line of daily prices over ten ordinary years, the source of every return"
+    },
+    {
+      "id": "return-tile",
+      "name": "A return tile",
+      "means": "one day's return as a small ink-bordered tile with a signed percent; it falls into a bin and becomes one block"
+    },
+    {
+      "id": "histogram",
+      "name": "The daily-returns histogram",
+      "means": "2,500 trading days as blocks in half-percent bins: returns along the horizontal axis, days from zero up the vertical; shared with episode 5"
+    },
+    {
+      "id": "average-line",
+      "name": "The average line",
+      "means": "an indigo vertical line at the average day, +0.04%"
+    },
+    {
+      "id": "formula-card",
+      "name": "The formula card",
+      "means": "a slip of paper on which the standard deviation assembles term by term, each term underlined in its chart counterpart's colour"
+    },
+    {
+      "id": "coin",
+      "name": "The coin",
+      "means": "a flat ink coin whose flips draw Malkiel's imaginary stock from $50, half a point a flip"
+    },
+    {
+      "id": "bell",
+      "name": "The bell curve",
+      "means": "the normal model in indigo, drawn from two numbers, the average and sigma"
+    },
+    {
+      "id": "sigma-ruler",
+      "name": "The sigma ruler",
+      "means": "a second row of ticks under the percent axis, and a ladder slip of how long the bell says to wait for a day beyond each sigma"
+    },
+    {
+      "id": "pushes",
+      "name": "The pushes",
+      "means": "many small up and down arrows that add into one day's return: independent on most days, lined up on a crash day"
+    },
+    {
+      "id": "fact-sheet",
+      "name": "The fund fact sheet",
+      "means": "a one-page tearsheet for an imaginary fund, blank but for its headings; this episode stamps volatility on it"
+    }
   ],
   "brief": {
     "topic": "Is the stock market random? Daily returns become a histogram; its mean and standard deviation (volatility) are read off it; a bell curve is laid over it and \"one sigma\" gets a meaning. Then October 1987 shows that real markets have fat tails.",
     "objective": "The viewer can say what a daily return is, read a returns histogram, explain volatility as its width, say what one sigma means, and explain why 1987 shows the bell curve misses the tail.",
     "minutes": 15,
     "language": "English",
-    "hook": { "mode": "supplied", "text": "19 October 1987. The Dow fell 22.6% in one day. On a bell curve fitted to ordinary days, that is a move of more than 20 standard deviations, which should not happen once in the age of the universe." },
+    "hook": {
+      "mode": "supplied",
+      "text": "Monday, the 19th of October, 1987. In New York the stock market opens, and prices begin to fall. They fall all morning. They fall all afternoon. At four o'clock the closing bell rings. The Dow Jones index has lost 22.6% of its value. In a single day. Nearly forty years later, it is still the worst day in the index's history. Nothing else comes close."
+    },
     "notes": [
+      "THE FULL SHEET is docs/statistics-for-finance/ep1-plan.md: every sentence with its picture and the values a muted viewer reads, the numbers with their arithmetic, the sources, and what leaves at the end of each scene. This board carries the same nine scenes.",
       "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a real event, never a definition; every sentence has its picture and reads with the sound off; education, not advice.",
-      "MECHANISM: daily returns → histogram → mean and standard deviation (volatility) → the bell curve laid over it and what one sigma means.",
-      "TWIST: October 1987 lies far outside the bell. Real markets have fat tails: random, but not the tame kind.",
-      "FORMULA: standard deviation, built step by step from the histogram.",
-      "NAMED IN PASSING: why a bell appears at all (many small independent pushes add up), in one sentence. Risk growing with time belongs to episode 5.",
-      "MID-VIDEO BEAT: Burton Malkiel's students drew a stock chart by flipping a coin; a professional chartist said to buy immediately. It carries the title's question without teaching the random walk as a second mechanism.",
-      "FRAME: histogram and bell on the page; the coin-flip chart and the standard deviation card as slips. The vertical axis counts trading days from zero; percent ticks and a separate row of sigma ticks along the horizontal. The 1987 day is one unit tall, far left on a broken axis, marked by a callout. The coin-flip chart is a jagged path of single up and down steps.",
-      "FACT SHEET STAMP: volatility 15.8%, in a five-second beat just before the closing lines. Blind spot: it assumes the bell.",
-      "LOOK: flat financial print on graph paper; indigo for the model, sage for what happened, terracotta hatching for the tail. Archive material in duotone halftone; never a faked front page.",
-      "NUMBERS: worked examples arithmetically right; market data may be plausible and illustrative, except named historical events.",
-      "TITLES TO TEST: \"Is the Stock Market Random?\" · \"The Day That Should Never Have Happened\"."
+      "MECHANISM: daily returns → histogram → mean and standard deviation (volatility) → the bell curve laid over it and sigma as a ruler of waiting times.",
+      "TWIST: October 1987 lies more than 20 sigma outside the bell, and the ordinary decade's own tails hold 38 days where the bell expects 7. Fat tails: random, but not the coin's kind.",
+      "FORMULA: standard deviation, built from five days (+2, 0, +4, −2, +1 → σ = 2%), then fed all 2,500 (σ = 1.0%).",
+      "MID-VIDEO BEAT: Malkiel's coin-flip chart, placed between sigma and the bell. It answers the title's question and shows where a bell comes from: many small independent pushes added together.",
+      "TWO MODES: cream graph paper throughout; a near-black microfilm page for the crash day only. The page dissolves between them and the chart stays put. No hard cut anywhere.",
+      "THE ORDINARY DECADE is illustrative and unnamed: 2,500 days generated once with a fixed seed, average +0.04%, sigma 1.0%, 38 days beyond 3 sigma, 9 beyond 4. The counts spoken are set from the generated data before the voice is made.",
+      "FACT SHEET STAMP: volatility 15.8% a year (about 1% a day). Blind spot: it assumes the bell.",
+      "MALKIEL'S CHARTIST is reported, not quoted: the book's exact wording has not been read.",
+      "TITLES TO TEST: \"Is the Stock Market Random?\" · \"The Day the Bell Curve Broke\" · \"The Day That Should Never Have Happened\". Thumbnail: the creator's dark IMPOSSIBLE frame."
     ],
     "facts": [
-      { "statement": "On 19 October 1987 the Dow Jones Industrial Average fell 22.6% in one day.", "source": "To verify before scripting", "status": "supplied" },
-      { "statement": "Burton Malkiel had students draw a stock chart from coin flips, and a chartist who saw it said to buy immediately.", "source": "To verify before scripting (A Random Walk Down Wall Street)", "status": "supplied" }
+      {
+        "statement": "On 19 October 1987 the Dow Jones Industrial Average closed at 1,738.74, down 508 points (2,246.74 the day before), a fall of 22.61%.",
+        "source": "Federal Reserve History, \"Stock Market Crash of 1987\"; Wikipedia, List of largest daily changes in the Dow Jones Industrial Average",
+        "status": "checked"
+      },
+      {
+        "statement": "It is the largest one-day percentage fall in the Dow's history; next are 16 March 2020 (−12.93%) and 28 October 1929 (−12.82%). A −24.39% shown for 12 December 1914 is an artefact of a 1916 revision.",
+        "source": "Wikipedia, List of largest daily changes in the Dow Jones Industrial Average",
+        "status": "checked"
+      },
+      {
+        "statement": "After 19 October 1987 the Dow fell 7% or more in a day nine more times: 26 Oct 1987, 27 Oct 1997, 17 Sep 2001, 9 Oct 2008, 15 Oct 2008, 1 Dec 2008, 9 Mar 2020, 12 Mar 2020, 16 Mar 2020.",
+        "source": "Wikipedia's list of the 20 worst days (it stops at −7.13%, so nine or more). Confirm against Dow data before voice",
+        "status": "supplied"
+      },
+      {
+        "statement": "The Dow's daily standard deviation in the years before the crash was about 1%, so −22.6% is more than 20 standard deviations.",
+        "source": "Supported by published figures of 0.96% and 0.81% for the S&P 500; measure the Dow's own from its daily closes before voice",
+        "status": "supplied"
+      },
+      {
+        "statement": "Burton Malkiel had students chart an imaginary stock from $50 by coin flips, half a point up for heads and down for tails; a chartist friend shown one chart urged buying it at once.",
+        "source": "A Random Walk Down Wall Street, as retold in several accounts; check the wording against the book",
+        "status": "supplied"
+      }
     ],
     "leaveOut": [
-      "The central limit theorem beyond one sentence",
+      "The central limit theorem by name or beyond the coin picture",
       "Square-root-of-time scaling (episode 5)",
       "The random walk as a second mechanism",
-      "Formal hypothesis tests, time series models, anything that reads as a trading recommendation"
+      "Volatility clustering, time series models, formal hypothesis tests",
+      "Portfolio insurance and the causes of the 1987 crash beyond one line",
+      "Anything that reads as a trading recommendation"
     ]
+  },
+  "voice": {
+    "script": "",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "source": "script"
   },
   "scenes": [
     {
-      "id": "hook-1987", "title": "The day that should never have happened", "short": "19 Oct 1987",
-      "start": 0, "end": 60, "category": "hook", "chapter": "hook", "hero": true,
-      "camera": { "shot": "Archive clipping laid on the page, then the bell curve with one mark far off it", "angle": "Flat, straight on", "move": "Slow push in", "transition": "The clipping slides onto the sheet" },
-      "narration": [],
-      "purpose": "Open on the puzzle: a one-day fall the bell curve says can never happen.",
-      "visuals": ["A duotone newsprint clipping of 19 October 1987 on the graph paper.", "A bell curve of ordinary days; the 1987 day marked more than 20 sigma to its left, far off the table."],
-      "motion": [], "onScreen": ["[ 19 OCT 1987 · 20σ ]", "−22.6%"],
-      "keep": ["−22.6% in one day", "more than 20 standard deviations on a bell fitted to ordinary days"],
-      "composition": "The clipping first, then the full page with the bell and the lone mark.",
-      "link": "To see why it should not have happened, build the bell from scratch.", "thumb": 0.6
+      "id": "hook-1987",
+      "title": "The day that should never have happened",
+      "short": "19 Oct 1987",
+      "start": 0,
+      "end": 78,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "Full dark page: one line falling from 9:30 AM to 4:00 PM, slips at the right",
+        "angle": "Flat, straight on",
+        "move": "Holds",
+        "transition": "Opens on the empty dark page; ends dissolving to cream under the title"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "Monday, the 19th of October, 1987."
+        },
+        {
+          "id": "p0102",
+          "say": "In New York the stock market opens, and prices begin to fall."
+        },
+        {
+          "id": "p0103",
+          "say": "They fall all morning. They fall all afternoon."
+        },
+        {
+          "id": "p0104",
+          "say": "At four o'clock the closing bell rings. The Dow Jones index has lost 22.6% of its value. In a single day."
+        },
+        {
+          "id": "p0105",
+          "say": "Nearly forty years later, it is still the worst day in the index's history. Nothing else comes close."
+        },
+        {
+          "id": "p0106",
+          "say": "And here is the strange part."
+        },
+        {
+          "id": "p0107",
+          "say": "Finance has a standard model of how much markets move from day to day. It is shaped like a bell, and many of the risk numbers you will ever be shown are built on it."
+        },
+        {
+          "id": "p0108",
+          "say": "That model can say how often a day like this should come along."
+        },
+        {
+          "id": "p0109",
+          "say": "Its answer: if the market had been open every day since the Big Bang, you should not have seen it once. You should not have come close."
+        },
+        {
+          "id": "p0110",
+          "say": "It happened anyway. On a Monday."
+        },
+        {
+          "id": "p0111",
+          "say": "So what is the model missing? To find out, we are going to build it ourselves, starting from nothing but a list of prices."
+        },
+        {
+          "id": "p0112",
+          "say": "And on the way we will answer a much older question. Is the stock market random?"
+        }
+      ],
+      "purpose": "Open on the event and its puzzle: a one-day fall that the standard model says can never happen. Promise to build that model from a list of prices.",
+      "visuals": [
+        "On \"Monday\": the tag types on over an empty dark page with a time axis, 9:30 AM to 4:00 PM, and a dot at 0%.",
+        "On \"begin to fall\": a thin indigo band, A NORMAL DAY ±1%, appears along zero; the line steps down out of it.",
+        "On \"all morning\": the line keeps falling to the right, terracotta hatching filling in under zero, a readout at its tip.",
+        "On \"closing bell\": the line stops at 4:00 PM with a ring; a ledger slip gives 2,246.74 → 1,738.74, −508 points.",
+        "On \"worst day\": a second slip ranks the three worst days as bars to scale: −22.6%, −12.9%, −12.8%.",
+        "On \"strange part\": both slips slide off.",
+        "On \"shaped like a bell\": the indigo band swells into a small bell standing on the zero line.",
+        "On \"how often\": a measuring line runs from the bell down to the ringed point.",
+        "On \"Big Bang\": a ledger of two rows of digits: the age of the universe in days (13 digits) and the model's wait (1 followed by 88 zeros, running off the slip).",
+        "On \"happened anyway\": the ringed point pulses once.",
+        "On \"list of prices\": the line and the bell fade to faint; a column of closing prices scrolls up the left edge.",
+        "On \"random?\": the title card, as the page dissolves from dark to cream."
+      ],
+      "motion": [],
+      "onScreen": [
+        "[ 19 OCT 1987 ]",
+        "A NORMAL DAY ±1%",
+        "−22.6%",
+        "2,246.74 → 1,738.74",
+        "1987 −22.6% · 2020 −12.9% · 1929 −12.8%",
+        "AGE OF THE UNIVERSE: 5,000,000,000,000 DAYS",
+        "THE MODEL'S WAIT: 1 FOLLOWED BY 88 ZEROS",
+        "Is the Stock Market Random?"
+      ],
+      "keep": [
+        "−22.6%, from 2,246.74 to 1,738.74",
+        "The three worst days drawn to scale",
+        "13 digits against 89 digits",
+        "The intraday line is drawn only from sourced values"
+      ],
+      "composition": "The falling line owns the left two thirds; slips come and go in a column at the right. Nothing else on the dark page.",
+      "link": "The page lightens to paper: back to ten ordinary years.",
+      "thumb": 0.3
     },
     {
-      "id": "daily-returns", "title": "One day, one number", "short": "Daily returns",
-      "start": 60, "end": 180, "category": "mechanism", "chapter": "mechanism",
-      "camera": { "shot": "Full page: the price path", "angle": "Flat, straight on", "move": "Holds", "transition": "The clipping slides away; no hard cut" },
-      "narration": [],
-      "purpose": "Turn a price path into daily returns, one number per trading day.",
-      "visuals": ["A jagged price path in ink.", "Each day's change is read off as a percent and lifted out as a small tile."],
-      "motion": [], "onScreen": ["DAILY RETURN", "+0.4%", "−1.1%"],
-      "establishes": ["A daily return is the day's change in percent."],
-      "composition": "The path across the page, tiles rising from it one at a time.", "thumb": 0.5
+      "id": "daily-returns",
+      "title": "One day, one number",
+      "short": "Daily returns",
+      "start": 78,
+      "end": 144,
+      "category": "mechanism",
+      "chapter": "mechanism",
+      "camera": {
+        "shot": "Full page: the price path; a push in on three days and back",
+        "angle": "Flat, straight on",
+        "move": "Pushes in on three days, pulls back",
+        "transition": "Starts on clean cream paper"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "Leave the crash for now. Take an ordinary stretch of market instead: ten years of trading. About 2,500 days."
+        },
+        {
+          "id": "p0202",
+          "say": "This is how a market is usually drawn. One line of prices, climbing and dipping."
+        },
+        {
+          "id": "p0203",
+          "say": "But prices hide what we care about. A move of 20 points is a big day when the index stands at 800, and a small one when it stands at 2,000."
+        },
+        {
+          "id": "p0204",
+          "say": "So we ask every day the same question: by what percentage did the price change?"
+        },
+        {
+          "id": "p0205",
+          "say": "From 1,000 up to 1,010: plus 1%."
+        },
+        {
+          "id": "p0206",
+          "say": "The next day, down to 1,005: minus half a percent."
+        },
+        {
+          "id": "p0207",
+          "say": "That number is called the day's return. One day, one number."
+        },
+        {
+          "id": "p0208",
+          "say": "Do it for all ten years, and the line of prices becomes 2,500 small numbers. Most of them tiny. A few of them not."
+        },
+        {
+          "id": "p0209",
+          "say": "Read in order, they look like noise. So we are going to stop reading them in order."
+        }
+      ],
+      "purpose": "Turn a price path into daily returns: one percent number per trading day.",
+      "visuals": [
+        "On \"ten years\": a price path draws across the whole page with a running day counter to 2,500.",
+        "On \"usually drawn\": the path finishes; a price axis rules itself.",
+        "On \"20 points\": two equal brackets on the path, one at 800 (+2.5%), one at 2,000 (+1.0%).",
+        "On \"same question\": the brackets go; the view pushes in on three consecutive days.",
+        "On \"plus 1%\": the step 1,000 → 1,010 lifts off as a tile, +1.0%.",
+        "On \"minus half\": the step 1,010 → 1,005 lifts off as a tile, −0.5%.",
+        "On \"return\": the label DAILY RETURN rules itself over the two tiles.",
+        "On \"all ten years\": the view pulls back; a tile lifts off every day and settles as a strip of up and down ticks.",
+        "On \"noise\": the price path fades out; the strip stays alone."
+      ],
+      "motion": [],
+      "onScreen": [
+        "2,500 TRADING DAYS",
+        "+20 PTS = +2.5%",
+        "+20 PTS = +1.0%",
+        "1,000 → 1,010 · +1.0%",
+        "1,010 → 1,005 · −0.5%",
+        "DAILY RETURN"
+      ],
+      "keep": [
+        "20 points is 2.5% at 800 and 1.0% at 2,000",
+        "1,000 → 1,010 → 1,005"
+      ],
+      "establishes": [
+        "A daily return is the day's change in percent."
+      ],
+      "composition": "The path across the page; then two day-dots and their tiles large and central; then the strip of returns.",
+      "link": "The strip of returns is what the next scene sorts.",
+      "thumb": 0.55
     },
     {
-      "id": "histogram", "title": "Days pile into bins", "short": "The histogram",
-      "start": 180, "end": 330, "category": "mechanism", "chapter": "mechanism", "hero": true,
-      "camera": { "shot": "Home frame: the histogram on the page at the left, a ledger slip at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The tiles fall into place; no cut" },
-      "narration": [],
-      "purpose": "The episode's main picture: returns fall one by one into bins and pile into a histogram; the mean is marked.",
-      "visuals": ["Return tiles drop into bins along a percent axis and stack in sage.", "The vertical axis counts trading days from zero.", "An indigo line marks the average day."],
-      "motion": [], "onScreen": ["TRADING DAYS", "DAILY RETURN %", "AVERAGE"],
-      "keep": ["The vertical axis counts trading days from zero", "Returns run along the horizontal axis with percent ticks"],
-      "establishes": ["Most days are small; the pile has a centre and a width."],
-      "composition": "Histogram unboxed on the page; the ledger slip at the right.", "thumb": 0.8
+      "id": "histogram",
+      "title": "Days pile into bins",
+      "short": "The histogram",
+      "start": 144,
+      "end": 238,
+      "category": "mechanism",
+      "chapter": "mechanism",
+      "hero": true,
+      "camera": {
+        "shot": "Full page: the bins under the strip of returns",
+        "angle": "Flat, straight on",
+        "move": "Holds",
+        "transition": "The axis rules itself under the strip; no cut"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "Draw a ruler of returns. Zero in the middle, gains to the right, losses to the left."
+        },
+        {
+          "id": "p0302",
+          "say": "Cut it into bins, each half a percent wide."
+        },
+        {
+          "id": "p0303",
+          "say": "Now take the first day. Plus 1%. It drops into its bin."
+        },
+        {
+          "id": "p0304",
+          "say": "The second day, minus a half. The third. The fourth."
+        },
+        {
+          "id": "p0305",
+          "say": "Every day is one block, and the height of a pile is the number of days that landed there."
+        },
+        {
+          "id": "p0306",
+          "say": "Now let all 2,500 fall."
+        },
+        {
+          "id": "p0307",
+          "pause": "The days rain into the bins and the piles settle.",
+          "seconds": 3.5
+        },
+        {
+          "id": "p0308",
+          "say": "A shape appears. And you would get much the same shape from almost any market, in almost any decade."
+        },
+        {
+          "id": "p0309",
+          "say": "A tall crowd in the middle. On most days the market barely moves."
+        },
+        {
+          "id": "p0310",
+          "say": "Thinner on both sides. A move of 2% is unusual."
+        },
+        {
+          "id": "p0311",
+          "say": "And at the edges, almost nothing. A day of 3 or 4% is rare."
+        },
+        {
+          "id": "p0312",
+          "say": "This picture is called a histogram, and we will ask it two questions."
+        },
+        {
+          "id": "p0313",
+          "say": "First: where is its middle?"
+        },
+        {
+          "id": "p0314",
+          "say": "Add up all 2,500 returns and divide by 2,500. The average day is a gain of 0.04%."
+        },
+        {
+          "id": "p0315",
+          "say": "Four hundredths of a percent. It looks like nothing. But that small lean to the right, repeated every trading day, adds up to about 10% a year. It is the reason people invest at all."
+        },
+        {
+          "id": "p0316",
+          "say": "The second question is the one that matters today. How wide is the pile?"
+        }
+      ],
+      "purpose": "The episode's main picture: returns fall one by one into bins and pile into a histogram. Read its shape, mark its average, ask for its width.",
+      "visuals": [
+        "On \"ruler\": a horizontal axis from −4% to +4% rules itself along the lower third.",
+        "On \"bins\": sixteen thin dividers rise from it.",
+        "On \"first day\": the first tile leaves the strip, shows +1.0%, falls into its bin and becomes one sage block.",
+        "On \"second day\": three more tiles fall, each a little faster.",
+        "On \"one block\": a vertical axis, TRADING DAYS, rules itself from zero.",
+        "On \"all 2,500\": the strip empties left to right; tiles rain into the bins under a running counter.",
+        "On \"shape\": an ink outline traces the top of the piles once.",
+        "On \"tall crowd\": the four middle piles brighten: −1% to +1%, 1,925 days.",
+        "On \"thinner\": the piles round ±2% brighten instead.",
+        "On \"edges\": the outermost piles brighten, a few blocks each.",
+        "On \"histogram\": every pile returns to full strength.",
+        "On \"middle\": an indigo line sweeps in and settles just right of zero.",
+        "On \"0.04%\": a ledger slip: the sum over the count.",
+        "On \"10% a year\": on the slip, 0.04% repeated down a column folds into one line.",
+        "On \"how wide\": a double-headed arrow opens across the pile with a question mark."
+      ],
+      "motion": [],
+      "onScreen": [
+        "DAILY RETURN",
+        "TRADING DAYS",
+        "2,500",
+        "−1% TO +1%: 1,925 DAYS",
+        "HISTOGRAM",
+        "AVERAGE = +0.04%",
+        "× 250 DAYS ≈ +10% A YEAR",
+        "HOW WIDE?"
+      ],
+      "keep": [
+        "The vertical axis counts trading days from zero",
+        "Half-percent bins from −4% to +4%",
+        "Average +0.04%, about 10% a year"
+      ],
+      "establishes": [
+        "Most days are small; the pile has a middle and a width."
+      ],
+      "composition": "The strip above, the bins below, the falling tile the only moving thing until the rain. Then the histogram unboxed on the page.",
+      "link": "The HOW WIDE? arrow carries into the formula.",
+      "thumb": 0.5
     },
     {
-      "id": "standard-deviation", "title": "How wide is ordinary?", "short": "Standard deviation",
-      "start": 330, "end": 480, "category": "formula", "chapter": "mechanism",
-      "camera": { "shot": "Home frame: the histogram at the left, the formula card at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The formula card slides in" },
-      "narration": [],
-      "purpose": "Build the one formula, standard deviation, from the histogram: distance from the average, squared, averaged, rooted. Name it volatility.",
-      "visuals": ["Distances from the average are measured on the histogram.", "The formula card assembles term by term, each term underlined in its chart counterpart's colour.", "The arithmetic runs in a right-aligned ledger column."],
-      "motion": [], "onScreen": ["σ", "VOLATILITY"],
-      "establishes": ["Standard deviation is the typical distance of a day from the average; in finance it is called volatility."],
-      "composition": "Chart left, formula card and ledger right.", "thumb": 0.7
+      "id": "standard-deviation",
+      "title": "How wide is ordinary?",
+      "short": "Standard deviation",
+      "start": 238,
+      "end": 358,
+      "category": "formula",
+      "chapter": "mechanism",
+      "camera": {
+        "shot": "Home frame: the histogram at the left, the working slip then the formula card at the right",
+        "angle": "Flat, straight on",
+        "move": "Holds",
+        "transition": "The histogram slides to the left third; the slip slides in"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "Width is what risk looks like. In a narrow pile, every day is much like every other. In a wide one, some days hurt."
+        },
+        {
+          "id": "p0402",
+          "say": "We want a single number for that width. Let us build it from just five days, so that every step stays in view."
+        },
+        {
+          "id": "p0403",
+          "say": "Plus 2, zero, plus 4, minus 2, plus 1."
+        },
+        {
+          "id": "p0404",
+          "say": "Their average is plus 1%."
+        },
+        {
+          "id": "p0405",
+          "say": "Now measure how far each day sits from that average."
+        },
+        {
+          "id": "p0406",
+          "say": "The natural next step is to average those distances. Try it, and you get exactly zero. The days above the average cancel the days below it. They always will."
+        },
+        {
+          "id": "p0407",
+          "say": "So first we square each distance. Squaring makes every one of them positive, and it makes the far days count for much more than the near ones."
+        },
+        {
+          "id": "p0408",
+          "say": "Average the squares: 20 divided by 5 is 4."
+        },
+        {
+          "id": "p0409",
+          "say": "Then take the square root, to get back from squared percent to percent. Two."
+        },
+        {
+          "id": "p0410",
+          "say": "2%. That is the typical distance between one of these days and their average."
+        },
+        {
+          "id": "p0411",
+          "say": "The number is called the standard deviation, and it is written with the Greek letter sigma."
+        },
+        {
+          "id": "p0412",
+          "say": "Here it is as a formula. Read it in the order we built it: each day's distance from the average, squared, added up, divided by the number of days, and then the square root."
+        },
+        {
+          "id": "p0413",
+          "say": "Now feed it all 2,500 days."
+        },
+        {
+          "id": "p0414",
+          "say": "1%. On a typical day, this market ends about 1% away from its average, up or down."
+        },
+        {
+          "id": "p0415",
+          "say": "Finance gives this number its own name: volatility. When people say a market has become more volatile, this is the number that went up."
+        },
+        {
+          "id": "p0416",
+          "say": "In money: with 10,000 dollars invested, an ordinary day moves you about 100 dollars one way or the other."
+        }
+      ],
+      "purpose": "Build the one formula, standard deviation, from five days: distance from the average, squared, averaged, rooted. Feed it the whole histogram and name the result volatility.",
+      "visuals": [
+        "On \"narrow pile\": two small outline piles beside the histogram, one narrow, one wide, same middle; a terracotta tick on the wide one's far day.",
+        "On \"five days\": the outlines go; a blank slip slides in; the histogram dims.",
+        "On \"Plus 2\": five tiles land on the slip, and as five dots on a short axis under them.",
+        "On \"average\": a ledger line, (2 + 0 + 4 − 2 + 1) ÷ 5 = +1; an indigo mark at +1.",
+        "On \"how far\": an arrow from the mark to each dot: +1, −1, +3, −3, 0.",
+        "On \"exactly zero\": the arrows slide together and cancel in pairs; the ledger sums to 0.",
+        "On \"square\": each arrow becomes a square of that side: 1, 1, 9, 9, 0.",
+        "On \"20 divided by 5\": the squares add in the ledger to 20, then ÷ 5 = 4.",
+        "On \"square root\": one square of area 4; its side measures 2.",
+        "On \"2%\": the side is laid on the short axis as a band round the indigo mark.",
+        "On \"sigma\": the band is labelled σ = 2%, STANDARD DEVIATION.",
+        "On \"formula\": the working folds into the formula card; its terms light in the order spoken, x underlined in sage, μ in indigo.",
+        "On \"all 2,500\": the histogram returns to full strength; its blocks stream into the card's Σ; N turns from 5 to 2,500.",
+        "On \"1%\": σ = 1.0% prints on the card; a sage band opens on the histogram from −1% to +1%.",
+        "On \"volatility\": the card's footer rules itself; the band breathes wider once and returns.",
+        "On \"10,000 dollars\": a ledger line under the card: $10,000 × 1% = ±$100."
+      ],
+      "motion": [],
+      "onScreen": [
+        "+2 · 0 · +4 · −2 · +1",
+        "(2 + 0 + 4 − 2 + 1) ÷ 5 = +1",
+        "+1 − 1 + 3 − 3 + 0 = 0",
+        "1 · 1 · 9 · 9 · 0",
+        "20 ÷ 5 = 4",
+        "√4 = 2",
+        "σ = 2%",
+        "σ = √( Σ (x − μ)² ÷ N )",
+        "σ = 1.0%",
+        "VOLATILITY (STANDARD DEVIATION)",
+        "$10,000 × 1% = ±$100"
+      ],
+      "keep": [
+        "Five days +2, 0, +4, −2, +1: average +1, distances sum to 0, squares sum to 20, σ = 2%",
+        "All 2,500 days: σ = 1.0%",
+        "Each formula term underlined in its chart counterpart's colour"
+      ],
+      "establishes": [
+        "Standard deviation is the typical distance of a day from the average; in finance it is called volatility."
+      ],
+      "composition": "Histogram dimmed at the left, the working large on the slip at the right, one step at a time; then the card and the lit ±1σ band.",
+      "link": "The formula card slides off; the shape itself becomes the question.",
+      "thumb": 0.75
     },
     {
-      "id": "bell-curve", "title": "The bell and one sigma", "short": "The bell",
-      "start": 480, "end": 600, "category": "mechanism", "chapter": "mechanism",
-      "camera": { "shot": "Full page: the histogram with the bell laid over it", "angle": "Flat, straight on", "move": "Holds", "transition": "The slips slide away; no hard cut" },
-      "narration": [],
-      "purpose": "Lay the bell curve over the histogram and say what one, two and three sigma mean. One sentence on why a bell appears: many small independent pushes add up.",
-      "visuals": ["An indigo bell is laid over the sage bars.", "A second row of ticks under the axis counts in sigmas."],
-      "motion": [], "onScreen": ["1σ", "2σ", "3σ"],
-      "keep": ["Percent ticks and a separate row of sigma ticks"],
-      "establishes": ["On the bell, days beyond a few sigma are almost impossible."],
-      "composition": "The chart takes the whole page.", "thumb": 0.6
+      "id": "malkiel-coin",
+      "title": "The chart drawn by a coin",
+      "short": "The coin chart",
+      "start": 358,
+      "end": 438,
+      "category": "beat",
+      "chapter": "mechanism",
+      "camera": {
+        "shot": "Full page: the coin's chart; the market's histogram waits as a slip at the top right",
+        "angle": "Flat, straight on",
+        "move": "Holds",
+        "transition": "The histogram shrinks to a slip; an empty chart rules itself"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "Before we use sigma, look again at that shape, and ask where it could come from."
+        },
+        {
+          "id": "p0502",
+          "say": "Burton Malkiel, an economist at Princeton, once set his students a task."
+        },
+        {
+          "id": "p0503",
+          "say": "Invent a stock, and start it at 50 dollars. Every day, flip a coin. Heads, it closes half a point higher. Tails, half a point lower."
+        },
+        {
+          "id": "p0504",
+          "say": "Flip. Step. Flip. Step."
+        },
+        {
+          "id": "p0505",
+          "say": "A chart drawn this way has no company behind it, no news and no earnings. It is pure chance."
+        },
+        {
+          "id": "p0506",
+          "say": "Malkiel took one of these charts to a friend who read price patterns for a living, and did not say where it came from."
+        },
+        {
+          "id": "p0507",
+          "say": "The chartist was thrilled. They had to buy this stock, he said, immediately."
+        },
+        {
+          "id": "p0508",
+          "say": "It was a coin."
+        },
+        {
+          "id": "p0509",
+          "say": "Now do to the coin what we did to the market. Let it run for years, add up its flips a month at a time, and drop each month's total into a bin."
+        },
+        {
+          "id": "p0510",
+          "pause": "The months rain into the bins.",
+          "seconds": 2.5
+        },
+        {
+          "id": "p0511",
+          "say": "The same shape. Whenever many small pushes are added together, each one independent of the others, the total piles up like this."
+        },
+        {
+          "id": "p0512",
+          "say": "And a market day is just that kind of total: thousands of buyers and sellers, each giving the price a small push."
+        }
+      ],
+      "purpose": "The title's question as a story, and where the bell comes from: a chart drawn by coin flips fooled a professional, and the coin's totals pile into the market's shape.",
+      "visuals": [
+        "On \"that shape\": the histogram's outline is traced; the chart shrinks to a slip at the top right.",
+        "On \"Malkiel\": a typeset name tag; an empty small chart rules itself.",
+        "On \"50 dollars\": a dot at $50; the coin shows H, then T; the rule is written under it.",
+        "On \"Flip. Step.\": the coin flips on each word and the path takes one step; then it runs on for a hundred flips.",
+        "On \"pure chance\": the finished path sits on the page looking like any stock chart.",
+        "On \"price patterns\": the coin slides off; pencil marks draw over the path: a trend line, a circled breakout.",
+        "On \"immediately\": a stamp lands on the chart: CHARTIST'S VERDICT: BUY.",
+        "On \"a coin\": the pencil marks and the stamp fade; the coin slides back.",
+        "On \"a month at a time\": the path runs on and shrinks; brackets mark off months; each month's net move falls as a tile into bins below.",
+        "On \"same shape\": the market's histogram slip comes down beside the coin's pile; one outline is laid over both.",
+        "On \"small push\": over one block of the market's pile, many tiny up and down arrows add into one short arrow."
+      ],
+      "motion": [],
+      "onScreen": [
+        "[ B. MALKIEL · PRINCETON ]",
+        "START $50 · HEADS +½ · TAILS −½",
+        "100 FLIPS",
+        "CHARTIST'S VERDICT: BUY",
+        "ONE MONTH = 21 FLIPS",
+        "THE COIN · THE MARKET",
+        "THOUSANDS OF SMALL PUSHES = ONE DAY"
+      ],
+      "keep": [
+        "Starts at $50; half a point up for heads, down for tails",
+        "The coin-flip chart is a jagged path of single up and down steps",
+        "The chartist is reported, not quoted"
+      ],
+      "establishes": [
+        "A chart of pure chance looks like a stock chart.",
+        "Many small independent pushes added together pile into a bell."
+      ],
+      "composition": "The coin and its chart central; the stamp over the chart; then two piles side by side under one outline.",
+      "link": "The market's histogram returns to full size for the bell.",
+      "thumb": 0.45
     },
     {
-      "id": "malkiel-coin", "title": "The chart drawn by a coin", "short": "The coin chart",
-      "start": 600, "end": 690, "category": "beat", "chapter": "mechanism",
-      "camera": { "shot": "Home frame: the coin-flip chart as a slip beside the histogram", "angle": "Flat, straight on", "move": "Holds", "transition": "The slip slides in" },
-      "narration": [],
-      "purpose": "The title's question as a story: a chart drawn by coin flips fooled a professional chartist.",
-      "visuals": ["A coin flips; each flip adds one up or down step to a jagged path.", "The finished path reads as a stock chart."],
-      "motion": [], "onScreen": ["HEADS ↑", "TAILS ↓"],
-      "keep": ["The coin-flip chart is a jagged path of single up and down steps"],
-      "composition": "The coin and its path on a slip at the right.", "thumb": 0.7
+      "id": "bell-curve",
+      "title": "The bell and the ruler",
+      "short": "The bell",
+      "start": 438,
+      "end": 511,
+      "category": "mechanism",
+      "chapter": "mechanism",
+      "hero": true,
+      "camera": {
+        "shot": "Full page: the histogram with the bell over it; a push in on the bell's right foot and back",
+        "angle": "Flat, straight on",
+        "move": "Pushes in on the right foot, pulls back",
+        "transition": "The coin's pile slides off; the histogram grows to the page"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "Mathematicians have a curve for exactly this shape. It is called the normal distribution: the bell curve."
+        },
+        {
+          "id": "p0602",
+          "say": "Lay it over the market's pile, and at first glance it fits."
+        },
+        {
+          "id": "p0603",
+          "say": "The bell has a remarkable property. Two numbers draw all of it. The average says where its middle goes. Sigma says how wide it spreads. Nothing else is needed."
+        },
+        {
+          "id": "p0604",
+          "say": "And that turns sigma into a ruler."
+        },
+        {
+          "id": "p0605",
+          "say": "Within one sigma of the average, the bell holds 68% of all days. About two days in three."
+        },
+        {
+          "id": "p0606",
+          "say": "Within two sigma, 95%. A day outside that comes about once a month."
+        },
+        {
+          "id": "p0607",
+          "say": "A day beyond three sigma: once in a year and a half."
+        },
+        {
+          "id": "p0608",
+          "say": "After that, the bell's feet fall away very fast. Four sigma: once in 63 years."
+        },
+        {
+          "id": "p0609",
+          "say": "Five sigma: once in 7,000 years. That is longer than writing has existed."
+        },
+        {
+          "id": "p0610",
+          "say": "Six sigma: once in two million years."
+        },
+        {
+          "id": "p0611",
+          "say": "This is why the bell is so attractive. Measure one number, and it tells you how often to expect a day of any size."
+        },
+        {
+          "id": "p0612",
+          "say": "That is the standard model. So let us use it."
+        }
+      ],
+      "purpose": "Lay the bell over the histogram, show that two numbers draw it, and turn sigma into a ruler: how long the bell says to wait for a day of each size.",
+      "visuals": [
+        "On \"bell curve\": an indigo curve draws itself beside the histogram.",
+        "On \"fits\": the curve slides over the piles.",
+        "On \"Two numbers\": two flat ink handles under the axis: μ slides the bell sideways and back, σ squeezes and stretches it and back.",
+        "On \"ruler\": the handles go; a second row of ticks, −3σ to +3σ, rules itself under the percent ticks.",
+        "On \"68%\": the area under the bell between ±1σ fills pale indigo.",
+        "On \"95%\": the fill widens to ±2σ; a ladder slip starts at the right: BEYOND 2σ, ONCE A MONTH.",
+        "On \"three sigma\": the fill widens to ±3σ; second rung: ONCE IN 1.5 YEARS.",
+        "On \"Four sigma\": the view pushes in on the bell's right foot, flat on the axis by 4σ; third rung: ONCE IN 63 YEARS.",
+        "On \"Five sigma\": fourth rung: ONCE IN 7,000 YEARS.",
+        "On \"Six sigma\": fifth rung: ONCE IN 2,000,000 YEARS. The rungs' bars are logarithmic, so the ladder widens evenly.",
+        "On \"one number\": the view pulls back; a thin underline ties σ = 1.0% to the ladder.",
+        "On \"use it\": the page starts to darken."
+      ],
+      "motion": [],
+      "onScreen": [
+        "NORMAL MODEL (BELL CURVE)",
+        "μ = +0.04% · σ = 1.0%",
+        "−3σ −2σ −1σ 0 +1σ +2σ +3σ",
+        "±1σ: 68%",
+        "±2σ: 95%",
+        "BEYOND 2σ: ONCE A MONTH",
+        "BEYOND 3σ: ONCE IN 1.5 YEARS",
+        "BEYOND 4σ: ONCE IN 63 YEARS",
+        "BEYOND 5σ: ONCE IN 7,000 YEARS",
+        "BEYOND 6σ: ONCE IN 2,000,000 YEARS"
+      ],
+      "keep": [
+        "Percent ticks and a separate row of sigma ticks",
+        "68% and 95%",
+        "The waiting times: a month, 1.5 years, 63 years, 7,000 years, 2 million years"
+      ],
+      "establishes": [
+        "On the bell, days beyond a few sigma are almost impossible."
+      ],
+      "composition": "The chart takes the whole page; the ladder slip grows rung by rung at the right.",
+      "link": "The page darkens; the chart and the ladder are carried into 1987.",
+      "thumb": 0.7
     },
     {
-      "id": "fat-tails", "title": "1987 lands off the table", "short": "Fat tails",
-      "start": 690, "end": 820, "category": "twist", "chapter": "twist", "hero": true,
-      "camera": { "shot": "Full page: the histogram pulls back along a broken axis to the 1987 day", "angle": "Flat, straight on", "move": "Pulls back to the left", "transition": "The slip slides away; the axis extends" },
-      "narration": [],
-      "purpose": "The twist: the 1987 day lies far outside the bell. Markets are random, but with fat tails.",
-      "visuals": ["The axis breaks and runs far to the left.", "One terracotta bar, one unit tall, stands alone with a callout.", "The bell's line is flat on zero long before it."],
-      "motion": [], "onScreen": ["19 OCT 1987", "−22.6%", "FAT TAILS"],
-      "keep": ["The 1987 day is one unit tall, far left on a broken axis, marked by a callout"],
-      "establishes": ["The bell fits ordinary days and misses the extreme ones."],
-      "composition": "The histogram small at the right, the lone bar at the far left.", "thumb": 0.7
+      "id": "off-the-ruler",
+      "title": "1987 on the ruler",
+      "short": "Off the ruler",
+      "start": 511,
+      "end": 554,
+      "category": "twist",
+      "chapter": "twist",
+      "hero": true,
+      "camera": {
+        "shot": "Full dark page: the axis breaks and runs far left to one block; the ladder takes the centre",
+        "angle": "Flat, straight on",
+        "move": "Pulls back to the left",
+        "transition": "The page dissolves to dark; the chart stays put"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "October 1987. In the years before, the Dow's sigma was about 1% a day. An ordinary market."
+        },
+        {
+          "id": "p0702",
+          "say": "The 19th of October: minus 22.6%. More than 20 sigma."
+        },
+        {
+          "id": "p0703",
+          "say": "Our ruler stopped at six. Keep climbing. Seven sigma: once in a billion and a half years."
+        },
+        {
+          "id": "p0704",
+          "say": "Ten sigma: a wait whose number of days has 23 digits."
+        },
+        {
+          "id": "p0705",
+          "say": "Twenty sigma: 89 digits."
+        },
+        {
+          "id": "p0706",
+          "say": "The universe is about five trillion days old. Thirteen digits."
+        },
+        {
+          "id": "p0707",
+          "say": "The model does not call this day unlikely. It calls it impossible."
+        },
+        {
+          "id": "p0708",
+          "pause": "The lone block and the distant bell hold.",
+          "seconds": 1.5
+        },
+        {
+          "id": "p0709",
+          "say": "And there it is, in the record books."
+        }
+      ],
+      "purpose": "Pay off the hook with the ruler the viewer now owns: put 1987 on it and count how far past the ladder's top it lies.",
+      "visuals": [
+        "On \"October 1987\": the tag types on; the bell and its ticks hold, small, at the right of the dark page.",
+        "On \"minus 22.6%\": the axis breaks and runs far left; one terracotta block, one unit tall, stands alone with a callout.",
+        "On \"Seven sigma\": the ladder takes the centre and adds a rung.",
+        "On \"Ten sigma\": a rung written out as 23 digits.",
+        "On \"Twenty sigma\": the last rung's 89 digits run across the page and wrap.",
+        "On \"five trillion\": directly under it, right-aligned to the same edge, 13 digits.",
+        "On \"impossible\": the ladder slides off; a dimension line joins the lone block to the distant bell.",
+        "On \"record books\": the ledger of the two closes returns beside the block."
+      ],
+      "motion": [],
+      "onScreen": [
+        "[ 19 OCT 1987 ]",
+        "σ ≈ 1%",
+        "−22.6% · MORE THAN 20σ",
+        "7σ: ONCE IN 1,500,000,000 YEARS",
+        "10σ: 65,000,000,000,000,000,000,000 DAYS",
+        "20σ: 1 FOLLOWED BY 88 ZEROS",
+        "AGE OF THE UNIVERSE: 5,000,000,000,000 DAYS",
+        "THE MODEL: IMPOSSIBLE",
+        "2,246.74 → 1,738.74"
+      ],
+      "keep": [
+        "The 1987 day is one unit tall, far left on a broken axis, marked by a callout",
+        "23 digits, 89 digits, 13 digits"
+      ],
+      "establishes": [
+        "The bell does not just rate 1987 as rare; it rules it out."
+      ],
+      "composition": "The histogram small at the right edge, the lone block at the far left, the ladder between them while it is spoken.",
+      "link": "The page dissolves back to cream; the axis closes up to the ordinary decade.",
+      "thumb": 0.3
     },
     {
-      "id": "fact-sheet-volatility", "title": "Volatility, stamped", "short": "Fact sheet",
-      "start": 820, "end": 900, "category": "close", "chapter": "close",
-      "camera": { "shot": "The fund fact sheet laid on the page", "angle": "Flat, straight on", "move": "Holds", "transition": "The sheet slides onto the page" },
-      "narration": [],
-      "purpose": "Stamp the first number on the fact sheet with its blind spot, then the closing lines.",
-      "visuals": ["The mostly blank fact sheet.", "VOLATILITY 15.8% is stamped into its row, with the blind spot beside it."],
-      "motion": [], "onScreen": ["VOLATILITY 15.8%", "ASSUMES THE BELL"],
-      "keep": ["Volatility 15.8%", "Blind spot: it assumes the bell"],
-      "composition": "The fact sheet as a slip, centred.",
-      "link": "Closes the video; the playlist carries on.", "thumb": 0.5
+      "id": "fat-tails",
+      "title": "Fat tails",
+      "short": "Fat tails",
+      "start": 554,
+      "end": 647,
+      "category": "twist",
+      "chapter": "twist",
+      "hero": true,
+      "camera": {
+        "shot": "Full page: a push in on the histogram's feet, then back; slips at the right",
+        "angle": "Flat, straight on",
+        "move": "Pushes in on the tails, pulls back",
+        "transition": "The page dissolves to cream; the axis closes up"
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "One freak day could be waved away. So go back to the ten quiet years, and look closely at the edges of the pile."
+        },
+        {
+          "id": "p0802",
+          "say": "Beyond three sigma, the bell expects about 7 days out of 2,500."
+        },
+        {
+          "id": "p0803",
+          "say": "Count the blocks. 38."
+        },
+        {
+          "id": "p0804",
+          "say": "Beyond four sigma, the bell allows one day in 63 years. This single decade has 9."
+        },
+        {
+          "id": "p0805",
+          "say": "And look at the middle. The real pile stands taller than the bell there. The market has more very quiet days than the model expects, and more violent ones, with fewer in between."
+        },
+        {
+          "id": "p0806",
+          "say": "Statisticians call this shape fat tails."
+        },
+        {
+          "id": "p0807",
+          "say": "It did not end in 1987. A fall of 7% in one day is a seven sigma event: the bell allows one in three billion years. Since that October, the Dow has done it nine more times."
+        },
+        {
+          "id": "p0808",
+          "say": "Why does the bell fail out here? Remember where it comes from: many small pushes, each independent of the others."
+        },
+        {
+          "id": "p0809",
+          "say": "On most days that describes a market well. But on some days people sell because other people are selling. The pushes stop being independent. They line up."
+        },
+        {
+          "id": "p0810",
+          "say": "So, is the stock market random? From one day to the next, yes. Random enough that a coin can pass for it."
+        },
+        {
+          "id": "p0811",
+          "say": "But it is not the coin's kind of random. A coin has no October 1987 in it. A market does."
+        }
+      ],
+      "purpose": "The twist in full: the ordinary decade's own tails hold far more days than the bell allows, it kept happening after 1987, and the reason is that the pushes stop being independent. Answer the title.",
+      "visuals": [
+        "On \"edges of the pile\": the view pushes in on the feet; the vertical axis stretches so single blocks can be counted.",
+        "On \"about 7 days\": the area under the bell beyond ±3σ is outlined, holding seven faint block outlines.",
+        "On \"38\": the real blocks beyond ±3σ fill with terracotta hatching one by one under a counter.",
+        "On \"has 9\": the blocks beyond ±4σ get rings.",
+        "On \"the middle\": the view pulls back; the piles' excess over the bell is marked at the centre, the bell's excess at the shoulders.",
+        "On \"fat tails\": the two hatched tails are labelled.",
+        "On \"nine more times\": a slip of nine dated rows, each fall a hatched bar to scale.",
+        "On \"many small pushes\": the slip slides off; over one central block, mixed up and down arrows add to a short arrow.",
+        "On \"line up\": over a block in the left tail, the arrows turn one after another to point down and add into one long terracotta arrow.",
+        "On \"random?\": the coin's chart and a real stretch of the price path side by side, unlabelled, then labelled.",
+        "On \"October 1987\": under each chart its largest single step is bracketed: the coin's like every other, the market's a cliff."
+      ],
+      "motion": [],
+      "onScreen": [
+        "THE BELL: 7 DAYS",
+        "THE MARKET: 38 DAYS",
+        "BEYOND 4σ · THE BELL: 1 IN 63 YEARS · THE MARKET: 9 IN 10 YEARS",
+        "−1σ TO +1σ · THE BELL: 1,707 · THE MARKET: 1,925",
+        "FAT TAILS",
+        "1987 −8.0% · 1997 −7.2% · 2001 −7.1% · 2008 −7.3% −7.9% −7.7% · 2020 −7.8% −10.0% −12.9%",
+        "INDEPENDENT",
+        "NOT INDEPENDENT",
+        "COIN · MARKET",
+        "LARGEST STEP: ½ POINT · LARGEST STEP: −22.6%"
+      ],
+      "keep": [
+        "Beyond 3σ: the bell 7, the market 38",
+        "Beyond 4σ: the bell one in 63 years, the market 9 in the decade",
+        "Within 1σ: the bell 1,707, the market 1,925",
+        "Nine more falls of 7% or more since 19 October 1987",
+        "Terracotta zones are hatched; nothing rests on red against green alone"
+      ],
+      "establishes": [
+        "The bell fits ordinary days and misses the extreme ones.",
+        "The market is random day to day, but with fat tails."
+      ],
+      "composition": "The tails large while they are counted; then the whole chart; then two small charts side by side, their largest steps bracketed.",
+      "link": "The histogram shrinks to a slip for the fact sheet.",
+      "thumb": 0.25
+    },
+    {
+      "id": "fact-sheet-volatility",
+      "title": "Volatility, stamped",
+      "short": "Fact sheet",
+      "start": 647,
+      "end": 704,
+      "category": "close",
+      "chapter": "close",
+      "camera": {
+        "shot": "The fund fact sheet on the page, the small histogram beside its volatility row",
+        "angle": "Flat, straight on",
+        "move": "Holds",
+        "transition": "The sheet slides onto the page; the last two lines dissolve to the dark page"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "Here is where you will meet this number in real life."
+        },
+        {
+          "id": "p0902",
+          "say": "Every investment fund publishes a fact sheet, and on it there is a line called volatility."
+        },
+        {
+          "id": "p0903",
+          "say": "For this fund: 15.8% a year. Funds quote it per year, but it is the same measurement we made. It works out to about 1% a day."
+        },
+        {
+          "id": "p0904",
+          "say": "You now know exactly what that line is. It is sigma: the width of the pile of the fund's returns."
+        },
+        {
+          "id": "p0905",
+          "say": "And you know its blind spot. Volatility describes the ordinary days, and it trusts the bell for everything beyond them."
+        },
+        {
+          "id": "p0906",
+          "say": "It tells you how rough a normal day will be. It does not tell you how bad the worst day can get."
+        },
+        {
+          "id": "p0907",
+          "say": "On the 19th of October 1987, the bell's answer to that was: impossible."
+        },
+        {
+          "id": "p0908",
+          "say": "The market's answer is still the record."
+        }
+      ],
+      "purpose": "Stamp the first number on the fact sheet with its blind spot, and close on the hook's day.",
+      "visuals": [
+        "On \"real life\": the fund fact sheet slides onto the page: headings, empty rows.",
+        "On \"volatility\": one row's heading darkens; the others stay faint.",
+        "On \"15.8%\": the number is stamped into the row; a ledger line under it: ≈ 1.0% A DAY.",
+        "On \"sigma\": the small histogram slides beside the row, its ±1σ band lit.",
+        "On \"blind spot\": a terracotta stamp lands beside the number; the small histogram's tails hatch.",
+        "On \"worst day\": on the small histogram, the 1987 block appears at the end of a broken axis.",
+        "On \"impossible\": the page dissolves to dark: the lone block, the distant bell.",
+        "On \"the record\": −22.6% holds alone."
+      ],
+      "motion": [],
+      "onScreen": [
+        "FUND FACT SHEET",
+        "VOLATILITY 15.8% A YEAR ≈ 1.0% A DAY",
+        "σ",
+        "BLIND SPOT: ASSUMES THE BELL",
+        "THE MODEL: IMPOSSIBLE",
+        "−22.6%"
+      ],
+      "keep": [
+        "Volatility 15.8%",
+        "Blind spot: it assumes the bell"
+      ],
+      "composition": "The fact sheet as a slip, centred, the small histogram at its left; then the dark page with one number.",
+      "link": "Closes the video; the end card and the playlist follow.",
+      "thumb": 0.4
     }
   ]
 }
