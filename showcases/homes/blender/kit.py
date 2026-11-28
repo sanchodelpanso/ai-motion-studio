@@ -13,8 +13,10 @@ birch, oak, charcoal, steel, concrete, sage, foliage, glass, terra, lamp, rubber
 
   /Applications/Blender.app/Contents/MacOS/Blender -b -P showcases/homes/blender/kit.py
 """
+import json
 import math
 import os
+import sys
 
 import bmesh
 import bpy
@@ -30,6 +32,7 @@ PAL = {
     "linen": "#e6dfd2", "sand": "#d5cbb9", "white": "#f4f1ea", "birch": "#d9c3a0", "oak": "#b99670", "walnut": "#8a6a4c",
     "charcoal": "#4a4744", "steel": "#9b9a96", "concrete": "#c9c6bf", "sage": "#a3ad94", "foliage": "#93a07c",
     "glass": "#d4dcdc", "terra": "#a5503a", "lamp": "#f3e3c2", "rubber": "#2f2d2b", "black": "#2f2e2c", "cream": "#efe9dc",
+    "cab": "#f6f4ef", "chassis": "#8a867f", "tank": "#d9d6cf", "tyre": "#66625c", "rim": "#e6e3dc", "trailer": "#b3afa7", "deck": "#dccaa9", "tint": "#9aa6a8", "board": "#f0ebe0", "beacon": "#e0a34a",
 }
 
 
@@ -49,6 +52,7 @@ def mat(name):
         b = m.node_tree.nodes.get("Principled BSDF")
         b.inputs["Base Color"].default_value = (*lin(PAL[name]), 1)
         b.inputs["Roughness"].default_value = 0.9
+        m.diffuse_color = (*lin(PAL[name]), 1)
         MATS[name] = m
     return MATS[name]
 
@@ -450,69 +454,198 @@ def prism(profile, y0, y1, material, bevel=0.03, seg=3):
     return obj_from(bm, "prism", material)
 
 
-def truck():
-    """A cab-over tractor, as the sheets draw it (a tall cab with a raked screen, a roof deflector, side skirts), coupled
-    to a low-bed trailer: 13.2 m of deck at 0.9 m; the nose toward +x. The page stands a module on the deck."""
+# The truck, in parts the page drives: all in the tractor's frame, the kingpin over the origin, the nose toward +x.
+# TRUCK: where the page stands the wheels (x along, half-track y, radius), in metres.
+TRUCK = {
+    "steer": {"x": 3.75, "y": 1.02, "r": 0.52}, "drive": {"x": [0.3, -1.05], "y": 0.92, "r": 0.52},
+    "trailer": {"x": [-12.2, -13.5, -14.8], "y": 0.98, "r": 0.4}, "cabPivot": [5.05, 1.1], "bogie": -13.5, "deck": 1.16,
+}
+
+
+def arc(x, r0, r1, a0, a1, y0, y1, material, z=0.52, n=14):
+    """A mudguard: a band from angle a0 to a1 (degrees, 0 forward, 90 up) round a wheel at x, radii r0 to r1."""
+    pts = [(x + math.cos(math.radians(a0 + (a1 - a0) * i / n)) * r1, z + math.sin(math.radians(a0 + (a1 - a0) * i / n)) * r1) for i in range(n + 1)]
+    pts += [(x + math.cos(math.radians(a1 - (a1 - a0) * i / n)) * r0, z + math.sin(math.radians(a1 - (a1 - a0) * i / n)) * r0) for i in range(n + 1)]
+    return prism(pts[::-1], y0, y1, material, 0.0)
+
+
+def wheel_model(name, r, w, dual=False, dish=0.0):
+    """A road wheel about the y axis, its outer face toward -y: tyre with shoulder lugs, a steel rim with hand holes,
+    a hub and ten nuts (so its turning shows). dual: a second tyre inboard. dish: how far the rim's face sits in."""
     o = []
-    # --- the tractor's chassis and running gear
-    o.append(box((6.6, 0.86, 0.26), (9.5, 0, 0.62), "charcoal", 0.02))
-    for x in (11.95, 8.85, 7.55):
-        for y in (-1.06, 1.06):
-            wheel(o, x, y)
-        o.append(bar((x, -1.0, 0.5), (x, 1.0, 0.5), 0.07, "charcoal"))
-    # --- the cab: one raked body, the screen and side glass set in, a visor, doors, handles, mirrors on arms
-    cab = [(10.5, 1.0), (12.72, 1.0), (12.9, 1.2), (12.9, 2.25), (12.55, 3.7), (10.5, 3.7)]
-    o.append(prism(cab, -1.24, 1.24, "white", 0.09, 4))
-    o.append(prism([(12.915, 2.32), (12.60, 3.52), (12.57, 3.52), (12.885, 2.32)], -1.08, 1.08, "glass", 0.0))   # the screen
-    o.append(prism([(12.62, 3.62), (12.95, 3.5), (12.95, 3.56), (12.62, 3.7)], -1.2, 1.2, "charcoal", 0.01, 1))  # the visor
+    ys = [0.0] + ([w + 0.03] if dual else [])
+    for y0 in ys:
+        bm = bmesh.new()
+        prof = [(r * 0.60, -w / 2 + 0.03), (r * 0.88, -w / 2), (r * 0.975, -w / 2 + 0.025), (r, -w / 2 + 0.07), (r, w / 2 - 0.07), (r * 0.975, w / 2 - 0.025), (r * 0.88, w / 2), (r * 0.60, w / 2 - 0.03)]
+        vs = [bm.verts.new((x, y + y0, 0)) for x, y in prof]
+        es = [bm.edges.new((vs[i], vs[(i + 1) % len(vs)])) for i in range(len(vs))]
+        bmesh.ops.spin(bm, geom=vs + es, cent=(0, 0, 0), axis=(0, 1, 0), angle=math.tau, steps=44, use_duplicate=False)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        t = obj_from(bm, "tyre", "tyre", smooth=True)
+        m = t.modifiers.new("e", "EDGE_SPLIT"); m.split_angle = math.radians(35)
+        o.append(t)
+        for k in range(22):                                                                     # shoulder lugs
+            a = k / 22 * math.tau
+            for sy in (-1, 1):
+                b_ = box((0.07, 0.05, 0.022), (0, 0, 0), "tyre", 0.004)
+                b_.matrix_world = Matrix.Translation((math.cos(a) * (r - 0.004), y0 + sy * (w / 2 - 0.045), math.sin(a) * (r - 0.004))) @ Matrix.Rotation(-a + math.pi / 2, 4, "Y") @ Matrix.Translation((0, 0, -0.011))
+                o.append(b_)
+    yf = -w / 2 + 0.05 + dish                                                                    # the rim's face
+    o.append(cyl(r * 0.61, 0.05, (0, yf + 0.025, 0), "rim", axis="y", seg=40))
+    o.append(cyl(r * 0.62, 0.03, (0, -w / 2 + 0.035, 0), "rim", axis="y", seg=40, r2=r * 0.585))  # the rim's lip
+    if dish > 0.04:
+        bm = bmesh.new()                                                                         # the dish's wall
+        bmesh.ops.create_cone(bm, cap_ends=False, segments=40, radius1=r * 0.6, radius2=r * 0.6, depth=dish)
+        bmesh.ops.rotate(bm, verts=bm.verts, matrix=Matrix.Rotation(math.pi / 2, 3, "X"))
+        bmesh.ops.translate(bm, vec=(0, -w / 2 + 0.05 + dish / 2, 0), verts=bm.verts)
+        bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+        o.append(obj_from(bm, "dish", "rim", smooth=True))
+    for k in range(8):                                                                           # hand holes
+        a = k / 8 * math.tau
+        o.append(cyl(r * 0.075, 0.012, (math.cos(a) * r * 0.44, yf - 0.004, math.sin(a) * r * 0.44), "tyre", axis="y", seg=14))
+    hub = 0.13 if dish < 0.04 else 0.05
+    o.append(cyl(r * 0.24, hub, (0, yf - hub / 2, 0), "rim", axis="y", seg=24))
+    o.append(cyl(r * 0.13, 0.04, (0, yf - hub - 0.02, 0), "chassis", axis="y", seg=16))
+    for k in range(10):                                                                          # the nuts
+        a = k / 10 * math.tau
+        o.append(cyl(0.022, 0.035, (math.cos(a) * r * 0.31, yf - 0.02, math.sin(a) * r * 0.31), "chassis", axis="y", seg=6, smooth=False))
+    return piece(name, o)
+
+
+def truck():
+    S, D, R = TRUCK["steer"], TRUCK["drive"], TRUCK["trailer"]
+    # ---------------- the chassis: rails, cross-members, axles and springs, tanks, mudguards, fifth wheel, light bar
+    o = []
+    for y in (-0.42, 0.42):
+        o.append(box((6.9, 0.08, 0.26), (1.55, y, 0.78), "chassis", 0.008))
+    for x in (-1.75, -0.4, 1.2, 2.6, 4.6):
+        o.append(box((0.1, 0.84, 0.18), (x, 0, 0.8), "chassis", 0.008))
+    o.append(bar((S["x"], -0.95, 0.52), (S["x"], 0.95, 0.52), 0.06, "chassis"))                  # the front axle beam
+    for x in D["x"]:
+        o.append(bar((x, -0.8, 0.52), (x, 0.8, 0.52), 0.09, "chassis"))
+        o.append(cyl(0.2, 0.3, (x, 0, 0.52), "chassis", axis="x", seg=16))                        # the differential
+    for sy in (-1, 1):
+        for i in range(4):                                                                       # leaf springs
+            o.append(box((1.5 - i * 0.28, 0.08, 0.022), (S["x"], sy * 0.6, 0.6 + i * 0.024), "chassis", 0.003))
+        o.append(box((1.9, 0.07, 0.07), (-0.38, sy * 0.6, 0.6), "chassis", 0.01))                 # the bogie's beam
+        o.append(cyl(0.34, 1.5, (1.95, sy * 0.86, 0.66), "tank", axis="x", seg=28))               # the fuel tank
+        for dx in (-0.45, 0.45):
+            o.append(cyl(0.348, 0.05, (1.95 + dx, sy * 0.86, 0.66), "chassis", axis="x", seg=28))  # its straps
+        o.append(cyl(0.05, 0.08, (2.3, sy * 0.86, 1.0), "chassis", seg=12))                       # its cap
+        o.append(arc(D["x"][0], 0.6, 0.64, 20, 160, sy * 0.92 - 0.36, sy * 0.92 + 0.36, "chassis"))    # the drive mudguards
+        o.append(arc(D["x"][1], 0.6, 0.64, 20, 200, sy * 0.92 - 0.36, sy * 0.92 + 0.36, "chassis"))
+        o.append(box((0.03, 0.6, 0.42), (-1.72, sy * 0.92, 0.3), "chassis", 0.004))               # mud flaps
+        o.append(box((0.06, 0.34, 0.14), (-1.95, sy * 0.86, 0.72), "terra", 0.015))               # tail lamps
+    o.append(box((0.08, 2.4, 0.16), (-1.93, 0, 0.7), "chassis", 0.015))                           # the light bar
+    o.append(box((1.0, 0.9, 0.1), (0, 0, 1.04), "chassis", 0.02))                                 # the fifth wheel's base
+    o.append(cyl(0.52, 0.07, (0, 0, 1.14), "chassis", seg=28))                                    # its plate
+    o.append(box((0.9, 0.5, 0.5), (2.9, -0.86, 0.5), "chassis", 0.02))                            # the battery box
+    for y in (-0.2, 0.2):
+        o.append(cyl(0.13, 0.9, (1.0, y, 1.14), "tank", axis="y", seg=16))                        # air tanks
+    piece("truck_chassis", o)
+
+    # ---------------- the cab: one raked shell, glass, doors, steps, arches, bumper, lamps, visor, mirrors, stack
+    o = []
+    x0, x1, z0, z1 = 2.72, 5.02, 1.12, 3.72
+    shell = [(x0, z0), (x1 - 0.1, z0), (x1, z0 + 0.14), (x1, 2.35), (x1 - 0.36, z1 - 0.12), (x1 - 0.55, z1), (x0, z1)]
+    o.append(prism(shell, -1.24, 1.24, "cab", 0.1, 5))
+    o.append(prism([(x1 + 0.012, 2.42), (x1 - 0.33, z1 - 0.2), (x1 - 0.36, z1 - 0.2), (x1 - 0.018, 2.42)], -1.1, 1.1, "tint", 0.0))   # the screen
+    o.append(bar((x1 + 0.03, -0.9, 2.44), (x1 + 0.03, -0.2, 2.6), 0.012, "chassis")); o.append(bar((x1 + 0.03, 0.2, 2.44), (x1 + 0.03, 0.9, 2.6), 0.012, "chassis"))  # wipers
+    o.append(prism([(x1 - 0.5, z1 - 0.02), (x1 - 0.1, z1 - 0.2), (x1 - 0.08, z1 - 0.14), (x1 - 0.5, z1 + 0.06)], -1.2, 1.2, "chassis", 0.012, 1))  # the visor
+    o.append(box((0.07, 1.7, 0.62), (x1, 0, 1.5), "chassis", 0.02))                               # the grille
+    for i in range(5):
+        o.append(box((0.03, 1.62, 0.04), (x1 + 0.045, 0, 1.58 + i * 0.11), "rim", 0.008))
+    o.append(box((0.03, 0.5, 0.1), (x1 + 0.04, 0, 2.2), "chassis", 0.01))                         # the badge plate, blank
+    o.append(box((0.3, 2.5, 0.42), (x1 - 0.05, 0, 0.5), "cab", 0.07, seg=4))                      # the bumper
+    o.append(box((0.06, 1.2, 0.2), (x1 + 0.11, 0, 0.6), "chassis", 0.02))
     for sy in (-1, 1):
         y = sy * 1.245
-        o.append(box((1.0, 0.02, 0.85), (11.95, y, 2.45), "glass", 0.01))                         # the door's window
-        o.append(box((1.14, 0.014, 2.35), (11.95, y, 1.15), "white", 0.012))                      # the door, proud of the body
-        o.append(box((0.16, 0.03, 0.04), (11.55, sy * 1.262, 2.2), "charcoal", 0.006))            # its handle
-        o.append(bar((12.55, sy * 1.25, 2.95), (12.72, sy * 1.5, 2.95), 0.02, "charcoal"))        # the mirror's arm
-        o.append(box((0.07, 0.2, 0.46), (12.72, sy * 1.52, 2.5), "charcoal", 0.03))
-        o.append(prism([(11.25, 0.55), (12.6, 0.55), (12.6, 1.0), (11.25, 1.0)], y - 0.03 * sy, y + 0.03 * sy, "white", 0.01, 1))  # the arch's skirt
+        o.append(box((0.07, 0.4, 0.2), (x1 + 0.1, sy * 0.95, 0.62), "lamp", 0.03))                # head lamps
+        o.append(box((0.05, 0.12, 0.2), (x1 + 0.1, sy * 1.18, 0.62), "terra", 0.02))              # indicators
+        o.append(box((1.1, 0.016, 1.0), (4.2, y, 2.38), "tint", 0.012))                           # the door glass
+        o.append(box((1.24, 0.014, 2.3), (4.2, y, 1.2), "cab", 0.014))                            # the door
+        o.append(box((0.18, 0.03, 0.045), (3.78, sy * 1.262, 2.2), "chassis", 0.008))             # its handle
+        o.append(box((0.5, 0.016, 0.7), (3.12, y, 2.5), "tint", 0.012))                           # the sleeper's window
+        o.append(bar((x1 - 0.42, sy * 1.25, 3.1), (x1 - 0.2, sy * 1.52, 3.1), 0.02, "chassis"))    # mirror arms
+        o.append(bar((x1 - 0.42, sy * 1.25, 2.3), (x1 - 0.2, sy * 1.52, 2.3), 0.02, "chassis"))
+        o.append(box((0.08, 0.22, 0.6), (x1 - 0.2, sy * 1.55, 2.4), "chassis", 0.03))
+        o.append(arc(S["x"], 0.62, 0.72, 0, 180, y - sy * 0.17 - 0.19, y - sy * 0.17 + 0.19, "cab"))     # the wheel arch
+        o.append(prism([(x0, 0.62), (S["x"] - 0.72, 0.62), (S["x"] - 0.72, z0 + 0.02), (x0, z0 + 0.02)], y - 0.03, y + 0.03, "cab", 0.012, 1))  # the skirt behind the arch
         for k in range(3):
-            o.append(box((0.5, 0.26, 0.05), (11.0 - 0.0, sy * 1.12, 0.6 + k * 0.28), "steel", 0.012))  # the steps
-        o.append(cyl(0.33, 1.3, (9.75, sy * 0.78, 0.72), "steel", axis="x", seg=24))               # the tanks
-        o.append(box((2.6, 0.05, 0.5), (8.3, sy * 1.23, 0.62), "white", 0.02))                    # the side skirt
-        o.append(box((0.08, 0.34, 0.22), (12.91, sy * 0.92, 1.3), "lamp", 0.03))                  # head lamps
-    o.append(box((0.06, 1.5, 0.75), (12.9, 0, 1.28), "charcoal", 0.02))                           # the grille
-    for i in range(6):
-        o.append(box((0.03, 1.44, 0.035), (12.94, 0, 1.36 + i * 0.11), "steel", 0.006))
-    o.append(box((0.24, 2.5, 0.36), (12.84, 0, 0.62), "steel", 0.06))                             # the bumper
-    o.append(prism([(10.6, 3.7), (12.2, 3.7), (10.6, 4.25)], -1.15, 1.15, "white", 0.05, 3))       # the roof deflector
+            o.append(box((0.5, 0.24, 0.045), (x0 + 0.34, sy * 1.13, 0.5 + k * 0.26), "rim", 0.01))  # the steps
+        o.append(prism([(x0 - 0.3, z0 + 0.2), (x0, z0 + 0.2), (x0, z1 - 0.05), (x0 - 0.3, z1 - 0.3)], y - 0.02, y + 0.02, "cab", 0.012, 1))   # side fairings
+        o.append(cyl(0.07, 0.1, (x0 + 1.0, sy * 0.6, z1 + 0.17), "beacon", seg=14))   # beacons
+    o.append(box((0.1, 1.5, 0.05), (x0 + 1.0, 0, z1 + 0.12), "chassis", 0.01))                     # the beacon bar
+    for y in (-0.6, 0.6):
+        o.append(bar((x0 + 1.0, y, z1), (x0 + 1.0, y, z1 + 0.14), 0.02, "chassis"))
+    o.append(prism([(x0 + 0.1, z1), (x1 - 0.75, z1), (x0 + 0.1, z1 + 0.4)], -1.12, 1.12, "cab", 0.05, 3))      # the roof deflector
+    o.append(bar((x0 - 0.22, 0.85, 1.0), (x0 - 0.22, 0.85, 3.55), 0.075, "tank"))                 # the exhaust stack
+    o.append(cyl(0.095, 0.5, (x0 - 0.22, 0.85, 2.1), "chassis", seg=16))
+    o.append(box((0.22, 0.5, 1.6), (x0 - 0.22, -0.8, 1.2), "chassis", 0.04))                      # the air intake
+    piece("truck_cab", o)
+
+    # ---------------- the low-bed trailer: gooseneck, the deck and its timber, outer rails, bogie, legs, lamps, boards
+    o = []
+    neck = [(-3.9, 0.86), (-3.1, 0.86), (-2.6, 1.2), (1.0, 1.2), (1.0, 1.52), (-2.9, 1.52), (-3.9, 1.12)]
+    for y in (-0.6, 0.6):
+        o.append(prism(neck, y - 0.13, y + 0.13, "trailer", 0.02, 2))
+    o.append(box((3.6, 1.5, 0.05), (-0.8, 0, 1.52), "trailer", 0.01))                             # the neck's deck plate
+    o.append(box((0.4, 0.9, 0.34), (0.6, 0, 1.57), "chassis", 0.03))                              # the hydraulic pack
+    o.append(cyl(0.45, 0.06, (0, 0, 1.2 - 0.06), "chassis", seg=24))                              # the kingpin plate
+    xa, xb = -3.9, -15.6
+    o.append(box((xa - xb, 2.55, 0.26), ((xa + xb) / 2, 0, 0.86), "trailer", 0.02))               # the deck's frame
+    n = 24
+    for i in range(n):
+        o.append(box(((xa - xb) / n - 0.02, 2.3, 0.04), (xb + (i + 0.5) * (xa - xb) / n, 0, 1.11), "deck", 0.005))
     for sy in (-1, 1):
-        o.append(prism([(10.35, 1.2), (10.5, 1.2), (10.5, 3.9), (10.35, 3.9)], sy * 1.24 - 0.02, sy * 1.24 + 0.02, "white", 0.01, 1))  # cab extenders
-    o.append(bar((10.2, 0.9, 1.0), (10.2, 0.9, 3.5), 0.07, "steel"))                              # the exhaust stack
-    o.append(cyl(0.55, 0.14, (8.2, 0, 0.9), "charcoal", seg=24))                                  # the fifth wheel
-    for x in (8.85, 7.55):
-        for y in (-1.06, 1.06):
-            o.append(prism([(x - 0.62, 1.02), (x + 0.62, 1.02), (x + 0.62, 1.07), (x - 0.62, 1.07)], y - 0.2, y + 0.2, "charcoal", 0.01, 1))
-    # --- the low-bed trailer: a gooseneck over the fifth wheel dropping to the deck, its timber, rails, three axles
-    neck = [(5.55, 0.34), (6.1, 0.34), (6.1, 1.04), (9.0, 1.04), (9.0, 1.34), (5.55, 1.34)]
-    for y in (-0.55, 0.55):
-        o.append(prism(neck, y - 0.12, y + 0.12, "charcoal", 0.02, 2))
-    o.append(box((3.0, 1.3, 0.05), (7.5, 0, 1.34), "steel", 0.01))
-    o.append(box((13.2, 2.55, 0.26), (-1.0, 0, 0.62), "charcoal", 0.02))
-    for i in range(22):
-        o.append(box((0.57, 2.32, 0.04), (-7.3 + i * 0.6, 0, 0.88), "oak", 0.004))
-    for y in (-1.25, 1.25):
-        o.append(box((13.2, 0.07, 0.1), (-1.0, y, 0.86), "steel", 0.012))
-        for i in range(12):
-            o.append(box((0.1, 0.05, 0.14), (-7.0 + i * 1.1, y * 1.03, 0.7), "steel", 0.01))       # stake pockets
-    for x in (-6.4, -5.1, -3.8):
-        for y in (-1.0, 1.0):
-            wheel(o, x, y, r=0.4, w=0.52)
-        o.append(prism([(x - 0.56, 0.9), (x + 0.56, 0.9), (x + 0.56, 0.94), (x - 0.56, 0.94)], -1.27, 1.27, "charcoal", 0.0))
-    o.append(box((0.12, 2.5, 0.32), (-7.62, 0, 0.48), "charcoal", 0.02))
-    for y in (-0.95, 0.95):
-        o.append(box((0.04, 0.32, 0.14), (-7.7, y, 0.56), "terra", 0.01))
-    for x in (4.9, 5.3):
-        o.append(bar((x, -0.9, 0.0), (x, -0.9, 0.5), 0.05, "steel"))                              # the landing legs
-        o.append(bar((x, 0.9, 0.0), (x, 0.9, 0.5), 0.05, "steel"))
-    return piece("truck", o)
+        o.append(box((xa - xb, 0.09, 0.12), ((xa + xb) / 2, sy * 1.25, 1.04), "trailer", 0.012))  # the outer rail
+        for i in range(13):
+            o.append(box((0.12, 0.05, 0.16), (xb + 0.5 + i * 0.95, sy * 1.3, 0.92), "chassis", 0.01))  # stake pockets
+        for x in (-4.2,):
+            o.append(bar((x, sy * 0.9, 0.0), (x, sy * 0.9, 0.86), 0.06, "chassis"))               # landing legs
+            o.append(box((0.3, 0.3, 0.03), (x, sy * 0.9, 0), "chassis", 0.005))
+        for x in R["x"]:
+            pass
+        o.append(box((0.05, 0.36, 0.14), (xb - 0.03, sy * 0.95, 0.9), "terra", 0.012))           # tail lamps
+        o.append(box((0.03, 0.42, 0.42), (xb - 0.05, sy * 1.02, 1.16), "board", 0.006))            # wide-load marker boards
+        o.append(box((0.03, 0.42, 0.42), (-3.65, sy * 1.5, 1.16), "board", 0.006))
+    for x in R["x"]:
+        o.append(bar((x, -0.85, 0.4), (x, 0.85, 0.4), 0.08, "chassis"))
+    o.append(box((3.3, 0.9, 0.2), (TRUCK["bogie"], 0, 0.62), "chassis", 0.02))                     # the bogie's frame
+    o.append(box((0.1, 2.5, 0.2), (xb - 0.02, 0, 0.62), "chassis", 0.02))                           # the bumper bar
+    piece("truck_trailer", o)
+
+    wheel_model("wheel_steer", S["r"], 0.3)
+    wheel_model("wheel_drive", D["r"], 0.3, dual=True, dish=0.14)
+    wheel_model("wheel_trailer", R["r"], 0.26, dual=True, dish=0.11)
+
+
+def truck_preview(path):
+    """The truck put together as the page does, drawn from the sheet's angle (to check the model)."""
+    import bpy as _b
+    get = lambda n: next(o for o in PIECES if o.name == n)
+    made = []
+    def put(name, x, y, z, flip):
+        o = get(name).copy(); link(o); o.location = (x, y, z); o.rotation_euler = (0, 0, math.pi if flip else 0); made.append(o)
+    S, D, R = TRUCK["steer"], TRUCK["drive"], TRUCK["trailer"]
+    for sy in (-1, 1):
+        put("wheel_steer", S["x"], sy * S["y"], S["r"], sy > 0)
+        for x in D["x"]: put("wheel_drive", x, sy * D["y"], D["r"], sy > 0)
+        for x in R["x"]: put("wheel_trailer", x, sy * R["y"], R["r"], sy > 0)
+    for n in ("truck_chassis", "truck_cab", "truck_trailer"):
+        o = get(n).copy(); link(o); o.location = (0, 0, 0); made.append(o)
+    for o in PIECES: o.hide_render = True
+    sc = _b.context.scene
+    cam = _b.data.objects.new("cam", _b.data.cameras.new("cam")); link(cam); cam.data.type = "ORTHO"; cam.data.ortho_scale = 24
+    d = Vector((0.6124, -0.6124, 0.5))
+    cam.location = Vector((-5, 0, 1.5)) + d * 60; cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler(); sc.camera = cam; cam.data.clip_end = 200
+    sc.render.engine = "BLENDER_WORKBENCH"; sc.display.shading.light = "STUDIO"; sc.display.shading.color_type = "MATERIAL"; sc.display.shading.show_cavity = True; sc.display.shading.show_object_outline = True
+    sc.display.shading.show_shadows = True; sc.render.resolution_x = 2000; sc.render.resolution_y = 900; sc.render.filepath = path
+    sc.world = _b.data.worlds.new("w"); sc.world.color = (0.85, 0.83, 0.79); sc.render.film_transparent = False
+    _b.ops.render.render(write_still=True)
+    for o in made: _b.data.objects.remove(o, do_unlink=True)
+    for o in PIECES: o.hide_render = False
 
 
 # ---------------------------------------------------------------- build
@@ -554,8 +687,11 @@ def build():
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True, export_yup=True,
                               export_texcoords=False, export_normals=True, export_materials="EXPORT", export_cameras=False,
                               export_lights=False, export_meshopt_compression_enable=True)
+    json.dump(TRUCK, open(os.path.join(OUT, 'truck.json'), 'w'), indent=1)
     tris = {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in PIECES}
     print("EXPORT", path, os.path.getsize(path) // 1024, "KB", sum(tris.values()), "tris", tris)
+    if '--preview' in sys.argv:
+        truck_preview(sys.argv[sys.argv.index('--preview') + 1])
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "data", "fieldhouse-kit.blend"))
 
 

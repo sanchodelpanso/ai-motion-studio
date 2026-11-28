@@ -91,6 +91,27 @@
   }
  },
  "pins": {},
+ "moves": {
+  "haul": {
+   "drives": [
+    "house.drive"
+   ],
+   "keys": [
+    [
+     0,
+     0
+    ],
+    [
+     31,
+     1
+    ]
+   ],
+   "loop": true
+  }
+ },
+ "ambient": [
+  "haul"
+ ],
  "theme": {
   "canvas": "#EFECE6",
   "surface": "#F6F4EF",

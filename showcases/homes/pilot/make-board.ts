@@ -53,6 +53,7 @@ const motion = {
       channels: {
         explode: { kind: 'progress', default: 0, about: 'House Explode: 0 whole, 1 the modules apart and the roof lifted' },
         layers: { kind: 'progress', default: 0, about: "Assembly Explode: 0 whole, 1 the upper module's end wall in its layers" },
+        drive: { kind: 'progress', default: .4, about: 'Ambient: the truck along its route, one cycle 0 → 1 (arrives, stands, pulls away)' },
         hl: { kind: 'progress', default: 0, about: 'The piece a hovered label lights (1 cladding … 8 bedroom), 0 none' },
       },
       code: { file: 'parts/house/house.js' }, made: { by: 'hand', at: Date.now() },
@@ -82,6 +83,7 @@ const lesson = {
   nav: [{ label: 'Design', go: 'home', match: 'home' }, { label: 'Build', go: 'wall', match: 'wall' }, { label: 'Move' }, { label: 'Set', go: 'modules', match: 'modules' }, { label: 'Live' }],
   actions: [{ label: 'Price a Home', id: 'price', tone: 'dark' }, { label: 'Guided Tour', id: 'tour', tone: 'outline' }],
   knobs, pins: {},
+  moves: { haul: { drives: ['house.drive'], keys: [[0, 0], [31, 1]], loop: true } }, ambient: ['haul'],
   theme: { canvas: '#EFECE6', surface: '#F6F4EF', subtle: '#EFECE6', border: '#CFC8BC', ink: '#2F2B27', ink2: '#6B645A', teal: '#A5503A', 'teal-strong': '#A5503A', 'teal-soft': '#EFE2DC', blue: '#2F2B27', amber: '#A5503A', coral: '#A5503A', mint: '#8E9A80', 'mint-soft': '#E6E9E0' },
   steps: [
     {

@@ -10,8 +10,13 @@
    "default": 0,
    "about": "Assembly Explode: 0 whole, 1 the upper module's end wall in its layers"
   },
+  "drive": {
+   "kind": "progress",
+   "default": 0.4,
+   "about": "Ambient: the truck along its route, one cycle 0 → 1 (arrives, stands, pulls away)"
+  },
   "hl": {"kind":"progress","default":0,"about":"The piece a hovered label lights (1 cladding … 8 bedroom), 0 none"}
  },
  "code": {"file":"parts/house/house.js"},
- "made": {"by":"hand","at":1795882125823}
+ "made": {"by":"hand","at":1795882858729}
 }

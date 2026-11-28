@@ -11,7 +11,12 @@ const D = /*D*/{"pad":[1800,1600],"modules":[{"id":"living","at":[0,30,210],"siz
 const T = 16; // a wall's thickness
 const B = 30; // the plinth the ground modules stand on
 const ASSETS = '/scenes/assets/fieldhouse-homes/';
-const CRANE = { at: [-1500, 0, 650], turn: .41, s: .8 }, TRUCK = { at: [-1450, 0, 1650], turn: .3 };
+const CRANE = { at: [-1500, 0, 650], turn: .41, s: .8 };
+// the truck: where its wheels stand (cm, from showcases/homes/blender/kit.py's TRUCK), its route (the kingpin's path, x and z) and where it stops
+const TD = { steer: { x: 375, z: 102, r: 52 }, drive: { x: [30, -105], z: 92, r: 52 }, trail: { x: [-1220, -1350, -1480], z: 98, r: 40 }, cabPivot: [505, 110], bogie: -1350, deck: 116 };
+const ROUTE = [[-6300, 2330], [-5400, 2380], [-3500, 2220], [-2050, 1830], [-667, 1408], [330, 1270], [1550, 1430], [3100, 2020], [5100, 2950], [5900, 3300]], STOP = [-667, 1408];
+// one cycle, seconds (the lesson's move "haul" runs house.drive 0 → 1 over CYCLE): cruise in, brake, stand, pull away
+const CYCLE = 31, T_IN = 8.7, T_BRAKE = 3.2, T_HOLD = 13, T_ACC = 5;
 
 function build(p) {
   const g = new THREE.Group(), anchors = {}, S = { mods: {}, layers: {}, hlMats: {}, lines: null, last: '' };
@@ -50,11 +55,12 @@ function build(p) {
   const xs = 170 + 540 + 300, zs = -210;
   g.add(solidLines([[xs, 0, zs], [xs, 630, zs], [xs - 40, 0, zs], [xs + 60, 0, zs], [xs - 40, 330, zs], [xs + 60, 330, zs], [xs - 40, 630, zs], [xs + 60, 630, zs]], terra));
   anchors['dim-h'] = [xs, 450, zs];
-  const path = []; let prev = null;
-  for (let i = 0; i <= 30; i++) { const t = i / 30, u = 1 - t, q = [u * u * -180 + 2 * t * u * 250 + t * t * 200, 4, u * u * 1260 + 2 * t * u * 1150 + t * t * 860]; if (prev) path.push(prev, q); prev = q; }
-  g.add(dotted(path, { col: P.terra, w: 1.3, dash: 30, gap: 28, opacity: .9 }));
-  const last = path[path.length - 1], before = path[path.length - 2], dir = new THREE.Vector3(last[0] - before[0], 0, last[2] - before[2]).normalize();
-  const head = new THREE.Mesh(new THREE.ConeGeometry(26, 80, 3), mat(P.terra)); head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); head.position.set(last[0] + dir.x * 40, 6, last[2] + dir.z * 40); head.scale.z = .15; head.userData.noInk = true; head.castShadow = false; g.add(head);
+  // the truck's route across the sheet (its kingpin's path), drawn as the sheets draw movement: dashes and arrowheads
+  S.route = new THREE.CatmullRomCurve3(ROUTE.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal', .5); S.routeLen = S.route.getLength();
+  { let best = 0, bd = 1e9; for (let i = 0; i <= 600; i++) { const q = S.route.getPointAt(i / 600), d = Math.hypot(q.x - STOP[0], q.z - STOP[1]); if (d < bd) { bd = d; best = i / 600; } } S.s1 = best * S.routeLen; }
+  { const seg = []; for (let i = 0; i < 260; i++) { const a = S.route.getPointAt(.08 + i / 260 * .84), b = S.route.getPointAt(.08 + (i + 1) / 260 * .84); seg.push([a.x, 3, a.z], [b.x, 3, b.z]); }
+    g.add(dotted(seg, { col: P.terra, w: 1.1, dash: 34, gap: 30, opacity: .55 }));
+    for (const u of [.3, .52, .8]) { const q = S.route.getPointAt(u), d = S.route.getTangentAt(u), h = new THREE.Mesh(new THREE.ConeGeometry(22, 70, 3), mat(P.terra)); h.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); h.position.set(q.x, 5, q.z); h.scale.z = .15; h.userData.noInk = true; h.castShadow = false; g.add(h); } }
   // ---- the kit (showcases/homes/blender/kit.py): the furniture, the crane, the truck
   S.kit = {};
   MODELS.track(new Promise(done => { const model = MODELS.load(ASSETS + 'models/kit.glb', m => {
@@ -67,9 +73,7 @@ function build(p) {
     // the tower crane on its own gravel, behind and to the left; a roof cassette on its hook
     const cr = kitPiece(S, 'crane'); if (cr) { ghost(cr, false); cr.position.set(...CRANE.at); cr.rotation.y = CRANE.turn; cr.scale.multiplyScalar(CRANE.s); g.add(cr); }
     // the truck on the approach, a wrapped module on its low bed
-    const tr = kitPiece(S, 'truck'); if (tr) { ghost(tr, true); const rig = new THREE.Group(); rig.add(tr); const load = moduleOf({ id: 'load', size: [1080, 300, 420], clad: 'sage', front: 'window', back: 'solid', left: 'solid', right: 'solid' }, { hlMats: {}, layers: {} }); load.position.set(-100, 94, 0); rig.add(load);
-      for (const x of [-520, -100, 320]) { const strap = box(6, 332, 436, P.terra); strap.position.set(x, 92, 0); strap.userData.noInk = false; rig.add(strap); }
-      rig.position.set(...TRUCK.at); rig.rotation.y = TRUCK.turn; g.add(rig); }
+    S.truck = truckRig(S); if (S.truck) g.add(S.truck.root);
     done();
   }); model.visible = false; g.add(model); }));
   g.add(stipple(760, 760, { y: .4, dots: 520, seed: 9 }).translateX(CRANE.at[0]).translateZ(CRANE.at[2]));
@@ -246,7 +250,7 @@ const FURNISH = {
     ['lounge', -440, 90, 2.2], ['plant_tall', 480, 120, 0, 0, .9], ['shelves', -505, -100, Math.PI / 2], ['books', -505, -100, Math.PI / 2, 100, .6]],
 };
 // the kit's materials by name, in the look's matte colours
-const KIT = { linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8' };
+const KIT = { cab: '#f7f5f0', chassis: '#8f8b84', tank: '#dedbd4', tyre: '#6b6761', rim: '#e9e6df', trailer: '#b9b5ad', deck: '#e0ceaf', tint: '#a9b4b5', board: '#f1ece1', beacon: '#d9a658', linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8' };
 function kitMat(name) {
   const n = String(name || '').replace(/\.\d+$/, '');
   if (n === 'glass') return mat('#d4dcdc', { transparent: true, opacity: .3, depthWrite: false });
@@ -267,8 +271,69 @@ function furnish(S) {
   }
 }
 
+
+// ---- the truck: tractor and trailer coupled at the kingpin, every wheel its own, the sprung bodies apart from the axles
+function truckRig(S) {
+  if (!S.kit.truck_chassis) return null;
+  const root = new THREE.Group(); root.name = 'truck';
+  const tractor = new THREE.Group(), body = new THREE.Group(), cab = new THREE.Group(), trailer = new THREE.Group(), tbody = new THREE.Group(), wheels = [];
+  const piece = (name) => { const o = kitPiece(S, name); o.traverse(m => { if (m.isMesh && /^(beacon)/.test(m.userData.kitName || '')) (S.beacons ??= []).push(m); }); return o; };
+  const wheel = (parent, name, x, track, r, steer) => { for (const sz of [1, -1]) { const hold = new THREE.Group(), spin = piece(name); hold.position.set(x, r, sz * track); hold.rotation.y = sz > 0 ? 0 : Math.PI; hold.add(spin); parent.add(hold); wheels.push({ hold, spin, r, sz, steer: !!steer }); } };
+  body.add(piece('truck_chassis'));
+  const cp = new THREE.Group(); cp.position.set(TD.cabPivot[0], TD.cabPivot[1], 0); cab.position.set(-TD.cabPivot[0], -TD.cabPivot[1], 0); cab.add(piece('truck_cab')); cp.add(cab); body.add(cp);
+  tractor.add(body); wheel(tractor, 'wheel_steer', TD.steer.x, TD.steer.z, TD.steer.r, true); for (const x of TD.drive.x) wheel(tractor, 'wheel_drive', x, TD.drive.z, TD.drive.r);
+  // the trailer's body turns on its bogie: the page pitches it there so its neck rides the fifth wheel
+  const bp = new THREE.Group(); bp.position.set(TD.bogie, 0, 0); tbody.position.set(-TD.bogie, 0, 0); tbody.add(piece('truck_trailer'));
+  const load = moduleOf({ id: 'load', size: [1080, 300, 420], clad: 'sage', front: 'window', back: 'solid', left: 'solid', right: 'solid' }, { hlMats: {}, layers: {} }); load.position.set(-975, TD.deck, 0); tbody.add(load);
+  for (const x of [-1400, -975, -550]) { const strap = box(5, 334, 434, P.terra); strap.position.set(x, TD.deck - 2, 0); tbody.add(strap); }
+  bp.add(tbody); trailer.add(bp); for (const x of TD.trail.x) wheel(trailer, 'wheel_trailer', x, TD.trail.z, TD.trail.r);
+  root.add(tractor, trailer);
+  return { root, tractor, body, cp, trailer, bp, wheels, load };
+}
+// an underdamped spring's answer to a step, 0 → 1 with its overshoot (z damping, w rad/s)
+const stepR = (t, z, w) => t <= 0 ? 0 : 1 - Math.exp(-z * t) * (Math.cos(w * t) + z / w * Math.sin(w * t));
+// the road's unevenness under a wheel at s (cm): two slow waves
+const bump = (s) => .7 * Math.sin(s / 170) + .45 * Math.sin(s / 61 + 1.3);
+function driveTruck(S, u) {
+  const R = S.truck; if (!R) return;
+  // (the player eases a move between its keys by a smoothstep: undone here, so t runs in true seconds)
+  const lin = .5 - Math.sin(Math.asin(1 - 2 * clamp01(u)) / 3), t = lin * CYCLE, S1 = S.s1, S2 = S.routeLen - S1, tb = T_IN - T_BRAKE, v0 = S1 / (tb + T_BRAKE / 2), dec = v0 / T_BRAKE;
+  const tGo = T_IN + T_HOLD, T_OUT = CYCLE - tGo, acc = S2 / (T_ACC * T_ACC / 2 + T_ACC * (T_OUT - T_ACC));
+  // where it is and how fast: cruise in, brake at a steady rate, stand, pull away at a steady rate, cruise out
+  let s, v;
+  if (t < tb) { s = v0 * t; v = v0; }
+  else if (t < T_IN) { const q = t - tb; s = v0 * tb + v0 * q - dec * q * q / 2; v = v0 - dec * q; }
+  else if (t < tGo) { s = S1; v = 0; }
+  else { const q = t - tGo; if (q < T_ACC) { s = S1 + acc * q * q / 2; v = acc * q; } else { s = S1 + acc * T_ACC * T_ACC / 2 + acc * T_ACC * (q - T_ACC); v = acc * T_ACC; } }
+  // the bodies' answer to each change of pace (cm/s²): the chassis stiff, the cab on its own softer mounts
+  const steps = [[tb, -dec], [T_IN, dec], [tGo, acc], [tGo + T_ACC, -acc]];
+  let aCh = 0, aCab = 0; for (const [t0, da] of steps) { aCh += da * stepR(t - t0, 3.4, 9); aCab += da * stepR(t - t0, 2.1, 6.2); }
+  const L = S.routeLen, at = (d) => S.route.getPointAt(clamp01((s + d) / L)), k = at(0), ahead = at(TD.steer.x), tail = at(TD.bogie);
+  const head = Math.atan2(-(ahead.z - k.z), ahead.x - k.x), tHead = Math.atan2(-(k.z - tail.z), k.x - tail.x);
+  R.tractor.position.set(k.x, 0, k.z); R.tractor.rotation.y = head; R.trailer.position.set(k.x, 0, k.z); R.trailer.rotation.y = tHead;
+  // the front wheels turn into the bend (the path's turn over the wheelbase)
+  const far = at(TD.steer.x * 2), steer = Math.atan2(-(far.z - ahead.z), far.x - ahead.x) - head;
+  const live = Math.min(1, v / 300), hF = bump(s + TD.steer.x) * live, hR = bump(s - 40) * live, hT = bump(s + TD.bogie) * live;
+  const idle = v < 1 ? .1 * Math.sin(t * 58) : 0;
+  // the chassis: its ends ride the road, it noses down under braking and squats pulling away
+  const kCh = .5 / 240 * Math.PI / 180, kCab = 1.5 / 240 * Math.PI / 180;
+  R.body.position.y = (hF + hR) / 2; R.body.rotation.z = (hF - hR) / (TD.steer.x + 40) + kCh * aCh;
+  R.cp.rotation.z = kCab * (aCab - aCh * .3); R.cp.position.y = TD.cabPivot[1] + idle;
+  // lean in the bends: the cab most, the load a little
+  const lat = v * v * Math.sin(steer) / TD.steer.x, roll = clamp01(Math.abs(lat) / 400) * Math.sign(lat) * .02;
+  R.cp.rotation.x = roll; R.bp.rotation.x = roll * .5;
+  // the trailer: its neck follows the fifth wheel's rise and fall, its tail the road under the bogie
+  const neckY = R.body.position.y + (0 - (TD.steer.x - 40) / 2) * 0 + kCh * aCh * -30;
+  R.bp.position.y = hT; R.bp.rotation.z = (neckY - hT) / -TD.bogie;
+  for (const w of R.wheels) { w.spin.rotation.z = -w.sz * s / w.r; if (w.steer) w.hold.rotation.y = (w.sz > 0 ? 0 : Math.PI) + steer; }
+  // the beacons turn while it moves
+  for (const b of S.beacons ?? []) { b.material = v > 5 && Math.sin(t * 9) > 0 ? S.beaconOn ??= glowMat('#f2a23a', 1.6) : S.beaconOff ??= mat('#d9a658'); }
+  S.truckAt = [k.x - Math.cos(tHead) * 975, TD.deck + 330, k.z + Math.sin(tHead) * 975];
+}
+
 function update(g, p, ch) {
   const S = g.userData.state, anchors = g.userData.anchors; if (!S) return;
+  driveTruck(S, ch.drive ?? .4);
   const e = eio(clamp01(ch.explode ?? 0)), k = eio(clamp01(ch.layers ?? 0)), hl = Math.round(ch.hl ?? 0);
   const up = S.mods.bedroom, back = S.mods.kitchen, liv = S.mods.living;
   // House Explode: the upper module lifts, its roof lifts more, the back module slides away
@@ -304,6 +369,6 @@ function update(g, p, ch) {
   anchors['roof-r'] = [170 + 540, yU + up.userData.roof.position.y + 10, -214]; anchors['bedroom-r'] = [170 + 546, yU + 230, -100];
   anchors.living = [600, 120, 420];
   anchors.crane = [CRANE.at[0], 1900 * CRANE.s, CRANE.at[2]];
-  anchors.truck = [TRUCK.at[0] - 500, 400, TRUCK.at[2] + 210];
+  anchors.truck = S.truckAt ?? [STOP[0] - 900, 446, STOP[1] + 200];
   anchors.kitchen = [600, 200, back.position.z - 100];
 }
