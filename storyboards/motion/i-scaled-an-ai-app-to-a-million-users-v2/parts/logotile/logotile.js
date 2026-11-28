@@ -42,6 +42,6 @@ function update(o, p, ch) {
   const br = Math.round(clamp01(ch.brand ?? 1) * 20) / 20;
   k.m.color.copy(k.clay).lerp(k.brand, br);
   redecal(k.face, { ready: DS.ready([p.logo]), ink: `#${k.line.clone().lerp(k.ink, br).getHexString()}` });
-  k.m.emissive.set('#fff1d6'); k.m.emissiveIntensity = gl * .25; k.halo.material.opacity = gl * .4 * inn; k.halo.visible = gl > .01 && inn > .01;
+  k.m.emissive.set('#fff1d6'); k.m.emissiveIntensity = gl * .25; k.halo.visible = false; // (no flat halo: it showed as a hazy square; the cap's own warmth is enough)
   if (k.name) { const a = clamp01((inn - .55) / .4); fadeTo(k.name, Math.max(.001, a)); }
 }

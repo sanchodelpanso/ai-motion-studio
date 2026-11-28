@@ -11,7 +11,7 @@ const INNER = 170, CAP = 62, GAPC = 16, RINGS = 9, TURN = 1;
 const RING = (r) => INNER + CAP * .7 + r * (CAP + GAPC), NCAP = (r) => Math.floor(2 * Math.PI * RING(r) / (CAP + GAPC));
 const capAt = (r, i) => { const a = (i + (r % 2) * .5) / NCAP(r) * Math.PI * 2, tang = ((-a + Math.PI / 2) % (Math.PI / 2) + Math.PI / 2) % (Math.PI / 2); return { x: Math.cos(a) * RING(r), z: Math.sin(a) * RING(r), ry: (tang > Math.PI / 4 ? tang - Math.PI / 2 : tang) * TURN, a }; };
 // the seven tools the voice names, round ring 2 from the left over the top to the right, each in a cap of its own
-const NAMED = [['logo-springboot', 'Spring Boot', 'spring', 13], ['logo-docker', 'Docker', 'docker', 16], ['logo-kafka', 'Kafka', 'kafka', 19], ['logo-redis', 'Redis', 'redis', 22], ['logo-kubernetes', 'Kubernetes', 'kubernetes', 1], ['logo-qdrant', 'Vector Databases', 'vector', 4], ['logo-prometheus', 'Prometheus', 'prometheus', 7]];
+const NAMED = [['logo-springboot', 'Spring Boot', 'spring', 13], ['logo-docker', 'Docker', 'docker', 16], ['logo-kafka', 'Kafka', 'kafka', 19], ['logo-redis', 'Redis', 'redis', 22], ['logo-kubernetes', 'Kubernetes', 'kubernetes', 2], ['logo-qdrant', 'Vector Databases', 'vector', 4], ['logo-prometheus', 'Prometheus', 'prometheus', 7]];
 /** the roadmap view: straight on from the front (yaw 0), pitch, showing ortho mm of height, aimed at z */
 const road = (z, ortho, pitch = 57) => [0, 0, z, 0, pitch, 2200, 20, ortho];
 
@@ -51,7 +51,7 @@ export function build(X) {
   // the seven tools the voice names: each one's cap lifts and turns to its brand colour on its word
   NAMED.forEach(([asset, name, word, i], k) => {
     const c = capAt(1, i), id = `logo-${k}`, t = t1(word) - .05;
-    logo(id, asset, name, [+(st[0] + c.x).toFixed(1), +(st[1] + c.z).toFixed(1)], t1('seen') + 1.6 + (c.a / (Math.PI * 2)) * .5, null, { lying: true, size: CAP, rot: c.ry, of: 'tiles' });
+    logo(id, asset, name, [+(st[0] + c.x).toFixed(1), +(st[1] + c.z).toFixed(1)], t1('seen') + 2.3 + (c.a / (Math.PI * 2)) * .3, null, { lying: true, size: CAP, rot: -c.ry, of: 'tiles' });
     key(id, 'brand', 0, 0); key(id, 'brand', t, 0); key(id, 'brand', t + .3, 1, 'eout');
     key(id, 'at.y', 0, 0); key(id, 'at.y', t, 0); key(id, 'at.y', t + .38, 10, 'bout'); key(id, 'at.y', t + 1.1, 10); key(id, 'at.y', t + 1.5, 0, 'eio');
     key(id, 'at.sc', 0, 1); key(id, 'at.sc', t, 1); key(id, 'at.sc', t + .38, 1.12, 'bout'); key(id, 'at.sc', t + 1.1, 1.12); key(id, 'at.sc', t + 1.5, 1, 'eio');
@@ -60,6 +60,8 @@ export function build(X) {
   });
   // "and a sinking feeling": the camera sinks closer and lower over the field
   X.beat(t1('sinking'), ['tiles'], 'a sinking feeling');
+  // (the whole field sinks a little and settles back: the feeling)
+  key('tiles', 'pull', t1('sinking') - .05, 1); key('tiles', 'pull', t1('feeling'), .25, 'ein'); key('tiles', 'pull', t1('memorize') + .3, 1, 'eout'); // (the arrows pull back and run in again on "memorize")
   // (the field dips with it, from the middle out, and comes back up)
   // ("all of them": a ripple runs out through the whole wall)
   key('tiles', 'split', t1('all') - .05, 0); key('tiles', 'split', t1('all') + .3, .55, 'eout'); key('tiles', 'split', t1('them') + .5, 0, 'eio');
@@ -89,9 +91,11 @@ export function build(X) {
   });
   X.beat(t2('here'), [...NAMED.map((_, k) => `logo-${k}`), 'login'], 'the secret');
   // "none of these tools": a glow runs along the row; "roadmaps": the card goes; "intimidating": in a little closer
-  gone('login', t2('roadmaps'));
+  gone('login', t2('here') - .1); // (the card leaves before the caps fly to their row: none crosses it)
   // (with the card gone the row slides up into the middle of the frame: the camera stays)
-  const ROW2 = 72; NAMED.forEach((_, k) => { const id = `logo-${k}`, t = t2('roadmaps') + .35 + k * .04; key(id, 'at.z', t, st[1] + ROW_Z); key(id, 'at.z', t + .6, st[1] + ROW2, 'eio'); });
+  // ("intimidating": the row puffs up, one cap after another, and settles)
+  NAMED.forEach((_, k) => { const id = `logo-${k}`, t = t2('intimidating') - .1 + k * .07; key(id, 'at.y', t, 0); key(id, 'at.y', t + .2, 14, 'eout'); key(id, 'at.y', t + .55, 0, 'eio'); });
+  const ROW2 = 72; NAMED.forEach((_, k) => { const id = `logo-${k}`, t = t2('none') + k * .08; key(id, 'at.z', t, st[1] + ROW_Z); key(id, 'at.z', t + .6, st[1] + ROW2, 'eio'); });
   // "Every single one of them is … from a specific outage": no warning signs (the creator): under each tool, lying flat,
   // the year of the outage it was built after, one after another; on "outage" each cap dips once
   // (the creator: no scars, signs or years) under each tool, the failure it was built for, printed on a small card
