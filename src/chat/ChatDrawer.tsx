@@ -385,7 +385,7 @@ function Conversation({ scope, active, state, onChanged, onError, onUnschedule, 
   return <div className="chat-scroll" ref={box} onCopy={copyWithRefs}>
     {chat.loop && <LoopAim loop={chat.loop} pictures={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/images/`} />}
     {chat.messages.map((m, i) => <Message key={m.id} m={m} here={here}
-      asked={m.questions?.length ? { answer: chat.messages.slice(i + 1).find(x => x.role === 'user' && !x.agent)?.text, open: !running, onAnswer } : undefined} pictures={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/images/`} files={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/files/`}
+      asked={m.questions?.length ? { answer: chat.messages.slice(i + 1).find(x => x.role === 'user' && !x.agent && !x.step)?.text, open: !running, onAnswer } : undefined} pictures={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/images/`} files={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/files/`}
       approvals={m.role === 'assistant' ? chat.approvals.filter(a => a.turn === m.turn) : []}
       changes={m.role === 'assistant' ? chat.changes.filter(c => c.turn === m.turn) : []}
       onApprove={(a, ok) => act(() => chatApi.approve(scope, chat.id, a.id, ok))}
@@ -466,6 +466,11 @@ function Message({ m, here, pictures, files, approvals, changes, asked, onApprov
   if (m.role === 'user' && m.agent) return <details className="chat-loop-task">
     <summary><span className="chat-agent">Review loop → {agentName(m)}</span> {inline(m.text.split('\n')[0], here)}</summary>
     <Markdown text={m.text.split('\n').slice(1).join('\n')} here={here} />
+  </details>;
+  // a fix plan's step, put in by the app: folded to its title, like a loop's task
+  if (m.role === 'user' && m.step) return <details className="chat-loop-task">
+    <summary><span className="chat-agent">Fix plan · step {m.step.n} of {m.step.of}</span> {inline(m.text.split('\n')[0].replace(/^Fix plan, step \d+ of \d+: /, ''), here)}</summary>
+    <Markdown text={m.text.split('\n').slice(1).join('\n\n')} here={here} />
   </details>;
   if (m.role === 'user') return <div className="chat-msg chat-user">
     {!!m.images?.length && <div className="chat-pics">{m.images.map(p => <a key={p.id} href={pictures + p.file} target="_blank" rel="noreferrer" title={p.name ?? p.id}>

@@ -18,7 +18,7 @@ import { tracked } from './provider-health.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { codexBin } from './codex-cli.ts';
 import { GEMINI_DEFAULT_MODEL } from '../src/agents/gemini.ts';
-import { AGY_LOCKED_AGENT, agyLockedRun, followGeminiThinking, geminiArgs, geminiBin, geminiEnv, isAgyBin, writeGeminiWorkspace, type GeminiLine } from './gemini-cli.ts';
+import { AGY_LOCKED_AGENT, agyError, agyLockedRun, followGeminiThinking, geminiArgs, geminiBin, geminiEnv, isAgyBin, writeGeminiWorkspace, type GeminiLine } from './gemini-cli.ts';
 import type { AgentProgress } from '../src/agents/agent-events.ts';
 import type { AgentEvent } from './mcp-agent.ts';
 import { SessionTrace, type TraceTarget } from './agent-trace.ts';
@@ -516,7 +516,7 @@ export async function runGeminiAgent(o: CliAgentOptions): Promise<CliAgentResult
             ts: Date.now(), account: 'gemini', engine: 'gemini', model, effort: '', job,
             input: u.input_tokens ?? 0, output: u.output_tokens ?? 0, cacheWrite: 0, cacheRead: u.cache_read_tokens ?? 0, cost: 0, seconds, ok,
           });
-          if (!ok) return finish(() => reject(new Error(`Antigravity CLI: ${r.error?.message || 'the run failed'}`)));
+          if (!ok) return finish(() => reject(new Error(`Antigravity CLI: ${agyError(r) || 'the run failed'}`)));
           const answer = (turn.trim() || text || r.response || '').trim();
           o.onEvent?.({ type: 'done', reason: 'answered', text: answer });
           const usage = { input: u.input_tokens ?? 0, cached: u.cache_read_tokens ?? 0, output: u.output_tokens ?? 0 };

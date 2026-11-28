@@ -123,6 +123,27 @@ stills were rewritten as sketches for a look run, the look's 21-minute showcase,
 drifted from the stills because it got only one-line descriptions of them. Porting the stills' code by hand worked
 the first time.
 
+## Several comments: a plan, then one answer per step (28 November 2026)
+
+"Fix comments" used to be one answer working through every comment. Each comment's reading, code and frames stayed in
+its context for all the ones after it, so a long pass re-read its whole history at every step: on Claude, "fix all
+comments" (23 November) re-read 23.8M cached tokens for $8.48, against 1.5–7M for one comment; on Gemini, 21 comments
+used up the 5-hour allowance after four. Now (`tools/chat/plan.ts`):
+
+- A message asking for several comments ("comments", "all", "every", "the rest", typos of "comments" too; not "comment
+  48", "1 more comment" or two named ones) on a board with 3 or more open is a planning answer: it has only the tools
+  that read and look, `fix_plan` and `ask`, and no workspace. It reads the comments and sets the steps with `fix_plan`:
+  comments that overlap or one change answers in one step, a change others build on first, each step's `do` written
+  for an answer that starts fresh.
+- When an answer ends, its turn process marks the step and starts the next as an answer of its own: a message put in
+  by the app (`step` on the message; folded in the chat as "Fix plan · step 2 of 5"). Each starts from the system
+  prompt and the conversation's words alone, and the prompt shows the plan and how it stands.
+- It stops at a stop, a failure (a usage limit), a question or a request waiting for the OK, and says why
+  (`plan.paused`). A request decided goes on by itself; a question goes on after the creator's answer; otherwise
+  "carry on" (`fix_plan` resume). No cap on what a step spends.
+- Tested on a throwaway copy of a board: three comments (two overlapping) became two steps, run one after the other
+  by themselves, $0.19 in all on Sonnet.
+
 ## How a turn runs
 
 1. `POST /api/chat/<scope>/send` (`tools/vite-chat.ts`) adds the message and starts `tools/chat/turn.ts` as a

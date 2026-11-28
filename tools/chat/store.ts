@@ -4,12 +4,13 @@
 // requests started that the API follows to their end (runs.json, written by the API process alone) and the messages
 // the creator scheduled to go later (scheduled.json, written by the API process alone), so no two processes write
 // one file. The chat file itself is written by the API process, and by a turn as it ends.
+import { spawn } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import { existsSync, openSync } from 'node:fs';
 import { appendFile, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { CHAT_ID, SCOPE, type Chat, type ChatEffect, type ChatScheduled, type ChatSummary, type ChatTurn, type KeptText } from '../../src/chat/types.ts';
-import { RENDERS_DIR } from '../paths.ts';
+import { RENDERS_DIR, ROOT } from '../paths.ts';
 import { fail } from '../http.ts';
 
 export const CHATS = process.env.CS_MOTION_CHATS ? path.resolve(process.env.CS_MOTION_CHATS) : path.join(RENDERS_DIR, 'chats');
@@ -96,6 +97,18 @@ export async function readTurn(scope: string, id: string): Promise<ChatTurn | nu
   return JSON.parse(await readFile(turnFile(scope, id), 'utf8').catch(() => 'null')) as ChatTurn | null;
 }
 export const writeTurn = (scope: string, id: string, turn: ChatTurn) => atomic(turnFile(scope, id), JSON.stringify(turn));
+
+/** Start the answer as a process of its own (tools/chat/turn.ts); its state shows as soon as it starts. */
+export async function startTurn(scope: string, chat: string): Promise<ChatTurn> {
+  const turn = newId();
+  await mkdir(chatDir(scope, chat), { recursive: true });
+  const out = openSync(path.join(chatDir(scope, chat), 'turns.log'), 'a');
+  const child = spawn(process.execPath, ['--import', 'tsx', path.join(ROOT, 'tools', 'chat', 'turn.ts'), scope, chat, turn], { cwd: ROOT, detached: true, stdio: ['ignore', out, out] });
+  child.unref();
+  const state: ChatTurn = { chat, turn, phase: 'starting', pid: child.pid, started: Date.now(), text: '', parts: [], doing: 'Starting' };
+  await writeTurn(scope, chat, state);
+  return state;
+}
 
 const alive = (pid?: number) => { if (!pid) return false; try { process.kill(pid, 0); return true; } catch { return false; } };
 const ENDED = new Set<ChatTurn['phase']>(['done', 'failed', 'stopped']);

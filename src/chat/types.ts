@@ -106,6 +106,40 @@ export interface ChatMessage {
   frames?: ChatImage[];
   /** An answer that ends waiting on the creator: the choices it puts to them, shown as options to pick (or answer in their own words). */
   questions?: ChatQuestion[];
+  /** A step of the chat's fix plan, put in by the app (not the creator's words): which one, of how many. */
+  step?: { id: string; n: number; of: number };
+}
+
+/** The most steps a fix plan holds. */
+export const MAX_PLAN_STEPS = 30;
+
+/**
+ * One job of a fix plan: the comments one change answers (overlapping ones, or ones about the same thing, together),
+ * done as an answer of its own so it starts with a fresh context.
+ */
+export interface ChatPlanStep {
+  id: string;
+  title: string;
+  /** What to change, in a few lines. */
+  do: string;
+  /** The comments it carries out, by number. */
+  notes: number[];
+  status: 'todo' | 'doing' | 'done' | 'skipped';
+}
+
+/**
+ * Several comments fixed one job at a time: an answer reads them all and sets the steps (fix_plan), then the app runs
+ * each step as an answer of its own and goes on to the next when one ends. It stops (paused, with why) at an error, a
+ * stop, a question or a request waiting for the creator's OK, and goes on when they answer or say to.
+ */
+export interface ChatPlan {
+  made: number;
+  /** The board its comments are on. */
+  board: string;
+  steps: ChatPlanStep[];
+  paused?: string;
+  /** What it waits on: the creator deciding a request (it goes on once none waits), or their answer to a question (their next message). */
+  waits?: 'ok' | 'answer';
 }
 
 /** The most questions one answer puts to the creator, and the most options each offers (besides their own words). */
@@ -306,6 +340,8 @@ export interface Chat {
   auto?: boolean;
   /** A review loop's chat: how it stands. */
   loop?: ChatLoop;
+  /** Comments being fixed one step at a time (ChatPlan). */
+  plan?: ChatPlan;
 }
 
 /** A request an auto chat still puts to the creator: anything that deletes. */
@@ -386,7 +422,10 @@ export type ChatEffect =
   | { type: 'approval'; approval: ChatApproval }
   | { type: 'change'; change: ChatChange }
   /** The questions the answer ends on (ask): the last ones it put are the ones it shows. */
-  | { type: 'questions'; questions: ChatQuestion[] };
+  | { type: 'questions'; questions: ChatQuestion[] }
+  /** The fix plan set (its steps not done yet replaced), carried on, or dropped (fix_plan). */
+  | { type: 'plan'; action: 'set'; board: string; steps: Pick<ChatPlanStep, 'title' | 'do' | 'notes'>[] }
+  | { type: 'plan'; action: 'resume' | 'cancel' };
 
 export interface ChatSend { text: string; context?: PageContext; engine?: ChatEngine; auto?: boolean }
 

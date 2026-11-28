@@ -20,7 +20,7 @@ import { durationOf, frameOf, MAX_NOTE_CHARS, MAX_THEME_CHARS, MAX_THEME_COLOURS
 import { currentVersion } from '../src/looks/library.ts';
 import { MAX_EXTRA_CHARS } from '../src/storyboard/regenerate.ts';
 import { boardRef, findChatRefs } from '../src/chat/refs.ts';
-import { alwaysAsks, MAX_OPTIONS, MAX_QUESTIONS, pastTake, SPECIALIST_LABEL, SPECIALISTS, specialistOf, specialistTag, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo, type Specialist } from '../src/chat/types.ts';
+import { alwaysAsks, MAX_OPTIONS, MAX_PLAN_STEPS, MAX_QUESTIONS, pastTake, SPECIALIST_LABEL, SPECIALISTS, specialistOf, specialistTag, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo, type Specialist } from '../src/chat/types.ts';
 import type { Look2DPaused, Look2DStatus } from '../src/storyboard/api.ts';
 import { board, describeRef, search, sketchCode } from '../tools/chat/index.ts';
 import { READ_BUDGET, codePart, codeWindow } from '../tools/chat/code-read.ts';
@@ -398,6 +398,38 @@ function createServer() {
     if (new Set(questions.map(q => q.id)).size !== questions.length) return fail('Give each question its own id.');
     await effect({ type: 'questions', questions });
     return done(text(`The creator sees ${questions.length} question${questions.length === 1 ? '' : 's'} under your answer, with options and a box for their own words; their picks come back as their next message. End your answer now.`));
+  });
+
+  server.registerTool('fix_plan', {
+    title: 'Plan several comments\' fixes, one job at a time',
+    description: `When the creator asks for several comments fixed (or all of them): read every one first (read @board:<id>/note:N, and its scene where it needs it), then set the plan here instead of fixing them in this answer. steps in the order to do them, each one job: comments that ask for the same thing, overlap, or that one change answers go in one step; a change other steps build on (a shared part, a colour, a component) goes before them. Each: title (a few words), do (what to change and where, in a few lines, from what you read: the step starts fresh and has only this and the conversation's words), notes (its comments' numbers). Change nothing in the answer that sets it: end it with the plan in a few lines. The app then runs each step as an answer of its own and goes on to the next when one ends; it stops at an error, a stop, a question or a request waiting for the creator's OK. Steps sent again replace the steps not done yet. action resume: carry on a plan that stopped, when the creator says to (then end your answer); cancel: drop the steps left. At most ${MAX_PLAN_STEPS} steps.`,
+    inputSchema: z.object({
+      action: z.enum(['set', 'resume', 'cancel']).optional().describe('Left out: set.'),
+      board: boardArg.optional().describe('The board the comments are on. Left out: this chat\'s board.'),
+      steps: z.array(z.object({
+        title: z.string().min(1).max(120), do: z.string().min(1).max(1500), notes: z.array(z.number().int().min(1)).max(30),
+      })).min(1).max(MAX_PLAN_STEPS).optional(),
+    }),
+  }, async ({ action = 'set', board: given, steps }) => {
+    if (action !== 'set') { await effect({ type: 'plan', action }); return done(text(action === 'resume' ? 'The plan carries on with its next step once this answer ends. End your answer now, in a line.' : 'The steps left are dropped.')); }
+    const b = given ?? HERE;
+    if (!b) return fail('Name the board the comments are on.');
+    if (!steps?.length) return fail('Send the steps: [{title, do, notes}], in the order to do them.');
+    try {
+      const doc = await api<StoryboardDoc>('GET', boardPath(b)), all = doc.sequence?.notes ?? [];
+      const open = all.filter(n => !n.done && !n.declined), named = steps.flatMap(s => s.notes);
+      const missing = named.filter(n => !all.some(x => x.n === n)), closed = named.filter(n => all.some(x => x.n === n && (x.done || x.declined)));
+      if (missing.length) return fail(`No comment ${missing.join(', ')} on ${boardRef(b)}'s timeline: name the comments by their numbers.`);
+      const twice = named.filter((n, i) => named.indexOf(n) !== i);
+      await effect({ type: 'plan', action: 'set', board: b, steps });
+      const left = open.filter(n => !named.includes(n.n)).map(n => n.n);
+      return done(text([
+        `The plan is set: ${steps.length} step${steps.length === 1 ? '' : 's'} for ${new Set(named).size} comment${new Set(named).size === 1 ? '' : 's'}. The app runs the first once this answer ends: end it now with the plan in a few lines, and change nothing in it.`,
+        closed.length ? `Already done or declined: ${[...new Set(closed)].join(', ')}.` : '',
+        twice.length ? `In more than one step: ${[...new Set(twice)].join(', ')}.` : '',
+        left.length ? `Open and in no step: ${left.join(', ')} (send the steps again to take them in, or say why they are left).` : '',
+      ].filter(Boolean).join(' ')));
+    } catch (e) { return fail((e as Error).message); }
   });
 
   server.registerTool('read', {

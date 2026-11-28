@@ -9,6 +9,7 @@ import { MAX_EXTRA_CHARS } from '../../src/storyboard/regenerate.ts';
 import { FIGURE_KIT_DOCS } from '../../src/storyboard/kit-figures.ts';
 import { decisionsText, readDecisions } from './decisions.ts';
 import { board, catalog, describeRef, openNotesText } from './index.ts';
+import { asksForSeveral, planOpen, planText } from './plan.ts';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { LESSON_FILE } from '../../src/lesson/build.ts';
@@ -91,7 +92,7 @@ CONCEPT SKETCHES
 When the creator asks how something could be shown, draw it rather than describe it: read canvas_guide once, then sketch with draw(c, s, d) code in the storyboard's look (look_at, or read with code: true on a drawn scene, shows how that look draws). Each sketch is one clear idea a viewer gets with the sound off. Look at what comes back, and draw it again if it does not read. Asked for options, draw two or three different ideas, each its own sketch, and say in a line what each gets across.
 
 BUDGET
-An answer has no spending cap. When the creator asks for a long pass (every comment of a video, every scene of a chapter), carry it through to the end in this one answer: don't stop partway to report or to ask for "go on". Stop early only for a decision that is really theirs (ask it with ask). Never send them to a new chat for it.
+An answer has no spending cap. When the creator asks for several comments fixed (more than two, or "the comments", "all of them"): read every one first, then set the order with fix_plan, comments that overlap or one change answers together in one step, and end that answer with the plan, changing nothing in it. The app runs each step as an answer of its own, with a fresh start, and goes on to the next by itself: so a step does its own comments and leaves the others to their steps. Any other long pass (every scene of a chapter), carry through to the end in this one answer: don't stop partway to report or to ask for "go on". Stop early only for a decision that is really theirs (ask it with ask). Never send them to a new chat for it.
 
 HOW TO ANSWER
 - Short and plain. Lead with the answer or with what you did. No preamble.
@@ -226,7 +227,7 @@ export const PROJECT_CORE = `You are the creator's collaborator inside Explanati
 THE STUDIO
 - A storyboard is a video's plan: chapters and scenes, each with its narration (spoken sentences and timed pauses, with ids), beats, on-screen type, sound and camera. Times in the video are m:ss.
 - This video is made as a motion graph. Each scene plays a take (<scene>@<take>): nodes, each a part placed on the frame, and clips timed to the voice's words (data). Each part's code is canvas code written once on the video's look and drawn live wherever the part is placed. A take may span several scenes, one shot with no cuts: it is those scenes; restage a scene inside it, never as a take of that scene alone.
-- The creator leaves comments on the timeline (notes, @board:<id>/note:12). You carry them out by hand and answer_note each.
+- The creator leaves comments on the timeline (notes, @board:<id>/note:12). You carry them out by hand and answer_note each. Several at once (more than two, or "all"): read every one, then fix_plan the steps (comments one change answers together) and end that answer with the plan, changing nothing; the app runs each step as an answer of its own.
 - Other storyboards, looks and assets: find them by words, read them by @reference (@board:<id>, @asset:<id>, @<look>).
 - Pictures of things: a real person, a logo, or a real product, place or event the viewer should recognise (a named car, laptop, phone, building) is found (api POST …/assets/find, waiting for the OK), never generated. Everything else that is a picture of a generic thing (old paper, a file card, a torn scrap, a map, a blueprint, a generic archival photo, a generic object, a surface) is generated at once with generate_image, and you pick the best candidate yourself. Generate it blank: every word on it (a name, a date, a stamp) is typed on it in code and every mark (a circle, an underline, an arrow) drawn in code, so they are exact and move with the voice.
 - You change the code and the graphs yourself, in the files. You never start a run that draws with agents of its own (…/look2d, …/motion/write, …/motion/components, …/motion/component, …/motion/produce, a look run): the app refuses them from the chat.
@@ -531,17 +532,23 @@ export async function promptFor(chat: Chat, message: ChatMessage, inline = false
   const here = message.context?.board ?? (chat.scope === LIBRARY_SCOPE ? undefined : chat.scope);
   const read = await Promise.all(refs.map(r => describeRef(r, here).then(t => clip(t, MAX_REF), e => `${r.raw}: ${(e as Error).message}`)));
   // the comments still open on the board they are on, so "fix the comment" never starts with a search for it
-  const notes = here && !loop ? await board(here).then(openNotesText, () => '') : '';
+  const doc = here && !loop ? await board(here).catch(() => null) : null;
+  const notes = doc ? openNotesText(doc) : '';
+  // several comments asked for at once: planned first, each step then an answer of its own (tools/chat/plan.ts)
+  const open = (doc?.sequence?.notes ?? []).filter(n => !n.done && !n.declined).length;
+  const several = asksForSeveral(chat, message, open);
   return [
     before.length ? `## The conversation so far\n\n${before.map((m, i) => said(m, i >= before.length - 12)).join('\n\n')}` : '',
     waiting.length ? `## Waiting for the creator's OK\n${waiting.map(a => `- "${a.title}" (${a.method} ${a.path})`).join('\n')}` : '',
+    chat.plan && (planOpen(chat) || message.step) ? planText(chat.plan) : '',
     message.context || notes ? `## Where the creator is\n${message.context ? `They wrote this ${whereText(message.context)}.` : ''}${message.context && notes ? '\n' : ''}${notes}` : '',
-    `## ${message.agent ? `The review loop asks you, the ${message.agent}, now` : 'The creator says now'}\n${message.text || (message.files?.length ? '(only files)' : '(only pictures)')}`,
+    `## ${message.agent ? `The review loop asks you, the ${message.agent}, now` : message.step ? `The fix plan's step ${message.step.n} of ${message.step.of}, now (put in by the app, from the plan)` : 'The creator says now'}\n${message.text || (message.files?.length ? '(only files)' : '(only pictures)')}`,
     inline && (message.images?.length || message.frames?.length)
       ? `## The pictures with it\nThey come with this message, ahead of its words, in order: ${[message.images?.length ? `first the creator's ${pictureList(message)} (attachment names them by those ids)` : '', message.frames?.length ? `${message.images?.length ? 'then ' : ''}the ${message.frames.length} frame picture${message.frames.length === 1 ? '' : 's'} its words list, one after another` : ''].filter(Boolean).join(', ')}. You have them already: never look at them again with a tool.`
       : message.images?.length ? `## The pictures with it\nThey pasted ${pictureList(message)}. Look at each with attachment before you answer: it is what their words are about.` : '',
     message.files?.length ? `## The files with it\nThey attached ${fileList(message)}. Read each with attachment before you answer (a long one a window at a time, as far as what they ask needs): it is what their words are about.` : '',
     read.length ? `## What their references point to\n\n${read.join('\n\n')}` : '',
+    several ? `## This answer plans\nThey ask for several comments fixed, and ${open} are open. This answer only plans: you have the tools that read and look, fix_plan and ask, nothing that changes the board. Read each comment they mean (read @board:${here}/note:N; its scene where it needs it), then call fix_plan with the steps in order (comments that overlap, or that one change answers, together in one step; a change others build on first; each step's do says what to change and where, since it starts fresh), and end with the plan in a few lines. The app then runs each step as an answer of its own, one after another. If what they mean is unclear (which comments), ask.` : '',
   ].filter(Boolean).join('\n\n');
 }
 
@@ -555,6 +562,7 @@ async function wokenPrompt(chat: Chat, message: ChatMessage, after: ChatMessage[
   return [
     `## The conversation so far\n\n${before.map((m, i) => said(m, i >= before.length - 12)).join('\n\n')}`,
     waiting.length ? `## Waiting for the creator's OK\n${waiting.map(a => `- "${a.title}" (${a.method} ${a.path})`).join('\n')}` : '',
+    chat.plan && planOpen(chat) ? planText(chat.plan) : '',
     `## What happened since your last answer\n${since.map(m => `- ${clip(m.text, MAX_TEXT)}`).join('\n') || '(nothing new)'}`,
     `## What the creator asked (${clock(message.at)})\n${message.text || (message.files?.length ? '(only files)' : '(only pictures)')}${message.files?.length ? `\n(Attached ${fileList(message)})` : ''}`,
     read.length ? `## What their references point to\n\n${read.join('\n\n')}` : '',

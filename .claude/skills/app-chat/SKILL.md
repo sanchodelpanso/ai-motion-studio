@@ -13,6 +13,7 @@ spending tokens only on work that stays. Full description: `docs/chat-plan.md`.
 | What | File |
 |---|---|
 | A turn (system prompt, engine run, effects into the chat) | `tools/chat/turn.ts` |
+| Several comments: a planning answer (`fix_plan`), then one answer per step, started as each ends | `tools/chat/plan.ts` |
 | The guide the chat is given | `tools/chat/prompt.ts` (`GUIDE`, `motionGuide`, `AUTO_GUIDE`, `workspaceGuide`) |
 | Its tools (MCP server, one per turn) | `mcp/chat-server.ts` |
 | The storyboard as files, versions | `tools/chat/workspace.ts` |

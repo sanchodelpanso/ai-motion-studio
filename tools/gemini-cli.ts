@@ -123,6 +123,9 @@ export function followGeminiThinking(conversation: string, onThinking: (text: st
   return { stop: async () => { clearInterval(timer); await read(); } };
 }
 
+/** What an agy run's result says went wrong ("Individual quota reached. … Resets in 24m7s."). */
+export const agyError = (r: { error?: string | { message?: string } }) => (typeof r.error === 'string' ? r.error : r.error?.message) || '';
+
 export interface McpEntry { command: string; args: string[]; env?: Record<string, string>; includeTools?: string[] }
 
 /** Write the workspace settings: no built-in tools, no memory files, the given MCP servers trusted. */
@@ -235,7 +238,8 @@ export interface GeminiLine {
   result?: {
     status?: string; response?: string; duration_seconds?: number;
     usage?: { input_tokens?: number; output_tokens?: number; thinking_tokens?: number; cache_read_tokens?: number; total_tokens?: number };
-    error?: { message?: string };
+    /** agy writes it as text; older builds as an object. */
+    error?: string | { message?: string };
   };
   // legacy gemini-cli format fields
   type?: string; role?: string; content?: string; delta?: boolean; status?: string;
@@ -304,7 +308,7 @@ export async function runGemini(turn: GeminiTurn, opts: {
           void (follower?.stop() ?? Promise.resolve()).then(async () => {
             if (!ok) {
               const answer = await lastGeminiAnswer(conversation);
-              if (!answer) return finish(() => reject(new Error(`Antigravity CLI: ${r.error?.message || `generation failed (${r.status ?? 'no status'})`}`)));
+              if (!answer) return finish(() => reject(new Error(`Antigravity CLI: ${agyError(r) || `generation failed (${r.status ?? 'no status'})`}`)));
               content = answer;
             }
             const done = { type: 'done' as const, content, outputTokens: u.output_tokens ?? 0, totalSeconds: seconds };

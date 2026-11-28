@@ -15,12 +15,14 @@ import { guideTopics, projectSystemFor, promptFor, systemFor, workspaceGuide } f
 import { checkout, workspaceDir } from './workspace.ts';
 import { readMotion } from '../motion/store.ts';
 import type { MotionDoc } from '../../src/mg/types.ts';
-import { addEffect, imagesDir, keepText, newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
+import { addEffect, imagesDir, keepText, newId, readChat, readEffects, startTurn, updateChat, writeTurn } from './store.ts';
+import { afterTurn, asksForSeveral, nextStep, PLAN_TOOLS, withPlanEffects } from './plan.ts';
+import { board } from './index.ts';
 import { keptAsFiles, markBase, projectGuide, projectMap, versionChange, versionSince, writeStudio } from './project.ts';
 import { projectDir } from '../motion/store.ts';
 import { API_PORT } from '../api-process.ts';
 
-export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'still3d', 'edit_motion', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'answer_note', 'edit_drawing', 'edit_shared', 'copy_assets', 'generate_image', 'remember', 'ask', 'routes', 'api', 'commit', 'versions'];
+export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'still3d', 'edit_motion', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'answer_note', 'fix_plan', 'edit_drawing', 'edit_shared', 'copy_assets', 'generate_image', 'remember', 'ask', 'routes', 'api', 'commit', 'versions'];
 /** A review loop's reviewer (tools/chat/review-loop.ts): it reads, looks and comments on areas of frames, and changes nothing else. */
 export const REVIEWER_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'review_note'];
 /**
@@ -153,12 +155,16 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
     // a review loop's message is for one of its agents: the reviewer has only the tools that look and comment, the
     // fixer those that change what its board is made of
     const agent = message.agent, e = engineFor(chat, agent);
+    // several comments asked for at once: this answer reads them and plans, with nothing that changes the board, and
+    // each step then runs as an answer of its own (tools/chat/plan.ts)
+    const open = !agent && o.scope !== '_library' ? await board(o.scope).then(d => (d.sequence?.notes ?? []).filter(n => !n.done && !n.declined).length, () => 0) : 0;
+    const planning = asksForSeveral(chat, message, open);
     // On Claude, a chat on a storyboard (not a review loop's reviewer) works on its files. A board kept as files: in its
     // own folder, live, with a shell (tools/chat/project.ts); an older board: a workspace copy, brought up to the app first.
-    const files = e.engine === 'claude' && !o.run && agent !== 'reviewer' && o.scope !== '_library';
+    const files = !planning && e.engine === 'claude' && !o.run && agent !== 'reviewer' && o.scope !== '_library';
     project = files && keptAsFiles(o.scope);
     const motion = project || agent === 'fixer' ? await readMotion(o.scope).catch(() => null) : null;
-    const tools = agent === 'reviewer' ? REVIEWER_TOOLS : agent === 'fixer' ? fixerTools(motion) : project ? projectTools(motion) : CHAT_TOOLS;
+    const tools = planning ? PLAN_TOOLS : agent === 'reviewer' ? REVIEWER_TOOLS : agent === 'fixer' ? fixerTools(motion) : project ? projectTools(motion) : CHAT_TOOLS;
     // a loop's task on Claude carries its pictures (the creator's, then the frames the loop drew) with its words
     const inline = !!agent && e.engine === 'claude' && !o.run ? await picturesOf(o.scope, o.chat, [...(message.images ?? []), ...(message.frames ?? [])]) : [];
     // in the folder, a chat's own answer gets the short core of the guide; the rest is written into .studio/guide/
@@ -229,6 +235,22 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
   Object.assign(state, { phase, finished: Date.now(), parts, ...(error && { error }), doing: undefined });
   await save(true);
   o.log?.(`turn ${o.turn} ${phase} in ${seconds} s${cost !== undefined ? `, $${cost.toFixed(2)}` : ''}: ${parts.length} steps, ${changes.length} changes, ${approvals.length} to approve`);
+  // A fix plan: this turn's step marked, and the next one started as an answer of its own (tools/chat/plan.ts). In
+  // tests (o.run) nothing is started.
+  if (!message?.agent) {
+    try {
+      let next = false;
+      await updateChat(o.scope, o.chat, c => {
+        const had = withPlanEffects(c.plan, effects);
+        if (!had) return c;
+        const plan = afterTurn(had, message, phase, error, c.approvals.filter(a => a.status === 'waiting').length, !!questions?.length);
+        const go = nextStep(plan);
+        next = !!go && !o.run;
+        return { ...c, plan: go && !o.run ? go.plan : plan, messages: go && !o.run ? [...c.messages, go.message] : c.messages };
+      });
+      if (next) { await startTurn(o.scope, o.chat); o.log?.(`fix plan: next step started`); }
+    } catch (err) { o.log?.(`fix plan not carried on: ${(err as Error).message}`); }
+  }
   return state;
 }
 

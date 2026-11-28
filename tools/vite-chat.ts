@@ -40,7 +40,7 @@ import { setSceneStills } from './stills-store.ts';
 import { restoreLook2DScene, undoLook2DShared } from './look2d-job.ts';
 import { recordOutcome } from './training-log.ts';
 import { refOptions } from './chat/index.ts';
-import { CHATS, changeScheduled, chatDir, compactChat, filesDir, holdsTexts, imagesDir, keptText, listChats, liveTurn, loopRunning, newId, readChat, readEffects, readScheduled, removeChat, runsFile, scheduledFile, turnRunning, updateChat, writeChat, writeTurn } from './chat/store.ts';
+import { CHATS, changeScheduled, chatDir, compactChat, filesDir, holdsTexts, imagesDir, keptText, listChats, liveTurn, loopRunning, newId, readChat, readEffects, readScheduled, removeChat, runsFile, scheduledFile, startTurn, turnRunning, updateChat, writeChat, writeTurn } from './chat/store.ts';
 import { nextReset, scheduledStep } from './chat/schedule.ts';
 import { restoreDecision } from './chat/decisions.ts';
 import { readMeters } from './claude-meters.ts';
@@ -48,6 +48,7 @@ import { hold } from './busy.ts';
 import { changeFindings, editPlan, restoreScenes } from './plan-review.ts';
 import { ROOT } from './paths.ts';
 import { readLibraryLook } from './look-library-store.ts';
+import { nextStep, unblocked } from './chat/plan.ts';
 import { STORYBOARDS_DIR, readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 import { mergeStoryboard, sceneLookOf, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { readMotion, readMotionFile, writeMotionFile } from './motion/store.ts';
@@ -71,18 +72,6 @@ function contextOf(v: unknown): PageContext | undefined {
   const page = (['storyboard', 'looks', 'storyboards', 'other'] as const).find(p => p === c.page) ?? 'other';
   const board = id(c.board), scene = id(c.scene), workspace = id(c.workspace);
   return { page, ...(board && { board }), ...(scene && { scene }), ...(typeof c.time === 'number' && Number.isFinite(c.time) && c.time >= 0 && { time: Math.round(c.time * 10) / 10 }), ...(workspace && { workspace }) };
-}
-
-/** Start the answer as a process of its own; its state shows as soon as it starts. */
-async function startTurn(scope: string, chat: string): Promise<ChatTurn> {
-  const turn = newId();
-  await mkdir(chatDir(scope, chat), { recursive: true });
-  const out = openSync(path.join(chatDir(scope, chat), 'turns.log'), 'a');
-  const child = spawn(process.execPath, ['--import', 'tsx', path.join(ROOT, 'tools', 'chat', 'turn.ts'), scope, chat, turn], { cwd: ROOT, detached: true, stdio: ['ignore', out, out] });
-  child.unref();
-  const state: ChatTurn = { chat, turn, phase: 'starting', pid: child.pid, started: Date.now(), text: '', parts: [], doing: 'Starting' };
-  await writeTurn(scope, chat, state);
-  return state;
 }
 
 /** A review loop (tools/chat/review-loop.ts) as a process of its own, which outlives the API's restarts. */
@@ -366,6 +355,20 @@ async function followOn() {
   }
 }
 
+/** A fix plan that waited on the creator's OK goes on with its next step once no request waits (tools/chat/plan.ts). */
+async function planAfterDecision(scope: string, chat: string): Promise<Chat> {
+  if (turnRunning(await liveTurn(scope, chat))) return readChat(scope, chat);
+  let go = false;
+  const c = await updateChat(scope, chat, c => {
+    if (c.plan?.waits !== 'ok' || c.approvals.some(a => a.status === 'waiting' || a.status === 'running')) return c;
+    const plan = unblocked(c.plan, 'ok')!, next = nextStep(plan);
+    go = !!next;
+    return { ...c, plan: next?.plan ?? plan, messages: next ? [...c.messages, next.message] : c.messages };
+  });
+  if (go) await startTurn(scope, chat);
+  return c;
+}
+
 /**
  * A chat set to run by itself carries on when a run it started ends: a new answer that reads the note of how it went
  * and takes the next step of what the creator asked.
@@ -601,7 +604,7 @@ export function chatApi(): Plugin {
               if (turnRunning(await liveTurn(scope, b.chat))) throw fail(409, 'An answer is being written: wait for it, or stop it.');
               if (loopRunning(await readChat(scope, b.chat))) throw fail(409, 'The review loop is working in this chat: stop it first, or write in another chat.');
               const images = await savePictures(scope, b.chat, b.images), files = await saveFiles(scope, b.chat, b.files);
-              chat = await updateChat(scope, b.chat, c => ({ ...c, updated: at, ...(engine && { engine }), messages: [...c.messages, { id: newId(), role: 'user', at, text, ...(context && { context }), ...(images.length && { images }), ...(files.length && { files }) }] }));
+              chat = await updateChat(scope, b.chat, c => ({ ...c, updated: at, ...(engine && { engine }), ...(c.plan && { plan: unblocked(c.plan, 'answer') }), messages: [...c.messages, { id: newId(), role: 'user', at, text, ...(context && { context }), ...(images.length && { images }), ...(files.length && { files }) }] }));
             } else {
               const id = newId(), images = await savePictures(scope, id, b.images), files = await saveFiles(scope, id, b.files);
               chat = { id, scope, title: text ? titleOf(text) : files.length ? clip(files.map(f => f.name).join(', '), 60) : 'Pictures', at, updated: at, engine: engine ?? DEFAULT_ENGINE, messages: [{ id: newId(), role: 'user', at, text, ...(context && { context }), ...(images.length && { images }), ...(files.length && { files }) }], approvals: [], changes: [], cost: 0, ...(b.auto === true && { auto: true }) };
@@ -747,16 +750,17 @@ export function chatApi(): Plugin {
             const chat = await readChat(scope, id), a = chat.approvals.find(x => x.id === b.approval);
             if (!a) throw fail(404, 'No such request: if its answer is still being written, wait for it.');
             if (a.status !== 'waiting') throw fail(409, `It is ${a.status} already.`);
-            if (b.ok !== true) return replyChat(res, await updateChat(scope, id, c => ({ ...c, updated: Date.now(), approvals: c.approvals.map(x => (x.id === a.id ? { ...x, status: 'declined', decided: Date.now() } : x)), messages: [...c.messages, note(`The creator declined "${a.title}" (${a.method} ${a.path}).`)] })));
+            if (b.ok !== true) { await updateChat(scope, id, c => ({ ...c, updated: Date.now(), approvals: c.approvals.map(x => (x.id === a.id ? { ...x, status: 'declined', decided: Date.now() } : x)), messages: [...c.messages, note(`The creator declined "${a.title}" (${a.method} ${a.path}).`)] })); return replyChat(res, await planAfterDecision(scope, id)); }
             inHand.add(a.id);
             try {
               await updateChat(scope, id, c => ({ ...c, approvals: c.approvals.map(x => (x.id === a.id ? { ...x, status: 'running', decided: Date.now() } : x)) }));
               const r = await runApproved(a);
               if (r.ok) await followRun(scope, id, a, r.result);
-              return replyChat(res, await updateChat(scope, id, c => ({
+              await updateChat(scope, id, c => ({
                 ...c, updated: Date.now(), approvals: c.approvals.map(x => (x.id === a.id ? { ...x, status: r.ok ? 'done' : 'failed', result: r.result } : x)),
                 messages: [...c.messages, note(`The creator approved "${a.title}" (${a.method} ${a.path}). The app answered ${r.result}`)],
-              })));
+              }));
+              return replyChat(res, await planAfterDecision(scope, id));
             } finally { inHand.delete(a.id); }
           }
           if (action === 'undo') {
