@@ -751,10 +751,12 @@ export class LessonPlayer extends HTMLElement {
       const base = this.lesson.viewport?.[1] ?? 600, hh = this.clientHeight > 80 ? this.clientHeight : 0;
       if (!hh) this.style.height = `${Math.round(w * base / (this.lesson.viewport?.[0] ?? 960))}px`;
       const a = w / (hh || w * base / (this.lesson.viewport?.[0] ?? 960)), narrow = a < .9;
-      const W = narrow ? 440 : Math.round(Math.max(760, Math.min(1700, base * a))), H = Math.round(W / a);
+      // (a place taller than the lesson's shape keeps its width, more paper above and below, so the designed frame is never cut at the sides)
+      const vw = this.lesson.viewport?.[0] ?? 960, W = narrow ? 440 : Math.round(Math.max(760, Math.min(1700, a < vw / base ? vw : base * a))), H = Math.round(W / a);
       if (!this.card || this.card[0] !== W || this.card[1] !== H) {
         this.card = [W, H]; this.narrow = narrow;
         this.ui.resize(W, H, narrow); this.stage?.resize(W, H);
+        if (this.stage) this.stage.renderer.minAspect = narrow ? 0 : vw / base;
         this.compareDue = true;
       }
     }

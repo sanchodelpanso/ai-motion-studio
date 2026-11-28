@@ -6,6 +6,11 @@
 .sb .lesson-fit { position: relative; width: min(calc(100cqw - 24px), calc((100cqh - 24px) * var(--aspect, 1.6))); }
 .sb .lesson-fit.actual { width: min(var(--card-w, 960px), calc(100cqw - 24px), calc((100cqh - 24px) * var(--aspect, 1.6))); }
 .sb .lesson-host lesson-player { display: block; width: 100%; }
+/* full screen: the stage is the screen; a lesson that takes its page's shape fills it edge to edge, others keep their shape */
+.sb .lesson-stage:fullscreen { border: 0; border-radius: 0; background: #000; }
+.sb .lesson-stage:fullscreen .lesson-fit { width: min(100cqw, calc(100cqh * var(--aspect, 1.6))); }
+.sb .lesson-stage:fullscreen .lesson-fit.fills { width: 100cqw; height: 100cqh; }
+.sb .lesson-stage:fullscreen .lesson-fit.fills .lesson-host, .sb .lesson-stage:fullscreen .lesson-fit.fills lesson-player { height: 100%; }
 .sb .lesson-lead { font-size: var(--text-caption); color: var(--muted); }
 
 /* comments left on this step, where they were made */

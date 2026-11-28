@@ -178,6 +178,8 @@ export class Renderer3D {
   // an orthographic camera sees what is behind its eye too (near below 0), so an eye placed as for the perspective
   // one shows the same world, its fog measured from the same place
   private readonly orthographic = new THREE.OrthographicCamera(-1, 1, 1, -1, -4000, 8000);
+  /** The narrowest picture a view keeps whole (width ÷ height; 0: none): a taller canvas shows more above and below instead of cutting the sides. */
+  minAspect = 0;
   /** The camera the last frame was drawn with. */
   camera: THREE.PerspectiveCamera | THREE.OrthographicCamera = this.perspective;
   private built = new Map<string, Built>();
@@ -249,7 +251,7 @@ export class Renderer3D {
 
   /** The camera set as the view has it: perspective, or orthographic (isometric) when it gives how much it shows. */
   private aim(v: View3D, up?: [number, number, number]) {
-    const aspect = this.canvas.width / this.canvas.height, ortho = v[7] ?? 0;
+    const aspect = this.canvas.width / this.canvas.height, ortho = (v[7] ?? 0) * (this.minAspect && aspect < this.minAspect ? this.minAspect / aspect : 1);
     if (ortho > 0) {
       const o = this.orthographic;
       o.top = ortho / 2; o.bottom = -ortho / 2; o.left = -ortho * aspect / 2; o.right = ortho * aspect / 2;

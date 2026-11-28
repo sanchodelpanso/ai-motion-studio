@@ -4,7 +4,7 @@
 // opening it puts the lesson back there. A saved change to any of the board's files builds the lesson again, and it
 // reopens on the same step with the same stops (the player keeps where the learner is as they go).
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
-import { Check, Frame, ListTree, Maximize2, MessageSquarePlus, MessagesSquare, Minimize2, RotateCcw, Snail, TriangleAlert, Undo2 } from 'lucide-react';
+import { Check, Expand, Frame, ListTree, Maximize2, MessageSquarePlus, MessagesSquare, Minimize2, RotateCcw, Snail, TriangleAlert, Undo2 } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { lessonNoteLine, lessonNoteState, lessonNoteWords } from '../lesson/build.ts';
 // (for its side effect too: it defines <lesson-player> and declares the lesson's type face on the page)
@@ -52,6 +52,13 @@ export function LessonView({ doc, index, onPick, onPatch }: { doc: StoryboardDoc
   const [reduced, setReduced] = useUIState(doc.id, 'lesson.reduced', false, v => typeof v === 'boolean');
   const [actual, setActual] = useUIState(doc.id, 'lesson.actual', false, v => typeof v === 'boolean');
   const live = useRef({ doc, index, onPick, reduced });
+  // full screen: the stage alone on the screen (F, or the toolbar's button; Esc leaves)
+  const stageBox = useRef<HTMLDivElement>(null);
+  const fullScreen = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void stageBox.current?.requestFullscreen(); };
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { const t = e.target as HTMLElement; if (e.key !== 'f' && e.key !== 'F' || e.metaKey || e.ctrlKey || e.altKey || t.closest?.('input, textarea, [contenteditable="true"]')) return; e.preventDefault(); fullScreen(); };
+    addEventListener('keydown', key); return () => removeEventListener('keydown', key);
+  }, []);
   live.current = { doc, index, onPick, reduced };
 
   // what was saved, by whoever saved it: the board's files (a part, the look, the take, lesson.json) or the board
@@ -217,11 +224,13 @@ export function LessonView({ doc, index, onPick, onPatch }: { doc: StoryboardDoc
       <PanelToggle panel="lesson-viewport-panel" open={panel === 'viewport'} onToggle={() => togglePanel('viewport')} icon={<Frame />} label={tr('Viewport: the card\'s size')} iconOnly />
       <button type="button" className={`panel-toggle head-icon${actual ? ' on' : ''}`} aria-pressed={actual} aria-label={tr('Actual size')} data-tooltip={actual ? tr('Actual size: {w} px wide, as a page shows it', { w: size?.[0] ?? 960 }) : tr('Fit to the workspace')}
         onClick={() => setActual(!actual)}>{actual ? <Minimize2 /> : <Maximize2 />}</button>
+      <button type="button" className="panel-toggle head-icon" aria-label={tr('Full screen (F)')} data-tooltip={tr('Full screen (F): the lesson alone on the screen, Esc leaves')}
+        disabled={!lesson} onClick={fullScreen}><Expand /></button>
     </ViewToolbar>
     <div className="lesson-view">
     <SceneStrip doc={doc} index={index} onSelect={openStep} statuses={statuses} counts={counts} onCount={i => { openStep(i); setPanel('comments'); }} />
-    <div className="lesson-stage">
-      <div className={`lesson-fit${actual ? ' actual' : ''}`} style={size ? { '--aspect': size[0] / size[1], '--card-w': `${size[0]}px` } as CSSProperties : undefined}>
+    <div ref={stageBox} className="lesson-stage">
+      <div className={`lesson-fit${actual ? ' actual' : ''}${lesson?.fill ? ' fills' : ''}`} style={size ? { '--aspect': size[0] / size[1], '--card-w': `${size[0]}px` } as CSSProperties : undefined}>
         <div ref={host} className="lesson-host" />
         {!error && <div className="lesson-marks" aria-hidden={commenting}>
           {marks.map(n => <button key={n.note.id} type="button" className={`lesson-mark${picked === n.note.id ? ' picked' : ''}`} style={{ left: `${n.state.x * 100}%`, top: `${n.state.y * 100}%` }}
