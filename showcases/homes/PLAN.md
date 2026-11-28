@@ -1,157 +1,220 @@
 # Modular homes: built in a factory, trucked out, set by crane
 
-The creator's direction (2026-11-28): a new showcase in place of the carrier. A fictional company builds houses as
-finished modules in a factory, trucks them out as wide loads, and a crane sets each house in a day. The viewer explores
-the business by going deeper, as planned for Varden v3 (`../logistics/PLAN-v3.md`: four levels, one set of controls).
-A new style after the creator's eight references (`refs/`), and so a new board. The Varden board stays as it is.
+The creator's direction (2026-11-28): a new showcase in place of the carrier. A fictional company, **Fieldhouse Homes**,
+builds houses as finished modules in a factory, trucks them out as wide loads, and a crane sets each house in a day.
+The viewer explores the business stage by stage, going deeper where they like. A new style after the creator's
+references (`refs/`), and so a new board. The Varden board stays as it is.
 
-Working name: **Fieldhouse** (decision 1). Board `fieldhouse-homes`, look `library/looks3d/drafting`.
+Board `fieldhouse-homes`, look `library/looks3d/drafting`.
 
-## The style (from the references)
+Revised the same day on the creator's four concept sheets and the review that came with them (what changed is listed
+at the end).
 
-What the eight pictures share, and what the look takes from each:
+## The style
+
+### The targets
+
+Two of the four concept sheets are the target; everything is judged beside them.
+
+| Sheet | Role |
+|---|---|
+| `sheet-a-iso-grid` (four panels: Design, Build, Move & Set, Live) | **Target** for each stage's overview: one axonometric view, clean cream paper, open-top modules, the factory as ghost walls, the site as a pad cut out of the contours |
+| `sheet-b-one-drawing` (crane, exploded house, truck, with the top bar) | **Target** for the close-ups, both kinds of Explode, the labels, and the top bar inside the sheet's title block |
+| `sheet-c-sepia-elevations`, `sheet-d-mist-elevations` | Not followed: flat side elevations in two panels, and grounds that are too aged (sepia) or too cold (mist). Kept for the annotation detail and the lit windows of their Live panel |
+
+The first eight references, and what each still gives:
 
 | Reference | What it gives |
 |---|---|
-| `1-neighbourhood` | Houses as stacked modules in three tones (birch, sand, sage) with thin dark outlines, soft shadows, loose trees, white scale figures, dashed paths with arrowheads. The Neighbourhood level, and the configurator's variants |
-| `2-photo-hillside` | A real house: concrete-grey modules on a timber deck. The photos in the drawer (generated, in this light) |
-| `3-cutaway-drafting` | A cutaway on drafting paper: construction lines, dimension ticks, faint grid behind the model. The background of every level |
-| `4-exploded-roof` | The roof lifted off on dotted lines, rooms open below, contour lines on the ground. The explode control, and contours as the ground |
-| `5-exploded-labels` | One cabin pulled apart, each part labelled in terracotta on a leader line. The close-up level and its callouts |
-| `6-module-lineup` | Module types in a row with fine leader lines. The catalogue |
-| `7-cabin-annotated`, `8-cabin-fog` | A finished cabin, warm light inside, annotations round it, fog. The hero frame and the loading screen |
+| `1-neighbourhood` | Stacked modules in birch, sand and sage, matte canopy trees, white figures, dashed paths. The Live stage |
+| `2-photo-hillside` | A real house on a timber deck. The drawer photos, after a print grade (below) |
+| `3-cutaway-drafting` | Construction lines, dimension ticks, a faint grid behind the model |
+| `4-exploded-roof` | The roof lifted on dotted lines, contours on the ground, ink-outline trees |
+| `5-exploded-labels` | One cabin pulled apart, terracotta labels on leader lines |
+| `6-module-lineup` | Not followed (a glossy glass render). The lineup follows `sheet-a` panel 01 |
+| `7-cabin-annotated`, `8-cabin-fog` | Warm light inside a finished cabin. The loading screen; the evening state of Live |
 
-The look in rules:
+### The look in rules
 
-- **Paper, not sea.** A warm off-white ground (about #EFECE6) with a faint drafting grid and construction lines. No navy.
-- **Axonometric.** An orthographic camera at the references' angle. No perspective.
-- **Ink outlines.** A thin dark line on every edge of a model; dotted lines for what is lifted or exploded; dashed
-  lines with arrowheads for movement.
-- **Materials, muted:** birch ply, sand, sage green, concrete grey, charcoal metal cladding, glass. Soft, short shadows.
-- **One accent: terracotta** (about #A5503A) for labels, leader lines and the active control. Amber goes.
-- **Annotations are part of the picture:** dimension ticks, small captions, leader lines, drawn by the page over the 3D.
-- **The map keeps its contours:** the terrain as a paper drawing (pale relief, contour lines, water a flat pale
-  grey-blue with a hatch), state lines in pencil.
-- **Scale figures** in white, as in the references (decision 3).
-- **The interface:** paper cards with a hairline border in place of dark glass; a serif-free drafting type
-  (Inter stays), small caps for captions.
+- **Paper.** Clean cream drafting paper (#EFECE6 to #F2EFE9), a faint grid, construction lines. Not sepia, not mist,
+  no navy.
+- **One camera.** Orthographic axonometric in every stage, as in `sheet-a` and `sheet-b`. No elevations, no perspective.
+- **Ink.** A thin dark line on every edge; dotted lines for what is lifted or pulled apart; dashed lines with
+  arrowheads for movement.
+- **Materials, muted and matte:** birch ply, sand, sage green, concrete grey, charcoal ribbed cladding, glass.
+  Soft, short shadows.
+- **One accent: terracotta** (about #A5503A) for labels, leader lines, dimension lines and the active control.
+  No amber in the interface or on pins.
+- **Warm light inside the houses stays.** Lit windows (about #F3B562) are light in the world, not an accent: they
+  are what makes a finished house look lived in. Used in Live's evening and on the loading screen.
+- **The sheet.** Every view sits on a drawn sheet: a ruled outer border, registration ticks at the corners and
+  midpoints, 45° slashes on dimension lines, elevation marks, a small handwritten margin note. The top bar is the
+  sheet's title block (`sheet-b`): the five stages in one ruled strip, the active one under a soft terracotta
+  box, "FIELDHOUSE HOMES" in small caps under it. No floating pills.
+- **Ground.** Contour lines run across the paper. A site or a house stands on a crisp pad cut out of them
+  (stippled gravel, excavated earth), as in `sheet-a` panel 03.
+- **Trees are drawn, not found.** Round the edges, paper-white trees in ink outline (`4-exploded-roof`, `sheet-b`);
+  inside the neighbourhood, simple matte canopy clusters (`1-neighbourhood`). Built by code as low-poly forms or
+  flat cut-outs facing the fixed camera. No downloaded leaf-card trees: they break the line and weigh megabytes.
+- **Scale figures** in white with an ink outline.
+- **Annotations are part of the picture:** ticks, captions and leaders drawn by the page over the 3D. Labels in
+  small caps, letterspaced, terracotta; Inter stays.
+- **Photos** carry an architectural print grade: softened highlights, blues and greens pulled back, warm paper
+  blacks, so a photo never punches a hole in the cream interface. Generated, no text.
+- **Calm first.** The picture keeps its white space. At most one family of overlay at a time: lens chips hide
+  while Explode labels are open; the drawer stays shut until a step or a dot is active; the scrubber shows only
+  in the stages that have time (Build, Set). Holds on a phone and in the 960 × 600 studio view as well as a full window.
 
-## Depth: four levels
+## Structure: five stages, two depths each
 
-| Level | What it is |
-|---|---|
-| 0. Region | The contour map: the factory, the building sites, the wide-load roads with their low bridges and tight turns |
-| 1. Site | The factory, cut open from above. A building site. A finished neighbourhood |
-| 2. Zone | One station of the line. One house on set day |
-| 3. Close-up | One module or one house pulled apart, every layer labelled |
+The top bar is the chain and the main axis. Each stage opens on its **overview**; a + goes one step down to a
+**close-up**; the breadcrumb or Esc returns to that stage's overview. There is no level above the stages: the region
+map is Move's overview, not a home screen.
 
-Controls as in PLAN-v3: a + goes deeper, a dot explains in place, lens chips recolour, the bottom scrubber is time,
-"How it works" steps in the drawer, breadcrumb and Esc to climb, drag and wheel to look. One addition, used on levels
-2 and 3: **Explode**, a slider that pulls a house or module apart along dotted lines.
+| Stage | Overview | Close-ups (through a +) |
+|---|---|---|
+| Design | The module lineup and your home | One module opened (shared with Build) |
+| Build | The factory line, walls as ghosts | A station; one module pulled apart |
+| Move | The region map with the route | The yard; one rig |
+| Set | The site on crane day | The joint between two modules |
+| Live | The neighbourhood | One house, pulled into its modules |
 
-## The places (the top bar is the chain)
+Controls, the same everywhere: + goes deeper, a dot explains in place, lens chips recolour, the bottom scrubber is
+time, "How it works" steps in the drawer, drag to look (quarter turns).
+
+**Explode, in two kinds** (both on `sheet-b`), never mixed in one view:
+
+- **House Explode** (overviews of Design, Set, Live): whole modules separate and the roof lifts straight up on
+  dotted lines. At most six pieces and their names.
+- **Assembly Explode** (the module close-up): one module's wall pulls outward in layers (cladding, insulation,
+  utilities) while its roof and floor move up and down. Labels on leaders at the right, as drawn.
+
+## The stages
 
 `Design · Build · Move · Set · Live` + Price a Home · Guided Tour
 
-### Design: the catalogue and the configurator (the opening)
+### Design: the lineup and the configurator (the opening)
 
-- **Shows:** six module types in a row (`6-module-lineup`): living, kitchen, bedroom, bath core, loft, porch.
+- **Shows:** five module types in a row, open-topped and furnished (`sheet-a` panel 01): living, bedroom, kitchen,
+  bath core, porch. A ghost outline where the next one could go.
 - **You can:**
-  - Build a home from 2–6 modules: add, stack, turn. Pick a roof (flat, gable, mono-pitch) and a cladding
-    (birch, sage, concrete, charcoal).
-  - Read the live figures: floor area, modules, factory days, trucks needed, price from.
-  - Start from four presets (cabin, family house, hillside house after `2-photo-hillside`, studio).
-- The home you configure is the one the rest of the chain builds, moves and sets.
+  - Start from four presets with proven footprints: cabin, family house, hillside house, studio.
+  - Change it within a grid of slots: 2 or 3 bays wide, up to two storeys. Swap what is in a bay, add or remove a
+    bay or the upper storey, add a porch or a loft, pick the roof (flat, gable, mono-pitch) and the cladding
+    (birch, sage, concrete, charcoal). Stacking adds the stair by itself; a roof only goes where it spans a
+    rectangle. Nothing can be built that the line, the trailer or the crane could not handle.
+  - Turn on **the road box:** the dotted road-legal envelope round each module (width, height on the trailer).
+    Stretch a room past it and the edge turns terracotta. This is why a house is cut into these boxes.
+  - Read the live figures: floor area, modules, factory days, trucks, price from.
+- The home you make is the one the other four stages build, move, set and show.
 
-### Build: the factory (level 1 → 2)
+### Build: the factory
 
-- **Shows:** the hall with its roof lifted off (`4-exploded-roof`), modules moving station to station:
-  floor frame → walls → roof → wiring and plumbing → insulation and cladding → interior finish → wrapped.
-- **Always moving:** the line pulses; a gantry carries a wall panel; carts bring materials.
+- **Shows:** the line with the hall drawn as ghost walls (`sheet-a` panel 02): floor frame → walls and services
+  → interior and cladding → wrapped, a gantry over the line, white figures at work, the stations named along the
+  floor on a terracotta arrow.
+- **Always moving:** modules step down the line; the gantry carries a wall panel; carts bring timber.
 - **You can:**
-  - Step through "How it works": each step takes the camera to its station and plays it.
-  - Scrub the line's day; counters show modules finished today and days per home.
-  - Open a station (level 2): the wall-framing table, the roof jig, the service core fitted in one piece.
-  - Compare on one timeline: factory-built in 10 weeks against site-built in 7 months, weather days marked.
+  - Step through "How it works": each step moves to its station and plays it.
+  - Scrub the weeks. **Two tracks run side by side:** while the factory builds the modules, the site crew pours
+    the foundation pads in the same weeks. Under them, the site-built house does the same work one job after
+    another and stops on its weather days. Ten weeks against seven months, and the reason is on screen.
+  - Open a station (close-up): the wall-framing table, the roof jig, the bath core fitted in one piece.
+  - Open one module (close-up): Assembly Explode. Hover a layer for one fact (thickness, material, what it
+    does). Lenses: structure, insulation (warm to cold), services (water, power, air).
 
-### Close-up: one module, pulled apart (level 3)
+### Move: wide loads on the map
 
-- **Shows:** a module exploded along dotted lines (`5-exploded-labels`): floor cassette, frame, insulation, service
-  runs, wall panels, windows, cladding, roof. Terracotta labels on leader lines.
+- **Shows:** the region as a paper drawing: contours, pale relief, water flat grey-blue with a hatch, state lines
+  in pencil; the factory, your site, the roads with low bridges, weight limits and tight turns marked.
+- **Always moving:** convoys leaving the factory at dawn: a wrapped module on a low trailer, an escort car ahead
+  and behind.
 - **You can:**
-  - Drag **Explode** from whole to apart.
-  - Hover a layer: it lifts, with one fact (thickness, material, what it does).
-  - Switch a lens: structure, insulation (warm to cold), services (water, power, air).
-  - Open the wall as a section: seven layers, labelled.
+  - Pick a site; the planner draws the legal route. Drag it onto a shorter road and the low bridge flags
+    terracotta: "13′ 6″ clearance, load 14′ 4″".
+  - Read the convoy: trucks, escorts, daylight travel windows, hours on the road.
+  - Go to the yard (close-up): wrapped modules loaded in set order, last module first.
+  - Open one rig (close-up): how a module is carried, tied down and wrapped.
 
-### Move: wide loads on the map (level 0 → 1)
+### Set: crane day
 
-- **Shows:** the region map; the factory; your building site; the roads, with low bridges, weight-limited
-  bridges and tight turns marked in pencil.
-- **Always moving:** convoys leaving the factory at dawn: a module on a low trailer, an escort car ahead and behind.
+- **Shows:** the site as a pad cut from the contours (`sheet-a` panel 03): foundation pads, the crane, the truck
+  arriving along a dashed path.
 - **You can:**
-  - Pick a site on the map; the planner draws the legal route. Drag it onto a shorter road and the low bridge
-    flags terracotta: "4.1 m clearance, load 4.4 m".
-  - Read the convoy: trucks, escorts, travel windows (daylight only), hours on the road.
-  - Go to the yard (level 1): wrapped modules loaded in set order, last module first.
-  - Open one rig (level 2): how a module is carried, tied down and wrapped.
+  - Scrub the day, 08:00 first module to 15:00 roof lifted: each module raised, swung, lowered, bolted. **The
+    sun's shadow swings across the sheet as you scrub,** and the time labels stand where the sheet has them.
+  - Step through "How it works": pads → first module → stack → seal the joints → connect services.
+  - Hover the crane: load, radius, wind limit. Push the wind past the limit and the lift waits.
+  - Open the joint between two modules (close-up): how they bolt and seal.
 
-### Set: crane day (level 1 → 2)
+### Live: the neighbourhood
 
-- **Shows:** the site: foundation ready, the crane, modules arriving in order.
+- **Shows:** a small neighbourhood of finished variants (`sheet-a` panel 04): canopy trees, dashed paths, white
+  figures, your home among them, cut open and furnished.
 - **You can:**
-  - Scrub eight hours: each module lifted, swung, lowered, bolted; the roof raised; the porch on.
-  - Step through "How it works": foundation → first module → stack → seal the joints → connect services.
-  - Hover the crane: load, radius, wind limit. Push the wind slider past the limit and the lift waits.
-  - Open the joint between two modules (level 3): how they bolt and seal.
-
-### Live: the neighbourhood (level 1)
-
-- **Shows:** a small neighbourhood of finished variants (`1-neighbourhood`): trees, paths, white figures; your
-  configured home among them. Evening: windows lit (`8-cabin-fog`).
-- **You can:**
-  - Click any house: its modules, floor area, weeks from order to keys. Explode it to see its modules.
-  - Lens: energy use, or days since the order.
+  - Switch **Day / Evening:** in the evening the paper dims a little and the windows light.
+  - Click any house: its modules, floor area, weeks from order to keys. House Explode shows what it is made of.
+  - Lens: energy use, or days from order to keys.
   - Price a Home: the form, filled with your configuration and site.
 
 ## Guided tour (about 90 s)
 
-A home configured → the line building it → one module pulled apart → the convoy round a low bridge → crane day in
-30 seconds → the lit house in its neighbourhood → price it. One line per stop; pausable.
+A home configured → the line building it while the pads are poured → one module pulled apart → the convoy round a
+low bridge → crane day in 30 seconds, the shadow swinging → evening in the neighbourhood → price it. One line per
+stop; pausable.
 
 ## How it is built
 
-- **New board, new look.** Reused from the player: steps, flights, knobs, moves, counters, pins, callouts, drawer,
-  tour, form, deep links, loading, phone layout, export. Reused from Varden: the terrain bake (contours re-shaded
-  as paper) and the tractor.
-- **New in the look `drafting`:** an orthographic camera rig; ink outlines on edges; dotted and dashed lines;
-  the paper ground with its grid; soft baked shadows; annotation layer (ticks, leaders, captions) in the page.
-- **A home is data.** Modules, positions, roof, cladding in JSON; the part builds the house from a kit of panels
-  (floor, frame, wall panels, windows, roof, core). So the configurator, the factory line, the trailer, the crane and
-  the neighbourhood all draw the same house, and Explode works on any of them.
-- **Blender, by script:** the kit of parts, the factory hall and its stations, the low trailer and escort car,
-  the crane, the site. Mostly boxes and frames. Trees and furniture: found models (Sketchfab CC, Poly Haven).
-- **Photos:** generated, daylight, no text (the hillside house, the factory floor, set day, interiors).
-- **New in the player:** the Explode control; the configurator (add, stack, turn modules); the route planner
-  (drag a route, clearances checked); breadcrumbs and level-up Esc (from PLAN-v3).
+- **New board, new look, on what exists.** The look `drafting` starts from `porcelain-iso` (the orthographic rig at
+  yaw 45 / pitch 35.26, cream paper with a ruled grid, ink edge lines, soft key and contact shadows) and takes the
+  leader labels and layer explode of `exploded-board` / `graph-paper-board`. Added: dotted and dashed lines,
+  45° dimension ticks, contour ground with cut pads, the sheet border, the drawn trees, lit windows.
+- **From the player:** steps, flights, knobs, moves, counters, pins, callouts, drawer, tour, form, deep links,
+  loading, the window-filling card and phone layout, export. From Varden: the terrain bake (re-shaded as paper)
+  and the tractor (repainted white with ink lines).
+- **A home is data.** Slots, roof and cladding in JSON; the part builds the house from a kit of panels (floor,
+  frame, wall layers, windows, roof, stair, core, simple furniture). The configurator, the line, the trailer, the
+  crane and the neighbourhood all draw the same house, and both Explodes work on any of them. The slot grid keeps
+  the cases countable: every preset and every allowed change is checked on the trailer and under the crane.
+- **Blender, by script:** the kit, the gantry and stations, the low trailer and escort car, the crane. Mostly
+  boxes and frames. Nothing downloaded is needed for phase 1.
+- **New in the player:** the two Explodes; the slot configurator with the road box; the route planner; the
+  two-track timeline; the sun on the Set scrubber; the title-block top bar and the sheet frame; breadcrumb and Esc
+  one step up.
+- **Units:** US customary throughout (feet and inches, sq ft), since the factory is in Pennsylvania.
 
 ## Phases
 
 Each ends with a pilot for the creator's review. Nothing is bulk-built.
 
-1. **Look pilot:** one house on paper in the new look, with Explode and labels, beside `4`, `5` and `7`. Gate: the
-   creator's yes on the look.
-2. **Design:** the kit, the catalogue, the configurator.
-3. **Build:** the factory and its line; the module close-up.
+1. **Look pilot:** one house on the sheet in the new look: the pad on contours, drawn trees, a figure, the
+   title-block bar, House Explode and Assembly Explode with labels. Shown beside `sheet-b`. Gate: the creator's
+   yes on the look.
+2. **Design:** the kit, the lineup, the slot configurator, the road box.
+3. **Build:** the line, the two-track timeline, the stations, the module close-up.
 4. **Move:** the paper map, the route planner, the yard and the rig.
-5. **Set and Live:** crane day, the neighbourhood.
-6. **Finish:** the tour, the phone, loading, the export, reviewer agents on every level.
+5. **Set and Live:** crane day with the sun, the neighbourhood with its evening.
+6. **Finish:** the tour, the phone, loading, the export, reviewer agents on every view.
 
 ## Decisions (recommendation first)
 
-1. **Name:** Fieldhouse / another name.
-2. **Camera:** fixed axonometric with quarter turns (true to the references; lets trees be simple) / free turning.
-3. **People:** small white scale figures as in the references / none.
-4. **Where:** the same East Coast terrain, factory in central Pennsylvania, sites in six states / an invented region.
-5. **The configured home runs through the whole chain** / each place shows its own sample house (simpler).
-6. **Varden Freight:** kept as a second showcase, v3 not built / also rebuilt later.
+Taken as settled by the concept sheets: the name Fieldhouse Homes; white scale figures; clean cream paper; one
+axonometric view; your configured home running through all five stages (within the slot grid).
+
+1. **Camera:** fixed axonometric with quarter turns (true to the sheets; lets trees be flat) / free turning.
+2. **Where and units:** the East Coast terrain already baked, factory in central Pennsylvania, feet and inches /
+   an invented region in metres (cleaner dimension ticks, a new terrain to bake).
+3. **Varden Freight:** kept as a second showcase, its v3 not built / also rebuilt later.
+
+## What the review changed (2026-11-28)
+
+- Targets named: `sheet-a` and `sheet-b`; the elevation sheets and `6-module-lineup` not followed.
+- Structure: five stages with two depths each, in place of four levels with the region on top.
+- Explode split into House and Assembly.
+- Configurator: a slot grid on four presets, in place of free stacking.
+- Look built from `porcelain-iso` and the explode looks, not from nothing.
+- Trees drawn in code; found models dropped.
+- Warm window light kept; amber banned only from the interface.
+- Sheet framing and the title-block bar added; photos graded.
+- New mechanics: the road box (Design), two tracks (Build), the sun and Day / Evening (Set, Live).
+- Calm rule for overlays; US units.
