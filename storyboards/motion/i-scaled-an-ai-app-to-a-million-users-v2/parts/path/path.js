@@ -15,7 +15,7 @@ function build(p) {
   const hg = new LINES.LineSegmentsGeometry(); hg.setPositions([0, 0, 0, 0, 0, 0]); const head = new LINES.LineSegments2(hg, m); head.isLine2 = true; head.userData.noInk = true; head.userData.noAO = true; o.add(head); o.userData.k.head = head;
   const nb = Number(p.beads ?? 2), bc = String(p.bead || (col === P.inkSoft ? P.teal : col)), r = Number(p.beadR) || 7;
   for (let i = 0; i < nb; i++) {
-    const b = ball(r, mat(bc, { rough: .35, env: .9 })); b.name = 'path-bead'; b.castShadow = true; o.add(b); o.userData.k.beads.push(b);
+    const b = ball(r, mat(bc, { rough: .35, env: .9 })); b.name = 'path-bead'; b.castShadow = true; b.userData.noInk = true; o.add(b); o.userData.k.beads.push(b);
     const h = glow(P.tealGlow, r * 5, 0); o.add(h); o.userData.k.halos.push(h);
   }
   o.userData.k.r = r;

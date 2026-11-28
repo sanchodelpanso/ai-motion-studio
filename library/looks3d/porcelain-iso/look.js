@@ -440,7 +440,7 @@ const __INK = {
       // edgeBlur: the frame's rim goes soft, as a lens with little depth of field would (0 off)
       float bl = 0.0;
       if (eb > 0.0) {
-        vec2 q0 = vUv - 0.5; bl = smoothstep(0.30, 0.62, length(q0 * vec2(1.0, 0.72)) * 1.15) * eb;
+        vec2 q0 = vUv - 0.5; bl = smoothstep(0.40, 0.70, length(q0 * vec2(1.0, 0.72)) * 1.15) * eb;
         if (bl > 0.01) {
           vec2 r = bl * 7.0 / res * 2.0; vec4 acc = col; float n = 1.0;
           for (int i = 0; i < 12; i++) { float a = float(i) * 0.5236; vec2 o = vec2(cos(a), sin(a)); acc += texture2D(tDiffuse, vUv + o * r); acc += texture2D(tDiffuse, vUv + o * r * 0.5); n += 2.0; }

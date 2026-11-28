@@ -4,7 +4,7 @@
 // 1–12 (docs/staging-checks/3-restage.md, E2): caps landing as a ripple, logos printed on them, the named tools' caps
 // turning to their brand colours, the opening never resting, the definitions as a list struck through, the phone in the
 // middle with its filters changing the picture, one phone handed to the launch (JOIN).
-import { station, P, iso, kit, P_, PITCH, FACE, JOIN, RIGHT, S2 } from './stage.mjs';
+import { station, P, iso, kit, P_, PITCH, FACE, JOIN, RIGHT, DOWN, SIN, S2 } from './stage.mjs';
 
 // the roadmap's tiles (as parts/tiles lays them): rings of caps 66 mm round a middle 170 mm across
 const INNER = 170, CAP = 62, GAPC = 16, RINGS = 9, TURN = 1;
@@ -16,7 +16,7 @@ const NAMED = [['logo-springboot', 'Spring Boot', 'spring', 13], ['logo-docker',
 const road = (z, ortho, pitch = 57) => [0, 0, z, 0, pitch, 2200, 20, ortho];
 
 export function build(X) {
-  const { T } = X, key = X.key, K = kit(X), { camera, hold, go, put, show, ramp, to, run, grow, gone, label, logo, status, settle, pop, nudge, wave, clear, fly, tap, healthy, link, runLink, view } = K;
+  const { T } = X, key = X.key, K = kit(X), { foot, camera, hold, go, put, show, ramp, to, run, grow, gone, label, logo, status, settle, pop, nudge, wave, clear, fly, tap, healthy, link, runLink, view } = K;
   const t1 = (w, n) => T('roadmap-wall', w, n), t2 = (w, n) => T('you-dont', w, n), t3 = (w, n) => T('vibelens', w, n);
   const st = station('roadmap'), END = X.L, valueAt0 = (id, ch, t) => X.valueAt(id, ch, t) ?? 1;
   const logos = X.doc.assets.map(a => a.id).filter(id => (id.startsWith('logo-') || id === 'amazon-web-services-logo') && !NAMED.some(n => n[0] === id));
@@ -145,14 +145,29 @@ export function build(X) {
   // (wide enough for the ten as they step in, then for the crowd as it fills)
   const TEN_V = view(['phone', 'ten-a', 'ten-b'], { pad: .07, top: .1 });
   X.beat(t3('watch'), ['phone', 'ten-a', 'ten-b', 'crowd'], 'go viral, from ten users to one million');
-  [-1, 0, 1].forEach((d, k) => { const id = `flow-${k}`; link(id, 'phone', 'crowd', { kind: 'path', via: [P(st, 330, -30 + d * 95)], color: k === 1 ? P_.inkSoft : P_.teal, bead: P_.teal, beads: 5, beadR: 9 }); runLink(id, t3('to', 1) + k * .12, .7, { until: t3('every'), rate: .5 }); key(id, 'beads', t3('to', 1) + k * .12 + .42, .4); });
+  // (the creator's reference: five waving dashed paths, teal and ink by turns, each ending in an open arrowhead at the
+  // crowd's edge, a ball or two riding each)
+  const FLOWS = [0, 1, 2, 3, 4];
+  // (lanes laid in the frame's own millimetres: from the phone's side, each at its own height, waving, to the crowd's edge)
+  // (screen right and screen down on the paper: RIGHT, and DOWN over SIN)
+  const scr = (c, u, v) => [+(c[0] + RIGHT[0] * u + DOWN[0] * v / SIN).toFixed(1), +(c[1] + RIGHT[1] * u + DOWN[1] * v / SIN).toFixed(1)];
+  const PHC = foot('phone').c, CRC = P(st, 620, -30), CR = 220, FLOWPTS = {}, PHO = 62, PHV = 0, PHV0 = -20;
+  const [dxCR, dyCR] = (() => { const ax = RIGHT[0], az = RIGHT[1], bx = DOWN[0] / SIN, bz = DOWN[1] / SIN, dx = CRC[0] - PHC[0], dz = CRC[1] - PHC[1], D = ax * bz - az * bx; return [(dx * bz - dz * bx) / D, (ax * dz - az * dx) / D]; })();
+  FLOWS.forEach((k) => {
+    const d = k - 2, w = 16, id = `flow-${k}`, a = [PHO, d * 30], vy = d * 50 + (PHV - 0), ex = -CR * Math.sqrt(Math.max(0, 1 - (vy / (CR * SIN)) ** 2)) - 18;
+    const A = scr(PHC, a[0], a[1] + PHV0), B = scr(CRC, ex, vy), mid = (f, o) => { const u = f * 1; return scr(PHC, a[0] + (dxCR + ex - a[0]) * f, (a[1] + PHV0) + (vy + dyCR - a[1] - PHV0) * f + o); };
+    const M1 = mid(.33, w), A2 = K.edgePoint(foot('phone'), M1, 4), pts = [A2, M1, mid(.66, -w), B]; void A;
+    FLOWPTS[id] = pts; const p0 = pts[0];
+    put(id, 'path', 'A dashed path from the phone to the crowd, a light teal ball or two riding it.', p0, { points: pts.map(([x, z]) => [+(x - p0[0]).toFixed(1), +(z - p0[1]).toFixed(1)]), color: k % 2 ? P_.inkSoft : P_.teal, beads: 2, bead: '#7fb1b6', beadR: 9 }, { rel: { role: 'link', from: 'phone', to: 'crowd' } });
+    key(id, 'draw', 0, 0); key(id, 'beads', 0, 0); const t = t3('to', 1) + k * .1; ramp(id, 'draw', t, .7, 0, 1, 'eout'); key(id, 'beads', t + .35, 0); key(id, 'beads', t + .36, 1); run(id, 'flow', t, t3('every'), .5);
+  });
   status('hud-users', '10 → 1,000,000 USERS', t3('million'), t3('launch') - .25, { color: P_.teal, ink: '#f7f3ea' });
   // "every time the app is about to die": in on the phone, the crowd pressing in from the right (cropped by the frame);
   // the requests thicken and speed up until the screen floods coral
-  X.beat(t3('every'), ['phone', 'flow-0', 'flow-1', 'flow-2'], 'every time the app is about to die');
-  const DIE_V = view(['phone'], { pts: K.linkPts('flow-1'), pad: .06, top: .12 });
+  X.beat(t3('every'), ['phone', ...FLOWS.map(k => `flow-${k}`)], 'every time the app is about to die');
+  
   clear(['ten-a', 'ten-b'], t3('every') - .4, { step: .08 });
-  [-1, 0, 1].forEach((_, k) => { const id = `flow-${k}`; key(id, 'beads', t3('every'), .4); key(id, 'beads', t3('about'), 1, 'eio'); run(id, 'flow', t3('every'), t3('exact'), 1.5); });
+  FLOWS.forEach((k) => { const id = `flow-${k}`; key(id, 'beads', t3('every'), 1); run(id, 'flow', t3('every'), t3('exact'), 1.5); });
   ramp('phone', 'error', t3('about') + .3, .45, 0, 1);
   // "unlock the exact backend tool built to save it": Redis's tag, large, flies in and lands on the lines between the
   // crowd and the phone (comment 10: no coin, no bar); the requests pass through it, calmer, and the phone's coral fades
@@ -160,17 +175,17 @@ export function build(X) {
   logo('lg-redis', 'logo-redis', 'Redis', [+(DOCK[0] + RIGHT[0] * 700).toFixed(1), +(DOCK[1] + RIGHT[1] * 700).toFixed(1)], t3('unlock') - .1, t3('let\'s') - .3, { size: 120, of: 'phone' });
   fly('lg-redis', DOCK, t3('unlock'), .7, { h: 90 });
   X.beat(t3('unlock'), ['lg-redis', 'phone'], 'unlock the exact backend tool');
-  for (const k of [0, 1, 2]) X.allow(`hidden|flow-${k}|lg-redis`, 'Redis\'s tag stands on the request lines: the requests pass through it');
+  for (const k of FLOWS) X.allow(`hidden|flow-${k}|lg-redis`, 'Redis\'s tag stands on the request lines: the requests pass through it');
   const SAVE_V = view(['lg-redis', 'phone'], { t: t3('exact'), pad: .07, top: .12 });
   key('lg-redis', 'glow', 0, 0); key('lg-redis', 'glow', t3('exact'), 0); key('lg-redis', 'glow', t3('exact') + .3, .9, 'eout');
   key('phone', 'error', t3('exact') + .2, 1); key('phone', 'error', t3('save'), 0, 'eio');
-  [-1, 0, 1].forEach((_, k) => { const id = `flow-${k}`; key(id, 'beads', t3('exact'), 1); key(id, 'beads', t3('save'), .4, 'eio'); run(id, 'flow', t3('exact'), t3('let\'s'), .55); });
+  FLOWS.forEach((k) => { const id = `flow-${k}`; key(id, 'beads', t3('exact'), 1); run(id, 'flow', t3('exact'), t3('let\'s'), .55); });
   // "Let's launch": everything but the phone leaves in a wave, its screen wipes to home, the camera settles on the view the
   // launch starts from (JOIN): the same phone, nothing between
   X.beat(t3('let\'s'), ['phone'], 'let\'s launch');
   clear(['lg-redis'], t3('let\'s') - .3); gone('defs', t3('to', 1) - .5, { dur: .35 });
   // (the paths wind back into the crowd rather than shrink)
-  [0, 1, 2].forEach(k => { const id = `flow-${k}`, t = t3('let\'s') - .3 + k * .05; key(id, 'beads', t, valueAt0(id, 'beads', t)); key(id, 'beads', t + .15, 0); key(id, 'draw', t, 1); key(id, 'draw', t + .4, 0, 'ein'); K.hide(id, t + .41); });
+  FLOWS.forEach(k => { const id = `flow-${k}`, t = t3('let\'s') - .3 + k * .05; key(id, 'beads', t, valueAt0(id, 'beads', t)); key(id, 'beads', t + .15, 0); key(id, 'draw', t, 1); key(id, 'draw', t + .4, 0, 'ein'); K.hide(id, t + .41); });
   key('crowd', 'count', t3('let\'s') - .2, 1); key('crowd', 'count', t3('let\'s') + .35, 0, 'ein');
   ramp('phone', 'next', t3('let\'s'), .6, 0, 1, 'eio');
   void PITCH; void FACE; void S2; void to; void show; void wave; void label;
