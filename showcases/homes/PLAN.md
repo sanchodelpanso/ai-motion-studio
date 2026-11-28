@@ -63,7 +63,26 @@ The first eight references, and what each still gives:
   blacks, so a photo never punches a hole in the cream interface. Generated, no text.
 - **Calm first.** The picture keeps its white space. At most one family of overlay at a time: lens chips hide
   while Explode labels are open; the drawer stays shut until a step or a dot is active; the scrubber shows only
-  in the stages that have time (Build, Set). Holds on a phone and in the 960 × 600 studio view as well as a full window.
+  in the stages that have time (Build, Set).
+
+### The screen: a 13–14 inch laptop first
+
+The creator (2026-11-28): the interactive boards so far are too small to fit their content. This one is designed for
+a 13–14 inch laptop, not for the 960 × 600 card.
+
+- **Design size: 1440 × 810** (a 13–14 inch laptop's browser window, toolbar taken off). Every view is composed and
+  reviewed at this size first.
+- **The sheet fills the window** (`fill`, as Varden): no fixed card, no letterbox. The 3D picture takes the room the
+  window gives; the orthographic camera keeps the subject the same share of the sheet.
+- **Type and controls keep their real size** (13–14 px body, 11 px small caps, 36 px targets): a bigger window gives
+  more picture and more room, not bigger text. Nothing is scaled up from 960.
+- **What the room buys:** the drawer open beside the picture without covering the subject (360 px), labels with
+  full sentences, the two-track timeline at full width, the configurator's figures always in view.
+- **Floor: 1280 × 720** (a 13 inch Windows laptop at 150 %). Everything still fits there with the drawer open;
+  checked per view. Bigger screens get wider margins on the sheet, not a stretched layout.
+- **Below that** (tablet, phone): the narrow layout, checked in the finish phase. It follows; it does not set the design.
+- **In the studio** the lesson viewport shows this board at the design size, scaled to fit, with an actual-size
+  switch at 1440.
 
 ## Structure: five stages, two depths each
 
@@ -218,3 +237,4 @@ axonometric view; your configured home running through all five stages (within t
 - Sheet framing and the title-block bar added; photos graded.
 - New mechanics: the road box (Design), two tracks (Build), the sun and Day / Evening (Set, Live).
 - Calm rule for overlays; US units.
+- Later the same day, from the creator: a 13–14 inch laptop (1440 × 810, floor 1280 × 720) is the design size.
