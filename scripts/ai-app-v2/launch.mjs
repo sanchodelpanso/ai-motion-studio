@@ -297,11 +297,11 @@ export function build(X) {
   { const NC = at(-330, 30), t = t8('monday') - .1;
     put('rd-note', 'block', 'A sticky paper note lying on the paper: the Reddit logo, 12k and a coral up-arrow.', NC, { w: 210, h: 3, d: 96, color: '#f4f0e4' }, { a: 0, rot: Math.PI / 4 - .06 });
     K.wave(['rd-note'], t, { step: 0 });
-    logo('lg8', 'logo-reddit', 'Reddit', [+(NC[0] - RIGHT[0] * 58).toFixed(1), +(NC[1] - RIGHT[1] * 58).toFixed(1)], t + .15, END + 1, { lying: true, size: 58, rot: Math.PI / 4 - .06, of: 'rd-note', y: 3 });
+    logo('lg8', 'logo-reddit', 'Reddit', [+(NC[0] - RIGHT[0] * 58).toFixed(1), +(NC[1] - RIGHT[1] * 58).toFixed(1)], t, END + 1, { lying: true, size: 58, rot: Math.PI / 4 - .06, of: 'rd-note', y: 3 });
     key('lg8', 'brand', 0, 1);
-    word('l-12k', '12k', [+(NC[0] + RIGHT[0] * 20).toFixed(1), +(NC[1] + RIGHT[1] * 20).toFixed(1)], t + .3, { px: 30, face: 'strong', along: 'z', role: 'name', of: 'rd-note', keep: true }); key('l-12k', 'at.y', 0, 4);
+    word('l-12k', '12k', [+(NC[0] + RIGHT[0] * 20).toFixed(1), +(NC[1] + RIGHT[1] * 20).toFixed(1)], t, { px: 30, face: 'strong', along: 'z', role: 'name', of: 'rd-note', keep: true }); key('l-12k', 'at.y', 0, 4);
     // (the up-arrow: a short coral arrow on the note, pointing up the screen)
-    { const q = [+(NC[0] + RIGHT[0] * 72 + DOWN[0] * 14).toFixed(1), +(NC[1] + RIGHT[1] * 72 + DOWN[1] * 14).toFixed(1)]; put('rd-up', 'track', 'A small coral up-arrow on the note: upvotes.', q, { points: [[0, 0], [+(-DOWN[0] * 30).toFixed(1), +(-DOWN[1] * 30).toFixed(1)]], color: P_.coral, w: 12 }, { y: 4, rel: { role: 'mark', of: 'rd-note', on: 'rd-note' } }); key('rd-up', 'draw', 0, 0); ramp('rd-up', 'draw', t + .4, .3, 0, 1, 'eout'); } }
+    { const q = [+(NC[0] + RIGHT[0] * 72 + DOWN[0] * 14).toFixed(1), +(NC[1] + RIGHT[1] * 72 + DOWN[1] * 14).toFixed(1)]; put('rd-up', 'track', 'A small coral up-arrow on the note: upvotes.', q, { points: [[0, 0], [+(-DOWN[0] * 30).toFixed(1), +(-DOWN[1] * 30).toFixed(1)]], color: P_.coral, w: 12 }, { y: 4, rel: { role: 'mark', of: 'rd-note', on: 'rd-note' } }); key('rd-up', 'draw', 0, 0); ramp('rd-up', 'draw', t + .05, .3, 0, 1, 'eout'); } }
   put('reddit', 'crowd', 'People arriving from Reddit: little ink figures walking in a curved funnel into the phone.', RD, { kind: 'dots', figures: 1, scale: 1.7, n: 150, rx: 130, rz: 95, seed: 12, bend: 90, to: [+(ph[0] - RD[0]).toFixed(1), +(ph[1] - RD[1]).toFixed(1)] }, { rel: { of: 'phone', role: 'payload', on: 'phone' } });
   key('reddit', 'count', 0, 0); ramp('reddit', 'count', t8('morning'), .8, 0, 1, 'eout'); run('reddit', 'stream', t8('morning'), END, .7);
   const RV = view(['phone', 'rd-note', 'reddit'], { also: ['server', 'pg', 'bucket', 'bucket-glass'], pad: .05, top: .13, t: END });

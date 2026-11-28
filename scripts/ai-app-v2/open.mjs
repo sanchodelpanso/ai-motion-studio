@@ -44,18 +44,17 @@ export function build(X) {
   // (the reference: the bar stays at the top of the field as the caps land round it, and leaves as the camera goes in)
   { const z0 = K.at0('search').z; key('search', 'at.z', t1('seen'), z0); key('search', 'at.z', t1('seen') + 2.2, z0 + 20, 'eio'); key('search', 'at.y', t1('seen'), 14); key('search', 'at.y', t1('seen') + 2.2, 30, 'eio'); key('search', 'at.sc', t1('seen'), 1); key('search', 'at.sc', t1('seen') + 2.2, .78, 'eio'); }
   gone('search', t1('spring') - .4);
-  for (const k of [4, 5]) X.allow(`collide|logo-${k}|tiles`, 'one frame (8.5 s) while the field is still landing round it: from 9 s every named cap sits in its own place');
   X.allow('hidden|tiles|search', 'the reference: the search bar floats over the top of the field');
   // "Twenty categories": the field parts into its sectors a moment, and closes again
   ramp('tiles', 'split', t1('twenty'), .35, 0, 1, 'eout'); key('tiles', 'split', t1('categories') + .7, 1); key('tiles', 'split', t1('categories') + 1.05, 0, 'eio');
-  hold(t1('seen') + 2.2, t1('before'), road(-40, 760), .97);
+  hold(t1('seen') + 2.2, t1('spring') - .3, road(-40, 760), .99); go(t1('spring') - .3, t1('docker') + .2, road(-20, 640)); hold(t1('docker') + .2, t1('before'), road(-20, 640), .98); // (a gentle zoom while the tools are named: all seven stay in frame)
   // the seven tools the voice names: each one's cap lifts and turns to its brand colour on its word
   NAMED.forEach(([asset, name, word, i], k) => {
     const c = capAt(1, i), id = `logo-${k}`, t = t1(word) - .05;
-    logo(id, asset, name, [+(st[0] + c.x).toFixed(1), +(st[1] + c.z).toFixed(1)], t1('seen') + 2.9 + (c.a / (Math.PI * 2)) * .3, null, { lying: true, size: CAP, rot: -c.ry, of: 'tiles' });
+    logo(id, asset, name, [+(st[0] + c.x).toFixed(1), +(st[1] + c.z).toFixed(1)], t1('seen') + 3.4 + (c.a / (Math.PI * 2)) * .3, null, { lying: true, size: CAP * .88, rot: c.ry, of: 'tiles' });
     key(id, 'brand', 0, 0); key(id, 'brand', t, 0); key(id, 'brand', t + .3, 1, 'eout');
     key(id, 'at.y', 0, 0); key(id, 'at.y', t, 0); key(id, 'at.y', t + .38, 10, 'bout'); key(id, 'at.y', t + 1.1, 10); key(id, 'at.y', t + 1.5, 0, 'eio');
-    key(id, 'at.sc', 0, 1); key(id, 'at.sc', t, 1); key(id, 'at.sc', t + .38, 1.12, 'bout'); key(id, 'at.sc', t + 1.1, 1.12); key(id, 'at.sc', t + 1.5, 1, 'eio');
+    key(id, 'at.sc', 0, 1); key(id, 'at.sc', t, 1); key(id, 'at.sc', t + .38, 1.28, 'bout'); key(id, 'at.sc', t + 1.1, 1.28); key(id, 'at.sc', t + 1.5, 1, 'eio');
     
     X.beat(t1(word) - .1, [id], name);
   });
@@ -84,11 +83,11 @@ export function build(X) {
   X.beat(t2('don\'t') + .8, NAMED.map((_, k) => `logo-${k}`), 'the chart clears');
   // "Here is the secret nobody tells beginners": the seven caps leave their places one after another and line up before the card
   NAMED.forEach((_, k) => {
-    const id = `logo-${k}`, t = t2('here') + .15 + k * .32;
-    fly(id, [st[0] + rowX(k), 0, st[1] + ROW_Z], t, .55, { h: 55 });
-    key(id, 'at.rot', 0, X.I.find(n => n.id === id).at.rot); key(id, 'at.rot', t, X.I.find(n => n.id === id).at.rot); key(id, 'at.rot', t + .55, 0, 'eio');
-    key(id, 'at.sc', t, 1); key(id, 'at.sc', t + .55, 1.35, 'eio');
-    nudge(id, t + .58);
+    const id = `logo-${k}`, t = t2('here') + .1 + k * .36;
+    fly(id, [st[0] + rowX(k), 0, st[1] + ROW_Z], t, .34, { h: 40 }); // (one lands before the next leaves: no two in the air)
+    key(id, 'at.rot', 0, X.I.find(n => n.id === id).at.rot); key(id, 'at.rot', t, X.I.find(n => n.id === id).at.rot); key(id, 'at.rot', t + .34, 0, 'eio');
+    key(id, 'at.sc', t, 1); key(id, 'at.sc', t + .34, 1.35, 'eio');
+    nudge(id, t + .37);
   });
   X.beat(t2('here'), [...NAMED.map((_, k) => `logo-${k}`), 'login'], 'the secret');
   // "none of these tools": a glow runs along the row; "roadmaps": the card goes; "intimidating": in a little closer
@@ -103,7 +102,7 @@ export function build(X) {
   const FAILS = ['config chaos', 'works on mine', 'lost orders', 'slow pages', '3 a.m. crash', 'dumb search', 'blind outage'];
   NAMED.forEach((_, k) => {
     const id = `scar-${k}`, lg = `logo-${k}`;
-    K.word(id, FAILS[k], [st[0] + rowX(k), st[1] + ROW2 + CAP * .98], t2('every') + .2 + k * .3, { px: 15, face: 'strong', color: P_.coralDeep, role: 'name', of: lg }); { const tw = t2('every') + .2 + k * .3; key(lg, 'glow', 0, 0); key(lg, 'glow', tw, 0); key(lg, 'glow', tw + .2, .35, 'eout'); key(lg, 'glow', tw + .7, 0, 'eio'); key(lg, 'at.sc', tw, 1.35); key(lg, 'at.sc', tw + .18, 1.45, 'eout'); key(lg, 'at.sc', tw + .5, 1.35, 'eio'); }
+    K.word(id, FAILS[k], [st[0] + rowX(k), st[1] + ROW2 + CAP * .9], t2('every') + .2 + k * .3, { px: 15, face: 'strong', color: P_.coralDeep, role: 'name', of: lg }); { const tw = t2('every') + .2 + k * .3; key(lg, 'glow', 0, 0); key(lg, 'glow', tw, 0); key(lg, 'glow', tw + .2, .35, 'eout'); key(lg, 'glow', tw + .7, 0, 'eio'); key(lg, 'at.sc', tw, 1.35); key(lg, 'at.sc', tw + .18, 1.45, 'eout'); key(lg, 'at.sc', tw + .5, 1.35, 'eio'); }
     const t = t2('outage') + k * .05; key(lg, 'at.y', t, 0); key(lg, 'at.y', t + .12, -6, 'eout'); key(lg, 'at.y', t + .35, 0, 'eio');
   });
   X.beat(t2('every'), [...NAMED.map((_, k) => `logo-${k}`), ...NAMED.map((_, k) => `scar-${k}`)], 'every one born from a specific outage');
