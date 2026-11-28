@@ -27,9 +27,9 @@ export function build(X) {
   put('box', 'glasscube', 'Object Storage: a frosted glass box of photos.', R(428, 268), { size: 150 }, { a: 0, sc: .36 }); grow('box', t9('first'), { sc: .36 });
   tag('l-box', 'Object Storage', R(520, 300), t9('first') + .3);
   put('thief', 'crowd', 'Someone: one coral figure by the box.', R(283, 262), { kind: 'people', n: 1, rx: 4, rz: 4, seed: 2, scale: 2.6, color: P_.coralDeep });
-  put('padlock', 'balancer', 'An open padlock on the box: no lock on the door.', R(468, 246), { size: 56 }, { a: 0, rot: Math.PI / 4 }); key('padlock', 'lock', 0, 1); K.pop('padlock', t9('lock') - .1); K.gone('padlock', t9('second'));
+  put('padlock', 'balancer', 'An open padlock beside the box: no lock on the door.', R(488, 246), { size: 40 }, { a: 0, rot: Math.PI / 4 }); key('padlock', 'lock', 0, 1); K.pop('padlock', t9('lock') - .1); K.gone('padlock', t9('second'));
   for (let k = 0; k < 3; k++) { put(`stolen${k}`, 'photocard', 'A private photo flying out of the box to the person.', R(420, 262), { photo: k % 2 ? 'vibelens-portrait' : 'vibelens-home-photo', w: 46, d: 36 }, { a: 0, y: 24 }); send(`stolen${k}`, [R(420, 258), R(345, 236), R(300, 256)], t9('downloading') + k * .45, .85); }
-  { const V1 = K.view(['thief', 'box', 'padlock'], { pad: .14, top: .13, pts: [R(318, 300), R(318, 280)] }); go(t9('first') - .2, t9('someone') + .7, V1); go(t9('second') - .3, t9('second') + .8, A.view(1.08)); }
+
   key('thief', 'count', 0, 0); ramp('thief', 'count', t9('someone'), .3, 0, 1);
   put('grab', 'path', 'A curved ink arrow between the figure and the box.', A.st, { points: A.rel([[300, 248], [345, 232], [392, 246]]), color: P_.ink, beads: 0, dash: 30 }); key('grab', 'draw', 0, 0); ramp('grab', 'draw', t9('lock'), .5, 0, 1, 'eout');
   tag('uid1', '?user_id=402', R(318, 280), t9('change'));
@@ -54,22 +54,24 @@ export function build(X) {
   const B = panel('auth', 322), Q = B.R;
   hop(t10('you'), t10('you') + 1.1, B.view(1.08)); hold(t10('you') + 1.1, t12('authorization'), B.view(1.08), .95);
   // "Authentication, Authorization, and Rate Limiting": the three words stacked large, then they go
-  [['Authentication', 'authentication', 'gate', { variant: 'auth', text: 'WHO?' }], ['Authorization', 'authorization', 'gate', { variant: 'auth', text: 'ALLOWED?' }], ['Rate Limiting', 'rate', 'gauge', { r: 62 }]].forEach(([s, w, type, params], k) => {
-    const pid = `three-p${k}`, lid = `three${k}`, sc = type === 'gauge' ? .62 : .5, xs = [[208, 328, 448], [262, 328, 394], [170, 328, 486]], at3 = (j) => Q(xs[j][k], 218), lab = (j) => Q(xs[j][k], type === 'gauge' ? 246 : 256);
-    put(pid, type, `${s}: a small piece of its own.`, at3(0), params, { a: 0, sc, ...(type === 'gauge' && { rot: Math.PI / 4 }) }); grow(pid, t10(w) - .1, { sc }); if (type === 'gauge') { key(pid, 'level', 0, .5); } else key(pid, 'band', 0, 0);
-    tag(lid, s, lab(0), t10(w), { px: 18, face: 'strong', color: k === 0 ? P_.tealDeep : P_.ink }); K.rel(lid, { role: 'name', of: pid });
-    for (const id of [pid, lid]) { const f = id === pid ? at3 : lab; for (const [tt, j] of [[t10('lump') - .05, 0], [t10('together') + .3, 1], [t10('split') - .05, 1], [t10('cleanly') + .1, 2]]) { const q = f(j); key(id, 'at.x', tt, q[0], 'eio'); key(id, 'at.z', tt, q[1], 'eio'); } }
-    gone(pid, t10('authentication', 1) - .45 + k * .06); unlabel(lid, t10('authentication', 1) - .45 + k * .06, .3);
-  });
+  // "You just unlocked Authentication, Authorization, and Rate Limiting. People lump these together, so let's split them
+  // cleanly": the Security Gate of the fourth panel, its three pills lighting on their words (one gate: lumped together);
+  // on "split them cleanly" it sinks and the WHO? arch rises in its place
+  put('lumped', 'gate', 'The Security Gate: Auth · Authz · 5/hr on one gate, lumped together.', Q(348, 262), { variant: 'security' }, { a: 0, sc: .95 }); grow('lumped', t10('you') + .25, { sc: .95 });
+  key('lumped', 'pill', 0, 0); key('lumped', 'pill', t10('authentication') - .01, 0); key('lumped', 'pill', t10('authentication'), 1); key('lumped', 'pill', t10('authorization'), 2); key('lumped', 'pill', t10('rate'), 3);
+  K.nudge('lumped', t10('lump'), { k: 1.05 }); K.nudge('lumped', t10('together'), { k: 1.05 });
+  for (let k = 0; k < 3; k++) { key('lumped', 'pass', t10('lump') + k * .1, 0); }
+  K.gone('lumped', t10('split') + .1, { dur: .4 });
   // "who are you?": the gate, WHO? round its arch, its coral wristband on the peg; the teal track through it
-  put('gate', 'gate', 'The auth gate: a porcelain arch, WHO? round its top, a coral wristband on its peg.', Q(348, 262), { variant: 'auth', text: 'WHO?' }, { a: 0, sc: 1.05 }); grow('gate', t10('authentication', 1), { sc: 1.05 }); key('gate', 'band', 0, 0);
+  put('gate', 'gate', 'The auth gate: a porcelain arch, WHO? round its top, a coral wristband on its peg.', Q(348, 262), { variant: 'auth', text: 'WHO?' }, { a: 0, sc: 1.05 }); grow('gate', t10('authentication', 1), { sc: 1.05 }); key('gate', 'band', 0, 0); key('gate', 'band', t11('flash') - .1, 0); key('gate', 'band', t11('flash') + .3, 1, 'eout');
   for (const key of ['hidden|three-p2|three-p1', 'hidden|three-p1|three-p0', 'hid|three-p1|three-p0', 'hid|three-p2|three-p1', 'cover|three-p2|three-p1', 'cover|three-p1|three-p0']) X.allow(key, 'on "lump these together" the three pieces bunch up for a moment: the narration\'s point, before they split');
   X.allow('hidden|lane|gate', 'the lane runs through the gate\'s opening: the arch stands over it by design');
   X.allow('hidden|ball0|gate', 'the request rolls through the gate\'s opening (a moment inside the arch)');
   X.allow('hidden|ball1|gate', 'the request rolls through the gate\'s opening (a moment inside the arch)');
   track('lane', 'A wide teal floor track through the gate, its chevrons running.', B, [[232, 300], [522, 152]]); ramp('lane', 'draw', t10('answers') + .2, .8, 0, 1, 'eout'); run('lane', 'flow', t10('answers') + .6, t12('authorization'), .8);
   // "sign in with Oh-Auth, Continue with Google": a sign-in card, Google's logo; "Once verified": a tick
-  put('signin', 'uicard', 'A sign-in card: SIGN IN, a Google button.', Q(110, 120), { title: 'SIGN IN', button: 'GOOGLE', w: 112, d: 84 }); key('signin', 'in', 0, 0); ramp('signin', 'in', t10('continue') - .2, .35, 0, 1, 'eout');
+  put('signin', 'uicard', 'A sign-in card: SIGN IN, a Google button.', Q(110, 120), { title: 'SIGN IN', button: 'GOOGLE', w: 112, d: 84 }); key('signin', 'in', 0, 0); ramp('signin', 'in', t10('sign') - .1, .4, 0, 1);
+  X.allow('empty|frame', 'the WHO? gate alone on the panel while "who are you?" is asked, before the sign-in arrives at its left');
   logo('lg-google', 'logo-google', 'Google', Q(205, 78), t10('google') - .1, t10('either'), { size: 52 });
   ramp('signin', 'press', t10('verified') - .1, .25, 0, 1); put('ok-in', 'status', 'A teal tick: verified.', Q(170, 165), { kind: 'ok' }, { sc: .8 }); key('ok-in', 'in', 0, 0); ramp('ok-in', 'in', t10('verified'), .3, 0, 1, 'eout');
   for (const id of ['signin', 'ok-in']) sink(id, 'in', t10('either'));
@@ -107,13 +109,14 @@ export function build(X) {
   put('gate2', 'gate', 'The gate again: ALLOWED? round its arch.', S(322, 168), { variant: 'auth', text: 'ALLOWED?' }, { a: 0, sc: .82 }); grow('gate2', t12('answers') - .2, { sc: .82 }); key('gate2', 'band', 0, 0);
   // "logged in as Alex": Alex's own photo runs the teal lane, through
   const lt = (f) => S(-30 + f * 662, 352 - f * 378), lc = (f) => S(226 + f * 244, 352 - f * 140);
-  put('cardA', 'block', 'A teal card "Alex → Alex photo": Alex asks for Alex\'s own photo.', lt(.1), { w: 52, h: 8, d: 120, top: 'Alex → Alex / photo', color: P_.tealSoft, face: 'code' }, { a: 0 });
+  put('cardA', 'block', 'A teal card "Alex → Alex photo": Alex asks for Alex\'s own photo.', lt(.1), { w: 52, h: 8, d: 120, top: 'Alex → Alex / photo', color: P_.tealSoft, face: 'code' }, { a: 0, rel: { role: 'payload', on: 'laneT' } });
+  X.allow('hidden|cardA|gate2', 'Alex\'s card passes through the gate\'s opening');
   send('cardA', [lt(.12), lt(.47)], t12('alex'), 1.4, { keep: true });
   ramp('gate2', 'pass', t12('alex') + .9, .3, 0, 1); key('gate2', 'pass', t12('doesn\'t') + .6, 1); key('gate2', 'pass', t12('doesn\'t') + .9, 0);
   label('l-aa', 'Alex → Alex', S(178, 196), t12('alex'), { px: 15, along: 'z' });
   // "delete Jordan's photos": Alex asking for Jordan's photo runs the coral lane into DENIED
   put('denied', 'block', 'A coral wall across the coral lane: DENIED.', S(488, 200), { w: 100, h: 78, d: 26, front: 'DENIED', color: P_.coral, ink: '#fbefe8', face: 'strong' }, { a: 0 }); grow('denied', t12('delete') - .2);
-  put('cardJ', 'block', 'A coral card "Alex → Jordan photo": Alex asks for Jordan\'s photo.', lc(.1), { w: 52, h: 8, d: 120, top: 'Alex → Jordan / photo', color: P_.coralSoft, face: 'code' }, { a: 0 });
+  put('cardJ', 'block', 'A coral card "Alex → Jordan photo": Alex asks for Jordan\'s photo.', lc(.1), { w: 52, h: 8, d: 120, top: 'Alex → Jordan / photo', color: P_.coralSoft, face: 'code' }, { a: 0, rel: { role: 'payload', on: 'laneC' } });
   send('cardJ', [lc(.1), lc(.6)], t12('delete'), .9, { keep: true, ease: 'ein' });
   ramp('denied', 'glow', t12('photos') - .1, .2, 0, 1); key('denied', 'glow', t12('photos') + .6, 1); key('denied', 'glow', t12('photos') + 1, 0);
   label('l-aj', 'Alex → Jordan', S(420, 300), t12('jordan\'s'), { px: 15, along: 'z', color: P_.coralDeep });
@@ -124,29 +127,28 @@ export function build(X) {
   const D = panel('ratelimit', 345), U = D.R;
   hop(t13('and'), t13('and') + 1.1, D.view(1.08)); hold(t13('and') + 1.1, END - 1.0, D.view(1.08), .95);
   put('users3', 'crowd', '10K users: a dense crowd of little ink figures.', U(150, 215), { kind: 'people', n: 480, rx: 160, rz: 160, seed: 31, scale: .95 }); key('users3', 'count', 0, 0); ramp('users3', 'count', t13('and') + .4, 1.0, 0, 1, 'eout'); run('users3', 'walk', t13('and'), END, .5);
-  label('l-users3', '10K Users', U(118, 352), t13('and') + .8, { px: 12, along: 'z' });
+  label('l-users3', '10K Users', U(150, 326), t13('and') + .8, { px: 12, along: 'z' });
   put('bots3', 'crowd', 'Bots: coral clay robots.', U(248, 318), { kind: 'bots', n: 14, rx: 40, rz: 34, seed: 5, scale: .7 }); key('bots3', 'count', 0, 0); ramp('bots3', 'count', t13('and') + .5, .8, 0, 1, 'eout'); run('bots3', 'walk', t13('and'), END, .9);
   label('l-bots3', 'Bots', U(196, 332), t13('and') + .8, { px: 12, along: 'z', color: P_.coralDeep });
   put('gate3', 'gate', 'The Security Gate: Auth · Authz · 5/hr across its opening.', U(418, 238), { variant: 'security' }, { a: 0, sc: .68 }); grow('gate3', t13('and') + .3, { sc: .68 });
   key('gate3', 'pill', 0, 0); key('gate3', 'pill', t13('bouncer') - .01, 0); key('gate3', 'pill', t13('bouncer'), 1); key('gate3', 'pill', t13('bouncer') + .5, 2);
-  put('server3', 'server', 'API Server.', U(535, 140), { text: 'API Server' }, { a: 0, sc: .55, rot: Math.PI / 2 }); grow('server3', t13('and') + .4, { sc: .55 });
+  put('server3', 'server', 'API Server.', U(575, 128), { text: 'API Server' }, { a: 0, sc: .55, rot: Math.PI / 2 }); grow('server3', t13('and') + .4, { sc: .55 });
   label('l-ok', 'Allowed', U(548, 192), t13('limiter') + .4, { px: 12, along: 'z', color: P_.tealDeep });
   K.link('t-in', 'gate3', 'server3', { kind: 'track', w: 22, gap0: -40 }); ramp('t-in', 'draw', t13('limiter'), .4, 0, 1, 'eout');
   // "a Rate Limiter: Free accounts get five AI renders per hour": the 5/hr pill lights; a dial beside the gate swings
   key('gate3', 'pill', t13('limiter') - .01, 2); key('gate3', 'pill', t13('limiter'), 3);
-  put('gauge', 'gauge', 'The rate limiter\'s dial: 5 an hour.', U(215, 52), { r: 62 }, { a: 0, sc: .7, rot: Math.PI / 4 }); key('gauge', 'level', 0, 0); grow('gauge', t13('limiter') - .1, { sc: .7 }); ramp('gauge', 'level', t13('five'), .9, 0, .82, 'eout');
-  tag('l-limit', '5 renders / hour', U(215, 100), t13('hour'));
+  ramp('gate3', 'pass', t13('five') - .1, .3, 0, .8); key('gate3', 'pass', t13('hour') + .8, .8); key('gate3', 'pass', t13('hour') + 1.2, 0, 'eio');
   // teal requests through the gate to the server
   [[[300, 198], [345, 214], [385, 220]], [[285, 255], [330, 250], [385, 242]]].forEach((pts, k) => { path(`pass${k}`, 'A dashed teal path from the users into the gate.', D, pts, { beads: 2, r: 8 }); flowOn(`pass${k}`, t13('and') + .9 + k * .2, END, .45); });
   // "The bots slam into a wall of four-twenty-nine": the shield comes up glowing; coral requests bounce off it
-  put('shield', 'shield', 'The 429 shield: glowing coral, "429", in the bots\' lane.', U(372, 296), { text: '429', w: 110, h: 138 }, { a: 0, sc: .62, rot: Math.PI / 4 }); key('shield', 'in', 0, 0); key('shield', 'glow', 0, 0);
+  put('shield', 'shield', 'The 429 shield: glowing coral, "429", at the gate\'s lower right, in the bots\' lane.', U(500, 282), { text: '429', w: 110, h: 138 }, { a: 0, sc: .62, rot: Math.PI / 4 }); key('shield', 'in', 0, 0); key('shield', 'glow', 0, 0);
   show('shield', t13('slam') - .2); ramp('shield', 'in', t13('slam') - .2, .4, 0, 1, 'eout'); ramp('shield', 'glow', t13('slam'), .4, 0, 1);
   for (let k = 0; k < 7; k++) {
     const t = t13('slam') + .45 + k * .5, id = `hit${k}`;
-    bead(id, P_.coral, U(250, 330), { r: 9 }); send(id, [U(250, 330 - (k % 2) * 10), U(338, 306 + (k % 3) * 5), U(300 + (k % 2) * 20, 345)], t, .75, { ease: 'linear' });
+    bead(id, P_.coral, U(250, 330), { r: 9 }); send(id, [U(250, 332 - (k % 2) * 10), U(340, 326), U(478, 312 + (k % 3) * 4), U(452 + (k % 2) * 18, 345)], t, .85, { ease: 'linear' });
     key('shield', 'hit', t + .48, 0); key('shield', 'hit', t + .53, 1); key('shield', 'hit', t + .8, 0);
   }
-  tag('l-429', 'Too Many Requests', U(420, 350), t13('too'), { color: P_.coralDeep });
+  K.word('l-429', 'Too Many Requests', U(560, 322), t13('too'), { px: 14, color: P_.coralDeep, role: 'name', of: 'shield' });
   status('hud-protected', '10K USERS · PROTECTED', t13('wallet'), END - .3, { color: P_.teal, ink: '#f7f3ea' });
   hop(END - 1.0, END, iso(station('freeze'), 0, 0, ENTRY_O));
   settle();

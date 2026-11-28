@@ -26,7 +26,7 @@ import { camMoves, clockOf, craftFound, watchScenes, watchSeq, type Sample, type
 /** The measures' limits; a video's rulebook (look/rules.json limits) turns any of them. */
 export const LIMITS = {
   /** a node counts as hidden by another when that one covers this share of its in-frame silhouette */
-  hiddenMin: 0.25,
+  hiddenMin: 0.06,
   /** under this share of it showing, its being hidden is hard even when the voice is not on it */
   hiddenHard: 0.35,
   /** cut by the frame: less than this share of it inside, and more than cutMin */
@@ -168,7 +168,8 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
       if (rn?.on === c || rc?.on === n.id) continue;                       // stands on it by design
       if (linkEnds.includes(c)) continue;                                // an arrow running under its own end
       if ((rc?.role === 'payload' || rc?.role === 'mark') && rc?.on === n.id) continue;
-      const showing = n.seen / n.inFrame, hard = inFocus(n.id) || showing < L.hiddenHard;
+      if (rn?.role === 'payload' && rc?.role === 'payload' && rn.on && rn.on === rc.on) continue;   // a heap going into one container
+      const showing = n.seen / n.inFrame, hard = true;
       add({ key: `hidden|${n.id}|${c}`, kind: 'hidden', level: hard ? 'hard' : 'soft', spec: 'staging', nodes: [n.id, c],
         line: `${named(ctx, n.id)} is ${pc(1 - showing)} hidden${Object.keys(n.by).length > 1 ? `, ${pc(share)} of it` : ''} behind ${named(ctx, c)}, ${boxPct(n.box, ctx.frame)}: move it clear, or take it out if this beat does not need it.${inFocus(n.id) ? ' The voice is on it.' : ''}` });
     }
@@ -179,7 +180,7 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
     if (rw?.on === w.cover) continue;
     if (isHeld(cn, rc)) { add({ key: `held|${w.cover}|${w.by}`, kind: 'held', level: 'hard', spec: 'staging', nodes: [w.cover, w.by], line: `the held tag ${w.cover} covers "${clip(w.s, 40)}" (${w.by}): frame so the top band stays clear of words.` }); continue; }
     if (w.all) add({ key: `hid|${w.by}|${w.cover}`, kind: 'hid', level: 'hard', spec: 'staging', nodes: [w.by, w.cover], line: `"${clip(w.s, 40)}" (${w.by}) is hidden behind ${named(ctx, w.cover)}.` });
-    else add({ key: `cover|${w.by}|${w.cover}`, kind: 'cover', level: w.letters >= 2 ? 'hard' : 'soft', spec: 'staging', nodes: [w.by, w.cover], line: `"${clip(w.s, 40)}" (${w.by}) is partly covered by ${named(ctx, w.cover)}: about ${w.letters} of its ${w.of} letters, x ${Math.round(w.at[0] / FW * 100)}%, y ${Math.round(w.at[1] / FH * 100)}%.` });
+    else add({ key: `cover|${w.by}|${w.cover}`, kind: 'cover', level: 'hard', spec: 'staging', nodes: [w.by, w.cover], line: `"${clip(w.s, 40)}" (${w.by}) is partly covered by ${named(ctx, w.cover)}: about ${w.letters} of its ${w.of} letters, x ${Math.round(w.at[0] / FW * 100)}%, y ${Math.round(w.at[1] / FH * 100)}%.` });
   }
   // cut by the frame, pressed against it, under the held tag
   for (const n of own.nodes) {
@@ -188,10 +189,10 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
     const inside = n.inFrame / n.full;
     if (f.settled && !field(n) && !rn?.bleed && inside < L.cutShare && inside > L.cutMin) {
       const b = n.box, side = b[0] < 0 ? 'left' : b[0] + b[2] > FW ? 'right' : b[1] < 0 ? 'top' : 'bottom';
-      add({ key: `cut|${n.id}`, kind: 'cut', level: inFocus(n.id) ? 'hard' : 'soft', spec: 'staging', nodes: [n.id], line: `${named(ctx, n.id)} is cut by the frame's ${side} edge: ${pc(1 - inside)} of it is outside.${inFocus(n.id) ? ' The voice is on it.' : ''}` });
+      add({ key: `cut|${n.id}`, kind: 'cut', level: 'hard', spec: 'staging', nodes: [n.id], line: `${named(ctx, n.id)} is cut by the frame's ${side} edge: ${pc(1 - inside)} of it is outside.${inFocus(n.id) ? ' The voice is on it.' : ''}` });
     } else if (f.settled && !field(n) && !rn?.bleed && inside >= L.cutShare && n.seenBox) {
       const s = n.seenBox, g = [s[0], s[1], FW - s[0] - s[2], FH - s[1] - s[3]], k = g.findIndex(v => v < FW * L.edgeGap);
-      if (k >= 0) add({ key: `edge|${n.id}`, kind: 'edge', level: 'soft', spec: 'staging', nodes: [n.id], line: `${named(ctx, n.id)} is pressed against the frame's ${['left', 'top', 'right', 'bottom'][k]} edge (${Math.round(Math.max(0, g[k]))} px).` });
+      if (k >= 0) add({ key: `edge|${n.id}`, kind: 'edge', level: 'hard', spec: 'staging', nodes: [n.id], line: `${named(ctx, n.id)} is pressed against the frame's ${['left', 'top', 'right', 'bottom'][k]} edge (${Math.round(Math.max(0, g[k]))} px).` });
     }
     for (const [c, k] of Object.entries(n.by)) {
       const cn = byId.get(c);
@@ -218,7 +219,7 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
       }
       const bx0 = Math.min(...subj.map(n => n.seenBox![0])), by0 = Math.min(...subj.map(n => n.seenBox![1])), bx1 = Math.max(...subj.map(n => n.seenBox![0] + n.seenBox![2])), by1 = Math.max(...subj.map(n => n.seenBox![1] + n.seenBox![3]));
       if ((bx1 - bx0) < L.smallShare * FW && (by1 - by0) < L.smallShare * FH)
-        add({ key: `small|${[...f.focus.ids].sort().join('+')}`, kind: 'small', level: 'soft', spec: 'staging', nodes: f.focus.ids, line: `the subject (${f.focus.ids.slice(0, 3).join(', ')}) is ${pc((by1 - by0) / FH)} of the frame's height and ${pc((bx1 - bx0) / FW)} of its width: frame closer.${focusNote}` });
+        add({ key: `small|${[...f.focus.ids].sort().join('+')}`, kind: 'small', level: f.focus.declared ? 'hard' : 'soft', spec: 'staging', nodes: f.focus.ids, line: `the subject (${f.focus.ids.slice(0, 3).join(', ')}) is ${pc((by1 - by0) / FH)} of the frame's height and ${pc((bx1 - bx0) / FW)} of its width: frame closer.${focusNote}` });
     }
     if (f.focus.ids.length) {
       // what the voice is not on: by type (two placeholder blocks are one rival), and placeholders on their own
@@ -239,15 +240,15 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
     }
     // squeezed, or lopsided
     const area = att.box[2] * att.box[3] / (FW * FH), [l, , r] = att.thirds.x;
-    if (area < L.emptyBox) add({ key: 'empty|frame', kind: 'empty', level: 'soft', spec: 'staging', nodes: [], line: `everything sits in ${boxPct(att.box, ctx.frame)} (${pc(area)} of the frame).` });
-    else if ((l < L.emptyThird && r > 0.3) || (r < L.emptyThird && l > 0.3)) add({ key: 'empty|frame', kind: 'empty', level: 'soft', spec: 'staging', nodes: [], line: `the ${l < L.emptyThird ? 'left' : 'right'} third of the frame is empty (${pc(Math.min(l, r))} of the picture) while the ${l < L.emptyThird ? 'right' : 'left'} holds ${pc(Math.max(l, r))}.` });
+    if (area < L.emptyBox) add({ key: 'empty|frame', kind: 'empty', level: 'hard', spec: 'staging', nodes: [], line: `everything sits in ${boxPct(att.box, ctx.frame)} (${pc(area)} of the frame).` });
+    else if ((l < L.emptyThird && r > 0.3) || (r < L.emptyThird && l > 0.3)) add({ key: 'empty|frame', kind: 'empty', level: 'hard', spec: 'staging', nodes: [], line: `the ${l < L.emptyThird ? 'left' : 'right'} third of the frame is empty (${pc(Math.min(l, r))} of the picture) while the ${l < L.emptyThird ? 'right' : 'left'} holds ${pc(Math.max(l, r))}.` });
   }
   // names far from what they name
   for (const g of own.gaps ?? []) {
     const rn = rel(g.a), nb = byId.get(g.b); if (rn?.role !== 'name' || !nb) continue;
     const limit = Math.max(L.labelGap * FH, L.labelGapRel * nb.box[3]);
     if (f.settled && g.px > limit) add({ key: `labelgap|${g.a}`, kind: 'labelgap', level: 'hard', spec: 'staging', nodes: [g.a, g.b], line: `${named(ctx, g.a)} lies ${g.px} px from ${g.b}, which it names: set it at ${g.b}'s front edge (within ${Math.round(limit)} px).` });
-    else if (f.settled && g.behind) add({ key: `labelside|${g.a}`, kind: 'labelside', level: 'soft', spec: 'staging', nodes: [g.a, g.b], line: `${named(ctx, g.a)} lies behind ${g.b}, which it names: put it in front.` });
+    else if (f.settled && g.behind) add({ key: `labelside|${g.a}`, kind: 'labelside', level: 'hard', spec: 'staging', nodes: [g.a, g.b], line: `${named(ctx, g.a)} lies behind ${g.b}, which it names: put it in front.` });
   }
   // arrows that stop short of the piece they reach, or run into it
   if (own.foot && ctx.snapAt) for (const n of own.nodes) {
@@ -639,6 +640,14 @@ export async function composeSeq(doc: StoryboardDoc, motion: MotionDoc, given: S
     }
   }
   const anyRel = seq.instances.some(n => n.rel);
+  for (const n of seq.instances) {
+    const p = (n.params ?? {}) as Record<string, unknown>, isWord = n.type === 'label' || (n.type === 'pill' && !p.top);
+    if (!isWord || p.top) continue;
+    const first = S.find(s => s.nodes.get(n.id)?.shown); if (!first || !inRange(first.t)) continue;
+    const rot = Number(n.at?.rot ?? 0), askew = Math.abs(Math.sin(2 * rot)) > 0.05;
+    if (p.stand) found.push({ key: `plane|${n.id}`, kind: 'plane', level: 'hard', spec: 'art', ...atScene(first.t), nodes: [n.id], line: `${named(ctx, n.id)} stands up in the air: lay it flat on the paper at the front edge of what it names, along one of the grid's two directions (or print it on its object's face).` });
+    else if (askew) found.push({ key: `plane|${n.id}`, kind: 'plane', level: 'hard', spec: 'art', ...atScene(first.t), nodes: [n.id], line: `${named(ctx, n.id)} lies askew to the paper's grid: turn it to run along one of the grid's two directions.` });
+  }
   if (anyRel) for (const n of seq.instances.filter(x => x.type === 'label' && !x.rel)) {
     const first = S.find(s => s.nodes.get(n.id)?.shown); if (!first || !inRange(first.t)) continue;
     found.push({ key: `unnamed|${n.id}`, kind: 'unnamed', level: 'soft', spec: 'staging', ...atScene(first.t), nodes: [n.id], line: `${n.id} names nothing: give it rel.of (what it names) or a role.` });
@@ -769,7 +778,7 @@ function reportText(key: string, scenes: { scene: StoryScene; a0: number; a1: nu
   return lines.join('\n');
 }
 
-const PRIORITY = ['hid', 'hidden', 'unshown', 'offcentre', 'stolen', 'held', 'cut', 'labelgap', 'linkend', 'cover', 'quiet', 'pops', 'symbol', 'still'];
+const PRIORITY = ['hid', 'hidden', 'unshown', 'offcentre', 'stolen', 'held', 'cut', 'labelgap', 'linkend', 'cover', 'plane', 'edge', 'labelside', 'empty', 'quiet', 'pops', 'symbol', 'still'];
 async function picturesOf(scenes: { scene: StoryScene; a0: number; a1: number }[], found: Finding[], frames: MeasuredFrame[], offset: number, FR: [number, number], spoken: { text: string; start: number; end: number }[]): Promise<ComposeReport['pictures']> {
   const { annotateFrame } = await import('./frames.ts');
   const out: ComposeReport['pictures'] = [];

@@ -219,8 +219,10 @@ export function kit(X) {
   /** a word or a few lying on the paper (along: 'x' reads down to the right, 'z' up to the right) or standing to face
    *  the camera ('stand'); typed out from t */
   const label = (id, text, [x, z], t, o = {}) => {
-    const along = o.along ?? 'x', stand = along === 'stand';
-    put(id, 'label', o.about ?? `"${text}"`, [x, z], { text, px: o.px ?? 16, face: o.face ?? 'code', ...(o.color && { color: o.color }), align: o.align ?? 'center', ...(stand && { stand: true, tilt: PITCH }) }, { y: o.y ?? 0, rot: stand ? FACE : along === 'z' ? Math.PI / 2 : (o.rot ?? 0) });
+    const asked = o.along ?? 'x', along = asked === 'stand' ? 'z' : asked, askew = o.rot != null && Math.abs(Math.sin(2 * o.rot)) > .05;
+    const rot = along === 'z' || askew ? Math.PI / 2 : (o.rot ?? 0), y = asked === 'stand' ? 0 : (o.y ?? 0);
+    put(id, 'label', o.about ?? `"${text}"`, [x, z], { text, px: o.px ?? 16, face: o.face ?? 'code', ...(o.color && { color: o.color }), align: o.align ?? 'center' }, { y, rot });
+    if (asked === 'stand' && (o.y ?? 0) > 20) NAMES.push({ id, text, near: [x, z], t: t ?? 0, o: { px: o.px ?? 16 } });
     if (t != null) { show(id, t); key(id, 'write', 0, 0); key(id, 'write', t, 0); key(id, 'write', t + Math.min(1.1, .1 + text.length * .035), 1, 'linear'); } else key(id, 'write', 0, 1);
     return id;
   };
@@ -228,7 +230,7 @@ export function kit(X) {
   const unlabel = (id, t, dur = .35) => { key(id, 'write', t, 1); key(id, 'write', t + dur, 0, 'linear'); hide(id, t + dur + .01); };
   /** a status pill standing up, facing the camera (the pictures' "STATUS · …" and "N USERS · …") */
   const pill = (id, text, [x, z], t, o = {}) => {
-    put(id, 'pill', o.about ?? `The status pill "${text}".`, [x, z], { text, px: o.px ?? 15, face: 'label', stand: true, tilt: PITCH, color: o.color ?? P_.coralSoft, ...(o.ink && { ink: o.ink }) }, { rot: FACE, y: o.y ?? 0 });
+    put(id, 'pill', o.about ?? `A word plate "${text}" lying on the paper.`, [x, z], { text, px: o.px ?? 15, face: 'label', color: o.color ?? P_.coralSoft, ...(o.ink && { ink: o.ink }) }, { rot: Math.PI / 2, y: o.y ?? 0 });
     if (t != null) { show(id, t); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .4, 1, 'eout'); }
     return id;
   };
@@ -252,6 +254,7 @@ export function kit(X) {
   const status = (id, text, t0, t1, o = {}) => { put(id, 'pill', o.about ?? `The status tag "${text}", held at the top right of the frame.`, [0, 0], { text, px: HUDPX, face: 'label', stand: true, tilt: PITCH, top: 1, color: o.color ?? P_.coralSoft, ...(o.ink && { ink: o.ink }) }, { rot: FACE }); huds.push({ id, text, t0, t1 }); return id; };
   /** key the held things to the camera (call once, after the camera's last key) */
   const settle = () => {
+    placeNames();
     unfreeze(X);
     const ck = [...(X.K.get('camera|orbit') ?? [])].sort((a, b) => a[0] - b[0]);
     for (const h of huds) {
@@ -296,7 +299,52 @@ export function kit(X) {
     const at = side === '+x' ? [F.c[0] + ex + gap + h / 2, F.c[1] + sh] : side === '-x' ? [F.c[0] - ex - gap - h / 2, F.c[1] + sh] : side === '+z' ? [F.c[0] + sh, F.c[1] + ez + gap + h / 2] : [F.c[0] + sh, F.c[1] - ez - gap - h / 2];
     label(id, text, [+at[0].toFixed(1), +at[1].toFixed(1)], t, { px, along: side.endsWith('x') ? 'z' : 'x', about: o.about ?? `"${text}", the name of ${of}, at its front edge.`, ...(o.color && { color: o.color }), ...(o.y != null && { y: o.y }) });
     nodeOf(id).rel = { role: 'name', of };
+    if (o.auto !== false) NAMES.push({ id, text, of, t, o });
     return id;
+  };
+  // ── names placed in the clear (settle): each name tries the front edges of what it names, a few places along them
+  //    and two distances off, and takes the one that covers the fewest other things at its moment and stays in frame ──
+  const NAMES = [];
+  const showsAt = (id, t) => {
+    const n = nodeOf(id); if (!n) return false;
+    const a = valueAt(id, 'at.a', t) ?? n.at.a ?? 1, sc = valueAt(id, 'at.sc', t) ?? n.at.sc ?? 1; if (a < .5 || Math.abs(sc) < .05) return false;
+    for (const ch of ['in', 'count', 'rise', 'draw']) if (X.K.has(`${id}|${ch}`) && (valueAt(id, ch, t) ?? 1) < .05) return false;
+    return true;
+  };
+  const sboxOf = (pts) => { const q = pts.map(p => S([0, 0], p.length === 2 ? [p[0], 0, p[1]] : p)); const us = q.map(p => p[0]), vs = q.map(p => p[1]); return [Math.min(...us), Math.max(...us), Math.min(...vs), Math.max(...vs)]; };
+  const overlap = (a, b) => Math.max(0, Math.min(a[1], b[1]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[2], b[2]));
+  /** what a name must keep clear of at t: the boxes of the pieces showing, the points along the tracks and paths */
+  const obstacles = (t, skip) => {
+    const boxes = [], pts = [];
+    for (const n of X.I) {
+      if (skip.has(n.id) || n.type === 'camera' || n.params?.top || n.rel?.role === 'aside' || n.rel?.role === 'field' || !showsAt(n.id, t)) continue;
+      if (n.type === 'track' || n.type === 'path') { const P0 = n.params.points ?? []; for (let i = 1; i < P0.length; i++) { const [a, b] = [P0[i - 1], P0[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let d = 0; d <= L; d += 12) { const f = L ? d / L : 0; pts.push(S([0, 0], [n.at.x + a[0] + (b[0] - a[0]) * f, 0, n.at.z + a[1] + (b[1] - a[1]) * f])); } } continue; }
+      try { boxes.push(sboxOf(framePts(n.id, t))); } catch { /* a part without a size */ }
+    }
+    return { boxes, pts };
+  };
+  const frameAt = (t) => { const o = valueAt('camera', 'orbit', t); if (!o) return null; const c = S([0, 0], [o[0], 0, o[2]]), H = o[7] / 2, W = H * 16 / 9; return [c[0] - W * .94, c[0] + W * .94, c[1] - H * .86, c[1] + H * .94]; };
+  const placeNames = () => {
+    for (const nm of NAMES) {
+      const n = nodeOf(nm.id); if (!n) continue;
+      // (a word that floated over a piece: the piece nearest under it, once every piece is put)
+      if (!nm.of && nm.near) { let bestD = 170; for (const q of X.I) { if (q.id === nm.id || ['label', 'camera', 'track', 'path', 'crowd', 'halo', 'slot'].includes(q.type) || q.params?.top) continue; let F0; try { F0 = foot(q.id); } catch { continue; } const d = Math.hypot(F0.c[0] - nm.near[0], F0.c[1] - nm.near[1]); if (d < bestD) { bestD = d; nm.of = q.id; } } if (!nm.of) continue; if (!n.rel) n.rel = { role: 'name', of: nm.of }; }
+      const t = nm.t + .6, px = nm.o.px ?? 20, F = foot(nm.of, nm.o.when), fr = frameAt(t), skip = new Set([nm.id, nm.of, `${nm.of}-halo`, `${nm.of}-glass`]);
+      const { boxes, pts } = obstacles(t, skip);
+      const c = Math.cos(F.rot), sn = Math.sin(F.rot), ex = (F.round ? F.hx : Math.abs(F.hx * c) + Math.abs(F.hz * sn)) * F.sc, ez = (F.round ? F.hz : Math.abs(F.hx * sn) + Math.abs(F.hz * c)) * F.sc;
+      let best = null;
+      for (const side of [nm.o.side ?? '+x', ...['+x', '+z'].filter(x => x !== (nm.o.side ?? '+x'))]) for (const k of [0, -.35, .35, -.7, .7]) for (const g of [px * .35, px * .9, px * 1.6]) {
+        const along = side.endsWith('x') ? 'z' : 'x', half = side.endsWith('x') ? ez : ex, sh = k * half, gap = (nm.o.gap ?? 0) + g;
+        const at = side === '+x' ? [F.c[0] + ex + gap + px / 2, F.c[1] + sh] : [F.c[0] + sh, F.c[1] + ez + gap + px / 2];
+        const box = sboxOf(ends(nm.text, at, px, along, nm.o.y ?? (F.y0 > 0 ? F.y0 : 0)));
+        let cost = boxes.reduce((s0, b) => s0 + overlap(box, b), 0) + pts.filter(p => p[0] > box[0] - 3 && p[0] < box[1] + 3 && p[1] > box[2] - 3 && p[1] < box[3] + 3).length * 400;
+        if (fr) cost += (Math.max(0, fr[0] - box[0]) + Math.max(0, box[1] - fr[1]) + Math.max(0, fr[2] - box[2]) + Math.max(0, box[3] - fr[3])) * 600;
+        cost += (side !== (nm.o.side ?? '+x') ? 40 : 0) + Math.abs(k) * 60 + (g - px * .35) * 3;
+        if (!best || cost < best.cost) best = { cost, at, along };
+      }
+      // (on the surface the piece stands on: the paper, or a tray it sits on)
+      if (best) { n.at.x = +best.at[0].toFixed(1); n.at.z = +best.at[1].toFixed(1); n.at.rot = best.along === 'z' ? Math.PI / 2 : 0; n.at.y = nm.o.y ?? (F.y0 > 0 ? F.y0 + .5 : 0); }
+    }
   };
   /** words that name no piece (a value, a count): o.role 'aside' by default, or 'name' with o.of */
   const word = (id, text, at, t, o = {}) => { label(id, text, at, t, o); nodeOf(id).rel = { role: o.role ?? 'aside', ...(o.of && { of: o.of }) }; return id; };
@@ -465,10 +513,12 @@ export const HUDPX = 28;
  * starts with it, on the roadmap's station; and the view both share there. Its screen: the selfie wiping to home.
  */
 export const JOIN = (() => {
-  const st = [0, 0], at = [+(st[0] + RIGHT[0] * 0 + DOWN[0] * 40 / SIN).toFixed(1), +(st[1] + RIGHT[1] * 0 + DOWN[1] * 40 / SIN).toFixed(1)];
+  const st = [0, 0], at = P(st, -30, 128);
   // the opening lands on the framing the launch opens with (the phone and where the ten friends will stand), so the two
   // takes meet on one still view instead of two moves that stop and start at the cut (motion review)
-  const friends = P(st, 225, 180), view = fit(st, [...box(at, 100, 100, 360), ...box(friends, 95, 70, 70)], { pad: .05, top: .13 }).orbit;
+  // one frame for the experiment and the whole launch (the creator's layout picture: the phone at the left, the server in
+  // the middle, the model at the upper right, places 2 and 3 at the right): the camera does not travel between them
+  const friends = P(st, 470, 90), view = iso(st, 410, -15, 700);
   return { phone: { at, rot: .9, sc: 1.2, params: { screen: 'selfie', next: 'home', stand: true, photo: 'vibelens-home-photo' } }, friends, view };
 })();
 export const P_ = { ink: '#2b2622', inkSoft: '#6f685c', teal: '#6f948f', tealDeep: '#557973', tealSoft: '#abc4bf', coral: '#e39279', coralDeep: '#c4705a', coralSoft: '#f1bdab', mustard: '#e7b65a', mustardDeep: '#c99536', note: '#f2d68f', clay: '#e6e2d7' };

@@ -11,12 +11,12 @@
 import { station, P, iso, kit, P_, JOIN, RIGHT, DOWN, S2, SIN, PITCH, FACE, ENTRY_O } from './stage.mjs';
 
 export function build(X) {
-  const { T } = X, key = X.key, K = kit(X), { camera, cam, go, hop, put, show, hide, ramp, run, grow, gone, logo, logos, status, settle, pop, nudge, clear, fly, tap, healthy, link, runLink, linkPts, reply, slot, fill, storage, word, view, aside, send, foot, lp } = K;
+  const { T } = X, key = X.key, K = kit(X), { camera, cam, go, hold, hop, put, show, hide, ramp, run, grow, gone, logo, logos, status, settle, pop, nudge, clear, fly, tap, healthy, link, runLink, linkPts, reply, slot, fill, storage, word, view, aside, send, foot, lp } = K;
   const t4 = (w, n) => T('friday-night', w, n), t5 = (w, n) => T('the-brain', w, n), t6 = (w, n) => T('long-memory', w, n), t7 = (w, n) => T('the-bucket', w, n), t8 = (w, n) => T('stop-here', w, n);
   const st = station('roadmap'), END = X.L, at = (u, v) => P(st, u, v), down = ([x, z], d) => [+(x + DOWN[0] * d / SIN).toFixed(1), +(z + DOWN[1] * d / SIN).toFixed(1)];
 
   // the pieces, on the reference's layout round the phone (screen mm off the station's middle)
-  const PH = JOIN.phone.at, SRV = at(410, 30), AIM = at(640, -120), PG = at(860, 30), C3 = at(660, 270), BKT = at(660 + 87.5, 270);
+  const PH = JOIN.phone.at, SRV = at(410, 30), AIM = at(640, -120), PG = at(870, 20), C3 = at(660, 195), BKT = at(660 + 75, 195);
   camera(JOIN.view);
   put('phone', 'phone', 'The VibeLens phone standing, the same one the opening left: its screen wiped from the selfie to the home screen (a photo, the teal Generate button, the progress bar).', PH, JOIN.phone.params, { rot: JOIN.phone.rot, sc: JOIN.phone.sc });
   key('phone', 'next', 0, 1); key('phone', 'progress', 0, 0); key('phone', 'result', 0, 0); key('phone', 'glow', 0, 0);
@@ -25,7 +25,7 @@ export function build(X) {
   put('pg', 'postgres', 'PostgreSQL: three porcelain discs that drop on one after another, a teal and a coral ring, the small stack beside.', PG, { r: 66 });
   key('pg', 'rise', 0, 0);
   // object storage as the reference (comment 28): the frosted cube at the left, the pail with its sheet at the right
-  storage('bucket', BKT, { a: 0, rot: Math.PI / 4, glass: 'left' });
+  storage('bucket', BKT, { a: 0, rot: Math.PI / 4, glass: 'left', sc: .85, apart: 150 });
   X.allow('hidden|r-req|req', 'the photo rides the response path back to the phone: it covers the line it rides');
   X.allow('stolen|phone', 'the phone stays whole at the left as the client: the creator\'s layout picture (comment 27) frames it this large beside the centred server, and comment 29 asks that no piece be cut by the frame');
   key('bucket', 'paper', 0, 0);
@@ -33,11 +33,12 @@ export function build(X) {
   key('aimodel', 'count', 0, 0);
 
   // ═════════ scene 4 · Friday night ═════════
-  status('hud-friday', 'FRIDAY · 10 FRIENDS', .05, t8('until') + .2, { color: P_.teal, ink: '#f7f3ea' });
+  status('hud-friday', 'FRIDAY · 10 FRIENDS', .05, t4('make') + 1.2, { color: P_.teal, ink: '#f7f3ea' });
+  X.allow('offcentre|phone', 'the chapter opens on the phone at the left of the one frame the whole chapter keeps: the system grows into the space at its right');
   X.beat(0, ['phone'], 'Friday night: you build VibeLens');
   nudge('phone', t4('vibelens')); ramp('phone', 'glow', t4('build'), .3, 0, .8); key('phone', 'glow', t4('share') + .2, .8); key('phone', 'glow', t4('share') + .6, 0, 'eio');
   // "share the link in a group chat with ten friends": ten people step in in front of the phone, all in view (comment 13)
-  put('friends', 'crowd', 'Ten friends: little ink figures standing in two rows in front of the phone.', JOIN.friends, { kind: 'people', n: 10, rx: 80, rz: 44, seed: 4, scale: 2.7 });
+  put('friends', 'crowd', 'Ten friends: little ink figures standing in two rows in front of the phone.', JOIN.friends, { kind: 'people', n: 10, rx: 95, rz: 52, seed: 4, scale: 3.8 });
   key('friends', 'count', 0, 0); ramp('friends', 'count', t4('group') - .3, .9, 0, 1, 'eout');
   // (the link going out: a pulse of light from the phone as it is shared)
   put('share', 'halo', 'A pulse of teal light from the phone as the link is shared.', PH, { size: 360 }, { a: 0, sc: .3, rel: { of: 'phone', on: 'phone' } });
@@ -49,7 +50,7 @@ export function build(X) {
   // "To make this work, you only need three things": the friends and the path go; three dashed places draw on the paper
   clear(['friends', 'link'], t4('make'), { step: .08 });
   const T3 = t4('make') + .5;
-  const s3 = { w: 300, d: 300 };
+  const s3 = { w: 250, d: 250 };
   slot('slot1', 1, 'server', T3);
   slot('slot2', 2, 'pg', T3 + .45);
   put('slot3', 'slot', 'A dashed outline on the paper where object storage (the cube and the pail) will stand, 3 pale inside it.', C3, { w: s3.w, d: s3.d, r: 22, n: '3' }, { rel: { role: 'slot', of: 'bucket' } });
@@ -61,7 +62,7 @@ export function build(X) {
   });
   X.beat(t4('make'), ['slot1', 'slot2', 'slot3'], 'you only need three things');
   const PANEL = view(['phone', 'server', 'pg', 'slot3', 'aimodel'], { pad: .04, top: .12 });
-  go(t4('make'), T3 + .5, PANEL);
+  hold(.05, t8('look') - .1, JOIN.view, .955);
 
   // ═════════ scene 5 · the brain ═════════
   // the scene's frame (comment 27's layout): the server in the middle, the phone at the left at about half the frame's
@@ -71,17 +72,14 @@ export function build(X) {
   // "First, a Backend Framework": place 1 fills, the API Server grows in it, its name printed on its face
   X.beat(t5('first'), ['server'], 'a backend framework');
   fill('slot1', 'server', t5('backend') - .1);
-  go(t5('first') - .2, t5('framework') + .4, MAIN);
   // "something like FastAPI in Python, Node with Express, Go, or Spring Boot": each one's tag floats in over the server
   // on its word, large, in its brand colour, its name under it; all gone a moment into the next sentence (comment 14)
-  logos([['lg5-0', 'logo-fastapi', 'FastAPI', t5('fastapi') - .05], ['lg5-1', 'logo-express', 'Express', t5('node') - .05], ['lg5-2', 'logo-go', 'Go', t5('go') - .05], ['lg5-3', 'logo-springboot', 'Spring Boot', t5('spring') - .05]], 'server', { t1: t5('think') + .4, size: 84, spacing: 122 });
+  logos([['lg5-0', 'logo-fastapi', 'FastAPI', t5('fastapi') - .05], ['lg5-1', 'logo-express', 'Express', t5('node') - .05], ['lg5-2', 'logo-go', 'Go', t5('go') - .05], ['lg5-3', 'logo-springboot', 'Spring Boot', t5('spring') - .05]], 'server', { t1: t5('think') + .4, size: 108, spacing: 150 });
   X.beat(t5('something'), ['server', 'lg5-0', 'lg5-1', 'lg5-2', 'lg5-3'], 'FastAPI, Express, Go, Spring Boot');
   // "Think of this as the brain of your app": the gear turns, the server warms; the camera leans in on it
   X.beat(t5('think'), ['server'], 'the brain of your app');
   run('server', 'busy', t5('think'), t5('when'), .5); ramp('server', 'glow', t5('brain') - .1, .35, 0, .6); key('server', 'glow', t5('when'), .6); key('server', 'glow', t5('when') + .4, 0);
   nudge('server', t5('brain'));
-  go(t5('think') + .3, t5('app'), near(MAIN, .93));
-  go(t5('when') - .1, t5('taps') + .3, MAIN);
   // "When a phone taps Generate": the button sinks, a ring spreads (no finger), the progress bar starts (comment 16)
   X.beat(t5('when'), ['phone'], 'a phone taps Generate');
   tap('phone', 'generate', t5('taps') + .05);
@@ -137,23 +135,22 @@ export function build(X) {
   logo('lg6', 'logo-postgresql', 'PostgreSQL', 'pg', t6('postgresql') - .05, t6('your') + .3, { size: 104 });
   // ("Let's use PostgreSQL": it lights and takes the name)
   ramp('pg', 'glow', t6('use') - .1, .35, 0, .75); key('pg', 'glow', t6('your') + .2, .75); key('pg', 'glow', t6('your') + .6, 0, 'eio'); nudge('pg', t6('postgresql'));
-  K.name('l-pg', 'PostgreSQL', 'pg', t6('your') + .75, { px: 20 });
+  K.name('l-pg', 'PostgreSQL', 'pg', t6('your') + .75, { px: 20, side: '+x' });
   link('t-pg', 'server', 'pg', { kind: 'track', w: 22, gap1: -12 }); runLink('t-pg', t6('database') + .3, .5);
   const PG_V = view(['server', 'pg'], { pad: .1, top: .13, pts: [[HOVER[0], 125, HOVER[2]], [foot('pg').c[0], 160, foot('pg').c[1]]] });
-  go(t6('second') + .2, t6('database') + .3, PG_V);
   // "Your backend code has short-term memory": three values pop over the server, and each is written to Postgres as it
   // comes (a copy rides the track and settles on Postgres's top); "if the server restarts, everything in RAM
   // evaporates": the server goes dark, its own values drift up and fade; Postgres's copies stay
   const VAL = [['v-user', 'user: ana'], ['v-fx', 'filter: 2'], ['v-pic', 'photo: 1']], c0 = foot('server').c, TPG = linkPts('t-pg'), pgc = foot('pg').c;
   VAL.forEach(([id, txt], k) => {
-    const p = [+(c0[0] + RIGHT[0] * (k - 1) * 92).toFixed(1), +(c0[1] + RIGHT[1] * (k - 1) * 92).toFixed(1)];
-    put(id, 'block', `A small value held in memory: "${txt}".`, p, { w: 84, h: 10, d: 36, top: txt, px: 9.5, color: '#f4efe4', face: 'code' }, { y: 80 + 34, a: 0, rel: { role: 'payload', of: 'server' } }); pop(id, t6('short-term') + k * .12);
+    const p = [+(c0[0] + (k - 1) * 58).toFixed(1), +c0[1].toFixed(1)];
+    put(id, 'block', `A small value held in memory: "${txt}".`, p, { w: 118, h: 12, d: 46, top: txt, px: 13, color: '#f4efe4', face: 'code' }, { y: 80 + 34, a: 0, rot: Math.PI / 2, rel: { role: 'payload', of: 'server', on: 'server' } }); pop(id, t6('short-term') + k * .12);
     const cid = `${id}-db`, t = t6('memory') + .1 + k * .18;
-    put(cid, 'block', `The same value written to Postgres: "${txt}".`, p, { w: 84, h: 10, d: 36, top: txt, px: 9.5, color: '#f4efe4', face: 'code' }, { y: 80 + 34, a: 0, rel: { role: 'payload', of: 'pg' } });
+    put(cid, 'block', `The same value written to Postgres: "${txt}".`, p, { w: 118, h: 12, d: 46, top: txt, px: 13, color: '#f4efe4', face: 'code' }, { y: 80 + 34, a: 0, rot: Math.PI / 2, rel: { role: 'payload', of: 'pg', on: 'pg' } });
     show(cid, t); key(cid, 'at.sc', 0, .001); key(cid, 'at.sc', t, .001); key(cid, 'at.sc', t + .15, .9, 'eout');
-    fly(cid, [pgc[0], 150, pgc[1]], t + .1, .55, { h: 50, land: false }); key(cid, 'at.sc', t + .62, .9); key(cid, 'at.sc', t + .8, .001, 'ein'); nudge('pg', t + .75);
+    fly(cid, [pgc[0], 150, pgc[1]], t + .1, .5, { h: 50, land: false }); key(cid, 'at.sc', t + .58, .9); key(cid, 'at.sc', t + .7, .001, 'ein'); nudge('pg', t + .75);
     // (kept inside Postgres: it rises back out, lit, on "long-term", in a row over it)
-    const up = [+(pgc[0] + RIGHT[0] * (k - 1) * 96).toFixed(1), +(pgc[1] + RIGHT[1] * (k - 1) * 96).toFixed(1)], tu = t6('long-term') - .2 + k * .12;
+    const up = [+(pgc[0] + (k - 1) * 58).toFixed(1), +pgc[1].toFixed(1)], tu = t6('long-term') - .2 + k * .12;
     key(cid, 'at.x', tu, pgc[0]); key(cid, 'at.z', tu, pgc[1]); key(cid, 'at.y', tu, 150); key(cid, 'at.sc', tu, .001);
     key(cid, 'at.x', tu + .45, up[0], 'eout'); key(cid, 'at.z', tu + .45, up[1], 'eout'); key(cid, 'at.y', tu + .45, 205, 'eout'); key(cid, 'at.sc', tu + .3, .9, 'eout');
   });
@@ -163,7 +160,6 @@ export function build(X) {
   VAL.forEach(([id], k) => { const t = t6('evaporates') + k * .12, y = 80 + 34; key(id, 'at.y', t, y); key(id, 'at.y', t + .7, y + 70, 'eout'); key(id, 'at.a', t + .2, 1); key(id, 'at.a', t + .7, 0, 'ein'); });
   X.beat(t6('if'), ['server', 'v-user', 'v-fx', 'v-pic'], 'the server restarts: RAM evaporates');
   // (in on the server and its values while it restarts, back out to Postgres on "Postgres")
-  go(t6('if') - .1, t6('restarts') + .3, view(['server', 'v-user', 'v-fx', 'v-pic'], { pad: .16, top: .13, t: t6('if') })); go(t6('postgres') - .3, t6('postgres') + .5, PG_V);
   // "Postgres is your app's long-term memory": Postgres warms; the copies on its top light, still there
   X.beat(t6('postgres'), ['pg', 'v-user-db', 'v-fx-db', 'v-pic-db'], 'long-term memory');
   ramp('pg', 'glow', t6('postgres'), .4, 0, .7); key('pg', 'glow', t6('it') + .2, .7); key('pg', 'glow', t6('it') + .6, 0);
@@ -174,15 +170,14 @@ export function build(X) {
   clear(VAL.map(([id]) => `${id}-db`), t6('it'), { step: .06 });
   const TB = [['tb-users', 'users', ['id', 'name'], [['1', 'ana'], ['2', 'ben'], ['3', 'cai']], 'user'], ['tb-filters', 'filters', ['id', 'style'], [['1', 'Anime'], ['2', 'Pixel'], ['3', 'Cyberpunk']], 'filters'], ['tb-photos', 'photos', ['id', 'url'], [['1', '/p/1.jpg'], ['2', '/p/2.jpg'], ['3', '/p/3.jpg']], 'links']];
   TB.forEach(([id, title, cols, rows, w], k) => {
-    const to = at(860 + (k - 1) * 250, k === 1 ? -330 : -280), t = t6(w) - .15;
-    put(id, 'table', `A table "${title}" rising out of Postgres to stand above it, its rows typing in.`, pgc, { title, cols, rows, w: 230, h: 165, stand: 1, tilt: PITCH }, { rot: FACE, a: 0, y: 120, rel: { role: 'payload', of: 'pg' } });
+    const to = at(-45 + k * 200, 300), t = t6(w) - .15;
+    put(id, 'table', `A table "${title}" rising out of Postgres to stand in the clear, facing us, its rows typing in.`, pgc, { title, cols, rows, w: 188, h: 140, stand: 1, tilt: PITCH }, { rot: FACE, a: 0, y: 120, rel: { role: 'payload', of: 'pg' } });
     show(id, t); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .45, 1);
     key(id, 'at.x', t, pgc[0]); key(id, 'at.z', t, pgc[1]); key(id, 'at.x', t + .6, to[0], 'eout'); key(id, 'at.z', t + .6, to[1], 'eout'); key(id, 'at.y', t, 120); key(id, 'at.y', t + .6, 0, 'eout');
     key(id, 'write', 0, 0); key(id, 'write', t + .4, 0); key(id, 'write', t + 1.2, 1, 'linear');
   });
   X.beat(t6('it'), ['pg', 'tb-users', 'tb-filters', 'tb-photos'], 'tidy tables');
   const TB_V = view(['pg', 'tb-users', 'tb-filters', 'tb-photos', 'server'], { pad: .04, top: .12, t: t6('created'), du: 70 });
-  go(t6('stores'), t6('user') - .1, TB_V);
 
   // ═════════ scene 7 · the bucket ═════════
   // the tables sink back; "Object Storage, like Amazon S-three or Cloudflare R-two": place 3 fills, the cube and the pail
@@ -192,15 +187,12 @@ export function build(X) {
   X.beat(t7('third'), ['bucket', 'bucket-glass'], 'object storage');
   fill('slot3', 'bucket', t7('object'), { grow: false }); grow('bucket-glass', t7('object')); grow('bucket', t7('object') + .12);
   K.name('l-s3', 'Object Storage', 'bucket', t7('storage'), { px: 20, side: '+x' });
-  logo('lg7a', 'amazon-web-services-logo', 'Amazon S3', at(545, 382), t7('amazon') - .05, t7('you'), { size: 72, lying: true, of: 'bucket' });
-  logo('lg7b', 'logo-cloudflare', 'Cloudflare R2', at(690, 398), t7('cloudflare') - .05, t7('you') + .06, { size: 72, lying: true, of: 'bucket' });
-  K.word('l-s3a', 'Amazon S3', at(545, 418), t7('amazon') + .1, { px: 18, rot: Math.PI / 4, role: 'name', of: 'lg7a' }); K.word('l-r2', 'Cloudflare R2', at(690, 434), t7('cloudflare') + .1, { px: 18, rot: Math.PI / 4, role: 'name', of: 'lg7b' });
-  for (const id of ['lg7a', 'lg7b']) { key(id, 'in', t7('you') + (id === 'lg7b' ? .06 : 0), 1); key(id, 'in', t7('you') + .36, 0, 'ein'); hide(id, t7('you') + .37); }
-  K.unlabel('l-s3a', t7('you'), .3); K.unlabel('l-r2', t7('you') + .06, .3);
-  link('t-s3', 'server', 'bucket-glass', { kind: 'track', w: 22, via: [at(500, 300)], gap1: 2 }); runLink('t-s3', t7('storage') + .3, .5);
+  // (S3 and R2 float in as tags in the free paper at the storage's left, the framework tags' way, and leave)
+  logo('lg7a', 'amazon-web-services-logo', 'Amazon S3', at(392, 236), t7('amazon') - .05, t7('you'), { size: 76, of: 'bucket' });
+  logo('lg7b', 'logo-cloudflare', 'Cloudflare R2', at(278, 262), t7('cloudflare') - .05, t7('you') + .06, { size: 76, of: 'bucket' });
+  link('t-s3', 'server', 'bucket-glass', { kind: 'track', w: 22, via: [at(505, 236)], gap1: 2 }); runLink('t-s3', t7('storage') + .3, .5);
   // (the phone stays whole in the frame: comment 29)
   const TRIO = view(['phone', 'server', 'pg', 'bucket', 'bucket-glass', 'slot3'], { pad: .04, top: .12, t: t7('object') + 1 });
-  go(t7('third') - .1, t7('object'), TRIO);
   // "You do not dump giant five-megabyte photos straight into your database": a big photo card (larger than the server's
   // top) leaves the server alongside the track (crossing nothing) and hits Postgres's side on "database": Postgres
   // flashes coral, the card recoils and turns coral
@@ -215,7 +207,7 @@ export function build(X) {
   // "Databases are built for fast, searchable rows of text and numbers, not raw media files": a table held in the frame's
   // top right (comment 30): rows type in, a teal bar runs down and stops on one; on "not raw media files" a last row
   // tries to take the photo and turns coral
-  aside('rows', 'table', { title: 'photos', cols: ['id', 'user', 'url'], rows: [['1', 'ana', '/p/1.jpg'], ['2', 'ben', '/p/2.jpg'], ['3', 'cai', '/p/3.jpg'], ['4', 'dev', '/p/4.jpg']], last: ['5', 'eve', '5 MB jpg'], hit: 2, w: 310, h: 200 }, t7('databases') - .1, t7('so') + .2, { about: 'A table held at the frame\'s top right: rows of text and numbers, searched in a blink.' });
+  aside('rows', 'table', { title: 'photos', cols: ['id', 'user', 'url'], rows: [['1', 'ana', '/p/1.jpg'], ['2', 'ben', '/p/2.jpg'], ['3', 'cai', '/p/3.jpg'], ['4', 'dev', '/p/4.jpg']], last: ['5', 'eve', '5 MB jpg'], hit: 2, w: 260, h: 170 }, t7('databases') - .1, t7('so') + .2, { about: 'A table held at the frame\'s top right: rows of text and numbers, searched in a blink.' });
   key('rows', 'write', 0, 0); key('rows', 'write', t7('databases'), 0); key('rows', 'write', t7('databases') + .8, 1, 'linear');
   key('rows', 'scan', 0, 0); key('rows', 'scan', t7('fast'), 0); key('rows', 'scan', t7('fast') + .9, 1, 'eout');
   key('rows', 'add', 0, 0); key('rows', 'add', t7('not', 1) - .05, 0); key('rows', 'add', t7('not', 1) + .3, 1, 'eout');
@@ -233,15 +225,15 @@ export function build(X) {
   // pail, rides the track back to the server and on along Postgres's track (comment 31); a photos table rises out of
   // Postgres and the chip becomes its new, lit row
   const UPX = Math.max(22, lp(TRIO[7], 1.05));
-  put('url', 'pill', 'The photo\'s URL, "/p/5.jpg": a large upright teal chip; only this goes into Postgres.', BF.c, { text: '/p/5.jpg', px: UPX, face: 'code', stand: true, tilt: PITCH, color: P_.teal, ink: '#f7f3ea' }, { a: 0, rot: FACE, y: 30, rel: { role: 'payload' } });
+  put('url', 'pill', 'The photo\'s URL, "/p/5.jpg": a large teal chip lying flat; only this goes into Postgres.', BF.c, { text: '/p/5.jpg', px: Math.max(26, UPX), face: 'code', color: P_.teal, ink: '#f7f3ea' }, { a: 0, rot: Math.PI / 2, y: 30, rel: { role: 'payload' } });
   const S3 = linkPts('t-s3');
   show('url', t7('save') - .3); key('url', 'in', 0, 0); key('url', 'in', t7('save') - .3, 0); key('url', 'in', t7('save') + .1, 1);
   key('url', 'at.y', t7('save') - .3, 30); key('url', 'at.y', t7('save') + .1, 70, 'eout');
   fly('url', [S3[0][0], 40, S3[0][1]], t7('save') + .05, .6, { h: 120, land: false });
   send('url', [S3[0], TPG[0], TPG.at(-1)], t7('url'), .6, { pop: false, keep: true });
   nudge('server', t7('save') + .55);
-  put('tb-new', 'table', 'The photos table rising out of Postgres, the new URL as its last row, lit.', pgc, { title: 'photos', cols: ['id', 'url'], rows: [['3', '/p/3.jpg'], ['4', '/p/4.jpg']], last: ['5', '/p/5.jpg'], hit: 2, w: 230, h: 175, stand: 1, tilt: PITCH }, { rot: FACE, a: 0, y: 120, rel: { role: 'payload', of: 'pg' } });
-  { const t = t7('inside') - .1, to = at(860, -300); show('tb-new', t); key('tb-new', 'in', 0, 0); key('tb-new', 'in', t, 0); key('tb-new', 'in', t + .45, 1);
+  put('tb-new', 'table', 'The photos table out of Postgres, standing in the clear, the new URL as its last row, lit.', pgc, { title: 'photos', cols: ['id', 'url'], rows: [['3', '/p/3.jpg'], ['4', '/p/4.jpg']], last: ['5', '/p/5.jpg'], hit: 2, w: 188, h: 150, stand: 1, tilt: PITCH }, { rot: FACE, a: 0, y: 120, rel: { role: 'payload', of: 'pg' } });
+  { const t = t7('inside') - .1, to = at(185, 300); show('tb-new', t); key('tb-new', 'in', 0, 0); key('tb-new', 'in', t, 0); key('tb-new', 'in', t + .45, 1);
     key('tb-new', 'at.x', t, pgc[0]); key('tb-new', 'at.z', t, pgc[1]); key('tb-new', 'at.x', t + .55, to[0], 'eout'); key('tb-new', 'at.z', t + .55, to[1], 'eout'); key('tb-new', 'at.y', t, 120); key('tb-new', 'at.y', t + .55, 0, 'eout');
     key('tb-new', 'add', 0, 0); key('tb-new', 'add', t7('postgres') + .15, 0); key('tb-new', 'add', t7('postgres') + .45, 1, 'eout');
     key('tb-new', 'lit', 0, 0); key('tb-new', 'lit', t7('postgres') + .4, 0); key('tb-new', 'lit', t7('postgres') + .7, 1, 'eout');
@@ -250,7 +242,6 @@ export function build(X) {
   ramp('pg', 'glow', t7('postgres') + .1, .3, 0, .7); key('pg', 'glow', t8('look') + .2, .7); key('pg', 'glow', t8('look') + .6, 0); nudge('pg', t7('postgres') + .2);
   X.beat(t7('save') - .2, ['url', 'server', 'pg', 'tb-new'], 'save its URL inside Postgres');
   const URL_V = view(['server', 'pg', 'bucket', 'bucket-glass', 'tb-new'], { pad: .05, top: .12, t: t7('postgres') + .6, also: ['phone'] });
-  go(t7('so') + .3, t7('save') - .3, URL_V);
 
   // ═════════ scene 8 · you can stop here ═════════
   // "Look at how clean this is": no check coins (comment 32): the table sinks back, the camera pulls back and centres the
@@ -286,8 +277,8 @@ export function build(X) {
   cards.slice(0, 9).forEach((id, k) => { key(id, 'teal', 0, 0); key(id, 'teal', t8('ninety') + k * .1, 0); key(id, 'teal', t8('ninety') + k * .1 + .25, 1, 'eout'); });
   word('l-90', '90%', at(470, 255), t8('percent'), { px: 56, face: 'strong', along: 'stand', role: 'aside' });
   X.beat(t8('for'), [...cards, 'l-90'], 'ninety percent of side projects');
-  const NINETY = view([...cards, 'l-90'], { also: ['phone', 'server', 'pg', 'bucket', 'bucket-glass'], pad: .05, top: .13, t: tN });
-  go(t8('brutally'), t8('ninety'), NINETY);
+  const NINETY = view([...cards, 'l-90'], { also: ['phone', 'server', 'pg', 'bucket', 'bucket-glass'], pad: .05, top: .13, t: tN, pts: [at(-330, 160), at(-300, -170)] });
+  go(t8('for') - .3, t8('ninety') + .2, NINETY);
   clear([...cards, 'l-90'], t8('until') - .35, { step: .03 });
   // "Until Monday morning, when your link hits Reddit": the tag turns to Monday morning (mustard: a warning, nothing has
   // failed yet); Reddit's tag lands behind the crowd, and an orange-red stream of dots pours into the phone (comment 34);
@@ -295,13 +286,12 @@ export function build(X) {
   // (it leaves just before the cut: the next take opens with no tag held)
   status('hud-monday', 'MONDAY MORNING', t8('until') + .25, END - .35, { color: P_.mustard });
   X.beat(t8('until'), ['phone', 'lg8', 'reddit'], 'your link hits Reddit');
-  const RD = at(-420, 120), ph = foot('phone').c;
-  logo('lg8', 'logo-reddit', 'Reddit · 12k ▲', at(-300, -190), t8('monday') - .1, END + 1, { size: 84 });
-  put('reddit', 'crowd', 'People arriving from Reddit: a stream of small orange-red dots flowing into the phone.', RD, { kind: 'dots', n: 190, rx: 130, rz: 95, seed: 12, color: '#FF4500', to: [+(ph[0] - RD[0]).toFixed(1), +(ph[1] - RD[1]).toFixed(1)] }, { rel: { of: 'phone', role: 'payload' } });
+  const RD = at(-300, 150), ph = foot('phone').c;
+  logo('lg8', 'logo-reddit', 'Reddit · 12k ▲', at(-260, -175), t8('monday') - .1, END + 1, { size: 84 });
+  put('reddit', 'crowd', 'People arriving from Reddit: a stream of small orange-red dots flowing into the phone.', RD, { kind: 'dots', n: 190, rx: 130, rz: 95, seed: 12, color: '#FF4500', to: [+(ph[0] - RD[0]).toFixed(1), +(ph[1] - RD[1]).toFixed(1)] }, { rel: { of: 'phone', role: 'payload', on: 'phone' } });
   key('reddit', 'count', 0, 0); ramp('reddit', 'count', t8('morning'), .8, 0, 1, 'eout'); run('reddit', 'stream', t8('morning'), END, .7);
   const RV = view(['phone', 'lg8', 'reddit'], { also: ['server', 'pg', 'bucket', 'bucket-glass'], pad: .05, top: .13, t: END });
-  go(t8('until') - .1, t8('when') - .1, RV); cam(t8('when') - .1, RV);
-  cam(t8('hits') - .05, [...RV.slice(0, 7), Math.round(RV[7] * 1.35)], 'eio');
+  cam(t8('hits') - .05, [...NINETY.slice(0, 7), Math.round(NINETY[7] * 1.25)], 'eio');
   hop(t8('hits') - .05, END, iso(station('nightmares'), 0, 0, ENTRY_O), 3.4);
   void clear; void logos; void pop; void S2;
   settle();

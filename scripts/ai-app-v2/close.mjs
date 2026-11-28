@@ -104,7 +104,7 @@ export function build(X) {
   key('search', 'type', 0, 0); key('search', 'caret', 0, 0); grow('search', t47('stop') - .2); ramp('search', 'type', t47('how'), t47('these') - t47('how') + .4, 0, 1, 'linear');
   gone('search', t47('start') - .1, { dur: .35 });
   // "two much better questions": the two questions stand in the middle, typed on their words
-  const Q = (id, text, z, t) => { put(id, 'pill', `The question "${text}", a large teal pill.`, [B.st[0], B.st[1] + z], { text, px: 26, face: 'label', stand: true, tilt: 57, color: P_.teal, ink: '#f7f3ea' }, { rot: 0 }); show(id, t); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .45, 1, 'eout'); };
+  const Q = (id, text, z, t) => { put(id, 'pill', `The question "${text}", a large teal pill.`, [B.st[0], B.st[1] + z], { text, px: 26, face: 'label', color: P_.teal, ink: '#f7f3ea' }, { rot: 0, y: 2 }); show(id, t); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .45, 1, 'eout'); };
   Q('q1', 'What problem breaks without this tool?', -60, t47('what'));
   Q('q2', 'Do I actually have that problem yet?', 90, t47('do', 1));
   settle();

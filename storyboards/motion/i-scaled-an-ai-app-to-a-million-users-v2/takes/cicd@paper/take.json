@@ -16,10 +16,10 @@
   {"params":{"size":221},"id":"p3-halo","type":"halo","about":"A teal pool of light under p3: it works.","rel":{"role":"mark","of":"p3","on":"p3"},"at":{"x":51246.3,"y":0,"z":-51150.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"production","px":22,"face":"code","align":"center"},"id":"l-prod","type":"label","about":"\"production\"","at":{"x":51252.1,"y":0,"z":-50946.4,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"screen":"home","stand":true},"id":"ph","type":"phone","about":"The VibeLens phone, working.","at":{"x":50903.4,"y":0,"z":-51438.4,"a":0,"rot":1,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"?","px":64,"face":"strong","color":"#c4705a","align":"center","stand":true,"tilt":35.264},"id":"l-what","type":"label","about":"\"?\"","at":{"x":50778.4,"y":0,"z":-51408.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1},"rel":{"role":"aside"}},
-  {"params":{"text":"not hackers","px":30,"face":"code","color":"#6f685c","align":"center","stand":true,"tilt":35.264},"id":"l-hack","type":"label","about":"\"not hackers\"","at":{"x":50510,"y":0,"z":-50949.4,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"not traffic","px":30,"face":"code","color":"#6f685c","align":"center","stand":true,"tilt":35.264},"id":"l-traf","type":"label","about":"\"not traffic\"","at":{"x":50636.8,"y":0,"z":-51076.3,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"a typo","px":44,"face":"strong","color":"#c4705a","align":"center","stand":true,"tilt":35.264},"id":"l-typo","type":"label","about":"\"a typo\"","at":{"x":50569.9,"y":0,"z":-51143.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"?","px":64,"face":"strong","color":"#c4705a","align":"center"},"id":"l-what","type":"label","about":"\"?\"","at":{"x":50778.4,"y":0,"z":-51408.9,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1},"rel":{"role":"aside"}},
+  {"params":{"text":"not hackers","px":30,"face":"code","color":"#6f685c","align":"center"},"id":"l-hack","type":"label","about":"\"not hackers\"","at":{"x":50510,"y":0,"z":-50949.4,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"not traffic","px":30,"face":"code","color":"#6f685c","align":"center"},"id":"l-traf","type":"label","about":"\"not traffic\"","at":{"x":50636.8,"y":0,"z":-51076.3,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"a typo","px":44,"face":"strong","color":"#c4705a","align":"center"},"id":"l-typo","type":"label","about":"\"a typo\"","at":{"x":50569.9,"y":0,"z":-51143.1,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"FRIDAY · 4:55 PM","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#ebe6da","ink":"#2b2622"},"id":"hud-fri","type":"pill","about":"The status tag \"FRIDAY · 4:55 PM\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"os":"mac"},"id":"lap","type":"laptop","about":"An engineer's laptop.","at":{"x":50789.2,"y":0,"z":-50559.9,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":1,"rx":5,"rz":5,"seed":131,"scale":2.8},"id":"dev","type":"crowd","about":"A tired engineer: a little ink figure beside the laptop.","rel":{"bleed":true},"at":{"x":50727.2,"y":0,"z":-50497.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -34,8 +34,8 @@
   {"params":{"text":"STATUS · DOWN","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#f1bdab"},"id":"hud-dark","type":"pill","about":"The status tag \"STATUS · DOWN\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"stages":["Test","Build","Deploy"]},"id":"pipe","type":"pipeline","about":"The CI/CD pipeline: a belt with stages Test · Build · Deploy, a check tile over each, a git sign at its start.","at":{"x":52624.1,"y":0,"z":-52394.8,"a":0,"rot":0,"rx":0,"rz":0,"sc":2.2}},
   {"params":{"text":"CI / CD pipeline","px":22,"face":"strong","align":"center"},"id":"l-pipe","type":"label","about":"\"CI / CD pipeline\"","at":{"x":52813.7,"y":0,"z":-52183.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"CI","px":32,"face":"strong","color":"#557973","align":"center","stand":true,"tilt":35.264},"id":"l-ci","type":"label","about":"\"CI\"","at":{"x":52624.1,"y":245,"z":-52624.8,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"CD","px":32,"face":"strong","color":"#557973","align":"center","stand":true,"tilt":35.264},"id":"l-cd","type":"label","about":"\"CD\"","at":{"x":52624.1,"y":175,"z":-52856.8,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"CI","px":32,"face":"strong","color":"#557973","align":"center"},"id":"l-ci","type":"label","about":"\"CI\"","at":{"x":52658.2,"y":0,"z":-52688.1,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1},"rel":{"role":"name","of":"built"}},
+  {"params":{"text":"CD","px":32,"face":"strong","color":"#557973","align":"center"},"id":"l-cd","type":"label","about":"\"CD\"","at":{"x":52624.1,"y":0,"z":-52856.8,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"logo":"logo-githubactions","name":"GitHub Actions","size":60,"color":"#2088FF","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg41-0","type":"logotile","about":"GitHub Actions's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":52083.1,"y":0,"z":-52560.8,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"logo":"logo-gitlab","name":"GitLab CI","size":60,"color":"#FC6D26","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg41-1","type":"logotile","about":"GitLab CI's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":52195.6,"y":0,"z":-52657.9,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"logo":"logo-jenkins","name":"Jenkins","size":60,"color":"#D24939","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg41-2","type":"logotile","about":"Jenkins's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":52308,"y":0,"z":-52755.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -43,7 +43,7 @@
   {"params":{"kind":"request","text":"commit","w":62,"d":34},"id":"cm1","type":"token","about":"A commit: a small teal tile.","at":{"x":52511.9,"y":0,"z":-52187.1,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"L":120},"id":"built","type":"container","about":"A production container.","at":{"x":52573.5,"y":0,"z":-52688.1,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.5},"rel":{"on":"pipe"}},
   {"params":{"kind":"request","text":"commit","w":62,"d":34},"id":"cm2","type":"token","about":"A commit: a small teal tile.","at":{"x":52511.9,"y":0,"z":-52187.1,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"belt stops","px":26,"face":"strong","color":"#c4705a","align":"center","stand":true,"tilt":35.264},"id":"l-stop","type":"label","about":"\"belt stops\"","at":{"x":52529.4,"y":150,"z":-52644,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"belt stops","px":26,"face":"strong","color":"#c4705a","align":"center"},"id":"l-stop","type":"label","about":"\"belt stops\"","at":{"x":52533.3,"y":0,"z":-52639,"a":1,"rot":0,"rx":0,"rz":0,"sc":1},"rel":{"role":"name","of":"built"}},
   {"params":{"L":120},"id":"r0","type":"container","about":"A production container.","at":{"x":52895.2,"y":0,"z":-52818.7,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.6}},
   {"params":{"L":120},"id":"r1","type":"container","about":"A production container.","at":{"x":53013.1,"y":0,"z":-52822.1,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.6}},
   {"params":{"L":120},"id":"r2","type":"container","about":"A production container.","at":{"x":53131.1,"y":0,"z":-52825.4,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.6}},
@@ -53,7 +53,7 @@
   {"params":{"points":[[-138,-358.7],[7.1,-312.8],[91.3,-272.8]],"color":"#6f948f","beads":3,"bead":"#6f948f","beadR":12,"head":0},"id":"five","type":"path","about":"5% of real users to the new container.","at":{"x":52608.74452027914,"y":0,"z":-52608.74452027914,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"5%","px":40,"face":"strong","color":"#557973","align":"center"},"id":"l-5","type":"label","about":"\"5%\"","at":{"x":52526,"y":0,"z":-52917.6,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"alert"},"id":"x0","type":"status","about":"A alert marker.","means":"outage","at":{"x":52965.2,"y":0,"z":-52748.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1},"rel":{"role":"mark","of":"r0"}},
-  {"params":{"text":"rolled back","px":22,"face":"code","color":"#557973","align":"center"},"id":"l-back","type":"label","about":"\"rolled back\", the name of r0, at its front edge.","at":{"x":52895.2,"y":0,"z":-52767.6,"a":1,"rot":0,"rx":0,"rz":0,"sc":1},"rel":{"role":"name","of":"r0"}},
+  {"params":{"text":"rolled back","px":22,"face":"code","color":"#557973","align":"center"},"id":"l-back","type":"label","about":"\"rolled back\", the name of r0, at its front edge.","at":{"x":52846.9,"y":0,"z":-52767.6,"a":1,"rot":0,"rx":0,"rz":0,"sc":1},"rel":{"role":"name","of":"r0"}},
   {"params":{"text":"FASTER","px":30},"id":"fast","type":"paper","about":"A card FASTER, struck through: it is not about speed.","at":{"x":52183.2,"y":0,"z":-52813.7,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{},"id":"mug2","type":"mug","about":"A coffee mug: a boring Friday deploy.","at":{"x":52292.2,"y":0,"z":-52406.8,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1.8}},
   {"params":{"text":"FRIDAY DEPLOYS · BORING","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-boring","type":"pill","about":"The status tag \"FRIDAY DEPLOYS · BORING\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
@@ -62,7 +62,7 @@
  "span": ["the-typo","assembly-line","canary"],
  "made": {
   "by": "hand",
-  "at": 1795823409417,
+  "at": 1795824418636,
   "notes": "CI/CD: a Friday typo, the belt (Test · Build · Deploy), the canary rolled back (sheet 03, plan v2)."
  }
 }
