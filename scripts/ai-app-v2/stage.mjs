@@ -20,7 +20,10 @@ export const PANEL_O = 385, ENTRY_O = Math.round(PANEL_O * 1.08);
 export const STATIONS = ['roadmap', 'launch', 'nightmares', 'auth', 'authz', 'ratelimit', 'freeze', 'ticket', 'workers', 'dam',
   'storm', 'redis', 'cdn', 'reads', 'keyword', 'prism', 'simmap', 'topk', 'ceiling', 'replicas', 'balancer', 'failover', 'line',
   'machine', 'shipping', 'image', 'spike', 'gpus', 'captain', 'managed', 'typo', 'belt', 'green', 'pillars', 'trace', 'whole', 'back'];
-export const station = (name) => { const k = STATIONS.indexOf(name); if (k < 0) throw new Error(`no station ${name}`); return [RIGHT[0] * k * GAP, RIGHT[1] * k * GAP]; };
+/** the creator (2026-11-28): the camera does not travel; components fade in and out on one stage and the camera only
+ *  zooms or turns. The stations re-staged so far share the first one's place. */
+export const HOME = new Set(['roadmap', 'launch', 'nightmares']);
+export const station = (name) => { const k = STATIONS.indexOf(name); if (k < 0) throw new Error(`no station ${name}`); if (HOME.has(name)) return [0, 0]; return [RIGHT[0] * k * GAP, RIGHT[1] * k * GAP]; };
 /** a point on the paper, [x, z], u mm right and v mm down the screen from a station's middle */
 export const P = (st, u, v) => [+(st[0] + RIGHT[0] * u + DOWN[0] * v / SIN).toFixed(1), +(st[1] + RIGHT[1] * u + DOWN[1] * v / SIN).toFixed(1)];
 /** where a world point [x, y, z] shows, [u, v] screen mm off a station's middle */
@@ -300,6 +303,7 @@ export function kit(X) {
     label(id, text, [+at[0].toFixed(1), +at[1].toFixed(1)], t, { px, along: side.endsWith('x') ? 'z' : 'x', about: o.about ?? `"${text}", the name of ${of}, at its front edge.`, ...(o.color && { color: o.color }), ...(o.y != null && { y: o.y }) });
     nodeOf(id).rel = { role: 'name', of };
     if (o.auto !== false) NAMES.push({ id, text, of, t, o });
+    if (!o.keep) unlabel(id, t + (o.stay ?? 3.4), .4);
     return id;
   };
   // ── names placed in the clear (settle): each name tries the front edges of what it names, a few places along them
@@ -392,7 +396,7 @@ export function kit(X) {
   const logo = (id, asset, nameText, where, t, t1, o = {}) => {
     const b = BRANDS[asset] ?? {}, pale = !!b.pale, size = o.size ?? 56, of = typeof where === 'string' ? where : o.of, lying = !!o.lying;
     const at = typeof where === 'string' ? behindOf(where, 0, 1, o) : where;
-    put(id, 'logotile', `${nameText}'s real logo on a ${lying ? 'keycap' : 'floating tag'} in its brand colour${lying ? '' : ', its name under it'}.`, at, { logo: asset, name: nameText, size, color: pale ? P_.clay : (b.hex ?? P_.clay), ink: pale ? P_.ink : (b.ink ?? '#f7f3ea'), mono: 1, ...(lying ? {} : { stand: 1, tilt: PITCH, lift: o.lift ?? 16, label: o.label === false ? 0 : 1 }) }, { rot: lying ? (o.rot ?? 0) : FACE, sc: o.sc ?? 1, y: o.y ?? 0, rel: lying ? { ...(of && { of, on: of }), bleed: true } : { role: 'logo', ...(of && { of }) } });
+    put(id, 'logotile', `${nameText}'s real logo on a ${lying ? 'keycap' : 'floating tag'} in its brand colour${lying ? '' : ', its name under it'}.`, at, { logo: asset, name: nameText, size, color: pale ? P_.clay : (b.hex ?? P_.clay), ink: pale ? P_.ink : (b.ink ?? '#f7f3ea'), mono: 1, ...(lying ? {} : { stand: 1, tilt: 6, lift: o.lift ?? 16, label: o.label === false ? 0 : 1 }) }, { rot: lying ? (o.rot ?? 0) : (o.rot ?? 0), sc: o.sc ?? 1, y: o.y ?? 0, rel: lying ? { ...(of && { of, on: of }), bleed: true } : { role: 'logo', ...(of && { of }) } });
     show(id, t); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .42, 1, 'eout');
     const end = t1 ?? (lying ? null : t + (o.stay ?? 3.2));
     if (!lying) run(id, 'float', t, end ?? X.L, .55);
@@ -406,7 +410,7 @@ export function kit(X) {
     return [+(F.c[0] + RIGHT[0] * u + DOWN[0] * v / SIN).toFixed(1), +(F.c[1] + RIGHT[1] * u + DOWN[1] * v / SIN).toFixed(1)];
   };
   /** several tags in an arc behind a piece, each in on its moment: list [[id, asset, name, t], …] */
-  const logos = (list, of, o = {}) => list.map(([id, asset, nm, t], k) => logo(id, asset, nm, behindOf(of, k, list.length, o), t, o.t1 ? o.t1 + k * .06 : undefined, { ...o, of }));
+  const logos = (list, of, o = {}) => list.map(([id, asset, nm, t], k) => logo(id, asset, nm, behindOf(of, k, list.length, o), t, o.t1 ? o.t1 + k * .06 : undefined, { ...o, of, rot: -(k - (list.length - 1) / 2) * .32 }));
 
   // ── places to come (rule: dashed slots, comment 24) ──
   /** a dashed outline on the paper where a piece will stand, its number pale inside, drawn round from t */
@@ -503,8 +507,11 @@ export function kit(X) {
 
   /** what a node is to the others, for the composition measures (it stands on, names, joins …), set after it is put */
   const rel = (id, r) => { const n = nodeOf(id); n.rel = { ...n.rel, ...r }; return id; };
+  /** a mark of what is put so far; clearSince(mark, t): everything put after it that still shows at t leaves */
+  const mark = () => X.I.length;
+  const clearSince = (m0, t, o = {}) => { const ids = X.I.slice(m0, o.until ?? X.I.length).map(n => n.id).filter(id => id !== 'camera' && showsAt(id, t) && !(o.keep ?? []).includes(id)); ids.forEach((id, k) => { const n = nodeOf(id); if (n.type === 'label') unlabel(id, t + k * .02, .25); else if (n.params?.top) { key(id, 'in', t, 1); key(id, 'in', t + .3, 0, 'ein'); hide(id, t + .31); } else gone(id, t + k * .02, { dur: .3 }); }); return ids; };
   return { has, at0, camera, cam, hold, go, hop, show, hide, ramp, to, run, put, drop, grow, gone, label, unlabel, pill, unpill, send, bead, logo, logos, status, settle, lp, rel,
-    foot, edgePoint, name, word, link, runLink, linkPts, reply, slot, fill, verified, refused, healthy, pop, nudge, wave, clear, fly, bob, push, tap, storage, view, aside, cornerOf, behindOf };
+    foot, edgePoint, name, word, link, runLink, linkPts, reply, slot, fill, verified, refused, healthy, pop, nudge, wave, clear, fly, bob, push, tap, storage, view, aside, cornerOf, behindOf, mark, clearSince };
 }
 export const HUDPX = 28;
 /**

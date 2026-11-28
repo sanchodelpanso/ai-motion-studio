@@ -33,15 +33,15 @@ function screen(c, W, H, st, kind) {
   if (st.alert > 0) { c.fillStyle = `rgba(255,106,72,${st.alert * .35})`; c.fillRect(0, 0, W, H); }
 }
 function build(p) {
-  const kind = String(p.kind || 'metrics'), w = Number(p.w) || 230, d = Number(p.d) || 160, h = 34, rim = 24, floor = 22, o = new THREE.Group();
+  const kind = String(p.kind || 'metrics'), w = Number(p.w) || 230, d = Number(p.d) || 160, h = 16, rim = 13, floor = 11, o = new THREE.Group();
   const tm = mat(P.clay, { own: true });
-  const slab2 = new THREE.Mesh(trayGeo(w, h, d, rim, floor, 22, 6), tm); slab2.castShadow = slab2.receiveShadow = true; slab2.name = 'panel-slab';
+  const slab2 = new THREE.Mesh(trayGeo(w, h, d, rim, floor, 16, 3), tm); slab2.castShadow = slab2.receiveShadow = true; slab2.name = 'panel-slab';
   slab2.add(edgeLines(slab2.geometry.userData.lines)); o.add(slab2);
   const sw = w - 2 * rim - 6, sd = d - 2 * rim - 6;
   const scr = decal(sw, sd, (c, W, H, st) => screen(c, W, H, st, kind), { y: floor, ppu: 9, lit: false, state: { draw: 1, scroll: 0, alert: 0 } }); scr.name = 'panel-screen'; o.add(scr);
   // its name big on the back rim, reading along x: Logs and Traces at its left, Metrics at its right (as the sheet's)
   const title = String(p.title || kind[0].toUpperCase() + kind.slice(1)), right = kind === 'metrics';
-  const nm = decal(w * .62, rim * 1.3, (c, W, H) => write(c, title, right ? W * .86 : W * .14, H * .5, H * .58, { align: right ? 'right' : 'left', col: P.ink, face: 'strong' }), { y: h });
+  const nm = decal(w * .62, rim * 1.6, (c, W, H) => write(c, title, right ? W * .86 : W * .14, H * .5, H * .58, { align: right ? 'right' : 'left', col: P.ink, face: 'strong' }), { y: h });
   nm.position.set(right ? w * .17 : -w * .17, nm.position.y, -d / 2 + rim * .62); nm.renderOrder = 3; o.add(nm);
   const k = { scr, tm, kind, sw, sd, floor, raised: new THREE.Group(), drawn: -1 }; k.raised.name = 'panel-raised'; o.add(k.raised);
   o.userData.k = k; return o;
@@ -59,13 +59,13 @@ function raise(k, dr) {
       // each run a rounded bar, its round ends overlapping at the turns, so the line bends cleanly
       for (let i = 1; i < q.length; i++) {
         const a2 = [X(q[i - 1][0]), Z(q[i - 1][1])], b2 = [X(q[i][0]), Z(q[i][1])], dx = b2[0] - a2[0], dz = b2[1] - a2[1], l = Math.hypot(dx, dz); if (l < .5) continue;
-        const bar = slab(l + 7, 6, 7, mat(col), { r: 3.45, b: 1.4, bb: .4, edges: false, fresh: true }); bar.position.set((a2[0] + b2[0]) / 2, y, (a2[1] + b2[1]) / 2); bar.rotation.y = -Math.atan2(dz, dx); k.raised.add(bar);
+        const bar = slab(l + 4.6, 1, 4.6, mat(col), { r: 2.25, b: .3, bb: .2, edges: false, fresh: true }); bar.position.set((a2[0] + b2[0]) / 2, y, (a2[1] + b2[1]) / 2); bar.rotation.y = -Math.atan2(dz, dx); k.raised.add(bar);
       }
     };
     part(0, split, P.coral); if (upto > split) part(split, pts.length - 1, P.teal);
   } else if (k.kind === 'traces') {
     const x0 = .08, x1 = .92, mid = x0 + (x1 - x0) * .55, end = x0 + (x1 - x0) * dr, v = .42, bh = H * .16;
-    const seg = (a, b, col) => { if (b - a < .005) return; const L = (b - a) * W, m = slab(L, 7, bh, mat(col), { r: Math.min(bh / 2 - .5, L / 2 - .1), b: 2.2, bb: .6 }); m.position.set(X((a + b) / 2), y, Z(v)); k.raised.add(m); };
+    const seg = (a, b, col) => { if (b - a < .005) return; const L = (b - a) * W, m = slab(L, 1.2, bh, mat(col), { r: Math.min(bh / 2 - .5, L / 2 - .1), b: .4, bb: .2 }); m.position.set(X((a + b) / 2), y, Z(v)); k.raised.add(m); };
     seg(x0, Math.min(mid, end), P.coral); if (end > mid) seg(mid, end, P.teal);
   }
 }

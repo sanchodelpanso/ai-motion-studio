@@ -23,8 +23,14 @@ function build(p) {
   // the name, lying on the paper in front of the tag (its own print: it fades in once the tag is mostly up)
   if (p.label && p.name) {
     const nm = String(p.name), px = s * .2, w = textW(nm, px) + px * 1.4;
-    const lab = decal(w, px * 2.4, (c, W, H) => write(c, nm, W / 2, H / 2, px, { align: 'center', col: P.ink }), { ppu: 10 });
-    lab.position.z = k.stand ? s * .45 : s * .78; lab.name = 'logotile-name'; o.add(lab); k.name = lab;
+    if (k.stand) {
+      // standing: the name in the tile's own plane, just under it, small (the creator: same plane, closer, smaller)
+      const px2 = s * .16, w2 = textW(nm, px2) + px2 * 1.2, lab = decalFront(w2, px2 * 2, (c, W, H) => write(c, nm, W / 2, H / 2, px2, { align: 'center', col: P.ink }), { lit: false });
+      lab.position.set(0, -s / 2 - px2 * 1.3, t / 2 + .3); lab.name = 'logotile-name'; k.holder.add(lab); k.name = lab; k.lift += px2 * 2.8;
+    } else {
+      const lab = decal(w, px * 2.4, (c, W, H) => write(c, nm, W / 2, H / 2, px, { align: 'center', col: P.ink }), { ppu: 10 });
+      lab.position.z = s * .78; lab.name = 'logotile-name'; o.add(lab); k.name = lab;
+    }
   }
   o.userData.k = k; return o;
 }

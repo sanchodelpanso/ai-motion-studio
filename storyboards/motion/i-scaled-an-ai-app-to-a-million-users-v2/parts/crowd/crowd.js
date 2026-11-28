@@ -15,9 +15,9 @@ function figureGeo(pose) {
   const parts = [], add = (g, m) => { g.applyMatrix4(m); parts.push(g.toNonIndexed()); };
   const sw = [.12, .5, -.5][pose];
   add(new THREE.SphereGeometry(2, 10, 8), __M(0, 14.3, 0));
-  add(new THREE.CylinderGeometry(.62, .7, 6.4, 6), __M(0, 9.2, 0));
-  for (const s of [-1, 1]) { const g = new THREE.CylinderGeometry(.36, .36, 5.8, 5); g.translate(0, -2.9, 0); add(g, __M(s * .9, 11.9, 0, s * sw, s * .35)); }
-  for (const s of [-1, 1]) { const g = new THREE.CylinderGeometry(.42, .4, 6.4, 5); g.translate(0, -3.2, 0); add(g, __M(s * .45, 6.2, 0, -s * sw, s * .16)); }
+  add(new THREE.CylinderGeometry(.72, .8, 6.4, 8), __M(0, 9.2, 0));
+  for (const s of [-1, 1]) { const g = new THREE.CylinderGeometry(.46, .46, 5.8, 6); g.translate(0, -2.9, 0); add(g, __M(s * .95, 11.9, 0, s * sw, s * .45)); }
+  for (const s of [-1, 1]) { const g = new THREE.CylinderGeometry(.52, .48, 6.4, 6); g.translate(0, -3.2, 0); add(g, __M(s * .55, 6.2, 0, -s * sw, s * .26)); }
   return merged(parts);
 }
 function botGeo(pose) {
@@ -37,7 +37,7 @@ function buildDots(p) {
   const base = new THREE.Color(String(p.color || P.coral)), o = new THREE.Group(), cols = [-.1, -.04, .03].map(k => base.clone().offsetHSL(0, 0, k));
   const groups = cols.map(c => { const im = new THREE.InstancedMesh(shared(`dot${r}`, () => new THREE.SphereGeometry(r, 14, 10)), mat(`#${c.getHexString()}`, { rough: .75, env: .25 }), n); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.name = 'crowd-dots'; o.add(im); return { im, list: [] }; });
   for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, q = Math.sqrt(rnd()); groups[i % 3].list.push({ x: Math.cos(a) * rx * q, z: Math.sin(a) * rz * q, ph: rnd(), s: .8 + rnd() * .45, lane: rnd() - .5 }); }
-  o.userData.k = { dots: groups, to: Array.isArray(p.to) ? p.to.map(Number) : null, r, M: new THREE.Matrix4(), Q: new THREE.Quaternion(), V: new THREE.Vector3(), S: new THREE.Vector3(), last: '' };
+  o.userData.k = { dots: groups, to: Array.isArray(p.to) ? p.to.map(Number) : null, bend: Number(p.bend) || 0, r, M: new THREE.Matrix4(), Q: new THREE.Quaternion(), V: new THREE.Vector3(), S: new THREE.Vector3(), last: '' };
   return o;
 }
 function updateDots(o, p, ch) {
@@ -52,7 +52,7 @@ function updateDots(o, p, ch) {
         // from its place in the oval toward the target, each on its own phase, round and round; the funnel narrows as
         // they go (their sideways spread shrinks) and each grows smaller as it goes in
         const u = ((st * .8 + d.ph) % 1 + 1) % 1, e = u * u * (3 - 2 * u), nx = k.to[0] - d.x, nz = k.to[1] - d.z, L = Math.hypot(nx, nz) || 1;
-        const side = d.lane * 26 * (1 - e); x = d.x + nx * e + (-nz / L) * side; z = d.z + nz * e + (nx / L) * side; y += Math.sin(u * Math.PI) * 5; sc = d.s * (1 - e * .55);
+        const side = d.lane * 26 * (1 - e) + k.bend * Math.sin(e * Math.PI); x = d.x + nx * e + (-nz / L) * side; z = d.z + nz * e + (nx / L) * side; y += Math.sin(u * Math.PI) * 5; sc = d.s * (1 - e * .55);
       }
       k.Q.identity(); k.V.set(x, y, z); k.S.setScalar(sc); g.im.setMatrixAt(shown++, k.M.compose(k.V, k.Q, k.S));
     });
@@ -62,7 +62,7 @@ function updateDots(o, p, ch) {
 function build(p) {
   if (p.kind === 'dots') return buildDots(p);
   const bot = p.kind === 'bots', n = Number(p.n) || (bot ? 14 : 900), rx = Number(p.rx) || (bot ? 72 : 380), rz = Number(p.rz) || (bot ? 56 : 260), rnd = rng(Number(p.seed) || 5), sc = (Number(p.scale) || 1) * (bot ? 2 : 1);
-  const col = String(p.color || (bot ? P.coral : '#3a352e')), m = mat(col, { rough: .95 });
+  const col = String(p.color || (bot ? P.coral : '#4a4b4e')), m = mat(col, { rough: .85 });
   const o = new THREE.Group(), meshes = [];
   const spots = [];
   // a lattice filling the oval with n spots (each a little jittered), so they stand apart, not in clumps
@@ -75,7 +75,7 @@ function build(p) {
   for (let pose = 0; pose < 3; pose++) {
     const mine = spots.filter(s => s.pose === pose), im = new THREE.InstancedMesh(shared(`fig${pose}${bot ? 'b2' : 'p2'}`, () => bot ? botGeo(pose) : figureGeo(pose)), m, Math.max(1, mine.length));
     // people are ink, drawn flat; bots are clay, shaded (no ink: at crowd size its lines clog them)
-    if (!bot) { im.userData.flat = true; im.userData.noInk = true; im.castShadow = false; } else { im.userData.noInk = true; im.castShadow = true; im.receiveShadow = true; }
+    if (!bot) { im.userData.noInk = true; im.castShadow = true; } else { im.userData.noInk = true; im.castShadow = true; im.receiveShadow = true; }
     im.frustumCulled = false; im.name = `crowd-${pose}`;
     o.add(im); meshes.push({ im, mine });
   }

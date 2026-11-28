@@ -62,7 +62,7 @@ export function build(X) {
   });
   X.beat(t4('make'), ['slot1', 'slot2', 'slot3'], 'you only need three things');
   const PANEL = view(['phone', 'server', 'pg', 'slot3', 'aimodel'], { pad: .04, top: .12 });
-  hold(.05, t8('look') - .1, JOIN.view, .955);
+  hold(.05, t8('look') - .1, JOIN.view, 1.08);
 
   // ═════════ scene 5 · the brain ═════════
   // the scene's frame (comment 27's layout): the server in the middle, the phone at the left at about half the frame's
@@ -90,7 +90,8 @@ export function build(X) {
   runLink('p-req', t5('sends') - .1, .55, { beads: false });
   put('req', 'photocard', 'The request: a small photo card with a teal rim, the photo the phone sends.', PH, { photo: 'vibelens-home-photo', w: 78, d: 58, rim: P_.teal }, { a: 0, y: 6, sc: .001, rel: { role: 'payload', on: 'p-req' } });
   const REQ = linkPts('p-req'), REQ_END = (() => { const a = REQ.at(-2), b = REQ.at(-1), L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [+(b[0] - (b[0] - a[0]) / L * 62).toFixed(1), +(b[1] - (b[1] - a[1]) / L * 62).toFixed(1)]; })();
-  send('req', [...REQ.slice(0, -1), REQ_END], t5('sends'), 1.0, { keep: true, sc: 1 });
+  { const t = t5('sends'); key('req', 'at.y', 0, 150); key('req', 'at.rx', 0, -1.3); show('req', t); key('req', 'at.a', t, 0); key('req', 'at.a', t + .15, 1); key('req', 'at.sc', t, .001); key('req', 'at.sc', t + .2, 1, 'eout');
+    fly('req', [REQ_END[0], 6, REQ_END[1]], t, 1.0, { h: 90, land: false }); key('req', 'at.rx', t, -1.3); key('req', 'at.rx', t + 1.0, 0, 'eio'); }
   const RQ = [REQ[0][0] + (REQ.at(-1)[0] - REQ[0][0]) * .4, REQ[0][1] + (REQ.at(-1)[1] - REQ[0][1]) * .4];
   word('l-http', 'HTTP request', down(RQ, 25), t5('http'), { px: 20, rot: Math.PI / 4, role: 'name', of: 'p-req' });
   X.beat(t5('sends'), ['p-req', 'req', 'server'], 'an HTTP request to your backend');
@@ -149,10 +150,6 @@ export function build(X) {
     put(cid, 'block', `The same value written to Postgres: "${txt}".`, p, { w: 118, h: 12, d: 46, top: txt, px: 13, color: '#f4efe4', face: 'code' }, { y: 80 + 34, a: 0, rot: Math.PI / 2, rel: { role: 'payload', of: 'pg', on: 'pg' } });
     show(cid, t); key(cid, 'at.sc', 0, .001); key(cid, 'at.sc', t, .001); key(cid, 'at.sc', t + .15, .9, 'eout');
     fly(cid, [pgc[0], 150, pgc[1]], t + .1, .5, { h: 50, land: false }); key(cid, 'at.sc', t + .58, .9); key(cid, 'at.sc', t + .7, .001, 'ein'); nudge('pg', t + .75);
-    // (kept inside Postgres: it rises back out, lit, on "long-term", in a row over it)
-    const up = [+(pgc[0] + (k - 1) * 58).toFixed(1), +pgc[1].toFixed(1)], tu = t6('long-term') - .2 + k * .12;
-    key(cid, 'at.x', tu, pgc[0]); key(cid, 'at.z', tu, pgc[1]); key(cid, 'at.y', tu, 150); key(cid, 'at.sc', tu, .001);
-    key(cid, 'at.x', tu + .45, up[0], 'eout'); key(cid, 'at.z', tu + .45, up[1], 'eout'); key(cid, 'at.y', tu + .45, 205, 'eout'); key(cid, 'at.sc', tu + .3, .9, 'eout');
   });
   X.beat(t6('your'), ['server', 'v-user', 'v-fx', 'v-pic', 'pg'], 'short-term memory: each value written on to Postgres');
   run('server', 'busy', t6('restarts') - .1, t6('evaporates'), 2.4);
@@ -161,17 +158,15 @@ export function build(X) {
   X.beat(t6('if'), ['server', 'v-user', 'v-fx', 'v-pic'], 'the server restarts: RAM evaporates');
   // (in on the server and its values while it restarts, back out to Postgres on "Postgres")
   // "Postgres is your app's long-term memory": Postgres warms; the copies on its top light, still there
-  X.beat(t6('postgres'), ['pg', 'v-user-db', 'v-fx-db', 'v-pic-db'], 'long-term memory');
+  X.beat(t6('postgres'), ['pg'], 'long-term memory');
   ramp('pg', 'glow', t6('postgres'), .4, 0, .7); key('pg', 'glow', t6('it') + .2, .7); key('pg', 'glow', t6('it') + .6, 0);
-  VAL.forEach(([id], k) => { const cid = `${id}-db`; key(cid, 'glow', 0, 0); key(cid, 'glow', t6('long-term') + .1 + k * .12, 0); key(cid, 'glow', t6('long-term') + .4 + k * .12, 1, 'eout'); key(cid, 'glow', t6('it'), 1); });
   nudge('pg', t6('memory', 1));
   // "It stores structured data in tidy tables: user accounts, which filters exist, and links to every photo": the copies
   // sink into Postgres and three tables rise out of it on their words, standing above it, their rows typing in
-  clear(VAL.map(([id]) => `${id}-db`), t6('it'), { step: .06 });
   const TB = [['tb-users', 'users', ['id', 'name'], [['1', 'ana'], ['2', 'ben'], ['3', 'cai']], 'user'], ['tb-filters', 'filters', ['id', 'style'], [['1', 'Anime'], ['2', 'Pixel'], ['3', 'Cyberpunk']], 'filters'], ['tb-photos', 'photos', ['id', 'url'], [['1', '/p/1.jpg'], ['2', '/p/2.jpg'], ['3', '/p/3.jpg']], 'links']];
   TB.forEach(([id, title, cols, rows, w], k) => {
-    const to = at(-45 + k * 200, 300), t = t6(w) - .15;
-    put(id, 'table', `A table "${title}" rising out of Postgres to stand in the clear, facing us, its rows typing in.`, pgc, { title, cols, rows, w: 188, h: 140, stand: 1, tilt: PITCH }, { rot: FACE, a: 0, y: 120, rel: { role: 'payload', of: 'pg' } });
+    const to = at(500 + k * 195, -185), t = t6(w) - .15;
+    put(id, 'table', `A table "${title}" rising out of Postgres to stand in the clear, facing us, its rows typing in.`, pgc, { title, cols, rows, w: 172, h: 140, stand: 1, tilt: PITCH }, { rot: FACE, a: 0, y: 120, rel: { role: 'payload', of: 'pg' } });
     show(id, t); key(id, 'in', 0, 0); key(id, 'in', t, 0); key(id, 'in', t + .45, 1);
     key(id, 'at.x', t, pgc[0]); key(id, 'at.z', t, pgc[1]); key(id, 'at.x', t + .6, to[0], 'eout'); key(id, 'at.z', t + .6, to[1], 'eout'); key(id, 'at.y', t, 120); key(id, 'at.y', t + .6, 0, 'eout');
     key(id, 'write', 0, 0); key(id, 'write', t + .4, 0); key(id, 'write', t + 1.2, 1, 'linear');
@@ -225,7 +220,7 @@ export function build(X) {
   // pail, rides the track back to the server and on along Postgres's track (comment 31); a photos table rises out of
   // Postgres and the chip becomes its new, lit row
   const UPX = Math.max(22, lp(TRIO[7], 1.05));
-  put('url', 'pill', 'The photo\'s URL, "/p/5.jpg": a large teal chip lying flat; only this goes into Postgres.', BF.c, { text: '/p/5.jpg', px: Math.max(26, UPX), face: 'code', color: P_.teal, ink: '#f7f3ea' }, { a: 0, rot: Math.PI / 2, y: 30, rel: { role: 'payload' } });
+  put('url', 'pill', 'The photo\'s URL, "/p/5.jpg": a large teal chip lying flat; only this goes into Postgres.', BF.c, { text: '/p/5.jpg', px: 11, face: 'code', color: P_.teal, ink: '#f7f3ea' }, { a: 0, rot: Math.PI / 2, y: 30, rel: { role: 'payload' } });
   const S3 = linkPts('t-s3');
   show('url', t7('save') - .3); key('url', 'in', 0, 0); key('url', 'in', t7('save') - .3, 0); key('url', 'in', t7('save') + .1, 1);
   key('url', 'at.y', t7('save') - .3, 30); key('url', 'at.y', t7('save') + .1, 70, 'eout');
@@ -233,7 +228,7 @@ export function build(X) {
   send('url', [S3[0], TPG[0], TPG.at(-1)], t7('url'), .6, { pop: false, keep: true });
   nudge('server', t7('save') + .55);
   put('tb-new', 'table', 'The photos table out of Postgres, standing in the clear, the new URL as its last row, lit.', pgc, { title: 'photos', cols: ['id', 'url'], rows: [['3', '/p/3.jpg'], ['4', '/p/4.jpg']], last: ['5', '/p/5.jpg'], hit: 2, w: 188, h: 150, stand: 1, tilt: PITCH }, { rot: FACE, a: 0, y: 120, rel: { role: 'payload', of: 'pg' } });
-  { const t = t7('inside') - .1, to = at(185, 300); show('tb-new', t); key('tb-new', 'in', 0, 0); key('tb-new', 'in', t, 0); key('tb-new', 'in', t + .45, 1);
+  { const t = t7('inside') - .1, to = at(795, -185); show('tb-new', t); key('tb-new', 'in', 0, 0); key('tb-new', 'in', t, 0); key('tb-new', 'in', t + .45, 1);
     key('tb-new', 'at.x', t, pgc[0]); key('tb-new', 'at.z', t, pgc[1]); key('tb-new', 'at.x', t + .55, to[0], 'eout'); key('tb-new', 'at.z', t + .55, to[1], 'eout'); key('tb-new', 'at.y', t, 120); key('tb-new', 'at.y', t + .55, 0, 'eout');
     key('tb-new', 'add', 0, 0); key('tb-new', 'add', t7('postgres') + .15, 0); key('tb-new', 'add', t7('postgres') + .45, 1, 'eout');
     key('tb-new', 'lit', 0, 0); key('tb-new', 'lit', t7('postgres') + .4, 0); key('tb-new', 'lit', t7('postgres') + .7, 1, 'eout');
@@ -288,11 +283,10 @@ export function build(X) {
   X.beat(t8('until'), ['phone', 'lg8', 'reddit'], 'your link hits Reddit');
   const RD = at(-300, 150), ph = foot('phone').c;
   logo('lg8', 'logo-reddit', 'Reddit · 12k ▲', at(-260, -175), t8('monday') - .1, END + 1, { size: 84 });
-  put('reddit', 'crowd', 'People arriving from Reddit: a stream of small orange-red dots flowing into the phone.', RD, { kind: 'dots', n: 190, rx: 130, rz: 95, seed: 12, color: '#FF4500', to: [+(ph[0] - RD[0]).toFixed(1), +(ph[1] - RD[1]).toFixed(1)] }, { rel: { of: 'phone', role: 'payload', on: 'phone' } });
+  put('reddit', 'crowd', 'People arriving from Reddit: a stream of small orange-red dots flowing into the phone.', RD, { kind: 'dots', n: 190, rx: 130, rz: 95, seed: 12, color: '#FF4500', bend: 90, to: [+(ph[0] - RD[0]).toFixed(1), +(ph[1] - RD[1]).toFixed(1)] }, { rel: { of: 'phone', role: 'payload', on: 'phone' } });
   key('reddit', 'count', 0, 0); ramp('reddit', 'count', t8('morning'), .8, 0, 1, 'eout'); run('reddit', 'stream', t8('morning'), END, .7);
   const RV = view(['phone', 'lg8', 'reddit'], { also: ['server', 'pg', 'bucket', 'bucket-glass'], pad: .05, top: .13, t: END });
-  cam(t8('hits') - .05, [...NINETY.slice(0, 7), Math.round(NINETY[7] * 1.25)], 'eio');
-  hop(t8('hits') - .05, END, iso(station('nightmares'), 0, 0, ENTRY_O), 3.4);
+  clear(['server', 'pg', 'bucket', 'bucket-glass', 'slot1', 'slot2', 'slot3', 'l-pg2', 'l-s32', 't-pg2', 't-s32'], END - .9, { step: .05 });
   void clear; void logos; void pop; void S2;
   settle();
   return 'Launch, re-staged on the creator\'s comments 13–34 and the pilot\'s four reviews: one phone from the opening, slots, the server framed in the middle with its name on its face, the photo request and its result on "back", values written to Postgres before the restart, tables rising out of Postgres, cube and pail as the reference, the URL chip into a new row, each piece lifting on its "one", the ninety percent, Reddit\'s stream into the whole system.';

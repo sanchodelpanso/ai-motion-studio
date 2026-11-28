@@ -40,7 +40,7 @@ function logoAtlas(ids) {
   });
 }
 function build(p) {
-  const rings = Number(p.rings) || 7, inner = Number(p.inner) || 150, ts = Number(p.cap) || 44, gap = 10, turn = p.turn ?? .45, rnd = rng(Number(p.seed) || 11), o = new THREE.Group();
+  const rings = Number(p.rings) || 7, inner = Number(p.inner) || 150, ts = Number(p.cap) || 44, gap = Number(p.gap) || 10, turn = p.turn ?? .45, rnd = rng(Number(p.seed) || 11), o = new THREE.Group();
   const A = atlas(), geo = shared(`tileGeo3|${ts}`, () => sweepGeo(rrectPts(ts, ts, ts * .16, 6), __profile(ts * .3, ts * .077, ts * .036, 4), { edges: false }));
   const holes = new Set((Array.isArray(p.holes) ? p.holes : []).map(h => `${h[0]}|${h[1]}`));
   const exclude = new Set(Array.isArray(p.exclude) ? p.exclude.map(String) : []), logos = (Array.isArray(p.logos) ? p.logos.map(String) : []).filter(id => !exclude.has(id));
