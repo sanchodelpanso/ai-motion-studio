@@ -55,7 +55,9 @@ function noInk(o) { o.userData.noInk = true; return o; }
 function named(o, name) { o.name = name; return o; }
 function group(...kids) { const g = new THREE.Group(); kids.forEach(k => k && g.add(k)); return g; }
 function at(o, x, y, z, ry) { o.position.set(x || 0, y || 0, z || 0); if (ry !== undefined) o.rotation.y = ry; return o; }
-function fadeTo(o, a) { o.traverse(m => { if (!m.isMesh && !m.isSprite) return; for (const mm of Array.isArray(m.material) ? m.material : [m.material]) { if (mm.userData.base === undefined) { mm.userData.base = mm.opacity; mm.userData.clear = mm.transparent; } mm.transparent = a < 1 || mm.userData.clear; mm.opacity = mm.userData.base * a; } }); o.visible = a > .001; }
+// fading changes the material, and mat() hands one material to every mesh of a colour: a fading mesh first takes its own copy
+function __ownMat(mm) { if (mm.userData.faded) return mm; const c = mm.clone(); c.userData = { ...mm.userData, faded: true }; return c; }
+function fadeTo(o, a) { o.traverse(m => { if (!m.isMesh && !m.isSprite) return; if (Array.isArray(m.material)) m.material = m.material.map(__ownMat); else m.material = __ownMat(m.material); for (const mm of Array.isArray(m.material) ? m.material : [m.material]) { if (mm.userData.base === undefined) { mm.userData.base = mm.opacity; mm.userData.clear = mm.transparent; } mm.transparent = a < 1 || mm.userData.clear; mm.opacity = mm.userData.base * a; } }); o.visible = a > .001; }
 const __shared = new Map();
 // (VSM draws what takes shadows into its map as well: a standing print, a line or a glow would throw a shadow. These
 // wear a depth material that writes nothing.)
