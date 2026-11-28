@@ -158,11 +158,17 @@ the first time.
 
 ## Not done yet
 
-- Gemini is refused in the chat while it runs through Antigravity (`agy`). Antigravity does not load the chat's
-  tool server. It answers with its own shell, file-writing and browser tools, with permissions skipped. The first
-  Gemini turn (17 October) wrote its own scripts against `tools/chat/` to read things and change two scenes. It
-  took 7 min 47 s, and nothing stopped it from changing anything else. Antigravity could come back once it can be
-  limited to the chat's tools.
+- Gemini through Antigravity (`agy`) is back in the chat since 28 November, held to the chat's tools. Until then it
+  was refused: Antigravity never loaded the chat's tool server (it reads MCP servers only from
+  `$HOME/.gemini/config/mcp_config.json`, not the settings files the run wrote) and answered with its own shell,
+  file-writing and browser tools, permissions skipped. The first Gemini turn (17 October) wrote its own scripts
+  against `tools/chat/` and changed two scenes. Every Gemini agent run (`agyLockedRun` in `tools/gemini-cli.ts`) now
+  answers as a custom agent with `excludeDefaultComponents: true` and no tools, from a HOME of its own that holds
+  only its server (sign-in linked in from the auth directory's keychain). It reaches the chat's tools through
+  `call_mcp_tool` alone, with their schemas in the prompt. Checked on agy 1.5.19: asked to write a file with
+  permissions skipped, it has no tool to do it; a read-only chat turn answered through `read` with no changes.
+  Gemini's plain text generator (`runGemini`) is not locked yet: its pictures reach the model through agy's file
+  tool.
 - Codex and Ollama answer through the same code paths as the other agent runs, but no chat turn has run on them yet.
 - No streaming of the answer's words: the page shows each step as it happens, and the text when a block is done.
 - Attached files (any kind, at most 6 of 25 MB each, kept in the chat's `files/` folder) are read only: the

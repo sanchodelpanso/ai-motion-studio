@@ -18,7 +18,7 @@ import { tracked } from './provider-health.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { codexBin } from './codex-cli.ts';
 import { GEMINI_DEFAULT_MODEL } from '../src/agents/gemini.ts';
-import { followGeminiThinking, geminiArgs, geminiBin, geminiEnv, isAgyBin, writeGeminiWorkspace, type GeminiLine } from './gemini-cli.ts';
+import { AGY_LOCKED_AGENT, agyLockedRun, followGeminiThinking, geminiArgs, geminiBin, geminiEnv, isAgyBin, writeGeminiWorkspace, type GeminiLine } from './gemini-cli.ts';
 import type { AgentProgress } from '../src/agents/agent-events.ts';
 import type { AgentEvent } from './mcp-agent.ts';
 import { SessionTrace, type TraceTarget } from './agent-trace.ts';
@@ -67,6 +67,13 @@ export const LIVE_BLENDER_MCP: McpServerSpec = {
  * fails here with something to act on instead of silently leaving the model with no tools at all.
  */
 export async function discoverTools(server: McpServerSpec, timeout = 30_000): Promise<string[]> {
+  return (await discoverToolSchemas(server, timeout)).map(t => t.name);
+}
+
+export interface ToolSchema { name: string; description?: string; inputSchema?: unknown }
+
+/** The same, with each tool's description and input schema, for a CLI that does not show them to its model. */
+export async function discoverToolSchemas(server: McpServerSpec, timeout = 30_000): Promise<ToolSchema[]> {
   const { Client } = await import('@modelcontextprotocol/client');
   const { StdioClientTransport } = await import('@modelcontextprotocol/client/stdio');
   const client = new Client({ name: 'cs-motion-preflight', version: '0.1.0' });
@@ -79,7 +86,7 @@ export async function discoverTools(server: McpServerSpec, timeout = 30_000): Pr
   try {
     await Promise.race([client.connect(transport), expire]);
     const { tools } = await Promise.race([client.listTools(), expire]);
-    return tools.map(t => t.name);
+    return tools.map(t => ({ name: t.name, ...(t.description && { description: t.description }), inputSchema: t.inputSchema }));
   } finally {
     await client.close().catch(() => undefined);
   }
@@ -182,7 +189,7 @@ async function drive(bin: string, cwd: string, o: CliAgentOptions, started: numb
           if (delta?.text) { streamedOutput = true; live.phase('answering'); live.append('output', delta.text); }
           if (delta?.partial_json) live.append('logs', delta.partial_json);
           // Antigravity writes its thinking to the conversation's transcript, not the stream.
-          if (event.event === 'init' && event.conversation_id && !follower) follower = followGeminiThinking(event.conversation_id, text => { live.phase('thinking'); live.append('thinking', text); });
+          if (event.event === 'init' && event.conversation_id && !follower) follower = followGeminiThinking(event.conversation_id, text => { live.phase('thinking'); live.append('thinking', text); }, env?.HOME);
           if (event.item?.type === 'reasoning' && event.item.text) { live.phase('thinking'); live.append('thinking', `${event.item.text}\n`); }
           if (event.item && ['agent_message', 'assistant_message'].includes(event.item.type) && event.type === 'item.completed') { streamedOutput = true; live.phase('answering'); live.append('output', `${event.item.text ?? ''}\n`); }
           if (!delta) live.append('logs', `\n[${new Date().toISOString()}]\n${monitorText(event)}\n`);
@@ -435,20 +442,41 @@ export async function runGeminiAgent(o: CliAgentOptions): Promise<CliAgentResult
   const job = process.env.CLAUDE_JOB ?? '';
   assertWithinLimits(job, 'gemini');
   const dir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-agent-'));
-  await writeGeminiWorkspace(dir, { [o.server.name]: { command: o.server.command, args: o.server.args, ...(o.server.env && { env: o.server.env }), includeTools: o.server.tools } });
+  const entry = { command: o.server.command, args: o.server.args, ...(o.server.env && { env: o.server.env }), includeTools: o.server.tools };
   const started = performance.now();
   const calls: CliAgentResult['calls'] = [];
   const pending = new Map<string, string>();
   const prefix = `mcp_${o.server.name}_`;
   const short = (name: string) => name.startsWith(prefix) ? name.slice(prefix.length) : name;
   let text = '', turn = '', chars = 0, reported = 0;
-  const note = `\n\nTOOL NAMES\nThis prompt calls the tools by their short names (${o.server.tools.slice(0, 3).join(', ')}, …). Their full names are ${prefix} and the short name (${prefix}${o.server.tools[0]}): always call them by the full name.`;
 
   try {
     const isAgy = isAgyBin();
+    // Antigravity is held to the server's tools by a locked agent (agyLockedRun), which reaches them through
+    // call_mcp_tool and is not shown their schemas: the prompt carries them. The server is asked for them first,
+    // which also fails early, with a reason, when it cannot start.
+    let note: string, home: string | undefined;
+    if (isAgy) {
+      const allowed = new Set(o.server.tools);
+      const schemas = (await discoverToolSchemas(o.server)).filter(t => allowed.has(t.name));
+      if (!schemas.length) throw new Error(`The "${o.server.name}" tool server offered none of the tools this run needs.`);
+      home = await agyLockedRun(dir, { [o.server.name]: entry });
+      note = `\n\nTOOLS\nYour only tools are those of the MCP server "${o.server.name}". Call each one with call_mcp_tool: ServerName "${o.server.name}", ToolName its name as listed here, Arguments an object matching its input schema. You have no shell, file or web tools.\n\n${schemas.map(t => `- ${t.name}: ${t.description ?? ''}\n  input schema: ${JSON.stringify(t.inputSchema ?? {})}`).join('\n')}`;
+    } else {
+      await writeGeminiWorkspace(dir, { [o.server.name]: entry });
+      note = `\n\nTOOL NAMES\nThis prompt calls the tools by their short names (${o.server.tools.slice(0, 3).join(', ')}, …). Their full names are ${prefix} and the short name (${prefix}${o.server.tools[0]}): always call them by the full name.`;
+    }
     const fullPrompt = `${o.system}${note}\n\n---\n\n${o.prompt}`;
-    return await drive(geminiBin(), dir, o, started, geminiEnv(), (finish, resolve, reject) => ({
-      args: [...geminiArgs(model, undefined, isAgy ? fullPrompt : undefined), ...(isAgy ? [] : ['--allowed-mcp-server-names', o.server.name])],
+    // A call through call_mcp_tool is reported as the tool it names, with that tool's own arguments.
+    const named = (su: NonNullable<GeminiLine['step_update']>) => {
+      const p = su.tool_info?.parameters ?? {};
+      const via = (su.tool_name ?? su.tool_info?.name) === 'call_mcp_tool' && typeof p.ToolName === 'string';
+      return via
+        ? { name: p.ToolName as string, args: (p.Arguments && typeof p.Arguments === 'object' ? p.Arguments : {}) as Record<string, unknown> }
+        : { name: short(su.tool_name ?? su.tool_info?.name ?? ''), args: p };
+    };
+    return await drive(geminiBin(), dir, o, started, geminiEnv({}, home), (finish, resolve, reject) => ({
+      args: [...geminiArgs(model, undefined, isAgy ? fullPrompt : undefined, isAgy ? AGY_LOCKED_AGENT : undefined), ...(isAgy ? [] : ['--allowed-mcp-server-names', o.server.name])],
       stdin: isAgy ? '' : fullPrompt,
       handle(line) {
         let e: GeminiLine;
@@ -464,10 +492,10 @@ export async function runGeminiAgent(o: CliAgentOptions): Promise<CliAgentResult
           if (su.step_type === 'tool' && su.state === 'ACTIVE') {
             if (turn.trim()) { text = turn.trim(); o.onEvent?.({ type: 'text', text }); }
             turn = ''; chars = 0;
-            const name = short(su.tool_name ?? su.tool_info?.name ?? '');
+            const { name, args } = named(su);
             pending.set(su.tool_id ?? String(su.tool_name), name);
             o.onProgress?.({ phase: 'writing', tool: name, chars: 0 });
-            o.onEvent?.({ type: 'tool', name, arguments: su.tool_info?.parameters ?? {}, ...(su.tool_id && { id: su.tool_id }) });
+            o.onEvent?.({ type: 'tool', name, arguments: args, ...(su.tool_id && { id: su.tool_id }) });
           }
           if (su.step_type === 'tool' && su.state === 'DONE') {
             const name = pending.get(su.tool_id ?? String(su.tool_name)) ?? 'tool';

@@ -6,7 +6,7 @@ import { observedChat } from '../src/agents/telemetry.ts';
 // GEMINI_CLI_TRUST_WORKSPACE does for this child only.
 import { execFile, execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
-import { mkdir, mkdtemp, open, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, open, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { GEMINI_DEFAULT_MODEL, toGeminiTurn, type GeminiStatus, type GeminiStreamEvent, type GeminiTurn } from '../src/agents/gemini.ts';
@@ -43,22 +43,23 @@ function ensureKeychain(home: string) {
   } catch { /* the CLI keeps its token in a file instead */ }
 }
 
-export function geminiEnv(extra: Record<string, string> = {}) {
+/** `home` is the CLI's HOME: the auth directory itself, or a locked agent run's own home (agyRunHome). */
+export function geminiEnv(extra: Record<string, string> = {}, home = getAppAuthDir('gemini')) {
   const geminiDir = getAppAuthDir('gemini');
   ensureKeychain(geminiDir);
   const env: Record<string, string | undefined> = {
     ...process.env,
-    HOME: geminiDir,
-    GEMINI_CLI_HOME: geminiDir,
-    AGY_CONFIG_DIR: path.join(geminiDir, '.gemini'),
+    HOME: home,
+    GEMINI_CLI_HOME: home,
+    AGY_CONFIG_DIR: path.join(home, '.gemini'),
     GEMINI_CLI_TRUST_WORKSPACE: 'true',
     GEMINI_CLI_NO_RELAUNCH: 'true',
     ...extra,
   };
   if (process.platform === 'win32') {
-    env.USERPROFILE = geminiDir;
-    env.APPDATA = geminiDir;
-    env.LOCALAPPDATA = geminiDir;
+    env.USERPROFILE = home;
+    env.APPDATA = home;
+    env.LOCALAPPDATA = home;
   }
   // An enclosing Gemini session's own markers must not leak into the child.
   for (const key of Object.keys(env)) if (/^GEMINI_(CLI_(IDE|ACTIVE|AGENT)|SESSION)/.test(key)) delete env[key];
@@ -73,8 +74,8 @@ const POLL_MS = 500;
  * to the conversation's transcript, PLANNER_RESPONSE lines with a `thinking` field. This follows that file from the
  * conversation id the stream starts with. `stop` reads what is left, so the last step's thinking is not lost.
  */
-const transcriptOf = (conversation: string) =>
-  path.join(getAppAuthDir('gemini'), '.gemini', 'antigravity-cli', 'brain', conversation, '.system_generated', 'logs', 'transcript_full.jsonl');
+const transcriptOf = (conversation: string, home = getAppAuthDir('gemini')) =>
+  path.join(home, '.gemini', 'antigravity-cli', 'brain', conversation, '.system_generated', 'logs', 'transcript_full.jsonl');
 
 /**
  * The model's last answer, from the transcript. A reply cut off at the output limit is retried by the CLI itself, and
@@ -95,9 +96,9 @@ export async function lastGeminiAnswer(conversation: string | undefined): Promis
   return answer;
 }
 
-export function followGeminiThinking(conversation: string, onThinking: (text: string) => void) {
+export function followGeminiThinking(conversation: string, onThinking: (text: string) => void, home?: string) {
   if (!CONVERSATION.test(conversation)) return { stop: async () => {} };
-  const file = transcriptOf(conversation);
+  const file = transcriptOf(conversation, home);
   let offset = 0, partial = '', reading: Promise<void> = Promise.resolve();
   const read = () => reading = reading.then(async () => {
     const handle = await open(file, 'r').catch(() => null);
@@ -148,6 +149,43 @@ export async function writeGeminiWorkspace(dir: string, servers: Record<string, 
   }
 }
 
+/** The custom agent a locked Antigravity run answers as (`--agent`). */
+export const AGY_LOCKED_AGENT = 'studio-locked';
+
+/**
+ * Antigravity (agy) ignores the settings files above: it has no tool list, and takes MCP servers only from
+ * $HOME/.gemini/config/mcp_config.json. A locked run gets two things instead, both checked by hand on agy 1.5.19:
+ * - a custom agent in the run directory with `excludeDefaultComponents: true` and no tools, so none of its own
+ *   shell, file, browser or web tools exist for it, even with permissions skipped. What is left is call_mcp_tool,
+ *   list_resources and read_resource (MCP only) and manage_task (tasks it cannot start);
+ * - a HOME of its own (`<dir>/.home`), holding the run's servers alone. The sign-in follows: the keychain (macOS) or
+ *   the token file is linked in from the auth directory. The run's conversation and transcript land there too.
+ * The agent's prompt loses the MCP tool listing with the defaults, so the caller names the tools and their schemas.
+ * Returns the run's HOME.
+ */
+export async function agyLockedRun(dir: string, servers: Record<string, McpEntry>): Promise<string> {
+  const auth = getAppAuthDir('gemini'), home = path.join(dir, '.home');
+  await mkdir(path.join(home, '.gemini', 'config'), { recursive: true });
+  await mkdir(path.join(home, '.gemini', 'antigravity-cli'), { recursive: true });
+  await writeFile(path.join(home, '.gemini', 'config', 'mcp_config.json'), JSON.stringify({
+    mcpServers: Object.fromEntries(Object.entries(servers).map(([name, s]) => [name, { command: s.command, args: s.args, ...(s.env && { env: s.env }) }])),
+  }));
+  const keychains = path.join(auth, 'Library', 'Keychains');
+  if (process.platform === 'darwin' && existsSync(keychains)) {
+    await mkdir(path.join(home, 'Library'), { recursive: true });
+    await symlink(keychains, path.join(home, 'Library', 'Keychains'));
+  }
+  const token = path.join(auth, '.gemini', 'antigravity-cli', 'antigravity-oauth-token');
+  if (existsSync(token)) {
+    const to = path.join(home, '.gemini', 'antigravity-cli', 'antigravity-oauth-token');
+    if (process.platform === 'win32') await copyFile(token, to); else await symlink(token, to);
+  }
+  await mkdir(path.join(dir, '.agents', 'agents'), { recursive: true });
+  await writeFile(path.join(dir, '.agents', 'agents', `${AGY_LOCKED_AGENT}.md`),
+    `---\nname: ${AGY_LOCKED_AGENT}\ndescription: Works through the MCP tools it is given and nothing else.\nexcludeDefaultComponents: true\ntools: []\n---\nYou work only through the MCP tools the prompt names, called with call_mcp_tool.\n`);
+  return home;
+}
+
 function exec(args: string[]) {
   return new Promise<{ stdout: string; stderr: string }>((resolve, reject) => {
     execFile(geminiBin(), args, { timeout: 20_000, env: geminiEnv() }, (error, stdout, stderr) => {
@@ -167,12 +205,14 @@ export async function geminiStatus(): Promise<GeminiStatus> {
   }
 }
 
-export function geminiArgs(model: string, bin = geminiBin(), prompt?: string) {
+/** `agent`: the custom agent an agy run answers as (AGY_LOCKED_AGENT for a locked run). */
+export function geminiArgs(model: string, bin = geminiBin(), prompt?: string, agent?: string) {
   if (model !== GEMINI_DEFAULT_MODEL && !MODEL.test(model)) throw new Error(`Invalid Gemini model "${model}".`);
   const isAgy = isAgyBin(bin);
   if (isAgy) {
     return [
       '-p', prompt ?? 'Respond to the input above.', '--output-format', 'stream-json', '--dangerously-skip-permissions',
+      ...(agent ? ['--agent', agent] : []),
       ...(model === GEMINI_DEFAULT_MODEL ? [] : ['--model', model]),
     ];
   }

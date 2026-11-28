@@ -45,7 +45,6 @@ import { nextReset, scheduledStep } from './chat/schedule.ts';
 import { restoreDecision } from './chat/decisions.ts';
 import { readMeters } from './claude-meters.ts';
 import { hold } from './busy.ts';
-import { isAgyBin } from './gemini-cli.ts';
 import { changeFindings, editPlan, restoreScenes } from './plan-review.ts';
 import { ROOT } from './paths.ts';
 import { readLibraryLook } from './look-library-store.ts';
@@ -72,16 +71,6 @@ function contextOf(v: unknown): PageContext | undefined {
   const page = (['storyboard', 'looks', 'storyboards', 'other'] as const).find(p => p === c.page) ?? 'other';
   const board = id(c.board), scene = id(c.scene), workspace = id(c.workspace);
   return { page, ...(board && { board }), ...(scene && { scene }), ...(typeof c.time === 'number' && Number.isFinite(c.time) && c.time >= 0 && { time: Math.round(c.time * 10) / 10 }), ...(workspace && { workspace }) };
-}
-
-/**
- * An engine the chat can hold to its tools. Gemini here runs through Antigravity, which takes no tool list: it answers
- * with its own shell, file and browser tools, permissions skipped, so the chat's rule (small changes logged, the rest
- * asked first) would not hold.
- */
-function usable(e: ChatEngine): ChatEngine {
-  if (e.engine === 'gemini' && isAgyBin()) throw fail(400, 'Gemini runs through Antigravity here, which ignores the chat\'s tools and uses its own shell instead, so it could change things without asking. Pick Claude or Codex for the chat.');
-  return e;
 }
 
 /** Start the answer as a process of its own; its state shows as soon as it starts. */
@@ -385,7 +374,6 @@ const wake = (scope: string, chat: string) => serial(`wake ${scope}/${chat}`, as
   const c = await readChat(scope, chat);
   if (!c.auto || loopRunning(c)) return;
   if (turnRunning(await liveTurn(scope, chat))) return void setTimeout(() => void wake(scope, chat).catch(() => undefined), 5000);
-  usable(c.engine);
   await startTurn(scope, chat);
 });
 
@@ -441,7 +429,6 @@ async function stepScheduled(scope: string, chat: string): Promise<number> {
 /** A scheduled message into the chat and its answer started; or the answer the usage limit stopped, tried again. */
 async function sendScheduled(scope: string, chat: string, s: ChatScheduled) {
   try {
-    usable((await readChat(scope, chat)).engine);
     if (s.stopped) {
       // Refused at once, the stopped answer left nothing: it is taken out, and the message answered as if new. One cut
       // off halfway stays, and the next answer carries it on.
@@ -607,13 +594,12 @@ export function chatApi(): Plugin {
             const text = String(b.text ?? '').trim(), pictures = Array.isArray(b.images) ? b.images.length : 0, attached = Array.isArray(b.files) ? b.files.length : 0;
             if (!text && !pictures && !attached) throw fail(400, 'Say something.');
             if (text.length > MAX_MESSAGE) throw fail(400, `Keep a message under ${MAX_MESSAGE} characters.`);
-            const given = engineOf(b.engine), engine = given && usable(given), context = contextOf(b.context), at = Date.now();
+            const given = engineOf(b.engine), engine = given, context = contextOf(b.context), at = Date.now();
             let chat: Chat;
             if (b.chat) {
               if (!CHAT_ID.test(b.chat)) throw fail(400, 'Invalid chat.');
               if (turnRunning(await liveTurn(scope, b.chat))) throw fail(409, 'An answer is being written: wait for it, or stop it.');
               if (loopRunning(await readChat(scope, b.chat))) throw fail(409, 'The review loop is working in this chat: stop it first, or write in another chat.');
-              if (!engine) usable((await readChat(scope, b.chat)).engine);
               const images = await savePictures(scope, b.chat, b.images), files = await saveFiles(scope, b.chat, b.files);
               chat = await updateChat(scope, b.chat, c => ({ ...c, updated: at, ...(engine && { engine }), messages: [...c.messages, { id: newId(), role: 'user', at, text, ...(context && { context }), ...(images.length && { images }), ...(files.length && { files }) }] }));
             } else {
@@ -661,11 +647,10 @@ export function chatApi(): Plugin {
               const other = await readChat(scope, c.id).catch(() => null);
               if (loopRunning(other)) throw fail(409, `A review loop is working on this storyboard already ("${other!.title}"): stop it first.`);
             }
-            const engine = usable(engineOf(b.engine) ?? DEFAULT_ENGINE), now = Date.now(), id = newId(), refs = await savePictures(scope, id, b.images);
+            const engine = engineOf(b.engine) ?? DEFAULT_ENGINE, now = Date.now(), id = newId(), refs = await savePictures(scope, id, b.images);
             // the reviewer may run on an engine of its own (a stronger model looking, the chat's fixing)
             const reviewer = b.reviewer === undefined ? undefined : engineOf(b.reviewer);
             if (b.reviewer !== undefined && !reviewer) throw fail(400, 'reviewer is an engine: {engine, model, effort?}.');
-            if (reviewer) usable(reviewer);
             // which of the reviewer's specialists look (the teacher first; left out, all four)
             const specialists = b.specialists === undefined ? undefined : Array.isArray(b.specialists) && b.specialists.length && b.specialists.every((x: unknown) => (SPECIALISTS as readonly unknown[]).includes(x)) ? SPECIALISTS.filter(x => (b.specialists as unknown[]).includes(x)) : null;
             if (specialists === null) throw fail(400, `specialists is a list of ${SPECIALISTS.join(', ')}.`);
@@ -687,14 +672,13 @@ export function chatApi(): Plugin {
             if (at === null) throw fail(400, reset ? 'When Claude\'s usage limit resets is not known yet (no Claude call has read it since it last reset): pick a time.' : 'Say when: at, in ms.');
             if (at < now - 60_000) throw fail(400, 'That time has passed.');
             if (at > now + MAX_SCHEDULE_MS) throw fail(400, 'A message can be scheduled at most a week ahead.');
-            const given = engineOf(b.engine), engine = given && usable(given), context = contextOf(b.context);
+            const given = engineOf(b.engine), engine = given, context = contextOf(b.context);
             let chat: Chat;
             if (b.chat) {
               if (!CHAT_ID.test(b.chat)) throw fail(400, 'Invalid chat.');
               chat = (engine || b.auto !== undefined)
                 ? await updateChat(scope, b.chat, c => ({ ...c, ...(engine && { engine }), ...(b.auto !== undefined && { auto: !!b.auto }) }))
                 : await readChat(scope, b.chat);
-              usable(chat.engine);
             } else {
               chat = { id: newId(), scope, title: text ? titleOf(text) : 'Scheduled', at: now, updated: now, engine: engine ?? DEFAULT_ENGINE, messages: [], approvals: [], changes: [], cost: 0, ...(b.auto === true && { auto: true }) };
               await writeChat(chat);
@@ -738,7 +722,6 @@ export function chatApi(): Plugin {
           if (action === 'engine') {
             const engine = engineOf(b.engine);
             if (!engine) throw fail(400, 'An engine is {engine, model, effort?}.');
-            usable(engine);
             return replyChat(res, await updateChat(scope, id, c => ({ ...c, engine })));
           }
           if (action === 'rename') {
