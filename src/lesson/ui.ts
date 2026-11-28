@@ -415,7 +415,9 @@ export class UI {
     Object.assign(this.stage.style, { width: `${W}px`, height: `${H}px` });
     Object.assign(this.view.style, { left: '0px', top: '0px', width: `${W}px`, height: `${H}px` });
     Object.assign(this.pinSvg.style, { width: `${W}px`, height: `${H}px` });
-    (this.host.host as HTMLElement).style.aspectRatio = '';
+    // (the host keeps the lesson's own shape for a place that gives it only a width, as the studio's Lesson tab and the
+    // review page do; a page that gives it a height as well, the exported window, shapes it, and the ratio gives way. Cleared,
+    // the :host rule's 960 × 600 took over and the card came out taller than the place made for it)
     // (not 'fill': that is a slider's bar, whose rule put the whole card 19 px down)
     this.stage.classList.add('fills'); this.stage.classList.toggle('narrow', narrow);
   }
