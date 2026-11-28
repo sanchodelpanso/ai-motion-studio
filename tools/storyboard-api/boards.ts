@@ -15,6 +15,7 @@ import { takeRenderStatus } from '../blender-shot-render.ts';
 import { variantsJobStatus } from '../look-variants-job.ts';
 import { runningShotJob } from '../shot-job.ts';
 import { listStoryboards, readStoryboard, updateStoryboard } from '../storyboard-store.ts';
+import { createSeries, deleteSeries, leaveSeries, listSeries, patchSeries, type SeriesPatch } from '../series-store.ts';
 import { previewOf, thumbnailPreview } from '../../src/storyboard/board-preview.ts';
 import { motionPreview } from '../motion/store.ts';
 import { fail, readBody, reply, type Routes } from '../http.ts';
@@ -67,9 +68,23 @@ export async function boardBusy(name: string): Promise<string | undefined> {
  *                                        {themes: {<chapter id>: {brief, colours: [{hex, means}]} | null}} sets or
  *                                        removes a chapter's theme, which every run drawing its scenes is given
  *   DELETE /api/storyboards/<name>       delete it and everything made for it (not while anything runs on it)
+ *   GET    /api/storyboards-series        every series (tools/series-store.ts): {id, title, boards: [names in order], plan?}
+ *   POST   /api/storyboards-series        {title, boards?, plan?} a new series; boards named leave any other series
+ *   PATCH  /api/storyboards-series/<id>   {title?, boards?, plan?} boards replaces the list and its order
+ *   DELETE /api/storyboards-series/<id>   the series goes, its storyboards stay
  */
 export const boardRoutes: Routes = async (req, res, url, query) => {
   if (url === '/api/storyboards' && req.method === 'GET') return reply(res, 200, await listStoryboards());
+  if (url === '/api/storyboards-series') {
+    if (req.method === 'GET') return reply(res, 200, await listSeries());
+    if (req.method === 'POST') return reply(res, 200, await createSeries(JSON.parse(await readBody(req))));
+  }
+  const series = /^\/api\/storyboards-series\/([^/]+)$/.exec(url);
+  if (series) {
+    const id = decodeURIComponent(series[1]);
+    if (req.method === 'PATCH') return reply(res, 200, await patchSeries(id, JSON.parse(await readBody(req)) as SeriesPatch));
+    if (req.method === 'DELETE') { await deleteSeries(id); return reply(res, 200, { deleted: id }); }
+  }
   const preview = /^\/api\/storyboards\/([^/]+)\/preview$/.exec(url);
   if (preview && req.method === 'GET') {
     const doc = await readStoryboard(decodeURIComponent(preview[1]));
@@ -83,7 +98,9 @@ export const boardRoutes: Routes = async (req, res, url, query) => {
     if (req.method === 'DELETE') {
       const busy = await boardBusy(name);
       if (busy) return reply(res, 409, { error: `${busy}. Stop that first, then delete it.` });
-      return reply(res, 200, { removed: await removeStoryboard(name) });
+      const removed = await removeStoryboard(name);
+      await leaveSeries(name);
+      return reply(res, 200, { removed });
     }
     if (req.method === 'PUT') {
       const { doc, errors } = checkStoryboard(upgradeStoryboard(JSON.parse(await readBody(req))));

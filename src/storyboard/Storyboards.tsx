@@ -1,14 +1,14 @@
 // The storyboards page: every storyboard as a card with a picture of it, the ones opened lately first, so the creator
 // gets back to where they were in one click. Making, importing and deleting storyboards happen here; a board opens
-// on the tab it was last on.
+// on the tab it was last on. Series (tools/series-store.ts) group boards into their own sections, in series order.
 import TitleEditor from './TitleEditor.tsx';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Ellipsis } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { Ellipsis, FolderPlus } from 'lucide-react';
 import { lang, tr, trn } from '../i18n/index.ts';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { motionScene } from '../mg/playback.ts';
 import type { AnimaticScene } from './animatic.ts';
-import { boardApi, type StoryboardSummary } from './api.ts';
+import { boardApi, type Series, type StoryboardSummary } from './api.ts';
 import { loadAssetImages } from './asset-images.ts';
 import { show3d } from './features.ts';
 import { WORKSPACES } from './Navigation.tsx';
@@ -16,7 +16,7 @@ import { useBoardJob } from './NewStoryboard.tsx';
 import { forgetBoard, recentBoards } from './recent.ts';
 import { SKETCH_FONTS } from './sketches/index.ts';
 import { compileThumbnail } from './thumbnail.ts';
-import { checkStoryboard, frameSize, type StoryboardDoc } from './types.ts';
+import { MAX_BOARD_TITLE, checkStoryboard, frameSize, type StoryboardDoc } from './types.ts';
 import { readUI } from './ui-state.tsx';
 import { upgradeStoryboard } from './upgrade.ts';
 
@@ -101,10 +101,23 @@ function Preview({ board }: { board: StoryboardSummary }) {
 /** The tab a board opens on: the one it was left on, on this computer. */
 const lastTab = (name: string) => WORKSPACES.find(w => w.id === readUI<string>(name, 'workspace', ''))?.label;
 
-function BoardCard({ board, opened, onDelete, onRename }: { board: StoryboardSummary; opened?: number; onDelete(): void; onRename(title: string): Promise<unknown> }) {
+/** Where a card sits in its series, and how to move it there; `place` is its number, from 1. */
+interface InSeries { place: number; count: number; move(by: -1 | 1): void; leave(): void }
+
+function BoardCard({ board, opened, onDelete, onRename, onSeries, inSeries, seriesTitle }: {
+  board: StoryboardSummary; opened?: number; onDelete(): void; onRename(title: string): Promise<unknown>;
+  /** Opens the series picker for this board. */
+  onSeries(): void;
+  /** Set on a card shown in its series' section. */
+  inSeries?: InSeries;
+  /** The series it belongs to, said on cards shown outside that section (Recent, search results). */
+  seriesTitle?: string;
+}) {
   const [renaming, setRenaming] = useState(false);
   const tab = opened ? lastTab(board.name) : undefined;
+  const close = (e: MouseEvent) => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; };
   const meta = [
+    inSeries ? `${inSeries.place}/${inSeries.count}` : '',
     trn(board.scenes, '{n} scene', '{n} scenes'),
     board.duration ? length(board.duration) : '',
     opened ? tr('opened {when}', { when: ago(opened) }) : board.updated ? tr('edited {when}', { when: ago(board.updated) }) : '',
@@ -116,6 +129,7 @@ function BoardCard({ board, opened, onDelete, onRename }: { board: StoryboardSum
       <span className="board-card-text">
         {renaming ? <TitleEditor value={board.title} onSave={onRename} onDone={() => setRenaming(false)} /> : <strong>{board.title}</strong>}
         {board.kicker && <span className="board-card-kicker">{board.kicker}</span>}
+        {seriesTitle && !inSeries && <span className="board-card-series">{seriesTitle}</span>}
         <span className="board-card-meta">{meta}</span>
         {tab && <span className="board-card-tab">{tr('Opens in')} {tab}</span>}
         {board.error && <span className="error">{board.error}</span>}
@@ -131,11 +145,82 @@ function BoardCard({ board, opened, onDelete, onRename }: { board: StoryboardSum
       <div className="board-actions-menu">
         <a className="btn" href={boardUrl(board.name)}>{tr('Open')}</a>
         <a className="btn" href={boardUrl(board.name)} target="_blank" rel="noreferrer">{tr('Open in a new tab')}</a>
-        <button type="button" className="btn" onClick={e => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; setRenaming(true); }}>{tr('Rename…')}</button>
-        <button type="button" className="btn danger" onClick={e => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; onDelete(); }}>{tr('Delete storyboard…')}</button>
+        <button type="button" className="btn" onClick={e => { close(e); setRenaming(true); }}>{tr('Rename…')}</button>
+        <button type="button" className="btn" onClick={e => { close(e); onSeries(); }} title={tr('Put it in a series, move it to another, or take it out')}>{tr('Series…')}</button>
+        {inSeries && <>
+          <button type="button" className="btn" disabled={inSeries.place === 1} onClick={e => { close(e); inSeries.move(-1); }}>{tr('Move earlier')}</button>
+          <button type="button" className="btn" disabled={inSeries.place === inSeries.count} onClick={e => { close(e); inSeries.move(1); }}>{tr('Move later')}</button>
+          <button type="button" className="btn" onClick={e => { close(e); inSeries.leave(); }}>{tr('Take out of the series')}</button>
+        </>}
+        <button type="button" className="btn danger" onClick={e => { close(e); onDelete(); }}>{tr('Delete storyboard…')}</button>
       </div>
     </details>
   </li>;
+}
+
+/** What the series dialog is open for: a new series, renaming one, or choosing a board's series. */
+type SeriesAsk = { mode: 'new' } | { mode: 'rename'; series: Series } | { mode: 'pick'; board: StoryboardSummary };
+
+function SeriesDialog({ ask, series, onClose, onDone }: { ask: SeriesAsk; series: Series[]; onClose(): void; onDone(): Promise<unknown> }) {
+  const current = ask.mode === 'pick' ? series.find(s => s.boards.includes(ask.board.name))?.id ?? '' : '';
+  /** pick: the series chosen ('' none, 'new' a new one by the title typed). */
+  const [choice, setChoice] = useState<string>(ask.mode === 'pick' ? current || (series.length ? '' : 'new') : 'new');
+  const [title, setTitle] = useState(ask.mode === 'rename' ? ask.series.title : '');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const naming = ask.mode !== 'pick' || choice === 'new';
+  const ready = !busy && (naming ? !!title.trim() : ask.mode === 'pick' && choice !== current);
+  const save = async () => {
+    if (!ready) return;
+    setBusy(true); setError('');
+    try {
+      if (ask.mode === 'new') await boardApi.newSeries(title.trim());
+      else if (ask.mode === 'rename') await boardApi.patchSeries(ask.series.id, { title: title.trim() });
+      else if (choice === 'new') await boardApi.newSeries(title.trim(), [ask.board.name]);
+      else if (choice) { const to = series.find(s => s.id === choice)!; await boardApi.patchSeries(to.id, { boards: [...to.boards, ask.board.name] }); }
+      else { const from = series.find(s => s.id === current)!; await boardApi.patchSeries(from.id, { boards: from.boards.filter(b => b !== ask.board.name) }); }
+      await onDone();
+      onClose();
+    } catch (e) { setError((e as Error).message); setBusy(false); }
+  };
+  const heading = ask.mode === 'new' ? tr('New series') : ask.mode === 'rename' ? tr('Rename series') : tr('Series for “{title}”', { title: ask.board.title });
+  return <div className="modal-backdrop" onPointerDown={e => { if (e.target === e.currentTarget && !busy) onClose(); }}>
+    <form className="modal series-dialog" role="dialog" aria-label={heading} onSubmit={e => { e.preventDefault(); void save(); }}
+      onKeyDown={e => { if (e.key === 'Escape' && !busy) onClose(); }}>
+      <header><h2>{heading}</h2></header>
+      {ask.mode === 'pick' && <div className="series-choices" role="radiogroup" aria-label={tr('Series')}>
+        <label className="check"><input type="radio" name="series" checked={choice === ''} disabled={busy} onChange={() => setChoice('')} />{tr('Not in a series')}</label>
+        {series.map(s => <label key={s.id} className="check"><input type="radio" name="series" checked={choice === s.id} disabled={busy} onChange={() => setChoice(s.id)} />
+          {s.title}<span className="series-choice-n">{trn(s.boards.length, '{n} storyboard', '{n} storyboards')}</span></label>)}
+        <label className="check"><input type="radio" name="series" checked={choice === 'new'} disabled={busy} onChange={() => setChoice('new')} />{tr('A new series…')}</label>
+      </div>}
+      {naming && <label>{tr('Title')}<input autoFocus value={title} maxLength={MAX_BOARD_TITLE} placeholder={tr('e.g. Statistics for Finance')} disabled={busy}
+        onFocus={e => e.currentTarget.select()} onChange={e => setTitle(e.target.value)} /></label>}
+      {ask.mode === 'new' && <small>{tr('A series groups storyboards on this page, in their order. Add storyboards to it from each card\'s menu, with Series….')}</small>}
+      {error && <p className="error" role="alert">{error}</p>}
+      <footer><span />
+        <span><button type="button" className="quiet" disabled={busy} onClick={onClose}>{tr('Cancel')}</button>{' '}
+          <button type="submit" className="go" disabled={!ready}>{busy ? tr('Saving…') : ask.mode === 'new' || choice === 'new' ? tr('Make the series') : tr('Save')}</button></span>
+      </footer>
+    </form>
+  </div>;
+}
+
+/** A series' heading row: its title, how many boards and how long they run together, and its menu. */
+function SeriesHead({ series, boards, onRename, onDelete }: { series: Series; boards: StoryboardSummary[]; onRename(): void; onDelete(): void }) {
+  const total = boards.reduce((t, b) => t + (b.duration ?? 0), 0);
+  const close = (e: MouseEvent) => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; };
+  return <div className="series-head">
+    <h2 id={`series-${series.id}`}>{series.title} · {series.boards.length}{total ? ` · ${length(total)}` : ''}</h2>
+    {series.plan && <span className="series-plan" title={tr('Where the series\' plan is written')}>{series.plan}</span>}
+    <details className="dropdown board-card-menu series-menu">
+      <summary aria-label={`${tr('Actions for')} ${series.title}`} title={tr('More')}><Ellipsis /></summary>
+      <div className="board-actions-menu">
+        <button type="button" className="btn" onClick={e => { close(e); onRename(); }}>{tr('Rename…')}</button>
+        <button type="button" className="btn danger" onClick={e => { close(e); onDelete(); }}>{tr('Delete series…')}</button>
+      </div>
+    </details>
+  </div>;
 }
 
 /** Deleting takes what was made for the storyboard with it (tools/storyboard-delete.ts), so the question says what that is. */
@@ -150,7 +235,12 @@ export default function StoryboardsPage() {
   const setKind = (k: Kind) => { setKindState(k); try { localStorage.setItem(KIND_KEY, k); } catch { /* not kept */ } };
   const [error, setError] = useState('');
   const file = useRef<HTMLInputElement>(null);
-  const load = useCallback(() => boardApi.list().then(setBoards, e => setError((e as Error).message)), []);
+  const [series, setSeries] = useState<Series[]>([]);
+  const [seriesAsk, setSeriesAsk] = useState<SeriesAsk | null>(null);
+  const load = useCallback(() => Promise.all([
+    boardApi.list().then(setBoards, e => setError((e as Error).message)),
+    boardApi.series().then(setSeries, e => setError((e as Error).message)),
+  ]), []);
   useEffect(() => { load(); }, [load]);
   // A storyboard being written from a prompt joins the list when it is saved.
   useBoardJob(useCallback(() => { load(); }, [load]));
@@ -165,11 +255,38 @@ export default function StoryboardsPage() {
     const by = new Map((boards ?? []).filter(ofKind).map(b => [b.name, b]));
     return recentBoards().flatMap(o => by.has(o.name) ? [{ board: by.get(o.name)!, at: o.at }] : []).slice(0, RECENT);
   }, [boards, ofKind]);
+  /** Each board's series. */
+  const seriesOf = useMemo(() => new Map(series.flatMap(s => s.boards.map(b => [b, s] as const))), [series]);
+  // Searching lists every match together; otherwise boards in a series show in its section, not here.
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return [...(boards ?? [])].filter(b => ofKind(b) && (!q || `${b.title} ${b.kicker ?? ''}`.toLowerCase().includes(q)))
+    return [...(boards ?? [])].filter(b => ofKind(b) && (q ? `${b.title} ${b.kicker ?? ''} ${seriesOf.get(b.name)?.title ?? ''}`.toLowerCase().includes(q) : !seriesOf.has(b.name)))
       .sort((a, b) => (b.updated ?? 0) - (a.updated ?? 0) || a.title.localeCompare(b.title));
-  }, [boards, query, ofKind]);
+  }, [boards, query, ofKind, seriesOf]);
+  /** The series sections: each with its boards of the kind shown, in series order. An empty series shows under All only. */
+  const groups = useMemo(() => {
+    const by = new Map((boards ?? []).map(b => [b.name, b]));
+    return series.map(s => ({ series: s, boards: s.boards.flatMap(n => by.get(n) ?? []).filter(ofKind) }))
+      .filter(g => g.boards.length || kind === 'all');
+  }, [boards, series, ofKind, kind]);
+  const moveIn = async (s: Series, name: string, by: -1 | 1) => {
+    const list = [...s.boards], at = list.indexOf(name), to = at + by;
+    if (at < 0 || to < 0 || to >= list.length) return;
+    [list[at], list[to]] = [list[to], list[at]];
+    setError('');
+    try { await boardApi.patchSeries(s.id, { boards: list }); await load(); } catch (e) { setError((e as Error).message); }
+  };
+  const leave = async (s: Series, name: string) => {
+    setError('');
+    try { await boardApi.patchSeries(s.id, { boards: s.boards.filter(b => b !== name) }); await load(); } catch (e) { setError((e as Error).message); }
+  };
+  const removeSeries = async (s: Series) => {
+    if (!confirm(tr('Delete the series “{title}”? Its storyboards stay, outside any series.', { title: s.title }))) return;
+    setError('');
+    try { await boardApi.removeSeries(s.id); await load(); } catch (e) { setError((e as Error).message); }
+  };
+  const card = (b: StoryboardSummary, extra: { opened?: number; inSeries?: InSeries } = {}) =>
+    <BoardCard key={b.name} board={b} {...extra} seriesTitle={seriesOf.get(b.name)?.title} onDelete={() => remove(b)} onRename={title => rename(b, title)} onSeries={() => setSeriesAsk({ mode: 'pick', board: b })} />;
 
   const rename = async (b: StoryboardSummary, title: string) => { await boardApi.patch(b.name, { title }); await load(); };
   const remove = async (b: StoryboardSummary) => {
@@ -240,6 +357,7 @@ export default function StoryboardsPage() {
         {!!boards?.length && <input type="search" className="boards-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={tr('Search storyboards')} aria-label={tr('Search storyboards')} />}
         <div className="spacer" />
         <button type="button" className="quiet" disabled={importing} onClick={() => file.current?.click()} title={tr('A storyboard JSON file, or a project file made with Export project')}>{importing ? tr('Importing…') : tr('Import storyboard…')}</button>
+        <button type="button" className="quiet icon-btn boards-new-series" disabled={!boards} onClick={() => setSeriesAsk({ mode: 'new' })} aria-label={tr('New series')} title={tr('New series: storyboards shown together in their order, such as a playlist or a course')}><FolderPlus /></button>
         <button type="button" className="quiet" onClick={() => setLessonTitle('')} title={tr('An interactive lesson: steps a learner works through on a 3D stage, played in the browser')}>{tr('New lesson')}</button>
         <a className="go" href="/new-storyboard.html" title={tr('Write a new storyboard from a description of the video')}>{tr('New storyboard')}</a>
       </div>
@@ -255,6 +373,7 @@ export default function StoryboardsPage() {
           </footer>
         </form>
       </div>}
+      {seriesAsk && <SeriesDialog ask={seriesAsk} series={series} onClose={() => setSeriesAsk(null)} onDone={load} />}
       <input ref={file} type="file" accept="application/json,.json,application/zip,.zip" hidden onChange={e => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} />
       {error && <p className="error" role="alert">{error}</p>}
       {!boards ? (error ? null : <p className="hint">{tr('Loading…')}</p>)
@@ -266,11 +385,17 @@ export default function StoryboardsPage() {
         : <>
           {!query && !!recent.length && <section className="boards-section" aria-labelledby="recent-h">
             <h2 id="recent-h">{tr('Recent')}</h2>
-            <ul className="boards-grid recent">{recent.map(r => <BoardCard key={r.board.name} board={r.board} opened={r.at} onDelete={() => remove(r.board)} onRename={title => rename(r.board, title)} />)}</ul>
+            <ul className="boards-grid recent">{recent.map(r => card(r.board, { opened: r.at }))}</ul>
           </section>}
+          {!query && groups.map(g => <section key={g.series.id} className="boards-section series-section" aria-labelledby={`series-${g.series.id}`}>
+            <SeriesHead series={g.series} boards={g.boards} onRename={() => setSeriesAsk({ mode: 'rename', series: g.series })} onDelete={() => removeSeries(g.series)} />
+            {g.boards.length ? <ul className="boards-grid">{g.boards.map(b => card(b, { inSeries: { place: g.series.boards.indexOf(b.name) + 1, count: g.series.boards.length, move: by => moveIn(g.series, b.name, by), leave: () => leave(g.series, b.name) } }))}</ul>
+              : <p className="hint">{tr('No storyboard in it yet: choose Series… in a storyboard\'s menu to add it.')}</p>}
+          </section>)}
           <section className="boards-section" aria-labelledby="all-h">
-            <h2 id="all-h">{query ? tr('Found {n}', { n: shown.length }) : `${kind === 'video' ? tr('Videos') : kind === 'interactive' ? tr('Interactive') : tr('All storyboards')} · ${counts[kind]}`}</h2>
-            {shown.length ? <ul className="boards-grid">{shown.map(b => <BoardCard key={b.name} board={b} onDelete={() => remove(b)} onRename={title => rename(b, title)} />)}</ul>
+            <h2 id="all-h">{query ? tr('Found {n}', { n: shown.length }) : `${groups.length ? tr('Not in a series') : kind === 'video' ? tr('Videos') : kind === 'interactive' ? tr('Interactive') : tr('All storyboards')} · ${groups.length ? shown.length : counts[kind]}`}</h2>
+            {shown.length ? <ul className="boards-grid">{shown.map(b => card(b))}</ul>
+              : groups.length && !query ? <p className="hint">{tr('Every storyboard is in a series.')}</p>
               : query ? <p className="hint">{tr('No storyboard matches “{query}”.', { query: query.trim() })} <button type="button" className="link" onClick={() => setQuery('')}>{tr('Clear search')}</button></p>
               : <p className="hint">{kind === 'interactive' ? tr('No interactive storyboard yet: New lesson makes one.') : tr('No video storyboard yet.')}</p>}
           </section>

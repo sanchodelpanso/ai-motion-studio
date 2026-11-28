@@ -28,8 +28,9 @@ export type { PresentationAttachment, PresentationSlide };
 export type ShotEngine = import('../agents/engines.ts').EngineId;
 
 import type { StoryboardSummary } from '../../tools/storyboard-store.ts';
+import type { Series, SeriesPatch } from '../../tools/series-store.ts';
 import { apiFetch, serverError } from '../api-fetch.ts';
-export type { StoryboardSummary };
+export type { Series, SeriesPatch, StoryboardSummary };
 
 /** Fractions of a scene at which its blocking frames are drawn for the agent. */
 export const BLOCKING_AT = [0.1, 0.38, 0.66, 0.94];
@@ -162,6 +163,11 @@ export interface ProjectExists { exists: true; board: string; title: string; upl
 
 export const boardApi = {
   list: () => apiFetch('/api/storyboards').then(r => json<StoryboardSummary[]>(r)),
+  /** Series group boards on the storyboards page (tools/series-store.ts); a board is in one at most. */
+  series: () => apiFetch('/api/storyboards-series').then(r => json<Series[]>(r)),
+  newSeries: (title: string, boards: string[] = []) => apiFetch('/api/storyboards-series', send('POST', { title, boards })).then(r => json<Series>(r)),
+  patchSeries: (id: string, patch: SeriesPatch) => apiFetch(`/api/storyboards-series/${encodeURIComponent(id)}`, send('PATCH', patch)).then(r => json<Series>(r)),
+  removeSeries: (id: string) => apiFetch(`/api/storyboards-series/${encodeURIComponent(id)}`, { method: 'DELETE' }).then(r => json<{ deleted: string }>(r)),
   /** The still its card shows (board-preview.ts), or null. */
   preview: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/preview`).then(r => json<BoardPreview | null>(r)),
   read: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}`).then(r => json<StoryboardDoc>(r)),
