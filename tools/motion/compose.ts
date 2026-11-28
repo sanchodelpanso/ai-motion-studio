@@ -174,6 +174,15 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
         line: `${named(ctx, n.id)} is ${pc(1 - showing)} hidden${Object.keys(n.by).length > 1 ? `, ${pc(share)} of it` : ''} behind ${named(ctx, c)}, ${boxPct(n.box, ctx.frame)}: move it clear, or take it out if this beat does not need it.${inFocus(n.id) ? ' The voice is on it.' : ''}` });
     }
   }
+  // collision: a piece lying on a field (a cap in the roadmap's ring) spilling over the field's own pieces
+  for (const n of own.nodes) {
+    if (!field(n)) continue;
+    for (const [c, k] of Object.entries(n.by)) {
+      const cn = byId.get(c); if (!cn || rel(c)?.on !== n.id || cn.inFrame < 12) continue;
+      const share = k / cn.inFrame; if (share < .04) continue;
+      add({ key: `collide|${c}|${n.id}`, kind: 'hidden', level: 'hard', spec: 'staging', nodes: [c, n.id], line: `${named(ctx, c)} collides with ${named(ctx, n.id)}: ${pc(share)} of it lies over the field's own pieces, ${boxPct(cn.box, ctx.frame)}. Keep it inside its own place (size, height, turn).` });
+    }
+  }
   // words hidden or partly covered
   for (const w of f.covered ?? []) {
     const cn = byId.get(w.cover), rc = rel(w.cover), rw = rel(w.by);
@@ -187,9 +196,11 @@ function frameFindings(f: MeasuredFrame, ctx: ComposeCtx): Omit<Finding, 'scene'
     const rn = rel(n.id);
     if (isHeld(n, rn)) continue;
     const inside = n.inFrame / n.full;
-    if (f.settled && !field(n) && !rn?.bleed && inside < L.cutShare && inside > L.cutMin) {
+    // active: in focus, or changing in this frame (lifting, lighting, turning): never cut, even mid-move or when it may bleed
+    const active = inFocus(n.id) || (n.move ?? 0) > 0;
+    if ((f.settled || active) && !field(n) && (!rn?.bleed || active) && inside < L.cutShare && inside > L.cutMin) {
       const b = n.box, side = b[0] < 0 ? 'left' : b[0] + b[2] > FW ? 'right' : b[1] < 0 ? 'top' : 'bottom';
-      add({ key: `cut|${n.id}`, kind: 'cut', level: 'hard', spec: 'staging', nodes: [n.id], line: `${named(ctx, n.id)} is cut by the frame's ${side} edge: ${pc(1 - inside)} of it is outside.${inFocus(n.id) ? ' The voice is on it.' : ''}` });
+      add({ key: `cut|${n.id}`, kind: 'cut', level: 'hard', spec: 'staging', nodes: [n.id], line: `${named(ctx, n.id)} is cut by the frame's ${side} edge: ${pc(1 - inside)} of it is outside.${inFocus(n.id) ? ' The voice is on it.' : active ? ' It is animating.' : ''}` });
     } else if (f.settled && !field(n) && !rn?.bleed && inside >= L.cutShare && n.seenBox) {
       const s = n.seenBox, g = [s[0], s[1], FW - s[0] - s[2], FH - s[1] - s[3]], k = g.findIndex(v => v < FW * L.edgeGap);
       if (k >= 0) add({ key: `edge|${n.id}`, kind: 'edge', level: 'hard', spec: 'staging', nodes: [n.id], line: `${named(ctx, n.id)} is pressed against the frame's ${['left', 'top', 'right', 'bottom'][k]} edge (${Math.round(Math.max(0, g[k]))} px).` });

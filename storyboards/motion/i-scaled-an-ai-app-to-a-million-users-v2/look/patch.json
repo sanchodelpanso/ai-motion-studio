@@ -27,5 +27,6 @@
   "screen": "#f6f3ea",
   "screenDark": "#34393b",
   "photoSky": "#a9c2c4"
- }
+ },
+ "tune": {"edgeBlur":0.85}
 }

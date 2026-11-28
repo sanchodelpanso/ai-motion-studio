@@ -41,7 +41,7 @@ function logoAtlas(ids) {
 }
 function build(p) {
   const rings = Number(p.rings) || 7, inner = Number(p.inner) || 150, ts = Number(p.cap) || 44, gap = Number(p.gap) || 10, turn = p.turn ?? .45, rnd = rng(Number(p.seed) || 11), o = new THREE.Group();
-  const A = atlas(), geo = shared(`tileGeo3|${ts}`, () => sweepGeo(rrectPts(ts, ts, ts * .16, 6), __profile(ts * .3, ts * .077, ts * .036, 4), { edges: false }));
+  const A = atlas(), geo = shared(`tileGeo3|${ts}`, () => sweepGeo(rrectPts(ts, ts, ts * .16, 6), __profile(ts * .2, ts * .07, ts * .036, 4), { edges: false }));
   const holes = new Set((Array.isArray(p.holes) ? p.holes : []).map(h => `${h[0]}|${h[1]}`));
   const exclude = new Set(Array.isArray(p.exclude) ? p.exclude.map(String) : []), logos = (Array.isArray(p.logos) ? p.logos.map(String) : []).filter(id => !exclude.has(id));
   const LA = logos.length ? logoAtlas(logos) : null;
@@ -73,7 +73,7 @@ function build(p) {
       ringPick.push(lg);
       const ic = Math.floor(rnd() * A.cols), tint = rnd() < .14 ? 1 : rnd() < .1 ? 2 : 0;
       sect[Math.min(SECTORS - 1, Math.floor(a / (Math.PI * 2) * SECTORS))].caps.push({ x, z, ry, ic, tint, lg });
-      if (r < 2 && rnd() < .8) lines.push({ x, z, a, coral: rnd() < .3 });
+      if ((r === 0 || (r === 1 && i % 2 === 0)) && rnd() < .9) lines.push({ x, z, a, coral: rnd() < .3 });
     }
     picked.push(ringPick);
     sect.forEach((sc, si) => {
@@ -85,7 +85,7 @@ function build(p) {
       const ip = [], iu = [], ii = [], lp = [], lu = [], li = [], segs = [], hs = ts * .38;
       sc.caps.forEach((c, j) => {
         Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), c.ry); M.compose(new THREE.Vector3(c.x - mx, 0, c.z - mz), Q, S1); im.setMatrixAt(j, M);
-        const cs = Math.cos(c.ry), sn = Math.sin(c.ry), top = ts * .3 + .2;
+        const cs = Math.cos(c.ry), sn = Math.sin(c.ry), top = ts * .2 + .2;
         const quad = (pos, uv, idx, u0, v0, du, dv) => { const base = pos.length / 3; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const lx = u * hs, lz = v * hs; pos.push(c.x - mx + lx * cs + lz * sn, top, c.z - mz - lx * sn + lz * cs); uv.push(u0 + (u + 1) / 2 * du, 1 - (v0 + (v + 1) / 2 * dv)); } idx.push(base, base + 2, base + 1, base, base + 3, base + 2); };
         if (c.lg >= 0) quad(lp, lu, li, (c.lg % LA.C) / LA.C, Math.floor(c.lg / LA.C) / LA.R, 1 / LA.C, 1 / LA.R);
         else quad(ip, iu, ii, c.ic / A.cols, c.tint / 3, 1 / A.cols, 1 / 3);
@@ -96,7 +96,7 @@ function build(p) {
       const prints = (pos, uv, idx, tex) => { if (!idx.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .9, metalness: 0, envMapIntensity: .3, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false })); m.userData.flat = true; m.userData.noInk = true; m.renderOrder = 1; grp.add(m); return m; };
       // (a cap with a logo shows its icon until the logos print)
       const lgIcons = [], lgIu = [], lgIi = [];
-      if (LA) sc.caps.forEach((c, j) => { if (c.lg < 0) return; const cs = Math.cos(c.ry), sn = Math.sin(c.ry), top = ts * .3 + .2, base = lgIcons.length / 3; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const lx = u * hs, lz = v * hs; lgIcons.push(c.x - mx + lx * cs + lz * sn, top, c.z - mz - lx * sn + lz * cs); lgIu.push((c.ic + (u + 1) / 2) / A.cols, 1 - (c.tint + (v + 1) / 2) / 3); } lgIi.push(base, base + 2, base + 1, base, base + 3, base + 2); void j; });
+      if (LA) sc.caps.forEach((c, j) => { if (c.lg < 0) return; const cs = Math.cos(c.ry), sn = Math.sin(c.ry), top = ts * .2 + .2, base = lgIcons.length / 3; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const lx = u * hs, lz = v * hs; lgIcons.push(c.x - mx + lx * cs + lz * sn, top, c.z - mz - lx * sn + lz * cs); lgIu.push((c.ic + (u + 1) / 2) / A.cols, 1 - (c.tint + (v + 1) / 2) / 3); } lgIi.push(base, base + 2, base + 1, base, base + 3, base + 2); void j; });
       const icons = prints(ip, iu, ii, A.t), iconsUnder = prints(lgIcons, lgIu, lgIi, A.t), logosOn = LA ? prints(lp, lu, li, LA.t) : null;
       grp.add(edgeLines(segs, { w: 1.1 }));
       grp.position.set(mx, 0, mz); o.add(grp);

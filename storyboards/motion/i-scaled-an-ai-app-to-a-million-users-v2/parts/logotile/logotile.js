@@ -7,7 +7,7 @@
 // in (0 → 1) it pops up, overshooting; glow (0 → 1) it lights; float (loops) a standing tag bobs gently; brand (0 → 1)
 // it turns from plain porcelain with an ink logo to its brand colour (a roadmap cap named by the voice).
 function build(p) {
-  const s = Number(p.size) || 44, t = s * .3, o = new THREE.Group(), body = new THREE.Group(); body.name = 'logotile';
+  const s = Number(p.size) || 44, t = s * (Number(p.stand) ? .3 : .2), o = new THREE.Group(), body = new THREE.Group(); body.name = 'logotile';
   const m = mat(String(p.color || P.clay), { own: true }), ink = String(p.ink || P.line);
   body.add(slab(s, t, s, m, { r: s * .18, b: t * .32, bb: t * .16 }));
   const draw = (c, W, H, st) => { const img = DS.asset(String(p.logo || '')); if (!img) return; const k = Math.min(W / img.w, H / img.h); c.drawImage(img.img, (W - img.w * k) / 2, (H - img.h * k) / 2, img.w * k, img.h * k); if (p.mono !== 0) { c.globalCompositeOperation = 'source-in'; c.fillStyle = st.ink ?? ink; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; } };

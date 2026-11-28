@@ -44,7 +44,7 @@ const TUNE = {
   hemi: .95, sky: '#f9f8f4', ground: '#d3cab6', env: .35,
   shadow: .2, shadowSoft: 16, ao: .5, aoRadius: 7,
   ink: 1, inkW: 1.7, inkN: .2, inkD: 4.5, lineW: 1.7,
-  gridCell: 30, grid: .55, vignette: .04,
+  gridCell: 30, grid: .55, vignette: .04, edgeBlur: 0,
 };
 
 function rng(seed) { let a = seed | 0; return () => { a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -404,11 +404,11 @@ function __fit(camera) {
 // normals and depth with prints, glows and the paper left out; drawn over the picture in P.line
 const __INK = {
   uniforms: { tDiffuse: { value: null }, tNormal: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1920, 1080) }, near: { value: 1 }, far: { value: 1000 },
-    ortho: { value: 0 }, pxK: { value: .001 }, w: { value: 1 }, ink: { value: new THREE.Color() }, k: { value: 1 }, nT: { value: .2 }, dT: { value: 4 }, vig: { value: .05 } },
+    ortho: { value: 0 }, pxK: { value: .001 }, w: { value: 1 }, ink: { value: new THREE.Color() }, k: { value: 1 }, nT: { value: .2 }, dT: { value: 4 }, vig: { value: .05 }, eb: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: `
     uniform sampler2D tDiffuse; uniform sampler2D tNormal; uniform sampler2D tDepth; uniform vec2 res; uniform float near; uniform float far;
-    uniform float ortho; uniform float pxK; uniform float w; uniform vec3 ink; uniform float k; uniform float nT; uniform float dT; uniform float vig;
+    uniform float ortho; uniform float pxK; uniform float w; uniform vec3 ink; uniform float k; uniform float nT; uniform float dT; uniform float vig; uniform float eb;
     varying vec2 vUv;
     float lin(float d) { if (ortho > 0.5) return near + d * (far - near); return (near * far) / (far - d * (far - near)); }
     float D(vec2 uv) { return lin(texture2D(tDepth, uv).x); }
@@ -437,9 +437,19 @@ const __INK = {
     }
     void main() {
       vec4 col = texture2D(tDiffuse, vUv);
+      // edgeBlur: the frame's rim goes soft, as a lens with little depth of field would (0 off)
+      float bl = 0.0;
+      if (eb > 0.0) {
+        vec2 q0 = vUv - 0.5; bl = smoothstep(0.30, 0.62, length(q0 * vec2(1.0, 0.72)) * 1.15) * eb;
+        if (bl > 0.01) {
+          vec2 r = bl * 7.0 / res * 2.0; vec4 acc = col; float n = 1.0;
+          for (int i = 0; i < 12; i++) { float a = float(i) * 0.5236; vec2 o = vec2(cos(a), sin(a)); acc += texture2D(tDiffuse, vUv + o * r); acc += texture2D(tDiffuse, vUv + o * r * 0.5); n += 2.0; }
+          col = acc / n;
+        }
+      }
       vec2 h = 0.35 / res;
       float e = (edgeAt(vUv + vec2(-h.x, -h.y)) + edgeAt(vUv + vec2(h.x, -h.y)) + edgeAt(vUv + vec2(-h.x, h.y)) + edgeAt(vUv + vec2(h.x, h.y))) * 0.25;
-      col.rgb = mix(col.rgb, ink, clamp(e * k, 0.0, 1.0));
+      col.rgb = mix(col.rgb, ink, clamp(e * k * (1.0 - bl * 0.75), 0.0, 1.0));
       vec2 q = vUv - 0.5; col.rgb *= 1.0 - vig * smoothstep(0.35, 0.85, length(q * vec2(1.0, 0.75)) * 1.25);
       gl_FragColor = col;
     }`,
@@ -494,7 +504,7 @@ function render(renderer, scene, camera) {
   u.tNormal.value = __S.nrt ? __S.nrt.texture : null; u.tDepth.value = __S.nrt ? __S.nrt.depthTexture : null;
   u.res.value.set(W * ss, H * ss); u.near.value = camera.near; u.far.value = camera.far; u.ortho.value = camera.isOrthographicCamera ? 1 : 0;
   u.pxK.value = camera.isOrthographicCamera ? (camera.top - camera.bottom) / camera.zoom / (H * ss) : 2 * Math.tan(camera.fov * Math.PI / 360) / (H * ss);
-  u.w.value = TUNE.inkW * (H * ss) / 1080; u.ink.value.set(P.line); u.k.value = TUNE.ink; u.nT.value = TUNE.inkN; u.dT.value = TUNE.inkD; u.vig.value = TUNE.vignette;
+  u.w.value = TUNE.inkW * (H * ss) / 1080; u.ink.value.set(P.line); u.k.value = TUNE.ink; u.nT.value = TUNE.inkN; u.dT.value = TUNE.inkD; u.vig.value = TUNE.vignette; u.eb.value = TUNE.edgeBlur || 0;
   __S.ink.enabled = TUNE.ink > 0 && !!__S.nrt;
   __S.comp.render();
 }
