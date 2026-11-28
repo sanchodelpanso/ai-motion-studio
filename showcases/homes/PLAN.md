@@ -238,3 +238,30 @@ axonometric view; your configured home running through all five stages (within t
 - New mechanics: the road box (Design), two tracks (Build), the sun and Day / Evening (Set, Live).
 - Calm rule for overlays; US units.
 - Later the same day, from the creator: a 13–14 inch laptop (1440 × 810, floor 1280 × 720) is the design size.
+
+## As built (2026-11-28)
+
+The whole board, built in one go at the creator's word ("lets build now full storyboard") with two changes to the
+interface: no play bar ("useless for an interactive demo where clients explore themselves") and no website-like top bar
+("transform it as parts of the interactive demo").
+
+- **One sheet, one world.** The stages are drawings on a single drafting sheet, laid out as `refs/sheet-a`: a top row
+  01 Design · 02 Build · 03 Move, a bottom row 04 Set · 05 Live, the sheet's title in the sixth panel. The opening view
+  is the whole sheet; a stage is a flight into its drawing (the player's orthographic flights zoom out, cross, zoom in).
+  Two close-ups: a wall pulled apart (02) and Detail A, the module joint (04).
+- **Navigation on the drawing.** The top bar is the sheet's title block, bottom right: the wordmark, "How a home is
+  made", the sheet index 00–05, Price a home, Guided tour. On the whole sheet each drawing's heading is a station that
+  opens it; on a stage the next one waits at its drawing's edge ("02 Build →"). "The whole sheet" goes back.
+- **Controls on the drawing.** Knobs are handles drawn as dimension lines between two of a part's points
+  (`Step.handles`): Explode beside the home, the week along the chart, the crane day along the site, the wind up the
+  crane's mast, the layers and the joint in the close-ups. Chips (home, cladding, roof, road limits; site, route;
+  day/evening) sit in a schedule at the bottom left, under the home's figures.
+- **What each stage does.** Design: five module types, the client's home from four presets × four claddings × two roofs,
+  dropping into place, its explode, its road envelopes, its figures and price. Build: the line's five stations moved by
+  the week, a gantry, the two-track chart (ten weeks against thirty). Move: a paper map baked from NOAA/Census/Natural
+  Earth data (board/map.py), four sites, the legal route and the shortcut flagged where a wide load cannot pass, the
+  convoy. Set: crane day by the hour, every lift, the truck's own physics, the sun with the hour, lifts held over the
+  wind limit. Live: the neighbourhood, the client's home among six others, day or evening.
+- **How it is made.** `showcases/homes/board/make-board.ts` writes the board; each part's file is the layout, the shared
+  kit (`kit.js`: textures, walls, modules, the four homes, the furniture from the Blender kit, lettering, merging) and
+  the stage's own code. Models: `showcases/homes/blender/kit.py` (Poly Haven furniture, a truck and a crane in parts).
