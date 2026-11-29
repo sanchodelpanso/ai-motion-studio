@@ -1,0 +1,25 @@
+{
+ "$name": "ledger",
+ "about": "A wafer-thin warm slip (#FAF7F2, 1 px stone edge, soft contact shadow, square corners) holding a small ledger: a tracked-caps title, then rows of label and right-aligned tabular figure, a hairline sum rule where a row says so, and a big figure in its role's colour for the result. Its rows come in one by one. Centred on its place.",
+ "size": [420,260],
+ "params": {
+  "title": {"kind":"text","default":"","about":"tracked caps over the rows"},
+  "rows": {
+   "kind": "list",
+   "default": [],
+   "about": "[label, figure, style?]: style 'rule' draws a sum rule above the row, 'big' sets the figure large, 'crimson' / 'cobalt' / 'stone' colour it, 'serif' sets the label in the serif"
+  },
+  "w": {"kind":"number","default":420,"about":"its width"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"0 away (below, faded); 1 lying in place"},
+  "rows": {"kind":"number","default":99,"about":"how many rows are written so far (fractions fade the next one in)"},
+  "k": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 on alabaster; 1 on obsidian (the slip darkens, its ink turns ivory)"
+  }
+ },
+ "code": {"file":"parts/ledger/ledger.js"},
+ "made": {"by":"hand","at":1795926445407}
+}

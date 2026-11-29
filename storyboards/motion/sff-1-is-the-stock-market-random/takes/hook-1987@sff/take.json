@@ -1,0 +1,30 @@
+{
+ "$name": "hook-1987@sff",
+ "scene": "hook-1987",
+ "length": 47.902,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the open alabaster ground at the frame's centre; creeps in, pushes a little towards the collapse, and pulls back for the signature sting.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"chart","type":"intraday","about":"The chart of Monday 19 Oct 1987: the crimson line falling from 9:30 AM to 4:00 PM out of the A NORMAL DAY ±1% band, a large live readout at the right, ringed at 4 PM, −22.6% large inside it, the model's verdict on a dimension line; then the sting's cobalt S-curve.","means":"the crash day","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"19 Oct 1987"},"id":"tag","type":"eventtag","about":"The event tag 19 OCT 1987 over the chart's top right.","means":"the date","at":{"x":962,"y":132,"a":1,"rot":0,"sc":1}},
+  {"params":{"title":"Dow Jones Industrial Average","w":420,"rows":[["Fri 16 Oct · close","2,246.74"],["Mon 19 Oct · close","1,738.74"],["One day","−508.00 pts","rule crimson"]]},"id":"ledger","type":"ledger","about":"The two closes and the fall: FRI 16 OCT 2,246.74, MON 19 OCT 1,738.74, ONE DAY −508.00 PTS.","means":"the record of the day","at":{"x":1330,"y":330,"a":1,"rot":0,"sc":1}},
+  {"params":{"title":"Worst days in the Dow's history","w":460,"max":24,"rows":[["19 Oct 1987",-22.61,"−22.6%"],["16 Mar 2020",-12.93,"−12.9%"],["28 Oct 1929",-12.82,"−12.8%"]]},"id":"worst","type":"barslip","about":"The three worst days in the Dow's history as crimson bars to scale: 1987 −22.6%, 2020 −12.9%, 1929 −12.8%.","means":"it is the record, by far","at":{"x":1310,"y":330,"a":1,"rot":0,"sc":1}},
+  {"params":{"r":70},"id":"sphere","type":"sphere","about":"The matte cobalt signature sphere rolling in from the left along the floor in front of the S-curve and settling on the right with a clack.","means":"the series' mark","at":{"x":-100,"y":705,"a":1,"rot":0,"sc":1}},
+  {"params":{"lines":["Is the Stock","Market Random?"]},"id":"title","type":"titlecard","about":"Is the Stock Market Random? in black editorial serif, resolving word by word, a hairline, STATISTICS FOR FINANCE in tracked caps.","means":"the episode's question","at":{"x":150,"y":300,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.12,8.778],"ids":["tag","chart"],"why":"the day: 19 Oct 1987"},
+  {"at":[8.778,16.882],"ids":["chart"],"why":"the day's path"},
+  {"at":[16.882,25.005],"ids":["chart","ledger"],"why":"the close: −22.6%"},
+  {"at":[25.005,31.343],"ids":["worst","chart"],"why":"nearly twice the next worst"},
+  {"at":[31.343,39.869],"ids":["chart"],"why":"the model: expected once in longer than the universe"},
+  {"at":[39.869,42.445],"ids":["chart"],"why":"it happened anyway"},
+  {"at":[42.445,47.902],"ids":["chart","sphere","title"],"why":"the episode's question"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1795926445463,
+  "notes": "SC 01 staged by hand from plans/01-hook-1987.md v2 (scripts/sff1/takes/01-hook-1987.mjs). The intraday path is a placeholder of the confirmed shape."
+ }
+}

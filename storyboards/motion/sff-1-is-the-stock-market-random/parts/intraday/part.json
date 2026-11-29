@@ -1,0 +1,56 @@
+{
+ "$name": "intraday",
+ "about": "The chart of Monday 19 October 1987 on the open ground (no box): a time axis from 9:30 AM to 4:00 PM and a percent axis from +2% down to −25%, a thin pale-cobalt band along zero labelled A NORMAL DAY ±1% (later THE MODEL: ±1% IS NORMAL), one crisp crimson line drawn left to right along the day's path with crimson 45° hatching between zero and it, a large live readout (clock and signed %) in the right third, a crimson ring where it ends at 4 PM, one big −22.6% inside the chart, and a hairline dimension line from the band down to the ring with EXPECTED ONCE IN: longer than the universe. For the signature sting the line fades and a cobalt S-curve draws on over the floor on the right. Drawn in frame px (place it at 0, 0).",
+ "size": [1600,900],
+ "params": {},
+ "channels": {
+  "axes": {"kind":"progress","default":0,"about":"the two axes and their ticks drawn on"},
+  "band": {"kind":"progress","default":0,"about":"the cobalt A NORMAL DAY ±1% band along zero"},
+  "draw": {
+   "kind": "progress",
+   "default": 0,
+   "about": "how far through the day the crimson line has run: 0 at 9:30, 1 at 4:00 PM"
+  },
+  "hatch": {"kind":"progress","default":0,"about":"the crimson hatching between zero and the line"},
+  "readout": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the large live readout in the right third: the clock and the signed percent of the line's tip"
+  },
+  "ring": {"kind":"progress","default":0,"about":"the crimson ring at 4 PM"},
+  "pulse": {"kind":"progress","default":0,"about":"one pulse of the ring as it runs 0 → 1"},
+  "callout": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the dimension line growing from the band's lower edge down to the ring at x 1050"
+  },
+  "out": {
+   "kind": "progress",
+   "default": 0,
+   "about": "axes, band, hatching, readout, ring label and callout dissolve away, leaving the line"
+  },
+  "big": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the one big −22.6% inside the chart under the falling line, counting up from 0 as it lands"
+  },
+  "model": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the band named as the model: its label becomes THE MODEL: ±1% IS NORMAL and its edges darken"
+  },
+  "verdict": {
+   "kind": "number",
+   "default": 0,
+   "about": "the verdict beside the dimension line: 1 EXPECTED ONCE IN:, 2 and longer than the universe"
+  },
+  "lineout": {"kind":"progress","default":0,"about":"the crimson line fades away in place"},
+  "curve": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the cobalt S-curve of the signature sting draws on from the floor at (820, 705)"
+  }
+ },
+ "code": {"file":"parts/intraday/intraday.js"},
+ "made": {"by":"hand","at":1795926444826}
+}

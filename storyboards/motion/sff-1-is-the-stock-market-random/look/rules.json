@@ -1,0 +1,48 @@
+{
+ "about": "The design rules of Statistics for Finance, episode 1 (Is the Stock Market Random?), from the series' art direction chosen by the creator on 2026-11-29 (docs/statistics-for-finance/series-plan.md, Art direction: Sunlit Alabaster Editorial Hybrid; refs art-direction/ref-alabaster-style.jpg and ref-opening-sting.jpg). The look is the video's own code (scripts/sff1/style.*.js): every part draws with these palette names and helpers; a fix that needs a colour, a shape or a rule that is not here adds it here first.",
+ "colours": [
+  { "role": "model", "palette": "cobalt", "means": "the model, the average, the expectation: the average line μ, sigma and its ±1σ band, the bell curve, the sigma ruler, the signature sphere and its S-curve; pale fills of it only as cobaltPale or cobalt at low alpha", "also": ["cobaltPale", "cobaltNight"] },
+  { "role": "what happened", "palette": "stone", "means": "what actually happened, ordinary data: the price path, return tiles, histogram blocks, the coin's walk; strokes in stoneDark", "also": ["stoneDark", "stoneLight", "stoneNight"] },
+  { "role": "tail", "palette": "crimson", "means": "loss, the tail, the crash, ruin and the blind spot only: the 1987 plunge and its marker, fat-tail days, the aligned crash arrow, the blind-spot stamp; solid on marks, 45° hatching (3 px lines) on zones; never a highlight, never a 'buy', never decoration", "also": ["crimsonPale", "crimsonNight"] },
+  { "role": "ink", "palette": "ink", "means": "editorial serif titles, axes, labels, numbers, hairline rules; inkSoft for secondary labels, muted for axis ticks, faint for rules and dividers", "also": ["inkSoft", "muted", "faint"] },
+  { "role": "ground", "palette": "paper", "means": "the sunlit alabaster ground and its faint grid; in crash mode the ground is obsidian with ivory ink", "also": ["grid", "obsidian", "obsGrid", "ivory", "ivoryDim"] },
+  { "role": "slip", "palette": "slip", "means": "the face of every wafer-thin card: ledgers, the formula card, the ladder, the fact sheet; edged by slipEdge", "also": ["slipEdge"] }
+ ],
+ "shapes": [
+  { "kind": "slip", "helper": "slip(c, x, y, w, h, {a, k})", "radius": 0, "means": "a wafer-thin warm card centred on its place, 1 px stone edge, soft contact shadow, square corners" },
+  { "kind": "rule", "helper": "rule(c, x0, y0, x1, y1, {col, lw, p})", "means": "a hairline: axes, sum rules, dividers, leaders" },
+  { "kind": "zone", "helper": "hatchFill(c, col, {gap, lw})", "means": "a tail or loss zone: 45° hatching fixed to the ground, lines at least 3 px" },
+  { "kind": "tag", "helper": "caps(c, text, x, y, {size, col, track})", "means": "an event tag or a label: tracked-out uppercase sans" },
+  { "kind": "number", "helper": "num(c, text, x, y, {size, col, align})", "means": "every number that changes or is read: tabular mono, right-aligned in ledgers" }
+ ],
+ "type": [
+  { "role": "question", "px": 76, "min": 56, "means": "the episode's question on the signature card, editorial serif 700" },
+  { "role": "headline on a slip", "px": 30, "min": 24, "means": "a slip's title or the fact sheet's fund name, editorial serif" },
+  { "role": "big value", "px": 44, "min": 34, "means": "the one number the sentence is about (−22.6%, σ = 0.92%), mono or serif maths" },
+  { "role": "ledger figure", "px": 26, "min": 22, "means": "a figure in a ledger or ladder, tabular mono" },
+  { "role": "label", "px": 18, "min": 15, "means": "tracked caps labels, axis titles, tags" },
+  { "role": "axis tick", "px": 16, "min": 14, "means": "tick numbers under an axis" }
+ ],
+ "layout": {
+  "rules": [
+   "Home frame: the main chart breathes on the left two-thirds of the ground; one slip in the right third only while it is spoken, cleared as soon as its explanation ends.",
+   "Single beats: the chart owns the whole frame; nothing else on the ground.",
+   "Labels sit close to the thing they name (a vertical camera must still read them), never out at the frame's edges.",
+   "Nothing within 60 px of the frame's edge except the ground itself."
+  ]
+ },
+ "rules": [
+  "Opens cold on the event, never on a definition; no histogram, bell, μ or σ in the cold open.",
+  "Every sentence has its picture; values and state on screen so it reads with the sound off; one big event at a time.",
+  "Things from an explanation about 10 s back leave the frame (slide off, fade) before the next one starts.",
+  "No hard cuts: the ground dissolves between alabaster and obsidian (about 1 s) while the chart stays where it is; scenes meet on the same frame.",
+  "Numbers on screen are the Dow's own where the plan locks them (σ 0.92%, 2,528 days, 20 beyond 3σ, 8 beyond 4σ, 3 beyond 5σ); a true minus sign (−) on every negative.",
+  "Charts are flat 2D vector; only the signature sphere is drawn with 3D shading.",
+  "No decorative circles or blobs, no 3D extruded charts, no static textbook slide headings, no glow, no gradients on charts.",
+  "No 'ACT · EP' pill, no wordmark; STATISTICS FOR FINANCE appears only under the question on the signature card.",
+  "Crimson never marks anything good or neutral: the chartist's BUY stamp is ink."
+ ],
+ "symbols": [
+  { "type": "histogram", "means": "the Dow's daily returns, 17 Oct 1977 – 16 Oct 1987, one block a day" }
+ ]
+}

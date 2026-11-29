@@ -1,0 +1,19 @@
+{
+ "$name": "titlecard",
+ "about": "The signature title card: the episode's question in crisp black editorial serif (two lines, about 80 px), a hairline rule under it, and tiny tracked-out caps STATISTICS FOR FINANCE below. Left-aligned from its place (the top-left of the first line).",
+ "size": [640,260],
+ "params": {
+  "lines": {"kind":"list","default":["Is the Stock","Market Random?"],"about":"the question, one line each"},
+  "kicker": {"kind":"text","default":"Statistics for Finance"}
+ },
+ "channels": {
+  "in": {
+   "kind": "number",
+   "default": 0,
+   "about": "the question resolves word group by word group: 0 → 1 \"Is the Stock\", 1 → 2 \"Market\", 2 → 3 \"Random?\""
+  },
+  "rule": {"kind":"progress","default":0,"about":"the hairline rule drawn on and the caps under it"}
+ },
+ "code": {"file":"parts/titlecard/titlecard.js"},
+ "made": {"by":"hand","at":1795926258376}
+}

@@ -1,0 +1,22 @@
+{
+ "$name": "loupe",
+ "about": "A magnified inset: a square wafer slip (320 px) showing a short stretch of the Dow's real path round one date, drawn in percent of the index's level (40 px per 1%), so the same 20-point move stands 2.5 times taller at 800 than at 2,000; a black 20-point bracket labelled +20 PTS, under it = 2.5% OF 800 (or = 1.0% OF 2,000), and DRAWN IN PERCENT in small caps at its top. A dashed hairline leader runs from its nearest corner to a small ring on the main line at the day it magnifies. Centred on its place.",
+ "size": [320,320],
+ "params": {
+  "day": {"kind":"number","default":18,"about":"the trading day it magnifies"},
+  "level": {"kind":"number","default":800,"about":"the index level the bracket is read at"},
+  "label": {"kind":"text","default":"","about":"the figure under it"},
+  "to": {"kind":"list","default":[0,0],"about":"the spot on the main line, relative to the slip's centre"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"0 away; 1 open"},
+  "bracket": {"kind":"progress","default":0,"about":"the 20-point bracket and its figure"},
+  "leader": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the small ring on the main line and the dashed leader, drawn before the card opens"
+  }
+ },
+ "code": {"file":"parts/loupe/loupe.js"},
+ "made": {"by":"hand","at":1795926410857}
+}

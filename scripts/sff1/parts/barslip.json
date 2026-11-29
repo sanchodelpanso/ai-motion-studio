@@ -1,0 +1,10 @@
+{"about": "A wafer-thin warm slip with a tracked-caps title and dated rows, each a solid crimson horizontal bar drawn to scale against the others with its tabular figure at the bar's end: a fall in one day. Bars grow from the left edge. Centred on its place.", "size": [460, 260], "params": {
+ "title": {"kind": "text", "default": "", "about": "tracked caps over the rows"},
+ "rows": {"kind": "list", "default": [], "about": "[label, value in percent (negative), figure text]"},
+ "max": {"kind": "number", "default": 25, "about": "the fall a full-length bar stands for, in percent"},
+ "w": {"kind": "number", "default": 460, "about": "its width"},
+ "rh": {"kind": "number", "default": 44, "about": "the height of a row"}
+}, "channels": {
+ "in": {"kind": "progress", "default": 0, "about": "0 away; 1 lying in place"},
+ "grow": {"kind": "number", "default": 99, "about": "rows whose bar has grown (fractions grow the next)"}
+}}

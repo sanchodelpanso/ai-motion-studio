@@ -1,0 +1,11 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["ground","intraday","ledger","barslip","eventtag","sphere","titlecard","pricepath","loupe","stepslip","strip","histogram","note"]
+ },
+ "sequences": {"$files":"takes/*/take.json","order":["hook-1987@sff","daily-returns@sff"]},
+ "look": "video",
+ "play": {"hook-1987":"hook-1987@sff","daily-returns":"daily-returns@sff"}
+}

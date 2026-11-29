@@ -1,0 +1,45 @@
+{
+ "about": "The Dow Jones Industrial Average, its real daily closes from 17 Oct 1977 (820.34) to 16 Oct 1987 (2,246.74), as one crisp warm-stone jagged line across the ground, with a running date and trading-day counter at its tip while it draws, a price axis at the left (1,000 to 2,500) labelled DOW JONES INDEX, and the years under it. Drawn in frame px (place it at 0, 0).",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {},
+ "channels": {
+  "draw": {
+   "kind": "progress",
+   "default": 0,
+   "about": "how much of the ten years is drawn, left to right"
+  },
+  "counter": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the date and day counter at the tip"
+  },
+  "axis": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the price axis and its title, the year ticks"
+  },
+  "dim": {
+   "kind": "progress",
+   "default": 0,
+   "about": "stepped back: 1 leaves the line at 8% while something is worked over it"
+  },
+  "out": {
+   "kind": "progress",
+   "default": 0,
+   "about": "fades away"
+  },
+  "trace": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a small ring travelling along the line: 0 at its lowest stretch (Feb 1978), 1 at its 1987 peak"
+  },
+  "ring": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the travelling ring shown"
+  }
+ }
+}

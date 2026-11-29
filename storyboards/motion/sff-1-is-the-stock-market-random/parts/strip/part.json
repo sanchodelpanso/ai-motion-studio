@@ -1,0 +1,27 @@
+{
+ "$name": "strip",
+ "about": "The ten years' daily returns read in order: a long band across the frame, one thin warm-stone tick a day rising above or hanging below a hairline zero line by its return (20 px per 1%), faint ±1% hairlines labelled +1% and −1% so most ticks read as tiny and a few as large; the two largest days ringed with their date and percent; four real days set apart under it as legible return tiles with their dates (20, 21, 24, 25 Oct 1977), each with a hairline leader to its tick. As days fall into the bins below, it empties from the left. Drawn in frame px across x 170–1430, its zero line at the node's y.",
+ "size": [1600,360],
+ "params": {
+  "base": {
+   "kind": "number",
+   "default": 450,
+   "about": "the frame y its ticks rise from as it comes in (the node's starting y)"
+  }
+ },
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"0 not there; 1 every tick standing at its return"},
+  "scale": {"kind":"progress","default":0,"about":"the ±1% hairlines and their labels"},
+  "big": {"kind":"progress","default":0,"about":"the two largest days ringed with their date and percent"},
+  "tiles": {
+   "kind": "number",
+   "default": 0,
+   "about": "how many of the four tiles have landed under the strip (fractions fade the next in)"
+  },
+  "gone": {"kind":"number","default":0,"about":"how many days (from the left) have left the strip for the bins"},
+  "dim": {"kind":"progress","default":0,"about":"stepped back to a faint band"},
+  "out": {"kind":"progress","default":0,"about":"fades away"}
+ },
+ "code": {"file":"parts/strip/strip.js"},
+ "made": {"by":"hand","at":1795926411448}
+}

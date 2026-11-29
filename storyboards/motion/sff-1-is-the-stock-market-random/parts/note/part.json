@@ -1,0 +1,21 @@
+{
+ "$name": "note",
+ "about": "A label on the open ground beside what it names: a line of tracked caps, optionally a big tabular value or serif words under it, in its role's colour, with an optional hairline leader to the thing it names. Anchored at its place by align.",
+ "size": [420,90],
+ "params": {
+  "text": {"kind":"text","default":"","about":"the caps line"},
+  "value": {"kind":"text","default":"","about":"a big figure under it (mono), or words when serif is set"},
+  "serif": {"kind":"text","default":"","about":"words in the editorial serif under the caps line"},
+  "tone": {"kind":"choice","default":"ink","about":"ink, cobalt, crimson, stone or muted"},
+  "align": {"kind":"choice","default":"left","about":"left, center or right"},
+  "size": {"kind":"number","default":17,"about":"the caps size"},
+  "vsize": {"kind":"number","default":40,"about":"the value's size"},
+  "to": {"kind":"list","default":[],"about":"[dx, dy]: a leader to the thing it names, from its place"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"0 away; 1 in place"},
+  "k": {"kind":"progress","default":0,"about":"0 on alabaster; 1 on obsidian"}
+ },
+ "code": {"file":"parts/note/note.js"},
+ "made": {"by":"hand","at":1795925599122}
+}

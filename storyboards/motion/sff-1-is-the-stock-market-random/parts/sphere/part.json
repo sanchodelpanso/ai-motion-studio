@@ -1,0 +1,13 @@
+{
+ "$name": "sphere",
+ "about": "The series' signature object: a matte cobalt ceramic sphere (#1E4D8C) standing on the sunlit alabaster floor, softly lit from the upper left (a broad pale highlight, a deep cobalt shadow side, a thin rim of bounced warm light), with a soft contact shadow under it and a faint blurred reflection in the floor. The only 3D-shaded thing in the series. Its place is its point of contact with the floor.",
+ "size": [200,220],
+ "params": {"r":{"kind":"number","default":70,"about":"its radius in px"}},
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"0 not there; 1 fully there"},
+  "spin": {"kind":"number","default":0,"about":"turns rolled so far (a faint sheen band turns with it)"},
+  "settle": {"kind":"progress","default":0,"about":"a small squash as it stops: 0 → 1 rings out"}
+ },
+ "code": {"file":"parts/sphere/sphere.js"},
+ "made": {"by":"hand","at":1795925995945}
+}

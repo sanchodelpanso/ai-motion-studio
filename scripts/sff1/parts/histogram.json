@@ -1,0 +1,17 @@
+{"about": "The episode's main picture: the Dow's 2,528 daily returns (17 Oct 1977 – 16 Oct 1987) as warm-stone blocks piled in 22 half-percent bins on a return axis from −5.5% to +5.5% (ticks −4% … +4%, DAILY RETURN), the vertical axis counting TRADING DAYS from zero. Days fall into it one by one from the strip above (each lands in its bin, never on a divider), then rain in. It carries the cobalt average line μ, the HOW WIDE? arrow, and the pale cobalt ±1σ band. Drawn in frame px (place it at 0, 0).", "size": [1600, 900], "params": {}, "channels": {
+ "axis": {"kind": "progress", "default": 0, "about": "the return axis, its ticks and title"},
+ "yaxis": {"kind": "progress", "default": 0, "about": "the TRADING DAYS axis and its ticks"},
+ "bins": {"kind": "progress", "default": 0, "about": "the hairline bin dividers"},
+ "ymax": {"kind": "number", "default": 650, "about": "the days the vertical axis reaches (25 for the first blocks, 650 for all)"},
+ "drop": {"kind": "number", "default": 2528, "about": "how many days have fallen (in the order they happened)"},
+ "flight": {"kind": "number", "default": 1, "about": "how many days are in the air at once while they fall (1 one by one; ~150 in the rain)"},
+ "count": {"kind": "progress", "default": 0, "about": "the running count of days landed"},
+ "outline": {"kind": "number", "default": 0, "about": "0 → 1 an ink outline traces the tops of the piles; 1 → 2 it lifts off"},
+ "mid": {"kind": "progress", "default": 0, "about": "the four middle columns (−1% to +1%) at full strength, the rest dimmed"},
+ "two": {"kind": "progress", "default": 0, "about": "the columns round ±2% at full strength, the rest dimmed"},
+ "edge": {"kind": "progress", "default": 0, "about": "the outermost columns (beyond ±3%) at full strength, the rest dimmed"},
+ "mu": {"kind": "progress", "default": 0, "about": "the cobalt average line sweeps in from the left and settles at μ"},
+ "wide": {"kind": "progress", "default": 0, "about": "the double-headed HOW WIDE? arrow across the pile at half height"},
+ "band": {"kind": "progress", "default": 0, "about": "the pale cobalt ±1σ band over the pile, from −0.88% to +0.96%"},
+ "k": {"kind": "progress", "default": 0, "about": "0 on alabaster; 1 on obsidian (ink turns ivory, the blocks dim stone)"}
+}}
