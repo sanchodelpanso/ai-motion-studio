@@ -1,7 +1,50 @@
 // The lesson's sounds, made on the spot with Web Audio (no files): a lens detent's click for each stop crossed, and a
 // soft two-note chime when a task is passed. Nothing plays before the learner's first press or key (the browser's rule
-// too), and a mute is kept for the next visit.
+// too), and a mute is kept for the next visit. A recording of the lesson (lesson-record-page.ts) hears of each sound
+// asked for (`tap`, muted or not) and makes them again offline, on its own clock, with `Sound.schedule`.
 const MUTE_KEY = 'lesson-player:muted';
+
+export type SoundKind = 'clicks' | 'chime' | 'shutter' | 'beep';
+/** A sound asked for: when (s, on the recording's clock), which, and for clicks how many stops were crossed. */
+export interface SoundCue { t: number; kind: SoundKind; count?: number }
+
+function noiseOf(c: BaseAudioContext): AudioBuffer {
+  const n = Math.round(c.sampleRate * .03), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+  return b;
+}
+/** One detent click at `at` (s of the context's clock). */
+function clickAt(c: BaseAudioContext, noise: AudioBuffer, at: number) {
+  const src = c.createBufferSource(); src.buffer = noise;
+  const band = c.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = 3200; band.Q.value = 1.4;
+  const g = c.createGain(); g.gain.setValueAtTime(.32, at); g.gain.exponentialRampToValueAtTime(.001, at + .03);
+  const tick = c.createOscillator(); tick.frequency.value = 1850; const tg = c.createGain();
+  tg.gain.setValueAtTime(.05, at); tg.gain.exponentialRampToValueAtTime(.0008, at + .018);
+  src.connect(band).connect(g).connect(c.destination); tick.connect(tg).connect(c.destination);
+  src.start(at); src.stop(at + .035); tick.start(at); tick.stop(at + .02);
+}
+function chimeAt(c: BaseAudioContext, t: number) {
+  [[659.3, 0], [987.8, .11]].forEach(([f, d]) => {
+    const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.09, t + d + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d + .42);
+    o.connect(g).connect(c.destination); o.start(t + d); o.stop(t + d + .45);
+  });
+}
+function shutterAt(c: BaseAudioContext, noise: AudioBuffer, t: number) {
+  [[t, 900, .5, .05], [t + .085, 2400, .38, .035]].forEach(([at, f, v, len]) => {
+    const src = c.createBufferSource(); src.buffer = noise;
+    const band = c.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = f; band.Q.value = .9;
+    const g = c.createGain(); g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.001, at + len);
+    src.connect(band).connect(g).connect(c.destination); src.start(at); src.stop(at + len + .01);
+  });
+}
+function beepAt(c: BaseAudioContext, t: number) {
+  [0, .085].forEach(d => {
+    const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 2730;
+    g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.035, t + d + .006); g.gain.exponentialRampToValueAtTime(.0001, t + d + .055);
+    o.connect(g).connect(c.destination); o.start(t + d); o.stop(t + d + .06);
+  });
+}
 
 export class Sound {
   private ctx: AudioContext | null = null;
@@ -10,6 +53,8 @@ export class Sound {
   /** How many clicks and chimes have been scheduled (for the spike's checks). */
   played: { clicks: number; chimes: number; shutters?: number; beeps?: number } = { clicks: 0, chimes: 0 };
   muted: boolean;
+  /** Told of every sound asked for, heard or not (a recording of the lesson). */
+  tap: ((kind: SoundKind, count?: number) => void) | null = null;
 
   constructor() {
     let m = false;
@@ -23,9 +68,7 @@ export class Sound {
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;
     this.ctx = new AC();
-    const n = Math.round(this.ctx.sampleRate * .03), b = this.ctx.createBuffer(1, n, this.ctx.sampleRate), d = b.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
-    this.noise = b;
+    this.noise = noiseOf(this.ctx);
   }
 
   get state() { return this.ctx?.state ?? 'locked'; }
@@ -37,6 +80,7 @@ export class Sound {
 
   /** One detent click for each stop crossed, spaced so a fast drag still clicks each once and never late. */
   clicks(count: number) {
+    if (count > 0) this.tap?.('clicks', count);
     const c = this.ctx;
     if (!c || this.muted || c.state !== 'running' || !this.noise || count <= 0) return;
     const now = c.currentTime;
@@ -44,57 +88,52 @@ export class Sound {
     // a drag far ahead of the sound drops what is behind, rather than ticking on after the hand stopped
     if (this.nextClick > now + .12) this.nextClick = now + .12;
     for (let i = 0; i < Math.min(count, 4); i++) {
-      const at = this.nextClick;
-      const src = c.createBufferSource(); src.buffer = this.noise;
-      const band = c.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = 3200; band.Q.value = 1.4;
-      const g = c.createGain(); g.gain.setValueAtTime(.32, at); g.gain.exponentialRampToValueAtTime(.001, at + .03);
-      const tick = c.createOscillator(); tick.frequency.value = 1850; const tg = c.createGain();
-      tg.gain.setValueAtTime(.05, at); tg.gain.exponentialRampToValueAtTime(.0008, at + .018);
-      src.connect(band).connect(g).connect(c.destination); tick.connect(tg).connect(c.destination);
-      src.start(at); src.stop(at + .035); tick.start(at); tick.stop(at + .02);
-      this.nextClick = at + .028;
+      clickAt(c, this.noise, this.nextClick);
+      this.nextClick += .028;
       this.played.clicks++;
     }
   }
 
   /** A task passed: two soft notes rising. */
   chime() {
+    this.tap?.('chime');
     const c = this.ctx;
     if (!c || this.muted || c.state !== 'running') return;
-    const t = c.currentTime + .02;
-    [[659.3, 0], [987.8, .11]].forEach(([f, d]) => {
-      const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f;
-      g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.09, t + d + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d + .42);
-      o.connect(g).connect(c.destination); o.start(t + d); o.stop(t + d + .45);
-    });
+    chimeAt(c, c.currentTime + .02);
     this.played.chimes++;
   }
 
   /** A camera's shutter: the mirror's slap and the curtain's snap, two short bursts of filtered noise. */
   shutter() {
+    this.tap?.('shutter');
     const c = this.ctx;
     if (!c || this.muted || c.state !== 'running' || !this.noise) return;
-    const t = c.currentTime + .01;
-    [[t, 900, .5, .05], [t + .085, 2400, .38, .035]].forEach(([at, f, v, len]) => {
-      const src = c.createBufferSource(); src.buffer = this.noise;
-      const band = c.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = f; band.Q.value = .9;
-      const g = c.createGain(); g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.001, at + len);
-      src.connect(band).connect(g).connect(c.destination); src.start(at); src.stop(at + len + .01);
-    });
+    shutterAt(c, this.noise, c.currentTime + .01);
     this.played.shutters = (this.played.shutters ?? 0) + 1;
   }
 
   /** A camera's focus confirmed: two short high beeps, quiet. */
   beep() {
+    this.tap?.('beep');
     const c = this.ctx;
     if (!c || this.muted || c.state !== 'running') return;
-    const t = c.currentTime + .01;
-    [0, .085].forEach(d => {
-      const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 2730;
-      g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.035, t + d + .006); g.gain.exponentialRampToValueAtTime(.0001, t + d + .055);
-      o.connect(g).connect(c.destination); o.start(t + d); o.stop(t + d + .06);
-    });
+    beepAt(c, c.currentTime + .01);
     this.played.beeps = (this.played.beeps ?? 0) + 1;
+  }
+
+  /** Sounds asked for, put on a context at their times (s of its clock), as they would have sounded: a recording's offline track. */
+  static schedule(c: BaseAudioContext, cues: SoundCue[]) {
+    const noise = noiseOf(c);
+    let nextClick = 0;
+    for (const q of cues) {
+      if (q.kind === 'clicks') {
+        if (nextClick < q.t) nextClick = q.t;
+        if (nextClick > q.t + .12) nextClick = q.t + .12;
+        for (let i = 0; i < Math.min(q.count ?? 1, 4); i++) { clickAt(c, noise, nextClick); nextClick += .028; }
+      } else if (q.kind === 'chime') chimeAt(c, q.t + .02);
+      else if (q.kind === 'shutter') shutterAt(c, noise, q.t + .01);
+      else if (q.kind === 'beep') beepAt(c, q.t + .01);
+    }
   }
 
   dispose() { void this.ctx?.close(); this.ctx = null; }

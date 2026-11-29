@@ -74,6 +74,11 @@
 .sb .lesson-export-files td { padding: 4px 16px 4px 0; color: var(--soft); border-bottom: 1px solid var(--line-soft, var(--line)); }
 .sb .lesson-export-files td:first-child { font-family: var(--mono); color: var(--text); }
 .sb .lesson-export-files td:not(:first-child), .sb .lesson-export-files th:not(:first-child) { text-align: right; }
+/* the lesson's video (LessonVideo.tsx): the recording's progress on one line that keeps its height; the newest video large */
+.sb .lesson-video-line { min-height: 1.5em; font-variant-numeric: tabular-nums; }
+.sb .lesson-video { display: grid; gap: 8px; max-width: min(1100px, 100%); }
+.sb .lesson-video video { width: auto; max-width: 100%; max-height: calc(100vh - 330px); min-height: 240px; display: block; border-radius: 8px; background: #000; border: 1px solid var(--line); }
+.sb .lesson-export-files tr[aria-current="true"] td { color: var(--text); }
 
 /* reviewers' comments (through Share links) beside the creator's own */
 .sb .lesson-mark.reviewer { background: var(--panel); color: var(--text); border-color: var(--accent); }

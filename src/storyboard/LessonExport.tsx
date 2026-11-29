@@ -1,9 +1,11 @@
 // The Export workspace of a lesson board: the lesson as a standalone artifact (tools/lesson-export.ts), a website
 // folder or a JavaScript library, with how the page sizes it and, when it has live conversations, where their lines are
 // answered: the export's own Node server (Claude, configured here) or a backend of the creator's. Each export is built
-// on this computer, can be opened here as it will run elsewhere, and downloads as a zip.
+// on this computer, can be opened here as it will run elsewhere, and downloads as a zip. Or a video of the whole flow,
+// played through by itself (LessonVideo.tsx).
 import { useCallback, useEffect, useState } from 'react';
 import { lang, tr } from '../i18n/index.ts';
+import LessonVideo from './LessonVideo.tsx';
 import type { StoryboardDoc } from './types.ts';
 
 type Format = 'site' | 'library';
@@ -24,6 +26,7 @@ export default function LessonExport({ doc }: { doc: StoryboardDoc }) {
   const [settings, setSettings] = useState<Settings | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [video, setVideo] = useState(false);
   const load = useCallback(async () => {
     try {
       const res = await fetch(api(doc.id)), body = await res.json() as Info & { error?: string };
@@ -57,14 +60,17 @@ export default function LessonExport({ doc }: { doc: StoryboardDoc }) {
         <div className="vfield">
           <span className="field-label">{tr('As')}</span>
           <div className="seg-btns" role="radiogroup" aria-label={tr('Export as')}>
-            <button role="radio" aria-checked={site} disabled={busy} onClick={() => set({ format: 'site' })}>{tr('Website (HTML + JS)')}</button>
-            <button role="radio" aria-checked={!site} disabled={busy} onClick={() => set({ format: 'library' })}>{tr('JavaScript library')}</button>
+            <button role="radio" aria-checked={!video && site} disabled={busy} onClick={() => { setVideo(false); set({ format: 'site' }); }}>{tr('Website (HTML + JS)')}</button>
+            <button role="radio" aria-checked={!video && !site} disabled={busy} onClick={() => { setVideo(false); set({ format: 'library' }); }}>{tr('JavaScript library')}</button>
+            <button role="radio" aria-checked={video} disabled={busy} onClick={() => setVideo(true)}>{tr('Video (MP4)')}</button>
           </div>
-          <p className="hint">{site
-            ? tr('A folder to upload to any static host: index.html, the player, the lesson and its files. Open it as a page, or frame it in another.')
-            : tr('A module for your own site or app: mount(element, options) or the <lesson-player> element, with the lesson beside it, types and a demo page.')}</p>
+          <p className="hint">{video
+            ? tr('The whole lesson played through by itself, as a learner would: each step\'s lines heard, its task done by a hand on the real controls, then on to the next. With its voice and sounds; live conversations answer from their written lines.')
+            : site
+              ? tr('A folder to upload to any static host: index.html, the player, the lesson and its files. Open it as a page, or frame it in another.')
+              : tr('A module for your own site or app: mount(element, options) or the <lesson-player> element, with the lesson beside it, types and a demo page.')}</p>
         </div>
-        <div className="vfield">
+        {!video && <div className="vfield">
           <span className="field-label">{tr('On the page')}<span>{tr('the card is {w} × {h}: set it with Viewport in the Lesson tab', { w: W, h: H })}</span></span>
           <div className="seg-btns" role="radiogroup" aria-label={tr('On the page')}>
             <button role="radio" aria-checked={settings.fit === 'window'} disabled={busy} onClick={() => set({ fit: 'window' })}>{tr('Fill the window')}</button>
@@ -74,14 +80,16 @@ export default function LessonExport({ doc }: { doc: StoryboardDoc }) {
           <p className="hint">{settings.fit === 'window' ? tr('As large as the browser window allows, in the card\'s aspect.')
             : settings.fit === 'width' ? tr('As wide as the element it is in; its height follows.')
             : tr('At {w} px wide, smaller only when the page is.', { w: W })}{!site && ` ${tr('The library\'s mount() takes fit too.')}`}</p>
-        </div>
-        {info.explore && <div className="vfield">
+        </div>}
+        {!video && info.explore && <div className="vfield">
           <span className="field-label">{tr('Links')}</span>
           <label className="check"><input type="checkbox" checked={settings.urlState} disabled={busy} onChange={e => set({ urlState: e.target.checked })} /> {tr('Keep the view in the page\'s address, so a link opens it where it was')}</label>
         </div>}
       </div>
 
-      {info.talk.length > 0 && <div className="export-mode lesson-export-talk">
+      {video && <LessonVideo doc={doc} />}
+
+      {!video && info.talk.length > 0 && <div className="export-mode lesson-export-talk">
         <h3>{tr('Live conversations')}</h3>
         <p className="hint">{off
           ? tr('{steps}: with no backend, the learner picks the tasks\' lines and the character says the answers written in the lesson. For static hosts such as GitHub Pages.', { steps: info.talk.map(s => `“${s.title}”`).join(', ') })
@@ -124,7 +132,7 @@ export default function LessonExport({ doc }: { doc: StoryboardDoc }) {
         {!off && !talk.server && ownEndpoint && <p className="hint warn">{tr('With no server in the export, give the address of a backend of yours: the README says what it receives and answers.')}</p>}
       </div>}
 
-      <div className="export-mode">
+      {!video && <div className="export-mode">
         <h3>{site ? tr('Website') : tr('JavaScript library')}</h3>
         <div className="lesson-export-actions">
           <button type="button" className="go" disabled={busy} onClick={() => void run()}>{busy ? tr('Exporting…') : last ? tr('Export again') : tr('Export')}</button>
@@ -144,7 +152,7 @@ export default function LessonExport({ doc }: { doc: StoryboardDoc }) {
             <tbody>{last.files.map(f => <tr key={f.path}><td>{f.path}</td><td>{size(f.bytes)}</td><td>{f.gzip ? size(f.gzip) : ''}</td></tr>)}</tbody>
           </table>
         </div>}
-      </div>
+      </div>}
     </div>
   </section>;
 }

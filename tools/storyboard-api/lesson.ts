@@ -11,6 +11,8 @@ import type { MotionDoc, Sequence } from '../../src/mg/types.ts';
 import { BOARD_NAME, type StoryboardDoc, type StoryScene } from '../../src/storyboard/types.ts';
 import { componentsOf, motionSource, projectDir, readMotion, updateMotion, writeMotion } from '../motion/store.ts';
 import { cancelLessonReview, lessonReviewStatus, lessonShots, startLessonReview } from '../lesson-review.ts';
+import { cancelLessonVideo, deleteLessonVideo, lessonVideoFile, lessonVideoStatus, startLessonVideo } from '../lesson-video.ts';
+import { serveFile } from '../serve-file.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from '../storyboard-store.ts';
 import { fail, readBody, reply, type Routes } from '../http.ts';
 import { talkTurn, type TalkTurn } from '../lesson-talk.ts';
@@ -210,6 +212,32 @@ export const lessonRoutes: Routes = async (req, res, url, query) => {
     if (body.steps !== undefined && !(Array.isArray(body.steps) && body.steps.length <= 60 && body.steps.every(s => typeof s === 'string'))) throw fail(400, 'steps is a list of step ids.');
     const shots = await lessonShots(board, body.steps as string[] | undefined);
     return reply(res, 200, { steps: shots.map(s => ({ step: s.step, title: s.title, states: s.shots.map(x => ({ knobs: x.knobs, measured: x.text, ...(body.pictures !== false && { plain: x.plain, marked: x.marked }) })) })) });
+  }
+
+  //   GET    …/lesson/video               {job, last, videos}: a recording at work, how the last ended, the videos kept (tools/lesson-video.ts)
+  //   POST   …/lesson/video               {fps?: 30|60, width?: 1280|1920|2560, from?: step}: records the whole flow, played by its autopilot
+  //   POST   …/lesson/video/cancel        stops it
+  //   GET    …/lesson/video/<name>.mp4    a video (?download for a file to save); DELETE removes it
+  const vd = /^\/api\/storyboards\/([^/]+)\/lesson\/video(\/cancel|\/[\w-]+\.mp4)?$/.exec(url);
+  if (vd) {
+    const board = decodeURIComponent(vd[1]);
+    if (!BOARD_NAME.test(board)) throw fail(400, `Invalid storyboard name "${board}".`);
+    const params = [...new URLSearchParams(query ?? '').keys()], allowed = vd[2]?.endsWith('.mp4') ? ['download'] : [];
+    if (params.some(k => !allowed.includes(k))) throw fail(400, `No parameter ${params.filter(k => !allowed.includes(k)).join(', ')} here.`);
+    if (!vd[2]) {
+      if (req.method === 'GET') return reply(res, 200, await lessonVideoStatus(board));
+      if (req.method !== 'POST') return false;
+      return reply(res, 200, await startLessonVideo(board, JSON.parse(await readBody(req) || '{}')));
+    }
+    if (vd[2] === '/cancel') { if (req.method !== 'POST') return false; return reply(res, 200, cancelLessonVideo(board)); }
+    const name = vd[2].slice(1);
+    if (req.method === 'DELETE') return reply(res, 200, await deleteLessonVideo(board, name));
+    if (req.method !== 'GET' && req.method !== 'HEAD') return false;
+    const file = lessonVideoFile(board, name);
+    if (!file || !existsSync(file)) throw fail(404, 'No such video.');
+    if (new URLSearchParams(query ?? '').has('download')) res.setHeader('Content-Disposition', `attachment; filename="${name}"`);
+    await serveFile(req, res, file, 'video/mp4');
+    return true;
   }
 
   // PATCH /api/storyboards/<board>/lesson/settings  {viewport: [w, h] | null}: the card's size, written to lesson.json

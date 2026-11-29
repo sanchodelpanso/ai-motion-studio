@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lesson recording</title>
+    <script>
+      // Recorded frame by frame (src/storyboard/lesson-record-page.ts): never live-reloaded, since Vite's reload of every
+      // page on an edit would end the recording. Vite's own socket is given a stand-in that never connects (as jobs.html).
+      (function () {
+        var Real = window.WebSocket;
+        function Socket(url, protocols) {
+          if (protocols === 'vite-hmr' || (Array.isArray(protocols) && protocols.indexOf('vite-hmr') >= 0) || protocols === 'vite-ping')
+            return { readyState: 0, url: String(url), protocol: '', addEventListener: function () {}, removeEventListener: function () {}, send: function () {}, close: function () {} };
+          return protocols === undefined ? new Real(url) : new Real(url, protocols);
+        }
+        Socket.prototype = Real.prototype;
+        Socket.CONNECTING = 0; Socket.OPEN = 1; Socket.CLOSING = 2; Socket.CLOSED = 3;
+        window.WebSocket = Socket;
+      })();
+    </script>
+    <style>html, body { margin: 0; height: 100%; background: #111; overflow: hidden; cursor: none; } #fit { position: relative; width: 100vw; height: 100vh; } #fit lesson-player { display: block; width: 100%; height: 100%; } #hand { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2147483647; }</style>
+  </head>
+  <body><div id="fit"></div><canvas id="hand"></canvas><script type="module" src="/src/storyboard/lesson-record-page.ts"></script></body>
+</html>

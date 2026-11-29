@@ -2,7 +2,8 @@
 // own, so its words light up on time whether it is heard or not: muted, or before the browser lets sound play, it runs
 // silently and its subtitles still say it. The sound itself is an <audio> element (its pitch kept when played slow);
 // the file is decoded once too, for its waveform. Word times come from the line (forced-aligned when it was spoken),
-// or are estimated from where the speech is in the file.
+// or are estimated from where the speech is in the file. A recording of the lesson (lesson-record-page.ts) is told of each
+// line as it starts and as it is cut (`tap`), and mixes the files into a track of its own.
 import type { Line } from './types.ts';
 
 export interface Playing { id: string; rate: number; stop(): void }
@@ -16,6 +17,8 @@ export class Voice {
   private current: Current | null = null;
   /** How many lines were started, heard or silent (for checks). */
   readonly played: Record<string, number> = {};
+  /** Told of each line as it starts (its rate) and as it is cut short (a recording of the lesson). */
+  tap: ((e: { id: string; rate: number } | { stop: string }) => void) | null = null;
 
   constructor(readonly lines: Record<string, Line>, private readonly root: URL, private readonly muted: () => boolean) {}
 
@@ -86,6 +89,7 @@ export class Voice {
     if (!line) return null;
     this.stop();
     this.played[id] = (this.played[id] ?? 0) + 1;
+    this.tap?.({ id, rate });
     const el = this.muted() ? null : this.els.get(id) ?? null;
     const cur: Current = { id, el, raf: 0, t0: performance.now(), rate, done: false, tick, end };
     this.current = cur;
@@ -111,6 +115,7 @@ export class Voice {
     const c = this.current;
     if (!c) return;
     this.current = null; c.done = true;
+    this.tap?.({ stop: c.id });
     cancelAnimationFrame(c.raf);
     if (c.el) { c.el.pause(); }
   }

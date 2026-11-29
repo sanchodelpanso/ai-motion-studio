@@ -24,11 +24,11 @@ async function open(): Promise<Page> {
 }
 /**
  * Another page of the studio in the same browser (a lesson alone, lesson-check.html): the caller's own, to close when
- * done. `path` from the dev server's root, with its query.
+ * done. `path` from the dev server's root, with its query; `scale`, device pixels to a CSS pixel (a recording's size).
  */
-export async function studioPage(path: string, viewport: { width: number; height: number }): Promise<Page> {
+export async function studioPage(path: string, viewport: { width: number; height: number }, scale = 1): Promise<Page> {
   await mgPage();
-  const url = await ensureStudio(), p = await browser!.newPage({ viewport });
+  const url = await ensureStudio(), p = await browser!.newPage({ viewport, deviceScaleFactor: scale });
   await p.goto(`${url}${path}`);
   return p;
 }
