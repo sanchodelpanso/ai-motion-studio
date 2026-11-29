@@ -103,6 +103,86 @@ function coinFlip(u, o = {}) {
   const { turns = 2, rise = 150, tails = false } = o, e = clamp(u), n = Math.round(turns) + (tails ? .5 : 0);
   return { turn: n * (1 - Math.pow(1 - e, 1.6)), lift: e >= 1 ? 0 : rise * Math.sin(Math.PI * e) };
 }
+// herdDay(c, o = {x0 = 800, y = 430, px = 26.8, n = 12, time, herd, run, crash = -22.61, k, a, sigma = .92}): why a day
+// that should be a ripple becomes a crash, with the crowd and the price ball (frame px, screen space; sized to fill
+// the frame: figurines about 95 px tall, the ball 64 across, 0 % at the frame's middle).
+// The price ball rests on a hairline at y. Buyers stand to its left and push it right, sellers to its right and push it
+// left, each hopping at it on their own clock (`time`, seconds). Every hop lands as a tap: strike marks on that side of
+// the ball, and the ball nudged the other way. About as many each way, so the taps cancel and the ball only trembles
+// (its return rides over it). Under the crowd lies a card ruler of one day's return, the same length either way (`px`
+// px a percent), a pale cobalt band on it where ordinary days fall (within three sigma), bracketed and named under the
+// ruler from the start; a pointer drops from the ball to it, so no figure ever stands on a number.
+// herd 0 → 1: the buyers turn crimson and leave, one setting off the next across their block, walk round under the
+// ball and join the sellers (selling because others sell); the counts over the two sides say it. run 0 → 1: with
+// nobody left to push back, the whole crowd, crimson now, drives the ball along the line to `crash`, running after it.
+// Returns {bx, v, buyers, sellers, top}: where the ball is, its return, the two counts, and the crowd's top edge.
+function herdDay(c, o = {}) {
+  const { x0 = 800, y = 430, px = 26.8, n = 12, time = 0, k = 0, a = 1, crash = -22.61, sigma = .92 } = o, herd = clamp(o.herd || 0), run = clamp(o.run || 0);
+  if (a <= 0) return null;
+  const span = Math.ceil(Math.abs(crash) / 5) * 5 + 1.5, xl = x0 - span * px, xr = x0 + span * px, ry = y + 172, hgt = 80, ink = role('ink', k), soft = role('soft', k), cob = role('cobalt', k);
+  c.save(); c.globalAlpha *= a;
+  // the ruler under the crowd: a strip of card, a tick a percent, a figure every five
+  card(c, x0, ry, xr - xl, hgt, { lift: .5, k });
+  c.fillStyle = P.cobalt; c.globalAlpha *= .14; c.fillRect(x0 - 3 * sigma * px, ry - hgt / 2 + 1, 6 * sigma * px, hgt - 2); c.globalAlpha /= .14;
+  c.strokeStyle = P.inkSoft; c.lineWidth = 1.3; c.beginPath();
+  for (let q = -Math.floor(span); q <= Math.floor(span); q++) { const tx = Math.round(x0 + q * px) + .5, l = q % 5 === 0 ? 20 : 9; c.moveTo(tx, ry - hgt / 2 + 2); c.lineTo(tx, ry - hgt / 2 + 2 + l); }
+  c.stroke();
+  for (let q = -Math.floor(span / 5) * 5; q <= span; q += 5) num(c, sgn(q, 0), x0 + q * px, ry + 16, { size: 22, col: q === 0 ? P.ink : P.inkSoft, align: 'center', w: q === 0 ? 700 : 500 });
+  // where ordinary days fall, named from the start
+  const b0 = x0 - 3 * sigma * px, b1 = x0 + 3 * sigma * px, by = ry + hgt / 2 + 14;
+  c.strokeStyle = cob; c.lineWidth = 1.8; c.beginPath(); c.moveTo(b0, by - 8); c.lineTo(b0, by); c.lineTo(b1, by); c.lineTo(b1, by - 8); c.stroke();
+  caps(c, 'Ordinary days', x0, by + 22, { size: 21, col: cob, align: 'center', track: 3.2 });
+  // the line the ball rests on
+  c.strokeStyle = role('rule', k); c.lineWidth = 2; c.beginPath(); c.moveTo(xl, y + .5); c.lineTo(xr, y + .5); c.stroke();
+  const e = run * run * (3 - 2 * run), place = (side, col, row) => [side * (90 + col * 62 + (row % 2) * 14), (row - 1.5) * 60], list = [];
+  // the order the buyers leave in: a wave across their block from its far corner, each setting off the next
+  const turnOf = j => (((2 - j % 3) + Math.floor(j / 3) * .62) / 3.86) * .9 + hash(j, 83) * .05, rank = j => { let r = 0; for (let q = 0; q < n; q++) if (turnOf(q) < turnOf(j) || (turnOf(q) === turnOf(j) && q < j)) r++; return r; };
+  let gone = 0, taps = 0, hitL = 0, hitR = 0;
+  for (let side = -1; side <= 1; side += 2) for (let j = 0; j < n; j++) {
+    const col = j % 3, row = Math.floor(j / 3), i = (side < 0 ? 0 : n) + j, rk = side < 0 ? rank(j) : 0;
+    const q = side < 0 ? clamp((herd - turnOf(j) * .8) / .2) : 0, w = clamp((q - .25) / .75), ww = w * w * (3 - 2 * w), walking = q > 0 && q < 1;
+    if (q >= 1) gone++;
+    const A = place(side, col, row), B = side < 0 ? place(1, 3 + Math.floor(rk / 4), rk % 4) : A, far = side < 0 ? 3 + Math.floor(rk / 4) : col;
+    // the crowd keeps its places round 0 while calm, and runs after the ball in the run (never ahead of it; the far columns trail most)
+    const base = x0 + crash * e * px + (14 + far * 9) * Math.sin(Math.PI * run);
+    let fx = base + (1 - ww) * (1 - ww) * A[0] + ww * ww * B[0], fy = y + (1 - ww) * (1 - ww) * A[1] + 2 * (1 - ww) * ww * (150 + row * 4) + ww * ww * B[1];
+    // its hop at the ball: on its own clock while the pushes are independent, all in step once they run
+    const selling = side > 0 || q >= 1, T = .9 + 1.1 * hash(i, 81), ph = (((time / T + hash(i, 82)) % 1) + 1) % 1, own = ph < .26 ? Math.sin(Math.PI * ph / .26) : 0;
+    const sp = (((time / .36 + far * .2) % 1) + 1) % 1, step = sp < .5 ? Math.sin(Math.PI * sp / .5) : 0, inStep = selling ? clamp(run * 6) : 0;
+    const hop = walking ? (q < .25 ? 0 : Math.abs(Math.sin(w * Math.PI * 5)) * .6) : lerp(own, step, inStep);
+    if (!walking) {
+      fx += (selling ? -1 : 1) * 13 * own * (1 - inStep);
+      // the tap its hop lands on the ball, fading over a third of its beat
+      const g = ph >= .13 && ph < .48 ? 1 - (ph - .13) / .35 : 0, hit = lerp(g, sp < .3 ? 1 - sp / .3 : 0, inStep);
+      taps += (selling ? -1 : 1) * g * (1 - inStep); if (selling) hitR = Math.max(hitR, hit); else hitL = Math.max(hitL, hit);
+    }
+    // a buyer turns crimson before it sets off; in the run the sellers who were always there turn too: one crowd, one way
+    const m = side < 0 ? clamp(q * 5) : clamp(e * 2.6 - col * .2);
+    if (m < 1) list.push({ id: 'figure-stone', x: fx, y: fy, sc: 1.75, lift: 9 * hop, a: 1 - m });
+    if (m > 0) list.push({ id: 'figure-crimson', x: fx, y: fy, sc: 1.75, lift: 9 * hop, a: m });
+  }
+  // the ball's return: the taps adding up to next to nothing, a lean as the buyers go, then the run
+  const v0 = .22 * taps - 1.5 * herd * herd, v = lerp(v0, crash, e), bx = x0 + v * px, red = clamp(e * 2.2);
+  if (red < 1) list.push({ id: 'ball-stone', x: bx, y, sc: 3.2, a: 1 - red });
+  if (red > 0) list.push({ id: 'ball-crimson', x: bx, y, sc: 3.2, a: red });
+  // the pointer from the ball to the ruler
+  const hot = v < -3 * sigma, pc = hot ? role('crimson', k) : ink;
+  c.strokeStyle = pc; c.fillStyle = pc; c.lineWidth = 1.6; c.beginPath(); c.moveTo(bx + .5, y + 30); c.lineTo(bx + .5, ry - hgt / 2 - 3); c.stroke();
+  c.beginPath(); c.moveTo(bx, ry - hgt / 2 + 3); c.lineTo(bx - 7, ry - hgt / 2 - 9); c.lineTo(bx + 7, ry - hgt / 2 - 9); c.closePath(); c.fill();
+  things(c, list);
+  // the taps as strike marks on the side of the ball they land on
+  c.strokeStyle = pc; c.lineWidth = 2.6; c.lineCap = 'round';
+  for (const [sd, h] of [[-1, hitL], [1, hitR]]) if (h > .04) { c.save(); c.globalAlpha *= .75 * h; c.beginPath(); for (const an of [-.5, 0, .5]) { c.moveTo(bx + sd * Math.cos(an) * 38, y - 4 + Math.sin(an) * 38); c.lineTo(bx + sd * Math.cos(an) * (46 + 6 * h), y - 4 + Math.sin(an) * (46 + 6 * h)); } c.stroke(); c.restore(); }
+  num(c, Math.abs(v) < .05 ? '0.0%' : sgn(v, 1), bx, y - 62, { size: 27, col: pc, align: 'center', w: 700, a: 1 - clamp((e - .86) * 8) });
+  // what the picture says in figures: the two sides' counts
+  const buyers = n - gone, sellers = n + gone, ca = 1 - clamp(run * 4), ly = y - 266, sx = x0 + 142 + gone * 15.5;
+  if (ca > 0) {
+    caps(c, 'Buyers', x0 - 142, ly, { size: 22, col: soft, align: 'center', track: 3.4, a: ca }); num(c, String(buyers), x0 - 142, ly + 40, { size: 42, col: ink, align: 'center', w: 700, a: ca });
+    caps(c, 'Sellers', sx, ly, { size: 22, col: gone ? role('crimson', k) : soft, align: 'center', track: 3.4, a: ca }); num(c, String(sellers), sx, ly + 40, { size: 42, col: gone ? role('crimson', k) : ink, align: 'center', w: 700, a: ca });
+  }
+  c.restore();
+  return { bx, v, buyers, sellers, top: y - 185 };
+}
 // stampStrike(c, x, y, s, o = {sc = 1, a = 1}): the rubber stamp striking the page at x, y (where its die lands) as s goes
 // 0 → 1: it comes down fast from above (0 – .3, its shadow closing in under it), presses (.3 – .42, a small squash), lifts
 // straight off (.42 – .8, the shadow sliding away and softening) and is gone (.8 – 1). Returns true once it has struck:

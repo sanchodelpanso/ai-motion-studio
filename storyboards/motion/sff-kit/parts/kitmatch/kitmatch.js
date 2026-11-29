@@ -41,25 +41,15 @@ function _mSquares(c, t) {
   caps(c, 'Average area', mu - 330, 806, { size: 30, align: 'right', a: fa, col: P.ink, track: 3 });
   formula(c, [{ op: '=' }, '4', { gap: .5 }, '→', { gap: .5 }, { t: 'σ', role: 'cobalt' }, { op: '=' }, { sqrt: ['4'] }, { op: '=' }, '2%'], mu - 322, 822, { size: 54, align: 'left', a: fa });
 }
-function _mPushes(c, t) {
-  // reference: a day's pushes as card arrows up and down round the 0 % line, then the crash's one heavy arrow through them
-  const y0 = 546, p = clamp(t / 1.2), crash = clamp((t - 2.4) / 1.1), e = 1 - Math.pow(1 - crash, 2.4), tip = lerp(1900, 190, e);
-  axisX(c, 30, 1500, y0, Array.from({ length: 10 }, (_, i) => ({ x: 60 + i * 160 })), { tick: 9 }); num(c, '0%', 1520, y0, { size: 24, align: 'left' });
-  const list = [];
-  for (let i = 0; i < 44; i++) {
-    const x = 96 + (i % 11) * 142 + (hash(i, 51) - .5) * 60, y = 120 + Math.floor(i / 11) * 212 + (hash(i, 52) - .5) * 90, up = hash(i, 53) < .5, tone = hash(i, 54) < .66 ? 'cobalt' : 'teal';
-    const hit = clamp((x - tip) / 260), near = Math.abs(y - 430) < 250 ? 1 : .45, turn = hit * near * (hash(i, 56) - .5) * 3.4;
-    if (x < 400 && y < 330) continue;      // the label's own room
-    list.push({ id: 'arrow-' + tone + (up ? '-up' : '-down'), x: x - hit * near * 70, y: y + hit * near * (y < 430 ? -46 : 46), sc: 1.02, a: clamp(p * 3 - hash(i, 55) * 2), rot: turn || 0 });
-  }
-  for (const q of list) propShadow(c, q.id, q.x, q.y, q);
-  for (const q of list) prop(c, q.id, q.x, q.y, { ...q, shadow: false });
-  if (crash > 0) {
-    const bk = clamp((crash - .7) * 3.4), la = clamp((crash - .8) * 5);
-    burst3(c, 196, 442, 2.5 * bk);
-    crashArrow3(c, tip + 495, 442, 3);
-    serif(c, 'CRASH', 196, 212, { size: 40, w: 800, col: P.crimson, align: 'center', a: la }); serif(c, 'DAY', 196, 256, { size: 40, w: 800, col: P.crimson, align: 'center', a: la });
-  }
+function _mHerd(c, t) {
+  // The reference showed a day's pushes as card arrows and the crash as one heavy arrow through them. The creator asked
+  // for a different picture (2026-11-29): the crowd and the price ball, the series' own props. Independent pushes cancel;
+  // the buyers cross over one after another; the crowd drives the ball down the ruler.
+  const herd = clamp((t - 2) / 2.6), run = clamp((t - 4.65) / 1.5), r = herdDay(c, { time: t, herd, run });
+  const cap = (text, t0, t1, col) => caps(c, text, 800, 812, { size: 24, col, align: 'center', track: 4.5, w: 600, a: Math.min(clamp((t - t0) * 3), 1 - clamp((t - t1) * 3)) });
+  cap('Independent pushes cancel', .3, 2.1, P.inkSoft); cap('Selling because others sell', 2.5, 4.5, P.crimson); cap('The pushes line up', 5, 99, P.crimson);
+  const fa = clamp((run - .86) * 8);
+  if (fa > 0) { bigFigure(c, '−22.6%', r.bx + 470, 302, { size: 96, align: 'left', a: fa }); eventTag(c, '19 Oct 1987', r.bx + 470 + 118, 382, { tone: 'crimson', p: clamp((run - .9) * 10), size: 22 }); }
 }
 function _mStamp(c, t) {
   // reference: on obsidian, the fund's fact sheet in a hairline frame; the crimson stamp comes down and leaves the figure
@@ -76,6 +66,6 @@ function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const t = ch.t || 0, page = p.page || 'coin-market';
   c.save(); c.globalAlpha *= a; c.translate(-W / 2, -H / 2);
-  (page === 'galton' ? _mGalton : page === 'squares' ? _mSquares : page === 'pushes' ? _mPushes : page === 'stamp' ? _mStamp : page === 'card' ? _mCard : _mCoinMarket)(c, t);
+  (page === 'galton' ? _mGalton : page === 'squares' ? _mSquares : page === 'herd' ? _mHerd : page === 'stamp' ? _mStamp : page === 'card' ? _mCard : _mCoinMarket)(c, t);
   c.restore();
 }

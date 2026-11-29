@@ -3,7 +3,7 @@
  "version": 1,
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["formulacard","galton3","kitpage","prop","sheet","stage","sting","kitmatch"]
+  "order": ["formulacard","galton3","kitpage","prop","sheet","stage","sting","kitmatch","herd"]
  },
  "sequences": {"$files":"takes/*/take.json","order":["kit@sheet","kit@refs"]},
  "look": "video",
