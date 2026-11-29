@@ -41,15 +41,15 @@ function _mSquares(c, t) {
   caps(c, 'Average area', mu - 330, 806, { size: 30, align: 'right', a: fa, col: P.ink, track: 3 });
   formula(c, [{ op: '=' }, '4', { gap: .5 }, '→', { gap: .5 }, { t: 'σ', role: 'cobalt' }, { op: '=' }, { sqrt: ['4'] }, { op: '=' }, '2%'], mu - 322, 822, { size: 54, align: 'left', a: fa });
 }
-function _mHerd(c, t) {
-  // The reference showed a day's pushes as card arrows and the crash as one heavy arrow through them. The creator asked
-  // for a different picture (2026-11-29): the crowd and the price ball, the series' own props. Independent pushes cancel;
-  // the buyers cross over one after another; the crowd drives the ball down the ruler.
-  const herd = clamp((t - 2) / 2.6), run = clamp((t - 4.65) / 1.5), r = herdDay(c, { time: t, herd, run });
-  const cap = (text, t0, t1, col) => caps(c, text, 800, 812, { size: 24, col, align: 'center', track: 4.5, w: 600, a: Math.min(clamp((t - t0) * 3), 1 - clamp((t - t1) * 3)) });
-  cap('Independent pushes cancel', .3, 2.1, P.inkSoft); cap('Selling because others sell', 2.5, 4.5, P.crimson); cap('The pushes line up', 5, 99, P.crimson);
-  const fa = clamp((run - .86) * 8);
-  if (fa > 0) { bigFigure(c, '−22.6%', r.bx + 470, 302, { size: 96, align: 'left', a: fa }); eventTag(c, '19 Oct 1987', r.bx + 470 + 118, 382, { tone: 'crimson', p: clamp((run - .9) * 10), size: 22 }); }
+function _mNails(c, t) {
+  // The reference showed a day's pushes as card arrows and the crash as one heavy arrow through them. The creator chose
+  // another picture (2026-11-29, from four sketches): the board that made the bell, with every nail tipping one way.
+  const herd = clamp((t - 2.6) / 2), run = clamp((t - 4.8) / 2), r = tippedBoard(c, { time: t, herd, run });
+  // the left third says in the series' serif what the board is doing, until the day's figure takes its place
+  const say = (l1, l2, t0, t1, col) => { const al = Math.min(clamp((t - t0) * 3), 1 - clamp((t - t1) * 3)); serif(c, l1, 80, 290, { size: 54, w: 700, col, a: al }); serif(c, l2, 80, 356, { size: 54, w: 700, col, a: al }); };
+  say('Each nail tosses', 'its own coin.', .3, 2.75, P.ink); say('Each nail copies', 'the one above.', 2.85, 6.3, P.crimson);
+  const fa = clamp((run - .9) * 10);
+  if (fa > 0) { bigFigure(c, '−22.6%', 80, 420, { size: 104, align: 'left', a: fa }); eventTag(c, '19 Oct 1987', 80 + 150, 512, { tone: 'crimson', p: clamp((run - .93) * 14), size: 28 }); }
 }
 function _mStamp(c, t) {
   // reference: on obsidian, the fund's fact sheet in a hairline frame; the crimson stamp comes down and leaves the figure
@@ -66,6 +66,6 @@ function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const t = ch.t || 0, page = p.page || 'coin-market';
   c.save(); c.globalAlpha *= a; c.translate(-W / 2, -H / 2);
-  (page === 'galton' ? _mGalton : page === 'squares' ? _mSquares : page === 'herd' ? _mHerd : page === 'stamp' ? _mStamp : page === 'card' ? _mCard : _mCoinMarket)(c, t);
+  (page === 'galton' ? _mGalton : page === 'squares' ? _mSquares : page === 'nails' ? _mNails : page === 'stamp' ? _mStamp : page === 'card' ? _mCard : _mCoinMarket)(c, t);
   c.restore();
 }

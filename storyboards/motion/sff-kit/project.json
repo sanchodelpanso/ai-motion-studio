@@ -3,9 +3,9 @@
  "version": 1,
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["formulacard","galton3","kitpage","prop","sheet","stage","sting","kitmatch","herd"]
+  "order": ["formulacard","galton3","kitpage","prop","sheet","stage","sting","kitmatch","herd","kitideas","tipboard"]
  },
- "sequences": {"$files":"takes/*/take.json","order":["kit@sheet","kit@refs"]},
+ "sequences": {"$files":"takes/*/take.json","order":["kit@sheet","kit@refs","kit@ideas"]},
  "look": "video",
  "play": {"kit":"kit@refs"}
 }

@@ -9,14 +9,14 @@
   {"params":{"page":"coin-market"},"id":"match-coin-market","type":"kitmatch","about":"The reference's coin-market frame rebuilt with the kit.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
   {"params":{"page":"galton"},"id":"match-galton","type":"kitmatch","about":"The reference's galton frame rebuilt with the kit.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
   {"params":{"page":"squares"},"id":"match-squares","type":"kitmatch","about":"The reference's squares frame rebuilt with the kit.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
-  {"params":{"page":"herd"},"id":"match-herd","type":"kitmatch","about":"The reference's herd frame rebuilt with the kit.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"page":"nails"},"id":"match-nails","type":"kitmatch","about":"The reference's nails frame rebuilt with the kit.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
   {"params":{"page":"stamp"},"id":"match-stamp","type":"kitmatch","about":"The reference's stamp frame rebuilt with the kit.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
   {"params":{"page":"card"},"id":"match-card","type":"kitmatch","about":"The reference's card frame rebuilt with the kit.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1795988363857,
+  "at": 1795989585907,
   "notes": "Six frames of the creator's reference videos rebuilt with the kit (docs/statistics-for-finance/toolkit.md)."
  }
 }

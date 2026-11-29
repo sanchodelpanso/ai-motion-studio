@@ -1,7 +1,7 @@
-// The toolkit against the reference videos, on board sff-kit: six of their frames rebuilt (the pushes as the crowd and
-// the price ball, at the creator's request), five seconds each and eight for the crowd.
+// The toolkit against the reference videos, on board sff-kit: six of their frames rebuilt (the pushes as the Galton board
+// whose nails all tip one way, the creator's choice), five seconds each and eight for the board.
 export function build() {
-  const pages = [['coin-market', 5], ['galton', 5], ['squares', 5], ['herd', 8], ['stamp', 5], ['card', 5]], L = pages.reduce((s, p) => s + p[1], 0), I = [], C = [];
+  const pages = [['coin-market', 5], ['galton', 5], ['squares', 5], ['nails', 8], ['stamp', 5], ['card', 5]], L = pages.reduce((s, p) => s + p[1], 0), I = [], C = [];
   const node = (o) => I.push({ params: {}, ...o, at: { x: 0, y: 0, a: 1, rot: 0, sc: 1, ...o.at } });
   const keys = (target, channel, pts) => { const k = pts.map(([t, v, e]) => (e ? [+(t / L).toFixed(6), v, e] : [+(t / L).toFixed(6), v])); if (k[0][0] > 0) k.unshift([0, k[0][1]]); C.push({ id: `${target}-${channel}-k${C.length + 1}`, target, verb: 'keys', channel, keys: k, start: { at: 0 }, length: L, by: 'hand', moment: 'at-0' }); };
   node({ id: 'camera', type: 'camera', about: 'Straight on the page, holding.', params: { view: [800, 450, 1] } });

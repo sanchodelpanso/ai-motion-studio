@@ -27,7 +27,7 @@ Why not whole scenes in 3D with a Blender final: an 11-minute episode at about 4
 | The bell, the ±1σ band, sigma ticks, tail days as crimson balls | `bell({band})`, `sigmaRuler`, `tailZone`, `ball3(…, 'crimson')` |
 | Distances squared into real squares, AVERAGE AREA = 4 → σ = √4 | `areaSquare`, `dimLine`, `formula` |
 | The formula on a heavy card, turned, with a long soft shadow | `card`, `formulaCard`, `FORMULAS` (part `formulacard`) |
-| A day's pushes as card arrows, then the crash's one heavy arrow and its burst | Replaced at the creator's request (2026-11-29) by the crowd and the price ball: `herdDay` (part `herd`). The arrow props stay in the kit (`arrow3`, `crashArrow3`, `burst3`). |
+| A day's pushes as card arrows, then the crash's one heavy arrow and its burst | Replaced at the creator's request (2026-11-29) by the Galton board whose nails all tip one way: `tippedBoard` (part `tipboard`). The arrow props stay in the kit (`arrow3`, `crashArrow3`, `burst3`). |
 | The fund fact sheet, a crimson rubber stamp leaving VOLATILITY 15.8% · ASSUMES THE BELL | model `sff-stamp` → `factSheet`, `stampMark`, `stamp3` (part `sheet`) |
 | The cobalt sphere and the rising curve, the title in a heavy serif | model `sff-sphere` → `sphere3`, `sCurve`, `sting()` (part `sting`) |
 
@@ -103,11 +103,11 @@ The series look is `scripts/sff1/style.head.js` (palette `P`, `role()`, type, `s
 | `40-charts.js` | `plotBox`, `seriesPts`, `linePath`, `axisX`, `axisY`, `bell`, `bellPts`, `sigmaRuler`, `bars`, `tailZone`, `areaSquare`, `dimLine`, `callout`, `eventTag`, `bigFigure`, `sCurve` |
 | `50-cards.js` | `card`, `formula` (a small maths setter: fractions, roots, sub and superscripts, each term underlined in its role's colour), `FORMULAS`, `formulaCard`, `ledger`, `factSheet`, `FACT_ROWS`, `stampMark` |
 | `60-instruments.js` | `gauge` (episode 3), `beliefBar` (6), `slider` (7), `dotGrid` (6) |
-| `70-things.js` | `galtonGeo`, `galtonDeal`, `galtonBall`, `galton3`, `pile3`, `crowd3`, `herdDay`, `coinFlip`, `stampStrike`, `sting` |
+| `70-things.js` | `galtonGeo`, `galtonDeal`, `galtonBall`, `galton3`, `pile3`, `crowd3`, `tippedBoard`, `herdDay`, `coinFlip`, `stampStrike`, `sting` |
 
 `FORMULAS` holds the one formula of each episode: `sd`, `drag`, `mix`, `sharpe`, `var`, `bayes`, `kelly`, `z`.
 
-Shared parts (`scripts/sff/parts`), each a thin wrapper over a helper so every episode places the same thing: `stage`, `prop`, `sting`, `galton3`, `herd` (the crowd and the price ball), `formulacard`, `sheet` (the fact sheet with its stamp), and the two review parts `kitpage` and `kitmatch`.
+Shared parts (`scripts/sff/parts`), each a thin wrapper over a helper so every episode places the same thing: `stage`, `prop`, `sting`, `galton3`, `tipboard` (the board whose nails all tip one way), `herd` (the crowd and the price ball, built and set aside), `formulacard`, `sheet` (the fact sheet with its stamp), and the two review parts `kitpage` and `kitmatch`.
 
 ![The signature sting](toolkit/sting.jpg)
 ![Charts](toolkit/charts.jpg)
@@ -141,7 +141,7 @@ Episode 1 has not been moved onto it (its v3.1 pilot is with the creator). Movin
 
 | Episode | Main picture | From the kit | Still to draw in its own turn |
 |---|---|---|---|
-| 1 Random? | days pile into a histogram, the bell over it, 1987 off the table | `galton3`, `pile3`, `tile3`, `bell`, `sigmaRuler`, `tailZone`, `coin3`, `herd`, `areaSquare`, `formulaCard('sd')`, `sheet` row 0, `sting` | the broken axis for −22.6% |
+| 1 Random? | days pile into a histogram, the bell over it, 1987 off the table | `galton3`, `pile3`, `tile3`, `bell`, `sigmaRuler`, `tailZone`, `coin3`, `tipboard`, `areaSquare`, `formulaCard('sd')`, `sheet` row 0, `sting` | the broken axis for −22.6% |
 | 2 +50% then −50% | the multiplication ladder, a thousand paths | `coin3`, `ledger`, `linePath`, `formulaCard('drag')`, `sheet` row 2 | the fan of paths, the log-axis switch |
 | 3 Diversification | two wobbling paths, the correlation gauge | `gauge`, `linePath`, `slider` (weights), `formulaCard('mix')`, `sheet` row 3, teal props | the scatter cloud for beta |
 | 4 Skill or luck | the narrowing error band, managers thinning | `crowd3`, `figure3`, `formulaCard('sharpe')`, `sheet` row 4 | the band chart, the halving funnel |
@@ -152,7 +152,7 @@ Episode 1 has not been moved onto it (its v3.1 pilot is with the creator). Movin
 
 ## Checked, and not
 
-- Six reference frames rebuilt with the kit and laid beside the originals: [first three](toolkit/match-a.jpg), [second three](toolkit/match-b.jpg) (its first row sets the reference's arrows beside the crowd picture that replaced them).
+- Six reference frames rebuilt with the kit and laid beside the originals: [first three](toolkit/match-a.jpg), [second three](toolkit/match-b.jpg) (its first row sets the reference's arrows beside the board picture that replaced them).
 - Three reviewers (art direction against the references, staging and legibility, motion) went through the sheets and animation strips on 2026-11-29. Their findings that held up at full size were carried out:
   - light: a low sun with long soft shadows, a sunlight wedge on the page, a coin that reads as struck metal, a burgundy painted stamp, a glazed sphere with an uneven glaze (so its roll is seen), the crash arrow and burst as slabs with a near edge;
   - staging: every fact-sheet mark stays inside its own row, the stamp strikes the right half of that row only, labels sit under their dots, underlines clear fraction bars, sub and superscripts are larger, axis ticks are 14 px or more;
@@ -171,6 +171,6 @@ Episode 1 has not been moved onto it (its v3.1 pilot is with the creator). Movin
 4. **Squared distances are drawn to scale.** The reference sets the four squares side by side; to scale the two 9s stand on the line and the two 1s hang under it.
 5. **The Galton run is dealt.** A short run of true coin flips is lumpy (170 balls over ten bins came out as a plateau), so `galton3` deals each bin its binomial share and shuffles the order: the same machine with the luck of a very long run. `fair: true` flips a true coin at every nail.
 6. **The stamp's mark is small and stays in its row.** The reference stamps one large mark across the sheet. Five episodes stamp this sheet, so each row carries its figure and, under it, its blind spot as a compact mark; the large `stampMark` is still there for a single hero beat.
-7. **The pushes are a crowd, not arrows.** The reference shows a day's pushes as card arrows and the crash as one heavy arrow through them. The creator asked for a different picture, and episode 1 already has its own: the crowd that nudges the price. In `herdDay` buyers stand left of a price ball and sellers right of it, hopping at it on their own clocks, so it only trembles: every hop lands as a visible tap, and the two sides' taps cancel (BUYERS 12, SELLERS 12, +0.2% over the ball, a pointer to the ruler under them). The buyers then turn crimson and cross over, one setting off the next, and the whole crowd drives the ball along the ruler to −22.6%, with ORDINARY DAYS bracketed at 0 on the ruler throughout. One reviewer read it with the sound off and got the cause and the effect; its notes (the push was not visible, the band was unnamed, the crowd sat at the right edge) were carried out.
+7. **The pushes are the board's own nails, not arrows.** The reference shows a day's pushes as card arrows and the crash as one heavy arrow through them. The creator asked for a different picture; a first try (the crowd and the price ball, `herdDay`, still in the kit) was set aside, and from a sheet of four sketches ([the sheet](toolkit/ideas-pushes.jpg): coins that copy, nails that tip one way, dominoes, pendulums) the creator chose the nails. In `tippedBoard` the Galton board stands on its card with the pile of ordinary days in its bins; three balls zigzag down, each nail tossing its own coin, and land in the middle. Then row after row the nails lean left and turn crimson, each as the one above it did. One more ball is let go: every nail sends it left, it runs down the board's left edge, leaves the card and rolls out across the bare page to −22.6%, on a stretch of the ruler that lies past a break. Each nail carries its coin where it can be seen: a small paddle that swings left or right on the nail's own clock, then is held to the left. One reviewer read a first version with the sound off: it saw "red nails send one ball far away" but not that the nails now push one way, so the paddles, the ball bouncing down the nails themselves, the larger board and type, and the named break came from its notes. The reworked version was not reviewed again.
 
-![The crowd and the price ball](toolkit/herd.jpg)
+![The board whose nails all tip one way](toolkit/nails.jpg)
