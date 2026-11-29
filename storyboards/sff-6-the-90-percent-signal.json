@@ -7,18 +7,18 @@
   "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 6, the first of Act 2; no fact sheet). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
   "duration": 900,
   "legend": [
-    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
-    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
-    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
-    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+    { "color": "#1E4D8C", "label": "Cobalt blue: the model, the average, the expectation" },
+    { "color": "#9A958C", "label": "Warm stone: what actually happened, the typical outcome" },
+    { "color": "#C2272D", "label": "Deep crimson (hatched on zones): the tail, the loss, ruin" },
+    { "color": "#14171F", "label": "Deep ink and warm greys on sunlit alabaster: editorial serif, axes, labels" }
   ],
   "categories": {
-    "hook": { "label": "Hook", "color": "#171715" },
-    "mechanism": { "label": "Mechanism", "color": "#25345E" },
-    "beat": { "label": "Story beat", "color": "#8A8577" },
-    "twist": { "label": "Twist", "color": "#C84B31" },
-    "formula": { "label": "Formula", "color": "#4E826E" },
-    "close": { "label": "Close", "color": "#8A8577" }
+    "hook": { "label": "Hook", "color": "#14171F" },
+    "mechanism": { "label": "Mechanism", "color": "#1E4D8C" },
+    "beat": { "label": "Story beat", "color": "#9A958C" },
+    "twist": { "label": "Twist", "color": "#C2272D" },
+    "formula": { "label": "Formula", "color": "#1E4D8C" },
+    "close": { "label": "Close", "color": "#5C5852" }
   },
   "chapters": [
     { "id": "hook", "name": "Hook", "title": "Nine of the last five recessions" },
@@ -27,8 +27,8 @@
     { "id": "close", "name": "Close", "title": "Close" }
   ],
   "entities": [
-    { "id": "grid", "name": "The grid of months", "means": "exactly 1,000 dots (40 × 25) in time order: 10 crash months in terracotta, calm months in grey" },
-    { "id": "alarm", "name": "The alarm", "means": "an ink ring round a month's dot: a ring on grey is a false alarm, a ring on terracotta a true one" },
+    { "id": "grid", "name": "The grid of months", "means": "exactly 1,000 dots (40 × 25) in time order: 10 crash months in crimson, calm months in grey" },
+    { "id": "alarm", "name": "The alarm", "means": "an ink ring round a month's dot: a ring on grey is a false alarm, a ring on crimson a true one" },
     { "id": "belief-bar", "name": "The belief bar", "means": "one bar drawn to scale that moves with each signal: 1%, 8.3%, 45%" },
     { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" }
   ],
@@ -47,10 +47,10 @@
       "MECHANISM: an alarm that catches 90% of crashes → crashes are rare, so most alarms are false → the answer is read off a grid of 1,000 months before any formula appears.",
       "TWIST: one alarm is weak, but evidence adds up. A belief updated signal after signal moves a long way. The second signal is a different, independent indicator (an inverted yield curve plus, say, a credit-spread or labour-market trigger), not the same curve a month later: 8.3% becomes 45% only if the two are independent. One spoken line says real indicators overlap, so the true figure is lower. The same updating answers \"has my strategy stopped working?\"",
       "FORMULA: Bayes' rule, read off the grid's coloured squares.",
-      "FRAME: the grid of months on the page, the belief bar as a slip. 9 true alarms and 99 false ones give 9 / 108 = 8.3%, and a second independent alarm gives 45%. Exactly 1,000 dots (40 × 25) in time order, with 10 crash months of which one is missed. Crash months are terracotta, calm months grey, and an alarm is an ink ring around its dot. The alarms appear scattered through time first, then gather into 9 / (9 + 99). The belief bars are drawn to scale (1%, 8.3%, 45%) in one colour.",
+      "FRAME: the grid of months on the page, the belief bar as a slip. 9 true alarms and 99 false ones give 9 / 108 = 8.3%, and a second independent alarm gives 45%. Exactly 1,000 dots (40 × 25) in time order, with 10 crash months of which one is missed. Crash months are crimson, calm months grey, and an alarm is an ink ring around its dot. The alarms appear scattered through time first, then gather into 9 / (9 + 99). The belief bars are drawn to scale (1%, 8.3%, 45%) in one colour.",
       "NO FACT SHEET: episodes 6–8 do not add to it.",
       "NOT EPISODE 4 AGAIN: this is about alarms and base rates, not whether a manager is skilled.",
-      "LOOK: flat financial print on graph paper; terracotta for crash months, warm grey for calm ones, ink rings for alarms, indigo for the belief.",
+      "LOOK: sunlit alabaster ground, flat 2D vector charts; crimson for crash months, warm grey for calm ones, ink rings for alarms, cobalt for the belief.",
       "TITLE: \"Why a 90% Accurate Market Signal Is Usually Wrong\"."
     ],
     "facts": [
@@ -83,7 +83,7 @@
       "camera": { "shot": "Home frame: a strip of months with the alarm over it", "angle": "Flat, straight on", "move": "Holds", "transition": "The clipping slides away" },
       "narration": [],
       "purpose": "Set up the alarm in two numbers: it rings before 90% of crashes, and it also rings in 10% of calm months. The question the viewer cares about is the other way round: it rang, so is a crash coming?",
-      "visuals": ["A short strip of month dots; one terracotta crash month.", "An ink ring appears on the crash month, and on one calm month too."],
+      "visuals": ["A short strip of month dots; one crimson crash month.", "An ink ring appears on the crash month, and on one calm month too."],
       "motion": [], "onScreen": ["CATCHES 90% OF CRASHES", "RINGS IN 10% OF CALM MONTHS", "IT RANG. NOW WHAT?"],
       "keep": ["90% of crashes caught", "False alarm in 10% of calm months"],
       "composition": "The strip across the page, the two numbers on a slip.", "thumb": 0.6
@@ -94,7 +94,7 @@
       "camera": { "shot": "Full page: the grid of 1,000 months", "angle": "Flat, straight on", "move": "Holds", "transition": "The strip wraps into a grid; no cut" },
       "narration": [],
       "purpose": "The episode's main picture: 1,000 months in time order, 10 of them crashes. The alarm rings on 9 of the crashes and on 99 calm months.",
-      "visuals": ["40 × 25 dots fill the page; 10 turn terracotta.", "Rings land on 9 of the 10 crash months; one is missed.", "Rings land on 99 grey months, scattered through time."],
+      "visuals": ["40 × 25 dots fill the page; 10 turn crimson.", "Rings land on 9 of the 10 crash months; one is missed.", "Rings land on 99 grey months, scattered through time."],
       "motion": [], "onScreen": ["1,000 MONTHS", "10 CRASHES", "9 CAUGHT · 1 MISSED", "99 FALSE ALARMS"],
       "keep": ["Exactly 1,000 dots, 40 × 25, in time order", "10 crash months, one missed", "9 true alarms, 99 false ones"],
       "establishes": ["Rare events leave a lot of room for false alarms."],
@@ -106,7 +106,7 @@
       "camera": { "shot": "Home frame: the ringed dots gathered at the left, the belief bar at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "Unringed dots fade to faint; ringed ones gather" },
       "narration": [],
       "purpose": "Read the answer off the picture: of the 108 months the alarm rang, 9 were crashes. 8.3%.",
-      "visuals": ["Every ringed dot slides into one block: 9 terracotta, 99 grey.", "The belief bar grows from 1% to 8.3%, to scale."],
+      "visuals": ["Every ringed dot slides into one block: 9 crimson, 99 grey.", "The belief bar grows from 1% to 8.3%, to scale."],
       "motion": [], "onScreen": ["9 / (9 + 99)", "8.3%", "1% → 8.3%"],
       "keep": ["9 / 108 = 8.3%", "Belief bars to scale, in one colour"],
       "establishes": ["The alarm multiplied the chance by eight, and it is still under one in ten."],

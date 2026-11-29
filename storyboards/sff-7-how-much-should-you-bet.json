@@ -7,18 +7,18 @@
   "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 7; no fact sheet). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
   "duration": 900,
   "legend": [
-    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
-    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
-    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
-    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+    { "color": "#1E4D8C", "label": "Cobalt blue: the model, the average, the expectation" },
+    { "color": "#9A958C", "label": "Warm stone: what actually happened, the typical outcome" },
+    { "color": "#C2272D", "label": "Deep crimson (hatched on zones): the tail, the loss, ruin" },
+    { "color": "#14171F", "label": "Deep ink and warm greys on sunlit alabaster: editorial serif, axes, labels" }
   ],
   "categories": {
-    "hook": { "label": "Hook", "color": "#171715" },
-    "mechanism": { "label": "Mechanism", "color": "#25345E" },
-    "beat": { "label": "Story beat", "color": "#8A8577" },
-    "twist": { "label": "Twist", "color": "#C84B31" },
-    "formula": { "label": "Formula", "color": "#4E826E" },
-    "close": { "label": "Close", "color": "#8A8577" }
+    "hook": { "label": "Hook", "color": "#14171F" },
+    "mechanism": { "label": "Mechanism", "color": "#1E4D8C" },
+    "beat": { "label": "Story beat", "color": "#9A958C" },
+    "twist": { "label": "Twist", "color": "#C2272D" },
+    "formula": { "label": "Formula", "color": "#1E4D8C" },
+    "close": { "label": "Close", "color": "#5C5852" }
   },
   "chapters": [
     { "id": "hook", "name": "Hook", "title": "Twenty-five dollars and a 60% coin" },
@@ -49,7 +49,7 @@
       "FRAME: the growth curve on the page with the bet-size slider directly under its horizontal axis, one to one; the 60% coin and f* = p − q = 20% as slips. The curve peaks at a 20% bet with growth of about 2% a flip, half Kelly (10%) still earns about 1.5%, and the curve crosses zero near 39%. Beyond that it plunges: −3.4% at a 50% bet, −29% at 80%, and without limit as the bet nears 100%. The main view covers bets of 0–50%, and a pull-back to 100% shows the plunge.",
       "NO FACT SHEET: episodes 6–8 do not add to it.",
       "ANSWERS the open questions under the big Kelly video: what if you don't know the probability, and does this apply to investing.",
-      "LOOK: flat financial print on graph paper; indigo for the curve, sage for the path a bettor actually gets, terracotta hatching for ruin.",
+      "LOOK: sunlit alabaster ground, flat 2D vector charts; cobalt for the curve, warm stone for the path a bettor actually gets, crimson hatching for ruin.",
       "TITLES TO TEST: \"Why Smart People Go Broke Betting on a Winning Coin\" · \"How Much Should You Bet?\"."
     ],
     "facts": [
@@ -70,7 +70,7 @@
       "camera": { "shot": "Full page: 61 players as dots, each with a stack", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the coin and the players" },
       "narration": [],
       "purpose": "Open on the puzzle: handed a winning coin, more than a quarter of trained people went broke.",
-      "visuals": ["The coin, marked 60% heads.", "61 player dots with $25 each; over half an hour stacks grow and vanish.", "More than a quarter end at zero, hatched terracotta; 18 are marked ALL IN."],
+      "visuals": ["The coin, marked 60% heads.", "61 player dots with $25 each; over half an hour stacks grow and vanish.", "More than a quarter end at zero, hatched crimson; 18 are marked ALL IN."],
       "motion": [], "onScreen": ["[ $25 · 60% HEADS ]", "61 PLAYERS", "18 BET EVERYTHING", "PAYOUT CAPPED AT $250"],
       "keep": ["61 players, $25, 60% heads, half an hour", "More than a quarter went broke; 18 staked everything on one flip; some bet tails", "Caption: payout capped at $250"],
       "composition": "The coin at the top left, the players across the page.",
@@ -116,7 +116,7 @@
       "camera": { "shot": "Full page: the axis pulls back from 50% to 100%", "angle": "Flat, straight on", "move": "Pulls back", "transition": "The slips slide away; the axis extends" },
       "narration": [],
       "purpose": "Pull back to the whole axis: past 39% the curve plunges, and at all-in it has no floor. The 18 players stood here.",
-      "visuals": ["The hump shrinks to a small bump at the left.", "The curve dives through −3.4% at 50% and −29% at 80%, and off the page near 100%, hatched terracotta."],
+      "visuals": ["The hump shrinks to a small bump at the left.", "The curve dives through −3.4% at 50% and −29% at 80%, and off the page near 100%, hatched crimson."],
       "motion": [], "onScreen": ["50% → −3.4%", "80% → −29%", "100% → RUIN"],
       "keep": ["−3.4% at a 50% bet, −29% at 80%, without limit as the bet nears 100%"],
       "composition": "The whole curve, the plunge at the right.", "thumb": 0.8
@@ -137,7 +137,7 @@
       "camera": { "shot": "Full page: several growth curves for coins near 60%", "angle": "Flat, straight on", "move": "Holds", "transition": "The clipping slides away; more curves draw" },
       "narration": [],
       "purpose": "The twist: outside a lab nobody tells you the coin is 60%. The edge is an estimate with an error band, so the peak is a band too. Overshooting costs far more than undershooting, so the sensible bet is a fraction of Kelly.",
-      "visuals": ["Curves for a 55%, 60% and 65% coin: three different peaks.", "The peak becomes an indigo band along the axis.", "The slider settles at half Kelly: on the safe slope of every curve."],
+      "visuals": ["Curves for a 55%, 60% and 65% coin: three different peaks.", "The peak becomes a cobalt band along the axis.", "The slider settles at half Kelly: on the safe slope of every curve."],
       "motion": [], "onScreen": ["55%?", "60%?", "65%?", "HALF KELLY"],
       "establishes": ["Betting less than the peak costs little; betting more can cost everything."],
       "composition": "The family of curves on the page, the slider under them.", "thumb": 0.7

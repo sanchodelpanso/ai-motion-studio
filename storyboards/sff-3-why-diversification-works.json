@@ -7,18 +7,18 @@
   "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 3). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
   "duration": 900,
   "legend": [
-    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
-    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
-    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
-    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+    { "color": "#1E4D8C", "label": "Cobalt blue: the model, the average, the expectation" },
+    { "color": "#9A958C", "label": "Warm stone: what actually happened, the typical outcome" },
+    { "color": "#C2272D", "label": "Deep crimson (hatched on zones): the tail, the loss, ruin" },
+    { "color": "#14171F", "label": "Deep ink and warm greys on sunlit alabaster: editorial serif, axes, labels" }
   ],
   "categories": {
-    "hook": { "label": "Hook", "color": "#171715" },
-    "mechanism": { "label": "Mechanism", "color": "#25345E" },
-    "beat": { "label": "Story beat", "color": "#8A8577" },
-    "twist": { "label": "Twist", "color": "#C84B31" },
-    "formula": { "label": "Formula", "color": "#4E826E" },
-    "close": { "label": "Close", "color": "#8A8577" }
+    "hook": { "label": "Hook", "color": "#14171F" },
+    "mechanism": { "label": "Mechanism", "color": "#1E4D8C" },
+    "beat": { "label": "Story beat", "color": "#9A958C" },
+    "twist": { "label": "Twist", "color": "#C2272D" },
+    "formula": { "label": "Formula", "color": "#1E4D8C" },
+    "close": { "label": "Close", "color": "#5C5852" }
   },
   "chapters": [
     { "id": "hook", "name": "Hook", "title": "2008, then 1952" },
@@ -27,9 +27,9 @@
     { "id": "close", "name": "Close", "title": "The fact sheet: beta and correlation" }
   ],
   "entities": [
-    { "id": "asset-a", "name": "Asset A", "means": "a jagged return path in indigo" },
-    { "id": "asset-b", "name": "Asset B", "means": "a second jagged return path in ink, generated at the correlation the gauge shows" },
-    { "id": "mix", "name": "The 50/50 mix", "means": "the path computed from A and B, in sage; its wobble is what the episode measures" },
+    { "id": "asset-a", "name": "Asset A", "means": "a jagged return path in cobalt" },
+    { "id": "asset-b", "name": "Asset B", "means": "a second jagged return path in muted teal, generated at the correlation the gauge shows" },
+    { "id": "mix", "name": "The 50/50 mix", "means": "the path computed from A and B, in warm stone; its wobble is what the episode measures" },
     { "id": "gauge", "name": "The correlation gauge", "means": "a flat ink protractor with a needle from −1 to +1, with a hatched crash zone near +1" },
     { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
     { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's tearsheet; this episode stamps beta and correlation to the market" }
@@ -48,7 +48,7 @@
       "NAMED IN PASSING: beta, as a one-minute payoff (how much of this fund's wobble moves with the market), shown as the slope of a scatter cloud. No regression mechanics.",
       "FRAME: Asset A, Asset B and the 50/50 mix as three rows on the page; the correlation gauge with its hatched crash zone and the variance card as slips. The paths are jagged return paths generated at the correlation shown, not sine waves, and the mix is computed from them. The gauge is a flat ink protractor with a needle, not a shaded knob.",
       "FACT SHEET STAMP: beta 0.92 and correlation to the market 0.90. Blind spot: both are measured in calm years.",
-      "LOOK: flat financial print on graph paper; indigo for Asset A, ink for the second asset, sage for the mix, terracotta hatching for the crash zone.",
+      "LOOK: sunlit alabaster ground, flat 2D vector charts; cobalt for Asset A, muted teal for Asset B, warm stone for the mix, crimson hatching for the crash zone.",
       "TITLES TO TEST: \"How Two Risky Stocks Make a Safer One\" · \"The Only Free Lunch in Finance (and When It Vanishes)\"."
     ],
     "facts": [
@@ -69,7 +69,7 @@
       "camera": { "shot": "Full page: dozens of asset paths falling together", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the paths" },
       "narration": [],
       "purpose": "Open on the failure: spread across dozens of assets, and all of them fell at once.",
-      "visuals": ["Dozens of thin ink paths wander apart through calm years.", "In 2008 they bend down together into one terracotta-hatched fall."],
+      "visuals": ["Dozens of thin ink paths wander apart through calm years.", "In 2008 they bend down together into one crimson-hatched fall."],
       "motion": [], "onScreen": ["[ 2008 · ρ → 1 ]"],
       "composition": "The paths across the whole page, the fall at the right.",
       "link": "To see why it failed, see first why it usually works.", "thumb": 0.8
@@ -83,7 +83,7 @@
       "visuals": ["A duotone halftone of the 1952 paper's first page on warmer stock."],
       "motion": [], "onScreen": ["1952", "PORTFOLIO SELECTION", "15 PAGES"],
       "keep": ["Markowitz was 24; the paper runs 15 pages"],
-      "composition": "The clipping as a slip on the graph paper.", "thumb": 0.5
+      "composition": "The clipping as a slip on the alabaster ground.", "thumb": 0.5
     },
     {
       "id": "two-paths", "title": "Two wobbles that partly cancel", "short": "The mix",
@@ -136,7 +136,7 @@
       "camera": { "shot": "Home frame: the three rows and the gauge, its needle in the hatched zone", "angle": "Flat, straight on", "move": "Holds", "transition": "The cloud unfolds back into rows" },
       "narration": [],
       "purpose": "The twist: in a crash correlations jump towards 1. At +0.9 the mix keeps 97% of the wobble; the protection is gone. Back to 2008.",
-      "visuals": ["The needle swings into the terracotta-hatched crash zone at +0.9.", "Asset B's path snaps into step with A; the mix row is nearly as wild as either."],
+      "visuals": ["The needle swings into the crimson-hatched crash zone at +0.9.", "Asset B's path snaps into step with A; the mix row is nearly as wild as either."],
       "motion": [], "onScreen": ["+0.9 → 97%", "CRASH ZONE"],
       "keep": ["+0.9 → 97%"],
       "establishes": ["Diversification is weakest exactly when it is needed."],

@@ -7,18 +7,18 @@
   "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 2). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
   "duration": 900,
   "legend": [
-    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
-    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
-    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
-    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+    { "color": "#1E4D8C", "label": "Cobalt blue: the model, the average, the expectation" },
+    { "color": "#9A958C", "label": "Warm stone: what actually happened, the typical outcome" },
+    { "color": "#C2272D", "label": "Deep crimson (hatched on zones): the tail, the loss, ruin" },
+    { "color": "#14171F", "label": "Deep ink and warm greys on sunlit alabaster: editorial serif, axes, labels" }
   ],
   "categories": {
-    "hook": { "label": "Hook", "color": "#171715" },
-    "mechanism": { "label": "Mechanism", "color": "#25345E" },
-    "beat": { "label": "Story beat", "color": "#8A8577" },
-    "twist": { "label": "Twist", "color": "#C84B31" },
-    "formula": { "label": "Formula", "color": "#4E826E" },
-    "close": { "label": "Close", "color": "#8A8577" }
+    "hook": { "label": "Hook", "color": "#14171F" },
+    "mechanism": { "label": "Mechanism", "color": "#1E4D8C" },
+    "beat": { "label": "Story beat", "color": "#9A958C" },
+    "twist": { "label": "Twist", "color": "#C2272D" },
+    "formula": { "label": "Formula", "color": "#1E4D8C" },
+    "close": { "label": "Close", "color": "#5C5852" }
   },
   "chapters": [
     { "id": "hook", "name": "Hook", "title": "The winning coin game" },
@@ -29,7 +29,7 @@
   "entities": [
     { "id": "coin", "name": "The coin", "means": "heads, your money grows 50%; tails, it shrinks 40%" },
     { "id": "ledger", "name": "The multiplication ledger", "means": "right-aligned ledger columns with a sum rule: 1.00, ×1.50, ×0.60, 0.90" },
-    { "id": "paths", "name": "The fan of paths", "means": "a thousand wealth paths from 1.00, with the average (indigo) and the typical path (sage)" },
+    { "id": "paths", "name": "The fan of paths", "means": "a thousand wealth paths from 1.00, with the average (cobalt) and the typical path (warm stone)" },
     { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
     { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's tearsheet; this episode stamps compound return beside average return" }
   ],
@@ -49,7 +49,7 @@
       "FRAME: the fan of paths with the average and the typical path on the page; the multiplication ledger (1.00, ×1.50, ×0.60, 0.90) and the formula card as slips. Wealth starts at 1.00 and can never go below zero: on a linear axis the typical path flattens against 0, and the axis then switches to a log scale. The formula card first works the game's own numbers, 0.05 − 0.45² / 2 ≈ −0.05 (exact 5.1% a flip); the 0.20² / 2 = 2% example comes later.",
       "FACT SHEET STAMP: compound return 8.2% beside average return 9.4%. Blind spot: the average is the one that gets advertised.",
       "WATCH OUT: many tiny channels have made \"your average return is a lie\" videos with no views. The title and hook must not sound like theirs.",
-      "LOOK: flat financial print on graph paper; indigo for the average, sage for the typical path, terracotta hatching for loss.",
+      "LOOK: sunlit alabaster ground, flat 2D vector charts; cobalt for the average, warm stone for the typical path, crimson hatching for loss.",
       "TITLES TO TEST: \"Why +50% Then −50% Loses Money\" · \"The Winning Bet That Makes Everyone Poor\"."
     ],
     "leaveOut": [
@@ -100,7 +100,7 @@
       "camera": { "shot": "Full page: the fan of a thousand paths", "angle": "Flat, straight on", "move": "Holds", "transition": "The ledger slides back to a slip; the paths draw" },
       "narration": [],
       "purpose": "The episode's main picture: a few winners drag the average up while the typical path sinks.",
-      "visuals": ["A thousand wealth paths start at 1.00.", "The indigo average climbs, carried by a handful of paths.", "The sage typical path sinks; most paths crowd the floor."],
+      "visuals": ["A thousand wealth paths start at 1.00.", "The cobalt average climbs, carried by a handful of paths.", "The warm stone typical path sinks; most paths crowd the floor."],
       "motion": [], "onScreen": ["AVERAGE", "TYPICAL PLAYER", "1.00"],
       "keep": ["Wealth starts at 1.00 and can never go below zero"],
       "establishes": ["The average is real but almost nobody gets it."],
@@ -123,7 +123,7 @@
       "camera": { "shot": "Home frame: two games with the same average side by side", "angle": "Flat, straight on", "move": "Holds", "transition": "A second path draws beside the first" },
       "narration": [],
       "purpose": "The twist: keep the average the same, widen the swing, and growth falls. The gap is volatility drag.",
-      "visuals": ["A calm game and a wild game with one average.", "The gap between the average and the typical path, hatched in terracotta, widens with the swing."],
+      "visuals": ["A calm game and a wild game with one average.", "The gap between the average and the typical path, hatched in crimson, widens with the swing."],
       "motion": [], "onScreen": ["SAME AVERAGE", "VOLATILITY DRAG"],
       "establishes": ["Swing itself costs growth."],
       "composition": "The two games on the page; the gap is the subject.", "thumb": 0.7

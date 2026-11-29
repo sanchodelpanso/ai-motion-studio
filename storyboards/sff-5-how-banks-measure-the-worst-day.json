@@ -7,18 +7,18 @@
   "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 5; it completes the fund fact sheet). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
   "duration": 900,
   "legend": [
-    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
-    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
-    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
-    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+    { "color": "#1E4D8C", "label": "Cobalt blue: the model, the average, the expectation" },
+    { "color": "#9A958C", "label": "Warm stone: what actually happened, the typical outcome" },
+    { "color": "#C2272D", "label": "Deep crimson (hatched on zones): the tail, the loss, ruin" },
+    { "color": "#14171F", "label": "Deep ink and warm greys on sunlit alabaster: editorial serif, axes, labels" }
   ],
   "categories": {
-    "hook": { "label": "Hook", "color": "#171715" },
-    "mechanism": { "label": "Mechanism", "color": "#25345E" },
-    "beat": { "label": "Story beat", "color": "#8A8577" },
-    "twist": { "label": "Twist", "color": "#C84B31" },
-    "formula": { "label": "Formula", "color": "#4E826E" },
-    "close": { "label": "Close", "color": "#8A8577" }
+    "hook": { "label": "Hook", "color": "#14171F" },
+    "mechanism": { "label": "Mechanism", "color": "#1E4D8C" },
+    "beat": { "label": "Story beat", "color": "#9A958C" },
+    "twist": { "label": "Twist", "color": "#C2272D" },
+    "formula": { "label": "Formula", "color": "#1E4D8C" },
+    "close": { "label": "Close", "color": "#5C5852" }
   },
   "chapters": [
     { "id": "hook", "name": "Hook", "title": "The 4:15 report" },
@@ -30,7 +30,7 @@
     { "id": "histogram", "name": "The daily-returns histogram", "means": "episode 1's histogram, here with a cut line at its left tail" },
     { "id": "cut-line", "name": "The cut line", "means": "the line that leaves the worst 1% of days to its left: value at risk" },
     { "id": "cone", "name": "The Monte Carlo cone", "means": "thousands of simulated future paths fanning out from today, widening with the square root of time" },
-    { "id": "room", "name": "The room beyond the line", "means": "the hatched terracotta tail left of the cut line; expected shortfall is its average depth" },
+    { "id": "room", "name": "The room beyond the line", "means": "the hatched crimson tail left of the cut line; expected shortfall is its average depth" },
     { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
     { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's tearsheet; this episode stamps its last two rows and completes it" }
   ],
@@ -50,7 +50,7 @@
       "THE BREAK: Long-Term Capital Management, 1998. Two Nobel laureates on the board, models that put the loss beyond any plausible lifetime, and about $4.6 billion gone in four months.",
       "FRAME: episode 1's histogram on the page with the cut line at the worst 1% and the tail beyond it hatched; the Monte Carlo cone with one path's maximum drawdown, and the value at risk card, as slips. 1% is some 25 days in 2,500, a sliver, drawn to scale; zooming into that sliver is its own beat. For 15.8% yearly volatility the bell puts the cut line at −2.3% a day and the average loss beyond it at −2.7%; a figure like −4.8% is what fat tails do to it, and the frame says so. Square corners on the slips.",
       "FACT SHEET STAMP: two rows, worst drop (maximum drawdown −34.2%, the fund's own history) and value at risk (one day, 99%, −2.3%). Blind spot: neither says how bad the worst case is. The sheet is now complete.",
-      "LOOK: flat financial print on graph paper; indigo for the model and the cone, sage for the histogram, terracotta hatching for the tail.",
+      "LOOK: sunlit alabaster ground, flat 2D vector charts; cobalt for the model and the cone, warm stone for the histogram, crimson hatching for the tail.",
       "TITLE: \"How Banks Measure Their Worst Day (and Why It Fails)\"."
     ],
     "facts": [
@@ -74,7 +74,7 @@
       "visuals": ["A plainly typeset one-page report on warmer stock, stamped 4:15 PM.", "One number on it, large; everything else blank."],
       "motion": [], "onScreen": ["[ 4:15 PM · ONE NUMBER ]"],
       "keep": ["A typeset slip of ours, never a faked document"],
-      "composition": "The slip centred on the graph paper.",
+      "composition": "The slip centred on the alabaster ground.",
       "link": "Where does one number for a whole bank come from?", "thumb": 0.6
     },
     {
@@ -94,7 +94,7 @@
       "camera": { "shot": "Home frame: the histogram at the left, the value at risk card at the right; then a zoom into the tail", "angle": "Flat, straight on", "move": "Pushes into the left tail", "transition": "The formula card slides in" },
       "narration": [],
       "purpose": "The one formula: value at risk is the return at the 1% cut line. The 1% is a sliver, about 25 days in 2,500, and gets its own zoom.",
-      "visuals": ["The cut line stops at the worst 1%; the days beyond it are hatched terracotta.", "The view zooms into the sliver: about 25 single days.", "The card assembles: one day, 99%, −2.3%."],
+      "visuals": ["The cut line stops at the worst 1%; the days beyond it are hatched crimson.", "The view zooms into the sliver: about 25 single days.", "The card assembles: one day, 99%, −2.3%."],
       "motion": [], "onScreen": ["VALUE AT RISK", "1 DAY · 99%", "−2.3%", "25 OF 2,500 DAYS"],
       "keep": ["The 1% tail is drawn to scale: a sliver", "Cut line at −2.3% a day for 15.8% yearly volatility"],
       "establishes": ["On 99 days in 100 the loss is smaller than this number."],
@@ -106,7 +106,7 @@
       "camera": { "shot": "Full page: simulated paths fanning out from today and raining into the histogram", "angle": "Flat, straight on", "move": "Holds", "transition": "Pulls back from the tail; no hard cut" },
       "narration": [],
       "purpose": "The bank has no histogram of tomorrow, so it makes one: simulate thousands of futures and read the cut line off them.",
-      "visuals": ["From today's point, thin indigo paths are drawn one by one, then by the thousand.", "Each path's end drops into a bin; a histogram of futures builds.", "The cut line is read off it."],
+      "visuals": ["From today's point, thin cobalt paths are drawn one by one, then by the thousand.", "Each path's end drops into a bin; a histogram of futures builds.", "The cut line is read off it."],
       "motion": [], "onScreen": ["TODAY", "10,000 FUTURES", "1%"],
       "establishes": ["A simulation turns a model into a histogram you can cut."],
       "composition": "Paths from the left, their histogram at the right edge.", "thumb": 0.7

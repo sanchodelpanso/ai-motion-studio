@@ -7,18 +7,18 @@
   "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 8). GATED: decided after episodes 1–3 are out, from their retention and comments. Three options then: this episode as written; pairs trading only, with a full Kalman episode opening a second season; or a broader finale, \"Why Every Financial Model Breaks in a Crash\". Beats only: no narration yet, and the times are a first split of the target length.",
   "duration": 900,
   "legend": [
-    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
-    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
-    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
-    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+    { "color": "#1E4D8C", "label": "Cobalt blue: the model, the average, the expectation" },
+    { "color": "#9A958C", "label": "Warm stone: what actually happened, the typical outcome" },
+    { "color": "#C2272D", "label": "Deep crimson (hatched on zones): the tail, the loss, ruin" },
+    { "color": "#14171F", "label": "Deep ink and warm greys on sunlit alabaster: editorial serif, axes, labels" }
   ],
   "categories": {
-    "hook": { "label": "Hook", "color": "#171715" },
-    "mechanism": { "label": "Mechanism", "color": "#25345E" },
-    "beat": { "label": "Story beat", "color": "#8A8577" },
-    "twist": { "label": "Twist", "color": "#C84B31" },
-    "formula": { "label": "Formula", "color": "#4E826E" },
-    "close": { "label": "Close", "color": "#8A8577" }
+    "hook": { "label": "Hook", "color": "#14171F" },
+    "mechanism": { "label": "Mechanism", "color": "#1E4D8C" },
+    "beat": { "label": "Story beat", "color": "#9A958C" },
+    "twist": { "label": "Twist", "color": "#C2272D" },
+    "formula": { "label": "Formula", "color": "#1E4D8C" },
+    "close": { "label": "Close", "color": "#5C5852" }
   },
   "chapters": [
     { "id": "hook", "name": "Hook", "title": "August 2007" },
@@ -27,7 +27,7 @@
     { "id": "close", "name": "Close", "title": "The leash breaks" }
   ],
   "entities": [
-    { "id": "pair", "name": "The pair", "means": "two similar stocks, A in indigo and B in ink, whose prices wander but stay near each other" },
+    { "id": "pair", "name": "The pair", "means": "two similar stocks, A in cobalt and B in muted teal, whose prices wander but stay near each other" },
     { "id": "leash", "name": "The leash", "means": "the tie between the two prices (the drunk and the dog): it lets them wander but pulls them back together" },
     { "id": "spread", "name": "The spread", "means": "A minus B on its own chart, swinging round its mean between ±2σ bands" },
     { "id": "kalman-bands", "name": "The uncertainty bands", "means": "two vertical bands on the chart, yesterday's prediction and today's noisy price, that snap into one narrower band round the drifting ratio" },
@@ -50,7 +50,7 @@
       "FRAME: the pair with its leash on the page; the spread between ±2σ bands as a slip, with the Kalman bands drawn on the chart. Each label appears once, and August 2007 has the same sign in both charts.",
       "CALLBACKS: the hook mirrors episode 1's crash (a many-sigma move); the uncertainty bands reuse episode 6's idea of updating a belief.",
       "NO FACT SHEET: episodes 6–8 do not add to it.",
-      "LOOK: flat financial print on graph paper; indigo for stock A and the estimate, ink for stock B, sage for the spread, terracotta hatching for the break.",
+      "LOOK: sunlit alabaster ground, flat 2D vector charts; cobalt for stock A and the estimate, muted teal for stock B, warm stone for the spread, crimson hatching for the break.",
       "TITLE: \"How Quants Make Money When Stocks Go Nowhere (Until 2007)\"."
     ],
     "facts": [
@@ -72,7 +72,7 @@
       "camera": { "shot": "Full page: a flat index line above, a fund's value line below", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the two lines" },
       "narration": [],
       "purpose": "Open on the puzzle: funds built to be immune to the market lost heavily while the market barely moved.",
-      "visuals": ["The index line runs almost flat through the week.", "Under it, a market-neutral fund's line falls for three days, hatched terracotta.", "A typeset tag carries the quote's number."],
+      "visuals": ["The index line runs almost flat through the week.", "Under it, a market-neutral fund's line falls for three days, hatched crimson.", "A typeset tag carries the quote's number."],
       "motion": [], "onScreen": ["[ AUG 2007 · 25σ ]", "THE INDEX", "MARKET-NEUTRAL FUND"],
       "keep": ["Three days", "25-standard-deviation moves, several days in a row"],
       "composition": "Two rows: the calm index above, the falling fund below.",
@@ -128,7 +128,7 @@
       "camera": { "shot": "Full page: the ratio between the pair drifting, with uncertainty bands at each new price", "angle": "Flat, straight on", "move": "Follows the newest price to the right", "transition": "The clipping slides away; the spread chart grows to the page" },
       "narration": [],
       "purpose": "The twist, in about three minutes: the leash's length is not fixed. At every price, blend yesterday's prediction with today's noisy measurement, trusting whichever is less uncertain. A Kalman filter in one dimension, as a picture.",
-      "visuals": ["The fixed mean line no longer fits: the spread sits above it for good.", "At a new day: a wide indigo band (yesterday's prediction) and a sage band (today's noisy price).", "They snap into one narrower band between them, nearer the narrower of the two.", "Day after day the estimate chases the drifting ratio and its band tightens."],
+      "visuals": ["The fixed mean line no longer fits: the spread sits above it for good.", "At a new day: a wide cobalt band (yesterday's prediction) and a warm stone band (today's noisy price).", "They snap into one narrower band between them, nearer the narrower of the two.", "Day after day the estimate chases the drifting ratio and its band tightens."],
       "motion": [], "onScreen": ["PREDICTION", "MEASUREMENT", "UPDATED ESTIMATE"],
       "keep": ["Two vertical uncertainty bands snap into one narrower band", "The update is a picture, not a second formula", "About three minutes"],
       "establishes": ["A good estimate leans towards whichever source is less uncertain."],
@@ -152,7 +152,7 @@
       "camera": { "shot": "Full page: the spread's histogram with one mark far off it", "angle": "Flat, straight on", "move": "Holds", "transition": "The spread folds into a histogram" },
       "narration": [],
       "purpose": "Close the loop on episode 1's crash, re-explained in a line: a bell fitted to ordinary days, and one day far off the table.",
-      "visuals": ["The spread's daily moves pile into a histogram under a bell.", "August 2007 stands alone, far outside it, in terracotta."],
+      "visuals": ["The spread's daily moves pile into a histogram under a bell.", "August 2007 stands alone, far outside it, in crimson."],
       "motion": [], "onScreen": ["ORDINARY DAYS", "AUGUST 2007"],
       "composition": "The histogram small, the lone mark far to one side.",
       "link": "Closes the video and the series.", "thumb": 0.7

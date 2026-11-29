@@ -7,18 +7,18 @@
   "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 4). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
   "duration": 900,
   "legend": [
-    { "color": "#25345E", "label": "Prussian indigo: the model, the average, the expectation" },
-    { "color": "#4E826E", "label": "Sage: what actually happened, the typical outcome" },
-    { "color": "#C84B31", "label": "Terracotta, hatched: the tail, the loss, ruin" },
-    { "color": "#171715", "label": "Black ink and warm greys: axes, labels, everything else" }
+    { "color": "#1E4D8C", "label": "Cobalt blue: the model, the average, the expectation" },
+    { "color": "#9A958C", "label": "Warm stone: what actually happened, the typical outcome" },
+    { "color": "#C2272D", "label": "Deep crimson (hatched on zones): the tail, the loss, ruin" },
+    { "color": "#14171F", "label": "Deep ink and warm greys on sunlit alabaster: editorial serif, axes, labels" }
   ],
   "categories": {
-    "hook": { "label": "Hook", "color": "#171715" },
-    "mechanism": { "label": "Mechanism", "color": "#25345E" },
-    "beat": { "label": "Story beat", "color": "#8A8577" },
-    "twist": { "label": "Twist", "color": "#C84B31" },
-    "formula": { "label": "Formula", "color": "#4E826E" },
-    "close": { "label": "Close", "color": "#8A8577" }
+    "hook": { "label": "Hook", "color": "#14171F" },
+    "mechanism": { "label": "Mechanism", "color": "#1E4D8C" },
+    "beat": { "label": "Story beat", "color": "#9A958C" },
+    "twist": { "label": "Twist", "color": "#C2272D" },
+    "formula": { "label": "Formula", "color": "#1E4D8C" },
+    "close": { "label": "Close", "color": "#5C5852" }
   },
   "chapters": [
     { "id": "hook", "name": "Hook", "title": "Fifteen years in a row" },
@@ -28,7 +28,7 @@
   ],
   "entities": [
     { "id": "sharpe-estimate", "name": "The Sharpe estimate", "means": "a measured Sharpe of 0.5 drawn as a line across the years" },
-    { "id": "error-band", "name": "The error band", "means": "an indigo band of ±2 / √years (about 95%) round the estimate, narrowing as years are added" },
+    { "id": "error-band", "name": "The error band", "means": "a cobalt band of ±2 / √years (about 95%) round the estimate, narrowing as years are added" },
     { "id": "managers", "name": "The crowd of managers", "means": "1,024 dots that halve each step until one is left" },
     { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
     { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's tearsheet; this episode stamps the Sharpe ratio and the length of the track record" }
@@ -48,7 +48,7 @@
       "MID-VIDEO BEAT: the letter trick, a thought experiment presented as one. 1,024 people get a stock prediction; half are told up, half down. After ten weeks one person has seen ten correct calls in a row.",
       "FRAME: the narrowing band around Sharpe = 0.5 on the page; the 1,024 managers thinning to one as a slip. The band is labelled ±2 / √years (about 95%), the axis starts at year 1, and a dashed SHARPE = 0 line shows what the band clears at year 16. The funnel halves each step, 1,024 → 512 → … → 1 in ten steps, in flat colour.",
       "FACT SHEET STAMP: Sharpe ratio 0.54 and length of track record. Blind spot: three good years prove almost nothing.",
-      "LOOK: flat financial print on graph paper; indigo for the band, sage for the measured record, terracotta for the fall.",
+      "LOOK: sunlit alabaster ground, flat 2D vector charts; cobalt for the band, warm stone for the measured record, crimson for the fall.",
       "TITLES TO TEST: \"How Many Years Prove a Trader Isn't Just Lucky?\" · \"Skill or Luck?\"."
     ],
     "facts": [
@@ -67,7 +67,7 @@
       "camera": { "shot": "Full page: fifteen yearly bars above the index, then the fall", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the bars" },
       "narration": [],
       "purpose": "Open on the puzzle: fifteen winning years, then more than half gone. Skill or luck?",
-      "visuals": ["Fifteen sage bars, 1991 to 2005, each above the index line.", "2008: one terracotta-hatched bar far below it."],
+      "visuals": ["Fifteen warm stone bars, 1991 to 2005, each above the index line.", "2008: one crimson-hatched bar far below it."],
       "motion": [], "onScreen": ["[ 15 YEARS · THEN 2008 ]", "1991", "2005"],
       "keep": ["Fifteen years in a row, 1991 to 2005", "Lost more than half its value in 2008"],
       "composition": "The row of bars across the page, the fall at the right.",
@@ -79,7 +79,7 @@
       "camera": { "shot": "Home frame: a return path with its average lifted out of its wobble", "angle": "Flat, straight on", "move": "Holds", "transition": "The bars fold into a return path" },
       "narration": [],
       "purpose": "A record is a small steady push (the extra return) inside a large wobble (volatility). The ratio of the two is what matters.",
-      "visuals": ["A jagged return path.", "Its average extra return is lifted out as an indigo arrow; its wobble as a sage band.", "The arrow is set over the band as a fraction."],
+      "visuals": ["A jagged return path.", "Its average extra return is lifted out as a cobalt arrow; its wobble as a warm stone band.", "The arrow is set over the band as a fraction."],
       "motion": [], "onScreen": ["EXTRA RETURN", "VOLATILITY", "SIGNAL / NOISE"],
       "establishes": ["The same return is more convincing when the wobble is small."],
       "composition": "The path on the page, arrow and band beside it.", "thumb": 0.7
@@ -101,7 +101,7 @@
       "camera": { "shot": "Full page: Sharpe = 0.5 with its band across the years", "angle": "Flat, straight on", "move": "Holds", "transition": "The slips slide away; no hard cut" },
       "narration": [],
       "purpose": "The episode's main picture: the band round a Sharpe of 0.5 narrows with the square root of the years and clears zero only at year 16.",
-      "visuals": ["A line at SHARPE = 0.5; a dashed line at SHARPE = 0.", "The indigo band starts wide at year 1 and narrows year by year.", "At year 16 its lower edge lifts off the dashed line."],
+      "visuals": ["A line at SHARPE = 0.5; a dashed line at SHARPE = 0.", "The cobalt band starts wide at year 1 and narrows year by year.", "At year 16 its lower edge lifts off the dashed line."],
       "motion": [], "onScreen": ["SHARPE = 0.5", "SHARPE = 0", "± 2 / √YEARS", "YEAR 16"],
       "keep": ["Band labelled ±2 / √years (about 95%)", "The axis starts at year 1", "The band clears zero at year 16"],
       "establishes": ["Four times the years only halves the doubt."],
