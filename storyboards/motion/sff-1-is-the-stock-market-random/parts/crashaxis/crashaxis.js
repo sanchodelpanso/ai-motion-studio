@@ -7,9 +7,9 @@ function draw(c, p, ch, x) {
   const ax = eio(clamp(ch.axis || 0));
   if (ax > 0) {
     c.save(); c.globalAlpha *= dm;
-    const xl = lerp(X(-5.5), X(-25), ax);
-    rule(c, X(-5.5), by, xl, by, { col: mut, lw: 1.4 });
-    for (const v of [-10, -15, -20, -25]) if (X(v) >= xl - 1) { rule(c, X(v), by, X(v), by + 7, { col: mut, lw: 1.2 }); num(c, sgn(v, 0), X(v), by + 24, { size: 17, col: mut, align: 'center' }); }
+    const xl = lerp(X(-5.5), X(-25), ax), xr = p.under ? X(5.5) : X(-5.5);
+    rule(c, xr, by, xl, by, { col: mut, lw: 1.4 });
+    for (const v of p.under ? [0, -5, -10, -15, -20, -25] : [-10, -15, -20, -25]) if (X(v) >= xl - 1) { rule(c, X(v), by, X(v), by + 7, { col: mut, lw: 1.2 }); num(c, v === 0 ? '0%' : sgn(v, 0), X(v), by + 24, { size: 17, col: mut, align: 'center' }); }
     c.restore();
   }
   const st = clamp(ch.sticks || 0);
@@ -30,8 +30,9 @@ function draw(c, p, ch, x) {
     const y = 800, x0 = X(MU), x1 = lerp(x0, xp, vd);
     rule(c, x0, y - 9, x0, y + 9, { col: ink, lw: 1.4 }); rule(c, x0, y, x1, y, { col: ink, lw: 1.4 });
     if (vd > .98) rule(c, xp, y - 9, xp, y + 9, { col: ink, lw: 1.4 });
+    num(c, '24.6σ from the average', (x0 + xp) / 2, y + 26, { size: 20, col: ink, align: 'center', a: clamp(vd * 3 - 2) });
   }
   const wd = clamp(ch.word || 0);
-  if (wd > 0) { caps(c, 'The model:', 760, 360, { size: 22, col: mut, align: 'center', track: 4, w: 700, a: wd }); serif(c, 'impossible', 760, 420, { size: 72, col: ink, align: 'center', w: 700, a: wd }); }
+  if (wd > 0) { caps(c, 'The model:', 800, 236, { size: 22, col: mut, align: 'center', track: 4, w: 700, a: wd }); serif(c, 'impossible', 800, 300, { size: 72, col: ink, align: 'center', w: 700, a: wd }); }
   c.restore();
 }

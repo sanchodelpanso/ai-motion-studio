@@ -1,9 +1,9 @@
 // The bell's waiting times, one rung a sigma, bars on a log scale.
 const _LR = [['2σ', 'once a month', 1 / 12], ['3σ', 'once in 1.5 years', 1.5], ['4σ', 'once in 63 years', 63], ['5σ', 'once in 7,000 years', 7000], ['6σ', 'once in 2,000,000 years', 2e6], ['7σ', 'once in 1,500,000,000 years', 1.5e9]];
-const _lBar = y => 14 + (Math.log10(y) + 1.5) / 10.7 * 250;
+const _lBar = y => 14 + (Math.log10(y) + 1.5) / 11.6 * 250;
 function draw(c, p, ch, x) {
   const a = clamp(ch.in || 0); if (a <= 0) return;
-  const k = clamp(ch.k || 0), nr = p.rows || 6, rh = 62, w = 310, h = 52 + nr * rh + 40, rows = ch.rows || 0, cob = role('cobalt', k), ink = role('ink', k), mut = role('muted', k);
+  const k = clamp(ch.k || 0), nr = p.rows || 6, rh = 62, w = p.w || 310, h = 52 + nr * rh + 40, rows = ch.rows || 0, cob = role('cobalt', k), ink = role('ink', k), mut = role('muted', k);
   c.save(); c.globalAlpha *= clamp(a * 1.6); c.translate(0, (1 - eout(a)) * 20);
   slip(c, w / 2, h / 2, w, h, { k });
   const md0 = clamp(ch.model || 0); caps(c, 'A day beyond …  the bell says', 18, 26, { size: 14, col: mut, track: 2, a: 1 - md0 }); caps(c, 'The standard model', 18, 26, { size: 18, col: cob, track: 3, w: 700, a: md0 });

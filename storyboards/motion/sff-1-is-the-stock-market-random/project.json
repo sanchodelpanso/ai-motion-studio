@@ -7,7 +7,7 @@
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["hook-1987@sff","daily-returns@sff","histogram@sff","standard-deviation@sff","malkiel-coin@sff","bell-curve@sff"]
+  "order": ["hook-1987@sff","daily-returns@sff","histogram@sff","standard-deviation@sff","malkiel-coin@sff","bell-curve@sff","off-the-ruler@sff"]
  },
  "look": "video",
  "play": {
@@ -16,6 +16,7 @@
   "histogram": "histogram@sff",
   "standard-deviation": "standard-deviation@sff",
   "malkiel-coin": "malkiel-coin@sff",
-  "bell-curve": "bell-curve@sff"
+  "bell-curve": "bell-curve@sff",
+  "off-the-ruler": "off-the-ruler@sff"
  }
 }

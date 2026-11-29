@@ -1,0 +1,31 @@
+{
+ "$name": "off-the-ruler@sff",
+ "scene": "off-the-ruler",
+ "length": 42.876,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the ground at the frame's centre, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"ground","type":"ground","about":"The ground, completing its dissolve to matte obsidian.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"handY":360,"countAt":[1430,92]},"id":"hist","type":"histogram","about":"The Dow's pile, then shrunk to the right at the scale of the long axis (0.38).","means":"the ordinary decade","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"bell","type":"bell","about":"The bell, its sigma ruler and the σ = 0.92% chip, moving with the pile.","means":"the model","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"zero":1210,"px":39.9,"base":700,"under":true},"id":"axis","type":"crashaxis","about":"The Dow's ruler carried far to the left at the same scale, sigma ticks to −25σ, and the crimson pin of 19 Oct 1987 at −22.6% with its labels; the dimension line and THE MODEL: IMPOSSIBLE.","means":"1987 on the ruler","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"rows":6,"w":360},"id":"ladder","type":"ladder","about":"The ladder of waiting times at the centre, adding 7σ once in 1,500,000,000 years.","at":{"x":725,"y":45,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"digits","type":"digits","about":"10σ, 20σ and the universe's age as whole numbers of days: 23, 89 and 13 digits.","means":"how long the waits are","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"The Dow · 17 Oct 1977 – 16 Oct 1987","align":"center","tone":"ink","size":18},"id":"label","type":"note","about":"THE DOW · 17 OCT 1977 – 16 OCT 1987 over the pile.","at":{"x":800,"y":190,"a":1,"rot":0,"sc":1}},
+  {"params":{"title":"Dow Jones · close","w":420,"rows":[["Fri 16 Oct 1987","2,246.74"],["Mon 19 Oct 1987","1,738.74"],["One day","−508.00 pts","rule crimson"]]},"id":"ledger","type":"ledger","about":"The two closes and the fall, on a dark slip.","means":"the record","at":{"x":1335,"y":170,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.08,10.225],"ids":["hist","bell"],"why":"the Dow up to Friday 16 Oct 1987: σ just under 1%"},
+  {"at":[10.225,17.2],"ids":["axis"],"why":"19 Oct 1987: −22.6%, more than 20σ, on the same ruler"},
+  {"at":[17.2,23.118],"ids":["ladder"],"why":"7σ: once in 1,500,000,000 years"},
+  {"at":[23.118,34.623],"ids":["digits"],"why":"10σ: 23 digits of days; 20σ: 89; the universe: 13"},
+  {"at":[34.623,40.587],"ids":["axis"],"why":"the model calls it impossible"},
+  {"at":[40.587,42.876],"ids":["ledger","axis"],"why":"and there it is, in the record books"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1795928428233,
+  "notes": "SC 07 staged by hand from plans/07-off-the-ruler.md v2 (scripts/sff1/takes/07-off-the-ruler.mjs)."
+ }
+}
