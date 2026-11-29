@@ -3,25 +3,23 @@
  "version": 1,
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["ground","intraday","ledger","barslip","eventtag","sphere","titlecard","pricepath","loupe","stepslip","strip","histogram","note","muloupe","moneyslip","sdslip","formula","twopiles","coinchart","coin","coinpile","pushes","bell","bellcard","ladder","footloupe","crashaxis","digits","tails","falls","lineup","twocharts","factsheet","fundlink","link","pinfly","finale","coindays","coinodds","rollsig","daycard","tailinset"]
+  "order": ["ground","intraday","ledger","barslip","eventtag","sphere","titlecard","pricepath","loupe","stepslip","strip","histogram","note","muloupe","moneyslip","sdslip","formula","twopiles","coinchart","coin","coinpile","pushes","bell","bellcard","ladder","footloupe","crashaxis","digits","tails","falls","lineup","twocharts","factsheet","fundlink","link","pinfly","finale","coindays","coinodds","rollsig","daycard","tailinset","chain","coinband"]
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["hook-1987@sff","daily-returns@sff","histogram@sff","standard-deviation@sff","malkiel-coin@sff","bell-curve@sff","off-the-ruler@sff","fat-tails@sff","fact-sheet-volatility@sff","guess@sff","coin-pile@sff","the-edges@sff"]
+  "order": ["hook-1987@sff","daily-returns@sff","histogram@sff","standard-deviation@sff","malkiel-coin@sff","bell-curve@sff","off-the-ruler@sff","fat-tails@sff","fact-sheet-volatility@sff","guess@sff","coin-pile@sff","the-edges@sff","the-answer@sff"]
  },
  "look": "video",
  "play": {
-  "hook-1987": "hook-1987@sff",
   "daily-returns": "daily-returns@sff",
   "histogram": "histogram@sff",
   "standard-deviation": "standard-deviation@sff",
-  "malkiel-coin": "malkiel-coin@sff",
   "bell-curve": "bell-curve@sff",
   "off-the-ruler": "off-the-ruler@sff",
   "fat-tails": "fat-tails@sff",
-  "fact-sheet-volatility": "fact-sheet-volatility@sff",
   "guess": "guess@sff",
   "coin-pile": "coin-pile@sff",
-  "the-edges": "the-edges@sff"
+  "the-edges": "the-edges@sff",
+  "the-answer": "the-answer@sff"
  }
 }

@@ -14,6 +14,8 @@ function draw(c, p, ch, x) {
   }
   const st = clamp(ch.sticks || 0);
   if (st > 0) { c.save(); c.globalAlpha *= dm; for (let i = 1; i <= 5; i++) { const a = clamp(st * 5 - (i - 1)); if (a <= 0) break; const v = MU - i * 5 * SIG; rule(c, X(v), by + 34, X(v), by + 44, { col: cob, lw: 2, p: a }); num(c, '−' + i * 5 + 'σ', X(v), by + 60, { size: 17, col: cob, align: 'center', a }); } c.restore(); }
+  const fv = eout(clamp(ch.five || 0));
+  if (fv > 0) { const xf = X(MU - 5 * SIG), top = by - 270; c.save(); c.globalAlpha *= fv * dm; c.setLineDash([6, 5]); rule(c, xf, by, xf, top, { col: cob, lw: 2 }); c.restore(); num(c, '5σ', xf, top - 24, { size: 32, col: cob, align: 'center', w: 600, a: fv * dm }); }
   const dt = clamp(ch.dot || 0), pn = eout(clamp(ch.pin || 0)), xp = X(CRASH);
   if (dt > 0 || pn > 0) {
     c.save(); c.globalAlpha *= lerp(1, .75, eio(clamp(ch.dim || 0)));
@@ -23,7 +25,7 @@ function draw(c, p, ch, x) {
     const lx = xp + 26, ly = by - 230;
     if (pn > 0) { c.save(); c.globalAlpha *= pn; c.strokeStyle = cr; c.lineWidth = 1.4; c.strokeRect(lx - .5, ly - 22.5, 196, 40); c.restore(); caps(c, '19 Oct 1987', lx + 16, ly - 2, { size: 20, col: cr, track: 3.5, w: 700, a: pn }); }
     num(c, '1 day · −22.6%', lx, ly + 54, { size: 40, col: cr, align: 'left', w: 500, a: clamp(ch.fig || 0) * dm });
-    num(c, 'more than 20σ  (24.6σ)', lx, ly + 102, { size: 26, col: ink, align: 'left', a: clamp(ch.sig || 0) * dm });
+    num(c, p.sigText || 'more than 20σ  (24.6σ)', lx, ly + 102, { size: 30, col: ink, align: 'left', a: clamp(ch.sig || 0) * dm });
   }
   const vd = eio(clamp(ch.verdict || 0));
   if (vd > 0) {

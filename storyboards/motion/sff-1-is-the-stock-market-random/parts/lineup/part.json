@@ -2,7 +2,10 @@
  "$name": "lineup",
  "about": "One day's return made of many small pushes: a return strip at y 600 from 0% (x 1380) to −25% (x 280); 24 horizontal arrows in two rows over it (SMALL PUSHES), half left, half right, cancelling (INDEPENDENT: THEY CANCEL) while a tile on the strip shows the day's small net move; then the right-pointing arrows flip left one after another, turning crimson, and the tile slides to −22.6%; they sum into one long crimson arrow from 0 to −22.6% (NOT INDEPENDENT: THEY LINE UP). Drawn in frame px (place it at 0, 0).",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "n": {"kind":"number","default":24,"about":"how many pushes (12 or 24)"},
+  "row": {"kind":"choice","default":false,"about":"true: one row of larger arrows at y 420"}
+ },
  "channels": {
   "in": {"kind":"progress","default":0,"about":"the strip and tile appear"},
   "n": {"kind":"progress","default":0,"about":"the arrows appear one by one"},
@@ -11,8 +14,15 @@
   "flip": {"kind":"progress","default":0,"about":"the right-pointing arrows flip left one after another"},
   "lined": {"kind":"progress","default":0,"about":"NOT INDEPENDENT: THEY LINE UP"},
   "sum": {"kind":"progress","default":0,"about":"the arrows sum into one long crimson arrow"},
-  "why": {"kind":"progress","default":0,"about":"WHY DOES THE BELL FAIL OUT HERE? at the top"}
+  "why": {"kind":"progress","default":0,"about":"WHY DOES THE BELL FAIL OUT HERE? at the top"},
+  "ripple": {"kind":"progress","default":0,"about":"a stone band ±1% at 0 on the strip: A NORMAL DAY ±1%"},
+  "crash": {"kind":"progress","default":0,"about":"A CRASH under the −22.6% day"},
+  "selling": {
+   "kind": "progress",
+   "default": 0,
+   "about": "SELLING BECAUSE OTHERS SELL, crimson, under the pushes until they line up"
+  }
  },
  "code": {"file":"parts/lineup/lineup.js"},
- "made": {"by":"hand","at":1795929088676}
+ "made": {"by":"hand","at":1795947371281}
 }

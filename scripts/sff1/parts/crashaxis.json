@@ -1,17 +1,91 @@
-{"about": "The Dow's return axis carried far to the left at the same scale as its (shrunken) pile: a hairline ruler from −5.5% out to −25% with −10% … −25% ticks and a second row of sigma ticks −5σ … −25σ (0.92% each), and the crimson pin of 19 October 1987 at −22.6%: a dot on the axis that rises into a pin with a block of labels to its right (19 OCT 1987, 1 DAY · −22.6%, MORE THAN 20σ · 24.6σ); a dimension line under everything from the pile's middle to the pin with THE MODEL: IMPOSSIBLE large above it. Drawn in frame px with the scale given (place it at 0, 0).", "size": [1600, 900], "params": {
- "zero": {"kind": "number", "default": 1210, "about": "the frame x of 0%"},
- "px": {"kind": "number", "default": 39.9, "about": "px per 1%"},
- "base": {"kind": "number", "default": 700, "about": "the axis's frame y"}
-}, "channels": {
- "axis": {"kind": "progress", "default": 0, "about": "the axis drawn leftward from −5.5% to −25%, with its percent ticks"},
- "sticks": {"kind": "progress", "default": 0, "about": "the sigma ticks drawn leftward one at a time, −5σ … −25σ"},
- "dot": {"kind": "progress", "default": 0, "about": "a small crimson dot at −22.6% on the axis"},
- "pin": {"kind": "progress", "default": 0, "about": "the dot rises into the pin, with 19 OCT 1987"},
- "fig": {"kind": "progress", "default": 0, "about": "1 DAY · −22.6%"},
- "sig": {"kind": "progress", "default": 0, "about": "MORE THAN 20σ · 24.6σ"},
- "dim": {"kind": "progress", "default": 0, "about": "the axis, ticks and pin stepped back (the date tag stays readable)"},
- "verdict": {"kind": "progress", "default": 0, "about": "the dimension line from the pile's middle to the pin, drawn travelling"},
- "word": {"kind": "progress", "default": 0, "about": "THE MODEL: IMPOSSIBLE"},
- "k": {"kind": "progress", "default": 1, "about": "0 on alabaster; 1 on obsidian"},
- "out": {"kind": "progress", "default": 0, "about": "fades away"}
-}}
+{
+ "about": "The Dow's return axis carried far to the left at the same scale as its (shrunken) pile: a hairline ruler from −5.5% out to −25% with −10% … −25% ticks and a second row of sigma ticks −5σ … −25σ (0.92% each), and the crimson pin of 19 October 1987 at −22.6%: a dot on the axis that rises into a pin with a block of labels to its right (19 OCT 1987, 1 DAY · −22.6%, MORE THAN 20σ · 24.6σ); a dimension line under everything from the pile's middle to the pin with THE MODEL: IMPOSSIBLE large above it. Drawn in frame px with the scale given (place it at 0, 0).",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {
+  "zero": {
+   "kind": "number",
+   "default": 1210,
+   "about": "the frame x of 0%"
+  },
+  "px": {
+   "kind": "number",
+   "default": 39.9,
+   "about": "px per 1%"
+  },
+  "base": {
+   "kind": "number",
+   "default": 700,
+   "about": "the axis's frame y"
+  },
+  "sigText": {
+   "kind": "text",
+   "default": "more than 20σ  (24.6σ)",
+   "about": "the line under the pin's fall"
+  }
+ },
+ "channels": {
+  "axis": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the axis drawn leftward from −5.5% to −25%, with its percent ticks"
+  },
+  "sticks": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the sigma ticks drawn leftward one at a time, −5σ … −25σ"
+  },
+  "dot": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a small crimson dot at −22.6% on the axis"
+  },
+  "pin": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the dot rises into the pin, with 19 OCT 1987"
+  },
+  "fig": {
+   "kind": "progress",
+   "default": 0,
+   "about": "1 DAY · −22.6%"
+  },
+  "sig": {
+   "kind": "progress",
+   "default": 0,
+   "about": "MORE THAN 20σ · 24.6σ"
+  },
+  "dim": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the axis, ticks and pin stepped back (the date tag stays readable)"
+  },
+  "verdict": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the dimension line from the pile's middle to the pin, drawn travelling"
+  },
+  "word": {
+   "kind": "progress",
+   "default": 0,
+   "about": "THE MODEL: IMPOSSIBLE"
+  },
+  "k": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 on alabaster; 1 on obsidian"
+  },
+  "out": {
+   "kind": "progress",
+   "default": 0,
+   "about": "fades away"
+  },
+  "five": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a dashed cobalt line up from −5σ with 5σ at its top: where a five-sigma day would sit"
+  }
+ }
+}

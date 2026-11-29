@@ -49,8 +49,13 @@
    "kind": "progress",
    "default": 0,
    "about": "the cobalt S-curve of the signature sting draws on from the floor at (820, 705)"
+  },
+  "span": {
+   "kind": "progress",
+   "default": 0,
+   "about": "ONE DAY: a bracket under the time axis from 9:30 AM to 4:00 PM (drawn for the obsidian ground)"
   }
  },
  "code": {"file":"parts/intraday/intraday.js"},
- "made": {"by":"hand","at":1795926444826}
+ "made": {"by":"hand","at":1795946649337}
 }

@@ -1,0 +1,13 @@
+{
+ "about": "For the obsidian close: the coin's ten years of daily returns (20 flips a day, ±0.2% a flip) as a dim cobalt band at the ten-year charts' scale (13 px a percent) at the lower left (x 140–620, zero line y 660), its worst day ringed, with A COIN · TEN YEARS and WORST DAY −3.2% under it. Drawn in frame px (place it at 0, 0).",
+ "size": [1600, 900],
+ "params": {
+  "x0": {"kind": "number", "default": 140, "about": "the band's left edge, frame x"},
+  "w": {"kind": "number", "default": 480, "about": "the band's width in px"},
+  "zero": {"kind": "number", "default": 660, "about": "the band's zero line, frame y"}
+ },
+ "channels": {
+  "in": {"kind": "progress", "default": 0, "about": "the band draws in"},
+  "ring": {"kind": "progress", "default": 0, "about": "its worst day ringed, with the note under it"}
+ }
+}

@@ -3,8 +3,8 @@
   "id": "sff-1-is-the-stock-market-random",
   "plan": "graph",
   "title": "Is the Stock Market Random?",
-  "kicker": "about 11 min · daily returns, the bell curve, and the day that broke it",
-  "lede": "Daily returns from the Dow's 1977–1987 decade fall one by one into bins and pile into a histogram. Its width is volatility; a cobalt bell curve fits the ordinary days and turns that width into a ruler. Then Monday, 19 October 1987 lands more than 20 sigma off it: markets are random, but not the bell curve's kind of random.",
+  "kicker": "about 8 min · a coin or the market? daily returns, the bell, and the day that broke it",
+  "lede": "Two charts: one is a coin, one is the Dow. After the guess, we build the coin model together: daily returns pile into a bell, sigma sets its width, and the bell becomes a ruler of how rare a day is. Tested on the Dow's 1977–1987 decade, the edges fail (20 days beyond 3 sigma where the bell expects about 7), then Monday 19 October 1987 lands 24.6 sigma out. The pushes stop being independent: the market is random, just not the coin's kind of random.",
   "source": "Revised on 2026-11-29 after plan review and art-direction update to Sunlit Alabaster & Cobalt Sphere (docs/statistics-for-finance/series-plan.md & docs/statistics-for-finance/ep1-plan.md). Same nine scenes, with the Rolling Sphere signature sting at the end of SC 01 and the real 1977–1987 Dow pre-crash window. Review fixes the same day: counts locked from the Dow's daily closes (docs/statistics-for-finance/data/), scene 1 follows the day's real path, scene times set at the narrator's pace. Nothing drawn or voiced yet.",
   "duration": 489.719,
   "legend": [
@@ -55,7 +55,7 @@
     {
       "id": "hook",
       "name": "Hook",
-      "title": "19 October 1987 & Signature Sting"
+      "title": "A coin or the market?"
     },
     {
       "id": "mechanism",
@@ -65,12 +65,12 @@
     {
       "id": "twist",
       "name": "Twist",
-      "title": "Fat tails"
+      "title": "The test, 1987, fat tails"
     },
     {
       "id": "close",
       "name": "Close",
-      "title": "The fact sheet: volatility"
+      "title": "The answer and the fact sheet"
     }
   ],
   "entities": [

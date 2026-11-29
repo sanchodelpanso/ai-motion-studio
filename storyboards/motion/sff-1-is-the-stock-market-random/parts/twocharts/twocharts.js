@@ -41,26 +41,33 @@ function draw(c, p, ch, x) {
       const rs = k === 0 ? _tcCoin : _tcMkt, Y0 = 372, s = 13, n = rs.length, cols = W0;
       c.save(); c.globalAlpha *= pl;
       rule(c, L, Y0, L + W0, Y0, { col: P.faint, lw: 1 });
-      c.strokeStyle = P.stoneDark; c.lineWidth = 1; c.beginPath();
+      c.strokeStyle = k === 0 ? mixc(P.stoneDark, P.cobalt, tn) : P.stoneDark; c.lineWidth = 1; c.beginPath();
       const shown = Math.floor(cols * clamp(pl * 1.2));
       for (let q = 0; q < shown; q++) { let lo = 0, hi = 0; for (let d = Math.floor(q * n / cols); d < Math.floor((q + 1) * n / cols); d++) { if (k === 1 && d === n - 1) continue; lo = Math.min(lo, rs[d]); hi = Math.max(hi, rs[d]); } c.moveTo(L + q + .5, Y0 - hi * s); c.lineTo(L + q + .5, Y0 - lo * s); }
       c.stroke();
-      for (const v of [5, -5, -10, -20]) { rule(c, L - 8, Y0 - v * s, L - 2, Y0 - v * s, { col: mut, lw: 1 }); num(c, sgn(v, 0), L - 12, Y0 - v * s, { size: 16, col: mut }); }
+      for (const v of [5, -5, -10, -20]) { if (p.oneAxis && k === 1) break; rule(c, L - 8, Y0 - v * s, L - 2, Y0 - v * s, { col: mut, lw: 1 }); num(c, sgn(v, 0), L - 12, Y0 - v * s, { size: 16, col: mut }); }
       caps(c, 'Ten years of daily returns', L + W0, 720, { size: 13, col: mut, align: 'right', track: 2 });
       c.restore();
       if (k === 0) {
         const wa = eout(clamp(ch.worst || 0)), xw = L + _tcWorst / n * cols, yw = Y0 - _tcCoin[_tcWorst] * s;
-        if (wa > 0) { c.save(); c.globalAlpha *= wa; c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.arc(xw, yw, 10, 0, Math.PI * 2); c.stroke(); c.restore(); num(c, 'Worst day ' + sgn(_tcCoin[_tcWorst], 1), xw + 18, yw + 30, { size: 22, col: ink, align: 'left', w: 600, a: wa }); }
+        const wcol = mixc(ink, P.cobalt, tn), wf = ch.wfig == null ? wa : eout(clamp(ch.wfig));
+        if (wa > 0) { c.save(); c.globalAlpha *= wa; c.strokeStyle = wcol; c.lineWidth = 2.6; c.beginPath(); c.arc(xw, yw, 18, 0, Math.PI * 2); c.stroke(); c.restore(); }
+        const fl = eio(clamp(ch.floor || 0));
+        if (fl > 0) { c.save(); c.setLineDash([7, 6]); rule(c, xw + 20, yw, lerp(xw + 20, _TCP[1][0] + W0, fl), yw, { col: P.cobalt, lw: 1.6 }); c.restore(); }
+        if (wf > 0) { caps(c, 'Worst day', xw + 30, yw + 38, { size: 18, col: wcol, track: 2.5, w: 700, a: wf }); num(c, sgn(_tcCoin[_tcWorst], 1), xw + 30, yw + 78, { size: 44, col: wcol, align: 'left', w: 600, a: wf }); }
       } else {
         const ca = eout(clamp(ch.crash || 0)), xc = L + W0 - .5, yc = Y0 - CRASH * s, pu = 1 + .5 * Math.sin(Math.PI * clamp(ch.pulse || 0));
         if (ca > 0) {
           c.save(); c.globalAlpha *= ca; c.strokeStyle = cr; c.lineWidth = 3; c.beginPath(); c.moveTo(xc, Y0); c.lineTo(xc, lerp(Y0, yc, ca)); c.stroke(); c.lineWidth = 2; c.beginPath(); c.arc(xc, yc, 10 * pu, 0, Math.PI * 2); c.stroke(); c.restore();
-          num(c, '19 Oct 1987 · −22.6%', xc - 32, yc, { size: 24, col: cr, align: 'right', w: 600, a: ca });
+          caps(c, '19 Oct 1987', xc - 32, yc - 60, { size: 18, col: cr, align: 'right', track: 2.5, w: 700, a: ca }); num(c, '−22.6%', xc - 32, yc - 18, { size: 44, col: cr, align: 'right', w: 600, a: ca });
         }
       }
     }
     c.restore();
   });
+  const rd = eout(clamp(ch.random || 0)), kd = eout(clamp(ch.kind || 0));
+  if (rd > 0) serif(c, 'Random.', 800, 136, { size: 46, col: ink, align: 'center', w: 700, a: rd });
+  if (kd > 0) serif(c, "Just not the coin's kind.", 800, 190, { size: 34, col: P.inkSoft, align: 'center', w: 600, a: kd });
   const ps = eout(clamp(ch.pass || 0));
   if (ps > 0) serif(c, '≈', 800, 440, { size: 72, col: ink, align: 'center', w: 500, a: ps * (1 - pl) });
   c.restore();

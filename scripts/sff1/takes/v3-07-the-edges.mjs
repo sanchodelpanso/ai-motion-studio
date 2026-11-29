@@ -36,8 +36,8 @@ export function build() {
   // 4: beyond 4σ the bell expects one day in 63 years; these ten years had eight
   const f4 = T('four', 0, 'p0705'), h8 = T('had', 0, 'p0705'), e8 = T('eight');
   go('tails', 'ghost', f4 - .3, f4 + .2, 1, 0); go('tails', 't4', f4 - .1, f4 + .5, 0, 1);
-  go('tails', 'ro', f4 - .2, f4 + .3, 1, 2, 'linear'); go('tails', 'mk', f4 - .2, f4 + .1, 1, 0);
-  go('tails', 'mk', h8 - .1, e8 + .1, 0, 1); go('tails', 'n4', h8 - .1, e8 + .3, 0, 1);
+  go('tails', 'ro', f4 + .4, f4 + .9, 1, 2, 'linear'); go('tails', 'mk', f4 + .4, f4 + .6, 1, 0);
+  go('tails', 'mk', h8 - .15, e8, 0, 1); go('tails', 'n4', h8 - .3, e8 + .1, 0, 1);
   X.beat(S('p0705').t, ['tails'], 'beyond 4σ: the bell, once in 63 years; these ten years had 8');
   // 5: beyond 5σ once in 7,000 years; three; the last of them the very last day of our data: Friday 16 Oct 1987
   const f5 = T('five', 0, 'p0706'), th = T('three', 0, 'p0706');
@@ -54,7 +54,7 @@ export function build() {
   const mo = T('monday');
   go('tails', 'mon', mo - .2, mo + .4, 0, 1);
   const nx = S('p0707').t;
-  for (const [id, ch] of [['ground', 'dark'], ['hist', 'k'], ['bell', 'k']]) go(id, ch, nx, L, 0, .4, 'linear');
+  for (const [id, ch] of [['ground', 'dark'], ['hist', 'k'], ['bell', 'k']]) go(id, ch, nx, L, 0, .3, 'linear');
   X.beat(nx, ['tails'], 'the next trading day was Monday');
   k('camera', 'view', 0, [800, 450, 1]); k('camera', 'view', L, [800, 448, 1.012], 'linear');
   return { key: 'the-edges@sff', graph: X.done('v3 SC 07 staged by hand from v3/plans/07-the-edges.md with its plan review folded (scripts/sff1/takes/v3-07-the-edges.mjs).') };

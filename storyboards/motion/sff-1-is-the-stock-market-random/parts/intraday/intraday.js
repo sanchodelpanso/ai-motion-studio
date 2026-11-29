@@ -49,6 +49,9 @@ function draw(c, p, ch, x) {
     c.save(); c.globalAlpha *= rg; c.strokeStyle = P.crimson; c.lineWidth = 3; c.beginPath(); c.arc(end[0], end[1], pr, 0, Math.PI * 2); c.stroke(); c.restore();
     dot(c, end[0], end[1], 5, { fill: P.crimson, shadow: false, a: rg });
   }
+  // ONE DAY: a bracket under the time axis, 9:30 AM to 4:00 PM
+  const sp = eio(clamp(ch.span || 0)) * out;
+  if (sp > 0) { const y = 806, xm = (_idX(0) + _idX(1)) / 2, hw = (_idX(1) - _idX(0)) / 2 * sp; rule(c, xm - hw, y, xm + hw, y, { col: P.ivoryDim, lw: 1.6 }); rule(c, xm - hw, y - 10, xm - hw, y, { col: P.ivoryDim, lw: 1.6 }); rule(c, xm + hw, y - 10, xm + hw, y, { col: P.ivoryDim, lw: 1.6 }); caps(c, 'One day', xm, y + 28, { size: 22, col: P.ivory, align: 'center', track: 4, w: 700, a: sp }); }
   // the one big figure, inside the chart under the falling line
   const bg = clamp(ch.big || 0) * out;
   if (bg > 0) num(c, sgn(-22.6 * eout(clamp(bg * 1.6)), 1), 640, 640, { size: 116, col: P.crimson, align: 'center', w: 500, a: clamp(bg * 12) });

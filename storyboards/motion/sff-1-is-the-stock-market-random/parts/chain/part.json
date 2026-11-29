@@ -1,0 +1,14 @@
+{
+ "$name": "chain",
+ "about": "Our reasoning as four wafer slips in a row across the frame (y 450, x 130–1470) joined by arrows: THE PUSHES ARE · INDEPENDENT → SO THEY · ADD UP → INTO · A BELL → ITS WIDTH · σ = 0.92%. The three links of the arithmetic take cobalt ticks; the first, the assumption, takes a crimson edge and its word turns crimson. Drawn in frame px (place it at 0, 0).",
+ "size": [1600,900],
+ "params": {},
+ "channels": {
+  "in": {"kind":"number","default":0,"about":"0 → 4: the slips come in one after another, each with its arrow"},
+  "tick": {"kind":"number","default":0,"about":"0 → 3: cobalt ticks on ADD UP, A BELL and σ = 0.92%"},
+  "bad": {"kind":"progress","default":0,"about":"the first slip, INDEPENDENT, turns crimson"},
+  "out": {"kind":"progress","default":0,"about":"the chain leaves"}
+ },
+ "code": {"file":"parts/chain/chain.js"},
+ "made": {"by":"hand","at":1795947226395}
+}

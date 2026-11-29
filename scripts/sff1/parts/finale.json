@@ -17,6 +17,11 @@
    "kind": "text",
    "default": "The market · 19 Oct 1987 · still the record",
    "about": "the caps under −22.6%"
+  },
+  "caption2": {
+   "kind": "text",
+   "default": "",
+   "about": "a second caption above the figure (e.g. THE DOW), on cap2"
   }
  },
  "channels": {
@@ -29,6 +34,16 @@
    "kind": "progress",
    "default": 0,
    "about": "−22.6% grows from the pin to the centre"
+  },
+  "cap": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the caption under −22.6%, on its own word (unset: with the figure)"
+  },
+  "cap2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the caption above the figure"
   }
  }
 }

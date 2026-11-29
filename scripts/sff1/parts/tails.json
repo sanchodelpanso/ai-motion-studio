@@ -14,6 +14,21 @@
    "kind": "number",
    "default": 1400,
    "about": "the readout's centre x"
+  },
+  "midStone": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: the middle's excess is hatched warm stone (quiet days), not crimson"
+  },
+  "fatH": {
+   "kind": "number",
+   "default": 0,
+   "about": "the fat-tail zones' height in px (0: 120 px, stronger hatch); taller zones hatch lighter so the dots and the bell's outlines read over them"
+  },
+  "t3only": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: only the days beyond 3σ come down as dots (stacked among themselves), for a pile that keeps its columns"
   }
  },
  "channels": {

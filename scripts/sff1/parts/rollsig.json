@@ -1,6 +1,66 @@
-{"about": "Wild days come in bunches: across the frame (x 170–1430) the Dow's ten years of daily returns as a band of ticks (y about 250); under it, on a 0–2% scale (base y 640), the market's own sigma over each trailing 60 trading days drawn as a warm-stone line, its calmest and wildest points marked (0.51%, 1.67%), against a dashed cobalt line: ONE FIXED σ = 0.92%. Drawn in frame px (place it at 0, 0).", "size": [1600, 900], "params": {"bandY": {"kind": "number", "default": 250, "about": "the frame y of the band's zero line"}, "sigY": {"kind": "number", "default": 640, "about": "the frame y of the sigma line's zero"}}, "channels": {
- "in": {"kind": "progress", "default": 0, "about": "the band, the sigma axis and their titles"},
- "draw": {"kind": "progress", "default": 0, "about": "the 60-day sigma line drawn left to right"},
- "ext": {"kind": "progress", "default": 0, "about": "the calmest and wildest points marked"},
- "fixed": {"kind": "progress", "default": 0, "about": "the dashed ONE FIXED σ = 0.92% line"}
-}}
+{
+ "about": "Wild days come in bunches: across the frame (x 170–1430) the Dow's ten years of daily returns as a band of ticks (y about 250); under it, on a 0–2% scale (base y 640), the market's own sigma over each trailing 60 trading days drawn as a warm-stone line, its calmest and wildest points marked (0.51%, 1.67%), against a dashed cobalt line: ONE FIXED σ = 0.92%. Drawn in frame px (place it at 0, 0).",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {
+  "bandY": {
+   "kind": "number",
+   "default": 250,
+   "about": "the frame y of the band's zero line"
+  },
+  "sigY": {
+   "kind": "number",
+   "default": 640,
+   "about": "the frame y of the sigma line's zero"
+  },
+  "caption": {
+   "kind": "text",
+   "default": "The market's own sigma, 60 days at a time",
+   "about": "the caption over the sigma line"
+  },
+  "sh": {
+   "kind": "number",
+   "default": 260,
+   "about": "the sigma panel's height for 0–2%"
+  },
+  "fixX": {
+   "kind": "number",
+   "default": 0,
+   "about": "set: ONE FIXED SIGMA · σ = 0.92% sits inside the plot above its dashed line, centred on this x (else a small tag in the right margin)"
+  }
+ },
+ "channels": {
+  "in": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the band, the sigma axis and their titles"
+  },
+  "draw": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the 60-day sigma line drawn left to right"
+  },
+  "ext": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → .5 the calmest point (CALM 0.51%); .5 → 1 the wildest (WILD 1.67%)"
+  },
+  "fixed": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the dashed ONE FIXED σ = 0.92% line"
+  },
+  "ghost": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the ten-year band of days steps back to a ghost"
+  },
+  "gap": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → .5 a cobalt bracket from the fixed σ down to the calm; .5 → 1 one up to the wild"
+  }
+ }
+}

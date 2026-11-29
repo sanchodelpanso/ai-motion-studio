@@ -1,0 +1,29 @@
+// Wild days come in bunches: the Dow's ten years of daily returns as a band, and under it the market's own sigma over each
+// trailing 60 days, swinging from about 0.5% to 1.7%, against the one fixed sigma of 0.92%.
+const _rsX0 = 170, _rsX1 = 1430, _rsN = 60;
+const _rsRoll = (() => { const o = new Array(RET.length).fill(null); let s = 0, q = 0; for (let i = 0; i < RET.length; i++) { s += RET[i]; q += RET[i] * RET[i]; if (i >= _rsN) { s -= RET[i - _rsN]; q -= RET[i - _rsN] * RET[i - _rsN]; } if (i >= _rsN - 1) { const m = s / _rsN; o[i] = Math.sqrt(Math.max(0, q / _rsN - m * m)); } } return o; })();
+const _rsExt = (() => { let lo = 0, hi = 0; for (let i = 0; i < _rsRoll.length; i++) { const v = _rsRoll[i]; if (v == null) continue; if (_rsRoll[lo] == null || v < _rsRoll[lo]) lo = i; if (_rsRoll[hi] == null || v > _rsRoll[hi]) hi = i; } return [lo, hi]; })();
+function draw(c, p, ch, x) {
+  const a = eout(clamp(ch.in || 0)); if (a <= 0) return;
+  const X = i => _rsX0 + i / (RET.length - 1) * (_rsX1 - _rsX0), y0 = p.bandY || 250, sy = p.sigY || 640, sh = 260, SY = v => sy - v / 2 * sh;
+  const ink = P.ink, mut = P.muted, cob = P.cobalt;
+  c.save(); c.globalAlpha *= a;
+  // the band of daily returns
+  caps(c, 'The Dow · every day, 17 Oct 1977 – 16 Oct 1987', _rsX0, y0 - 92, { size: 16, col: P.inkSoft, track: 2.5, w: 700 });
+  rule(c, _rsX0, y0, _rsX1, y0, { col: mut, lw: 1 });
+  c.strokeStyle = P.stoneDark; c.lineWidth = 1; c.beginPath(); for (let i = 0; i < RET.length; i++) { const xx = X(i); c.moveTo(xx, y0); c.lineTo(xx, y0 - RET[i] * 14); } c.stroke();
+  // the market's own sigma, 60 days at a time
+  const dr = clamp(ch.draw || 0), fx = eout(clamp(ch.fixed || 0));
+  rule(c, _rsX0 - 8, sy, _rsX1, sy, { col: mut, lw: 1.2 });
+  for (const v of [0, .5, 1, 1.5, 2]) { rule(c, _rsX0 - 8, SY(v), _rsX0, SY(v), { col: mut, lw: 1.2 }); num(c, v === 0 ? '0' : v.toFixed(1) + '%', _rsX0 - 14, SY(v), { size: 15, col: mut }); }
+  caps(c, p.caption || "The market's own sigma, 60 days at a time", _rsX0, SY(2) - 26, { size: 16, col: P.inkSoft, track: 2.5, w: 700 });
+  if (dr > 0) {
+    const last = Math.floor(_rsN - 1 + dr * (RET.length - _rsN));
+    c.save(); c.strokeStyle = P.stoneDark; c.lineWidth = 2.6; c.lineJoin = 'round'; c.beginPath(); let st = false;
+    for (let i = _rsN - 1; i <= last; i++) { const v = _rsRoll[i]; if (v == null) continue; st ? c.lineTo(X(i), SY(v)) : (c.moveTo(X(i), SY(v)), st = true); } c.stroke(); c.restore();
+    const ex = clamp(ch.ext || 0);
+    if (ex > 0) for (const [i, lab] of [[_rsExt[0], 'calm'], [_rsExt[1], 'wild']]) { const v = _rsRoll[i]; dot(c, X(i), SY(v), 6, { fill: P.ink, shadow: false, a: ex }); num(c, v.toFixed(2) + '%', X(i), SY(v) + (lab === 'calm' ? 30 : -24), { size: 22, col: ink, align: 'center', w: 600, a: ex }); caps(c, lab, X(i), SY(v) + (lab === 'calm' ? 54 : -48), { size: 14, col: mut, align: 'center', track: 2.5, w: 700, a: ex }); }
+  }
+  if (fx > 0) { c.save(); c.setLineDash([8, 6]); rule(c, _rsX0, SY(SIG), _rsX0 + (_rsX1 - _rsX0) * fx, SY(SIG), { col: cob, lw: 2.4 }); c.restore(); num(c, 'one fixed σ = 0.92%', _rsX1, SY(SIG) - 18, { size: 20, col: cob, align: 'right', w: 600, a: clamp(fx * 2 - 1) }); }
+  c.restore();
+}

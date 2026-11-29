@@ -12,7 +12,12 @@
   "amp": {"kind":"number","default":130,"about":"half the 100-day lines' height (px)"},
   "lag": {"kind":"number","default":0,"about":"how far the market's line lags the coin's while drawing (0–0.2)"},
   "subR": {"kind":"text","default":"The Dow, 100 ordinary days","about":"the market's subtitle"},
-  "subLate": {"kind":"choice","default":false,"about":"true: the coin's subtitle waits for the sub channel"}
+  "subLate": {"kind":"choice","default":false,"about":"true: the coin's subtitle waits for the sub channel"},
+  "oneAxis": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: the ten-year bands share one % axis at the left margin (the market's panel draws none)"
+  }
  },
  "channels": {
   "q": {"kind":"progress","default":0,"about":"the question"},
@@ -30,8 +35,20 @@
   "dimL": {"kind":"progress","default":0,"about":"the coin's panel steps back"},
   "dimR": {"kind":"progress","default":0,"about":"the market's panel steps back"},
   "ghost": {"kind":"progress","default":0,"about":"the coin's line ghosted in cobalt over the market's chart"},
-  "sub": {"kind":"progress","default":0,"about":"the coin's subtitle 20 FLIPS A DAY, when subLate"}
+  "sub": {"kind":"progress","default":0,"about":"the coin's subtitle 20 FLIPS A DAY, when subLate"},
+  "wfig": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the coin's WORST DAY −3.2% figure, when it comes after its ring (unset: with the ring)"
+  },
+  "random": {"kind":"progress","default":0,"about":"RANDOM. in the serif at the top, where the question was"},
+  "kind": {"kind":"progress","default":0,"about":"JUST NOT THE COIN'S KIND. under it"},
+  "floor": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the coin's floor: a dashed cobalt hairline at its worst day drawn across both charts"
+  }
  },
  "code": {"file":"parts/twocharts/twocharts.js"},
- "made": {"by":"hand","at":1795944840058}
+ "made": {"by":"hand","at":1795947591433}
 }

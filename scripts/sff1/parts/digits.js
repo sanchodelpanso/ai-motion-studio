@@ -15,12 +15,12 @@ function draw(c, p, ch, x) {
   const r2 = ch.r20 || 0;
   if (r2 > 0) {
     const split = 59, n = Math.ceil(_D20.length * clamp(r2)), a = _D20.slice(0, Math.min(n, split)), b = n > split ? _D20.slice(split, n) : '';
-    num(c, '20σ · once in', X0 - 24, 262, { size: 22, col: cob, align: 'right', w: 500 });
-    num(c, a, X0, 262, { size: S, col: ink, align: 'left', w: 500 });
-    if (b) num(c, b + (r2 >= 1 ? '  days' : ''), X0, 306, { size: S, col: ink, align: 'left', w: 500 });
-    const pn = clamp(ch.n20 || 0); if (pn > 0) caps(c, '89 digits', X0 - 24, 294, { size: 18, col: cob, align: 'right', track: 2.5, w: 700, a: pn });
+    num(c, '20σ · once in', X0 - 24, 222, { size: 22, col: cob, align: 'right', w: 500 });
+    num(c, a, X0, 222, { size: 28, col: ink, align: 'left', w: 500 });
+    if (b) num(c, b + (r2 >= 1 ? '  days' : ''), X0, 264, { size: 28, col: ink, align: 'left', w: 500 });
+    const pn = clamp(ch.n20 || 0); if (pn > 0) caps(c, '89 digits', X0 - 24, 254, { size: 18, col: cob, align: 'right', track: 2.5, w: 700, a: pn });
   }
   const ru = ch.ru || 0;
-  if (ru > 0) { const n = Math.ceil(_DU.length * clamp(ru)); num(c, 'the universe', X0 - 24, 400, { size: 22, col: mut, align: 'right', w: 500 }); num(c, _DU.slice(0, n) + (ru >= 1 ? '  days old' : ''), X0, 400, { size: S, col: ink, align: 'left', w: 500 }); const pn = clamp(ch.nu || 0); if (pn > 0) caps(c, '13 digits', X0 - 24, 432, { size: 18, col: mut, align: 'right', track: 2.5, w: 700, a: pn }); }
+  if (ru > 0) { const n = Math.ceil(_DU.length * clamp(ru)); num(c, 'the universe', X0 - 24, 352, { size: 22, col: mut, align: 'right', w: 500 }); num(c, _DU.slice(0, n) + (ru >= 1 ? '  days old' : ''), X0, 352, { size: 38, col: ink, align: 'left', w: 500 }); const pn = clamp(ch.nu || 0); if (pn > 0) caps(c, '13 digits', X0 - 24, 386, { size: 18, col: mut, align: 'right', track: 2.5, w: 700, a: pn }); }
   c.restore();
 }

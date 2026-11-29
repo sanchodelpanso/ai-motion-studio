@@ -1,16 +1,23 @@
 {
  "$name": "falls",
- "about": "A hairline slip at the centre-right (x 710–1530, y 130–780): SINCE 19 OCT 1987 · ONE-DAY FALLS OF 7% OR MORE; a % fall scale (0 … −13%); a dashed cobalt line at 7% with 7% = 7.65σ and THE BELL: A 7% FALL ONCE IN 1,500,000,000 YEARS at its foot; nine dated rows (26 Oct 1987 −8.0% … 16 Mar 2020 −12.9%), each a crimson bar to scale; a large crimson 9 TIMES. Drawn in frame px (place it at 0, 0).",
+ "about": "A hairline slip of the Dow's one-day falls of 7% or more, each a crimson bar to one % scale (38 px a point), a dashed cobalt line at 7% with 7% = 7.65σ and THE BELL: A 7% FALL ONCE IN 1,500,000,000 YEARS at its foot; nine dated rows since 19 Oct 1987 (26 Oct 1987 −8.0% … 16 Mar 2020 −12.9%). Default: at the centre-right (x 710–1530, y 130–780) with 9 TIMES in its corner. With crash: wide at the centre (x 180–1420), THE DOW · 1987 TO TODAY, 19 Oct 1987 −22.6% heading it on the same scale, and a large crimson 9 MORE SINCE THAT MONDAY beside the short bars. Drawn in frame px (place it at 0, 0).",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "crash": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: wide, centred, with 19 Oct 1987 on the same scale and the large 9"
+  }
+ },
  "channels": {
   "in": {"kind":"progress","default":0,"about":"the slip slides in"},
   "seven": {"kind":"progress","default":0,"about":"the dashed 7% line draws down"},
   "sig": {"kind":"progress","default":0,"about":"7% = 7.65σ"},
   "foot": {"kind":"progress","default":0,"about":"the bell's 1,500,000,000 years"},
   "rows": {"kind":"number","default":0,"about":"how many of the nine rows are drawn"},
-  "count": {"kind":"progress","default":0,"about":"9 TIMES"}
+  "count": {"kind":"progress","default":0,"about":"9 TIMES"},
+  "crash": {"kind":"progress","default":0,"about":"with crash: the 19 Oct 1987 bar grows to −22.6%"}
  },
  "code": {"file":"parts/falls/falls.js"},
- "made": {"by":"hand","at":1795929080877}
+ "made": {"by":"hand","at":1795947371907}
 }

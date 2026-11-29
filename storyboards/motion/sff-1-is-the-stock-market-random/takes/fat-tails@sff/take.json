@@ -1,39 +1,39 @@
 {
  "$name": "fat-tails@sff",
  "scene": "fat-tails",
- "length": 101.372,
+ "length": 66.78,
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"On the pile; in a little (1.1) while its edges are counted, back to the full frame for the middle.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{},"id":"ground","type":"ground","about":"The ground: obsidian dissolving back to sunlit alabaster on \"go back\".","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
-  {"params":{"zero":1210,"px":39.9,"base":700,"under":true},"id":"axis","type":"crashaxis","about":"SC 07's long axis, the pin of 19 Oct 1987 and THE MODEL: IMPOSSIBLE, leaving on \"waved away\".","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"title":"Dow Jones · close","w":420,"rows":[["Fri 16 Oct 1987","2,246.74"],["Mon 19 Oct 1987","1,738.74"],["One day","−508.00 pts","rule crimson"]]},"id":"ledger","type":"ledger","about":"SC 07's closes, leaving with the pin.","at":{"x":1335,"y":170,"a":1,"rot":0,"sc":1}},
-  {"params":{"handY":360,"countAt":[1430,92]},"id":"hist","type":"histogram","about":"The Dow's pile, back at full size; its columns beyond ±2.5% leave as dots; later small at the left.","means":"the ordinary decade","at":{"x":906,"y":407,"a":1,"rot":0,"sc":0.38}},
-  {"params":{},"id":"bell","type":"bell","about":"The cobalt bell over the pile.","means":"the model","at":{"x":906,"y":407,"a":1,"rot":0,"sc":0.38}},
-  {"params":{"text":"The Dow · 17 Oct 1977 – 16 Oct 1987 · ten ordinary years","align":"center","tone":"ink","size":18},"id":"label","type":"note","about":"THE DOW · 17 OCT 1977 – 16 OCT 1987 over the pile.","at":{"x":800,"y":196,"a":1,"rot":0,"sc":1}},
-  {"params":{"top":160},"id":"tails","type":"tails","about":"The edges as dots, sigma ticks ±3σ/±4σ/±5σ, the bell's ~7 against the market's 20, 8, 3, the Friday before the crash, the taller middle, fat tails.","means":"the market against the bell","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{},"id":"falls","type":"falls","about":"The nine one-day falls of 7% or more since 19 Oct 1987, bars to scale, against 7% = 7.65σ.","means":"it did not end in 1987","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{},"id":"lineup","type":"lineup","about":"Small pushes on one day's return: independent, they cancel; lined up, they drive the day to −22.6%.","means":"why the bell fails","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{},"id":"charts","type":"twocharts","about":"A coin and the market, 100 days each, alike; pulled back to ten years: only the market has an October 1987.","means":"the answer","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}}
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the ground, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"ground","type":"ground","about":"Obsidian dissolving back to sunlit alabaster on \"warning\".","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"zero":1210,"px":39.9,"base":700,"under":true,"sigText":"more than 24σ  (24.6σ)"},"id":"axis","type":"crashaxis","about":"SC 08's long ruler, pin and verdict, leaving.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"title":"The Dow's worst days, 1987 to today","w":760,"max":24,"rows":[["19 Oct 1987",-22.61,"−22.6%"],["16 Mar 2020",-12.93,"−12.9%"],["12 Mar 2020",-9.99,"−10.0%"]]},"id":"worst","type":"barslip","about":"SC 08's worst-days slip, leaving.","at":{"x":800,"y":290,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"The Dow's 2,528 days","align":"center","tone":"muted","size":18},"id":"dowl","type":"note","about":"SC 08's THE DOW'S 2,528 DAYS over the small pile, leaving.","at":{"x":1210,"y":482,"a":0.25,"rot":0,"sc":1}},
+  {"params":{"handY":360,"countAt":[1430,92]},"id":"hist","type":"histogram","about":"The Dow's pile, back to full size; it ghosts and leaves for the pushes.","means":"the ordinary decade","at":{"x":906,"y":407,"a":0.25,"rot":0,"sc":0.38}},
+  {"params":{},"id":"bell","type":"bell","about":"The bell over the pile.","means":"the model","at":{"x":906,"y":407,"a":0.25,"rot":0,"sc":0.38}},
+  {"params":{"midStone":true,"fatH":150,"t3only":true},"id":"tails","type":"tails","about":"One claim at a time: the middle's excess over the bell hatched warm stone (MORE QUIET DAYS), the shoulders' shortfall hatched cobalt (FEWER IN BETWEEN), both tails beyond ±3σ hatched crimson; FAT TAILS.","means":"the pile was warning us","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"value":"1,846 market · 1,726 bell","text":"Days within ±1 sigma","align":"left","tone":"ink","size":16,"vsize":30},"id":"counts","type":"note","about":"WITHIN ±1σ: THE MARKET 1,846 · THE BELL 1,726 under the pile.","at":{"x":915,"y":392,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"chain","type":"chain","about":"Our reasoning as four slips: THE PUSHES ARE INDEPENDENT → THEY ADD UP → A BELL → σ = 0.92%; the arithmetic ticks in cobalt, the assumption turns crimson.","means":"where the reasoning went wrong","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"serif":"Independent","align":"center","vsize":90,"size":1},"id":"indep","type":"note","about":"INDEPENDENT, the assumption from SC 04, lifted out of the chain; struck through when the pushes stop being independent.","means":"the assumption that broke","at":{"x":270,"y":384,"a":1,"rot":0,"sc":0.3}},
+  {"params":{"seq":"HTTH"},"id":"coin","type":"coin","about":"A coin tumbling, each face it lands on left behind as a chip (H T T H), then a blank chip: NO MEMORY.","means":"no memory","at":{"x":800,"y":400,"a":1,"rot":0,"sc":1.15}},
+  {"params":{"n":12,"row":true},"id":"push","type":"lineup","about":"Twelve pushes on one day's strip 0 … −25%: half one way, half the other, cancelling, the day near 0; then they flip left one after another, turning crimson, the day sliding to −22.6%; one long crimson arrow: NOT INDEPENDENT: THEY LINE UP.","means":"people sell because others sell","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"caption":"How wild the last 60 days were","bandY":300,"sigY":740,"sh":300,"fixX":1020},"id":"wild","type":"rollsig","about":"The Dow's ten years of daily returns and, under it, how wild the last 60 days were: calm 0.51%, wild 1.67%, against one fixed σ = 0.92%.","means":"wild days come in bunches","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"crash":true},"id":"falls","type":"falls","about":"The Dow's one-day falls of 7% or more on one scale: 19 Oct 1987 −22.6% heading the slip; the bell's 7% as a dashed bar, 7% = 7.65σ, then the dashed line all nine dated bars since that Monday cross; at the right THE BELL: ONCE IN 1,500,000,000 YEARS over THE DOW SINCE THAT MONDAY: 9.","means":"nine more","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.1,7.764],"ids":["hist"],"why":"back to the ten ordinary years; the edges as dots"},
-  {"at":[7.764,13.248],"ids":["tails"],"why":"beyond 3σ the bell expects about 7 days"},
-  {"at":[13.248,16.56],"ids":["tails"],"why":"the market: 20"},
-  {"at":[16.56,23.36],"ids":["tails"],"why":"beyond 4σ: the bell allows one day in 63 years; the decade has 8"},
-  {"at":[23.36,39.081],"ids":["tails"],"why":"beyond 5σ: 3, the last of them Friday 16 Oct 1987, the last trading day before the crash"},
-  {"at":[39.081,49.578],"ids":["tails","hist"],"why":"the middle stands taller than the bell: more quiet days, more violent ones, fewer in between"},
-  {"at":[49.578,52.629],"ids":["tails"],"why":"fat tails"},
-  {"at":[52.629,68.277],"ids":["falls"],"why":"since that Monday, nine more falls of 7% or more"},
-  {"at":[68.277,75.4],"ids":["lineup"],"why":"many small pushes, each independent: they cancel"},
-  {"at":[75.4,85.274],"ids":["lineup"],"why":"on some days people sell because others sell: they line up"},
-  {"at":[85.274,92.516],"ids":["charts"],"why":"from one day to the next, yes: a coin can pass for it"},
-  {"at":[92.516,101.372],"ids":["charts"],"why":"a thousand independent coins have no October 1987 in them; a market does"}
+  {"at":[0.1,5.968],"ids":["hist","bell"],"why":"the model is broken; the pile was warning us all along"},
+  {"at":[5.968,18.171],"ids":["tails","hist"],"why":"the middle taller, the shoulders thinner, the edges fatter"},
+  {"at":[18.171,21.238],"ids":["tails"],"why":"fat tails"},
+  {"at":[21.238,28.429],"ids":["indep"],"why":"where did our reasoning go wrong? in one assumption: independent"},
+  {"at":[28.429,35.715],"ids":["coin","push"],"why":"a coin never knows what the last flip did; people do"},
+  {"at":[35.715,42.134],"ids":["push"],"why":"they line up: a ripple becomes a crash"},
+  {"at":[42.134,55.21],"ids":["wild"],"why":"the market's own sigma swung from 0.5% to 1.7%: one fixed sigma can't hold both"},
+  {"at":[55.21,66.78],"ids":["falls"],"why":"since that Monday, nine more falls of 7% or more"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795929108201,
-  "notes": "SC 08 staged by hand from plans/08-fat-tails.md v2 (scripts/sff1/takes/08-fat-tails.mjs)."
+  "at": 1795947691401,
+  "notes": "v3 SC 09 staged by hand from v3/plans/09-fat-tails.md with its plan review folded (scripts/sff1/takes/v3-09-fat-tails.mjs)."
  }
 }

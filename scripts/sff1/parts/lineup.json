@@ -4,7 +4,18 @@
   1600,
   900
  ],
- "params": {},
+ "params": {
+  "n": {
+   "kind": "number",
+   "default": 24,
+   "about": "how many pushes (12 or 24)"
+  },
+  "row": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: one row of larger arrows at y 420"
+  }
+ },
  "channels": {
   "in": {
    "kind": "progress",
@@ -45,6 +56,21 @@
    "kind": "progress",
    "default": 0,
    "about": "WHY DOES THE BELL FAIL OUT HERE? at the top"
+  },
+  "ripple": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a stone band ±1% at 0 on the strip: A NORMAL DAY ±1%"
+  },
+  "crash": {
+   "kind": "progress",
+   "default": 0,
+   "about": "A CRASH under the −22.6% day"
+  },
+  "selling": {
+   "kind": "progress",
+   "default": 0,
+   "about": "SELLING BECAUSE OTHERS SELL, crimson, under the pushes until they line up"
   }
  }
 }

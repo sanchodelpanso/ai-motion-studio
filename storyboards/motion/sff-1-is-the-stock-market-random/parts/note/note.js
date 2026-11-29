@@ -8,5 +8,10 @@ function draw(c, p, ch, x) {
   if (p.text) caps(c, p.text, 0, 0, { size: p.size || 17, col: tone === 'ink' ? role('soft', k) : col, align: al, track: 2.5, a: e });
   if (p.value) num(c, p.value, 0, (p.size || 17) + (p.vsize || 40) * .6, { size: p.vsize || 40, col, align: al, a: e });
   if (p.serif) serif(c, p.serif, 0, (p.size || 17) + (p.vsize || 40) * .55, { size: p.vsize || 40, col: role('ink', k), align: al, w: 600, a: e });
+  const st = clamp(ch.strike || 0);
+  if (p.serif && st > 0) {
+    const sw = textW(c, p.serif, SERIF(p.vsize || 40, 600)) + 24, x0 = al === 'center' ? -sw / 2 : al === 'right' ? -sw : -12, sy = (p.size || 17) + (p.vsize || 40) * .55;
+    rule(c, x0, sy + 2, x0 + sw * eio(st), sy - 4, { col: P.crimson, lw: Math.max(3, (p.vsize || 40) * .07) });
+  }
   c.restore();
 }
