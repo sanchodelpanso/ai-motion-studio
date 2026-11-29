@@ -60,8 +60,13 @@
    "default": 0,
    "about": "four real days lifted out of the pile into a row above it at their returns (three inside the band, one outside)"
   },
-  "muA": {"kind":"progress","default":1,"about":"the average line's strength, without moving it"}
+  "muA": {"kind":"progress","default":1,"about":"the average line's strength, without moving it"},
+  "titles": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the axis titles DAILY RETURN, ← LOSSES, GAINS → (cleared to make room for a sigma ruler)"
+  }
  },
  "code": {"file":"parts/histogram/histogram.js"},
- "made": {"by":"hand","at":1795927667242}
+ "made": {"by":"hand","at":1795927923010}
 }

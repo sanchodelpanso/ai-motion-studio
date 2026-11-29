@@ -1,0 +1,32 @@
+{
+ "$name": "bell-curve@sff",
+ "scene": "bell-curve",
+ "length": 69.924,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the ground at the frame's centre, creeping in slowly; no push.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"ground","type":"ground","about":"The ground: sunlit alabaster, beginning its dissolve to obsidian on \"the standard model\".","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"handY":360,"countAt":[1430,92]},"id":"hist","type":"histogram","about":"The Dow's histogram at full size, its μ line.","means":"the Dow's ten years","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"bell","type":"bell","about":"The cobalt bell over the pile, drawn from μ and σ; its handles, its sigma ruler, its fills and shares, the σ = 0.92% chip.","means":"the normal model","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"card","type":"bellcard","about":"A small card: a cobalt bell drawing itself, NORMAL DISTRIBUTION · THE BELL CURVE.","means":"the bell's name","at":{"x":1290,"y":240,"a":1,"rot":0,"sc":1}},
+  {"params":{"rows":5},"id":"ladder","type":"ladder","about":"The waiting-time ladder at the top right: beyond 2σ once a month … beyond 6σ once in 2,000,000 years, log bars, writing ≈ 5,000 years; THE STANDARD MODEL.","means":"how rare the bell says big days are","at":{"x":1230,"y":70,"a":1,"rot":0,"sc":1}},
+  {"params":{"to":[-102.1055,580]},"id":"foot","type":"footloupe","about":"The bell's left foot magnified: the curve almost flat on the axis at −4σ, BEYOND 4σ.","means":"the feet fall away","at":{"x":520,"y":190,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.1,7.046],"ids":["card"],"why":"the normal distribution: the bell curve"},
+  {"at":[7.046,10.844],"ids":["bell","hist"],"why":"laid over the pile, it fits"},
+  {"at":[10.844,22.146],"ids":["bell"],"why":"two numbers draw all of it: μ and σ"},
+  {"at":[22.146,28.006],"ids":["bell"],"why":"sigma as a ruler"},
+  {"at":[28.006,34.875],"ids":["bell"],"why":"±1σ: 68%; ±2σ: 95%"},
+  {"at":[34.875,43.672],"ids":["ladder"],"why":"beyond 2σ once a month; beyond 3σ once in 1.5 years"},
+  {"at":[43.672,58.896],"ids":["foot","ladder"],"why":"the feet fall away: 4σ once in 63 years, 5σ 7,000 years, 6σ 2 million years"},
+  {"at":[58.896,66.679],"ids":["bell","ladder"],"why":"one number tells you how often to expect a day of any size"},
+  {"at":[66.679,69.924],"ids":["ladder"],"why":"that is the standard model"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1795928023497,
+  "notes": "SC 06 staged by hand from plans/06-bell-curve.md v2 (scripts/sff1/takes/06-bell-curve.mjs)."
+ }
+}

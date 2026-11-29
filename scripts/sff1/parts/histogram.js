@@ -14,8 +14,8 @@ function draw(c, p, ch, x) {
     c.save(); c.globalAlpha *= ax;
     rule(c, HX(-5.5), HBASE, HX(-5.5) + (HX(5.5) - HX(-5.5)) * ax, HBASE, { col: muted, lw: 1.2 });
     for (const v of [-4, -2, 0, 2, 4]) { rule(c, HX(v), HBASE, HX(v), HBASE + 7, { col: muted, lw: 1.2 }); num(c, v === 0 ? '0%' : sgn(v, 0), HX(v), HBASE + 24, { size: 16, col: muted, align: 'center' }); }
-    caps(c, 'Daily return', HX(0), HBASE + 54, { size: 15, col: role('soft', k), align: 'center', track: 3 });
-    const sd = ch.sides == null ? 1 : clamp(ch.sides); caps(c, '← Losses', HX(-3.2), HBASE + 54, { size: 15, col: muted, align: 'center', track: 2, a: clamp(sd * 2 - 1) }); caps(c, 'Gains →', HX(3.2), HBASE + 54, { size: 15, col: muted, align: 'center', track: 2, a: clamp(sd * 2) });
+    const ttl = ch.titles == null ? 1 : clamp(ch.titles); caps(c, 'Daily return', HX(0), HBASE + 54, { size: 15, col: role('soft', k), align: 'center', track: 3, a: ttl });
+    const sd = (ch.sides == null ? 1 : clamp(ch.sides)) * ttl; caps(c, '← Losses', HX(-3.2), HBASE + 54, { size: 15, col: muted, align: 'center', track: 2, a: clamp(sd * 2 - 1) }); caps(c, 'Gains →', HX(3.2), HBASE + 54, { size: 15, col: muted, align: 'center', track: 2, a: clamp(sd * 2) });
     c.restore();
   }
   if (yx > 0) {

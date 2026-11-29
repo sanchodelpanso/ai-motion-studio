@@ -149,6 +149,11 @@
    "kind": "progress",
    "default": 1,
    "about": "the average line's strength, without moving it"
+  },
+  "titles": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the axis titles DAILY RETURN, ← LOSSES, GAINS → (cleared to make room for a sigma ruler)"
   }
  }
 }

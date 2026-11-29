@@ -5,5 +5,5 @@
  "params": {"to":{"kind":"list","default":[88,520],"about":"the foot on the pile, relative to the card's centre"}},
  "channels": {"in":{"kind":"progress","default":0,"about":"0 away; 1 open"}},
  "code": {"file":"parts/footloupe/footloupe.js"},
- "made": {"by":"hand","at":1795927599425}
+ "made": {"by":"hand","at":1795928022942}
 }

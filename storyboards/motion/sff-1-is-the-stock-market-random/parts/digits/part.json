@@ -1,0 +1,18 @@
+{
+ "$name": "digits",
+ "about": "Waiting times written out as whole numbers of days in ivory mono, one size, left-aligned so their lengths compare: 10σ · ONCE IN 66,000,000,000,000,000,000,000 DAYS (23 DIGITS); 20σ · ONCE IN 182 followed by 86 zeros, wrapping onto two lines (89 DIGITS); and, short, THE UNIVERSE IS 5,000,000,000,000 DAYS OLD (13 DIGITS). Drawn in frame px (place it at 0, 0).",
+ "size": [1600,900],
+ "params": {},
+ "channels": {
+  "r10": {"kind":"progress","default":0,"about":"the 10σ row typed out"},
+  "n10": {"kind":"progress","default":0,"about":"23 DIGITS"},
+  "r20": {"kind":"progress","default":0,"about":"the 20σ rows typed out"},
+  "n20": {"kind":"progress","default":0,"about":"89 DIGITS"},
+  "ru": {"kind":"progress","default":0,"about":"the universe row typed out"},
+  "nu": {"kind":"progress","default":0,"about":"13 DIGITS"},
+  "dim": {"kind":"progress","default":0,"about":"stepped back"},
+  "k": {"kind":"progress","default":1,"about":"0 on alabaster; 1 on obsidian"}
+ },
+ "code": {"file":"parts/digits/digits.js"},
+ "made": {"by":"hand","at":1795927982749}
+}
