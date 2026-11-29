@@ -64,5 +64,10 @@
   "whole-picture": "close@paper",
   "back-to-one": "close@paper"
  },
- "lookPatch": {"$file":"look/patch.json"}
+ "lookPatch": {"$file":"look/patch.json"},
+ "lookHistory": {"$lines":"look/history.jsonl"},
+ "stills": {
+  "$files": "stills/*.json",
+  "order": ["unlock-a-into-the-line","unlock-b-catches-the-falling-app","unlock-c-the-first-of-the-places","line-b-three-failures-three-tools","line-a-an-outage-under-every-tool","line-c-one-story-told-big","option-1-born-in-an-emergency","option-2-the-roadmap-becomes-a-road","option-3-problems-you-don-t-have-yet"]
+ }
 }

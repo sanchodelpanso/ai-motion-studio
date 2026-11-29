@@ -1,27 +1,153 @@
 {
  "about": "The design rules of Statistics for Finance, episode 1 (Is the Stock Market Random?), from the series' art direction chosen by the creator on 2026-11-29 (docs/statistics-for-finance/series-plan.md, Art direction: Sunlit Alabaster Editorial Hybrid; refs art-direction/ref-alabaster-style.jpg and ref-opening-sting.jpg). The look is the video's own code (scripts/sff1/style.*.js): every part draws with these palette names and helpers; a fix that needs a colour, a shape or a rule that is not here adds it here first.",
  "colours": [
-  { "role": "model", "palette": "cobalt", "means": "the model, the average, the expectation: the average line μ, sigma and its ±1σ band, the bell curve, the sigma ruler, the signature sphere and its S-curve, and the coin once it is named as the model (its line, band and worst-day ring in SC 01's reveal and SC 10's callback); pale fills of it only as cobaltPale or cobalt at low alpha", "also": ["cobaltPale", "cobaltNight"] },
-  { "role": "what happened", "palette": "stone", "means": "what actually happened, ordinary data: the price path, return tiles, histogram blocks, the coin's walk until it is named as the model; strokes in stoneDark", "also": ["stoneDark", "stoneLight", "stoneNight"] },
-  { "role": "tail", "palette": "crimson", "means": "loss, the tail, the crash, ruin and the blind spot only: the 1987 plunge and its marker, fat-tail days, the aligned crash arrow, the blind-spot stamp; solid on marks, 45° hatching (3 px lines) on zones; never a highlight, never a 'buy', never decoration", "also": ["crimsonPale", "crimsonNight"] },
-  { "role": "ink", "palette": "ink", "means": "editorial serif titles, axes, labels, numbers, hairline rules; inkSoft for secondary labels, muted for axis ticks, faint for rules and dividers", "also": ["inkSoft", "muted", "faint"] },
-  { "role": "ground", "palette": "paper", "means": "the sunlit alabaster ground and its faint grid; in crash mode the ground is obsidian with ivory ink", "also": ["grid", "obsidian", "obsGrid", "ivory", "ivoryDim"] },
-  { "role": "slip", "palette": "slip", "means": "the face of every wafer-thin card: ledgers, the formula card, the ladder, the fact sheet; edged by slipEdge", "also": ["slipEdge"] }
+  {
+   "role": "model",
+   "palette": "cobalt",
+   "means": "the model, the average, the expectation: the average line μ, sigma and its ±1σ band, the bell curve, the sigma ruler, the signature sphere and its S-curve, and the coin once it is named as the model (its line, band and worst-day ring in SC 01's reveal and SC 10's callback); pale fills of it only as cobaltPale or cobalt at low alpha",
+   "also": [
+    "cobaltPale",
+    "cobaltNight"
+   ]
+  },
+  {
+   "role": "what happened",
+   "palette": "stone",
+   "means": "what actually happened, ordinary data: the price path, return tiles, histogram blocks, the coin's walk until it is named as the model; strokes in stoneDark",
+   "also": [
+    "stoneDark",
+    "stoneLight",
+    "stoneNight"
+   ]
+  },
+  {
+   "role": "tail",
+   "palette": "crimson",
+   "means": "loss, the tail, the crash, ruin and the blind spot only: the 1987 plunge and its marker, fat-tail days, the aligned crash arrow, the blind-spot stamp; solid on marks, 45° hatching (3 px lines) on zones; never a highlight, never a 'buy', never decoration",
+   "also": [
+    "crimsonPale",
+    "crimsonNight"
+   ]
+  },
+  {
+   "role": "ink",
+   "palette": "ink",
+   "means": "editorial serif titles, axes, labels, numbers, hairline rules; inkSoft for secondary labels, muted for axis ticks, faint for rules and dividers",
+   "also": [
+    "inkSoft",
+    "muted",
+    "faint"
+   ]
+  },
+  {
+   "role": "ground",
+   "palette": "paper",
+   "means": "the sunlit alabaster ground and its faint grid; in crash mode the ground is obsidian with ivory ink",
+   "also": [
+    "grid",
+    "obsidian",
+    "obsGrid",
+    "ivory",
+    "ivoryDim"
+   ]
+  },
+  {
+   "role": "slip",
+   "palette": "slip",
+   "means": "the face of every wafer-thin card: ledgers, the formula card, the ladder, the fact sheet; edged by slipEdge",
+   "also": [
+    "slipEdge"
+   ]
+  },
+  {
+   "role": "mono",
+   "palette": "chalk",
+   "means": "SC 01's monochrome hook (the creator's pick, 29 Nov: price lines, mono + crimson for the crash): the neutral chalk ground and its hairlines (chalkLine); the answer panel and the coin in jet, with jetLine rules and jetSoft labels on it; ink lines on chalk, ivory lines on jet; crimson stays only for the 1987 crash; the sting too: a jet sphere on chalk; no cobalt or stone in SC 01; the chalk dissolves to alabaster in SC 02's first second",
+   "also": [
+    "chalkLine",
+    "jet",
+    "jetLine",
+    "jetSoft"
+   ]
+  }
  ],
  "shapes": [
-  { "kind": "slip", "helper": "slip(c, x, y, w, h, {a, k})", "radius": 0, "means": "a wafer-thin warm card centred on its place, 1 px stone edge, soft contact shadow, square corners" },
-  { "kind": "rule", "helper": "rule(c, x0, y0, x1, y1, {col, lw, p})", "means": "a hairline: axes, sum rules, dividers, leaders" },
-  { "kind": "zone", "helper": "hatchFill(c, col, {gap, lw})", "means": "a tail or loss zone: 45° hatching fixed to the ground, lines at least 3 px" },
-  { "kind": "tag", "helper": "caps(c, text, x, y, {size, col, track})", "means": "an event tag or a label: tracked-out uppercase sans" },
-  { "kind": "number", "helper": "num(c, text, x, y, {size, col, align})", "means": "every number that changes or is read: tabular mono, right-aligned in ledgers" }
+  {
+   "kind": "slip",
+   "helper": "slip(c, x, y, w, h, {a, k})",
+   "radius": 0,
+   "means": "a wafer-thin warm card centred on its place, 1 px stone edge, soft contact shadow, square corners"
+  },
+  {
+   "kind": "rule",
+   "helper": "rule(c, x0, y0, x1, y1, {col, lw, p})",
+   "means": "a hairline: axes, sum rules, dividers, leaders"
+  },
+  {
+   "kind": "zone",
+   "helper": "hatchFill(c, col, {gap, lw})",
+   "means": "a tail or loss zone: 45° hatching fixed to the ground, lines at least 3 px"
+  },
+  {
+   "kind": "tag",
+   "helper": "caps(c, text, x, y, {size, col, track})",
+   "means": "an event tag or a label: tracked-out uppercase sans"
+  },
+  {
+   "kind": "number",
+   "helper": "num(c, text, x, y, {size, col, align})",
+   "means": "every number that changes or is read: tabular mono, right-aligned in ledgers"
+  },
+  {
+   "kind": "panel",
+   "helper": "the SC 01 answer panel: a jet rounded rectangle, radius 22, filled flat, no shadow",
+   "radius": 22,
+   "means": "the one chart that is the answer (the market) set on black in SC 01's monochrome hook"
+  }
  ],
  "type": [
-  { "role": "question", "px": 76, "min": 56, "means": "the episode's question on the signature card, editorial serif 700" },
-  { "role": "headline on a slip", "px": 30, "min": 24, "means": "a slip's title or the fact sheet's fund name, editorial serif" },
-  { "role": "big value", "px": 44, "min": 34, "means": "the one number the sentence is about (−22.6%, σ = 0.92%), mono or serif maths" },
-  { "role": "ledger figure", "px": 26, "min": 22, "means": "a figure in a ledger or ladder, tabular mono" },
-  { "role": "label", "px": 18, "min": 15, "means": "tracked caps labels, axis titles, tags" },
-  { "role": "axis tick", "px": 16, "min": 14, "means": "tick numbers under an axis" }
+  {
+   "role": "question",
+   "px": 76,
+   "min": 56,
+   "means": "the episode's question on the signature card, editorial serif 700"
+  },
+  {
+   "role": "headline on a slip",
+   "px": 30,
+   "min": 24,
+   "means": "a slip's title or the fact sheet's fund name, editorial serif"
+  },
+  {
+   "role": "big value",
+   "px": 44,
+   "min": 34,
+   "means": "the one number the sentence is about (−22.6%, σ = 0.92%), mono or serif maths"
+  },
+  {
+   "role": "ledger figure",
+   "px": 26,
+   "min": 22,
+   "means": "a figure in a ledger or ladder, tabular mono"
+  },
+  {
+   "role": "label",
+   "px": 18,
+   "min": 15,
+   "means": "tracked caps labels, axis titles, tags"
+  },
+  {
+   "role": "axis tick",
+   "px": 16,
+   "min": 14,
+   "means": "tick numbers under an axis"
+  },
+  {
+   "role": "chart name",
+   "px": 28,
+   "min": 24,
+   "means": "SC 01's chart names (Coin, Market): sans 600, with an 17 px sans subtitle under in jetSoft or muted"
+  }
  ],
  "layout": {
   "rules": [
@@ -43,6 +169,9 @@
   "Crimson never marks anything good or neutral: the chartist's BUY stamp is ink."
  ],
  "symbols": [
-  { "type": "histogram", "means": "the Dow's daily returns, 17 Oct 1977 – 16 Oct 1987, one block a day" }
+  {
+   "type": "histogram",
+   "means": "the Dow's daily returns, 17 Oct 1977 – 16 Oct 1987, one block a day"
+  }
  ]
 }

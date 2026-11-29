@@ -58,7 +58,13 @@
   {"params":{},"id":"mug2","type":"mug","about":"A coffee mug: a boring Friday deploy.","at":{"x":52292.2,"y":0,"z":-52406.8,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1.8}},
   {"params":{"text":"FRIDAY DEPLOYS · BORING","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-boring","type":"pill","about":"The status tag \"FRIDAY DEPLOYS · BORING\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"the-typo","at":0,"file":"clips/01-the-typo.jsonl"},
+   {"scene":"assembly-line","at":26.788,"file":"clips/02-assembly-line.jsonl"},
+   {"scene":"canary","at":57.335,"file":"clips/03-canary.jsonl"}
+  ]
+ },
  "span": ["the-typo","assembly-line","canary"],
  "made": {
   "by": "hand",

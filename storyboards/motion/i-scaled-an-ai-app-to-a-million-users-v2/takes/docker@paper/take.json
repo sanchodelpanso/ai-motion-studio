@@ -1,7 +1,7 @@
 {
  "$name": "docker@paper",
  "scene": "my-machine",
- "length": 77.95,
+ "length": 76.773,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
@@ -14,7 +14,6 @@
   {"params":{"kind":"people","n":1,"rx":5,"rz":5,"seed":101,"scale":2.8},"id":"dev-win","type":"crowd","about":"An engineer: a little ink figure beside the laptop.","rel":{"bleed":true},"at":{"x":38832,"y":0,"z":-38755.6,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"os":"linux"},"id":"lap-linux","type":"laptop","about":"A linux laptop, its lid open.","at":{"x":39053.2,"y":0,"z":-38823.9,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":1,"rx":5,"rz":5,"seed":102,"scale":2.8},"id":"dev-linux","type":"crowd","about":"An engineer: a little ink figure beside the laptop.","rel":{"bleed":true},"at":{"x":38991.2,"y":0,"z":-38761.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"text":"\"works on my machine\"","px":26,"face":"code","align":"center"},"id":"l-works","type":"label","about":"\"\"works on my machine\"\"","at":{"x":38599.3,"y":0,"z":-39134.3,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Python 3.12","px":22,"face":"code","align":"center"},"id":"l-mac","type":"label","about":"\"Python 3.12\"","at":{"x":38841,"y":0,"z":-38650,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Windows","px":22,"face":"code","align":"center"},"id":"l-win","type":"label","about":"\"Windows\"","at":{"x":39012.7,"y":0,"z":-38687.9,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{},"id":"srv","type":"server","about":"A production API server.","at":{"x":39132,"y":0,"z":-39208.4,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -70,11 +69,17 @@
   {"params":{"text":"container","px":20,"face":"code","color":"#557973","align":"center"},"id":"l-cont","type":"label","about":"\"container\", the name of cp0, at its front edge.","at":{"x":42574.3,"y":0,"z":-42004.5,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1},"rel":{"role":"name","of":"cp0"}},
   {"params":{"text":"SAME IMAGE · EVERYWHERE","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-same","type":"pill","about":"The status tag \"SAME IMAGE · EVERYWHERE\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"my-machine","at":0,"file":"clips/01-my-machine.jsonl"},
+   {"scene":"containers","at":33.102,"file":"clips/02-containers.jsonl"},
+   {"scene":"one-image","at":53.539,"file":"clips/03-one-image.jsonl"}
+  ]
+ },
  "span": ["my-machine","containers","one-image"],
  "made": {
   "by": "hand",
   "at": 1795824382999,
-  "notes": "Docker: works on my machine, every box fits every ship, one sealed image (sheet 03, plan v2)."
+  "notes": "Docker: the same code passes on one laptop and crashes on the next, every box fits every ship, one sealed image (sheet 03, plan v2)."
  }
 }

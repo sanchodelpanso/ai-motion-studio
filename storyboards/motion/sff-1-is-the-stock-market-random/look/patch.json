@@ -1,0 +1,4 @@
+{
+ "code": "// SC 01's monochrome hook (price lines, mono + crimson for the crash)\nObject.assign(P, { chalk: '#EEECE8', chalkLine: '#DCDAD5', jet: '#1B1B1B', jetLine: '#333331', jetSoft: '#8E8D8A' });\n",
+ "at": 1795959633133
+}

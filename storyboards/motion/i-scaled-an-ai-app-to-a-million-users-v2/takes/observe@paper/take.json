@@ -37,7 +37,7 @@
   {"params":{"text":"Metrics","px":32,"face":"label","color":"#ebe6da","ink":"#2b2622"},"id":"pil0","type":"pill","about":"A word plate \"Metrics\" lying on the paper.","at":{"x":55701.5,"y":0,"z":-56083.6,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Logs","px":32,"face":"label","color":"#ebe6da","ink":"#2b2622"},"id":"pil1","type":"pill","about":"A word plate \"Logs\" lying on the paper.","at":{"x":55844.9,"y":0,"z":-56227,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Traces","px":32,"face":"label","color":"#ebe6da","ink":"#2b2622"},"id":"pil2","type":"pill","about":"A word plate \"Traces\" lying on the paper.","at":{"x":55988.3,"y":0,"z":-56370.4,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
-  {"params":{"logo":"logo-prometheus","name":"Prometheus","size":60,"color":"#E6522C","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg44-0","type":"logotile","about":"Prometheus's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":56013,"y":0,"z":-55573.5,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"logo":"logo-prometheus","name":"Prometheus","size":60,"color":"#E6522C","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1,"knock":1},"id":"lg44-0","type":"logotile","about":"Prometheus's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":56013,"y":0,"z":-55573.5,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"logo":"logo-grafana","name":"Grafana","size":60,"color":"#F46800","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg44-1","type":"logotile","about":"Grafana's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":56121.8,"y":0,"z":-55663.3,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"logo":"logo-opentelemetry","name":"OpenTelemetry","size":60,"color":"#425CC7","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg44-2","type":"logotile","about":"OpenTelemetry's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":56230.7,"y":0,"z":-55753,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"metrics","title":"METRICS"},"id":"met","type":"panel","about":"The METRICS slab: a line chart raised off its screen.","at":{"x":55873.4,"y":0,"z":-55911.7,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":2}},
@@ -79,7 +79,13 @@
   {"params":{"text":"ERRORS · 0%","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-fixed","type":"pill","about":"The status tag \"ERRORS · 0%\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{},"id":"mug","type":"mug","about":"A coffee mug, steaming.","at":{"x":57326.6,"y":0,"z":-57918.8,"a":0,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"all-green","at":0,"file":"clips/01-all-green.jsonl"},
+   {"scene":"three-pillars","at":32.497,"file":"clips/02-three-pillars.jsonl"},
+   {"scene":"the-trace","at":67.751,"file":"clips/03-the-trace.jsonl"}
+  ]
+ },
  "span": ["all-green","three-pillars","the-trace"],
  "made": {
   "by": "hand",

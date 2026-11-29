@@ -62,7 +62,12 @@
   {"params":{"text":"What problem breaks without this tool?","px":26,"face":"label","color":"#6f948f","ink":"#f7f3ea"},"id":"q1","type":"pill","about":"The question \"What problem breaks without this tool?\", a large teal pill.","at":{"x":61094.02589451771,"y":2,"z":-61154.02589451771,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Do I actually have that problem yet?","px":26,"face":"label","color":"#6f948f","ink":"#f7f3ea"},"id":"q2","type":"pill","about":"The question \"Do I actually have that problem yet?\", a large teal pill.","at":{"x":61094.02589451771,"y":2,"z":-61004.02589451771,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"whole-picture","at":0,"file":"clips/01-whole-picture.jsonl"},
+   {"scene":"back-to-one","at":25.618,"file":"clips/02-back-to-one.jsonl"}
+  ]
+ },
  "span": ["whole-picture","back-to-one"],
  "made": {
   "by": "hand",

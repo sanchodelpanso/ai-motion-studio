@@ -1,30 +1,53 @@
 {
  "$name": "phone",
- "about": "VibeLens Phone (sheet 01; the experiment picture; the HUD props): a porcelain phone, its screen a print. screen home (VibeLens, a teal and a coral button, a progress bar, a photo), selfie (VibeLens, the portrait, Anime · Pixel · Cyberpunk), error (the screen glows coral, Error), off. stand: on a kickstand, screen to +z (else lying flat, top to -z).",
+ "about": "VibeLens Phone (sheet 01; the experiment picture; the HUD props): a porcelain phone, its screen a print. One app screen (comment 78): VibeLens, the portrait (always the human selfie), Anime · Pixel · Cyberpunk; ui eases a teal Generate button and a progress bar onto it. screen selfie (ui as driven), home (the same screen, ui on), error (the screen glows coral, Error), off. A group chat can slide over it (chat, sent, replies): the link to VibeLens shared as a card, the friends' replies arriving by name, no pictures of people (comment 79). stand: on a kickstand, screen to +z (else lying flat, top to -z).",
  "size": [150,300],
  "params": {
-  "screen": {"kind":"choice","default":"home","about":"home | selfie | error | off"},
+  "screen": {
+   "kind": "choice",
+   "default": "home",
+   "about": "selfie | home (the same screen with Generate and the bar on) | error | off"
+  },
   "next": {"kind":"text","default":"","about":"a second screen it wipes to (home | selfie), by the channel next"},
   "stand": {"kind":"choice","default":false,"about":"standing, its screen to +z"},
   "leg": {"kind":"choice","default":false,"about":"its kickstand drawn (none by default: comment 6)"},
-  "photo": {"kind":"text","default":"","about":"the home screen photo (asset id)"},
+  "photo": {"kind":"text","default":"","about":"retired: the screen always shows the portrait (comment 78)"},
   "portrait": {"kind":"text","default":"vibelens-portrait","about":"the selfie (asset id)"},
-  "styles": {"kind":"list","default":["Anime","Pixel","Cyberpunk"],"about":"the three filters"}
+  "styles": {"kind":"list","default":["Anime","Pixel","Cyberpunk"],"about":"the three filters"},
+  "group": {"kind":"text","default":"the crew","about":"the group chat's name"},
+  "link": {"kind":"text","default":"vibelens.app","about":"the link shared in the chat"},
+  "replies": {"kind":"list","default":[],"about":"the friends' replies, [name, words] each (ten by default)"}
  },
  "channels": {
+  "ui": {"kind":"number","default":0,"about":"the Generate button and the progress bar ease onto the screen, 0 → 1"},
   "progress": {"kind":"number","default":0.62,"about":"the progress bar, 0 → 1"},
   "filter": {"kind":"number","default":0,"about":"the filter chip picked, 0 none → 3"},
   "fx": {"kind":"number","default":0,"about":"the portrait's look, 0 plain → 3 (a wipe between whole numbers)"},
   "press": {"kind":"number","default":0,"about":"the button tapped sinks, 0 → 1"},
   "ripple": {"kind":"number","default":0,"about":"a ring spreads from the button, 0 → 1"},
-  "result": {"kind":"number","default":0,"about":"the home photo becomes the returned picture, 0 → 1"},
+  "result": {
+   "kind": "number",
+   "default": 0,
+   "about": "the returned picture (the portrait, Cyberpunk) comes down over it, 0 → 1"
+  },
   "error": {"kind":"number","default":0,"about":"it fails: coral screen and glow, 0 → 1"},
   "photo": {"kind":"number","default":1,"about":"the picture comes in, 0 → 1"},
   "glow": {"kind":"number","default":0,"about":"the screen lights, warm, 0 → 1"},
-  "next": {"kind":"number","default":0,"about":"wipes down to the next screen, 0 → 1"}
+  "next": {"kind":"number","default":0,"about":"wipes down to the next screen, 0 → 1"},
+  "chat": {
+   "kind": "number",
+   "default": 0,
+   "about": "the group chat slides in over the app from the right, 0 → 1 (back out 1 → 0)"
+  },
+  "sent": {
+   "kind": "number",
+   "default": 0,
+   "about": "the link typed into the field (to .4), the send button tapped (.45), its card rising into place (1)"
+  },
+  "replies": {"kind":"number","default":0,"about":"the friends' replies arrive one by one, 0 → n, the older scrolling up"}
  },
  "poses": {
-  "home": {"about":"the sheet: lying, the home screen","params":{"screen":"home","stand":false}},
+  "home": {"about":"the sheet: lying, the app screen with Generate on","params":{"screen":"home","stand":false}},
   "selfie": {"about":"the experiment: standing, the portrait and the filters","params":{"screen":"selfie","stand":true}},
   "error": {"about":"the HUD props: lying, the screen glowing Error","params":{"screen":"error","stand":false}}
  },

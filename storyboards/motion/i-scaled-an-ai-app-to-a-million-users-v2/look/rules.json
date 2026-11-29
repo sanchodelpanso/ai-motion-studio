@@ -74,6 +74,15 @@
     "screenDark",
     "photoSky"
    ]
+  },
+  {
+   "role": "nvidia",
+   "palette": "nvidia",
+   "means": "NVIDIA, its brand green: the GPUs' chips",
+   "glows": true,
+   "also": [
+    "nvidiaSoft"
+   ]
   }
  ],
  "shapes": [

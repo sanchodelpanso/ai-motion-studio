@@ -1,6 +1,6 @@
 {
  "$name": "tiles",
- "about": "The roadmap's tiles (the roadmap picture): hundreds of porcelain keycaps in rings round an empty middle, a line icon on each, mostly grey, some coral and teal; lines run in from the inner rings to the middle. rings, inner (the middle's radius mm), seed. in lands the rings outside in, pull runs the lines in, fade sinks the tiles away.",
+ "about": "The roadmap's tiles (the roadmap picture): hundreds of porcelain keycaps in rings round an empty middle, a line icon on each, mostly grey, some coral and teal; lines run in from the inner rings to the middle. rings, inner (the middle's radius mm), seed. in slides each cap in on its own from outside the frame, wave runs a stadium wave round it clockwise, pull runs the lines in, fade sinks the tiles away.",
  "size": [1200,1200],
  "params": {
   "rings": {"kind":"number","default":7,"about":"how many rings"},
@@ -11,10 +11,20 @@
   "logos": {"kind":"list","default":[],"about":"logo assets printed one a cap (repeats spread apart)"},
   "exclude": {"kind":"list","default":[],"about":"logos kept off ordinary caps"},
   "holes": {"kind":"list","default":[],"about":"[[ring, index]…] caps left out"},
-  "card": {"kind":"list","default":[104,76],"about":"the middle card [w, d] the arrows end on"}
+  "card": {"kind":"list","default":[104,76],"about":"the middle card [w, d] the arrows end on"},
+  "slide": {"kind":"number","default":1100,"about":"how far out (mm) each cap starts its slide in"}
  },
  "channels": {
-  "in": {"kind":"number","default":1,"about":"the caps land as a ripple, 0 → 1"},
+  "in": {
+   "kind": "number",
+   "default": 1,
+   "about": "each cap slides in on its own from far outside the frame, clockwise round from twelve o'clock, 0 → 1"
+  },
+  "wave": {
+   "kind": "number",
+   "default": 0,
+   "about": "a stadium wave once round clockwise from twelve o'clock: each cap rises and drops as the crest passes, 0 → 1"
+  },
   "prints": {"kind":"number","default":1,"about":"the logos print over the icons, 0 → 1"},
   "split": {"kind":"number","default":0,"about":"the field parts into its sectors, 0 → 1"},
   "pull": {"kind":"number","default":1,"about":"arrows in to the card, 0 → 1"},

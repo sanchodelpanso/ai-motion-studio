@@ -142,7 +142,16 @@
   {"params":{"kind":"request","text":"#","w":30,"d":20,"color":"#abc4bf"},"id":"chew1","type":"token","about":"A job ticket to the worker.","at":{"x":15518.8,"y":0,"z":-15243.2,"a":0,"rot":-0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"ZERO CRASHES","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-zero","type":"pill","about":"The status tag \"ZERO CRASHES\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"frozen-screen","at":0,"file":"clips/01-frozen-screen.jsonl"},
+   {"scene":"the-jam","at":22.32,"file":"clips/02-the-jam.jsonl"},
+   {"scene":"accept-vs-do","at":33.723,"file":"clips/03-accept-vs-do.jsonl"},
+   {"scene":"coffee-shop","at":42.841,"file":"clips/04-coffee-shop.jsonl"},
+   {"scene":"the-ticket","at":53.087,"file":"clips/05-the-ticket.jsonl"},
+   {"scene":"workers","at":72.756,"file":"clips/06-workers.jsonl"}
+  ]
+ },
  "span": ["frozen-screen","the-jam","accept-vs-do","coffee-shop","the-ticket","workers"],
  "made": {
   "by": "hand",

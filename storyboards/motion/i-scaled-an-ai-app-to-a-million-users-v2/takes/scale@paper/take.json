@@ -120,7 +120,15 @@
   {"params":{"text":"PEOPLE","px":24,"face":"strong","color":"#c4705a","align":"center"},"id":"l-people","type":"label","about":"\"PEOPLE\"","at":{"x":37322.3,"y":0,"z":-37648,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"alert"},"id":"brk","type":"status","about":"A alert marker.","means":"outage","at":{"x":37624.3,"y":0,"z":-37430.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"freezes-again","at":0,"file":"clips/01-freezes-again.jsonl"},
+   {"scene":"one-box","at":27.622,"file":"clips/02-one-box.jsonl"},
+   {"scene":"four-copies","at":41.835,"file":"clips/03-four-copies.jsonl"},
+   {"scene":"front-door","at":67.053,"file":"clips/04-front-door.jsonl"},
+   {"scene":"the-line","at":86.583,"file":"clips/05-the-line.jsonl"}
+  ]
+ },
  "span": ["freezes-again","one-box","four-copies","front-door","the-line"],
  "allow": [{"key":"hidden|in2|big","why":"the requests run into the server: the big cube grows over their ends"}],
  "made": {

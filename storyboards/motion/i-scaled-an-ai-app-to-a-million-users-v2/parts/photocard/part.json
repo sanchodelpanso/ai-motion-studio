@@ -1,6 +1,6 @@
 {
  "$name": "photocard",
- "about": "A photo as a card (the flows' photo, neon_night.jpg, raw photo tile, the READY portrait): a thin porcelain card, a picture inset in its top (photo, a board picture; else drawn hills and a sun), caption printed under it. stand: standing facing +z, leaned back tilt degrees. in pops it up, glow lights it, blocked turns it coral (refused), noir puts a neon filter on the picture.",
+ "about": "A photo as a card (the flows' photo, neon_night.jpg, raw photo tile, the READY portrait): a thin porcelain card, a picture inset in its top (photo, a board picture; else drawn hills and a sun), caption printed under it. stand: standing facing +z, leaned back tilt degrees. in pops it up, glow lights it, blocked turns it coral (refused), noir puts a neon filter on the picture; cyber wipes it into the Cyberpunk look the phone shows (the returned picture).",
  "size": [92,70],
  "params": {
   "photo": {"kind":"text","default":"","about":"the picture asset (none: a drawn landscape)"},
@@ -17,7 +17,12 @@
   "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"},
   "blocked": {"kind":"number","default":0,"about":"refused: coral, 0 → 1"},
   "noir": {"kind":"number","default":0,"about":"the neon filter on the picture, 0 → 1"},
-  "badge": {"kind":"number","default":0,"about":"a check badge stamps on its corner (verified), 0 → 1"}
+  "badge": {"kind":"number","default":0,"about":"a check badge stamps on its corner (verified), 0 → 1"},
+  "cyber": {
+   "kind": "number",
+   "default": 0,
+   "about": "the picture's Cyberpunk look, as the VibeLens phone shows its result, wiping down over it, 0 → 1"
+  }
  },
  "code": {"file":"parts/photocard/photocard.js"},
  "made": {"by":"hand","at":1795799408028}

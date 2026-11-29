@@ -1,0 +1,8 @@
+{
+ "$about": "What was copied from what (tools/motion/lineage.ts): studio deps lists what changed since.",
+ "links": [
+  {"id":"fork-ce9b0472","kind":"fork","source":"storyboards/motion/sff-1-is-the-stock-market-random/parts/twocharts/twocharts.js","copy":"storyboards/motion/sff-1-is-the-stock-market-random/takes/guess@sff/twocharts.js","by":"motion/fork","at":1795959647292,"note":"twocharts into guess@sff","base":"1068b11c653b","mine":"1068b11c653b"},
+  {"id":"fork-ac138c2a","kind":"fork","source":"storyboards/motion/sff-1-is-the-stock-market-random/parts/coin/coin.js","copy":"storyboards/motion/sff-1-is-the-stock-market-random/takes/guess@sff/coin.js","by":"motion/fork","at":1795959648403,"note":"coin into guess@sff","base":"1fd65f1ed853","mine":"1fd65f1ed853"},
+  {"id":"fork-75446b70","kind":"fork","source":"storyboards/motion/sff-1-is-the-stock-market-random/parts/coinodds/coinodds.js","copy":"storyboards/motion/sff-1-is-the-stock-market-random/takes/guess@sff/coinodds.js","by":"motion/fork","at":1795959649497,"note":"coinodds into guess@sff","base":"bb781359c94a","mine":"bb781359c94a"}
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "$name": "chalkground",
+ "about": "SC 01's monochrome ground: flat neutral chalk over the whole frame (no grid), dissolving with warm into the series' sunlit alabaster for the sting. Centred on its place (800, 450).",
+ "size": [1600,900],
+ "params": {},
+ "channels": {"warm":{"kind":"progress","default":0,"about":"0 chalk; 1 gone, the look's alabaster shows"}},
+ "made": {"by":"hand","at":1795959710927},
+ "code": {"file":"parts/chalkground/chalkground.js"}
+}

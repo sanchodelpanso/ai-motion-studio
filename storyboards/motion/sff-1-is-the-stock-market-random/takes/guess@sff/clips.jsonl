@@ -27,3 +27,5 @@
 {"id":"title-in-k27","target":"title","verb":"keys","channel":"in","keys":[[0,0],[0.940001,0],[0.953874,1],[0.967746,2],[0.981619,3]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"title-rule-k28","target":"title","verb":"keys","channel":"rule","keys":[[0,0],[0.964278,0],[0.976417,1,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"camera-view-k29","target":"camera","verb":"keys","channel":"view","keys":[[0,[800,450,1]],[1,[800,448,1.012],"linear"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
+{"id":"charts-ghost","target":"charts","verb":"keys","channel":"ghost","keys":[[0,0],[0.483353,0],[0.500694,1,"eio"],[0.546577,1],[0.563918,0,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
+{"id":"acoin-k","target":"acoin","verb":"keys","channel":"k","keys":[[0,1],[1,1]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}

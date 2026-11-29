@@ -44,7 +44,7 @@
   {"params":{"text":"6 AM","px":28,"face":"strong","align":"center"},"id":"l-6am","type":"label","about":"\"6 AM\"","at":{"x":45224.6,"y":0,"z":-46204.4,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"size":150},"id":"tw","type":"k8s","about":"Kubernetes: a porcelain tower with a ship's wheel on its top.","at":{"x":46228.7,"y":0,"z":-46204.3,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Container Orchestration","px":26,"face":"strong","align":"center"},"id":"l-orch","type":"label","about":"\"Container Orchestration\"","at":{"x":46522.7,"y":0,"z":-45910.3,"a":1,"rot":0,"rx":0,"rz":0,"sc":1},"rel":{"role":"aside"}},
-  {"params":{"logo":"logo-kubernetes","name":"Kubernetes","size":56,"color":"#326CE5","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg-k8s","type":"logotile","about":"Kubernetes's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo","of":"tw"},"at":{"x":45853.3,"y":0,"z":-46359.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"logo":"logo-kubernetes","name":"Kubernetes","size":56,"color":"#326CE5","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1,"knock":1},"id":"lg-k8s","type":"logotile","about":"Kubernetes's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo","of":"tw"},"at":{"x":45853.3,"y":0,"z":-46359.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"logo":"amazon-web-services-logo","name":"AWS","size":56,"color":"#FF9900","ink":"#232F3E","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg37-0","type":"logotile","about":"AWS's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo","of":"tw"},"at":{"x":45903.9,"y":0,"z":-46455.6,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"logo":"logo-googlecloud","name":"Google Cloud","size":56,"color":"#4285F4","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg37-1","type":"logotile","about":"Google Cloud's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo","of":"tw"},"at":{"x":45977.4,"y":0,"z":-46529.1,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"logo":"logo-azure","name":"Azure","size":56,"color":"#0078D4","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg37-2","type":"logotile","about":"Azure's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo","of":"tw"},"at":{"x":46073.9,"y":0,"z":-46579.7,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
@@ -98,7 +98,14 @@
   {"params":{"points":[[-117.8,499.9],[-139,368.3],[-152.2,266.9]],"color":"#6f948f","beads":7,"bead":"#6f948f","beadR":7,"head":0},"id":"swing","type":"path","about":"Massive traffic swinging in.","at":{"x":49214.631970583716,"y":0,"z":-49214.631970583716,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"LIKE RIGHT NOW","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-now","type":"pill","about":"The status tag \"LIKE RIGHT NOW\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"three-am","at":0,"file":"clips/01-three-am.jsonl"},
+   {"scene":"cant-leave-on","at":24.103,"file":"clips/02-cant-leave-on.jsonl"},
+   {"scene":"port-captain","at":56.571,"file":"clips/03-port-captain.jsonl"},
+   {"scene":"reality-check","at":88.53,"file":"clips/04-reality-check.jsonl"}
+  ]
+ },
  "span": ["three-am","cant-leave-on","port-captain","reality-check"],
  "made": {
   "by": "hand",

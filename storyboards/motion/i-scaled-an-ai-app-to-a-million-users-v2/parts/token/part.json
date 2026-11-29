@@ -1,12 +1,17 @@
 {
  "$name": "token",
- "about": "Traffic tokens (sheet 01): kind request (a flat teal tile printed request), bot (a coral cube printed bot), bead (a small ball, color). glow lights it, blocked turns a request coral, pop bounces it in.",
+ "about": "Traffic tokens (sheet 01): kind request (a flat teal tile printed request; color and ink by palette name: a response is inkSoft printed in paper), bot (a coral cube printed bot), bead (a small ball, color). glow lights it, blocked turns a request coral, pop bounces it in.",
  "size": [66,40],
  "params": {
   "kind": {"kind":"choice","default":"request","about":"request | bot | bead"},
   "text": {"kind":"text","default":"","about":"what is printed on it (request / bot)"},
-  "color": {"kind":"text","default":"","about":"its colour (bead, request)"},
-  "size": {"kind":"number","default":0,"about":"a bot's side or a bead's radius mm"}
+  "color": {"kind":"text","default":"","about":"its colour (bead, request): a palette name (teal, inkSoft…) or a colour"},
+  "size": {"kind":"number","default":0,"about":"a bot's side or a bead's radius mm"},
+  "ink": {
+   "kind": "text",
+   "default": "",
+   "about": "a request's printed type colour: a palette name (paper…) or a colour; dark ink when left out"
+  }
  },
  "channels": {
   "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"},

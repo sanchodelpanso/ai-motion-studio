@@ -7,7 +7,7 @@
   "kicker": "16 minutes · one app, one desk, and every backend tool unlocked by the outage it fixes",
   "lede": "VibeLens, an AI photo-filter app, goes from ten friends to a million users on one desk. Every time it is about to die, the exact backend tool built to save it snaps onto the map: a framework, Postgres and object storage; auth and rate limits; a queue and GPU workers; Redis and a CDN; embeddings and a vector database; a load balancer; then, once people start breaking it, Docker, Kubernetes on a cloud, CI/CD and observability. At the end everything leaves again, and three pieces remain.",
   "source": "Copied 2026-11-27 from the v1 board (i-scaled-an-ai-app-to-a-million-users: same script, voice and scene timing) to be drawn again in the creator's isometric object sheets: porcelain clay on cream isometric grid paper, thin ink lines, teal and coral accents, JetBrains Mono labels (docs/ai-app-million-users-v2/refs). v1 keeps its takes, parts and comments.",
-  "duration": 1082.953,
+  "duration": 1111.688,
   "legend": [
     {
       "color": "#5FA3B8",
@@ -177,58 +177,69 @@
         }
       ],
       "visuals": [
-        "0.0s On \"If\": A paper search sheet lies on the cream desk, a caret blinking in its empty search box. \"how to learn backend development\" types itself word by word with the voice; three results drop in under it, the first with a small picture of a tangled chart.",
-        "5.5s On \"that\": The chart picture grows out of the first result onto the desk while the camera pulls back: a big printed roadmap, twenty charcoal category labels joined by a tangle of thin ink lines, no cards yet.",
-        "6.8s On \"Fifty\": Fifty cards with real logos (PostgreSQL, Redis, Kafka, Docker, Kubernetes, NGINX, Prometheus, Pinecone, AWS and more) flood in from every edge and pin themselves down. A typed count in the corner ticks up: 50 TOOLS · 20 CATEGORIES.",
-        "9.3s On \"Spring\": Each logo lifts a few millimetres off the chart as it is named: Spring Boot, Docker, Kafka, Redis, Kubernetes, Qdrant, Prometheus.",
-        "15.7s On \"login\": The push closes in until the cards fill the frame edge to edge. One small card in the bottom corner, half buried, reads LOGIN PAGE."
+        "0.0s On \"If\": a search bar floats on the cream paper; \"how to learn backend development\" types itself with the voice.",
+        "3.3s On \"seen a chart\": the camera pulls back while the keycaps slide in one by one from outside the frame, each on its own, clockwise from twelve o'clock, inner rings first, settling into rings round an empty middle by 7 s (comment 72). Nothing pops; no arrows.",
+        "6.8s On \"Fifty logos\": the field holds, tool logos printed in soft ink on its caps.",
+        "8.0s On \"Twenty categories\": the field parts into its sectors and closes again.",
+        "9.3s On \"Spring\": each named tool's cap lifts and takes its brand colour as it is named: Spring Boot, Docker, Kafka, Redis, Kubernetes, Vector Databases, Prometheus.",
+        "13.5s On \"all of them\": a stadium wave runs once round the ring clockwise from twelve o'clock, every cap (the named ones too) rising and dropping as the crest passes (comment 73).",
+        "17.8s On \"login\": the camera closes in; a LOGIN PAGE card rises in the empty middle and, only now, thin ink and coral arrows run in from the inner caps to its sides (comment 69)."
       ],
       "beats": [
         [
           0,
-          "On \"If\": A paper search sheet lies on the cream desk, a caret blinking in its empty search box. \"how to learn backend development\" types itself word by word with the voice; three results drop in under it, the first with a small picture of a tangled chart.",
+          "On \"If\": a search bar floats on the cream paper; \"how to learn backend development\" types itself with the voice.",
           {
             "part": "p0101"
           }
         ],
         [
-          5.52,
-          "On \"that\": The chart picture grows out of the first result onto the desk while the camera pulls back: a big printed roadmap, twenty charcoal category labels joined by a tangle of thin ink lines, no cards yet.",
+          3.285,
+          "On \"seen a chart\": the camera pulls back while the keycaps slide in one by one from outside the frame, each on its own, clockwise from twelve o'clock, inner rings first, settling into rings round an empty middle by 7 s (comment 72). Nothing pops; no arrows.",
           {
             "part": "p0101"
           }
         ],
         [
           6.75,
-          "On \"Fifty\": Fifty cards with real logos (PostgreSQL, Redis, Kafka, Docker, Kubernetes, NGINX, Prometheus, Pinecone, AWS and more) flood in from every edge and pin themselves down. A typed count in the corner ticks up: 50 TOOLS · 20 CATEGORIES.",
+          "On \"Fifty logos\": the field holds, tool logos printed in soft ink on its caps.",
+          {
+            "part": "p0102"
+          }
+        ],
+        [
+          7.952,
+          "On \"Twenty categories\": the field parts into its sectors and closes again.",
           {
             "part": "p0102"
           }
         ],
         [
           9.333,
-          "On \"Spring\": Each logo lifts a few millimetres off the chart as it is named: Spring Boot, Docker, Kafka, Redis, Kubernetes, Qdrant, Prometheus.",
+          "On \"Spring\": each named tool's cap lifts and takes its brand colour as it is named: Spring Boot, Docker, Kafka, Redis, Kubernetes, Vector Databases, Prometheus.",
           {
             "part": "p0103"
           }
         ],
         [
-          15.653,
-          "On \"login\": The push closes in until the cards fill the frame edge to edge. One small card in the bottom corner, half buried, reads LOGIN PAGE.",
+          13.546,
+          "On \"all of them\": a stadium wave runs once round the ring clockwise from twelve o'clock, every cap (the named ones too) rising and dropping as the crest passes (comment 73).",
+          {
+            "part": "p0103"
+          }
+        ],
+        [
+          17.76,
+          "On \"login\": the camera closes in; a LOGIN PAGE card rises in the empty middle and, only now, thin ink and coral arrows run in from the inner caps to its sides (comment 69).",
           {
             "part": "p0103"
           }
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "50 TOOLS",
-        "20 CATEGORIES",
-        "LOGIN PAGE"
-      ],
-      "composition": "The chart fills the frame and keeps crowding; the LOGIN PAGE card is small at the bottom right.",
+      "onScreen": [],
+      "composition": "The keycap field fills the frame round an empty middle; at the end the LOGIN PAGE card stands in that middle, the arrows running in to it.",
       "purpose": "The hook: the roadmap every beginner has seen, and the feeling it gives.",
-      "assumes": [],
       "establishes": [
         "Backend roadmaps list dozens of tools"
       ],
@@ -266,7 +277,7 @@
       "title": "You don't",
       "short": "Lights off",
       "start": 22.323,
-      "end": 34.753,
+      "end": 64.667,
       "category": "open",
       "chapter": "open",
       "hero": true,
@@ -288,107 +299,247 @@
         },
         {
           "id": "p0203",
-          "say": "Here is the secret nobody tells beginners: none of these tools were invented to make roadmaps look intimidating."
+          "say": "Here's what nobody tells beginners: almost every logo on that chart started as one company's emergency."
         },
         {
           "id": "p0204",
-          "say": "Every single one of them is a scar from a specific outage."
+          "say": "In 2009, an Italian developer's live analytics site got more visits than MySQL could write down. So he built a database that lives in memory: Redis."
+        },
+        {
+          "id": "p0205",
+          "pause": "Redis's tag settles; the camera moves on to LinkedIn.",
+          "seconds": 0.5
+        },
+        {
+          "id": "p0206",
+          "say": "At LinkedIn, every click had to reach dozens of systems, and the pipes between them kept breaking. So three engineers built one shared log, and named it after Franz Kafka."
+        },
+        {
+          "id": "p0207",
+          "pause": "Kafka's tag settles; the camera moves on to Google.",
+          "seconds": 0.5
+        },
+        {
+          "id": "p0208",
+          "say": "And Google ran so many servers that no team could restart them by hand, so a system called Borg did it. In 2014, Google gave that idea to everyone: Kubernetes."
         }
       ],
       "visuals": [
-        "0.0s On \"You\": Every card flips face down in one ripple and slides off the desk at once, like a breaker thrown. The lamp dips for a moment.",
-        "0.5s Bare cream dotted paper. In the middle sits one small sand-coloured clay cube under a soft key from the left. A paper card pins itself to the top right: USERS: 1 · LATENCY: 35 ms · ● HEALTHY.",
-        "1.7s On \"invented\": Three of the vanished cards drift back faintly round the cube: Redis, Kafka, Kubernetes.",
-        "8.2s On \"scar\": A short red marker line is drawn across each card like a stitched cut, and a small tag settles under it: DB MELTED, SITE FROZE, 3 AM SPIKE. Then the three cards fade."
+        "0.0s On \"You don't\": SUBMIT is pressed, the LOGIN PAGE card shrinks away and the roadmap field sinks off the paper, leaving the seven named caps.",
+        "1.9s On \"Here's what nobody tells beginners\": the seven caps fly in from the field into one row across the middle, each landing with a small bounce, and hop together on \"emergency\".",
+        "8.4s On \"In 2009\": Kafka, Redis and Kubernetes fly up out of the frame and the other caps sink; the status tag reads 2009 and the LLOOGG analytics panel grows in on the left.",
+        "9.8s On \"an Italian developer's live analytics site\": a database stack rises disc by disc on the right; the panel's chart runs live and teal visits travel a dashed path to the stack.",
+        "12.1s On \"got more visits\": the visits double and speed up and the chart spikes. On \"MySQL\" MySQL's tag floats in over the stack; on \"could write down\" the stack turns coral and the visits jam.",
+        "15.3s On \"So he built a database\": MySQL's tag leaves, the stack's discs lift off and drop back on in porcelain; on \"lives in memory\" the visits run fast again; on \"Redis\" Redis's tag drops from above onto the stack and the chart settles.",
+        "18.6s The camera travels right. On \"At LinkedIn\": the status tag reads 2010; three page cards (FEED, PROFILE, JOBS) and five systems grow in, and LinkedIn's tag floats in between them.",
+        "21.0s On \"reach dozens of systems\": the buttons press and fifteen dashed pipes run from every page to every system, a tangle. On \"kept breaking\" five pipes snap short and the database and two services turn coral.",
+        "24.9s On \"So three engineers built one shared log\": the tangle retracts; a teal log runs out along the middle, events are appended onto it, every page writes into it and every system reads from it; the systems cool.",
+        "27.9s On \"named it after Franz Kafka\": Kafka's tag drops from above and stands on the log as the camera eases in.",
+        "29.6s The camera travels down the paper. On \"And Google\": Google's tag floats in at the left; on \"so many servers\" a field of fifteen servers grows in, cogs turning.",
+        "32.1s On \"no team could restart them by hand\": five servers crash one after another, coral, cogs stopped. On \"Borg\" the name Borg is typed at the field's front edge; on \"did it\" the crashed servers restart one by one.",
+        "37.3s On \"In 2014\": the status tag reads 2014 and Google's tag returns; on \"gave that idea to everyone\" Borg's name wipes away; on \"Kubernetes\" its tag drops from above over the field as the camera eases in. As the next scene starts the field and the tags shrink away as a wave."
       ],
       "beats": [
         [
           0,
-          "On \"You\": Every card flips face down in one ripple and slides off the desk at once, like a breaker thrown. The lamp dips for a moment.",
-          {
-            "part": "p0201"
-          }
+          "On \"You don't\": SUBMIT is pressed, the LOGIN PAGE card shrinks away and the roadmap field sinks off the paper, leaving the seven named caps."
         ],
         [
-          0.507,
-          "Bare cream dotted paper. In the middle sits one small sand-coloured clay cube under a soft key from the left. A paper card pins itself to the top right: USERS: 1 · LATENCY: 35 ms · ● HEALTHY.",
-          {
-            "part": "p0202"
-          }
+          1.9,
+          "On \"Here's what nobody tells beginners\": the seven caps fly in from the field into one row across the middle, each landing with a small bounce, and hop together on \"emergency\"."
         ],
         [
-          1.707,
-          "On \"invented\": Three of the vanished cards drift back faintly round the cube: Redis, Kafka, Kubernetes.",
-          {
-            "part": "p0203"
-          }
+          8.4,
+          "On \"In 2009\": Kafka, Redis and Kubernetes fly up out of the frame and the other caps sink; the status tag reads 2009 and the LLOOGG analytics panel grows in on the left."
         ],
         [
-          8.243,
-          "On \"scar\": A short red marker line is drawn across each card like a stitched cut, and a small tag settles under it: DB MELTED, SITE FROZE, 3 AM SPIKE. Then the three cards fade.",
-          {
-            "part": "p0204"
-          }
+          9.8,
+          "On \"an Italian developer's live analytics site\": a database stack rises disc by disc on the right; the panel's chart runs live and teal visits travel a dashed path to the stack."
+        ],
+        [
+          12.1,
+          "On \"got more visits\": the visits double and speed up and the chart spikes. On \"MySQL\" MySQL's tag floats in over the stack; on \"could write down\" the stack turns coral and the visits jam."
+        ],
+        [
+          15.3,
+          "On \"So he built a database\": MySQL's tag leaves, the stack's discs lift off and drop back on in porcelain; on \"lives in memory\" the visits run fast again; on \"Redis\" Redis's tag drops from above onto the stack and the chart settles."
+        ],
+        [
+          18.6,
+          "The camera travels right. On \"At LinkedIn\": the status tag reads 2010; three page cards (FEED, PROFILE, JOBS) and five systems grow in, and LinkedIn's tag floats in between them."
+        ],
+        [
+          21,
+          "On \"reach dozens of systems\": the buttons press and fifteen dashed pipes run from every page to every system, a tangle. On \"kept breaking\" five pipes snap short and the database and two services turn coral."
+        ],
+        [
+          24.9,
+          "On \"So three engineers built one shared log\": the tangle retracts; a teal log runs out along the middle, events are appended onto it, every page writes into it and every system reads from it; the systems cool."
+        ],
+        [
+          27.9,
+          "On \"named it after Franz Kafka\": Kafka's tag drops from above and stands on the log as the camera eases in."
+        ],
+        [
+          29.6,
+          "The camera travels down the paper. On \"And Google\": Google's tag floats in at the left; on \"so many servers\" a field of fifteen servers grows in, cogs turning."
+        ],
+        [
+          32.107,
+          "On \"no team could restart them by hand\": five servers crash one after another, coral, cogs stopped. On \"Borg\" the name Borg is typed at the field's front edge; on \"did it\" the crashed servers restart one by one."
+        ],
+        [
+          37.326,
+          "On \"In 2014\": the status tag reads 2014 and Google's tag returns; on \"gave that idea to everyone\" Borg's name wipes away; on \"Kubernetes\" its tag drops from above over the field as the camera eases in. As the next scene starts the field and the tags shrink away as a wave."
         ]
       ],
       "motion": [],
       "onScreen": [
-        "USERS: 1",
-        "LATENCY: 35 ms",
-        "HEALTHY",
-        "DB MELTED",
-        "SITE FROZE",
-        "3 AM SPIKE"
+        "2009 (status tag)",
+        "LLOOGG (on the panel)",
+        "MySQL (logo tag)",
+        "Redis (logo tag)",
+        "2010 (status tag)",
+        "LinkedIn (logo tag)",
+        "FEED · PROFILE · JOBS (on the page cards)",
+        "event (on the log's entries)",
+        "Kafka (logo tag)",
+        "Google (logo tag)",
+        "Borg (name at the field's edge)",
+        "2014 (status tag)",
+        "Kubernetes (logo tag)"
       ],
-      "composition": "The cube is small and central on a wide empty desk: all the room the map will grow into.",
-      "purpose": "The promise: every tool exists because of an outage.",
+      "composition": "First the seven caps in one row on wide empty paper. Then three stations on one sheet, each filling the frame while its story is told, the camera travelling between them on the pauses: Redis in the middle (analytics panel, visits, a database stack), Kafka to the right (three pages above, five systems below, the shared log between them), Google further down (a field of fifteen servers, its tag at the left). The year sits in the status tag at the top right; each tool's tag drops from above onto the thing it fixed.",
+      "purpose": "The promise: almost every tool on the chart began as one company's emergency.",
       "assumes": [
         "The roadmap"
       ],
       "establishes": [
         "Each tool answers a specific failure",
-        "The HUD card"
+        "Redis keeps its data in memory; Kafka is one shared log every system writes to and reads from; Kubernetes restarts crashed servers by itself"
       ],
       "link": "So build something and let it break.",
       "keep": [
-        "The HUD card is pinned top right from here to the end",
-        "The scar tags return in the last scene"
+        "Three stories with room and a bit of history (option 1, the creator's pick): Redis 2009, an Italian developer's site outgrew MySQL; Kafka at LinkedIn, one shared log named after Franz Kafka; Kubernetes, Google's Borg given away in 2014.",
+        "Each tool arrives as its real logo on a floating tag, dropping from above onto what it fixed: Redis onto the database, Kafka onto the log, Kubernetes over the field. The companies (MySQL, LinkedIn, Google) float in on their names and leave.",
+        "No failure labels, scars or warning signs written under the tools: the failure is the piece itself turning coral.",
+        "Docker's story is not told here: Docker began at dotCloud as its in-house container tool, not because of one laptop."
       ],
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0201\",\"say\":\"You don't.\"},{\"id\":\"p0202\",\"pause\":\"The chart clears.\",\"seconds\":1.2},{\"id\":\"p0203\",\"say\":\"Here is the secret nobody tells beginners: none of these tools were invented to make roadmaps look intimidating.\"},{\"id\":\"p0204\",\"say\":\"Every single one of them is a scar from a specific outage.\"}]",
-        "duration": 12.43,
+        "signature": "[{\"id\":\"p0201\",\"say\":\"You don't.\"},{\"id\":\"p0202\",\"pause\":\"The chart clears.\",\"seconds\":1.2},{\"id\":\"p0203\",\"say\":\"Here's what nobody tells beginners: almost every logo on that chart started as one company's emergency.\"},{\"id\":\"p0204\",\"say\":\"In 2009, an Italian developer's live analytics site got more visits than MySQL could write down. So he built a database that lives in memory: Redis.\"},{\"id\":\"p0205\",\"pause\":\"Redis's tag settles; the camera moves on to LinkedIn.\",\"seconds\":0.5},{\"id\":\"p0206\",\"say\":\"At LinkedIn, every click had to reach dozens of systems, and the pipes between them kept breaking. So three engineers built one shared log, and named it after Franz Kafka.\"},{\"id\":\"p0207\",\"pause\":\"Kafka's tag settles; the camera moves on to Google.\",\"seconds\":0.5},{\"id\":\"p0208\",\"say\":\"And Google ran so many servers that no team could restart them by hand, so a system called Borg did it. In 2014, Google gave that idea to everyone: Kubernetes.\"}]",
+        "duration": 42.344,
         "parts": [
           {
             "id": "p0201",
             "start": 0,
-            "end": 0.507
+            "end": 0.668
           },
           {
             "id": "p0202",
-            "start": 0.507,
-            "end": 1.707
+            "start": 0.668,
+            "end": 1.868
           },
           {
             "id": "p0203",
-            "start": 1.707,
-            "end": 8.063
+            "start": 1.868,
+            "end": 8.087
           },
           {
             "id": "p0204",
-            "start": 8.243,
-            "end": 12.08
+            "start": 8.267,
+            "end": 18.522
+          },
+          {
+            "id": "p0205",
+            "start": 18.522,
+            "end": 19.022
+          },
+          {
+            "id": "p0206",
+            "start": 19.022,
+            "end": 29.662
+          },
+          {
+            "id": "p0207",
+            "start": 29.662,
+            "end": 30.162
+          },
+          {
+            "id": "p0208",
+            "start": 30.162,
+            "end": 41.994
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "shot": {
+        "shot": "The seven caps in a row, then one app large across the middle: laptop, server, PostgreSQL",
+        "angle": "From the front, about 54° down, flat (no perspective)",
+        "move": "Holds on the row; on \"Each one\" widens and lifts to frame the whole app, then holds with a slow creep in",
+        "transition": "No cut: the shot runs on from the roadmap and on into VibeLens, swinging round to the isometric view for the definitions"
+      },
+      "type": [
+        [
+          8.4,
+          "2009 (status tag)"
+        ],
+        [
+          9,
+          "LLOOGG (on the panel)"
+        ],
+        [
+          13.1,
+          "MySQL (logo tag)"
+        ],
+        [
+          18,
+          "Redis (logo tag)"
+        ],
+        [
+          19.1,
+          "2010 (status tag)"
+        ],
+        [
+          19.2,
+          "LinkedIn (logo tag)"
+        ],
+        [
+          19.3,
+          "FEED · PROFILE · JOBS (on the page cards)"
+        ],
+        [
+          25.6,
+          "event (on the log's entries)"
+        ],
+        [
+          29.1,
+          "Kafka (logo tag)"
+        ],
+        [
+          30.301,
+          "Google (logo tag)"
+        ],
+        [
+          35.82,
+          "Borg (name at the field's edge)"
+        ],
+        [
+          37.426,
+          "2014 (status tag)"
+        ],
+        [
+          41.24,
+          "Kubernetes (logo tag)"
+        ]
+      ]
     },
     {
       "id": "vibelens",
       "title": "VibeLens",
       "short": "The app",
-      "start": 34.753,
-      "end": 53.778,
+      "start": 64.667,
+      "end": 83.692,
       "category": "open",
       "chapter": "open",
       "camera": {
@@ -416,68 +567,47 @@
         }
       ],
       "visuals": [
-        "0.0s On \"filter\": The CYBERPUNK NOIR chip fills as if tapped. The selfie wipes into a neon cyberpunk portrait, then pixel art, then 90s anime.",
-        "4.0s On \"VibeLens\": A phone, drawn in black outline as in the style frame, slides in at the left of the desk and stands up. On its screen: VibeLens, a selfie of a smiling young woman (generated, not a real person), and three style chips: 90S ANIME, RETRO PIXEL, CYBERPUNK NOIR.",
-        "8.2s On \"viral\": The HUD rolls 1 → 10. A faint dashed pencil line runs from the phone across the empty desk to the right edge.",
-        "11.9s On \"unlock\": Along it, dotted pencil rectangles appear on the paper, empty plots waiting to be built, like sites on a city map.",
-        "17.7s On \"Let's\": The pan settles on the clay cube."
+        "0.0s On \"definitions\": a sheet headed DEFINITIONS (API, Cache, Queue, JWT, CDN, Docker) is struck through line by line in coral; within a second of the word it slides off to the left, shrinking away, as the phone grows in. It does not stay at the edge.",
+        "4.0s On \"build\": the VibeLens phone grows in at the middle, standing: VibeLens, a selfie of a smiling young woman (generated), and chips Anime, Pixel, Cyberpunk. Around \"AI photo filter\" each chip is tapped in turn and the selfie wipes into its style, ending on Cyberpunk.",
+        "8.2s On \"viral\": a teal pulse spreads from the phone; the camera follows it out. On \"ten users\": close up, ten little figures grow up one by one in the middle of empty paper. On \"one million\": the crowd grows outward from them as a wave into a full oval as the camera pulls back to the phone. One crowd.",
+        "11.9s On \"about to die\": the phone floods coral (Error), the beads to the crowd jam, and the camera eases in on the phone. On \"unlock\": the Redis logo tag drops in from above the frame and docks at the phone's side. On \"save it\": the coral drains and the beads flow again, lit teal.",
+        "17.7s On \"Let's launch\": the Redis tag shrinks away and the crowd and its lines leave. The same screen stays: a teal Generate button and an empty progress bar ease onto it under the selfie and its chips, which move up to make room. No new screen; the photo is always the selfie."
       ],
       "beats": [
         [
           0,
-          "On \"filter\": The CYBERPUNK NOIR chip fills as if tapped. The selfie wipes into a neon cyberpunk portrait, then pixel art, then 90s anime.",
-          {
-            "part": "p0301"
-          }
+          "On \"definitions\": a sheet headed DEFINITIONS (API, Cache, Queue, JWT, CDN, Docker) is struck through line by line in coral; within a second of the word it slides off to the left, shrinking away, as the phone grows in. It does not stay at the edge."
         ],
         [
-          3.993,
-          "On \"VibeLens\": A phone, drawn in black outline as in the style frame, slides in at the left of the desk and stands up. On its screen: VibeLens, a selfie of a smiling young woman (generated, not a real person), and three style chips: 90S ANIME, RETRO PIXEL, CYBERPUNK NOIR.",
-          {
-            "part": "p0301"
-          }
+          4,
+          "On \"build\": the VibeLens phone grows in at the middle, standing: VibeLens, a selfie of a smiling young woman (generated), and chips Anime, Pixel, Cyberpunk. Around \"AI photo filter\" each chip is tapped in turn and the selfie wipes into its style, ending on Cyberpunk."
         ],
         [
-          8.166,
-          "On \"viral\": The HUD rolls 1 → 10. A faint dashed pencil line runs from the phone across the empty desk to the right edge.",
-          {
-            "part": "p0302"
-          }
+          8.2,
+          "On \"viral\": a teal pulse spreads from the phone; the camera follows it out. On \"ten users\": close up, ten little figures grow up one by one in the middle of empty paper. On \"one million\": the crowd grows outward from them as a wave into a full oval as the camera pulls back to the phone. One crowd."
         ],
         [
-          11.942,
-          "On \"unlock\": Along it, dotted pencil rectangles appear on the paper, empty plots waiting to be built, like sites on a city map.",
-          {
-            "part": "p0303"
-          }
+          11.9,
+          "On \"about to die\": the phone floods coral (Error), the beads to the crowd jam, and the camera eases in on the phone. On \"unlock\": the Redis logo tag drops in from above the frame and docks at the phone's side. On \"save it\": the coral drains and the beads flow again, lit teal."
         ],
         [
-          17.738,
-          "On \"Let's\": The pan settles on the clay cube.",
-          {
-            "part": "p0304"
-          }
+          17.7,
+          "On \"Let's launch\": the Redis tag shrinks away and the crowd and its lines leave. The same screen stays: a teal Generate button and an empty progress bar ease onto it under the selfie and its chips, which move up to make room. No new screen; the photo is always the selfie."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "VibeLens",
-        "90S ANIME",
-        "RETRO PIXEL",
-        "CYBERPUNK NOIR",
-        "USERS: 10"
-      ],
-      "composition": "The phone at the left third, standing; the empty plots run to the right, the cube left of centre.",
+      "onScreen": [],
+      "composition": "The phone left of centre, standing, the crowd at the right. For the unlock the camera eases in on the phone: the Redis tag docks at its right side, the crowd at the frame's right edge; the shot ends on that framing, where friday-night opens.",
       "purpose": "Introduces the app and the rule of the video: one tool per crisis.",
-      "assumes": [],
       "establishes": [
         "VibeLens turns selfies into styled art",
-        "The map will grow plot by plot"
+        "Each tool arrives just as the app is about to die, at the piece it saves"
       ],
       "link": "Friday night.",
       "keep": [
         "The same selfie and its three styles all video",
-        "Dotted plots are fixed places on the desk; each tool lands on its own"
+        "One app screen all video: the selfie, the chips, the Generate button and the progress bar; the photo is always a person, never a landscape",
+        "The tool drops in from above and docks at the phone it saves, never beside the crowd (comment 77)"
       ],
       "thumb": 0.5,
       "voiceTiming": {
@@ -512,8 +642,8 @@
       "id": "friday-night",
       "title": "Three things",
       "short": "Friday night",
-      "start": 53.778,
-      "end": 62.028,
+      "start": 83.692,
+      "end": 91.942,
       "category": "launch",
       "chapter": "launch",
       "camera": {
@@ -533,32 +663,44 @@
         }
       ],
       "visuals": [
-        "0.0s On \"ten\": The link goes out to ten small friends as teal beads on dashed ink paths. The pinned note: USERS 10 · SERVED – · STATUS LAUNCHING. As beads reach friends SERVED counts to 10/10, then STATUS turns HEALTHY with a sage clay drop. No LATENCY row yet.",
-        "5.1s On \"three\": Three dotted plots ink themselves in: the cube's own, and two on the front row of the desk, in front of and to the right of the cube. A pencil 1, 2, 3 beside each."
+        "0.0s From the opening's framing the camera eases in until the VibeLens phone stands large in the middle of the frame. The status tag FRIDAY · 10 FRIENDS holds at the top right.",
+        "2.0s On \"and share\": a group chat, \"the crew\", slides in over the app (the filter chips sink under it). vibelens.app is typed in, the send button sinks with a ripple, and the link rises as a teal card: the selfie in Cyberpunk, VibeLens.",
+        "3.5s On \"with ten friends\": ten replies arrive one by one as a wave, clay bubbles under each friend's name (ana, ben, cai … jo), the older scrolling up; a heart, a star and a spark settle on the card. Names only, no figures of people.",
+        "5.1s On \"To make this work\": the camera eases back to the wide framing, the phone at the left; the chat slides away and the screen is the VibeLens app again. On \"three\": three dashed places draw on the paper, 1, 2, 3 pale inside."
       ],
       "beats": [
         [
           0,
-          "On \"ten\": The link goes out to ten small friends as teal beads on dashed ink paths. The pinned note: USERS 10 · SERVED – · STATUS LAUNCHING. As beads reach friends SERVED counts to 10/10, then STATUS turns HEALTHY with a sage clay drop. No LATENCY row yet."
+          "From the opening's framing the camera eases in until the VibeLens phone stands large in the middle of the frame. The status tag FRIDAY · 10 FRIENDS holds at the top right."
+        ],
+        [
+          2,
+          "On \"and share\": a group chat, \"the crew\", slides in over the app (the filter chips sink under it). vibelens.app is typed in, the send button sinks with a ripple, and the link rises as a teal card: the selfie in Cyberpunk, VibeLens."
+        ],
+        [
+          3.5,
+          "On \"with ten friends\": ten replies arrive one by one as a wave, clay bubbles under each friend's name (ana, ben, cai … jo), the older scrolling up; a heart, a star and a spark settle on the card. Names only, no figures of people."
         ],
         [
           5.1,
-          "On \"three\": Three dotted plots ink themselves in: the cube's own, and two on the front row of the desk, in front of and to the right of the cube. A pencil 1, 2, 3 beside each."
+          "On \"To make this work\": the camera eases back to the wide framing, the phone at the left; the chat slides away and the screen is the VibeLens app again. On \"three\": three dashed places draw on the paper, 1, 2, 3 pale inside."
         ]
       ],
       "motion": [],
       "onScreen": [],
-      "composition": "The phone at the left, the cube centre, the two front plots below and right of it.",
+      "composition": "The phone alone, large in the middle of the frame, while the link is shared; then the phone at the left and the three dashed places to its right.",
       "purpose": "Sets up the first three pieces.",
       "assumes": [
         "VibeLens"
       ],
       "establishes": [
-        "Requests are teal beads on dashed paths"
+        "Ten friends have the link",
+        "Three places for the pieces to come"
       ],
       "link": "First, the brain.",
       "keep": [
-        "Teal round beads = live HTTP requests, all video"
+        "The phone keeps its one app screen; the group chat only slides over it and away (comments 78, 79)",
+        "No figures of people for the friends: their names in the chat (comment 79)"
       ],
       "thumb": 0.5,
       "voiceTiming": {
@@ -583,8 +725,8 @@
       "id": "the-brain",
       "title": "The backend framework",
       "short": "Framework",
-      "start": 62.028,
-      "end": 83.766,
+      "start": 91.942,
+      "end": 113.68,
       "category": "launch",
       "chapter": "launch",
       "camera": {
@@ -610,9 +752,9 @@
       "visuals": [
         "0.0s On \"FastAPI\": The cube settles firmly on its plot and an ink label writes itself on the paper in front of it: API SERVER. Four small logo cards flick past on its front face, one per name: FastAPI, Express, Go, Spring Boot.",
         "7.7s On \"brain\": A warm light comes on inside the cube.",
-        "10.0s On \"request\": On the phone the GENERATE button fills. A teal bead carries the photo along the dotted teal path into the server.",
-        "15.7s On \"validate\": A checklist ticks: validate photo, call AI model, send back. On \"AI image model\" a charcoal chip block rises behind the server with its whole label, AI image model (outside). The photo goes to it and comes back styled.",
-        "20.3s On \"send the result back\": A solid ink arrow, unlike the dotted outbound line, draws from the server to the phone; the bead with the styled photo rides it, and the phone's portrait turns cyberpunk as it lands."
+        "10.0s On \"taps Generate\": the teal Generate button sinks, a ring spreading, the progress bar starts. On \"sends\" the selfie rises out of the screen as a teal-rimmed card, exactly over it; on \"request\" it flies on one arc to the server, turning flat. The teal request token rides the track below.",
+        "15.7s On \"validate the photo\" the server's cogs turn. On \"AI image model\" three porcelain slabs rise far right, an NVIDIA-green AI chip on each; a teal track draws from the server's side to the first slab's, and the chips light. No words at the track or slabs.",
+        "20.3s On \"send the result back\": the card's picture wipes into the Cyberpunk look; it flies straight back on one arc, standing up into the screen's plane, and sinks into the selfie, now the result. The soft-ink response token rides the track back; the bar fills."
       ],
       "beats": [
         [
@@ -625,31 +767,34 @@
         ],
         [
           10,
-          "On \"request\": On the phone the GENERATE button fills. A teal bead carries the photo along the dotted teal path into the server."
+          "On \"taps Generate\": the teal Generate button sinks, a ring spreading, the progress bar starts. On \"sends\" the selfie rises out of the screen as a teal-rimmed card, exactly over it; on \"request\" it flies on one arc to the server, turning flat. The teal request token rides the track below."
         ],
         [
           15.7,
-          "On \"validate\": A checklist ticks: validate photo, call AI model, send back. On \"AI image model\" a charcoal chip block rises behind the server with its whole label, AI image model (outside). The photo goes to it and comes back styled."
+          "On \"validate the photo\" the server's cogs turn. On \"AI image model\" three porcelain slabs rise far right, an NVIDIA-green AI chip on each; a teal track draws from the server's side to the first slab's, and the chips light. No words at the track or slabs."
         ],
         [
           20.3,
-          "On \"send the result back\": A solid ink arrow, unlike the dotted outbound line, draws from the server to the phone; the bead with the styled photo rides it, and the phone's portrait turns cyberpunk as it lands."
+          "On \"send the result back\": the card's picture wipes into the Cyberpunk look; it flies straight back on one arc, standing up into the screen's plane, and sinks into the selfie, now the result. The soft-ink response token rides the track back; the bar fills."
         ]
       ],
       "motion": [],
       "onScreen": [],
-      "composition": "The cube is the largest thing; the AI model block small at the far right.",
+      "composition": "The cube is the largest thing; the AI model's three slabs smaller at the far right, unnamed.",
       "purpose": "The backend framework: the code that receives a request and decides what to do.",
       "assumes": [
-        "Requests are beads"
+        "VibeLens's one app screen with its Generate button and the selfie on it",
+        "The three dashed places"
       ],
       "establishes": [
+        "A request is a teal token riding the track; the photo it carries flies beside it, straight from the screen",
         "The API server receives requests",
-        "It calls an AI model and replies"
+        "It calls an AI model and replies: a soft-ink response token rides back, the result photo flies home into the screen"
       ],
       "link": "But it forgets everything when it restarts.",
       "keep": [
-        "The AI model block stands where the GPU workers will be (far right, back of the front row)"
+        "The AI model's slabs stand where the GPU workers will be (far right, back of the front row)",
+        "No words beside the server-to-AI track or at the AI model's slabs: no 'inference', no 'AI model' name (comments 84, 85)"
       ],
       "thumb": 0.5,
       "voiceTiming": {
@@ -679,8 +824,8 @@
       "id": "long-memory",
       "title": "Long-term memory",
       "short": "PostgreSQL",
-      "start": 83.766,
-      "end": 104.476,
+      "start": 113.68,
+      "end": 134.39,
       "category": "launch",
       "chapter": "launch",
       "camera": {
@@ -779,8 +924,8 @@
       "id": "the-bucket",
       "title": "Files go in a bucket",
       "short": "Object storage",
-      "start": 104.476,
-      "end": 127.415,
+      "start": 134.39,
+      "end": 157.329,
       "category": "launch",
       "chapter": "launch",
       "camera": {
@@ -895,8 +1040,8 @@
       "id": "stop-here",
       "title": "You can stop here",
       "short": "Stop here",
-      "start": 127.415,
-      "end": 141.629,
+      "start": 157.329,
+      "end": 171.543,
       "category": "launch",
       "chapter": "launch",
       "camera": {
@@ -993,8 +1138,8 @@
       "id": "two-nightmares",
       "title": "Two nightmares",
       "short": "The attack",
-      "start": 141.629,
-      "end": 166.97,
+      "start": 171.543,
+      "end": 196.884,
       "category": "pirates",
       "chapter": "pirates",
       "camera": {
@@ -1101,8 +1246,8 @@
       "id": "who-are-you",
       "title": "Who are you?",
       "short": "Authentication",
-      "start": 166.97,
-      "end": 194.338,
+      "start": 196.884,
+      "end": 224.252,
       "category": "pirates",
       "chapter": "pirates",
       "camera": {
@@ -1237,8 +1382,8 @@
       "id": "the-wristband",
       "title": "The signed wristband",
       "short": "JWT",
-      "start": 194.338,
-      "end": 208.472,
+      "start": 224.252,
+      "end": 238.386,
       "category": "pirates",
       "chapter": "pirates",
       "camera": {
@@ -1324,8 +1469,8 @@
       "id": "allowed",
       "title": "Are you allowed?",
       "short": "Authorization",
-      "start": 208.472,
-      "end": 219.558,
+      "start": 238.386,
+      "end": 249.472,
       "category": "pirates",
       "chapter": "pirates",
       "camera": {
@@ -1423,8 +1568,8 @@
       "id": "rate-limit",
       "title": "Five an hour",
       "short": "Rate limiter",
-      "start": 219.558,
-      "end": 232.676,
+      "start": 249.472,
+      "end": 262.59,
       "category": "pirates",
       "chapter": "pirates",
       "camera": {
@@ -1532,8 +1677,8 @@
       "id": "frozen-screen",
       "title": "Twelve seconds",
       "short": "Synchronous",
-      "start": 232.676,
-      "end": 254.996,
+      "start": 262.59,
+      "end": 284.91,
       "category": "queue",
       "chapter": "queue",
       "camera": {
@@ -1648,8 +1793,8 @@
       "id": "the-jam",
       "title": "The whole site times out",
       "short": "Timeouts",
-      "start": 254.996,
-      "end": 266.399,
+      "start": 284.91,
+      "end": 296.313,
       "category": "queue",
       "chapter": "queue",
       "camera": {
@@ -1729,8 +1874,8 @@
       "id": "accept-vs-do",
       "title": "Accepting work, doing work",
       "short": "The split",
-      "start": 266.399,
-      "end": 275.517,
+      "start": 296.313,
+      "end": 305.431,
       "category": "queue",
       "chapter": "queue",
       "camera": {
@@ -1809,8 +1954,8 @@
       "id": "coffee-shop",
       "title": "Take the order, hand a ticket",
       "short": "Coffee shop",
-      "start": 275.517,
-      "end": 285.763,
+      "start": 305.431,
+      "end": 315.677,
       "category": "queue",
       "chapter": "queue",
       "camera": {
@@ -1907,8 +2052,8 @@
       "id": "the-ticket",
       "title": "A thirty-millisecond reply",
       "short": "The queue",
-      "start": 285.763,
-      "end": 305.432,
+      "start": 315.677,
+      "end": 335.346,
       "category": "queue",
       "chapter": "queue",
       "hero": true,
@@ -2009,8 +2154,8 @@
       "id": "workers",
       "title": "The queue absorbs the shock",
       "short": "GPU workers",
-      "start": 305.432,
-      "end": 326.043,
+      "start": 335.346,
+      "end": 355.957,
       "category": "queue",
       "chapter": "queue",
       "camera": {
@@ -2109,8 +2254,8 @@
       "id": "same-question",
       "title": "The same question, fifteen thousand times",
       "short": "DB overload",
-      "start": 326.043,
-      "end": 363.662,
+      "start": 355.957,
+      "end": 393.576,
       "category": "cache",
       "chapter": "cache",
       "camera": {
@@ -2234,8 +2379,8 @@
       "id": "redis",
       "title": "Ask the sticky note first",
       "short": "Redis",
-      "start": 363.662,
-      "end": 404.259,
+      "start": 393.576,
+      "end": 434.173,
       "category": "cache",
       "chapter": "cache",
       "hero": true,
@@ -2380,8 +2525,8 @@
       "id": "cdn",
       "title": "Photos near the people",
       "short": "CDN",
-      "start": 404.259,
-      "end": 421.063,
+      "start": 434.173,
+      "end": 450.977,
       "category": "cache",
       "chapter": "cache",
       "camera": {
@@ -2464,8 +2609,8 @@
       "id": "sticky-note",
       "title": "Never the filing cabinet",
       "short": "Cache myth",
-      "start": 421.063,
-      "end": 439.939,
+      "start": 450.977,
+      "end": 469.853,
       "category": "cache",
       "chapter": "cache",
       "camera": {
@@ -2579,8 +2724,8 @@
       "id": "zero-results",
       "title": "Zero results",
       "short": "Keyword search",
-      "start": 439.939,
-      "end": 475.444,
+      "start": 469.853,
+      "end": 505.358,
       "category": "vector",
       "chapter": "vector",
       "camera": {
@@ -2724,8 +2869,8 @@
       "id": "meaning-map",
       "title": "A map of meaning",
       "short": "Embeddings",
-      "start": 475.444,
-      "end": 509.887,
+      "start": 505.358,
+      "end": 539.801,
       "category": "vector",
       "chapter": "vector",
       "hero": true,
@@ -2855,8 +3000,8 @@
       "id": "nearest",
       "title": "Nearest neighbours",
       "short": "Similarity search",
-      "start": 509.887,
-      "end": 539.639,
+      "start": 539.801,
+      "end": 569.553,
       "category": "vector",
       "chapter": "vector",
       "hero": true,
@@ -2991,8 +3136,8 @@
       "id": "beside-postgres",
       "title": "Beside Postgres, not instead",
       "short": "Vector DB",
-      "start": 539.639,
-      "end": 556.967,
+      "start": 569.553,
+      "end": 586.881,
       "category": "vector",
       "chapter": "vector",
       "camera": {
@@ -3100,8 +3245,8 @@
       "id": "freezes-again",
       "title": "One API server",
       "short": "The wall",
-      "start": 556.967,
-      "end": 584.589,
+      "start": 586.881,
+      "end": 614.503,
       "category": "scale",
       "chapter": "scale",
       "camera": {
@@ -3214,8 +3359,8 @@
       "id": "one-box",
       "title": "The biggest box you can rent",
       "short": "Vertical scaling",
-      "start": 584.589,
-      "end": 598.802,
+      "start": 614.503,
+      "end": 628.716,
       "category": "scale",
       "chapter": "scale",
       "camera": {
@@ -3315,8 +3460,8 @@
       "id": "four-copies",
       "title": "Four copies and a dealer",
       "short": "Load balancer",
-      "start": 598.802,
-      "end": 624.02,
+      "start": 628.716,
+      "end": 653.934,
       "category": "scale",
       "chapter": "scale",
       "camera": {
@@ -3434,8 +3579,8 @@
       "id": "front-door",
       "title": "The front door",
       "short": "Card dealer",
-      "start": 624.02,
-      "end": 643.55,
+      "start": 653.934,
+      "end": 673.464,
       "category": "scale",
       "chapter": "scale",
       "camera": {
@@ -3531,8 +3676,8 @@
       "id": "the-line",
       "title": "Traffic problems, people problems",
       "short": "Midpoint",
-      "start": 643.55,
-      "end": 662.545,
+      "start": 673.464,
+      "end": 692.459,
       "category": "scale",
       "chapter": "scale",
       "hero": true,
@@ -3644,10 +3789,10 @@
     },
     {
       "id": "my-machine",
-      "title": "It works on my machine",
+      "title": "Same code, different machines",
       "short": "Env drift",
-      "start": 662.545,
-      "end": 696.824,
+      "start": 692.459,
+      "end": 725.559,
       "category": "docker",
       "chapter": "docker",
       "camera": {
@@ -3663,7 +3808,7 @@
         },
         {
           "id": "p3302",
-          "say": "And within a week, you hear the six most cursed words in software engineering: \"Weird... it works on my machine.\""
+          "say": "Within a week, the same code passes every test on one laptop and crashes on the next."
         },
         {
           "id": "p3303",
@@ -3680,10 +3825,10 @@
       ],
       "visuals": [
         "0.0s On \"engineers\": Four small laptops slide onto the back left of the desk. HUD: USERS: 200,000 · TEAM: 4 DEVS.",
-        "3.8s On \"machine\": One laptop shows a green tick and a terminal line: tests passed.",
-        "10.5s On \"macOS\": Tags on the laptops: macOS · Python 3.12, Windows · Python 3.10.",
-        "16.6s On \"Ubuntu\": Tags on the servers: Ubuntu 22.04; on the GPU workers: CUDA 12.1 · libpng 1.6.40.",
-        "25.9s On \"minefield\": Code cards fly from the laptops to the servers and workers; three of them pop red error slips: libpng version mismatch, CUDA 11.8 not found, ModuleNotFoundError. HUD: ● BROKEN DEPLOY."
+        "3.8s The camera eases in on the macOS and Windows laptops. On \"passes\": a tick eases onto the macOS screen; on \"crashes\": a cross onto the Windows screen beside it. No words on the paper: the two screens tell it.",
+        "9.3s The camera eases back out. On \"Python\" and \"Windows\": their names lie on the paper under the two laptops, saying why the same code behaves differently. The tick and the cross stay.",
+        "15.4s On \"Ubuntu\": Tags on the servers: Ubuntu 22.04; on the GPU workers: CUDA 12.1 · libpng 1.6.40.",
+        "24.7s On \"minefield\": Code cards fly from the laptops to the servers and workers; three of them pop red error slips: libpng version mismatch, CUDA 11.8 not found, ModuleNotFoundError. HUD: ● BROKEN DEPLOY."
       ],
       "beats": [
         [
@@ -3695,27 +3840,27 @@
         ],
         [
           3.828,
-          "On \"machine\": One laptop shows a green tick and a terminal line: tests passed.",
+          "The camera eases in on the macOS and Windows laptops. On \"passes\": a tick eases onto the macOS screen; on \"crashes\": a cross onto the Windows screen beside it. No words on the paper: the two screens tell it.",
           {
             "part": "p3302"
           }
         ],
         [
-          10.5,
-          "On \"macOS\": Tags on the laptops: macOS · Python 3.12, Windows · Python 3.10.",
+          9.322,
+          "The camera eases back out. On \"Python\" and \"Windows\": their names lie on the paper under the two laptops, saying why the same code behaves differently. The tick and the cross stay.",
           {
             "part": "p3303"
           }
         ],
         [
-          16.594,
+          15.416,
           "On \"Ubuntu\": Tags on the servers: Ubuntu 22.04; on the GPU workers: CUDA 12.1 · libpng 1.6.40.",
           {
             "part": "p3304"
           }
         ],
         [
-          25.907,
+          24.729,
           "On \"minefield\": Code cards fly from the laptops to the servers and workers; three of them pop red error slips: libpng version mismatch, CUDA 11.8 not found, ModuleNotFoundError. HUD: ● BROKEN DEPLOY.",
           {
             "part": "p3305"
@@ -3723,22 +3868,14 @@
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "TEAM: 4 DEVS",
-        "macOS · Python 3.12",
-        "Windows · Python 3.10",
-        "Ubuntu 22.04",
-        "libpng version mismatch",
-        "CUDA 11.8 not found",
-        "BROKEN DEPLOY"
-      ],
+      "onScreen": [],
       "composition": "The laptops at the back left, the servers and workers across the middle with red slips over them.",
       "purpose": "Every machine is set up differently, so code breaks when it moves.",
       "assumes": [
         "The map"
       ],
       "establishes": [
-        "Environments differ between laptops and servers"
+        "Environments differ between laptops and servers: the same code passes on one machine and crashes on another"
       ],
       "link": "Shipping had this problem first.",
       "keep": [
@@ -3746,8 +3883,8 @@
       ],
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p3301\",\"say\":\"VibeLens is making real money now, so you hire three more engineers.\"},{\"id\":\"p3302\",\"say\":\"And within a week, you hear the six most cursed words in software engineering: \\\"Weird... it works on my machine.\\\"\"},{\"id\":\"p3303\",\"say\":\"One engineer runs macOS with Python three point twelve. Another runs Windows.\"},{\"id\":\"p3304\",\"say\":\"Your production API servers run Ubuntu Linux, and your AI workers need a razor-specific version of image-processing libraries and GPU drivers.\"},{\"id\":\"p3305\",\"say\":\"Every time someone adds a feature or spins up a new server, spending three hours configuring dependencies by hand turns into a minefield.\"}]",
-        "duration": 34.279,
+        "signature": "[{\"id\":\"p3301\",\"say\":\"VibeLens is making real money now, so you hire three more engineers.\"},{\"id\":\"p3302\",\"say\":\"Within a week, the same code passes every test on one laptop and crashes on the next.\"},{\"id\":\"p3303\",\"say\":\"One engineer runs macOS with Python three point twelve. Another runs Windows.\"},{\"id\":\"p3304\",\"say\":\"Your production API servers run Ubuntu Linux, and your AI workers need a razor-specific version of image-processing libraries and GPU drivers.\"},{\"id\":\"p3305\",\"say\":\"Every time someone adds a feature or spins up a new server, spending three hours configuring dependencies by hand turns into a minefield.\"}]",
+        "duration": 33.102,
         "parts": [
           {
             "id": "p3301",
@@ -3757,22 +3894,22 @@
           {
             "id": "p3302",
             "start": 3.828,
-            "end": 10.32
+            "end": 9.143
           },
           {
             "id": "p3303",
-            "start": 10.5,
-            "end": 16.414
+            "start": 9.323,
+            "end": 15.237
           },
           {
             "id": "p3304",
-            "start": 16.594,
-            "end": 25.727
+            "start": 15.417,
+            "end": 24.55
           },
           {
             "id": "p3305",
-            "start": 25.907,
-            "end": 33.929
+            "start": 24.73,
+            "end": 32.752
           }
         ]
       },
@@ -3782,8 +3919,8 @@
       "id": "containers",
       "title": "Every box fits every ship",
       "short": "Shipping containers",
-      "start": 696.824,
-      "end": 717.261,
+      "start": 725.559,
+      "end": 745.996,
       "category": "docker",
       "chapter": "docker",
       "camera": {
@@ -3876,8 +4013,8 @@
       "id": "one-image",
       "title": "One sealed image",
       "short": "Docker image",
-      "start": 717.261,
-      "end": 740.495,
+      "start": 745.996,
+      "end": 769.23,
       "category": "docker",
       "chapter": "docker",
       "camera": {
@@ -3967,8 +4104,8 @@
       "id": "three-am",
       "title": "3:14 in the morning",
       "short": "The spike",
-      "start": 740.495,
-      "end": 764.598,
+      "start": 769.23,
+      "end": 793.333,
       "category": "k8s",
       "chapter": "k8s",
       "hero": true,
@@ -4104,8 +4241,8 @@
       "id": "cant-leave-on",
       "title": "A hundred GPUs, just in case",
       "short": "Orchestration",
-      "start": 764.598,
-      "end": 797.066,
+      "start": 793.333,
+      "end": 825.801,
       "category": "k8s",
       "chapter": "k8s",
       "camera": {
@@ -4222,8 +4359,8 @@
       "id": "port-captain",
       "title": "The port captain",
       "short": "Kubernetes",
-      "start": 797.066,
-      "end": 829.025,
+      "start": 825.801,
+      "end": 857.76,
       "category": "k8s",
       "chapter": "k8s",
       "hero": true,
@@ -4365,8 +4502,8 @@
       "id": "reality-check",
       "title": "You may not need it",
       "short": "Reality check",
-      "start": 829.025,
-      "end": 854.104,
+      "start": 857.76,
+      "end": 882.839,
       "category": "k8s",
       "chapter": "k8s",
       "camera": {
@@ -4463,8 +4600,8 @@
       "id": "the-typo",
       "title": "Friday, 4:55 PM",
       "short": "The typo",
-      "start": 854.104,
-      "end": 880.892,
+      "start": 882.839,
+      "end": 909.627,
       "category": "cicd",
       "chapter": "cicd",
       "hero": true,
@@ -4599,8 +4736,8 @@
       "id": "assembly-line",
       "title": "The belt stops cold",
       "short": "CI",
-      "start": 880.892,
-      "end": 911.439,
+      "start": 909.627,
+      "end": 940.174,
       "category": "cicd",
       "chapter": "cicd",
       "camera": {
@@ -4715,8 +4852,8 @@
       "id": "canary",
       "title": "Five percent first",
       "short": "CD",
-      "start": 911.439,
-      "end": 939.413,
+      "start": 940.174,
+      "end": 968.148,
       "category": "cicd",
       "chapter": "cicd",
       "camera": {
@@ -4833,8 +4970,8 @@
       "id": "all-green",
       "title": "Everything is green",
       "short": "Silent failure",
-      "start": 939.413,
-      "end": 971.91,
+      "start": 968.148,
+      "end": 1000.645,
       "category": "observe",
       "chapter": "observe",
       "camera": {
@@ -4965,8 +5102,8 @@
       "id": "three-pillars",
       "title": "Gauges and a flight recorder",
       "short": "Metrics and logs",
-      "start": 971.91,
-      "end": 1007.164,
+      "start": 1000.645,
+      "end": 1035.899,
       "category": "observe",
       "chapter": "observe",
       "camera": {
@@ -5088,8 +5225,8 @@
       "id": "the-trace",
       "title": "Follow one request",
       "short": "Traces",
-      "start": 1007.164,
-      "end": 1042.325,
+      "start": 1035.899,
+      "end": 1071.06,
       "category": "observe",
       "chapter": "observe",
       "hero": true,
@@ -5210,8 +5347,8 @@
       "id": "whole-picture",
       "title": "The whole picture",
       "short": "Recap",
-      "start": 1042.325,
-      "end": 1067.943,
+      "start": 1071.06,
+      "end": 1096.678,
       "category": "close",
       "chapter": "close",
       "hero": true,
@@ -5301,8 +5438,8 @@
       "id": "back-to-one",
       "title": "Do you have that problem yet?",
       "short": "Start here",
-      "start": 1067.943,
-      "end": 1082.953,
+      "start": 1096.678,
+      "end": 1111.688,
       "category": "close",
       "chapter": "close",
       "hero": true,
@@ -5328,46 +5465,25 @@
       ],
       "visuals": [
         "2.5s On \"roadmap\": The roadmap chart from the opening slides faintly under the desk for a moment, then fades.",
-        "8.0s On \"breaks\": The pieces leave in the reverse of the order they came: panels, belt, tower and tray, shells, hexagon and prism, load balancer and three servers, Redis and the CDN, belt and workers, gate. As each lifts away, its scar tag shows for a beat: SILENT ERRORS, FRIDAY OUTAGE, 3 AM SPIKE, WORKS ON MY MACHINE, ONE SERVER, ZERO RESULTS, DB MELTED, SITE FROZE, BOT BILL.",
+        "8.0s On \"breaks\": The pieces leave in the reverse of the order they came: panels, belt, tower and tray, shells, hexagon and prism, load balancer and three servers, Redis and the CDN, belt and workers, gate.",
         "11.3s On \"yet\": Only the cube, the cylinder, the bucket and the phone remain, lit warm in the middle of the bare desk. The HUD rolls back to USERS: 1 · START HERE."
       ],
       "beats": [
         [
-          2.503,
-          "On \"roadmap\": The roadmap chart from the opening slides faintly under the desk for a moment, then fades.",
-          {
-            "part": "p4702"
-          }
+          2.5,
+          "On \"roadmap\": The roadmap chart from the opening slides faintly under the desk for a moment, then fades."
         ],
         [
-          7.984,
-          "On \"breaks\": The pieces leave in the reverse of the order they came: panels, belt, tower and tray, shells, hexagon and prism, load balancer and three servers, Redis and the CDN, belt and workers, gate. As each lifts away, its scar tag shows for a beat: SILENT ERRORS, FRIDAY OUTAGE, 3 AM SPIKE, WORKS ON MY MACHINE, ONE SERVER, ZERO RESULTS, DB MELTED, SITE FROZE, BOT BILL.",
-          {
-            "part": "p4703"
-          }
+          8,
+          "On \"breaks\": The pieces leave in the reverse of the order they came: panels, belt, tower and tray, shells, hexagon and prism, load balancer and three servers, Redis and the CDN, belt and workers, gate."
         ],
         [
-          11.322,
-          "On \"yet\": Only the cube, the cylinder, the bucket and the phone remain, lit warm in the middle of the bare desk. The HUD rolls back to USERS: 1 · START HERE.",
-          {
-            "part": "p4703"
-          }
+          11.3,
+          "On \"yet\": Only the cube, the cylinder, the bucket and the phone remain, lit warm in the middle of the bare desk. The HUD rolls back to USERS: 1 · START HERE."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "SILENT ERRORS",
-        "FRIDAY OUTAGE",
-        "3 AM SPIKE",
-        "WORKS ON MY MACHINE",
-        "ONE SERVER",
-        "ZERO RESULTS",
-        "DB MELTED",
-        "SITE FROZE",
-        "BOT BILL",
-        "USERS: 1",
-        "START HERE"
-      ],
+      "onScreen": [],
       "composition": "Ends on the trio and the phone, small and central on the wide desk: the framing of the opening cube.",
       "purpose": "The lesson: add a tool only when you have its problem.",
       "assumes": [
@@ -5378,7 +5494,7 @@
       ],
       "link": "Ends the video on the three pieces it started with.",
       "keep": [
-        "The last frame echoes \"you-dont\": a small lit build in the middle of a wide desk"
+        "The last frame echoes \"you-dont\": a few pieces of one app standing in the middle of the bare paper"
       ],
       "thumb": 0.5,
       "voiceTiming": {
@@ -7478,6 +7594,463 @@
           "model": "Qwen-Image 2.1 Turbo"
         }
       ]
+    },
+    {
+      "id": "unlock-a-into-the-line",
+      "name": "Unlock A: into the line",
+      "kind": "illustration",
+      "description": "On \"backend tool\": a dashed slot drawn on the paths midway between the phone and the crowd; the Redis piece has dropped from above into it, its logo tag over it; the phone's red is draining as the requests run through the piece.",
+      "scenes": [
+        "vibelens"
+      ],
+      "format": "jpg",
+      "query": "Unlock A: into the line",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795896840254,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/unlock-a-into-the-line-mx0unfcg.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 255510,
+        "how": "upload",
+        "at": 1795896908656
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/unlock-a-into-the-line-mx0ulykh.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 259708,
+          "how": "upload",
+          "at": 1795896840257
+        }
+      ]
+    },
+    {
+      "id": "unlock-b-catches-the-falling-app",
+      "name": "Unlock B: catches the falling app",
+      "kind": "illustration",
+      "description": "On \"about to die\" the red phone tips over under the crowd's load; on \"unlock\" a dashed slot appears where it would fall and the Redis piece drops from above into it; the phone comes to rest against it and its red drains on \"save it\".",
+      "scenes": [
+        "vibelens"
+      ],
+      "format": "jpg",
+      "query": "Unlock B: catches the falling app",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795896951324,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/unlock-b-catches-the-falling-app-mx0upnc3.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 257665,
+        "how": "upload",
+        "at": 1795897012324
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/unlock-b-catches-the-falling-app-mx0uoo9c.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 214605,
+          "how": "upload",
+          "at": 1795896966865
+        },
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/unlock-b-catches-the-falling-app-mx0uoc9s.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 203745,
+          "how": "upload",
+          "at": 1795896951328
+        }
+      ]
+    },
+    {
+      "id": "unlock-c-the-first-of-the-places",
+      "name": "Unlock C: the first of the places",
+      "kind": "illustration",
+      "description": "On \"every time\" a row of dashed slots draws along the phone's foot, places for the tools to come; on \"unlock\" the Redis piece drops from above into the first, and the lines to the crowd leave from it; the other slots stay empty for later chapters; on \"save it\" the phone's red drains (shown here).",
+      "scenes": [
+        "vibelens"
+      ],
+      "format": "jpg",
+      "query": "Unlock C: the first of the places",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795897043012,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/unlock-c-the-first-of-the-places-mx0uqb0n.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 252573,
+        "how": "upload",
+        "at": 1795897043015
+      }
+    },
+    {
+      "id": "line-b-three-failures-three-tools",
+      "name": "Line B: three failures, three tools",
+      "kind": "illustration",
+      "description": "On \"Each one exists because something broke\": three failures stand on the paper, built from the video's own pieces: a Postgres stack running hot, a laptop that works next to one that fails, a dead server with an outage coin. Each tool's tag drops in over its failure as a wave, left to right; the first has already cooled its failure.",
+      "scenes": [
+        "you-dont"
+      ],
+      "format": "jpg",
+      "query": "Line B: three failures, three tools",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795903170139,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/line-b-three-failures-three-tools-mx0yedwq.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 122261,
+        "how": "upload",
+        "at": 1795903205355
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/line-b-three-failures-three-tools-mx0ye1n8.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 122109,
+          "how": "upload",
+          "at": 1795903189460
+        },
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/line-b-three-failures-three-tools-mx0ydmqn.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 124753,
+          "how": "upload",
+          "at": 1795903170143
+        }
+      ]
+    },
+    {
+      "id": "line-a-an-outage-under-every-tool",
+      "name": "Line A: an outage under every tool",
+      "kind": "illustration",
+      "description": "On \"Every one of them was built the day someone's app broke\": the seven caps of the roadmap lie in their row; a wave runs left to right and each cap lifts off the paper, showing the coral outage coin it was lying on. No words: every tool sits on a failure.",
+      "scenes": [
+        "you-dont"
+      ],
+      "format": "jpg",
+      "query": "Line A: an outage under every tool",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795903247855,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/line-a-an-outage-under-every-tool-mx0yfm47.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 96145,
+        "how": "upload",
+        "at": 1795903262648
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/line-a-an-outage-under-every-tool-mx0yfapg.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 102925,
+          "how": "upload",
+          "at": 1795903247860
+        }
+      ]
+    },
+    {
+      "id": "line-c-one-story-told-big",
+      "name": "Line C: one story, told big",
+      "kind": "illustration",
+      "description": "On \"Docker exists because code that ran fine on one laptop kept crashing on the server\": the chart clears to one story, large in the middle: a laptop with a tick, a route to a server that has gone down with an outage coin, and Docker's tag dropping in over the route. The other tools wait off frame; \"every tool on that chart has a story like that\" brings them back small.",
+      "scenes": [
+        "you-dont"
+      ],
+      "format": "jpg",
+      "query": "Line C: one story, told big",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795903287198,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/line-c-one-story-told-big-mx0ygglw.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 95680,
+        "how": "upload",
+        "at": 1795903302164
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/line-c-one-story-told-big-mx0yg529.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 97176,
+          "how": "upload",
+          "at": 1795903287201
+        }
+      ]
+    },
+    {
+      "id": "option-1-born-in-an-emergency",
+      "name": "Option 1: born in an emergency",
+      "kind": "illustration",
+      "description": "On \"Kubernetes, because Google ran more machines than anyone could look after by hand\": a field of servers, a few failing, Kubernetes's tag dropping over it. The two earlier stories sit small at the left edge: the hot database Redis was written for, LinkedIn's jammed data track with Kafka's tag.",
+      "scenes": [
+        "you-dont"
+      ],
+      "format": "jpg",
+      "query": "Option 1: born in an emergency",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795906289709,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/option-1-born-in-an-emergency-mx109hqc.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 143968,
+        "how": "upload",
+        "at": 1795906336260
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/option-1-born-in-an-emergency-mx1090lb.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 143727,
+          "how": "upload",
+          "at": 1795906314047
+        },
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/option-1-born-in-an-emergency-mx108htb.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 141029,
+          "how": "upload",
+          "at": 1795906289712
+        }
+      ]
+    },
+    {
+      "id": "option-2-the-roadmap-becomes-a-road",
+      "name": "Option 2: the roadmap becomes a road",
+      "kind": "illustration",
+      "description": "On \"one server that can't take another user\": the caps have left the ring and lie along one road in the order an app runs into them. Redis's cap sits by the database that couldn't keep up, Kafka's by the queue that piled up; now the last server turns coral and Kubernetes's cap drops onto the road beside it.",
+      "scenes": [
+        "you-dont"
+      ],
+      "format": "jpg",
+      "query": "Option 2: the roadmap becomes a road",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795906364568,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/option-2-the-roadmap-becomes-a-road-mx10ag2p.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 122220,
+        "how": "upload",
+        "at": 1795906380769
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/option-2-the-roadmap-becomes-a-road-mx10a3kq.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 110778,
+          "how": "upload",
+          "at": 1795906364570
+        }
+      ]
+    },
+    {
+      "id": "option-3-problems-you-don-t-have-yet",
+      "name": "Option 3: problems you don't have yet",
+      "kind": "illustration",
+      "description": "On \"the answer to a problem you don't have yet\": the seven caps have sunk into dashed slots round one small server, the whole app on day one. Each slot is a place a tool will stand once the app hits its problem; on \"have those problems\" the server turns coral.",
+      "scenes": [
+        "you-dont"
+      ],
+      "format": "jpg",
+      "query": "Option 3: problems you don't have yet",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795906404582,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/option-3-problems-you-don-t-have-yet-mx10ayg9.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 94783,
+        "how": "upload",
+        "at": 1795906404585
+      }
+    },
+    {
+      "id": "logo-linkedin",
+      "name": "logo linkedin",
+      "kind": "logo",
+      "description": "LinkedIn's logo mark: the lowercase \"in\" on its rounded square, in LinkedIn blue (an official SVG of the mark alone, no wordmark).",
+      "scenes": [
+        "you-dont"
+      ],
+      "format": "svg",
+      "query": "LinkedIn logo \"in\" mark svg official brand",
+      "subject": "LinkedIn",
+      "website": "https://www.linkedin.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795906959909,
+      "candidates": [
+        {
+          "id": "c1",
+          "source": "commons",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/LinkedIn_Logo_2013_%282%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/LinkedIn_Logo_2013_%282%29.svg/500px-LinkedIn_Logo_2013_%282%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "title": "LinkedIn Logo 2013 (2).svg",
+          "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_Logo_2013_(2).svg",
+          "license": "Public domain",
+          "author": "LinkedIn",
+          "mime": "image/svg+xml",
+          "width": 512,
+          "height": 125
+        },
+        {
+          "id": "c2",
+          "source": "commons",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/LinkedIn_logo_In-Red.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/LinkedIn_logo_In-Red.png/500px-LinkedIn_logo_In-Red.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "title": "LinkedIn logo In-Red.png",
+          "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_logo_In-Red.png",
+          "license": "CC BY-SA 4.0",
+          "author": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/LinkedIn_logo_In-Black.svg/2048px-LinkedIn_logo_In-Black.svg.png",
+          "mime": "image/png",
+          "width": 1000,
+          "height": 1000
+        },
+        {
+          "id": "c3",
+          "source": "commons",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/LinkedIn_Logo_%28with_%C2%AE%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/LinkedIn_Logo_%28with_%C2%AE%29.svg/500px-LinkedIn_Logo_%28with_%C2%AE%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "title": "LinkedIn Logo (with ®).svg",
+          "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_Logo_(with_%C2%AE).svg",
+          "license": "Public domain",
+          "author": "LinkedIn",
+          "mime": "image/svg+xml",
+          "width": 512,
+          "height": 124
+        },
+        {
+          "id": "c4",
+          "source": "commons",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/LinkedIn_Learning_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/LinkedIn_Learning_logo.png/500px-LinkedIn_Learning_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "title": "LinkedIn Learning logo.png",
+          "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_Learning_logo.png",
+          "license": "Public domain",
+          "author": "LinkedIn",
+          "mime": "image/png",
+          "width": 517,
+          "height": 117
+        },
+        {
+          "id": "c5",
+          "source": "commons",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/LinkedIn_Logo_2013.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/LinkedIn_Logo_2013.svg/500px-LinkedIn_Logo_2013.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "title": "LinkedIn Logo 2013.svg",
+          "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_Logo_2013.svg",
+          "license": "Public domain",
+          "author": "LinkedIn",
+          "mime": "image/svg+xml",
+          "width": 568,
+          "height": 144
+        },
+        {
+          "id": "c6",
+          "source": "commons",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/LinkedIn_logo_initials1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "preview": "https://upload.wikimedia.org/wikipedia/commons/2/2b/LinkedIn_logo_initials1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "title": "LinkedIn logo initials1.png",
+          "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_logo_initials1.png",
+          "license": "CC0",
+          "author": "Anurag.jasti",
+          "mime": "image/png",
+          "width": 20,
+          "height": 20
+        },
+        {
+          "id": "c7",
+          "source": "web",
+          "url": "https://svgl.app/library/linkedin.svg",
+          "title": "LinkedIn [in] mark alone, SVG, current LinkedIn blue #0A66C2 on a rounded square. The 'in' letters are see-through cut-o",
+          "page": "https://svgl.app",
+          "mime": "image/svg+xml"
+        },
+        {
+          "id": "c8",
+          "source": "web",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg",
+          "title": "LinkedIn icon, SVG: white 'in' on a blue rounded square (older brand blue #007EBB), credited to LinkedIn, no wordmark",
+          "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_icon.svg",
+          "mime": "image/svg+xml"
+        },
+        {
+          "id": "c9",
+          "source": "web",
+          "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/linkedin.svg",
+          "title": "LinkedIn [in] icon, SVG 512x512: white 'in' on a blue rounded square (#007EBB), no wordmark",
+          "page": "https://dashboardicons.com/icons/linkedin",
+          "mime": "image/svg+xml"
+        },
+        {
+          "id": "c10",
+          "source": "web",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
+          "title": "LinkedIn logo initials 'in', PNG 1024x1024, taken from LinkedIn's brand guidelines (older version)",
+          "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_logo_initials.png",
+          "mime": "image/png"
+        }
+      ],
+      "searched": 1795907070787,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users-v2/logo-linkedin-mx10pc8v.svg",
+        "mime": "image/svg+xml",
+        "width": 256,
+        "height": 256,
+        "bytes": 767,
+        "how": "found",
+        "at": 1795907075648,
+        "credit": {
+          "source": "web",
+          "title": "LinkedIn [in] mark alone, SVG, current LinkedIn blue #0A66C2 on a rounded square. The 'in' letters are see-through cut-o",
+          "page": "https://svgl.app"
+        },
+        "note": "Option 7 is an SVG of the 'in' mark alone in the current LinkedIn blue #0A66C2 on its rounded square, with no wordmark; options 8, 9 and 10 use the older #007EBB blue and the rest are wordmarks, the wrong product, a red recolor or a tiny icon.",
+        "engine": "claude",
+        "model": "claude-opus-5-5"
+      }
     }
   ],
   "sequence": {
@@ -7486,7 +8059,7 @@
         "id": "mwzc2tn8suod",
         "n": 1,
         "start": 22.292,
-        "end": 22.333,
+        "end": 22.36,
         "text": "remove this text\n[Area: x 40–60%, y 16–25% of the frame; frame 535 at 24 fps; covers tiles \"tiles\", label \"fifty\"; take open@paper]",
         "at": 1795805248148,
         "done": {
@@ -7509,8 +8082,8 @@
       {
         "id": "mwzc7rexpvhv",
         "n": 3,
-        "start": 34.5,
-        "end": 34.542,
+        "start": 63.81,
+        "end": 63.95,
         "text": "fix overlaps\n[Area: x 27–39%, y 67–84% of the frame; frame 828 at 24 fps; covers tiles \"tiles\", logotile \"logo-1\", logotile \"logo-2\", status \"scar-2\"; take open@paper]",
         "at": 1795805478537,
         "done": {
@@ -7521,8 +8094,8 @@
       {
         "id": "mwzc8kubjpig",
         "n": 4,
-        "start": 22.323,
-        "end": 23.323,
+        "start": 22.32,
+        "end": 25.71,
         "text": "scene to static fo such amount of time, since its video opening we should have as muhc engaement as possible",
         "at": 1795805516675,
         "done": {
@@ -7534,7 +8107,7 @@
         "id": "mwzc9piaat6a",
         "n": 5,
         "start": 0,
-        "end": 37.417,
+        "end": 67.34,
         "text": "dont just use definiton word, make it a list of definitions and the cross it\n[Area: x 7–38%, y 31–80% of the frame; frames 0–897 at 24 fps; covers paper \"defs\"; take open@paper]",
         "at": 1795805569379,
         "done": {
@@ -7545,8 +8118,8 @@
       {
         "id": "mwzca8zdelrd",
         "n": 6,
-        "start": 39.875,
-        "end": 39.917,
+        "start": 69.8,
+        "end": 69.84,
         "text": "remove from component this holder on back\n[Area: x 16–19%, y 57–65% of the frame; frame 957 at 24 fps; covers phone \"phone\"; take open@paper]",
         "at": 1795805594617,
         "done": {
@@ -7557,8 +8130,8 @@
       {
         "id": "mwzcbahwvwzs",
         "n": 7,
-        "start": 40.083,
-        "end": 40.125,
+        "start": 70,
+        "end": 70.05,
         "text": "move pnoe in the middle of screen and show clicking buttons change photo look so viewer could see concept clear\n[Area: x 12–44%, y 14–84% of the frame; frame 962 at 24 fps; covers phone \"phone\"; take open@paper]",
         "at": 1795805643236,
         "done": {
@@ -7569,8 +8142,8 @@
       {
         "id": "mwzccfpmb9mm",
         "n": 8,
-        "start": 50.625,
-        "end": 50.667,
+        "start": 80.55,
+        "end": 80.59,
         "text": "remove\n[Area: x 32–39%, y 75–84% of the frame; frame 1215 at 24 fps; covers phone \"phone\"; take open@paper]",
         "at": 1795805696650,
         "done": {
@@ -7581,8 +8154,8 @@
       {
         "id": "mwzcci7kfuev",
         "n": 9,
-        "start": 50.625,
-        "end": 50.667,
+        "start": 80.55,
+        "end": 80.59,
         "text": "remove\n[Area: x 81–90%, y 71–81% of the frame; frame 1215 at 24 fps; take open@paper]",
         "at": 1795805699888,
         "done": {
@@ -7593,8 +8166,8 @@
       {
         "id": "mwzccmeyqld1",
         "n": 10,
-        "start": 50.625,
-        "end": 50.667,
+        "start": 80.55,
+        "end": 80.59,
         "text": "what this means?\n[Area: x 9–20%, y 70–82% of the frame; frame 1215 at 24 fps; covers phone \"phone\", status \"saved\"; take open@paper]",
         "at": 1795805705338,
         "done": {
@@ -7605,8 +8178,8 @@
       {
         "id": "mwzccs7k4v7j",
         "n": 11,
-        "start": 50.625,
-        "end": 50.667,
+        "start": 80.55,
+        "end": 80.59,
         "text": "shod cast shadows as well\n[Area: x 51–54%, y 61–67% of the frame; frame 1215 at 24 fps; covers phone \"phone\"; take open@paper]",
         "at": 1795805712848,
         "done": {
@@ -7617,8 +8190,8 @@
       {
         "id": "mwzcepnv909q",
         "n": 12,
-        "start": 52.25,
-        "end": 53.75,
+        "start": 82.17,
+        "end": 83.67,
         "text": "why we move camera to another phone if we already have phone on the screen and just need to clear crowd and other elemnets with animations\n[Camera: 17.5–19.0 s of scene vibelens; camera clips camera-orbit-k1 (0.0–19.0 s); take open@paper]",
         "at": 1795805802859,
         "done": {
@@ -7629,8 +8202,8 @@
       {
         "id": "mwzcfjwvkdyz",
         "n": 13,
-        "start": 58.917,
-        "end": 58.958,
+        "start": 88.84,
+        "end": 88.88,
         "text": "revise layout and placing why people behind phine\n[Area: x 18–94%, y 13–96% of the frame; frame 1414 at 24 fps; covers phone \"phone\", pill \"hud-friday\"; take launch@paper]",
         "at": 1795805842064,
         "done": {
@@ -7641,8 +8214,8 @@
       {
         "id": "mwzcg90e5cst",
         "n": 14,
-        "start": 69.625,
-        "end": 69.667,
+        "start": 99.54,
+        "end": 99.59,
         "text": "lets for all framework labels, use something like on ref when labels froating and animated for short period of time and then disapear, should be applied across all video as concept, lgos boxes should be colored in brand color\n[Area: x 31–55%, y 32–45% of the frame; frame 1671 at 24 fps; covers server \"server\", logotile \"lg5-0\", logotile \"lg5-1\", logotile \"lg5-2\", logotile \"lg5-3\"; take launch@paper]",
         "at": 1795805874590,
         "image": "refs/image-1795807691971.png",
@@ -7657,8 +8230,8 @@
       {
         "id": "mwzci7a8q7o2",
         "n": 15,
-        "start": 69.833,
-        "end": 69.875,
+        "start": 99.75,
+        "end": 99.79,
         "text": "place text much closer to front of server component\n[Area: x 36–48%, y 74–90% of the frame; frame 1676 at 24 fps; covers server \"server\"; take launch@paper]",
         "at": 1795805965664,
         "done": {
@@ -7669,8 +8242,8 @@
       {
         "id": "mwzcju2ppgw9",
         "n": 16,
-        "start": 73.542,
-        "end": 73.583,
+        "start": 103.46,
+        "end": 103.5,
         "text": "1 some pink glowing\n2 where is generate button animation and progress bar moving\n3 place phone in better position so line of request is better palced as well\n[Area: x 20–54%, y 25–82% of the frame; frame 1765 at 24 fps; covers phone \"phone\", server \"server\", track \"t-api\"; take launch@paper]",
         "at": 1795806041857,
         "done": {
@@ -7682,23 +8255,23 @@
         "id": "mwzcltkfc3sh",
         "n": 17,
         "start": 0,
-        "end": 37.417,
-        "text": "make as on ref\n[Area: x 32–66%, y 23–75% of the frame; frames 0–897 at 24 fps; covers tiles \"tiles\", uicard \"login\", label \"fifty\", logotile \"logo-0\", logotile \"logo-1\", logotile \"logo-2\", logotile \"logo-3\", logotile \"logo-4\", logotile \"logo-5\", logotile \"logo-6\"; take open@paper]",
+        "end": 67.34,
+        "text": "make as on ref, arrows , sapcings between tiles\n[Area: x 32–66%, y 23–75% of the frame; frames 0–897 at 24 fps; covers tiles \"tiles\", uicard \"login\", label \"fifty\", logotile \"logo-0\", logotile \"logo-1\", logotile \"logo-2\", logotile \"logo-3\", logotile \"logo-4\", logotile \"logo-5\", logotile \"logo-6\"; take open@paper]",
         "image": "refs/image-1795806129088.png",
         "images": [
           "refs/image-1795806129088.png"
         ],
         "at": 1795806134511,
         "done": {
-          "at": 1795823484878,
-          "reply": "The roadmap as the reference: rings of keycaps round an empty middle, logos on them, the named tools in their brand colours lifting and growing on their words, arrows running in to the login card."
+          "at": 1795878115019,
+          "reply": "Rebuilt to the reference: every cap turned along its ring, the same gap round each one, lower caps, nine rings out to the frame's edges, thin ink and coral arrows running in to the login card from the moment the caps land. The named caps are now as thin as the rest and sit in their own place."
         }
       },
       {
         "id": "mwzco0tigsgu",
         "n": 18,
-        "start": 69.375,
-        "end": 69.417,
+        "start": 99.29,
+        "end": 99.34,
         "text": "api server comp should be like on ref\n[Area: x 35–57%, y 44–75% of the frame; frame 1665 at 24 fps; covers server \"server\", logotile \"lg5-0\", logotile \"lg5-1\", logotile \"lg5-2\", logotile \"lg5-3\"; take launch@paper]",
         "image": "refs/image-1795806235995.png",
         "images": [
@@ -7713,8 +8286,8 @@
       {
         "id": "mwzcp8xjqvkh",
         "n": 19,
-        "start": 75.292,
-        "end": 75.333,
+        "start": 105.21,
+        "end": 105.25,
         "text": "make arrows touch side of component, now its below request box\n[Area: x 42–57%, y 68–80% of the frame; frame 1807 at 24 fps; covers phone \"phone\", server \"server\", track \"t-api\", label \"l-http\"; take launch@paper]",
         "at": 1795806294391,
         "done": {
@@ -7725,8 +8298,8 @@
       {
         "id": "mwzcpq4yx9hs",
         "n": 20,
-        "start": 76.792,
-        "end": 76.833,
+        "start": 106.71,
+        "end": 106.75,
         "text": "no need for this text , box already has request label\n[Area: x 34–55%, y 80–98% of the frame; frame 1843 at 24 fps; covers phone \"phone\", track \"t-api\", label \"l-http\"; take launch@paper]",
         "at": 1795806316691,
         "done": {
@@ -7737,8 +8310,8 @@
       {
         "id": "mwzcryq0h6vh",
         "n": 21,
-        "start": 81.208,
-        "end": 81.25,
+        "start": 111.13,
+        "end": 111.17,
         "text": "place text closer to gpus, and make gpus as on ref\n[Area: x 57–65%, y 41–55% of the frame; frame 1949 at 24 fps; covers block \"tag2\", gpu \"aimodel\"; take launch@paper]",
         "image": "refs/image-1795806417531.png",
         "images": [
@@ -7753,8 +8326,8 @@
       {
         "id": "mwzcssfryu5v",
         "n": 22,
-        "start": 80.833,
-        "end": 80.875,
+        "start": 110.75,
+        "end": 110.79,
         "text": "should have trace like on ref\n[Area: x 52–57%, y 41–51% of the frame; frame 1940 at 24 fps; covers server \"server\", gpu \"aimodel\"; take launch@paper]",
         "image": "refs/image-1795806456600.png",
         "images": [
@@ -7769,8 +8342,8 @@
       {
         "id": "mwzctn8qmvnl",
         "n": 23,
-        "start": 82.833,
-        "end": 82.875,
+        "start": 112.75,
+        "end": 112.79,
         "text": "response back should re animate arrow from server to phone in different color and use response in box wth iamge fluing from server to phone screen\n[Area: x 32–43%, y 68–75% of the frame; frame 1988 at 24 fps; covers server \"server\", track \"t-api\", label \"l-http\"; take launch@paper]",
         "at": 1795806499562,
         "done": {
@@ -7781,8 +8354,8 @@
       {
         "id": "mwzcuyzlml8r",
         "n": 24,
-        "start": 62,
-        "end": 62.042,
+        "start": 91.92,
+        "end": 91.96,
         "text": "lets use thios 1 , 2, 3 placeholders as dashed boxes on paper cause untill all 3 filled 2 and 3 take visual attention\n[Area: x 40–76%, y 43–87% of the frame; frame 1488 at 24 fps; covers block \"tag1\", block \"tag2\", block \"tag3\"; take launch@paper]",
         "at": 1795806561441,
         "done": {
@@ -7793,8 +8366,8 @@
       {
         "id": "mwzcvwszu35b",
         "n": 25,
-        "start": 85.458,
-        "end": 85.5,
+        "start": 115.38,
+        "end": 115.42,
         "text": "make better animation with best animation principles\n[Area: x 63–78%, y 36–63% of the frame; frame 2051 at 24 fps; covers postgres \"pg\", block \"tag3\"; take launch@paper]",
         "at": 1795806605267,
         "done": {
@@ -7805,8 +8378,8 @@
       {
         "id": "mwzdfgryc2pu",
         "n": 27,
-        "start": 77.5,
-        "end": 77.542,
+        "start": 107.42,
+        "end": 107.46,
         "text": "Lets use such layout, and make animation of  small image flying to hover on top of server and show verified animation when we narrate it\n[Area: x 2–99%, y 1–98% of the frame; frame 1860 at 24 fps; covers server \"server\", track \"t-api\", pill \"hud-friday\", block \"tag2\", block \"tag3\", gpu \"aimodel\"; take launch@paper]",
         "image": "refs/image-1795807460625.png",
         "images": [
@@ -7822,8 +8395,8 @@
       {
         "id": "mwzdlv8efo3r",
         "n": 28,
-        "start": 109,
-        "end": 109.042,
+        "start": 138.92,
+        "end": 138.96,
         "text": "this should be like on ref\n[Area: x 60–81%, y 60–86% of the frame; frame 2616 at 24 fps; covers postgres \"pg\", bucket \"bucket\", track \"t-pg\", track \"t-s3\", label \"l-pg\", logotile \"lg7a\"; take launch@paper]",
         "image": "refs/image-1795807793819.png",
         "images": [
@@ -7838,8 +8411,8 @@
       {
         "id": "mwzdmcm4z2qn",
         "n": 29,
-        "start": 115.708,
-        "end": 115.75,
+        "start": 145.63,
+        "end": 145.67,
         "text": "fix camera and placing\n[Area: x 46–70%, y 34–68% of the frame; frame 2777 at 24 fps; covers server \"server\", postgres \"pg\", bucket \"bucket\", photocard \"big\", status \"no\"; take launch@paper]",
         "at": 1795807838812,
         "done": {
@@ -7850,8 +8423,8 @@
       {
         "id": "mwzdnh6t4jj2",
         "n": 30,
-        "start": 118.875,
-        "end": 118.917,
+        "start": 148.79,
+        "end": 148.84,
         "text": "we narrate that db build for fast searchable rows of text or nums but we should quickly in right corner show animated search table\n[Area: x 65–95%, y 14–60% of the frame; frame 2853 at 24 fps; covers postgres \"pg\", bucket \"bucket\", pill \"hud-friday\", label \"l-pg\", photocard \"big\"; take launch@paper]",
         "at": 1795807891397,
         "done": {
@@ -7862,8 +8435,8 @@
       {
         "id": "mwzdo72zrkup",
         "n": 31,
-        "start": 126.125,
-        "end": 126.167,
+        "start": 156.05,
+        "end": 156.09,
         "text": "again make more clear that we send url of object fro mserver to DB\n[Area: x 56–77%, y 36–79% of the frame; frame 3027 at 24 fps; covers server \"server\", postgres \"pg\", bucket \"bucket\", track \"t-pg\", track \"t-s3\", label \"l-pg\", token \"url\"; take launch@paper]",
         "at": 1795807924956,
         "done": {
@@ -7874,8 +8447,8 @@
       {
         "id": "mwzdqmjc9wuy",
         "n": 32,
-        "start": 131.792,
-        "end": 131.833,
+        "start": 161.71,
+        "end": 161.75,
         "text": "this checkmark was used for verification representation why we palce it now on top of system components, we better use camera move andanimated  rearangemnt of components to show how clear it is. then on next scene we could place them back how its needed\n[Area: x 50–60%, y 39–52% of the frame; frame 3163 at 24 fps; covers server \"server\", status \"ok-srv\"; take launch@paper]",
         "at": 1795808038296,
         "done": {
@@ -7886,8 +8459,8 @@
       {
         "id": "mwzdrdthj16w",
         "n": 33,
-        "start": 135.458,
-        "end": 135.5,
+        "start": 165.38,
+        "end": 165.42,
         "text": "narration says for 90% of projects... but we show on screen nothing\n[Area: x 38–99%, y 2–97% of the frame; frame 3251 at 24 fps; covers phone \"phone\", server \"server\", postgres \"pg\", bucket \"bucket\", track \"t-pg\", track \"t-s3\", label \"l-pg\", status \"ok-srv\", status \"ok-pg\", status \"ok-s3\", pill \"hud-90\"; take launch@paper]",
         "at": 1795808073653,
         "done": {
@@ -7898,8 +8471,8 @@
       {
         "id": "mwzdv0rr6r6u",
         "n": 34,
-        "start": 139.625,
-        "end": 139.667,
+        "start": 169.55,
+        "end": 169.59,
         "text": "for redit lets show something similar like red / orange (redit brand color) crowd goint to app\n[Area: x 4–41%, y 31–95% of the frame; frame 3351 at 24 fps; covers track \"t-api\", logotile \"lg8\"; take launch@paper]",
         "image": "refs/image-1795808206304.png",
         "images": [
@@ -7910,13 +8483,669 @@
           "at": 1795823484878,
           "reply": "The tag turns to MONDAY MORNING; Reddit's tag floats in and an orange-red stream of dots pours into the phone with the whole system in view, before the camera pulls back to the next picture."
         }
+      },
+      {
+        "id": "mx0h8d73r4e7",
+        "n": 35,
+        "start": 0,
+        "end": 67.34,
+        "text": "increase spacings a bit and make tiles cast shadows\n[Area: x 7–91%, y 6–98% of the frame; frames 0–897 at 24 fps; covers logotile \"logo-0\", logotile \"logo-1\", logotile \"logo-2\", logotile \"logo-3\", logotile \"logo-4\", logotile \"logo-5\", logotile \"logo-6\"; take open@paper]",
+        "at": 1795874371024,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The field is rebuilt: an even gap round every cap, and every cap casts its shadow."
+        }
+      },
+      {
+        "id": "mx0h8x25h5zz",
+        "n": 36,
+        "start": 0,
+        "end": 67.34,
+        "text": "why tiels disaper?\n[Area: x 42–75%, y 51–93% of the frame; frames 0–897 at 24 fps; covers logotile \"logo-3\", logotile \"logo-4\", logotile \"logo-5\", logotile \"logo-6\"; take open@paper]",
+        "at": 1795874396765,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The caps no longer drop out at random. They only sink away together on \"You don't\", when the chart clears."
+        }
+      },
+      {
+        "id": "mx0ha5hbk5bw",
+        "n": 37,
+        "start": 0,
+        "end": 67.34,
+        "text": "some blueish overlay on top and add spacings as its too close\n[Area: x 3–96%, y 59–83% of the frame; frames 0–897 at 24 fps; covers uicard \"login\", logotile \"logo-0\", logotile \"logo-1\", logotile \"logo-2\", logotile \"logo-3\", logotile \"logo-4\", logotile \"logo-5\", logotile \"logo-6\"; take open@paper]",
+        "at": 1795874454336,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The bluish overlay is gone, and the caps have more space between them."
+        }
+      },
+      {
+        "id": "mx0hcc0qvvwp",
+        "n": 38,
+        "start": 0,
+        "end": 67.34,
+        "text": "match ref in terms of layout and slight blur on edges of frame\n[Area: x 0–99%, y 1–99% of the frame; frames 0–897 at 24 fps; covers tiles \"tiles\", logotile \"logo-0\", logotile \"logo-1\", logotile \"logo-2\", logotile \"logo-3\", logotile \"logo-4\", logotile \"logo-5\", logotile \"logo-6\"; take open@paper]",
+        "image": "refs/image-1795874508996.png",
+        "images": [
+          "refs/image-1795874508996.png"
+        ],
+        "at": 1795874556123,
+        "done": {
+          "at": 1795878115019,
+          "reply": "Layout as the reference: the search bar stays over the top of the field while the caps land round it, the rings fill the frame to its edges, and the frame's rim is softly blurred (a new edge blur in the look, on for this video only)."
+        }
+      },
+      {
+        "id": "mx0hdjjy5raq",
+        "n": 39,
+        "start": 0,
+        "end": 67.34,
+        "text": "I dont like narration comparison to scars, lets revise, and this exclamation sighns also lets revise concept\n[Area: x 2–99%, y 23–83% of the frame; frames 0–897 at 24 fps; covers logotile \"logo-0\", logotile \"logo-1\", logotile \"logo-2\", logotile \"logo-3\", logotile \"logo-4\", logotile \"logo-5\", logotile \"logo-6\", status \"scar-0\", status \"scar-1\", status \"scar-2\", status \"scar-3\", status \"scar-4\"; take open@paper]",
+        "at": 1795874612542,
+        "done": {
+          "at": 1795880741639,
+          "reply": "No scars, warning signs or years. As the line plays, each tool in the row lights up in turn and the failure it was built for appears under it: config chaos, works on mine, lost orders, slow pages, 3 a.m. crash, dumb search, blind outage. The narration still says \"scar\"; changing that needs a new take in your voice."
+        }
+      },
+      {
+        "id": "mx0he9l0ov5p",
+        "n": 40,
+        "start": 68,
+        "end": 68.05,
+        "text": "remvoe this diagonal crossing line\n[Area: x 49–57%, y 40–77% of the frame; frame 914 at 24 fps; covers paper \"defs\"; take open@paper]",
+        "at": 1795874646276,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The diagonal line is gone; each term gets its own strike."
+        }
+      },
+      {
+        "id": "mx0hg9o75qt1",
+        "n": 41,
+        "start": 74.71,
+        "end": 74.75,
+        "text": "make people figures match ref, both color and shape\n[Area: x 66–86%, y 43–77% of the frame; frame 1075 at 24 fps; covers phone \"phone\", halo \"viral\"; take open@paper]",
+        "image": "refs/image-1795874711193.png",
+        "images": [
+          "refs/image-1795874711193.png"
+        ],
+        "at": 1795874739703,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The people are thin ink stick figures with round heads, as on the reference."
+        }
+      },
+      {
+        "id": "mx0hh1fu04ei",
+        "n": 42,
+        "start": 75.96,
+        "end": 76,
+        "text": "is it matching ref?\n[Area: x 38–82%, y 16–88% of the frame; frame 1105 at 24 fps; covers phone \"phone\", pill \"hud-users\"; take open@paper]",
+        "image": "refs/image-1795874769771.png",
+        "images": [
+          "refs/image-1795874769771.png"
+        ],
+        "at": 1795874775690,
+        "done": {
+          "at": 1795880525351,
+          "reply": "Now as the reference: five waving dashed paths, teal and ink by turns, each ending in an arrowhead at the crowd's edge, light teal balls with no outline."
+        }
+      },
+      {
+        "id": "mx0hjy0ku0re",
+        "n": 43,
+        "start": 80.17,
+        "end": 80.21,
+        "text": "all  er the video such floating tiles should be placed not parallel to camera but in wrold coordinates liek on ref\n[Area: x 33–50%, y 16–43% of the frame; frame 1206 at 24 fps; covers phone \"phone\", path \"flow-1\", logotile \"lg-redis\"; take open@paper]",
+        "image": "refs/image-1795874908663.png",
+        "images": [
+          "refs/image-1795874908663.png"
+        ],
+        "at": 1795874911220,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The floating tags are turned to the world's grid in an arc (not flat to the camera), their names in the tag's own plane."
+        }
+      },
+      {
+        "id": "mx0hkrivmt27",
+        "n": 44,
+        "start": 93.75,
+        "end": 93.79,
+        "text": "cog should be extruded and lets hace 3 cogs\n[Area: x 46–53%, y 43–52% of the frame; frame 1532 at 24 fps; covers phone \"phone\", server \"server\"; take launch@paper]",
+        "at": 1795874949464,
+        "done": {
+          "at": 1795880525351,
+          "reply": "Three raised cogs on the server's top, meshing, turning when it works."
+        }
+      },
+      {
+        "id": "mx0hlmkr4qwq",
+        "n": 45,
+        "start": 96.17,
+        "end": 96.21,
+        "text": "make this text in same plane as tile , text closer to tile and smaller\n[Area: x 26–38%, y 30–38% of the frame; frame 1590 at 24 fps; covers phone \"phone\", logotile \"lg5-0\"; take launch@paper]",
+        "at": 1795874989707,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The name now sits in the tag's own plane, just under the logo and smaller."
+        }
+      },
+      {
+        "id": "mx0hm8qiv27f",
+        "n": 46,
+        "start": 99.54,
+        "end": 99.59,
+        "text": "like on ref make them slightly rotated above server\n[Area: x 26–74%, y 4–39% of the frame; frame 1671 at 24 fps; covers phone \"phone\", server \"server\", logotile \"lg5-0\", logotile \"lg5-3\"; take launch@paper]",
+        "image": "refs/image-1795875000102.png",
+        "images": [
+          "refs/image-1795875000102.png"
+        ],
+        "at": 1795875018426,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The framework tags stand in an arc, each slightly turned along it, as on the reference."
+        }
+      },
+      {
+        "id": "mx0hop1ylufn",
+        "n": 47,
+        "start": 104.96,
+        "end": 105,
+        "text": "we could zoom out a bit to have more space between items and for tracks betweem system components we should use such arrows\n[Area: x 4–98%, y 5–96% of the frame; frame 1801 at 24 fps; covers phone \"phone\", server \"server\", slot \"slot2\", slot \"slot3\", path \"p-req\", photocard \"req\", label \"l-http\"; take launch@paper]",
+        "image": "refs/image-1795875125450.png",
+        "images": [
+          "refs/image-1795875125450.png"
+        ],
+        "at": 1795875132886,
+        "done": {
+          "at": 1795880525351,
+          "reply": "Zoomed out a little. The server-to-database and server-to-storage links are now thick tracks with chevrons, the storage one with an elbow as on the arrows reference."
+        }
+      },
+      {
+        "id": "mx0hqg7t5v3a",
+        "n": 48,
+        "start": 115.79,
+        "end": 115.84,
+        "text": "make as ref pixel to pixel, and remove smaller stack from component\n[Area: x 80–97%, y 29–67% of the frame; frame 2061 at 24 fps; covers postgres \"pg\", slot \"slot3\"; take launch@paper]",
+        "image": "refs/image-1795875212050.png",
+        "images": [
+          "refs/image-1795875212050.png"
+        ],
+        "at": 1795875214745,
+        "done": {
+          "at": 1795893321667,
+          "reply": "Postgres is now three equal porcelain discs, with a recessed teal ring between the top two and a coral ring between the lower two, as in your picture. The smaller stack beside it is gone everywhere Postgres appears."
+        }
+      },
+      {
+        "id": "mx0hrgxadaq0",
+        "n": 49,
+        "start": 120.84,
+        "end": 120.88,
+        "text": "is it copied? or why tiles stay on top of server?\n[Area: x 42–96%, y 16–54% of the frame; frame 2182 at 24 fps; covers phone \"phone\", server \"server\", postgres \"pg\", track \"t-pg\", block \"v-user\", block \"v-user-db\", block \"v-fx\", block \"v-fx-db\", block \"v-pic\", block \"v-pic-db\"; take launch@paper]",
+        "at": 1795875262318,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The copies are gone: each value flies into Postgres and stays there."
+        }
+      },
+      {
+        "id": "mx0ht7t5814t",
+        "n": 50,
+        "start": 127.21,
+        "end": 127.25,
+        "text": "lets make arrow be corretly places either fully touchig wall of component or have full gap\n[Area: x 58–63%, y 52–61% of the frame; frame 2335 at 24 fps; covers phone \"phone\", server \"server\", track \"t-pg\"; take launch@paper]",
+        "at": 1795875343817,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The database track touches its wall; the storage track ends on a clear gap with its head in view."
+        }
+      },
+      {
+        "id": "mx0hu1n06end",
+        "n": 51,
+        "start": 130.84,
+        "end": 130.88,
+        "text": "why thos cards travel across screen to bottom left when thre is space on top of DB component\n[Area: x 3–85%, y 38–98% of the frame; frame 2422 at 24 fps; covers phone \"phone\", server \"server\", postgres \"pg\", slot \"slot3\", label \"l-pg\", track \"t-pg\", table \"tb-users\"; take launch@paper]",
+        "at": 1795875382476,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The tables now rise into a row over the server and the database, all readable."
+        }
+      },
+      {
+        "id": "mx0hv1dg3aip",
+        "n": 52,
+        "start": 139,
+        "end": 139.05,
+        "text": "still not matching :(\n[Area: x 58–83%, y 60–88% of the frame; frame 2618 at 24 fps; covers phone \"phone\", server \"server\", postgres \"pg\", bucket \"bucket\", glasscube \"bucket-glass\", label \"l-pg\", track \"t-pg\", logotile \"lg7a\", track \"t-s3\"; take launch@paper]",
+        "image": "refs/image-1795875426091.png",
+        "images": [
+          "refs/image-1795875426091.png"
+        ],
+        "at": 1795875428789,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The pail now holds its sheet (raw, photo.jpg, photo_url) from the start, beside the frosted cube."
+        }
+      },
+      {
+        "id": "mx0i44l4hehz",
+        "n": 53,
+        "start": 112.29,
+        "end": 112.34,
+        "text": "lets make like on ref, rounder cornets only in 1 plane, and on server horizontal edges not rounder, on aigiven its rotated vertical edges not rounded\n[Area: x 36–88%, y 7–68% of the frame; frame 1977 at 24 fps; covers phone \"phone\", server \"server\", gpu \"aimodel\", slot \"slot2\", slot \"slot3\", path \"p-req\", photocard \"req\", label \"l-inf\"; take launch@paper]",
+        "image": "refs/image-1795875802699.png",
+        "images": [
+          "refs/image-1795875802699.png"
+        ],
+        "at": 1795875852856,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The server is rounded only in plan, with sharp top and bottom edges. The AI slabs are rounded only in their face's plane."
+        }
+      },
+      {
+        "id": "mx0i5it8ethx",
+        "n": 54,
+        "start": 104.38,
+        "end": 104.42,
+        "text": "image shoulde be animated from screen image and fly in parabolic / circular path on top of server while rotating as well to be placed in pralel to flor\n[Area: x 20–27%, y 58–74% of the frame; frame 1787 at 24 fps; covers phone \"phone\", path \"p-req\", photocard \"req\"; take launch@paper]",
+        "at": 1795875917948,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The photo now leaves the phone's screen upright, flies on an arc and turns flat as it lands over the server."
+        }
+      },
+      {
+        "id": "mx0i6c6lkfww",
+        "n": 55,
+        "start": 145.8,
+        "end": 145.84,
+        "text": "fix glowing\n[Area: x 62–100%, y 13–50% of the frame; frame 2781 at 24 fps; covers phone \"phone\", postgres \"pg\", track \"t-pg\", photocard \"big\", table \"rows\"; take launch@paper]",
+        "at": 1795875956013,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The clipped glows are gone: the card and the discs turn coral, with no halo."
+        }
+      },
+      {
+        "id": "mx0i6nzuldoh",
+        "n": 56,
+        "start": 155.17,
+        "end": 155.21,
+        "text": "refine, it looks agly\n[Area: x 69–86%, y 63–87% of the frame; frame 3006 at 24 fps; covers postgres \"pg\", glasscube \"bucket-glass\", label \"l-pg\", track \"t-pg\", pill \"url\"; take launch@paper]",
+        "at": 1795875971322,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The URL chip now rises above the pail, never inside it, and is three times smaller."
+        }
+      },
+      {
+        "id": "mx0i8ct6gftb",
+        "n": 57,
+        "start": 156.09,
+        "end": 156.13,
+        "text": "again pil flying animation is bad(also make pill smaller, viewr woucl be able to read it even 3x smaller)\n\nand table paper goes across screen when therew is pace on top of db\n[Area: x 31–87%, y 28–97% of the frame; frame 3028 at 24 fps; covers phone \"phone\", server \"server\", postgres \"pg\", bucket \"bucket\", glasscube \"bucket-glass\", label \"l-pg\", track \"t-pg\", track \"t-s3\", pill \"url\", table \"tb-new\"; take launch@paper]",
+        "at": 1795876050138,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The pill is three times smaller and starts above the pail. The new photos table rises over the database."
+        }
+      },
+      {
+        "id": "mx0i90i80zco",
+        "n": 58,
+        "start": 156.09,
+        "end": 156.13,
+        "text": "text should be only on intro of component for few seconds then disapera to clean view\n[Area: x 72–92%, y 77–98% of the frame; frame 3028 at 24 fps; covers bucket \"bucket\", glasscube \"bucket-glass\"; take launch@paper]",
+        "at": 1795876080848,
+        "done": {
+          "at": 1795880525351,
+          "reply": "Names show when a piece arrives, then rub out after a few seconds."
+        }
+      },
+      {
+        "id": "mx0i9rlqfuvp",
+        "n": 59,
+        "start": 165.25,
+        "end": 165.3,
+        "text": "bad visualization of narration, refine and do some other concpet of 90% projects\n[Area: x 46–80%, y 65–99% of the frame; frame 3248 at 24 fps; covers phone \"phone\", bucket \"bucket\", glasscube \"bucket-glass\", track \"t-s32\", block \"prj-0\", block \"prj-1\", block \"prj-2\", block \"prj-3\", block \"prj-4\"; take launch@paper]",
+        "at": 1795876115966,
+        "done": {
+          "at": 1795880525351,
+          "reply": "New idea: ten side projects, each the same small system (server, database, bucket) on its own card. Nine light teal one after another; the tenth stays plain with an arrow running on."
+        }
+      },
+      {
+        "id": "mx0ibvg9f1fp",
+        "n": 60,
+        "start": 170.25,
+        "end": 170.3,
+        "text": "lets show people figures funneling in curved way from reddit\n[Area: x 10–27%, y 20–73% of the frame; frame 3368 at 24 fps; covers phone \"phone\", logotile \"lg8\"; take launch@paper]",
+        "at": 1795876214265,
+        "done": {
+          "at": 1795880525351,
+          "reply": "People figures now walk from the Reddit note to the phone in a curved funnel."
+        }
+      },
+      {
+        "id": "mx0ido0r2pqi",
+        "n": 61,
+        "start": 169.3,
+        "end": 169.34,
+        "text": "and lets use it as stick paper not framework logo component\n[Area: x 15–27%, y 16–38% of the frame; frame 3345 at 24 fps; covers phone \"phone\", logotile \"lg8\"; take launch@paper]",
+        "image": "refs/image-1795876288059.png",
+        "images": [
+          "refs/image-1795876288059.png"
+        ],
+        "at": 1795876297947,
+        "done": {
+          "at": 1795880525351,
+          "reply": "Reddit is now a cream sticky note lying on the paper, with the logo, 12k and a coral up-arrow."
+        }
+      },
+      {
+        "id": "mx0ifra10jb6",
+        "n": 62,
+        "start": 171,
+        "end": 171.05,
+        "text": "ive made a comment on camera move but u ignored it, why we move somewhere with camrea when components we need are on screen\n\ngenerally in this video we should not move with camera anywhere far, mostly we fade in/out needed components on screen and  zoom or rottate camera but nothing else\\\n[Area: x 40–96%, y 13–92% of the frame; frame 3386 at 24 fps; covers pill \"hud-monday\"; take launch@paper]",
+        "at": 1795876395481,
+        "done": {
+          "at": 1795880525351,
+          "reply": "The launch keeps one frame from the phone to the end, with only small zooms. At the end it no longer travels anywhere."
+        }
+      },
+      {
+        "id": "mx0j3csfja21",
+        "n": 63,
+        "start": 0,
+        "end": 67.34,
+        "text": "i dont like color of button when its pressed\n[Area: x 43–57%, y 46–57% of the frame; frames 0–897 at 24 fps; covers uicard \"login\"; take open@paper]",
+        "at": 1795877496447,
+        "done": {
+          "at": 1795880525351,
+          "reply": "Pressed, the button sinks and darkens a shade of teal, with no glow."
+        }
+      },
+      {
+        "id": "mx0j4lywixo8",
+        "n": 64,
+        "start": 0,
+        "end": 67.34,
+        "text": "now camera zoomed in too close so elements that highlighted outside of screen partially\n[Area: x 3–99%, y 0–98% of the frame; frames 0–897 at 24 fps; covers tiles \"tiles\", logotile \"logo-0\", logotile \"logo-1\", logotile \"logo-2\", logotile \"logo-4\", logotile \"logo-6\"; take open@paper]",
+        "at": 1795877555000,
+        "done": {
+          "at": 1795878115019,
+          "reply": "No more zooming in on the field: the camera stays wide while the seven tools light up and only moves in a little for the login card, with all seven caps still in frame. A new check now flags anything in focus or animating that the frame cuts, even while it moves."
+        }
+      },
+      {
+        "id": "mx0j8wr9yuzv",
+        "n": 65,
+        "start": 0,
+        "end": 67.34,
+        "text": "no spacings still and what this numbers are?\n[Area: x 2–99%, y 45–88% of the frame; frames 0–897 at 24 fps; covers logotile \"logo-0\", logotile \"logo-1\", logotile \"logo-2\", logotile \"logo-3\", logotile \"logo-4\", logotile \"logo-5\", logotile \"logo-6\", label \"scar-0\", label \"scar-1\", label \"scar-2\", label \"scar-3\", label \"scar-4\"; take open@paper]",
+        "at": 1795877755605,
+        "done": {
+          "at": 1795878115019,
+          "reply": "The numbers (outage years) are gone, and the row now has a clear gap between caps with the camera pulled back to show all seven. What replaces the scars line still needs your call: see the chat."
+        }
+      },
+      {
+        "id": "mx0n3e3ft2pc",
+        "n": 66,
+        "start": 104.17,
+        "end": 104.21,
+        "text": "fix cogs\n[Area: x 41–52%, y 41–56% of the frame; frame 1782 at 24 fps; covers phone \"phone\", server \"server\"; take launch@paper]",
+        "at": 1795884216604,
+        "done": {
+          "at": 1795893322999,
+          "reply": "The server's three cogs are now solid porcelain gears whose teeth fit between each other. A check through two full turns found no overlap as they spin."
+        }
+      },
+      {
+        "id": "mx0n5gsbs4b0",
+        "n": 67,
+        "start": 104.17,
+        "end": 104.21,
+        "text": "is it what i asked about image animated from image on hone screen\n[Area: x 6–36%, y 33–75% of the frame; frame 1782 at 24 fps; covers phone \"phone\", path \"p-req\", photocard \"req\"; take launch@paper]",
+        "at": 1795884313403,
+        "done": {
+          "at": 1795894914035,
+          "reply": "The photo now rises straight out of the selfie on the phone's screen, starting exactly over it, at its size and in the screen's plane."
+        }
+      },
+      {
+        "id": "mx0n91eb0ufe",
+        "n": 68,
+        "start": 111.92,
+        "end": 111.96,
+        "text": "remove this edge line from component\n[Area: x 42–44%, y 60–70% of the frame; frame 1968 at 24 fps; covers phone \"phone\", server \"server\"; take launch@paper]",
+        "at": 1795884480083,
+        "done": {
+          "at": 1795893324444,
+          "reply": "The vertical ink line on the server's front corner is gone. The corner is now just softly rounded, with lines only on its top and bottom edges, in every scene the server appears."
+        }
+      },
+      {
+        "id": "mx0ndsjutug9",
+        "n": 69,
+        "start": 0,
+        "end": 67.34,
+        "text": "arrows shoudl apear only with login card\n[Area: x 31–67%, y 24–83% of the frame; frames 0–897 at 24 fps; covers tiles \"tiles\"; take open@paper]",
+        "at": 1795884701898,
+        "done": {
+          "at": 1795895731964,
+          "reply": "The arrows no longer draw at 6 s or dip at 15–18 s. They only run in to the card's sides as the LOGIN PAGE card enters (21.2 s), and leave as before when it is pressed."
+        }
+      },
+      {
+        "id": "mx0ndyn9ljt3",
+        "n": 70,
+        "start": 0,
+        "end": 67.34,
+        "text": "whirte logo\n[Area: x 17–22%, y 43–51% of the frame; frames 0–897 at 24 fps; covers tiles \"tiles\", logotile \"logo-1\"; take open@paper]",
+        "at": 1795884709798,
+        "done": {
+          "at": 1795896164172,
+          "reply": "Docker's whale already prints as a clean white mark on its blue cap (in ink before it's named), so I left it as it is. The fix for this pair went into Kubernetes, which was printing inside out: a white plate with a blue wheel. It's now a white wheel on blue, and Spring Boot and Prometheus are fixed the same way. Reopen this if you meant something else for Docker, such as the logo in its own blue o"
+        }
+      },
+      {
+        "id": "mx0ne3d4m9tt",
+        "n": 71,
+        "start": 0,
+        "end": 67.34,
+        "text": "white logo\n[Area: x 72–80%, y 28–36% of the frame; frames 0–897 at 24 fps; covers tiles \"tiles\", logotile \"logo-4\"; take open@paper]",
+        "at": 1795884715912,
+        "done": {
+          "at": 1795896161974,
+          "reply": "Kubernetes now lights as a clean white wheel on its blue cap: the pale heptagon plate with the wheel showing through in blue is gone. The plate fades and the wheel grows into place as the cap turns blue. Spring Boot and Prometheus got the same fix, as did the Kubernetes, Prometheus, FastAPI and Reddit tags in later scenes."
+        }
+      },
+      {
+        "id": "mx0nhviqifcl",
+        "n": 72,
+        "start": 5.125,
+        "end": 5.208,
+        "text": "Aniamte it in the way that each teil arives independently with sliding from outside of screen not apearing in 1 frame in rows by 5\n[Area: x 0–100%, y 0–100% of the frame; frames 123–124 at 24 fps; covers search \"search\"; take open@paper]",
+        "at": 1795884892370,
+        "done": {
+          "at": 1795895730578,
+          "reply": "Each cap now slides in on its own from outside the frame, straight in to its place. They come in a wave clockwise from twelve o'clock, inner rings slightly first, each turned a little and settling, so the field fills from 4.6 to 7 s and nothing pops. The seven named caps slide in with them."
+        }
+      },
+      {
+        "id": "mx0nj9va7wc2",
+        "n": 73,
+        "start": 18.292,
+        "end": 19.042,
+        "text": "do wave like anmation in clock wise circle(footbal feild wave analogy)\n[Area: x 0–100%, y 0–100% of the frame; frames 439–456 at 24 fps; covers logotile \"logo-0\", logotile \"logo-1\", logotile \"logo-2\", logotile \"logo-3\", logotile \"logo-4\", logotile \"logo-5\", logotile \"logo-6\"; take open@paper]",
+        "at": 1795884957622,
+        "done": {
+          "at": 1795895733373,
+          "reply": "A stadium wave on \"all of them\" (18.25–19.85 s) replaces the sectors' push-out. A crest runs once round the ring clockwise from twelve o'clock, and every cap, the seven brand caps included, rises and drops as it passes."
+        }
+      },
+      {
+        "id": "mx0nkcfqjwmm",
+        "n": 74,
+        "start": 0,
+        "end": 67.34,
+        "text": "revise narration with scars and lets find better way to aproach this scene I dont like this\n[Area: x 3–90%, y 48–72% of the frame; frames 0–897 at 24 fps; covers logotile \"logo-0\", logotile \"logo-1\", logotile \"logo-2\", logotile \"logo-3\", logotile \"logo-4\", logotile \"logo-5\", logotile \"logo-6\", label \"scar-0\", label \"scar-1\", label \"scar-2\", label \"scar-3\", label \"scar-4\"; take open@paper]",
+        "at": 1795885007606,
+        "done": {
+          "at": 1795904859997,
+          "reply": "New line in place of \"scar\": \"Each one exists because something broke: a database too slow, code that ran on only one laptop, a server that died at three a.m.\" Restaged as one app told large: laptop → server → PostgreSQL. Each failure breaks its piece, and Redis, Docker and Kubernetes drop in as tags over the one they answer. The scar labels are gone. The line still needs voicing in VoiceStudio; u"
+        }
+      },
+      {
+        "id": "mx0nlid25wnh",
+        "n": 75,
+        "start": 73.59,
+        "end": 73.63,
+        "text": "stay too long on screen when we already passed few seconds after narration of definitions\n[Area: x 7–35%, y 45–81% of the frame; frame 1048 at 24 fps; covers paper \"defs\", phone \"phone\"; take open@paper]",
+        "at": 1795885061942,
+        "done": {
+          "at": 1795896670382,
+          "reply": "The DEFINITIONS sheet is struck through on \"definitions\" and then slides off to the left, shrinking away as the phone grows in. It's gone by 3.8 s, about a second after the word, where before it sat at the edge until 10.3 s."
+        }
+      },
+      {
+        "id": "mx0nmw8n8w59",
+        "n": 76,
+        "start": 75.96,
+        "end": 76,
+        "text": "place 10 users in the middel of circle and then animate growing, no need to have on left 10 users and then \"million\" on the right\n[Area: x 41–58%, y 36–72% of the frame; frame 1105 at 24 fps; covers phone \"phone\", crowd \"ten-a\", crowd \"ten-b\", path \"flow-0\", path \"flow-1\"; take open@paper]",
+        "at": 1795885126584,
+        "done": {
+          "at": 1795896671811,
+          "reply": "One crowd now. On \"ten users\" the camera follows the viral pulse out to the crowd's place, and ten figures grow up one by one in its middle, close up. On \"one million\" the crowd grows outward from them as a wave until the oval is full, while the camera pulls back to the phone. The two groups of five on the left are gone."
+        }
+      },
+      {
+        "id": "mx0noz6r9wxq",
+        "n": 77,
+        "start": 79.88,
+        "end": 79.92,
+        "text": "i dont like why redis apear from right side when closer is from top, and also placing it near crowd does not make any visual explanation sense, lets revise this scene as well\n[Area: x 75–98%, y 10–35% of the frame; frame 1199 at 24 fps; covers pill \"hud-users\"; take open@paper]",
+        "at": 1795885223715,
+        "done": {
+          "at": 1795902948431,
+          "reply": "Restaged as staging B. On \"about to die\" the phone turns red, the traffic to the crowd jams and the camera eases in on the phone. On \"unlock\" the Redis logo tag drops in from the top of the frame and docks at the phone's side, nowhere near the crowd. On \"save it\" the red drains and the traffic flows again, lit teal. The tag leaves on \"Let's launch\", and friday-night opens on the new framing."
+        }
+      },
+      {
+        "id": "mx0nqdne8oys",
+        "n": 78,
+        "start": 82.8,
+        "end": 82.84,
+        "text": "why we change the sceen content if we could just add buttons and progress bar on existing screen, and we shpudl keep always huma photo not nature\n[Area: x 8–22%, y 25–76% of the frame; frame 1269 at 24 fps; covers phone \"phone\"; take open@paper]",
+        "at": 1795885289114,
+        "done": {
+          "at": 1795893664725,
+          "reply": "The screen no longer changes: on \"Let's launch\" a teal Generate button and a progress bar ease onto the same screen under the selfie and its chips. The beach photo is gone everywhere: the phone, the request card and the photo cards in later scenes all show people."
+        }
+      },
+      {
+        "id": "mx0nsow6ytpe",
+        "n": 79,
+        "start": 87.25,
+        "end": 87.3,
+        "text": "lets palce phone in the middle of frame , and show on the screen animation of sharing link to app in friends chat, without figures of people\n[Area: x 4–63%, y 15–93% of the frame; frame 1376 at 24 fps; covers phone \"phone\", crowd \"friends\", halo \"share\"; take launch@paper]",
+        "at": 1795885396998,
+        "done": {
+          "at": 1795894161781,
+          "reply": "The figures and the share pulse are gone. The camera eases in until the phone stands large in the middle of the frame. A group chat, \"the crew\", slides over the app. vibelens.app is typed in, sent with a tap, and lands as a link card. Ten friends' replies then arrive by name as a wave. On \"To make this work\" the chat slides away and the camera returns for the 1, 2, 3 places."
+        }
+      },
+      {
+        "id": "mx0nu7sghgc4",
+        "n": 80,
+        "start": 104.13,
+        "end": 104.17,
+        "text": "why photo could not just pop up from screen and fly with proper rotation to server\n[Area: x 6–19%, y 45–69% of the frame; frame 1781 at 24 fps; covers phone \"phone\", track \"p-req\", photocard \"req\"; take launch@paper]",
+        "at": 1795885468144,
+        "done": {
+          "at": 1795894915548,
+          "reply": "On \"request\" the photo flies off the screen on one smooth arc to the server, tilting steadily from upright to flat as it shrinks, and settles over it."
+        }
+      },
+      {
+        "id": "mx0nw2fxg7ef",
+        "n": 81,
+        "start": 105.34,
+        "end": 105.38,
+        "text": "we have request token component for such needs\n[Area: x 22–36%, y 59–83% of the frame; frame 1810 at 24 fps; covers phone \"phone\", server \"server\", track \"p-req\", label \"l-http\"; take launch@paper]",
+        "image": "refs/image-1795885532690.png",
+        "images": [
+          "refs/image-1795885532690.png"
+        ],
+        "at": 1795885554526,
+        "done": {
+          "at": 1795894916980,
+          "reply": "The \"HTTP request\" label is gone; the teal request token (printed \"request\") rides the track from phone to server as the photo flies. On the way back a soft-ink \"response\" token rides it home."
+        }
+      },
+      {
+        "id": "mx0nwrh7993f",
+        "n": 82,
+        "start": 105,
+        "end": 105.04,
+        "text": "and picture shoud jsut fly directly to server without m shape animation to request path\n[Area: x 27–35%, y 57–71% of the frame; frame 1802 at 24 fps; covers phone \"phone\", track \"p-req\", photocard \"req\", label \"l-http\"; take launch@paper]",
+        "at": 1795885586971,
+        "done": {
+          "at": 1795894918178,
+          "reply": "No more M-shaped dip to the track: the photo flies straight to the server, and the result flies straight back into the screen the same way."
+        }
+      },
+      {
+        "id": "mx0nxjad2rht",
+        "n": 83,
+        "start": 111.46,
+        "end": 111.5,
+        "text": "lets use green nvidia like colors\n[Area: x 75–81%, y 28–41% of the frame; frame 1957 at 24 fps; covers gpu \"aimodel\"; take launch@paper]",
+        "at": 1795885623013,
+        "done": {
+          "at": 1795893325953,
+          "reply": "The GPU chips are now NVIDIA green: soft green at rest, NVIDIA's full #76B900 glowing when they work, coral when overloaded. The green is now a named palette colour meaning NVIDIA."
+        }
+      },
+      {
+        "id": "mx0nyifbwldn",
+        "n": 84,
+        "start": 111.71,
+        "end": 111.75,
+        "text": "no need for text near arrow\n[Area: x 57–67%, y 46–59% of the frame; frame 1963 at 24 fps; covers phone \"phone\", server \"server\", gpu \"aimodel\", track \"p-ai\", label \"l-inf\"; take launch@paper]",
+        "at": 1795885668551,
+        "done": {
+          "at": 1795895064642,
+          "reply": "Removed the \"inference\" label by the server-to-AI arrow, with its clips. The arrow now runs straight from the server's side and ends on the first AI slab's front side instead of stopping short."
+        }
+      },
+      {
+        "id": "mx0nyr3fxn8t",
+        "n": 85,
+        "start": 111.71,
+        "end": 111.75,
+        "text": "remove this text\n[Area: x 76–86%, y 37–49% of the frame; frame 1963 at 24 fps; covers gpu \"aimodel\", slot \"slot2\"; take launch@paper]",
+        "at": 1795885679787,
+        "done": {
+          "at": 1795895065860,
+          "reply": "Removed the \"AI model\" name at the GPU slabs, with its clips (including a one-frame flicker it had on the way out). The scene's plan now says no words go there."
+        }
       }
     ],
-    "lastNote": 34
+    "lastNote": 85
   },
   "review": {
     "findings": [],
-    "revision": 0
+    "revision": 16
   },
   "assetFolders": [
     "Generated"

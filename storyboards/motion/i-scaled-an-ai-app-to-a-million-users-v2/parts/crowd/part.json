@@ -1,6 +1,6 @@
 {
  "$name": "crowd",
- "about": "A crowd: little ink figures on the paper in an oval (rx, rz mm), kind people (dark ink) or bots (coral, an antenna each), n at most. count shows them from the middle out, walk bobs them along, scatter spreads them.",
+ "about": "A crowd: little ink figures on the paper in an oval (rx, rz mm), kind people (dark ink) or bots (coral, an antenna each), n at most. count shows them from the middle out (first: a few stand in the middle before it, brought in by few), walk bobs them along, scatter spreads them.",
  "size": [760,520],
  "params": {
   "kind": {"kind":"choice","default":"people","about":"people | bots | dots"},
@@ -10,13 +10,28 @@
   "rz": {"kind":"number","default":0,"about":"oval half-depth mm"},
   "seed": {"kind":"number","default":5,"about":"where they stand"},
   "scale": {"kind":"number","default":1,"about":"their size"},
-  "color": {"kind":"text","default":"","about":"their colour"}
+  "color": {"kind":"text","default":"","about":"their colour"},
+  "first": {
+   "kind": "number",
+   "default": 0,
+   "about": "how many stand in the middle before the crowd grows (the first users); few brings them in"
+  },
+  "soft": {
+   "kind": "number",
+   "default": 0,
+   "about": "the wave's edge, in parts of the radius: each figure grows in as count passes it (0: appears whole)"
+  }
  },
  "channels": {
   "count": {"kind":"number","default":1,"about":"how many show, 0 → 1"},
   "walk": {"kind":"number","default":0,"about":"walking (loops)"},
   "scatter": {"kind":"number","default":0,"about":"spread out, 0 → 1"},
-  "stream": {"kind":"number","default":0,"about":"dots flow to their target (loops)"}
+  "stream": {"kind":"number","default":0,"about":"dots flow to their target (loops)"},
+  "few": {
+   "kind": "number",
+   "default": 1,
+   "about": "the first ones (p.first) arrive in the middle one after another, each growing up from the paper, 0 → 1"
+  }
  },
  "poses": {
   "people": {"about":"a crowd of users","params":{"kind":"people"}},

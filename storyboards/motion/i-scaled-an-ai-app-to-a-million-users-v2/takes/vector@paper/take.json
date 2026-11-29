@@ -10,9 +10,9 @@
   {"params":{"kind":"people","n":18,"rx":155,"rz":155,"seed":83,"scale":2.4,"color":"#c99536"},"id":"crowd2","type":"crowd","about":"More users: amber figures.","rel":{"bleed":true},"at":{"x":23852.2,"y":0,"z":-23413.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"50K Users","px":15,"face":"code","align":"center"},"id":"l-users","type":"label","about":"\"50K Users\"","at":{"x":23966.9,"y":0,"z":-23631.3,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"50K USERS","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-50k","type":"pill","about":"The status tag \"50K USERS\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"photo":"vibelens-home-photo","w":70,"d":54},"id":"stack0","type":"photocard","about":"Stylized images in the gallery: a stack of photo cards.","at":{"x":23811.4,"y":0,"z":-24034.3,"a":0,"rot":-0.18,"rx":0,"rz":0,"sc":1}},
+  {"params":{"photo":"vibelens-selfie","w":70,"d":54},"id":"stack0","type":"photocard","about":"Stylized images in the gallery: a stack of photo cards.","at":{"x":23811.4,"y":0,"z":-24034.3,"a":0,"rot":-0.18,"rx":0,"rz":0,"sc":1}},
   {"params":{"photo":"vibelens-portrait","w":70,"d":54},"id":"stack1","type":"photocard","about":"Stylized images in the gallery: a stack of photo cards.","at":{"x":23811.4,"y":5,"z":-24034.3,"a":0,"rot":-0.06,"rx":0,"rz":0,"sc":1}},
-  {"params":{"photo":"vibelens-home-photo","w":70,"d":54},"id":"stack2","type":"photocard","about":"Stylized images in the gallery: a stack of photo cards.","at":{"x":23811.4,"y":10,"z":-24034.3,"a":0,"rot":0.06,"rx":0,"rz":0,"sc":1}},
+  {"params":{"photo":"vibelens-selfie","w":70,"d":54},"id":"stack2","type":"photocard","about":"Stylized images in the gallery: a stack of photo cards.","at":{"x":23811.4,"y":10,"z":-24034.3,"a":0,"rot":0.06,"rx":0,"rz":0,"sc":1}},
   {"params":{"photo":"vibelens-portrait","w":70,"d":54},"id":"stack3","type":"photocard","about":"Stylized images in the gallery: a stack of photo cards.","at":{"x":23811.4,"y":15,"z":-24034.3,"a":0,"rot":0.18,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"2M images","px":13,"face":"code","align":"center"},"id":"l-2m","type":"label","about":"\"2M images\"","at":{"x":23872.6,"y":0,"z":-23973.1,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"query":"moody rainy anime city","px":17},"id":"bar","type":"search","about":"The search bar: \"moody rainy anime city\".","at":{"x":23609.7,"y":0,"z":-23656.2,"a":0,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
@@ -75,7 +75,7 @@
   {"params":{"text":"VibeLens Phone","px":13,"face":"code","align":"center"},"id":"l-ph4","type":"label","about":"\"VibeLens Phone\"","at":{"x":28894.8,"y":0,"z":-28496.8,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
   {"params":{"w":190,"h":10,"d":80,"r":10},"id":"frame","type":"block","about":"A porcelain frame holding the matching photos.","at":{"x":28958,"y":0,"z":-28773,"a":0,"rot":-0.6353981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"photo":"vibelens-portrait","w":50,"d":64},"id":"res0","type":"photocard","about":"A matching photo: rainy, neon.","at":{"x":28953.1,"y":10,"z":-28714.3,"a":0,"rot":-0.6353981633974483,"rx":0,"rz":0,"sc":1}},
-  {"params":{"photo":"vibelens-home-photo","w":50,"d":64},"id":"res1","type":"photocard","about":"A matching photo: rainy, neon.","at":{"x":28958,"y":10,"z":-28773,"a":0,"rot":-0.6353981633974483,"rx":0,"rz":0,"sc":1}},
+  {"params":{"photo":"vibelens-selfie","w":50,"d":64},"id":"res1","type":"photocard","about":"A matching photo: rainy, neon.","at":{"x":28958,"y":10,"z":-28773,"a":0,"rot":-0.6353981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"photo":"vibelens-portrait","w":50,"d":64},"id":"res2","type":"photocard","about":"A matching photo: rainy, neon.","at":{"x":28962.9,"y":10,"z":-28831.8,"a":0,"rot":-0.6353981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[0,0],[49,-58.9]],"color":"#6f948f","w":22},"id":"t1","type":"track","about":"A teal floor track from srv4 to v4.","rel":{"role":"link","from":"srv4","to":"v4"},"at":{"x":28779.2,"y":0,"z":-28851.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"text":"Top-K IDs","px":13,"face":"code","align":"center"},"id":"l-ids","type":"label","about":"\"Top-K IDs\"","at":{"x":28741.4,"y":0,"z":-28992.5,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
@@ -87,7 +87,14 @@
   {"params":{"kind":"bead","color":"#6f948f","size":10},"id":"b3","type":"token","about":"A request, a small ball.","at":{"x":29127.3,"y":0,"z":-28900.7,"a":0,"rot":0,"rx":0,"rz":0,"sc":0.001}},
   {"params":{"text":"50K USERS · TOP-K MATCH","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-match","type":"pill","about":"The status tag \"50K USERS · TOP-K MATCH\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"zero-results","at":0,"file":"clips/01-zero-results.jsonl"},
+   {"scene":"meaning-map","at":35.505,"file":"clips/02-meaning-map.jsonl"},
+   {"scene":"nearest","at":69.948,"file":"clips/03-nearest.jsonl"},
+   {"scene":"beside-postgres","at":99.7,"file":"clips/04-beside-postgres.jsonl"}
+  ]
+ },
  "span": ["zero-results","meaning-map","nearest","beside-postgres"],
  "allow": [
   {"key":"hidden|stack0|stack3","why":"a pile of photo cards: they lie on one another by design, the top one whole"},

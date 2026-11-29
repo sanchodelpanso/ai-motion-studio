@@ -72,6 +72,7 @@ function build(p) {
     if (r <= 1) spots.push({ x, z, r, ry: (rnd() - .5) * 2.4 + Math.PI / 4, s: (.88 + rnd() * .24) * sc, pose: Math.floor(rnd() * 3), ph: rnd() * Math.PI * 2 });
   }
   spots.sort((a, b) => a.r - b.r);
+  spots.forEach((s, i) => { s.i = i; });
   for (let pose = 0; pose < 3; pose++) {
     const mine = spots.filter(s => s.pose === pose), im = new THREE.InstancedMesh(shared(`fig${pose}${bot ? 'b2' : 'p2'}`, () => bot ? botGeo(pose) : figureGeo(pose)), m, Math.max(1, mine.length));
     // people are ink, drawn flat; bots are clay, shaded (no ink: at crowd size its lines clog them)
@@ -84,14 +85,24 @@ function build(p) {
 }
 function update(o, p, ch) {
   if (p.kind === 'dots') return updateDots(o, p, ch);
-  const k = o.userData.k, cnt = clamp01(ch.count ?? 1), walk = ch.walk ?? 0, sc = clamp01(ch.scatter ?? 0), key = `${cnt.toFixed(3)}|${walk.toFixed(3)}|${sc.toFixed(3)}`;
+  // p.first: that many stand in the middle before the crowd grows (the first users), arriving one after another on
+  // few (0 → 1), each growing up from the paper; p.soft (in parts of the radius): the wave's edge, where each figure
+  // grows in as count passes it instead of appearing whole
+  const first = Math.max(0, Math.round(Number(p.first) || 0)), few = clamp01(ch.few ?? 1), soft = Math.max(0, Number(p.soft) || 0);
+  const k = o.userData.k, cnt = clamp01(ch.count ?? 1), walk = ch.walk ?? 0, sc = clamp01(ch.scatter ?? 0), key = `${cnt.toFixed(3)}|${walk.toFixed(3)}|${sc.toFixed(3)}|${few.toFixed(3)}`;
   if (key === k.last) return; k.last = key;
+  const back = u => { const v = u - 1; return 1 + 2.2 * v * v * v + 1.2 * v * v; };
   for (const { im, mine } of k.meshes) {
     let shown = 0;
     mine.forEach((s, i) => {
-      const rank = s.r; if (rank > cnt * 1.0001 && cnt < 1) { return; }
+      let g;
+      if (soft > 0) g = cnt >= 1 ? 1 : clamp01((cnt * (1 + soft) - s.r) / soft);
+      else g = s.r > cnt * 1.0001 && cnt < 1 ? 0 : 1;
+      if (s.i < first) g = Math.max(g, clamp01((few - s.i / first * .7) / .3));
+      if (g <= 0) return;
+      const grow = g >= 1 ? 1 : Math.max(.001, back(g));
       const bob = walk ? Math.abs(Math.sin(walk * Math.PI * 2 + s.ph)) * 1.4 : 0, spread = 1 + sc * .6;
-      k.Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), s.ry); const sway = walk ? Math.sin(walk * Math.PI * 2 * .5 + s.ph) * 3 : 0; k.V.set(s.x * spread + Math.sin(s.ry) * sway, bob, s.z * spread + Math.cos(s.ry) * sway); k.S.setScalar(s.s);
+      k.Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), s.ry); const sway = walk ? Math.sin(walk * Math.PI * 2 * .5 + s.ph) * 3 : 0; k.V.set(s.x * spread + Math.sin(s.ry) * sway, bob * grow, s.z * spread + Math.cos(s.ry) * sway); k.S.setScalar(s.s * grow);
       im.setMatrixAt(shown++, k.M.compose(k.V, k.Q, k.S));
     });
     im.count = shown; im.instanceMatrix.needsUpdate = true; im.visible = shown > 0;

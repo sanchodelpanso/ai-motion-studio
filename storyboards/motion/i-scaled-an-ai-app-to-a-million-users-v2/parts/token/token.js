@@ -1,4 +1,5 @@
-// Traffic tokens (sheet 01): what moves along the floor. p.kind request: a flat teal tile printed "request" (p.text);
+// Traffic tokens (sheet 01): what moves along the floor. p.kind request: a flat teal tile printed "request" (p.text;
+// p.color and p.ink its colour and its type, by palette name: a response is inkSoft printed in paper);
 // bot: a coral cube printed "bot" on its front; bead: a small ball (p.color, teal by default). glow (0 → 1) lights it;
 // blocked (0 → 1) turns a request coral; pop (0 → 1) a bounce as it arrives.
 function build(p) {
@@ -13,9 +14,11 @@ function build(p) {
     const r = Number(p.size) || 8; k.m = mat(String(p.color || P.teal), { own: true }); k.base = new THREE.Color(String(p.color || P.teal));
     const b = ball(r, k.m); b.position.y = r; body.add(b);
   } else {
-    const w = Number(p.w) || 66, d = Number(p.d) || 40, t = 7; k.m = mat(String(p.color || P.teal), { own: true }); k.base = new THREE.Color(String(p.color || P.teal));
+    // colour and ink by the palette name (P.<name>), or as given: a response is soft ink, printed in paper
+    const pal = v => v ? String(P[v] ?? v) : "", col = pal(p.color) || P.teal, ink = pal(p.ink) || "#22332f";
+    const w = Number(p.w) || 66, d = Number(p.d) || 40, t = 7; k.m = mat(col, { own: true }); k.base = new THREE.Color(col);
     body.add(slab(w, t, d, k.m, { r: 6, b: 2.2, bb: 1.4 }));
-    const lab = decal(w * .86, d * .62, (c, W, H) => write(c, String(p.text ?? 'request'), W / 2, H / 2, H * .42, { align: 'center', col: '#22332f' }), { y: t });
+    const lab = decal(w * .86, d * .62, (c, W, H) => { const tx = String(p.text ?? 'request'), px0 = H * .42, px = Math.min(px0, px0 * W * .92 / Math.max(1, textW(tx, px0))); write(c, tx, W / 2, H / 2, px, { align: 'center', col: ink }); }, { y: t });
     lab.rotation.y = 0; body.add(lab);
   }
   const halo = glow(kind === 'bot' ? P.coralGlow : P.tealGlow, 120, 0); halo.position.y = 24; o.add(halo); k.halo = halo;

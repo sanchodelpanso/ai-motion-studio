@@ -26,7 +26,10 @@
   "glass": "#eef2f0",
   "screen": "#f6f3ea",
   "screenDark": "#34393b",
-  "photoSky": "#a9c2c4"
+  "photoSky": "#a9c2c4",
+  "nvidia": "#76b900",
+  "nvidiaSoft": "#9ec45a"
  },
- "tune": {"edgeBlur":0.6}
+ "tune": {"edgeBlur":0.6},
+ "at": 1795893243140
 }

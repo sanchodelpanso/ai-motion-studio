@@ -38,3 +38,4 @@
 {"id":"count-aty-k38","target":"count","verb":"keys","channel":"at.y","keys":[[0,262],[0.956919,262],[0.969234,112,"eio"]],"start":{"at":0},"length":48.722,"by":"hand","moment":"at-0"}
 {"id":"strip-tiles-k39","target":"strip","verb":"keys","channel":"tiles","keys":[[0,0],[0.960654,0],[0.995546,4,"linear"]],"start":{"at":0},"length":48.722,"by":"hand","moment":"at-0"}
 {"id":"camera-view-k40","target":"camera","verb":"keys","channel":"view","keys":[[0,[800,450,1]],[1,[800,446,1.015],"linear"]],"start":{"at":0},"length":48.722,"by":"hand","moment":"at-0"}
+{"id":"chalk-warm","target":"chalk","verb":"keys","channel":"warm","keys":[[0,0],[0.02052460900619843,1,"eio"]],"start":{"at":0},"length":48.722,"by":"hand","moment":"at-0"}

@@ -62,11 +62,11 @@
   {"params":{"logo":"logo-cloudflare","name":"Cloudflare","size":46,"color":"#F38020","ink":"#f7f3ea","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg-cf","type":"logotile","about":"Cloudflare's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":20065.7,"y":0,"z":-20341.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"logo":"amazon-web-services-logo","name":"CloudFront","size":46,"color":"#FF9900","ink":"#232F3E","mono":1,"stand":1,"tilt":35.264,"lift":16,"label":1},"id":"lg-cfr","type":"logotile","about":"CloudFront's real logo on a floating tag in its brand colour, its name under it.","rel":{"role":"logo"},"at":{"x":20090.7,"y":0,"z":-20415.2,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[-104,232.6],[-92.2,159.6],[-86,109.2]],"color":"#6f948f","w":20},"id":"ta0","type":"track","about":"A teal arrow: the photo delivered to the edge.","at":{"x":20364.67529817257,"y":0,"z":-20364.67529817257,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"photo":"vibelens-home-photo","w":48,"d":36},"id":"jpg0","type":"photocard","about":"A photo, cached at the edge.","at":{"x":20260.7,"y":6,"z":-20132.1,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"photo":"vibelens-selfie","w":48,"d":36},"id":"jpg0","type":"photocard","about":"A photo, cached at the edge.","at":{"x":20260.7,"y":6,"z":-20132.1,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[51.5,260.8],[54.7,179.2],[61.9,115.7]],"color":"#6f948f","w":20},"id":"ta1","type":"track","about":"A teal arrow: the photo delivered to the edge.","at":{"x":20364.67529817257,"y":0,"z":-20364.67529817257,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"photo":"vibelens-portrait","w":48,"d":36},"id":"jpg1","type":"photocard","about":"A photo, cached at the edge.","at":{"x":20416.2,"y":6,"z":-20103.9,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"points":[[212.7,209.9],[222,134.4],[228.3,84.1]],"color":"#6f948f","w":20},"id":"ta2","type":"track","about":"A teal arrow: the photo delivered to the edge.","at":{"x":20364.67529817257,"y":0,"z":-20364.67529817257,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"photo":"vibelens-home-photo","w":48,"d":36},"id":"jpg2","type":"photocard","about":"A photo, cached at the edge.","at":{"x":20577.4,"y":6,"z":-20154.8,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"photo":"vibelens-selfie","w":48,"d":36},"id":"jpg2","type":"photocard","about":"A photo, cached at the edge.","at":{"x":20577.4,"y":6,"z":-20154.8,"a":0,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":14,"rx":45,"rz":45,"seed":70,"scale":1.5},"id":"ppl0","type":"crowd","about":"Users close to an edge: little ink figures.","rel":{"bleed":true},"at":{"x":20252.7,"y":0,"z":-20111.8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":14,"rx":45,"rz":45,"seed":71,"scale":1.5},"id":"ppl1","type":"crowd","about":"Users close to an edge: little ink figures.","rel":{"bleed":true},"at":{"x":20464.2,"y":0,"z":-20041.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"kind":"people","n":14,"rx":45,"rz":45,"seed":72,"scale":1.5},"id":"ppl2","type":"crowd","about":"Users close to an edge: little ink figures.","rel":{"bleed":true},"at":{"x":20581.6,"y":0,"z":-20122.3,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
@@ -100,7 +100,14 @@
   {"params":{"text":"filing cabinet","px":15,"face":"strong","align":"center"},"id":"l-cab","type":"label","about":"\"filing cabinet\"","at":{"x":22011.6,"y":0,"z":-22324,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1},"rel":{"role":"name","of":"pg4"}},
   {"params":{"text":"1MS CACHE · 15MS EDGE","px":28,"face":"label","stand":true,"tilt":35.264,"top":1,"color":"#6f948f","ink":"#f7f3ea"},"id":"hud-reads","type":"pill","about":"The status tag \"1MS CACHE · 15MS EDGE\", held at the top right of the frame.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0.7853981633974483,"rx":0,"rz":0,"sc":1}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"same-question","at":0,"file":"clips/01-same-question.jsonl"},
+   {"scene":"redis","at":37.619,"file":"clips/02-redis.jsonl"},
+   {"scene":"cdn","at":78.216,"file":"clips/03-cdn.jsonl"},
+   {"scene":"sticky-note","at":95.02,"file":"clips/04-sticky-note.jsonl"}
+  ]
+ },
  "span": ["same-question","redis","cdn","sticky-note"],
  "made": {
   "by": "hand",

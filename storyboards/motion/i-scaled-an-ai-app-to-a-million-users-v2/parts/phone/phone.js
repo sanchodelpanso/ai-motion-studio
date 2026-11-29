@@ -1,13 +1,18 @@
 // VibeLens Phone (sheet 01; the experiment picture; the HUD props' error phone): a porcelain phone, its screen a print.
-// p.screen: home (VibeLens, a teal Generate button and a coral one, a progress bar, a photo), selfie (VibeLens, the
-// portrait, three filter chips), error (the screen glows coral, "Error"), off. p.next: a second screen it wipes to (the
-// channel next). p.stand: standing, its screen to +z (else lying flat, its top to -z); p.leg: its kickstand drawn (the
-// creator's comment 6 took it away: none by default). p.photo / p.portrait: the board's pictures.
-// Channels: progress (the bar, 0 → 1), filter (the chip picked, 0 none → 3), fx (the portrait's look, 0 plain → 3, a
-// wipe between whole numbers: comment 7, "show clicking buttons change the photo"), press (0 → 1 the button tapped
-// sinks), ripple (0 → 1 a ring spreads from it: a tap shown on the screen itself, never a finger), result (0 → 1 the
-// home photo becomes the returned, filtered picture), error (0 → 1 it fails, coral screen and glow), photo (0 → 1 the
-// picture comes in), glow (0 → 1 the screen lights, warm), next (0 → 1 wipes to p.next).
+// One app screen (comment 78): VibeLens, the portrait (p.portrait, always the human selfie, never a landscape), three
+// filter chips; the channel ui (0 → 1) eases a teal Generate button and a progress bar onto it, the portrait and chips
+// moving up to make room. p.screen: selfie (that screen, ui as driven), home (the same screen, ui on), error (the screen
+// glows coral, "Error"), off. p.next: a second screen it wipes to (the channel next). p.stand: standing, its screen to
+// +z (else lying flat, its top to -z); p.leg: its kickstand drawn (the creator's comment 6 took it away: none by
+// default). p.photo: retired (the landscape photo, comment 78).
+// Channels: ui (0 → 1 the Generate button and the bar come on), progress (the bar, 0 → 1), filter (the chip picked, 0
+// none → 3), fx (the portrait's look, 0 plain → 3, a wipe between whole numbers: comment 7, "show clicking buttons
+// change the photo"), press (0 → 1 the button tapped sinks: a chip before ui, Generate after), ripple (0 → 1 a ring
+// spreads from it: a tap shown on the screen itself, never a finger), result (0 → 1 the returned picture, the portrait
+// in the Cyberpunk look, comes down over it), error (0 → 1 it fails, coral screen and glow), photo (0 → 1 the picture
+// comes in), glow (0 → 1 the screen lights, warm), next (0 → 1 wipes to p.next), chat (0 → 1 a group chat slides in
+// over the app from the right, the chips sinking under it: comment 79), sent (0 → 1 the link typed, sent, its card rising
+// into place), replies (0 → n the friends' replies arriving one by one, names only, the older scrolling up).
 // the portrait's three looks, made once a picture: Anime (flat bands, an ink outline), Pixel (24 cells across), Cyberpunk
 // (a magenta to cyan wash, deep darks, scan lines)
 const __looks = new Map();
@@ -37,12 +42,92 @@ function looksOf(img) {
   cc.putImageData(cd, 0, 0);
   const out = [base, an, px, cy]; __looks.set(key, out); return out;
 }
+// where things sit on the screen (fractions of its height), ui 0 → 1: the portrait and the chips move up to make room
+// for the progress bar and the Generate button (comment 78)
+function phoneLayout(u) {
+  const m = (a, b) => a + (b - a) * u;
+  return { title: m(.115, .095), fy: m(.19, .168), fh: m(.4, .35), chips: [m(.7, .6), m(.7, .6), m(.8, .69)], bar: .765, button: .83 };
+}
+// the group chat (comment 79): a messaging screen that slides in over the app from the right (chat 0 → 1); the link to
+// VibeLens is typed into its field and sent as a card (sent 0 → 1: typed by .4, the send button tapped at .45, the card
+// rising into place by 1); the friends' replies arrive one by one as a wave (replies 0 → n), the older ones scrolling up,
+// a few reactions settling on the card. Names only, never pictures of people. p.group, p.link and p.replies ([name,
+// words] each) say what it holds.
+const CHAT_REPLIES = [['ana', 'trying it now'], ['ben', 'omg anime me'], ['cai', 'pixel mode lol'], ['dev', 'how??'], ['eve', 'cyberpunk!!'], ['fay', 'it works'], ['gus', 'sending to mom'], ['hal', 'do my dog next'], ['ivy', 'you made this?'], ['jo', 'best app ever']];
+function chatSm(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
+function chatScreen(c, W, H, st, p) {
+  const ln = .9, group = String(p.group || 'the crew'), link = String(p.link || 'vibelens.app'), reps = Array.isArray(p.replies) && p.replies.length ? p.replies : CHAT_REPLIES;
+  c.fillStyle = P.screen; c.fillRect(0, 0, W, H);
+  // the header: a back chevron, the group's name, its members
+  const hy1 = H * .158;
+  c.fillStyle = P.clay; c.fillRect(0, 0, W, hy1); c.strokeStyle = P.line; c.lineWidth = ln; c.beginPath(); c.moveTo(0, hy1); c.lineTo(W, hy1); c.stroke();
+  c.fillStyle = P.clayDeep; c.lineWidth = ln * .8; c.beginPath(); c.roundRect(W / 2 - W * .12, H * .035, W * .24, H * .028, 4); c.fill(); c.stroke();
+  c.lineWidth = W * .014; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(W * .1, H * .093); c.lineTo(W * .065, H * .113); c.lineTo(W * .1, H * .133); c.stroke();
+  write(c, group, W / 2, H * .095, W * .062, { align: 'center', col: P.ink });
+  write(c, reps.slice(0, 3).map((r) => r[0]).join(', ') + (reps.length > 3 ? ` +${reps.length - 3}` : ''), W / 2, H * .137, W * .048, { align: 'center', col: P.inkSoft });
+  // the messages, the newest at the bottom, the older scrolling up under the header
+  const top = hy1, bot = H * .866, items = [{ kind: 'in', name: 'eve', text: 'anyone around?', k: 1 }, { kind: 'in', name: 'dev', text: 'plans tonight?', k: 1 }];
+  const sk = clamp01((st.sent - .45) / .55); if (sk > 0) items.push({ kind: 'card', k: sk });
+  reps.forEach((r, i) => { const k = clamp01(st.replies - i); if (k > 0) items.push({ kind: 'in', name: String(r[0]), text: String(r[1]), k }); });
+  const hIn = H * .096, hCard = H * .285;
+  c.save(); c.beginPath(); c.rect(0, top, W, bot - top); c.clip();
+  let y = bot - H * .012;
+  for (let i = items.length - 1; i >= 0 && y > top; i--) {
+    const it = items[i], e = chatSm(it.k), h = it.kind === 'card' ? hCard : hIn, y0 = y - h * e;
+    c.save(); c.globalAlpha = Math.min(1, e * 1.6);
+    if (it.kind === 'in') {
+      // a friend's reply: the name over a clay bubble, at the left
+      write(c, it.name, W * .075, y0 + H * .017, W * .05, { col: P.inkSoft });
+      const px = W * .058, bw = Math.min(W * .86, textW(it.text, px) + W * .09), by = y0 + H * .035, bh = H * .052;
+      c.fillStyle = P.clay; c.strokeStyle = P.line; c.lineWidth = ln; c.beginPath(); c.roundRect(W * .05, by, bw, bh, bh * .42); c.fill(); c.stroke();
+      write(c, it.text, W * .05 + W * .045, by + bh / 2, px, { col: P.ink });
+    } else {
+      // our message: the link as a card in a teal bubble at the right: the app's picture (the portrait, Cyberpunk), its
+      // name and address
+      const x0 = W * .22, x1 = W * .95, by = y0 + H * .008, bh = H * .232, r = W * .05;
+      c.fillStyle = P.teal; c.strokeStyle = P.line; c.lineWidth = ln; c.beginPath(); c.roundRect(x0, by, x1 - x0, bh, r); c.fill(); c.stroke();
+      const ix = x0 + W * .03, iy = by + W * .03, iw = x1 - x0 - W * .06, ih = H * .125, img = DS.asset(String(p.portrait || ''));
+      c.save(); c.beginPath(); c.roundRect(ix, iy, iw, ih, W * .03); c.clip(); c.fillStyle = P.tealSoft; c.fillRect(ix, iy, iw, ih);
+      if (img) { const looks = looksOf(img), s = Math.max(iw / img.w, ih / img.h); c.drawImage(looks[3] ?? looks[0], ix + (iw - img.w * s) / 2, iy + (ih - img.h * s) * .3, img.w * s, img.h * s); }
+      c.restore(); c.strokeStyle = P.line; c.beginPath(); c.roundRect(ix, iy, iw, ih, W * .03); c.stroke();
+      write(c, 'VibeLens', ix, iy + ih + H * .028, W * .06, { col: P.screen });
+      write(c, link, ix, iy + ih + H * .064, W * .05, { col: P.tealSoft });
+      // reactions settling on its corner as the replies come in: a heart, a star, a spark, drawn in ink
+      [1.2, 2.6, 4].forEach((at, j) => {
+        const rk = chatSm((st.replies - at) / .6); if (rk <= 0) return;
+        const rw = W * .115, rh = H * .038, rx = x1 - W * .04 - (3 - j) * (rw + W * .015), ry = by + bh - rh * .2, cx = rx + rw / 2, cy = ry + rh / 2, s = rh * .26 * (.6 + .4 * rk);
+        c.save(); c.globalAlpha *= rk; c.fillStyle = P.screen; c.strokeStyle = P.line; c.lineWidth = ln; c.beginPath(); c.roundRect(rx, ry + (1 - rk) * rh * .4, rw, rh, rh / 2); c.fill(); c.stroke();
+        c.translate(0, (1 - rk) * rh * .4); c.fillStyle = P.ink; c.beginPath();
+        if (j === 0) { c.moveTo(cx, cy + s * 1.1); c.bezierCurveTo(cx - s * 2.2, cy - s * .2, cx - s * .9, cy - s * 1.9, cx, cy - s * .6); c.bezierCurveTo(cx + s * .9, cy - s * 1.9, cx + s * 2.2, cy - s * .2, cx, cy + s * 1.1); }
+        else if (j === 1) { for (let q = 0; q < 10; q++) { const a = -Math.PI / 2 + q * Math.PI / 5, rr = q % 2 ? s * .55 : s * 1.3; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } c.closePath(); }
+        else { for (let q = 0; q < 8; q++) { const a = q * Math.PI / 4, rr = q % 2 ? s * .35 : s * 1.3; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } c.closePath(); }
+        c.fill(); c.restore();
+      });
+    }
+    c.restore(); y = y0;
+  }
+  c.restore();
+  // the field at the foot: the link typed into it, the send button tapped (it sinks, a ring spreads: a tap shown on the
+  // screen itself), then empty again
+  const fy = H * .878, fh = H * .062;
+  c.fillStyle = P.clay; c.fillRect(0, bot, W, H - bot); c.strokeStyle = P.line; c.lineWidth = ln; c.beginPath(); c.moveTo(0, bot); c.lineTo(W, bot); c.stroke();
+  c.fillStyle = P.screen; c.beginPath(); c.roundRect(W * .05, fy, W * .7, fh, fh / 2); c.fill(); c.stroke();
+  const typed = st.sent < .45 ? link.slice(0, Math.round(link.length * clamp01(st.sent / .4))) : '';
+  if (typed) { const tw = write(c, typed, W * .1, fy + fh / 2, W * .05, { col: P.ink }); if (st.sent < .42) { c.fillStyle = P.teal; c.fillRect(W * .1 + (Number(tw) || textW(typed, W * .05)) + 3, fy + fh * .25, 3, fh * .5); } }
+  else write(c, 'Message', W * .1, fy + fh / 2, W * .05, { col: P.inkFaint });
+  const press = st.sent > .4 && st.sent < .52 ? Math.sin(Math.PI * (st.sent - .4) / .12) : 0, sx = W * .86, sy = fy + fh / 2 + press * 2, sr = fh * .52;
+  c.fillStyle = press > .05 ? P.tealDeep : P.teal; c.beginPath(); c.arc(sx, sy, sr, 0, 7); c.fill(); c.stroke();
+  c.strokeStyle = P.screen; c.lineWidth = W * .014; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(sx, sy + sr * .45); c.lineTo(sx, sy - sr * .45); c.moveTo(sx - sr * .38, sy - sr * .08); c.lineTo(sx, sy - sr * .45); c.lineTo(sx + sr * .38, sy - sr * .08); c.stroke();
+  const rp = (st.sent - .42) / .22; if (rp > 0 && rp < 1) { c.save(); c.globalAlpha = .85 * (1 - rp); c.strokeStyle = P.teal; c.lineWidth = 2.4 * (1 - rp) + .6; c.beginPath(); c.arc(sx, sy, sr + rp * W * .07, 0, 7); c.stroke(); c.restore(); }
+}
 function screenDraw(c, W, H, st, p) {
   const ln = .9, r = W * .1;
   c.save(); c.beginPath(); c.roundRect(0, 0, W, H, r); c.clip();
   oneScreen(c, W, H, { ...st, screen: st.screen }, p);
   // the next screen wiping down over it
   if (st.next > 0 && st.nextScreen) { c.save(); c.beginPath(); c.rect(0, 0, W, H * st.next); c.clip(); oneScreen(c, W, H, { ...st, screen: st.nextScreen, err: 0 }, p); c.restore(); if (st.next < 1) { c.fillStyle = 'rgba(111,148,143,.55)'; c.fillRect(0, H * st.next - 1.2, W, 2.4); } }
+  // the group chat sliding in from the right over the app (comment 79), a soft shadow at its edge
+  if (st.chat > 0) { const dx = W * (1 - chatSm(st.chat)); c.save(); c.translate(dx, 0); chatScreen(c, W, H, st, p); c.restore(); if (dx > .5) { c.save(); c.globalAlpha = .16; c.fillStyle = P.ink; c.fillRect(dx - 4, 0, 4, H); c.restore(); } }
   c.restore();
   c.strokeStyle = P.line; c.lineWidth = ln * 1.3; c.beginPath(); c.roundRect(.5, .5, W - 1, H - 1, r); c.stroke();
 }
@@ -53,50 +138,25 @@ function oneScreen(c, W, H, st, p) {
   if (scr !== 'off') {
     // the notch
     c.fillStyle = '#d9d3c5'; c.strokeStyle = P.line; c.lineWidth = ln * .8; c.beginPath(); c.roundRect(W / 2 - W * .12, H * .035, W * .24, H * .028, 4); c.fill(); c.stroke();
-    if (scr === 'home') {
-      write(c, 'VibeLens', W * .58, H * .14, W * .085, { align: 'center', col: P.ink });
-      // a teal rounded square (the camera) and a pale coral round button
-      const by = H * .21, bs = W * .26, sink = st.press * 1.4;
-      // the Generate button: it sinks and darkens when tapped, a ring spreading from it
-      c.fillStyle = st.press > .05 ? P.tealDeep : P.teal; c.beginPath(); c.roundRect(W * .3, by + sink, bs, bs, bs * .22); c.fill(); c.strokeStyle = P.line; c.lineWidth = ln; c.stroke();
-      c.strokeStyle = '#f4f1e8'; c.lineWidth = 1.6; c.beginPath(); c.arc(W * .3 + bs / 2, by + sink + bs / 2, bs * .2, 0, 7); c.stroke(); c.fillStyle = '#f4f1e8'; c.beginPath(); c.arc(W * .3 + bs / 2, by + sink + bs / 2, bs * .07, 0, 7); c.fill();
-      if (st.ripple > 0 && st.ripple < 1) { c.strokeStyle = `rgba(111,148,143,${.85 * (1 - st.ripple)})`; c.lineWidth = 2.4 * (1 - st.ripple) + .6; c.beginPath(); c.roundRect(W * .3 - st.ripple * bs * .5, by - st.ripple * bs * .5, bs * (1 + st.ripple), bs * (1 + st.ripple), bs * .3); c.stroke(); }
-      write(c, 'Generate', W * .3 + bs / 2, by + bs + H * .03, W * .045, { align: 'center', col: P.inkSoft });
-      c.fillStyle = P.coralSoft; c.beginPath(); c.arc(W * .74, by + bs * .55, bs * .36, 0, 7); c.fill();
-      c.strokeStyle = P.coralDeep; c.lineWidth = 1.2; c.beginPath(); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; c.moveTo(W * .74, by + bs * .55); c.arc(W * .74 + Math.cos(a) * bs * .12, by + bs * .55 + Math.sin(a) * bs * .12, bs * .07, a + Math.PI, a + Math.PI * 3); } c.stroke();
-      // Progress and its bar
-      const py = H * .44; write(c, 'Progress', W * .12, py, W * .028, { col: P.inkSoft });
-      c.strokeStyle = P.line; c.lineWidth = ln; c.fillStyle = '#e7e2d6'; c.beginPath(); c.roundRect(W * .12, py + H * .02, W * .76, H * .028, 3); c.fill(); c.stroke();
-      c.fillStyle = P.tealSoft; c.beginPath(); c.roundRect(W * .12, py + H * .02, W * .76 * Math.max(.04, st.progress), H * .028, 3); c.fill(); c.stroke();
-      // the photo (a seaside: p.photo, or drawn)
-      const fx = W * .08, fy = H * .53, fw = W * .84, fh = H * .26;
-      c.save(); c.beginPath(); c.roundRect(fx, fy, fw, fh, 4); c.clip();
-      const img = DS.asset(String(p.photo || ''));
-      if (img) {
-        const s = Math.max(fw / img.w, fh / img.h); c.drawImage(img.img, fx + (fw - img.w * s) / 2, fy + (fh - img.h * s) / 2, img.w * s, img.h * s);
-        // the result: the same picture in its new look, coming down over it
-        if (st.result > 0) { const lk = looksOf(img)[3]; c.save(); c.beginPath(); c.rect(fx, fy, fw, fh * st.result); c.clip(); c.drawImage(lk, fx + (fw - img.w * s) / 2, fy + (fh - img.h * s) / 2, img.w * s, img.h * s); c.restore(); }
-      }
-      else {
-        const g = c.createLinearGradient(0, fy, 0, fy + fh); g.addColorStop(0, '#c9d6d2'); g.addColorStop(.45, '#9fb8b6'); g.addColorStop(.5, '#6f8f8f'); g.addColorStop(1, '#4f6e70'); c.fillStyle = g; c.fillRect(fx, fy, fw, fh);
-        c.fillStyle = '#6b5a48'; c.beginPath(); c.moveTo(fx, fy + fh * .35); c.bezierCurveTo(fx + fw * .2, fy + fh * .3, fx + fw * .28, fy + fh * .55, fx + fw * .45, fy + fh * .6); c.lineTo(fx + fw * .5, fy + fh); c.lineTo(fx, fy + fh); c.fill();
-        c.fillStyle = '#8a7660'; c.beginPath(); c.moveTo(fx, fy + fh * .45); c.bezierCurveTo(fx + fw * .15, fy + fh * .42, fx + fw * .22, fy + fh * .62, fx + fw * .34, fy + fh * .7); c.lineTo(fx + fw * .3, fy + fh); c.lineTo(fx, fy + fh); c.fill();
-        c.globalAlpha = st.photo; c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(fx, fy + fh * .48, fw, fh * .03); c.globalAlpha = 1;
-      }
-      c.restore(); c.strokeStyle = P.line; c.lineWidth = ln; c.beginPath(); c.roundRect(fx, fy, fw, fh, 4); c.stroke();
-    } else if (scr === 'selfie') {
-      write(c, 'VibeLens', W / 2, H * .115, W * .1, { align: 'center', col: P.ink });
-      const fx = W * .2, fy = H * .19, fw = W * .6, fh = H * .4;
+    if (scr === 'home' || scr === 'selfie') {
+      // one screen (comment 78): VibeLens, the portrait, the three filter chips; ui (0 → 1) eases a Generate button and a
+      // progress bar onto it, the portrait and the chips moving up to make room. home is this screen with them on. The
+      // picture is always the portrait (p.portrait): never a landscape.
+      const u = scr === 'home' ? 1 : st.ui, Ly = phoneLayout(u);
+      write(c, 'VibeLens', W / 2, H * Ly.title, W * .1, { align: 'center', col: P.ink });
+      const fx = W * .2, fy = H * Ly.fy, fw = W * .6, fh = H * Ly.fh;
       c.save(); c.beginPath(); c.roundRect(fx, fy, fw, fh, 5); c.clip();
       const g = c.createLinearGradient(0, fy, 0, fy + fh); g.addColorStop(0, '#f2d3c8'); g.addColorStop(1, '#e9c1b3'); c.fillStyle = g; c.fillRect(fx, fy, fw, fh);
       const img = DS.asset(String(p.portrait || ''));
       if (img) {
         // the portrait in the look picked (fx), the next look wiping down over it between whole numbers
-        c.globalAlpha = .2 + .8 * st.photo; const s = Math.max(fw / img.w, fh / img.h), looks = looksOf(img), f0 = Math.floor(st.fx), f1 = Math.min(3, f0 + 1), u = st.fx - f0;
+        c.globalAlpha = .2 + .8 * st.photo; const s = Math.max(fw / img.w, fh / img.h), looks = looksOf(img), f0 = Math.floor(st.fx), f1 = Math.min(3, f0 + 1), u2 = st.fx - f0;
         const put = (k) => c.drawImage(looks[k] ?? looks[0], fx + (fw - img.w * s) / 2, fy + (fh - img.h * s) / 2, img.w * s, img.h * s);
         put(f0);
-        if (u > .001 && f1 !== f0) { c.save(); c.beginPath(); c.rect(fx, fy, fw, fh * u); c.clip(); put(f1); c.restore(); c.fillStyle = 'rgba(255,255,255,.7)'; c.fillRect(fx, fy + fh * u - 1, fw, 2); }
+        if (u2 > .001 && f1 !== f0) { c.save(); c.beginPath(); c.rect(fx, fy, fw, fh * u2); c.clip(); put(f1); c.restore(); c.fillStyle = 'rgba(255,255,255,.7)'; c.fillRect(fx, fy + fh * u2 - 1, fw, 2); }
         c.globalAlpha = 1;
+        // the result: the returned picture, in the Cyberpunk look, coming down over it at full strength
+        if (st.result > 0) { c.save(); c.beginPath(); c.rect(fx, fy, fw, fh * st.result); c.clip(); put(3); c.restore(); if (st.result < 1) { c.fillStyle = 'rgba(255,255,255,.7)'; c.fillRect(fx, fy + fh * st.result - 1, fw, 2); } }
       }
       else {
         // a drawn portrait until the picture is there: hair, face, shoulders in the sheets' soft colours
@@ -109,6 +169,19 @@ function oneScreen(c, W, H, st, p) {
       const m = W * .05, L = W * .1, x0 = fx - m, y0 = fy - m, x1 = fx + fw + m, y1 = fy + fh + m; c.lineWidth = 1.3; c.strokeStyle = P.line; c.beginPath();
       for (const [x, y, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) { c.moveTo(x, y + sy * L); c.lineTo(x, y); c.lineTo(x + sx * L, y); }
       c.stroke();
+      if (u > .001) {
+        // the progress bar and the Generate button, rising into place as they fade in
+        c.save(); c.globalAlpha = u; const dy = (1 - u) * H * .04;
+        const pw = W * .64, px0 = (W - pw) / 2, ph = H * .022, py = H * Ly.bar + dy;
+        c.strokeStyle = P.line; c.lineWidth = ln; c.fillStyle = P.clay; c.beginPath(); c.roundRect(px0, py, pw, ph, ph / 2); c.fill(); c.stroke();
+        if (st.progress > .005) { c.fillStyle = st.progress >= .999 ? P.teal : P.tealSoft; c.beginPath(); c.roundRect(px0, py, Math.max(ph, pw * st.progress), ph, ph / 2); c.fill(); c.stroke(); }
+        // the Generate button: it sinks and darkens when tapped, a ring spreading from it (a tap shown on the screen itself)
+        const bw = W * .58, bh = H * .085, bx = (W - bw) / 2, by = H * Ly.button + dy, sink = st.press * 1.4;
+        c.fillStyle = st.press > .05 ? P.tealDeep : P.teal; c.beginPath(); c.roundRect(bx, by + sink, bw, bh, bh / 2); c.fill(); c.strokeStyle = P.line; c.lineWidth = ln; c.stroke();
+        write(c, 'Generate', W / 2, by + sink + bh / 2, W * .075, { align: 'center', col: P.screen });
+        if (st.ripple > 0 && st.ripple < 1) { const gx = st.ripple * W * .08; c.globalAlpha = u * .85 * (1 - st.ripple); c.strokeStyle = P.teal; c.lineWidth = 2.4 * (1 - st.ripple) + .6; c.beginPath(); c.roundRect(bx - gx, by - gx, bw + 2 * gx, bh + 2 * gx, bh / 2 + gx); c.stroke(); }
+        c.restore();
+      }
     }
     // it fails: the screen floods coral, "Error"
     if (err > 0) {
@@ -121,17 +194,17 @@ function build(p) {
   const w = Number(p.w) || 150, d = Number(p.d) || 300, t = 17, o = new THREE.Group(), body = new THREE.Group(); body.name = 'phone-body';
   const shell = named(slab(w, t, d, mat(P.clay, { own: true }), { r: w * .17, b: 4.5, bb: 3.5 }), 'phone-shell'); body.add(shell);
   const k = { st: null, screen: null, glow: null, pool: null };
-  const scr = named(decal(w - 17, d - 19, (c, W, H, st) => screenDraw(c, W, H, st, p), { y: t - .05, ppu: 7, lit: false, state: { screen: String(p.screen || 'home'), nextScreen: p.next ? String(p.next) : null, next: 0, progress: .62, filter: 0, fx: 0, press: 0, ripple: 0, result: 0, err: 0, photo: 1, ready: '' } }), 'phone-screen');
+  const scr = named(decal(w - 17, d - 19, (c, W, H, st) => screenDraw(c, W, H, st, p), { y: t - .05, ppu: 7, lit: false, state: { screen: String(p.screen || 'home'), nextScreen: p.next ? String(p.next) : null, next: 0, ui: 0, progress: .62, filter: 0, fx: 0, press: 0, ripple: 0, result: 0, err: 0, photo: 1, chat: 0, sent: 0, replies: 0, ready: '' } }), 'phone-screen');
   body.add(scr); k.screen = scr;
-  if (String(p.screen) === 'selfie') {
+  if (String(p.screen) === 'selfie' || String(p.screen) === 'home') {
     const W = w - 17, H = d - 19, chips = Array.isArray(p.styles) && p.styles.length === 3 ? p.styles : ['Anime', 'Pixel', 'Cyberpunk'];
     // (plain clay chips with ink type; the one picked turns teal: colour only where it means something, art review)
-    const cols = ['#e9e4d8', '#e9e4d8', '#e9e4d8'], deep = [P.tealSoft, P.tealSoft, P.tealSoft], rows = [[W * .3, H * .7], [W * .7, H * .7], [W * .5, H * .8]];
+    const cols = ['#e9e4d8', '#e9e4d8', '#e9e4d8'], deep = [P.tealSoft, P.tealSoft, P.tealSoft], u0 = String(p.screen) === 'home' ? 1 : 0, rows = phoneLayout(u0).chips.map((y, i) => [W * [.3, .7, .5][i], H * y]); k.W = W; k.H = H;
     k.chips = chips.map((tx, i) => {
       const px = W * .052, cw = Math.max(W * .34, textW(tx, px) + W * .12), chH = H * .075, [x, y] = rows[i], g = new THREE.Group(); g.name = `phone-filter-${i + 1}`;
       const m = mat(cols[i], { own: true }); g.add(slab(cw, 6, chH, m, { r: chH * .28, b: 2, bb: 1 }));
       const lab = decal(cw - 4, chH - 3, (c, Wd, Hd) => write(c, tx, Wd / 2, Hd / 2, px, { align: 'center', col: P.ink }), { y: 6, ppu: 10 }); g.add(lab);
-      g.position.set(x - W / 2, t, y - H / 2); body.add(g); return { g, m, base: new THREE.Color(cols[i]), deep: new THREE.Color(deep[i]) };
+      g.position.set(x - W / 2, t, y - H / 2); body.add(g); return { g, m, x, hw: cw / 2, base: new THREE.Color(cols[i]), deep: new THREE.Color(deep[i]) };
     });
   }
   // the side keys (+x) and the port and speaker at its foot (+z)
@@ -154,12 +227,17 @@ function build(p) {
 }
 function update(o, p, ch) {
   const k = o.userData.k, err = clamp01(ch.error ?? 0), gl = clamp01(ch.glow ?? 0), q = (v, n = 50) => Math.round(v * n) / n;
-  const st = { screen: String(p.screen || 'home'), nextScreen: p.next ? String(p.next) : null, next: q(clamp01(ch.next ?? 0), 40), progress: q(clamp01(ch.progress ?? .62), 100), filter: Math.round(ch.filter ?? 0),
+  const st = { screen: String(p.screen || 'home'), nextScreen: p.next ? String(p.next) : null, next: q(clamp01(ch.next ?? 0), 40), ui: q(clamp01(ch.ui ?? 0), 40), progress: q(clamp01(ch.progress ?? .62), 100), filter: Math.round(ch.filter ?? 0),
     fx: q(Math.max(0, Math.min(3, ch.fx ?? 0)), 40), press: q(clamp01(ch.press ?? 0), 20), ripple: q(clamp01(ch.ripple ?? 0), 30), result: q(clamp01(ch.result ?? 0), 40),
-    err: q(Math.max(err, p.screen === 'error' ? 1 : 0)), photo: q(clamp01(ch.photo ?? 1)), ready: DS.ready([p.photo, p.portrait]) };
+    err: q(Math.max(err, p.screen === 'error' ? 1 : 0)), photo: q(clamp01(ch.photo ?? 1)),
+    chat: q(clamp01(ch.chat ?? 0), 40), sent: q(clamp01(ch.sent ?? 0), 60), replies: q(Math.max(0, ch.replies ?? 0), 20), ready: DS.ready([p.photo, p.portrait]) };
   redecal(k.screen, st);
   // the filter chips: the one picked sinks and deepens; under the next screen's wipe they are gone
-  if (k.chips) k.chips.forEach((c, i) => { const on = st.filter === i + 1, y = [.7, .7, .8][i]; c.m.color.copy(on ? c.deep : c.base); c.g.position.y = (on ? -3 - st.press * 1.5 : 0) + (k.t0 ?? 17); c.g.visible = st.next < y - .02; });
+  // the chips move up with the layout as the Generate button and the bar come on (ui)
+  // as the group chat slides over them from the right, each sinks into the screen just before its edge arrives and
+  // rises just after it has gone (comment 79)
+  const ys = phoneLayout(st.screen === 'home' ? 1 : st.ui).chips, xL = (k.W ?? 0) * (1 - chatSm(st.chat));
+  if (k.chips) k.chips.forEach((c, i) => { const on = st.filter === i + 1, y = ys[i], cov = st.chat > 0 ? clamp01((c.x + c.hw + k.W * .06 - xL) / (k.W * .06)) : 0; c.m.color.copy(on ? c.deep : c.base); c.g.position.y = (on ? -3 - (st.ui < .5 && st.screen !== 'home' ? st.press * 1.5 : 0) : 0) + (k.t0 ?? 17) - cov * 7.5; c.g.position.z = (y - .5) * k.H; c.g.visible = st.next < y - .02 && cov < .999; });
   const e = Math.max(err, p.screen === 'error' ? 1 : 0);
   k.glow.visible = false; // (no flat halo: the coral screen says it)
   k.lit.visible = false;

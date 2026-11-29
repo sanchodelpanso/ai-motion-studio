@@ -254,11 +254,14 @@
       ],
       "purpose": "Hook: the viewer picks which of two 100-day charts is the Dow and which a coin; the coin idea is testable; one Monday will test it. Title by about 30 s.",
       "visuals": [
-        "On \"One of these charts…\": Two unlabelled 100-day price lines drawing side by side.",
-        "On \"Which one is the…\": A `?` over each chart.",
-        "On \"It's the one on…\": Labels flip in: `COIN · 20 FLIPS A DAY` / `MARKET · THE DOW`.",
-        "On \"So maybe the market…\": The coin chart's days drop into a row of size bins, each with its odds.",
-        "On \"And there's one day…\": A crimson card: `MONDAY 19 OCT 1987 · −22.6% IN ONE DAY`."
+        "0.2s Two unlabelled 100-day price lines in ink on flat chalk, under 'Two charts, a hundred days each. One of them is a coin.'",
+        "4.6s A glossy jet coin flips: HEADS · UP, then TAILS · DOWN",
+        "9.7s Which one is the market? in serif, a pale ? behind each chart",
+        "11.4s The market's chart is set on a jet panel in ivory with THE ANSWER; both named: Coin · 20 flips a day, Market · The Dow, 100 ordinary days",
+        "13.9s The coin's line laid dashed over the market's: A coin?",
+        "17.6s A COIN DAY PREDICTS slip under the coin's chart, odds in ink",
+        "21.4s The coin's chart steps back; the crimson-edged card MONDAY · 19 OCT 1987, −22.6% in one day",
+        "26.5s Still on chalk, the jet sphere rolls in front of the title and settles"
       ],
       "motion": [],
       "onScreen": [],
@@ -266,7 +269,8 @@
         "The coin is 20 flips a day of ±0.2% (sigma 0.89%), the same coin as scenes 4 and 10",
         "The market chart is a real 100-day Dow stretch of ordinary sigma, unlabelled until the answer",
         "−22.6%, from 2,246.74 to 1,738.74",
-        "The sphere rolls on the floor in front of the title, never on or across it"
+        "The sphere rolls on the floor in front of the title, never on or across it",
+        "Monochrome to the end (variation 1, price lines): ink on chalk, the market's chart on a jet panel, the sting's sphere in jet; crimson only for 1987; no cobalt or stone in the scene; the chalk dissolves to alabaster in SC 02's first second"
       ],
       "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
       "link": "Hands its end state to daily-returns.",
@@ -302,7 +306,41 @@
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "beats": [
+        [
+          0.2,
+          "Two unlabelled 100-day price lines in ink on flat chalk, under 'Two charts, a hundred days each. One of them is a coin.'"
+        ],
+        [
+          4.6,
+          "A glossy jet coin flips: HEADS · UP, then TAILS · DOWN"
+        ],
+        [
+          9.7,
+          "Which one is the market? in serif, a pale ? behind each chart"
+        ],
+        [
+          11.4,
+          "The market's chart is set on a jet panel in ivory with THE ANSWER; both named: Coin · 20 flips a day, Market · The Dow, 100 ordinary days"
+        ],
+        [
+          13.9,
+          "The coin's line laid dashed over the market's: A coin?"
+        ],
+        [
+          17.6,
+          "A COIN DAY PREDICTS slip under the coin's chart, odds in ink"
+        ],
+        [
+          21.4,
+          "The coin's chart steps back; the crimson-edged card MONDAY · 19 OCT 1987, −22.6% in one day"
+        ],
+        [
+          26.5,
+          "Still on chalk, the jet sphere rolls in front of the title and settles"
+        ]
+      ]
     },
     {
       "id": "daily-returns",
@@ -359,7 +397,8 @@
         "Malkiel's chartist is reported, not quoted; the BUY stamp is deep ink, nothing crimson",
         "Real 1977–1987 Dow span (820.34 to 2,246.74)",
         "Two loupes scaled in percent of the index level, so 20 points is visibly 2.5 times taller at 800 than at 2,000, with the sound off",
-        "1,000 → 1,010 on a slip (made-up prices never sit on the real path)"
+        "1,000 → 1,010 on a slip (made-up prices never sit on the real path)",
+        "Opens on SC 01's last frame: chalk, the jet sphere and the title, dissolving into alabaster in the first second"
       ],
       "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
       "link": "Hands its end state to histogram.",
@@ -1332,5 +1371,92 @@
         }
       ]
     }
-  ]
+  ],
+  "stills": {
+    "model": "chat",
+    "at": 1795958782811,
+    "scenes": {
+      "guess": {
+        "frames": [
+          {
+            "t": 11.5,
+            "file": "guess-chat-0-mx1vhlns.jpg",
+            "prompt": "Drawn by the chat in Sunlit Alabaster."
+          },
+          {
+            "t": 11.6,
+            "file": "guess-chat-1-mx1vhlns.jpg",
+            "prompt": "Drawn by the chat in Sunlit Alabaster."
+          },
+          {
+            "t": 11.7,
+            "file": "guess-chat-2-mx1vhlns.jpg",
+            "prompt": "Drawn by the chat in Sunlit Alabaster."
+          },
+          {
+            "t": 11.8,
+            "file": "guess-chat-3-mx1vhlns.jpg",
+            "prompt": "Drawn by the chat in Sunlit Alabaster."
+          },
+          {
+            "t": 11.9,
+            "file": "guess-chat-4-mx1vhlns.jpg",
+            "prompt": "Drawn by the chat in Sunlit Alabaster."
+          }
+        ],
+        "hash": "8b200e4b",
+        "at": 1795958782809,
+        "model": "chat",
+        "writer": "chat",
+        "code": "guess-chat-mx1vhlns.js"
+      }
+    }
+  },
+  "stillsVersions": [
+    {
+      "id": "mx1vhecp",
+      "name": "Before the chat's changes, 29 Nov, 14:26",
+      "at": 1795958773226,
+      "stills": {
+        "model": "chat",
+        "at": 1795958500312,
+        "scenes": {
+          "guess": {
+            "frames": [
+              {
+                "t": 11.6,
+                "file": "guess-chat-0-mx1vbjo4__vmx1vhecp.jpg",
+                "prompt": "Drawn by the chat in Sunlit Alabaster."
+              },
+              {
+                "t": 11.7,
+                "file": "guess-chat-1-mx1vbjo4__vmx1vhecp.jpg",
+                "prompt": "Drawn by the chat in Sunlit Alabaster."
+              },
+              {
+                "t": 11.8,
+                "file": "guess-chat-2-mx1vbjo4__vmx1vhecp.jpg",
+                "prompt": "Drawn by the chat in Sunlit Alabaster."
+              },
+              {
+                "t": 11.9,
+                "file": "guess-chat-3-mx1vbjo4__vmx1vhecp.jpg",
+                "prompt": "Drawn by the chat in Sunlit Alabaster."
+              }
+            ],
+            "hash": "8b200e4b",
+            "at": 1795958500310,
+            "model": "chat",
+            "writer": "chat",
+            "code": "guess-chat-mx1vbjo4__vmx1vhecp.js",
+            "look": "video"
+          }
+        }
+      }
+    }
+  ],
+  "review": {
+    "findings": [],
+    "revision": 3
+  }
 }

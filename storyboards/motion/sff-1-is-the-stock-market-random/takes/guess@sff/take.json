@@ -5,14 +5,15 @@
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the alabaster ground, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"blind":true,"base":640,"amp":170,"lag":0.08,"subLate":true,"subR":"The Dow, 100 days"},"id":"charts","type":"twocharts","about":"Two unlabelled 100-day price lines side by side in warm stone, a pale ? behind each; on the answer the coin's line turns cobalt and the names come: COIN · 20 FLIPS A DAY (left), MARKET · THE DOW, 100 DAYS (right).","means":"which one is the market?","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{},"id":"coin","type":"coin","about":"A small coin above the charts flipping on \"heads\" and \"tails\".","means":"heads up, tails down","at":{"x":800,"y":150,"a":1,"rot":0,"sc":0.9}},
+  {"id":"chalk","type":"chalkground","about":"The chalk ground of the monochrome hook, held to the end; SC 02 dissolves it into alabaster.","params":{},"at":{"z":0,"x":800,"y":450}},
+  {"params":{"blind":true,"base":640,"amp":170,"lag":0.08,"subLate":true,"subR":"The Dow · 100 ordinary days"},"id":"charts","type":"twocharts","about":"Monochrome (variation 1, price lines): two unlabelled 100-day price lines in ink on chalk, a pale ? behind each under WHICH ONE IS THE MARKET?; on the answer the market's chart is set on a jet panel in ivory with THE ANSWER, and both are named: Coin, 20 flips a day · heads up, tails down (left); Market, The Dow · 100 ordinary days (right). The coin's line laid dashed over the market's while the voice wonders.","means":"which one is the market?","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"coin","type":"coin","about":"A small glossy jet coin above the charts, H and T in chalk, flipping on \"heads\" and \"tails\".","means":"heads up, tails down","at":{"x":800,"y":150,"a":1,"rot":0,"sc":0.9}},
   {"params":{"text":"Heads · up","align":"left","tone":"ink","size":26},"id":"heads","type":"note","about":"HEADS · UP beside the coin.","at":{"x":890,"y":122,"a":1,"rot":0,"sc":1}},
   {"params":{"text":"Tails · down","align":"left","tone":"ink","size":26},"id":"tails","type":"note","about":"TAILS · DOWN beside the coin.","at":{"x":890,"y":166,"a":1,"rot":0,"sc":1}},
-  {"params":{},"id":"odds","type":"coinodds","about":"What a coin day predicts, exactly, under the coin's chart: down 1% or more 1 day in 8, 2% 1 in 48, 3% 1 in 5,000.","means":"a coin makes clear predictions","at":{"x":450,"y":772,"a":1,"rot":0,"sc":1.02}},
-  {"params":{"text":"A coin?","align":"center","tone":"cobalt","size":30},"id":"acoin","type":"note","about":"A COIN? in cobalt over the market's chart while the voice wonders.","at":{"x":1150,"y":318,"a":1,"rot":0,"sc":1}},
-  {"params":{},"id":"monday","type":"daycard","about":"MONDAY · 19 OCT 1987, −22.6% IN ONE DAY, on a crimson-edged slip under the market's chart.","means":"the day we will test it against","at":{"x":1150,"y":768,"a":1,"rot":0,"sc":1.05}},
-  {"params":{"r":100},"id":"sphere","type":"sphere","about":"The matte cobalt signature sphere rolling in along the floor and settling at the right.","means":"the series' mark","at":{"x":-140,"y":705,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"odds","type":"coinodds","about":"What a coin day predicts, exactly, on a slip under the coin's chart, odds in ink: down 1% or more 1 day in 8, 2% 1 in 48, 3% 1 in 5,000.","means":"a coin makes clear predictions","at":{"x":450,"y":745,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"","serif":"A coin?","vsize":34,"align":"center","tone":"ink"},"id":"acoin","type":"note","about":"A coin? in ivory serif on the market's jet panel while the voice wonders, the coin's line dashed over it.","at":{"x":1200,"y":470,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"monday","type":"daycard","about":"MONDAY · 19 OCT 1987, −22.6% IN ONE DAY, on a crimson-edged slip under the market's chart.","means":"the day we will test it against","at":{"x":1150,"y":745,"a":1,"rot":0,"sc":1}},
+  {"params":{"r":100,"tone":"jet"},"id":"sphere","type":"sphere","about":"The jet signature sphere rolling in along the chalk floor and settling at the right (SC 01 is monochrome to its end).","means":"the series' mark","at":{"x":-140,"y":705,"a":1,"rot":0,"sc":1}},
   {"params":{"lines":["Is the Stock","Market Random?"]},"id":"title","type":"titlecard","about":"Is the Stock Market Random? resolving word group by word group, a hairline, STATISTICS FOR FINANCE.","means":"the episode's question","at":{"x":150,"y":300,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
@@ -28,5 +29,91 @@
   "by": "hand",
   "at": 1795952397384,
   "notes": "v3 SC 01 staged by hand from v3/plans/01-guess.md with its plan review folded (scripts/sff1/takes/v3-01-guess.mjs)."
+ },
+ "components": {
+  "twocharts": {
+   "about": "IS THE STOCK MARKET RANDOM? over two panels side by side (x 140–760 and 840–1460): 100 days of a coin's price (20 FLIPS A DAY, ±0.2% a flip) and 100 calm days of the Dow, alike; named COIN and MARKET; ≈ between them; then each pulled back to ten years of daily returns as a dense band: the coin's worst day ringed (about −3%), the market's last day 19 OCT 1987 · −22.6% as a long crimson tick. Drawn in frame px (place it at 0, 0).",
+   "size": [1600,900],
+   "params": {
+    "blind": {
+     "kind": "choice",
+     "default": false,
+     "about": "true: no names or subtitles until the names channel (the guessing game)"
+    },
+    "base": {"kind":"number","default":600,"about":"the 100-day charts' baseline (frame y)"},
+    "amp": {"kind":"number","default":130,"about":"half the 100-day lines' height (px)"},
+    "lag": {"kind":"number","default":0,"about":"how far the market's line lags the coin's while drawing (0–0.2)"},
+    "subR": {"kind":"text","default":"The Dow, 100 ordinary days","about":"the market's subtitle"},
+    "subLate": {"kind":"choice","default":false,"about":"true: the coin's subtitle waits for the sub channel"},
+    "oneAxis": {
+     "kind": "choice",
+     "default": false,
+     "about": "true: the ten-year bands share one % axis at the left margin (the market's panel draws none)"
+    }
+   },
+   "channels": {
+    "q": {"kind":"progress","default":0,"about":"the question"},
+    "in": {"kind":"progress","default":0,"about":"the panels"},
+    "draw": {"kind":"progress","default":0,"about":"the 100-day price lines draw"},
+    "names": {"kind":"progress","default":0,"about":"COIN and MARKET"},
+    "pass": {"kind":"progress","default":0,"about":"≈ between them"},
+    "pull": {"kind":"progress","default":0,"about":"each pulled back to ten years of daily returns"},
+    "worst": {"kind":"progress","default":0,"about":"the coin's worst day"},
+    "crash": {"kind":"progress","default":0,"about":"the market's 19 Oct 1987"},
+    "pulse": {"kind":"progress","default":0,"about":"the crash's ring pulses once"},
+    "out": {"kind":"progress","default":0,"about":"everything leaves"},
+    "ask": {"kind":"progress","default":0,"about":"a large pale question mark over each chart, until the names come"},
+    "tint": {"kind":"progress","default":0,"about":"the coin's line and name turn cobalt (the model's colour)"},
+    "dimL": {"kind":"progress","default":0,"about":"the coin's panel steps back"},
+    "dimR": {"kind":"progress","default":0,"about":"the market's panel steps back"},
+    "ghost": {"kind":"progress","default":0,"about":"the coin's line ghosted in cobalt over the market's chart"},
+    "sub": {"kind":"progress","default":0,"about":"the coin's subtitle 20 FLIPS A DAY, when subLate"},
+    "wfig": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the coin's WORST DAY −3.2% figure, when it comes after its ring (unset: with the ring)"
+    },
+    "random": {"kind":"progress","default":0,"about":"RANDOM. in the serif at the top, where the question was"},
+    "kind": {"kind":"progress","default":0,"about":"JUST NOT THE COIN'S KIND. under it"},
+    "floor": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the coin's floor: a dashed cobalt hairline at its worst day drawn across both charts"
+    }
+   },
+   "code": {"file":"takes/guess@sff/twocharts.js"},
+   "made": {"by":"hand","at":1795959647286}
+  },
+  "coin": {
+   "about": "A matte warm-stone coin, about 150 px across, standing slightly tilted on the ground with a soft floor shadow: a thick rim, a raised face with a serif H (heads) or T (tails); it flips by squashing edge-on and showing its other face. Under it a small wafer slip with its rule: HEADS +½ · TAILS −½. Centred on its place (the coin's centre).",
+   "size": [260,300],
+   "params": {
+    "seq": {
+     "kind": "text",
+     "default": "",
+     "about": "faces the coin lands on, in order (e.g. HTTH); set, each landed face is left behind as a stone chip in a row under the coin"
+    }
+   },
+   "channels": {
+    "in": {"kind":"progress","default":0,"about":"0 away; 1 standing"},
+    "flips": {"kind":"number","default":0,"about":"flips made: each whole number turns it once; even shows H, odd T"},
+    "rule": {"kind":"progress","default":0,"about":"the rule slip under it"},
+    "ask": {"kind":"progress","default":0,"about":"with seq: a blank dashed chip with ? after the trail"},
+    "mem": {"kind":"progress","default":0,"about":"with seq: NO MEMORY under the chips"}
+   },
+   "code": {"file":"takes/guess@sff/coin.js"},
+   "made": {"by":"hand","at":1795959648398}
+  },
+  "coinodds": {
+   "about": "A hairline slip 600 × 190 drawn about its centre: A COIN DAY PREDICTS, then three rows computed exactly for twenty flips of ±0.2%: DOWN 1% OR MORE · 1 day in 8; DOWN 2% OR MORE · 1 day in 48; DOWN 3% OR MORE · 1 day in 5,000, about once in 20 years (odds in cobalt).",
+   "size": [600,190],
+   "params": {},
+   "channels": {
+    "in": {"kind":"progress","default":0,"about":"the slip rises in"},
+    "rows": {"kind":"number","default":0,"about":"how many of the three rows are shown"}
+   },
+   "code": {"file":"takes/guess@sff/coinodds.js"},
+   "made": {"by":"hand","at":1795959649492}
+  }
  }
 }
