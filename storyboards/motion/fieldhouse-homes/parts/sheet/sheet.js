@@ -387,18 +387,36 @@ function build(p) {
   const root = new THREE.Group(), A = {};
   root.userData.anchors = A;
   const [W, H] = LAYOUT.panel, at = (sx, sy) => { const [x, z] = onSheet(sx, sy); return [x, 1, z]; };
+  // where each drawing's heading stands for its station (its label is centred there), cm across from the panel's left
+  // and down from its top: over the drawing's top left; under the panel for Set and Live, whose crane and village rise
+  // to their panels' tops while the process line runs between the rows; for Move inside the map's top left, on a plate
+  // of its own (below), as the map fills its panel and the paper above it is narrower than the label
+  const MAPBOX = [6500, 6500 * 2181 / 2800], PLATE = [4780, 1110]; // the map's print (parts/map: MAP.size, w × h); Move's plate: its label and a margin, past Binghamton's name, above the routes to Phoenicia
+  const plate = [LAYOUT.sheet.move[0] - MAPBOX[0] / 2 + 20, LAYOUT.sheet.move[1] - MAPBOX[1] / 2 + 20]; // its top left, just inside the map's frame
+  // (Design's further in from its panel's left, whose edge is the card's own on the whole sheet: its circle off the frame line)
+  const HEAD = { design: [1700, 330], set: [1300, H + 640], live: [1300, H + 640] };
   const rules = [], ticks = [];
   for (const [id, [sx, sy]] of Object.entries(LAYOUT.sheet)) {
     const l = sx - W / 2, r = sx + W / 2, t = sy - H / 2, b = sy + H / 2;
     if (id !== 'block') rules.push(...segs([at(l, t), at(r, t), at(r, b), at(l, b), at(l, t)]));
     for (const [cx, cy, dx, dy] of [[l, t, 1, 1], [r, t, -1, 1], [r, b, -1, -1], [l, b, 1, -1]]) ticks.push(at(cx - dx * 120, cy), at(cx + dx * 120, cy), at(cx, cy - dy * 120), at(cx, cy + dy * 120));
-    A[`head-${id}`] = at(l + 1300, t + 420);
+    const [hx, hy] = id === 'move' ? [plate[0] + PLATE[0] / 2 - l, plate[1] + PLATE[1] / 2 - t] : HEAD[id] ?? [1300, 420];
+    A[`head-${id}`] = at(l + hx, t + hy);
     A[`go-${id}`] = at(l + 260, b - 240);
     A[`exit-${id}`] = at(r - 600, sy + 920);
   }
   // (the sheet's rules, ticks and process line are the whole sheet's: inside a stage they would be stray marks)
   root.add(lod(solidLines(rules, { col: P.line, w: .8, opacity: .28 }), 1e9, 6500));
   root.add(lod(solidLines(ticks, { col: P.line, w: 1, opacity: .7 }), 1e9, 6500));
+  // Move's heading plate: paper over the map's top left, ruled on its open sides, so the heading reads clear of the
+  // map's linework; far out only, as the stations are the whole sheet's (the map's print is order 1, its frame 2, the
+  // routes 4: the plate comes between)
+  { const [pl, pt] = plate, [pw, ph] = PLATE;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ color: P.paper, transparent: true, depthTest: false, depthWrite: false, toneMapped: false }));
+    s.center.set(0, 1); s.scale.set(pw, ph, 1); s.position.set(...at(pl, pt)); s.renderOrder = 3; s.name = 'heading plate';
+    s.userData.noInk = true; s.userData.noAO = true; s.userData.flat = true; root.add(lod(s, 1e9, 9000));
+    const edge = solidLines(segs([at(pl + pw, pt), at(pl + pw, pt + ph), at(pl, pt + ph)]), { col: P.line, w: 1, opacity: .6 });
+    edge.material.depthTest = false; edge.renderOrder = 3.1; root.add(lod(edge, 1e9, 9000)); }
   // the process line: across each row from drawing to drawing, and from the top row's end back to the bottom row's start
   const S = LAYOUT.sheet, piece = (pts) => {
     const curve = new THREE.CatmullRomCurve3(pts.map(([sx, sy]) => new THREE.Vector3(...at(sx, sy))), false, 'centripetal', .5), n = Math.max(12, Math.round(curve.getLength() / 60)), seg = [];

@@ -385,6 +385,8 @@ const stopOf = (v, n) => Math.max(0, Math.min(n - 1, (v ?? 0) * (n - 1)));
 // Channels: preset, clad, roof (the client's home), dusk (0 day → 1 evening), hl, clock.
 // Anchors: yours, plus one for each neighbour (n-1 … n-6).
 const O = LAYOUT.panels.live;
+/** A piece of a module's roof (its terrace's glass rail): not a window, so never lit by the evening. */
+const underRoof = (o) => { for (let p = o.parent; p; p = p.parent) if (p.name === 'roof') return true; return false; };
 const YOURS = [-100, 0, 250];
 // the neighbours: [x, z, turn, preset, cladding, roof], round the client's home and inside the drawing's frame
 const HOUSES = [
@@ -397,12 +399,23 @@ function build(p) {
   root.userData.anchors = A; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g; stageOf(g, O[0], O[1]);
   const pads = [[YOURS[0], YOURS[2], 1900, 1600, 5], ...HOUSES.map(([x, z, t], i) => { const w = Math.abs(Math.sin(t)) > .5 ? [1500, 1800] : [1800, 1500]; return [x, z, w[0], w[1], i + 11]; })];
   g.add(groundOf({ pads, lawn: true, hills: [[-2200, -3200, 2200, 4], [2600, 3000, 2000, 4], [-200, 3900, 1400, 2.5]], step: .24 }));
+  // ---- the client's home set apart: its lot tinted warm over its lawn (the accent's soft tone), inside its ring
+  { const r = rng(77), mine = decal(2300, 1900, (c, W, D) => {
+      const cx = W / 2, cy = D / 2, n = 28, pts = [];
+      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, k = .9 + r() * .1; pts.push([cx + Math.cos(a) * W / 2 * k, cy + Math.sin(a) * D / 2 * k]); }
+      c.beginPath(); pts.forEach(([x, y], i) => { const [px, py] = pts[(i + n - 1) % n]; i ? c.quadraticCurveTo(px, py, (x + px) / 2, (y + py) / 2) : c.moveTo(x, y); }); c.closePath();
+      c.fillStyle = 'rgba(214, 160, 142, .34)'; c.fill(); c.lineWidth = 2.4; c.strokeStyle = 'rgba(155, 74, 51, .35)'; c.stroke();
+    }, { ppu: .9, y: .5, order: 2, lit: false });
+    mine.position.x += YOURS[0]; mine.position.z += YOURS[2]; g.add(mine); }
   // ---- the neighbours: their homes far from the camera's close look (no rooms), their glass shared so evening lights it
   S.glass = new THREE.MeshStandardMaterial({ color: '#eef2f1', transparent: true, opacity: .12, depthWrite: false, emissive: '#f6c27a', emissiveIntensity: 0, roughness: .4 });
+  S.mine = new THREE.MeshStandardMaterial({ color: '#eef2f1', transparent: true, opacity: .12, depthWrite: false, emissive: '#ffb04a', emissiveIntensity: 0, roughness: .4 });
+  S.myLamp = glow('#ffb860', 300, 0); g.add(S.myLamp);   // (by its porch steps: placed with the home)
+  S.mySpill = pool('#ffc070', 1300, 0); S.mySpill.position.set(YOURS[0], .6, YOURS[2] + 520); g.add(S.mySpill);
   HOUSES.forEach(([x, z, turn, pi, ci, ri], i) => {
     const h = homeOf(homeSpec(pi, ci, ri), { bare: true });
     h.root.position.set(x, 0, z); h.root.rotation.y = turn; g.add(h.root);
-    h.root.traverse(o => { if (o.isMesh && o.material === FH.pane) o.material = S.glass; });
+    h.root.traverse(o => { if (o.isMesh && o.material === FH.pane && !underRoof(o)) o.material = S.glass; });
     const top = Math.max(...h.mods.map(m => m.userData.rest[1])) + 340;
     A[`n-${i + 1}`] = [O[0] + x, top, O[1] + z];
     const lamp = glow('#ffc070', 260, 0); lamp.position.set(x + Math.cos(turn) * 700, 120, z - Math.sin(turn) * 700); g.add(lamp); S.halos.push(lamp);
@@ -420,23 +433,26 @@ function build(p) {
   peopleAt(g, [[YOURS[0] - 650, YOURS[2] + 700, .7], [YOURS[0] - 500, YOURS[2] + 760, 3.6]]);
   // ---- trees: matte canopies round the homes (the neighbourhood's own), ink trees at its edge
   const r = rng(41);
-  for (const [x, z, h] of [[-1300, 200, 780], [-1500, -900, 700], [300, -600, 820], [-300, -2600, 760], [2200, -1500, 700], [2900, 1700, 640], [600, 1300, 720], [-1300, 1900, 760], [-3300, 600, 680], [2000, -400, 600], [-1900, -2200, 740], [300, 2700, 660]]) {
+  // (none stands before a home's corner or on the drawing's dimension lines)
+  // (each placed where, on Live's view, its trunk and canopy cover no home, keep off the client's ring and lot, the
+  // dimension lines, the callout, the paths and one another)
+  for (const [x, z, h] of [[-1660, -1090, 700], [-150, -2860, 760], [2390, -1730, 700], [3250, 1700, 640], [1560, 2100, 720], [-140, 2850, 760], [2450, 140, 600], [-1900, -2200, 740]]) {
     const t = canopyTree({ h: h * (.9 + r() * .2), seed: Math.round(x + z), col: r() < .5 ? P.foliage : '#a6ad8a' }); t.position.set(x, 0, z); g.add(t);
   }
-  for (const [x, z, h, sd] of [[-3000, -1900, 620, 3], [2900, -2200, 560, 6], [2700, 2500, 600, 8]]) { const t = canopyTree({ h, seed: sd, col: '#b4ad86' }); t.position.set(x, 0, z); g.add(t); }
+  for (const [x, z, h, sd] of [[-2900, -1880, 620, 3], [2900, -1650, 560, 6], [2700, 2500, 600, 8]]) { const t = canopyTree({ h, seed: sd, col: '#b4ad86' }); t.position.set(x, 0, z); g.add(t); }
   // ---- the drawing's own words, as the sheet letters them: two dimension lines along the cluster's front edges, COMPLETED
   // HOMES along them; SET IN ONE DAY along the client's home; a dashed ring round its lawn
-  const dim = (a, b, text) => {
+  const dim = (a, b, text, f = .5) => {
     const d = [b[0] - a[0], b[2] - a[2]], L = Math.hypot(...d), n = [-d[1] / L * 60, d[0] / L * 60];
-    g.add(solidLines([a, b, ...slash(a[0], 2, a[2]), ...slash(b[0], 2, b[2]), [a[0] - n[0], 2, a[2] - n[1]], [a[0] + n[0], 2, a[2] + n[1]], [b[0] - n[0], 2, b[2] - n[1]], [b[0] + n[0], 2, b[2] + n[1]]], { col: P.terra, w: 1.1, opacity: .9 }));
+    g.add(lod(solidLines([a, b, ...slash(a[0], 2, a[2]), ...slash(b[0], 2, b[2]), [a[0] - n[0], 2, a[2] - n[1]], [a[0] + n[0], 2, a[2] + n[1]], [b[0] - n[0], 2, b[2] - n[1]], [b[0] + n[0], 2, b[2] + n[1]]], { col: P.terra, w: 1.1, opacity: .9 }), 7000));
     const ang = Math.atan2(-(d[0] - d[1]) * .5 / SQ2, (d[0] + d[1]) / SQ2 * 0 + (d[0] - d[1]) / SQ2) ;
     const sx = (d[0] - d[1]) / SQ2, sy = (d[0] + d[1]) / (2 * SQ2), turn = Math.atan2(-sy, sx);
-    const m = [(a[0] + b[0]) / 2, 0, (a[2] + b[2]) / 2], l = lettering([{ text, px: 12, weight: 700, col: P.terra, track: .22 }], { scale: 4.8, align: 'center', base: 'bottom', turn: turn > Math.PI / 2 || turn < -Math.PI / 2 ? turn + Math.PI : turn });
-    l.position.set(m[0] + n[0] * .8, 2, m[2] + n[1] * .8); g.add(l); void ang;
+    const m = [a[0] + (b[0] - a[0]) * f, 0, a[2] + (b[2] - a[2]) * f], l = lettering([{ text, px: 12, weight: 700, col: P.terra, track: .22 }], { scale: 4.8, align: 'center', base: 'bottom', turn: turn > Math.PI / 2 || turn < -Math.PI / 2 ? turn + Math.PI : turn });
+    l.position.set(m[0] + n[0] * .8, 2, m[2] + n[1] * .8); g.add(lod(l, 7000)); void ang;   // (close up only: too small to read on the whole sheet, as the sheet's own words)
   };
-  dim([-3200, 2, 2500], [-3200, 2, -1300], 'COMPLETED HOMES');
-  dim([-2700, 2, 3000], [1900, 2, 3000], 'EACH SET IN ONE DAY');
-  { const seg = []; for (let i = 0; i < 64; i++) { const a0 = i / 64 * Math.PI * 2, a1 = (i + 1) / 64 * Math.PI * 2; seg.push([YOURS[0] + Math.cos(a0) * 1200, 3, YOURS[2] + Math.sin(a0) * 1000], [YOURS[0] + Math.cos(a1) * 1200, 3, YOURS[2] + Math.sin(a1) * 1000]); } g.add(dotted(seg, { col: P.terra, w: 1.2, dash: 22, gap: 18, opacity: .8 })); }
+  dim([-3700, 2, 2000], [-3700, 2, -1000], 'COMPLETED HOMES', .3);
+  dim([-2100, 2, 3700], [1700, 2, 3700], 'EACH SET IN ONE DAY', .3);
+  { const seg = []; for (let i = 0; i < 64; i++) { const a0 = i / 64 * Math.PI * 2, a1 = (i + 1) / 64 * Math.PI * 2; seg.push([YOURS[0] + Math.cos(a0) * 1200, 3, YOURS[2] + Math.sin(a0) * 1000], [YOURS[0] + Math.cos(a1) * 1200, 3, YOURS[2] + Math.sin(a1) * 1000]); } g.add(dotted(seg, { col: P.terra, w: 2.2, dash: 26, gap: 14, opacity: 1 })); }
   return root;
 }
 
@@ -446,13 +462,18 @@ function update(root, p, ch) {
   // ---- the client's home: built again when its choice changes, its roofs lifted so its rooms show
   if (key !== S.key) {
     S.key = key; if (S.home) g.remove(S.home.root);
-    S.home = homeOf(homeSpec(pi, ci, ri), { near: 5600 }); S.home.root.position.set(...YOURS); g.add(S.home.root);
-    S.home.root.traverse(o => { if (o.isMesh && o.material === FH.pane) o.material = S.glass; });
+    const spec = homeSpec(pi, ci, ri); S.home = homeOf(spec, { near: 5600 }); S.home.root.position.set(...YOURS); g.add(S.home.root);
+    const pc = spec.porch ? [spec.porch.at[0] - spec.porch.size[0] / 2 + 120, spec.porch.at[1] + spec.porch.size[1] / 2 + 90] : [-450, 700];
+    S.myLamp.position.set(YOURS[0] + pc[0], 110, YOURS[2] + pc[1]);
+    S.home.root.traverse(o => { if (o.isMesh && (o.material === FH.pane || o.material === S.glass) && !underRoof(o)) o.material = S.mine; });
   }
   // ---- the evening: the look's dusk, the glass lit, the lamps on
   const dk = eio(Math.max(0, Math.min(1, ch.dusk ?? 0)));
   TUNE.dusk = dk;
-  S.glass.opacity = .12 + .8 * dk; S.glass.emissiveIntensity = 1.1 * dk; S.glass.color.set(dk > .02 ? '#f3d9a8' : '#eef2f1');
+  S.glass.opacity = .12 + .72 * dk; S.glass.emissiveIntensity = .8 * dk; S.glass.color.set(dk > .02 ? '#eed8b0' : '#eef2f1');
+  // the client's home lit warmer and brighter than its neighbours (its rooms still seen through its glass)
+  S.mine.opacity = .12 + .6 * dk; S.mine.emissiveIntensity = 1.7 * dk; S.mine.color.set(dk > .02 ? '#ffd089' : '#eef2f1');
+  S.myLamp.material.opacity = .85 * dk; S.myLamp.visible = dk > .02; S.mySpill.material.opacity = .7 * dk; S.mySpill.visible = dk > .02;
   for (const h of S.halos) { h.material.opacity = .55 * dk; h.visible = dk > .02; }
   for (const p of S.pools) { p.material.opacity = .5 * dk; p.visible = dk > .02; }
   // ---- people on the paths

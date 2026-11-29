@@ -388,6 +388,9 @@ const stopOf = (v, n) => Math.max(0, Math.min(n - 1, (v ?? 0) * (n - 1)));
 const O = LAYOUT.panels.design;
 const ROW = { x: -1500, z0: 1250, gap: 160 };          // the row of types: along -z from z0, their long sides along x
 const HOME = [1650, 0, 120];                            // where the client's home stands
+// each home's own step along the row's way from HOME (cabin, studio, family, hillside): the Hillside's upper floor sits
+// back-left, so it stands 300 further on, its stack pulled apart kept clear of the row, its labels and the ADD arc
+const SHIFT = [0, 0, 0, 300];
 const TYPES = [
   { name: 'Living', size: [1200, H0, 420], clad: 'sage', room: 'living' },
   { name: 'Bedroom', size: [1080, H0, 420], clad: 'birch', room: 'bedroom', skylight: true },
@@ -411,7 +414,7 @@ function build(p) {
     if (t.open) { const beams = new THREE.Group(); for (let k = 0; k < 6; k++) { const b = pbox(10, 12, W - 10, FH.floorEdge); b.position.set(-L / 2 + 40 + k * (L - 80) / 5, H0 - 12, 0); beams.add(b); } for (const zz of [-W / 2 + 6, W / 2 - 6]) { const r = pbox(L - 20, 14, 10, FH.floorEdge); r.position.set(0, H0 - 26, zz); beams.add(r); } mergeStatic(beams); m.add(beams); }
     const pl = texBox(L - 40, B, W - 40, 'concrete'); pl.position.set(at[0], 0, at[2]); g.add(pl);
     const lab = lettering([{ text: t.name.toUpperCase(), px: 13, weight: 600, col: P.terra, track: .18 }], { scale: 4.6, base: 'middle', turn: ALONG_Z });
-    lab.position.set(at[0] + L / 2 + 110, 2, at[2] + W / 2 - 30); g.add(lab);
+    lab.position.set(at[0] + L / 2 + 110, 2, at[2] + W / 2 - 30); g.add(lod(lab, 7000));   // (close up only: too small to read on the whole sheet, as the sheet's own words)
     z -= W + ROW.gap;
   });
   const zEnd = z + ROW.gap;
@@ -424,13 +427,15 @@ function build(p) {
     for (let i = 0; i < 40; i++) seg.push(c.getPoint(i / 40).toArray(), c.getPoint((i + 1) / 40).toArray());
     g.add(dotted(seg, { col: P.terra, w: 1.4, dash: 30, gap: 26, opacity: .85 }));
     const e = c.getPoint(1), d = c.getTangent(1), hd = arrowHead([e.x, e.y, e.z], [d.x, d.z], P.terra, 1.2); hd.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); g.add(hd);
-    const m = c.getPoint(at), lab = lettering([{ text: word, px: 13, weight: 700, col: P.terra, track: .22 }], { scale: 4.6, align: 'center', base: 'bottom' }); lab.position.set(m.x, m.y + 30, m.z); g.add(lab);
+    const m = c.getPoint(at), lab = lettering([{ text: word, px: 13, weight: 700, col: P.terra, track: .22 }], { scale: 4.6, align: 'center', base: 'bottom' }); lab.position.set(m.x, m.y + 30, m.z); lod(lab, 7000); g.add(lab);
   };
   arc([ROW.x + 150, 420, ROW.z0 - 650], [HOME[0] - 420, 780, HOME[2] + 40], 3600, 'STACK');
   arc([ROW.x + 250, 420, zEnd + 450], [HOME[0] - 560, 460, HOME[2] - 520], 1750, 'ADD');
   // ---- the home's own marks, trees, people; the dotted lines of its explode and of the road limits (written as they change)
-  treesAt(g, [[-3200, -1500, 640, 'round', 2], [-2600, 2300, 560, 'round', 5], [3300, -1400, 600, 'bare', 3], [3000, 1700, 520, 'round', 4], [200, -2600, 700, 'round', 6], [800, 2700, 480, 'bare', 9]]);
-  peopleAt(g, [[ROW.x - 820, ROW.z0 + 250, -.4], [HOME[0] - 700, HOME[2] + 900, .5, 'walk'], [HOME[0] + 900, HOME[2] + 700, 2.6]]);
+  // (the first tree stands at the row's far end, by the figure, on paper the step's card leaves clear; the figure by the
+  // home's front corner stands off it, clear of the Hillside's front module pulled apart)
+  treesAt(g, [[-2580, 1040, 640, 'round', 2], [-2600, 2300, 560, 'round', 5], [3300, -1400, 600, 'bare', 3], [3000, 1700, 520, 'round', 4], [200, -2600, 700, 'round', 6], [800, 2700, 480, 'bare', 9]]);
+  peopleAt(g, [[ROW.x - 820, ROW.z0 + 250, -.4], [HOME[0] - 700, HOME[2] + 900, .5, 'walk'], [HOME[0] + 1200, HOME[2] + 1000, 2.6]]);
   S.lines = dotted([[0, 0, 0], [0, 1, 0]], { col: P.line, w: 1, dash: 10, gap: 10, opacity: .7 }); S.lines.visible = false; g.add(S.lines);
   S.road = dotted([[0, 0, 0], [0, 1, 0]], { col: P.terra, w: 1.2, dash: 14, gap: 10, opacity: .9 }); S.road.visible = false; g.add(S.road);
   return root;
@@ -442,7 +447,8 @@ function update(root, p, ch) {
   // ---- a new choice: the home built again, its modules dropping into place one after another
   if (key !== S.key) {
     S.key = key; if (S.home) g.remove(S.home.root);
-    S.home = homeOf(homeSpec(pi, ci, ri), { near: 5600 }); S.home.root.position.set(...HOME); g.add(S.home.root);
+    S.at = [HOME[0] + SHIFT[Math.max(0, Math.min(3, pi))], 0, HOME[2]];
+    S.home = homeOf(homeSpec(pi, ci, ri), { near: 5600 }); S.home.root.position.set(...S.at); g.add(S.home.root);
     S.drop = S.first ? performance.now() : -1e9; S.first = true; S.last = '';
   }
   const H = S.home, now = performance.now(), ex = Math.max(0, Math.min(1, ch.explode ?? .5)), e1 = eio(Math.min(1, ex * 2)), e2 = eio(Math.max(0, ex * 2 - 1));
@@ -462,7 +468,7 @@ function update(root, p, ch) {
   // ---- the dotted lines: from where each module sat to where it is, roofs to their modules; the road limits' boxes
   const ld = `${ex.toFixed(3)}|${dropping}|${key}`;
   if (ld !== S.last) {
-    S.last = ld; const seg = [], [hx, , hz] = HOME;
+    S.last = ld; const seg = [], [hx, , hz] = S.at;
     if (!dropping) for (const m of H.mods) {
       const [L, , W] = m.userData.spec.size, [rx, ry, rz] = m.userData.rest, p = m.position, r = m.userData.roof.position.y;
       for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
@@ -478,14 +484,18 @@ function update(root, p, ch) {
     S.lastRoad = rk; const seg = [];
     if (road > .5 && !dropping) for (const m of H.mods) {
       // a module's envelope on a low-bed: 14 ft wide, 13 ft 6 in above the road (the deck 3 ft 10 in under it)
-      const [L] = m.userData.spec.size, p = m.position, x0 = HOME[0] + p.x - L / 2 - 20, x1 = HOME[0] + p.x + L / 2 + 20, z0 = HOME[2] + p.z - 213, z1 = HOME[2] + p.z + 213, y0 = p.y - 6, y1 = p.y + 411 - 116;
+      const [L] = m.userData.spec.size, p = m.position, x0 = S.at[0] + p.x - L / 2 - 20, x1 = S.at[0] + p.x + L / 2 + 20, z0 = S.at[2] + p.z - 213, z1 = S.at[2] + p.z + 213, y0 = p.y - 6, y1 = p.y + 411 - 116;
       const c = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]];
       for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) seg.push(c[a], c[b]);
     }
     S.road.visible = seg.length > 0; if (seg.length) { S.road.geometry.dispose(); S.road.geometry = new LINES.LineSegmentsGeometry(); S.road.geometry.setPositions(seg.flat(2)); S.road.computeLineDistances(); }
   }
-  // ---- anchors (world): the explode line to the home's right, the home's top, a road box's top corner
-  const hw = [O[0] + HOME[0], 0, O[1] + HOME[2]], a = faceAt(hw, 1250, 40), b = faceAt(hw, 1250, 1050);
-  A['ex-a'] = a; A['ex-b'] = b; A.home = [hw[0], 760, hw[2]];
-  const m0 = H.mods[H.mods.length - 1]; A.road = [O[0] + HOME[0] + m0.position.x + m0.userData.spec.size[0] / 2, m0.position.y + 300, O[1] + HOME[2] + m0.position.z + 213];
+  // ---- anchors (world): the explode line to the home's right, the home's top, a road box's top corner. The line stands
+  // the same for every home, clear of the widest pulled apart (its back module out, its roof up) and of its cast
+  // shadow, and low and short
+  // enough that its stop names keep under the 02 Build exit and its name over the controls below; its foot on the paper
+  // a little nearer than the home's, so Whole sits at the home's base line
+  const hw = [O[0] + HOME[0], 0, O[1] + HOME[2]], foot = [hw[0] + 160, 0, hw[2] + 160], a = faceAt(foot, 1490, 10), b = faceAt(foot, 1490, 665);
+  A['ex-a'] = a; A['ex-b'] = b; A.home = [O[0] + S.at[0], 760, O[1] + S.at[2]];
+  const m0 = H.mods[H.mods.length - 1]; A.road = [O[0] + S.at[0] + m0.position.x + m0.userData.spec.size[0] / 2, m0.position.y + 300, O[1] + S.at[2] + m0.position.z + 213];
 }

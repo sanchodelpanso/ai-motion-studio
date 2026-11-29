@@ -884,8 +884,8 @@
      "anchor": "road",
      "text": "14′-0″ wide · 13′-6″ under bridges",
      "at": [
-      1060,
-      300
+      1100,
+      285
      ],
      "knob": "road",
      "stops": [
@@ -966,8 +966,8 @@
      "anchor": "frame",
      "text": "Frame",
      "at": [
-      1080,
-      250
+      1000,
+      167
      ],
      "hl": [
       "factory.hl",
@@ -979,8 +979,8 @@
      "anchor": "utilities",
      "text": "Services",
      "at": [
-      1080,
-      300
+      1000,
+      203
      ],
      "hl": [
       "factory.hl",
@@ -992,8 +992,8 @@
      "anchor": "insulation",
      "text": "Insulation",
      "at": [
-      1080,
-      350
+      1000,
+      260
      ],
      "hl": [
       "factory.hl",
@@ -1005,8 +1005,8 @@
      "anchor": "cladding",
      "text": "Cladding",
      "at": [
-      1080,
-      400
+      1000,
+      292
      ],
      "hl": [
       "factory.hl",
@@ -1129,11 +1129,20 @@
    "callouts": [
     {
      "on": "site",
+     "anchor": "j-gasket",
+     "text": "Gasket against the weather",
+     "at": [
+      1010,
+      380
+     ]
+    },
+    {
+     "on": "site",
      "anchor": "j-services",
      "text": "Services coupled through",
      "at": [
       1010,
-      300
+      440
      ]
     },
     {
@@ -1142,16 +1151,7 @@
      "text": "Steel plate · 4 bolts",
      "at": [
       1010,
-      360
-     ]
-    },
-    {
-     "on": "site",
-     "anchor": "j-gasket",
-     "text": "Gasket against the weather",
-     "at": [
-      1010,
-      420
+      500
      ]
     }
    ]

@@ -396,14 +396,14 @@ function build(p) {
   const root = new THREE.Group(), g = new THREE.Group(), A = {}, S = { states: [], last: '', lastW: -1 };
   root.userData.anchors = A; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g; stageOf(g, O[0], O[1]);
   const zOf = (u) => LINE.z0 - u * LINE.step;
-  g.add(groundOf({ pads: [[WALL[0] + 100, WALL[2], 520, 460, 4]], hills: [[-2400, -2900, 2000, 4], [2800, 2800, 2200, 4.5], [-800, 3600, 1400, 3]], step: .22 }));
+  g.add(groundOf({ pads: [[WALL[0] + 145, WALL[2], 610, 460, 4]], hills: [[-2400, -2900, 2000, 4], [2800, 2800, 2200, 4.5], [-800, 3600, 1400, 3]], step: .22 }));
   // ---- the floor: a polished slab under the hall, a painted lane along the line, the stations' names along it
   const slab = texBox(2600, 14, 4700, 'slab'); slab.position.set(-50, 0, -650); slab.castShadow = false; g.add(slab);
   const lane = []; for (const x of [-ML / 2 - 70, ML / 2 + 70]) lane.push([x, 15, LINE.z0 + 420], [x, 15, zOf(4) - 420]);
   g.add(solidLines(lane, { col: P.terra, w: 1, opacity: .55 }));
   NAMES.forEach((n, i) => {
     const lab = lettering([{ text: `0${i + 1} ${n.toUpperCase()}`, px: 12, weight: 600, col: P.terra, track: .14 }], { scale: 4.2, base: 'middle', turn: ALONG_Z });
-    lab.position.set(ML / 2 + 200, 15, zOf(i) + MW / 2 - 40); g.add(lab); lod(lab, 1e9, 2400);
+    lab.position.set(ML / 2 + 200, 15, zOf(i) + MW / 2 - 40); g.add(lab); lod(lab, 7000, 2400);
   });
   // the line's arrow along the floor, out to the yard
   { const a = [ML / 2 + 90, 16, LINE.z0 + 300], b = [ML / 2 + 90, 16, zOf(4) - 500]; g.add(solidLines([a, b], { col: P.terra, w: 1.4, opacity: .9 })); g.add(arrowHead([b[0], 17, b[2]], [0, -1], P.terra, 1.2)); }
@@ -446,15 +446,16 @@ function build(p) {
   // ---- the chart: printed beside the line, facing the sheet; its cursor and its status written as the week changes
   S.chart = chartSprite(); lod(S.chart, 7000);
   const C0 = onSheet(-3300, 1040); S.chartAt = [C0[0], 0, C0[1]]; S.chart.position.set(...S.chartAt); g.add(S.chart);
-  S.cursor = solidLines([[0, 0, 0], [0, 1, 0]], { col: P.terra, w: 1.6, opacity: 1 }); S.cursor.renderOrder = 8; S.cursor.material.depthTest = false; g.add(S.cursor);
+  S.cursor = solidLines([[0, 0, 0], [0, 1, 0]], { col: P.terra, w: 1.6, opacity: 1 }); S.cursor.renderOrder = 8; S.cursor.material.depthTest = false; lod(S.cursor, 7000); g.add(S.cursor);
   S.status = null;
+  S.statusHold = lod(new THREE.Group(), 7000); g.add(S.statusHold);   // the week's status (close up only: too small to read on the whole sheet, as the sheet's own words)
   return root;
 }
 
 // the weeks as two dimension strings, as a drawing gives time (refs/sheet-a's "FACTORY PRODUCTION LINE … WEEKS 1-10"):
 // the Fieldhouse home bracketed into its stages, and under it the same home built on its site, three times as long.
 // Laid out in the sheet's pixels as the Build view shows them (drawn three times as fine), k cm of sheet each
-const CH = { k: 4.4, w: 760, h: 170, x0: 112, x1: 742, rows: [46, 108], axis: 158, S: 3 };
+const CH = { k: 4.4, w: 790, h: 170, x0: 128, x1: 742, rows: [46, 108], axis: 158, S: 3 };
 const wx = (w) => CH.x0 + (CH.x1 - CH.x0) * w / 30;
 function chartSprite() {
   const cv = document.createElement('canvas'); cv.width = CH.w * CH.S; cv.height = CH.h * CH.S;
@@ -468,15 +469,16 @@ function chartSprite() {
     for (const m of marks) { const x = wx(m); c.beginPath(); c.moveTo(x - 3.5, y + 3.5); c.lineTo(x + 3.5, y - 3.5); c.stroke(); c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x, y + 6); c.lineWidth = .6; c.stroke(); c.lineWidth = .9; }
     names.forEach((n, i) => { if (!n) return; const a = wx(marks[i]), b = wx(marks[i + 1]); caps(n, (a + b) / 2, y - 6, 8, terra, 600, .12, 'center'); });
   };
-  caps('FIELDHOUSE', 0, CH.rows[0] - 2, 9.5, '#2f2b27', 700, .18); c.fillStyle = '#8f897e'; c.font = font(9, 400); c.fillText('10 weeks, order to keys', 0, CH.rows[0] + 11);
-  caps('BUILT ON SITE', 0, CH.rows[1] - 2, 9.5, '#2f2b27', 700, .18); c.fillStyle = '#8f897e'; c.font = font(9, 400); c.fillText('7 months, order to keys', 0, CH.rows[1] + 11);
+  caps('FIELDHOUSE', 0, CH.rows[0] - 2, 9.5, '#2f2b27', 700, .18); c.fillStyle = P.inkSoft; c.font = font(10.5, 400); c.fillText('10 weeks, order to keys', 0, CH.rows[0] + 12);
+  caps('BUILT ON SITE', 0, CH.rows[1] - 2, 9.5, '#2f2b27', 700, .18); c.fillStyle = P.inkSoft; c.font = font(10.5, 400); c.fillText('7 months, order to keys', 0, CH.rows[1] + 12);
   string(CH.rows[0], [0, 2, 8, 10], ['DESIGN', 'ON THE LINE', 'SET + FINISH']);
   // the pads, poured on site meanwhile: a dashed string under the line's
-  { const y = CH.rows[0] + 13, a = wx(2.6), b = wx(7.4); c.strokeStyle = ink; c.lineWidth = .8; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(a, y); c.lineTo(b, y); c.stroke(); c.setLineDash([]); for (const x of [a, b]) { c.beginPath(); c.moveTo(x, y - 4); c.lineTo(x, y + 4); c.stroke(); } caps('PADS POURED ON SITE, MEANWHILE', (a + b) / 2, y + 11, 7.5, '#6b645a', 600, .1, 'center'); }
+  { const y = CH.rows[0] + 13, a = wx(2.6), b = wx(7.4); c.strokeStyle = ink; c.lineWidth = .8; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(a, y); c.lineTo(b, y); c.stroke(); c.setLineDash([]); for (const x of [a, b]) { c.beginPath(); c.moveTo(x, y - 4); c.lineTo(x, y + 4); c.stroke(); } caps('PADS POURED ON SITE, MEANWHILE', (a + b) / 2, y + 12, 9, P.inkSoft, 600, .1, 'center'); }
   string(CH.rows[1], [0, 5, 9, 15, 18, 22, 29.4], ['DESIGN & PERMITS', 'FOUNDATION', 'FRAMING', 'ROOF', 'SERVICES', 'FINISH']);
   c.strokeStyle = terra; c.lineWidth = 1; for (const w of [10.4, 11.6, 13.2, 15.8, 16.5]) { const x = wx(w), y = CH.rows[1] + 9; c.beginPath(); c.moveTo(x - 2.5, y - 2.5); c.lineTo(x + 2.5, y + 2.5); c.moveTo(x + 2.5, y - 2.5); c.lineTo(x - 2.5, y + 2.5); c.stroke(); }
-  caps('× WEATHER DAYS LOST', wx(10.1), CH.rows[1] + 22, 7.5, terra, 700, .1);
-  for (const [row, w] of [[0, 10], [1, 29.4]]) caps('KEYS', wx(w) + 9, CH.rows[row] + 3, 8, terra, 700, .14);
+  caps('× WEATHER DAYS LOST', wx(10.1), CH.rows[1] + 24, 9, terra, 700, .1);
+  // KEYS after each row's end; the site row's past week 30, where the cursor never reaches
+  caps('KEYS', wx(10) + 12, CH.rows[0] + 3, 8, terra, 700, .14); caps('KEYS', wx(30) + 12, CH.rows[1] + 3, 8, terra, 700, .14);
   const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
   sp.scale.set(CH.w * CH.k, CH.h * CH.k, 1); sp.center.set(0, 1); sp.userData.noInk = true; sp.userData.noAO = true; sp.userData.flat = true; sp.renderOrder = 6;
@@ -569,24 +571,27 @@ function update(root, p, ch) {
   A['wk-a'] = W(...a); A['wk-b'] = W(...b); A['wk-now'] = W(...faceAt(C, u, axisY));
   const w = Math.round(wk);
   if (w !== S.lastW) {
-    S.lastW = w; if (S.status) g.remove(S.status);
+    S.lastW = w; if (S.status) S.statusHold.remove(S.status);
     const fh = w < 2 ? 'designing it with you' : w < 8 ? 'modules on the line, pads poured on site' : w < 9 ? 'set day' : w < 10 ? 'finishing inside' : 'moved in';
     const sb = w < 5 ? 'design and permits' : w < 9 ? 'digging the foundation' : w < 15 ? 'framing (weather permitting)' : w < 18 ? 'the roof' : w < 22 ? 'services' : w < 29 ? 'finishing' : 'moved in';
-    S.status = lettering([{ text: `WEEK ${w}`, px: 15, weight: 700, col: P.terra, track: .2 }, { text: `Fieldhouse: ${fh}.  Built on site: ${sb}.`, px: 15, weight: 400, col: '#4a453f' }], { scale: 4.8, base: 'bottom' });
-    const q = faceAt(C, 0, 40); S.status.position.set(q[0], q[1], q[2]); g.add(S.status);
+    // one line a track, so the longest (weeks 2–7) stays on the paper left of the floor's front corner
+    S.status = lettering([{ text: `WEEK ${w}`, px: 15, weight: 700, col: P.terra, track: .2 }, { text: `Fieldhouse: ${fh}.`, px: 15, weight: 400, col: '#4a453f' }, { text: `Built on site: ${sb}.`, px: 15, weight: 400, col: '#4a453f' }], { scale: 4.8, base: 'bottom' });
+    const q = faceAt(C, 0, 40); S.status.position.set(q[0], q[1], q[2]); S.statusHold.add(S.status);
   }
-  // ---- the sample wall's layers apart along its face (+x of the drawing), the hovered layer warmed, dotted lines back
-  const kL = eio(Math.max(0, Math.min(1, ch.layers ?? 0))), out = { frame: 0, utilities: 85, insulation: 170, cladding: 255 }, hl = Math.round(ch.hl ?? 0);
+  // ---- the sample wall's layers apart along its face (+x of the drawing), the hovered layer warmed, dotted lines back;
+  // the widest gap in front of the services board, so its pipes and conduit show past the insulation
+  const kL = eio(Math.max(0, Math.min(1, ch.layers ?? 0))), out = { frame: 0, utilities: 100, insulation: 260, cladding: 350 }, hl = Math.round(ch.hl ?? 0);
   for (const [name, o] of Object.entries(S.layers)) o.position.z = o.userData.z0 + kL * out[name];
   for (const [n, list] of Object.entries(S.hl)) for (const m of list) { if (!m?.emissive) continue; m.emissive.set(+n === hl ? P.terra : '#000000'); m.emissiveIntensity = +n === hl ? .35 : 0; }
   const lk = kL.toFixed(3);
   if (lk !== S.last) {
     S.last = lk; const seg = [];
-    if (kL > .01) for (const [y, z] of [[16, -140], [306, -140], [306, 140]]) seg.push([WALL[0], y, WALL[2] - z], [WALL[0] + kL * 255 + 22, y, WALL[2] - z]);
+    if (kL > .01) for (const [y, z] of [[16, -140], [306, -140], [306, 140]]) seg.push([WALL[0], y, WALL[2] - z], [WALL[0] + kL * out.cladding + 22, y, WALL[2] - z]);
     // each layer's footprint on the ground where it stands now
     for (const [name, o] of Object.entries(S.layers)) { const x0 = WALL[0] + o.position.z - 8, x1 = x0 + (name === 'insulation' ? 12 : name === 'frame' ? 12 : 4), z0 = WALL[2] - 142, z1 = WALL[2] + 142; seg.push([x0, 2, z0], [x1, 2, z0], [x1, 2, z0], [x1, 2, z1], [x1, 2, z1], [x0, 2, z1], [x0, 2, z1], [x0, 2, z0]); }
     S.lines.visible = seg.length > 0; if (seg.length) { S.lines.geometry.dispose(); S.lines.geometry = new LINES.LineSegmentsGeometry(); S.lines.geometry.setPositions(seg.flat(2)); S.lines.computeLineDistances(); }
   }
   for (const name of Object.keys(out)) A[name] = W(WALL[0] + S.layers[name].position.z - S.layers[name].userData.z0 + 20, 306, WALL[2] - 130);
-  A['ly-a'] = W(WALL[0] + 40, 0, WALL[2] + 210); A['ly-b'] = W(WALL[0] + 340, 0, WALL[2] + 210); A['wall-pin'] = W(WALL[0] + 20, 380, WALL[2] - 150);
+  // the Pull apart handle on plain paper in front of the stand (its speckle ends at z + 230), along the way the layers go
+  A['ly-a'] = W(WALL[0] - 40, 0, WALL[2] + 300); A['ly-b'] = W(WALL[0] + 280, 0, WALL[2] + 300); A['wall-pin'] = W(WALL[0] + 20, 380, WALL[2] - 150);
 }

@@ -229,5 +229,850 @@
       "composition": "",
       "thumb": 1
     }
-  ]
+  ],
+  "review": {
+    "revision": 0,
+    "findings": [
+      {
+        "id": "mx121bs38i6b",
+        "kind": "note",
+        "text": "[should] The station label's backing panel covers the top of the crane mast; the subtitle 'Craned into place in one day' runs over the lattice.\nFix: Move the SET label left/up or shift the crane drawing right so the mast clears the label panel.",
+        "at": 1795909314531,
+        "scenes": [
+          "overview"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 1 “The whole sheet” (overview); at x 15%, y 56% of the lesson; on 04 SET label and crane mast]",
+          "area": {
+            "x": 0.15,
+            "y": 0.56,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795911706326,
+          "why": "Done: 04 Set now sits under its drawing, on clear paper below the panel, so the whole crane (mast, lattice, jib) shows; the overview's measure no longer finds the label on anything. Up wasn't possible: the dashed process line runs between the rows."
+        }
+      },
+      {
+        "id": "mx121bs4whd6",
+        "kind": "note",
+        "text": "[should] The LIVE subtitle panel overlaps the roof of the top-left village house and nearby trees, so the house reads cut off.\nFix: Raise the LIVE label or shift the village drawing down/right to give the label clear air.",
+        "at": 1795909314532,
+        "scenes": [
+          "overview"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 1 “The whole sheet” (overview); at x 44%, y 56% of the lesson; on 05 LIVE label and upper-left house]",
+          "area": {
+            "x": 0.44,
+            "y": 0.56,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795911707962,
+          "why": "Done: 05 Live now sits under the village, on clear paper below its panel and level with 04 Set; the top-left house, its roof and trees show whole. Raising it would have put it on the process line between the rows."
+        }
+      },
+      {
+        "id": "mx121bs5y3sy",
+        "kind": "note",
+        "text": "[minor] The MOVE title and subtitle sit directly on the busy map linework, and the route endpoint marker is near them, reducing legibility.\nFix: Give the label an opaque backing or place it above the map frame.",
+        "at": 1795909314533,
+        "scenes": [
+          "overview"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 1 “The whole sheet” (overview); at x 72%, y 14% of the lesson; on 03 MOVE label on map]",
+          "area": {
+            "x": 0.72,
+            "y": 0.14,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795911709030,
+          "why": "Done: 03 Move now sits on a paper title plate in the map's top-left corner, ruled on its open sides and level with Design and Build, so it reads clear of the map's linework and away from the route's markers. The plate shows on the whole sheet only; the Move step sees the whole map. The paper above the map is narrower than the label, so it couldn't go there."
+        }
+      },
+      {
+        "id": "mx121bs5ku12",
+        "kind": "note",
+        "text": "[minor] The 'Factory – Phoenicia, NY' caption text is tiny and faint over map lines, hard to read at this size.\nFix: Increase the caption font size and contrast.",
+        "at": 1795909314533,
+        "scenes": [
+          "overview"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 1 “The whole sheet” (overview); at x 70%, y 27% of the lesson; on map route caption box]",
+          "area": {
+            "x": 0.7,
+            "y": 0.27,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157792,
+          "why": "The route card is now drawn close up only, as the sheet's own small words are: on the whole sheet it was too small to read at any size that fits, and in Move, where it is read, it keeps its size."
+        }
+      },
+      {
+        "id": "mx121bs6ymm8",
+        "kind": "note",
+        "text": "[minor] Small annotation text ('Week 4…', module labels along the floor) is too small and faint to read.\nFix: Enlarge or drop these annotations on the overview sheet.",
+        "at": 1795909314534,
+        "scenes": [
+          "overview"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 1 “The whole sheet” (overview); at x 25%, y 36% of the lesson; on build week caption and studio labels]",
+          "area": {
+            "x": 0.25,
+            "y": 0.36,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157794,
+          "why": "Dropped on the whole sheet: the week status, the factory's station labels, the studio's type names, Set's status line and Live's dimension words and lines now show close up only (in their own steps). The overview carries the stage headings and drawings."
+        }
+      },
+      {
+        "id": "mx121muxy7zr",
+        "kind": "note",
+        "text": "[should] Tree is cut by the card's top edge, about a third of it missing, and sits right beside the STACK label.\nFix: Move the tree down into the card or remove it.",
+        "at": 1795909328889,
+        "scenes": [
+          "design"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 2 “01 Design” (design), preset Family, clad Signature, roof Flat, road Hide, explode Roofs off; at x 28%, y 3% of the lesson; on tree at top edge above the stack arc]",
+          "area": {
+            "x": 0.28,
+            "y": 0.03,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795913707108,
+          "why": "Done: the tree the card's top edge cut now stands at the row's far end, left of the Living module beside the figure, whole on clear paper. The measure no longer finds anything cut by the card's edge, and on the whole sheet it stays clear of the DESIGN heading."
+        }
+      },
+      {
+        "id": "mx121muxmakr",
+        "kind": "note",
+        "text": "[should] Apart, the tall Hillside stack rises into the ADD arc's landing and crowds the Bath core/Porch labels and module row, so the two groups merge.\nFix: Reduce explode spacing for Hillside, or shift/scale the assembled house down and right so its top stays clear of the row.",
+        "at": 1795909328889,
+        "scenes": [
+          "design"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 2 “01 Design” (design), preset Hillside, clad Signature, roof Flat, road Hide, explode Apart; at x 60%, y 40% of the lesson; on Hillside exploded upper roofs and walls]",
+          "area": {
+            "x": 0.6,
+            "y": 0.4,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795913706058,
+          "why": "Done: the Hillside now stands 300 cm further along the row's way than the other homes (its upper floor sits back-left, the only one that reached the row). Pulled apart, its stack keeps about 60 px of paper from the Porch module and the BATH CORE / PORCH labels and stays under the ADD label, flat or gable roofed. The other homes stand where they did."
+        }
+      },
+      {
+        "id": "mx121muyc7zm",
+        "kind": "note",
+        "text": "[should] The house's right side runs up close to the explode slider and the EXPLODE handle label, leaving little air.\nFix: Shift the house left or move the slider/EXPLODE label right.",
+        "at": 1795909328890,
+        "scenes": [
+          "design"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 2 “01 Design” (design), preset Hillside, clad Signature, roof Flat, road Hide, explode Apart; at x 76%, y 60% of the lesson; on Hillside lower modules beside the slider]",
+          "area": {
+            "x": 0.76,
+            "y": 0.6,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795913705125,
+          "why": "Done: the explode line moved right and down onto clear paper and was shortened. It now keeps about 115–130 px from the widest home pulled apart (Family, Cabin, Hillside, flat or gable), with the line and its name off the house's cast shadow. Its stop names sit under the 02 Build exit, clear of it, and clear of the bare tree."
+        }
+      },
+      {
+        "id": "mx121muyjzbz",
+        "kind": "note",
+        "text": "[minor] The EXPLODE label sits below the drawing, away from the slider it names.\nFix: Place the label at the slider's top or bottom end.",
+        "at": 1795909328890,
+        "scenes": [
+          "design"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 2 “01 Design” (design), preset Family, clad Signature, roof Flat, road Hide, explode Roofs off; at x 80%, y 73% of the lesson; on EXPLODE handle label]",
+          "area": {
+            "x": 0.8,
+            "y": 0.73,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795913703706,
+          "why": "Done: EXPLODE now sits right under the slider's Whole end on open paper, no longer beside the house's bottom corner. The player always sets a handle's name just past its first stop, as WEEK on the Build chart. side -1 only moves the stop names to the line's left, so the name stays at that end, now with the slider alone around it."
+        }
+      },
+      {
+        "id": "mx121muz9imw",
+        "kind": "note",
+        "text": "[minor] The 14′-0″ wide · 13′-6″ under bridges label is not visible in any state, though the step lists it.\nFix: Show the label, or drop it from the step when Road limits is set to Hide.",
+        "at": 1795909328891,
+        "scenes": [
+          "design"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 2 “01 Design” (design), preset Family, clad Signature, roof Flat, road Hide, explode Roofs off; at x 82%, y 55% of the lesson; on road limits label]",
+          "area": {
+            "x": 0.82,
+            "y": 0.55,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795913702726,
+          "why": "Checked: the callout is Show-only by design, and the review never set Road limits to Show. At Show it appears, its leader on the top corner of a module's road box, for Family, Cabin and Hillside, flat and gable, whole and apart. It moved up and right (at 1100, 285) to clear the Hillside's gable eave and the tree above it, and stays clear of the moved slider."
+        }
+      },
+      {
+        "id": "mx121v4gqypx",
+        "kind": "note",
+        "text": "[should] The caption line extends right into the factory floor's front corner; the last words cross the slab edge and lie on the drawing.\nFix: Constrain the caption width (wrap to two lines) or move the caption block lower/left so it clears the floor corner at all weeks.",
+        "at": 1795909339600,
+        "scenes": [
+          "build"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 3 “02 Build” (build), week Week 4; at x 40%, y 71% of the lesson; on Week 4 caption text \"design and permits.\"]",
+          "area": {
+            "x": 0.4,
+            "y": 0.71,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795914144972,
+          "why": "Done: the week status is now three lines (WEEK N / Fieldhouse: … / Built on site: …). Its longest line (weeks 2–7) ends well left of the factory floor's front corner, so no week's caption touches the slab; measured clean at Week 4 and Week 30."
+        }
+      },
+      {
+        "id": "mx121v4h2xp9",
+        "kind": "note",
+        "text": "[minor] Tiny, faint uppercase labels (\"10 weeks, order to keys\", \"+ weather days lost\") are hard to read at this size.\nFix: Raise the chart label size and contrast slightly.",
+        "at": 1795909339601,
+        "scenes": [
+          "build"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 3 “02 Build” (build), week Week 4; at x 16%, y 85% of the lesson; on Gantt chart phase labels and sublabels]",
+          "area": {
+            "x": 0.16,
+            "y": 0.85,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795914148262,
+          "why": "Done: '10 weeks, order to keys' and '7 months, order to keys' go from 9 px pale grey to 10.5 px in the look's darker ink (#6b645a); 'Pads poured on site, meanwhile' and '× Weather days lost' from 7.5 to 9 px. The chart starts a little further right so the larger sublabels keep clear paper before the Week 0 mark and its marker; the rows stay apart."
+        }
+      },
+      {
+        "id": "mx121v4h3e0z",
+        "kind": "note",
+        "text": "[minor] At week 30 the scrubber line rises through the \"KEY!\" label at the end of the Built on site row, crowding it.\nFix: Stop the marker line below the row labels or nudge the \"KEY!\" label so the line passes clear of it.",
+        "at": 1795909339601,
+        "scenes": [
+          "build"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 3 “02 Build” (build), week Week 30; at x 47%, y 82% of the lesson; on Week 30 handle and its vertical marker]",
+          "area": {
+            "x": 0.47,
+            "y": 0.82,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795914150659,
+          "why": "Done: the Built on site row's KEYS now sits past the end of the week track, where the marker never reaches; at Week 30 the marker passes about 10 px left of it. It also no longer runs off the chart's edge (its S was cut off, which is why it read 'KEY!')."
+        }
+      },
+      {
+        "id": "mx1223rninhj",
+        "kind": "note",
+        "text": "[should] The two dotted leaders run close together and cross just right of the panel tops, so it is hard to tell which anchor goes to which label.\nFix: Order the elbow points so leaders don't cross, or stagger the label rows so each leader runs clear.",
+        "at": 1795909350803,
+        "scenes": [
+          "build-wall"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 4 “02 Build · a wall” (build-wall), layers Apart; at x 57%, y 36% of the lesson; on Insulation and Cladding leader lines]",
+          "area": {
+            "x": 0.57,
+            "y": 0.36,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795914621961,
+          "why": "Done: each label now sits level with its layer's dot (Frame 167, Services 203, Insulation 260, Cladding 292 px, in one column), so at Apart every leader is a level line running clear above the panels in front of it, and none cross. At Whole they fan from the one corner, in the same order, without crossing."
+        }
+      },
+      {
+        "id": "mx1223rnog0w",
+        "kind": "note",
+        "text": "[should] The services panel (pipes, conduit) is largely hidden behind the insulation board even at Apart, weakening the layer the step names.\nFix: Increase spacing between layers at Apart or offset layers sideways so the services run is more visible.",
+        "at": 1795909350803,
+        "scenes": [
+          "build-wall"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 4 “02 Build · a wall” (build-wall), layers Apart; at x 40%, y 32% of the lesson; on Services panel behind insulation]",
+          "area": {
+            "x": 0.4,
+            "y": 0.32,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795914619456,
+          "why": "Done: at Apart the layers now stand 0 / 100 / 260 / 350 cm out (were 0 / 85 / 170 / 255), the widest gap in front of the services board, so about four fifths of it shows: both copper runs, the duct and the black conduit. The stand's speckled floor is longer to hold the cladding, the dotted lines run to the cladding's new place, and the step's camera sits a touch wider so all four layers and their lines stay in frame."
+        }
+      },
+      {
+        "id": "mx1223roxfvo",
+        "kind": "note",
+        "text": "[minor] The 'Whole' end label sits on the speckled floor in faint grey and is hard to read.\nFix: Darken the label or give it a paper-coloured backing.",
+        "at": 1795909350804,
+        "scenes": [
+          "build-wall"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 4 “02 Build · a wall” (build-wall), layers Apart; at x 28%, y 77% of the lesson; on WHOLE label on slider]",
+          "area": {
+            "x": 0.28,
+            "y": 0.77,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795914624058,
+          "why": "Done: the Pull apart slider now runs on plain paper in front of the stand (70 cm past the speckle's edge, still along the way the layers move), so its WHOLE label reads on clean paper, at Whole and at Apart."
+        }
+      },
+      {
+        "id": "mx1223rpw323",
+        "kind": "note",
+        "text": "[minor] The control title sits on the floor's edge texture, slightly busy behind the text.\nFix: Move the label off the floor or add a light background.",
+        "at": 1795909350805,
+        "scenes": [
+          "build-wall"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 4 “02 Build · a wall” (build-wall), layers Apart; at x 25%, y 72% of the lesson; on PULL APART label]",
+          "area": {
+            "x": 0.25,
+            "y": 0.72,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795914625751,
+          "why": "Done: with the slider moved off the stand's floor, the PULL APART title sits on plain paper about 50 px clear of the speckle's edge."
+        }
+      },
+      {
+        "id": "mx122fiikq3x",
+        "kind": "note",
+        "text": "[should] The paragraph runs from the plain margin across the map's left border, so the second half of each line lies on contours and the boundary line, uneven and harder to read.\nFix: Narrow the text block to sit within the left margin (≤ ~175 px wide), or give the card a solid paper backing panel.",
+        "at": 1795909366026,
+        "scenes": [
+          "move"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 5 “03 Move” (move), site Catskills, route Legal; at x 14%, y 15% of the lesson; on intro text “A wide load, planned…”]",
+          "area": {
+            "x": 0.14,
+            "y": 0.15,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795915231691,
+          "why": "Done: the Move camera now frames the map right of the card (x 29–88%), so the paragraph sits whole on plain paper. Pulled back a little (span 6230), the map also stays clear of the 04 Set link and the nav, with St. Michaels above the nav; Set's opening move starts from this view."
+        }
+      },
+      {
+        "id": "mx122fijw2ih",
+        "kind": "note",
+        "text": "[should] The rejected dashed route and the faint legal route overlap near Annapolis, and the ANNAPOLIS label is struck through by the lines, so the blocked segment is hard to trace.\nFix: Offset or fade the legal route more in this state and move the Annapolis label clear of the route.",
+        "at": 1795909366027,
+        "scenes": [
+          "move"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 5 “03 Move” (move), site Chesapeake, route Shortest; at x 52%, y 80% of the lesson; on dashed shortest route near Baltimore/Annapolis]",
+          "area": {
+            "x": 0.52,
+            "y": 0.8,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795916454187,
+          "why": "Done: both Chesapeake routes now bend under ANNAPOLIS (threading between it and WASHINGTON), so the name reads whole. At Shortest the legal route is drawn only where it leaves the shortcut (its faint detour west of Baltimore), so wherever both run the dashed blocked run reads alone. The shortcut also passes beside Baltimore's dot and under its name to the tunnel, and the tunnel flag now sits higher, above BALTIMORE."
+        }
+      },
+      {
+        "id": "mx122fikobgu",
+        "kind": "note",
+        "text": "[minor] The red legal route crosses the ANNAPOLIS label, leaving it partly hidden.\nFix: Shift the label left or above the route, or add a paper halo behind city labels.",
+        "at": 1795909366028,
+        "scenes": [
+          "move"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 5 “03 Move” (move), site Chesapeake, route Legal; at x 52%, y 81% of the lesson; on route over ANNAPOLIS label]",
+          "area": {
+            "x": 0.52,
+            "y": 0.81,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795916456142,
+          "why": "Done: the legal route now passes under ANNAPOLIS, about 4 px clear of it and of WASHINGTON below, so the name and its dot read whole."
+        }
+      },
+      {
+        "id": "mx122fikef0x",
+        "kind": "note",
+        "text": "[minor] The route end loops tightly through the target ring and touches the ST. MICHAELS label, crowding the destination.\nFix: End the route at the ring edge and nudge the label right.",
+        "at": 1795909366028,
+        "scenes": [
+          "move"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 5 “03 Move” (move), site Chesapeake, route Legal; at x 58%, y 86% of the lesson; on St. Michaels destination marker and label]",
+          "area": {
+            "x": 0.58,
+            "y": 0.86,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795916457872,
+          "why": "Done: the route now comes down from the north and ends at the ring's edge, on the side away from the name, with no loop; ST. MICHAELS, MD reads clear. Every site's routes now end at their ring's edge the same way."
+        }
+      },
+      {
+        "id": "mx122filov0n",
+        "kind": "note",
+        "text": "[minor] The FIELDHOUSE WORKS label sits close against the route's first segment and road lines, so the origin reads busy.\nFix: Add a light halo behind the label or move it slightly up-left.",
+        "at": 1795909366029,
+        "scenes": [
+          "move"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 5 “03 Move” (move), site Catskills, route Legal; at x 60%, y 35% of the lesson; on factory label and route start]",
+          "area": {
+            "x": 0.6,
+            "y": 0.35,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795916459638,
+          "why": "Done: FIELDHOUSE WORKS and MIFFLINBURG, PA now sit on a halo of the map's own paper, lettered again as the map letters them, so I-80's casing no longer runs through FIELDHOUSE and the origin reads on clean paper. Luray's shortcut also leaves the factory more steeply, clear of MIFFLINBURG and STATE COLLEGE."
+        }
+      },
+      {
+        "id": "mx122ql3unf6",
+        "kind": "note",
+        "text": "[should] The circle and label lie on the upper module's front corner. 'MODULE JOINT' is printed across the wall, glazing and the shadowed edge of the floor below, so it reads poorly and hides the joint it names.\nFix: Move the station off the house, to the right of it on clear ground, with a short leader to the joint line between the two modules.",
+        "at": 1795909380375,
+        "scenes": [
+          "set"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 6 “04 Set” (set), hour 16:00, wind 0; at x 61%, y 58% of the lesson; on station 'A Module joint' on the finished house]",
+          "area": {
+            "x": 0.61,
+            "y": 0.58,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157795,
+          "why": "The station stands on clear ground right of the house, with a short dashed leader to a ring on the joint: at the upper module's corner where it sits on the one below (Family, Studio), or on the seam inside the module below's end (Hillside's cantilever). Shown once the upper module is set, at every preset."
+        }
+      },
+      {
+        "id": "mx122ql4fevv",
+        "kind": "note",
+        "text": "[should] The longer caption runs across the bare tree and the dashed route line with its arrowhead near x 80%, and it ends close to the panel.\nFix: Break the wind warning onto a second line under the hour caption, or start the caption further left so it ends before the tree.",
+        "at": 1795909380376,
+        "scenes": [
+          "set"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 6 “04 Set” (set), hour 07:45, wind 40; at x 75%, y 77% of the lesson; on wind caption '…GUSTS 40 MPH: LIFTS WILL WAIT']",
+          "area": {
+            "x": 0.75,
+            "y": 0.77,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157796,
+          "why": "The gust warning is its own smaller line under the hour's event; both end before the tree and the route's arrowhead, well clear of the panel."
+        }
+      },
+      {
+        "id": "mx122ql4fxa3",
+        "kind": "note",
+        "text": "[minor] The wind scale and its numbers sit inside the crane drawing, between the hook and the mast, so the 30–40 ticks read against the lattice.\nFix: Move the wind gauge into clear space left of the crane, for example near x 25%.",
+        "at": 1795909380376,
+        "scenes": [
+          "set"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 6 “04 Set” (set), hour 07:45, wind 0; at x 38%, y 33% of the lesson; on wind gauge against the crane's jib and hook]",
+          "area": {
+            "x": 0.38,
+            "y": 0.33,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157797,
+          "why": "The wind gauge moved onto open paper left of the crane (about x 18–23%), clear of the jib at its widest swing, the hook, the tree, the parked trailer and the card text."
+        }
+      },
+      {
+        "id": "mx122ql5w5sj",
+        "kind": "note",
+        "text": "[minor] At full wind the knob rides up beside the hook block and jib, so the control merges with the drawing exactly where it matters.\nFix: Relocate the gauge to open ground so the knob's top position is clear of the crane.",
+        "at": 1795909380377,
+        "scenes": [
+          "set"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 6 “04 Set” (set), hour 07:45, wind 40; at x 38%, y 27% of the lesson; on wind knob at 40 next to the hook]",
+          "area": {
+            "x": 0.38,
+            "y": 0.27,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157798,
+          "why": "With the gauge left of the crane, its knob at 40 sits on clear paper, about 70 px from the jib's end and well away from the hook."
+        }
+      },
+      {
+        "id": "mx1232qs31lx",
+        "kind": "note",
+        "text": "[should] Both dotted leaders run long distances across the steel plate, the bolts and the deck surface. They converge near the corner, so it is unclear which dot each label belongs to.\nFix: End each leader on its own part from the right side, without crossing the plate. Put the plate dot on the plate face's right edge and route the gasket leader to the visible seam on the right corner.",
+        "at": 1795909396132,
+        "scenes": [
+          "set-joint"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 7 “04 Set · a joint” (set-joint), gap Open; at x 40%, y 54% of the lesson; on leaders for “Steel plate · 4 bolts” and “Gasket against the weather”]",
+          "area": {
+            "x": 0.4,
+            "y": 0.54,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157799,
+          "why": "Each callout's dot is now on its own part at its right side (plate: its right edge; gasket: the strip's right corner end; services: the pipe's coupling), and the labels run top to bottom as the dots lie, set low enough that the leaders leave over the light cladding: none crosses another or the plate."
+        }
+      },
+      {
+        "id": "mx1232qtqtv4",
+        "kind": "note",
+        "text": "[should] The dot sits on the edge of the lower module's top, beside the pipe rather than on it. The label does not point at the services.\nFix: Move the anchor onto the copper pipe, where the upper and lower runs meet.",
+        "at": 1795909396133,
+        "scenes": [
+          "set-joint"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 7 “04 Set · a joint” (set-joint), gap Open; at x 45%, y 48% of the lesson; on “Services coupled through” anchor dot]",
+          "area": {
+            "x": 0.45,
+            "y": 0.48,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157800,
+          "why": "The services dot is on the copper pipe's coupling, where the upper and lower runs meet; it stays there open and closed."
+        }
+      },
+      {
+        "id": "mx1232quayhx",
+        "kind": "note",
+        "text": "[should] No gasket is visibly drawn at the joint, so the label “Gasket against the weather” points at bare steel and deck.\nFix: Draw a distinct gasket strip on the lower module's top rim in a contrasting colour and anchor the label to it.",
+        "at": 1795909396134,
+        "scenes": [
+          "set-joint"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 7 “04 Set · a joint” (set-joint), gap Open; at x 40%, y 54% of the lesson; on gasket]",
+          "area": {
+            "x": 0.4,
+            "y": 0.54,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157801,
+          "why": "A gasket strip is drawn along the lower module's top rim in ochre, proud of both faces in view, so it reads against the charcoal rim and the steel open, and as a line at the seam once closed; its label points at it."
+        }
+      },
+      {
+        "id": "mx1232qvcgii",
+        "kind": "note",
+        "text": "[minor] State 1 looks identical to State 0, with the knob still at “Open”, so this capture shows no change.\nFix: Capture State 1 with the knob moved toward “Closed” to show the joint seating.",
+        "at": 1795909396135,
+        "scenes": [
+          "set-joint"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 7 “04 Set · a joint” (set-joint), gap Open; at x 16%, y 50% of the lesson; on Lift handle]",
+          "area": {
+            "x": 0.16,
+            "y": 0.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157802,
+          "why": "That was the review's capture, not the lesson: it photographed each knob at its last stop, which is where this step opens (Open). The review now turns each knob to the end away from where the step opens it, so it shows Closed (the wall step had the same fault)."
+        }
+      },
+      {
+        "id": "mx1232qw8rqb",
+        "kind": "note",
+        "text": "[minor] The “Closed” label is small and faint and sits offset from the end of the slider track.\nFix: Align “Closed” to the track end and match the weight of the “Open” label.",
+        "at": 1795909396136,
+        "scenes": [
+          "set-joint"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 7 “04 Set · a joint” (set-joint), gap Open; at x 16%, y 66% of the lesson; on “Closed” label and slider end]",
+          "area": {
+            "x": 0.16,
+            "y": 0.66,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157803,
+          "why": "Both end labels stand 20 px beside their own tick by the same rule; the faint one was the player's colour for the stop the knob is not at (#8F897E, about 3:1). It is now #6B645A on every handle of the drafting lessons; the knob's own stop stays terracotta."
+        }
+      },
+      {
+        "id": "mx123cfh64vu",
+        "kind": "note",
+        "text": "[should] The tail of the lettering ('one day') runs onto the lower-left home's green ground patch and up against its porch. The words straddle two surfaces and crowd the house.\nFix: Shift the dimension line and its lettering further out from the house, or shorten the text so it ends on clear paper before the ground patch.",
+        "at": 1795909408685,
+        "scenes": [
+          "live"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 8 “05 Live” (live), dusk Day; at x 24%, y 72% of the lesson; on 'Each set in one day' dimension lettering]",
+          "area": {
+            "x": 0.24,
+            "y": 0.72,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157803,
+          "why": "The line moved further out from the homes and its words sit a third of the way along it, on clear paper, well below the lower-left home's lawn."
+        }
+      },
+      {
+        "id": "mx123cfi94y1",
+        "kind": "note",
+        "text": "[should] The step is about 'your home', but the central home is barely set apart from its neighbours. Only a small dot and a faint dashed ring mark it, and in Evening it glows just like every other house.\nFix: Give the central home a stronger distinction, such as a tinted ground patch, a heavier outline, or a warmer glow in Evening, so it reads as the subject.",
+        "at": 1795909408686,
+        "scenes": [
+          "live"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 8 “05 Live” (live), dusk Day; at x 49%, y 37% of the lesson; on 'Your home' label and the highlighted central home]",
+          "area": {
+            "x": 0.49,
+            "y": 0.37,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157804,
+          "why": "Your home's lot is tinted warm inside a heavier, solid dashed ring; in the evening its windows glow warmer and brighter than the neighbours' (theirs a touch dimmer), with a lamp by its porch steps and light spilling in front."
+        }
+      },
+      {
+        "id": "mx123cfkp8vc",
+        "kind": "note",
+        "text": "[minor] The lettering's leader line passes behind the gable house's roof and ground patch, and the line crosses the drawing around the words.\nFix: Move the 'Completed homes' dimension line clear of the gable house, or end it before the roof.",
+        "at": 1795909408688,
+        "scenes": [
+          "live"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 8 “05 Live” (live), dusk Day; at x 25%, y 37% of the lesson; on 'Completed homes' lettering]",
+          "area": {
+            "x": 0.25,
+            "y": 0.37,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157805,
+          "why": "The line moved out past the homes' lots and is shorter, so on screen it stays above the gable roof and clear of every lawn; its words a third of the way along it."
+        }
+      },
+      {
+        "id": "mx123cfksr5m",
+        "kind": "note",
+        "text": "[minor] The tree sits squarely over the corner of the upper-left home and cuts its glazed facade, which looks careless next to the central subject.\nFix: Nudge the tree a little left or right so it frames the house rather than covering its corner.",
+        "at": 1795909408688,
+        "scenes": [
+          "live"
+        ],
+        "anchor": {
+          "section": "scene",
+          "quote": "[Lesson: step 8 “05 Live” (live), dusk Day; at x 39%, y 35% of the lesson; on tree in front of the upper-left home]",
+          "area": {
+            "x": 0.39,
+            "y": 0.35,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "by": "Visual review",
+        "resolved": {
+          "at": 1795970157806,
+          "why": "That tree is gone, and the village's other trees were placed again the same way: none now stands on a home's corner or glazing, or inside your home's ring (one stood through the lower-left home's roof)."
+        }
+      }
+    ]
+  }
 }

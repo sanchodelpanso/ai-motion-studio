@@ -397,13 +397,14 @@ const VISIT = [.5, .25, .25, .5];
 const T_IN = 9, T_BRAKE = 3.2, T_OUT = 7, T_ACC = 4.5;        // seconds of the truck's own time: in (cruise, brake), out (pull away, cruise)
 const DAY = [7, 16];
 const JD = { at: [1750, 0, -700] };                         // DETAIL A, the module joint: where it stands
+const JS = { at: [699, 0, -1268], end: [317, 0, -887] };    // the joint's station on clear ground right of the house; where its leader ends (by its circle)
 
 function build(p) {
   const root = new THREE.Group(), g = new THREE.Group(), anchors = {}, S = { key: '', lifts: [], hold: false, last: '' };
   root.userData.anchors = anchors; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g; stageOf(g, O[0], O[1]);
   // ---- the ground: contours with the pads cut out (the home's, the crane's), gravel on them
   g.add(groundOf({ pads: [[0, 0, 2000, 1700, 5]], hills: [[-2400, -2600, 2400, 6], [2800, 1600, 2200, 4.5], [800, -3900, 1500, 3], [-2600, 3600, 1300, 2.5]], step: .2, tilt: 1.2 }));
-  treesAt(g, [[-200, -2100, 700, 'round', 2], [-3600, 1100, 640, 'round', 3], [-2900, 2500, 520, 'bare', 4], [2600, 300, 480, 'bare', 8]]);
+  treesAt(g, [[-200, -2100, 700, 'round', 2], [-3600, 1100, 640, 'round', 3], [-2900, 2500, 520, 'bare', 4], [2000, 100, 480, 'bare', 8]]);
   peopleAt(g, [[-700, 640, -.6], [600, 640, 2.2, 'walk'], [-1050, 1000, .9]]);
   // ---- the drafting marks: the home's length along its front, its height up the side
   const terra = { col: P.terra, w: 1.1, opacity: .95 }, L = 1200, zf = 950;
@@ -418,6 +419,7 @@ function build(p) {
   const dayA = onSheet(-3200, 1180), dayB = onSheet(900, 1180);
   S.day = [[dayA[0], 0, dayA[1]], [dayB[0], 0, dayB[1]]];
   S.status = null;
+  S.statusHold = lod(new THREE.Group(), 7000); g.add(S.statusHold);   // the hour's status (close up only: too small to read on the whole sheet, as the sheet's own words)
   // ---- DETAIL A, the module joint, drawn full size on its own stand beside the site: the corner of a module below (its
   // wall, the roof's rim and membrane on it) and of the module that sits on it (its floor cassette, its cladding); between
   // them the steel plate and its bolts across the seam, the gasket along it, a service pipe coupled through. The close-up
@@ -439,12 +441,30 @@ function build(p) {
     // the plate, its bolts and washers; the gasket; the lower pipe and its coupling (they stay on the module below)
     const plate = pbox(70, 60, 3, steel); plate.position.set(J[0] + 60, 120, J[2] + 82); d.add(plate);
     for (const [bx, by] of [[-22, 10], [22, 10], [-22, 46], [22, 46]]) { const w = new THREE.Mesh(shared('washer', () => new THREE.CylinderGeometry(6, 6, 1.5, 16).rotateX(Math.PI / 2)), steel); w.position.set(J[0] + 60 + bx, 120 + by, J[2] + 84.5); d.add(w); const b = new THREE.Mesh(shared('bolt', () => new THREE.CylinderGeometry(4, 4, 5, 6).rotateX(Math.PI / 2)), steel); b.position.set(J[0] + 60 + bx, 120 + by, J[2] + 87); d.add(b); }
-    const gk = pbox(150, 7, 7, rubber); gk.position.set(J[0] - 2, 140, J[2] + 76); d.add(gk); const gk2 = pbox(7, 7, 150, rubber); gk2.position.set(J[0] + 76, 140, J[2] - 2); d.add(gk2);
+    // the gasket: a strip along the lower module's top rim, proud of its two faces in view (so a line of it shows at the
+    // seam once closed), in a colour that reads against the charcoal rim and the steel; on the front it stops at the plate
+    const gasket = FH.jointGasket ??= mat(P.mustardDeep);
+    const gf = pbox(104, 8, 12, gasket); gf.position.set(J[0] - 30, 136, J[2] + 82); d.add(gf);
+    const gr = pbox(12, 8, 156, gasket); gr.position.set(J[0] + 82, 136, J[2] - 2); d.add(gr);
+    void rubber;
     d.add(rod([J[0] + 84, 40, J[2] - 30], [J[0] + 84, 138, J[2] - 30], 4, copper)); const ring = pbox(14, 9, 14, steel); ring.position.set(J[0] + 84, 133, J[2] - 30); d.add(ring);
     g.add(lod(d, 2300));
     const title = lettering([{ text: 'DETAIL A', px: 13, weight: 700, col: P.terra, track: .24 }, { text: 'MODULE JOINT · FULL SIZE', px: 11, weight: 600, col: '#6b645a', track: .16 }], { scale: 1.25, align: 'center' });
     const tq = faceAt([J[0], 0, J[2]], 0, -95); title.position.set(tq[0], tq[1], tq[2]); g.add(title); lod(title, 2600);
   }
+  // ---- the home's joint station stands on clear ground right of the house (JS.at), with a short leader from the seam
+  // between its modules (a ring on the seam, dashes to the station's circle); drawn over the house, shown while the
+  // station is (once an upper module is set), on the stage close up only
+  { const ld = S.jLead = new THREE.Group(), near = new THREE.Group(), lineCol = P.terra;
+    const line = dotted([[0, 0, 0], [0, 1, 0]], { col: lineCol, w: 1.6, dash: 30, gap: 16, opacity: 1 });
+    const ringPts = []; for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI * 2; ringPts.push(faceAt([0, 0, 0], Math.cos(a) * 30, Math.sin(a) * 30)); }
+    const ring = solidLines(segs(ringPts), { col: lineCol, w: 1.6, opacity: 1 });
+    const dot = new THREE.Mesh(shared('jlead-dot', () => new THREE.CircleGeometry(30, 28)), new THREE.MeshBasicMaterial({ color: P.paper, depthTest: false, transparent: true, opacity: .95 }));
+    dot.lookAt(TOWARD); dot.userData.noInk = true;
+    // (the line, then the paper dot over its end, then the ring round the dot)
+    [line, dot, ring].forEach((o, i) => { o.renderOrder = 30 + i; o.material.depthTest = false; ld.add(o); });
+    // (lod shows and hides the outer group by the view's span; the leader's own showing is the inner one's)
+    ld.userData = { line, mark: [ring, dot] }; ld.visible = false; near.add(ld); g.add(lod(near, 9000)); }
   // ---- the crane (its parts from the kit) and the truck, when the kit's file lands; the home now
   S.hook = new THREE.Group(); g.add(S.hook);
   S.cables = solidLines([[0, 0, 0], [0, 1, 0]], { col: '#4a4744', w: 1.4, opacity: .95 }); g.add(S.cables);
@@ -625,17 +645,17 @@ function update(root, p, ch) {
     } else A.truck = null;
   }
   // ---- the status line over the day line, written again only when it changes
-  const status = event + (hold && !event.includes('HOLD') ? ` · GUSTS ${mph} MPH: LIFTS WILL WAIT` : '');
+  const warn = hold && !event.includes('HOLD') ? `GUSTS ${mph} MPH: LIFTS WILL WAIT` : '', status = `${event}|${warn}`;
   if (status !== S.last) {
-    S.last = status; if (S.status) g.remove(S.status);
-    S.status = lettering([{ text: status, px: 15, weight: 600, col: P.terra, track: .14 }], { scale: 6.5, base: 'bottom' });
-    const a = S.day[0], q = faceAt(a, 0, 220); S.status.position.set(q[0], q[1], q[2]); g.add(S.status);
+    S.last = status; if (S.status) S.statusHold.remove(S.status);
+    S.status = lettering([{ text: event, px: 15, weight: 600, col: P.terra, track: .14 }, ...(warn ? [{ text: warn, px: 12, weight: 600, col: P.terra, track: .14 }] : [])], { scale: 6.5, base: 'bottom' });
+    const a = S.day[0], q = faceAt(a, 0, 220); S.status.position.set(q[0], q[1], q[2]); S.statusHold.add(S.status);
   }
   // ---- anchors (world): the day line and where the hour is on it, the wind line by the mast, the home, a joint
   const W = (x, y, z) => [g.position.x + x, y, g.position.z + z];
   A['day-a'] = W(...S.day[0]); A['day-b'] = W(...S.day[1]);
   const k = (h - DAY[0]) / (DAY[1] - DAY[0]); A['day-now'] = W(S.day[0][0] + (S.day[1][0] - S.day[0][0]) * k, 0, S.day[0][2] + (S.day[1][2] - S.day[0][2]) * k);
-  const wa = faceAt([CR.at[0], 0, CR.at[2]], -430, 380), wb = faceAt([CR.at[0], 0, CR.at[2]], -430, 1150);
+  const wa = faceAt([CR.at[0], 0, CR.at[2]], -1855, 688), wb = faceAt([CR.at[0], 0, CR.at[2]], -1855, 1376);
   A['wind-a'] = W(...wa); A['wind-b'] = W(...wb);
   const nx = onSheet(2700, 300); A.home = W(0, 760, 0); A.next = W(nx[0], 0, nx[1]);
   const top = S.lifts.find(it => it.kind === 'module' && it.rest[1] > 100);
@@ -643,10 +663,25 @@ function update(root, p, ch) {
   A.hold = W(CR.at[0], 2150 * CR.s, CR.at[2]);
   // the joint's detail: its parts, the line that opens it, the mark that leads to it
   { const J = JD.at, gy = gapK * 70; S.jUp.position.y = 140 + gy;
-    A['j-plate'] = W(J[0] + 60, 150, J[2] + 86); A['j-gasket'] = W(J[0] - 20, 141, J[2] + 80); A['j-services'] = W(J[0] + 86, 150 + gy * .5, J[2] - 30);
+    // each callout's dot on its own part, at the side the labels are on (right): the plate's right edge, the gasket's
+    // end at the right corner, the coupling where the pipe's two runs meet (it stays on the lower run)
+    A['j-plate'] = W(J[0] + 90, 150, J[2] + 85); A['j-gasket'] = W(J[0] + 88, 140, J[2] - 70); A['j-services'] = W(J[0] + 86, 137, J[2] - 30);
     A['gap-a'] = W(...faceAt([J[0], 0, J[2]], -235, 30)); A['gap-b'] = W(...faceAt([J[0], 0, J[2]], -235, 230));
-    // the mark that opens it: at the home's own joint (its first upper module's corner), once that module is set
+    // the mark that opens it: on clear ground right of the house, once its first upper module is set; its leader from the
+    // seam that module sits on, on its front face just inside the module below's right end
     const upSet = S.lifts.find(it => it.kind === 'module' && it.rest[1] > 100 && it.on === 'set');
-    A['joint-pin'] = upSet ? W(upSet.rest[0] + upSet.size[0] / 2 - 40, upSet.rest[1] + 40, upSet.rest[2] - upSet.size[2] / 2) : null; }
+    A['joint-pin'] = upSet ? W(...JS.at) : null;
+    S.jLead.visible = !!upSet;
+    if (upSet && S.jLeadKey !== S.key) {
+      S.jLeadKey = S.key;
+      const zf = upSet.rest[2] + upSet.size[2] / 2, below = S.lifts.filter(it => it.kind === 'module' && it.rest[1] < 100 && Math.abs(it.rest[2] - zf + 1) <= it.size[2] / 2);
+      // (an upper module overhanging the one below by a little: its corner reads as the joint; by a lot, a cantilever:
+      // the seam just inside the end of the module below)
+      const xu = upSet.rest[0] + upSet.size[0] / 2, xl = Math.max(...below.map(it => it.rest[0] + it.size[0] / 2), -1e9);
+      const xr = xl < -1e8 ? xu - 60 : xu - xl <= 150 ? xu - 20 : xl - 60, seam = [xr, upSet.rest[1], zf];
+      const { line, mark } = S.jLead.userData;
+      line.geometry.setPositions([...seam, ...JS.end]); line.computeLineDistances();
+      for (const m of mark) m.position.set(...seam);
+    } }
 }
 const fmt = (h) => { const hh = Math.floor(h + 1e-6), mm = Math.round((h - hh) * 60 / 15) * 15; return `${String(mm === 60 ? hh + 1 : hh).padStart(2, '0')}:${String(mm === 60 ? 0 : mm).padStart(2, '0')}`; };

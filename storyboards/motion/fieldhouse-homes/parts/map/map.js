@@ -388,25 +388,30 @@ const stopOf = (v, n) => Math.max(0, Math.min(n - 1, (v ?? 0) * (n - 1)));
 const O = LAYOUT.panels.move;
 const MAP = { lat: [38.25, 42.55], lon: [-80.7, -73.45], lat0: 40.4, w: 2800, h: 2181, size: 6500 };
 const MK = MAP.w / ((MAP.lon[1] - MAP.lon[0]) * Math.cos(MAP.lat0 * Math.PI / 180)), MS = MAP.size / MAP.w;
-// the sites: their routes (lat, lon) from the factory, where the shortcut fails and why, the card's figures
+// the sites: their routes (lat, lon) from the factory, where the shortcut fails and why, the card's figures. The routes
+// keep clear of the names map.py letters (a city's name lies right of its dot): they pass beside a dot rather than
+// through it (Harrisburg, Scranton, Hagerstown, Winchester, Newburgh, Kingston), under Annapolis's name (and over
+// Washington's), round Baltimore's and State College's; St. Michaels is reached from the north, away from its name.
+// Where both routes run, their points are the same (at Shortest the legal one is drawn only where it leaves the other).
 const FACTORY_LL = [40.92, -77.05];
+const RING = 58; // the site ring's edge, in cm from its centre: where a route ends
 const SITES = [
   { name: 'Lake Harmony, PA', at: [41.05, -75.60],
     legal: [[40.92, -77.05], [40.96, -76.88], [41.01, -76.85], [41.00, -76.45], [41.00, -75.98], [41.06, -75.78], [41.05, -75.60]],
     short: [[40.92, -77.05], [40.96, -76.88], [40.85, -76.45], [40.82, -75.98], [40.87, -75.73], [41.00, -75.65], [41.05, -75.60]],
     stop: 4, why: 'LOW RAIL BRIDGE, JIM THORPE · 12′-8″ CLEAR · LOAD 14′-4″', miles: [118, 97], hours: ['2 H 50', '2 H 20'], note: 'Daylight only' },
   { name: 'Phoenicia, NY', at: [42.08, -74.31],
-    legal: [[40.92, -77.05], [40.96, -76.88], [41.01, -76.85], [41.00, -76.45], [41.00, -75.98], [41.24, -75.85], [41.41, -75.66], [41.32, -74.80], [41.45, -74.42], [41.50, -74.03], [41.75, -74.09], [41.93, -74.00], [42.00, -74.15], [42.08, -74.31]],
-    short: [[40.92, -77.05], [40.96, -76.88], [41.01, -76.85], [41.00, -76.45], [41.00, -75.98], [41.24, -75.85], [41.41, -75.66], [41.58, -75.26], [41.61, -75.06], [41.80, -74.75], [41.98, -74.55], [42.08, -74.31]],
+    legal: [[40.92, -77.05], [40.96, -76.88], [41.01, -76.85], [41.00, -76.45], [41.00, -75.98], [41.24, -75.85], [41.355, -75.67], [41.32, -74.80], [41.45, -74.42], [41.50, -74.05], [41.75, -74.09], [41.93, -74.03], [41.99, -74.17], [42.08, -74.31]],
+    short: [[40.92, -77.05], [40.96, -76.88], [41.01, -76.85], [41.00, -76.45], [41.00, -75.98], [41.24, -75.85], [41.46, -75.68], [41.58, -75.26], [41.61, -75.06], [41.80, -74.75], [41.98, -74.55], [42.08, -74.31]],
     stop: 9, why: 'RIVER BRIDGE, NARROWSBURG · 20 T LIMIT · LOAD 38 T', miles: [246, 214], hours: ['5 H 40', '5 H 05'], note: 'Daylight only · NY permit' },
   { name: 'Luray, VA', at: [38.67, -78.46],
-    legal: [[40.92, -77.05], [40.80, -76.86], [40.29, -76.88], [40.20, -77.19], [39.94, -77.66], [39.64, -77.72], [39.46, -77.96], [39.19, -78.16], [38.99, -78.36], [38.65, -78.67], [38.67, -78.46]],
-    short: [[40.92, -77.05], [40.60, -77.57], [40.25, -77.75], [39.70, -78.18], [39.19, -78.16], [38.92, -78.19], [38.67, -78.46]],
+    legal: [[40.92, -77.05], [40.80, -76.86], [40.29, -76.925], [40.20, -77.19], [39.94, -77.66], [39.64, -77.755], [39.46, -77.96], [39.20, -78.195], [38.99, -78.36], [38.65, -78.67], [38.67, -78.46]],
+    short: [[40.92, -77.05], [40.45, -77.36], [40.25, -77.75], [39.70, -78.18], [39.20, -78.195], [38.92, -78.19], [38.67, -78.46]],
     stop: 3, why: 'SIDELING HILL GRADE · 9% · OVER THE 6% LIMIT', miles: [238, 205], hours: ['5 H 15', '4 H 50'], note: 'Daylight only · VA permit' },
   { name: 'St. Michaels, MD', at: [38.785, -76.22],
-    legal: [[40.92, -77.05], [40.80, -76.86], [40.29, -76.88], [39.96, -76.73], [39.72, -76.68], [39.36, -76.64], [39.22, -76.70], [39.00, -76.62], [38.98, -76.49], [38.99, -76.38], [38.95, -76.25], [38.77, -76.08], [38.785, -76.22]],
-    short: [[40.92, -77.05], [40.80, -76.86], [40.29, -76.88], [39.96, -76.73], [39.72, -76.68], [39.30, -76.61], [39.255, -76.58], [39.00, -76.55], [38.98, -76.49], [38.99, -76.38], [38.95, -76.25], [38.77, -76.08], [38.785, -76.22]],
-    stop: 6, why: 'HARBOR TUNNEL · 13′-6″ CLEAR · NO WIDE LOADS', miles: [206, 196], hours: ['4 H 45', '4 H 25'], note: 'Bay Bridge Mon–Thu, 9 am–2 pm' },
+    legal: [[40.92, -77.05], [40.80, -76.86], [40.29, -76.925], [39.96, -76.73], [39.72, -76.68], [39.36, -76.64], [39.22, -76.70], [39.00, -76.62], [38.94, -76.505], [38.905, -76.40], [38.90, -76.30], [38.785, -76.22]],
+    short: [[40.92, -77.05], [40.80, -76.86], [40.29, -76.925], [39.96, -76.73], [39.72, -76.68], [39.25, -76.63], [39.23, -76.585], [39.00, -76.55], [38.94, -76.505], [38.905, -76.40], [38.90, -76.30], [38.785, -76.22]],
+    stop: 6, flagY: -.8, why: 'HARBOR TUNNEL · 13′-6″ CLEAR · NO WIDE LOADS', miles: [206, 196], hours: ['4 H 45', '4 H 25'], note: 'Bay Bridge Mon–Thu, 9 am–2 pm' },
 ];
 
 function build(p) {
@@ -422,6 +427,27 @@ function build(p) {
   { const W = MAP.size, H = MAP.size * MAP.h / MAP.w, box = (o) => { const c = [[-o, o], [W + o, o], [W + o, -H - o], [-o, -H - o]].map(([u, v]) => faceAt(S.tl, u, v)); return [c[0], c[1], c[1], c[2], c[2], c[3], c[3], c[0]]; };
     for (const [o, w, op] of [[0, 1.4, .8], [46, .7, .55]]) { const l = solidLines(box(o), { col: P.line, w, opacity: op }); l.material.depthTest = false; l.renderOrder = 2; l.userData.noInk = true; g.add(l); } }
   MODELS.texture(ASSETS + 'map/map.jpg').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; sm.map = t; sm.needsUpdate = true; });
+  // the factory's names on a halo of the map's own paper: map.py letters them over I-80's casing, by the routes' start,
+  // so they are lettered again here as map.py does (Arial, tracked, ending 20 px left of the factory), in map px
+  {
+    const fx = (FACTORY_LL[1] - MAP.lon[0]) * Math.cos(MAP.lat0 * Math.PI / 180) * MK, fy = (MAP.lat[1] - FACTORY_LL[0]) * MK;
+    const X0 = fx - 382, Y0 = fy - 56, X1 = fx - 12, Y1 = fy + 16, R2 = 2, box = [fx - 373, fy - 47, fx - 17, fy + 7]; // the baked names' box
+    const cv = document.createElement('canvas'); cv.width = Math.ceil((X1 - X0) * R2); cv.height = Math.ceil((Y1 - Y0) * R2);
+    const c = cv.getContext('2d'); c.scale(R2, R2); c.translate(-X0, -Y0); c.fillStyle = '#f4f2e8';
+    c.filter = 'blur(4px)'; c.fillRect(box[0] - 4, box[1] - 4, box[2] - box[0] + 5, box[3] - box[1] + 8); c.filter = 'none';
+    c.fillRect(box[0], box[1], box[2] - box[0], box[3] - box[1]);
+    const word = (s, size, weight, track, col, base) => {
+      c.font = `${weight} ${size}px Arial, "Helvetica Neue", Helvetica, sans-serif`; c.fillStyle = col; c.textBaseline = 'alphabetic';
+      let x = fx - 20 - ([...s].reduce((w, ch) => w + c.measureText(ch).width, 0) + track * size * (s.length - 1));
+      for (const ch of s) { c.fillText(ch, x, base); x += c.measureText(ch).width + track * size; }
+    };
+    word('FIELDHOUSE WORKS', 27, 700, .16, '#9b4a33', fy - 48 + 24.5); word('MIFFLINBURG, PA', 22, 400, .12, '#4a453f', fy - 19 + 20);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false, toneMapped: false }));
+    const q = faceAt(S.tl, X0 * MS, -Y0 * MS); s.position.set(q[0] + TOWARD.x * 10, q[1] + TOWARD.y * 10, q[2] + TOWARD.z * 10);
+    s.center.set(0, 1); s.scale.set((X1 - X0) * MS, (Y1 - Y0) * MS, 1); s.renderOrder = 3;
+    s.userData.noInk = true; s.userData.noAO = true; s.userData.flat = true; g.add(s);
+  }
   // the routes (written when the choice changes), the flag, the convoy, the site's ring
   const over = (l, ord) => { l.material.depthTest = false; l.renderOrder = ord; g.add(l); return l; };
   S.legal = over(solidLines([[0, 0, 0], [0, 1, 0]], { col: P.terra, w: 3.2, opacity: .95 }), 4);
@@ -430,6 +456,7 @@ function build(p) {
   S.convoy = [S.dot('#3a3530', 52), S.dot(P.terra, 78), S.dot('#3a3530', 52)];
   S.ring = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d'); c.lineWidth = 8; c.strokeStyle = P.terra; c.beginPath(); c.arc(64, 64, 52, 0, 7); c.stroke(); c.lineWidth = 3; c.beginPath(); c.arc(64, 64, 34, 0, 7); c.stroke(); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, depthWrite: false, toneMapped: false })); s.scale.set(150, 150, 1); s.renderOrder = 5; s.userData.noInk = true; s.userData.flat = true; g.add(s); return s; })();
   S.flag = null; S.card = null;
+  S.cardHold = lod(new THREE.Group(), 7000); g.add(S.cardHold);   // the route card (close up only: too small to read on the whole sheet, as the sheet's own words)
   return root;
 }
 
@@ -440,11 +467,16 @@ function update(root, p, ch) {
   // ---- a new choice: the routes drawn again, the flag and the card written again
   if (si !== S.site || ri !== S.route) {
     S.site = si; S.route = ri;
-    const pts = (list) => { const out = []; const P3 = list.map(([la, lo]) => S.at(la, lo, 20)); for (let i = 1; i < P3.length; i++) out.push(P3[i - 1], P3[i]); return out.flat(); };
-    S.legal.geometry.setPositions(pts(site.legal)); S.legal.material.opacity = ri ? .35 : .95;
-    S.short.visible = !!ri; if (ri) { S.short.geometry.dispose(); S.short.geometry = new LINES.LineSegmentsGeometry(); S.short.geometry.setPositions(pts(site.short)); S.short.computeLineDistances(); }
-    // the path the convoy drives: the legal route, or the shortcut up to its flag
-    const path = (ri ? site.short.slice(0, site.stop + 1) : site.legal).map(([la, lo]) => new THREE.Vector3(...S.at(la, lo, 30)));
+    // a route in the world, its last point drawn back to the ring's edge (the route meets the ring, never crosses it)
+    const way = (list, lift) => { const q = list.map(([la, lo]) => S.at(la, lo, lift)), n = q.length, a = q[n - 2], b = q[n - 1], t = Math.min(1, RING / (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) || 1)); q[n - 1] = [0, 1, 2].map(k => b[k] + (a[k] - b[k]) * t); return q; };
+    const pts = (q, keep) => { const out = []; for (let i = 1; i < q.length; i++) if (!keep || keep(i)) out.push(q[i - 1], q[i]); return out.flat(); };
+    // at Shortest the legal route is drawn faint, and only where it leaves the shortcut: where both run, the dashes read alone
+    const key = (i, list) => list[i - 1].join() + '|' + list[i].join(), shared = new Set(site.short.slice(1).map((_, i) => key(i + 1, site.short)));
+    const legal = pts(way(site.legal, 20), ri ? (i) => !shared.has(key(i, site.legal)) : null);
+    S.legal.visible = legal.length > 0; if (S.legal.visible) S.legal.geometry.setPositions(legal); S.legal.material.opacity = ri ? .35 : .95;
+    S.short.visible = !!ri; if (ri) { S.short.geometry.dispose(); S.short.geometry = new LINES.LineSegmentsGeometry(); S.short.geometry.setPositions(pts(way(site.short, 20))); S.short.computeLineDistances(); }
+    // the path the convoy drives: the legal route to the ring's edge, or the shortcut up to its flag
+    const path = (ri ? site.short.slice(0, site.stop + 1).map(([la, lo]) => S.at(la, lo, 30)) : way(site.legal, 30)).map(q => new THREE.Vector3(...q));
     S.path = new THREE.CatmullRomCurve3(path, false, 'centripetal', .2); S.pathLen = S.path.getLength();
     const ring = S.at(site.at[0], site.at[1], 40); S.ring.position.set(...ring);
     if (S.flag) g.remove(S.flag); S.flag = null;
@@ -453,11 +485,12 @@ function update(root, p, ch) {
       S.flag = lettering([{ text: `✕  ${site.why}`, px: 13, weight: 700, col: P.terra, track: .08 }], { scale: 5, base: 'bottom', depthTest: false, order: 9 });
       // a paper plate ruled in terracotta behind the words, as a drawing's warning note
       const cv = S.flag.material.map.image, c = cv.getContext('2d'); c.globalCompositeOperation = 'destination-over'; c.fillStyle = 'rgba(249,247,241,.97)'; c.fillRect(0, 0, cv.width, cv.height); c.globalCompositeOperation = 'source-over'; c.strokeStyle = P.terra; c.lineWidth = 3; c.strokeRect(1.5, 1.5, cv.width - 3, cv.height - 3); S.flag.material.map.needsUpdate = true;
-      // (over its point, or under it near the map's top, where the tour's pill and the sheet's edge are)
-      S.flag.position.set(q[0], q[1], q[2]); S.flag.center.set(.5, la > 41.3 ? 1.5 : -.35); g.add(S.flag);
+      // (over its point, or under it near the map's top, where the tour's pill and the sheet's edge are; the tunnel's higher,
+      // over Baltimore's name, which lies between it and the convoy halted under it)
+      S.flag.position.set(q[0], q[1], q[2]); S.flag.center.set(.5, site.flagY ?? (la > 41.3 ? 1.5 : -.35)); g.add(S.flag);
       S.conflict = q;
     } else S.conflict = null;
-    if (S.card) g.remove(S.card);
+    if (S.card) S.cardHold.remove(S.card);
     const c0 = S.at(40.88, -80.6, 30);
     S.card = lettering([
       { text: `FACTORY → ${site.name.toUpperCase()}`, px: 15, weight: 700, col: P.terra, track: .16 },
@@ -465,7 +498,7 @@ function update(root, p, ch) {
       { text: ri ? 'Not allowed: the load does not fit this road' : `${site.note} · route cleared for 14′-4″`, px: 15, weight: ri ? 700 : 400, col: ri ? P.terra : '#4a453f' },
     ], { scale: 5.4, depthTest: false, order: 9 });
     { const cv = S.card.material.map.image, c = cv.getContext('2d'); c.globalCompositeOperation = 'destination-over'; c.fillStyle = 'rgba(246,244,239,.94)'; c.fillRect(0, 0, cv.width, cv.height); c.globalCompositeOperation = 'source-over'; c.strokeStyle = 'rgba(47,43,39,.55)'; c.lineWidth = 2; c.strokeRect(1, 1, cv.width - 2, cv.height - 2); S.card.material.map.needsUpdate = true; }
-    S.card.position.set(...c0); g.add(S.card);
+    S.card.position.set(...c0); S.cardHold.add(S.card);
   }
   // ---- the convoy on the clock: an escort ahead, the load, an escort behind; on the shortcut it stops at the flag
   const t = unsmooth(ch.clock ?? 0) * 600, cyc = 16, u0 = (t % cyc) / cyc;
