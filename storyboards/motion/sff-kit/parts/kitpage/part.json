@@ -8,5 +8,5 @@
   "t": {"kind":"number","default":0,"about":"the page's own clock in seconds: its pieces draw on and move with it"}
  },
  "code": {"file":"parts/kitpage/kitpage.js"},
- "made": {"by":"hand","at":1795981280346}
+ "made": {"by":"hand","at":1795984193567}
 }

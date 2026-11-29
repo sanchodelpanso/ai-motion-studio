@@ -44,7 +44,7 @@ function beliefBar(c, x, y, w, h, v, o = {}) {
   if (was !== null) { c.strokeStyle = ink; c.lineWidth = 1.5; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(x + w * was, y - 6); c.lineTo(x + w * was, y + h + 6); c.stroke(); c.setLineDash([]); }
   const fx = x + w * clamp(v), inside = fx > x + w * .82;
   num(c, (v * 100).toFixed(v * 100 >= 10 ? 0 : digits) + '%', inside ? fx - 10 : fx + 10, y + h / 2 + 1, { size: Math.max(16, h * .5), col: inside ? P.ivory : ink, align: inside ? 'right' : 'left', w: 700 });
-  axisX(c, x, x + w, y + h + 4, [{ x, label: '0%' }, ...marks.map(m => ({ x: x + w * m.v, label: m.label })), { x: x + w, label: '100%' }], { k, size: 12, line: false });
+  axisX(c, x, x + w, y + h + 4, [{ x, label: '0%' }, ...marks.map(m => ({ x: x + w * m.v, label: m.label })), { x: x + w, label: '100%' }], { k, size: 14, line: false });
   if (label) caps(c, label, x, y - 16, { size: 12, col: role('soft', k), track: 2.4 });
   c.restore();
 }
@@ -58,9 +58,9 @@ function slider(c, x, y, w, v, o = {}) {
   c.save(); c.globalAlpha *= a;
   c.strokeStyle = role('rule', k); c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y); c.stroke();
   c.strokeStyle = role('cobalt', k); c.beginPath(); c.moveTo(x, y); c.lineTo(tx, y); c.stroke();
-  axisX(c, x, x + w, y + 12, ticks.map(t => ({ x: x + w * (t.v - min) / (max - min), label: t.label })), { k, size: 12, line: false, tick: 5 });
+  axisX(c, x, x + w, y + 12, ticks.map(t => ({ x: x + w * (t.v - min) / (max - min), label: t.label })), { k, size: 14, line: false, tick: 5 });
   knob3(c, tx, y, knob / 26);
-  if (fmt) num(c, fmt(v), tx, y - knob - 14, { size: 17, col: role('ink', k), align: 'center', w: 700 });
+  if (fmt) num(c, fmt(v), tx, y - knob - 22, { size: 17, col: role('ink', k), align: 'center', w: 700 });
   if (label) caps(c, label, x, y - knob - 14, { size: 12, col: role('soft', k), track: 2.4 });
   c.restore();
 }

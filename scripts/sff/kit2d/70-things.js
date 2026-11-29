@@ -9,24 +9,41 @@ function galtonGeo(o = {}) {
   for (let r = 0; r < rows; r++) for (let i = 0; i < r + 1; i++) pegs.push({ x: (i - r / 2) * pitch, y: r * gap, row: r });
   return { pegs, rows, pitch, gap, bins: Array.from({ length: rows + 1 }, (_, i) => (i - rows / 2) * pitch), floor: rows * gap + gap * .2 };
 }
-// galtonBall(seed, i, u, geo): ball i of run `seed` at u (0 above the top nail … 1 landed): {x, y, lift, bin}. At each
-// nail it tips left or right by its own coin (flip(seed + i, row)), with a small hop between rows.
-function galtonBall(seed, i, u, geo) {
-  const R = geo.rows, f = clamp(u) * (R + 1), row = Math.min(R, Math.floor(f)), t = f - row;
-  let xi = 0; for (let r = 0; r < row; r++) xi += hash(seed * 131 + i * 17 + 7, r) < .5 ? -.5 : .5;
-  const nx = row < R ? xi + (hash(seed * 131 + i * 17 + 7, row) < .5 ? -.5 : .5) : xi;
-  let bin = 0; for (let r = 0; r < R; r++) bin += hash(seed * 131 + i * 17 + 7, r) < .5 ? 0 : 1;
-  const e = t * t * (3 - 2 * t);
-  // past the last row it only drops (galton3 takes it down to its pile)
-  if (row >= R) return { x: xi * geo.pitch, y: (R - .5) * geo.gap, lift: 14, bin, row, drop: t };
-  return { x: lerp(xi, nx, e) * geo.pitch, y: (row - 1 + t) * geo.gap + geo.gap * .5, lift: 14 + 26 * Math.sin(Math.PI * t), bin, row, drop: 0 };
+// galtonDeal(seed, n, rows): a run of n balls dealt so the bins fill to the coin's own shape: each bin gets its binomial
+// share of the n (largest remainders), the balls come in a shuffled order, and each ball's path tips right at as many
+// nails as its bin asks, at rows picked by its own hash. A short run of true flips is lumpy (170 balls over ten bins can
+// come out as a plateau); this is the same machine with the luck of a very long run. Cached per (seed, n, rows).
+const _DEALS = {};
+function galtonDeal(seed, n, rows) {
+  const key = seed + '|' + n + '|' + rows; if (_DEALS[key]) return _DEALS[key];
+  const want = []; let cmb = 1; for (let b = 0; b <= rows; b++) { want.push(n * cmb / Math.pow(2, rows)); cmb = cmb * (rows - b) / (b + 1); }
+  const got = want.map(Math.floor); let left = n - got.reduce((p, q) => p + q, 0);
+  want.map((w, b) => [w - Math.floor(w), b]).sort((p, q) => q[0] - p[0]).slice(0, left).forEach(([, b]) => got[b]++);
+  const bins = []; got.forEach((k, b) => { for (let j = 0; j < k; j++) bins.push(b); });
+  const order = bins.map((b, j) => [hash((seed * 7919 + 31) | 0, (j * 104729 + 7) | 0), b]).sort((p, q) => p[0] - q[0]).map(q => q[1]);
+  const paths = order.map((b, i) => { const rk = Array.from({ length: rows }, (_, r) => [hash((seed * 131 + i * 104729 + 13) | 0, (r * 15485863 + 5) | 0), r]).sort((p, q) => p[0] - q[0]); const right = new Array(rows).fill(false); for (let k = 0; k < b; k++) right[rk[k][1]] = true; return right; });
+  return (_DEALS[key] = { bins: order, paths });
 }
-// galton3(c, x, y, o = {rows, pitch, gap, n = 0, per = .22, fall = 1.6, t = 0, seed = 1, r = 9, tones, board = true, bins}):
+// galtonBall(seed, i, u, geo, deal): ball i of run `seed` at u (0 above the top nail … 1 landed): {x, y, lift, bin, drop}.
+// At each nail it tips left or right, with a small hop between rows; past the last row it only drops. With a `deal`
+// (galtonDeal) its path is the dealt one; without, every tip is its own fair coin.
+function galtonBall(seed, i, u, geo, deal) {
+  const R = geo.rows, f = clamp(u) * (R + 1), row = Math.min(R, Math.floor(f)), t = f - row;
+  const tip = deal ? (r => !deal.paths[i][r]) : (r => hash((seed * 7919 + i * 104729 + 13) | 0, (r * 15485863 + i * 7) | 0) < .5);
+  let xi = 0; for (let r = 0; r < row; r++) xi += tip(r) ? -.5 : .5;
+  const nx = row < R ? xi + (tip(row) ? -.5 : .5) : xi;
+  let bin = 0; for (let r = 0; r < R; r++) bin += tip(r) ? 0 : 1;
+  const e = t * t * (3 - 2 * t);
+  if (row >= R) return { x: xi * geo.pitch, y: (R - .5) * geo.gap, lift: 8, bin, row, drop: t };
+  return { x: lerp(xi, nx, e) * geo.pitch, y: (row - 1 + t) * geo.gap + geo.gap * .5, lift: 8 + 14 * Math.sin(Math.PI * t), bin, row, drop: 0 };
+}
+// galton3(c, x, y, o = {rows, pitch, gap, n = 0, per = .22, fall = 1.6, t = 0, seed = 1, r = 9, tones, board = true, bins, fair}):
 // the model as a machine, its top nail at x, y. Balls are let go one every `per` seconds from time 0 and take `fall`
 // seconds down; t is the time now. Landed balls stack in the bins (pile3), which are `bins` px deep under the last row
 // (default 4.4 rows: size the run so the middle bin does not outgrow it). board: the card panel under the nails.
+// The run is dealt (galtonDeal) so the pile comes out as the bell; fair: true flips a true coin at every nail instead.
 function galton3(c, x, y, o = {}) {
-  const { n = 0, per = .22, fall = 1.6, t = 0, seed = 1, r = 9, tones = ['cobalt', 'cobalt', 'teal'], board = true, a = 1 } = o, geo = galtonGeo(o), deep = o.bins || geo.gap * 4.4;
+  const { n = 0, per = .22, fall = 1.6, t = 0, seed = 1, r = 9, tones = ['cobalt', 'cobalt', 'teal'], board = true, a = 1 } = o, geo = galtonGeo(o), deep = o.bins || geo.gap * 4.4, deal = o.fair ? null : galtonDeal(seed, Math.max(1, Math.floor(o.total || n)), geo.rows);
   if (a <= 0) return geo;
   c.save(); c.globalAlpha *= a;
   const wB = geo.rows * geo.pitch + geo.pitch * 2.2, top = y - geo.gap * 1.9, hB = geo.gap * 1.9 + (geo.rows - 1) * geo.gap + deep + geo.gap * .9;
@@ -38,12 +55,12 @@ function galton3(c, x, y, o = {}) {
   const counts = new Array(geo.rows + 1).fill(0), air = [], base = y + (geo.rows - 1) * geo.gap + deep, cols = Math.max(1, Math.floor((geo.pitch + .5) / (2 * r)));
   for (let i = 0; i < n; i++) {
     const u = (t - i * per) / fall; if (u <= 0) break;
-    const b = galtonBall(seed, i, u, geo), tone = tones[Math.floor(hash(seed + 3, i) * tones.length)];
+    const b = galtonBall(seed, i, u, geo, deal), tone = tones[Math.floor(hash(seed + 3, i) * tones.length)];
     if (u >= 1) counts[b.bin]++;
-    else { if (b.drop > 0) { b.y = lerp(b.y, base - y - r - Math.floor(counts[b.bin] / cols) * r * 1.78, b.drop * b.drop); b.lift = 14 * (1 - b.drop); } air.push({ ...b, tone }); }
+    else { if (b.drop > 0) { b.y = lerp(b.y, base - y - r - Math.floor(counts[b.bin] / cols) * r * 1.78, b.drop * b.drop); b.lift = 8 * (1 - b.drop); } air.push({ ...b, tone }); }
   }
   pile3(c, x + geo.bins[0] - geo.pitch / 2, base, geo.pitch, counts, { r, per: cols, tone: (b, j) => tones[Math.floor(hash(seed + 5, b * 97 + j) * tones.length)] });
-  for (const b of air) ball3Shadow(c, x + b.x, y + b.y, r, { lift: b.lift });
+  for (const b of air) ball3Shadow(c, x + b.x, y + b.y, r, { lift: b.lift, a: .6 });
   for (const p of geo.pegs) prop(c, 'peg', x + p.x, y + p.y, { shadow: false });
   for (const b of air) prop(c, 'ball-' + b.tone, x + b.x, y + b.y, { sc: r / 10, lift: b.lift, shadow: false });
   c.restore();
@@ -63,7 +80,12 @@ function pile3(c, x0, base, bw, counts, o = {}) {
   });
   c.save(); c.globalAlpha *= a;
   for (const t of list) propShadow(c, t.id, t.x, t.y, t);
-  for (const t of list) prop(c, t.id, t.x, t.y, { sc: t.sc, shadow: false });
+  // the dark between neighbours (each ball shades the gaps round it), then the balls, each a touch lighter or darker
+  c.fillStyle = 'rgba(46,38,28,.2)'; c.beginPath(); for (const t of list) { c.moveTo(t.x + r * 1.16, t.y + r * .1); c.arc(t.x + r * .08, t.y + r * .1, r * 1.08, 0, Math.PI * 2); } c.fill();
+  list.forEach((t, i) => {
+    prop(c, t.id, t.x, t.y, { sc: t.sc, shadow: false });
+    const j = hash(i, 61) - .5; c.fillStyle = j < 0 ? 'rgba(20,16,10,' + (-j * .2).toFixed(3) + ')' : 'rgba(255,255,255,' + (j * .16).toFixed(3) + ')'; c.beginPath(); c.arc(t.x, t.y, r * .985, 0, Math.PI * 2); c.fill();
+  });
   c.restore();
 }
 // crowd3(c, pts, o = {tone, sc = 1, a}): figurines standing at [[x, y], …] (their feet), the far ones drawn first;
@@ -81,6 +103,21 @@ function coinFlip(u, o = {}) {
   const { turns = 2, rise = 150, tails = false } = o, e = clamp(u), n = Math.round(turns) + (tails ? .5 : 0);
   return { turn: n * (1 - Math.pow(1 - e, 1.6)), lift: e >= 1 ? 0 : rise * Math.sin(Math.PI * e) };
 }
+// stampStrike(c, x, y, s, o = {sc = 1, a = 1}): the rubber stamp striking the page at x, y (where its die lands) as s goes
+// 0 → 1: it comes down fast from above (0 – .3, its shadow closing in under it), presses (.3 – .42, a small squash), lifts
+// straight off (.42 – .8, the shadow sliding away and softening) and is gone (.8 – 1). Returns true once it has struck:
+// print what it leaves from then on, under the stamp, so the lift reveals it.
+function stampStrike(c, x, y, s, o = {}) {
+  const { sc = 1, a = 1 } = o; s = clamp(s);
+  if (s > 0 && s < 1) {
+    const down = clamp(s / .3), up = clamp((s - .42) / .38), lift = s < .3 ? 96 * (1 - down * down) : s < .42 ? 0 : 104 * (1 - Math.pow(1 - up, 2.2));
+    const press = s >= .3 && s < .42 ? Math.sin(Math.PI * (s - .3) / .12) * .035 : 0, fade = Math.min(clamp(s / .08), 1 - clamp((s - .8) / .2));
+    c.save(); c.translate(x, y); c.scale(1 + press, 1 - press);
+    stamp3(c, 0, 0, { sc, lift, a: a * fade });
+    c.restore();
+  }
+  return s >= .3;
+}
 // sting(c, o = {u = 0, title, kicker = 'STATISTICS FOR FINANCE', k = 0, r = 96}): the series' signature, drawn over the
 // whole frame (screen space) on the stage. u 0 → 1 over about 6 s: the cobalt S-curve draws on above the floor at the
 // right (0 – .35), the sphere rolls in along the floor in front of the curve, never on or across it, and settles at the
@@ -97,10 +134,10 @@ function sting(c, o = {}) {
   if (from && from.length > 1 && e < 1) pts = target.map((q, i) => { const f = i / 80 * (from.length - 1), a = Math.floor(f), b = Math.min(from.length - 1, a + 1), t = f - a; return [lerp(lerp(from[a][0], from[b][0], t), q[0], e), lerp(lerp(from[a][1], from[b][1], t), q[1], e)]; });
   linePath(c, pts, { col: from ? mixc(role('stone', k), role('cobalt', k), e) : role('cobalt', k), lw: 6, p: from ? 1 : clamp(u / .35) });
   // the sphere: from off the left edge to its place, turning as far as it travels
-  const rest = W * .735, start = -r * 1.4, ru = clamp((u - .1) / .52), re = 1 - Math.pow(1 - ru, 2.6), sx = lerp(start, rest, re), sq = Math.sin(Math.PI * clamp((u - .6) / .1)) * .035;
+  const rest = W * .765, start = -r * 1.4, ru = clamp((u - .1) / .52), re = 1 - Math.pow(1 - ru, 2.6), sx = lerp(start, rest, re), sq = Math.sin(Math.PI * clamp((u - .6) / .1)) * .035;
   c.save(); c.translate(sx, floor); c.scale(1 + sq, 1 - sq);
   // its faint reflection in the floor
-  c.save(); c.globalAlpha *= .07; c.scale(1, -1); c.translate(0, r * .04); sphere3(c, 0, 0, r, { turn: (sx - start) / (2 * Math.PI * r), shadow: false }); c.restore();
+  c.save(); c.globalAlpha *= .05; c.scale(1, -1); c.translate(0, r * .04); sphere3(c, 0, 0, r, { turn: (sx - start) / (2 * Math.PI * r), shadow: false }); c.restore();
   sphere3(c, 0, 0, r, { turn: (sx - start) / (2 * Math.PI * r) });
   c.restore();
   // the question and the series' name

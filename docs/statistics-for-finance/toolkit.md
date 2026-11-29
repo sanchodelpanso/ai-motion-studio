@@ -62,18 +62,18 @@ Materials: `ceramic` (matte glaze, broad soft highlight), `card` (matte stock), 
 
 ### The studio
 
-`kit.studio()` is sunlit alabaster in Blender: a window sun from the upper left of the page (46° up), a room that is brighter towards the light, the page on z = 0, optionally the travertine desk and the window's soft shade (`gobo`). It is calibrated so the lit page renders as the 2D look's paper (`#F3EFE6`, measured `#F4F0E7`) under the Standard view, and shade stays a light warm grey (about three quarters of the lit value, as sampled from the references), never black.
+`kit.studio()` is sunlit alabaster in Blender: a low window sun from the upper left of the page (33° up, a wide soft edge, so a thing's shadow is about one and a half times its height), a room that is brighter towards the light, two panels that only glaze and metal reflect (the opening the sun comes through, a ceiling panel), the page on z = 0, optionally the travertine desk and the window's soft shade (`gobo`). It is calibrated so the lit page renders as the 2D look's paper (`#F3EFE6`, measured `#F4F0E7`) under the Standard view, and shade stays a light warm grey (about three quarters of the lit value, as sampled from the references), never black.
 
 ![The kit on the desk, through a lens](toolkit/desk.jpg)
 
 ### Baked sprites
 
-`blender/models/sff-kit/bake.py` renders 36 sprites (52 files with shadows, about 6 MB): each thing alone on a transparent ground, and its shadow as a second picture whose alpha is the light it takes off the page. All views are orthographic, so a sprite sits anywhere on the page:
+`blender/models/sff-kit/bake.py` renders 36 sprites (52 files with shadows, about 7 MB): each thing alone on a transparent ground, and its shadow as a second picture whose alpha is the light it takes off the page. All views are orthographic, so a sprite sits anywhere on the page:
 
 | View | For | Sprites |
 |---|---|---|
-| `top` (straight down) | things lying on the page | balls ×5, `sphere-top`, `coin-heads`, `coin-tails`, `coin-flip` (24 frames, with its shadow), `peg`, tiles ×3, arrows ×8, `arrow-crash`, `burst`, `knob`, `stamp-top` |
-| `tilt` (leaning back 58°) | standing things, showing their height | `stamp`, figures ×5, pins ×3 |
+| `top` (straight down) | things lying on the page | balls ×5, `sphere-top`, `coin-heads`, `coin-tails`, `coin-flip` (24 frames, with its shadow), `peg`, tiles ×3, arrows ×8, `knob`, `stamp-top` |
+| `tilt` (leaning back 58°) | standing things and thick slabs, showing their height | `stamp`, figures ×5, pins ×3, `arrow-crash`, `burst` |
 | `front` (12° above the floor) | the sting | `sphere`, `sphere-roll` (20 frames: one turn) |
 
 ### Commands
@@ -103,7 +103,7 @@ The series look is `scripts/sff1/style.head.js` (palette `P`, `role()`, type, `s
 | `40-charts.js` | `plotBox`, `seriesPts`, `linePath`, `axisX`, `axisY`, `bell`, `bellPts`, `sigmaRuler`, `bars`, `tailZone`, `areaSquare`, `dimLine`, `callout`, `eventTag`, `bigFigure`, `sCurve` |
 | `50-cards.js` | `card`, `formula` (a small maths setter: fractions, roots, sub and superscripts, each term underlined in its role's colour), `FORMULAS`, `formulaCard`, `ledger`, `factSheet`, `FACT_ROWS`, `stampMark` |
 | `60-instruments.js` | `gauge` (episode 3), `beliefBar` (6), `slider` (7), `dotGrid` (6) |
-| `70-things.js` | `galtonGeo`, `galtonBall`, `galton3`, `pile3`, `crowd3`, `coinFlip`, `sting` |
+| `70-things.js` | `galtonGeo`, `galtonDeal`, `galtonBall`, `galton3`, `pile3`, `crowd3`, `coinFlip`, `stampStrike`, `sting` |
 
 `FORMULAS` holds the one formula of each episode: `sd`, `drag`, `mix`, `sharpe`, `var`, `bayes`, `kelly`, `z`.
 
@@ -130,7 +130,7 @@ Episode 1 has not been moved onto it (its v3.1 pilot is with the creator). Movin
 
 ## Rules of the kit
 
-1. **One light.** Upper left, everywhere: the page's lit pool, every prop's highlight, every shadow down-right. A lit prop never turns; only flat card cut-outs (arrows, the burst, tiles) take `rot`, and their shade stays down-right.
+1. **One light.** Upper left, everywhere: the page's lit pool and its soft wedges of shade (upper right corner, lower left), every prop's highlight, every shadow down-right. The same in every scene. A lit prop never turns; only flat card cut-outs (the small arrows, tiles) take `rot`, and their shade stays down-right.
 2. **Shadows first.** In a group, draw every shadow, then the things (`things()`, `pile3`, `galton3` do it).
 3. **Height is the shadow.** A thing lifted off the page slides its shadow away and thins it (`lift`); it does not grow.
 4. **A tone is a role.** Cobalt the model, stone what happened, teal a second asset, crimson loss. No prop in a colour that means nothing.
@@ -153,10 +153,15 @@ Episode 1 has not been moved onto it (its v3.1 pilot is with the creator). Movin
 ## Checked, and not
 
 - Six reference frames rebuilt with the kit and laid beside the originals: [first three](toolkit/match-a.jpg), [second three](toolkit/match-b.jpg).
-- Colours: the lit page renders `#F4F0E7` against the look's `#F3EFE6`. Measured with `scripts/palette.py`, the rebuilt frames sit at or under the references' saturation (mean .05–.18 against .10–.26) and strong-colour share. The references' paper is a step darker and warmer (about `#E7DFD1`) than the plan's `#F3EFE6`; the plan's value is kept.
+- Three reviewers (art direction against the references, staging and legibility, motion) went through the sheets and animation strips on 2026-11-29. Their findings that held up at full size were carried out:
+  - light: a low sun with long soft shadows, a sunlight wedge on the page, a coin that reads as struck metal, a burgundy painted stamp, a glazed sphere with an uneven glaze (so its roll is seen), the crash arrow and burst as slabs with a near edge;
+  - staging: every fact-sheet mark stays inside its own row, the stamp strikes the right half of that row only, labels sit under their dots, underlines clear fraction bars, sub and superscripts are larger, axis ticks are 14 px or more;
+  - motion: the Galton run fills to the bell (see below), airborne balls have lighter shadows, the stamp comes down, presses and lifts straight off instead of sliding away, the sting's sphere rests where the curve passes clearly behind it.
+- Not taken from the reviews: a glow or screen shake on the crash (the look has no glow); a portrait on the coin; palette changes away from the plan's values.
+- Colours: the lit page renders within a level or two of the look's `#F3EFE6`. Measured with `scripts/palette.py`, the rebuilt frames sit at or under the references' saturation and strong-colour share. The references' paper is a step darker and warmer (about `#E7DFD1`) than the plan's `#F3EFE6`; the plan's value is kept.
 - Flicker: with nothing moving, consecutive frames are identical (only the first frame of a render call differs, by a few levels in the paper's grain).
-- Not done: reviewer agents on the sheets; a Blender lens render of a moving shot; episode 1 on the kit; sound for the sting's ceramic clack.
-- A new bake uploaded with `sprites` keeps the last bake as each asset's earlier file (the app's own history), so `scenes/assets/sff-kit` grows by about 6 MB a bake.
+- Not done: a second review round after these fixes; a Blender lens render of a moving shot; episode 1 on the kit; sound for the sting's ceramic clack.
+- A new bake uploaded with `sprites` keeps the last bake as each asset's earlier file (the app's own history), so `scenes/assets/sff-kit` grows by about 7 MB a bake. The intermediate bakes of 2026-11-29 were dropped by hand (the `earlier` lists in `storyboards/sff-kit.json` and their files).
 
 ## Where the kit departs from the references and the plan (the creator's call)
 
@@ -164,3 +169,5 @@ Episode 1 has not been moved onto it (its v3.1 pilot is with the creator). Movin
 2. **The sphere stays on the floor.** In one reference it rolls along a ribbon; the plan's review fixed it to the floor in front of the curve, and `sting()` does that.
 3. **The coin shows H and T.** The references show a generated portrait coin; a real coin's design cannot be copied and a model's invented portrait reads as fake money. H / T also tells heads from tails at a glance.
 4. **Squared distances are drawn to scale.** The reference sets the four squares side by side; to scale the two 9s stand on the line and the two 1s hang under it.
+5. **The Galton run is dealt.** A short run of true coin flips is lumpy (170 balls over ten bins came out as a plateau), so `galton3` deals each bin its binomial share and shuffles the order: the same machine with the luck of a very long run. `fair: true` flips a true coin at every nail.
+6. **The stamp's mark is small and stays in its row.** The reference stamps one large mark across the sheet. Five episodes stamp this sheet, so each row carries its figure and, under it, its blind spot as a compact mark; the large `stampMark` is still there for a single hero beat.

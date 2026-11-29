@@ -91,10 +91,10 @@ def roll(objs, k, n):
 
 # ---- the balls: one shadow for all tones ----
 for i, tone in enumerate(TONES):
-    bake(f'ball-{tone}', lambda t=tone: kit.make_ball('b', 10, t), 'top', 80, 256, shadow_as=None if i == 0 else 'ball-cobalt',
+    bake(f'ball-{tone}', lambda t=tone: kit.make_ball('b', 10, t), 'top', 110, 352, shadow_as=None if i == 0 else 'ball-cobalt',
          about=f'a {tone} ceramic ball, radius 10, from above')
 # ---- the signature sphere ----
-bake('sphere-top', lambda: kit.make_sphere('s'), 'top', 480, 960, about='the signature sphere, radius 70, from above')
+bake('sphere-top', lambda: kit.make_sphere('s'), 'top', 640, 1280, about='the signature sphere, radius 70, from above')
 bake('sphere', lambda: kit.make_sphere('s'), 'front', 560, 1120, aspect=.62, about='the signature sphere on the floor, from the front (the sting)')
 
 
@@ -131,7 +131,7 @@ def coin_centred():
 bake('coin-flip', coin_centred, 'top', 300, 480, frames=24, pose=lambda objs, k: turn_x(objs, k, 24, 64), lift=64,
      about='the coin turning over in the air, one whole turn in 24 frames: at 0 heads up, at .5 tails up; baked 64 above the page')
 # ---- small things on the page ----
-bake('peg', lambda: kit.make_peg('p'), 'top', 80, 256, about='a nail of the Galton board, from above: its head and the line of its shadow')
+bake('peg', lambda: kit.make_peg('p'), 'top', 110, 352, about='a nail of the Galton board, from above: its head and the line of its shadow')
 for i, tone in enumerate(['stone', 'cobalt', 'crimson']):
     bake(f'tile-{tone}', lambda t=tone: kit.make_tile('t', tone=t), 'top', 60, 300, shadow_as=None if i == 0 else 'tile-stone', about=f'a day as a {tone} tile of card, 30 x 13')
 for tone in ['cobalt', 'teal', 'stone', 'crimson']:
@@ -143,20 +143,20 @@ for tone in ['cobalt', 'teal', 'stone', 'crimson']:
 
 
 def crash_arrow():
-    o = kit.make_arrow('a', 'crimson', length=330, shaft=58, head=128, head_len=96, t=12); o.rotation_euler.z = math.pi / 2
+    o = kit.make_arrow('a', 'crimson', length=330, shaft=58, head=128, head_len=96, t=24); o.rotation_euler.z = math.pi / 2
     return o
 
 
-bake('arrow-crash', crash_arrow, 'top', 420, 2100, aspect=.5, about='the crash: a heavy crimson card arrow pointing left, 330 long')
-bake('burst', lambda: kit.make_burst('x'), 'top', 180, 900, about='the crash day starburst, crimson card, radius 62')
-bake('knob', lambda: kit.make_knob('k'), 'top', 90, 360, about="the slider's cobalt ceramic thumb, radius 26")
-bake('stamp-top', lambda: kit.make_stamp('s'), 'top', 300, 900, about='the rubber stamp standing on the page, from above')
+bake('arrow-crash', crash_arrow, 'tilt', 440, 2200, aspect=.5, about='the crash: a heavy crimson slab of an arrow pointing left, 330 long, its near edge showing')
+bake('burst', lambda: kit.make_burst('x', t=10), 'tilt', 200, 1000, about='the crash day starburst, crimson card, radius 62, its near edge showing')
+bake('knob', lambda: kit.make_knob('k'), 'top', 116, 464, about="the slider's cobalt ceramic thumb, radius 26")
+bake('stamp-top', lambda: kit.make_stamp('s'), 'top', 470, 1410, about='the rubber stamp standing on the page, from above')
 # ---- standing things, leaning back ----
-bake('stamp', lambda: kit.make_stamp('s'), 'tilt', 340, 1360, about='the rubber stamp, standing')
+bake('stamp', lambda: kit.make_stamp('s'), 'tilt', 470, 1410, about='the rubber stamp, standing')
 for i, tone in enumerate(TONES):
-    bake(f'figure-{tone}', lambda t=tone: kit.make_figure('f', t), 'tilt', 110, 440, shadow_as=None if i == 0 else 'figure-cobalt', about=f'a {tone} figurine, 58 tall, standing')
+    bake(f'figure-{tone}', lambda t=tone: kit.make_figure('f', t), 'tilt', 176, 704, shadow_as=None if i == 0 else 'figure-cobalt', about=f'a {tone} figurine, 58 tall, standing')
 for i, tone in enumerate(['crimson', 'cobalt', 'ink']):
-    bake(f'pin-{tone}', lambda t=tone: kit.make_pin('p', t), 'tilt', 100, 400, shadow_as=None if i == 0 else 'pin-crimson', about=f'an event pin with a {tone} head, standing')
+    bake(f'pin-{tone}', lambda t=tone: kit.make_pin('p', t), 'tilt', 136, 544, shadow_as=None if i == 0 else 'pin-crimson', about=f'an event pin with a {tone} head, standing')
 
 meta_path = os.path.join(OUT, 'bake.json')
 old = json.load(open(meta_path)) if (ONLY and os.path.exists(meta_path)) else {}

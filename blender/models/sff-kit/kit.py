@@ -21,8 +21,8 @@ P = {
 # A lit object reads darker than its paint on its shade side, so the paints are a step brighter than the flat roles:
 # the mean of a lit ball then sits on the role's colour (checked against the 2D look's swatches in the toolkit sheet).
 TONE = {
-    'cobalt': '#2459B0', 'teal': '#6FA69C', 'stone': '#ACA69B', 'crimson': '#A51F2B', 'ivory': '#EFEBE2',
-    'ink': '#23262E', 'tealPale': '#8FC2B6', 'cobaltNight': '#4A80C4',
+    'cobalt': '#21529F', 'teal': '#6FA69C', 'stone': '#ACA69B', 'crimson': '#A51F2B', 'ivory': '#E4DED0',
+    'ink': '#23262E', 'tealPale': '#8FC2B6', 'cobaltNight': '#4A80C4', 'burgundy': '#8E1A26',
 }
 SERIF_BOLD = '/System/Library/Fonts/Supplemental/Georgia Bold.ttf'
 
@@ -60,7 +60,8 @@ def _mottle(m, bsdf, base, amount=.05, scale=.06, bump=.0, bump_scale=1.2):
     tc = nt.nodes.new('ShaderNodeTexCoord')
     n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = 3
     nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
-    ramp = nt.nodes.new('ShaderNodeMapRange'); ramp.inputs['From Min'].default_value = .3; ramp.inputs['From Max'].default_value = .7
+    # (the noise sits within about .42 – .58: this range uses the whole of `amount`)
+    ramp = nt.nodes.new('ShaderNodeMapRange'); ramp.inputs['From Min'].default_value = .42; ramp.inputs['From Max'].default_value = .58
     ramp.inputs['To Min'].default_value = 1 - amount; ramp.inputs['To Max'].default_value = 1 + amount
     nt.links.new(n.outputs['Fac'], ramp.inputs['Value'])
     mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.inputs['Factor'].default_value = 1
@@ -79,10 +80,11 @@ def ceramic(tone='cobalt', mottle=.05):
     """Matte glazed ceramic: the signature sphere, the balls, the figurines, the slider's knob. A broad soft highlight,
     no mirror reflections."""
     col = TONE.get(tone, tone)
-    m, bsdf = _new(f'sff-ceramic-{tone}')
+    # (one material per tone and unevenness: the sphere's glaze is more uneven than a ball's)
+    m, bsdf = _new(f'sff-ceramic-{tone}' + ('' if mottle == .05 else f'-m{round(mottle * 100)}'))
     if bsdf:
-        _set(bsdf, base=col, rough=.46, coat=.22, coat_rough=.34, spec=.42)
-        _mottle(m, bsdf, col, amount=mottle, scale=.045)
+        _set(bsdf, base=col, rough=.5, coat=.42, coat_rough=.2, spec=.4)
+        _mottle(m, bsdf, col, amount=mottle, scale=.03 if mottle > .06 else .045)
     return m
 
 
@@ -177,7 +179,7 @@ def lacquer(tone='crimson'):
     col = TONE.get(tone, tone)
     m, bsdf = _new(f'sff-lacquer-{tone}')
     if bsdf:
-        _set(bsdf, base=col, rough=.3, coat=.7, coat_rough=.12, spec=.5)
+        _set(bsdf, base=col, rough=.46, coat=.34, coat_rough=.22, spec=.4)
     return m
 
 
@@ -350,24 +352,28 @@ def ribbon(name, pts, width, thick, bevel=1.2):
 # --------------------------------------------- the series' props ---------------------------------------------
 def make_sphere(name='sff-sphere', r=70, tone='cobalt'):
     """The signature sphere: matte cobalt ceramic."""
-    return set_mat(sphere(name, r), ceramic(tone, mottle=.06))
+    return set_mat(sphere(name, r), ceramic(tone, mottle=.13))   # an uneven glaze: without it a rolling sphere only slides
 
 
 def make_ball(name='sff-ball', r=10, tone='cobalt'):
     """A day, an outcome, a path: the small ceramic ball of the piles and the Galton board."""
-    return set_mat(sphere(name, r, seg=64, rings=32), ceramic(tone, mottle=.03))
+    return set_mat(sphere(name, r, seg=64, rings=32), ceramic(tone, mottle=.02))
 
 
 def make_coin(name='sff-coin', r=60, t=7.0):
     """The fair coin: nickel-silver, a raised rim, a beaded ring, a serif H on heads and T on tails (no real currency).
     Lies heads up on z = 0. Parts: one mesh."""
     rim = 1.5
-    prof = [(0, rim), (r - 9.5, rim), (r - 7.6, 0), (r - 1.4, 0), (r, 1.2), (r, t - 1.2), (r - 1.4, t), (r - 7.6, t), (r - 9.5, t - rim), (0, t - rim)]
-    nk = metal('nickel', '#B9B4A9', rough=.4, cavity=2.2)
+    # the field is struck slightly dished (.6 at its middle), so its reflection sweeps across the room and the face has a gradient
+    R, dish = r - 9.5, .6
+    low = [(R * k / 8, rim + dish * (1 - (k / 8) ** 2)) for k in range(9)]
+    high = [(R * k / 8, t - rim - dish * (1 - (k / 8) ** 2)) for k in range(8, -1, -1)]
+    prof = low + [(r - 7.6, 0), (r - 1.6, 0), (r, 1.4), (r, t - 1.4), (r - 1.6, t), (r - 7.6, t)] + high
+    nk = metal('nickel', '#ADAEAF', rough=.27, cavity=2.0)
     body = set_mat(lathe(name + '-body', prof, verts=160, angle=35), nk)
     parts = [body]
     for face, letter in ((1, 'H'), (-1, 'T')):
-        tx = set_mat(text_relief(f'{name}-{letter}', letter, r * .98, 1.5, bevel=.4), nk)
+        tx = set_mat(text_relief(f'{name}-{letter}', letter, r * .98, 2.2, bevel=.45), nk)
         hoop = set_mat(lathe(f'{name}-hoop', [(r - 19.6, -.2), (r - 19.6, .9), (r - 18.9, 1.3), (r - 18.2, .9), (r - 18.2, -.2)], verts=128, angle=30), nk)
         ring = []
         n = 56
@@ -379,7 +385,7 @@ def make_coin(name='sff-coin', r=60, t=7.0):
         set_mat(grp, nk)
         # onto the field of its face: heads as built, tails turned over about x (so it reads upright when the coin is flipped about x)
         for v in grp.data.vertices:
-            v.co.z += (t - rim) - .1
+            v.co.z += (t - rim) - .65
             if face < 0:
                 v.co.y, v.co.z = -v.co.y, t - v.co.z
         if face < 0:
@@ -446,9 +452,9 @@ def make_stamp(name='sff-stamp', w=170, d=72):
     """The fact sheet's rubber stamp: a crimson lacquered mount on its rubber die, a turned handle with a round knob.
     Parts: one mesh, standing on its die; the 2D look prints what it leaves."""
     die = set_mat(rounded_box(name + '-die', w - 4, d - 4, 6, r=.8), rubber())
-    mount = set_mat(rounded_box(name + '-mount', w, d, 24, r=3.2, seg=5, z=6), lacquer('crimson'))
+    mount = set_mat(rounded_box(name + '-mount', w, d, 24, r=3.2, seg=5, z=6), lacquer('burgundy'))
     prof = [(0, 30), (20, 30), (20, 32), (17, 35), (11, 44), (9.5, 58), (10.5, 66)] + arc(0, 92, 27, -74, 90, 22)
-    handle = set_mat(lathe(name + '-handle', prof, verts=96, angle=50), lacquer('crimson'))
+    handle = set_mat(lathe(name + '-handle', prof, verts=96, angle=50), lacquer('burgundy'))
     return join(name, [mount, die, handle])
 
 
@@ -490,8 +496,9 @@ def make_galton(name='sff-galton', rows=10, pitch=58, row_gap=52, w=640, d=760, 
 
 
 # ------------------------------------------- the sunlit alabaster studio -------------------------------------------
-# Light from the upper left of the page: az 135 deg from +x (so it travels towards +x, -y), 46 deg above the page.
-SUN_AZ, SUN_EL = 135.0, 46.0
+# Light from the upper left of the page: az 135 deg from +x (so it travels towards +x, -y), 33 deg above the page
+# (a low window sun: a thing's shadow is about one and a half times its height, with a wide soft edge).
+SUN_AZ, SUN_EL = 135.0, 33.0
 
 
 def sun_dir(az=SUN_AZ, el=SUN_EL):
@@ -505,7 +512,7 @@ def clear_studio():
         bpy.data.objects.remove(o, do_unlink=True)
 
 
-def studio(sun=2.15, sky=.43, soft=5.0, page=True, page_size=(1920, 1080), desk=False, gobo=None, page_tone='paper', az=SUN_AZ, el=SUN_EL):
+def studio(sun=2.95, sky=.43, soft=9.0, softbox=1.0, page=True, page_size=(1920, 1080), desk=False, gobo=None, page_tone='paper', az=SUN_AZ, el=SUN_EL):
     """Sunlit alabaster: a warm window sun from the upper left, a bright room as the sky (so shade stays light and warm
     grey, never black), the alabaster page on z = 0 and, with `desk`, the travertine desk under it. `gobo` (0–1) lays the
     window's soft diagonal shade across the page's far corner, as in the references. Calibrated so that the lit page
@@ -524,6 +531,20 @@ def studio(sun=2.15, sky=.43, soft=5.0, page=True, page_size=(1920, 1080), desk=
     data = bpy.data.lights.new('studio-sun', 'SUN'); data.energy = sun; data.color = lin('#FFFDF9')[:3]; data.angle = math.radians(soft)
     so = bpy.data.objects.new('studio-sun', data); scene.collection.objects.link(so)
     so.rotation_euler = sun_dir(az, el).to_track_quat('-Z', 'Y').to_euler(); made.append(so)
+    if softbox:
+        # what glaze and metal reflect (never seen by the camera, no light on matte things): the bright opening the sun
+        # comes through, and a ceiling panel whose edge crosses straight overhead, so a face lying flat has a gradient
+        d = -sun_dir(az, el)
+        for name, loc, size, strength, face in (('studio-opening', d * 5200, 3400, 2.6 * softbox, d), ('studio-ceiling', Vector((-1500, 1500, 5200)), 5200, .82 * softbox, Vector((0, 0, 1)))):
+            bpy.ops.mesh.primitive_plane_add(size=size, location=loc)
+            pn = bpy.context.active_object; pn.name = name
+            pn.rotation_euler = (-face).to_track_quat('Z', 'Y').to_euler()
+            pm = bpy.data.materials.new(name); pm.use_nodes = True; pnt = pm.node_tree; pnt.nodes.clear()
+            em = pnt.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = strength; em.inputs['Color'].default_value = (1, .99, .97, 1)
+            out = pnt.nodes.new('ShaderNodeOutputMaterial'); pnt.links.new(em.outputs[0], out.inputs['Surface'])
+            pn.data.materials.append(pm)
+            pn.visible_camera = False; pn.visible_diffuse = False; pn.visible_shadow = False; pn.visible_transmission = False
+            made.append(pn)
     if gobo:
         # the window's edge: a large card far up the light's path, shading the page's far right corner with a wide soft edge
         d = -sun_dir(az, el)

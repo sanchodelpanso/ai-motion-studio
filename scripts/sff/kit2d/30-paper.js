@@ -28,26 +28,24 @@ function _paperTex() {
 }
 // paperGrain(c, a = 1): the stock's tooth and fibres over the whole frame (screen space).
 function paperGrain(c, a = 1) { const t = _paperTex(); if (!t || a <= 0) return; c.save(); c.globalAlpha *= a; c.drawImage(t, 0, 0, W, H); c.restore(); }
-// sunShade(c, k = 1): the room's soft shade across the upper right corner and a breath of it at the lower left, as the
-// light falls from the upper left. k its strength (0 none).
+// sunShade(c, k = 1): daylight on the page: a lit pool at the upper left, a soft-edged wedge of the room's shade across
+// the upper right corner and a fainter one over the lower left. The same in every scene. k its strength (0 none).
 function sunShade(c, k = 1) {
   if (k <= 0) return;
   c.save();
-  // the diagonal shade: a wide soft band from the top edge (60 % across) to the right edge (55 % down)
-  const g = c.createLinearGradient(W * .7, H * .32, W * 1.02, -H * .12);
-  g.addColorStop(0, 'rgba(96,86,70,0)'); g.addColorStop(.4, 'rgba(96,86,70,' + (.13 * k) + ')'); g.addColorStop(1, 'rgba(96,86,70,' + (.4 * k) + ')');
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
   // the lit pool, upper left of centre
   const l = c.createRadialGradient(W * .34, H * .3, 60, W * .42, H * .42, W * .8);
   l.addColorStop(0, 'rgba(255,253,247,' + (.5 * k) + ')'); l.addColorStop(1, 'rgba(255,253,247,0)');
   c.fillStyle = l; c.fillRect(0, 0, W, H);
-  // falloff to the lower edge
-  const b = c.createLinearGradient(0, H * .55, W * .1, H * 1.05);
-  b.addColorStop(0, 'rgba(110,98,78,0)'); b.addColorStop(1, 'rgba(110,98,78,' + (.11 * k) + ')');
-  c.fillStyle = b; c.fillRect(0, 0, W, H);
-  // the lower left corner, where the light's edge falls off the page
-  const d = c.createLinearGradient(W * .22, H * .62, -W * .04, H * 1.06);
-  d.addColorStop(0, 'rgba(96,86,70,0)'); d.addColorStop(1, 'rgba(96,86,70,' + (.24 * k) + ')');
+  // the room's shade: sunlight falls on the page as a wide diagonal band, with a soft-edged wedge of shade across the
+  // upper right corner and a second, fainter one over the lower left. Multiplied, so the grid and fibres stay in it.
+  const sh = (v) => 'rgb(' + [255 - (255 - 222) * v * k, 255 - (255 - 216) * v * k, 255 - (255 - 205) * v * k].map(Math.round).join(',') + ')';
+  c.globalCompositeOperation = 'multiply';
+  const g = c.createLinearGradient(W * .78 - 43, H * .31 + 55, W * .78 + 261, H * .31 - 329);
+  g.addColorStop(0, sh(0)); g.addColorStop(.3, sh(.62)); g.addColorStop(1, sh(1.05));
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const d = c.createLinearGradient(W * .15 + 55, H * .75 - 58, W * .15 - 226, H * .75 + 241);
+  d.addColorStop(0, sh(0)); d.addColorStop(.4, sh(.42)); d.addColorStop(1, sh(.8));
   c.fillStyle = d; c.fillRect(0, 0, W, H);
   c.restore();
 }

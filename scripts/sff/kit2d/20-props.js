@@ -2,7 +2,7 @@
 // Every prop is modelled once (blender/models/sff-*), lit once in the sunlit studio (light from the upper left) and
 // baked as two pictures: the thing, and the shade it lays on the page. They are the board's assets sff-<id> and
 // sff-<id>-shadow; SPR (10-sprites.js) says how big each is. A prop is placed by where it touches the page.
-// A lit prop never turns (its light would turn with it), except the flat card cut-outs (arrows, the burst, tiles): pass
+// A lit prop never turns (its light would turn with it), except the flat card cut-outs (the small arrows, tiles): pass
 // `rot` and prop() turns the card and lays its own outline as its shade, still down-right.
 // Units: 1 = 1 px of the 1600 x 900 frame at home scale. The signature sphere is 70 in radius, a ball 10.
 
@@ -42,7 +42,7 @@ function _sil(aid, e) {
   const g = cv.getContext('2d'); g.drawImage(it.img, 0, 0, e.w, e.h, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.fillStyle = 'rgb(52,44,34)'; g.fillRect(0, 0, w, h);
   return (_SIL[aid] = cv);
 }
-const _FLAT = /^(arrow|burst|tile)/;
+const _FLAT = /^(arrow-(?!crash)|tile)/;
 // propShadow(c, id, x, y, o = {sc = 1, a = 1, at = 0, lift = 0}): only the shade a prop lays on the page. Draw every
 // shadow of a group before its things, so no shadow falls over a neighbour. Lifted, it slides away down-right and thins.
 function propShadow(c, id, x, y, o = {}) {

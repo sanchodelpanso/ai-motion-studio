@@ -1,54 +1,22 @@
 {
  "$name": "sheet",
- "about": "The imaginary fund's one-page fact sheet (GLOBAL EQUITY FUND, FACT SHEET) on heavy warm stock: seven rows of tracked caps labels with tabular figures under hairline rules (volatility 15.8%, average return 9.4%, compound return 8.2%, beta · correlation 0.92 · 0.90, Sharpe 0.54, maximum drawdown −34.2%, value at risk −2.3%); rows not yet earned show a dashed blank. Each of episodes 1–5 stamps its row: the crimson lacquered rubber stamp comes down, strikes, and lifts away, leaving a crimson mark with the row's figure and its blind spot (ASSUMES THE BELL). Centred on its place.",
- "size": [
-  440,
-  520
- ],
+ "about": "The imaginary fund's one-page fact sheet (GLOBAL EQUITY FUND, FACT SHEET) on heavy warm stock: seven two-line rows, a tracked caps label with its tabular figure, and under the figure the row's blind spot as a small crimson stamp mark (volatility 15.8% · ASSUMES THE BELL; average return 9.4%; compound return 8.2%; beta · correlation 0.92 · 0.90; Sharpe 0.54; maximum drawdown −34.2%; value at risk −2.3%); rows not yet earned show a dashed blank. Each of episodes 1–5 stamps its row: the burgundy lacquered rubber stamp comes down on the right half of that row, presses, and lifts straight off, leaving the figure and the blind spot; it never covers another row for long. Centred on its place.",
+ "size": [440,640],
  "params": {
-  "w": {
-   "kind": "number",
-   "default": 420,
-   "about": "its width in px"
-  },
-  "filled": {
-   "kind": "number",
-   "default": 0,
-   "about": "rows already carrying their figure"
-  },
-  "row": {
-   "kind": "number",
-   "default": 0,
-   "about": "the row the stamp strikes (0 volatility … 6 value at risk)"
-  }
+  "w": {"kind":"number","default":420,"about":"its width in px"},
+  "filled": {"kind":"number","default":0,"about":"rows already carrying their figure"},
+  "row": {"kind":"number","default":0,"about":"the row the stamp strikes (0 volatility … 6 value at risk)"}
  },
  "channels": {
-  "in": {
-   "kind": "progress",
-   "default": 1,
-   "about": "0 away; 1 there"
-  },
-  "filled": {
-   "kind": "number",
-   "default": 0,
-   "about": "rows carrying their figure"
-  },
+  "in": {"kind":"progress","default":1,"about":"0 away; 1 there"},
+  "filled": {"kind":"number","default":0,"about":"rows carrying their figure"},
   "stamp": {
    "kind": "progress",
    "default": 0,
-   "about": "the stamp: 0 away; .45 strikes; 1 lifted away, its mark left"
+   "about": "the stamp: 0 away; .3 strikes (the figure and the mark print under it); .42 lifts; 1 gone"
   },
-  "k": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 on alabaster; 1 on obsidian"
-  }
+  "k": {"kind":"progress","default":0,"about":"0 on alabaster; 1 on obsidian"}
  },
- "code": {
-  "file": "parts/sheet/sheet.js"
- },
- "made": {
-  "by": "hand",
-  "at": 1795981280528
- }
+ "code": {"file":"parts/sheet/sheet.js"},
+ "made": {"by":"hand","at":1795984193751}
 }

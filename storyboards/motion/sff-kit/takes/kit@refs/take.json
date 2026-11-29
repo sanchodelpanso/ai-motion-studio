@@ -16,7 +16,7 @@
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1795981076356,
+  "at": 1795984193928,
   "notes": "Six frames of the creator's reference videos rebuilt with the kit (docs/statistics-for-finance/toolkit.md)."
  }
 }

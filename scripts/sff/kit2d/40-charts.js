@@ -17,15 +17,15 @@ function plotBox(c, x, y, w, h, o = {}) {
   if (title) caps(c, title, x + 10, y + 16, { size: 11, col: role('muted', k), track: 2.4 });
   c.restore();
 }
-// linePath(c, pts, o = {col, lw = 3, p = 1, a = 1, glow = 0, dash}): a line through [[x, y], …], drawn on to p. glow: a
-// soft halo in its own colour (the reference's lit market line; keep it for one line at a time).
+// linePath(c, pts, o = {col, lw = 3, p = 1, a = 1, shadow = 0, dash}): a line through [[x, y], …], drawn on to p. shadow:
+// the line as a stroke of paint lying on the page, its soft shade just under it to the lower right (0–1; for a hero line).
 function linePath(c, pts, o = {}) {
-  const { col = P.ink, lw = 3, p = 1, a = 1, glow = 0, dash = null } = o;
+  const { col = P.ink, lw = 3, p = 1, a = 1, shadow = 0, dash = null } = o;
   if (a <= 0 || p <= 0 || pts.length < 2) return null;
   const f = clamp(p) * (pts.length - 1), n = Math.floor(f), t = f - n;
   c.save(); c.globalAlpha *= a; c.lineJoin = 'round'; c.lineCap = 'round'; if (dash) c.setLineDash(dash);
   const trace = () => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i <= n; i++) c.lineTo(pts[i][0], pts[i][1]); if (n < pts.length - 1) c.lineTo(lerp(pts[n][0], pts[n + 1][0], t), lerp(pts[n][1], pts[n + 1][1], t)); };
-  if (glow > 0) { c.save(); c.globalAlpha *= .35 * glow; c.strokeStyle = col; c.lineWidth = lw * 3.2; c.filter = 'blur(' + (lw * 1.6) + 'px)'; trace(); c.stroke(); c.restore(); }
+  if (shadow > 0) { c.save(); c.globalAlpha *= .3 * shadow; c.translate(lw * .32, lw * .42); c.strokeStyle = 'rgb(52,44,34)'; c.lineWidth = lw; c.filter = 'blur(' + Math.max(1, lw * .28).toFixed(1) + 'px)'; trace(); c.stroke(); c.restore(); }
   c.strokeStyle = col; c.lineWidth = lw; trace(); c.stroke(); c.restore();
   return n < pts.length - 1 ? [lerp(pts[n][0], pts[n + 1][0], t), lerp(pts[n][1], pts[n + 1][1], t)] : pts[pts.length - 1];
 }
@@ -107,9 +107,9 @@ function areaSquare(c, x, y, s, o = {}) {
   const h = s * clamp(p);
   if (down) y += h;
   c.save(); c.globalAlpha *= a;
-  c.save(); c.shadowColor = 'rgba(70,58,40,.22)'; c.shadowBlur = 16; c.shadowOffsetX = 9; c.shadowOffsetY = 10; c.fillStyle = mixc(col, k > .5 ? P.obsidian : P.paper, .72); c.fillRect(x, y - h, s, h); c.restore();
+  c.save(); c.shadowColor = 'rgba(70,58,40,.22)'; c.shadowBlur = 16; c.shadowOffsetX = 9; c.shadowOffsetY = 10; c.fillStyle = mixc(col, k > .5 ? P.obsidian : P.paper, .8); c.fillRect(x, y - h, s, h); c.restore();
   c.save(); c.beginPath(); c.rect(x, y - h, s, h); c.clip(); c.fillStyle = col;
-  const g = Math.max(5, s / 22);
+  const g = Math.max(7, s / 16);
   for (let j = 0; j * g < s + g; j++) for (let i = 0; i * g < s + g; i++) {
     const u = i * g / s, v = j * g / s, r = g * .46 * clamp(.18 + .95 * (1 - u) * (v) + .25 * (1 - u));
     c.globalAlpha = a * .8; c.beginPath(); c.arc(x + i * g + (j % 2) * g / 2, y - s + j * g, r, 0, Math.PI * 2); c.fill();

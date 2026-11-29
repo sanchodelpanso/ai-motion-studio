@@ -17,7 +17,7 @@
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1795980743017,
+  "at": 1795984193841,
   "notes": "The series toolkit's review sheet (docs/statistics-for-finance/toolkit.md)."
  }
 }

@@ -36,9 +36,9 @@ function _kCharts(c, t) {
   const coin = [], mkt = []; let a = 0, b = 0;
   for (let i = 0; i <= 60; i++) { coin.push(a); mkt.push(b); a += (hash(3, i) - .44) * 3; b += i < 50 ? (hash(9, i) - .42) * 3.4 : 0; }
   const top = mkt[50], fall = [0, .1, .16, .3, .34, .5, .62, .7, .86, .93, 1].map(q => top - q * (top + 7));
-  linePath(c, seriesPts(coin, 96, 196, 268, 180, -8, 24), { col: P.stoneDark, lw: 3, p });
-  linePath(c, seriesPts(mkt.slice(0, 51), 426, 196, 268 * 50 / 60, 180, -8, 24), { col: P.stoneDark, lw: 3, p: clamp(p * 1.2) });
-  linePath(c, seriesPts(fall, 426 + 268 * 50 / 60, 196, 268 * 10 / 60, 180, -8, 24), { col: P.crimson, lw: 5, p: clamp(p * 6 - 5) });
+  linePath(c, seriesPts(coin, 96, 196, 268, 180, -8, 24), { col: P.stoneDark, lw: 4.5, p });
+  linePath(c, seriesPts(mkt.slice(0, 51), 426, 196, 268 * 50 / 60, 180, -8, 24), { col: P.stoneDark, lw: 4.5, p: clamp(p * 1.2) });
+  linePath(c, seriesPts(fall, 426 + 268 * 50 / 60, 196, 268 * 10 / 60, 180, -8, 24), { col: P.crimson, lw: 6.5, p: clamp(p * 6 - 5), shadow: 1 });
   bigFigure(c, '−22.6%', 736, 300, { size: 58, label: 'Monday · 19 Oct 1987', a: clamp(p * 6 - 5) });
   _kLabel(c, 'plotBox · seriesPts · linePath · bigFigure', 395, 430);
   // the histogram, the bell, the sigma ruler, the tail
@@ -69,12 +69,11 @@ function _kCards(c, t) {
   _kLabel(c, 'formulaCard(c, "sd") · card · formula', 330, 470);
   ledger(c, 100, 510, 400, [['Start', '1.00'], ['Heads · × 1.50', '1.50'], ['Tails · × 0.60', '0.90', 'crimson']], { title: 'One win, one loss', sum: ['After two flips', '−10%', 'crimson'], p });
   _kLabel(c, 'ledger', 300, 800);
-  const ys = factSheet(c, 880, 480, 400, { filled: 1 + Math.floor(clamp(t / 6) * 0) });
-  stampMark(c, 918, ys[0] + 54, ['Volatility', '!15.8%', 'assumes the bell'], { size: 12, p: clamp(t - 1.2) });
-  const s = clamp((t - .4) / 1.6), up = clamp((s - .55) / .45); if (s < 1) stamp3(c, 918 + 240 * up * up, ys[0] + 84, { sc: 1.05, lift: s < .5 ? 190 * (1 - s * 2) : 220 * up });
-  _kLabel(c, 'factSheet · stampMark · stamp3', 880, 800);
+  const st = clamp((t - .6) / 2.4), at = factSheet(c, 880, 470, 380, { filled: st >= .3 ? 1 : 0, markP: clamp((st - .3) / .12) });
+  stampStrike(c, at[0].sx, at[0].sy, st, { sc: .86 });
+  _kLabel(c, 'factSheet · stampMark · stampStrike', 880, 790);
   const fy = [220, 330, 440, 550, 660, 760]; ['drag', 'sharpe', 'var', 'kelly', 'z'].forEach((n, i) => formula(c, FORMULAS[n], 1340, fy[i], { size: 30 }));
-  formula(c, FORMULAS.bayes, 1340, 760, { size: 19 });
+  formula(c, FORMULAS.bayes, 1340, 760, { size: 27 });
   _kLabel(c, 'formula(c, FORMULAS.<name>) · one an episode', 1330, 820);
 }
 function _kInstruments(c, t) {
@@ -132,8 +131,7 @@ function _kDark(c, t) {
   for (let i = 0; i < 8; i++) { const sgn = i % 2 ? 1 : -1; ball3(c, cx + sgn * (3.2 + hash(2, i) * 1.3) * unit, base - 11 - (i > 5 ? 20 : 0), 11, 'crimson', { a: clamp(p * 8 - i) }); }
   eventTag(c, 'Beyond 4 sigma · 8 days', cx - 3.2 * unit, base - 120, { tone: 'crimson', k: 1, size: 14, p });
   _kLabel(c, 'role(name, 1) · stage dark · ball3 crimson', cx, 660, 1);
-  const ys = factSheet(c, 1240, 500, 380, { k: 1, filled: 1 });
-  stampMark(c, 1268, ys[0] + 52, ['Volatility', '!15.8%', 'assumes the bell'], { size: 11.5 });
+  factSheet(c, 1240, 480, 360, { k: 1, filled: 1 });
   _kLabel(c, 'factSheet on obsidian', 1240, 830, 1);
 }
 function draw(c, p, ch, x) {
