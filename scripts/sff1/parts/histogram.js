@@ -1,6 +1,6 @@
 // The Dow's daily returns piled in half-percent bins: the episode's main picture.
 const HX = v => 800 + v * 105, HBASE = 770, HH = 500;
-const _HAND = [2, 3, 4, 5], _stX = i => 170 + i / 2528 * 1260, _stTileX = j => 260 + j * 150;
+const _HAND = [2, 3, 4, 5], _stX = i => 170 + i / 2528 * 1260, _stTileX = j => 470 + j * 220;
 function _hBinX(b) { return HX(BIN_LO + b * BIN_W); }
 function _hInSet(b, set) { const lo = BIN_LO + b * BIN_W, hi = lo + BIN_W; if (set === 'mid') return lo >= -1 && hi <= 1; if (set === 'two') return (lo >= 1.5 && hi <= 2.5) || (lo >= -2.5 && hi <= -1.5); return hi <= -3 || lo >= 3; }
 function draw(c, p, ch, x) {
@@ -38,6 +38,7 @@ function draw(c, p, ch, x) {
     const x0 = _hBinX(b) + 2, w = bw - 4, top = Math.min(h[b] * bh, HH + 40);
     c.save(); c.globalAlpha *= 1 - .72 * dim; c.fillStyle = stoneF; c.fillRect(x0, HBASE - top, w, top);
     if (bh >= 7) { c.strokeStyle = k > 0 ? mixc(P.paper, P.obsidian, k) : P.paper; c.lineWidth = 1.5; c.beginPath(); for (let r = 1; r < h[b]; r++) { const yy = HBASE - r * bh; if (HBASE - yy > top) break; c.moveTo(x0, yy); c.lineTo(x0 + w, yy); } c.stroke(); }
+    if (bh < 7 && clamp(ch.strata == null ? 1 : ch.strata) > 0) { c.strokeStyle = k > 0 ? mixc(P.paper, P.obsidian, k) : P.paper; c.globalAlpha *= .55; c.lineWidth = 1; c.beginPath(); for (let r = 50; r < h[b]; r += 50) { const yy = HBASE - r * bh; c.moveTo(x0, yy); c.lineTo(x0 + w, yy); } c.stroke(); }
     c.restore();
   }
   // days in the air
@@ -45,16 +46,17 @@ function draw(c, p, ch, x) {
   for (let i = first; i <= last; i++) {
     const f = clamp((drop - i) / fl); if (f >= 1 || f <= 0) continue;
     const b = BIN_OF[i], row = ROW_OF[i], tx = _hBinX(b) + bw / 2, ty = HBASE - (row + .5) * bh, hand = _HAND.indexOf(i);
-    const sx = hand >= 0 ? _stTileX(hand) : _stX(i), sy = hand >= 0 ? 200 : 150, fx = lerp(sx, tx, eio(f)), fy = lerp(sy, ty, f * f);
+    const sx = hand >= 0 ? _stTileX(hand) : _stX(i), sy = hand >= 0 ? (p.handY || 330) : (p.stripY || 150), fx = lerp(sx, tx, eio(f)), fy = lerp(sy, ty, f * f);
     if (hand >= 0 && fl <= 1.5) {
-      const shrink = clamp((f - .7) / .3), w = lerp(108, bw - 4, shrink), hh = lerp(40, bh, shrink);
+      const shrink = clamp((f - .7) / .3), w = lerp(200, bw - 4, shrink), hh = lerp(150, bh, shrink);
       c.save(); c.fillStyle = shrink > .5 ? stoneF : P.slip; c.fillRect(fx - w / 2, fy - hh / 2, w, hh); c.strokeStyle = P.stoneDark; c.lineWidth = 1.4; c.strokeRect(fx - w / 2, fy - hh / 2, w, hh); c.restore();
-      num(c, sgn(RET[i], 1), fx, fy + 1, { size: 22, col: P.stoneDark, align: 'center', a: 1 - shrink });
-    } else { c.save(); c.fillStyle = stoneF; c.globalAlpha *= .85; c.fillRect(fx - 4, fy - 3, 8, 6); c.restore(); }
+      num(c, sgn(RET[i], 1), fx, fy + 14, { size: 50, col: P.stoneDark, align: 'center', a: 1 - shrink });
+      caps(c, dateText(i + 1), fx, fy - 42, { size: 15, col: P.muted, align: 'center', track: 1.5, a: 1 - shrink });
+    } else { c.save(); c.fillStyle = P.stoneDark; c.globalAlpha *= .9; c.fillRect(fx - 4, fy - 3, 8, 6); c.restore(); }
   }
   // the running count
   const ct = clamp(ch.count || 0);
-  if (ct > 0) { const n = Math.min(2528, h.reduce((a, b) => a + b, 0)); num(c, thou(n), HX(5.5), HBASE - HH - 26, { size: 30, col: ink, a: ct }); caps(c, 'Days', HX(5.5), HBASE - HH + 4, { size: 13, col: muted, align: 'right', track: 2.5, a: ct }); }
+  if (ct > 0) { const n = Math.min(2528, h.reduce((a, b) => a + b, 0)), at = Array.isArray(p.countAt) ? p.countAt : [1430, 92]; num(c, thou(n), at[0], at[1], { size: 34, col: ink, a: ct }); caps(c, 'Days landed', at[0], at[1] + 30, { size: 13, col: muted, align: 'right', track: 2.5, a: ct }); }
   // the outline over the tops
   const ol = ch.outline || 0;
   if (ol > 0) {
@@ -78,12 +80,26 @@ function draw(c, p, ch, x) {
     rule(c, xm, HBASE + 2, xm, HBASE - HH - 6, { col: cob, lw: 2.2 });
     sym(c, 'μ', xm, HBASE - HH - 16, { size: 30, col: cob, align: 'center', a: clamp(mu * 2 - 1) });
   }
-  // HOW WIDE?
+  // HOW WIDE? above the pile, −2% to +2%
   const wd = eout(clamp(ch.wide || 0));
   if (wd > 0) {
-    const yy = HBASE - 300 * bh, half = (HX(1.3) - HX(-1.3)) / 2 * wd;
+    const yy = 200, half = (HX(2) - HX(-2)) / 2 * wd;
     arrow(c, HX(0), yy, HX(0) + half, yy, 1, { col: ink, lw: 2.5, head: true });
     arrow(c, HX(0), yy, HX(0) - half, yy, 1, { col: ink, lw: 2.5, head: true });
-    caps(c, 'How wide?', HX(0) + half + 22, yy, { size: 20, col: ink, track: 3, a: wd, w: 700 });
+    caps(c, 'How wide?', HX(0), yy - 32, { size: 24, col: ink, align: 'center', track: 4, a: wd, w: 700 });
   }
+  // the pile of two, counted
+  const pr = eout(clamp(ch.pair || 0));
+  if (pr > 0) {
+    const bx = _hBinX(9) - 10, y0 = HBASE, y1 = HBASE - 2 * bh;
+    c.save(); c.globalAlpha *= pr; c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(bx + 7, y0); c.lineTo(bx, y0); c.lineTo(bx, y1); c.lineTo(bx + 7, y1); c.stroke(); c.restore();
+    caps(c, '2 days', bx - 10, (y0 + y1) / 2, { size: 18, col: ink, align: 'right', track: 2, w: 700, a: pr });
+  }
+  // labels of the middle, the sides and the tails, with hairline brackets over the columns they count
+  const lb1 = eout(clamp(ch.lab1 || 0)), lb2 = eout(clamp(ch.lab2 || 0)), lb3 = eout(clamp(ch.lab3 || 0));
+  const topOf = (lo, hi) => { let m = 0; for (let b = 0; b < BINS; b++) { const x0 = BIN_LO + b * BIN_W; if (x0 >= lo - 1e-9 && x0 + BIN_W <= hi + 1e-9) m = Math.max(m, h[b] * bh); } return HBASE - m; };
+  const brk = (lo, hi, a) => { const y = topOf(lo, hi) - 30; c.save(); c.globalAlpha *= a; c.strokeStyle = ink; c.lineWidth = 1.4; c.beginPath(); c.moveTo(HX(lo), y + 8); c.lineTo(HX(lo), y); c.lineTo(HX(hi), y); c.lineTo(HX(hi), y + 8); c.stroke(); c.restore(); return y; };
+  if (lb1 > 0) { const y = brk(-1, 1, lb1); caps(c, '−1% to +1%:  1,942 days', HX(0), y - 22, { size: 20, col: ink, align: 'center', track: 2.5, w: 700, a: lb1 }); }
+  if (lb2 > 0) { const yl = brk(-3, -2, lb2), yr = brk(2, 3, lb2); caps(c, 'Beyond ±2%:  96 days', HX(0), Math.min(yl, yr) - 80, { size: 20, col: ink, align: 'center', track: 2.5, w: 700, a: lb2 }); }
+  if (lb3 > 0) { const yl = brk(-5.5, -3, lb3), yr = brk(3, 5.5, lb3); caps(c, 'Beyond ±3%:', HX(-4.25), yl - 46, { size: 18, col: ink, align: 'center', track: 2, w: 700, a: lb3 }); num(c, '16 days', HX(-4.25), yl - 20, { size: 22, col: ink, align: 'center', a: lb3 }); caps(c, 'Beyond ±3%:', HX(4.25), yr - 46, { size: 18, col: ink, align: 'center', track: 2, w: 700, a: lb3 }); num(c, '(both sides)', HX(4.25), yr - 20, { size: 18, col: muted, align: 'center', a: lb3 }); }
 }

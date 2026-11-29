@@ -13,7 +13,7 @@ function draw(c, p, ch, x) {
   c.save(); c.scale(lerp(.86, 1, e), lerp(.86, 1, e));
   slip(c, 0, 0, S, S, { a: clamp(a * 1.6) });
   caps(c, 'Drawn in percent', -half + 18, -half + 22, { size: 12, col: P.muted, track: 2, a: clamp(a * 1.6) });
-  const pxPct = 40, i0 = Math.max(0, day - 9), i1 = Math.min(2528, day + 9);
+  const pxPct = 32, i0 = Math.max(0, day - 9), i1 = Math.min(2528, day + 9);
   let mean = 0; for (let i = i0; i <= i1; i++) mean += DOW[i] / DOW[day]; mean /= (i1 - i0 + 1);
   c.save(); c.beginPath(); c.rect(-half + 1, -half + 40, S - 2, S - 120); c.clip(); c.globalAlpha *= clamp(a * 1.6);
   c.strokeStyle = P.stoneDark; c.lineWidth = 2.4; c.lineJoin = 'round'; c.beginPath();

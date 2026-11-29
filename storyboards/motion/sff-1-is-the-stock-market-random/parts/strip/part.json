@@ -19,9 +19,9 @@
    "about": "how many of the four tiles have landed under the strip (fractions fade the next in)"
   },
   "gone": {"kind":"number","default":0,"about":"how many days (from the left) have left the strip for the bins"},
-  "dim": {"kind":"progress","default":0,"about":"stepped back to a faint band"},
+  "dim": {"kind":"progress","default":0,"about":"its ticks stepped back to a quarter (its tiles stay)"},
   "out": {"kind":"progress","default":0,"about":"fades away"}
  },
  "code": {"file":"parts/strip/strip.js"},
- "made": {"by":"hand","at":1795926411448}
+ "made": {"by":"hand","at":1795926613298}
 }

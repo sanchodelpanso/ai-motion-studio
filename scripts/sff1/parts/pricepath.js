@@ -22,9 +22,9 @@ function draw(c, p, ch, x) {
     const X = _ppX(n), Y = _ppY(DOW[n]);
     dot(c, X, Y, 4.5, { fill: P.stoneDark, shadow: false, a: co });
     const right = X > 1240, al = right ? 'right' : 'left', dx = right ? -14 : 14;
-    caps(c, dateText(n), X + dx, Y - 44, { size: 14, col: P.muted, align: al, track: 1.5, a: co });
-    num(c, thou(Math.floor(DOW[n])) + '.' + String(Math.round(DOW[n] * 100) % 100).padStart(2, '0'), X + dx, Y - 22, { size: 22, col: P.ink, align: al, a: co });
-    caps(c, 'Day ' + thou(n), X + dx, Y + 24, { size: 13, col: P.muted, align: al, track: 1.5, a: co });
+    caps(c, dateText(n), X + dx, Y - (right ? 74 : 44), { size: 14, col: P.muted, align: al, track: 1.5, a: co });
+    num(c, thou(Math.floor(DOW[n])) + '.' + String(Math.round(DOW[n] * 100) % 100).padStart(2, '0'), X + dx, Y - (right ? 52 : 22), { size: 22, col: P.ink, align: al, a: co });
+    caps(c, 'Day ' + thou(n), X + dx, Y + (right ? -32 + 0 : 24), { size: 13, col: P.muted, align: al, track: 1.5, a: co });
   }
   const rg = clamp(ch.ring || 0);
   if (rg > 0) {

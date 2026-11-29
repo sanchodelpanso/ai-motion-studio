@@ -2,7 +2,10 @@
  "$name": "histogram",
  "about": "The episode's main picture: the Dow's 2,528 daily returns (17 Oct 1977 – 16 Oct 1987) as warm-stone blocks piled in 22 half-percent bins on a return axis from −5.5% to +5.5% (ticks −4% … +4%, DAILY RETURN), the vertical axis counting TRADING DAYS from zero. Days fall into it one by one from the strip above (each lands in its bin, never on a divider), then rain in. It carries the cobalt average line μ, the HOW WIDE? arrow, and the pale cobalt ±1σ band. Drawn in frame px (place it at 0, 0).",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "handY": {"kind":"number","default":330,"about":"the frame y of the four hand-day tiles waiting under the strip"},
+  "countAt": {"kind":"list","default":[1430,92],"about":"where the running count stands (frame px, right-aligned)"}
+ },
  "channels": {
   "axis": {"kind":"progress","default":0,"about":"the return axis, its ticks and title"},
   "yaxis": {"kind":"progress","default":0,"about":"the TRADING DAYS axis and its ticks"},
@@ -28,14 +31,23 @@
   "two": {"kind":"progress","default":0,"about":"the columns round ±2% at full strength, the rest dimmed"},
   "edge": {"kind":"progress","default":0,"about":"the outermost columns (beyond ±3%) at full strength, the rest dimmed"},
   "mu": {"kind":"progress","default":0,"about":"the cobalt average line sweeps in from the left and settles at μ"},
-  "wide": {"kind":"progress","default":0,"about":"the double-headed HOW WIDE? arrow across the pile at half height"},
+  "wide": {"kind":"progress","default":0,"about":"the double-headed HOW WIDE? arrow above the pile from −2% to +2%"},
   "band": {"kind":"progress","default":0,"about":"the pale cobalt ±1σ band over the pile, from −0.88% to +0.96%"},
   "k": {
    "kind": "progress",
    "default": 0,
    "about": "0 on alabaster; 1 on obsidian (ink turns ivory, the blocks dim stone)"
+  },
+  "pair": {"kind":"progress","default":0,"about":"a bracket beside the pile of two reading 2 DAYS"},
+  "lab1": {"kind":"progress","default":0,"about":"−1% TO +1%: 1,942 DAYS over the middle four columns"},
+  "lab2": {"kind":"progress","default":0,"about":"BEYOND ±2%: 96 DAYS with hairline brackets over both sides"},
+  "lab3": {"kind":"progress","default":0,"about":"BEYOND ±3%: 16 DAYS with hairline brackets over both tails"},
+  "strata": {
+   "kind": "progress",
+   "default": 1,
+   "about": "faint hairline strata every 50 days inside the columns once blocks are too thin to see"
   }
  },
  "code": {"file":"parts/histogram/histogram.js"},
- "made": {"by":"hand","at":1795925597761}
+ "made": {"by":"hand","at":1795926614038}
 }
