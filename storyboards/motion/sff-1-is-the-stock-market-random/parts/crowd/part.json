@@ -1,0 +1,52 @@
+{
+ "$name": "crowd",
+ "about": "A crowd of small lit figurines (glossy heads, capsule coats and legs, ink to stone grey) in rows, each with a small arrow pushing the price left (sell) or right (buy), every one on its own clock (independent). Over them a rail of one day's return (−1% … +1%, a notch every 0.1%) carries a steel price ball: figurines reach up and tap it one push at a time (the push's size at the ball), the running total riding on it; then it rolls off the rail and drops into its tube: ONE MARKET DAY. With herd they all turn left together, lean and stride, crimson: people selling because others sell. Drawn in frame px (place it at 0, 0).",
+ "size": [1600,900],
+ "params": {
+  "n": {"kind":"number","default":28,"about":"how many figures"},
+  "x0": {"kind":"number","default":880,"about":"the crowd's left edge"},
+  "x1": {"kind":"number","default":1500,"about":"the crowd's right edge"},
+  "y": {"kind":"number","default":800,"about":"the front row's feet"},
+  "h": {"kind":"number","default":40,"about":"a figure's height"},
+  "rows": {"kind":"number","default":2,"about":"rows, back to front"},
+  "caption": {"kind":"text","default":"","about":"caps under the crowd"},
+  "taps": {"kind":"list","default":[],"about":"the pushes on the price ball in order, in % (they add up to the day)"},
+  "ledge": {"kind":"choice","default":false,"about":"true: a thin ledge under their feet"},
+  "capY": {"kind":"number","default":0,"about":"the caption's y (0: under the feet)"},
+  "railX0": {"kind":"number","default":0,"about":"the rail's left end (0: the crowd's)"},
+  "railX1": {"kind":"number","default":0,"about":"the rail's right end"},
+  "railY": {"kind":"number","default":0,"about":"the rail's height (0: over the heads)"},
+  "railC": {"kind":"number","default":0,"about":"the rail's 0%"},
+  "railPx": {"kind":"number","default":0,"about":"px a percent on the rail"},
+  "tx": {"kind":"number","default":0,"about":"where the ball drops: its tube's x"},
+  "ty": {"kind":"number","default":0,"about":"where it lands in that tube"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"the crowd appears"},
+  "push": {"kind":"progress","default":0,"about":"arms and push arrows"},
+  "time": {
+   "kind": "number",
+   "default": 0,
+   "about": "the crowd's clock in seconds (key it linear): each figure flips its push on its own rate"
+  },
+  "herd": {"kind":"progress","default":0,"about":"they all turn and push left together, crimson"},
+  "cap": {"kind":"progress","default":1,"about":"the caption"},
+  "ball": {"kind":"progress","default":0,"about":"the price ball on the rail with its running total"},
+  "taps": {"kind":"number","default":0,"about":"0 → the number of taps: the pushes land on the ball one by one"},
+  "drop": {"kind":"progress","default":0,"about":"the ball drops into its tube"},
+  "railIn": {"kind":"progress","default":0,"about":"the rail and ONE MARKET DAY"},
+  "roll": {"kind":"progress","default":0,"about":"the price ball rolls off the rail towards its tube"},
+  "indep": {
+   "kind": "progress",
+   "default": 0,
+   "about": "each figurine reaches up at the ball on its own beat, about half one way and half the other (independent)"
+  },
+  "ball2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a second day's price ball wandering near 0 on the rail while they push independently"
+  }
+ },
+ "code": {"file":"parts/crowd/crowd.js"},
+ "made": {"by":"hand","at":1795955318673}
+}

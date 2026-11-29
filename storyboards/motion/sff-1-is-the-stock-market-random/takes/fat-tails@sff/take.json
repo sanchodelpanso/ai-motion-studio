@@ -9,7 +9,7 @@
   {"params":{"zero":1210,"px":39.9,"base":700,"under":true,"sigText":"more than 24σ  (24.6σ)"},"id":"axis","type":"crashaxis","about":"SC 08's long ruler, pin and verdict, leaving.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{"title":"The Dow's worst days, 1987 to today","w":760,"max":24,"rows":[["19 Oct 1987",-22.61,"−22.6%"],["16 Mar 2020",-12.93,"−12.9%"],["12 Mar 2020",-9.99,"−10.0%"]]},"id":"worst","type":"barslip","about":"SC 08's worst-days slip, leaving.","at":{"x":800,"y":290,"a":1,"rot":0,"sc":1}},
   {"params":{"text":"The Dow's 2,528 days","align":"center","tone":"muted","size":18},"id":"dowl","type":"note","about":"SC 08's THE DOW'S 2,528 DAYS over the small pile, leaving.","at":{"x":1210,"y":482,"a":0.25,"rot":0,"sc":1}},
-  {"params":{"handY":360,"countAt":[1430,92]},"id":"hist","type":"histogram","about":"The Dow's pile, back to full size; it ghosts and leaves for the pushes.","means":"the ordinary decade","at":{"x":906,"y":407,"a":0.25,"rot":0,"sc":0.38}},
+  {"params":{"handY":360,"countAt":[1430,92],"tubes":true},"id":"hist","type":"histogram","about":"The Dow's pile, back to full size; it ghosts and leaves for the pushes.","means":"the ordinary decade","at":{"x":906,"y":407,"a":0.25,"rot":0,"sc":0.38}},
   {"params":{},"id":"bell","type":"bell","about":"The bell over the pile.","means":"the model","at":{"x":906,"y":407,"a":0.25,"rot":0,"sc":0.38}},
   {"params":{"midStone":true,"fatH":150,"t3only":true},"id":"tails","type":"tails","about":"One claim at a time: the middle's excess over the bell hatched warm stone (MORE QUIET DAYS), the shoulders' shortfall hatched cobalt (FEWER IN BETWEEN), both tails beyond ±3σ hatched crimson; FAT TAILS.","means":"the pile was warning us","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{"value":"1,846 market · 1,726 bell","text":"Days within ±1 sigma","align":"left","tone":"ink","size":16,"vsize":30},"id":"counts","type":"note","about":"WITHIN ±1σ: THE MARKET 1,846 · THE BELL 1,726 under the pile.","at":{"x":915,"y":392,"a":1,"rot":0,"sc":1}},
@@ -33,7 +33,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1795947691401,
+  "at": 1795953126373,
   "notes": "v3 SC 09 staged by hand from v3/plans/09-fat-tails.md with its plan review folded (scripts/sff1/takes/v3-09-fat-tails.mjs)."
  }
 }

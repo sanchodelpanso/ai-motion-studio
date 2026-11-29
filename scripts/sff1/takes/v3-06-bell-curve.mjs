@@ -8,8 +8,8 @@ export function build() {
   const X = take('bell-curve'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   const at = (a, al = 1) => ({ x: a[0], y: a[1], sc: a[2], a: al }), move = (id, t0, t1, a, b) => ['at.x', 'at.y', 'at.sc'].forEach((ch, i) => go(id, ch, t0, t1, a[i], b[i]));
   X.node({ id: 'camera', type: 'camera', about: 'Straight on the pile; a slow push on the crest while finance\'s reason is said.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
-  X.node({ id: 'hist', type: 'histogram', about: 'The Dow\'s pile, growing back to full size at the centre.', means: 'the Dow\'s ten years', params: { handY: 360, countAt: [1430, 92], outlineCobalt: true }, at: at(HALF_RIGHT) });
-  X.node({ id: 'coin', type: 'coindays', about: 'The coin\'s pile from SC 05, leaving; later a small ghost of it with σ = 0.89% at the lower left on "coin model".', params: { ts: 2, demoY: 530 }, at: at(HALF_LEFT) });
+  X.node({ id: 'hist', type: 'histogram', about: 'The Dow\'s pile, growing back to full size at the centre.', means: 'the Dow\'s ten years', params: { handY: 360, countAt: [1430, 92], outlineCobalt: true, tubes: true }, at: at(HALF_RIGHT) });
+  X.node({ id: 'coin', type: 'coindays', about: 'The coin\'s pile from SC 05, leaving; later a small ghost of it with σ = 0.89% at the lower left on "coin model".', params: { ts: 2, demoY: 530, tubes: true }, at: at(HALF_LEFT) });
   X.node({ id: 'dowlabel', type: 'note', about: 'THE DOW · 2,528 DAYS from SC 05, leaving.', params: { text: 'The Dow · 2,528 days', align: 'center', tone: 'ink', size: 22 }, at: { x: 1191, y: 296 } });
   X.node({ id: 'dowsig', type: 'note', about: 'σ = 0.92% from SC 05, leaving.', params: { value: 'σ = 0.92%', text: 'A little under 1% a day', align: 'center', tone: 'cobalt', size: 16, vsize: 30 }, at: { x: 1191, y: 676 } });
   X.node({ id: 'bell', type: 'bell', about: 'The cobalt bell drawn from μ and σ over the pile; its handles; the sigma ruler −3σ … +3σ; the ±1σ fill and share; the σ = 0.92% chip.', means: 'the model', at: { x: 0, y: 0 } });

@@ -6,7 +6,29 @@
   "demoY": {"kind":"number","default":300,"about":"the frame y of the twenty-flip row"},
   "dropFrom": {"kind":"number","default":260,"about":"the y the coin days fall from"},
   "title": {"kind":"text","default":"The coin · 20 flips a day","about":"the caps over the pile"},
-  "ts": {"kind":"number","default":1,"about":"text scale: 2 keeps type readable when the node is drawn at half size"}
+  "ts": {"kind":"number","default":1,"about":"text scale: 2 keeps type readable when the node is drawn at half size"},
+  "tubes": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: the coin's pile is glass tubes (0.4% apart) of glossy cobalt balls"
+  },
+  "air": {"kind":"choice","default":true,"about":"false: no days drawn in the air (the Galton board drops them)"},
+  "labelY": {"kind":"number","default":240,"about":"the label's y (default over the pile; e.g. −70 above a Galton board)"},
+  "glassH": {
+   "kind": "number",
+   "default": 0,
+   "about": "the glass tubes' height (0: the pile's full height + 14), e.g. to stop under a Galton board"
+  },
+  "vs": {
+   "kind": "number",
+   "default": 1,
+   "about": "height scale of the pile and its outline (1.25 lays it over half-percent bins, days per percent)"
+  },
+  "outlineOnly": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: only the pile's outline is drawn (a ghost to lay over another pile)"
+  }
  },
  "channels": {
   "axis": {"kind":"progress","default":0,"about":"the percent axis"},
@@ -22,8 +44,15 @@
   "out": {"kind":"progress","default":0,"about":"fades away"},
   "mid": {"kind":"progress","default":0,"about":"a dashed cobalt line up the middle, MIDDLE over it"},
   "wide": {"kind":"progress","default":0,"about":"a cobalt double arrow across the bell at ±1σ, HOW WIDE?"},
-  "band": {"kind":"progress","default":0,"about":"the pale cobalt ±σ band (±0.89%) over the pile"}
+  "band": {"kind":"progress","default":0,"about":"the pale cobalt ±σ band (±0.89%) over the pile"},
+  "glass": {"kind":"progress","default":1,"about":"with tubes: the glass tubes rise from the axis"},
+  "shift": {"kind":"number","default":0,"about":"the bell's middle moved by its handle, in % (0: where the coin's is)"},
+  "squeeze": {
+   "kind": "number",
+   "default": 1,
+   "about": "the bell's width as a multiple of the coin's (1: as it is; 0 counts as 1)"
+  }
  },
  "code": {"file":"parts/coindays/coindays.js"},
- "made": {"by":"hand","at":1795945141017}
+ "made": {"by":"hand","at":1795955317149}
 }

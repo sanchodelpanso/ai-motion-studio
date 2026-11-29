@@ -1,0 +1,73 @@
+{
+ "$name": "galton",
+ "about": "The coin model as a Galton board, drawn in the coin pile's own frame (place it exactly as the coindays node): a hopper; twenty rows of brass pegs, row k holding k+1 pegs 0.4% apart (x 800 + v·105, from y 60 down 15.5 a row); the top peg's two ways down (−0.2% · 50%, +0.2% · 50%); featured coin days 0–3 as cobalt balls bouncing through every row (the first with a ±0.2 tag at each bounce) and falling onto their tube's stack; a slip at the right, ONE COIN DAY, filling one cell per flip (+ cobalt, − stone) with the running total; the rain of the other 2,524 days; day 0's whole path lit in cobalt.",
+ "size": [1600,900],
+ "params": {
+  "top": {"kind":"number","default":60,"about":"the first peg row's y"},
+  "rowH": {"kind":"number","default":15.5,"about":"the distance between peg rows"},
+  "flight": {
+   "kind": "number",
+   "default": 380,
+   "about": "how many releases one ball takes to fall (sets how many are in the air)"
+  },
+  "start": {"kind":"number","default":4,"about":"the first day the rain releases (the featured ones come before)"},
+  "tallyX": {"kind":"number","default":1300,"about":"the tally slip's left edge"},
+  "tallyY": {"kind":"number","default":70,"about":"the tally slip's top line"},
+  "tags": {"kind":"choice","default":true,"about":"false: no ±0.2 tags at the first featured ball's bounces"},
+  "pegR": {"kind":"number","default":5.5,"about":"a peg's radius"},
+  "ballR": {"kind":"number","default":10,"about":"a ball's radius"},
+  "every": {
+   "kind": "number",
+   "default": 1,
+   "about": "draw every n-th ball of the rain in the air (the pile still counts all), so the top rows don't clump"
+  },
+  "countX": {"kind":"number","default":1500,"about":"the counter's right edge"},
+  "countY": {"kind":"number","default":390,"about":"the counter's y"},
+  "lineY": {"kind":"number","default":975,"about":"the line's y"},
+  "lineSize": {"kind":"number","default":54,"about":"the line's size"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"the board appears"},
+  "hopper": {"kind":"progress","default":1,"about":"the hopper over the top peg"},
+  "rows": {"kind":"number","default":20,"about":"0 → 20: the peg rows appear one after another"},
+  "two": {"kind":"progress","default":0,"about":"the top peg's two ways down, half and half"},
+  "f0": {
+   "kind": "number",
+   "default": 0,
+   "about": "coin day 0: 0 → 1 drops onto the top peg, 1 → 21 bounces row by row, 21 → 22 falls onto its tube"
+  },
+  "f1": {"kind":"number","default":0,"about":"coin day 1, the same"},
+  "f2": {"kind":"number","default":0,"about":"coin day 2, the same"},
+  "f3": {"kind":"number","default":0,"about":"coin day 3, the same"},
+  "tally": {"kind":"progress","default":0,"about":"the ONE COIN DAY slip: the current featured day's flips and total"},
+  "rain": {
+   "kind": "number",
+   "default": 0,
+   "about": "how many days have been released (from start); each falls for `flight` releases"
+  },
+  "ymax": {
+   "kind": "number",
+   "default": 650,
+   "about": "the coin pile's days-per-height scale, for where balls land (key it with the pile's)"
+  },
+  "path": {"kind":"progress","default":0,"about":"day 0's path through the pegs, lit in cobalt, with its tally"},
+  "braid": {
+   "kind": "progress",
+   "default": 0,
+   "about": "thirty days' paths drawn one after another, most wandering into the middle tubes"
+  },
+  "lone": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the lone path where all twenty pushes agree, down the edge to the far tube: ALL 20 PUSHES AGREE · ABOUT 1 DAY IN A MILLION"
+  },
+  "count": {"kind":"progress","default":0,"about":"the count of coin days landed, in cobalt"},
+  "line": {
+   "kind": "progress",
+   "default": 0,
+   "about": "day 0's twenty flips as one line of signs and its total, under the tubes"
+  }
+ },
+ "code": {"file":"parts/galton/galton.js"},
+ "made": {"by":"hand","at":1795955320262}
+}

@@ -37,8 +37,8 @@
   "Things from an explanation about 10 s back leave the frame (slide off, fade) before the next one starts.",
   "No hard cuts: the ground dissolves between alabaster and obsidian (about 1 s) while the chart stays where it is; scenes meet on the same frame.",
   "Numbers on screen are the Dow's own where the plan locks them (σ 0.92%, 2,528 days, 20 beyond 3σ, 8 beyond 4σ, 3 beyond 5σ); a true minus sign (−) on every negative.",
-  "Charts are flat 2D vector; only the signature sphere is drawn with 3D shading.",
-  "No decorative circles or blobs, no 3D extruded charts, no static textbook slide headings, no glow, no gradients on charts.",
+  "Charts are flat 2D vector. Physical things are lit like the signature sphere (key light from the upper left, soft contact shadow), from the look's one set of helpers (v3.1, the creator's lively references): a day is a glossy ball (warm steel = a real day, cobalt = the coin/model, crimson = a loss in the tail; ball()), piles are glass tubes of whole balls (tube(), ballStack(); a solid lit column with only its top row as balls when seen small), pegs are brass (peg()), people are small lit figurines (figure()).",
+  "No decorative circles or blobs, no 3D extruded charts, no static textbook slide headings, no glow, no gradients on charts (the lit things above are objects, not charts).",
   "No 'ACT · EP' pill, no wordmark; STATISTICS FOR FINANCE appears only under the question on the signature card.",
   "Crimson never marks anything good or neutral: the chartist's BUY stamp is ink."
  ],

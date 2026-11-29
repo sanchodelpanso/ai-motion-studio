@@ -1,7 +1,7 @@
 {
  "$name": "daily-returns@sff",
  "scene": "daily-returns",
- "length": 48.308,
+ "length": 48.722,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the alabaster ground at the frame's centre, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
@@ -22,16 +22,16 @@
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.1,10.108],"ids":["chart"],"why":"a professional chart reader wanted to buy a coin"},
-  {"at":[10.108,15.398],"ids":["path"],"why":"ten years of the Dow's prices"},
-  {"at":[15.398,26.21],"ids":["loupe77","loupe87"],"why":"the same 20 points: 2.5% at 800, 1.0% at 2,000"},
-  {"at":[26.21,33.441],"ids":["work"],"why":"1,000 → 1,010: +1%, the day's return"},
-  {"at":[33.441,43.777],"ids":["strip"],"why":"ten years of the Dow become 2,528 numbers"},
-  {"at":[43.777,48.308],"ids":["strip"],"why":"read in order they are noise: four days step out"}
+  {"at":[0.08,10.522],"ids":["chart"],"why":"a professional chart reader wanted to buy a coin"},
+  {"at":[10.522,15.812],"ids":["path"],"why":"ten years of the Dow's prices"},
+  {"at":[15.812,26.624],"ids":["loupe77","loupe87"],"why":"the same 20 points: 2.5% at 800, 1.0% at 2,000"},
+  {"at":[26.624,33.855],"ids":["work"],"why":"1,000 → 1,010: +1%, the day's return"},
+  {"at":[33.855,44.191],"ids":["strip"],"why":"ten years of the Dow become 2,528 numbers"},
+  {"at":[44.191,48.722],"ids":["strip"],"why":"read in order they are noise: four days step out"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795944923683,
+  "at": 1795952397492,
   "notes": "v3 SC 02 staged by hand from v3/plans/02-daily-returns.md with its plan review folded (scripts/sff1/takes/v3-02-daily-returns.mjs)."
  }
 }

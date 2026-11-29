@@ -44,6 +44,16 @@
    "kind": "list",
    "default": [],
    "about": "[dx, dy]: a leader to the thing it names, from its place"
+  },
+  "tick": {
+   "kind": "list",
+   "default": [],
+   "about": "[from, to]: the value counts from one to the other on tick (with tickPre before it)"
+  },
+  "tickPre": {
+   "kind": "text",
+   "default": "",
+   "about": "text before the counting value, e.g. 820 → "
   }
  },
  "channels": {
@@ -61,6 +71,11 @@
    "kind": "progress",
    "default": 0,
    "about": "a crimson line drawn through the serif words, left to right"
+  },
+  "tick": {
+   "kind": "progress",
+   "default": 1,
+   "about": "with tick: 0 → 1 counts the value from its first number to its second"
   }
  }
 }

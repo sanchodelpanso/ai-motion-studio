@@ -5,9 +5,9 @@ export function build() {
   const X = take('the-edges'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight on the pile, creeping in slowly.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'ground', type: 'ground', about: 'Sunlit alabaster, beginning its dissolve to obsidian on "Monday".', space: 'screen', at: { x: 800, y: 450 } });
-  X.node({ id: 'hist', type: 'histogram', about: 'The Dow\'s pile; its columns beyond ±2.5% leave as dots on the axis.', means: 'the ordinary decade', params: { handY: 360, countAt: [1430, 92] }, at: { x: 0, y: 0 } });
+  X.node({ id: 'hist', type: 'histogram', about: 'The Dow\'s pile; its columns beyond ±2.5% leave as dots on the axis.', means: 'the ordinary decade', params: { handY: 360, countAt: [1430, 92], tubes: true }, at: { x: 0, y: 0 } });
   X.node({ id: 'bell', type: 'bell', about: 'The cobalt bell over the pile.', means: 'the model', at: { x: 0, y: 0 } });
-  X.node({ id: 'coin', type: 'coindays', about: 'SC 06\'s small coin ghost, leaving.', params: { ts: 2, demoY: 530 }, at: { x: -20, y: 190, sc: .3, a: .3 } });
+  X.node({ id: 'coin', type: 'coindays', about: 'SC 06\'s small coin ghost, leaving.', params: { ts: 2, demoY: 530, tubes: true }, at: { x: -20, y: 190, sc: .3, a: .3 } });
   X.node({ id: 'model', type: 'note', about: 'THE STANDARD MODEL from SC 06, leaving.', params: { serif: 'The standard model', align: 'center', tone: 'cobalt', size: 1, vsize: 46 }, at: { x: 800, y: 180 } });
   X.node({ id: 'tails', type: 'tails', about: 'The edges as dots; sigma ticks ±3σ/±4σ/±5σ; the bell\'s 7 outlines; big numerals at the top right, THE BELL over THE MARKET HAD: ~7 / 20, 0 / 8 (1 in 63 years), 0 / 3 (1 in 7,000 years); the Friday ringed: LAST DAY OF OUR DATA, then FRI 16 OCT 1987 · −4.6%; an empty dashed ring for MON 19 OCT.', means: 'the test of the model', params: { top: 160, rx: 1360 }, at: { x: 0, y: 0 } });
 
@@ -27,8 +27,8 @@ export function build() {
   go('tails', 'ghost', T('expects', 0, 'p0702') - .1, T('expects', 0, 'p0702') + .9, 0, 1, 'linear');
   go('tails', 'ro', T('7', 0, 'p0702') - .3, T('7', 0, 'p0702') + .1, .5, 1);
   go('tails', 'ask', T('how', 0, 'p0702') - .1, T('how', 0, 'p0702') + .3, 0, 1);
-  X.beat(S('p0702').t, ['tails'], 'beyond 3σ the bell expects about 7; how many do you think?');
-  // 3: hold the question, then the count: twenty
+  X.beat(S('p0702').t, ['tails'], 'beyond 3σ the bell expects about 7; so how many did the Dow have?');
+  // 3: the count, at once: twenty
   const tw = T('twenty');
   k('tails', 'mk', tw - .8, 0); k('tails', 'mk', tw - .75, 1);
   go('tails', 'crim', tw - .8, tw, 0, 1, 'linear');

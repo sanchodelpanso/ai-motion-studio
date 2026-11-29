@@ -3,7 +3,7 @@
  "version": 1,
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["ground","intraday","ledger","barslip","eventtag","sphere","titlecard","pricepath","loupe","stepslip","strip","histogram","note","muloupe","moneyslip","sdslip","formula","twopiles","coinchart","coin","coinpile","pushes","bell","bellcard","ladder","footloupe","crashaxis","digits","tails","falls","lineup","twocharts","factsheet","fundlink","link","pinfly","finale","coindays","coinodds","rollsig","daycard","tailinset","chain","coinband"]
+  "order": ["ground","intraday","ledger","barslip","eventtag","sphere","titlecard","pricepath","loupe","stepslip","strip","histogram","note","muloupe","moneyslip","sdslip","formula","twopiles","coinchart","coin","coinpile","pushes","bell","bellcard","ladder","footloupe","crashaxis","digits","tails","falls","lineup","twocharts","factsheet","fundlink","link","pinfly","finale","coindays","coinodds","rollsig","daycard","tailinset","chain","coinband","galton","crowd","funnel"]
  },
  "sequences": {
   "$files": "takes/*/take.json",

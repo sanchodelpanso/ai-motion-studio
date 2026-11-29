@@ -61,9 +61,7 @@ Years are written as words (the voice reads "1987" as a quantity). Pauses are si
 | Line | Words | Picture |
 |---|---|---|
 | p0101 | One of these charts is a hundred days of the real stock market. The other is a coin: heads, the price ticks up, tails, it ticks down. | Two unlabelled 100-day price lines drawing side by side. |
-| p0102 | Which one is the market? Pick one. | A `?` over each chart. |
-| p0103 | *pause 1.5 s* | The lines finish. |
-| p0104 | It's the one on the right. | Labels flip in: `COIN · 20 FLIPS A DAY` / `MARKET · THE DOW`. |
+| p0102 | Which one is the market? It's the one on the right. | A `?` over each chart; on "right" the labels flip in: `COIN · 20 FLIPS A DAY` / `MARKET · THE DOW`. |
 | p0105 | So maybe the market really is just a coin. That's an idea we can test, because a coin makes clear predictions: how often each size of day should happen. | The coin chart's days drop into a row of size bins, each with its odds. |
 | p0106 | And there's one day we'll check it against: a Monday when the market lost nearly a quarter of its value. | A crimson card: `MONDAY 19 OCT 1987 · −22.6% IN ONE DAY`. |
 | p0107 | *pause 2.5 s* | The sphere sting, short: `IS THE STOCK MARKET RANDOM?` |
@@ -72,7 +70,7 @@ Years are written as words (the voice reads "1987" as a quantity). Pauses are si
 
 | Line | Words | Picture |
 |---|---|---|
-| p0201 | If you got it wrong, you're in good company. The economist Burton Malkiel tells of showing a coin-flip chart to a professional chart reader, who wanted to buy the stock at once. | The coin chart, a pencilled trend line and a `BUY` stamp; then `IT WAS A COIN`. |
+| p0201 | Hard to tell them apart? You're in good company. The economist Burton Malkiel tells of showing a coin-flip chart to a professional chart reader, who wanted to buy the stock at once. | The coin chart, a pencilled trend line and a `BUY` stamp; then `IT WAS A COIN`. |
 | p0202 | To test the coin idea, we need to compare like with like, and prices can't do that. | The Dow's ten-year price path draws (820 → 2,247). |
 | p0203 | Twenty points: is that a big day? When the index stands at 800, yes. At 2,000, barely. So ask something else: by what percent did it move? | Two loupes: 20 points at 800 (2.5%) and at 2,000 (1.0%). |
 | p0204 | From 1,000 to 1,010 is plus 1%. That's the day's return. One day, one number. | A working slip: 1,000 → 1,010 = +1.0%. |
@@ -85,8 +83,7 @@ Years are written as words (the voice reads "1987" as a quantity). Pauses are si
 |---|---|---|
 | p0301 | Instead, give each day a place on a ruler of returns: losses to the left, gains to the right, in bins half a percent wide. | The return axis draws; the bins tick in. |
 | p0302 | Take one day: plus 0.3%. It drops into its bin. Then minus 0.8%. Then the next, and the next. | The four tiles fall one by one. |
-| p0303 | Before all 2,528 of them fall, make a guess: what shape will they make? | The strip waits above the empty bins. |
-| p0304 | *pause 1.5 s* | |
+| p0303 | So what shape do all 2,528 of them make? | The strip waits above the empty bins. |
 | p0305 | Here they come. | |
 | p0306 | *pause 3 s* | The days rain in; the axis rescales to 650. |
 | p0307 | A tall crowd in the middle: most days, the market barely moves. Fewer and fewer on either side. And out at the edges, almost nothing. | Brackets: middle, sides, edges. |
@@ -99,7 +96,7 @@ Years are written as words (the voice reads "1987" as a quantity). Pauses are si
 |---|---|---|
 | p0401 | One flip can only land in two places. So let's make each coin day more like a market day: twenty flips, each nudging the price up or down by a fifth of a percent, added up. | One coin day: 20 small arrows, ±0.2% each, summing into one day's tile. |
 | p0402 | Ten years of coin days. Let them fall. | |
-| p0403 | *pause 2.5 s* | Coin days rain into bins on the same axis, beside the Dow's pile. |
+| p0403 | *pause 4.5 s* | Coin days rain into bins on the same axis, beside the Dow's pile. |
 | p0404 | The same shape. Why? | The two piles side by side. |
 | p0405 | Because each day is a total of many small pushes. Add up enough of them, and the total comes out close to this shape, almost whatever the pushes are. | Pushes adding; a cobalt outline over the coin pile; `CENTRAL LIMIT THEOREM` small. |
 | p0406 | If a market day is that kind of total, thousands of buyers and sellers each nudging the price, we'd expect the market's pile to look the same. And it does. | Buyer and seller arrows over the Dow's pile. |
@@ -110,11 +107,9 @@ Years are written as words (the voice reads "1987" as a quantity). Pauses are si
 
 | Line | Words | Picture |
 |---|---|---|
-| p0501 | So how wide is each pile? How would you put a number on that? | `HOW WIDE?` over the Dow's pile. |
-| p0502 | *pause 1 s* | |
-| p0503 | Try it on five days: plus 2, zero, plus 4, minus 2, plus 1. Their average is plus 1%. | Five days on a short ruler; the average line. |
+| p0501 | So how wide is each pile? Let's put a number on it. | `HOW WIDE?` over the Dow's pile. |
+| p0503 | Take five days: plus 2, zero, plus 4, minus 2, plus 1. Their average is plus 1%. | Five days on a short ruler; the average line. |
 | p0504 | Measure how far each day sits from the average, and add those distances up. What do you get? | Distances as arrows from the average: +1, −1, +3, −3, 0. |
-| p0505 | *pause 1.2 s* | The arrows slide end to end. |
 | p0506 | Zero. Always zero: the days above cancel the days below. We need to stop the cancelling. | They cancel to 0. |
 | p0507 | You could just drop the signs. The standard way is to square each distance: every square is positive, and one big miss counts far more than a few small ones, which for risk is what you want. | Each arrow becomes a square: 1, 1, 9, 9, 0. |
 | p0508 | Average the squares, then take the square root to get back to percent: 2%. | 20 ÷ 5 = 4, √4 = 2. |
@@ -138,8 +133,7 @@ Years are written as words (the voice reads "1987" as a quantity). Pauses are si
 | Line | Words | Picture |
 |---|---|---|
 | p0701 | If the model is right, the edges of the real pile should match the bell. | The camera eases onto the edges; the tail days slide down as dots. |
-| p0702 | Beyond three sigma, the bell expects about 7 days in these ten years. Before I count them, how many do you think there were? | ±3σ ticks; 7 dashed outlines; `THE BELL ~7 · THE MARKET ?` |
-| p0703 | *pause 1.5 s* | |
+| p0702 | Beyond three sigma, the bell expects about 7 days in these ten years. So how many did the Dow have? | ±3σ ticks; 7 dashed outlines; `THE BELL ~7 · THE MARKET ?` |
 | p0704 | Twenty. | The 20 dots turn crimson from the centre outward; `20`. |
 | p0705 | Beyond four sigma, the bell expects one day in 63 years, so most decades should have none. These ten years had eight. | Only the 8 stay crimson, ringed. |
 | p0706 | Beyond five sigma, once in 7,000 years, longer than writing has existed. These ten years had three. And the last of the three is the very last day of our data: Friday, the 16th of October, nineteen eighty-seven. | The 3; the Friday tag. |

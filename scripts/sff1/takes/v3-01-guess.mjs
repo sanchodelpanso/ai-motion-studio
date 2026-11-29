@@ -17,22 +17,22 @@ export function build() {
   // 1: two lookalike charts; a coin: heads up, tails down
   const p1 = S('p0101'), hd = T('heads'), tl = T('tails');
   go('charts', 'in', .05, .5, 0, 1);
-  k('charts', 'draw', 0, .02); k('charts', 'draw', 1.3, .22, 'eout'); k('charts', 'draw', S('p0102').e - .1, 1, 'linear');
+  k('charts', 'draw', 0, .02); k('charts', 'draw', 1.3, .22, 'eout'); k('charts', 'draw', T('right') - .3, 1, 'linear');
   const cn = T('coin', 0, 'p0101');
   go('coin', 'in', cn - .25, cn + .25, 0, 1);
   k('coin', 'flips', hd - .15, 0); k('coin', 'flips', hd + .35, 2, 'eio'); k('coin', 'flips', tl - .15, 2); k('coin', 'flips', tl + .3, 3, 'eio');
   go('heads', 'in', hd - .1, hd + .3, 0, 1); go('tails', 'in', tl - .1, tl + .3, 0, 1);
   X.beat(p1.t, ['charts', 'coin'], 'one is the market, one is a coin: heads up, tails down');
   // 2: the guess
-  const pk = T('pick');
+  const pk = T('which', 0, 'p0102');
   for (const id of ['coin', 'heads', 'tails']) go(id, 'at.a', pk - .1, pk + .4, 1, 0);
   go('charts', 'ask', T('market', 0, 'p0102') - .15, T('market', 0, 'p0102') + .35, 0, 1);
-  X.beat(S('p0102').t, ['charts'], 'which one is the market? pick one');
+  X.beat(S('p0102').t, ['charts'], 'which one is the market?');
   // 3: the answer: the coin is the cobalt one
   const rt = T('right');
   go('charts', 'names', rt - .15, rt + .35, 0, 1); go('charts', 'tint', rt - .1, rt + .5, 0, 1);
   go('charts', 'sub', rt + .6, rt + 1.0, 0, 1);
-  X.beat(S('p0104').t, ['charts'], 'the market is on the right');
+  X.beat(rt - .6, ['charts'], 'it\'s the one on the right');
   // 4: maybe the market is just a coin; a coin's predictions
   const so = T('so', 0, 'p0105'), mb = T('maybe'), ts = T('test');
   go('acoin', 'in', T('coin', 0, 'p0105') - .2, T('coin', 0, 'p0105') + .3, 0, 1); go('acoin', 'in', ts - .2, ts + .3, 1, 0);

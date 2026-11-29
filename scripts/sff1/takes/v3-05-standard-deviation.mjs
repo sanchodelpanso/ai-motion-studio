@@ -6,8 +6,8 @@ export function build() {
   const X = take('standard-deviation'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   const at = (a, al = 1) => ({ x: a[0], y: a[1], sc: a[2], a: al }), move = (id, t0, t1, a, b) => ['at.x', 'at.y', 'at.sc'].forEach((ch, i) => go(id, ch, t0, t1, a[i], b[i]));
   X.node({ id: 'camera', type: 'camera', about: 'Straight on the ground at the frame\'s centre, creeping in slowly.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
-  X.node({ id: 'hist', type: 'histogram', about: 'The Dow\'s pile on the right; HOW WIDE?; later its pale cobalt ±1σ band.', means: 'the market\'s ten years', params: { handY: 360, countAt: [1430, 92], outlineCobalt: true }, at: at(HALF_RIGHT, 0) });
-  X.node({ id: 'coin', type: 'coindays', about: 'The coin\'s pile with its bell, MIDDLE and HOW WIDE?, large from SC 04, stepping back to the left; later its ±σ band and σ = 0.89%.', means: 'the coin\'s ten years', params: { ts: 2, demoY: 530, dropFrom: 300 }, at: at(BIG) });
+  X.node({ id: 'hist', type: 'histogram', about: 'The Dow\'s pile on the right; HOW WIDE?; later its pale cobalt ±1σ band.', means: 'the market\'s ten years', params: { handY: 360, countAt: [1430, 92], outlineCobalt: true, tubes: true }, at: at(HALF_RIGHT, 0) });
+  X.node({ id: 'coin', type: 'coindays', about: 'The coin\'s pile with its bell, MIDDLE and HOW WIDE?, large from SC 04, stepping back to the left; later its ±σ band and σ = 0.89%.', means: 'the coin\'s ten years', params: { ts: 2, demoY: 530, dropFrom: 300, tubes: true }, at: at(BIG) });
   X.node({ id: 'dowlabel', type: 'note', about: 'THE DOW · 2,528 DAYS over the right pile.', params: { text: 'The Dow · 2,528 days', align: 'center', tone: 'ink', size: 22 }, at: { x: 1191, y: 296 } });
   X.node({ id: 'bellname', type: 'note', about: 'THE BELL CURVE at the top, from SC 04, leaving.', params: { text: 'Normal distribution', serif: 'The bell curve', align: 'center', tone: 'muted', size: 16, vsize: 44 }, at: { x: 800, y: 60 } });
   X.node({ id: 'work', type: 'sdslip', about: 'Five days worked on one slip: +2, 0, +4, −2, +1; the average +1; the distances; their cancelling to 0; the squares 1, 1, 9, 9, 0; 20 ÷ 5 = 4; √4 = 2; σ = 2%, STANDARD DEVIATION.', means: 'a width from five days', at: { x: 800, y: 450, sc: .89 } });
@@ -21,7 +21,7 @@ export function build() {
   // 1: how wide is each pile? both piles side by side again
   const ea = T('each', 0, 'p0501');
   go('bellname', 'in', ea - .4, ea, 1, 0);
-  move('coin', ea - .3, ea + .7, BIG, HALF_LEFT);
+  move('coin', ea - .3, ea + .7, BIG, HALF_LEFT); k('coin', 'glass', 0, .25); go('coin', 'glass', ea - .3, ea + .7, .25, 1);
   go('hist', 'at.a', ea - .1, ea + .6, 0, 1); go('dowlabel', 'in', ea + .1, ea + .6, 0, 1);
   go('hist', 'wide', T('number', 0, 'p0501') - .3, T('number', 0, 'p0501') + .3, 0, 1);
   X.beat(S('p0501').t, ['hist', 'coin'], 'how wide is each pile?');
@@ -38,7 +38,7 @@ export function build() {
   go('work', 'dist', T('far', 0, 'p0504') - .2, T('far', 0, 'p0504') + .6, 0, 1);
   const zr = T('zero', 0, 'p0506');
   k('work', 'cancel', zr - .6, 0); k('work', 'cancel', zr + .1, 1, 'eio');
-  X.beat(S('p0504').t, ['work'], 'add the distances up: what do you get?');
+  X.beat(S('p0504').t, ['work'], 'add the distances up');
   // 4: zero, always
   k('work', 'lines', zr - .1, 1); k('work', 'lines', zr + .3, 2);
   go('work', 'cancel', T('above', 0, 'p0506') - .1, T('cancel', 0, 'p0506') + .3, 1, 2);

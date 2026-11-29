@@ -1,12 +1,12 @@
 {
  "$name": "standard-deviation@sff",
  "scene": "standard-deviation",
- "length": 69.735,
+ "length": 67.143,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the ground at the frame's centre, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"handY":360,"countAt":[1430,92],"outlineCobalt":true},"id":"hist","type":"histogram","about":"The Dow's pile on the right; HOW WIDE?; later its pale cobalt ±1σ band.","means":"the market's ten years","at":{"x":727,"y":193,"a":0,"rot":0,"sc":0.58}},
-  {"params":{"ts":2,"demoY":530,"dropFrom":300},"id":"coin","type":"coindays","about":"The coin's pile with its bell, MIDDLE and HOW WIDE?, large from SC 04, stepping back to the left; later its ±σ band and σ = 0.89%.","means":"the coin's ten years","at":{"x":80,"y":67,"a":1,"rot":0,"sc":0.9}},
+  {"params":{"handY":360,"countAt":[1430,92],"outlineCobalt":true,"tubes":true},"id":"hist","type":"histogram","about":"The Dow's pile on the right; HOW WIDE?; later its pale cobalt ±1σ band.","means":"the market's ten years","at":{"x":727,"y":193,"a":0,"rot":0,"sc":0.58}},
+  {"params":{"ts":2,"demoY":530,"dropFrom":300,"tubes":true},"id":"coin","type":"coindays","about":"The coin's pile with its bell, MIDDLE and HOW WIDE?, large from SC 04, stepping back to the left; later its ±σ band and σ = 0.89%.","means":"the coin's ten years","at":{"x":80,"y":67,"a":1,"rot":0,"sc":0.9}},
   {"params":{"text":"The Dow · 2,528 days","align":"center","tone":"ink","size":22},"id":"dowlabel","type":"note","about":"THE DOW · 2,528 DAYS over the right pile.","at":{"x":1191,"y":296,"a":1,"rot":0,"sc":1}},
   {"params":{"text":"Normal distribution","serif":"The bell curve","align":"center","tone":"muted","size":16,"vsize":44},"id":"bellname","type":"note","about":"THE BELL CURVE at the top, from SC 04, leaving.","at":{"x":800,"y":60,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"work","type":"sdslip","about":"Five days worked on one slip: +2, 0, +4, −2, +1; the average +1; the distances; their cancelling to 0; the squares 1, 1, 9, 9, 0; 20 ÷ 5 = 4; √4 = 2; σ = 2%, STANDARD DEVIATION.","means":"a width from five days","at":{"x":800,"y":450,"a":1,"rot":0,"sc":0.89}},
@@ -15,19 +15,19 @@
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.101,4.684],"ids":["hist","coin"],"why":"how wide is each pile?"},
-  {"at":[4.684,13.359],"ids":["work"],"why":"five days; their average is +1%"},
-  {"at":[13.359,20.448],"ids":["work"],"why":"add the distances up: what do you get?"},
-  {"at":[20.448,26.897],"ids":["work"],"why":"zero: the days above cancel the days below"},
-  {"at":[26.897,38.573],"ids":["work"],"why":"square each distance: 1, 1, 9, 9, 0"},
-  {"at":[38.573,43.436],"ids":["work"],"why":"20 ÷ 5 = 4, √4 = 2"},
-  {"at":[43.436,50.071],"ids":["work"],"why":"σ = 2%: the standard deviation"},
-  {"at":[50.071,62.423],"ids":["card","hist","dowsig"],"why":"the Dow: σ = 0.92%, a little under 1% a day"},
-  {"at":[62.423,69.735],"ids":["coin"],"why":"the coin: σ = 0.89%; built to match"}
+  {"at":[0.08,3.456],"ids":["hist","coin"],"why":"how wide is each pile?"},
+  {"at":[3.456,11.787],"ids":["work"],"why":"five days; their average is +1%"},
+  {"at":[11.787,17.856],"ids":["work"],"why":"add the distances up"},
+  {"at":[17.856,24.305],"ids":["work"],"why":"zero: the days above cancel the days below"},
+  {"at":[24.305,35.981],"ids":["work"],"why":"square each distance: 1, 1, 9, 9, 0"},
+  {"at":[35.981,40.844],"ids":["work"],"why":"20 ÷ 5 = 4, √4 = 2"},
+  {"at":[40.844,47.479],"ids":["work"],"why":"σ = 2%: the standard deviation"},
+  {"at":[47.479,59.831],"ids":["card","hist","dowsig"],"why":"the Dow: σ = 0.92%, a little under 1% a day"},
+  {"at":[59.831,67.143],"ids":["coin"],"why":"the coin: σ = 0.89%; built to match"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795945282936,
+  "at": 1795955348446,
   "notes": "v3 SC 05 staged by hand from v3/plans/05-standard-deviation.md with its plan review folded (scripts/sff1/takes/v3-05-standard-deviation.mjs)."
  }
 }

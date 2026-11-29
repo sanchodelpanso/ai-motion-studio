@@ -1,0 +1,14 @@
+{
+ "about": "Three odd shapes of push in a row (flat, lopsided, two-humped; small cobalt-outlined histograms on pale cobalt), each with an arrow down into the same smooth cobalt bell under them; ALMOST ANY PUSHES · THE SAME BELL. Drawn in frame px around (x, y) (place it at 0, 0).",
+ "size": [1600, 900],
+ "params": {
+  "x": {"kind": "number", "default": 740, "about": "the centre x"},
+  "y": {"kind": "number", "default": 150, "about": "the shapes' top y"},
+  "caption": {"kind": "text", "default": "Almost any pushes · the same bell", "about": "the caps under the bell"}
+ },
+ "channels": {
+  "in": {"kind": "progress", "default": 0, "about": "the three shapes, one after another"},
+  "arrows": {"kind": "progress", "default": 0, "about": "their arrows down"},
+  "bell": {"kind": "progress", "default": 0, "about": "the one bell they make, with its caption"}
+ }
+}

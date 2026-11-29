@@ -10,13 +10,24 @@
   "align": {"kind":"choice","default":"left","about":"left, center or right"},
   "size": {"kind":"number","default":17,"about":"the caps size"},
   "vsize": {"kind":"number","default":40,"about":"the value's size"},
-  "to": {"kind":"list","default":[],"about":"[dx, dy]: a leader to the thing it names, from its place"}
+  "to": {"kind":"list","default":[],"about":"[dx, dy]: a leader to the thing it names, from its place"},
+  "tick": {
+   "kind": "list",
+   "default": [],
+   "about": "[from, to]: the value counts from one to the other on tick (with tickPre before it)"
+  },
+  "tickPre": {"kind":"text","default":"","about":"text before the counting value, e.g. 820 → "}
  },
  "channels": {
   "in": {"kind":"progress","default":0,"about":"0 away; 1 in place"},
   "k": {"kind":"progress","default":0,"about":"0 on alabaster; 1 on obsidian"},
-  "strike": {"kind":"progress","default":0,"about":"a crimson line drawn through the serif words, left to right"}
+  "strike": {"kind":"progress","default":0,"about":"a crimson line drawn through the serif words, left to right"},
+  "tick": {
+   "kind": "progress",
+   "default": 1,
+   "about": "with tick: 0 → 1 counts the value from its first number to its second"
+  }
  },
  "code": {"file":"parts/note/note.js"},
- "made": {"by":"hand","at":1795946104147}
+ "made": {"by":"hand","at":1795955321398}
 }

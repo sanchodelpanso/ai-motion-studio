@@ -14,6 +14,16 @@
    "kind": "choice",
    "default": false,
    "about": "true: draw only a dashed warm-stone ghost of the Dow's outline (outline channel), to lay over another pile"
+  },
+  "tubes": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: the pile is glass tubes of glossy warm-steel balls (one ball a day while days are big, packed balls once thousands have fallen); falling days are balls"
+  },
+  "vs": {
+   "kind": "number",
+   "default": 1,
+   "about": "with outlineOnly: the outline's height scale (0.8 compares half-percent bins with 0.4% ones, days per percent)"
   }
  },
  "channels": {
@@ -75,8 +85,20 @@
    "kind": "progress",
    "default": 0,
    "about": "the columns beyond ±2.5% fade out (their days are shown as dots by the tails part)"
+  },
+  "glass": {"kind":"progress","default":1,"about":"with tubes: the glass tubes rise from the axis"},
+  "leaders": {
+   "kind": "progress",
+   "default": 0,
+   "about": "with tubes: dotted leaders from the four dated tiles to their places on the ruler (each goes when its day falls)"
+  },
+  "handTags": {"kind":"progress","default":0,"about":"with tubes: the four first days' values beside their landed balls"},
+  "edges": {
+   "kind": "progress",
+   "default": 0,
+   "about": "with tubes: two slips above the edges showing the lone days beyond ±3% ball by ball (6 and 10 days)"
   }
  },
  "code": {"file":"parts/histogram/histogram.js"},
- "made": {"by":"hand","at":1795944971950}
+ "made": {"by":"hand","at":1795955315006}
 }

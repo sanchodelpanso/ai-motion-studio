@@ -1,7 +1,7 @@
 {
  "$name": "guess@sff",
  "scene": "guess",
- "length": 30.739,
+ "length": 28.834,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the alabaster ground, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
@@ -17,16 +17,16 @@
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.16,9.183],"ids":["charts","coin"],"why":"one is the market, one is a coin: heads up, tails down"},
-  {"at":[9.183,12.574],"ids":["charts"],"why":"which one is the market? pick one"},
-  {"at":[12.574,14.119],"ids":["charts"],"why":"the market is on the right"},
-  {"at":[14.119,22.892],"ids":["odds"],"why":"a coin predicts how often each size of day comes"},
-  {"at":[22.892,28.459],"ids":["monday"],"why":"a Monday when the market lost nearly a quarter of its value"},
-  {"at":[28.459,30.739],"ids":["title","sphere"],"why":"Is the stock market random?"}
+  {"at":[0.16,9.203],"ids":["charts","coin"],"why":"one is the market, one is a coin: heads up, tails down"},
+  {"at":[9.203,10.952],"ids":["charts"],"why":"which one is the market?"},
+  {"at":[10.952,12.214],"ids":["charts"],"why":"it's the one on the right"},
+  {"at":[12.214,20.987],"ids":["odds"],"why":"a coin predicts how often each size of day comes"},
+  {"at":[20.987,26.554],"ids":["monday"],"why":"a Monday when the market lost nearly a quarter of its value"},
+  {"at":[26.554,28.834],"ids":["title","sphere"],"why":"Is the stock market random?"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795944840115,
+  "at": 1795952397384,
   "notes": "v3 SC 01 staged by hand from v3/plans/01-guess.md with its plan review folded (scripts/sff1/takes/v3-01-guess.mjs)."
  }
 }
