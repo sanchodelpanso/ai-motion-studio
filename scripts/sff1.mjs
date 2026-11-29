@@ -38,7 +38,7 @@ async function part(type) {
   const motion = await call('GET', `${B}`);
   if (motion.defs?.[type]) {
     await call('POST', `${B}/type`, { type, about: def.about, channels: def.channels });
-    const r = await call('POST', `${B}/code`, { type, code });
+    const r = await call('POST', `${B}/code`, { type, code }).catch(e => { if (/Nothing changed/.test(e.message)) return { warnings: ['code unchanged'] }; throw e; });
     // size and params live in part.json: kept in step with the definition here
     const pj = path.join(ROOT, 'storyboards/motion', BOARD, 'parts', type, 'part.json'), cur = JSON.parse(readFileSync(pj, 'utf8'));
     writeFileSync(pj, `${JSON.stringify({ ...cur, about: def.about, size: def.size, params: def.params ?? {}, channels: def.channels }, null, 1)}\n`);

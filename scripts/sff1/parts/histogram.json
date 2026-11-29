@@ -119,6 +119,11 @@
    "kind": "progress",
    "default": 1,
    "about": "faint hairline strata every 50 days inside the columns once blocks are too thin to see"
+  },
+  "sides": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → .5 GAINS → under the right side; .5 → 1 ← LOSSES under the left"
   }
  }
 }

@@ -9,7 +9,8 @@
    "default": [],
    "about": "[label, figure, style?]: style 'rule' draws a sum rule above the row, 'big' sets the figure large, 'crimson' / 'cobalt' / 'stone' colour it, 'serif' sets the label in the serif"
   },
-  "w": {"kind":"number","default":420,"about":"its width"}
+  "w": {"kind":"number","default":420,"about":"its width"},
+  "grow": {"kind":"choice","default":false,"about":"true: the card grows downward as rows are written, its top fixed"}
  },
  "channels": {
   "in": {"kind":"progress","default":0,"about":"0 away (below, faded); 1 lying in place"},
@@ -21,5 +22,5 @@
   }
  },
  "code": {"file":"parts/ledger/ledger.js"},
- "made": {"by":"hand","at":1795926445407}
+ "made": {"by":"hand","at":1795926920841}
 }

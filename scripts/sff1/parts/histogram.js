@@ -1,6 +1,8 @@
 // The Dow's daily returns piled in half-percent bins: the episode's main picture.
 const HX = v => 800 + v * 105, HBASE = 770, HH = 500;
 const _HAND = [2, 3, 4, 5], _stX = i => 170 + i / 2528 * 1260, _stTileX = j => 470 + j * 220;
+const _FIRST = 2, _ORD = i => (i - _FIRST + 2528) % 2528;
+const _ROW2 = (() => { const seen = new Array(BINS).fill(0), out = new Array(2528); for (let o = 0; o < 2528; o++) { const i = (o + _FIRST) % 2528; out[i] = seen[BIN_OF[i]]++; } return out; })();
 function _hBinX(b) { return HX(BIN_LO + b * BIN_W); }
 function _hInSet(b, set) { const lo = BIN_LO + b * BIN_W, hi = lo + BIN_W; if (set === 'mid') return lo >= -1 && hi <= 1; if (set === 'two') return (lo >= 1.5 && hi <= 2.5) || (lo >= -2.5 && hi <= -1.5); return hi <= -3 || lo >= 3; }
 function draw(c, p, ch, x) {
@@ -13,7 +15,7 @@ function draw(c, p, ch, x) {
     rule(c, HX(-5.5), HBASE, HX(-5.5) + (HX(5.5) - HX(-5.5)) * ax, HBASE, { col: muted, lw: 1.2 });
     for (const v of [-4, -2, 0, 2, 4]) { rule(c, HX(v), HBASE, HX(v), HBASE + 7, { col: muted, lw: 1.2 }); num(c, v === 0 ? '0%' : sgn(v, 0), HX(v), HBASE + 24, { size: 16, col: muted, align: 'center' }); }
     caps(c, 'Daily return', HX(0), HBASE + 54, { size: 15, col: role('soft', k), align: 'center', track: 3 });
-    caps(c, 'Losses', HX(-3.2), HBASE + 54, { size: 13, col: muted, align: 'center', track: 2 }); caps(c, 'Gains', HX(3.2), HBASE + 54, { size: 13, col: muted, align: 'center', track: 2 });
+    const sd = ch.sides == null ? 1 : clamp(ch.sides); caps(c, '← Losses', HX(-3.2), HBASE + 54, { size: 15, col: muted, align: 'center', track: 2, a: clamp(sd * 2 - 1) }); caps(c, 'Gains →', HX(3.2), HBASE + 54, { size: 15, col: muted, align: 'center', track: 2, a: clamp(sd * 2) });
     c.restore();
   }
   if (yx > 0) {
@@ -30,22 +32,22 @@ function draw(c, p, ch, x) {
   // the piles: landed days
   const landed = Math.floor(Math.max(0, drop - fl) + 1e-9), heights = pileAt(Math.min(drop, landed + 0));
   // recount: day i has landed once its fall is done
-  const h = new Array(BINS).fill(0); for (let i = 0; i < Math.min(2528, Math.ceil(drop)); i++) if (drop - i >= fl) h[BIN_OF[i]]++;
+  const h = new Array(BINS).fill(0); for (let i = 0; i < 2528; i++) if (drop - _ORD(i) >= fl) h[BIN_OF[i]]++;
   const dimSets = [['mid', clamp(ch.mid || 0)], ['two', clamp(ch.two || 0)], ['edge', clamp(ch.edge || 0)]];
   for (let b = 0; b < BINS; b++) {
     if (!h[b]) continue;
     let dim = 0; for (const [s, v] of dimSets) if (v > 0 && !_hInSet(b, s)) dim = Math.max(dim, v);
     const x0 = _hBinX(b) + 2, w = bw - 4, top = Math.min(h[b] * bh, HH + 40);
-    c.save(); c.globalAlpha *= 1 - .72 * dim; c.fillStyle = stoneF; c.fillRect(x0, HBASE - top, w, top);
+    c.save(); c.globalAlpha *= 1 - .55 * dim; c.fillStyle = stoneF; c.fillRect(x0, HBASE - top, w, top);
     if (bh >= 7) { c.strokeStyle = k > 0 ? mixc(P.paper, P.obsidian, k) : P.paper; c.lineWidth = 1.5; c.beginPath(); for (let r = 1; r < h[b]; r++) { const yy = HBASE - r * bh; if (HBASE - yy > top) break; c.moveTo(x0, yy); c.lineTo(x0 + w, yy); } c.stroke(); }
     if (bh < 7 && clamp(ch.strata == null ? 1 : ch.strata) > 0) { c.strokeStyle = k > 0 ? mixc(P.paper, P.obsidian, k) : P.paper; c.globalAlpha *= .55; c.lineWidth = 1; c.beginPath(); for (let r = 50; r < h[b]; r += 50) { const yy = HBASE - r * bh; c.moveTo(x0, yy); c.lineTo(x0 + w, yy); } c.stroke(); }
     c.restore();
   }
   // days in the air
   const first = Math.max(0, Math.floor(drop - fl)), last = Math.min(2527, Math.ceil(drop) - 1);
-  for (let i = first; i <= last; i++) {
-    const f = clamp((drop - i) / fl); if (f >= 1 || f <= 0) continue;
-    const b = BIN_OF[i], row = ROW_OF[i], tx = _hBinX(b) + bw / 2, ty = HBASE - (row + .5) * bh, hand = _HAND.indexOf(i);
+  for (let o = first; o <= last; o++) {
+    const i = (o + _FIRST) % 2528, f = clamp((drop - o) / fl); if (f >= 1 || f <= 0) continue;
+    const b = BIN_OF[i], row = _ROW2[i], tx = _hBinX(b) + bw / 2, ty = HBASE - (row + .5) * bh, hand = _HAND.indexOf(i);
     const sx = hand >= 0 ? _stTileX(hand) : _stX(i), sy = hand >= 0 ? (p.handY || 330) : (p.stripY || 150), fx = lerp(sx, tx, eio(f)), fy = lerp(sy, ty, f * f);
     if (hand >= 0 && fl <= 1.5) {
       const shrink = clamp((f - .7) / .3), w = lerp(200, bw - 4, shrink), hh = lerp(150, bh, shrink);
@@ -56,7 +58,7 @@ function draw(c, p, ch, x) {
   }
   // the running count
   const ct = clamp(ch.count || 0);
-  if (ct > 0) { const n = Math.min(2528, h.reduce((a, b) => a + b, 0)), at = Array.isArray(p.countAt) ? p.countAt : [1430, 92]; num(c, thou(n), at[0], at[1], { size: 34, col: ink, a: ct }); caps(c, 'Days landed', at[0], at[1] + 30, { size: 13, col: muted, align: 'right', track: 2.5, a: ct }); }
+  if (ct > 0) { const n = Math.min(2528, h.reduce((a, b) => a + b, 0)), at = Array.isArray(p.countAt) ? p.countAt : [1430, 92]; num(c, thou(n), at[0], at[1], { size: 44, col: ink, a: ct }); caps(c, 'Days landed', at[0], at[1] + 36, { size: 13, col: muted, align: 'right', track: 2.5, a: ct }); }
   // the outline over the tops
   const ol = ch.outline || 0;
   if (ol > 0) {
@@ -100,6 +102,7 @@ function draw(c, p, ch, x) {
   const topOf = (lo, hi) => { let m = 0; for (let b = 0; b < BINS; b++) { const x0 = BIN_LO + b * BIN_W; if (x0 >= lo - 1e-9 && x0 + BIN_W <= hi + 1e-9) m = Math.max(m, h[b] * bh); } return HBASE - m; };
   const brk = (lo, hi, a) => { const y = topOf(lo, hi) - 30; c.save(); c.globalAlpha *= a; c.strokeStyle = ink; c.lineWidth = 1.4; c.beginPath(); c.moveTo(HX(lo), y + 8); c.lineTo(HX(lo), y); c.lineTo(HX(hi), y); c.lineTo(HX(hi), y + 8); c.stroke(); c.restore(); return y; };
   if (lb1 > 0) { const y = brk(-1, 1, lb1); caps(c, '−1% to +1%:  1,942 days', HX(0), y - 22, { size: 20, col: ink, align: 'center', track: 2.5, w: 700, a: lb1 }); }
-  if (lb2 > 0) { const yl = brk(-3, -2, lb2), yr = brk(2, 3, lb2); caps(c, 'Beyond ±2%:  96 days', HX(0), Math.min(yl, yr) - 80, { size: 20, col: ink, align: 'center', track: 2.5, w: 700, a: lb2 }); }
-  if (lb3 > 0) { const yl = brk(-5.5, -3, lb3), yr = brk(3, 5.5, lb3); caps(c, 'Beyond ±3%:', HX(-4.25), yl - 46, { size: 18, col: ink, align: 'center', track: 2, w: 700, a: lb3 }); num(c, '16 days', HX(-4.25), yl - 20, { size: 22, col: ink, align: 'center', a: lb3 }); caps(c, 'Beyond ±3%:', HX(4.25), yr - 46, { size: 18, col: ink, align: 'center', track: 2, w: 700, a: lb3 }); num(c, '(both sides)', HX(4.25), yr - 20, { size: 18, col: muted, align: 'center', a: lb3 }); }
+  const side = (lo, hi, a, label, n) => { const y = brk(lo, hi, a); caps(c, label, HX((lo + hi) / 2), y - 52, { size: 17, col: ink, align: 'center', track: 2, w: 700, a }); num(c, n, HX((lo + hi) / 2), y - 24, { size: 30, col: ink, align: 'center', a }); };
+  if (lb2 > 0) { side(-5.5, -2, lb2, 'Beyond −2%', '34 days'); side(2, 5.5, lb2, 'Beyond +2%', '62 days'); }
+  if (lb3 > 0) { side(-5.5, -3, lb3, 'Beyond −3%', '6 days'); side(3, 5.5, lb3, 'Beyond +3%', '10 days'); }
 }
