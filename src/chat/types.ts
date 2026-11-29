@@ -122,8 +122,8 @@ export interface ChatPlanStep {
   title: string;
   /** What to change, in a few lines. */
   do: string;
-  /** The comments it carries out, by number. */
-  notes: number[];
+  /** The comments it carries out: a timeline comment by its number, a review comment (a lesson's) by its id. */
+  notes: (number | string)[];
   status: 'todo' | 'doing' | 'done' | 'skipped';
 }
 
@@ -291,6 +291,9 @@ export type ChatUndo =
   | { kind: 'note'; remove: string }
   /** A chapter's theme as it was (null: it had none). */
   | { kind: 'theme'; chapter: string; was: ChapterTheme | null }
+  /** A review comment answered (answer_note on a finding): reopened if the answer resolved it, its reply taken off if
+   *  the answer was one. */
+  | { kind: 'finding-edit'; id: string; reopen?: boolean; reply?: string }
   /** A timeline comment changed: its words, picture and done as they were. */
   | { kind: 'note-edit'; id: string; was: { text: string; image: string | null; images?: string[] | null; done: EditNote['done'] | null } }
   /** A decision the chat kept for every chat on its storyboard (tools/chat/decisions.ts): what it said before (null:

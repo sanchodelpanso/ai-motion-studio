@@ -7,7 +7,7 @@ import { boardRef } from '../../src/chat/refs.ts';
 import type { Chat, ChatEffect, ChatMessage, ChatPlan, ChatTurn } from '../../src/chat/types.ts';
 import { newId } from './store.ts';
 
-const noteRef = (board: string, n: number) => `${boardRef(board)}/note:${n}`;
+const noteRef = (board: string, n: number | string) => `${boardRef(board)}/note:${n}`;
 
 /** The plan's effects of one turn, in order: set (its steps not done yet replaced), resume, cancel. */
 export function withPlanEffects(plan: ChatPlan | undefined, effects: ChatEffect[], now = Date.now()): ChatPlan | undefined {
@@ -64,7 +64,9 @@ export function nextStep(plan: ChatPlan): { plan: ChatPlan; message: ChatMessage
     `Fix plan, step ${n} of ${of}: ${s.title}`,
     s.do,
     s.notes.length ? `Comments: ${s.notes.map(x => noteRef(plan.board, x)).join(', ')}` : '',
-    'Do this step alone: read its comments, make the change, check it, and mark its comments done. The next step runs as an answer of its own after this one, so leave the other steps to it.',
+    s.notes.length
+      ? 'Do this step alone: its comments are read in below (what the references point to), so start from them; make the change, check it, and answer_note each one you carried out. The next step runs as an answer of its own after this one, so leave the other steps to it.'
+      : 'Do this step alone: read its comments, make the change, check it, and mark its comments done. The next step runs as an answer of its own after this one, so leave the other steps to it.',
   ].filter(Boolean).join('\n');
   return {
     plan: { ...plan, steps: plan.steps.map(x => (x === s ? { ...x, status: 'doing' as const } : x)) },

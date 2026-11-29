@@ -13,6 +13,12 @@
 //                                                  the world, pink where a thing hides part of another, orange where
 //                                                  the frame's edge cuts a thing (nothing coming in, going out or
 //                                                  travelling is marked); with each measured in words
+//   studio shots <step…> [--state knob=stop,…]…     a lesson's steps as the learner sees them, JPEGs into .scratch/shots/
+//                [--area x,y,w,h] [--name n]        (plain and in the Overlap view, open them with Read), with what the
+//                [--words]                          view measured in words: each step's own states, or each --state
+//                                                  given (from the step as it opens, other knobs left so); --area (percent
+//                                                  of the card) adds an enlarged close-up; --name keeps a set apart
+//                                                  (shot-… by default, overwritten); --words for the measures alone
 //   studio check [part|take …]                      what would not build or play: every part's code and every take's
 //                                                  graph, or those named; cheap, nothing drawn
 //   studio map                                     the board's map, written again into .studio/MAP.md
@@ -68,6 +74,26 @@ if (cmd === 'frames') {
     }
     for (const w of r.warnings ?? []) console.log(`warning: ${w}`);
   }
+} else if (cmd === 'shots') {
+  needBoard();
+  const states = [];
+  for (let s = flag('state'); s !== undefined; s = flag('state')) states.push(Object.fromEntries(s.split(',').map(kv => { const i = kv.indexOf('='); return [kv.slice(0, i).trim(), kv.slice(i + 1).trim()]; })));
+  const a = flag('area'), name = flag('name', 'shot'), w = rest.indexOf('--words'), words = w >= 0;
+  if (words) rest.splice(w, 1);
+  const [x, y, wd, h] = a ? a.split(',').map(Number) : [];
+  if (!rest.length || states.some(s => Object.entries(s).some(([k, v]) => !k || !v)) || (a && ![x, y, wd, h].every(Number.isFinite))) {
+    console.error('studio shots <step…> [--state knob=stop,knob=stop]… [--area x,y,w,h] [--name n] [--words]'); process.exit(1);
+  }
+  const r = await call('POST', `${board}/lesson/shots`, { steps: rest, ...(states.length && { states }), ...(a && { area: { x, y, w: wd, h } }), ...(words && { pictures: false }) });
+  const out = path.join('.scratch', 'shots');
+  mkdirSync(out, { recursive: true });
+  for (const s of r.steps) s.states.forEach((st, i) => {
+    const base = path.join(out, `${name}-${s.step}-${i}`), files = [];
+    const put = (suffix, b64) => { if (!b64) return; const f = `${base}-${suffix}.jpg`; writeFileSync(f, Buffer.from(b64, 'base64')); files.push(f); };
+    put('plain', st.plain); put('marked', st.marked); put('zoom', st.zoom?.plain); put('zoom-marked', st.zoom?.marked);
+    console.log(`${s.step} "${s.title}", ${Object.entries(st.knobs).map(([k, v]) => `${k} ${v}`).join(', ') || 'as it opens'}:${files.map(f => `\n  ${f}`).join('')}`);
+    if (st.measured) console.log(st.measured.split('\n').map(l => `  ${l}`).join('\n'));
+  });
 } else if (cmd === 'check') {
   needBoard();
   const r = await call('POST', `${board}/motion/check`, { names: rest });

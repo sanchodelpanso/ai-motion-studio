@@ -10,7 +10,7 @@ import { resolveDefs, sequenceDefs } from '../../src/mg/validate.ts';
 import type { MotionDoc, Sequence } from '../../src/mg/types.ts';
 import { BOARD_NAME, type StoryboardDoc, type StoryScene } from '../../src/storyboard/types.ts';
 import { componentsOf, motionSource, projectDir, readMotion, updateMotion, writeMotion } from '../motion/store.ts';
-import { cancelLessonReview, lessonReviewStatus, lessonShots, startLessonReview } from '../lesson-review.ts';
+import { cancelLessonReview, lessonReviewStatus, lessonShots, readShotsAsk, startLessonReview } from '../lesson-review.ts';
 import { cancelLessonVideo, deleteLessonVideo, lessonVideoFile, lessonVideoStatus, startLessonVideo } from '../lesson-video.ts';
 import { serveFile } from '../serve-file.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from '../storyboard-store.ts';
@@ -198,8 +198,10 @@ export const lessonRoutes: Routes = async (req, res, url, query) => {
   //   GET  …/lesson/review          {job, last, reviews}: the visual review at work, and each step's latest (tools/lesson-review.ts)
   //   POST …/lesson/review          {steps: [ids], engine, model, effort?}: starts it; its faults land as the board's comments
   //   POST …/lesson/review/cancel   stops it
-  //   POST …/lesson/shots           {steps?: [ids]}: steps photographed with no review, each state plain and in the Overlap
-  //                                 view (base64 JPEGs), with what the view measured in words; {pictures: false} for the words alone
+  //   POST …/lesson/shots           {steps?: [ids], states?, area?}: steps photographed with no review, each state plain and in the Overlap
+  //                                 view (base64 JPEGs), with what the view measured in words; {pictures: false} for the words alone;
+  //                                 states {step: [{knob: stop}]} (or one list for every step) in place of the step's own;
+  //                                 area {x, y, w, h} (percent of the card) adds an enlarged close-up of it, plain and marked
   const rv = /^\/api\/storyboards\/([^/]+)\/lesson\/(review|review\/cancel|shots)$/.exec(url);
   if (rv) {
     const board = decodeURIComponent(rv[1]);
@@ -207,11 +209,11 @@ export const lessonRoutes: Routes = async (req, res, url, query) => {
     if (rv[2] === 'review' && req.method === 'GET') return reply(res, 200, await lessonReviewStatus(board));
     if (req.method !== 'POST') return false;
     if (rv[2] === 'review/cancel') return reply(res, 200, cancelLessonReview(board));
-    const body = JSON.parse(await readBody(req) || '{}') as { steps?: unknown; pictures?: unknown };
+    const body = JSON.parse(await readBody(req) || '{}') as { steps?: unknown; pictures?: unknown; states?: unknown; area?: unknown };
     if (rv[2] === 'review') return reply(res, 200, await startLessonReview(board, body));
     if (body.steps !== undefined && !(Array.isArray(body.steps) && body.steps.length <= 60 && body.steps.every(s => typeof s === 'string'))) throw fail(400, 'steps is a list of step ids.');
-    const shots = await lessonShots(board, body.steps as string[] | undefined);
-    return reply(res, 200, { steps: shots.map(s => ({ step: s.step, title: s.title, states: s.shots.map(x => ({ knobs: x.knobs, measured: x.text, ...(body.pictures !== false && { plain: x.plain, marked: x.marked }) })) })) });
+    const shots = await lessonShots(board, body.steps as string[] | undefined, readShotsAsk(body));
+    return reply(res, 200, { steps: shots.map(s => ({ step: s.step, title: s.title, states: s.shots.map(x => ({ knobs: x.knobs, measured: x.text, ...(body.pictures !== false && { plain: x.plain, marked: x.marked, ...(x.zoom && { zoom: x.zoom }) }) })) })) });
   }
 
   //   GET    …/lesson/video               {job, last, videos}: a recording at work, how the last ended, the videos kept (tools/lesson-video.ts)

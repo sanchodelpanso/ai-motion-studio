@@ -196,6 +196,8 @@ Several scenes asked for at once (a chapter, "scene by scene", "10 to 14"): work
 While a run goes (a plan revision, a voice), end your answer: say what you started and what comes after it; do not wait on it or read its status over and over.`;
 
 const MAX_TURNS = 40, MAX_TEXT = 6000, MAX_OLD = 1500, MAX_REFS = 6, MAX_REF = 7000;
+/** A fix plan's step names its comments by reference: all of them are read into its prompt. */
+const MAX_STEP_REFS = 30;
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 const clock = (at: number) => new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -254,6 +256,8 @@ export const LESSON_CORE = `THIS BOARD IS AN INTERACTIVE LESSON, not a video: a 
 - The stage is one take (lesson.json "take") spanning every step: the parts, the 3D look and the camera, as on any video. A step rests at the end of its scene: the camera's move into it ends there.
 - A channel a knob drives belongs to the learner: no clip of the take may drive it.
 - No voice: the words are the cards' and tasks' text, short (30 to 50 words a card), **bold** for key terms. Every step works muted.
+- The comments on a lesson are its review's (the visual review's and the creator's), each by its id: the open ones are listed with each message, read one as @board:<this board>/note:<id>, and answer each you carried out with answer_note {note: "<id>"} (at once, no OK; the creator can take it back). Several: fix_plan with their ids as notes.
+- To see a step: studio shots <step…> writes it as the learner sees it and in the Overlap view into .scratch/shots/ (open them with Read), with what the view measured. --state knob=stop,knob=stop (again for more) shows those states in place of the step's own, --area x,y,w,h (percent of the card) adds an enlarged close-up: never edit lesson.json to see a state.
 - A comment ending "[Lesson: step N “title” (id), <knob> <stop>, …; at x %, y % of the lesson; on <what>]" is about the lesson in that state (that step open, the knobs at those stops) and about what it names there.
 - After a change, api GET /api/storyboards/<this board>/lesson/check: its problems, none when the lesson builds. The Lesson workspace plays the change by itself, where it was.
 - What collides on screen, measured in the lesson as it plays: api POST /api/storyboards/<this board>/lesson/shots {"steps": [ids], "pictures": false}. Each step as it opens and with each of its knobs at its far stop: a label lying on a thing, words across the edge of a thing or a floor, two labels on each other, a thing mostly behind another, a thing the card's edge cuts, each with where (percent of the card). After moving a label, a callout's at, a handle or a view, ask again for that step.
@@ -530,12 +534,13 @@ export async function promptFor(chat: Chat, message: ChatMessage, inline = false
   const loop = !!message.agent;
   const before = loop ? [] : chat.messages.slice(0, at).slice(-MAX_TURNS * 2);
   const waiting = chat.approvals.filter(a => a.status === 'waiting');
-  const refs = loop ? [] : findChatRefs(message.text).slice(0, MAX_REFS);
+  const refs = loop ? [] : findChatRefs(message.text).slice(0, message.step ? MAX_STEP_REFS : MAX_REFS);
   const here = message.context?.board ?? (chat.scope === LIBRARY_SCOPE ? undefined : chat.scope);
   const read = await Promise.all(refs.map(r => describeRef(r, here).then(t => clip(t, MAX_REF), e => `${r.raw}: ${(e as Error).message}`)));
   // the comments still open on the board they are on, so "fix the comment" never starts with a search for it
   const doc = here && !loop ? await board(here).catch(() => null) : null;
-  const notes = doc ? openNotesText(doc) : '';
+  // (a plan's step has its own comments read in already: the rest are other steps')
+  const notes = doc && !message.step ? openNotesText(doc) : '';
   // several comments asked for at once: planned first, each step then an answer of its own (tools/chat/plan.ts)
   const open = (doc?.sequence?.notes ?? []).filter(n => !n.done && !n.declined).length;
   const several = asksForSeveral(chat, message, open);

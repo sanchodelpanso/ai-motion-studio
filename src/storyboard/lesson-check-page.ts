@@ -60,8 +60,10 @@ void (async () => {
       };
     });
     check.open = async (step, knobs) => {
-      // every state from the step as it opens (the stops it sets), so one state's knob does not stay turned in the next
-      const opens = Object.fromEntries(Object.entries(lesson.steps.find(x => x.id === step)?.set ?? {}).flatMap(([n, v]) => (typeof v === 'string' ? [[n, v]] : [])));
+      // every state from the step as a fresh learner opens it (each knob at its start, then the stops the step sets), so
+      // one state's knob does not stay turned in the next, a knob the step leaves alone included
+      const fresh = Object.fromEntries(Object.entries(lesson.knobs ?? {}).map(([n, k]) => [n, k.start ?? k.stops[0]]));
+      const opens = { ...fresh, ...Object.fromEntries(Object.entries(lesson.steps.find(x => x.id === step)?.set ?? {}).flatMap(([n, v]) => (typeof v === 'string' ? [[n, v]] : []))) };
       if (!el.jump(step, opens)) throw new Error(`No step “${step}”.`);
       // a knob moved as a learner moves it: the step's idle move (a day that plays by itself until a control is touched) lets go
       const turn = (el as unknown as { setKnob(name: string, index: number, source: 'input'): void }).setKnob.bind(el);

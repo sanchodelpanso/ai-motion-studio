@@ -522,6 +522,10 @@ export async function undo(c: ChatChange, at?: { scope: string; chat: string }):
       if (!d) throw new Error(`The storyboard "${c.board}" is gone.`);
       return d.sequence?.notes?.some(n => n.id === id) ? mergeStoryboard(d, { notes: { remove: [id] } }) : d;
     });
+  } else if (c.undo.kind === 'finding-edit') {
+    const { id, reopen, reply } = c.undo, f = (await readStoryboard(c.board)).review?.findings.find(x => x.id === id);
+    if (f && reopen && f.resolved) await changeFindings(c.board, { reopen: id });
+    if (f && reply && f.replies?.some(r => r.id === reply)) await changeFindings(c.board, { unreply: { id, reply } });
   } else if (c.undo.kind === 'note-edit') {
     const { id, was } = c.undo;
     await updateStoryboard(c.board, d => {

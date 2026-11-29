@@ -34,6 +34,7 @@ function chipText(r: ChatRef, here?: string): string {
   if (r.kind === 'assets') return `${of(r.board)}assets`;
   if (r.kind === 'asset') return `${of(r.board)}${r.asset}`;
   if (r.kind === 'note') return `${of(r.board)}note ${r.note}`;
+  if (r.kind === 'finding') return `${of(r.board)}comment`;
   if (r.kind === 'range') return `${of(r.board)}${timeText(r.from)}${r.to > r.from ? `–${timeText(r.to)}` : ''}`;
   if (r.kind === 'machine') return r.machine;
   if (r.kind === 'perspective') return perspectiveOf(r.perspective)?.name ?? r.perspective;

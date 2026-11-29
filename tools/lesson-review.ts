@@ -40,18 +40,43 @@ export async function lessonReviewStatus(board: string): Promise<LessonReviewSta
 }
 export function cancelLessonReview(board: string) { jobs.get(board)?.abort.abort(); return { ok: true }; }
 
-type Shot = { knobs: Record<string, string>; plain: string; marked: string; text: string };
+type Shot = { knobs: Record<string, string>; plain: string; marked: string; text: string; zoom?: { plain: string; marked: string } };
 
-/** A step in each of its states: as the learner sees it, and in the Overlap view, with what that measured. */
-async function shoot(page: Page, step: string, states: Record<string, string>[]): Promise<Shot[]> {
+/** A part of the card, in percent of its width and height from the top left. */
+export interface ShotArea { x: number; y: number; w: number; h: number }
+/** The long side a close-up is enlarged to, and the most it is enlarged. */
+const ZOOM_SIDE = 1200, ZOOM_MAX = 4;
+
+/** That part of the page photographed and enlarged (drawn larger on a canvas of the page itself, no image library). */
+async function closeUp(page: Page, area: ShotArea): Promise<string> {
+  const v = page.viewportSize()!, clip = { x: v.width * area.x / 100, y: v.height * area.y / 100, width: v.width * area.w / 100, height: v.height * area.h / 100 };
+  const k = Math.max(1, Math.min(ZOOM_MAX, ZOOM_SIDE / Math.max(clip.width, clip.height)));
+  const jpeg = (await page.screenshot({ type: 'jpeg', quality: 92, clip })).toString('base64');
+  return page.evaluate(async ([b64, k]) => {
+    const img = new Image();
+    img.src = `data:image/jpeg;base64,${b64}`;
+    await img.decode();
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * (k as number)); c.height = Math.round(img.height * (k as number));
+    const g = c.getContext('2d')!;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.9).split(',')[1];
+  }, [jpeg, k] as const);
+}
+
+/** A step in each of its states: as the learner sees it, and in the Overlap view, with what that measured; with an area, a close-up of it in both. */
+async function shoot(page: Page, step: string, states: Record<string, string>[], area?: ShotArea): Promise<Shot[]> {
   const out: Shot[] = [];
   for (const knobs of states) {
     const where = await page.evaluate(([s, k]) => window.__lessonCheck!.open(s as string, k as Record<string, string>), [step, knobs] as const);
     const plain = (await page.screenshot({ type: 'jpeg', quality: 84 })).toString('base64');
+    const zoomPlain = area && await closeUp(page, area);
     const m = await page.evaluate(() => window.__lessonCheck!.marks(true));
     const marked = (await page.screenshot({ type: 'jpeg', quality: 84 })).toString('base64');
+    const zoomMarked = area && await closeUp(page, area);
     await page.evaluate(() => { window.__lessonCheck!.marks(false); });
-    out.push({ knobs: where.knobs, plain, marked, text: m?.text ?? '' });
+    out.push({ knobs: where.knobs, plain, marked, text: m?.text ?? '', ...(zoomPlain && zoomMarked && { zoom: { plain: zoomPlain, marked: zoomMarked } }) });
   }
   return out;
 }
@@ -71,16 +96,44 @@ async function openLesson(board: string, size: [number, number]): Promise<Page> 
  * Steps of a lesson photographed with no review: {steps?: [ids], marked?: true}. For an agent that wants to see a
  * step, or what the Overlap view marks on it.
  */
-export async function lessonShots(board: string, steps?: string[]): Promise<{ step: string; title: string; shots: Shot[] }[]> {
+/** What a shots request asks beyond its steps, checked: the states to photograph and the close-up's area. */
+export function readShotsAsk(body: { states?: unknown; area?: unknown }): { states?: Record<string, Record<string, string>[]> | Record<string, string>[]; area?: ShotArea } {
+  const state = (v: unknown) => !!v && typeof v === 'object' && !Array.isArray(v) && Object.entries(v).length <= 12 && Object.entries(v).every(([k, x]) => k.length <= 60 && typeof x === 'string' && x.length <= 120);
+  const list = (v: unknown) => Array.isArray(v) && v.length >= 1 && v.length <= 12 && v.every(state);
+  const { states, area } = body;
+  if (states !== undefined && !(list(states) || (!!states && typeof states === 'object' && !Array.isArray(states) && Object.keys(states).length <= 60 && Object.values(states).every(list))))
+    throw fail(400, 'states is {step: [{knob: stop}, …]}, or one list [{knob: stop}, …] for every step: up to 12 states, each knob by its name and stop.');
+  const a = area as ShotArea | undefined, pc = (n: unknown) => typeof n === 'number' && n >= 0 && n <= 100;
+  if (a !== undefined && !(a && pc(a.x) && pc(a.y) && pc(a.w) && pc(a.h) && a.w >= 2 && a.h >= 2 && a.x + a.w <= 100.01 && a.y + a.h <= 100.01))
+    throw fail(400, 'area is {x, y, w, h} in percent of the card from its top left (w and h at least 2), inside it.');
+  return { ...(states !== undefined && { states: states as Record<string, Record<string, string>[]> | Record<string, string>[] }), ...(a && { area: a }) };
+}
+
+/**
+ * Steps photographed, each in its own states (as it opens, then each knob it gives at its far stop), or in the states
+ * asked: {step: [{knob: stop}]} for some steps, or one list for every step; each state from the step as it opens, the
+ * knobs it does not name left so. With an area, a close-up of it too.
+ */
+export async function lessonShots(board: string, steps?: string[], ask: { states?: Record<string, Record<string, string>[]> | Record<string, string>[]; area?: ShotArea } = {}): Promise<{ step: string; title: string; shots: Shot[] }[]> {
   const doc = await readStoryboard(board);
   if (doc.kind !== 'lesson') throw fail(404, `“${doc.title}” is not a lesson.`);
   const lesson = JSON.parse(await readFile(path.join(projectDir(board), LESSON_FILE), 'utf8')) as LessonFile;
+  // a knob or stop the lesson does not have would be passed over by the page without a word: said here instead
+  const asked = ask.states === undefined ? [] : Array.isArray(ask.states) ? ask.states : Object.values(ask.states).flat();
+  for (const st of asked) for (const [k, v] of Object.entries(st)) {
+    const knob = lesson.knobs?.[k];
+    if (!knob) throw fail(400, `No knob "${k}". The knobs: ${Object.keys(lesson.knobs ?? {}).join(', ') || 'none'}.`);
+    if (!knob.stops.includes(v)) throw fail(400, `The knob "${k}" has no stop "${v}". Its stops: ${knob.stops.join(', ')}.`);
+  }
+  const chosen = steps ?? (ask.states && !Array.isArray(ask.states) ? Object.keys(ask.states) : undefined);
   const page = await openLesson(board, cardSize(lesson));
   try {
-    const all = await page.evaluate(() => window.__lessonCheck!.steps()) as ReturnType<LessonCheck['steps']>, unknown = (steps ?? []).filter(id => !all.some(s => s.id === id));
+    const all = await page.evaluate(() => window.__lessonCheck!.steps()) as ReturnType<LessonCheck['steps']>;
+    const unknown = [...new Set([...(chosen ?? []), ...(ask.states && !Array.isArray(ask.states) ? Object.keys(ask.states) : [])])].filter(id => !all.some(s => s.id === id));
     if (unknown.length) throw fail(400, `No step ${unknown.join(', ')}. The steps: ${all.map(s => s.id).join(', ')}.`);
+    const statesOf = (s: (typeof all)[number]) => ask.states === undefined ? s.states : Array.isArray(ask.states) ? ask.states : ask.states[s.id] ?? s.states;
     const out = [];
-    for (const s of all.filter(s => (steps ? steps.includes(s.id) : !s.hidden))) out.push({ step: s.id, title: s.title, shots: await shoot(page, s.id, s.states) });
+    for (const s of all.filter(s => (chosen ? chosen.includes(s.id) : !s.hidden))) out.push({ step: s.id, title: s.title, shots: await shoot(page, s.id, statesOf(s), ask.area) });
     return out;
   } finally { await page.close().catch(() => {}); }
 }

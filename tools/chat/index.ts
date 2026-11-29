@@ -11,7 +11,7 @@ import { GROUPS, PERSPECTIVE_LIST, perspectiveOf, perspectiveRef, type Perspecti
 import type { Machine } from '../../src/machine/types.ts';
 import { assetRef, boardRef, noteRef, type ChatRef, type ChatRefOption } from '../../src/chat/refs.ts';
 import { timeText } from '../../src/chat/types.ts';
-import { beatsOf, fpsOf, framesWords, isPause, noteFrameList, noteFrames, noteImages, noteLookFrames, partText, sceneLookOf, type ChapterTheme, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { beatsOf, fpsOf, framesWords, isPause, noteFrameList, noteFrames, noteImages, noteLookFrames, partText, sceneLookOf, type ChapterTheme, type Finding, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { clipSeconds } from '../../src/storyboard/assets.ts';
 import { shownThings } from '../../src/storyboard/look-helpers.ts';
 import { lookThings } from '../../src/storyboard/look-things.ts';
@@ -122,7 +122,7 @@ function describeBoard(doc: StoryboardDoc): string {
       doc.voice ? 'voiced' : 'not voiced', `${doc.assets?.length ?? 0} assets`, open.length ? `${open.length} open comments on the plan` : ''].filter(Boolean).join(' · '),
     doc.kicker || doc.lede ? line(`${doc.kicker ?? ''} ${doc.lede ?? ''}`) : '',
     doc.brief ? `Brief: ${clip(line(JSON.stringify(doc.brief)), 600)}` : '',
-    openNotesText(doc),
+    openNotesText(doc, doc.kind === 'lesson' ? 60 : 8),
   ];
   for (const c of doc.chapters) {
     const ss = scenesOf(doc, c.id);
@@ -185,6 +185,7 @@ const noteScene = (doc: StoryboardDoc, n: TimelineNote) => doc.scenes.find(x => 
  * it was written on (a take can span scenes, so the scene the creator has selected may not be the comment's).
  */
 export function openNotesText(doc: StoryboardDoc, max = 8): string {
+  if (doc.kind === 'lesson') return openFindingsText(doc, max);
   // open as the app's comment list says it: not done and not declined ("Not applied")
   const open = (doc.sequence?.notes ?? []).filter(n => !n.done && !n.declined).sort((a, b) => b.n - a.n);
   if (!open.length) return '';
@@ -193,6 +194,49 @@ export function openNotesText(doc: StoryboardDoc, max = 8): string {
     return `- ${noteRef(doc.id, n.n)}, ${timeText(n.start)}–${timeText(n.end)}${s ? ` on ${boardRef(doc.id, s.id)} "${s.title}"` : ''}${take ? `, take ${take}` : ''}${n.by ? `, by ${n.by}` : ''}: ${clip(line(n.text.replace(/\[Area:[^\]]*\]\s*$/, '')), 200)}`;
   };
   return `Open comments on the timeline (${open.length}${open.length > max ? `, the ${max} newest` : ''}; read one by its reference):\n${open.slice(0, max).map(one).join('\n')}`;
+}
+
+/** A board's review comments still open (on a lesson, its comments: the visual review's and the creator's), in the steps' order. */
+export function openFindings(doc: StoryboardDoc): Finding[] {
+  const order = (f: Finding) => { const i = doc.scenes.findIndex(s => f.scenes?.includes(s.id)); return i < 0 ? doc.scenes.length : i; };
+  return (doc.review?.findings ?? []).filter(f => !f.resolved).sort((a, b) => order(a) - order(b) || a.at - b.at);
+}
+
+/** One review comment in a line: its reference (by id), its step, who wrote it, what it asks and the state it was seen in. */
+export const findingLine = (doc: StoryboardDoc, f: Finding, n = 320) =>
+  `- ${noteRef(doc.id, f.id)}${f.scenes?.length ? ` on ${f.scenes.join(', ')}` : ''}${f.by ? `, by ${f.by}` : ''}${f.replies?.length ? `, answered ${f.replies.length}×` : ''}: ${clip(line(`${f.text} ${f.anchor?.quote ?? ''}`), n)}`;
+
+/** A lesson's open comments, one line each by id: the ones answer_note and fix_plan take. */
+function openFindingsText(doc: StoryboardDoc, max: number): string {
+  const open = openFindings(doc);
+  if (!open.length) return '';
+  return `Open comments on the lesson (${open.length}${open.length > max ? `, the first ${max}; read ${boardRef(doc.id)} for all` : ''}; each by its id: read one, answer_note it):\n${open.slice(0, max).map(f => findingLine(doc, f)).join('\n')}`;
+}
+
+/**
+ * The studio shots command that shows a lesson comment as it was seen: its step in the state its line names ("[Lesson:
+ * step N “title” (id), hour 16:00, wind 0; at x 61%, …]", each knob a word and its stop the rest), and a close-up
+ * around its spot.
+ */
+function shotsCommand(f: Finding, step: string): string {
+  const knobs = new RegExp(`\\(${step.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\), ([^;]+);`).exec(f.anchor?.quote ?? '')?.[1];
+  const state = knobs?.split(', ').map(kv => kv.trim().replace(' ', '=')).filter(kv => kv.includes('=')).join(',');
+  const a = f.anchor?.area, box = (v: number) => Math.round(Math.max(0, Math.min(76, v * 100 - 12)));
+  return `studio shots ${step}${state ? ` --state '${state}'` : ''}${a ? ` --area ${box(a.x)},${box(a.y)},24,24` : ''} (Read the JPEGs it writes; --name to keep a before and an after apart)`;
+}
+
+/** A review comment by its id: what it asks, where and in what state, how it stands, and how to see it and answer it. */
+function describeFinding(doc: StoryboardDoc, f: Finding): string {
+  const step = f.scenes?.[0], lesson = doc.kind === 'lesson';
+  return [
+    `## ${noteRef(doc.id, f.id)}: a comment${f.by ? ` by ${f.by}` : ''} on ${step ? (lesson ? `step ${step}` : boardRef(doc.id, step)) : `"${doc.title}"`}`,
+    f.resolved ? `Resolved${f.resolved.why ? `: ${f.resolved.why}` : ''}.` : 'Open.',
+    f.text,
+    f.anchor?.quote ? `Where: ${f.anchor.quote}` : '',
+    ...(f.replies ?? []).map(r => `Reply${r.by ? ` by ${r.by}` : ''}: ${r.text}`),
+    lesson && step ? `To see it as the comment saw it: ${shotsCommand(f, step)}` : '',
+    `When it is carried out: answer_note {board: "${doc.id}", note: "${f.id}", done: what you changed} (or declined: why not).`,
+  ].filter(Boolean).join('\n');
 }
 
 /** A timeline comment by its number: what it asks and how it stands, the scene it is on and the moment in it to look at. */
@@ -330,6 +374,10 @@ export async function describeRef(ref: ChatRef, here?: string): Promise<string> 
   if (ref.kind === 'asset') {
     const a = doc.assets?.find(x => x.id === ref.asset);
     return a ? describeAsset(doc, a) : `${ref.raw}: "${doc.title}" has no asset "${ref.asset}". Its assets: ${(doc.assets ?? []).map(x => x.id).join(', ') || 'none'}.`;
+  }
+  if (ref.kind === 'finding') {
+    const f = doc.review?.findings.find(x => x.id === ref.finding);
+    return f ? describeFinding(doc, f) : `${ref.raw}: "${doc.title}" has no comment "${ref.finding}" (it may have been removed when its step was reviewed again).${doc.kind === 'lesson' ? ` ${openFindingsText(doc, 60)}` : ''}`;
   }
   if (ref.kind === 'note') {
     const n = doc.sequence?.notes?.find(x => x.n === ref.note);

@@ -324,6 +324,8 @@ export function discardPreparation(board: string, proposalId: string) {
 export interface FindingChange {
   add?: { kind: FindingKind; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: FindingAnchor; shorten?: ShortenAsk; reword?: RewordAsk };
   reply?: { id: string; text: string };
+  /** A reply taken off again (a chat's answer taken back). */
+  unreply?: { id: string; reply: string };
   /** An open shorten comment given a new length (dragged again in the Editor), and its words for it. */
   retarget?: { id: string; seconds: number; text?: string };
   /** Written by a guest through an invite (tools/vite-share.ts): their name and the invite, kept on what is added. */
@@ -376,6 +378,10 @@ export function changeFindings(board: string, change: FindingChange): Promise<St
       const id = find(change.reply.id), text = typeof change.reply.text === 'string' ? change.reply.text.trim() : '';
       if (!text || text.length > MAX_NOTE_CHARS) throw fail(400, `A reply needs text in at most ${MAX_NOTE_CHARS} characters.`);
       findings = findings.map(f => f.id === id ? { ...f, replies: [...(f.replies ?? []), { id: randomUUID(), text, at: Date.now(), ...(change.guest && { by: change.guest.by, ...(change.guest.invite && { invite: change.guest.invite }) }) }] } : f);
+    }
+    if (change.unreply) {
+      const id = find(change.unreply.id), reply = change.unreply.reply;
+      findings = findings.map(f => f.id === id ? { ...f, replies: (f.replies ?? []).filter(r => r.id !== reply) } : f);
     }
     if (change.retarget) {
       const id = find(change.retarget.id), seconds = change.retarget.seconds, text = typeof change.retarget.text === 'string' ? change.retarget.text.trim() : '';

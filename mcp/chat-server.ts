@@ -402,12 +402,12 @@ function createServer() {
 
   server.registerTool('fix_plan', {
     title: 'Plan several comments\' fixes, one job at a time',
-    description: `When the creator asks for several comments fixed (or all of them): read every one first (read @board:<id>/note:N, and its scene where it needs it), then set the plan here instead of fixing them in this answer. steps in the order to do them, each one job: comments that ask for the same thing, overlap, or that one change answers go in one step; a change other steps build on (a shared part, a colour, a component) goes before them. Each: title (a few words), do (what to change and where, in a few lines, from what you read: the step starts fresh and has only this and the conversation's words), notes (its comments' numbers). Change nothing in the answer that sets it: end it with the plan in a few lines. The app then runs each step as an answer of its own and goes on to the next when one ends; it stops at an error, a stop, a question or a request waiting for the creator's OK. Steps sent again replace the steps not done yet. action resume: carry on a plan that stopped, when the creator says to (then end your answer); cancel: drop the steps left. At most ${MAX_PLAN_STEPS} steps.`,
+    description: `When the creator asks for several comments fixed (or all of them): read every one first (read @board:<id>/note:N, a lesson's by id as @board:<id>/note:<id>, and its scene where it needs it), then set the plan here instead of fixing them in this answer. steps in the order to do them, each one job: comments that ask for the same thing, overlap, or that one change answers go in one step; a change other steps build on (a shared part, a colour, a component) goes before them. Each: title (a few words), do (what to change and where, in a few lines, from what you read: the step starts fresh and has only this and the conversation's words), notes (its comments: a timeline one's number, a lesson's review comment's id). Change nothing in the answer that sets it: end it with the plan in a few lines. The app then runs each step as an answer of its own and goes on to the next when one ends; it stops at an error, a stop, a question or a request waiting for the creator's OK. Steps sent again replace the steps not done yet. action resume: carry on a plan that stopped, when the creator says to (then end your answer); cancel: drop the steps left. At most ${MAX_PLAN_STEPS} steps.`,
     inputSchema: z.object({
       action: z.enum(['set', 'resume', 'cancel']).optional().describe('Left out: set.'),
       board: boardArg.optional().describe('The board the comments are on. Left out: this chat\'s board.'),
       steps: z.array(z.object({
-        title: z.string().min(1).max(120), do: z.string().min(1).max(1500), notes: z.array(z.number().int().min(1)).max(30),
+        title: z.string().min(1).max(120), do: z.string().min(1).max(1500), notes: z.array(z.union([z.number().int().min(1), z.string().min(6).max(40)])).max(30),
       })).min(1).max(MAX_PLAN_STEPS).optional(),
     }),
   }, async ({ action = 'set', board: given, steps }) => {
@@ -416,13 +416,17 @@ function createServer() {
     if (!b) return fail('Name the board the comments are on.');
     if (!steps?.length) return fail('Send the steps: [{title, do, notes}], in the order to do them.');
     try {
-      const doc = await api<StoryboardDoc>('GET', boardPath(b)), all = doc.sequence?.notes ?? [];
-      const open = all.filter(n => !n.done && !n.declined), named = steps.flatMap(s => s.notes);
-      const missing = named.filter(n => !all.some(x => x.n === n)), closed = named.filter(n => all.some(x => x.n === n && (x.done || x.declined)));
-      if (missing.length) return fail(`No comment ${missing.join(', ')} on ${boardRef(b)}'s timeline: name the comments by their numbers.`);
+      const doc = await api<StoryboardDoc>('GET', boardPath(b)), all = doc.sequence?.notes ?? [], findings = doc.review?.findings ?? [];
+      // a timeline comment by its number; a review comment (a lesson's) by its id
+      const known = (n: number | string) => typeof n === 'number' ? all.some(x => x.n === n) : findings.some(x => x.id === n);
+      const shut = (n: number | string) => typeof n === 'number' ? all.some(x => x.n === n && (x.done || x.declined)) : findings.some(x => x.id === n && x.resolved);
+      const open: (number | string)[] = doc.kind === 'lesson' ? findings.filter(f => !f.resolved).map(f => f.id) : all.filter(n => !n.done && !n.declined).map(n => n.n);
+      const named = steps.flatMap(s => s.notes);
+      const missing = named.filter(n => !known(n)), closed = named.filter(shut);
+      if (missing.length) return fail(`No comment ${missing.join(', ')} on ${boardRef(b)}: name a timeline comment by its number, a review comment (a lesson's) by its id.`);
       const twice = named.filter((n, i) => named.indexOf(n) !== i);
       await effect({ type: 'plan', action: 'set', board: b, steps });
-      const left = open.filter(n => !named.includes(n.n)).map(n => n.n);
+      const left = open.filter(n => !named.includes(n));
       return done(text([
         `The plan is set: ${steps.length} step${steps.length === 1 ? '' : 's'} for ${new Set(named).size} comment${new Set(named).size === 1 ? '' : 's'}. The app runs the first once this answer ends: end it now with the plan in a few lines, and change nothing in it.`,
         closed.length ? `Already done or declined: ${[...new Set(closed)].join(', ')}.` : '',
@@ -434,7 +438,7 @@ function createServer() {
 
   server.registerTool('read', {
     title: 'Read by reference',
-    description: `Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @board:<id>/note:12 (a comment on the timeline: what it asks, its scene and moment, how it stands, with its picture when it has one), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @<3D look> (a 3D look of library/looks3d, as the one a 3D world is drawn in: how a turn of it runs, the board's turn now, and its code, look.js: its lights and studio in setup, its passes in render, its materials in mat, glow and surface; read those with find or lines), @machine:<id>, @perspective:<id> (a way of seeing: how it is drawn in canvas code, and the examples in the look library drawn that way). code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers; long code comes as an outline of what it holds (its functions, by line). Read the part you change with code: true and find (words or text in it; several as "a | b"), which answers the lines that have it with the lines around them, or lines: [first, last]. Those come numbered in a gutter that is not part of the code: copy an edit\'s find without it. from reads the code a window of characters at a time, only when you need all of it. A scene\'s code shows each copy of shared code it runs on (code several scenes draw with, kept once) folded to its first line: read that with ref @board:<id> and shared: its id (with find, lines or from as for a scene), and change it with edit_shared.`,
+    description: `Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @board:<id>/note:12 (a comment on the timeline: what it asks, its scene and moment, how it stands, with its picture when it has one; @board:<id>/note:<id> a review comment by its id, as a lesson's are), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @<3D look> (a 3D look of library/looks3d, as the one a 3D world is drawn in: how a turn of it runs, the board's turn now, and its code, look.js: its lights and studio in setup, its passes in render, its materials in mat, glow and surface; read those with find or lines), @machine:<id>, @perspective:<id> (a way of seeing: how it is drawn in canvas code, and the examples in the look library drawn that way). code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers; long code comes as an outline of what it holds (its functions, by line). Read the part you change with code: true and find (words or text in it; several as "a | b"), which answers the lines that have it with the lines around them, or lines: [first, last]. Those come numbered in a gutter that is not part of the code: copy an edit\'s find without it. from reads the code a window of characters at a time, only when you need all of it. A scene\'s code shows each copy of shared code it runs on (code several scenes draw with, kept once) folded to its first line: read that with ref @board:<id> and shared: its id (with find, lines or from as for a scene), and change it with edit_shared.`,
     inputSchema: z.object({
       ref: z.string().min(2).max(200), code: z.boolean().optional(), from: z.number().int().min(0).optional(),
       find: z.string().min(2).max(300).optional(), lines: z.tuple([z.number().int().min(1), z.number().int().min(1)]).optional(),
@@ -1446,13 +1450,28 @@ function createServer() {
 
   server.registerTool('answer_note', {
     title: 'Answer a comment on the timeline',
-    description: 'Say how a comment on a scene (a note on the timeline, by its number) stands once you have worked on it: done, what you changed for it, in a line or two (it is marked done); or declined, why you left it as it is (it stays open, with your reason). Answer each comment you carried out, after looking at the scene as it is now.',
+    description: 'Say how a comment stands once you have worked on it: a note on the timeline (by its number), or a review comment (a lesson\'s, by its id, as @board:<id>/note:<id>). done: what you changed for it, in a line or two (it is marked done, resolved); or declined: why you left it as it is (it stays open, with your reason as a reply). Answer each comment you carried out, after looking at it as it is now. It is applied at once; the creator can take it back.',
     inputSchema: z.object({ board: boardArg, note: noteArg, done: z.string().min(1).max(1500).optional(), declined: z.string().min(1).max(1500).optional() }),
   }, async ({ board: b, note, done: did, declined }) => {
     try {
       if (!did === !declined) return fail('Give one of done (what you changed) or declined (why not).');
       const doc = await api<StoryboardDoc>('GET', boardPath(b)), n = noteOf(doc, note);
-      if (!n) return fail(`No comment ${note} on ${boardRef(b)}'s timeline.`);
+      // a review comment (a lesson's visual review, or the creator's on the plan), by its id
+      const f = !n ? doc.review?.findings.find(x => x.id === String(note)) : undefined;
+      if (f) {
+        const reason = (did ?? declined!).trim();
+        if (did) {
+          if (f.resolved) return done(text(`That comment was resolved already${f.resolved.why ? `: ${f.resolved.why}` : ''}.`));
+          await api('POST', `${boardPath(b)}/findings`, { resolve: { id: f.id, why: reason } });
+          await change(b, `Comment ${f.id} resolved: ${reason.slice(0, 80)}`, { kind: 'finding-edit', id: f.id, reopen: true });
+          return done(text(`Comment ${f.id} resolved.`));
+        }
+        const after = await api<StoryboardDoc>('POST', `${boardPath(b)}/findings`, { reply: { id: f.id, text: reason } });
+        const reply = after.review?.findings.find(x => x.id === f.id)?.replies?.at(-1)?.id;
+        await change(b, `Comment ${f.id} declined: ${reason.slice(0, 80)}`, { kind: 'finding-edit', id: f.id, ...(reply && { reply }) });
+        return done(text(`Comment ${f.id} left open, with your reason as its reply.`));
+      }
+      if (!n) return fail(`No comment ${note} on ${boardRef(b)}: ${doc.kind === 'lesson' ? 'a lesson\'s comments are its review\'s, by id (read @board:<id> lists them)' : 'name a timeline comment by its number'}.`);
       const at = Date.now();
       await api('PATCH', boardPath(b), { notes: { change: { [n.id]: did ? { done: { at, reply: did.slice(0, 400) }, declined: null } : { done: null, declined: { at, reason: declined! } } } } });
       await change(b, `Comment ${n.n} ${did ? 'done' : 'declined'}: ${(did ?? declined!).slice(0, 80)}`, { kind: 'note-edit', id: n.id, was: wasOf(n) });
