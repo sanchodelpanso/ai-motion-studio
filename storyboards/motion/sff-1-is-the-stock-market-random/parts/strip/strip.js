@@ -12,7 +12,7 @@ function draw(c, p, ch, x) {
   const sw = clamp(ch.in || 0) * 1.25;
   for (let i = Math.ceil(gone); i < 2528; i++) { const f = eout(clamp((sw - i / 2528 * .25 * 4) * 4)); if (f <= 0) break; const X = _stX(i), h = -RET[i] * _PX * f; c.moveTo(X, 0); c.lineTo(X, h); }
   c.stroke(); c.restore();
-  if (nt > 0 && gone < 2) { const a4 = clamp(nt) * vis; c.save(); c.globalAlpha *= a4; c.strokeStyle = P.ink; c.lineWidth = 1.4; c.strokeRect(_stX(2) - 5, -30, _stX(5) - _stX(2) + 10, 60); c.restore(); caps(c, 'These four days', _stX(5) + 14, -38, { size: 13, col: P.ink, track: 1.5, a: a4 }); }
+  if (nt > 0 && gone < 3) { const a4 = clamp(nt) * vis * clamp(3 - gone); c.save(); c.globalAlpha *= a4; c.strokeStyle = P.ink; c.lineWidth = 1.4; c.strokeRect(_stX(2) - 5, -30, _stX(5) - _stX(2) + 10, 60); c.restore(); caps(c, 'These four days', _stX(5) + 14, -38, { size: 13, col: P.ink, track: 1.5, a: a4 }); }
   // the two largest days
   if (bg > 0) _BIG.forEach((i, j) => {
     if (gone > i) return;

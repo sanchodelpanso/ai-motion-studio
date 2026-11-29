@@ -1,0 +1,34 @@
+{
+ "$name": "fact-sheet-volatility@sff",
+ "scene": "fact-sheet-volatility",
+ "length": 47.621,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"ground","type":"ground","about":"Sunlit alabaster, dissolving to obsidian from \"eighty-seven\".","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"handY":360,"countAt":[1430,92]},"id":"hist","type":"histogram","about":"The Dow's pile with its ±1σ band: small at the left, then centre-left and largest, then back at the long ruler's scale.","means":"the ordinary decade","at":{"x":-51,"y":335,"a":1,"rot":0,"sc":0.5}},
+  {"params":{},"id":"bell","type":"bell","about":"The bell over the pile, faint.","means":"the model","at":{"x":-51,"y":335,"a":0.35,"rot":0,"sc":0.5}},
+  {"params":{},"id":"tails","type":"tails","about":"The pile's tails beyond ±3σ hatched crimson on \"beyond them\".","at":{"x":-149,"y":145.5,"a":1,"rot":0,"sc":0.85}},
+  {"params":{},"id":"dow","type":"fundlink","about":"THE DOW · 1977–87, σ = 0.92% A DAY ≈ 14.6% A YEAR over the band, moving with the pile.","at":{"x":-51,"y":335,"a":1,"rot":0,"sc":0.5}},
+  {"params":{},"id":"sheet","type":"factsheet","about":"An unbranded fund's fact sheet: volatility 15.8% ≈ 1.0% a day; a blank WORST DROP; BLIND SPOT: ASSUMES THE BELL. Shrinks to a slip at the top right on \"sigma\".","means":"where you meet sigma","at":{"x":1060,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"pts":[[690,312],[990,312],[990,172],[1032,172]],"label":"same measurement: σ"},"id":"link","type":"link","about":"A cobalt hairline from the Dow's ≈ 14.6% A YEAR to the fund's volatility row, a σ at each end.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"zero":1210,"px":39.9,"base":700,"under":true},"id":"axis","type":"crashaxis","about":"The pile's axis drawn far to the left at the ruler's scale (SC 07's), on \"19th\".","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"from":[1250,322],"to":[308,470],"base":700},"id":"pin","type":"pinfly","about":"The crimson pin lifting off the blind-spot stamp on \"worst\" and landing at −22.6% with 19 OCT 1987.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"from":[308,470]},"id":"finale","type":"finale","about":"THE MODEL: IMPOSSIBLE; then −22.6% at the centre, still the record.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.101,9.194],"ids":["sheet"],"why":"a fund fact sheet, its line called volatility"},
+  {"at":[9.194,19.108],"ids":["sheet","hist"],"why":"15.8% a year ≈ 1.0% a day: the same measurement as the Dow's 0.92% a day"},
+  {"at":[19.108,26.139],"ids":["hist","dow","link"],"why":"it is sigma: the width of the pile"},
+  {"at":[26.139,33.446],"ids":["sheet","tails"],"why":"its blind spot: it trusts the bell beyond the ordinary days"},
+  {"at":[33.446,39.483],"ids":["sheet","pin"],"why":"it does not tell you how bad the worst day can get"},
+  {"at":[39.483,45.1],"ids":["pin","finale"],"why":"on 19 Oct 1987 the bell's answer was: impossible"},
+  {"at":[45.1,47.621],"ids":["finale"],"why":"the market's answer, −22.6%, is still the record"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1795929384532,
+  "notes": "SC 09 staged by hand from plans/09-fact-sheet-volatility.md v2 (scripts/sff1/takes/09-fact-sheet-volatility.mjs)."
+ }
+}

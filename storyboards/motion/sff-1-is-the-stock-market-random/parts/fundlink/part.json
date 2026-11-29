@@ -1,0 +1,13 @@
+{
+ "$name": "fundlink",
+ "about": "Labels over the Dow's pile in the histogram's own frame px (key this node's at like the histogram's so they scale with it): THE DOW · 1977–87 (ink caps), σ = 0.92% A DAY and ≈ 14.6% A YEAR (cobalt), above the ±1σ band.",
+ "size": [1600,900],
+ "params": {},
+ "channels": {
+  "title": {"kind":"progress","default":0,"about":"THE DOW · 1977–87"},
+  "day": {"kind":"progress","default":0,"about":"σ = 0.92% A DAY"},
+  "year": {"kind":"progress","default":0,"about":"≈ 14.6% A YEAR"}
+ },
+ "code": {"file":"parts/fundlink/fundlink.js"},
+ "made": {"by":"hand","at":1795929257223}
+}

@@ -1,0 +1,20 @@
+{
+ "$name": "pinfly",
+ "about": "The crimson pin of 19 Oct 1987 as SC 07 drew it: a crimson head that lifts off params.from, arcs over to params.to (its place over −22.6% on the long axis), drops its stem to the axis (params.base) and takes its boxed date 19 OCT 1987. Drawn in frame px (place it at 0, 0).",
+ "size": [1600,900],
+ "params": {
+  "from": {"kind":"list","default":[1250,315],"about":"where the head lifts off (frame px)"},
+  "to": {"kind":"list","default":[308,470],"about":"the head's place over the axis (frame px)"},
+  "base": {"kind":"number","default":700,"about":"the axis y"}
+ },
+ "channels": {
+  "lift": {"kind":"progress","default":0,"about":"the head appears and lifts"},
+  "fly": {"kind":"progress","default":0,"about":"the head arcs to its place"},
+  "land": {"kind":"progress","default":0,"about":"the stem drops to the axis"},
+  "date": {"kind":"progress","default":0,"about":"19 OCT 1987"},
+  "k": {"kind":"progress","default":0,"about":"0 on alabaster; 1 on obsidian"},
+  "out": {"kind":"progress","default":0,"about":"fades out"}
+ },
+ "code": {"file":"parts/pinfly/pinfly.js"},
+ "made": {"by":"hand","at":1795929198133}
+}

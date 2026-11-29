@@ -16,6 +16,7 @@ export function build() {
   // the ruler
   const p1 = S('p0301');
   k('strip', 'in', 0, 1); k('strip', 'tiles', 0, 4);
+  k('strip', 'scale', 0, 1); k('strip', 'scale', .1, 1); k('strip', 'scale', 1.3, 0); // SC 02's ±1% hairlines step back with the band
   k('strip', 'dim', .1, 0); k('strip', 'dim', 1.3, 1); k('strip', 'at.y', .1, 300); k('strip', 'at.y', 1.3, 180, 'eio');
   k('count', 'in', 0, 1); k('count', 'in', .6, 0);
   X.go('hist', 'axis', T('ruler') - .1, T('returns', 0, 'p0301') + .4, 0, 1, 'eout');

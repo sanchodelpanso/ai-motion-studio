@@ -1,0 +1,8 @@
+{"about": "An unbranded fund's fact sheet, a wafer slip 760 × 520 drawn about the node: GLOBAL EQUITY FUND · FACT SHEET; VOLATILITY (ANNUALIZED) with 15.8% stamped in and ≈ 1.0% A DAY under it; a dashed, blank WORST DROP — box; a crimson hairline stamp BLIND SPOT: ASSUMES THE BELL near the bottom (local y 196). Place it at its centre; scale the node to shrink it to a slip at the top right.", "size": [760, 520], "params": {}, "channels": {
+ "in": {"kind": "progress", "default": 0, "about": "the sheet slides in from the right"},
+ "vol": {"kind": "progress", "default": 0, "about": "the volatility row darkens"},
+ "stamp": {"kind": "progress", "default": 0, "about": "15.8% stamps in"},
+ "day": {"kind": "progress", "default": 0, "about": "≈ 1.0% A DAY"},
+ "worst": {"kind": "progress", "default": 0, "about": "the blank WORST DROP box takes a crimson edge"},
+ "blind": {"kind": "progress", "default": 0, "about": "the blind-spot stamp lands"}
+}}
