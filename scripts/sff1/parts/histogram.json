@@ -154,6 +154,11 @@
    "kind": "progress",
    "default": 1,
    "about": "the axis titles DAILY RETURN, ← LOSSES, GAINS → (cleared to make room for a sigma ruler)"
+  },
+  "tailOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the columns beyond ±2.5% fade out (their days are shown as dots by the tails part)"
   }
  }
 }

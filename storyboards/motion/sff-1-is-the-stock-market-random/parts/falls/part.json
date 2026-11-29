@@ -1,0 +1,16 @@
+{
+ "$name": "falls",
+ "about": "A hairline slip at the centre-right (x 710–1530, y 130–780): SINCE 19 OCT 1987 · ONE-DAY FALLS OF 7% OR MORE; a % fall scale (0 … −13%); a dashed cobalt line at 7% with 7% = 7.65σ and THE BELL: A 7% FALL ONCE IN 1,500,000,000 YEARS at its foot; nine dated rows (26 Oct 1987 −8.0% … 16 Mar 2020 −12.9%), each a crimson bar to scale; a large crimson 9 TIMES. Drawn in frame px (place it at 0, 0).",
+ "size": [1600,900],
+ "params": {},
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"the slip slides in"},
+  "seven": {"kind":"progress","default":0,"about":"the dashed 7% line draws down"},
+  "sig": {"kind":"progress","default":0,"about":"7% = 7.65σ"},
+  "foot": {"kind":"progress","default":0,"about":"the bell's 1,500,000,000 years"},
+  "rows": {"kind":"number","default":0,"about":"how many of the nine rows are drawn"},
+  "count": {"kind":"progress","default":0,"about":"9 TIMES"}
+ },
+ "code": {"file":"parts/falls/falls.js"},
+ "made": {"by":"hand","at":1795929080877}
+}

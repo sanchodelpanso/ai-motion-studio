@@ -65,8 +65,13 @@
    "kind": "progress",
    "default": 1,
    "about": "the axis titles DAILY RETURN, ← LOSSES, GAINS → (cleared to make room for a sigma ruler)"
+  },
+  "tailOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the columns beyond ±2.5% fade out (their days are shown as dots by the tails part)"
   }
  },
  "code": {"file":"parts/histogram/histogram.js"},
- "made": {"by":"hand","at":1795927923010}
+ "made": {"by":"hand","at":1795928757510}
 }

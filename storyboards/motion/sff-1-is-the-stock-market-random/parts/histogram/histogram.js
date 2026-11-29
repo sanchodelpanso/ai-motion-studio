@@ -37,8 +37,9 @@ function draw(c, p, ch, x) {
   for (let b = 0; b < BINS; b++) {
     if (!h[b]) continue;
     let dim = 0; for (const [s, v] of dimSets) if (v > 0 && !_hInSet(b, s)) dim = Math.max(dim, v);
+    const tOut = clamp(ch.tailOut || 0), lo0 = BIN_LO + b * BIN_W; if (tOut > 0 && (lo0 + BIN_W <= -2.5 + 1e-9 || lo0 >= 2.5 - 1e-9)) { if (tOut >= 1) continue; dim = Math.max(dim, 0); }
     const x0 = _hBinX(b) + 2, w = bw - 4, top = Math.min(h[b] * bh, HH + 40);
-    c.save(); c.globalAlpha *= 1 - .55 * dim; c.fillStyle = stoneF; c.fillRect(x0, HBASE - top, w, top);
+    c.save(); c.globalAlpha *= (1 - .55 * dim) * ((clamp(ch.tailOut || 0) > 0 && ((BIN_LO + b * BIN_W) + BIN_W <= -2.5 + 1e-9 || (BIN_LO + b * BIN_W) >= 2.5 - 1e-9)) ? 1 - clamp(ch.tailOut || 0) : 1); c.fillStyle = stoneF; c.fillRect(x0, HBASE - top, w, top);
     if (bh >= 7) { c.strokeStyle = k > 0 ? mixc(P.paper, P.obsidian, k) : P.paper; c.lineWidth = 1.5; c.beginPath(); for (let r = 1; r < h[b]; r++) { const yy = HBASE - r * bh; if (HBASE - yy > top) break; c.moveTo(x0, yy); c.lineTo(x0 + w, yy); } c.stroke(); }
     if (bh < 7 && clamp(ch.strata == null ? 1 : ch.strata) > 0) { c.strokeStyle = k > 0 ? mixc(P.paper, P.obsidian, k) : P.paper; c.globalAlpha *= .55; c.lineWidth = 1; c.beginPath(); for (let r = 50; r < h[b]; r += 50) { const yy = HBASE - r * bh; c.moveTo(x0, yy); c.lineTo(x0 + w, yy); } c.stroke(); }
     c.restore();

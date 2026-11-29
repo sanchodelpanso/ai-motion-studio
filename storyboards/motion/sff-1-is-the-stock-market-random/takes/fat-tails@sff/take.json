@@ -1,0 +1,39 @@
+{
+ "$name": "fat-tails@sff",
+ "scene": "fat-tails",
+ "length": 101.372,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"On the pile; in a little (1.1) while its edges are counted, back to the full frame for the middle.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"ground","type":"ground","about":"The ground: obsidian dissolving back to sunlit alabaster on \"go back\".","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"zero":1210,"px":39.9,"base":700,"under":true},"id":"axis","type":"crashaxis","about":"SC 07's long axis, the pin of 19 Oct 1987 and THE MODEL: IMPOSSIBLE, leaving on \"waved away\".","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"title":"Dow Jones · close","w":420,"rows":[["Fri 16 Oct 1987","2,246.74"],["Mon 19 Oct 1987","1,738.74"],["One day","−508.00 pts","rule crimson"]]},"id":"ledger","type":"ledger","about":"SC 07's closes, leaving with the pin.","at":{"x":1335,"y":170,"a":1,"rot":0,"sc":1}},
+  {"params":{"handY":360,"countAt":[1430,92]},"id":"hist","type":"histogram","about":"The Dow's pile, back at full size; its columns beyond ±2.5% leave as dots; later small at the left.","means":"the ordinary decade","at":{"x":906,"y":407,"a":1,"rot":0,"sc":0.38}},
+  {"params":{},"id":"bell","type":"bell","about":"The cobalt bell over the pile.","means":"the model","at":{"x":906,"y":407,"a":1,"rot":0,"sc":0.38}},
+  {"params":{"text":"The Dow · 17 Oct 1977 – 16 Oct 1987 · ten ordinary years","align":"center","tone":"ink","size":18},"id":"label","type":"note","about":"THE DOW · 17 OCT 1977 – 16 OCT 1987 over the pile.","at":{"x":800,"y":196,"a":1,"rot":0,"sc":1}},
+  {"params":{"top":160},"id":"tails","type":"tails","about":"The edges as dots, sigma ticks ±3σ/±4σ/±5σ, the bell's ~7 against the market's 20, 8, 3, the Friday before the crash, the taller middle, fat tails.","means":"the market against the bell","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"falls","type":"falls","about":"The nine one-day falls of 7% or more since 19 Oct 1987, bars to scale, against 7% = 7.65σ.","means":"it did not end in 1987","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"lineup","type":"lineup","about":"Small pushes on one day's return: independent, they cancel; lined up, they drive the day to −22.6%.","means":"why the bell fails","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"charts","type":"twocharts","about":"A coin and the market, 100 days each, alike; pulled back to ten years: only the market has an October 1987.","means":"the answer","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.1,7.764],"ids":["hist"],"why":"back to the ten ordinary years; the edges as dots"},
+  {"at":[7.764,13.248],"ids":["tails"],"why":"beyond 3σ the bell expects about 7 days"},
+  {"at":[13.248,16.56],"ids":["tails"],"why":"the market: 20"},
+  {"at":[16.56,23.36],"ids":["tails"],"why":"beyond 4σ: the bell allows one day in 63 years; the decade has 8"},
+  {"at":[23.36,39.081],"ids":["tails"],"why":"beyond 5σ: 3, the last of them Friday 16 Oct 1987, the last trading day before the crash"},
+  {"at":[39.081,49.578],"ids":["tails","hist"],"why":"the middle stands taller than the bell: more quiet days, more violent ones, fewer in between"},
+  {"at":[49.578,52.629],"ids":["tails"],"why":"fat tails"},
+  {"at":[52.629,68.277],"ids":["falls"],"why":"since that Monday, nine more falls of 7% or more"},
+  {"at":[68.277,75.4],"ids":["lineup"],"why":"many small pushes, each independent: they cancel"},
+  {"at":[75.4,85.274],"ids":["lineup"],"why":"on some days people sell because others sell: they line up"},
+  {"at":[85.274,92.516],"ids":["charts"],"why":"from one day to the next, yes: a coin can pass for it"},
+  {"at":[92.516,101.372],"ids":["charts"],"why":"a thousand independent coins have no October 1987 in them; a market does"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1795929108201,
+  "notes": "SC 08 staged by hand from plans/08-fat-tails.md v2 (scripts/sff1/takes/08-fat-tails.mjs)."
+ }
+}
