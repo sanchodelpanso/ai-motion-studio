@@ -48,7 +48,8 @@ export function build() {
   const ro = T('rough'), no = T('nothing'), bd = T('bad');
   go('sheet', 'dayInk', ro - .1, ro + .4, 0, 1); go('sheet', 'dayInk', no - .1, no + .3, 1, 0);
   go('sheet', 'rough', ro - .1, ro + .9, 0, 1); go('sheet', 'rough', no - .2, no + .2, 1, 0);
-  go('sheet', 'blind', no - .1, no + .3, 0, 1);
+  // the rubber stamp: it strikes on "nothing" (blind .3), lifts and is gone 1.3 s later, its mark left
+  k('sheet', 'blind', no - .36, 0); k('sheet', 'blind', no + .84, 1, 'linear');
   go('sheet', 'worst', bd - .1, bd + .4, 0, 1);
   X.beat(S('p1005').t, ['sheet'], 'it says how rough an ordinary day is, nothing about how bad the worst day can get');
   // 7: a coin has no October 1987 in it; a market does

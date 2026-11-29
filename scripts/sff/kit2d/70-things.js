@@ -288,14 +288,15 @@ function herdDay(c, o = {}) {
 }
 // stampStrike(c, x, y, s, o = {sc = 1, a = 1}): the rubber stamp striking the page at x, y (where its die lands) as s goes
 // 0 → 1: it comes down fast from above (0 – .3, its shadow closing in under it), presses (.3 – .42, a small squash), lifts
-// straight off (.42 – .8, the shadow sliding away and softening) and is gone (.8 – 1). Returns true once it has struck:
+// straight off (.42 – .8, the shadow sliding away and softening) and goes on up and away (.8 – 1, solid until the last
+// moment). Returns true once it has struck:
 // print what it leaves from then on, under the stamp, so the lift reveals it.
 function stampStrike(c, x, y, s, o = {}) {
   const { sc = 1, a = 1 } = o; s = clamp(s);
   if (s > 0 && s < 1) {
-    const down = clamp(s / .3), up = clamp((s - .42) / .38), lift = s < .3 ? 96 * (1 - down * down) : s < .42 ? 0 : 104 * (1 - Math.pow(1 - up, 2.2));
-    const press = s >= .3 && s < .42 ? Math.sin(Math.PI * (s - .3) / .12) * .035 : 0, fade = Math.min(clamp(s / .08), 1 - clamp((s - .8) / .2));
-    c.save(); c.translate(x, y); c.scale(1 + press, 1 - press);
+    const down = clamp(s / .3), up = clamp((s - .42) / .38), away = clamp((s - .8) / .2), lift = s < .3 ? 120 * (1 - down * down) : s < .42 ? 0 : 104 * (1 - Math.pow(1 - up, 2.2)) + 150 * away * away;
+    const press = s >= .3 && s < .42 ? Math.sin(Math.PI * (s - .3) / .12) * .035 : 0, fade = Math.min(clamp(s / .05), 1 - clamp((s - .9) / .1));
+    c.save(); c.translate(x + 90 * sc * away * away, y); c.scale(1 + press, 1 - press);
     stamp3(c, 0, 0, { sc, lift, a: a * fade });
     c.restore();
   }
@@ -320,7 +321,7 @@ function sting(c, o = {}) {
   const rest = W * .765, start = -r * 1.4, ru = clamp((u - .1) / .52), re = 1 - Math.pow(1 - ru, 2.6), sx = lerp(start, rest, re), sq = Math.sin(Math.PI * clamp((u - .6) / .1)) * .035;
   c.save(); c.translate(sx, floor); c.scale(1 + sq, 1 - sq);
   // its faint reflection in the floor
-  c.save(); c.globalAlpha *= .05; c.scale(1, -1); c.translate(0, r * .04); sphere3(c, 0, 0, r, { turn: (sx - start) / (2 * Math.PI * r), shadow: false }); c.restore();
+  for (const [y0, y1, al] of [[0, .22, .05], [.22, .46, .03], [.46, .72, .014]]) { c.save(); c.beginPath(); c.rect(-r * 1.2, r * y0, r * 2.4, r * (y1 - y0)); c.clip(); c.globalAlpha *= al; c.scale(1, -1); c.translate(0, r * .04); sphere3(c, 0, 0, r, { turn: (sx - start) / (2 * Math.PI * r), shadow: false }); c.restore(); }
   sphere3(c, 0, 0, r, { turn: (sx - start) / (2 * Math.PI * r) });
   c.restore();
   // the question and the series' name

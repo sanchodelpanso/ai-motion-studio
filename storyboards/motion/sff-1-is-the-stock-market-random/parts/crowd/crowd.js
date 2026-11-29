@@ -17,12 +17,14 @@ function draw(c, p, ch, x) {
     c.restore();
   }
   // the figurines, back row first
+  let tapAt = null;
   for (let r = 0; r < rows; r++) for (let j = 0; j < per; j++) {
     const i = r * per + j; if (i >= n) break;
     const s = .84 + .16 * (rows > 1 ? r / (rows - 1) : 1), hh = h * s, xx = x0 + (j + .5 + (r % 2 ? .3 : -.15)) * dx + (hash(7, i) - .5) * dx * .25, yy = y - (rows - 1 - r) * h * .3;
     const rate = .55 + hash(11, i) * .9, ph = hash(13, i) * 10, own = flip(500 + i * 17, Math.floor(t * rate + ph)), dir = hd > .5 ? -1 : own;
     const tapping = tj < taps.length && tn > 0 && tapper(tj) === i && tf > 0 && tf < .9, ind = clamp(ch.indep || 0), pair = (i + Math.floor(n / 2)) % n, beat = (t * rate + ph) % 1, upNow = ind > 0 && beat < .42 ? (i < n / 2 ? 1 : -1) * (flip(900 + Math.min(i, pair) * 7, Math.floor(t * .7)) || 1) : 0;
     const col = mixc(['#3B3F48', '#4A4E57', '#5A5650', '#6A665E', '#46505E'][Math.floor(hash(17, i) * 5) % 5], P.crimson, hd * .75);
+    if (tapping) tapAt = [xx, yy - hh * .78];
     figure(c, xx, yy, hh, { col, lean: -.2 * hd, arm: tapping || ind > 0 ? 0 : dir * pu, up: tapping ? Math.sign(taps[tj]) : upNow, stride: hd * Math.sin(t * 9 + i), head: hd > .5 ? 'crimson' : 'ivory' });
     if (pu > 0 && !tapping && !(ind > 0)) { const ay = yy - hh * .6, hx = xx + dir * hh * .36, ac = hd > .5 ? P.crimson : P.stoneDark; arrow(c, hx + dir * 3, ay, hx + dir * (8 + hh * .18 * pu), ay, 1, { col: ac, lw: 2.6, head: true }); }
   }
@@ -35,6 +37,8 @@ function draw(c, p, ch, x) {
     if (rl > 0) { bx = lerp(bxR, tx, rl); by = lerp(byR, ty - 60, rl) - 90 * Math.sin(Math.PI * rl); }
     if (dp > 0) { bx = tx; by = lerp(ty - 60, ty, dp * dp); }
     if (tj < taps.length && tf > 0 && tf < .85 && rl <= 0) { const d = Math.sign(taps[tj]); arrow(c, bx - d * 44, by, bx - d * 18, by, 1, { col: d > 0 ? P.cobalt : P.stoneDark, lw: 3, head: true }); num(c, (taps[tj] > 0 ? '+' : '−') + Math.abs(taps[tj]).toFixed(2), bx - d * 48, by - 20, { size: 20, col: d > 0 ? P.cobalt : P.stoneDark, align: d > 0 ? 'right' : 'left', w: 600, a: 1 - tf }); }
+    // the push on its way: a dashed line from the figurine that hops to the ball it nudges
+    if (tapAt && tf > 0 && tf < .9 && rl <= 0) { const d = Math.sign(taps[tj]), w = Math.sin(Math.PI * tf / .9); c.save(); c.globalAlpha *= .85 * w; c.strokeStyle = d > 0 ? P.cobalt : P.stoneDark; c.lineWidth = 2.2; c.setLineDash([6, 5]); c.beginPath(); c.moveTo(tapAt[0], tapAt[1]); c.lineTo(bx - d * 16, by + 14); c.stroke(); c.restore(); }
     ball(c, bx, by, 14, 'stone', ba, rl <= 0 && dp <= 0);
     const tot = sum + (tj < taps.length && tf > .5 ? taps[tj] : 0);
     num(c, sgn(tot, 2), bx, by - 34, { size: 26, col: P.ink, align: 'center', w: 600, a: ba * (1 - clamp(dp * 2)) });

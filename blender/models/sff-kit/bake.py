@@ -109,6 +109,21 @@ def sphere_centred():
 bake('sphere-roll', sphere_centred, 'front', 560, 560, aspect=.62, shadow_as='sphere', frames=20,
      pose=lambda objs, k: [setattr(o, 'rotation_euler', (0, 2 * math.pi * k / 20, 0)) for o in objs],
      about='the sphere rolling towards the right, one turn in 20 frames (at = turns mod 1)')
+# the same sphere in jet, for a monochrome opening (episode 1's first scene); it lays the cobalt one's shadow
+bake('sphere-jet', lambda: kit.make_sphere('s', tone='jet'), 'front', 560, 1120, aspect=.62, shadow_as='sphere', about='the signature sphere in jet, on the floor, from the front')
+
+
+def sphere_centred_jet():
+    o = kit.make_sphere('s', tone='jet')
+    for v in o.data.vertices:
+        v.co.z -= 70
+    o.location.z = 70
+    return o
+
+
+bake('sphere-roll-jet', sphere_centred_jet, 'front', 560, 560, aspect=.62, shadow_as='sphere', frames=20,
+     pose=lambda objs, k: [setattr(o, 'rotation_euler', (0, 2 * math.pi * k / 20, 0)) for o in objs],
+     about='the jet sphere rolling towards the right, one turn in 20 frames')
 # ---- the coin ----
 bake('coin-heads', lambda: kit.make_coin('c'), 'top', 200, 800, about='the coin lying heads up, radius 60')
 

@@ -37,4 +37,6 @@ const SPR = {
   "figure-ivory":{"w":704,"h":704,"k":4.0,"view":"tilt","shadow":"figure-cobalt","slide":[1.0888,0.9234]},
   "pin-crimson":{"w":544,"h":544,"k":4.0,"view":"tilt","shadow":"pin-crimson","slide":[1.0888,0.9234]},
   "pin-cobalt":{"w":544,"h":544,"k":4.0,"view":"tilt","shadow":"pin-crimson","slide":[1.0888,0.9234]},
-  "pin-ink":{"w":544,"h":544,"k":4.0,"view":"tilt","shadow":"pin-crimson","slide":[1.0888,0.9234]}};
+  "pin-ink":{"w":544,"h":544,"k":4.0,"view":"tilt","shadow":"pin-crimson","slide":[1.0888,0.9234]},
+  "sphere-jet":{"w":1120,"h":694,"k":2.0,"view":"front","shadow":"sphere","slide":[1.0888,0.2264]},
+  "sphere-roll-jet":{"w":560,"h":347,"k":1.0,"view":"front","clip":[20,4],"shadow":"sphere","slide":[1.0888,0.2264]}};

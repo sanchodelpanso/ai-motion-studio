@@ -134,7 +134,13 @@ Episode 1's board now carries the series look, the sprites and the `tipboard` pa
 - **Scene 9's crash beat** is `tipboard` on its words (`scripts/sff1/takes/v3-09-fat-tails.mjs`): the board enters on "People do", the paddles lock left from "because", Independent is struck on "stop", the ball is let go on "they line up" and stops on "crash".
 - **Scene 4's board** shows the top nail's coin as a paddle while its two ways are on screen. Its 210 nails are too close for a paddle each.
 
-Left as they were: scene 1's monochrome opening (another session's design, with its own sphere and coin), the 2D figurines of the crowd, the fact sheet and the sting. A board's own turn of the look (`look/patch.json`) rides along when `scripts/sff.mjs look` runs. `node --import tsx scripts/sff/sheet-ep.mjs <board> <out.jpg>` draws every scene at four moments, for a before and after.
+Moved the same day, at the creator's word:
+
+- **The sting.** Scene 1 stays monochrome; its sphere is now the kit's baked sphere in jet (a quieter glaze than the cobalt one, which showed the room's panels as streaks on black) (`sphere3(…, {tone: 'jet'})`, sprites `sphere-jet` and `sphere-roll-jet`), with the kit's shadow and a faint reflection. The board's own `sphere` part was taken as the source (it was ahead of `scripts/sff1`).
+- **The crowd.** The bridge's `figure()` draws the kit's turned figurines (stone, crimson for a herd). A figurine has no arms, so a reach is a hop towards that side, a stride a small bounce, a lean a tilt; it stands at two thirds of the height asked, because it is about twice as broad as the old slim figure. In the crowd a dashed line runs from the figurine that hops to the price ball it nudges, since no arm reaches it any more.
+- **The fact sheet.** The same sheet and the same beats, on the kit's heavy card with FACT SHEET over the serif title, and the blind spot left by the rubber stamp (`stampStrike` + `stampMark`): it strikes on "nothing" and has lifted away before "bad", leaving BLIND SPOT · ASSUMES THE BELL under the worst-drop box. It still shows two rows (volatility, worst drop); the series' seven-row sheet is the kit's `sheet` part.
+
+Left as they were: scene 1's coin and charts (another session's monochrome design), the coin part's own 2D coin. A board's own turn of the look (`look/patch.json`) rides along when `scripts/sff.mjs look` runs. `node --import tsx scripts/sff/sheet-ep.mjs <board> <out.jpg>` draws every scene at four moments, for a before and after.
 
 ## Rules of the kit
 

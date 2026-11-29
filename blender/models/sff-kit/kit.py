@@ -22,7 +22,7 @@ P = {
 # the mean of a lit ball then sits on the role's colour (checked against the 2D look's swatches in the toolkit sheet).
 TONE = {
     'cobalt': '#21529F', 'teal': '#6FA69C', 'stone': '#ACA69B', 'crimson': '#A51F2B', 'ivory': '#E4DED0',
-    'ink': '#23262E', 'tealPale': '#8FC2B6', 'cobaltNight': '#4A80C4', 'burgundy': '#8E1A26',
+    'ink': '#23262E', 'jet': '#0D0D0E', 'tealPale': '#8FC2B6', 'cobaltNight': '#4A80C4', 'burgundy': '#8E1A26',
 }
 SERIF_BOLD = '/System/Library/Fonts/Supplemental/Georgia Bold.ttf'
 
@@ -83,7 +83,8 @@ def ceramic(tone='cobalt', mottle=.05):
     # (one material per tone and unevenness: the sphere's glaze is more uneven than a ball's)
     m, bsdf = _new(f'sff-ceramic-{tone}' + ('' if mottle == .05 else f'-m{round(mottle * 100)}'))
     if bsdf:
-        _set(bsdf, base=col, rough=.5, coat=.42, coat_rough=.2, spec=.4)
+        # (jet shows every reflection: a quieter glaze, or the room's panels cross it as hard streaks)
+        _set(bsdf, base=col, rough=.5 if tone != 'jet' else .62, coat=.42 if tone != 'jet' else .14, coat_rough=.2 if tone != 'jet' else .45, spec=.4 if tone != 'jet' else .3)
         _mottle(m, bsdf, col, amount=mottle, scale=.03 if mottle > .06 else .045)
     return m
 

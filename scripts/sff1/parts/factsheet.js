@@ -5,11 +5,11 @@ function draw(c, p, ch, x) {
   // the blank WORST DROP box staying behind as the sheet fades: drawn over everything while box is on
   const stay = () => { if (bs > 0) { c.save(); c.globalAlpha *= bs; c.setLineDash([6, 5]); c.strokeStyle = mixc(P.ink, P.ivory, clamp(ch.boxK || 0)); c.lineWidth = 3.2; c.strokeRect(140, 78, 200, 60); c.restore(); } };
   if (a <= 0 || gn >= 1) { stay(); return; }
-  const ink = P.ink, mut = P.muted, cr = P.crimson, w = 760, h = 580, L = -w / 2 + 40, R = w / 2 - 40;
+  const ink = P.ink, mut = P.muted, cr = P.crimson, w = 760, h = 640, L = -w / 2 + 40, R = w / 2 - 40;
   c.save(); c.globalAlpha *= clamp(a * 1.5) * (1 - gn); c.translate((1 - a) * 120, 0);
-  slip(c, 0, 0, w, h, {});
-  caps(c, 'Global Equity Fund', L, -h / 2 + 56, { size: 30, col: ink, track: 3, w: 800 });
-  caps(c, 'Fact sheet', L, -h / 2 + 92, { size: 18, col: mut, track: 2.5, w: 700 });
+  card(c, 0, 0, w, h, { lift: 1.5 });
+  caps(c, 'Fact sheet', L, -h / 2 + 44, { size: 17, col: mut, track: 3.2, w: 700 });
+  serif(c, 'Global Equity Fund', L, -h / 2 + 84, { size: 44, col: ink, w: 700 });
   rule(c, L, -h / 2 + 120, R, -h / 2 + 120, { col: P.slipEdge, lw: 1.4 });
   // the volatility line
   const v = clamp(ch.vol || 0), yv = -66;
@@ -36,9 +36,10 @@ function draw(c, p, ch, x) {
     caps(c, 'An ordinary day ≈ ±1%', -300, 172, { size: 16, col: P.cobalt, track: 2.5, w: 700, a: ro });
     caps(c, '100 days', 300, 172, { size: 14, col: mut, align: 'right', track: 2, a: ro });
   }
-  // the blind spot
+  // the blind spot: the rubber stamp comes down, presses and lifts off (blind 0 → 1; it strikes at .3), leaving its mark
   const bl = clamp(ch.blind || 0);
-  if (bl > 0) { const sc = lerp(1.4, 1, eout(bl)); c.save(); c.translate(0, 212); c.rotate(-.03); c.scale(sc, sc); c.globalAlpha *= clamp(bl * 3); c.strokeStyle = cr; c.lineWidth = 2.4; c.strokeRect(-310, -36, 620, 72); caps(c, 'Blind spot: assumes the bell', 0, 0, { size: 28, col: cr, align: 'center', track: 3, w: 800 }); c.restore(); }
+  if (bl >= .3) stampMark(c, 118, 226, ['Blind spot', 'assumes the bell'], { size: 31, rot: -.03, p: clamp((bl - .3) / .12) });
+  stampStrike(c, 118, 226, bl, { sc: 2.5 });
   c.restore();
   stay();
 }

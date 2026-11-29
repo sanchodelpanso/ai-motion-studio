@@ -56,7 +56,7 @@ function propShadow(c, id, x, y, o = {}) {
   // a large thing held high: its shade also softens (small things skip the blur, there may be hundreds of them)
   const soft = d > 12 && se.w / se.k * sc > 150;
   if (soft) { c.save(); c.filter = 'blur(' + Math.min(14, d * .07).toFixed(1) + 'px)'; }
-  _spr(c, 'sff-' + e.shadow + '-shadow', se, se.shadowClip, x + e.slide[0] * d, y + e.slide[1] * d, sc * (1 + Math.max(0, d) / 900), a / (1 + Math.max(0, d) / 140), at, 0);
+  _spr(c, 'sff-' + e.shadow + '-shadow', se, se.shadowClip, x + e.slide[0] * d, y + e.slide[1] * d, sc * (1 + Math.max(0, d) / 900), a / (1 + Math.max(0, d) / 80), at, 0);
   if (soft) c.restore();
 }
 // prop(c, id, x, y, o = {sc = 1, a = 1, at = 0, lift = 0, rot = 0, shadow = true, sa}): a baked prop where it touches the
@@ -74,13 +74,14 @@ function prop(c, id, x, y, o = {}) {
 // ball3(c, x, y, r = 10, tone = 'cobalt', o): a ceramic ball seen from above, centred on x, y.
 function ball3(c, x, y, r = 10, tone = 'cobalt', o = {}) { prop(c, 'ball-' + tone, x, y, { ...o, sc: r / 10 }); }
 function ball3Shadow(c, x, y, r = 10, o = {}) { propShadow(c, 'ball-cobalt', x, y, { ...o, sc: r / 10 }); }
-// sphere3(c, x, y, r = 70, o = {turn, view}): the signature sphere standing on x, y (its foot). view 'front' (the sting:
-// give `turn`, the turns rolled so far, and it is seen to roll) or 'top'.
+// sphere3(c, x, y, r = 70, o = {turn, view, tone}): the signature sphere standing on x, y (its foot). view 'front' (the
+// sting: give `turn`, the turns rolled so far, and it is seen to roll) or 'top'. tone 'jet': the same sphere in jet, for a
+// monochrome opening (front view only).
 function sphere3(c, x, y, r = 70, o = {}) {
-  const sc = r / 70;
+  const sc = r / 70, jet = o.tone === 'jet' && SPR['sphere-jet'] ? '-jet' : '';
   if (o.view === 'top') return prop(c, 'sphere-top', x, y, { ...o, sc });
   if (o.shadow !== false) propShadow(c, 'sphere', x, y, { ...o, sc });
-  prop(c, o.turn === undefined ? 'sphere' : 'sphere-roll', x, y, { ...o, sc, at: o.turn || 0, shadow: false });
+  prop(c, (o.turn === undefined ? 'sphere' : 'sphere-roll') + jet, x, y, { ...o, sc, at: o.turn || 0, shadow: false });
 }
 // coin3(c, x, y, r = 60, o = {turn = 0, lift = 0}): the fair coin from above. turn 0 = heads up, .5 = tails up, any
 // other value mid flip; lift its height (a flip rises to about 2 r and comes back down to 0).

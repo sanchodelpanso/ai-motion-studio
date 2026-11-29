@@ -28,7 +28,7 @@
 {"id":"sheet-day-k28","target":"sheet","verb":"keys","channel":"day","keys":[[0,0],[0.681532,0],[0.69515,1,"eio"]],"start":{"at":0},"length":44.061,"by":"hand","moment":"at-0"}
 {"id":"sheet-dayInk-k29","target":"sheet","verb":"keys","channel":"dayInk","keys":[[0,0],[0.732439,0],[0.743787,1,"eio"],[0.806927,1],[0.816005,0,"eio"]],"start":{"at":0},"length":44.061,"by":"hand","moment":"at-0"}
 {"id":"sheet-rough-k30","target":"sheet","verb":"keys","channel":"rough","keys":[[0,0],[0.732439,0],[0.755135,1,"eio"],[0.804657,1],[0.813736,0,"eio"]],"start":{"at":0},"length":44.061,"by":"hand","moment":"at-0"}
-{"id":"sheet-blind-k31","target":"sheet","verb":"keys","channel":"blind","keys":[[0,0],[0.806927,0],[0.816005,1,"eio"]],"start":{"at":0},"length":44.061,"by":"hand","moment":"at-0"}
+{"id":"sheet-blind-k31","target":"sheet","verb":"keys","channel":"blind","keys":[[0,0],[0.801026,0],[0.828261,1,"linear"]],"start":{"at":0},"length":44.061,"by":"hand","moment":"at-0"}
 {"id":"sheet-worst-k32","target":"sheet","verb":"keys","channel":"worst","keys":[[0,0],[0.830099,0],[0.841447,1,"eio"]],"start":{"at":0},"length":44.061,"by":"hand","moment":"at-0"}
 {"id":"sheet-gone-k33","target":"sheet","verb":"keys","channel":"gone","keys":[[0,0],[0.878237,0],[0.894124,1,"eio"]],"start":{"at":0},"length":44.061,"by":"hand","moment":"at-0"}
 {"id":"ground-dark-k34","target":"ground","verb":"keys","channel":"dark","keys":[[0,0],[0.880507,0],[0.907742,1,"eio"]],"start":{"at":0},"length":44.061,"by":"hand","moment":"at-0"}
