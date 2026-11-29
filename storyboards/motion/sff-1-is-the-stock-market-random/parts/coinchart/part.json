@@ -1,0 +1,22 @@
+{
+ "$name": "coinchart",
+ "about": "The coin's stock chart on the open ground (x 220–1100): a price axis $40–$60 at the left, DAY 0–100 along the bottom, a dot at START $50 and a jagged warm-stone path of ±½ steps, one a flip; a chartist's pencil marks over it (a rising trend line, a circled breakout) and a deep-ink stamp CHARTIST'S VERDICT: BUY; then a second run of the same coin with pencil tags FREE FALL and RALLY on its plunge and rally and a pencilled trend line across it. Drawn in frame px (place it at 0, 0).",
+ "size": [1600,900],
+ "params": {"seed1":{"kind":"number","default":1},"seed2":{"kind":"number","default":5}},
+ "channels": {
+  "axes": {"kind":"progress","default":0,"about":"the price and day axes"},
+  "start": {"kind":"progress","default":0,"about":"the dot at $50 and START $50"},
+  "draw": {"kind":"number","default":0,"about":"days of the first run drawn (0–100)"},
+  "count": {"kind":"progress","default":0,"about":"100 FLIPS at the end of the first run"},
+  "marks": {"kind":"progress","default":0,"about":"the chartist's pencil trend line and circled breakout"},
+  "stamp": {"kind":"progress","default":0,"about":"the deep-ink stamp CHARTIST'S VERDICT: BUY"},
+  "fade1": {"kind":"progress","default":0,"about":"the first run (and its marks) fades away"},
+  "draw2": {"kind":"number","default":0,"about":"days of the second run drawn (0–100)"},
+  "tags2": {"kind":"number","default":0,"about":"1 FREE FALL on the plunge, 2 and RALLY on the rally"},
+  "trend2": {"kind":"number","default":0,"about":"0 → 1 a pencil trend line drawn across the second run; 1 → 2 it fades"},
+  "label2": {"kind":"progress","default":0,"about":"SECOND RUN · SAME COIN"},
+  "out": {"kind":"progress","default":0,"about":"the whole chart fades away"}
+ },
+ "code": {"file":"parts/coinchart/coinchart.js"},
+ "made": {"by":"hand","at":1795927646142}
+}

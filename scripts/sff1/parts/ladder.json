@@ -1,0 +1,7 @@
+{"about": "The waiting-time ladder on a wafer slip (310 wide): one rung per row, BEYOND kσ and ONCE IN … with a cobalt bar whose length is the waiting time on a log scale (LOG SCALE under it): 2σ once a month, 3σ once in 1.5 years, 4σ once in 63 years, 5σ once in 7,000 years (with a hairline marker WRITING ≈ 5,000 YEARS), 6σ once in 2,000,000 years, and in SC 07 7σ once in 1,500,000,000 years; a tag THE STANDARD MODEL over it. Its top-left at its place.", "size": [310, 400], "params": {"rows": {"kind": "number", "default": 6, "about": "how many rungs the slip is sized for"}}, "channels": {
+ "in": {"kind": "progress", "default": 0, "about": "0 away; 1 in place"},
+ "rows": {"kind": "number", "default": 0, "about": "rungs written (fractions draw the next one's bar)"},
+ "writing": {"kind": "progress", "default": 0, "about": "the WRITING ≈ 5,000 YEARS marker on the 7,000-year bar"},
+ "model": {"kind": "progress", "default": 0, "about": "THE STANDARD MODEL over the slip"},
+ "k": {"kind": "progress", "default": 0, "about": "0 on alabaster; 1 on obsidian"}
+}}

@@ -17,6 +17,11 @@
     92
    ],
    "about": "where the running count stands (frame px, right-aligned)"
+  },
+  "outlineCobalt": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: the outline over the tops is drawn in cobalt (the model's colour), for a shape compared with another"
   }
  },
  "channels": {
@@ -139,6 +144,11 @@
    "kind": "progress",
    "default": 0,
    "about": "four real days lifted out of the pile into a row above it at their returns (three inside the band, one outside)"
+  },
+  "muA": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the average line's strength, without moving it"
   }
  }
 }

@@ -1,0 +1,13 @@
+{
+ "$name": "coin",
+ "about": "A matte warm-stone coin, about 150 px across, standing slightly tilted on the ground with a soft floor shadow: a thick rim, a raised face with a serif H (heads) or T (tails); it flips by squashing edge-on and showing its other face. Under it a small wafer slip with its rule: HEADS +½ · TAILS −½. Centred on its place (the coin's centre).",
+ "size": [260,300],
+ "params": {},
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"0 away; 1 standing"},
+  "flips": {"kind":"number","default":0,"about":"flips made: each whole number turns it once; even shows H, odd T"},
+  "rule": {"kind":"progress","default":0,"about":"the rule slip under it"}
+ },
+ "code": {"file":"parts/coin/coin.js"},
+ "made": {"by":"hand","at":1795927645648}
+}

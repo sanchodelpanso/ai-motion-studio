@@ -70,3 +70,14 @@ Cobalt: the bell, its fills, the sigma ticks, the handles' values, the ladder's 
 - p0611 · 56.01–58.44 s: six@56.01 sigma@56.33 once@57.15 in@57.39 two@57.53 million@57.75 years@58.13
 - p0612 · 58.90–66.18 s: this@58.90 is@59.10 why@59.22 the@59.40 bell@59.52 is@59.78 so@59.92 attractive@60.16 measure@61.36 one@61.80 number@61.98 and@62.77 it@62.91 tells@63.03 you@63.31 how@63.49 often@63.81 to@64.09 expect@64.25 a@64.81 day@64.93 of@65.28 any@65.58 size@65.82
 - p0613 · 66.68–69.55 s: that@66.68 is@67.04 the@67.18 standard@67.32 model@67.76 so@68.49 let@68.69 us@69.01 use@69.29 it@69.47
+
+## Plan review (2026-11-29): four Sonnet reviewers + merger, folded in as v2
+
+1. **The push-in hid the ladder; the foot had no name** (all four): no camera push; a loupe card 360 × 240 at (330, 250) shows the −4σ foot flat on the axis with a `−4σ` tick and `BEYOND 4σ`, a hairline to the foot at about (418, 770); in on "feet", out on "five"; rung 3 draws on "four sigma" in view.
+2. **The ladder covered the right tail** (Teacher, Art, Staging): the slip is ~310 × 330 at x 1250–1560, y 70–400, above and beyond the fills; the histogram stays where it is (the axis must match SC 05 and SC 07).
+3. **σ = 0.92% vanished with the handles** (all four): when the handles fold, a cobalt chip `σ = 0.92%` stays at (800, 852) under the sigma labels to the end; in beat 11 a cobalt hairline runs from it to the ladder's header on "measure one number".
+4. **Bars late, no scale note** (Staging, Teacher, Motion): each rung draws with its bar, on its sigma word (rung 1 on "outside", 2 on "three sigma", 3 on "four sigma", 4 on "five sigma", 5 on "six sigma"); `LOG SCALE` under the slip.
+5. **"Longer than writing has existed"** (Teacher, Motion): on "writing", a hairline marker `WRITING ≈ 5,000 YEARS` on the 7,000-year bar, stopping short of its end.
+6. **Beats 5–6 static** (Motion, Staging): the ±1σ fill grows outward from μ as "holds 68%" is said; `about 2 days in 3` pulses once; `±1σ: 68%` and `±2σ: 95%` inside the fills.
+7. **Dissolve colour** (Art): the bell's cobalt moves toward #4A80C4 in step with the ground's dissolve on "standard model".
+8. The loupe keeps the foot flat on the axis, so it reads as a tail, not an end. Nothing acts out "nothing else is needed" or "fall away".

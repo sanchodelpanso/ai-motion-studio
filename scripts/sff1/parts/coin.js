@@ -1,0 +1,21 @@
+// The coin: matte warm stone, H or T, flipping edge-on.
+function draw(c, p, ch, x) {
+  const a = clamp(ch.in || 0); if (a <= 0) return;
+  const f = ch.flips || 0, k = Math.floor(f), ph = f - k, sq = Math.abs(Math.cos(Math.PI * ph)), face = (ph < .5 ? k : k + 1) % 2 === 0 ? 'H' : 'T', lift = Math.sin(Math.PI * ph) * 40, R = 75;
+  c.save(); c.globalAlpha *= a;
+  // floor shadow
+  const sh = c.createRadialGradient(0, R + 18, 4, 0, R + 18, R); sh.addColorStop(0, 'rgba(60,50,36,.35)'); sh.addColorStop(1, 'rgba(60,50,36,0)');
+  c.save(); c.scale(1, .22); c.fillStyle = sh; c.beginPath(); c.arc(0, (R + 18) / .22, R * (1 - lift / 120), 0, Math.PI * 2); c.fill(); c.restore();
+  c.save(); c.translate(0, -lift); c.rotate(-.12); c.scale(1, Math.max(.06, sq) * .92);
+  // rim (thickness)
+  c.fillStyle = '#7F7A71'; c.beginPath(); c.ellipse(0, 10, R, R, 0, 0, Math.PI * 2); c.fill();
+  const g = c.createRadialGradient(-R * .35, -R * .4, R * .1, 0, 0, R * 1.05);
+  g.addColorStop(0, '#CFCAC0'); g.addColorStop(.55, '#B0AAA0'); g.addColorStop(1, '#8E887E');
+  c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = 'rgba(70,62,50,.35)'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, R * .84, 0, Math.PI * 2); c.stroke();
+  if (sq > .25) { c.font = SERIF(86, 700); c.fillStyle = '#5C5852'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(face, 0, 6); }
+  c.restore();
+  const rl = clamp(ch.rule || 0);
+  if (rl > 0) { slip(c, 0, 150, 300, 64, { a: rl }); num(c, 'H +½    T −½', 0, 151, { size: 26, col: P.ink, align: 'center', a: rl }); }
+  c.restore();
+}

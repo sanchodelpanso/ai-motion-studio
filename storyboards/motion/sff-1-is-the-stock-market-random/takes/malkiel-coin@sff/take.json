@@ -1,0 +1,39 @@
+{
+ "$name": "malkiel-coin@sff",
+ "scene": "malkiel-coin",
+ "length": 85.722,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the ground at the frame's centre, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"handY":360,"countAt":[1430,92],"outlineCobalt":true},"id":"hist","type":"histogram","about":"The Dow's histogram from SC 04: it shrinks away top right and slides off while the coin story runs; it returns beside the coin's pile with a cobalt outline, then grows back to full size for SC 06.","means":"the Dow's ten years","at":{"x":-20,"y":150,"a":1,"rot":0,"sc":0.8}},
+  {"params":{"from":[-720,310],"size":40},"id":"card","type":"formula","about":"The formula card from SC 04, leaving.","at":{"x":1320,"y":290,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"money","type":"moneyslip","about":"The money slip from SC 04, leaving.","at":{"x":1310,"y":560,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"B. Malkiel · Princeton"},"id":"tag","type":"eventtag","about":"B. MALKIEL · PRINCETON over the coin chart.","means":"who","at":{"x":660,"y":118,"a":1,"rot":0,"sc":1}},
+  {"params":{"seed1":1,"seed2":5},"id":"chart","type":"coinchart","about":"The coin's stock: price $40–$60, a day a flip, a jagged path of ±½ steps from $50; the chartist's pencil marks and his ink BUY stamp; a second run of the same coin with FREE FALL and RALLY.","means":"a stock drawn by chance","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"coin","type":"coin","about":"The matte warm-stone coin, H or T, flipping, with its rule slip H +½ · T −½.","means":"the coin that draws the stock","at":{"x":1330,"y":400,"a":1,"rot":0,"sc":1}},
+  {"params":{"seed":77},"id":"pile","type":"coinpile","about":"One flip lands in only two piles; twenty flips a day, added, pile into a bell-like shape (600 coin-days), traced in cobalt.","means":"many small pushes added","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"The Dow, 1977–87","align":"left","tone":"muted","size":13},"id":"thumbname","type":"note","about":"THE DOW, 1977–87 under the thumbnail.","at":{"x":1100,"y":286,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"The Dow · 2,528 days","align":"center","tone":"ink","size":17},"id":"downame","type":"note","about":"THE DOW · 2,528 DAYS under the Dow's pile beside the coin's.","at":{"x":1167,"y":400,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"pushes","type":"pushes","about":"One market day as many small pushes over the middle of the Dow's pile: buyers right, sellers left, adding up into one short arrow and one block.","means":"a market day is a total of many pushes","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.06,4.614],"ids":["hist"],"why":"where could this shape come from?"},
+  {"at":[4.614,9.368],"ids":["tag","chart"],"why":"Burton Malkiel, Princeton"},
+  {"at":[9.368,18.639],"ids":["chart","coin"],"why":"start at $50; heads +½, tails −½"},
+  {"at":[18.639,21.386],"ids":["coin","chart"],"why":"one flip, one step"},
+  {"at":[21.386,27.503],"ids":["chart"],"why":"a stock chart with no company behind it: pure chance"},
+  {"at":[27.503,38.439],"ids":["chart"],"why":"a chartist reads it: trend, breakout, buy"},
+  {"at":[38.439,39.813],"ids":["coin","chart"],"why":"it was a coin"},
+  {"at":[39.813,50.925],"ids":["chart"],"why":"the same coin: a free fall and a rally from pure chance"},
+  {"at":[50.925,59.747],"ids":["pile"],"why":"one flip lands in only two places"},
+  {"at":[59.747,70.184],"ids":["pile"],"why":"one day = 20 flips; the days pile up"},
+  {"at":[70.184,78.387],"ids":["pile","hist"],"why":"the same shape: many small independent pushes, added"},
+  {"at":[78.387,85.722],"ids":["pushes","hist"],"why":"a market day: thousands of small pushes"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1795927667307,
+  "notes": "SC 05 staged by hand from plans/05-malkiel-coin.md v2 (scripts/sff1/takes/05-malkiel-coin.mjs)."
+ }
+}

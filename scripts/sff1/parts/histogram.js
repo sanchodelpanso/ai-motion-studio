@@ -63,7 +63,7 @@ function draw(c, p, ch, x) {
   const ol = ch.outline || 0;
   if (ol > 0) {
     const pd = clamp(ol), fade = 1 - clamp(ol - 1);
-    c.save(); c.globalAlpha *= fade; c.translate(0, -18 * clamp(ol - 1)); c.strokeStyle = ink; c.lineWidth = 2.2; c.lineJoin = 'round';
+    c.save(); c.globalAlpha *= fade; c.translate(0, -18 * clamp(ol - 1)); c.strokeStyle = p.outlineCobalt ? role('cobalt', k) : ink; c.lineWidth = p.outlineCobalt ? 3.5 : 2.2; c.lineJoin = 'round';
     c.beginPath(); const m = Math.round(BINS * pd); let started = false;
     for (let b = 0; b < m; b++) { const y = HBASE - Math.min(h[b] * bh, HH + 40); if (!started) { c.moveTo(_hBinX(b), HBASE); started = true; } c.lineTo(_hBinX(b), y); c.lineTo(_hBinX(b + 1), y); }
     if (m === BINS) c.lineTo(_hBinX(BINS), HBASE); c.stroke(); c.restore();
@@ -87,11 +87,11 @@ function draw(c, p, ch, x) {
     if (!inside) num(c, 'outside ±1σ', tx - 52, ty + 1, { size: 16, col: P.ink, align: 'right', a: clamp(f * 2) });
   });
   // the average line
-  const mu = clamp(ch.mu || 0);
+  const mu = clamp(ch.mu || 0) * (ch.muA == null ? 1 : clamp(ch.muA));
   if (mu > 0) {
-    const xm = lerp(HX(-5.5), HX(MU), eout(mu)), cob = role('cobalt', k);
+    const xm = lerp(HX(-5.5), HX(MU), eout(clamp(ch.mu || 0))), cob = role('cobalt', k); c.save(); c.globalAlpha *= ch.muA == null ? 1 : clamp(ch.muA);
     rule(c, xm, HBASE + 2, xm, HBASE - HH - 6, { col: cob, lw: 2.2 });
-    sym(c, 'μ', xm, HBASE - HH - 16, { size: 30, col: cob, align: 'center', a: clamp(mu * 2 - 1) });
+    sym(c, 'μ', xm, HBASE - HH - 16, { size: 30, col: cob, align: 'center', a: clamp(clamp(ch.mu || 0) * 2 - 1) }); c.restore();
   }
   // HOW WIDE? above the pile, −2% to +2%
   const wd = eout(clamp(ch.wide || 0));

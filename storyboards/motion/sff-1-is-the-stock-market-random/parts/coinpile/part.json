@@ -1,0 +1,18 @@
+{
+ "$name": "coinpile",
+ "about": "The coin's pile on the open ground (axis x 400–1200, base y 720): first single flips dropping into just two warm-stone stacks at −½ and +½ (1 FLIP = ONLY 2 PILES); then a row of twenty small ±½ marks summing into one day's tile (1 DAY = 20 FLIPS) that drops into its bin on an axis of day totals −10 … +10; then hundreds of coin-days raining in and piling into a symmetric, bell-like shape; a cobalt outline can be traced over its top. Drawn in frame px (place it at 0, 0; its at.x slides it).",
+ "size": [1600,900],
+ "params": {"seed":{"kind":"number","default":77}},
+ "channels": {
+  "axis": {"kind":"progress","default":0,"about":"the axis and its ticks"},
+  "single": {"kind":"number","default":0,"about":"single flips landed in the two stacks (0–24)"},
+  "stacks": {"kind":"progress","default":1,"about":"the two stacks shown (1) or faded (0)"},
+  "demo": {"kind":"progress","default":0,"about":"the row of twenty ±½ marks for one day, summing to its total"},
+  "drop": {"kind":"number","default":0,"about":"coin-days landed (0–600)"},
+  "outline": {"kind":"progress","default":0,"about":"the cobalt outline over the pile's top"},
+  "label": {"kind":"progress","default":0,"about":"20-FLIP COIN under the pile"},
+  "out": {"kind":"progress","default":0,"about":"fades away"}
+ },
+ "code": {"file":"parts/coinpile/coinpile.js"},
+ "made": {"by":"hand","at":1795927666301}
+}

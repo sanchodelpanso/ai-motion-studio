@@ -3,17 +3,18 @@
  "version": 1,
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["ground","intraday","ledger","barslip","eventtag","sphere","titlecard","pricepath","loupe","stepslip","strip","histogram","note","muloupe","moneyslip","sdslip","formula","twopiles"]
+  "order": ["ground","intraday","ledger","barslip","eventtag","sphere","titlecard","pricepath","loupe","stepslip","strip","histogram","note","muloupe","moneyslip","sdslip","formula","twopiles","coinchart","coin","coinpile","pushes","bell","bellcard","ladder","footloupe"]
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["hook-1987@sff","daily-returns@sff","histogram@sff","standard-deviation@sff"]
+  "order": ["hook-1987@sff","daily-returns@sff","histogram@sff","standard-deviation@sff","malkiel-coin@sff"]
  },
  "look": "video",
  "play": {
   "hook-1987": "hook-1987@sff",
   "daily-returns": "daily-returns@sff",
   "histogram": "histogram@sff",
-  "standard-deviation": "standard-deviation@sff"
+  "standard-deviation": "standard-deviation@sff",
+  "malkiel-coin": "malkiel-coin@sff"
  }
 }
