@@ -1,7 +1,40 @@
-{"about": "One market day as many small pushes, over the middle of the Dow's pile (around x 800, y 420): short ink arrows pointing right (buyers, a push up) and left (sellers, a push down), sparse then dense, splitting into two labelled sides BUYERS → and ← SELLERS, then adding up into one short ink arrow whose tip drops a single warm-stone block into a central column; THOUSANDS OF SMALL PUSHES = ONE DAY. Drawn in frame px (place it at 0, 0).", "size": [1600, 900], "params": {}, "channels": {
- "n": {"kind": "progress", "default": 0, "about": "how many pushes are drawn: 0 none, 1 dense"},
- "split": {"kind": "progress", "default": 0, "about": "the pushes sort into buyers (right) and sellers (left), labelled"},
- "fold": {"kind": "progress", "default": 0, "about": "they add up into one short arrow and drop one block"},
- "label": {"kind": "progress", "default": 0, "about": "THOUSANDS OF SMALL PUSHES = ONE DAY"},
- "out": {"kind": "progress", "default": 0, "about": "fades away"}
-}}
+{
+ "about": "One market day as many small pushes, over the middle of the Dow's pile (around x 800, y 420): short ink arrows pointing right (buyers, a push up) and left (sellers, a push down), sparse then dense, splitting into two labelled sides BUYERS → and ← SELLERS, then adding up into one short ink arrow whose tip drops a single warm-stone block into a central column; THOUSANDS OF SMALL PUSHES = ONE DAY. Drawn in frame px (place it at 0, 0).",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {},
+ "channels": {
+  "n": {
+   "kind": "progress",
+   "default": 0,
+   "about": "how many pushes are drawn: 0 none, 1 dense"
+  },
+  "split": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the pushes sort into buyers (right) and sellers (left), labelled"
+  },
+  "fold": {
+   "kind": "progress",
+   "default": 0,
+   "about": "they add up into one short arrow and drop one block"
+  },
+  "label": {
+   "kind": "progress",
+   "default": 0,
+   "about": "THOUSANDS OF SMALL PUSHES = ONE DAY"
+  },
+  "out": {
+   "kind": "progress",
+   "default": 0,
+   "about": "fades away"
+  },
+  "ring": {
+   "kind": "progress",
+   "default": 0,
+   "about": "each push ringed on its own, one after another (independent)"
+  }
+ }
+}

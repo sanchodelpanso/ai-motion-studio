@@ -18,7 +18,7 @@ function draw(c, p, ch, x) {
   const cob = P.cobalt, cr = P.crimson, ink = P.ink, mut = P.muted;
   // sigma ticks under the axis and dashed hairlines over it
   [3, 4, 5].forEach(n => {
-    const a = eout(clamp(ch['t' + n] || 0)); if (a <= 0) return;
+    const a0 = eout(clamp(ch['t' + n] || 0)); if (a0 <= 0) return; const a = a0 * (1 - .7 * eout(clamp(ch['t' + (n + 1)] || 0)));
     for (const s of [-1, 1]) {
       const xx = _tX(MU + s * n * SIG);
       rule(c, xx, _tB + 30, xx, _tB + 40, { col: cob, lw: 2, p: a });
@@ -28,7 +28,7 @@ function draw(c, p, ch, x) {
   });
   // the bell's share beyond 3σ: dashed outlines on a lane over the dots
   const gh = clamp(ch.ghost || 0);
-  if (gh > 0) _GHOST.forEach((z, j) => { const a = clamp(gh * 7 - j); if (a <= 0) return; c.save(); c.globalAlpha *= a; c.strokeStyle = cob; c.lineWidth = 2; c.setLineDash([3, 3]); c.beginPath(); c.arc(_tX(MU + z * SIG), 560, 7, 0, Math.PI * 2); c.stroke(); c.restore(); });
+  if (gh > 0) _GHOST.forEach((z, j) => { const a = clamp(gh * 7 - j); if (a <= 0) return; c.save(); c.globalAlpha *= a; c.strokeStyle = cob; c.lineWidth = 1.6; c.beginPath(); c.arc(_tX(MU + z * SIG), 560, 8, 0, Math.PI * 2); c.stroke(); c.restore(); });
   // tail days as dots
   const dt = clamp(ch.dots || 0), cm = clamp(ch.crim || 0), n4 = eio(clamp(ch.n4 || 0)), n5 = eio(clamp(ch.n5 || 0));
   if (dt > 0) {
@@ -37,7 +37,7 @@ function draw(c, p, ch, x) {
       const q = _TD.at[i], f = eout(clamp(dt * 2 - (Math.abs(RET[i]) - 2.5) / 3)), y = lerp(_tB - 80, q.y, f), z = _TD.z(i);
       const rk = _TD.t3.indexOf(i), on = rk >= 0 ? clamp(cm * 20 - rk) : 0;
       let hot = on; if (z <= 4) hot *= 1 - n4; else if (z <= 5) hot *= 1 - n5;
-      dot(c, q.x, y, 6, { fill: mixc(P.stoneDark, cr, hot), shadow: false, a: clamp(f * 2) });
+      dot(c, q.x, y, 6, { fill: on >= 1 ? mixc(P.crimsonPale, cr, hot) : mixc(P.stoneDark, cr, on), shadow: false, a: clamp(f * 2) });
       const ring = z > 4 ? n4 * (z <= 5 ? 1 - n5 : 1) : 0;
       if (ring > 0) { c.save(); c.globalAlpha *= ring; c.strokeStyle = cr; c.lineWidth = 2; c.beginPath(); c.arc(q.x, y, 11, 0, Math.PI * 2); c.stroke(); c.restore(); }
     });
@@ -53,11 +53,14 @@ function draw(c, p, ch, x) {
   if (fr > 0 && qf) {
     const pu = 1 + .6 * Math.sin(Math.PI * clamp(ch.pulse || 0));
     c.save(); c.globalAlpha *= fr; c.strokeStyle = cr; c.lineWidth = 2.6; c.beginPath(); c.arc(qf.x, qf.y, 12 * pu, 0, Math.PI * 2); c.stroke(); c.restore();
-    rule(c, qf.x, qf.y - 14, qf.x, qf.y - 14 - (qf.y - 14 - 545) * fr, { col: cr, lw: 1.6 });
-    num(c, 'Fri 16 Oct 1987 · ' + sgn(RET[_FRI], 1), qf.x - 100, 470, { size: 34, col: cr, align: 'left', w: 600, a: fr });
-    caps(c, 'The last trading day', qf.x - 100, 508, { size: 19, col: ink, track: 2, w: 700, a: fr });
-    caps(c, 'before the crash', qf.x - 100, 534, { size: 19, col: ink, track: 2, w: 700, a: fr });
+    rule(c, qf.x, qf.y - 14, qf.x, qf.y - 14 - (qf.y - 14 - 548) * fr, { col: cr, lw: 1.6 });
+    const ls = eout(clamp(ch.last || 0)), dtx = eout(clamp(ch.date || 0));
+    caps(c, 'Last day of our data', qf.x + 14, 530, { size: 24, col: ink, track: 2.5, w: 700, a: fr * ls * (1 - dtx) });
+    num(c, 'Fri 16 Oct 1987 · ' + sgn(RET[_FRI], 1), qf.x + 14, 530, { size: 30, col: cr, align: 'left', w: 600, a: fr * dtx });
   }
+  // Monday: an empty dashed ring one slot past the Friday, no value
+  const mo = eout(clamp(ch.mon || 0));
+  if (mo > 0 && qf) { c.save(); c.globalAlpha *= mo; c.strokeStyle = ink; c.lineWidth = 2; c.setLineDash([5, 4]); c.beginPath(); c.arc(qf.x + 34, _tB - 9, 12, 0, Math.PI * 2); c.stroke(); c.restore(); caps(c, 'Mon 19 Oct', qf.x + 34, _tB - 40, { size: 18, col: ink, align: 'center', track: 2, w: 700, a: mo }); }
   // the middle above the bell (crimson) and the shoulders below it (cobalt)
   const md = eout(clamp(ch.mid || 0)), sh = eout(clamp(ch.shoulder || 0));
   for (let b = 0; b < BINS; b++) {
@@ -77,17 +80,17 @@ function draw(c, p, ch, x) {
   }
   const fn = eout(clamp(ch.fatName || 0));
   if (fn > 0) { serif(c, 'Fat tails', 800, 150, { size: 64, col: ink, align: 'center', w: 700, a: fn }); caps(c, 'More days at the edges than the bell allows', 800, 194, { size: 17, col: cr, align: 'center', track: 2.5, w: 700, a: fn }); }
-  // the readout: the bell against the market
+  // the readout: big numerals at the top right, the bell over the market
   const ro = ch.ro || 0, idx = Math.round(ro), ra = clamp(1 - Math.abs(ro - idx) * 2);
-  if (idx >= 1 && idx <= 4 && ra > 0) {
-    const r = _RO[idx], Y = p.top || 160, mk = clamp(ch.mk || 0), lx = 590, rx = 1010;
-    num(c, r[0].toUpperCase().replace('Σ', 'σ'), 800, Y, { size: 24, col: ink, align: 'center', w: 600, a: ra });
-    rule(c, 800, Y + 24, 800, Y + 100, { col: P.faint, lw: 1.2, p: ra });
-    caps(c, 'The bell', lx, Y + 40, { size: 15, col: cob, align: 'center', track: 2.5, w: 700, a: ra });
-    num(c, r[1], lx, Y + 82, { size: 40, col: cob, align: 'center', w: 500, a: ra });
-    caps(c, 'The market', rx, Y + 40, { size: 15, col: cr, align: 'center', track: 2.5, w: 700, a: ra * mk });
-    const mv = idx === 1 && clamp(ch.crim || 0) < 1 ? Math.floor(clamp(ch.crim || 0) * 20) + ' days' : r[2];
-    num(c, mv, rx, Y + 82, { size: 40, col: cr, align: 'center', w: 600, a: ra * mk });
+  if (idx >= 1 && idx <= 3 && ra > 0) {
+    const R = [null, ['Beyond 3σ', '~7', 'expected in these ten years', '20'], ['Beyond 4σ', '0', '1 in 63 years', '8'], ['Beyond 5σ', '0', '1 in 7,000 years', '3']][idx], xr = p.rx || 1400, mk = clamp(ch.mk || 0);
+    num(c, R[0].toUpperCase().replace('Σ', 'σ'), xr, 128, { size: 26, col: ink, align: 'center', w: 600, a: ra });
+    caps(c, 'The bell', xr, 172, { size: 18, col: cob, align: 'center', track: 3, w: 700, a: ra });
+    num(c, R[1], xr, 228, { size: 84, col: cob, align: 'center', w: 600, a: ra });
+    caps(c, R[2], xr, 282, { size: 15, col: cob, align: 'center', track: 2, w: 700, a: ra });
+    caps(c, 'The market had', xr, 330, { size: 18, col: cr, align: 'center', track: 3, w: 700, a: ra * mk });
+    const mv = idx === 1 && clamp(ch.crim || 0) < 1 ? String(Math.floor(clamp(ch.crim || 0) * 20)) : R[3];
+    num(c, mk > 0 ? mv : '?', xr, 392, { size: 96, col: cr, align: 'center', w: 600, a: ra * Math.max(mk, clamp(ch.ask || 0)) });
   }
   c.restore();
 }

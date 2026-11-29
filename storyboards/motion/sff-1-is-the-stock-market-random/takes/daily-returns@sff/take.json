@@ -1,30 +1,37 @@
 {
  "$name": "daily-returns@sff",
  "scene": "daily-returns",
- "length": 59.758,
+ "length": 48.308,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the alabaster ground at the frame's centre, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{},"id":"path","type":"pricepath","about":"The Dow's real daily closes, 17 Oct 1977 – 16 Oct 1987, drawn left to right with a date, price and day counter at its tip; a price axis DOW JONES INDEX at the left; a small ring travels it on \"climbing and dipping\".","means":"ten years of prices","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"day":18,"level":800,"label":"+20 pts = 2.5% of 800","to":[-361.02848101265823,340.8054545454545]},"id":"loupe77","type":"loupe","about":"A close-up of the line round 10 Nov 1977 (832.55), drawn in percent: the 20-point bracket stands tall. +20 PTS = 2.5% OF 800.","means":"20 points near 800","at":{"x":540,"y":360,"a":1,"rot":0,"sc":1}},
-  {"params":{"day":2317,"level":2000,"label":"+20 pts = 1.0% of 2,000","to":[224.83386075949375,169.8865454545454]},"id":"loupe87","type":"loupe","about":"A close-up of the line round 16 Dec 1986 (1,936.16), drawn in percent: the same 20-point bracket is 2.5 times shorter. +20 PTS = 1.0% OF 2,000.","means":"20 points near 2,000","at":{"x":1100,"y":250,"a":1,"rot":0,"sc":1}},
-  {"params":{},"id":"work","type":"stepslip","about":"The worked slip: BY WHAT PERCENT DID THE PRICE CHANGE?, a made-up example 1,000 → 1,010 → 1,005, two steps lifting off as return tiles +1.0% and −0.5%, DAILY RETURN over them.","means":"a return is a percent change","at":{"x":800,"y":470,"a":1,"rot":0,"sc":1}},
-  {"params":{"base":450},"id":"strip","type":"strip","about":"Every day's return as a tick up or down from a zero line (20 px per 1%), ±1% hairlines; the two largest days ringed; four days as dated tiles under it.","means":"2,528 numbers, one a day","at":{"x":0,"y":450,"a":1,"rot":0,"sc":1}},
-  {"params":{"text":"2,528 returns · one a day","align":"right","tone":"stone","size":16},"id":"count","type":"note","about":"2,528 RETURNS · ONE A DAY over the band's right end.","means":"how many numbers","at":{"x":1430,"y":335,"a":1,"rot":0,"sc":1}}
+  {"params":{"r":100},"id":"sphere","type":"sphere","about":"SC 01's sphere, fading away.","at":{"x":1190,"y":705,"a":1,"rot":0,"sc":1}},
+  {"params":{"lines":["Is the Stock","Market Random?"]},"id":"title","type":"titlecard","about":"SC 01's title, fading away.","at":{"x":150,"y":300,"a":1,"rot":0,"sc":1}},
+  {"params":{"seed1":1,"seed2":5},"id":"chart","type":"coinchart","about":"A coin's stock chart (from $50, ±½ a flip), centred: the chartist's pencil trend line and circled breakout, his deep-ink BUY stamp.","means":"even a professional was fooled","at":{"x":120,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"It was a coin","align":"center","tone":"ink","size":44},"id":"coin","type":"note","about":"IT WAS A COIN, one line under the chart.","at":{"x":780,"y":778,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"path","type":"pricepath","about":"The Dow's real daily closes, 17 Oct 1977 – 16 Oct 1987, drawn left to right with a date and day counter at its tip; a price axis at the left.","means":"ten years of prices","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"day":18,"level":800,"label":"+20 pts at 800","to":[-321.02848101265823,390.8054545454545]},"id":"loupe77","type":"loupe","about":"A close-up of the line round 10 Nov 1977 (832.55), drawn in percent: +20 PTS = 2.5% OF 800.","means":"20 points near 800","at":{"x":500,"y":310,"a":1,"rot":0,"sc":1}},
+  {"params":{"day":2317,"level":2000,"label":"+20 pts at 2,000","to":[74.83386075949375,-170.1134545454546]},"id":"loupe87","type":"loupe","about":"A close-up of the line round 16 Dec 1986 (1,936.16), drawn in percent: +20 PTS = 1.0% OF 2,000.","means":"20 points near 2,000","at":{"x":1250,"y":590,"a":1,"rot":0,"sc":1}},
+  {"params":{"value":"2.5%","align":"center","tone":"ink","size":1,"vsize":64},"id":"pct77","type":"note","about":"2.5% large under the left loupe.","at":{"x":500,"y":492,"a":1,"rot":0,"sc":1}},
+  {"params":{"value":"1.0%","align":"center","tone":"ink","size":1,"vsize":64},"id":"pct87","type":"note","about":"1.0% large under the right loupe.","at":{"x":1250,"y":782,"a":1,"rot":0,"sc":1}},
+  {"params":{"single":true},"id":"work","type":"stepslip","about":"BY WHAT PERCENT DID THE PRICE CHANGE?, a made-up example 1,000 → 1,010, the step lifting off as the return tile +1.0%, DAILY RETURN.","means":"a return is a percent change","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1.15}},
+  {"params":{"base":450,"px":36,"lw":1.2,"tileDy":250,"labelDy":205},"id":"strip","type":"strip","about":"Every day's return as a tick up or down from a zero line (36 px per 1%), ±1% hairlines; four days as dated tiles under it.","means":"2,528 numbers, one a day","at":{"x":0,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"2,528 returns · one a day","align":"left","tone":"stone","size":17},"id":"count","type":"note","about":"2,528 RETURNS · ONE A DAY at the band's left end.","at":{"x":170,"y":262,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"17 Oct 1977","align":"left","tone":"muted","size":16},"id":"d77","type":"note","about":"17 OCT 1977 under the band's left end.","at":{"x":170,"y":648,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"16 Oct 1987","align":"right","tone":"muted","size":16},"id":"d87","type":"note","about":"16 OCT 1987 under the band's right end.","at":{"x":1430,"y":648,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.08,12.073],"ids":["path"],"why":"ten years of the Dow, about 2,500 days"},
-  {"at":[12.073,17.247],"ids":["path"],"why":"one line of prices, climbing and dipping"},
-  {"at":[17.247,27.4],"ids":["loupe77","loupe87"],"why":"the same 20 points: 2.5% against 1.0%"},
-  {"at":[27.4,32.431],"ids":["work"],"why":"by what percentage"},
-  {"at":[32.431,46.115],"ids":["work"],"why":"+1%, then −0.5%: the day's return"},
-  {"at":[46.115,54.722],"ids":["strip"],"why":"the line becomes 2,528 numbers: most tiny, a few not"},
-  {"at":[54.722,59.758],"ids":["strip"],"why":"read in order: noise; four days taken out"}
+  {"at":[0.1,10.108],"ids":["chart"],"why":"a professional chart reader wanted to buy a coin"},
+  {"at":[10.108,15.398],"ids":["path"],"why":"ten years of the Dow's prices"},
+  {"at":[15.398,26.21],"ids":["loupe77","loupe87"],"why":"the same 20 points: 2.5% at 800, 1.0% at 2,000"},
+  {"at":[26.21,33.441],"ids":["work"],"why":"1,000 → 1,010: +1%, the day's return"},
+  {"at":[33.441,43.777],"ids":["strip"],"why":"ten years of the Dow become 2,528 numbers"},
+  {"at":[43.777,48.308],"ids":["strip"],"why":"read in order they are noise: four days step out"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795926633095,
-  "notes": "SC 02 staged by hand from plans/02-daily-returns.md v2 (scripts/sff1/takes/02-daily-returns.mjs)."
+  "at": 1795944923683,
+  "notes": "v3 SC 02 staged by hand from v3/plans/02-daily-returns.md with its plan review folded (scripts/sff1/takes/v3-02-daily-returns.mjs)."
  }
 }

@@ -1,12 +1,121 @@
-{"about": "IS THE STOCK MARKET RANDOM? over two panels side by side (x 140–760 and 840–1460): 100 days of a coin's price (20 FLIPS A DAY, ±0.2% a flip) and 100 calm days of the Dow, alike; named COIN and MARKET; ≈ between them; then each pulled back to ten years of daily returns as a dense band: the coin's worst day ringed (about −3%), the market's last day 19 OCT 1987 · −22.6% as a long crimson tick. Drawn in frame px (place it at 0, 0).", "size": [1600, 900], "params": {}, "channels": {
- "q": {"kind": "progress", "default": 0, "about": "the question"},
- "in": {"kind": "progress", "default": 0, "about": "the panels"},
- "draw": {"kind": "progress", "default": 0, "about": "the 100-day price lines draw"},
- "names": {"kind": "progress", "default": 0, "about": "COIN and MARKET"},
- "pass": {"kind": "progress", "default": 0, "about": "≈ between them"},
- "pull": {"kind": "progress", "default": 0, "about": "each pulled back to ten years of daily returns"},
- "worst": {"kind": "progress", "default": 0, "about": "the coin's worst day"},
- "crash": {"kind": "progress", "default": 0, "about": "the market's 19 Oct 1987"},
- "pulse": {"kind": "progress", "default": 0, "about": "the crash's ring pulses once"},
- "out": {"kind": "progress", "default": 0, "about": "everything leaves"}
-}}
+{
+ "about": "IS THE STOCK MARKET RANDOM? over two panels side by side (x 140–760 and 840–1460): 100 days of a coin's price (20 FLIPS A DAY, ±0.2% a flip) and 100 calm days of the Dow, alike; named COIN and MARKET; ≈ between them; then each pulled back to ten years of daily returns as a dense band: the coin's worst day ringed (about −3%), the market's last day 19 OCT 1987 · −22.6% as a long crimson tick. Drawn in frame px (place it at 0, 0).",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {
+  "blind": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: no names or subtitles until the names channel (the guessing game)"
+  },
+  "base": {
+   "kind": "number",
+   "default": 600,
+   "about": "the 100-day charts' baseline (frame y)"
+  },
+  "amp": {
+   "kind": "number",
+   "default": 130,
+   "about": "half the 100-day lines' height (px)"
+  },
+  "lag": {
+   "kind": "number",
+   "default": 0,
+   "about": "how far the market's line lags the coin's while drawing (0–0.2)"
+  },
+  "subR": {
+   "kind": "text",
+   "default": "The Dow, 100 ordinary days",
+   "about": "the market's subtitle"
+  },
+  "subLate": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: the coin's subtitle waits for the sub channel"
+  }
+ },
+ "channels": {
+  "q": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the question"
+  },
+  "in": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the panels"
+  },
+  "draw": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the 100-day price lines draw"
+  },
+  "names": {
+   "kind": "progress",
+   "default": 0,
+   "about": "COIN and MARKET"
+  },
+  "pass": {
+   "kind": "progress",
+   "default": 0,
+   "about": "≈ between them"
+  },
+  "pull": {
+   "kind": "progress",
+   "default": 0,
+   "about": "each pulled back to ten years of daily returns"
+  },
+  "worst": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the coin's worst day"
+  },
+  "crash": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the market's 19 Oct 1987"
+  },
+  "pulse": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the crash's ring pulses once"
+  },
+  "out": {
+   "kind": "progress",
+   "default": 0,
+   "about": "everything leaves"
+  },
+  "ask": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a large pale question mark over each chart, until the names come"
+  },
+  "tint": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the coin's line and name turn cobalt (the model's colour)"
+  },
+  "dimL": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the coin's panel steps back"
+  },
+  "dimR": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the market's panel steps back"
+  },
+  "ghost": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the coin's line ghosted in cobalt over the market's chart"
+  },
+  "sub": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the coin's subtitle 20 FLIPS A DAY, when subLate"
+  }
+ }
+}

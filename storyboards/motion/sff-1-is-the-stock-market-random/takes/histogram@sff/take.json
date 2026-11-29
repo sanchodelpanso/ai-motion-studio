@@ -1,37 +1,33 @@
 {
  "$name": "histogram@sff",
  "scene": "histogram",
- "length": 80.5,
+ "length": 50.269,
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the ruler of returns; pushes in on the first four days and the pile of two, back out for the rain, and in a little on both tails.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"handY":360,"stripY":180,"countAt":[1430,92]},"id":"hist","type":"histogram","about":"The Dow's daily returns falling into half-percent bins on a ruler from −5.5% to +5.5% and piling into a histogram; TRADING DAYS counted up the side; the middle, sides and tails counted; the cobalt average line μ; HOW WIDE? above the pile.","means":"the episode's main picture","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"base":450},"id":"strip","type":"strip","about":"The band of 2,528 returns from SC 02, stepped back to a quarter at the top; its four dated tiles wait under it and fall first; it empties left to right as the days rain into the bins.","means":"the returns in order","at":{"x":0,"y":300,"a":1,"rot":0,"sc":1}},
-  {"params":{"text":"2,528 returns · one a day","align":"right","tone":"stone","size":16},"id":"count","type":"note","about":"2,528 RETURNS · ONE A DAY, carried from SC 02, leaving.","at":{"x":1430,"y":185,"a":1,"rot":0,"sc":1}},
-  {"params":{"serif":"Histogram","align":"center","vsize":46,"size":1},"id":"name","type":"note","about":"Histogram, in the editorial serif, just above the crest.","means":"the picture's name","at":{"x":800,"y":172,"a":1,"rot":0,"sc":1}},
-  {"params":{"title":"Where is the middle?","w":410,"rows":[["Sum of 2,528 returns","+111.5%"],["Divide by the days","÷ 2,528"],["The average day, μ","+0.04%","rule big cobalt serif"],["Repeated: 0.04% × 250 trading days","",""],["A year","≈ +10%","big cobalt serif"]],"grow":true},"id":"ledger","type":"ledger","about":"The average worked: SUM OF 2,528 RETURNS +111.5%, DIVIDE BY THE DAYS ÷ 2,528, AVERAGE DAY μ +0.04%, then 0.04% × 250 DAYS ≈ +10% A YEAR.","means":"the average","at":{"x":460,"y":450,"a":1,"rot":0,"sc":1}},
-  {"params":{"to":[-285.3695,84]},"id":"mag","type":"muloupe","about":"The average magnified ×1,000 above the pile: 0% and the cobalt μ 100 px apart, a cobalt arrow between them, +0.04%.","means":"the small lean to the right","at":{"x":1090,"y":180,"a":1,"rot":0,"sc":1}}
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the ruler of returns; in on the first days falling, back out for the guess and the rain.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"handY":430,"stripY":180,"countAt":[1430,92]},"id":"hist","type":"histogram","about":"The Dow's daily returns falling into half-percent bins on a ruler from −5.5% to +5.5% and piling into a histogram; TRADING DAYS up the side; the middle, sides and edges counted; the cobalt average line μ.","means":"the episode's main picture","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"base":450,"px":36,"lw":1.2,"tileDy":250,"labelDy":205},"id":"strip","type":"strip","about":"The band of 2,528 returns from SC 02, stepped back at the top; its four dated tiles fall first; it empties as the days rain into the bins.","means":"the returns in order","at":{"x":0,"y":300,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"2,528 returns · one a day","align":"left","tone":"stone","size":17},"id":"count","type":"note","about":"2,528 RETURNS · ONE A DAY, carried from SC 02, leaving.","at":{"x":170,"y":112,"a":1,"rot":0,"sc":1}},
+  {"params":{"serif":"?","align":"center","vsize":130,"size":1,"tone":"muted"},"id":"ask","type":"note","about":"A large pale question mark over the empty middle while the viewer guesses the shape.","means":"what shape?","at":{"x":800,"y":490,"a":1,"rot":0,"sc":1}},
+  {"params":{"serif":"Histogram","align":"center","vsize":56,"size":1},"id":"name","type":"note","about":"Histogram, in the editorial serif, above the crest.","means":"the picture's name","at":{"x":800,"y":118,"a":1,"rot":0,"sc":1}},
+  {"params":{"to":[-395.3695,144]},"id":"mag","type":"muloupe","about":"The average magnified ×1,000 above the pile: 0% and the cobalt μ apart, an arrow between them, +0.04%.","means":"just right of zero","at":{"x":1200,"y":120,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"The Dow · 1977 → 1987","value":"820 → 2,247","align":"center","tone":"cobalt","size":18,"vsize":56},"id":"grew","type":"note","about":"THE DOW, 17 OCT 1977 → 16 OCT 1987 and 820 → 2,247 beside the pile.","means":"nearly tripled","at":{"x":1200,"y":232,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Almost nothing","align":"center","tone":"ink","size":20,"to":[-20,104]},"id":"little","type":"note","about":"ALMOST NOTHING over the left edge, a leader down to its empty bins.","at":{"x":330,"y":650,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Almost nothing","align":"center","tone":"ink","size":20,"to":[20,104]},"id":"little2","type":"note","about":"ALMOST NOTHING over the right edge, a leader down to its empty bins.","at":{"x":1270,"y":650,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.1,6.139],"ids":["hist"],"why":"a ruler of returns"},
-  {"at":[6.139,8.89],"ids":["hist"],"why":"half-percent bins"},
-  {"at":[8.89,18.587],"ids":["hist","strip"],"why":"one day drops into its bin"},
-  {"at":[18.587,23.725],"ids":["hist"],"why":"the height of a pile is its days"},
-  {"at":[23.725,29.017],"ids":["hist"],"why":"all ten years fall"},
-  {"at":[29.017,35.317],"ids":["hist"],"why":"a shape appears"},
-  {"at":[35.317,40.035],"ids":["hist"],"why":"a tall crowd in the middle: 1,942 days"},
-  {"at":[40.035,44.115],"ids":["hist"],"why":"thinner on both sides: 96 days beyond ±2%"},
-  {"at":[44.115,49.279],"ids":["hist"],"why":"the edges: 16 days beyond ±3%"},
-  {"at":[49.279,53.4],"ids":["hist","name"],"why":"a histogram"},
-  {"at":[53.4,55.39],"ids":["hist"],"why":"where is its middle?"},
-  {"at":[55.39,64.669],"ids":["ledger","hist"],"why":"the average day: +0.04%"},
-  {"at":[64.669,75.479],"ids":["mag","ledger"],"why":"a small lean to the right, about 10% a year"},
-  {"at":[75.479,80.5],"ids":["hist"],"why":"how wide is the pile?"}
+  {"at":[0.1,8.754],"ids":["hist"],"why":"a ruler of returns in half-percent bins"},
+  {"at":[8.754,17.718],"ids":["hist","strip"],"why":"one day drops into its bin; then the next"},
+  {"at":[17.718,24.519],"ids":["ask","hist"],"why":"what shape will they make?"},
+  {"at":[24.519,28.49],"ids":["hist"],"why":"all 2,528 days fall"},
+  {"at":[28.49,37.212],"ids":["hist"],"why":"a tall middle, thinning sides, almost nothing at the edges"},
+  {"at":[37.212,47.722],"ids":["hist","mag","grew"],"why":"a histogram; the average day +0.04%; 820 → 2,247"},
+  {"at":[47.722,50.269],"ids":["hist"],"why":"now the same picture for the coin"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795929337733,
-  "notes": "SC 03 staged by hand from plans/03-histogram.md v2 (scripts/sff1/takes/03-histogram.mjs)."
+  "at": 1795945282751,
+  "notes": "v3 SC 03 staged by hand from v3/plans/03-histogram.md (scripts/sff1/takes/v3-03-histogram.mjs)."
  }
 }

@@ -8,8 +8,9 @@
   "split": {"kind":"progress","default":0,"about":"the pushes sort into buyers (right) and sellers (left), labelled"},
   "fold": {"kind":"progress","default":0,"about":"they add up into one short arrow and drop one block"},
   "label": {"kind":"progress","default":0,"about":"THOUSANDS OF SMALL PUSHES = ONE DAY"},
-  "out": {"kind":"progress","default":0,"about":"fades away"}
+  "out": {"kind":"progress","default":0,"about":"fades away"},
+  "ring": {"kind":"progress","default":0,"about":"each push ringed on its own, one after another (independent)"}
  },
  "code": {"file":"parts/pushes/pushes.js"},
- "made": {"by":"hand","at":1795927645058}
+ "made": {"by":"hand","at":1795945131179}
 }

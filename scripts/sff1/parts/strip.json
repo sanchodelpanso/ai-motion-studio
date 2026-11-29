@@ -9,6 +9,26 @@
    "kind": "number",
    "default": 450,
    "about": "the frame y its ticks rise from as it comes in (the node's starting y)"
+  },
+  "px": {
+   "kind": "number",
+   "default": 20,
+   "about": "px per 1% of return"
+  },
+  "lw": {
+   "kind": "number",
+   "default": 1,
+   "about": "tick width (px)"
+  },
+  "tileDy": {
+   "kind": "number",
+   "default": 180,
+   "about": "how far under the band the four tiles sit"
+  },
+  "labelDy": {
+   "kind": "number",
+   "default": 0,
+   "about": "when set, THESE FOUR DAYS sits this far above the band, at its left end"
   }
  },
  "channels": {

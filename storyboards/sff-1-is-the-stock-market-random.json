@@ -6,7 +6,7 @@
   "kicker": "about 11 min · daily returns, the bell curve, and the day that broke it",
   "lede": "Daily returns from the Dow's 1977–1987 decade fall one by one into bins and pile into a histogram. Its width is volatility; a cobalt bell curve fits the ordinary days and turns that width into a ruler. Then Monday, 19 October 1987 lands more than 20 sigma off it: markets are random, but not the bell curve's kind of random.",
   "source": "Revised on 2026-11-29 after plan review and art-direction update to Sunlit Alabaster & Cobalt Sphere (docs/statistics-for-finance/series-plan.md & docs/statistics-for-finance/ep1-plan.md). Same nine scenes, with the Rolling Sphere signature sting at the end of SC 01 and the real 1977–1987 Dow pre-crash window. Review fixes the same day: counts locked from the Dow's daily closes (docs/statistics-for-finance/data/), scene 1 follows the day's real path, scene times set at the narrator's pace. Nothing drawn or voiced yet.",
-  "duration": 634.553,
+  "duration": 489.719,
   "legend": [
     {
       "color": "#1E4D8C",
@@ -216,130 +216,108 @@
   },
   "scenes": [
     {
-      "id": "hook-1987",
-      "title": "The day that should never have happened + Signature Sting",
-      "short": "19 Oct 1987",
+      "id": "guess",
+      "title": "Which one is the market?",
+      "short": "Guess the market",
       "start": 0,
-      "end": 47.902,
+      "end": 30.739,
       "category": "hook",
       "chapter": "hook",
-      "hero": true,
       "camera": {
-        "shot": "Sunlit alabaster ground: crimson intraday plunge 9:30 AM to 4:00 PM, slips at right; pulls back on the hook's last line for the Rolling Sphere signature sting (about 6 s)",
-        "angle": "Flat straight-on for chart; slight studio elevation on sunlit alabaster floor for the signature sting",
-        "move": "Holds on chart, then pulls back smoothly into the signature sting",
-        "transition": "Opens cold on sunlit alabaster; ends on the signature title card, clearing smoothly into SC 02"
+        "shot": "Straight on the sunlit alabaster ground (obsidian only for \"the model breaks\").",
+        "angle": "Flat, straight on",
+        "move": "Creeps in slowly; holds where the picture explains.",
+        "transition": "Opens on the two charts."
       },
       "narration": [
         {
           "id": "p0101",
-          "say": "Monday, the 19th of October, nineteen eighty-seven. In New York the stock market opens, and prices begin to fall."
+          "say": "One of these charts is a hundred days of the real stock market. The other is a coin: heads, the price ticks up, tails, it ticks down."
         },
         {
           "id": "p0102",
-          "say": "Late in the morning they steady, and even climb a little. It does not last. In the final hour and a half, the fall becomes a collapse."
+          "say": "Which one is the market? Pick one."
         },
         {
           "id": "p0103",
-          "say": "At four o'clock the closing bell rings. The Dow Jones index has lost 22.6% of its value. In a single day."
+          "pause": "The lines finish.",
+          "seconds": 1.5
         },
         {
           "id": "p0104",
-          "say": "Nearly forty years later, it is still the worst day in the index's history. Nothing else comes close."
+          "say": "It's the one on the right."
         },
         {
           "id": "p0105",
-          "say": "And finance's standard model of market risk says that even if the market had been open every day since the Big Bang, you should never have seen it once."
+          "say": "So maybe the market really is just a coin. That's an idea we can test, because a coin makes clear predictions: how often each size of day should happen."
         },
         {
           "id": "p0106",
-          "say": "It happened anyway. On a Monday."
+          "say": "And there's one day we'll check it against: a Monday when the market lost nearly a quarter of its value."
         },
         {
           "id": "p0107",
-          "say": "So what is the model missing? And is the stock market random?"
-        },
-        {
-          "id": "p0108",
-          "pause": "The signature title card holds: sphere at rest on the right, serif question + STATISTICS FOR FINANCE on the left.",
-          "seconds": 2
+          "pause": "The sphere sting, short: `IS THE STOCK MARKET RANDOM?`",
+          "seconds": 2.5
         }
       ],
-      "purpose": "Open cold on Black Monday with zero jargon, establish the Big Bang puzzle without spoiling SC 07's 89-digit ruler, and ask the episode's question over the Rolling Sphere signature sting.",
+      "purpose": "Hook: the viewer picks which of two 100-day charts is the Dow and which a coin; the coin idea is testable; one Monday will test it. Title by about 30 s.",
       "visuals": [
-        "On \"Monday\": tag 19 OCT 1987 appears top right on sunlit alabaster; thin cobalt band A NORMAL DAY ±1% along 0% (the percent axis runs from +2% down to −25%); crimson dot steps down out of it.",
-        "On \"steady\": the sourced intraday crimson line falls from the open, lifts a little late in the morning, slides again after 1 PM and steepens through the last hour and a half to 4:00 PM, with crimson 45° hatching under zero and a live readout.",
-        "On \"closing bell\": line stops at 4:00 PM with a crimson ring; hairline ledger slip gives 2,246.74 → 1,738.74, −508 POINTS.",
-        "On \"worst day\": second hairline slip ranks the three worst days as horizontal bars to scale: −22.6%, −12.9%, −12.8%.",
-        "On \"Big Bang\": slips slide off; clean hairline callout links the normal band down to −22.6%: EXPECTED ONCE IN: LONGER THAN THE UNIVERSE.",
-        "On \"happened anyway\": ringed point pulses once; callout and axes fade, leaving only the plunging line.",
-        "On \"model missing\" (signature sting, about 4 s of motion): camera pulls back across the sunlit alabaster floor; the line flattens and turns cobalt as it sweeps up on the right into the rising S-curve; the matte cobalt 3D ceramic sphere rolls in along the floor in front of the curve and stops against a hairline tick on the right with a quiet ceramic clack on \"random\", as Is the Stock Market Random? + STATISTICS FOR FINANCE resolve on the left.",
-        "On pause (2.0 s): the title card holds, then clears."
+        "On \"One of these charts…\": Two unlabelled 100-day price lines drawing side by side.",
+        "On \"Which one is the…\": A `?` over each chart.",
+        "On \"It's the one on…\": Labels flip in: `COIN · 20 FLIPS A DAY` / `MARKET · THE DOW`.",
+        "On \"So maybe the market…\": The coin chart's days drop into a row of size bins, each with its odds.",
+        "On \"And there's one day…\": A crimson card: `MONDAY 19 OCT 1987 · −22.6% IN ONE DAY`."
       ],
       "motion": [],
-      "onScreen": [
-        "19 OCT 1987",
-        "A NORMAL DAY ±1%",
-        "−22.6%",
-        "2,246.74 → 1,738.74 · −508 POINTS",
-        "1987 −22.6% · 2020 −12.9% · 1929 −12.8%",
-        "EXPECTED ONCE IN: LONGER THAN THE UNIVERSE",
-        "Is the Stock Market Random?",
-        "STATISTICS FOR FINANCE"
-      ],
+      "onScreen": [],
       "keep": [
+        "The coin is 20 flips a day of ±0.2% (sigma 0.89%), the same coin as scenes 4 and 10",
+        "The market chart is a real 100-day Dow stretch of ordinary sigma, unlabelled until the answer",
         "−22.6%, from 2,246.74 to 1,738.74",
-        "Three worst days drawn as horizontal bars to scale",
-        "No premature histogram, bell curve, μ, σ, or 89-digit table in the cold open",
-        "The sphere rolls on the floor in front of the curve, never on or across it; the question is spoken over the roll, not before it",
-        "Intraday path sourced from the Brady Commission Report's chart: a late-morning rebound, then the steep last hour and a half; no bounce at the close unless the chart shows one"
+        "The sphere rolls on the floor in front of the title, never on or across it"
       ],
-      "composition": "Plunging line on left two-thirds, clean hairline slips on right third; then wide sunlit alabaster floor for the signature sting (serif title left, rising cobalt curve + matte sphere right).",
-      "link": "Signature sting clears cleanly into SC 02 on sunlit alabaster.",
-      "thumb": 0.92,
+      "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
+      "link": "Hands its end state to daily-returns.",
+      "thumb": 0.45,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0101\",\"say\":\"Monday, the 19th of October, nineteen eighty-seven. In New York the stock market opens, and prices begin to fall.\"},{\"id\":\"p0102\",\"say\":\"Late in the morning they steady, and even climb a little. It does not last. In the final hour and a half, the fall becomes a collapse.\"},{\"id\":\"p0103\",\"say\":\"At four o'clock the closing bell rings. The Dow Jones index has lost 22.6% of its value. In a single day.\"},{\"id\":\"p0104\",\"say\":\"Nearly forty years later, it is still the worst day in the index's history. Nothing else comes close.\"},{\"id\":\"p0105\",\"say\":\"And finance's standard model of market risk says that even if the market had been open every day since the Big Bang, you should never have seen it once.\"},{\"id\":\"p0106\",\"say\":\"It happened anyway. On a Monday.\"},{\"id\":\"p0107\",\"say\":\"So what is the model missing? And is the stock market random?\"},{\"id\":\"p0108\",\"pause\":\"The signature title card holds: sphere at rest on the right, serif question + STATISTICS FOR FINANCE on the left.\",\"seconds\":2}]",
-        "duration": 47.902,
+        "signature": "[{\"id\":\"p0101\",\"say\":\"One of these charts is a hundred days of the real stock market. The other is a coin: heads, the price ticks up, tails, it ticks down.\"},{\"id\":\"p0102\",\"say\":\"Which one is the market? Pick one.\"},{\"id\":\"p0103\",\"pause\":\"The lines finish.\",\"seconds\":1.5},{\"id\":\"p0104\",\"say\":\"It's the one on the right.\"},{\"id\":\"p0105\",\"say\":\"So maybe the market really is just a coin. That's an idea we can test, because a coin makes clear predictions: how often each size of day should happen.\"},{\"id\":\"p0106\",\"say\":\"And there's one day we'll check it against: a Monday when the market lost nearly a quarter of its value.\"},{\"id\":\"p0107\",\"pause\":\"The sphere sting, short: `IS THE STOCK MARKET RANDOM?`\",\"seconds\":2.5}]",
+        "duration": 30.739,
         "parts": [
           {
             "id": "p0101",
             "start": 0,
-            "end": 8.498
+            "end": 8.923
           },
           {
             "id": "p0102",
-            "start": 8.678,
-            "end": 16.582
+            "start": 9.103,
+            "end": 10.974
           },
           {
             "id": "p0103",
-            "start": 16.762,
-            "end": 24.745
+            "start": 10.974,
+            "end": 12.474
           },
           {
             "id": "p0104",
-            "start": 24.925,
-            "end": 31.083
+            "start": 12.474,
+            "end": 13.819
           },
           {
             "id": "p0105",
-            "start": 31.263,
-            "end": 39.588
+            "start": 13.999,
+            "end": 22.652
           },
           {
             "id": "p0106",
-            "start": 39.768,
-            "end": 42.165
+            "start": 22.832,
+            "end": 28.239
           },
           {
             "id": "p0107",
-            "start": 42.345,
-            "end": 45.902
-          },
-          {
-            "id": "p0108",
-            "start": 45.902,
-            "end": 47.902
+            "start": 28.239,
+            "end": 30.739
           }
         ]
       },
@@ -349,135 +327,95 @@
       "id": "daily-returns",
       "title": "One day, one number",
       "short": "Daily returns",
-      "start": 47.902,
-      "end": 107.66,
+      "start": 30.739,
+      "end": 79.047,
       "category": "mechanism",
       "chapter": "mechanism",
       "camera": {
-        "shot": "Full sunlit alabaster ground: 1977–1987 Dow price path; two magnified loupes; a working slip for the three-day step",
+        "shot": "Straight on the sunlit alabaster ground (obsidian only for \"the model breaks\").",
         "angle": "Flat, straight on",
-        "move": "Holds; the path dims behind the working slip and returns",
-        "transition": "Starts on clean sunlit alabaster"
+        "move": "Creeps in slowly; holds where the picture explains.",
+        "transition": "Carries the previous scene's end state; no hard cut."
       },
       "narration": [
         {
           "id": "p0201",
-          "say": "Leave Monday's crash for a moment. Step back ten years instead — the ten years of the Dow leading right up to the Friday before: October 16th, nineteen eighty-seven. About 2,500 trading days."
+          "say": "If you got it wrong, you're in good company. The economist Burton Malkiel tells of showing a coin-flip chart to a professional chart reader, who wanted to buy the stock at once."
         },
         {
           "id": "p0202",
-          "say": "This is how a market is usually drawn. One line of prices, climbing and dipping."
+          "say": "To test the coin idea, we need to compare like with like, and prices can't do that."
         },
         {
           "id": "p0203",
-          "say": "But prices hide what we care about. A move of 20 points is a big day when the index stands at 800, and a small one when it stands at 2,000."
+          "say": "Twenty points: is that a big day? When the index stands at 800, yes. At 2,000, barely. So ask something else: by what percent did it move?"
         },
         {
           "id": "p0204",
-          "say": "So we ask every day the same question: by what percentage did the price change?"
+          "say": "From 1,000 to 1,010 is plus 1%. That's the day's return. One day, one number."
         },
         {
           "id": "p0205",
-          "say": "Say a price moves from 1,000 up to 1,010: plus 1%."
+          "say": "Do that for ten years of the Dow, from October nineteen seventy-seven to the Friday before that Monday, and the chart becomes 2,528 numbers."
         },
         {
           "id": "p0206",
-          "say": "The next day, down to 1,005: minus half a percent."
-        },
-        {
-          "id": "p0207",
-          "say": "That number is called the day's return. One day, one number."
-        },
-        {
-          "id": "p0208",
-          "say": "Do it for all ten years, and the line of prices becomes 2,500 small numbers. Most of them tiny. A few of them not."
-        },
-        {
-          "id": "p0209",
-          "say": "Read in order, they look like noise. So we are going to stop reading them in order."
+          "say": "Read in order, they look like noise. So let's stop reading them in order."
         }
       ],
-      "purpose": "Turn the real 1977–1987 Dow price path (820.34 → 2,246.74) into daily percentage returns: one number per trading day.",
+      "purpose": "Malkiel's chartist; a fair comparison needs percentages, not prices: the daily return; ten years of the Dow become 2,528 numbers.",
       "visuals": [
-        "On \"ten years\": real 1977–1987 Dow price path draws left to right (820.34 → 2,246.74) with a running date and day counter.",
-        "On \"usually drawn\": path finishes; clean vertical axis rules itself (800 to 2,400).",
-        "On \"20 points\": two magnified loupe insets open side by side (anchored at ~800 in 1977 and ~2,000 in 1987), each scaled to its own index level, so the same 20-point bracket stands 2.5 times taller in the 1977 loupe (about 100 px against 40 px); each prints its percent.",
-        "On \"same question\": loupes close; the Dow path dims and a hairline working slip opens at centre with an illustrative three-day step (made-up prices, so it sits on the slip, not on the real path).",
-        "On \"plus 1%\": on the slip, step 1,000 → 1,010 lifts off as a clean hairline return tile, +1.0%.",
-        "On \"minus half\": step 1,010 → 1,005 lifts off as a second tile, −0.5%.",
-        "On \"return\": label DAILY RETURN rules itself above the two tiles.",
-        "On \"all ten years\": the slip slides off and the Dow path returns to full strength; its real returns lift into an upper strip of ticks, with a run of days near the left end (20, 21, 24 and 25 Oct 1977) slightly expanded as legible tiles.",
-        "On \"noise\": price path and axis fade out; the return strip stays alone across the upper third."
+        "On \"If you got it…\": The coin chart, a pencilled trend line and a `BUY` stamp; then `IT WAS A COIN`.",
+        "On \"To test the coin…\": The Dow's ten-year price path draws (820 → 2,247).",
+        "On \"Twenty points: is that…\": Two loupes: 20 points at 800 (2.5%) and at 2,000 (1.0%).",
+        "On \"From 1,000 to 1,010…\": A working slip: 1,000 → 1,010 = +1.0%.",
+        "On \"Do that for ten…\": The path turns into the strip of daily returns.",
+        "On \"Read in order, they…\": Four dated days step out of the strip as tiles."
       ],
       "motion": [],
-      "onScreen": [
-        "1977–1987 · ~2,500 TRADING DAYS",
-        "DOW JONES INDEX",
-        "AT 800: +20 PTS = +2.5%",
-        "AT 2,000: +20 PTS = +1.0%",
-        "1,000 → 1,010 · +1.0%",
-        "1,010 → 1,005 · −0.5%",
-        "DAILY RETURN"
-      ],
+      "onScreen": [],
       "keep": [
+        "Malkiel's chartist is reported, not quoted; the BUY stamp is deep ink, nothing crimson",
         "Real 1977–1987 Dow span (820.34 to 2,246.74)",
         "Two loupes scaled in percent of the index level, so 20 points is visibly 2.5 times taller at 800 than at 2,000, with the sound off",
-        "1,000 → 1,010 → 1,005, on a slip (made-up prices never sit on the real path)"
+        "1,000 → 1,010 on a slip (made-up prices never sit on the real path)"
       ],
-      "establishes": [
-        "A daily return is the day's change in percent."
-      ],
-      "composition": "Price path across the alabaster ground; magnified loupes side by side; the working slip with its three-day step central; then the upper strip of returns.",
-      "link": "The strip of returns is what SC 03 sorts into bins.",
+      "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
+      "link": "Hands its end state to histogram.",
       "thumb": 0.45,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0201\",\"say\":\"Leave Monday's crash for a moment. Step back ten years instead — the ten years of the Dow leading right up to the Friday before: October 16th, nineteen eighty-seven. About 2,500 trading days.\"},{\"id\":\"p0202\",\"say\":\"This is how a market is usually drawn. One line of prices, climbing and dipping.\"},{\"id\":\"p0203\",\"say\":\"But prices hide what we care about. A move of 20 points is a big day when the index stands at 800, and a small one when it stands at 2,000.\"},{\"id\":\"p0204\",\"say\":\"So we ask every day the same question: by what percentage did the price change?\"},{\"id\":\"p0205\",\"say\":\"Say a price moves from 1,000 up to 1,010: plus 1%.\"},{\"id\":\"p0206\",\"say\":\"The next day, down to 1,005: minus half a percent.\"},{\"id\":\"p0207\",\"say\":\"That number is called the day's return. One day, one number.\"},{\"id\":\"p0208\",\"say\":\"Do it for all ten years, and the line of prices becomes 2,500 small numbers. Most of them tiny. A few of them not.\"},{\"id\":\"p0209\",\"say\":\"Read in order, they look like noise. So we are going to stop reading them in order.\"}]",
-        "duration": 59.758,
+        "signature": "[{\"id\":\"p0201\",\"say\":\"If you got it wrong, you're in good company. The economist Burton Malkiel tells of showing a coin-flip chart to a professional chart reader, who wanted to buy the stock at once.\"},{\"id\":\"p0202\",\"say\":\"To test the coin idea, we need to compare like with like, and prices can't do that.\"},{\"id\":\"p0203\",\"say\":\"Twenty points: is that a big day? When the index stands at 800, yes. At 2,000, barely. So ask something else: by what percent did it move?\"},{\"id\":\"p0204\",\"say\":\"From 1,000 to 1,010 is plus 1%. That's the day's return. One day, one number.\"},{\"id\":\"p0205\",\"say\":\"Do that for ten years of the Dow, from October nineteen seventy-seven to the Friday before that Monday, and the chart becomes 2,528 numbers.\"},{\"id\":\"p0206\",\"say\":\"Read in order, they look like noise. So let's stop reading them in order.\"}]",
+        "duration": 48.308,
         "parts": [
           {
             "id": "p0201",
             "start": 0,
-            "end": 11.813
+            "end": 9.868
           },
           {
             "id": "p0202",
-            "start": 11.993,
-            "end": 17.007
+            "start": 10.048,
+            "end": 15.138
           },
           {
             "id": "p0203",
-            "start": 17.187,
-            "end": 27.14
+            "start": 15.318,
+            "end": 25.95
           },
           {
             "id": "p0204",
-            "start": 27.32,
-            "end": 32.131
+            "start": 26.13,
+            "end": 33.241
           },
           {
             "id": "p0205",
-            "start": 32.311,
-            "end": 37.345
+            "start": 33.421,
+            "end": 43.496
           },
           {
             "id": "p0206",
-            "start": 37.525,
-            "end": 41.824
-          },
-          {
-            "id": "p0207",
-            "start": 42.004,
-            "end": 45.835
-          },
-          {
-            "id": "p0208",
-            "start": 46.015,
-            "end": 54.402
-          },
-          {
-            "id": "p0209",
-            "start": 54.582,
-            "end": 59.408
+            "start": 43.676,
+            "end": 47.958
           }
         ]
       },
@@ -485,210 +423,243 @@
     },
     {
       "id": "histogram",
-      "title": "Days pile into bins",
+      "title": "Stop reading them in order",
       "short": "The histogram",
-      "start": 107.66,
-      "end": 188.16,
+      "start": 79.047,
+      "end": 129.316,
       "category": "mechanism",
       "chapter": "mechanism",
-      "hero": true,
       "camera": {
-        "shot": "Full sunlit alabaster ground: 22 half-percent bins (−5.5% to +5.5%) under the strip of returns",
+        "shot": "Straight on the sunlit alabaster ground (obsidian only for \"the model breaks\").",
         "angle": "Flat, straight on",
-        "move": "Vertical axis zooms smoothly from 0–25 to 0–650 during the rain; framing holds",
-        "transition": "The axis rules itself under the strip; no cut"
+        "move": "Creeps in slowly; holds where the picture explains.",
+        "transition": "Carries the previous scene's end state; no hard cut."
       },
       "narration": [
         {
           "id": "p0301",
-          "say": "Draw a ruler of returns. Zero in the middle, gains to the right, losses to the left."
+          "say": "Instead, give each day a place on a ruler of returns: losses to the left, gains to the right, in bins half a percent wide."
         },
         {
           "id": "p0302",
-          "say": "Cut it into bins, each half a percent wide."
+          "say": "Take one day: plus 0.3%. It drops into its bin. Then minus 0.8%. Then the next, and the next."
         },
         {
           "id": "p0303",
-          "say": "Now take one day. Plus 0.3%. It drops into its bin."
+          "say": "Before all 2,528 of them fall, make a guess: what shape will they make?"
         },
         {
           "id": "p0304",
-          "say": "The next day, minus 0.8%. The next. The next."
+          "pause": "A silent hold: the picture does the work.",
+          "seconds": 1.5
         },
         {
           "id": "p0305",
-          "say": "Every day is one block, and the height of a pile is the number of days that landed there."
+          "say": "Here they come."
         },
         {
           "id": "p0306",
-          "say": "Now let all ten years fall."
+          "pause": "The days rain in; the axis rescales to 650.",
+          "seconds": 3
         },
         {
           "id": "p0307",
-          "pause": "All 2,528 days rain into the bins as the vertical axis smoothly rescales from 25 to 650 and the piles settle.",
-          "seconds": 3.5
+          "say": "A tall crowd in the middle: most days, the market barely moves. Fewer and fewer on either side. And out at the edges, almost nothing."
         },
         {
           "id": "p0308",
-          "say": "A shape appears. And you would get much the same shape from almost any market, in almost any decade."
+          "say": "This is a histogram, and its middle sits just right of zero. The average day gained 0.04%. Tiny, but that's how the Dow nearly tripled in these ten years."
         },
         {
           "id": "p0309",
-          "say": "A tall crowd in the middle. On most days the market barely moves."
-        },
-        {
-          "id": "p0310",
-          "say": "Thinner on both sides. A move of 2% is unusual."
-        },
-        {
-          "id": "p0311",
-          "say": "And at the edges, almost nothing. A day of 3 or 4% is rare."
-        },
-        {
-          "id": "p0312",
-          "say": "This picture is called a histogram, and we will ask it two questions."
-        },
-        {
-          "id": "p0313",
-          "say": "First: where is its middle?"
-        },
-        {
-          "id": "p0314",
-          "say": "Add up all 2,500 returns and divide by the number of days. The average day is a gain of about 0.04%."
-        },
-        {
-          "id": "p0315",
-          "say": "Four hundredths of a percent. It looks like nothing. But that small lean to the right, repeated every trading day, adds up to about 10% a year. It is the reason people invest at all."
-        },
-        {
-          "id": "p0316",
-          "say": "The second question is the one that matters today. How wide is the pile?"
+          "say": "Now let's build the same picture for the coin."
         }
       ],
-      "purpose": "The episode's main picture: returns drop one by one into bins (−5.5% to +5.5%) and pile into a warm-stone histogram. Mark its cobalt average, ask for its width.",
+      "purpose": "The days fall into half-percent bins after the viewer guesses the shape; the pile: a tall middle, thin edges; the average day +0.04%.",
       "visuals": [
-        "On \"ruler\": horizontal axis rules itself from −5.5% to +5.5% (ticks at −4%, −2%, 0%, +2%, +4%).",
-        "On \"bins\": 22 half-percent bins rise with hairline dividers (edges at multiples of 0.5%).",
-        "On \"one day\": vertical axis starts zoomed 0–25 DAYS (~18 px/block); the tile for 20 Oct 1977 (+0.3%) drops cleanly inside [0%, +0.5%] and becomes one warm-stone block.",
-        "On \"next day\": the three real days after it drop in turn: 21 Oct (−0.8%), 24 Oct (−0.7%, landing on top of it: the first pile of two) and 25 Oct (−0.1%).",
-        "On \"one block\": vertical axis TRADING DAYS rules itself from 0 to 25.",
-        "On \"all ten years\": strip empties left to right; tiles rain in as vertical axis smoothly rescales from 25 to 650 under a running counter (4 … 2,528).",
-        "On \"shape\": crisp ink outline traces the top of the piles once; bin dividers fade out.",
-        "On \"tall crowd\": four middle columns (−1% to +1%) stay full strength; outer columns dim.",
-        "On \"thinner\": columns around ±2% brighten instead.",
-        "On \"edges\": outermost columns brighten, a handful of tiny blocks each.",
-        "On \"histogram\": all warm-stone columns return to full strength.",
-        "On \"middle\": cobalt vertical hairline sweeps in and settles at μ ≈ +0.04%.",
-        "On \"0.04%\": hairline ledger slip at the right: sum over count.",
-        "On \"10% a year\": on the slip, +0.04% repeated down a column folds into × 250 DAYS ≈ +10% A YEAR.",
-        "On \"how wide\": ledger slip clears; double-headed ink arrow opens across the pile with a question mark."
+        "On \"Instead, give each day…\": The return axis draws; the bins tick in.",
+        "On \"Take one day: plus…\": The four tiles fall one by one.",
+        "On \"Before all 2,528 of…\": The strip waits above the empty bins.",
+        "On \"A tall crowd in…\": Brackets: middle, sides, edges.",
+        "On \"This is a histogram,…\": The μ line; `+0.04% A DAY · 820 → 2,247`.",
+        "On \"Now let's build the…\": The Dow's pile slides right and shrinks."
       ],
       "motion": [],
-      "onScreen": [
-        "−4% … 0% … +4% · DAILY RETURN",
-        "TRADING DAYS",
-        "2,528 DAYS",
-        "−1% TO +1%: 1,942 DAYS",
-        "HISTOGRAM",
-        "AVERAGE (μ) ≈ +0.04%",
-        "× 250 DAYS ≈ +10% A YEAR",
-        "HOW WIDE?"
-      ],
+      "onScreen": [],
       "keep": [
         "Axis spans −5.5% to +5.5% (22 half-percent bins); every real day, −4.61% to +4.90%, fits inside the ruler",
         "Vertical axis zooms from 0–25 to 0–650 so first blocks are legible (~18 px) and the centre piles (576 and 613 days) never clip",
         "The four dropped tiles are real consecutive days (20, 21, 24, 25 Oct 1977: +0.32%, −0.80%, −0.74%, −0.10%), none on a divider; the narration says \"one day\", not \"the first day\"",
         "Counts are the Dow's own: 2,528 days, 1,942 of them between −1% and +1%, average +0.044%"
       ],
-      "establishes": [
-        "Most days are small; the pile has a middle and a width."
-      ],
-      "composition": "Strip above, bins below, falling tile the sole moving thing until the rain; then the warm-stone histogram unboxed on sunlit alabaster.",
-      "link": "The HOW WIDE? arrow carries into SC 04 and clears on beat 1.",
+      "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
+      "link": "Hands its end state to coin-pile.",
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0301\",\"say\":\"Draw a ruler of returns. Zero in the middle, gains to the right, losses to the left.\"},{\"id\":\"p0302\",\"say\":\"Cut it into bins, each half a percent wide.\"},{\"id\":\"p0303\",\"say\":\"Now take one day. Plus 0.3%. It drops into its bin.\"},{\"id\":\"p0304\",\"say\":\"The next day, minus 0.8%. The next. The next.\"},{\"id\":\"p0305\",\"say\":\"Every day is one block, and the height of a pile is the number of days that landed there.\"},{\"id\":\"p0306\",\"say\":\"Now let all ten years fall.\"},{\"id\":\"p0307\",\"pause\":\"All 2,528 days rain into the bins as the vertical axis smoothly rescales from 25 to 650 and the piles settle.\",\"seconds\":3.5},{\"id\":\"p0308\",\"say\":\"A shape appears. And you would get much the same shape from almost any market, in almost any decade.\"},{\"id\":\"p0309\",\"say\":\"A tall crowd in the middle. On most days the market barely moves.\"},{\"id\":\"p0310\",\"say\":\"Thinner on both sides. A move of 2% is unusual.\"},{\"id\":\"p0311\",\"say\":\"And at the edges, almost nothing. A day of 3 or 4% is rare.\"},{\"id\":\"p0312\",\"say\":\"This picture is called a histogram, and we will ask it two questions.\"},{\"id\":\"p0313\",\"say\":\"First: where is its middle?\"},{\"id\":\"p0314\",\"say\":\"Add up all 2,500 returns and divide by the number of days. The average day is a gain of about 0.04%.\"},{\"id\":\"p0315\",\"say\":\"Four hundredths of a percent. It looks like nothing. But that small lean to the right, repeated every trading day, adds up to about 10% a year. It is the reason people invest at all.\"},{\"id\":\"p0316\",\"say\":\"The second question is the one that matters today. How wide is the pile?\"}]",
-        "duration": 80.5,
+        "signature": "[{\"id\":\"p0301\",\"say\":\"Instead, give each day a place on a ruler of returns: losses to the left, gains to the right, in bins half a percent wide.\"},{\"id\":\"p0302\",\"say\":\"Take one day: plus 0.3%. It drops into its bin. Then minus 0.8%. Then the next, and the next.\"},{\"id\":\"p0303\",\"say\":\"Before all 2,528 of them fall, make a guess: what shape will they make?\"},{\"id\":\"p0304\",\"pause\":\"A silent hold: the picture does the work.\",\"seconds\":1.5},{\"id\":\"p0305\",\"say\":\"Here they come.\"},{\"id\":\"p0306\",\"pause\":\"The days rain in; the axis rescales to 650.\",\"seconds\":3},{\"id\":\"p0307\",\"say\":\"A tall crowd in the middle: most days, the market barely moves. Fewer and fewer on either side. And out at the edges, almost nothing.\"},{\"id\":\"p0308\",\"say\":\"This is a histogram, and its middle sits just right of zero. The average day gained 0.04%. Tiny, but that's how the Dow nearly tripled in these ten years.\"},{\"id\":\"p0309\",\"say\":\"Now let's build the same picture for the coin.\"}]",
+        "duration": 50.269,
         "parts": [
           {
             "id": "p0301",
             "start": 0,
-            "end": 5.879
+            "end": 8.494
           },
           {
             "id": "p0302",
-            "start": 6.059,
-            "end": 8.65
+            "start": 8.674,
+            "end": 17.478
           },
           {
             "id": "p0303",
-            "start": 8.83,
-            "end": 13.467
+            "start": 17.658,
+            "end": 22.978
           },
           {
             "id": "p0304",
-            "start": 13.647,
-            "end": 18.267
+            "start": 22.978,
+            "end": 24.478
           },
           {
             "id": "p0305",
-            "start": 18.447,
-            "end": 23.464
+            "start": 24.478,
+            "end": 25.37
           },
           {
             "id": "p0306",
-            "start": 23.644,
-            "end": 25.437
+            "start": 25.37,
+            "end": 28.37
           },
           {
             "id": "p0307",
-            "start": 25.437,
-            "end": 28.937
+            "start": 28.37,
+            "end": 37.032
           },
           {
             "id": "p0308",
-            "start": 28.937,
-            "end": 35.017
+            "start": 37.212,
+            "end": 47.441
           },
           {
             "id": "p0309",
-            "start": 35.197,
-            "end": 39.694
+            "start": 47.621,
+            "end": 49.919
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "coin-pile",
+      "title": "The same shape. Why?",
+      "short": "The coin's pile",
+      "start": 129.316,
+      "end": 178.647,
+      "category": "mechanism",
+      "chapter": "mechanism",
+      "camera": {
+        "shot": "Straight on the sunlit alabaster ground (obsidian only for \"the model breaks\").",
+        "angle": "Flat, straight on",
+        "move": "Creeps in slowly; holds where the picture explains.",
+        "transition": "Carries the previous scene's end state; no hard cut."
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "One flip can only land in two places. So let's make each coin day more like a market day: twenty flips, each nudging the price up or down by a fifth of a percent, added up."
+        },
+        {
+          "id": "p0402",
+          "say": "Ten years of coin days. Let them fall."
+        },
+        {
+          "id": "p0403",
+          "pause": "Coin days rain into bins on the same axis, beside the Dow's pile.",
+          "seconds": 2.5
+        },
+        {
+          "id": "p0404",
+          "say": "The same shape. Why?"
+        },
+        {
+          "id": "p0405",
+          "say": "Because each day is a total of many small pushes. Add up enough of them, and the total comes out close to this shape, almost whatever the pushes are."
+        },
+        {
+          "id": "p0406",
+          "say": "If a market day is that kind of total, thousands of buyers and sellers each nudging the price, we'd expect the market's pile to look the same. And it does."
+        },
+        {
+          "id": "p0407",
+          "say": "Hold on to one thing about those pushes: they're independent. None of them knows what the others did."
+        },
+        {
+          "id": "p0408",
+          "say": "This shape is the bell curve. And to draw one, you need only two numbers: where its middle is, and how wide it is."
+        }
+      ],
+      "purpose": "Coin days of 20 small pushes pile into the same shape; sums of many small independent pushes come out close to a bell; plant: independent; the bell needs a middle and a width.",
+      "visuals": [
+        "On \"One flip can only…\": One coin day: 20 small arrows, ±0.2% each, summing into one day's tile.",
+        "On \"The same shape. Why?…\": The two piles side by side.",
+        "On \"Because each day is…\": Pushes adding; a cobalt outline over the coin pile; `CENTRAL LIMIT THEOREM` small.",
+        "On \"If a market day…\": Buyer and seller arrows over the Dow's pile.",
+        "On \"Hold on to one…\": `INDEPENDENT` large, each arrow on its own; then gone.",
+        "On \"This shape is the…\": The cobalt bell lifts off the coin pile (`NORMAL DISTRIBUTION`); two handles, μ and `HOW WIDE?`"
+      ],
+      "motion": [],
+      "onScreen": [],
+      "keep": [
+        "Show one flip = two places before summing 20 flips a day, so both piles are daily",
+        "Coin days are 20 flips of ±0.2% (sigma 0.89%) on the Dow's own axis and half-percent bins",
+        "CENTRAL LIMIT THEOREM and NORMAL DISTRIBUTION on screen only, never spoken",
+        "INDEPENDENT is shown large once and cleared; it returns only in fat-tails"
+      ],
+      "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
+      "link": "Hands its end state to standard-deviation.",
+      "thumb": 0.45,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"One flip can only land in two places. So let's make each coin day more like a market day: twenty flips, each nudging the price up or down by a fifth of a percent, added up.\"},{\"id\":\"p0402\",\"say\":\"Ten years of coin days. Let them fall.\"},{\"id\":\"p0403\",\"pause\":\"Coin days rain into bins on the same axis, beside the Dow's pile.\",\"seconds\":2.5},{\"id\":\"p0404\",\"say\":\"The same shape. Why?\"},{\"id\":\"p0405\",\"say\":\"Because each day is a total of many small pushes. Add up enough of them, and the total comes out close to this shape, almost whatever the pushes are.\"},{\"id\":\"p0406\",\"say\":\"If a market day is that kind of total, thousands of buyers and sellers each nudging the price, we'd expect the market's pile to look the same. And it does.\"},{\"id\":\"p0407\",\"say\":\"Hold on to one thing about those pushes: they're independent. None of them knows what the others did.\"},{\"id\":\"p0408\",\"say\":\"This shape is the bell curve. And to draw one, you need only two numbers: where its middle is, and how wide it is.\"}]",
+        "duration": 49.331,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 11.406
           },
           {
-            "id": "p0310",
-            "start": 39.874,
-            "end": 43.875
+            "id": "p0402",
+            "start": 11.586,
+            "end": 13.915
           },
           {
-            "id": "p0311",
-            "start": 44.055,
-            "end": 49.039
+            "id": "p0403",
+            "start": 13.915,
+            "end": 16.415
           },
           {
-            "id": "p0312",
-            "start": 49.219,
-            "end": 53.099
+            "id": "p0404",
+            "start": 16.415,
+            "end": 18.044
           },
           {
-            "id": "p0313",
-            "start": 53.279,
-            "end": 55.11
+            "id": "p0405",
+            "start": 18.224,
+            "end": 26.833
           },
           {
-            "id": "p0314",
-            "start": 55.29,
-            "end": 64.389
+            "id": "p0406",
+            "start": 27.013,
+            "end": 35.937
           },
           {
-            "id": "p0315",
-            "start": 64.569,
-            "end": 75.239
+            "id": "p0407",
+            "start": 36.117,
+            "end": 41.457
           },
           {
-            "id": "p0316",
-            "start": 75.419,
-            "end": 80.15
+            "id": "p0408",
+            "start": 41.637,
+            "end": 48.981
           }
         ]
       },
@@ -696,405 +667,147 @@
     },
     {
       "id": "standard-deviation",
-      "title": "How wide is ordinary?",
+      "title": "How wide is a pile?",
       "short": "Standard deviation",
-      "start": 188.16,
-      "end": 287.038,
+      "start": 178.647,
+      "end": 248.382,
       "category": "formula",
       "chapter": "mechanism",
       "camera": {
-        "shot": "Home frame on sunlit alabaster: warm-stone histogram left, hairline working slip then formula card right",
+        "shot": "Straight on the sunlit alabaster ground (obsidian only for \"the model breaks\").",
         "angle": "Flat, straight on",
-        "move": "Holds",
-        "transition": "HOW WIDE? clears; histogram slides left; hairline slip glides in"
+        "move": "Creeps in slowly; holds where the picture explains.",
+        "transition": "Carries the previous scene's end state; no hard cut."
       },
       "narration": [
         {
-          "id": "p0401",
-          "say": "Width is what risk looks like. In a narrow pile, every day is much like every other. In a wide one, some days hurt."
+          "id": "p0501",
+          "say": "So how wide is each pile? How would you put a number on that?"
         },
         {
-          "id": "p0402",
-          "say": "We want a single number for that width. Let us build it from just five days, so that every step stays in view."
+          "id": "p0502",
+          "pause": "A silent hold: the picture does the work.",
+          "seconds": 1
         },
         {
-          "id": "p0403",
-          "say": "Plus 2, zero, plus 4, minus 2, plus 1."
+          "id": "p0503",
+          "say": "Try it on five days: plus 2, zero, plus 4, minus 2, plus 1. Their average is plus 1%."
         },
         {
-          "id": "p0404",
-          "say": "Their average is plus 1%."
+          "id": "p0504",
+          "say": "Measure how far each day sits from the average, and add those distances up. What do you get?"
         },
         {
-          "id": "p0405",
-          "say": "Now measure how far each day sits from that average."
+          "id": "p0505",
+          "pause": "The arrows slide end to end.",
+          "seconds": 1.2
         },
         {
-          "id": "p0406",
-          "say": "The natural next step is to average those distances. Try it, and you get exactly zero. The days above the average cancel the days below it. They always will."
+          "id": "p0506",
+          "say": "Zero. Always zero: the days above cancel the days below. We need to stop the cancelling."
         },
         {
-          "id": "p0407",
-          "say": "So first we square each distance. Squaring makes every one of them positive, and it makes the far days count for much more than the near ones."
+          "id": "p0507",
+          "say": "You could just drop the signs. The standard way is to square each distance: every square is positive, and one big miss counts far more than a few small ones, which for risk is what you want."
         },
         {
-          "id": "p0408",
-          "say": "Average the squares: 20 divided by 5 is 4."
+          "id": "p0508",
+          "say": "Average the squares, then take the square root to get back to percent: 2%."
         },
         {
-          "id": "p0409",
-          "say": "Then take the square root, to get back from squared percent to percent. Two."
+          "id": "p0509",
+          "say": "That's the standard deviation, sigma: the typical distance from the average, with the big days counting extra."
         },
         {
-          "id": "p0410",
-          "say": "2%. That is the typical distance between one of these days and their average."
+          "id": "p0510",
+          "say": "Run all 2,528 days of the Dow through the same steps: 0.92%. On a typical day, this market moved a little under 1%, up or down."
         },
         {
-          "id": "p0411",
-          "say": "The number is called the standard deviation, and it is written with the Greek letter sigma."
-        },
-        {
-          "id": "p0412",
-          "say": "Here it is as a formula. Read it in the order we built it: each day's distance from the average, squared, added up, divided by the number of days, and then the square root."
-        },
-        {
-          "id": "p0413",
-          "say": "Now feed it all ten years of the Dow."
-        },
-        {
-          "id": "p0414",
-          "say": "0.92%. A little under 1%. On a typical day, this market ends about that far from its average, up or down."
-        },
-        {
-          "id": "p0415",
-          "say": "Finance gives this number its own name: volatility. When people say a market has become more volatile, this is the number that went up."
-        },
-        {
-          "id": "p0416",
-          "say": "In money: with 10,000 dollars invested, an ordinary day moves you about 90 dollars one way or the other."
+          "id": "p0511",
+          "say": "And our coin, twenty flips of a fifth of a percent? 0.89%. We built it to match."
         }
       ],
-      "purpose": "Build the one formula, standard deviation, from five integer days, feed it the 1977–1987 Dow histogram, open its pale cobalt ±1σ band, and name it volatility.",
+      "purpose": "The viewer invents the width: distances cancel to zero, squares fix it; sigma = 2% on five days; the Dow 0.92%, the coin 0.89%.",
       "visuals": [
-        "On \"narrow pile\": HOW WIDE? arrow clears immediately; two small outline piles appear beside the histogram (CALM vs ROUGH), with a crimson tick on the wide one.",
-        "On \"five days\": outlines clear; blank hairline slip slides in; histogram dims at left.",
-        "On \"Plus 2\": five tiles land in a row on the slip and as five dots on a short axis below.",
-        "On \"average\": ledger line (2 + 0 + 4 − 2 + 1) ÷ 5 = +1; cobalt mark at +1.",
-        "On \"how far\": arrows grow from cobalt mark to each dot: +1, −1, +3, −3, 0.",
-        "On \"exactly zero\": arrows slide together and cancel in pairs; ledger sums to 0.",
-        "On \"square\": each arrow becomes a square of that side: 1, 1, 9, 9, 0.",
-        "On \"20 divided by 5\": squares sum to 20, ÷ 5 = 4.",
-        "On \"square root\": square of area 4; its side measures 2.",
-        "On \"2%\": side lays onto short axis as a pale cobalt band from −1 to +3 round the cobalt mark.",
-        "On \"sigma\": band labelled σ = 2%, STANDARD DEVIATION.",
-        "On \"formula\": working folds into hairline formula card; terms light in spoken order; σ and μ underlined in cobalt, x underlined in warm stone.",
-        "On \"all ten years\": histogram returns to full strength; warm-stone blocks stream into Σ; N ticks from 5 to 2,528.",
-        "On \"0.92%\": σ = 0.92% prints on the card; a pale cobalt ±1σ band opens cleanly over the warm-stone histogram, centred on μ, from −0.88% to +0.96%: its edges sit just inside the ±1% ticks.",
-        "On \"volatility\": card footer rules itself; cobalt band breathes wider once and returns.",
-        "On \"10,000 dollars\": clean ledger line under card: $10,000 × 0.92% ≈ ±$92."
+        "On \"So how wide is…\": `HOW WIDE?` over the Dow's pile.",
+        "On \"Try it on five…\": Five days on a short ruler; the average line.",
+        "On \"Measure how far each…\": Distances as arrows from the average: +1, −1, +3, −3, 0.",
+        "On \"Zero. Always zero: the…\": They cancel to 0.",
+        "On \"You could just drop…\": Each arrow becomes a square: 1, 1, 9, 9, 0.",
+        "On \"Average the squares, then…\": 20 ÷ 5 = 4, √4 = 2.",
+        "On \"That's the standard deviation,…\": σ = 2%; the formula card assembles from the steps.",
+        "On \"Run all 2,528 days…\": The formula card fed by the Dow's pile: σ = 0.92%; the ±1σ band.",
+        "On \"And our coin, twenty…\": The coin pile's σ = 0.89% beside it."
       ],
       "motion": [],
-      "onScreen": [
-        "CALM · ROUGH",
-        "+2 · 0 · +4 · −2 · +1",
-        "(2 + 0 + 4 − 2 + 1) ÷ 5 = +1",
-        "+1 − 1 + 3 − 3 + 0 = 0",
-        "1 · 1 · 9 · 9 · 0",
-        "20 ÷ 5 = 4",
-        "√4 = 2",
-        "σ = 2%",
-        "σ = √( Σ (x − μ)² ÷ N )",
-        "N = 2,528 · σ = 0.92%",
-        "VOLATILITY (STANDARD DEVIATION)",
-        "$10,000 × 0.92% ≈ ±$92"
-      ],
+      "onScreen": [],
       "keep": [
         "Five days +2, 0, +4, −2, +1 → σ = 2% (population ÷ N)",
         "σ and μ underlined in cobalt, x in warm stone",
         "±1σ band is pale cobalt over warm-stone bars (high contrast, one colour role)",
         "The Dow's sigma is printed as measured, 0.92%, and spoken as \"a little under 1%\"; it is never rounded up to 1.0% on screen"
       ],
-      "establishes": [
-        "Standard deviation is the typical distance of a day from the average; in finance it is called volatility."
-      ],
-      "composition": "Warm-stone histogram dimmed left, working slip large right; then hairline formula card beside the lit cobalt ±1σ band.",
-      "link": "Formula card slides off; the shape itself becomes the question.",
+      "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
+      "link": "Hands its end state to bell-curve.",
       "thumb": 0.75,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0401\",\"say\":\"Width is what risk looks like. In a narrow pile, every day is much like every other. In a wide one, some days hurt.\"},{\"id\":\"p0402\",\"say\":\"We want a single number for that width. Let us build it from just five days, so that every step stays in view.\"},{\"id\":\"p0403\",\"say\":\"Plus 2, zero, plus 4, minus 2, plus 1.\"},{\"id\":\"p0404\",\"say\":\"Their average is plus 1%.\"},{\"id\":\"p0405\",\"say\":\"Now measure how far each day sits from that average.\"},{\"id\":\"p0406\",\"say\":\"The natural next step is to average those distances. Try it, and you get exactly zero. The days above the average cancel the days below it. They always will.\"},{\"id\":\"p0407\",\"say\":\"So first we square each distance. Squaring makes every one of them positive, and it makes the far days count for much more than the near ones.\"},{\"id\":\"p0408\",\"say\":\"Average the squares: 20 divided by 5 is 4.\"},{\"id\":\"p0409\",\"say\":\"Then take the square root, to get back from squared percent to percent. Two.\"},{\"id\":\"p0410\",\"say\":\"2%. That is the typical distance between one of these days and their average.\"},{\"id\":\"p0411\",\"say\":\"The number is called the standard deviation, and it is written with the Greek letter sigma.\"},{\"id\":\"p0412\",\"say\":\"Here it is as a formula. Read it in the order we built it: each day's distance from the average, squared, added up, divided by the number of days, and then the square root.\"},{\"id\":\"p0413\",\"say\":\"Now feed it all ten years of the Dow.\"},{\"id\":\"p0414\",\"say\":\"0.92%. A little under 1%. On a typical day, this market ends about that far from its average, up or down.\"},{\"id\":\"p0415\",\"say\":\"Finance gives this number its own name: volatility. When people say a market has become more volatile, this is the number that went up.\"},{\"id\":\"p0416\",\"say\":\"In money: with 10,000 dollars invested, an ordinary day moves you about 90 dollars one way or the other.\"}]",
-        "duration": 98.878,
-        "parts": [
-          {
-            "id": "p0401",
-            "start": 0,
-            "end": 7.579
-          },
-          {
-            "id": "p0402",
-            "start": 7.759,
-            "end": 13.933
-          },
-          {
-            "id": "p0403",
-            "start": 14.113,
-            "end": 18.667
-          },
-          {
-            "id": "p0404",
-            "start": 18.847,
-            "end": 21.361
-          },
-          {
-            "id": "p0405",
-            "start": 21.541,
-            "end": 24.651
-          },
-          {
-            "id": "p0406",
-            "start": 24.831,
-            "end": 35.168
-          },
-          {
-            "id": "p0407",
-            "start": 35.348,
-            "end": 43.724
-          },
-          {
-            "id": "p0408",
-            "start": 43.904,
-            "end": 47.421
-          },
-          {
-            "id": "p0409",
-            "start": 47.601,
-            "end": 51.791
-          },
-          {
-            "id": "p0410",
-            "start": 51.971,
-            "end": 57.212
-          },
-          {
-            "id": "p0411",
-            "start": 57.392,
-            "end": 62.142
-          },
-          {
-            "id": "p0412",
-            "start": 62.322,
-            "end": 71.93
-          },
-          {
-            "id": "p0413",
-            "start": 72.11,
-            "end": 74.362
-          },
-          {
-            "id": "p0414",
-            "start": 74.542,
-            "end": 83.406
-          },
-          {
-            "id": "p0415",
-            "start": 83.586,
-            "end": 91.999
-          },
-          {
-            "id": "p0416",
-            "start": 92.179,
-            "end": 98.528
-          }
-        ]
-      },
-      "visualClocks": []
-    },
-    {
-      "id": "malkiel-coin",
-      "title": "The chart drawn by a coin",
-      "short": "The coin chart",
-      "start": 287.038,
-      "end": 372.76,
-      "category": "beat",
-      "chapter": "mechanism",
-      "camera": {
-        "shot": "Full sunlit alabaster ground: tactile coin and its chart; Dow histogram waits as a compact thumbnail top right",
-        "angle": "Flat, straight on",
-        "move": "Holds",
-        "transition": "Formula card clears; histogram shrinks to top-right thumbnail; empty chart rules itself"
-      },
-      "narration": [
-        {
-          "id": "p0501",
-          "say": "Before we use sigma, look again at that shape, and ask where it could come from."
-        },
-        {
-          "id": "p0502",
-          "say": "Burton Malkiel, an economist at Princeton, once set his students a task."
-        },
-        {
-          "id": "p0503",
-          "say": "Invent a stock, and start it at 50 dollars. Every day, flip a coin. Heads, it closes half a point higher. Tails, half a point lower."
-        },
-        {
-          "id": "p0504",
-          "say": "Flip. Step. Flip. Step."
-        },
-        {
-          "id": "p0505",
-          "say": "A chart drawn this way has no company behind it, no news and no earnings. It is pure chance."
-        },
-        {
-          "id": "p0506",
-          "say": "Malkiel took one of these charts to a friend who read price patterns for a living, and did not say where it came from."
-        },
-        {
-          "id": "p0507",
-          "say": "The chartist was thrilled. They had to buy this stock, he said, immediately."
-        },
-        {
-          "id": "p0508",
-          "say": "It was a coin."
-        },
-        {
-          "id": "p0509",
-          "say": "Flip it again for a second student's stock — same coin, same rules — and this one looks like a company in free fall, right before a sudden rally. Our brains see stories in pure noise."
-        },
-        {
-          "id": "p0510",
-          "say": "Now ask where the market's bell-like shape comes from. A single coin flip only lands in two places: plus a half or minus a half."
-        },
-        {
-          "id": "p0511",
-          "say": "Instead, give each day twenty flips — twenty small pushes up or down — and drop each day's total into a bin."
-        },
-        {
-          "id": "p0512",
-          "pause": "20-flip coin-day totals rain into bins and build a symmetric bell-like pile.",
-          "seconds": 2.5
-        },
-        {
-          "id": "p0513",
-          "say": "The same shape. Whenever many small pushes are added together, each one independent of the others, the total piles up like this."
-        },
-        {
-          "id": "p0514",
-          "say": "And a real market day is just that kind of total: thousands of buyers and sellers, each giving the price a small push."
-        }
-      ],
-      "purpose": "Answer the title's first half through Malkiel's coin chart (plus a second noise path), then honestly bridge single flips (2 piles) → 20 flips per day (bell shape) → thousands of market pushes per day.",
-      "visuals": [
-        "On \"that shape\": histogram outline traces once and shrinks to a compact card top right.",
-        "On \"Malkiel\": tag B. MALKIEL · PRINCETON; empty chart rules itself.",
-        "On \"50 dollars\": dot at $50; tactile matte studio coin shows H then T; rule prints under it.",
-        "On \"Flip. Step.\": coin flips on each word, jagged path steps once each time, then runs smoothly for 100 flips.",
-        "On \"pure chance\": finished path sits looking like a real stock chart.",
-        "On \"price patterns\": coin slides off; pencil trend line and circled breakout draw over the path.",
-        "On \"immediately\": crisp deep-ink stamp lands: CHARTIST'S VERDICT: BUY (ink, not crimson: crimson is kept for loss and the tail).",
-        "On \"a coin\": marks and stamp fade; coin returns.",
-        "On \"second student\": first path fades; a second 100-flip path draws quickly, showing an eerie crash and rally by pure chance.",
-        "On \"only lands in two places\": path clears; single coin flips drop into just two twin stacks (−½ and +½), visibly not a bell.",
-        "On \"twenty flips\": twenty tiny flips sum into one day-tile and drop into a multi-bin axis; hundreds of 20-flip days rain in.",
-        "On \"same shape\": Dow's histogram card drops down beside the coin's pile; one clean cobalt outline lays over both.",
-        "On \"small push\": at centre of the market's axis, many tiny up and down arrows sum into one short arrow."
-      ],
-      "motion": [],
-      "onScreen": [
-        "B. MALKIEL · PRINCETON",
-        "START $50 · HEADS +½ · TAILS −½",
-        "100 FLIPS",
-        "CHARTIST'S VERDICT: BUY",
-        "SECOND RUN · SAME COIN",
-        "1 FLIP = ONLY 2 PILES",
-        "1 DAY = 20 FLIPS",
-        "20-FLIP COIN · THE MARKET",
-        "THOUSANDS OF SMALL PUSHES = ONE DAY"
-      ],
-      "keep": [
-        "Starts at $50, ±½ point per flip; chartist is reported, not quoted",
-        "Explicitly show 1 flip = 2 piles before summing 20 flips per day so both histograms are daily",
-        "Jagged path of single up/down steps",
-        "The BUY stamp is deep ink; nothing in this scene is crimson"
-      ],
-      "establishes": [
-        "Pure chance looks like a stock chart.",
-        "Many small independent pushes added together in one day pile into a bell."
-      ],
-      "composition": "Coin and chart central; ink stamp over chart; two stacks then full 20-flip bell beside the Dow's histogram.",
-      "link": "Coin's pile clears; the Dow's histogram glides back to full width for SC 06.",
-      "thumb": 0.45,
-      "voiceTiming": {
-        "signature": "[{\"id\":\"p0501\",\"say\":\"Before we use sigma, look again at that shape, and ask where it could come from.\"},{\"id\":\"p0502\",\"say\":\"Burton Malkiel, an economist at Princeton, once set his students a task.\"},{\"id\":\"p0503\",\"say\":\"Invent a stock, and start it at 50 dollars. Every day, flip a coin. Heads, it closes half a point higher. Tails, half a point lower.\"},{\"id\":\"p0504\",\"say\":\"Flip. Step. Flip. Step.\"},{\"id\":\"p0505\",\"say\":\"A chart drawn this way has no company behind it, no news and no earnings. It is pure chance.\"},{\"id\":\"p0506\",\"say\":\"Malkiel took one of these charts to a friend who read price patterns for a living, and did not say where it came from.\"},{\"id\":\"p0507\",\"say\":\"The chartist was thrilled. They had to buy this stock, he said, immediately.\"},{\"id\":\"p0508\",\"say\":\"It was a coin.\"},{\"id\":\"p0509\",\"say\":\"Flip it again for a second student's stock — same coin, same rules — and this one looks like a company in free fall, right before a sudden rally. Our brains see stories in pure noise.\"},{\"id\":\"p0510\",\"say\":\"Now ask where the market's bell-like shape comes from. A single coin flip only lands in two places: plus a half or minus a half.\"},{\"id\":\"p0511\",\"say\":\"Instead, give each day twenty flips — twenty small pushes up or down — and drop each day's total into a bin.\"},{\"id\":\"p0512\",\"pause\":\"20-flip coin-day totals rain into bins and build a symmetric bell-like pile.\",\"seconds\":2.5},{\"id\":\"p0513\",\"say\":\"The same shape. Whenever many small pushes are added together, each one independent of the others, the total piles up like this.\"},{\"id\":\"p0514\",\"say\":\"And a real market day is just that kind of total: thousands of buyers and sellers, each giving the price a small push.\"}]",
-        "duration": 85.722,
+        "signature": "[{\"id\":\"p0501\",\"say\":\"So how wide is each pile? How would you put a number on that?\"},{\"id\":\"p0502\",\"pause\":\"A silent hold: the picture does the work.\",\"seconds\":1},{\"id\":\"p0503\",\"say\":\"Try it on five days: plus 2, zero, plus 4, minus 2, plus 1. Their average is plus 1%.\"},{\"id\":\"p0504\",\"say\":\"Measure how far each day sits from the average, and add those distances up. What do you get?\"},{\"id\":\"p0505\",\"pause\":\"The arrows slide end to end.\",\"seconds\":1.2},{\"id\":\"p0506\",\"say\":\"Zero. Always zero: the days above cancel the days below. We need to stop the cancelling.\"},{\"id\":\"p0507\",\"say\":\"You could just drop the signs. The standard way is to square each distance: every square is positive, and one big miss counts far more than a few small ones, which for risk is what you want.\"},{\"id\":\"p0508\",\"say\":\"Average the squares, then take the square root to get back to percent: 2%.\"},{\"id\":\"p0509\",\"say\":\"That's the standard deviation, sigma: the typical distance from the average, with the big days counting extra.\"},{\"id\":\"p0510\",\"say\":\"Run all 2,528 days of the Dow through the same steps: 0.92%. On a typical day, this market moved a little under 1%, up or down.\"},{\"id\":\"p0511\",\"say\":\"And our coin, twenty flips of a fifth of a percent? 0.89%. We built it to match.\"}]",
+        "duration": 69.735,
         "parts": [
           {
             "id": "p0501",
             "start": 0,
-            "end": 4.394
+            "end": 3.604
           },
           {
             "id": "p0502",
-            "start": 4.574,
-            "end": 9.088
+            "start": 3.604,
+            "end": 4.604
           },
           {
             "id": "p0503",
-            "start": 9.268,
-            "end": 18.359
+            "start": 4.604,
+            "end": 13.059
           },
           {
             "id": "p0504",
-            "start": 18.539,
-            "end": 21.086
+            "start": 13.239,
+            "end": 19.108
           },
           {
             "id": "p0505",
-            "start": 21.266,
-            "end": 27.263
+            "start": 19.108,
+            "end": 20.308
           },
           {
             "id": "p0506",
-            "start": 27.443,
-            "end": 33.406
+            "start": 20.308,
+            "end": 26.657
           },
           {
             "id": "p0507",
-            "start": 33.586,
-            "end": 38.158
+            "start": 26.837,
+            "end": 38.232
           },
           {
             "id": "p0508",
-            "start": 38.338,
-            "end": 39.413
+            "start": 38.412,
+            "end": 43.176
           },
           {
             "id": "p0509",
-            "start": 39.593,
-            "end": 50.645
+            "start": 43.356,
+            "end": 49.771
           },
           {
             "id": "p0510",
-            "start": 50.825,
-            "end": 59.447
+            "start": 49.951,
+            "end": 62.163
           },
           {
             "id": "p0511",
-            "start": 59.627,
-            "end": 67.604
-          },
-          {
-            "id": "p0512",
-            "start": 67.604,
-            "end": 70.104
-          },
-          {
-            "id": "p0513",
-            "start": 70.104,
-            "end": 78.147
-          },
-          {
-            "id": "p0514",
-            "start": 78.327,
-            "end": 85.372
+            "start": 62.343,
+            "end": 69.385
           }
         ]
       },
@@ -1102,182 +815,202 @@
     },
     {
       "id": "bell-curve",
-      "title": "The bell and the ruler",
-      "short": "The bell",
-      "start": 372.76,
-      "end": 442.684,
+      "title": "The coin model",
+      "short": "The bell curve",
+      "start": 248.382,
+      "end": 294.708,
       "category": "mechanism",
       "chapter": "mechanism",
-      "hero": true,
       "camera": {
-        "shot": "Sunlit alabaster ground: Dow histogram + cobalt bell curve; pushes in on the LEFT foot (−4σ) and pulls back",
+        "shot": "Straight on the sunlit alabaster ground (obsidian only for \"the model breaks\").",
         "angle": "Flat, straight on",
-        "move": "Pushes in on the left foot (−4σ), pulls back",
-        "transition": "Coin pile slides off; histogram positions left-of-centre for bell preview, then centres"
+        "move": "Creeps in slowly; holds where the picture explains.",
+        "transition": "Carries the previous scene's end state; no hard cut."
       },
       "narration": [
         {
           "id": "p0601",
-          "say": "Mathematicians have a curve for exactly this shape. It is called the normal distribution: the bell curve."
+          "say": "Now we can draw the Dow's bell: its middle at the average, its width set by sigma."
         },
         {
           "id": "p0602",
-          "say": "Lay it over the market's pile, and at first glance it fits."
+          "say": "Lay it over the real pile, and it fits. At least, at first glance."
         },
         {
           "id": "p0603",
-          "say": "The bell has a remarkable property. Two numbers draw all of it. The average says where its middle goes. Sigma says how wide it spreads. Nothing else is needed."
+          "say": "Here's why finance loves it. Once you know sigma, the bell tells you how often to expect a day of any size."
         },
         {
           "id": "p0604",
-          "pause": "The σ handle stretches the bell to 2.0% (moving the 1σ mark to 2%) and glides back to 0.92%, then handles fold away.",
-          "seconds": 1.5
+          "say": "Within one sigma, up or down: about two days in three. Beyond three sigma, in either direction: about one day in 370. With about 250 trading days a year, that's once in a year and a half."
         },
         {
           "id": "p0605",
-          "say": "And for this market, where sigma is just under 1%, that turns sigma into a ruler."
+          "say": "And past that, the bell's tails fall away fast. Each extra sigma makes a day far rarer than the last."
         },
         {
           "id": "p0606",
-          "say": "Within one sigma of the average, the bell holds 68% of all days. About two days in three."
-        },
-        {
-          "id": "p0607",
-          "say": "Within two sigma, 95%. A day outside that comes about once a month."
-        },
-        {
-          "id": "p0608",
-          "say": "A day beyond three sigma: once in a year and a half."
-        },
-        {
-          "id": "p0609",
-          "say": "After that, the bell's feet fall away very fast. Four sigma: once in 63 years."
-        },
-        {
-          "id": "p0610",
-          "say": "Five sigma: once in 7,000 years. That is longer than writing has existed."
-        },
-        {
-          "id": "p0611",
-          "say": "Six sigma: once in two million years."
-        },
-        {
-          "id": "p0612",
-          "say": "This is why the bell is so attractive. Measure one number, and it tells you how often to expect a day of any size."
-        },
-        {
-          "id": "p0613",
-          "say": "That is the standard model. So let us use it."
+          "say": "That's the coin model of the market, and it's still the standard way finance measures risk. So let's test it."
         }
       ],
-      "purpose": "Lay the cobalt bell over the Dow histogram, prove two numbers draw it (without letting beginners conflate 1σ with 1%), and build the two-sided waiting-time ladder up to 6σ.",
+      "purpose": "The Dow's bell from mu and sigma fits at first glance; sigma as a ruler of how often: 1σ two days in three, 3σ once in 1.5 years; the tails fall away fast; the standard model, to be tested.",
       "visuals": [
-        "On \"bell curve\": cobalt curve draws cleanly on a right-side preview layer beside the dimmed left-shifted histogram.",
-        "On \"fits\": histogram centres at full width as the cobalt bell glides over the warm-stone piles.",
-        "On \"Two numbers\": μ handle slides bell sideways and back; σ handle stretches to σ = 2.0% (shifting 1σ out to 2%) and returns to σ = 0.92%.",
-        "On \"ruler\": handles fold away; second row of ticks (−3σ to +3σ) rules itself cleanly under the percent ticks, one every 0.92% from the average, so each sits a little inside its whole-percent neighbour.",
-        "On \"68%\": area under bell between ±1σ fills pale cobalt.",
-        "On \"95%\": fill widens to ±2σ; hairline ladder slip starts at right: BEYOND 2σ: ONCE A MONTH.",
-        "On \"three sigma\": fill widens to ±3σ; second rung: ONCE IN 1.5 YEARS.",
-        "On \"Four sigma\": camera pushes in on the bell's LEFT foot (−4σ, loss side), flat on the axis; third rung: ONCE IN 63 YEARS.",
-        "On \"Five sigma\": fourth rung: ONCE IN 7,000 YEARS.",
-        "On \"Six sigma\": fifth rung: ONCE IN 2,000,000 YEARS (logarithmic bar lengths).",
-        "On \"one number\": camera pulls back; thin cobalt underline ties σ = 0.92% to the ladder.",
-        "On \"use it\": sunlit alabaster begins its smooth dissolve to matte obsidian."
+        "On \"Now we can draw…\": The bell draws from μ and σ.",
+        "On \"Lay it over the…\": The bell over the pile; the middle columns peek over its crest.",
+        "On \"Here's why finance loves…\": The sigma ruler under the axis.",
+        "On \"Within one sigma, up…\": Fill ±1σ `2 DAYS IN 3`; the tails beyond ±3σ; `1 IN 370 DAYS ≈ ONCE IN 1.5 YEARS`.",
+        "On \"And past that, the…\": The foot loupe: the curve flat on the axis.",
+        "On \"That's the coin model…\": `THE STANDARD MODEL`."
       ],
       "motion": [],
-      "onScreen": [
-        "NORMAL MODEL (BELL CURVE)",
-        "μ ≈ +0.04% · σ = 2.0% → 0.92%",
-        "−3σ −2σ −1σ 0 +1σ +2σ +3σ",
-        "±1σ: 68%",
-        "±2σ: 95%",
-        "BEYOND 2σ: ONCE A MONTH",
-        "BEYOND 3σ: ONCE IN 1.5 YEARS",
-        "BEYOND 4σ: ONCE IN 63 YEARS",
-        "BEYOND 5σ: ONCE IN 7,000 YEARS",
-        "BEYOND 6σ: ONCE IN 2,000,000 YEARS"
-      ],
+      "onScreen": [],
       "keep": [
-        "Percent ticks and separate row of sigma ticks",
-        "Handle demo briefly shows σ = 2.0% so viewers don't think 1σ always equals 1%",
-        "Push in on the LEFT foot (−4σ) to set up SC 07's crash to the left",
-        "Two-sided waiting times: 1 month, 1.5 years, 63 years, 7,000 years, 2 million years"
+        "Percent ticks and a separate row of sigma ticks",
+        "Two-sided waits on screen: once a month, 1.5 years, 63 years, 7,000 years, 2 million years (spoken: 1σ and 3σ only)",
+        "A loupe on the LEFT foot (−4σ), toward the crash"
       ],
-      "establishes": [
-        "On the bell, days beyond a few sigma are almost impossible."
-      ],
-      "composition": "Bell and histogram own the alabaster ground; hairline ladder slip builds rung by rung on the right.",
-      "link": "Ground dissolves to matte obsidian for the first time; chart and ladder carry straight into 1987.",
+      "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
+      "link": "Hands its end state to the-edges.",
       "thumb": 0.7,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0601\",\"say\":\"Mathematicians have a curve for exactly this shape. It is called the normal distribution: the bell curve.\"},{\"id\":\"p0602\",\"say\":\"Lay it over the market's pile, and at first glance it fits.\"},{\"id\":\"p0603\",\"say\":\"The bell has a remarkable property. Two numbers draw all of it. The average says where its middle goes. Sigma says how wide it spreads. Nothing else is needed.\"},{\"id\":\"p0604\",\"pause\":\"The σ handle stretches the bell to 2.0% (moving the 1σ mark to 2%) and glides back to 0.92%, then handles fold away.\",\"seconds\":1.5},{\"id\":\"p0605\",\"say\":\"And for this market, where sigma is just under 1%, that turns sigma into a ruler.\"},{\"id\":\"p0606\",\"say\":\"Within one sigma of the average, the bell holds 68% of all days. About two days in three.\"},{\"id\":\"p0607\",\"say\":\"Within two sigma, 95%. A day outside that comes about once a month.\"},{\"id\":\"p0608\",\"say\":\"A day beyond three sigma: once in a year and a half.\"},{\"id\":\"p0609\",\"say\":\"After that, the bell's feet fall away very fast. Four sigma: once in 63 years.\"},{\"id\":\"p0610\",\"say\":\"Five sigma: once in 7,000 years. That is longer than writing has existed.\"},{\"id\":\"p0611\",\"say\":\"Six sigma: once in two million years.\"},{\"id\":\"p0612\",\"say\":\"This is why the bell is so attractive. Measure one number, and it tells you how often to expect a day of any size.\"},{\"id\":\"p0613\",\"say\":\"That is the standard model. So let us use it.\"}]",
-        "duration": 69.924,
+        "signature": "[{\"id\":\"p0601\",\"say\":\"Now we can draw the Dow's bell: its middle at the average, its width set by sigma.\"},{\"id\":\"p0602\",\"say\":\"Lay it over the real pile, and it fits. At least, at first glance.\"},{\"id\":\"p0603\",\"say\":\"Here's why finance loves it. Once you know sigma, the bell tells you how often to expect a day of any size.\"},{\"id\":\"p0604\",\"say\":\"Within one sigma, up or down: about two days in three. Beyond three sigma, in either direction: about one day in 370. With about 250 trading days a year, that's once in a year and a half.\"},{\"id\":\"p0605\",\"say\":\"And past that, the bell's tails fall away fast. Each extra sigma makes a day far rarer than the last.\"},{\"id\":\"p0606\",\"say\":\"That's the coin model of the market, and it's still the standard way finance measures risk. So let's test it.\"}]",
+        "duration": 46.326,
         "parts": [
           {
             "id": "p0601",
             "start": 0,
-            "end": 6.765
+            "end": 4.878
           },
           {
             "id": "p0602",
-            "start": 6.945,
-            "end": 10.444
+            "start": 5.058,
+            "end": 9.944
           },
           {
             "id": "p0603",
-            "start": 10.624,
-            "end": 20.566
+            "start": 10.124,
+            "end": 17.492
           },
           {
             "id": "p0604",
-            "start": 20.566,
-            "end": 22.066
+            "start": 17.672,
+            "end": 32.636
           },
           {
             "id": "p0605",
-            "start": 22.066,
-            "end": 27.786
+            "start": 32.816,
+            "end": 39.291
           },
           {
             "id": "p0606",
-            "start": 27.966,
-            "end": 34.635
+            "start": 39.471,
+            "end": 45.976
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-edges",
+      "title": "Before I count them",
+      "short": "The test",
+      "start": 294.708,
+      "end": 333.522,
+      "category": "twist",
+      "chapter": "twist",
+      "camera": {
+        "shot": "Straight on the sunlit alabaster ground (obsidian only for \"the model breaks\").",
+        "angle": "Flat, straight on",
+        "move": "Creeps in slowly; holds where the picture explains.",
+        "transition": "Carries the previous scene's end state; no hard cut."
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "If the model is right, the edges of the real pile should match the bell."
+        },
+        {
+          "id": "p0702",
+          "say": "Beyond three sigma, the bell expects about 7 days in these ten years. Before I count them, how many do you think there were?"
+        },
+        {
+          "id": "p0703",
+          "pause": "A silent hold: the picture does the work.",
+          "seconds": 1.5
+        },
+        {
+          "id": "p0704",
+          "say": "Twenty."
+        },
+        {
+          "id": "p0705",
+          "say": "Beyond four sigma, the bell expects one day in 63 years, so most decades should have none. These ten years had eight."
+        },
+        {
+          "id": "p0706",
+          "say": "Beyond five sigma, once in 7,000 years, longer than writing has existed. These ten years had three. And the last of the three is the very last day of our data: Friday, the 16th of October, nineteen eighty-seven."
+        },
+        {
+          "id": "p0707",
+          "say": "The next trading day was Monday."
+        }
+      ],
+      "purpose": "The test: beyond 3σ the bell expects ~7, the viewer guesses, the market had 20; 4σ: 8 where most decades have none; 5σ: 3, the last the Friday before the crash.",
+      "visuals": [
+        "On \"If the model is…\": The camera eases onto the edges; the tail days slide down as dots.",
+        "On \"Beyond three sigma, the…\": ±3σ ticks; 7 dashed outlines; `THE BELL ~7 · THE MARKET ?`",
+        "On \"Twenty.…\": The 20 dots turn crimson from the centre outward; `20`.",
+        "On \"Beyond four sigma, the…\": Only the 8 stay crimson, ringed.",
+        "On \"Beyond five sigma, once…\": The 3; the Friday tag.",
+        "On \"The next trading day…\": The Friday pulses; the ground starts to darken."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "keep": [
+        "Counts are the Dow's own, 17 Oct 1977 – 16 Oct 1987: beyond 3σ 20 days (bell 6.8), beyond 4σ 8 (bell 0.16), beyond 5σ 3; within ±1σ 1,846 (bell 1,726)",
+        "Tail days are counted as dots at their exact returns, never as whole columns"
+      ],
+      "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
+      "link": "Hands its end state to off-the-ruler.",
+      "thumb": 0.45,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0701\",\"say\":\"If the model is right, the edges of the real pile should match the bell.\"},{\"id\":\"p0702\",\"say\":\"Beyond three sigma, the bell expects about 7 days in these ten years. Before I count them, how many do you think there were?\"},{\"id\":\"p0703\",\"pause\":\"A silent hold: the picture does the work.\",\"seconds\":1.5},{\"id\":\"p0704\",\"say\":\"Twenty.\"},{\"id\":\"p0705\",\"say\":\"Beyond four sigma, the bell expects one day in 63 years, so most decades should have none. These ten years had eight.\"},{\"id\":\"p0706\",\"say\":\"Beyond five sigma, once in 7,000 years, longer than writing has existed. These ten years had three. And the last of the three is the very last day of our data: Friday, the 16th of October, nineteen eighty-seven.\"},{\"id\":\"p0707\",\"say\":\"The next trading day was Monday.\"}]",
+        "duration": 38.814,
+        "parts": [
+          {
+            "id": "p0701",
+            "start": 0,
+            "end": 4.006
           },
           {
-            "id": "p0607",
-            "start": 34.815,
-            "end": 39.832
+            "id": "p0702",
+            "start": 4.186,
+            "end": 11.702
           },
           {
-            "id": "p0608",
-            "start": 40.012,
-            "end": 43.331
+            "id": "p0703",
+            "start": 11.702,
+            "end": 13.202
           },
           {
-            "id": "p0609",
-            "start": 43.511,
-            "end": 49.892
+            "id": "p0704",
+            "start": 13.202,
+            "end": 13.782
           },
           {
-            "id": "p0610",
-            "start": 50.072,
-            "end": 55.667
+            "id": "p0705",
+            "start": 13.962,
+            "end": 21.717
           },
           {
-            "id": "p0611",
-            "start": 55.847,
-            "end": 58.636
+            "id": "p0706",
+            "start": 21.897,
+            "end": 36.203
           },
           {
-            "id": "p0612",
-            "start": 58.816,
-            "end": 66.378
-          },
-          {
-            "id": "p0613",
-            "start": 66.558,
-            "end": 69.574
+            "id": "p0707",
+            "start": 36.383,
+            "end": 38.464
           }
         ]
       },
@@ -1285,140 +1018,116 @@
     },
     {
       "id": "off-the-ruler",
-      "title": "1987 on the ruler",
-      "short": "Off the ruler",
-      "start": 442.684,
-      "end": 485.56,
+      "title": "Off the ruler",
+      "short": "19 October 1987",
+      "start": 333.522,
+      "end": 378.878,
       "category": "twist",
       "chapter": "twist",
-      "hero": true,
       "camera": {
-        "shot": "Full matte obsidian ground: axis breaks far left to crisp crimson 1987 marker; ladder takes centre",
+        "shot": "Straight on the sunlit alabaster ground (obsidian only for \"the model breaks\").",
         "angle": "Flat, straight on",
-        "move": "Pulls back to the left as axis breaks",
-        "transition": "Alabaster dissolves smoothly to matte obsidian; chart stays anchored"
+        "move": "Creeps in slowly; holds where the picture explains.",
+        "transition": "Carries the previous scene's end state; no hard cut."
       },
       "narration": [
         {
-          "id": "p0701",
-          "say": "This histogram is the Dow Jones right up to Friday, the 16th of October, nineteen eighty-seven. Its sigma was just under 1% a day. An ordinary market."
+          "id": "p0801",
+          "say": "Monday, the 19th of October, nineteen eighty-seven. Prices fall from the opening bell, steady for a while late in the morning, and then collapse."
         },
         {
-          "id": "p0702",
-          "say": "Now add Monday, the 19th of October: minus 22.6%. More than 20 sigma."
+          "id": "p0802",
+          "say": "By the close, the Dow has lost 22.6%. In a single day."
         },
         {
-          "id": "p0703",
-          "say": "Our ruler stopped at six. Keep climbing. Seven sigma: once in a billion and a half years."
+          "id": "p0803",
+          "say": "On our ruler, that's not a five-sigma day. It's more than twenty-four sigma."
         },
         {
-          "id": "p0704",
-          "say": "Ten sigma: a wait whose number of days has 23 digits."
+          "id": "p0804",
+          "say": "How rare does the bell say that is? At seven sigma, it's already once in a billion and a half years."
         },
         {
-          "id": "p0705",
-          "say": "Twenty sigma: 89 digits."
+          "id": "p0805",
+          "say": "At twenty sigma, the wait is a number of days with 89 digits. The universe is about five trillion days old. That's 13 digits."
         },
         {
-          "id": "p0706",
-          "say": "The universe is about five trillion days old. Thirteen digits."
+          "id": "p0806",
+          "say": "The model doesn't call this day unlikely. It calls it impossible."
         },
         {
-          "id": "p0707",
-          "say": "The model does not call this day unlikely. It calls it impossible."
-        },
-        {
-          "id": "p0708",
-          "pause": "The lone crimson marker and the distant cobalt bell hold in silence.",
+          "id": "p0807",
+          "pause": "A silent hold: the picture does the work.",
           "seconds": 1.5
         },
         {
-          "id": "p0709",
-          "say": "And there it is, in the record books."
+          "id": "p0808",
+          "say": "Nearly forty years later, no day has come close."
         }
       ],
-      "purpose": "Drop Monday 19 Oct 1987 directly onto its own 1977–1987 Dow histogram in obsidian crash mode, and reveal the 89-digit vs 13-digit wait comparison fresh.",
+      "purpose": "Monday 19 Oct 1987 on the same ruler: −22.6%, more than 24 sigma; 7σ a billion and a half years, 20σ 89 digits of days against the universe's 13; impossible; no day has come close.",
       "visuals": [
-        "On \"Friday, the 16th\": label DOW 1977–1987 · σ = 0.92% sits under the pile; bell and Dow histogram hold compact at right of obsidian ground.",
-        "On \"minus 22.6%\": tag 19 OCT 1987 types on; axis breaks (//) far left; crisp crimson pin & minimum-visibility marker (6–8 px + callout) lands at −22.6%.",
-        "On \"Seven sigma\": ladder glides to centre and adds 7σ rung.",
-        "On \"Ten sigma\": rung prints 23 digits: 66,000,000,000,000,000,000,000 DAYS.",
-        "On \"Twenty sigma\": first reveal of the 89-digit number wrapping across two full lines.",
-        "On \"five trillion\": directly beneath it, right-aligned to the same edge, the short 13-digit row.",
-        "On \"impossible\": ladder slides off; long dimension line joins crimson marker to distant cobalt bell.",
-        "On \"record books\": hairline ledger 2,246.74 → 1,738.74 returns beside the crimson marker."
+        "On \"Monday, the 19th of…\": Obsidian; the day's path draws 9:30 → 4:00 (shape; placeholder levels).",
+        "On \"By the close, the…\": `−22.6%`.",
+        "On \"On our ruler, that's…\": The pile shrinks right; the axis runs far left; the crimson pin at −22.6%, `24.6σ`.",
+        "On \"How rare does the…\": The ladder's 7σ rung.",
+        "On \"At twenty sigma, the…\": The digit rows (10σ on screen only).",
+        "On \"The model doesn't call…\": `THE MODEL: IMPOSSIBLE`, the dimension line.",
+        "On \"Nearly forty years later,…\": The closes ledger: 2,246.74 → 1,738.74."
       ],
       "motion": [],
-      "onScreen": [
-        "DOW 1977–1987 · σ = 0.92%",
-        "19 OCT 1987",
-        "1 DAY · −22.6% · MORE THAN 20σ",
-        "7σ: ONCE IN 1,500,000,000 YEARS",
-        "10σ: 66,000,000,000,000,000,000,000 DAYS",
-        "20σ: ~2 FOLLOWED BY 88 ZEROS (89 DIGITS)",
-        "AGE OF THE UNIVERSE: 5,000,000,000,000 DAYS (13 DIGITS)",
-        "THE MODEL: IMPOSSIBLE",
-        "2,246.74 → 1,738.74"
-      ],
+      "onScreen": [],
       "keep": [
         "First dark obsidian scene in the episode for maximum contrast",
         "Minimum-visibility crimson pin/marker at −22.6% (never an invisible 0.3 px sliver)",
         "10σ rounded cleanly to 66,000,...; 89 digits vs 13 digits revealed fresh here"
       ],
-      "establishes": [
-        "The bell does not rate 1987 as rare; it rules it out."
-      ],
-      "composition": "Compact Dow histogram at far right, lone crimson marker at far left, ladder central while spoken.",
-      "link": "Matte obsidian dissolves smoothly back to sunlit alabaster as the broken axis closes up to −5.5% … +5.5%.",
+      "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
+      "link": "Hands its end state to fat-tails.",
       "thumb": 0.3,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0701\",\"say\":\"This histogram is the Dow Jones right up to Friday, the 16th of October, nineteen eighty-seven. Its sigma was just under 1% a day. An ordinary market.\"},{\"id\":\"p0702\",\"say\":\"Now add Monday, the 19th of October: minus 22.6%. More than 20 sigma.\"},{\"id\":\"p0703\",\"say\":\"Our ruler stopped at six. Keep climbing. Seven sigma: once in a billion and a half years.\"},{\"id\":\"p0704\",\"say\":\"Ten sigma: a wait whose number of days has 23 digits.\"},{\"id\":\"p0705\",\"say\":\"Twenty sigma: 89 digits.\"},{\"id\":\"p0706\",\"say\":\"The universe is about five trillion days old. Thirteen digits.\"},{\"id\":\"p0707\",\"say\":\"The model does not call this day unlikely. It calls it impossible.\"},{\"id\":\"p0708\",\"pause\":\"The lone crimson marker and the distant cobalt bell hold in silence.\",\"seconds\":1.5},{\"id\":\"p0709\",\"say\":\"And there it is, in the record books.\"}]",
-        "duration": 42.876,
+        "signature": "[{\"id\":\"p0801\",\"say\":\"Monday, the 19th of October, nineteen eighty-seven. Prices fall from the opening bell, steady for a while late in the morning, and then collapse.\"},{\"id\":\"p0802\",\"say\":\"By the close, the Dow has lost 22.6%. In a single day.\"},{\"id\":\"p0803\",\"say\":\"On our ruler, that's not a five-sigma day. It's more than twenty-four sigma.\"},{\"id\":\"p0804\",\"say\":\"How rare does the bell say that is? At seven sigma, it's already once in a billion and a half years.\"},{\"id\":\"p0805\",\"say\":\"At twenty sigma, the wait is a number of days with 89 digits. The universe is about five trillion days old. That's 13 digits.\"},{\"id\":\"p0806\",\"say\":\"The model doesn't call this day unlikely. It calls it impossible.\"},{\"id\":\"p0807\",\"pause\":\"A silent hold: the picture does the work.\",\"seconds\":1.5},{\"id\":\"p0808\",\"say\":\"Nearly forty years later, no day has come close.\"}]",
+        "duration": 45.356,
         "parts": [
           {
-            "id": "p0701",
+            "id": "p0801",
             "start": 0,
-            "end": 9.945
+            "end": 8.969
           },
           {
-            "id": "p0702",
-            "start": 10.125,
-            "end": 16.94
+            "id": "p0802",
+            "start": 9.149,
+            "end": 14.52
           },
           {
-            "id": "p0703",
-            "start": 17.12,
-            "end": 22.898
+            "id": "p0803",
+            "start": 14.7,
+            "end": 19.153
           },
           {
-            "id": "p0704",
-            "start": 23.078,
-            "end": 27.498
+            "id": "p0804",
+            "start": 19.333,
+            "end": 26.451
           },
           {
-            "id": "p0705",
-            "start": 27.678,
-            "end": 29.866
+            "id": "p0805",
+            "start": 26.631,
+            "end": 35.615
           },
           {
-            "id": "p0706",
-            "start": 30.046,
-            "end": 34.363
+            "id": "p0806",
+            "start": 35.795,
+            "end": 40.007
           },
           {
-            "id": "p0707",
-            "start": 34.543,
-            "end": 39.006
+            "id": "p0807",
+            "start": 40.007,
+            "end": 41.507
           },
           {
-            "id": "p0708",
-            "start": 39.006,
-            "end": 40.506
-          },
-          {
-            "id": "p0709",
-            "start": 40.506,
-            "end": 42.526
+            "id": "p0808",
+            "start": 41.507,
+            "end": 45.006
           }
         ]
       },
@@ -1426,313 +1135,214 @@
     },
     {
       "id": "fat-tails",
-      "title": "Fat tails",
+      "title": "Where the reasoning broke",
       "short": "Fat tails",
-      "start": 485.56,
-      "end": 586.932,
+      "start": 378.878,
+      "end": 445.658,
       "category": "twist",
       "chapter": "twist",
-      "hero": true,
       "camera": {
-        "shot": "Sunlit alabaster ground: pushes in on the tails (beyond ±2.5%), where days become dots at their exact returns; pulls back; then side-by-side comparison",
+        "shot": "Straight on the sunlit alabaster ground (obsidian only for \"the model breaks\").",
         "angle": "Flat, straight on",
-        "move": "Pushes in on tails, pulls back",
-        "transition": "Obsidian dissolves to sunlit alabaster; broken axis closes smoothly"
+        "move": "Creeps in slowly; holds where the picture explains.",
+        "transition": "Carries the previous scene's end state; no hard cut."
       },
       "narration": [
         {
-          "id": "p0801",
-          "say": "One freak day could be waved away. So go back to those ten ordinary years before the crash, and look closely at the edges of the pile."
+          "id": "p0901",
+          "say": "So the model is broken. And not by one freak day: the pile was warning us all along."
         },
         {
-          "id": "p0802",
-          "say": "Beyond three sigma, the bell expects about 7 days out of 2,500."
+          "id": "p0902",
+          "say": "Look again, closely. The real middle stands taller than the bell: more very quiet days than the model expects. The shoulders are thinner. And the edges are fatter: more violent days."
         },
         {
-          "id": "p0803",
-          "say": "Count the real days. Twenty."
-        },
-        {
-          "id": "p0804",
-          "pause": "Hold on the 7 vs 20 gap as the crimson counter settles.",
-          "seconds": 2
-        },
-        {
-          "id": "p0805",
-          "say": "Beyond four sigma, the bell allows one day in 63 years. This single decade has 8."
-        },
-        {
-          "id": "p0806",
-          "say": "Beyond five sigma, one day in 7,000 years. This decade has three. And the last of them is the final block on the pile: Friday, the 16th of October, nineteen eighty-seven. The last trading day before the crash."
-        },
-        {
-          "id": "p0807",
-          "say": "And look at the middle. The real pile stands taller than the bell there. The market has more very quiet days than the model expects, and more violent ones, with fewer in between."
-        },
-        {
-          "id": "p0808",
+          "id": "p0903",
           "say": "Statisticians call this shape fat tails."
         },
         {
-          "id": "p0809",
-          "say": "It did not end in nineteen eighty-seven. A 7% fall in one day is more than seven sigma: by the bell, at least a billion and a half years apart. Since that Monday, the Dow has fallen 7% or more nine more times."
+          "id": "p0904",
+          "say": "So where did our reasoning go wrong? Not in the arithmetic. In that one assumption: the pushes are independent."
         },
         {
-          "id": "p0810",
-          "say": "Why does the bell fail out here? Remember where it comes from: many small pushes, each independent of the others."
+          "id": "p0905",
+          "say": "A coin never knows what the last flip did. People do. On some days, people sell because other people are selling."
         },
         {
-          "id": "p0811",
-          "say": "On most days that describes a market well. But on some days people sell because other people are selling. The pushes stop being independent. They line up."
+          "id": "p0906",
+          "say": "The pushes stop being independent. They line up, and a day that should have been a ripple becomes a crash."
         },
         {
-          "id": "p0812",
-          "say": "So, is the stock market random? From one day to the next, yes. Random enough that a coin can pass for it."
+          "id": "p0907",
+          "say": "And wild days come in bunches. In these ten years, the market's own sigma swung between about half a percent and 1.7%. One fixed sigma can't describe both the calm and the storms."
         },
         {
-          "id": "p0813",
-          "say": "But it is not the bell curve's kind of random. Even a thousand independent coins have no October nineteen eighty-seven in them. A market does."
+          "id": "p0908",
+          "say": "It didn't stop in nineteen eighty-seven. By the bell we measured, a fall of 7% in one day should come less than once in a billion and a half years. Since that Monday, the Dow has had nine."
         }
       ],
-      "purpose": "Prove fat tails inside the pre-crash decade itself (20 days beyond 3σ, 8 beyond 4σ, 3 beyond 5σ, the last of them the Friday before the crash), show 9 more 7%+ falls after 1987 (consistent 1.5B-year 7σ wait), explain why independence breaks via cascading pushes from 0%, and answer the title cleanly in matching percent units.",
+      "purpose": "The pile warned us: taller middle, thinner shoulders, fatter edges (fat tails); the assumption that broke: independent pushes; people sell because others sell; wild days come in bunches; nine more 7% falls.",
       "visuals": [
-        "On \"edges of the pile\": camera pushes in on the tails (beyond ±2.5%); the blocks there slide down onto the axis as dots at their exact returns, so a sigma line can pass between them; hairline ticks stand at ±3σ (−2.72%, +2.81%), ±4σ and ±5σ.",
-        "On \"about 7 days\": area under the cobalt bell beyond ±3σ outlines itself with 7 faint dashed dot outlines.",
-        "On \"Twenty\": the real dots beyond ±3σ fill crimson one by one as a counter ticks past 7 up to 20.",
-        "On pause (2.0 s): counter holds: 7 vs 20.",
-        "On \"has 8\": the eight dots beyond ±4σ get crimson rings.",
-        "On \"has three\": the three dots beyond ±5σ each take a date: 17 AUG 1982 +4.9%, 11 SEP 1986 −4.6%, 16 OCT 1987 −4.6%; on \"Friday\" the last one pulses and its tag grows: FRI 16 OCT 1987 · THE DAY BEFORE.",
-        "On \"the middle\": dots rise back into their columns; camera pulls back; the warm-stone peak standing above the cobalt bell highlights at centre; the bell's excess at the shoulders dims.",
-        "On \"fat tails\": both crimson-hatched tails receive clean labels.",
-        "On \"nine more times\": hairline slip slides in with 9 dated rows, each fall a crimson bar to scale.",
-        "On \"many small pushes\": slip slides off; mixed small up/down arrows at 0% cancel into a short arrow dropping a warm-stone tile near centre.",
-        "On \"line up\": starting from 0%, arrows flip one after another to point left/down, summing into one long crimson arrow that drives the tile horizontally out into the left tail.",
-        "On \"random?\": a calm 100-day stretch of the Dow and a 100-day chart drawn by SC 05's 20-flip coin (steps of varied size, scaled to the same sigma; not Malkiel's one-flip chart, whose equal steps give it away) sit side by side unlabelled, then reveal labels COIN · MARKET.",
-        "On \"bell curve's kind\": both pull back to ten-year scale, compared in matching percent units: the coin's worst day in ten years (about −3%) against the market's cliff (−22.6%)."
+        "On \"So the model is…\": Back to alabaster; the pile and the bell full size.",
+        "On \"Look again, closely. The…\": Hatching: middle above the bell (crimson), shoulders below (cobalt), the tails (crimson).",
+        "On \"Statisticians call this shape…\": `FAT TAILS`.",
+        "On \"So where did our…\": `INDEPENDENT` returns, as in scene 4.",
+        "On \"A coin never knows…\": Pushes on one day's strip, cancelling.",
+        "On \"The pushes stop being…\": The arrows flip left one after another; the tile slides to −22.6%.",
+        "On \"And wild days come…\": The ten-year strip with its 60-day sigma (0.51% … 1.67%) against the fixed 0.92%.",
+        "On \"It didn't stop in…\": The nine-falls slip, bars to scale; `7% = 7.65σ`."
       ],
       "motion": [],
-      "onScreen": [
-        "THE BELL: ~7 DAYS",
-        "THE MARKET: 20 DAYS",
-        "BEYOND 4σ · BELL: 1 IN 63 YRS · MARKET: 8 IN 10 YRS",
-        "BEYOND 5σ · BELL: 1 IN 7,000 YRS · MARKET: 3 IN 10 YRS",
-        "FRI 16 OCT 1987 · −4.6% · THE DAY BEFORE",
-        "−1σ TO +1σ · BELL: 1,726 · MARKET: 1,846",
-        "FAT TAILS",
-        "1987 −8.0% · 1997 −7.2% · 2001 −7.1% · 2008 −7.3% −7.9% −7.7% · 2020 −7.8% −10.0% −12.9%",
-        "INDEPENDENT",
-        "NOT INDEPENDENT",
-        "COIN · MARKET",
-        "THE COIN'S WORST DAY: ABOUT −3% · THE MARKET'S: −22.6%"
-      ],
+      "onScreen": [],
       "keep": [
-        "Counts are the Dow's own, 17 Oct 1977 – 16 Oct 1987: beyond 3σ 20 days (bell 6.8), beyond 4σ 8 (bell 0.16), beyond 5σ 3; within ±1σ 1,846 (bell 1,726)",
-        "Tail days are counted as dots at their exact returns: the sigma lines (−2.72%, +2.81% …) fall inside columns, so whole columns can never be lit for a count",
-        "7σ wait time stays consistent at 1.5 billion years (matching SC 07); a 7% fall is 7.65σ, said as \"more than seven\"; nine post-1987 falls counted from the Dow's closes to 27 Nov 2026",
-        "\"Since that Monday\", not \"since that October\": the first of the nine is 26 Oct 1987",
-        "Cascading arrows start at 0% and drive the tile horizontally into the left tail",
-        "Calm Dow stretch against the 20-flip coin, unlabelled in beat 12; matching % units (about −3% vs −22.6%) in beat 13"
+        "Within ±1σ 1,846 days against the bell's 1,726",
+        "The Dow's own 60-day sigma, 0.51% … 1.67%, against the fixed 0.92%",
+        "7σ wait stays 1.5 billion years; a 7% fall is 7.65σ; nine falls of 7% or more since 19 Oct 1987, counted from the Dow's closes to 27 Nov 2026",
+        "\"Since that Monday\", not \"since that October\""
       ],
-      "establishes": [
-        "The bell fits ordinary days and misses extreme ones because crowd selling breaks independence.",
-        "The market is random day to day, but with fat tails."
-      ],
-      "composition": "Tails large while counted, days as dots on the axis; whole chart; 9-crash slip; arrow cascade from 0% to left tail; two clean charts side by side.",
-      "link": "Histogram shrinks unboxed to the left for SC 09's home frame.",
+      "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
+      "link": "Hands its end state to the-answer.",
       "thumb": 0.25,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0801\",\"say\":\"One freak day could be waved away. So go back to those ten ordinary years before the crash, and look closely at the edges of the pile.\"},{\"id\":\"p0802\",\"say\":\"Beyond three sigma, the bell expects about 7 days out of 2,500.\"},{\"id\":\"p0803\",\"say\":\"Count the real days. Twenty.\"},{\"id\":\"p0804\",\"pause\":\"Hold on the 7 vs 20 gap as the crimson counter settles.\",\"seconds\":2},{\"id\":\"p0805\",\"say\":\"Beyond four sigma, the bell allows one day in 63 years. This single decade has 8.\"},{\"id\":\"p0806\",\"say\":\"Beyond five sigma, one day in 7,000 years. This decade has three. And the last of them is the final block on the pile: Friday, the 16th of October, nineteen eighty-seven. The last trading day before the crash.\"},{\"id\":\"p0807\",\"say\":\"And look at the middle. The real pile stands taller than the bell there. The market has more very quiet days than the model expects, and more violent ones, with fewer in between.\"},{\"id\":\"p0808\",\"say\":\"Statisticians call this shape fat tails.\"},{\"id\":\"p0809\",\"say\":\"It did not end in nineteen eighty-seven. A 7% fall in one day is more than seven sigma: by the bell, at least a billion and a half years apart. Since that Monday, the Dow has fallen 7% or more nine more times.\"},{\"id\":\"p0810\",\"say\":\"Why does the bell fail out here? Remember where it comes from: many small pushes, each independent of the others.\"},{\"id\":\"p0811\",\"say\":\"On most days that describes a market well. But on some days people sell because other people are selling. The pushes stop being independent. They line up.\"},{\"id\":\"p0812\",\"say\":\"So, is the stock market random? From one day to the next, yes. Random enough that a coin can pass for it.\"},{\"id\":\"p0813\",\"say\":\"But it is not the bell curve's kind of random. Even a thousand independent coins have no October nineteen eighty-seven in them. A market does.\"}]",
-        "duration": 101.372,
+        "signature": "[{\"id\":\"p0901\",\"say\":\"So the model is broken. And not by one freak day: the pile was warning us all along.\"},{\"id\":\"p0902\",\"say\":\"Look again, closely. The real middle stands taller than the bell: more very quiet days than the model expects. The shoulders are thinner. And the edges are fatter: more violent days.\"},{\"id\":\"p0903\",\"say\":\"Statisticians call this shape fat tails.\"},{\"id\":\"p0904\",\"say\":\"So where did our reasoning go wrong? Not in the arithmetic. In that one assumption: the pushes are independent.\"},{\"id\":\"p0905\",\"say\":\"A coin never knows what the last flip did. People do. On some days, people sell because other people are selling.\"},{\"id\":\"p0906\",\"say\":\"The pushes stop being independent. They line up, and a day that should have been a ripple becomes a crash.\"},{\"id\":\"p0907\",\"say\":\"And wild days come in bunches. In these ten years, the market's own sigma swung between about half a percent and 1.7%. One fixed sigma can't describe both the calm and the storms.\"},{\"id\":\"p0908\",\"say\":\"It didn't stop in nineteen eighty-seven. By the bell we measured, a fall of 7% in one day should come less than once in a billion and a half years. Since that Monday, the Dow has had nine.\"}]",
+        "duration": 66.78,
         "parts": [
           {
-            "id": "p0801",
+            "id": "p0901",
             "start": 0,
-            "end": 7.524
+            "end": 5.708
           },
           {
-            "id": "p0802",
-            "start": 7.704,
-            "end": 13.007
+            "id": "p0902",
+            "start": 5.888,
+            "end": 17.871
           },
           {
-            "id": "p0803",
-            "start": 13.187,
-            "end": 14.5
+            "id": "p0903",
+            "start": 18.051,
+            "end": 20.958
           },
           {
-            "id": "p0804",
-            "start": 14.5,
-            "end": 16.5
+            "id": "p0904",
+            "start": 21.138,
+            "end": 28.169
           },
           {
-            "id": "p0805",
-            "start": 16.5,
-            "end": 23.12
+            "id": "p0905",
+            "start": 28.349,
+            "end": 35.475
           },
           {
-            "id": "p0806",
-            "start": 23.3,
-            "end": 38.821
+            "id": "p0906",
+            "start": 35.655,
+            "end": 41.794
           },
           {
-            "id": "p0807",
-            "start": 39.001,
-            "end": 49.298
+            "id": "p0907",
+            "start": 41.974,
+            "end": 54.91
           },
           {
-            "id": "p0808",
-            "start": 49.478,
-            "end": 52.349
-          },
-          {
-            "id": "p0809",
-            "start": 52.529,
-            "end": 68.017
-          },
-          {
-            "id": "p0810",
-            "start": 68.197,
-            "end": 75.1
-          },
-          {
-            "id": "p0811",
-            "start": 75.28,
-            "end": 84.954
-          },
-          {
-            "id": "p0812",
-            "start": 85.134,
-            "end": 92.296
-          },
-          {
-            "id": "p0813",
-            "start": 92.476,
-            "end": 101.022
+            "id": "p0908",
+            "start": 55.09,
+            "end": 66.43
           }
         ]
       },
       "visualClocks": []
     },
     {
-      "id": "fact-sheet-volatility",
-      "title": "Volatility, stamped",
-      "short": "Fact sheet",
-      "start": 586.932,
-      "end": 634.553,
+      "id": "the-answer",
+      "title": "Random, but not a coin",
+      "short": "The answer",
+      "start": 445.658,
+      "end": 489.719,
       "category": "close",
       "chapter": "close",
       "camera": {
-        "shot": "Home frame on sunlit alabaster: compact unboxed histogram left, the unbranded fund fact sheet right; dissolves to matte obsidian for last two lines",
+        "shot": "Straight on the sunlit alabaster ground (obsidian only for \"the model breaks\").",
         "angle": "Flat, straight on",
-        "move": "Holds",
-        "transition": "Fact sheet slides onto the right; final two lines dissolve to matte obsidian"
+        "move": "Creeps in slowly; holds where the picture explains.",
+        "transition": "Carries the previous scene's end state; no hard cut."
       },
       "narration": [
         {
-          "id": "p0901",
-          "say": "Here is where you will meet this number in real life."
+          "id": "p1001",
+          "say": "So, is the stock market random? From one day to the next, you can hardly predict which way it will go. A coin can pass for it."
         },
         {
-          "id": "p0902",
-          "say": "Every investment fund publishes a fact sheet, and on it there is a line called volatility."
+          "id": "p1002",
+          "say": "But pull back to ten years of days. The coin's worst day is about minus 3%. The market's is minus 22.6%."
         },
         {
-          "id": "p0903",
-          "say": "For this fund: 15.8% a year. Funds quote it per year, but it is the same measurement we made. It works out to about 1% a day."
+          "id": "p1003",
+          "say": "So the market is random. Just not the coin's kind of random."
         },
         {
-          "id": "p0904",
-          "say": "You now know exactly what that line is. It is sigma: the width of the pile of the fund's returns."
+          "id": "p1004",
+          "say": "You'll meet sigma on every fund's fact sheet, under the name volatility. This one says 15.8% a year, about 1% a day."
         },
         {
-          "id": "p0905",
-          "say": "And you know its blind spot. Volatility describes the ordinary days, and it trusts the bell for everything beyond them."
+          "id": "p1005",
+          "say": "It tells you how rough an ordinary day will be. It tells you nothing about how bad the worst day can get."
         },
         {
-          "id": "p0906",
-          "say": "It tells you how rough a normal day will be. It does not tell you how bad the worst day can get."
-        },
-        {
-          "id": "p0907",
-          "say": "On the 19th of October nineteen eighty-seven, the bell's answer to that was: impossible."
-        },
-        {
-          "id": "p0908",
-          "say": "The market's answer is still the record."
+          "id": "p1006",
+          "say": "A coin has no October nineteen eighty-seven in it. A market does."
         }
       ],
-      "purpose": "Stamp the first annualized number (15.8%) onto the unbranded GLOBAL EQUITY FUND fact sheet with its blind spot, and close on −22.6% on matte obsidian.",
+      "purpose": "Day to day a coin can pass for the market; over ten years the coin's worst day is −3%, the market's −22.6%; volatility on a fact sheet is sigma, with its blind spot; a coin has no October 1987 in it.",
       "visuals": [
-        "On \"real life\": wafer-thin hairline fund fact sheet (GLOBAL EQUITY FUND, unbranded; clean 5-row metric table, no premature drawdown chart) slides onto the right; rows 2–5 faint.",
-        "On \"volatility\": top row VOLATILITY (ANNUALIZED) darkens crisply.",
-        "On \"15.8%\": 15.8% stamps into the row; clean sub-line prints ≈ 1.0% A DAY.",
-        "On \"sigma\": on the compact Dow histogram at left, the cobalt ±1σ band lights up with its own two figures, 0.92% A DAY ≈ 14.6% A YEAR; a hairline leader ties it to the fund's 15.8% A YEAR ≈ 1.0% A DAY: the same measurement in the same two units, the fund a little rougher than the Dow was.",
-        "On \"blind spot\": crisp crimson hairline stamp BLIND SPOT: ASSUMES THE BELL lands beside 15.8%; histogram tails hatch crimson.",
-        "On \"worst day\": cobalt band pulses once, then broken axis shoots left to the crimson 1987 marker.",
-        "On \"impossible\": fact sheet clears as ground dissolves to matte obsidian one last time: lone crimson marker and distant cobalt bell.",
-        "On \"the record\": −22.6% holds alone on matte obsidian."
+        "On \"So, is the stock…\": The opening's two charts again.",
+        "On \"But pull back to…\": Each pulls back to ten years of daily returns.",
+        "On \"You'll meet sigma on…\": The fact sheet slides in; 15.8% stamps.",
+        "On \"It tells you how…\": `BLIND SPOT: ASSUMES THE BELL`; the dashed `WORST DROP —`.",
+        "On \"A coin has no…\": Obsidian; `−22.6%` large."
       ],
       "motion": [],
-      "onScreen": [
-        "GLOBAL EQUITY FUND · FACT SHEET",
-        "VOLATILITY (ANNUALIZED): 15.8%",
-        "≈ 1.0% A DAY",
-        "THE DOW, 1977–87: σ = 0.92% A DAY ≈ 14.6% A YEAR",
-        "BLIND SPOT: ASSUMES THE BELL",
-        "THE MODEL: IMPOSSIBLE",
-        "−22.6%"
-      ],
+      "onScreen": [],
       "keep": [
-        "Unbranded GLOBAL EQUITY FUND: Meridian is an active fund family and Halcyon was a real New York firm until 2018",
-        "Annualized volatility 15.8% bridged to ≈ 1.0% a day; the Dow's band beside it carries its own 0.92% a day ≈ 14.6% a year, so the leader never ties 0.92% to 15.8%",
+        "Unbranded GLOBAL EQUITY FUND",
+        "Annualized volatility 15.8% bridged to ≈ 1.0% a day",
+        "The coin's worst day is computed from its ten years of coin days (−3.2%)",
         "Blind spot: assumes the bell"
       ],
-      "composition": "Compact unboxed histogram left, wafer-thin fact sheet slip right; then matte obsidian with one crimson number.",
-      "link": "Closes the video; end card and playlist follow.",
-      "thumb": 0.4,
+      "composition": "One subject at the centre, largest; earlier objects cleared or stepped back.",
+      "link": "Ends the episode.",
+      "thumb": 0.45,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0901\",\"say\":\"Here is where you will meet this number in real life.\"},{\"id\":\"p0902\",\"say\":\"Every investment fund publishes a fact sheet, and on it there is a line called volatility.\"},{\"id\":\"p0903\",\"say\":\"For this fund: 15.8% a year. Funds quote it per year, but it is the same measurement we made. It works out to about 1% a day.\"},{\"id\":\"p0904\",\"say\":\"You now know exactly what that line is. It is sigma: the width of the pile of the fund's returns.\"},{\"id\":\"p0905\",\"say\":\"And you know its blind spot. Volatility describes the ordinary days, and it trusts the bell for everything beyond them.\"},{\"id\":\"p0906\",\"say\":\"It tells you how rough a normal day will be. It does not tell you how bad the worst day can get.\"},{\"id\":\"p0907\",\"say\":\"On the 19th of October nineteen eighty-seven, the bell's answer to that was: impossible.\"},{\"id\":\"p0908\",\"say\":\"The market's answer is still the record.\"}]",
-        "duration": 47.621,
+        "signature": "[{\"id\":\"p1001\",\"say\":\"So, is the stock market random? From one day to the next, you can hardly predict which way it will go. A coin can pass for it.\"},{\"id\":\"p1002\",\"say\":\"But pull back to ten years of days. The coin's worst day is about minus 3%. The market's is minus 22.6%.\"},{\"id\":\"p1003\",\"say\":\"So the market is random. Just not the coin's kind of random.\"},{\"id\":\"p1004\",\"say\":\"You'll meet sigma on every fund's fact sheet, under the name volatility. This one says 15.8% a year, about 1% a day.\"},{\"id\":\"p1005\",\"say\":\"It tells you how rough an ordinary day will be. It tells you nothing about how bad the worst day can get.\"},{\"id\":\"p1006\",\"say\":\"A coin has no October nineteen eighty-seven in it. A market does.\"}]",
+        "duration": 44.061,
         "parts": [
           {
-            "id": "p0901",
+            "id": "p1001",
             "start": 0,
-            "end": 3.182
+            "end": 8.098
           },
           {
-            "id": "p0902",
-            "start": 3.362,
-            "end": 8.954
+            "id": "p1002",
+            "start": 8.278,
+            "end": 17.514
           },
           {
-            "id": "p0903",
-            "start": 9.134,
-            "end": 18.868
+            "id": "p1003",
+            "start": 17.694,
+            "end": 21.952
           },
           {
-            "id": "p0904",
-            "start": 19.048,
-            "end": 25.879
+            "id": "p1004",
+            "start": 22.132,
+            "end": 31.371
           },
           {
-            "id": "p0905",
-            "start": 26.059,
-            "end": 33.186
+            "id": "p1005",
+            "start": 31.551,
+            "end": 38.376
           },
           {
-            "id": "p0906",
-            "start": 33.366,
-            "end": 39.183
-          },
-          {
-            "id": "p0907",
-            "start": 39.363,
-            "end": 44.86
-          },
-          {
-            "id": "p0908",
-            "start": 45.04,
-            "end": 47.271
+            "id": "p1006",
+            "start": 38.556,
+            "end": 43.711
           }
         ]
       },

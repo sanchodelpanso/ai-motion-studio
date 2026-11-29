@@ -1,0 +1,18 @@
+{
+ "$name": "daycard",
+ "about": "One day as a card, drawn about its centre: a wafer slip 600 × 190 with a 2 px crimson edge, MONDAY · 19 OCT 1987 in ink caps at its top left, then −22.6% large in crimson with IN ONE DAY at its right.",
+ "size": [600,190],
+ "params": {
+  "date": {"kind":"text","default":"Monday · 19 Oct 1987","about":"the caps at the top"},
+  "value": {"kind":"text","default":"−22.6%","about":"the big figure"},
+  "sub": {"kind":"text","default":"in one day","about":"the caps beside the figure"},
+  "w": {"kind":"number","default":600,"about":"width"},
+  "h": {"kind":"number","default":190,"about":"height"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"the card rises in with its date"},
+  "fig": {"kind":"progress","default":0,"about":"the figure and IN ONE DAY"}
+ },
+ "code": {"file":"parts/daycard/daycard.js"},
+ "made": {"by":"hand","at":1795943824672}
+}

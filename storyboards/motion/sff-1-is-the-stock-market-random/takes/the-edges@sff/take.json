@@ -1,0 +1,25 @@
+{
+ "$name": "the-edges@sff",
+ "scene": "the-edges",
+ "length": 38.814,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the pile, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"ground","type":"ground","about":"Sunlit alabaster, beginning its dissolve to obsidian on \"Monday\".","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"handY":360,"countAt":[1430,92]},"id":"hist","type":"histogram","about":"The Dow's pile; its columns beyond ±2.5% leave as dots on the axis.","means":"the ordinary decade","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"bell","type":"bell","about":"The cobalt bell over the pile.","means":"the model","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"ts":2,"demoY":530},"id":"coin","type":"coindays","about":"SC 06's small coin ghost, leaving.","at":{"x":-20,"y":190,"a":0.3,"rot":0,"sc":0.3}},
+  {"params":{"serif":"The standard model","align":"center","tone":"cobalt","size":1,"vsize":46},"id":"model","type":"note","about":"THE STANDARD MODEL from SC 06, leaving.","at":{"x":800,"y":180,"a":1,"rot":0,"sc":1}},
+  {"params":{"top":160,"rx":1360},"id":"tails","type":"tails","about":"The edges as dots; sigma ticks ±3σ/±4σ/±5σ; the bell's 7 outlines; big numerals at the top right, THE BELL over THE MARKET HAD: ~7 / 20, 0 / 8 (1 in 63 years), 0 / 3 (1 in 7,000 years); the Friday ringed: LAST DAY OF OUR DATA, then FRI 16 OCT 1987 · −4.6%; an empty dashed ring for MON 19 OCT.","means":"the test of the model","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.1,4.246],"ids":["tails","hist"],"why":"if the model is right, the edges should match the bell"},
+  {"at":[4.246,12.485],"ids":["tails"],"why":"beyond 3σ the bell expects about 7; how many do you think?"},
+  {"at":[12.485,14.022],"ids":["tails"],"why":"the market had 20"},
+  {"at":[14.022,21.937],"ids":["tails"],"why":"beyond 4σ: the bell, once in 63 years; these ten years had 8"},
+  {"at":[21.937,36.444],"ids":["tails"],"why":"beyond 5σ: 3; the last of them Friday 16 Oct 1987, the last day of our data"},
+  {"at":[36.444,38.814],"ids":["tails"],"why":"the next trading day was Monday"}
+ ],
+ "made": {"by":"hand","at":1795945509458}
+}

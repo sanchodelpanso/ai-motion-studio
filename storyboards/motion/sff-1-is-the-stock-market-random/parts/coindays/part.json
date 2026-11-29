@@ -1,0 +1,29 @@
+{
+ "$name": "coindays",
+ "about": "The coin's ten years on the Dow's own percent axis (axis x 222–1378, base y 770, 105 px per 1%, the same vertical scale as the Dow's histogram): first single flips landing in only two stacks at −0.2% and +0.2% (ONE FLIP: ONLY TWO PLACES); a row of twenty ±0.2% arrows for one coin day summing to its total (ONE COIN DAY = 20 FLIPS OF ±0.2%); 2,528 coin days piling up as warm-stone bars at their exact totals (0.4% apart); a cobalt outline over the tops; the cobalt bell they come close to (σ = 0.2 × √20 = 0.89%); a σ = 0.89% chip; THE COIN · 20 FLIPS A DAY over it. Drawn in frame px (place it at 0, 0; scale the node to set it beside the Dow's pile).",
+ "size": [1600,900],
+ "params": {
+  "demoY": {"kind":"number","default":300,"about":"the frame y of the twenty-flip row"},
+  "dropFrom": {"kind":"number","default":260,"about":"the y the coin days fall from"},
+  "title": {"kind":"text","default":"The coin · 20 flips a day","about":"the caps over the pile"},
+  "ts": {"kind":"number","default":1,"about":"text scale: 2 keeps type readable when the node is drawn at half size"}
+ },
+ "channels": {
+  "axis": {"kind":"progress","default":0,"about":"the percent axis"},
+  "single": {"kind":"number","default":0,"about":"single flips landed in the two stacks (0–24)"},
+  "stacks": {"kind":"progress","default":1,"about":"the two stacks shown (1) or faded (0)"},
+  "demo": {"kind":"progress","default":0,"about":"the row of twenty ±0.2% arrows for one day, then its total"},
+  "drop": {"kind":"number","default":0,"about":"coin days landed (0–2,528)"},
+  "ymax": {"kind":"number","default":650,"about":"the days the full height stands for (650 matches the Dow's pile)"},
+  "outline": {"kind":"progress","default":0,"about":"the cobalt outline over the tops"},
+  "bell": {"kind":"progress","default":0,"about":"the cobalt bell drawn left to right"},
+  "sigma": {"kind":"progress","default":0,"about":"the σ = 0.89% chip under the axis"},
+  "label": {"kind":"progress","default":0,"about":"THE COIN · 20 FLIPS A DAY over the pile"},
+  "out": {"kind":"progress","default":0,"about":"fades away"},
+  "mid": {"kind":"progress","default":0,"about":"a dashed cobalt line up the middle, MIDDLE over it"},
+  "wide": {"kind":"progress","default":0,"about":"a cobalt double arrow across the bell at ±1σ, HOW WIDE?"},
+  "band": {"kind":"progress","default":0,"about":"the pale cobalt ±σ band (±0.89%) over the pile"}
+ },
+ "code": {"file":"parts/coindays/coindays.js"},
+ "made": {"by":"hand","at":1795945141017}
+}

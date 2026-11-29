@@ -1,14 +1,75 @@
-{"about": "The normal model as a cobalt curve laid over the Dow's histogram at its scale (axis x 222–1378, base y 770): drawn from two numbers, the average μ and sigma σ; flat ink handles under the axis move μ and stretch σ; a second row of ticks −3σ … +3σ (one every 0.92% from μ) under the percent ticks; pale cobalt fills between ±1σ, ±2σ, ±3σ with their shares; a cobalt chip σ = 0.92% under the ruler. Drawn in frame px (place it at 0, 0).", "size": [1600, 900], "params": {}, "channels": {
- "draw": {"kind": "progress", "default": 0, "about": "the curve drawn on, left to right"},
- "mu": {"kind": "number", "default": 0, "about": "how far the curve is moved off the Dow's average, in percent"},
- "sig": {"kind": "number", "default": 0.9208, "about": "the sigma the curve is drawn with, in percent"},
- "handles": {"kind": "progress", "default": 0, "about": "the μ and σ handles under the axis, with σ's value"},
- "ticks": {"kind": "progress", "default": 0, "about": "the row of sigma ticks −3σ … +3σ"},
- "fill": {"kind": "number", "default": 0, "about": "the fill under the curve between ±fill σ (0 none, 1, 2, 3)"},
- "share": {"kind": "number", "default": 0, "about": "the share written in the fill: 1 ±1σ: 68% (with about 2 days in 3), 2 ±2σ: 95%, 3 ±3σ: 99.7%"},
- "pulse": {"kind": "progress", "default": 0, "about": "one pulse of the share's line as it runs 0 → 1"},
- "chip": {"kind": "progress", "default": 0, "about": "the cobalt chip σ = 0.92% under the ruler"},
- "link": {"kind": "progress", "default": 0, "about": "a cobalt hairline from the chip to the ladder's header (at 1250, 90)"},
- "k": {"kind": "progress", "default": 0, "about": "0 on alabaster; 1 on obsidian (the cobalt brightens)"},
- "out": {"kind": "progress", "default": 0, "about": "fades away"}
-}}
+{
+ "about": "The normal model as a cobalt curve laid over the Dow's histogram at its scale (axis x 222–1378, base y 770): drawn from two numbers, the average μ and sigma σ; flat ink handles under the axis move μ and stretch σ; a second row of ticks −3σ … +3σ (one every 0.92% from μ) under the percent ticks; pale cobalt fills between ±1σ, ±2σ, ±3σ with their shares; a cobalt chip σ = 0.92% under the ruler. Drawn in frame px (place it at 0, 0).",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {},
+ "channels": {
+  "draw": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the curve drawn on, left to right"
+  },
+  "mu": {
+   "kind": "number",
+   "default": 0,
+   "about": "how far the curve is moved off the Dow's average, in percent"
+  },
+  "sig": {
+   "kind": "number",
+   "default": 0.9208,
+   "about": "the sigma the curve is drawn with, in percent"
+  },
+  "handles": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the μ and σ handles under the axis, with σ's value"
+  },
+  "ticks": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the row of sigma ticks −3σ … +3σ"
+  },
+  "fill": {
+   "kind": "number",
+   "default": 0,
+   "about": "the fill under the curve between ±fill σ (0 none, 1, 2, 3)"
+  },
+  "share": {
+   "kind": "number",
+   "default": 0,
+   "about": "the share written in the fill: 1 ±1σ: 68% (with about 2 days in 3), 2 ±2σ: 95%, 3 ±3σ: 99.7%"
+  },
+  "pulse": {
+   "kind": "progress",
+   "default": 0,
+   "about": "one pulse of the share's line as it runs 0 → 1"
+  },
+  "chip": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the cobalt chip σ = 0.92% under the ruler"
+  },
+  "link": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a cobalt hairline from the chip to the ladder's header (at 1250, 90)"
+  },
+  "k": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 on alabaster; 1 on obsidian (the cobalt brightens)"
+  },
+  "out": {
+   "kind": "progress",
+   "default": 0,
+   "about": "fades away"
+  },
+  "tailfill": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the areas under the bell beyond ±3σ filled crimson"
+  }
+ }
+}

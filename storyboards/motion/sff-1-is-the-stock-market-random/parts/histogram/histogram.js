@@ -7,6 +7,13 @@ function _hBinX(b) { return HX(BIN_LO + b * BIN_W); }
 function _hInSet(b, set) { const lo = BIN_LO + b * BIN_W, hi = lo + BIN_W; if (set === 'mid') return lo >= -1 && hi <= 1; if (set === 'two') return (lo >= 1.5 && hi <= 2.5) || (lo >= -2.5 && hi <= -1.5); return hi <= -3 || lo >= 3; }
 function draw(c, p, ch, x) {
   const k = clamp(ch.k || 0), ink = role('ink', k), muted = role('muted', k), stoneF = k > 0 ? mixc(P.stone, P.stoneNight, k) : P.stone;
+  if (p.outlineOnly) { // a ghost of the pile's outline, to lay over another pile
+    const ymx = Math.max(1, ch.ymax || 650), bhh = HH / ymx, ol = clamp(ch.outline || 0); if (ol <= 0) return;
+    const h0 = new Array(BINS).fill(0); for (let i = 0; i < 2528; i++) h0[BIN_OF[i]]++;
+    c.save(); c.globalAlpha *= ol; c.strokeStyle = P.stoneDark; c.lineWidth = 3; c.setLineDash([10, 6]); c.lineJoin = 'round'; c.beginPath();
+    for (let b = 0; b < BINS; b++) { const y = HBASE - Math.min(h0[b] * bhh, HH + 40); if (!b) c.moveTo(_hBinX(b), HBASE); c.lineTo(_hBinX(b), y); c.lineTo(_hBinX(b + 1), y); }
+    c.lineTo(_hBinX(BINS), HBASE); c.stroke(); c.restore(); return;
+  }
   const ymax = Math.max(1, ch.ymax || 650), bh = HH / ymax, drop = Math.max(0, ch.drop == null ? 2528 : ch.drop), fl = Math.max(.001, ch.flight || 1);
   const bw = BIN_W * 105, ax = eout(clamp(ch.axis || 0)), yx = eout(clamp(ch.yaxis || 0));
   // axes

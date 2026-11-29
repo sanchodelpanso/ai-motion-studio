@@ -9,6 +9,11 @@
    "kind": "choice",
    "default": false,
    "about": "true: the outline over the tops is drawn in cobalt (the model's colour), for a shape compared with another"
+  },
+  "outlineOnly": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: draw only a dashed warm-stone ghost of the Dow's outline (outline channel), to lay over another pile"
   }
  },
  "channels": {
@@ -73,5 +78,5 @@
   }
  },
  "code": {"file":"parts/histogram/histogram.js"},
- "made": {"by":"hand","at":1795928757510}
+ "made": {"by":"hand","at":1795944971950}
 }

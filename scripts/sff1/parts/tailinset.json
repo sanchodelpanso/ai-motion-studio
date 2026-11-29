@@ -1,0 +1,4 @@
+{"about": "A wafer card 360 × 200 drawn about its centre: THE TAIL, MAGNIFIED; the bell's right tail from +2.4σ to +4.4σ stretched tall so its last sliver shows, the area beyond +3σ filled crimson, +3σ and +4σ ticks; a hairline from its corner to the tail on the pile (to).", "size": [360, 200], "params": {"to": {"kind": "list", "default": [0, 0], "about": "the leader's end, relative to the card's centre"}}, "channels": {
+ "in": {"kind": "progress", "default": 0, "about": "the card"},
+ "fill": {"kind": "progress", "default": 0, "about": "the crimson area beyond +3σ"}
+}}

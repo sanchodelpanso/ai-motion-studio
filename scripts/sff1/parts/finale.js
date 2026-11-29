@@ -5,6 +5,6 @@ function draw(c, p, ch, x) {
   if (bg > 0) {
     const X = lerp(f[0], 800, bg), Y = lerp(f[1], 450, bg), s = lerp(.1, 1, bg);
     c.save(); c.globalAlpha *= clamp(bg * 4); c.translate(X, Y); c.scale(s, s); num(c, '−22.6%', 0, 0, { size: 220, col: cr, align: 'center', w: 600 }); c.restore();
-    caps(c, 'The market · 19 Oct 1987 · still the record', 800, 590, { size: 22, col: iv, align: 'center', track: 3, w: 700, a: clamp(bg * 2 - 1) });
+    caps(c, p.caption || 'The market · 19 Oct 1987 · still the record', 800, 590, { size: 22, col: iv, align: 'center', track: 3, w: 700, a: clamp(bg * 2 - 1) });
   }
 }

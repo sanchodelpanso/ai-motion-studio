@@ -2,11 +2,14 @@
  "$name": "finale",
  "about": "The episode's close on obsidian: THE MODEL: IMPOSSIBLE small at (800, 196–236); then −22.6% in crimson, grown from the pin's tip (params.from) to 220 px at the centre, with THE MARKET · 19 OCT 1987 · STILL THE RECORD under it. Drawn in frame px (place it at 0, 0).",
  "size": [1600,900],
- "params": {"from":{"kind":"list","default":[308,470],"about":"where −22.6% grows from (the pin's tip)"}},
+ "params": {
+  "from": {"kind":"list","default":[308,470],"about":"where −22.6% grows from (the pin's tip)"},
+  "caption": {"kind":"text","default":"The market · 19 Oct 1987 · still the record","about":"the caps under −22.6%"}
+ },
  "channels": {
   "word": {"kind":"progress","default":0,"about":"THE MODEL: IMPOSSIBLE"},
   "big": {"kind":"progress","default":0,"about":"−22.6% grows from the pin to the centre"}
  },
  "code": {"file":"parts/finale/finale.js"},
- "made": {"by":"hand","at":1795929370798}
+ "made": {"by":"hand","at":1795943626657}
 }

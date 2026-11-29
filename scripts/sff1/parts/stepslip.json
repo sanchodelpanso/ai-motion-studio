@@ -4,7 +4,13 @@
   720,
   420
  ],
- "params": {},
+ "params": {
+  "single": {
+   "kind": "choice",
+   "default": false,
+   "about": "true: one step only (1,000 → 1,010), centred and larger"
+  }
+ },
  "channels": {
   "in": {
    "kind": "progress",

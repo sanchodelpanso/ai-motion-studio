@@ -19,8 +19,9 @@
   "chip": {"kind":"progress","default":0,"about":"the cobalt chip σ = 0.92% under the ruler"},
   "link": {"kind":"progress","default":0,"about":"a cobalt hairline from the chip to the ladder's header (at 1250, 90)"},
   "k": {"kind":"progress","default":0,"about":"0 on alabaster; 1 on obsidian (the cobalt brightens)"},
-  "out": {"kind":"progress","default":0,"about":"fades away"}
+  "out": {"kind":"progress","default":0,"about":"fades away"},
+  "tailfill": {"kind":"progress","default":0,"about":"the areas under the bell beyond ±3σ filled crimson"}
  },
  "code": {"file":"parts/bell/bell.js"},
- "made": {"by":"hand","at":1795928040365}
+ "made": {"by":"hand","at":1795945465293}
 }

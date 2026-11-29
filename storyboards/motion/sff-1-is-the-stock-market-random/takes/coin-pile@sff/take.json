@@ -1,0 +1,33 @@
+{
+ "$name": "coin-pile@sff",
+ "scene": "coin-pile",
+ "length": 49.331,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"In close on the coin's axis for one flip and one coin day, then the whole frame for the two piles.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"handY":360,"countAt":[1430,92],"outlineCobalt":true},"id":"hist","type":"histogram","about":"The Dow's pile at half size on the right, its cobalt outline; it fades when the bell takes the frame.","means":"the market's ten years","at":{"x":727,"y":193,"a":1,"rot":0,"sc":0.58}},
+  {"params":{"outlineOnly":true},"id":"ghost","type":"histogram","about":"A dashed warm-stone ghost of the Dow's outline laid over the coin's pile: the same shape.","means":"the same shape","at":{"x":-79,"y":193,"a":1,"rot":0,"sc":0.58}},
+  {"params":{"ts":2,"demoY":530,"dropFrom":300},"id":"coin","type":"coindays","about":"The coin on the Dow's own axis at half size on the left: one flip lands in only two places (±0.2%); one coin day is twenty flips added; 2,528 coin days pile up; its cobalt outline; then the bell it comes close to, large at the centre, with MIDDLE and HOW WIDE?","means":"the coin's ten years","at":{"x":-79,"y":193,"a":1,"rot":0,"sc":0.58}},
+  {"params":{"ts":1.1,"demoY":300},"id":"pushrow","type":"coindays","about":"A row of twenty pushes above the coin's pile summing to one day's total, under the CLT line.","means":"many small pushes, added","at":{"x":-322,"y":-20,"a":1,"rot":0,"sc":0.9}},
+  {"params":{"text":"The Dow · 2,528 days","align":"center","tone":"ink","size":22},"id":"dowlabel","type":"note","about":"THE DOW · 2,528 DAYS over the right pile.","at":{"x":1191,"y":296,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Central limit theorem","serif":"Many small pushes, added, make this shape","align":"center","tone":"muted","size":16,"vsize":34},"id":"clt","type":"note","about":"MANY SMALL PUSHES, ADDED, MAKE THIS SHAPE in serif, CENTRAL LIMIT THEOREM in small caps over it, above the coin's pile.","means":"the name of why","at":{"x":420,"y":70,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"pushes","type":"pushes","about":"Buyers (up) and sellers (down) as small arrows in a band above the Dow's pile: a market day as a total of many small pushes.","means":"a market day is such a total","at":{"x":232,"y":-40,"a":1,"rot":0,"sc":1.2}},
+  {"params":{"serif":"Independent","align":"center","vsize":64,"size":1},"id":"indep","type":"note","about":"INDEPENDENT in serif at the top: the assumption planted.","means":"hold on to this","at":{"x":420,"y":170,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Normal distribution","serif":"The bell curve","align":"center","tone":"muted","size":16,"vsize":44},"id":"bellname","type":"note","about":"THE BELL CURVE in serif at the top, NORMAL DISTRIBUTION in small caps.","at":{"x":800,"y":60,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.22,11.666],"ids":["coin"],"why":"one flip lands in two places; a coin day is twenty flips added"},
+  {"at":[11.666,16.495],"ids":["coin"],"why":"ten years of coin days fall"},
+  {"at":[16.495,18.284],"ids":["coin","hist"],"why":"the same shape. why?"},
+  {"at":[18.284,27.113],"ids":["pushrow","coin"],"why":"many small pushes, added, come out close to this shape"},
+  {"at":[27.113,36.177],"ids":["pushes","hist"],"why":"a market day: thousands of buyers and sellers each nudging the price"},
+  {"at":[36.177,41.757],"ids":["indep"],"why":"the pushes are independent: none knows what the others did"},
+  {"at":[41.757,49.331],"ids":["coin","bellname"],"why":"the bell curve: a middle and a width"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1795945310610,
+  "notes": "v3 SC 04 staged by hand from v3/plans/04-coin-pile.md with its plan review folded (scripts/sff1/takes/v3-04-coin-pile.mjs)."
+ }
+}

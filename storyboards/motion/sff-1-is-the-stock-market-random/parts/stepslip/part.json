@@ -2,7 +2,7 @@
  "$name": "stepslip",
  "about": "A worked example on a large wafer slip: the question BY WHAT PERCENT DID THE PRICE CHANGE? across its top with a small A MADE-UP EXAMPLE tag; three dots for three closing prices (1,000 → 1,010 → 1,005) on a small price scale, joined by two steps; each step lifts off as a hairline return tile with its signed percent (+1.0%, −0.5%), and DAILY RETURN rules itself over the two tiles. Centred on its place.",
  "size": [720,420],
- "params": {},
+ "params": {"single":{"kind":"choice","default":false,"about":"true: one step only (1,000 → 1,010), centred and larger"}},
  "channels": {
   "in": {"kind":"progress","default":0,"about":"0 away; 1 lying in place"},
   "step1": {"kind":"progress","default":0,"about":"1,000 → 1,010 drawn and its tile +1.0% lifted off"},
@@ -10,5 +10,5 @@
   "label": {"kind":"progress","default":0,"about":"DAILY RETURN over the tiles"}
  },
  "code": {"file":"parts/stepslip/stepslip.js"},
- "made": {"by":"hand","at":1795926614823}
+ "made": {"by":"hand","at":1795944888915}
 }

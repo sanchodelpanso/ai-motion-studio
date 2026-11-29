@@ -6,27 +6,34 @@ const _tcWorst = (() => { let m = 0; for (let i = 0; i < _tcCoin.length; i++) if
 const _tcD0 = (() => { let best = 0, bv = 1e9; for (let s = 0; s + 100 < 2400; s += 5) { let v = 0; for (let d = s; d < s + 100; d++) v += RET[d] * RET[d]; const g = Math.abs(Math.sqrt(v / 100) - SIG); if (g < bv) { bv = g; best = s; } } return best; })();
 const _tcDev = w => Math.max(...w.map(v => Math.abs(v - 100)));
 const _tcPx = (() => { const b = [100]; for (let d = 0; d < 100; d++) b.push(DOW[_tcD0 + d + 1] / DOW[_tcD0] * 100); let best = null, bg = 1e9; for (let sd = 101; sd < 160; sd++) { const a = [100]; for (let d = 0; d < 100; d++) a.push(a[d] * (1 + coinDay(sd, d, 20) * .2 / 100)); const g = Math.abs(_tcDev(a) - _tcDev(b)); if (g < bg) { bg = g; best = a; } } return [best, b]; })();
-const _tcS = 130 / Math.max(_tcDev(_tcPx[0]), _tcDev(_tcPx[1]), 1);
+const _tcDevMax = Math.max(_tcDev(_tcPx[0]), _tcDev(_tcPx[1]), 1);
 const _TCP = [[140, 'Coin', '20 flips a day'], [840, 'Market', 'The Dow, 100 ordinary days']];
+const _tcLine = (c, px, X, Y, m, col, lw) => { c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.beginPath(); c.moveTo(X(0), Y(px[0])); for (let d = 1; d <= m; d++) c.lineTo(X(d), Y(px[d])); c.stroke(); };
 function draw(c, p, ch, x) {
   const out = 1 - eio(clamp(ch.out || 0)); if (out <= 0) return;
   const ink = P.ink, mut = P.muted, cr = P.crimson, W0 = 620;
   c.save(); c.globalAlpha *= out;
   serif(c, 'Is the stock market random?', 800, 150, { size: 46, col: ink, align: 'center', w: 700, a: eout(clamp(ch.q || 0)) });
-  const dr = clamp(ch.draw || 0), pl = eio(clamp(ch.pull || 0)), nm = eout(clamp(ch.names || 0));
+  const dr = clamp(ch.draw || 0), pl = eio(clamp(ch.pull || 0)), nm = eout(clamp(ch.names || 0)), tn = eio(clamp(ch.tint || 0));
+  const base = p.base || 600, amp = p.amp || 130, S = amp / _tcDevMax, mid = base - amp - 20;
   _TCP.forEach(([L, name, sub], k) => {
     const a = eout(clamp(ch.in || 0)); if (a <= 0) return;
-    c.save(); c.globalAlpha *= a;
+    c.save(); c.globalAlpha *= a * (1 - .8 * clamp(k === 0 ? ch.dimL || 0 : ch.dimR || 0));
     // the name: the coin's flips are said from the start; the names come on "yes"
-    caps(c, name, L, 236, { size: 26, col: ink, track: 5, w: 800, a: nm });
-    caps(c, k === 0 ? sub : (pl > .5 ? 'The Dow, ten years to 19 Oct 1987' : sub), L, 266, { size: 15, col: mut, track: 2, w: 700, a: k === 0 ? 1 : nm });
+    const nameCol = k === 0 ? mixc(ink, P.cobalt, tn) : ink, sb = k === 0 ? (p.subLate ? clamp(ch.sub || 0) : (p.blind ? nm : 1)) : nm;
+    caps(c, name, L, 236, { size: 26, col: nameCol, track: 5, w: 800, a: nm });
+    caps(c, k === 0 ? sub : (pl > .5 ? 'The Dow, ten years to 19 Oct 1987' : (p.subR || sub)), L, 268, { size: 19, col: mut, track: 2, w: 700, a: sb });
+    // the guess: a large question mark over each chart until the names come
+    const ak = eout(clamp(ch.ask || 0)) * (1 - nm); if (ak > 0) serif(c, '?', L + W0 / 2, mid + 30, { size: 170, col: P.muted, align: 'center', w: 700, a: ak * .35 });
     // 100 days of price
     if (pl < 1) {
-      const px = _tcPx[k], Y = v => 450 - (v - 100) * _tcS, X = d => L + d / 100 * W0;
+      const px = _tcPx[k], Y = v => mid - (v - 100) * S, X = d => L + d / 100 * W0;
       c.save(); c.globalAlpha *= 1 - pl;
-      rule(c, L, 600, L + W0, 600, { col: P.faint, lw: 1 }); caps(c, '100 days', L + W0, 624, { size: 13, col: mut, align: 'right', track: 2 });
-      const m = Math.floor(dr * 100);
-      c.strokeStyle = P.stoneDark; c.lineWidth = 2.6; c.lineJoin = 'round'; c.beginPath(); c.moveTo(X(0), Y(px[0])); for (let d = 1; d <= m; d++) c.lineTo(X(d), Y(px[d])); c.stroke();
+      rule(c, L, base, L + W0, base, { col: P.faint, lw: 1 }); caps(c, '100 days', L + W0, base + 26, { size: 16, col: mut, align: 'right', track: 2 });
+      const lag = k === 1 ? (p.lag || 0) : 0, m = Math.floor(clamp((dr - lag) / (1 - lag)) * 100);
+      _tcLine(c, px, X, Y, m, k === 0 ? mixc(P.stoneDark, P.cobalt, tn) : P.stoneDark, 2.8);
+      // the coin's line ghosted over the market's: maybe the market is just a coin
+      const gh = eout(clamp(ch.ghost || 0)); if (k === 1 && gh > 0) { c.save(); c.globalAlpha *= .4 * gh; _tcLine(c, _tcPx[0], X, Y, 100, P.cobalt, 2.4); c.restore(); }
       c.restore();
     }
     // ten years of daily returns

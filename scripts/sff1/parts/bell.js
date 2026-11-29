@@ -12,6 +12,9 @@ function draw(c, p, ch, x) {
     c.save(); c.beginPath(); c.moveTo(_bX(lo), _bB); for (let v = lo; v <= hi + 1e-9; v += .02) c.lineTo(_bX(v), _bY(v, mu, sig)); c.lineTo(_bX(hi), _bB); c.closePath();
     c.fillStyle = cob; c.globalAlpha *= .2; c.fill(); c.restore();
   }
+  // the tails beyond ±3σ, crimson
+  const tf = eout(clamp(ch.tailfill || 0));
+  if (tf > 0 && dr > 0) for (const [a0, b0] of [[-5.5, mu - 3 * sig], [mu + 3 * sig, 5.5]]) { c.save(); c.beginPath(); c.moveTo(_bX(a0), _bB); for (let v = a0; v <= b0 + 1e-9; v += .02) c.lineTo(_bX(v), _bY(v, mu, sig) - 1.5); c.lineTo(_bX(b0), _bB); c.closePath(); c.fillStyle = role('crimson', k); c.globalAlpha *= tf; c.fill(); c.lineWidth = 3; c.strokeStyle = role('crimson', k); c.stroke(); c.restore(); }
   // the curve
   if (dr > 0) {
     c.save(); c.strokeStyle = cob; c.lineWidth = 4; c.lineJoin = 'round'; c.beginPath();
@@ -45,7 +48,7 @@ function draw(c, p, ch, x) {
   if (sh > 0) {
     const idx = Math.max(1, Math.min(3, Math.round(sh))), a3 = clamp(sh - idx + 1) * clamp(idx + 1 - sh + 1);
     const txt = ['±1σ: 68%', '±2σ: 95%', '±3σ: 99.7%'][idx - 1], pu = 1 + .12 * Math.sin(Math.PI * clamp(ch.pulse || 0));
-    c.save(); c.translate(1080, 330); c.scale(pu, pu); num(c, txt, 0, 0, { size: 34, col: cob, align: 'center', w: 500, a: clamp(a3) }); if (idx === 1) caps(c, 'About 2 days in 3', 0, 34, { size: 16, col: cob, align: 'center', track: 2, w: 700, a: clamp(a3) }); c.restore();
+    c.save(); c.translate(1080, 330); c.scale(pu, pu); num(c, txt, 0, 0, { size: 46, col: cob, align: 'center', w: 600, a: clamp(a3) }); if (idx === 1) caps(c, 'About 2 days in 3', 0, 44, { size: 22, col: cob, align: 'center', track: 2, w: 700, a: clamp(a3) }); c.restore();
   }
   c.restore();
 }

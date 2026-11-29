@@ -1,0 +1,12 @@
+{
+ "$name": "coinodds",
+ "about": "A hairline slip 600 × 190 drawn about its centre: A COIN DAY PREDICTS, then three rows computed exactly for twenty flips of ±0.2%: DOWN 1% OR MORE · 1 day in 8; DOWN 2% OR MORE · 1 day in 48; DOWN 3% OR MORE · 1 day in 5,000, about once in 20 years (odds in cobalt).",
+ "size": [600,190],
+ "params": {},
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"the slip rises in"},
+  "rows": {"kind":"number","default":0,"about":"how many of the three rows are shown"}
+ },
+ "code": {"file":"parts/coinodds/coinodds.js"},
+ "made": {"by":"hand","at":1795944586213}
+}
