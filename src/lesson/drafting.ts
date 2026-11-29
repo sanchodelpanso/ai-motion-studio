@@ -124,7 +124,7 @@ export const DRAFTING_CSS = `
 .stage.atlas.drafting .handle.drag .hd-k { cursor: grabbing; transform: scale(1.16); }
 .stage.atlas.drafting .hd-k:focus-visible { outline: 2px solid var(--terra); outline-offset: 6px; }
 .stage.atlas.drafting .hd-l { position: absolute; transform: translate(-50%, -50%); padding: 2px 4px; background: rgba(244, 241, 232, .78); font: 600 9.5px/12px var(--font); letter-spacing: .14em;
-  text-transform: uppercase; color: var(--pencil); white-space: nowrap; pointer-events: auto; cursor: pointer; }
+  text-transform: uppercase; color: #6B645A; white-space: nowrap; pointer-events: auto; cursor: pointer; }
 .stage.atlas.drafting .hd-l[data-side="right"] { transform: translate(0, -50%); }
 .stage.atlas.drafting .hd-l[data-side="left"] { transform: translate(-100%, -50%); }
 .stage.atlas.drafting .hd-l[data-side="above"] { transform: translate(-50%, -100%); }

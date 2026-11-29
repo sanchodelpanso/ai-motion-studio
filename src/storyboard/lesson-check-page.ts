@@ -53,10 +53,13 @@ void (async () => {
     const knobsOf = (id: string) => { const s = lesson.steps.find(x => x.id === id); return [...new Set([...(s?.handles ?? []).map(h => h.knob), ...(s?.controls ?? [])])]; };
     check.steps = () => lesson.steps.map((s, index) => {
       const knobs = knobsOf(s.id).filter(k => (lesson.knobs?.[k]?.stops.length ?? 0) > 1).slice(0, 2);
+      // each knob at the end away from where the step opens it (a step that opens at a knob's last stop shows its first),
+      // so every state is one the learner can turn to
+      const far = (k: string) => { const st = lesson.knobs![k].stops, set = s.set?.[k], at = typeof set === 'string' ? set : lesson.knobs![k].start ?? st[0]; return at === st.at(-1) ? st[0] : st.at(-1)!; };
       return {
         id: s.id, index, title: s.title ?? s.card?.title ?? s.id, hidden: !!s.hidden,
         words: [text(s.card?.title), text(s.card?.body), text(s.prompt), ...(s.callouts ?? []).map(c => `label “${text(c.text)}”`), ...(s.handles ?? []).map(h => `handle “${text(h.label ?? h.knob)}”`), ...(s.controls ?? []).map(c => `control “${text(lesson.knobs?.[c]?.label ?? c)}”`)].filter(Boolean).join(' · '),
-        states: [{}, ...knobs.map(k => ({ [k]: lesson.knobs![k].stops.at(-1)! }))],
+        states: [{}, ...knobs.map(k => ({ [k]: far(k) }))],
       };
     });
     check.open = async (step, knobs) => {
