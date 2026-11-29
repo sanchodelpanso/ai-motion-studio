@@ -1,0 +1,18 @@
+{
+ "$name": "formulacard",
+ "about": "The episode's one formula on a heavy warm card lying on the page (a soft shadow to its lower right), set in the serif maths face, each term underlined in the colour of its picture (sigma and mu cobalt, x warm stone, the loss crimson); a tiny tracked caps label at the card's top-left. name: sd (standard deviation) · drag (growth ≈ mean − variance / 2) · mix (two-asset variance) · sharpe · var · bayes · kelly · z. Centred on its place.",
+ "size": [640,300],
+ "params": {
+  "name": {"kind":"choice","default":"sd","about":"sd, drag, mix, sharpe, var, bayes, kelly or z"},
+  "label": {"kind":"text","default":""},
+  "size": {"kind":"number","default":52},
+  "rot": {"kind":"number","default":0,"about":"degrees it lies turned"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0 away; 1 lying there"},
+  "p": {"kind":"progress","default":1,"about":"the formula's ink: 0 blank card; 1 printed"},
+  "lift": {"kind":"number","default":1.4,"about":"how far it floats over the page (0 flat … 3)"}
+ },
+ "code": {"file":"parts/formulacard/formulacard.js"},
+ "made": {"by":"hand","at":1795980554692}
+}

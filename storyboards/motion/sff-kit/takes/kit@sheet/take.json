@@ -1,0 +1,23 @@
+{
+ "$name": "kit@sheet",
+ "scene": "kit",
+ "length": 42,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the page, holding.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"stage","type":"stage","about":"Sunlit alabaster; obsidian for the dark page.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"page":"props"},"id":"page-props","type":"kitpage","about":"The catalogue's props page.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"page":"charts"},"id":"page-charts","type":"kitpage","about":"The catalogue's charts page.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"page":"cards"},"id":"page-cards","type":"kitpage","about":"The catalogue's cards page.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"page":"instruments"},"id":"page-instruments","type":"kitpage","about":"The catalogue's instruments page.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"page":"things"},"id":"page-things","type":"kitpage","about":"The catalogue's things page.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"page":"dark"},"id":"page-dark","type":"kitpage","about":"The catalogue's dark page.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"title":"Is the Stock | Market Random?"},"id":"sting","type":"sting","about":"The signature sting: the S-curve, the sphere rolling in, the episode's question.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1795980743017,
+  "notes": "The series toolkit's review sheet (docs/statistics-for-finance/toolkit.md)."
+ }
+}

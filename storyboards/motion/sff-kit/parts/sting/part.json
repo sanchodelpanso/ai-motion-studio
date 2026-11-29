@@ -1,0 +1,16 @@
+{
+ "$name": "sting",
+ "about": "The series' signature sting (about 6 s, straight after each episode's cold open), filling the frame (space: screen, at the frame's centre): one rising cobalt S-curve draws on above the alabaster floor at the right; the matte cobalt ceramic sphere rolls in along the floor in front of the curve (never on or across it) and settles at the right with a small squash; the episode's question sets on the left in the heavy editorial serif, with STATISTICS FOR FINANCE in tracked caps under a hairline.",
+ "size": [1600,900],
+ "params": {
+  "title": {"kind":"text","default":"Is the Stock | Market Random?","about":"the episode's question; | breaks the line"},
+  "kicker": {"kind":"text","default":"STATISTICS FOR FINANCE"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0 away; 1 there"},
+  "u": {"kind":"progress","default":0,"about":"the sting's own time, 0 → 1 over about 6 s"},
+  "k": {"kind":"progress","default":0,"about":"0 on alabaster; 1 on obsidian"}
+ },
+ "code": {"file":"parts/sting/sting.js"},
+ "made": {"by":"hand","at":1795980556337}
+}

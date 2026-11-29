@@ -1,0 +1,11 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["formulacard","galton3","kitpage","prop","sheet","stage","sting","kitmatch"]
+ },
+ "sequences": {"$files":"takes/*/take.json","order":["kit@sheet","kit@refs"]},
+ "look": "video",
+ "play": {"kit":"kit@refs"}
+}

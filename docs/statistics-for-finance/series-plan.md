@@ -1,6 +1,6 @@
 # Statistics for Finance: series plan
 
-Status: updated 2026-11-29 (art direction updated to Sunlit Alabaster & Cobalt Sphere editorial hybrid, signature opening sting of about 6 s added for every episode, colour grammar switched to Cobalt / Warm Stone / Crimson, Episode 1 aligned with real 1977–1987 Dow pre-crash data; review fixes applied the same day, see "What changed"). Reference frames are in [art-direction/](art-direction/). Nothing is built yet. Episodes are planned and built one at a time.
+Status: updated 2026-11-29 (art direction updated to Sunlit Alabaster & Cobalt Sphere editorial hybrid, signature opening sting of about 6 s added for every episode, colour grammar switched to Cobalt / Warm Stone / Crimson, Episode 1 aligned with real 1977–1987 Dow pre-crash data; review fixes applied the same day, see "What changed"). Reference frames are in [art-direction/](art-direction/). The series' production kit (3D props modelled in Blender, the shared 2D helpers and parts, board `sff-kit`) is in [toolkit.md](toolkit.md), built 2026-11-29 from the creator's reference videos. Episodes are planned and built one at a time.
 
 ## What the series is
 

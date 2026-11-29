@@ -1,0 +1,16 @@
+{"id":"stage-dark-k1","target":"stage","verb":"keys","channel":"dark","keys":[[0,0],[0.709524,0],[0.721429,1,"eio"],[0.85,1],[0.861905,0,"eio"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"stage-marks-k2","target":"stage","verb":"keys","channel":"marks","keys":[[0,1]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-props-in-k3","target":"page-props","verb":"keys","channel":"in","keys":[[0,1],[0.135714,1],[0.142857,0,"eio"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-props-t-k4","target":"page-props","verb":"keys","channel":"t","keys":[[0,0],[0,0],[0.142857,6,"linear"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-charts-in-k5","target":"page-charts","verb":"keys","channel":"in","keys":[[0,0],[0.142857,0],[0.15,1,"eio"],[0.278571,1],[0.285714,0,"eio"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-charts-t-k6","target":"page-charts","verb":"keys","channel":"t","keys":[[0,0],[0.142857,0],[0.285714,6,"linear"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-cards-in-k7","target":"page-cards","verb":"keys","channel":"in","keys":[[0,0],[0.285714,0],[0.292857,1,"eio"],[0.421429,1],[0.428571,0,"eio"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-cards-t-k8","target":"page-cards","verb":"keys","channel":"t","keys":[[0,0],[0.285714,0],[0.428571,6,"linear"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-instruments-in-k9","target":"page-instruments","verb":"keys","channel":"in","keys":[[0,0],[0.428571,0],[0.435714,1,"eio"],[0.564286,1],[0.571429,0,"eio"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-instruments-t-k10","target":"page-instruments","verb":"keys","channel":"t","keys":[[0,0],[0.428571,0],[0.571429,6,"linear"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-things-in-k11","target":"page-things","verb":"keys","channel":"in","keys":[[0,0],[0.571429,0],[0.578571,1,"eio"],[0.707143,1],[0.714286,0,"eio"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-things-t-k12","target":"page-things","verb":"keys","channel":"t","keys":[[0,0],[0.571429,0],[0.714286,6,"linear"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-dark-in-k13","target":"page-dark","verb":"keys","channel":"in","keys":[[0,0],[0.714286,0],[0.721429,1,"eio"],[0.85,1],[0.857143,0,"eio"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"page-dark-t-k14","target":"page-dark","verb":"keys","channel":"t","keys":[[0,0],[0.714286,0],[0.857143,6,"linear"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"sting-in-k15","target":"sting","verb":"keys","channel":"in","keys":[[0,0],[0.857143,0],[0.864286,1,"eio"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
+{"id":"sting-u-k16","target":"sting","verb":"keys","channel":"u","keys":[[0,0],[0.857143,0],[0.990476,1,"linear"]],"start":{"at":0},"length":42,"by":"hand","moment":"at-0"}
