@@ -126,7 +126,15 @@ node --import tsx scripts/sff.mjs part <board> sheet # after changing a shared p
 node --import tsx scripts/sff.mjs take sff-kit kit-sheet && node --import tsx scripts/sff.mjs frames sff-kit kit@sheet 5 11 17 23 29 35 41.5
 ```
 
-Episode 1 has not been moved onto it (its v3.1 pilot is with the creator). Moving it is `scripts/sff.mjs look sff-1-is-the-stock-market-random` and `sprites`: the kit only adds names, and the board's `sphere`, `coin`, `galton` and `factsheet` parts keep working until each is pointed at the kit's helper.
+### Episode 1 on the kit (2026-11-29)
+
+Episode 1's board now carries the series look, the sprites and the `tipboard` part. Three things changed in it, and nothing was restaged except one beat:
+
+- **The bridge** (`kit2d/80-bridge.js`): the look's first helpers `ball()`, `peg()` and `background()` now draw the kit's ceramic balls, steel nails and sunlit page, so every part that calls them changed at once. Parts laid out before the kit keep a small shade right under each ball and nail (the kit's long baked shadows crossed their axis labels and turned the 210-nail board into a grey hatch). The `tails` part's tail days are ceramic too.
+- **Scene 9's crash beat** is `tipboard` on its words (`scripts/sff1/takes/v3-09-fat-tails.mjs`): the board enters on "People do", the paddles lock left from "because", Independent is struck on "stop", the ball is let go on "they line up" and stops on "crash".
+- **Scene 4's board** shows the top nail's coin as a paddle while its two ways are on screen. Its 210 nails are too close for a paddle each.
+
+Left as they were: scene 1's monochrome opening (another session's design, with its own sphere and coin), the 2D figurines of the crowd, the fact sheet and the sting. A board's own turn of the look (`look/patch.json`) rides along when `scripts/sff.mjs look` runs. `node --import tsx scripts/sff/sheet-ep.mjs <board> <out.jpg>` draws every scene at four moments, for a before and after.
 
 ## Rules of the kit
 

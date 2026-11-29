@@ -17,7 +17,8 @@ export function build() {
   X.node({ id: 'chain', type: 'chain', about: 'Our reasoning as four slips: THE PUSHES ARE INDEPENDENT → THEY ADD UP → A BELL → σ = 0.92%; the arithmetic ticks in cobalt, the assumption turns crimson.', means: 'where the reasoning went wrong', at: { x: 0, y: 0 } });
   X.node({ id: 'indep', type: 'note', about: 'INDEPENDENT, the assumption from SC 04, lifted out of the chain; struck through when the pushes stop being independent.', means: 'the assumption that broke', params: { serif: 'Independent', align: 'center', vsize: 90, size: 1 }, at: { x: 270, y: 384, sc: .3 } });
   X.node({ id: 'coin', type: 'coin', about: 'A coin tumbling, each face it lands on left behind as a chip (H T T H), then a blank chip: NO MEMORY.', means: 'no memory', params: { seq: 'HTTH' }, at: { x: 800, y: 400, sc: 1.15 } });
-  X.node({ id: 'push', type: 'lineup', about: 'Twelve pushes on one day\'s strip 0 … −25%: half one way, half the other, cancelling, the day near 0; then they flip left one after another, turning crimson, the day sliding to −22.6%; one long crimson arrow: NOT INDEPENDENT: THEY LINE UP.', means: 'people sell because others sell', params: { n: 12, row: true }, at: { x: 0, y: 0 } });
+  X.node({ id: 'board', type: 'tipboard', about: 'The Galton board on its card at the right, the pile of ordinary days in its bins, every nail with a paddle swinging left or right on its own clock; three balls zigzag down into the middle. Then row after row the paddles lock to the left and turn crimson, each as the one above; one crimson ball bounces down the left nails, leaves the card and rolls out across the bare page to −22.6% past the break in the ruler: 19 OCT 1987.', means: 'the pushes stop being independent: every nail sends the ball the same way', params: { tag: '19 Oct 1987' }, at: { x: 800, y: 450 } });
+  X.node({ id: 'herdnote', type: 'note', about: 'SELLING BECAUSE OTHERS SELL, in crimson caps under INDEPENDENT at the left.', means: 'why the nails copy', params: { text: 'Selling because others sell', align: 'left', tone: 'crimson', size: 24 }, at: { x: 84, y: 336 } });
   X.node({ id: 'wild', type: 'rollsig', about: 'The Dow\'s ten years of daily returns and, under it, how wild the last 60 days were: calm 0.51%, wild 1.67%, against one fixed σ = 0.92%.', means: 'wild days come in bunches', params: { caption: 'How wild the last 60 days were', bandY: 300, sigY: 740, sh: 300, fixX: 1020 }, at: { x: 0, y: 0 } });
   X.node({ id: 'falls', type: 'falls', about: 'The Dow\'s one-day falls of 7% or more on one scale: 19 Oct 1987 −22.6% heading the slip; the bell\'s 7% as a dashed bar, 7% = 7.65σ, then the dashed line all nine dated bars since that Monday cross; at the right THE BELL: ONCE IN 1,500,000,000 YEARS over THE DOW SINCE THAT MONDAY: 9.', means: 'nine more', params: { crash: true }, at: { x: 0, y: 0 } });
 
@@ -66,24 +67,25 @@ export function build() {
   const lf = T('last', 0, 'p0905'), fl = T('flip', 0, 'p0905');
   go('coin', 'in', cn - .2, cn + .2, 0, 1); k('coin', 'flips', cn + .1, 0); k('coin', 'flips', lf + .1, 4, 'linear');
   go('coin', 'ask', fl - .1, fl + .3, 0, 1); go('coin', 'mem', fl + .1, fl + .5, 0, 1);
-  go('coin', 'at.a', pp - .1, pp + .3, 1, 0);
-  go('push', 'in', pp - .1, pp + .4, 0, 1); k('push', 'n', pp - .1, 0); k('push', 'n', pp + .9, 1, 'linear');
-  go('push', 'jig', pp, se, 0, 2, 'linear');
-  go('push', 'indep', pp + .5, pp + 1.0, 0, 1); go('push', 'indep', se - .5, se - .15, 1, 0);
-  go('push', 'selling', T('because') - .1, T('because') + .4, 0, 1);
-  const ln = T('line', 0, 'p0906');
-  k('push', 'flip', se - .1, 0); k('push', 'flip', ln + .2, 1, 'linear');
-  X.beat(S('p0905').t, ['coin', 'push'], 'a coin never knows what the last flip did; people do');
-  // 6: they stop being independent; they line up: a ripple becomes a crash
-  const sp = T('stop', 0, 'p0906');
-  go('push', 'lined', sp - .1, sp + .4, 0, 1);
-  go('push', 'sum', ln - .1, T('up', 0, 'p0906') + .5, 0, 1); go('indep', 'strike', sp - .1, sp + .5, 0, 1);
-  go('push', 'ripple', T('ripple') - .2, T('ripple') + .4, 0, 1); go('push', 'crash', T('crash') - .1, T('crash') + .4, 0, 1);
-  X.beat(S('p0906').t, ['push'], 'they line up: a ripple becomes a crash');
+  go('coin', 'at.a', pp - .4, pp - .05, 1, 0);
+  // the board comes in on "People do": three balls, each nail its own coin; INDEPENDENT moves to the left third
+  go('board', 'in', pp - .15, pp + .3, 0, 1); k('board', 'time', pp, 0); k('board', 'time', L, L - pp, 'linear');
+  for (const [ch, a, b] of [['at.x', 800, 262], ['at.y', 80, 250], ['at.sc', .55, .62]]) go('indep', ch, pp - .55, pp - .05, a, b, 'eio');
+  // "because other people are selling": the paddles begin to copy the one above, row after row
+  const bc = T('because'), sp = T('stop', 0, 'p0906'), ln = T('line', 0, 'p0906'), cr = T('crash');
+  go('herdnote', 'in', bc - .1, bc + .4, 0, 1);
+  k('board', 'herd', bc - .25, 0); k('board', 'herd', sp, 1, 'linear');
+  X.beat(S('p0905').t, ['coin', 'board'], 'a coin never knows what the last flip did; people do');
+  // 6: they stop being independent; they line up: the ball goes down the left nails, off the board, a ripple becomes a crash
+  go('indep', 'strike', sp - .1, sp + .5, 0, 1);
+  // the ball is let go on "they", leaves the card on "a day", and stops on "crash" (run .9 is the landing)
+  const th0 = T('they', 0, 'p0906') - .15; k('board', 'run', th0, 0); k('board', 'run', th0 + (cr - th0) / .9, 1, 'linear');
+  X.beat(S('p0906').t, ['board'], 'they line up: a ripple becomes a crash');
   // 7: wild days come in bunches
   const bu = T('bunches'), hf = T('half'), fx = T('fixed');
-  go('push', 'in', bu - .4, bu + .2, 1, 0); go('indep', 'in', bu - .4, bu + .2, 1, 0);
-  go('wild', 'in', bu - .2, bu + .4, 0, 1);
+  const an7 = S('p0907').t;
+  go('board', 'in', an7 - .1, an7 + .45, 1, 0); go('indep', 'in', an7 - .1, an7 + .45, 1, 0); go('herdnote', 'in', an7 - .1, an7 + .35, 1, 0);
+  go('wild', 'in', an7 + .25, an7 + .85, 0, 1);
   const sg7 = T('ten', 0, 'p0907');
   k('wild', 'draw', sg7 - .2, 0); k('wild', 'draw', T('between', 0, 'p0907') + .2, 1, 'linear'); go('wild', 'ghost', sg7 - .2, sg7 + .8, 0, 1);
   k('wild', 'ext', hf - .1, 0); k('wild', 'ext', hf + .4, .5); k('wild', 'ext', T('17') - .1, .5); k('wild', 'ext', T('17') + .4, 1);

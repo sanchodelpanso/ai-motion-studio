@@ -48,8 +48,8 @@ function _mNails(c, t) {
   // the left third says in the series' serif what the board is doing, until the day's figure takes its place
   const say = (l1, l2, t0, t1, col) => { const al = Math.min(clamp((t - t0) * 3), 1 - clamp((t - t1) * 3)); serif(c, l1, 80, 290, { size: 54, w: 700, col, a: al }); serif(c, l2, 80, 356, { size: 54, w: 700, col, a: al }); };
   say('Each nail tosses', 'its own coin.', .3, 2.75, P.ink); say('Each nail copies', 'the one above.', 2.85, 6.3, P.crimson);
-  const fa = clamp((run - .9) * 10);
-  if (fa > 0) { bigFigure(c, '−22.6%', 80, 420, { size: 104, align: 'left', a: fa }); eventTag(c, '19 Oct 1987', 80 + 150, 512, { tone: 'crimson', p: clamp((run - .93) * 14), size: 28 }); }
+  const fa = clamp((run - .9) * 25);
+  if (fa > 0) { bigFigure(c, '−22.6%', 80, 420, { size: 104, align: 'left', a: fa }); eventTag(c, '19 Oct 1987', 80 + 150, 512, { tone: 'crimson', a: fa, p: clamp((run - .9) * 25), size: 28 }); }
 }
 function _mStamp(c, t) {
   // reference: on obsidian, the fund's fact sheet in a hairline frame; the crimson stamp comes down and leaves the figure

@@ -32,7 +32,10 @@ const M = (board) => `/api/storyboards/${board}/motion`;
 
 export function lookCode(board) {
   const kit = readdirSync(path.join(HERE, 'kit2d')).filter(f => f.endsWith('.js')).sort().map(f => path.join(HERE, 'kit2d', f));
-  return [path.join(ROOT, 'scripts/sff1/style.head.js'), ...kit, ...(TAILS[board] ?? []).map(f => path.join(ROOT, f))].map(f => readFileSync(f, 'utf8')).join('\n');
+  // a board's own turn of the look (look/patch.json, made in the app: episode 1's monochrome opening) rides along, since the
+  // look is only kept if every part of the board still draws on it
+  const patch = path.join(ROOT, 'storyboards/motion', board, 'look/patch.json'), turn = existsSync(patch) ? (JSON.parse(readFileSync(patch, 'utf8')).code ?? '') : '';
+  return [path.join(ROOT, 'scripts/sff1/style.head.js'), ...kit, ...(TAILS[board] ?? []).map(f => path.join(ROOT, f))].map(f => readFileSync(f, 'utf8')).join('\n') + (turn ? `\n${turn}` : '');
 }
 async function look(board) {
   const now = await call('GET', `${M(board)}/look`);

@@ -16,7 +16,8 @@
   {"params":{},"id":"chain","type":"chain","about":"Our reasoning as four slips: THE PUSHES ARE INDEPENDENT → THEY ADD UP → A BELL → σ = 0.92%; the arithmetic ticks in cobalt, the assumption turns crimson.","means":"where the reasoning went wrong","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{"serif":"Independent","align":"center","vsize":90,"size":1},"id":"indep","type":"note","about":"INDEPENDENT, the assumption from SC 04, lifted out of the chain; struck through when the pushes stop being independent.","means":"the assumption that broke","at":{"x":270,"y":384,"a":1,"rot":0,"sc":0.3}},
   {"params":{"seq":"HTTH"},"id":"coin","type":"coin","about":"A coin tumbling, each face it lands on left behind as a chip (H T T H), then a blank chip: NO MEMORY.","means":"no memory","at":{"x":800,"y":400,"a":1,"rot":0,"sc":1.15}},
-  {"params":{"n":12,"row":true},"id":"push","type":"lineup","about":"Twelve pushes on one day's strip 0 … −25%: half one way, half the other, cancelling, the day near 0; then they flip left one after another, turning crimson, the day sliding to −22.6%; one long crimson arrow: NOT INDEPENDENT: THEY LINE UP.","means":"people sell because others sell","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"tag":"19 Oct 1987"},"id":"board","type":"tipboard","about":"The Galton board on its card at the right, the pile of ordinary days in its bins, every nail with a paddle swinging left or right on its own clock; three balls zigzag down into the middle. Then row after row the paddles lock to the left and turn crimson, each as the one above; one crimson ball bounces down the left nails, leaves the card and rolls out across the bare page to −22.6% past the break in the ruler: 19 OCT 1987.","means":"the pushes stop being independent: every nail sends the ball the same way","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Selling because others sell","align":"left","tone":"crimson","size":24},"id":"herdnote","type":"note","about":"SELLING BECAUSE OTHERS SELL, in crimson caps under INDEPENDENT at the left.","means":"why the nails copy","at":{"x":84,"y":336,"a":1,"rot":0,"sc":1}},
   {"params":{"caption":"How wild the last 60 days were","bandY":300,"sigY":740,"sh":300,"fixX":1020},"id":"wild","type":"rollsig","about":"The Dow's ten years of daily returns and, under it, how wild the last 60 days were: calm 0.51%, wild 1.67%, against one fixed σ = 0.92%.","means":"wild days come in bunches","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{"crash":true},"id":"falls","type":"falls","about":"The Dow's one-day falls of 7% or more on one scale: 19 Oct 1987 −22.6% heading the slip; the bell's 7% as a dashed bar, 7% = 7.65σ, then the dashed line all nine dated bars since that Monday cross; at the right THE BELL: ONCE IN 1,500,000,000 YEARS over THE DOW SINCE THAT MONDAY: 9.","means":"nine more","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}}
  ],
@@ -26,14 +27,14 @@
   {"at":[5.968,18.171],"ids":["tails","hist"],"why":"the middle taller, the shoulders thinner, the edges fatter"},
   {"at":[18.171,21.238],"ids":["tails"],"why":"fat tails"},
   {"at":[21.238,28.429],"ids":["indep"],"why":"where did our reasoning go wrong? in one assumption: independent"},
-  {"at":[28.429,35.715],"ids":["coin","push"],"why":"a coin never knows what the last flip did; people do"},
-  {"at":[35.715,42.134],"ids":["push"],"why":"they line up: a ripple becomes a crash"},
+  {"at":[28.429,35.715],"ids":["coin","board"],"why":"a coin never knows what the last flip did; people do"},
+  {"at":[35.715,42.134],"ids":["board"],"why":"they line up: a ripple becomes a crash"},
   {"at":[42.134,55.21],"ids":["wild"],"why":"the market's own sigma swung from 0.5% to 1.7%: one fixed sigma can't hold both"},
   {"at":[55.21,66.78],"ids":["falls"],"why":"since that Monday, nine more falls of 7% or more"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795953126373,
+  "at": 1795991129671,
   "notes": "v3 SC 09 staged by hand from v3/plans/09-fat-tails.md with its plan review folded (scripts/sff1/takes/v3-09-fat-tails.mjs)."
  }
 }

@@ -45,7 +45,10 @@ function draw(c, p, ch, x) {
       const rk = _TD.t3.indexOf(i), on = rk >= 0 ? clamp(cm * 20 - rk) : 0;
       let hot = on; if (z <= 4) hot *= 1 - n4; else if (z <= 5) hot *= 1 - n5;
       const fadeOld = rk >= 0 && z <= 5 ? 1 - .75 * n5 : 1;
-      dot(c, q.x, y, 8, { fill: on >= 1 ? mixc(P.crimsonPale, cr, hot) : mixc(P.stoneDark, cr, on), shadow: false, a: clamp(f * 2) * fadeOld });
+      // a ceramic ball like the pile's: dark stone while it is only a tail day, crimson once counted (paler when passed over)
+      const a0 = clamp(f * 2) * fadeOld;
+      if (on < 1) { ball(c, q.x, y, 8, 'stone', a0 * (1 - on), false); c.save(); c.globalAlpha *= a0 * (1 - on) * .5; c.fillStyle = '#2E2A24'; c.beginPath(); c.arc(q.x, y, 7.8, 0, Math.PI * 2); c.fill(); c.restore(); }
+      if (on > 0) ball(c, q.x, y, 8, 'crimson', a0 * Math.min(1, on) * (on >= 1 ? lerp(.36, 1, hot) : 1), false);
       const ring = z > 4 ? n4 * (z <= 5 ? 1 - n5 : 1) : 0;
       if (ring > 0) { c.save(); c.globalAlpha *= ring; c.strokeStyle = cr; c.lineWidth = 2.4; c.beginPath(); c.arc(q.x, y, 14, 0, Math.PI * 2); c.stroke(); c.restore(); }
     });

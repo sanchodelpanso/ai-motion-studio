@@ -135,7 +135,7 @@ function tippedBoard(c, o = {}) {
   // the break, and what it leaves out
   const gx = (f1 + r0) / 2, skipped = Math.round(-4.5 - (crash + 1.95));
   c.strokeStyle = ink; c.lineWidth = 2.4; c.beginPath(); for (const bx of [f1 + 14, r0 - 14]) { c.moveTo(bx - 8, ry + 20); c.lineTo(bx + 8, ry - 20); } c.stroke();
-  caps(c, skipped + '% left out', gx, ry, { size: 15, col: role('soft', k), align: 'center', track: 2 });
+  caps(c, skipped + '% left out', gx, ry, { size: 17, col: role('soft', k), align: 'center', track: 1.6 });
   // where ordinary days fall, under the pile
   const b0 = ox - 2.76 * pxPct, b1 = ox + 2.76 * pxPct, by = ry + hgt / 2 + 13;
   c.strokeStyle = cob; c.lineWidth = 2; c.beginPath(); c.moveTo(b0, by - 8); c.lineTo(b0, by); c.lineTo(b1, by); c.lineTo(b1, by - 8); c.stroke();
@@ -157,11 +157,15 @@ function tippedBoard(c, o = {}) {
   for (const t of traces) if (t.a > 0 && t.pts.length > 1) linePath(c, t.pts, { col: cob, lw: 2.5, dash: [7, 6], a: t.a * .7 });
   // the nails and their paddles: swinging each on its own clock, or held to the left as the one above
   const lean = row => sm(clamp((herd * (rows + 1.2) - row) / 1.2)), side = [];
+  // how far the crash ball is down the board's left nails (0 at the top nail … rows), for the paddles it strikes
+  const down = run > 0 && run < .52 ? Math.pow(run / .52, 1.5) * (rows + 1) - 1 : run >= .52 ? rows : -9, kick = row => Math.max(0, 1 - Math.abs(down - row) * 2.2);
   geo.pegs.forEach((p, i) => {
     const nail = Math.round(p.x / pitch + p.row / 2), T = .5 + .9 * hash(i, 91), ph = time / T + hash(i, 92) * 7, st = n => (hash(i * 31 + 5, n) < .5 ? -1 : 1), fr = ph - Math.floor(ph);
     let free = lerp(st(Math.floor(ph) - 1), st(Math.floor(ph)), sm(clamp(fr * T / .16)));
     const m = met[p.row + ':' + nail]; if (m) free = m;
-    side.push(lerp(free, -1, lean(p.row)));
+    // held to the left they move as one (a small twitch together, in step), and the one the crash ball strikes kicks
+    const held = -1 - .16 * Math.max(0, Math.sin(time * 9)) * (run > 0 ? 0 : 1) * clamp(herd * 8 - 7) - (nail === 0 ? .55 * kick(p.row) : 0);
+    side.push(lerp(free, held, lean(p.row)));
   });
   // the copying, as a crimson tick from each nail down to the two under it while their row turns
   for (let q = 1; q < rows; q++) { const l = clamp((herd * (rows + 1.2) - q) / 1.2), w = Math.sin(Math.PI * l); if (w <= .02) continue; c.save(); c.globalAlpha *= .7 * w; c.strokeStyle = crim; c.lineWidth = 2; c.beginPath(); for (let i = 0; i < q; i++) { const px0 = ox + (i - (q - 1) / 2) * pitch, py0 = oy + (q - 1) * gap; for (const d of [-1, 1]) { c.moveTo(px0 + d * 10, py0 + 16); c.lineTo(px0 + d * (pitch / 2 - 8), py0 + gap - 20); } } c.stroke(); c.restore(); }
@@ -178,22 +182,23 @@ function tippedBoard(c, o = {}) {
   });
   for (const b of air) prop(c, 'ball-cobalt', ox + b.x, oy + b.y, { sc: r / 10, lift: b.lift, shadow: false });
   // the crash ball: sent left by every paddle down the board's left nails, off the card, out to where the ruler says `crash`
-  const hops = [[ox, oy - 70]]; for (let q = 0; q < rows; q++) hops.push([ox - q * pitch / 2 - 9, oy + q * gap - 15]);
+  const hops = [[ox, oy - 132]]; for (let q = 0; q < rows; q++) hops.push([ox - q * pitch / 2 - 13, oy + q * gap - 14]);
   const E = [ox - rows * pitch / 2 - 16, oy + (rows - .35) * gap], L = [X(crash), base - 14], all = [...hops, E], out = { x: hops[0][0], y: hops[0][1], landed: false };
   if (run > 0) {
     const R = 14, path = []; let px0, py0, lift;
     if (run < .52) {
       const s1 = Math.pow(run / .52, 1.5) * (all.length - 1), seg = Math.min(all.length - 2, Math.floor(s1)), tt = s1 - seg, A = all[seg], B = all[seg + 1];
-      px0 = lerp(A[0], B[0], tt); py0 = lerp(A[1], B[1], tt * tt); lift = 6 + 16 * Math.sin(Math.PI * tt);
+      px0 = lerp(A[0], B[0], tt); py0 = lerp(A[1], B[1], tt * tt); lift = 4 + 22 * Math.sin(Math.PI * tt);
       for (let q = 0; q <= seg; q++) path.push(all[q]); path.push([px0, py0]);
     } else {
       // off the last nail it keeps its line, leaves the card and rolls out across the bare page, slowing to a stop
-      const t2 = clamp((run - .52) / .38), e2 = 1 - Math.pow(1 - t2, 2.2), K = [E[0] - 80, E[1] + 130], bez = f => [(1 - f) * (1 - f) * E[0] + 2 * (1 - f) * f * K[0] + f * f * L[0], (1 - f) * (1 - f) * E[1] + 2 * (1 - f) * f * K[1] + f * f * L[1]];
+      const t2 = clamp((run - .52) / .38), e2 = 1 - Math.pow(1 - t2, 1.45), K = [E[0] - 80, E[1] + 130], bez = f => [(1 - f) * (1 - f) * E[0] + 2 * (1 - f) * f * K[0] + f * f * L[0], (1 - f) * (1 - f) * E[1] + 2 * (1 - f) * f * K[1] + f * f * L[1]];
       [px0, py0] = bez(e2); lift = 12 * Math.sin(Math.PI * clamp(t2 * 4));
       for (const q of all) path.push(q); for (let q = 1; q <= 20; q++) path.push(bez(e2 * q / 20));
       out.landed = t2 >= 1;
     }
     linePath(c, path, { col: crim, lw: 3.5, dash: [9, 7] });
+    for (let q = 0; q < rows; q++) { const kk = kick(q); if (kk > .05) { const nx0 = ox - q * pitch / 2, ny0 = oy + q * gap; c.save(); c.globalAlpha *= .8 * kk; c.strokeStyle = crim; c.lineWidth = 2.6; c.lineCap = 'round'; c.beginPath(); for (const an of [-.5, .1, .7]) { c.moveTo(nx0 + Math.cos(an) * 24, ny0 - 6 + Math.sin(an) * 24); c.lineTo(nx0 + Math.cos(an) * (33 + 5 * kk), ny0 - 6 + Math.sin(an) * (33 + 5 * kk)); } c.stroke(); c.restore(); } }
     prop(c, 'ball-crimson', px0, py0, { sc: R / 10, lift });
     out.x = px0; out.y = py0;
     if (out.landed) { c.strokeStyle = crim; c.fillStyle = crim; c.lineWidth = 2; c.beginPath(); c.moveTo(L[0] + .5, L[1] + 18); c.lineTo(L[0] + .5, ry - hgt / 2 - 12); c.stroke(); c.beginPath(); c.moveTo(L[0], ry - hgt / 2 - 1); c.lineTo(L[0] - 9, ry - hgt / 2 - 16); c.lineTo(L[0] + 9, ry - hgt / 2 - 16); c.closePath(); c.fill(); }

@@ -21,6 +21,8 @@ function draw(c, p, ch, x) {
   for (let k = 0; k < 20; k++) { const ra = clamp(rows - k); if (ra <= 0) break; for (let s = -k; s <= k; s += 2) peg(c, sx(s), rowY(k), pr * (.6 + .4 * eout(ra)), ra); }
   // one flip, two places: the top peg's two ways down, half and half
   const tw = eout(clamp(ch.two || 0));
+  // the top nail's coin, seen: a paddle swinging between its two ways (SC 09's board carries one on every nail)
+  if (tw > 0) { const an = Math.sin(((x && x.t) || 0) * 3.1) * Math.PI / 4, dx = 15 * Math.sin(an), dy = 15 * Math.cos(an); c.save(); c.globalAlpha *= tw; c.lineCap = 'round'; c.strokeStyle = 'rgba(52,44,34,.25)'; c.lineWidth = 8; c.beginPath(); c.moveTo(sx(0) - dx + 4, rowY(0) - dy + 5); c.lineTo(sx(0) + dx + 4, rowY(0) + dy + 5); c.stroke(); c.strokeStyle = '#A39D91'; c.beginPath(); c.moveTo(sx(0) - dx, rowY(0) - dy); c.lineTo(sx(0) + dx, rowY(0) + dy); c.stroke(); c.restore(); peg(c, sx(0), rowY(0), pr, tw); }
   if (tw > 0) for (const dir of [-1, 1]) {
     c.save(); c.globalAlpha *= tw; c.setLineDash([4, 4]); c.strokeStyle = P.cobalt; c.lineWidth = 1.6; c.beginPath(); c.moveTo(sx(0), rest(0)); c.quadraticCurveTo(sx(dir * .7), rest(0) - 16, sx(dir), rest(1)); c.stroke(); c.restore();
     ball(c, sx(dir), rest(1), br, 'cobalt', tw * .35, false);

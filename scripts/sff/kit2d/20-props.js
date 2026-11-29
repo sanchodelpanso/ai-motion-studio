@@ -59,13 +59,14 @@ function propShadow(c, id, x, y, o = {}) {
   _spr(c, 'sff-' + e.shadow + '-shadow', se, se.shadowClip, x + e.slide[0] * d, y + e.slide[1] * d, sc * (1 + Math.max(0, d) / 900), a / (1 + Math.max(0, d) / 140), at, 0);
   if (soft) c.restore();
 }
-// prop(c, id, x, y, o = {sc = 1, a = 1, at = 0, lift = 0, rot = 0, shadow = true}): a baked prop where it touches the
+// prop(c, id, x, y, o = {sc = 1, a = 1, at = 0, lift = 0, rot = 0, shadow = true, sa}): a baked prop where it touches the
 // page. at: a clip's place in its turn (0–1). lift: its height over the page (it rises up the picture in the standing
-// views, grows a touch in the view from above, and its shadow slides away). shadow false: the thing alone.
+// views, grows a touch in the view from above, and its shadow slides away). shadow false: the thing alone. sa: its
+// shade's own strength (0–1), for many things standing close (a field of nails).
 function prop(c, id, x, y, o = {}) {
   const e = SPR[id]; if (!e) return;
   const { sc = 1, a = 1, at = 0, lift = 0, rot = 0, shadow = true } = o;
-  if (shadow) propShadow(c, id, x, y, o);
+  if (shadow) propShadow(c, id, x, y, o.sa === undefined ? o : { ...o, a: a * o.sa });
   const up = e.view === 'top' ? 0 : (e.view === 'tilt' ? .53 : .978) * (lift - (e.lift || 0)) * sc;
   _spr(c, 'sff-' + id, e, e.clip, x, y - up, sc * (e.view === 'top' ? 1 + Math.max(0, lift - (e.lift || 0)) / 900 : 1), a, at, rot);
 }
