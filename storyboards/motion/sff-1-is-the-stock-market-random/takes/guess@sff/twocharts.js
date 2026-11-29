@@ -1,4 +1,6 @@
-// SC 01's monochrome hook (variation 1, price lines): two 100-day price lines on chalk, alike; on the answer the market's chart is set on a jet panel and both are named.
+// SC 01's opening on the series' sunlit page (moved onto the kit 2026-11-29; it was a monochrome hook on chalk): two 100-day
+// price lines, alike, in the same ink; on the answer the market's chart is lifted onto a heavy card, both are named, and the
+// coin's line turns cobalt (the coin is the model).
 const _tcD0 = (() => { let best = 0, bv = 1e9; for (let s = 0; s + 100 < 2400; s += 5) { let v = 0; for (let d = s; d < s + 100; d++) v += RET[d] * RET[d]; const g = Math.abs(Math.sqrt(v / 100) - SIG); if (g < bv) { bv = g; best = s; } } return best; })();
 const _tcDev = w => Math.max(...w.map(v => Math.abs(v - 100)));
 const _tcPx = (() => { const b = [100]; for (let d = 0; d < 100; d++) b.push(DOW[_tcD0 + d + 1] / DOW[_tcD0] * 100); let best = null, bg = 1e9; for (let sd = 101; sd < 160; sd++) { const a = [100]; for (let d = 0; d < 100; d++) a.push(a[d] * (1 + coinDay(sd, d, 20) * .2 / 100)); const g = Math.abs(_tcDev(a) - _tcDev(b)); if (g < bg) { bg = g; best = a; } } return [best, b]; })();
@@ -15,18 +17,18 @@ function draw(c, p, ch, x) {
   // the question, and the line under it that sets the game
   serif(c, 'Which one is the market?', 100, 112, { size: 56, col: P.ink, w: 700, a: ak });
   _tcText(c, 'Two charts, a hundred days each. One of them is a coin.', 100, 160, 19, 400, P.inkSoft, 'left', a);
-  // the answer: the market's chart set on the jet panel
-  if (pn > 0) { c.save(); c.globalAlpha *= pn; c.fillStyle = P.jet; _tcPanel(c, ..._TCPAN, 22); c.fill(); c.restore(); }
+  // the answer: the market's chart lifted onto a card
+  if (pn > 0) card(c, _TCPAN[0] + _TCPAN[2] / 2, _TCPAN[1] + _TCPAN[3] / 2, _TCPAN[2], _TCPAN[3], { a: pn, lift: 1.7 });
   const Y = v => _TCT + _TCH - (v - _tcLo) / (_tcHi - _tcLo) * _TCH;
   _TC.forEach(([NX, L, R], k) => {
     if (a <= 0) return;
-    const dk = k === 1 ? pn : 0, ink = mixc(P.ink, P.ivory, dk), soft = mixc(P.muted, P.jetSoft, dk), line = mixc(P.chalkLine, P.jetLine, dk);
+    const dk = k === 1 ? pn : 0, ink = P.ink, soft = P.muted, line = mixc(P.grid, P.slipEdge, dk), stroke = k === 0 ? mixc(P.ink, P.cobalt, nm) : P.ink;
     c.save(); c.globalAlpha *= a * (1 - .6 * clamp(k === 0 ? ch.dimL || 0 : ch.dimR || 0));
     // names: on the answer
     const sb = k === 0 ? (p.subLate ? eout(clamp(ch.sub || 0)) : nm) : nm;
     _tcText(c, k ? 'Market' : 'Coin', NX, 232, 28, 600, ink, 'left', nm);
     _tcText(c, k ? (p.subR || 'The Dow · 100 ordinary days') : '20 flips a day · heads up, tails down', NX, 264, 17, 400, soft, 'left', sb);
-    if (k === 1 && nm > 0) { c.save(); c.globalAlpha *= nm; c.fillStyle = P.ivory; c.beginPath(); c.arc(1352, 232, 5, 0, Math.PI * 2); c.fill(); c.restore(); caps(c, 'The answer', 1368, 232, { size: 15, col: P.ivory, track: 3, w: 700, a: nm }); }
+    if (k === 1 && nm > 0) { c.save(); c.globalAlpha *= nm; c.fillStyle = P.ink; c.beginPath(); c.arc(1352, 232, 5, 0, Math.PI * 2); c.fill(); c.restore(); caps(c, 'The answer', 1368, 232, { size: 15, col: P.ink, track: 3, w: 700, a: nm }); }
     // the guess: a large pale question mark over each chart until the names come
     const q = ak * (1 - nm); if (q > 0) serif(c, '?', (L + R) / 2, _TCT + _TCH / 2 + 10, { size: 170, col: P.muted, align: 'center', w: 700, a: q * .2 });
     // percent-from-day-1 gridlines
@@ -38,10 +40,10 @@ function draw(c, p, ch, x) {
     caps(c, 'Day 100', R, _TCT + _TCH + 40, { size: 15, col: soft, align: 'right', track: 2, w: 600 });
     // the price line, drawing day by day, with a dot on its last close
     const lag = k === 1 ? (p.lag || 0) : 0, m = Math.floor(clamp((dr - lag) / (1 - lag)) * 100), px = _tcPx[k], X = d => L + d / 100 * (R - L);
-    c.strokeStyle = ink; c.lineWidth = k ? 2.6 : 2.2; c.lineJoin = 'round'; c.lineCap = 'round'; c.beginPath(); c.moveTo(X(0), Y(px[0])); for (let d = 1; d <= m; d++) c.lineTo(X(d), Y(px[d])); c.stroke();
-    if (m > 0) { c.fillStyle = ink; c.beginPath(); c.arc(X(m), Y(px[m]), 5, 0, Math.PI * 2); c.fill(); }
+    // (a stroke of paint lying on the page: the same weight and the same ink for both until the answer)
+    if (m > 0) { const pts = []; for (let d = 0; d <= m; d++) pts.push([X(d), Y(px[d])]); linePath(c, pts, { col: stroke, lw: 3.6, shadow: .7 }); c.fillStyle = stroke; c.beginPath(); c.arc(X(m), Y(px[m]), 6, 0, Math.PI * 2); c.fill(); }
     // maybe the market is just a coin: the coin's line laid faintly over the market's
-    const gh = eout(clamp(ch.ghost || 0)); if (k === 1 && gh > 0) { c.save(); c.globalAlpha *= .45 * gh; c.setLineDash([6, 5]); c.strokeStyle = P.jetSoft; c.lineWidth = 2; c.beginPath(); _tcPx[0].forEach((v, d) => d ? c.lineTo(X(d), Y(v)) : c.moveTo(X(d), Y(v))); c.stroke(); c.restore(); }
+    const gh = eout(clamp(ch.ghost || 0)); if (k === 1 && gh > 0) { c.save(); c.globalAlpha *= .7 * gh; c.setLineDash([7, 6]); c.strokeStyle = P.cobalt; c.lineWidth = 2.6; c.beginPath(); _tcPx[0].forEach((v, d) => d ? c.lineTo(X(d), Y(v)) : c.moveTo(X(d), Y(v))); c.stroke(); c.restore(); }
     c.restore();
   });
   c.restore();

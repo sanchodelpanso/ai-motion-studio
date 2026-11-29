@@ -156,15 +156,18 @@ function stampMark(c, x, y, lines, o = {}) {
 // rows: [[label, figure, blind spot?], …]; the first `filled` rows carry their figure, the rest a dashed blank still to
 // come (each of episodes 1–5 stamps one). A row is two lines: its label and figure, and under the figure its blind spot
 // as a small crimson stamp mark (the first `marked` rows, = filled unless given; `markP` strikes in the last of them),
-// so a stamp never covers another row. Returns each row's {y, sx, sy}: its centre line and where a stamp lands on it.
+// so a stamp never covers another row. own {row: true}: the episode draws that row's label and figure itself. firm [row, 0–1]: that row's blank thickens in ink (the number the viewer is made to miss).
+// Returns each row's {y, sx, sy, l, r, y1, u}: its centre line, where a stamp lands on it, its left and right edges, the
+// line its label and figure stand on, and the sheet's unit.
 const FACT_ROWS = [['Volatility (annualized)', '15.8%', 'assumes the bell'], ['Average return', '9.4%', ''], ['Compound return', '8.2%', 'the average is the one advertised'],
   ['Beta · correlation to market', '0.92 · 0.90', 'measured in calm years'], ['Sharpe ratio · 10 years', '0.54', 'three good years prove little'],
-  ['Maximum drawdown', '−34.2%', ''], ['Value at risk · 1 day, 99%', '−2.3%', 'not how bad the worst case is']];
+  ['Worst drop (maximum drawdown)', '−34.2%', ''], ['Value at risk · 1 day, 99%', '−2.3%', 'not how bad the worst case is']];
 function factSheet(c, x, y, w, o = {}) {
   const { rows = FACT_ROWS, a = 1, k = 0, lift = 1.6, filled = rows.length, title = 'Global Equity Fund', sub = 'Fact sheet', rot = 0, markP = 1 } = o;
   const marked = o.marked === undefined ? filled : o.marked, u = w / 420, lh = 66 * u, h = 138 * u + lh * rows.length + 44 * u, out = [];
   const l = -w / 2 + 34 * u, r = w / 2 - 34 * u, top = -h / 2 + 102 * u;
-  rows.forEach((row, i) => out.push({ y: y + top + lh * (i + .5), sx: x + r - 78 * u, sy: y + top + lh * (i + .5) + 2 * u }));
+  const own = o.own || {}, firm = o.firm || [-1, 0];
+  rows.forEach((row, i) => out.push({ y: y + top + lh * (i + .5), sx: x + r - 70 * u, sy: y + top + lh * (i + .5) + 19 * u, l: x + l, r: x + r, y1: y + top + lh * (i + .5) - 15 * u, u }));
   if (a <= 0) return out;
   card(c, x, y, w, h, { a, k, lift, rot });
   c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.globalAlpha *= a;
@@ -173,9 +176,11 @@ function factSheet(c, x, y, w, o = {}) {
   rule(c, l, top, r, top, { col: P.ink, lw: 1.5 });
   rows.forEach((row, i) => {
     const cy = top + lh * (i + .5), y1 = cy - 15 * u;
-    caps(c, row[0], l, y1, { size: 11.5 * u, col: P.inkSoft, track: 1.5 * u });
-    if (i < filled) num(c, row[1], r, y1, { size: 18 * u, col: /^−/.test(row[1]) ? P.crimson : P.ink, w: 600 });
-    else { c.save(); c.setLineDash([5 * u, 4 * u]); c.strokeStyle = P.faint; c.lineWidth = 1.2; c.strokeRect(r - 78 * u, y1 - 12 * u, 78 * u, 24 * u); c.restore(); }
+    const fm = firm[0] === i ? clamp(firm[1]) : 0;
+    if (!own[i]) caps(c, row[0], l, y1, { size: 11.5 * u, col: mixc(P.inkSoft, P.ink, fm), track: 1.5 * u, w: fm > .5 ? 700 : 600 });
+    if (own[i]) { /* the episode draws this row's label and figure itself */ }
+    else if (i < filled) num(c, row[1], r, y1, { size: 18 * u, col: /^−/.test(row[1]) ? P.crimson : P.ink, w: 600 });
+    else { const f = firm[0] === i ? clamp(firm[1]) : 0; c.save(); c.setLineDash([5 * u, 4 * u]); c.strokeStyle = mixc(P.faint, P.ink, f); c.lineWidth = (1.2 + 1.6 * f) * Math.max(1, u * .8); c.strokeRect(r - 78 * u, y1 - 12 * u, 78 * u, 24 * u); c.restore(); }
     if (i < marked && row[2]) {
       c.save(); c.font = SANS(11 * u, 800); try { c.letterSpacing = (1.1 * u) + 'px'; } catch (e) {} const mw = c.measureText(String(row[2]).toUpperCase()).width + 22 * u; c.restore();
       stampMark(c, r - mw / 2 + 2 * u, cy + 14 * u, [row[2]], { size: 11 * u, rot: -.03, p: i === marked - 1 ? markP : 1 });

@@ -1,20 +1,21 @@
 {
  "$name": "factsheet",
- "about": "An unbranded fund's fact sheet on heavy warm stock, 760 × 580, drawn about the node: FACT SHEET over Global Equity Fund in the serif; VOLATILITY (ANNUALIZED) with 15.8% stamped in and ≈ 1.0% A DAY under it; a dashed, blank WORST DROP — box; then the burgundy rubber stamp comes down near the bottom (local y 214), presses and lifts off, leaving the crimson mark BLIND SPOT · ASSUMES THE BELL. Place it at its centre; scale the node to shrink it to a slip at the top right.",
- "size": [760,520],
+ "about": "The series' fund fact sheet as episode 1 leaves it, on heavy warm stock (470 wide, about 720 tall), drawn about the node: FACT SHEET over Global Equity Fund in the serif, then seven rows, six still dashed blanks (average return, compound return, beta · correlation, Sharpe ratio, worst drop, value at risk). The first row is this episode's: VOLATILITY (ANNUALIZED) with a cobalt σ in its figure's place, then 15.8% stamped in, and under its label σ, SCALED TO A YEAR · ≈ 1.0% A DAY. A small card to the sheet's left shows 100 ordinary days of the Dow in a cobalt ±1% band. The burgundy rubber stamp comes down on the row's right half and leaves the crimson mark ASSUMES THE BELL under the figure. The blank of WORST DROP thickens in ink, and stays behind as the sheet fades. Scale the node up to read the first row, down to see the whole sheet.",
+ "size": [860,740],
  "params": {
   "worstInk": {
    "kind": "choice",
    "default": false,
    "about": "true: the WORST DROP box thickens in ink rather than taking a crimson edge"
-  }
+  },
+  "w": {"kind":"number","default":470,"about":"the sheet's width in px"}
  },
  "channels": {
   "in": {"kind":"progress","default":0,"about":"the sheet slides in from the right"},
   "vol": {"kind":"progress","default":0,"about":"the volatility row darkens"},
   "stamp": {"kind":"progress","default":0,"about":"15.8% stamps in"},
   "day": {"kind":"progress","default":0,"about":"≈ 1.0% A DAY"},
-  "worst": {"kind":"progress","default":0,"about":"the blank WORST DROP box takes a crimson edge"},
+  "worst": {"kind":"progress","default":0,"about":"the blank of WORST DROP thickens in ink"},
   "blind": {
    "kind": "progress",
    "default": 0,
@@ -31,7 +32,7 @@
   "rough": {
    "kind": "progress",
    "default": 0,
-   "about": "100 ordinary days of the Dow drawn in a cobalt ±1% band in the sheet's empty bottom: AN ORDINARY DAY ≈ ±1%"
+   "about": "a small card beside the sheet: 100 ordinary days of the Dow in a cobalt ±1% band"
   },
   "gone": {"kind":"progress","default":0,"about":"the sheet fades away in place (no slide); a staying box remains"},
   "sigma": {
@@ -41,5 +42,5 @@
   }
  },
  "code": {"file":"parts/factsheet/factsheet.js"},
- "made": {"by":"hand","at":1795991980279}
+ "made": {"by":"hand","at":1795992675910}
 }

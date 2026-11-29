@@ -1,15 +1,21 @@
 // v3 SC 10 · the-answer: random, but not the coin's kind; sigma on a fact sheet; a coin has no October 1987 (plan docs/statistics-for-finance/ep1/v3/plans/10-the-answer.md; review folded: v3/plan-review.md)
 import { take } from '../kit.mjs';
 
+// The fact sheet (470 wide, about 720 tall) in three framings, one move between each: close on its first row; a step back
+// with the card of 100 ordinary days at its left, where the stamp falls; close on the blank of WORST DROP. [x, y, scale].
+const SHEET0 = [800, 921, 2.3], SHEET1 = [1090, 744, 1.6], SHEET2 = [800, 130, 2];
+// where the blank of WORST DROP (row 5) is in the frame in the last framing: the finale's figure grows out of it
+const U = 470 / 420, WORST = [Math.round(SHEET2[0] + (235 - 34 * U - 39 * U) * SHEET2[2]), Math.round(SHEET2[1] + (-322 * U + 102 * U + 66 * U * 5.5 - 15 * U) * SHEET2[2])];
+
 export function build() {
   const X = take('the-answer'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight on the ground, creeping in slowly to the end.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'ground', type: 'ground', about: 'Sunlit alabaster, dissolving to obsidian for the last line.', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'falls', type: 'falls', about: 'SC 09\'s slip of falls, leaving.', params: { crash: true }, at: { x: 0, y: 0 } });
   X.node({ id: 'charts', type: 'twocharts', about: 'IS THE STOCK MARKET RANDOM? over the opening\'s two charts, named: COIN · 20 FLIPS A DAY and MARKET · THE DOW, 100 ordinary days, ≈ between them; each pulled back to ten years of daily returns on one shared scale; the coin\'s worst day ringed, WORST DAY −3.2%; the market\'s 19 OCT 1987 · −22.6% a long crimson tick; RANDOM. and JUST NOT THE COIN\'S KIND. at the top, where the question was.', means: 'the answer', params: { oneAxis: true, base: 640, amp: 170, subR: 'The Dow, 100 ordinary days' }, at: { x: 0, y: 0 } });
-  X.node({ id: 'sheet', type: 'factsheet', about: 'An unbranded fund\'s fact sheet at the centre: VOLATILITY (ANNUALIZED), σ SCALED TO A YEAR, 15.8% stamped, ≈ 1.0% A DAY; a blank dashed WORST DROP —; the crimson stamp BLIND SPOT: ASSUMES THE BELL.', means: 'sigma under another name', params: { worstInk: true }, at: { x: 800, y: 450 } });
+  X.node({ id: 'sheet', type: 'factsheet', about: 'The series\' fund fact sheet, seven rows with six still blank: close on its first row at first (VOLATILITY (ANNUALIZED), a cobalt σ, then 15.8% stamped, σ SCALED TO A YEAR, ≈ 1.0% A DAY), then the whole sheet with a small card of 100 ordinary days beside it; the rubber stamp leaves ASSUMES THE BELL under the figure; the blank of WORST DROP thickens in ink and stays behind.', means: 'sigma under another name', params: { worstInk: true }, at: { x: SHEET0[0], y: SHEET0[1], sc: SHEET0[2] } });
   X.node({ id: 'coinw', type: 'coinband', about: 'On obsidian, dim at the lower left: the coin\'s ten years as a cobalt band, its worst day ringed: A COIN · TEN YEARS, WORST DAY −3.2%.', means: 'a coin has no October 1987 in it', at: { x: 0, y: 0 } });
-  X.node({ id: 'close', type: 'finale', about: 'On obsidian: −22.6% grown out of the blank WORST DROP box to the centre; MONDAY 19 OCT 1987 under it on "October", THE DOW over it on "a market".', means: 'a market does', params: { from: [1040, 558], caption: 'Monday 19 Oct 1987', caption2: 'The Dow' }, at: { x: 0, y: 0 } });
+  X.node({ id: 'close', type: 'finale', about: 'On obsidian: −22.6% grown out of the blank WORST DROP box to the centre; MONDAY 19 OCT 1987 under it on "October", THE DOW over it on "a market".', means: 'a market does', params: { from: WORST, caption: 'Monday 19 Oct 1987', caption2: 'The Dow' }, at: { x: 0, y: 0 } });
 
   // SC 09's end
   for (const [ch, v] of [['in', 1], ['crash', 1], ['seven', 1], ['sig', 1], ['foot', 1], ['rows', 9], ['count', 1]]) k('falls', ch, 0, v);
@@ -46,11 +52,13 @@ export function build() {
   X.beat(y0, ['sheet'], 'volatility on a fund\'s fact sheet is sigma: 15.8% a year, about 1% a day');
   // 6: how rough an ordinary day will be; nothing about how bad the worst day can get
   const ro = T('rough'), no = T('nothing'), bd = T('bad');
+  // a step back from the first row as "it tells you how rough" begins; on to the blank of WORST DROP on "bad"
+  ['at.x', 'at.y', 'at.sc'].forEach((ch, i) => { go('sheet', ch, ro - 1.0, ro - .15, SHEET0[i], SHEET1[i]); go('sheet', ch, bd - .3, bd + .55, SHEET1[i], SHEET2[i]); });
   go('sheet', 'dayInk', ro - .1, ro + .4, 0, 1); go('sheet', 'dayInk', no - .1, no + .3, 1, 0);
   go('sheet', 'rough', ro - .1, ro + .9, 0, 1); go('sheet', 'rough', no - .2, no + .2, 1, 0);
   // the rubber stamp: it strikes on "nothing" (blind .3), lifts and is gone 1.3 s later, its mark left
   k('sheet', 'blind', no - .36, 0); k('sheet', 'blind', no + .84, 1, 'linear');
-  go('sheet', 'worst', bd - .1, bd + .4, 0, 1);
+  go('sheet', 'worst', bd + .1, bd + .6, 0, 1);
   X.beat(S('p1005').t, ['sheet'], 'it says how rough an ordinary day is, nothing about how bad the worst day can get');
   // 7: a coin has no October 1987 in it; a market does
   const a7 = S('p1006').t, cn = T('coin', 0, 'p1006'), oc = T('october'), mt = T('market', 0, 'p1006');

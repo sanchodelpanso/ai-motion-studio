@@ -88,7 +88,17 @@ function sphere3(c, x, y, r = 70, o = {}) {
 function coin3(c, x, y, r = 60, o = {}) {
   const sc = r / 60, t = (((o.turn || 0) % 1) + 1) % 1, flat = (o.lift || 0) < 1 && (Math.abs(t) < .004 || Math.abs(t - .5) < .004 || t > .996);
   if (flat) return prop(c, Math.abs(t - .5) < .01 ? 'coin-tails' : 'coin-heads', x, y, { ...o, sc, lift: 0 });
-  prop(c, 'coin-flip', x, y, { ...o, sc, at: t, lift: Math.max(o.lift || 0, 64 * Math.abs(Math.sin(t * 2 * Math.PI))) });
+  // in the air its shade is worked out, not baked: the disc's shadow under the same sun for any height and any turn (a
+  // baked shade belongs to one height, and a low sun throws it out of the sprite's cell)
+  const lift = Math.max(o.lift || 0, 64 * Math.abs(Math.sin(t * 2 * Math.PI)));
+  if (o.shadow !== false) _coinShade(c, x, y, r, t, lift * sc, o.a === undefined ? 1 : o.a);
+  prop(c, 'coin-flip', x, y, { ...o, sc, at: t, lift, shadow: false });
+}
+function _coinShade(c, x, y, r, t, h, a) {
+  if (a <= 0) return;
+  const th = t * 2 * Math.PI, sl = SPR['coin-flip'].slide, sn = Math.sin(th), cs = Math.cos(th), hh = h + r * .08;
+  c.save(); c.globalAlpha *= Math.min(1, a) * .44 / (1 + hh / 190); c.filter = 'blur(' + (1.6 + hh * .055).toFixed(1) + 'px)'; c.fillStyle = 'rgb(52,44,34)';
+  c.transform(r, 0, -r * sl[0] * sn, r * (cs - sl[1] * sn), x + sl[0] * hh, y + sl[1] * hh); c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.fill(); c.restore();
 }
 function peg3(c, x, y, sc = 1, o = {}) { prop(c, 'peg', x, y, { ...o, sc }); }
 // tile3(c, x, y, tone = 'stone', sc = 1): a day as a tile of card, 30 x 13, centred.

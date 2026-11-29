@@ -6,7 +6,7 @@ function draw(c, p, ch, x) {
   const a = eout(clamp(ch.in || 0)); if (a <= 0) return;
   const w = 600, h = 190;
   c.save(); c.globalAlpha *= a; c.translate(0, (1 - a) * 16);
-  slip(c, 0, 0, w, h, {});
+  card(c, 0, 0, w, h, { lift: 1 });
   caps(c, 'A coin day predicts', -w / 2 + 28, -h / 2 + 34, { size: 16, col: P.muted, track: 2.5, w: 700 });
   _coRows.forEach(([t, odds, yrs], i) => {
     const r = clamp((ch.rows || 0) - i); if (r <= 0) return; const y = -h / 2 + 76 + i * 40;

@@ -8,9 +8,9 @@
   {"params":{},"id":"ground","type":"ground","about":"Sunlit alabaster, dissolving to obsidian for the last line.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
   {"params":{"crash":true},"id":"falls","type":"falls","about":"SC 09's slip of falls, leaving.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{"oneAxis":true,"base":640,"amp":170,"subR":"The Dow, 100 ordinary days"},"id":"charts","type":"twocharts","about":"IS THE STOCK MARKET RANDOM? over the opening's two charts, named: COIN · 20 FLIPS A DAY and MARKET · THE DOW, 100 ordinary days, ≈ between them; each pulled back to ten years of daily returns on one shared scale; the coin's worst day ringed, WORST DAY −3.2%; the market's 19 OCT 1987 · −22.6% a long crimson tick; RANDOM. and JUST NOT THE COIN'S KIND. at the top, where the question was.","means":"the answer","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"worstInk":true},"id":"sheet","type":"factsheet","about":"An unbranded fund's fact sheet at the centre: VOLATILITY (ANNUALIZED), σ SCALED TO A YEAR, 15.8% stamped, ≈ 1.0% A DAY; a blank dashed WORST DROP —; the crimson stamp BLIND SPOT: ASSUMES THE BELL.","means":"sigma under another name","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"worstInk":true},"id":"sheet","type":"factsheet","about":"The series' fund fact sheet, seven rows with six still blank: close on its first row at first (VOLATILITY (ANNUALIZED), a cobalt σ, then 15.8% stamped, σ SCALED TO A YEAR, ≈ 1.0% A DAY), then the whole sheet with a small card of 100 ordinary days beside it; the rubber stamp leaves ASSUMES THE BELL under the figure; the blank of WORST DROP thickens in ink and stays behind.","means":"sigma under another name","at":{"x":800,"y":921,"a":1,"rot":0,"sc":2.3}},
   {"params":{},"id":"coinw","type":"coinband","about":"On obsidian, dim at the lower left: the coin's ten years as a cobalt band, its worst day ringed: A COIN · TEN YEARS, WORST DAY −3.2%.","means":"a coin has no October 1987 in it","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"from":[1040,558],"caption":"Monday 19 Oct 1987","caption2":"The Dow"},"id":"close","type":"finale","about":"On obsidian: −22.6% grown out of the blank WORST DROP box to the centre; MONDAY 19 OCT 1987 under it on \"October\", THE DOW over it on \"a market\".","means":"a market does","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}}
+  {"params":{"from":[1107,416],"caption":"Monday 19 Oct 1987","caption2":"The Dow"},"id":"close","type":"finale","about":"On obsidian: −22.6% grown out of the blank WORST DROP box to the centre; MONDAY 19 OCT 1987 under it on \"October\", THE DOW over it on \"a market\".","means":"a market does","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
@@ -23,7 +23,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1795991980421,
+  "at": 1795992481241,
   "notes": "v3 SC 10 staged by hand from v3/plans/10-the-answer.md with its plan review folded (scripts/sff1/takes/v3-10-the-answer.mjs)."
  }
 }
