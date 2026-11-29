@@ -1,6 +1,7 @@
 {
   "version": 1,
   "id": "sff-1-is-the-stock-market-random",
+  "plan": "graph",
   "title": "Is the Stock Market Random?",
   "kicker": "about 11 min · daily returns, the bell curve, and the day that broke it",
   "lede": "Daily returns from the Dow's 1977–1987 decade fall one by one into bins and pile into a histogram. Its width is volatility; a cobalt bell curve fits the ordinary days and turns that width into a ruler. Then Monday, 19 October 1987 lands more than 20 sigma off it: markets are random, but not the bell curve's kind of random.",
