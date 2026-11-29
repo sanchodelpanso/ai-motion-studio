@@ -2,18 +2,25 @@
 // their corners, the process line that carries a home from drawing to drawing (dashes and arrowheads, as the sheets
 // draw movement), and where each drawing's heading stands for its station on the whole sheet. Everything lies on the
 // paper; the panels are LAYOUT.sheet's (cm across, cm down the sheet), as wide and tall as LAYOUT.panel.
-// Channels: clock (the ambient move: keeps the page drawing for the parts' own little motions).
+// Channels: clock (the ambient move: keeps the page drawing for the parts' own little motions), bp (the blueprint: the
+// title block's CAD stamp turns the whole sheet Prussian blue with white linework, TUNE.bp).
 // Anchors: head-<stage> (a drawing's heading), go-<stage> (where its process line arrives).
 function build(p) {
   const root = new THREE.Group(), A = {};
   root.userData.anchors = A;
   const [W, H] = LAYOUT.panel, at = (sx, sy) => { const [x, z] = onSheet(sx, sy); return [x, 1, z]; };
+  // where each drawing's heading stands for its station (its label is centred there), cm across from the panel's left
+  // and down from its top: over the drawing's top left; under the panel for Set and Live, whose crane and village rise
+  // to their panels' tops while the process line runs between the rows
+  // (Design's further in from its panel's left, whose edge is the card's own on the whole sheet: its circle off the frame line)
+  const HEAD = { design: [1700, 330], set: [1300, H + 640], live: [1300, H + 640] };
   const rules = [], ticks = [];
   for (const [id, [sx, sy]] of Object.entries(LAYOUT.sheet)) {
     const l = sx - W / 2, r = sx + W / 2, t = sy - H / 2, b = sy + H / 2;
     if (id !== 'block') rules.push(...segs([at(l, t), at(r, t), at(r, b), at(l, b), at(l, t)]));
     for (const [cx, cy, dx, dy] of [[l, t, 1, 1], [r, t, -1, 1], [r, b, -1, -1], [l, b, 1, -1]]) ticks.push(at(cx - dx * 120, cy), at(cx + dx * 120, cy), at(cx, cy - dy * 120), at(cx, cy + dy * 120));
-    A[`head-${id}`] = at(l + 1300, t + 420);
+    const [hx, hy] = HEAD[id] ?? [1300, 420];
+    A[`head-${id}`] = at(l + hx, t + hy);
     A[`go-${id}`] = at(l + 260, b - 240);
     A[`exit-${id}`] = at(r - 600, sy + 920);
   }
@@ -44,3 +51,6 @@ function build(p) {
   title.position.set(tp[0], 0, tp[2]); lod(title, 1e9, 9000); root.add(title);
   return root;
 }
+
+// the blueprint: the title block's stamp turns the whole sheet Prussian blue, its lines white (the look's ink pass)
+function update(root, p, ch) { TUNE.bp = Math.max(0, Math.min(1, ch.bp ?? 0)); }

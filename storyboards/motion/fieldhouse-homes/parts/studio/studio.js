@@ -218,9 +218,20 @@ function moduleOf(spec, o) {
   // the room: what is built in here; the furniture placed when the kit's file lands (and shown only close up)
   if (spec.room && !o.bare) {
     const room = new THREE.Group(); room.name = 'room'; room.userData.room = spec.room; room.userData.L = L; room.userData.W = W;
-    if (spec.room === 'kitchen') { const bx = L / 2 - 210; for (const [w, d, x, z] of [[4, W - 40, bx, 0], [100, 4, bx + 160, -30]]) { const pw = texBox(w, 240, d, 'plaster'); pw.position.set(x, 26, z); room.add(pw); } }
+    if (spec.room === 'bath') {
+      // the wet-wall utility hub: a partition between the wet room and the plant, the heat-pump water heater, the 200 A
+      // panel, the radiant floor's manifold with its loops' copper tails
+      const px = L / 2 - 150, pw = texBox(4, 240, W - 40, 'plaster'); pw.position.set(px, 26, 0); room.add(pw);
+      const tank = new THREE.Mesh(shared('wh-tank', () => new THREE.CylinderGeometry(30, 30, 175, 24).translate(0, 87.5, 0)), FH.whMat ??= mat('#f4f2ec')); tank.position.set(px + 70, 26, -W / 2 + 60); tank.castShadow = tank.receiveShadow = true; room.add(tank);
+      const cap = new THREE.Mesh(shared('wh-cap', () => new THREE.CylinderGeometry(31, 31, 14, 24).translate(0, 7, 0)), FH.rimMat ??= mat(P.charcoal)); cap.position.set(px + 70, 201, -W / 2 + 60); room.add(cap);
+      const panel = pbox(60, 90, 14, FH.panelMat ??= mat('#8f8b84')); panel.position.set(L / 2 - 30, 120, W / 2 - 110); panel.rotation.y = -Math.PI / 2; room.add(panel);
+      const mani = pbox(70, 10, 10, FH.copper ??= mat('#b5734a')); mani.position.set(px + 60, 70, -W / 2 + 140); room.add(mani);
+      for (let k = 0; k < 5; k++) { const tl = pbox(3, 44, 3, FH.copper); tl.position.set(px + 32 + k * 14, 26, -W / 2 + 140); room.add(tl); }
+    }
+    if (spec.room === 'kitchen' && L > 900) { const bx = L / 2 - 210; for (const [w, d, x, z] of [[4, W - 40, bx, 0], [100, 4, bx + 160, -30]]) { const pw = texBox(w, 240, d, 'plaster'); pw.position.set(x, 26, z); room.add(pw); } }
     g.add(room); g.userData.room = room;
     lod(room, o.near ?? 5200);
+    room.userData.short = L < 900; room.userData.stair = !!spec.stair;
     withKit(() => furnish(room));
   }
   return g;
@@ -242,29 +253,37 @@ function gable(L, W, clad) {
   const rim = pbox(L + 8, 8, W + 8, FH.rimMat); rim.position.y = -8; g.add(rim);
   return mergeStatic(g);
 }
-// ---- the homes a client can choose: modules (where each stands, its walls, its room), a porch; cm, the home's front +z
+// ---- the homes a client can choose: modules (where each stands, its walls, its room), a porch; cm, the home's front +z.
+// Every home has its bath core (the wet-wall utility hub: the one point its water, power and waste connect at); the
+// Cabin is two modules, the Standard three, the Family four (one up), the Compound five (two up, one cantilevered).
 const PRESETS = {
   cabin: { label: 'Cabin', modules: [
-    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living', skylight: true },
-    { id: 'b', at: [0, 0, -210], size: [1200, H0, 420], clad: 'birch', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bedroom' }],
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'window', left: 'door', right: 'window', room: 'living', skylight: true },
+    { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' }],
     porch: { at: [-330, 520], size: [480, 180] } },
-  studio: { label: 'Studio', modules: [
-    { id: 'a', at: [0, 0, 0], size: [1200, H0, 420], clad: 'charcoal', front: 'glass', back: 'window', left: 'door', right: 'window', room: 'living', terrace: true },
-    { id: 'b', at: [170, H0 + B, 0], size: [1080, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true }],
-    porch: { at: [-330, 310], size: [480, 180] } },
+  standard: { label: 'Standard', modules: [
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living', skylight: true },
+    { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
+    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'bedroom' }],
+    porch: { at: [-330, 520], size: [480, 180] } },
   family: { label: 'Family', modules: [
     { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living', terrace: true },
-    { id: 'b', at: [0, 0, -210], size: [1200, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'kitchen' },
-    { id: 'c', at: [170, H0 + B, 0], size: [1080, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true }],
+    { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
+    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
+    { id: 'd', at: [170, H0 + B, 0], size: [1080, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true }],
     porch: { at: [-330, 520], size: [480, 180] } },
-  hillside: { label: 'Hillside', modules: [
+  compound: { label: 'Compound', modules: [
     { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living' },
-    { id: 'b', at: [-360, 0, -210], size: [1200, H0, 420], clad: 'concrete', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'kitchen' },
-    { id: 'c', at: [360, H0 + B, 210], size: [1200, H0, 420], clad: 'sage', front: 'glass', back: 'none', left: 'solid', right: 'glass', room: 'bedroom', skylight: true },
-    { id: 'd', at: [-360, H0 + B, -210], size: [1200, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'window', right: 'window', room: 'study' }],
+    { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
+    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
+    { id: 'd', at: [360, H0 + B, 210], size: [1200, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'glass', room: 'bedroom', skylight: true },
+    { id: 'e', at: [-300, H0 + B, -210], size: [600, H0, 420], clad: 'birch', front: 'window', back: 'window', left: 'window', right: 'solid', room: 'bedroom' }],
     porch: { at: [-330, 520], size: [480, 180] } },
 };
-const PRESET_IDS = ['cabin', 'studio', 'family', 'hillside'];
+// a module's room by name, as the drawings letter it; a module's size in feet and inches
+const ROOM_NAMES = { living: 'Living', kitchen: 'Kitchen', bath: 'Bath core', bedroom: 'Bedroom', study: 'Study', porch: 'Porch' };
+function feet(cm) { const inch = Math.round(cm / 2.54), f = Math.floor(inch / 12), i = inch - f * 12; return `${f}′-${i}″`; }
+const PRESET_IDS = ['cabin', 'standard', 'family', 'compound'];
 /** What a choice of knobs builds: the preset's modules in the chosen cladding (mix: each its own) and roof (gable on the top modules). */
 function homeSpec(pi, ci, ri) {
   const pr = PRESETS[PRESET_IDS[Math.max(0, Math.min(3, pi))]], clad = CLADS[Math.max(0, Math.min(3, ci))], gableOn = ri > 0;
@@ -304,6 +323,9 @@ const FURNISH = {
     ['lounge', -440, 90, 2.2], ['plant_tall', 480, 120, 0, 0, .9], ['shelves', -505, -100, Math.PI / 2], ['books', -505, -100, Math.PI / 2, 100, .6]],
   study: [['rug_bed', -150, 0], ['desk', -250, -150], ['dining_chair', -250, -100, Math.PI], ['shelves', -540, 0, Math.PI / 2], ['books', -540, 0, Math.PI / 2, 100, .6], ['lounge', 200, 60, -2.4], ['ottoman', 300, -40], ['plant_tall', 520, -150], ['bed', 330, -80, 0, 0, .9]],
   bath: [['bath', 0, -60], ['plant_small', 220, 120]],
+  bath_s: [['bath', -230, -150], ['plant_small', -260, 120, 0, 0, .8]],
+  kitchen_s: [['kitchen', -100, -160], ['fridge', 130, -158], ['island', -150, 20, 0, 0, .8], ['bar_stool', -210, 95], ['bar_stool', -130, 95], ['plant_small', 240, -150, 0, 90, .6]],
+  bedroom_s: [['rug_bed', -60, 10], ['bed', -60, -85], ['side_table', -190, -160, 0, 0, .8], ['side_table', 70, -160, 0, 0, .8], ['vase', -190, -160, 0, 44, .6], ['wardrobe', 200, -160], ['plant_tall', 230, 120, 0, 0, .9]],
   porch: [['lounge', -120, 0, 2.6], ['side_table', 0, 30, 0, 0, .8], ['planter', 160, -100], ['plant_tall', -230, -110, 0, 0, .8]],
 };
 const KIT_COL = { cab: '#f7f5f0', chassis: '#8f8b84', tank: '#dedbd4', tyre: '#6b6761', rim: '#e9e6df', trailer: '#b9b5ad', deck: '#e0ceaf', tint: '#a9b4b5', board: '#f1ece1', beacon: '#d9a658', linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8', mast: '#efece6', jib: '#efece6', cable: '#5d5a56' };
@@ -334,7 +356,8 @@ function kitPiece(name, scale) {
   const o = src.clone(true); o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(100 * (scale ?? 1)); o.visible = true; return o;
 }
 function furnish(room) {
-  for (const [name, x, z, turn, yy, sc] of FURNISH[room.userData.room] ?? []) { const o = kitPiece(name, sc); if (!o) continue; o.position.set(x, 26 + (yy ?? 0), z); o.rotation.y = turn ?? 0; room.add(o); }
+  const r = room.userData.room, list = (room.userData.short && FURNISH[r + '_s']) || FURNISH[r] || [];
+  for (const [name, x, z, turn, yy, sc] of [...list, ...(room.userData.stair && room.userData.short ? [['stair', 40, 140]] : [])]) { const o = kitPiece(name, sc); if (!o) continue; o.position.set(x, 26 + (yy ?? 0), z); o.rotation.y = turn ?? 0; room.add(o); }
 }
 /** A piece drawn pale (a crane, a machine beside the house): its own tones lifted toward the paper. */
 const GHOST = { glass: '#e3e8e7', rubber: '#8d8982', charcoal: '#bdb8ae', steel: '#f1eee7', concrete: '#e9e5dc', terra: P.terra, oak: '#e6d9c2', lamp: '#f6f1e6', white: '#f8f6f1', mast: '#ddd8cd', jib: '#ddd8cd', cable: '#8d8982' };
@@ -383,14 +406,18 @@ const stopOf = (v, n) => Math.max(0, Math.min(n - 1, (v ?? 0) * (n - 1)));
 // changes; Explode lifts its roofs off, then takes its modules apart (dotted lines from where each sat); the road
 // limits draw each module's legal envelope on a low-bed (why a house is cut into these boxes). In cm; the drawing lies
 // at LAYOUT.design on the sheet.
-// Channels: preset, clad, roof, road (0 hide → 1 show), explode (0 whole, .5 roofs off, 1 apart), hl, clock.
-// Anchors: ex-a, ex-b (the explode line), lineup, road, home.
+// Channels: preset, clad, roof, road (0 hide → 1 show), explode (0 whole, .5 roofs off, 1 apart), hl (a hotspot's
+// module: 1 living, 2 kitchen, 3 bath core, 4 bedroom, 5 the second bedroom: its outline and dimensions drawn), clock.
+// Anchors: ex-a, ex-b (the explode line), lineup, road, home, m-living, m-kitchen, m-bath, m-bedroom, m-bedroom2 (each
+// module's hotspot, on its roof; none where the home has no such module).
+// A change of cladding or roof washes the new home in over 250 ms (the old one fades off it); a change of home drops
+// its modules into place.
 const O = LAYOUT.panels.design;
 const ROW = { x: -1500, z0: 1250, gap: 160 };          // the row of types: along -z from z0, their long sides along x
 const HOME = [1650, 0, 120];                            // where the client's home stands
 // each home's own step along the row's way from HOME (cabin, studio, family, hillside): the Hillside's upper floor sits
 // back-left, so it stands 300 further on, its stack pulled apart kept clear of the row, its labels and the ADD arc
-const SHIFT = [0, 0, 0, 300];
+const SHIFT = [0, 0, 0, 120];
 const TYPES = [
   { name: 'Living', size: [1200, H0, 420], clad: 'sage', room: 'living' },
   { name: 'Bedroom', size: [1080, H0, 420], clad: 'birch', room: 'bedroom', skylight: true },
@@ -446,10 +473,19 @@ function update(root, p, ch) {
   const g = S.g, pi = Math.round(stopOf(ch.preset, 4)), ci = Math.round(stopOf(ch.clad, 4)), ri = Math.round(stopOf(ch.roof, 2)), key = `${pi}|${ci}|${ri}`;
   // ---- a new choice: the home built again, its modules dropping into place one after another
   if (key !== S.key) {
-    S.key = key; if (S.home) g.remove(S.home.root);
+    const sameHome = !!S.home && S.pi === pi;
+    S.key = key; S.pi = pi;
+    // a new cladding or roof washes in: the old home kept a moment over the new one, fading off it (250 ms)
+    if (S.wash) { g.remove(S.wash.root); S.wash = null; }
+    if (S.home) { if (sameHome) { S.wash = { root: S.home.root, t0: performance.now() }; } else g.remove(S.home.root); }
     S.at = [HOME[0] + SHIFT[Math.max(0, Math.min(3, pi))], 0, HOME[2]];
     S.home = homeOf(homeSpec(pi, ci, ri), { near: 5600 }); S.home.root.position.set(...S.at); g.add(S.home.root);
-    S.drop = S.first ? performance.now() : -1e9; S.first = true; S.last = '';
+    if (!sameHome) S.drop = S.first ? performance.now() : -1e9;
+    S.first = true; S.last = ''; S.lastHl = '';
+  }
+  if (S.wash) {
+    const k = (performance.now() - S.wash.t0) / 250;
+    if (k >= 1) { g.remove(S.wash.root); S.wash = null; } else { fadeTo(S.wash.root, 1 - eio(k)); S.wash.root.renderOrder = 2; }
   }
   const H = S.home, now = performance.now(), ex = Math.max(0, Math.min(1, ch.explode ?? .5)), e1 = eio(Math.min(1, ex * 2)), e2 = eio(Math.max(0, ex * 2 - 1));
   // ---- the explode: roofs up first (higher the higher the module), then the modules apart (up the upper ones, the
@@ -465,6 +501,8 @@ function update(root, p, ch) {
     if (m.userData.plinth) m.userData.plinth.position.z = rz + out;
   });
   if (H.porch) H.porch.position.y = 0;
+  // (the fading home keeps the new one's pose, so the wash is a change of colour, not of place)
+  if (S.wash) { const old = S.wash.root.children.filter(o => o.userData.rest); old.forEach((m, i) => { const n = H.mods[i]; if (n) { m.position.copy(n.position); if (m.userData.roof && n.userData.roof) m.userData.roof.position.y = n.userData.roof.position.y; } }); }
   // ---- the dotted lines: from where each module sat to where it is, roofs to their modules; the road limits' boxes
   const ld = `${ex.toFixed(3)}|${dropping}|${key}`;
   if (ld !== S.last) {
@@ -498,4 +536,40 @@ function update(root, p, ch) {
   const hw = [O[0] + HOME[0], 0, O[1] + HOME[2]], foot = [hw[0] + 160, 0, hw[2] + 160], a = faceAt(foot, 1490, 10), b = faceAt(foot, 1490, 665);
   A['ex-a'] = a; A['ex-b'] = b; A.home = [O[0] + S.at[0], 760, O[1] + S.at[2]];
   const m0 = H.mods[H.mods.length - 1]; A.road = [O[0] + S.at[0] + m0.position.x + m0.userData.spec.size[0] / 2, m0.position.y + 300, O[1] + S.at[2] + m0.position.z + 213];
+  // ---- each module's hotspot on its roof (a little toward its front), as it stands now; the hovered one outlined
+  const KEYS = ['m-living', 'm-kitchen', 'm-bath', 'm-bedroom', 'm-bedroom2'], byKey = {};
+  for (const m of H.mods) { const r = m.userData.spec.room, k = r === 'bedroom' && byKey['m-bedroom'] ? 'm-bedroom2' : `m-${r}`; if (!byKey[k]) byKey[k] = m; }
+  // (on its top where nothing stands over it, nearest its middle and a little toward the camera; else its front face)
+  const covered = (m, x, z) => H.mods.some(o => o !== m && o.position.y > m.position.y + 50 && Math.abs(x - o.position.x) < o.userData.spec.size[0] / 2 && Math.abs(z - o.position.z) < o.userData.spec.size[2] / 2);
+  for (const k of KEYS) {
+    const m = byKey[k]; if (!m) { A[k] = null; continue; }
+    const [L, , Wm] = m.userData.spec.size, up = m.userData.roof.position.y > H0 + 8 ? 0 : 24;
+    let best = null, bs = -1e9;
+    for (let i = 0; i <= 8; i++) for (let j = 0; j <= 4; j++) { const u = -.4 + i * .1, v = -.36 + j * .18, x = m.position.x + u * L, z = m.position.z + v * Wm; if (covered(m, x, z)) continue; const sc = -(Math.abs(u) * 1.6 + Math.abs(v)) + (u + v) * .1; if (sc > bs) { bs = sc; best = [x, z]; } }
+    A[k] = best ? [O[0] + S.at[0] + best[0], m.position.y + H0 + up, O[1] + S.at[2] + best[1]] : [O[0] + S.at[0] + m.position.x + L * .25, m.position.y + H0 * .55, O[1] + S.at[2] + m.position.z + Wm / 2];
+  }
+  const hl = Math.round(ch.hl ?? 0), hm = hl >= 1 && hl <= 5 ? byKey[KEYS[hl - 1]] : null, hk = `${hl}|${ld}|${hm ? hm.position.toArray().map(v => v.toFixed(0)).join(',') : ''}`;
+  if (hk !== S.lastHl) {
+    S.lastHl = hk;
+    if (S.hlG) { g.remove(S.hlG); S.hlG = null; }
+    if (hm && !dropping) S.hlG = outlineOf(hm, S.at), g.add(S.hlG);
+  }
+}
+
+/** A module's outline in terracotta and its two dimensions, as a drawing marks the piece it is talking about: the
+ * length along its front edge, the width along its right end, each a dimension line with slashes and its figure. */
+function outlineOf(m, at) {
+  const G = new THREE.Group(), [L, , W] = m.userData.spec.size, H = H0 + 22, p = m.position, x0 = at[0] + p.x - L / 2, x1 = x0 + L, z0 = at[2] + p.z - W / 2, z1 = z0 + W, y0 = p.y - 2, y1 = p.y + H;
+  const c = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], seg = [];
+  for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) seg.push(c[a], c[b]);
+  const box = solidLines(seg, { col: P.terra, w: 2.2, opacity: 1 }); box.renderOrder = 40; box.material.depthTest = false; G.add(box);
+  const off = 90, yl = y0 + 2, dims = [];
+  // the length, out in front of the front edge; the width, out beyond the right end
+  dims.push([x0, yl, z1 + off], [x1, yl, z1 + off], [x0, yl, z1 + 10], [x0, yl, z1 + off + 30], [x1, yl, z1 + 10], [x1, yl, z1 + off + 30], ...slash(x0, yl, z1 + off), ...slash(x1, yl, z1 + off));
+  dims.push([x1 + off, yl, z0], [x1 + off, yl, z1], [x1 + 10, yl, z0], [x1 + off + 30, yl, z0], [x1 + 10, yl, z1], [x1 + off + 30, yl, z1], ...slash(x1 + off, yl, z0), ...slash(x1 + off, yl, z1));
+  const dl = solidLines(dims, { col: P.terra, w: 1.3, opacity: 1 }); dl.renderOrder = 40; dl.material.depthTest = false; G.add(dl);
+  const word = (text, x, z, turn) => { const l = lettering([{ text, px: 13, weight: 700, col: P.terra, track: .12 }], { scale: 4.6, align: 'center', base: 'bottom', turn }); l.position.set(x, yl + 4, z); l.renderOrder = 41; l.traverse(o => { if (o.material) o.material.depthTest = false; }); return l; };
+  G.add(word(feet(L), (x0 + x1) / 2, z1 + off + 20, -ALONG_Z));
+  G.add(word(feet(W === 420 ? 411.5 : W), x1 + off + 20, (z0 + z1) / 2, ALONG_Z));   // (a module's nominal width, as the road limits have it: 13′-6″)
+  return G;
 }

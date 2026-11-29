@@ -218,9 +218,20 @@ function moduleOf(spec, o) {
   // the room: what is built in here; the furniture placed when the kit's file lands (and shown only close up)
   if (spec.room && !o.bare) {
     const room = new THREE.Group(); room.name = 'room'; room.userData.room = spec.room; room.userData.L = L; room.userData.W = W;
-    if (spec.room === 'kitchen') { const bx = L / 2 - 210; for (const [w, d, x, z] of [[4, W - 40, bx, 0], [100, 4, bx + 160, -30]]) { const pw = texBox(w, 240, d, 'plaster'); pw.position.set(x, 26, z); room.add(pw); } }
+    if (spec.room === 'bath') {
+      // the wet-wall utility hub: a partition between the wet room and the plant, the heat-pump water heater, the 200 A
+      // panel, the radiant floor's manifold with its loops' copper tails
+      const px = L / 2 - 150, pw = texBox(4, 240, W - 40, 'plaster'); pw.position.set(px, 26, 0); room.add(pw);
+      const tank = new THREE.Mesh(shared('wh-tank', () => new THREE.CylinderGeometry(30, 30, 175, 24).translate(0, 87.5, 0)), FH.whMat ??= mat('#f4f2ec')); tank.position.set(px + 70, 26, -W / 2 + 60); tank.castShadow = tank.receiveShadow = true; room.add(tank);
+      const cap = new THREE.Mesh(shared('wh-cap', () => new THREE.CylinderGeometry(31, 31, 14, 24).translate(0, 7, 0)), FH.rimMat ??= mat(P.charcoal)); cap.position.set(px + 70, 201, -W / 2 + 60); room.add(cap);
+      const panel = pbox(60, 90, 14, FH.panelMat ??= mat('#8f8b84')); panel.position.set(L / 2 - 30, 120, W / 2 - 110); panel.rotation.y = -Math.PI / 2; room.add(panel);
+      const mani = pbox(70, 10, 10, FH.copper ??= mat('#b5734a')); mani.position.set(px + 60, 70, -W / 2 + 140); room.add(mani);
+      for (let k = 0; k < 5; k++) { const tl = pbox(3, 44, 3, FH.copper); tl.position.set(px + 32 + k * 14, 26, -W / 2 + 140); room.add(tl); }
+    }
+    if (spec.room === 'kitchen' && L > 900) { const bx = L / 2 - 210; for (const [w, d, x, z] of [[4, W - 40, bx, 0], [100, 4, bx + 160, -30]]) { const pw = texBox(w, 240, d, 'plaster'); pw.position.set(x, 26, z); room.add(pw); } }
     g.add(room); g.userData.room = room;
     lod(room, o.near ?? 5200);
+    room.userData.short = L < 900; room.userData.stair = !!spec.stair;
     withKit(() => furnish(room));
   }
   return g;
@@ -242,29 +253,37 @@ function gable(L, W, clad) {
   const rim = pbox(L + 8, 8, W + 8, FH.rimMat); rim.position.y = -8; g.add(rim);
   return mergeStatic(g);
 }
-// ---- the homes a client can choose: modules (where each stands, its walls, its room), a porch; cm, the home's front +z
+// ---- the homes a client can choose: modules (where each stands, its walls, its room), a porch; cm, the home's front +z.
+// Every home has its bath core (the wet-wall utility hub: the one point its water, power and waste connect at); the
+// Cabin is two modules, the Standard three, the Family four (one up), the Compound five (two up, one cantilevered).
 const PRESETS = {
   cabin: { label: 'Cabin', modules: [
-    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living', skylight: true },
-    { id: 'b', at: [0, 0, -210], size: [1200, H0, 420], clad: 'birch', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bedroom' }],
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'window', left: 'door', right: 'window', room: 'living', skylight: true },
+    { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' }],
     porch: { at: [-330, 520], size: [480, 180] } },
-  studio: { label: 'Studio', modules: [
-    { id: 'a', at: [0, 0, 0], size: [1200, H0, 420], clad: 'charcoal', front: 'glass', back: 'window', left: 'door', right: 'window', room: 'living', terrace: true },
-    { id: 'b', at: [170, H0 + B, 0], size: [1080, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true }],
-    porch: { at: [-330, 310], size: [480, 180] } },
+  standard: { label: 'Standard', modules: [
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living', skylight: true },
+    { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
+    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'bedroom' }],
+    porch: { at: [-330, 520], size: [480, 180] } },
   family: { label: 'Family', modules: [
     { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living', terrace: true },
-    { id: 'b', at: [0, 0, -210], size: [1200, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'kitchen' },
-    { id: 'c', at: [170, H0 + B, 0], size: [1080, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true }],
+    { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
+    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
+    { id: 'd', at: [170, H0 + B, 0], size: [1080, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true }],
     porch: { at: [-330, 520], size: [480, 180] } },
-  hillside: { label: 'Hillside', modules: [
+  compound: { label: 'Compound', modules: [
     { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living' },
-    { id: 'b', at: [-360, 0, -210], size: [1200, H0, 420], clad: 'concrete', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'kitchen' },
-    { id: 'c', at: [360, H0 + B, 210], size: [1200, H0, 420], clad: 'sage', front: 'glass', back: 'none', left: 'solid', right: 'glass', room: 'bedroom', skylight: true },
-    { id: 'd', at: [-360, H0 + B, -210], size: [1200, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'window', right: 'window', room: 'study' }],
+    { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
+    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
+    { id: 'd', at: [360, H0 + B, 210], size: [1200, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'glass', room: 'bedroom', skylight: true },
+    { id: 'e', at: [-300, H0 + B, -210], size: [600, H0, 420], clad: 'birch', front: 'window', back: 'window', left: 'window', right: 'solid', room: 'bedroom' }],
     porch: { at: [-330, 520], size: [480, 180] } },
 };
-const PRESET_IDS = ['cabin', 'studio', 'family', 'hillside'];
+// a module's room by name, as the drawings letter it; a module's size in feet and inches
+const ROOM_NAMES = { living: 'Living', kitchen: 'Kitchen', bath: 'Bath core', bedroom: 'Bedroom', study: 'Study', porch: 'Porch' };
+function feet(cm) { const inch = Math.round(cm / 2.54), f = Math.floor(inch / 12), i = inch - f * 12; return `${f}′-${i}″`; }
+const PRESET_IDS = ['cabin', 'standard', 'family', 'compound'];
 /** What a choice of knobs builds: the preset's modules in the chosen cladding (mix: each its own) and roof (gable on the top modules). */
 function homeSpec(pi, ci, ri) {
   const pr = PRESETS[PRESET_IDS[Math.max(0, Math.min(3, pi))]], clad = CLADS[Math.max(0, Math.min(3, ci))], gableOn = ri > 0;
@@ -304,6 +323,9 @@ const FURNISH = {
     ['lounge', -440, 90, 2.2], ['plant_tall', 480, 120, 0, 0, .9], ['shelves', -505, -100, Math.PI / 2], ['books', -505, -100, Math.PI / 2, 100, .6]],
   study: [['rug_bed', -150, 0], ['desk', -250, -150], ['dining_chair', -250, -100, Math.PI], ['shelves', -540, 0, Math.PI / 2], ['books', -540, 0, Math.PI / 2, 100, .6], ['lounge', 200, 60, -2.4], ['ottoman', 300, -40], ['plant_tall', 520, -150], ['bed', 330, -80, 0, 0, .9]],
   bath: [['bath', 0, -60], ['plant_small', 220, 120]],
+  bath_s: [['bath', -230, -150], ['plant_small', -260, 120, 0, 0, .8]],
+  kitchen_s: [['kitchen', -100, -160], ['fridge', 130, -158], ['island', -150, 20, 0, 0, .8], ['bar_stool', -210, 95], ['bar_stool', -130, 95], ['plant_small', 240, -150, 0, 90, .6]],
+  bedroom_s: [['rug_bed', -60, 10], ['bed', -60, -85], ['side_table', -190, -160, 0, 0, .8], ['side_table', 70, -160, 0, 0, .8], ['vase', -190, -160, 0, 44, .6], ['wardrobe', 200, -160], ['plant_tall', 230, 120, 0, 0, .9]],
   porch: [['lounge', -120, 0, 2.6], ['side_table', 0, 30, 0, 0, .8], ['planter', 160, -100], ['plant_tall', -230, -110, 0, 0, .8]],
 };
 const KIT_COL = { cab: '#f7f5f0', chassis: '#8f8b84', tank: '#dedbd4', tyre: '#6b6761', rim: '#e9e6df', trailer: '#b9b5ad', deck: '#e0ceaf', tint: '#a9b4b5', board: '#f1ece1', beacon: '#d9a658', linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8', mast: '#efece6', jib: '#efece6', cable: '#5d5a56' };
@@ -334,7 +356,8 @@ function kitPiece(name, scale) {
   const o = src.clone(true); o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(100 * (scale ?? 1)); o.visible = true; return o;
 }
 function furnish(room) {
-  for (const [name, x, z, turn, yy, sc] of FURNISH[room.userData.room] ?? []) { const o = kitPiece(name, sc); if (!o) continue; o.position.set(x, 26 + (yy ?? 0), z); o.rotation.y = turn ?? 0; room.add(o); }
+  const r = room.userData.room, list = (room.userData.short && FURNISH[r + '_s']) || FURNISH[r] || [];
+  for (const [name, x, z, turn, yy, sc] of [...list, ...(room.userData.stair && room.userData.short ? [['stair', 40, 140]] : [])]) { const o = kitPiece(name, sc); if (!o) continue; o.position.set(x, 26 + (yy ?? 0), z); o.rotation.y = turn ?? 0; room.add(o); }
 }
 /** A piece drawn pale (a crane, a machine beside the house): its own tones lifted toward the paper. */
 const GHOST = { glass: '#e3e8e7', rubber: '#8d8982', charcoal: '#bdb8ae', steel: '#f1eee7', concrete: '#e9e5dc', terra: P.terra, oak: '#e6d9c2', lamp: '#f6f1e6', white: '#f8f6f1', mast: '#ddd8cd', jib: '#ddd8cd', cable: '#8d8982' };
@@ -378,34 +401,42 @@ const stopOf = (v, n) => Math.max(0, Math.min(n - 1, (v ?? 0) * (n - 1)));
 // ==== the part's own code follows
 
 // ==== 04 SET: crane day on the site (showcases/homes/PLAN.md). The client's home (preset, cladding, roof: the Design
-// knobs) is set in one day: each module arrives on the low-bed, the tower crane picks it, swings and lowers it onto its
-// plinth, the truck pulls away and the next one comes; a gable roof's cassettes go up last. Everything is a function of
-// the hour (07:00 → 16:00), so dragging the day line scrubs the whole site, and the sun swings with it (TUNE.keyYaw).
-// Gusts over the crane's limit hold the lifts. In cm; the drawing lies at LAYOUT.set on the sheet.
-// Channels: preset, clad, roof (the home), hour (the day line, 07:00 → 16:00), auto (the step's idle move: ≥ 1 the day
-// plays itself), wind (0 → 40 mph), hl (a hovered label's piece: 1 crane, 2 truck, 3 home).
-// Anchors: crane, hook, truck, home, joint, day-a, day-b, day-now, wind-a, wind-b, hold, next.
+// knobs) is set in one day by a 120-ton all-terrain mobile crane standing on its outriggers on steel mats: each module
+// arrives on its low-bed (on a tracked crawler at a steep site), the crane picks it (18 minutes a pick), slews, luffs and
+// telescopes its boom out and lowers it onto its saddles on helical piers; the truck pulls away and the next one comes.
+// Then the crew bolts the modules together (tie plates every 24 in along each marriage wall), the roof is locked (a gable
+// that rode hinged flat is raised on its hinges; a flat roof's seams are welded), and the utilities meet at one manifold
+// under the bath core. Everything is a function of the hour (08:00 → 16:00), so dragging the day line scrubs the whole
+// site, and the sun swings with it (TUNE.keyYaw). In cm; the drawing lies at LAYOUT.set on the sheet.
+// Channels: preset, clad, roof (the home), access (the kind of site: 0 open lot, 1/3 wooded, 2/3 steep, 1 low bridge),
+// hour (the day line, 08:00 → 16:00), auto (the step's idle move: ≥ 1 the day plays itself), gap (the joint opened), hl
+// (a hotspot's piece: 1 the piers, 2 the marriage wall's seam, 3 the utility umbilical).
+// Anchors: crane, hook, truck, home, joint, day-a, day-b, day-now, next, pin-pier, pin-seam, pin-umb, joint-pin, j-*, gap-a, gap-b.
 const O = LAYOUT.panels.set;
-const CR = { at: [-1100, 0, 300], s: .85 };                 // the crane: where its mast stands, its scale
-const JIB_Y = 1810, PARK = 1450;                             // the trolley's rail under the jib (crane cm), the hook's rest height (world cm)
+const MC = { at: [-1750, 0, -250], yaw: Math.PI / 2, slew: [-220, 200], pivot: [-170, 245], ramFoot: [70, 95], ramTop: 460, boom: [[1150, 105], [1100, 88], [1060, 74], [1020, 62]], outX: [455, -560], lap: 140 };
 // the truck: where its wheels stand (cm, from showcases/homes/blender/kit.py's TRUCK)
 const TD = { steer: { x: 375, z: 102, r: 52 }, drive: { x: [30, -105], z: 92, r: 52 }, trail: { x: [-1220, -1350, -1480], z: 98, r: 40 }, cabPivot: [505, 110], bogie: -1350, deck: 116, load: -975 };
 // its route (the kingpin's path, x and z), where it stops
 const ROUTE = [[-4600, 1720], [-3300, 1560], [-2000, 1380], [-600, 1200], [600, 1150], [1600, 900], [2400, 100], [3000, -1100], [3500, -2600]], STOP = [-600, 1200];
-// a visit in hours about its lift: comes in from L − .5, parked from L − .25 to L + .25, gone by L + .5 (each a stop)
-const VISIT = [.5, .25, .25, .5];
+// a visit in hours about its lift: comes in from L − .35, parked from L − .2 to L + .15, gone by L + .35
+const VISIT = [.35, .2, .15, .35];
 const T_IN = 9, T_BRAKE = 3.2, T_OUT = 7, T_ACC = 4.5;        // seconds of the truck's own time: in (cruise, brake), out (pull away, cruise)
-const DAY = [7, 16];
+const DAY = [8, 16];
+// the day's milestones (hours): the picks from 08:30 every 45 min (18 min each); bolt-up; the roof; the utilities
+const PICK0 = 8.5, PICK_GAP = .75, PICK = .3, BOLT = [11.75, 12.5], ROOF = [12.75, 13.5], UTIL = [15.5, 15.9];
 const JD = { at: [1750, 0, -700] };                         // DETAIL A, the module joint: where it stands
 const JS = { at: [699, 0, -1268], end: [317, 0, -887] };    // the joint's station on clear ground right of the house; where its leader ends (by its circle)
 
 function build(p) {
-  const root = new THREE.Group(), g = new THREE.Group(), anchors = {}, S = { key: '', lifts: [], hold: false, last: '' };
+  const root = new THREE.Group(), g = new THREE.Group(), anchors = {}, S = { key: '', lifts: [], last: '', seated: -1, prevH: 0 };
   root.userData.anchors = anchors; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g; stageOf(g, O[0], O[1]);
   // ---- the ground: contours with the pads cut out (the home's, the crane's), gravel on them
-  g.add(groundOf({ pads: [[0, 0, 2000, 1700, 5]], hills: [[-2400, -2600, 2400, 6], [2800, 1600, 2200, 4.5], [800, -3900, 1500, 3], [-2600, 3600, 1300, 2.5]], step: .2, tilt: 1.2 }));
+  g.add(groundOf({ pads: [[0, 0, 2000, 1700, 5], [MC.at[0], MC.at[2], 900, 1800, 6]], hills: [[-2400, -2600, 2400, 6], [2800, 1600, 2200, 4.5], [800, -3900, 1500, 3], [-2600, 3600, 1300, 2.5]], step: .2, tilt: 1.2 }));
   treesAt(g, [[-200, -2100, 700, 'round', 2], [-3600, 1100, 640, 'round', 3], [-2900, 2500, 520, 'bare', 4], [2000, 100, 480, 'bare', 8]]);
   peopleAt(g, [[-700, 640, -.6], [600, 640, 2.2, 'walk'], [-1050, 1000, .9]]);
+  // the wooded site's pines round the pad (shown for that site): behind and beside it, never over the day line or the
+  // next stage's mark
+  S.woods = new THREE.Group(); { const r = rng(23), list = []; for (let i = 0; i < 40; i++) { const a = r() * Math.PI * 2, d = 1700 + r() * 1300; const x = Math.cos(a) * d * 1.2, z = Math.sin(a) * d; const sx = (x - z) * .7071, sy = (x + z) * .3536; if (Math.hypot(x - MC.at[0], z - MC.at[2]) < 1300 || (z > 700 && x < 600 && x > -4800) || sy > 250 || (sx > 2300 && sy > -700)) continue; list.push([x, z, 640 + r() * 300, 'pine', Math.round(r() * 99)]); } treesAt(S.woods, list); } g.add(S.woods); S.woods.visible = false;
   // ---- the drafting marks: the home's length along its front, its height up the side
   const terra = { col: P.terra, w: 1.1, opacity: .95 }, L = 1200, zf = 950;
   g.add(solidLines([[-L / 2, 2, zf], [L / 2, 2, zf], [-L / 2, 2, 470], [-L / 2, 2, zf + 60], [L / 2, 2, 470], [L / 2, 2, zf + 60], ...slash(-L / 2, 2, zf), ...slash(L / 2, 2, zf)], terra));
@@ -415,11 +446,13 @@ function build(p) {
   { const seg = []; for (let i = 0; i < 260; i++) { const a = S.route.getPointAt(.1 + i / 260 * .8), b = S.route.getPointAt(.1 + (i + 1) / 260 * .8); seg.push([a.x, 3, a.z], [b.x, 3, b.z]); }
     g.add(dotted(seg, { col: P.terra, w: 1.1, dash: 34, gap: 30, opacity: .5 }));
     for (const u of [.25, .75]) { const q = S.route.getPointAt(u), d = S.route.getTangentAt(u); g.add(arrowHead([q.x, 5, q.z], [d.x, d.z])); } }
-  // ---- the day line: a dimension line printed along the foot of the drawing (the handle runs on it), and the status
+  // ---- the day line: a dimension line printed along the foot of the drawing (the handle runs on it)
   const dayA = onSheet(-3200, 1180), dayB = onSheet(900, 1180);
   S.day = [[dayA[0], 0, dayA[1]], [dayB[0], 0, dayB[1]]];
-  S.status = null;
-  S.statusHold = lod(new THREE.Group(), 7000); g.add(S.statusHold);   // the hour's status (close up only: too small to read on the whole sheet, as the sheet's own words)
+  // ---- the crane's steel mats under its outriggers, laid before 08:00
+  { const mats = new THREE.Group(), mm = FH.craneMat ??= mat('#9a958c'); const c = Math.cos(MC.yaw), s = Math.sin(MC.yaw);
+    for (const x of MC.outX) for (const sy of [-1, 1]) { const lx = x, lz = sy * 650, m = pbox(240, 12, 240, mm); m.position.set(MC.at[0] + lx * c + lz * s, 0, MC.at[2] - lx * s + lz * c); m.rotation.y = MC.yaw; mats.add(m); }
+    mergeStatic(mats); g.add(mats); }
   // ---- DETAIL A, the module joint, drawn full size on its own stand beside the site: the corner of a module below (its
   // wall, the roof's rim and membrane on it) and of the module that sits on it (its floor cassette, its cladding); between
   // them the steel plate and its bolts across the seam, the gasket along it, a service pipe coupled through. The close-up
@@ -468,52 +501,86 @@ function build(p) {
   // ---- the crane (its parts from the kit) and the truck, when the kit's file lands; the home now
   S.hook = new THREE.Group(); g.add(S.hook);
   S.cables = solidLines([[0, 0, 0], [0, 1, 0]], { col: '#4a4744', w: 1.4, opacity: .95 }); g.add(S.cables);
+  S.extras = new THREE.Group(); g.add(S.extras);
+  // the staging the kind of site asks for, lettered by the crane's mats; a steep site's transfer apron at the pad's edge
+  S.stageWords = ['OPEN LOT · TRUCK TO THE PAD', 'WOODED LANE · 14′ CLEARANCE KEPT', 'STEEP SITE · CRAWLER TRANSFER APRON', 'LOW BRIDGE · STANDARD DOT LOADS'].map(t => { const l = lettering([{ text: t, px: 12, weight: 700, col: P.terra, track: .2 }], { scale: 4.6, base: 'middle', turn: ALONG_Z }); l.position.set(MC.at[0] - 600, 3, MC.at[2] + 900); l.visible = false; g.add(lod(l, 7000)); return l; });
+  S.apron = new THREE.Group(); { const ap = texBox(1500, 6, 700, 'concrete'); ap.material = FH.apronMat ??= mat('#d6cdbd'); ap.position.set(-1500, 0, 1050); S.apron.add(ap); const seg = []; for (let i = 0; i <= 10; i++) seg.push([-2250 + i * 150, 7, 700], [-2250 + i * 150 + 60, 7, 1400]); S.apron.add(solidLines(seg, { col: P.terra, w: 1, opacity: .5 })); } S.apron.visible = false; g.add(S.apron);
   withKit(() => {
-    const c = S.crane = { root: new THREE.Group(), slew: new THREE.Group(), trolley: null, hook: null };
-    c.root.position.set(...CR.at); c.root.scale.setScalar(CR.s);
-    const mast = ghost(kitPiece('crane_mast'), false), top = ghost(kitPiece('crane_slew'), false);
-    // (a crane drawn light: its own pale members, no ink round every one of them)
-    for (const o of [mast, top]) o.traverse(m => { if (m.isMesh) m.userData.noInk = true; });
-    c.slew.add(top); c.slew.position.y = 0; c.root.add(mast, c.slew);
-    c.trolley = ghost(kitPiece('crane_trolley'), false); c.trolley.traverse(m => { if (m.isMesh) m.userData.noInk = true; }); c.trolley.position.y = JIB_Y; c.slew.add(c.trolley);
-    c.hook = kitPiece('crane_hook'); S.hook.add(c.hook);
+    const k = (n) => { const o = kitPiece(n); o.traverse(m => { if (m.isMesh) m.castShadow = true; }); return o; };
+    const c = S.crane = { root: new THREE.Group(), turret: new THREE.Group(), boom: new THREE.Group(), secs: [], ram: null, rod: null, hook: null };
+    c.root.position.set(...MC.at); c.root.rotation.y = MC.yaw;
+    c.root.add(k('mc_carrier'));
+    for (const x of MC.outX) for (const sy of [-1, 1]) { const o = k('mc_out'); o.position.set(x, 0, -sy * 100); o.rotation.y = sy > 0 ? 0 : Math.PI; const hold = new THREE.Group(); hold.add(o); o.position.set(0, 0, 0); hold.position.set(x, 0, -sy * 100); hold.rotation.y = sy > 0 ? 0 : Math.PI; o.position.z = -220; c.root.add(hold); }
+    c.turret.position.set(MC.slew[0], MC.slew[1], 0); c.turret.add(k('mc_turret')); c.root.add(c.turret);
+    c.boom.position.set(MC.pivot[0], MC.pivot[1], 0); c.turret.add(c.boom);
+    for (let i = 0; i < MC.boom.length; i++) { const sct = k(`mc_boom${i}`); c.boom.add(sct); c.secs.push(sct); }
+    c.ram = k('mc_ram'); c.rod = k('mc_rod'); c.turret.add(c.ram, c.rod);
+    c.hook = k('mc_hook'); S.hook.add(c.hook);
     g.add(c.root);
     S.truck = truckRig(); if (S.truck) g.add(S.truck.root);
+    const cr = kitPiece('crawler'); if (cr) { S.crawler = new THREE.Group(); S.crawler.add(cr); S.crawler.visible = false; g.add(S.crawler); }
     S.key = '';   // the home's lifts are laid again with the truck there
   });
   return root;
 }
 
-// ---- the home and its lifts: the modules (ground first, then up), then a gable roof's cassettes
+// ---- the home and its lifts: the modules (ground first, then up, each in its letter's order), the piers they set on
 function lay(S, ch) {
   const pi = Math.round(stopOf(ch.preset, 4)), ci = Math.round(stopOf(ch.clad, 4)), ri = Math.round(stopOf(ch.roof, 2)), key = `${pi}|${ci}|${ri}|${S.truck ? 1 : 0}`;
   if (key === S.key) return;
-  S.key = key;
+  S.key = key; S.seated = -1;
   for (const it of S.lifts) it.obj.parent?.remove(it.obj);
   S.home?.root.parent?.remove(S.home.root);
+  S.extras.clear();
   const spec = homeSpec(pi, ci, ri), home = S.home = homeOf(spec, { near: 5600 });
   S.g.add(home.root);
+  // the plinths give way to helical piers: a steel post on each, a saddle on top with its locating pin
+  S.piers = new THREE.Group(); S.pierMats = [];
+  const pm = FH.pierSteel ??= mat('#8f8b84', { own: true }), sm = FH.pierSaddle ??= mat('#5d5a56', { own: true }); S.pierMats = [pm, sm];
+  for (const pl of home.plinths) pl.visible = false;
+  for (const m of home.mods) if (m.userData.rest[1] < 100) {
+    const [Lm, , Wm] = m.userData.spec.size, [rx, , rz] = m.userData.rest;
+    for (const sz of [-1, 1]) for (let i = 0; i <= Math.round(Lm / 300); i++) {
+      const x = rx - Lm / 2 + 40 + i * (Lm - 80) / Math.round(Lm / 300), z = rz + sz * (Wm / 2 - 30);
+      const post = pbox(16, B - 6, 16, pm); post.position.set(x, 0, z); S.piers.add(post);
+      const sd = pbox(44, 6, 36, sm); sd.position.set(x, B - 6, z); S.piers.add(sd);
+    }
+  }
+  S.extras.add(S.piers);
   const lifts = [];
-  for (const m of [...home.mods].sort((a, b) => a.userData.rest[1] - b.userData.rest[1] || b.userData.rest[2] - a.userData.rest[2])) {
+  for (const m of [...home.mods].sort((a, b) => a.userData.rest[1] - b.userData.rest[1] || (a.userData.spec.id < b.userData.spec.id ? -1 : 1))) {
     const [Lm, Hm, Wm] = m.userData.spec.size;
     m.parent.remove(m); S.g.add(m);
     lifts.push({ obj: m, rest: m.userData.rest, size: [Lm, Hm + 20, Wm], kind: 'module', name: m.userData.spec.room });
   }
-  for (const m of home.mods) if (m.userData.spec.roof === 'gable') {
-    const r = m.userData.roof; m.remove(r); S.g.add(r);
-    const [Lm, , Wm] = m.userData.spec.size;
-    lifts.push({ obj: r, rest: [m.userData.rest[0], m.userData.rest[1] + Hm(m), m.userData.rest[2]], size: [Lm, Wm * .42, Wm], kind: 'roof', name: 'roof' });
-  }
-  // straps round each load (shown while it is on the truck)
+  // straps round each load (shown while it is on the truck); a gable rides folded flat on its module until the roof is locked
   for (const it of lifts) {
-    const st = new THREE.Group(); st.name = 'straps';
-    for (const f of [-.35, 0, .35]) { const s = pbox(5, it.size[1] + 14, it.size[2] + 14, FH.strap ??= mat(P.terra)); s.position.set(it.size[0] * f, -2, 0); st.add(s); }
-    mergeStatic(st); st.visible = false; it.obj.add(st); it.straps = st;
+    // the road's wrap (open sides and all) and three straps over it, round the outside only
+    const st = new THREE.Group(); st.name = 'straps'; const [Lm, Hh, Wm] = it.size, sm = FH.strap ??= mat(P.terra);
+    const film = texBox(Lm + 20, Hh + 16, Wm + 20, 'film'); film.position.y = -6; film.material = FH.filmMat ??= new THREE.MeshStandardMaterial({ color: '#ffffff', map: tex('film'), roughness: .5, transparent: true, opacity: .62, depthWrite: false }); film.castShadow = false; film.userData.noInk = true; st.add(film);
+    for (const f of [-.35, 0, .35]) { const x = Lm * f; for (const z of [-Wm / 2 - 12, Wm / 2 + 12]) { const s = pbox(6, Hh + 14, 3, sm); s.position.set(x, -6, z); st.add(s); } const t = pbox(6, 3, Wm + 26, sm); t.position.set(x, Hh + 8, 0); st.add(t); }
+    st.visible = false; it.obj.add(st); it.straps = st;
   }
-  // when each goes up (hours): 08:00, then as many as the day holds, the roof last
-  const n = lifts.length, gap = Math.min(1.5, (14.5 - 8) / Math.max(1, n - 1));
-  lifts.forEach((it, i) => { it.L = 8 + Math.round(i * gap * 4) / 4; });
-  S.lifts = lifts;
+  lifts.forEach((it, i) => { it.L = PICK0 + i * PICK_GAP; });
+  S.lifts = lifts; S.gable = ri > 0;
+  // the bolt-up's tie plates along every marriage wall (where two modules meet), shown one after another
+  S.ties = []; const tieM = FH.tieMat ??= mat('#4a4744');
+  for (let i = 0; i < lifts.length; i++) for (let j = i + 1; j < lifts.length; j++) {
+    const a = lifts[i], b = lifts[j]; if (Math.abs(a.rest[1] - b.rest[1]) > 10) continue;
+    const za = a.rest[2], zb = b.rest[2], xa0 = a.rest[0] - a.size[0] / 2, xa1 = a.rest[0] + a.size[0] / 2, xb0 = b.rest[0] - b.size[0] / 2, xb1 = b.rest[0] + b.size[0] / 2;
+    if (Math.abs(Math.abs(za - zb) - 420) < 5) { const z = (za + zb) / 2, x0 = Math.max(xa0, xb0), x1 = Math.min(xa1, xb1); if (x1 - x0 < 100) continue; for (let x = x0 + 30; x < x1 - 20; x += 61) { const t = pbox(22, 8, 4, tieM); t.position.set(x, a.rest[1] + Hm(a.obj) + 22, z); t.visible = false; S.extras.add(t); S.ties.push(t); } }
+    if (Math.abs(za - zb) < 5) { const x = Math.abs(xa1 - xb0) < 5 ? xa1 : Math.abs(xb1 - xa0) < 5 ? xb1 : null; if (x === null) continue; for (let z = za - a.size[2] / 2 + 30; z < za + a.size[2] / 2 - 20; z += 61) { const t = pbox(4, 8, 22, tieM); t.position.set(x, a.rest[1] + Hm(a.obj) + 22, z); t.visible = false; S.extras.add(t); S.ties.push(t); } }
+  }
+  // the roof's seams on a flat home, welded across the top modules' joints; the gable's hinge
+  const top = Math.max(...lifts.map(it => it.rest[1])), tops = lifts.filter(it => it.rest[1] === top);
+  S.seams = []; for (const it of tops) { const [x, y, z] = it.rest, [Lm, , Wm] = it.size, yy = y + H0 + 23; S.seams.push([[x - Lm / 2 + 10, yy, z - Wm / 2 + 8], [x + Lm / 2 - 10, yy, z - Wm / 2 + 8]], [[x - Lm / 2 + 10, yy, z + Wm / 2 - 8], [x + Lm / 2 - 10, yy, z + Wm / 2 - 8]]); }
+  S.seamLine = solidLines([[0, 0, 0], [0, 1, 0]], { col: P.terra, w: 2, opacity: 1 }); S.extras.add(S.seamLine);
+  // the umbilical: a trench from the pad's edge to the manifold under the bath core, and its junction box
+  const bath = lifts.find(it => it.name === 'bath') ?? lifts[0], [bx, , bz] = bath.rest;
+  S.umbAt = [bx + 120, 14, bz + 60];
+  S.trench = dotted([[bx + 120, 3, bz + 60], [bx + 120, 3, -1300], [bx + 120, 3, -1300], [1600, 3, -1300]], { col: P.terra, w: 1.6, dash: 26, gap: 14, opacity: 1 }); S.trench.visible = false; S.extras.add(S.trench);
+  S.umbBox = new THREE.Mesh(shared('umb-box', () => new THREE.BoxGeometry(70, 26, 50).translate(0, 13, 0)), FH.umbMat ??= glowMat('#f2a23a', 0)); S.umbBox.position.set(...S.umbAt); S.extras.add(S.umbBox);
+  S.umbGlow = glow('#ffb860', 520, 0); S.umbGlow.position.set(bx + 120, 30, bz + 60); S.extras.add(S.umbGlow);
 }
 function Hm(m) { return m.userData.spec.size[1]; }
 
@@ -536,18 +603,21 @@ const bump = (s) => .7 * Math.sin(s / 170) + .45 * Math.sin(s / 61 + 1.3);
 /** The truck at its own time t (s) of a visit: in (cruise, brake), standing, out (pull away, cruise); where it is, how fast. */
 function truckAt(S, t) {
   const R = S.truck, S1 = S.s1, S2 = S.routeLen - S1, tb = T_IN - T_BRAKE, v0 = S1 / (tb + T_BRAKE / 2), dec = v0 / T_BRAKE, acc = S2 / (T_ACC * T_ACC / 2 + T_ACC * (T_OUT - T_ACC));
-  const tGo = T_IN + 1e6 * 0;  // (standing is folded out: t past T_IN is the pull away)
   let s, v;
   if (t < tb) { s = v0 * t; v = v0; }
   else if (t < T_IN) { const q = t - tb; s = v0 * tb + v0 * q - dec * q * q / 2; v = v0 - dec * q; }
   else if (t < T_IN + .001) { s = S1; v = 0; }
   else { const q = t - T_IN - .001; if (q < T_ACC) { s = S1 + acc * q * q / 2; v = acc * q; } else { s = S1 + acc * T_ACC * T_ACC / 2 + acc * T_ACC * (q - T_ACC); v = acc * T_ACC; } }
-  void tGo;
-  // the bodies' answer to each change of pace (cm/s²): the chassis stiff, the cab on its own softer mounts
   let aCh = 0, aCab = 0;
   for (const [t0, da] of [[tb, -dec], [T_IN, dec], [T_IN + .001, acc], [T_IN + .001 + T_ACC, -acc]]) { aCh += da * stepR(t - t0, 3.4, 9); aCab += da * stepR(t - t0, 2.1, 6.2); }
   const Lr = S.routeLen, at = (d) => S.route.getPointAt(Math.max(0, Math.min(1, (s + d) / Lr))), k = at(0), ahead = at(TD.steer.x), tail = at(TD.bogie);
   const head = Math.atan2(-(ahead.z - k.z), ahead.x - k.x), tHead = Math.atan2(-(k.z - tail.z), k.x - tail.x);
+  // a steep site's loads come up on the crawler instead (one body along the way, its deck at 147 cm)
+  if (S.useCrawler && S.crawler) {
+    S.crawler.visible = true; S.crawler.position.set(k.x, 0, k.z); S.crawler.rotation.y = head; R.root.visible = false;
+    return { deck: [k.x - 30 * Math.cos(head), 147, k.z + 30 * Math.sin(head)], yaw: head, v };
+  }
+  if (S.crawler) S.crawler.visible = false;
   R.tractor.position.set(k.x, 0, k.z); R.tractor.rotation.y = head; R.trailer.position.set(k.x, 0, k.z); R.trailer.rotation.y = tHead;
   const far = at(TD.steer.x * 2), steer = Math.atan2(-(far.z - ahead.z), far.x - ahead.x) - head;
   const live = Math.min(1, v / 300), hF = bump(s + TD.steer.x) * live, hR = bump(s - 40) * live, hT = bump(s + TD.bogie) * live;
@@ -559,7 +629,6 @@ function truckAt(S, t) {
   R.bp.position.y = hT; R.bp.rotation.z = (R.body.position.y + kCh * aCh * -30 - hT) / -TD.bogie;
   for (const w of R.wheels) { w.spin.rotation.z = -w.sz * s / w.r; if (w.steer) w.hold.rotation.y = (w.sz > 0 ? 0 : Math.PI) + steer; }
   for (const b of R.beacons) b.material = v > 5 && Math.sin(t * 9) > 0 ? (FH.beaconOn ??= glowMat('#f2a23a', 1.6)) : (FH.beaconOff ??= mat('#d9a658'));
-  // the deck's middle, where a load stands, and which way it points
   const c = Math.cos(tHead), sn = Math.sin(tHead);
   return { deck: [k.x + TD.load * c, TD.deck + hT, k.z - TD.load * sn], yaw: tHead, v };
 }
@@ -567,100 +636,117 @@ function truckAt(S, t) {
 /** A smooth 0 → 1 over [a, b]. */
 const span = (h, a, b) => eio(Math.max(0, Math.min(1, (h - a) / (b - a))));
 
+/** The crane posed to hold its hook over (x, z) at height hy: slewed, luffed and telescoped (the boom's head above the hook). */
+function poseCrane(S, x, z, hy) {
+  const c = S.crane; if (!c) return null;
+  const cy = Math.cos(MC.yaw), sy = Math.sin(MC.yaw);
+  // the slew axis in the drawing's frame
+  const ax = MC.at[0] + MC.slew[0] * cy, az = MC.at[2] - MC.slew[0] * sy;
+  const slew = Math.atan2(-(z - az), x - ax) - MC.yaw, r = Math.max(400, Math.hypot(x - ax, z - az));
+  const headY = Math.max(hy + 380, 900), dx = r - MC.pivot[0] - 60, dy = headY - (MC.slew[1] + MC.pivot[1]);
+  const Lb = Math.hypot(dx, dy), th = Math.atan2(dy, dx);
+  c.turret.rotation.y = slew; c.boom.rotation.z = th;
+  // the sections run out evenly from the base one's length to the whole boom's
+  const secs = MC.boom, Lmin = secs[0][0] + 40, ext = Math.max(0, Lb - Lmin) / (secs.length - 1);
+  // (each section's root where the one below lets it out)
+  let o2 = 0; c.secs.forEach((sct, i) => { sct.position.set(o2, 0, 0); if (i < secs.length - 1) o2 += 30 + Math.min(Math.max(0, ext), secs[i][0] - MC.lap); });
+  // the ram from its foot on the turret to its lug under the base section
+  const foot = new THREE.Vector3(MC.ramFoot[0], MC.ramFoot[1], 0), lug = new THREE.Vector3(MC.pivot[0] + Math.cos(th) * MC.ramTop + Math.sin(th) * (secs[0][1] + 20), MC.pivot[1] + Math.sin(th) * MC.ramTop - Math.cos(th) * (secs[0][1] + 20), 0);
+  const d = lug.clone().sub(foot), ang = Math.atan2(d.y, d.x), len = d.length();
+  c.ram.position.copy(foot); c.ram.rotation.set(0, 0, ang); c.rod.position.set(foot.x + Math.cos(ang) * (len - 360), foot.y + Math.sin(ang) * (len - 360), 0); c.rod.rotation.set(0, 0, ang);
+  // the head's sheave, in the drawing's frame
+  const tipL = o2 + secs[secs.length - 1][0] + 55, hx = MC.pivot[0] + Math.cos(th) * tipL, hyy = MC.slew[1] + MC.pivot[1] + Math.sin(th) * tipL - 30;
+  const wa = MC.yaw + slew; return [ax + Math.cos(wa) * hx, hyy, az - Math.sin(wa) * hx, slew];
+}
+
 function update(root, p, ch) {
   const S = root.userData.state, A = root.userData.anchors; if (!S) return;
   lay(S, ch);
   // the hour: the step's idle move plays the day (auto ≥ 1); else the day line's own, kept where the play left it
-  const knobH = DAY[0] + (DAY[1] - DAY[0]) * (ch.hour ?? .611), auto = ch.auto ?? 0;
+  const knobH = DAY[0] + (DAY[1] - DAY[0]) * (ch.hour ?? .5), auto = ch.auto ?? 0;
   if (S.prevKnob !== knobH) { S.prevKnob = knobH; S.held = null; }
   let h;
-  if (auto >= 1) { h = 7.75 + (DAY[1] - 7.75) * Math.min(1, auto - 1); S.held = h; } else h = S.held ?? knobH;
-  const mph = Math.round(stopOf(ch.wind ?? 0, 9)) * 5, hold = mph >= 30, gapK = eio(Math.max(0, Math.min(1, ch.gap ?? 0)));
+  if (auto >= 1) { h = DAY[0] + (DAY[1] - DAY[0]) * Math.min(1, auto - 1); S.held = h; } else h = S.held ?? knobH;
+  const gapK = eio(Math.max(0, Math.min(1, ch.gap ?? 0))), access = Math.round(stopOf(ch.access ?? 0, 4)), hl = Math.round(ch.hl ?? 0);
+  S.woods.visible = access === 1; S.useCrawler = access === 2; S.apron.visible = access === 2;
+  S.stageWords.forEach((l, i) => { l.visible = i === access; });
   // the sun crosses the sky with the day (at 12:30, the look's own light)
   TUNE.keyYaw = 95 - (h - 7) * 23.5; TUNE.keyPitch = 22 + 38 * Math.sin(Math.PI * Math.max(0, Math.min(1, (h - 7) / 9.5)));
-  const g = S.g;
-  // ---- each lift's state at this hour: ahead (not here yet), on its truck, on the hook (up, across, down), set. Over the
-  // crane's limit the lift that is due waits on its truck (and the truck with it)
-  const c = S.crane, cs = CR.s, lifts = S.lifts;
-  const toward = (x, z) => [Math.atan2(-(z - CR.at[2]), x - CR.at[0]), Math.hypot(x - CR.at[0], z - CR.at[2])];
-  const turn = (a0, a1, t) => { let d = a1 - a0; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return a0 + d * t; };
-  const pick = (() => { const u = S.s1 / S.routeLen, q = S.route.getPointAt(u), d = S.route.getTangentAt(u), yaw = Math.atan2(-d.z, d.x); return { at: [q.x + TD.load * Math.cos(yaw), TD.deck, q.z - TD.load * Math.sin(yaw)], yaw }; })();
-  const [pickS, pickR] = toward(pick.at[0], pick.at[2]);
-  const active = lifts.findIndex(it => h >= it.L - .15 && h < it.L + .8), held = hold && active >= 0;
-  let hookLoad = null, onTruck = null, event = '';
-  for (const [i, it] of lifts.entries()) {
+  const g = S.g, lifts = S.lifts;
+  // ---- each lift's state at this hour: ahead (not here yet), on its truck, on the hook (up, across, down), set
+  const pick = (() => { const u = S.s1 / S.routeLen, q = S.route.getPointAt(u), d = S.route.getTangentAt(u), yaw = Math.atan2(-d.z, d.x); return { at: [q.x + TD.load * Math.cos(yaw), S.useCrawler ? 147 : TD.deck, q.z - TD.load * Math.sin(yaw)], yaw }; })();
+  let hookLoad = null, onTruck = null, seated = 0;
+  for (const it of lifts) {
     const o = it.obj, L0 = it.L, [rx, ry, rz] = it.rest;
-    it.on = h < L0 - VISIT[0] + 1e-4 ? 'ahead' : h < L0 || (held && i === active) ? 'truck' : h < L0 + .8 ? 'hook' : 'set';
-    if (held && i > active) it.on = 'ahead';
+    it.on = h < L0 - VISIT[0] + 1e-4 ? 'ahead' : h < L0 ? 'truck' : h < L0 + PICK ? 'hook' : 'set';
     o.visible = it.on !== 'ahead'; it.straps.visible = it.on === 'truck';
     if (it.on === 'truck') onTruck = it;
-    if (it.on === 'set') { o.position.set(rx, ry, rz); o.rotation.set(0, 0, 0); }
+    if (it.on === 'set') { o.position.set(rx, ry, rz); o.rotation.set(0, 0, 0); seated++; }
     if (it.on !== 'hook') continue;
-    const up = span(h, L0, L0 + .2), across = span(h, L0 + .2, L0 + .55), down = span(h, L0 + .55, L0 + .8);
-    const [s1, r1] = toward(rx, rz), slew = turn(pickS, s1, across), reach = pickR + (r1 - pickR) * across;
-    const liftY = 1000 + (it.kind === 'roof' ? 300 : 0), y = down > 0 ? liftY + (ry - liftY) * (1 - Math.pow(1 - down, 2)) : TD.deck + (liftY - TD.deck) * up;
-    const sway = (mph / 40) * 22 * Math.sin(h * 140);
-    o.position.set(CR.at[0] + Math.cos(slew) * reach + sway, y, CR.at[2] - Math.sin(slew) * reach); o.rotation.set(0, turn(pick.yaw, 0, across), 0);
-    hookLoad = { y: y + it.size[1] + 200, it, slew, reach };
-    event = `${fmt(h)} — ${it.kind === 'roof' ? 'ROOF CASSETTE UP' : `${i === 0 ? 'FIRST MODULE · ' : ''}${(it.name || 'module').toUpperCase()} GOING UP`}`;
+    const up = span(h, L0, L0 + PICK * .3), across = span(h, L0 + PICK * .3, L0 + PICK * .75), down = span(h, L0 + PICK * .75, L0 + PICK);
+    const liftY = 900, y = down > 0 ? liftY + (ry - liftY) * (1 - Math.pow(1 - down, 2)) : pick.at[1] + (liftY - pick.at[1]) * up;
+    const x = pick.at[0] + (rx - pick.at[0]) * across, z = pick.at[2] + (rz - pick.at[2]) * across;
+    o.position.set(x, y, z); o.rotation.set(0, pick.yaw + (0 - pick.yaw) * across, 0);
+    hookLoad = { it, x, z, y: y + it.size[1] + 200 };
   }
-  if (held) event = `${fmt(h)} — LIFT ON HOLD · GUSTS ${mph} MPH, LIMIT 25`;
-  else if (!event) {
-    const done = lifts.length && lifts.every(it => it.on === 'set');
-    event = done ? `${fmt(h)} — SET, SEALED, CONNECTED · IN ONE DAY` : onTruck ? `${fmt(h)} — ${(onTruck.kind === 'roof' ? 'roof cassette' : `${onTruck.name || ''} module`).toUpperCase()} ON THE LOW-BED` : h < 8 ? `${fmt(h)} — PADS READY, FIRST TRUCK DUE` : `${fmt(h)} — NEXT TRUCK ON ITS WAY`;
-  }
-  // ---- the crane's pose by the hour alone: on a lift, with it; between lifts, from where the last went down toward the next pick
-  let slew, reach, hy;
+  // a module seating on its saddles, as the day goes forward by hand or by itself: a low pneumatic thud
+  if (S.seated >= 0 && seated === S.seated + 1 && h > S.prevH && h - S.prevH < .5) globalThis.__lessonSound?.('thud');
+  S.seated = seated; S.prevH = h;
+  // ---- the crane: on a lift, its hook over the load; between lifts, back toward the next pick (or parked over the pad)
+  let hx, hz, hy;
   const prev = [...lifts].reverse().find(it => it.on === 'set'), next = lifts.find(it => it.on !== 'set');
-  if (hookLoad) { slew = hookLoad.slew; reach = hookLoad.reach; hy = hookLoad.y; }
+  if (hookLoad) { hx = hookLoad.x; hz = hookLoad.z; hy = hookLoad.y; }
   else {
-    const from = prev ? toward(prev.rest[0], prev.rest[2]) : [pickS, pickR], t = next ? span(h, prev ? prev.L + .85 : 7, next.L - .2) : 0;
-    slew = turn(from[0], pickS, t); reach = from[1] + (pickR - from[1]) * t;
-    hy = PARK;
-    if (prev && h < prev.L + 1.05) hy = prev.rest[1] + prev.size[1] + 200 + (PARK - prev.rest[1] - prev.size[1] - 200) * span(h, prev.L + .8, prev.L + 1.05);
-    if (onTruck && h > onTruck.L - .2) { const low = TD.deck + onTruck.size[1] + 200; hy = PARK + (low - PARK) * span(h, onTruck.L - .2, onTruck.L); }
+    // between lifts the hook swings round the crane's axis (its angle and reach eased, never across the crane itself)
+    const cy = Math.cos(MC.yaw), sy = Math.sin(MC.yaw), ax = MC.at[0] + MC.slew[0] * cy, az = MC.at[2] - MC.slew[0] * sy;
+    const polar = ([x, z]) => [Math.atan2(-(z - az), x - ax), Math.hypot(x - ax, z - az)];
+    const from = prev ? [prev.rest[0], prev.rest[2], prev.rest[1] + prev.size[1] + 200] : [pick.at[0], pick.at[2], 900];
+    const to = next ? [pick.at[0], pick.at[2], 900] : [0, 0, 1100], k = next ? span(h, prev ? prev.L + PICK + .05 : DAY[0], next.L - .1) : span(h, (prev?.L ?? DAY[0]) + PICK + .05, (prev?.L ?? DAY[0]) + PICK + .6);
+    const [a0, r0] = polar(from), [a1, r1] = polar(to); let da = a1 - a0; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+    const a = a0 + da * k, r = r0 + (r1 - r0) * k; hx = ax + Math.cos(a) * r; hz = az - Math.sin(a) * r; hy = from[2] + (to[2] - from[2]) * k;
+    if (onTruck && h > onTruck.L - .1) { const low = pick.at[1] + onTruck.size[1] + 200; hy = hy + (low - hy) * span(h, onTruck.L - .1, onTruck.L); hx = pick.at[0]; hz = pick.at[2]; }
   }
-  // ---- the crane: its top swung, the trolley out, the hook at its height; the hoist's falls, the slings to a load
-  if (c) {
-    c.slew.rotation.y = slew; c.trolley.position.x = reach / cs;
-    const tx = CR.at[0] + Math.cos(slew) * reach, tz = CR.at[2] - Math.sin(slew) * reach, ty = (JIB_Y - 42) * cs;
-    S.hook.position.set(tx, hy, tz); c.hook.scale.setScalar(100 * cs); c.hook.rotation.y = slew;
-    const pts = [[tx - 20, ty, tz], [tx - 20, hy, tz], [tx + 20, ty, tz], [tx + 20, hy, tz]];
-    if (hookLoad) { const o = hookLoad.it.obj, [Lm, Hh, Wm] = hookLoad.it.size, cy = Math.cos(o.rotation.y), sy = Math.sin(o.rotation.y); for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const lx = sx * Lm * .42, lz = sz * Wm * .42; pts.push([tx, hy - 125, tz], [o.position.x + lx * cy + lz * sy, o.position.y + Hh, o.position.z - lx * sy + lz * cy]); } }
+  const head = poseCrane(S, hx, hz, hy);
+  if (head && S.crane) {
+    S.hook.position.set(hx, hy, hz); S.crane.hook.scale.setScalar(100); S.crane.hook.rotation.y = MC.yaw + head[3];
+    const pts = [[head[0] - 15, head[1], head[2]], [hx - 15, hy, hz], [head[0] + 15, head[1], head[2]], [hx + 15, hy, hz]];
+    if (hookLoad) { const o = hookLoad.it.obj, [Lm, Hh, Wm] = hookLoad.it.size, cy = Math.cos(o.rotation.y), sy = Math.sin(o.rotation.y); for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const lx = sx * Lm * .42, lz = sz * Wm * .42; pts.push([hx, hy - 160, hz], [o.position.x + lx * cy + lz * sy, o.position.y + Hh, o.position.z - lx * sy + lz * cy]); } }
     S.cables.geometry.setPositions(pts.flat());
-    A.crane = [g.position.x + CR.at[0], 1980 * cs, g.position.z + CR.at[2]];
-    A.hook = [g.position.x + tx, hy - 60, g.position.z + tz];
+    A.crane = [g.position.x + MC.at[0], 700, g.position.z + MC.at[2]];
+    A.hook = [g.position.x + hx, hy - 60, g.position.z + hz];
   }
-  // ---- the truck: its visit (in, standing, out) by the hour, its load on its deck; on hold it stands with the waiting load
+  // ---- the truck: its visit (in, standing, out) by the hour, its load on its deck
   if (S.truck) {
     const R = S.truck;
     let vis = null;
-    if (held) vis = { it: lifts[active], t: T_IN };
-    else for (const it of lifts) { const a0 = it.L - VISIT[0], a1 = it.L - VISIT[1], d0 = it.L + VISIT[2], d1 = it.L + VISIT[3]; if (h > a0 + 1e-4 && h < d1 - 1e-4) { vis = { it, t: h < a1 ? (h - a0) / (a1 - a0) * T_IN : h < d0 ? T_IN : T_IN + .001 + (h - d0) / (d1 - d0) * T_OUT }; break; } }
-    R.root.visible = !!vis;
+    for (const it of lifts) { const a0 = it.L - VISIT[0], a1 = it.L - VISIT[1], d0 = it.L + VISIT[2], d1 = it.L + VISIT[3]; if (h > a0 + 1e-4 && h < d1 - 1e-4) { vis = { it, t: h < a1 ? (h - a0) / (a1 - a0) * T_IN : h < d0 ? T_IN : T_IN + .001 + (h - d0) / (d1 - d0) * T_OUT }; break; } }
+    R.root.visible = !!vis && !S.useCrawler; if (S.crawler && !vis) S.crawler.visible = false;
     if (vis) {
       const q = truckAt(S, vis.t);
       if (vis.it.on === 'truck') { const o = vis.it.obj; o.position.set(q.deck[0], q.deck[1], q.deck[2]); o.rotation.set(0, q.yaw, 0); }
       A.truck = [g.position.x + q.deck[0], 460, g.position.z + q.deck[2]];
     } else A.truck = null;
   }
-  // ---- the status line over the day line, written again only when it changes
-  const warn = hold && !event.includes('HOLD') ? `GUSTS ${mph} MPH: LIFTS WILL WAIT` : '', status = `${event}|${warn}`;
-  if (status !== S.last) {
-    S.last = status; if (S.status) S.statusHold.remove(S.status);
-    S.status = lettering([{ text: event, px: 15, weight: 600, col: P.terra, track: .14 }, ...(warn ? [{ text: warn, px: 12, weight: 600, col: P.terra, track: .14 }] : [])], { scale: 6.5, base: 'bottom' });
-    const a = S.day[0], q = faceAt(a, 0, 220); S.status.position.set(q[0], q[1], q[2]); S.statusHold.add(S.status);
-  }
-  // ---- anchors (world): the day line and where the hour is on it, the wind line by the mast, the home, a joint
+  // ---- after the picks: the tie plates bolted along the seams, the roof locked (gables raised; flat seams welded), the
+  // utilities connected (the trench, the manifold's box lit)
+  const nt = S.ties.length, tk = span(h, BOLT[0], BOLT[1]); S.ties.forEach((t, i) => { t.visible = tk * nt > i + .5; });
+  const rk = span(h, ROOF[0], ROOF[1]);
+  for (const it of lifts) { const r = it.obj.userData.roof; if (!r) continue; if (it.obj.userData.spec.roof === 'gable') { r.scale.y = .12 + .88 * (it.on === 'set' ? rk : 0); } }
+  { const seg = []; if (!S.gable && rk > 0) for (const [a, b] of S.seams) seg.push(a, [a[0] + (b[0] - a[0]) * rk, a[1], a[2] + (b[2] - a[2]) * rk]); S.seamLine.visible = seg.length > 0; if (seg.length) S.seamLine.geometry.setPositions(seg.flat()); }
+  const uk = span(h, UTIL[0], UTIL[1]), lit = Math.max(uk, hl === 3 ? 1 : 0);
+  S.trench.visible = uk > .01 || hl === 3; S.umbBox.material.emissiveIntensity = 1.6 * lit; S.umbGlow.material.opacity = .9 * lit; S.umbGlow.visible = lit > .02;
+  for (const m of S.pierMats) { m.emissive?.set(hl === 1 ? P.terra : '#000000'); if (m.emissive) m.emissiveIntensity = hl === 1 ? .55 : 0; }
+  // ---- anchors (world): the day line and where the hour is on it, the home, a joint, the three hotspots
   const W = (x, y, z) => [g.position.x + x, y, g.position.z + z];
   A['day-a'] = W(...S.day[0]); A['day-b'] = W(...S.day[1]);
   const k = (h - DAY[0]) / (DAY[1] - DAY[0]); A['day-now'] = W(S.day[0][0] + (S.day[1][0] - S.day[0][0]) * k, 0, S.day[0][2] + (S.day[1][2] - S.day[0][2]) * k);
-  const wa = faceAt([CR.at[0], 0, CR.at[2]], -1855, 688), wb = faceAt([CR.at[0], 0, CR.at[2]], -1855, 1376);
-  A['wind-a'] = W(...wa); A['wind-b'] = W(...wb);
   const nx = onSheet(2700, 300); A.home = W(0, 760, 0); A.next = W(nx[0], 0, nx[1]);
+  const first = lifts[0], second = lifts[1], bath = lifts.find(it => it.name === 'bath') ?? first;
+  if (first) A['pin-pier'] = W(first.rest[0] - first.size[0] / 2 + 40, 20, first.rest[2] + first.size[2] / 2 + 40);
+  A['pin-seam'] = second ? W(first.rest[0] - first.size[0] / 2 + 40, 200, (first.rest[2] + second.rest[2]) / 2) : null;
+  A['pin-umb'] = bath ? W(S.umbAt[0], 30, S.umbAt[2] + bath.size[2] / 2) : null;
   const top = S.lifts.find(it => it.kind === 'module' && it.rest[1] > 100);
   A.joint = top ? W(top.rest[0] - top.size[0] / 2 + 60, top.rest[1], top.rest[2] + top.size[2] / 2) : W(0, 330, 420);
-  A.hold = W(CR.at[0], 2150 * CR.s, CR.at[2]);
   // the joint's detail: its parts, the line that opens it, the mark that leads to it
   { const J = JD.at, gy = gapK * 70; S.jUp.position.y = 140 + gy;
     // each callout's dot on its own part, at the side the labels are on (right): the plate's right edge, the gasket's
@@ -685,3 +771,4 @@ function update(root, p, ch) {
     } }
 }
 const fmt = (h) => { const hh = Math.floor(h + 1e-6), mm = Math.round((h - hh) * 60 / 15) * 15; return `${String(mm === 60 ? hh + 1 : hh).padStart(2, '0')}:${String(mm === 60 ? 0 : mm).padStart(2, '0')}`; };
+void fmt;

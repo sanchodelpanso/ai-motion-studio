@@ -348,6 +348,17 @@ export class UI {
       for (const a of lesson.actions ?? []) { const b = h('button', { type: 'button', class: a.tone ?? 'outline' }, esc(a.label)); b.onclick = () => on.cta(a.id); acts.append(b); }
       head.prepend(mark); head.append(nav, acts);
       if (lesson.drafting?.tagline) mark.after(h('p', { class: 'tagline' }, esc(lesson.drafting.tagline)));
+      // the drafting title block's foot: the drawing's stamp (a knob of two stops: the blueprint) and the sound switch
+      if (lesson.skin === 'drafting' && (lesson.drafting?.stamp || lesson.drafting?.sound)) {
+        const foot = h('div', { class: 'tb-foot' }), st = lesson.drafting.stamp;
+        if (st && lesson.knobs[st.knob]) {
+          const b = this.stampBtn = h('button', { type: 'button', class: 'tb-stamp', 'aria-pressed': 'false', title: 'Blueprint' }, esc(st.text));
+          b.onclick = () => { const k = this.knobsNow[st.knob] ?? 0; on.knob(st.knob, k > 0 ? 0 : lesson.knobs[st.knob].stops.length - 1); };
+          foot.append(b);
+        } else foot.append(h('span'));
+        if (lesson.drafting.sound) { const b = this.soundBtn = h('button', { type: 'button', class: 'tb-sound', 'aria-pressed': 'false' }); b.onclick = () => on.mute(); foot.append(b); }
+        head.append(foot);
+      }
     }
     this.hud = new Hud(lesson); head.insertBefore(this.hud.root, this.muteBtn);
     if (this.editorial) { this.bar = new TopBar(lesson, this.railSteps, { go: i => on.go(i), mute: () => on.mute() }); this.hud = this.bar as unknown as Hud; this.pass = new Pass(lesson); }
@@ -422,7 +433,7 @@ export class UI {
     this.stage.classList.add('fills'); this.stage.classList.toggle('narrow', narrow);
   }
 
-  setMuted(m: boolean) { this.bar?.setMuted(m); this.muteBtn.innerHTML = m ? SVG.muted : SVG.sound; this.muteBtn.setAttribute('aria-label', m ? 'Turn sound on' : 'Mute sound'); this.muteBtn.setAttribute('aria-pressed', String(m)); }
+  setMuted(m: boolean) { if (this.soundBtn) { this.soundBtn.innerHTML = `Sound: <b>${m ? 'Off' : 'On'}</b>`; this.soundBtn.setAttribute('aria-pressed', String(!m)); this.soundBtn.setAttribute('aria-label', m ? 'Sound is off: turn it on' : 'Sound is on: turn it off'); } this.bar?.setMuted(m); this.muteBtn.innerHTML = m ? SVG.muted : SVG.sound; this.muteBtn.setAttribute('aria-label', m ? 'Turn sound on' : 'Mute sound'); this.muteBtn.setAttribute('aria-pressed', String(m)); }
 
   /** The header and rail for where the learner is. */
   nav(index: number, state: State, reach: number) {
@@ -456,6 +467,11 @@ export class UI {
 
   /** The atlas chrome's tabs. */
   private readonly navBtns: HTMLButtonElement[] = [];
+  /** The drafting title block's stamp (the blueprint's switch) and sound switch. */
+  private stampBtn: HTMLButtonElement | null = null;
+  private soundBtn: HTMLButtonElement | null = null;
+  /** The sheet as a blueprint: Prussian blue, white linework (the stamp's knob at its far stop). */
+  private blueprint(on: boolean) { this.stage.classList.toggle('blueprint', on); this.stampBtn?.setAttribute('aria-pressed', String(on)); }
 
   show(step: Step, index: number, dir: number, state: State, passed: boolean) {
     if (this.editorial) { this.showEd(step, index, state, passed); return; }
@@ -470,6 +486,7 @@ export class UI {
     this.view.classList.remove('tappable');
     this.scales.forEach(c => c.dispose?.()); this.scales.clear(); this.statusEl = null; this.taskRow = null; this.continueBtn = null; this.panelEl = null;
     this.current = step; this.knobsNow = { ...state.knobs };
+    { const st = this.lesson.drafting?.stamp; if (this.stampBtn && st) this.blueprint((state.knobs[st.knob] ?? 0) > 0); const nk = this.lesson.drafting?.night; if (nk) this.stage.classList.toggle('night', (state.knobs[nk] ?? 0) > 0); }
     this.view.classList.toggle('explore', this.explore);
     if (this.counters) { this.counters.extra.replaceChildren(); this.counters.root.hidden = !step.counters; this.counters.set(state.knobs, true); }
     const tools = this.tools = new StepTools(this.view, this.lesson, step, this.on, state.knobs, passed);
@@ -653,6 +670,8 @@ export class UI {
   setKnob(name: string, index: number) {
     this.scales.get(name)?.set(index);
     this.knobsNow[name] = index;
+    if (this.stampBtn && this.lesson.drafting?.stamp?.knob === name) this.blueprint(index > 0);
+    if (this.lesson.drafting?.night === name) this.stage.classList.toggle('night', index > 0);
     this.ed?.knobs(this.knobsNow);
     if (this.counters && !this.counters.root.hidden) this.counters.set(this.knobsNow);
     this.tools?.knobsChanged(this.knobsNow);

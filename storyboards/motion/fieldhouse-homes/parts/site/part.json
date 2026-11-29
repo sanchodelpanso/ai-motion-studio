@@ -1,17 +1,17 @@
 {
  "$name": "site",
- "about": "04 Set: crane day on the site: the client's home set module by module, the truck, the crane, the sun by the hour, the wind.",
+ "about": "04 Set: crane day on the site: the client's home set module by module by a mobile crane, on helical piers, bolted, its roof locked and its utilities connected by four; the sun by the hour.",
  "size": [6600,4800],
  "params": {},
  "channels": {
   "preset": {"kind":"progress","default":0.6666666666666666,"about":"The home"},
   "clad": {"kind":"progress","default":0,"about":"The cladding"},
   "roof": {"kind":"progress","default":0,"about":"The roof"},
-  "hour": {"kind":"progress","default":0.611,"about":"The hour, 07:00 → 16:00"},
+  "access": {"kind":"progress","default":0,"about":"The kind of site (open lot, wooded, steep, low bridge)"},
+  "hour": {"kind":"progress","default":0.5,"about":"The hour, 08:00 → 16:00"},
   "auto": {"kind":"progress","default":0,"about":"The day playing itself (≥ 1)"},
-  "wind": {"kind":"progress","default":0,"about":"Wind, 0 → 40 mph"},
   "gap": {"kind":"progress","default":0,"about":"The joint opened"},
-  "hl": {"kind":"progress","default":0,"about":"A hovered label's piece"}
+  "hl": {"kind":"progress","default":0,"about":"A hotspot's piece: 1 piers, 2 seam, 3 umbilical"}
  },
  "code": {"file":"parts/site/site.js"},
  "made": {"by":"hand","at":1795889595885}

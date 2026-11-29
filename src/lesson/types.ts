@@ -25,6 +25,8 @@ export interface Knob {
   chart?: number[];
   /** Notes over the chart at stops (an index, a few words): the season's peak, the winter's dip. */
   chartNotes?: { at: number; text: string }[];
+  /** The sound a press of it makes: a detent's click a stop (the default), a soft mechanical toggle (chips' default), a pencil's tick a stop (a scrubbed timeline), none. */
+  sound?: 'clicks' | 'toggle' | 'tick' | 'none';
 }
 
 /**
@@ -36,7 +38,17 @@ export interface Pin {
   /** An explore lesson's card in place of a tip: a title, a few facts, a line, and a button that opens a step. */
   card?: { title: string; rows?: [string, string][]; body?: string; button?: { label: string; go: string; tone?: 'amber' } };
   /** How its label looks: 'place' (a name on a map, no "i"), 'amber' (the followed shipment), 'shield' (a road's number, centred on its point); the atlas chrome's 'spot' (a hotspot) and 'office' (a glass label over an amber pin). */
-  look?: 'place' | 'amber' | 'shield' | 'spot' | 'office' | 'station';
+  look?: 'place' | 'amber' | 'shield' | 'spot' | 'office' | 'station' | 'info';
+  /**
+   * The drafting skin's hotspot (look 'info'): a mark that pulses until it is opened (then a checked pin), opening a card
+   * beside it. Its words may name knobs: {{knob}} is its stop, {{knob|a;b;c}} the item for its stop (commas when no semicolon). `art`: a small
+   * drawing (inline SVG markup) in a ruled box; `actions`: buttons that set knobs ("Load this config") or open a step.
+   */
+  info?: { kicker?: string; title: string; body?: string; rows?: [string, string][]; stamp?: string; art?: string; actions?: { label: string; set?: Record<string, string>; go?: string }[]; /** the side its card opens on (right when there is room, by default) */ side?: 'left' | 'right' };
+  /** A channel held while the pin is hovered or its card is open ("studio.hl", 3): the part shows what it is about. */
+  hl?: [string, number];
+  /** A hotspot whose name shows only on hover (several close together on one thing). */
+  quiet?: boolean;
   /** A station kept at an edge of the picture (the next stage, always in one place) rather than at its point. */
   edge?: 'right';
   /** A card that pops up over its label on hover (the atlas chrome's preview badge): a round photo (a path under the lesson's root), a name, a line, its status (a live dot). */
@@ -50,6 +62,18 @@ export interface Pin {
   spot?: { photo: string; value: string; label: string; at: [number, number]; open?: boolean };
   /** An office pin's photo, beside its label while its step is open (look 'office'). */
   thumb?: string;
+}
+
+/**
+ * The drafting skin's inspector: a drawer of specs on a step's right, as a drawing's schedule: a kicker, a headline, its
+ * words ({{knob}} as Pin.info's), a QC stamp, time against the site-built way (ours, theirs), rows of figures, and the
+ * steps either side of it (a line of stations walked one by one).
+ */
+export interface Inspector {
+  kicker?: string; title: string; body: string; stamp?: string;
+  saved?: { ours: string; theirs: string; k?: number; label?: string };
+  rows?: [string, string][];
+  prev?: { label: string; go: string }; next?: { label: string; go: string };
 }
 
 /** The atlas chrome's dossier: the drawer on a step's right (showcases/logistics/PLAN-v2.md). Paths under the lesson's root. */
@@ -204,7 +228,13 @@ export interface Move { drives: string[]; keys: [number, number][]; loop?: boole
  * the stops' names beside it (every `every`th), a handle at the knob's stop (or at the part's point `now`, where the part
  * says it is) that is dragged along it. `side` puts the names on the line's left (-1) or right (1, the default).
  */
-export interface Handle { knob: string; on: string; from: string; to: string; label?: string; now?: string; every?: number; side?: 1 | -1 }
+export interface Handle {
+  knob: string; on: string; from: string; to: string; label?: string; now?: string; every?: number; side?: 1 | -1;
+  /** Its title past the line's far end (`to`), not before its start. */
+  titleEnd?: boolean;
+  /** Milestones on the line: a mark at a stop that jumps there when pressed; the last one passed shows its title and words over the line ({{knob}} as Pin.info's). */
+  marks?: { stop: string; title: string; label?: string; text?: string }[];
+}
 
 /** A mark on the picture at a part's named point: sharp or soft by the knob's stop (sharp from `sharpFrom` to `sharpTo`). */
 export interface Reticle { on: string; anchor: string; label: string; sharpFrom?: string; sharpTo?: string; want?: 'sharp' | 'soft' }
@@ -361,6 +391,8 @@ export interface Step {
   facts?: [string, string][];
   /** The atlas chrome's drawer on the right: one dossier, or one for each stop of a knob. */
   dossier?: Dossier | { knob: string; each: Dossier[] };
+  /** The drafting skin's drawer on the right: one sheet of specs, or one for each stop of a knob. */
+  inspector?: Inspector | { knob: string; each: Inspector[] };
   /** Callouts on a model: a label at a place of the picture (frame px, its middle), a line to a part's point; hovering one holds a channel ("fleet.hl", 2). */
   callouts?: { on: string; anchor: string; text: string; at: [number, number]; tone?: 'amber' | 'cyan'; hl?: [string, number]; knob?: string; stops?: number[] }[];
   /** The drafting skin's controls drawn on the picture: a knob as a dimension line between two of a part's points. */
@@ -412,7 +444,17 @@ export interface Lesson {
   /** The atlas chrome redrawn: "drafting", a drafting sheet (cream paper, ruled border, title-block bar, terracotta labels; drafting.ts). */
   skin?: 'drafting';
   /** The drafting skin's words: a line under the wordmark, the link back to the whole sheet, the loading screen's line. */
-  drafting?: { tagline?: string; home?: string; loading?: string };
+  drafting?: {
+    tagline?: string; home?: string; loading?: string;
+    /** A stamp in the title block ("CAD · SCALE 1:50") that toggles a knob of two stops (a blueprint mode). */
+    stamp?: { text: string; knob: string };
+    /** A SOUND: OFF / ON switch in the title block. */
+    sound?: boolean;
+    /** The knob whose far stops darken the paper (the evening): the words over the picture turn light. */
+    night?: string;
+  };
+  /** How long a flight between two steps' views may take (s): its least and its most. */
+  flight?: [number, number];
   /**
    * The card's size in CSS px, [width, height] (size.ts): the page scales it to the width it is given. Its chrome's own
    * (960 × 600, an editorial one 960 × 540) when left out. Panels keep their size; the picture takes the rest.
@@ -454,12 +496,18 @@ export interface Lesson {
   counters?: Counter[];
   tracks?: Record<string, Track>;
   /** The atlas chrome's guided tour (its "tour" action): steps in order, each held so many seconds, a hotspot opened, a knob set; at the end the quote form when `quote`. */
-  tour?: { step: string; hold: number; spot?: string; set?: Record<string, string>; title?: string; text?: string; quote?: boolean }[];
+  tour?: { step: string; hold: number; spot?: string; set?: Record<string, string>; title?: string; text?: string; quote?: boolean; /** a move played for this stop (in place of the step's idle one) */ play?: string }[];
   /** The atlas chrome's quote form: its title and line, the desks a request goes to (the first whose words match its context), the cargo and volume choices. */
   quote?: {
     title: string; intro?: string; desks: { name: string; match: string[] }[]; cargo: string[]; volumes?: string[];
     /** The form's own words for its fields (company, email, origin, destination, cargo, volume, send, reply); an empty one leaves its field out. */
     labels?: Record<string, string>;
+    /**
+     * A live estimate over the form, from the knobs: rows of a label, words ({{knob}} as Pin.info's) and a cost (a table
+     * read by the knobs in order, as a counter's; 0 or none: "Included"; `plus`: shown as an extra), and the total of the
+     * costs as a range (`spread` [low, high] as fractions of it) with a line of what it leaves out.
+     */
+    estimate?: { title?: string; rows: { label: string; text: string; cost?: { knobs: string[]; values: unknown }; plus?: boolean; est?: boolean }[]; total: { label: string; spread: [number, number]; note?: string } };
     /** What it is filled with from the knobs: its context's key → a knob's name (the cargo select picks the stop named by `cargo`). */
     knobs?: Record<string, string>;
   };

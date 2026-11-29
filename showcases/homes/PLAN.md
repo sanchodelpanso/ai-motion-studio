@@ -265,3 +265,50 @@ interface: no play bar ("useless for an interactive demo where clients explore t
 - **How it is made.** `showcases/homes/board/make-board.ts` writes the board; each part's file is the layout, the shared
   kit (`kit.js`: textures, walls, modules, the four homes, the furniture from the Blender kit, lettering, merging) and
   the stage's own code. Models: `showcases/homes/blender/kit.py` (Poly Haven furniture, a truck and a crane in parts).
+
+## The interactive blueprint (2026-11-29)
+
+The creator's spec of 2026-11-29 ("Global State Architecture & Continuity", a stage-by-stage blueprint, polish, an
+eight-stop tour), built on the board as it stood. `showcases/homes/board/lesson-v2.ts` writes lesson.json and the take's
+camera clips; the parts' own code is edited on the board (copied back here with `sync-kit.ts --save`); the shared kit
+(`kit.js`) goes into every part with `sync-kit.ts`. `make-board.ts` is superseded and must not be rerun.
+
+- **One state, every drawing.** Knobs: `preset` (Cabin 2 · Standard 3 · Family 4 · Compound 5 modules; every home has a
+  bath core), `clad`, `roof`, `site` (Open lot · Wooded / narrow · Steep / sloped · Low bridge), `xray` (Finished ·
+  Framing · MEP & insulation), `bay` (the station looked at), `hour` (08:00 → 16:00), `dusk`, `bp` (the blueprint).
+  They drive Design (`studio`), Build (`factory`), Move (`access`), Set (`site`) and Live (`village`).
+- **01 Design.** Each module is a hotspot (on the part of it the camera sees; its name on hover): hover outlines it in
+  terracotta with its two dimensions, a click opens its spec card. A cladding or roof change washes in over 250 ms.
+- **02 Build.** Five stations on the floor open five steps (`build-1…5`): the camera flies to the bay, the line holds and
+  the bay is lit, an inspector drawer gives the headline, the QC stamp and the time against building on site. The X-ray
+  crossfades every module between finished, its timber frame, and the frame with its services and insulation. The line's
+  modules are the client's own, its cladding at station 04; the floor says the module count and loads. The wall section
+  follows the X-ray (apart at MEP, with each layer's R-value).
+- **03 Move.** The route map is gone (part `map` removed; `map.py` and its baked map stay for the record). Part `access`
+  is a site access simulator, four scenes looping on the clock: the highway to the pad; an S-curve lane between pines
+  with the clearance envelope dashed round the load; a mound with a 12 % climb, the module crossing from the low-bed to
+  a tracked crawler; a truss bridge with a clearance gauge, the load's height carried across to it ("CLEARANCE OK"). The
+  load is the client's module (one a loop, in set order), its gable riding hinged flat. Hotspots on the truck and the
+  load; the drawer on the right per site, its delivery fee in the estimate.
+- **04 Set.** A 120-ton all-terrain mobile crane (Blender: `mc_*` pieces in kit.glb, `mc.json`) on steel mats with its
+  outriggers out; the hour slews, luffs and telescopes the boom (between lifts the hook swings round the axis). Picks
+  from 08:30 every 45 min, 18 min each; tie plates along the marriage walls from 11:45, the gable raised on its hinges or
+  the flat roof's seams welded from 12:45, the umbilical's trench and lit manifold from 15:30. Helical piers with saddles
+  replace the plinths. Milestones on the day line (`Handle.marks`): pressed, the day jumps there; the last passed is told
+  over the line. Three hotspots with small drawings (pier, gasket loop, umbilical). No wind. A wooded site rings the pad
+  with pines; a steep one brings its modules on the crawler. A module seating cues a thud (`globalThis.__lessonSound`).
+- **05 Live.** Evening: the look's dusk paper is a slate-blue wash; long window pools, path bollards, soffit glows, the
+  neighbours and lawns dimmed, the caption in light words (`drafting.night`). Hotspots on your home (solar array, glazing,
+  deck); each neighbour a configuration card with "Load this config"; cloud shadows by day.
+- **Player (src/lesson).** `Pin.look 'info'` (a mark that pulses until opened, then a checked pin; cards with art, rows,
+  stamp, actions that set knobs; `hl` held while hovered or open; `quiet` names); `Step.inspector`; `Handle.marks`;
+  `{{knob}}` / `{{knob|a;b;c}}` words; `quote.estimate`; `Lesson.flight` [.6, .8] s; `drafting.stamp` (the blueprint, in
+  the look's ink pass: Prussian blue, white lines) and `drafting.sound`; sounds `toggle` (chips), `tick` (a scrubbed
+  hour), `thud`; a tour stop may `play` a move (the crane morning and afternoon).
+- **Reviewed:** an art-director and a spec-compliance reviewer on frame sheets of every step and state; their must-fixes
+  applied (estimate range never below its lines, the array mounted in the roof, a live clearance callout, a corridor and a
+  whole-rig envelope in the woods, services drawn on the faces the camera sees in the X-ray, Signature mix without plain
+  concrete, dimmer neighbours and light dimension words at evening, staging lettered per site in Set, cards opening on free
+  paper, the caption's corner kept clear of scenery, an inked gasket section).
+- **Not done:** the narrow (phone) layout of the new drawers and cards; the export and the lesson video were not rerun;
+  the scene's lettering can draw before its web font lands (a fallback face), as before.

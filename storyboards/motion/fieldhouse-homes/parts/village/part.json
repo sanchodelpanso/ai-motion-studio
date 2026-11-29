@@ -8,7 +8,11 @@
   "clad": {"kind":"progress","default":0,"about":"The cladding"},
   "roof": {"kind":"progress","default":0,"about":"The roof"},
   "dusk": {"kind":"progress","default":0,"about":"Day → evening"},
-  "hl": {"kind":"progress","default":0,"about":"A hovered label's piece"},
+  "hl": {
+   "kind": "progress",
+   "default": 0,
+   "about": "A hotspot's piece: 1-3 your home's (roof, glass, deck), 11-16 a neighbour"
+  },
   "clock": {"kind":"progress","default":0,"about":"Ambient time"}
  },
  "code": {"file":"parts/village/village.js"},

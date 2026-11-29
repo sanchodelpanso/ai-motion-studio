@@ -4,7 +4,7 @@
 // one figure, joined by a leader line); callouts on a model (a label, a line to the part, the part lit on hover); office
 // pins (a glass label over an amber pin); a case study's panel, its waypoints and the switcher between stories; the
 // guided tour's pill; the quote form, filled from what is on screen. Real HTML in the player's shadow root.
-import type { Dossier, Handle, Lesson, Pin, Step, Track } from './types.ts';
+import type { Dossier, Handle, Inspector, Lesson, Pin, Step, Track } from './types.ts';
 
 export const ATLAS_CSS = `
 .atlas-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -228,6 +228,27 @@ function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, 
   return e;
 }
 const NS = 'http://www.w3.org/2000/svg';
+/**
+ * Words that name knobs, filled at their stops now: {{knob}} its stop, {{knob.note}} its note, {{knob|a;b;c}} the item
+ * for its stop (split on commas when there is no semicolon); **bold** kept. Escaped for HTML.
+ */
+export function fillWords(text: string, lesson: Lesson, kn: Record<string, number>): string {
+  const filled = text.replace(/\{\{\s*([\w-]+)(\.note)?(?:\|([^}]*))?\s*\}\}/g, (all, name: string, note?: string, list?: string) => {
+    const k = lesson.knobs[name]; if (!k) return all;
+    const i = Math.max(0, Math.min(k.stops.length - 1, kn[name] ?? 0));
+    if (list !== undefined) { const items = list.split(list.includes(';') ? ';' : ','); return (items[Math.min(i, items.length - 1)] ?? '').trim(); }
+    return note ? k.notes?.[i] ?? k.stops[i] : k.stops[i];
+  });
+  return esc(filled).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+}
+const money = (v: number) => `$${Math.round(v).toLocaleString('en-US')}`;
+/** A table read by knobs in order (a counter's values), at their stops now. */
+function tableAt(values: unknown, knobs: string[], kn: Record<string, number>): number {
+  let v = values;
+  for (const k of knobs) { if (!Array.isArray(v)) break; v = v[Math.max(0, Math.min(v.length - 1, kn[k] ?? 0))]; }
+  return typeof v === 'number' ? v : 0;
+}
+const CHECK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 6.3l2.3 2.3 4.6-5"/></svg>';
 const PIN_SVG = (id: string) => `<svg viewBox="0 0 26 34" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBBF4C"/><stop offset="1" stop-color="#EA8A12"/></linearGradient></defs><path d="M13 33C13 33 2 20.6 2 12.6A11 11 0 0 1 24 12.6C24 20.6 13 33 13 33Z" fill="url(#${id})" stroke="rgba(255,255,255,.85)" stroke-width="1.2"/><path d="M13 7.6v10M8 12.6h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 const PLACE_SVG = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 11s3.8-3.6 3.8-6.3a3.8 3.8 0 1 0-7.6 0C2.2 7.4 6 11 6 11z"/><circle cx="6" cy="4.7" r="1.3"/></svg>';
 const PAUSE = '<svg viewBox="0 0 12 12" fill="currentColor"><rect x="2.5" y="2" width="2.4" height="8" rx=".8"/><rect x="7.1" y="2" width="2.4" height="8" rx=".8"/></svg>';
@@ -260,8 +281,12 @@ export class Atlas {
   private offices: { id: string; pin: Pin; el: HTMLButtonElement }[] = [];
   /** The drafting skin's stations (numbered marks that open a stage) and handles (knobs drawn as dimension lines). */
   private stations: { id: string; pin: Pin; el: HTMLButtonElement }[] = [];
-  private handles: { hd: Handle; el: HTMLDivElement; knob: HTMLButtonElement; hit: HTMLDivElement; labels: HTMLDivElement[]; title: HTMLDivElement | null; path: SVGPathElement; a?: [number, number]; b?: [number, number]; at?: number; dragging?: boolean }[] = [];
+  private handles: { hd: Handle; el: HTMLDivElement; knob: HTMLButtonElement; hit: HTMLDivElement; labels: HTMLDivElement[]; title: HTMLDivElement | null; path: SVGPathElement; marks: { m: NonNullable<Handle['marks']>[number]; i: number; el: HTMLButtonElement }[]; cap: HTMLDivElement | null; a?: [number, number]; b?: [number, number]; at?: number; dragging?: boolean; capKey?: string }[] = [];
   private callouts: { c: NonNullable<Step['callouts']>[number]; label: HTMLDivElement; dot: HTMLDivElement; line: SVGPathElement; base?: [number, number] }[] = [];
+  /** The drafting skin's hotspots: a mark that pulses until opened, its card, the leader between them. */
+  private infos: { id: string; pin: Pin; mark: HTMLButtonElement; card: HTMLDivElement; line: SVGPathElement; open: boolean; hover: boolean }[] = [];
+  /** The hotspots opened this visit (their marks settle into checked pins). */
+  private explored = new Set<string>();
   private drawer: HTMLElement | null = null;
   private step: Step | null = null;
   private quoteEl: HTMLElement | null = null;
@@ -286,12 +311,15 @@ export class Atlas {
     host.addEventListener('pointerdown', e => { if (this.tourEl && !this.tourEl.contains(e.target as Node)) this.on.tour('pause'); }, { capture: true });
     this.leads = document.createElementNS(NS, 'svg'); this.leads.setAttribute('class', 'leads'); this.leads.setAttribute('aria-hidden', 'true');
     this.layer.append(this.leads);
+    try { for (const id of JSON.parse(sessionStorage.getItem(`lesson-player:explored:${lesson.id}`) ?? '[]') as string[]) this.explored.add(id); } catch { /* storage off */ }
+    // a press on the picture away from an open hotspot's card closes it
+    view.addEventListener('pointerdown', e => { const t = e.target as Node; if (this.infos.some(it => it.open && !it.card.contains(t) && !it.mark.contains(t))) this.closeInfos(); });
   }
 
   private src(p: string) { return new URL(p, this.root).href; }
 
   /** Pins this chrome draws itself (the UI's own pin layer leaves them out). */
-  static owns(pin: Pin | undefined) { return !!pin && (pin.look === 'spot' || pin.look === 'office' || pin.look === 'station'); }
+  static owns(pin: Pin | undefined) { return !!pin && (pin.look === 'spot' || pin.look === 'office' || pin.look === 'station' || pin.look === 'info'); }
 
   /**
    * The step's panels, for the UI to slide in (the drawer, a story's switcher and waypoints, a turntable's presets), and
@@ -303,6 +331,7 @@ export class Atlas {
     const out: HTMLElement[] = [];
     const tr = step.track ? this.lesson.tracks?.[step.track] : undefined;
     if (tr) out.push(...this.story(step, tr));
+    else if (step.inspector) { const d = this.inspectorOf(step, knobs); this.drawer = d ? this.inspectorEl(d, knobs) : null; if (this.drawer) out.push(this.drawer); }
     else { const d = this.dossierOf(step, knobs); if (d) { this.drawer = this.dossierEl(d, step, knobs); out.push(this.drawer); } else this.drawer = null; }
     // a way back to the map from a place with nothing else in its corner (a hub's diorama, an office)
     if (!tr && step.id !== (this.lesson.home ?? this.lesson.steps[0].id) && (!(step.controls ?? []).length || this.lesson.skin === 'drafting')) {
@@ -329,6 +358,7 @@ export class Atlas {
       if (pin?.look === 'spot' && pin.spot) this.addSpot(id, pin);
       else if (pin?.look === 'office') this.addOffice(id, pin, step);
       else if (pin?.look === 'station') this.addStation(id, pin, step);
+      else if (pin?.look === 'info' && pin.info) this.addInfo(id, pin);
     }
     for (const c of step.callouts ?? []) this.addCallout(c);
     for (const hd of step.handles ?? []) this.addHandle(hd);
@@ -339,7 +369,15 @@ export class Atlas {
   knobs(knobs: Record<string, number>) {
     this.kn = { ...knobs };
     const step = this.step;
+    for (const it of this.infos) if (it.open) this.fillInfo(it);
+    for (const it of this.handles) this.fillMarks(it);
     if (!step || step.track || !this.drawer) return;
+    if (step.inspector) {
+      const d = this.inspectorOf(step, knobs); if (!d) return;
+      const el = this.inspectorEl(d, knobs);
+      this.drawer.replaceChildren(...el.childNodes); this.drawer.setAttribute('aria-label', d.title);
+      return;
+    }
     const d = this.dossierOf(step, knobs);
     if (!d) return;
     // its contents swapped in place: the drawer itself stays the element the UI slides out when the step changes
@@ -352,6 +390,34 @@ export class Atlas {
     if (!d) return null;
     if ('each' in d) return d.each[Math.max(0, Math.min(d.each.length - 1, knobs[d.knob] ?? 0))] ?? null;
     return d;
+  }
+
+  private inspectorOf(step: Step, knobs: Record<string, number>): Inspector | null {
+    const d = step.inspector;
+    if (!d) return null;
+    if ('each' in d) return d.each[Math.max(0, Math.min(d.each.length - 1, knobs[d.knob] ?? 0))] ?? null;
+    return d;
+  }
+
+  /** The drafting skin's drawer of specs: kicker, headline, words, the QC stamp, time against the site-built way, rows, the steps either side. */
+  private inspectorEl(d: Inspector, knobs: Record<string, number>): HTMLElement {
+    const L = this.lesson, el = h('aside', { class: 'drawer inspector', 'aria-label': d.title });
+    el.insertAdjacentHTML('beforeend', `${d.kicker ? `<p class="ik">${fillWords(d.kicker, L, knobs)}</p>` : ''}<h3>${fillWords(d.title, L, knobs)}</h3><p class="ib">${fillWords(d.body, L, knobs)}</p>`);
+    if (d.stamp) el.insertAdjacentHTML('beforeend', `<p class="stamp"><span>QC</span>${fillWords(d.stamp, L, knobs)}</p>`);
+    if (d.saved) {
+      const k = Math.max(.04, Math.min(1, d.saved.k ?? .1));
+      el.insertAdjacentHTML('beforeend', `<div class="saved"><p class="sl">${esc(d.saved.label ?? 'Time at this station')}</p><div class="bar ours"><span style="width:${(k * 100).toFixed(1)}%"></span><b>${esc(d.saved.ours)}</b><em>Fieldhouse line</em></div><div class="bar theirs"><span style="width:100%"></span><b>${esc(d.saved.theirs)}</b><em>Built on site</em></div></div>`);
+    }
+    if (d.rows?.length) el.insertAdjacentHTML('beforeend', `<dl class="rows">${d.rows.map(([a, b]) => `<div><dt>${fillWords(a, L, knobs)}</dt><dd>${fillWords(b, L, knobs)}</dd></div>`).join('')}</dl>`);
+    if (d.prev || d.next) {
+      const nav = h('div', { class: 'inav' });
+      for (const [it, cls] of [[d.prev, 'prev'], [d.next, 'next']] as const) {
+        if (!it) { nav.append(h('span')); continue; }
+        const b = h('button', { type: 'button', class: cls }, esc(it.label)); b.onclick = () => this.on.open(it.go); nav.append(b);
+      }
+      el.append(nav);
+    }
+    return el;
   }
 
   private dossierEl(d: Dossier, step: Step, knobs: Record<string, number>): HTMLElement {
@@ -466,7 +532,8 @@ export class Atlas {
     this.callouts.forEach(c => { c.label.remove(); c.dot.remove(); c.line.remove(); });
     this.stations.forEach(o => o.el.remove());
     this.handles.forEach(it => { it.el.remove(); it.path.remove(); if (it.dragging) this.on.drag?.(it.hd.knob, false); });
-    this.spots = []; this.offices = []; this.callouts = []; this.stations = []; this.handles = [];
+    this.infos.forEach(it => { it.mark.remove(); it.card.remove(); it.line.remove(); });
+    this.spots = []; this.offices = []; this.callouts = []; this.stations = []; this.handles = []; this.infos = [];
     this.on.hover(null);
   }
 
@@ -486,7 +553,7 @@ export class Atlas {
     if (open) this.on.cta('hotspot', { pin: it.id });
   }
   /** A hotspot opened by its pin's id (the guided tour's). */
-  openSpot(id: string) { const it = this.spots.find(s => s.id === id); if (it) this.toggleSpot(it, true); }
+  openSpot(id: string) { const it = this.spots.find(s => s.id === id); if (it) this.toggleSpot(it, true); else this.openInfo(id); }
 
   private addOffice(id: string, pin: Pin, step: Step) {
     const gid = `of${++this.seq}`, on = !!pin.go && pin.go === step.id;
@@ -508,6 +575,77 @@ export class Atlas {
     this.stations.push({ id, pin, el });
   }
 
+  /** A handle's milestones: the passed ones lit, the last one passed told in its caption (at the stop the part says it is at, while a move plays it). */
+  private fillMarks(it: Atlas['handles'][number], at?: number) {
+    if (!it.marks.length || !it.cap) return;
+    const v = at ?? this.kn[it.hd.knob] ?? 0;
+    let now: (typeof it.marks)[number] | null = null;
+    for (const x of it.marks) { const on = x.i <= v; x.el.classList.toggle('past', on); if (on && (!now || x.i > now.i)) now = x; }
+    it.marks.forEach(x => x.el.classList.toggle('now', x === now));
+    const key = `${now?.i ?? -1}|${JSON.stringify(this.kn)}`;
+    if (key === it.capKey) return;
+    it.capKey = key;
+    it.cap.hidden = !now;
+    if (now) it.cap.innerHTML = `<p class="ct"><b>${esc(now.m.stop)}</b> — ${fillWords(now.m.title, this.lesson, this.kn)}</p>${now.m.text ? `<p class="cx">${fillWords(now.m.text, this.lesson, this.kn)}</p>` : ''}`;
+  }
+
+  /** A hotspot of the drafting skin: a mark that pulses until opened (then a checked pin) and the card it opens. */
+  private addInfo(id: string, pin: Pin) {
+    const seen = this.explored.has(id), label = pin.text ? `<span class="il">${esc(pin.text)}</span>` : '';
+    const mark = h('button', { class: `info-mark${seen ? ' seen' : ''}${pin.quiet ? ' quiet' : ''}`, type: 'button', 'aria-label': pin.text || pin.info!.title, 'aria-expanded': 'false' }, `<i class="pulse"></i><i class="pulse p2"></i><b>${seen ? CHECK : '+'}</b>${label}`);
+    const card = h('div', { class: 'info-card', role: 'dialog', 'aria-label': pin.info!.title });
+    const line = document.createElementNS(NS, 'path'); line.setAttribute('class', 'lead info');
+    const it: Atlas['infos'][number] = { id, pin, mark, card, line, open: false, hover: false };
+    mark.onclick = e => { e.stopPropagation(); this.toggleInfo(it); };
+    const hot = (on: boolean) => { it.hover = on; this.holdInfo(); };
+    mark.addEventListener('pointerenter', () => hot(true)); mark.addEventListener('pointerleave', () => hot(false));
+    mark.addEventListener('focus', () => hot(true)); mark.addEventListener('blur', () => hot(false));
+    card.addEventListener('pointerdown', e => e.stopPropagation());
+    mark.style.display = 'none'; card.style.display = 'none'; line.setAttribute('visibility', 'hidden');
+    this.layer.append(mark, card); this.leads.append(line);
+    this.infos.push(it);
+  }
+  /** The channel a hotspot shows its thing by: the hovered one's, else the open one's. */
+  private holdInfo() {
+    const it = this.infos.find(x => x.hover && x.pin.hl) ?? this.infos.find(x => x.open && x.pin.hl);
+    this.on.hover(it ? [it.pin.hl![0].split('.')[0], it.pin.hl![0].split('.')[1], it.pin.hl![1]] : null);
+  }
+  private fillInfo(it: Atlas['infos'][number]) {
+    const f = it.pin.info!, L = this.lesson, kn = this.kn;
+    it.card.innerHTML = `<button type="button" class="x" aria-label="Close">×</button>${f.kicker ? `<p class="ik">${fillWords(f.kicker, L, kn)}</p>` : ''}<h4>${fillWords(f.title, L, kn)}</h4>${f.art ? `<div class="art">${f.art}</div>` : ''}${f.body ? `<p class="ib">${fillWords(f.body, L, kn)}</p>` : ''}${f.rows?.length ? `<dl class="ir">${f.rows.map(([a, b]) => `<div><dt>${fillWords(a, L, kn)}</dt><dd>${fillWords(b, L, kn)}</dd></div>`).join('')}</dl>` : ''}${f.stamp ? `<p class="stamp"><span>✓</span>${fillWords(f.stamp, L, kn)}</p>` : ''}`;
+    it.card.querySelector<HTMLButtonElement>('.x')!.onclick = e => { e.stopPropagation(); this.toggleInfo(it, false); };
+    if (f.actions?.length) {
+      const row = h('div', { class: 'ia' });
+      for (const a of f.actions) {
+        const b = h('button', { type: 'button' }, esc(a.label));
+        b.onclick = e => {
+          e.stopPropagation();
+          for (const [k, v] of Object.entries(a.set ?? {})) { const i = this.lesson.knobs[k]?.stops.indexOf(v) ?? -1; if (i >= 0) this.on.knob?.(k, i); }
+          if (a.go) this.on.open(a.go);
+          else { b.classList.add('done'); b.innerHTML = `${CHECK} Loaded`; this.on.cta('load-config', { pin: it.id, set: a.set }); }
+        };
+        row.append(b);
+      }
+      it.card.append(row);
+    }
+  }
+  private toggleInfo(it: Atlas['infos'][number], open = !it.open) {
+    for (const o of this.infos) {
+      const on = o === it ? open : false;
+      if (on && !o.open) this.fillInfo(o);
+      o.open = on; o.card.classList.toggle('open', on); o.mark.classList.toggle('open', on); o.mark.setAttribute('aria-expanded', String(on));
+    }
+    if (open && !this.explored.has(it.id)) {
+      this.explored.add(it.id); it.mark.classList.add('seen'); it.mark.querySelector('b')!.innerHTML = CHECK;
+      try { sessionStorage.setItem(`lesson-player:explored:${this.lesson.id}`, JSON.stringify([...this.explored])); } catch { /* storage off */ }
+    }
+    if (open) this.on.cta('hotspot', { pin: it.id });
+    this.holdInfo();
+  }
+  private closeInfos() { for (const o of this.infos) if (o.open) this.toggleInfo(o, false); }
+  /** A hotspot opened by its pin's id (the guided tour's). */
+  openInfo(id: string) { const it = this.infos.find(s => s.id === id); if (it) this.toggleInfo(it, true); }
+
   /** A handle: the knob as a dimension line on the picture, dragged along it, its stops clicked, its arrows keyed. */
   private addHandle(hd: Handle) {
     const k = this.lesson.knobs[hd.knob];
@@ -522,9 +660,18 @@ export class Atlas {
       return l;
     });
     const path = document.createElementNS(NS, 'path'); path.setAttribute('class', 'hd-track');
-    el.append(hit, ...labels, ...(title ? [title] : []), knob);
+    // milestones: a mark at each one's stop (pressed, the knob jumps there), the last one passed told over the line
+    const marks = (hd.marks ?? []).map(m => {
+      const i = k.stops.indexOf(m.stop), b = h('button', { class: 'hd-m', type: 'button', 'aria-label': `${m.stop}: ${m.title}` }, `<i></i><span><b>${esc(m.stop)}</b>${esc(m.label ?? m.title)}</span>`);
+      b.onclick = e => { e.stopPropagation(); if (i >= 0) this.on.knob?.(hd.knob, i); };
+      b.addEventListener('pointerdown', e => e.stopPropagation());
+      return { m, i, el: b };
+    }).filter(x => x.i >= 0);
+    const cap = marks.length ? h('div', { class: 'hd-cap', role: 'status', 'aria-live': 'polite' }) : null;
+    el.append(hit, ...labels, ...(title ? [title] : []), ...marks.map(x => x.el), ...(cap ? [cap] : []), knob);
     this.layer.append(el); this.leads.append(path);
-    const it: Atlas['handles'][number] = { hd, el, knob, hit, labels, title, path };
+    const it: Atlas['handles'][number] = { hd, el, knob, hit, labels, title, path, marks, cap };
+    this.fillMarks(it);
     // the press, as a stop: the nearest along the line to where the pointer is
     const stopAt = (e: PointerEvent) => {
       if (!it.a || !it.b) return null;
@@ -574,6 +721,8 @@ export class Atlas {
     const boxes = [...new Set(panels)].map(e => e.matches('.drawer, .quote-form') ? (narrow ? [-1e4, e.offsetTop - 8, 1e4, 1e4] : [e.offsetLeft - 8, -1e4, 1e4, 1e4]) : [e.offsetLeft - 8, e.offsetTop - 8, e.offsetLeft + e.offsetWidth + 8, e.offsetTop + e.offsetHeight + 8]);
     const under = (p: [number, number]) => boxes.some(([l, t, r, b]) => p[0] > l && p[0] < r && p[1] > t && p[1] < b);
     const right = this.drawer?.isConnected && !narrow ? this.drawer.offsetLeft - 10 : w - 8;
+    // (the tour's pill keeps left of a drawer on the right)
+    if (this.tourEl) this.tourEl.style.right = this.drawer?.isConnected && !narrow ? `${w - this.drawer.offsetLeft + 12}px` : '';
     // (a callout's label stays below the panels at the top left: the chips' card)
     // (a chips' card at the top keeps the labels under it; one at the foot, as the drafting skin's, does not)
     const chips = this.view.querySelector<HTMLElement>('.chipcard'), top = chips?.isConnected && chips.offsetTop < hh / 2 ? chips.offsetTop + chips.offsetHeight + 10 : 70;
@@ -606,7 +755,8 @@ export class Atlas {
     for (const st of this.stations) {
       const p = flying ? null : anchor(st.pin.on, st.pin.anchor), shown = inside(p);
       st.el.style.display = shown ? '' : 'none';
-      if (st.pin.edge === 'right') { st.el.style.display = flying ? 'none' : ''; st.el.style.left = `${w - 40 - st.el.offsetWidth / 2}px`; st.el.style.top = `${hh * .5}px`; continue; }
+      // (the next stage at the right edge's middle; under a drawer when one stands there)
+      if (st.pin.edge === 'right') { const dr = this.drawer?.isConnected && !narrow ? this.drawer : null; st.el.style.display = flying ? 'none' : ''; st.el.style.left = `${w - 40 - st.el.offsetWidth / 2}px`; st.el.style.top = `${dr ? dr.offsetTop + dr.offsetHeight + 34 : hh * .5}px`; continue; }
       if (shown) { const [ox, oy] = st.pin.offset ?? [0, 0]; st.el.style.left = `${p![0] + ox}px`; st.el.style.top = `${p![1] + oy}px`; }
     }
     for (const it of this.handles) {
@@ -625,12 +775,33 @@ export class Atlas {
       // the handle: where the part says the thing is now (on the line), else at the knob's stop
       const v = this.kn[it.hd.knob] ?? 0, now = it.hd.now && !it.dragging ? anchor(it.hd.on, it.hd.now) : null;
       let hx = P(v)[0], hy = P(v)[1];
-      if (now) { const t = Math.max(0, Math.min(1, ((now[0] - A![0]) * dx + (now[1] - A![1]) * dy) / (L * L))); hx = A![0] + dx * t; hy = A![1] + dy * t; }
+      if (now) { const t = Math.max(0, Math.min(1, ((now[0] - A![0]) * dx + (now[1] - A![1]) * dy) / (L * L))); hx = A![0] + dx * t; hy = A![1] + dy * t; this.fillMarks(it, Math.round(t * (n - 1) + 1e-6)); }
       it.knob.style.left = `${hx}px`; it.knob.style.top = `${hy}px`;
       it.knob.setAttribute('aria-valuenow', String(v)); it.knob.setAttribute('aria-valuetext', k.notes?.[v] ?? k.stops[v] ?? '');
       // the line's own hit strip, as long as it and turned along it
       Object.assign(it.hit.style, { left: `${A![0]}px`, top: `${A![1]}px`, width: `${L}px`, transform: `rotate(${Math.atan2(dy, dx)}rad)` });
-      if (it.title) { it.title.style.left = `${A![0] - ux * 22}px`; it.title.style.top = `${A![1] - uy * 22}px`; it.title.dataset.side = Math.abs(ux) > .5 ? (ux > 0 ? 'left' : 'right') : (uy > 0 ? 'above' : 'below'); }
+      if (it.title && it.hd.titleEnd) { it.title.style.left = `${B![0] + ux * 26}px`; it.title.style.top = `${B![1] + uy * 26}px`; it.title.dataset.side = Math.abs(ux) > .5 ? (ux > 0 ? 'right' : 'left') : (uy > 0 ? 'below' : 'above'); }
+      else if (it.title) { it.title.style.left = `${A![0] - ux * 22}px`; it.title.style.top = `${A![1] - uy * 22}px`; it.title.dataset.side = Math.abs(ux) > .5 ? (ux > 0 ? 'left' : 'right') : (uy > 0 ? 'above' : 'below'); }
+      // the milestones on the other side of the line from its stop names, the caption beyond them over the line's start
+      for (const x of it.marks) { const [mx, my] = P(x.i); x.el.style.left = `${mx - nx * 13}px`; x.el.style.top = `${my - ny * 13}px`; }
+      if (it.cap) { it.cap.style.left = `${A![0] - nx * 64}px`; it.cap.style.top = `${A![1] - ny * 64}px`; }
+    }
+    // the hotspots: the mark on its point; an open card beside it (right if there is room, else left), a leader to it
+    for (const it of this.infos) {
+      const p = flying ? null : anchor(it.pin.on, it.pin.anchor), shown = inside(p) && p[0] > 24 && p[0] < w - 24 && p[1] > 24 && p[1] < hh - 24;
+      it.mark.style.display = shown ? '' : 'none';
+      const open = shown && it.open;
+      it.card.style.display = open ? '' : 'none'; it.line.setAttribute('visibility', open ? 'visible' : 'hidden');
+      if (!shown) { if (it.open) { it.open = false; it.card.classList.remove('open'); it.mark.classList.remove('open'); this.holdInfo(); } continue; }
+      const [x, y] = p!, [ox, oy] = it.pin.offset ?? [0, 0], mx = x + ox, my = y + oy;
+      it.mark.style.left = `${mx}px`; it.mark.style.top = `${my}px`;
+      if (!open) continue;
+      const cw = it.card.offsetWidth || 300, ch = it.card.offsetHeight || 200, gap = 34;
+      const side = it.pin.info?.side, toRight = side === 'left' ? mx - gap - cw < 8 : side === 'right' ? mx + gap + cw <= right - 8 || mx - gap - cw < 8 : mx + gap + cw <= right - 8 || mx - gap - cw < 8;
+      const cx = toRight ? Math.min(right - 8 - cw, mx + gap) : mx - gap - cw, cy = Math.max(40, Math.min(hh - ch - 12, my - ch * .38));
+      it.card.style.left = `${cx}px`; it.card.style.top = `${cy}px`;
+      const ex = toRight ? cx : cx + cw, ey = Math.max(cy + 14, Math.min(cy + ch - 14, my));
+      it.line.setAttribute('d', `M${(mx + (toRight ? 14 : -14)).toFixed(1)} ${my.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}`);
     }
     const placed: [number, number, number, number][] = [];
     for (const c of this.callouts) {
@@ -695,14 +866,15 @@ export class Atlas {
     this.closeQuote();
     const desk = q.desks.find(d => d.match.some(m => Object.values(ctx).some(v => v.toLowerCase().includes(m.toLowerCase())))) ?? q.desks[q.desks.length - 1];
     const el = this.quoteEl = h('form', { class: 'quote-form', 'aria-label': kind === 'spec' ? 'Spec sheet' : q.title, novalidate: true });
-    const chips = Object.entries(ctx).filter(([k]) => k !== 'desk' && k !== 'origin' && k !== 'destination').map(([k, v]) => `<span>${esc(k[0].toUpperCase() + k.slice(1))}: ${esc(v)}</span>`).join('');
+    const est = kind === 'quote' && q.estimate ? this.estimate(q.estimate) : '';
+    const chips = est ? '' : Object.entries(ctx).filter(([k]) => k !== 'desk' && k !== 'origin' && k !== 'destination').map(([k, v]) => `<span>${esc(k[0].toUpperCase() + k.slice(1))}: ${esc(v)}</span>`).join('');
     const field = (name: string, label: string, type = 'text', value = '', req = true) => `<label>${esc(label)}<input name="${name}" type="${type}" value="${esc(value)}"${req ? ' required' : ''} autocomplete="${type === 'email' ? 'email' : name === 'name' ? 'name' : name === 'company' ? 'organization' : 'off'}"><span class="err"></span></label>`;
     const lab = (k: string, d: string) => q.labels?.[k] ?? d, sel = q.labels?.cargoKey ?? 'cargo';
     const cargo = q.cargo.map(c => `<option${c === ctx[sel] || (!!ctx[sel] && ctx[sel].includes(c)) ? ' selected' : ''}>${esc(c)}</option>`).join('');
     const vols = (q.volumes ?? ['1–5 / week', '6–20 / week', '21–50 / week', '50+ / week']).map(v => `<option>${esc(v)}</option>`).join('');
     el.innerHTML = kind === 'spec'
       ? `<button type="button" class="x" aria-label="Close">×</button><h3>Download the spec sheet</h3><p class="intro">${esc(ctx.hub ?? 'The facility')}'s spec sheet (PDF): floor plan, dock schedule, certifications.</p>${chips ? `<div class="ctx">${chips}</div>` : ''}${field('name', 'Name')}${field('email', 'Work email', 'email')}${field('company', 'Company')}<button class="send" type="submit">Email me the spec sheet</button><p class="fine">The PDF arrives in a minute. No newsletters.</p>`
-      : `<button type="button" class="x" aria-label="Close">×</button><h3>${esc(q.title)}</h3><p class="intro">${esc(q.intro ?? '')} It goes straight to our <b>${esc(desk.name)}</b>.</p>${chips ? `<div class="ctx">${chips}</div>` : ''}<div class="two">${field('name', 'Name')}${lab('company', 'Company') ? field('company', lab('company', 'Company')) : ''}</div>${field('email', lab('email', 'Work email'), 'email')}<div class="two">${lab('origin', 'Origin') ? field('origin', lab('origin', 'Origin'), 'text', ctx.origin ?? ctx.hub ?? '') : ''}${lab('destination', 'Destination') ? field('destination', lab('destination', 'Destination'), 'text', ctx.destination ?? '') : ''}</div><div class="two wide1"><label>${esc(lab('cargo', 'Cargo'))}<select name="cargo">${cargo}</select></label><label>${esc(lab('volume', 'Volume'))}<select name="volume">${vols}</select></label></div><label>Notes<textarea name="notes"></textarea></label><button class="send" type="submit">${esc(lab('send', 'Send to the') + ' ' + desk.name)}</button><p class="fine">No obligation, no newsletters.</p>`;
+      : `<button type="button" class="x" aria-label="Close">×</button><h3>${esc(q.title)}</h3><p class="intro">${esc(q.intro ?? '')} It goes straight to our <b>${esc(desk.name)}</b>.</p>${est}${chips ? `<div class="ctx">${chips}</div>` : ''}<div class="two">${field('name', 'Name')}${lab('company', 'Company') ? field('company', lab('company', 'Company')) : ''}</div>${field('email', lab('email', 'Work email'), 'email')}<div class="two">${lab('origin', 'Origin') ? field('origin', lab('origin', 'Origin'), 'text', ctx.origin ?? ctx.hub ?? '') : ''}${lab('destination', 'Destination') ? field('destination', lab('destination', 'Destination'), 'text', ctx.destination ?? '') : ''}</div><div class="two wide1"><label>${esc(lab('cargo', 'Cargo'))}<select name="cargo">${cargo}</select></label><label>${esc(lab('volume', 'Volume'))}<select name="volume">${vols}</select></label></div><label>Notes<textarea name="notes"></textarea></label><button class="send" type="submit">${esc(lab('send', 'Send to the') + ' ' + desk.name)}</button><p class="fine">No obligation, no newsletters.</p>`;
     el.querySelector<HTMLButtonElement>('.x')!.onclick = () => this.closeQuote();
     el.addEventListener('pointerdown', e => e.stopPropagation());
     el.addEventListener('submit', e => {
@@ -723,6 +895,19 @@ export class Atlas {
     requestAnimationFrame(() => el.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true }));
   }
 
+  /** The estimate from the knobs now: each row's words and cost ("Included" at none), the total as a range. */
+  private estimate(e: NonNullable<NonNullable<Lesson['quote']>['estimate']>): string {
+    const L = this.lesson, kn = this.kn;
+    let sum = 0;
+    const rows = e.rows.map(r => {
+      const v = r.cost ? tableAt(r.cost.values, r.cost.knobs, kn) : 0; sum += v;
+      const val = v > 0 ? `${r.plus ? '+' : r.est ? 'Est. ' : ''}${money(v)}` : 'Included';
+      return `<div class="er"><dt>${esc(r.label)}</dt><dd><span>${fillWords(r.text, L, kn)}</span><b${v > 0 ? '' : ' class="inc"'}>${val}</b></dd></div>`;
+    }).join('');
+    const round = (v: number) => Math.round(v / 1000) * 1000, [a, b] = e.total.spread;
+    return `<div class="estimate" aria-label="${esc(e.title ?? 'Your configuration')}"><p class="et">${esc(e.title ?? 'Your configuration')}</p><dl>${rows}</dl><div class="etot"><span>${esc(e.total.label)}</span><b>${money(round(sum * a))} – ${money(round(sum * b))}</b>${e.total.note ? `<small>${esc(e.total.note)}</small>` : ''}</div></div>`;
+  }
+
   /** The first load's screen: how much has landed (0 → 1), gone for good at null. */
   loading(k: number | null) {
     if (k === null) { this.loader.classList.add('done'); return; }
@@ -735,7 +920,7 @@ export class Atlas {
   }
 
   /** Escape: the quote form closes first; false when there was nothing to close. */
-  escape(): boolean { if (this.quoteEl) { this.closeQuote(); return true; } return false; }
+  escape(): boolean { if (this.quoteEl) { this.closeQuote(); return true; } if (this.infos.some(it => it.open)) { this.closeInfos(); return true; } return false; }
 
   dispose() { this.clearMarks(); this.closeQuote(); this.tourShow(null); }
 }

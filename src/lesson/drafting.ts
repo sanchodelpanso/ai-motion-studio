@@ -23,9 +23,19 @@ export const DRAFTING_CSS = `
 
 /* ---- the title block: the sheet's own, in its bottom right corner ---- */
 .stage.atlas.drafting .head { left: auto; right: 28px; top: auto; bottom: 28px; width: 404px; height: auto; padding: 0; gap: 0; display: grid; grid-template-columns: 1fr auto;
-  grid-template-areas: "mark tag" "nav nav" "acts acts"; align-items: stretch; border-radius: 0; border: 1px solid var(--hair); background: rgba(249, 247, 241, .96);
+  grid-template-areas: "mark tag" "nav nav" "acts acts" "foot foot"; align-items: stretch; border-radius: 0; border: 1px solid var(--hair); background: rgba(249, 247, 241, .96);
   -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 3px 3px 0 rgba(47, 43, 39, .07); }
-.stage.atlas.drafting .head > :not(.wordmark):not(.tagline):not(.nav):not(.top-actions):not(.title) { display: none !important; }
+.stage.atlas.drafting .head > :not(.wordmark):not(.tagline):not(.nav):not(.top-actions):not(.title):not(.tb-foot) { display: none !important; }
+/* the title block's foot: the drawing's stamp (press it: the blueprint) and the sound switch */
+.stage.atlas.drafting .tb-foot { grid-area: foot; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--hair); }
+.stage.atlas.drafting .tb-foot button { height: 30px; padding: 0 14px; border: 0; border-radius: 0; background: none; text-align: left; font: 500 9px/1 var(--font); letter-spacing: .18em; text-transform: uppercase; color: #6B645A; cursor: pointer; transition: background 150ms, color 150ms; }
+.stage.atlas.drafting .tb-foot button + button { border-left: 1px solid var(--hair); }
+.stage.atlas.drafting .tb-foot button:hover { background: rgba(47, 43, 39, .05); color: var(--rule); }
+.stage.atlas.drafting .tb-stamp { position: relative; }
+.stage.atlas.drafting .tb-stamp::before { content: ''; position: absolute; left: 8px; right: 8px; top: 6px; bottom: 6px; border: 1px dashed rgba(47, 43, 39, .3); pointer-events: none; }
+.stage.atlas.drafting .tb-stamp[aria-pressed="true"] { color: var(--terra); }
+.stage.atlas.drafting .tb-sound b { font-weight: 700; color: var(--rule); }
+.stage.atlas.drafting .tb-sound[aria-pressed="true"] b { color: var(--terra); }
 .stage.atlas.drafting .wordmark { grid-area: mark; align-self: center; padding: 11px 14px 10px; font: 600 11px/1 var(--font); letter-spacing: .24em; color: var(--rule); }
 .stage.atlas.drafting .wordmark span { font-weight: 600; }
 .stage.atlas.drafting .tagline { grid-area: tag; align-self: center; margin: 0; padding: 11px 14px 10px; font: 400 10px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--pencil); }
@@ -107,7 +117,7 @@ export const DRAFTING_CSS = `
 
 /* the compact stations (the next stage, a detail): no box, the circle and the name on the paper; a detail's circle
    lettered, as a drawing's detail marker */
-.stage.atlas.drafting .station:not(:has(.st)) { padding: 3px 8px 3px 3px; border-color: transparent; background: rgba(244, 241, 232, .55); box-shadow: none; column-gap: 9px; }
+.stage.atlas.drafting .station:not(:has(.st)) { padding: 3px 8px 3px 3px; border-color: transparent; background: rgba(244, 241, 232, .92); box-shadow: none; column-gap: 9px; }
 .stage.atlas.drafting .station:not(:has(.st)):hover { background: rgba(249, 247, 241, .92); border-color: var(--hair); }
 .stage.atlas.drafting .station:not(:has(.st)) b { width: 30px; height: 30px; font-size: 12.5px; }
 .stage.atlas.drafting .station.detail b { font: 600 13px/1 var(--font); border-width: 1.5px; background: rgba(249, 247, 241, .9); }
@@ -145,6 +155,118 @@ export const DRAFTING_CSS = `
 .stage.atlas.drafting .callout-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--paper); box-shadow: 0 0 0 1.2px var(--terra); }
 .stage.atlas.drafting .atlas-layer .lead, .stage.atlas.drafting .atlas-layer .lead.amber { stroke: var(--terra); stroke-width: 1; stroke-dasharray: 2 3; }
 .stage.atlas.drafting .atlas-layer .lead.hot { stroke-width: 1.4; stroke-dasharray: none; }
+
+/* ---- hotspots: a ring with a +, two rings pulsing out of it until it is opened, then a solid checked pin ---- */
+.stage.atlas.drafting .info-mark { position: absolute; z-index: 4; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; pointer-events: auto; }
+.stage.atlas.drafting .info-mark b { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(249, 247, 241, .96); box-shadow: inset 0 0 0 1.5px var(--terra), 0 2px 6px rgba(47, 43, 39, .14); font: 400 16px/1 var(--font); color: var(--terra); transition: background 160ms, color 160ms, transform 160ms; }
+.stage.atlas.drafting .info-mark b svg { width: 13px; height: 13px; }
+.stage.atlas.drafting .info-mark .pulse { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--terra); opacity: 0; animation: fh-pulse 2.5s cubic-bezier(.2, .6, .3, 1) infinite; pointer-events: none; }
+.stage.atlas.drafting .info-mark .pulse.p2 { animation-delay: 1.25s; }
+@keyframes fh-pulse { 0% { transform: scale(1); opacity: .75; } 70% { opacity: 0; } 100% { transform: scale(2.5); opacity: 0; } }
+.stage.atlas.drafting .info-mark.seen .pulse { display: none; }
+.stage.atlas.drafting .info-mark.seen b { background: var(--terra); color: #FBF8F3; box-shadow: 0 0 0 3px rgba(249, 247, 241, .9), 0 2px 6px rgba(47, 43, 39, .18); }
+.stage.atlas.drafting .info-mark:hover b, .stage.atlas.drafting .info-mark.open b { transform: scale(1.12); }
+.stage.atlas.drafting .info-mark:not(.seen):hover b { background: var(--terra); color: #FBF8F3; }
+.stage.atlas.drafting .info-mark:focus-visible { outline: 2px solid var(--terra); outline-offset: 4px; }
+.stage.atlas.drafting .info-mark .il { position: absolute; left: 32px; top: 50%; transform: translateY(-50%); padding: 2px 5px; background: rgba(244, 241, 232, .82); font: 600 9.5px/12px var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--terra); white-space: nowrap; pointer-events: none; }
+.stage.atlas.drafting .info-mark.quiet .il { opacity: 0; transition: opacity 150ms; }
+.stage.atlas.drafting .info-mark.quiet:hover .il, .stage.atlas.drafting .info-mark.quiet:focus-visible .il, .stage.atlas.drafting .info-mark.quiet.open .il { opacity: 1; }
+/* the evening (Lesson.drafting.night): the caption over the darkened paper in light words */
+.stage.atlas.drafting.night .view .card { text-shadow: 0 0 6px rgba(70, 82, 102, .9), 0 0 14px rgba(70, 82, 102, .8); }
+.stage.atlas.drafting.night .view .card p { color: #F4F6F9; }
+.stage.atlas.drafting.night .view .card p b, .stage.atlas.drafting.night .view .card p strong { color: #FFFFFF; }
+.stage.atlas.drafting.night .view .card h3 { color: #F2B49C; }
+.stage.atlas.drafting .atlas-layer .lead.info { stroke: var(--terra); stroke-width: 1; stroke-dasharray: 2 3; }
+.stage.atlas.drafting .info-card { position: absolute; z-index: 6; width: 300px; box-sizing: border-box; padding: 14px 16px 15px; background: rgba(249, 247, 241, .98); box-shadow: 0 0 0 1px var(--hair), 4px 4px 0 rgba(47, 43, 39, .07); color: var(--rule); pointer-events: auto; opacity: 0; transform: translateY(4px); transition: opacity 180ms, transform 180ms; }
+.stage.atlas.drafting .info-card.open { opacity: 1; transform: none; }
+.stage.atlas.drafting .info-card .x { position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; padding: 0; border: 0; background: none; font: 300 18px/1 var(--font); color: #6B645A; cursor: pointer; }
+.stage.atlas.drafting .info-card .x:hover { color: var(--rule); }
+.stage.atlas.drafting .info-card .ik, .stage.atlas.drafting .inspector .ik { margin: 0 0 6px; font: 600 9.5px/12px var(--font); letter-spacing: .2em; text-transform: uppercase; color: var(--terra); }
+.stage.atlas.drafting .info-card h4 { margin: 0 22px 8px 0; font: 400 18px/23px var(--font); letter-spacing: -.005em; color: var(--rule); }
+.stage.atlas.drafting .info-card .ib { margin: 0; font: 400 13px/19px var(--font); color: #4A453F; }
+.stage.atlas.drafting .info-card .art { margin: 2px 0 10px; height: 118px; border: 1px solid rgba(47, 43, 39, .22); background: #FBFAF6; overflow: hidden; }
+.stage.atlas.drafting .info-card .art svg { display: block; width: 100%; height: 100%; }
+.stage.atlas.drafting .info-card .ir, .stage.atlas.drafting .inspector .rows { margin: 10px 0 0; display: grid; gap: 0; border-top: 1px solid rgba(47, 43, 39, .18); }
+.stage.atlas.drafting .info-card .ir div, .stage.atlas.drafting .inspector .rows div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(47, 43, 39, .12); }
+.stage.atlas.drafting .info-card .ir dt, .stage.atlas.drafting .inspector .rows dt { font: 600 9px/16px var(--font); letter-spacing: .16em; text-transform: uppercase; color: #6B645A; }
+.stage.atlas.drafting .info-card .ir dd, .stage.atlas.drafting .inspector .rows dd { margin: 0; font: 500 12.5px/16px var(--font); color: var(--rule); text-align: right; font-variant-numeric: tabular-nums; }
+.stage.atlas.drafting .info-card .stamp, .stage.atlas.drafting .inspector .stamp { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 5px 10px 5px 6px; border: 1.5px solid var(--terra); transform: rotate(-1.5deg); font: 700 10px/12px var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--terra); }
+.stage.atlas.drafting .info-card .stamp span, .stage.atlas.drafting .inspector .stamp span { padding: 2px 5px; background: var(--terra); color: #FBF8F3; letter-spacing: .1em; }
+.stage.atlas.drafting .info-card .ia { margin-top: 12px; display: flex; gap: 8px; }
+.stage.atlas.drafting .info-card .ia button { flex: 1; height: 32px; padding: 0 12px; border: 1px solid var(--terra); border-radius: 0; background: none; font: 600 10px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--terra); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background 150ms, color 150ms; }
+.stage.atlas.drafting .info-card .ia button:hover, .stage.atlas.drafting .info-card .ia button.done { background: var(--terra); color: #FBF8F3; }
+.stage.atlas.drafting .info-card .ia button svg { width: 12px; height: 12px; }
+
+/* ---- the inspector: a drawer of specs on the right, above the title block ---- */
+.stage.atlas.drafting .drawer.inspector { right: 30px; top: 30px; width: 344px; max-height: calc(100% - 236px); box-sizing: border-box; padding: 18px 20px 16px; gap: 0; overflow-y: auto; box-shadow: 0 0 0 1px var(--hair), 4px 4px 0 rgba(47, 43, 39, .07); }
+.stage.atlas.drafting .inspector h3 { margin: 0 0 10px; font: 300 24px/29px var(--font); letter-spacing: -.01em; color: var(--rule); }
+.stage.atlas.drafting .inspector .ib { margin: 0; font: 400 13.5px/20px var(--font); color: #4A453F; }
+.stage.atlas.drafting .inspector .ib b { font-weight: 600; color: var(--rule); }
+.stage.atlas.drafting .inspector .stamp { align-self: flex-start; margin-top: 14px; }
+.stage.atlas.drafting .inspector .saved { margin-top: 16px; display: grid; gap: 7px; }
+.stage.atlas.drafting .inspector .sl { margin: 0; font: 600 9px/12px var(--font); letter-spacing: .18em; text-transform: uppercase; color: #6B645A; }
+.stage.atlas.drafting .inspector .bar { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; }
+.stage.atlas.drafting .inspector .bar span { grid-column: 1 / -1; display: block; height: 6px; background: var(--terra); }
+.stage.atlas.drafting .inspector .bar.theirs span { background: repeating-linear-gradient(135deg, rgba(47, 43, 39, .5) 0 1px, transparent 1px 5px); box-shadow: inset 0 0 0 1px rgba(47, 43, 39, .4); }
+.stage.atlas.drafting .inspector .bar b { order: 2; font: 500 13px/16px var(--font); color: var(--rule); font-variant-numeric: tabular-nums; }
+.stage.atlas.drafting .inspector .bar.ours b { color: var(--terra); }
+.stage.atlas.drafting .inspector .bar em { order: 1; font: 400 11.5px/16px var(--font); font-style: normal; color: #6B645A; }
+.stage.atlas.drafting .inspector .rows { margin-top: 14px; }
+.stage.atlas.drafting .inspector .inav { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stage.atlas.drafting .inspector .inav button { height: 32px; padding: 0 10px; border: 1px solid var(--hair); border-radius: 0; background: none; font: 600 9.5px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--rule); cursor: pointer; text-align: left; }
+.stage.atlas.drafting .inspector .inav .next { text-align: right; color: var(--terra); }
+.stage.atlas.drafting .inspector .inav button:hover { background: rgba(47, 43, 39, .05); }
+
+/* ---- milestones on a handle's line: a diamond and its time, the last one passed told over the line ---- */
+.stage.atlas.drafting .hd-m { position: absolute; width: 0; height: 0; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; }
+.stage.atlas.drafting .hd-m i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; box-sizing: border-box; transform: rotate(45deg); border: 1.5px solid var(--terra); background: rgba(249, 247, 241, .96); transition: background 150ms; }
+.stage.atlas.drafting .hd-m.past i { background: var(--terra); }
+.stage.atlas.drafting .hd-m.now i { box-shadow: 0 0 0 3px rgba(155, 74, 51, .22); }
+.stage.atlas.drafting .hd-m span { position: absolute; left: 0; bottom: 10px; transform: translateX(-50%); padding: 1px 4px; background: rgba(244, 241, 232, .82); font: 600 8.5px/11px var(--font); letter-spacing: .14em; text-transform: uppercase; color: #6B645A; white-space: nowrap; text-align: center; }
+.stage.atlas.drafting .hd-m span b { display: block; font-weight: 700; color: var(--rule); letter-spacing: .1em; }
+.stage.atlas.drafting .hd-m.now span, .stage.atlas.drafting .hd-m.now span b, .stage.atlas.drafting .hd-m:hover span b { color: var(--terra); }
+.stage.atlas.drafting .hd-m::after { content: ''; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; }
+.stage.atlas.drafting .hd-cap { position: absolute; transform: translate(0, -100%); width: 560px; padding: 0 0 4px; pointer-events: none; text-shadow: 0 0 5px var(--paper), 0 0 10px var(--paper); }
+.stage.atlas.drafting .hd-cap[hidden] { display: none; }
+.stage.atlas.drafting .hd-cap .ct { margin: 0 0 3px; font: 600 12px/16px var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--terra); }
+.stage.atlas.drafting .hd-cap .ct b { font-weight: 700; color: var(--terra); }
+.stage.atlas.drafting .hd-cap .cx { margin: 0; max-width: 520px; font: 400 13px/19px var(--font); color: #4A453F; }
+
+/* ---- the estimate over the quote form: the configuration as a schedule, the total as a range ---- */
+.stage.atlas.drafting .quote-form { width: 392px; max-height: calc(100% - 236px); overflow-y: auto; }
+.stage.atlas.drafting .quote-form .two > :only-child { grid-column: 1 / -1; }
+.stage.atlas.drafting .estimate { border: 1px solid rgba(47, 43, 39, .3); background: rgba(255, 255, 255, .35); }
+.stage.atlas.drafting .estimate .et { margin: 0; padding: 8px 12px 7px; border-bottom: 1px solid rgba(47, 43, 39, .22); font: 600 9.5px/12px var(--font); letter-spacing: .2em; text-transform: uppercase; color: var(--terra); }
+.stage.atlas.drafting .estimate dl { margin: 0; }
+.stage.atlas.drafting .estimate .er { display: grid; grid-template-columns: 96px 1fr; gap: 8px; padding: 7px 12px; border-bottom: 1px solid rgba(47, 43, 39, .12); }
+.stage.atlas.drafting .estimate dt { font: 600 8.5px/15px var(--font); letter-spacing: .14em; text-transform: uppercase; color: #6B645A; }
+.stage.atlas.drafting .estimate dd { margin: 0; display: flex; justify-content: space-between; gap: 8px; font: 400 12px/15px var(--font); color: #4A453F; }
+.stage.atlas.drafting .estimate dd b { flex: none; font: 600 12px/15px var(--font); color: var(--rule); font-variant-numeric: tabular-nums; }
+.stage.atlas.drafting .estimate dd b.inc { font-weight: 500; color: #5E6A50; }
+.stage.atlas.drafting .estimate .etot { display: grid; gap: 2px; padding: 9px 12px 10px; background: var(--terra-soft); }
+.stage.atlas.drafting .estimate .etot span { font: 600 9px/12px var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
+.stage.atlas.drafting .estimate .etot b { font: 300 22px/27px var(--font); letter-spacing: -.01em; color: var(--rule); font-variant-numeric: tabular-nums; }
+.stage.atlas.drafting .estimate .etot small { font: 400 11px/14px var(--font); color: #6B645A; }
+
+/* ---- the blueprint (the title block's stamp): the sheet in Prussian blue, its words and rules white ---- */
+.stage.atlas.drafting.blueprint { --paper: #1F4677; --paper2: #24507F; --rule: #F2F6FB; --terra: #FFFFFF; --terra-soft: rgba(255, 255, 255, .1); --hair: rgba(235, 243, 252, .6); --pencil: #B9CDE4; background: #1F4677; }
+.stage.atlas.drafting.blueprint .view { background: #1F4677; }
+.stage.atlas.drafting.blueprint .head, .stage.atlas.drafting.blueprint .counters, .stage.atlas.drafting.blueprint .chipcard, .stage.atlas.drafting.blueprint .drawer, .stage.atlas.drafting.blueprint .backchip, .stage.atlas.drafting.blueprint .switcher,
+.stage.atlas.drafting.blueprint .info-card, .stage.atlas.drafting.blueprint .tour-pill, .stage.atlas.drafting.blueprint .quote-form, .stage.atlas.drafting.blueprint .station { background: rgba(24, 58, 102, .94); color: #F2F6FB; box-shadow: 0 0 0 1px rgba(235, 243, 252, .55); }
+.stage.atlas.drafting.blueprint .station:not(:has(.st)) { background: rgba(31, 70, 119, .6); box-shadow: none; }
+.stage.atlas.drafting.blueprint .card p, .stage.atlas.drafting.blueprint .card p b, .stage.atlas.drafting.blueprint .card p strong, .stage.atlas.drafting.blueprint .info-card h4, .stage.atlas.drafting.blueprint .info-card .ib, .stage.atlas.drafting.blueprint .inspector h3, .stage.atlas.drafting.blueprint .inspector .ib, .stage.atlas.drafting.blueprint .hd-cap .cx,
+.stage.atlas.drafting.blueprint .chips button, .stage.atlas.drafting.blueprint .counters .num, .stage.atlas.drafting.blueprint .station .st, .stage.atlas.drafting.blueprint .nav button b, .stage.atlas.drafting.blueprint .tb-foot button, .stage.atlas.drafting.blueprint .quote-form .intro, .stage.atlas.drafting.blueprint .estimate dd { color: #F2F6FB; }
+.stage.atlas.drafting.blueprint .card, .stage.atlas.drafting.blueprint .hd-cap { text-shadow: 0 0 6px #1F4677, 0 0 12px #1F4677; }
+.stage.atlas.drafting.blueprint .hd-l, .stage.atlas.drafting.blueprint .hd-t, .stage.atlas.drafting.blueprint .callout, .stage.atlas.drafting.blueprint .info-mark .il, .stage.atlas.drafting.blueprint .hd-m span { background: rgba(31, 70, 119, .85); color: #F2F6FB; }
+.stage.atlas.drafting.blueprint .hd-k { background: #FFFFFF; box-shadow: 0 0 0 4px rgba(31, 70, 119, .96), 0 0 0 5px rgba(255, 255, 255, .6); }
+.stage.atlas.drafting.blueprint .hd-k::after { background: #1F4677; }
+.stage.atlas.drafting.blueprint .info-mark b, .stage.atlas.drafting.blueprint .hd-m i { background: #1F4677; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px #FFFFFF; border-color: #FFFFFF; }
+.stage.atlas.drafting.blueprint .info-mark.seen b, .stage.atlas.drafting.blueprint .hd-m.past i { background: #FFFFFF; color: #1F4677; }
+.stage.atlas.drafting.blueprint .station b { border-color: #FFFFFF; color: #FFFFFF; }
+.stage.atlas.drafting.blueprint .view::after, .stage.atlas.drafting.blueprint .view::before { filter: invert(1); }
+.stage.atlas.drafting.blueprint .estimate { background: rgba(255, 255, 255, .06); border-color: rgba(235, 243, 252, .4); }
+.stage.atlas.drafting.blueprint .quote-form input, .stage.atlas.drafting.blueprint .quote-form select, .stage.atlas.drafting.blueprint .quote-form textarea { background: rgba(255, 255, 255, .08); color: #F2F6FB; }
+.stage.atlas.drafting.blueprint .quote-form .send { background: #FFFFFF; color: #1F4677; }
 
 /* ---- no play bar: what changes is changed on the drawing ---- */
 .stage.atlas.drafting .dock { display: none !important; }

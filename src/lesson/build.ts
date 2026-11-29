@@ -38,6 +38,8 @@ export interface LessonFile {
   viewport?: [number, number];
   /** The card takes its page's shape (Lesson.fill). */
   fill?: boolean;
+  /** How long a flight between views may take, [least, most] s (Lesson.flight). */
+  flight?: [number, number];
   camera?: Lesson['camera'];
   deadline?: { label: string; at: string };
   editorial?: Lesson['editorial'];
@@ -218,7 +220,7 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     id: a.id, title: a.title, root: a.root,
     // the picture's frame: its place on the card (size.ts), the whole card for an immersive lesson
     stage: { module: a.module, frame: frameFor(file), scene: { seq, defs: stageDefs } },
-    ...(isViewport(file.viewport) && { viewport: file.viewport }), ...(file.fill && { fill: true }),
+    ...(isViewport(file.viewport) && { viewport: file.viewport }), ...(file.fill && { fill: true }), ...(Array.isArray(file.flight) && file.flight.length === 2 && file.flight.every(n => typeof n === 'number' && n > 0) && { flight: file.flight }),
     ...(file.assets && { assets: file.assets }),
     knobs, pins, ...(file.moves && { moves: file.moves }), ...(file.audio && { audio: file.audio }), ...(file.theme && { theme: file.theme }),
     ...(file.mode && { mode: file.mode }), ...(file.home && { home: file.home }), ...(file.brand && { brand: file.brand }), ...(file.nav && { nav: file.nav }), ...(file.actions && { actions: file.actions }), ...(file.sound && { sound: file.sound }), ...(file.ambient && { ambient: file.ambient }), ...(file.counters && { counters: file.counters }), ...(file.tracks && { tracks: file.tracks }), ...(file.tour && { tour: file.tour }), ...(file.quote && { quote: file.quote }),

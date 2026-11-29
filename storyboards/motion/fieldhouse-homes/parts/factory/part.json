@@ -1,11 +1,15 @@
 {
  "$name": "factory",
- "about": "02 Build: the factory line with its five stations, the gantry, the two-track chart, a module whose end wall comes apart.",
+ "about": "02 Build: the factory line with its five stations (the client's modules on it, its cladding at 04), the X-ray (finished, framing, services and insulation), the yard of wrapped loads, a sample wall that comes apart.",
  "size": [6600,4800],
  "params": {},
  "channels": {
-  "week": {"kind":"progress","default":0,"about":"The week, the order to the keys"},
-  "layers": {"kind":"progress","default":0,"about":"The close-up wall: whole → apart"},
+  "preset": {"kind":"progress","default":0.6666666666666666,"about":"The home"},
+  "clad": {"kind":"progress","default":0,"about":"The cladding"},
+  "roof": {"kind":"progress","default":0,"about":"The roof"},
+  "xray": {"kind":"progress","default":0,"about":"The X-ray: finished, framing, services and insulation"},
+  "bay": {"kind":"progress","default":0,"about":"A station looked at (0 the whole line, k/5 station k)"},
+  "layers": {"kind":"progress","default":0,"about":"The sample wall: whole → apart"},
   "hl": {"kind":"progress","default":0,"about":"A hovered label's piece"},
   "clock": {"kind":"progress","default":0,"about":"Ambient time"}
  },

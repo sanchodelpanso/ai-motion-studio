@@ -3,7 +3,9 @@
 // opening view is the whole sheet, each stage a flight into its drawing, two close-ups (a wall pulled apart, a joint).
 // The stages are told on the drawing: numbered stations open them, a title block holds the sheet index, knobs are
 // handles drawn as dimension lines (no play bar). Each part's file is LAYOUT + kit.js + the part's own code.
-// Rerun to lay the board out again from this folder (the board is this script's):
+// SUPERSEDED (2026-11-29): the board's parts are edited on the board since the review passes, and the interactive
+// blueprint (lesson-v2.ts) wrote its lesson.json and take. Do not rerun this: it would lay the board out again from the
+// old tables (the route map, the wind, the old homes). The shared kit goes into the parts with sync-kit.ts.
 //   node --import tsx showcases/homes/board/make-board.ts
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';

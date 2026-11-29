@@ -6,12 +6,13 @@ z up), each an object named for the page to place: its origin on the floor at th
     textures dropped for the look's flat matte colours (each material slot takes the palette colour nearest its
     texture's average, or the one named here);
   - modelled here: the bed with soft bedding, the kitchen run, island, fridge, bath, wardrobe, desk, stair; the tower
-    crane; the cab-over tractor and its low-bed trailer.
+    crane; the cab-over tractor and its low-bed trailer; the all-terrain mobile crane in its moving parts (carrier,
+    outriggers, turret, four boom sections, the luffing ram, the hook block), the escort pickup, the tracked crawler.
 
 Materials are named for the look (the page reads the name and gives its own matte material): linen, sand, white,
 birch, oak, charcoal, steel, concrete, sage, foliage, glass, terra, lamp, rubber.
 
-  /Applications/Blender.app/Contents/MacOS/Blender -b -P showcases/homes/blender/kit.py
+  /Applications/Blender.app/Contents/MacOS/Blender -b -P showcases/homes/blender/kit.py [-- --machines out.png]
 """
 import json
 import math
@@ -658,6 +659,209 @@ def truck_preview(path):
     for o in PIECES: o.hide_render = False
 
 
+# ---------------------------------------------------------------- the mobile crane, the escort pickup, the crawler
+# (added 2026-11-29 for the crane day of 04 Set and the site access simulator of 03 Move)
+
+def mobile_crane():
+    """An all-terrain mobile crane in the parts the page moves (metres, front toward +x, origin on the ground):
+    mc_carrier (five axles, the driver's cab front left, outrigger boxes front and rear, deck to 2.0 m); mc_out (one
+    outrigger: its beam along +y from the box, the jack and pad at its end; the page sets four and runs them out);
+    mc_turret (about the slew axis on the deck: ring, frame, counterweight at the back, the operator's cab, the boom's
+    pivot at MC['pivot']); mc_boom0…3 (the telescopic boom's sections along +x from their own root, each sliding out of
+    the one below; the last with the head sheaves at its tip); mc_ram, mc_rod (the luffing cylinder's barrel and rod
+    along +x); mc_hook (the hook block)."""
+    o = []
+    L0, L1 = -7.2, 7.4
+    for y in (-0.5, 0.5):
+        o.append(box((L1 - L0 - 0.4, 0.22, 0.55), ((L0 + L1) / 2, y, 0.95), "chassis", 0.01))         # the rails
+    o.append(box((L1 - L0, 2.7, 0.5), ((L0 + L1) / 2, 0, 1.5), "cab", 0.05))                            # the deck boxes
+    for x in MC["axles"]:
+        for sy in (-1, 1):
+            o.append(cyl(0.62, 0.5, (x, sy * 1.0, 0.62), "rubber", axis="y", seg=28))
+            o.append(cyl(0.36, 0.52, (x, sy * 1.0, 0.62), "rim", axis="y", seg=20))
+            o.append(cyl(0.12, 0.56, (x, sy * 1.0, 0.62), "chassis", axis="y", seg=10))
+        o.append(arc(x, 0.66, 0.72, 10, 170, -1.38, 1.38, "cab", z=0.62))                               # the arches
+    # the driver's cab, front left, low and glazed
+    cab = [(5.4, 1.2), (7.4, 1.2), (7.5, 2.0), (7.25, 3.15), (5.4, 3.15)]
+    o.append(prism(cab, -1.35, -0.25, "cab", 0.06, 3))
+    o.append(prism([(7.32, 2.1), (7.12, 3.05), (7.1, 3.05), (7.3, 2.1)], -1.3, -0.3, "tint", 0.0))
+    o.append(box((1.3, 0.02, 0.8), (6.3, -1.36, 2.2), "tint", 0.008))
+    # the outrigger boxes and the boom rest over the front
+    for x in MC["outX"]:
+        o.append(box((0.7, 2.75, 0.62), (x, 0, 0.62), "chassis", 0.02))
+    o.append(box((0.3, 0.9, 0.9), (6.6, 0.45, 2.0), "chassis", 0.03))
+    o.append(box((0.9, 1.0, 0.3), (6.6, 0.45, 2.85), "terra", 0.02))
+    # ladders, a beacon, side lockers
+    for x in (-6.2, -4.8, 2.2):
+        o.append(box((0.9, 0.04, 0.6), (x, 1.37, 1.55), "chassis", 0.01))
+    o.append(cyl(0.08, 0.12, (6.4, -0.8, 3.15), "beacon", seg=12))
+    piece("mc_carrier", o)
+
+    o = [box((0.44, 3.4, 0.42), (0, 1.7, 0.42), "cab", 0.03)]                                            # the beam
+    o.append(box((0.1, 3.0, 0.08), (0, 1.75, 0.84), "terra", 0.01))                                    # a red stripe
+    o.append(cyl(0.2, 0.9, (0, 3.25, 0.06), "chassis", seg=18))                                        # the jack
+    o.append(cyl(0.11, 0.5, (0, 3.25, 0.9), "steel", seg=14))
+    o.append(cyl(0.42, 0.08, (0, 3.25, 0.0), "chassis", seg=24))                                       # the pad
+    piece("mc_out", o)
+
+    o = [cyl(1.25, 0.35, (0, 0, 0), "chassis", seg=32)]                                                  # the slewing ring
+    o.append(box((5.0, 2.5, 0.8), (-0.9, 0, 0.35), "cab", 0.05))                                       # the frame
+    for i in range(4):
+        o.append(box((1.15, 2.6, 0.42), (-3.05, 0, 1.15 + i * 0.44), "concrete", 0.03))               # counterweight slabs
+    o.append(box((1.0, 2.4, 0.2), (-3.05, 0, 0.95), "chassis", 0.02))
+    # the operator's cab on the right of the boom
+    o.append(prism([(-0.6, 1.15), (1.45, 1.15), (1.6, 2.6), (1.3, 3.05), (-0.6, 3.05)], 0.75, 1.65, "cab", 0.06, 3))
+    o.append(prism([(1.48, 1.6), (1.36, 2.95), (1.34, 2.95), (1.46, 1.6)], 0.8, 1.6, "tint", 0.0))
+    o.append(box((1.4, 0.02, 0.9), (0.4, 1.66, 2.15), "tint", 0.008))
+    # the boom's pivot brackets at the back, the ram's lugs at the front
+    px, pz = MC["pivot"]
+    for y in (-0.62, 0.62):
+        o.append(prism([(px - 0.7, 1.15), (px + 0.9, 1.15), (px + 0.45, pz + 0.35), (px - 0.25, pz + 0.35)], y - 0.08, y + 0.08, "cab", 0.02, 1))
+        o.append(prism([(MC["ramFoot"][0] - 0.4, 1.15), (MC["ramFoot"][0] + 0.4, 1.15), (MC["ramFoot"][0] + 0.15, MC["ramFoot"][1] + 0.3), (MC["ramFoot"][0] - 0.15, MC["ramFoot"][1] + 0.3)], y * 0.5 - 0.06, y * 0.5 + 0.06, "chassis", 0.02, 1))
+    o.append(cyl(0.16, 1.5, (px, 0, pz), "steel", axis="y", seg=16))
+    o.append(cyl(0.55, 0.5, (px - 0.2, -0.95, pz - 0.3), "chassis", axis="y", seg=24))                # the hoist drum
+    o.append(box((0.6, 0.4, 0.5), (-2.0, -1.0, 1.15), "chassis", 0.02))
+    piece("mc_turret", o)
+
+    secs = MC["boom"]
+    for i, (Lb, hgt, wid) in enumerate(secs):
+        o = [box((Lb, wid, hgt), (Lb / 2, 0, -hgt / 2), "cab", 0.04)]
+        o.append(box((Lb - 0.4, wid + 0.01, 0.06), (Lb / 2 + 0.1, 0, -hgt * 0.35), "terra", 0.005) if i == 0 else box((0.2, wid + 0.01, hgt * 0.6), (Lb - 0.25, 0, -hgt * 0.8), "chassis", 0.01))
+        if i == 0:
+            for y in (-wid / 2, wid / 2):
+                o.append(prism([(-0.25, -hgt), (0.9, -hgt), (0.9, 0.0), (-0.25, 0.1)], y - 0.05 if y < 0 else y - 0.03, y + 0.03 if y < 0 else y + 0.05, "cab", 0.02, 1))
+            o.append(prism([(MC["ramTop"] - 0.45, -hgt), (MC["ramTop"] + 0.45, -hgt), (MC["ramTop"] + 0.15, -hgt - 0.35), (MC["ramTop"] - 0.15, -hgt - 0.35)], -0.12, 0.12, "chassis", 0.02, 1))
+        if i == len(secs) - 1:
+            o.append(box((0.9, wid + 0.12, hgt + 0.3), (Lb + 0.3, 0, -hgt / 2 - 0.15), "cab", 0.05))       # the head
+            for y in (-0.16, 0.0, 0.16):
+                o.append(cyl(0.32, 0.08, (Lb + 0.55, y, -hgt / 2), "steel", axis="y", seg=24))           # the sheaves
+            o.append(cyl(0.07, 0.12, (Lb + 0.6, 0, 0.12), "beacon", seg=10))
+        piece(f"mc_boom{i}", o)
+
+    piece("mc_ram", [cyl(0.21, 3.6, (1.8, 0, 0), "chassis", axis="x", seg=20), cyl(0.26, 0.3, (0.15, 0, 0), "chassis", axis="x", seg=20)])
+    piece("mc_rod", [cyl(0.12, 3.6, (1.8, 0, 0), "steel", axis="x", seg=16), cyl(0.18, 0.25, (3.55, 0, 0), "chassis", axis="x", seg=16)])
+
+    o = [box((0.7, 0.62, 1.0), (0, 0, -1.0), "terra", 0.05)]                                            # the hook block
+    for dy in (-0.2, 0.0, 0.2):
+        o.append(cyl(0.26, 0.06, (0, dy, -0.35), "steel", axis="y", seg=20))
+    o.append(box((0.18, 0.66, 0.3), (0, 0, -0.3), "chassis", 0.02))
+    o += [bar((0, 0, -1.0), (0, 0, -1.4), 0.06, "charcoal"), bar((0, 0, -1.4), (0.26, 0, -1.6), 0.06, "charcoal"),
+          bar((0.26, 0, -1.6), (0.2, 0, -1.28), 0.06, "charcoal")]
+    piece("mc_hook", o)
+
+
+def escort():
+    """The pilot car ahead of a wide load: a pickup with an amber light bar and an OVERSIZE LOAD board over its cab
+    (lettered by the page), front toward +x, origin on the ground."""
+    o = []
+    o.append(box((5.6, 1.95, 0.55), (0, 0, 0.42), "cab", 0.06))                                          # the body's lower half
+    o.append(prism([(-0.3, 0.97), (1.6, 0.97), (2.55, 1.05), (2.8, 0.97), (2.8, 0.9), (-0.3, 0.9)], -0.97, 0.97, "cab", 0.05, 2))
+    o.append(prism([(-0.25, 0.97), (1.25, 0.97), (0.95, 1.82), (-0.2, 1.82)], -0.92, 0.92, "cab", 0.08, 3))   # the cab
+    o.append(prism([(1.2, 1.05), (0.93, 1.76), (0.9, 1.76), (1.17, 1.05)], -0.86, 0.86, "tint", 0.0))
+    for sy in (-1, 1):
+        o.append(box((0.95, 0.02, 0.55), (0.45, sy * 0.93, 1.15), "tint", 0.008))
+    o.append(box((2.4, 1.95, 0.12), (-1.6, 0, 0.97), "cab", 0.02))                                     # the bed's rails
+    for sy in (-1, 1):
+        o.append(box((2.4, 0.08, 0.42), (-1.6, sy * 0.94, 0.97), "cab", 0.02))
+    o.append(box((0.08, 1.95, 0.42), (-2.78, 0, 0.97), "cab", 0.02))
+    for x in (1.75, -1.75):
+        for sy in (-1, 1):
+            o.append(cyl(0.38, 0.28, (x, sy * 0.86, 0.38), "rubber", axis="y", seg=22))
+            o.append(cyl(0.22, 0.3, (x, sy * 0.86, 0.38), "rim", axis="y", seg=16))
+    o.append(box((0.3, 1.5, 0.1), (0.4, 0, 1.82), "chassis", 0.02))                                    # the light bar
+    for y in (-0.55, -0.2, 0.2, 0.55):
+        o.append(box((0.2, 0.25, 0.1), (0.4, y, 1.92), "beacon", 0.02))
+    for y in (-0.7, 0.7):
+        o.append(bar((-0.3, y, 1.82), (-0.3, y, 2.25), 0.025, "chassis"))
+    o.append(box((0.05, 1.9, 0.42), (-0.3, 0, 2.2), "board", 0.01))                                    # the board
+    o.append(box((0.07, 1.95, 0.04), (-0.3, 0, 2.62), "beacon", 0.005))
+    for sy in (-1, 1):
+        o.append(box((0.06, 0.3, 0.12), (2.82, sy * 0.72, 0.75), "lamp", 0.02))
+        o.append(box((0.05, 0.2, 0.14), (-2.82, sy * 0.78, 0.8), "terra", 0.02))
+    piece("escort", o)
+
+
+def crawler():
+    """A tracked self-propelled transporter that walks a module up a slope: two rubber tracks, a low deck with a cradle,
+    a power pack and a small cab at the front, front toward +x, origin on the ground."""
+    o = []
+    for sy in (-1, 1):
+        y = sy * 1.45
+        o.append(prism([(-5.4, 0.42), (-5.0, 0.0), (5.0, 0.0), (5.4, 0.42), (5.0, 0.86), (-5.0, 0.86)], y - 0.42, y + 0.42, "rubber", 0.06, 3))   # the track
+        for k in range(17):
+            o.append(box((0.08, 0.86, 0.05), (-4.8 + k * 0.6, y, 0.86), "tyre", 0.005))                # its grousers
+        for x in (-4.9, 4.9):
+            o.append(cyl(0.38, 0.9, (x, y, 0.43), "rim", axis="y", seg=22))                            # idler and sprocket
+        for k in range(6):
+            o.append(cyl(0.2, 0.9, (-3.6 + k * 1.45, y, 0.25), "chassis", axis="y", seg=14))           # road wheels
+        o.append(box((10.2, 0.2, 0.5), (0, sy * 0.95, 0.35), "chassis", 0.02))
+    o.append(box((11.4, 3.9, 0.36), (0, 0, 0.95), "trailer", 0.04))                                    # the deck
+    for x in (-4.4, -1.5, 1.5, 4.4):
+        o.append(box((0.5, 4.1, 0.26), (x, 0, 1.31), "chassis", 0.02))                                 # the cradle's beams
+        for sy in (-1, 1):
+            o.append(box((0.5, 0.25, 0.3), (x, sy * 1.95, 1.57), "terra", 0.02))
+    o.append(box((1.5, 3.6, 1.1), (6.2, 0, 0.6), "cab", 0.06))                                          # the power pack
+    o.append(prism([(5.7, 1.7), (6.9, 1.7), (7.0, 2.6), (5.8, 2.75)], 0.6, 1.7, "cab", 0.04, 2))
+    o.append(prism([(6.88, 1.8), (6.96, 2.55), (6.94, 2.55), (6.86, 1.8)], 0.7, 1.6, "tint", 0.0))
+    o.append(cyl(0.07, 0.1, (6.3, 1.15, 2.75), "beacon", seg=12))
+    o.append(box((0.04, 3.4, 0.3), (6.95, 0, 0.9), "board", 0.005))
+    piece("crawler", o)
+
+
+# where the page stands the mobile crane's parts (metres, carrier frame): axles, outrigger boxes, the slew point on the
+# deck, the boom's pivot and the luffing ram's ends in the turret's frame, the boom sections [length, height, width]
+MC = {
+    "axles": [5.3, 3.7, 0.4, -1.2, -2.8], "outX": [4.55, -5.6], "slew": [-2.2, 2.0],
+    "pivot": [-1.7, 2.45], "ramFoot": [0.7, 0.95], "ramTop": 4.6,
+    "boom": [[11.5, 1.05, 0.86], [11.0, 0.88, 0.72], [10.6, 0.74, 0.6], [10.2, 0.62, 0.5]],
+}
+
+
+def machines_preview(path):
+    """The mobile crane put together as the page does (outriggers out, boom up and out), the escort and the crawler beside
+    it, drawn from the sheet's angle (to check the models)."""
+    get = lambda n: next(o for o in PIECES if o.name == n)
+    made = []
+    def put(name, m):
+        o = get(name).copy(); link(o); o.matrix_world = m; made.append(o); return o
+    T = Matrix.Translation
+    put("mc_carrier", Matrix.Identity(4))
+    for x in MC["outX"]:
+        for sy in (-1, 1):
+            put("mc_out", T((x, sy * 1.0, 0)) @ Matrix.Rotation(0 if sy > 0 else math.pi, 4, "Z") @ T((0, 2.2, 0)))
+    sx, sz = MC["slew"]
+    slew = T((sx, 0, sz)) @ Matrix.Rotation(math.radians(35), 4, "Z")
+    put("mc_turret", slew)
+    px, pz = MC["pivot"]
+    luff = math.radians(52)
+    root = slew @ T((px, 0, pz)) @ Matrix.Rotation(-luff, 4, "Y")
+    off = 0
+    for i, (Lb, hgt, wid) in enumerate(MC["boom"]):
+        put(f"mc_boom{i}", root @ T((off, 0, 0)))
+        off += Lb - 1.4
+    # the ram from its foot on the turret to its lug under the base section
+    fx, fz = MC["ramFoot"]
+    foot = slew @ Vector((fx, 0, fz))
+    top = root @ Vector((MC["ramTop"], 0, -MC["boom"][0][1] - 0.2))
+    d = top - foot
+    rot = Vector((1, 0, 0)).rotation_difference(d.normalized()).to_matrix().to_4x4()
+    put("mc_ram", T(foot) @ rot)
+    put("mc_rod", T(foot) @ rot @ T((d.length - 3.6, 0, 0)))
+    put("escort", T((4, -8, 0)))
+    put("crawler", T((-10, -9, 0)))
+    for o in PIECES: o.hide_render = True
+    sc = bpy.context.scene
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); link(cam); cam.data.type = "ORTHO"; cam.data.ortho_scale = 46
+    dv = Vector((0.6124, -0.6124, 0.5))
+    cam.location = Vector((-2, -4, 8)) + dv * 80; cam.rotation_euler = (-dv).to_track_quat("-Z", "Y").to_euler(); sc.camera = cam; cam.data.clip_end = 300
+    sc.render.engine = "BLENDER_WORKBENCH"; sc.display.shading.light = "STUDIO"; sc.display.shading.color_type = "MATERIAL"; sc.display.shading.show_cavity = True; sc.display.shading.show_object_outline = True
+    sc.display.shading.show_shadows = True; sc.render.resolution_x = 1800; sc.render.resolution_y = 1200; sc.render.filepath = path
+    sc.world = bpy.data.worlds.new("w"); sc.world.color = (0.85, 0.83, 0.79); sc.render.film_transparent = False
+    bpy.ops.render.render(write_still=True)
+    for o in made: bpy.data.objects.remove(o, do_unlink=True)
+    for o in PIECES: o.hide_render = False
+
+
 # ---------------------------------------------------------------- build
 
 
@@ -687,7 +891,7 @@ def build():
         for y in (-0.38, 0.38):
             o.append(bar((x, y, 0), (x * 0.96, y * 0.95, 0.71), 0.022, "charcoal"))
     piece("dining_table", o)
-    crane(); truck()
+    crane(); truck(); mobile_crane(); escort(); crawler()
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.object.select_all(action="DESELECT")
     for o in PIECES:
@@ -698,10 +902,13 @@ def build():
                               export_texcoords=False, export_normals=True, export_materials="EXPORT", export_cameras=False,
                               export_lights=False, export_meshopt_compression_enable=True)
     json.dump(TRUCK, open(os.path.join(OUT, 'truck.json'), 'w'), indent=1)
+    json.dump(MC, open(os.path.join(OUT, 'mc.json'), 'w'), indent=1)
     tris = {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in PIECES}
     print("EXPORT", path, os.path.getsize(path) // 1024, "KB", sum(tris.values()), "tris", tris)
     if '--preview' in sys.argv:
         truck_preview(sys.argv[sys.argv.index('--preview') + 1])
+    if '--machines' in sys.argv:
+        machines_preview(sys.argv[sys.argv.index('--machines') + 1])
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "data", "fieldhouse-kit.blend"))
 
 

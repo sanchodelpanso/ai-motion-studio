@@ -4,7 +4,7 @@
 // asked for (`tap`, muted or not) and makes them again offline, on its own clock, with `Sound.schedule`.
 const MUTE_KEY = 'lesson-player:muted';
 
-export type SoundKind = 'clicks' | 'chime' | 'shutter' | 'beep';
+export type SoundKind = 'clicks' | 'chime' | 'shutter' | 'beep' | 'toggle' | 'tick' | 'thud';
 /** A sound asked for: when (s, on the recording's clock), which, and for clicks how many stops were crossed. */
 export interface SoundCue { t: number; kind: SoundKind; count?: number }
 
@@ -44,6 +44,34 @@ function beepAt(c: BaseAudioContext, t: number) {
     g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.035, t + d + .006); g.gain.exponentialRampToValueAtTime(.0001, t + d + .055);
     o.connect(g).connect(c.destination); o.start(t + d); o.stop(t + d + .06);
   });
+}
+
+/** A soft mechanical click: a switch's two contacts, low and damped (a chip or a toggle pressed). */
+function toggleAt(c: BaseAudioContext, noise: AudioBuffer, t: number) {
+  [[t, 1400, .2, .022], [t + .045, 900, .12, .03]].forEach(([at, f, v, len]) => {
+    const src = c.createBufferSource(); src.buffer = noise;
+    const band = c.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = f; band.Q.value = 2.2;
+    const g = c.createGain(); g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.001, at + len);
+    src.connect(band).connect(g).connect(c.destination); src.start(at); src.stop(at + len + .01);
+  });
+}
+/** A drafting pencil's tick on paper: a short dry scratch, high and quiet. */
+function tickAt(c: BaseAudioContext, noise: AudioBuffer, t: number) {
+  const src = c.createBufferSource(); src.buffer = noise; src.playbackRate.value = 1.6;
+  const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 4200;
+  const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .004); g.gain.exponentialRampToValueAtTime(.001, t + .028);
+  src.connect(hp).connect(g).connect(c.destination); src.start(t); src.stop(t + .035);
+}
+/** A low, muted pneumatic thud: a module's weight settling on its pins (a sinking low tone and a breath of air). */
+function thudAt(c: BaseAudioContext, noise: AudioBuffer, t: number) {
+  const o = c.createOscillator(), g = c.createGain(); o.type = 'sine';
+  o.frequency.setValueAtTime(92, t); o.frequency.exponentialRampToValueAtTime(46, t + .22);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.32, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .42);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + .45);
+  const src = c.createBufferSource(); src.buffer = noise; src.playbackRate.value = .35;
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+  const ng = c.createGain(); ng.gain.setValueAtTime(.0001, t); ng.gain.exponentialRampToValueAtTime(.14, t + .02); ng.gain.exponentialRampToValueAtTime(.001, t + .09);
+  src.connect(lp).connect(ng).connect(c.destination); src.start(t); src.stop(t + .1);
 }
 
 export class Sound {
@@ -121,6 +149,33 @@ export class Sound {
     this.played.beeps = (this.played.beeps ?? 0) + 1;
   }
 
+  /** A chip or a switch pressed: a soft mechanical click. */
+  toggle() {
+    this.tap?.('toggle');
+    const c = this.ctx;
+    if (!c || this.muted || c.state !== 'running' || !this.noise) return;
+    toggleAt(c, this.noise, c.currentTime + .005);
+  }
+
+  /** A pencil's tick for each stop crossed on a scrubbed line (a fast drag ticks each once, never late). */
+  ticks(count: number) {
+    if (count > 0) this.tap?.('tick', count);
+    const c = this.ctx;
+    if (!c || this.muted || c.state !== 'running' || !this.noise || count <= 0) return;
+    const now = c.currentTime;
+    if (this.nextClick < now) this.nextClick = now;
+    if (this.nextClick > now + .12) this.nextClick = now + .12;
+    for (let i = 0; i < Math.min(count, 4); i++) { tickAt(c, this.noise, this.nextClick); this.nextClick += .034; }
+  }
+
+  /** A module seated on its foundation: a low pneumatic thud. */
+  thud() {
+    this.tap?.('thud');
+    const c = this.ctx;
+    if (!c || this.muted || c.state !== 'running' || !this.noise) return;
+    thudAt(c, this.noise, c.currentTime + .01);
+  }
+
   /** Sounds asked for, put on a context at their times (s of its clock), as they would have sounded: a recording's offline track. */
   static schedule(c: BaseAudioContext, cues: SoundCue[]) {
     const noise = noiseOf(c);
@@ -133,6 +188,13 @@ export class Sound {
       } else if (q.kind === 'chime') chimeAt(c, q.t + .02);
       else if (q.kind === 'shutter') shutterAt(c, noise, q.t + .01);
       else if (q.kind === 'beep') beepAt(c, q.t + .01);
+      else if (q.kind === 'toggle') toggleAt(c, noise, q.t + .005);
+      else if (q.kind === 'thud') thudAt(c, noise, q.t + .01);
+      else if (q.kind === 'tick') {
+        if (nextClick < q.t) nextClick = q.t;
+        if (nextClick > q.t + .12) nextClick = q.t + .12;
+        for (let i = 0; i < Math.min(q.count ?? 1, 4); i++) { tickAt(c, noise, nextClick); nextClick += .034; }
+      }
     }
   }
 

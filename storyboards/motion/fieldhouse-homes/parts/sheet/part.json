@@ -3,7 +3,10 @@
  "about": "The sheet: the rules round each drawing, registration ticks, the process line from drawing to drawing, the headings' anchors.",
  "size": [6600,4800],
  "params": {},
- "channels": {"clock":{"kind":"progress","default":0,"about":"Ambient: keeps the page drawing"}},
+ "channels": {
+  "clock": {"kind":"progress","default":0,"about":"Ambient: keeps the page drawing"},
+  "bp": {"kind":"progress","default":0,"about":"The blueprint: the sheet in Prussian blue"}
+ },
  "code": {"file":"parts/sheet/sheet.js"},
  "made": {"by":"hand","at":1795889595885}
 }

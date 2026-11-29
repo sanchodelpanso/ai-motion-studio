@@ -398,11 +398,11 @@ function __fit(camera) {
 // normals and depth with prints, glows and the paper left out; drawn over the picture in P.line
 const __INK = {
   uniforms: { tDiffuse: { value: null }, tNormal: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1920, 1080) }, near: { value: 1 }, far: { value: 1000 },
-    ortho: { value: 0 }, pxK: { value: .001 }, w: { value: 1 }, ink: { value: new THREE.Color() }, k: { value: 1 }, nT: { value: .2 }, dT: { value: 4 }, vig: { value: .05 } },
+    ortho: { value: 0 }, pxK: { value: .001 }, w: { value: 1 }, ink: { value: new THREE.Color() }, k: { value: 1 }, nT: { value: .2 }, dT: { value: 4 }, vig: { value: .05 }, bp: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: `
     uniform sampler2D tDiffuse; uniform sampler2D tNormal; uniform sampler2D tDepth; uniform vec2 res; uniform float near; uniform float far;
-    uniform float ortho; uniform float pxK; uniform float w; uniform vec3 ink; uniform float k; uniform float nT; uniform float dT; uniform float vig;
+    uniform float ortho; uniform float pxK; uniform float w; uniform vec3 ink; uniform float k; uniform float nT; uniform float dT; uniform float vig; uniform float bp;
     varying vec2 vUv;
     float lin(float d) { if (ortho > 0.5) return near + d * (far - near); return (near * far) / (far - d * (far - near)); }
     float D(vec2 uv) { return lin(texture2D(tDepth, uv).x); }
@@ -433,7 +433,15 @@ const __INK = {
       vec4 col = texture2D(tDiffuse, vUv);
       vec2 h = 0.35 / res;
       float e = (edgeAt(vUv + vec2(-h.x, -h.y)) + edgeAt(vUv + vec2(h.x, -h.y)) + edgeAt(vUv + vec2(-h.x, h.y)) + edgeAt(vUv + vec2(h.x, h.y))) * 0.25;
-      col.rgb = mix(col.rgb, ink, clamp(e * k, 0.0, 1.0));
+      vec3 inked = mix(col.rgb, ink, clamp(e * k, 0.0, 1.0));
+      // the blueprint (TUNE.bp): the paper Prussian blue, things a lighter blue by how dark they were, every line white
+      if (bp > 0.001) {
+        float l = dot(col.rgb, vec3(0.2126, 0.7152, 0.0722));
+        vec3 base = mix(vec3(0.0137, 0.0612, 0.1845), vec3(0.075, 0.18, 0.40), clamp((0.9 - l) * 1.35, 0.0, 1.0));
+        vec3 blue = mix(base, vec3(0.92, 0.95, 1.0), clamp(e * k * 1.25, 0.0, 1.0));
+        inked = mix(inked, blue, bp);
+      }
+      col.rgb = inked;
       vec2 q = vUv - 0.5; col.rgb *= 1.0 - vig * smoothstep(0.35, 0.85, length(q * vec2(1.0, 0.75)) * 1.25);
       gl_FragColor = col;
     }`,
@@ -466,8 +474,9 @@ function lod(o, max, min) { __lod.push([o, max ?? Infinity, min ?? 0]); return o
 const __stages = [];
 function stageOf(o, x, z, near) { __stages.push([o, x, z, near ?? 4300]); return o; }
 const __aimV = new THREE.Vector3(), __dirV = new THREE.Vector3();
-// the evening (TUNE.dusk 0 → 1): the sun low and warm and weaker, the sky's light down, the paper a shade darker
-const __dusk = { key: new THREE.Color('#ffb47a'), paper: new THREE.Color('#d9dcdb'), sky: new THREE.Color('#c3cfdb'), day: new THREE.Color(), skyDay: new THREE.Color() };
+// the evening (TUNE.dusk 0 → 1): the sun low and warm and weaker, the sky's light down, the paper a deep architectural
+// slate-blue wash (2026-11-29: the creator's spec for Live's evening)
+const __dusk = { key: new THREE.Color('#ffb47a'), paper: new THREE.Color('#6f7c93'), sky: new THREE.Color('#a2b1c8'), day: new THREE.Color(), skyDay: new THREE.Color() };
 function render(renderer, scene, camera) {
   const oh = camera.isOrthographicCamera ? (camera.top - camera.bottom) / (camera.zoom || 1) : 0;
   for (const L of __lod) { const v = oh <= L[1] && oh >= L[2]; if (L[0].visible !== v) L[0].visible = v; }
@@ -508,7 +517,7 @@ function render(renderer, scene, camera) {
   u.tNormal.value = __S.nrt ? __S.nrt.texture : null; u.tDepth.value = __S.nrt ? __S.nrt.depthTexture : null;
   u.res.value.set(W * ss, H * ss); u.near.value = camera.near; u.far.value = camera.far; u.ortho.value = camera.isOrthographicCamera ? 1 : 0;
   u.pxK.value = camera.isOrthographicCamera ? (camera.top - camera.bottom) / camera.zoom / (H * ss) : 2 * Math.tan(camera.fov * Math.PI / 360) / (H * ss);
-  u.w.value = TUNE.inkW * (H * ss) / 1080; u.ink.value.set(P.line); u.k.value = TUNE.ink; u.nT.value = TUNE.inkN; u.dT.value = TUNE.inkD; u.vig.value = TUNE.vignette;
+  u.w.value = TUNE.inkW * (H * ss) / 1080; u.ink.value.set(P.line); u.k.value = TUNE.ink; u.nT.value = TUNE.inkN; u.dT.value = TUNE.inkD; u.vig.value = TUNE.vignette; u.bp.value = Math.max(0, Math.min(1, TUNE.bp || 0));
   __S.ink.enabled = TUNE.ink > 0 && !!__S.nrt;
   __S.comp.render();
 }

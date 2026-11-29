@@ -5,7 +5,7 @@
   "kind": "lesson",
   "kicker": "Interactive showcase · modular homes",
   "lede": "A fictional maker of modular homes, explored on one drafting sheet: designed, built in a factory, trucked out, set by crane in a day, lived in (showcases/homes/PLAN.md).",
-  "duration": 12,
+  "duration": 19.5,
   "legend": [],
   "categories": {
     "step": {
@@ -100,11 +100,141 @@
       "thumb": 1
     },
     {
+      "id": "build-1",
+      "title": "build-1",
+      "short": "build-1",
+      "start": 4.5,
+      "end": 6,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "build-2",
+      "title": "build-2",
+      "short": "build-2",
+      "start": 6,
+      "end": 7.5,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "build-3",
+      "title": "build-3",
+      "short": "build-3",
+      "start": 7.5,
+      "end": 9,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "build-4",
+      "title": "build-4",
+      "short": "build-4",
+      "start": 9,
+      "end": 10.5,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "build-5",
+      "title": "build-5",
+      "short": "build-5",
+      "start": 10.5,
+      "end": 12,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
       "id": "build-wall",
       "title": "02 Build · a wall",
       "short": "02 Build · a wall",
-      "start": 4.5,
-      "end": 6,
+      "start": 12,
+      "end": 13.5,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -129,8 +259,8 @@
       "id": "move",
       "title": "03 Move",
       "short": "03 Move",
-      "start": 6,
-      "end": 7.5,
+      "start": 13.5,
+      "end": 15,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -155,8 +285,8 @@
       "id": "set",
       "title": "04 Set",
       "short": "04 Set",
-      "start": 7.5,
-      "end": 9,
+      "start": 15,
+      "end": 16.5,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -181,8 +311,8 @@
       "id": "set-joint",
       "title": "04 Set · a joint",
       "short": "04 Set · a joint",
-      "start": 9,
-      "end": 10.5,
+      "start": 16.5,
+      "end": 18,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -207,8 +337,8 @@
       "id": "live",
       "title": "05 Live",
       "short": "05 Live",
-      "start": 10.5,
-      "end": 12,
+      "start": 18,
+      "end": 19.5,
       "category": "step",
       "chapter": "sheet",
       "camera": {

@@ -14,7 +14,13 @@
  "drafting": {
   "tagline": "How a home is made",
   "home": "↖ The whole sheet",
-  "loading": "Drawing the sheet…"
+  "loading": "Drawing the sheet…",
+  "stamp": {
+   "text": "CAD · Scale 1:50",
+   "knob": "bp"
+  },
+  "sound": true,
+  "night": "dusk"
  },
  "nav": [
   {
@@ -65,18 +71,20 @@
    "label": "Home",
    "stops": [
     "Cabin",
-    "Studio",
+    "Standard",
     "Family",
-    "Hillside"
+    "Compound"
    ],
    "notes": [
-    "The Cabin: two modules",
-    "The Studio: two modules, one up",
-    "The Family: three modules, one up",
-    "The Hillside: four modules, two up"
+    "The Cabin: 2 modules",
+    "The Standard: 3 modules",
+    "The Family: 4 modules",
+    "The Compound: 5 modules"
    ],
    "drives": [
     "studio.preset",
+    "factory.preset",
+    "access.preset",
     "site.preset",
     "village.preset"
    ],
@@ -88,7 +96,7 @@
   "clad": {
    "label": "Cladding",
    "stops": [
-    "Signature",
+    "Signature mix",
     "Birch",
     "Sage",
     "Charcoal"
@@ -101,10 +109,12 @@
    ],
    "drives": [
     "studio.clad",
+    "factory.clad",
+    "access.clad",
     "site.clad",
     "village.clad"
    ],
-   "start": "Signature",
+   "start": "Signature mix",
    "style": "chips",
    "at": "counters",
    "ms": 60
@@ -117,6 +127,8 @@
    ],
    "drives": [
     "studio.roof",
+    "factory.roof",
+    "access.roof",
     "site.roof",
     "village.roof"
    ],
@@ -157,145 +169,68 @@
    "start": "Roofs off",
    "ms": 900
   },
-  "week": {
-   "label": "Week",
+  "xray": {
+   "label": "X-ray",
    "stops": [
-    "Week 0",
-    "Week 1",
-    "Week 2",
-    "Week 3",
-    "Week 4",
-    "Week 5",
-    "Week 6",
-    "Week 7",
-    "Week 8",
-    "Week 9",
-    "Week 10",
-    "Week 11",
-    "Week 12",
-    "Week 13",
-    "Week 14",
-    "Week 15",
-    "Week 16",
-    "Week 17",
-    "Week 18",
-    "Week 19",
-    "Week 20",
-    "Week 21",
-    "Week 22",
-    "Week 23",
-    "Week 24",
-    "Week 25",
-    "Week 26",
-    "Week 27",
-    "Week 28",
-    "Week 29",
-    "Week 30"
+    "Finished",
+    "Framing",
+    "MEP & insulation"
    ],
    "notes": [
-    "Week 0",
-    "Week 1",
-    "Week 2",
-    "Week 3",
-    "Week 4",
-    "Week 5",
-    "Week 6",
-    "Week 7",
-    "Week 8",
-    "Week 9",
-    "Week 10",
-    "Week 11",
-    "Week 12",
-    "Week 13",
-    "Week 14",
-    "Week 15",
-    "Week 16",
-    "Week 17",
-    "Week 18",
-    "Week 19",
-    "Week 20",
-    "Week 21",
-    "Week 22",
-    "Week 23",
-    "Week 24",
-    "Week 25",
-    "Week 26",
-    "Week 27",
-    "Week 28",
-    "Week 29",
-    "Week 30"
+    "As it leaves each station",
+    "Peeled to its timber frame",
+    "Its frame with the services and insulation in it"
    ],
    "drives": [
-    "factory.week"
-   ],
-   "start": "Week 4",
-   "ms": 420
-  },
-  "layers": {
-   "label": "Layers",
-   "stops": [
-    "Whole",
-    "",
-    "",
-    "Apart"
-   ],
-   "notes": [
-    "The wall whole",
-    "Coming apart",
-    "Coming apart",
-    "The wall in its layers"
-   ],
-   "drives": [
+    "factory.xray",
     "factory.layers"
    ],
-   "start": "Apart",
-   "ms": 900
+   "start": "Finished",
+   "style": "chips",
+   "ms": 520
+  },
+  "bay": {
+   "label": "Station",
+   "stops": [
+    "Line",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+   ],
+   "drives": [
+    "factory.bay"
+   ],
+   "start": "Line",
+   "ms": 1,
+   "sound": "none"
   },
   "site": {
-   "label": "Site",
+   "label": "Test your site access",
    "stops": [
-    "Poconos",
-    "Catskills",
-    "Shenandoah",
-    "Chesapeake"
+    "Open lot",
+    "Wooded / narrow",
+    "Steep / sloped",
+    "Low bridge"
    ],
    "notes": [
-    "Lake Harmony, PA",
-    "Phoenicia, NY",
-    "Luray, VA",
-    "St. Michaels, MD"
+    "Direct highway to pad",
+    "Tight country lanes",
+    "Off-road staging transfer",
+    "Standard DOT envelope"
    ],
    "drives": [
-    "map.site"
+    "access.site",
+    "site.access"
    ],
-   "start": "Catskills",
+   "start": "Open lot",
    "style": "chips",
-   "ms": 600
-  },
-  "route": {
-   "label": "Route",
-   "stops": [
-    "Legal",
-    "Shortest"
-   ],
-   "notes": [
-    "The legal route for a wide load",
-    "The shortest way, which a wide load may not take"
-   ],
-   "drives": [
-    "map.route"
-   ],
-   "start": "Legal",
-   "style": "chips",
-   "ms": 600
+   "ms": 300
   },
   "hour": {
    "label": "Crane day",
    "stops": [
-    "07:00",
-    "07:15",
-    "07:30",
-    "07:45",
     "08:00",
     "08:15",
     "08:30",
@@ -331,10 +266,6 @@
     "16:00"
    ],
    "notes": [
-    "07:00",
-    "07:15",
-    "07:30",
-    "07:45",
     "08:00",
     "08:15",
     "08:30",
@@ -372,38 +303,9 @@
    "drives": [
     "site.hour"
    ],
-   "start": "12:30",
-   "ms": 380
-  },
-  "wind": {
-   "label": "Wind",
-   "stops": [
-    "0",
-    "5",
-    "10",
-    "15",
-    "20",
-    "25",
-    "30",
-    "35",
-    "40"
-   ],
-   "notes": [
-    "Calm",
-    "5 mph",
-    "10 mph",
-    "15 mph",
-    "20 mph",
-    "25 mph: the crane's limit",
-    "30 mph: lifts on hold",
-    "35 mph: lifts on hold",
-    "40 mph: lifts on hold"
-   ],
-   "drives": [
-    "site.wind"
-   ],
-   "start": "0",
-   "ms": 350
+   "start": "08:00",
+   "ms": 380,
+   "sound": "tick"
   },
   "gap": {
    "label": "The joint",
@@ -433,6 +335,19 @@
    "start": "Day",
    "style": "chips",
    "ms": 1400
+  },
+  "bp": {
+   "label": "Blueprint",
+   "stops": [
+    "Off",
+    "On"
+   ],
+   "drives": [
+    "sheet.bp"
+   ],
+   "start": "Off",
+   "ms": 450,
+   "sound": "toggle"
   }
  },
  "pins": {
@@ -448,7 +363,7 @@
    "on": "sheet",
    "anchor": "head-build",
    "text": "02 Build",
-   "tip": "Built indoors on our line in ten weeks",
+   "tip": "Built indoors in five stations",
    "look": "station",
    "go": "build"
   },
@@ -464,7 +379,7 @@
    "on": "sheet",
    "anchor": "head-move",
    "text": "03 Move",
-   "tip": "A wide load on roads cleared for it",
+   "tip": "Test how it reaches your land",
    "look": "station",
    "go": "move"
   },
@@ -508,6 +423,41 @@
    "go": "live",
    "edge": "right"
   },
+  "bay-1": {
+   "on": "factory",
+   "anchor": "st-1",
+   "text": "01 Floor",
+   "look": "station",
+   "go": "build-1"
+  },
+  "bay-2": {
+   "on": "factory",
+   "anchor": "st-2",
+   "text": "02 Walls",
+   "look": "station",
+   "go": "build-2"
+  },
+  "bay-3": {
+   "on": "factory",
+   "anchor": "st-3",
+   "text": "03 Services",
+   "look": "station",
+   "go": "build-3"
+  },
+  "bay-4": {
+   "on": "factory",
+   "anchor": "st-4",
+   "text": "04 Cladding",
+   "look": "station",
+   "go": "build-4"
+  },
+  "bay-5": {
+   "on": "factory",
+   "anchor": "st-5",
+   "text": "05 Wrapped",
+   "look": "station",
+   "go": "build-5"
+  },
   "open-wall": {
    "on": "factory",
    "anchor": "wall-pin",
@@ -521,6 +471,504 @@
    "text": "A Module joint",
    "look": "station",
    "go": "set-joint"
+  },
+  "m-living": {
+   "on": "studio",
+   "anchor": "m-living",
+   "text": "Living",
+   "look": "info",
+   "info": {
+    "kicker": "Module · Living",
+    "title": "Open Living Module",
+    "body": "Floor-to-ceiling triple glazing along the long wall, an oak floor over radiant loops, the dining zone under a pre-wired pendant. Ships with every outlet and light already in.",
+    "rows": [
+     [
+      "Size",
+      "13′-6″ × 39′-4″"
+     ],
+     [
+      "Floor area",
+      "542 sq ft"
+     ],
+     [
+      "Ships",
+      "100% finished"
+     ]
+    ],
+    "side": "left"
+   },
+   "hl": [
+    "studio.hl",
+    1
+   ],
+   "quiet": true
+  },
+  "m-kitchen": {
+   "on": "studio",
+   "anchor": "m-kitchen",
+   "text": "Kitchen",
+   "look": "info",
+   "info": {
+    "kicker": "Module · Kitchen",
+    "title": "Kitchen Module",
+    "body": "Full-height cabinetry, an induction hob, an oak island with seating; its water and waste stubbed through the marriage wall to the bath core next door.",
+    "rows": [
+     [
+      "Size",
+      "13′-6″ × 19′-8″"
+     ],
+     [
+      "Floor area",
+      "271 sq ft"
+     ],
+     [
+      "Ships",
+      "100% finished"
+     ]
+    ],
+    "side": "left"
+   },
+   "hl": [
+    "studio.hl",
+    2
+   ],
+   "quiet": true
+  },
+  "m-bath": {
+   "on": "studio",
+   "anchor": "m-bath",
+   "text": "Bath core",
+   "look": "info",
+   "info": {
+    "kicker": "Module · Bath core",
+    "title": "Wet-Wall Utility Hub",
+    "body": "Pre-plumbed radiant floor manifold, 200A panel, heat-pump water heater, and tiled wet room. Ships 100% finished.",
+    "rows": [
+     [
+      "Size",
+      "13′-6″ × 19′-8″"
+     ],
+     [
+      "Connections",
+      "Water, power, waste: one point"
+     ]
+    ],
+    "stamp": "Pressure tested",
+    "side": "left"
+   },
+   "hl": [
+    "studio.hl",
+    3
+   ],
+   "quiet": true
+  },
+  "m-bedroom": {
+   "on": "studio",
+   "anchor": "m-bedroom",
+   "text": "Bedroom",
+   "look": "info",
+   "info": {
+    "kicker": "Module · Bedroom",
+    "title": "Bedroom Module",
+    "body": "Acoustic-insulated walls, a built-in wardrobe wall, operable triple-pane windows. Upstairs, it seats on steel locating pins over the modules below.",
+    "rows": [
+     [
+      "Size",
+      "{{preset|13′-6″ × 19′-8″;13′-6″ × 19′-8″;13′-6″ × 35′-5″;13′-6″ × 39′-4″}}"
+     ],
+     [
+      "Floor area",
+      "{{preset|271 sq ft;271 sq ft;488 sq ft;542 sq ft}}"
+     ]
+    ],
+    "side": "left"
+   },
+   "hl": [
+    "studio.hl",
+    4
+   ],
+   "quiet": true
+  },
+  "m-bedroom2": {
+   "on": "studio",
+   "anchor": "m-bedroom2",
+   "text": "Bedroom 2",
+   "look": "info",
+   "info": {
+    "kicker": "Module · Bedroom",
+    "title": "Second Bedroom",
+    "body": "A short module over the bath core: a guest room or a study, its wardrobe wall built in, its window over the garden.",
+    "rows": [
+     [
+      "Size",
+      "13′-6″ × 19′-8″"
+     ],
+     [
+      "Floor area",
+      "271 sq ft"
+     ]
+    ],
+    "side": "left"
+   },
+   "hl": [
+    "studio.hl",
+    5
+   ],
+   "quiet": true
+  },
+  "mv-truck": {
+   "on": "access",
+   "anchor": "truck",
+   "text": "Truck & escort",
+   "look": "info",
+   "info": {
+    "kicker": "Live load",
+    "title": "Low-bed with one pilot car",
+    "body": "{{roof|A flat roof rides at the module’s own height.;The gable rides hinged flat on its module and is raised on site.}}",
+    "rows": [
+     [
+      "W",
+      "13′-6″"
+     ],
+     [
+      "H",
+      "{{roof|12′-7″;13′-1″}}"
+     ],
+     [
+      "L",
+      "44′-0″"
+     ],
+     [
+      "Escorts",
+      "1 pilot car"
+     ],
+     [
+      "Loads",
+      "{{preset|2;3;4;5}} trucks"
+     ]
+    ]
+   }
+  },
+  "mv-load": {
+   "on": "access",
+   "anchor": "load",
+   "text": "Wrapped module",
+   "look": "info",
+   "info": {
+    "kicker": "The load",
+    "title": "Climate-sealed for the road",
+    "body": "Climate-sealed in 7-mil marine shrink wrap — rated for 65 mph highway rain and snow.",
+    "stamp": "DOT road certified"
+   }
+  },
+  "pin-pier": {
+   "on": "site",
+   "anchor": "pin-pier",
+   "text": "Pier",
+   "look": "info",
+   "info": {
+    "kicker": "How it connects · 1",
+    "title": "Helical Pile / Pier Foundation",
+    "art": "<svg viewBox=\"0 0 268 118\" fill=\"none\" stroke=\"#2f2b27\" stroke-width=\"1.2\"><path d=\"M8 70h252\" stroke=\"#8f897e\"/><path d=\"M8 74l6-6M20 74l6-6M32 74l6-6M44 74l6-6M224 74l6-6M236 74l6-6M248 74l6-6\" stroke=\"#8f897e\" stroke-width=\".8\"/><rect x=\"60\" y=\"18\" width=\"148\" height=\"18\" fill=\"#e6d4b6\"/><path d=\"M60 36h148\" /><rect x=\"112\" y=\"36\" width=\"44\" height=\"8\" fill=\"#5d5a56\"/><path d=\"M118 44v-8M150 44v-8\"/><circle cx=\"122\" cy=\"40\" r=\"1.6\" fill=\"#2f2b27\"/><circle cx=\"146\" cy=\"40\" r=\"1.6\" fill=\"#2f2b27\"/><rect x=\"128\" y=\"44\" width=\"12\" height=\"70\" fill=\"#c9c4ba\"/><path d=\"M118 88c10-6 22-6 32 0M118 100c10-6 22-6 32 0\" stroke=\"#9b4a33\" stroke-width=\"2\"/><path d=\"M134 44v-28\" stroke=\"#9b4a33\" stroke-dasharray=\"2 3\"/><text x=\"214\" y=\"30\" font-size=\"9\" font-family=\"Inter, sans-serif\" fill=\"#9b4a33\" stroke=\"none\" letter-spacing=\"1.2\">FLOOR RIM</text><text x=\"164\" y=\"46\" font-size=\"9\" font-family=\"Inter, sans-serif\" fill=\"#9b4a33\" stroke=\"none\" letter-spacing=\"1.2\">STEEL SADDLE</text><text x=\"164\" y=\"96\" font-size=\"9\" font-family=\"Inter, sans-serif\" fill=\"#9b4a33\" stroke=\"none\" letter-spacing=\"1.2\">HELIX PLATES</text></svg>",
+    "body": "Minimal excavation. Modules lock onto steel saddles—zero concrete basement curing delays.",
+    "side": "left"
+   },
+   "hl": [
+    "site.hl",
+    1
+   ],
+   "quiet": true
+  },
+  "pin-seam": {
+   "on": "site",
+   "anchor": "pin-seam",
+   "text": "Seam",
+   "look": "info",
+   "info": {
+    "kicker": "How it connects · 2",
+    "title": "Marriage Wall Seam",
+    "art": "<svg viewBox=\"0 0 268 118\" fill=\"none\" stroke=\"#2f2b27\" stroke-width=\"1.1\"><defs><pattern id=\"fhw\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><path d=\"M0 0v6\" stroke=\"#b99670\" stroke-width=\"1\"/></pattern></defs><g><rect x=\"22\" y=\"12\" width=\"94\" height=\"88\" fill=\"url(#fhw)\"><animate attributeName=\"x\" values=\"22;31;31;22\" keyTimes=\"0;.45;.8;1\" dur=\"2s\" repeatCount=\"indefinite\"/></rect><rect x=\"22\" y=\"12\" width=\"94\" height=\"88\" stroke-width=\"1.6\"><animate attributeName=\"x\" values=\"22;31;31;22\" keyTimes=\"0;.45;.8;1\" dur=\"2s\" repeatCount=\"indefinite\"/></rect></g><g><rect x=\"152\" y=\"12\" width=\"94\" height=\"88\" fill=\"url(#fhw)\"><animate attributeName=\"x\" values=\"152;143;143;152\" keyTimes=\"0;.45;.8;1\" dur=\"2s\" repeatCount=\"indefinite\"/></rect><rect x=\"152\" y=\"12\" width=\"94\" height=\"88\" stroke-width=\"1.6\"><animate attributeName=\"x\" values=\"152;143;143;152\" keyTimes=\"0;.45;.8;1\" dur=\"2s\" repeatCount=\"indefinite\"/></rect></g><g stroke=\"#9b4a33\" stroke-width=\"1.6\" fill=\"#f6efe2\"><ellipse cx=\"134\" cy=\"38\" rx=\"11\" ry=\"9\"><animate attributeName=\"rx\" values=\"11;6;6;11\" keyTimes=\"0;.45;.8;1\" dur=\"2s\" repeatCount=\"indefinite\"/><animate attributeName=\"ry\" values=\"9;12;12;9\" keyTimes=\"0;.45;.8;1\" dur=\"2s\" repeatCount=\"indefinite\"/></ellipse><ellipse cx=\"134\" cy=\"74\" rx=\"11\" ry=\"9\"><animate attributeName=\"rx\" values=\"11;6;6;11\" keyTimes=\"0;.45;.8;1\" dur=\"2s\" repeatCount=\"indefinite\"/><animate attributeName=\"ry\" values=\"9;12;12;9\" keyTimes=\"0;.45;.8;1\" dur=\"2s\" repeatCount=\"indefinite\"/></ellipse></g><g stroke=\"#9b4a33\" stroke-width=\"1\" fill=\"none\"><ellipse cx=\"134\" cy=\"38\" rx=\"4\" ry=\"3.5\"/><ellipse cx=\"134\" cy=\"74\" rx=\"4\" ry=\"3.5\"/></g><path d=\"M134 4v6M134 102v6\" stroke=\"#9b4a33\" stroke-dasharray=\"2 3\"/><text x=\"134\" y=\"116\" font-size=\"10\" font-family=\"Inter, sans-serif\" fill=\"#9b4a33\" stroke=\"none\" letter-spacing=\"1.2\" text-anchor=\"middle\">DOUBLE-BULB GASKET · BOLTS @ 24″</text></svg>",
+    "body": "Engineered structural seam. Bolted every 24″ on center with continuous thermal and acoustic break.",
+    "side": "left"
+   },
+   "hl": [
+    "site.hl",
+    2
+   ],
+   "quiet": true
+  },
+  "pin-umb": {
+   "on": "site",
+   "anchor": "pin-umb",
+   "text": "Umbilical",
+   "look": "info",
+   "info": {
+    "kicker": "How it connects · 3",
+    "title": "Utility Umbilical",
+    "art": "<svg viewBox=\"0 0 268 118\" fill=\"none\" stroke=\"#2f2b27\" stroke-width=\"1.2\"><path d=\"M8 40h252\" stroke=\"#8f897e\"/><rect x=\"40\" y=\"10\" width=\"190\" height=\"30\" fill=\"#e6d4b6\"/><text x=\"50\" y=\"29\" font-size=\"9\" font-family=\"Inter, sans-serif\" fill=\"#6b645a\" stroke=\"none\" letter-spacing=\"1.2\">BATH CORE FLOOR</text><rect x=\"118\" y=\"44\" width=\"40\" height=\"22\" fill=\"#f2c27a\"/><g stroke-width=\"2.2\" stroke-dasharray=\"6 5\"><path d=\"M126 66v40h-90\" stroke=\"#3f3c39\"><animate attributeName=\"stroke-dashoffset\" values=\"0;-22\" dur=\"1.2s\" repeatCount=\"indefinite\"/></path><path d=\"M138 66v44h0\" stroke=\"#b5734a\"><animate attributeName=\"stroke-dashoffset\" values=\"0;-22\" dur=\"1.2s\" repeatCount=\"indefinite\"/></path><path d=\"M150 66v40h90\" stroke=\"#8f897e\"><animate attributeName=\"stroke-dashoffset\" values=\"0;-22\" dur=\"1.2s\" repeatCount=\"indefinite\"/></path></g><text x=\"40\" y=\"100\" font-size=\"8.5\" font-family=\"Inter, sans-serif\" fill=\"#3f3c39\" stroke=\"none\" letter-spacing=\"1\">POWER</text><text x=\"162\" y=\"100\" font-size=\"8.5\" font-family=\"Inter, sans-serif\" fill=\"#6b645a\" stroke=\"none\" letter-spacing=\"1\">WASTE</text><text x=\"142\" y=\"116\" font-size=\"8.5\" font-family=\"Inter, sans-serif\" fill=\"#b5734a\" stroke=\"none\" letter-spacing=\"1\">WATER</text><text x=\"164\" y=\"58\" font-size=\"8.5\" font-family=\"Inter, sans-serif\" fill=\"#9b4a33\" stroke=\"none\" letter-spacing=\"1.1\">MANIFOLD</text></svg>",
+    "body": "One trench, one hookup. Power, water, and waste connect at a single pre-tested manifold.",
+    "side": "left"
+   },
+   "hl": [
+    "site.hl",
+    3
+   ],
+   "quiet": true
+  },
+  "y-roof": {
+   "on": "village",
+   "anchor": "y-roof",
+   "text": "Solar roof",
+   "look": "info",
+   "info": {
+    "kicker": "Your home",
+    "title": "Solar-Ready Roof",
+    "body": "Pre-wired conduit for 8.4 kW array. Estimated net-zero annual energy offset."
+   },
+   "hl": [
+    "village.hl",
+    1
+   ]
+  },
+  "y-glass": {
+   "on": "village",
+   "anchor": "y-glass",
+   "text": "Glazing",
+   "look": "info",
+   "info": {
+    "kicker": "Your home",
+    "title": "Triple-Pane Low-E",
+    "body": "Passive solar gain in winter, automated exterior shading ready for summer."
+   },
+   "hl": [
+    "village.hl",
+    2
+   ]
+  },
+  "y-deck": {
+   "on": "village",
+   "anchor": "y-deck",
+   "text": "Deck",
+   "look": "info",
+   "info": {
+    "kicker": "Your home",
+    "title": "Modular Cedar Deck",
+    "body": "Ships flat-packed on the final truck and bolts directly to the floor chassis."
+   },
+   "hl": [
+    "village.hl",
+    3
+   ]
+  },
+  "nb-1": {
+   "on": "village",
+   "anchor": "n-1",
+   "text": "",
+   "look": "info",
+   "info": {
+    "kicker": "Completed home",
+    "title": "The Okafor House",
+    "body": "4 Modules, Flat Roof, Birch Cladding · Set in 7 hrs",
+    "rows": [
+     [
+      "Home",
+      "The Family"
+     ],
+     [
+      "Floor area",
+      "1,572 sq ft"
+     ]
+    ],
+    "actions": [
+     {
+      "label": "Load this config",
+      "set": {
+       "preset": "Family",
+       "clad": "Birch",
+       "roof": "Flat"
+      }
+     }
+    ]
+   },
+   "hl": [
+    "village.hl",
+    11
+   ]
+  },
+  "nb-2": {
+   "on": "village",
+   "anchor": "n-2",
+   "text": "",
+   "look": "info",
+   "info": {
+    "kicker": "Completed home",
+    "title": "The Miller Residence",
+    "body": "3 Modules, Gable Roof, Sage Cladding · Set in 6.5 hrs",
+    "rows": [
+     [
+      "Home",
+      "The Standard"
+     ],
+     [
+      "Floor area",
+      "1,084 sq ft"
+     ]
+    ],
+    "actions": [
+     {
+      "label": "Load this config",
+      "set": {
+       "preset": "Standard",
+       "clad": "Sage",
+       "roof": "Gable"
+      }
+     }
+    ]
+   },
+   "hl": [
+    "village.hl",
+    12
+   ]
+  },
+  "nb-3": {
+   "on": "village",
+   "anchor": "n-3",
+   "text": "",
+   "look": "info",
+   "info": {
+    "kicker": "Completed home",
+    "title": "The Lindqvist House",
+    "body": "5 Modules, Flat Roof, Charcoal Cladding · Set in 8 hrs",
+    "rows": [
+     [
+      "Home",
+      "The Compound"
+     ],
+     [
+      "Floor area",
+      "1,897 sq ft"
+     ]
+    ],
+    "actions": [
+     {
+      "label": "Load this config",
+      "set": {
+       "preset": "Compound",
+       "clad": "Charcoal",
+       "roof": "Flat"
+      }
+     }
+    ]
+   },
+   "hl": [
+    "village.hl",
+    13
+   ]
+  },
+  "nb-4": {
+   "on": "village",
+   "anchor": "n-4",
+   "text": "",
+   "look": "info",
+   "info": {
+    "kicker": "Completed home",
+    "title": "Hartley Cabin",
+    "body": "2 Modules, Gable Roof, Sage Cladding · Set in 4 hrs",
+    "rows": [
+     [
+      "Home",
+      "The Cabin"
+     ],
+     [
+      "Floor area",
+      "813 sq ft"
+     ]
+    ],
+    "actions": [
+     {
+      "label": "Load this config",
+      "set": {
+       "preset": "Cabin",
+       "clad": "Sage",
+       "roof": "Gable"
+      }
+     }
+    ]
+   },
+   "hl": [
+    "village.hl",
+    14
+   ]
+  },
+  "nb-5": {
+   "on": "village",
+   "anchor": "n-5",
+   "text": "",
+   "look": "info",
+   "info": {
+    "kicker": "Completed home",
+    "title": "The Reyes Cabin",
+    "body": "2 Modules, Gable Roof, Charcoal Cladding · Set in 4.5 hrs",
+    "rows": [
+     [
+      "Home",
+      "The Cabin"
+     ],
+     [
+      "Floor area",
+      "813 sq ft"
+     ]
+    ],
+    "actions": [
+     {
+      "label": "Load this config",
+      "set": {
+       "preset": "Cabin",
+       "clad": "Charcoal",
+       "roof": "Gable"
+      }
+     }
+    ]
+   },
+   "hl": [
+    "village.hl",
+    15
+   ]
+  },
+  "nb-6": {
+   "on": "village",
+   "anchor": "n-6",
+   "text": "",
+   "look": "info",
+   "info": {
+    "kicker": "Completed home",
+    "title": "The Brennan House",
+    "body": "3 Modules, Flat Roof, Signature mix Cladding · Set in 6 hrs",
+    "rows": [
+     [
+      "Home",
+      "The Standard"
+     ],
+     [
+      "Floor area",
+      "1,084 sq ft"
+     ]
+    ],
+    "actions": [
+     {
+      "label": "Load this config",
+      "set": {
+       "preset": "Standard",
+       "clad": "Signature mix",
+       "roof": "Flat"
+      }
+     }
+    ]
+   },
+   "hl": [
+    "village.hl",
+    16
+   ]
   }
  },
  "moves": {
@@ -540,12 +988,44 @@
    ],
    "loop": true
   },
+  "morning": {
+   "drives": [
+    "site.auto"
+   ],
+   "keys": [
+    [
+     0,
+     1
+    ],
+    [
+     9,
+     1.5
+    ]
+   ],
+   "hold": true
+  },
+  "afternoon": {
+   "drives": [
+    "site.auto"
+   ],
+   "keys": [
+    [
+     0,
+     1.5
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "hold": true
+  },
   "clock": {
    "drives": [
     "sheet.clock",
     "studio.clock",
     "factory.clock",
-    "map.clock",
+    "access.clock",
     "village.clock"
    ],
    "keys": [
@@ -571,10 +1051,10 @@
     "preset"
    ],
    "values": [
-    1085,
-    1030,
+    813,
+    1084,
     1572,
-    2170
+    1897
    ],
    "unit": "sq ft"
   },
@@ -585,9 +1065,9 @@
    ],
    "values": [
     2,
-    2,
     3,
-    4
+    4,
+    5
    ]
   },
   {
@@ -596,10 +1076,10 @@
     "preset"
    ],
    "values": [
-    9,
+    8,
     9,
     10,
-    12
+    11
    ]
   },
   {
@@ -615,74 +1095,74 @@
    "values": [
     [
      [
-      228,
-      241
+      194,
+      203
      ],
      [
-      222,
-      235
+      189,
+      198
      ],
      [
-      231,
-      245
+      192,
+      201
      ],
      [
-      236,
-      250
+      197,
+      206
      ]
     ],
     [
      [
-      221,
-      234
+      253,
+      264
      ],
      [
-      216,
-      228
+      248,
+      259
      ],
      [
-      224,
-      237
+      251,
+      262
      ],
      [
-      229,
-      243
+      256,
+      267
      ]
     ],
     [
      [
-      330,
-      350
-     ],
-     [
-      322,
-      341
+      341,
+      353
      ],
      [
       336,
-      356
+      348
      ],
      [
-      342,
-      363
+      339,
+      351
+     ],
+     [
+      344,
+      356
      ]
     ],
     [
      [
-      445,
-      471
+      407,
+      421
      ],
      [
-      434,
-      460
+      402,
+      416
      ],
      [
-      452,
-      479
+      405,
+      419
      ],
      [
-      461,
-      488
+      410,
+      424
      ]
     ]
    ]
@@ -708,99 +1188,89 @@
   {
    "step": "overview",
    "hold": 6,
-   "title": "The whole sheet",
-   "text": "One home's journey, drawing by drawing."
+   "title": "Overview",
+   "text": "Five steps from blank lot to lit windows. Follow the tour, or click any blueprint detail to inspect how it’s built."
   },
   {
    "step": "design",
-   "hold": 7,
+   "hold": 8,
    "set": {
     "preset": "Family",
-    "explode": "Apart"
+    "explode": "Roofs off"
    },
+   "spot": "m-bath",
    "title": "Design",
-   "text": "Five module types make every home. This is the Family, pulled apart."
+   "text": "Start with your footprint. Click any module to inspect its specs, or switch roof pitch and cladding to update the entire sheet."
   },
   {
    "step": "build",
-   "hold": 7,
+   "hold": 8,
    "set": {
-    "week": "Week 6"
+    "xray": "Framing"
    },
    "title": "Build",
-   "text": "Week six: the modules are on the line while the pads are poured on site."
-  },
-  {
-   "step": "build-wall",
-   "hold": 6,
-   "set": {
-    "layers": "Apart"
-   },
-   "title": "A wall",
-   "text": "Frame, services, insulation, cladding: finished at the station."
+   "text": "Built indoors in five laser-leveled stations. Click any bay—or toggle X-ray mode—to see inside the walls."
   },
   {
    "step": "move",
-   "hold": 7,
+   "hold": 9,
    "set": {
-    "site": "Catskills",
-    "route": "Shortest"
+    "xray": "Finished",
+    "site": "Wooded / narrow"
    },
    "title": "Move",
-   "text": "The shortcut has a bridge too low for the load; the legal route goes round."
+   "text": "Engineered for real country roads. Test four site conditions to see how modules clear narrow lanes, slopes, and bridges."
   },
   {
    "step": "set",
-   "hold": 11,
-   "title": "Set",
-   "text": "From the first module at eight to sealed by four."
+   "hold": 10,
+   "set": {
+    "hour": "08:00"
+   },
+   "play": "morning",
+   "title": "Set · morning",
+   "text": "08:00 to 12:00: Modules fly off the flatbed onto steel piers—18 minutes per pick, zero concrete curing delays."
+  },
+  {
+   "step": "set",
+   "hold": 9,
+   "play": "afternoon",
+   "title": "Set · sealed",
+   "text": "By 16:00, the roof is locked, seams are gasket-sealed, and utilities connect at a single plug-and-play manifold."
   },
   {
    "step": "live",
-   "hold": 7,
+   "hold": 8,
    "set": {
     "dusk": "Evening"
    },
    "title": "Live",
-   "text": "Evening in the neighbourhood."
+   "text": "Switch to Evening to see the home glow, or click neighboring Fieldhouses to explore real configurations."
   },
   {
    "step": "live",
-   "hold": 4,
+   "hold": 5,
    "quote": true,
-   "title": "Price yours",
-   "text": "Your configuration goes with the request."
+   "title": "Price",
+   "text": "Your selections are already calculated. Open the estimate drawer to lock in your spec and request a site feasibility check."
   }
  ],
  "quote": {
   "title": "Price a home",
-  "intro": "Your home as you configured it, priced for your plot.",
+  "intro": "Your selections are already priced. Lock in your spec and request a site feasibility check.",
   "desks": [
    {
-    "name": "Northeast team",
+    "name": "site feasibility team",
     "match": [
-     "Catskills",
-     "Poconos",
-     "NY",
-     "PA",
-     "NJ"
-    ]
-   },
-   {
-    "name": "Mid-Atlantic team",
-    "match": [
-     "Shenandoah",
-     "Chesapeake",
-     "VA",
-     "MD"
+     ""
     ]
    }
   ],
   "cargo": [
    "Cabin",
-   "Studio",
+   "Standard",
    "Family",
-   "Hillside"
+   "Compound"
   ],
   "volumes": [
    "Within 6 months",
@@ -815,8 +1285,8 @@
    "destination": "",
    "cargo": "Home",
    "volume": "Move in",
-   "send": "Send to the",
-   "reply": "A home advisor replies within one business day, with your home and route attached.",
+   "send": "Request a check from the",
+   "reply": "A home advisor replies within one business day with your site feasibility check, your spec and estimate attached.",
    "originAsk": "Where is your plot?",
    "cargoKey": "home"
   },
@@ -825,6 +1295,104 @@
    "cladding": "clad",
    "roof": "roof",
    "site": "site"
+  },
+  "estimate": {
+   "title": "Your configuration",
+   "rows": [
+    {
+     "label": "Layout",
+     "text": "The {{preset}} ({{preset|813;1,084;1,572;1,897}} sq ft)",
+     "cost": {
+      "knobs": [
+       "preset"
+      ],
+      "values": [
+       189000,
+       248000,
+       336000,
+       402000
+      ]
+     }
+    },
+    {
+     "label": "Roof & cladding",
+     "text": "{{roof}} roof · {{clad}}",
+     "plus": true,
+     "cost": {
+      "knobs": [
+       "clad",
+       "roof"
+      ],
+      "values": [
+       [
+        4800,
+        16300
+       ],
+       [
+        0,
+        11500
+       ],
+       [
+        3200,
+        14700
+       ],
+       [
+        7900,
+        19400
+       ]
+      ]
+     }
+    },
+    {
+     "label": "Site delivery",
+     "text": "{{site}}",
+     "est": true,
+     "cost": {
+      "knobs": [
+       "site",
+       "preset"
+      ],
+      "values": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        6800,
+        10200,
+        13600,
+        17000
+       ],
+       [
+        13600,
+        20400,
+        27200,
+        34000
+       ],
+       [
+        3000,
+        4500,
+        6000,
+        7500
+       ]
+      ]
+     }
+    },
+    {
+     "label": "One-day crane set",
+     "text": "Crane, crew and rigging"
+    }
+   ],
+   "total": {
+    "label": "Estimated turnkey total",
+    "spread": [
+     1,
+     1.09
+    ],
+    "note": "Excludes local site prep & utility trenching"
+   }
   }
  },
  "steps": [
@@ -832,10 +1400,10 @@
    "id": "overview",
    "layout": "lab",
    "set": {
-    "hour": "12:30",
-    "wind": "0",
+    "hour": "08:00",
     "dusk": "Day",
-    "gap": "Closed"
+    "gap": "Closed",
+    "bay": "Line"
    },
    "pins": [
     "st-design",
@@ -843,7 +1411,8 @@
     "st-move",
     "st-set",
     "st-live"
-   ]
+   ],
+   "move": 1.5
   },
   {
    "id": "design",
@@ -856,17 +1425,22 @@
    ],
    "counters": true,
    "set": {
-    "hour": "12:30",
-    "wind": "0",
+    "hour": "08:00",
     "dusk": "Day",
-    "gap": "Closed"
+    "gap": "Closed",
+    "bay": "Line"
    },
    "pins": [
-    "next-build"
+    "next-build",
+    "m-living",
+    "m-kitchen",
+    "m-bath",
+    "m-bedroom",
+    "m-bedroom2"
    ],
    "card": {
     "title": "01 · Design",
-    "body": "**Choose your home.** Four homes from the same five modules. Pick one, its cladding and its roof, then pull it apart on the drawing."
+    "body": "**Start with your footprint.** Click any module to inspect its specs, or switch roof pitch and cladding to update the entire sheet."
    },
    "handles": [
     {
@@ -875,7 +1449,8 @@
      "from": "ex-a",
      "to": "ex-b",
      "label": "Explode",
-     "side": 1
+     "side": 1,
+     "titleEnd": true
     }
    ],
    "callouts": [
@@ -892,47 +1467,47 @@
       1
      ]
     }
-   ]
+   ],
+   "move": 1.5
   },
   {
    "id": "build",
    "layout": "lab",
+   "controls": [
+    "xray"
+   ],
    "set": {
-    "hour": "12:30",
-    "wind": "0",
+    "hour": "08:00",
     "dusk": "Day",
-    "gap": "Closed"
+    "gap": "Closed",
+    "bay": "Line"
    },
    "pins": [
     "next-move",
+    "bay-1",
+    "bay-2",
+    "bay-3",
+    "bay-4",
+    "bay-5",
     "open-wall"
    ],
    "card": {
     "title": "02 · Build",
-    "body": "**Built indoors, in ten weeks.** Five stations, a module a day off the line, while the site crew pours the pads. Drag the week along the chart."
+    "body": "**Built indoors in five laser-leveled stations.** Click any bay—or toggle X-ray mode—to see inside the walls."
    },
-   "handles": [
-    {
-     "knob": "week",
-     "on": "factory",
-     "from": "wk-a",
-     "to": "wk-b",
-     "label": "Week",
-     "now": "wk-now",
-     "every": 5
-    }
-   ],
-   "callouts": []
+   "move": 1.5
   },
   {
-   "id": "build-wall",
+   "id": "build-1",
    "layout": "lab",
+   "controls": [
+    "xray"
+   ],
    "set": {
-    "hour": "12:30",
-    "wind": "0",
+    "hour": "08:00",
     "dusk": "Day",
     "gap": "Closed",
-    "layers": "Apart"
+    "bay": "01"
    },
    "switcher": {
     "label": "Build",
@@ -942,25 +1517,381 @@
       "go": "build"
      },
      {
+      "label": "01 Floor",
+      "go": "build-1"
+     },
+     {
+      "label": "02 Walls",
+      "go": "build-2"
+     },
+     {
+      "label": "03 Services",
+      "go": "build-3"
+     },
+     {
+      "label": "04 Cladding",
+      "go": "build-4"
+     },
+     {
+      "label": "05 Wrapped",
+      "go": "build-5"
+     },
+     {
+      "label": "A wall",
+      "go": "build-wall"
+     }
+    ]
+   },
+   "inspector": {
+    "kicker": "Station 01 · Floor",
+    "title": "Engineered Structural Chassis",
+    "body": "Precision-milled LVL timber frame with R-42 closed-cell underbelly insulation and pre-routed radiant loops. Built on laser-leveled steel jigs.",
+    "stamp": "Laser tolerance ±1/16″",
+    "saved": {
+     "ours": "2 days",
+     "theirs": "3 wks",
+     "k": 0.09523809523809523
+    },
+    "next": {
+     "label": "02 Walls →",
+     "go": "build-2"
+    }
+   },
+   "move": 1.5
+  },
+  {
+   "id": "build-2",
+   "layout": "lab",
+   "controls": [
+    "xray"
+   ],
+   "set": {
+    "hour": "08:00",
+    "dusk": "Day",
+    "gap": "Closed",
+    "bay": "02"
+   },
+   "switcher": {
+    "label": "Build",
+    "items": [
+     {
+      "label": "The line",
+      "go": "build"
+     },
+     {
+      "label": "01 Floor",
+      "go": "build-1"
+     },
+     {
+      "label": "02 Walls",
+      "go": "build-2"
+     },
+     {
+      "label": "03 Services",
+      "go": "build-3"
+     },
+     {
+      "label": "04 Cladding",
+      "go": "build-4"
+     },
+     {
+      "label": "05 Wrapped",
+      "go": "build-5"
+     },
+     {
+      "label": "A wall",
+      "go": "build-wall"
+     }
+    ]
+   },
+   "inspector": {
+    "kicker": "Station 02 · Walls",
+    "title": "Airtight Panelized Envelope",
+    "body": "CNC-cut wall cassettes craned onto the chassis indoors. Triple-pane glazing installed before the home ever sees rain.",
+    "stamp": "0.6 ACH50 · Passive spec",
+    "saved": {
+     "ours": "3 days",
+     "theirs": "5 wks",
+     "k": 0.08571428571428572
+    },
+    "prev": {
+     "label": "← 01 Floor",
+     "go": "build-1"
+    },
+    "next": {
+     "label": "03 Services →",
+     "go": "build-3"
+    }
+   },
+   "move": 1.5
+  },
+  {
+   "id": "build-3",
+   "layout": "lab",
+   "controls": [
+    "xray"
+   ],
+   "set": {
+    "hour": "08:00",
+    "dusk": "Day",
+    "gap": "Closed",
+    "bay": "03"
+   },
+   "switcher": {
+    "label": "Build",
+    "items": [
+     {
+      "label": "The line",
+      "go": "build"
+     },
+     {
+      "label": "01 Floor",
+      "go": "build-1"
+     },
+     {
+      "label": "02 Walls",
+      "go": "build-2"
+     },
+     {
+      "label": "03 Services",
+      "go": "build-3"
+     },
+     {
+      "label": "04 Cladding",
+      "go": "build-4"
+     },
+     {
+      "label": "05 Wrapped",
+      "go": "build-5"
+     },
+     {
+      "label": "A wall",
+      "go": "build-wall"
+     }
+    ]
+   },
+   "inspector": {
+    "kicker": "Station 03 · Services",
+    "title": "Plug-and-Play Mechanicals",
+    "body": "Electrical, plumbing, and ERV fresh-air ductwork run in open bays, pressure-tested, and documented before walls close.",
+    "stamp": "100% pressure tested",
+    "saved": {
+     "ours": "4 days",
+     "theirs": "6 wks",
+     "k": 0.09523809523809523
+    },
+    "prev": {
+     "label": "← 02 Walls",
+     "go": "build-2"
+    },
+    "next": {
+     "label": "04 Cladding →",
+     "go": "build-4"
+    }
+   },
+   "move": 1.5
+  },
+  {
+   "id": "build-4",
+   "layout": "lab",
+   "controls": [
+    "xray"
+   ],
+   "set": {
+    "hour": "08:00",
+    "dusk": "Day",
+    "gap": "Closed",
+    "bay": "04"
+   },
+   "switcher": {
+    "label": "Build",
+    "items": [
+     {
+      "label": "The line",
+      "go": "build"
+     },
+     {
+      "label": "01 Floor",
+      "go": "build-1"
+     },
+     {
+      "label": "02 Walls",
+      "go": "build-2"
+     },
+     {
+      "label": "03 Services",
+      "go": "build-3"
+     },
+     {
+      "label": "04 Cladding",
+      "go": "build-4"
+     },
+     {
+      "label": "05 Wrapped",
+      "go": "build-5"
+     },
+     {
+      "label": "A wall",
+      "go": "build-wall"
+     }
+    ]
+   },
+   "inspector": {
+    "kicker": "Station 04 · Cladding",
+    "title": "Ventilated Rainscreen ({{clad}})",
+    "body": "Factory-finished siding mounted over a 3/4″ drainage cavity. Zero on-site scaffolding or weather delays.",
+    "stamp": "Moisture-sealed",
+    "saved": {
+     "ours": "3 days",
+     "theirs": "4 wks",
+     "k": 0.10714285714285714
+    },
+    "prev": {
+     "label": "← 03 Services",
+     "go": "build-3"
+    },
+    "next": {
+     "label": "05 Wrapped →",
+     "go": "build-5"
+    }
+   },
+   "move": 1.5
+  },
+  {
+   "id": "build-5",
+   "layout": "lab",
+   "controls": [
+    "xray"
+   ],
+   "set": {
+    "hour": "08:00",
+    "dusk": "Day",
+    "gap": "Closed",
+    "bay": "05"
+   },
+   "switcher": {
+    "label": "Build",
+    "items": [
+     {
+      "label": "The line",
+      "go": "build"
+     },
+     {
+      "label": "01 Floor",
+      "go": "build-1"
+     },
+     {
+      "label": "02 Walls",
+      "go": "build-2"
+     },
+     {
+      "label": "03 Services",
+      "go": "build-3"
+     },
+     {
+      "label": "04 Cladding",
+      "go": "build-4"
+     },
+     {
+      "label": "05 Wrapped",
+      "go": "build-5"
+     },
+     {
+      "label": "A wall",
+      "go": "build-wall"
+     }
+    ]
+   },
+   "inspector": {
+    "kicker": "Station 05 · Wrapped",
+    "title": "Transit-Ready Weather Shield",
+    "body": "Each module is heat-shrunk in UV-stabilized marine wrap and bolted to a custom steel transport cradle.",
+    "stamp": "DOT road certified",
+    "rows": [
+     [
+      "Prep",
+      "1 day"
+     ],
+     [
+      "Your home",
+      "{{preset|2;3;4;5}} loads, in set order"
+     ]
+    ],
+    "prev": {
+     "label": "← 04 Cladding",
+     "go": "build-4"
+    },
+    "next": {
+     "label": "03 Move →",
+     "go": "move"
+    }
+   },
+   "move": 1.5
+  },
+  {
+   "id": "build-wall",
+   "layout": "lab",
+   "controls": [
+    "xray"
+   ],
+   "set": {
+    "hour": "08:00",
+    "dusk": "Day",
+    "gap": "Closed",
+    "bay": "Line",
+    "xray": "MEP & insulation"
+   },
+   "switcher": {
+    "label": "Build",
+    "items": [
+     {
+      "label": "The line",
+      "go": "build"
+     },
+     {
+      "label": "01 Floor",
+      "go": "build-1"
+     },
+     {
+      "label": "02 Walls",
+      "go": "build-2"
+     },
+     {
+      "label": "03 Services",
+      "go": "build-3"
+     },
+     {
+      "label": "04 Cladding",
+      "go": "build-4"
+     },
+     {
+      "label": "05 Wrapped",
+      "go": "build-5"
+     },
+     {
       "label": "A wall",
       "go": "build-wall"
      }
     ]
    },
    "card": {
-    "title": "02 · Build — a wall",
-    "body": "**Four layers, made in a day.** Each wall leaves its station finished: frame, services, insulation, cladding. Pull it apart."
+    "title": "02 · Build — a wall section",
+    "body": "**Every layer, made in a day.** Each wall leaves its station finished. Switch the X-ray to MEP & insulation to read each layer’s R-value."
    },
-   "handles": [
-    {
-     "knob": "layers",
-     "on": "factory",
-     "from": "ly-a",
-     "to": "ly-b",
-     "label": "Pull apart"
-    }
-   ],
    "callouts": [
+    {
+     "on": "factory",
+     "anchor": "cladding",
+     "text": "Wall assembly · 4 layers · R-29",
+     "at": [
+      1000,
+      230
+     ],
+     "knob": "xray",
+     "stops": [
+      0
+     ]
+    },
     {
      "on": "factory",
      "anchor": "frame",
@@ -972,6 +1903,10 @@
      "hl": [
       "factory.hl",
       14
+     ],
+     "knob": "xray",
+     "stops": [
+      1
      ]
     },
     {
@@ -985,6 +1920,10 @@
      "hl": [
       "factory.hl",
       13
+     ],
+     "knob": "xray",
+     "stops": [
+      1
      ]
     },
     {
@@ -998,6 +1937,10 @@
      "hl": [
       "factory.hl",
       12
+     ],
+     "knob": "xray",
+     "stops": [
+      1
      ]
     },
     {
@@ -1011,48 +1954,191 @@
      "hl": [
       "factory.hl",
       11
+     ],
+     "knob": "xray",
+     "stops": [
+      1
+     ]
+    },
+    {
+     "on": "factory",
+     "anchor": "frame",
+     "text": "2×6 LVL studs @ 24″ o.c.",
+     "at": [
+      1000,
+      167
+     ],
+     "hl": [
+      "factory.hl",
+      14
+     ],
+     "knob": "xray",
+     "stops": [
+      2
+     ]
+    },
+    {
+     "on": "factory",
+     "anchor": "utilities",
+     "text": "Service cavity · R-6 board",
+     "at": [
+      1000,
+      203
+     ],
+     "hl": [
+      "factory.hl",
+      13
+     ],
+     "knob": "xray",
+     "stops": [
+      2
+     ]
+    },
+    {
+     "on": "factory",
+     "anchor": "insulation",
+     "text": "Mineral wool batts · R-23",
+     "at": [
+      1000,
+      260
+     ],
+     "hl": [
+      "factory.hl",
+      12
+     ],
+     "knob": "xray",
+     "stops": [
+      2
+     ]
+    },
+    {
+     "on": "factory",
+     "anchor": "cladding",
+     "text": "Rainscreen · ¾″ cavity · wall R-29",
+     "at": [
+      1000,
+      292
+     ],
+     "hl": [
+      "factory.hl",
+      11
+     ],
+     "knob": "xray",
+     "stops": [
+      2
      ]
     }
-   ]
+   ],
+   "move": 1.5
   },
   {
    "id": "move",
    "layout": "lab",
    "controls": [
-    "site",
-    "route"
+    "site"
    ],
    "set": {
-    "hour": "12:30",
-    "wind": "0",
+    "hour": "08:00",
     "dusk": "Day",
-    "gap": "Closed"
+    "gap": "Closed",
+    "bay": "Line"
    },
    "pins": [
-    "next-set"
+    "next-set",
+    "mv-truck",
+    "mv-load"
    ],
    "card": {
     "title": "03 · Move",
-    "body": "**A wide load, planned.** Each module rides a low-bed with escorts, by daylight, on roads cleared for its height. Pick a site, then try the shortcut."
-   }
+    "body": "**Engineered for real country roads.** Test four site conditions to see how modules clear narrow lanes, slopes, and bridges."
+   },
+   "inspector": {
+    "knob": "site",
+    "each": [
+     {
+      "kicker": "Site access · Open lot",
+      "title": "Direct Highway to Pad",
+      "body": "Standard flatbed backs straight to the crane pad. Zero transfer staging required.",
+      "rows": [
+       [
+        "Loads",
+        "{{preset|2;3;4;5}} trucks · 1 pilot car each"
+       ],
+       [
+        "Est. delivery",
+        "Included in base"
+       ]
+      ]
+     },
+     {
+      "kicker": "Site access · Wooded / narrow",
+      "title": "Tight Country Lanes",
+      "body": "Modules ship at 13′6″ max width to clear 14′ tree canopies and tight driveway turns without clearing mature trees.",
+      "rows": [
+       [
+        "Loads",
+        "{{preset|2;3;4;5}} trucks · 1 pilot car each"
+       ],
+       [
+        "Est. delivery",
+        "+$3,400 a load"
+       ]
+      ]
+     },
+     {
+      "kicker": "Site access · Steep / sloped",
+      "title": "Off-Road Staging Transfer",
+      "body": "Flatbeds stage at the nearest paved pullout; a hydraulic self-propelled transporter walks each module up grades up to 12%.",
+      "rows": [
+       [
+        "Loads",
+        "{{preset|2;3;4;5}} transfers"
+       ],
+       [
+        "Est. delivery",
+        "+$6,800 a load"
+       ]
+      ]
+     },
+     {
+      "kicker": "Site access · Low bridge",
+      "title": "Standard DOT Envelope",
+      "body": "Splitting the home into {{preset|2;3;4;5}} independent modules keeps every load under standard highway bridge heights—no utility line lifts required.",
+      "rows": [
+       [
+        "Load height",
+        "{{roof|12′-7″;13′-1″}}"
+       ],
+       [
+        "Est. delivery",
+        "+$1,500 a load"
+       ]
+      ]
+     }
+    ]
+   },
+   "move": 1.5
   },
   {
    "id": "set",
    "layout": "lab",
    "set": {
-    "wind": "0",
     "dusk": "Day",
     "gap": "Closed",
-    "hour": "07:45"
+    "hour": "08:00",
+    "bay": "Line"
    },
    "idle": "day",
    "pins": [
     "next-live",
-    "open-joint"
+    "open-joint",
+    "pin-pier",
+    "pin-seam",
+    "pin-umb"
    ],
    "card": {
     "title": "04 · Set",
-    "body": "**Set in one day.** Drag the day: each module arrives, the crane sets it, the next truck comes. Then push the wind past the crane's limit."
+    "body": "**Set in one day.** Scrub the day from 08:00 to 16:00, or jump to a milestone. Then open a pin to see how it connects."
    },
    "handles": [
     {
@@ -1062,42 +2148,62 @@
      "to": "day-b",
      "label": "Crane day",
      "now": "day-now",
-     "every": 4
-    },
-    {
-     "knob": "wind",
-     "on": "site",
-     "from": "wind-a",
-     "to": "wind-b",
-     "label": "Wind, mph",
-     "every": 2,
-     "side": -1
+     "every": 4,
+     "marks": [
+      {
+       "stop": "08:00",
+       "label": "Rigged",
+       "title": "Crane Rigged & Pad Verified",
+       "text": "120-ton mobile crane positioned on temporary steel mats. Laser-checked foundation piers ready for first pick."
+      },
+      {
+       "stop": "09:30",
+       "label": "Core set",
+       "title": "Core Modules Set",
+       "text": "Living and Bath Core modules flown in sequence (18 minutes per pick). Guided onto steel locating pins."
+      },
+      {
+       "stop": "11:45",
+       "label": "Bolt-up",
+       "title": "Structural Bolt-Up",
+       "text": "Crew torques inter-module steel tie plates and compresses structural acoustic gaskets."
+      },
+      {
+       "stop": "13:30",
+       "label": "Sealed",
+       "title": "Roof & Weather Seal",
+       "text": "Roof ridges locked ({{roof}}), EPDM seam membranes heat-welded. Home is 100% weather-tight."
+      },
+      {
+       "stop": "15:30",
+       "label": "Hookup",
+       "title": "Utility Manifold Hookup",
+       "text": "Single-point water, power, and sewer umbilical connected beneath the Bath Core. Ready for final finish."
+      }
+     ]
     }
    ],
    "callouts": [
     {
      "on": "site",
      "anchor": "crane",
-     "text": "Tower crane · 60 ft jib",
+     "text": "120-ton mobile crane · steel mats",
      "at": [
       1060,
       150
-     ],
-     "hl": [
-      "site.hl",
-      1
      ]
     }
-   ]
+   ],
+   "move": 1.5
   },
   {
    "id": "set-joint",
    "layout": "lab",
    "set": {
     "hour": "16:00",
-    "wind": "0",
     "dusk": "Day",
-    "gap": "Open"
+    "gap": "Open",
+    "bay": "Line"
    },
    "switcher": {
     "label": "Set",
@@ -1123,7 +2229,8 @@
      "from": "gap-a",
      "to": "gap-b",
      "label": "Lift",
-     "side": -1
+     "side": -1,
+     "titleEnd": true
     }
    ],
    "callouts": [
@@ -1154,7 +2261,8 @@
       500
      ]
     }
-   ]
+   ],
+   "move": 1.5
   },
   {
    "id": "live",
@@ -1163,14 +2271,24 @@
     "dusk"
    ],
    "set": {
-    "hour": "12:30",
-    "wind": "0",
-    "gap": "Closed"
+    "hour": "16:00",
+    "gap": "Closed",
+    "bay": "Line"
    },
-   "pins": [],
+   "pins": [
+    "y-roof",
+    "y-glass",
+    "y-deck",
+    "nb-1",
+    "nb-2",
+    "nb-3",
+    "nb-4",
+    "nb-5",
+    "nb-6"
+   ],
    "card": {
     "title": "05 · Live",
-    "body": "**Your home, among neighbours.** Homes from the same five modules, each set in a day. Switch to the evening, then price yours."
+    "body": "**Your home, among neighbours.** Switch to Evening to see the home glow, or click neighboring Fieldhouses to explore real configurations."
    },
    "callouts": [
     {
@@ -1183,10 +2301,15 @@
      ],
      "hl": [
       "village.hl",
-      1
+      2
      ]
     }
-   ]
+   ],
+   "move": 1.5
   }
+ ],
+ "flight": [
+  0.6,
+  0.8
  ]
 }

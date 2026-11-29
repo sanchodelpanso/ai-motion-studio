@@ -117,6 +117,8 @@ export class LessonPlayer extends HTMLElement {
   private shownOnce = false;
   /** The atlas chrome's guided tour: the stop it is at, since when (or how far in when paused). */
   private tourRun: { i: number; t0: number; el: number; paused: boolean; timer: number; spotT: number } | null = null;
+  /** The move a tour stop plays (in place of its step's idle one), let go at the next stop. */
+  private tourMove: string | null = null;
 
   connectedCallback() { if (!this.loading) { this.loading = true; this.load().catch(e => { console.error('[lesson]', e); this.textContent = `The lesson did not load: ${(e as Error).message}`; }); } }
   disconnectedCallback() { this.dispose(); }
@@ -231,6 +233,8 @@ export class LessonPlayer extends HTMLElement {
     // a piece that starts quiet stays so until the visitor turns sound on (their choice is kept from then)
     if (lesson.sound === 'off') { let chosen = false; try { chosen = localStorage.getItem('lesson-player:muted') !== null; } catch { /* storage off */ } if (!chosen) this.sound.muted = true; }
     ui.setMuted(this.sound.muted);
+    // a part may ask for a sound of the world (a module seating on its piers): only while this player is the page's
+    (globalThis as { __lessonSound?: (kind: string) => void }).__lessonSound = kind => { if (kind === 'thud' && this.isConnected) this.sound.thud(); };
     this.state = this.restore();
     for (const [name, k] of Object.entries(lesson.knobs)) this.shown[name] = (this.state.knobs[name] ?? 0) / (k.stops.length - 1);
     try {
@@ -483,9 +487,9 @@ export class LessonPlayer extends HTMLElement {
     const same = from.view3d.every((v, i) => Math.abs(v - (to.view3d[i] ?? v)) < 1e-6);
     this.t = this.target = at;
     if (same) { this.flight = null; this.invalidate(); return; }
-    const path = flightPath(from.view3d, to.view3d);
-    this.flight = { start: performance.now(), dur: path.dur * 1000, at: path.at, up3d: to.up3d };
-    this.emit('view', { flight: Math.round(path.dur * 10) / 10 });
+    const path = flightPath(from.view3d, to.view3d), [lo, hi] = this.lesson?.flight ?? [0, 99], dur = Math.max(lo, Math.min(hi, path.dur));
+    this.flight = { start: performance.now(), dur: dur * 1000, at: path.at, up3d: to.up3d };
+    this.emit('view', { flight: Math.round(dur * 10) / 10 });
     this.invalidate();
   }
 
@@ -503,7 +507,8 @@ export class LessonPlayer extends HTMLElement {
     this.writeUrl(false);
     if (source === 'input') {
       this.touch();
-      this.sound.clicks(Math.abs(index - prev));
+      const kind = k.sound ?? (k.style === 'chips' ? 'toggle' : 'clicks');
+      if (kind === 'toggle') this.sound.toggle(); else if (kind === 'tick') this.sound.ticks(Math.abs(index - prev)); else if (kind === 'clicks') this.sound.clicks(Math.abs(index - prev));
       this.emit('input', { knob: name, value: k.stops[index], from: k.stops[prev] });
       const note = k.notes?.[index];
       this.ui?.announce(`${k.label}: ${k.stops[index]}.${note ? ` ${note}.` : ''}`);
@@ -1112,6 +1117,8 @@ export class LessonPlayer extends HTMLElement {
     for (const [k, v] of Object.entries(it.set ?? {})) { const j = L.knobs[k]?.stops.indexOf(v) ?? -1; if (j >= 0) this.setKnob(k, j, 'set'); }
     const i = L.steps.findIndex(s => s.id === it.step);
     if (i >= 0 && i !== this.index()) this.go(i, false);
+    if (this.tourMove) { this.playing.delete(this.tourMove); this.tourMove = null; }
+    if (it.play && L.moves?.[it.play]) { const idle = L.steps[i]?.idle; if (idle) this.playing.delete(idle); this.play([it.play]); this.tourMove = it.play; }
     tr.t0 = performance.now(); tr.el = 0; tr.paused = false;
     clearTimeout(tr.spotT);
     if (it.spot) tr.spotT = window.setTimeout(() => this.ui?.atlas?.openSpot(it.spot!), 2600);
