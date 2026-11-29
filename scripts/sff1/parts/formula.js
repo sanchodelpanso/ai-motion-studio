@@ -6,7 +6,7 @@ function draw(c, p, ch, x) {
   slip(c, 0, 0, 440, 330, { a: clamp(a * 1.6), k });
   c.save(); c.globalAlpha *= clamp(a * 1.6);
   // σ = √( Σ (x − μ)² ÷ N ), laid out piece by piece so each term can light
-  const y = -70, S = p.size || 40;
+  const y = lerp(-6, -70, eio(clamp(ch.nshow || 0))), S = p.size || 40;
   const pieces = [['σ', 'it', 0, P.cobalt], [' = ', 'rm', 0], ['√', 'rm', 5], ['( ', 'rm', 5], ['Σ ', 'rm', 3], ['(', 'rm', 1], ['x', 'it', 1, P.stone], [' − ', 'rm', 1], ['μ', 'it', 1, P.cobalt], [')', 'rm', 1], ['²', 'rm', 2], [' ÷ ', 'rm', 4], ['N', 'it', 4], [' )', 'rm', 5]];
   c.font = SERIF(S, 500); let w = 0; const ws = pieces.map(q => { c.font = (q[1] === 'it' ? 'italic ' : '') + SERIF(q[0] === '²' ? S * .62 : S, 500); const m = c.measureText(q[0]).width; w += m; return m; });
   let xx = -w / 2;
@@ -28,6 +28,6 @@ function draw(c, p, ch, x) {
   if (ns > 0) { caps(c, 'N = ' + thou(nv) + ' days', 200, -134, { size: 18, col: ink, align: 'right', track: 2, w: 700, a: ns }); }
   if (rs > 0) { sym(c, 'σ', -120, 52, { size: 76, col: ink, under: role('cobalt', k), a: rs }); num(c, '= 0.92%', -72, 30, { size: 62, col: ink, align: 'left', a: rs }); }
   const ft = clamp(ch.footer || 0);
-  if (ft > 0) { rule(c, -190, 92, 190, 92, { col: role('soft', k), lw: 1.2, p: eout(ft) }); caps(c, 'Volatility  (standard deviation)', 0, 124, { size: 18, col: role('cobalt', k), align: 'center', track: 3.5, w: 700, a: clamp(ft * 2 - .4) }); }
+  if (ft > 0) { rule(c, -190, 92, 190, 92, { col: role('soft', k), lw: 1.2, p: eout(ft) }); caps(c, 'Volatility (standard deviation)', 0, 124, { size: 15, col: role('cobalt', k), align: 'center', track: 2.5, w: 700, a: clamp(ft * 2 - .4) }); }
   c.restore(); c.restore();
 }

@@ -1,0 +1,30 @@
+{
+ "$name": "formula",
+ "about": "The formula card: a wafer slip (440 × 330) with the standard deviation in serif maths, σ = √( Σ (x − μ)² ÷ N ), σ and μ underlined in cobalt and x in warm stone, its terms lighting in the order spoken; N = 5 DAYS ticking to N = 2,528 DAYS in its top right as small warm-stone blocks stream in from the histogram into Σ (cleared once the result prints); the result σ = 0.92% large; a ruled footer VOLATILITY (STANDARD DEVIATION). Centred on its place.",
+ "size": [440,330],
+ "params": {
+  "from": {
+   "kind": "list",
+   "default": [-700,120],
+   "about": "where the stream of blocks comes from, relative to the card's centre"
+  },
+  "size": {"kind":"number","default":40,"about":"the formula's type size"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"0 away; 1 in place"},
+  "lit": {
+   "kind": "number",
+   "default": 0,
+   "about": "which term is lit: 1 (x − μ), 2 the square, 3 Σ, 4 ÷ N, 5 the root; 0 none"
+  },
+  "n": {"kind":"progress","default":0,"about":"0 shows N = 5; 1 shows N = 2,528 (ticks between)"},
+  "nshow": {"kind":"progress","default":0,"about":"the N line shown"},
+  "stream": {"kind":"progress","default":0,"about":"blocks streaming into Σ while it runs 0 → 1"},
+  "result": {"kind":"progress","default":0,"about":"σ = 0.92% printed"},
+  "footer": {"kind":"progress","default":0,"about":"the ruled footer VOLATILITY (STANDARD DEVIATION)"},
+  "money": {"kind":"progress","default":0,"about":"the money line"},
+  "k": {"kind":"progress","default":0,"about":"0 on alabaster; 1 on obsidian"}
+ },
+ "code": {"file":"parts/formula/formula.js"},
+ "made": {"by":"hand","at":1795927261466}
+}

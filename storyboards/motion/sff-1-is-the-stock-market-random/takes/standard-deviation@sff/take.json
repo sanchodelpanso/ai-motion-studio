@@ -1,0 +1,37 @@
+{
+ "$name": "standard-deviation@sff",
+ "scene": "standard-deviation",
+ "length": 98.878,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the ground at the frame's centre, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"handY":360,"countAt":[1430,92]},"id":"hist","type":"histogram","about":"The Dow's histogram from SC 03: it steps left for CALM and ROUGH, waits as a small thumbnail top left while five days are worked, then returns large centre-left where its ±1σ band opens: σ = 0.92%, −0.88% to +0.96%.","means":"the Dow's ten years","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"The Dow, 1977–87","align":"left","tone":"muted","size":13},"id":"thumbname","type":"note","about":"THE DOW, 1977–87 under the thumbnail.","at":{"x":62,"y":284,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"piles","type":"twopiles","about":"Two outline piles with one middle: a narrow tall one CALM, a wide low one ROUGH with a crimson far day that hurts.","means":"width is risk","at":{"x":1180,"y":520,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"work","type":"sdslip","about":"The five-day working on one slip: tiles, dots, the average, distances, squares, the root, the band, one ledger line at a time.","means":"standard deviation from five days","at":{"x":970,"y":450,"a":1,"rot":0,"sc":1}},
+  {"params":{"from":[-720,310],"size":40},"id":"card","type":"formula","about":"The formula card: σ = √( Σ (x − μ)² ÷ N ), terms lit in spoken order, N = 5 → 2,528 DAYS, σ = 0.92%, VOLATILITY (STANDARD DEVIATION).","means":"the formula and its answer","at":{"x":1320,"y":290,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"money","type":"moneyslip","about":"$10,000 × 0.92% = $92: an ordinary day, about ±$90.","means":"sigma in money","at":{"x":1310,"y":560,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.1,7.839],"ids":["piles"],"why":"width is risk: calm against rough"},
+  {"at":[7.839,14.173],"ids":["work"],"why":"build it from five days"},
+  {"at":[14.173,21.621],"ids":["work"],"why":"five days and their average"},
+  {"at":[21.621,24.891],"ids":["work"],"why":"distances from the average"},
+  {"at":[24.891,35.448],"ids":["work"],"why":"the distances cancel to zero"},
+  {"at":[35.448,44.045],"ids":["work"],"why":"square each distance: the far days count more"},
+  {"at":[44.045,47.661],"ids":["work"],"why":"20 ÷ 5 = 4"},
+  {"at":[47.661,52.091],"ids":["work"],"why":"the square root: 2"},
+  {"at":[52.091,62.382],"ids":["work"],"why":"σ = 2%: the typical distance"},
+  {"at":[62.382,72.231],"ids":["card"],"why":"the formula, read in the order we built it"},
+  {"at":[72.231,74.582],"ids":["card","hist"],"why":"ten years of the Dow into the formula"},
+  {"at":[74.582,83.706],"ids":["hist","card"],"why":"σ = 0.92%: a typical day ends about that far from its average"},
+  {"at":[83.706,92.279],"ids":["card","hist"],"why":"its name: volatility"},
+  {"at":[92.279,98.878],"ids":["money"],"why":"about ±$90 on $10,000"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1795927262614,
+  "notes": "SC 04 staged by hand from plans/04-standard-deviation.md v2 (scripts/sff1/takes/04-standard-deviation.mjs)."
+ }
+}

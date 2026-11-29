@@ -124,6 +124,21 @@
    "kind": "progress",
    "default": 1,
    "about": "0 → .5 GAINS → under the right side; .5 → 1 ← LOSSES under the left"
+  },
+  "bandLabel": {
+   "kind": "progress",
+   "default": 0,
+   "about": "σ = 0.92% over the band and its edges −0.88% / +0.96%"
+  },
+  "breath": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the band widens once and settles as it runs 0 → 1"
+  },
+  "samples": {
+   "kind": "progress",
+   "default": 0,
+   "about": "four real days lifted out of the pile into a row above it at their returns (three inside the band, one outside)"
   }
  }
 }

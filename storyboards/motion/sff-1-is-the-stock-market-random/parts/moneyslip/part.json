@@ -1,0 +1,13 @@
+{
+ "$name": "moneyslip",
+ "about": "A small wafer slip (440 × 120) putting sigma in money: $10,000 × 0.92% = $92, the figure counting up from $0, and under it in tracked caps AN ORDINARY DAY: ABOUT ±$90. Centred on its place.",
+ "size": [460,120],
+ "params": {},
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"0 away; 1 in place"},
+  "count": {"kind":"progress","default":0,"about":"the dollar figure counts from $0 to $92"},
+  "sub": {"kind":"progress","default":0,"about":"the line AN ORDINARY DAY: ABOUT ±$90"}
+ },
+ "code": {"file":"parts/moneyslip/moneyslip.js"},
+ "made": {"by":"hand","at":1795927261673}
+}

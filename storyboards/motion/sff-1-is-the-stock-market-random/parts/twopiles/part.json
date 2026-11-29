@@ -1,0 +1,14 @@
+{
+ "$name": "twopiles",
+ "about": "Two small warm-stone stepped outline piles side by side with the same middle: a narrow tall one labelled CALM and a wide low one labelled ROUGH, a crimson tick marking one far loss day out on the wide one's left. Centred on its place.",
+ "size": [560,240],
+ "params": {},
+ "channels": {
+  "calm": {"kind":"progress","default":0,"about":"the narrow pile and CALM"},
+  "rough": {"kind":"progress","default":0,"about":"the wide pile and ROUGH"},
+  "tick": {"kind":"progress","default":0,"about":"the crimson far day on the wide pile"},
+  "out": {"kind":"progress","default":0,"about":"both fade away"}
+ },
+ "code": {"file":"parts/twopiles/twopiles.js"},
+ "made": {"by":"hand","at":1795927073447}
+}

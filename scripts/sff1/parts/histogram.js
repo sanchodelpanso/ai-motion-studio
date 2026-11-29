@@ -69,12 +69,23 @@ function draw(c, p, ch, x) {
     if (m === BINS) c.lineTo(_hBinX(BINS), HBASE); c.stroke(); c.restore();
   }
   // the ±1σ band
-  const bn = eout(clamp(ch.band || 0));
+  const bn = eout(clamp(ch.band || 0)), brt = 1 + .45 * Math.sin(Math.PI * clamp(ch.breath || 0));
   if (bn > 0) {
-    const x0 = HX(MU - SIG * bn), x1 = HX(MU + SIG * bn), cob = role('cobalt', k);
+    const x0 = HX(MU - SIG * bn * brt), x1 = HX(MU + SIG * bn * brt), cob = role('cobalt', k);
     c.save(); c.globalAlpha *= .16; c.fillStyle = cob; c.fillRect(x0, HBASE - HH, x1 - x0, HH); c.restore();
     rule(c, x0, HBASE, x0, HBASE - HH, { col: cob, lw: 1.5 }); rule(c, x1, HBASE, x1, HBASE - HH, { col: cob, lw: 1.5 });
+    const bl = eout(clamp(ch.bandLabel || 0));
+    if (bl > 0) { num(c, '−0.88%', x0 - 8, HBASE - HH + 18, { size: 22, col: cob, align: 'right', a: bl }); num(c, '+0.96%', x1 + 8, HBASE - HH + 18, { size: 22, col: cob, align: 'left', a: bl }); num(c, '±1σ', HX(MU) + 16, HBASE - HH - 30, { size: 24, col: cob, align: 'left', w: 500, a: bl }); }
   }
+  // four real days lifted out of the pile into a row above it, at their returns
+  const sp = clamp(ch.samples || 0);
+  if (sp > 0) [[52, 0], [1201, 2], [7, 3], [9, 1]].forEach(([i, j]) => {
+    const f = eout(clamp(sp * 1.6 - j * .2)); if (f <= 0) return;
+    const r = RET[i], tx = HX(r), ty = lerp(HBASE - 30, HBASE - HH - 130 + (j % 2) * 46, f), inside = Math.abs(r - MU) <= SIG;
+    c.save(); c.globalAlpha *= clamp(f * 2); c.fillStyle = P.slip; c.fillRect(tx - 44, ty - 17, 88, 34); c.strokeStyle = inside ? P.stoneDark : P.ink; c.lineWidth = inside ? 1.4 : 2.4; c.strokeRect(tx - 43.5, ty - 16.5, 87, 33); c.restore();
+    num(c, sgn(r, 1), tx, ty + 1, { size: 20, col: P.ink, align: 'center', a: clamp(f * 2) });
+    if (!inside) num(c, 'outside ±1σ', tx - 52, ty + 1, { size: 16, col: P.ink, align: 'right', a: clamp(f * 2) });
+  });
   // the average line
   const mu = clamp(ch.mu || 0);
   if (mu > 0) {

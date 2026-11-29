@@ -1,0 +1,29 @@
+{
+ "$name": "sdslip",
+ "about": "The five-day worked example of the standard deviation on a large wafer slip (1,080 × 740): five return tiles +2 0 +4 −2 +1 in a row, five warm-stone dots on a short return axis (−3 … +5, 60 px per unit) under them, a cobalt average mark at +1, each day's distance as an ink arrow on its own row with its signed length at its tip (the zero day a dot labelled 0), the arrows meeting in pairs to cancel, each distance squared into a true pale-stone square in its own column under its tile (areas 1, 1, 9, 9, 0), one square of area 4 with its side measured 2, a pale cobalt band −1 … +3 on the axis, and one large ledger line at a time along the bottom (the working, then σ = 2% STANDARD DEVIATION). Centred on its place.",
+ "size": [1080,740],
+ "params": {},
+ "channels": {
+  "in": {"kind":"progress","default":0,"about":"0 away; 1 lying in place"},
+  "tiles": {
+   "kind": "number",
+   "default": 0,
+   "about": "how many of the five tiles and dots are in (fractions fade the next in)"
+  },
+  "mean": {"kind":"progress","default":0,"about":"the cobalt average mark at +1"},
+  "dist": {"kind":"progress","default":0,"about":"the arrows from the mark to each dot and their signed lengths"},
+  "cancel": {"kind":"number","default":0,"about":"0 → 1 the arrows slide onto one row and cancel in pairs; 1 → 2 back"},
+  "square": {"kind":"progress","default":0,"about":"the arrows grow into squares in a row: 1, 1, 9, 9, 0"},
+  "root": {"kind":"progress","default":0,"about":"the squares give way to one square of area 4, its side measured 2"},
+  "band": {"kind":"progress","default":0,"about":"the side laid onto the axis as a pale cobalt band −1 … +3"},
+  "name": {"kind":"progress","default":0,"about":"σ = 2% and STANDARD DEVIATION in place of the ledger line"},
+  "lines": {
+   "kind": "number",
+   "default": 0,
+   "about": "which ledger line is shown (1 … 5; fractions cross-fade to the next): one at a time along the bottom"
+  },
+  "fold": {"kind":"progress","default":0,"about":"the working folds away (fades and shrinks to the top)"}
+ },
+ "code": {"file":"parts/sdslip/sdslip.js"},
+ "made": {"by":"hand","at":1795927261060}
+}
