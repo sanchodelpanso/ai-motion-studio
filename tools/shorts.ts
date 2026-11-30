@@ -14,9 +14,10 @@ import { extractJson } from '../src/storyboard/generate.ts';
 import {
   EMPTY_SETUP, MAX_FADE, MAX_PASSES, MAX_SEGMENTS, MAX_SHORTS, SHORT_AIM, SHORT_LIMITS, W_MIN, clockOf, cuesOnShort, fillWidth, mainCurve, measuredLines, momentAt, measuredPath, normalizeCamera,
   normalizePicks, normalizeSegments, retentionDrops, retentionPeaks, retentionRows, segmentStarts, shortDuration, viewersOf,
-  type CameraKey, type FrameSample, type ShortComment, type ShortPass, type ShortPlan, type ShortSegment, type ShortsDone, type ShortsJob, type ShortsReframeRequest,
+  type CameraKey, type FrameSample, type ShortComment, type ShortPass, type ShortPlan, type ShortSegment, type ShortsDone, type ShortsJob, type ShortsLoopRequest, type ShortsReframeRequest,
   type ShortsReviewRequest, type ShortsState, type ShortsStatus, type ShortsSuggestRequest,
 } from '../src/storyboard/shorts.ts';
+import { cuesPlayed, playedCut } from '../src/storyboard/shorts-loop.ts';
 import { durationOf, isPause, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { isBoardPiece, piecesOf, uploadLength, type UploadPiece } from '../src/storyboard/upload.ts';
 import { subtitleCues, type Cue } from '../src/voice/subtitles.ts';
@@ -65,12 +66,12 @@ export function updateShorts(board: string, change: (s: ShortsState) => ShortsSt
 }
 
 /** One Short changed; when its cut or camera changes, `edited` says when (an export older than that is out of date). */
-const changeShort = (board: string, id: string, change: (p: ShortPlan) => ShortPlan) => updateShorts(board, s => {
+export const changeShort = (board: string, id: string, change: (p: ShortPlan) => ShortPlan) => updateShorts(board, s => {
   if (!s.shorts.some(p => p.id === id)) throw fail(404, 'That Short is gone. Reload the page.');
   return { ...s, shorts: s.shorts.map(p => {
     if (p.id !== id) return p;
     const next = change(p);
-    return JSON.stringify([next.segments, next.camera]) !== JSON.stringify([p.segments, p.camera]) ? { ...next, edited: Date.now() } : next;
+    return JSON.stringify([next.segments, next.camera, next.loop]) !== JSON.stringify([p.segments, p.camera, p.loop]) ? { ...next, edited: Date.now() } : next;
   }) };
 });
 
@@ -78,13 +79,16 @@ export async function deleteShort(board: string, id: string): Promise<ShortsStat
   if (jobs.get(board)?.short === id) throw fail(409, 'This Short is being worked on: stop the run first.');
   const state = await updateShorts(board, s => ({ ...s, shorts: s.shorts.filter(p => p.id !== id) }));
   await rm(path.join(boardDir(board), id), { recursive: true, force: true });
+  const { loopDir } = await import('./shorts-loop.ts');
+  await rm(loopDir(board, id), { recursive: true, force: true });
   return state;
 }
 
 /** The creator's hand on a Short: its title, and its stretches (board seconds, each with the fade it comes in on). The camera keeps its keys, held to the new length. */
-export async function editShort(board: string, id: string, patch: { title?: string; segments?: ShortSegment[]; publish?: ShortPlan['publish'] }): Promise<ShortsState> {
+export async function editShort(board: string, id: string, patch: { title?: string; segments?: ShortSegment[]; publish?: ShortPlan['publish']; loop?: { on?: boolean; blend?: number } }): Promise<ShortsState> {
   const doc = await readStoryboard(board);
   return changeShort(board, id, p => {
+    if (patch.loop && !p.loop) throw fail(409, 'This Short has no loop yet: voice it first.');
     let segments = p.segments;
     if (patch.segments) {
       segments = patch.segments.map((g, i) => ({ from: g.from, to: g.to, ...(i && g.fade && g.fade > 0 && { fade: Math.min(MAX_FADE, g.fade) }) }));
@@ -93,6 +97,7 @@ export async function editShort(board: string, id: string, patch: { title?: stri
         throw fail(400, `A Short is 1 to ${MAX_SEGMENTS} stretches inside the video, ${SHORT_LIMITS[0]}–${SHORT_LIMITS[1]} s in all.`);
     }
     return { ...p, ...(patch.title !== undefined && { title: patch.title.trim().slice(0, 100) || p.title }), ...(patch.publish && { publish: { ...patch.publish, ...(p.publish?.uploaded && { uploaded: p.publish.uploaded }) } }),
+      ...(patch.loop && { loop: { ...p.loop!, ...(patch.loop.on !== undefined && { on: patch.loop.on }), ...(patch.loop.blend !== undefined && { blend: Math.min(MAX_FADE, Math.max(0, patch.loop.blend)) }) } }),
       segments, camera: patch.segments ? normalizeCamera(p.camera, shortDuration(segments)) : p.camera };
   });
 }
@@ -178,7 +183,7 @@ function videoNumbers(up: Upload): string {
 export async function shortScript(board: string, id: string) {
   const up = await readUpload(board), plan = up.state.shorts.find(p => p.id === id);
   if (!plan) throw fail(404, 'That Short is gone. Reload the page.');
-  return { doc: up.doc, plan, video: up.state.setup.video, said: cuesOnShort(up.cues, plan.segments).map(c => c.text).join(' ').replace(/\s+/g, ' ').trim() };
+  return { doc: up.doc, plan, video: up.state.setup.video, said: cuesPlayed(up.cues, playedCut(plan)).map(c => c.text).join(' ').replace(/\s+/g, ' ').trim() };
 }
 
 /** Something the render page draws, called as text so the page runs it as written (the TypeScript loader adds helpers a page does not have); once more if the page reloaded under it. */
@@ -214,6 +219,9 @@ Pick moments the audience proved: retention rising (viewers going back to it or 
 Each Short must stand alone with no context: it opens on a line or a picture that hooks in the first two seconds (a question, a surprising number, a sharp claim; never a definition, never "This is not X"), and ends on a payoff, not mid-thought.
 hook: the opening line, as said. title: the Short's title, at most 60 characters, curious and concrete, true to the clip, no clickbait, no emoji. why: the retention behind it (YouTube positions and numbers) and why it stands alone, in two or three sentences.`;
 
+/** Added when the Shorts are to loop. */
+const PICK_LOOP = `THESE SHORTS LOOP: each one's last line is spoken anew so that it runs into its first line as one sentence, and it replays without a seam. Pick moments whose payoff leads back to their opening line (a cause and its effect, a question and what it answers, a mechanism that feeds itself), opening on a line that also works as the second half of a sentence. Prefer 15–35 s, with at least three sentences, ending in a picture that can cut back to the first one.`;
+
 const cameraRules = (fill: number, soft: number) => `t: seconds on the Short's own timeline (from its start, across all its stretches). x, y: the window's centre, as fractions of the frame's width and height.
 w: the share of the frame's width the window shows. w = ${fill.toFixed(3)} fills the vertical frame top to bottom. Smaller pushes in; below ${soft.toFixed(2)} the drawing's thin lines and small text get large and soft, so go there only for a detail that must read. Larger pulls back: the frame becomes a band with the same picture, blurred, above and below it; w = 1 shows the whole frame. Pull back when what matters is wider than a ${fill.toFixed(2)}-wide slice (a row of cards, a chart, a map, two things being compared); push in when one thing carries the moment.
 Between two keys the camera eases from one window to the next; two keys with the same window hold it. jump: true makes a key arrive at once instead: put one at each cut between stretches (at the cut's moment) when the next stretch needs another framing, and never elsewhere unless as a deliberate punch-in on a word. Hold most of the time and move with purpose: go to what the narration names as it appears, keep the words a moment needs whole inside the window (never cut a line of text in half), at most one move every two seconds, each move 0.5–1.5 s. Frame the hook from the first second.`;
@@ -241,7 +249,7 @@ camera: ${cameraRules(fill, soft)}
 The sheets: first the Short as it plays now (vertical, through its camera, 8 to a row), then its frames before the camera (16:9, 4 to a row, faint lines every 10% of width and height), each with its time on the Short's timeline and its stretch's number. When you change the stretches, write the camera for the new cut as best you can: it is looked at again on the new frames.
 title: the Short's title (at most 60 characters), kept unless the edit changes what it is about. reply: one line per note, how you answered it.`;
 
-function pickPrompt(up: Upload, count: number, note: string) {
+function pickPrompt(up: Upload, count: number, note: string, loop = false) {
   const { doc, state } = up, { setup } = state, main = mainCurve(setup.curves)!, rows = retentionRows(setup.curves, up.pieces), viewers = viewersOf(main.values);
   const said = (from: number, to: number) => up.cues.filter(c => c.end > from && c.start < to).map(c => c.text).join(' ').replace(/\s+/g, ' ').slice(0, 340);
   const f1 = (v: number) => (v > 0 ? '+' : '') + v.toFixed(1);
@@ -255,6 +263,7 @@ function pickPrompt(up: Upload, count: number, note: string) {
     `The long video went up to YouTube edited from this video, ${clockOf(up.length)} long, its pieces in order:\n${piecesText(up)}\nWhat is not listed was cut before upload: no retention for it. Each retention point covers ${(up.length / 100).toFixed(1)} s of YouTube's clock.`,
     `AUDIENCE: ${setup.stats ? `${setup.stats.live.views} views; ` : ''}${viewers ? `the curve counts about ${viewers} viewers, so each step of ${(100 / viewers).toFixed(2)}% is one viewer` : 'a large audience'}. Curves: ${setup.curves.map(c => c.name).join(', ')}.`,
     `PICK ${count} SHORT${count === 1 ? '' : 'S'}.`,
+    loop && PICK_LOOP,
     note && `THE CREATOR'S NOTE: ${note}`,
     state.shorts.length && `SHORTS ALREADY MADE (do not overlap them): ${state.shorts.map(p => `${p.segments.map(g => `${g.from.toFixed(1)}–${g.to.toFixed(1)}`).join(' + ')} "${p.title}"`).join('; ')}`,
     videoNumbers(up),
@@ -283,7 +292,7 @@ export interface RunContext {
 }
 interface ModelChoice { engine: string; model: string; effort?: string }
 
-async function askJson(ctx: RunContext, request: ModelChoice, messages: ChatMessage[], usable: (v: unknown) => boolean, what: string): Promise<unknown> {
+export async function askJson(ctx: RunContext, request: ModelChoice, messages: ChatMessage[], usable: (v: unknown) => boolean, what: string): Promise<unknown> {
   const client = engineClient(request.engine, { effort: request.effort });
   for (let attempt = 0; attempt < 2; attempt++) {
     const reply = await client.chat({ model: request.model, messages, signal: ctx.signal, temperature: 0.6, numCtx: 65_536, numPredict: 8_000 });
@@ -418,10 +427,11 @@ export async function suggestShorts(board: string, request: ShortsSuggestRequest
   const count = Math.min(MAX_SHORTS, Math.max(1, Math.round(request.count ?? 3))), note = (request.note ?? '').trim(), passes = Math.min(MAX_PASSES, Math.max(0, Math.round(request.passes ?? 0)));
   ctx.step('Choosing the moments…');
   const kept = up.pieces.filter(isBoardPiece), bounds = { start: Math.min(...kept.map(p => p.from)), end: Math.max(...kept.map(p => p.to)), cues: up.cues };
-  const value = await askJson(ctx, request, [{ role: 'system', content: PICK_SYSTEM }, { role: 'user', content: pickPrompt(up, count, note) }],
+  const value = await askJson(ctx, request, [{ role: 'system', content: PICK_SYSTEM }, { role: 'user', content: pickPrompt(up, count, note, request.loop) }],
     v => normalizePicks(v, bounds).length > 0, 'Shorts (each needs from and to inside the uploaded video)');
   const picks = normalizePicks(value, bounds).slice(0, count);
   let made = 0;
+  const unlooped: string[] = [];
   for (const [i, pick] of picks.entries()) {
     ctx.progress?.(i, picks.length, 'Shorts');
     ctx.step(`Framing ${i + 1} of ${picks.length}: ${pick.title}`);
@@ -433,7 +443,13 @@ export async function suggestShorts(board: string, request: ShortsSuggestRequest
     await updateShorts(board, s => ({ ...s, shorts: [plan, ...s.shorts] }));
     made++;
     for (let pass = 1; pass <= passes; pass++) if (!await reviewPass(ctx, { ...up, state: await readShorts(board) }, id, pass, request, note)) break;
+    if (request.loop) {
+      const { makeLoop } = await import('./shorts-loop.ts');
+      // One that will not loop is kept as it is; the rest are still made, and the run says which at its end.
+      await makeLoop(board, { ...request, id }, ctx).catch(e => { if (ctx.signal.aborted) throw e; unlooped.push(`“${pick.title}”: ${(e as Error).message}`); });
+    }
   }
+  if (unlooped.length) throw new Error(`${made} made, ${unlooped.length} without a loop. ${unlooped.join(' ')}`);
   return made;
 }
 
@@ -447,6 +463,11 @@ export async function reviewShort(board: string, request: ShortsReviewRequest, c
     ctx.progress?.(made, passes, passes === 1 ? 'pass' : 'passes');
     if (!await reviewPass(ctx, { ...up, state: await readShorts(board) }, plan.id, pass, request, (request.note ?? '').trim())) break;
     made++;
+  }
+  // A loop lies on the cut it was voiced for: a cut the editor changed is voiced again.
+  if (plan.loop) {
+    const { makeLoop, loopStale } = await import('./shorts-loop.ts'), now = (await readShorts(board)).shorts.find(p => p.id === plan.id);
+    if (now && loopStale(plan, now)) await makeLoop(board, { ...request, note: undefined }, ctx);
   }
   return made;
 }
@@ -509,3 +530,8 @@ export const startSuggest = async (board: string, request: ShortsSuggestRequest)
 };
 export const startReview = async (board: string, request: ShortsReviewRequest) => { await readStoryboard(board); return begin(board, 'review', `Reviewing and editing “${await titleOf(board, request.id)}”`, ctx => reviewShort(board, request, ctx), request.id); };
 export const startReframe = async (board: string, request: ShortsReframeRequest) => { await readStoryboard(board); return begin(board, 'reframe', `Framing “${await titleOf(board, request.id)}” again`, ctx => reframeShort(board, request, ctx), request.id); };
+export const startLoop = async (board: string, request: ShortsLoopRequest) => {
+  await readStoryboard(board);
+  const { makeLoop } = await import('./shorts-loop.ts');
+  return begin(board, 'loop', `Voicing the loop of “${await titleOf(board, request.id)}”`, ctx => makeLoop(board, request, ctx), request.id);
+};

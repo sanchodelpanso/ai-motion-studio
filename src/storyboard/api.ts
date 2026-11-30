@@ -8,7 +8,7 @@ import type { Spend } from '../agents/spend.ts';
 import type { VisualReviewRun, VisualReviewStatus } from './animatic-review.ts';
 import type { TagGenerateRequest, TagGeneration, TagScore, TagScoreRequest } from './tag-explorer.ts';
 import type { YoutubeGenerateRequest, YoutubeGeneration } from './youtube.ts';
-import type { Privacy, ShortPublish, ShortSegment, ShortsJob, ShortsReframeRequest, ShortsReviewRequest, ShortsSetup, ShortsState, ShortsStatus, ShortsSuggestRequest, UploadJob } from './shorts.ts';
+import type { Privacy, ShortPublish, ShortSegment, ShortsJob, ShortsLoopRequest, ShortsReframeRequest, ShortsReviewRequest, ShortsSetup, ShortsState, ShortsStatus, ShortsSuggestRequest, UploadJob } from './shorts.ts';
 import type { UploadPiece, YoutubeVideo } from './upload.ts';
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
@@ -310,6 +310,8 @@ export const shortsApi = {
   suggest: (board: string, request: ShortsSuggestRequest) => apiFetch(shortsUrl(board, '/suggest'), send('POST', request)).then(r => json<ShortsJob>(r)),
   /** A new camera for one Short by its open comments. */
   reframe: (board: string, request: ShortsReframeRequest) => apiFetch(shortsUrl(board, '/reframe'), send('POST', request)).then(r => json<ShortsJob>(r)),
+  /** One Short voiced as a loop: its last line runs into its first. */
+  loop: (board: string, request: ShortsLoopRequest) => apiFetch(shortsUrl(board, '/loop'), send('POST', request)).then(r => json<ShortsJob>(r)),
   cancel: (board: string) => apiFetch(shortsUrl(board, '/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
   /** Review passes on one Short: the reviewer watches it, the editor recuts it and moves its camera. */
   review: (board: string, request: ShortsReviewRequest) => apiFetch(shortsUrl(board, '/review'), send('POST', request)).then(r => json<ShortsJob>(r)),
@@ -321,7 +323,7 @@ export const shortsApi = {
     apiFetch(shortsUrl(board, `/${id}/upload`), send('POST', request)).then(r => json<UploadJob>(r)),
   uploadStatus: (board: string) => apiFetch(shortsUrl(board, '/upload')).then(r => json<{ job: UploadJob | null; last: UploadJob | null }>(r)),
   cancelUpload: (board: string) => apiFetch(shortsUrl(board, '/upload/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
-  edit: (board: string, id: string, patch: { title?: string; segments?: ShortSegment[]; youtube?: string | null; publish?: ShortPublish }) => apiFetch(shortsUrl(board, `/${id}`), send('PATCH', patch)).then(r => json<ShortsState>(r)),
+  edit: (board: string, id: string, patch: { title?: string; segments?: ShortSegment[]; youtube?: string | null; publish?: ShortPublish; loop?: { on?: boolean; blend?: number } }) => apiFetch(shortsUrl(board, `/${id}`), send('PATCH', patch)).then(r => json<ShortsState>(r)),
   remove: (board: string, id: string) => apiFetch(shortsUrl(board, `/${id}`), { method: 'DELETE' }).then(r => json<ShortsState>(r)),
   comment: (board: string, id: string, at: number, text: string) => apiFetch(shortsUrl(board, `/${id}/comments`), send('POST', { at, text })).then(r => json<ShortsState>(r)),
   changeComment: (board: string, id: string, comment: string, patch: { done?: boolean; text?: string }) => apiFetch(shortsUrl(board, `/${id}/comments/${comment}`), send('PATCH', patch)).then(r => json<ShortsState>(r)),

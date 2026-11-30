@@ -10,6 +10,7 @@ import type { ExportProgress, VideoQuality } from './export-video.ts';
 import type { VideoJob } from '../jobs/kinds.ts';
 import { isActive, pageJobs, usePageJobs, waitForJob } from '../jobs/page-jobs.ts';
 import { shortLabel, shortSpan, type ShortPlan } from './shorts.ts';
+import { playedCut } from './shorts-loop.ts';
 import type { StoryboardDoc } from './types.ts';
 import { voiceTrackMatchesIn } from './voice-timing.ts';
 
@@ -27,18 +28,19 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 export function useShortRender(plan: ShortPlan, doc: StoryboardDoc, board: StoryboardDoc | null, voice: VoiceStatus | null, sound: SoundStatus | null) {
   const [settings, setSettings] = useState<ExportChoice>(loadExport);
   useEffect(() => { try { localStorage.setItem(EXPORT_KEY, JSON.stringify(settings)); } catch { /* a convenience */ } }, [settings]);
-  const hasTrack = voiceTrackMatchesIn(doc, voice?.manifest, plan.segments), hasMusic = !!sound?.manifest?.music;
-  const effects = currentSoundEffects(doc, sound?.manifest).filter(e => plan.segments.some(g => e.at >= g.from && e.at < g.to)).length;
+  const cut = playedCut(plan);
+  const hasTrack = voiceTrackMatchesIn(doc, voice?.manifest, cut.segments), hasMusic = !!sound?.manifest?.music;
+  const effects = currentSoundEffects(doc, sound?.manifest).filter(e => cut.segments.some(g => e.at >= g.from && e.at < g.to)).length;
   const size = SIZES.find(s => s.id === settings.size) ?? SIZES[1];
   // this Short's export going in the jobs window, if one is (shown again when the page comes back to it)
   const active = usePageJobs(doc.id).find(j => j.kind === 'video' && j.meta.short === plan.id && isActive(j));
   /** Queued, then waited for; stopping the wait (the page closing) leaves it running: cancel() stops it. */
   const render = async (onProgress: (p: ExportProgress) => void, signal: AbortSignal): Promise<VideoFile> => {
-    const withVoice = settings.voice && hasTrack, span = shortSpan(plan.segments);
+    const withVoice = settings.voice && hasTrack, span = shortSpan(cut.segments);
     const request: VideoJob = { doc: board ?? doc, look2d: !board, settings: {
       width: size.width, height: size.height, fps: settings.fps, from: span.from, to: span.to, quality: settings.quality, shots3d: false,
       subtitles: withVoice && settings.subtitles, ...(withVoice && { volume: 1 }), music: settings.music && hasMusic, effects: settings.effects && effects > 0,
-      label: `${shortLabel(doc.id, plan.id)}-${slug(plan.title)}`, short: { segments: plan.segments, camera: plan.camera },
+      label: `${shortLabel(doc.id, plan.id)}-${slug(plan.title)}${cut.loop ? '-loop' : ''}`, short: { segments: cut.segments, camera: cut.camera, ...(cut.loop && { loop: { id: plan.id, blend: cut.loop.blend } }) },
     } };
     const job = await pageJobs.queue({ board: doc.id, kind: 'video', label: `Exporting the Short “${plan.title}”`, meta: { short: plan.id }, request });
     return waitForJob<VideoFile>(job, p => onProgress(p as unknown as ExportProgress), signal);

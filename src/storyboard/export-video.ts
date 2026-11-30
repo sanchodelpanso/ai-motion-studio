@@ -9,7 +9,7 @@ import { SKETCH_FONTS, drawSketch } from './sketches/index.ts';
 import { subtitleCues, type Cue as Line } from '../voice/subtitles.ts';
 import { activeTake, durationOf, frameOf, isPause, pad2, sceneAt, shotName, takeFrame, takeFrameUrl, timecode, type BlenderTake, type StoryboardDoc } from './types.ts';
 import { shortDuration, stageSize, windowAt, type CameraKey, type ShortSegment } from './shorts.ts';
-import { ShortFrames, drawShortFrame } from './shorts-render.ts';
+import { LoopSeam, ShortFrames, drawShortFrame } from './shorts-render.ts';
 
 export type VideoQuality = 'low' | 'draft' | 'standard' | 'high';
 /** Bits per pixel per frame: flat animatic colours need little, 3D finish and grain more. 'low' is the least that keeps text readable. */
@@ -30,7 +30,7 @@ export interface ExportSettings extends Omit<VideoRequest, 'board'> {
    * sharp at, and a window moving over them by its camera's keys, with the picture blurred behind where the window is
    * taller than the frame. width × height is then the vertical frame, and from–to only spans the stretches.
    */
-  short?: { segments: ShortSegment[]; camera: CameraKey[] };
+  short?: { segments: ShortSegment[]; camera: CameraKey[]; /** Its loop: the Short whose it is, and the seconds the opening frame comes in over the end. */ loop?: { id: string; blend: number } };
   /**
    * The 3D takes' picture from Blender (a Blender export): the windows rendered (POST …/motion/blender-export), each a
    * take's stretch on its own clock with its frames under `base` (0001.png …). A 3D scene they cover draws its Blender
@@ -243,7 +243,7 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
     const m = blender && played.get(doc.scenes[i].id);
     return !!m && m.played.seq.dim === '3d' && blender!.ensure(m.played.key, local + (m.played.span?.offset ?? 0));
   };
-  const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label, ...((settings.short || settings.clips) && { segments: settings.short?.segments ?? settings.clips }),
+  const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label, ...((settings.short || settings.clips) && { segments: settings.short?.segments ?? settings.clips }), ...(settings.short?.loop && { loop: settings.short.loop.id }),
     ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects, ...(settings.review && { review: true }), ...(quality === 'low' && { audioKbps: SMALL_AUDIO_KBPS }), ...(settings.dub && { dub: settings.dub }) });
   const lines = settings.review ? reviewLines(doc, from, to, cues) : [];
   const reviewCanvas = Object.assign(document.createElement('canvas'), { width, height });
@@ -315,6 +315,7 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   };
   // A Short is drawn as its preview draws it: its stretches, through its camera.
   const shortFrames = settings.short && new ShortFrames(doc, settings.short.segments);
+  const loopSeam = shortFrames && settings.short?.loop?.blend ? new LoopSeam(shortFrames, settings.short.camera, shortDuration(settings.short.segments), settings.short.loop.blend) : null;
   const started = performance.now();
   try {
     for (let n = 0; n < frames; n++) {
@@ -324,6 +325,7 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
       if (shortFrames) {
         shortFrames.draw(sketch, n / fps);
         drawShortFrame(shortPainter, sketchCanvas, windowAt(settings.short!.camera, n / fps, stage), shortScratch);
+        loopSeam?.over(shortPainter, sketchCanvas, shortScratch, n / fps);
         source = shortCanvas;
       } else {
         const t = Math.min(boardTime(n), doc.duration - 0.001);

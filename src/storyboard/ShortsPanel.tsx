@@ -4,9 +4,9 @@
 // audience proved and writes a camera for each from the board's drawing; review passes recut them: tools/shorts.ts),
 // and the Shorts with how each stands: a draft, exported, under review, or on YouTube with its numbers. On the right,
 // the Short picked: its player drawing the board live through its camera with the voice-over and music, as the export
-// will (shorts-render.ts); the review and its comments at moments of it; its export; and its stretches as a timeline
+// will (shorts-render.ts), or as a loop (shorts-loop.ts); the review and its comments at moments of it; its export; and its stretches as a timeline
 // of the board's frames over the voice-over's waveform.
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { lang, tr } from '../i18n/index.ts';
 import type { BoardAnalysis } from '../editor/analysis.ts';
 import { editApi } from '../editor/api.ts';
@@ -20,7 +20,8 @@ import type { ExportProgress } from './export-video.ts';
 import { QUALITIES, RATES, SIZES, useShortRender } from './short-export.ts';
 import RetentionChart, { RetentionSpark } from './RetentionChart.tsx';
 import { BoardThumb } from './short-frames.tsx';
-import { ShortFrames, drawShortFrame, prepareBoard } from './shorts-render.ts';
+import { LoopSeam, ShortFrames, drawShortFrame, prepareBoard } from './shorts-render.ts';
+import { LOOP_BLEND, loopFits, loopProgram, playedCut } from './shorts-loop.ts';
 import {
   MAX_PASSES, MAX_SHORTS, SHORT_LIMITS, clockOf, fillWidth, mainCurve, momentAt, retentionRows, segmentStarts, shortDuration, shortLabel, shortSpan, viewersOf, windowAt,
   type CameraKey, type RetentionRow, type ShortPlan, type ShortsJob, type ShortsSetup, type ShortsState, type UploadJob,
@@ -108,6 +109,7 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
   const [count, setCount] = useState(3);
   const [passes, setPasses] = useState(MAX_PASSES);
   const [note, setNote] = useState('');
+  const [looped, setLooped] = useState(false);
   /** The Short open on the right: undefined for the newest, null for none. */
   const [picked, setPicked] = useState<string | null | undefined>(undefined);
   const [files, setFiles] = useState<VideoFile[]>([]);
@@ -207,7 +209,8 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
           <div className="actions">
             <input className="shorts-note" value={note} maxLength={1000} onChange={e => setNote(e.target.value)} disabled={!!running}
               placeholder={tr('Note (optional): a chapter to favour, a length, a kind of moment')} aria-label={tr('Note for the model')} />
-            <button className="go" onClick={() => act(() => shortsApi.suggest(doc.id, { ...engine(), count, passes, ...(note.trim() && { note: note.trim() }) }), true)}
+            <label className="check" data-tooltip={tr('Picks moments that lead back to their start, then voices each one\'s last line to run into its first.')}><input type="checkbox" checked={looped} disabled={!!running} onChange={e => setLooped(e.target.checked)} /> {tr('Looped')}</label>
+            <button className="go" onClick={() => act(() => shortsApi.suggest(doc.id, { ...engine(), count, passes, ...(looped && { loop: true }), ...(note.trim() && { note: note.trim() }) }), true)}
               disabled={!!running || !ready || !choice.ready || !choice.vision}>{count === 1 ? tr('Suggest a Short') : tr('Suggest {n} Shorts', { n: count })}</button>
           </div>
           {running?.kind === 'suggest' && <RunBanner job={running} onStop={() => act(() => shortsApi.cancel(doc.id))} />}
@@ -231,7 +234,7 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
         {plan
           ? <ShortInspector key={plan.id} n={numberOf(plan.id)} plan={plan} doc={doc} board={board} program={program} analysis={analysis} voice={voice} sound={sound} choice={choice}
             running={!!running} job={running} onStop={() => act(() => shortsApi.cancel(doc.id))} files={filesOf(plan.id)} onFiles={loadFiles} act={act}
-            onReview={n => act(() => shortsApi.review(doc.id, { ...engine(), id: plan.id, passes: n }), true)} onClose={() => setPicked(null)} onLink={() => setLinking(plan.id)}
+            onLoop={n => act(() => shortsApi.loop(doc.id, { ...engine(), id: plan.id, ...(n && { note: n }) }), true)} onReview={n => act(() => shortsApi.review(doc.id, { ...engine(), id: plan.id, passes: n }), true)} onClose={() => setPicked(null)} onLink={() => setLinking(plan.id)}
             upload={upload.job?.short === plan.id ? upload.job : null} onPublish={() => setPublishing(plan.id)} onStopUpload={() => act(() => shortsApi.cancelUpload(doc.id)).then(readUpload)} />
           : <section className="tag-card short-inspector empty"><p className="hint">{shorts.length ? tr('Pick a Short on the left to open it here.') : tr('The Shorts suggested open here.')}</p></section>}
       </div>
@@ -339,7 +342,7 @@ function ShortRow({ n, plan, board, rows, pieces, exported, working, uploading, 
     <button type="button" className={`short-row${picked ? ' on' : ''}${working || uploading ? ' busy' : ''}`} onClick={onPick} aria-pressed={picked}>
       <span className="short-row-n">{n}</span>
       <BoardThumb board={board} t={plan.segments[0].from + Math.min(1, (plan.segments[0].to - plan.segments[0].from) / 2)} className="short-row-thumb" />
-      <span className="short-row-main"><span className="short-row-title">{plan.title}</span><span className="hint">{sub}</span></span>
+      <span className="short-row-main"><span className="short-row-title">{plan.loop?.on && <span data-tooltip={tr('Plays as a loop')}>⟲ </span>}{plan.title}</span><span className="hint">{sub}</span></span>
       {plan.youtube && <span className="pick-chip connected">{tr('Linked to YouTube')}</span>}
       <span className={`status-chip ${state === 'uploading' ? 'reviewing' : state}`}>{(working || uploading) && <span className="run-dot" aria-hidden="true" />}{label}</span>
     </button>
@@ -354,21 +357,25 @@ interface InspectorProps {
   job: ShortsJob | null; onStop(): void;
   /** This Short's upload going, if any; opening the publish dialog; stopping the upload. */
   upload: UploadJob | null; onPublish(): void; onStopUpload(): void;
-  onFiles(): void; act: Act; onReview(passes: number): void; onClose(): void; onLink(): void;
+  onFiles(): void; act: Act; onReview(passes: number): void; onLoop(note: string): void; onClose(): void; onLink(): void;
 }
 
 /** One Short open: its title, link and export; its player beside the review and comments; its stretches as a timeline. */
-function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, choice, running, job, onStop, files, onFiles, act, onReview, onClose, onLink, upload, onPublish, onStopUpload }: InspectorProps) {
+function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, choice, running, job, onStop, files, onFiles, act, onReview, onLoop, onClose, onLink, upload, onPublish, onStopUpload }: InspectorProps) {
   const [time, setTime] = useState(0);
   const [comment, setComment] = useState('');
   const [passes, setPasses] = useState(1);
   const [title, setTitle] = useState(plan.title);
   const [exportOpen, setExportOpen] = useState(false);
+  const [loopOpen, setLoopOpen] = useState(false);
+  const loopAnchor = useRef<HTMLDivElement>(null);
+  useDismiss(loopAnchor, loopOpen, () => setLoopOpen(false));
+  const cut = playedCut(plan);
   const exportAnchor = useRef<HTMLDivElement>(null);
   useDismiss(exportAnchor, exportOpen, () => setExportOpen(false));
   useEffect(() => setTitle(plan.title), [plan.title]);
   const seekTo = useRef<(t: number) => void>(() => undefined);
-  const duration = shortDuration(plan.segments), comments = plan.comments ?? [], open = comments.filter(c => !c.done), answered = comments.filter(c => c.done);
+  const duration = shortDuration(cut.segments), comments = plan.comments ?? [], open = comments.filter(c => !c.done), answered = comments.filter(c => c.done);
   // What is typed in the comment box is the creator's note even before it is saved: Review & edit sends it first, so a
   // run never starts without it (a comment typed and then Review & edit pressed used to stay in the box, unread).
   const typed = comment.trim(), asked = open.filter(c => !c.by).length + (typed ? 1 : 0);
@@ -404,6 +411,10 @@ function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, 
         : <button className="quiet" onClick={onLink} disabled={running}>{tr('Link upload…')}</button>}
       <button className="quiet icon-close" onClick={onClose} aria-label={tr('Close the Short')} data-tooltip={tr('Close the Short')}>×</button>
       <button className={`go${upload ? ' busy' : ''}`} onClick={onPublish}>{upload ? <><span className="run-spinner" aria-hidden="true" />{tr('Uploading {p}%', { p: Math.round(upload.sent / Math.max(1, upload.bytes) * 100) })}</> : tr('Publish to YouTube')}</button>
+      <div className="menu-anchor" ref={loopAnchor}>
+        <button className="quiet" onClick={() => setLoopOpen(o => !o)} aria-expanded={loopOpen}>{plan.loop?.on && cut.loop ? tr('Loop on') : tr('Loop')} ▾</button>
+        {loopOpen && <div className="export-pop loop-pop"><LoopMenu plan={plan} program={program} running={running} ready={choice.ready} job={mine} act={act} board={doc.id} onLoop={onLoop} /></div>}
+      </div>
       <div className="menu-anchor" ref={exportAnchor}>
         <button className="quiet" onClick={() => setExportOpen(o => !o)} aria-expanded={exportOpen}>{tr('Export')} ▾</button>
         {/* Kept mounted while closed: an export carries on, and its progress shows when it is opened again. */}
@@ -417,7 +428,7 @@ function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, 
       <div className={`short-preview${mine ? ' busy' : ''}`}>
         <h3>{tr('Visual preview')}</h3>
         {mine && <span className="preview-busy"><span className="run-dot" aria-hidden="true" />{tr('Being edited: the cut and camera update when the pass ends')}</span>}
-        <ShortPlayer plan={plan} doc={doc} board={board} program={program} onTime={setTime} seek={seekTo} />
+        <ShortPlayer plan={plan} doc={doc} board={board} program={program} onTime={setTime} seek={seekTo} disabled={running} onLoop={on => act(() => shortsApi.edit(doc.id, plan.id, { loop: { on } }))} />
       </div>
       <div className="short-review">
         <h3>{tr('AI & editor review')}</h3>
@@ -466,7 +477,7 @@ function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, 
 /** How the Short does on YouTube: its numbers, its retention over its length, and whether its length matches the cut. */
 function ShortOnYoutube({ plan, doc, running, act }: { plan: ShortPlan; doc: StoryboardDoc; running: boolean; act: Act }) {
   const [busy, setBusy] = useState(false);
-  const yt = plan.youtube!, duration = shortDuration(plan.segments), off = Math.abs(yt.video.seconds - duration) > 1.5;
+  const yt = plan.youtube!, duration = shortDuration(playedCut(plan).segments), off = Math.abs(yt.video.seconds - duration) > 1.5;
   const go = (call: () => Promise<unknown>) => { setBusy(true); return act(call).finally(() => setBusy(false)); };
   return <details className="shorts-more shorts-youtube" open>
     <summary>{tr('On YouTube')}<span className="hint"> · {yt.stats ? tr('{n} views', { n: compact(yt.stats.live.views) }) : yt.video.title}{yt.stats?.through ? ` · ${tr('Analytics through {d}', { d: yt.stats.through })}` : ''}</span></summary>
@@ -482,6 +493,27 @@ function ShortOnYoutube({ plan, doc, running, act }: { plan: ShortPlan; doc: Sto
   </details>;
 }
 
+/**
+ * The Short's loop: the sentence that runs over its seam, whether the end blends into the opening picture, and voicing
+ * it (again, by a note). The player's loop button turns it on and off.
+ */
+function LoopMenu({ plan, program, running, ready, job, act, board, onLoop }: { plan: ShortPlan; program: Program; running: boolean; ready: boolean; job: ShortsJob | null; act: Act; board: string; onLoop(note: string): void }) {
+  const [note, setNote] = useState('');
+  const loop = plan.loop, stale = !!loop && !loopFits(plan, program);
+  const line = (role: 'opening' | 'closing') => loop?.voice.find(v => v.role === role)?.text;
+  return <div className="loop-menu">
+    <h4 data-tooltip={tr('The picture stays. The last line is written to run into the first, and the board\'s voice speaks them as one sentence, cut where the Short replays.')}>{tr('Loop')}{loop && <span className="hint">{shortDuration(loop.segments).toFixed(1)} s · {stale ? tr('out of date') : loop.on ? tr('on') : tr('off')}</span>}</h4>
+    {loop && <p className="loop-seam" data-tooltip={loop.why}>…{line('closing')} <b aria-label={tr('replays')}>⟲</b> {line('opening')}</p>}
+    {loop?.voice.filter(v => v.role === 'line').map(v => <p key={v.at} className="hint"><span className="mono">{v.at.toFixed(1)} s</span> {v.text}</p>)}
+    {stale && <p className="error">{tr('The cut or the narration changed since it was voiced: voice it again.')}</p>}
+    <label className="check"><input type="checkbox" checked={(loop?.blend ?? LOOP_BLEND) > 0} disabled={!loop || running} onChange={e => act(() => shortsApi.edit(board, plan.id, { loop: { blend: e.target.checked ? LOOP_BLEND : 0 } }))} /> {tr('Blend the end into the opening picture')}</label>
+    <textarea rows={2} value={note} maxLength={1000} disabled={running} onChange={e => setNote(e.target.value)} placeholder={tr('Note (optional): how the loop should join, a line to keep')} aria-label={tr('Note for the loop')} />
+    <div className="actions">
+      <button className="go" disabled={running || !ready} onClick={() => onLoop(note.trim())}>{job?.kind === 'loop' ? <><span className="run-spinner" aria-hidden="true" />{tr('Voicing…')}</> : loop ? tr('Voice the loop again') : tr('Make it loop')}</button>
+    </div>
+  </div>;
+}
+
 /** The Short's export: size, frame rate, quality and sound, its progress, and the files made. */
 function ShortExport({ plan, doc, board, voice, sound, running, files, onFiles }: { plan: ShortPlan; doc: StoryboardDoc; board: StoryboardDoc | null; voice: VoiceStatus | null; sound: SoundStatus | null; running: boolean; files: VideoFile[]; onFiles(): void }) {
   const [waiting, setExporting] = useState<ExportProgress | null>(null);
@@ -489,7 +521,7 @@ function ShortExport({ plan, doc, board, voice, sound, running, files, onFiles }
   const [shown, setShown] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
   useEffect(() => () => abort.current?.abort(), []);
-  const duration = shortDuration(plan.segments);
+  const duration = shortDuration(playedCut(plan).segments);
   const { settings, setSettings, hasTrack, hasMusic, effects, size, render, cancel, going } = useShortRender(plan, doc, board, voice, sound);
   // (it runs in the jobs window: leaving the page only stops the wait, and the export shows again when the page is back)
   const exporting = waiting ?? going;
@@ -545,28 +577,34 @@ function ShortExport({ plan, doc, board, voice, sound, running, files, onFiles }
  * voice-over and music with it. Beside it, the whole 16:9 frame with the window on it; under them, the play bar with
  * its cuts, the camera's keys and the comments.
  */
-function ShortPlayer({ plan, doc, board, program, onTime, seek }: { plan: ShortPlan; doc: StoryboardDoc; board: StoryboardDoc | null; program: Program; onTime(t: number): void; seek: { current(t: number): void } }) {
+function ShortPlayer({ plan, doc, board, program: original, onTime, seek, disabled, onLoop }: { plan: ShortPlan; doc: StoryboardDoc; board: StoryboardDoc | null; program: Program; onTime(t: number): void; seek: { current(t: number): void }; disabled: boolean; onLoop(on: boolean): void }) {
   const tall = useRef<HTMLCanvasElement>(null), wide = useRef<HTMLCanvasElement>(null);
   const [playing, setPlaying] = useState(false), [t, setT] = useState(0), [showMeasured, setShowMeasured] = useState(false);
   const audio = useRef<ProgramPlayer | null>(null);
   audio.current ??= new ProgramPlayer();
   const clock = useRef(0);
-  const duration = shortDuration(plan.segments), keys: CameraKey[] = showMeasured && plan.measured?.length ? plan.measured : plan.camera;
-  const [FW, FH] = frameOf(doc), cuts = segmentStarts(plan.segments).slice(1), segmentsKey = JSON.stringify(plan.segments);
+  // As its loop while that is on and still fits; memoised, so the sound is loaded again only when it changes.
+  const cut = useMemo(() => playedCut(plan), [plan.segments, plan.camera, plan.loop]);
+  const loop = cut.loop && loopFits(plan, original) ? cut.loop : undefined;
+  const segments = loop ? cut.segments : plan.segments, program = useMemo(() => loop ? loopProgram(original, loop) : original, [original, loop]);
+  const duration = shortDuration(segments), keys: CameraKey[] = showMeasured && plan.measured?.length ? plan.measured : loop ? cut.camera : plan.camera;
+  const [FW, FH] = frameOf(doc), cuts = segmentStarts(segments).slice(1), segmentsKey = JSON.stringify(segments);
   const [drawer, setDrawer] = useState<{ frames: ShortFrames; stage: HTMLCanvasElement; scratch: HTMLCanvasElement } | null>(null);
   useEffect(() => {
     setDrawer(board && {
-      frames: new ShortFrames(board, plan.segments),
+      frames: new ShortFrames(board, segments),
       stage: Object.assign(document.createElement('canvas'), { width: Math.round(FW * 1.2), height: Math.round(FH * 1.2) }),
       scratch: document.createElement('canvas'),
     });
   }, [board, segmentsKey]);
-  const boardAt = (at: number) => momentAt(plan.segments, Math.min(at, duration - 0.001)).at;
+  const boardAt = (at: number) => momentAt(segments, Math.min(at, duration - 0.001)).at;
 
   useEffect(() => { audio.current!.load(doc.id, program, boardAt(clock.current)); }, [doc.id, program]);
   useEffect(() => () => audio.current?.dispose(), []);
   useEffect(() => { if (clock.current > duration) clock.current = 0; }, [duration]);
 
+  const blend = loop?.blend ?? 0;
+  const seam = useMemo(() => drawer && blend ? new LoopSeam(drawer.frames, keys, duration, blend) : null, [drawer, keys, duration, blend]);
   const draw = (at: number) => {
     const out = tall.current?.getContext('2d'), mini = wide.current?.getContext('2d');
     if (!drawer || !out || !mini) return;
@@ -574,6 +612,7 @@ function ShortPlayer({ plan, doc, board, program, onTime, seek }: { plan: ShortP
     frames.draw(sc, Math.min(at, duration - 0.001));
     const win = windowAt(keys, at, stage);
     drawShortFrame(out, stage, win, scratch);
+    seam?.over(out, stage, scratch, at);
     const mw = mini.canvas.width, mh = mini.canvas.height, s = mw / stage.width;
     mini.setTransform(1, 0, 0, 1, 0, 0);
     mini.drawImage(stage, 0, 0, mw, mh);
@@ -589,15 +628,18 @@ function ShortPlayer({ plan, doc, board, program, onTime, seek }: { plan: ShortP
   };
   seek.current = moveTo;
 
-  useEffect(() => { draw(clock.current); }, [drawer, keys]);
+  useEffect(() => { draw(clock.current); }, [drawer, keys, seam]);
   useEffect(() => {
     if (!playing) { audio.current!.sync(boardAt(clock.current), false, 1); return; }
     // The picture leads: across a cut the board's time jumps, and the sound starts again where the picture is.
     let frame = 0, last = performance.now();
     const tick = (now: number) => {
-      clock.current = Math.min(duration, clock.current + (now - last) / 1000);
+      // A loop runs on into its start; the sound follows the picture there.
+      const next = clock.current + (now - last) / 1000;
+      clock.current = loop ? next % duration : Math.min(duration, next);
+      if (loop && next >= duration) audio.current!.jump();
       last = now;
-      const going = clock.current < duration;
+      const going = !!loop || clock.current < duration;
       if (!going) setPlaying(false);
       audio.current!.sync(boardAt(clock.current), going, 1);
       draw(clock.current);
@@ -606,14 +648,14 @@ function ShortPlayer({ plan, doc, board, program, onTime, seek }: { plan: ShortP
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [playing, drawer, keys]);
+  }, [playing, drawer, keys, seam, loop]);
 
   const toggle = () => {
     audio.current!.unlock();
     if (!playing && clock.current >= duration - 0.05) moveTo(0);
     setPlaying(p => !p);
   };
-  const at = momentAt(plan.segments, Math.min(t, duration - 0.001));
+  const at = momentAt(segments, Math.min(t, duration - 0.001));
 
   return <div className="shorts-player">
     <div className="shorts-screens">
@@ -621,7 +663,7 @@ function ShortPlayer({ plan, doc, board, program, onTime, seek }: { plan: ShortP
       <div className="shorts-overview">
         <canvas ref={wide} width={640} height={Math.round(640 * FH / FW)} className="shorts-wide" aria-label={tr('The whole frame, the camera\'s window on it')} />
         {!board && <p className="hint">{tr('Preparing the drawing…')}</p>}
-        <p className="hint">{tr('board {at}', { at: clockOf(at.at) })} · {tr('stretch {n} of {of}', { n: at.segment + 1, of: plan.segments.length })}</p>
+        <p className="hint">{tr('board {at}', { at: clockOf(at.at) })} · {tr('stretch {n} of {of}', { n: at.segment + 1, of: segments.length })}</p>
         <p className="hint" data-tooltip={tr('w {w} fills the height; wider shows the picture blurred above and below.', { w: fillWidth({ width: FW, height: FH }).toFixed(3) })}>{tr('{n} camera keys', { n: keys.length })}</p>
         {!!plan.measured?.length && <label className="check"><input type="checkbox" checked={showMeasured} onChange={e => setShowMeasured(e.target.checked)} /> {tr('Play the measured path instead')}</label>}
         {!!plan.sheets?.length && <details className="shorts-more">
@@ -635,11 +677,13 @@ function ShortPlayer({ plan, doc, board, program, onTime, seek }: { plan: ShortP
     </div>
     <div className="shorts-controls">
       <button className="quiet" onClick={toggle}>{playing ? tr('Pause') : tr('Play')}</button>
+      <button className={`quiet loop-toggle${loop ? ' on' : ''}`} onClick={() => onLoop(!plan.loop?.on)} disabled={disabled || !plan.loop} aria-pressed={!!loop} aria-label={tr('Play as a loop')}
+        data-tooltip={!plan.loop ? tr('Make it loop first (Loop, above)') : plan.loop.on && !loop ? tr('The loop is out of date: voice it again') : tr('Play as a loop')}>⟲</button>
       <div className="shorts-timeline">
         <input type="range" min={0} max={duration} step={0.04} value={t} aria-label={tr('Time in the Short')} onChange={e => { setPlaying(false); moveTo(Number(e.target.value)); }} />
         <div className="shorts-marks" aria-hidden="true">
           {cuts.map((c, i) => <i key={`c${i}`} className="join" style={{ left: `${c / duration * 100}%` }} />)}
-          {plan.camera.map((k, i) => <i key={i} className={`key${k.jump ? ' jump' : ''}`} style={{ left: `${k.t / duration * 100}%` }} />)}
+          {keys.map((k, i) => <i key={i} className={`key${k.jump ? ' jump' : ''}`} style={{ left: `${k.t / duration * 100}%` }} />)}
           {(plan.comments ?? []).map(c => <button key={c.id} type="button" tabIndex={-1} className={`pin${c.done ? ' done' : ''}${c.by ? ' reviewer' : ''}`} style={{ left: `${Math.min(1, c.at / duration) * 100}%` }} title={c.text} onClick={() => { setPlaying(false); moveTo(c.at); }} />)}
         </div>
       </div>

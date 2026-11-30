@@ -111,6 +111,8 @@ export interface VideoRequest {
    * coming in from the one before on a cut or a crossfade of `fade` seconds; from–to then only spans them.
    */
   segments?: { from: number; to: number; fade?: number }[];
+  /** With segments: the Short (its id) whose loop this is: its own first and last lines, its music come round to the start. */
+  loop?: string;
   /** Mix in the voice-over at this volume (0–2); none for a silent video. */
   volume?: number;
   /** Mix in the background score saved in the Sound workspace. */

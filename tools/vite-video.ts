@@ -70,6 +70,7 @@ export function videoApi(): Plugin {
               music: body.music === true, effects: body.effects === true, ...(body.review === true && { review: true }),
               ...(Array.isArray(body.segments) && { segments: body.segments.slice(0, 12).map(g => ({ from: Number(g?.from), to: Number(g?.to), ...(Number(g?.fade) > 0 && { fade: Math.min(1.5, Number(g.fade)) }) })) }),
             };
+            if (typeof body.loop === 'string' && request.segments) request.loop = body.loop;
             if (request.segments?.some(g => !(g.from >= 0) || !(g.to > g.from))) return reply(res, 400, { error: 'Each segment runs from a second of the storyboard to a later one.' });
             return reply(res, 200, await startVideo(request));
           }

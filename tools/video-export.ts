@@ -12,10 +12,11 @@ import { boardVoiceScript } from '../src/storyboard/narration.ts';
 import { voiceTrackMatches, voiceTrackMatchesIn } from '../src/storyboard/voice-timing.ts';
 import { wordsOnTimeline } from '../src/editor/program.ts';
 import { subtitleCues, toSrt, type Cue } from '../src/voice/subtitles.ts';
+import { LOOP_MUSIC_FADE, cuesPlayed, loopFits, loopProgram, playedCut, type ShortLoop } from '../src/storyboard/shorts-loop.ts';
 import { analyseBoard } from './audio-analysis.ts';
 import { currentProgram } from './cut-program.ts';
 import { dubSpokenWhole } from '../src/storyboard/dub.ts';
-import { MASTER_RATE, mixProgram, type MixOptions, type Stereo } from './mixdown.ts';
+import { MASTER_RATE, limit, mixProgram, type MixOptions, type Stereo } from './mixdown.ts';
 import { RENDERS_DIR } from './paths.ts';
 import { readStoryboard } from './storyboard-store.ts';
 import { boardSoundDir } from './sound.ts';
@@ -41,6 +42,8 @@ interface Session {
   boardVersion: string;
   /** The cut it was started on (cut-program.ts): its sound must not change before the video is finished. */
   programKey?: string;
+  /** The Short's loop it is, as it was when it started. */
+  loop?: ShortLoop;
 }
 
 const sessions = new Map<string, Session>();
@@ -117,6 +120,36 @@ async function mixSegments(program: Awaited<ReturnType<typeof currentProgram>>['
   return { rate: R, left, right };
 }
 
+/**
+ * A looped Short's sound: its program mixed by stretches, the music apart, which comes round to what plays just before
+ * the start under its last moments, so neither the voice nor the music breaks when it replays.
+ */
+async function mixLoop(program: Parameters<typeof mixProgram>[0], dirs: { voice: string; sound: string }, loop: ShortLoop, segments: NonNullable<VideoRequest['segments']>, opts: Omit<MixOptions, 'from' | 'to'>): Promise<Stereo> {
+  const cut = loopProgram(program, loop), mix = await mixSegments(cut, dirs, segments, { ...opts, on: { ...opts.on, music: false } });
+  if (!opts.on?.music) return mix;
+  const on = { voice: false, effects: false, music: true }, music = await mixSegments(cut, dirs, segments, { on });
+  const start = segments[0].from, lead = Math.min(LOOP_MUSIC_FADE, start), n = music.left.length, before = lead > 0.02 ? await mixProgram(cut, dirs, { on, from: start - lead, to: start }) : null;
+  if (before) for (let k = 0, m = before.left.length; k < m; k++) {
+    const i = n - m + k, u = (k + 1) / m * Math.PI / 2;
+    music.left[i] = music.left[i] * Math.cos(u) + before.left[k] * Math.sin(u);
+    music.right[i] = music.right[i] * Math.cos(u) + before.right[k] * Math.sin(u);
+  }
+  for (let i = 0; i < n; i++) { mix.left[i] += music.left[i]; mix.right[i] += music.right[i]; }
+  limit(mix.left, mix.right, mix.rate);
+  return mix;
+}
+
+/** The loop an export asks for, still the one on the Short and for the cut and narration as they are. */
+async function loopAsked(r: VideoRequest, cut: Awaited<ReturnType<typeof currentProgram>>): Promise<ShortLoop | undefined> {
+  if (!r.loop) return undefined;
+  const { readShorts } = await import('./shorts.ts'), { loopVoiced } = await import('./shorts-loop.ts');
+  const plan = (await readShorts(r.board)).shorts.find(p => p.id === r.loop);
+  const played = plan && playedCut(plan);
+  if (!plan || !played?.loop || JSON.stringify(played.segments.map(g => [g.from, g.to])) !== JSON.stringify(r.segments?.map(g => [g.from, g.to])) || !loopFits(plan, cut.program) || !loopVoiced(r.board, played.loop))
+    throw fail(409, 'The Short or its narration changed since its loop was voiced: voice the loop again, or export it without it.');
+  return played.loop;
+}
+
 /** The subtitles of a video made of stretches: each stretch's own, moved to where it plays. */
 async function segmentCues(board: string, cut: Awaited<ReturnType<typeof currentProgram>>, segments: NonNullable<VideoRequest['segments']>): Promise<Cue[]> {
   const cues: Cue[] = [];
@@ -141,10 +174,11 @@ export async function startVideo(request: VideoRequest): Promise<{ id: string; c
   const length = request.dub ? (await currentProgram(request.board, doc, request.dub)).play.duration : doc.duration;
   if (!(from >= 0 && to > from && to <= length + 0.001)) throw fail(400, `The range must lie within the storyboard's ${length} s.`);
   // Sound and subtitles come from the cut as it plays now; it must not change while the frames are made.
-  let programKey: string | undefined;
+  let programKey: string | undefined, loop: ShortLoop | undefined;
   if (request.volume !== undefined && !(request.volume >= 0 && request.volume <= 2)) throw fail(400, 'The voice-over volume must be 0 to 2.');
   if (request.volume !== undefined || request.subtitles || request.music || request.effects) {
     const cut = await currentProgram(request.board, doc, request.dub);
+    if (request.volume !== undefined) loop = await loopAsked(request, cut);
     if ((request.volume !== undefined || request.subtitles) && !voiced(cut, request.segments))
       throw fail(400, cut.dub ? `Speak every sentence of the ${cut.dub.language} dub before exporting with its voice-over.` : 'Generate the current narration before exporting with voice-over.');
     if (request.music && !cut.program.music.length) throw fail(400, 'Add background music in the Sound workspace before exporting with it.');
@@ -162,7 +196,7 @@ export async function startVideo(request: VideoRequest): Promise<{ id: string; c
   const dir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-video-'));
   const video = path.join(dir, 'video.h264');
   const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  sessions.set(id, { id, request, dir, video, stream: createWriteStream(video), bytes: 0, touched: Date.now(), boardVersion: JSON.stringify(doc), programKey });
+  sessions.set(id, { id, request, dir, video, stream: createWriteStream(video), bytes: 0, touched: Date.now(), boardVersion: JSON.stringify(doc), programKey, ...(loop && { loop }) });
   return { id, ...(cues && { cues }) };
 }
 
@@ -216,7 +250,7 @@ export async function finishVideo(id: string): Promise<VideoFile> {
       // One mix of the whole cut, every bus asked for at its level, which ffmpeg only encodes.
       if (r.volume !== undefined || r.music || r.effects) {
         const dirs = { voice: boardVoiceDir(r.board), sound: boardSoundDir(r.board) }, on = { voice: r.volume !== undefined, music: !!r.music, effects: !!r.effects };
-        const mix = r.segments?.length ? await mixSegments(cut.program, dirs, r.segments, { on, voiceLevel: r.volume ?? 1 })
+        const mix = s.loop && r.segments ? await mixLoop(cut.program, dirs, s.loop, r.segments, { on, voiceLevel: r.volume ?? 1 }) : r.segments?.length ? await mixSegments(cut.program, dirs, r.segments, { on, voiceLevel: r.volume ?? 1 })
           : await mixProgram(cut.program, dirs, { from: r.from, to: r.to, on, voiceLevel: r.volume ?? 1 });
         const file = path.join(s.dir, 'mix.wav');
         await writeFile(file, encodeWavFloat(mix));
@@ -226,7 +260,7 @@ export async function finishVideo(id: string): Promise<VideoFile> {
         inputIndex++;
       }
       if (r.subtitles && cut.program.clips.length) {
-        const cues = r.segments?.length ? await segmentCues(r.board, cut, r.segments) : await scriptCues(r.board, cut, r.from, r.to);
+        const cues = s.loop && r.segments ? cuesPlayed(await scriptCues(r.board, cut, 0, cut.play.duration), { segments: r.segments, loop: s.loop }) : r.segments?.length ? await segmentCues(r.board, cut, r.segments) : await scriptCues(r.board, cut, r.from, r.to);
         if (cues.length) {
           srt = `${name}.srt`;
           await writeFile(path.join(VIDEO_DIR, srt), toSrt(cues));

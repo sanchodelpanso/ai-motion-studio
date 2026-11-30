@@ -1850,11 +1850,14 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1;
+  /* A row of its own: sharing one with the account line squeezed the dropdowns to their arrows. */
+  flex: 1 0 100%;
   min-width: 0;
 }
 
 .engine-model-selects select {
+  flex: 1;
+  min-width: 0;
   font: inherit;
   font-size: var(--text-caption);
   color: var(--text, #E6E8EB);
@@ -1867,6 +1870,8 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
   transition: border-color .15s ease;
   max-width: 100%;
 }
+
+.engine-picker .engine-model-selects select { max-width: none; width: 100%; }
 
 .engine-model-selects select:hover:not(:disabled) {
   border-color: var(--soft, #C4C9CF);
@@ -1884,14 +1889,26 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
   color: var(--muted, #8C939C);
   font-family: var(--mono);
   white-space: nowrap;
-  flex: none;
+  flex: 1 0 100%;
+  min-width: 0;
 }
 
 .engine-meta-row .conn {
-  display: inline-flex;
-  align-items: center;
   font-size: var(--text-caption);
 }
+
+/* A long account address is cut short before it pushes anything out; the buttons keep to the right. */
+.engine-meta-row .conn:first-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.engine-meta-row .eng-auth-trigger { margin-left: auto; flex: none; }
+.engine-meta-row .eng-refresh { flex: none; }
+/* With no Switch account beside it, refresh keeps the right edge itself. */
+.engine-meta-row .conn + .eng-refresh { margin-left: auto; }
 
 .engine-meta-row .conn.ok { color: var(--ok, #7cc79d); }
 .engine-meta-row .conn.login { color: var(--warning); }
@@ -2302,6 +2319,13 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .dur-chip { padding: 2px 8px; border-radius: 6px; background: var(--panel2); color: var(--muted); font-size: var(--text-caption); white-space: nowrap; }
 .export-pop { width: 440px; max-height: 72vh; overflow: auto; padding: 14px; }
 .export-pop[hidden] { display: none; }
+.export-pop.loop-pop { width: 380px; }
+.loop-menu { display: grid; gap: 10px; }
+.loop-menu h4 { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: var(--text-ui); }
+.loop-menu .hint, .loop-menu .error, .loop-menu .actions { margin: 0; }
+.loop-seam { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--panel2); line-height: 1.45; }
+.loop-seam b { color: var(--cyan); }
+.loop-toggle.on { color: var(--cyan); border-color: var(--cyan); }
 .shorts-export { display: grid; gap: 8px; }
 .shorts-export h4 { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: var(--text-ui); }
 .shorts-export h4 .hint { margin: 0; font-weight: 400; }

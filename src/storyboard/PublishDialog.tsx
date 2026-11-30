@@ -15,6 +15,7 @@ import { shortsApi, tagExplorerApi, youtubeApi, type YoutubeConnection } from '.
 import { EngineNote, type EngineChoice } from './engine.tsx';
 import type { ExportProgress } from './export-video.ts';
 import { QUALITIES, RATES, SIZES, useShortRender } from './short-export.ts';
+import { playedCut } from './shorts-loop.ts';
 import { shortDuration, type Privacy, type PublishTag, type ShortPlan, type ShortPublish, type ShortsState, type UploadJob, type UploadStep } from './shorts.ts';
 import { TAG_SCORE_INTERVAL_MS, TUBEBUDDY_CHANNEL_KEY, TUBEBUDDY_TOKEN_KEY, tagsWithinLimit } from './tag-explorer.ts';
 import type { StoryboardDoc } from './types.ts';
@@ -98,7 +99,7 @@ export default function PublishDialog({ n, plan, doc, board, voice, sound, files
       <header>
         <div>
           <h2 id="publish-h">{tr('Publish to YouTube')}</h2>
-          <p className="hint">{tr('Short {n}', { n })} · {plan.title} · {shortDuration(plan.segments).toFixed(1)} s{plan.youtube ? ` · ${tr('linked to “{t}”: a new upload is a new video', { t: plan.youtube.video.title })}` : ''}</p>
+          <p className="hint">{tr('Short {n}', { n })} · {plan.title} · {shortDuration(playedCut(plan).segments).toFixed(1)} s{plan.youtube ? ` · ${tr('linked to “{t}”: a new upload is a new video', { t: plan.youtube.video.title })}` : ''}</p>
         </div>
         <button className="quiet" onClick={close}>{job ? tr('Close: the upload carries on') : tr('Close')} ×</button>
       </header>

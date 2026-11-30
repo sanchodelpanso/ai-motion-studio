@@ -29,7 +29,7 @@ import { DEFAULT_VOICE, boardVoiceDir, convertProblems, dubVoiceDir, cancelVoice
 
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 // A dub's clips are in its own folder (dubs/<id>/) inside the board's.
-const AUDIO = /^(?:dubs\/[a-z0-9-]{2,12}\/)?[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;
+const AUDIO = /^(?:dubs\/[a-z0-9-]{2,12}\/|shorts\/[a-z0-9]{4,24}\/)?[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;
 
 /**
  * A storyboard's voice-over, spoken by Kokoro from the storyboard's scene narration or the script saved with it
@@ -38,7 +38,7 @@ const AUDIO = /^(?:dubs\/[a-z0-9-]{2,12}\/)?[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;
  *   POST /api/voice/generate              {board, only?: [clip ids]} speak the board's clips, or only those ([] re-times and rebuilds the track)
  *                                         a narration board's clip id is the scene id, two underscores, the part id: "never-hand-back__p2001", not the part id alone
  *   POST /api/voice/cancel                stop the running job
- *   GET  /api/voice/<board>/<file>.wav    a clip or the whole track, from renders/voice/<board>/ (a dub's: dubs/<id>/<file>.wav)
+ *   GET  /api/voice/<board>/<file>.wav    a clip or the whole track, from renders/voice/<board>/ (a dub's: dubs/<id>/<file>.wav, a Short's loop: shorts/<id>/<file>.wav)
  *   POST /api/voice/dub/generate          {board, dub, scene? | only?: [clip ids]} speak a dub's sentences still to speak
  *   POST /api/voice/dub/translate         {board, dub, scenes: [ids], language?} those scenes' narration in the dub's language
  *   GET  /api/voice/eleven/voices         the ElevenLabs account's voices

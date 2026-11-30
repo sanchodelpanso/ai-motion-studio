@@ -4,6 +4,7 @@
 // back to show something wide) the same picture, blurred, fills above and below. Nothing is drawn anew for a Short.
 import type { ShotEngine } from './api.ts';
 import type { Cue } from '../voice/subtitles.ts';
+import type { ShortLoop } from './shorts-loop.ts';
 import { boardNear, piecesOf, placed, toBoard, uploadLength, type ShortOnYoutube, type UploadPiece, type YoutubeStats, type YoutubeVideo } from './upload.ts';
 
 /** YouTube reports retention at 100 points of the video: 0% to 99%. */
@@ -113,6 +114,8 @@ export interface ShortPlan {
   sheets?: string[];
   comments?: ShortComment[];
   passes?: ShortPass[];
+  /** Its loop: the last words voiced to run into the first (shorts-loop.ts). */
+  loop?: ShortLoop;
   /** The Short as uploaded: its video and how it does. */
   youtube?: ShortOnYoutube;
   /** What it goes up to YouTube with (the publish dialog's draft). */
@@ -129,7 +132,7 @@ export interface ShortsState { setup: ShortsSetup; shorts: ShortPlan[] }
 
 export interface ShortsJob {
   id: string;
-  kind: 'suggest' | 'reframe' | 'review';
+  kind: 'suggest' | 'reframe' | 'review' | 'loop';
   /** What the run is, in a few words: "Reviewing “…”", "Suggesting 3 Shorts". */
   title: string;
   /** What it is doing now, in words. */
@@ -145,8 +148,10 @@ export interface ShortsJob {
 export interface ShortsDone { id: string; kind: ShortsJob['kind']; ok: boolean; error?: string; finished: number; seconds: number; cost?: number; made?: number }
 export interface ShortsStatus { job: ShortsJob | null; last: ShortsDone | null }
 
-/** `passes`: review passes each Short gets once it is framed. */
-export interface ShortsSuggestRequest { engine: ShotEngine; model: string; effort?: string; count?: number; note?: string; passes?: number }
+/** `passes`: review passes each Short gets once it is framed; `loop`: picked to loop, and voiced as one at the end. */
+export interface ShortsSuggestRequest { engine: ShotEngine; model: string; effort?: string; count?: number; note?: string; passes?: number; loop?: boolean }
+/** One Short's loop written and voiced (again, when it has one). */
+export interface ShortsLoopRequest { id: string; engine: ShotEngine; model: string; effort?: string; note?: string }
 /** A new camera for one Short, by its open comments and a note. */
 export interface ShortsReframeRequest { id: string; engine: ShotEngine; model: string; effort?: string; note?: string }
 /** Review passes on one Short: the reviewer watches it as a viewer would, the editor recuts it and moves its camera. */

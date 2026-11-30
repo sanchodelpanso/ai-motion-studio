@@ -84,6 +84,30 @@ export function drawShortFrame(out: CanvasRenderingContext2D, stage: CanvasImage
   out.drawImage(stage, x0, y0, x1 - x0, y1 - y0, (x0 - win.left) * k, (y0 - win.top) * k, (x1 - x0) * k, (y1 - y0) * k);
 }
 
+/** The end of a looped Short: its opening frame comes in over its last `blend` seconds, so the replay starts on the picture already there. */
+export class LoopSeam {
+  private first: HTMLCanvasElement | null = null;
+  constructor(private frames: ShortFrames, private camera: CameraKey[], private duration: number, private blend: number) {}
+
+  /** Over `out`, the frame at `t` already on it; `stage` says how large the 16:9 picture is drawn. */
+  over(out: CanvasRenderingContext2D, stage: { width: number; height: number }, scratch: HTMLCanvasElement, t: number) {
+    const u = (t - this.duration + this.blend) / this.blend;
+    if (!(u > 0)) return;
+    const { width, height } = out.canvas;
+    if (this.first?.width !== width || this.first.height !== height) {
+      const whole = make(stage.width, stage.height);
+      this.frames.draw(whole.getContext('2d')!, 0);
+      this.first = make(width, height);
+      drawShortFrame(this.first.getContext('2d')!, whole, windowAt(this.camera, 0, whole), scratch);
+    }
+    out.save();
+    out.setTransform(1, 0, 0, 1, 0, 0);
+    out.globalAlpha = Math.min(1, u * u * (3 - 2 * u));
+    out.drawImage(this.first, 0, 0);
+    out.restore();
+  }
+}
+
 // ---- What the agents look at, drawn in the render page ----
 
 let cached: { key: string; doc: StoryboardDoc } | null = null;
