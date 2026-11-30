@@ -19,7 +19,7 @@
 {"id":"monday-in-k19","target":"monday","verb":"keys","channel":"in","keys":[[0,0],[0.79108,0],[0.811889,1,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"monday-fig-k20","target":"monday","verb":"keys","channel":"fig","keys":[[0,0],[0.837588,0],[0.854928,1,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"charts-out-k21","target":"charts","verb":"keys","channel":"out","keys":[[0,0],[0.919193,0],[0.940001,1,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
-{"id":"monday-ata-k22","target":"monday","verb":"keys","channel":"at.a","keys":[[0,1],[0.929597,1],[0.941735,0,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
+{"id":"monday-ata-k22","target":"monday","verb":"keys","channel":"at.a","keys":[[0,1],[0.919193,1],[0.940001,0,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"sphere-in-k23","target":"sphere","verb":"keys","channel":"in","keys":[[0,0],[0.938267,0],[0.940001,1]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"sphere-atx-k24","target":"sphere","verb":"keys","channel":"at.x","keys":[[0,-140],[0.940001,-140],[0.986821,1190,"eout"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"sphere-spin-k25","target":"sphere","verb":"keys","channel":"spin","keys":[[0,0],[0.940001,0],[0.986821,2.116760743122208,"eout"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}

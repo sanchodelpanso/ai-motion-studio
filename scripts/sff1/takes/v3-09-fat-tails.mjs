@@ -16,7 +16,7 @@ export function build() {
   X.node({ id: 'counts', type: 'note', about: 'WITHIN ±1σ: THE MARKET 1,846 · THE BELL 1,726 under the pile.', params: { value: '1,846 market · 1,726 bell', text: 'Days within ±1 sigma', align: 'left', tone: 'ink', size: 16, vsize: 30 }, at: { x: 915, y: 392 } });
   X.node({ id: 'chain', type: 'chain', about: 'Our reasoning as four slips: THE PUSHES ARE INDEPENDENT → THEY ADD UP → A BELL → σ = 0.92%; the arithmetic ticks in cobalt, the assumption turns crimson.', means: 'where the reasoning went wrong', at: { x: 0, y: 0 } });
   X.node({ id: 'indep', type: 'note', about: 'INDEPENDENT, the assumption from SC 04, lifted out of the chain; struck through when the pushes stop being independent.', means: 'the assumption that broke', params: { serif: 'Independent', align: 'center', vsize: 90, size: 1 }, at: { x: 270, y: 384, sc: .3 } });
-  X.node({ id: 'coin', type: 'coin', about: 'A coin tumbling, each face it lands on left behind as a chip (H T T H), then a blank chip: NO MEMORY.', means: 'no memory', params: { seq: 'HTTH' }, at: { x: 800, y: 400, sc: 1.15 } });
+  X.node({ id: 'coin', type: 'coin', about: 'A coin dropped onto the page and tossed three times, each face it lands on left behind as a chip (H T T), then a blank chip: NO MEMORY.', means: 'no memory', params: { seq: 'HTT' }, at: { x: 800, y: 372, sc: 1.42 } });
   X.node({ id: 'board', type: 'tipboard', about: 'The Galton board on its card at the right, the pile of ordinary days in its bins, every nail with a paddle swinging left or right on its own clock; three balls zigzag down into the middle. Then row after row the paddles lock to the left and turn crimson, each as the one above; one crimson ball bounces down the left nails, leaves the card and rolls out across the bare page to −22.6% past the break in the ruler: 19 OCT 1987.', means: 'the pushes stop being independent: every nail sends the ball the same way', params: { tag: '19 Oct 1987' }, at: { x: 800, y: 450 } });
   X.node({ id: 'herdnote', type: 'note', about: 'SELLING BECAUSE OTHERS SELL, in crimson caps under INDEPENDENT at the left.', means: 'why the nails copy', params: { text: 'Selling because others sell', align: 'left', tone: 'crimson', size: 24 }, at: { x: 84, y: 336 } });
   X.node({ id: 'wild', type: 'rollsig', about: 'The Dow\'s ten years of daily returns and, under it, how wild the last 60 days were: calm 0.51%, wild 1.67%, against one fixed σ = 0.92%.', means: 'wild days come in bunches', params: { caption: 'How wild the last 60 days were', bandY: 300, sigY: 740, sh: 300, fixX: 1020 }, at: { x: 0, y: 0 } });
@@ -59,15 +59,16 @@ export function build() {
   k('chain', 'tick', ar - .1, 0); k('chain', 'tick', ar + .9, 3, 'linear');
   go('chain', 'bad', as - .1, as + .4, 0, 1); go('chain', 'out', ind - .15, ind + .3, 0, 1);
   k('indep', 'in', 0, 0); go('indep', 'in', ind - .25, ind, 0, 1);
-  for (const [ch, a, b] of [['at.x', 270, 800], ['at.y', 384, 300], ['at.sc', .3, 1]]) { k('indep', ch, 0, a); go('indep', ch, ind - .1, ind + .6, a, b, 'eio'); }
+  for (const [ch, a, b] of [['at.x', 270, 800], ['at.y', 384, 300], ['at.sc', .3, 1]]) { k('indep', ch, 0, a); go('indep', ch, ind - .1, ind + .5, a, b, 'eio'); }
   X.beat(S('p0904').t, ['indep'], 'where did our reasoning go wrong? in one assumption: independent');
   // 5: a coin never knows; people do; on some days people sell because others are selling
   const cn = T('coin', 0, 'p0905'), pp = T('people', 0, 'p0905'), se = T('sell', 0, 'p0905');
-  for (const [ch, a, b] of [['at.sc', 1, .55], ['at.y', 300, 80]]) go('indep', ch, cn - .3, cn + .3, a, b);
+  for (const [ch, a, b] of [['at.sc', 1, .55], ['at.y', 300, 80]]) go('indep', ch, cn - .6, cn - .1, a, b);
   const lf = T('last', 0, 'p0905'), fl = T('flip', 0, 'p0905');
-  go('coin', 'in', cn - .2, cn + .2, 0, 1); k('coin', 'flips', cn + .1, 0); k('coin', 'flips', lf + .1, 4, 'linear');
-  go('coin', 'ask', fl - .1, fl + .3, 0, 1); go('coin', 'mem', fl + .1, fl + .5, 0, 1);
-  go('coin', 'at.a', pp - .4, pp - .05, 1, 0);
+  // three tosses of .42 s, each landed face left as a chip; the blank chip on "last flip", NO MEMORY held before the board
+  go('coin', 'in', cn - .3, cn, 0, 1); k('coin', 'flips', cn + .02, 0); k('coin', 'flips', cn + 1.28, 3, 'linear');
+  go('coin', 'ask', lf + .12, lf + .42, 0, 1); go('coin', 'mem', lf + .25, lf + .55, 0, 1);
+  go('coin', 'at.a', pp - .3, pp + .05, 1, 0);
   // the board comes in on "People do": three balls, each nail its own coin; INDEPENDENT moves to the left third
   go('board', 'in', pp - .15, pp + .3, 0, 1); k('board', 'time', pp, 0); k('board', 'time', L, L - pp, 'linear');
   for (const [ch, a, b] of [['at.x', 800, 262], ['at.y', 80, 250], ['at.sc', .55, .62]]) go('indep', ch, pp - .55, pp - .05, a, b, 'eio');

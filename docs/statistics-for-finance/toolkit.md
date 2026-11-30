@@ -140,7 +140,23 @@ Moved the same day, at the creator's word:
 - **The crowd.** The bridge's `figure()` draws the kit's turned figurines (stone, crimson for a herd). A figurine has no arms, so a reach is a hop towards that side, a stride a small bounce, a lean a tilt; it stands at two thirds of the height asked, because it is about twice as broad as the old slim figure. In the crowd a dashed line runs from the figurine that hops to the price ball it nudges, since no arm reaches it any more.
 - **The fact sheet.** The same sheet and the same beats, on the kit's heavy card with FACT SHEET over the serif title, and the blind spot left by the rubber stamp (`stampStrike` + `stampMark`): it strikes on "nothing" and has lifted away before "bad", leaving BLIND SPOT · ASSUMES THE BELL under the worst-drop box. It still shows two rows (volatility, worst drop); the series' seven-row sheet is the kit's `sheet` part.
 
-Left as they were: scene 1's coin and charts (another session's monochrome design), the coin part's own 2D coin. A board's own turn of the look (`look/patch.json`) rides along when `scripts/sff.mjs look` runs. `node --import tsx scripts/sff/sheet-ep.mjs <board> <out.jpg>` draws every scene at four moments, for a before and after.
+The rest, moved on 2026-11-30 ("adjust to new approach all that left"):
+
+- **Scene 1** is on the sunlit page like the rest of the episode: the kit's nickel coin with HEADS · UP / TAILS · DOWN, ink lines, the market's chart lifted onto a card as THE ANSWER while the coin's line turns cobalt, the −22.6% slip, and the cobalt sphere in the sting. Its take `guess@sff` is owned by the board (take-level versions of `twocharts`, `coin`, `coinodds`): change it there, never rewrite it from `scripts/sff1/takes/v3-01-guess.mjs`. The `chalkground` part no longer draws anything.
+- **The coin part** (scenes 1 and 9) is `coin3`: from the face it lies on to the face it lands on, half a turn when they differ and a whole one when they are the same, rising about 110.
+- **The fact sheet** is the series' seven rows, six still blank (`factSheet` with `own` for the row the episode draws itself and `firm` for a blank that thickens). Row 0 is this episode's: sigma, then 15.8%, "sigma, scaled to a year", "about 1.0% a day"; a card of 100 ordinary days stands beside the sheet; the stamp leaves ASSUMES THE BELL in the row; the camera travels down to WORST DROP (MAXIMUM DRAWDOWN), whose blank firms up and stays behind as the box that −22.6% grows out of.
+- **The flying coin's shade is worked out, not baked** (`_coinShade` in `20-props.js`): the disc's shadow under the kit's sun for any height and turn. The baked `coin-flip` shadow belongs to one height (64), and since the sun was lowered to 33° it runs out of its 300-unit cell and was cut by a straight edge.
+
+Reviewed the same day by three reviewers (art direction, staging, motion) on strips and full-size frames of scenes 1, 9 and 10. Carried out, after checking each at full size:
+
+- **Kit.** A large prop held high throws a soft, thin shade (`propShadow`: blur up to 30 px times the camera's zoom, fading faster): the lifted stamp's was a hard grey block. A stamp mark's bare specks and frame scale with the mark (`stampMark`): a row-sized mark printed with a full-sized mark's specks lost letters. The fact sheet's marks are a step larger (12.5 u). The stamp comes down from a little to the right, clear of what is read at the left. The flying coin grows towards the eye as it rises (top view has no other sign of height).
+- **Scene 10.** The camera waits on the row until the mark has been read for a second and travels down as "the worst day" is said; the card of 100 days stays through the strike and leaves the frame with the move; WORST DROP (MAXIMUM DRAWDOWN) stays beside its box across the turn to the dark page, until −22.6% grows out of it; the turn to dark takes .65 s instead of 1.2 s.
+- **Scene 9.** Three tosses of .42 s (H T T) instead of four of .29 s, the coin dropped onto the page instead of faded in, the group 1.25 times larger, NO MEMORY up for about .9 s.
+- **Scene 1.** The charts are a sixth taller, axis figures and DAY 1 / DAY 100 are 18–19 px in ink, the −22.6% slip is the kit's card with a crimson rule along its top and leaves with the charts, "A coin?" sits under the 0% line clear of both traces, the coin's chart dims by a fifth instead of a third when the slip arrives, and the coin rises less (`rise: 55`) so its shade stays off the chart.
+
+Not taken: restaging scene 1 so its lower third is filled before the slips arrive (the slips land there; the layout is the board's own), tinting H and T chips differently, a brighter stamp (burgundy was the earlier review's call), a push-in on the WORST DROP hold.
+
+A board's own turn of the look (`look/patch.json`) rides along when `scripts/sff.mjs look` runs. `node --import tsx scripts/sff/sheet-ep.mjs <board> <out.jpg>` draws every scene at four moments, for a before and after.
 
 ## Rules of the kit
 
@@ -174,7 +190,7 @@ Left as they were: scene 1's coin and charts (another session's monochrome desig
 - Not taken from the reviews: a glow or screen shake on the crash (the look has no glow); a portrait on the coin; palette changes away from the plan's values.
 - Colours: the lit page renders within a level or two of the look's `#F3EFE6`. Measured with `scripts/palette.py`, the rebuilt frames sit at or under the references' saturation and strong-colour share. The references' paper is a step darker and warmer (about `#E7DFD1`) than the plan's `#F3EFE6`; the plan's value is kept.
 - Flicker: with nothing moving, consecutive frames are identical (only the first frame of a render call differs, by a few levels in the paper's grain).
-- Not done: a second review round after these fixes; a Blender lens render of a moving shot; episode 1 on the kit; sound for the sting's ceramic clack.
+- Not done: a second review round after these fixes; a Blender lens render of a moving shot; sound for the sting's ceramic clack.
 - A new bake uploaded with `sprites` keeps the last bake as each asset's earlier file (the app's own history), so `scenes/assets/sff-kit` grows by about 7 MB a bake. The intermediate bakes of 2026-11-29 were dropped by hand (the `earlier` lists in `storyboards/sff-kit.json` and their files).
 
 ## Where the kit departs from the references and the plan (the creator's call)

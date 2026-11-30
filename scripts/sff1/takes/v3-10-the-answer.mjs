@@ -52,18 +52,19 @@ export function build() {
   X.beat(y0, ['sheet'], 'volatility on a fund\'s fact sheet is sigma: 15.8% a year, about 1% a day');
   // 6: how rough an ordinary day will be; nothing about how bad the worst day can get
   const ro = T('rough'), no = T('nothing'), bd = T('bad');
-  // a step back from the first row as "it tells you how rough" begins; on to the blank of WORST DROP on "bad"
-  ['at.x', 'at.y', 'at.sc'].forEach((ch, i) => { go('sheet', ch, ro - 1.0, ro - .15, SHEET0[i], SHEET1[i]); go('sheet', ch, bd - .3, bd + .55, SHEET1[i], SHEET2[i]); });
+  // a step back from the first row as "it tells you how rough" begins; the mark is left to be read for a second, then on
+  // to the blank of WORST DROP as "the worst day" is said
+  ['at.x', 'at.y', 'at.sc'].forEach((ch, i) => { go('sheet', ch, ro - 1.0, ro - .15, SHEET0[i], SHEET1[i]); go('sheet', ch, bd + .2, bd + .95, SHEET1[i], SHEET2[i]); });
   go('sheet', 'dayInk', ro - .1, ro + .4, 0, 1); go('sheet', 'dayInk', no - .1, no + .3, 1, 0);
-  go('sheet', 'rough', ro - .1, ro + .9, 0, 1); go('sheet', 'rough', no - .2, no + .2, 1, 0);
+  go('sheet', 'rough', ro - .1, ro + .9, 0, 1);   // the card stays through the strike and leaves the frame with the move
   // the rubber stamp: it strikes on "nothing" (blind .3), lifts and is gone 1.3 s later, its mark left
   k('sheet', 'blind', no - .36, 0); k('sheet', 'blind', no + .84, 1, 'linear');
-  go('sheet', 'worst', bd + .1, bd + .6, 0, 1);
+  go('sheet', 'worst', bd + .7, bd + 1.2, 0, 1);
   X.beat(S('p1005').t, ['sheet'], 'it says how rough an ordinary day is, nothing about how bad the worst day can get');
   // 7: a coin has no October 1987 in it; a market does
   const a7 = S('p1006').t, cn = T('coin', 0, 'p1006'), oc = T('october'), mt = T('market', 0, 'p1006');
-  go('sheet', 'gone', a7, a7 + .7, 0, 1); go('ground', 'dark', a7 + .1, a7 + 1.3, 0, 1);
-  k('sheet', 'box', 0, 0); k('sheet', 'box', a7 - .15, 0); k('sheet', 'box', a7 - .1, 1); go('sheet', 'boxK', a7 + .1, a7 + 1.3, 0, 1); go('sheet', 'box', oc - .05, oc + .5, 1, 0);
+  go('sheet', 'gone', a7, a7 + .6, 0, 1); go('ground', 'dark', a7 + .1, a7 + .75, 0, 1);
+  k('sheet', 'box', 0, 0); k('sheet', 'box', a7 - .15, 0); k('sheet', 'box', a7 - .1, 1); go('sheet', 'boxK', a7 + .1, a7 + .75, 0, 1); go('sheet', 'box', oc - .05, oc + .5, 1, 0);
   go('coinw', 'in', cn + .3, cn + 1.1, 0, 1); go('coinw', 'ring', cn + .8, cn + 1.3, 0, 1);
   go('close', 'big', oc - .1, oc + 1.1, 0, 1);
   go('close', 'cap', oc + .2, oc + .7, 0, 1); go('close', 'cap2', T('a', 1, 'p1006') - .1, mt + .3, 0, 1);

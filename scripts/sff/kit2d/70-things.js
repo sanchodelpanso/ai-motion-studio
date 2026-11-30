@@ -287,7 +287,7 @@ function herdDay(c, o = {}) {
   return { bx, v, buyers, sellers, top: y - 185 };
 }
 // stampStrike(c, x, y, s, o = {sc = 1, a = 1}): the rubber stamp striking the page at x, y (where its die lands) as s goes
-// 0 → 1: it comes down fast from above (0 – .3, its shadow closing in under it), presses (.3 – .42, a small squash), lifts
+// 0 → 1: it comes down fast from above and a little to the right, clear of what is read at the left (0 – .3, its shadow closing in under it), presses (.3 – .42, a small squash), lifts
 // straight off (.42 – .8, the shadow sliding away and softening) and goes on up and away (.8 – 1, solid until the last
 // moment). Returns true once it has struck:
 // print what it leaves from then on, under the stamp, so the lift reveals it.
@@ -296,7 +296,7 @@ function stampStrike(c, x, y, s, o = {}) {
   if (s > 0 && s < 1) {
     const down = clamp(s / .3), up = clamp((s - .42) / .38), away = clamp((s - .8) / .2), lift = s < .3 ? 120 * (1 - down * down) : s < .42 ? 0 : 104 * (1 - Math.pow(1 - up, 2.2)) + 150 * away * away;
     const press = s >= .3 && s < .42 ? Math.sin(Math.PI * (s - .3) / .12) * .035 : 0, fade = Math.min(clamp(s / .05), 1 - clamp((s - .9) / .1));
-    c.save(); c.translate(x + 90 * sc * away * away, y); c.scale(1 + press, 1 - press);
+    c.save(); c.translate(x + 90 * sc * away * away + 80 * sc * (1 - down) * (1 - down), y); c.scale(1 + press, 1 - press);
     stamp3(c, 0, 0, { sc, lift, a: a * fade });
     c.restore();
   }

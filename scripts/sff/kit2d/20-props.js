@@ -54,9 +54,9 @@ function propShadow(c, id, x, y, o = {}) {
     c.filter = 'blur(' + (1.2 + lift * .05) * sc + 'px)'; c.drawImage(s, -e.w / e.k * sc / 2, -e.h / e.k * sc / 2, e.w / e.k * sc, e.h / e.k * sc); c.restore(); return;
   }
   // a large thing held high: its shade also softens (small things skip the blur, there may be hundreds of them)
-  const soft = d > 12 && se.w / se.k * sc > 150;
-  if (soft) { c.save(); c.filter = 'blur(' + Math.min(14, d * .07).toFixed(1) + 'px)'; }
-  _spr(c, 'sff-' + e.shadow + '-shadow', se, se.shadowClip, x + e.slide[0] * d, y + e.slide[1] * d, sc * (1 + Math.max(0, d) / 900), a / (1 + Math.max(0, d) / 80), at, 0);
+  const soft = d > 12 && se.w / se.k * sc > 150, m = c.getTransform ? c.getTransform() : null, zoom = m ? Math.hypot(m.a, m.b) : 1;
+  if (soft) { c.save(); c.filter = 'blur(' + (Math.min(30, d * .2) * zoom).toFixed(1) + 'px)'; }
+  _spr(c, 'sff-' + e.shadow + '-shadow', se, se.shadowClip, x + e.slide[0] * d, y + e.slide[1] * d, sc * (1 + Math.max(0, d) / (soft ? 500 : 900)), a / (1 + Math.max(0, d) / (soft ? 42 : 80)), at, 0);
   if (soft) c.restore();
 }
 // prop(c, id, x, y, o = {sc = 1, a = 1, at = 0, lift = 0, rot = 0, shadow = true, sa}): a baked prop where it touches the
@@ -92,12 +92,13 @@ function coin3(c, x, y, r = 60, o = {}) {
   // baked shade belongs to one height, and a low sun throws it out of the sprite's cell)
   const lift = Math.max(o.lift || 0, 64 * Math.abs(Math.sin(t * 2 * Math.PI)));
   if (o.shadow !== false) _coinShade(c, x, y, r, t, lift * sc, o.a === undefined ? 1 : o.a);
-  prop(c, 'coin-flip', x, y, { ...o, sc, at: t, lift, shadow: false });
+  prop(c, 'coin-flip', x, y, { ...o, sc: sc * (1 + lift / 520), at: t, lift, shadow: false });
 }
 function _coinShade(c, x, y, r, t, h, a) {
   if (a <= 0) return;
   const th = t * 2 * Math.PI, sl = SPR['coin-flip'].slide, sn = Math.sin(th), cs = Math.cos(th), hh = h + r * .08;
-  c.save(); c.globalAlpha *= Math.min(1, a) * .44 / (1 + hh / 190); c.filter = 'blur(' + (1.6 + hh * .055).toFixed(1) + 'px)'; c.fillStyle = 'rgb(52,44,34)';
+  c.save(); const m = c.getTransform ? c.getTransform() : null, zoom = m ? Math.hypot(m.a, m.b) : 1;
+  c.globalAlpha *= Math.min(1, a) * .44 / (1 + hh / 120); c.filter = 'blur(' + ((1.6 + hh * .09) * zoom).toFixed(1) + 'px)'; c.fillStyle = 'rgb(52,44,34)';
   c.transform(r, 0, -r * sl[0] * sn, r * (cs - sl[1] * sn), x + sl[0] * hh, y + sl[1] * hh); c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.fill(); c.restore();
 }
 function peg3(c, x, y, sc = 1, o = {}) { prop(c, 'peg', x, y, { ...o, sc }); }

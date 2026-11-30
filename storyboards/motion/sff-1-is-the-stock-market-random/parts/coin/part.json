@@ -17,5 +17,5 @@
   "mem": {"kind":"progress","default":0,"about":"with seq: NO MEMORY under the chips"}
  },
  "code": {"file":"parts/coin/coin.js"},
- "made": {"by":"hand","at":1795992327628}
+ "made": {"by":"hand","at":1796031364882}
 }

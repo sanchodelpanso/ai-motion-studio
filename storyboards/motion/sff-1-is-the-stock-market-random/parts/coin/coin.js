@@ -1,11 +1,12 @@
-// The coin: the kit's nickel coin seen from above, H on heads and T on tails, turning over in the air as it is tossed.
+// The coin: the kit's nickel coin seen from above, H on heads and T on tails, turning over in the air as it is tossed
+// (p.rise: how high, 110; lower where its shade would fall on something being read).
 function draw(c, p, ch, x) {
   const a = clamp(ch.in || 0); if (a <= 0) return;
   const seq = p.seq || '', fc = j => seq ? (j === 0 ? 'H' : seq[(j - 1) % seq.length]) : (j % 2 === 0 ? 'H' : 'T');
   const f = ch.flips || 0, k = Math.floor(f), ph = f - k, R = 75;
   // from the face it lies on to the face it lands on: half a turn when they differ, a whole one when they are the same
-  const A = fc(k), Bf = fc(k + 1), t0 = A === 'H' ? 0 : .5, turn = t0 + ph * (A === Bf ? 1 : .5), lift = Math.sin(Math.PI * ph) * 110;
-  c.save(); c.globalAlpha *= a;
+  const A = fc(k), Bf = fc(k + 1), t0 = A === 'H' ? 0 : .5, turn = t0 + ph * (A === Bf ? 1 : .5), lift = Math.sin(Math.PI * ph) * (p.rise || 110) + (1 - eout(a)) * 70;   // it is dropped onto the page, not faded in
+  c.save(); c.globalAlpha *= clamp(a * 2.5);
   coin3(c, 0, 0, R, { turn, lift });
   // the trail: each landed face left behind as a chip, then a blank chip for the next; NO MEMORY
   if (seq) {

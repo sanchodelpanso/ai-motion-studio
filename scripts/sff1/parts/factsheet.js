@@ -9,7 +9,8 @@ function draw(c, p, ch, x) {
   const bl = clamp(ch.blind || 0), struck = bl >= .3, wo = eout(clamp(ch.worst || 0));
   // where the rows are (the helper says, without drawing), for the box that stays behind
   const g0 = factSheet(c, 0, 0, w, { a: 0 }), u = g0[0].u, r5 = g0[5], bx = r5.r - 78 * u, by = r5.y1 - 12 * u;
-  const stay = () => { if (bs > 0) { c.save(); c.globalAlpha *= bs; c.setLineDash([5 * u, 4 * u]); c.strokeStyle = mixc(P.ink, P.ivory, clamp(ch.boxK || 0)); c.lineWidth = 2.8 * Math.max(1, u * .8); c.strokeRect(bx, by, 78 * u, 24 * u); c.restore(); } };
+  // the box stays, and its name with it (the sheet's own label hands over to this one as the sheet goes)
+  const stay = () => { if (bs > 0) { const kk = clamp(ch.boxK || 0); c.save(); c.globalAlpha *= bs; c.setLineDash([5 * u, 4 * u]); c.strokeStyle = mixc(P.ink, P.ivory, kk); c.lineWidth = 2.8 * Math.max(1, u * .8); c.strokeRect(bx, by, 78 * u, 24 * u); c.restore(); caps(c, FACT_ROWS[5][0], r5.l, r5.y1, { size: 11.5 * u, col: mixc(P.ink, P.ivory, kk), track: 1.5 * u, w: 700, a: bs * (a <= 0 ? 1 : gn) }); } };
   if (a <= 0 || gn >= 1) { stay(); return; }
   c.save(); c.globalAlpha *= clamp(a * 1.5) * (1 - gn); c.translate((1 - a) * 120, 0);
   const at = factSheet(c, 0, 0, w, { filled: 0, own: { 0: true }, marked: struck ? 1 : 0, markP: clamp((bl - .3) / .12), firm: [5, p.worstInk ? wo : wo * .6] }), r0 = at[0];

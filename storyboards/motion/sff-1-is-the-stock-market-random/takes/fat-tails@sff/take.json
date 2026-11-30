@@ -15,7 +15,7 @@
   {"params":{"value":"1,846 market · 1,726 bell","text":"Days within ±1 sigma","align":"left","tone":"ink","size":16,"vsize":30},"id":"counts","type":"note","about":"WITHIN ±1σ: THE MARKET 1,846 · THE BELL 1,726 under the pile.","at":{"x":915,"y":392,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"chain","type":"chain","about":"Our reasoning as four slips: THE PUSHES ARE INDEPENDENT → THEY ADD UP → A BELL → σ = 0.92%; the arithmetic ticks in cobalt, the assumption turns crimson.","means":"where the reasoning went wrong","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{"serif":"Independent","align":"center","vsize":90,"size":1},"id":"indep","type":"note","about":"INDEPENDENT, the assumption from SC 04, lifted out of the chain; struck through when the pushes stop being independent.","means":"the assumption that broke","at":{"x":270,"y":384,"a":1,"rot":0,"sc":0.3}},
-  {"params":{"seq":"HTTH"},"id":"coin","type":"coin","about":"A coin tumbling, each face it lands on left behind as a chip (H T T H), then a blank chip: NO MEMORY.","means":"no memory","at":{"x":800,"y":400,"a":1,"rot":0,"sc":1.15}},
+  {"params":{"seq":"HTT"},"id":"coin","type":"coin","about":"A coin dropped onto the page and tossed three times, each face it lands on left behind as a chip (H T T), then a blank chip: NO MEMORY.","means":"no memory","at":{"x":800,"y":372,"a":1,"rot":0,"sc":1.42}},
   {"params":{"tag":"19 Oct 1987"},"id":"board","type":"tipboard","about":"The Galton board on its card at the right, the pile of ordinary days in its bins, every nail with a paddle swinging left or right on its own clock; three balls zigzag down into the middle. Then row after row the paddles lock to the left and turn crimson, each as the one above; one crimson ball bounces down the left nails, leaves the card and rolls out across the bare page to −22.6% past the break in the ruler: 19 OCT 1987.","means":"the pushes stop being independent: every nail sends the ball the same way","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
   {"params":{"text":"Selling because others sell","align":"left","tone":"crimson","size":24},"id":"herdnote","type":"note","about":"SELLING BECAUSE OTHERS SELL, in crimson caps under INDEPENDENT at the left.","means":"why the nails copy","at":{"x":84,"y":336,"a":1,"rot":0,"sc":1}},
   {"params":{"caption":"How wild the last 60 days were","bandY":300,"sigY":740,"sh":300,"fixX":1020},"id":"wild","type":"rollsig","about":"The Dow's ten years of daily returns and, under it, how wild the last 60 days were: calm 0.51%, wild 1.67%, against one fixed σ = 0.92%.","means":"wild days come in bunches","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
@@ -34,7 +34,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1795991129671,
+  "at": 1796031225318,
   "notes": "v3 SC 09 staged by hand from v3/plans/09-fat-tails.md with its plan review folded (scripts/sff1/takes/v3-09-fat-tails.mjs)."
  }
 }

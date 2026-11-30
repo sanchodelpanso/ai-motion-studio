@@ -143,11 +143,12 @@ function stampMark(c, x, y, lines, o = {}) {
   if (!cv) return;
   const g = cv.getContext('2d'); g.scale(q, q); g.translate((w + 24) / 2, (h + 24) / 2);
   g.strokeStyle = col; g.fillStyle = col;
-  g.lineWidth = 3.5; g.strokeRect(-w / 2, -h / 2, w, h); g.lineWidth = 1.3; g.strokeRect(-w / 2 + size * .28, -h / 2 + size * .28, w - size * .56, h - size * .56);
+  g.lineWidth = Math.max(1.6, size * .135); g.strokeRect(-w / 2, -h / 2, w, h); g.lineWidth = Math.max(.8, size * .05); g.strokeRect(-w / 2 + size * .28, -h / 2 + size * .28, w - size * .56, h - size * .56);
   let yy = -h / 2 + size * .75;
   for (const r of rows) { g.font = font(r); g.textAlign = 'center'; g.textBaseline = 'middle'; try { g.letterSpacing = track(r); } catch (e) {} g.fillText(r.t, 0, yy + r.h / 2 + 1); yy += r.h; }
   g.globalCompositeOperation = 'destination-out';
-  for (let i = 0; i < 110; i++) { g.globalAlpha = .45 + .55 * hash(i, 91); g.beginPath(); g.arc((hash(i, 92) - .5) * (w + 8), (hash(i, 93) - .5) * (h + 8), .7 + hash(i, 94) * 2.2, 0, Math.PI * 2); g.fill(); }
+  // the bare specks keep to the stamp's own size (a small mark printed with a big mark's specks lost its letters)
+  for (let i = 0; i < 90; i++) { g.globalAlpha = .4 + .5 * hash(i, 91); g.beginPath(); g.arc((hash(i, 92) - .5) * (w + 8), (hash(i, 93) - .5) * (h + 8), size * (.022 + hash(i, 94) * .062), 0, Math.PI * 2); g.fill(); }
   c.save(); c.translate(x, y); c.rotate(rot); const s = 1 + .16 * (1 - clamp(p * 4)); c.scale(s, s); c.globalAlpha *= a * clamp(p * 6) * .92;
   c.drawImage(cv, -(w + 24) / 2, -(h + 24) / 2, w + 24, h + 24);
   c.restore();
@@ -182,8 +183,8 @@ function factSheet(c, x, y, w, o = {}) {
     else if (i < filled) num(c, row[1], r, y1, { size: 18 * u, col: /^−/.test(row[1]) ? P.crimson : P.ink, w: 600 });
     else { const f = firm[0] === i ? clamp(firm[1]) : 0; c.save(); c.setLineDash([5 * u, 4 * u]); c.strokeStyle = mixc(P.faint, P.ink, f); c.lineWidth = (1.2 + 1.6 * f) * Math.max(1, u * .8); c.strokeRect(r - 78 * u, y1 - 12 * u, 78 * u, 24 * u); c.restore(); }
     if (i < marked && row[2]) {
-      c.save(); c.font = SANS(11 * u, 800); try { c.letterSpacing = (1.1 * u) + 'px'; } catch (e) {} const mw = c.measureText(String(row[2]).toUpperCase()).width + 22 * u; c.restore();
-      stampMark(c, r - mw / 2 + 2 * u, cy + 14 * u, [row[2]], { size: 11 * u, rot: -.03, p: i === marked - 1 ? markP : 1 });
+      c.save(); c.font = SANS(12.5 * u, 800); try { c.letterSpacing = (1.25 * u) + 'px'; } catch (e) {} const mw = c.measureText(String(row[2]).toUpperCase()).width + 25 * u; c.restore();
+      stampMark(c, r - mw / 2 + 2 * u, cy + 14 * u, [row[2]], { size: 12.5 * u, rot: -.03, p: i === marked - 1 ? markP : 1 });
     }
     rule(c, l, cy + lh / 2, r, cy + lh / 2, { col: P.slipEdge });
   });
