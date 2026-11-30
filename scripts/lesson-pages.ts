@@ -17,12 +17,13 @@ import { RENDERS_DIR, ROOT } from '../tools/paths.ts';
 import { buildLesson } from '../tools/storyboard-api/lesson.ts';
 import { readStoryboard } from '../tools/storyboard-store.ts';
 
-const DEFAULT_BOARDS = ['check-in-at-the-airport', 'demystifying-aperture', 'varden-freight'];
+const DEFAULT_BOARDS = ['check-in-at-the-airport', 'demystifying-aperture', 'varden-freight', 'fieldhouse-homes'];
 /** What a visitor reads about each lesson on the list (a board's own kicker when it has none here). */
 const BLURBS: Record<string, string> = {
   'check-in-at-the-airport': 'English for travel: check in for a flight, ask for a window seat, follow the gate announcements and ask the way to your gate.',
   'demystifying-aperture': 'Photography: turn a lens from f/1.4 to f/16 and see what the opening does to light, background blur and depth of field.',
   'varden-freight': 'A freight company\'s East Coast network as an interactive atlas: its hubs, fleet, offices and customers, on a map you can explore.',
+  'fieldhouse-homes': 'Modular homes as an interactive blueprint: pick a home, take it apart, test the truck\'s way to your plot, set it by crane and load a neighbour\'s setup.',
 };
 
 const args = process.argv.slice(2), flag = (n: string) => args.includes(`--${n}`);
