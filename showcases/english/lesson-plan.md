@@ -67,7 +67,7 @@ The microphone records on the learner's device only, to hear back beside the mod
 
 ### Reviewed
 
-Two reviewer agents (the look against the mockups; an EFL teacher). Acted on: the scales now use step 4's request, board and clock agree at 10:10, the gate's sign no longer gives step 3's answer away, "not scored" said where the learner speaks, notes reworded, overlaps and small type. Left as the creator specified: "Upgrade Seat", the "at the moment" gloss ("softens bad news"), "Spoken performance & retention recap".
+Two reviewer agents (the look against the mockups; an EFL teacher). Acted on: the scales now use step 4's request, board and clock agree at 10:10, the gate's sign no longer gives step 3's answer away, "not scored" said where the learner speaks, notes reworded, overlaps and small type. The creator then chose "Change seat" over the mockups' "Upgrade Seat" (an upgrade is a paid class change). Left as the creator specified: the "at the moment" gloss ("softens bad news"), "Spoken performance & retention recap".
 
 ## The look (version 3)
 

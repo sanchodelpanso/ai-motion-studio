@@ -35,7 +35,7 @@ const steps = {
     }
     await shot('04e-done'); await next();
   },
-  seat: async () => { await wait(1500); await ctaReady('Speak'); await wait(300); await shot('05a'); await cta().click(); await wait(2000); await shot('05b-listening'); await ctaReady('Upgrade'); await wait(300); await shot('05c-upgrade'); await cta().click(); await wait(600); await shot('05d-printing'); await wait(1300); await shot('05e-done'); await next(); },
+  seat: async () => { await wait(1500); await ctaReady('Speak'); await wait(300); await shot('05a'); await cta().click(); await wait(2000); await shot('05b-listening'); await ctaReady('Change'); await wait(300); await shot('05c-upgrade'); await cta().click(); await wait(600); await shot('05d-printing'); await wait(1300); await shot('05e-done'); await next(); },
   bag: async () => {
     await wait(1500); await quiet(); await wait(300); await shot('06a');
     const drag = async (from, to, name) => { await page.mouse.move(...from); await page.mouse.down(); await page.mouse.move(from[0] + 30, from[1] - 60, { steps: 6 }); await page.mouse.move(...to, { steps: 10 }); if (name) await shot(name); await page.mouse.up(); await wait(1000); };

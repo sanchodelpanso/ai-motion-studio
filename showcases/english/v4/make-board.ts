@@ -140,7 +140,7 @@ const lesson: LessonFile = {
       id: 'seat', title: 'At the Desk', move: move('seat'), layout: 'lab', enter: ['drift'], goal: { kind: 'flow' },
       sets: { seat: '14A', seatNote: 'Window', 'said-window': WINDOW },
       ed: {
-        kind: 'request', amy: 'check', bubble: [560, 128, 502], cta: { label: 'Speak your request', kind: 'speak', then: 'Upgrade Seat' }, said: 'said-window',
+        kind: 'request', amy: 'check', bubble: [560, 128, 502], cta: { label: 'Speak your request', kind: 'speak', then: 'Change seat' }, said: 'said-window',
         say: [{ audio: 'a-05-hello', amy: 'check', gloss: [{ words: 'at the moment.', text: 'right now (softens bad news)' }] }],
         phrase: { audio: 'm-window', rec: 'window', stress: [{ word: 'possibly', mark: 'POSS-ibly' }, { word: 'window', mark: 'WIN-dow', tone: 'navy' }], curve: [.02, .05, .12, .3, .28, .1, .4, .9, .7, .2] },
         reply: { audio: 'a-05-yes', hl: ['14A'], amy: 'check' }, brisk: { audio: 'a-05-brisk', hl: ['14A'], amy: 'skeptic' },

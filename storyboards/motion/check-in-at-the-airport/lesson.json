@@ -2147,7 +2147,7 @@
     "cta": {
      "label": "Speak your request",
      "kind": "speak",
-     "then": "Upgrade Seat"
+     "then": "Change seat"
     },
     "said": "said-window",
     "say": [

@@ -1298,7 +1298,7 @@ export class EdStep {
       if (blunt) this.note(`It worked, but it sounded blunt. Next time: “${model}”`, true);
       // the pass's button is now hers to hand over: pressed, the new seat prints
       this.setCta(() => {
-        this.setCta(null, false, 'Seat upgraded');
+        this.setCta(null, false, 'Seat changed');
         this.c.on.facts({ ...(e.sets ?? {}), seatFresh: '1' });
         this.later(900, () => this.c.on.flowDone());
       }, true, e.cta?.then ?? null, true);
