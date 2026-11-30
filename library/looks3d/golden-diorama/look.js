@@ -110,9 +110,11 @@ function baked(map, lightMap, intensity, o) {
  */
 function glossy(map, lightMap, intensity, o) {
   o = o || {};
-  const m = new THREE.MeshStandardMaterial({ map: map || null, color: o.color ?? '#FFFFFF', roughness: o.rough ?? .3, metalness: o.metal ?? 0, roughnessMap: o.roughnessMap ?? null, metalnessMap: o.metalnessMap ?? null, lightMap, lightMapIntensity: intensity, envMapIntensity: o.env ?? 1 });
+  const m = new THREE.MeshStandardMaterial({ map: map || null, color: o.color ?? '#FFFFFF', roughness: o.rough ?? .3, metalness: o.metal ?? 0, roughnessMap: o.roughnessMap ?? null, metalnessMap: o.metalnessMap ?? null, normalMap: o.normalMap ?? null, lightMap, lightMapIntensity: intensity, envMapIntensity: o.env ?? 1 });
   if (lightMap) lightMap.channel = 1;
   if (o.glow || o.glowMap) { m.emissive = new THREE.Color(o.glow ?? '#FFB066'); m.emissiveMap = o.glowMap ?? null; m.emissiveIntensity = o.glowStrength ?? 6; }
+  // a pane of clear glass (a toy's windscreen): see-through, its reflections kept
+  if (o.glass != null) { m.transparent = true; m.opacity = o.glass; m.depthWrite = false; m.side = THREE.DoubleSide; m.roughness = .08; }
   // the environment's diffuse light left out: the light map is it already
   m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometry.normal );', '')); };
   m.customProgramCacheKey = () => 'glossy-baked';

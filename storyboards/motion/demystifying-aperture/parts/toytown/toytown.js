@@ -1,18 +1,18 @@
-// The toy town the lens looks at, v2 (showcases/photography/v2/README.md): a toy diorama at golden hour, built and
+// The toy town the lens looks at (showcases/photography/v2/README.md): a toy diorama at golden hour, built and
 // light-baked in Blender (showcases/photography/v2/diorama.py) from found models (Poly Haven, CC0: rocks, wildflowers, a
-// fern, stumps, the flat stone the lens lies on) and generated ones (TRELLIS, from product shots made to the creator's
-// reference pictures: the coral toy car, the orange train and its carriages, the log cabins, the pines), then loaded
-// here as one GLB with its light maps (the look's baked() and glossy()). A road curves past with the coral car close
+// fern, stumps; Sketchfab, CC-BY: the log cabins, the pines) and generated toys (version 3, from the creator's
+// reference pictures: the red and cream convertible, the black steam engine with its tender and orange coach), loaded
+// here as one GLB with its light maps (the look's baked() and glossy()). A road curves past with the red car close
 // to the lens and a teal one farther; the train stands on its loop of track; cabins glow; string lights hang on poles
 // (their bulbs are the look's point lights: real bokeh); snowy mountains stand in a warm haze under a sunset sky.
 // Grass grows over the meadow near where the camera looks, each blade lit by the ground's own bake under it.
 // Its own frame: mm, the floor at y 0, +z away from the lens (the lens lies at z -220). Pieces are named for picks and
-// comments: car, car2, train (engine, carriages), houses (cabins), pines, track, road, mountains, lights, nature.
+// comments: car, car2, train (engine, tender, coach), houses (cabins), pines, track, road, mountains, lights, nature.
 // Anchors (userData.anchors, from the layout the bake writes): car, car2, train, house, houseTeal, pineNear, peak.
 const DIORAMA = '/scenes/assets/demystifying-aperture/diorama/';
 // what each baked piece is, by its name's start: the part named for picks, and how it is drawn
 const __KINDS = [
-  [/^car2/, 'car2'], [/^car$/, 'car'], [/^(engine|carriage)/, 'train'], [/^cabin/, 'houses'], [/^pine/, 'pines'],
+  [/^car2/, 'car2'], [/^car$/, 'car'], [/^(engine|tender|coach)/, 'train'], [/^cabin/, 'houses'], [/^pine/, 'pines'],
   [/^(sleepers|rail|ballast)/, 'track'], [/^road/, 'road'], [/^peak/, 'mountains'], [/^(bulb|wire|pole)/, 'lights'], [/^ground/, 'ground'],
 ];
 function __kind(name) { for (const [re, k] of __KINDS) if (re.test(name)) return k; return 'nature'; }
@@ -112,14 +112,15 @@ function __dress(root, g, manifest, layout) {
     const em0 = old?.emissive, glowing = !!em0 && em0.r + em0.g + em0.b > .01;
     const alpha = /^(road|ballast)/.test(name), plant = old && (old.alphaTest > 0 || old.transparent) && !alpha && !glowing;
     tex(group).then(t => {
-      // a lit window (the cabin's glass, the carriages' lamp boxes): its emissive colour, a map's or flat, kept in HDR
+      // a lit window (the cabin's glass, the coach's and the cab's windows, the headlamps): its emissive colour, a map's or flat, kept in HDR
       const em = old?.emissive, lit = !!em && em.r + em.g + em.b > .01;
       const opts = { color: old?.map ? '#FFFFFF' : old?.color?.clone?.() ?? '#FFFFFF', vertexAlpha: alpha, alphaTest: plant ? Math.max(.4, old.alphaTest) : 0, side: plant ? THREE.DoubleSide : THREE.FrontSide,
         ...(lit && { glow: em.clone(), glowMap: old.emissiveMap ?? null, glowStrength: Math.min(9, old.emissiveIntensity || 1) }) };
-      // a toy keeps its own roughness and metal (chrome lamps, hubs), lacquered: its roughness halved
+      // a toy keeps its own roughness and metal (chrome lamps, hubs), lacquered: its roughness halved; and its normal
+      // map (the fine detail of a retopologised toy)
       const rm = old?.roughnessMap ?? null, mm = old?.metalnessMap ?? null;
       // the toys get a photographer's reflector: their light a third up on the bake's
-      o.material = group === 'toys' ? glossy(old?.map, t, entry.intensity * 1.35, { rough: rm ? .55 : ud.gloss ?? .32, roughnessMap: rm, metalnessMap: mm, metal: mm ? 1 : /^rail/.test(name) ? .9 : 0, ...opts }) : baked(old?.map, t, entry.intensity, opts);
+      o.material = group === 'toys' ? glossy(old?.map, t, entry.intensity * 1.35, { rough: rm ? .55 : ud.gloss ?? .32, roughnessMap: rm, metalnessMap: mm, normalMap: old?.normalMap ?? null, glass: old?.transparent && !lit && !old.map ? old.opacity : null, metal: mm ? 1 : /^rail/.test(name) ? .9 : 0, ...opts }) : baked(old?.map, t, entry.intensity, opts);
       if (ud.recolor === 'teal' && old?.map) o.material.map = __recolor(old.map);
     });
   });

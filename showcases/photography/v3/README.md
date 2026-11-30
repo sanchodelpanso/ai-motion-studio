@@ -3,7 +3,7 @@
 The creator's design review (2026-11-29) and six mockups asked for a tighter arc: the physical ring taught with the
 f-numbers, tasks in the middle stops and not only at the ends, the quiz replaced by two camera briefs, and an ending
 made of the learner's own photos. The board is still `demystifying-aperture`; the world is version 2's golden-hour
-diorama, unchanged ([../v2/README.md](../v2/README.md)).
+diorama ([../v2/README.md](../v2/README.md)) with new toys (below).
 
 ## The arc
 
@@ -19,6 +19,36 @@ diorama, unchanged ([../v2/README.md](../v2/README.md)).
 | 08 | Mastery: match the blur (`match`) | Match an unlabelled reference (f/4; f/2.8–f/5.6 pass) | TARGET SPLIT (the reference over the left half); after a capture the reference wipes across the shot: a miss says which way and how far in words, a hit reveals the stop |
 | 08 | Mastery: the trade-off (`tradeoff`, a second half) | Dusk, M: both checks green (f/5.6–f/8), Capture | ZEBRA |
 | 09 | Your portfolio (`portfolio`) | | Any two keepers across a divider; Launch Sandbox Mode |
+
+## The toys
+
+The creator's two mastery mockups show a red and cream 1950s convertible and a black steam engine with a tender and an
+orange coach (2026-11-30: "change car and trains models closer to this on ref, either find free online or make one
+with higgsfield"). Found models were looked at (a Buick Skylark, the "Jupiter" 4-4-0) and were further from the
+pictures than generated ones, so the four toys are made in `models/`:
+
+```
+models/plate.sh <name> refs/ref-car.png car.txt        # the toy alone on a plain ground, drawn from the reference (Higgsfield's image model)
+models/model.sh <name> tripo tripo_h3_1_image_to_3d --texture_quality detailed --geometry_quality detailed   # lifted into 3D (two million faces)
+Blender -b -P models/prep.py -- <name>                  # retopologised and re-baked → interior/models/gen-<name>/
+Blender -b -P models/look.py -- <model.glb> <out.png>   # looked at in a studio
+Blender -b -P ../v2/diorama.py -- bake                  # the town with them, light-baked (about 12 min; --only toys: 3)
+```
+
+- **Retopology** (`prep.py`): the generator's mesh is cut along its texture's seams into hundreds of unconnected
+  patches, each with its own normals. Reduced as it is (the first try), every patch mirrors the sky at its own angle
+  and the toy looks broken (the creator, 2026-12-01: "do retopology in blender so it looks not broken"). So the mesh is
+  welded, remeshed into one watertight skin (voxels of .002 of its length), reduced with even triangles, given new
+  UVs, and the full mesh's colour, finish and a normal map are baked onto it. The stage draws the toys' normal maps
+  (`glossy()` in the look; `strip_for_web` keeps them).
+- The generator bakes the source picture's highlights into the colour: `prep.py` presses the car's red to one lacquer
+  red, the cream to one cream and the charcoal greys to black, and gives each paint a roughness; the stage's live
+  reflections do the rest. Left at the generator's roughness, a paint mirrors the sky like chrome.
+- A byte image's `pixels` in Blender are its stored sRGB values, not linear ones.
+- The raw models (60 MB each) and the readied ones live in `interior/models/` (not in git); the pictures they were
+  made from are in `models/plates/`.
+- The train is coupled by length along the loop (`loop_back` in diorama.py); the car stands turned to the lens as in
+  the mockup.
 
 ## How it is laid out
 

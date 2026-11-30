@@ -119,6 +119,15 @@ def loop_at(a):
     return (LOOP["x"] + math.cos(a) * LOOP["rx"], LOOP["z"] + math.sin(a) * LOOP["rz"])
 
 
+def loop_back(a, mm):
+    """The loop's parameter this much track (mm) behind a."""
+    p, d = np.array(loop_at(a)), 0.0
+    while d < mm:
+        a -= .001
+        q = np.array(loop_at(a)); d += float(np.linalg.norm(q - p)); p = q
+    return a
+
+
 def loop_heading(a):
     p, q = np.array(loop_at(a)), np.array(loop_at(a + .001))
     t = (q - p) / np.linalg.norm(q - p)
@@ -508,14 +517,18 @@ def decimate(o, faces):
 
 _cache = {}
 
-# The toys, the cabin and the pines: free models found on Sketchfab (CC Attribution, credited in CREDITS.md), fetched
-# from Objaverse by fetch_objaverse.py into interior/models/ov-<uid>/. Each: its folder, how many faces it keeps, how it
-# is sized ((axis, mm): its length along x, or its height; ("box", (l, w, h)): each way), and the turn that puts its
-# front to +x (the town's heading convention), found by eye.
+# The cabin and the pines: free models found on Sketchfab (CC Attribution, credited in CREDITS.md), fetched from
+# Objaverse by fetch_objaverse.py into interior/models/ov-<uid>/. The toys (the car, the engine, its tender, the
+# coach): generated from the creator's reference pictures (version 3: showcases/photography/v3/models/, Higgsfield's
+# image model then Tripo's image-to-3D) and retopologised and re-baked by v3/models/prep.py into interior/models/gen-<name>/, one unit
+# long, their fronts to +x. Each: its folder, how many faces it keeps, how it is sized ((axis, mm): its length along x,
+# its width ("w") or its height ("h"); ("box", (l, w, h)): each way), and the turn that puts its front to +x (the
+# town's heading convention), found by eye.
 FOUND = {
-    "car": ("ov-c844e7417c284edc90ef9ebd52f9f9f9", 40000, ("x", 96), -math.pi / 2),       # Toy Car. High-Poly model, wright_101
-    "engine": ("ov-84ca7f756f26443aa8bd925ea6f13d77", 20000, ("x", 112), 0.0),            # Locomotive Toy, Hansalex
-    "carriage": ("ov-639fdccaf68e47c39bd7769b4d10aaff", 8000, ("box", (100, 36, 46)), 0.0),  # Passenger Car, Its_Just_Nick
+    "car": ("gen-car", 70000, ("x", 96), 0.0),
+    "engine": ("gen-engine", 90000, ("x", 120), 0.0),
+    "tender": ("gen-tender", 40000, ("w", 38), 0.0),
+    "coach": ("gen-coach", 60000, ("h", 56), 0.0),
     "cabin": ("ov-526b1eb74e054baf9e25f00a8cd1bc81", 24000, ("x", 98), 0.0),               # Log Cabin, Danciu Cristian-Alexa
     "pine": ("ov-9cde1025662e4954b1f803c2d4bb719d", 3000, ("h", 1000), 0.0),               # Pine Tree low poly, daniel.2U
     "pine2": ("ov-107e3eab9dcb4e29a282c6709178752f", 3000, ("h", 1000), 0.0),              # Low Poly Pine, Afloat Above the World
@@ -601,33 +614,14 @@ def retint_tex(o, lo, hi, dh=0.0, sat=1.0, val=1.0, min_s=.25):
         print(f"RETINT {o.name} {img.name}: {sel.mean() * 100:.0f}%", flush=True)
 
 
-def _car(o):
-    """The pedal car's weathered red made a toy's glossy red, a touch toward orange, its cream kept."""
-    retint_tex(o, .93, .06, dh=.014, sat=1.5, val=1.4, min_s=.2)
-    for m in o.data.materials:
-        b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m else None
-        if b and "Corpus" in m.name:
-            b.inputs["Coat Weight"].default_value = .6; b.inputs["Coat Roughness"].default_value = .06
-
-
-def _carriage(o):
-    """The plain passenger car painted as the engine's train (oxblood lacquer, a black roof by height) and lit inside: a
-    warm box within its shell glows through its windows."""
-    body = plain("m_carriage", (.62, .16, .025), .3, coat=.6)
-    roof = plain("m_carriage_roof", (.03, .03, .03), .45)
-    o.data.materials.clear(); o.data.materials.append(body); o.data.materials.append(roof)
-    zs = np.array([v.co.z for v in o.data.vertices]); top = zs.max(); h = top - zs.min()
-    for p in o.data.polygons:
-        p.material_index = 1 if p.center.z > top - h * .16 else 0
-    vs = np.array([v.co[:] for v in o.data.vertices]); lo, hi = vs.min(0), vs.max(0)
-    bm = bmesh.new(); bm.from_mesh(o.data)
-    c = (lo + hi) / 2
-    glow = plain("m_carriage_glow", (1, .8, .5), .5, emit=kelvin(2500), strength=9)
-    o.data.materials.append(glow)
-    m = bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation((c[0], c[1], lo[2] + h * .5)) @ Matrix.Diagonal(((hi[0] - lo[0]) * .94, (hi[1] - lo[1]) * .8, h * .36, 1)))
-    for f in {f for v in m["verts"] for f in v.link_faces}:
-        f.material_index = 2
-    bm.to_mesh(o.data); bm.free()
+def _lit(strength):
+    """A generated toy's glow map (its lamps, its windows: prep.py picks them) lit this strongly."""
+    def dress(o):
+        for m in o.data.materials:
+            b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m else None
+            if b and b.inputs["Emission Color"].links:
+                b.inputs["Emission Strength"].default_value = strength
+    return dress
 
 
 def _cabin(o):
@@ -647,7 +641,7 @@ def _pine2(o):
     retint_tex(o, .3, .62, dh=-.16, sat=.75, val=.62, min_s=.15)
 
 
-DRESS = {"car": _car, "carriage": _carriage, "cabin": _cabin, "pine2": _pine2}
+DRESS = {"car": _lit(2.5), "engine": _lit(7), "coach": _lit(8), "cabin": _cabin, "pine2": _pine2}
 
 
 def place(proto, name, x, z, ry=0.0, s=1.0, y=None, coll=None, single=True):
@@ -663,21 +657,29 @@ def place(proto, name, x, z, ry=0.0, s=1.0, y=None, coll=None, single=True):
 # the parts of the diorama
 # ---------------------------------------------------------------------------------------------------------------
 def toys(coll, layout):
-    # the red toy car close to the lens, a second one (repainted teal on the stage) farther along the road
+    # the red and cream convertible close to the lens, a second one (repainted teal on the stage) farther along the road
     car = found("car")
     (x, z), ry = road_at(.3, -10)
+    ry += math.pi - math.radians(25)        # as in the reference: its front to the photo's right, turned a little to the lens
     o = place(car, "car", x, z, ry, coll=coll); o["lightmap"] = "toys"; o["gloss"] = .3
     layout["car"] = [x, z, ry]
     (x2, z2), ry2 = road_at(.84, 20)
     o2 = place(car, "car2", x2, z2, ry2, s=.92, coll=coll); o2["lightmap"] = "toys"; o2["gloss"] = .3; o2["recolor"] = "teal"
     layout["car2"] = [x2, z2, ry2]
-    # the train on the loop's near side, heading right
-    eng, car_ = found("engine"), found("carriage")
-    for name, a, proto in (("engine", math.pi * 1.5 + .05, eng), ("carriage1", math.pi * 1.5 - .27, car_), ("carriage2", math.pi * 1.5 - .57, car_)):
+    # the train on the loop's near side, heading right: the engine, its tender, a coach, coupled along the track
+    a = math.pi * 1.5 + .05
+    prev = None
+    for name in ("engine", "tender", "coach"):
+        proto = found(name)
+        length = max(v.co.x for v in proto.data.vertices) - min(v.co.x for v in proto.data.vertices)
+        if prev is not None:
+            a = loop_back(a, (prev + length) / 2 / MM + 3)
+        prev = length
         x, z = loop_at(a)
         o = place(proto, name, x, z, loop_heading(a), y=hat(x, z) + 5.2, coll=coll)
         o["lightmap"] = "toys"; o["gloss"] = .3
         layout[name] = [x, z, loop_heading(a)]
+        print(f"TRAIN {name}: {length / MM:.0f} mm at a {a:.3f}", flush=True)
 
 
 def cabins(coll, layout):
@@ -1083,7 +1085,7 @@ def sky_hdr(sc):
 
 def strip_for_web(o):
     """Only what the stage draws with: base colour (and its alpha); normal and roughness maps dropped but for the
-    glossy toys, whose reflections are drawn live."""
+    glossy toys, whose reflections are drawn live (their normal maps carry the detail their retopology took out)."""
     keep_rough = o.get("lightmap") == "toys"
     for slot in o.material_slots:
         m = slot.material
@@ -1092,8 +1094,9 @@ def strip_for_web(o):
         nt = m.node_tree
         b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
         if b:
-            for l in list(b.inputs["Normal"].links):
-                nt.links.remove(l)
+            if not keep_rough:
+                for l in list(b.inputs["Normal"].links):
+                    nt.links.remove(l)
             if not keep_rough:
                 for name in ("Roughness", "Metallic"):
                     for l in list(b.inputs[name].links):

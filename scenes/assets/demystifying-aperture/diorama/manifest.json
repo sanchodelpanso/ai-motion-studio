@@ -2,17 +2,17 @@
  "lightmaps": {
   "ground": {
    "file": "lm-ground.jpg",
-   "intensity": 4.23643,
+   "intensity": 4.23698,
    "color": false
   },
   "props": {
    "file": "lm-props.jpg",
-   "intensity": 4.03411,
+   "intensity": 3.88444,
    "color": false
   },
   "toys": {
    "file": "lm-toys.jpg",
-   "intensity": 20.1808,
+   "intensity": 3.45634,
    "color": false
   },
   "peaks": {
