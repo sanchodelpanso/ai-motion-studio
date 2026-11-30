@@ -2767,5 +2767,50 @@
   ],
   "assetFolders": [
     "3D kit"
-  ]
+  ],
+  "sequence": {
+    "notes": [
+      {
+        "id": "mx361j364wey",
+        "n": 1,
+        "start": 10.333,
+        "end": 10.375,
+        "text": "move question mark lower so its more visible\n[Area: x 25–30%, y 53–72% of the frame; frame 248 at 24 fps; take guess@sff]",
+        "at": 1796036974818
+      },
+      {
+        "id": "mx362ezlng66",
+        "n": 2,
+        "start": 7.792,
+        "end": 7.833,
+        "text": "remove text and show green arrow and red arrow when narrated\n[Area: x 58–74%, y 7–30% of the frame; frame 187 at 24 fps; covers pic \"sff-coin-heads-shadow\", pic \"sff-coin-tails\"; take guess@sff]",
+        "at": 1796037016162
+      },
+      {
+        "id": "mx362qqgf502",
+        "n": 3,
+        "start": 7.792,
+        "end": 7.833,
+        "text": "remove text we are narating same thing\n[Area: x 6–39%, y 25–34% of the frame; frame 187 at 24 fps; take guess@sff]",
+        "at": 1796037031384
+      },
+      {
+        "id": "mx3645tvk4u9",
+        "n": 4,
+        "start": 21.417,
+        "end": 21.458,
+        "text": "improve  typography hierrarchy\n[Area: x 5–46%, y 76–96% of the frame; frame 514 at 24 fps; take guess@sff]",
+        "at": 1796037097603
+      },
+      {
+        "id": "mx364u1f2wng",
+        "n": 5,
+        "start": 23,
+        "end": 23.042,
+        "text": "remove, we said it one on the right and highlighted with card\n[Area: x 83–94%, y 21–27% of the frame; frame 552 at 24 fps; take guess@sff]",
+        "at": 1796037128979
+      }
+    ],
+    "lastNote": 5
+  }
 }
