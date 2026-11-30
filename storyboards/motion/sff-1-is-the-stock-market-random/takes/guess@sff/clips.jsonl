@@ -13,9 +13,9 @@
 {"id":"charts-sub-k13","target":"charts","verb":"keys","channel":"sub","keys":[[0,0],[0.421447,0],[0.435319,1,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"acoin-in-k14","target":"acoin","verb":"keys","channel":"in","keys":[[0,0],[0.483353,0],[0.500694,1,"eio"],[0.546577,1],[0.563918,0,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"odds-in-k15","target":"odds","verb":"keys","channel":"in","keys":[[0,0],[0.608414,0],[0.629222,1,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
-{"id":"odds-rows-k16","target":"odds","verb":"keys","channel":"rows","keys":[[0,0],[0.647985,0],[0.661858,1,"eout"],[0.689637,2,"eout"],[0.701464,3,"eout"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
+{"id":"odds-rows-k16","target":"odds","verb":"keys","channel":"rows","keys":[[0,0],[0.647985,0],[0.661858,1,"eout"],[0.679233,2,"eout"],[0.69106,3,"eout"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"charts-dimL-k17","target":"charts","verb":"keys","channel":"dimL","keys":[[0,0],[0.739682,0],[0.760491,0.6,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
-{"id":"odds-ata-k18","target":"odds","verb":"keys","channel":"at.a","keys":[[0,1],[0.739682,1],[0.760491,0,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
+{"id":"odds-ata-k18","target":"odds","verb":"keys","channel":"at.a","keys":[[0,1],[0.739682,1],[0.760491,0.5,"eio"],[0.919193,0.5],[0.940001,0,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"monday-in-k19","target":"monday","verb":"keys","channel":"in","keys":[[0,0],[0.79108,0],[0.811889,1,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"monday-fig-k20","target":"monday","verb":"keys","channel":"fig","keys":[[0,0],[0.837588,0],[0.854928,1,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"charts-out-k21","target":"charts","verb":"keys","channel":"out","keys":[[0,0],[0.919193,0],[0.940001,1,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
@@ -29,3 +29,4 @@
 {"id":"camera-view-k29","target":"camera","verb":"keys","channel":"view","keys":[[0,[800,450,1]],[1,[800,448,1.012],"linear"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"charts-ghost","target":"charts","verb":"keys","channel":"ghost","keys":[[0,0],[0.483353,0],[0.500694,1,"eio"],[0.546577,1],[0.563918,0,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
 {"id":"acoin-k","target":"acoin","verb":"keys","channel":"k","keys":[[0,0],[1,0]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}
+{"id":"charts-aty-room","target":"charts","verb":"keys","channel":"at.y","keys":[[0,100],[0.567039,100],[0.599986,-20,"eio"]],"start":{"at":0},"length":28.834,"by":"hand","moment":"at-0"}

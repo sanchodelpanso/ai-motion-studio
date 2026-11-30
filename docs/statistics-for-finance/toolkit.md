@@ -154,7 +154,9 @@ Reviewed the same day by three reviewers (art direction, staging, motion) on str
 - **Scene 9.** Three tosses of .42 s (H T T) instead of four of .29 s, the coin dropped onto the page instead of faded in, the group 1.25 times larger, NO MEMORY up for about .9 s.
 - **Scene 1.** The charts are a sixth taller, axis figures and DAY 1 / DAY 100 are 18–19 px in ink, the −22.6% slip is the kit's card with a crimson rule along its top and leaves with the charts, "A coin?" sits under the 0% line clear of both traces, the coin's chart dims by a fifth instead of a third when the slip arrives, and the coin rises less (`rise: 55`) so its shade stays off the chart.
 
-Not taken: restaging scene 1 so its lower third is filled before the slips arrive (the slips land there; the layout is the board's own), tinting H and T chips differently, a brighter stamp (burgundy was the earlier review's call), a push-in on the WORST DROP hold.
+- **Scene 1, restaged** (the creator: "Yes, restage it"). The whole opening block stands 100 px lower, in the middle of the frame, until "we can test"; then it glides up 120 px (16.35–17.3 s) and the two slips land under it, 50 px clear of the bottom edge. The coin is 1.45 times larger, the subject of its beat. The predictions slip sits flush under the coin's chart and stays, dimmed, beside the −22.6% card it is checked against; both leave with the charts. One more reviewer went through the restage; its points on the bottom margin, the coin's size, the slip's header and alignment are in.
+
+Not taken: tinting H and T chips differently, a brighter stamp (burgundy was the earlier review's call), a push-in on the WORST DROP hold.
 
 A board's own turn of the look (`look/patch.json`) rides along when `scripts/sff.mjs look` runs. `node --import tsx scripts/sff/sheet-ep.mjs <board> <out.jpg>` draws every scene at four moments, for a before and after.
 
