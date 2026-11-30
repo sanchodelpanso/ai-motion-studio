@@ -265,53 +265,45 @@ export async function autoplay(player: LessonPlayer, o: AutoplayOptions): Promis
    */
   const solveEd = async (s: Step) => {
     const e = s.ed!, g = s.goal;
+    /** A point of the stage by its anchor, on the page. */
+    const spot = (name: string) => () => { const p = el.stage?.anchor(L.stage.scene.seq.instances?.find(i => i.type !== 'camera')?.id ?? 'stage', name); return p ? canvasPoint(p[0], p[1]) : null; };
+    const tried = new Set<string>();
     const next = (): HTMLElement | (() => [number, number] | null) | null => {
       // a mic listening (the learner "speaking"): what comes next shows once it is done
-      if (all('.ed-mic.on').some(visible)) return null;
-      const mic = first('.ed-mic.cue') ?? first('.ed-mic');
-      if (e.kind === 'spot') {
-        if (mic) return mic;
-        // a thing is tapped only while the card asks for one (not while it shows the last one's word)
-        if (all('.ed-task .ed-phrase, .ed-task .ed-mic').some(visible)) return null;
-        const count = first('.ed-task .count', visible), m = count ? /(\d+)\s+of\s+\d+/.exec(text(count)) : null;
-        const it = m ? e.items?.[Number(m[1]) - 1] : undefined;
-        if (!it) return null;
-        const at = pinPoint(it.pin, (e.items ?? []).map(x => x.pin));
-        return at ? () => at : null;
-      }
-      if (e.kind === 'pa') {
-        const qs = e.questions ?? [], rows = all('.ed-q');
-        for (let i = 0; i < rows.length; i++) {
-          const opts = [...rows[i].querySelectorAll<HTMLElement>('.ed-opt')];
-          if (!opts.some(b => enabled(b))) continue;
-          const want = qs[i]?.chips[qs[i].answer];
-          return opts.find(x => text(x) === want && enabled(x)) ?? null;
-        }
+      if (all('.ed-mic.on, .ed-cta.on, .ed-reply.on').some(visible)) return null;
+      const cta = first('.ed-cta:not(.ed-go)');
+      if (e.kind === 'speak' || e.kind === 'request') return cta;
+      if (e.kind === 'board' || e.kind === 'call') {
+        const ask = first('.ed-q p', visible), q = e.questions?.find(x => x.q === (ask && text(ask)));
+        if (q) return all('.ed-opt').find(x => text(x) === q.chips[q.answer] && enabled(x)) ?? null;
+        if (e.row && ask && text(ask) === e.row.q) return spot(`row-${e.row.answer}`);
         return null;
       }
       if (e.kind === 'build') {
+        const mic = first('.ed-mic.cue');
         if (mic) return mic;
         const line = first('.ed-build', visible);
         if (!line || line.classList.contains('right')) return null;
-        const placed = [...line.querySelectorAll<HTMLElement>('.ed-tile')].map(text), pool = all('.ed-pool .ed-tile').filter(enabled);
-        const sent = (e.sentences ?? []).find(x => x.tiles.length > placed.length && placed.every((t, i) => x.tiles[i] === t) && x.tiles.every(t => pool.some(b => text(b) === t) || placed.includes(t)));
-        return (sent && pool.find(b => text(b) === sent.tiles[placed.length])) ?? null;
+        const plain = (t: string) => t.replace(/\u2011/g, '-');
+        const placed = [...line.querySelectorAll<HTMLElement>('.ed-tile')].map(x => plain(text(x))), pool = all('.ed-pool .ed-tile').filter(enabled);
+        const sent = (e.sentences ?? []).find(x => x.tiles.length > placed.length && placed.every((t, i) => x.tiles[i] === t) && x.tiles.every(t => pool.some(b => plain(text(b)) === t) || placed.includes(t)));
+        return (sent && pool.find(b => plain(text(b)) === sent.tiles[placed.length])) ?? null;
       }
       if (e.kind === 'repack') {
-        const ask = first('.ed-repack .ed-spoken .ed-mic');
-        if (ask) return ask;
-        for (const it of e.things ?? []) {
-          const row = all('.ed-item').find(li => (li.dataset.say ?? '').includes(`“${it.label}”`)), act = row?.querySelector<HTMLElement>('.act');
-          if (act && enabled(act) && !act.classList.contains('done') && !row!.classList.contains('blocked')) return act;
-        }
-        return null;
+        // the request first (on the pass's button), then the things with no rule against them, each once
+        if (cta) return cta;
+        if (all('.ed-cta').some(b => /ask/i.test(text(b)) && visible(b))) return null;
+        const it = (e.things ?? []).find(x => !x.flag && !tried.has(x.knob) && knobIndex(x.knob) === 0);
+        if (!it) return null;
+        tried.add(it.knob);
+        return spot(`item-${it.knob}`);
       }
       if (e.kind === 'reply') {
         const right = g?.kind === 'choice' ? g.answer : undefined;
         return all('.ed-reply').find(x => enabled(x) && (!right || text(x).includes(right))) ?? null;
       }
-      if (e.kind === 'ask') return root().querySelector('.ed-line .filler') ? null : first('.ed-ask:not([data-asked])');
-      return mic;
+      if (e.kind === 'ask') return first('.ed-askmic.cue') ?? null;
+      return null;
     };
     let idle = performance.now();
     while (!passed(s)) {
@@ -321,8 +313,7 @@ export async function autoplay(player: LessonPlayer, o: AutoplayOptions): Promis
       if (passed(s)) break;
       const it = next();
       if (!it) { await sleep(250); continue; }
-      if (it instanceof HTMLElement) { if (e.kind === 'ask') it.dataset.asked = '1'; await press(it); }
-      else await tap(it);
+      if (it instanceof HTMLElement) await press(it); else await tap(it);
       idle = performance.now();
       await sleep(500);
     }
@@ -339,7 +330,7 @@ export async function autoplay(player: LessonPlayer, o: AutoplayOptions): Promis
 
   /** Continue: the step's way on, pressed; the next step opened for it when there is no button to press. */
   const onward = async (from: number) => {
-    const b = first('.ed-foot .ed-go') ?? first('button.continue') ?? first('.taskrow button.primary') ?? all('button.primary').find(x => enabled(x) && /continue|start|next/i.test(text(x))) ?? null;
+    const b = first('.ed-go') ?? first('button.continue') ?? first('.taskrow button.primary') ?? all('button.primary').find(x => enabled(x) && /continue|start|next/i.test(text(x))) ?? null;
     if (b) await press(b);
     if (!(await until(() => L.steps.findIndex(x => x.id === state().step) !== from, 2500))) {
       const next = L.steps.findIndex((x, i) => i > from && !x.hidden);

@@ -1,2 +1,2 @@
-{"id":"cam-listen","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-162.5,2976,0,0,0,1070.7,30],"eio"]],"start":{"at":3.2},"length":1.6,"by":"hand"}
-{"id":"show-listen","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,2,"eio"]],"start":{"at":3.488},"length":0.96,"by":"hand"}
+{"id":"cam-listen","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[0,2996,0,0,0,1504,30],"eio"]],"start":{"at":3.2},"length":1.4,"by":"hand"}
+{"id":"show-listen","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,2,"linear"]],"start":{"at":3.37},"length":0.7,"by":"hand"}

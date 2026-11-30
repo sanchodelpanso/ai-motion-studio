@@ -1,2 +1,2 @@
-{"id":"cam-bag","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-29,2996,0,0,0,1315.7,30],"eio"]],"start":{"at":8},"length":1.6,"by":"hand"}
-{"id":"show-bag","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,5,"eio"]],"start":{"at":8.288},"length":0.96,"by":"hand"}
+{"id":"cam-bag","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[0,3000,0,0,0,1511.5,30],"eio"]],"start":{"at":7.4},"length":1.4,"by":"hand"}
+{"id":"show-bag","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,5,"linear"]],"start":{"at":7.57},"length":0.7,"by":"hand"}

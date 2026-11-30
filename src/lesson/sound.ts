@@ -4,7 +4,7 @@
 // asked for (`tap`, muted or not) and makes them again offline, on its own clock, with `Sound.schedule`.
 const MUTE_KEY = 'lesson-player:muted';
 
-export type SoundKind = 'clicks' | 'chime' | 'shutter' | 'beep' | 'toggle' | 'tick' | 'thud';
+export type SoundKind = 'clicks' | 'chime' | 'shutter' | 'beep' | 'toggle' | 'tick' | 'thud' | 'print' | 'flap' | 'stamp' | 'zip';
 /** A sound asked for: when (s, on the recording's clock), which, and for clicks how many stops were crossed. */
 export interface SoundCue { t: number; kind: SoundKind; count?: number }
 
@@ -74,6 +74,56 @@ function thudAt(c: BaseAudioContext, noise: AudioBuffer, t: number) {
   src.connect(lp).connect(ng).connect(c.destination); src.start(t); src.stop(t + .1);
 }
 
+/** A second of plain noise: what a motor's whir or a zip's rasp is cut from. */
+function hissOf(c: BaseAudioContext): AudioBuffer {
+  const n = Math.round(c.sampleRate * 1.2), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  return b;
+}
+/** A thermal printer: a second of whir, stepping as the paper feeds, over a small motor's hum. */
+function printAt(c: BaseAudioContext, t: number) {
+  const src = c.createBufferSource(); src.buffer = hissOf(c);
+  const band = c.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = 2600; band.Q.value = 1.8;
+  const g = c.createGain(), len = .95;
+  g.gain.setValueAtTime(.0001, t);
+  for (let i = 0; i < 26; i++) { const a = t + .03 + i * (len - .08) / 26; g.gain.setValueAtTime(.085, a); g.gain.setValueAtTime(.02, a + .018); }
+  g.gain.setValueAtTime(.02, t + len - .05); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+  src.connect(band).connect(g).connect(c.destination); src.start(t); src.stop(t + len + .02);
+  const o = c.createOscillator(), og = c.createGain(); o.type = 'triangle'; o.frequency.value = 168;
+  og.gain.setValueAtTime(.0001, t); og.gain.exponentialRampToValueAtTime(.022, t + .05); og.gain.setValueAtTime(.022, t + len - .1); og.gain.exponentialRampToValueAtTime(.0001, t + len);
+  o.connect(og).connect(c.destination); o.start(t); o.stop(t + len + .02);
+}
+/** A split-flap board turning: a run of dry clicks that slows to a stop. */
+function flapAt(c: BaseAudioContext, noise: AudioBuffer, t: number) {
+  let at = t;
+  for (let i = 0; i < 14; i++) {
+    const src = c.createBufferSource(); src.buffer = noise; src.playbackRate.value = .8 + (i % 3) * .12;
+    const band = c.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = 1900 + (i % 4) * 260; band.Q.value = 2.4;
+    const g = c.createGain(); g.gain.setValueAtTime(.2, at); g.gain.exponentialRampToValueAtTime(.001, at + .035);
+    src.connect(band).connect(g).connect(c.destination); src.start(at); src.stop(at + .045);
+    at += .045 + i * .0065;
+  }
+}
+/** A rubber stamp: the pad's thump, and the hand's knock on the desk under it. */
+function stampAt(c: BaseAudioContext, noise: AudioBuffer, t: number) {
+  const o = c.createOscillator(), g = c.createGain(); o.type = 'sine';
+  o.frequency.setValueAtTime(128, t); o.frequency.exponentialRampToValueAtTime(52, t + .12);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.4, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + .26);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + .3);
+  const src = c.createBufferSource(); src.buffer = noise; src.playbackRate.value = .5;
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1500;
+  const ng = c.createGain(); ng.gain.setValueAtTime(.3, t); ng.gain.exponentialRampToValueAtTime(.001, t + .06);
+  src.connect(lp).connect(ng).connect(c.destination); src.start(t); src.stop(t + .07);
+}
+/** A zip pulled: a short rasp rising in pitch. */
+function zipAt(c: BaseAudioContext, t: number) {
+  const src = c.createBufferSource(); src.buffer = hissOf(c);
+  const band = c.createBiquadFilter(); band.type = 'bandpass'; band.Q.value = 5;
+  band.frequency.setValueAtTime(1300, t); band.frequency.exponentialRampToValueAtTime(4200, t + .34);
+  const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .03); g.gain.setValueAtTime(.12, t + .26); g.gain.exponentialRampToValueAtTime(.0001, t + .36);
+  src.connect(band).connect(g).connect(c.destination); src.start(t); src.stop(t + .38);
+}
+
 export class Sound {
   private ctx: AudioContext | null = null;
   private noise: AudioBuffer | null = null;
@@ -92,6 +142,7 @@ export class Sound {
 
   /** Called on a press or key inside the lesson: the first one makes the audio context. */
   unlock() {
+    if (this.bed?.el.paused) this.bedPlay();
     if (this.ctx) { if (this.ctx.state === 'suspended') void this.ctx.resume(); return; }
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;
@@ -104,6 +155,7 @@ export class Sound {
   setMuted(m: boolean) {
     this.muted = m;
     try { localStorage.setItem(MUTE_KEY, m ? '1' : '0'); } catch { /* storage off */ }
+    this.bedPlay();
   }
 
   /** One detent click for each stop crossed, spaced so a fast drag still clicks each once and never late. */
@@ -176,6 +228,37 @@ export class Sound {
     thudAt(c, this.noise, c.currentTime + .01);
   }
 
+  /** A sound of the lesson's world: a ticket printing, split flaps turning, a stamp, a bag set down, a zip, a switch. */
+  sfx(kind: 'print' | 'flap' | 'stamp' | 'thud' | 'zip' | 'toggle') {
+    if (kind === 'thud') { this.thud(); return; }
+    if (kind === 'toggle') { this.toggle(); return; }
+    this.tap?.(kind);
+    const c = this.ctx;
+    if (!c || this.muted || c.state !== 'running' || !this.noise) return;
+    const t = c.currentTime + .01;
+    if (kind === 'print') printAt(c, t); else if (kind === 'flap') flapAt(c, this.noise, t); else if (kind === 'stamp') stampAt(c, this.noise, t); else zipAt(c, t);
+  }
+
+  /**
+   * The room's tone under the lesson (a looping file: a terminal's murmur): started on the first press, quiet, and
+   * silent while the lesson is muted. Faded in, so it never starts with a click.
+   */
+  private bed: { el: HTMLAudioElement; volume: number } | null = null;
+  ambience(url: string | null, volume = .28) {
+    if (!url) { this.bed?.el.pause(); this.bed = null; return; }
+    if (this.bed?.el.src === url) return;
+    this.bed?.el.pause();
+    const el = new Audio(url); el.loop = true; el.volume = 0; el.preload = 'auto';
+    this.bed = { el, volume };
+    this.bedPlay();
+  }
+  private bedPlay() {
+    const b = this.bed;
+    if (!b) return;
+    if (this.muted) { b.el.pause(); return; }
+    void b.el.play().then(() => { const t0 = performance.now(), up = () => { if (this.bed !== b || this.muted) return; const k = Math.min(1, (performance.now() - t0) / 1800); b.el.volume = b.volume * k; if (k < 1) requestAnimationFrame(up); }; up(); }).catch(() => { /* not before a press: unlock() tries again */ });
+  }
+
   /** Sounds asked for, put on a context at their times (s of its clock), as they would have sounded: a recording's offline track. */
   static schedule(c: BaseAudioContext, cues: SoundCue[]) {
     const noise = noiseOf(c);
@@ -190,6 +273,10 @@ export class Sound {
       else if (q.kind === 'beep') beepAt(c, q.t + .01);
       else if (q.kind === 'toggle') toggleAt(c, noise, q.t + .005);
       else if (q.kind === 'thud') thudAt(c, noise, q.t + .01);
+      else if (q.kind === 'print') printAt(c, q.t + .01);
+      else if (q.kind === 'flap') flapAt(c, noise, q.t + .01);
+      else if (q.kind === 'stamp') stampAt(c, noise, q.t + .01);
+      else if (q.kind === 'zip') zipAt(c, q.t + .01);
       else if (q.kind === 'tick') {
         if (nextClick < q.t) nextClick = q.t;
         if (nextClick > q.t + .12) nextClick = q.t + .12;
@@ -198,5 +285,5 @@ export class Sound {
     }
   }
 
-  dispose() { void this.ctx?.close(); this.ctx = null; }
+  dispose() { void this.ctx?.close(); this.ctx = null; this.bed?.el.pause(); this.bed = null; }
 }

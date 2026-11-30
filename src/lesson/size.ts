@@ -7,8 +7,8 @@ import type { Lesson } from './types.ts';
 export interface Geo { x: number; y: number; w: number; h: number; panel: number; top: number }
 type Sized = Pick<Lesson, 'chrome' | 'viewport'>;
 
-/** The size a lesson's card has when it does not say: 16:10, or 16:9 for an editorial one. */
-export const defaultSize = (chrome: Lesson['chrome']): [number, number] => chrome === 'editorial' ? [960, 540] : chrome === 'camera' ? [1440, 810] : [960, 600];
+/** The size a lesson's card has when it does not say: 16:10; an editorial one's is 16:9 at a laptop's size. */
+export const defaultSize = (chrome: Lesson['chrome']): [number, number] => chrome === 'editorial' ? [1440, 810] : chrome === 'camera' ? [1440, 810] : [960, 600];
 /** The camera chrome's layout (camera.ts): the reading panel left of the picture, the strip of controls under it. */
 export const CAM = { panel: 388, dock: 120 };
 /** The smallest and largest card: below, the chromes' panels overlap; above, nothing gains. */
@@ -33,14 +33,12 @@ export const isViewport = (v: unknown): v is [number, number] => Array.isArray(v
 /** The card's size: the lesson's own when it gives a good one, else its chrome's. */
 export const cardSize = (l: Sized): [number, number] => isViewport(l.viewport) ? [l.viewport[0], l.viewport[1]] : defaultSize(l.chrome);
 
-/** The editorial chrome's bar over its photo (editorial.ts). */
-export const ED_BAR = 68;
 
-/** Where the picture is on the card: the whole card (immersive, atlas), under the bar (editorial), else inside the header and margins. */
+/** Where the picture is on the card: the whole card (immersive, atlas, editorial), else inside the header and margins. */
 export function geoFor(l: Sized): Geo {
   const [W, H] = cardSize(l);
   if (l.chrome === 'immersive' || l.chrome === 'atlas') return { x: 0, y: 0, w: W, h: H, panel: 380, top: 76 };
-  if (l.chrome === 'editorial') return { x: 0, y: ED_BAR, w: W, h: H - ED_BAR, panel: 0, top: 0 };
+  if (l.chrome === 'editorial') return { x: 0, y: 0, w: W, h: H, panel: 0, top: 0 };
   // a camera lesson: the picture has its own place, right of the reading panel and over the controls' strip
   if (l.chrome === 'camera') return { x: CAM.panel + 40, y: 84, w: W - CAM.panel - 64, h: H - 84 - CAM.dock - 36, panel: 0, top: 0 };
   return { x: 24, y: 84, w: W - 48, h: H - 108, panel: 365, top: 0 };

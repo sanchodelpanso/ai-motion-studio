@@ -1,7 +1,7 @@
 // The airport lesson's audio, spoken by VoxCPM2 through VoiceStudio (tools/voice-voicestudio.ts): three voices designed
 // for the lesson from a description and saved as VoiceStudio profiles (voice-cast.json, made by cast-voices.py), each
 // line cloned from its profile so a voice stays the same from line to line: Amy, the check-in agent; the learner's
-// model lines and words; the announcer, with an airport chime before and a public-address sound. All British, as the
+// model lines and words; the announcer, with an airport chime before and a public-address sound (band-limited, in a hall's long echo). All British, as the
 // IPA on screen is. Each line has its own take (a seed, voice-cast.json `seeds`, else one drawn from its id) and may
 // have a direction (`directions`: "slow" for the learner's model phrases, the one VoxCPM2 reliably follows), so a run
 // gives the same audio and a bad take is re-rolled by changing its seed alone; spoken lines are kept in
@@ -46,6 +46,27 @@ const LINES: Record<string, { id: string; text: string }[]> = {
     { id: 'a-07-joke', text: 'Inside the suitcase? I hope not!' },
     { id: 'a-07-friend', text: 'Ah. Then I\'ll need to ask you a few more questions, I\'m afraid.' },
     { id: 'a-08-open', text: 'Anything else I can help you with before you go?' },
+    // version 4 (showcases/english/v4): the queue, the counter's first exchange, the blunt request's answer, the bottle
+    // remembered at the security question, her answers to the three questions, and the words to compare
+    { id: 'a-01-next', text: 'Morning! Next in line, please.' },
+    { id: 'a-02-where', text: 'Good morning! Where are you flying to today?' },
+    { id: 'a-02-thanks', text: 'Lisbon, lovely. Thank you.' },
+    { id: 'a-04-icy', text: 'Right. I\'ll see what I can do.' },
+    { id: 'a-07-bottle', text: 'One moment. Isn\'t that a {500 ml|five hundred millilitre} bottle in your carry-on? I\'ll have to take that, I\'m afraid.' },
+    { id: 'a-08-time', text: 'Boarding starts at {10:10,|ten past ten,} so you\'ve got about twenty minutes.' },
+    { id: 'a-08-gate', text: 'Gate {14:|fourteen:} go through security, and it\'s on your left.' },
+    { id: 'a-08-coffee', text: 'Yes, there\'s a coffee bar just after security, on the right.' },
+    { id: 'm-fly', text: 'I\'m flying to Lisbon. Here is my passport.' },
+    { id: 'm-window', text: 'Could I possibly have a window seat?' },
+    { id: 'm-packed', text: 'Yes, I packed it myself.' },
+    { id: 'n-14', text: '{four-TEEN|Fourteen.}' },
+    { id: 'n-40', text: '{FOR-ty|Forty.}' },
+    { id: 'n-502', text: '{five-oh-two|Five oh two.}' },
+    { id: 'n-520', text: '{five-twenty|Five twenty.}' },
+    { id: 'n-1010', text: 'Ten past ten.' },
+    { id: 'v-over', text: 'Over the limit.' },
+    { id: 'v-fee', text: 'Excess fee.' },
+    { id: 'v-within', text: 'Within the limit.' },
   ],
   // the learner's model lines and words
   you: [
@@ -57,10 +78,13 @@ const LINES: Record<string, { id: string; text: string }[]> = {
     { id: 'y-window', text: 'Could I possibly have a window seat?' },
     { id: 'y-move', text: 'Could I move a few things to my carry-on?' },
     { id: 'y-boarding', text: 'Could you tell me what time boarding starts?' },
+    { id: 'y-blunt', text: 'Give me a window seat.' },
+    { id: 'y-gate', text: 'Could you tell me how to get to Gate {14?|fourteen?}' },
+    { id: 'y-coffee', text: 'Is there somewhere I can get a coffee?' },
   ],
   // the terminal's announcements (a chime first, a public-address sound)
   pa: [
-    { id: 'pa-03', text: 'Good morning, and welcome to Terminal 5. Flight {BA502|B A five oh two} to Lisbon, departing at {10:40,|ten forty,} is expected to board from gate {14.|fourteen.} Please keep your bags with you at all times.' },
+    { id: 'pa-03', text: 'Good morning, and welcome to Terminal 5. Flight {BA502|B A five oh two} to Lisbon is expected to board from gate {14.|fourteen.} Please keep your bags with you at all times.' },
     { id: 'pa-09', text: 'Attention, please. Flight {BA520|B A five twenty} to Lyon will now depart from gate {40.|forty.} Passengers on flight {BA502|B A five oh two} to Lisbon: boarding starts at {10:10|ten past ten} from gate {14,|fourteen,} on the left after security.' },
   ],
 };
@@ -118,7 +142,7 @@ for (const [role, lines] of Object.entries(LINES)) {
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=784:duration=0.42', '-f', 'lavfi', '-i', 'sine=frequency=659:duration=0.42', '-f', 'lavfi', '-i', 'sine=frequency=523:duration=0.8',
         '-filter_complex', '[0]afade=t=out:st=0.1:d=0.32,volume=0.35[a];[1]afade=t=out:st=0.1:d=0.32,volume=0.35[b];[2]afade=t=out:st=0.15:d=0.65,volume=0.35[c];[a][b][c]concat=n=3:v=0:a=1,aresample=24000[out]', '-map', '[out]', chime]);
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', chime, '-i', src, '-filter_complex',
-        '[1]aresample=24000,highpass=f=280,lowpass=f=3600,aecho=0.8:0.5:42:0.22,volume=1.4[v];[0][v]concat=n=2:v=0:a=1[out]', '-map', '[out]', '-ac', '1', '-c:a', 'aac', '-b:a', '96k', dest]);
+        '[1]aresample=24000,highpass=f=280,lowpass=f=3600,apad=pad_dur=0.9,aecho=0.85:0.6:57|97|149|223|331:0.34|0.27|0.21|0.15|0.1,volume=1.35[v];[0]aecho=0.85:0.6:83|171|290:0.3|0.2|0.12[ch];[ch][v]concat=n=2:v=0:a=1[out]', '-map', '[out]', '-ac', '1', '-c:a', 'aac', '-b:a', '96k', dest]);
     } else execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-ac', '1', '-c:a', 'aac', '-b:a', '96k', dest]);
     list[c.id] = { file: `audio/${file}`, text: p.shown, seconds: r2(seconds(dest)) };
     toAlign.push({ id: c.id, wav: src, words: p.spoken.split(/\s+/).map(spokenLetters), groups: p.groups, shift: c.id.startsWith('pa-') ? CHIME : 0 });

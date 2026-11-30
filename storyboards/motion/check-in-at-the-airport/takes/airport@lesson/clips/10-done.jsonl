@@ -1,2 +1,2 @@
-{"id":"cam-done","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[95.2,2986,0,0,0,1194.3,30],"eio"]],"start":{"at":14},"length":1.6,"by":"hand"}
-{"id":"show-done","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,8,"eio"]],"start":{"at":14.288},"length":0.96,"by":"hand"}
+{"id":"cam-done","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[0,3000,0,0,0,1511.5,30],"eio"]],"start":{"at":13},"length":1.4,"by":"hand"}
+{"id":"show-done","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,9,"linear"]],"start":{"at":13.17},"length":0.7,"by":"hand"}

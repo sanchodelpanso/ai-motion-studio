@@ -54,7 +54,7 @@ async function loadAssets(assets: Record<string, string>, root: URL) {
 async function fontsReady() {
   if (!document.fonts?.load) return;
   // (Inter too, from 300: the drafting skin's parts letter their drawings in it)
-  const wait = Promise.all([...['400', '500', '600', '700'].flatMap(w => [document.fonts.load(`${w} 16px "Lesson Jakarta"`), document.fonts.load(`${w} 16px "Lesson DM Sans"`)]), ...['300', '400', '500', '600', '700'].map(w => document.fonts.load(`${w} 16px "Lesson Inter"`)), document.fonts.load('700 16px "Lesson Serif"')]);
+  const wait = Promise.all([...['400', '500', '600', '700'].flatMap(w => [document.fonts.load(`${w} 16px "Lesson Jakarta"`), document.fonts.load(`${w} 16px "Lesson DM Sans"`), document.fonts.load(`${w} 16px "Lesson Roboto Condensed"`)]), ...['300', '400', '500', '600', '700'].map(w => document.fonts.load(`${w} 16px "Lesson Inter"`)), document.fonts.load('700 16px "Lesson Serif"')]);
   await Promise.race([wait, new Promise(r => setTimeout(r, 1500))]);
 }
 
@@ -114,6 +114,8 @@ export class LessonPlayer extends HTMLElement {
   private fromHistory = false;
   /** A channel held while a callout is hovered (the atlas chrome's), let go to 0. */
   private hoverCh: [string, string, number] | null = null;
+  /** Channels of the stage an editorial step sets itself (editorial.ts): the agent's state, the board, a display's unit. */
+  private edSet = new Map<string, number>();
   /** The whole picture has been seen once (the loading screen is gone). */
   private shownOnce = false;
   /** The atlas chrome's guided tour: the stop it is at, since when (or how far in when paused). */
@@ -131,7 +133,7 @@ export class LessonPlayer extends HTMLElement {
   private index() { return Math.max(0, this.lesson!.steps.findIndex(s => s.id === this.state.step)); }
   private step(): Step { return this.lesson!.steps[this.index()]; }
   /** The furthest step the learner may open: the first whose task is not done yet. */
-  private reach() { const s = this.lesson!.steps; if (this.explore) return s.length - 1; for (let i = 0; i < s.length; i++) if (s[i].goal && !this.state.passed.includes(s[i].id)) return i; return s.length - 1; }
+  private reach() { const s = this.lesson!.steps; if (this.explore || this.lesson!.free) return s.length - 1; for (let i = 0; i < s.length; i++) if (s[i].goal && !this.state.passed.includes(s[i].id)) return i; return s.length - 1; }
   private canNext() { if (this.explore) return this.trackNext() >= 0; const s = this.step(); return !!this.ui && this.ui.nextShown(this.index()) >= 0 && (!s.goal || this.state.passed.includes(s.id)); }
   /** An explore lesson (Lesson.mode): any step at any time, far ones flown to; the header goes home. */
   private get explore() { return this.lesson?.mode === 'explore'; }
@@ -178,6 +180,7 @@ export class LessonPlayer extends HTMLElement {
     lesson.root = root.href;
     const voice = this.voice = lesson.audio && Object.keys(lesson.audio).length ? new Voice(lesson.audio, root, () => this.sound.muted) : null;
     const [mod] = await Promise.all([import(/* @vite-ignore */ new URL(lesson.stage.module, src).href) as Promise<{ default: StageModule }>, loadAssets(lesson.assets ?? {}, root), fontsReady(), voice?.load()]);
+    if (lesson.ambience) this.sound.ambience(new URL(lesson.ambience.file, root).href, lesson.ambience.volume);
     const ui = this.ui = new UI(this, lesson, {
       next: () => { if (this.explore) { const i = this.trackNext(); if (i >= 0) this.go(i, true); return; } if (this.canNext()) this.go(ui.nextShown(this.index()), true); },
       back: () => { if (this.explore) { this.go(this.homeIndex(), true); return; } const i = ui.prevShown(this.index()); if (i >= 0) this.go(i, true); },
@@ -223,6 +226,9 @@ export class LessonPlayer extends HTMLElement {
       flowDone: () => { const s = this.step(); if (s.goal?.kind === 'flow') this.pass(s); },
       said: () => { this.state.spoken = (this.state.spoken ?? 0) + 1; this.save(); },
       hits: (pin, x, y) => this.hits(pin, x, y),
+      pickAt: (x, y) => { const s = this.lesson?.stage.scene.seq.instances?.find(i => i.type !== 'camera'); return s ? this.stage?.pick(s.id, x, y) ?? null : null; },
+      set: (channel, value) => { if (this.edSet.get(channel) === value) return; this.edSet.set(channel, value); this.invalidate(); },
+      sfx: kind => this.sound.sfx(kind),
       chime: () => this.sound.chime(),
       award: (points, at) => this.award(points, at ?? null),
       miss: () => this.miss(),
@@ -472,6 +478,13 @@ export class LessonPlayer extends HTMLElement {
     const travel = this.explore && !!L.steps[index].travel && L.steps[index].track === L.steps[from].track && this.trackNext() === index;
     // a place apart from the map (a studio) is reached by a dissolve, never a flight across the world
     const dissolve = this.explore && !travel && (L.steps[index].arrive === 'dissolve' || L.steps[from].arrive === 'dissolve');
+    // a lesson whose steps open in any order: what the steps before this one earn is the learner's, what it and those
+    // after it earn is not yet (unless they have done them)
+    if (L.free) {
+      for (const s of L.steps.slice(index)) if (!this.state.passed.includes(s.id)) for (const k of Object.keys(s.sets ?? {})) if (this.state.facts) delete this.state.facts[k];
+      this.credit(this.state, index);
+      this.ui!.factsChanged(this.state.facts);
+    }
     this.flightOwn = Math.max(L.steps[index].flight ?? 0, L.steps[from].flight ?? 0);
     this.show(index, index > from ? 1 : -1, false);
     if (dissolve) { this.flight = null; this.ui!.freeze(); this.t = this.target = L.steps[index].at; this.dissolving = true; this.invalidate(); }
@@ -912,6 +925,8 @@ export class LessonPlayer extends HTMLElement {
     }
     for (const [d, v] of sums) { const [node, ch] = d.split('.'); owned.push([node, ch, v]); }
     if (this.hoverCh) owned.push(this.hoverCh);
+    // an editorial step's own (the agent's state, the board, a display's unit), on the lesson's stage
+    if (this.edSet.size) { const node = L.stage.scene.seq.instances?.find(i => i.type !== 'camera')?.id; if (node) for (const [ch, v] of this.edSet) owned.push([node, ch, v]); }
     // a camera lesson's own (the focus a tap set), over the take's
     const co = plain ? null : this.ui?.camera?.owned(now);
     if (co) { owned.push(...co.owned); if (co.moving) moving = true; }

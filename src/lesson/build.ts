@@ -6,7 +6,7 @@ import { KIT_DEFS } from '../mg/kit.ts';
 import { solveTiming } from '../mg/time.ts';
 import { channelOf, validate } from '../mg/validate.ts';
 import type { ComponentDef, Sequence } from '../mg/types.ts';
-import type { Counter, Knob, Lesson, Line, Move, Pin, Step, Track } from './types.ts';
+import type { Counter, EdLine, Knob, Lesson, Line, Move, Pin, Step, Track } from './types.ts';
 import { frameFor, isViewport, VIEWPORT_MAX, VIEWPORT_MIN } from './size.ts';
 
 /** The player's view of the stage, in frame px, when the lesson does not say otherwise. */
@@ -43,6 +43,9 @@ export interface LessonFile {
   camera?: Lesson['camera'];
   deadline?: { label: string; at: string };
   editorial?: Lesson['editorial'];
+  /** Any step opens from the chapter menu (Lesson.free); the room's tone under the lesson (Lesson.ambience). */
+  free?: boolean;
+  ambience?: Lesson['ambience'];
   /** An explore lesson (Lesson.mode): its home step, its ambient moves, counters and journeys. */
   mode?: 'explore';
   home?: string;
@@ -183,7 +186,7 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     // what it says: every line one the lesson has, every move a line plays one it has
     const lines = [...(s.say ?? []), ...(s.passSay ?? []), ...(s.dialogue ?? [])];
     // an editorial step's lines: the agent's, the learner's model ones, an announcement
-    const ed = s.ed, edLines = ed ? [...(ed.say ?? []), ed.reply, ed.brisk, ed.ok, ed.under, ...(ed.items ?? []).map(i => typeof i.ask === 'string' ? { audio: i.ask } : i.ask), ...(ed.things ?? []).map(t => t.say), ...(ed.replies ?? []).map(r => r.react)].filter((l): l is { audio: string } => !!l?.audio).map(l => l.audio).concat([ed.audio, ed.phrase, ...(ed.items ?? []).map(i => i.word), ...(ed.sentences ?? []).map(b => b.audio)].filter((x): x is string => !!x)) : [];
+    const ed = s.ed, edLines = ed ? [...(ed.say ?? []), ed.reply, ed.brisk, ed.under, ed.blunt?.react, ed.callback?.line, ...(ed.things ?? []).map(t => t.say), ...(ed.replies ?? []).map(r => r.react), ...(ed.asks ?? []).map(a => a.answer)].filter((l): l is EdLine => !!l?.audio).map(l => l.audio).concat([ed.audio, ed.phrase?.audio, ed.blunt?.audio, ed.drill?.audio, ...(ed.props ?? []).map(i => i.word), ...(ed.sentences ?? []).map(b => b.audio), ...(ed.pairs ?? []).flatMap(p => [p.a.audio, p.b.audio]), ...(ed.vocab ?? []).map(v => v.audio), ...(ed.phrases ?? []).map(x => x.audio), ...(ed.asks ?? []).map(a => a.audio)].filter((x): x is string => !!x)) : [];
     if (file.chrome === 'editorial' && !ed) problems.push(`${where} has no editorial layout (ed): an editorial lesson's steps each need one.`);
     for (const id of [...edLines, ...lines.map(l => l.audio),...lines.flatMap(l => (l.choose ?? []).flatMap(o => [o.audio, ...(o.reply ? [o.reply] : [])])), ...(s.phrases ?? []).map(p => p.audio), ...(s.speak ? [s.speak.audio] : []), ...(g?.kind === 'find' ? g.items.map(i => i.audio).filter((a): a is string => !!a) : [])]) if (!audio[id]) problems.push(`${where} says the line "${id}", and lesson.json's audio has none of that name.`);
     for (const l of lines) if (l.move && !moves[l.move]) problems.push(`${where}'s line "${l.audio}" plays the move "${l.move}", and there is none of that name.`);
@@ -224,7 +227,7 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     ...(file.assets && { assets: file.assets }),
     knobs, pins, ...(file.moves && { moves: file.moves }), ...(file.audio && { audio: file.audio }), ...(file.theme && { theme: file.theme }),
     ...(file.mode && { mode: file.mode }), ...(file.home && { home: file.home }), ...(file.brand && { brand: file.brand }), ...(file.nav && { nav: file.nav }), ...(file.actions && { actions: file.actions }), ...(file.sound && { sound: file.sound }), ...(file.ambient && { ambient: file.ambient }), ...(file.counters && { counters: file.counters }), ...(file.tracks && { tracks: file.tracks }), ...(file.tour && { tour: file.tour }), ...(file.quote && { quote: file.quote }),
-    ...(file.chrome && { chrome: file.chrome }), ...(file.skin && { skin: file.skin }), ...(file.drafting && { drafting: file.drafting }), ...(file.camera && { camera: file.camera }), ...(file.deadline && { deadline: file.deadline }), ...(file.editorial && { editorial: file.editorial }),
+    ...(file.chrome && { chrome: file.chrome }), ...(file.skin && { skin: file.skin }), ...(file.drafting && { drafting: file.drafting }), ...(file.camera && { camera: file.camera }), ...(file.deadline && { deadline: file.deadline }), ...(file.editorial && { editorial: file.editorial }), ...(file.free && { free: true }), ...(file.ambience && { ambience: file.ambience }),
     steps,
   };
   return { lesson: steps.length ? lesson : null, problems };

@@ -1,2 +1,2 @@
-{"id":"cam-security","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-78,3078.8,0,0,0,1176.2,30],"eio"]],"start":{"at":9.6},"length":1.6,"by":"hand"}
-{"id":"show-security","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,6,"eio"]],"start":{"at":9.888},"length":0.96,"by":"hand"}
+{"id":"cam-security","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[12,3008,0,0,0,1460.4,30],"eio"]],"start":{"at":8.8},"length":1.4,"by":"hand"}
+{"id":"show-security","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,6,"linear"]],"start":{"at":8.97},"length":0.7,"by":"hand"}

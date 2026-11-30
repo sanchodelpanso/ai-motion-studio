@@ -84,26 +84,27 @@ export class Voice {
    * A line played from its start (any other stops): `tick` is told where it is each frame (s of the file), `end` once it
    * is over. `rate` .75 is slow, its pitch kept. Silent when muted or when the browser does not let it play yet.
    */
-  play(id: string, { rate = 1, tick, end }: { rate?: number; tick?: Tick; end?: () => void } = {}): Playing | null {
+  play(id: string, { rate = 1, tick, end, from = 0, to }: { rate?: number; tick?: Tick; end?: () => void; /** where in the file to start and stop (s): a word alone, a scrubbed announcement */ from?: number; to?: number } = {}): Playing | null {
     const line = this.lines[id];
     if (!line) return null;
     this.stop();
     this.played[id] = (this.played[id] ?? 0) + 1;
     this.tap?.({ id, rate });
     const el = this.muted() ? null : this.els.get(id) ?? null;
-    const cur: Current = { id, el, raf: 0, t0: performance.now(), rate, done: false, tick, end };
+    const stopAt = Math.min(line.seconds, to ?? line.seconds);
+    const cur: Current = { id, el, raf: 0, t0: performance.now() - from / rate * 1000, rate, done: false, tick, end };
     this.current = cur;
     if (el) {
-      el.playbackRate = rate; el.currentTime = 0;
+      el.playbackRate = rate; el.currentTime = from;
       // a refused play (no press yet) leaves the clock to say it silently
       el.play().catch(() => { if (this.current === cur) cur.el = null; });
     }
     const step = () => {
       if (this.current !== cur || cur.done) return;
       // the element's own time while it plays (it may start late), the clock's otherwise
-      const t = cur.el && !cur.el.paused && cur.el.currentTime > 0 ? cur.el.currentTime : (performance.now() - cur.t0) / 1000 * rate;
-      cur.tick?.(Math.min(t, line.seconds), line.seconds);
-      if (t >= line.seconds || (cur.el?.ended ?? false)) { cur.done = true; this.current = null; cur.tick?.(line.seconds, line.seconds); cur.end?.(); return; }
+      const t = cur.el && !cur.el.paused && cur.el.currentTime > from ? cur.el.currentTime : (performance.now() - cur.t0) / 1000 * rate;
+      cur.tick?.(Math.min(t, stopAt), line.seconds);
+      if (t >= stopAt || (cur.el?.ended ?? false)) { cur.done = true; this.current = null; cur.el?.pause(); cur.tick?.(stopAt, line.seconds); cur.end?.(); return; }
       cur.raf = requestAnimationFrame(step);
     };
     cur.raf = requestAnimationFrame(step);

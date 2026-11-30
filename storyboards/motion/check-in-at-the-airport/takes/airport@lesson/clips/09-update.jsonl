@@ -1,3 +1,3 @@
-{"id":"cam-update","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[52,3026,0,0,0,1272.6,30],"eio"]],"start":{"at":12.4},"length":1.6,"by":"hand"}
-{"id":"show-update","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,7,"eio"]],"start":{"at":12.687999999999999},"length":0.96,"by":"hand"}
-{"id":"board-late","target":"stage","verb":"keys","channel":"board","keys":[[0,null],[1,2,"eio"]],"start":{"at":12.4},"length":0.2,"by":"hand"}
+{"id":"cam-update","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[0,3000,0,0,0,1511.5,30],"eio"]],"start":{"at":11.6},"length":1.4,"by":"hand"}
+{"id":"show-update","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,8,"linear"]],"start":{"at":11.77},"length":0.7,"by":"hand"}
+{"id":"board-update","target":"stage","verb":"keys","channel":"board","keys":[[0,null],[1,2,"eio"]],"start":{"at":11.6},"length":0.1,"by":"hand"}

@@ -1,2 +1,2 @@
-{"id":"cam-seat","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-69.1,3061.2,0,0,0,1242,30],"eio"]],"start":{"at":6.4},"length":1.6,"by":"hand"}
-{"id":"show-seat","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,4,"eio"]],"start":{"at":6.688},"length":0.96,"by":"hand"}
+{"id":"cam-seat","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[24,3016,0,0,0,1406,30],"eio"]],"start":{"at":6},"length":1.4,"by":"hand"}
+{"id":"show-seat","target":"stage","verb":"keys","channel":"show","keys":[[0,null],[1,4,"linear"]],"start":{"at":6.17},"length":0.7,"by":"hand"}

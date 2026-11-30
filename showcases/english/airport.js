@@ -1,3 +1,4 @@
+// SUPERSEDED (2026-11-30) by v4/airport.js (version 3's stage, kept for the record).
 // The airport lesson's stage (showcases/english/lesson-plan.md): its photos, generated, and never its words or numbers.
 // One photo at a time lies on a plane facing +z, 1 px = 1 mm, and they crossfade as the lesson moves from one to the
 // next. Each is pushed toward the camera by its depth map, so a camera moving across it sees a little parallax.

@@ -12,7 +12,62 @@ It is a lesson board like the aperture one ([../photography/lesson-plan.md](../p
 |---|---|---|
 | 1 | 2026-11-26 | Ten steps on generated photos, frosted panels, native voices (commit 0cca97f0) |
 | 2 | 2026-11-26 | "Not that interesting": immersive indigo glass, points and a streak, mini-games, a live AI conversation (commit 99129dfc) |
-| 3 | 2026-11-26 | **The editorial look**, after the creator's four reference pictures and a step-by-step blueprint: an adult, credible product for tutors and language schools. No points, no streaks, no arcade buttons. This document describes version 3 |
+| 3 | 2026-11-26 | **The editorial look**, after the creator's four reference pictures and a step-by-step blueprint: an adult, credible product for tutors and language schools. No points, no streaks, no arcade buttons |
+| 4 | 2026-11-30 | **An illustrated travel world** after the creator's six mockups ([v4/refs/](v4/refs/)) and blueprint ("Variant C"): layered illustrations, Amy as a rig of drawn states, the boarding pass as the lesson's spine. Described first, below; the sections after it are version 3's, kept for the record |
+
+## Version 4 (2026-11-30)
+
+The target is the creator's six mockups in [v4/refs/](v4/refs/). The card is 1440 × 810 (laptop first) and the illustration fills it.
+
+### Files
+
+| File | What it is |
+|---|---|
+| [v4/gen.sh](v4/gen.sh), [v4/prompts/](v4/prompts/) | The pictures: Higgsfield's first Nano Banana (`nano_banana`), each from a prompt and a mockup or an earlier pick as reference. Output in `.scratch/airport-v4/out` |
+| [v4/prep.py](v4/prep.py) | The picks made ready: backgrounds at twice the size, sprites keyed off their magenta ground, blink patches, the scales' occluders. Writes `scenes/assets/check-in-at-the-airport/art/` |
+| [v4/airport.js](v4/airport.js) | The stage part (copied into the board by make-board) |
+| [v4/make-board.ts](v4/make-board.ts) | The camera views, the take, the ten steps' words, lesson.json. Supersedes `make-board.ts` |
+| [v4/playthrough.mjs](v4/playthrough.mjs) | Plays all ten steps with wrong answers along the way and photographs them; [v4/look.mjs](v4/look.mjs) photographs the steps as they open |
+| [../../src/lesson/editorial.ts](../../src/lesson/editorial.ts) | The chrome: pills, chapter menu, pass, bubble, the ten step kinds |
+
+### The stage
+
+- **Four scenes**: the desk, the scales, the concourse under the departures board, the gate. Each is a background far off with things nearer, placed by where they show from a home camera and how deep they lie, so the camera's moves and the pointer slide them against each other. A change of scene dips through paper: two pictures never show at once.
+- **Nothing readable is generated.** The board's split flaps, the scales' display, the gate signs, the luggage tag, the passport's word and crest are code. The passport and the printed slip are the page's own (they lie over a card on steps 2 and 5).
+- **Amy**: seven drawn states in one frame (welcome, wave, listen, check, skeptic, nod, explain). The state asked for takes over with its head where the last one's was and settles; she breathes; she blinks (a patch of closed eyes, five of the states). Each line in make-board may name her state (`amy`).
+- **Steps set stage channels themselves** (`EdHandlers.set`): her state, the board's flip, the display's unit, the thing being dragged.
+
+### The steps
+
+| # | Step | The learner does | What changes |
+|---|---|---|---|
+| 1 | Check-in Queue | Steps up to the counter | The passenger ahead walks off; the queue post goes |
+| 2 | Counter Essentials | Says "I'm flying to Lisbon. Here is my passport." A word tapped is heard alone; the props say their words | Words light as a voice is heard; "Your voice" plays the recording back |
+| 3 | Gate & Audio Check | Compares BA502 / BA520 and 14 / 40, taps the flight's row, picks the gate | The row lights, its gate flips in |
+| 4 | Polite Requests | Builds three requests, says them; may try the blunt one on Amy | The Direct → Polite meter; the embedded question bracketed |
+| 5 | At the Desk | Asks for the window (or types it) | 14B struck out, 14A printed |
+| 6 | Bag on the Scales | Asks to repack (step 4's second request), then drags or taps things; kg / lb | Vocabulary lights with the weight; the fee tag falls; the 500 ml bottle is flagged and remembered |
+| 7 | Security Question | Chooses a reply and says it | Amy remembers the bottle if it went in the carry-on |
+| 8 | Ask Amy | Asks three questions aloud, whole or from keywords, or types their own (live) | The map's pins and ways drop in |
+| 9 | Final Boarding Call | Catches three things; scrubs the waveform | The transcript lit and greyed; Lyon's gate flips; the last goal |
+| 10 | Ready to Board | Hears the phrases back, saves five, downloads the pass | CLEARED TO BOARD stamped |
+
+Any step opens from the chapter menu (`Lesson.free`): what the steps before it earn is credited, what it and those after it earn is not.
+
+### Sound
+
+- A looping terminal murmur (`audio/terminal.m4a`, Stable Audio 3 Small SFX on this Mac, its ends crossfaded), tied to the sound pill.
+- The announcements go through a band-pass and a hall's long echo; Amy stays dry and close.
+- Made on the spot (`sound.ts`): the ticket printer, split flaps, the stamp, a zip, a thud.
+- 22 new lines, from the same three VoxCPM2 profiles.
+
+### What is a demo
+
+The microphone records on the learner's device only, to hear back beside the model. The words light as a voice is heard; what is said is **not** analysed, and the pass says so under the button. Real word-level accuracy needs a recogniser with a server behind it.
+
+### Reviewed
+
+Two reviewer agents (the look against the mockups; an EFL teacher). Acted on: the scales now use step 4's request, board and clock agree at 10:10, the gate's sign no longer gives step 3's answer away, "not scored" said where the learner speaks, notes reworded, overlaps and small type. Left as the creator specified: "Upgrade Seat", the "at the moment" gloss ("softens bad news"), "Spoken performance & retention recap".
 
 ## The look (version 3)
 

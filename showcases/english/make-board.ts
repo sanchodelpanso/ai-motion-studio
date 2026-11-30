@@ -1,3 +1,4 @@
+// SUPERSEDED (2026-11-30) by v4/make-board.ts: running this puts version 3 back over the board. Do not.
 // The English lesson's board, check-in-at-the-airport (showcases/english/lesson-plan.md): a lesson board as the aperture
 // one is, its stage the airport's photos (airport.js: generated photos, every word and number drawn over them in code),
 // lesson.json its ten steps. This lays out where the camera frames each step on its photo (VIEWS), the moves between
