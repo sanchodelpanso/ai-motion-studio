@@ -42,10 +42,10 @@ function build(p) {
   const [bx, by] = LAYOUT.sheet.block, tp = at(bx - W / 2 + 300, by - H / 2 + 500);
   const title = lettering([
     { text: 'FIELDHOUSE HOMES', px: 15, weight: 600, col: P.terra, track: .3 },
-    { text: 'A home, from drawing', px: 44, weight: 300, col: P.ink, lh: 1.12 },
-    { text: 'to doorstep.', px: 44, weight: 300, col: P.ink, lh: 1.5 },
+    { text: 'A home, from drawing', px: 44, weight: 700, serif: true, col: '#3b382f', lh: 1.12 },
+    { text: 'to doorstep.', px: 44, weight: 700, serif: true, col: '#3b382f', lh: 1.5 },
     { text: 'Designed with you, built in our factory in ten weeks,', px: 17, weight: 400, col: '#4a453f', lh: 1.45 },
-    { text: 'trucked out as a wide load, set by crane in a day.', px: 17, weight: 400, col: '#4a453f', lh: 1.45 },
+    { text: 'trucked out on a flatbed, set by crane in a day.', px: 17, weight: 400, col: '#4a453f', lh: 1.45 },
     { text: 'Open any drawing, or take the guided tour.', px: 17, weight: 400, col: P.terra, lh: 1.45 },
   ], { scale: 9.5 });
   title.position.set(tp[0], 0, tp[2]); lod(title, 1e9, 9000); root.add(title);

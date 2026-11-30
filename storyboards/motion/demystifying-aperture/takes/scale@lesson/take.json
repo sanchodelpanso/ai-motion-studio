@@ -1,7 +1,7 @@
 {
  "$name": "scale@lesson",
- "scene": "intro",
- "length": 20,
+ "scene": "inside",
+ "length": 15.5,
  "dim": "3d",
  "instances": [
   {"id":"camera","type":"camera","about":"One camera through the lesson: the lens's own views, and photo views from where its glass is, looking through it at the town.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[-60,60,1120,-151.56,21.04,2339.6,34]}},
@@ -11,18 +11,18 @@
  ],
  "clips": {
   "$scenes": [
-   {"scene":"intro","at":0,"file":"clips/01-intro.jsonl"},
+   {"scene":"inside","at":0,"file":"clips/01-inside.jsonl"},
    {"scene":"scale","at":1.8,"file":"clips/02-scale.jsonl"},
-   {"scene":"shallow","at":3,"file":"clips/03-shallow.jsonl"},
-   {"scene":"deep","at":5.2,"file":"clips/04-deep.jsonl"},
-   {"scene":"light","at":7,"file":"clips/05-light.jsonl"},
-   {"scene":"ring","at":8.4,"file":"clips/06-ring.jsonl"},
-   {"scene":"isolate","at":10.6,"file":"clips/07-isolate.jsonl"},
-   {"scene":"landscape","at":12.8,"file":"clips/08-landscape.jsonl"},
-   {"scene":"quiz","at":14.6,"file":"clips/09-quiz.jsonl"},
-   {"scene":"done","at":16.2,"file":"clips/10-done.jsonl"},
-   {"scene":"sandbox","at":18.4,"file":"clips/11-sandbox.jsonl"}
+   {"scene":"shallow","at":2.8,"file":"clips/03-shallow.jsonl"},
+   {"scene":"deep","at":5,"file":"clips/04-deep.jsonl"},
+   {"scene":"light","at":6.8,"file":"clips/05-light.jsonl"},
+   {"scene":"isolate","at":8.2,"file":"clips/06-isolate.jsonl"},
+   {"scene":"landscape","at":9.4,"file":"clips/07-landscape.jsonl"},
+   {"scene":"match","at":9.9,"file":"clips/08-match.jsonl"},
+   {"scene":"tradeoff","at":11.7,"file":"clips/09-tradeoff.jsonl"},
+   {"scene":"portfolio","at":13.5,"file":"clips/10-portfolio.jsonl"},
+   {"scene":"sandbox","at":13.9,"file":"clips/11-sandbox.jsonl"}
   ]
  },
- "span": ["intro","scale","shallow","deep","light","ring","isolate","landscape","quiz","done","sandbox"]
+ "span": ["inside","scale","shallow","deep","light","isolate","landscape","match","tradeoff","portfolio","sandbox"]
 }

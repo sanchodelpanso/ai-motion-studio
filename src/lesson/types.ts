@@ -44,11 +44,15 @@ export interface Pin {
    * beside it. Its words may name knobs: {{knob}} is its stop, {{knob|a;b;c}} the item for its stop (commas when no semicolon). `art`: a small
    * drawing (inline SVG markup) in a ruled box; `actions`: buttons that set knobs ("Load this config") or open a step.
    */
-  info?: { kicker?: string; title: string; body?: string; rows?: [string, string][]; stamp?: string; art?: string; actions?: { label: string; set?: Record<string, string>; go?: string }[]; /** the side its card opens on (right when there is room, by default) */ side?: 'left' | 'right' };
+  info?: { kicker?: string; title: string; body?: string; rows?: [string, string][]; stamp?: string; art?: string; actions?: { label: string; set?: Record<string, string>; go?: string }[]; /** the side its card opens on (right when there is room, by default; up: above the mark, its right edge near it) */ side?: 'left' | 'right' | 'up' };
   /** A channel held while the pin is hovered or its card is open ("studio.hl", 3): the part shows what it is about. */
   hl?: [string, number];
   /** A hotspot whose name shows only on hover (several close together on one thing). */
   quiet?: boolean;
+  /** A camera lesson's numbered hotspot (camera.ts): its number in the label and in its tip's title; ticked once opened. */
+  n?: number;
+  /** Knob values put in when the pin is opened (a lens's cutaway opened by the hotspots of what is inside it). */
+  set?: Record<string, string>;
   /** A station kept at an edge of the picture (the next stage, always in one place) rather than at its point. */
   edge?: 'right';
   /** A card that pops up over its label on hover (the atlas chrome's preview badge): a round photo (a path under the lesson's root), a name, a line, its status (a live dot). */
@@ -236,8 +240,12 @@ export interface Handle {
   marks?: { stop: string; title: string; label?: string; text?: string }[];
 }
 
-/** A mark on the picture at a part's named point: sharp or soft by the knob's stop (sharp from `sharpFrom` to `sharpTo`). */
-export interface Reticle { on: string; anchor: string; label: string; sharpFrom?: string; sharpTo?: string; want?: 'sharp' | 'soft' }
+/**
+ * A mark on the picture at a part's named point: sharp or soft by the knob's stop (sharp from `sharpFrom` to `sharpTo`).
+ * In a camera lesson it is read from the picture itself (the point's depth against the focus and the stop): sharp, soft,
+ * or blurred (melted away); `want` is what the step asks of it.
+ */
+export interface Reticle { on: string; anchor: string; label: string; sharpFrom?: string; sharpTo?: string; want?: 'sharp' | 'soft' | 'blurred'; /** its label over its mark, not under it (clear of a neighbour's) */ up?: boolean }
 
 /** A line of the agent's in an editorial card (Lesson.audio): its words underlined (`mark`), lit (`hl`) or warned of (`warn`). */
 export interface EdLine { audio: string; mark?: string[]; hl?: string[]; warn?: string[] }
@@ -319,7 +327,7 @@ export interface Step {
   xp?: number;
   cta?: { label: string; id: string };
   /** A second button on the last step, opening another step (a hidden one, as a sandbox). */
-  secondary?: { label: string; go: string };
+  secondary?: { label: string; go?: string; /** a call to action's id, in place of a step to open */ id?: string };
   end?: boolean;
   /** Not in the rail and not counted: reached only by a button's `go`. */
   hidden?: boolean;
@@ -391,6 +399,14 @@ export interface Step {
   facts?: [string, string][];
   /** The atlas chrome's drawer on the right: one dossier, or one for each stop of a knob. */
   dossier?: Dossier | { knob: string; each: Dossier[] };
+  /**
+   * The drafting skin's opening: the piece's title set large on the paper at the left over a close view (the left of the
+   * picture washed back to paper), a primary button that opens a step and a second that fires a call to action (the
+   * tour). A step with one shows no card, no way back, no marks.
+   */
+  opening?: { kicker?: string; title: string; body?: string; primary: { label: string; go: string }; secondary?: { label: string; id: string } };
+  /** How long the flight into or out of this step takes (s), whatever Lesson.flight says (a slow pull back from an opening). */
+  flight?: number;
   /** The drafting skin's drawer on the right: one sheet of specs, or one for each stop of a knob. */
   inspector?: Inspector | { knob: string; each: Inspector[] };
   /** Callouts on a model: a label at a place of the picture (frame px, its middle), a line to a part's point; hovering one holds a channel ("fleet.hl", 2). */
@@ -415,6 +431,35 @@ export interface Step {
   pip?: { step: string; label?: string };
   /** A camera lesson's print on Capture: its verdict when the task is passed, and when it is not. */
   print?: { ok?: string; no?: string };
+  /** Knob values put in every time the step opens, passed or not (the camera's mode, an aid switched off). */
+  hold?: Record<string, string>;
+  /** A second half of the step before it: it shares that step's number and its place in the rail. */
+  sub?: boolean;
+  /** A camera lesson's (camera.ts): a knob moved by dragging across a part (an iris opened and closed by a drag over the lens), a stop each `px`; `note`: the stop's note shown over the picture. */
+  scrub?: { knob: string; on: string; px?: number; note?: boolean };
+  /** A camera lesson's switches over the picture: each a knob of two stops (an aid: zebra stripes, the slice in focus, a cutaway); `tip`: what it shows, said under it while it is on. */
+  switches?: { knob: string; label: string; tip?: string }[];
+  /** A camera lesson's readout in the dock pressed toggles a knob of two stops (a caliper across the opening); `on`/`anchor`: where its measure is labelled on the picture. */
+  caliper?: { knob: string; on: string; anchor: string };
+  /** A camera lesson's picture taps: a tap on a node's things focuses there (the focus point moves, the blur follows). */
+  tapFocus?: boolean;
+  /** A camera lesson's exposure mode shown in its telemetry can be switched by the learner (M: the shutter locked; A: the camera compensates). */
+  modes?: boolean;
+  /** A camera lesson's reference to match: the step's own view at this stop, shown in the panel with no settings; after a capture it is wiped across the learner's own shot. */
+  target?: { stop: string; label?: string; caption?: string; /** a knob of two stops that lays the reference over the live picture, half through */ ghost?: string };
+  /**
+   * A camera lesson's live checks beside the task: each holds while the reticles it names are as wanted (`reticles`: their
+   * labels) or the exposure stays within `ev` stops of balanced; `ok` and `no` are its words either way ({ev}: the exposure now).
+   */
+  checks?: { label: string; reticles?: string[]; ev?: [number, number]; ok: string; no: string; under?: string; over?: string }[];
+  /** A camera lesson's filmstrip in the panel: the keepers captured so far. */
+  film?: boolean;
+  /** A camera lesson's portfolio: the learner's keepers under the picture, two of them compared across a divider; `fill`: shots it makes itself for a step never captured (its id, the stop, a label). */
+  portfolio?: { labels?: Record<string, string>; fill?: { step: string; stop: string }[]; /** each step's view by name: two photos of one view are wiped across each other, two of different views stand side by side */ views?: Record<string, string> };
+  /** A camera lesson's second line under the task: what to try next, not needed to pass. */
+  also?: string;
+  /** Words under a pin-less step's dock (a camera lesson's strip): a line shown where a scale would be. */
+  dockNote?: string;
 }
 
 export interface Lesson {
@@ -469,7 +514,17 @@ export interface Lesson {
    */
   endpoints?: { talk?: string | false };
   /** A camera lesson's camera (camera.ts): its lens, its ISO, the shutter speed for each stop as it sets them itself, the speed locked (a meter's step), the knob that is its aperture. */
-  camera?: { focal?: string; iso?: number; shutter?: string[]; locked?: string; knob?: string };
+  camera?: {
+    focal?: string; iso?: number; shutter?: string[]; locked?: string; knob?: string;
+    /** The knob of two stops that is its exposure mode (A, M): at M the shutter is locked and the picture follows the stops. `zero`: the stop that is balanced at the locked speed. */
+    mode?: string; zero?: string;
+    /** The node a tap focuses on (Step.tapFocus), and the largest circles of confusion (as fractions of the picture's width) that still read sharp, and from which a thing reads blurred away. */
+    scene?: string; sharp?: number; blurred?: number;
+    /** The optics' node whose focus channel a tap sets ("fx.focus"), and its blur's law: coc (the largest circle, as a part of the picture's width), band (the thin slice kept sharp) and the widest stop's f-number. */
+    focus?: string; coc?: number; band?: number; widest?: number;
+    /** Knobs put back to their starts every time a step opens, unless the step holds them elsewhere (Step.hold): the camera's aids and its mode. */
+    reset?: string[];
+  };
   /** An editorial lesson's own things: the route (the bar's ends), the agent's name, her face (for a portrait), the pass. */
   editorial?: {
     route?: [string, string]; agent?: string;
@@ -533,6 +588,10 @@ export interface State {
   facts?: Record<string, string>;
   /** Turns said aloud (an editorial lesson's recap counts them). */
   spoken?: number;
+  /** A camera lesson's keepers: the step each was shot in, the knobs' stops and the focus it was shot with (the photo is drawn again from these). */
+  shots?: { step: string; knobs: Record<string, number>; focus?: number; ok: boolean }[];
+  /** A camera lesson's hotspots opened, by step. */
+  seen?: Record<string, string[]>;
   /** Points, the run of right answers now, and the longest run. */
   score?: number;
   streak?: number;

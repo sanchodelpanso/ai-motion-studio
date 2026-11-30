@@ -66,7 +66,7 @@ function build(p) {
   // ---- timber stacks and sheet pallets by the first stations; people at work
   { const st = new THREE.Group(); for (let i = 0; i < 5; i++) { const b = texBox(420, 9, 60, 'plank'); b.position.set(-1050, 14 + i * 10, LINE.z0 + 180 + (i % 2) * 6); st.add(b); } for (let i = 0; i < 6; i++) { const b = texBox(240, 3, 120, 'ply'); b.position.set(-1050, 14 + i * 3.2, zOf(1) + 60); st.add(b); } mergeStatic(st); g.add(st); }
   peopleAt(g, [[-760, LINE.z0 - 40, .8], [700, zOf(1) + 100, -2.2], [-720, zOf(2) - 60, 1.2, 'walk'], [720, zOf(3) + 60, -2.6]].map(([x, z, t, pose]) => [x, z, t, pose, 14]));
-  treesAt(g, [[-2900, 1300, 620, 'round', 2], [2900, 1800, 520, 'round', 7], [3100, -1000, 640, 'round', 5], [-1900, -3300, 560, 'bare', 3]]);
+  treesAt(g, [[-2900, 1300, 620, 'round', 2], [2900, 1800, 520, 'round', 7], [3300, -300, 640, 'round', 5]]);
   // ---- the sample wall: four layers on a low stand
   S.layers = {}; S.hl = {};
   { const w = sampleWall(S); w.position.set(...WALL); w.rotation.y = Math.PI / 2; g.add(w); const base = pbox(300, 16, 80, FH.rimMat); base.position.set(WALL[0] - 20, 0, WALL[2]); base.rotation.y = Math.PI / 2; g.add(base); S.lines = dotted([[0, 0, 0], [0, 1, 0]], { col: P.line, w: 1, dash: 10, gap: 10, opacity: .7 }); S.lines.visible = false; g.add(S.lines); }
@@ -123,7 +123,7 @@ function stateOf(s, spec, xr) {
       [[-L * .12, 48, zf], [-L * .12, 250, zf], 2.6, power], [[-L * .12, 250, zf], [L * .38, 250, zf], 2.6, power], [[L * .38, 250, zf], [L * .38, 110, zf], 2.6, power],
       [[xe, 60, -W * .3], [xe, 240, -W * .3], 3.6, copper], [[xe, 240, -W * .3], [xe, 240, W * .3], 3.6, copper], [[xe, 70, W * .1], [xe, 255, W * .1], 2.6, power]]) f.add(rod(a, b, r, m));
     for (const [x, y] of [[L * .05, 115], [L * .38, 105], [-L * .12, 140]]) { const bx = pbox(10, 12, 6, power); bx.position.set(x, y, zf + 2); f.add(bx); }
-    f.add(rod([L * .2, 262, zf - 4], [L * .2, 262, 0], 7, duct));
+    f.add(rod([L * .2, 262, zf - 4], [L * .2, 262, 0], 7, duct)); f.add(rod([-L * .44, 270, zf - 6], [L * .44, 270, zf - 6], 8, duct));
     if (xr === 2) for (const x of [-L * .4, -L * .2, L * .2]) { if (Math.abs(x) > L / 2 - 100) continue; const b = pbox(Math.min(110, L * .12), 200, 8, FH.insMat ??= mat(P.insulation)); b.position.set(x, 60, zf - 6); f.add(b); }
     const ins = FH.insMat ??= mat(P.insulation);
     for (const x of [-L * .3, -L * .05, L * .2]) { if (Math.abs(x) > L / 2 - 120) continue; const b = pbox(Math.min(230, L * .28), 230, 8, ins); b.position.set(x, 48, -W / 2 + 3); f.add(b); }
@@ -178,8 +178,8 @@ function lay(S, ch) {
   // the count of the client's home along the line's exit arrow: its modules on this line, its loads out
   S.yardWays = [];
   if (S.yardWord) S.yardHold.remove(S.yardWord);
-  S.yardWord = lettering([{ text: `YOUR HOME · ${mods.length} MODULES · ${mods.length} LOADS OUT`, px: 12, weight: 700, col: P.terra, track: .18 }], { scale: 4.6, base: 'bottom', turn: ALONG_Z });
-  S.yardWord.position.set(ML / 2 + 160, 16, LINE.z0 - 4 * LINE.step - 120); S.yardHold.add(S.yardWord);
+  S.yardWord = lettering([{ text: `YOUR HOME · ${mods.length} MODULES · ${mods.length} LOADS`, px: 12, weight: 700, col: P.terra, track: .18 }], { scale: 4.6, base: 'top', turn: -ALONG_Z });
+  S.yardWord.position.set(-1400, 2, 1820); S.yardHold.add(S.yardWord);
 }
 
 /** The X-ray's three ways shown by their weights (a crossfade while the chips change it). */

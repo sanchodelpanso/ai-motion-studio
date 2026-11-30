@@ -7,7 +7,7 @@ import { StepTalk, TALK_CSS, type TalkHandlers } from './talk.ts';
 import { StepTools, TOOLS_CSS, type ToolHandlers } from './tools.ts';
 import { chipsOf, Counters, EXPLORE_CSS, factsHtml, HOME_SVG, journeyPanel, pinCardHtml, timelineOf, type ControlView } from './explore.ts';
 import { ED_CSS, EdStep, Pass, TopBar, type EdHandlers } from './editorial.ts';
-import { CAMERA_CSS, CameraChrome } from './camera.ts';
+import { CAMERA_CSS, CameraChrome, type CameraHandlers } from './camera.ts';
 import { Atlas, ATLAS_CSS, ATLAS_MORE_CSS, type AtlasHandlers } from './atlas.ts';
 import type { Knob, Lesson, Pin, State, Step } from './types.ts';
 import type { Voice } from './voice.ts';
@@ -228,7 +228,7 @@ const zoneOf = (stop: string) => ({ 'f/1.4': 'wide', 'f/2': 'wide', 'f/2.8': 'wi
 /** The opening's diameter as a fraction of f/1.4's, for drawings (1.4 / N). */
 const openOf = (i: number, n: number) => Math.pow(2, -i / 2 * (8 / Math.max(1, n - 1)));
 
-export interface UIHandlers extends ToolHandlers, TalkHandlers, GameHandlers, EdHandlers {
+export interface UIHandlers extends ToolHandlers, TalkHandlers, GameHandlers, EdHandlers, Omit<CameraHandlers, 'knob' | 'redraw' | 'pin' | 'reticles' | 'reticleAt' | 'retick'> {
   /** The atlas chrome's handlers (atlas.ts). */
   atlas?: AtlasHandlers;
   next(): void; back(): void; go(index: number): void; mute(): void; reset(): void; cta(id: string): void;
@@ -283,8 +283,12 @@ export class UI {
   private panelEl: HTMLElement | null = null;
   private cardShown = false;
   private knobsNow: Record<string, number> = {};
-  /** The steps in the rail, by their place in the lesson (hidden ones are not). */
+  /** The steps in the rail, by their place in the lesson (hidden ones are not; nor a step's second half, Step.sub, which shares its place). */
   private railSteps: number[] = [];
+  /** The steps walked through with Back and Next: every one not hidden. */
+  private navSteps: number[] = [];
+  /** The rail's step a step belongs to: itself, or the one it is the second half of. */
+  private railOf(index: number) { let i = index; while (i > 0 && this.lesson.steps[i].sub) i--; return i; }
   private grabbing = false;
   private suppressClick = false;
   scale = 1;
@@ -326,6 +330,8 @@ export class UI {
     this.rail = h('ol', { class: 'rail', 'aria-label': 'Steps' });
     lesson.steps.forEach((s, i) => {
       if (s.hidden) return;
+      this.navSteps.push(i);
+      if (s.sub && this.railSteps.length) return;
       this.railSteps.push(i);
       const li = h('li'), b = h('button', { type: 'button', 'aria-label': `Step ${this.railSteps.length}: ${s.title}` });
       b.onclick = () => on.go(i); li.append(b); this.rail.append(li);
@@ -381,7 +387,11 @@ export class UI {
     this.stage.append(head, this.view, this.seam, this.live);
     if (this.bar && this.pass) { this.stage.append(this.bar.root); this.view.append(this.pass.root); }
     this.host.append(this.stage);
-    if (lesson.chrome === 'camera') { this.stage.classList.add('camera'); this.camera = new CameraChrome(this.stage, this.view, lesson); }
+    if (lesson.chrome === 'camera') {
+      this.stage.classList.add('camera');
+      this.camera = new CameraChrome(this.stage, this.view, lesson, { ...on, knob: (n, i) => on.knob(n, i), redraw: () => on.redraw(), pin: id => on.pin(id), reticles: () => this.tools?.reticleStates() ?? [], reticleAt: r => this.tools?.reticleAt(r) ?? null, retick: () => this.tools?.knobsChanged(this.knobsNow) });
+      this.camera.onCapture = () => on.capture();
+    }
     if (lesson.chrome === 'atlas' && on.atlas) { this.atlas = new Atlas(this.stage, this.view, lesson, on.atlas, new URL(lesson.root, location.href)); this.view.insertBefore(this.atlas.layer, this.pins); }
     // presses and keys anywhere unlock the sound; on the picture, a press may hit a hotspot and a wheel turn a knob
     this.stage.addEventListener('pointerdown', () => on.press(), { capture: true });
@@ -410,8 +420,8 @@ export class UI {
   }
 
   /** The next and the previous step the rail shows after and before `index` (-1: none). */
-  nextShown(index: number) { return this.railSteps.find(i => i > index) ?? -1; }
-  prevShown(index: number) { for (let k = this.railSteps.length - 1; k >= 0; k--) if (this.railSteps[k] < index) return this.railSteps[k]; return -1; }
+  nextShown(index: number) { return this.navSteps.find(i => i > index) ?? -1; }
+  prevShown(index: number) { for (let k = this.navSteps.length - 1; k >= 0; k--) if (this.navSteps[k] < index) return this.navSteps[k]; return -1; }
 
   /** A pointer's place on the canvas in frame px (the view's own 912 × 492). */
   private local(e: MouseEvent): [number, number] {
@@ -446,16 +456,19 @@ export class UI {
       this.nextBtn.hidden = !tr; this.nextBtn.disabled = !tr || at < 0 || at >= tr.stops.length - 1;
       return;
     }
-    const step = this.lesson.steps[index], shown = this.railSteps.indexOf(index), next = this.nextShown(index);
+    const step = this.lesson.steps[index], mine = this.railOf(index), shown = this.railSteps.indexOf(mine), next = this.nextShown(index);
     this.badge.textContent = shown >= 0 ? String(shown + 1).padStart(2, '0') : '✦';
     this.title.textContent = step.title;
     this.backBtn.disabled = this.prevShown(index) < 0;
     this.nextBtn.disabled = next < 0 || next > reach;
     [...this.rail.querySelectorAll('button')].forEach((b, k) => {
       const i = this.railSteps[k], s = this.lesson.steps[i];
-      b.className = i === index ? 'now' : state.passed.includes(s.id) || (!s.goal && i < index) ? 'done' : '';
+      // a step of two halves is done once both are; on its first half its place in the rail is half lit
+      const halves = [s]; for (let j = i + 1; j < this.lesson.steps.length && this.lesson.steps[j].sub; j++) halves.push(this.lesson.steps[j]);
+      const done = halves.every(x => state.passed.includes(x.id) || (!x.goal && this.lesson.steps.indexOf(x) < index));
+      b.className = i === mine ? `now${halves.length > 1 && index === i ? ' half' : ''}` : done ? 'done' : '';
       b.disabled = i > reach;
-      if (i === index) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      if (i === mine) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
   }
 
@@ -531,7 +544,7 @@ export class UI {
       const panel = this.panelEl = h('div', { class: `panel${step.end ? ' end' : ''}` });
       const xp = step.xp ? h('span', { class: 'xp' }, `${SVG.star}<span>+${step.xp} XP</span>`) : null;
       if (step.celebrate) {
-        const shown = this.railSteps.indexOf(index), [head, progress] = tools.celebration(shown >= 0 ? shown + 1 : this.railSteps.length, this.railSteps.length);
+        const shown = this.railSteps.indexOf(this.railOf(index)), [head, progress] = tools.celebration(shown >= 0 ? shown + 1 : this.railSteps.length, this.railSteps.length);
         if (xp) { head.append(xp); this.countUp(xp.lastElementChild as HTMLElement, step.xp!); }
         panel.append(head, progress);
       }
@@ -546,6 +559,8 @@ export class UI {
       if (step.prompt) {
         panel.append(h('p', { class: 'kicker' }, step.goal?.kind === 'choice' ? 'Quick check' : 'Your task'));
         panel.append(h('p', { class: 'prompt' }, `<span class="tick">${SVG.task}</span><span class="text">${esc(step.prompt)}</span>`));
+        // (a camera lesson's panel shows the task's count: "2 of 4 stops")
+        if (this.camera) panel.append(h('span', { class: 'chip', hidden: true }));
       }
       panel.append(...talk.panelWidgets(), ...games.panelWidgets());
       const pack = tools.packList();
@@ -563,7 +578,7 @@ export class UI {
       if (step.end) {
         const actions = h('div', { class: 'actions' }), row = h('div', { class: 'actions-row' });
         if (step.cta) { const b = h('button', { class: 'primary', type: 'button' }, `<span>${esc(step.cta.label)}</span>${SVG.next}`); b.onclick = () => this.on.cta(step.cta!.id); actions.append(b); }
-        if (step.secondary) { const b = h('button', { class: 'secondary', type: 'button' }, esc(step.secondary.label)); b.onclick = () => this.on.open(step.secondary!.go); row.append(b); }
+        if (step.secondary) { const b = h('button', { class: 'secondary', type: 'button' }, esc(step.secondary.label)); b.onclick = () => step.secondary!.go ? this.on.open(step.secondary!.go) : this.on.cta(step.secondary!.id ?? ''); row.append(b); }
         const again = h('button', { class: step.secondary ? 'again' : 'secondary', type: 'button' }, 'Start again'); again.onclick = () => this.on.reset(); row.append(again);
         actions.append(row);
         // an immersive panel is as tall as what it holds: its way on goes at its foot
@@ -674,6 +689,7 @@ export class UI {
     if (this.lesson.drafting?.night === name) this.stage.classList.toggle('night', index > 0);
     this.ed?.knobs(this.knobsNow);
     if (this.counters && !this.counters.root.hidden) this.counters.set(this.knobsNow);
+    this.camera?.hold(name, index);
     this.tools?.knobsChanged(this.knobsNow);
     this.camera?.knob(name, index);
     this.atlas?.knobs(this.knobsNow);
@@ -681,7 +697,7 @@ export class UI {
   focusControl() { const first = this.scales.values().next().value as ScaleView | undefined; (first?.input ?? this.title).focus({ preventScroll: true }); }
 
   /** The task's progress, as a count ("2 of 3 stops"). */
-  progress(text: string | null) { if (this.editorial) return; const chip = this.taskRow?.querySelector('.chip') as HTMLElement | null; if (chip) { chip.hidden = !text; chip.textContent = text ?? ''; } }
+  progress(text: string | null) { if (this.editorial) return; const chip = (this.taskRow ?? (this.camera ? this.panelEl : null))?.querySelector('.chip') as HTMLElement | null; if (chip) { chip.hidden = !text; chip.textContent = text ?? ''; } }
 
   /** Feedback on the task: passed (mint), a nudge to retry (coral), or none. */
   passed(text: string | null, retry: boolean) {
@@ -719,7 +735,9 @@ export class UI {
       const pin = this.lesson.pins?.[id]; if (!pin || (this.atlas && Atlas.owns(pin))) continue;
       const dot = h('span', { class: `pin-dot${burst && !had.has(id) ? ' burst' : ''}` });
       const quiet = pin.look === 'place' && !pin.card && !pin.tip;
-      const label = h('button', { class: `pin-label${pin.look ? ` ${pin.look}` : ''}${quiet ? ' quiet' : ''}${pin.badge?.open && (!this.explore || this.current?.id === (this.lesson.home ?? this.lesson.steps[0].id)) ? ' open' : ''}`, type: 'button', 'aria-label': pin.card ? `${pin.text}: open its card` : pin.tip ? `${pin.text}: what is it?` : pin.text }, `<span class="i" aria-hidden="true">i</span><span>${esc(pin.text)}</span>`);
+      const label = h('button', { class: `pin-label${pin.look ? ` ${pin.look}` : ''}${quiet ? ' quiet' : ''}${pin.badge?.open && (!this.explore || this.current?.id === (this.lesson.home ?? this.lesson.steps[0].id)) ? ' open' : ''}`, type: 'button', 'aria-label': pin.card ? `${pin.text}: open its card` : pin.tip ? `${pin.text}: what is it?` : pin.text }, `<span class="i" aria-hidden="true">${pin.n ?? 'i'}</span><span>${esc(pin.text)}</span>`);
+      // (a camera lesson marks its hotspots seen and open by these)
+      dot.dataset.pin = label.dataset.pin = id;
       // a preview badge over the label on hover (the atlas chrome): a round photo, a name, a line with a live dot
       if (pin.badge) { const b = pin.badge, src = new URL(b.photo, new URL(this.lesson.root, location.href)).href; label.insertAdjacentHTML('beforeend', `<span class="badge-card" aria-hidden="true"><img src="${esc(src)}" alt=""><b>${esc(b.title)}</b><span>${esc(b.line ?? '')}${b.status ? ` <i></i>${esc(b.status)}` : ''}</span></span>`); }
       label.onclick = (e) => { e.stopPropagation(); this.on.pin(id); };
@@ -734,7 +752,7 @@ export class UI {
   placePins(at: (id: string) => [number, number] | null) {
     // a label stays on the picture: clear of a split step's reading panel; and none whose point is under a panel of
     // an explore lesson's (the counters, the dock, a stop's card), which would cover it half
-    const minX = this.view.classList.contains('split') ? 365 + 12 : 12;
+    const minX = this.view.classList.contains('split') && !this.camera ? 365 + 12 : 12;
     // (a drawer or form on the right covers everything right of its edge: a name beyond it would be pushed onto it)
     const under = this.explore ? [...this.view.querySelectorAll<HTMLElement>('.counters:not([hidden]), .dock, .journey, .card, .drawer, .stories, .switcher, .waypoints, .chipcard, .backchip, .quote-form')].map(e => e.matches('.drawer, .quote-form') ? (this.stage.classList.contains('narrow') ? [-1e4, e.offsetTop - 6, 1e4, 1e4] : [e.offsetLeft - 6, -1e4, 1e4, 1e4]) : [e.offsetLeft - 6, e.offsetTop - 6, e.offsetLeft + e.offsetWidth + 6, e.offsetTop + e.offsetHeight + 6]) : [];
     for (const [id, p] of this.pinEls) {
@@ -781,9 +799,11 @@ export class UI {
     this.tip.style.left = `${Math.max(12, Math.min(STAGE.view.w - w - 12, x))}px`;
     this.tip.style.top = `${Math.max(12, Math.min(STAGE.view.h - hh - 12, y))}px`;
   }
-  showTip(text: string, x: number, y: number) {
+  showTip(text: string, x: number, y: number, head?: { n?: number; title: string }) {
     this.tip.className = 'tip'; this.tip.textContent = text; this.tip.hidden = false;
-    const w = 264, hh = this.tip.offsetHeight || 80;
+    // a numbered hotspot's tip is headed by its number and name
+    if (head) this.tip.innerHTML = `<div class="tt">${head.n !== undefined ? `<i>${head.n}</i>` : ''}<span>${esc(head.title)}</span></div>${esc(text)}`;
+    const w = this.camera ? 300 : 264, hh = this.tip.offsetHeight || 80;
     this.tip.style.left = `${Math.max(12, Math.min(STAGE.view.w - w - 12, x))}px`;
     this.tip.style.top = `${Math.max(12, Math.min(STAGE.view.h - hh - 12, y))}px`;
   }

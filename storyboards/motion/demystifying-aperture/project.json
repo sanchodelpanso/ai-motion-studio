@@ -5,16 +5,16 @@
  "components": {"$files":"parts/*/part.json","order":["lens","lensfx","toytown"]},
  "sequences": {"$files":"takes/*/take.json","order":["scale@lesson"]},
  "play": {
-  "intro": "scale@lesson",
+  "inside": "scale@lesson",
   "scale": "scale@lesson",
   "shallow": "scale@lesson",
   "deep": "scale@lesson",
   "light": "scale@lesson",
-  "ring": "scale@lesson",
   "isolate": "scale@lesson",
   "landscape": "scale@lesson",
-  "quiz": "scale@lesson",
-  "done": "scale@lesson",
+  "match": "scale@lesson",
+  "tradeoff": "scale@lesson",
+  "portfolio": "scale@lesson",
   "sandbox": "scale@lesson"
  }
 }

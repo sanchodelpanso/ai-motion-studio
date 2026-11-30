@@ -310,5 +310,52 @@ camera clips; the parts' own code is edited on the board (copied back here with 
   whole-rig envelope in the woods, services drawn on the faces the camera sees in the X-ray, Signature mix without plain
   concrete, dimmer neighbours and light dimension words at evening, staging lettered per site in Set, cards opening on free
   paper, the caption's corner kept clear of scenery, an inked gasket section).
+- **Visual QA pass (2026-11-29, the creator: "review all visuals and fix all inconsistencies"):** every step and
+  state, every card and hover, the Move loops frame by frame and the flights were captured (Playwright on
+  lesson-check.html) and reviewed, then an art-director and a consistency reviewer checked the final frames. Fixed:
+  module hotspots kept ≥ 50 px apart; STACK only on two-storey homes; the kit row dims the types a home does not use
+  ("Bedroom ×2" for the Compound); hover dimensions on the ground in front of the house (width only at the front-left
+  corner); cards open past their mark's name, clear of the title block and the milestone caption (Design's above their
+  mark); Move's loops fade out and in at their seam, the escort pulls off where the road ends, the steep site's
+  emptied truck drives away before the transporter crosses, the wooded loop is 15 s; the bridge's clearance callout
+  on clear paper; Set's picks from 08:15 (core modules down by 09:18), the departing truck fades before the title
+  block, the staging said in the 08:00 milestone, heavier roof seams, the roof's milestone by roof; prices one table
+  (Design's figure = the estimate's layout + roof and cladding); floor areas at the 13′-6″ shipping width (796 / 1,061 /
+  1,539 / 1,857 sq ft); one name each for the flatbed and the tracked transporter; American spelling; the Lindqvist
+  house in the Signature mix; neighbours "Set in one day" with their crane picks; the price form fits whole; the
+  drafting font loaded before the parts letter.
 - **Not done:** the narrow (phone) layout of the new drawers and cards; the export and the lesson video were not rerun;
   the scene's lettering can draw before its web font lands (a fallback face), as before.
+
+## The opening and the reference's fidelity (2026-11-29)
+
+The creator's reference `refs/hero-opening.webp`: the piece opens on a close view of the finished home, the title large
+in a serif at the left, two buttons; "bring the rest of the visuals to quality and fidelity like on ref".
+
+- **The opening step `hero`** (first step, so a fresh visit opens on it; `home` stays the whole sheet): `Step.opening`
+  (kicker, title, body, a primary button that opens `overview`, a second that starts the tour), drawn by atlas.ts as
+  `.opening` over an `.opening-wash` (the picture's left washed back to paper, register crosses). The headline is
+  Source Serif 4 (bundled as "Lesson Serif"); the sheet's own printed title uses it too. `Step.flight: 1.5` gives the
+  pull back to the sheet its own length.
+- **Planting from Blender** (`kit.py`): three broadleaf trees (core clumps under ~150 faceted leaf clusters in three
+  tones), three shrubs, two conifers, a saloon car. `treesAt` now plants these everywhere (round and bare → broadleaf,
+  pine → conifer); `plantAt` + `sway` in kit.js; trees hide in the close-ups (lod). kit.glb is 4 MB.
+- **Materials** (kit.js): timber cladding as vertical boards with joints, charcoal seam and deeper sage cladding, dark
+  flat roofs, standing-seam gables (charcoal, or sage over sage homes); the Signature mix is timber and charcoal with a
+  sage accent. The look's shadow catcher now lies over the ground's prints (shadows fall on lawns and gravel), shadow .27.
+- **Live**: a stippled gravel road round the client's lot with four spurs (the lanes follow it), greener lawns, planting
+  beds and stepping stones by the home, three cars, walkers on the east and north road only; hero and Live lit at 12:30.
+- **House detail (2026-11-30):** wall kind `bays` on the homes' long fronts (a sliding glazed door, a window and a second
+  door between inset panels: charcoal in a timber wall, timber in a charcoal or sage one) in place of a wall of glass;
+  6 cm charcoal frames, a charcoal floor fascia and corner trims; the deck 720 × 290 cm; `homeOf(spec, { lived: true })`
+  furnishes the deck and the terrace from the kit (Live's client home); its glazing tinted darker by day; the solar
+  array two flush rows of large dark panels beside the skylight.
+- **Planting and cars (2026-11-30):** kit.py `blades()` (two ornamental grasses, two spiky plants), two groundcovers
+  (`shrub(squash=)`), `car()` rebuilt as a body lofted through stations with let-in glass (`car` a saloon, `car_b` an
+  estate in a second paint); `--plants out.png` previews them. Live's `lotOf(spec, S)` plants the client's lot for the
+  home on it: a mulch bed (an extruded outline hugging the front right of the deck and the right end), mixed species
+  spaced so the mulch shows, tufts by the left end, filled stepping stones from the deck's steps, stools and a low table;
+  a few plants by each neighbour's front; four cars. Lawn and road prints no longer use the slope polygon offset (seen
+  at 30° it drew them over anything under ~11 cm: the bed showed green, stones as outlines).
+- **Still short of the reference:** the far houses as line drawings, richer neighbour houses, Move's roads and bridge,
+  Build's floor.

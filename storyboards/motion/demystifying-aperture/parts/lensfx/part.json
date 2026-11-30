@@ -19,7 +19,14 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1 how much brightness follows the stops (1 where the camera's other settings are locked)"
-  }
+  },
+  "zebra": {"kind":"progress","default":0,"about":"0 → 1 clipped highlights striped, as a camera's zebra warning"},
+  "plane": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the slice of the scene in focus tinted amber, its near and far edges drawn"
+  },
+  "dusk": {"kind":"progress","default":0,"about":"0 → 1 the golden hour fallen to a blue hour, the lamps left warm"}
  },
  "code": {"file":"parts/lensfx/lensfx.js"},
  "made": {"by":"hand","at":1795653738512}

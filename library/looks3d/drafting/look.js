@@ -33,7 +33,7 @@ const P = {
 const TUNE = {
   exposure: 1.0, key: 1.7, keyColor: '#fffaf2', keyYaw: -34, keyPitch: 60, fill: .36, fillColor: '#f4f4fb', fillYaw: 95, fillPitch: 24,
   hemi: 1.0, sky: '#f8f7f3', ground: '#d6cfc0', env: .3,
-  shadow: .13, shadowSoft: 14, ao: .38, aoRadius: 9,
+  shadow: .3, shadowSoft: 12, ao: .42, aoRadius: 9,
   ink: 1, inkW: 1.05, inkN: .24, inkD: 4.5, lineW: 1.0,
   gridCell: 100, grid: 0, vignette: 0,
 };
@@ -375,7 +375,8 @@ function setup(scene, renderer) {
   const fl = __S.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), __paper());
   fl.scale.set(200000, 1, 200000); fl.position.y = -.2; fl.userData.noInk = true; fl.userData.flat = true; fl.userData.aoKeep = true; fl.name = 'paper'; fl.renderOrder = -10; scene.add(fl);
   const sc = __S.catcher = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ color: P.shadow, opacity: TUNE.shadow, depthWrite: false }));
-  sc.scale.set(60000, 1, 60000); sc.position.y = -.05; sc.receiveShadow = true; sc.userData.noInk = true; sc.userData.flat = true; sc.name = 'shadow-catcher'; sc.renderOrder = -9; scene.add(sc);
+  // (over the ground's prints, lawns and gravel and pads, and drawn after them: a shadow falls on those too)
+  sc.scale.set(60000, 1, 60000); sc.position.y = 1.0; sc.receiveShadow = true; sc.userData.noInk = true; sc.userData.flat = true; sc.name = 'shadow-catcher'; sc.renderOrder = 2.6; scene.add(sc);
 }
 const __v = new THREE.Vector3(), __d = new THREE.Vector3();
 function __fit(camera) {

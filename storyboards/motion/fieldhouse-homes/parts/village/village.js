@@ -24,15 +24,17 @@ function faceAt(p, u, v, out = []) { out[0] = p[0] + RIGHT.x * u + UPV.x * v; ou
 function tex(kind) {
   if (FH.tex[kind]) return FH.tex[kind];
   const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N; const c = cv.getContext('2d'), r = rng(kind.length * 97 + 3);
-  const base = { birch: '#e8d8bc', plank: '#dcc4a0', membrane: '#cdcdc9', concrete: '#cdcac3', plaster: '#f2eee6', floor: '#e6d2b0', film: '#f4f3ef', slab: '#dad6cd', ply: '#e9dcc3' }[kind] ?? '#e8e2d6';
+  const base = { birch: '#b3875b', plank: '#ab8259', membrane: '#5a5754', concrete: '#cdcac3', plaster: '#f2eee6', floor: '#e6d2b0', film: '#f4f3ef', slab: '#dad6cd', ply: '#e9dcc3' }[kind] ?? '#e8e2d6';
   c.fillStyle = base; c.fillRect(0, 0, N, N);
   const grain = (a, n, len) => { for (let i = 0; i < n; i++) { c.strokeStyle = `rgba(120,85,45,${a * (.4 + r() * .6)})`; c.lineWidth = .6 + r() * 1.2; const x = r() * N, y = r() * N; c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + len * .3, y + (r() - .5) * 6, x + len * .7, y + (r() - .5) * 6, x + len, y + (r() - .5) * 4); c.stroke(); } };
   const speck = (n, dark, light) => { for (let i = 0; i < n; i++) { c.fillStyle = r() < .5 ? dark : light; const q = .8 + r() * 1.6; c.fillRect(r() * N, r() * N, q, q); } };
   if (kind === 'birch' || kind === 'floor' || kind === 'plank' || kind === 'ply') { c.save(); if (kind === 'birch') { c.translate(N, 0); c.rotate(Math.PI / 2); } grain(kind === 'ply' ? .1 : .16, 180, 160); c.restore(); }
-  if (kind === 'birch') { c.fillStyle = 'rgba(90,62,35,.5)'; c.fillRect(0, 0, 3, N); }
+  // (vertical timber boards, eight to the tile: each its own tone, a dark joint between, as the reference's cladding)
+  if (kind === 'birch') { for (let b = 0; b < 8; b++) { const x0 = b * N / 8; c.fillStyle = r() < .5 ? `rgba(70,36,12,${.03 + r() * .13})` : `rgba(255,226,180,${.03 + r() * .12})`; c.fillRect(x0, 0, N / 8, N); c.fillStyle = 'rgba(58,32,14,.62)'; c.fillRect(x0, 0, 2.6, N); c.fillStyle = 'rgba(255,235,200,.16)'; c.fillRect(x0 + 2.6, 0, 1.4, N); } }
   if (kind === 'floor') { c.fillStyle = 'rgba(90,62,35,.32)'; for (let i = 0; i < 4; i++) c.fillRect(0, i * N / 4, N, 2); for (let i = 0; i < 4; i++) c.fillRect(((i * 0.37) % 1) * N, i * N / 4, 2, N / 4); }
-  if (kind === 'plank') { c.fillStyle = 'rgba(80,55,30,.4)'; c.fillRect(0, 0, N, 3); }
-  if (kind === 'membrane' || kind === 'concrete' || kind === 'slab') speck(kind === 'slab' ? 5000 : 9000, 'rgba(90,85,78,.2)', 'rgba(255,255,255,.25)');
+  if (kind === 'plank') { c.fillStyle = 'rgba(60,36,16,.55)'; c.fillRect(0, 0, N, 4); c.fillStyle = `rgba(70,36,12,${.05 + r() * .1})`; c.fillRect(0, 0, N, N); }
+  if (kind === 'membrane') speck(7000, 'rgba(20,18,16,.25)', 'rgba(255,255,255,.07)');
+  if (kind === 'concrete' || kind === 'slab') speck(kind === 'slab' ? 5000 : 9000, 'rgba(90,85,78,.2)', 'rgba(255,255,255,.25)');
   if (kind === 'slab') { c.strokeStyle = 'rgba(90,85,78,.18)'; c.lineWidth = 1.5; c.strokeRect(0, 0, N, N); }
   if (kind === 'plaster') speck(2500, 'rgba(120,110,95,.08)', 'rgba(255,255,255,.2)');
   if (kind === 'film') { for (let i = 0; i < 40; i++) { c.strokeStyle = `rgba(150,150,150,${.05 + r() * .08})`; c.lineWidth = 1 + r() * 3; c.beginPath(); const y = r() * N; c.moveTo(0, y); c.bezierCurveTo(N * .3, y + (r() - .5) * 60, N * .6, y + (r() - .5) * 60, N, y + (r() - .5) * 30); c.stroke(); } }
@@ -75,7 +77,7 @@ const FONT = '"Lesson Inter", Inter, -apple-system, "Helvetica Neue", Arial, san
  */
 function lettering(lines, o) {
   o = o || {}; const pad = 8, cv = document.createElement('canvas'), c = cv.getContext('2d'), S = 2;
-  const font = (l) => `${l.weight ?? 400} ${l.px * S}px ${FONT}`;
+  const font = (l) => `${l.weight ?? 400} ${l.px * S}px ${l.serif ? '"Lesson Serif", "Source Serif 4", Georgia, serif' : FONT}`;
   let W = 0, Hh = pad * 2 * S;
   for (const l of lines) { c.font = font(l); const t = l.caps ? l.text.toUpperCase() : l.text; l._w = c.measureText(t).width + (l.track ?? 0) * l.px * S * Math.max(0, t.length - 1); W = Math.max(W, l._w); Hh += l.px * S * (l.lh ?? 1.25); }
   cv.width = Math.ceil(W + pad * 2 * S); cv.height = Math.ceil(Hh);
@@ -132,7 +134,7 @@ function mergeStatic(root) {
 }
 
 // ---- claddings: the four a client chooses from (the signature mix keeps each module's own)
-const CLAD = { birch: P.birch, sage: P.sage, charcoal: P.charcoal, concrete: P.concrete };
+const CLAD = { birch: P.birch, sage: '#82906e', charcoal: '#4a4845', concrete: P.concrete };
 const CLADS = ['mix', 'birch', 'sage', 'charcoal'];
 function cladMat(clad) {
   if (clad === 'birch') return FH.birchMat ??= texMat('birch', true);
@@ -140,26 +142,30 @@ function cladMat(clad) {
 }
 
 // a wall len long and h high along x, its outside facing +z: solid, glass (a glazed front with mullions), window (two
-// windows), door (a glazed door and a window), frame (posts only: the room seen into), clad in its module's material;
+// windows), door (a glazed door and a window), bays (a sliding glazed door, a window and a second door between panels,
+// the panels between them inset in the other material: charcoal in a timber wall, timber in a charcoal or sage one),
+// frame (posts only: the room seen into), clad in its module's material;
 // charcoal walls carry standing seams, sage walls board-and-batten; o.lit: the glass is a warm-lit pane (evening)
 function wall(len, h, kind, clad, o) {
   o = o || {}; const g = new THREE.Group(), own = cladMat(clad);
   if (kind === 'frame') { const n = Math.max(1, Math.round(len / 270)); for (let i = 0; i <= n; i++) { const ps = pbox(7, h, 9, P.birchDeep); ps.position.set(-len / 2 + 3.5 + i * (len - 7) / n, 0, 0); g.add(ps); } const tb = pbox(len, 9, 9, P.birchDeep); tb.position.y = h - 9; g.add(tb); return g; }
+  const inset = kind === 'bays' ? cladMat(clad === 'birch' ? 'charcoal' : 'birch') : null, insets = [];
   const open = kind === 'glass' ? [[-len / 2 + 30, len / 2 - 30, 20, h - 30]]
+    : kind === 'bays' ? (len > 900 ? [[-len * .43, -len * .19, 0, h - 36], [-len * .07, len * .1, 72, h - 46], [len * .2, len * .42, 0, h - 36]] : [[-len * .3, len * .06, 0, h - 36]])
     : kind === 'door' ? [[-len * .3, len * .02, 0, h - 40], [len * .14, len * .36, 90, h - 50]]
     : kind === 'window' ? (len > 600 ? [[-len * .32, -len * .08, 80, h - 50], [len * .12, len * .36, 80, h - 50]] : [[-len * .22, len * .22, 90, h - 50]]) : [];
   let u = -len / 2;
-  const piece = (u0, u1, y0, y1) => {
+  const piece = (u0, u1, y0, y1, mt = own) => {
     if (u1 - u0 < 1 || y1 - y0 < 1) return;
-    const b = own.map ? texBox(u1 - u0, y1 - y0, T, own) : pbox(u1 - u0, y1 - y0, T, own); b.position.set((u0 + u1) / 2, y0, 0); g.add(b);
+    const b = mt.map ? texBox(u1 - u0, y1 - y0, T, mt) : pbox(u1 - u0, y1 - y0, T, mt); b.position.set((u0 + u1) / 2, y0, 0); g.add(b);
     if (!o.bare) { const pl = texBox(u1 - u0, y1 - y0, 1, 'plaster'); pl.position.set((u0 + u1) / 2, y0, -T / 2 - .6); pl.castShadow = false; g.add(pl); }
   };
-  for (const [a, b, y0, y1] of open) { piece(u, a, 0, h); piece(a, b, 0, y0); piece(a, b, y1, h); u = b; glazing(g, a, b, y0, y1, kind === 'glass', o); }
+  for (const [i, [a, b, y0, y1]] of open.entries()) { const ins = inset && i > 0; if (ins) insets.push([u, a]); piece(u, a, 0, h, ins ? inset : own); piece(a, b, 0, y0); piece(a, b, y1, h); u = b; glazing(g, a, b, y0, y1, kind === 'glass' || (kind === 'bays' && y0 === 0), o); }
   piece(u, len / 2, 0, h);
-  const rib = clad === 'charcoal' ? [16, 4, 3, P.charcoalDeep] : clad === 'sage' ? [30, 5, 2.5, P.sageDeep] : null;
+  const rib = clad === 'charcoal' ? [16, 4, 3, '#3b3936'] : clad === 'sage' ? [30, 5, 2.5, '#768465'] : null;
   if (rib) {
     const [step, wv, dv, col] = rib, rm = FH['rib_' + col] ??= mat(col);
-    for (let i = 0, n = Math.floor(len / step); i < n; i++) { const x = -len / 2 + step / 2 + i * step; if (open.some(([a, b]) => x > a - 6 && x < b + 6)) continue; const r = pbox(wv, h, dv, rm); r.position.set(x, 0, T / 2 + dv / 2); g.add(r); }
+    for (let i = 0, n = Math.floor(len / step); i < n; i++) { const x = -len / 2 + step / 2 + i * step; if (open.some(([a, b]) => x > a - 6 && x < b + 6) || insets.some(([a, b]) => x > a && x < b)) continue; const r = pbox(wv, h, dv, rm); r.position.set(x, 0, T / 2 + dv / 2); g.add(r); }
   }
   return g;
 }
@@ -169,10 +175,10 @@ function glazing(g, a, b, y0, y1, mullions, o) {
   const pane = new THREE.Mesh(new THREE.BoxGeometry(b - a, y1 - y0, 1).translate(0, (y1 - y0) / 2, 0), o.lit ? (FH.litPane ??= glowMat('#f6c27a', .9)) : (FH.pane ??= mat('#eef2f1', { transparent: true, opacity: .1, depthWrite: false })));
   pane.position.set((a + b) / 2, y0, o.lit ? -6 : -2); pane.userData.noAO = true; pane.userData.noInk = true; pane.castShadow = false; if (!o.lit) pane.userData.pane = true; g.add(pane);
   const fm = FH.frameMat ??= mat(P.charcoal), fr = (x, y, w, h, d, z) => { const m = pbox(w, h, d ?? 5, fm); m.position.set(x, y, z ?? -2); g.add(m); };
-  fr((a + b) / 2, y1 - 3.5, b - a, 3.5); fr(a + 1.75, y0, 3.5, y1 - y0); fr(b - 1.75, y0, 3.5, y1 - y0);
+  fr((a + b) / 2, y1 - 6, b - a, 6, 7); fr(a + 3, y0, 6, y1 - y0, 7); fr(b - 3, y0, 6, y1 - y0, 7);
   if (y0 > 5) { fr((a + b) / 2, y0, b - a, 3.5); fr((a + b) / 2, y0 - 2.5, b - a + 8, 2.5, T + 7, 3.5); }
   else fr((a + b) / 2, 0, b - a, 2.5, T + 2, 0);
-  if (mullions) { const n = Math.max(1, Math.round((b - a) / 280)); for (let i = 1; i < n; i++) fr(a + (b - a) * i / n, y0, 3, y1 - y0); }
+  if (mullions) { const n = Math.max(b - a > 200 ? 2 : 1, Math.round((b - a) / 280)); for (let i = 1; i < n; i++) fr(a + (b - a) * i / n, y0, 3, y1 - y0); }
   if (!o.bare) for (const x of [a, b]) { const rv = texBox(1, y1 - y0, T, 'plaster'); rv.position.set(x, y0, 0); g.add(rv); }
 }
 
@@ -186,9 +192,11 @@ function moduleOf(spec, o) {
   o = o || {}; const g = new THREE.Group(), [L, H, W] = spec.size, clad = spec.clad ?? 'birch';
   g.name = spec.id ?? 'module'; g.userData.spec = spec;
   const body = new THREE.Group(); body.name = 'body';
-  const floor = pbox(L, 24, W, FH.floorEdge ??= mat(P.birchDeep)); body.add(floor);
+  const fascia = FH.fasciaMat ??= mat('#4a4845');
+  FH.floorEdge ??= mat(P.birchDeep);   // (the timber edge other pieces still use: beams, joists)
+  const floor = pbox(L + 3, 24, W + 3, fascia); body.add(floor);
   if (!o.bare) { const top = texBox(L - 2 * T, 2, W - 2 * T, 'floor'); top.position.y = 24; body.add(top); }
-  for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const post = pbox(T, H - 24, T, FH.floorEdge); post.position.set(x * (L - T) / 2, 24, z * (W - T) / 2); body.add(post); }
+  for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const post = pbox(T + 2, H - 24, T + 2, fascia); post.position.set(x * (L - T) / 2, 24, z * (W - T) / 2); body.add(post); }
   const sides = { front: [0, W / 2 - T / 2, 0, L], back: [0, -W / 2 + T / 2, Math.PI, L], left: [-L / 2 + T / 2, 0, -Math.PI / 2, W], right: [L / 2 - T / 2, 0, Math.PI / 2, W] };
   for (const [side, [x, z, ry, len]] of Object.entries(sides)) {
     const kind = spec[side]; if (!kind || kind === 'none' || kind === 'layers') continue;
@@ -213,6 +221,7 @@ function moduleOf(spec, o) {
       roof.userData.terrace = true;
     }
     mergeStatic(roof);
+    if (spec.terrace && o.lived) withKit(() => { const tz = W / 2 - 100; for (const [name, x, z, turn, sc] of [['lounge', -L * .3, tz - 20, .5, .85], ['lounge', -L * .16, tz + 10, -.5, .85], ['side_table', -L * .23, tz + 40, 0, .7], ['plant_small', L * .4, tz, 0, .8]]) { const k = kitPiece(name, sc); if (!k) continue; k.position.set(x, 26, z); k.rotation.y = turn; roof.add(k); } });
   }
   g.add(roof); g.userData.roof = roof;
   // the room: what is built in here; the furniture placed when the kit's file lands (and shown only close up)
@@ -240,11 +249,14 @@ function moduleOf(spec, o) {
  * boards along the eaves and a ridge cap, ply gable ends under the slopes, its ridge along x. */
 function gable(L, W, clad) {
   const g = new THREE.Group(), rise = W * .42, eave = 22, th = 18, len = L + 2 * eave;
-  const mt = clad === 'birch' ? (FH.gableBirch ??= mat('#d9c9ad')) : clad === 'charcoal' ? (FH.gableCh ??= mat(P.charcoalDeep)) : clad === 'concrete' ? (FH.gableCo ??= mat(P.concreteDeep)) : (FH.gableSage ??= mat(P.sageDeep));
+  // (a standing-seam roof: charcoal over timber and charcoal homes, sage green over sage ones)
+  const mt = clad === 'sage' ? (FH.gableSage3 ??= mat('#8c957a')) : clad === 'concrete' ? (FH.gableCo ??= mat(P.concreteDeep)) : (FH.gableCh2 ??= mat('#4b4946')), seamM = clad === 'sage' ? (FH.seamSage2 ??= mat('#6f7a5e')) : clad === 'concrete' ? (FH.seamCo ??= mat('#a5a199')) : (FH.seamCh ??= mat('#3a3836'));
   const half = W / 2 + eave, slope = Math.hypot(half, rise), ang = Math.atan2(rise, half);
   for (const sz of [-1, 1]) {
     const p = new THREE.Mesh(new THREE.BoxGeometry(len, th, slope), mt); p.castShadow = p.receiveShadow = true;
     p.rotation.x = sz * ang; p.position.set(0, rise / 2 + th / 2, sz * half / 2); g.add(p);
+    // its seams, every 45 cm up the slope
+    for (let x = -len / 2 + 22; x < len / 2 - 10; x += 45) { const sm = new THREE.Mesh(shared(`seam${Math.round(slope)}`, () => new THREE.BoxGeometry(6, 6, slope - 6)), seamM); sm.castShadow = false; sm.receiveShadow = true; sm.rotation.x = sz * ang; sm.position.set(x, rise / 2 + th / 2 + Math.cos(ang) * (th / 2 + 2), sz * half / 2 - sz * Math.sin(ang) * (th / 2 + 2)); g.add(sm); }
     const fascia = pbox(len + 4, 16, 5, FH.rimMat ??= mat(P.charcoal)); fascia.position.set(0, -4, sz * (half + 1)); g.add(fascia);
   }
   const ridge = pbox(len + 6, 12, 22, FH.rimMat); ridge.position.y = rise + th - 4; g.add(ridge);
@@ -258,27 +270,27 @@ function gable(L, W, clad) {
 // Cabin is two modules, the Standard three, the Family four (one up), the Compound five (two up, one cantilevered).
 const PRESETS = {
   cabin: { label: 'Cabin', modules: [
-    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'window', left: 'door', right: 'window', room: 'living', skylight: true },
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'bays', back: 'window', left: 'door', right: 'window', room: 'living', skylight: true },
     { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' }],
-    porch: { at: [-330, 520], size: [480, 180] } },
+    porch: { at: [-230, 572], size: [720, 290] } },
   standard: { label: 'Standard', modules: [
-    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living', skylight: true },
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'bays', back: 'none', left: 'door', right: 'window', room: 'living', skylight: true },
     { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
     { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'bedroom' }],
-    porch: { at: [-330, 520], size: [480, 180] } },
+    porch: { at: [-230, 572], size: [720, 290] } },
   family: { label: 'Family', modules: [
-    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living', terrace: true },
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'bays', back: 'none', left: 'door', right: 'window', room: 'living', terrace: true },
     { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
-    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
-    { id: 'd', at: [170, H0 + B, 0], size: [1080, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true }],
-    porch: { at: [-330, 520], size: [480, 180] } },
+    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'birch', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
+    { id: 'd', at: [170, H0 + B, 0], size: [1080, H0, 420], clad: 'charcoal', front: 'bays', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true }],
+    porch: { at: [-230, 572], size: [720, 290] } },
   compound: { label: 'Compound', modules: [
-    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living' },
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'bays', back: 'none', left: 'door', right: 'window', room: 'living' },
     { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
-    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
-    { id: 'd', at: [360, H0 + B, 210], size: [1200, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'glass', room: 'bedroom', skylight: true },
-    { id: 'e', at: [-300, H0 + B, -210], size: [600, H0, 420], clad: 'birch', front: 'window', back: 'window', left: 'window', right: 'solid', room: 'bedroom' }],
-    porch: { at: [-330, 520], size: [480, 180] } },
+    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'birch', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
+    { id: 'd', at: [360, H0 + B, 210], size: [1200, H0, 420], clad: 'charcoal', front: 'bays', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true },
+    { id: 'e', at: [-300, H0 + B, -210], size: [600, H0, 420], clad: 'sage', front: 'window', back: 'window', left: 'window', right: 'solid', room: 'bedroom' }],
+    porch: { at: [-230, 572], size: [720, 290] } },
 };
 // a module's room by name, as the drawings letter it; a module's size in feet and inches
 const ROOM_NAMES = { living: 'Living', kitchen: 'Kitchen', bath: 'Bath core', bedroom: 'Bedroom', study: 'Study', porch: 'Porch' };
@@ -309,6 +321,7 @@ function homeOf(spec, o) {
     for (let s = 0; s < 3; s++) { const st = texBox(170, 6, 32, 'plank'); st.position.set(-plw / 2 + 120, 12 + s * 15, pld / 2 + 70 - s * 30); porch.add(st); const rs = pbox(170, 12 + s * 15, 4, P.charcoalDeep); rs.position.set(-plw / 2 + 120, 0, pld / 2 + 56 - s * 30); porch.add(rs); }
     const bench = texBox(150, 5, 40, 'plank'); bench.position.set(plw / 2 - 110, 92, -pld / 2 + 40); porch.add(bench); for (const dx of [-60, 60]) { const lg = pbox(5, 40, 34, P.charcoal); lg.position.set(plw / 2 - 110 + dx, 54, -pld / 2 + 40); porch.add(lg); }
     mergeStatic(porch); porch.position.set(px, 0, pz); root.add(porch);
+    if (o.lived) withKit(() => { for (const [name, x, z, turn, sc] of [['lounge', -plw * .1, 20, 2.7, .9], ['lounge', plw * .12, 40, -2.5, .9], ['side_table', plw * .01, 70, 0, .75], ['planter', plw * .4, pld * .3, 0, .8], ['plant_tall', -plw * .42, -pld * .28, 0, .7]]) { const k = kitPiece(name, sc); if (!k) continue; k.position.set(x, 54, z); k.rotation.y = turn; porch.add(k); } });
   }
   return { root, mods, plinths, porch };
 }
@@ -328,7 +341,7 @@ const FURNISH = {
   bedroom_s: [['rug_bed', -60, 10], ['bed', -60, -85], ['side_table', -190, -160, 0, 0, .8], ['side_table', 70, -160, 0, 0, .8], ['vase', -190, -160, 0, 44, .6], ['wardrobe', 200, -160], ['plant_tall', 230, 120, 0, 0, .9]],
   porch: [['lounge', -120, 0, 2.6], ['side_table', 0, 30, 0, 0, .8], ['planter', 160, -100], ['plant_tall', -230, -110, 0, 0, .8]],
 };
-const KIT_COL = { cab: '#f7f5f0', chassis: '#8f8b84', tank: '#dedbd4', tyre: '#6b6761', rim: '#e9e6df', trailer: '#b9b5ad', deck: '#e0ceaf', tint: '#a9b4b5', board: '#f1ece1', beacon: '#d9a658', linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8', mast: '#efece6', jib: '#efece6', cable: '#5d5a56' };
+const KIT_COL = { foliage_l: '#84975c', foliage_m: '#687d47', foliage_d: '#4b6238', conifer: '#5d7550', conifer_d: '#465d3d', trunk: '#75604a', carpaint: '#bdbbb5', carpaint2: '#8f9499', grass: '#a6a86c', blade: '#7c8e6e', stone: '#d2ccbf', cab: '#f7f5f0', chassis: '#8f8b84', tank: '#dedbd4', tyre: '#6b6761', rim: '#e9e6df', trailer: '#b9b5ad', deck: '#e0ceaf', tint: '#a9b4b5', board: '#f1ece1', beacon: '#d9a658', linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8', mast: '#efece6', jib: '#efece6', cable: '#5d5a56' };
 function kitMat(name) {
   const n = String(name || '').replace(/\.\d+$/, '');
   if (n === 'glass') return FH.kitGlass ??= mat('#d4dcdc', { transparent: true, opacity: .3, depthWrite: false });
@@ -359,6 +372,15 @@ function furnish(room) {
   const r = room.userData.room, list = (room.userData.short && FURNISH[r + '_s']) || FURNISH[r] || [];
   for (const [name, x, z, turn, yy, sc] of [...list, ...(room.userData.stair && room.userData.short ? [['stair', 40, 140]] : [])]) { const o = kitPiece(name, sc); if (!o) continue; o.position.set(x, 26 + (yy ?? 0), z); o.rotation.y = turn ?? 0; room.add(o); }
 }
+/**
+ * Planted things from the kit, placed when its file lands: list of [piece, x, z, scale, turn, y]. Each is kept in
+ * S.plants (with a phase) so a part may sway them a little on its clock; o.sway false leaves a kind still (shrubs, cars).
+ */
+function plantAt(g, list, S) {
+  withKit(() => { for (const [name, x, z, sc, turn, y] of list) { const o = kitPiece(name, sc ?? 1); if (!o) continue; o.position.set(x, y ?? 0, z); o.rotation.y = turn ?? 0; if (/^(tree|conifer)/.test(name)) { const hold = lod(new THREE.Group(), 1e9, 1300); hold.add(o); g.add(hold); if (S) (S.plants ??= []).push({ o, ph: x * .013 + z * .007 }); } else g.add(o); } });   // (trees stay out of the close-ups: a crown would fill a detail's frame)
+}
+/** The plants' sway at time t (s): a slow lean of a degree, each at its own phase. */
+function sway(S, t) { for (const pl of S.plants ?? []) { pl.o.rotation.z = .011 * Math.sin(t * .9 + pl.ph); pl.o.rotation.x = .008 * Math.sin(t * .7 + pl.ph * 1.7); } }
 /** A piece drawn pale (a crane, a machine beside the house): its own tones lifted toward the paper. */
 const GHOST = { glass: '#e3e8e7', rubber: '#8d8982', charcoal: '#bdb8ae', steel: '#f1eee7', concrete: '#e9e5dc', terra: P.terra, oak: '#e6d9c2', lamp: '#f6f1e6', white: '#f8f6f1', mast: '#ddd8cd', jib: '#ddd8cd', cable: '#8d8982' };
 function ghost(o, cast) { o.traverse(m => { if (m.isMesh) { m.material = mat(GHOST[m.userData.kitName] ?? '#f4f1ea', { rough: 1 }); m.castShadow = !!cast; } }); return o; }
@@ -379,16 +401,20 @@ function groundOf(o) {
 /** A lawn: a soft rounded patch of pale green, flecked, lying on the paper (refs/1-neighbourhood, sheet-a's Live). */
 function lawn(w, d, seed) {
   const r = rng(seed * 13 + 1);
-  return decal(w + 260, d + 260, (c, W, D) => {
+  // (no slope offset on the print: seen at 30° it would draw the lawn over anything under ~11 cm on it, a bed, a stone)
+  const lw = decal(w + 260, d + 260, (c, W, D) => {
     const cx = W / 2, cy = D / 2, n = 28, pts = [];
     for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, k = .86 + r() * .14; pts.push([cx + Math.cos(a) * W / 2 * k, cy + Math.sin(a) * D / 2 * k]); }
     c.beginPath(); pts.forEach(([x, y], i) => { const [px, py] = pts[(i + n - 1) % n]; i ? c.quadraticCurveTo(px, py, (x + px) / 2, (y + py) / 2) : c.moveTo(x, y); }); c.closePath();
-    c.fillStyle = 'rgba(196, 206, 176, .55)'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = 'rgba(122, 134, 104, .45)'; c.stroke();
-    c.fillStyle = 'rgba(120, 136, 100, .22)'; for (let i = 0; i < W * D / 900; i++) { const x = r() * W, y = r() * D; c.fillRect(x, y, 2, 2); }
+    c.fillStyle = 'rgba(170, 182, 132, .86)'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = 'rgba(104, 122, 78, .5)'; c.stroke();
+    c.fillStyle = 'rgba(96, 120, 70, .26)'; for (let i = 0; i < W * D / 900; i++) { const x = r() * W, y = r() * D; c.fillRect(x, y, 2, 2); }
   }, { ppu: .9, y: .3, order: 1, lit: false });
+  lw.material.polygonOffset = false; return lw;
 }
 /** Paper-white ink trees and white figures at [x, z, h, kind, seed] / [x, z, turn, pose]. */
-function treesAt(g, list) { for (const [x, z, h, kind, seed] of list) { const t = inkTree({ h, kind, seed }); t.position.set(x, 0, z); g.add(t); } }
+// (modelled trees from the Blender kit since the opening's reference: round and bare kinds a broadleaf, pines a conifer,
+// each by its seed; hAt: the ground's height under one, on a slope)
+function treesAt(g, list, S, hAt) { plantAt(g, list.map(([x, z, h, kind, seed]) => { const sd = Math.abs(Math.round(seed ?? x + z)), pine = kind === 'pine'; return [pine ? ['conifer_a', 'conifer_b'][sd % 2] : ['tree_a', 'tree_b', 'tree_c'][sd % 3], x, z, h / (pine ? 760 : 700) * (kind === 'bare' ? .85 : 1), sd * 1.7, hAt ? hAt(x, z) : 0]; }), S ?? (g.userData.plantS ??= {})); }
 function peopleAt(g, list) { for (const [x, z, turn, pose, y] of list) { const f = figure({ turn, pose, h: 175 }); f.position.set(x, y ?? 0, z); g.add(lod(f, 1e9, 1500)); } }
 /** An underdamped spring's answer to a step, 0 → 1 with its overshoot (z damping, w rad/s). */
 const stepR = (t, z, w) => t <= 0 ? 0 : 1 - Math.exp(-z * t) * (Math.cos(w * t) + z / w * Math.sin(w * t));
@@ -418,7 +444,7 @@ const YOURS = [-100, 0, 250];
 // the neighbours: [x, z, turn, preset, cladding, roof], round the client's home and inside the drawing's frame
 // (each a configuration a visitor can load: the lesson's pins name them)
 const HOUSES = [
-  [-2350, -450, 0, 2, 1, 0], [-650, -2050, Math.PI / 2, 1, 2, 1], [1450, -1350, 0, 3, 3, 0],
+  [-2350, -450, 0, 2, 1, 0], [-650, -2050, Math.PI / 2, 1, 2, 1], [1450, -1350, 0, 3, 0, 0],
   [1900, 1000, -Math.PI / 2, 0, 2, 1], [-2050, 1650, Math.PI, 0, 3, 1], [450, 2450, Math.PI / 2, 1, 0, 0],
 ];
 
@@ -426,18 +452,26 @@ function build(p) {
   const root = new THREE.Group(), g = new THREE.Group(), A = {}, S = { key: '', halos: [], pools: [], walkers: [] };
   root.userData.anchors = A; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g; stageOf(g, O[0], O[1]);
   const pads = [[YOURS[0], YOURS[2], 1900, 1600, 5], ...HOUSES.map(([x, z, t], i) => { const w = Math.abs(Math.sin(t)) > .5 ? [1500, 1800] : [1800, 1500]; return [x, z, w[0], w[1], i + 11]; })];
+  // ---- the gravel road: a stippled band round the client's lot and out to the drawing's edges, under the lawns
+  { const road = decal(8400, 8400, (c, W, D) => {
+      const k = W / 8400, P2 = (x, z) => [(x + 4200) * k, (z + 4200) * k], rr = rng(5);
+      const draw = () => { c.beginPath(); c.ellipse(...P2(YOURS[0] + 80, YOURS[2] + 60), 1560 * k, 1330 * k, 0, 0, Math.PI * 2); c.stroke(); for (const pts of [[[1500, 300], [2500, 250], [4200, -300]], [[-600, 1500], [-900, 2700], [-700, 4200]], [[-1500, -300], [-2700, 350], [-4200, 900]], [[300, -1200], [200, -2600], [-300, -4200]]]) { c.beginPath(); c.moveTo(...P2(...pts[0])); c.quadraticCurveTo(...P2(...pts[1]), ...P2(...pts[2])); c.stroke(); } };
+      c.lineCap = 'round'; c.strokeStyle = 'rgba(138, 128, 110, .5)'; c.lineWidth = 470 * k; draw();
+      c.strokeStyle = '#e9e3d6'; c.lineWidth = 452 * k; draw();
+      c.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 170000; i++) { c.fillStyle = rr() < .62 ? 'rgba(96,86,70,.5)' : 'rgba(255,255,255,.75)'; const q = 4 + rr() * 5; c.fillRect(rr() * W, rr() * D, q, q); }
+    }, { ppu: .42, y: .2, order: 0, lit: false }); road.material.userData.nightK = .82; road.material.polygonOffset = false; g.add(road); }
   g.add(groundOf({ pads, lawn: true, hills: [[-2200, -3200, 2200, 4], [2600, 3000, 2000, 4], [-200, 3900, 1400, 2.5]], step: .24 }));
   // ---- the client's home set apart: its lot tinted warm over its lawn (the accent's soft tone), inside its ring
   { const r = rng(77), mine = decal(2300, 1900, (c, W, D) => {
       const cx = W / 2, cy = D / 2, n = 28, pts = [];
       for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, k = .9 + r() * .1; pts.push([cx + Math.cos(a) * W / 2 * k, cy + Math.sin(a) * D / 2 * k]); }
       c.beginPath(); pts.forEach(([x, y], i) => { const [px, py] = pts[(i + n - 1) % n]; i ? c.quadraticCurveTo(px, py, (x + px) / 2, (y + py) / 2) : c.moveTo(x, y); }); c.closePath();
-      c.fillStyle = 'rgba(214, 160, 142, .34)'; c.fill(); c.lineWidth = 2.4; c.strokeStyle = 'rgba(155, 74, 51, .35)'; c.stroke();
+      c.fillStyle = 'rgba(176, 190, 134, .0)'; c.fill();
     }, { ppu: .9, y: .5, order: 2, lit: false });
     mine.position.x += YOURS[0]; mine.position.z += YOURS[2]; g.add(mine); }
   // ---- the neighbours: their homes far from the camera's close look (no rooms), their glass shared so evening lights it
-  S.glass = new THREE.MeshStandardMaterial({ color: '#eef2f1', transparent: true, opacity: .12, depthWrite: false, emissive: '#f6c27a', emissiveIntensity: 0, roughness: .4 });
-  S.mine = new THREE.MeshStandardMaterial({ color: '#eef2f1', transparent: true, opacity: .12, depthWrite: false, emissive: '#ffb04a', emissiveIntensity: 0, roughness: .4 });
+  S.glass = new THREE.MeshStandardMaterial({ color: '#6f675b', transparent: true, opacity: .72, depthWrite: false, emissive: '#f6c27a', emissiveIntensity: 0, roughness: .4 });
+  S.mine = new THREE.MeshStandardMaterial({ color: '#5d574d', transparent: true, opacity: .7, depthWrite: false, emissive: '#ffb04a', emissiveIntensity: 0, roughness: .4 });
   S.myLamp = glow('#ffb860', 300, 0); g.add(S.myLamp);   // (by its porch steps: placed with the home)
   S.mySpill = pool('#ffc070', 1300, 0); S.mySpill.scale.set(1900, 1, 1100); S.mySpill.position.set(YOURS[0], .6, YOURS[2] + 640); g.add(S.mySpill);
   S.dimMats = []; S.rings = [];
@@ -456,28 +490,38 @@ function build(p) {
     const lamp = glow('#ffc070', 260, 0); lamp.position.set(x + Math.cos(turn) * 700, 120, z - Math.sin(turn) * 700); g.add(lamp); S.halos.push(lamp);
   });
   // ---- the paths: dashed curves from home to home, people walking them on the clock
+  // (the lanes are the gravel road's own lines: in from the west, round the client's lot and out east; up from the south,
+  // round its west side and out north)
   const lanes = [
-    [[-3200, 1200], [-1700, 700], [-150, 0], [1400, -300], [3200, -100]],
-    [[-800, -3000], [-700, -1000], [-150, 0], [400, 1500], [600, 3200]],
+    [[-4200, 900], [-2700, 350], [-1560, -250], [-900, -820], [-20, -1020], [1100, -640], [1540, 310], [2500, 250], [4200, -300]],
+    [[-700, 4200], [-900, 2700], [-680, 1520], [-1300, 1080], [-1580, 310], [-1100, -640], [-20, -1020], [200, -2600], [-300, -4200]],
   ];
   S.lanes = lanes.map(pts => new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 2, z)), false, 'centripetal', .5));
   for (const c of S.lanes) { const seg = []; for (let i = 0; i < 120; i++) seg.push(c.getPointAt(i / 120).toArray(), c.getPointAt((i + 1) / 120).toArray()); g.add(dotted(seg, { col: P.line, w: 1.1, dash: 26, gap: 22, opacity: .55 })); const e = c.getPointAt(.97), d = c.getTangentAt(.97); g.add(arrowHead([e.x, 3, e.z], [d.x, d.z], P.line, .9)); }
-  for (const [lane, u0, speed] of [[0, .1, .012], [0, .55, -.009], [1, .3, .011], [1, .8, -.013]]) { const f = figure({ h: 175, pose: 'walk' }); g.add(f); S.walkers.push({ f, lane, u0, speed }); }
+  // (two walkers, each back and forth on a stretch of road east and north of the client's lot: none through the opening's title)
+  for (const [lane, a, b, speed, ph] of [[0, .86, .97, .03, 0], [1, .83, .96, .03, .5]]) { const f = figure({ h: 175, pose: 'walk' }); g.add(f); S.walkers.push({ f, lane, a, b, speed, ph }); }
   // path lights: a low bollard every 7 m along each lane, its glow and its pool at evening
   S.paths = [];
-  for (const c of S.lanes) for (let u = .06; u < .96; u += .085) { const q = c.getPointAt(u), d = c.getTangentAt(u), x = q.x - d.z * 140, z = q.z + d.x * 140; const post = pbox(10, 70, 10, FH.bollard ??= mat('#5d5a56')); post.position.set(x, 0, z); g.add(post); const gl = glow('#ffc070', 180, 0); gl.position.set(x, 72, z); g.add(gl); const pl = pool('#ffc070', 360, 0); pl.position.set(x, .6, z); g.add(pl); S.paths.push(gl, pl); }
+  for (const c of S.lanes) for (let u = .06; u < .96; u += .085) { const q = c.getPointAt(u), d = c.getTangentAt(u), x = q.x - d.z * 265, z = q.z + d.x * 265; const post = pbox(10, 70, 10, FH.bollard ??= mat('#5d5a56')); post.position.set(x, 0, z); g.add(post); const gl = glow('#ffc070', 180, 0); gl.position.set(x, 72, z); g.add(gl); const pl = pool('#ffc070', 360, 0); pl.position.set(x, .6, z); g.add(pl); S.paths.push(gl, pl); }
   // cloud shadows: soft dark blots drifting across the drawing by day, one passing every 12 s
   S.clouds = []; for (let i = 0; i < 3; i++) { const cl = pool('#4e4636', 1, .09); cl.scale.set(3200 + i * 500, 1, 2100 + i * 300); cl.renderOrder = 3; g.add(cl); S.clouds.push(cl); }
-  peopleAt(g, [[YOURS[0] - 650, YOURS[2] + 700, .7], [YOURS[0] - 500, YOURS[2] + 760, 3.6]]);
   // ---- trees: matte canopies round the homes (the neighbourhood's own), ink trees at its edge
   const r = rng(41);
   // (none stands before a home's corner or on the drawing's dimension lines)
   // (each placed where, on Live's view, its trunk and canopy cover no home, keep off the client's ring and lot, the
   // dimension lines, the callout, the paths and one another)
-  for (const [x, z, h] of [[-1660, -1090, 700], [-150, -2860, 760], [2390, -1730, 700], [3250, 1700, 640], [1560, 2100, 720], [-140, 2850, 760], [2450, 140, 600], [-1900, -2200, 740]]) {
-    const t = canopyTree({ h: h * (.9 + r() * .2), seed: Math.round(x + z), col: r() < .5 ? P.foliage : '#a6ad8a' }); t.position.set(x, 0, z); g.add(t);
-  }
-  for (const [x, z, h, sd] of [[-2900, -1880, 620, 3], [2900, -1650, 560, 6], [2700, 2500, 600, 8]]) { const t = canopyTree({ h, seed: sd, col: '#b4ad86' }); t.position.set(x, 0, z); g.add(t); }
+  // (modelled broadleaf trees from the Blender kit, three kinds, each turned and scaled its own way; those by the client's
+  // home stand to its left and behind it as the opening frames it, none in front of its glass)
+  { const kinds = ['tree_a', 'tree_b', 'tree_c'], list = [];
+    for (const [x, z, h] of [[-1660, -1090, 700], [-150, -2860, 760], [2390, -1730, 700], [3250, 1700, 640], [1560, 2100, 720], [-140, 2850, 760], [2450, 140, 600], [-1900, -2200, 740], [-2900, -1880, 620], [2900, -1650, 560], [2700, 2500, 600],
+      [-1330, -260, 760], [-1380, 520, 640], [-1050, -900, 700], [1350, 1950, 560]]) list.push([kinds[Math.floor(r() * 3)], x, z, h / 760 * (1.1 + r() * .22), r() * 6.28]);
+    plantAt(g, list, S); }
+  // ---- cars on the gravel (a saloon and an estate from the Blender kit); a few plants by each neighbour's front
+  plantAt(g, [['car', -400, -1150, 1, .2], ['car_b', 240, -1840, 1, 1.42], ['car', 1560, 620, 1, 1.75], ['car_b', -1650, 1250, 1, 2.6]], S);
+  { const list = [], rr = rng(31);
+    for (const [x, z, turn] of HOUSES) { const c = Math.cos(turn), sn = Math.sin(turn);
+      for (const [name, lx, lz, sc] of [['grass_a', 660, 330, 1.1], ['shrub_b', 670, 130, 1.1], ['spiky_a', -650, 450, 1], ['ground_b', 640, -120, 1.2], ['grass_b', -660, 250, 1.1]]) list.push([name, x + lx * c + lz * sn, z - lx * sn + lz * c, sc * (.9 + rr() * .3), rr() * 6]); }
+    plantAt(g, list, S); }
   // ---- the drawing's own words, as the sheet letters them: two dimension lines along the cluster's front edges, COMPLETED
   // HOMES along them; SET IN ONE DAY along the client's home; a dashed ring round its lawn
   S.dayInk = []; S.nightInk = [];
@@ -485,7 +529,7 @@ function build(p) {
   const dimOne = (a, b, text, f, night) => {
     const col = night ? '#f2b49c' : P.terra, d = [b[0] - a[0], b[2] - a[2]], L = Math.hypot(...d), n = [-d[1] / L * 60, d[0] / L * 60];
     const ln = solidLines([a, b, ...slash(a[0], 2, a[2]), ...slash(b[0], 2, b[2]), [a[0] - n[0], 2, a[2] - n[1]], [a[0] + n[0], 2, a[2] + n[1]], [b[0] - n[0], 2, b[2] - n[1]], [b[0] + n[0], 2, b[2] + n[1]]], { col, w: 1.1, opacity: .9 });
-    const hold = new THREE.Group(); hold.add(ln); g.add(lod(hold, 7000)); (night ? S.nightInk : S.dayInk).push(hold);
+    const hold = new THREE.Group(), near = lod(new THREE.Group(), 7000); hold.add(ln); near.add(hold); g.add(near); (night ? S.nightInk : S.dayInk).push(hold);
     const ang = Math.atan2(-(d[0] - d[1]) * .5 / SQ2, (d[0] + d[1]) / SQ2 * 0 + (d[0] - d[1]) / SQ2) ;
     const sx = (d[0] - d[1]) / SQ2, sy = (d[0] + d[1]) / (2 * SQ2), turn = Math.atan2(-sy, sx);
     const m = [a[0] + (b[0] - a[0]) * f, 0, a[2] + (b[2] - a[2]) * f], l = lettering([{ text, px: 12, weight: 700, col, track: .22 }], { scale: 4.8, align: 'center', base: 'bottom', turn: turn > Math.PI / 2 || turn < -Math.PI / 2 ? turn + Math.PI : turn });
@@ -493,8 +537,36 @@ function build(p) {
   };
   dim([-3700, 2, 2000], [-3700, 2, -1000], 'COMPLETED HOMES', .3);
   dim([-2100, 2, 3700], [1700, 2, 3700], 'EACH SET IN ONE DAY', .3);
-  { const seg = []; for (let i = 0; i < 64; i++) { const a0 = i / 64 * Math.PI * 2, a1 = (i + 1) / 64 * Math.PI * 2; seg.push([YOURS[0] + Math.cos(a0) * 1200, 3, YOURS[2] + Math.sin(a0) * 1000], [YOURS[0] + Math.cos(a1) * 1200, 3, YOURS[2] + Math.sin(a1) * 1000]); } g.add(dotted(seg, { col: P.terra, w: 2.2, dash: 26, gap: 14, opacity: 1 })); }
+  { const seg = []; for (let i = 0; i < 64; i++) { const a0 = i / 64 * Math.PI * 2, a1 = (i + 1) / 64 * Math.PI * 2; seg.push([YOURS[0] + Math.cos(a0) * 1200, 3, YOURS[2] + Math.sin(a0) * 1000], [YOURS[0] + Math.cos(a1) * 1200, 3, YOURS[2] + Math.sin(a1) * 1000]); } g.add(dotted(seg, { col: P.line, w: 1.1, dash: 22, gap: 16, opacity: .7 })); }
   return root;
+}
+
+/**
+ * The client's lot planted for the home that stands on it (in the home's own cm): a mulch bed hugging its front, right
+ * of the deck, and round its right end; in it shrubs, grasses, spiky plants and groundcover, the tall ones by the wall;
+ * tufts by its left end; stepping stones from the deck's steps toward the road; stools and a low table on the lawn.
+ */
+function lotOf(spec, S) {
+  const G = new THREE.Group(), rr = rng(19 + spec.modules.length), ground = spec.modules.filter(m => m.at[1] === 0);
+  const zb = ground.some(m => m.at[0] > 0 && m.at[2] < 0) ? -430 : -10, dx = spec.porch ? spec.porch.at[0] + spec.porch.size[0] / 2 + 20 : -200;
+  const outline = rounded([[dx, 424], [dx, 620], [420, 670], [670, 660], [800, 540], [820, 180], [800, zb - 60], [604, zb - 60], [604, 424]], [0, 70, 120, 110, 110, 120, 70, 0, 0], 6);
+  const bed = new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(outline.map(([x, z]) => new THREE.Vector2(x, -z))), { depth: 5, bevelEnabled: false }).rotateX(-Math.PI / 2), FH.mulchMat ??= mat('#6f5a47', { rough: 1 }));
+  bed.receiveShadow = true; bed.castShadow = false; G.add(bed);
+  // (spaced so the mulch shows between them: grasses and spiky plants as many as shrubs)
+  const tall = ['grass_a', 'shrub_a', 'spiky_a', 'grass_a', 'shrub_b', 'spiky_a'], low = ['ground_b', 'spiky_b', 'grass_b', 'ground_b', 'grass_b', 'spiky_b'], list = [];
+  // the right end: a tall row by the wall, a low one outside it
+  for (let z = zb, i = 0; z < 560; z += 128, i++) { list.push([tall[i % 6], 655 + rr() * 20, z + rr() * 30, .8 + rr() * .3, rr() * 6]); list.push([low[(i + 2) % 6], 748 + rr() * 24, z + 64 + rr() * 30, .8 + rr() * .3, rr() * 6]); }
+  // the front, right of the deck
+  for (let x = dx + 50, i = 0; x < 600; x += 124, i++) { list.push([tall[(i + 3) % 6], x + rr() * 20, 470 + rr() * 20, .75 + rr() * .3, rr() * 6]); list.push([low[i % 6], x + 62 + rr() * 24, 585 + rr() * 24, .8 + rr() * .3, rr() * 6]); }
+  // tufts by the left end and the deck's far corner
+  for (const [x, z, k] of [[-690, 200, 'grass_a'], [-700, 60, 'spiky_a'], [-680, 330, 'ground_b'], [-650, 480, 'grass_b']]) list.push([k, x, z, .9 + rr() * .3, rr() * 6]);
+  plantAt(G, list, S);
+  // stepping stones from the foot of the deck's steps toward the road
+  const stone = FH.stoneMat2 ??= mat('#b3ad9f'), sx = spec.porch ? spec.porch.at[0] - spec.porch.size[0] / 2 + 120 : -470, sz = spec.porch ? spec.porch.at[1] + spec.porch.size[1] / 2 + 130 : 800;
+  for (let i = 0; i < 5; i++) { const st = new THREE.Mesh(shared('stepstone2', () => new THREE.CylinderGeometry(33, 36, 6, 9)), stone); st.position.set(sx - i * 8 - (i % 2) * 30, 3, sz + i * 74); st.rotation.y = i * 1.3; st.scale.set(1.1, 1, .8); st.receiveShadow = true; G.add(st); }
+  // two stools and a low table on the lawn in front of the bed
+  const wood = FH.stoolMat2 ??= mat('#9c7b5a'); for (const [x, z, r, h] of [[330, 770, 30, 44], [255, 800, 17, 40], [395, 815, 17, 40], [330, 850, 17, 40]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r * .85, h, 14).translate(0, h / 2, 0), wood); c.position.set(x, 0, z); c.castShadow = c.receiveShadow = true; G.add(c); }
+  return G;
 }
 
 function update(root, p, ch) {
@@ -503,20 +575,22 @@ function update(root, p, ch) {
   // ---- the client's home: built again when its choice changes, its roofs lifted so its rooms show
   if (key !== S.key) {
     S.key = key; if (S.home) g.remove(S.home.root);
-    const spec = homeSpec(pi, ci, ri); S.home = homeOf(spec, { near: 5600 }); S.home.root.position.set(...YOURS); g.add(S.home.root);
+    const spec = homeSpec(pi, ci, ri); S.home = homeOf(spec, { near: 5600, lived: true }); S.home.root.position.set(...YOURS); g.add(S.home.root);
     const pc = spec.porch ? [spec.porch.at[0] - spec.porch.size[0] / 2 + 120, spec.porch.at[1] + spec.porch.size[1] / 2 + 90] : [-450, 700];
     S.myLamp.position.set(YOURS[0] + pc[0], 110, YOURS[2] + pc[1]);
     S.home.root.traverse(o => { if (o.isMesh && (o.material === FH.pane || o.material === S.glass) && !underRoof(o)) o.material = S.mine; });
+    if (S.lot) g.remove(S.lot); S.lot = lotOf(spec, S); S.lot.position.set(...YOURS); g.add(S.lot);
     // the solar-ready roof: an 8.4 kW array on the top modules (racked on a flat roof, flush on a gable's front slope)
     // the solar-ready roof: an 8.4 kW array on the largest top module, mounted in its roof (flush on a gable's front
     // slope, racked in two rows on a flat deck), so it lies on the roof whatever the roof does
     for (const gl of S.soffit ?? []) g.remove(gl);
-    const top = Math.max(...spec.modules.map(m => m.at[1])), pv = S.pvMat = mat('#3d4552', { own: true, rough: .45 }), frameM = FH.pvFrame ??= mat('#c9c6bf');
+    const top = Math.max(...spec.modules.map(m => m.at[1])), pv = S.pvMat = mat('#2c313a', { own: true, rough: .4 }), frameM = FH.pvFrame ??= mat('#c9c6bf');
     const tmod = S.home.mods.filter(m => m.userData.rest[1] === top + B).sort((a, b) => b.userData.spec.size[0] - a.userData.spec.size[0] || b.userData.rest[2] - a.userData.rest[2])[0];
     S.solar = new THREE.Group();
     { const [L, , Wd] = tmod.userData.spec.size, n = Math.floor((L - 160) / 110);
       if (ri > 0) { const rise = Wd * .42, half = Wd / 2 + 22, ang = Math.atan2(rise, half), slope = Math.hypot(half, rise), fr = new THREE.Group(); fr.position.set(0, rise / 2 + 9, half / 2); fr.rotation.x = ang; for (let k = 0; k < n; k++) { const pnl = pbox(100, 4, slope * .6, pv); pnl.position.set(-L / 2 + 135 + k * 110, 9, -slope * .05); fr.add(pnl); } S.solar.add(fr); }
-      else for (let r = 0; r < 2; r++) for (let k = 0; k < n; k++) { const x = -L / 2 + 135 + k * 110, z = -Wd / 4 + r * 180; const pnl = pbox(100, 4, 140, pv); pnl.rotation.x = .26; pnl.position.set(x, 42, z); S.solar.add(pnl); const leg = pbox(96, 20, 4, frameM); leg.position.set(x, 22, z - 55); S.solar.add(leg); }
+      // (a flat roof: two rows of large panels lying flush, clear of the skylight, inside the rim)
+      else { const m = L >= 1150 ? 4 : 3, c = L * .2; for (let r = 0; r < 2; r++) for (let k = 0; k < m; k++) { const pnl = pbox(168, 5, 104, pv); pnl.position.set(c + (k - (m - 1) / 2) * 176, 22, -56 + r * 112); S.solar.add(pnl); } void frameM; }
       tmod.userData.roof.add(S.solar); }
     S.soffit = []; for (const m of spec.modules.filter(m => m.front === 'glass')) { const gl = glow('#ffd28a', 220, 0); gl.position.set(YOURS[0] + m.at[0], m.at[1] + B + m.size[1] - 20, YOURS[2] + m.at[2] + m.size[2] / 2 + 30); g.add(gl); S.soffit.push(gl); }
     const liv = spec.modules.find(m => m.room === 'living') ?? spec.modules[0], tm = tmod.userData.spec;
@@ -530,7 +604,8 @@ function update(root, p, ch) {
     S.dimK = dk; for (const m of S.dimMats) m.color.copy(m.userData.base).multiplyScalar(1 - .42 * dk);
     // the lawns and the lots printed on the paper (unlit prints) go down with it toward the slate wash
     if (!S.prints) { S.prints = []; g.traverse(o => { if (o.isMesh && o.userData.print && o.material?.isMeshBasicMaterial) { o.material.userData.base ??= o.material.color.clone(); S.prints.push(o.material); } }); }
-    for (const m of S.prints) m.color.copy(m.userData.base).lerp(new THREE.Color('#5d6a80'), .55 * dk);
+    for (const m of S.prints) m.color.copy(m.userData.base).lerp(new THREE.Color('#5d6a80'), (m.userData.nightK ?? .55) * dk);
+    for (const n of ['foliage_l', 'foliage_m', 'foliage_d', 'trunk', 'carpaint', 'carpaint2', 'grass', 'blade']) { const m = kitMat(n); m.userData.day ??= m.color.clone(); m.color.copy(m.userData.day).lerp(new THREE.Color('#3f4a58'), .5 * dk); }
   }
   for (const h of S.dayInk) h.visible = dk < .5; for (const h of S.nightInk) h.visible = dk >= .5;
   for (const gl of S.paths) { gl.material.opacity = (gl.isSprite ? .8 : .55) * dk; gl.visible = dk > .02; }
@@ -539,18 +614,19 @@ function update(root, p, ch) {
   if (S.pvMat) { S.pvMat.emissive.set(hl === 1 ? P.terra : '#000000'); S.pvMat.emissiveIntensity = hl === 1 ? .6 : 0; }
   S.rings.forEach((r, i) => { r.visible = hl === 11 + i; });
   // (the neighbours' windows lit low, so the client's home leads the evening)
-  S.glass.opacity = .12 + .5 * dk; S.glass.emissiveIntensity = .34 * dk; S.glass.color.set(dk > .02 ? '#b8a88c' : '#eef2f1');
+  S.glass.opacity = .72; S.glass.emissiveIntensity = .5 * dk; S.glass.color.set('#6f675b').lerp(new THREE.Color('#b8a88c'), dk);
   // the client's home lit warmer and brighter than its neighbours (its rooms still seen through its glass)
-  S.mine.opacity = .12 + .6 * dk; S.mine.emissiveIntensity = 1.7 * dk; S.mine.color.set(dk > .02 ? '#ffd089' : '#eef2f1');
+  S.mine.opacity = .7 + .06 * dk; S.mine.emissiveIntensity = 1.7 * dk; S.mine.color.set('#5d574d').lerp(new THREE.Color('#ffd089'), dk);
   S.myLamp.material.opacity = .85 * dk; S.myLamp.visible = dk > .02; S.mySpill.material.opacity = .7 * dk; S.mySpill.visible = dk > .02;
   for (const h of S.halos) { h.material.opacity = .55 * dk; h.visible = dk > .02; }
   for (const p of S.pools) { p.material.opacity = .26 * dk; p.visible = dk > .02; }
   // ---- people on the paths
   const t = unsmooth(ch.clock ?? 0) * 600;
-  for (const w of S.walkers) { const c = S.lanes[w.lane], u = (((w.u0 + t * w.speed) % 1) + 1) % 1, q = c.getPointAt(u), d = c.getTangentAt(u); w.f.position.set(q.x, 0, q.z); w.f.rotation.y = Math.atan2(-d.z, d.x) * (w.speed > 0 ? 1 : 1) + (w.speed > 0 ? 0 : Math.PI); }
+  sway(S, t);
+  for (const w of S.walkers) { const c = S.lanes[w.lane], k = ((t * w.speed + w.ph) % 2 + 2) % 2, fwd = k < 1, u = w.a + (w.b - w.a) * (fwd ? k : 2 - k), q = c.getPointAt(u), d = c.getTangentAt(u); w.f.position.set(q.x - d.z * 150, 0, q.z + d.x * 150); w.f.rotation.y = Math.atan2(-d.z, d.x) + (fwd ? 0 : Math.PI); }
   A.yours = [O[0] + YOURS[0], Math.max(...S.home.mods.map(m => m.userData.rest[1])) + 560, O[1] + YOURS[2]];
   const ya = S.yAnch ?? {}; A['y-roof'] = ya.roof ? [O[0] + ya.roof[0], ya.roof[1], O[1] + ya.roof[2]] : null; A['y-glass'] = ya.glass ? [O[0] + ya.glass[0], ya.glass[1], O[1] + ya.glass[2]] : null; A['y-deck'] = ya.deck ? [O[0] + ya.deck[0], ya.deck[1], O[1] + ya.deck[2]] : null;
-  S.mine.emissiveIntensity = Math.max(S.mine.emissiveIntensity, hl === 2 ? 1.2 : 0); if (hl === 2 && dk < .02) { S.mine.opacity = .5; S.mine.color.set('#ffd089'); }
+  S.mine.emissiveIntensity = Math.max(S.mine.emissiveIntensity, hl === 2 ? 1.2 : 0); if (hl === 2 && dk < .02) { S.mine.opacity = .6; S.mine.color.set('#ffd089'); }
   // the cloud shadows by day: across the drawing from its top left, staggered so one passes every 12 s
   for (const [i, cl] of S.clouds.entries()) { const u = ((t / 36 + i / 3) % 1 + 1) % 1, [sx, sy] = [-4200 + u * 8400, -1400 + i * 1100 + u * 600], [x, z] = onSheet(sx, sy); cl.position.set(x, .9, z); cl.material.opacity = .085 * (1 - dk) * Math.sin(Math.PI * u); cl.visible = dk < .98; }
 }

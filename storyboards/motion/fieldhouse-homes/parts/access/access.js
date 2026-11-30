@@ -24,15 +24,17 @@ function faceAt(p, u, v, out = []) { out[0] = p[0] + RIGHT.x * u + UPV.x * v; ou
 function tex(kind) {
   if (FH.tex[kind]) return FH.tex[kind];
   const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N; const c = cv.getContext('2d'), r = rng(kind.length * 97 + 3);
-  const base = { birch: '#e8d8bc', plank: '#dcc4a0', membrane: '#cdcdc9', concrete: '#cdcac3', plaster: '#f2eee6', floor: '#e6d2b0', film: '#f4f3ef', slab: '#dad6cd', ply: '#e9dcc3' }[kind] ?? '#e8e2d6';
+  const base = { birch: '#b3875b', plank: '#ab8259', membrane: '#5a5754', concrete: '#cdcac3', plaster: '#f2eee6', floor: '#e6d2b0', film: '#f4f3ef', slab: '#dad6cd', ply: '#e9dcc3' }[kind] ?? '#e8e2d6';
   c.fillStyle = base; c.fillRect(0, 0, N, N);
   const grain = (a, n, len) => { for (let i = 0; i < n; i++) { c.strokeStyle = `rgba(120,85,45,${a * (.4 + r() * .6)})`; c.lineWidth = .6 + r() * 1.2; const x = r() * N, y = r() * N; c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + len * .3, y + (r() - .5) * 6, x + len * .7, y + (r() - .5) * 6, x + len, y + (r() - .5) * 4); c.stroke(); } };
   const speck = (n, dark, light) => { for (let i = 0; i < n; i++) { c.fillStyle = r() < .5 ? dark : light; const q = .8 + r() * 1.6; c.fillRect(r() * N, r() * N, q, q); } };
   if (kind === 'birch' || kind === 'floor' || kind === 'plank' || kind === 'ply') { c.save(); if (kind === 'birch') { c.translate(N, 0); c.rotate(Math.PI / 2); } grain(kind === 'ply' ? .1 : .16, 180, 160); c.restore(); }
-  if (kind === 'birch') { c.fillStyle = 'rgba(90,62,35,.5)'; c.fillRect(0, 0, 3, N); }
+  // (vertical timber boards, eight to the tile: each its own tone, a dark joint between, as the reference's cladding)
+  if (kind === 'birch') { for (let b = 0; b < 8; b++) { const x0 = b * N / 8; c.fillStyle = r() < .5 ? `rgba(70,36,12,${.03 + r() * .13})` : `rgba(255,226,180,${.03 + r() * .12})`; c.fillRect(x0, 0, N / 8, N); c.fillStyle = 'rgba(58,32,14,.62)'; c.fillRect(x0, 0, 2.6, N); c.fillStyle = 'rgba(255,235,200,.16)'; c.fillRect(x0 + 2.6, 0, 1.4, N); } }
   if (kind === 'floor') { c.fillStyle = 'rgba(90,62,35,.32)'; for (let i = 0; i < 4; i++) c.fillRect(0, i * N / 4, N, 2); for (let i = 0; i < 4; i++) c.fillRect(((i * 0.37) % 1) * N, i * N / 4, 2, N / 4); }
-  if (kind === 'plank') { c.fillStyle = 'rgba(80,55,30,.4)'; c.fillRect(0, 0, N, 3); }
-  if (kind === 'membrane' || kind === 'concrete' || kind === 'slab') speck(kind === 'slab' ? 5000 : 9000, 'rgba(90,85,78,.2)', 'rgba(255,255,255,.25)');
+  if (kind === 'plank') { c.fillStyle = 'rgba(60,36,16,.55)'; c.fillRect(0, 0, N, 4); c.fillStyle = `rgba(70,36,12,${.05 + r() * .1})`; c.fillRect(0, 0, N, N); }
+  if (kind === 'membrane') speck(7000, 'rgba(20,18,16,.25)', 'rgba(255,255,255,.07)');
+  if (kind === 'concrete' || kind === 'slab') speck(kind === 'slab' ? 5000 : 9000, 'rgba(90,85,78,.2)', 'rgba(255,255,255,.25)');
   if (kind === 'slab') { c.strokeStyle = 'rgba(90,85,78,.18)'; c.lineWidth = 1.5; c.strokeRect(0, 0, N, N); }
   if (kind === 'plaster') speck(2500, 'rgba(120,110,95,.08)', 'rgba(255,255,255,.2)');
   if (kind === 'film') { for (let i = 0; i < 40; i++) { c.strokeStyle = `rgba(150,150,150,${.05 + r() * .08})`; c.lineWidth = 1 + r() * 3; c.beginPath(); const y = r() * N; c.moveTo(0, y); c.bezierCurveTo(N * .3, y + (r() - .5) * 60, N * .6, y + (r() - .5) * 60, N, y + (r() - .5) * 30); c.stroke(); } }
@@ -75,7 +77,7 @@ const FONT = '"Lesson Inter", Inter, -apple-system, "Helvetica Neue", Arial, san
  */
 function lettering(lines, o) {
   o = o || {}; const pad = 8, cv = document.createElement('canvas'), c = cv.getContext('2d'), S = 2;
-  const font = (l) => `${l.weight ?? 400} ${l.px * S}px ${FONT}`;
+  const font = (l) => `${l.weight ?? 400} ${l.px * S}px ${l.serif ? '"Lesson Serif", "Source Serif 4", Georgia, serif' : FONT}`;
   let W = 0, Hh = pad * 2 * S;
   for (const l of lines) { c.font = font(l); const t = l.caps ? l.text.toUpperCase() : l.text; l._w = c.measureText(t).width + (l.track ?? 0) * l.px * S * Math.max(0, t.length - 1); W = Math.max(W, l._w); Hh += l.px * S * (l.lh ?? 1.25); }
   cv.width = Math.ceil(W + pad * 2 * S); cv.height = Math.ceil(Hh);
@@ -132,7 +134,7 @@ function mergeStatic(root) {
 }
 
 // ---- claddings: the four a client chooses from (the signature mix keeps each module's own)
-const CLAD = { birch: P.birch, sage: P.sage, charcoal: P.charcoal, concrete: P.concrete };
+const CLAD = { birch: P.birch, sage: '#82906e', charcoal: '#4a4845', concrete: P.concrete };
 const CLADS = ['mix', 'birch', 'sage', 'charcoal'];
 function cladMat(clad) {
   if (clad === 'birch') return FH.birchMat ??= texMat('birch', true);
@@ -140,26 +142,30 @@ function cladMat(clad) {
 }
 
 // a wall len long and h high along x, its outside facing +z: solid, glass (a glazed front with mullions), window (two
-// windows), door (a glazed door and a window), frame (posts only: the room seen into), clad in its module's material;
+// windows), door (a glazed door and a window), bays (a sliding glazed door, a window and a second door between panels,
+// the panels between them inset in the other material: charcoal in a timber wall, timber in a charcoal or sage one),
+// frame (posts only: the room seen into), clad in its module's material;
 // charcoal walls carry standing seams, sage walls board-and-batten; o.lit: the glass is a warm-lit pane (evening)
 function wall(len, h, kind, clad, o) {
   o = o || {}; const g = new THREE.Group(), own = cladMat(clad);
   if (kind === 'frame') { const n = Math.max(1, Math.round(len / 270)); for (let i = 0; i <= n; i++) { const ps = pbox(7, h, 9, P.birchDeep); ps.position.set(-len / 2 + 3.5 + i * (len - 7) / n, 0, 0); g.add(ps); } const tb = pbox(len, 9, 9, P.birchDeep); tb.position.y = h - 9; g.add(tb); return g; }
+  const inset = kind === 'bays' ? cladMat(clad === 'birch' ? 'charcoal' : 'birch') : null, insets = [];
   const open = kind === 'glass' ? [[-len / 2 + 30, len / 2 - 30, 20, h - 30]]
+    : kind === 'bays' ? (len > 900 ? [[-len * .43, -len * .19, 0, h - 36], [-len * .07, len * .1, 72, h - 46], [len * .2, len * .42, 0, h - 36]] : [[-len * .3, len * .06, 0, h - 36]])
     : kind === 'door' ? [[-len * .3, len * .02, 0, h - 40], [len * .14, len * .36, 90, h - 50]]
     : kind === 'window' ? (len > 600 ? [[-len * .32, -len * .08, 80, h - 50], [len * .12, len * .36, 80, h - 50]] : [[-len * .22, len * .22, 90, h - 50]]) : [];
   let u = -len / 2;
-  const piece = (u0, u1, y0, y1) => {
+  const piece = (u0, u1, y0, y1, mt = own) => {
     if (u1 - u0 < 1 || y1 - y0 < 1) return;
-    const b = own.map ? texBox(u1 - u0, y1 - y0, T, own) : pbox(u1 - u0, y1 - y0, T, own); b.position.set((u0 + u1) / 2, y0, 0); g.add(b);
+    const b = mt.map ? texBox(u1 - u0, y1 - y0, T, mt) : pbox(u1 - u0, y1 - y0, T, mt); b.position.set((u0 + u1) / 2, y0, 0); g.add(b);
     if (!o.bare) { const pl = texBox(u1 - u0, y1 - y0, 1, 'plaster'); pl.position.set((u0 + u1) / 2, y0, -T / 2 - .6); pl.castShadow = false; g.add(pl); }
   };
-  for (const [a, b, y0, y1] of open) { piece(u, a, 0, h); piece(a, b, 0, y0); piece(a, b, y1, h); u = b; glazing(g, a, b, y0, y1, kind === 'glass', o); }
+  for (const [i, [a, b, y0, y1]] of open.entries()) { const ins = inset && i > 0; if (ins) insets.push([u, a]); piece(u, a, 0, h, ins ? inset : own); piece(a, b, 0, y0); piece(a, b, y1, h); u = b; glazing(g, a, b, y0, y1, kind === 'glass' || (kind === 'bays' && y0 === 0), o); }
   piece(u, len / 2, 0, h);
-  const rib = clad === 'charcoal' ? [16, 4, 3, P.charcoalDeep] : clad === 'sage' ? [30, 5, 2.5, P.sageDeep] : null;
+  const rib = clad === 'charcoal' ? [16, 4, 3, '#3b3936'] : clad === 'sage' ? [30, 5, 2.5, '#768465'] : null;
   if (rib) {
     const [step, wv, dv, col] = rib, rm = FH['rib_' + col] ??= mat(col);
-    for (let i = 0, n = Math.floor(len / step); i < n; i++) { const x = -len / 2 + step / 2 + i * step; if (open.some(([a, b]) => x > a - 6 && x < b + 6)) continue; const r = pbox(wv, h, dv, rm); r.position.set(x, 0, T / 2 + dv / 2); g.add(r); }
+    for (let i = 0, n = Math.floor(len / step); i < n; i++) { const x = -len / 2 + step / 2 + i * step; if (open.some(([a, b]) => x > a - 6 && x < b + 6) || insets.some(([a, b]) => x > a && x < b)) continue; const r = pbox(wv, h, dv, rm); r.position.set(x, 0, T / 2 + dv / 2); g.add(r); }
   }
   return g;
 }
@@ -169,10 +175,10 @@ function glazing(g, a, b, y0, y1, mullions, o) {
   const pane = new THREE.Mesh(new THREE.BoxGeometry(b - a, y1 - y0, 1).translate(0, (y1 - y0) / 2, 0), o.lit ? (FH.litPane ??= glowMat('#f6c27a', .9)) : (FH.pane ??= mat('#eef2f1', { transparent: true, opacity: .1, depthWrite: false })));
   pane.position.set((a + b) / 2, y0, o.lit ? -6 : -2); pane.userData.noAO = true; pane.userData.noInk = true; pane.castShadow = false; if (!o.lit) pane.userData.pane = true; g.add(pane);
   const fm = FH.frameMat ??= mat(P.charcoal), fr = (x, y, w, h, d, z) => { const m = pbox(w, h, d ?? 5, fm); m.position.set(x, y, z ?? -2); g.add(m); };
-  fr((a + b) / 2, y1 - 3.5, b - a, 3.5); fr(a + 1.75, y0, 3.5, y1 - y0); fr(b - 1.75, y0, 3.5, y1 - y0);
+  fr((a + b) / 2, y1 - 6, b - a, 6, 7); fr(a + 3, y0, 6, y1 - y0, 7); fr(b - 3, y0, 6, y1 - y0, 7);
   if (y0 > 5) { fr((a + b) / 2, y0, b - a, 3.5); fr((a + b) / 2, y0 - 2.5, b - a + 8, 2.5, T + 7, 3.5); }
   else fr((a + b) / 2, 0, b - a, 2.5, T + 2, 0);
-  if (mullions) { const n = Math.max(1, Math.round((b - a) / 280)); for (let i = 1; i < n; i++) fr(a + (b - a) * i / n, y0, 3, y1 - y0); }
+  if (mullions) { const n = Math.max(b - a > 200 ? 2 : 1, Math.round((b - a) / 280)); for (let i = 1; i < n; i++) fr(a + (b - a) * i / n, y0, 3, y1 - y0); }
   if (!o.bare) for (const x of [a, b]) { const rv = texBox(1, y1 - y0, T, 'plaster'); rv.position.set(x, y0, 0); g.add(rv); }
 }
 
@@ -186,9 +192,11 @@ function moduleOf(spec, o) {
   o = o || {}; const g = new THREE.Group(), [L, H, W] = spec.size, clad = spec.clad ?? 'birch';
   g.name = spec.id ?? 'module'; g.userData.spec = spec;
   const body = new THREE.Group(); body.name = 'body';
-  const floor = pbox(L, 24, W, FH.floorEdge ??= mat(P.birchDeep)); body.add(floor);
+  const fascia = FH.fasciaMat ??= mat('#4a4845');
+  FH.floorEdge ??= mat(P.birchDeep);   // (the timber edge other pieces still use: beams, joists)
+  const floor = pbox(L + 3, 24, W + 3, fascia); body.add(floor);
   if (!o.bare) { const top = texBox(L - 2 * T, 2, W - 2 * T, 'floor'); top.position.y = 24; body.add(top); }
-  for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const post = pbox(T, H - 24, T, FH.floorEdge); post.position.set(x * (L - T) / 2, 24, z * (W - T) / 2); body.add(post); }
+  for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const post = pbox(T + 2, H - 24, T + 2, fascia); post.position.set(x * (L - T) / 2, 24, z * (W - T) / 2); body.add(post); }
   const sides = { front: [0, W / 2 - T / 2, 0, L], back: [0, -W / 2 + T / 2, Math.PI, L], left: [-L / 2 + T / 2, 0, -Math.PI / 2, W], right: [L / 2 - T / 2, 0, Math.PI / 2, W] };
   for (const [side, [x, z, ry, len]] of Object.entries(sides)) {
     const kind = spec[side]; if (!kind || kind === 'none' || kind === 'layers') continue;
@@ -213,6 +221,7 @@ function moduleOf(spec, o) {
       roof.userData.terrace = true;
     }
     mergeStatic(roof);
+    if (spec.terrace && o.lived) withKit(() => { const tz = W / 2 - 100; for (const [name, x, z, turn, sc] of [['lounge', -L * .3, tz - 20, .5, .85], ['lounge', -L * .16, tz + 10, -.5, .85], ['side_table', -L * .23, tz + 40, 0, .7], ['plant_small', L * .4, tz, 0, .8]]) { const k = kitPiece(name, sc); if (!k) continue; k.position.set(x, 26, z); k.rotation.y = turn; roof.add(k); } });
   }
   g.add(roof); g.userData.roof = roof;
   // the room: what is built in here; the furniture placed when the kit's file lands (and shown only close up)
@@ -240,11 +249,14 @@ function moduleOf(spec, o) {
  * boards along the eaves and a ridge cap, ply gable ends under the slopes, its ridge along x. */
 function gable(L, W, clad) {
   const g = new THREE.Group(), rise = W * .42, eave = 22, th = 18, len = L + 2 * eave;
-  const mt = clad === 'birch' ? (FH.gableBirch ??= mat('#d9c9ad')) : clad === 'charcoal' ? (FH.gableCh ??= mat(P.charcoalDeep)) : clad === 'concrete' ? (FH.gableCo ??= mat(P.concreteDeep)) : (FH.gableSage ??= mat(P.sageDeep));
+  // (a standing-seam roof: charcoal over timber and charcoal homes, sage green over sage ones)
+  const mt = clad === 'sage' ? (FH.gableSage3 ??= mat('#8c957a')) : clad === 'concrete' ? (FH.gableCo ??= mat(P.concreteDeep)) : (FH.gableCh2 ??= mat('#4b4946')), seamM = clad === 'sage' ? (FH.seamSage2 ??= mat('#6f7a5e')) : clad === 'concrete' ? (FH.seamCo ??= mat('#a5a199')) : (FH.seamCh ??= mat('#3a3836'));
   const half = W / 2 + eave, slope = Math.hypot(half, rise), ang = Math.atan2(rise, half);
   for (const sz of [-1, 1]) {
     const p = new THREE.Mesh(new THREE.BoxGeometry(len, th, slope), mt); p.castShadow = p.receiveShadow = true;
     p.rotation.x = sz * ang; p.position.set(0, rise / 2 + th / 2, sz * half / 2); g.add(p);
+    // its seams, every 45 cm up the slope
+    for (let x = -len / 2 + 22; x < len / 2 - 10; x += 45) { const sm = new THREE.Mesh(shared(`seam${Math.round(slope)}`, () => new THREE.BoxGeometry(6, 6, slope - 6)), seamM); sm.castShadow = false; sm.receiveShadow = true; sm.rotation.x = sz * ang; sm.position.set(x, rise / 2 + th / 2 + Math.cos(ang) * (th / 2 + 2), sz * half / 2 - sz * Math.sin(ang) * (th / 2 + 2)); g.add(sm); }
     const fascia = pbox(len + 4, 16, 5, FH.rimMat ??= mat(P.charcoal)); fascia.position.set(0, -4, sz * (half + 1)); g.add(fascia);
   }
   const ridge = pbox(len + 6, 12, 22, FH.rimMat); ridge.position.y = rise + th - 4; g.add(ridge);
@@ -258,27 +270,27 @@ function gable(L, W, clad) {
 // Cabin is two modules, the Standard three, the Family four (one up), the Compound five (two up, one cantilevered).
 const PRESETS = {
   cabin: { label: 'Cabin', modules: [
-    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'window', left: 'door', right: 'window', room: 'living', skylight: true },
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'bays', back: 'window', left: 'door', right: 'window', room: 'living', skylight: true },
     { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' }],
-    porch: { at: [-330, 520], size: [480, 180] } },
+    porch: { at: [-230, 572], size: [720, 290] } },
   standard: { label: 'Standard', modules: [
-    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living', skylight: true },
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'bays', back: 'none', left: 'door', right: 'window', room: 'living', skylight: true },
     { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
     { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'bedroom' }],
-    porch: { at: [-330, 520], size: [480, 180] } },
+    porch: { at: [-230, 572], size: [720, 290] } },
   family: { label: 'Family', modules: [
-    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living', terrace: true },
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'bays', back: 'none', left: 'door', right: 'window', room: 'living', terrace: true },
     { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
-    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
-    { id: 'd', at: [170, H0 + B, 0], size: [1080, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true }],
-    porch: { at: [-330, 520], size: [480, 180] } },
+    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'birch', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
+    { id: 'd', at: [170, H0 + B, 0], size: [1080, H0, 420], clad: 'charcoal', front: 'bays', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true }],
+    porch: { at: [-230, 572], size: [720, 290] } },
   compound: { label: 'Compound', modules: [
-    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'glass', back: 'none', left: 'door', right: 'window', room: 'living' },
+    { id: 'a', at: [0, 0, 210], size: [1200, H0, 420], clad: 'birch', front: 'bays', back: 'none', left: 'door', right: 'window', room: 'living' },
     { id: 'b', at: [-300, 0, -210], size: [600, H0, 420], clad: 'charcoal', front: 'none', back: 'window', left: 'window', right: 'solid', room: 'bath' },
-    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'sage', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
-    { id: 'd', at: [360, H0 + B, 210], size: [1200, H0, 420], clad: 'sage', front: 'glass', back: 'window', left: 'solid', right: 'glass', room: 'bedroom', skylight: true },
-    { id: 'e', at: [-300, H0 + B, -210], size: [600, H0, 420], clad: 'birch', front: 'window', back: 'window', left: 'window', right: 'solid', room: 'bedroom' }],
-    porch: { at: [-330, 520], size: [480, 180] } },
+    { id: 'c', at: [300, 0, -210], size: [600, H0, 420], clad: 'birch', front: 'none', back: 'window', left: 'none', right: 'window', room: 'kitchen', stair: true },
+    { id: 'd', at: [360, H0 + B, 210], size: [1200, H0, 420], clad: 'charcoal', front: 'bays', back: 'window', left: 'solid', right: 'window', room: 'bedroom', skylight: true },
+    { id: 'e', at: [-300, H0 + B, -210], size: [600, H0, 420], clad: 'sage', front: 'window', back: 'window', left: 'window', right: 'solid', room: 'bedroom' }],
+    porch: { at: [-230, 572], size: [720, 290] } },
 };
 // a module's room by name, as the drawings letter it; a module's size in feet and inches
 const ROOM_NAMES = { living: 'Living', kitchen: 'Kitchen', bath: 'Bath core', bedroom: 'Bedroom', study: 'Study', porch: 'Porch' };
@@ -309,6 +321,7 @@ function homeOf(spec, o) {
     for (let s = 0; s < 3; s++) { const st = texBox(170, 6, 32, 'plank'); st.position.set(-plw / 2 + 120, 12 + s * 15, pld / 2 + 70 - s * 30); porch.add(st); const rs = pbox(170, 12 + s * 15, 4, P.charcoalDeep); rs.position.set(-plw / 2 + 120, 0, pld / 2 + 56 - s * 30); porch.add(rs); }
     const bench = texBox(150, 5, 40, 'plank'); bench.position.set(plw / 2 - 110, 92, -pld / 2 + 40); porch.add(bench); for (const dx of [-60, 60]) { const lg = pbox(5, 40, 34, P.charcoal); lg.position.set(plw / 2 - 110 + dx, 54, -pld / 2 + 40); porch.add(lg); }
     mergeStatic(porch); porch.position.set(px, 0, pz); root.add(porch);
+    if (o.lived) withKit(() => { for (const [name, x, z, turn, sc] of [['lounge', -plw * .1, 20, 2.7, .9], ['lounge', plw * .12, 40, -2.5, .9], ['side_table', plw * .01, 70, 0, .75], ['planter', plw * .4, pld * .3, 0, .8], ['plant_tall', -plw * .42, -pld * .28, 0, .7]]) { const k = kitPiece(name, sc); if (!k) continue; k.position.set(x, 54, z); k.rotation.y = turn; porch.add(k); } });
   }
   return { root, mods, plinths, porch };
 }
@@ -328,7 +341,7 @@ const FURNISH = {
   bedroom_s: [['rug_bed', -60, 10], ['bed', -60, -85], ['side_table', -190, -160, 0, 0, .8], ['side_table', 70, -160, 0, 0, .8], ['vase', -190, -160, 0, 44, .6], ['wardrobe', 200, -160], ['plant_tall', 230, 120, 0, 0, .9]],
   porch: [['lounge', -120, 0, 2.6], ['side_table', 0, 30, 0, 0, .8], ['planter', 160, -100], ['plant_tall', -230, -110, 0, 0, .8]],
 };
-const KIT_COL = { cab: '#f7f5f0', chassis: '#8f8b84', tank: '#dedbd4', tyre: '#6b6761', rim: '#e9e6df', trailer: '#b9b5ad', deck: '#e0ceaf', tint: '#a9b4b5', board: '#f1ece1', beacon: '#d9a658', linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8', mast: '#efece6', jib: '#efece6', cable: '#5d5a56' };
+const KIT_COL = { foliage_l: '#84975c', foliage_m: '#687d47', foliage_d: '#4b6238', conifer: '#5d7550', conifer_d: '#465d3d', trunk: '#75604a', carpaint: '#bdbbb5', carpaint2: '#8f9499', grass: '#a6a86c', blade: '#7c8e6e', stone: '#d2ccbf', cab: '#f7f5f0', chassis: '#8f8b84', tank: '#dedbd4', tyre: '#6b6761', rim: '#e9e6df', trailer: '#b9b5ad', deck: '#e0ceaf', tint: '#a9b4b5', board: '#f1ece1', beacon: '#d9a658', linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8', mast: '#efece6', jib: '#efece6', cable: '#5d5a56' };
 function kitMat(name) {
   const n = String(name || '').replace(/\.\d+$/, '');
   if (n === 'glass') return FH.kitGlass ??= mat('#d4dcdc', { transparent: true, opacity: .3, depthWrite: false });
@@ -359,6 +372,15 @@ function furnish(room) {
   const r = room.userData.room, list = (room.userData.short && FURNISH[r + '_s']) || FURNISH[r] || [];
   for (const [name, x, z, turn, yy, sc] of [...list, ...(room.userData.stair && room.userData.short ? [['stair', 40, 140]] : [])]) { const o = kitPiece(name, sc); if (!o) continue; o.position.set(x, 26 + (yy ?? 0), z); o.rotation.y = turn ?? 0; room.add(o); }
 }
+/**
+ * Planted things from the kit, placed when its file lands: list of [piece, x, z, scale, turn, y]. Each is kept in
+ * S.plants (with a phase) so a part may sway them a little on its clock; o.sway false leaves a kind still (shrubs, cars).
+ */
+function plantAt(g, list, S) {
+  withKit(() => { for (const [name, x, z, sc, turn, y] of list) { const o = kitPiece(name, sc ?? 1); if (!o) continue; o.position.set(x, y ?? 0, z); o.rotation.y = turn ?? 0; if (/^(tree|conifer)/.test(name)) { const hold = lod(new THREE.Group(), 1e9, 1300); hold.add(o); g.add(hold); if (S) (S.plants ??= []).push({ o, ph: x * .013 + z * .007 }); } else g.add(o); } });   // (trees stay out of the close-ups: a crown would fill a detail's frame)
+}
+/** The plants' sway at time t (s): a slow lean of a degree, each at its own phase. */
+function sway(S, t) { for (const pl of S.plants ?? []) { pl.o.rotation.z = .011 * Math.sin(t * .9 + pl.ph); pl.o.rotation.x = .008 * Math.sin(t * .7 + pl.ph * 1.7); } }
 /** A piece drawn pale (a crane, a machine beside the house): its own tones lifted toward the paper. */
 const GHOST = { glass: '#e3e8e7', rubber: '#8d8982', charcoal: '#bdb8ae', steel: '#f1eee7', concrete: '#e9e5dc', terra: P.terra, oak: '#e6d9c2', lamp: '#f6f1e6', white: '#f8f6f1', mast: '#ddd8cd', jib: '#ddd8cd', cable: '#8d8982' };
 function ghost(o, cast) { o.traverse(m => { if (m.isMesh) { m.material = mat(GHOST[m.userData.kitName] ?? '#f4f1ea', { rough: 1 }); m.castShadow = !!cast; } }); return o; }
@@ -379,16 +401,20 @@ function groundOf(o) {
 /** A lawn: a soft rounded patch of pale green, flecked, lying on the paper (refs/1-neighbourhood, sheet-a's Live). */
 function lawn(w, d, seed) {
   const r = rng(seed * 13 + 1);
-  return decal(w + 260, d + 260, (c, W, D) => {
+  // (no slope offset on the print: seen at 30° it would draw the lawn over anything under ~11 cm on it, a bed, a stone)
+  const lw = decal(w + 260, d + 260, (c, W, D) => {
     const cx = W / 2, cy = D / 2, n = 28, pts = [];
     for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, k = .86 + r() * .14; pts.push([cx + Math.cos(a) * W / 2 * k, cy + Math.sin(a) * D / 2 * k]); }
     c.beginPath(); pts.forEach(([x, y], i) => { const [px, py] = pts[(i + n - 1) % n]; i ? c.quadraticCurveTo(px, py, (x + px) / 2, (y + py) / 2) : c.moveTo(x, y); }); c.closePath();
-    c.fillStyle = 'rgba(196, 206, 176, .55)'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = 'rgba(122, 134, 104, .45)'; c.stroke();
-    c.fillStyle = 'rgba(120, 136, 100, .22)'; for (let i = 0; i < W * D / 900; i++) { const x = r() * W, y = r() * D; c.fillRect(x, y, 2, 2); }
+    c.fillStyle = 'rgba(170, 182, 132, .86)'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = 'rgba(104, 122, 78, .5)'; c.stroke();
+    c.fillStyle = 'rgba(96, 120, 70, .26)'; for (let i = 0; i < W * D / 900; i++) { const x = r() * W, y = r() * D; c.fillRect(x, y, 2, 2); }
   }, { ppu: .9, y: .3, order: 1, lit: false });
+  lw.material.polygonOffset = false; return lw;
 }
 /** Paper-white ink trees and white figures at [x, z, h, kind, seed] / [x, z, turn, pose]. */
-function treesAt(g, list) { for (const [x, z, h, kind, seed] of list) { const t = inkTree({ h, kind, seed }); t.position.set(x, 0, z); g.add(t); } }
+// (modelled trees from the Blender kit since the opening's reference: round and bare kinds a broadleaf, pines a conifer,
+// each by its seed; hAt: the ground's height under one, on a slope)
+function treesAt(g, list, S, hAt) { plantAt(g, list.map(([x, z, h, kind, seed]) => { const sd = Math.abs(Math.round(seed ?? x + z)), pine = kind === 'pine'; return [pine ? ['conifer_a', 'conifer_b'][sd % 2] : ['tree_a', 'tree_b', 'tree_c'][sd % 3], x, z, h / (pine ? 760 : 700) * (kind === 'bare' ? .85 : 1), sd * 1.7, hAt ? hAt(x, z) : 0]; }), S ?? (g.userData.plantS ??= {})); }
 function peopleAt(g, list) { for (const [x, z, turn, pose, y] of list) { const f = figure({ turn, pose, h: 175 }); f.position.set(x, y ?? 0, z); g.add(lod(f, 1e9, 1500)); } }
 /** An underdamped spring's answer to a step, 0 → 1 with its overshoot (z damping, w rad/s). */
 const stepR = (t, z, w) => t <= 0 ? 0 : 1 - Math.exp(-z * t) * (Math.cos(w * t) + z / w * Math.sin(w * t));
@@ -417,9 +443,9 @@ const SITES = ['open', 'wooded', 'steep', 'bridge'];
 // loop's length (s), where the pad lies [across, down, w, d] (sheet cm)
 const SCENE = {
   open: { road: [[-3400, -650], [-2300, -480], [-1200, -250], [0, 60], [700, 330], [1150, 520]], stop: 1, loop: 15, pad: [980, -320, 1500, 700] },
-  wooded: { road: [[-3400, -300], [-2500, -700], [-1600, -350], [-900, 300], [-100, 450], [600, 50], [1250, -250]], stop: 1, loop: 18, pad: [1850, -250, 1200, 600] },
-  steep: { road: [[-3400, 1560], [-2300, 1420], [-1300, 1280], [-450, 1200]], stop: 1, loop: 24, pad: [1150, -720, 1300, 600], climb: [[-250, 990], [150, 650], [520, 260], [860, -180], [1020, -520]] },
-  bridge: { road: [[-3300, 800], [-2000, 550], [-700, 300], [600, 50], [1900, -200], [3200, -450]], stop: .96, loop: 15, pad: null },
+  wooded: { road: [[-3400, -300], [-2500, -700], [-1600, -350], [-900, 300], [-100, 450], [600, 50], [1250, -250]], stop: .9, loop: 15, pad: [1850, -250, 1200, 600] },
+  steep: { road: [[-3400, 1560], [-2300, 1420], [-1300, 1280], [-450, 1200], [500, 1160], [1500, 1200], [2400, 1300]], stopAt: [-450, 1200], stop: 1, loop: 24, pad: [1150, -720, 1300, 600], climb: [[-250, 990], [150, 650], [520, 260], [860, -180], [1020, -520]] },
+  bridge: { road: [[-3300, 800], [-2000, 550], [-700, 300], [600, 50], [1900, -200], [3200, -450]], stop: .74, loop: 15, pad: null },
 };
 const RISE = 380;   // the steep site's pad above the pullout (a 12 % grade over the climb)
 
@@ -432,6 +458,8 @@ function build(p) {
     const pts = sc.road.map(([a, b]) => { const [x, z] = W(a, b); return new THREE.Vector3(x, 0, z); });
     const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', .5), len = curve.getLength();
     const st = S.scenes[id] = { G, curve, len, stopS: len * sc.stop - 120 };
+    // (a stop given as a point of the sheet: the road's nearest point to it)
+    if (sc.stopAt) { const [ax, az] = W(...sc.stopAt); let best = 0, bd = 1e12; for (let i = 0; i <= 600; i++) { const q = curve.getPointAt(i / 600), d = Math.hypot(q.x - ax, q.z - az); if (d < bd) { bd = d; best = i / 600; } } st.stopS = best * len - 120; }
     // the ground: contours and the pad cut out of them (the steep site draws its own hill)
     const padW = sc.pad ? (() => { const [cx, cz] = W(sc.pad[0], sc.pad[1]); return [cx, cz]; })() : null;
     G.add(groundOf({ pads: padW ? [[padW[0], padW[1], sc.pad[2] * 1.1, sc.pad[3] * 1.6, 5]] : [], hills: [[-2600, -2400, 2200, 4], [2600, 2600, 2400, 4], [2800, -2600, 1600, 3]], step: .22 }));
@@ -441,7 +469,7 @@ function build(p) {
     st.half = half;
     if (padW) { const pad = sitePad(id === 'open' ? 3 : 2); pad.position.set(padW[0], id === 'steep' ? RISE : 0, padW[1]); G.add(pad); st.pad = [padW[0], id === 'steep' ? RISE : 0, padW[1]]; }
     if (id === 'open') {
-      treesAt(G, [[-2600, 1500, 600, 'round', 3], [2600, -1600, 560, 'round', 6], [-200, -2700, 640, 'bare', 2], [3100, 1600, 520, 'round', 9]]);
+      treesAt(G, [[-1485, 2334, 600, 'round', 3], [2600, -1600, 560, 'round', 6], [-200, -2700, 640, 'bare', 2], [3100, 1600, 520, 'round', 9]]);
       peopleAt(G, [[st.pad[0] - 300, st.pad[2] + 700, 2.4], [st.pad[0] + 650, st.pad[2] + 420, .5, 'walk']]);
       const l = lettering([{ text: 'HIGHWAY → PAD · NO TRANSFER', px: 12, weight: 700, col: P.terra, track: .2 }], { scale: 4.6, base: 'bottom', turn: Math.atan2(.35355 * 0 + .5 * 0, 1) - .464 });
       const [lx, lz] = W(-1500, -150); l.position.set(lx, 2, lz); G.add(lod(l, 7000));
@@ -471,11 +499,11 @@ function build(p) {
       G.add(hillOf(st.hAt, [pcx, pcz], R1 + 500));
       G.add(roadOf(curve, 380, 0));
       G.add(roadOf(climb, 300, 0, st.hAt));
-      for (const [sx, sy, h, sd] of [[-2900, 450, 640, 4], [-2300, 650, 720, 8], [-700, -1250, 600, 11], [1600, 300, 600, 3], [-2600, 150, 560, 6], [300, -1150, 660, 9]]) { const [x, z] = W(sx, sy), t = inkTree({ h, kind: 'pine', seed: sd }); t.position.set(x, st.hAt(x, z), z); G.add(t); }
+      for (const [sx, sy, h, sd] of [[-2900, 450, 640, 4], [-2300, 650, 720, 8], [-700, -1250, 600, 11], [1600, 300, 600, 3], [-2600, 150, 560, 6], [300, -1150, 660, 9]]) treesAt(G, [[...W(sx, sy), h, 'pine', sd]], null, st.hAt);
       const l = lettering([{ text: '12% GRADE · TRACKED TRANSPORTER', px: 12, weight: 700, col: P.terra, track: .2 }], { scale: 4.6, base: 'bottom', turn: -1.03 });
       const q = climb.getPointAt(.45), qn = climb.getTangentAt(.45); l.position.set(q.x + qn.z * 520, st.hAt(q.x, q.z) + 4, q.z - qn.x * 520); G.add(lod(l, 7000));
       const pull = lettering([{ text: 'PAVED PULLOUT · TRANSFER', px: 12, weight: 700, col: P.terra, track: .2 }], { scale: 4.6, base: 'bottom', turn: -.2 });
-      const [px, pz] = W(-1500, 1350); pull.position.set(px, 2, pz); G.add(lod(pull, 7000));
+      const [px, pz] = W(-2700, 1700); pull.position.set(px, 2, pz); G.add(lod(pull, 7000));
     }
     if (id === 'bridge') {
       // a steel truss over the road on two abutments, a clearance gauge on the near one, the posted height on the girder
@@ -484,7 +512,7 @@ function build(p) {
       const near = (Math.cos(yaw) - Math.sin(yaw)) >= 0 ? 1 : -1;
       const br = trussOf(1900, 560, near); br.position.set(q.x, 0, q.z); br.rotation.y = yaw; G.add(br);
       st.bridge = { at: [q.x, q.z], n: [n.x, n.z], d: [d.x, d.z], u, near };
-      treesAt(G, [[...W(-2400, -1200), 600, 'round', 2], [...W(2500, 1200), 560, 'round', 5], [...W(-500, -1500), 640, 'bare', 6]].map(x => x));
+      treesAt(G, [[...W(-2900, -400), 600, 'round', 2], [...W(2500, 1200), 560, 'round', 5], [...W(-500, -1500), 640, 'bare', 6]].map(x => x));
       st.okWord = null; st.gaugeLine = solidLines([[0, 0, 0], [0, 1, 0]], { col: P.terra, w: 1.4, opacity: 1 }); st.gaugeLine.renderOrder = 30; st.gaugeLine.material.depthTest = false; G.add(st.gaugeLine);
     }
     // the escort, the truck, the load (laid when the kit lands and when the home changes)
@@ -506,7 +534,7 @@ function roadOf(curve, half, y, h) {
   const n = 160, pos = [], idx = [], edge = [[], []];
   for (let i = 0; i <= n; i++) {
     const q = curve.getPointAt(i / n), d = curve.getTangentAt(i / n), nx = -d.z, nz = d.x;
-    for (const s of [-1, 1]) { const x = q.x + nx * half * s, z = q.z + nz * half * s, yy = (h ? h(x, z) + 30 : 0) + y + 1.2; pos.push(x, yy, z); edge[s < 0 ? 0 : 1].push([x, yy + .5, z]); }
+    for (const s of [-1, 1]) { const x = q.x + nx * half * s, z = q.z + nz * half * s, yy = (h ? h(x, z) + 30 : 0) + y + 5; pos.push(x, yy, z); edge[s < 0 ? 0 : 1].push([x, yy + .5, z]); }
     if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
@@ -514,7 +542,7 @@ function roadOf(curve, half, y, h) {
   const G = new THREE.Group(); G.add(m);
   for (const e of edge) G.add(solidLines(segs(e), { col: P.line, w: 1, opacity: .7 }));
   // the centre line, dashed
-  const c = []; for (let i = 0; i < n; i++) { const a = curve.getPointAt(i / n), b = curve.getPointAt((i + 1) / n); c.push([a.x, (h ? h(a.x, a.z) + 30 : 0) + y + 2, a.z], [b.x, (h ? h(b.x, b.z) + 30 : 0) + y + 2, b.z]); }
+  const c = []; for (let i = 0; i < n; i++) { const a = curve.getPointAt(i / n), b = curve.getPointAt((i + 1) / n); c.push([a.x, (h ? h(a.x, a.z) + 30 : 0) + y + 6, a.z], [b.x, (h ? h(b.x, b.z) + 30 : 0) + y + 6, b.z]); }
   G.add(dotted(c, { col: P.line, w: .9, dash: 40, gap: 40, opacity: .45 }));
   return G;
 }
@@ -642,11 +670,16 @@ function update(root, p, ch) {
   const span = sc.loop, lt = ((t - S.t0) % span + span) % span, n = Math.max(1, S.mods?.length ?? 1), load = Math.floor((t - S.t0) / span) % n;
   st.loads?.forEach((l, i) => { l.visible = i === load; });
   const L = st.loads?.[load], drive = id === 'steep' ? 9 : 10, ease = (k) => k < 1 ? 1 - Math.pow(1 - k, 2.2) : 1;
-  const sTr = st.stopS * ease(Math.min(1, lt / drive)), vTr = lt < drive ? 400 : 0;
+  let sTr = st.stopS * ease(Math.min(1, lt / drive)), vTr = lt < drive ? 400 : 0;
+  // (the steep site's emptied truck pulls away once the module is across, gathering speed, and fades as it goes)
+  const away = id === 'steep' ? Math.max(0, lt - 13.3) : 0, goneK = id === 'steep' ? Math.max(0, Math.min(1, (lt - 14.2) / 1.6)) : 0;
+  if (away > 0) { sTr = Math.min(st.len - 20, st.stopS + 260 * away * away); vTr = 520 * away; }
   // (the escort leads by 22 m and pulls aside at the end)
   if (st.escort) {
-    const se = Math.min(st.len - 10, sTr + 2200 + (id === 'bridge' ? 600 : 0)), q = st.curve.getPointAt(se / st.len), d = st.curve.getTangentAt(se / st.len);
-    st.escort.position.set(q.x - d.z * (lt > drive ? 260 : 0), 0, q.z + d.x * (lt > drive ? 260 : 0)); st.escort.rotation.y = Math.atan2(-d.z, d.x);
+    // (it leads by 22 m; where the road runs out ahead of it, it pulls off to the far side, clear of the rig)
+    const want = sTr + 2200 + (id === 'bridge' ? -300 : 0), se = Math.min(st.len - 10, want), q = st.curve.getPointAt(se / st.len), d = st.curve.getTangentAt(se / st.len);
+    const off = Math.min(1000, Math.max(lt > drive ? 260 : 0, (want - se) * .9)), sgn = (-d.z + d.x) > 0 ? -1 : 1;
+    st.escort.position.set(q.x - d.z * off * sgn + d.x * Math.min(400, (want - se) * .3), 0, q.z + d.x * off * sgn + d.z * Math.min(400, (want - se) * .3)); st.escort.rotation.y = Math.atan2(-d.z, d.x) + sgn * Math.min(.5, (want - se) / 1500);
     for (const b of st.beacons ?? []) b.material = Math.sin(t * 9) > 0 ? (FH.beaconOn ??= glowMat('#f2a23a', 1.6)) : (FH.beaconOff ??= mat('#d9a658'));
     A.escort = W(q.x, 300, q.z);
   }
@@ -658,17 +691,21 @@ function update(root, p, ch) {
     if (id === 'steep' && st.crawler) {
       // the crawler waits beside the pullout; at 11 s the module slides across onto it (2 s), at 14 s it climbs
       // (it waits beside where the truck's deck stops: worked out from the stop, not from the truck on its way in)
-      const side = 780, kp = st.curve.getPointAt(st.stopS / st.len), tl = st.curve.getPointAt(Math.max(0, (st.stopS + TD.bogie) / st.len)), sh = Math.atan2(-(kp.z - tl.z), kp.x - tl.x);
-      const dk = [kp.x + TD.load * Math.cos(sh), kp.z - TD.load * Math.sin(sh)], bn = [-Math.sin(sh), -Math.cos(sh)];
-      const c0 = [dk[0] + bn[0] * side - Math.cos(sh) * 260, 0, dk[1] + bn[1] * side + Math.sin(sh) * 260], cyaw = sh;
-      const cl = st.climb, k = Math.max(0, Math.min(1, (lt - 14) / 8.5)), kk = k * k * (3 - 2 * k);
+      const side = 600, kp = st.curve.getPointAt(st.stopS / st.len), tl = st.curve.getPointAt(Math.max(0, (st.stopS + TD.bogie) / st.len)), sh = Math.atan2(-(kp.z - tl.z), kp.x - tl.x);
+      // (on the camera's side of the trailer, so it is seen waiting; the module comes across toward the camera onto it)
+      const dk = [kp.x + TD.load * Math.cos(sh), kp.z - TD.load * Math.sin(sh)], bn = [Math.sin(sh), Math.cos(sh)];
+      const c0 = [dk[0] + bn[0] * side, 0, dk[1] + bn[1] * side], cyaw = sh;
+      const cl = st.climb, k = Math.max(0, Math.min(1, (lt - 17.3) / 5.7)), kk = k * k * (3 - 2 * k);
       let cx = c0[0], cz = c0[2], cy = 0, chead = cyaw, pitch = 0;
       const q0 = cl.getPointAt(0);
-      if (lt >= 13 && lt < 14) {
-        // from beside the truck to the climb's foot
-        const f = (lt - 13), e = f * f * (3 - 2 * f); cx = c0[0] + (q0.x - c0[0]) * e; cz = c0[2] + (q0.z - c0[2]) * e; cy = st.hAt(cx, cz);
-        const d0 = cl.getTangentAt(0); chead = cyaw + (Math.atan2(-d0.z, d0.x) - cyaw) * e;
-      } else if (lt >= 14) {
+      if (lt >= 15.8 && lt < 17.3) {
+        // the truck gone, straight across the road where the trailer stood to the climb's foot, turning as it goes
+        const f = (lt - 15.8) / 1.5, e = f * f * (3 - 2 * f);
+        cx = c0[0] + (q0.x - c0[0]) * e; cz = c0[2] + (q0.z - c0[2]) * e; cy = st.hAt(cx, cz);
+        const h1 = Math.atan2(-(q0.z - c0[2]), q0.x - c0[0]), d0 = cl.getTangentAt(0), h2 = Math.atan2(-d0.z, d0.x);
+        let da = h1 - cyaw, db = h2 - h1; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI; while (db > Math.PI) db -= 2 * Math.PI; while (db < -Math.PI) db += 2 * Math.PI;
+        chead = e < .3 ? cyaw + da * (e / .3) : h1 + db * Math.max(0, (e - .7) / .3);
+      } else if (lt >= 17.3) {
         // then up it, pitched with the grade
         const s = kk * st.climbLen, q = cl.getPointAt(Math.min(1, s / st.climbLen)), d = cl.getTangentAt(Math.min(1, s / st.climbLen));
         cx = q.x; cz = q.z; cy = st.hAt(q.x, q.z); chead = Math.atan2(-d.z, d.x);
@@ -694,15 +731,22 @@ function update(root, p, ch) {
     }
     // the low bridge: the load's top carried across to the gauge as a terracotta line, its clearance said while under
     if (st.bridge) {
-      const B = st.bridge, top = L.position.y + L.userData.top, under = Math.abs((L.position.x - B.at[0]) * B.d[0] + (L.position.z - B.at[1]) * B.d[1]) < 2200;
+      const B = st.bridge, top = L.position.y + L.userData.top, under = Math.abs((L.position.x - B.at[0]) * B.d[0] + (L.position.z - B.at[1]) * B.d[1]) < 1400;
       const gx = B.at[0] - B.n[0] * (950 + 2) * B.near, gz = B.at[1] - B.n[1] * (950 + 2) * B.near;
       st.gaugeLine.visible = under; if (under) st.gaugeLine.geometry.setPositions([L.position.x, top, L.position.z, gx, top, gz]);
       const word = `${S.gable ? '13′-1″' : '12′-7″'} CLEARANCE OK`, wk = `${word}|${under}`;
       if (wk !== st.okKey) { st.okKey = wk; if (st.okWord) st.G.remove(st.okWord); st.okWord = null; if (under) { st.okWord = lettering([{ text: word, px: 14, weight: 700, col: P.terra, track: .14 }, { text: 'UNDER THE 13′-6″ POSTED TRUSS', px: 10.5, weight: 600, col: '#6b645a', track: .14 }], { scale: 4.8, base: 'bottom' }); st.G.add(st.okWord); } }
-      if (st.okWord) st.okWord.position.set(L.position.x + 200, top + 260, L.position.z + 200);
+      // (on clear paper above the road past the bridge, not on the truss)
+      if (st.okWord) st.okWord.position.set(B.at[0] + B.d[0] * 700 - B.n[0] * 300, 1100, B.at[1] + B.d[1] * 700 - B.n[1] * 300);
       A.gauge = W(gx, top + 40, gz);
     } else A.gauge = null;
   } else { A.load = null; A.gauge = null; }
   if (id !== 'steep') A.crawler = null;
   A.pad = st.pad ? W(st.pad[0], st.pad[1] + 200, st.pad[2]) : null;
+  // ---- the loop's seam: everything that moves fades out over its last 0.8 s and in over its first 0.6 s, so the next
+  // load never jumps back into place
+  const a = Math.max(0, Math.min(1, lt / .6, (span - lt) / .8));
+  for (const o of [R?.root, st.escort, L, st.crawlerHold]) { if (!o) continue; const ao = (o === R?.root || o === st.escort) ? a * (1 - goneK) : a, was = o.userData.fa ?? 1; if (Math.abs(ao - was) > .005 || (ao >= 1 && was < 1)) { fadeTo(o, ao); o.userData.fa = ao; } }
+  if (goneK > .98) { A.truck = null; A.escort = null; }
+  if (a < .02) { A.truck = null; A.load = null; A.escort = null; A.crawler = null; }
 }

@@ -156,6 +156,33 @@ export const DRAFTING_CSS = `
 .stage.atlas.drafting .atlas-layer .lead, .stage.atlas.drafting .atlas-layer .lead.amber { stroke: var(--terra); stroke-width: 1; stroke-dasharray: 2 3; }
 .stage.atlas.drafting .atlas-layer .lead.hot { stroke-width: 1.4; stroke-dasharray: none; }
 
+/* ---- the opening: the title large on the paper at the left, the picture washed back to paper under it ---- */
+.stage.atlas.drafting .opening-wash { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, var(--paper) 0%, var(--paper) 27%, rgba(244, 241, 232, .93) 35%, rgba(244, 241, 232, .66) 42%, rgba(244, 241, 232, .26) 50%, rgba(244, 241, 232, 0) 57%); transition: opacity 500ms; }
+.stage.atlas.drafting .opening-wash i { position: absolute; width: 15px; height: 15px; opacity: .55;
+  background: linear-gradient(var(--rule), var(--rule)) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--rule), var(--rule)) 0 50% / 100% 1px no-repeat; }
+.stage.atlas.drafting .opening-wash i:nth-child(1) { left: 4.3%; top: 13.2%; } .stage.atlas.drafting .opening-wash i:nth-child(2) { left: 35.2%; top: 13.2%; }
+.stage.atlas.drafting .opening-wash i:nth-child(3) { left: 4.3%; top: 49.6%; } .stage.atlas.drafting .opening-wash i:nth-child(4) { left: 41%; top: 49.6%; } .stage.atlas.drafting .opening-wash i:nth-child(5) { left: 54.2%; top: 1.6%; }
+.stage.atlas.drafting .opening { position: absolute; z-index: 5; left: 6.1%; top: 50%; transform: translateY(-54%); width: 470px; color: var(--rule); }
+.stage.atlas.drafting .opening .ok { margin: 0 0 14px; font: 500 13px/16px var(--font); letter-spacing: .3em; text-transform: uppercase; color: #5A544C; }
+.stage.atlas.drafting .opening h1 { margin: 0 0 22px; font: 650 64px/65px "Lesson Serif", "Source Serif 4", Georgia, serif; letter-spacing: -.022em; color: #3B382F; font-optical-sizing: auto; }
+.stage.atlas.drafting .opening .ob { margin: 0 0 30px; font: 400 19.5px/28px var(--font); color: #3F3B35; }
+.stage.atlas.drafting .opening .oa { display: grid; justify-items: start; gap: 12px; }
+.stage.atlas.drafting .opening button { height: 46px; padding: 0 20px; border-radius: 3px; font: 600 14px/1 var(--font); cursor: pointer; display: inline-flex; align-items: center; gap: 9px; transition: transform 160ms, background 160ms, box-shadow 160ms; }
+.stage.atlas.drafting .opening .primary { border: 0; background: #B5532F; color: #FBF6EF; letter-spacing: .09em; text-transform: uppercase; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px #B5532F, 0 8px 18px rgba(120, 50, 20, .18); }
+.stage.atlas.drafting .opening .primary span { font-size: 17px; line-height: 1; transform: translateY(-1px); }
+.stage.atlas.drafting .opening .primary:hover { background: #A24827; transform: translateY(-1px); }
+.stage.atlas.drafting .opening .second { height: 42px; border: 1.5px solid #3B382F; background: rgba(249, 247, 241, .7); color: #2F2B27; font-weight: 500; font-size: 15.5px; }
+.stage.atlas.drafting .opening .second svg { width: 16px; height: 16px; }
+.stage.atlas.drafting .opening .second:hover { background: #FBFAF7; transform: translateY(-1px); }
+.stage.atlas.drafting .opening button:focus-visible { outline: 2px solid var(--terra); outline-offset: 4px; }
+.stage.atlas.drafting.narrow .opening { left: 16px; right: 16px; width: auto; top: 12%; transform: none; }
+.stage.atlas.drafting.narrow .opening h1 { font-size: 40px; line-height: 42px; }
+.stage.atlas.drafting.narrow .opening-wash { background: linear-gradient(180deg, var(--paper) 0%, rgba(244, 241, 232, .9) 38%, rgba(244, 241, 232, 0) 62%); }
+.stage.atlas.drafting.blueprint .opening-wash { background: linear-gradient(90deg, #1F4677 0%, rgba(31, 70, 119, .95) 24%, rgba(31, 70, 119, .5) 44%, rgba(31, 70, 119, 0) 58%); }
+.stage.atlas.drafting.blueprint .opening h1, .stage.atlas.drafting.blueprint .opening .ok, .stage.atlas.drafting.blueprint .opening .ob { color: #F2F6FB; }
+.stage.atlas.drafting.blueprint .opening .second { border-color: #F2F6FB; color: #F2F6FB; background: rgba(31, 70, 119, .6); }
+
 /* ---- hotspots: a ring with a +, two rings pulsing out of it until it is opened, then a solid checked pin ---- */
 .stage.atlas.drafting .info-mark { position: absolute; z-index: 4; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; pointer-events: auto; }
 .stage.atlas.drafting .info-mark b { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(249, 247, 241, .96); box-shadow: inset 0 0 0 1.5px var(--terra), 0 2px 6px rgba(47, 43, 39, .14); font: 400 16px/1 var(--font); color: var(--terra); transition: background 160ms, color 160ms, transform 160ms; }
@@ -226,24 +253,26 @@ export const DRAFTING_CSS = `
 .stage.atlas.drafting .hd-m span b { display: block; font-weight: 700; color: var(--rule); letter-spacing: .1em; }
 .stage.atlas.drafting .hd-m.now span, .stage.atlas.drafting .hd-m.now span b, .stage.atlas.drafting .hd-m:hover span b { color: var(--terra); }
 .stage.atlas.drafting .hd-m::after { content: ''; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; }
-.stage.atlas.drafting .hd-cap { position: absolute; transform: translate(0, -100%); width: 560px; padding: 0 0 4px; pointer-events: none; text-shadow: 0 0 5px var(--paper), 0 0 10px var(--paper); }
+.stage.atlas.drafting .hd-cap { position: absolute; transform: translate(0, -100%); width: 470px; padding: 0 0 4px; pointer-events: none; text-shadow: 0 0 5px var(--paper), 0 0 10px var(--paper); }
 .stage.atlas.drafting .hd-cap[hidden] { display: none; }
 .stage.atlas.drafting .hd-cap .ct { margin: 0 0 3px; font: 600 12px/16px var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--terra); }
 .stage.atlas.drafting .hd-cap .ct b { font-weight: 700; color: var(--terra); }
-.stage.atlas.drafting .hd-cap .cx { margin: 0; max-width: 520px; font: 400 13px/19px var(--font); color: #4A453F; }
+.stage.atlas.drafting .hd-cap .cx { margin: 0; max-width: 460px; font: 400 13px/19px var(--font); color: #4A453F; }
 
 /* ---- the estimate over the quote form: the configuration as a schedule, the total as a range ---- */
-.stage.atlas.drafting .quote-form { width: 392px; max-height: calc(100% - 236px); overflow-y: auto; }
+.stage.atlas.drafting .quote-form { max-height: calc(100% - 222px); overflow-y: auto; }
+.stage.atlas.drafting .quote-form label:has(textarea) { display: none; }
 .stage.atlas.drafting .quote-form .two > :only-child { grid-column: 1 / -1; }
 .stage.atlas.drafting .estimate { border: 1px solid rgba(47, 43, 39, .3); background: rgba(255, 255, 255, .35); }
 .stage.atlas.drafting .estimate .et { margin: 0; padding: 8px 12px 7px; border-bottom: 1px solid rgba(47, 43, 39, .22); font: 600 9.5px/12px var(--font); letter-spacing: .2em; text-transform: uppercase; color: var(--terra); }
 .stage.atlas.drafting .estimate dl { margin: 0; }
-.stage.atlas.drafting .estimate .er { display: grid; grid-template-columns: 96px 1fr; gap: 8px; padding: 7px 12px; border-bottom: 1px solid rgba(47, 43, 39, .12); }
+.stage.atlas.drafting .estimate .er { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; padding: 5px 12px; border-bottom: 1px solid rgba(47, 43, 39, .12); }
 .stage.atlas.drafting .estimate dt { font: 600 8.5px/15px var(--font); letter-spacing: .14em; text-transform: uppercase; color: #6B645A; }
-.stage.atlas.drafting .estimate dd { margin: 0; display: flex; justify-content: space-between; gap: 8px; font: 400 12px/15px var(--font); color: #4A453F; }
+.stage.atlas.drafting .estimate dd { margin: 0; display: flex; justify-content: space-between; gap: 8px; min-width: 0; font: 400 12px/15px var(--font); color: #4A453F; }
+.stage.atlas.drafting .estimate dd span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stage.atlas.drafting .estimate dd b { flex: none; font: 600 12px/15px var(--font); color: var(--rule); font-variant-numeric: tabular-nums; }
 .stage.atlas.drafting .estimate dd b.inc { font-weight: 500; color: #5E6A50; }
-.stage.atlas.drafting .estimate .etot { display: grid; gap: 2px; padding: 9px 12px 10px; background: var(--terra-soft); }
+.stage.atlas.drafting .estimate .etot { display: grid; gap: 1px; padding: 7px 12px 8px; background: var(--terra-soft); }
 .stage.atlas.drafting .estimate .etot span { font: 600 9px/12px var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
 .stage.atlas.drafting .estimate .etot b { font: 300 22px/27px var(--font); letter-spacing: -.01em; color: var(--rule); font-variant-numeric: tabular-nums; }
 .stage.atlas.drafting .estimate .etot small { font: 400 11px/14px var(--font); color: #6B645A; }
@@ -265,6 +294,10 @@ export const DRAFTING_CSS = `
 .stage.atlas.drafting.blueprint .station b { border-color: #FFFFFF; color: #FFFFFF; }
 .stage.atlas.drafting.blueprint .view::after, .stage.atlas.drafting.blueprint .view::before { filter: invert(1); }
 .stage.atlas.drafting.blueprint .estimate { background: rgba(255, 255, 255, .06); border-color: rgba(235, 243, 252, .4); }
+.stage.atlas.drafting.blueprint .counters .extra .chips button, .stage.atlas.drafting.blueprint .chipcard .chips button, .stage.atlas.drafting.blueprint .chips-label, .stage.atlas.drafting.blueprint .counters .lab,
+.stage.atlas.drafting.blueprint .nav button span, .stage.atlas.drafting.blueprint .tagline, .stage.atlas.drafting.blueprint .wordmark, .stage.atlas.drafting.blueprint .inspector .sl, .stage.atlas.drafting.blueprint .inspector .bar em,
+.stage.atlas.drafting.blueprint .inspector .rows dt, .stage.atlas.drafting.blueprint .info-card .ir dt, .stage.atlas.drafting.blueprint .info-card .ir dd, .stage.atlas.drafting.blueprint .inspector .rows dd, .stage.atlas.drafting.blueprint .inspector .bar b, .stage.atlas.drafting.blueprint .estimate dt { color: #DCE7F3; }
+.stage.atlas.drafting.blueprint .inspector .bar.theirs span { background: repeating-linear-gradient(135deg, rgba(235, 243, 252, .6) 0 1px, transparent 1px 5px); box-shadow: inset 0 0 0 1px rgba(235, 243, 252, .5); }
 .stage.atlas.drafting.blueprint .quote-form input, .stage.atlas.drafting.blueprint .quote-form select, .stage.atlas.drafting.blueprint .quote-form textarea { background: rgba(255, 255, 255, .08); color: #F2F6FB; }
 .stage.atlas.drafting.blueprint .quote-form .send { background: #FFFFFF; color: #1F4677; }
 
@@ -280,7 +313,7 @@ export const DRAFTING_CSS = `
 .stage.atlas.drafting .tour-pill .tsay { color: #4A453F; }
 .stage.atlas.drafting .tour-pill .bar { background: rgba(47, 43, 39, .12); }
 .stage.atlas.drafting .tour-pill .bar span { background: var(--terra); }
-.stage.atlas.drafting .quote-form { right: 30px; top: 30px; width: 330px; border-radius: 0; background: rgba(249, 247, 241, .99); -webkit-backdrop-filter: none; backdrop-filter: none;
+.stage.atlas.drafting .quote-form { right: 30px; top: 30px; width: 392px; gap: 7px; padding: 14px 16px 12px; border-radius: 0; background: rgba(249, 247, 241, .99); -webkit-backdrop-filter: none; backdrop-filter: none;
   box-shadow: 0 0 0 1px var(--hair), 4px 4px 0 rgba(47, 43, 39, .08); color: var(--rule); }
 .stage.atlas.drafting .quote-form h3 { font: 300 24px/28px var(--font); letter-spacing: -.01em; }
 .stage.atlas.drafting .quote-form .x { border-radius: 0; background: none; color: var(--rule); }

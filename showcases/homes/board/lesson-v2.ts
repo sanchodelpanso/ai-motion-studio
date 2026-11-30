@@ -24,6 +24,8 @@ const at = (stage: string, dsx: number, dsy: number, y: number, ortho: number): 
 // a station's bay on the line (parts/factory: LINE z0 1350, step 660), shifted so it sits left of the inspector
 const bay = (i: number): Orbit => { const [px, pz] = onSheet(...SHEET.build), [rx, rz] = onSheet(380, 0); return [px + rx, 160, pz + 1350 - 660 * i + rz, 45, 30, 6000, 30, 1500]; };
 const VIEWS: Record<string, { title: string; orbit: Orbit }> = {
+  // the opening: the client's home close, right of the frame's middle, the title on the paper at its left
+  hero: { title: 'A home, from drawing to doorstep', orbit: at('live', -1000, -120, 0, 2700) },
   overview: { title: 'The whole sheet', orbit: [269, 0, 184, 45, 30, 6000, 30, 12900] },
   design: { title: '01 Design', orbit: [-8195, 260, 1351, 45, 30, 6000, 30, 3800] },
   build: { title: '02 Build', orbit: [-3062, 260, -3274, 45, 30, 6000, 30, 4100] },
@@ -68,7 +70,7 @@ const hours = Array.from({ length: 33 }, (_, i) => { const m = 8 * 60 + i * 15; 
 const all = (ch: string, parts: string[]) => parts.map(p => `${p}.${ch}`);
 const knobs = {
   preset: { label: 'Home', stops: HOMES, notes: ['The Cabin: 2 modules', 'The Standard: 3 modules', 'The Family: 4 modules', 'The Compound: 5 modules'], drives: all('preset', ['studio', 'factory', 'access', 'site', 'village']), start: 'Family', style: 'chips', at: 'counters', ms: 60 },
-  clad: { label: 'Cladding', stops: CLADS, notes: ['The signature mix: birch, sage, charcoal', 'Birch ply', 'Sage board and batten', 'Charcoal standing seam'], drives: all('clad', ['studio', 'factory', 'access', 'site', 'village']), start: 'Signature mix', style: 'chips', at: 'counters', ms: 60 },
+  clad: { label: 'Cladding', stops: CLADS, notes: ['The signature mix: timber and charcoal, a sage accent', 'Birch ply', 'Sage board and batten', 'Charcoal standing seam'], drives: all('clad', ['studio', 'factory', 'access', 'site', 'village']), start: 'Signature mix', style: 'chips', at: 'counters', ms: 60 },
   roof: { label: 'Roof', stops: ROOFS, drives: all('roof', ['studio', 'factory', 'access', 'site', 'village']), start: 'Flat', style: 'chips', at: 'counters', ms: 60 },
   road: old.knobs.road,
   explode: old.knobs.explode,
@@ -82,16 +84,17 @@ const knobs = {
 };
 
 // ---- the figures: floor area, modules, weeks, price (k) by home × cladding × roof
-const BASE = [189, 248, 336, 402], CLAD_K = [5, 0, 3, 8], ROOF_K = [9, 11, 12, 14];
+// the base price by home (k), and roof and cladding by cladding × roof ($): the estimate's rows and Design's figure alike
+const BASE = [189, 248, 336, 402], RC = [[4800, 16300], [0, 11500], [3200, 14700], [7900, 19400]];
 const counters = [
-  { label: 'Floor area', knobs: ['preset'], values: [813, 1084, 1572, 1897], unit: 'sq ft' },
+  { label: 'Floor area', knobs: ['preset'], values: [796, 1061, 1539, 1857], unit: 'sq ft' },
   { label: 'Modules', knobs: ['preset'], values: [2, 3, 4, 5] },
   { label: 'Weeks to keys', knobs: ['preset'], values: [8, 9, 10, 11] },
-  { label: 'Price from', knobs: ['preset', 'clad', 'roof'], prefix: '$', unit: 'k', tight: true, values: BASE.map((b, i) => CLAD_K.map(c => [b + c, b + c + ROOF_K[i]])) },
+  { label: 'Price from', knobs: ['preset', 'clad', 'roof'], prefix: '$', unit: 'k', tight: true, values: BASE.map(b => RC.map(row => row.map(v => Math.round(b + v / 1000)))) },
 ];
 
 // ---- pins: stations (navigation), hotspots (cards)
-const STAGES: [string, string, string, string][] = [['design', '01', 'Design', 'Choose your home, its cladding, its roof'], ['build', '02', 'Build', 'Built indoors in five stations'], ['move', '03', 'Move', 'Test how it reaches your land'], ['set', '04', 'Set', 'Craned into place in one day'], ['live', '05', 'Live', 'Your home among its neighbours']];
+const STAGES: [string, string, string, string][] = [['design', '01', 'Design', 'Choose your home, its cladding, its roof'], ['build', '02', 'Build', 'Built indoors in five stations'], ['move', '03', 'Move', 'Test how it reaches your land'], ['set', '04', 'Set', 'Craned into place in one day'], ['live', '05', 'Live', 'Your home among its neighbors']];
 const pins: Record<string, unknown> = {};
 STAGES.forEach(([id, n, name, tip], i) => {
   pins[`st-${id}`] = { on: 'sheet', anchor: `head-${id}`, text: `${n} ${name}`, tip, look: 'station', go: id };
@@ -101,20 +104,20 @@ const STATIONS = ['Floor', 'Walls', 'Services', 'Cladding', 'Wrapped'];
 STATIONS.forEach((n, i) => { pins[`bay-${i + 1}`] = { on: 'factory', anchor: `st-${i + 1}`, text: `0${i + 1} ${n}`, look: 'station', go: `build-${i + 1}` }; });
 pins['open-wall'] = { on: 'factory', anchor: 'wall-pin', text: 'A Wall section', look: 'station', go: 'build-wall' };
 pins['open-joint'] = { on: 'site', anchor: 'joint-pin', text: 'A Module joint', look: 'station', go: 'set-joint' };
-const info = (on: string, anchor: string, text: string, inf: Record<string, unknown>, hl?: [string, number], quiet?: boolean) => ({ on, anchor, text, look: 'info', info: { ...inf, ...((on === 'studio' || on === 'site') && { side: 'left' }) }, ...(hl && { hl }), ...(quiet && { quiet }) });
+const info = (on: string, anchor: string, text: string, inf: Record<string, unknown>, hl?: [string, number], quiet?: boolean) => ({ on, anchor, text, look: 'info', info: { ...inf, ...(on === 'site' && { side: 'left' }), ...(on === 'studio' && { side: 'up' }) }, ...(hl && { hl }), ...((quiet || on === 'access') && { quiet: true }) });
 // Design: the modules
 const W = '13′-6″';
-pins['m-living'] = info('studio', 'm-living', 'Living', { kicker: 'Module · Living', title: 'Open Living Module', body: 'Floor-to-ceiling triple glazing along the long wall, an oak floor over radiant loops, the dining zone under a pre-wired pendant. Ships with every outlet and light already in.', rows: [['Size', `${W} × 39′-4″`], ['Floor area', '542 sq ft'], ['Ships', '100% finished']] }, ['studio.hl', 1], true);
-pins['m-kitchen'] = info('studio', 'm-kitchen', 'Kitchen', { kicker: 'Module · Kitchen', title: 'Kitchen Module', body: 'Full-height cabinetry, an induction hob, an oak island with seating; its water and waste stubbed through the marriage wall to the bath core next door.', rows: [['Size', `${W} × 19′-8″`], ['Floor area', '271 sq ft'], ['Ships', '100% finished']] }, ['studio.hl', 2], true);
-pins['m-bath'] = info('studio', 'm-bath', 'Bath core', { kicker: 'Module · Bath core', title: 'Wet-Wall Utility Hub', body: 'Pre-plumbed radiant floor manifold, 200A panel, heat-pump water heater, and tiled wet room. Ships 100% finished.', rows: [['Size', `${W} × 19′-8″`], ['Connections', 'Water, power, waste: one point']], stamp: 'Pressure tested' }, ['studio.hl', 3], true);
-pins['m-bedroom'] = info('studio', 'm-bedroom', 'Bedroom', { kicker: 'Module · Bedroom', title: 'Bedroom Module', body: 'Acoustic-insulated walls, a built-in wardrobe wall, operable triple-pane windows. Upstairs, it seats on steel locating pins over the modules below.', rows: [['Size', `{{preset|${W} × 19′-8″;${W} × 19′-8″;${W} × 35′-5″;${W} × 39′-4″}}`], ['Floor area', '{{preset|271 sq ft;271 sq ft;488 sq ft;542 sq ft}}']] }, ['studio.hl', 4], true);
-pins['m-bedroom2'] = info('studio', 'm-bedroom2', 'Bedroom 2', { kicker: 'Module · Bedroom', title: 'Second Bedroom', body: 'A short module over the bath core: a guest room or a study, its wardrobe wall built in, its window over the garden.', rows: [['Size', `${W} × 19′-8″`], ['Floor area', '271 sq ft']] }, ['studio.hl', 5], true);
+pins['m-living'] = info('studio', 'm-living', 'Living', { kicker: 'Module · Living', title: 'Open Living Module', body: 'Floor-to-ceiling triple glazing along the long wall, an oak floor over radiant loops, the dining zone under a pre-wired pendant. Ships with every outlet and light already in.', rows: [['Size', `${W} × 39′-4″`], ['Floor area', '531 sq ft'], ['Ships', '100% finished']] }, ['studio.hl', 1], true);
+pins['m-kitchen'] = info('studio', 'm-kitchen', 'Kitchen', { kicker: 'Module · Kitchen', title: 'Kitchen Module', body: 'Full-height cabinetry, an induction hob, an oak island with seating; its water and waste stubbed through the marriage wall to the bath core next door.', rows: [['Size', `${W} × 19′-8″`], ['Floor area', '265 sq ft'], ['Ships', '100% finished']] }, ['studio.hl', 2], true);
+pins['m-bath'] = info('studio', 'm-bath', 'Bath core', { kicker: 'Module · Bath core', title: 'Wet-Wall Utility Hub', body: 'Pre-plumbed radiant floor manifold, 200A panel, heat-pump water heater, and tiled wet room. Ships 100% finished.', rows: [['Size', `${W} × 19′-8″`], ['Hookup', 'Single point']], stamp: 'Pressure tested' }, ['studio.hl', 3], true);
+pins['m-bedroom'] = info('studio', 'm-bedroom', 'Bedroom', { kicker: 'Module · Bedroom', title: 'Bedroom Module', body: 'Acoustic-insulated walls, a built-in wardrobe wall, operable triple-pane windows. Upstairs, it seats on steel locating pins over the modules below.', rows: [['Size', `{{preset|${W} × 19′-8″;${W} × 19′-8″;${W} × 35′-5″;${W} × 39′-4″}}`], ['Floor area', '{{preset|265 sq ft;265 sq ft;478 sq ft;531 sq ft}}']] }, ['studio.hl', 4], true);
+pins['m-bedroom2'] = info('studio', 'm-bedroom2', 'Bedroom 2', { kicker: 'Module · Bedroom', title: 'Second Bedroom', body: 'A short module over the bath core: a guest room or a study, its wardrobe wall built in, its window over the garden.', rows: [['Size', `${W} × 19′-8″`], ['Floor area', '265 sq ft']] }, ['studio.hl', 5], true);
 // Move: the vehicles
-pins['mv-truck'] = info('access', 'truck', 'Truck & escort', { kicker: 'Live load', title: 'Low-bed with one pilot car', body: '{{roof|A flat roof rides at the module’s own height.;The gable rides hinged flat on its module and is raised on site.}}', rows: [['W', W], ['H', '{{roof|12′-7″;13′-1″}}'], ['L', '44′-0″'], ['Escorts', '1 pilot car'], ['Loads', '{{preset|2;3;4;5}} trucks']] });
-pins['mv-load'] = info('access', 'load', 'Wrapped module', { kicker: 'The load', title: 'Climate-sealed for the road', body: 'Climate-sealed in 7-mil marine shrink wrap — rated for 65 mph highway rain and snow.', stamp: 'DOT road certified' });
+pins['mv-truck'] = info('access', 'truck', 'Truck & escort', { kicker: 'Live load', title: 'Flatbed with one pilot car', body: '{{roof|A flat roof rides at the module’s own height.;The gable rides hinged flat on its module and is raised on site.}}', rows: [['W', W], ['H', '{{roof|12′-7″;13′-1″}}'], ['L', '44′-0″ deck'], ['Escorts', '1 pilot car'], ['Loads', '{{preset|2;3;4;5}} trucks']] });
+pins['mv-load'] = info('access', 'load', 'Wrapped module', { kicker: 'The load', title: 'Climate-sealed for the road', body: 'Climate-sealed in 7-mil marine shrink wrap — rated for 65 mph highway rain and snow.', stamp: 'DOT road certified' });
 // Set: how it connects
 const ART = {
-  pier: '<svg viewBox="0 0 268 118" fill="none" stroke="#2f2b27" stroke-width="1.2"><path d="M8 70h252" stroke="#8f897e"/><path d="M8 74l6-6M20 74l6-6M32 74l6-6M44 74l6-6M224 74l6-6M236 74l6-6M248 74l6-6" stroke="#8f897e" stroke-width=".8"/><rect x="60" y="18" width="148" height="18" fill="#e6d4b6"/><path d="M60 36h148" /><rect x="112" y="36" width="44" height="8" fill="#5d5a56"/><path d="M118 44v-8M150 44v-8"/><circle cx="122" cy="40" r="1.6" fill="#2f2b27"/><circle cx="146" cy="40" r="1.6" fill="#2f2b27"/><rect x="128" y="44" width="12" height="70" fill="#c9c4ba"/><path d="M118 88c10-6 22-6 32 0M118 100c10-6 22-6 32 0" stroke="#9b4a33" stroke-width="2"/><path d="M134 44v-28" stroke="#9b4a33" stroke-dasharray="2 3"/><text x="214" y="30" font-size="9" font-family="Inter, sans-serif" fill="#9b4a33" stroke="none" letter-spacing="1.2">FLOOR RIM</text><text x="164" y="46" font-size="9" font-family="Inter, sans-serif" fill="#9b4a33" stroke="none" letter-spacing="1.2">STEEL SADDLE</text><text x="164" y="96" font-size="9" font-family="Inter, sans-serif" fill="#9b4a33" stroke="none" letter-spacing="1.2">HELIX PLATES</text></svg>',
+  pier: '<svg viewBox="0 0 268 118" fill="none" stroke="#2f2b27" stroke-width="1.2"><path d="M8 70h252" stroke="#8f897e"/><path d="M8 74l6-6M20 74l6-6M32 74l6-6M44 74l6-6M224 74l6-6M236 74l6-6M248 74l6-6" stroke="#8f897e" stroke-width=".8"/><rect x="60" y="18" width="148" height="18" fill="#e6d4b6"/><path d="M60 36h148" /><rect x="112" y="36" width="44" height="8" fill="#5d5a56"/><path d="M118 44v-8M150 44v-8"/><circle cx="122" cy="40" r="1.6" fill="#2f2b27"/><circle cx="146" cy="40" r="1.6" fill="#2f2b27"/><rect x="128" y="44" width="12" height="70" fill="#c9c4ba"/><path d="M118 88c10-6 22-6 32 0M118 100c10-6 22-6 32 0" stroke="#9b4a33" stroke-width="2"/><path d="M134 44v-28" stroke="#9b4a33" stroke-dasharray="2 3"/><text x="262" y="30" text-anchor="end" font-size="9" font-family="Inter, sans-serif" fill="#9b4a33" stroke="none" letter-spacing="1.2">FLOOR RIM</text><text x="164" y="46" font-size="9" font-family="Inter, sans-serif" fill="#9b4a33" stroke="none" letter-spacing="1.2">STEEL SADDLE</text><text x="164" y="96" font-size="9" font-family="Inter, sans-serif" fill="#9b4a33" stroke="none" letter-spacing="1.2">HELIX PLATES</text></svg>',
   seam: '<svg viewBox="0 0 268 118" fill="none" stroke="#2f2b27" stroke-width="1.1"><defs><pattern id="fhw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#b99670" stroke-width="1"/></pattern></defs><g><rect x="22" y="12" width="94" height="88" fill="url(#fhw)"><animate attributeName="x" values="22;31;31;22" keyTimes="0;.45;.8;1" dur="2s" repeatCount="indefinite"/></rect><rect x="22" y="12" width="94" height="88" stroke-width="1.6"><animate attributeName="x" values="22;31;31;22" keyTimes="0;.45;.8;1" dur="2s" repeatCount="indefinite"/></rect></g><g><rect x="152" y="12" width="94" height="88" fill="url(#fhw)"><animate attributeName="x" values="152;143;143;152" keyTimes="0;.45;.8;1" dur="2s" repeatCount="indefinite"/></rect><rect x="152" y="12" width="94" height="88" stroke-width="1.6"><animate attributeName="x" values="152;143;143;152" keyTimes="0;.45;.8;1" dur="2s" repeatCount="indefinite"/></rect></g><g stroke="#9b4a33" stroke-width="1.6" fill="#f6efe2"><ellipse cx="134" cy="38" rx="11" ry="9"><animate attributeName="rx" values="11;6;6;11" keyTimes="0;.45;.8;1" dur="2s" repeatCount="indefinite"/><animate attributeName="ry" values="9;12;12;9" keyTimes="0;.45;.8;1" dur="2s" repeatCount="indefinite"/></ellipse><ellipse cx="134" cy="74" rx="11" ry="9"><animate attributeName="rx" values="11;6;6;11" keyTimes="0;.45;.8;1" dur="2s" repeatCount="indefinite"/><animate attributeName="ry" values="9;12;12;9" keyTimes="0;.45;.8;1" dur="2s" repeatCount="indefinite"/></ellipse></g><g stroke="#9b4a33" stroke-width="1" fill="none"><ellipse cx="134" cy="38" rx="4" ry="3.5"/><ellipse cx="134" cy="74" rx="4" ry="3.5"/></g><path d="M134 4v6M134 102v6" stroke="#9b4a33" stroke-dasharray="2 3"/><text x="134" y="116" font-size="10" font-family="Inter, sans-serif" fill="#9b4a33" stroke="none" letter-spacing="1.2" text-anchor="middle">DOUBLE-BULB GASKET · BOLTS @ 24″</text></svg>',
   umb: '<svg viewBox="0 0 268 118" fill="none" stroke="#2f2b27" stroke-width="1.2"><path d="M8 40h252" stroke="#8f897e"/><rect x="40" y="10" width="190" height="30" fill="#e6d4b6"/><text x="50" y="29" font-size="9" font-family="Inter, sans-serif" fill="#6b645a" stroke="none" letter-spacing="1.2">BATH CORE FLOOR</text><rect x="118" y="44" width="40" height="22" fill="#f2c27a"/><g stroke-width="2.2" stroke-dasharray="6 5"><path d="M126 66v40h-90" stroke="#3f3c39"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1.2s" repeatCount="indefinite"/></path><path d="M138 66v44h0" stroke="#b5734a"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1.2s" repeatCount="indefinite"/></path><path d="M150 66v40h90" stroke="#8f897e"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1.2s" repeatCount="indefinite"/></path></g><text x="40" y="100" font-size="8.5" font-family="Inter, sans-serif" fill="#3f3c39" stroke="none" letter-spacing="1">POWER</text><text x="162" y="100" font-size="8.5" font-family="Inter, sans-serif" fill="#6b645a" stroke="none" letter-spacing="1">WASTE</text><text x="142" y="116" font-size="8.5" font-family="Inter, sans-serif" fill="#b5734a" stroke="none" letter-spacing="1">WATER</text><text x="164" y="58" font-size="8.5" font-family="Inter, sans-serif" fill="#9b4a33" stroke="none" letter-spacing="1.1">MANIFOLD</text></svg>',
 };
@@ -126,13 +129,13 @@ pins['y-roof'] = info('village', 'y-roof', 'Solar roof', { kicker: 'Your home', 
 pins['y-glass'] = info('village', 'y-glass', 'Glazing', { kicker: 'Your home', title: 'Triple-Pane Low-E', body: 'Passive solar gain in winter, automated exterior shading ready for summer.' }, ['village.hl', 2]);
 pins['y-deck'] = info('village', 'y-deck', 'Deck', { kicker: 'Your home', title: 'Modular Cedar Deck', body: 'Ships flat-packed on the final truck and bolts directly to the floor chassis.' }, ['village.hl', 3]);
 // the neighbours as parts/village's HOUSES have them: [home, cladding, roof]; their names and set times
-const NEIGHBOURS: [string, number, number, number, string][] = [
-  ['The Okafor House', 2, 1, 0, '7 hrs'], ['The Miller Residence', 1, 2, 1, '6.5 hrs'], ['The Lindqvist House', 3, 3, 0, '8 hrs'],
+const NEIGHBOURS: [string, number, number, number, string?][] = [
+  ['The Okafor House', 2, 1, 0, '7 hrs'], ['The Miller Residence', 1, 2, 1, '6.5 hrs'], ['The Lindqvist House', 3, 0, 0, '8 hrs'],
   ['Hartley Cabin', 0, 2, 1, '4 hrs'], ['The Reyes Cabin', 0, 3, 1, '4.5 hrs'], ['The Brennan House', 1, 0, 0, '6 hrs'],
 ];
-NEIGHBOURS.forEach(([name, h, c, r, hrs], i) => {
+NEIGHBOURS.forEach(([name, h, c, r], i) => {
   const mods = [2, 3, 4, 5][h];
-  pins[`nb-${i + 1}`] = info('village', `n-${i + 1}`, '', { kicker: 'Completed home', title: name, body: `${mods} Modules, ${ROOFS[r]} Roof, ${CLADS[c]} Cladding · Set in ${hrs}`, rows: [['Home', `The ${HOMES[h]}`], ['Floor area', `${[813, 1084, 1572, 1897][h].toLocaleString('en-US')} sq ft`]], actions: [{ label: 'Load this config', set: { preset: HOMES[h], clad: CLADS[c], roof: ROOFS[r] } }] }, ['village.hl', 11 + i]);
+  pins[`nb-${i + 1}`] = info('village', `n-${i + 1}`, '', { kicker: 'Completed home', title: name, body: `${mods} Modules, ${ROOFS[r]} Roof, ${['Signature Mix', 'Birch', 'Sage', 'Charcoal'][c]} Cladding · Set in one day`, rows: [['Home', `The ${HOMES[h]}`], ['Crane picks', `${mods} × 18 min`], ['Floor area', `${[796, 1061, 1539, 1857][h].toLocaleString('en-US')} sq ft`]], actions: [{ label: 'Load this config', set: { preset: HOMES[h], clad: CLADS[c], roof: ROOFS[r] } }] }, ['village.hl', 11 + i]);
 });
 
 // ---- the steps
@@ -143,7 +146,7 @@ const INSPECT = [
   { title: 'Engineered Structural Chassis', body: 'Precision-milled LVL timber frame with R-42 closed-cell underbelly insulation and pre-routed radiant loops. Built on laser-leveled steel jigs.', stamp: 'Laser tolerance ±1/16″', saved: { ours: '2 days', theirs: '3 wks', k: 2 / 21 } },
   { title: 'Airtight Panelized Envelope', body: 'CNC-cut wall cassettes craned onto the chassis indoors. Triple-pane glazing installed before the home ever sees rain.', stamp: '0.6 ACH50 · Passive spec', saved: { ours: '3 days', theirs: '5 wks', k: 3 / 35 } },
   { title: 'Plug-and-Play Mechanicals', body: 'Electrical, plumbing, and ERV fresh-air ductwork run in open bays, pressure-tested, and documented before walls close.', stamp: '100% pressure tested', saved: { ours: '4 days', theirs: '6 wks', k: 4 / 42 } },
-  { title: 'Ventilated Rainscreen ({{clad}})', body: 'Factory-finished siding mounted over a 3/4″ drainage cavity. Zero on-site scaffolding or weather delays.', stamp: 'Moisture-sealed', saved: { ours: '3 days', theirs: '4 wks', k: 3 / 28 } },
+  { title: 'Ventilated Rainscreen ({{clad}})', body: 'Factory-finished siding mounted over a ¾″ drainage cavity. Zero on-site scaffolding or weather delays.', stamp: 'Moisture-sealed', saved: { ours: '3 days', theirs: '4 wks', k: 3 / 28 } },
   { title: 'Transit-Ready Weather Shield', body: 'Each module is heat-shrunk in UV-stabilized marine wrap and bolted to a custom steel transport cradle.', stamp: 'DOT road certified', rows: [['Prep', '1 day'], ['Your home', '{{preset|2;3;4;5}} loads, in set order']] },
 ];
 const stations = STATIONS.map((n, i) => ({
@@ -152,19 +155,21 @@ const stations = STATIONS.map((n, i) => ({
 }));
 const MOVE_INSPECT = [
   { kicker: 'Site access · Open lot', title: 'Direct Highway to Pad', body: 'Standard flatbed backs straight to the crane pad. Zero transfer staging required.', rows: [['Loads', '{{preset|2;3;4;5}} trucks · 1 pilot car each'], ['Est. delivery', 'Included in base']] },
-  { kicker: 'Site access · Wooded / narrow', title: 'Tight Country Lanes', body: 'Modules ship at 13′6″ max width to clear 14′ tree canopies and tight driveway turns without clearing mature trees.', rows: [['Loads', '{{preset|2;3;4;5}} trucks · 1 pilot car each'], ['Est. delivery', '+$3,400 a load']] },
-  { kicker: 'Site access · Steep / sloped', title: 'Off-Road Staging Transfer', body: 'Flatbeds stage at the nearest paved pullout; a hydraulic self-propelled transporter walks each module up grades up to 12%.', rows: [['Loads', '{{preset|2;3;4;5}} transfers'], ['Est. delivery', '+$6,800 a load']] },
+  { kicker: 'Site access · Wooded / narrow', title: 'Tight Country Lanes', body: 'Modules ship at 13′-6″ max width to clear 14′-0″ tree canopies and tight driveway turns without clearing mature trees.', rows: [['Loads', '{{preset|2;3;4;5}} trucks · 1 pilot car each'], ['Est. delivery', '+$3,400 a load']] },
+  { kicker: 'Site access · Steep / sloped', title: 'Off-Road Staging Transfer', body: 'Flatbeds stage at the nearest paved pullout; a tracked, self-propelled transporter walks each module up grades up to 12%.', rows: [['Loads', '{{preset|2;3;4;5}} transfers'], ['Est. delivery', '+$6,800 a load']] },
   { kicker: 'Site access · Low bridge', title: 'Standard DOT Envelope', body: 'Splitting the home into {{preset|2;3;4;5}} independent modules keeps every load under standard highway bridge heights—no utility line lifts required.', rows: [['Load height', '{{roof|12′-7″;13′-1″}}'], ['Est. delivery', '+$1,500 a load']] },
 ];
 const MARKS = [
-  { stop: '08:00', label: 'Rigged', title: 'Crane Rigged & Pad Verified', text: '120-ton mobile crane positioned on temporary steel mats. Laser-checked foundation piers ready for first pick.' },
+  { stop: '08:00', label: 'Rigged', title: 'Crane Rigged & Pad Verified', text: '120-ton mobile crane positioned on temporary steel mats. Laser-checked foundation piers ready for first pick. {{site|Open lot: each flatbed runs straight to the pad.;Wooded lane: flatbeds reach the pad under a 14′-0″ canopy.;Steep site: modules arrive on the tracked transporter at the transfer apron.;Low bridge: standard DOT loads, no detours.}}' },
   { stop: '09:30', label: 'Core set', title: 'Core Modules Set', text: 'Living and Bath Core modules flown in sequence (18 minutes per pick). Guided onto steel locating pins.' },
   { stop: '11:45', label: 'Bolt-up', title: 'Structural Bolt-Up', text: 'Crew torques inter-module steel tie plates and compresses structural acoustic gaskets.' },
-  { stop: '13:30', label: 'Sealed', title: 'Roof & Weather Seal', text: 'Roof ridges locked ({{roof}}), EPDM seam membranes heat-welded. Home is 100% weather-tight.' },
+  { stop: '13:30', label: 'Sealed', title: 'Roof & Weather Seal', text: '{{roof|Flat roof seams locked, EPDM seam membranes heat-welded;Gable raised on its hinges, ridge cap locked and sealed}}. Home is 100% weather-tight.' },
   { stop: '15:30', label: 'Hookup', title: 'Utility Manifold Hookup', text: 'Single-point water, power, and sewer umbilical connected beneath the Bath Core. Ready for final finish.' },
 ];
 const R = (stops: number[]) => ({ knob: 'xray', stops });
 const steps = [
+  { id: 'hero', layout: 'lab', set: { ...reset, hour: '12:30' }, flight: 1.5,
+    opening: { kicker: 'Fieldhouse Homes', title: 'A home,\nfrom drawing\nto doorstep.', body: 'Designed with you, built in our factory,\nset by crane in a day.', primary: { label: 'Explore how it’s made', go: 'overview' }, secondary: { label: 'Take Guided Tour', id: 'tour' } } },
   { id: 'overview', layout: 'lab', set: { ...reset }, pins: STAGES.map(([id]) => `st-${id}`) },
   { id: 'design', layout: 'lab', controls: ['preset', 'clad', 'roof', 'road'], counters: true, set: { ...reset }, pins: ['next-build', 'm-living', 'm-kitchen', 'm-bath', 'm-bedroom', 'm-bedroom2'],
     card: card('01 · Design', 'Start with your footprint.', 'Click any module to inspect its specs, or switch roof pitch and cladding to update the entire sheet.'),
@@ -191,8 +196,8 @@ const steps = [
     card: card('04 · Set — a joint', 'Bolted, sealed, connected.', 'Where one module sits on another: steel plates and bolts, a gasket against the weather, the services coupled through.'),
     handles: [{ knob: 'gap', on: 'site', from: 'gap-a', to: 'gap-b', label: 'Lift', side: -1, titleEnd: true }],
     callouts: old.steps.find((s: { id: string }) => s.id === 'set-joint').callouts },
-  { id: 'live', layout: 'lab', controls: ['dusk'], set: { hour: '16:00', gap: 'Closed', bay: 'Line' }, pins: ['y-roof', 'y-glass', 'y-deck', 'nb-1', 'nb-2', 'nb-3', 'nb-4', 'nb-5', 'nb-6'],
-    card: card('05 · Live', 'Your home, among neighbours.', 'Switch to Evening to see the home glow, or click neighboring Fieldhouses to explore real configurations.'),
+  { id: 'live', layout: 'lab', controls: ['dusk'], set: { hour: '12:30', gap: 'Closed', bay: 'Line' }, pins: ['y-roof', 'y-glass', 'y-deck', 'nb-1', 'nb-2', 'nb-3', 'nb-4', 'nb-5', 'nb-6'],
+    card: card('05 · Live', 'Your home, among neighbors.', 'Switch to Evening to see the home glow, or click neighboring Fieldhouses to explore real configurations.'),
     callouts: [{ on: 'village', anchor: 'yours', text: 'Your home', at: [722, 262], hl: ['village.hl', 2] }] },
 ];
 
@@ -227,8 +232,8 @@ const lesson = {
     estimate: {
       title: 'Your configuration',
       rows: [
-        { label: 'Layout', text: 'The {{preset}} ({{preset|813;1,084;1,572;1,897}} sq ft)', cost: { knobs: ['preset'], values: BASE.map(b => b * 1000) } },
-        { label: 'Roof & cladding', text: '{{roof}} roof · {{clad}}', plus: true, cost: { knobs: ['clad', 'roof'], values: [[4800, 16300], [0, 11500], [3200, 14700], [7900, 19400]] } },
+        { label: 'Layout', text: 'The {{preset}} · {{preset|796;1,061;1,539;1,857}} sq ft', cost: { knobs: ['preset'], values: BASE.map(b => b * 1000) } },
+        { label: 'Roof & cladding', text: '{{roof}} roof · {{clad}}', plus: true, cost: { knobs: ['clad', 'roof'], values: RC } },
         { label: 'Site delivery', text: '{{site}}', est: true, cost: { knobs: ['site', 'preset'], values: [[0, 0, 0, 0], [6800, 10200, 13600, 17000], [13600, 20400, 27200, 34000], [3000, 4500, 6000, 7500]] } },
         { label: 'One-day crane set', text: 'Crane, crew and rigging' },
       ],

@@ -330,7 +330,7 @@ export function journeyPanel(lesson: Lesson, step: Step, on: JourneyHandlers & {
   } else {
     if (step.cta) { const b = h('button', { class: 'primary', type: 'button' }, esc(step.cta.label)); b.onclick = () => on.cta(step.cta!.id); root.append(b); }
     const back = h('button', { class: 'back', type: 'button' }, esc(step.secondary?.label ?? 'Back to the map'));
-    back.onclick = () => (step.secondary ? on.open(step.secondary.go) : on.home()); root.append(back);
+    back.onclick = () => (step.secondary?.go ? on.open(step.secondary.go) : on.home()); root.append(back);
   }
   return root;
 }

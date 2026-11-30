@@ -39,7 +39,12 @@ function build(p) {
     if (t.open) { const beams = new THREE.Group(); for (let k = 0; k < 6; k++) { const b = pbox(10, 12, W - 10, FH.floorEdge); b.position.set(-L / 2 + 40 + k * (L - 80) / 5, H0 - 12, 0); beams.add(b); } for (const zz of [-W / 2 + 6, W / 2 - 6]) { const r = pbox(L - 20, 14, 10, FH.floorEdge); r.position.set(0, H0 - 26, zz); beams.add(r); } mergeStatic(beams); m.add(beams); }
     const pl = texBox(L - 40, B, W - 40, 'concrete'); pl.position.set(at[0], 0, at[2]); g.add(pl);
     const lab = lettering([{ text: t.name.toUpperCase(), px: 13, weight: 600, col: P.terra, track: .18 }], { scale: 4.6, base: 'middle', turn: ALONG_Z });
-    lab.position.set(at[0] + L / 2 + 110, 2, at[2] + W / 2 - 30); g.add(lod(lab, 7000));   // (close up only: too small to read on the whole sheet, as the sheet's own words)
+    // (the names in one group shown close up only; inside it, the name or the name counted twice)
+    const names = lod(new THREE.Group(), 7000); g.add(names);
+    lab.position.set(at[0] + L / 2 + 110, 2, at[2] + W / 2 - 30); names.add(lab);
+    const two = lettering([{ text: `${t.name.toUpperCase()} ×2`, px: 13, weight: 600, col: P.terra, track: .18 }], { scale: 4.6, base: 'middle', turn: ALONG_Z });
+    two.position.copy(lab.position); two.visible = false; names.add(two);
+    (S.types ??= []).push({ room: t.room, obj: m, lab, two });   // (close up only: too small to read on the whole sheet, as the sheet's own words)
     z -= W + ROW.gap;
   });
   const zEnd = z + ROW.gap;
@@ -47,14 +52,18 @@ function build(p) {
   { const x = ROW.x + 600 + 260, ticks = [[x, 2, ROW.z0], [x, 2, zEnd]]; let zz = ROW.z0; for (const t of TYPES) { ticks.push(...slash(x, 2, zz), ...slash(x, 2, zz - t.size[2])); zz -= t.size[2] + ROW.gap; } g.add(solidLines(ticks, { col: P.terra, w: 1, opacity: .9 })); }
   A.lineup = [O[0] + ROW.x - 600, 320, O[1] + ROW.z0 - 200];
   // ---- the arrows from the row to the home: STACK and ADD, dashed arcs in the air with their words
+  // (each arc in a group of its own: STACK shows only for a home with an upper floor)
   const arc = (a, b, h, word, at = .5) => {
+    const grp = new THREE.Group(), outer = g; g.add(grp);
     const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(...a), new THREE.Vector3((a[0] + b[0]) / 2, h, (a[2] + b[2]) / 2), new THREE.Vector3(...b)), seg = [];
     for (let i = 0; i < 40; i++) seg.push(c.getPoint(i / 40).toArray(), c.getPoint((i + 1) / 40).toArray());
-    g.add(dotted(seg, { col: P.terra, w: 1.4, dash: 30, gap: 26, opacity: .85 }));
-    const e = c.getPoint(1), d = c.getTangent(1), hd = arrowHead([e.x, e.y, e.z], [d.x, d.z], P.terra, 1.2); hd.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); g.add(hd);
-    const m = c.getPoint(at), lab = lettering([{ text: word, px: 13, weight: 700, col: P.terra, track: .22 }], { scale: 4.6, align: 'center', base: 'bottom' }); lab.position.set(m.x, m.y + 30, m.z); lod(lab, 7000); g.add(lab);
+    grp.add(dotted(seg, { col: P.terra, w: 1.4, dash: 30, gap: 26, opacity: .85 }));
+    const e = c.getPoint(1), d = c.getTangent(1), hd = arrowHead([e.x, e.y, e.z], [d.x, d.z], P.terra, 1.2); hd.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); grp.add(hd);
+    void outer;
+    const m = c.getPoint(at), lab = lettering([{ text: word, px: 13, weight: 700, col: P.terra, track: .22 }], { scale: 4.6, align: 'center', base: 'bottom' }); lab.position.set(m.x, m.y + 30, m.z); lod(lab, 7000); grp.add(lab);
+    return grp;
   };
-  arc([ROW.x + 150, 420, ROW.z0 - 650], [HOME[0] - 420, 780, HOME[2] + 40], 3600, 'STACK');
+  S.stackArc = arc([ROW.x + 150, 420, ROW.z0 - 650], [HOME[0] - 420, 780, HOME[2] + 40], 3600, 'STACK');
   arc([ROW.x + 250, 420, zEnd + 450], [HOME[0] - 560, 460, HOME[2] - 520], 1750, 'ADD');
   // ---- the home's own marks, trees, people; the dotted lines of its explode and of the road limits (written as they change)
   // (the first tree stands at the row's far end, by the figure, on paper the step's card leaves clear; the figure by the
@@ -139,35 +148,54 @@ function update(root, p, ch) {
   for (const m of H.mods) { const r = m.userData.spec.room, k = r === 'bedroom' && byKey['m-bedroom'] ? 'm-bedroom2' : `m-${r}`; if (!byKey[k]) byKey[k] = m; }
   // (on its top where nothing stands over it, nearest its middle and a little toward the camera; else its front face)
   const covered = (m, x, z) => H.mods.some(o => o !== m && o.position.y > m.position.y + 50 && Math.abs(x - o.position.x) < o.userData.spec.size[0] / 2 && Math.abs(z - o.position.z) < o.userData.spec.size[2] / 2);
+  // (each mark at least ~50 px from the others on screen: the best place on its module that keeps that distance)
+  const scr = (x, y, z) => [(x - z) * .7071, (x + z) * .3536 - y * .866], placed = [];
+  if (S.stackArc) S.stackArc.visible = H.mods.some(m => m.userData.rest[1] > 100);
+  // the kit row: the types this home uses at full strength, the others faded back; a type used twice counted
+  { const n = {}; for (const m of H.mods) n[m.userData.spec.room] = (n[m.userData.spec.room] ?? 0) + 1;
+    const fk = `${pi}|${FH.kit ? 1 : 0}`;
+    if (fk !== S.typeKey) { S.typeKey = fk; for (const t of S.types ?? []) { const used = t.room === 'porch' || (n[t.room] ?? 0) > 0; fadeTo(t.obj, used ? 1 : .28); const twice = (n[t.room] ?? 0) > 1; fadeTo(t.lab, used ? 1 : .4); t.lab.visible = !twice; t.two.visible = twice; } } }
   for (const k of KEYS) {
     const m = byKey[k]; if (!m) { A[k] = null; continue; }
-    const [L, , Wm] = m.userData.spec.size, up = m.userData.roof.position.y > H0 + 8 ? 0 : 24;
-    let best = null, bs = -1e9;
-    for (let i = 0; i <= 8; i++) for (let j = 0; j <= 4; j++) { const u = -.4 + i * .1, v = -.36 + j * .18, x = m.position.x + u * L, z = m.position.z + v * Wm; if (covered(m, x, z)) continue; const sc = -(Math.abs(u) * 1.6 + Math.abs(v)) + (u + v) * .1; if (sc > bs) { bs = sc; best = [x, z]; } }
-    A[k] = best ? [O[0] + S.at[0] + best[0], m.position.y + H0 + up, O[1] + S.at[2] + best[1]] : [O[0] + S.at[0] + m.position.x + L * .25, m.position.y + H0 * .55, O[1] + S.at[2] + m.position.z + Wm / 2];
+    const [L, , Wm] = m.userData.spec.size, up = m.userData.roof.position.y > H0 + 8 ? 0 : 24, cands = [];
+    for (let i = 0; i <= 8; i++) for (let j = 0; j <= 4; j++) { const u = -.4 + i * .1, v = -.36 + j * .18, x = m.position.x + u * L, z = m.position.z + v * Wm; if (covered(m, x, z)) continue; cands.push({ p: [x, m.position.y + H0 + up, z], sc: -(Math.abs(u) * 1.6 + Math.abs(v)) + (u + v) * .1 }); }
+    for (const fu of [.25, -.25, 0]) cands.push({ p: [m.position.x + L * fu, m.position.y + H0 * .55, m.position.z + Wm / 2], sc: -3 - Math.abs(fu) });
+    // (a module enclosed on every side the camera sees, as the Compound's bath core: its far end and back as a last resort)
+    cands.push({ p: [m.position.x - L / 2, m.position.y + H0 * .6, m.position.z], sc: -5 }, { p: [m.position.x - L / 4, m.position.y + H0 * .6, m.position.z - Wm / 2], sc: -5.5 });
+    cands.sort((a, b) => b.sc - a.sc);
+    const ok = cands.find(c => { const s = scr(...c.p); return placed.every(q => Math.hypot(q[0] - s[0], q[1] - s[1]) > 240); }) ?? cands[0];
+    placed.push(scr(...ok.p));
+    A[k] = [O[0] + S.at[0] + ok.p[0], ok.p[1], O[1] + S.at[2] + ok.p[2]];
   }
   const hl = Math.round(ch.hl ?? 0), hm = hl >= 1 && hl <= 5 ? byKey[KEYS[hl - 1]] : null, hk = `${hl}|${ld}|${hm ? hm.position.toArray().map(v => v.toFixed(0)).join(',') : ''}`;
   if (hk !== S.lastHl) {
     S.lastHl = hk;
     if (S.hlG) { g.remove(S.hlG); S.hlG = null; }
-    if (hm && !dropping) S.hlG = outlineOf(hm, S.at), g.add(S.hlG);
+    if (hm && !dropping) S.hlG = outlineOf(hm, S.at, H), g.add(S.hlG);
   }
 }
 
 /** A module's outline in terracotta and its two dimensions, as a drawing marks the piece it is talking about: the
  * length along its front edge, the width along its right end, each a dimension line with slashes and its figure. */
-function outlineOf(m, at) {
+function outlineOf(m, at, home) {
   const G = new THREE.Group(), [L, , W] = m.userData.spec.size, H = H0 + 22, p = m.position, x0 = at[0] + p.x - L / 2, x1 = x0 + L, z0 = at[2] + p.z - W / 2, z1 = z0 + W, y0 = p.y - 2, y1 = p.y + H;
   const c = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], seg = [];
   for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) seg.push(c[a], c[b]);
   const box = solidLines(seg, { col: P.terra, w: 2.2, opacity: 1 }); box.renderOrder = 40; box.material.depthTest = false; G.add(box);
-  const off = 90, yl = y0 + 2, dims = [];
-  // the length, out in front of the front edge; the width, out beyond the right end
-  dims.push([x0, yl, z1 + off], [x1, yl, z1 + off], [x0, yl, z1 + 10], [x0, yl, z1 + off + 30], [x1, yl, z1 + 10], [x1, yl, z1 + off + 30], ...slash(x0, yl, z1 + off), ...slash(x1, yl, z1 + off));
-  dims.push([x1 + off, yl, z0], [x1 + off, yl, z1], [x1 + 10, yl, z0], [x1 + off + 30, yl, z0], [x1 + 10, yl, z1], [x1 + off + 30, yl, z1], ...slash(x1 + off, yl, z0), ...slash(x1 + off, yl, z1));
+  // the dimensions on the ground, out in front of the whole house and beyond its right end (clear of the other modules,
+  // the rails and the porch), dotted plumb lines down from the module's corners to them
+  // (the width at the house's left end: the right end runs toward the title block's corner)
+  let hz = z1, hx = x0; for (const o of home?.mods ?? []) { const [lo, , wo] = o.userData.spec.size; hz = Math.max(hz, at[2] + o.position.z + wo / 2); hx = Math.min(hx, at[0] + o.position.x - lo / 2); }
+  const yl = 3, fz = hz + 140, rx = hx - 140, dims = [];
+  dims.push([x0, yl, fz], [x1, yl, fz], [x0, yl, fz - 40], [x0, yl, fz + 30], [x1, yl, fz - 40], [x1, yl, fz + 30], ...slash(x0, yl, fz), ...slash(x1, yl, fz));
+  // (the width only for a module at the house's front-left corner: further back, its line would fall over the modules in front)
+  const corner = Math.abs(z1 - hz) < 5 && Math.abs(x0 - hx) < 5;
+  if (corner) dims.push([rx, yl, z0], [rx, yl, z1], [rx + 40, yl, z0], [rx - 30, yl, z0], [rx + 40, yl, z1], [rx - 30, yl, z1], ...slash(rx, yl, z0), ...slash(rx, yl, z1));
+  const plumb = [[x0, y0, z1], [x0, yl, z1], [x0, yl, z1], [x0, yl, fz - 40], [x1, y0, z1], [x1, yl, z1], [x1, yl, z1], [x1, yl, fz - 40], ...(corner ? [[x0, yl, z0], [rx + 40, yl, z0], [x0, y0, z0], [x0, yl, z0]] : [])];
+  const pl = dotted(plumb, { col: P.terra, w: 1.1, dash: 10, gap: 8, opacity: .9 }); pl.renderOrder = 40; G.add(pl);   // (hidden where the house stands in front of it)
   const dl = solidLines(dims, { col: P.terra, w: 1.3, opacity: 1 }); dl.renderOrder = 40; dl.material.depthTest = false; G.add(dl);
-  const word = (text, x, z, turn) => { const l = lettering([{ text, px: 13, weight: 700, col: P.terra, track: .12 }], { scale: 4.6, align: 'center', base: 'bottom', turn }); l.position.set(x, yl + 4, z); l.renderOrder = 41; l.traverse(o => { if (o.material) o.material.depthTest = false; }); return l; };
-  G.add(word(feet(L), (x0 + x1) / 2, z1 + off + 20, -ALONG_Z));
-  G.add(word(feet(W === 420 ? 411.5 : W), x1 + off + 20, (z0 + z1) / 2, ALONG_Z));   // (a module's nominal width, as the road limits have it: 13′-6″)
+  const word = (text, x, z, turn) => { const l = lettering([{ text, px: 13, weight: 700, col: P.terra, track: .12 }], { scale: 4.6, align: 'center', base: 'top', turn }); l.position.set(x, yl + 4, z); l.renderOrder = 41; l.traverse(o => { if (o.material) o.material.depthTest = false; }); return l; };
+  G.add(word(feet(L), (x0 + x1) / 2, fz + 50, -ALONG_Z));
+  if (corner) G.add(word(feet(W === 420 ? 411.5 : W), rx - 70, (z0 + z1) / 2, ALONG_Z));   // (a module's nominal width, as the road limits have it: 13′-6″)
   return G;
 }

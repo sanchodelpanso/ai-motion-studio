@@ -15,9 +15,9 @@ const SITES = ['open', 'wooded', 'steep', 'bridge'];
 // loop's length (s), where the pad lies [across, down, w, d] (sheet cm)
 const SCENE = {
   open: { road: [[-3400, -650], [-2300, -480], [-1200, -250], [0, 60], [700, 330], [1150, 520]], stop: 1, loop: 15, pad: [980, -320, 1500, 700] },
-  wooded: { road: [[-3400, -300], [-2500, -700], [-1600, -350], [-900, 300], [-100, 450], [600, 50], [1250, -250]], stop: 1, loop: 18, pad: [1850, -250, 1200, 600] },
-  steep: { road: [[-3400, 1560], [-2300, 1420], [-1300, 1280], [-450, 1200]], stop: 1, loop: 24, pad: [1150, -720, 1300, 600], climb: [[-250, 990], [150, 650], [520, 260], [860, -180], [1020, -520]] },
-  bridge: { road: [[-3300, 800], [-2000, 550], [-700, 300], [600, 50], [1900, -200], [3200, -450]], stop: .96, loop: 15, pad: null },
+  wooded: { road: [[-3400, -300], [-2500, -700], [-1600, -350], [-900, 300], [-100, 450], [600, 50], [1250, -250]], stop: .9, loop: 15, pad: [1850, -250, 1200, 600] },
+  steep: { road: [[-3400, 1560], [-2300, 1420], [-1300, 1280], [-450, 1200], [500, 1160], [1500, 1200], [2400, 1300]], stopAt: [-450, 1200], stop: 1, loop: 24, pad: [1150, -720, 1300, 600], climb: [[-250, 990], [150, 650], [520, 260], [860, -180], [1020, -520]] },
+  bridge: { road: [[-3300, 800], [-2000, 550], [-700, 300], [600, 50], [1900, -200], [3200, -450]], stop: .74, loop: 15, pad: null },
 };
 const RISE = 380;   // the steep site's pad above the pullout (a 12 % grade over the climb)
 
@@ -30,6 +30,8 @@ function build(p) {
     const pts = sc.road.map(([a, b]) => { const [x, z] = W(a, b); return new THREE.Vector3(x, 0, z); });
     const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', .5), len = curve.getLength();
     const st = S.scenes[id] = { G, curve, len, stopS: len * sc.stop - 120 };
+    // (a stop given as a point of the sheet: the road's nearest point to it)
+    if (sc.stopAt) { const [ax, az] = W(...sc.stopAt); let best = 0, bd = 1e12; for (let i = 0; i <= 600; i++) { const q = curve.getPointAt(i / 600), d = Math.hypot(q.x - ax, q.z - az); if (d < bd) { bd = d; best = i / 600; } } st.stopS = best * len - 120; }
     // the ground: contours and the pad cut out of them (the steep site draws its own hill)
     const padW = sc.pad ? (() => { const [cx, cz] = W(sc.pad[0], sc.pad[1]); return [cx, cz]; })() : null;
     G.add(groundOf({ pads: padW ? [[padW[0], padW[1], sc.pad[2] * 1.1, sc.pad[3] * 1.6, 5]] : [], hills: [[-2600, -2400, 2200, 4], [2600, 2600, 2400, 4], [2800, -2600, 1600, 3]], step: .22 }));
@@ -39,7 +41,7 @@ function build(p) {
     st.half = half;
     if (padW) { const pad = sitePad(id === 'open' ? 3 : 2); pad.position.set(padW[0], id === 'steep' ? RISE : 0, padW[1]); G.add(pad); st.pad = [padW[0], id === 'steep' ? RISE : 0, padW[1]]; }
     if (id === 'open') {
-      treesAt(G, [[-2600, 1500, 600, 'round', 3], [2600, -1600, 560, 'round', 6], [-200, -2700, 640, 'bare', 2], [3100, 1600, 520, 'round', 9]]);
+      treesAt(G, [[-1485, 2334, 600, 'round', 3], [2600, -1600, 560, 'round', 6], [-200, -2700, 640, 'bare', 2], [3100, 1600, 520, 'round', 9]]);
       peopleAt(G, [[st.pad[0] - 300, st.pad[2] + 700, 2.4], [st.pad[0] + 650, st.pad[2] + 420, .5, 'walk']]);
       const l = lettering([{ text: 'HIGHWAY → PAD · NO TRANSFER', px: 12, weight: 700, col: P.terra, track: .2 }], { scale: 4.6, base: 'bottom', turn: Math.atan2(.35355 * 0 + .5 * 0, 1) - .464 });
       const [lx, lz] = W(-1500, -150); l.position.set(lx, 2, lz); G.add(lod(l, 7000));
@@ -69,11 +71,11 @@ function build(p) {
       G.add(hillOf(st.hAt, [pcx, pcz], R1 + 500));
       G.add(roadOf(curve, 380, 0));
       G.add(roadOf(climb, 300, 0, st.hAt));
-      for (const [sx, sy, h, sd] of [[-2900, 450, 640, 4], [-2300, 650, 720, 8], [-700, -1250, 600, 11], [1600, 300, 600, 3], [-2600, 150, 560, 6], [300, -1150, 660, 9]]) { const [x, z] = W(sx, sy), t = inkTree({ h, kind: 'pine', seed: sd }); t.position.set(x, st.hAt(x, z), z); G.add(t); }
+      for (const [sx, sy, h, sd] of [[-2900, 450, 640, 4], [-2300, 650, 720, 8], [-700, -1250, 600, 11], [1600, 300, 600, 3], [-2600, 150, 560, 6], [300, -1150, 660, 9]]) treesAt(G, [[...W(sx, sy), h, 'pine', sd]], null, st.hAt);
       const l = lettering([{ text: '12% GRADE · TRACKED TRANSPORTER', px: 12, weight: 700, col: P.terra, track: .2 }], { scale: 4.6, base: 'bottom', turn: -1.03 });
       const q = climb.getPointAt(.45), qn = climb.getTangentAt(.45); l.position.set(q.x + qn.z * 520, st.hAt(q.x, q.z) + 4, q.z - qn.x * 520); G.add(lod(l, 7000));
       const pull = lettering([{ text: 'PAVED PULLOUT · TRANSFER', px: 12, weight: 700, col: P.terra, track: .2 }], { scale: 4.6, base: 'bottom', turn: -.2 });
-      const [px, pz] = W(-1500, 1350); pull.position.set(px, 2, pz); G.add(lod(pull, 7000));
+      const [px, pz] = W(-2700, 1700); pull.position.set(px, 2, pz); G.add(lod(pull, 7000));
     }
     if (id === 'bridge') {
       // a steel truss over the road on two abutments, a clearance gauge on the near one, the posted height on the girder
@@ -82,7 +84,7 @@ function build(p) {
       const near = (Math.cos(yaw) - Math.sin(yaw)) >= 0 ? 1 : -1;
       const br = trussOf(1900, 560, near); br.position.set(q.x, 0, q.z); br.rotation.y = yaw; G.add(br);
       st.bridge = { at: [q.x, q.z], n: [n.x, n.z], d: [d.x, d.z], u, near };
-      treesAt(G, [[...W(-2400, -1200), 600, 'round', 2], [...W(2500, 1200), 560, 'round', 5], [...W(-500, -1500), 640, 'bare', 6]].map(x => x));
+      treesAt(G, [[...W(-2900, -400), 600, 'round', 2], [...W(2500, 1200), 560, 'round', 5], [...W(-500, -1500), 640, 'bare', 6]].map(x => x));
       st.okWord = null; st.gaugeLine = solidLines([[0, 0, 0], [0, 1, 0]], { col: P.terra, w: 1.4, opacity: 1 }); st.gaugeLine.renderOrder = 30; st.gaugeLine.material.depthTest = false; G.add(st.gaugeLine);
     }
     // the escort, the truck, the load (laid when the kit lands and when the home changes)
@@ -104,7 +106,7 @@ function roadOf(curve, half, y, h) {
   const n = 160, pos = [], idx = [], edge = [[], []];
   for (let i = 0; i <= n; i++) {
     const q = curve.getPointAt(i / n), d = curve.getTangentAt(i / n), nx = -d.z, nz = d.x;
-    for (const s of [-1, 1]) { const x = q.x + nx * half * s, z = q.z + nz * half * s, yy = (h ? h(x, z) + 30 : 0) + y + 1.2; pos.push(x, yy, z); edge[s < 0 ? 0 : 1].push([x, yy + .5, z]); }
+    for (const s of [-1, 1]) { const x = q.x + nx * half * s, z = q.z + nz * half * s, yy = (h ? h(x, z) + 30 : 0) + y + 5; pos.push(x, yy, z); edge[s < 0 ? 0 : 1].push([x, yy + .5, z]); }
     if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
@@ -112,7 +114,7 @@ function roadOf(curve, half, y, h) {
   const G = new THREE.Group(); G.add(m);
   for (const e of edge) G.add(solidLines(segs(e), { col: P.line, w: 1, opacity: .7 }));
   // the centre line, dashed
-  const c = []; for (let i = 0; i < n; i++) { const a = curve.getPointAt(i / n), b = curve.getPointAt((i + 1) / n); c.push([a.x, (h ? h(a.x, a.z) + 30 : 0) + y + 2, a.z], [b.x, (h ? h(b.x, b.z) + 30 : 0) + y + 2, b.z]); }
+  const c = []; for (let i = 0; i < n; i++) { const a = curve.getPointAt(i / n), b = curve.getPointAt((i + 1) / n); c.push([a.x, (h ? h(a.x, a.z) + 30 : 0) + y + 6, a.z], [b.x, (h ? h(b.x, b.z) + 30 : 0) + y + 6, b.z]); }
   G.add(dotted(c, { col: P.line, w: .9, dash: 40, gap: 40, opacity: .45 }));
   return G;
 }
@@ -240,11 +242,16 @@ function update(root, p, ch) {
   const span = sc.loop, lt = ((t - S.t0) % span + span) % span, n = Math.max(1, S.mods?.length ?? 1), load = Math.floor((t - S.t0) / span) % n;
   st.loads?.forEach((l, i) => { l.visible = i === load; });
   const L = st.loads?.[load], drive = id === 'steep' ? 9 : 10, ease = (k) => k < 1 ? 1 - Math.pow(1 - k, 2.2) : 1;
-  const sTr = st.stopS * ease(Math.min(1, lt / drive)), vTr = lt < drive ? 400 : 0;
+  let sTr = st.stopS * ease(Math.min(1, lt / drive)), vTr = lt < drive ? 400 : 0;
+  // (the steep site's emptied truck pulls away once the module is across, gathering speed, and fades as it goes)
+  const away = id === 'steep' ? Math.max(0, lt - 13.3) : 0, goneK = id === 'steep' ? Math.max(0, Math.min(1, (lt - 14.2) / 1.6)) : 0;
+  if (away > 0) { sTr = Math.min(st.len - 20, st.stopS + 260 * away * away); vTr = 520 * away; }
   // (the escort leads by 22 m and pulls aside at the end)
   if (st.escort) {
-    const se = Math.min(st.len - 10, sTr + 2200 + (id === 'bridge' ? 600 : 0)), q = st.curve.getPointAt(se / st.len), d = st.curve.getTangentAt(se / st.len);
-    st.escort.position.set(q.x - d.z * (lt > drive ? 260 : 0), 0, q.z + d.x * (lt > drive ? 260 : 0)); st.escort.rotation.y = Math.atan2(-d.z, d.x);
+    // (it leads by 22 m; where the road runs out ahead of it, it pulls off to the far side, clear of the rig)
+    const want = sTr + 2200 + (id === 'bridge' ? -300 : 0), se = Math.min(st.len - 10, want), q = st.curve.getPointAt(se / st.len), d = st.curve.getTangentAt(se / st.len);
+    const off = Math.min(1000, Math.max(lt > drive ? 260 : 0, (want - se) * .9)), sgn = (-d.z + d.x) > 0 ? -1 : 1;
+    st.escort.position.set(q.x - d.z * off * sgn + d.x * Math.min(400, (want - se) * .3), 0, q.z + d.x * off * sgn + d.z * Math.min(400, (want - se) * .3)); st.escort.rotation.y = Math.atan2(-d.z, d.x) + sgn * Math.min(.5, (want - se) / 1500);
     for (const b of st.beacons ?? []) b.material = Math.sin(t * 9) > 0 ? (FH.beaconOn ??= glowMat('#f2a23a', 1.6)) : (FH.beaconOff ??= mat('#d9a658'));
     A.escort = W(q.x, 300, q.z);
   }
@@ -256,17 +263,21 @@ function update(root, p, ch) {
     if (id === 'steep' && st.crawler) {
       // the crawler waits beside the pullout; at 11 s the module slides across onto it (2 s), at 14 s it climbs
       // (it waits beside where the truck's deck stops: worked out from the stop, not from the truck on its way in)
-      const side = 780, kp = st.curve.getPointAt(st.stopS / st.len), tl = st.curve.getPointAt(Math.max(0, (st.stopS + TD.bogie) / st.len)), sh = Math.atan2(-(kp.z - tl.z), kp.x - tl.x);
-      const dk = [kp.x + TD.load * Math.cos(sh), kp.z - TD.load * Math.sin(sh)], bn = [-Math.sin(sh), -Math.cos(sh)];
-      const c0 = [dk[0] + bn[0] * side - Math.cos(sh) * 260, 0, dk[1] + bn[1] * side + Math.sin(sh) * 260], cyaw = sh;
-      const cl = st.climb, k = Math.max(0, Math.min(1, (lt - 14) / 8.5)), kk = k * k * (3 - 2 * k);
+      const side = 600, kp = st.curve.getPointAt(st.stopS / st.len), tl = st.curve.getPointAt(Math.max(0, (st.stopS + TD.bogie) / st.len)), sh = Math.atan2(-(kp.z - tl.z), kp.x - tl.x);
+      // (on the camera's side of the trailer, so it is seen waiting; the module comes across toward the camera onto it)
+      const dk = [kp.x + TD.load * Math.cos(sh), kp.z - TD.load * Math.sin(sh)], bn = [Math.sin(sh), Math.cos(sh)];
+      const c0 = [dk[0] + bn[0] * side, 0, dk[1] + bn[1] * side], cyaw = sh;
+      const cl = st.climb, k = Math.max(0, Math.min(1, (lt - 17.3) / 5.7)), kk = k * k * (3 - 2 * k);
       let cx = c0[0], cz = c0[2], cy = 0, chead = cyaw, pitch = 0;
       const q0 = cl.getPointAt(0);
-      if (lt >= 13 && lt < 14) {
-        // from beside the truck to the climb's foot
-        const f = (lt - 13), e = f * f * (3 - 2 * f); cx = c0[0] + (q0.x - c0[0]) * e; cz = c0[2] + (q0.z - c0[2]) * e; cy = st.hAt(cx, cz);
-        const d0 = cl.getTangentAt(0); chead = cyaw + (Math.atan2(-d0.z, d0.x) - cyaw) * e;
-      } else if (lt >= 14) {
+      if (lt >= 15.8 && lt < 17.3) {
+        // the truck gone, straight across the road where the trailer stood to the climb's foot, turning as it goes
+        const f = (lt - 15.8) / 1.5, e = f * f * (3 - 2 * f);
+        cx = c0[0] + (q0.x - c0[0]) * e; cz = c0[2] + (q0.z - c0[2]) * e; cy = st.hAt(cx, cz);
+        const h1 = Math.atan2(-(q0.z - c0[2]), q0.x - c0[0]), d0 = cl.getTangentAt(0), h2 = Math.atan2(-d0.z, d0.x);
+        let da = h1 - cyaw, db = h2 - h1; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI; while (db > Math.PI) db -= 2 * Math.PI; while (db < -Math.PI) db += 2 * Math.PI;
+        chead = e < .3 ? cyaw + da * (e / .3) : h1 + db * Math.max(0, (e - .7) / .3);
+      } else if (lt >= 17.3) {
         // then up it, pitched with the grade
         const s = kk * st.climbLen, q = cl.getPointAt(Math.min(1, s / st.climbLen)), d = cl.getTangentAt(Math.min(1, s / st.climbLen));
         cx = q.x; cz = q.z; cy = st.hAt(q.x, q.z); chead = Math.atan2(-d.z, d.x);
@@ -292,15 +303,22 @@ function update(root, p, ch) {
     }
     // the low bridge: the load's top carried across to the gauge as a terracotta line, its clearance said while under
     if (st.bridge) {
-      const B = st.bridge, top = L.position.y + L.userData.top, under = Math.abs((L.position.x - B.at[0]) * B.d[0] + (L.position.z - B.at[1]) * B.d[1]) < 2200;
+      const B = st.bridge, top = L.position.y + L.userData.top, under = Math.abs((L.position.x - B.at[0]) * B.d[0] + (L.position.z - B.at[1]) * B.d[1]) < 1400;
       const gx = B.at[0] - B.n[0] * (950 + 2) * B.near, gz = B.at[1] - B.n[1] * (950 + 2) * B.near;
       st.gaugeLine.visible = under; if (under) st.gaugeLine.geometry.setPositions([L.position.x, top, L.position.z, gx, top, gz]);
       const word = `${S.gable ? '13′-1″' : '12′-7″'} CLEARANCE OK`, wk = `${word}|${under}`;
       if (wk !== st.okKey) { st.okKey = wk; if (st.okWord) st.G.remove(st.okWord); st.okWord = null; if (under) { st.okWord = lettering([{ text: word, px: 14, weight: 700, col: P.terra, track: .14 }, { text: 'UNDER THE 13′-6″ POSTED TRUSS', px: 10.5, weight: 600, col: '#6b645a', track: .14 }], { scale: 4.8, base: 'bottom' }); st.G.add(st.okWord); } }
-      if (st.okWord) st.okWord.position.set(L.position.x + 200, top + 260, L.position.z + 200);
+      // (on clear paper above the road past the bridge, not on the truss)
+      if (st.okWord) st.okWord.position.set(B.at[0] + B.d[0] * 700 - B.n[0] * 300, 1100, B.at[1] + B.d[1] * 700 - B.n[1] * 300);
       A.gauge = W(gx, top + 40, gz);
     } else A.gauge = null;
   } else { A.load = null; A.gauge = null; }
   if (id !== 'steep') A.crawler = null;
   A.pad = st.pad ? W(st.pad[0], st.pad[1] + 200, st.pad[2]) : null;
+  // ---- the loop's seam: everything that moves fades out over its last 0.8 s and in over its first 0.6 s, so the next
+  // load never jumps back into place
+  const a = Math.max(0, Math.min(1, lt / .6, (span - lt) / .8));
+  for (const o of [R?.root, st.escort, L, st.crawlerHold]) { if (!o) continue; const ao = (o === R?.root || o === st.escort) ? a * (1 - goneK) : a, was = o.userData.fa ?? 1; if (Math.abs(ao - was) > .005 || (ao >= 1 && was < 1)) { fadeTo(o, ao); o.userData.fa = ao; } }
+  if (goneK > .98) { A.truck = null; A.escort = null; }
+  if (a < .02) { A.truck = null; A.load = null; A.escort = null; A.crawler = null; }
 }

@@ -21,7 +21,7 @@ const VISIT = [.35, .2, .15, .35];
 const T_IN = 9, T_BRAKE = 3.2, T_OUT = 7, T_ACC = 4.5;        // seconds of the truck's own time: in (cruise, brake), out (pull away, cruise)
 const DAY = [8, 16];
 // the day's milestones (hours): the picks from 08:30 every 45 min (18 min each); bolt-up; the roof; the utilities
-const PICK0 = 8.5, PICK_GAP = .75, PICK = .3, BOLT = [11.75, 12.5], ROOF = [12.75, 13.5], UTIL = [15.5, 15.9];
+const PICK0 = 8.25, PICK_GAP = .75, PICK = .3, BOLT = [11.75, 12.5], ROOF = [12.75, 13.5], UTIL = [15.5, 15.9];
 const JD = { at: [1750, 0, -700] };                         // DETAIL A, the module joint: where it stands
 const JS = { at: [699, 0, -1268], end: [317, 0, -887] };    // the joint's station on clear ground right of the house; where its leader ends (by its circle)
 
@@ -34,7 +34,7 @@ function build(p) {
   peopleAt(g, [[-700, 640, -.6], [600, 640, 2.2, 'walk'], [-1050, 1000, .9]]);
   // the wooded site's pines round the pad (shown for that site): behind and beside it, never over the day line or the
   // next stage's mark
-  S.woods = new THREE.Group(); { const r = rng(23), list = []; for (let i = 0; i < 40; i++) { const a = r() * Math.PI * 2, d = 1700 + r() * 1300; const x = Math.cos(a) * d * 1.2, z = Math.sin(a) * d; const sx = (x - z) * .7071, sy = (x + z) * .3536; if (Math.hypot(x - MC.at[0], z - MC.at[2]) < 1300 || (z > 700 && x < 600 && x > -4800) || sy > 250 || (sx > 2300 && sy > -700)) continue; list.push([x, z, 640 + r() * 300, 'pine', Math.round(r() * 99)]); } treesAt(S.woods, list); } g.add(S.woods); S.woods.visible = false;
+  S.woods = new THREE.Group(); { const list = [[-2000, -1400, 760], [-1930, -1100, 680], [-2040, -850, 820], [3050, -800, 780], [3250, -650, 660], [2900, -1000, 720], [2600, -1250, 600]].map(([sx, sy, h], i) => [...onSheet(sx, sy), h, 'pine', i + 3]); treesAt(S.woods, list); } g.add(S.woods); S.woods.visible = false;
   // ---- the drafting marks: the home's length along its front, its height up the side
   const terra = { col: P.terra, w: 1.1, opacity: .95 }, L = 1200, zf = 950;
   g.add(solidLines([[-L / 2, 2, zf], [L / 2, 2, zf], [-L / 2, 2, 470], [-L / 2, 2, zf + 60], [L / 2, 2, 470], [L / 2, 2, zf + 60], ...slash(-L / 2, 2, zf), ...slash(L / 2, 2, zf)], terra));
@@ -80,7 +80,7 @@ function build(p) {
     void rubber;
     d.add(rod([J[0] + 84, 40, J[2] - 30], [J[0] + 84, 138, J[2] - 30], 4, copper)); const ring = pbox(14, 9, 14, steel); ring.position.set(J[0] + 84, 133, J[2] - 30); d.add(ring);
     g.add(lod(d, 2300));
-    const title = lettering([{ text: 'DETAIL A', px: 13, weight: 700, col: P.terra, track: .24 }, { text: 'MODULE JOINT · FULL SIZE', px: 11, weight: 600, col: '#6b645a', track: .16 }], { scale: 1.25, align: 'center' });
+    const title = lettering([{ text: 'DETAIL A', px: 13, weight: 700, col: P.terra, track: .24 }, { text: 'MODULE JOINT · SCALE 1:5', px: 11, weight: 600, col: '#6b645a', track: .16 }], { scale: 1.25, align: 'center' });
     const tq = faceAt([J[0], 0, J[2]], 0, -95); title.position.set(tq[0], tq[1], tq[2]); g.add(title); lod(title, 2600);
   }
   // ---- the home's joint station stands on clear ground right of the house (JS.at), with a short leader from the seam
@@ -100,9 +100,9 @@ function build(p) {
   S.hook = new THREE.Group(); g.add(S.hook);
   S.cables = solidLines([[0, 0, 0], [0, 1, 0]], { col: '#4a4744', w: 1.4, opacity: .95 }); g.add(S.cables);
   S.extras = new THREE.Group(); g.add(S.extras);
-  // the staging the kind of site asks for, lettered by the crane's mats; a steep site's transfer apron at the pad's edge
-  S.stageWords = ['OPEN LOT · TRUCK TO THE PAD', 'WOODED LANE · 14′ CLEARANCE KEPT', 'STEEP SITE · CRAWLER TRANSFER APRON', 'LOW BRIDGE · STANDARD DOT LOADS'].map(t => { const l = lettering([{ text: t, px: 12, weight: 700, col: P.terra, track: .2 }], { scale: 4.6, base: 'middle', turn: ALONG_Z }); l.position.set(MC.at[0] - 600, 3, MC.at[2] + 900); l.visible = false; g.add(lod(l, 7000)); return l; });
+  // a steep site's transfer apron at the pad's edge, where the tracked transporter brings each module
   S.apron = new THREE.Group(); { const ap = texBox(1500, 6, 700, 'concrete'); ap.material = FH.apronMat ??= mat('#d6cdbd'); ap.position.set(-1500, 0, 1050); S.apron.add(ap); const seg = []; for (let i = 0; i <= 10; i++) seg.push([-2250 + i * 150, 7, 700], [-2250 + i * 150 + 60, 7, 1400]); S.apron.add(solidLines(seg, { col: P.terra, w: 1, opacity: .5 })); } S.apron.visible = false; g.add(S.apron);
+  // the staging the kind of site asks for, lettered by the crane's mats; a steep site's transfer apron at the pad's edge
   withKit(() => {
     const k = (n) => { const o = kitPiece(n); o.traverse(m => { if (m.isMesh) m.castShadow = true; }); return o; };
     const c = S.crane = { root: new THREE.Group(), turret: new THREE.Group(), boom: new THREE.Group(), secs: [], ram: null, rod: null, hook: null };
@@ -172,11 +172,11 @@ function lay(S, ch) {
   // the roof's seams on a flat home, welded across the top modules' joints; the gable's hinge
   const top = Math.max(...lifts.map(it => it.rest[1])), tops = lifts.filter(it => it.rest[1] === top);
   S.seams = []; for (const it of tops) { const [x, y, z] = it.rest, [Lm, , Wm] = it.size, yy = y + H0 + 23; S.seams.push([[x - Lm / 2 + 10, yy, z - Wm / 2 + 8], [x + Lm / 2 - 10, yy, z - Wm / 2 + 8]], [[x - Lm / 2 + 10, yy, z + Wm / 2 - 8], [x + Lm / 2 - 10, yy, z + Wm / 2 - 8]]); }
-  S.seamLine = solidLines([[0, 0, 0], [0, 1, 0]], { col: P.terra, w: 2, opacity: 1 }); S.extras.add(S.seamLine);
+  S.seamLine = solidLines([[0, 0, 0], [0, 1, 0]], { col: P.terra, w: 3.6, opacity: 1 }); S.extras.add(S.seamLine);
   // the umbilical: a trench from the pad's edge to the manifold under the bath core, and its junction box
   const bath = lifts.find(it => it.name === 'bath') ?? lifts[0], [bx, , bz] = bath.rest;
   S.umbAt = [bx + 120, 14, bz + 60];
-  S.trench = dotted([[bx + 120, 3, bz + 60], [bx + 120, 3, -1300], [bx + 120, 3, -1300], [1600, 3, -1300]], { col: P.terra, w: 1.6, dash: 26, gap: 14, opacity: 1 }); S.trench.visible = false; S.extras.add(S.trench);
+  S.trench = dotted([[bx + 120, 3, bz + 60], [-1250, 3, bz + 60], [-1250, 3, bz + 60], [-1250, 3, 1100]], { col: P.terra, w: 1.6, dash: 26, gap: 14, opacity: 1 }); S.trench.visible = false; S.extras.add(S.trench);
   S.umbBox = new THREE.Mesh(shared('umb-box', () => new THREE.BoxGeometry(70, 26, 50).translate(0, 13, 0)), FH.umbMat ??= glowMat('#f2a23a', 0)); S.umbBox.position.set(...S.umbAt); S.extras.add(S.umbBox);
   S.umbGlow = glow('#ffb860', 520, 0); S.umbGlow.position.set(bx + 120, 30, bz + 60); S.extras.add(S.umbGlow);
 }
@@ -267,7 +267,6 @@ function update(root, p, ch) {
   if (auto >= 1) { h = DAY[0] + (DAY[1] - DAY[0]) * Math.min(1, auto - 1); S.held = h; } else h = S.held ?? knobH;
   const gapK = eio(Math.max(0, Math.min(1, ch.gap ?? 0))), access = Math.round(stopOf(ch.access ?? 0, 4)), hl = Math.round(ch.hl ?? 0);
   S.woods.visible = access === 1; S.useCrawler = access === 2; S.apron.visible = access === 2;
-  S.stageWords.forEach((l, i) => { l.visible = i === access; });
   // the sun crosses the sky with the day (at 12:30, the look's own light)
   TUNE.keyYaw = 95 - (h - 7) * 23.5; TUNE.keyPitch = 22 + 38 * Math.sin(Math.PI * Math.max(0, Math.min(1, (h - 7) / 9.5)));
   const g = S.g, lifts = S.lifts;
@@ -321,6 +320,8 @@ function update(root, p, ch) {
     R.root.visible = !!vis && !S.useCrawler; if (S.crawler && !vis) S.crawler.visible = false;
     if (vis) {
       const q = truckAt(S, vis.t);
+      // (past the house on its way out it fades: the route leaves the drawing under the title block)
+      { const kx = R.tractor.position.x, kz = R.tractor.position.z, sx = .7071 * (kx - kz), fa = S.useCrawler ? 1 : 1 - Math.max(0, Math.min(1, (sx - 300) / 700)), was = R.root.userData.fa ?? 1; if (Math.abs(fa - was) > .01 || (fa >= 1 && was < 1)) { fadeTo(R.root, fa); if (vis.it.on === 'truck') fadeTo(vis.it.obj, fa); R.root.userData.fa = fa; } }
       if (vis.it.on === 'truck') { const o = vis.it.obj; o.position.set(q.deck[0], q.deck[1], q.deck[2]); o.rotation.set(0, q.yaw, 0); }
       A.truck = [g.position.x + q.deck[0], 460, g.position.z + q.deck[2]];
     } else A.truck = null;

@@ -33,6 +33,7 @@ PAL = {
     "linen": "#e6dfd2", "sand": "#d5cbb9", "white": "#f4f1ea", "birch": "#d9c3a0", "oak": "#b99670", "walnut": "#8a6a4c",
     "charcoal": "#4a4744", "steel": "#9b9a96", "concrete": "#c9c6bf", "sage": "#a3ad94", "foliage": "#93a07c",
     "glass": "#d4dcdc", "terra": "#a5503a", "lamp": "#f3e3c2", "rubber": "#2f2d2b", "black": "#2f2e2c", "cream": "#efe9dc",
+    "foliage_l": "#a3b572", "foliage_m": "#819b5a", "foliage_d": "#5f7b45", "conifer": "#5e7850", "conifer_d": "#4a6341", "trunk": "#6f5a45", "carpaint": "#b9b7b1", "carpaint2": "#8c9196", "grass": "#a3a66a", "blade": "#7f9070", "stone": "#cfc9bc",
     "cab": "#f6f4ef", "chassis": "#8a867f", "mast": "#eeebe5", "jib": "#eeebe5", "cable": "#5d5a56", "tank": "#d9d6cf", "tyre": "#66625c", "rim": "#e6e3dc", "trailer": "#b3afa7", "deck": "#dccaa9", "tint": "#9aa6a8", "board": "#f0ebe0", "beacon": "#e0a34a",
 }
 
@@ -862,6 +863,212 @@ def machines_preview(path):
     for o in PIECES: o.hide_render = False
 
 
+# ---------------------------------------------------------------- planting and a car (2026-11-29, the opening's fidelity)
+
+def lump(center, r, material, seed, sub=3, amp=0.2, squash=0.86):
+    """A clump of foliage: a ball whose surface is pushed in and out by noise, so its outline and the creases where
+    clumps meet read as leaves under the look's ink."""
+    from mathutils import noise
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1.0)
+    off = Vector((seed * 7.31, seed * 3.17, seed * 1.73))
+    for v in bm.verts:
+        n = v.co.normalized()
+        d = 1 + amp * noise.noise(n * 2.4 + off) + amp * 0.55 * noise.noise(n * 5.6 + off * 2) + amp * 0.25 * noise.noise(n * 11 + off * 3)
+        v.co = Vector((n.x * r * d, n.y * r * d, n.z * r * d * squash)) + Vector(center)
+    return obj_from(bm, "lump", material, smooth=True)
+
+
+def leaves(o, cores, rnd, n, seed, size=(.19, .33)):
+    """Leaf clusters over a crown's core clumps: small faceted, noisy balls on their surfaces, light toward the sky, dark
+    underneath, so the crown's outline is ragged and its face broken up as foliage is."""
+    for i in range(n):
+        c, r = cores[rnd.randrange(len(cores))]
+        d = Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(.25, 1))).normalized()
+        p = Vector(c) + d * r * rnd.uniform(.86, 1.06)
+        t = d.z + rnd.uniform(-.35, .35)
+        m = "foliage_l" if t > .45 else "foliage_d" if t < -.15 else "foliage_m"
+        o.append(lump(p, r * rnd.uniform(*size), m, seed * 31 + i, sub=2, amp=.34, squash=.74))
+    for l in o[-n:]:
+        for poly in l.data.polygons:
+            poly.use_smooth = False
+
+
+def tree(name, h, crown, seed, lumps=6):
+    """A broadleaf tree h tall: a trunk that leans a little and forks, a crown of core clumps covered in leaf clusters in
+    three tones, standing at the origin."""
+    import random
+    rnd = random.Random(seed)
+    o = []
+    th = h * 0.3
+    pts = [Vector((0, 0, 0))]
+    for i in range(3):
+        pts.append(pts[-1] + Vector((rnd.uniform(-.14, .14), rnd.uniform(-.14, .14), th / 3)))
+    for i, r in enumerate((0.15, 0.125, 0.1)):
+        o.append(bar(pts[i], pts[i + 1], r * h / 7.5, "trunk", seg=8))
+    cz = h * 0.6
+    for k in range(4):
+        a = rnd.uniform(0, math.tau)
+        o.append(bar(pts[-1], pts[-1] + Vector((math.cos(a) * crown * .5, math.sin(a) * crown * .5, h * .2)), 0.045 * h / 7.5, "trunk", seg=6))
+    cores = [((0, 0, cz), crown * 0.7)]
+    for i in range(lumps):
+        a = rnd.uniform(0, math.tau)
+        rad = crown * rnd.uniform(.4, .8)
+        cores.append(((math.cos(a) * rad, math.sin(a) * rad, cz + rnd.uniform(-.42, .5) * crown * 1.5), crown * rnd.uniform(.36, .56)))
+    for i, (c, r) in enumerate(cores):
+        o.append(lump(c, r * .93, "foliage_d" if c[2] < cz else "foliage_m", seed * 13 + i, sub=3, amp=.14))
+    leaves(o, cores, rnd, 150, seed)
+    return piece(name, o)
+
+
+def shrub(name, r, seed, n=3, mats=None, squash=.8):
+    import random
+    rnd = random.Random(seed)
+    o = []
+    cores = []
+    for i in range(n):
+        a = rnd.uniform(0, math.tau)
+        d = r * rnd.uniform(0, .7) if i else 0
+        rr = r * rnd.uniform(.7, 1.0)
+        cores.append(((math.cos(a) * d * (1.6 if squash < .6 else 1), math.sin(a) * d * (1.6 if squash < .6 else 1), rr * .7 * squash / .8), rr))
+        o.append(lump(cores[-1][0], rr * .85, "foliage_d", seed * 5 + i, sub=2, amp=.2, squash=squash))
+    leaves(o, cores, rnd, 14 * n, seed, size=(.26, .42))
+    return piece(name, o)
+
+
+def conifer(name, h, seed):
+    """A conifer in the broadleaf trees' own manner: a thin trunk, seven skirts of boughs, each a ring of flattened
+    noisy clumps in two dark tones, narrowing to a tip; the skirts turned and tilted a little each their own way."""
+    import random
+    rnd = random.Random(seed)
+    o = [bar((0, 0, 0), (0, 0, h * .86), 0.09 * h / 8, "trunk", seg=8)]
+    tiers = 7
+    for i in range(tiers):
+        k = i / (tiers - 1)
+        z = h * (.2 + .68 * k)
+        r = h * (.27 - .2 * k) * rnd.uniform(.88, 1.1)
+        n = 7 if i < 4 else 5
+        a0 = rnd.uniform(0, math.tau)
+        for j in range(n):
+            a = a0 + j / n * math.tau + rnd.uniform(-.2, .2)
+            m = "conifer" if (i + j) % 3 else "conifer_d"
+            l = lump((math.cos(a) * r * .6, math.sin(a) * r * .6, z - r * .18 + rnd.uniform(-.06, .06) * h), r * .62, m, seed * 17 + i * 9 + j, sub=2, amp=.3, squash=.5)
+            for poly in l.data.polygons:
+                poly.use_smooth = False
+            o.append(l)
+    o.append(lump((0, 0, h * .93), h * .05, "conifer", seed + 99, sub=2, amp=.2, squash=1.6))
+    return piece(name, o)
+
+
+def blades(name, h, n, seed, material, width=0.055, splay=0.5, curl=0.5):
+    """A tuft of leaves: n flattened tapering blades from one root, each leaning out its own way and curling over
+    (an ornamental grass: thin, many, curled; a spiky plant: broad, few, stiff)."""
+    import random
+    rnd = random.Random(seed)
+    o = []
+    for i in range(n):
+        hh = h * rnd.uniform(.65, 1.0)
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=4, radius1=1, radius2=0.08, depth=hh)
+        bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > hh * .5], cuts=3)
+        lean = rnd.uniform(.12, splay)
+        for v in bm.verts:
+            z = v.co.z + hh / 2
+            k = z / hh
+            v.co = Vector((v.co.x * width * (1 - .5 * k) + lean * z + curl * hh * k * k * k * .6, v.co.y * width * .22, z * (1 - curl * .25 * k * k)))
+        bmesh.ops.rotate(bm, verts=bm.verts, matrix=Matrix.Rotation(i / n * math.tau + rnd.uniform(-.3, .3), 3, "Z"))
+        o.append(obj_from(bm, "blade", material if i % 3 else ("foliage_m" if material == "grass" else "foliage_d"), smooth=False))
+    return piece(name, o)
+
+
+def car(name="car", paint="carpaint", roof=1.42, cab=(-1.45, 1.0), rake=(0.5, 0.65), length=4.5, belt=0.88):
+    """A parked car lofted through stations along its length (nose toward +x): a body with tumblehome and a crowned
+    roof, glass let into its sides, a raked screen and rear glass, wheels in dark arches, lamps, mirrors. cab: where the
+    glasshouse starts and ends; rake: how long the rear and front glass run before the roof is at its height."""
+    hl = length / 2
+    xs = [-hl + i * length / 46 for i in range(47)]
+    sm = lambda t: max(0.0, min(1.0, t)) ** 2 * (3 - 2 * max(0.0, min(1.0, t)))
+    def station(x):
+        t = max(0.0, (abs(x) - (hl - .34)) / .34)
+        w = 0.9 * (1 - .05 * (x / hl) ** 4) * (1 - .3 * t * t)
+        hb = belt - (.2 * sm((x - cab[1]) / (hl - cab[1])) if x > cab[1] else .07 * sm((cab[0] - x) / (hl + cab[0])) if x < cab[0] else .04 * (x - cab[0]) / (cab[1] - cab[0]))
+        up = sm((x - cab[0]) / rake[0]) * sm((cab[1] - x) / rake[1])
+        hr = hb + (roof - hb) * up
+        wr = w * (1 - .2 * up)
+        z0 = .2 + .12 * t
+        return w, hb, hr, wr, z0, up
+    def ring(x):
+        w, hb, hr, wr, z0, up = station(x)
+        half = [(w * .86, z0), (w, z0 + .16), (w, hb - .08), (w * .97, hb), (wr, hr - .05 * up), (wr * .82, hr), ]
+        pts = [(x, y, z) for y, z in half] + [(x, 0, hr + .025 * up)] + [(x, -y, z) for y, z in reversed(half)] + [(x, 0, z0)]
+        return pts
+    bm = bmesh.new()
+    rings = [[bm.verts.new(p) for p in ring(x)] for x in xs]
+    n = len(rings[0])
+    for a, b in zip(rings, rings[1:]):
+        for k in range(n):
+            bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
+    bm.faces.new(rings[0]); bm.faces.new(list(reversed(rings[-1])))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    body = obj_from(bm, "body", paint, smooth=True)
+    m = body.modifiers.new("e", "EDGE_SPLIT"); m.split_angle = math.radians(38)
+    o = [body]
+    # the glass: the sides between belt and roof edge (a pillar left between the doors), the screen and the rear glass
+    def strip(pairs, material="tint"):
+        g = bmesh.new()
+        vs = [(g.verts.new(p), g.verts.new(q)) for p, q in pairs]
+        for (a0, a1), (b0, b1) in zip(vs, vs[1:]):
+            g.faces.new((a0, b0, b1, a1))
+        bmesh.ops.recalc_face_normals(g, faces=g.faces[:])
+        o.append(obj_from(g, "glass", material))
+    mid = (cab[0] + cab[1]) / 2 - .1
+    for sy in (-1, 1):
+        for x0, x1 in ((cab[0] + .12, mid - .06), (mid + .06, cab[1] - .1)):
+            pr = []
+            for x in [x0 + (x1 - x0) * i / 10 for i in range(11)]:
+                w, hb, hr, wr, z0, up = station(x)
+                if hr - hb < .16:
+                    continue
+                pr.append(((x, sy * (w * .97 + .012), hb + .04), (x, sy * (wr + .014), hr - .05 * up - .05)))
+            if len(pr) > 1:
+                strip(pr if sy > 0 else [(q, p) for p, q in pr])
+    for x0, x1 in ((cab[1] - rake[1] + .04, cab[1] - .04), (cab[0] + .04, cab[0] + rake[0] - .04)):
+        pr = []
+        for x in [x0 + (x1 - x0) * i / 6 for i in range(7)]:
+            w, hb, hr, wr, z0, up = station(x)
+            pr.append(((x, -wr * .8, hr + .016), (x, wr * .8, hr + .016)))
+        strip(pr)
+    for x in (hl - .83, -hl + .87):
+        for sy in (-1, 1):
+            o.append(cyl(0.33, 0.22, (x, sy * 0.82, 0.33), "tyre", axis="y", seg=24))
+            o.append(cyl(0.2, 0.24, (x, sy * 0.82, 0.33), "rim", axis="y", seg=16))
+    for sy in (-1, 1):
+        o.append(box((0.1, 0.34, 0.1), (hl - .12, sy * 0.56, 0.6), "lamp", 0.03))
+        o.append(box((0.08, 0.36, 0.1), (-hl + .08, sy * 0.58, 0.72), "terra", 0.03))
+        o.append(box((0.12, 0.16, 0.09), (cab[1] - .34, sy * 0.97, belt + .04), paint, 0.03))               # mirrors
+    o.append(box((0.06, 1.2, 0.16), (hl - .03, 0, 0.3), "charcoal", 0.02)); o.append(box((0.06, 1.3, 0.14), (-hl + .03, 0, 0.32), "charcoal", 0.02))
+    return piece(name, o)
+
+
+def row_preview(path, names, step=3.0, scale=22):
+    """Pieces in a row, drawn from the sheet's angle (to check the models)."""
+    get = lambda n: next(o for o in PIECES if o.name == n)
+    made = []
+    for i, nme in enumerate(names):
+        c = get(nme).copy(); link(c); k = (i - (len(names) - 1) / 2) * step * .7071; c.location = (k, k, 0); c.rotation_euler = (0, 0, 1.1); made.append(c)
+    for o in PIECES: o.hide_render = True
+    sc = bpy.context.scene
+    cam = bpy.data.objects.new("cam2", bpy.data.cameras.new("cam2")); link(cam); cam.data.type = "ORTHO"; cam.data.ortho_scale = scale
+    dv = Vector((0.6124, -0.6124, 0.5))
+    cam.location = Vector((0, 0, 1)) + dv * 80; cam.rotation_euler = (-dv).to_track_quat("-Z", "Y").to_euler(); sc.camera = cam; cam.data.clip_end = 300
+    sc.render.engine = "BLENDER_WORKBENCH"; sc.display.shading.light = "STUDIO"; sc.display.shading.color_type = "MATERIAL"; sc.display.shading.show_cavity = True; sc.display.shading.show_object_outline = True
+    sc.display.shading.show_shadows = True; sc.render.resolution_x = 2000; sc.render.resolution_y = 700; sc.render.filepath = path
+    sc.world = bpy.data.worlds.new("w2"); sc.world.color = (0.85, 0.83, 0.79); sc.render.film_transparent = False
+    bpy.ops.render.render(write_still=True)
+    for o in made: bpy.data.objects.remove(o, do_unlink=True)
+    for o in PIECES: o.hide_render = False
+
+
 # ---------------------------------------------------------------- build
 
 
@@ -892,6 +1099,13 @@ def build():
             o.append(bar((x, y, 0), (x * 0.96, y * 0.95, 0.71), 0.022, "charcoal"))
     piece("dining_table", o)
     crane(); truck(); mobile_crane(); escort(); crawler()
+    tree("tree_a", 7.6, 2.4, 3); tree("tree_b", 6.2, 2.0, 8, lumps=5); tree("tree_c", 9.0, 2.5, 21, lumps=7)
+    shrub("shrub_a", 0.55, 2); shrub("shrub_b", 0.42, 6, n=2); shrub("shrub_c", 0.7, 9, n=4)
+    conifer("conifer_a", 8.0, 1); conifer("conifer_b", 6.4, 4)
+    car(); car("car_b", "carpaint2", roof=1.6, cab=(-2.0, 0.9), rake=(0.32, 0.7), belt=0.95)
+    blades("grass_a", 0.95, 34, 3, "grass", width=0.1, curl=.7); blades("grass_b", 0.7, 26, 7, "grass", width=0.09, curl=.9, splay=.7)
+    blades("spiky_a", 0.85, 14, 5, "blade", width=0.2, splay=.6, curl=.12); blades("spiky_b", 0.6, 12, 12, "blade", width=0.17, splay=.8, curl=.2)
+    shrub("ground_a", 0.5, 14, n=4, squash=.42); shrub("ground_b", 0.36, 23, n=3, squash=.5)
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.object.select_all(action="DESELECT")
     for o in PIECES:
@@ -907,6 +1121,8 @@ def build():
     print("EXPORT", path, os.path.getsize(path) // 1024, "KB", sum(tris.values()), "tris", tris)
     if '--preview' in sys.argv:
         truck_preview(sys.argv[sys.argv.index('--preview') + 1])
+    if '--plants' in sys.argv:
+        row_preview(sys.argv[sys.argv.index('--plants') + 1], ['car', 'car_b', 'shrub_a', 'grass_a', 'grass_b', 'spiky_a', 'spiky_b', 'ground_a', 'ground_b', 'shrub_c'], step=2.6, scale=27)
     if '--machines' in sys.argv:
         machines_preview(sys.argv[sys.argv.index('--machines') + 1])
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "data", "fieldhouse-kit.blend"))

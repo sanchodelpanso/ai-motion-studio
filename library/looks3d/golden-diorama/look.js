@@ -9,7 +9,9 @@
    sharp; exposure, a multiplier; coc, the largest circle of confusion (at blur 1, far behind the focus) as a fraction of
    the picture's width; blades, the iris's turn (radians) and round, how round it is (wide open, 0 … 1); lights, the
    point lights ([x, y, z] world mm, and their colour), drawn as real bokeh: nine-sided orbs as large as their circles
-   of confusion, dimmer as they grow, hidden behind what stands in front of them.
+   of confusion, dimmer as they grow, hidden behind what stands in front of them. zebra 0 … 1: what is clipped striped,
+   as a camera's highlight warning; plane 0 … 1: the slice in focus tinted amber, its near and far edges drawn; dusk
+   0 … 1: the golden hour fallen to a blue hour, the lamps left warm.
    Three.js add-ons come as ADD; models, textures and HDR pictures as MODELS (load, texture, hdr). */
 const P = {
   // the interface's tokens, for the rare world part that shows one (the lens's index mark and its glow are amber)
@@ -21,8 +23,11 @@ const P = {
 };
 // TUNE: exposure; env (the studio's strength on the lens); sky (the sky's brightness); fog (its density per mm) and
 // fogColor; sat and warm (the grade); vignette; bokeh (the orbs' brightness).
-const TUNE = { studioBg: '#130D08', studioFog: .0011, exposure: .9, env: 1.35, sky: .8, fog: .00015, fogColor: '#3E2818', sat: 1.24, warm: .045, con: 1.22, vignette: .4, bokeh: 1.6 };
-const FX = { on: false, blur: 0, focus: 0, band: .09, exposure: 1, coc: .024, blades: 0, round: .5, lights: [], lightColor: [1, .55, .2] };
+// clip: the scene light (after exposure) from which a highlight counts as clipped, for the zebra; lamp: the scene light
+// above which a thing is a light itself (a bulb, a lit window: always clipped, never striped); duskTint and duskKeep:
+// the blue hour's colour over the sunlit world, and the light (from, to) above which a lamp keeps its own.
+const TUNE = { studioBg: '#17181B', studioFog: .008, lamp: 3.4, exposure: .9, env: 1.35, sky: .8, fog: .00015, fogColor: '#3E2818', sat: 1.24, warm: .045, con: 1.22, vignette: .4, bokeh: 1.6, clip: 3.5, duskTint: [.3, .4, .74], duskKeep: [1.6, 5] };
+const FX = { on: false, blur: 0, focus: 0, band: .09, exposure: 1, coc: .024, blades: 0, round: .5, lights: [], lightColor: [1, .55, .2], zebra: 0, plane: 0, dusk: 0 };
 
 // ---- materials, each made once ----
 const __mats = new Map();
@@ -133,6 +138,8 @@ function __studio() {
 function setup(scene, renderer) {
   __S.scene = scene; __S.renderer = renderer;
   renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = TUNE.exposure;
+  // (a part may cut itself open with clipping planes of its own: the lens's cutaway)
+  renderer.localClippingEnabled = true;
   renderer.shadowMap.enabled = false;
   scene.background = new THREE.Color('#0A0B0E');
   const pm = __S.pm = new THREE.PMREMGenerator(renderer);
@@ -194,11 +201,21 @@ function __gather() {
 }
 function __finish() {
   return new THREE.ShaderMaterial({
-    uniforms: { tColor: { value: null }, sat: { value: 1 }, warm: { value: 0 }, con: { value: 1 }, vignette: { value: 0 }, aspect: { value: 1.8 } },
+    uniforms: { tColor: { value: null }, tDepth: { value: null }, near: { value: 1 }, far: { value: 1000 }, focus: { value: 300 }, band: { value: .09 }, cocMax: { value: 20 }, blur: { value: 0 },
+      sat: { value: 1 }, warm: { value: 0 }, con: { value: 1 }, vignette: { value: 0 }, aspect: { value: 1.8 }, expo: { value: 1 }, clip: { value: 3 }, lamp: { value: 3.4 }, zebra: { value: 0 }, plane: { value: 0 }, dusk: { value: 0 }, stripe: { value: 14 },
+      duskTint: { value: new THREE.Vector3(.3, .4, .74) }, duskKeep: { value: new THREE.Vector2(1.6, 5) } },
     vertexShader: __QUAD_VS,
-    fragmentShader: `uniform sampler2D tColor; uniform float sat; uniform float warm; uniform float con; uniform float vignette; uniform float aspect; varying vec2 vUv;
+    fragmentShader: `#include <packing>
+      uniform sampler2D tColor; uniform sampler2D tDepth; uniform float near; uniform float far; uniform float focus; uniform float band; uniform float cocMax; uniform float blur;
+      uniform float sat; uniform float warm; uniform float con; uniform float vignette; uniform float aspect; uniform float expo; uniform float clip; uniform float lamp; uniform float zebra; uniform float plane; uniform float dusk; uniform float stripe;
+      uniform vec3 duskTint; uniform vec2 duskKeep; varying vec2 vUv;
       void main() {
-        gl_FragColor = vec4(texture2D(tColor, vUv).rgb, 1.0);
+        vec3 hdr = texture2D(tColor, vUv).rgb;
+        float raw = max(hdr.r, max(hdr.g, hdr.b));
+        // the blue hour: what the sun lit falls blue and dim; a lamp, a lit window and their bokeh keep their own light
+        if (dusk > 0.0) { float mx = max(hdr.r, max(hdr.g, hdr.b)); hdr *= mix(vec3(1.0), mix(duskTint, vec3(1.0), smoothstep(duskKeep.x, duskKeep.y, mx)), dusk); }
+        float peak = max(hdr.r, max(hdr.g, hdr.b)) * expo;
+        gl_FragColor = vec4(hdr, 1.0);
         #include <tonemapping_fragment>
         float l = dot(gl_FragColor.rgb, vec3(.2126, .7152, .0722));
         gl_FragColor.rgb = max(mix(vec3(l), gl_FragColor.rgb, sat), 0.0) * vec3(1.0 + warm, 1.0, 1.0 - warm);
@@ -207,6 +224,18 @@ function __finish() {
         gl_FragColor.rgb = mix(x, x * x * (3.0 - 2.0 * x), clamp(con - 1.0, 0.0, 1.0) * 2.0);
         vec2 q = (vUv - .5) * vec2(aspect, 1.0);
         gl_FragColor.rgb *= 1.0 - vignette * smoothstep(.35, 1.05, length(q));
+        // the slice in focus: tinted where a circle of confusion stays under a pixel and a half, a line where it leaves
+        if (plane > 0.0) {
+          float z = -perspectiveDepthToViewZ(texture2D(tDepth, vUv).x, near, far);
+          float s = cocMax * blur * max(abs(1.0 - focus / max(z, 1.0)) - band, 0.0);
+          float inF = 1.0 - smoothstep(1.2, 1.8, s), edge = smoothstep(.7, 1.5, s) * (1.0 - smoothstep(1.5, 2.6, s));
+          gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0, .62, .14), plane * min(1.0, .2 * inF + .8 * edge));
+        }
+        // the zebra: what is clipped, striped amber and black
+        if (zebra > 0.0 && peak > clip && raw < lamp) {
+          float st = step(.5, fract((gl_FragCoord.x + gl_FragCoord.y) / stripe));
+          gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(vec3(.05, .05, .06), vec3(.97, .64, .16), st), zebra * .94);
+        }
         #include <colorspace_fragment>
       }`,
     depthTest: false, depthWrite: false,
@@ -267,6 +296,9 @@ function render(renderer, scene, camera) {
   const size = __targets(renderer), dof = FX.on && FX.blur > .002, lights = FX.lights;
   camera.getWorldDirection(__v);
   const studio = !FX.on && __v.z < -.25;
+  // what belongs outdoors only (a part marks it: the meadow's grass) is put away in the studio, where it stood as black twigs
+  if (!__S.outdoors?.length || !__S.outdoors[0].parent) { __S.outdoors = []; scene.traverse(o => { if (o.userData.outdoors) __S.outdoors.push(o); }); }
+  for (const o of __S.outdoors) o.visible = !studio;
   if (scene.fog) { scene.fog.density = studio ? TUNE.studioFog : TUNE.fog; scene.fog.color.set(studio ? TUNE.studioBg : TUNE.fogColor); }
   if (studio) { if (!__S.studioBg) __S.studioBg = new THREE.Color(); __S.studioBg.set(TUNE.studioBg); if (scene.background !== __S.studioBg) { __S.sky = scene.background; scene.background = __S.studioBg; } }
   else if (__S.sky && scene.background === __S.studioBg) scene.background = __S.sky;
@@ -307,5 +339,11 @@ function render(renderer, scene, camera) {
   }
   const f = __D.finish.uniforms;
   f.tColor.value = src.texture; f.sat.value = TUNE.sat; f.warm.value = TUNE.warm; f.con.value = TUNE.con ?? 1; f.vignette.value = TUNE.vignette; f.aspect.value = size.x / size.y;
+  // a camera's aids over a photo, and the hour
+  f.zebra.value = FX.on ? FX.zebra : 0; f.plane.value = FX.on ? FX.plane : 0; f.dusk.value = FX.on ? FX.dusk : 0;
+  f.expo.value = TUNE.exposure * FX.exposure; f.clip.value = TUNE.clip; f.lamp.value = TUNE.lamp; f.stripe.value = Math.max(14, size.x / 52);
+  f.duskTint.value.set(...TUNE.duskTint); f.duskKeep.value.set(...TUNE.duskKeep);
+  f.tDepth.value = __D.a.depthTexture; f.near.value = camera.near; f.far.value = camera.far; f.band.value = FX.band; f.blur.value = FX.blur; f.cocMax.value = FX.coc * size.x;
+  f.focus.value = FX.focus > 0 ? FX.focus : camera.position.distanceTo(__v.set(...(camera.userData.target || [0, 0, 0])));
   __pass(renderer, __D.finish, null);
 }

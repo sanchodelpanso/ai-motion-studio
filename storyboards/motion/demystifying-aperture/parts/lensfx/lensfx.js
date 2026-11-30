@@ -20,4 +20,8 @@ function update(g, p, ch) {
   // turned as the blades turn when they close
   FX.round = Math.max(0, Math.min(1, 1 - s / 2)) * .9;
   FX.blades = s * 2.2 * Math.PI / 180 + Math.PI / 18;
+  // a camera's aids over the photo: zebra stripes on what is clipped, the slice in focus tinted; and the hour (dusk)
+  FX.zebra = Math.max(0, Math.min(1, ch.zebra ?? 0)) * photo;
+  FX.plane = Math.max(0, Math.min(1, ch.plane ?? 0)) * photo;
+  FX.dusk = Math.max(0, Math.min(1, ch.dusk ?? 0)) * photo;
 }

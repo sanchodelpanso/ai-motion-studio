@@ -4,6 +4,7 @@
 // Capture button and its flash, answer cards, and the ending's ribbon and progress. HTML over the canvas, in the lesson's
 // shadow root, on the 960 × 600 card's own pixels (ui.ts STAGE); built for one step and dropped with it.
 import type { Lesson, Reticle, Step } from './types.ts';
+import { STAGE } from './size.ts';
 
 export const TOOLS_CSS = `
 .loupe { position: absolute; z-index: 5; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--border), var(--e2); cursor: grab; touch-action: none; overflow: hidden; background: var(--subtle); }
@@ -125,7 +126,8 @@ function dragOn(el: HTMLElement, view: HTMLElement, move: (x: number, y: number)
     el.addEventListener('pointercancel', up, { once: true });
   });
 }
-const VIEW = { w: 912, h: 492 };
+/** The picture's own px (the card's view, whatever its size: the player sets it as it is built). */
+const VIEW = STAGE.view;
 
 export interface ToolHandlers {
   /** Draw again (the loupe moved, or a snapshot is wanted). */
@@ -139,6 +141,12 @@ export interface ToolHandlers {
   drag(name: string, on: boolean): void;
   /** A thing's picture flying between its place in the picture and its row (out: from the place to the row). */
   fly(img: string, row: HTMLElement, out: boolean): void;
+  /** A camera lesson's (camera.ts): how sharp a reticle's point is in the picture as it is now (its own depth against the focus and the stop); null to go by the reticle's stops. */
+  sharpness?(r: Reticle): 'sharp' | 'soft' | 'blurred' | null;
+  /** A reticle's label pressed (a camera lesson looks closer at it). */
+  reticle?(r: Reticle): void;
+  /** A camera lesson's exposure now, in stops from balanced (0 while the camera compensates); null to go by the meter's knob. */
+  ev?(): number | null;
 }
 
 /** The tools of one step: built when it shows, told of each frame and each change of a knob, dropped with it. */
@@ -169,14 +177,15 @@ export class StepTools {
       const box = h('div', { class: 'vf', 'aria-hidden': 'true' });
       // the marks frame the picture as it shows: right of a split step's panel, and inset enough to sit wholly under a
       // card's corner rather than peek out beside it
-      const c = 26, w = VIEW.w, hh = VIEW.h, m = 26, l = step.layout === 'split' ? 365 + m : m;
+      const c = 26, w = VIEW.w, hh = VIEW.h, m = 26, l = step.layout === 'split' && lesson.chrome !== 'camera' ? 365 + m : m;
       const corners = `M${l} ${m + c}V${m}H${l + c}M${w - m - c} ${m}H${w - m}V${m + c}M${w - m} ${hh - m - c}V${hh - m}H${w - m - c}M${l + c} ${hh - m}H${l}V${hh - m - c}`;
       const grid = vf.grid ? `<path d="M${w / 3} 0V${hh}M${2 * w / 3} 0V${hh}M0 ${hh / 3}H${w}M0 ${2 * hh / 3}H${w}" stroke="rgba(255,255,255,.55)" stroke-width="1"/>` : '';
       box.innerHTML = `<svg class="marks" viewBox="0 0 ${w} ${hh}" preserveAspectRatio="none">${grid}<path d="${corners}" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.5" stroke-linecap="round"/></svg>`;
       if (vf.badge && vf.knob) { this.badge = h('div', { class: 'vf-badge' }); box.append(this.badge); }
       for (const r of vf.reticles ?? []) {
-        const el = h('div', { class: 'reticle' }), word = h('b');
+        const el = h('div', { class: `reticle${r.up ? ' up' : ''}` }), word = h('b');
         const tag = h('span'); tag.append(`${r.label}: `, word); el.append(tag);
+        tag.addEventListener('click', e => { e.stopPropagation(); this.on.reticle?.(r); });
         el.style.display = 'none';
         box.append(el); this.reticles.push({ r, el, word });
       }
@@ -369,12 +378,12 @@ export class StepTools {
     this.knobs = { ...knobs };
     const s = this.step;
     if (this.meter && s.meter) {
-      const i = knobs[s.meter.knob] ?? 0, m = this.meter, e = m.zero - i;
-      m.needle.style.left = `${i / (m.n - 1) * 100}%`;
+      const i = knobs[s.meter.knob] ?? 0, m = this.meter, e = this.on.ev?.() ?? m.zero - i, held = e === 0 && i !== m.zero;
+      m.needle.style.left = `${(m.zero - e) / (m.n - 1) * 100}%`;
       // said against its own 0 (the scale above says the light against the widest stop: both are named)
       const zero = this.lesson.knobs[s.meter.knob].stops[m.zero];
       m.ev.textContent = `${e > 0 ? '+' : e < 0 ? '−' : ''}${Math.abs(e)} EV`;
-      m.word.textContent = e > 0 ? `${2 ** e}× ${zero}'s light` : e < 0 ? `1/${2 ** -e} of ${zero}'s light` : `Balanced (${zero})`;
+      m.word.textContent = held ? 'Camera compensating' : e > 0 ? `${2 ** e}× too much light` : e < 0 ? `1/${2 ** -e} of the light needed` : `Balanced (${zero})`;
       m.root.setAttribute('aria-valuenow', String(e));
       m.root.setAttribute('aria-valuetext', `${m.ev.textContent}, ${m.word.textContent}`);
     }
@@ -389,9 +398,12 @@ export class StepTools {
     if (vf?.knob) for (const { r, el, word } of this.reticles) {
       const k = this.lesson.knobs[vf.knob], i = knobs[vf.knob] ?? 0;
       const from = r.sharpFrom ? k.stops.indexOf(r.sharpFrom) : 0, to = r.sharpTo ? k.stops.indexOf(r.sharpTo) : k.stops.length - 1;
-      const sharp = i >= from && i <= to, good = (r.want ?? 'sharp') === (sharp ? 'sharp' : 'soft');
+      // a camera lesson says how sharp the point really is (its depth, the focus, the stop); else by the reticle's stops
+      const live = this.on.sharpness?.(r) ?? null, state = live ?? (i >= from && i <= to ? 'sharp' : 'soft'), want = r.want ?? 'sharp';
+      const good = want === 'sharp' ? state === 'sharp' : want === 'blurred' ? state === 'blurred' : state !== 'sharp';
       el.classList.toggle('good', good);
-      word.textContent = sharp ? 'sharp' : 'soft';
+      el.dataset.state = state;
+      word.textContent = state;
     }
     if (this.compare && s.compare) { const k = this.lesson.knobs[s.compare.knob]; this.compare.right.textContent = `${k.stops[knobs[s.compare.knob] ?? 0]} now`; }
     for (const [knob, b] of this.packEls) {
@@ -448,6 +460,10 @@ export class StepTools {
   }
 
   get hasCompare() { return !!this.compare; }
+  /** Each reticle as it reads now: its label, its word, whether it is as the step wants it. */
+  reticleStates(): { r: Reticle; state: string; good: boolean }[] { return this.reticles.map(({ r, el }) => ({ r, state: el.dataset.state ?? '', good: el.classList.contains('good') })); }
+  /** Where a reticle is on the picture (its own px), or null while it is hidden. */
+  reticleAt(r: Reticle): [number, number] | null { const e = this.reticles.find(x => x.r === r)?.el; return e && e.style.display !== 'none' ? [parseFloat(e.style.left), parseFloat(e.style.top)] : null; }
   get hasLoupe() { return !!this.loupe; }
 
   dispose() { this.over.forEach(e => e.remove()); }

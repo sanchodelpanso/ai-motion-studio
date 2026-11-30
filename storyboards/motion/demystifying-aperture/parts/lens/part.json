@@ -1,38 +1,32 @@
 {
  "$name": "lens",
- "about": "A 50 mm prime lens built as a real one is, its iris of nine blades inside, its front element multi-coated; a beam of light into it on the f-stop scale's step.",
- "size": [
-  80,
-  80
- ],
+ "about": "A 50 mm prime lens built as a real one is: its iris of nine blades between two glass groups, its front element multi-coated, the camera's sensor behind its mount. It opens as a cutaway that shows the light's path to the sensor, and carries a measure across its opening.",
+ "size": [80,80],
  "params": {},
  "channels": {
   "aperture": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the blades close from f/1.4 (wide open) to f/22, an eighth of the way per full stop"
+   "about": "0 → 1 the blades close from f/1.4 (wide open) to f/22, an eighth of the way per full stop"
   },
   "breathe": {
    "kind": "number",
    "default": 0,
-   "about": "\u22121 \u2192 1 added to the aperture, a quarter of the scale either way: the blades breathing (a move of the lesson's own)"
+   "about": "−1 → 1 added to the aperture, a quarter of the scale either way: the blades breathing (a move of the lesson's own)"
   },
-  "glow": {
-   "kind": "progress",
-   "default": 0,
-   "about": "0 \u2192 1 the aperture ring lit mint round its edges"
-  },
+  "glow": {"kind":"progress","default":0,"about":"0 → 1 the aperture ring lit mint round its edges"},
   "beam": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the light the lens takes in shown as a beam into its glass, as wide there as the opening (the f-stop scale's step)"
-  }
+   "about": "0 → 1 the light the lens takes in shown as a beam into its glass, as wide there as the opening (the f-stop scale's step)"
+  },
+  "cut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the barrel opened as a cutaway on the camera's side: the glass groups, the iris and the sensor shown, and the light's path through them"
+  },
+  "caliper": {"kind":"progress","default":0,"about":"0 → 1 a glowing measure across the opening, as wide as it is"}
  },
- "code": {
-  "file": "parts/lens/lens.js"
- },
- "made": {
-  "by": "hand",
-  "at": 1795648763556
- }
+ "code": {"file":"parts/lens/lens.js"},
+ "made": {"by":"hand","at":1795648763556}
 }

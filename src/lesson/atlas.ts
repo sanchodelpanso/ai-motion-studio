@@ -334,7 +334,17 @@ export class Atlas {
     else if (step.inspector) { const d = this.inspectorOf(step, knobs); this.drawer = d ? this.inspectorEl(d, knobs) : null; if (this.drawer) out.push(this.drawer); }
     else { const d = this.dossierOf(step, knobs); if (d) { this.drawer = this.dossierEl(d, step, knobs); out.push(this.drawer); } else this.drawer = null; }
     // a way back to the map from a place with nothing else in its corner (a hub's diorama, an office)
-    if (!tr && step.id !== (this.lesson.home ?? this.lesson.steps[0].id) && (!(step.controls ?? []).length || this.lesson.skin === 'drafting')) {
+    // the opening: the title on the paper at the left, the picture washed back to paper under it, two ways in
+    if (step.opening) {
+      const o = step.opening, wash = h('div', { class: 'opening-wash', 'aria-hidden': 'true' }, '<i></i><i></i><i></i><i></i><i></i>');
+      const el = h('section', { class: 'opening', 'aria-label': o.title });
+      el.innerHTML = `${o.kicker ? `<p class="ok">${esc(o.kicker)}</p>` : ''}<h1>${esc(o.title).replace(/\n/g, '<br>')}</h1>${o.body ? `<p class="ob">${esc(o.body).replace(/\n/g, '<br>')}</p>` : ''}<div class="oa"></div>`;
+      const row = el.querySelector('.oa')!;
+      const p = h('button', { type: 'button', class: 'primary' }, `${esc(o.primary.label)} <span aria-hidden="true">→</span>`); p.onclick = () => this.on.open(o.primary.go); row.append(p);
+      if (o.secondary) { const b = h('button', { type: 'button', class: 'second' }, `${esc(o.secondary.label)} <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5.6 7l2.4 2.4L10.4 7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`); b.onclick = () => this.on.cta(o.secondary!.id); row.append(b); }
+      out.push(wash, el);
+    }
+    if (!tr && !step.opening && step.id !== (this.lesson.home ?? this.lesson.steps[0].id) && (!(step.controls ?? []).length || this.lesson.skin === 'drafting')) {
       const b = h('button', { class: 'backchip', type: 'button' }, esc(this.lesson.drafting?.home ?? '← Network map'));
       b.onclick = () => this.on.open(this.lesson.home ?? this.lesson.steps[0].id);
       out.push(b);
@@ -797,11 +807,19 @@ export class Atlas {
       it.mark.style.left = `${mx}px`; it.mark.style.top = `${my}px`;
       if (!open) continue;
       const cw = it.card.offsetWidth || 300, ch = it.card.offsetHeight || 200, gap = 34;
+      // (a card keeps above a handle's caption it would cover: the milestone's words stay readable)
+      let floor = hh - 12;
       const side = it.pin.info?.side, toRight = side === 'left' ? mx - gap - cw < 8 : side === 'right' ? mx + gap + cw <= right - 8 || mx - gap - cw < 8 : mx + gap + cw <= right - 8 || mx - gap - cw < 8;
-      const cx = toRight ? Math.min(right - 8 - cw, mx + gap) : mx - gap - cw, cy = Math.max(40, Math.min(hh - ch - 12, my - ch * .38));
+      // (to the right, past the mark's own name; up, above the mark with its right edge near it)
+      const tag = it.mark.querySelector<HTMLElement>('.il'), tagW = tag && toRight ? tag.offsetWidth + 6 : 0, up = side === 'up';
+      const cx = up ? Math.max(8, Math.min(right - 8 - cw, mx - cw + 60)) : toRight ? Math.min(right - 8 - cw, mx + gap + tagW) : mx - gap - cw;
+      // (and clear of the title block in the corner: above it, where it would cover it)
+      { const hd = this.view.parentElement?.querySelector<HTMLElement>('.head'), lr = this.layer.getBoundingClientRect(); if (hd && hd.offsetWidth && !narrow) { const r = hd.getBoundingClientRect(), k = this.layer.offsetWidth / (lr.width || 1), l = (r.left - lr.left) * k, t = (r.top - lr.top) * k; if (cx + cw > l - 8) floor = Math.min(floor, t - 12); } }
+      for (const hd of this.handles) { const cap = hd.cap; if (!cap || cap.hidden || hd.el.style.display === 'none' || !cap.offsetHeight) continue; const l = parseFloat(cap.style.left), t = parseFloat(cap.style.top) - cap.offsetHeight; if (cx < l + cap.offsetWidth && cx + cw > l) floor = Math.min(floor, t - 12); }
+      const cy = up ? Math.max(40, Math.min(floor - ch, my - ch - 28)) : Math.max(40, Math.min(floor - ch, my - ch * .38));
       it.card.style.left = `${cx}px`; it.card.style.top = `${cy}px`;
-      const ex = toRight ? cx : cx + cw, ey = Math.max(cy + 14, Math.min(cy + ch - 14, my));
-      it.line.setAttribute('d', `M${(mx + (toRight ? 14 : -14)).toFixed(1)} ${my.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}`);
+      const ex = up ? Math.max(cx + 14, Math.min(cx + cw - 14, mx)) : toRight ? cx : cx + cw, ey = up ? cy + ch : Math.max(cy + 14, Math.min(cy + ch - 14, my));
+      it.line.setAttribute('d', up ? `M${mx.toFixed(1)} ${(my - 14).toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}` : `M${(mx + (toRight ? 14 : -14) + (toRight ? tagW : 0)).toFixed(1)} ${my.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}`);
     }
     const placed: [number, number, number, number][] = [];
     for (const c of this.callouts) {

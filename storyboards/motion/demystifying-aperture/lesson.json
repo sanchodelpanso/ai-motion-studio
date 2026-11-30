@@ -1,6 +1,10 @@
 {
  "take": "scale@lesson",
  "chrome": "camera",
+ "viewport": [
+  1440,
+  810
+ ],
  "camera": {
   "focal": "50mm",
   "iso": 100,
@@ -16,7 +20,23 @@
    "1/15"
   ],
   "locked": "1/250",
-  "knob": "aperture"
+  "knob": "aperture",
+  "mode": "mode",
+  "zero": "f/5.6",
+  "scene": "town",
+  "focus": "fx.focus",
+  "coc": 0.024,
+  "band": 0.09,
+  "sharp": 0.002,
+  "blurred": 0.006,
+  "reset": [
+   "mode",
+   "zebra",
+   "plane",
+   "cutaway",
+   "caliper",
+   "ghost"
+  ]
  },
  "knobs": {
   "aperture": {
@@ -52,54 +72,144 @@
     "3 mm opening",
     "2.3 mm opening"
    ]
+  },
+  "cutaway": {
+   "label": "Cutaway",
+   "stops": [
+    "Whole",
+    "Cutaway"
+   ],
+   "drives": [
+    "lens.cut"
+   ],
+   "ms": 900,
+   "sound": "toggle"
+  },
+  "caliper": {
+   "label": "Caliper",
+   "stops": [
+    "Off",
+    "On"
+   ],
+   "drives": [
+    "lens.caliper"
+   ],
+   "ms": 260,
+   "sound": "toggle"
+  },
+  "plane": {
+   "label": "Focus plane",
+   "stops": [
+    "Off",
+    "On"
+   ],
+   "drives": [
+    "fx.plane"
+   ],
+   "ms": 260,
+   "sound": "toggle"
+  },
+  "zebra": {
+   "label": "Zebra",
+   "stops": [
+    "Off",
+    "On"
+   ],
+   "drives": [
+    "fx.zebra"
+   ],
+   "ms": 200,
+   "sound": "toggle"
+  },
+  "mode": {
+   "label": "Exposure mode",
+   "stops": [
+    "A",
+    "M"
+   ],
+   "drives": [
+    "fx.light"
+   ],
+   "ms": 320,
+   "sound": "toggle"
+  },
+  "ghost": {
+   "label": "Reference ghost",
+   "stops": [
+    "Off",
+    "On"
+   ],
+   "drives": [],
+   "sound": "toggle"
   }
  },
  "pins": {
+  "frontGlass": {
+   "on": "lens",
+   "anchor": "frontGlass",
+   "n": 1,
+   "text": "Front glass",
+   "tip": "Gathers the light from the scene and bends it toward the opening. Its coating gives the green-gold sheen.",
+   "offset": [
+    -120,
+    150
+   ],
+   "set": {
+    "cutaway": "Cutaway"
+   }
+  },
   "blades": {
    "on": "lens",
    "anchor": "blades",
+   "n": 2,
    "text": "Diaphragm blades",
-   "tip": "Like the iris of your eye: the blades open wide in dim light and close down in bright light.",
+   "tip": "Nine blades slide over each other like the iris of your eye. The hole they leave is the aperture.",
    "offset": [
-    -120,
-    44
+    70,
+    190
    ],
    "hit": [
     "blades",
     "light",
     "iris-rim"
+   ],
+   "set": {
+    "cutaway": "Cutaway"
+   }
+  },
+  "ring": {
+   "on": "lens",
+   "anchor": "ringTop",
+   "n": 3,
+   "text": "Aperture ring",
+   "tip": "Turn it to move the blades. Each click halves or doubles the light.",
+   "offset": [
+    -150,
+    -110
+   ],
+   "hit": [
+    "aperture-ring"
    ]
+  },
+  "sensor": {
+   "on": "lens",
+   "anchor": "sensor",
+   "n": 4,
+   "text": "Sensor plane",
+   "tip": "The camera's light-sensitive surface, just behind the lens. A wider opening lets more light land on it.",
+   "offset": [
+    110,
+    -130
+   ],
+   "hit": [
+    "sensor"
+   ],
+   "set": {
+    "cutaway": "Cutaway"
+   }
   }
  },
  "moves": {
-  "breathe": {
-   "drives": [
-    "lens.breathe"
-   ],
-   "keys": [
-    [
-     0,
-     0
-    ],
-    [
-     1.4,
-     1
-    ],
-    [
-     2.8,
-     0
-    ],
-    [
-     4.2,
-     -1
-    ],
-    [
-     5.6,
-     0
-    ]
-   ],
-   "loop": true
-  },
   "breathe-once": {
    "drives": [
     "lens.breathe"
@@ -165,85 +275,120 @@
  },
  "steps": [
   {
-   "id": "intro",
-   "title": "Intro to aperture",
+   "id": "inside",
+   "title": "Inside the lens",
    "move": 1.8,
    "layout": "split",
    "card": {
-    "title": "What is aperture?",
-    "body": "Inside every lens is a ring of overlapping blades called the **diaphragm**. The hole they leave, the **aperture**, controls two things in every photo: **how much light** gets in, and **how much of the scene** stays sharp."
+    "title": "Aperture is a hole you control",
+    "body": "Inside every lens sits a ring of thin blades, the **diaphragm**. The hole they leave is the **aperture**. Open it and more light reaches the sensor; close it and less does."
    },
-   "prompt": "Point at the lens to see its blades move, then click or tap it.",
-   "pins": [
-    "blades"
-   ],
-   "hover": {
+   "prompt": "Drag across the lens to open and close the blades.",
+   "hint": "Press on the lens and drag left or right.",
+   "also": "Open a numbered label: the barrel cuts open to show the light's path to the sensor.",
+   "scrub": {
+    "knob": "aperture",
     "on": "lens",
-    "move": "breathe"
+    "note": true
    },
    "enter": [
     "breathe-once"
    ],
+   "pins": [
+    "frontGlass",
+    "blades",
+    "ring",
+    "sensor"
+   ],
+   "switches": [
+    {
+     "knob": "cutaway",
+     "label": "CUTAWAY"
+    }
+   ],
    "goal": {
-    "kind": "clicked",
-    "on": "lens"
+    "kind": "visited",
+    "knob": "aperture",
+    "count": 4
    },
-   "passed": "That's the diaphragm: nine blades sliding over each other."
+   "passed": "That hole is the aperture: nine blades sliding over each other."
   },
   {
    "id": "scale",
-   "title": "The f-stop scale",
-   "move": 1.2,
-   "layout": "lab",
-   "card": {
-    "title": "The golden rule of f-numbers",
-    "body": "Aperture is measured in **f-stops**, and the scale runs backwards. The f-number divides the **focal length**: on this 50 mm lens, **f/2** is a 25 mm opening and **f/16** about 3 mm. **Small number, big opening.**"
+   "title": "The inverted scale",
+   "move": 1,
+   "layout": "split",
+   "set": {
+    "aperture": "f/2"
    },
-   "prompt": "Drag across three stops and watch the blades and the beam of light.",
+   "hold": {
+    "caliper": "On"
+   },
+   "card": {
+    "title": "The golden rule of f‑numbers",
+    "body": "Aperture is measured in **f-numbers**, and the scale runs backwards. Divide the lens's **focal length** (the 50 mm on its front) by the f-number and you get the width of the hole: 50 ÷ 2 = **25 mm**, 50 ÷ 22 = **2.3 mm**. **Small number, large opening.**"
+   },
+   "prompt": "Turn the ring on the lens across 3 stops and watch the caliper.",
+   "hint": "Press on the lens and drag round it, or scroll over it. The scale below follows the ring.",
    "controls": [
     "aperture"
    ],
-   "pins": [
-    "blades"
+   "ring": {
+    "knob": "aperture",
+    "on": "lens",
+    "axis": "axis",
+    "rim": "ring"
+   },
+   "caliper": {
+    "knob": "caliper",
+    "on": "lens",
+    "anchor": "caliper"
+   },
+   "pip": {
+    "step": "shallow",
+    "label": "VIEWFINDER"
+   },
+   "enter": [
+    "beam"
    ],
    "goal": {
     "kind": "visited",
     "knob": "aperture",
     "count": 3
    },
-   "passed": "Got it! A smaller f-number means a wider opening.",
-   "enter": [
-    "beam"
-   ]
+   "passed": "Got it: a smaller f-number is a wider opening."
   },
   {
    "id": "shallow",
    "title": "Shallow focus",
    "move": 2.2,
-   "layout": "lab",
+   "layout": "split",
    "set": {
     "aperture": "f/8"
    },
-   "reveal": "after",
    "card": {
-    "title": "Creating soft blur",
-    "body": "Wide open, the lens keeps only a **thin slice** of the scene sharp. The toy car stays crisp while the cabins and string lights behind it melt into glowing orbs photographers call **bokeh**: round wide open, nine-sided like the blades once you stop down a little. Drag the **loupe** over the car, then the lights."
+    "title": "A razor-thin slice",
+    "body": "Wide open, the lens keeps only a **thin slice** of the scene sharp. The car stays crisp while the cabins and string lights behind it melt into glowing orbs: photographers call this soft blur **bokeh**."
    },
-   "prompt": "Open the lens all the way, to f/2 or f/1.4, and watch the lights behind the car.",
+   "also": "Click the cabins, then the car: the sharp slice moves with the focus. SHARP SLICE draws it on the ground.",
+   "prompt": "Open the lens to f/2 or f/1.4 and watch the lights behind the car.",
    "controls": [
     "aperture"
    ],
    "viewfinder": {
-    "knob": "aperture",
-    "badge": true
+    "knob": "aperture"
    },
-   "loupe": {
-    "after": true,
-    "at": [
-     585,
-     222
-    ]
+   "af": {
+    "on": "town",
+    "anchor": "car"
    },
+   "tapFocus": true,
+   "switches": [
+    {
+     "knob": "plane",
+     "label": "SHARP SLICE"
+    }
+   ],
    "goal": {
     "kind": "range",
     "knob": "aperture",
@@ -253,69 +398,83 @@
    },
    "passed": "That's shallow focus: the background melts away.",
    "retry": {
-    "above": "Wider still: smaller f-numbers open the lens. Go down to f/2 or f/1.4."
-   },
-   "af": {
-    "on": "town",
-    "anchor": "car"
+    "above": "Other way: smaller f-numbers open the lens. Go down to f/2 or f/1.4."
    }
   },
   {
    "id": "deep",
    "title": "Deep focus",
    "move": 1.8,
-   "layout": "lab",
+   "layout": "split",
    "set": {
     "aperture": "f/2"
    },
-   "reveal": "after",
    "card": {
-    "title": "Keeping everything sharp",
-    "body": "Closed down to a small opening like **f/16**, the lens keeps a **deep** slice of the scene sharp: the track, the train, the pines and the far peaks all at once. Drag the divider to see the same scene at **f/2**."
+    "title": "Sharp from front to back",
+    "body": "Closed down to a small opening, the sharp slice stretches from the track at your feet to the far peaks. Once you are there, drag the divider to compare with **f/2**."
    },
-   "prompt": "Close the lens down to f/16 and watch the mountains.",
+   "prompt": "Close down to f/16 or f/22 and watch the snowy peaks.",
    "controls": [
     "aperture"
    ],
    "viewfinder": {
     "knob": "aperture",
-    "badge": true
+    "reticles": [
+     {
+      "on": "town",
+      "anchor": "train",
+      "label": "Train",
+      "want": "sharp"
+     },
+     {
+      "on": "town",
+      "anchor": "peak1",
+      "label": "Peaks",
+      "want": "sharp"
+     }
+    ]
    },
+   "af": {
+    "on": "town",
+    "anchor": "train"
+   },
+   "tapFocus": true,
    "compare": {
     "knob": "aperture",
     "with": "f/2",
     "after": true,
-    "x": 0.4
+    "x": 0.2
    },
    "goal": {
     "kind": "range",
     "knob": "aperture",
-    "from": "f/11",
+    "from": "f/16",
     "to": "f/22",
     "hold": 0.5
    },
    "passed": "Deep focus: sharp from the track to the peaks.",
    "retry": {
-    "below": "Not yet: the peaks are still soft. Close down further, toward f/16."
-   },
-   "af": {
-    "on": "town",
-    "anchor": "train"
+    "below": "Not yet: the peaks are still soft. Close down further, to f/16."
    }
   },
   {
    "id": "light",
-   "title": "Light effects",
+   "title": "The light trade-off",
    "move": 1.4,
    "layout": "split",
    "set": {
     "aperture": "f/5.6"
    },
-   "card": {
-    "title": "The light trade-off",
-    "body": "Aperture controls **light** too. With the camera's other settings locked, opening up floods the sensor and the photo brightens; closing down starves it and the photo darkens. Every full stop **doubles** or **halves** the light: one **EV**."
+   "hold": {
+    "mode": "M"
    },
-   "prompt": "Turn to both ends of the scale and watch the meter and the histogram.",
+   "modes": true,
+   "card": {
+    "title": "Every stop doubles the light",
+    "body": "In **M** (manual) the shutter stays at 1/250 s, so each stop you open **doubles** the light and each stop you close **halves** it: 1 **EV** a stop."
+   },
+   "prompt": "In M, go to both ends of the scale and watch the meter.",
+   "also": "Click the M badge over the picture: in A (aperture priority) the camera changes the shutter to hold the brightness.",
    "controls": [
     "aperture"
    ],
@@ -324,9 +483,18 @@
     "zero": "f/5.6"
    },
    "viewfinder": {
-    "knob": "aperture",
-    "badge": true
+    "knob": "aperture"
    },
+   "af": {
+    "on": "town",
+    "anchor": "train"
+   },
+   "switches": [
+    {
+     "knob": "zebra",
+     "label": "ZEBRA"
+    }
+   ],
    "goal": {
     "kind": "visited",
     "knob": "aperture",
@@ -335,69 +503,26 @@
      "f/22"
     ]
    },
-   "passed": "Eight stops from end to end: 256 times the light.",
-   "af": {
-    "on": "town",
-    "anchor": "train"
-   }
-  },
-  {
-   "id": "ring",
-   "title": "Change the f-stop",
-   "move": 2.2,
-   "layout": "split",
-   "set": {
-    "aperture": "f/1.4"
-   },
-   "card": {
-    "title": "Turn the ring",
-    "body": "On a real lens each full stop is a **click** you can feel. Turning toward bigger numbers closes the blades; toward smaller ones opens them."
-   },
-   "prompt": "Turn the aperture ring to f/4.",
-   "hint": "Bigger numbers close the blades. Go past f/2.8 and stop on f/4.",
-   "ring": {
-    "knob": "aperture",
-    "on": "lens",
-    "axis": "axis"
-   },
-   "onPass": [
-    "glow"
-   ],
-   "goal": {
-    "kind": "equals",
-    "knob": "aperture",
-    "value": "f/4",
-    "hold": 0.4
-   },
-   "passed": "Spot on! You dialled in f/4.",
-   "retry": {
-    "below": "Still too open: turn on toward the bigger numbers.",
-    "above": "Too far: that's narrower than f/4. Turn back toward f/1.4."
-   },
-   "pip": {
-    "step": "shallow",
-    "label": "VIEWFINDER"
-   }
+   "passed": "Eight stops from end to end: 256 times the light."
   },
   {
    "id": "isolate",
-   "title": "Target isolation",
-   "move": 2.2,
-   "layout": "lab",
+   "title": "Mission 1: isolation",
+   "move": 1.2,
+   "layout": "split",
    "set": {
-    "aperture": "f/11"
+    "aperture": "f/8"
    },
    "card": {
-    "title": "Mission: isolate the train",
-    "body": "The cabins and pines behind the train compete for attention. Set an aperture that blurs them away and keeps the train crisp, then press the **shutter**."
+    "title": "Make the train the star",
+    "body": "The cabins and lights behind the train compete for attention. Choose an aperture that melts them away while the train stays crisp, then press **Capture**."
    },
-   "prompt": "Make the train stand out, then press the shutter.",
+   "prompt": "Blur the background, keep the train sharp, then capture.",
    "controls": [
     "aperture"
    ],
    "viewfinder": {
     "knob": "aperture",
-    "badge": true,
     "reticles": [
      {
       "on": "town",
@@ -409,21 +534,27 @@
       "on": "town",
       "anchor": "houseTeal",
       "label": "Background",
-      "want": "soft",
-      "sharpFrom": "f/8"
+      "want": "blurred",
+      "up": true
      }
     ]
    },
+   "af": {
+    "on": "town",
+    "anchor": "train"
+   },
+   "tapFocus": true,
+   "film": true,
    "goal": {
     "kind": "range",
     "knob": "aperture",
     "from": "f/1.4",
-    "to": "f/5.6",
+    "to": "f/2",
     "capture": true
    },
-   "passed": "Great shot! Opening up blurred the clutter and made the train the star.",
+   "passed": "A keeper: opening up melted the clutter and made the train the star.",
    "retry": {
-    "above": "The cabins behind are still too sharp. A smaller f-number opens the lens and blurs them more."
+    "above": "The cabins are still too clear. A smaller f-number opens the lens and blurs them more."
    },
    "print": {
     "ok": "Train isolated, background melted",
@@ -432,132 +563,291 @@
   },
   {
    "id": "landscape",
-   "title": "Landscape focus",
-   "move": 1.8,
-   "layout": "lab",
+   "title": "Mission 2: landscape",
+   "move": 0.5,
+   "layout": "split",
    "set": {
-    "aperture": "f/5.6"
+    "aperture": "f/4"
    },
    "card": {
-    "title": "Mission: landscape focus",
-    "body": "Wildflowers and pines up close, peaks far away: a landscape photographer wants **all** of it sharp. Set an aperture that brings the far peaks into focus too, then press the **shutter**."
+    "title": "Now keep it all",
+    "body": "Same scene, new brief: a landscape photographer wants the train **and** the far peaks sharp. Choose the aperture that stretches the focus from front to back, then press **Capture**."
    },
-   "prompt": "Bring the peaks into focus too, then press the shutter.",
+   "prompt": "Keep the focus on the train. Use the aperture alone to make the peaks sharp too, then capture.",
    "controls": [
     "aperture"
    ],
    "viewfinder": {
     "knob": "aperture",
     "grid": true,
-    "badge": true,
     "reticles": [
      {
       "on": "town",
-      "anchor": "pineNear",
-      "label": "Pines",
+      "anchor": "train",
+      "label": "Train",
       "want": "sharp"
      },
      {
       "on": "town",
-      "anchor": "peak",
+      "anchor": "peak1",
       "label": "Peaks",
-      "want": "sharp",
-      "sharpFrom": "f/11"
+      "want": "sharp"
      }
     ]
    },
+   "af": {
+    "on": "town",
+    "anchor": "train"
+   },
+   "tapFocus": true,
+   "film": true,
    "goal": {
     "kind": "range",
     "knob": "aperture",
-    "from": "f/11",
+    "from": "f/16",
     "to": "f/22",
     "capture": true
    },
-   "passed": "Perfect landscape setting! The small opening brought the far peaks into focus.",
+   "passed": "A keeper: the small opening pulled the far peaks into focus. It needed 1/15 s, though: too slow for a moving train. That is the next lesson.",
    "retry": {
     "below": "Look at the peaks: they're still soft. Raise the f-number to shrink the opening."
    },
    "print": {
-    "ok": "Sharp from pines to peaks",
+    "ok": "Sharp from train to peaks",
     "no": "Peaks still soft"
    }
   },
   {
-   "id": "quiz",
-   "title": "Quick check",
-   "move": 1.6,
+   "id": "match",
+   "title": "Mastery: match the blur",
+   "move": 1.8,
    "layout": "split",
    "set": {
-    "aperture": [
-     "f/1.4",
-     "f/5.6",
-     "f/22"
+    "aperture": "f/22"
+   },
+   "target": {
+    "stop": "f/4",
+    "label": "TARGET REFERENCE",
+    "caption": "Match this background blur. Its settings are hidden.",
+    "ghost": "ghost"
+   },
+   "prompt": "Dial the aperture until your viewfinder matches the target, then capture.",
+   "controls": [
+    "aperture"
+   ],
+   "viewfinder": {
+    "knob": "aperture",
+    "reticles": [
+     {
+      "on": "town",
+      "anchor": "car",
+      "label": "Car",
+      "want": "sharp"
+     }
     ]
    },
-   "card": {
-    "title": "Read the blur",
-    "body": "Look at the string lights and the far trees. How sharp are they next to the car?"
+   "af": {
+    "on": "town",
+    "anchor": "car"
    },
-   "prompt": "Which f-stop made this photo?",
-   "viewfinder": {},
-   "goal": {
-    "kind": "choice",
-    "knob": "aperture",
-    "options": [
-     "f/1.4",
-     "f/5.6",
-     "f/22"
-    ],
-    "explain": {
-     "f/1.4": "f/1.4 is wide open: only the car is sharp, the lights melt into big orbs.",
-     "f/5.6": "f/5.6 sits in the middle of the scale: the background softens, but stays easy to read.",
-     "f/22": "f/22 is the smallest opening: everything from the car to the lights is crisp."
+   "tapFocus": true,
+   "film": true,
+   "switches": [
+    {
+     "knob": "ghost",
+     "label": "TARGET SPLIT"
     }
+   ],
+   "goal": {
+    "kind": "range",
+    "knob": "aperture",
+    "from": "f/2.8",
+    "to": "f/5.6",
+    "capture": true
    },
-   "passed": "Correct!",
+   "passed": "Matched: you read the blur to within a stop of the reference's f/4.",
    "retry": {
-    "other": "Not quite."
+    "below": "Too blurry: your lights are bigger orbs than the reference's. Close down a little.",
+    "above": "Too sharp: the reference's background is softer than yours. Open up."
    }
   },
   {
-   "id": "done",
-   "title": "Summary",
-   "move": 2.2,
+   "id": "tradeoff",
+   "title": "Mastery: the trade-off",
+   "move": 1.8,
+   "layout": "split",
+   "sub": true,
+   "set": {
+    "aperture": "f/2.8"
+   },
+   "hold": {
+    "mode": "M"
+   },
+   "card": {
+    "title": "Balance focus and light",
+    "body": "Dusk, **M** mode, shutter fixed at **1/250 s**. Too wide and the picture is too bright and the cabins blur; too narrow and it goes dark."
+   },
+   "prompt": "Turn both checks green, then capture.",
+   "controls": [
+    "aperture"
+   ],
+   "meter": {
+    "knob": "aperture",
+    "zero": "f/5.6"
+   },
+   "switches": [
+    {
+     "knob": "zebra",
+     "label": "ZEBRA"
+    }
+   ],
+   "viewfinder": {
+    "knob": "aperture",
+    "reticles": [
+     {
+      "on": "town",
+      "anchor": "train",
+      "label": "Train",
+      "want": "sharp"
+     },
+     {
+      "on": "town",
+      "anchor": "houseTeal",
+      "label": "Cabins",
+      "want": "sharp",
+      "up": true
+     }
+    ]
+   },
+   "af": {
+    "on": "town",
+    "anchor": "train"
+   },
+   "checks": [
+    {
+     "label": "Depth",
+     "reticles": [
+      "Train",
+      "Cabins"
+     ],
+     "ok": "train and cabins sharp",
+     "no": "cabins not sharp yet"
+    },
+    {
+     "label": "Light",
+     "ev": [
+      -1,
+      1
+     ],
+     "ok": "safe exposure ({ev})",
+     "over": "too bright ({ev})",
+     "under": "too dark ({ev})",
+     "no": "off balance ({ev})"
+    }
+   ],
+   "goal": {
+    "kind": "range",
+    "knob": "aperture",
+    "from": "f/5.6",
+    "to": "f/8",
+    "capture": true
+   },
+   "passed": "A keeper: depth and light both hold in the middle stops.",
+   "retry": {
+    "below": "Close down toward the middle stops.",
+    "above": "Open up toward the middle stops."
+   },
+   "print": {
+    "ok": "Sharp and well exposed",
+    "no": "Not balanced yet"
+   }
+  },
+  {
+   "id": "portfolio",
+   "title": "Your portfolio",
+   "move": 0.4,
    "layout": "split",
    "celebrate": true,
+   "end": true,
    "card": {
-    "title": "You can read the scale",
+    "title": "You mastered aperture",
     "body": ""
    },
    "checklist": [
     "**Size:** a low f-number is a wide opening, a high one a narrow one.",
     "**Focus:** wide open blurs the background; closed down keeps it all sharp.",
-    "**Light:** each stop wider doubles the light; each narrower halves it."
+    "**Light:** each stop wider doubles the light; each narrower halves it.",
+    "**Balance:** the middle stops, f/5.6 to f/8, give depth and enough light."
    ],
-   "xp": 100,
+   "portfolio": {
+    "views": {
+     "isolate": "train",
+     "landscape": "train",
+     "match": "car",
+     "tradeoff": "dusk"
+    },
+    "labels": {
+     "isolate": "Isolation",
+     "landscape": "Landscape",
+     "match": "Matched blur",
+     "tradeoff": "Balanced at dusk"
+    },
+    "fill": [
+     {
+      "step": "isolate",
+      "stop": "f/1.4"
+     },
+     {
+      "step": "landscape",
+      "stop": "f/22"
+     },
+     {
+      "step": "match",
+      "stop": "f/4"
+     },
+     {
+      "step": "tradeoff",
+      "stop": "f/5.6"
+     }
+    ]
+   },
    "cta": {
-    "label": "Next lesson: Shutter speed",
-    "id": "next-lesson"
+    "label": "Launch Sandbox Mode",
+    "id": "go:sandbox"
    },
    "secondary": {
-    "label": "Sandbox mode",
-    "go": "sandbox"
-   },
-   "end": true
+    "label": "Next lesson: Shutter speed →",
+    "id": "next-lesson"
+   }
   },
   {
    "id": "sandbox",
    "title": "Sandbox",
    "move": 1.6,
-   "layout": "lab",
+   "layout": "split",
    "hidden": true,
+   "modes": true,
    "card": {
     "title": "Play freely",
-    "body": "Turn the aperture and switch views. Nothing to pass here: try **f/1.4** on the car, **f/16** on the landscape."
+    "body": "Every control is yours: turn the aperture, **click** to focus, switch **A** and **M**, change the view. Nothing to pass here."
    },
-   "prompt": "Turn the aperture, switch views, drag the loupe.",
+   "prompt": "Try f/1.4 on the car, then f/16 at dusk.",
    "controls": [
     "aperture"
+   ],
+   "viewfinder": {
+    "knob": "aperture"
+   },
+   "tapFocus": true,
+   "switches": [
+    {
+     "knob": "plane",
+     "label": "SHARP SLICE"
+    },
+    {
+     "knob": "zebra",
+     "label": "ZEBRA"
+    }
    ],
    "views": [
     {
@@ -573,16 +863,24 @@
      "step": "isolate"
     },
     {
-     "label": "Landscape",
-     "step": "landscape"
+     "label": "Dusk",
+     "step": "tradeoff"
     }
-   ],
-   "loupe": {
-    "at": [
-     505,
-     195
-    ]
-   }
+   ]
   }
- ]
+ ],
+ "export": {
+  "format": "site",
+  "fit": "window",
+  "urlState": true,
+  "talk": {
+   "live": true,
+   "endpoint": "api/lesson-talk",
+   "server": true,
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "keyEnv": "ANTHROPIC_API_KEY",
+   "origins": ""
+  }
+ }
 }

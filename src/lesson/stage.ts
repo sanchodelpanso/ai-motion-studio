@@ -100,6 +100,38 @@ export class Stage {
     return this.renderer.project([p.x, p.y, p.z]);
   }
 
+  /** A node's channel as the last frame had it (the take's value, or the lesson's written over it). */
+  channel(node: string, channel: string): number | undefined { const v = this.byId.get(node)?.ch[channel]; return typeof v === 'number' ? v : undefined; }
+
+  /** How far in front of the camera a part's named point is (along its view, in the world's units), under the last frame's camera. */
+  depthOf(node: string, name: string): number | null {
+    const o = this.renderer.objectOf(node), a = o?.userData.anchors?.[name] as [number, number, number] | undefined;
+    if (!o || !a) return null;
+    const cam = this.renderer.camera;
+    return -o.localToWorld(new THREE.Vector3(...a)).applyMatrix4(cam.matrixWorldInverse).z;
+  }
+
+  /**
+   * What a point of the frame (frame px) meets first in a node, and how far in front of the camera that is (along its
+   * view): where a camera would focus when the picture is tapped there. Null on nothing (the sky). What is marked noPick
+   * (grass by the ten thousand) is not tried at all.
+   */
+  depthAt(node: string, px: number, py: number): { z: number; path: string[] } | null {
+    const root = this.renderer.objectOf(node);
+    if (!root) return null;
+    const [FW, FH] = this.lesson.stage.frame, ray = new THREE.Raycaster(), cam = this.renderer.camera;
+    ray.setFromCamera(new THREE.Vector2(px / FW * 2 - 1, 1 - py / FH * 2), cam);
+    const list: THREE.Object3D[] = [];
+    const walk = (o: THREE.Object3D) => { if (!o.visible || o.userData.noPick) return; if ((o as THREE.Mesh).isMesh) list.push(o); o.children.forEach(walk); };
+    for (let p: THREE.Object3D | null = root.parent; p; p = p.parent) if (!p.visible) return null;
+    walk(root);
+    const hit = ray.intersectObjects(list, false)[0];
+    if (!hit) return null;
+    const path: string[] = [];
+    for (let o: THREE.Object3D | null = hit.object; o && o !== root.parent; o = o.parent) { const n = (o.userData.part as string | undefined) || o.name; if (n && n !== path[0]) path.unshift(n); }
+    return { z: -hit.point.clone().applyMatrix4(cam.matrixWorldInverse).z, path };
+  }
+
   /**
    * The names on the way down to what a point of the frame meets first in a node, skipping what is marked noPick (a
    * lens's front glass lies over its blades): render3d's pick() takes the glass.

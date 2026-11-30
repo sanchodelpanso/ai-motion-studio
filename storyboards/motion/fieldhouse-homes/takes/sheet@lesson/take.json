@@ -1,9 +1,10 @@
 {
  "$name": "sheet@lesson",
- "scene": "overview",
- "length": 19.5,
+ "scene": "hero",
+ "length": 21,
  "dim": "3d",
  "span": [
+  "hero",
   "overview",
   "design",
   "build",
@@ -111,69 +112,74 @@
  "clips": {
   "$scenes": [
    {
-    "scene": "overview",
+    "scene": "hero",
     "at": 0,
-    "file": "clips/01-overview.jsonl"
+    "file": "clips/01-hero.jsonl"
+   },
+   {
+    "scene": "overview",
+    "at": 1.5,
+    "file": "clips/02-overview.jsonl"
    },
    {
     "scene": "design",
-    "at": 1.5,
-    "file": "clips/02-design.jsonl"
+    "at": 3,
+    "file": "clips/03-design.jsonl"
    },
    {
     "scene": "build",
-    "at": 3,
-    "file": "clips/03-build.jsonl"
+    "at": 4.5,
+    "file": "clips/04-build.jsonl"
    },
    {
     "scene": "build-1",
-    "at": 4.5,
-    "file": "clips/04-build-1.jsonl"
+    "at": 6,
+    "file": "clips/05-build-1.jsonl"
    },
    {
     "scene": "build-2",
-    "at": 6,
-    "file": "clips/05-build-2.jsonl"
+    "at": 7.5,
+    "file": "clips/06-build-2.jsonl"
    },
    {
     "scene": "build-3",
-    "at": 7.5,
-    "file": "clips/06-build-3.jsonl"
+    "at": 9,
+    "file": "clips/07-build-3.jsonl"
    },
    {
     "scene": "build-4",
-    "at": 9,
-    "file": "clips/07-build-4.jsonl"
+    "at": 10.5,
+    "file": "clips/08-build-4.jsonl"
    },
    {
     "scene": "build-5",
-    "at": 10.5,
-    "file": "clips/08-build-5.jsonl"
+    "at": 12,
+    "file": "clips/09-build-5.jsonl"
    },
    {
     "scene": "build-wall",
-    "at": 12,
-    "file": "clips/09-build-wall.jsonl"
+    "at": 13.5,
+    "file": "clips/10-build-wall.jsonl"
    },
    {
     "scene": "move",
-    "at": 13.5,
-    "file": "clips/10-move.jsonl"
+    "at": 15,
+    "file": "clips/11-move.jsonl"
    },
    {
     "scene": "set",
-    "at": 15,
-    "file": "clips/11-set.jsonl"
+    "at": 16.5,
+    "file": "clips/12-set.jsonl"
    },
    {
     "scene": "set-joint",
-    "at": 16.5,
-    "file": "clips/12-set-joint.jsonl"
+    "at": 18,
+    "file": "clips/13-set-joint.jsonl"
    },
    {
     "scene": "live",
-    "at": 18,
-    "file": "clips/13-live.jsonl"
+    "at": 19.5,
+    "file": "clips/14-live.jsonl"
    }
   ]
  }

@@ -145,6 +145,20 @@ export async function autoplay(player: LessonPlayer, o: AutoplayOptions): Promis
     const chip = all('.chips button').find(b => text(b) === k.stops[to] && visible(b));
     if (chip) { await press(chip); return; }
     if (s.ring?.knob === name) { await turnRing(name, to); return; }
+    // a knob dragged across its part (a camera lesson's iris, opened and closed by a drag over the lens)
+    if (s.scrub?.knob === name) {
+      const p0 = pointOn(s.scrub.on);
+      if (p0) {
+        const cv = el.ui!.canvas.getBoundingClientRect(), dx = (to - knobIndex(name)) * (s.scrub.px ?? 44) * cv.width / STAGE.view.w, ms = 380 + 260 * Math.abs(to - knobIndex(name));
+        await hand.move(() => p0);
+        await sleep(120);
+        await hand.down();
+        await hand.drag(t => { if (t > ms + 140) return null; const u = Math.min(1, t / ms), e = u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2; return [p0[0] + dx * e, p0[1]]; });
+        await hand.up();
+        if (knobIndex(name) !== to) inner.setKnob(name, to, 'input');
+        return;
+      }
+    }
     // no control of its own on the picture: the hand points where the stop is set, and the knob turns as if it were
     o.note(`${s.title}: ${k.label} set to ${k.stops[to]} without a control to press`);
     inner.setKnob(name, to, 'input');

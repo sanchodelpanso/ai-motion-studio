@@ -53,7 +53,8 @@ async function loadAssets(assets: Record<string, string>, root: URL) {
 /** The type the parts print with, loaded before they build (a canvas never draws again when a font arrives late). */
 async function fontsReady() {
   if (!document.fonts?.load) return;
-  const wait = Promise.all(['400', '500', '600', '700'].flatMap(w => [document.fonts.load(`${w} 16px "Lesson Jakarta"`), document.fonts.load(`${w} 16px "Lesson DM Sans"`)]));
+  // (Inter too, from 300: the drafting skin's parts letter their drawings in it)
+  const wait = Promise.all([...['400', '500', '600', '700'].flatMap(w => [document.fonts.load(`${w} 16px "Lesson Jakarta"`), document.fonts.load(`${w} 16px "Lesson DM Sans"`)]), ...['300', '400', '500', '600', '700'].map(w => document.fonts.load(`${w} 16px "Lesson Inter"`)), document.fonts.load('700 16px "Lesson Serif"')]);
   await Promise.race([wait, new Promise(r => setTimeout(r, 1500))]);
 }
 
@@ -117,6 +118,8 @@ export class LessonPlayer extends HTMLElement {
   private shownOnce = false;
   /** The atlas chrome's guided tour: the stop it is at, since when (or how far in when paused). */
   private tourRun: { i: number; t0: number; el: number; paused: boolean; timer: number; spotT: number } | null = null;
+  /** A flight's own length (s), when the step it leaves or reaches asks for one. */
+  private flightOwn = 0;
   /** The move a tour stop plays (in place of its step's idle one), let go at the next stop. */
   private tourMove: string | null = null;
 
@@ -228,6 +231,16 @@ export class LessonPlayer extends HTMLElement {
       talkUrl: () => this.talkUrl(),
       muted: () => this.sound.muted,
       fly: (img, row, out) => this.flyThing(img, row, out),
+      // a camera lesson's (camera.ts): where a tap focuses, how far a point is, the focus now, a step's view as a photo
+      depthAt: (x, y) => { const n = lesson.camera?.scene; return n ? this.stage?.depthAt(n, x, y)?.z ?? null : null; },
+      depthOf: (node, a) => this.stage?.depthOf(node, a) ?? null,
+      focusNow: () => { const f = lesson.camera?.focus?.split('.'); return f ? this.stage?.channel(f[0], f[1]) ?? 0 : 0; },
+      shotAt: (id, knobs, focus) => this.shotAt(id, knobs, focus),
+      saved: () => this.save(),
+      beep: () => this.sound.beep(),
+      sharpness: r => this.ui?.camera?.sharpness(r) ?? null,
+      reticle: r => this.ui?.camera?.peek(r),
+      ev: () => this.ui?.camera ? this.ui.camera.ev() : null,
     });
     ui.voice = voice;
     // a piece that starts quiet stays so until the visitor turns sound on (their choice is kept from then)
@@ -346,13 +359,18 @@ export class LessonPlayer extends HTMLElement {
       const pick = Array.isArray(v) ? v[Math.floor(Math.random() * v.length)] : v, j = L.knobs[n]?.stops.indexOf(pick) ?? -1;
       if (j >= 0) this.setKnob(n, j, 'set');
     }
+    // what a step always opens with: the camera's aids back at their starts, and the stops it holds (its mode, a measure shown)
+    if (!restoring) for (const n of new Set([...(L.camera?.reset ?? []), ...Object.keys(step.hold ?? {})])) {
+      const k = L.knobs[n], j = k ? Math.max(0, k.stops.indexOf(step.hold?.[n] ?? k.start ?? k.stops[0])) : -1;
+      if (j >= 0 && this.state.knobs[n] !== j) this.setKnob(n, j, 'set');
+    }
     // the last step's moves let go; this one's start: on entry, and its idle one until the learner touches it
     const always = new Set(L.ambient ?? []);
     for (const [n, m] of this.playing) if (!m.fading && !always.has(n)) m.fading = performance.now();
     this.touched = false;
     this.play(step.enter ?? []);
     if (step.idle && !passed) this.play([step.idle]);
-    this.ring = null;
+    this.ring = null; this.scrub = null;
     // a card's words with what they name filled in (the score at the end)
     // (a score line only once there is a score: a step opened from the studio has none)
     const shownStep = step.card?.body?.includes('{') ? { ...step, card: { ...step.card, body: /\{(score|best)\}/.test(step.card.body) && !(this.state.score! > 0) ? '' : this.fill(step, step.card.body) } } : step;
@@ -454,6 +472,7 @@ export class LessonPlayer extends HTMLElement {
     const travel = this.explore && !!L.steps[index].travel && L.steps[index].track === L.steps[from].track && this.trackNext() === index;
     // a place apart from the map (a studio) is reached by a dissolve, never a flight across the world
     const dissolve = this.explore && !travel && (L.steps[index].arrive === 'dissolve' || L.steps[from].arrive === 'dissolve');
+    this.flightOwn = Math.max(L.steps[index].flight ?? 0, L.steps[from].flight ?? 0);
     this.show(index, index > from ? 1 : -1, false);
     if (dissolve) { this.flight = null; this.ui!.freeze(); this.t = this.target = L.steps[index].at; this.dissolving = true; this.invalidate(); }
     else if (this.explore && !travel) this.fly(L.steps[index].at); else this.moveTo(L.steps[index].at, !this.explore);
@@ -487,7 +506,7 @@ export class LessonPlayer extends HTMLElement {
     const same = from.view3d.every((v, i) => Math.abs(v - (to.view3d[i] ?? v)) < 1e-6);
     this.t = this.target = at;
     if (same) { this.flight = null; this.invalidate(); return; }
-    const path = flightPath(from.view3d, to.view3d), [lo, hi] = this.lesson?.flight ?? [0, 99], dur = Math.max(lo, Math.min(hi, path.dur));
+    const path = flightPath(from.view3d, to.view3d), [lo, hi] = this.lesson?.flight ?? [0, 99], dur = this.flightOwn || Math.max(lo, Math.min(hi, path.dur));
     this.flight = { start: performance.now(), dur: dur * 1000, at: path.at, up3d: to.up3d };
     this.emit('view', { flight: Math.round(dur * 10) / 10 });
     this.invalidate();
@@ -564,12 +583,22 @@ export class LessonPlayer extends HTMLElement {
     const g = step.goal, w = this.wanted(g);
     if (!w || (g.kind !== 'equals' && g.kind !== 'range')) return;
     const k = this.lesson!.knobs[g.knob], i = this.state.knobs[g.knob];
-    if (i >= w[0] && i <= w[1]) { this.pass(step); return; }
+    if (i >= w[0] && i <= w[1]) {
+      // a camera lesson's capture is judged by the picture too: a check not holding, a subject the focus has left
+      const why = captured ? this.ui?.camera?.veto() ?? null : null;
+      if (!why) { this.pass(step); return; }
+      const n = this.state.attempts[step.id] = (this.state.attempts[step.id] ?? 0) + 1;
+      this.emit('attempt', { result: 'fail', value: k.stops[i], attempts: n, via: 'capture', why });
+      this.ui!.passed(why, true); this.ui!.announce(why, true); this.save();
+      return;
+    }
     if (!captured && (this.dragging.has(g.knob) || this.lastAttempt[step.id] === i)) return;
     this.lastAttempt[step.id] = i;
     const n = this.state.attempts[step.id] = (this.state.attempts[step.id] ?? 0) + 1;
     this.emit('attempt', { result: 'fail', value: k.stops[i], attempts: n, ...(captured && { via: 'capture' }) });
-    const msg = (i < w[0] ? step.retry?.below : step.retry?.above) ?? step.retry?.other ?? 'Not quite. Try again.';
+    // (a camera lesson says what the picture shows is wrong: the check that fails, a subject the focus has left; then which way to turn)
+    const way = (i < w[0] ? step.retry?.below : step.retry?.above) ?? step.retry?.other, seen = captured ? this.ui?.camera?.veto(false) ?? null : null;
+    const msg = seen ? (step.checks && way ? `${seen} ${way}` : seen) : way ?? 'Not quite. Try again.';
     this.ui!.passed(msg, true);
     this.ui!.announce(msg, true);
     this.save();
@@ -590,7 +619,8 @@ export class LessonPlayer extends HTMLElement {
     const spec = L.camera ?? {}, name = spec.knob ?? Object.keys(L.knobs)[0], k = L.knobs[name];
     if (!k) return;
     const i = this.state.knobs[name] ?? 0, ok = this.state.passed.includes(step.id), pr = step.print;
-    const shot = this.snapshot(name, i);
+    // (the photo as its settings draw it: the camera's aids, zebra stripes and the like, are not in it)
+    const rec = cam.shotNow(step), shot = this.shotAt(step.id, rec.knobs, rec.focus);
     // cropped round what the verdict is about (the reticles' points), near the picture's own scale: shrunk whole, a soft
     // background would read as sharp in a print 200 px wide
     let crop: [number, number, number, number] | undefined;
@@ -600,7 +630,8 @@ export class LessonPlayer extends HTMLElement {
       const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length * k, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length * k;
       crop = [Math.max(0, Math.min(shot.width - w, cx - w / 2)), Math.max(0, Math.min(shot.height - hh, cy - hh / 2)), w, hh];
     }
-    cam.capture(shot, `${spec.focal ?? '50mm'} · ${k.stops[i]} · ${spec.shutter?.[i] ?? '1/250'}s · ISO ${spec.iso ?? 100}`, ok ? pr?.ok ?? 'A keeper' : pr?.no ?? 'Not this one', ok, crop);
+    void crop;
+    cam.capture(shot, cam.exifLine(), ok ? pr?.ok ?? 'A keeper' : pr?.no ?? 'Not this one', ok);
   }
   /** An answer card picked: right when it is the stop the picture was made at; each answer says why. */
   private answer(option: string) {
@@ -689,10 +720,13 @@ export class LessonPlayer extends HTMLElement {
     const pin = this.lesson!.pins?.[id];
     if (pin?.go) { const i = this.lesson!.steps.findIndex(s => s.id === pin.go); this.emit('hotspot', { pin: id }); if (i >= 0) this.go(i, true); return; }
     if (!(pin?.tip || pin?.card) || !this.ui) return;
-    if (this.openPinId === id && this.ui.tipOpen) { this.ui.hideTip(); this.openPinId = null; return; }
+    if (this.openPinId === id && this.ui.tipOpen) { this.ui.hideTip(); this.openPinId = null; this.ui.camera?.pinOpened(null); return; }
     const box = this.ui.pinBox(id), [x, y] = at ?? (box ? [box[0], box[1] + box[3] + 8] : [24, 24]);
-    if (pin.card) this.ui.showCard(pin, x, y); else this.ui.showTip(pin.tip!, x, y);
+    if (pin.card) this.ui.showCard(pin, x, y); else this.ui.showTip(pin.tip!, x, y, pin.n !== undefined ? { n: pin.n, title: pin.text } : undefined);
     this.openPinId = id;
+    // what the pin shows when opened (a lens cut open to what is inside it)
+    for (const [n, v] of Object.entries(pin.set ?? {})) { const j = this.lesson!.knobs[n]?.stops.indexOf(v) ?? -1; if (j >= 0) this.setKnob(n, j, 'input'); }
+    this.ui.camera?.pinOpened(id);
     this.emit('hotspot', { pin: id });
     // a task to click a part is done by opening its pin too
     const step = this.step(), g = step.goal;
@@ -701,6 +735,8 @@ export class LessonPlayer extends HTMLElement {
   private clickView(x: number, y: number) {
     // an editorial step's things (editorial.ts) take the click first
     if (this.ui?.ed?.click(x, y)) return;
+    // a camera lesson's photo: a tap focuses there
+    if (this.ui?.camera?.tap(x, y)) { this.touch(); this.emit('input', { focus: 'tap' }); return; }
     const step = this.step(), g = step.goal;
     // a thing to find: the one asked for, or another one (named)
     if (g?.kind === 'find' && !this.state.passed.includes(step.id)) {
@@ -725,7 +761,7 @@ export class LessonPlayer extends HTMLElement {
       const path = pin ? this.stage?.pick(pin.on, x, y) : null;
       if (pin && path && (pin.hit ?? [pin.anchor]).some(n => path.includes(n))) { this.openPin(id, [x + 14, y + 14]); return; }
     }
-    this.ui?.hideTip(); this.openPinId = null;
+    this.ui?.hideTip(); this.openPinId = null; this.ui?.camera?.pinOpened(null);
   }
   /** A wheel over the part a knob drives turns the knob a stop at a time; anywhere else the page scrolls as usual. */
   private wheelView(x: number, y: number, dy: number): boolean {
@@ -814,6 +850,7 @@ export class LessonPlayer extends HTMLElement {
       if (O.base && (O.yaw || O.zoom !== 1 || O.pan[0] || O.pan[1])) view = { view3d: this.looked(O.base) };
     }
     this.stage.draw(this.t, owned, view, this.narrow ? v => this.narrowView(v) : undefined);
+    this.redrawLive = () => this.stage?.draw(this.t, owned, view, this.narrow ? v => this.narrowView(v) : undefined);
     this.stats.frames++;
     const ui = this.ui!, resting = this.t === this.target && !this.flight, anchor = (on: string, name: string) => this.stage!.anchor(on, name);
     // (while the camera flies, a step's pins wait for it to land: the things they name are still far off)
@@ -854,7 +891,7 @@ export class LessonPlayer extends HTMLElement {
    * The channels the lesson drives, as they are now: each knob's (eased) and each move's (its keys at its time, a
    * letting-go one fading out over 0.4 s, those of one channel added up); `stops` puts knobs at other values (0 → 1).
    */
-  private ownedNow(now: number, stops: Record<string, number> = {}): { owned: [string, string, number][]; moving: boolean; ambient: boolean } {
+  private ownedNow(now: number, stops: Record<string, number> = {}, plain = false): { owned: [string, string, number][]; moving: boolean; ambient: boolean } {
     const L = this.lesson!, owned: [string, string, number][] = [], sums = new Map<string, number>();
     for (const [name, k] of Object.entries(L.knobs)) for (const d of k.drives) { const [node, ch] = d.split('.'); owned.push([node, ch, stops[name] ?? this.shown[name] ?? 0]); }
     for (const m of Object.values(L.moves ?? {})) for (const d of m.drives) sums.set(d, 0);
@@ -875,6 +912,9 @@ export class LessonPlayer extends HTMLElement {
     }
     for (const [d, v] of sums) { const [node, ch] = d.split('.'); owned.push([node, ch, v]); }
     if (this.hoverCh) owned.push(this.hoverCh);
+    // a camera lesson's own (the focus a tap set), over the take's
+    const co = plain ? null : this.ui?.camera?.owned(now);
+    if (co) { owned.push(...co.owned); if (co.moving) moving = true; }
     return { owned, moving, ambient };
   }
 
@@ -907,6 +947,7 @@ export class LessonPlayer extends HTMLElement {
     if (this.ui?.ed?.over(x, y)) return 'tap';
     if (step.orbit || step.look) return 'grab';
     if (step.ring && this.stage.pick(step.ring.on, x, y)) return 'grab';
+    if (step.scrub && this.stage.pick(step.scrub.on, x, y)) return 'grab';
     // what a click does something to: a thing to find, a piece that moves a thing, a pin's pieces
     const g = step.goal;
     if (g?.kind === 'find' && !this.state.passed.includes(step.id) && g.items.some(i => this.hits(i.pin, x, y))) return 'tap';
@@ -918,7 +959,9 @@ export class LessonPlayer extends HTMLElement {
   /** A press on a step's ring takes hold of it: turning round its axis turns its knob a stop each `deg`. */
   private grabRing(x: number, y: number): boolean {
     if ((this.step().orbit || this.step().look) && this.stage && !this.flight) { this.orbit.drag = { x0: x, y0: y, yaw0: this.orbit.yaw, pan0: [...this.orbit.pan] }; this.orbit.ease = null; this.orbit.still = performance.now(); this.touch(); return true; }
-    const r = this.step().ring, st = this.stage;
+    const r = this.step().ring, st = this.stage, sc = this.step().scrub;
+    // a knob dragged across its part (an iris opened and closed by a drag over the lens)
+    if (sc && st?.pick(sc.on, x, y) && this.lesson!.knobs[sc.knob]) { this.touch(); this.scrub = { knob: sc.knob, x0: x, from: this.state.knobs[sc.knob] ?? 0, px: sc.px ?? 44 }; this.dragging.add(sc.knob); return true; }
     if (!r || !st || !st.pick(r.on, x, y)) return false;
     const c = st.anchor(r.on, r.axis);
     if (!c) return false;
@@ -943,6 +986,11 @@ export class LessonPlayer extends HTMLElement {
       }
       O.still = performance.now(); this.invalidate(); return;
     }
+    if (this.scrub) {
+      const s = this.scrub, k = this.lesson!.knobs[s.knob], to = Math.max(0, Math.min(k.stops.length - 1, Math.round(s.from + (x - s.x0) / s.px)));
+      if (to !== this.state.knobs[s.knob]) this.setKnob(s.knob, to, 'input');
+      return;
+    }
     const g = this.ring, r = this.step().ring;
     if (!g || !r) return;
     const a = Math.atan2(y - g.cy, x - g.cx);
@@ -956,10 +1004,34 @@ export class LessonPlayer extends HTMLElement {
   }
   private letGoRing() {
     if (this.orbit.drag) { this.orbit.drag = null; this.orbit.still = performance.now(); this.orbit.sway = this.orbit.yaw; this.orbit.phase = 0; return; }
+    if (this.scrub) { this.dragging.delete(this.scrub.knob); this.scrub = null; this.armHold(); return; }
     const g = this.ring;
     this.ring = null;
     if (g) { this.dragging.delete(g.knob); this.armHold(); }
   }
+
+  /**
+   * A step's view as a photo (a camera lesson's keepers and references, drawn again from their settings): the knobs at
+   * these stops, the others at their starts (its aids off), the focus where given. The live picture is drawn again after.
+   */
+  private shotAt(stepId: string, knobs: Record<string, number>, focus?: number): HTMLCanvasElement | null {
+    const st = this.stage, L = this.lesson, ui = this.ui, s = L?.steps.find(x => x.id === stepId);
+    if (!st || !L || !ui || !s) return null;
+    const stops: Record<string, number> = {};
+    for (const [n, k] of Object.entries(L.knobs)) stops[n] = (knobs[n] ?? Math.max(0, k.stops.indexOf(k.start ?? k.stops[0]))) / Math.max(1, k.stops.length - 1);
+    const { owned } = this.ownedNow(performance.now(), stops, true), f = L.camera?.focus?.split('.');
+    if (focus && f) owned.push([f[0], f[1], focus]);
+    st.draw(s.at, owned);
+    const c = document.createElement('canvas');
+    c.width = ui.canvas.width; c.height = ui.canvas.height;
+    c.getContext('2d')!.drawImage(ui.canvas, 0, 0);
+    if (this.redrawLive) this.redrawLive(); else this.invalidate();
+    return c;
+  }
+  /** The live picture drawn again as the last frame drew it (after the stage was drawn elsewhere for a photo). */
+  private redrawLive: (() => void) | null = null;
+  /** A knob held by a drag across its part: where the drag began, the stop it began at, how far a stop is. */
+  private scrub: { knob: string; x0: number; from: number; px: number } | null = null;
 
   /** The picture with a knob at another stop, copied, for a comparison (the live one is drawn again next). */
   private snapshot(name: string, stop: number): HTMLCanvasElement | null {
@@ -1073,6 +1145,8 @@ export class LessonPlayer extends HTMLElement {
   /** A button pressed: the atlas chrome opens its tour, its quote form or its spec sheet's; every press is an event. */
   private cta(id: string, detail: Record<string, unknown> = {}) {
     const atlas = this.ui?.atlas;
+    // (any lesson's button may open a step: "go:sandbox")
+    if (!atlas && id.startsWith('go:')) { const i = this.lesson!.steps.findIndex(s => s.id === id.slice(3)); if (i >= 0) this.go(i, true); }
     if (atlas) {
       if (id.startsWith('go:')) { const i = this.lesson!.steps.findIndex(s => s.id === id.slice(3)); if (i >= 0) { this.tourStop(); this.go(i, true); } }
       else if (id === 'tour' && this.lesson?.tour?.length) this.tourStart();

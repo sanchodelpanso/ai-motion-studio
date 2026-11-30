@@ -18,7 +18,12 @@ const __KINDS = [
 function __kind(name) { for (const [re, k] of __KINDS) if (re.test(name)) return k; return 'nature'; }
 
 function __loadLayout(g) {
-  return fetch(DIORAMA + 'layout.json').then(r => r.json()).then(l => { g.userData.anchors = l.anchors; return l; });
+  // (the layout's own anchors, and each peak's upper slope as peak1 … peakN, left to right: a view names the one it shows)
+  return fetch(DIORAMA + 'layout.json').then(r => r.json()).then(l => {
+    const peaks = Object.fromEntries((l.peaks || []).slice().sort((a, b) => a[0] - b[0]).map((p, i) => [`peak${i + 1}`, [p[0], p[3] * 1.12, p[1]]]));
+    g.userData.anchors = { ...l.anchors, ...peaks };
+    return l;
+  });
 }
 
 // a texture's pixels (for the light under each blade of grass)
@@ -77,7 +82,7 @@ function __grass(g, layout, heights, lm, intensity) {
     im.setColorAt(i, c);
   });
   im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
-  im.frustumCulled = false; im.userData.noPick = true;
+  im.frustumCulled = false; im.userData.noPick = true; im.userData.outdoors = true;
   g.add(named(im, 'grass'));
 }
 

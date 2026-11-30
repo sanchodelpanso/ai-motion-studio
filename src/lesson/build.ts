@@ -205,7 +205,7 @@ export function lessonOf(a: { id: string; title: string; file: LessonFile; seq: 
     for (const m of [...(s.enter ?? []), ...(s.onPass ?? []), ...(s.idle ? [s.idle] : []), ...(s.hover ? [s.hover.move] : [])]) if (!moves[m]) problems.push(`${where} plays the move "${m}", and there is none of that name.`);
     for (const v of s.views ?? []) if (!file.steps.some(x => x.id === v.step)) problems.push(`${where}'s view "${v.label}" is step "${v.step}", which there is none of.`);
     if (s.track && !file.tracks?.[s.track]) problems.push(`${where} is a stop of the journey "${s.track}", which lesson.json's tracks have none of.`);
-    if (s.secondary && !file.steps.some(x => x.id === s.secondary!.go)) problems.push(`${where}'s button "${s.secondary.label}" opens step "${s.secondary.go}", which there is none of.`);
+    if (s.secondary && !(s.secondary.id && !s.secondary.go) && !file.steps.some(x => x.id === s.secondary!.go)) problems.push(`${where}'s button "${s.secondary.label}" opens step "${s.secondary.go}", which there is none of.`);
     steps.push({ ...s, title: s.title ?? scene?.title ?? s.id, at: s.at ?? (scene ? r3(scene.end - t0) : 0) } as Step);
   });
   if (!steps.length) problems.push('lesson.json has no steps.');
