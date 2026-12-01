@@ -41,19 +41,19 @@ function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const rb = clamp(ch.ribbon || 0), tt = clamp(ch.title || 0), sub = clamp(ch.sub || 0), sp = clamp(ch.sphere || 0), gr = clamp(ch.grid === undefined ? 1 : ch.grid);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  // the printed grid behind the title
-  if (gr > 0) { c.save(); c.globalAlpha *= .55 * gr; c.strokeStyle = DESK.gridInk; c.lineWidth = 1; c.beginPath(); for (let gx = 110; gx <= 1500; gx += 94) { c.moveTo(gx + .5, 70); c.lineTo(gx + .5, 830); } for (let gy = 70; gy <= 830; gy += 94) { c.moveTo(110, gy + .5); c.lineTo(1500, gy + .5); } c.stroke(); c.restore(); }
-  // the ribbon: up from the lower left to the title's foot, and on from the title's shoulder off the upper right
+  // the printed grid, clear in the middle where the title stands
+  if (gr > 0) { const L = OffscreenCanvas ? new OffscreenCanvas(W, H) : null, g = L.getContext('2d'); g.globalAlpha = .75 * gr; g.strokeStyle = '#A8987A'; g.lineWidth = 1.6; g.beginPath(); for (let gx = 60; gx <= 1549; gx += 96) { g.moveTo(gx + .5, 26); g.lineTo(gx + .5, 834); } for (let gy = 26; gy <= 835; gy += 101) { g.moveTo(60, gy + .5); g.lineTo(1548, gy + .5); } g.stroke(); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.translate(560, 300); g.scale(1.5, 1); const m = g.createRadialGradient(0, 0, 120, 0, 0, 440); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(.6, 'rgba(0,0,0,.92)'); m.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = m; g.fillRect(-900, -600, 1800, 1200); c.drawImage(L, 0, 0, W, H); }
+  // the satin ribbon: up from the lower left, gone in the light under the title, and on from its shoulder to the upper right
   if (rb > 0) {
-    ribbon3(c, 'a', _bez([104, 832], [350, 846], [570, 790], [742, 640], 56), 104, 64, clamp(rb * 1.8), { rise: 22, cup: 5 });
-    ribbon3(c, 'b', _bez([1010, 240], [1110, 150], [1300, 112], [1526, 86], 56), 96, 118, clamp(rb * 1.8 - .8), { rise: 22, cup: 5 });
+    ribbon3(c, 'a', _bez([60, 800], [270, 806], [440, 740], [668, 596], 72), 72, 74, clamp(rb * 1.8), { crease: [-1.1, 1.1], fade: 'end', fadeLen: .2 });
+    ribbon3(c, 'b', _bez([972, 268], [1120, 130], [1280, 52], [1548, 50], 72), 74, 70, clamp(rb * 1.8 - .8), { crease: [1.1, -1.1], fade: 'start', fadeLen: .2 });
   }
   // the question
   const lines = String(p.title || 'Is the|Stock Market|Random?').split('|');
-  lines.forEach((l, i) => { const k = clamp(tt * 1.6 - i * .3), big = i > 0; serif(c, l, 836, [270, 372, 478][i] + 16 * (1 - k), { size: big ? 114 : 80, w: 700, col: '#2A2620', align: 'center', a: k }); });
-  caps2(c, p.kicker || 'Statistics for Finance', 836, 578, { size: 34, w: 500, align: 'center', track: 1, a: sub, col: '#2A2620' });
+  lines.forEach((l, i) => { const k = clamp(tt * 1.6 - i * .3), big = i > 0; serif(c, l, [838, 844, 856][i], [224, 340, 466][i] + 16 * (1 - k), { size: big ? 122 : 88, w: 600, col: '#2A2824', align: 'center', a: k }); });
+  caps2(c, p.kicker || 'Statistics for Finance', 804, 566, { size: 39, w: 400, align: 'center', track: .4, a: sub, col: '#2A2824' });
   // the sphere rolls in from the right and rests at the lower right
-  if (sp > 0) { const e = 1 - Math.pow(1 - sp, 2.6), r = 78, sxp = 1408 + (1 - e) * 420; sphere3(c, sxp, 792, r, { turn: -(sxp - 1408) / (2 * Math.PI * r) }); }
+  if (sp > 0) { const e = 1 - Math.pow(1 - sp, 2.6), r = 80, sxp = 1447 + (1 - e) * 400; sphere3(c, sxp, 790, r, { turn: -(sxp - 1447) / (2 * Math.PI * r) }); }
   c.restore();
 }
 

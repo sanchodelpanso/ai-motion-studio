@@ -2397,6 +2397,8 @@ const PD = {
 };
 
 // ── light ──
+// the paper and its shade as measured on the creator's reference (2026-12-01): lit 245/232/207, shade 186/170/144
+DESK.lit = '#F5E8CF'; DESK.shade = [157, 145, 129];
 // e: the pushes' light (reference 4b): the sun from the upper left, shade across the lower right
 _DESK_LIGHT.e = { strips: [{ n: [.8, .6], s: [1150, 2300], k: .72 }, { n: [.8, .6], s: [-400, 40], k: .28 }, { n: [.8, .6], s: [930, 1010], k: .16 }] };
 function pdGoboDraw(a, b, f, k, t) {
@@ -2687,7 +2689,7 @@ const pdOwn = (m) => pdLit(m.clone());
 function sphere3(c, x, y, r = 70, o = {}) {
   if (!pdMine(c)) return sphere3_2d(c, x, y, r, o);
   const S = PD.cur, at = pdAt(c, x, y - r), R = r * at.s;
-  const m = pdPool('sphere', () => { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), pdOwn(pdMat(o.tone === 'jet' ? 'jet' : '#1E4FA6', 'ceramic'))); s.castShadow = true; s.receiveShadow = true; return s; });
+  const m = pdPool('sphere', () => { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), pdLit(new THREE.MeshStandardMaterial({ color: pdHex(o.tone === 'jet' ? '#141416' : '#1E4BA8'), roughness: .48, metalness: 0, envMap: PD.env, envMapIntensity: .1 }))); s.castShadow = true; s.receiveShadow = true; return s; });
   m.position.set(at.x, S.top + R, at.z); m.scale.setScalar(R); m.rotation.z = -(o.turn || 0) * 2 * Math.PI;
 }
 
@@ -2769,14 +2771,14 @@ function brassRuler(c, x, y, w, h, o = {}) {
 // ── the dark sheet that peels away ──
 function pdPeelMake() {
   const SX = 220, SZ = 20, geo = new THREE.PlaneGeometry(1, 1, SX, SZ); geo.rotateX(-Math.PI / 2);
-  const cv = _cv(8, 8), front = new THREE.Mesh(geo, pdLit(pdPaper({ map: pdCanvasTex(cv), side: THREE.FrontSide }))), back = new THREE.Mesh(geo, pdLit(pdPaper({ color: pdHex('#B9AE96'), side: THREE.BackSide })));
+  const cv = _cv(8, 8), front = new THREE.Mesh(geo, pdLit(pdPaper({ map: pdCanvasTex(cv), side: THREE.FrontSide }))), back = new THREE.Mesh(geo, pdLit(new THREE.MeshPhysicalMaterial({ color: pdHex('#6E6658'), roughness: .34, metalness: .45, envMap: PD.env, envMapIntensity: .55, clearcoat: .35, clearcoatRoughness: .35, side: THREE.BackSide, transparent: true, opacity: .95 })));
   const g = new THREE.Group(); g.add(front, back); front.castShadow = back.castShadow = true; front.receiveShadow = back.receiveShadow = true; front.frustumCulled = back.frustumCulled = false;
   g.userData = { cv, front, geo, base: geo.attributes.position.array.slice() }; return g;
 }
 // peel(c, k, o, top): the dark sheet lying over the page rolls itself up along a slanted fold that travels across it
 function peel(c, k, o, top) {
   if (!pdMine(c)) return peel2d(c, k, o, top);
-  const { from = [1750, -80], to = [-420, 980], ang = 1.95, pad = [300, 220] } = o || {}; k = clamp(k); if (k >= 1) return;
+  const { from = [1750, -80], to = [-420, 980], ang = 1.95, pad = [60, 60] } = o || {}; k = clamp(k); if (k >= 1) return;
   const S = PD.cur, g = pdPool('peel', pdPeelMake), U = g.userData, PW = W + pad[0] * 2, PH = H + pad[1] * 2, q = Math.min(1.6, 4096 / PW);
   const cw = Math.round(PW * q), chh = Math.round(PH * q), cv = U.cv;
   if (cv.width !== cw || cv.height !== chh) { cv.width = cw; cv.height = chh; U.front.material.map.dispose(); U.front.material.map = pdCanvasTex(cv); }
@@ -2785,11 +2787,18 @@ function peel(c, k, o, top) {
   U.front.material.map.needsUpdate = true;
   // the fold: through F, along (dx, dy); N points to the side still lying flat
   const fx = from[0] + (to[0] - from[0]) * k, fy = from[1] + (to[1] - from[1]) * k, dx = Math.cos(ang), dy = Math.sin(ang), sg = dy < 0 ? 1 : -1, NX = dy * sg, NY = -dx * sg;
-  const pos = U.geo.attributes.position, B = U.base, R0 = 46 + 40 * Math.sin(Math.PI * clamp(k * 1.1));
+  // along the fold (0 at the frame's top, 1 at its foot) the curl widens to the flap's tip and narrows again
+  const pos = U.geo.attributes.position, B = U.base, grow = clamp(k * 7) * clamp((1 - k) * 7), sm = (v) => v * v * (3 - 2 * v);
   for (let i = 0; i < pos.count; i++) {
-    const px = B[i * 3] * PW + W / 2, py = B[i * 3 + 2] * PH + H / 2, d = -((px - fx) * NX + (py - fy) * NY);
+    const px = B[i * 3] * PW + W / 2, py = B[i * 3 + 2] * PH + H / 2, d0 = -((px - fx) * NX + (py - fy) * NY);
     let X = px, Y = 0, Z = py;
-    if (d > 0 && k > 0) { const th = d / R0, r = Math.max(10, R0 - th * 1.1), lx = r * Math.sin(th), ly = R0 - r * Math.cos(th); X = px + NX * (d - lx) ; Z = py + NY * (d - lx); Y = ly; }
+    if (d0 > 0 && k > 0) {
+      // the foot of this point on the fold, and how far along the fold it lies
+      const ox = px + NX * d0, oy = py + NY * d0, t = clamp(oy / H), w = t < .64 ? t / .64 : 1 - (t - .64) / .36 * .82;
+      const R = 13 + (20 + 56 * sm(w)) * grow, reach = Math.PI * R + 330 * w * grow, d = Math.min(d0, reach), half = Math.PI * R;
+      if (d < half) { const th = d / R, lx = R * Math.sin(th); X = ox - NX * lx; Z = oy - NY * lx; Y = R - R * Math.cos(th); }
+      else { const f = d - half; X = ox + NX * f; Z = oy + NY * f; Y = 2 * R + f * .05 + 7 * Math.sin(f / 34) * Math.min(1, f / 60); }
+    }
     pos.setXYZ(i, X - W / 2, Y, Z - H / 2);
   }
   pos.needsUpdate = true; U.geo.computeVertexNormals();
@@ -2799,22 +2808,26 @@ function deskLight(c, o) { if (pdMine(c)) return; deskLight2d(c, o); }
 
 // ── a satin ribbon along a path (the title's) ──
 function pdRibbonGeo(pts, w0, w1, o = {}) {
-  const { rise = 34, cup = 9, twist = null, across = 8 } = o, n = pts.length, pos = [], idx = [], uv = [];
+  // a band along pts with one long crease that runs from one edge to the other (o.crease [from, to], across −1…1), so its
+  // two faces take the light differently; o.fade 'end' | 'start': that end dissolves over o.fadeLen of its length
+  const { rise = 22, crease = [-1, 1], ridge = 13, across = 48, fade = '', fadeLen = .24 } = o, n = pts.length, pos = [], idx = [], col = [];
   for (let i = 0; i < n; i++) {
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, u = i / (n - 1), nx = -dy / l, ny = dx / l;
-    const w = (w0 + (w1 - w0) * u) / 2, roll = twist === null ? 0 : Math.PI * clamp((u - twist + .17) / .34), up = 3 + rise * Math.sin(Math.PI * clamp(u * 1.15)) + Math.abs(Math.sin(roll)) * w * .9;
+    const w = (w0 + (w1 - w0) * u) / 2, vr = crease[0] + (crease[1] - crease[0]) * u, al = fade === 'end' ? clamp((1 - u) / fadeLen) : fade === 'start' ? clamp(u / fadeLen) : 1;
     for (let j = 0; j <= across; j++) {
-      const v = j / across * 2 - 1, cz = (1 - v * v) * cup, ox = v * w * Math.cos(roll) - cz * Math.sin(roll), oy = v * w * Math.sin(roll) + cz * Math.cos(roll);
-      pos.push(pts[i][0] + nx * ox - 800, up + oy, pts[i][1] + ny * ox - 450); uv.push(u, j / across);
+      const v = j / across * 2 - 1, dv = Math.abs(v - vr), y = 3 + rise * Math.sin(Math.PI * u) + ridge * Math.exp(-dv * dv * 5) + (v > vr ? -1 : 1) * 3 * v;
+      pos.push(pts[i][0] + nx * v * w - 800, Math.max(1, y), pts[i][1] + ny * v * w - 450); col.push(1, 1, 1, al * al * (3 - 2 * al));
     }
     if (i < n - 1) for (let j = 0; j < across; j++) { const p = i * (across + 1) + j, q2 = p + across + 1; idx.push(p, q2, p + 1, p + 1, q2, q2 + 1); }
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); g.setIndex(idx); g.computeVertexNormals();
   g.userData.per = across * 6; g.userData.n = n; return g;
 }
-/** A ribbon along pts (page px), drawn on as far as k. */
+/** A satin ribbon along pts (page px), drawn on as far as k. */
 function ribbon3(c, id, pts, w0, w1, k, o = {}) {
-  const m = pdPool('ribbon-' + id, () => { const r = new THREE.Mesh(pdRibbonGeo(pts, w0, w1, o), pdOwn(pdMat(o.col || '#1C43A4', 'satin'))); r.castShadow = true; r.receiveShadow = true; r.frustumCulled = false; return r; });
+  const m = pdPool('ribbon-' + id, () => { const r = new THREE.Mesh(pdRibbonGeo(pts, w0, w1, o), pdLit(new THREE.MeshPhysicalMaterial({ color: pdHex(o.col || '#15348F'), roughness: .36, metalness: .12, sheen: .5, sheenRoughness: .4, sheenColor: pdHex('#4F78E0'), envMap: PD.env, envMapIntensity: .22, side: THREE.DoubleSide, vertexColors: true, transparent: true }))); r.castShadow = false; r.receiveShadow = false; r.frustumCulled = false; r.renderOrder = 6000; return r; });
+  // its shadow on the paper, as far as it is drawn, fading where the ribbon fades (a shadow map has no half shadows)
+  { const n = pts.length, e = Math.round((n - 1) * clamp(k)), fl = o.fadeLen ?? .24; c.save(); c.filter = 'blur(' + (9 * _zoom(c)).toFixed(1) + 'px)'; c.translate(20, 24); c.lineCap = 'butt'; c.lineWidth = w0 * .92; c.strokeStyle = 'rgb(58,46,30)'; const ga = c.globalAlpha; for (let i = 0; i < e; i += 2) { const u = i / (n - 1), al = o.fade === 'end' ? clamp((1 - u) / fl - .35) : o.fade === 'start' ? clamp(u / fl - .35) : 1; if (al <= 0) continue; const j = Math.min(e, i + 2); c.globalAlpha = ga * .4 * al; c.beginPath(); c.moveTo(pts[i][0], pts[i][1]); c.lineTo(pts[j][0], pts[j][1]); c.stroke(); } c.restore(); }
   const at = pdAt(c, 800, 450); m.position.set(at.x, PD.cur.top, at.z);
   m.geometry.setDrawRange(0, Math.max(0, Math.round((m.geometry.userData.n - 1) * clamp(k))) * m.geometry.userData.per); m.visible = k > .005;
 }

@@ -21,5 +21,5 @@
 {"id":"fund-atz-k21","target":"fund","verb":"keys","channel":"at.z","keys":[[0,0],[0.85901,0],[0.881911,1300,"ein"]],"start":{"at":0},"length":52.401,"by":"hand","moment":"at-0"}
 {"id":"title-ribbon-k22","target":"title","verb":"keys","channel":"ribbon","keys":[[0,0],[0.872369,0],[0.902903,1,"eout"]],"start":{"at":0},"length":52.401,"by":"hand","moment":"at-0"}
 {"id":"title-title-k23","target":"title","verb":"keys","channel":"title","keys":[[0,0],[0.881911,0],[0.94502,1,"eout"]],"start":{"at":0},"length":52.401,"by":"hand","moment":"at-0"}
-{"id":"title-sub-k24","target":"title","verb":"keys","channel":"sub","keys":[[0,0],[0.946928,0],[0.958379,1,"eio"]],"start":{"at":0},"length":52.401,"by":"hand","moment":"at-0"}
-{"id":"title-sphere-k25","target":"title","verb":"keys","channel":"sphere","keys":[[0,0],[0.935478,0],[0.966012,1,"linear"]],"start":{"at":0},"length":52.401,"by":"hand","moment":"at-0"}
+{"id":"title-sub-k24","target":"title","verb":"keys","channel":"sub","keys":[[0,0],[0.93357,0],[0.943112,1,"eio"]],"start":{"at":0},"length":52.401,"by":"hand","moment":"at-0"}
+{"id":"title-sphere-k25","target":"title","verb":"keys","channel":"sphere","keys":[[0,0],[0.878094,0],[0.904811,1,"linear"]],"start":{"at":0},"length":52.401,"by":"hand","moment":"at-0"}

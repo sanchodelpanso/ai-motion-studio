@@ -36,7 +36,7 @@ export function build() {
   go('herding', 'top', broke - .5, broke + 1.0, 0, 1, 'linear'); go('herding', 'lab1', indep - .2, indep + .4, 0, 1);
   go('herding', 'bot', people - .4, people + .9, 0, 1, 'linear'); go('herding', 'turn', watch, sell + .5, 0, 1, 'linear');
   go('herding', 'lab2', line - .2, line + .4, 0, 1); go('herding', 'surge', line + .3, dir + .2, 0, 1, 'eio');
-  k('camera', 'view', broke - 1.3, [800, 450, 1]); k('camera', 'view', broke - .1, [800, 262, 1.3], 'eio'); k('camera', 'view', people - 1.0, [800, 262, 1.3]); k('camera', 'view', people + .2, [800, 450, 1], 'eio');
+  k('camera', 'view', broke - 1.3, [800, 450, 1]); k('camera', 'view', broke - .1, [800, 450, 1.07], 'eio'); k('camera', 'view', people - 1.0, [800, 450, 1.07]); k('camera', 'view', people + .2, [800, 450, 1], 'eio'); k('herding', 'at.y', 0, 653); k('herding', 'at.y', people - 1.0, 653); k('herding', 'at.y', people + .1, 450, 'eio');
   X.beat(broke - .9, ['herding'], 'the assumption that broke: independent pushes; people herd');
   // 6c · wild days cluster
   const wild = T('wild'), across = T('across'), half = T('half', 0, 'p0606'), s17 = T('17'), storms = T('storms');

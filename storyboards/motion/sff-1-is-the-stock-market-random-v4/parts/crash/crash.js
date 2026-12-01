@@ -21,9 +21,9 @@ function draw(c, p, ch, x) {
   // the page under the sheet: the same fall in crimson ink on a printed grid, and the days after it
   if (pk > 0 && pg > 0) {
     c.save(); c.globalAlpha *= pg;
-    _crGrid(c, DESK.gridInk, .75);
-    inkLine(c, before, { col: DESK.crimson, lw: 5.5 }); inkLine(c, fall, { col: DESK.crimson, lw: 6 });
-    const af = clamp(ch.after === undefined ? 1 : ch.after); c.save(); c.globalAlpha *= .75; inkLine(c, after, { col: DESK.crimson, lw: 2.6, k: af }); c.restore();
+    _crGrid(c, '#8C7650', .62);
+    inkLine(c, before, { col: '#6E1226', lw: 10 }); inkLine(c, fall, { col: '#6E1226', lw: 11 });
+    const af = clamp(ch.after === undefined ? 1 : ch.after); c.save(); c.globalAlpha *= .85; inkLine(c, after, { col: '#6E1226', lw: 4.5, k: af }); c.restore();
     caps2(c, 'The Dow · autumn 1987', after[after.length - 1][0], _crY(-22.61) + 62, { size: 30, w: 400, align: 'right', a: clamp(af * 3 - 2) });
     c.restore();
   }
@@ -57,12 +57,12 @@ function draw(c, p, ch, x) {
       g.fillStyle = '#17191B'; g.fillText('WORST DAY  −3.2%', bx1 - bw + 26, by + 115);
       g.restore();
     }
-    // what the coin allows over longer waits, each marked on the fall: the line runs far past all of them
-    [[clamp(ch.w1k || 0), -4.1, 'A COIN · 1,000 YEARS', '−4.1%', 452], [clamp(ch.wuni || 0), -6.7, 'A COIN · THE AGE OF THE UNIVERSE', '−6.7%', 540]].forEach(([k, pct, name, val, ry]) => {
+    // what the bell curve allows over longer waits (mean + z·sigma for 252,000 days and for 5 trillion), marked on the fall
+    [[clamp(ch.w1k || 0), -4.1, 'ONCE IN 1,000 YEARS', '−4.1%', 452], [clamp(ch.wuni || 0), -6.6, 'ONCE IN THE UNIVERSE\'S LIFE', '−6.6%', 540]].forEach(([k, pct, name, val, ry]) => {
       if (k <= 0) return; const ly = _crY(pct), te = 1 - Math.pow(1 - k, 3);
-      g.save(); g.globalAlpha = k; g.strokeStyle = '#F4EFE4'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(_CR.x0 + 2, ly); g.lineTo(_CR.x0 + 96, ly); g.lineTo(908, ry); g.lineTo(928, ry); g.stroke();
+      g.save(); g.globalAlpha = k; g.strokeStyle = '#F4EFE4'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(_CR.x0 + 2, ly); g.lineTo(_CR.x0 + 80, ly); g.lineTo(884, ry); g.lineTo(900, ry); g.stroke();
       g.translate(18 * (1 - te), 0); g.textBaseline = 'middle'; g.textAlign = 'left'; try { g.letterSpacing = '.5px'; } catch (e) {}
-      g.font = SANS(36, 400); g.fillStyle = '#CFC8B8'; g.fillText(name, 942, ry + 1); const nw = g.measureText(name).width; g.font = SANS(40, 600); g.fillStyle = '#F4EFE4'; g.fillText(val, 942 + nw + 26, ry + 1);
+      g.font = SANS(32, 400); g.fillStyle = '#CFC8B8'; g.fillText(name, 912, ry + 1); const nw = g.measureText(name).width; g.font = SANS(38, 600); g.fillStyle = '#F4EFE4'; g.fillText(val, 912 + nw + 20, ry + 1);
       g.restore();
     });
   });

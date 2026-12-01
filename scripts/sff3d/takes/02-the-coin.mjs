@@ -46,11 +46,11 @@ export function build() {
   go('light', 'mix', iff - .5, iff + .7, 2, 3);
   go('ruler', 'coin', iff + .3, iff + 1.1, 0, 1, 'linear'); const just = T('just', 0, 'p0205'); go('ruler', 'label', just - .2, just + .3, 0, 1);
   k('ruler', 'flip', 0, 0); k('ruler', 'flip', toss - .45, 0); k('ruler', 'flip', toss + .55, 2.5, 'eout');
-  const maybe = T('maybe'); go('ruler', 'ruler', maybe - .2, maybe + 1.0, 0, 1, 'linear');
+  go('ruler', 'ruler', toss + .9, toss + 2.1, 0, 1, 'linear');
   k('ruler', 'slips', 0, 0); k('ruler', 'slips', coin2 - .1, 0); k('ruler', 'slips', often - .2, 4, 'linear');
   k('ruler', 'drop', 0, 0); k('ruler', 'drop', often + .2, 0); k('ruler', 'drop', test + 1.3, 4, 'linear');
   X.beat(iff, ['ruler'], 'maybe prices are a coin toss: a coin makes strict predictions, and real days can test them');
   // down beside the coin for its toss, then back above the desk for the rule
-  k('camera', 'view', iff - .5, [800, 450, 1]); k('camera', 'view', iff + .9, [470, 450, 1.3], 'eio'); k('camera', 'view', toss - .5, [540, 470, 1.45, 50, -8], 'eio'); k('camera', 'view', toss + .9, [540, 470, 1.45, 50, -8]); k('camera', 'view', maybe + .9, [890, 450, .9], 'eio'); k('camera', 'view', L, [900, 452, .92], 'linear');
+  k('camera', 'view', iff - .5, [800, 450, 1]); k('camera', 'view', iff + .9, [372, 500, 1.3, 58, -6], 'eio'); k('camera', 'view', toss - .5, [372, 480, 1.4, 50, -8], 'linear'); k('camera', 'view', toss + .8, [372, 480, 1.4, 50, -8]); k('camera', 'view', toss + 2.2, [978, 450, .9], 'eio'); k('camera', 'view', L, [978, 452, .915], 'linear');
   return { key: 'the-coin@desk', graph: X.done('v4 SC 02 staged by hand after the creator\'s reference sheet 2 (scripts/sff3d/takes/02-the-coin.mjs).') };
 }

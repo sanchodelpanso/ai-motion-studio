@@ -6,7 +6,7 @@ function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const cn = clamp(ch.coin || 0), lb = clamp(ch.label || 0), ru = clamp(ch.ruler || 0), sl = ch.slips || 0, dp = ch.drop || 0, e = (v) => 1 - Math.pow(1 - clamp(v), 3);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  if (ru > 0) brassRuler(c, 650 + 1000 * (1 - e(ru)), _RL.top, 1100, 300, { x0: _RL.x0 + 1000 * (1 - e(ru)), unit: _RL.unit, a: 1, big: true });
+  if (ru > 0) brassRuler(c, 650 + 1000 * (1 - e(ru)), _RL.top, 1100, 300, { x0: _RL.x0 + 1000 * (1 - e(ru)), unit: _RL.unit, a: 1, big: true, hi: 5 });
   const spots = _RL.days.map((d, i) => { const r = RET[d - 1], sx = 838 + i * 192, px = _RL.x0 + r * _RL.unit; return { d, r, sx, sy: 222, px, py: _RL.top + 20 + (i % 2) * 6, rot: [-.035, .03, -.02, .04][i] }; });
   spots.forEach((s, i) => {
     const k = clamp(sl - i), dk = clamp(dp - i); if (k <= 0) return;

@@ -33,6 +33,6 @@ function update(o, p, ch, x) {
   pdPlay(o.userData.st, p, ch, x);
   const cn = clamp(ch.coin || 0) * clamp(ch.in === undefined ? 1 : ch.in), coin = o.userData.coin, e = 1 - Math.pow(1 - cn, 3), t = (x && x.t) || 0;
   // it lies level, before the board's left half, and turns very slowly
-  coin.position.set(-318, 232 - 90 * (1 - e), 640); coin.scale.setScalar(4.4); coin.rotation.y = .5 + t * .05; coin.userData.spin.rotation.x = 0; coin.userData.spin.position.y = 3.5; coin.userData.holder.position.y = -3.5;
+  coin.position.set(-262, 244 - 90 * (1 - e), 520); coin.scale.setScalar(3.9); coin.rotation.y = .5 + t * .05; coin.userData.spin.rotation.x = 0; coin.userData.spin.position.y = 3.5; coin.userData.holder.position.y = -3.5;
   pdAlpha(coin, cn);
 }

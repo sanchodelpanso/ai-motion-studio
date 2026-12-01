@@ -25,7 +25,9 @@ function draw(c, p, ch, x) {
     const rk = clamp(dots - (th - 2)); if (d.az > th && th > 3 && rk > 0 && dk < 1) { c.save(); c.globalAlpha *= rk * (1 - dk); c.strokeStyle = ink; c.lineWidth = 2.4; c.beginPath(); c.arc(px, py - 15, 23, 0, Math.PI * 2); c.stroke(); c.restore(); }
   }
   // the counts, on a slip over the middle
-  if (sl > 0) sheet(c, 800, 340 - 680 * (1 - e(sl)), 900, 590, { col: DESK.sheet, lift: 16 + 30 * (1 - e(sl)) }, (g) => {
+  const sh3 = 170 + 112 * (e(rows - 2) + e(rows - 4)) + 196 * e(fri * 3);
+  if (sl > 0) sheet(c, 800, 45 + sh3 / 2 - 680 * (1 - e(sl)), 900, sh3, { col: DESK.sheet, lift: 16 + 30 * (1 - e(sl)) }, (g) => {
+    g.translate(0, 295 - sh3 / 2);
     _ED_ROWS.forEach((r, i) => {
       const y = -210 + i * 112, k1 = clamp(rows - i * 2), k2 = clamp(rows - i * 2 - 1);
       g.save(); g.font = SANS(68, 700); g.fillStyle = '#16140F'; g.textBaseline = 'middle'; g.textAlign = 'left'; try { g.letterSpacing = '.5px'; } catch (er) {}

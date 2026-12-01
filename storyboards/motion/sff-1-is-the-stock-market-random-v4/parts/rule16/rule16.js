@@ -62,7 +62,7 @@ function draw(c, p, ch, x) {
     if (s12 > 0) { const ny = 560; c.save(); c.font = '900 78px Georgia, "Times New Roman", serif'; const lx = 800 + c.measureText('MARKET PLUNGES 1.2%').width / 2 - c.measureText('1.2%').width / 2 + 2; c.restore(); markerLoop(c, lx, ny - 84, 128, 62, clamp(s12 * 1.6), { col: DESK.cobalt, lw: 8, turns: 1.15, seed: 3 }); handArrow(c, 1330, ny + 150, lx + 60, ny - 26, clamp(s12 * 2 - .7), { col: DESK.cobalt, lw: 5, bend: .25, head: 20 }); hand(c, '≈ 1.2σ', 1250, ny + 232, { size: 124, col: DESK.cobalt, k: clamp(s12 * 2 - 1) }); }
   }
   // ---- what the rule stands on ----
-  if (cn > 0) coin3(c, 134, 246, 104, { turn: ch.flip || 0, lift: (1 - e(cn)) * 140, a: clamp(cn * 2.5) });
+  if (cn > 0) coin3(c, 172, 232, 94, { turn: ch.flip || 0, lift: (1 - e(cn)) * 140, a: clamp(cn * 2.5) });
   c.restore();
 }
 

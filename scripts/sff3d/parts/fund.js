@@ -22,7 +22,7 @@ function draw(c, p, ch, x) {
     });
   });
   // the slip of ordinary days, over the sheet's left edge
-  if (sl > 0) sheet(c, 276 - 40 * (1 - sl), 512, 344, 530, { rot: -.074, col: '#F3E9D3', lift: 18, a: sl, r: 8 }, (g) => {
+  if (sl > 0) sheet(c, 276 - 40 * (1 - sl), 512 - 84 * (1 - Math.pow(1 - cm, 3)), 344, 530, { rot: -.074, col: '#F3E9D3', lift: 18, a: sl, r: 8 }, (g) => {
     caps2(g, 'An ordinary day', 0, -214, { size: 29, align: 'center', w: 500 });
     g.save(); g.font = SANS(84, 700); g.fillStyle = DESK.cobalt; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('±1%', 0, -142); g.restore();
     caps2(g, '100 days of stock', 0, -72, { size: 27, align: 'center', w: 500 });
@@ -50,7 +50,7 @@ function draw(c, p, ch, x) {
   if (wr > 0) { const wy = sy - sh / 2 + 300 + 5 * 74; markerLoop(c, sx + sw / 2 - 66 - 72, wy - 2, 132, 50, wr, { col: DESK.crimson, lw: 7.5, turns: 1.2, seed: 6 }); }
   if (hs > 0) { const wy = sy - sh / 2 + 300 + 5 * 74; handArrow(c, 1322, wy + 14, 1256, wy + 2, clamp(hs * 2), { col: '#8E1A2C', lw: 5, bend: .2, head: 20 }); hand(c, 'what it', 1336, wy + 30, { size: 62, col: '#8E1A2C', k: clamp(hs * 2 - .4) }); hand(c, 'really did', 1336, wy + 86, { size: 62, col: '#8E1A2C', k: clamp(hs * 2 - 1) }); }
   // the third: calm does not last (its own sigma, month by month, on a slip)
-  if (cm > 0) sheet(c, 286, 842 + 240 * (1 - (1 - Math.pow(1 - cm, 3))), 400, 176, { rot: -.03, col: '#F3E9D3', lift: 14, a: cm, r: 6 }, (g) => {
+  if (cm > 0) sheet(c, 286, 792 + 240 * Math.pow(1 - cm, 3), 400, 176, { rot: -.03, col: '#F3E9D3', lift: 14, a: cm, r: 6 }, (g) => {
     const X = (i) => -170 + i / (_FS.v.length - 1) * 340, Y = (v) => 62 - (v - _FS.lo) / (_FS.hi - _FS.lo) * 96;
     let run = null; _FS.v.forEach((v, i) => { const hot = v > 1.08; if (hot && run === null) run = i; if ((!hot || i === _FS.v.length - 1) && run !== null) { if (i - run > 1) { g.fillStyle = 'rgba(180,35,58,.3)'; g.fillRect(X(run) - 5, -44, X(i) - X(run) + 10, 114); } run = null; } });
     inkLine(g, _FS.v.map((v, i) => [X(i), Y(v)]), { col: '#211E1A', lw: 3.2 });

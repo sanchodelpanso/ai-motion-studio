@@ -32,7 +32,7 @@ export function build() {
   go('light', 'mix', turn - .3, ret + .3, 1, 2);
   // along the strip, close enough to see single days, and back
   const gives = T('gives'), messy = T('messy');
-  k('camera', 'view', 0, [812, 450, 1.03]); k('camera', 'view', 1.2, [800, 450, 1], 'eio');
+  k('camera', 'view', 0, [978, 452, .915]); k('camera', 'view', 1.2, [800, 450, 1], 'eio');
   // down to each lens as it is laid on the line, then back above the page for what they weigh
   k('camera', 'view', fix - .5, [800, 450, 1]); k('camera', 'view', fix + .9, [560, 640, 1.75, 52, 10], 'eio'); k('camera', 'view', prob - .3, [560, 640, 1.75, 52, 10]); k('camera', 'view', prob + 1.0, [1240, 420, 1.7, 52, -10], 'eio'); k('camera', 'view', sat - 1.3, [1240, 420, 1.7, 52, -10]); k('camera', 'view', sat - .2, [800, 450, 1], 'eio'); k('camera', 'view', gives - .2, [800, 450, 1]); k('camera', 'view', gives + 1.4, [520, 430, 1.9], 'eio'); k('camera', 'view', messy + .3, [1090, 430, 1.9], 'linear'); k('camera', 'view', stack0 - .1, [800, 450, 1], 'eio');
   X.beat(turn - .3, ['decade'], '2,528 daily returns, in date order: static');

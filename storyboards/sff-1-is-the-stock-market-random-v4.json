@@ -3116,8 +3116,40 @@
           "at": 1796124351710,
           "reply": "The camera comes down to the desk's level: the real coin lies in front, seen across its rim; behind it a dark board stands with A COIN and OCT 1987's lit fall."
         }
+      },
+      {
+        "id": "mx4nn8c4myej",
+        "n": 27,
+        "start": 49.625,
+        "end": 49.667,
+        "text": "make it match ref\n[Area: x 2–98%, y 2–100% of the frame; frame 1191 at 24 fps; take impossible-day@desk]",
+        "image": "refs/image-1796127002605.png",
+        "images": [
+          "refs/image-1796127002605.png"
+        ],
+        "at": 1796127006965,
+        "done": {
+          "at": 1796131399182,
+          "reply": "Rebuilt to the reference: a narrow navy satin ribbon with a crease that dissolves into the light under and beside the title, the serif lighter and larger at the reference's places, the grid clear in the middle, a matte cobalt sphere at rest before this frame. The paper and its shade now have the reference's measured colours, in every scene. Kept: the sphere's shadow falls down-right like everything else's (the reference's goes left)."
+        }
+      },
+      {
+        "id": "mx4nnnltjck2",
+        "n": 28,
+        "start": 21.875,
+        "end": 21.917,
+        "text": "match ref\n[Area: x 8–62%, y 3–94% of the frame; frame 525 at 24 fps; covers pic \"sff-floor\"; take impossible-day@desk]",
+        "image": "refs/image-1796127026224.png",
+        "images": [
+          "refs/image-1796127026224.png"
+        ],
+        "at": 1796127026753,
+        "done": {
+          "at": 1796131399182,
+          "reply": "Rebuilt to the reference: the dark sheet's edge lifts into a cone and folds over as a grey, slightly see-through satin flap with streaks of light and a pointed tip, and the page's line is heavy dark maroon. Kept: the real fall and the days after it (the reference's line is made up)."
+        }
       }
     ],
-    "lastNote": 26
+    "lastNote": 28
   }
 }

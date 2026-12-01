@@ -38,12 +38,12 @@ export function build() {
   const bond = T('bond'), half = T('half'), glob = T('global'), one = T('1', 0, 'p0805'), vol = T('volatile'), four = T('4', 0, 'p0805');
   k('rule16', 'cols', 0, 0); k('rule16', 'res', 0, 0);
   for (const [t, r, i] of [[bond, half, 1], [glob, one, 2], [vol, four, 3]]) { k('rule16', 'cols', t - .5, i - 1); k('rule16', 'cols', t + .2, i, 'linear'); k('rule16', 'res', r - .9, i - 1); k('rule16', 'res', r + .3, i, 'linear'); }
-  k('camera', 'view', bond - .5, [800, 450, 1]); k('camera', 'view', four + 1.2, [800, 470, 1.04], 'linear');
+  k('camera', 'view', bond - .5, [800, 450, 1]); k('camera', 'view', four + 1.2, [800, 452, 1.015], 'linear');
   X.beat(bond - .5, ['rule16'], '8% → 0.5% a day; 16% → 1%; 64% → 4%');
   // the news, read with it
   const single = T('single'), anchor = T('anchor'), sig = T('one-sigma');
   go('rule16', 'colsOut', single - .5, single + .4, 0, 1, 'eio'); go('rule16', 'news', anchor - .8, anchor + .1, 0, 1, 'linear'); go('rule16', 'sig12', sig - .9, sig + .5, 0, 1, 'linear');
-  k('camera', 'view', single - .5, [800, 470, 1.04]); k('camera', 'view', anchor + .4, [800, 450, 1], 'eio'); k('camera', 'view', sig + 1.6, [800, 456, 1.03], 'linear');
+  k('camera', 'view', single - .5, [800, 452, 1.015]); k('camera', 'view', anchor + .4, [800, 450, 1], 'eio'); k('camera', 'view', sig + 1.6, [800, 456, 1.03], 'linear');
   X.beat(anchor - .8, ['rule16'], 'a 1.2% day in a 16% market is barely over one sigma');
   // the catch: it stands on the coin
   const katch = T('catch'), coin = T('coin', 0, 'p0807');

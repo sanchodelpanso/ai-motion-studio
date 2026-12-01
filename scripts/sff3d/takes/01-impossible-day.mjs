@@ -44,7 +44,7 @@ export function build() {
   k('camera', 'view', dec - .7, [825, 434, 1.09], 'linear'); k('camera', 'view', dec + .5, [800, 450, 1], 'eio');
   k('title', 'in', 0, 0); go('title', 'in', dec - .5, dec + .3, 0, 1); go('fund', 'at.y', dec - .7, dec + .5, 450, 1750, 'ein'); go('fund', 'in', dec + .4, dec + .6, 1, 0);
   go('light', 'mix', dec - .6, dec + .6, 1, 2);
-  go('title', 'ribbon', dec, dec + 1.6, 0, 1, 'eout'); go('title', 'title', dec + .5, coin + .2, 0, 1, 'eout'); go('title', 'sub', coin + .3, coin + .9, 0, 1); go('title', 'sphere', coin - .3, coin + 1.3, 0, 1, 'linear');
+  go('title', 'ribbon', dec, dec + 1.6, 0, 1, 'eout'); go('title', 'title', dec + .5, coin + .2, 0, 1, 'eout'); go('title', 'sub', coin - .4, coin + .1, 0, 1); go('title', 'sphere', dec + .3, dec + 1.7, 0, 1, 'linear');
   X.beat(dec, ['title'], 'the question: is the stock market random?');
   k('camera', 'view', L, [800, 448, 1.02], 'linear');
   return { key: 'impossible-day@desk', graph: X.done('v4 SC 01 staged by hand after the creator\'s reference sheet 1 (scripts/sff3d/takes/01-impossible-day.mjs).') };

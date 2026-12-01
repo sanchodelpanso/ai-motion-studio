@@ -26,7 +26,7 @@ function draw(c, p, ch, x) {
   // on every gap (the far day's square dwarfs the rest); the squares poured into one of average size; its side is sigma
   const dg = Math.max(gp, sq, rt) * (1 - clamp(ch.gone || 0));
   if (dg > 0) sheet(c, 1300, 404, 600, 500, { col: '#F8F1E0', lift: 14, a: clamp(dg * 3), rot: .012 }, (g) => {
-    const u = 80, ay = 142, m0 = -34, days = [-1.45, -.5, .7, 2.25], S2 = Math.sqrt(days.reduce((s, d) => s + d * d, 0) / days.length), fade = 1 - .78 * e(rt);
+    const u = 112, ay = 142, m0 = -34, days = [-1.45, -.5, .7, 2.25], S2 = Math.sqrt(days.reduce((s, d) => s + d * d, 0) / days.length), fade = 1 - .78 * e(rt);
     g.strokeStyle = '#2B2824'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(-262, ay); g.lineTo(262, ay); g.stroke();
     // the squares first, so the gaps and dots lie over them
     days.forEach((d, i) => { const k = e(clamp(sq * 4 - i)); if (k <= 0) return; const sd = Math.abs(d) * u, x0 = d < 0 ? m0 - sd : m0; g.save(); g.globalAlpha *= fade; wash(g, (q) => q.rect(x0, ay - sd * k, sd, sd * k), i === 3 ? '#16337C' : DESK.cobalt, { a: i === 3 ? .62 : .4, seed: 20 + i, box: [x0, ay - sd, sd, sd], streak: false }); g.strokeStyle = DESK.cobalt; g.lineWidth = 2.5; g.strokeRect(x0, ay - sd * k, sd, sd * k); g.restore(); });
