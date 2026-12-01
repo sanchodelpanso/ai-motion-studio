@@ -2949,3 +2949,14 @@ function marker(c, pts, o = {}) {
   const P2 = []; for (let i = 0; i + 1 < pts.length; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], l = Math.hypot(x1 - x0, y1 - y0) || 1, ux = (x1 - x0) / l, uy = (y1 - y0) / l, m = Math.floor(l / 26); for (let j = i ? 1 : 0; j <= m; j++) { const w = j ? (hash(seed + i * 17 + j, 5) - .5) * 1.6 : 0; P2.push([x0 + ux * j * 26 - uy * w, y0 + uy * j * 26 + ux * w]); } P2.push([x1, y1]); }
   inkLine(c, P2, { col, lw, a: a * .88, k }); inkLine(c, P2.map(q => [q[0] + .6, q[1] + .8]), { col, lw: lw * .5, a: a * .5, k });
 }
+/** Small tiles of card lying on the page: list [{x, y, s, h, col, lift, turn}] (page px, s its side); up to 256 of them. Ink on them: pdAbove. */
+function tiles3(c, list, o = {}) {
+  if (!pdMine(c) || !list.length) return;
+  const S = PD.cur, al = clamp(o.a ?? 1) * c.globalAlpha; if (al <= 0) return;
+  const im = pdPool('tiles', () => { const geo = new ADD.RoundedBoxGeometry(1, 1, 1, 2, .07); geo.translate(0, .5, 0); const mt = pdLit(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .9, metalness: 0 })), m = new THREE.InstancedMesh(geo, mt, 256); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.renderOrder = 5000; m.setColorAt(0, new THREE.Color('#fff')); return m; });
+  let n = 0;
+  for (const t of list.slice(0, 256)) { const at = pdAt(c, t.x, t.y), s = t.s * at.s; __pdM4.compose(__pdP.set(at.x, S.top + (t.lift || 0) * at.s, at.z), __pdQ.setFromAxisAngle(__pdV.set(1, 0, 0), t.turn || 0), __pdS.set(s, (t.h ?? 6) * at.s, s)); im.setMatrixAt(n, __pdM4); im.setColorAt(n, __pdC.set(t.col)); n++; }
+  im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
+  im.material.transparent = al < 1; im.material.opacity = al; im.castShadow = al > .4;
+  S.top += 6.4;
+}

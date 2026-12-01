@@ -6,7 +6,7 @@
   "kicker": "about 10 min · the risk number on every fund fact sheet, how to read it in your head, and the day its math calls impossible",
   "lede": "Black Monday first: −22.6% in a day, and the math behind every fund's volatility figure still says that cannot happen. Then why finance fell for the coin: two charts nobody can tell apart, ten years of the Dow stacked into a shape, the bell and its sigma. The test at the edges fails (20 days beyond 3 sigma where the bell expects 7), Monday lands past 24 sigma, and the reason is independence. Back on the fact sheet, volatility reads as what it is: a ruler for ordinary days.",
   "source": "Episode 1 redone on 2026-12-01 from the creator's pasted script (seven scenes, an investigation instead of a lecture) and seven sheets of reference frames (docs/statistics-for-finance/ep1/v4/refs). The numbers are the locked Dow figures of the earlier versions (docs/statistics-for-finance/ep1-plan.md).",
-  "duration": 597.606,
+  "duration": 596.593,
   "legend": [
     {
       "color": "#2450A6",
@@ -702,7 +702,7 @@
       "title": "The Rule of 16",
       "short": "Rule of 16",
       "start": 281.218,
-      "end": 373.949,
+      "end": 372.936,
       "category": "mechanism",
       "chapter": "mechanism",
       "camera": {
@@ -714,90 +714,92 @@
       "narration": [
         {
           "id": "p0801",
-          "say": "Now, if you open a real fund fact sheet, you won't see a daily number like 0.92%. You'll see an annual one, like 15.8%."
+          "say": "Open a real fund fact sheet, and you won't see how much it moves in a day. You'll see an annual volatility number, like 15.8%."
         },
         {
           "id": "p0802",
-          "say": "So how do you turn that annual number into something you can actually feel? There's a shortcut every quant on Wall Street runs in their head, and it comes straight from that independence rule."
+          "say": "So how do you turn that yearly number into a daily swing you can actually feel? Wall Street uses a simple mental shortcut."
         },
         {
           "id": "p0803",
-          "say": "When daily moves are independent, their variances, the squared sigmas, simply add up over time, which means standard deviation grows with the square root of time. A year has about 252 trading days. The square root of 252 is 15.87: basically sixteen."
+          "say": "Because daily ups and downs are random, each one independent of the last, volatility doesn't grow in a straight line: it grows with the square root of time. A trading year has about 252 days, which stack into a roughly sixteen-by-sixteen square. That gives us our magic number: sixteen."
         },
         {
           "id": "p0804",
-          "say": "That gives you the Rule of 16: take any investment's annual volatility, divide it by sixteen, and you get its typical daily swing."
+          "say": "That's the Rule of 16. Take any investment's annual volatility, divide by sixteen, and you get its typical daily up-or-down swing. For a 15.8% fund, that's roughly 1% on a normal day."
         },
         {
           "id": "p0805",
-          "say": "Try it right now. A steady bond fund at 8% volatility? Divide by sixteen: expect roughly half a percent on a normal day. A global stock index at 16%? About 1% a day. A volatile tech stock or crypto fund at 64%? Expect 4% swings on a totally ordinary Tuesday."
+          "say": "Try it across three investments. A steady bond fund at 8% a year? Divide by sixteen: expect half-a-percent swings. Global stocks at 16%? About 1% a day. Tech or crypto at 64%? Expect 4% swings on a totally ordinary Tuesday."
         },
         {
           "id": "p0806",
-          "say": "That single trick immediately upgrades how you read financial news. When an anchor yells that the market plunged 1.2% today, you already know the math: for a market with 16% volatility, that's barely more than a one-sigma move. It's background static."
+          "say": "This instantly upgrades how you read financial news. When a headline screams that the market plunged 1.2% today, you know a 16% market normally swings 1% a day anyway. That's not a crash: it's just normal background noise."
         },
         {
           "id": "p0807",
           "say": "Here's the catch. That entire shortcut, the Rule of 16 and the bell curve behind it, only works if every day is independent, like a coin flip."
         }
       ],
-      "purpose": "The skill: daily sigma scales to annual volatility by the square root of 252 trading days, about 16, if days are independent; so any annual volatility divided by 16 is a typical day. Bonds 8% → 0.5%, stocks 16% → 1%, tech or crypto 64% → 4%. A 1.2% day is barely over one sigma.",
+      "purpose": "The skill: volatility grows with the square root of time when days are independent; a year of about 252 trading days stacks into a square about 16 on a side, so annual volatility ÷ 16 is the typical daily swing, up or down. Bonds 8% → ±0.5%, stocks 16% → ±1%, tech or crypto 64% → ±4%. A 1.2% day in a 16% market is ordinary. No Greek letters in this scene.",
       "visuals": [
-        "On \"Now, if you open…\": two slips: ONE DAY σ 0.92% and the fact sheet's row VOLATILITY (ANNUALIZED) 15.8%, ONE YEAR.",
-        "On \"When daily moves are independent…\": one day's square; 252 of them fill a block sixteen squares on a side; √252 = 15.87 ≈ 16.",
-        "On \"That gives you the Rule of 16…\": THE RULE OF 16: annual volatility ÷ 16 ≈ a typical day.",
-        "On \"Try it right now…\": three cards: BOND FUND 8% → 0.5% a day, GLOBAL STOCKS 16% → 1%, TECH · CRYPTO 64% → 4%, each with a bar the size of its ordinary day.",
-        "On \"That single trick…\": a newspaper clipping MARKET PLUNGES 1.2%, marked ≈ 1.2σ in the hand.",
-        "On \"Here's the catch…\": the nickel coin lands beside the rule."
+        "On \"Open a real fund fact sheet…\": the fact sheet first, VOLATILITY (ANNUALIZED) 15.8% · ONE YEAR; on \"So how do you turn…\": an arrow from it, ÷ ?, to an empty card ONE DAY · ?",
+        "On \"Because daily ups and downs…\": a trading day is a block marked up or down at random; 252 of them stack into a square; its foot (16) and its left side (16) are picked out; √252 ≈ 16.",
+        "On \"That's the Rule of 16…\": THE RULE OF 16: annual volatility ÷ 16 ≈ a typical day; then 15.8% ÷ 16 ≈ ±1% a day, with an up-and-down arrow.",
+        "On \"Try it across three investments…\": three cards (BOND FUND 8% ÷ 16 = ±0.5%, GLOBAL STOCKS 16% ÷ 16 = ±1%, TECH · CRYPTO 64% ÷ 16 = ±4%), each whole sum staying on its card; under them three blue bars on one shared line, the last eight times the first.",
+        "On \"This instantly upgrades…\": a newspaper clipping MARKET PLUNGES 1.2% and under it NORMAL DAY ~1.0% beside TODAY 1.2%.",
+        "On \"Here's the catch…\": the block of 252 days comes back and its days flip at random; the nickel coin is tossed beside it."
       ],
       "motion": [],
       "onScreen": [],
       "keep": [
-        "√252 = 15.87 ≈ 16; 8% → 0.5%, 16% → 1%, 64% → 4% a day",
-        "Variances are squares: 252 day-squares make one square about 16 days on a side",
-        "The rule holds only if days are independent"
+        "√252 ≈ 16; 8% ÷ 16 = ±0.5%, 16% ÷ 16 = ±1%, 64% ÷ 16 = ±4% a day",
+        "252 days stack into a square about 16 days on a side (16 × 16 is 256, four places stay empty)",
+        "A volatility of 1% a day is an up-or-down swing, not a rise",
+        "The rule holds only if days are independent",
+        "No Greek letters in this scene: \"typical daily swing\""
       ],
       "composition": "One subject at the centre, largest, at the reference frame's scale; earlier objects cleared or stepped back.",
       "link": "Hands its end state to the-edges.",
       "thumb": 0.45,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0801\",\"say\":\"Now, if you open a real fund fact sheet, you won't see a daily number like 0.92%. You'll see an annual one, like 15.8%.\"},{\"id\":\"p0802\",\"say\":\"So how do you turn that annual number into something you can actually feel? There's a shortcut every quant on Wall Street runs in their head, and it comes straight from that independence rule.\"},{\"id\":\"p0803\",\"say\":\"When daily moves are independent, their variances, the squared sigmas, simply add up over time, which means standard deviation grows with the square root of time. A year has about 252 trading days. The square root of 252 is 15.87: basically sixteen.\"},{\"id\":\"p0804\",\"say\":\"That gives you the Rule of 16: take any investment's annual volatility, divide it by sixteen, and you get its typical daily swing.\"},{\"id\":\"p0805\",\"say\":\"Try it right now. A steady bond fund at 8% volatility? Divide by sixteen: expect roughly half a percent on a normal day. A global stock index at 16%? About 1% a day. A volatile tech stock or crypto fund at 64%? Expect 4% swings on a totally ordinary Tuesday.\"},{\"id\":\"p0806\",\"say\":\"That single trick immediately upgrades how you read financial news. When an anchor yells that the market plunged 1.2% today, you already know the math: for a market with 16% volatility, that's barely more than a one-sigma move. It's background static.\"},{\"id\":\"p0807\",\"say\":\"Here's the catch. That entire shortcut, the Rule of 16 and the bell curve behind it, only works if every day is independent, like a coin flip.\"}]",
-        "duration": 92.731,
+        "signature": "[{\"id\":\"p0801\",\"say\":\"Open a real fund fact sheet, and you won't see how much it moves in a day. You'll see an annual volatility number, like 15.8%.\"},{\"id\":\"p0802\",\"say\":\"So how do you turn that yearly number into a daily swing you can actually feel? Wall Street uses a simple mental shortcut.\"},{\"id\":\"p0803\",\"say\":\"Because daily ups and downs are random, each one independent of the last, volatility doesn't grow in a straight line: it grows with the square root of time. A trading year has about 252 days, which stack into a roughly sixteen-by-sixteen square. That gives us our magic number: sixteen.\"},{\"id\":\"p0804\",\"say\":\"That's the Rule of 16. Take any investment's annual volatility, divide by sixteen, and you get its typical daily up-or-down swing. For a 15.8% fund, that's roughly 1% on a normal day.\"},{\"id\":\"p0805\",\"say\":\"Try it across three investments. A steady bond fund at 8% a year? Divide by sixteen: expect half-a-percent swings. Global stocks at 16%? About 1% a day. Tech or crypto at 64%? Expect 4% swings on a totally ordinary Tuesday.\"},{\"id\":\"p0806\",\"say\":\"This instantly upgrades how you read financial news. When a headline screams that the market plunged 1.2% today, you know a 16% market normally swings 1% a day anyway. That's not a crash: it's just normal background noise.\"},{\"id\":\"p0807\",\"say\":\"Here's the catch. That entire shortcut, the Rule of 16 and the bell curve behind it, only works if every day is independent, like a coin flip.\"}]",
+        "duration": 91.718,
         "parts": [
           {
             "id": "p0801",
             "start": 0,
-            "end": 8.312
+            "end": 8.249
           },
           {
             "id": "p0802",
-            "start": 8.492,
-            "end": 18.783
+            "start": 8.429,
+            "end": 15.77
           },
           {
             "id": "p0803",
-            "start": 18.963,
-            "end": 37.164
+            "start": 15.95,
+            "end": 34.99
           },
           {
             "id": "p0804",
-            "start": 37.344,
-            "end": 45.762
+            "start": 35.17,
+            "end": 48.632
           },
           {
             "id": "p0805",
-            "start": 45.942,
-            "end": 65.645
+            "start": 48.812,
+            "end": 65.844
           },
           {
             "id": "p0806",
-            "start": 65.825,
-            "end": 82.565
+            "start": 66.024,
+            "end": 81.552
           },
           {
             "id": "p0807",
-            "start": 82.745,
-            "end": 92.381
+            "start": 81.732,
+            "end": 91.368
           }
         ]
       },
@@ -807,8 +809,8 @@
       "id": "the-edges",
       "title": "Testing the edges",
       "short": "The edges",
-      "start": 373.949,
-      "end": 454.608,
+      "start": 372.936,
+      "end": 453.595,
       "category": "twist",
       "chapter": "twist",
       "camera": {
@@ -956,8 +958,8 @@
       "id": "why-it-broke",
       "title": "Why it broke",
       "short": "Why it broke",
-      "start": 454.608,
-      "end": 533.046,
+      "start": 453.595,
+      "end": 532.033,
       "category": "twist",
       "chapter": "twist",
       "camera": {
@@ -1063,8 +1065,8 @@
       "id": "the-blind-spot",
       "title": "How to read a fact sheet",
       "short": "The blind spot",
-      "start": 533.046,
-      "end": 597.606,
+      "start": 532.033,
+      "end": 596.593,
       "category": "close",
       "chapter": "close",
       "camera": {
@@ -3028,8 +3030,8 @@
       {
         "id": "mx4kco4petmo",
         "n": 20,
-        "start": 382.01,
-        "end": 382.05,
+        "start": 381,
+        "end": 381.04,
         "text": "not matching ref\n[Area: x 2–99%, y 3–97% of the frame; frame 6801 at 24 fps; covers pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\"; take the-edges@sff]",
         "image": "refs/image-1796121475018.png",
         "images": [
@@ -3044,8 +3046,8 @@
       {
         "id": "mx4ker3ke03z",
         "n": 21,
-        "start": 451.3,
-        "end": 451.34,
+        "start": 450.29,
+        "end": 450.33,
         "text": "with zooming text is going like through a stairs animation\n[Area: x 33–92%, y 12–53% of the frame; frame 8464 at 24 fps; take the-edges@sff]",
         "at": 1796121572528,
         "done": {
@@ -3056,8 +3058,8 @@
       {
         "id": "mx4kfb5bqt09",
         "n": 22,
-        "start": 457.63,
-        "end": 457.67,
+        "start": 456.62,
+        "end": 456.66,
         "text": "again too long nothing hapens on the screen\n[Area: x 8–95%, y 5–94% of the frame; frame 8616 at 24 fps; take why-it-broke@sff]",
         "at": 1796121598511,
         "done": {
@@ -3068,8 +3070,8 @@
       {
         "id": "mx4kgdie66o4",
         "n": 23,
-        "start": 482.13,
-        "end": 482.17,
+        "start": 481.12,
+        "end": 481.16,
         "text": "dont let arrows overflow box\n[Area: x 6–96%, y 7–41% of the frame; frame 9204 at 24 fps; covers pic \"sff-newsprint\"; take why-it-broke@sff]",
         "at": 1796121648230,
         "done": {
@@ -3080,8 +3082,8 @@
       {
         "id": "mx4khlcv75sm",
         "n": 24,
-        "start": 515.84,
-        "end": 515.88,
+        "start": 514.83,
+        "end": 514.87,
         "text": "move higher so there is no overflow\n[Area: x 8–95%, y 16–30% of the frame; frame 10013 at 24 fps; take why-it-broke@sff]",
         "at": 1796121705056,
         "done": {
@@ -3092,8 +3094,8 @@
       {
         "id": "mx4kioztf62y",
         "n": 25,
-        "start": 547.46,
-        "end": 547.53,
+        "start": 546.45,
+        "end": 546.52,
         "text": "this phrase might not be clear what it means\n[Area: x 76–97%, y 62–78% of the frame; frame 10682 at 24 fps; take the-blind-spot@sff]",
         "at": 1796121756425,
         "done": {
@@ -3104,8 +3106,8 @@
       {
         "id": "mx4kkhdlfhhf",
         "n": 26,
-        "start": 566.84,
-        "end": 566.89,
+        "start": 565.83,
+        "end": 565.88,
         "text": "lets match a ref in terms of visaul design and 3d\n[Area: x 3–99%, y 1–98% of the frame; frame 11026 at 24 fps; covers pic \"sff-coin-heads\"; take the-blind-spot@sff]",
         "image": "refs/image-1796121838218.png",
         "images": [
@@ -3276,8 +3278,8 @@
       {
         "id": "mx4vtezjrld0",
         "n": 39,
-        "start": 353.5,
-        "end": 353.542,
+        "start": 352.71,
+        "end": 352.75,
         "text": "same comment add spacings\n[Area: x 18–83%, y 64–86% of the frame; frame 8484 at 24 fps; covers rule16 \"rule16\"; take the-rule-of-16@desk]",
         "at": 1796140732447,
         "done": {
@@ -3288,8 +3290,8 @@
       {
         "id": "mx4vuskb6voo",
         "n": 40,
-        "start": 382.833,
-        "end": 382.875,
+        "start": 381.82,
+        "end": 381.86,
         "text": "lets allight vertically bals, make them 2x smaller , and not shiny\n[Area: x 35–83%, y 19–62% of the frame; frame 9188 at 24 fps; covers edges \"edges\"; take the-edges@desk]",
         "at": 1796140796699,
         "done": {
@@ -3300,8 +3302,8 @@
       {
         "id": "mx4vvyiw6cmu",
         "n": 41,
-        "start": 388.375,
-        "end": 388.417,
+        "start": 387.36,
+        "end": 387.4,
         "text": "this text hierarchy does not match narration\n[Area: x 20–79%, y 3–28% of the frame; frame 9321 at 24 fps; covers edges \"edges\"; take the-edges@desk]",
         "at": 1796140851080,
         "done": {
@@ -3312,8 +3314,8 @@
       {
         "id": "mx4vyuxakmm7",
         "n": 42,
-        "start": 491.542,
-        "end": 491.583,
+        "start": 490.53,
+        "end": 490.57,
         "text": "lets add on the right side some candle stick chart that visualaize narration of drop in market, so arrows starting allign malke sense visually\n[Area: x 25–97%, y 3–88% of the frame; frame 11797 at 24 fps; covers herding \"herding\"; take why-it-broke@desk]",
         "at": 1796140986382,
         "done": {
@@ -3324,8 +3326,8 @@
       {
         "id": "mx4w218ud4b4",
         "n": 43,
-        "start": 561.083,
-        "end": 561.125,
+        "start": 560.07,
+        "end": 560.11,
         "text": "match exactly, coin stay same but lighting and rest is exact\n[Area: x 4–96%, y 19–98% of the frame; frame 13466 at 24 fps; covers split \"split\"; take the-blind-spot@desk]",
         "image": "refs/image-1796141115299.png",
         "images": [
@@ -3340,8 +3342,8 @@
       {
         "id": "mx4w3kp6sler",
         "n": 44,
-        "start": 590.875,
-        "end": 590.917,
+        "start": 589.86,
+        "end": 589.9,
         "text": "lets use blue color as representation of gain 50% in oposition to re -50%\n[Area: x 22–41%, y 28–64% of the frame; frame 14181 at 24 fps; take the-blind-spot@desk]",
         "at": 1796141206410,
         "done": {

@@ -116,3 +116,12 @@ The creator: "make shadows (aka window light) uniform across video, no V shape l
 - **The edges** (40, 41): `h4Far()` stands the days beyond 3σ in columns where their bars stood (the bars give those days up); the slip reads as it is said: beyond 3σ · the bell expects about 7 days · the Dow had 20.
 - **Herding** (42): boxes at the left, at the right a day in fifteen-minute candles (illustrative), −5% by noon, then on down to −12.4%; the arrows turn down, the ones nearest the chart first.
 - **The split** (43): unlit board (`pdStage(draw, {unlit: true})`), the line's points traced from the creator's frame, the coin with its own one-lamp shader, cut at the hairline in screen space; raised (lift 640) clear of the desk.
+
+## Scene 5 for beginners (2026-12-01, the creator's notes)
+
+- No Greek letters in the scene; "typical daily swing" from start to finish. Six lines re-spoken (the old clips: `renders/backups/sff1-v4-rule16-before-plain/`). The creator's wording, with two small changes: "random, **each one independent of the last**" (so that the catch at the end has something to stand on) and "**about** 252 days".
+- The fact sheet first (the fund's own five rows, 15.8% looped), an arrow ÷ ? to an empty card ONE DAY. The old card's 0.92% is gone (0.92 × 15.87 is 14.6, not 15.8).
+- The days are small tiles of card (`tiles3`, one instanced mesh), each marked up or down at random (124 of 252 are up; the seed leaves no long run in the first row); 252 stack into 16 × 16 with four places empty; its foot and its left side are picked out, then √252 ≈ 16. 15.8% ÷ 16 ≈ ±1% ↕ a day.
+- Three cards keep the whole sum (÷ 16 at least 1.1 s before its result, and it stays); under them three bars on one line at one scale, the last marked 8 × the first.
+- MARKET PLUNGES 1.2% and a pill NORMAL DAY ~1.0% | TODAY 1.2%.
+- The catch: the square of days returns, its tiles flip at random one after another, and the coin is tossed beside it (`END16` carries this into scene 6).

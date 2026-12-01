@@ -8,7 +8,7 @@ export function build() {
   const X = take(BOARD, 'the-edges'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight down; on obsidian it travels left along the sigma ruler in one move, to Monday.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s paper, dissolving to obsidian on "Monday".', space: 'screen', at: { x: 800, y: 450 } });
-  X.node({ id: 'rule16', type: 'rule16', about: 'The Rule of 16\'s end (the rule, the clipping, the coin), leaving.', at: { x: 800, y: 450 } });
+  X.node({ id: 'rule16', type: 'rule16', about: 'The Rule of 16\'s end (the rule, the square of days, the coin), leaving.', at: { x: 800, y: 450 } });
   X.node({ id: 'edges', type: 'edges', about: 'The bars and the bell stretched tall so the tails show; 3σ 4σ 5σ on both sides; the twenty days beyond three sigma as crimson balls; a slip over the middle with the counts as they are said (beyond 3σ: the bell expects about 7 days, the Dow had 20; beyond 4σ: once in 63 years, 8; beyond 5σ: once in 7,000 years, 3) and FRI 16 OCT 1987 looped; then, on obsidian, the lit sigma ruler running left past 20σ, Monday\'s crimson spike at 24.6σ, and the waits.', means: 'the bell fails at its edges, and Monday is off its ruler', at: { x: 800, y: 450 } });
   X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
 
@@ -50,7 +50,7 @@ export function build() {
   X.beat(p226 - .4, ['edges'], 'Monday 19 October 1987: −22.6%, 24.6σ; the model calls it impossible');
   k('camera', 'view', so, [-2140, 660, 1]); k('camera', 'view', L, [-2170, 640, 1.045], 'linear'); k('desk', 'gx', so, 2940); k('desk', 'gx', L, 2970, 'linear');
   // the window light: where it lies and how wide, following the words
-  X.lightFrom(300, 320, 640);
+  X.lightFrom(800, 470, 980);
   X.light(.2, 800, 480, 960); X.light(edges + .3, 1330, 660, 640); X.light(seven - 1.0, 800, 400, 960); X.light(fri - .5, 780, 520, 700);
   return { key: 'the-edges@desk', graph: X.done('v4 SC 05 staged by hand after the creator\'s reference sheet 5 (scripts/sff3d/takes/05-the-edges.mjs).') };
 }

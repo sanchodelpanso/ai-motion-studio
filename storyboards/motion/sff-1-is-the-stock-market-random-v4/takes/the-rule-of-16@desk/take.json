@@ -1,27 +1,27 @@
 {
  "$name": "the-rule-of-16@desk",
  "scene": "the-rule-of-16",
- "length": 92.731,
+ "length": 91.718,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk; a small push in on the squares and on the news.","at":{"x":0,"y":0,"z":0}},
   {"params":{},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"bell","type":"bell","about":"SC 04's washed bell and its odds, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
-  {"params":{},"id":"rule16","type":"rule16","about":"ONE DAY σ 0.92% beside the fact sheet's VOLATILITY (ANNUALIZED) 15.8%; one day's square and 252 of them in a block sixteen on a side, √252 = 15.87 ≈ 16; THE RULE OF 16; three cards, bond fund 8% → 0.5%, global stocks 16% → 1%, tech · crypto 64% → 4%, each with a bar of that size; the clipping MARKET PLUNGES 1.2% marked ≈ 1.2σ; the coin.","means":"divide any annual volatility by sixteen and you have its ordinary day","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"rule16","type":"rule16","about":"The fact sheet's 15.8% a year, an arrow ÷ ? to an empty card ONE DAY; 252 days as small tiles, each up or down at random, stacked into a square sixteen on a side, √252 ≈ 16; THE RULE OF 16 and 15.8% ÷ 16 ≈ ±1% a day; three cards with their sums (bond fund ±0.5%, global stocks ±1%, tech · crypto ±4%) over three bars on one line; the clipping MARKET PLUNGES 1.2% with NORMAL DAY ~1.0% beside TODAY 1.2%; the square of days again and the coin.","means":"divide any annual volatility by sixteen and you have its typical daily swing, up or down","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[2.404,19.564],"ids":["rule16"],"why":"a day's sigma is 0.92%; the fact sheet gives a year's number, 15.8%"},
-  {"at":[19.564,37.806],"ids":["rule16"],"why":"independent days: their squares add, so 252 days make a square about 16 days on a side"},
-  {"at":[37.806,47.224],"ids":["rule16"],"why":"the Rule of 16: annual volatility ÷ 16 ≈ a typical day"},
-  {"at":[47.224,69.751],"ids":["rule16"],"why":"8% → 0.5% a day; 16% → 1%; 64% → 4%"},
-  {"at":[69.751,83.186],"ids":["rule16"],"why":"a 1.2% day in a 16% market is barely over one sigma"},
-  {"at":[83.186,92.731],"ids":["rule16"],"why":"the rule only works if every day is independent, like a coin flip"}
+  {"at":[0.241,15.61],"ids":["rule16"],"why":"a fact sheet gives a year's number, 15.8%, not a day's: divide by what?"},
+  {"at":[15.61,35.251],"ids":["rule16"],"why":"random days: 252 of them make a square about sixteen on a side"},
+  {"at":[35.251,50.554],"ids":["rule16"],"why":"the Rule of 16: annual volatility ÷ 16 ≈ a typical daily swing, up or down: 15.8% → ±1%"},
+  {"at":[50.554,67.845],"ids":["rule16"],"why":"8% ÷ 16 = ±0.5%, 16% ÷ 16 = ±1%, 64% ÷ 16 = ±4% a day: the last is eight times the first"},
+  {"at":[67.845,82.173],"ids":["rule16"],"why":"a 1.2% day in a market whose normal day is 1%: background noise"},
+  {"at":[82.173,91.718],"ids":["rule16"],"why":"the rule only works if every day is independent, like a coin flip"}
  ],
  "made": {
   "by": "hand",
-  "at": 1796141866590,
+  "at": 1796143579359,
   "notes": "SC 05, the Rule of 16, staged by hand (scripts/sff3d/takes/04b-the-rule-of-16.mjs)."
  },
  "dim": "3d"
