@@ -10,14 +10,19 @@
 //   node --import tsx scripts/sff.mjs setup <board>                look + sprites + every shared part, in that order
 //
 // The 3D side is made in Blender first (see the toolkit doc): bake.py → scripts/sff/sprites.py → `sprites`.
-import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
+import { voiceWords } from './sff/kit.mjs';
 import { readGraph, writeGraph } from '../tools/motion/project-files.ts';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const API = process.env.API ?? 'http://127.0.0.1:5845', HERE = path.join(ROOT, 'scripts/sff'), SPRITES = path.join(ROOT, 'renders/sff-kit/sprites/out');
 // A board's own data after the shared look (episode 1: the Dow's decade).
-const TAILS = { 'sff-1-is-the-stock-market-random': ['scripts/sff1/dowdata.js', 'scripts/sff1/style.tail.js'] };
+const TAILS = { 'sff-1-is-the-stock-market-random': ['scripts/sff1/dowdata.js', 'scripts/sff1/style.tail.js'], 'sff-1-is-the-stock-market-random-v4': ['scripts/sff1/dowdata.js', 'scripts/sff1/style.tail.js', 'scripts/sff1v4/look.tail.js'] };
+// A board's own parts and takes (looked up before the shared ones): <dir>/parts/<type>.js + .json, <dir>/takes/<name>.mjs.
+const OWN = { 'sff-1-is-the-stock-market-random-v4': 'scripts/sff1v4' };
+const own = (board, sub, file) => { const f = OWN[board] && path.join(ROOT, OWN[board], sub, file); return f && existsSync(f) ? f : path.join(HERE, sub, file); };
 const call = async (method, url, body, raw) => {
   for (let k = 0; ; k++) {
     try {
@@ -65,8 +70,19 @@ async function sprites(board, only) {
   }
   console.log(`${board}: ${n} sprite files`);
 }
+// A picture as the board's asset `id` (a generated photo or print texture, a Blender still): asset <board> <id> <file> [about]
+async function asset(board, id, file, about = '') {
+  const doc = JSON.parse(readFileSync(path.join(ROOT, 'storyboards', `${board}.json`), 'utf8'));
+  if (!(doc.assetFolders ?? []).includes('Pictures')) await call('POST', `/api/storyboards/${board}/assets/change`, { folders: { add: ['Pictures'] } });
+  if (!(doc.assets ?? []).some(a => a.id === id)) {
+    const d = await call('POST', `/api/storyboards/${board}/assets/change`, { add: { name: id.replace(/-/g, ' '), kind: 'illustration', description: about || id, query: id, format: path.extname(file).slice(1) || 'png', folder: 'Pictures' } });
+    if (!(d.assets ?? d.doc?.assets ?? []).some(a => a.id === id)) throw new Error(`the asset came out under another id than ${id}`);
+  }
+  await call('POST', `/api/storyboards/${board}/assets/file?asset=${id}&how=upload`, readFileSync(path.resolve(file)), true);
+  console.log(`${board}: asset ${id}`);
+}
 async function part(board, type) {
-  const code = readFileSync(path.join(HERE, 'parts', `${type}.js`), 'utf8'), def = JSON.parse(readFileSync(path.join(HERE, 'parts', `${type}.json`), 'utf8'));
+  const code = readFileSync(own(board, 'parts', `${type}.js`), 'utf8'), def = JSON.parse(readFileSync(own(board, 'parts', `${type}.json`), 'utf8'));
   const motion = await call('GET', M(board));
   if (motion.defs?.[type]) {
     await call('POST', `${M(board)}/type`, { type, about: def.about, channels: def.channels });
@@ -80,8 +96,9 @@ async function part(board, type) {
   }
 }
 const allParts = () => readdirSync(path.join(HERE, 'parts')).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
+const ownParts = (board) => OWN[board] ? readdirSync(path.join(ROOT, OWN[board], 'parts')).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)) : [];
 async function take(board, name) {
-  const m = await import(`./sff/takes/${name}.mjs?${Date.now()}`), { key, graph } = m.build();
+  const m = await import(`${own(board, 'takes', `${name}.mjs`)}?${Date.now()}`), { key, graph } = m.build();
   const DIR = path.join(ROOT, 'storyboards/motion'), motion = readGraph(DIR, board);
   if (!motion.sequences?.[key]) await call('POST', `${M(board)}/take`, { key, graph });
   else { motion.sequences[key] = graph; writeGraph(DIR, board, motion); }
@@ -101,14 +118,36 @@ async function frames(board, key, times) {
     }
   }
   console.log(out);
+  return out;
+}
+// A contact sheet: a frame every `step` s with the words said (the take's frame folder is emptied first).
+async function strip(board, key, step = 1.3, t0, t1) {
+  const motion = await call('GET', M(board)), sc = motion.scenes.find(s => s.key === key); if (!sc) throw new Error(`no take ${key}`);
+  const L = sc.seq.length, a = t0 ?? 0, b = t1 ?? L, times = []; for (let t = a + .2; t < b; t += step) times.push(+t.toFixed(2));
+  const out = path.join(ROOT, 'renders/sff-kit', board, key.replace(/[@/]/g, '_')); mkdirSync(out, { recursive: true });
+  for (const f of readdirSync(out).filter(n => n.endsWith('.jpg'))) unlinkSync(path.join(out, f));
+  await frames(board, key, times);
+  const doc = JSON.parse(readFileSync(path.join(ROOT, 'storyboards', `${board}.json`), 'utf8')), scene = doc.scenes.find(s => s.id === sc.scene);
+  let words = []; try { words = voiceWords(board, scene); } catch (e) {}
+  const cap = times.map(t => words.filter(w => w.t >= t - 1.2 && w.t <= t + .2).map(w => w.said).join(' '));
+  const sheetFile = path.join(ROOT, 'renders/sff-kit', board, `${key.replace(/[@/]/g, '_')}-strip.jpg`);
+  execFileSync(path.join(process.env.HOME, '.local/vtracer/.venv/bin/python'), [path.join(ROOT, 'scripts/ai-app-v2/strip.py'), out, sheetFile, JSON.stringify(times.map((t, i) => [t, cap[i]]))], { stdio: 'inherit' });
+  console.log(sheetFile);
+}
+async function check(board, key) {
+  const motion = await call('GET', M(board)), sc = motion.scenes.find(s => s.key === key); if (!sc) throw new Error(`no take ${key}`);
+  console.log(`${key}: ${sc.problems.length} problems`); for (const p of sc.problems) console.log(`  ${p.level} ${p.where}: ${p.message}`);
 }
 
 const [cmd, board, ...args] = process.argv.slice(2);
 if (!board || !existsSync(path.join(ROOT, 'storyboards', `${board}.json`))) console.log('look|sprites|part|take|frames|setup <board> …  (no such board: ' + board + ')');
 else if (cmd === 'look') await look(board);
 else if (cmd === 'sprites') await sprites(board, args);
-else if (cmd === 'part') for (const t of (args[0] === 'all' ? allParts() : args)) await part(board, t);
+else if (cmd === 'part') for (const t of (args[0] === 'all' ? allParts() : args[0] === 'own' ? ownParts(board) : args)) await part(board, t);
 else if (cmd === 'take') for (const n of args) await take(board, n);
 else if (cmd === 'frames') await frames(board, args[0], args.slice(1).map(Number));
+else if (cmd === 'asset') await asset(board, args[0], args[1], args.slice(2).join(' '));
+else if (cmd === 'strip') await strip(board, args[0], args[1] ? Number(args[1]) : 1.3, args[2] ? Number(args[2]) : undefined, args[3] ? Number(args[3]) : undefined);
+else if (cmd === 'check') await check(board, args[0]);
 else if (cmd === 'setup') { await look(board); await sprites(board, []); for (const t of allParts()) await part(board, t); }
 else console.log('look · sprites · part · take · frames · setup');

@@ -1,0 +1,12 @@
+{
+ "$name": "kitpage",
+ "about": "The toolkit's catalogue (docs/statistics-for-finance/toolkit.md), one page at a time over the whole frame (space: screen, at the frame's centre), every piece named by the look helper that draws it. page: props (the baked 3D props) · charts · cards (formula card, ledger, fact sheet and stamp, the eight formulas) · instruments (gauge, belief bar, slider, dot grid) · things (Galton board, pile under the bell, crowd, pushes) · dark (the obsidian ground). Not for episodes: a review sheet.",
+ "size": [1600,900],
+ "params": {"page":{"kind":"choice","default":"props","about":"props, charts, cards, instruments, things or dark"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0 away; 1 there"},
+  "t": {"kind":"number","default":0,"about":"the page's own clock in seconds: its pieces draw on and move with it"}
+ },
+ "code": {"file":"parts/kitpage/kitpage.js"},
+ "made": {"by":"hand","at":1796083994052}
+}

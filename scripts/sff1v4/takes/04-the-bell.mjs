@@ -1,0 +1,55 @@
+// v4 SC 04 · the-bell (references 4a–4d): the coin's twenty flips a day on vellum over the Dow's bars, the independent
+// pushes, the cobalt bell with μ and σ, then the bell as a wash with its odds.
+import { take } from '../../sff/kit.mjs';
+export const BOARD = 'sff-1-is-the-stock-market-random-v4';
+
+export function build() {
+  const X = take(BOARD, 'the-bell'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
+  X.node({ id: 'camera', type: 'camera', about: 'Straight down on the desk; drifts towards the right tail at the end.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
+  X.node({ id: 'desk', type: 'desk', about: 'The desk\'s bare paper.', space: 'screen', at: { x: 800, y: 450 } });
+  X.node({ id: 'decade', type: 'decade', about: 'The Dow\'s bars from SC 03, on their axis.', means: 'the market\'s ten years', at: { x: 800, y: 450 } });
+  X.node({ id: 'coinday', type: 'coinday', about: '20 FLIPS / DAY: a sheet of vellum over the Dow\'s bars; on it the two bars of one flip a day, then the coin\'s ten years of twenty small flips a day, the same shape as the bars under it.', means: 'a coin makes almost the same shape', at: { x: 800, y: 450 } });
+  X.node({ id: 'pushes', type: 'pushes', about: 'INDEPENDENT PUSHES: small stone arrows, left and right, gathered round zero on an axis, each turning on its own clock; a bell\'s outline where they add up.', means: 'many small independent pushes pile into a bell', at: { x: 800, y: 450 } });
+  X.node({ id: 'bell', type: 'bell', about: 'The cobalt bell over the bars: μ +0.04%, the width arrow, a small drawing of how sigma is made (gaps, squares, root), σ 0.92%; then the bell as a cobalt wash with the tags 1σ · 2 IN 3 DAYS and 3σ · 1 IN 370 DAYS.', means: 'the bell is two numbers, and sigma hands out exact odds', at: { x: 800, y: 450 } });
+  X.node({ id: 'light', type: 'light', about: 'The sun\'s light over everything.', space: 'screen', params: { seq: 'v,c,d,a,v' }, at: { x: 800, y: 450 } });
+
+  // SC 03's end: the bars with their average
+  for (const [ch, v] of [['in', 1], ['grid', 0], ['line', 1], ['ticks', 1], ['stack', 1], ['slab', 1], ['axis', 1], ['title', 1], ['avg', 1], ['tag', 1], ['tripled', 1]]) k('decade', ch, 0, v);
+  go('decade', 'tag', .1, .7, 1, 0); go('decade', 'tripled', .1, .7, 1, 0); go('decade', 'avg', .6, 1.3, 1, 0);
+  k('light', 'k', 0, 1); go('light', 'mix', .1, 1.4, 0, 1);
+  // 4a · the coin through the same setup
+  const run = T('run'), two = T('two', 0, 'p0401'), twenty = T('twenty', 0, 'p0401'), up = E('up', 1, 'p0401'), drop = T('drop'), same = T('same', 1, 'p0402'), shape = E('shape');
+  go('coinday', 'vel', run - .2, run + .9, 0, 1, 'linear'); go('decade', 'title', run - .2, run + .4, 1, 0);
+  go('coinday', 'two', two - .4, two + .3, 0, 1, 'linear'); go('coinday', 'head', twenty - .2, twenty + .4, 0, 1);
+  go('coinday', 'two', twenty + .1, twenty + 1.1, 1, 0); k('coinday', 'bars', 0, 0); k('coinday', 'bars', twenty + .3, 0); k('coinday', 'bars', up, .16, 'linear'); k('coinday', 'bars', drop, .16); k('coinday', 'bars', same - .3, 1, 'eio');
+  go('coinday', 'clear', same - .2, shape, 0, 1);
+  X.beat(run - .3, ['coinday'], 'a coin of twenty small flips a day makes almost the same shape as the Dow');
+  // 4b · why: many small independent pushes
+  const when = T('whenever'), sum = T('sum'), nudg = T('nudging', 0, 'p0403'), pile = T('pile'), cond = T('condition'), indep = T('independent'), did = E('did');
+  go('coinday', 'at.y', when - .8, when + .1, 450, -400, 'ein'); go('coinday', 'in', when + .1, when + .2, 1, 0); go('decade', 'in', when - .6, when + .1, 1, 0);
+  go('light', 'mix', when - .6, when + .4, 1, 2);
+  k('pushes', 'in', 0, 0); go('pushes', 'in', when - .1, when + .4, 0, 1); go('pushes', 'n', when + .2, nudg + .8, 0, 1, 'linear');
+  go('pushes', 'bell', pile - .2, pile + 1.3, 0, 1, 'linear'); go('pushes', 'head', cond + 1.9, cond + 2.5, 0, 1); go('pushes', 'under', indep, indep + .7, 0, 1);
+  X.beat(when - .3, ['pushes'], 'sums of many small pushes pile into a bell, if the pushes are independent');
+  // 4c · the bell is two numbers
+  const once = T('once', 0, 'p0408'), acc = T('accept'), bellw = T('bell', 0, 'p0405'), numbers = T('numbers'), center = T('center'), wide = T('wide');
+  go('pushes', 'in', acc - .3, acc + .5, 1, 0); go('decade', 'in', acc + .1, acc + .9, 0, 1); go('light', 'mix', acc - .3, acc + .9, 2, 3);
+  const descr = T('describing'); go('bell', 'curve', descr, numbers + .4, 0, 1, 'eio'); go('desk', 'grid', acc + .2, acc + 1.2, 0, .8); go('desk', 'grid', once - .6, once + .4, .8, 0); go('bell', 'mu', center - .2, center + .9, 0, 1, 'linear'); go('bell', 'wide', wide - .2, wide + .7, 0, 1, 'linear');
+  X.beat(acc, ['bell', 'decade'], 'a bell is two numbers: its centre and its width');
+  // sigma: gaps, squared, then the root
+  const far = T('far'), sqw = T('squares'), root = T('root'), s092 = T('092'), typ = T('typical');
+  go('bell', 'gaps', far - .4, far + 1.4, 0, 1, 'linear'); go('bell', 'sq', sqw - .1, sqw + 2.6, 0, 1, 'linear'); go('bell', 'root', root - .5, root + .7, 0, 1, 'linear');
+  go('bell', 'gone', s092 - 1.3, s092 - .6, 0, 1); go('bell', 'sig', s092 - .3, s092 + .9, 0, 1, 'linear');
+  k('camera', 'view', 0, [800, 448, 1.015]); k('camera', 'view', 1.2, [800, 450, 1], 'eio'); k('camera', 'view', far - .6, [800, 450, 1]); k('camera', 'view', far + 1.2, [990, 420, 1.12], 'eio'); k('camera', 'view', s092 - .8, [990, 420, 1.12]); k('camera', 'view', s092 + .6, [800, 450, 1], 'eio');
+  X.beat(far - .5, ['bell'], 'sigma: the gaps from the centre, squared, averaged, and the root: 0.92%');
+  // 4d · the odds
+  const here = T('here\'s'), odds = T('odds'), one = T('one', 0, 'p0409'), beyond = T('beyond'), past = T('past');
+  go('bell', 'mu', here - .2, here + .5, 1, 0); go('bell', 'sig', here - .1, here + .6, 1, 0); go('bell', 'wide', here - .2, here + .5, 1, 0);
+  go('bell', 'axis', once - .6, once, 0, 1); go('decade', 'in', once - .5, once + .1, 1, 0);
+  go('bell', 'wash', once + .2, odds + .6, 0, 1, 'linear'); go('light', 'mix', once - .4, once + 1.2, 3, 4);
+  go('bell', 'sax', one - .5, one, 0, 1); k('bell', 'band', 0, 0); k('bell', 'band', one - .2, 0); k('bell', 'band', one + .9, 1, 'linear'); go('bell', 't1', one + .3, one + .9, 0, 1);
+  go('bell', 't3', beyond + .3, beyond + 1.3, 0, 1, 'linear');
+  X.beat(once - .4, ['bell'], 'sigma hands out exact odds: 2 days in 3 within one sigma, 1 day in 370 beyond three');
+  k('camera', 'view', past - .2, [800, 450, 1]); k('camera', 'view', L, [860, 462, 1.06], 'eio');
+  return { key: 'the-bell@sff', graph: X.done('v4 SC 04 staged by hand after the creator\'s reference sheet 4 (scripts/sff1v4/takes/04-the-bell.mjs).') };
+}

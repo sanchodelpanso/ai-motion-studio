@@ -1,0 +1,19 @@
+{
+ "$name": "title",
+ "about": "The title page, in frame pixels (node at the frame's centre): the episode's question in heavy serif on three centred lines over a printed grid, the series' name in plain capitals under it, a cobalt ribbon sweeping up from the lower left to the title's foot and on from its shoulder off the upper right, and the series' cobalt sphere rolling in to rest at the lower right. Channels bring each in: `ribbon`, `title`, `sub`, `sphere`.",
+ "size": [1600,900],
+ "params": {
+  "title": {"kind":"text","default":"Is the|Stock Market|Random?","about":"three lines, split by |"},
+  "kicker": {"kind":"text","default":"Statistics for Finance","about":"the series' name"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "grid": {"kind":"progress","default":1,"about":"the printed grid"},
+  "ribbon": {"kind":"progress","default":0,"about":"the ribbon sweeps on"},
+  "title": {"kind":"progress","default":0,"about":"the three lines"},
+  "sub": {"kind":"progress","default":0,"about":"the series' name"},
+  "sphere": {"kind":"progress","default":0,"about":"the sphere rolls in"}
+ },
+ "code": {"file":"parts/title/title.js"},
+ "made": {"by":"hand","at":1796085170773}
+}

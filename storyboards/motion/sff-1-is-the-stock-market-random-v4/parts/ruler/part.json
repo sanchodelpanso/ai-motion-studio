@@ -1,0 +1,17 @@
+{
+ "$name": "ruler",
+ "about": "The test to come, in frame pixels (node at the frame's centre): at the left the series' nickel coin, large, with H / T under it; at the right a brass ruler of DAILY RETURN (−4% … +4%, a fine scale along its top edge) lying on the desk, and above it four slips, each a real day of the Dow (20, 21, 24, 25 Oct 1977) with its return. `coin` drops the coin onto the desk, `flip` turns it (0 heads, .5 tails), `label` shows H / T; `ruler` slides the ruler in from the right; `slips` deals the four slips (0…4); `drop` lets each day fall as a pellet along a dashed leader to its place on the scale (0…4).",
+ "size": [1600,900],
+ "params": {},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "coin": {"kind":"progress","default":0,"about":"the coin drops onto the desk"},
+  "flip": {"kind":"number","default":0,"about":"the coin's turn: 0 heads up, .5 tails up, 1 heads again"},
+  "label": {"kind":"progress","default":0,"about":"H / T"},
+  "ruler": {"kind":"progress","default":0,"about":"the brass ruler slides in"},
+  "slips": {"kind":"number","default":0,"about":"how many day slips are dealt (0…4)"},
+  "drop": {"kind":"number","default":0,"about":"how many days have dropped onto the ruler (0…4)"}
+ },
+ "code": {"file":"parts/ruler/ruler.js"},
+ "made": {"by":"hand","at":1796085356749}
+}

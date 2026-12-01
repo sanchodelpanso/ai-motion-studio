@@ -1,0 +1,20 @@
+{
+ "$name": "crash",
+ "about": "Scene 1's opening, over the whole frame (screen space): an obsidian sheet with a faint trading floor behind a hairline grid, MONDAY, 19 OCT 1987 and −22.6% in crimson, the days before as a lit line down to a ring at Friday's close, and Monday's fall as a lit crimson line (the day's own path). A boxed tag marks where a coin's worst day in ten years would have stopped (−3.2%). `peel` rolls the sheet away from the right; under it the same fall is crimson ink on the paper's printed grid, followed by the days after.",
+ "size": [1600,900],
+ "params": {},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "date": {"kind":"progress","default":0,"about":"the date"},
+  "fig": {"kind":"progress","default":0,"about":"−22.6%"},
+  "pre": {"kind":"progress","default":1,"about":"the days before and the ring"},
+  "line": {"kind":"progress","default":0,"about":"the fall draws"},
+  "tag": {"kind":"progress","default":0,"about":"the coin's worst-day tag"},
+  "floor": {"kind":"progress","default":1,"about":"the trading floor behind the grid"},
+  "peel": {"kind":"progress","default":0,"about":"the sheet peels away (0 lying … 1 gone)"},
+  "page": {"kind":"progress","default":1,"about":"the ink on the page under the sheet"},
+  "after": {"kind":"progress","default":1,"about":"the days after the fall, on the page"}
+ },
+ "code": {"file":"parts/crash/crash.js"},
+ "made": {"by":"hand","at":1796085053307}
+}

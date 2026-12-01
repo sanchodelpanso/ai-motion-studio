@@ -1,0 +1,29 @@
+{
+ "$name": "decade",
+ "about": "Scene 3 in frame pixels (node at the frame's centre): the Dow's ten years, 17 Oct 1977 to 16 Oct 1987, as one heavy ink line on a printed grid (`line` draws it; `l0`, `l1` its end labels OCT 1977 · 820 and OCT 1987 · 2,247). `la`, `lb` lay two glass lenses on it near 800 and near 2,000: under each the line is larger and 20 points stand as a cobalt step to one percent scale; `na`, `nb` (0…3) write their notes line by line (+20 PTS / AT 800 / = +2.5%). `ticks` breaks the line into 2,528 day ticks on a zero line (each day's percent return, in date order); `stack` sends the ticks out of date order onto the return axis, stacked by size in half-percent bins; `slab` firms the stacks into standing bars. `axis` the return axis, `title` % DAILY RETURN (under the ticks, then under the bars), `avg` the cobalt average line a hair right of zero with its light, `tag` AVG +0.04%, `tripled` 820 → 2,247.",
+ "size": [1600,900],
+ "params": {},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "grid": {"kind":"progress","default":1,"about":"the printed grid under the line"},
+  "line": {"kind":"progress","default":0,"about":"the ten-year line draws"},
+  "l0": {"kind":"progress","default":0,"about":"OCT 1977 · 820"},
+  "l1": {"kind":"progress","default":0,"about":"OCT 1987 · 2,247"},
+  "la": {"kind":"progress","default":0,"about":"the lens near 800"},
+  "lb": {"kind":"progress","default":0,"about":"the lens near 2,000"},
+  "na": {"kind":"number","default":0,"about":"the first lens's note, 0…3 lines"},
+  "nb": {"kind":"number","default":0,"about":"the second lens's note, 0…3 lines"},
+  "ticks": {"kind":"progress","default":0,"about":"the line breaks into day ticks"},
+  "stack": {"kind":"progress","default":0,"about":"the ticks stack by size"},
+  "slab": {"kind":"progress","default":0,"about":"the stacks firm into bars"},
+  "axis": {"kind":"progress","default":0,"about":"the return axis under the bars"},
+  "title": {"kind":"progress","default":0,"about":"% DAILY RETURN"},
+  "avg": {"kind":"progress","default":0,"about":"the average line"},
+  "tag": {"kind":"progress","default":0,"about":"AVG +0.04%"},
+  "tripled": {"kind":"progress","default":0,"about":"820 → 2,247 in ten years"},
+  "mid": {"kind":"progress","default":0,"about":"a brace under the middle of the bars (±1%)"},
+  "tails": {"kind":"progress","default":0,"about":"two arrows out along the thinning edges"}
+ },
+ "code": {"file":"parts/decade/decade.js"},
+ "made": {"by":"hand","at":1796085756474}
+}

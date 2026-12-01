@@ -1,0 +1,16 @@
+{
+ "$name": "coinday",
+ "about": "Scene 4's coin, in frame pixels (node at the frame's centre), on the histogram's own axis (0% at x 800, 150 px a percent, base y 740): `head` the heading 20 FLIPS / DAY; `vel` a sheet of vellum comes down over the Dow's bars; on it `two` the two bars that one flip a day makes (at −1% and +1%), then `bars` the coin's ten years of days of twenty small flips (21 totals 0.4% apart, to the bars' own scale); `clear` thins the vellum so the Dow's bars under it show through.",
+ "size": [1600,900],
+ "params": {},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "head": {"kind":"progress","default":0,"about":"20 FLIPS / DAY"},
+  "vel": {"kind":"progress","default":0,"about":"the vellum comes down"},
+  "two": {"kind":"progress","default":0,"about":"the two bars of one flip a day"},
+  "bars": {"kind":"progress","default":0,"about":"the coin's pile of days grows"},
+  "clear": {"kind":"progress","default":0,"about":"the vellum thins: the Dow's bars show through"}
+ },
+ "code": {"file":"parts/coinday/coinday.js"},
+ "made": {"by":"hand","at":1796086212047}
+}

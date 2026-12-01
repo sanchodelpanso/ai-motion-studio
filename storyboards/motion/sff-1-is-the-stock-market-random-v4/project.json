@@ -1,0 +1,22 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["formulacard","galton3","herd","kitideas","kitmatch","kitpage","prop","sheet","stage","sting","tipboard","crash","desk","fund","light","title","pair","ruler","verdict","decade","coinday","pushes","bell","edges","fat","herding","storms","drops","limits","split","teaser"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["impossible-day@sff","the-coin@sff","the-shape@sff","the-bell@sff","the-edges@sff","why-it-broke@sff","the-blind-spot@sff"]
+ },
+ "look": "video",
+ "play": {
+  "impossible-day": "impossible-day@sff",
+  "the-coin": "the-coin@sff",
+  "the-shape": "the-shape@sff",
+  "the-bell": "the-bell@sff",
+  "the-edges": "the-edges@sff",
+  "why-it-broke": "why-it-broke@sff",
+  "the-blind-spot": "the-blind-spot@sff"
+ }
+}

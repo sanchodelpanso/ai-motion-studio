@@ -1,0 +1,13 @@
+{
+ "$name": "stage",
+ "about": "The ground of every scene, filling the frame (space: screen, at the frame's centre): warm sunlit alabaster stock with a faint warm grid, the paper's fibres and tooth, a lit pool at the upper left and the room's soft diagonal shade across the upper right corner. Its `dark` channel dissolves it to matte obsidian for the beats where the model breaks; the chart on it stays where it is.",
+ "size": [1600,900],
+ "params": {"grid":{"kind":"choice","default":"on","about":"on or off: the faint grid"}},
+ "channels": {
+  "dark": {"kind":"progress","default":0,"about":"0 alabaster; 1 obsidian"},
+  "shade": {"kind":"number","default":1,"about":"the strength of the room's light and shade (0 flat)"},
+  "marks": {"kind":"progress","default":0,"about":"the faint printer's marks at the frame's edge"}
+ },
+ "code": {"file":"parts/stage/stage.js"},
+ "made": {"by":"hand","at":1796083994509}
+}

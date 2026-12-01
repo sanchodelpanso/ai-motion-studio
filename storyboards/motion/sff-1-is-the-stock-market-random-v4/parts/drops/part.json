@@ -1,0 +1,20 @@
+{
+ "$name": "drops",
+ "about": "Scene 6's count, in frame pixels (node at the frame's centre): a ruled line from 1987 to TODAY (`line`), and hanging from it the Dow's nine one-day falls of 7% or more since Black Monday (26 Oct 1987, 1997, 2001, three in 2008, three in March 2020), each a crimson spike as long as its fall (`drops` 0…9). `level` a dashed cobalt line where the bell's seven sigma lies (once in 1.5 billion years): every spike crosses it. `text` 9 DROPS OF −7% OR MORE in crimson serif along the foot.",
+ "size": [1600,900],
+ "params": {},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "line": {"kind":"progress","default":0,"about":"the line 1987 … TODAY"},
+  "level": {"kind":"progress","default":0,"about":"the bell's seven sigma, dashed"},
+  "drops": {"kind":"number","default":0,"about":"how many falls have dropped (0…9)"},
+  "text": {"kind":"progress","default":0,"about":"9 DROPS OF −7% OR MORE"},
+  "bm": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Black Monday's own spike at the line's start, running off the foot of the page"
+  }
+ },
+ "code": {"file":"parts/drops/drops.js"},
+ "made": {"by":"hand","at":1796086710596}
+}

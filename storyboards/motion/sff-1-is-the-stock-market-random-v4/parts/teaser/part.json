@@ -1,0 +1,17 @@
+{
+ "$name": "teaser",
+ "about": "The bridge to episode 2, in frame pixels (node at the frame's centre): ruled paper with a heavy line across it (`base`). `swing` a small ink zigzag of ordinary ups and downs along the line, ending a little lower. `up` a stone block of card rises from the line: +50%. `down` a crimson block falls from that height by half of it, ending below the line: −50%. `gap` the hatched band between the line and where it ends, braced: −25%. `ep` EPISODE 2.",
+ "size": [1600,900],
+ "params": {},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "base": {"kind":"progress","default":0,"about":"the ruled paper and the line"},
+  "swing": {"kind":"progress","default":0,"about":"ordinary swings, drifting lower"},
+  "up": {"kind":"progress","default":0,"about":"+50%"},
+  "down": {"kind":"progress","default":0,"about":"−50%"},
+  "gap": {"kind":"progress","default":0,"about":"−25%"},
+  "ep": {"kind":"progress","default":0,"about":"EPISODE 2"}
+ },
+ "code": {"file":"parts/teaser/teaser.js"},
+ "made": {"by":"hand","at":1796086786637}
+}

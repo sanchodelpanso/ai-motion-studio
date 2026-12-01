@@ -1,0 +1,26 @@
+{
+ "$name": "herd",
+ "about": "Why a ripple becomes a crash, with the crowd and the price ball, over the whole frame (space: screen, at the frame's centre). A ceramic price ball rests on a hairline at the frame's middle. Twelve stone figurines to its left are buyers pushing it right, twelve to its right are sellers pushing it left, each hopping at the ball on its own clock; every hop lands as a tap (strike marks on that side of the ball, the ball nudged the other way): BUYERS 12, SELLERS 12 over the two sides, the ball only trembles, its return riding over it (+0.2%). Under the crowd lies a card ruler of one day's return, the same length either way (a tick a percent, a figure every five), with a pale cobalt band bracketed and named ORDINARY DAYS; a pointer drops from the ball to it. Then the buyers turn crimson and leave, one setting off the next, walk round under the ball and join the sellers (BUYERS 0, SELLERS 24). With nobody pushing back the whole crowd, crimson now, drives the ball along the line to −22.6%, running after it in step; the figure sets large beside the crowd with its date tag.",
+ "size": [1600,900],
+ "params": {
+  "x0": {"kind":"number","default":800,"about":"where 0 % is, in frame px"},
+  "y": {"kind":"number","default":430,"about":"the line the ball rests on (the ruler lies 172 px under it)"},
+  "px": {"kind":"number","default":26.8,"about":"px a percent"},
+  "n": {"kind":"number","default":12,"about":"figurines a side"},
+  "crash": {"kind":"number","default":-22.61,"about":"where the ball ends, in percent"},
+  "tag": {"kind":"text","default":"19 Oct 1987"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0 away; 1 there"},
+  "time": {
+   "kind": "number",
+   "default": 0,
+   "about": "the crowd's clock in seconds (key it linear): each figurine hops on its own rate"
+  },
+  "herd": {"kind":"progress","default":0,"about":"the buyers cross to the sellers one after another, turning crimson"},
+  "run": {"kind":"progress","default":0,"about":"the crowd drives the ball down the ruler to the crash"},
+  "k": {"kind":"progress","default":0,"about":"0 on alabaster; 1 on obsidian"}
+ },
+ "code": {"file":"parts/herd/herd.js"},
+ "made": {"by":"hand","at":1796083993219}
+}
