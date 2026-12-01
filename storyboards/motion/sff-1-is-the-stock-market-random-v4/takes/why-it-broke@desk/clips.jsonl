@@ -25,7 +25,7 @@
 {"id":"fat-tails-k25","target":"fat","verb":"keys","channel":"tails","keys":[[0,0],[0.201203,0],[0.220327,1,"linear"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
 {"id":"fat-lab-k26","target":"fat","verb":"keys","channel":"lab","keys":[[0,0],[0.228269,0],[0.235919,0.5,"linear"],[0.263253,0.5],[0.269627,1,"linear"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
 {"id":"fat-extra-k27","target":"fat","verb":"keys","channel":"extra","keys":[[0,0],[0.154479,0],[0.173118,1,"linear"],[0.190239,1],[0.197889,0,"eio"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
-{"id":"fat-check-k28","target":"fat","verb":"keys","channel":"check","keys":[[0,0],[0.287233,0],[0.320661,3,"linear"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
+{"id":"fat-check-k28","target":"fat","verb":"keys","channel":"check","keys":[[0,0],[0.287233,0],[0.310462,2,"linear"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
 {"id":"fat-atx-k29","target":"fat","verb":"keys","channel":"at.x","keys":[[0,0],[0.314299,0],[0.328323,-1900,"eio"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
 {"id":"herding-in-k30","target":"herding","verb":"keys","channel":"in","keys":[[0,0],[0.319399,0],[0.327048,1,"eio"],[0.624073,1],[0.625347,0,"eio"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
 {"id":"herding-top-k31","target":"herding","verb":"keys","channel":"top","keys":[[0,0],[0.324498,0],[0.343622,1,"linear"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}

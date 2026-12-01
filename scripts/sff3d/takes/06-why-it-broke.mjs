@@ -28,7 +28,7 @@ export function build() {
   const mid = T('middle'), taller = T('taller'), edg = T('edges'), stick = T('stick'), fat = T('fat');
   k('camera', 'view', mid - .3, [800, 442, 1.07], 'linear'); k('camera', 'view', taller, [800, 330, 1.5], 'eio'); k('camera', 'view', edg - .7, [800, 330, 1.5]); k('camera', 'view', edg + .6, [800, 450, 1], 'eio');
   go('fat', 'mid', taller - .2, taller + 1.2, 0, 1, 'linear'); go('fat', 'tails', stick - .3, stick + 1.2, 0, 1, 'linear'); k('fat', 'lab', 0, 0); k('fat', 'lab', T('violent') - .1, 0); k('fat', 'lab', T('violent') + .5, .5, 'linear'); k('fat', 'lab', fat - .2, .5); k('fat', 'lab', fat + .3, 1, 'linear');
-  go('fat', 'extra', T('more', 0, 'p0602') - .2, T('days', 0, 'p0602') + .4, 0, 1, 'linear'); go('fat', 'extra', edg - .6, edg, 1, 0); k('fat', 'check', 0, 0); k('fat', 'check', T('math', 0, 'p0603') - .1, 0); k('fat', 'check', T('arithmetic') + .5, 3, 'linear');
+  go('fat', 'extra', T('more', 0, 'p0602') - .2, T('days', 0, 'p0602') + .4, 0, 1, 'linear'); go('fat', 'extra', edg - .6, edg, 1, 0); k('fat', 'check', 0, 0); k('fat', 'check', T('math', 0, 'p0603') - .1, 0); k('fat', 'check', T('arithmetic') - .3, 2, 'linear');
   X.beat(mid - .3, ['fat'], 'taller in the middle, higher at the edges: fat tails');
   // 6b · independence, and what people do
   const broke = T('broke'), indep = T('independence'), people = T('people'), watch = T('watching'), sell = T('sell'), line = T('line'), dir = E('direction');

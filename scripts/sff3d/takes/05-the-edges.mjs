@@ -42,17 +42,25 @@ export function build() {
   go('edges', 'slip', next - .5, next + .4, 1, 0, 'ein'); go('edges', 'fri', next - .5, next, 1, 0);
   go('edges', 'bars', next - .6, next - .1, 1, 0); go('edges', 'curve', next - .5, next, 1, 0); go('edges', 'sig', next - .6, next - .2, 1, 0);
   go('desk', 'dark', next - .1, next + .4, 0, 1); go('light', 'k', next - .1, next + .3, 1, 0); go('edges', 'dark', next - .1, next + .4, 0, 1);
-  k('edges', 'ruler', 0, 0); k('edges', 'ruler', next + .5, 0); k('edges', 'ruler', prices - .2, .2, 'eout'); k('edges', 'ruler', close, 1, 'eio');
-  k('camera', 'view', prices - .2, [800, 450, 1]); k('camera', 'view', p226 - .5, [-2140, 660, 1], 'eio');
-  k('desk', 'gx', 0, 0); k('desk', 'gx', prices - .2, 0); k('desk', 'gx', p226 - .5, 2940, 'eio');
-  X.beat(next - .2, ['edges'], 'the next trading day: left along the ruler, past 5σ, 10σ, 15σ, 20σ');
+  // the day itself, as it is told: down from the opening bell, steady late in the morning, then gone; −22.6% at the close
+  const our = T('our', 0, 'p0508'), t24 = T('twenty-four'), monW = T('monday'), isnt = T('isn\'t', 0, 'p0508'), over = T('over', 0, 'p0508');
+  go('edges', 'monA', monW - .5, monW + .2, 0, 1);
+  k('edges', 'mon', 0, 0); k('edges', 'mon', prices - .1, 0); k('edges', 'mon', T('steadied') - .2, 3 / 13, 'linear'); k('edges', 'mon', T('morning') + .4, 5 / 13, 'linear'); k('edges', 'mon', T('then', 0, 'p0507') - .1, 5.4 / 13, 'linear'); k('edges', 'mon', close + .3, 1, 'linear');
+  go('edges', 'monF', p226 - .3, p226 + .4, 0, 1);
+  X.beat(next - .2, ['edges'], 'Monday\'s price: down from the bell, steady, then gone: −22.6%');
+  // on the sigma ruler: not five; the light runs left along it, and the camera with it, to 24.6
+  go('edges', 'monA', our - .5, our + .2, 1, 0); k('edges', 'ruler', 0, 0); k('edges', 'ruler', our + .05, 0); k('edges', 'ruler', our + .7, .3, 'eout'); k('edges', 'ruler', t24 - .2, 1, 'eio');
+  k('edges', 'run', 0, 0); k('edges', 'run', our + .3, 0); k('edges', 'run', isnt, 4.9, 'eio'); k('edges', 'run', over - .6, 5.1, 'linear'); k('edges', 'run', t24 + .6, 24.6, 'eio');
+  k('camera', 'view', our - .3, [800, 450, 1]); k('camera', 'view', isnt + .1, [300, 560, 1], 'eio'); k('camera', 'view', over - .6, [290, 560, 1], 'linear'); k('camera', 'view', t24 + .6, [-2140, 660, 1], 'eio');
+  k('desk', 'gx', 0, 0); k('desk', 'gx', our - .3, 0); k('desk', 'gx', isnt + .1, 500, 'eio'); k('desk', 'gx', over - .6, 510, 'linear'); k('desk', 'gx', t24 + .6, 2940, 'eio');
+  X.beat(our - .3, ['edges'], 'on the ruler: past 5σ, 10σ, 15σ, 20σ, to 24.6σ');
   // 5d · the spike, and what the model says about it
-  const our = T('our'), t24 = T('twenty-four'), s7 = T('seven-sigma'), t20 = T('twenty', 0, 'p0509'), uni = T('universe'), so = T('so', 0, 'p0510');
-  go('edges', 'spike', p226 - .4, p226 + .5, 0, 1, 'linear'); k('edges', 'lab', 0, 0); k('edges', 'lab', our - .2, 0); k('edges', 'lab', our + .5, .38, 'linear'); k('edges', 'lab', t24 + .4, 1, 'linear');
+  const s7 = T('seven-sigma'), t20 = T('twenty', 0, 'p0509'), uni = T('universe'), so = T('so', 0, 'p0510');
+  go('edges', 'spike', t24 + .3, t24 + .9, 0, 1, 'linear'); go('edges', 'lab', t24 + .4, t24 + 1.0, 0, 1, 'linear');
   const persp = T('perspective'); go('edges', 'w7', s7 - .2, s7 + .4, 0, 1); go('edges', 'd7', T('take', 0, 'p0509') - .2, T('billion') + .6, 0, 1, 'linear'); go('edges', 'w20', t20 - .2, t20 + .3, 0, 1); go('edges', 'd20', t20 + .4, T('number', 0, 'p0509') + .6, 0, 1, 'linear'); go('edges', 'wu', uni - .2, uni + .4, 0, 1); go('edges', 'du', T('five', 0, 'p0509') - .1, T('13') + .1, 0, 1, 'linear');
   go('edges', 'dim', so, so + .6, 0, 1); k('edges', 'seg', 0, 0); k('edges', 'seg', T('underestimate') - .5, 0); k('edges', 'seg', T('underestimate') + .6, 1, 'linear'); k('edges', 'seg', T('mathematically') - .3, 1); k('edges', 'seg', T('impossible') + 1.0, 2, 'linear');
-  k('camera', 'view', persp - .4, [-2140, 660, 1]); k('camera', 'view', persp + .7, [-1990, 560, 1], 'eio');
-  X.beat(p226 - .4, ['edges'], 'Monday 19 October 1987: −22.6%, 24.6σ; the model calls it impossible');
+  k('camera', 'view', Math.max(persp - .1, t24 + .9), [-2140, 660, 1]); k('camera', 'view', persp + 1.1, [-1990, 560, 1], 'eio');
+  X.beat(t24 + .3, ['edges'], 'Monday 19 October 1987: −22.6%, 24.6σ; the model calls it impossible');
   k('camera', 'view', so - .2, [-1990, 560, 1]); k('camera', 'view', L, [-1982, 556, 1.02], 'linear'); k('desk', 'gx', so, 2940); k('desk', 'gx', L, 2970, 'linear');
   // the window light: where it lies and how wide, following the words
   X.lightFrom(800, 470, 980);

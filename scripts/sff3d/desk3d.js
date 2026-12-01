@@ -314,7 +314,7 @@ function pdBall(c, x, y, r, tone, o = {}) {
   if (!S.used[kind]) { im = pdPool(kind, () => { const m = new THREE.InstancedMesh(__pdBallGeo, pdMat(tone, 'card').clone(), 400); pdLit(m.material); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; return m; }); im.count = 0; }
   const R = r * at.s; __pdM4.compose(__pdP.set(at.x, (o.on ?? 0) + R + (o.lift || 0) * at.s, at.z), __pdQ.identity(), __pdS.set(R, R, R));
   if (im.count < 400) { im.setMatrixAt(im.count++, __pdM4); im.instanceMatrix.needsUpdate = true; }
-  const al = clamp(o.a ?? 1) * at.a; im.material.transparent = al < 1; im.material.opacity = al; im.castShadow = al > .4;
+  const al = clamp(o.a ?? 1) * at.a; im.material.transparent = al < 1; im.material.opacity = al; im.material.depthWrite = al >= 1; im.castShadow = al > .4;   // (a fading ball does not cut what is painted after it)
 }
 function ball3(c, x, y, r = 10, tone = 'cobalt', o = {}) { if (!pdMine(c)) return ball3_2d(c, x, y, r, tone, o); pdBall(c, x, y, r, tone, o); }
 function ball(c, x, y, r, tone = 'stone', a = 1, shadow = true) { if (!pdMine(c)) return ball2d(c, x, y, r, tone, a, shadow); pdBall(c, x, y, r, tone, { a }); }

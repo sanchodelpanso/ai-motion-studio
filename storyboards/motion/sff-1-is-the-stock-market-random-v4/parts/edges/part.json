@@ -40,8 +40,12 @@
    "kind": "number",
    "default": 0,
    "about": "1 the last thirteen of the 89 digits marked (the universe's age has thirteen), 2 the rest lit in pulses"
-  }
+  },
+  "mon": {"kind":"progress","default":0,"about":"Monday's price drawn, 9:30 to 4:00"},
+  "monA": {"kind":"progress","default":0,"about":"Monday's chart is there (the balls step back)"},
+  "monF": {"kind":"progress","default":0,"about":"−22.6% at the close, large"},
+  "run": {"kind":"number","default":0,"about":"a light running left along the sigma ruler with its count (σ)"}
  },
  "code": {"file":"parts/edges/edges.js"},
- "made": {"by":"hand","at":1796146669100}
+ "made": {"by":"hand","at":1796147644695}
 }

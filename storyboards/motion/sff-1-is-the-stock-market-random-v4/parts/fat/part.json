@@ -11,8 +11,8 @@
   "grow": {"kind":"progress","default":1,"about":"the bars rise from the middle outwards"},
   "curve": {"kind":"progress","default":1,"about":"the bell is drawn over the bars"},
   "extra": {"kind":"progress","default":0,"about":"how many more days round zero than the bell allows"},
-  "check": {"kind":"number","default":0,"about":"the arithmetic checked: μ, σ, √ (0–3)"}
+  "check": {"kind":"number","default":0,"about":"the arithmetic checked: μ, σ (0–2)"}
  },
  "code": {"file":"parts/fat/fat.js"},
- "made": {"by":"hand","at":1796146065730}
+ "made": {"by":"hand","at":1796147602689}
 }

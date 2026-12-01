@@ -3381,8 +3381,56 @@
           "at": 1796146501931,
           "reply": "Explained with pictures now, and the narration says why. Four blue up-days in a row climb a straight line to 4%; then one turns red, the pair cancels and the path ends at 2%. A hundred and twenty random paths (ups blue, downs red) fan out far slower than the straight line: ±2% at four days, ±4% at sixteen, against 16% if they never cancelled. Then the same days as squares: 4 days are 2 on a side, 16 are 4, 252 about 16. 252 × is struck out, about 16 × stays, and it turns over into ÷ 16. Every tile is blue for up, red for down, and the 252 now fill in about a second and a half."
         }
+      },
+      {
+        "id": "mx4zmy2gqbay",
+        "n": 46,
+        "start": 428.333,
+        "end": 428.375,
+        "text": "fix\n[Area: x 78–83%, y 56–63% of the frame; frame 10280 at 24 fps; covers edges \"edges\"; take the-edges@desk]",
+        "at": 1796147149048,
+        "done": {
+          "at": 1796147676588,
+          "reply": "Fixed: the three dots were running off the strip's top edge. They lie in a row on it now, named OUR TEN YEARS, with a tick at the very end of the 7,000 years."
+        }
+      },
+      {
+        "id": "mx4znfi5vxaq",
+        "n": 47,
+        "start": 434.708,
+        "end": 434.75,
+        "text": "where it points?\n[Area: x 67–77%, y 42–60% of the frame; frame 10433 at 24 fps; covers edges \"edges\"; take the-edges@desk]",
+        "at": 1796147171645,
+        "done": {
+          "at": 1796147676588,
+          "reply": "The arrow to the 3 is gone. The row now reads \"the third · FRI 16 OCT 1987\", and the one arrow goes from it to that day's own ball at the left."
+        }
+      },
+      {
+        "id": "mx4zpevercdd",
+        "n": 48,
+        "start": 503.667,
+        "end": 503.708,
+        "text": "3rd mark not needed cause camera dont show it anyway\n[Area: x 1–7%, y 13–26% of the frame; frame 12088 at 24 fps; covers fat \"fat\"; take why-it-broke@desk]",
+        "at": 1796147264138,
+        "done": {
+          "at": 1796147676588,
+          "reply": "The third mark is out; μ and σ are ticked, both before the picture leaves."
+        }
+      },
+      {
+        "id": "mx4zu64pnwkv",
+        "n": 49,
+        "start": 439.125,
+        "end": 439.167,
+        "text": "we naratte that prices slid through opening bell ... but visually we show just line with sigma\n[Area: x 9–96%, y 0–93% of the frame; frame 10539 at 24 fps; covers desk \"desk\"; take the-edges@desk]",
+        "at": 1796147486089,
+        "done": {
+          "at": 1796147676588,
+          "reply": "Monday is now drawn as it is told: from 9:30 the price falls with a running figure, steadies late in the morning, gives way after noon and reaches −22.6% at 4:00. The sigma ruler comes only on \"On our sigma ruler\": a light stops at 5σ on \"that isn't five sigma\", then runs to 24.6σ with the camera. The path is my half-hour sketch of the day, not tick data."
+        }
       }
     ],
-    "lastNote": 45
+    "lastNote": 49
   }
 }
