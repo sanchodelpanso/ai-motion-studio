@@ -10,8 +10,10 @@
   "right": {"kind":"progress","default":0,"about":"the right sheet"},
   "q": {"kind":"progress","default":0,"about":"the question mark"},
   "ext": {"kind":"progress","default":0,"about":"EXTREME CRASHES"},
-  "edge": {"kind":"progress","default":0,"about":"the dark sheet at the right edge"}
+  "edge": {"kind":"progress","default":0,"about":"the dark sheet at the right edge"},
+  "coin": {"kind":"progress","default":0,"about":"the nickel coin on the ordinary bell"},
+  "toss": {"kind":"progress","default":0,"about":"the coin is tossed"}
  },
  "code": {"file":"parts/limits/limits.js"},
- "made": {"by":"hand","at":1796123483393}
+ "made": {"by":"hand","at":1796146206215}
 }

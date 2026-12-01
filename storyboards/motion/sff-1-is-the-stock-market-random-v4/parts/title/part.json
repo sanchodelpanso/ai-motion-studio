@@ -12,8 +12,10 @@
   "ribbon": {"kind":"progress","default":0,"about":"the ribbon sweeps on"},
   "title": {"kind":"progress","default":0,"about":"the three lines"},
   "sub": {"kind":"progress","default":0,"about":"the series' name"},
-  "sphere": {"kind":"progress","default":0,"about":"the sphere rolls in"}
+  "sphere": {"kind":"progress","default":0,"about":"the sphere rolls in"},
+  "coin": {"kind":"progress","default":0,"about":"the nickel coin"},
+  "toss": {"kind":"progress","default":0,"about":"the coin is tossed"}
  },
  "code": {"file":"parts/title/title.js"},
- "made": {"by":"hand","at":1796131328443}
+ "made": {"by":"hand","at":1796145945605}
 }

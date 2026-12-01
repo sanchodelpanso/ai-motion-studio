@@ -14,7 +14,7 @@ export function build() {
   X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
 
   // SC 01's end: the title leaves as the two slips land
-  for (const [ch, v] of [['in', 1], ['ribbon', 1], ['title', 1], ['sub', 1], ['sphere', 1]]) k('title', ch, 0, v);
+  for (const [ch, v] of [['in', 1], ['ribbon', 1], ['title', 1], ['sub', 1], ['sphere', 1], ['coin', 1], ['toss', 1]]) k('title', ch, 0, v);
   go('title', 'at.y', .1, .9, 450, -640, 'ein'); go('title', 'in', .9, 1.0, 1, 0);
   k('light', 'k', 0, 1);
   // 2a · two charts, drawn together
@@ -38,13 +38,14 @@ export function build() {
   go('verdict', 'line', took + .2, looked - .1, 0, 1, 'linear');
   go('verdict', 'trend', looked, looked + .7, 0, 1, 'eout'); go('verdict', 'loop', spotted - .1, spotted + .6, 0, 1); go('verdict', 'word', brk - .1, brk + .5, 0, 1);
   go('verdict', 'buy', buy - .1, buy + .3, 0, 1, 'eout'); go('verdict', 'coin', spot + .15, spot + .6, 0, 1, 'eout');
+  go('verdict', 'strike', T('honestly') - .1, T('raises') + .2, 0, 1, 'linear');
   X.beat(took - .6, ['verdict'], 'Malkiel\'s coin chart: the chartist saw a breakout and wanted to buy; it was a coin');
   // 2d · the coin, and the ruler the test will use
   const iff = T('if', 0, 'p0205'), toss = T('toss'), news = T('news'), coin2 = T('coin', 0, 'p0206'), often = T('often'), test = T('test');
   k('ruler', 'in', 0, 1);
   go('verdict', 'at.x', iff - .5, iff + .7, 800, -1700, 'eio'); go('verdict', 'in', iff + .6, iff + .8, 1, 0); go('pair', 'in', took + .3, took + .5, 1, 0);
  
-  go('ruler', 'coin', iff + .3, iff + 1.1, 0, 1, 'linear'); const just = T('just', 0, 'p0205'); go('ruler', 'label', just - .2, just + .3, 0, 1);
+  go('ruler', 'coin', iff + .3, iff + 1.1, 0, 1, 'linear'); const just = T('just', 0, 'p0205'); go('ruler', 'label', just - .2, just + .3, 0, 1); const rnd = T('randomness'); go('ruler', 'walk', rnd - .1, T('market', 0, 'p0205') + .3, 0, 1, 'linear'); go('ruler', 'walkOut', T('daily', 0, 'p0205') + .4, just - .4, 0, 1);
   go('ruler', 'toss', just - .35, just + 1.4, 0, 1, 'linear');
   go('ruler', 'ruler', just + 1.6, just + 2.8, 0, 1, 'linear');
   k('ruler', 'slips', 0, 0); k('ruler', 'slips', coin2 - .1, 0); k('ruler', 'slips', often - .2, 4, 'linear');

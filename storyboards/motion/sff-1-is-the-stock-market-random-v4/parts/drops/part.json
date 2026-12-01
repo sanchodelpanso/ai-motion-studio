@@ -13,8 +13,10 @@
    "kind": "progress",
    "default": 0,
    "about": "Black Monday's own spike at the line's start, running off the foot of the page"
-  }
+  },
+  "bellv": {"kind":"progress","default":0,"about":"one to six sigma ruled under the line, one after another"},
+  "l7": {"kind":"progress","default":0,"about":"the line of a 7% fall"}
  },
  "code": {"file":"parts/drops/drops.js"},
- "made": {"by":"hand","at":1796133825117}
+ "made": {"by":"hand","at":1796146444631}
 }

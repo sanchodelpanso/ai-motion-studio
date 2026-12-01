@@ -1,0 +1,166 @@
+// The Rule of 16 (the creator's beginner's version, 2026-12-01: no Greek letters, ups blue and downs red). The fact sheet
+// with 15.8% a year, and an arrow, ÷ ?, to an empty card ONE DAY. Why sixteen: four up-days in a row climb a straight line
+// to 4%; one turns down and the path ends at 2%; hundreds of random paths fan out far slower than the straight line
+// (±2% at four days, ±4% at sixteen). The same days as squares: 4 days are 2 on a side, 16 are 4, about 252 about 16.
+// Then THE RULE OF 16 and 15.8% ÷ 16 ≈ ±1% a day; three cards with their whole sums over three bars on one line; a
+// headline of 1.2% beside a normal day; and the square of days again, flipping at random, beside the coin.
+const _R16 = [['Bond fund', '8%', '±0.5%', .5], ['Global stocks', '16%', '±1%', 1], ['Tech · crypto', '64%', '±4%', 4]];
+const _R16_ROWS = [['Volatility (annualized)', '15.8%'], ['Average return', '9.4%'], ['Compound return', '8.2%'], ['Beta to the market', '0.92'], ['Sharpe ratio', '0.54']];
+const _R16_G = { x: 560, y: 262, c: 26 };
+const _R16_UP = '#3A66C2', _R16_DN = '#B4394A';
+// the chart of random paths: day 0…16 along the foot, percent from the start up the side; N paths of ±1% a day
+const _R16_C = { x0: 250, y0: 500, dx: 72, u: 21 };
+const _R16_W = (() => { const out = []; for (let w = 0; w < 120; w++) { const p = [0]; for (let d = 0; d < 16; d++) p.push(p[d] + (hash(w * 41 + d, 77) < .5 ? 1 : -1)); out.push(p); } return out; })();
+// an arrow that goes both ways: up or down
+function _r16UpDown(c, x, y, h, col, k) {
+  if (k <= 0) return; c.save(); c.globalAlpha *= clamp(k); c.strokeStyle = col; c.lineWidth = Math.max(4, h * .085); c.lineCap = 'round'; c.lineJoin = 'round'; const l = h / 2 * k, w = h * .19;
+  c.beginPath(); c.moveTo(x, y - l); c.lineTo(x, y + l); c.moveTo(x - w, y - l + w); c.lineTo(x, y - l); c.lineTo(x + w, y - l + w); c.moveTo(x - w, y + l - w); c.lineTo(x, y + l); c.lineTo(x + w, y + l - w); c.stroke(); c.restore();
+}
+// the days as tiles: n of them laid, each marked up or down at random; foot, side 0…1 pick out the bottom row and the
+// left column; pulse 0…1: each flips again at random, one after another in no order
+function _r16Days(c, n, o = {}) {
+  const { a = 1, foot = 0, side = 0, pulse = 0 } = o, G = _R16_G; if (a <= 0 || n <= 0) return c;
+  const list = [], marks = [], dim = Math.max(foot, side);
+  for (let i = 0; i < Math.ceil(n); i++) {
+    const col = i % 16, row = Math.floor(i / 16), f = clamp(n - i), u = clamp((pulse - hash(i, 5) * .62) / .38), sw = Math.sin(Math.PI * u), up0 = hash(i, 150) < .5, up1 = hash(i, 279) < .5, up = u > .5 ? up1 : up0;
+    const on = Math.max(row === 0 ? foot : 0, col === 0 ? side : 0), base = up ? _R16_UP : _R16_DN, cc = mixc(mixc(base, '#D9CFBE', dim * .6 * (1 - on)), up ? '#7EA0E8' : '#D9707C', sw * .5);
+    const x = G.x + (col + .5) * G.c, y = G.y + (15 - row + .5) * G.c;
+    list.push({ x, y, s: (G.c - 3) * (1 + .1 * sw), col: cc, lift: (1 - Math.pow(f, 2)) * 16 + 10 * sw, turn: u > 0 && u < 1 ? Math.PI * u : 0 });
+    if (f >= 1 && (u <= 0 || u >= 1)) marks.push([x, y, up, dim * .5 * (1 - on)]);
+  }
+  tiles3(c, list, { a }); const c2 = pdAbove(c);
+  c2.save(); c2.globalAlpha *= a; c2.fillStyle = '#F4EEDF';
+  for (const [x, y, up, fd] of marks) { c2.globalAlpha = a * c.globalAlpha * (1 - fd) * .92; const d = up ? -1 : 1; c2.beginPath(); c2.moveTo(x, y + 5.4 * d); c2.lineTo(x - 5.4, y - 3.6 * d); c2.lineTo(x + 5.4, y - 3.6 * d); c2.closePath(); c2.fill(); }
+  c2.restore(); return c2;
+}
+function draw(c, p, ch, x) {
+  const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
+  const e = (v) => 1 - Math.pow(1 - clamp(v), 3), sl = ch.a || 0, lp = clamp(ch.loop || 0), q = clamp(ch.q || 0), o1 = clamp(ch.out1 || 0), ax = clamp(ch.ax || 0), one = clamp(ch.one || 0), same = clamp(ch.same || 0), cancel = clamp(ch.cancel || 0), fan = ch.fan || 0, b4 = clamp(ch.b4 || 0), b16 = clamp(ch.b16 || 0), root3 = clamp(ch.curve || 0), cOut = clamp(ch.chartOut || 0), s4 = clamp(ch.s4 || 0), s16 = clamp(ch.s16 || 0), x252 = clamp(ch.x252 || 0), xs = clamp(ch.xs || 0), sq = clamp(ch.sq || 0), side = ch.side || 0, rt = ch.root || 0, rule = clamp(ch.rule || 0), ex = clamp(ch.ex || 0), cols = ch.cols || 0, div = ch.div || 0, res = ch.res || 0, t8 = clamp(ch.eight || 0), co = clamp(ch.colsOut || 0), nw = clamp(ch.news || 0), pl = clamp(ch.pill || 0), no = clamp(ch.newsOut || 0), bk = clamp(ch.back || 0), pu = clamp(ch.pulse || 0), cn = clamp(ch.coin || 0);
+  c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
+  // ---- one year, one day ----
+  if (sl > 0 && o1 < 1) {
+    const up = -960 * e(o1), k1 = clamp(sl), k2 = clamp(sl - 1);
+    if (k1 > 0) {
+      sheet(c, 470, 452 + up + 70 * (1 - e(k1)), 760, 640, { rot: -.012, col: DESK.sheet, lift: 15, a: k1 }, (g) => {
+        const L = -316, R = 316; caps2(g, 'Fact sheet', L, -256, { size: 30, w: 400, track: .5 });
+        g.save(); g.font = SANS(58, 700); g.fillStyle = DESK.ink; g.textBaseline = 'middle'; try { g.letterSpacing = '.5px'; } catch (er) {} g.fillText('GLOBAL EQUITY FUND', L - 2, -200); g.restore(); g.fillStyle = DESK.ink; g.fillRect(L, -160, R - L, 4);
+        { const sc = clamp(ch.scan || 0); if (sc > 0 && sc < 1) { const yy = -104 + 88 * 4 * sc; g.save(); g.globalAlpha = .55 * Math.min(1, Math.sin(Math.PI * sc) * 2.4); const gr = g.createLinearGradient(0, yy - 52, 0, yy + 52); gr.addColorStop(0, 'rgba(60,104,200,0)'); gr.addColorStop(.5, 'rgba(60,104,200,.42)'); gr.addColorStop(1, 'rgba(60,104,200,0)'); g.fillStyle = gr; g.fillRect(-380, yy - 52, 760, 104); g.restore(); } }
+        _R16_ROWS.forEach((r, i) => { const y = -104 + i * 88; if (i) { g.fillStyle = 'rgba(60,52,40,.3)'; g.fillRect(L, y - 44, R - L, 1); } caps2(g, r[0], L, y, { size: 30, w: i ? 400 : 600, track: .3 }); g.save(); g.font = SANS(i ? 36 : 56, i ? 500 : 700); g.fillStyle = DESK.ink; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(r[1], R, y); g.restore(); });
+      });
+      c.save(); c.translate(0, up); markerLoop(c, 700, 344, 112, 56, lp, { col: DESK.cobalt, lw: 7.5, turns: 1.18, seed: 2 }); c.restore();
+    }
+    if (k2 > 0) sheet(c, 1246, 452 + up + 60 * (1 - e(k2)), 460, 360, { rot: .02, col: '#F7F0DF', lift: 13, a: k2 }, (g) => { caps2(g, 'One day', 0, -118, { size: 38, align: 'center', w: 600, track: 1 }); g.save(); g.strokeStyle = 'rgba(60,52,40,.4)'; g.lineWidth = 3; g.setLineDash([12, 10]); g.strokeRect(-166, -70, 332, 190); g.restore(); hand(g, '?', 0, 76, { size: 170, col: DESK.cobalt, align: 'center', a: clamp(k2 * 2 - 1) }); });
+    if (q > 0) { c.save(); c.translate(0, up); handArrow(c, 836, 352, 1010, 424, q, { col: DESK.cobalt, lw: 7, bend: -.22, head: 24 }); { const k = clamp(q * 2 - .5); if (k > 0) { c.save(); c.globalAlpha *= clamp(k * 3); marker(c, [[866, 246], [926, 242]], { col: DESK.cobalt, lw: 9, k }); c.fillStyle = DESK.cobalt; for (const [dx, dy] of [[897, 218], [895, 270]]) { c.beginPath(); c.arc(dx, dy, 7.5, 0, Math.PI * 2); c.fill(); } c.restore(); } } hand(c, '?', 946, 282, { size: 108, col: DESK.cobalt, a: clamp(q * 2.4 - 1.2) }); { const wl = clamp(ch.wall || 0); if (wl > 0) markerLoop(c, 918, 252, 108, 66, wl, { col: DESK.cobalt, lw: 6, turns: 1.15, seed: 6 }); } c.restore(); }
+  }
+  // ---- why sixteen: ups and downs partly cancel ----
+  if (ax > 0 && cOut < 1) {
+    const C = _R16_C, X = (d) => C.x0 + d * C.dx, Y = (v) => C.y0 - v * C.u, mk = 1 - clamp(fan * 1.6);
+    c.save(); c.translate(-1750 * (cOut < .5 ? 4 * cOut * cOut * cOut : 1 - Math.pow(-2 * cOut + 2, 3) / 2), 0);
+    c.strokeStyle = 'rgba(96,80,54,.34)'; c.lineWidth = 1.2; c.globalAlpha *= ax; c.beginPath(); for (let d = 0; d <= 16; d += 4) { c.moveTo(X(d), Y(16)); c.lineTo(X(d), Y(-8.5)); } for (let v = -8; v <= 16; v += 4) { c.moveTo(X(0), Y(v)); c.lineTo(X(16.4), Y(v)); } c.stroke(); c.globalAlpha /= ax;
+    c.save(); c.strokeStyle = '#2B2824'; c.lineWidth = 3; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(0) + (X(16.6) - X(0)) * e(ax), Y(0)); c.stroke(); c.globalAlpha *= ax; c.font = SANS(30, 500); c.fillStyle = DESK.ink; c.textBaseline = 'middle'; c.textAlign = 'right'; for (const v of [-8, -4, 0, 4, 8, 12, 16]) c.fillText((v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%', X(0) - 18, Y(v)); c.textAlign = 'center'; for (const d of [4, 8, 12, 16]) c.fillText(String(d), X(d), Y(-8.5) + 28); c.restore();
+    caps2(c, 'days', X(16) + 62, Y(-8.5) + 28, { size: 28, w: 500, align: 'center', a: ax });
+    // the straight line: every move the same way
+    if (same > 0) { const far = 4 + 12 * clamp((b16 - .1) * 2); c.save(); c.strokeStyle = '#6A5D47'; c.lineWidth = 4; c.setLineDash([14, 11]); c.beginPath(); c.moveTo(X(0), Y(0)); const t = fan > 0 ? far : 4 * same; c.lineTo(X(t), Y(t)); c.stroke(); c.restore(); if (far > 15.5) caps2(c, '16% if they never cancelled', X(16) - 26, Y(16) - 4, { size: 30, w: 600, align: 'right', upper: false, col: '#5E513D', track: .3 }); }
+    // the paths: blue where they go up, red where they go down
+    if (fan > 0) {
+      const dMax = Math.min(16, fan); c.save(); c.lineWidth = 2.2; c.lineCap = 'round';
+      for (const [dir, col] of [[1, _R16_UP], [-1, _R16_DN]]) { c.strokeStyle = col; c.globalAlpha = ax * .2; c.beginPath(); for (let w = 0; w < _R16_W.length; w++) { const pth = _R16_W[w], off = (hash(w, 9) - .5) * 9; for (let d = 0; d < dMax; d++) { const f = Math.min(1, dMax - d), dv = pth[d + 1] - pth[d]; if (dv !== dir) continue; c.moveTo(X(d), Y(pth[d]) + off); c.lineTo(X(d + f), Y(pth[d] + dv * f) + off); } } c.stroke(); }
+      c.restore();
+    }
+    // the growing swing, on the square root of the days
+    if (root3 > 0) for (const sg of [1, -1]) { const pts = []; for (let i = 0; i <= 64; i++) { const d = i / 4; pts.push([X(d), Y(sg * Math.sqrt(d))]); } inkLine(c, pts, { col: DESK.cobalt, lw: 8, k: root3 }); }
+    for (const [k, d, v] of [[b4, 4, 2], [b16, 16, 4]]) if (k > 0) {
+      const kk = e(k); c.save(); c.globalAlpha *= clamp(k * 3); c.strokeStyle = DESK.cobalt; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(X(d), Y(v * kk)); c.lineTo(X(d), Y(-v * kk)); for (const sg of [1, -1]) { c.moveTo(X(d) - 16, Y(sg * v * kk)); c.lineTo(X(d) + 16, Y(sg * v * kk)); } c.stroke(); c.restore();
+      hand(c, '±' + v + '%', X(d) + 30, Y(v) - 12, { size: 84, col: DESK.cobalt, a: clamp(k * 2 - 1) });
+    }
+    // a day: 1% up (blue) or down (red); four the same way; then the third turns
+    const moves = [1, 1, 1, 1], flipAt = 1; let v = 0; const col = (d) => d > 0 ? _R16_UP : _R16_DN;
+    if (one > 0 && mk > 0) {
+      const n = same > 0 ? 4 * clamp(same * 1.02) : 0;
+      c.save(); c.globalAlpha *= mk;
+      const step = (x0, v0, dir, f, al) => { if (f <= 0) return; const x1 = X(x0 + f), y0 = Y(v0), y1 = Y(v0 + dir * f); c.save(); c.globalAlpha *= al; c.strokeStyle = col(dir); c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(X(x0), y0); c.lineTo(x1, y1); c.stroke(); c.fillStyle = col(dir); c.beginPath(); c.arc(x1, y1, 13, 0, Math.PI * 2); c.fill(); c.restore(); };
+      if (n <= 0) { for (const dir of [1, -1]) step(0, 0, dir, e(clamp(one * 2 - (dir > 0 ? 0 : .8))), 1); if (one > .4) { c.save(); c.globalAlpha *= clamp(one * 2 - 1); c.font = SANS(46, 700); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = _R16_UP; c.fillText('+1%', X(1) + 28, Y(1) - 10); c.fillStyle = _R16_DN; c.fillText('−1%', X(1) + 28, Y(-1) + 10); c.restore(); } }
+      for (let d = 0; d < 4 && n > 0; d++) { const turn = d === flipAt ? e(cancel * 1.4) : 0, dir = d === flipAt ? 1 - 2 * turn : 1; const f = clamp(n - d); if (f <= 0) break; c.save(); const x1 = X(d + f), y0 = Y(v), y1 = Y(v + dir * f), cc = d === flipAt ? mixc(_R16_UP, _R16_DN, turn) : _R16_UP; c.strokeStyle = cc; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(X(d), y0); c.lineTo(x1, y1); c.stroke(); c.fillStyle = cc; c.beginPath(); c.arc(x1, y1, 13, 0, Math.PI * 2); c.fill(); c.restore(); v += dir * f; }
+      if (n >= 3.9) { c.save(); c.font = SANS(54, 700); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = DESK.ink; c.globalAlpha *= 1 - clamp(cancel * 3); c.fillText('4%', X(4) + 30, Y(4)); c.globalAlpha = mk * clamp(cancel * 3 - 2); c.fillStyle = DESK.cobalt; c.fillText('2%', X(4) + 30, Y(2)); c.restore(); }
+      // the pair that cancels
+      if (cancel > .6) { const k = e((cancel - .6) / .4); c.save(); c.globalAlpha *= k; c.strokeStyle = '#2B2824'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(X(0) + 8, Y(-.75)); c.lineTo(X(0) + 8, Y(-1.15)); c.lineTo(X(0) + 8 + (X(2) - X(0) - 16) * k, Y(-1.15)); if (k > .95) c.lineTo(X(2) - 8, Y(-.75)); c.stroke(); c.restore(); caps2(c, 'cancel', X(1), Y(-1.15) + 36, { size: 34, w: 600, align: 'center', a: k, track: .5 }); }
+      c.restore();
+    }
+    c.restore();
+  }
+  // ---- the days as squares: the typical swing is the side ----
+  const G = _R16_G, GW = 16 * G.c, foot = clamp(side), left = clamp(side - 1), back = bk > 0 ? 0 : 1, gk = Math.max((1 - clamp(cols * 3)) * clamp(sq * 40), bk * clamp(sq * 40)), small = (1 - clamp(rule * 2)) * back;
+  const brk = (x0, x1, y, txt, k, col = '#2B2824', sz = 44) => { if (k <= 0) return; c.save(); c.globalAlpha *= clamp(k * 3); c.strokeStyle = col; c.lineWidth = 3.4; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x0, y - 10); c.lineTo(x0, y); c.lineTo(x0 + (x1 - x0) * e(k), y); if (k > .97) c.lineTo(x1, y - 10); c.stroke(); c.font = SANS(sz, 700); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha *= clamp(k * 2 - 1); c.fillText(txt, (x0 + x1) / 2, y + sz * .82); c.restore(); };
+  // four days, two on a side; sixteen days, four: at the same scale, on the same line
+  const B = G.y + GW, lots = [];
+  if (small > 0) for (const [k, n, gx] of [[s4, 2, 150], [s16, 4, 330]]) if (k > 0) {
+    for (let i = 0; i < n * n; i++) { const f = clamp(k * 2.2 * n * n / (n * n + 2) * 1.6 - i / (n * n)), col = i % n, row = Math.floor(i / n), up = hash(i + n * 31, 12) < .5; if (f <= 0) continue; lots.push({ x: gx + (col + .5) * G.c, y: B - (row + .5) * G.c, s: (G.c - 3) * Math.min(1, f * 2), col: up ? _R16_UP : _R16_DN, lift: (1 - f) * 16 }); }
+  }
+  if (lots.length) { tiles3(c, lots, { a: small }); c.save(); c.globalAlpha *= small; caps2(c, '4 days', 150 + G.c, B - 2 * G.c - 34, { size: 32, w: 600, align: 'center', a: clamp(s4 * 2) }); caps2(c, '16 days', 330 + 2 * G.c, B - 4 * G.c - 34, { size: 32, w: 600, align: 'center', a: clamp(s16 * 2) }); brk(150, 150 + 2 * G.c, B + 18, '2', clamp(s4 * 2 - 1)); brk(330, 330 + 4 * G.c, B + 18, '4', clamp(s16 * 2 - 1)); c.restore(); }
+  if (gk > 0) {
+    const n = 252 * clamp(sq), calm = 1 - clamp(ex * 2);
+    _r16Days(c, Math.max(.001, Math.min(252, n)), { a: gk, foot: 0, side: 0, pulse: pu });
+    const g1 = gk * back;
+    caps2(c, '252 days', G.x + GW / 2, G.y - 34, { size: 36, w: 600, align: 'center', a: g1 * clamp(sq * 2 - 1) * (1 - clamp(rule * 2)), track: .6 }); caps2(c, '252 trading days', G.x + GW + 36, G.y + 20, { size: 32, w: 600, a: g1 * clamp(rule * 2 - 1), track: .6 });
+    c.save(); c.globalAlpha *= g1; brk(G.x, G.x + GW, B + 18, '≈ 16', foot, '#2B2824', 52); c.restore();
+    if (left > 0) { c.save(); c.globalAlpha *= g1 * clamp(left * 3); c.strokeStyle = '#2B2824'; c.lineWidth = 3.4; c.lineCap = 'round'; c.lineJoin = 'round'; const xx = G.x - 18; c.beginPath(); c.moveTo(xx + 10, B); c.lineTo(xx, B); c.lineTo(xx, B - GW * e(left)); if (left > .97) c.lineTo(xx + 10, G.y); c.stroke(); c.font = SANS(52, 700); c.fillStyle = '#2B2824'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.globalAlpha *= clamp(left * 2 - 1); c.fillText('≈ 16', G.x - 34, G.y + GW / 2); c.restore(); }
+    // a year's swing: not 252 of a day's, about sixteen
+    if (x252 > 0) { c.save(); c.globalAlpha *= g1 * clamp(x252 * 3); c.font = SERIF(96, 500); c.fillStyle = '#6A5D47'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('252 ×', 1060, 396); c.restore(); if (xs > 0) marker(c, [[1046, 408], [1330, 384]], { col: DESK.crimson, lw: 9, k: clamp(xs * 2), a: g1, seed: 4 }); }
+    const r1 = clamp(rt), r2 = clamp(rt - 1);
+    if (r1 > 0) hand(c, '≈ 16 ×', 1050, 560, { size: 150, col: DESK.cobalt, k: r1, a: g1 });
+    if (r2 > 0) { c.save(); c.globalAlpha *= g1 * r2; c.font = SERIF(66, 500); c.fillStyle = '#2B2824'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('√252 ≈ 16', 1064, 648); c.restore(); }
+    // the fact sheet's own number through the rule: up or down
+    if (ex > 0) { c.save(); c.globalAlpha *= g1 * clamp(ex * 3); c.textBaseline = 'middle'; c.textAlign = 'left'; c.font = SANS(88, 700); const p1 = '15.8%  ÷  16  ≈  ', p2 = '±1%', p3 = 'a day', w1 = c.measureText(p1).width, w2 = c.measureText(p2).width, w3 = c.measureText(p3).width, gap = 92, x0 = 800 - (w1 + w2 + gap + w3) / 2, y = 832; c.fillStyle = DESK.ink; c.fillText(p1, x0, y + 10 * (1 - e(ex * 2))); c.fillStyle = DESK.cobalt; c.globalAlpha *= clamp(ex * 3 - 1.4); c.fillText(p2, x0 + w1, y); c.fillText(p3, x0 + w1 + w2 + gap, y); c.restore(); _r16UpDown(c, x0 + w1 + w2 + gap / 2 - 1, y - 2, 84, DESK.cobalt, g1 * e(clamp(ex * 3 - 2))); }
+  }
+  // ---- the rule ----
+  if (rule > 0) {
+    c.save(); c.globalAlpha *= rule; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = SERIF(84, 600); c.fillStyle = '#3A3329'; try { c.letterSpacing = '3px'; } catch (er) {} c.fillText('THE RULE OF 16', 800, 84 + 10 * (1 - e(rule))); try { c.letterSpacing = '0px'; } catch (er) {}
+    c.globalAlpha *= 1 - clamp(cols * 3) * (1 - clamp(co * 4 - 3)); c.font = 'italic ' + SERIF(52, 500); const ln = ch.ln === undefined ? 3 : ch.ln, parts = [['annual volatility', '#3A3329', clamp(ln)], ['  ÷  ', '#3A3329', clamp(ln - 1)], ['16', DESK.cobalt, clamp(ln - 1)], ['  ≈  a typical daily swing', '#3A3329', clamp(ln - 2)]], tw = parts.reduce((s, q2) => s + c.measureText(q2[0]).width, 0), ga = c.globalAlpha; let px = 800 - tw / 2; c.textAlign = 'left'; for (const [t, col, k] of parts) { c.globalAlpha = ga * k; c.fillStyle = col; c.fillText(t, px, 176 + 8 * (1 - e(k))); px += c.measureText(t).width; } c.globalAlpha = ga;
+    c.restore();
+  }
+  // ---- three investments, each whole sum on its card; three bars on one line ----
+  if (cols > 0 && co < 1) {
+    const eo = co < .5 ? 4 * co * co * co : 1 - Math.pow(-2 * co + 2, 3) / 2, dn = 0, BASE = 856, U = 50; c.save(); c.translate(-1750 * eo, 0);
+    c.save(); c.globalAlpha *= clamp(cols * 2); c.strokeStyle = '#2B2824'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(120, BASE + 1); c.lineTo(120 + 1360 * e(cols), BASE + 1); c.stroke(); c.restore();
+    _R16.forEach(([name, yr, day], i) => {
+      const k = clamp(cols - i), dv = clamp(div - i), r = clamp(res - i), cx = 300 + i * 500, cy = 358 + dn + 70 * (1 - e(k)); if (k <= 0) return;
+      sheet(c, cx, cy, 430, 404, { rot: [-.012, .008, -.006][i], col: '#F8F1E0', lift: 14, a: k }, (g) => {
+        caps2(g, name, -176, -158, { size: 32, w: 600, track: .8 }); g.fillStyle = DESK.ink; g.fillRect(-176, -132, 352, 3);
+        g.font = SANS(100, 700); g.fillStyle = DESK.ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(yr, -180, -70); const wy = g.measureText(yr).width; caps2(g, 'a year', -160 + wy, -50, { size: 25, w: 500, col: DESK.inkSoft });
+        if (dv > 0) { g.save(); g.globalAlpha *= dv; g.font = SANS(62, 500); g.fillStyle = DESK.cobalt; g.fillText('÷ 16', -178, 26 + 8 * (1 - e(dv))); g.restore(); }
+        if (r > 0) { g.save(); g.globalAlpha *= clamp(r * 2); g.font = SANS(92, 700); g.fillStyle = DESK.cobalt; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('= ' + day, -180, 112 + 8 * (1 - e(r))); g.restore(); caps2(g, 'a normal day', -176, 172, { size: 24, w: 500, col: DESK.cobalt, a: clamp(r * 2 - .8) }); }
+      });
+    });
+    const hs = _R16.map((r, i) => r[3] * U * e(clamp((res - i - .35) / .65)));
+    slabBars(c, 50, BASE, 500, hs, { col: '#2F5DB8', gap: 330, depth: 9 });
+    const c3 = pdAbove(c);
+    _R16.forEach((r, i) => { const k = clamp((res - i - .5) * 2); if (k <= 0) return; c3.save(); c3.globalAlpha *= k; c3.font = SANS(44, 700); c3.fillStyle = DESK.cobalt; c3.textAlign = 'center'; c3.textBaseline = 'middle'; c3.fillText(r[2], 300 + i * 500, BASE - hs[i] - 32); c3.restore(); });
+    // the last is eight of the first
+    if (t8 > 0) { c3.save(); c3.globalAlpha *= t8; c3.strokeStyle = 'rgba(244,238,223,.85)'; c3.lineWidth = 2.6; c3.beginPath(); for (let j = 1; j < 8; j++) { c3.moveTo(1218, BASE - j * .5 * U); c3.lineTo(1218 + 164 * e(t8), BASE - j * .5 * U); } c3.stroke(); c3.strokeStyle = '#6A5D47'; c3.lineWidth = 2; c3.setLineDash([9, 8]); c3.beginPath(); c3.moveTo(390, BASE - .5 * U); c3.lineTo(390 + 820 * e(t8), BASE - .5 * U); c3.stroke(); c3.setLineDash([]); c3.strokeStyle = DESK.cobalt; c3.lineWidth = 4; c3.lineCap = 'round'; c3.lineJoin = 'round'; c3.beginPath(); c3.moveTo(1200, BASE - 4 * U); c3.lineTo(1188, BASE - 4 * U); c3.lineTo(1188, BASE); c3.lineTo(1200, BASE); c3.stroke(); c3.restore(); hand(c3, '8 ×', 1168, BASE - 2 * U + 24, { size: 84, col: DESK.cobalt, align: 'right', a: t8 }); }
+    c.restore();
+  }
+  // ---- the news, read with the rule ----
+  if (nw > 0 && no < 1) {
+    const dn = 960 * e(no), ny = 448 + 640 * (1 - e(nw)) + dn;
+    sheet(c, 800, ny, 1080, 430, { rot: -.014, col: '#DDD5C2', lift: 12, a: nw, edge: 'rgba(120,108,86,.5)' }, (g) => {
+      g.fillStyle = 'rgba(40,36,30,.9)'; g.fillRect(-480, -168, 960, 4); g.fillRect(-480, -158, 960, 1.5);
+      g.font = '900 76px Georgia, "Times New Roman", serif'; g.fillStyle = '#1E1B17'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MARKET PLUNGES 1.2%', 0, -88);
+      g.fillStyle = 'rgba(40,36,30,.9)'; g.fillRect(-480, -20, 960, 1.5); g.save(); g.filter = 'blur(' + (.5 * _zoom(g)).toFixed(1) + 'px)'; stockTable(g, -492, -14, 984, 226, 11, { size: 21, cols: 2, pad: 12 }); g.restore();
+    });
+    if (pl > 0) {
+      const ky = 778 + dn, k = e(pl);
+      c.save(); c.font = '900 76px Georgia, "Times New Roman", serif'; const lx = 800 + c.measureText('MARKET PLUNGES 1.2%').width / 2 - c.measureText('1.2%').width / 2 + 8; c.restore();
+      markerLoop(c, lx, ny - 88, 108, 58, clamp(pl * 2.2), { col: DESK.cobalt, lw: 8, turns: 1.15, seed: 3 });
+      sheet(c, 800, ky + 60 * (1 - k), 1080, 150, { col: '#F8F1E0', lift: 14, a: clamp(pl * 2), r: 75 }, (g) => {
+        for (const [tx, lab, v, col, ka] of [[-232, 'Normal day', '~1.0%', DESK.cobalt, clamp(pl * 3 - 1)], [256, 'Today', '1.2%', DESK.ink, clamp(pl * 3 - 2)]]) { g.save(); g.globalAlpha *= ka; caps2(g, lab, tx - 24, 2, { size: 34, w: 500, align: 'right', track: .6 }); g.font = SANS(84, 700); g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(v, tx, 3); g.restore(); }
+        g.fillStyle = 'rgba(60,52,40,.4)'; g.fillRect(-1, -44, 2, 88);
+      });
+    }
+  }
+  // ---- what the rule stands on ----
+  if (cn > 0) { const ts = clamp(ch.toss || 0), u = clamp(ts / .86), b = clamp((ts - .86) / .14); coin3(c, 1250, 486, 150, { turn: (ch.flip || 0) + 1.5 * (u + u * u * (3 - 2 * u)) / 2, lift: (1 - e(cn)) * 260 + 4 * 330 * u * (1 - u) + 4 * 26 * b * (1 - b), a: clamp(cn * 2.5) }); }
+  c.restore();
+}
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

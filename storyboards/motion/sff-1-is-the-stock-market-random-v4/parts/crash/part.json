@@ -15,8 +15,11 @@
   "page": {"kind":"progress","default":1,"about":"the ink on the page under the sheet"},
   "after": {"kind":"progress","default":1,"about":"the days after the fall, on the page"},
   "w1k": {"kind":"progress","default":0,"about":"ONCE IN 1,000 YEARS −4.1% (the bell), marked on the fall"},
-  "wuni": {"kind":"progress","default":0,"about":"ONCE IN THE UNIVERSE'S LIFE −6.6% (the bell), marked on the fall"}
+  "wuni": {"kind":"progress","default":0,"about":"ONCE IN THE UNIVERSE'S LIFE −6.6% (the bell), marked on the fall"},
+  "close": {"kind":"progress","default":0,"about":"the closing bell: the fall's end ringed, 4:00 PM"},
+  "model": {"kind":"progress","default":0,"about":"a lit bell on its side round Friday's close"},
+  "yrs": {"kind":"number","default":0,"about":"years running by: 1 a thousand, 2 thirteen billion; DAYS LIKE THIS: 0"}
  },
  "code": {"file":"parts/crash/crash.js"},
- "made": {"by":"hand","at":1796131357108}
+ "made": {"by":"hand","at":1796146063664}
 }

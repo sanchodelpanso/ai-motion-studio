@@ -10,8 +10,9 @@
   "loop": {"kind":"progress","default":0,"about":"the marker loop"},
   "word": {"kind":"progress","default":0,"about":"BREAKOUT and its arrow"},
   "buy": {"kind":"progress","default":0,"about":"CHARTIST'S VERDICT · BUY"},
-  "coin": {"kind":"progress","default":0,"about":"IT WAS A COIN"}
+  "coin": {"kind":"progress","default":0,"about":"IT WAS A COIN"},
+  "strike": {"kind":"progress","default":0,"about":"BUY struck out"}
  },
  "code": {"file":"parts/verdict/verdict.js"},
- "made": {"by":"hand","at":1796124184648}
+ "made": {"by":"hand","at":1796146317130}
 }

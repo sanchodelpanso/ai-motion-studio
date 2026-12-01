@@ -13,6 +13,7 @@ function draw(c, p, ch, x) {
     // the verdict
     caps2(g, 'Chartist\'s verdict', -330, -372, { size: 38, w: 600, track: 2.5, align: 'center', a: buy });
     if (buy > 0) { const s = 1 + .25 * Math.pow(1 - buy, 3); g.save(); g.translate(-330, -276); g.scale(s, s); g.globalAlpha *= buy; g.strokeStyle = DESK.ink; g.lineWidth = 4.5; g.strokeRect(-190, -64, 380, 128); g.lineWidth = 1.8; g.strokeRect(-178, -52, 356, 104); g.font = SERIF(100, 800); g.fillStyle = DESK.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; try { g.letterSpacing = '7px'; } catch (e) {} g.fillText('BUY', 4, 5); g.restore(); }
+    { const sk = clamp(ch.strike || 0); if (sk > 0) marker(g, [[-560, -252], [-100, -300]], { col: DESK.crimson, lw: 15, k: sk, seed: 5 }); }
     // the chartist's ruler line: the ceiling the chart kept touching, and the chart over it
     if (tr > 0) { g.save(); g.strokeStyle = '#1E3FA0'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(X(_VD.a - 3), Y(lvl) - 6); g.lineTo(X(_VD.a - 3) + (X(_VD.bo + 16) - X(_VD.a - 3)) * tr, Y(lvl) - 6); g.stroke(); g.restore(); }
     inkLine(g, walk.map((v, d) => [X(d), Y(v)]), { col: '#26231F', lw: 10, k: ln });

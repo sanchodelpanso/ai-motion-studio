@@ -301,7 +301,7 @@ function slabBars(c, x0, base, bw, hs, o = {}) {
     sh.position.set((b.x0 + b.x1) / 2, S.top + .1, (b.z0 + b.z1) / 2); sh.rotation.y = 0; sh.scale.set(w + pad * 2, 1, h + pad * 2); S.seq.push(sh);
   }
   const m = pdPool('bars', pdBarsMesh); pdBarsSet(m, bars, T);
-  m.material.transparent = al < 1; m.material.opacity = al; m.material.depthWrite = al > .5; m.position.y = S.top; m.renderOrder = 5000;
+  m.material.transparent = al < 1; m.material.opacity = al; m.material.depthWrite = al > .5; m.position.y = S.top; S.seq.push(m);   // (fading, it lies in its place among the prints: later ink stays over it)
   S.top += T + 3.2;
 }
 
@@ -581,6 +581,6 @@ function tiles3(c, list, o = {}) {
   let n = 0;
   for (const t of list.slice(0, 256)) { const at = pdAt(c, t.x, t.y), s = t.s * at.s; __pdM4.compose(__pdP.set(at.x, S.top + (t.lift || 0) * at.s, at.z), __pdQ.setFromAxisAngle(__pdV.set(1, 0, 0), t.turn || 0), __pdS.set(s, (t.h ?? 6) * at.s, s)); im.setMatrixAt(n, __pdM4); im.setColorAt(n, __pdC.set(t.col)); n++; }
   im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
-  im.material.transparent = al < 1; im.material.opacity = al; im.castShadow = al > .4;
+  im.material.transparent = al < 1; im.material.opacity = al; im.castShadow = al > .4; S.seq.push(im);
   S.top += 6.4;
 }

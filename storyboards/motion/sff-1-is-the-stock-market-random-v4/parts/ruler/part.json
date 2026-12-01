@@ -15,8 +15,14 @@
    "kind": "progress",
    "default": 0,
    "about": "the coin is tossed: up and back down under gravity (linear in time), two and a half turns, a small bounce"
-  }
+  },
+  "walk": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the coin's chart and the market's drawn over each other behind the coin"
+  },
+  "walkOut": {"kind":"progress","default":0,"about":"they leave"}
  },
  "code": {"file":"parts/ruler/ruler.js"},
- "made": {"by":"hand","at":1796141936240}
+ "made": {"by":"hand","at":1796145943760}
 }

@@ -16,7 +16,7 @@ export function build() {
   for (const [ch, v] of END16) k('rule16', ch, 0, v);
   k('edges', 'axis', 0, 0); go('edges', 'axis', .6, 1.5, 0, 1);
   go('rule16', 'at.x', .1, 1.1, 800, -1300, 'eio'); go('rule16', 'in', 1.1, 1.2, 1, 0); k('edges', 'in', 0, 1); go('edges', 'bars', .5, 1.5, 0, 1); go('edges', 'curve', .7, 1.6, 0, 1);
-  k('light', 'k', 0, 1);
+  k('light', 'k', 0, 1); k('edges', 'ck', 0, 0); go('edges', 'ck', .8, T('gorgeous') + 1.0, 0, 1, 'linear'); go('edges', 'n7', T('seven', 0, 'p0502') + .3, T('decade') + .6, 0, 1, 'linear');
   k('camera', 'view', 0, [800, 452, 1.02]); k('camera', 'view', 1.4, [800, 450, 1], 'eio');
   // 5a · look at the edges: the picture stretches tall, the tails rise into view
   const test = T('test'), edges = T('edges'), bold = T('boldest');
@@ -29,8 +29,12 @@ export function build() {
   const b3 = T('beyond', 0, 'p0502'), seven = T('seven', 0, 'p0502'), twenty = T('twenty', 0, 'p0502'), single = T('sixty-three'), eight = T('eight'), th7 = T('seven', 0, 'p0504'), three = T('three', 0, 'p0504'), fri = T('friday');
   go('edges', 'slip', seven - .9, seven - .1, 0, 1, 'linear');
   k('edges', 'rows', 0, 0);
-  for (const [t, v] of [[seven, 1], [twenty, 2], [single, 3], [eight, 4], [th7, 5], [three, 6]]) { k('edges', 'rows', t - .15, v - 1); k('edges', 'rows', t + .25, v, 'linear'); }
+  for (const [t, v] of [[seven, 1], [twenty, 2], [single, 3], [eight, 4], [th7, 5], [three, 6]]) { if (v !== 3 && v !== 5) k('edges', 'rows', t - .15, v - 1); k('edges', 'rows', t + .25, v, 'linear'); }
+  k('edges', 'rows', T('beyond', 0, 'p0503') - .1, 2); k('edges', 'rows', T('beyond', 0, 'p0503') + .4, 2.3, 'linear'); k('edges', 'rows', single - .16, 2.3); k('edges', 'rows', T('beyond', 0, 'p0504') - .1, 4); k('edges', 'rows', T('beyond', 0, 'p0504') + .4, 4.3, 'linear'); k('edges', 'rows', th7 - .16, 4.3);
   k('edges', 'dots', twenty + .4, 1); k('edges', 'dots', eight - .1, 1); k('edges', 'dots', eight + .5, 2, 'linear'); k('edges', 'dots', three - .1, 2); k('edges', 'dots', three + .5, 3, 'linear');
+  // the waits on a strip: 63 years, our ten; 7,000 years, writing, our ten
+  k('edges', 'dec', 0, 0); k('edges', 'dec', single + .2, 0); k('edges', 'dec', single + 1.2, .5, 'linear'); k('edges', 'dec', T('most') - .2, .5); k('edges', 'dec', T('single') + .4, 1, 'linear'); k('edges', 'dec', T('ten', 0, 'p0503') - .4, 1); k('edges', 'dec', eight + .5, 2, 'linear');
+  const thou7 = T('thousand'), wrt = T('recorded'); go('edges', 'stripOut', T('beyond', 0, 'p0504') - .3, T('beyond', 0, 'p0504') + .3, 0, 1); k('edges', 'stripOut', thou7 - .2, 1); k('edges', 'stripOut', thou7 - .15, 0); k('edges', 'wri', 0, 0); k('edges', 'wri', thou7 - .1, 0); k('edges', 'wri', thou7 + .8, 1, 'linear'); k('edges', 'wri', wrt - .5, 1); k('edges', 'wri', wrt + .6, 2, 'linear'); k('edges', 'wri', three - .2, 2); k('edges', 'wri', three + .6, 3, 'linear'); go('edges', 'stripOut', T('landed') - .2, T('landed') + .4, 0, 1); go('edges', 'last', T('third') - .2, fri + .6, 0, 1, 'linear');
   go('edges', 'fri', fri - .3, fri + 2.4, 0, 1, 'linear');
   X.beat(b3 - .4, ['edges'], 'beyond 3σ: 20 days where the bell expects 7; beyond 4σ: 8; beyond 5σ: 3, the last on Friday 16 October');
   // 5c · Monday: obsidian, and the ruler travelled left
@@ -44,11 +48,12 @@ export function build() {
   X.beat(next - .2, ['edges'], 'the next trading day: left along the ruler, past 5σ, 10σ, 15σ, 20σ');
   // 5d · the spike, and what the model says about it
   const our = T('our'), t24 = T('twenty-four'), s7 = T('seven-sigma'), t20 = T('twenty', 0, 'p0509'), uni = T('universe'), so = T('so', 0, 'p0510');
-  go('edges', 'spike', p226 - .4, p226 + .5, 0, 1, 'linear'); k('edges', 'lab', 0, 0); k('edges', 'lab', our - .2, 0); k('edges', 'lab', our + .5, .5, 'linear'); k('edges', 'lab', t24 - .1, .5); k('edges', 'lab', t24 + .5, 1, 'linear');
-  go('edges', 'w7', s7 - .2, s7 + .5, 0, 1); go('edges', 'w20', t20 - .2, t20 + .5, 0, 1); go('edges', 'wu', uni - .2, uni + .5, 0, 1);
-  go('edges', 'dim', so, so + .6, 0, 1);
+  go('edges', 'spike', p226 - .4, p226 + .5, 0, 1, 'linear'); k('edges', 'lab', 0, 0); k('edges', 'lab', our - .2, 0); k('edges', 'lab', our + .5, .38, 'linear'); k('edges', 'lab', t24 + .4, 1, 'linear');
+  const persp = T('perspective'); go('edges', 'w7', s7 - .2, s7 + .4, 0, 1); go('edges', 'd7', T('take', 0, 'p0509') - .2, T('billion') + .6, 0, 1, 'linear'); go('edges', 'w20', t20 - .2, t20 + .3, 0, 1); go('edges', 'd20', t20 + .4, T('number', 0, 'p0509') + .6, 0, 1, 'linear'); go('edges', 'wu', uni - .2, uni + .4, 0, 1); go('edges', 'du', T('five', 0, 'p0509') - .1, T('13') + .1, 0, 1, 'linear');
+  go('edges', 'dim', so, so + .6, 0, 1); k('edges', 'seg', 0, 0); k('edges', 'seg', T('underestimate') - .5, 0); k('edges', 'seg', T('underestimate') + .6, 1, 'linear'); k('edges', 'seg', T('mathematically') - .3, 1); k('edges', 'seg', T('impossible') + 1.0, 2, 'linear');
+  k('camera', 'view', persp - .4, [-2140, 660, 1]); k('camera', 'view', persp + .7, [-1990, 560, 1], 'eio');
   X.beat(p226 - .4, ['edges'], 'Monday 19 October 1987: −22.6%, 24.6σ; the model calls it impossible');
-  k('camera', 'view', so, [-2140, 660, 1]); k('camera', 'view', L, [-2170, 640, 1.045], 'linear'); k('desk', 'gx', so, 2940); k('desk', 'gx', L, 2970, 'linear');
+  k('camera', 'view', so - .2, [-1990, 560, 1]); k('camera', 'view', L, [-1982, 556, 1.02], 'linear'); k('desk', 'gx', so, 2940); k('desk', 'gx', L, 2970, 'linear');
   // the window light: where it lies and how wide, following the words
   X.lightFrom(800, 470, 980);
   X.light(.2, 800, 480, 960); X.light(edges + .3, 1330, 660, 640); X.light(seven - 1.0, 800, 400, 960); X.light(fri - .5, 780, 520, 700);

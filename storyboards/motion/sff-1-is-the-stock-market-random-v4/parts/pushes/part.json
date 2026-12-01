@@ -8,8 +8,13 @@
   "n": {"kind":"progress","default":0,"about":"the pushes arrive"},
   "bell": {"kind":"progress","default":0,"about":"the bell's outline"},
   "head": {"kind":"progress","default":0,"about":"INDEPENDENT PUSHES"},
-  "under": {"kind":"progress","default":0,"about":"the cobalt underline of INDEPENDENT"}
+  "under": {"kind":"progress","default":0,"about":"the cobalt underline of INDEPENDENT"},
+  "coins": {
+   "kind": "number",
+   "default": 0,
+   "about": "the last flip and this flip: 1 the two coins, 2 the link between them breaks and the second is tossed"
+  }
  },
  "code": {"file":"parts/pushes/pushes.js"},
- "made": {"by":"hand","at":1796141864940}
+ "made": {"by":"hand","at":1796145943170}
 }

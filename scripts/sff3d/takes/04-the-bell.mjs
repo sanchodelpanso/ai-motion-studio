@@ -14,7 +14,7 @@ export function build() {
   X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
 
   // SC 03's end: the bars with their average
-  for (const [ch, v] of [['in', 1], ['grid', 0], ['line', 1], ['ticks', 1], ['stack', 1], ['slab', 1], ['axis', 1], ['title', 1], ['avg', 1], ['tag', 1], ['tripled', 1]]) k('decade', ch, 0, v);
+  for (const [ch, v] of [['in', 1], ['grid', 0], ['line', 1], ['ticks', 1], ['stack', 1], ['slab', 1], ['axis', 1], ['title', 1], ['avg', 1], ['tag', 1], ['tripled', 1], ['grow', 1]]) k('decade', ch, 0, v); go('decade', 'grow', .1, .7, 1, 0);
   go('decade', 'tag', .1, .7, 1, 0); go('decade', 'tripled', .1, .7, 1, 0); go('decade', 'avg', .6, 1.3, 1, 0);
   k('light', 'k', 0, 1);
   // 4a · the coin through the same setup
@@ -33,19 +33,22 @@ export function build() {
   go('coinday', 'at.y', when - .8, when + .1, 450, -400, 'ein'); go('coinday', 'in', when + .1, when + .2, 1, 0); go('decade', 'in', when - .6, when + .1, 1, 0);
  
   k('pushes', 'in', 0, 0); go('pushes', 'in', when - .1, when + .4, 0, 1); go('pushes', 'n', when + .2, nudg + .8, 0, 1, 'linear');
-  go('pushes', 'bell', pile - .2, pile + 1.3, 0, 1, 'linear'); go('pushes', 'head', cond + 1.9, cond + 2.5, 0, 1); go('pushes', 'under', indep, indep + .7, 0, 1);
+  go('pushes', 'bell', pile - .2, pile + 1.3, 0, 1, 'linear'); go('pushes', 'head', cond - .4, cond + .3, 0, 1); k('pushes', 'coins', 0, 0); k('pushes', 'coins', T('flip', 0, 'p0404') - .8, 0); k('pushes', 'coins', T('flip', 0, 'p0404') + .1, 1, 'linear'); k('pushes', 'coins', T('idea') - .1, 1); k('pushes', 'coins', did + .2, 2, 'linear'); go('pushes', 'under', indep, indep + .7, 0, 1);
   X.beat(when - .3, ['pushes'], 'sums of many small pushes pile into a bell, if the pushes are independent');
   // 4c · the bell is two numbers
   const once = T('once', 0, 'p0408'), acc = T('accept'), bellw = T('bell', 0, 'p0405'), numbers = T('numbers'), center = T('center'), wide = T('wide');
   go('pushes', 'in', acc - .3, acc + .5, 1, 0); go('decade', 'in', acc + .1, acc + .9, 0, 1);
-  const descr = T('describing'); go('bell', 'curve', descr, numbers + .4, 0, 1, 'eio'); go('desk', 'grid', acc + .2, acc + 1.2, 0, .8); go('desk', 'grid', once - .6, once + .4, .8, 0); go('bell', 'mu', center - .2, center + .9, 0, 1, 'linear'); go('bell', 'wide', wide - .2, wide + .7, 0, 1, 'linear');
+  const descr = T('describing'); go('bell', 'curve', descr - .3, bellw + 1.3, 0, 1, 'eio'); k('bell', 'handles', 0, 0); k('bell', 'handles', numbers - .7, 0); k('bell', 'handles', numbers + .1, 1, 'linear'); k('bell', 'handles', numbers + .9, 2, 'linear'); k('bell', 'handles', wide + .3, 2); k('bell', 'handles', wide + .9, 3, 'linear'); go('desk', 'grid', acc + .2, acc + 1.2, 0, .8); go('desk', 'grid', once - .6, once + .4, .8, 0); go('bell', 'mu', center - .2, center + .9, 0, 1, 'linear'); go('bell', 'wide', wide - .2, wide + .7, 0, 1, 'linear');
   go('decade', 'title', acc + .3, acc + .9, 0, 1);
   X.beat(acc, ['bell', 'decade'], 'a bell is two numbers: its centre and its width');
   // sigma: gaps, squared, then the root
   const far = T('far'), sqw = T('squares'), root = T('root'), s092 = T('092'), typ = T('typical');
   go('bell', 'gaps', far - .4, far + 1.4, 0, 1, 'linear'); go('bell', 'sq', sqw - .1, sqw + 2.6, 0, 1, 'linear'); go('bell', 'root', root - .5, root + .7, 0, 1, 'linear');
-  go('bell', 'gone', s092 - 1.3, s092 - .6, 0, 1); go('bell', 'sig', s092 - .3, s092 + .9, 0, 1, 'linear');
-  k('camera', 'view', 0, [800, 448, 1.015]); k('camera', 'view', 1.0, [800, 450, 1], 'eio'); k('camera', 'view', run + 1.6, [800, 474, .99, 74, 3], 'eio'); k('camera', 'view', twenty - .5, [800, 472, 1.0, 76, 2], 'linear'); k('camera', 'view', twenty + .9, [800, 450, .985, 80, 0], 'eio'); k('camera', 'view', drop, [800, 452, .99, 80, 0], 'linear'); k('camera', 'view', same + .2, [800, 450, 1], 'eio'); k('camera', 'view', far - .6, [800, 450, 1]); k('camera', 'view', far + 1.2, [1090, 432, 1.18], 'eio'); k('camera', 'view', s092 - .8, [1090, 432, 1.18]); k('camera', 'view', s092 + .6, [800, 450, 1], 'eio');
+  go('bell', 'gone', E('percentages') + .5, E('percentages') + 1.2, 0, 1); go('bell', 'sig', s092 - .3, s092 + .9, 0, 1, 'linear');
+  k('camera', 'view', 0, [800, 448, 1.015]); k('camera', 'view', 1.0, [800, 450, 1], 'eio'); k('camera', 'view', run + 1.6, [800, 474, .99, 74, 3], 'eio'); k('camera', 'view', twenty - .5, [800, 472, 1.0, 76, 2], 'linear'); k('camera', 'view', twenty + .9, [800, 450, .985, 80, 0], 'eio'); k('camera', 'view', drop, [800, 452, .99, 80, 0], 'linear'); k('camera', 'view', same + .2, [800, 450, 1], 'eio'); k('camera', 'view', far - .6, [800, 450, 1]); k('camera', 'view', far + 1.2, [1090, 432, 1.18], 'eio'); k('camera', 'view', E('percentages') + .3, [1090, 432, 1.18]); k('camera', 'view', E('percentages') + 1.5, [800, 450, 1], 'eio');
+  go('bell', 'sw', T('spread', 0, 'p0406') - .2, T('spread', 0, 'p0406') + .6, 0, 1); go('bell', 'sname', T('sigma', 0, 'p0406') - .1, T('sigma', 0, 'p0406') + .5, 0, 1, 'linear'); go('bell', 'swOut', far - .9, far - .3, 0, 1);
+  go('bell', 'heavy', T('heavier') - .4, T('heavier') + .4, 0, 1, 'linear'); go('bell', 'val', T('percentages') - .5, T('percentages') + .2, 0, 1);
+  k('bell', 'typ', 0, 0); k('bell', 'typ', typ - .3, 0); k('bell', 'typ', T('little') + .9, 1, 'linear'); k('bell', 'typ', T('up', 0, 'p0407') - .1, 1); k('bell', 'typ', T('down', 0, 'p0407') + .7, 2, 'linear'); k('bell', 'typ', T('here\'s') + .1, 2); k('bell', 'typ', T('here\'s') + .6, 3, 'linear');
   X.beat(far - .5, ['bell'], 'sigma: the gaps from the centre, squared, averaged, and the root: 0.92%');
   // 4d · the odds
   const here = T('here\'s'), odds = T('odds'), one = T('one', 0, 'p0409'), b2 = T('beyond', 0, 'p0409'), beyond = T('beyond', 1, 'p0409'), past = T('past');
@@ -56,8 +59,9 @@ export function build() {
   go('bell', 'band2', b2 - .1, b2 + .7, 0, 1); go('bell', 't2', b2 + .3, b2 + 1.1, 0, 1, 'linear');
   go('bell', 't3', beyond + .3, beyond + 1.3, 0, 1, 'linear');
   X.beat(once - .4, ['bell'], 'sigma hands out exact odds: 2 days in 3 within one sigma, 1 day in 370 beyond three');
+  k('bell', 'odd', 0, 0); k('bell', 'odd', T('two', 0, 'p0409') - .2, 0); k('bell', 'odd', T('three', 0, 'p0409') + .4, 1, 'linear'); k('bell', 'odd', T('one', 1, 'p0409') - .1, 1); k('bell', 'odd', T('twenty', 0, 'p0409') + .9, 2, 'linear'); k('bell', 'odd', T('up', 0, 'p0409') - .1, 2); k('bell', 'odd', T('year', 0, 'p0409') + .6, 3, 'linear');
   // never still while the odds are handed out: a slow push in, then out to the whole curve
-  k('camera', 'view', once - .3, [800, 450, 1]); k('camera', 'view', beyond - .3, [800, 478, 1.07], 'linear'); k('camera', 'view', past - .2, [800, 450, 1], 'eio'); k('camera', 'view', L, [860, 462, 1.06], 'eio');
+  k('camera', 'view', once - .3, [800, 450, 1]); k('camera', 'view', beyond - .3, [800, 478, 1.07], 'linear'); k('camera', 'view', past - .3, [800, 450, 1], 'eio'); k('camera', 'view', past + .9, [1230, 660, 1.75, 46, 8], 'eio'); k('camera', 'view', L, [1400, 690, 1.85, 40, 8], 'linear');
   // the window light: where it lies and how wide, following the words
   X.lightFrom(800, 470, 940);
   X.light(run - .2, 800, 470, 900); X.light(twenty - .3, 800, 300, 820); X.light(drop - .2, 800, 480, 960);

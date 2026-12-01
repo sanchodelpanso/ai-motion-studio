@@ -20,8 +20,16 @@
   "t1": {"kind":"progress","default":0,"about":"1σ · 2 IN 3 DAYS"},
   "t3": {"kind":"progress","default":0,"about":"3σ · 1 IN 370 DAYS, both sides"},
   "band2": {"kind":"progress","default":0,"about":"the marks at two sigma"},
-  "t2": {"kind":"progress","default":0,"about":"beyond 2σ · about once a month"}
+  "t2": {"kind":"progress","default":0,"about":"beyond 2σ · about once a month"},
+  "sw": {"kind":"progress","default":0,"about":"dashed lines at one sigma either side"},
+  "sname": {"kind":"progress","default":0,"about":"σ by the arrow"},
+  "swOut": {"kind":"progress","default":0,"about":"they leave"},
+  "typ": {"kind":"number","default":0,"about":"a ball out along the width arrow: 1 up, 2 down, 3 gone"},
+  "heavy": {"kind":"progress","default":0,"about":"10 × by the far day's square"},
+  "val": {"kind":"progress","default":0,"about":"1.4% on the average square"},
+  "odd": {"kind":"number","default":0,"about":"the odds in days: 1 two of three, 2 one of twenty, 3 one of 370"},
+  "handles": {"kind":"number","default":0,"about":"the bell's two handles: 1 the top, 2 the shoulders, 3 gone"}
  },
  "code": {"file":"parts/bell/bell.js"},
- "made": {"by":"hand","at":1796141997578}
+ "made": {"by":"hand","at":1796146318876}
 }

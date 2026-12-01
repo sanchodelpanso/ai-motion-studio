@@ -26,8 +26,18 @@
    "default": 0,
    "about": "the middle picked out: the bars outside ±1% sink into the paper, a brace under the eight that stay"
   },
-  "tails": {"kind":"progress","default":0,"about":"two arrows out along the thinning edges"}
+  "tails": {"kind":"progress","default":0,"about":"two arrows out along the thinning edges"},
+  "span": {"kind":"progress","default":0,"about":"the stretch of years between the two lenses"},
+  "ar1": {"kind":"progress","default":0,"about":"an arrow as tall as +2.5%"},
+  "ar2": {"kind":"progress","default":0,"about":"an arrow as tall as +1.0%"},
+  "bin": {"kind":"progress","default":0,"about":"one bin measured: 0.25%"},
+  "trace": {"kind":"progress","default":0,"about":"the bars' outline drawn"},
+  "traceOut": {"kind":"progress","default":0,"about":"the outline leaves"},
+  "share": {"kind":"progress","default":0,"about":"how many of the 2,528 days lie within ±1%"},
+  "grow": {"kind":"progress","default":0,"about":"what 0.04% a day makes of the Dow in ten years"},
+  "coin": {"kind":"progress","default":0,"about":"the coin waiting on the page"},
+  "coinT": {"kind":"progress","default":0,"about":"it is tossed once"}
  },
  "code": {"file":"parts/decade/decade.js"},
- "made": {"by":"hand","at":1796141658908}
+ "made": {"by":"hand","at":1796146318074}
 }

@@ -125,3 +125,11 @@ The creator: "make shadows (aka window light) uniform across video, no V shape l
 - Three cards keep the whole sum (÷ 16 at least 1.1 s before its result, and it stays); under them three bars on one line at one scale, the last marked 8 × the first.
 - MARKET PLUNGES 1.2% and a pill NORMAL DAY ~1.0% | TODAY 1.2%.
 - The catch: the square of days returns, its tiles flip at random one after another, and the coin is tossed beside it (`END16` carries this into scene 6).
+
+## Why sixteen, and nothing still for 3 s (2026-12-01)
+
+The creator: "rule of 16 still not clear explanation, also check for more than 3 s nothing happening on the screen, so far video visuals a bit too slow" (and comment 45).
+
+- **Why sixteen** (scene 5, three lines re-spoken or new: p0803, p0808, p0809, and p0804; old clips in `renders/backups/sff1-v4-rule16-before-sqrt/`): four up-days in a row climb a straight line to 4%; one turns red, the pair cancels, 2% is left; 120 random paths fan out to ±2% at four days and ±4% at sixteen (the straight line: 16%); the same days as squares, 4 → 2 on a side, 16 → 4, 252 → about 16; 252 × struck out, ≈ 16 ×, then ÷ 16. Ups blue, downs red. The scene is 116.7 s, the video 10:22.
+- **Nothing still:** `scripts/sff3d/still.py <board>` renders every scene each half second and lists where the picture hardly changes. Before: some fifty stretches over 2 s by the takes' keys, the longest 8.5 s. After: none over 2.5 s by the pixels (three between 2.0 and 2.4). Each new event shows what is being said: the bell and the running years beside the fall, other funds' sheets, the dark sheet under the number, the ticks travelled along, a bin measured, the outline traced, 1,925 of 2,528 days, the last flip and this flip, 10 × on the far day's square, the odds counted in days (2 of 3, 1 of 20, 1 of 370), 63 years and 7,000 years on a strip, the 20σ wait in its 89 digits (1 / P, worked out), the arithmetic ticked, six sigmas ruled under the line, the drop drawn beside its figure.
+- A fading thing (bars, tiles) is now drawn in its place among the prints: fading bars used to cover the curve for half a second.

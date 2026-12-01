@@ -21,8 +21,27 @@
   "w7": {"kind":"progress","default":0,"about":"7σ wait"},
   "w20": {"kind":"progress","default":0,"about":"20σ wait"},
   "wu": {"kind":"progress","default":0,"about":"universe age"},
-  "dim": {"kind":"progress","default":0,"about":"the waits dim"}
+  "dim": {"kind":"progress","default":0,"about":"the waits dim"},
+  "dec": {"kind":"number","default":0,"about":"the strip of 63 years (1), eight crimson dots in our ten (2)"},
+  "wri": {
+   "kind": "number",
+   "default": 0,
+   "about": "the strip of 7,000 years (1), writing shorter than it (2), our three (3)"
+  },
+  "stripOut": {"kind":"progress","default":0,"about":"the strip leaves"},
+  "d7": {"kind":"progress","default":0,"about":"7σ: 1,500,000,000 years typed"},
+  "d20": {"kind":"progress","default":0,"about":"20σ: the wait in days typed, 89 digits"},
+  "du": {"kind":"progress","default":0,"about":"the universe's age in days typed, 13 digits"},
+  "last": {"kind":"progress","default":0,"about":"rings round the last day's ball"},
+  "n7": {"kind":"progress","default":0,"about":"seven cobalt dots under about 7 days"},
+  "n20": {"kind":"progress","default":0,"about":"(not used)"},
+  "ck": {"kind":"progress","default":1,"about":"the curve drawn"},
+  "seg": {
+   "kind": "number",
+   "default": 0,
+   "about": "1 the last thirteen of the 89 digits marked (the universe's age has thirteen), 2 the rest lit in pulses"
+  }
  },
  "code": {"file":"parts/edges/edges.js"},
- "made": {"by":"hand","at":1796142143532}
+ "made": {"by":"hand","at":1796146579898}
 }

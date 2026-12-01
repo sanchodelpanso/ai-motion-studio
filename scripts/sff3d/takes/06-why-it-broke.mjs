@@ -15,9 +15,9 @@ export function build() {
   X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
 
   // SC 05's end, left behind: back along the ruler as the page lights
-  for (const [ch, v] of [['in', 1], ['dark', 1], ['ruler', 1], ['spike', 1], ['lab', 1], ['w7', 1], ['w20', 1], ['wu', 1], ['dim', 1], ['dots', 3], ['tall', 7], ['axis', 0]]) k('edges', ch, 0, v);
+  for (const [ch, v] of [['in', 1], ['dark', 1], ['ruler', 1], ['spike', 1], ['lab', 1], ['w7', 1], ['w20', 1], ['wu', 1], ['dim', 1], ['dots', 3], ['tall', 7], ['axis', 0], ['d7', 1], ['d20', 1], ['du', 1], ['seg', 2]]) k('edges', ch, 0, v);
   const look = T('look');
-  k('camera', 'view', 0, [-2170, 640, 1.045]); k('camera', 'view', .2, [-2170, 640, 1.045]); k('camera', 'view', 2.6, [800, 450, 1], 'eio');
+  k('camera', 'view', 0, [-1982, 556, 1.02]); k('camera', 'view', .2, [-1982, 556, 1.02]); k('camera', 'view', 2.6, [800, 450, 1], 'eio');
   k('desk', 'gx', 0, 2970); k('desk', 'gx', .2, 2970); k('desk', 'gx', 2.6, 0, 'eio');
   go('edges', 'in', 1.0, 1.9, 1, 0); go('desk', 'dark', 1.5, 2.3, 1, 0); k('light', 'k', 0, 0); go('light', 'k', 1.6, 2.6, 0, 1);
   k('fat', 'in', 0, 0); go('fat', 'in', 1.7, 2.6, 0, 1);
@@ -27,7 +27,8 @@ export function build() {
   // 6a · the middle, the edges, fat tails
   const mid = T('middle'), taller = T('taller'), edg = T('edges'), stick = T('stick'), fat = T('fat');
   k('camera', 'view', mid - .3, [800, 442, 1.07], 'linear'); k('camera', 'view', taller, [800, 330, 1.5], 'eio'); k('camera', 'view', edg - .7, [800, 330, 1.5]); k('camera', 'view', edg + .6, [800, 450, 1], 'eio');
-  go('fat', 'mid', taller - .2, taller + 1.2, 0, 1, 'linear'); go('fat', 'tails', stick - .3, stick + 1.2, 0, 1, 'linear'); go('fat', 'lab', fat - .3, fat + .5, 0, 1);
+  go('fat', 'mid', taller - .2, taller + 1.2, 0, 1, 'linear'); go('fat', 'tails', stick - .3, stick + 1.2, 0, 1, 'linear'); k('fat', 'lab', 0, 0); k('fat', 'lab', T('violent') - .1, 0); k('fat', 'lab', T('violent') + .5, .5, 'linear'); k('fat', 'lab', fat - .2, .5); k('fat', 'lab', fat + .3, 1, 'linear');
+  go('fat', 'extra', T('more', 0, 'p0602') - .2, T('days', 0, 'p0602') + .4, 0, 1, 'linear'); go('fat', 'extra', edg - .6, edg, 1, 0); k('fat', 'check', 0, 0); k('fat', 'check', T('math', 0, 'p0603') - .1, 0); k('fat', 'check', T('arithmetic') + .5, 3, 'linear');
   X.beat(mid - .3, ['fat'], 'taller in the middle, higher at the edges: fat tails');
   // 6b · independence, and what people do
   const broke = T('broke'), indep = T('independence'), people = T('people'), watch = T('watching'), sell = T('sell'), line = T('line'), dir = E('direction');
@@ -47,13 +48,14 @@ export function build() {
   const wild = T('wild'), across = T('across'), half = T('half', 0, 'p0606'), s17 = T('17'), storms = T('storms');
   go('herding', 'at.x', wild - .6, wild + .5, 800, -1300, 'eio'); go('herding', 'in', wild + .5, wild + .6, 1, 0);
   k('storms', 'in', 0, 0); go('storms', 'in', wild, wild + .6, 0, 1);
-  go('storms', 'line', wild + .3, across + .6, 0, 1, 'linear'); go('storms', 'calm', half - .2, half + .7, 0, 1, 'linear'); go('storms', 'storm', s17 - .2, s17 + .7, 0, 1, 'linear'); go('storms', 'wash', storms - .4, storms + .7, 0, 1, 'linear');
+  go('storms', 'line', wild + .3, half - .4, 0, 1, 'linear'); go('storms', 'calm', half - .2, half + .7, 0, 1, 'linear'); go('storms', 'storm', s17 - .2, s17 + .7, 0, 1, 'linear'); go('storms', 'wash', storms - .4, storms + .7, 0, 1, 'linear');
   X.beat(wild - .3, ['storms'], 'the Dow\'s own sigma swung from 0.5% to 1.7%: wild days cluster');
   // 6d · nine drops since
   const wasnt = T('wasn\'t'), s7 = T('seven-sigma'), since = T('since'), nine = T('nine');
   go('storms', 'at.x', wasnt - .6, wasnt + .5, 800, -1300, 'eio'); go('storms', 'in', wasnt + .5, wasnt + .6, 1, 0);
   k('drops', 'in', 0, 0); go('drops', 'in', wasnt, wasnt + .6, 0, 1);
   go('drops', 'line', wasnt - .1, wasnt + 1.2, 0, 1, 'eio'); const glitch = T('glitch'); go('drops', 'bm', glitch - .2, glitch + 1.2, 0, 1, 'linear'); go('drops', 'level', s7 - .2, s7 + 1.6, 0, 1, 'linear');
+  const rem = T('remember'); go('drops', 'bellv', rem - .2, T('curve', 0, 'p0607') + .4, 0, 1, 'linear'); go('drops', 'bellv', T('7', 0, 'p0607') - .4, T('7', 0, 'p0607') + .2, 1, 0); go('drops', 'l7', T('7', 0, 'p0607') - .2, T('bigger') + .2, 0, 1, 'linear');
   k('drops', 'drops', 0, 0); k('drops', 'drops', since - .1, 0); k('drops', 'drops', nine + .2, 9, 'linear'); go('drops', 'text', nine - .2, nine + .5, 0, 1);
   X.beat(wasnt, ['drops'], 'nine falls of 7% or more since Black Monday, each past the bell\'s seven sigma');
   k('camera', 'view', wasnt, [800, 450, 1]); k('camera', 'view', L, [800, 452, 1.02], 'linear');

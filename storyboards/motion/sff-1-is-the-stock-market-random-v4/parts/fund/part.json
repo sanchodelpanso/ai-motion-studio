@@ -13,8 +13,20 @@
   "div": {"kind":"progress","default":0,"about":"÷ 16 beside the looped volatility"},
   "worst": {"kind":"progress","default":0,"about":"the crimson loop round WORST DROP −34.2%"},
   "hist": {"kind":"progress","default":0,"about":"the crimson note: what it really did"},
-  "calm": {"kind":"progress","default":0,"about":"the slip of its sigma month by month: calm, then storms"}
+  "calm": {"kind":"progress","default":0,"about":"the slip of its sigma month by month: calm, then storms"},
+  "more": {
+   "kind": "number",
+   "default": 0,
+   "about": "other funds' sheets slide out from under this one (1 INDEX FUND, 2 RETIREMENT)"
+  },
+  "hide": {"kind":"progress","default":0,"about":"a dark sheet with the fall slides out from under it"},
+  "top": {"kind":"progress","default":0,"about":"the first row tinted"},
+  "sketch": {"kind":"progress","default":0,"about":"a bell drawn over the first row, pointing into its number"},
+  "tell": {"kind":"progress","default":0,"about":"= ? beside the loop"},
+  "clus": {"kind":"progress","default":1,"about":"the storms filled on the calm-and-storm slip"},
+  "draw": {"kind":"progress","default":1,"about":"the slip's line drawn"},
+  "dd": {"kind":"progress","default":0,"about":"the fall it lived through, drawn beside the figure"}
  },
  "code": {"file":"parts/fund/fund.js"},
- "made": {"by":"hand","at":1796131230625}
+ "made": {"by":"hand","at":1796146501010}
 }

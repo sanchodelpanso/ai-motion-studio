@@ -27,6 +27,8 @@ function draw(c, p, ch, x) {
   if (up > 0) { const h = 50 * U * e(up); block3(c, 'up', 520, Y0 - h / 2, 170, Math.max(1, h), 44, '#2450A6'); c.save(); c.globalAlpha *= clamp(up * 2 - 1); c.font = SERIF(92, 600); c.fillStyle = DESK.cobalt; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('+50%', 520, top - 70); c.restore(); }
   if (dn > 0) { c.save(); c.globalAlpha *= clamp(dn * 3); c.strokeStyle = '#6A5D47'; c.lineWidth = 2; c.setLineDash([9, 7]); c.beginPath(); c.moveTo(606, top); c.lineTo(1250, top); c.stroke(); c.restore();
     const h = 75 * U * e(dn); block3(c, 'down', 1250, top + h / 2, 170, Math.max(1, h), 44, '#AC243C'); c.save(); c.globalAlpha *= clamp(dn * 2 - 1); c.font = SERIF(92, 600); c.fillStyle = DESK.crimson; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('−50%', 1250, end + 100); c.restore(); }
+  // and again every year: the gap, smaller steps down
+  { const tx = clamp(ch.tax || 0); if (tx > 0) for (let i = 0; i < 4; i++) { const k = clamp(tx * 4 - i); if (k <= 0) continue; const x0 = 200 + i * 62, y0 = Y0 + 8 + i * 46; block3(c, 'tax' + i, x0, y0 + 23, 54, 40 * e(k) + 1, 18, '#AC243C', { a: k }); } }
   if (ep > 0) { c.save(); c.globalAlpha *= ep; c.font = SERIF(72, 700); c.fillStyle = '#2A2620'; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '4px'; } catch (er) {} c.fillText('EPISODE 2', 894, 420); c.restore(); }
   c.restore();
 }

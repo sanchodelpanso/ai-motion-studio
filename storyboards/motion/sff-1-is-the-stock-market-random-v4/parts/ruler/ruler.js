@@ -19,6 +19,8 @@ function draw(c, p, ch, x) {
     });
   });
   spots.forEach((s, i) => { const dk = clamp(dp - i); if (dk <= 0) return; const u = e(dk), fall = Math.pow(clamp(dk), 2), qx = s.sx + (s.px - s.sx) * u, qy = s.sy + 108 + (s.py - s.sy - 108) * fall, bounce = dk > .8 ? Math.sin((dk - .8) / .2 * Math.PI) * 6 : 0; ball3(c, qx, qy - bounce, 16, 'ivory', { lift: (1 - fall) * 30 }); });
+  // the two charts of the puzzle over each other behind the coin: hard to tell apart
+  { const wk = clamp(ch.walk || 0); if (wk > 0) { const pl = (v, i) => [-60 + i * 8.6, 250 - (v - 54) * 21]; inkLine(c, _PR.coin.map(pl), { col: '#6F5F48', lw: 5, k: wk, a: 1 - clamp(ch.walkOut || 0) }); inkLine(c, _PR.dow.map(pl), { col: DESK.cobalt, lw: 5, k: wk, a: 1 - clamp(ch.walkOut || 0) }); } }
   if (cn > 0) { const drop = 1 - e(cn); // the toss: thrown up and falling back as gravity has it (a parabola in time), turning as it flies; a small bounce
     const ts = clamp(ch.toss || 0), u = clamp(ts / .84), b = clamp((ts - .84) / .16), up = 4 * 440 * u * (1 - u) + 4 * 34 * b * (1 - b), tu = (u + u * u * (3 - 2 * u)) / 2;
     coin3(c, 372, 430, 165, { turn: (ch.flip || 0) + 2.5 * tu, lift: drop * 260 + up, tilt: Math.sin(b * Math.PI * 2) * .06 * (1 - b), a: clamp(cn * 2.5) }); }

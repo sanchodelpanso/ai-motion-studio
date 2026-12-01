@@ -39,10 +39,14 @@ function draw(c, p, ch, x) {
     caps2(c, 'Dow', 200, 92, { size: 50, w: 600, a: clamp(ch.l0 || 0) * g0, track: 1 });
     for (const [k, y, v, xe] of [[l0, yA, '820', _DC.x0], [l1, yB, '2,247', _DC.x1]]) { if (k <= 0) continue; c.save(); c.globalAlpha *= k; c.font = SANS(40, 600); c.fillStyle = DESK.ink; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(v, 182, y + 1); c.strokeStyle = '#2B2824'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(190, y); c.lineTo(206, y); c.stroke(); if (xe > 400) { c.setLineDash([10, 9]); c.lineWidth = 2; c.beginPath(); c.moveTo(206, y); c.lineTo(206 + (xe - 206) * e(k), y); c.stroke(); } c.restore(); }
     caps2(c, 'Oct 1977', 200, 776, { size: 36, w: 500, a: l0, track: .4 }); caps2(c, 'Oct 1987', 1440, 776, { size: 36, w: 500, align: 'right', a: l1, track: .4 }); }
+  { const cq = clamp(ch.coin || 0); if (cq > 0) coin3(c, 620, 330, 96, { turn: .5 + 1.0 * clamp(ch.coinT || 0), lift: 4 * 220 * clamp(ch.coinT || 0) * (1 - clamp(ch.coinT || 0)), a: cq }); }
   // the two lenses and what they weigh
   _dcLens(c, _DC.A, la, e); _dcLens(c, _DC.B, lb, e);
   _dcNote(c, 800, 760, ['+20 pts', 'at 800', '= +2.5%'], (ch.na || 0) * clamp(la * 3), _dcX(_DC.A) + 178, _dcY(DOW[_DC.A]) + 118);
-  _dcNote(c, 1300, 680, ['+20 pts', 'at 2,000', '= +1.0%'], (ch.nb || 0) * clamp(lb * 3), _dcX(_DC.B) - 92, _dcY(DOW[_DC.B]) + 198);
+  _dcNote(c, 1236, 690, ['+20 pts', 'at 2,000', '= +1.0%'], (ch.nb || 0) * clamp(lb * 3), _dcX(_DC.B) - 92, _dcY(DOW[_DC.B]) + 198);
+  // the long stretch between them, and how much of a jump the same 20 points is
+  { const sp = clamp(ch.span || 0) * (1 - clamp(ch.ticks || 0) * 3); if (sp > 0) { const xa = _dcX(_DC.A), xb = _dcX(_DC.B), yy = 178; c.save(); c.globalAlpha *= clamp(sp * 3); c.strokeStyle = '#2B2824'; c.lineWidth = 3.4; c.lineCap = 'round'; c.beginPath(); const m = (xa + xb) / 2, w = (xb - xa) / 2 * e(sp); c.moveTo(m - w, yy); c.lineTo(m + w, yy); c.moveTo(m - w, yy - 14); c.lineTo(m - w, yy + 14); c.moveTo(m + w, yy - 14); c.lineTo(m + w, yy + 14); c.stroke(); c.restore(); } }
+  for (const [k, x1, y1, h] of [[clamp(ch.ar1 || 0) * clamp(la * 3), 1080, 892, 128], [clamp(ch.ar2 || 0) * clamp(lb * 3), 1512, 822, 51]]) if (k > 0) { c.save(); c.globalAlpha *= clamp(k * 3); c.strokeStyle = DESK.cobalt; c.lineWidth = 11; c.lineCap = 'round'; c.lineJoin = 'round'; const yt = y1 - h * e(k); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1, yt); c.moveTo(x1 - 16, yt + 18); c.lineTo(x1, yt); c.lineTo(x1 + 16, yt + 18); c.stroke(); c.restore(); }
   // the days: on the line, then ticks on a zero line in date order, then stacked by size into their bins
   if (m1 > 0) {
     const k1 = eio(m1), stone = m2 > 0;
@@ -72,6 +76,11 @@ function draw(c, p, ch, x) {
   if (tls > 0) { handArrow(c, h4X(-1.9), H4.base - 64, h4X(-4.4), H4.base - 30, tls, { col: '#2B2824', lw: 3, bend: -.1, head: 16 }); handArrow(c, h4X(1.9), H4.base - 64, h4X(4.4), H4.base - 30, tls, { col: '#2B2824', lw: 3, bend: .1, head: 16 }); }
   // % DAILY RETURN: under the strip of ticks, then under the bars
   if (tl > 0) caps2(c, '% daily return', 800, m2 < .3 ? 760 : H4.base + 112, { size: 38, w: 500, align: 'center', a: tl * (m2 < .3 ? 1 - clamp(m2 * 8) : clamp((m2 - .5) * 4)), track: .6 });
+  // one bin, measured; the outline the bars make; how many days stand round zero; what 0.04% a day makes in ten years
+  { const bn = clamp(ch.bin || 0); if (bn > 0) { const bx = H4.x0 + 27 * H4.bw, yy = H4.base - Q4.cnt[27] * H4.hd - 36; c.save(); c.globalAlpha *= clamp(bn * 3); c.strokeStyle = '#2B2824'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(bx, yy - 12); c.lineTo(bx, yy + 12); c.moveTo(bx + H4.bw, yy - 12); c.lineTo(bx + H4.bw, yy + 12); c.moveTo(bx, yy); c.lineTo(bx + H4.bw, yy); c.stroke(); c.restore(); caps2(c, '0.25%', bx + H4.bw + 22, yy, { size: 42, w: 600, a: clamp(bn * 2 - .6) }); } }
+  { const tr = clamp(ch.trace || 0), to = 1 - clamp(ch.traceOut || 0); if (tr > 0 && to > 0) { const pts = []; for (let b = 8; b < 37; b++) { const y = H4.base - Q4.cnt[b] * H4.hd - 5; pts.push([H4.x0 + b * H4.bw, y], [H4.x0 + (b + 1) * H4.bw, y]); } inkLine(c, pts, { col: '#2B2824', lw: 7, k: tr, a: to }); } }
+  { const sh = clamp(ch.share || 0); if (sh > 0) { let n = 0; for (let b = 18; b <= 25; b++) n += Q4.cnt[b]; c.save(); c.globalAlpha *= sh; c.font = SANS(64, 700); c.fillStyle = DESK.ink; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(thou(Math.round(n * e(sh))), 1040, 330); c.restore(); caps2(c, 'of 2,528 days', 1042, 386, { size: 32, w: 500, a: sh }); handArrow(c, 1030, 350, 962, 420, sh, { col: '#2B2824', lw: 3, bend: .2, head: 14 }); } }
+  { const gw = clamp(ch.grow || 0); if (gw > 0) { const pts = []; for (let i = 0; i <= 60; i++) { const u = i / 60; pts.push([1090 + 400 * u, 560 - 300 * (Math.exp(1.008 * u) - 1) / (Math.exp(1.008) - 1)]); } inkLine(c, pts, { col: DESK.cobalt, lw: 7, k: gw }); const q = pts[Math.round(60 * gw)]; c.save(); c.fillStyle = DESK.cobalt; for (const r of [pts[0], q]) { c.beginPath(); c.arc(r[0], r[1], 10, 0, Math.PI * 2); c.fill(); } c.restore(); } }
   // the average, a hair right of zero: a cobalt line with its light above the bars
   if (avg > 0) {
     // its light, standing over the cobalt bar

@@ -19,6 +19,8 @@ function draw(c, p, ch, x) {
     if (q > 0) { const s = 1 + .2 * Math.pow(1 - q, 3); g.save(); g.translate(0, -100); g.scale(s, s); g.globalAlpha *= q; g.font = SERIF(400, 700); g.fillStyle = DESK.crimson; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 0, 0); g.restore(); }
     brace(g, -230, 230, 112, { col: DESK.crimson, lw: 5, h: 18, a: ex, k: ex }); two(g, 'EXTREME', 'CRASHES', DESK.crimson, ex);
   });
+  // the coin model, inside the ordinary bell
+  { const cn = clamp(ch.coin || 0), ts = clamp(ch.toss || 0), u = clamp(ts / .86), b = clamp((ts - .86) / .14); if (cn > 0) coin3(c, 420, 372, 96, { turn: 1.5 * u, lift: 200 * (1 - cn) + 4 * 280 * u * (1 - u) + 4 * 20 * b * (1 - b), a: clamp(cn * 2) }); }
   c.restore();
 }
 

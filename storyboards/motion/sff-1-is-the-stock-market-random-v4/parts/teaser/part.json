@@ -10,8 +10,9 @@
   "up": {"kind":"progress","default":0,"about":"+50%"},
   "down": {"kind":"progress","default":0,"about":"−50%"},
   "gap": {"kind":"progress","default":0,"about":"−25%"},
-  "ep": {"kind":"progress","default":0,"about":"EPISODE 2"}
+  "ep": {"kind":"progress","default":0,"about":"EPISODE 2"},
+  "tax": {"kind":"progress","default":0,"about":"small crimson steps down, one a year"}
  },
  "code": {"file":"parts/teaser/teaser.js"},
- "made": {"by":"hand","at":1796141866088}
+ "made": {"by":"hand","at":1796145944275}
 }
