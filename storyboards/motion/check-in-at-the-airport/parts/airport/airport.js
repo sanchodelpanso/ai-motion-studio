@@ -8,12 +8,12 @@
 // A layer is placed by where it shows from the home camera (px of a 1440 × 810 frame, the camera 1511.5 away with a
 // 30° lens, looking straight at the part's origin) and how deep it lies (z; 0 the counter's plane, nearer is +).
 // Amy is a rig of drawn states in one frame (welcome, wave, listen, check, skeptic, nod, explain): the state asked for
-// takes over, settling from where the last one's head was, she breathes, and she blinks (a patch of closed eyes over the open ones).
+// takes its place at once, and she blinks (a patch of closed eyes over the open ones). Nobody moves otherwise (the creator's
+// rule): no one walks, slides or breathes; the people stand as drawn.
 // Channels:
 // - show: which step's scene, in the lesson's order (ORDER); between two different ones, a dip through paper;
 // - amy: her state (0 welcome, 1 wave, 2 listen, 3 check, 4 skeptic, 5 nod, 6 explain);
 // - queue: 1 the queue's things there (the post and its belt, the passenger ahead) → 0 gone as the camera steps up;
-// - walk: 0 → 1 the passenger ahead walking off;
 // - shoes / book / jacket / bottle: 0 in the suitcase → 1 in the carry-on (the jacket: worn); the display reads the weight;
 // - unit: 0 kilos, 1 pounds on the display;
 // - board, boardStep (added): the departures board: 0 Lisbon's gate not shown, 1 shown as 14 (flipping between);
@@ -27,8 +27,6 @@ const INK = '#1B2A4A', CREAM = '#F7F3EA', IVORY = '#EFE8D8', TERRA = '#C86D51', 
 // the step's scene, in the lesson's order
 const ORDER = ['desk', 'desk', 'concourse', 'desk', 'desk', 'scale', 'desk', 'desk', 'concourse', 'gate'];
 const STATES = ['welcome', 'wave', 'listen', 'check', 'skeptic', 'nod', 'explain'];
-// where each state's face is across its frame (px of 844), for settling from one to the next
-const HEADX = { welcome: 410, wave: 453, listen: 411, check: 380, skeptic: 392, nod: 398, explain: 330 };
 const BLINKS = ['welcome', 'wave', 'listen', 'skeptic', 'explain'];
 const HELD = ['shoes', 'book', 'jacket', 'bottle'];
 const BAG = { start: 24.6, limit: 23, parts: { shoes: .9, book: .8, jacket: .7, bottle: .6 } };
@@ -248,7 +246,7 @@ function __amy(def) {
   for (const st of BLINKS) { const { t } = __texOf(`amy-${st}-blink`); if (!t) continue; const m = new THREE.Mesh(geo, __mat(t)); m.raycast = () => {}; m.visible = false; body.add(m); blinks[st] = m; }
   // a region for her (clicks, comments)
   const hit = named(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ visible: false })), 'amy'); body.add(hit);
-  return { g, body, states, blinks, state: 0, prev: 0, since: -9, def, w, head: [def.cx + w * .02, def.top + def.h * .04, def.z], face: [def.cx + w * .02, def.top + def.h * .15, def.z], mouth: [def.cx - w * .16, def.top + def.h * .2, def.z] };
+  return { g, body, states, blinks, state: 0, since: -9, def, w, head: [def.cx + w * .02, def.top + def.h * .04, def.z], face: [def.cx + w * .02, def.top + def.h * .15, def.z], mouth: [def.cx - w * .16, def.top + def.h * .2, def.z] };
 }
 
 function build() {
@@ -328,17 +326,13 @@ function update(g, p, ch) {
     const add = 0;
     for (const sw of sc.sway) { const k = sw.z / (D0 - sw.z); sw.mesh.position.x = sw.x0 + dx * k; sw.mesh.position.y = sw.y0 - dy * k; }
     for (const m of sc.mats) { m.mesh.material.opacity = w * m.base; if (m.mesh.userData.order0 === undefined) m.mesh.userData.order0 = m.mesh.renderOrder; m.mesh.renderOrder = m.mesh.userData.order0 + add; }
-    // the queue's things: gone as the camera steps up; the passenger walking off
+    // the queue's things: gone as the camera steps up (the post passes on the left; the passenger fades where he stands)
     for (const gt of sc.gated) {
       const q = gt.ch === 'late' ? ((ch.board ?? 0) >= 1.5 ? 1 : 0) : __clamp(ch[gt.ch] ?? 0), L = gt.L, sz = __s(L.z), p0 = __at(L.at[0], L.at[1], L.z);
       gt.mesh.visible = q > .01;
       if (gt.ch === 'late') continue;
-      if (L.id === 'passenger') {
-        const wk = __clamp(ch.walk ?? 0), bob = Math.abs(Math.sin(wk * Math.PI * 7)) * 5;
-        gt.mesh.position.x = p0[0] - (wk * 250 + (1 - q) * 160) * sz + dx * (L.z / (D0 - L.z)); gt.mesh.position.y = p0[1] + bob * sz;
-        const k = 1 - wk * .12; gt.mesh.scale.set(L.w * sz * k, L.w * sz * k * (gt.mesh.material.map ? gt.mesh.material.map.image.height / gt.mesh.material.map.image.width : 2.6), 1);
-        gt.mesh.material.opacity = w * Math.min(1, q * 2) * __clamp((1 - wk) * 5);
-      } else { gt.mesh.position.x = p0[0] - (1 - q) * 520 * sz + dx * (L.z / (D0 - L.z)); gt.mesh.material.opacity = w * __clamp(q * 1.6); }
+      if (L.id === 'passenger') gt.mesh.material.opacity = w * __clamp((q - .55) * 4);
+      else { gt.mesh.position.x = p0[0] - (1 - q) * 520 * sz + dx * (L.z / (D0 - L.z)); gt.mesh.material.opacity = w * __clamp(q * 1.6); }
     }
     // what is drawn in code
     for (const d of sc.draws) {
@@ -358,21 +352,17 @@ function update(g, p, ch) {
       T.mesh.visible = T.mesh.material.opacity > .01 && HELD[Math.round(ch.held ?? 0) - 1] !== name;
       T.mesh.renderOrder = (k > .02 && k < .72 ? 3 : name === 'jacket' ? 2.4 : 2.5) + add;
     }
-    // Amy: the state asked for comes in over the last; she breathes; she blinks
+    // Amy: the state asked for, as drawn; she blinks
     const A = sc.amy;
     if (A) {
       const want = Math.max(0, Math.min(STATES.length - 1, Math.round(ch.amy ?? 0)));
-      if (want !== A.state) { A.prev = A.state; A.state = want; A.since = now; }
-      const k = __clamp((now - A.since) / .26), order = (A.def.order ?? 4) + add;
-      // the new state takes over at once, its head where the last one's was, and settles into its own place (two states
-      // faded over each other would show two heads)
-      const lean = (HEADX[STATES[A.prev]] - HEADX[STATES[A.state]]) / 844 * (1 - __ease(k));
-      A.states.forEach((m, i) => { m.visible = i === A.state; m.material.opacity = w; m.renderOrder = order + .02; m.position.x = lean; });
-      const breath = 1 + Math.sin(now * 1.35) * .0045, pop = 1 - Math.sin(k * Math.PI) * .012;
-      A.body.scale.y = A.def.h * __s(A.def.z) * breath * pop;
+      if (want !== A.state) { A.state = want; A.since = now; }
+      const order = (A.def.order ?? 4) + add;
+      // a new state takes the last one's place at once (two faded over each other would show two heads)
+      A.states.forEach((m, i) => { m.visible = i === A.state; m.material.opacity = w; m.renderOrder = order + .02; });
       // a blink: about every four seconds, a tenth of a second; now and then two
       const cyc = now / 3.9, part = cyc - Math.floor(cyc), turn = Math.floor(cyc), two = (turn * 7919) % 5 === 0;
-      const shut = k >= 1 && (part < .033 || (two && part > .075 && part < .105));
+      const shut = now - A.since > .26 && (part < .033 || (two && part > .075 && part < .105));
       for (const [st, m] of Object.entries(A.blinks)) { m.visible = shut && STATES[A.state] === st; m.material.opacity = w; m.renderOrder = order + .03; }
       if (id === top) { anchors.amy = __at(...A.head); anchors.amyFace = __at(...A.face); anchors.amyMouth = __at(...A.mouth); }
     }

@@ -34,14 +34,14 @@ The target is the creator's six mockups in [v4/refs/](v4/refs/). The card is 144
 
 - **Four scenes**: the desk, the scales, the concourse under the departures board, the gate. Each is a background far off with things nearer, placed by where they show from a home camera and how deep they lie, so the camera's moves and the pointer slide them against each other. A change of scene dips through paper: two pictures never show at once.
 - **Nothing readable is generated.** The board's split flaps, the scales' display, the gate signs, the luggage tag, the passport's word and crest are code. The passport and the printed slip are the page's own (they lie over a card on steps 2 and 5).
-- **Amy**: seven drawn states in one frame (welcome, wave, listen, check, skeptic, nod, explain). The state asked for takes over with its head where the last one's was and settles; she breathes; she blinks (a patch of closed eyes, five of the states). Each line in make-board may name her state (`amy`).
+- **Amy**: seven drawn states in one frame (welcome, wave, listen, check, skeptic, nod, explain). The state asked for takes the last one's place at once; she blinks (a patch of closed eyes, five of the states). **People stand still** (the creator, 2026-12-01): nobody walks, slides or breathes. The passenger ahead had been drawn facing right and slid left. Each line in make-board may name her state (`amy`).
 - **Steps set stage channels themselves** (`EdHandlers.set`): her state, the board's flip, the display's unit, the thing being dragged.
 
 ### The steps
 
 | # | Step | The learner does | What changes |
 |---|---|---|---|
-| 1 | Check-in Queue | Steps up to the counter | The passenger ahead walks off; the queue post goes |
+| 1 | Check-in Queue | Steps up to the counter | The queue post goes; the passenger ahead, who stands still, is gone by step 2 |
 | 2 | Counter Essentials | Says "I'm flying to Lisbon. Here is my passport." A word tapped is heard alone; the props say their words | Words light as a voice is heard; "Your voice" plays the recording back |
 | 3 | Gate & Audio Check | Compares BA502 / BA520 and 14 / 40, taps the flight's row, picks the gate | The row lights, its gate flips in |
 | 4 | Polite Requests | Builds three requests, says them; may try the blunt one on Amy | The Direct → Polite meter; the embedded question bracketed |

@@ -272,7 +272,6 @@ const motion = {
         show: ch('which step\'s scene, in the lesson\'s order (0 … 9); between two different ones, a dip through paper', 'number'),
         amy: ch('Amy\'s state: 0 welcome, 1 wave, 2 listen, 3 check, 4 skeptic, 5 nod, 6 explain', 'number'),
         queue: ch('1 the queue\'s things there (the post, the passenger ahead) → 0 gone', 'progress', 1),
-        walk: ch('0 → 1 the passenger ahead walking off'),
         shoes: ch('0 in the suitcase → 1 in the carry-on (0.9 kg)'), book: ch('0 in the suitcase → 1 in the carry-on (0.8 kg)'),
         jacket: ch('0 in the suitcase → 1 worn (0.7 kg)'), bottle: ch('0 in the suitcase → 1 in the carry-on (0.6 kg)'),
         unit: ch('the display: 0 kilos, 1 pounds'), held: ch('the thing being dragged (1 shoes, 2 book, 3 jacket, 4 bottle; 0 none)', 'number'),

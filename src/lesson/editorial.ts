@@ -772,7 +772,7 @@ export class EdStep {
     this.facts = { ...state.facts };
     // the stage as the step opens: the agent's state, nothing lit or flipped that is not this step's
     c.on.set('amy', this.amyIndex(this.ed.amy ?? 'welcome'));
-    for (const ch of this.ed.kind === 'board' || this.ed.kind === 'call' ? ['lit', 'boardStep'] : this.ed.kind === 'repack' ? ['unit', 'held'] : this.ed.kind === 'queue' ? ['walk'] : []) c.on.set(ch, 0);
+    for (const ch of this.ed.kind === 'board' || this.ed.kind === 'call' ? ['lit', 'boardStep'] : this.ed.kind === 'repack' ? ['unit', 'held'] : []) c.on.set(ch, 0);
     c.pass.place(this.facts);
     // the passport on the near edge: over the card where a phrase leaves it room, slid down and under it elsewhere
     const near = nearProps(c.view), phraseCard = this.ed.kind === 'speak' || this.ed.kind === 'request' || this.ed.kind === 'queue';
@@ -1077,7 +1077,7 @@ export class EdStep {
   private queue() {
     const say = this.ed.say?.[0];
     if (this.passed || !say) this.restLine(say);
-    this.starts.push(() => { void this.tween('walk', 0, 1, 3600); if (say) void this.sayLine(say, 'wave'); });
+    this.starts.push(() => { if (say) void this.sayLine(say, 'wave'); });
   }
 
   // ---- 02 a phrase said to the agent: her question, the learner's answer with its stress and its curve ----

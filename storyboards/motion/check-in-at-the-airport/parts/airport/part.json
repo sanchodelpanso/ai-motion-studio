@@ -15,7 +15,6 @@
    "about": "Amy's state: 0 welcome, 1 wave, 2 listen, 3 check, 4 skeptic, 5 nod, 6 explain"
   },
   "queue": {"kind":"progress","default":1,"about":"1 the queue's things there (the post, the passenger ahead) → 0 gone"},
-  "walk": {"kind":"progress","default":0,"about":"0 → 1 the passenger ahead walking off"},
   "shoes": {"kind":"progress","default":0,"about":"0 in the suitcase → 1 in the carry-on (0.9 kg)"},
   "book": {"kind":"progress","default":0,"about":"0 in the suitcase → 1 in the carry-on (0.8 kg)"},
   "jacket": {"kind":"progress","default":0,"about":"0 in the suitcase → 1 worn (0.7 kg)"},
@@ -32,5 +31,5 @@
   "drift": {"kind":"progress","default":0,"about":"0 → 1 a slow sway while a step rests"}
  },
  "code": {"file":"parts/airport/airport.js"},
- "made": {"by":"hand","at":1796053609493}
+ "made": {"by":"hand","at":1796131373213}
 }
