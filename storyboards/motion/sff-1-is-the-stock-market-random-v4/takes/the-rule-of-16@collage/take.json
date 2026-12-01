@@ -20,6 +20,10 @@
   {"at":[91.86,107.169],"ids":["rule16"],"why":"a 1.2% day in a market whose normal day is 1%: background noise"},
   {"at":[107.169,116.714],"ids":["rule16"],"why":"the rule only works if every day is independent, like a coin flip"}
  ],
- "dim": "3d",
- "made": {"by":"hand","at":1796150424097}
+ "made": {
+  "by": "hand",
+  "at": 1796155148307,
+  "notes": "SC 05, the Rule of 16, staged by hand (scripts/sff3d/takes/04b-the-rule-of-16.mjs)."
+ },
+ "dim": "3d"
 }

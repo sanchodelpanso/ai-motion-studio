@@ -55,10 +55,15 @@ export function build(style = '') {
   go('teaser', 'base', heres + .2, heres + 1.6, 0, 1, 'linear'); go('teaser', 'swing', heres + .9, those + 3.6, 0, 1, 'linear');
   go('teaser', 'up', f50 - .3, f50 + .6, 0, 1, 'linear'); go('teaser', 'down', l50 - .3, l50 + .7, 0, 1, 'linear'); go('teaser', 'gap', doesnt, doesnt + 1.2, 0, 1, 'linear'); go('teaser', 'ep', T('episode') - .2, T('episode') + .5, 0, 1); go('teaser', 'tax', hidden - .1, T('year', 0, 'p0705') + .5, 0, 1, 'linear');
   X.beat(heres, ['teaser'], 'next: why +50% then −50% leaves you at −25%');
-  k('camera', 'view', heres - .4, [850, 470, 1.04]); k('camera', 'view', heres + .6, [800, 450, 1], 'eio'); k('camera', 'view', L, [800, 452, 1.02], 'linear');
+  k('camera', 'view', heres - .4, [850, 470, 1.04]); k('camera', 'view', heres + .6, [800, 450, 1], 'eio'); // the end: the card draws back and two empty cards the shape of a video come in, down from 5 s before the end (the least
+  // YouTube's end screen can be); 3 s are left after the last word
+  const vl = T('volatility', 0, 'p0705'), last = E('year', 0, 'p0705');
+  k('camera', 'view', vl - .5, [800, 451, 1.012], 'linear'); k('camera', 'view', vl + .4, [800, 450, 1], 'eio');
+  go('teaser', 'end', vl - .5, vl + .4, 0, 1, 'linear'); go('teaser', 'next', last + .15, last + 1.6, 0, 1, 'linear');
+  X.beat(vl - .5, ['teaser'], 'two empty cards for the next videos');
   // the window light: where it lies and how wide, following the words
   X.lightFrom(800, 600, 1000);
   X.light(.3, 700, 440, 980); X.light(vol - .4, 980, 385, 560); X.light(rough - .5, 1260, 430, 640, 1.0); X.light(its - .2, 420, 450, 780); X.light(cannot - .3, 1112, 450, 780);
-  X.light(never - .7, 720, 480, 1000); X.light(worst2 - .5, 1120, 740, 600); X.light(calm - .6, 290, 700, 620); X.light(heres - .4, 800, 480, 960); X.light(f50 - .4, 520, 450, 620, 1.0); X.light(l50 - .5, 1080, 520, 620, 1.0); X.light(doesnt - .3, 900, 560, 760, 1.0); X.light(hidden - .4, 880, 480, 940);
+  X.light(never - .7, 720, 480, 1000); X.light(worst2 - .5, 1120, 740, 600); X.light(calm - .6, 290, 700, 620); X.light(heres - .4, 800, 480, 960); X.light(f50 - .4, 520, 450, 620, 1.0); X.light(l50 - .5, 1080, 520, 620, 1.0); X.light(doesnt - .3, 900, 560, 760, 1.0); X.light(vl - .5, 800, 470, 1180, 1.0); X.light(last + .2, 880, 520, 1180, Math.max(1, L - last - .2));
   return { key: `the-blind-spot@${style || 'desk'}`, graph: X.done('v4 SC 07 staged by hand after the creator\'s reference sheet 7 (scripts/sff3d/takes/07-the-blind-spot.mjs).') };
 }

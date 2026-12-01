@@ -16,8 +16,10 @@ export const orbit = (v) => { const [cx, cy, z, pitch = 90, yaw = 0, lens = LENS
  */
 export function take(BOARD, sceneId, style = '') {
   const X = take2d(BOARD, sceneId), done2d = X.done, moves = []; let from = [800, 450, 1100];
-  X.light = (t, x, y, size, d = 1.3) => moves.push({ t, v: [x, y, size], d });
-  X.lightFrom = (x, y, size) => { from = [x, y, size]; };
+  // (the creator, 2026-12-01: "widen a bit window light, cause sometimes it's a bit tight": the narrow ones are opened most)
+  const wide = (size) => Math.round(size + 60 + Math.max(0, 1000 - size) * .42);
+  X.light = (t, x, y, size, d = 1.3) => moves.push({ t, v: [x, y, wide(size)], d });
+  X.lightFrom = (x, y, size) => { from = [x, y, wide(size)]; };
   X.style = style;
   X.done = (notes, o = {}) => {
     moves.sort((a, b) => a.t - b.t); let at = from;

@@ -1,7 +1,7 @@
 // Scene 4's coin: a pane of glass is laid over the Dow's bars, and on it, in marker, the coin's own ten years. First one
 // flip a day: the nickel coin flips, and each day is marked as a box on one of two piles (tails −1% red, heads +1%
-// green); ten years of that are two bars. Then 20 FLIPS / DAY: a row of twenty small coins, heads green and tails red,
-// is added up for each day, and that day's box is marked in its place over the same axis; ten years of those days are
+// blue); ten years of that are two bars. Then 20 FLIPS / DAY: a row of twenty coins drawn in the same marker, heads blue and tails
+// red, is added up for each day, and that day's box is marked in its place over the same axis; ten years of those days are
 // the coin's own bars, drawn over the Dow's under the glass.
 const _CD = (() => { const cnt = new Array(21).fill(0); for (let d = 0; d < N_DAYS; d++) cnt[(coinDay(77, d, 20) + 20) / 2]++; return cnt; })();
 const _CD1 = [1, -1, -1, 1, 1, -1, 1];            // the single flips shown one by one: heads +1, tails −1
@@ -17,6 +17,15 @@ function _cdBars(c, x0, bw, hs, o = {}) {
 }
 // one day's box, being marked: k draws its outline
 function _cdBox(c, x, y, w, col, k, a = 1) { marker(c, [[x, y], [x, y - _CD_TILE], [x + w, y - _CD_TILE], [x + w, y], [x, y]], { col, lw: 6, k, a, seed: 9 }); }
+// a coin drawn in marker: its rim, then its letter; k: how far it is drawn
+function _cdCoin(c, x, y, r, s, k, a = 1) {
+  if (k <= 0 || a <= 0) return; const col = s > 0 ? HT.h : HT.t, q = clamp(k * 1.7), l = clamp(k * 2.4 - 1.4), sd = Math.round(x), rim = [], u = r * .44;
+  c.save(); c.globalAlpha *= a * .5 * q; c.fillStyle = '#FBF8F0'; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.restore();
+  for (let i = 0; i <= 22; i++) { const th = -Math.PI * .62 + i / 22 * Math.PI * 2.06, rr = r * (1 + .035 * (hash(sd, i) - .5)); rim.push([x + rr * Math.cos(th), y + rr * Math.sin(th)]); }
+  marker(c, rim, { col, lw: 5, k: q, a, seed: sd });
+  if (s > 0) { marker(c, [[x - u * .8, y - u], [x - u * .8, y + u]], { col, lw: 5, k: clamp(l * 3), a, seed: sd + 1 }); marker(c, [[x + u * .8, y - u], [x + u * .8, y + u]], { col, lw: 5, k: clamp(l * 3 - 1), a, seed: sd + 2 }); marker(c, [[x - u * .8, y], [x + u * .8, y]], { col, lw: 5, k: clamp(l * 3 - 2), a, seed: sd + 3 }); }
+  else { marker(c, [[x - u * .95, y - u], [x + u * .95, y - u]], { col, lw: 5, k: clamp(l * 2), a, seed: sd + 4 }); marker(c, [[x, y - u], [x, y + u]], { col, lw: 5, k: clamp(l * 2 - 1), a, seed: sd + 5 }); }
+}
 function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), eio = (v) => { v = clamp(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
@@ -48,23 +57,19 @@ function draw(c, p, ch, x) {
   if (many > 0) {
     const n = Math.floor(days), f = days - n, row = (d, k) => flip(77 + d * 31, k), cur = Math.min(n, 9), X20 = (k) => 306 + k * 52, cnt = new Array(21).fill(0);
     for (let d = 0; d < Math.min(n, 10); d++) cnt[(coinDay(77, d, 20) + 20) / 2]++;
-    // the row of twenty: heads green, tails red, turning over for the next day
+    // the row of twenty, drawn coin after coin in the marker and wiped off for the next day
+    const wipe = n > 0 ? 1 - clamp(f / .08) : 0, drawn = clamp((f - .06) / .4);
     for (let k = 0; k < 20; k++) {
-      const born = e(clamp(many * 2.4 - k / 20 * 1.4)), turn = bars > 0 ? 0 : clamp((f - k * .012) / .32), s = turn < .5 ? row(cur, k) : row(Math.min(cur + 1, 10), k), sq = Math.abs(Math.cos(Math.PI * turn));
-      const ox = X20(k), oy = 190 - 20 * Math.sin(Math.PI * turn), cs = s > 0 ? HT.hCoin : HT.tCoin, ink = s > 0 ? HT.hInk : HT.tInk;
-      c.save(); c.globalAlpha *= born * (1 - bars); c.translate(ox, oy); c.scale(1, Math.max(.08, sq));
-      c.fillStyle = 'rgba(58,46,30,.3)'; c.beginPath(); c.arc(-4, 6, 24, 0, Math.PI * 2); c.fill();
-      const gr = c.createLinearGradient(20, -22, -20, 22); gr.addColorStop(0, cs[0]); gr.addColorStop(.45, cs[1]); gr.addColorStop(1, cs[2]); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, 24, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = ink; c.globalAlpha *= .7; c.lineWidth = 1.8; c.stroke(); c.globalAlpha /= .7; c.font = SERIF(28, 700); c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s > 0 ? 'H' : 'T', 0, 1);
-      c.restore();
+      if (wipe > 0) _cdCoin(c, X20(k), 190, 24, row(Math.min(n, 10) - 1, k), 1, wipe * (1 - bars) * many);
+      if (bars <= 0) _cdCoin(c, X20(k), 190, 24, row(cur, k), clamp((drawn * 23 - k) / 3.2), many);
     }
     // the day's total, written; then its box, marked in its place
     const hs = cnt.map((v) => v * _CD_TILE), full = _CD.map(v => v * (.25 / .4) * H4.hd);
     _cdBars(c, h4X(-4) - 30, 60, hs.map((h, b) => lerp(h, full[b], eio(bars))), { a: 1, tiles: bars <= 0 });
     if (bars <= 0 && n < 10) {
       const tot = coinDay(77, cur, 20), pct = tot * .2, b = (tot + 20) / 2;
-      hand(c, '= ' + (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct).toFixed(1) + '%', 800, 300, { size: 66, col: pct > 0 ? HT.h : pct < 0 ? HT.t : '#2A2A2C', align: 'center', k: clamp((f - .34) / .16), a: many * (1 - clamp((f - .92) / .08)) });
-      if (f > .5) _cdBox(c, h4X(-4) - 30 + b * 60, H4.base - cnt[b] * _CD_TILE, 60, '#1F3F93', (f - .5) / .4);
+      hand(c, '= ' + (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct).toFixed(1) + '%', 800, 300, { size: 66, col: pct > 0 ? HT.h : pct < 0 ? HT.t : '#2A2A2C', align: 'center', k: clamp((f - .48) / .14), a: many * (1 - clamp((f - .95) / .05)) });
+      if (f > .6) _cdBox(c, h4X(-4) - 30 + b * 60, H4.base - cnt[b] * _CD_TILE, 60, '#1F3F93', (f - .6) / .32);
     }
   }
   c.restore(); c.restore();

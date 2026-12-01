@@ -6,7 +6,7 @@
   "kicker": "about 10 min · the risk number on every fund fact sheet, how to read it in your head, and the day its math calls impossible",
   "lede": "Black Monday first: −22.6% in a day, and the math behind every fund's volatility figure still says that cannot happen. Then why finance fell for the coin: two charts nobody can tell apart, ten years of the Dow stacked into a shape, the bell and its sigma. The test at the edges fails (20 days beyond 3 sigma where the bell expects 7), Monday lands past 24 sigma, and the reason is independence. Back on the fact sheet, volatility reads as what it is: a ruler for ordinary days.",
   "source": "Episode 1 redone on 2026-12-01 from the creator's pasted script (seven scenes, an investigation instead of a lecture) and seven sheets of reference frames (docs/statistics-for-finance/ep1/v4/refs). The numbers are the locked Dow figures of the earlier versions (docs/statistics-for-finance/ep1-plan.md).",
-  "duration": 621.589,
+  "duration": 601.375,
   "legend": [
     {
       "color": "#2450A6",
@@ -248,7 +248,7 @@
       "title": "The impossible day",
       "short": "The impossible day",
       "start": 0,
-      "end": 52.401,
+      "end": 29.537,
       "category": "hook",
       "chapter": "hook",
       "camera": {
@@ -260,31 +260,27 @@
       "narration": [
         {
           "id": "p0101",
-          "say": "On Monday, October nineteenth, nineteen eighty-seven, the American stock market lost 22.6% of its value before the closing bell."
+          "say": "On Monday, October nineteenth, nineteen eighty-seven, the stock market lost 22.6% in a single day."
         },
         {
           "id": "p0102",
-          "say": "According to the math Wall Street used to measure risk, a day like that shouldn't happen once in a thousand years. In fact, it shouldn't have happened once in the entire lifetime of the universe."
-        },
-        {
-          "id": "p0103",
-          "say": "You'd think after a miss like that, finance would have thrown the model out."
+          "say": "The math Wall Street used to measure risk said a day like that shouldn't happen once in the entire lifetime of the universe."
         },
         {
           "id": "p0104",
-          "say": "Instead, if you open the fact sheet for almost any index fund or retirement portfolio today, that exact same math is still sitting right near the top, tucked inside one innocent-looking number called volatility."
+          "say": "Yet that same math is still on almost every fund's fact sheet today, inside one number called volatility."
         },
         {
           "id": "p0105",
-          "say": "To understand what that number actually tells you, and the massive blind spot it hides, we have to look at why finance fell in love with a deceptively simple idea: that the stock market behaves like a coin."
+          "say": "To read that number, and see its blind spot, we start with one simple idea: that the stock market behaves like a coin."
         },
         {
           "id": "p0106",
           "pause": "Ref 1d. Is the Stock Market Random? in heavy serif, STATISTICS FOR FINANCE under it, the cobalt ribbon, the sphere at the lower right.",
-          "seconds": 2.5
+          "seconds": 1
         }
       ],
-      "purpose": "Open on Black Monday (−22.6%) and the fact that the risk number on every fund fact sheet still uses the math that called that day impossible. Title by about 45 s.",
+      "purpose": "The hook, in about 27 seconds (52 before 2026-12-01: the channel's videos lose viewers in the first 30 s): Black Monday against the model, the same math on every fund's fact sheet, the question. The two charts come straight after.",
       "visuals": [
         "On \"On Monday, October nineteenth,…\": Ref 1a. Obsidian, a faint trading floor behind a hairline grid; the date and −22.6% in crimson; the lit crimson line falls from its ring.",
         "On \"According to the math…\": Ref 1a. The boxed tag at the ring: A COIN · TEN YEARS / WORST DAY −3.2%.",
@@ -305,38 +301,33 @@
       "link": "Hands its end state to the-coin.",
       "thumb": 0.45,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0101\",\"say\":\"On Monday, October nineteenth, nineteen eighty-seven, the American stock market lost 22.6% of its value before the closing bell.\"},{\"id\":\"p0102\",\"say\":\"According to the math Wall Street used to measure risk, a day like that shouldn't happen once in a thousand years. In fact, it shouldn't have happened once in the entire lifetime of the universe.\"},{\"id\":\"p0103\",\"say\":\"You'd think after a miss like that, finance would have thrown the model out.\"},{\"id\":\"p0104\",\"say\":\"Instead, if you open the fact sheet for almost any index fund or retirement portfolio today, that exact same math is still sitting right near the top, tucked inside one innocent-looking number called volatility.\"},{\"id\":\"p0105\",\"say\":\"To understand what that number actually tells you, and the massive blind spot it hides, we have to look at why finance fell in love with a deceptively simple idea: that the stock market behaves like a coin.\"},{\"id\":\"p0106\",\"pause\":\"Ref 1d. Is the Stock Market Random? in heavy serif, STATISTICS FOR FINANCE under it, the cobalt ribbon, the sphere at the lower right.\",\"seconds\":2.5}]",
-        "duration": 52.401,
+        "signature": "[{\"id\":\"p0101\",\"say\":\"On Monday, October nineteenth, nineteen eighty-seven, the stock market lost 22.6% in a single day.\"},{\"id\":\"p0102\",\"say\":\"The math Wall Street used to measure risk said a day like that shouldn't happen once in the entire lifetime of the universe.\"},{\"id\":\"p0104\",\"say\":\"Yet that same math is still on almost every fund's fact sheet today, inside one number called volatility.\"},{\"id\":\"p0105\",\"say\":\"To read that number, and see its blind spot, we start with one simple idea: that the stock market behaves like a coin.\"},{\"id\":\"p0106\",\"pause\":\"Ref 1d. Is the Stock Market Random? in heavy serif, STATISTICS FOR FINANCE under it, the cobalt ribbon, the sphere at the lower right.\",\"seconds\":1}]",
+        "duration": 29.537,
         "parts": [
           {
             "id": "p0101",
             "start": 0,
-            "end": 8.633
+            "end": 7.441
           },
           {
             "id": "p0102",
-            "start": 8.813,
-            "end": 19.223
-          },
-          {
-            "id": "p0103",
-            "start": 19.403,
-            "end": 23.741
+            "start": 7.621,
+            "end": 13.907
           },
           {
             "id": "p0104",
-            "start": 23.921,
-            "end": 37.217
+            "start": 14.087,
+            "end": 20.976
           },
           {
             "id": "p0105",
-            "start": 37.397,
-            "end": 49.901
+            "start": 21.156,
+            "end": 28.537
           },
           {
             "id": "p0106",
-            "start": 49.901,
-            "end": 52.401
+            "start": 28.537,
+            "end": 29.537
           }
         ]
       },
@@ -346,8 +337,8 @@
       "id": "the-coin",
       "title": "Why the coin was so convincing",
       "short": "The coin",
-      "start": 52.401,
-      "end": 102.154,
+      "start": 29.537,
+      "end": 79.29,
       "category": "mechanism",
       "chapter": "mechanism",
       "camera": {
@@ -443,8 +434,8 @@
       "id": "the-shape",
       "title": "Ten years of prices become a shape",
       "short": "The shape",
-      "start": 102.154,
-      "end": 175.052,
+      "start": 79.29,
+      "end": 152.188,
       "category": "mechanism",
       "chapter": "mechanism",
       "camera": {
@@ -572,8 +563,8 @@
       "id": "the-bell",
       "title": "The bell curve and one hidden rule",
       "short": "The bell",
-      "start": 175.052,
-      "end": 281.218,
+      "start": 152.188,
+      "end": 258.354,
       "category": "mechanism",
       "chapter": "mechanism",
       "camera": {
@@ -701,8 +692,8 @@
       "id": "the-rule-of-16",
       "title": "The Rule of 16",
       "short": "Rule of 16",
-      "start": 281.218,
-      "end": 397.932,
+      "start": 258.354,
+      "end": 375.068,
       "category": "mechanism",
       "chapter": "mechanism",
       "camera": {
@@ -828,8 +819,8 @@
       "id": "the-edges",
       "title": "Testing the edges",
       "short": "The edges",
-      "start": 397.932,
-      "end": 478.591,
+      "start": 375.068,
+      "end": 455.727,
       "category": "twist",
       "chapter": "twist",
       "camera": {
@@ -977,8 +968,8 @@
       "id": "why-it-broke",
       "title": "Why it broke",
       "short": "Why it broke",
-      "start": 478.591,
-      "end": 557.029,
+      "start": 455.727,
+      "end": 534.165,
       "category": "twist",
       "chapter": "twist",
       "camera": {
@@ -1084,8 +1075,8 @@
       "id": "the-blind-spot",
       "title": "How to read a fact sheet",
       "short": "The blind spot",
-      "start": 557.029,
-      "end": 621.589,
+      "start": 534.165,
+      "end": 601.375,
       "category": "close",
       "chapter": "close",
       "camera": {
@@ -1118,6 +1109,11 @@
         {
           "id": "p0705",
           "say": "In the next episode, we'll look at why gaining 50% and losing 50% doesn't leave you back where you started, and the hidden tax that volatility charges every single year."
+        },
+        {
+          "id": "p0707",
+          "pause": "Three seconds with no voice for YouTube's end screen: two empty cards on the desk, each the shape of a video, where the links to the next videos go.",
+          "seconds": 3
         }
       ],
       "purpose": "The checklist: divide annual volatility by sixteen for an ordinary day; it is a ruler for ordinary days only (a coin has no October 1987 in it); read it with the worst drop the fund has lived through, and remember wild days cluster. Bridge to episode 2.",
@@ -1141,8 +1137,8 @@
       "link": "Ends the episode.",
       "thumb": 0.45,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0701\",\"say\":\"So the next time you look at a fund fact sheet and see a number like this, volatility: 15.8% a year, you know what to do. Divide by sixteen: roughly 1% on an ordinary day.\"},{\"id\":\"p0702\",\"say\":\"It's a genuinely useful ruler for telling you how bumpy an ordinary Tuesday is going to feel.\"},{\"id\":\"p0703\",\"say\":\"What it cannot tell you is how bad the worst days get, because quietly baked into that number is the coin model, and a coin simply doesn't have an October nineteen eighty-seven inside it.\"},{\"id\":\"p0706\",\"say\":\"So never read it alone. Check it against the worst drop the fund has actually lived through: that number comes from history, not from a bell curve. And remember that calm stretches promise nothing, because wild days arrive in clusters.\"},{\"id\":\"p0704\",\"say\":\"And here's the part that catches even experienced investors off guard: even if the market never crashes at all, those ordinary everyday swings are still quietly draining your wealth.\"},{\"id\":\"p0705\",\"say\":\"In the next episode, we'll look at why gaining 50% and losing 50% doesn't leave you back where you started, and the hidden tax that volatility charges every single year.\"}]",
-        "duration": 64.56,
+        "signature": "[{\"id\":\"p0701\",\"say\":\"So the next time you look at a fund fact sheet and see a number like this, volatility: 15.8% a year, you know what to do. Divide by sixteen: roughly 1% on an ordinary day.\"},{\"id\":\"p0702\",\"say\":\"It's a genuinely useful ruler for telling you how bumpy an ordinary Tuesday is going to feel.\"},{\"id\":\"p0703\",\"say\":\"What it cannot tell you is how bad the worst days get, because quietly baked into that number is the coin model, and a coin simply doesn't have an October nineteen eighty-seven inside it.\"},{\"id\":\"p0706\",\"say\":\"So never read it alone. Check it against the worst drop the fund has actually lived through: that number comes from history, not from a bell curve. And remember that calm stretches promise nothing, because wild days arrive in clusters.\"},{\"id\":\"p0704\",\"say\":\"And here's the part that catches even experienced investors off guard: even if the market never crashes at all, those ordinary everyday swings are still quietly draining your wealth.\"},{\"id\":\"p0705\",\"say\":\"In the next episode, we'll look at why gaining 50% and losing 50% doesn't leave you back where you started, and the hidden tax that volatility charges every single year.\"},{\"id\":\"p0707\",\"pause\":\"Three seconds with no voice for YouTube's end screen: two empty cards on the desk, each the shape of a video, where the links to the next videos go.\",\"seconds\":3}]",
+        "duration": 67.21,
         "parts": [
           {
             "id": "p0701",
@@ -1173,6 +1169,11 @@
             "id": "p0705",
             "start": 54.024,
             "end": 64.21
+          },
+          {
+            "id": "p0707",
+            "start": 64.21,
+            "end": 67.21
           }
         ]
       },
@@ -2927,8 +2928,8 @@
       {
         "id": "mx4jig6jjblg",
         "n": 1,
-        "start": 62.625,
-        "end": 62.667,
+        "start": 39.76,
+        "end": 39.8,
         "text": "fix\n[Area: x 5–8%, y 46–64% of the frame; frame 1503 at 24 fps; take the-coin@sff]",
         "at": 1796120065387,
         "done": {
@@ -2939,8 +2940,8 @@
       {
         "id": "mx4jij0wy4um",
         "n": 2,
-        "start": 62.625,
-        "end": 62.667,
+        "start": 39.76,
+        "end": 39.8,
         "text": "fix\n[Area: x 51–54%, y 47–61% of the frame; frame 1503 at 24 fps; take the-coin@sff]",
         "at": 1796120069072,
         "done": {
@@ -2951,8 +2952,8 @@
       {
         "id": "mx4jktmlw4kp",
         "n": 3,
-        "start": 69,
-        "end": 69.042,
+        "start": 46.14,
+        "end": 46.18,
         "text": "lets bg fix by adding blur on top of it so its not visible that its broken text\n[Area: x 20–99%, y 2–14% of the frame; frame 1656 at 24 fps; covers pic \"sff-newsprint\"; take the-coin@sff]",
         "at": 1796120176125,
         "done": {
@@ -2963,8 +2964,8 @@
       {
         "id": "mx4jlkqzeh01",
         "n": 4,
-        "start": 73.5,
-        "end": 73.542,
+        "start": 50.64,
+        "end": 50.68,
         "text": "fix\n[Area: x 4–16%, y 59–79% of the frame; frame 1764 at 24 fps; take the-coin@sff]",
         "at": 1796120211275,
         "done": {
@@ -2975,8 +2976,8 @@
       {
         "id": "mx4jo90o7ytf",
         "n": 5,
-        "start": 80.042,
-        "end": 80.083,
+        "start": 57.18,
+        "end": 57.22,
         "text": "fix overflow text, and lets make random walk chart look like there is bullish breakout, now line just cross in the middle and what we highlight as breakout visually is not\n[Area: x 64–100%, y 21–63% of the frame; frame 1921 at 24 fps; take the-coin@sff]",
         "at": 1796120336040,
         "done": {
@@ -2987,8 +2988,8 @@
       {
         "id": "mx4jqkb82zyk",
         "n": 6,
-        "start": 105.75,
-        "end": 105.792,
+        "start": 82.89,
+        "end": 82.93,
         "text": "look too flat, make paper cast small shadow and also lets find some real image of table data like this, cause its visible that its generated broken text\n[Area: x 0–43%, y 0–32% of the frame; frame 2538 at 24 fps; covers pic \"sff-newsprint\", pic \"sff-newsprint\"; take the-shape@sff]",
         "at": 1796120443988,
         "done": {
@@ -2999,8 +3000,8 @@
       {
         "id": "mx4jqzrmtbpn",
         "n": 7,
-        "start": 107.792,
-        "end": 107.833,
+        "start": 84.93,
+        "end": 84.97,
         "text": "what is that number\n[Area: x 25–32%, y 84–91% of the frame; frame 2587 at 24 fps; covers pic \"sff-newsprint\", pic \"sff-newsprint\"; take the-shape@sff]",
         "at": 1796120464019,
         "done": {
@@ -3011,8 +3012,8 @@
       {
         "id": "mx4jr6bzqhgg",
         "n": 8,
-        "start": 107.792,
-        "end": 107.833,
+        "start": 84.93,
+        "end": 84.97,
         "text": "what is that number\n[Area: x 83–92%, y 6–13% of the frame; frame 2587 at 24 fps; covers pic \"sff-newsprint\", pic \"sff-newsprint\"; take the-shape@sff]",
         "at": 1796120472528,
         "done": {
@@ -3023,8 +3024,8 @@
       {
         "id": "mx4js5t0vfzz",
         "n": 9,
-        "start": 111.5,
-        "end": 111.542,
+        "start": 88.64,
+        "end": 88.68,
         "text": "make lense as real 3d object distorting / zooming\n[Area: x 64–98%, y 11–61% of the frame; frame 2676 at 24 fps; covers pic \"sff-newsprint\", pic \"sff-newsprint\", pic \"sff-lens-shadow\", pic \"sff-lens\"; take the-shape@sff]",
         "at": 1796120518500,
         "image": "refs/image-1796120640327.png",
@@ -3039,8 +3040,8 @@
       {
         "id": "mx4jyc3ytyll",
         "n": 10,
-        "start": 150.542,
-        "end": 152.208,
+        "start": 127.68,
+        "end": 129.34,
         "text": "make as close to ref as possible\n[Area: x 0–100%, y 0–100% of the frame; frames 3613–3652 at 24 fps; take the-shape@sff]",
         "at": 1796120806606,
         "image": "refs/image-1796121080382.png",
@@ -3055,8 +3056,8 @@
       {
         "id": "mx4jza357d5e",
         "n": 11,
-        "start": 157.208,
-        "end": 157.25,
+        "start": 134.34,
+        "end": 134.39,
         "text": "lets highlight burs around 0 with color for few seconds of narration\n[Area: x 39–62%, y 7–97% of the frame; frame 3773 at 24 fps; take the-shape@sff]",
         "at": 1796120850642,
         "done": {
@@ -3067,8 +3068,8 @@
       {
         "id": "mx4k0djy1kgm",
         "n": 12,
-        "start": 181.17,
-        "end": 181.22,
+        "start": 158.31,
+        "end": 158.36,
         "text": "imrpove videlity of this explanation, make it as close as possible to ref\n[Area: x 16–83%, y 9–93% of the frame; frame 4340 at 24 fps; take the-bell@sff]",
         "at": 1796120901790,
         "image": "refs/image-1796121131621.png",
@@ -3083,8 +3084,8 @@
       {
         "id": "mx4k1deod7j2",
         "n": 13,
-        "start": 181.39,
-        "end": 181.44,
+        "start": 158.53,
+        "end": 158.58,
         "text": "why single flip would give 2 bars, it would give 1 no?\n[Area: x 29–70%, y 21–85% of the frame; frame 4345 at 24 fps; take the-bell@sff]",
         "at": 1796120948256,
         "done": {
@@ -3095,8 +3096,8 @@
       {
         "id": "mx4k301m151o",
         "n": 14,
-        "start": 188.01,
-        "end": 188.06,
+        "start": 165.15,
+        "end": 165.2,
         "text": "lets add animation of fliping or something else for more engaging visuals\n[Area: x 16–85%, y 2–94% of the frame; frame 4495 at 24 fps; take the-bell@sff]",
         "at": 1796121024250,
         "done": {
@@ -3107,8 +3108,8 @@
       {
         "id": "mx4k7evm2xss",
         "n": 15,
-        "start": 208.48,
-        "end": 208.53,
+        "start": 185.62,
+        "end": 185.67,
         "text": "shade should be on bot right as on ref\n[Area: x 7–96%, y 2–93% of the frame; frame 4959 at 24 fps; take the-bell@sff]",
         "image": "refs/image-1796121219251.png",
         "images": [
@@ -3123,8 +3124,8 @@
       {
         "id": "mx4k8tkru9yl",
         "n": 16,
-        "start": 214.31,
-        "end": 214.35,
+        "start": 191.45,
+        "end": 191.49,
         "text": "make arrws half transparent so curve more visible\n[Area: x 17–80%, y 15–86% of the frame; frame 5091 at 24 fps; take the-bell@sff]",
         "at": 1796121295803,
         "done": {
@@ -3135,8 +3136,8 @@
       {
         "id": "mx4k9rqf6h15",
         "n": 17,
-        "start": 236.68,
-        "end": 236.72,
+        "start": 213.82,
+        "end": 213.86,
         "text": "make it as close to ref as possible\n[Area: x 4–99%, y 4–97% of the frame; frame 5598 at 24 fps; take the-bell@sff]",
         "image": "refs/image-1796121339718.png",
         "images": [
@@ -3151,8 +3152,8 @@
       {
         "id": "mx4kafszwedx",
         "n": 18,
-        "start": 246.34,
-        "end": 246.38,
+        "start": 223.48,
+        "end": 223.52,
         "text": "its bad explanation of standart deviation\n[Area: x 59–90%, y 22–63% of the frame; frame 5817 at 24 fps; take the-bell@sff]",
         "at": 1796121371267,
         "done": {
@@ -3163,8 +3164,8 @@
       {
         "id": "mx4kbo0qb394",
         "n": 19,
-        "start": 267.87,
-        "end": 267.91,
+        "start": 245.01,
+        "end": 245.05,
         "text": "match ref more and for 3 seconds nothing happens on screen\n[Area: x 5–98%, y 3–90% of the frame; frame 6305 at 24 fps; take the-bell@sff]",
         "image": "refs/image-1796121428068.png",
         "images": [
@@ -3179,8 +3180,8 @@
       {
         "id": "mx4kco4petmo",
         "n": 20,
-        "start": 406,
-        "end": 406.04,
+        "start": 383.14,
+        "end": 383.18,
         "text": "not matching ref\n[Area: x 2–99%, y 3–97% of the frame; frame 6801 at 24 fps; covers pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\", pic \"sff-ball-crimson\"; take the-edges@sff]",
         "image": "refs/image-1796121475018.png",
         "images": [
@@ -3195,8 +3196,8 @@
       {
         "id": "mx4ker3ke03z",
         "n": 21,
-        "start": 475.29,
-        "end": 475.33,
+        "start": 452.43,
+        "end": 452.47,
         "text": "with zooming text is going like through a stairs animation\n[Area: x 33–92%, y 12–53% of the frame; frame 8464 at 24 fps; take the-edges@sff]",
         "at": 1796121572528,
         "done": {
@@ -3207,8 +3208,8 @@
       {
         "id": "mx4kfb5bqt09",
         "n": 22,
-        "start": 481.62,
-        "end": 481.66,
+        "start": 458.76,
+        "end": 458.8,
         "text": "again too long nothing hapens on the screen\n[Area: x 8–95%, y 5–94% of the frame; frame 8616 at 24 fps; take why-it-broke@sff]",
         "at": 1796121598511,
         "done": {
@@ -3219,8 +3220,8 @@
       {
         "id": "mx4kgdie66o4",
         "n": 23,
-        "start": 506.12,
-        "end": 506.16,
+        "start": 483.26,
+        "end": 483.3,
         "text": "dont let arrows overflow box\n[Area: x 6–96%, y 7–41% of the frame; frame 9204 at 24 fps; covers pic \"sff-newsprint\"; take why-it-broke@sff]",
         "at": 1796121648230,
         "done": {
@@ -3231,8 +3232,8 @@
       {
         "id": "mx4khlcv75sm",
         "n": 24,
-        "start": 539.83,
-        "end": 539.87,
+        "start": 516.97,
+        "end": 517.01,
         "text": "move higher so there is no overflow\n[Area: x 8–95%, y 16–30% of the frame; frame 10013 at 24 fps; take why-it-broke@sff]",
         "at": 1796121705056,
         "done": {
@@ -3243,8 +3244,8 @@
       {
         "id": "mx4kioztf62y",
         "n": 25,
-        "start": 571.45,
-        "end": 571.52,
+        "start": 549.18,
+        "end": 549.25,
         "text": "this phrase might not be clear what it means\n[Area: x 76–97%, y 62–78% of the frame; frame 10682 at 24 fps; take the-blind-spot@sff]",
         "at": 1796121756425,
         "done": {
@@ -3255,8 +3256,8 @@
       {
         "id": "mx4kkhdlfhhf",
         "n": 26,
-        "start": 590.83,
-        "end": 590.88,
+        "start": 569.36,
+        "end": 569.41,
         "text": "lets match a ref in terms of visaul design and 3d\n[Area: x 3–99%, y 1–98% of the frame; frame 11026 at 24 fps; covers pic \"sff-coin-heads\"; take the-blind-spot@sff]",
         "image": "refs/image-1796121838218.png",
         "images": [
@@ -3271,8 +3272,8 @@
       {
         "id": "mx4nn8c4myej",
         "n": 27,
-        "start": 49.625,
-        "end": 49.667,
+        "start": 27.97,
+        "end": 28,
         "text": "make it match ref\n[Area: x 2–98%, y 2–100% of the frame; frame 1191 at 24 fps; take impossible-day@desk]",
         "image": "refs/image-1796127002605.png",
         "images": [
@@ -3287,8 +3288,8 @@
       {
         "id": "mx4nnnltjck2",
         "n": 28,
-        "start": 21.875,
-        "end": 21.917,
+        "start": 12.33,
+        "end": 12.35,
         "text": "match ref\n[Area: x 8–62%, y 3–94% of the frame; frame 525 at 24 fps; covers pic \"sff-floor\"; take impossible-day@desk]",
         "image": "refs/image-1796127026224.png",
         "images": [
@@ -3303,8 +3304,8 @@
       {
         "id": "mx4v8rfdimea",
         "n": 29,
-        "start": 90.458,
-        "end": 90.5,
+        "start": 67.59,
+        "end": 67.64,
         "text": "make flip animation a bit slower and coin fly a bit higher like real gravity affects it\n[Area: x 31–67%, y 5–68% of the frame; frame 2171 at 24 fps; take the-coin@desk]",
         "at": 1796139768794,
         "done": {
@@ -3315,8 +3316,8 @@
       {
         "id": "mx4va50zjevt",
         "n": 30,
-        "start": 104.292,
-        "end": 104.333,
+        "start": 81.43,
+        "end": 81.47,
         "text": "add more spacings between columns rows and paddings from text to paper border, apply to both papers on scene\n[Area: x 0–37%, y 0–46% of the frame; frame 2503 at 24 fps; covers decade \"decade\"; take the-shape@desk]",
         "at": 1796139833075,
         "done": {
@@ -3327,8 +3328,8 @@
       {
         "id": "mx4vb61cl1c5",
         "n": 31,
-        "start": 107.375,
-        "end": 107.417,
+        "start": 84.51,
+        "end": 84.55,
         "text": "put dow on left top corner, and number 820 and 2247 on y axis\n[Area: x 26–43%, y 83–88% of the frame; frame 2577 at 24 fps; covers decade \"decade\"; take the-shape@desk]",
         "at": 1796139881041,
         "done": {
@@ -3339,8 +3340,8 @@
       {
         "id": "mx4vjh10ga3o",
         "n": 32,
-        "start": 147.667,
-        "end": 147.708,
+        "start": 124.8,
+        "end": 124.84,
         "text": "speed up animation of building hsitorgram a bit\n\nand make histogram look exactly like on ref, like each bar on the righ is a bit higher then 1 on the left so its cast a bit of shadow, and colors of bars as well should change like on ref, make sure during histogram build animation bars alradyin 3d with shadows , so there is no need to transition, on every other scene later lets use same host style\n[Area: x 19–87%, y 19–88% of the frame; frame 3544 at 24 fps; covers decade \"decade\"; take the-shape@desk]",
         "image": "refs/image-1796140179366.png",
         "images": [
@@ -3355,8 +3356,8 @@
       {
         "id": "mx4vkifbqhsl",
         "n": 33,
-        "start": 158.375,
-        "end": 158.417,
+        "start": 135.51,
+        "end": 135.55,
         "text": "all 8 bars should be highlighted, but not with color but rather tails got a bit dimmed/transparent\n[Area: x 39–61%, y 3–84% of the frame; frame 3801 at 24 fps; take the-shape@desk]",
         "at": 1796140316999,
         "done": {
@@ -3367,8 +3368,8 @@
       {
         "id": "mx4vm48crlnp",
         "n": 34,
-        "start": 176.792,
-        "end": 176.833,
+        "start": 153.93,
+        "end": 153.97,
         "text": "lets make it as glass material, where on top of it we use marker to draw histogram\n[Area: x 14–86%, y 4–94% of the frame; frame 4243 at 24 fps; covers coinday \"coinday\"; take the-bell@desk]",
         "at": 1796140391916,
         "done": {
@@ -3379,8 +3380,8 @@
       {
         "id": "mx4vn6n1wc7j",
         "n": 35,
-        "start": 183.667,
-        "end": 183.708,
+        "start": 160.8,
+        "end": 160.84,
         "text": "could we use a bit of color to show h is green t is red, or other colors so they match style, but not too saturated\n[Area: x 17–83%, y 19–28% of the frame; frame 4408 at 24 fps; covers coinday \"coinday\"; take the-bell@desk]",
         "at": 1796140441693,
         "done": {
@@ -3391,8 +3392,8 @@
       {
         "id": "mx4vnuaphrrh",
         "n": 36,
-        "start": 204.5,
-        "end": 204.542,
+        "start": 181.64,
+        "end": 181.68,
         "text": "lets make this line dashed\n[Area: x 48–51%, y 58–80% of the frame; frame 4908 at 24 fps; covers pushes \"pushes\"; take the-bell@desk]",
         "at": 1796140472353,
         "done": {
@@ -3403,8 +3404,8 @@
       {
         "id": "mx4vp4szok2m",
         "n": 37,
-        "start": 237.167,
-        "end": 237.208,
+        "start": 214.3,
+        "end": 214.34,
         "text": "lets mark what x axis is\n[Area: x 44–85%, y 61–72% of the frame; frame 5692 at 24 fps; covers decade \"decade\", bell \"bell\"; take the-bell@desk]",
         "at": 1796140532627,
         "done": {
@@ -3415,8 +3416,8 @@
       {
         "id": "mx4vpz2ejnrc",
         "n": 38,
-        "start": 245.208,
-        "end": 245.25,
+        "start": 222.34,
+        "end": 222.39,
         "text": "lets instead of watercolor like fill use some dashed background\n[Area: x 49–84%, y 28–69% of the frame; frame 5885 at 24 fps; covers decade \"decade\", bell \"bell\"; take the-bell@desk]",
         "at": 1796140571846,
         "done": {
@@ -3427,8 +3428,8 @@
       {
         "id": "mx4vtezjrld0",
         "n": 39,
-        "start": 372.19,
-        "end": 372.24,
+        "start": 349.33,
+        "end": 349.38,
         "text": "same comment add spacings\n[Area: x 18–83%, y 64–86% of the frame; frame 8484 at 24 fps; covers rule16 \"rule16\"; take the-rule-of-16@desk]",
         "at": 1796140732447,
         "done": {
@@ -3439,8 +3440,8 @@
       {
         "id": "mx4vuskb6voo",
         "n": 40,
-        "start": 406.82,
-        "end": 406.86,
+        "start": 383.96,
+        "end": 384,
         "text": "lets allight vertically bals, make them 2x smaller , and not shiny\n[Area: x 35–83%, y 19–62% of the frame; frame 9188 at 24 fps; covers edges \"edges\"; take the-edges@desk]",
         "at": 1796140796699,
         "done": {
@@ -3451,8 +3452,8 @@
       {
         "id": "mx4vvyiw6cmu",
         "n": 41,
-        "start": 412.36,
-        "end": 412.4,
+        "start": 389.5,
+        "end": 389.54,
         "text": "this text hierarchy does not match narration\n[Area: x 20–79%, y 3–28% of the frame; frame 9321 at 24 fps; covers edges \"edges\"; take the-edges@desk]",
         "at": 1796140851080,
         "done": {
@@ -3463,8 +3464,8 @@
       {
         "id": "mx4vyuxakmm7",
         "n": 42,
-        "start": 515.53,
-        "end": 515.57,
+        "start": 492.67,
+        "end": 492.71,
         "text": "lets add on the right side some candle stick chart that visualaize narration of drop in market, so arrows starting allign malke sense visually\n[Area: x 25–97%, y 3–88% of the frame; frame 11797 at 24 fps; covers herding \"herding\"; take why-it-broke@desk]",
         "at": 1796140986382,
         "done": {
@@ -3475,8 +3476,8 @@
       {
         "id": "mx4w218ud4b4",
         "n": 43,
-        "start": 585.07,
-        "end": 585.11,
+        "start": 563.36,
+        "end": 563.4,
         "text": "match exactly, coin stay same but lighting and rest is exact\n[Area: x 4–96%, y 19–98% of the frame; frame 13466 at 24 fps; covers split \"split\"; take the-blind-spot@desk]",
         "image": "refs/image-1796141115299.png",
         "images": [
@@ -3491,8 +3492,8 @@
       {
         "id": "mx4w3kp6sler",
         "n": 44,
-        "start": 614.86,
-        "end": 614.9,
+        "start": 594.37,
+        "end": 594.42,
         "text": "lets use blue color as representation of gain 50% in oposition to re -50%\n[Area: x 22–41%, y 28–64% of the frame; frame 14181 at 24 fps; take the-blind-spot@desk]",
         "at": 1796141206410,
         "done": {
@@ -3503,8 +3504,8 @@
       {
         "id": "mx4yitbmuxwa",
         "n": 45,
-        "start": 313.65,
-        "end": 313.71,
+        "start": 290.79,
+        "end": 290.85,
         "text": "still not clear \"volatilityt does not grow in a sraight line but in square root of time\", we need to explain it visually, and animation of filling square is too long, also should not we mark up blue down red?\n[Area: x 5–91%, y 1–91% of the frame; frame 7361 at 24 fps; take the-rule-of-16@desk]",
         "at": 1796145276659,
         "done": {
@@ -3515,8 +3516,8 @@
       {
         "id": "mx4zmy2gqbay",
         "n": 46,
-        "start": 428.333,
-        "end": 428.375,
+        "start": 405.47,
+        "end": 405.51,
         "text": "fix\n[Area: x 78–83%, y 56–63% of the frame; frame 10280 at 24 fps; covers edges \"edges\"; take the-edges@desk]",
         "at": 1796147149048,
         "done": {
@@ -3527,8 +3528,8 @@
       {
         "id": "mx4znfi5vxaq",
         "n": 47,
-        "start": 434.708,
-        "end": 434.75,
+        "start": 411.84,
+        "end": 411.89,
         "text": "where it points?\n[Area: x 67–77%, y 42–60% of the frame; frame 10433 at 24 fps; covers edges \"edges\"; take the-edges@desk]",
         "at": 1796147171645,
         "done": {
@@ -3539,8 +3540,8 @@
       {
         "id": "mx4zpevercdd",
         "n": 48,
-        "start": 503.667,
-        "end": 503.708,
+        "start": 480.8,
+        "end": 480.84,
         "text": "3rd mark not needed cause camera dont show it anyway\n[Area: x 1–7%, y 13–26% of the frame; frame 12088 at 24 fps; covers fat \"fat\"; take why-it-broke@desk]",
         "at": 1796147264138,
         "done": {
@@ -3551,8 +3552,8 @@
       {
         "id": "mx4zu64pnwkv",
         "n": 49,
-        "start": 439.125,
-        "end": 439.167,
+        "start": 416.26,
+        "end": 416.3,
         "text": "we naratte that prices slid through opening bell ... but visually we show just line with sigma\n[Area: x 9–96%, y 0–93% of the frame; frame 10539 at 24 fps; covers desk \"desk\"; take the-edges@desk]",
         "at": 1796147486089,
         "done": {
@@ -3563,8 +3564,8 @@
       {
         "id": "mx52bks9ci1a",
         "n": 50,
-        "start": 581.917,
-        "end": 581.958,
+        "start": 560.08,
+        "end": 560.12,
         "text": "slide camera to right on dark paper instead of using vertical plane transition to show dark visual scene\n[Area: x 12–99%, y 3–95% of the frame; frame 13966 at 24 fps; covers limits \"limits\", split \"split\"; take the-blind-spot@collage]",
         "at": 1796151657465,
         "done": {
@@ -3575,8 +3576,8 @@
       {
         "id": "mx52c6eg16r8",
         "n": 51,
-        "start": 602.792,
-        "end": 602.833,
+        "start": 581.81,
+        "end": 581.85,
         "text": "leave a bit of spacing\n[Area: x 2–10%, y 5–98% of the frame; frame 14467 at 24 fps; covers teaser \"teaser\"; take the-blind-spot@collage]",
         "at": 1796151685481,
         "done": {
@@ -3587,20 +3588,131 @@
       {
         "id": "mx52dbv4ip5n",
         "n": 52,
-        "start": 173.833,
-        "end": 173.875,
+        "start": 150.97,
+        "end": 151.01,
         "text": "better to put 820 and 2247 in the beggining and end of curve and 10 years on x axis\n[Area: x 61–99%, y 11–68% of the frame; frame 4172 at 24 fps; covers decade \"decade\"; take the-shape@collage]",
         "at": 1796151739216,
         "done": {
           "at": 1796152092878,
           "reply": "820 stands at the start of the curve and 2,247 at its end, and the 10 years are an axis under it with ten ticks. The old line \"820 → 2,247 in ten years\" is gone. In both takes."
         }
+      },
+      {
+        "id": "mx5409m8igmc",
+        "n": 53,
+        "start": 163.68,
+        "end": 163.72,
+        "text": "lets dont use green color as we used blue as bullish, also lets make coins as marker animated so its consistent\n[Area: x 17–82%, y 15–35% of the frame; frame 4477 at 24 fps; covers coinday \"coinday\"; take the-bell@collage]",
+        "at": 1796154489008,
+        "done": {
+          "at": 1796155619029,
+          "reply": "No green is left: heads and gains are blue, tails and losses red, here and on the two bars before it. The twenty coins are drawn on the glass in the marker, rim then letter, one after another, wiped for the next day; six days instead of eight so each can be read. I also found the row was showing the next day while the total was for this one; it now adds up."
+        }
       }
     ],
-    "lastNote": 52
+    "lastNote": 53
   },
   "assetFolders": [
     "3D kit",
     "Pictures"
-  ]
+  ],
+  "edit": {
+    "version": 1,
+    "duck": {
+      "on": true,
+      "amount": -6,
+      "attack": 0.15,
+      "lookahead": 0.05,
+      "release": 0.35
+    },
+    "music": [
+      {
+        "id": "m-hook",
+        "asset": "music/mx54io80coz.wav",
+        "start": 0,
+        "end": 29.537,
+        "anchor": {
+          "from": {
+            "scene": "impossible-day"
+          }
+        },
+        "gain": -1.4,
+        "loop": false,
+        "duck": true,
+        "srcIn": 3.3,
+        "fadeIn": 0.8
+      },
+      {
+        "id": "m-explain",
+        "asset": "music/mx54h3iq1h4.wav",
+        "start": 29.537,
+        "end": 258.354,
+        "anchor": {
+          "from": {
+            "scene": "the-coin"
+          },
+          "to": {
+            "scene": "the-bell"
+          }
+        },
+        "gain": 1.6,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3
+      },
+      {
+        "id": "m-rule",
+        "asset": "music/mx54jwub8lp.wav",
+        "start": 258.354,
+        "end": 375.068,
+        "anchor": {
+          "from": {
+            "scene": "the-rule-of-16"
+          }
+        },
+        "gain": 0.1,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3
+      },
+      {
+        "id": "m-twist",
+        "asset": "music/mx54k7ebpvg.wav",
+        "start": 375.068,
+        "end": 534.165,
+        "anchor": {
+          "from": {
+            "scene": "the-edges"
+          },
+          "to": {
+            "scene": "why-it-broke"
+          }
+        },
+        "gain": 0.6,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3
+      },
+      {
+        "id": "m-close",
+        "asset": "music/mx54j2ozec2.wav",
+        "start": 534.165,
+        "end": 601.375,
+        "anchor": {
+          "from": {
+            "scene": "the-blind-spot"
+          }
+        },
+        "gain": -1.5,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3,
+        "srcIn": 1.5,
+        "fadeOut": 1.8
+      }
+    ],
+    "buses": {
+      "music": -2.5
+    }
+  }
 }

@@ -18,6 +18,10 @@
   {"at":[41.736,60.193],"ids":["decade"],"why":"stacked by size, the static has a shape"},
   {"at":[60.193,72.898],"ids":["decade"],"why":"the centre sits a hair right of zero: +0.04% a day, which nearly tripled the Dow"}
  ],
- "dim": "3d",
- "made": {"by":"hand","at":1796150390974}
+ "made": {
+  "by": "hand",
+  "at": 1796155148251,
+  "notes": "v4 SC 03 staged by hand after the creator's reference sheet 3 (scripts/sff3d/takes/03-the-shape.mjs)."
+ },
+ "dim": "3d"
 }

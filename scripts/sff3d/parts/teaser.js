@@ -1,5 +1,7 @@
 // The bridge to episode 2 (reference 7d): on ruled paper, a stone block up 50% from the line, a crimson block down 50%
-// from there, and the hatched gap it ends below the line: −25%. EPISODE 2.
+// from there, and the hatched gap it ends below the line: −25%. EPISODE 2. At the end (`end`) all of it draws back to
+// the left, and two empty cards the shape of a video come in at the right for YouTube's end screen: each opening is
+// 620 × 349 of the 1600 × 900 page (38.75% of the frame's width), middles at (1226, 245) and (1226, 655); `next` the hand's note.
 function _tsBlock(c, x, y0, y1, w, cols) {
   // a block of card from y0 to y1 (its point at y1), lit from the upper left, with its shade
   const up = y1 < y0, tip = 34 * (up ? -1 : 1), body = y1 - tip, z = _zoom(c);
@@ -10,14 +12,29 @@ function _tsBlock(c, x, y0, y1, w, cols) {
   const g = c.createLinearGradient(x - w / 2, 0, x + w / 2, 0); g.addColorStop(0, cols[0]); g.addColorStop(.3, cols[1]); g.addColorStop(.7, cols[1]); g.addColorStop(1, cols[2]); c.fillStyle = g; pth(0, 0); c.fill();
   c.fillStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.moveTo(x - w / 2, y0); c.lineTo(x - w / 2 + 10, y0); c.lineTo(x - w / 2 + 10, body); c.lineTo(x - w / 2, body); c.closePath(); c.fill();
 }
+const _TS_END = { x: 1226, w: 620, h: 349, ys: [245, 655] };
+function _tsEnd(c, k, nx) {
+  if (k <= 0) return; const E = _TS_END, dk = kxOn();
+  E.ys.forEach((y, i) => {
+    const q = 1 - Math.pow(1 - clamp(k * 1.5 - i * .5), 3); if (q <= 0) return; const dx = 1100 * (1 - q);
+    sheet(c, E.x + dx, y, E.w + 36, E.h + 36, { lift: 13, r: 4, kx: { col: '#F7F1E2' } }, (g) => {
+      g.fillStyle = dk ? '#D9BF97' : '#E6DBC2'; g.fillRect(-E.w / 2, -E.h / 2, E.w, E.h); if (dk && typeof kxStuff === 'function') kxStuff(g, 'cl-kraft', -E.w / 2, -E.h / 2, E.w, E.h, .55, 1);
+      g.strokeStyle = 'rgba(60,48,30,.35)'; g.lineWidth = 2; g.strokeRect(-E.w / 2, -E.h / 2, E.w, E.h);
+      g.strokeStyle = '#2A2620'; g.lineWidth = 6; g.lineJoin = 'round'; g.globalAlpha *= .5; g.beginPath(); g.moveTo(-24, -36); g.lineTo(40, 0); g.lineTo(-24, 36); g.closePath(); g.stroke();
+    });
+  });
+  if (nx > 0) { const col = dk ? '#F1EADB' : '#1F1D1A'; hand(c, 'watch next', 450, 780, { size: 64, col, align: 'center', k: clamp(nx * 1.7) }); handArrow(c, 588, 776, 866, 716, clamp(nx * 2.4 - 1.4), { col, lw: 4, bend: .22, head: 18 }); }
+}
 function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), bs = clamp(ch.base || 0), sw = clamp(ch.swing || 0), up = clamp(ch.up || 0), dn = clamp(ch.down || 0), gp = clamp(ch.gap || 0), ep = clamp(ch.ep || 0), Y0 = 520, U = 4.4;
+  const nd = clamp(ch.end || 0), en = nd < .5 ? 4 * nd * nd * nd : 1 - Math.pow(-2 * nd + 2, 3) / 2, at2 = (x0, y0, s0, s1) => { const s = lerp(s0, s1, en); c.translate(lerp(x0, 506, en), lerp(y0, 440, en)); c.scale(s, s); };
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
+  if (!kxOn()) { c.save(); _tsEnd(c, nd, clamp(ch.next || 0)); c.restore(); at2(800, 470, 1, .5); c.translate(-800, -470); }
   if (kxOn()) {
     // a torn black sheet, a red one, and on them the card
     const k = clamp(bs * 1.6), kk = e(k); if (k <= 0) { c.restore(); return; }
-    sheet(c, 830 + 1900 * (1 - kk), 470, 1560, 960, { lift: 14, rot: .006, kx: { torn: 'l', dark: 1 } }); c.translate(858, 470); c.scale(.9, .9); c.translate(-800, -462); sheet(c, 820 + 2100 * (1 - kk), 470, 1400, 800, { lift: 12, rot: .02, kx: { col: '#B6333C' } });
+    sheet(c, 830 + 1900 * (1 - kk), 470, 1560, 960, { lift: 14, rot: .006, kx: { torn: 'l', dark: 1 } }); c.save(); _tsEnd(c, nd, clamp(ch.next || 0)); c.restore(); at2(858, 470, .9, .48); c.translate(-800, -462); sheet(c, 820 + 2100 * (1 - kk), 470, 1400, 800, { lift: 12, rot: .02, kx: { col: '#B6333C' } });
     sheet(c, 800 + 2300 * (1 - kk), 462, 1380, 800, { lift: 14, rot: -.008, kx: { col: '#F7F1E2', clip: [600, -396, .12, 1.5] } }, (g) => { g.fillStyle = 'rgba(206,172,124,' + (.75 * ep).toFixed(2) + ')'; g.fillRect(-690, -400, 1380, 108); });
   }
   c.save(); c.globalAlpha *= .55 * bs; c.strokeStyle = DESK.gridInk; c.lineWidth = 1; c.beginPath(); for (let gy = 140; gy <= 800; gy += 72) { c.moveTo(150, gy + .5); c.lineTo(1450, gy + .5); } c.stroke(); c.restore();

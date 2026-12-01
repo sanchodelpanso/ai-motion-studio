@@ -1,7 +1,7 @@
 {
  "$name": "the-blind-spot@desk",
  "scene": "the-blind-spot",
- "length": 64.56,
+ "length": 67.21,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk.","at":{"x":0,"y":0,"z":0}},
@@ -19,11 +19,12 @@
   {"at":[13.208,24.704],"ids":["limits"],"why":"a ruler for ordinary days; no word on the worst ones"},
   {"at":[24.704,28.69],"ids":["split"],"why":"a coin, and October 1987"},
   {"at":[28.69,43.394],"ids":["fund"],"why":"read it with the worst drop it has lived through, and remember calm does not last"},
-  {"at":[43.394,64.56],"ids":["teaser"],"why":"next: why +50% then −50% leaves you at −25%"}
+  {"at":[43.394,61.369],"ids":["teaser"],"why":"next: why +50% then −50% leaves you at −25%"},
+  {"at":[61.369,67.21],"ids":["teaser"],"why":"two empty cards for the next videos"}
  ],
  "made": {
   "by": "hand",
-  "at": 1796152082257,
+  "at": 1796155148372,
   "notes": "v4 SC 07 staged by hand after the creator's reference sheet 7 (scripts/sff3d/takes/07-the-blind-spot.mjs)."
  },
  "dim": "3d"

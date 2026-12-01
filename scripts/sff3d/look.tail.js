@@ -48,8 +48,8 @@ function h4Axis(c, o = {}) {
 // it (lv 0, 1, …), so that they stand in straight columns. h4FarIn[b]: how many of them bin b holds.
 function h4Far() { const days = []; RET.forEach((r, j) => { const z = (r - MU) / SIG; if (Math.abs(z) > 3) days.push({ j, r, z, az: Math.abs(z), b: Q4.of[j], x: H4.x0 + (Q4.of[j] + .5) * H4.bw }); }); const n = {}; days.sort((a, b) => a.az - b.az); for (const d of days) d.lv = (n[d.b] = (n[d.b] || 0) + 1) - 1; return days; }
 const h4FarIn = (() => { const n = new Array(Q4.n).fill(0); for (const d of h4Far()) n[d.b]++; return n; })();
-// the coin's two sides where they are told apart: muted green and red
-const HT = { h: '#4F8A6B', t: '#B25A4E', hCoin: ['#E0E8DE', '#B3C7B7', '#8AA593'], tCoin: ['#EFDFD6', '#D4B4A9', '#B18B80'], hInk: '#2C5340', tInk: '#74342B' };
+// the coin's two sides where they are told apart: heads up, blue, and tails down, red, as every up and down in the video
+const HT = { h: '#1F4FA8', t: '#B5303B' };
 // h4BellPts(mu, sig, n): the bell's curve over the bars, in days per quarter-percent bin.
 function h4BellPts(mu = MU, sig = SIG, n = N_DAYS, lo = -5.5, hi = 5.5) { const out = []; for (let p = lo; p <= hi + 1e-6; p += .05) out.push([h4X(p), H4.base - n * Q4.w * npdf((p - mu) / sig) / sig * H4.hd]); return out; }
 

@@ -19,6 +19,10 @@
   {"at":[19.578,32.449],"ids":["verdict"],"why":"Malkiel's coin chart: the chartist saw a breakout and wanted to buy; it was a coin"},
   {"at":[32.449,49.753],"ids":["ruler"],"why":"maybe prices are a coin toss: a coin makes strict predictions, and real days can test them"}
  ],
- "dim": "3d",
- "made": {"by":"hand","at":1796150380398}
+ "made": {
+  "by": "hand",
+  "at": 1796155148224,
+  "notes": "v4 SC 02 staged by hand after the creator's reference sheet 2 (scripts/sff3d/takes/02-the-coin.mjs)."
+ },
+ "dim": "3d"
 }

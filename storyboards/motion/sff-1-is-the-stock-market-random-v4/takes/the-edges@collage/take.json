@@ -18,6 +18,10 @@
   {"at":[48.82,52.636],"ids":["edges"],"why":"on the ruler: past 5σ, 10σ, 15σ, 20σ, to 24.6σ"},
   {"at":[52.636,80.659],"ids":["edges"],"why":"Monday 19 October 1987: −22.6%, 24.6σ; the model calls it impossible"}
  ],
- "dim": "3d",
- "made": {"by":"hand","at":1796150444010}
+ "made": {
+  "by": "hand",
+  "at": 1796155148334,
+  "notes": "v4 SC 05 staged by hand after the creator's reference sheet 5 (scripts/sff3d/takes/05-the-edges.mjs)."
+ },
+ "dim": "3d"
 }

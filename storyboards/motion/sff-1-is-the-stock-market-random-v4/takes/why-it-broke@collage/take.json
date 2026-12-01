@@ -21,6 +21,10 @@
   {"at":[48.151,61.834],"ids":["storms"],"why":"the Dow's own sigma swung from 0.5% to 1.7%: wild days cluster"},
   {"at":[61.834,78.438],"ids":["drops"],"why":"nine falls of 7% or more since Black Monday, each past the bell's seven sigma"}
  ],
- "dim": "3d",
- "made": {"by":"hand","at":1796150457367}
+ "made": {
+  "by": "hand",
+  "at": 1796155148359,
+  "notes": "v4 SC 06 staged by hand after the creator's reference sheet 6 (scripts/sff3d/takes/06-why-it-broke.mjs)."
+ },
+ "dim": "3d"
 }

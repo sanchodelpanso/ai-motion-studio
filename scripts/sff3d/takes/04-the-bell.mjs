@@ -8,7 +8,7 @@ export function build(style = '') {
   X.node({ id: 'camera', type: 'camera', about: 'Straight down on the desk; drifts towards the right tail at the end.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s bare paper.', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'decade', type: 'decade', about: 'The Dow\'s bars from SC 03, on their axis.', means: 'the market\'s ten years', at: { x: 800, y: 450 } });
-  X.node({ id: 'coinday', type: 'coinday', about: 'A pane of glass over the Dow\'s bars, marked in felt pen: the two bars of one flip a day (tails red, heads green), then the coin\'s ten years of twenty small flips a day, the same shape as the bars under it.', means: 'a coin makes almost the same shape', at: { x: 800, y: 450 } });
+  X.node({ id: 'coinday', type: 'coinday', about: 'A pane of glass over the Dow\'s bars, marked in felt pen: the two bars of one flip a day (tails red, heads blue), then the coin\'s ten years of twenty flips a day, each drawn as a marker coin, the same shape as the bars under it.', means: 'a coin makes almost the same shape', at: { x: 800, y: 450 } });
   X.node({ id: 'pushes', type: 'pushes', about: 'INDEPENDENT PUSHES: small stone arrows, left and right, gathered round zero on an axis, each turning on its own clock; a bell\'s outline where they add up.', means: 'many small independent pushes pile into a bell', at: { x: 800, y: 450 } });
   X.node({ id: 'bell', type: 'bell', about: 'The cobalt bell over the bars: μ +0.04%, the width arrow, a small drawing of how sigma is made (gaps, squares, root), σ 0.92%; then the bell as a cobalt wash with the tags 1σ · 2 IN 3 DAYS and 3σ · 1 IN 370 DAYS.', means: 'the bell is two numbers, and sigma hands out exact odds', at: { x: 800, y: 450 } });
   X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
@@ -22,9 +22,9 @@ export function build(style = '') {
   go('coinday', 'vel', run - .2, run + .9, 0, 1, 'linear'); go('decade', 'title', run - .2, run + .4, 1, 0);
   // one flip a day: seven days fall one by one onto two piles, then ten years of them at once: two bars
   k('coinday', 'flip', 0, 0); k('coinday', 'flip', run + 1.0, 0); k('coinday', 'flip', two + .1, 7, 'linear'); go('coinday', 'two', two + .1, two + 1.0, 0, 1, 'eio');
-  // twenty small flips a day: the row flips, its total drops as a tile; eight days one by one, then all ten years
-  go('coinday', 'twoOut', twenty - .5, twenty + .1, 0, 1); go('coinday', 'head', twenty - .2, twenty + .4, 0, 1); go('coinday', 'many', twenty, twenty + .9, 0, 1, 'linear');
-  k('coinday', 'days', 0, 0); k('coinday', 'days', twenty + .9, 0); k('coinday', 'days', drop - .1, 8, 'linear');
+  // twenty small flips a day: the row is drawn coin after coin, its total is marked as a box; six days one by one, then all ten years
+  go('coinday', 'twoOut', twenty - .5, twenty + .1, 0, 1); go('coinday', 'head', twenty - .2, twenty + .4, 0, 1); go('coinday', 'many', twenty, twenty + .3, 0, 1, 'linear');
+  k('coinday', 'days', 0, 0); k('coinday', 'days', twenty + .3, 0); k('coinday', 'days', drop - .1, 6, 'linear');
   k('coinday', 'bars', 0, 0); k('coinday', 'bars', drop, 0); k('coinday', 'bars', same - .3, 1, 'eio');
   go('coinday', 'clear', same - .2, shape, 0, 1);
   X.beat(run - .3, ['coinday'], 'a coin of twenty small flips a day makes almost the same shape as the Dow');
