@@ -10,8 +10,13 @@
   "label": {"kind":"progress","default":0,"about":"H / T"},
   "ruler": {"kind":"progress","default":0,"about":"the brass ruler slides in"},
   "slips": {"kind":"number","default":0,"about":"how many day slips are dealt (0…4)"},
-  "drop": {"kind":"number","default":0,"about":"how many days have dropped onto the ruler (0…4)"}
+  "drop": {"kind":"number","default":0,"about":"how many days have dropped onto the ruler (0…4)"},
+  "toss": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the coin is tossed: up and back down under gravity (linear in time), two and a half turns, a small bounce"
+  }
  },
  "code": {"file":"parts/ruler/ruler.js"},
- "made": {"by":"hand","at":1796131329107}
+ "made": {"by":"hand","at":1796141936240}
 }

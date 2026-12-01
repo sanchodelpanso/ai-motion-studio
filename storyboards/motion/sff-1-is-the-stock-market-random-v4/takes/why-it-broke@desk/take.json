@@ -8,7 +8,7 @@
   {"params":{},"id":"desk","type":"desk","about":"Obsidian, back to the desk's paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"edges","type":"edges","about":"SC 05's ruler, spike and waits on obsidian, left behind.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"fat","type":"fat","about":"The bars and the cobalt bell: a crimson wash where the middle bars stand over the curve, crimson on both tails with the days out there, FAT TAILS.","means":"the histogram warned us: a taller middle and fatter edges than the bell","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
-  {"params":{},"id":"herding","type":"herding","about":"Two boxes of card arrows: INDEPENDENT, stone arrows pointing every way; HERDING, the arrows turning left and crimson one after its neighbour.","means":"people sell because others sell: the pushes line up","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"herding","type":"herding","about":"Two boxes of card arrows: INDEPENDENT, stone arrows pointing every way; HERDING, the arrows turning down and crimson one after its neighbour; at the right the candlestick chart of the day they watch, −5% before lunch and then on down.","means":"people sell because others sell: the pushes line up","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"storms","type":"storms","about":"The Dow's own sigma over a rolling sixty days, between 0.5% CALM and 1.7% STORM, the storms washed crimson.","means":"wild days cluster","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"drops","type":"drops","about":"A line from 1987 to TODAY with nine crimson spikes hanging from it, each a fall of 7% or more, all crossing the dashed line of the bell's seven sigma; 9 DROPS OF −7% OR MORE.","means":"it was not a one-time glitch","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
@@ -23,7 +23,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1796133863879,
+  "at": 1796141936442,
   "notes": "v4 SC 06 staged by hand after the creator's reference sheet 6 (scripts/sff3d/takes/06-why-it-broke.mjs)."
  },
  "dim": "3d"

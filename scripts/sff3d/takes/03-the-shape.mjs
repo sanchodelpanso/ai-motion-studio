@@ -39,14 +39,14 @@ export function build() {
   go('decade', 'grid', fix - .6, fix + .4, 1, 0);
   X.beat(turn - .3, ['decade'], '2,528 daily returns, in date order: static');
   // out of date order, stacked by size
-  const stack = T('stack'), losses = T('losses'), sud = T('suddenly');
-  go('decade', 'stack', stack - .2, sud - 1.2, 0, 1, 'linear'); go('decade', 'axis', losses - .3, losses + .5, 0, 1); go('decade', 'slab', sud - 1.3, sud - .3, 0, 1);
+  const stack = T('stack'), losses = T('losses'), gains = T('gains'), sud = T('suddenly');
+  go('decade', 'stack', stack - .2, gains + 1.0, 0, 1, 'linear'); go('decade', 'axis', losses - .5, losses + .3, 0, 1);
+  k('camera', 'view', stack + .4, [800, 450, 1]); k('camera', 'view', gains + 1.2, [800, 462, 1.02], 'eio'); k('camera', 'view', sud, [800, 466, 1.035], 'linear');
   X.beat(stack - .2, ['decade'], 'stacked by size, the static has a shape');
   // the shape, then its centre
   const zero = T('zero', 0, 'p0308'), out = T('outward'), center = T('center'), avg = T('average'), sounds = T('sounds'), trip = T('tripled');
-  k('camera', 'view', sud, [800, 450, 1]);
   const crowd = T('crowd'), thin = T('thin'); go('decade', 'mid', crowd - .1, crowd + .6, 0, 1); go('decade', 'mid', out - .3, out + .2, 1, 0); go('decade', 'tails', out + .2, thin + .5, 0, 1, 'linear'); go('decade', 'tails', center - .4, center, 1, 0);
-  k('camera', 'view', zero + .4, [800, 500, 1.15], 'eio'); k('camera', 'view', out - .2, [800, 500, 1.15]); k('camera', 'view', out + 1.6, [800, 450, 1], 'eio');
+  k('camera', 'view', zero + .4, [800, 466, 1.05], 'eio'); k('camera', 'view', out - .2, [800, 468, 1.06], 'linear'); k('camera', 'view', out + 1.6, [800, 450, 1], 'eio');
   go('decade', 'avg', center - .2, center + .8, 0, 1, 'linear');
   k('camera', 'view', center + .2, [800, 450, 1]); k('camera', 'view', center + 1.6, [806, 620, 2.2], 'eio'); k('camera', 'view', avg + 1.6, [820, 420, 1.2], 'eio');
   go('decade', 'tag', avg - .1, avg + .5, 0, 1);

@@ -1,8 +1,9 @@
 // Scene 5 (references 5a–5d): the test at the edges. The bars and the bell stretched tall so the tails can be seen, the
 // days beyond 3, 4 and 5 sigma as crimson balls, the counts on a slip over the middle; then obsidian, the sigma ruler
 // running left past 20σ, and Monday's spike at 24.6σ.
-const _ED = (() => { const days = []; RET.forEach((r, j) => { const z = (r - MU) / SIG; if (Math.abs(z) > 3) days.push({ j, r, z, az: Math.abs(z) }); }); days.sort((a, b) => a.r - b.r); let lx = -1e9, lv = 0; for (const d of days) { const px = 800 + d.r * 150; lv = px - lx < 30 ? lv + 1 : 0; d.lv = lv; lx = px; } return days; })();
-const _ED_ROWS = [['>3σ', '7', '20'], ['>4σ', '0', '8'], ['>5σ', '0', '3']];
+const _ED = h4Far();
+// what the narration says of each line: the bell's promise, then the Dow's count
+const _ED_ROWS = [['beyond 3σ', 'about 7 days', '20'], ['beyond 4σ', 'once in 63 years', '8'], ['beyond 5σ', 'once in 7,000 years', '3']];
 // on obsidian its ink runs left along the ruler, as far as Monday
 const STAGE = { rect: (ch) => (ch.dark || 0) > 0 ? [-4400, -800, 6000, 1600] : [-800, -450, 1600, 900] };
 function draw(c, p, ch, x) {
@@ -11,33 +12,36 @@ function draw(c, p, ch, x) {
   const ink = mixc('#2B2824', '#E9E1CF', dk), cob = mixc(DESK.cobalt, '#7FA0E8', dk), sx = (z) => h4X(MU + z * SIG);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
   // the bars and the bell, stretched tall (the middle runs off the top of the frame; the tails become visible)
-  if (br > 0) { h4Bars(c, { a: br, counts: Q4.cnt.map(n => n * tall) }); c = pdAbove(c); }
+  if (br > 0) { const gone = clamp(dots); h4Bars(c, { a: br, counts: Q4.cnt.map((n, i) => (n - h4FarIn[i] * gone) * tall) }); c = pdAbove(c); }
   h4Axis(c, { a: clamp(ch.axis === undefined ? 1 : ch.axis) * (1 - dk), title: 0, labels: 1 - sg });
   if (cv > 0) { c.save(); c.beginPath(); c.rect(-4000, -400, 8000, 400 + H4.base + 6); c.clip(); inkLine(c, h4BellPts().map(q => [q[0], H4.base - (H4.base - q[1]) * tall]), { col: cob, lw: 5, a: cv }); c.restore(); }
   // sigma's ticks and names, both sides
   if (sg > 0) for (let s = 3; s <= 5; s++) for (const sd of [-1, 1]) { const k = clamp(sg * 3 - (s - 3)); if (k <= 0) continue; c.save(); c.globalAlpha *= k * (1 - dk); c.strokeStyle = cob; c.lineWidth = 3; c.beginPath(); c.moveTo(sx(sd * s), H4.base - 14); c.lineTo(sx(sd * s), H4.base + 16); c.stroke(); c.restore(); hand(c, s + 'σ', sx(sd * s), H4.base + 84, { size: 84, col: cob, align: 'center', a: k * (1 - dk) }); }
-  // the days out there, each a ball at its own return: stone until counted, then crimson; ringed when over the line named
+  // the days out there: a matte ball a day, standing in straight columns where their bars stood; ringed when over the line named
+  const edX = (d) => lerp(d.x, h4X(d.r), dk), edY = (d) => H4.base - 9 - d.lv * 16.5 * (1 - dk) - (Q4.cnt[d.b] - h4FarIn[d.b]) * H4.hd * tall * br * (1 - dk);
   if (dots > 0 || dk > 0) for (const d of _ED) {
-    const px = h4X(d.r), bin = Q4.cnt[Q4.of[d.j]] * H4.hd * tall * br, py = H4.base - 26 - d.lv * 31 - Math.min(60, bin) * (1 - dk), lit = true, th = dots >= 3 ? 5 : dots >= 2 ? 4 : 3, k = clamp(dots);
-    c.save(); c.globalAlpha *= k * .3 * (1 - dk); c.fillStyle = 'rgb(58,46,30)'; c.beginPath(); c.ellipse(px - 5, py + 3, 15, 7, 0, 0, Math.PI * 2); c.fill(); c.restore();
-    c.save(); c.globalAlpha *= k * .28; const hg = c.createRadialGradient(px, py - 15, 4, px, py - 15, 34); hg.addColorStop(0, 'rgba(200,40,60,.9)'); hg.addColorStop(1, 'rgba(200,40,60,0)'); c.fillStyle = hg; c.fillRect(px - 36, py - 51, 72, 72); c.restore();
-    ball3(c, px, py, 15 * e(k), 'crimson', { a: k, shadow: false });
-    const rk = clamp(dots - (th - 2)); if (d.az > th && th > 3 && rk > 0 && dk < 1) { c.save(); c.globalAlpha *= rk * (1 - dk); c.strokeStyle = ink; c.lineWidth = 2.4; c.beginPath(); c.arc(px, py - 15, 23, 0, Math.PI * 2); c.stroke(); c.restore(); }
+    const px = edX(d), py = edY(d), th = dots >= 3 ? 5 : dots >= 2 ? 4 : 3, k = clamp(dots);
+    ball3(c, px, py, 7.5 * e(k), 'crimson', { a: k, shadow: false });
+    const rk = clamp(dots - (th - 2)); if (d.az > th && th > 3 && rk > 0 && dk < 1) { c.save(); c.globalAlpha *= rk * (1 - dk); c.strokeStyle = ink; c.lineWidth = 2.2; c.beginPath(); c.arc(px, py - 7.5, 13, 0, Math.PI * 2); c.stroke(); c.restore(); }
   }
-  // the counts, on a slip over the middle
-  const sh3 = 170 + 112 * (e(rows - 2) + e(rows - 4)) + 196 * e(fri * 3);
-  if (sl > 0) sheet(c, 800, 45 + sh3 / 2 - 680 * (1 - e(sl)), 900, sh3, { col: DESK.sheet, lift: 16 + 30 * (1 - e(sl)) }, (g) => {
-    g.translate(0, 295 - sh3 / 2);
+  // the counts, on a slip over the middle, in the order they are said: beyond three sigma · the bell expects · the Dow had
+  const n3 = e(rows - 2), n5 = e(rows - 4), sh3 = 222 + 118 * (n3 + n5) + 128 * e(fri * 3);
+  if (sl > 0) sheet(c, 800, 30 + sh3 / 2 - 720 * (1 - e(sl)), 1120, sh3, { col: DESK.sheet, lift: 16 + 30 * (1 - e(sl)) }, (g) => {
+    g.translate(0, -sh3 / 2);
+    caps2(g, 'The bell expects', 34, 50, { size: 30, w: 600, align: 'center', col: DESK.cobalt, track: .8 }); caps2(g, 'The Dow had', 402, 50, { size: 30, w: 600, align: 'center', col: DESK.crimson, track: .8 });
+    g.fillStyle = 'rgba(40,34,26,.75)'; g.fillRect(-510, 82, 1020, 2.5);
     _ED_ROWS.forEach((r, i) => {
-      const y = -210 + i * 112, k1 = clamp(rows - i * 2), k2 = clamp(rows - i * 2 - 1);
-      g.save(); g.font = SANS(68, 700); g.fillStyle = '#16140F'; g.textBaseline = 'middle'; g.textAlign = 'left'; try { g.letterSpacing = '.5px'; } catch (er) {}
-      g.globalAlpha = i === 0 ? 1 : k1; g.fillText(r[0] + ' · BELL', -402, y); g.globalAlpha = k1; g.textAlign = 'right'; g.fillText(r[1], 26, y); g.textAlign = 'left'; g.globalAlpha = k2; g.fillText('· DOW', 62, y); g.textAlign = 'right'; g.fillText(r[2], 402, y);
-      g.restore(); g.fillStyle = 'rgba(40,34,26,' + (.5 * k1) + ')'; g.fillRect(-402, y + 56, 804, 1.5);
+      const y = 150 + i * 118, k1 = clamp(rows - i * 2), k2 = clamp(rows - i * 2 - 1), kl = i === 0 ? 1 : k1;
+      g.save(); g.textBaseline = 'middle';
+      g.globalAlpha = kl; g.textAlign = 'left'; g.font = SANS(52, 700); g.fillStyle = '#16140F'; g.fillText(r[0], -508, y);
+      g.globalAlpha = k1; g.textAlign = 'center'; g.font = SANS(46, 500); g.fillStyle = DESK.cobalt; g.fillText(r[1], 34, y);
+      g.globalAlpha = k2; g.font = SANS(96, 700); g.fillStyle = DESK.crimson; g.fillText(r[2], 402, y + 4);
+      g.restore(); if (i < 2) { g.fillStyle = 'rgba(40,34,26,' + (.4 * clamp(rows - i * 2 - 2)) + ')'; g.fillRect(-510, y + 60, 1020, 1.5); }
     });
-    if (fri > 0) { g.save(); g.font = SANS(58, 500); g.fillStyle = DESK.crimson; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = clamp(fri * 2); g.fillText('FRI 16 OCT 1987', -60, 178); g.restore(); markerLoop(g, -60, 178, 290, 58, clamp(fri * 2 - .6), { col: DESK.crimson, lw: 8, seed: 7, turns: 1.3 }); handArrow(g, 250, 168, 384, 92, clamp(fri * 2 - 1), { col: DESK.crimson, lw: 5.5, bend: .25, head: 20 }); }
+    if (fri > 0) { const fy = 150 + 3 * 118 - 8; g.save(); g.font = SANS(54, 500); g.fillStyle = DESK.crimson; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = clamp(fri * 2); g.fillText('FRI 16 OCT 1987', -120, fy); g.restore(); markerLoop(g, -120, fy, 276, 52, clamp(fri * 2 - .6), { col: DESK.crimson, lw: 8, seed: 7, turns: 1.3 }); handArrow(g, 176, fy - 4, 372, fy - 88, clamp(fri * 2 - 1), { col: DESK.crimson, lw: 5.5, bend: .25, head: 20 }); }
   });
   // Friday's own ball, pointed at from the slip
-  if (fri > .6 && dk < 1) { const f = _ED[1].j === N_DAYS - 1 ? _ED[1] : _ED.find(d => d.j === N_DAYS - 1); handArrow(c, 354, 540, h4X(f.r) + 24, H4.base - 62 - f.lv * 23, clamp(fri * 2.5 - 1.5) * (1 - dk), { col: DESK.crimson, lw: 3.5, bend: .2, head: 15 }); }
+  if (fri > .6 && dk < 1) { const f = _ED.find(d => d.j === N_DAYS - 1); handArrow(c, 226, 590, edX(f) + 10, edY(f) - 26, clamp(fri * 2.5 - 1.5) * (1 - dk), { col: DESK.crimson, lw: 3.5, bend: .2, head: 15 }); }
   // obsidian: the sigma ruler, lit, running left as far as it has to
   if (dk > 0 && ru > 0) {
     const xr = sx(6), xl = sx(-26.5), end = xr + (xl - xr) * ru;

@@ -105,3 +105,14 @@ Four reviewers looked at contact sheets and full-size frames of all eight scenes
 ## One window light (2026-12-01)
 
 The creator: "make shadows (aka window light) uniform across video, no V shape light, and adjust window light size when we need to focus attention". Every scene has the same soft diagonal band of sun, upper right to lower left (the angle of their frames), and shadows fall down-left (they fell down-right before, against all sixteen frames checked). The part `light` has x, y, size (about 950 px wide for a whole picture, 500–700 to pick out one thing); takes key it with `X.light(t, x, y, size, d)` and start where the scene before left it with `X.lightFrom(x, y, size)`. It is always a whole band: one with ends read as a spotlight. The lens scene follows the creator's frame: the page and clippings slip away, a bold line on the bare desk, thick discs of milky glass with a clear rim, long shadows with the light they gather, notes at their lower right; the cobalt +20 step inside the glass went, as the reference has none.
+
+## Comments 29–44 (2026-12-01)
+
+- **Bars** (32, video-wide): `pdBarsMesh` / `slabBars` in desk3d.js are the creator's close-up: louvred strips of card, a shade in the seam (an attribute of the bar's mesh, no shadow map), one soft shadow a bar on the paper, three measured tones (`CARD3`). The stacks are bars from the first day that lands; the build is 4 s (it was 6.8 s). `h4Bars({keep, dim})` lets bars sink into the paper (33).
+- **Glass** (34): `c = pane(c, …)` lays a sheet of glass (the page under it bent at the bevel, the window's streaks, the gobo) and returns ink that lies on it; what lies on the glass is left out of the picture seen through it (`userData.overGlass`). `marker()` draws on it. Heads and tails are `HT` green and red (35).
+- **Coin** (29): `toss` channels (ruler, rule16): a parabola in time, the turn eased, a small bounce; the coin's shadow is its own soft disc (`pdDiscShade`) as the sun sees it at that turn, softer the higher it is. Its relief throws real shadows only while it lies.
+- **Hatching** (38, video-wide): `hatch()` in place of every watercolour wash (sigma's squares, the bell and its band, the excess, the tails, the storms).
+- **Tables** (30, 39): `stockTable` has room between rows and columns and round its edge.
+- **The edges** (40, 41): `h4Far()` stands the days beyond 3σ in columns where their bars stood (the bars give those days up); the slip reads as it is said: beyond 3σ · the bell expects about 7 days · the Dow had 20.
+- **Herding** (42): boxes at the left, at the right a day in fifteen-minute candles (illustrative), −5% by noon, then on down to −12.4%; the arrows turn down, the ones nearest the chart first.
+- **The split** (43): unlit board (`pdStage(draw, {unlit: true})`), the line's points traced from the creator's frame, the coin with its own one-lamp shader, cut at the hairline in screen space; raised (lift 640) clear of the desk.

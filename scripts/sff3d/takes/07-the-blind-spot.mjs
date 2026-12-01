@@ -12,7 +12,7 @@ export function build() {
   X.node({ id: 'limits', type: 'limits', about: 'Two sheets: a stone bell braced ORDINARY DAYS in cobalt; a crimson question mark braced EXTREME CRASHES.', means: 'volatility is a ruler for ordinary days, and says nothing of the worst', at: { x: 800, y: 450 } });
   X.node({ id: 'fund', type: 'fund', about: 'The opening\'s fact sheet: the loop round 15.8%, then ≈ 1.0% a day in the hand, and (ASSUMES BELL) in crimson.', means: 'how to read the number', at: { x: 800, y: 450 } });
   X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
-  X.node({ id: 'split', type: 'split', about: 'On obsidian, the frame in two: A COIN, the nickel coin large in the dark; OCT 1987, Monday\'s fall lit crimson down to a ring.', means: 'a coin has no October 1987 inside it', at: { x: 800, y: 450 } });
+  X.node({ id: 'split', type: 'split', about: 'On obsidian, the frame in two: the nickel coin large in the dark, lit along its rim; Monday\'s fall lit crimson down to a ring.', means: 'a coin has no October 1987 inside it', at: { x: 800, y: 450 } });
 
   // SC 06's end leaves; the fact sheet returns
   for (const [ch, v] of [['in', 1], ['line', 1], ['level', 1], ['bm', 1], ['drops', 9], ['text', 1]]) k('drops', ch, 0, v);
@@ -32,8 +32,8 @@ export function build() {
   // a coin has no October 1987 inside it: the camera comes down to the desk's level, the dark board stands before it
   const coin = T('coin', 1, 'p0703'), oct = T('october'), never = T('never'), heres = T('here\'s');
   k('split', 'in', 0, 0); go('split', 'in', coin - .7, coin - .2, 0, 1); go('light', 'k', coin - .7, coin - .3, 1, 0); go('desk', 'dark', coin - .9, coin - .3, 0, 1);
-  k('camera', 'view', coin - 1.1, [800, 450, 1]); k('camera', 'view', coin - .1, [800, 450, 1, 12, 0, 24, 330], 'eio'); k('camera', 'view', never - .9, [800, 450, 1.03, 12, 0, 24, 330], 'linear');
-  go('split', 'coin', coin - .3, coin + .5, 0, 1, 'linear'); go('split', 'line', oct - .1, oct + 1.3, 0, 1, 'ein'); go('limits', 'in', coin - .2, coin - .1, 1, 0);
+  k('camera', 'view', coin - 1.1, [800, 450, 1]); k('camera', 'view', coin - .1, [800, 450, 1, 12, 0, 24, 640], 'eio'); k('camera', 'view', never - .9, [800, 450, 1.025, 12, 0, 24, 640], 'linear');
+  go('split', 'coin', coin - .3, coin + .5, 0, 1, 'linear'); go('split', 'line', oct - .2, oct + .9, 0, 1, 'ein'); go('limits', 'in', coin - .2, coin - .1, 1, 0);
   X.beat(coin - .7, ['split'], 'a coin, and October 1987');
   // so never read it alone: back above the fact sheet, the worst drop looped, the slip of calm and storm
   const worst2 = T('worst', 0, 'p0706'), hist = T('history'), calm = T('calm');

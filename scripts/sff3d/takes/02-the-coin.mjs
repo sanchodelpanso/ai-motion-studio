@@ -45,17 +45,17 @@ export function build() {
   go('verdict', 'at.x', iff - .5, iff + .7, 800, -1700, 'eio'); go('verdict', 'in', iff + .6, iff + .8, 1, 0); go('pair', 'in', took + .3, took + .5, 1, 0);
  
   go('ruler', 'coin', iff + .3, iff + 1.1, 0, 1, 'linear'); const just = T('just', 0, 'p0205'); go('ruler', 'label', just - .2, just + .3, 0, 1);
-  k('ruler', 'flip', 0, 0); k('ruler', 'flip', toss - .45, 0); k('ruler', 'flip', toss + .55, 2.5, 'eout');
-  go('ruler', 'ruler', toss + .9, toss + 2.1, 0, 1, 'linear');
+  go('ruler', 'toss', just - .35, just + 1.4, 0, 1, 'linear');
+  go('ruler', 'ruler', just + 1.6, just + 2.8, 0, 1, 'linear');
   k('ruler', 'slips', 0, 0); k('ruler', 'slips', coin2 - .1, 0); k('ruler', 'slips', often - .2, 4, 'linear');
   k('ruler', 'drop', 0, 0); k('ruler', 'drop', often + .2, 0); k('ruler', 'drop', test + 1.3, 4, 'linear');
   X.beat(iff, ['ruler'], 'maybe prices are a coin toss: a coin makes strict predictions, and real days can test them');
   // down beside the coin for its toss, then back above the desk for the rule
-  k('camera', 'view', iff - .5, [800, 450, 1]); k('camera', 'view', iff + .9, [372, 500, 1.3, 58, -6], 'eio'); k('camera', 'view', toss - .5, [372, 480, 1.4, 50, -8], 'linear'); k('camera', 'view', toss + .8, [372, 480, 1.4, 50, -8]); k('camera', 'view', toss + 2.2, [978, 450, .9], 'eio'); k('camera', 'view', L, [978, 452, .915], 'linear');
+  k('camera', 'view', iff - .5, [800, 450, 1]); k('camera', 'view', iff + .9, [372, 500, 1.3, 58, -6], 'eio'); k('camera', 'view', just - .6, [372, 490, 1.36, 52, -8], 'linear'); k('camera', 'view', just + .4, [372, 436, .98, 40, -9, 24, 165], 'eio'); k('camera', 'view', just + 1.35, [372, 446, 1.02, 41, -9, 24, 130], 'linear'); k('camera', 'view', just + 2.9, [978, 450, .9], 'eio'); k('camera', 'view', L, [978, 452, .915], 'linear');
   // the window light: where it lies and how wide, following the words
   X.lightFrom(800, 440, 940);
   X.light(.2, 800, 480, 1000); X.light(sq - .2, 452, 480, 720, .9); X.light(tell - .2, 1176, 480, 720, .9); X.light(real - .6, 800, 480, 1000, 1.0); X.light(right - .2, 1176, 470, 780, 1.1);
   X.light(took - 1.0, 800, 450, 960); X.light(spotted - .4, 1000, 540, 620, 1.1); X.light(buy - .9, 800, 450, 960, 1.0);
-  X.light(iff - .4, 372, 450, 640); X.light(toss + .9, 978, 450, 1080, 1.4);
+  X.light(iff - .4, 372, 450, 640); X.light(just + 1.6, 978, 450, 1080, 1.4);
   return { key: 'the-coin@desk', graph: X.done('v4 SC 02 staged by hand after the creator\'s reference sheet 2 (scripts/sff3d/takes/02-the-coin.mjs).') };
 }

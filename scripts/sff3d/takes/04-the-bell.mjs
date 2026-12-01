@@ -8,7 +8,7 @@ export function build() {
   X.node({ id: 'camera', type: 'camera', about: 'Straight down on the desk; drifts towards the right tail at the end.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s bare paper.', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'decade', type: 'decade', about: 'The Dow\'s bars from SC 03, on their axis.', means: 'the market\'s ten years', at: { x: 800, y: 450 } });
-  X.node({ id: 'coinday', type: 'coinday', about: '20 FLIPS / DAY: a sheet of vellum over the Dow\'s bars; on it the two bars of one flip a day, then the coin\'s ten years of twenty small flips a day, the same shape as the bars under it.', means: 'a coin makes almost the same shape', at: { x: 800, y: 450 } });
+  X.node({ id: 'coinday', type: 'coinday', about: 'A pane of glass over the Dow\'s bars, marked in felt pen: the two bars of one flip a day (tails red, heads green), then the coin\'s ten years of twenty small flips a day, the same shape as the bars under it.', means: 'a coin makes almost the same shape', at: { x: 800, y: 450 } });
   X.node({ id: 'pushes', type: 'pushes', about: 'INDEPENDENT PUSHES: small stone arrows, left and right, gathered round zero on an axis, each turning on its own clock; a bell\'s outline where they add up.', means: 'many small independent pushes pile into a bell', at: { x: 800, y: 450 } });
   X.node({ id: 'bell', type: 'bell', about: 'The cobalt bell over the bars: μ +0.04%, the width arrow, a small drawing of how sigma is made (gaps, squares, root), σ 0.92%; then the bell as a cobalt wash with the tags 1σ · 2 IN 3 DAYS and 3σ · 1 IN 370 DAYS.', means: 'the bell is two numbers, and sigma hands out exact odds', at: { x: 800, y: 450 } });
   X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
@@ -39,12 +39,13 @@ export function build() {
   const once = T('once', 0, 'p0408'), acc = T('accept'), bellw = T('bell', 0, 'p0405'), numbers = T('numbers'), center = T('center'), wide = T('wide');
   go('pushes', 'in', acc - .3, acc + .5, 1, 0); go('decade', 'in', acc + .1, acc + .9, 0, 1);
   const descr = T('describing'); go('bell', 'curve', descr, numbers + .4, 0, 1, 'eio'); go('desk', 'grid', acc + .2, acc + 1.2, 0, .8); go('desk', 'grid', once - .6, once + .4, .8, 0); go('bell', 'mu', center - .2, center + .9, 0, 1, 'linear'); go('bell', 'wide', wide - .2, wide + .7, 0, 1, 'linear');
+  go('decade', 'title', acc + .3, acc + .9, 0, 1);
   X.beat(acc, ['bell', 'decade'], 'a bell is two numbers: its centre and its width');
   // sigma: gaps, squared, then the root
   const far = T('far'), sqw = T('squares'), root = T('root'), s092 = T('092'), typ = T('typical');
   go('bell', 'gaps', far - .4, far + 1.4, 0, 1, 'linear'); go('bell', 'sq', sqw - .1, sqw + 2.6, 0, 1, 'linear'); go('bell', 'root', root - .5, root + .7, 0, 1, 'linear');
   go('bell', 'gone', s092 - 1.3, s092 - .6, 0, 1); go('bell', 'sig', s092 - .3, s092 + .9, 0, 1, 'linear');
-  k('camera', 'view', 0, [800, 448, 1.015]); k('camera', 'view', 1.2, [800, 450, 1], 'eio'); k('camera', 'view', far - .6, [800, 450, 1]); k('camera', 'view', far + 1.2, [1090, 432, 1.18], 'eio'); k('camera', 'view', s092 - .8, [1090, 432, 1.18]); k('camera', 'view', s092 + .6, [800, 450, 1], 'eio');
+  k('camera', 'view', 0, [800, 448, 1.015]); k('camera', 'view', 1.0, [800, 450, 1], 'eio'); k('camera', 'view', run + 1.6, [800, 474, .99, 74, 3], 'eio'); k('camera', 'view', twenty - .5, [800, 472, 1.0, 76, 2], 'linear'); k('camera', 'view', twenty + .9, [800, 450, .985, 80, 0], 'eio'); k('camera', 'view', drop, [800, 452, .99, 80, 0], 'linear'); k('camera', 'view', same + .2, [800, 450, 1], 'eio'); k('camera', 'view', far - .6, [800, 450, 1]); k('camera', 'view', far + 1.2, [1090, 432, 1.18], 'eio'); k('camera', 'view', s092 - .8, [1090, 432, 1.18]); k('camera', 'view', s092 + .6, [800, 450, 1], 'eio');
   X.beat(far - .5, ['bell'], 'sigma: the gaps from the centre, squared, averaged, and the root: 0.92%');
   // 4d · the odds
   const here = T('here\'s'), odds = T('odds'), one = T('one', 0, 'p0409'), b2 = T('beyond', 0, 'p0409'), beyond = T('beyond', 1, 'p0409'), past = T('past');

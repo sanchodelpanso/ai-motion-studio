@@ -9,7 +9,7 @@ export function build() {
   X.node({ id: 'camera', type: 'camera', about: 'Straight down; on obsidian it travels left along the sigma ruler in one move, to Monday.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s paper, dissolving to obsidian on "Monday".', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'rule16', type: 'rule16', about: 'The Rule of 16\'s end (the rule, the clipping, the coin), leaving.', at: { x: 800, y: 450 } });
-  X.node({ id: 'edges', type: 'edges', about: 'The bars and the bell stretched tall so the tails show; 3σ 4σ 5σ on both sides; the twenty days beyond three sigma as crimson balls; a slip over the middle with the counts (BELL 7 · DOW 20, BELL 0 · DOW 8, BELL 0 · DOW 3) and FRI 16 OCT 1987 looped; then, on obsidian, the lit sigma ruler running left past 20σ, Monday\'s crimson spike at 24.6σ, and the waits.', means: 'the bell fails at its edges, and Monday is off its ruler', at: { x: 800, y: 450 } });
+  X.node({ id: 'edges', type: 'edges', about: 'The bars and the bell stretched tall so the tails show; 3σ 4σ 5σ on both sides; the twenty days beyond three sigma as crimson balls; a slip over the middle with the counts as they are said (beyond 3σ: the bell expects about 7 days, the Dow had 20; beyond 4σ: once in 63 years, 8; beyond 5σ: once in 7,000 years, 3) and FRI 16 OCT 1987 looped; then, on obsidian, the lit sigma ruler running left past 20σ, Monday\'s crimson spike at 24.6σ, and the waits.', means: 'the bell fails at its edges, and Monday is off its ruler', at: { x: 800, y: 450 } });
   X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
 
   // SC 04's end: the washed bell gives way to the bars and the curve again
@@ -26,7 +26,7 @@ export function build() {
   k('camera', 'view', edges + .3, [800, 450, 1]); k('camera', 'view', edges + 1.7, [1330, 690, 2.0, 34, 8], 'eio'); k('camera', 'view', T('seven', 0, 'p0502') - 1.7, [1350, 690, 2.1, 34, 4], 'linear'); k('camera', 'view', T('seven', 0, 'p0502') - .8, [800, 450, 1], 'eio');
   X.beat(test - .2, ['edges'], 'the tails, where the bell makes its boldest promises');
   // 5b · the counts
-  const b3 = T('beyond', 0, 'p0502'), seven = T('seven', 0, 'p0502'), twenty = T('twenty', 0, 'p0502'), single = T('single'), eight = T('eight'), th7 = T('seven', 0, 'p0504'), three = T('three', 0, 'p0504'), fri = T('friday');
+  const b3 = T('beyond', 0, 'p0502'), seven = T('seven', 0, 'p0502'), twenty = T('twenty', 0, 'p0502'), single = T('sixty-three'), eight = T('eight'), th7 = T('seven', 0, 'p0504'), three = T('three', 0, 'p0504'), fri = T('friday');
   go('edges', 'slip', seven - .9, seven - .1, 0, 1, 'linear');
   k('edges', 'rows', 0, 0);
   for (const [t, v] of [[seven, 1], [twenty, 2], [single, 3], [eight, 4], [th7, 5], [three, 6]]) { k('edges', 'rows', t - .15, v - 1); k('edges', 'rows', t + .25, v, 'linear'); }

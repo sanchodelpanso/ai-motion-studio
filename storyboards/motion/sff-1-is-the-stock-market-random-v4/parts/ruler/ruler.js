@@ -19,7 +19,9 @@ function draw(c, p, ch, x) {
     });
   });
   spots.forEach((s, i) => { const dk = clamp(dp - i); if (dk <= 0) return; const u = e(dk), fall = Math.pow(clamp(dk), 2), qx = s.sx + (s.px - s.sx) * u, qy = s.sy + 108 + (s.py - s.sy - 108) * fall, bounce = dk > .8 ? Math.sin((dk - .8) / .2 * Math.PI) * 6 : 0; ball3(c, qx, qy - bounce, 16, 'ivory', { lift: (1 - fall) * 30 }); });
-  if (cn > 0) { const drop = 1 - e(cn); coin3(c, 372, 430, 165, { turn: ch.flip || 0, lift: drop * 120, a: clamp(cn * 2.5) }); }
+  if (cn > 0) { const drop = 1 - e(cn); // the toss: thrown up and falling back as gravity has it (a parabola in time), turning as it flies; a small bounce
+    const ts = clamp(ch.toss || 0), u = clamp(ts / .84), b = clamp((ts - .84) / .16), up = 4 * 440 * u * (1 - u) + 4 * 34 * b * (1 - b), tu = (u + u * u * (3 - 2 * u)) / 2;
+    coin3(c, 372, 430, 165, { turn: (ch.flip || 0) + 2.5 * tu, lift: drop * 260 + up, tilt: Math.sin(b * Math.PI * 2) * .06 * (1 - b), a: clamp(cn * 2.5) }); }
   if (lb > 0) { c.save(); c.globalAlpha *= lb; c.font = SANS(62, 300); c.fillStyle = DESK.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '5px'; } catch (er) {} c.fillText('H / T', 372, 700); c.restore(); }
   c.restore();
 }

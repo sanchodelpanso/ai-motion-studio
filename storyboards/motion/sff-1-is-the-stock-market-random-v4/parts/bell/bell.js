@@ -2,7 +2,7 @@
 // sigma is made (gaps, their squares, the root), then the bell as a cobalt wash with the odds on tags.
 function _blPath(c, lo, hi) { const pts = h4BellPts(MU, SIG, N_DAYS, lo, hi); c.moveTo(pts[0][0], H4.base); pts.forEach(q => c.lineTo(q[0], q[1])); c.lineTo(pts[pts.length - 1][0], H4.base); c.closePath(); }
 // its ink lies over the Dow's bars (the part `decade` stands them)
-const STAGE = { y: 9.2 };
+const STAGE = { y: 13 };
 function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), cv = clamp(ch.curve || 0), mu = clamp(ch.mu || 0), wd = clamp(ch.wide || 0), gp = clamp(ch.gaps || 0), sq = clamp(ch.sq || 0), rt = clamp(ch.root || 0), sg = clamp(ch.sig || 0), ws = clamp(ch.wash || 0), bd = clamp(ch.band || 0), t1 = clamp(ch.t1 || 0), t3 = clamp(ch.t3 || 0), sax = clamp(ch.sax || 0), ax = clamp(ch.axis || 0);
@@ -10,8 +10,8 @@ function draw(c, p, ch, x) {
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
   if (ax > 0) h4Axis(c, { a: ax, title: 0 });
   // the wash: the whole bell, then the middle band (within one sigma) a tone deeper
-  if (ws > 0) { const sp = .25 + 5.25 * e(ws); wash(c, (g) => _blPath(g, MU - sp, MU + sp), DESK.cobalt, { a: .5 * clamp(ws * 3), seed: 3, box: [h4X(-4), peak - 10, h4X(4) - h4X(-4), H4.base - peak + 10] }); }
-  if (bd > 0) { wash(c, (g) => _blPath(g, MU - SIG, MU + SIG), '#1B3F96', { a: .55 * bd, seed: 9, box: [h4X(MU - SIG), peak - 10, 2 * SIG * H4.unit, H4.base - peak + 10] }); c.save(); c.globalAlpha *= bd * .8; c.strokeStyle = '#16337C'; c.lineWidth = 2; c.beginPath(); for (const s of [-1, 1]) { c.moveTo(h4X(MU + s * SIG), ys); c.lineTo(h4X(MU + s * SIG), H4.base); } c.stroke(); c.restore(); }
+  if (ws > 0) { const sp = .25 + 5.25 * e(ws); hatch(c, (g) => _blPath(g, MU - sp, MU + sp), DESK.cobalt, { a: .6 * clamp(ws * 3), gap: 17, lw: 2.2, box: [h4X(-5.5), peak - 10, h4X(5.5) - h4X(-5.5), H4.base - peak + 10] }); }
+  if (bd > 0) { { c.save(); c.globalAlpha *= .16 * bd; c.fillStyle = DESK.cobalt; c.beginPath(); _blPath(c, MU - SIG, MU + SIG); c.fill(); c.restore(); } hatch(c, (g) => _blPath(g, MU - SIG, MU + SIG), '#16337C', { a: .85 * bd, gap: 17, lw: 3.2, ang: Math.PI / 4, box: [h4X(MU - SIG), peak - 10, 2 * SIG * H4.unit, H4.base - peak + 10] }); c.save(); c.globalAlpha *= bd * .8; c.strokeStyle = '#16337C'; c.lineWidth = 2; c.beginPath(); for (const s of [-1, 1]) { c.moveTo(h4X(MU + s * SIG), ys); c.lineTo(h4X(MU + s * SIG), H4.base); } c.stroke(); c.restore(); }
   const b2 = clamp(ch.band2 || 0), t2 = clamp(ch.t2 || 0);
   if (b2 > 0) { c.save(); c.globalAlpha *= b2 * .75; c.strokeStyle = '#16337C'; c.lineWidth = 2; c.setLineDash([8, 7]); c.beginPath(); for (const s of [-2, 2]) { c.moveTo(h4X(MU + s * SIG), H4.base - (H4.base - peak) * Math.exp(-2) - 46); c.lineTo(h4X(MU + s * SIG), H4.base); } c.stroke(); c.restore(); }
   inkLine(c, h4BellPts(), { col: DESK.cobalt, lw: 8, k: cv });
@@ -25,20 +25,25 @@ function draw(c, p, ch, x) {
   // how sigma is made, on a slip beside the bell: four days as dots on a line; each one's gap from the centre; a square
   // on every gap (the far day's square dwarfs the rest); the squares poured into one of average size; its side is sigma
   const dg = Math.max(gp, sq, rt) * (1 - clamp(ch.gone || 0));
-  if (dg > 0) sheet(c, 1300, 404, 600, 500, { col: '#F8F1E0', lift: 14, a: clamp(dg * 3), rot: .012 }, (g) => {
-    const u = 112, ay = 142, m0 = -34, days = [-1.45, -.5, .7, 2.25], S2 = Math.sqrt(days.reduce((s, d) => s + d * d, 0) / days.length), fade = 1 - .78 * e(rt);
-    g.strokeStyle = '#2B2824'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(-262, ay); g.lineTo(262, ay); g.stroke();
-    // the squares first, so the gaps and dots lie over them
-    days.forEach((d, i) => { const k = e(clamp(sq * 4 - i)); if (k <= 0) return; const sd = Math.abs(d) * u, x0 = d < 0 ? m0 - sd : m0; g.save(); g.globalAlpha *= fade; wash(g, (q) => q.rect(x0, ay - sd * k, sd, sd * k), i === 3 ? '#16337C' : DESK.cobalt, { a: i === 3 ? .62 : .4, seed: 20 + i, box: [x0, ay - sd, sd, sd], streak: false }); g.strokeStyle = DESK.cobalt; g.lineWidth = 2.5; g.strokeRect(x0, ay - sd * k, sd, sd * k); g.restore(); });
+  if (dg > 0) sheet(c, 1300, 424, 600, 560, { col: '#F8F1E0', lift: 14, a: clamp(dg * 3), rot: .012 }, (g) => {
+    const u = 112, ay = 128, m0 = -34, days = [-1.45, -.5, .7, 2.25], S2 = Math.sqrt(days.reduce((s, d) => s + d * d, 0) / days.length), fade = 1 - .72 * e(rt);
+    caps2(g, 'Four days', -262, -236, { size: 30, w: 600, track: .6 });
+    // the axis: percent a day, ticked and named
+    g.strokeStyle = '#2B2824'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(-272, ay); g.lineTo(272, ay); g.stroke();
+    g.lineWidth = 2.4; g.beginPath(); for (const v of [-2, -1, 1, 2]) { g.moveTo(m0 + v * u, ay); g.lineTo(m0 + v * u, ay + 11); } g.stroke();
+    g.save(); g.font = SANS(25, 500); g.fillStyle = DESK.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; for (const v of [-2, 2]) g.fillText((v > 0 ? '+' : '−') + '2%', m0 + v * u, ay + 34); g.restore();
+    caps2(g, '% daily return', 0, ay + 112, { size: 28, w: 500, align: 'center', track: .6 });
+    // the squares first, so the gaps and dots lie over them: ruled, the two sides in opposite directions
+    days.forEach((d, i) => { const k = e(clamp(sq * 4 - i)); if (k <= 0) return; const sd = Math.abs(d) * u, x0 = d < 0 ? m0 - sd : m0; hatch(g, (q) => q.rect(x0, ay - sd * k, sd, sd * k), i === 3 ? '#16337C' : DESK.cobalt, { a: fade, gap: i === 3 ? 13 : 11, lw: i === 3 ? 2.6 : 2, ang: i % 2 ? -Math.PI / 4 : Math.PI / 4, box: [x0, ay - sd, sd, sd], edge: 3.2 }); });
     // the centre, and each day's gap from it
-    g.strokeStyle = '#2B2824'; g.lineWidth = 3; g.beginPath(); g.moveTo(m0, ay - 18); g.lineTo(m0, ay + 18); g.stroke(); hand(g, 'μ', m0 - 14, ay + 70, { size: 58, col: '#2B2824' });
+    g.strokeStyle = '#2B2824'; g.lineWidth = 3; g.beginPath(); g.moveTo(m0, ay - 18); g.lineTo(m0, ay + 18); g.stroke(); hand(g, 'μ', m0 - 14, ay + 66, { size: 54, col: '#2B2824' });
     days.forEach((d, i) => { const k = e(clamp(gp * 4 - i)); if (k <= 0) return; const px = m0 + d * u; g.save(); g.globalAlpha *= k; g.strokeStyle = DESK.cobalt; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(m0, ay); g.lineTo(m0 + d * u * k, ay); g.stroke(); g.fillStyle = '#211E1A'; g.beginPath(); g.arc(px, ay, 10, 0, Math.PI * 2); g.fill(); g.restore(); });
     // the one square of average size, and its side
-    if (rt > 0) { const sd = S2 * u, k = e(rt); g.save(); g.globalAlpha *= k; wash(g, (q) => q.rect(m0, ay - sd, sd, sd), '#16337C', { a: .6, seed: 31, box: [m0, ay - sd, sd, sd], streak: false }); g.strokeStyle = '#16337C'; g.lineWidth = 4; g.strokeRect(m0, ay - sd, sd, sd); g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(m0, ay); g.lineTo(m0 + sd * e(clamp(rt * 2 - 1)), ay); g.stroke(); g.restore(); hand(g, 'σ', m0 + sd / 2 - 16, ay + 74, { size: 76, col: '#16337C', a: clamp(rt * 2 - 1) }); }
+    if (rt > 0) { const sd = S2 * u, k = e(rt); g.save(); g.globalAlpha *= k; g.fillStyle = 'rgba(248,241,224,.82)'; g.fillRect(m0, ay - sd, sd, sd); g.restore(); hatch(g, (q) => q.rect(m0, ay - sd, sd, sd), '#16337C', { a: k, gap: 10, lw: 3.4, box: [m0, ay - sd, sd, sd], edge: 5 }); g.save(); g.globalAlpha *= k; g.strokeStyle = '#16337C'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(m0, ay); g.lineTo(m0 + sd * e(clamp(rt * 2 - 1)), ay); g.stroke(); g.restore(); hand(g, 'σ', m0 + sd / 2 - 16, ay + 68, { size: 70, col: '#16337C', a: clamp(rt * 2 - 1) }); }
   });
   // the odds
   if (t1 > 0) tag(c, '1σ · 2 in 3 days', xm, H4.base - 250, { size: 38, a: t1, upper: false, pad: 20, w: 500, bg: '#F8F1E0' });
-  if (t2 > 0) { const tx = h4X(MU + 2 * SIG); caps2(c, '2σ · about once a month', tx + 64, H4.base - 330, { size: 33, a: t2, upper: false, w: 500, track: .4, col: '#16337C' }); handArrow(c, tx + 56, H4.base - 318, tx + 10, H4.base - 150, t2, { col: '#16337C', lw: 2.8, bend: -.2, head: 14 }); }
+  if (t2 > 0) { const tx = h4X(MU + 2 * SIG); caps2(c, '2σ · about once a month', tx + 30, H4.base - 330, { size: 32, a: t2, upper: false, w: 500, track: .4, col: '#16337C' }); handArrow(c, tx + 40, H4.base - 306, tx + 10, H4.base - 150, t2, { col: '#16337C', lw: 2.8, bend: -.2, head: 14 }); }
   if (t3 > 0) for (const s of [-1, 1]) { const tx = xm + s * 560; caps2(c, '3σ · 1 in 370 days', tx, H4.base - 196, { size: 36, a: t3, upper: false, align: 'center', w: 500, track: .4, col: '#3A3329' }); handArrow(c, tx - s * 70, H4.base - 164, h4X(MU + s * 3 * SIG) + s * 10, H4.base - 26, t3, { col: '#6B6050', lw: 2.6, bend: s * .22, head: 14 }); }
   c.restore();
 }

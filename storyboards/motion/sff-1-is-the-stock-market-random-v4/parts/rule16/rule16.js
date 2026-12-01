@@ -54,15 +54,15 @@ function draw(c, p, ch, x) {
   }
   // ---- the news, read with the rule ----
   if (nw > 0) {
-    sheet(c, 800, 560 + 620 * (1 - e(nw)), 1080, 430, { rot: -.018, col: '#DDD5C2', lift: 12, a: nw, edge: 'rgba(120,108,86,.5)' }, (g) => {
-      g.fillStyle = 'rgba(40,36,30,.9)'; g.fillRect(-500, -172, 1000, 4); g.fillRect(-500, -162, 1000, 1.5);
-      g.font = '900 78px Georgia, "Times New Roman", serif'; g.fillStyle = '#1E1B17'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MARKET PLUNGES 1.2%', 0, -88);
-      g.fillStyle = 'rgba(40,36,30,.9)'; g.fillRect(-500, -18, 1000, 1.5); g.save(); g.filter = 'blur(' + (1.2 * _zoom(g)).toFixed(1) + 'px)'; stockTable(g, -500, -4, 1000, 215, 11, { size: 15 }); g.restore();
+    sheet(c, 712, 602 + 620 * (1 - e(nw)), 1080, 540, { rot: -.018, col: '#DDD5C2', lift: 12, a: nw, edge: 'rgba(120,108,86,.5)' }, (g) => {
+      g.fillStyle = 'rgba(40,36,30,.9)'; g.fillRect(-480, -216, 960, 4); g.fillRect(-480, -206, 960, 1.5);
+      g.font = '900 76px Georgia, "Times New Roman", serif'; g.fillStyle = '#1E1B17'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MARKET PLUNGES 1.2%', 0, -130);
+      g.fillStyle = 'rgba(40,36,30,.9)'; g.fillRect(-480, -56, 960, 1.5); g.save(); g.filter = 'blur(' + (.5 * _zoom(g)).toFixed(1) + 'px)'; stockTable(g, -524, -56, 1048, 318, 11, { size: 20, cols: 2 }); g.restore();
     });
-    if (s12 > 0) { const ny = 560; c.save(); c.font = '900 78px Georgia, "Times New Roman", serif'; const lx = 800 + c.measureText('MARKET PLUNGES 1.2%').width / 2 - c.measureText('1.2%').width / 2 + 2; c.restore(); markerLoop(c, lx, ny - 84, 128, 62, clamp(s12 * 1.6), { col: DESK.cobalt, lw: 8, turns: 1.15, seed: 3 }); handArrow(c, 1330, ny + 150, lx + 60, ny - 26, clamp(s12 * 2 - .7), { col: DESK.cobalt, lw: 5, bend: .25, head: 20 }); hand(c, '≈ 1.2σ', 1250, ny + 232, { size: 124, col: DESK.cobalt, k: clamp(s12 * 2 - 1) }); }
+    if (s12 > 0) { const ny = 602; c.save(); c.font = '900 76px Georgia, "Times New Roman", serif'; const lx = 712 + c.measureText('MARKET PLUNGES 1.2%').width / 2 - c.measureText('1.2%').width / 2 + 2; c.restore(); markerLoop(c, lx + 6, ny - 126, 108, 58, clamp(s12 * 1.6), { col: DESK.cobalt, lw: 8, turns: 1.15, seed: 3 }); handArrow(c, 1400, ny + 30, lx + 92, ny - 84, clamp(s12 * 2 - .7), { col: DESK.cobalt, lw: 5, bend: .2, head: 20 }); hand(c, '≈ 1.2σ', 1266, ny + 146, { size: 112, col: DESK.cobalt, k: clamp(s12 * 2 - 1) }); }
   }
   // ---- what the rule stands on ----
-  if (cn > 0) coin3(c, 172, 232, 94, { turn: ch.flip || 0, lift: (1 - e(cn)) * 140, a: clamp(cn * 2.5) });
+  if (cn > 0) { const ts = clamp(ch.toss || 0), u = clamp(ts / .86), b = clamp((ts - .86) / .14); coin3(c, 184, 226, 94, { turn: (ch.flip || 0) + 1.5 * (u + u * u * (3 - 2 * u)) / 2, lift: (1 - e(cn)) * 220 + 4 * 190 * u * (1 - u) + 4 * 22 * b * (1 - b), a: clamp(cn * 2.5) }); }
   c.restore();
 }
 

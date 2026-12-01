@@ -2,7 +2,7 @@
 // squares (252 of them, sixteen on a side), the rule, three funds divided by sixteen, the news read with it, the coin.
 import { take } from '../kit.mjs';
 export const BOARD = 'sff-1-is-the-stock-market-random-v4';
-export const END16 = [['in', 1], ['a', 2], ['q', 1], ['out1', 1], ['sq', 1], ['root', 2], ['rule', 1], ['cols', 3], ['res', 3], ['ex', 1], ['colsOut', 1], ['news', 1], ['sig12', 1], ['coin', 1], ['flip', 1.5]];
+export const END16 = [['in', 1], ['a', 2], ['q', 1], ['out1', 1], ['sq', 1], ['root', 2], ['rule', 1], ['cols', 3], ['res', 3], ['ex', 1], ['colsOut', 1], ['news', 1], ['sig12', 1], ['coin', 1], ['toss', 1]];
 
 export function build() {
   const X = take(BOARD, 'the-rule-of-16'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
@@ -47,7 +47,7 @@ export function build() {
   X.beat(anchor - .8, ['rule16'], 'a 1.2% day in a 16% market is barely over one sigma');
   // the catch: it stands on the coin
   const katch = T('catch'), coin = T('coin', 0, 'p0807');
-  go('rule16', 'coin', katch + .2, katch + 1.0, 0, 1, 'linear'); k('rule16', 'flip', 0, 0); k('rule16', 'flip', coin - .5, 0); k('rule16', 'flip', coin + .5, 1.5, 'eout');
+  go('rule16', 'coin', katch + .2, katch + 1.0, 0, 1, 'linear'); go('rule16', 'toss', coin - .9, coin + .6, 0, 1, 'linear');
   k('camera', 'view', katch, [800, 456, 1.03]); k('camera', 'view', L, [800, 452, 1.02], 'eio');
   X.beat(katch, ['rule16'], 'the rule only works if every day is independent, like a coin flip');
   // the window light: where it lies and how wide, following the words

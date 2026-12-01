@@ -18,8 +18,13 @@
   "sig12": {"kind":"progress","default":0,"about":"the loop round 1.2% and ≈ 1.2σ"},
   "coin": {"kind":"progress","default":0,"about":"the coin lands"},
   "flip": {"kind":"number","default":0,"about":"the coin's turns"},
-  "ex": {"kind":"progress","default":0,"about":"the fact sheet's number through the rule: 15.8% ÷ 16 ≈ 1% a day"}
+  "ex": {"kind":"progress","default":0,"about":"the fact sheet's number through the rule: 15.8% ÷ 16 ≈ 1% a day"},
+  "toss": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the coin is tossed: up and back down under gravity (linear in time), one and a half turns, a small bounce"
+  }
  },
  "code": {"file":"parts/rule16/rule16.js"},
- "made": {"by":"hand","at":1796131229775}
+ "made": {"by":"hand","at":1796142143972}
 }

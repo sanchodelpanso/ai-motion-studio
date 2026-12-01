@@ -17,17 +17,17 @@
   {
    "role": "model",
    "palette": "deskCobalt",
-   "means": "the model: the bell, the average line, sigma and its ticks, the cobalt wash of the bell, everything written or looped in the hand about the model, REAL DOW's line once it is named, the ribbon and the sphere"
+   "means": "the model: the bell, the average line, sigma and its ticks, the cobalt hatching of the bell, the coin's histogram in marker on the glass, everything written or looped in the hand about the model, REAL DOW's line once it is named, the ribbon and the sphere"
   },
   {
    "role": "happened",
    "palette": "deskStone",
-   "means": "what actually happened: the standing bars, the coin's bars on vellum (paler), the pushes while they are independent"
+   "means": "what actually happened: the standing bars, the pushes while they are independent"
   },
   {
    "role": "loss",
    "palette": "deskCrimson",
-   "means": "the tail, the crash, the loss, the blind spot: Monday's fall in ink, the days beyond three sigma, the crimson washes, the herd's arrows, (ASSUMES BELL), the nine drops, −50% and −25%; on obsidian it is lit (deskCrimsonLit) with a glow",
+   "means": "the tail, the crash, the loss, the blind spot: Monday's fall in ink, the days beyond three sigma, the crimson hatching, the herd's arrows, (ASSUMES BELL), the nine drops, −50% and −25%; on obsidian it is lit (deskCrimsonLit) with a glow",
    "glows": true,
    "also": [
     "deskCrimsonLit"
@@ -70,7 +70,7 @@
   {
    "kind": "standing bars",
    "helper": "h4Bars(c, {counts})",
-   "means": "the histogram: bars standing on the page, each slab of card its own tone, a soft shadow down-left; 44 quarter-percent bins on the axis h4X()"
+   "means": "the histogram (the creator's close-up, comment 32): strips of card side by side, taupe, tan and beige in no even order (CARD3), each a hair higher than the one at its left so it throws a narrow shade on it, a soft shadow to the left on the paper; bars from the first day that lands, never flat shapes that turn into bars; bars are picked out by letting the others sink into the paper (keep, dim), never by a colour. The same bars in every scene; 44 quarter-percent bins on the axis h4X()"
   },
   {
    "kind": "marker loop",
@@ -83,11 +83,11 @@
    "means": "a few words written on the page in the marker hand, written on from the left, with handArrow() to what it is about"
   },
   {
-   "kind": "wash",
-   "helper": "wash(c, path, col, {a, seed})",
-   "means": "a watercolour wash inside a shape: uneven pigment, a darker rim; cobalt for the bell, crimson for the tails, the excess and the storms"
+   "kind": "hatch",
+   "helper": "hatch(c, path, col, {a, gap, lw, box, edge})",
+   "means": "ruled hatching inside a shape (no watercolour: comment 38); cobalt for the bell and sigma's squares, crimson for the tails, the excess and the storms"
   },
-  {
+  {"kind": "glass pane", "helper": "c = pane(c, x, y, w, h, {milk}) then marker(c, pts, {col, lw})", "means": "a sheet of glass laid over what is on the desk, and felt-marker drawing on it (the coin's histogram over the Dow's bars)"}, {
    "kind": "brace",
    "helper": "brace(c, x0, x1, y, {col, down})",
    "means": "a curly brace under or over a span with its label"
@@ -154,9 +154,9 @@
   "One window light, the same in every scene: a soft-edged diagonal band of sun from the upper right to the lower left (never a V, never another angle), and every shadow falls down-left. Only its place and width change (the `light` node's x, y, size): about 950 px for a whole picture, 500–700 to pick out one thing as it is named.",
   "Obsidian only for the crash; the sun's light is off on it.",
   "Physical things are baked 3D props; photos and print textures are generated pictures at low strength under the drawing; charts, words and numbers are code.",
-  "A colour has one meaning: cobalt the model, stone what happened, crimson the loss. No other accent.",
+  "A colour has one meaning: cobalt the model (and a gain beside a loss: +50%, a rising candle), stone what happened, crimson the loss. One exception: where heads and tails are told apart they are a muted green and red (HT in the board's data).",
   "No on-screen words that repeat the narration at that moment; numbers with their units, labels, names of things, dates and the serif headings stay.",
-  "Something changes at least every three or four seconds: a mark, a camera move, a thing arriving. A held picture is pushed in on slowly.",
+  "Small balls are matte, one a day, in straight vertical columns. Every chart's axis is named.", "A coin is thrown and falls under gravity: a parabola in time, with its soft shadow under it.", "A table's columns follow the order in which the narration says them.", "Something changes at least every three or four seconds: a mark, a camera move, a thing arriving. A held picture is pushed in on slowly.",
   "A reference's garbled text is never copied: the fact sheet carries the series' seven rows and the fund is the unbranded GLOBAL EQUITY FUND."
  ],
  "symbols": [

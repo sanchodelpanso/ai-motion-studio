@@ -3148,8 +3148,208 @@
           "at": 1796131399182,
           "reply": "Rebuilt to the reference: the dark sheet's edge lifts into a cone and folds over as a grey, slightly see-through satin flap with streaks of light and a pointed tip, and the page's line is heavy dark maroon. Kept: the real fall and the days after it (the reference's line is made up)."
         }
+      },
+      {
+        "id": "mx4v8rfdimea",
+        "n": 29,
+        "start": 90.458,
+        "end": 90.5,
+        "text": "make flip animation a bit slower and coin fly a bit higher like real gravity affects it\n[Area: x 31–67%, y 5–68% of the frame; frame 2171 at 24 fps; take the-coin@desk]",
+        "at": 1796139768794,
+        "done": {
+          "at": 1796142171909,
+          "reply": "The toss now takes 1.75 s (it was 1 s) and flies about two and a half times as high, rising and falling as gravity has it, with a small bounce; the camera follows it up and its shadow softens with height. The Rule of 16's coin is tossed the same way."
+        }
+      },
+      {
+        "id": "mx4va50zjevt",
+        "n": 30,
+        "start": 104.292,
+        "end": 104.333,
+        "text": "add more spacings between columns rows and paddings from text to paper border, apply to both papers on scene\n[Area: x 0–37%, y 0–46% of the frame; frame 2503 at 24 fps; covers decade \"decade\"; take the-shape@desk]",
+        "at": 1796139833075,
+        "done": {
+          "at": 1796142171909,
+          "reply": "Both papers: wider columns, more room between rows, and a margin between the text and the edge."
+        }
+      },
+      {
+        "id": "mx4vb61cl1c5",
+        "n": 31,
+        "start": 107.375,
+        "end": 107.417,
+        "text": "put dow on left top corner, and number 820 and 2247 on y axis\n[Area: x 26–43%, y 83–88% of the frame; frame 2577 at 24 fps; covers decade \"decade\"; take the-shape@desk]",
+        "at": 1796139881041,
+        "done": {
+          "at": 1796142171909,
+          "reply": "DOW is at the top left; 820 and 2,247 stand on the y axis (a dashed line runs from 2,247 to the line's end); the dates are on the foot."
+        }
+      },
+      {
+        "id": "mx4vjh10ga3o",
+        "n": 32,
+        "start": 147.667,
+        "end": 147.708,
+        "text": "speed up animation of building hsitorgram a bit\n\nand make histogram look exactly like on ref, like each bar on the righ is a bit higher then 1 on the left so its cast a bit of shadow, and colors of bars as well should change like on ref, make sure during histogram build animation bars alradyin 3d with shadows , so there is no need to transition, on every other scene later lets use same host style\n[Area: x 19–87%, y 19–88% of the frame; frame 3544 at 24 fps; covers decade \"decade\"; take the-shape@desk]",
+        "image": "refs/image-1796140179366.png",
+        "images": [
+          "refs/image-1796140179366.png"
+        ],
+        "at": 1796140268533,
+        "done": {
+          "at": 1796142171909,
+          "reply": "The bars are rebuilt to your close-up: each a hair higher than the one at its left with a narrow shade on it, the three tones measured there, a soft shadow on the paper. They are 3D bars from the first day that lands, so nothing turns into them; the build takes 4 s (it was 6.8). The same bars are in every later scene."
+        }
+      },
+      {
+        "id": "mx4vkifbqhsl",
+        "n": 33,
+        "start": 158.375,
+        "end": 158.417,
+        "text": "all 8 bars should be highlighted, but not with color but rather tails got a bit dimmed/transparent\n[Area: x 39–61%, y 3–84% of the frame; frame 3801 at 24 fps; take the-shape@desk]",
+        "at": 1796140316999,
+        "done": {
+          "at": 1796142171909,
+          "reply": "All eight bars stay as they are; the bars outside ±1% sink into the paper. No colour."
+        }
+      },
+      {
+        "id": "mx4vm48crlnp",
+        "n": 34,
+        "start": 176.792,
+        "end": 176.833,
+        "text": "lets make it as glass material, where on top of it we use marker to draw histogram\n[Area: x 14–86%, y 4–94% of the frame; frame 4243 at 24 fps; covers coinday \"coinday\"; take the-bell@desk]",
+        "at": 1796140391916,
+        "done": {
+          "at": 1796142171909,
+          "reply": "It is a pane of glass now, and the coin's two bars, its days and its ten-year histogram are drawn on it in felt marker, over the Dow's bars seen through it."
+        }
+      },
+      {
+        "id": "mx4vn6n1wc7j",
+        "n": 35,
+        "start": 183.667,
+        "end": 183.708,
+        "text": "could we use a bit of color to show h is green t is red, or other colors so they match style, but not too saturated\n[Area: x 17–83%, y 19–28% of the frame; frame 4408 at 24 fps; covers coinday \"coinday\"; take the-bell@desk]",
+        "at": 1796140441693,
+        "done": {
+          "at": 1796142171909,
+          "reply": "Heads a muted green, tails a muted red: the twenty coins, the total, and the two bars of one flip a day."
+        }
+      },
+      {
+        "id": "mx4vnuaphrrh",
+        "n": 36,
+        "start": 204.5,
+        "end": 204.542,
+        "text": "lets make this line dashed\n[Area: x 48–51%, y 58–80% of the frame; frame 4908 at 24 fps; covers pushes \"pushes\"; take the-bell@desk]",
+        "at": 1796140472353,
+        "done": {
+          "at": 1796142171909,
+          "reply": "Dashed. I also named the axis's two ends: PUSHES DOWN, PUSHES UP."
+        }
+      },
+      {
+        "id": "mx4vp4szok2m",
+        "n": 37,
+        "start": 237.167,
+        "end": 237.208,
+        "text": "lets mark what x axis is\n[Area: x 44–85%, y 61–72% of the frame; frame 5692 at 24 fps; covers decade \"decade\", bell \"bell\"; take the-bell@desk]",
+        "at": 1796140532627,
+        "done": {
+          "at": 1796142171909,
+          "reply": "The slip's axis is named % DAILY RETURN with −2% and +2% marked, and the slip is headed FOUR DAYS (the dots are days). The histogram behind it has its axis title back too."
+        }
+      },
+      {
+        "id": "mx4vpz2ejnrc",
+        "n": 38,
+        "start": 245.208,
+        "end": 245.25,
+        "text": "lets instead of watercolor like fill use some dashed background\n[Area: x 49–84%, y 28–69% of the frame; frame 5885 at 24 fps; covers decade \"decade\", bell \"bell\"; take the-bell@desk]",
+        "at": 1796140571846,
+        "done": {
+          "at": 1796142171909,
+          "reply": "Ruled hatching instead of the watercolour, here and everywhere else it was used: the bell and its middle band, the fat tails and the taller middle, the storms."
+        }
+      },
+      {
+        "id": "mx4vtezjrld0",
+        "n": 39,
+        "start": 353.5,
+        "end": 353.542,
+        "text": "same comment add spacings\n[Area: x 18–83%, y 64–86% of the frame; frame 8484 at 24 fps; covers rule16 \"rule16\"; take the-rule-of-16@desk]",
+        "at": 1796140732447,
+        "done": {
+          "at": 1796142171909,
+          "reply": "Larger type, two columns instead of five, more room between rows and round the edge."
+        }
+      },
+      {
+        "id": "mx4vuskb6voo",
+        "n": 40,
+        "start": 382.833,
+        "end": 382.875,
+        "text": "lets allight vertically bals, make them 2x smaller , and not shiny\n[Area: x 35–83%, y 19–62% of the frame; frame 9188 at 24 fps; covers edges \"edges\"; take the-edges@desk]",
+        "at": 1796140796699,
+        "done": {
+          "at": 1796142171909,
+          "reply": "Half the size, matte, one ball a day in straight columns where their bars stood. The balls of FAT TAILS match."
+        }
+      },
+      {
+        "id": "mx4vvyiw6cmu",
+        "n": 41,
+        "start": 388.375,
+        "end": 388.417,
+        "text": "this text hierarchy does not match narration\n[Area: x 20–79%, y 3–28% of the frame; frame 9321 at 24 fps; covers edges \"edges\"; take the-edges@desk]",
+        "at": 1796140851080,
+        "done": {
+          "at": 1796142171909,
+          "reply": "The slip now reads in the order it is said: beyond 3σ, the bell expects about 7 days, the Dow had 20; beyond 4σ, once in 63 years, 8; beyond 5σ, once in 7,000 years, 3."
+        }
+      },
+      {
+        "id": "mx4vyuxakmm7",
+        "n": 42,
+        "start": 491.542,
+        "end": 491.583,
+        "text": "lets add on the right side some candle stick chart that visualaize narration of drop in market, so arrows starting allign malke sense visually\n[Area: x 25–97%, y 3–88% of the frame; frame 11797 at 24 fps; covers herding \"herding\"; take why-it-broke@desk]",
+        "at": 1796140986382,
+        "done": {
+          "at": 1796142171909,
+          "reply": "A day in fifteen-minute candles at the right: it falls 5% before lunch (marked), then goes on down to −12% as the arrows, nearest the chart first, turn down with it. The candles are illustrative, not a real day's."
+        }
+      },
+      {
+        "id": "mx4w218ud4b4",
+        "n": 43,
+        "start": 561.083,
+        "end": 561.125,
+        "text": "match exactly, coin stay same but lighting and rest is exact\n[Area: x 4–96%, y 19–98% of the frame; frame 13466 at 24 fps; covers split \"split\"; take the-blind-spot@desk]",
+        "image": "refs/image-1796141115299.png",
+        "images": [
+          "refs/image-1796141115299.png"
+        ],
+        "at": 1796141134542,
+        "done": {
+          "at": 1796142171909,
+          "reply": "Matched: the grid, the line (traced from your frame), its glow, the ring, the hairline, no labels, one lamp on the coin from the front left and dark elsewhere, its light on the table. The coin is ours (beads and an H, no ribbed edge). Your frame is wider than 16:9, so the grid and the line are stretched taller to fill the height."
+        }
+      },
+      {
+        "id": "mx4w3kp6sler",
+        "n": 44,
+        "start": 590.875,
+        "end": 590.917,
+        "text": "lets use blue color as representation of gain 50% in oposition to re -50%\n[Area: x 22–41%, y 28–64% of the frame; frame 14181 at 24 fps; take the-blind-spot@desk]",
+        "at": 1796141206410,
+        "done": {
+          "at": 1796142171909,
+          "reply": "+50% is blue, the block and the number."
+        }
       }
     ],
-    "lastNote": 28
+    "lastNote": 44
   }
 }

@@ -18,7 +18,8 @@ function draw(c, p, ch, x) {
     c.beginPath(); c.moveTo(-len / 2, 0); c.lineTo(len / 2, 0); c.moveTo(len / 2 - 11, -8); c.lineTo(len / 2, 0); c.lineTo(len / 2 - 11, 8); c.stroke(); c.restore();
   }
   if (bk > 0) { const pts = []; for (let i = 0; i <= 80; i++) { const g = -3 + i * .075; pts.push([800 + g * 200, Y0 - 290 * Math.exp(-g * g / 2)]); } inkLine(c, pts, { col: '#2B2824', lw: 6.5, k: bk }); }
-  c.save(); c.globalAlpha *= clamp(n * 4); c.fillStyle = DESK.lit; c.beginPath(); c.arc(800, Y0 + 250, 30, 0, Math.PI * 2); c.fill(); c.font = SERIF(44, 600); c.fillStyle = '#2B2824'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('0', 800, Y0 + 252); c.strokeStyle = '#2B2824'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(800, Y0 + 16); c.lineTo(800, Y0 + 218); c.stroke(); c.restore();
+  c.save(); c.globalAlpha *= clamp(n * 4); c.fillStyle = DESK.lit; c.beginPath(); c.arc(800, Y0 + 250, 30, 0, Math.PI * 2); c.fill(); c.font = SERIF(44, 600); c.fillStyle = '#2B2824'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('0', 800, Y0 + 252); c.strokeStyle = '#2B2824'; c.lineWidth = 2.2; c.setLineDash([11, 9]); c.beginPath(); c.moveTo(800, Y0 + 16); c.lineTo(800, Y0 + 222); c.stroke(); c.restore();
+  caps2(c, 'Pushes down', 130, Y0 + 252, { size: 34, w: 500, a: clamp(n * 4), track: .5 }); caps2(c, 'Pushes up', 1470, Y0 + 252, { size: 34, w: 500, align: 'right', a: clamp(n * 4), track: .5 });
   if (hd > 0) {
     c.save(); c.globalAlpha *= hd; c.font = SERIF(64, 600); c.fillStyle = '#3A3329'; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '3px'; } catch (er) {} c.fillText('INDEPENDENT PUSHES', 800, 104 + 10 * (1 - e(hd)));
     const tw = c.measureText('INDEPENDENT PUSHES').width, iw = c.measureText('INDEPENDENT').width; c.restore();
