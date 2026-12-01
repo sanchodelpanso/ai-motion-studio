@@ -12,8 +12,10 @@
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part (its dark ground with it)"},
   "coin": {"kind":"progress","default":0,"about":"the coin"},
-  "line": {"kind":"progress","default":0,"about":"the fall"}
+  "line": {"kind":"progress","default":0,"about":"the fall"},
+  "paper": {"kind":"progress","default":0,"about":"(collage) the black sheet it is printed on lies on the desk"},
+  "lines": {"kind":"progress","default":1,"about":"(collage) what is printed on it: hairline, grid, coin, fall"}
  },
  "code": {"file":"parts/split/split.js"},
- "made": {"by":"hand","at":1796150811409}
+ "made": {"by":"hand","at":1796151996176}
 }

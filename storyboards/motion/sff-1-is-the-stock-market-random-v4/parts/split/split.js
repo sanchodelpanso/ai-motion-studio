@@ -12,7 +12,9 @@ function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const cn = clamp(ch.coin || 0), ln = clamp(ch.line || 0);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  c.fillStyle = '#0A0E12'; c.fillRect(-400, -300, 2400, 1500);
+  // (the second style: it is printed on a big black sheet lying on the desk at the right, its left side torn)
+  if (kxOn()) { const pp = clamp(ch.paper || 0); if (pp <= 0) { c.restore(); return; } c.globalAlpha = 1; sheet(c, 920 + 1300 * Math.pow(1 - pp, 3), 450, 2200, 1300, { lift: 16, kx: { torn: 'l', dark: 1, darkCol: '#06080B' } }); c.globalAlpha *= a * clamp(ch.lines === undefined ? 1 : ch.lines); }
+  else { c.fillStyle = '#0A0E12'; c.fillRect(-400, -300, 2400, 1500); }
   // the hairline
   c.fillStyle = '#4A5054'; c.fillRect(_SP.cut - 1.5, -300, 3, 1500);
   // the right half's grid, fading at its ends
@@ -62,24 +64,25 @@ void main() {
   vec3 ke = normalize(vec3(-.50, .62, .62)); float we = pow(max(dot(n, ke), 0.), 10.) * (1. - flat_); float rimw = smoothstep(.93, .99, r / 60.); col += vec3(.90, .96, 1.) * we * mix(.16, .95, rimw) * smoothstep(.22, -.4, q.x) * smoothstep(-1.02, -.72, q.x);
   // the far rim catches a breath of light
   vec3 bk = normalize(vec3(-.35, .55, -.76)); col += steel * pow(max(dot(n, bk), 0.), 5.) * .05 * gone * (1. - flat_);
-  gl_FragColor = vec4(col, uA);
+  gl_FragColor = vec4(col * uA, 1.);   // (it comes up out of the dark: no see-through coin)
   #include <colorspace_fragment>
 }`;
 function build(p, x) {
   const g = new THREE.Group(), st = pdStage(draw, { unlit: true }); g.add(st); g.userData.st = st;
   // the board stands, facing a camera that looks along the desk (the take's view: pitch 12, lifted 640, clear of the desk)
-  st.rotation.x = Math.PI / 2 - _SP.pitch; st.position.y = _SP.lift;
+  const flat = p && p.style === 'collage';
+  if (!flat) { st.rotation.x = Math.PI / 2 - _SP.pitch; st.position.y = _SP.lift; }
   // a frame that faces the camera: x right, y up, z towards it
-  const F = new THREE.Group(); F.position.y = _SP.lift; F.rotation.x = -_SP.pitch; g.add(F);
+  const F = new THREE.Group(); F.position.y = flat ? 0 : _SP.lift; F.rotation.x = flat ? -Math.PI / 2 : -_SP.pitch; g.add(F);
   const mat = new THREE.ShaderMaterial({ transparent: true, uniforms: { uA: { value: 1 }, uCut: { value: (_SP.cut - 800) / 800 }, uR: { value: 420 }, uC: { value: new THREE.Vector3() } }, vertexShader: _SP_VS, fragmentShader: _SP_FS });
-  const coin = new THREE.Group(), holder = MODELS.load(PD_COIN, (m) => { m.traverse(o => { if (o.isMesh) { o.material = mat; o.castShadow = o.receiveShadow = false; o.frustumCulled = false; } }); });
+  const coin = new THREE.Group(), holder = MODELS.load(PD_COIN, (m) => { m.traverse(o => { if (o.isMesh) { o.material = mat; o.castShadow = o.receiveShadow = false; o.frustumCulled = false; o.renderOrder = 20000; } }); });
   coin.add(holder); F.add(coin); coin.visible = false; g.userData.coin = coin; g.userData.mat = mat; g.userData.holder = holder;
   return g;
 }
 function update(o, p, ch, x) {
   pdPlay(o.userData.st, p, ch, x);
-  const cn = clamp(ch.coin || 0) * clamp(ch.in === undefined ? 1 : ch.in), coin = o.userData.coin, t = (x && x.t) || 0, R = 402, f = 1.285, U = o.userData.mat.uniforms;
+  const cn = clamp(ch.coin || 0) * clamp(ch.in === undefined ? 1 : ch.in) * (p && p.style === 'collage' ? clamp(ch.lines === undefined ? 1 : ch.lines) : 1), coin = o.userData.coin, t = (x && x.t) || 0, R = 402, f = 1.285, U = o.userData.mat.uniforms;
   coin.position.set(-108 / f, 74 / f, 470); coin.scale.setScalar(R / 60); coin.rotation.set(17 * Math.PI / 180, 0, 0); o.userData.holder.rotation.y = .35 + t * .012; o.userData.holder.position.y = -3.5;
-  coin.visible = cn > .004; U.uA.value = cn; o.userData.mat.depthWrite = cn >= 1; U.uR.value = R;
+  coin.visible = cn > .004; U.uA.value = cn; U.uR.value = R;
   if (coin.visible) coin.traverse(m => { if (m.isMesh) m.onBeforeRender = (rn, sc, cam) => { coin.getWorldPosition(U.uC.value); U.uC.value.applyMatrix4(cam.matrixWorldInverse); m.material.uniformsNeedUpdate = true; }; });
 }

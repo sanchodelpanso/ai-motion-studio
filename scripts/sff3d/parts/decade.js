@@ -80,7 +80,10 @@ function draw(c, p, ch, x) {
   { const bn = clamp(ch.bin || 0); if (bn > 0) { const bx = H4.x0 + 27 * H4.bw, yy = H4.base - Q4.cnt[27] * H4.hd - 36; c.save(); c.globalAlpha *= clamp(bn * 3); c.strokeStyle = '#2B2824'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(bx, yy - 12); c.lineTo(bx, yy + 12); c.moveTo(bx + H4.bw, yy - 12); c.lineTo(bx + H4.bw, yy + 12); c.moveTo(bx, yy); c.lineTo(bx + H4.bw, yy); c.stroke(); c.restore(); caps2(c, '0.25%', bx + H4.bw + 22, yy, { size: 42, w: 600, a: clamp(bn * 2 - .6) }); } }
   { const tr = clamp(ch.trace || 0), to = 1 - clamp(ch.traceOut || 0); if (tr > 0 && to > 0) { const pts = []; for (let b = 8; b < 37; b++) { const y = H4.base - Q4.cnt[b] * H4.hd - 5; pts.push([H4.x0 + b * H4.bw, y], [H4.x0 + (b + 1) * H4.bw, y]); } inkLine(c, pts, { col: '#2B2824', lw: 7, k: tr, a: to }); } }
   { const sh = clamp(ch.share || 0); if (sh > 0) { let n = 0; for (let b = 18; b <= 25; b++) n += Q4.cnt[b]; c.save(); c.globalAlpha *= sh; c.font = SANS(64, 700); c.fillStyle = DESK.ink; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(thou(Math.round(n * e(sh))), 1040, 330); c.restore(); caps2(c, 'of 2,528 days', 1042, 386, { size: 32, w: 500, a: sh }); handArrow(c, 1030, 350, 962, 420, sh, { col: '#2B2824', lw: 3, bend: .2, head: 14 }); } }
-  { const gw = clamp(ch.grow || 0); if (gw > 0) { const pts = []; for (let i = 0; i <= 60; i++) { const u = i / 60; pts.push([1090 + 400 * u, 560 - 300 * (Math.exp(1.008 * u) - 1) / (Math.exp(1.008) - 1)]); } inkLine(c, pts, { col: DESK.cobalt, lw: 7, k: gw }); const q = pts[Math.round(60 * gw)]; c.save(); c.fillStyle = DESK.cobalt; for (const r of [pts[0], q]) { c.beginPath(); c.arc(r[0], r[1], 10, 0, Math.PI * 2); c.fill(); } c.restore(); } }
+  { const gw = clamp(ch.grow || 0); if (gw > 0) { const pts = []; for (let i = 0; i <= 60; i++) { const u = i / 60; pts.push([1090 + 400 * u, 560 - 300 * (Math.exp(1.008 * u) - 1) / (Math.exp(1.008) - 1)]); } inkLine(c, pts, { col: DESK.cobalt, lw: 7, k: gw }); const q = pts[Math.round(60 * gw)]; c.save(); c.fillStyle = DESK.cobalt; for (const r of [pts[0], q]) { c.beginPath(); c.arc(r[0], r[1], 10, 0, Math.PI * 2); c.fill(); } c.restore();
+    // its two ends and its ten years
+    const ga = clamp(gw * 5); c.save(); c.globalAlpha *= ga; c.strokeStyle = '#2B2824'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(1090, 606); c.lineTo(1090 + 400 * e(gw * 2), 606); for (let y = 0; y <= 10; y++) { if (y / 10 > e(gw * 2)) break; c.moveTo(1090 + 40 * y, 606); c.lineTo(1090 + 40 * y, y % 10 ? 614 : 620); } c.stroke(); c.restore(); caps2(c, '10 years', 1290, 648, { size: 36, w: 500, align: 'center', a: ga, track: .4 });
+    c.save(); c.globalAlpha *= ga; c.font = SANS(46, 700); c.fillStyle = DESK.cobalt; c.textBaseline = 'middle'; c.textAlign = 'center'; c.fillText('820', 1090, 518); c.globalAlpha *= clamp((gw - .86) / .14); c.fillText('2,247', 1484, 208); c.restore(); } }
   // the average, a hair right of zero: a cobalt line with its light above the bars
   if (avg > 0) {
     // its light, standing over the cobalt bar
@@ -88,6 +91,6 @@ function draw(c, p, ch, x) {
     c.save(); c.globalAlpha *= avg; const g = c.createLinearGradient(0, top, 0, bt); g.addColorStop(0, 'rgba(150,180,255,0)'); g.addColorStop(1, 'rgba(150,182,255,.95)'); c.shadowColor = 'rgba(80,120,235,.9)'; c.shadowBlur = 14 * _zoom(c); c.fillStyle = g; c.fillRect(mx - 2, top, 4, bt - top); c.restore();
   }
   if (tag > 0) { caps2(c, 'Avg +0.04%', 936, 84, { size: 40, w: 500, a: tag, track: .4 }); handArrow(c, 924, 84, H4.x0 + 22.5 * H4.bw + 16, 88, tag, { col: '#2B2824', lw: 2.4, bend: -.06, head: 13 }); }
-  if (trip > 0) { caps2(c, '820 → 2,247', 936, 146, { size: 40, w: 500, a: trip, track: .4 }); caps2(c, 'in ten years', 936, 192, { size: 26, w: 400, a: trip, col: DESK.inkSoft }); }
+  // (820 and 2,247 stand at the curve's two ends: the creator's comment 52)
   c.restore();
 }

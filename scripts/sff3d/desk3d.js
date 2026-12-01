@@ -663,7 +663,7 @@ function kxCut(c, x, y, w, h, o, paint) {
 /** sheet() in this style; true when it drew it. */
 function kxSheet(c, x, y, w, h, o, draw) {
   const kx = o.kx || {}, a = clamp(o.a ?? 1); if (a <= 0) return true;
-  const dark = kx.dark || (typeof o.col === 'string' && /^#0/.test(o.col)), face = dark ? KX.dark : kx.col || (o.col && /^#[A-D]/i.test(o.col) && !kx.white ? o.col : KX.paper);
+  const dark = kx.dark || (typeof o.col === 'string' && /^#0/.test(o.col)), face = dark ? kx.darkCol || KX.dark : kx.col || (o.col && /^#[A-D]/i.test(o.col) && !kx.white ? o.col : KX.paper);
   // the pages under it
   for (let i = kx.stack || 0; i > 0; i--) sheet(c, x + (i % 2 ? 7 : -6) * i * .8, y + 6 * i, w, h, { ...o, kx: { stuff: 1 }, rot: (o.rot || 0) + (i % 2 ? .016 : -.013) * i, lift: 5, col: i % 2 ? '#F1ECDF' : '#EDE7D8' }, null);
   const body = (g) => {

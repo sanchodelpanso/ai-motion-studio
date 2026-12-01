@@ -31,15 +31,22 @@ export function build(style = '') {
   X.beat(its, ['limits'], 'a ruler for ordinary days; no word on the worst ones');
   // a coin has no October 1987 inside it: the camera comes down to the desk's level, the dark board stands before it
   const coin = T('coin', 1, 'p0703'), oct = T('october'), never = T('never'), heres = T('here\'s');
-  k('split', 'in', 0, 0); go('split', 'in', coin - .7, coin - .2, 0, 1); go('light', 'k', coin - .7, coin - .3, 1, 0); go('desk', 'dark', coin - .9, coin - .3, 0, 1);
-  k('camera', 'view', coin - 1.1, [800, 450, 1]); k('camera', 'view', coin - .1, [800, 450, 1, 12, 0, 24, 640], 'eio'); k('camera', 'view', never - .9, [800, 450, 1.025, 12, 0, 24, 640], 'linear');
-  go('split', 'coin', coin - .3, coin + .5, 0, 1, 'linear'); go('split', 'line', oct - .2, oct + .9, 0, 1, 'ein'); go('limits', 'in', coin - .2, coin - .1, 1, 0);
+  if (X.style === 'collage') {
+    // the second style: the camera slides right along the desk onto the black sheet that lies there
+    k('split', 'at.x', 0, 2440); k('split', 'in', 0, 1); go('split', 'paper', its + .5, its + 1.5, 0, 1); k('split', 'lines', 0, 0); go('split', 'lines', coin - 1.0, coin - .4, 0, 1); go('light', 'k', coin - 1.0, coin - .2, 1, 0);
+    k('camera', 'view', coin - 1.2, [800, 450, 1]); k('camera', 'view', coin - .1, [2440, 450, 1], 'eio'); k('camera', 'view', never - .9, [2446, 450, 1.02], 'linear');
+  } else {
+    k('split', 'in', 0, 0); go('split', 'in', coin - .7, coin - .2, 0, 1); go('light', 'k', coin - .7, coin - .3, 1, 0); go('desk', 'dark', coin - .9, coin - .3, 0, 1);
+    k('camera', 'view', coin - 1.1, [800, 450, 1]); k('camera', 'view', coin - .1, [800, 450, 1, 12, 0, 24, 640], 'eio'); k('camera', 'view', never - .9, [800, 450, 1.025, 12, 0, 24, 640], 'linear');
+  }
+  go('split', 'coin', coin - (X.style ? .05 : .3), coin + .5, 0, 1, 'linear'); go('split', 'line', oct - .2, oct + .9, 0, 1, 'ein'); go('limits', 'in', coin + (X.style ? .3 : -.2), coin + (X.style ? .4 : -.1), 1, 0);
   X.beat(coin - .7, ['split'], 'a coin, and October 1987');
   // so never read it alone: back above the fact sheet, the worst drop looped, the slip of calm and storm
   const worst2 = T('worst', 0, 'p0706'), hist = T('history'), calm = T('calm');
-  go('split', 'in', never - .7, never, 1, 0); go('desk', 'dark', never - .7, never, 1, 0); go('light', 'k', never - .6, never + .1, 0, 1);
+  if (X.style === 'collage') { go('split', 'lines', never - 1.0, never - .6, 1, 0); go('split', 'paper', never - .7, never + .5, 1, 0); go('split', 'in', never + .5, never + .6, 1, 0); go('light', 'k', never - .6, never + .1, 0, 1); }
+  else { go('split', 'in', never - .7, never, 1, 0); go('desk', 'dark', never - .7, never, 1, 0); go('light', 'k', never - .6, never + .1, 0, 1); }
   k('camera', 'view', never + .3, [850, 470, 1.04], 'eio');
-  go('fund', 'in', never - .9, never - .8, 0, 1); go('fund', 'at.x', never - .7, never + .3, -1300, 800, 'eio');
+  go('fund', 'in', never - .9, never - .8, 0, 1); if (X.style === 'collage') { k('fund', 'at.x', never - 1.0, -1300); k('fund', 'at.x', never - .95, 800); } else go('fund', 'at.x', never - .7, never + .3, -1300, 800, 'eio');   // (in the second style it already lies where the camera slides back to)
   go('fund', 'worst', worst2 - .3, worst2 + .7, 0, 1, 'eio'); go('fund', 'hist', hist - .3, hist + .9, 0, 1, 'linear'); go('fund', 'calm', calm - .4, calm + .3, 0, 1, 'linear'); go('fund', 'draw', calm, T('nothing') + .2, 0, 1, 'linear'); k('fund', 'clus', 0, 0); go('fund', 'clus', T('wild', 0, 'p0706') - .2, T('clusters') + .4, 0, 1, 'linear'); go('fund', 'dd', T('actually', 0, 'p0706') - .4, T('through') + .6, 0, 1, 'linear');
   X.beat(never - .5, ['fund'], 'read it with the worst drop it has lived through, and remember calm does not last');
   // the bridge to episode 2

@@ -5,7 +5,7 @@ function draw(c, p, ch, x) {
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), l = clamp(ch.left || 0), r = clamp(ch.right || 0), od = clamp(ch.ord || 0), ex = clamp(ch.ext || 0), q = clamp(ch.q || 0), dk = clamp(ch.edge || 0);
   const two = (g, t1, t2, col, k) => { g.save(); g.globalAlpha *= k; g.font = SERIF(62, 700); g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; try { g.letterSpacing = '3px'; } catch (er) {} g.fillText(t1, 0, 222); g.fillText(t2, 0, 296); g.restore(); };
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  if (dk > 0) sheet(c, 1640 + 260 * (1 - e(dk)), 450, 380, 1000, { col: '#0B0F12', lift: 14, edge: null, kx: { torn: 'l', dark: 1 } });
+  if (dk > 0 && !kxOn()) sheet(c, 1640 + 260 * (1 - e(dk)), 450, 380, 1000, { col: '#0B0F12', lift: 14, edge: null, kx: { torn: 'l', dark: 1 } });
   if (l > 0) sheet(c, 420, 452 + 70 * (1 - e(l)), 720, 880, { col: '#F7F0DE', lift: 22, a: l, rot: -.008, kx: { stack: 2, clip: [270, -424, .08, 1.4] } }, (g) => {
     g.scale(1.16, 1.16); g.translate(0, -26);
     // the bell, as a stone shape

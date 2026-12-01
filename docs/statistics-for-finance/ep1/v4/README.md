@@ -146,3 +146,11 @@ The creator's eight frames (`refs-collage/`): "apply those visual improvements �
 - `PD.style` is the style of the stage being drawn (a node's `style` param); a part asks for the stuff with `sheet(…, {kx: {torn: 'lb', dark, stack, clip, pin, rules, newsprint}})`, which the first style ignores; `kxOn()` for a drawing of its own (the crash, the rule's cards, the three stacks, the newspaper and index card, episode 2's card). Helpers at the end of desk3d.js: kxSheet, kxCut (a flat thing of any outline with its own shadow), kxTorn, kxClip, kxPin, kxNews, kxPrint, kxFoot (the wood axis), kxHead.
 - `node --import tsx scripts/sff3d.mjs take <board> all` builds both; `… play <board> collage` (or `desk`) turns the whole video; per scene, the Take menu under the player. Plays now: collage.
 - Kept from the first take: the dark split (the creator's own frame, comment 43), the glass, the lenses, the coin, blue ups and red downs. Not copied from the frames: their invented data (the bell marked "the crash", U-shaped tails, 24.6σ shown at the opening, which the video reveals later).
+
+## The collage is chosen; comments 50–52 and the pushes frame (2026-12-01)
+
+The creator: "keep collage I like it a lot, few more comments and apply this style to scene 4 part" (the frame: `refs-collage/4.webp`, INDEPENDENT PUSHES). The board plays `@collage`; `@desk` is kept and still built by the same scripts.
+
+- **Independent pushes** (`parts/pushes.js`, collage): the arrows are red left of 0 and blue right of it, each still turning at random; they stay at full strength while the heavy bell is drawn over them; 0 on a round chip; the flips on a card at the foot (H, "does it remember? → NO", T tossed) with "independent coin flips" in the hand.
+- **50**: the crash against the coin no longer stands a dark plane up: a black torn sheet lies on the desk at x 2440 and the camera slides there and back (`takes/07`, collage branch; `split.js` channels `paper`, `lines`). The fact sheet already lies where the camera comes back to. The coin comes up out of the dark by its brightness (a see-through fade showed its far beads), in both takes.
+- **51**: episode 2's card is 0.9 of its size, clear of the torn edge. **52**: 820 at the start of the ten-year curve, 2,247 at its end, 10 YEARS as an axis with ten ticks, in both takes; the channel `tripled` draws nothing now.

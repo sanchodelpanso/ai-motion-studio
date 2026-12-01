@@ -17,7 +17,7 @@ function draw(c, p, ch, x) {
   if (kxOn()) {
     // a torn black sheet, a red one, and on them the card
     const k = clamp(bs * 1.6), kk = e(k); if (k <= 0) { c.restore(); return; }
-    sheet(c, 830 + 1900 * (1 - kk), 470, 1560, 960, { lift: 14, rot: .006, kx: { torn: 'l', dark: 1 } }); sheet(c, 820 + 2100 * (1 - kk), 470, 1400, 800, { lift: 12, rot: .02, kx: { col: '#B6333C' } });
+    sheet(c, 830 + 1900 * (1 - kk), 470, 1560, 960, { lift: 14, rot: .006, kx: { torn: 'l', dark: 1 } }); c.translate(858, 470); c.scale(.9, .9); c.translate(-800, -462); sheet(c, 820 + 2100 * (1 - kk), 470, 1400, 800, { lift: 12, rot: .02, kx: { col: '#B6333C' } });
     sheet(c, 800 + 2300 * (1 - kk), 462, 1380, 800, { lift: 14, rot: -.008, kx: { col: '#F7F1E2', clip: [600, -396, .12, 1.5] } }, (g) => { g.fillStyle = 'rgba(206,172,124,' + (.75 * ep).toFixed(2) + ')'; g.fillRect(-690, -400, 1380, 108); });
   }
   c.save(); c.globalAlpha *= .55 * bs; c.strokeStyle = DESK.gridInk; c.lineWidth = 1; c.beginPath(); for (let gy = 140; gy <= 800; gy += 72) { c.moveTo(150, gy + .5); c.lineTo(1450, gy + .5); } c.stroke(); c.restore();
