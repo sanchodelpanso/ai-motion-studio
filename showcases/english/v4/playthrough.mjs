@@ -6,6 +6,9 @@ const OUT = process.argv[2], FROM = process.argv[3] ?? 'intro';
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', '--mute-audio', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, permissions: ['microphone'], acceptDownloads: true });
 const page = await ctx.newPage(), errs = [];
+// (the learner's speech pretended, as in a recording of the lesson; --silent: a browser with no recogniser)
+const SILENT = process.argv.includes('--silent');
+if (!SILENT) await page.addInitScript(() => { globalThis.__lessonSpeech = 'demo'; });
 page.on('pageerror', e => errs.push(`PAGE ${e.message}`)); page.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 300)); }); page.on('response', r => { if (r.status() >= 400) errs.push(`${r.status()} ${r.url()}`); });
 await page.goto('http://127.0.0.1:5173/lesson-check.html?board=check-in-at-the-airport', { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => window.__lessonCheck?.ready, null, { timeout: 90000 });
@@ -21,7 +24,7 @@ const btn = (t, sel = 'button') => page.locator(`${P} ${sel}`, { hasText: t }).f
 const state = () => page.evaluate(() => { const p = document.querySelector('lesson-player'); return { step: p.where.step, passed: p.state.passed, facts: p.state.facts, spoken: p.state.spoken }; });
 const steps = {
   intro: async () => { await page.evaluate(() => { const p = document.querySelector('lesson-player'); p.reset(); }); await rest(); await wait(900); await shot('01a'); await wait(5000); await shot('01b'); await next(); },
-  desk: async () => { await wait(1500); await ctaReady('Speak'); await wait(300); await cta().click(); await wait(2600); await shot('02a-listening'); await page.waitForSelector(`${P} .ed-done:visible`, { timeout: 20000 }); await wait(400); await shot('02b-done'); console.log('your voice enabled', await btn('Your voice').isEnabled()); await btn('Your voice').click(); await wait(400); await page.locator(`${P} .pw`).nth(3).click(); await wait(500); await shot('02c-word'); await tap('suitcase'); await wait(700); await shot('02d-prop'); await next(); },
+  desk: async () => { await wait(1500); await ctaReady('Speak'); await wait(300); await cta().click(); await wait(2600); await shot('02a-listening'); await page.waitForSelector(`${P} .ed-done:visible`, { timeout: 20000 }); await wait(400); await shot('02b-done'); if (await btn('Your voice').isEnabled()) await btn('Your voice').click(); await wait(400); await page.locator(`${P} .pw`).nth(3).click(); await wait(500); await shot('02c-word'); await tap('suitcase'); await wait(700); await shot('02d-prop'); await next(); },
   listen: async () => { await wait(3000); await quiet(); await tap('row-BA520'); await wait(600); await shot('03a-wrong'); await tap('row-BA502'); await wait(1400); await shot('03b-gate'); await btn('Gate 40', '.ed-opt').click(); await wait(500); await shot('03c-wrong'); await btn('Gate 14', '.ed-opt').click(); await wait(1100); await shot('03d-flip'); await wait(1600); await shot('03e-done'); await next(); },
   polite: async () => {
     await wait(700); await btn('Try blunt').click(); await wait(1900); await shot('04a-blunt'); await quiet(); await wait(300); await shot('04b-blunt-note');

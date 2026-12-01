@@ -83,10 +83,11 @@ A reviewer could not tell that the departures board could be pressed, or see the
 | Safari on a Mac, an iPhone or an iPad | Apple's own recogniser, the one behind Siri (Siri or dictation must be on) |
 | Chrome 139 on (Mac, Windows) | a model on the device; Chrome fetches its English pack (about 190 MB on disk) the first time |
 | Firefox 160 on, a computer | a model on the device |
-| Edge (stable), an older Chrome, Android | only a service online; off unless the lesson says `speech: 'any'` |
-| The studio's own window, the video recorder, a browser inside another app | nothing: the step goes on unscored, and says so |
+| Edge, an older Chrome, Android, a browser inside another app, the studio's own window | nothing: the speaking parts are off |
 
-The words heard light green, the ones missed terracotta, and the note names them. Under 60% of the words heard, it is said again (the third time the lesson goes on whatever was heard). On step 5 the learner may ask in their own words: a blunt "Give me a window seat" is answered as it sounds. The recap shows the words heard of each phrase. The line under the button says who checks: "Checked on this device", "Checked by Apple's speech recognition" or "Recorded on this device · not scored".
+Where nothing listens (or the microphone is refused, or Siri and dictation are off), a small card says so once and names the browser to open the lesson in (Chrome or Safari on a Mac, Chrome on Windows, Safari on an iPhone), with "Copy link"; "Why?" under the button brings it back. The speaking parts are then off and the lesson goes on: step 2 says the learner's line and Amy answers, step 4 goes straight to "Next sentence", step 5 is typed, step 6 asks for the learner, step 7 is tapped, step 8 says each question when it is pressed, and the recap has no "Your voice". While Chrome fetches its pack the button says "One moment…" with "Skip speaking" under it. Edge's online service is left out on purpose. A recording of the lesson pretends the learner's speech (`__lessonSpeech`, set by its page).
+
+The words heard light green, the ones missed terracotta, and the note names them. Under 60% of the words heard, it is said again (the third time the lesson goes on whatever was heard). On step 5 the learner may ask in their own words: a blunt "Give me a window seat" is answered as it sounds. The recap shows the words heard of each phrase. The line under the button says who checks: "Checked on this device" or "Checked by Apple's speech recognition".
 
 Windows itself: no browser hands a page Windows's own recogniser; Chrome's and Firefox's on-device models are what a page has there.
 

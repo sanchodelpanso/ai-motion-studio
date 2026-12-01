@@ -4,7 +4,9 @@
 //     fetched by the browser the first time;
 //   - anything else (Edge's and an older Chrome's online service) only when the lesson allows it ("any"): the voice leaves
 //     the device there;
-//   - none (a browser inside another app, the studio's own window): the lesson goes on unscored.
+//   - none (Edge, Android, a browser inside another app, the studio's own window), or no microphone: the speaking parts of
+//     the lesson are off, and it says which browser has them (`Speech`). A recording of the lesson pretends (`demo`: the
+//     page sets `__lessonSpeech`), its words lighting as they would be heard.
 // What was heard is set beside what there was to say, word by word (`compare`), and nothing is kept.
 
 type Alternative = { transcript: string };
@@ -31,8 +33,33 @@ export interface Engine { kind: 'device' | 'system' | 'service'; lang: string }
 export type SpeechPolicy = 'device' | 'any' | 'off';
 /** English as spoken where the lesson is, then the one every pack has. */
 const LANGS = ['en-GB', 'en-US'];
-/** It failed here for good (refused, or no service behind it): not asked again this visit. */
+/** It failed here (the microphone refused, Siri off, no service behind it): not asked again until `retrySpeech`. */
 let dead = false;
+
+/** Whether the learner can speak here, and why not: no engine in this browser, no microphone, Siri and dictation off. */
+export interface Speech { state: 'ready' | 'fetching' | 'off' | 'demo'; engine: Engine | null; why?: 'browser' | 'mic' | 'siri' }
+let now: Speech | null = null, why: Speech['why'];
+const told = new Set<(s: Speech) => void>();
+/** What was last found (null: not looked yet). */
+export const speechNow = () => now;
+/** Told each time it changes (a pack arrived, the microphone refused). */
+export function onSpeech(f: (s: Speech) => void) { told.add(f); return () => { told.delete(f); }; }
+function set(s: Speech) { const was = now; now = s; if (!was || was.state !== s.state || was.why !== s.why) told.forEach(f => f(s)); return s; }
+/** It cannot be used after all. */
+export function speechFailed(because: NonNullable<Speech['why']>) { dead = true; why = because; set({ state: 'off', engine: null, why }); }
+/** Asked for again (the microphone allowed since). */
+export function retrySpeech(policy: SpeechPolicy) { dead = false; why = undefined; return checkSpeech(policy); }
+const demo = () => (globalThis as { __lessonSpeech?: string }).__lessonSpeech === 'demo';
+/** Looks (a language pack is fetched where the browser has one for it), and says what the learner can do now. */
+export async function checkSpeech(policy: SpeechPolicy): Promise<Speech> {
+  if (demo()) return set({ state: 'demo', engine: null });
+  if (dead) return set({ state: 'off', engine: null, why });
+  const engine = await speechEngine(policy);
+  if (engine) return set({ state: 'ready', engine });
+  const f = await (found ??= look(policy));
+  if (f.pack && !navigator.webdriver) { void prepareSpeech(policy); return set({ state: 'fetching', engine: null }); }
+  return set({ state: 'off', engine: null, why: 'browser' });
+}
 let found: Promise<{ engine: Engine | null; pack?: string }> | null = null;
 
 /** Safari's recogniser, known at once: it must be started in the press itself. */
@@ -60,20 +87,20 @@ export async function speechEngine(policy: SpeechPolicy): Promise<Engine | null>
   if (dead) return null;
   return (await (found ??= look(policy))).engine;
 }
-let fetching: Promise<void> | null = null, installing = false;
-/** The language pack asked for, where the browser has one to fetch; resolves once the engine is as ready as it will be. */
-export function prepareSpeech(policy: SpeechPolicy): Promise<Engine | null> {
-  fetching ??= (async () => {
+let fetching: Promise<void> | null = null, tries = 0;
+/** The language pack asked for, where the browser has one to fetch; asked once more on the learner's next press if it was not given. */
+export function prepareSpeech(policy: SpeechPolicy): Promise<void> {
+  return fetching ??= (async () => {
     const C = recognition(), f = await (found ??= look(policy));
     // (a page driven by a script, a recording's or a test's, fetches nothing)
-    if (!f.pack || f.engine?.kind === 'device' || !C?.install || navigator.webdriver) return;
-    installing = true;
-    if (await C.install({ langs: [f.pack], processLocally: true }).catch(() => false).finally(() => { installing = false; })) found = Promise.resolve({ engine: { kind: 'device', lang: f.pack } });
+    if (!f.pack || f.engine || !C?.install || navigator.webdriver) return;
+    tries++;
+    if (await C.install({ langs: [f.pack], processLocally: true }).catch(() => false)) { found = Promise.resolve({ engine: { kind: 'device', lang: f.pack } }); void checkSpeech(policy); return; }
+    fetching = null;
+    if (tries < 2) window.addEventListener('pointerdown', () => { void prepareSpeech(policy); }, { once: true });
+    else { found = Promise.resolve({ engine: null }); void checkSpeech(policy); }
   })();
-  return fetching.then(() => speechEngine(policy));
 }
-/** Whether a pack is on its way. */
-export const speechFetching = async (policy: SpeechPolicy) => { const e = await speechEngine(policy); return installing && !e; };
 
 export interface Hearing { texts: string[]; error?: string }
 /** One listening: `onText` is told what is heard as it goes (the likeliest first); `ended` is the last of it. */
@@ -97,11 +124,13 @@ export function recognise(e: Engine, o: { track?: MediaStreamTrack | null; onTex
   r.onerror = ev => {
     error = ev.error;
     // refused, or nothing behind it: this browser is not asked again
-    if (['not-allowed', 'service-not-allowed', 'network', 'language-not-supported'].includes(ev.error)) dead = true;
+    if (['not-allowed', 'audio-capture'].includes(ev.error)) speechFailed('mic');
+    else if (ev.error === 'service-not-allowed') speechFailed(e.kind === 'system' && /^((?!CriOS|FxiOS|EdgiOS|OPT\/).)*Safari/.test(navigator.userAgent) ? 'siri' : 'browser');
+    else if (['network', 'language-not-supported'].includes(ev.error)) speechFailed('browser');
   };
   let gone = false;
   r.onend = () => { gone = true; end(); };
-  const fail = () => { error = 'start'; dead = true; end(); };
+  const fail = () => { error = 'start'; speechFailed('browser'); end(); };
   try { if (o.track) r.start(o.track); else r.start(); } catch { try { r.start(); } catch { fail(); } }
   return {
     stop() {

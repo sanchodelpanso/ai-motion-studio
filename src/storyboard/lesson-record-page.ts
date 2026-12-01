@@ -12,6 +12,9 @@ import { autoplay, type Hand } from '../lesson/autoplay.ts';
 import { Sound, type SoundCue } from '../lesson/sound.ts';
 import type { Lesson } from '../lesson/types.ts';
 
+// nobody speaks in a recording: the learner's lines are pretended (src/lesson/recognise.ts)
+(globalThis as { __lessonSpeech?: string }).__lessonSpeech = 'demo';
+
 export interface RecordFrame { x: number; y: number; down: boolean; done: boolean; failed?: string; t: number; step: number; title: string }
 export interface LessonRecord {
   ready: boolean;

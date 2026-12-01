@@ -8,12 +8,13 @@
 // Speaking comes first. The microphone records the learner on their own device (to hear back beside the model), and the
 // recogniser their browser has (recognise.ts) checks what they said: the words it heard light green, the ones it missed
 // terracotta, and a line hardly heard is said again (the third time the lesson goes on whatever was heard). Where there is
-// no recogniser the words light as a voice is heard, and it says the line is not scored.
+// no recogniser, or no microphone, the speaking parts are off: the lesson says so (a small card that names the browser to
+// open it in), says the learner's lines itself and goes on.
 // What the learner must do now is one colour and nothing else is: airport yellow (`ed-act`), the one button, the choices,
 // the rows or the things to press; everything optional stays paper or navy. The
 // agent is a rig on the stage (showcases/english/v4/airport.js): the step tells it her state as she speaks, listens,
 // checks her screen, raises an eyebrow or nods.
-import { compare, prepareSpeech, recognise, sentence, speechEngine, speechFetching, systemEngine, type Compared, type Engine, type SpeechPolicy } from './recognise.ts';
+import { checkSpeech, compare, onSpeech, recognise, retrySpeech, sentence, speechEngine, speechFailed, speechNow, systemEngine, type Compared, type Engine, type Speech, type SpeechPolicy } from './recognise.ts';
 import { STAGE } from './size.ts';
 import { esc, h } from './tools.ts';
 import type { Ed, EdLine, EdPhrase, Lesson, State, Step } from './types.ts';
@@ -449,6 +450,19 @@ export const ED_CSS = `
 .ed-sheet .paper.end .row button.go { background: var(--ink); color: #fff; box-shadow: 0 8px 18px rgba(27, 42, 74, .3); }
 .ed-sheet .paper.end .row svg { width: 23px; height: 23px; }
 
+/* speaking is off here: what to open it in */
+.ed-pop { position: absolute; z-index: 22; left: 32px; top: 104px; width: 540px; padding: 22px 24px 20px; border-radius: 20px; background: var(--cream); color: var(--ink); box-shadow: 0 2px 4px rgba(60, 40, 20, .12), 0 24px 60px rgba(60, 40, 20, .34); animation: ed-in 260ms cubic-bezier(.2, .8, .2, 1) both; }
+.ed-pop h3 { margin: 0; display: flex; align-items: center; gap: 12px; font: 600 27px/33px var(--font); }
+.ed-pop h3 svg { flex: none; width: 29px; height: 29px; }
+.ed-pop p { margin: 10px 0 0; font: 400 21.5px/29px var(--font); color: var(--ink2); }
+.ed-pop .row { margin-top: 16px; display: flex; gap: 10px; }
+.ed-pop .row button { height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: var(--ivory); color: var(--ink); font: 500 22px/1 var(--font); cursor: pointer; white-space: nowrap; }
+.ed-pop .row button:hover { background: #E6DDC8; }
+.ed-pop .row button.go { background: var(--ink); color: #fff; }
+.ed-pass .pp-fine.act { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ed-pass .pp-fine.act:hover { color: var(--ink); }
+.ed-mic.wide[hidden] + .ed-nextbtn { margin-left: 0; }
+
 .ed-in { animation: ed-in 220ms cubic-bezier(.2, .8, .2, 1) both; }
 .ed-out { animation: ed-out 150ms ease-in both; pointer-events: none; }
 @keyframes ed-in { from { opacity: 0; translate: 0 10px; } }
@@ -475,6 +489,7 @@ const ICON = {
   speaker: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9.6v4.8c0 .3.3.6.6.6h2.8l3.9 3.4c.4.3 1 .1 1-.4V6c0-.5-.6-.7-1-.4L7.4 9H4.6c-.3 0-.6.3-.6.6z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
   voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M7.5 7.5v9M11 5v14M14.5 8.5v7M18 10v4"/></svg>',
   mic: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.2" width="6" height="10.3" rx="3" fill="currentColor"/><path d="M4.3 9.6a5.7 5.7 0 0 0 11.4 0M10 15.4v2.6"/></svg>',
+  micOff: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.2" width="6" height="10.3" rx="3"/><path d="M4.3 9.6a5.7 5.7 0 0 0 11.4 0M10 15.3v2.5M3 3l14 14"/></svg>',
   check: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.4l3.9 3.9L16 6"/></svg>',
   warn: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.6"/><path d="M10 6v4.6M10 13.6v.2"/></svg>',
   next: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>',
@@ -545,13 +560,13 @@ function microphone(): Promise<MediaStream | null> {
   if (micStream) return micStream;
   const md = typeof navigator !== 'undefined' ? navigator.mediaDevices : undefined;
   if (!md?.getUserMedia || typeof MediaRecorder !== 'function') return micStream = Promise.resolve(null);
-  // (a page that never answers the question, a recording's browser, counts as no microphone)
-  return micStream = Promise.race([md.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).catch(() => null), new Promise<null>(r => setTimeout(() => r(null), 6000))]);
+  // (a question never answered counts as no microphone, in the end)
+  return micStream = Promise.race([md.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).catch(() => null), new Promise<null>(r => setTimeout(() => r(null), navigator.webdriver ? 6000 : 90_000))]);
 }
 /** What a listening is given: how long (s) when nothing checks it, what there is to say (its words as shown), and whom to tell. */
 interface Hear { seconds: number; rec?: string; alive(): boolean; level?(v: number, t: number): void; units?: string[]; policy: SpeechPolicy; words?(c: Compared): void }
 /** What came of it: a recording kept; and, where the browser could check it, what it heard beside what there was to say. */
-interface Heard { recorded: boolean; check?: Compared & { engine: Engine['kind'] } }
+interface Heard { recorded: boolean; /** It could not listen at all. */ off?: boolean; check?: Compared & { engine: Engine['kind'] } }
 /**
  * Listens to the learner: `level` is told the voice's loudness (0 … 1) each frame, heard or pretended; a recording is kept
  * under `rec`. With a recogniser it goes on until the line is heard, or the learner has stopped, or long enough; without
@@ -566,9 +581,11 @@ async function hear(o: Hear): Promise<Heard> {
     if (c.share >= 1 && !whole) whole = performance.now();
   };
   // Safari's is started in the press itself (it is refused later)
-  let engine = o.units ? systemEngine(o.policy) : null, listening = engine ? recognise(engine, { onText }) : null;
-  const stream = await microphone();
-  if (!listening && o.units && stream && o.alive()) { engine = await speechEngine(o.policy); if (engine) listening = recognise(engine, { track: stream.getAudioTracks()[0], onText }); else void prepareSpeech(o.policy); }
+  const demo = speechNow()?.state === 'demo';
+  let engine = o.units && !demo ? systemEngine(o.policy) : null, listening = engine ? recognise(engine, { onText }) : null;
+  const stream = demo ? null : await microphone();
+  if (!listening && o.units && stream && o.alive()) { engine = await speechEngine(o.policy); if (engine) listening = recognise(engine, { track: stream.getAudioTracks()[0], onText }); }
+  if (!listening && !demo) { if (!stream) { speechFailed('mic'); micStream = null; } return { recorded: false, off: true }; }
   void listening?.ended.then(e => { over = true; error = e.error; });
   let recorded = false, an: AnalyserNode | null = null, ac: AudioContext | null = null, mr: MediaRecorder | null = null, loudest = 0, quietAt = 0;
   const chunks: Blob[] = [];
@@ -600,7 +617,8 @@ async function hear(o: Hear): Promise<Heard> {
   }
   void ac?.close();
   if (listening) { listening.stop(); const e = await listening.ended; error = e.error; texts = e.texts.length ? e.texts : texts; }
-  if (!engine || (error && error !== 'no-speech' && error !== 'aborted' && !texts.length)) return { recorded };
+  if (!engine) return { recorded };
+  if (error && error !== 'no-speech' && error !== 'aborted' && !texts.length) return { recorded, off: speechNow()?.state === 'off' };
   const c = compare(o.units!, texts);
   return { recorded, check: { ...(best && (best as Compared).share > c.share ? best as Compared : c), engine: engine.kind } };
 }
@@ -775,7 +793,7 @@ export class Pass {
     if (ready && c.enabled) { this.btn.classList.remove('ready'); void this.btn.offsetWidth; this.btn.classList.add('ready'); }
   }
   /** A word under the button (`big`: one to be read, not small print). */
-  say(text: string, big = false) { this.fine.textContent = text; this.fine.hidden = !text; this.fine.classList.toggle('big', big); }
+  say(text: string, big = false, act: (() => void) | null = null) { this.fine.textContent = text; this.fine.hidden = !text; this.fine.classList.toggle('big', big); this.fine.classList.toggle('act', !!act); this.fine.onclick = act; this.fine.tabIndex = act ? 0 : -1; if (act) this.fine.setAttribute('role', 'button'); else this.fine.removeAttribute('role'); this.fine.onkeydown = act ? ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); act(); } } : null; }
   /** The button while it listens: bars for the voice. */
   listening(): HTMLElement[] {
     this.btn.disabled = true; this.btn.classList.add('on'); this.btn.classList.remove('ed-act', 'ready');
@@ -841,8 +859,42 @@ function nearProps(view: HTMLElement): HTMLElement {
   window.addEventListener('pointermove', e => { if (!prop.isConnected) return; tx = (e.clientX / Math.max(1, innerWidth) * 2 - 1) * -13; ty = (e.clientY / Math.max(1, innerHeight) * 2 - 1) * -4; if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
   return el;
 }
+/** Which browser to speak in, from this one; or what to turn on in it. */
+function speakIn(s: Speech): { title: string; text: string; copy: boolean; again?: boolean } {
+  const ua = navigator.userAgent, touch = navigator.maxTouchPoints > 1, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch), rest = 'The speaking parts are off until then. Everything else works.';
+  if (s.why === 'mic') return { title: 'Turn on your microphone', text: `This page can’t hear you. Allow the microphone for it, then try again. ${rest}`, copy: false, again: true };
+  if (s.why === 'siri') return { title: 'Turn on Siri or Dictation', text: `Safari listens with them. Turn one on in Settings, then open this page again. ${rest}`, copy: false };
+  const here = 'This browser can’t check what you say, so the speaking parts are off. Everything else works.';
+  if (ios) return { title: 'Open it in Safari to speak', text: here, copy: true };
+  if (/Android/.test(ua)) return { title: 'Speak on a computer or iPhone', text: `${here} Open it in Chrome on a computer, or in Safari on an iPhone.`, copy: true };
+  if (/Chrome\//.test(ua) && !/Edg\/|OPR\/|Electron|Vivaldi/.test(ua) && /Google Inc/.test(navigator.vendor)) return { title: /Mac/.test(ua) ? 'Update Chrome, or use Safari, to speak' : 'Update Chrome to speak', text: here, copy: true };
+  return { title: /Mac/.test(ua) ? 'Open it in Chrome or Safari to speak' : 'Open it in Chrome to speak', text: here, copy: true };
+}
+/** The small card that says speaking is off and where it works: once by itself on this browser, and whenever asked for. */
+let popped = false;
+function popSpeech(view: HTMLElement, s: Speech, policy: SpeechPolicy, asked: boolean) {
+  const key = 'lesson-speech-said';
+  if (!asked) {
+    if (popped || policy === 'off') return;
+    let said = false; try { said = s.why === 'browser' && !!localStorage.getItem(key); } catch { /* storage off */ }
+    if (said) return;
+  }
+  popped = true;
+  view.querySelector('.ed-pop')?.remove();
+  const w = speakIn(s), el = h('div', { class: 'ed-pop', role: 'dialog', 'aria-label': w.title, 'aria-live': 'polite', 'data-say': 'the speaking card' }, `<h3>${ICON.micOff}<span>${esc(w.title)}</span></h3><p>${esc(w.text)}</p><div class="row"></div>`), row = el.querySelector('.row')!;
+  const close = () => { el.remove(); try { if (s.why === 'browser') localStorage.setItem(key, '1'); } catch { /* storage off */ } };
+  const button = (label: string, cls: string, f: (b: HTMLButtonElement) => void) => { const b = h('button', { class: cls, type: 'button' }, esc(label)); b.onclick = () => f(b); row.append(b); };
+  if (w.again) button('Try again', 'go', () => { el.remove(); popped = false; void microphone().then(m => { if (m) void retrySpeech(policy); else { micStream = null; popSpeech(view, s, policy, true); } }); });
+  if (w.copy) button('Copy link', 'go', b => { void navigator.clipboard?.writeText(location.href).then(() => { b.textContent = 'Copied'; }).catch(() => { b.textContent = location.href; }); });
+  button(w.again ? 'Go on without' : 'OK', '', close);
+  el.addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
+  view.append(el);
+}
 /** The learner's card: bottom left, as wide as the picture leaves. */
 const CARD: Box = { left: 32, bottom: 58, width: 800 };
+
+/** The pass's button where speaking is off. */
+const OFF = 'Speaking is off';
 
 /** One editorial step: its cards built when it shows, its task run once the camera has arrived, dropped with it. */
 export class EdStep {
@@ -895,8 +947,8 @@ export class EdStep {
     else if (k === 'call') this.call();
     else if (k === 'recap') this.recap();
     this.wayOn();
-    void this.whoChecks();
-    if (k === 'speak') void prepareSpeech(this.policy).then(() => this.whoChecks());
+    this.cleanup.push(onSpeech(() => this.speechChanged()));
+    void checkSpeech(this.policy).then(() => this.speechChanged());
     this.paintCta(false);
     // the cards come in after the last step's have gone, one after another
     this.cards.forEach((el, i) => { el.classList.add('ed-in'); el.style.animationDelay = `${delay + i * 60}ms`; el.addEventListener('animationend', () => { el.classList.remove('ed-in'); el.style.animationDelay = ''; }, { once: true }); c.view.append(el); });
@@ -1084,7 +1136,7 @@ export class EdStep {
     const steps = this.c.lesson.steps.filter(s => !s.hidden).length, goals = this.c.lesson.editorial?.pass?.goals ?? [], done = goals.filter(g => this.facts[g.fact]).length, n = this.state.spoken ?? 0;
     const s = h('div', { class: 'ed-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': e.title });
     s.innerHTML = `<div class="paper end"><span class="ed-stamp new">${esc(e.title)}</span>${e.text ? `<p>${rich(e.text)}</p>` : ''}
-      <div class="tally"><div><b>${steps}</b><small>steps</small></div><div><b>${done} of ${goals.length}</b><small>goals</small></div><div><b>${n}</b><small>${n === 1 ? 'line said aloud' : 'lines said aloud'}</small></div></div><div class="row"></div></div>`;
+      <div class="tally"><div><b>${steps}</b><small>steps</small></div><div><b>${done} of ${goals.length}</b><small>goals</small></div>${n ? `<div><b>${n}</b><small>${n === 1 ? 'line said aloud' : 'lines said aloud'}</small></div>` : ''}</div><div class="row"></div></div>`;
     const row = s.querySelector('.row')!, close = () => { s.remove(); if (this.doneBtn) { this.doneBtn.hidden = false; this.doneBtn.focus(); } };
     const again = h('button', { class: 'go', type: 'button' }, `${ICON.again}<span>${esc(e.again ?? 'Start again')}</span>`), back = h('button', { type: 'button' }, `<span>${esc(e.back ?? 'Back to the recap')}</span>`);
     again.onclick = () => { s.remove(); this.c.on.reset(); };
@@ -1103,15 +1155,19 @@ export class EdStep {
     if (!cta) { this.c.pass.cta(null); return; }
     const kind = cta.kind ?? 'next', open = this.passed || !this.step.goal;
     // a step that asks for a request first has it on the button until it is said
+    if (kind === 'next' && !open && this.ctaLabel === OFF) { this.offCta(); return; }
     if (kind === 'next' && !open && this.ctaLabel) { this.fineShown = true; this.c.pass.say(this.checkedBy); this.c.pass.button.classList.remove('ed-go'); this.c.pass.cta({ label: this.ctaLabel, icon: 'mic', enabled: this.ctaOn && !!this.ctaAct, todo: true, act: () => this.ctaAct?.() }, ready); return; }
     this.fineShown = false;
     if (kind === 'next') { if (this.ed.fine) this.c.pass.say(this.ed.fine, true); this.c.pass.cta({ label: cta.label, icon: 'next', enabled: open, todo: true, act: () => this.c.on.next() }, ready); this.c.pass.button.classList.toggle('ed-go', true); return; }
     this.c.pass.button.classList.remove('ed-go');
     const label = this.ctaLabel ?? cta.label, speak = kind === 'speak' && !this.ctaLabel;
+    if (this.ctaLabel === OFF) { this.offCta(); return; }
     this.fineShown = kind === 'speak' && (speak || !!this.ctaLabel?.startsWith('Say'));
     this.c.pass.say(this.fineShown ? this.checkedBy : '');
     this.c.pass.cta({ label, icon: speak || this.ctaLabel?.startsWith('Say') ? 'mic' : /download/i.test(label) ? 'down' : 'next', todo: !open, enabled: this.ctaOn && !!this.ctaAct, act: () => this.ctaAct?.() }, ready);
   }
+  /** Speaking off, on the button, with the way to ask why. */
+  private offCta() { this.fineShown = false; this.c.pass.button.classList.remove('ed-go'); this.c.pass.cta({ label: OFF, icon: 'micOff', enabled: false, act: () => {} }); const s = speechNow(); this.c.pass.say('Why?', false, s ? () => popSpeech(this.c.view, s, this.policy, true) : null); }
   private setCta(act: (() => void) | null, on = true, label: string | null = null, ready = false) { this.ctaAct = act; this.ctaOn = on; this.ctaLabel = label; this.paintCta(ready); }
   private showPassed(text: string, now: boolean) {
     if (text) this.note(text, false);
@@ -1132,6 +1188,7 @@ export class EdStep {
     for (const s of p.stress ?? []) { const el = spans.find(x => norm(x.textContent ?? '') === norm(s.word)); if (el) { el.classList.add('st'); if (s.tone) el.classList.add(s.tone); el.dataset.stress = s.mark; } }
     const mine = h('button', { class: 'ed-vpill', type: 'button', disabled: !(p.rec && RECORDINGS.has(p.rec)), title: 'Your recording, kept on this device only' }, `${ICON.voice}<span>Your voice</span>`);
     const amy = h('button', { class: 'ed-vpill', type: 'button' }, `${ICON.speaker}<span>Amy</span>`), amyLab = amy.querySelector('span')!;
+    mine.hidden = this.off; this.onOff.push(() => { mine.hidden = this.off; });
     const pills = h('div', { class: 'ed-voices' }); pills.append(mine, amy);
     card.classList.add('phrase');
     card.append(svg, line, pills);
@@ -1148,11 +1205,35 @@ export class EdStep {
   }
   private get policy(): SpeechPolicy { return this.c.lesson.editorial?.speech ?? 'device'; }
   /** How the learner's speech is checked here, in a few words (under the button they press to speak). */
-  private checkedBy = 'Recorded on this device · not scored';
-  private async whoChecks() {
-    const e = await speechEngine(this.policy);
-    this.checkedBy = e ? { device: 'Checked on this device', system: 'Checked by Apple’s speech recognition', service: 'Checked by your browser’s speech service' }[e.kind] : await speechFetching(this.policy) ? 'Getting speech recognition ready…' : 'Recorded on this device · not scored';
-    if (!this.disposed && this.fineShown) this.c.pass.say(this.checkedBy);
+  private get checkedBy() {
+    const s = speechNow();
+    return s?.state === 'ready' && s.engine ? { device: 'Checked on this device', system: 'Checked by Apple’s speech recognition', service: 'Checked by your browser’s speech service' }[s.engine.kind] : '';
+  }
+  /** Speaking is off here (no recogniser in this browser, no microphone): the lesson goes on without it. */
+  private get off() { return speechNow()?.state === 'off'; }
+  /** The learner's turn to speak, shown as things stand; told again when they change. */
+  private turn: (() => void) | null = null;
+  private speechChanged() {
+    if (this.disposed) return;
+    if (this.off) popSpeech(this.c.view, speechNow()!, this.policy, false);
+    this.onOff.forEach(f => f());
+    if (this.fineShown && !this.turn) this.c.pass.say(this.checkedBy);
+    this.turn?.();
+  }
+  private onOff: (() => void)[] = [];
+  /**
+   * The pass's button on the learner's turn to speak: pressed to speak (`go`); off, or waiting for the recogniser, it
+   * says so and (`on`) the story goes on without it, at once or when the learner says so.
+   */
+  private speakTurn(go: () => unknown, label: string | null, on: () => unknown) {
+    const on1 = () => { this.turn = null; void on(); };
+    this.turn = () => {
+      const s = speechNow();
+      if (s?.state === 'off') { this.setCta(null, false, OFF); on1(); }
+      else if (s?.state === 'fetching') { this.setCta(null, false, 'One moment…'); this.c.pass.say('Getting speech recognition · Skip speaking', false, on1); }
+      else this.setCta(() => { this.turn = null; void go(); }, true, label, true);
+    };
+    this.turn();
   }
   private fineShown = false;
   private tries = 0;
@@ -1184,20 +1265,19 @@ export class EdStep {
       words: c => { real = true; ph.spans.forEach((s, i) => s.classList.toggle('heard', c.hits[i])); },
       level: (v, t) => {
         bars.forEach((b, i) => { b.style.height = `${(4 + 20 * v * (.45 + .55 * Math.abs(Math.sin(i * 1.3 + t * 11)))).toFixed(1)}px`; });
-        // nothing to check it with: the words light as the voice goes on
-        if (real || this.checkedBy.startsWith('Checked')) return;
+        // (a recording of the lesson pretends: the words light as a voice would go on)
+        if (real || speechNow()?.state !== 'demo') return;
         if (v > .16) voiced += 1 / 60;
         const k = Math.floor(Math.max(voiced / (seconds * .62), (t - seconds * .35) / (seconds * .6)) * n);
         ph.spans.forEach((s, i) => s.classList.toggle('heard', i < k));
       },
     });
     const j = this.judge(r, units);
-    if (this.disposed) return { r, ...j };
+    if (this.disposed || r.off) return { r, ...j };
     ph.spans.forEach((s, i) => { s.classList.toggle('heard', r.check ? r.check.hits[i] : true); s.classList.toggle('missed', !!r.check && !r.check.hits[i]); });
     if (r.recorded) ph.mine.disabled = false;
     if (rec && r.check) this.c.on.facts({ [`heard-${rec}`]: `${r.check.heard}/${r.check.of}` });
     this.c.on.said();
-    void this.whoChecks();
     return { r, ...j };
   }
   /** A small microphone in a card: pressed, it listens. */
@@ -1212,6 +1292,7 @@ export class EdStep {
     const j = this.judge(r, units);
     if (this.disposed) return { r, ...j };
     btn.classList.remove('on');
+    if (r.off) return { r, ...j };
     if (j.ok) { btn.classList.add('ok'); btn.innerHTML = ICON.check; } else { btn.disabled = false; btn.classList.add('cue'); }
     this.c.on.said();
     return { r, ...j };
@@ -1253,21 +1334,27 @@ export class EdStep {
     const go = async () => {
       const said = await this.listen(ph, p.rec, len * 1.25 + .9);
       if (this.disposed) return;
+      if (said.r.off) { if (this.passed) this.setCta(null, false, OFF); else this.speakTurn(go, 'Say it again', on); return; }
       this.note(said.note, said.warn);
-      if (!said.ok) { this.pose('explain'); this.setCta(go, true, 'Say it again', true); return; }
+      if (!said.ok) { this.pose('explain'); this.speakTurn(go, 'Say it again', on); return; }
       if (this.passed) { this.pose('nod'); this.setCta(go, true, 'Say it again'); return; }
       this.setCta(null, false, 'Got it');
+      await on();
+    };
+    // the line said (or let go by, where speaking is off): her answer, and the way on
+    const on = async () => {
       this.c.on.facts({ [e.said ?? `said-${p.rec ?? 'it'}`]: ph.text });
       this.pose('nod');
       if (e.reply) await this.sayLine(e.reply, 'welcome');
       if (this.disposed) return;
       this.c.on.facts(e.sets ?? {});
       this.c.on.flowDone();
-      this.setCta(go, true, 'Say it again');
+      if (this.off) this.setCta(null, false, OFF); else this.setCta(go, true, 'Say it again');
     };
-    if (this.passed) { this.restLine(e.reply ?? e.say?.[0]); ph.spans.forEach(s => s.classList.add('heard')); this.ctaAct = go; this.ctaLabel = 'Say it again'; return; }
+    this.onOff.push(() => { if (this.off && this.ctaLabel === 'Say it again' && !this.turn) this.setCta(null, false, OFF); });
+    if (this.passed) { this.restLine(e.reply ?? e.say?.[0]); ph.spans.forEach(s => s.classList.add('heard')); if (this.off) { this.ctaLabel = OFF; this.ctaAct = null; } else { this.ctaAct = go; this.ctaLabel = 'Say it again'; } return; }
     this.setCta(go, false);
-    this.starts.push(() => { void this.sayLine(e.say?.[0] ?? { audio: '' }).then(() => this.wait(250)).then(() => ph.play()).then(() => { if (!this.disposed && !this.passed) this.setCta(go, true, null, true); }); });
+    this.starts.push(() => { void this.sayLine(e.say?.[0] ?? { audio: '' }).then(() => this.wait(250)).then(() => ph.play()).then(() => { if (!this.disposed && !this.passed) this.speakTurn(go, null, on); }); });
   }
 
   // ---- 03 an announcement and the board: sounds to compare, the flight's row to find, its gate to catch ----
@@ -1458,6 +1545,7 @@ export class EdStep {
           m.classList.remove('ed-act'); next.classList.remove('ed-act'); lab.textContent = 'Listening…'; mark(undefined);
           const said = await this.micListen(m, Math.max(2.2, units.length * .34 + .8), units, undefined, c => els.forEach((t, i) => t.classList.toggle('heard', c.hits[i])));
           if (this.disposed) return;
+          if (said.r.off) { paintSay(); return; }
           mark(said.r.check);
           if (said.note) this.note(said.note, said.warn);
           if (!said.ok) { m.classList.add('ed-act'); lab.textContent = 'Say it again'; m.append(lab); return; }
@@ -1465,7 +1553,18 @@ export class EdStep {
           next.classList.add('ed-act');
           label.querySelector('.ed-pips .now')?.setAttribute('class', 'done');
         };
-        void this.model(b.audio, els).then(() => { if (!this.disposed && !m.classList.contains('ok')) { m.disabled = false; m.classList.add('cue', 'ed-act'); lab.textContent = 'Say it'; if (b.use) lab.title = `You’ll use it ${b.use}`; } });
+        // speaking off (or its recogniser still on its way): heard, and on to the next
+        let heard = false;
+        const paintSay = () => {
+          if (m.classList.contains('ok')) return;
+          const can = !this.off && speechNow()?.state !== 'fetching';
+          m.hidden = !can;
+          if (!heard) return;
+          m.disabled = !can; m.classList.toggle('cue', can); m.classList.toggle('ed-act', can); lab.textContent = 'Say it'; m.replaceChildren(); m.innerHTML = ICON.mic; m.append(lab);
+          next.classList.toggle('ed-act', !can);
+        };
+        paintSay(); this.onOff.push(paintSay);
+        void this.model(b.audio, els).then(() => { if (this.disposed) return; heard = true; paintSay(); if (b.use) lab.title = `You’ll use it ${b.use}`; });
       };
     };
     show();
@@ -1505,17 +1604,20 @@ export class EdStep {
       type.hidden = true;
       const said = await this.listen(ph, p.rec, len * 1.25 + .9), own = said.r.check?.text ?? '';
       if (this.disposed) return;
+      if (said.r.off) { this.speakTurn(speak, 'Say it again', typed); return; }
       // their own words for it, where they could be heard: a window asked for another way is answered as it sounds
       if (said.r.check && said.r.check.share < .6 && /window/i.test(own)) { this.tries = 0; ph.spans.forEach(s => s.classList.remove('missed', 'heard')); if (p.rec) this.c.on.facts({ [`heard-${p.rec}`]: '' }); void granted(sentence(own), !isPolite(own)); return; }
       this.note(said.note, said.warn);
-      if (!said.ok) { type.hidden = false; this.setCta(speak, true, 'Say it again', true); return; }
+      if (!said.ok) { type.hidden = false; this.speakTurn(speak, 'Say it again', typed); return; }
       void granted(model, false);
     };
     this.setCta(speak, false, 'Say your request');
+    // typed: always there, and all there is where speaking is off
+    const typed = () => { if (!card.querySelector('form')) type.click(); };
     type.onclick = () => {
       type.hidden = true;
       const form = h('form', { class: 'ed-own' }), input = h('input', { type: 'text', placeholder: 'Type your request…', maxlength: '160', 'aria-label': 'Your request', autocomplete: 'off' });
-      const send = h('button', { class: 'ed-ctl navy', type: 'submit' }, `<span>Send</span>${ICON.next}`);
+      const send = h('button', { class: `ed-ctl ${this.off ? 'ed-act' : 'navy'}`, type: 'submit' }, `<span>Send</span>${ICON.next}`);
       form.append(input, send); status.before(form);
       input.addEventListener('keydown', ev => ev.stopPropagation());
       input.focus();
@@ -1529,7 +1631,7 @@ export class EdStep {
         void granted(said, !isPolite(said));
       };
     };
-    this.starts.push(() => { void this.sayLine(e.say?.[0] ?? { audio: '' }).then(() => this.wait(300)).then(() => ph.play()).then(() => { if (!this.disposed && !this.passed && !this.c.pass.button.classList.contains('on') && this.ctaLabel === 'Say your request') this.setCta(speak, true, null, true); }); });
+    this.starts.push(() => { void this.sayLine(e.say?.[0] ?? { audio: '' }).then(() => this.wait(300)).then(() => ph.play()).then(() => { if (!this.disposed && !this.passed && !this.c.pass.button.classList.contains('on') && this.ctaLabel === 'Say your request' && !card.querySelector('form')) this.speakTurn(speak, null, typed); }); });
     // (the button reads "Speak…" from the step's own label once her line is said)
     void 0;
   }
@@ -1639,17 +1741,23 @@ export class EdStep {
       const bars = this.c.pass.listening();
       this.c.voice?.stop(); this.pose('listen');
       const units = askText.split(/\s+/);
-      const j = this.judge(await hear({ seconds: (this.c.lesson.audio?.[e.phrase!.audio]?.seconds ?? 2.2) * 1.25 + .8, rec: e.phrase!.rec, units, policy: this.policy, alive: () => !this.disposed, level: (v, t) => bars.forEach((b, i) => { b.style.height = `${(4 + 20 * v * (.45 + .55 * Math.abs(Math.sin(i * 1.3 + t * 11)))).toFixed(1)}px`; }) }), units, .5);
+      const r = await hear({ seconds: (this.c.lesson.audio?.[e.phrase!.audio]?.seconds ?? 2.2) * 1.25 + .8, rec: e.phrase!.rec, units, policy: this.policy, alive: () => !this.disposed, level: (v, t) => bars.forEach((b, i) => { b.style.height = `${(4 + 20 * v * (.45 + .55 * Math.abs(Math.sin(i * 1.3 + t * 11)))).toFixed(1)}px`; }) });
       if (this.disposed) return;
+      if (r.off) { this.speakTurn(askHer, 'Say it again', granted); return; }
+      const j = this.judge(r, units, .5);
       this.c.on.said();
-      if (!j.ok) { this.note(j.note, true); this.setCta(() => void askHer(), true, 'Say it again', true); return; }
+      if (!j.ok) { this.note(j.note, true); this.speakTurn(askHer, 'Say it again', granted); return; }
+      await granted();
+    };
+    // asked (or let go by): she says yes, and the bags open
+    const granted = async () => {
       this.c.on.facts({ 'said-move': askText });
       asked = true; this.setCta(null, false, null); if (this.status) this.status.hidden = true; paint();
       if (e.reply) await this.sayLine({ ...e.reply, amy: 'nod' }, 'welcome');
     };
     if (!this.passed) {
       if (!asked) { this.ctaAct = null; this.ctaOn = false; this.ctaLabel = 'Ask to repack'; }
-      this.starts.push(() => { void this.sayLine(e.say?.[0] ?? { audio: '' }, 'explain').then(() => asked ? undefined : this.model(e.phrase!.audio)).then(() => { if (!this.disposed && !asked) this.setCta(() => void askHer(), true, 'Ask to repack', true); }); });
+      this.starts.push(() => { void this.sayLine(e.say?.[0] ?? { audio: '' }, 'explain').then(() => asked ? undefined : this.model(e.phrase!.audio)).then(() => { if (!this.disposed && !asked) this.speakTurn(askHer, 'Ask to repack', granted); }); });
     } else this.restLine(e.under);
   }
 
@@ -1671,17 +1779,18 @@ export class EdStep {
         busy = true;
         if (this.status) this.status.hidden = true;
         list.querySelectorAll('button').forEach(x => { (x as HTMLButtonElement).disabled = true; });
-        b.classList.add('on');
+        const units = r.text.split(/\s+/), speaks = !this.off && speechNow()?.state !== 'fetching';
+        if (speaks) b.classList.add('on');
         const lis = h('span', { class: 'lis' }, `<span class="ed-wave" aria-hidden="true">${'<i></i>'.repeat(10)}</span><span>Listening… say it now</span>`);
-        b.firstElementChild?.append(lis);
+        if (speaks) b.firstElementChild?.append(lis);
         const bars = [...lis.querySelectorAll<HTMLElement>('.ed-wave i')];
         this.c.voice?.stop(); this.pose('listen');
         const ok = r.text === right;
-        const units = r.text.split(/\s+/);
-        const j = this.judge(await hear({ seconds: 2.4, rec: ok ? 'packed' : undefined, units, policy: this.policy, alive: () => !this.disposed, level: (v, t) => bars.forEach((x, i) => { x.style.height = `${(4 + 14 * v * (.4 + .6 * Math.abs(Math.sin(i * .9 + t * 8)))).toFixed(1)}px`; }) }), units, .5);
+        const said: Heard = !speaks ? { recorded: false, off: true } : await hear({ seconds: 2.4, rec: ok ? 'packed' : undefined, units, policy: this.policy, alive: () => !this.disposed, level: (v, t) => bars.forEach((x, i) => { x.style.height = `${(4 + 14 * v * (.4 + .6 * Math.abs(Math.sin(i * .9 + t * 8)))).toFixed(1)}px`; }) });
         if (this.disposed) return;
         b.classList.remove('on'); lis.remove();
-        this.c.on.said();
+        const j = said.off ? { ok: true, note: '' } : this.judge(said, units, .5);
+        if (!said.off) this.c.on.said();
         if (!j.ok) { this.note(j.note, true); busy = false; list.querySelectorAll<HTMLButtonElement>('.ed-reply:not(.tried)').forEach(x => { x.disabled = false; }); return; }
         if (r.react) await this.sayLine({ ...r.react, amy: r.react.amy ?? (ok ? 'nod' : 'skeptic') }, ok ? 'welcome' : 'listen');
         if (this.disposed) return;
@@ -1705,6 +1814,13 @@ export class EdStep {
       };
       list.append(b);
     }
+    const paintOff = () => {
+      if (this.passed || list.querySelector('.right')) return;
+      const quiet = this.off || speechNow()?.state === 'fetching';
+      head.innerHTML = `<span>${esc(quiet ? 'Choose the best answer' : e.task ?? 'Your answer · tap it, then say it')}</span>`;
+      list.querySelectorAll('.ed-reply:not(.tried) .m').forEach(x => { x.innerHTML = quiet ? ICON.next : ICON.mic; });
+    };
+    paintOff(); this.onOff.push(paintOff);
     if (!this.passed) this.starts.push(() => void this.sayLine({ ...(e.say?.[0] ?? { audio: '' }), amy: e.say?.[0]?.amy ?? 'check' }, 'skeptic'));
     else this.restLine(replies.find(r => r.text === right)?.react);
   }
@@ -1713,7 +1829,7 @@ export class EdStep {
   private ask() {
     const e = this.ed, t = this.step.talk!, asks = e.asks ?? [];
     const card = this.card('ed-task', 'the questions card', { ...CARD, width: 720 });
-    const head = h('p', { class: 'ed-label' }, '<span>Ask Amy · say it aloud</span>');
+    const head = h('p', { class: 'ed-label' }, '<span>Ask Amy · say it aloud</span>'), quiet = () => this.off || speechNow()?.state === 'fetching';
     const seg = h('span', { class: 'ed-seg', role: 'group', 'aria-label': 'How much help' });
     let recall = false;
     const segs = ['Guided', 'Recall'].map((name, i) => { const b = h('button', { type: 'button', 'aria-pressed': String(i === 0), title: i ? 'Keywords only: build the question yourself' : 'The whole question to read' }, name); b.onclick = () => { recall = i === 1; segs.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); paint(); }; seg.append(b); return b; });
@@ -1743,6 +1859,9 @@ export class EdStep {
     let busy = false, turns = 0, opened = this.passed;
     const rows = new Map<string, { row: HTMLElement; mic: HTMLButtonElement; text: HTMLElement }>();
     const paint = () => {
+      // speaking off: each question is heard when pressed, and she answers it
+      head.firstElementChild!.textContent = quiet() ? 'Ask Amy · tap a question' : 'Ask Amy · say it aloud';
+      seg.hidden = quiet(); if (quiet()) recall = false;
       for (const a of asks) {
         const g = t.goals.find(x => x.id === a.id), r = rows.get(a.id);
         if (!g || !r) continue;
@@ -1752,6 +1871,7 @@ export class EdStep {
         r.mic.disabled = done || busy;
         const turn = opened && !done && !busy;
         r.row.classList.toggle('turn', turn && !g.bonus); r.mic.classList.toggle('ed-act', turn && !g.bonus); r.mic.classList.toggle('extra', !!g.bonus);
+        if (!done && !r.mic.classList.contains('on')) r.mic.innerHTML = quiet() ? ICON.speaker : ICON.mic;
         if (done) { r.mic.classList.remove('cue', 'on'); r.mic.classList.add('ok'); r.mic.innerHTML = ICON.check; }
       }
     };
@@ -1776,7 +1896,8 @@ export class EdStep {
         if (busy || met.has(a.id)) return;
         busy = true; paint();
         const said = g.model ?? '';
-        const j = await this.micListen(mic, Math.max(2.2, said.split(/\s+/).length * .34 + .8), recall ? a.keys : said.split(/\s+/));
+        if (quiet()) { mic.classList.remove('cue'); row.classList.add('saying'); this.pose('listen'); if (a.audio) await this.model(a.audio); if (this.disposed) return; }
+        const j = quiet() ? { ok: true, note: '' } : await this.micListen(mic, Math.max(2.2, said.split(/\s+/).length * .34 + .8), recall ? a.keys : said.split(/\s+/));
         if (this.disposed) return;
         if (!j.ok) { busy = false; this.note(j.note, true); paint(); return; }
         if (this.status) this.status.hidden = true;
@@ -1787,7 +1908,7 @@ export class EdStep {
         answered(a.id, said);
       };
     }
-    paint();
+    paint(); this.onOff.push(paint);
     // in the learner's own words, where a live agent answers (tools/lesson-talk.ts)
     if (this.c.on.talkUrl()) {
       const form = h('form', { class: 'ed-own' }), input = h('input', { type: 'text', maxlength: '200', placeholder: 'Or ask in your own words…', 'aria-label': 'Your own question', autocomplete: 'off', spellcheck: 'true' });
@@ -1877,6 +1998,8 @@ export class EdStep {
     const n = this.state.spoken ?? 0, bars = Math.min(6, Math.max(1, Math.round(n / 2)));
     const head = h('p', { class: 'ed-h' }, `<span>${esc(e.title ?? 'Spoken performance & retention recap')}</span>${ICON.speaker}<span class="ed-bars" title="${n} spoken turn${n === 1 ? '' : 's'}" aria-label="${n} spoken turns">${[10, 16, 22, 14, 19, 12].map((hh, i) => `<i class="${i < bars ? 'on' : ''}" style="height: ${hh}px"></i>`).join('')}</span>`);
     const ul = h('ul', { class: 'ed-recaps' });
+    const spoken = head.querySelector<HTMLElement>('.ed-bars')!, paintBars = () => { spoken.hidden = this.off && !n; };
+    paintBars(); this.onOff.push(paintBars);
     card.append(head, ul);
     for (const p of e.phrases ?? []) {
       const said = p.fact ? f[p.fact] : undefined, got = p.rec ? f[`heard-${p.rec}`] : undefined, li = h('li', {}, `<span>${esc(nb(said && isPolite(said) ? said : p.text))}${got ? `<b class="hd${got.split('/')[0] === got.split('/')[1] ? '' : ' part'}" title="Words heard">${esc(got)}</b>` : ''}</span>`);
@@ -1884,6 +2007,7 @@ export class EdStep {
       const amy = h('button', { class: 'ed-vpill small amy', type: 'button' }, `<span>Amy</span>${ICON.speaker}`);
       mine.onclick = () => { if (!p.rec) return; this.c.voice?.stop(); li.classList.add('playing'); if (!playRecording(p.rec, () => li.classList.remove('playing'))) li.classList.remove('playing'); };
       amy.onclick = () => { playingRec?.pause(); li.classList.add('playing'); void this.model(p.audio).then(() => li.classList.remove('playing')); };
+      mine.hidden = this.off; this.onOff.push(() => { mine.hidden = this.off; });
       li.append(mine, amy); ul.append(li);
     }
     if (e.save) {
