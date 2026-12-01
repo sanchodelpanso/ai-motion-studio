@@ -3,13 +3,15 @@
 // running left past 20σ, and Monday's spike at 24.6σ.
 const _ED = (() => { const days = []; RET.forEach((r, j) => { const z = (r - MU) / SIG; if (Math.abs(z) > 3) days.push({ j, r, z, az: Math.abs(z) }); }); days.sort((a, b) => a.r - b.r); let lx = -1e9, lv = 0; for (const d of days) { const px = 800 + d.r * 150; lv = px - lx < 30 ? lv + 1 : 0; d.lv = lv; lx = px; } return days; })();
 const _ED_ROWS = [['>3σ', '7', '20'], ['>4σ', '0', '8'], ['>5σ', '0', '3']];
+// on obsidian its ink runs left along the ruler, as far as Monday
+const STAGE = { rect: (ch) => (ch.dark || 0) > 0 ? [-4400, -800, 6000, 1600] : [-800, -450, 1600, 900] };
 function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), tall = ch.tall === undefined ? 1 : ch.tall, br = clamp(ch.bars || 0), cv = clamp(ch.curve || 0), sg = clamp(ch.sig || 0), dots = ch.dots || 0, sl = clamp(ch.slip || 0), rows = ch.rows || 0, fri = clamp(ch.fri || 0), dk = clamp(ch.dark || 0), ru = clamp(ch.ruler || 0), sp = clamp(ch.spike || 0), lab = clamp(ch.lab || 0);
   const ink = mixc('#2B2824', '#E9E1CF', dk), cob = mixc(DESK.cobalt, '#7FA0E8', dk), sx = (z) => h4X(MU + z * SIG);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
   // the bars and the bell, stretched tall (the middle runs off the top of the frame; the tails become visible)
-  if (br > 0) { c.save(); c.beginPath(); c.rect(-200, -400, 2000, 400 + H4.base + 2); c.clip(); h4Bars(c, { a: br, counts: Q4.cnt.map(n => n * tall) }); c.restore(); }
+  if (br > 0) { h4Bars(c, { a: br, counts: Q4.cnt.map(n => n * tall) }); c = pdAbove(c); }
   h4Axis(c, { a: clamp(ch.axis === undefined ? 1 : ch.axis) * (1 - dk), title: 0, labels: 1 - sg });
   if (cv > 0) { c.save(); c.beginPath(); c.rect(-4000, -400, 8000, 400 + H4.base + 6); c.clip(); inkLine(c, h4BellPts().map(q => [q[0], H4.base - (H4.base - q[1]) * tall]), { col: cob, lw: 5, a: cv }); c.restore(); }
   // sigma's ticks and names, both sides
@@ -46,7 +48,7 @@ function draw(c, p, ch, x) {
   // Monday
   if (sp > 0) {
     const mx = h4X(CRASH), top = H4.base - 470;
-    { const hz = c.createRadialGradient(mx, H4.base + 60, 20, mx, H4.base + 60, 760); hz.addColorStop(0, 'rgba(180,24,44,' + (.34 * sp).toFixed(3) + ')'); hz.addColorStop(1, 'rgba(170,24,44,0)'); c.fillStyle = hz; c.fillRect(mx - 800, H4.base - 700, 1700, 1100); }
+    { const hz = c.createRadialGradient(mx, H4.base + 60, 20, mx, H4.base + 60, 760); hz.addColorStop(0, 'rgba(180,24,44,' + (.34 * sp).toFixed(3) + ')'); hz.addColorStop(.35, 'rgba(176,24,44,' + (.17 * sp).toFixed(3) + ')'); hz.addColorStop(.7, 'rgba(172,24,44,' + (.045 * sp).toFixed(3) + ')'); hz.addColorStop(1, 'rgba(170,24,44,0)'); c.fillStyle = hz; c.fillRect(mx - 800, H4.base - 700, 1700, 1100); }
     glowLine(c, [[mx, top], [mx, top + (H4.base - top) * e(sp)]], { lw: 9, glow: 44 });
     c.save(); c.globalAlpha *= clamp(sp * 3 - 2); c.fillStyle = '#FFE3E5'; c.shadowColor = '#F0495C'; c.shadowBlur = 30 * _zoom(c); c.beginPath(); c.arc(mx, H4.base, 9, 0, Math.PI * 2); c.fill(); c.restore();
     if (lab > 0) { c.save(); c.translate(mx - 34, H4.base - 24); c.rotate(-Math.PI / 2); c.font = SANS(34, 500); c.fillStyle = '#F0495C'; c.textAlign = 'left'; c.textBaseline = 'middle'; try { c.letterSpacing = '1px'; } catch (er) {} c.globalAlpha *= clamp(lab * 2); c.fillText('MON 19 OCT 1987 · −22.6%', 0, 0); c.restore(); c.save(); c.font = SANS(54, 600); c.fillStyle = '#F0495C'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.globalAlpha *= clamp(lab * 2 - 1); c.fillText('24.6σ', mx + 30, top + 30); c.restore(); }
@@ -55,3 +57,6 @@ function draw(c, p, ch, x) {
   }
   c.restore();
 }
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

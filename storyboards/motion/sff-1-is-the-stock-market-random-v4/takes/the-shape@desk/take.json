@@ -1,0 +1,27 @@
+{
+ "$name": "the-shape@desk",
+ "scene": "the-shape",
+ "length": 72.898,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk; pushes in on the middle of the bars for the average.","at":{"x":0,"y":0,"z":0}},
+  {"params":{},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"ruler","type":"ruler","about":"SC 02's coin and brass ruler, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"decade","type":"decade","about":"The Dow's ten years as one ink line (OCT 1977 · 820 to OCT 1987 · 2,247); two glass lenses weigh 20 points at 800 (+2.5%) and at 2,000 (+1.0%); the line breaks into 2,528 day ticks; the ticks stack by size into standing bars; a cobalt line marks the average, AVG +0.04%.","means":"ten years of prices become one shape","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"seq":"c,a,c,v"},"id":"light","type":"light","about":"The sun's light over everything.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,7.835],"ids":["decade"],"why":"the Dow's ten years to the Friday before the crash"},
+  {"at":[7.835,29.855],"ids":["decade"],"why":"the same 20 points is 2.5% at 800 and 1% at 2,000"},
+  {"at":[29.855,41.736],"ids":["decade"],"why":"2,528 daily returns, in date order: static"},
+  {"at":[41.736,60.193],"ids":["decade"],"why":"stacked by size, the static has a shape"},
+  {"at":[60.193,72.898],"ids":["decade"],"why":"the centre sits a hair right of zero: +0.04% a day, which nearly tripled the Dow"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796124095269,
+  "notes": "v4 SC 03 staged by hand after the creator's reference sheet 3 (scripts/sff3d/takes/03-the-shape.mjs)."
+ },
+ "dim": "3d"
+}

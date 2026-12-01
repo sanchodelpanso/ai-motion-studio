@@ -1,16 +1,24 @@
 {
  "$name": "coinday",
- "about": "Scene 4's coin, in frame pixels (node at the frame's centre), on the histogram's own axis (0% at x 800, 150 px a percent, base y 740): `head` the heading 20 FLIPS / DAY; `vel` a sheet of vellum comes down over the Dow's bars; on it `two` the two bars that one flip a day makes (at −1% and +1%), then `bars` the coin's ten years of days of twenty small flips (21 totals 0.4% apart, to the bars' own scale); `clear` thins the vellum so the Dow's bars under it show through.",
+ "about": "Scene 4's coin, on a sheet of vellum laid over the Dow's bars. One flip a day: the nickel coin flips, each day falls as a tile onto one of two piles (TAILS −1%, HEADS +1%), then ten years of them stand as two bars. Then 20 FLIPS / DAY: a row of twenty small coins flips for each day, the total (= +0.4%) drops as a tile onto its place on the same axis, and ten years of those days stand as the coin's own bars, the same shape as the Dow's under the vellum (`clear` lets them show through).",
  "size": [1600,900],
  "params": {},
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part"},
   "head": {"kind":"progress","default":0,"about":"20 FLIPS / DAY"},
   "vel": {"kind":"progress","default":0,"about":"the vellum comes down"},
-  "two": {"kind":"progress","default":0,"about":"the two bars of one flip a day"},
-  "bars": {"kind":"progress","default":0,"about":"the coin's pile of days grows"},
-  "clear": {"kind":"progress","default":0,"about":"the vellum thins: the Dow's bars show through"}
+  "two": {"kind":"progress","default":0,"about":"ten years of single flips at once: the two piles grow into two bars"},
+  "bars": {"kind":"progress","default":0,"about":"ten years of those days: the coin's own bars"},
+  "clear": {"kind":"progress","default":0,"about":"the vellum thins: the Dow's bars show through"},
+  "flip": {"kind":"number","default":0,"about":"one flip a day: how many days have flipped and fallen so far (0–7)"},
+  "twoOut": {"kind":"progress","default":0,"about":"the two bars and the single coin leave"},
+  "many": {"kind":"progress","default":0,"about":"the row of twenty small coins appears"},
+  "days": {
+   "kind": "number",
+   "default": 0,
+   "about": "twenty flips a day: how many days have flipped, been added up and dropped as tiles (0–8)"
+  }
  },
  "code": {"file":"parts/coinday/coinday.js"},
- "made": {"by":"hand","at":1796086212047}
+ "made": {"by":"hand","at":1796124226580}
 }

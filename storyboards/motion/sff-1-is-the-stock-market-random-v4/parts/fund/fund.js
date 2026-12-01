@@ -39,7 +39,12 @@ function draw(c, p, ch, x) {
   handArrow(c, 1368, fy + 46, 1272, fy + 2, ar, { col: DESK.cobalt, lw: 5, bend: .3, head: 22 });
   hand(c, '≈ 1.0%', 1300, fy + 118, { size: 92, col: DESK.cobalt, k: clamp(nt * 2) });
   hand(c, 'a day', 1322, fy + 184, { size: 86, col: DESK.cobalt, k: clamp(nt * 2 - 1) });
-  hand(c, '(ASSUMES', 1296, fy + 250, { size: 62, col: '#8E1A2C', k: clamp(bl * 2) });
-  hand(c, 'BELL)', 1342, fy + 302, { size: 62, col: '#8E1A2C', k: clamp(bl * 2 - 1) });
+  hand(c, 'true only if days', 1236, fy + 262, { size: 52, col: '#8E1A2C', k: clamp(bl * 2.4) });
+  hand(c, 'follow a bell curve', 1236, fy + 316, { size: 52, col: '#8E1A2C', k: clamp(bl * 2.4 - .9) });
+  // the bell itself, sketched under the words
+  if (bl > .55) { const k = clamp((bl - .55) / .45), pts = []; for (let i = 0; i <= 40; i++) { const z = -3 + i * .15; pts.push([1384 + z * 44, fy + 432 - 78 * Math.exp(-z * z / 2)]); } inkLine(c, pts, { col: '#8E1A2C', lw: 4, k }); }
   c.restore();
 }
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

@@ -5,11 +5,11 @@ function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), md = clamp(ch.mid || 0), tl = clamp(ch.tails || 0), lb = clamp(ch.lab || 0);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  h4Bars(c, {}); h4Axis(c, { title: 0 });
+  h4Bars(c, { grow: ch.grow === undefined ? 1 : ch.grow }); c = pdAbove(c); h4Axis(c, { title: 0 });
   const curve = h4BellPts(), cy = (pct) => H4.base - N_DAYS * Q4.w * npdf((pct - MU) / SIG) / SIG * H4.hd;
   // the middle: where the real bars stand over the curve
   if (md > 0) wash(c, (g) => { Q4.cnt.forEach((n, b) => { const pct = -5.5 + (b + .5) * Q4.w, top = H4.base - n * H4.hd, yc = cy(pct); if (Math.abs(pct) < 1 && top < yc - 3) g.rect(H4.x0 + b * H4.bw + 1, top - 2, H4.bw - 2, (yc - top + 2) * e(md)); }); }, DESK.crimson, { a: .78 * md, seed: 5, box: [h4X(-1), 100, 300, 400], streak: false });
-  inkLine(c, curve, { col: '#1E469A', lw: 7.5 });
+  inkLine(c, curve, { col: '#1E469A', lw: 7.5, k: ch.curve === undefined ? 1 : clamp(ch.curve) });
   // the edges: crimson where the curve says almost nothing should be, and the days that are there
   if (tl > 0) for (const s of [-1, 1]) {
     const x0 = h4X(s * 2.55), x1 = h4X(s * 5.3), l = Math.min(x0, x1), w = Math.abs(x1 - x0);
@@ -19,3 +19,6 @@ function draw(c, p, ch, x) {
   if (lb > 0) for (const s of [-1, 1]) { const m = h4X(s * 3.9); brace(c, m - 200, m + 200, H4.base - 176, { col: '#2B2824', lw: 3.5, h: 15, down: true, a: lb, k: lb }); caps2(c, 'Fat tails', m, H4.base - 218, { size: 54, w: 500, align: 'center', a: lb, track: 1 }); }
   c.restore();
 }
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

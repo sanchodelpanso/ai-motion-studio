@@ -23,3 +23,6 @@ function draw(c, p, ch, x) {
   if (lb > 0) { c.save(); c.globalAlpha *= lb; c.font = SANS(62, 300); c.fillStyle = DESK.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '5px'; } catch (er) {} c.fillText('H / T', 372, 700); c.restore(); }
   c.restore();
 }
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

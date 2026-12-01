@@ -60,3 +60,6 @@ function draw(c, p, ch, x) {
   });
   c.restore();
 }
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

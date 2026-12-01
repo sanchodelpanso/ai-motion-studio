@@ -1,28 +1,108 @@
 {
  "$name": "edges",
  "about": "Scene 5, in frame pixels (node at the frame's centre) on the histogram's axis (0% at x 800, 150 px a percent, base y 740): `bars` and `curve` the Dow's bars and the cobalt bell, `tall` stretches both upward (1 as they are … 7: the middle runs off the frame and the tails can be seen); `sig` the ticks and names 3σ 4σ 5σ on both sides; `dots` the twenty days beyond three sigma as balls at their own returns (0…1 they appear in stone, 1 crimson, 2 the eight beyond four sigma ringed, 3 the three beyond five); `slip` a slip of paper over the middle with the counts, `rows` 0…6 writes >3σ · BELL 7 · DOW 20, >4σ · BELL 0 · DOW 8, >5σ · BELL 0 · DOW 3 half a row at a time; `fri` FRI 16 OCT 1987 in crimson, looped, with an arrow to the 3 and one to that day's ball. `dark` turns the part to its obsidian colours; `ruler` runs the lit sigma ruler left (0 … 1 = past 26σ); `spike` Monday's lit crimson spike at −22.6%, `lab` its labels (date, 24.6σ); `w7`, `w20`, `wu` the three waits; `dim` dims them.",
- "size": [1600,900],
+ "size": [
+  1600,
+  900
+ ],
  "params": {},
  "channels": {
-  "in": {"kind":"progress","default":1,"about":"the whole part"},
-  "bars": {"kind":"progress","default":0,"about":"the bars"},
-  "curve": {"kind":"progress","default":0,"about":"the bell"},
-  "axis": {"kind":"progress","default":1,"about":"the percent axis"},
-  "tall": {"kind":"number","default":1,"about":"the vertical stretch (1…7)"},
-  "sig": {"kind":"progress","default":0,"about":"3σ 4σ 5σ"},
-  "dots": {"kind":"number","default":0,"about":"the days beyond three sigma (0…3)"},
-  "slip": {"kind":"progress","default":0,"about":"the slip of counts"},
-  "rows": {"kind":"number","default":0,"about":"the counts written, half a row at a time (0…6)"},
-  "fri": {"kind":"progress","default":0,"about":"FRI 16 OCT 1987"},
-  "dark": {"kind":"progress","default":0,"about":"obsidian colours"},
-  "ruler": {"kind":"progress","default":0,"about":"the lit ruler runs left"},
-  "spike": {"kind":"progress","default":0,"about":"Monday's spike"},
-  "lab": {"kind":"progress","default":0,"about":"the spike's labels"},
-  "w7": {"kind":"progress","default":0,"about":"7σ wait"},
-  "w20": {"kind":"progress","default":0,"about":"20σ wait"},
-  "wu": {"kind":"progress","default":0,"about":"universe age"},
-  "dim": {"kind":"progress","default":0,"about":"the waits dim"}
+  "in": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the whole part"
+  },
+  "bars": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the bars"
+  },
+  "curve": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the bell"
+  },
+  "axis": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the percent axis"
+  },
+  "tall": {
+   "kind": "number",
+   "default": 1,
+   "about": "the vertical stretch (1…7)"
+  },
+  "sig": {
+   "kind": "progress",
+   "default": 0,
+   "about": "3σ 4σ 5σ"
+  },
+  "dots": {
+   "kind": "number",
+   "default": 0,
+   "about": "the days beyond three sigma (0…3)"
+  },
+  "slip": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the slip of counts"
+  },
+  "rows": {
+   "kind": "number",
+   "default": 0,
+   "about": "the counts written, half a row at a time (0…6)"
+  },
+  "fri": {
+   "kind": "progress",
+   "default": 0,
+   "about": "FRI 16 OCT 1987"
+  },
+  "dark": {
+   "kind": "progress",
+   "default": 0,
+   "about": "obsidian colours"
+  },
+  "ruler": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the lit ruler runs left"
+  },
+  "spike": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Monday's spike"
+  },
+  "lab": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the spike's labels"
+  },
+  "w7": {
+   "kind": "progress",
+   "default": 0,
+   "about": "7σ wait"
+  },
+  "w20": {
+   "kind": "progress",
+   "default": 0,
+   "about": "20σ wait"
+  },
+  "wu": {
+   "kind": "progress",
+   "default": 0,
+   "about": "universe age"
+  },
+  "dim": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the waits dim"
+  }
  },
- "code": {"file":"parts/edges/edges.js"},
- "made": {"by":"hand","at":1796086492433}
+ "code": {
+  "file": "parts/edges/edges.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1796124351657
+ }
 }

@@ -44,13 +44,9 @@ function draw(c, p, ch, x) {
   // the printed grid behind the title
   if (gr > 0) { c.save(); c.globalAlpha *= .55 * gr; c.strokeStyle = DESK.gridInk; c.lineWidth = 1; c.beginPath(); for (let gx = 110; gx <= 1500; gx += 94) { c.moveTo(gx + .5, 70); c.lineTo(gx + .5, 830); } for (let gy = 70; gy <= 830; gy += 94) { c.moveTo(110, gy + .5); c.lineTo(1500, gy + .5); } c.stroke(); c.restore(); }
   // the ribbon: up from the lower left to the title's foot, and on from the title's shoulder off the upper right
-  const baked = typeof SPR !== 'undefined' && SPR['ribbon-a'] && _asset('sff-ribbon-a') && _asset('sff-ribbon-a').img;
-  if (rb > 0 && baked) {
-    _ribbon3(c, 'ribbon-a', 423, 743, _bez([104, 832], [350, 846], [570, 790], [742, 640], 56), rb * 1.8);
-    _ribbon3(c, 'ribbon-b', 1268, 163, _bez([1010, 240], [1110, 150], [1300, 112], [1526, 86], 56), rb * 1.8 - .8);
-  } else if (rb > 0) {
-    _ribbon(c, _bez([104, 832], [350, 846], [570, 790], [742, 640], 56), 104, 64, clamp(rb * 1.8), 1.02);
-    _ribbon(c, _bez([1010, 240], [1110, 150], [1300, 112], [1526, 86], 56), 96, 118, clamp(rb * 1.8 - .8), -.02);
+  if (rb > 0) {
+    ribbon3(c, 'a', _bez([104, 832], [350, 846], [570, 790], [742, 640], 56), 104, 64, clamp(rb * 1.8), { rise: 22, cup: 5 });
+    ribbon3(c, 'b', _bez([1010, 240], [1110, 150], [1300, 112], [1526, 86], 56), 96, 118, clamp(rb * 1.8 - .8), { rise: 22, cup: 5 });
   }
   // the question
   const lines = String(p.title || 'Is the|Stock Market|Random?').split('|');
@@ -60,3 +56,6 @@ function draw(c, p, ch, x) {
   if (sp > 0) { const e = 1 - Math.pow(1 - sp, 2.6), r = 78, sxp = 1408 + (1 - e) * 420; sphere3(c, sxp, 792, r, { turn: -(sxp - 1408) / (2 * Math.PI * r) }); }
   c.restore();
 }
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

@@ -21,3 +21,6 @@ function draw(c, p, ch, x) {
   if (tx > 0) { c.save(); c.globalAlpha *= tx; c.font = SERIF(88, 500); c.fillStyle = '#8E1A2C'; c.textAlign = 'left'; c.textBaseline = 'middle'; try { c.letterSpacing = '2px'; } catch (er) {} const w0 = c.measureText('9 DROPS OF −7% OR MORE').width, w1 = c.measureText('9 DROPS OF ').width, w2 = c.measureText('−7%').width, x0 = 800 - w0 / 2 + 30; c.fillText('9 DROPS OF −7% OR MORE', x0, 800 + 12 * (1 - e(tx))); c.strokeStyle = '#8E1A2C'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0 + w1 + 4, 848); c.quadraticCurveTo(x0 + w1 + w2 / 2, 854, x0 + w1 + w2 - 6, 847); c.stroke(); c.restore(); }
   c.restore();
 }
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

@@ -1,0 +1,47 @@
+// The fund's fact sheet on the desk (references 1c and 7a): the slip AN ORDINARY DAY beside it, the marker loop round
+// the volatility figure, and the notes in the hand. Drawn in frame pixels (the node sits at the frame's centre).
+const _FUND_ROWS = [['Volatility (annualized)', '15.8%'], ['Average return', '9.4%'], ['Compound return', '8.2%'], ['Beta to the market', '0.92'], ['Sharpe ratio', '0.54'], ['Worst drop', '−34.2%'], ['Value at risk · 1 day', '−2.3%']];
+function draw(c, p, ch, x) {
+  const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
+  const sl = clamp(ch.slip === undefined ? 1 : ch.slip), lp = clamp(ch.loop || 0), nt = clamp(ch.note || 0), bl = clamp(ch.bell || 0), ar = clamp(ch.arrow || 0);
+  c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
+  // the sheet
+  const sx = 846, sw = 808, sy = 560, sh = 970, L = -sw / 2 + 66, R = sw / 2 - 66, T = -sh / 2;
+  sheet(c, sx, sy, sw, sh, { col: DESK.sheet, lift: 16 }, (g) => {
+    caps2(g, 'Fact sheet', L, T + 78, { size: 31, w: 400, track: .5 });
+    g.save(); g.font = SANS(64, 700); g.fillStyle = DESK.ink; g.textBaseline = 'middle'; try { g.letterSpacing = '.5px'; } catch (e) {} g.fillText('GLOBAL EQUITY FUND', L - 2, T + 138); g.restore();
+    g.fillStyle = DESK.ink; g.fillRect(L, T + 182, R - L, 4);
+    caps2(g, 'Metric', L, T + 222, { size: 29, w: 400 });
+    _FUND_ROWS.forEach((row, i) => {
+      const y = T + 300 + i * 74;
+      g.fillStyle = 'rgba(60,52,40,.3)'; g.fillRect(L, Math.round(y - 41) + .5 - .5, R - L, 1);
+      caps2(g, row[0], L, y, { size: 29, w: 400, track: .3 });
+      g.save(); g.font = SANS(36, 500); g.fillStyle = DESK.ink; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(row[1], R, y); g.restore();
+    });
+  });
+  // the slip of ordinary days, over the sheet's left edge
+  if (sl > 0) sheet(c, 276 - 40 * (1 - sl), 512, 344, 530, { rot: -.074, col: '#F3E9D3', lift: 18, a: sl, r: 8 }, (g) => {
+    caps2(g, 'An ordinary day', 0, -214, { size: 29, align: 'center', w: 500 });
+    g.save(); g.font = SANS(84, 700); g.fillStyle = DESK.cobalt; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('±1%', 0, -142); g.restore();
+    caps2(g, '100 days of stock', 0, -72, { size: 27, align: 'center', w: 500 });
+    g.strokeStyle = DESK.inkSoft; g.lineWidth = 1; g.globalAlpha = .5; g.beginPath(); g.moveTo(-140, -44.5); g.lineTo(140, -44.5); g.stroke(); g.globalAlpha = 1;
+    // nine of the hundred days: day, close, the day's move (the Dow's own ordinary stretch)
+    for (let i = 0; i < 9; i++) {
+      const d = (i + 1) * 10 + (i === 8 ? 10 : 0), k = 1899 + d, r = RET[k], y = -14 + i * 29.5;
+      g.save(); g.font = SANS(21, 400); g.fillStyle = DESK.ink; g.textBaseline = 'middle';
+      g.textAlign = 'right'; g.fillText(String(d), -100, y); g.fillText(thou(Math.round(DOW[k + 1])), -28, y); g.fillText(sgn(r, 1), 62, y); g.fillText(sgn(RET[k + 1], 1), 146, y);
+      g.restore();
+    }
+  });
+  // the marker loop round 15.8%, and the notes on the desk beside the sheet
+  const fy = sy - sh / 2 + 300;
+  markerLoop(c, sx + sw / 2 - 66 - 54, fy - 2, 118, 52, lp, { col: DESK.cobalt, lw: 7.5, turns: 1.2 });
+  handArrow(c, 1368, fy + 46, 1272, fy + 2, ar, { col: DESK.cobalt, lw: 5, bend: .3, head: 22 });
+  hand(c, '≈ 1.0%', 1300, fy + 118, { size: 92, col: DESK.cobalt, k: clamp(nt * 2) });
+  hand(c, 'a day', 1322, fy + 184, { size: 86, col: DESK.cobalt, k: clamp(nt * 2 - 1) });
+  hand(c, 'true only if days', 1236, fy + 262, { size: 52, col: '#8E1A2C', k: clamp(bl * 2.4) });
+  hand(c, 'follow a bell curve', 1236, fy + 316, { size: 52, col: '#8E1A2C', k: clamp(bl * 2.4 - .9) });
+  // the bell itself, sketched under the words
+  if (bl > .55) { const k = clamp((bl - .55) / .45), pts = []; for (let i = 0; i <= 40; i++) { const z = -3 + i * .15; pts.push([1384 + z * 44, fy + 432 - 78 * Math.exp(-z * z / 2)]); } inkLine(c, pts, { col: '#8E1A2C', lw: 4, k }); }
+  c.restore();
+}

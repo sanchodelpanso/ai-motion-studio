@@ -1,0 +1,24 @@
+{
+ "$name": "impossible-day@desk",
+ "scene": "impossible-day",
+ "length": 52.401,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk; pushes in on the fact sheet's first row.","at":{"x":0,"y":0,"z":0}},
+  {"params":{},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"title","type":"title","about":"The title: Is the Stock Market Random? over a printed grid, STATISTICS FOR FINANCE under it, the cobalt ribbon, the sphere at the lower right.","means":"the episode's question","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"fund","type":"fund","about":"The fund's fact sheet on the desk, the slip AN ORDINARY DAY ±1% under its left edge; a cobalt marker loop goes round VOLATILITY (ANNUALIZED) 15.8%.","means":"the same math, on every fund's fact sheet","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"crash","type":"crash","about":"The obsidian sheet: MONDAY, 19 OCT 1987, −22.6%, the lit crimson fall from the ring at Friday's close, the tag A COIN · TEN YEARS / WORST DAY −3.2%; it peels away from the right, and the same fall is crimson ink on the page under it.","means":"the day the model calls impossible","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"seq":"a,b,v"},"id":"light","type":"light","about":"The sun's light over everything.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,8.913],"ids":["crash"],"why":"Monday, 19 October 1987: −22.6% in a day"},
+  {"at":[8.913,19.463],"ids":["crash"],"why":"the math says a day like that should not happen: a coin's worst day in ten years is −3.2%"},
+  {"at":[19.463,24.842],"ids":["crash"],"why":"the dark sheet peels off the page"},
+  {"at":[24.842,45.713],"ids":["fund"],"why":"the fund's fact sheet: the same math sits in one number, volatility"},
+  {"at":[45.713,52.401],"ids":["title"],"why":"the question: is the stock market random?"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796123106675}
+}

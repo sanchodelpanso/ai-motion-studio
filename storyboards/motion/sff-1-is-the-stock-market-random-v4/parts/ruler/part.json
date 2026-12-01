@@ -13,5 +13,5 @@
   "drop": {"kind":"number","default":0,"about":"how many days have dropped onto the ruler (0…4)"}
  },
  "code": {"file":"parts/ruler/ruler.js"},
- "made": {"by":"hand","at":1796085356749}
+ "made": {"by":"hand","at":1796123484144}
 }

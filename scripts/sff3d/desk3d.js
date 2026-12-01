@@ -1,0 +1,441 @@
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// The paper desk as a world (Statistics for Finance, 2026-12-01: "move everything in 3d space").
+//
+// 1 unit = 1 px of the 1600 × 900 page. x runs right, z down the page, y up off the desk; the page's middle
+// (800, 450) is the world's 0, 0, 0. A real camera looks at the desk (straight down by default, tilted for a close look).
+//
+// A part keeps its drawing code: draw(c, p, ch, x) in page pixels, played on a stage (pdStage / pdPlay). What it draws
+// with ink (lines, type, washes, the hand) is printed on the desk. What is a thing is built: sheet() lays a real sheet
+// with its shadow, slabBars() stands bars of card, lens() lays a glass disc that magnifies what is under it, coin3(),
+// ball3(), sphere3() and brassRuler() place the props, peel() rolls the dark sheet away. Sun and shade lie in the
+// world (the gobo), over everything.
+//
+// Order: flat things (prints, sheets, their shadows) are drawn in the order the drawing code names them, like paint;
+// things with height are drawn with depth and lie over them. Ink that must lie on top of a thing: c = pdAbove(c).
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const PD = {
+  SUN: new THREE.Vector3(-.512, .616, -.599),        // towards the sun: shadows fall down-right, 38° up
+  AMB: [.5, .47, .43],                               // the share of full light that reaches a shadow
+  PPU: 2, order: 0, tick: null, cur: null, lenses: [], U: null, rt: null, scene: null, sun: null, lightKey: '', dark: 0,
+  TONE: { cobalt: '#21529F', teal: '#6FA69C', stone: '#ACA69B', crimson: '#B0202E', ivory: '#E4DED0', brass: '#B79A54', jet: '#141416' },
+};
+
+// ── light ──
+// e: the pushes' light (reference 4b): the sun from the upper left, shade across the lower right
+_DESK_LIGHT.e = { strips: [{ n: [.8, .6], s: [1150, 2300], k: .72 }, { n: [.8, .6], s: [-400, 40], k: .28 }, { n: [.8, .6], s: [930, 1010], k: .16 }] };
+function pdGoboDraw(a, b, f, k, t) {
+  const key = [a, b, f.toFixed(3), k.toFixed(3), Math.round(Math.sin(t * .11) * 18)].join('|');
+  if (key === PD.lightKey) return; PD.lightKey = key;
+  const cv = PD.goboCv, g = cv.getContext('2d'), q = cv.width / 3200, shift = Math.sin(t * .11) * 18;
+  const col = (v) => 'rgb(' + DESK.shade.map(s => Math.round(255 - (255 - s) * v)).join(',') + ')';
+  const one = (name) => {
+    const L = _DESK_LIGHT[name] || _DESK_LIGHT.a, raw = PD.goboRaw, r = raw.getContext('2d');
+    r.setTransform(1, 0, 0, 1, 0, 0); r.globalCompositeOperation = 'source-over'; r.fillStyle = L.base ? col(L.base) : '#fff'; r.fillRect(0, 0, raw.width, raw.height);
+    r.translate(800 * q, 450 * q);
+    for (const s of L.strips || []) { r.fillStyle = col(s.k); r.globalCompositeOperation = 'multiply'; _strip(r, s.n, s.s[0] + shift, s.s[1] + shift, q); }
+    r.globalCompositeOperation = 'source-over';
+    for (const s of L.beams || []) { r.fillStyle = 'rgba(255,255,255,' + s.k + ')'; _strip(r, s.n, s.s[0] + shift, s.s[1] + shift, q); }
+    return raw;
+  };
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+  const lay = (name, al) => { if (al <= 0) return; const raw = one(name); g.save(); g.globalAlpha = al; g.filter = 'blur(5px)'; g.drawImage(raw, -8, -8, cv.width + 16, cv.height + 16); g.restore(); };
+  // the first light at full strength, the next laid over it by its share: a walk from one to the other
+  if (k > 0) { lay(a, 1); if (f > 0 && b) lay(b, f); if (k < 1) { g.globalAlpha = 1 - k; g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.globalAlpha = 1; } }
+  PD.U.pdGobo.value.needsUpdate = true;
+}
+/** A lit material that lies in the desk's sun and shade (the gobo), whatever it is made of. */
+function pdLit(m) {
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, PD.U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPdW;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 pdw = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\npdw = instanceMatrix * pdw;\n#endif\nvPdW = (modelMatrix * pdw).xyz; }');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vPdW;\nuniform sampler2D pdGobo; uniform vec4 pdRect; uniform vec2 pdSunK;')
+      .replace('#include <opaque_fragment>', '{ vec2 pq = vPdW.xz - vPdW.y * pdSunK; outgoingLight *= texture2D(pdGobo, (pq - pdRect.xy) * pdRect.zw).rgb; }\n#include <opaque_fragment>');
+  };
+  m.customProgramCacheKey = () => 'pd-lit';
+  return m;
+}
+const pdHex = (h) => new THREE.Color(h);
+// paper and print: matte, lit by the sun and the room only (the studio's reflections are for the things)
+const pdPaper = (o) => new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, envMapIntensity: 0, ...o });
+const __pdMats = new Map();
+/** A thing's material by tone: ceramic (glazed), card (matte), metal, satin. */
+function pdMat(col, kind = 'card') {
+  const key = col + '|' + kind; if (__pdMats.has(key)) return __pdMats.get(key);
+  const base = { color: pdHex(PD.TONE[col] || col), envMap: PD.env };
+  const m = kind === 'ceramic' ? new THREE.MeshPhysicalMaterial({ ...base, roughness: .34, metalness: 0, clearcoat: .7, clearcoatRoughness: .22, envMapIntensity: .55 })
+    : kind === 'metal' ? new THREE.MeshStandardMaterial({ ...base, roughness: .36, metalness: .92, envMapIntensity: 1.15 })
+    : kind === 'satin' ? new THREE.MeshPhysicalMaterial({ ...base, roughness: .34, metalness: .15, sheen: 1, sheenRoughness: .35, sheenColor: pdHex('#9DB8FF'), clearcoat: .25, clearcoatRoughness: .4, envMapIntensity: .8, side: THREE.DoubleSide })
+    : new THREE.MeshStandardMaterial({ ...base, roughness: .9, metalness: 0, envMapIntensity: .12 });
+  __pdMats.set(key, pdLit(m)); return m;
+}
+
+// ── the world ──
+function setup(scene, renderer) {
+  PD.scene = scene; PD.renderer = renderer; PD.tick = null; PD.lightKey = '';
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.shadowMap.type = THREE.PCFShadowMap;   // (a VSM map draws what takes shadows into itself: a print lying over the bars shaded the whole desk)
+  scene.background = pdHex(DESK.lit);
+  // the room's reflections are given to the things only (a scene-wide environment lights paper too, whatever a material asks)
+  const pm = new THREE.PMREMGenerator(renderer); PD.env = pm.fromScene(new ADD.RoomEnvironment(), .04).texture; PD.env.userData.shared = true; scene.environment = null; __pdMats.clear();
+  PD.goboCv = _cv(400, 225); PD.goboRaw = _cv(400, 225);
+  const gt = new THREE.CanvasTexture(PD.goboCv); gt.colorSpace = THREE.SRGBColorSpace; gt.flipY = false; gt.generateMipmaps = false; gt.minFilter = gt.magFilter = THREE.LinearFilter; gt.userData.shared = true;
+  PD.U = { pdGobo: { value: gt }, pdRect: { value: new THREE.Vector4(-1600, -900, 1 / 3200, 1 / 1800) }, pdSunK: { value: new THREE.Vector2(PD.SUN.x / PD.SUN.y, PD.SUN.z / PD.SUN.y) } };
+  { const g = PD.goboCv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 400, 225); }
+  const A = PD.AMB;
+  scene.add(PD.amb = new THREE.AmbientLight(new THREE.Color(A[0], A[1], A[2]), Math.PI));
+  const sun = PD.sun = new THREE.DirectionalLight(new THREE.Color(1 - A[0], 1 - A[1], 1 - A[2]), Math.PI / PD.SUN.y);
+  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 3; sun.shadow.bias = -.0004; sun.shadow.normalBias = .5;
+  scene.add(sun, sun.target);
+  // the desk's paper: its tooth and fibres, repeating with the page
+  const pc = _cv(1600, 900), pg = pc.getContext('2d'); pg.fillStyle = DESK.lit; pg.fillRect(0, 0, 1600, 900); paperGrain(pg, 1);
+  const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace; pt.wrapS = pt.wrapT = THREE.MirroredRepeatWrapping; pt.repeat.set(12, 12); pt.anisotropy = 8; pt.userData.shared = true;
+  const geo = new THREE.PlaneGeometry(19200, 10800); geo.rotateX(-Math.PI / 2); geo.userData.shared = true;
+  const desk = PD.deskMesh = new THREE.Mesh(geo, pdLit(pdPaper({ map: pt })));
+  desk.receiveShadow = true; desk.name = 'desk'; desk.userData.flat = true; scene.add(desk);
+}
+const __pdV = new THREE.Vector3(), __pdD = new THREE.Vector3();
+function pdFit(camera) {
+  camera.getWorldDirection(__pdD);
+  const t = __pdD.y < -.05 ? -camera.position.y / __pdD.y : 1200, aim = __pdV.copy(camera.position).addScaledVector(__pdD, t);
+  const half = Math.max(260, t * Math.tan(camera.fov * Math.PI / 360) * 2.4), R = 3000, sun = PD.sun, s = sun.shadow.camera;
+  sun.position.copy(aim).addScaledVector(PD.SUN, R); sun.target.position.copy(aim); sun.target.updateMatrixWorld();
+  s.left = -half; s.right = half; s.top = half; s.bottom = -half; s.near = R - 900; s.far = R + 900; s.updateProjectionMatrix();
+}
+function render(renderer, scene, camera) {
+  pdFit(camera);
+  const L = PD.lenses.filter(l => { for (let o = l; o; o = o.parent) { if (!o.visible) return false; if (o === scene) return true; } return false; });
+  if (L.length) {
+    // what lies under the glass, drawn without it; each lens then shows that picture larger about its own middle
+    const size = renderer.getDrawingBufferSize(new THREE.Vector2());
+    if (!PD.rt || PD.rt.width !== size.x || PD.rt.height !== size.y) { PD.rt?.dispose(); PD.rt = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 4 }); }
+    L.forEach(l => { l.visible = false; });
+    renderer.setRenderTarget(PD.rt); renderer.clear(); renderer.render(scene, camera); renderer.setRenderTarget(null);
+    const vp = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    L.forEach(l => { l.visible = true; const u = l.userData.glass.uniforms; u.pdScene.value = PD.rt.texture; u.pdVP.value.copy(vp); l.getWorldPosition(__pdP); u.pdC.value.set(__pdP.x, 0, __pdP.z); });
+  }
+  renderer.render(scene, camera);
+}
+
+// ── the stage a part's drawing plays on ──
+const __pdFlatGeo = (() => { const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); g.userData.shared = true; return g; })();
+function pdCanvasTex(cv) { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+function pdFlat(cv) {
+  const m = new THREE.Mesh(__pdFlatGeo, pdLit(pdPaper({ map: pdCanvasTex(cv), transparent: true, depthWrite: false })));
+  m.userData.flat = true; m.receiveShadow = true; m.castShadow = false; return m;
+}
+/** A part's stage: build() returns it. o.rect the page area its ink covers, in px from the node's middle ([-800, -450, 1600, 900]); o.ppu its ink's sharpness; o.live: it moves by the ambient clock too. */
+function pdStage(draw, o = {}) {
+  const g = new THREE.Group();
+  g.userData.pd = { draw, rect: typeof o.rect === 'function' ? o.rect({}) : o.rect || [-800, -450, 1600, 900], rectOf: typeof o.rect === 'function' ? o.rect : null, ppu: o.ppu || PD.PPU, ppu0: o.ppu || PD.PPU, y0: o.y || 0, live: !!o.live, layers: [], pool: {}, used: {}, seq: [], key: null, g, top: 0, li: -1, c: null };
+  return g;
+}
+function pdLayer(S, y) {
+  const i = ++S.li, [rx, ry, rw, rh] = S.rect;
+  let L = S.layers[i];
+  if (L && (L.cv.width !== Math.round(rw * S.ppu) || L.cv.height !== Math.round(rh * S.ppu))) { L.cv.width = Math.round(rw * S.ppu); L.cv.height = Math.round(rh * S.ppu); L.mesh.material.map.dispose(); L.mesh.material.map = pdCanvasTex(L.cv); L.mesh.scale.set(rw, 1, rh); }
+  if (!L) {
+    const cv = _cv(Math.round(rw * S.ppu), Math.round(rh * S.ppu)), c = cv.getContext('2d'), mesh = pdFlat(cv);
+    mesh.userData.ink = true; mesh.scale.set(rw, 1, rh); S.g.add(mesh); L = S.layers[i] = { cv, c, mesh };
+  }
+  const c = L.c; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none'; c.shadowBlur = 0; c.shadowColor = 'transparent';
+  c.clearRect(0, 0, L.cv.width, L.cv.height); c.setTransform(S.ppu, 0, 0, S.ppu, -rx * S.ppu, -ry * S.ppu); c.lineCap = 'butt'; c.lineJoin = 'miter';
+  L.mesh.position.set(rx + rw / 2, y + .15, ry + rh / 2); L.mesh.visible = true; L.used = true;
+  S.seq.push(L.mesh); S.c = c;
+  return c;
+}
+/** Ink from here on lies over the things built so far (bars, a rule): c = pdAbove(c). */
+function pdAbove(c, lift = .4) {
+  const S = PD.cur; if (!pdMine(c)) return c;
+  const m = c.getTransform(), a = c.globalAlpha, n = pdLayer(S, S.top + lift);
+  n.setTransform(m.a, m.b, m.c, m.d, m.e, m.f); n.globalAlpha = a;
+  return n;
+}
+/** Where a point of the drawing lies on the stage: [x, z] from the node's middle, the drawing's scale and turn there. */
+function pdAt(c, x, y) {
+  const S = PD.cur, m = c.getTransform();
+  return { x: (m.a * x + m.c * y + m.e) / S.ppu + S.rect[0], z: (m.b * x + m.d * y + m.f) / S.ppu + S.rect[1], s: Math.hypot(m.a, m.b) / S.ppu, rot: Math.atan2(m.b, m.a), a: c.globalAlpha };
+}
+function pdPool(kind, make) {
+  const S = PD.cur, pool = S.pool[kind] ??= [], i = S.used[kind] = (S.used[kind] || 0) + 1;
+  if (!pool[i - 1]) { pool[i - 1] = make(); S.g.add(pool[i - 1]); }
+  pool[i - 1].visible = true; return pool[i - 1];
+}
+const pdMine = (c) => !!PD.cur && PD.cur.layers.some(L => L.c === c);
+function pdPlay(g, p, ch, x) {
+  const S = g.userData.pd;
+  if (PD.tick !== x) { PD.tick = x; PD.order = 0; PD.lenses = PD.lenses.filter(l => l.parent); }
+  const key = JSON.stringify(ch) + (S.live ? '|' + (x.t || 0).toFixed(3) : '') + '|' + Object.keys(globalThis.__ASSETS || {}).length;
+  if (key !== S.key) {
+    S.key = key; S.seq = []; S.used = {}; S.top = S.y0; S.li = -1; for (const L of S.layers) L.used = false;
+    // (a stage whose ink runs far along the desk at times: its page area follows the channels, less sharp when it is long)
+    if (S.rectOf) { S.rect = S.rectOf(ch); S.ppu = Math.min(S.ppu0, 8000 / S.rect[2]); }
+    PD.cur = S;
+    try { S.draw(pdLayer(S, S.top), p, ch, x); } finally { PD.cur = null; }
+    for (const L of S.layers) { L.mesh.visible = !!L.used; if (L.used) L.mesh.material.map.needsUpdate = true; }
+    for (const kind of Object.keys(S.pool)) S.pool[kind].forEach((o, i) => { o.visible = i < (S.used[kind] || 0); });
+  }
+  // sheets and their shadows in the order they were laid, then the ink (what a sheet covers was wiped from it)
+  for (const m of S.seq) if (!m.userData.ink) m.renderOrder = ++PD.order;
+  for (const m of S.seq) if (m.userData.ink) m.renderOrder = ++PD.order;
+}
+
+// ── sheets of paper ──
+const PD_SHADOW_FS = `
+uniform vec2 half_; uniform float rad; uniform vec4 s1; uniform vec4 s2; uniform float op; uniform float hole; varying vec2 vP;
+float sdR(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
+void main() {
+  float a1 = s1.w * (1. - smoothstep(-s1.z, s1.z, sdR(vP - s1.xy, half_, rad)));
+  float a2 = s2.w * (1. - smoothstep(-s2.z, s2.z, sdR(vP - s2.xy, half_, rad)));
+  float a = op * (1. - (1. - a1) * (1. - a2));
+  if (hole > 0.) a *= smoothstep(hole * .9, hole * 1.01, length(vP));
+  gl_FragColor = vec4(.0423, .0273, .013, a);
+  #include <colorspace_fragment>
+}`;
+function pdShadowMesh() {
+  const m = new THREE.Mesh(__pdFlatGeo, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { half_: { value: new THREE.Vector2() }, rad: { value: 3 }, s1: { value: new THREE.Vector4() }, s2: { value: new THREE.Vector4() }, op: { value: 1 }, hole: { value: 0 } },
+    vertexShader: 'uniform vec2 quad; varying vec2 vP; void main() { vP = position.xz * quad; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: PD_SHADOW_FS }));
+  m.material.uniforms.quad = { value: new THREE.Vector2() }; m.userData.flat = true; m.castShadow = false; m.receiveShadow = false; return m;
+}
+/** A soft shadow of a w × h rounded shape lying at (x, z), turned by rot: lifted `lift` off what it lies on. */
+function pdShadowSet(m, x, z, w, h, rot, o = {}) {
+  const { lift = 10, r = 3, a = 1, y = .1, k1 = .5, k2 = .34 } = o, u = m.material.uniforms, pad = lift * 1.3 + Math.max(2, lift * .85) * 2 + 8;
+  // the sun's offset in the sheet's own frame (the quad turns with the sheet)
+  const ox = lift * .9, oz = lift * 1.05, cs = Math.cos(-rot), sn = Math.sin(-rot);
+  u.half_.value.set(w / 2, h / 2); u.rad.value = r; u.quad.value.set(w + pad * 2, h + pad * 2); u.op.value = a; u.hole.value = 0;
+  u.s1.value.set(ox * cs - oz * sn, ox * sn + oz * cs, Math.max(2, lift * .85), k1 / (1 + lift / 60));
+  u.s2.value.set(2 * cs - 2.5 * sn, 2 * sn + 2.5 * cs, 1.6, k2);
+  m.position.set(x, y, z); m.rotation.y = -rot; m.scale.set(w + pad * 2, 1, h + pad * 2);
+}
+// sheet(c, x, y, w, h, o, draw): a real sheet on the desk (its print is its own picture, its shadow soft down-right)
+function sheet(c, x, y, w, h, o = {}, draw) {
+  if (!pdMine(c)) return sheet2d(c, x, y, w, h, o, draw);
+  const { rot = 0, col = DESK.sheet, lift = 10, r = 3, a = 1, edge = DESK.sheetEdge, clip = true, up = 0 } = o; if (a <= 0) return;
+  const S = PD.cur, at = pdAt(c, x, y), W_ = w * at.s, H_ = h * at.s, al = clamp(a) * at.a, turn = at.rot + rot;
+  // what was inked under it is covered
+  c.save(); c.translate(x, y); c.rotate(rot); c.globalCompositeOperation = 'destination-out'; c.globalAlpha = clamp(a); c.fillRect(-w / 2, -h / 2, w, h); c.restore();
+  const sh = pdPool('shadow', pdShadowMesh); pdShadowSet(sh, at.x, at.z, W_, H_, turn, { lift: lift * at.s, r: r * at.s, a: al, y: S.top + .1 }); S.seq.push(sh);
+  const ob = pdPool('sheet', () => { const cv = _cv(8, 8); const m = pdFlat(cv); m.userData.cv = cv; return m; });
+  const q = Math.min(S.ppu * at.s, 4096 / Math.max(w, h)), cw = Math.max(2, Math.round(w * q)), chh = Math.max(2, Math.round(h * q)), cv = ob.userData.cv;
+  if (cv.width !== cw || cv.height !== chh) { cv.width = cw; cv.height = chh; ob.material.map.dispose(); ob.material.map = pdCanvasTex(cv); }
+  const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, cw, chh); g.setTransform(cw / w, 0, 0, chh / h, cw / 2, chh / 2);
+  g.beginPath(); if (g.roundRect) g.roundRect(-w / 2, -h / 2, w, h, r); else g.rect(-w / 2, -h / 2, w, h);
+  g.fillStyle = col; g.fill();
+  if (edge) { g.save(); g.strokeStyle = edge; g.lineWidth = 1.5; g.globalAlpha = .7; g.stroke(); g.restore(); }
+  if (draw) { g.save(); if (clip) g.clip(); draw(g); g.restore(); }
+  ob.material.map.needsUpdate = true; ob.material.opacity = al;
+  ob.position.set(at.x, S.top + .15 + up, at.z); ob.rotation.y = -turn; ob.scale.set(W_, 1, H_); S.seq.push(ob);
+}
+
+// ── bars of card ──
+function pdBarsMesh() {
+  const n = 64, geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 54 * 3), 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 54 * 3), 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 54 * 3), 3));
+  const m = new THREE.Mesh(geo, pdLit(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, metalness: 0 })));
+  m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; return m;
+}
+const __pdC = new THREE.Color();
+function pdBarsSet(m, bars, T) {
+  // bars: [x0, x1, z0, z1, colour] in stage units (z0 the foot, z1 the far end), each a slab T thick with a chamfered top
+  const P = m.geometry.attributes.position.array, N = m.geometry.attributes.normal.array, C = m.geometry.attributes.color.array;
+  let v = 0;
+  const tri = (a, b, c, col) => {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2];
+    let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+    for (const q of [a, b, c]) { P[v] = q[0]; P[v + 1] = q[1]; P[v + 2] = q[2]; N[v] = nx; N[v + 1] = ny; N[v + 2] = nz; C[v] = col.r; C[v + 1] = col.g; C[v + 2] = col.b; v += 3; }
+  };
+  const quad = (a, b, c, d, col) => { tri(a, b, c, col); tri(a, c, d, col); };
+  for (const [xa, xb, zf, zn, colr] of bars.slice(0, 64)) {
+    const x0 = Math.min(xa, xb), x1 = Math.max(xa, xb), z1 = Math.max(zf, zn), z0 = Math.min(zf, zn); if (z1 - z0 < .4 || x1 - x0 < .4) continue;
+    const ch = Math.min(3.4, (x1 - x0) * .2, (z1 - z0) * .45), h = T - Math.min(ch * .8, T * .6), col = __pdC.set(colr).clone();
+    const a = [x0, 0, z0], b = [x1, 0, z0], c = [x1, 0, z1], d = [x0, 0, z1], a1 = [x0, h, z0], b1 = [x1, h, z0], c1 = [x1, h, z1], d1 = [x0, h, z1];
+    const a2 = [x0 + ch, T, z0 + ch], b2 = [x1 - ch, T, z0 + ch], c2 = [x1 - ch, T, z1 - ch], d2 = [x0 + ch, T, z1 - ch];
+    quad(a2, d2, c2, b2, col);                                                    // the top
+    quad(a1, d1, d2, a2, col); quad(b1, a1, a2, b2, col); quad(c1, b1, b2, c2, col); quad(d1, c1, c2, d2, col);   // the chamfers: left, far, right, near
+    quad(a, d, d1, a1, col); quad(b, a, a1, b1, col); quad(c, b, b1, c1, col); quad(d, c, c1, d1, col);         // the sides
+  }
+  m.geometry.setDrawRange(0, v / 3);
+  m.geometry.attributes.position.needsUpdate = m.geometry.attributes.normal.needsUpdate = m.geometry.attributes.color.needsUpdate = true;
+}
+function slabBars(c, x0, base, bw, hs, o = {}) {
+  if (!pdMine(c)) return slabBars2d(c, x0, base, bw, hs, o);
+  const { col = DESK.stone, gap = 2, a = 1, k = 1, hot = -1, hotCol = DESK.cobalt, depth = 9, cols = null, thick = null } = o; if (a <= 0) return;
+  const S = PD.cur, T = thick ?? depth * .8, al = clamp(a) * c.globalAlpha, bars = [];
+  hs.forEach((h, i) => { const hh = h * k; if (hh < .5) return; const A = pdAt(c, x0 + i * bw + gap / 2, base), B = pdAt(c, x0 + (i + 1) * bw - gap / 2, base - hh); bars.push([A.x, B.x, A.z, B.z, cols ? cols[i] : i === hot ? hotCol : col]); });
+  const m = pdPool('bars', pdBarsMesh); pdBarsSet(m, bars, T);
+  m.material.transparent = al < 1; m.material.opacity = al; m.material.depthWrite = al > .5; m.castShadow = al > .4; m.position.y = S.top; m.renderOrder = 5000;
+  S.top += T;
+}
+
+// ── balls, the coin, the sphere ──
+const __pdBallGeo = (() => { const g = new THREE.SphereGeometry(1, 40, 24); g.userData.shared = true; return g; })();
+const __pdM4 = new THREE.Matrix4(), __pdQ = new THREE.Quaternion(), __pdS = new THREE.Vector3(), __pdP = new THREE.Vector3();
+function pdBall(c, x, y, r, tone, o = {}) {
+  const S = PD.cur, at = pdAt(c, x, y), kind = 'balls-' + tone + ((o.a ?? 1) < 1 ? '-fade' : '');
+  let im = S.pool[kind]?.[0];
+  if (!S.used[kind]) { im = pdPool(kind, () => { const m = new THREE.InstancedMesh(__pdBallGeo, pdMat(tone, 'ceramic').clone(), 400); pdLit(m.material); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; return m; }); im.count = 0; }
+  const R = r * at.s; __pdM4.compose(__pdP.set(at.x, (o.on ?? 0) + R + (o.lift || 0) * at.s, at.z), __pdQ.identity(), __pdS.set(R, R, R));
+  if (im.count < 400) { im.setMatrixAt(im.count++, __pdM4); im.instanceMatrix.needsUpdate = true; }
+  const al = clamp(o.a ?? 1) * at.a; im.material.transparent = al < 1; im.material.opacity = al; im.castShadow = al > .4;
+}
+function ball3(c, x, y, r = 10, tone = 'cobalt', o = {}) { if (!pdMine(c)) return ball3_2d(c, x, y, r, tone, o); pdBall(c, x, y, r, tone, o); }
+function ball(c, x, y, r, tone = 'stone', a = 1, shadow = true) { if (!pdMine(c)) return ball2d(c, x, y, r, tone, a, shadow); pdBall(c, x, y, r, tone, { a }); }
+const PD_COIN = '/scenes/models/sff-coin-2927caeb.glb';
+function pdCoinMake() {
+  const g = new THREE.Group(), spin = new THREE.Group(); g.add(spin);
+  const holder = MODELS.load(PD_COIN, (m) => { m.traverse(o => { if (o.isMesh) { o.material = pdLit(new THREE.MeshStandardMaterial({ color: pdHex('#B4B0A8'), roughness: .5, metalness: .85, envMap: PD.env, envMapIntensity: .42 })); o.castShadow = true; o.receiveShadow = true; } }); const b = new THREE.Box3().setFromObject(m); g.userData.box = b; });
+  spin.add(holder); g.userData.spin = spin; g.userData.holder = holder; return g;
+}
+// coin3(c, x, y, r, {turn, lift, a, tilt}): the nickel coin: turn 0 heads up, .5 tails up, between them mid flip
+function coin3(c, x, y, r = 60, o = {}) {
+  if (!pdMine(c)) return coin3_2d(c, x, y, r, o);
+  const S = PD.cur, at = pdAt(c, x, y), g = pdPool('coin', pdCoinMake), sc = r / 60 * at.s, t = (((o.turn || 0) % 1) + 1) % 1;
+  const lift = Math.max(o.lift || 0, 64 * Math.abs(Math.sin(t * 2 * Math.PI))) * sc;
+  g.position.set(at.x, S.top + lift, at.z); g.scale.setScalar(sc);
+  // it turns about its own middle (the model stands on y = 0, 7 thick)
+  g.userData.spin.position.y = 3.5; g.userData.holder.position.y = -3.5; g.userData.spin.rotation.x = t * 2 * Math.PI; g.userData.spin.rotation.z = o.tilt || 0;
+  pdAlpha(g, clamp(o.a ?? 1) * at.a);
+}
+function pdAlpha(o, a) { o.traverse(m => { if (!m.isMesh) return; for (const mt of [].concat(m.material)) { mt.transparent = a < 1; mt.opacity = a; } m.castShadow = a > .4; }); o.visible = a > .004; }
+const pdOwn = (m) => pdLit(m.clone());
+function sphere3(c, x, y, r = 70, o = {}) {
+  if (!pdMine(c)) return sphere3_2d(c, x, y, r, o);
+  const S = PD.cur, at = pdAt(c, x, y - r), R = r * at.s;
+  const m = pdPool('sphere', () => { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), pdOwn(pdMat(o.tone === 'jet' ? 'jet' : '#1E4FA6', 'ceramic'))); s.castShadow = true; s.receiveShadow = true; return s; });
+  m.position.set(at.x, S.top + R, at.z); m.scale.setScalar(R); m.rotation.z = -(o.turn || 0) * 2 * Math.PI;
+}
+
+// ── the glass lens ──
+const PD_LENS_FS = `
+uniform sampler2D pdScene; uniform mat4 pdVP; uniform vec3 pdC; uniform float pdR, pdM, pdA; uniform vec2 pdSun;
+varying vec3 vW; varying vec3 vN;
+void main() {
+  vec3 v = normalize(vW - cameraPosition);
+  vec3 p0 = vW + v * (vW.y / max(1e-4, -v.y));
+  vec2 d = p0.xz - pdC.xz; float rr = length(vW.xz - pdC.xz) / pdR;
+  // the middle shows the page larger; the bevel bends it hard
+  float m = mix(pdM, .82, smoothstep(.86, 1., rr));
+  vec2 q = pdC.xz + d / m * (1. + .1 * rr * rr);
+  vec4 cl = pdVP * vec4(q.x, 0., q.y, 1.); vec2 uv = cl.xy / cl.w * .5 + .5;
+  vec3 col = texture2D(pdScene, uv).rgb;
+  vec4 c0 = pdVP * vec4(p0.x, 0., p0.z, 1.); vec3 plain = texture2D(pdScene, c0.xy / c0.w * .5 + .5).rgb;
+  // glass: a little milk, a rim that catches the sun on its near side and darkens away from it
+  col = mix(col, vec3(1.), .07) * vec3(.985, .99, .98);
+  vec2 dir = normalize(vW.xz - pdC.xz + 1e-5); float toSun = dot(dir, -pdSun);
+  float rim = smoothstep(.9, .955, rr) * (1. - smoothstep(.985, 1.005, rr));
+  col = mix(col, vec3(1.), rim * (.16 + .62 * smoothstep(.15, .95, toSun)));
+  col *= 1. - rim * .36 * smoothstep(.1, .9, -toSun);
+  float inner = smoothstep(.8, .86, rr) * (1. - smoothstep(.86, .9, rr)); col = mix(col, vec3(1.), inner * .1 * (.4 + .6 * smoothstep(-.2, .8, toSun)));
+  // the window on its face: a soft pale band
+  float band = smoothstep(.10, .0, abs(dot(vW.xz - pdC.xz, normalize(vec2(.8, .6))) / pdR + .34)) * smoothstep(1., .5, rr);
+  col = mix(col, vec3(1.), band * .16);
+  // its wall, seen from the side
+  float wall = 1. - smoothstep(.2, .7, vN.y); col = mix(col, vec3(.86, .88, .86) * (.75 + .25 * toSun), wall * .45);
+  gl_FragColor = vec4(mix(plain, col, pdA), 1.);
+  #include <colorspace_fragment>
+}`;
+function pdLensMake() {
+  // a thick disc: flat foot, upright wall, a bevelled shoulder, a gently domed face (radius 1, 0.11 thick)
+  const pts = [[0, 0], [.985, 0], [1, .012], [1, .078], [.955, .104], [.9, .11], [.6, .118], [.3, .122], [0, .124]].map(q => new THREE.Vector2(q[0], q[1]));
+  const geo = new THREE.LatheGeometry(pts, 128);
+  const mat = new THREE.ShaderMaterial({ uniforms: { pdScene: { value: null }, pdVP: { value: new THREE.Matrix4() }, pdC: { value: new THREE.Vector3() }, pdR: { value: 1 }, pdM: { value: 1.6 }, pdA: { value: 1 }, pdSun: { value: new THREE.Vector2(.65, .76) } },
+    vertexShader: 'varying vec3 vW; varying vec3 vN; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: PD_LENS_FS });
+  const m = new THREE.Mesh(geo, mat); m.castShadow = false; m.receiveShadow = false; m.userData.noShadow = true; m.userData.glass = mat; m.renderOrder = 9000;
+  return m;
+}
+// lens(c, x, y, r, inside, {a, lift, m}): a glass disc on the page: what lies under it shows m times larger
+function lens(c, x, y, r, inside, o = {}) {
+  if (!pdMine(c)) return lens2d(c, x, y, r, inside, o);
+  const { a = 1, lift = 0, m = 1.55 } = o; if (a <= 0) return;
+  const S = PD.cur, at = pdAt(c, x, y), R = r * at.s, al = clamp(a) * at.a, d = (r * .1 + lift) * at.s;
+  // its pale shadow, and the light it gathers inside it
+  const sh = pdPool('shadow', pdShadowMesh), u = sh.material.uniforms, pad = d * 1.4 + 40;
+  u.half_.value.set(R, R); u.rad.value = R; u.quad.value.set(R * 2 + pad * 2, R * 2 + pad * 2); u.op.value = al; u.hole.value = lift > 6 ? 0 : R;
+  u.s1.value.set(d * 1.05, d * 1.25, 9 + lift * .5, .34 / (1 + lift / 50)); u.s2.value.set(3, 4, 3, .3 * (1 - clamp(lift / 30)));
+  sh.position.set(at.x, S.top + .1, at.z); sh.rotation.y = 0; sh.scale.set(R * 2 + pad * 2, 1, R * 2 + pad * 2); S.seq.push(sh);
+  const g = pdPool('lens', pdLensMake), U = g.material.uniforms;
+  g.position.set(at.x, S.top + .3 + lift * at.s, at.z); g.scale.set(R, R, R);
+  U.pdC.value.set(g.position.x, 0, g.position.z); U.pdR.value = R; U.pdM.value = m; U.pdA.value = al;
+  // (its middle in the world: the node may have moved)
+  g.userData.live = true; if (!PD.lenses.includes(g)) PD.lenses.push(g);
+}
+
+// ── the brass rule ──
+function brassRuler(c, x, y, w, h, o = {}) {
+  if (!pdMine(c)) return brassRuler2d(c, x, y, w, h, o);
+  const { x0 = x + w / 2, a = 1 } = o; if (a <= 0) return;
+  const S = PD.cur, at = pdAt(c, x + w / 2, y + h / 2), T = 9, al = clamp(a) * at.a;
+  const g = pdPool('rule', () => {
+    const cv = _cv(8, 8), top = pdLit(new THREE.MeshStandardMaterial({ map: pdCanvasTex(cv), roughness: .5, metalness: .35, envMap: PD.env, envMapIntensity: .5 })), side = pdLit(new THREE.MeshStandardMaterial({ color: pdHex('#A88B45'), roughness: .42, metalness: .8, envMap: PD.env, envMapIntensity: .9 }));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), [side, side, top, side, side, side]); m.geometry.translate(0, .5, 0);
+    m.castShadow = true; m.receiveShadow = true; m.userData.cv = cv; m.userData.top = top; return m;
+  });
+  const key = JSON.stringify([w, h, x0 - x, o.unit, o.title, o.lo, o.hi, o.big]), cv = g.userData.cv;
+  if (g.userData.key !== key) {
+    g.userData.key = key; const q = Math.min(2.4, 4096 / w); cv.width = Math.round(w * q); cv.height = Math.round(h * q); const k = cv.getContext('2d'); k.setTransform(q, 0, 0, q, 0, 0);
+    brassRuler2d(k, 0, 0, w + .001, h, { ...o, a: 1, x0: x0 - x });
+    g.userData.top.map.dispose(); g.userData.top.map = pdCanvasTex(cv); g.userData.top.needsUpdate = true;
+  }
+  g.position.set(at.x, S.top, at.z); g.rotation.y = -at.rot; g.scale.set(w * at.s, T, h * at.s); pdAlpha(g, al);
+  S.top += T;
+}
+
+// ── the dark sheet that peels away ──
+function pdPeelMake() {
+  const SX = 220, SZ = 20, geo = new THREE.PlaneGeometry(1, 1, SX, SZ); geo.rotateX(-Math.PI / 2);
+  const cv = _cv(8, 8), front = new THREE.Mesh(geo, pdLit(pdPaper({ map: pdCanvasTex(cv), side: THREE.FrontSide }))), back = new THREE.Mesh(geo, pdLit(pdPaper({ color: pdHex('#B9AE96'), side: THREE.BackSide })));
+  const g = new THREE.Group(); g.add(front, back); front.castShadow = back.castShadow = true; front.receiveShadow = back.receiveShadow = true; front.frustumCulled = back.frustumCulled = false;
+  g.userData = { cv, front, geo, base: geo.attributes.position.array.slice() }; return g;
+}
+// peel(c, k, o, top): the dark sheet lying over the page rolls itself up along a slanted fold that travels across it
+function peel(c, k, o, top) {
+  if (!pdMine(c)) return peel2d(c, k, o, top);
+  const { from = [1750, -80], to = [-420, 980], ang = 1.95, pad = [300, 220] } = o || {}; k = clamp(k); if (k >= 1) return;
+  const S = PD.cur, g = pdPool('peel', pdPeelMake), U = g.userData, PW = W + pad[0] * 2, PH = H + pad[1] * 2, q = Math.min(1.6, 4096 / PW);
+  const cw = Math.round(PW * q), chh = Math.round(PH * q), cv = U.cv;
+  if (cv.width !== cw || cv.height !== chh) { cv.width = cw; cv.height = chh; U.front.material.map.dispose(); U.front.material.map = pdCanvasTex(cv); }
+  const t = cv.getContext('2d'); t.setTransform(1, 0, 0, 1, 0, 0); t.globalAlpha = 1; t.fillStyle = DESK.night; t.fillRect(0, 0, cw, chh); t.setTransform(q, 0, 0, q, pad[0] * q, pad[1] * q);
+  top(t);
+  U.front.material.map.needsUpdate = true;
+  // the fold: through F, along (dx, dy); N points to the side still lying flat
+  const fx = from[0] + (to[0] - from[0]) * k, fy = from[1] + (to[1] - from[1]) * k, dx = Math.cos(ang), dy = Math.sin(ang), sg = dy < 0 ? 1 : -1, NX = dy * sg, NY = -dx * sg;
+  const pos = U.geo.attributes.position, B = U.base, R0 = 46 + 40 * Math.sin(Math.PI * clamp(k * 1.1));
+  for (let i = 0; i < pos.count; i++) {
+    const px = B[i * 3] * PW + W / 2, py = B[i * 3 + 2] * PH + H / 2, d = -((px - fx) * NX + (py - fy) * NY);
+    let X = px, Y = 0, Z = py;
+    if (d > 0 && k > 0) { const th = d / R0, r = Math.max(10, R0 - th * 1.1), lx = r * Math.sin(th), ly = R0 - r * Math.cos(th); X = px + NX * (d - lx) ; Z = py + NY * (d - lx); Y = ly; }
+    pos.setXYZ(i, X - W / 2, Y, Z - H / 2);
+  }
+  pos.needsUpdate = true; U.geo.computeVertexNormals();
+  const at = pdAt(c, W / 2, H / 2); g.position.set(at.x, S.top + .7, at.z);
+}
+function deskLight(c, o) { if (pdMine(c)) return; deskLight2d(c, o); }
+
+// ── a satin ribbon along a path (the title's) ──
+function pdRibbonGeo(pts, w0, w1, o = {}) {
+  const { rise = 34, cup = 9, twist = null, across = 8 } = o, n = pts.length, pos = [], idx = [], uv = [];
+  for (let i = 0; i < n; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, u = i / (n - 1), nx = -dy / l, ny = dx / l;
+    const w = (w0 + (w1 - w0) * u) / 2, roll = twist === null ? 0 : Math.PI * clamp((u - twist + .17) / .34), up = 3 + rise * Math.sin(Math.PI * clamp(u * 1.15)) + Math.abs(Math.sin(roll)) * w * .9;
+    for (let j = 0; j <= across; j++) {
+      const v = j / across * 2 - 1, cz = (1 - v * v) * cup, ox = v * w * Math.cos(roll) - cz * Math.sin(roll), oy = v * w * Math.sin(roll) + cz * Math.cos(roll);
+      pos.push(pts[i][0] + nx * ox - 800, up + oy, pts[i][1] + ny * ox - 450); uv.push(u, j / across);
+    }
+    if (i < n - 1) for (let j = 0; j < across; j++) { const p = i * (across + 1) + j, q2 = p + across + 1; idx.push(p, q2, p + 1, p + 1, q2, q2 + 1); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  g.userData.per = across * 6; g.userData.n = n; return g;
+}
+/** A ribbon along pts (page px), drawn on as far as k. */
+function ribbon3(c, id, pts, w0, w1, k, o = {}) {
+  const m = pdPool('ribbon-' + id, () => { const r = new THREE.Mesh(pdRibbonGeo(pts, w0, w1, o), pdOwn(pdMat(o.col || '#1C43A4', 'satin'))); r.castShadow = true; r.receiveShadow = true; r.frustumCulled = false; return r; });
+  const at = pdAt(c, 800, 450); m.position.set(at.x, PD.cur.top, at.z);
+  m.geometry.setDrawRange(0, Math.max(0, Math.round((m.geometry.userData.n - 1) * clamp(k))) * m.geometry.userData.per); m.visible = k > .005;
+}
+/** A block of card standing off the page: x, y its middle, w × d its plan, T its height (the teaser's). */
+function block3(c, id, x, y, w, d, T, col, o = {}) {
+  const at = pdAt(c, x, y), m = pdPool('block-' + id, () => { const b = new THREE.Mesh(new ADD.RoundedBoxGeometry(1, 1, 1, 3, .06), pdOwn(pdMat(col, o.kind || 'card'))); b.geometry.translate(0, .5, 0); b.castShadow = true; b.receiveShadow = true; return b; });
+  m.position.set(at.x, PD.cur.top, at.z); m.scale.set(w * at.s, T, d * at.s); pdAlpha(m, clamp(o.a ?? 1) * at.a);
+}
