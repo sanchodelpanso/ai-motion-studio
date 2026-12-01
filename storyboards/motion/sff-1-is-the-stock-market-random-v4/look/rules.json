@@ -1,0 +1,176 @@
+{
+ "about": "The design rules of Statistics for Finance, episode 1 redone (board sff-1-is-the-stock-market-random-v4), from the creator's seven reference sheets of 2026-12-01 (docs/statistics-for-finance/ep1/v4/refs): a paper desk in window light. The look is code: the series look plus scripts/sff/kit2d/90-desk.js (the desk's palette DESK and its helpers) and 85-hand.js; the board's own data is scripts/sff1v4/look.tail.js. Each colour below is also in the palette under the name given (P.desk…), the same value as DESK.<name>. A fix that needs a colour, a shape or a rule that is not here adds it here first.",
+ "colours": [
+  {
+   "role": "paper",
+   "palette": "deskPaper",
+   "means": "the desk's cream stock in the sun; sheets and slips are a step paler (deskSheet), a slip being looked at is tan, the answer's slip pale blue",
+   "also": [
+    "deskSheet"
+   ]
+  },
+  {
+   "role": "ink",
+   "palette": "deskInk",
+   "means": "heavy ink: chart lines, axes, plain capitals, serif headings, the price line, the day ticks"
+  },
+  {
+   "role": "model",
+   "palette": "deskCobalt",
+   "means": "the model: the bell, the average line, sigma and its ticks, the cobalt wash of the bell, everything written or looped in the hand about the model, REAL DOW's line once it is named, the ribbon and the sphere"
+  },
+  {
+   "role": "happened",
+   "palette": "deskStone",
+   "means": "what actually happened: the standing bars, the coin's bars on vellum (paler), the pushes while they are independent"
+  },
+  {
+   "role": "loss",
+   "palette": "deskCrimson",
+   "means": "the tail, the crash, the loss, the blind spot: Monday's fall in ink, the days beyond three sigma, the crimson washes, the herd's arrows, (ASSUMES BELL), the nine drops, −50% and −25%; on obsidian it is lit (deskCrimsonLit) with a glow",
+   "glows": true,
+   "also": [
+    "deskCrimsonLit"
+   ]
+  },
+  {
+   "role": "night",
+   "palette": "deskNight",
+   "means": "obsidian, only for the crash: the opening sheet, the sigma ruler's travel to Monday, the coin against October 1987; ivory type and a white lit ruler on it"
+  },
+  {
+   "role": "brass",
+   "palette": "deskBrass",
+   "means": "the brass rule of daily return, and nothing else"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "sheet",
+   "helper": "sheet(c, x, y, w, h, {rot, col, lift}, draw)",
+   "radius": 3,
+   "means": "a sheet or slip of paper lying on the desk, turned a degree or two, with its soft shadow down-right; whatever is printed on it is drawn inside it"
+  },
+  {
+   "kind": "tag",
+   "helper": "tag(c, text, x, y, {size})",
+   "radius": 0,
+   "means": "a small strip of paper carrying one label (the odds on the washed bell)"
+  },
+  {
+   "kind": "ink line",
+   "helper": "inkLine(c, pts, {col, lw, k})",
+   "means": "a chart's line: heavy, round joins, 4.5–10 px at home scale; drawn on along its length"
+  },
+  {
+   "kind": "lit line",
+   "helper": "glowLine(c, pts, {lw, glow})",
+   "means": "on obsidian only: a line of light with a halo (Monday's fall, the spike)"
+  },
+  {
+   "kind": "standing bars",
+   "helper": "h4Bars(c, {counts})",
+   "means": "the histogram: bars standing on the page, lit on the left, shaded on the right, a soft shadow down-right; 44 quarter-percent bins on the axis h4X()"
+  },
+  {
+   "kind": "marker loop",
+   "helper": "markerLoop(c, x, y, rx, ry, k, {col, lw})",
+   "means": "a loop drawn round a figure with a marker, a little uneven, overshooting its start; cobalt for the model, crimson for the blind spot"
+  },
+  {
+   "kind": "note in the hand",
+   "helper": "hand(c, text, x, y, {size, col, k})",
+   "means": "a few words written on the page in the marker hand, written on from the left, with handArrow() to what it is about"
+  },
+  {
+   "kind": "wash",
+   "helper": "wash(c, path, col, {a, seed})",
+   "means": "a watercolour wash inside a shape: uneven pigment, a darker rim; cobalt for the bell, crimson for the tails, the excess and the storms"
+  },
+  {
+   "kind": "brace",
+   "helper": "brace(c, x0, x1, y, {col, down})",
+   "means": "a curly brace under or over a span with its label"
+  },
+  {
+   "kind": "peel",
+   "helper": "peel(c, k, {}, top)",
+   "means": "the dark sheet rolling off the page from the right, its pale underside curled, a shadow on the page it uncovers; used once"
+  },
+  {
+   "kind": "baked prop",
+   "helper": "prop(c, id, x, y, {sc, lift}) and coin3 / ball3 / sphere3 / lens / brassRuler",
+   "means": "a physical thing modelled in Blender and baked with its shadow: never turned (its light would turn with it), placed by where it touches the page"
+  }
+ ],
+ "type": [
+  {
+   "role": "title",
+   "px": 114,
+   "min": 80,
+   "means": "the episode's question, heavy serif 700, warm near-black, three centred lines"
+  },
+  {
+   "role": "heading",
+   "px": 64,
+   "min": 54,
+   "means": "a scene's heading in serif capitals, tracked (20 FLIPS / DAY, INDEPENDENT PUSHES, 9 DROPS OF −7% OR MORE)"
+  },
+  {
+   "role": "slip heading",
+   "px": 66,
+   "min": 56,
+   "means": "the name on a slip in bold grotesque capitals (COIN FLIPS, REAL DOW)"
+  },
+  {
+   "role": "label",
+   "px": 40,
+   "min": 24,
+   "means": "plain grotesque capitals, little tracking: axis titles, tags, small notes (caps2())"
+  },
+  {
+   "role": "figure",
+   "px": 68,
+   "min": 29,
+   "means": "numbers: table rows bold 68, axis ticks 29–31, the crash figure 112 on obsidian"
+  },
+  {
+   "role": "hand",
+   "px": 84,
+   "min": 62,
+   "means": "the marker hand: μ, σ, ≈ 1.0% a day, (ASSUMES BELL), 3σ 4σ 5σ"
+  }
+ ],
+ "layout": {
+  "rules": [
+   "The subject of a beat is central and the largest thing in the frame, at the scale of its reference frame; nothing cramped at an edge, no empty third.",
+   "The histogram keeps one place for the whole video: 0% at x 800, 150 px a percent, base at y 740; the bell, the tails, the sigma ticks and the ruler are drawn on that axis.",
+   "A label sits beside the thing it names and never crosses a line; a note in the hand goes on the bare desk beside a sheet, never over its print.",
+   "Each take opens on the previous take's end state and camera view; things leave by sliding off the desk or as the camera travels, never by a cut."
+  ]
+ },
+ "rules": [
+  "Match the reference frame of the beat (docs/statistics-for-finance/ep1/v4/refs): composition, scale, line weight, type size, colour, the light's strength. Where the reference's content was invented by the image model (a line, a count, a date, a row name), the real one is drawn in the reference's manner.",
+  "One light, from the upper left: the sun's bands and shade are multiplied over everything on the desk (the `light` node is last in every take); every shadow falls down-right.",
+  "Obsidian only for the crash; the sun's light is off on it.",
+  "Physical things are baked 3D props; photos and print textures are generated pictures at low strength under the drawing; charts, words and numbers are code.",
+  "A colour has one meaning: cobalt the model, stone what happened, crimson the loss. No other accent.",
+  "No on-screen words that repeat the narration at that moment; numbers with their units, labels, names of things, dates and the serif headings stay.",
+  "Something changes at least every three or four seconds: a mark, a camera move, a thing arriving. A held picture is pushed in on slowly.",
+  "A reference's garbled text is never copied: the fact sheet carries the series' seven rows and the fund is the unbranded GLOBAL EQUITY FUND."
+ ],
+ "symbols": [
+  {
+   "type": "decade",
+   "means": "the Dow's ten years, 17 Oct 1977 – 16 Oct 1987, as a line, as day ticks, as the bars"
+  },
+  {
+   "type": "crash",
+   "means": "Monday 19 October 1987, −22.6%"
+  },
+  {
+   "type": "fund",
+   "means": "the fund's fact sheet, where volatility is printed"
+  }
+ ]
+}

@@ -35,3 +35,6 @@ function h4Axis(c, o = {}) {
 }
 // h4BellPts(mu, sig, n): the bell's curve over the bars, in days per quarter-percent bin.
 function h4BellPts(mu = MU, sig = SIG, n = N_DAYS, lo = -5.5, hi = 5.5) { const out = []; for (let p = lo; p <= hi + 1e-6; p += .05) out.push([h4X(p), H4.base - n * Q4.w * npdf((p - mu) / sig) / sig * H4.hd]); return out; }
+
+// The desk's colours under palette names too, for the video's rulebook (look/rules.json names a colour as P.<name>).
+Object.assign(P, { deskPaper: DESK.lit, deskSheet: DESK.sheet, deskInk: DESK.ink, deskCobalt: DESK.cobalt, deskStone: DESK.stone, deskCrimson: DESK.crimson, deskCrimsonLit: DESK.crimsonLit, deskNight: DESK.night, deskBrass: DESK.brass });

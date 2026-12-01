@@ -22,6 +22,8 @@ const API = process.env.API ?? 'http://127.0.0.1:5845', HERE = path.join(ROOT, '
 const TAILS = { 'sff-1-is-the-stock-market-random': ['scripts/sff1/dowdata.js', 'scripts/sff1/style.tail.js'], 'sff-1-is-the-stock-market-random-v4': ['scripts/sff1/dowdata.js', 'scripts/sff1/style.tail.js', 'scripts/sff1v4/look.tail.js'] };
 // A board's own parts and takes (looked up before the shared ones): <dir>/parts/<type>.js + .json, <dir>/takes/<name>.mjs.
 const OWN = { 'sff-1-is-the-stock-market-random-v4': 'scripts/sff1v4' };
+// A board whose look has its own name and notes (the series' look is Sunlit Alabaster).
+const NAMES = { 'sff-1-is-the-stock-market-random-v4': { name: 'Paper Desk', notes: 'Statistics for Finance, episode 1 redone after the creator\'s seven reference sheets (2026-12-01): a paper desk in window light. Warm cream stock, soft diagonal bands of sun and shade over everything, sheets and slips with real shadows, heavy ink, plain capitals and a heavy serif, notes in a marker hand, marker loops, watercolour washes, standing stone bars, obsidian with lit lines only for the crash, and the series\' 3D props baked from Blender. Written by hand: scripts/sff1/style.head.js, scripts/sff/kit2d (90-desk.js is the desk), scripts/sff1v4/look.tail.js. Rules: look/rules.json.' } };
 const own = (board, sub, file) => { const f = OWN[board] && path.join(ROOT, OWN[board], sub, file); return f && existsSync(f) ? f : path.join(HERE, sub, file); };
 const call = async (method, url, body, raw) => {
   for (let k = 0; ; k++) {
@@ -45,7 +47,8 @@ export function lookCode(board) {
 async function look(board) {
   const now = await call('GET', `${M(board)}/look`);
   if (!now.look) console.log('made a motion graph:', JSON.stringify(await call('POST', `${M(board)}/look`, { look: { library: 'look-of-four-months-how-china-s-ai-bubbl', version: 'v1' } })).slice(0, 160));
-  const r = await call('POST', `${M(board)}/look/own`, { code: lookCode(board), name: 'Sunlit Alabaster', notes: 'Statistics for Finance, the series look: sunlit alabaster stock, obsidian when the model breaks, cobalt / warm stone / crimson roles, heavy cards, editorial serif, tabular mono, and the series\' 3D props baked from Blender (docs/statistics-for-finance/toolkit.md). Written by hand in scripts/sff1/style.head.js and scripts/sff/kit2d.' });
+  const own = NAMES[board];
+  const r = await call('POST', `${M(board)}/look/own`, own ? { code: lookCode(board), ...own } : { code: lookCode(board), name: 'Sunlit Alabaster', notes: 'Statistics for Finance, the series look: sunlit alabaster stock, obsidian when the model breaks, cobalt / warm stone / crimson roles, heavy cards, editorial serif, tabular mono, and the series\' 3D props baked from Blender (docs/statistics-for-finance/toolkit.md). Written by hand in scripts/sff1/style.head.js and scripts/sff/kit2d.' });
   console.log(`${board}: look`, JSON.stringify(r).slice(0, 300));
 }
 async function sprites(board, only) {

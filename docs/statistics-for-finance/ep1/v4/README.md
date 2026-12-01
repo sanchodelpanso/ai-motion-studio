@@ -48,6 +48,10 @@ node --import tsx scripts/sff.mjs take sff-1-is-the-stock-market-random-v4 01-im
 node --import tsx scripts/sff.mjs strip sff-1-is-the-stock-market-random-v4 impossible-day@sff 1.6
 ```
 
+## Art direction on the board
+
+The board's own fields describe this look (legend, entities, brief notes, the look's name "Paper Desk"), and its rulebook is `storyboards/motion/sff-1-is-the-stock-market-random-v4/look/rules.json` (colour roles, shapes and their helpers, type by role, layout and rules), which the in-app chat, fixers and reviewers read. The series plan's art-direction section (`series-plan.md`) still describes Sunlit Alabaster and was not changed.
+
 ## Review
 
 Each scene went to one reviewer on reference-beside-render pairs and a strip; first-round scores were 5–7 of 10 a frame. The points that held up at full size were carried out (scale to the reference, line weights, the curl, the ribbon, type sizes, dead stretches). No second round was run.
