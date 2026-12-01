@@ -37,7 +37,7 @@ function draw(c, p, ch, x) {
       g.globalAlpha = i === 0 ? 1 : clamp(k1 * 4); g.textAlign = 'left'; g.font = SANS(52, 700); g.fillStyle = '#16140F'; g.fillText(r[0], -508, y);
       g.globalAlpha = i === 0 ? k1 : clamp(k1 * 2 - 1); g.textAlign = 'center'; g.font = SANS(46, 500); g.fillStyle = DESK.cobalt; g.fillText(r[1], 34, y);
       g.globalAlpha = k2; g.font = SANS(96, 700); g.fillStyle = DESK.crimson; g.fillText(r[2], 402, y + 4);
-      if (i === 0) { const n7 = clamp(ch.n7 || 0) * 7, n20 = clamp(ch.n20 || 0) * 20; g.globalAlpha = 1; for (let q = 0; q < 7 && q < n7; q++) { g.fillStyle = DESK.cobalt; g.beginPath(); g.arc(34 - 84 + q * 28, y + 41, 9.5, 0, Math.PI * 2); g.fill(); } } g.restore(); if (i < 2) { g.fillStyle = 'rgba(40,34,26,' + (.4 * clamp(rows - i * 2 - 2)) + ')'; g.fillRect(-510, y + 60, 1020, 1.5); }
+      if (i === 0) { const n7 = clamp(ch.n7 || 0) * 7, n20 = clamp(ch.n20 || 0) * 20; g.globalAlpha = 1; for (let q = 0; q < 7 && q < n7; q++) { g.fillStyle = DESK.cobalt; g.beginPath(); g.arc(34 - 84 + q * 28, y + 46, 8.5, 0, Math.PI * 2); g.fill(); } } g.restore(); if (i < 2) { g.fillStyle = 'rgba(40,34,26,' + (.4 * clamp(rows - i * 2 - 2)) + ')'; g.fillRect(-510, y + 60, 1020, 1.5); }
     });
     if (fri > 0) { const fy = 150 + 3 * 118 - 8; g.save(); g.font = SANS(54, 500); g.fillStyle = DESK.crimson; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = clamp(fri * 2); g.fillText('FRI 16 OCT 1987', -120, fy); g.restore(); markerLoop(g, -120, fy, 276, 52, clamp(fri * 2 - .6), { col: DESK.crimson, lw: 8, seed: 7, turns: 1.3 }); handArrow(g, 176, fy - 4, 372, fy - 88, clamp(fri * 2 - 1), { col: DESK.crimson, lw: 5.5, bend: .25, head: 20 }); }
   });

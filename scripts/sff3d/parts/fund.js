@@ -42,7 +42,7 @@ function draw(c, p, ch, x) {
   });
   // the marker loop round 15.8%, and the notes on the desk beside the sheet
   const fy = sy - sh / 2 + 300;
-  { const sk = clamp(ch.sketch || 0); if (sk > 0) { const pts = []; for (let i = 0; i <= 60; i++) { const z = -3 + i * .1; pts.push([960 + z * 46, fy - 46 - 62 * Math.exp(-z * z / 2)]); } c.save(); inkLine(c, pts, { col: DESK.cobalt, lw: 6, k: clamp(sk * 1.5) }); handArrow(c, 1096, fy - 66, 1146, fy - 26, clamp(sk * 3 - 2), { col: DESK.cobalt, lw: 5, bend: .2, head: 18 }); c.restore(); } const tl = clamp(ch.tell || 0); if (tl > 0) hand(c, '= ?', 1300, fy + 26, { size: 116, col: DESK.cobalt, k: tl }); }
+  { const sk = clamp(ch.sketch || 0); if (sk > 0) { const pts = []; for (let i = 0; i <= 60; i++) { const z = -3 + i * .1; pts.push([960 + z * 46, fy - 46 - 62 * Math.exp(-z * z / 2)]); } c.save(); inkLine(c, pts, { col: DESK.cobalt, lw: 6, k: clamp(sk * 1.5) }); c.restore(); } const tl = clamp(ch.tell || 0); if (tl > 0) hand(c, '= ?', 1300, fy + 26, { size: 116, col: DESK.cobalt, k: tl }); }
   markerLoop(c, sx + sw / 2 - 66 - 54, fy - 2, 118, 52, lp, { col: DESK.cobalt, lw: 7.5, turns: 1.2 });
   handArrow(c, 1368, fy + 46, 1272, fy + 2, ar, { col: DESK.cobalt, lw: 5, bend: .3, head: 22 });
   if (dv > 0) { c.save(); c.globalAlpha *= dv; c.font = 'italic ' + SERIF(76, 500); c.fillStyle = DESK.cobalt; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('÷ 16', 1392, fy + 34 + 8 * (1 - dv)); c.restore(); }

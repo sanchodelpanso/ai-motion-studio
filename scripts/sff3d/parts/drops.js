@@ -5,7 +5,7 @@ function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), bm = clamp(ch.bm || 0), ln = clamp(ch.line || 0), lv = clamp(ch.level || 0), n = ch.drops || 0, tx = clamp(ch.text || 0), Y0 = 190, U = 36, X = (yr) => 170 + (yr - 1987.8) / (2026.9 - 1987.8) * 1260;
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  c.save(); c.globalAlpha *= .5 * ln; c.strokeStyle = DESK.gridInk; c.lineWidth = 1; c.beginPath(); for (let k = 1; k <= 5; k++) { c.moveTo(150, Y0 + k * 2 * U + .5); c.lineTo(1450, Y0 + k * 2 * U + .5); } c.stroke(); c.restore();
+  c.save(); c.globalAlpha *= .5 * ln * (1 - clamp((ch.bellv || 0) * 2)); c.strokeStyle = DESK.gridInk; c.lineWidth = 1; c.beginPath(); for (let k = 1; k <= 5; k++) { c.moveTo(150, Y0 + k * 2 * U + .5); c.lineTo(1450, Y0 + k * 2 * U + .5); } c.stroke(); c.restore();
   c.save(); c.strokeStyle = '#211E1A'; c.lineWidth = 3; c.beginPath(); c.moveTo(150, Y0); c.lineTo(150 + 1300 * ln, Y0); c.stroke(); c.restore();
   c.save(); c.font = SERIF(50, 500); c.fillStyle = '#211E1A'; c.textBaseline = 'middle'; try { c.letterSpacing = '2px'; } catch (er) {} c.globalAlpha *= clamp(ln * 3); c.textAlign = 'left'; c.fillText('1987', 150, Y0 - 50); c.globalAlpha *= clamp(ln * 3 - 2); c.textAlign = 'right'; c.fillText('TODAY', 1450, Y0 - 50); c.restore();
   // where the bell's seven sigma lies: every fall crosses it
