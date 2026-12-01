@@ -22,7 +22,7 @@ function draw(c, p, ch, x) {
   const edX = (d) => lerp(d.x, h4X(d.r), dk), edY = (d) => H4.base - 9 - d.lv * 16.5 * (1 - dk) - (Q4.cnt[d.b] - h4FarIn[d.b]) * H4.hd * tall * br * (1 - dk);
   if (dots > 0 || dk > 0) for (const d of _ED) {
     const px = edX(d), py = edY(d), th = dots >= 3 ? 5 : dots >= 2 ? 4 : 3, k = clamp(dots);
-    if (k * (1 - clamp(ch.monA || 0)) > .01) ball3(c, px, py, 7.5 * e(k), 'crimson', { a: k * (1 - clamp(ch.monA || 0)), shadow: false });
+    if (k * (1 - clamp(ch.monA || 0)) > .01) ball3(c, px, py, 7.5 * e(k) * (1 - clamp(ch.monA || 0)), 'crimson', { a: k, shadow: false });   // (they shrink away and grow back: a fading ball would go dark under the page's paint)
     const rk = clamp(dots - (th - 2)); if (d.az > th && th > 3 && rk > 0 && dk < 1) { c.save(); c.globalAlpha *= rk * (1 - dk); c.strokeStyle = ink; c.lineWidth = 2.2; c.beginPath(); c.arc(px, py - 7.5, 13, 0, Math.PI * 2); c.stroke(); c.restore(); }
   }
   // the counts, on a slip over the middle, in the order they are said: beyond three sigma · the bell expects · the Dow had
