@@ -2,7 +2,13 @@
  "$name": "pushes",
  "about": "Scene 4's reason, in frame pixels (node at the frame's centre): an axis with 0 at its middle and many small stone arrows gathered along it, pointing left or right, each turning on its own clock. `n` brings the arrows on (0…1); `bell` draws a bell's outline over the axis where their totals pile up; `head` the heading INDEPENDENT PUSHES; `under` underlines INDEPENDENT in cobalt.",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
+ },
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part"},
   "n": {"kind":"progress","default":0,"about":"the pushes arrive"},

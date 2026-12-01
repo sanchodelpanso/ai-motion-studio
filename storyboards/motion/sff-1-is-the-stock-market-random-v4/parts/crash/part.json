@@ -2,7 +2,13 @@
  "$name": "crash",
  "about": "Scene 1's opening, over the whole frame (screen space): an obsidian sheet with a faint trading floor behind a hairline grid, MONDAY, 19 OCT 1987 and −22.6% in crimson, the days before as a lit line down to a ring at Friday's close, and Monday's fall as a lit crimson line (the day's own path). A boxed tag marks where a coin's worst day in ten years would have stopped (−3.2%). `peel` rolls the sheet away from the right; under it the same fall is crimson ink on the paper's printed grid, followed by the days after.",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
+ },
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part"},
   "date": {"kind":"progress","default":0,"about":"the date"},
@@ -21,5 +27,5 @@
   "yrs": {"kind":"number","default":0,"about":"years running by: 1 a thousand, 2 thirteen billion; DAYS LIKE THIS: 0"}
  },
  "code": {"file":"parts/crash/crash.js"},
- "made": {"by":"hand","at":1796146063664}
+ "made": {"by":"hand","at":1796150811008}
 }

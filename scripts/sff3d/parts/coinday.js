@@ -26,7 +26,7 @@ function draw(c, p, ch, x) {
   if (vel <= 0) { c.restore(); return; }
   // the pane slides down over the Dow's bars, and what is marked on it rides with it
   const dy = -960 * (1 - e(vel));
-  c = pane(c, 800, 478 + dy, 1120, 756, { milk: .27 - .15 * clr, thick: 15, lift: 26 * (1 - e(vel)) });
+  c = pane(c, 800, (kxOn() ? 430 : 478) + dy, 1120, kxOn() ? 652 : 756, { milk: .27 - .15 * clr, thick: 15, lift: 26 * (1 - e(vel)) });
   c.save(); c.translate(0, dy);
   // a base line ruled on the glass, over the Dow's own
   marker(c, [[h4X(-3.5), H4.base], [h4X(3.5), H4.base]], { col: '#2A2A2C', lw: 5, k: clamp(vel * 4 - 3), seed: 2 });
@@ -39,7 +39,7 @@ function draw(c, p, ch, x) {
       const col = s > 0 ? HT.h : HT.t, h = cnt[s] * _CD_TILE + (452 - cnt[s] * _CD_TILE) * e(two);
       if (h > 1) _cdBars(c, h4X(s) - 38, 76, [h], { col, a: solo, tiles: two < .3 });
       if (n < _CD1.length && _CD1[n] === s && f > .5 && two <= 0) _cdBox(c, h4X(s) - 38, H4.base - cnt[s] * _CD_TILE, 76, col, (f - .5) / .42, solo);
-      hand(c, s > 0 ? 'heads +1%' : 'tails −1%', h4X(s), H4.base + 92, { size: 46, col, align: 'center', a: solo * clamp(fl * 2) });
+      hand(c, s > 0 ? 'heads +1%' : 'tails −1%', h4X(s), kxOn() ? H4.base - Math.max(40, h + 22) : H4.base + 92, { size: 46, col, align: 'center', a: solo * clamp(fl * 2) });
     }
     // the coin, flipping once a day
     if (two < 1) { const face = (i) => i < 0 ? 0 : _CD1[Math.min(i, _CD1.length - 1)] > 0 ? 0 : .5, u = n < _CD1.length ? clamp(f / .5) : 1, turn = n < _CD1.length && fl > 0 ? lerp(face(n - 1), face(n) + 1, u) : fl > 0 ? face(_CD1.length - 1) : 0; coin3(c, 800, 256, 78, { turn, lift: fl > 0 ? 4 * 110 * u * (1 - u) : 0, a: solo * (1 - two) }); }

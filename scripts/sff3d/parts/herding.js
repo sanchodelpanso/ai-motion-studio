@@ -21,7 +21,7 @@ function draw(c, p, ch, x) {
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
   const BX = 60, BW = 800, BH = 292, NC = 6;
   // each box is a card lying on the desk
-  const box = (y0, k) => { sheet(c, BX + BW / 2, y0 + BH / 2, BW, BH, { col: '#F6EEDB', lift: 8, a: k, r: 2, edge: 'rgba(60,50,36,.6)' }); c.save(); c.globalAlpha *= k; c.strokeStyle = 'rgba(96,80,54,.3)'; c.lineWidth = 1; c.beginPath(); for (let gx = BX + BW / NC; gx < BX + BW - 2; gx += BW / NC) { c.moveTo(Math.round(gx) + .5, y0); c.lineTo(Math.round(gx) + .5, y0 + BH); } c.moveTo(BX, y0 + BH / 2 + .5); c.lineTo(BX + BW, y0 + BH / 2 + .5); c.stroke(); c.restore(); };
+  const box = (y0, k) => { sheet(c, BX + BW / 2, y0 + BH / 2, BW, BH, { col: '#F6EEDB', lift: 8, a: k, r: 2, edge: 'rgba(60,50,36,.6)', kx: { stack: 1 } }); c.save(); c.globalAlpha *= k; c.strokeStyle = 'rgba(96,80,54,.3)'; c.lineWidth = 1; c.beginPath(); for (let gx = BX + BW / NC; gx < BX + BW - 2; gx += BW / NC) { c.moveTo(Math.round(gx) + .5, y0); c.lineTo(Math.round(gx) + .5, y0 + BH); } c.moveTo(BX, y0 + BH / 2 + .5); c.lineTo(BX + BW, y0 + BH / 2 + .5); c.stroke(); c.restore(); };
   const free = (i, row) => { const rate = .16 + .2 * hash(i, 21 + row), s = t * rate + hash(i, 22 + row) * 7, st = Math.floor(s), f = s - st, a0 = hash(i * 7 + row, st - 1) * Math.PI * 2, a1 = hash(i * 7 + row, st) * Math.PI * 2, u = clamp(f / .35); return a0 + (a1 - a0) * u * u * (3 - 2 * u); };
   const CW = BW / NC, cxOf = (i) => BX + CW * (i % NC + .5);
   // above: independent
@@ -43,7 +43,7 @@ function draw(c, p, ch, x) {
   // at the right: the day they are watching
   if (cht > 0) {
     const SX = 920, SW = 628, SY = 64, SH = 698, X0 = SX + 104, X1 = SX + SW - 34, YT = SY + 132, U = 36, X = (i) => X0 + (X1 - X0) * (i + .5) / 26, Y = (v) => YT - v * U, off = 60 * (1 - e(cht));
-    sheet(c, SX + SW / 2, SY + SH / 2 + off, SW, SH, { col: '#F6EEDB', lift: 10, a: cht, r: 2, edge: 'rgba(60,50,36,.6)' }, (g) => {
+    sheet(c, SX + SW / 2, SY + SH / 2 + off, SW, SH, { col: '#F6EEDB', lift: 10, a: cht, r: 2, edge: 'rgba(60,50,36,.6)', kx: { stack: 2, clip: [246, -338, .1, 1.1] } }, (g) => {
       g.translate(-(SX + SW / 2), -(SY + SH / 2));
       caps2(g, 'The market, one day', X0, SY + 46, { size: 30, w: 600, track: .6 });
       g.strokeStyle = 'rgba(96,80,54,.32)'; g.lineWidth = 1.2; g.beginPath(); for (const v of [0, -2.5, -5, -7.5, -10, -12.5]) { g.moveTo(X0, Y(v)); g.lineTo(X1, Y(v)); } for (let h = 0; h <= 26; h += 5.2) { g.moveTo(X0 + (X1 - X0) * h / 26, Y(1)); g.lineTo(X0 + (X1 - X0) * h / 26, Y(-13.2)); } g.stroke();

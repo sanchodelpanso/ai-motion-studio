@@ -6,7 +6,8 @@
 //   node --import tsx scripts/sff3d.mjs look <board>            library/looks3d/paper-desk/look.js from the 2D kit + desk3d.js;
 //                                                               the board's project turned to that look, its own data as the look's turn
 //   node --import tsx scripts/sff3d.mjs part <board> <type…|all> a part from scripts/sff3d/parts/<type>.js + .json
-//   node --import tsx scripts/sff3d.mjs take <board> <name…>     a take from scripts/sff3d/takes/<name>.mjs, written and played
+//   node --import tsx scripts/sff3d.mjs take <board> <name…|all> [--desk|--collage]   a scene's takes from scripts/sff3d/takes/<name>.mjs: the paper desk (@desk) and the collage (@collage)
+//   node --import tsx scripts/sff3d.mjs play <board> <desk|collage>   the whole video plays that take
 //   node --import tsx scripts/sff3d.mjs frames <board> <key> t…  frames → renders/sff3d/<board>/<key>/
 //   node --import tsx scripts/sff3d.mjs strip <board> <key> [step] [t0] [t1]   a contact sheet with the words said
 import { execFileSync } from 'node:child_process';
@@ -80,12 +81,12 @@ async function part(board, type) {
   }
 }
 const allParts = () => readdirSync(path.join(HERE, 'parts')).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
-async function take(board, name) {
-  const m = await import(`${path.join(HERE, 'takes', `${name}.mjs`)}?${Date.now()}`), { key, graph } = m.build();
+async function take(board, name, style = '') {
+  const m = await import(`${path.join(HERE, 'takes', `${name}.mjs`)}?${Date.now()}`), { key, graph } = m.build(style);
   const motion = readGraph(DIR, board);
   if (!motion.sequences?.[key]) await call('POST', `${M(board)}/take`, { key, graph });
   else { motion.sequences[key] = graph; writeGraph(DIR, board, motion); }
-  await call('POST', `${M(board)}/play`, { scene: graph.scene, key });
+  // (a new take leaves what plays as it is: `play` turns the whole video to one or the other)
   const chk = await call('POST', `${M(board)}/check`, { names: [key] }).catch(e => ({ lines: [String(e.message)] }));
   const probs = (chk.lines ?? []).filter(l => !/^ok\b/i.test(l));
   console.log(`${key}: ${graph.instances.length} nodes · ${graph.clips.length} clips · ${graph.length} s${probs.length ? '\n  ' + probs.join('\n  ') : ''}`);
@@ -122,7 +123,8 @@ const [cmd, board, ...args] = process.argv.slice(2);
 if (!board || !existsSync(path.join(ROOT, 'storyboards', `${board}.json`))) console.log('look|part|take|frames|strip <board> …  (no such board: ' + board + ')');
 else if (cmd === 'look') await look(board);
 else if (cmd === 'part') for (const t of (args[0] === 'all' ? allParts() : args)) await part(board, t);
-else if (cmd === 'take') for (const n of args) await take(board, n);
+else if (cmd === 'take') { const styles = args.includes('--collage') ? ['collage'] : args.includes('--desk') ? [''] : ['', 'collage']; const names = args.filter(a => !a.startsWith('--')); for (const n of names[0] === 'all' ? readdirSync(path.join(HERE, 'takes')).filter(f => f.endsWith('.mjs')).map(f => f.slice(0, -4)) : names) for (const st of styles) await take(board, n, st); }
+else if (cmd === 'play') { const motion = await call('GET', M(board)); for (const s of motion.scenes ?? []) if (s.key?.endsWith(`@${args[0]}`)) await call('POST', `${M(board)}/play`, { scene: s.scene ?? s.key.split('@')[0], key: s.key }); console.log(`${board}: every scene plays its @${args[0]} take`); }
 else if (cmd === 'frames') console.log(await frames(board, args[0], args.slice(1).map(Number)));
 else if (cmd === 'strip') await strip(board, args[0], args[1] ? Number(args[1]) : 1.3, args[2] ? Number(args[2]) : undefined, args[3] ? Number(args[3]) : undefined);
 else console.log('look · part · take · frames · strip');

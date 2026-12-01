@@ -3,8 +3,8 @@
 import { take } from '../kit.mjs';
 export const BOARD = 'sff-1-is-the-stock-market-random-v4';
 
-export function build() {
-  const X = take(BOARD, 'why-it-broke'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
+export function build(style = '') {
+  const X = take(BOARD, 'why-it-broke', style), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Travels back right along the ruler to the bars as the page lights again; then straight down.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'Obsidian, back to the desk\'s paper.', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'edges', type: 'edges', about: 'SC 05\'s ruler, spike and waits on obsidian, left behind.', at: { x: 800, y: 450 } });
@@ -62,5 +62,5 @@ export function build() {
   // the window light: where it lies and how wide, following the words
   X.lightFrom(800, 480, 960);
   X.light(taller - .6, 800, 260, 600); X.light(edg - .6, 800, 620, 1080); X.light(broke - 1.2, 460, 240, 720); X.light(people - .7, 800, 450, 1000, 1.2); X.light(watch - .2, 1234, 420, 640, 1.0); X.light(heading - .2, 800, 520, 1040, 1.2); X.light(wild - .5, 800, 450, 1000); X.light(wasnt - .5, 800, 420, 1000); X.light(nine - .4, 800, 600, 1000);
-  return { key: 'why-it-broke@desk', graph: X.done('v4 SC 06 staged by hand after the creator\'s reference sheet 6 (scripts/sff3d/takes/06-why-it-broke.mjs).') };
+  return { key: `why-it-broke@${style || 'desk'}`, graph: X.done('v4 SC 06 staged by hand after the creator\'s reference sheet 6 (scripts/sff3d/takes/06-why-it-broke.mjs).') };
 }

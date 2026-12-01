@@ -2761,6 +2761,140 @@
         "at": 1796114569522,
         "transparent": true
       }
+    },
+    {
+      "id": "cl-torn",
+      "name": "cl torn",
+      "kind": "illustration",
+      "description": "paper for the collage take (Qwen-Image on this Mac)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-torn",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796150336149,
+      "file": {
+        "src": "scenes/assets/sff-1-is-the-stock-market-random-v4/cl-torn-mx51j9a2.png",
+        "mime": "image/png",
+        "width": 1337,
+        "height": 865,
+        "bytes": 1504996,
+        "how": "upload",
+        "at": 1796150336187,
+        "transparent": true
+      }
+    },
+    {
+      "id": "cl-white",
+      "name": "cl white",
+      "kind": "illustration",
+      "description": "paper for the collage take (Qwen-Image on this Mac)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-white",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796150336402,
+      "file": {
+        "src": "scenes/assets/sff-1-is-the-stock-market-random-v4/cl-white-mx51j9gy.png",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1126223,
+        "how": "upload",
+        "at": 1796150336435
+      }
+    },
+    {
+      "id": "cl-wood",
+      "name": "cl wood",
+      "kind": "illustration",
+      "description": "wood for the collage take (Qwen-Image on this Mac)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-wood",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796150368520,
+      "file": {
+        "src": "scenes/assets/sff-1-is-the-stock-market-random-v4/cl-wood-mx51jy8o.png",
+        "mime": "image/png",
+        "width": 1536,
+        "height": 512,
+        "bytes": 1046591,
+        "how": "upload",
+        "at": 1796150368537
+      }
+    },
+    {
+      "id": "cl-kraft",
+      "name": "cl kraft",
+      "kind": "illustration",
+      "description": "kraft paper for the collage take (Qwen-Image on this Mac)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-kraft",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796150519715,
+      "file": {
+        "src": "scenes/assets/sff-1-is-the-stock-market-random-v4/cl-kraft-mx51n6wi.png",
+        "mime": "image/png",
+        "width": 768,
+        "height": 768,
+        "bytes": 1031001,
+        "how": "upload",
+        "at": 1796150519730
+      }
+    },
+    {
+      "id": "cl-black",
+      "name": "cl black",
+      "kind": "illustration",
+      "description": "black paper for the collage take (Qwen-Image on this Mac)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-black",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796150519830,
+      "file": {
+        "src": "scenes/assets/sff-1-is-the-stock-market-random-v4/cl-black-mx51n6zp.png",
+        "mime": "image/png",
+        "width": 768,
+        "height": 768,
+        "bytes": 758588,
+        "how": "upload",
+        "at": 1796150519845
+      }
+    },
+    {
+      "id": "cl-news",
+      "name": "cl news",
+      "kind": "illustration",
+      "description": "a stack of blank newsprint for the collage take (Qwen-Image on this Mac)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-news",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796150679514,
+      "file": {
+        "src": "scenes/assets/sff-1-is-the-stock-market-random-v4/cl-news-mx51qm7g.png",
+        "mime": "image/png",
+        "width": 971,
+        "height": 914,
+        "bytes": 951536,
+        "how": "upload",
+        "at": 1796150679532,
+        "transparent": true
+      }
     }
   ],
   "looks2d": [
@@ -2787,10 +2921,6 @@
         }
       ]
     }
-  ],
-  "assetFolders": [
-    "3D kit",
-    "Pictures"
   ],
   "sequence": {
     "notes": [
@@ -3432,5 +3562,9 @@
       }
     ],
     "lastNote": 49
-  }
+  },
+  "assetFolders": [
+    "3D kit",
+    "Pictures"
+  ]
 }

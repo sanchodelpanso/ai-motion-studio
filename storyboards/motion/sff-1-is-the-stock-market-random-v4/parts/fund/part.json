@@ -2,7 +2,13 @@
  "$name": "fund",
  "about": "The fund's fact sheet lying on the desk, in frame pixels (place the node at the frame's centre, 800, 450): a tall sheet FACT SHEET · GLOBAL EQUITY FUND with seven rows (volatility 15.8% first), the turned slip AN ORDINARY DAY ±1% · 100 DAYS OF STOCK tucked under its left edge, and on the desk at its right the notes in the hand. `loop` draws the cobalt marker loop round 15.8%; `arrow` the arrow to it; `note` writes ≈ 1.0% a day; `bell` writes (ASSUMES BELL) in crimson.",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
+ },
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part"},
   "slip": {"kind":"progress","default":1,"about":"the slip of ordinary days"},
@@ -28,5 +34,5 @@
   "dd": {"kind":"progress","default":0,"about":"the fall it lived through, drawn beside the figure"}
  },
  "code": {"file":"parts/fund/fund.js"},
- "made": {"by":"hand","at":1796146667964}
+ "made": {"by":"hand","at":1796150351384}
 }

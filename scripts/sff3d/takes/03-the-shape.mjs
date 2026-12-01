@@ -3,8 +3,8 @@
 import { take } from '../kit.mjs';
 export const BOARD = 'sff-1-is-the-stock-market-random-v4';
 
-export function build() {
-  const X = take(BOARD, 'the-shape'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
+export function build(style = '') {
+  const X = take(BOARD, 'the-shape', style), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight down on the desk; pushes in on the middle of the bars for the average.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s bare paper.', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'ruler', type: 'ruler', about: 'SC 02\'s coin and brass ruler, leaving.', at: { x: 800, y: 450 } });
@@ -61,5 +61,5 @@ export function build() {
   X.lightFrom(978, 450, 1080);
   X.light(.2, 800, 450, 960); X.light(fix - .4, 494, 660, 720); X.light(prob - .3, 1320, 380, 720); X.light(sat - 1.2, 800, 490, 960);
   X.light(turn - .4, 800, 430, 1000); X.light(stack0, 800, 500, 960); X.light(crowd - .4, 800, 470, 540, 1.1); X.light(out - .2, 800, 560, 1080); X.light(center - .4, 806, 420, 500, 1.2); X.light(sounds - .2, 800, 470, 940);
-  return { key: 'the-shape@desk', graph: X.done('v4 SC 03 staged by hand after the creator\'s reference sheet 3 (scripts/sff3d/takes/03-the-shape.mjs).') };
+  return { key: `the-shape@${style || 'desk'}`, graph: X.done('v4 SC 03 staged by hand after the creator\'s reference sheet 3 (scripts/sff3d/takes/03-the-shape.mjs).') };
 }

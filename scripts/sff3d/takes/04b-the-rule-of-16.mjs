@@ -5,8 +5,8 @@ import { take } from '../kit.mjs';
 export const BOARD = 'sff-1-is-the-stock-market-random-v4';
 export const END16 = [['in', 1], ['a', 2], ['loop', 1], ['q', 1], ['out1', 1], ['ax', 1], ['one', 1], ['same', 1], ['cancel', 1], ['fan', 16], ['b4', 1], ['b16', 1], ['curve', 1], ['tree', 1], ['rev', 1], ['row', 1], ['hl', 1], ['noise', 1], ['ul', 1], ['bellb', 1], ['chartOut', 1], ['s4', 1], ['s16', 1], ['x252', 1], ['xs', 1], ['sq', 1], ['side', 2], ['root', 2], ['rule', 1], ['ex', 1], ['cols', 3], ['div', 3], ['res', 3], ['eight', 1], ['colsOut', 1], ['news', 1], ['pill', 1], ['newsOut', 1], ['back', 1], ['pulse', 1], ['coin', 1], ['toss', 1]];
 
-export function build() {
-  const X = take(BOARD, 'the-rule-of-16'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
+export function build(style = '') {
+  const X = take(BOARD, 'the-rule-of-16', style), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight down on the desk; a small push in on the squares and on the news.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s bare paper.', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'bell', type: 'bell', about: 'SC 04\'s washed bell and its odds, leaving.', at: { x: 800, y: 450 } });
@@ -76,5 +76,5 @@ export function build() {
   X.light(.3, 520, 450, 800); X.light(pct - .4, 640, 360, 560, 1.0); X.light(soHow - .2, 900, 440, 1000); X.light(sayT - .3, 500, 450, 760); X.light(six1 - .4, 820, 450, 1080); X.light(stack - .2, 330, 600, 640); X.light(year - .3, 700, 480, 940, 1.0); X.light(isnt - .4, 1150, 480, 760); X.light(rule - .4, 800, 300, 960); X.light(fund - .4, 860, 720, 820);
   X.light(bond - .5, 300, 450, 620, 1.0); X.light(glob - .5, 800, 450, 620, 1.0); X.light(tech - .5, 1300, 450, 620, 1.0); X.light(four + .6, 900, 620, 1080); X.light(inst - .2, 800, 470, 940);
   X.light(p12 - .4, 1060, 470, 700); X.light(mk - .3, 800, 720, 800); X.light(katch, 800, 470, 980);
-  return { key: 'the-rule-of-16@desk', graph: X.done('SC 05, the Rule of 16, staged by hand (scripts/sff3d/takes/04b-the-rule-of-16.mjs).') };
+  return { key: `the-rule-of-16@${style || 'desk'}`, graph: X.done('SC 05, the Rule of 16, staged by hand (scripts/sff3d/takes/04b-the-rule-of-16.mjs).') };
 }

@@ -3,8 +3,8 @@
 import { take } from '../kit.mjs';
 export const BOARD = 'sff-1-is-the-stock-market-random-v4';
 
-export function build() {
-  const X = take(BOARD, 'the-coin'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
+export function build(style = '') {
+  const X = take(BOARD, 'the-coin', style), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight down on the desk; a small push in on the answer.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s bare paper.', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'title', type: 'title', about: 'SC 01\'s title, leaving.', at: { x: 800, y: 450 } });
@@ -58,5 +58,5 @@ export function build() {
   X.light(.2, 800, 480, 1000); X.light(sq - .2, 452, 480, 720, .9); X.light(tell - .2, 1176, 480, 720, .9); X.light(real - .6, 800, 480, 1000, 1.0); X.light(right - .2, 1176, 470, 780, 1.1);
   X.light(took - 1.0, 800, 450, 960); X.light(spotted - .4, 1000, 540, 620, 1.1); X.light(buy - .9, 800, 450, 960, 1.0);
   X.light(iff - .4, 372, 450, 640); X.light(just + 1.6, 978, 450, 1080, 1.4);
-  return { key: 'the-coin@desk', graph: X.done('v4 SC 02 staged by hand after the creator\'s reference sheet 2 (scripts/sff3d/takes/02-the-coin.mjs).') };
+  return { key: `the-coin@${style || 'desk'}`, graph: X.done('v4 SC 02 staged by hand after the creator\'s reference sheet 2 (scripts/sff3d/takes/02-the-coin.mjs).') };
 }

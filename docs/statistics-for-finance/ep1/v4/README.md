@@ -137,3 +137,12 @@ The creator: "rule of 16 still not clear explanation, also check for more than 3
 ## Comments 46–49 (2026-12-01)
 
 Scene 6: our three days lie on the 7,000-year strip (they ran off it); the row under the counts reads "the third · FRI 16 OCT 1987" with one arrow to that day's ball; Monday is drawn as the narration tells it (`mon`, `monA`, `monF`: the day's price from `crashAt`, still a half-hour sketch, not tick data), and the sigma ruler comes on "On our sigma ruler" with a light that stops at 5σ and runs to 24.6σ (`run`). Scene 7: μ and σ ticked, no third mark. A fading ball no longer cuts what is painted after it (depthWrite off while it fades).
+
+## The second take, `@collage` (2026-12-01)
+
+The creator's eight frames (`refs-collage/`): "apply those visual improvements … as a different take so I could choose between 2". Every scene has both takes, built by the same script on the same words: `<scene>@desk` (the paper desk) and `<scene>@collage` (torn paper, stacks with paper clips, pinned and ruled index cards, kraft strips for bars, a rule of wood under the histogram, a newspaper, a whiter desk, heavy serif headings). Nothing in the narration or timing differs.
+
+- Textures are the board's pictures `cl-torn`, `cl-news` (on bright green, lifted by `scripts/sff3d/collage/key.py`), `cl-wood`, `cl-kraft`, `cl-black`, and `cl-white` (the torn sheet's own middle): Qwen-Image 2.1 Turbo on this Mac (`renders/sff-collage/gen/run.sh`). Every word, number and line is drawn by code over them.
+- `PD.style` is the style of the stage being drawn (a node's `style` param); a part asks for the stuff with `sheet(…, {kx: {torn: 'lb', dark, stack, clip, pin, rules, newsprint}})`, which the first style ignores; `kxOn()` for a drawing of its own (the crash, the rule's cards, the three stacks, the newspaper and index card, episode 2's card). Helpers at the end of desk3d.js: kxSheet, kxCut (a flat thing of any outline with its own shadow), kxTorn, kxClip, kxPin, kxNews, kxPrint, kxFoot (the wood axis), kxHead.
+- `node --import tsx scripts/sff3d.mjs take <board> all` builds both; `… play <board> collage` (or `desk`) turns the whole video; per scene, the Take menu under the player. Plays now: collage.
+- Kept from the first take: the dark split (the creator's own frame, comment 43), the glass, the lenses, the coin, blue ups and red downs. Not copied from the frames: their invented data (the bell marked "the crash", U-shaped tails, 24.6σ shown at the opening, which the video reveals later).

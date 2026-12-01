@@ -28,9 +28,9 @@ function draw(c, p, ch, x) {
   const pg = gr * (1 - m1);
   if (pg > 0) {
     // two clippings of the day's stock tables, and over them the page the line is printed on (each lays its own shadow)
-    sheet(c, 262, 168, 640, 420, { rot: -.028, col: '#DBD3BF', lift: 5, a: pg, edge: 'rgba(120,108,86,.5)' }, (g) => stockTable(g, -320, -210, 640, 420, 3));
-    sheet(c, 1352, 742, 620, 400, { rot: .022, col: '#DBD3BF', lift: 5, a: pg, edge: 'rgba(120,108,86,.5)' }, (g) => stockTable(g, -310, -200, 620, 400, 8));
-    sheet(c, 776, 442, 1452, 804, { col: '#F6EDD8', lift: 10, a: pg, r: 2 }, (g) => { g.translate(-776, -442); g.globalAlpha *= .5; g.strokeStyle = '#5E513B'; g.lineWidth = 1.5; g.beginPath(); for (let gx = 200; gx <= 1441; gx += 103.33) { g.moveTo(Math.round(gx) + .5, 130); g.lineTo(Math.round(gx) + .5, 736); } for (let gy = 130; gy <= 737; gy += 101) { g.moveTo(200, Math.round(gy) + .5); g.lineTo(1440, Math.round(gy) + .5); } g.stroke(); });
+    sheet(c, 262, 168, 640, 420, { rot: -.028, col: '#DBD3BF', lift: 5, a: pg, edge: 'rgba(120,108,86,.5)', kx: { torn: 'lrtb', newsprint: 1 } }, (g) => stockTable(g, -320, -210, 640, 420, 3, kxOn() ? { pad: 44 } : {}));
+    sheet(c, 1352, 742, 620, 400, { rot: .022, col: '#DBD3BF', lift: 5, a: pg, edge: 'rgba(120,108,86,.5)', kx: { torn: 'lrtb', newsprint: 1 } }, (g) => stockTable(g, -310, -200, 620, 400, 8, kxOn() ? { pad: 44 } : {}));
+    sheet(c, 776, 442, 1452, 804, { col: '#F6EDD8', lift: 10, a: pg, r: 2, kx: { stack: 2, clip: [610, -392, .1, 1.2] } }, (g) => { g.translate(-776, -442); g.globalAlpha *= .5; g.strokeStyle = '#5E513B'; g.lineWidth = 1.5; g.beginPath(); for (let gx = 200; gx <= 1441; gx += 103.33) { g.moveTo(Math.round(gx) + .5, 130); g.lineTo(Math.round(gx) + .5, 736); } for (let gy = 130; gy <= 737; gy += 101) { g.moveTo(200, Math.round(gy) + .5); g.lineTo(1440, Math.round(gy) + .5); } g.stroke(); });
   }
   // the line, while it is a line
   if (m1 < .7) { c.save(); c.globalAlpha *= 1 - m1 / .7; inkLine(c, _dcPts(), { col: '#2B2824', lw: 5.5 + 3 * la, k: ln }); c.restore(); }
@@ -69,13 +69,13 @@ function draw(c, p, ch, x) {
     // the middle is picked out by letting the bars outside ±1% sink into the paper; the bar that holds the average turns cobalt
     if (m2 > 0) { const cnt = new Array(Q4.n).fill(0); for (let j = 0; j < N_DAYS; j++) if (m2 >= 1 || clamp((m2 - j / N_DAYS * .7) / .3) >= 1) cnt[Q4.of[j]]++; h4Bars(c, { counts: cnt, keep: [18, 25], dim: mid0, hot: avg > 0 ? 22 : undefined, hotK: avg }); c = pdAbove(c); put(fly, '#7C6F58', .92); }
   }
-  h4Axis(c, { a: ax, title: 0 });
+  h4Axis(c, { a: ax, title: 0 }); if (kxOn() && ax > 0) c = pdAbove(c);
   // the middle, then the edges, pointed out as they are named
   const mid = clamp(ch.mid || 0), tls = clamp(ch.tails || 0);
-  if (mid > 0) brace(c, h4X(-1), h4X(1), H4.base + 58, { col: '#2B2824', lw: 3, h: 13, a: mid, k: mid });
+  if (mid > 0) brace(c, h4X(-1), h4X(1), H4.base + (kxOn() ? 16 : 58), { col: '#2B2824', lw: 3, h: 13, a: mid, k: mid });
   if (tls > 0) { handArrow(c, h4X(-1.9), H4.base - 64, h4X(-4.4), H4.base - 30, tls, { col: '#2B2824', lw: 3, bend: -.1, head: 16 }); handArrow(c, h4X(1.9), H4.base - 64, h4X(4.4), H4.base - 30, tls, { col: '#2B2824', lw: 3, bend: .1, head: 16 }); }
   // % DAILY RETURN: under the strip of ticks, then under the bars
-  if (tl > 0) caps2(c, '% daily return', 800, m2 < .3 ? 760 : H4.base + 112, { size: 38, w: 500, align: 'center', a: tl * (m2 < .3 ? 1 - clamp(m2 * 8) : clamp((m2 - .5) * 4)), track: .6 });
+  if (tl > 0 && !(kxOn() && m2 >= .3)) caps2(c, '% daily return', 800, m2 < .3 ? 760 : H4.base + 112, { size: 38, w: 500, align: 'center', a: tl * (m2 < .3 ? 1 - clamp(m2 * 8) : clamp((m2 - .5) * 4)), track: .6 });
   // one bin, measured; the outline the bars make; how many days stand round zero; what 0.04% a day makes in ten years
   { const bn = clamp(ch.bin || 0); if (bn > 0) { const bx = H4.x0 + 27 * H4.bw, yy = H4.base - Q4.cnt[27] * H4.hd - 36; c.save(); c.globalAlpha *= clamp(bn * 3); c.strokeStyle = '#2B2824'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(bx, yy - 12); c.lineTo(bx, yy + 12); c.moveTo(bx + H4.bw, yy - 12); c.lineTo(bx + H4.bw, yy + 12); c.moveTo(bx, yy); c.lineTo(bx + H4.bw, yy); c.stroke(); c.restore(); caps2(c, '0.25%', bx + H4.bw + 22, yy, { size: 42, w: 600, a: clamp(bn * 2 - .6) }); } }
   { const tr = clamp(ch.trace || 0), to = 1 - clamp(ch.traceOut || 0); if (tr > 0 && to > 0) { const pts = []; for (let b = 8; b < 37; b++) { const y = H4.base - Q4.cnt[b] * H4.hd - 5; pts.push([H4.x0 + b * H4.bw, y], [H4.x0 + (b + 1) * H4.bw, y]); } inkLine(c, pts, { col: '#2B2824', lw: 7, k: tr, a: to }); } }

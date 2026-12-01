@@ -6,7 +6,7 @@ function draw(c, p, ch, x) {
   const ln = clamp(ch.line || 0), tr = clamp(ch.trend || 0), lp = clamp(ch.loop || 0), wd = clamp(ch.word || 0), buy = clamp(ch.buy || 0), cn = clamp(ch.coin || 0);
   const walk = _VD.walk, X = (d) => -640 + d * 15.6, Y = (v) => 60 - (v - 50) * 46, lvl = _VD.lvl;
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  sheet(c, 700, 470, 320, 1300, { rot: -.2, col: '#E6DBC2', lift: 6 });
+  sheet(c, 700, 470, 320, 1300, { rot: -.2, col: '#E6DBC2', lift: 6, kx: { torn: 'lr' } });
   sheet(c, 880, 455, 1900, 1100, { rot: -.085, col: '#F3EBD8', lift: 14 }, (g) => {
     g.save(); g.strokeStyle = 'rgba(110,96,70,.2)'; g.lineWidth = 1; g.beginPath(); for (let gx = -950; gx <= 950; gx += 30) { g.moveTo(gx + .5, -550); g.lineTo(gx + .5, 550); } for (let gy = -550; gy <= 550; gy += 30) { g.moveTo(-950, gy + .5); g.lineTo(950, gy + .5); } g.stroke();
     g.strokeStyle = 'rgba(40,34,26,.85)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-760, -560); g.lineTo(-760, 560); g.stroke(); g.restore();

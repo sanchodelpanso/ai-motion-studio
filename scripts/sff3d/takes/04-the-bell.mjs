@@ -3,8 +3,8 @@
 import { take } from '../kit.mjs';
 export const BOARD = 'sff-1-is-the-stock-market-random-v4';
 
-export function build() {
-  const X = take(BOARD, 'the-bell'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
+export function build(style = '') {
+  const X = take(BOARD, 'the-bell', style), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight down on the desk; drifts towards the right tail at the end.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s bare paper.', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'decade', type: 'decade', about: 'The Dow\'s bars from SC 03, on their axis.', means: 'the market\'s ten years', at: { x: 800, y: 450 } });
@@ -68,5 +68,5 @@ export function build() {
   X.light(when - .6, 800, 480, 960); X.light(cond + 1.6, 800, 300, 900);
   X.light(acc - .3, 800, 460, 960); X.light(center - .4, 820, 300, 600); X.light(wide - .4, 800, 520, 720, 1.0); X.light(far - .5, 1300, 420, 720); X.light(s092 - .8, 960, 460, 900);
   X.light(once - .5, 800, 500, 920); X.light(one - .4, 806, 540, 560); X.light(b2 - .3, 960, 500, 860); X.light(beyond - .2, 800, 560, 1080);
-  return { key: 'the-bell@desk', graph: X.done('v4 SC 04 staged by hand after the creator\'s reference sheet 4 (scripts/sff3d/takes/04-the-bell.mjs).') };
+  return { key: `the-bell@${style || 'desk'}`, graph: X.done('v4 SC 04 staged by hand after the creator\'s reference sheet 4 (scripts/sff3d/takes/04-the-bell.mjs).') };
 }

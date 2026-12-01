@@ -3,8 +3,8 @@
 import { take } from '../kit.mjs';
 export const BOARD = 'sff-1-is-the-stock-market-random-v4';
 
-export function build() {
-  const X = take(BOARD, 'the-blind-spot'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
+export function build(style = '') {
+  const X = take(BOARD, 'the-blind-spot', style), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight down on the desk.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s bare paper.', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'drops', type: 'drops', about: 'SC 06\'s nine drops, leaving.', at: { x: 800, y: 450 } });
@@ -53,5 +53,5 @@ export function build() {
   X.lightFrom(800, 600, 1000);
   X.light(.3, 700, 440, 980); X.light(vol - .4, 980, 385, 560); X.light(rough - .5, 1260, 430, 640, 1.0); X.light(its - .2, 420, 450, 780); X.light(cannot - .3, 1112, 450, 780);
   X.light(never - .7, 720, 480, 1000); X.light(worst2 - .5, 1120, 740, 600); X.light(calm - .6, 290, 700, 620); X.light(heres - .4, 800, 480, 960); X.light(f50 - .4, 520, 450, 620, 1.0); X.light(l50 - .5, 1080, 520, 620, 1.0); X.light(doesnt - .3, 900, 560, 760, 1.0); X.light(hidden - .4, 880, 480, 940);
-  return { key: 'the-blind-spot@desk', graph: X.done('v4 SC 07 staged by hand after the creator\'s reference sheet 7 (scripts/sff3d/takes/07-the-blind-spot.mjs).') };
+  return { key: `the-blind-spot@${style || 'desk'}`, graph: X.done('v4 SC 07 staged by hand after the creator\'s reference sheet 7 (scripts/sff3d/takes/07-the-blind-spot.mjs).') };
 }

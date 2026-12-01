@@ -2392,6 +2392,7 @@ function lens2d(c, x, y, r, inside, o = {}) {
 const PD = {
   SUN: new THREE.Vector3(.512, .616, -.599),         // towards the sun, at the upper right: shadows fall down-left (all the creator's frames agree), 38° up
   AMB: [.5, .47, .43],                               // the share of full light that reaches a shadow
+  style: '', worldStyle: null,                        // '' the paper desk, 'collage' the second take's look (torn paper, wood, kraft, newsprint: scripts/sff3d/README)
   PPU: 2, order: 0, tick: null, cur: null, lenses: [], U: null, rt: null, scene: null, sun: null, lightKey: '', dark: 0,
   TONE: { cobalt: '#21529F', teal: '#6FA69C', stone: '#ACA69B', crimson: '#B0202E', ivory: '#E4DED0', brass: '#B79A54', jet: '#141416' },
 };
@@ -2452,6 +2453,7 @@ function setup(scene, renderer) {
   const pm = new THREE.PMREMGenerator(renderer); PD.env = pm.fromScene(new ADD.RoomEnvironment(), .04).texture; PD.env.userData.shared = true; scene.environment = null; __pdMats.clear();
   PD.goboCv = _cv(400, 225); PD.goboRaw = _cv(400, 225);
   const gt = new THREE.CanvasTexture(PD.goboCv); gt.colorSpace = THREE.SRGBColorSpace; gt.flipY = false; gt.generateMipmaps = false; gt.minFilter = gt.magFilter = THREE.LinearFilter; gt.userData.shared = true;
+  PD.kraft = { value: new THREE.DataTexture(new Uint8Array([168, 139, 102, 255]), 1, 1) }; PD.kraft.value.needsUpdate = true; PD.kraft.id = null;
   PD.U = { pdGobo: { value: gt }, pdRect: { value: new THREE.Vector4(-1600, -900, 1 / 3200, 1 / 1800) }, pdSunK: { value: new THREE.Vector2(PD.SUN.x / PD.SUN.y, PD.SUN.z / PD.SUN.y) } };
   { const g = PD.goboCv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 400, 225); }
   const A = PD.AMB;
@@ -2465,6 +2467,7 @@ function setup(scene, renderer) {
   const geo = new THREE.PlaneGeometry(19200, 10800); geo.rotateX(-Math.PI / 2); geo.userData.shared = true;
   const desk = PD.deskMesh = new THREE.Mesh(geo, pdLit(pdPaper({ map: pt })));
   desk.receiveShadow = true; desk.name = 'desk'; desk.userData.flat = true; scene.add(desk);
+  PD.worldStyle = ''; PD.deskTex = { '': pt };
   // a world let go gives its graphics memory back at once (a shadow map, the room's reflections, the lenses' picture and
   // every print are large: a render page that drew a few takes in a row could not make another context, 2026-12-01)
   const letGo = renderer.dispose.bind(renderer);
@@ -2546,15 +2549,15 @@ function pdPool(kind, make) {
 }
 const pdMine = (c) => !!PD.cur && PD.cur.layers.some(L => L.c === c);
 function pdPlay(g, p, ch, x) {
-  const S = g.userData.pd;
+  const S = g.userData.pd; pdWorld((p && p.style) || '');
   if (PD.tick !== x) { PD.tick = x; PD.order = 0; PD.lenses = PD.lenses.filter(l => l.parent); }
   const key = JSON.stringify(ch) + (S.live ? '|' + (x.t || 0).toFixed(3) : '') + '|' + Object.keys(globalThis.__ASSETS || {}).length;
   if (key !== S.key) {
     S.key = key; S.seq = []; S.used = {}; S.top = S.y0; S.li = -1; S.over = false; for (const L of S.layers) L.used = false;
     // (a stage whose ink runs far along the desk at times: its page area follows the channels, less sharp when it is long)
     if (S.rectOf) { S.rect = S.rectOf(ch); S.ppu = Math.min(S.ppu0, 8000 / S.rect[2]); }
-    PD.cur = S;
-    try { S.draw(pdLayer(S, S.top), p, ch, x); } finally { PD.cur = null; }
+    PD.cur = S; PD.style = (p && p.style) || '';
+    try { S.draw(pdLayer(S, S.top), p, ch, x); } finally { PD.cur = null; PD.style = ''; }
     for (const L of S.layers) { L.mesh.visible = !!L.used; if (L.used) L.mesh.material.map.needsUpdate = true; }
     for (const kind of Object.keys(S.pool)) S.pool[kind].forEach((o, i) => { o.visible = i < (S.used[kind] || 0); });
   }
@@ -2593,6 +2596,7 @@ function pdShadowSet(m, x, z, w, h, rot, o = {}) {
 // sheet(c, x, y, w, h, o, draw): a real sheet on the desk (its print is its own picture, its shadow soft down-right)
 function sheet(c, x, y, w, h, o = {}, draw) {
   if (!pdMine(c)) return sheet2d(c, x, y, w, h, o, draw);
+  if (PD.style === 'collage') { if (o.kx !== null && kxSheet(c, x, y, w, h, o, draw)) return; }
   const { rot = 0, col = DESK.sheet, lift = 10, r = 3, a = 1, edge = DESK.sheetEdge, clip = true, up = 0 } = o; if (a <= 0) return;
   const S = PD.cur, at = pdAt(c, x, y), W_ = w * at.s, H_ = h * at.s, al = clamp(a) * at.a, turn = at.rot + rot;
   // what was inked under it is covered
@@ -2615,19 +2619,22 @@ function sheet(c, x, y, w, h, o = {}, draw) {
 // left, so it throws a narrow shade on it; their tones alternate; a soft shadow to the left on the paper.
 function pdBarsMesh() {
   const n = 64, geo = new THREE.BufferGeometry();
-  for (const [name, k] of [['position', 3], ['normal', 3], ['color', 3], ['aShade', 4]]) geo.setAttribute(name, new THREE.BufferAttribute(new Float32Array(n * 54 * k), k));
+  for (const [name, k] of [['position', 3], ['normal', 3], ['color', 3], ['aShade', 4], ['aU', 1]]) geo.setAttribute(name, new THREE.BufferAttribute(new Float32Array(n * 54 * k), k));
   const mat = pdLit(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, metalness: 0 })), base = mat.onBeforeCompile;
   // aShade: the distance to the bar's right edge, the top of the higher bar there, how wide its shade, how dark
   mat.onBeforeCompile = (sh) => {
     base(sh);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aShade; varying vec4 vShade; varying vec2 vLoc;').replace('#include <project_vertex>', 'vShade = aShade; vLoc = position.xz;\n#include <project_vertex>');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vShade; varying vec2 vLoc;')
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aShade; attribute float aU; varying vec4 vShade; varying vec2 vLoc; varying float vU;').replace('#include <project_vertex>', 'vShade = aShade; vLoc = position.xz; vU = aU;\n#include <project_vertex>');
+    sh.uniforms.pdKraft = PD.kraft; sh.uniforms.pdKraftK = mat.userData.kraftK;
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vShade; varying vec2 vLoc; varying float vU; uniform sampler2D pdKraft; uniform float pdKraftK;')
       .replace('#include <opaque_fragment>', `{ float q = clamp(1. - vShade.x / max(vShade.z, .5), 0., 1.); float core = smoothstep(0., .75, q);
         float under = smoothstep(vShade.y - 1., vShade.y + vShade.z * 1.6, vLoc.y); outgoingLight *= 1. - vShade.w * core * under;
         // the card's tooth
-        float g = fract(sin(dot(floor(vLoc * 1.1), vec2(12.9898, 78.233))) * 43758.5453) - .5; outgoingLight *= 1. + g * .018; }\n#include <opaque_fragment>`);
+        float g = fract(sin(dot(floor(vLoc * 1.1), vec2(12.9898, 78.233))) * 43758.5453) - .5; outgoingLight *= 1. + g * .018;
+        // the second style: kraft strips, a little curled (lighter along the middle, darker at the sides)
+        if (pdKraftK > 0.) { vec3 tx = texture2D(pdKraft, vLoc / 620.).rgb; outgoingLight *= mix(vec3(1.), tx / vec3(.53, .34, .134), .75 * pdKraftK); float cu = vU * 2. - 1.; outgoingLight *= 1. + pdKraftK * (.07 - .2 * cu * cu + .05 * cu); } }\n#include <opaque_fragment>`);
   };
-  mat.customProgramCacheKey = () => 'pd-bars';
+  mat.userData.kraftK = { value: 0 }; mat.customProgramCacheKey = () => 'pd-bars2';
   const m = new THREE.Mesh(geo, mat); m.castShadow = false; m.receiveShadow = true; m.frustumCulled = false; return m;
 }
 const __pdC = new THREE.Color();
@@ -2640,14 +2647,14 @@ function pdBarsSet(m, bars, T) {
     let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
     for (const q of [a, b, c]) {
       P[v * 3] = q[0]; P[v * 3 + 1] = q[1]; P[v * 3 + 2] = q[2]; N[v * 3] = nx; N[v * 3 + 1] = ny; N[v * 3 + 2] = nz; C[v * 3] = col.r; C[v * 3 + 1] = col.g; C[v * 3 + 2] = col.b;
-      H[v * 4] = cur.x1 - q[0]; H[v * 4 + 1] = cur.rz; H[v * 4 + 2] = cur.sw; H[v * 4 + 3] = cur.sk; v++;
+      H[v * 4] = cur.x1 - q[0]; H[v * 4 + 1] = cur.rz; H[v * 4 + 2] = cur.sw; H[v * 4 + 3] = cur.sk; A.aU.array[v] = (q[0] - cur.x0) / Math.max(.01, cur.x1 - cur.x0); v++;
     }
   };
   const quad = (a, b, c, d, col) => { tri(a, b, c, col); tri(a, c, d, col); };
   for (const B of bars.slice(0, 64)) {
     const x0 = Math.min(B.x0, B.x1), x1 = Math.max(B.x0, B.x1), z1 = Math.max(B.z0, B.z1), z0 = Math.min(B.z0, B.z1), w = x1 - x0; if (z1 - z0 < .4 || w < .4) continue;
     const t = T * (B.t ?? 1), R = B.right, dz = R ? z0 - R.z0 : 0;
-    cur = { x1, rz: R ? R.z0 : 1e6, sw: Math.min(w * .3, 4.2 + 2.6 * clamp(dz / 160)) * (B.t ?? 1), sk: R ? .56 * (R.t ?? 1) * (B.t ?? 1) : 0 };
+    cur = { x0, x1, rz: R ? R.z0 : 1e6, sw: Math.min(w * .3, 4.2 + 2.6 * clamp(dz / 160)) * (B.t ?? 1), sk: R ? .56 * (R.t ?? 1) * (B.t ?? 1) : 0 };
     // it lies like a louvre: its left edge a little over its neighbour's right one
     const tip = Math.min(3.2, w * .09, t * .4), ch = Math.min(1.5, w * .08, (z1 - z0) * .4), drop = Math.min(ch, t * .4), hl = t + tip - drop, hr = t - drop, col = __pdC.set(B.col).clone(), lit = col.clone().multiplyScalar(1.1);
     const a = [x0, 0, z0], b = [x1, 0, z0], c = [x1, 0, z1], d = [x0, 0, z1], a1 = [x0, hl, z0], b1 = [x1, hr, z0], c1 = [x1, hr, z1], d1 = [x0, hl, z1];
@@ -2657,7 +2664,7 @@ function pdBarsSet(m, bars, T) {
     quad(a, d, d1, a1, col); quad(b, a, a1, b1, col); quad(c, b, b1, c1, col); quad(d, c, c1, d1, col);         // the sides
   }
   m.geometry.setDrawRange(0, v);
-  A.position.needsUpdate = A.normal.needsUpdate = A.color.needsUpdate = A.aShade.needsUpdate = true;
+  A.position.needsUpdate = A.normal.needsUpdate = A.color.needsUpdate = A.aShade.needsUpdate = A.aU.needsUpdate = true;
 }
 // slabBars(c, x0, base, bw, hs, {col, cols, gap, a, k, depth | thick, fade: [0…1 a bar: it sinks into the paper]})
 function slabBars(c, x0, base, bw, hs, o = {}) {
@@ -2676,7 +2683,7 @@ function slabBars(c, x0, base, bw, hs, o = {}) {
     u.s1.value.set(-L * .95, dz, Math.max(1.5, L), .52); u.s2.value.set(-1.8, dz, 1.8, .34);
     sh.position.set((b.x0 + b.x1) / 2, S.top + .1, (b.z0 + b.z1) / 2); sh.rotation.y = 0; sh.scale.set(w + pad * 2, 1, h + pad * 2); S.seq.push(sh);
   }
-  const m = pdPool('bars', pdBarsMesh); pdBarsSet(m, bars, T);
+  const m = pdPool('bars', pdBarsMesh); pdBarsSet(m, bars, T); m.material.userData.kraftK.value = PD.style === 'collage' && !o.plain ? (pdImg('cl-kraft', PD.kraft) ? 1 : .55) : 0;
   m.material.transparent = al < 1; m.material.opacity = al; m.material.depthWrite = al > .5; m.position.y = S.top; S.seq.push(m);   // (fading, it lies in its place among the prints: later ink stays over it)
   S.top += T + 3.2;
 }
@@ -2850,10 +2857,11 @@ function brassRuler(c, x, y, w, h, o = {}) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), [side, side, top, side, side, side]); m.geometry.translate(0, .5, 0);
     m.castShadow = true; m.receiveShadow = true; m.userData.cv = cv; m.userData.top = top; return m;
   });
-  const key = JSON.stringify([w, h, x0 - x, o.unit, o.title, o.lo, o.hi, o.big]), cv = g.userData.cv;
+  const wood = PD.style === 'collage', key = JSON.stringify([w, h, x0 - x, o.unit, o.title, o.lo, o.hi, o.big, o.foot, wood, wood && !!_asset('cl-wood')?.img]), cv = g.userData.cv;
   if (g.userData.key !== key) {
     g.userData.key = key; const q = Math.min(2.4, 4096 / w); cv.width = Math.round(w * q); cv.height = Math.round(h * q); const k = cv.getContext('2d'); k.setTransform(q, 0, 0, q, 0, 0);
-    brassRuler2d(k, 0, 0, w + .001, h, { ...o, a: 1, x0: x0 - x });
+    if (wood) woodRule2d(k, w, h, { ...o, x0: x0 - x }); else brassRuler2d(k, 0, 0, w + .001, h, { ...o, a: 1, x0: x0 - x });
+    if (wood) { g.material[2].roughness = .85; g.material[2].metalness = 0; g.material[2].envMapIntensity = .05; g.material[0].color.set('#B98A54'); g.material[0].metalness = 0; g.material[0].roughness = .9; }
     g.userData.top.map.dispose(); g.userData.top.map = pdCanvasTex(cv); g.userData.top.needsUpdate = true;
   }
   g.position.set(at.x, S.top, at.z); g.rotation.y = -at.rot; g.scale.set(w * at.s, T, h * at.s); pdAlpha(g, al);
@@ -2959,4 +2967,139 @@ function tiles3(c, list, o = {}) {
   im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
   im.material.transparent = al < 1; im.material.opacity = al; im.castShadow = al > .4; S.seq.push(im);
   S.top += 6.4;
+}
+
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// The second style, 'collage' (the creator's eight frames, docs/statistics-for-finance/ep1/v4/refs-collage): the same
+// drawings on torn paper, stacks with paper clips, index cards, kraft strips, a rule of wood and newsprint. The stuff is
+// the board's pictures (cl-torn, cl-news, cl-wood, cl-kraft, cl-black, cl-white: Qwen-Image on this Mac); every word,
+// number and line is drawn by code on top of it. A part asks for it with sheet(…, {kx: {…}}), which the first style ignores:
+//   torn 'lrtb' (which sides), dark, stack n, clip [dx, dy, rot], pin [dx, dy], rules (index card), newsprint
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const KX = { lit: '#F3ECDC', paper: '#F8F5EC', ink: '#16140F', dark: '#1D2126', kraft: ['#C4AE92', '#BBA486', '#CDB99E'], wood: '#D9AC74' };
+const kxOn = () => PD.style === 'collage';
+/** The world's paper in this style: a whiter desk. */
+function pdWorld(style) {
+  if (PD.worldStyle === style || !PD.deskMesh) return; PD.worldStyle = style;
+  if (!PD.deskTex[style]) { const pc = _cv(1600, 900), g = pc.getContext('2d'); g.fillStyle = KX.lit; g.fillRect(0, 0, 1600, 900); paperGrain(g, .8); const t = new THREE.CanvasTexture(pc); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(12, 12); t.anisotropy = 8; t.userData.shared = true; PD.deskTex[style] = t; }
+  PD.deskMesh.material.map = PD.deskTex[style]; PD.deskMesh.material.needsUpdate = true; PD.scene.background = pdHex(style ? KX.lit : DESK.lit);
+}
+/** A board picture as a repeating texture in a uniform; false until it has loaded. */
+function pdImg(id, u) {
+  const it = _asset(id); if (!it || !it.img) return false;
+  if (u.id !== id) { const cv = _cv(512, 512); cv.getContext('2d').drawImage(it.img, 0, 0, 512, 512); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.anisotropy = 4; u.value = t; u.id = id; }
+  return true;
+}
+/** A picture laid over what is painted on g, as its stuff: multiply, the picture brought to a mean of white first. */
+const __kxTex = new Map();
+function kxTex(id, mean, k = 1) {
+  const key = id + k; if (__kxTex.has(key)) return __kxTex.get(key); const it = _asset(id); if (!it || !it.img) return null;
+  const cv = _cv(768, 768), g = cv.getContext('2d'); g.drawImage(it.img, 0, 0, 768, 768);
+  // its mean is measured and taken out, so that the colour under it stays
+  const s = _cv(1, 1), sg = s.getContext('2d'); sg.imageSmoothingQuality = 'high'; const half = _cv(32, 32); half.getContext('2d').drawImage(cv, 0, 0, 32, 32); sg.drawImage(half, 0, 0, 1, 1); const d = sg.getImageData(0, 0, 1, 1).data;
+  const im = g.getImageData(0, 0, 768, 768), a = im.data; for (let i = 0; i < a.length; i += 4) for (let j = 0; j < 3; j++) a[i + j] = Math.max(0, Math.min(255, 246 + (a[i + j] - d[j]) * k)); g.putImageData(im, 0, 0);
+  __kxTex.set(key, cv); return cv;
+}
+function kxStuff(g, id, x, y, w, h, a = 1, k = 1, sc = 1) {
+  const t = kxTex(id, 0, k); if (!t) return; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.globalCompositeOperation = 'multiply'; g.globalAlpha *= a; const s = 620 * sc; for (let yy = y; yy < y + h; yy += s) for (let xx = x; xx < x + w; xx += s) g.drawImage(t, xx, yy, s + 1, s + 1); g.restore();
+}
+// the torn sheet: its picture stretched so that only the named sides are torn; `body` the mask inside its white torn band
+const __kxTorn = new Map();
+function kxTorn(sides, pw, ph) {
+  const it = _asset('cl-torn'); if (!it || !it.img) return null;
+  const key = sides + '|' + pw + '|' + ph; if (__kxTorn.has(key)) return __kxTorn.get(key);
+  const big = sides.length < 3 ? .42 : .2, l = sides.includes('l') ? 0 : big, r = sides.includes('r') ? 0 : big, t = sides.includes('t') ? 0 : big * 1.15, b = sides.includes('b') ? 0 : big * 1.15;   // (the sides that are not torn lie outside; the fewer are torn, the larger the tear is drawn)
+  const full = _cv(pw, ph), g = full.getContext('2d'), W1 = pw * (1 + l + r), H1 = ph * (1 + t + b); g.imageSmoothingQuality = 'high'; g.drawImage(it.img, -pw * l, -ph * t, W1, H1);
+  // the printed face stops short of the torn edge: the picture's alpha, blurred and cut high, nudged so the band is uneven
+  // the face's outline: the sheet's own, drawn in and softened (on a wider canvas, so that a side that is not torn stays
+  // whole), then cut high; nudged by a slow noise, as a tear wanders
+  const P = 40, band = Math.max(9, Math.min(pw, ph) * (sides.length < 3 ? .026 : .02)), wide = _cv(pw + 2 * P, ph + 2 * P), wg = wide.getContext('2d'); wg.filter = 'blur(' + band.toFixed(1) + 'px)'; wg.drawImage(it.img, P - pw * l + (sides.includes('l') ? band * .5 : 0), P - ph * t, W1, H1); wg.filter = 'none';
+  const cell = 26, nz = _cv(Math.ceil(pw / cell) + 2, Math.ceil(ph / cell) + 2), ng = nz.getContext('2d'), ni = ng.createImageData(nz.width, nz.height); for (let i = 0; i < ni.data.length; i += 4) { const v = 255 * hash(i, 17); ni.data[i] = ni.data[i + 1] = ni.data[i + 2] = v; ni.data[i + 3] = 255; } ng.putImageData(ni, 0, 0);
+  const nb = _cv(pw, ph), nbg = nb.getContext('2d'); nbg.imageSmoothingQuality = 'high'; nbg.drawImage(nz, 0, 0, pw + cell, ph + cell); const nd = nbg.getImageData(0, 0, pw, ph).data;
+  const m = _cv(pw, ph), mg = m.getContext('2d'); mg.drawImage(wide, -P, -P);
+  const im = mg.getImageData(0, 0, pw, ph), a = im.data; for (let i = 0; i < a.length; i += 4) { const n = (nd[i] / 255 - .5) * 70; a[i] = a[i + 1] = a[i + 2] = 255; a[i + 3] = Math.max(0, Math.min(255, (a[i + 3] + n - 186) * 7)); }
+  mg.putImageData(im, 0, 0);
+  const out = { full, body: m }; __kxTorn.set(key, out); if (__kxTorn.size > 24) __kxTorn.delete(__kxTorn.keys().next().value); return out;
+}
+/** A flat thing of any outline: paint(g, q) fills a canvas (local units, its middle at 0, 0); its shadow is its own outline's. */
+function kxCut(c, x, y, w, h, o, paint) {
+  const { rot = 0, lift = 10, a = 1, up = 0, sk = .5 } = o, S = PD.cur, at = pdAt(c, x, y), turn = at.rot + rot, al = clamp(a) * at.a, W_ = w * at.s, H_ = h * at.s; if (al <= 0) return;
+  c.save(); c.translate(x, y); c.rotate(rot); c.globalCompositeOperation = 'destination-out'; c.globalAlpha = clamp(a); c.fillRect(-w * .48, -h * .48, w * .96, h * .96); c.restore();
+  const q = Math.min(S.ppu * at.s, 3000 / Math.max(w, h)), cw = Math.max(2, Math.round(w * q)), chh = Math.max(2, Math.round(h * q));
+  const ob = pdPool('cut', () => { const cv = _cv(8, 8), m = pdFlat(cv); m.userData.cv = cv; return m; }), cv = ob.userData.cv; if (cv.width !== cw || cv.height !== chh) { cv.width = cw; cv.height = chh; ob.material.map.dispose(); ob.material.map = pdCanvasTex(cv); }
+  const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.clearRect(0, 0, cw, chh); g.setTransform(cw / w, 0, 0, chh / h, cw / 2, chh / 2); paint(g, q, cv); ob.material.map.needsUpdate = true; ob.material.opacity = al;
+  // its shade: the same outline, dark and blurred, thrown down-left as far as it is lifted
+  const pad = .14, sw = Math.max(16, Math.round(cw * .3 * (1 + pad * 2))), shh = Math.max(16, Math.round(chh * .3 * (1 + pad * 2)));
+  const sd = pdPool('cutshade', () => { const c2 = _cv(8, 8), m = new THREE.Mesh(__pdFlatGeo, new THREE.MeshBasicMaterial({ map: pdCanvasTex(c2), transparent: true, depthWrite: false })); m.userData.cv = c2; m.userData.flat = true; m.castShadow = m.receiveShadow = false; return m; }), c2 = sd.userData.cv; if (c2.width !== sw || c2.height !== shh) { c2.width = sw; c2.height = shh; sd.material.map.dispose(); sd.material.map = pdCanvasTex(c2); }
+  const s2 = c2.getContext('2d'); s2.setTransform(1, 0, 0, 1, 0, 0); s2.globalCompositeOperation = 'source-over'; s2.filter = 'none'; s2.clearRect(0, 0, sw, shh); s2.filter = 'blur(' + Math.max(1, lift * .5 * .3 * q).toFixed(1) + 'px)'; s2.drawImage(cv, sw * pad / (1 + 2 * pad), shh * pad / (1 + 2 * pad), sw / (1 + 2 * pad), shh / (1 + 2 * pad)); s2.filter = 'none'; s2.globalCompositeOperation = 'source-in'; s2.fillStyle = 'rgb(52,42,28)'; s2.fillRect(0, 0, sw, shh); sd.material.map.needsUpdate = true; sd.material.opacity = al * sk / (1 + lift / 90);
+  sd.position.set(at.x - lift * .8 * at.s, S.top + .1, at.z + lift * .95 * at.s); sd.rotation.y = -turn; sd.scale.set(W_ * (1 + pad * 2), 1, H_ * (1 + pad * 2)); S.seq.push(sd);
+  ob.position.set(at.x, S.top + .15 + up, at.z); ob.rotation.y = -turn; ob.scale.set(W_, 1, H_); S.seq.push(ob);
+}
+/** sheet() in this style; true when it drew it. */
+function kxSheet(c, x, y, w, h, o, draw) {
+  const kx = o.kx || {}, a = clamp(o.a ?? 1); if (a <= 0) return true;
+  const dark = kx.dark || (typeof o.col === 'string' && /^#0/.test(o.col)), face = dark ? KX.dark : kx.col || (o.col && /^#[A-D]/i.test(o.col) && !kx.white ? o.col : KX.paper);
+  // the pages under it
+  for (let i = kx.stack || 0; i > 0; i--) sheet(c, x + (i % 2 ? 7 : -6) * i * .8, y + 6 * i, w, h, { ...o, kx: { stuff: 1 }, rot: (o.rot || 0) + (i % 2 ? .016 : -.013) * i, lift: 5, col: i % 2 ? '#F1ECDF' : '#EDE7D8' }, null);
+  const body = (g) => {
+    g.fillStyle = face; g.fillRect(-w / 2, -h / 2, w, h); kxStuff(g, dark ? 'cl-black' : kx.newsprint ? 'cl-kraft' : 'cl-white', -w / 2, -h / 2, w, h, dark ? .9 : kx.newsprint ? .25 : .75, dark ? 1.4 : .9);
+    if (kx.rules) { g.save(); g.lineWidth = 1.6; g.strokeStyle = 'rgba(120,140,165,.45)'; const st = kx.rules === true ? 46 : kx.rules; g.beginPath(); for (let yy = -h / 2 + st * 1.7; yy < h / 2 - 12; yy += st) { g.moveTo(-w / 2, yy); g.lineTo(w / 2, yy); } g.stroke(); g.strokeStyle = 'rgba(196,74,74,.55)'; g.beginPath(); g.moveTo(-w / 2, -h / 2 + st * 1.15); g.lineTo(w / 2, -h / 2 + st * 1.15); g.stroke(); g.restore(); }
+    if (draw) { g.save(); draw(g); g.restore(); }
+  };
+  if (kx.torn) {
+    kxCut(c, x, y, w, h, { ...o, lift: o.lift ?? 12 }, (g, q, cv) => {
+      const T = kxTorn(kx.torn, Math.min(1400, Math.round(cv.width * .75)), Math.min(1400, Math.round(cv.height * .75)));
+      if (!T) { body(g); return; }
+      g.drawImage(T.full, -w / 2, -h / 2, w, h);
+      const tmp = _cv(cv.width, cv.height), t = tmp.getContext('2d'); t.setTransform(cv.width / w, 0, 0, cv.height / h, cv.width / 2, cv.height / 2); body(t); t.globalCompositeOperation = 'destination-in'; t.drawImage(T.body, -w / 2, -h / 2, w, h); g.drawImage(tmp, -w / 2, -h / 2, w, h);
+    });
+  } else {
+    kxCut(c, x, y, w, h, { ...o, lift: o.lift ?? 10 }, (g) => { const r = o.r ?? 2; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, r); g.clip(); body(g); g.strokeStyle = dark ? 'rgba(255,255,255,.1)' : 'rgba(120,108,86,.35)'; g.lineWidth = 1.5; g.strokeRect(-w / 2 + .5, -h / 2 + .5, w - 1, h - 1); });
+  }
+  const spot = (dx, dy) => { const t = o.rot || 0; return [x + dx * Math.cos(t) - dy * Math.sin(t), y + dx * Math.sin(t) + dy * Math.cos(t)]; };
+  if (kx.clip) { const [px, py] = spot(kx.clip[0], kx.clip[1]); kxClip(c, px, py, (o.rot || 0) + (kx.clip[2] || 0), kx.clip[3] || 1, a); }
+  if (kx.pin) { const [px, py] = spot(kx.pin[0], kx.pin[1]); kxPin(c, px, py, a); }
+  return true;
+}
+/** A paper clip of wire over a sheet's edge. */
+function kxClip(c, x, y, rot = 0, sc = 1, a = 1) {
+  const S = PD.cur, at = pdAt(c, x, y), m = pdPool('clip', () => {
+    const P = [[9, -20], [9, 22], [0, 34], [-9, 22], [-9, -34], [2, -50], [14, -36], [14, 30], [0, 48], [-15, 32], [-15, -14]], curve = new THREE.CatmullRomCurve3(P.map(q => new THREE.Vector3(q[0], 3.2, q[1])), false, 'catmullrom', .32);
+    const k = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 2.1, 8), pdLit(new THREE.MeshStandardMaterial({ color: pdHex('#A9A7A2'), roughness: .3, metalness: .95, envMap: PD.env, envMapIntensity: 1.1 }))); k.castShadow = true; k.receiveShadow = false; return k; });
+  m.position.set(at.x, S.top + .6, at.z); m.rotation.y = -(at.rot + rot); m.scale.setScalar(sc * at.s); pdAlpha(m, clamp(a) * at.a); m.visible = a > .3;
+}
+/** A push pin. */
+function kxPin(c, x, y, a = 1) {
+  const S = PD.cur, at = pdAt(c, x, y), m = pdPool('pin', () => { const g = new THREE.Group(), mt = () => pdLit(new THREE.MeshStandardMaterial({ color: pdHex('#B79A6C'), roughness: .5, metalness: .1, envMap: PD.env, envMapIntensity: .3 })), prof = [[0, 0], [7, 0], [8, 2], [5, 6], [4.6, 14], [8.5, 18], [9.5, 22], [8, 26], [0, 27]].map(q => new THREE.Vector2(q[0], q[1])), k = new THREE.Mesh(new THREE.LatheGeometry(prof, 32), mt()); k.castShadow = true; g.add(k); return g; });
+  m.position.set(at.x, S.top + .4, at.z); m.scale.setScalar(1.25 * at.s); m.rotation.x = -.18; m.rotation.z = -.14; pdAlpha(m, clamp(a) * at.a); m.visible = a > .3;
+}
+/** The rule of wood, drawn flat (its box is brassRuler's): ticks along its top edge, big figures, its name. */
+function woodRule2d(k, w, h, o = {}) {
+  const { x0 = w / 2, unit = 94, title = 'Daily return', lo = -5, hi = 6 } = o, it = _asset('cl-wood');
+  k.fillStyle = KX.wood; k.fillRect(0, 0, w, h); if (it && it.img) { const ih = Math.min(it.h, it.w * h / w); k.drawImage(it.img, 0, (it.h - ih) / 2, it.w, ih, 0, 0, w, h); }
+  const gr = k.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,236,200,.3)'); gr.addColorStop(.08, 'rgba(255,236,200,0)'); gr.addColorStop(1, 'rgba(90,50,14,.16)'); k.fillStyle = gr; k.fillRect(0, 0, w, h); k.save(); k.globalCompositeOperation = 'multiply'; k.fillStyle = 'rgb(234,222,236)'; k.fillRect(0, 0, w, h); k.restore();
+  k.strokeStyle = 'rgba(40,24,8,.85)'; k.fillStyle = 'rgba(34,20,6,.92)'; k.textAlign = 'center'; k.textBaseline = 'middle';
+  for (let v = Math.ceil((-x0) / unit * 10); v <= (w - x0) / unit * 10; v++) { const xx = x0 + v * unit / 10; if (xx < 10 || xx > w - 10) continue; k.lineWidth = v % 10 === 0 ? 2.6 : 1.5; k.beginPath(); k.moveTo(xx, 0); k.lineTo(xx, h * (v % 10 === 0 ? .2 : v % 5 === 0 ? .15 : .1)); k.stroke(); if (v % 20 === 0 && v / 10 >= lo && v / 10 <= hi) { const q = v / 10; k.font = SANS(Math.min(44, h * .2), 600); k.fillText((q > 0 ? '+' : q < 0 ? '−' : '') + Math.abs(q) + '%', xx, h * (o.foot ? .285 : .4)); } }
+  if (title) { k.font = SANS(Math.min(38, h * (o.foot ? .135 : .16)), 500); try { k.letterSpacing = '1px'; } catch (e) {} k.fillText(String(title).toUpperCase(), o.titleX ?? x0, h * (o.foot ? .445 : .7)); }
+}
+/** The rule of wood lying along the histogram's foot (the axis of this style): its top edge is the base line. */
+function kxFoot(c, o = {}) {
+  const { a = 1, title = 1, labels = 1 } = o; if (a <= 0) return; const x = h4X(-6.4), w = h4X(6.4) - x;
+  c.save(); c.globalAlpha *= a; brassRuler(c, x, H4.base + 2, w, 260, { x0: h4X(0), unit: H4.unit, lo: labels > .5 ? -4 : 99, hi: 4, title: title > 0 && labels > .5 ? 'Daily return' : '', titleX: h4X(0) - x, foot: 1, a: 1 }); c.restore();
+}
+/** A heading in this style's heavy serif; sub under it. */
+function kxHead(c, text, y = 84, a = 1, sub, o = {}) {
+  if (a <= 0) return; c.save(); c.globalAlpha *= clamp(a); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = o.col || KX.ink; c.font = SERIF(o.size || 88, 700); try { c.letterSpacing = '1px'; } catch (e) {} c.fillText(text, o.x ?? 800, y + 8 * (1 - clamp(a))); try { c.letterSpacing = '0px'; } catch (e) {} if (sub) { c.font = SERIF(46, 400); c.fillText(sub, o.x ?? 800, y + 82); } c.restore();
+}
+/** The newspaper: a folded stack of newsprint (the picture), and what paint(g) prints on its face. */
+function kxNews(c, x, y, w, o, paint) {
+  const it = _asset('cl-news'), h = it && it.img ? w * it.h / it.w : w * .86;
+  kxCut(c, x, y, w, h, { lift: 18, sk: .55, ...o }, (g) => { if (it && it.img) { g.drawImage(it.img, -w / 2, -h / 2, w, h); g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .5; g.fillStyle = '#E9DCC0'; g.fillRect(-w / 2, -h / 2, w, h); g.restore(); } else { g.fillStyle = '#D9D3C4'; g.fillRect(-w / 2, -h / 2, w, h); } g.save(); g.globalCompositeOperation = 'multiply'; paint(g, w, h); g.restore(); });
+}
+/** Columns of print too small to read (lines of words), for newsprint. */
+function kxPrint(g, x, y, w, h, cols, seed = 1, size = 15) {
+  const gut = size * 1.4, cw = (w - gut * (cols - 1)) / cols, lh = size * 1.5; g.save(); g.fillStyle = 'rgba(40,36,30,.62)';
+  for (let k = 0; k < cols; k++) for (let r = 0; r * lh < h; r++) { let xx = x + k * (cw + gut); const end = xx + cw * (hash(r + k * 91, seed + 3) < .12 ? .45 : 1); let i = 0; while (xx < end - 4) { const ww = Math.min(end - xx, size * (.9 + 3.4 * hash(r * 37 + i, seed + k))); g.fillRect(xx, y + r * lh, ww, size * .5); xx += ww + size * .38; i++; } }
+  g.restore();
 }

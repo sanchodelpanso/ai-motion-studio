@@ -27,15 +27,17 @@ function h4Heights(counts) { return (counts || Q4.cnt).map(n => n * H4.hd); }
 // o.hot: the bin drawn cobalt (o.hotK how far); o.tint [[from, to, colour, k]…]: bins tinted for a moment; o.keep
 // [from, to] with o.dim 0…1: the bins outside it sink into the paper; o.grow 0…1: the bars rise from the middle outwards.
 const CARD3 = ['#AB9E89', '#BBAC8D', '#D2C4A7'];      // taupe, tan, beige
+const H4_KRAFT = Array.from({ length: 44 }, (_, i) => KX.kraft[Math.floor(hash(i, 71) * 3)]);
 const H4_COLS = Array.from('12021201202120120221201120122021202120102210').map(k => CARD3[+k]);
 function h4Bars(c, o = {}) {
-  const cols = H4_COLS.map((k, i) => { let col = k; for (const [a, b, tc, tk] of o.tint || []) if (i >= a && i <= b) col = mixc(col, tc, tk); return i === o.hot ? mixc(col, DESK.cobalt, o.hotK ?? 1) : col; });
+  const cols = (kxOn() ? H4_KRAFT : H4_COLS).map((k, i) => { let col = k; for (const [a, b, tc, tk] of o.tint || []) if (i >= a && i <= b) col = mixc(col, tc, tk); return i === o.hot ? mixc(col, DESK.cobalt, o.hotK ?? 1) : col; });
   const hs = h4Heights(o.counts), g = o.grow === undefined ? 1 : o.grow, e = (v) => 1 - Math.pow(1 - clamp(v), 3);
   slabBars(c, H4.x0, H4.base, H4.bw, g >= 1 ? hs : hs.map((h, i) => h * e(g * 2.2 - Math.abs(i - 22) / 22 * 1.2)), { gap: .4, depth: 11, col: '#B3A283', cols, ...(o.keep && o.dim > 0 && { fade: hs.map((h, i) => i < o.keep[0] || i > o.keep[1] ? o.dim : 0) }), ...o });
 }
 // h4Axis(c, o = {a = 1, title = 1, ty}): the base line, a tick a percent, −4% … +4%, and % DAILY RETURN under it.
 function h4Axis(c, o = {}) {
   const { a = 1, title = 1, ty = H4.base + 112, labels = 1, col = DESK.ink } = o; if (a <= 0) return;
+  if (kxOn() && o.wood !== 0) { kxFoot(c, { a, title: o.woodTitle ?? 1, labels }); return; }
   c.save(); c.globalAlpha *= a; c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath(); c.moveTo(h4X(-5.2), H4.base + 1); c.lineTo(h4X(5.2), H4.base + 1); c.stroke();
   c.lineWidth = 1.6; c.beginPath(); for (let v = -5; v <= 5; v++) { c.moveTo(h4X(v) + .5, H4.base + 1); c.lineTo(h4X(v) + .5, H4.base + (v % 2 === 0 ? 13 : 8)); } c.stroke();
   if (labels > 0) { c.globalAlpha *= labels; c.font = SANS(29, 500); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; for (let v = -4; v <= 4; v += 2) c.fillText((v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%', h4X(v), H4.base + 38); c.globalAlpha /= labels; }

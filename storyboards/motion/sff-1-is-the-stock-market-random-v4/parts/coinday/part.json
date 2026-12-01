@@ -2,7 +2,13 @@
  "$name": "coinday",
  "about": "Scene 4's coin: a pane of glass (`vel` slides it down) over the Dow's bars, marked in felt pen. One flip a day: the nickel coin flips, each day is marked as a box on one of two piles (tails −1% muted red, heads +1% muted green), then ten years of them are two bars. Then 20 FLIPS / DAY: a row of twenty small coins (heads green, tails red), the total written (= +0.4%) and its box marked in its place over the same axis, and ten years of those days stand as the coin's own bars in cobalt marker, the same shape as the Dow's under the glass (`clear` clears the glass).",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
+ },
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part"},
   "head": {"kind":"progress","default":0,"about":"20 FLIPS / DAY"},
@@ -20,5 +26,5 @@
   }
  },
  "code": {"file":"parts/coinday/coinday.js"},
- "made": {"by":"hand","at":1796141935884}
+ "made": {"by":"hand","at":1796150684059}
 }

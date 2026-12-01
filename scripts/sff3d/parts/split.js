@@ -80,6 +80,6 @@ function update(o, p, ch, x) {
   pdPlay(o.userData.st, p, ch, x);
   const cn = clamp(ch.coin || 0) * clamp(ch.in === undefined ? 1 : ch.in), coin = o.userData.coin, t = (x && x.t) || 0, R = 402, f = 1.285, U = o.userData.mat.uniforms;
   coin.position.set(-108 / f, 74 / f, 470); coin.scale.setScalar(R / 60); coin.rotation.set(17 * Math.PI / 180, 0, 0); o.userData.holder.rotation.y = .35 + t * .012; o.userData.holder.position.y = -3.5;
-  coin.visible = cn > .004; U.uA.value = cn; U.uR.value = R;
+  coin.visible = cn > .004; U.uA.value = cn; o.userData.mat.depthWrite = cn >= 1; U.uR.value = R;
   if (coin.visible) coin.traverse(m => { if (m.isMesh) m.onBeforeRender = (rn, sc, cam) => { coin.getWorldPosition(U.uC.value); U.uC.value.applyMatrix4(cam.matrixWorldInverse); m.material.uniformsNeedUpdate = true; }; });
 }

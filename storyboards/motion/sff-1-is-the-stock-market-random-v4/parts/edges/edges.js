@@ -14,7 +14,7 @@ function draw(c, p, ch, x) {
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
   // the bars and the bell, stretched tall (the middle runs off the top of the frame; the tails become visible)
   if (br > 0) { const gone = clamp(dots); h4Bars(c, { a: br, counts: Q4.cnt.map((n, i) => (n - h4FarIn[i] * gone) * tall) }); c = pdAbove(c); }
-  h4Axis(c, { a: clamp(ch.axis === undefined ? 1 : ch.axis) * (1 - dk), title: 0, labels: 1 - sg });
+  h4Axis(c, { a: clamp(ch.axis === undefined ? 1 : ch.axis) * (1 - dk), title: 0, labels: 1 - sg }); if (kxOn()) c = pdAbove(c);
   if (cv > 0) { c.save(); c.beginPath(); c.rect(-4000, -400, 8000, 400 + H4.base + 6); c.clip(); inkLine(c, h4BellPts().map(q => [q[0], H4.base - (H4.base - q[1]) * tall]), { col: cob, lw: 5, a: cv, k: ch.ck === undefined ? 1 : clamp(ch.ck) }); c.restore(); }
   // sigma's ticks and names, both sides
   if (sg > 0) for (let s = 3; s <= 5; s++) for (const sd of [-1, 1]) { const k = clamp(sg * 3 - (s - 3)); if (k <= 0) continue; c.save(); c.globalAlpha *= k * (1 - dk); c.strokeStyle = cob; c.lineWidth = 3; c.beginPath(); c.moveTo(sx(sd * s), H4.base - 14); c.lineTo(sx(sd * s), H4.base + 16); c.stroke(); c.restore(); hand(c, s + 'σ', sx(sd * s), H4.base + 84, { size: 84, col: cob, align: 'center', a: k * (1 - dk) }); }
@@ -27,7 +27,7 @@ function draw(c, p, ch, x) {
   }
   // the counts, on a slip over the middle, in the order they are said: beyond three sigma · the bell expects · the Dow had
   const n3 = e(rows - 2), n5 = e(rows - 4), sh3 = 222 + 118 * (n3 + n5) + 128 * e(fri * 3);
-  if (sl > 0) sheet(c, 800, 30 + sh3 / 2 - 720 * (1 - e(sl)), 1120, sh3, { col: DESK.sheet, lift: 16 + 30 * (1 - e(sl)) }, (g) => {
+  if (sl > 0) sheet(c, 800, 30 + sh3 / 2 - 720 * (1 - e(sl)), 1120, sh3, { col: DESK.sheet, lift: 16 + 30 * (1 - e(sl)), kx: { stack: 1 } }, (g) => {
     g.translate(0, -sh3 / 2);
     caps2(g, 'The bell expects', 34, 50, { size: 30, w: 600, align: 'center', col: DESK.cobalt, track: .8 }); caps2(g, 'The Dow had', 402, 50, { size: 30, w: 600, align: 'center', col: DESK.crimson, track: .8 });
     g.fillStyle = 'rgba(40,34,26,.75)'; g.fillRect(-510, 82, 1020, 2.5);
@@ -42,7 +42,7 @@ function draw(c, p, ch, x) {
     if (fri > 0) { const fy = 150 + 3 * 118 - 8; g.save(); g.font = SANS(54, 500); g.fillStyle = DESK.crimson; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = clamp(fri * 2); g.fillText('FRI 16 OCT 1987', 34, fy); g.textAlign = 'left'; g.font = SANS(52, 700); g.fillText('the third', -508, fy); g.restore(); g.fillStyle = 'rgba(40,34,26,' + (.4 * clamp(fri * 3)) + ')'; g.fillRect(-510, 150 + 2 * 118 + 60, 1020, 1.5); markerLoop(g, 34, fy, 262, 50, clamp(fri * 2 - .6), { col: DESK.crimson, lw: 8, seed: 7, turns: 1.2 }); }
   });
   // what those waits look like, on a strip under the counts: sixty-three years and one decade of them; seven thousand years
-  { const dc = ch.dec || 0, wr = ch.wri || 0, sy = 30 + sh3 + 100, k = Math.max(clamp(dc), clamp(wr)) * (1 - clamp(ch.stripOut || 0)); if (k > 0 && sl > 0) sheet(c, 800, sy + 40 * (1 - k), 1120, 138, { col: '#F8F1E0', lift: 12, a: k }, (g) => {
+  { const dc = ch.dec || 0, wr = ch.wri || 0, sy = 30 + sh3 + 100, k = Math.max(clamp(dc), clamp(wr)) * (1 - clamp(ch.stripOut || 0)); if (k > 0 && sl > 0) sheet(c, 800, sy + 40 * (1 - k), 1120, 138, { col: '#F8F1E0', lift: 12, a: k, kx: { torn: 'lr' } }, (g) => {
     if (wr <= 0) { const x0 = -500, dx = 1000 / 63; g.strokeStyle = '#2B2824'; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, 24); g.lineTo(x0 + 1000 * clamp(dc * 2), 24); g.stroke(); g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 63; i++) { if (i / 63 > dc * 2) break; const h = i % 10 === 0 ? 16 : 8; g.moveTo(x0 + i * dx, 24 - h); g.lineTo(x0 + i * dx, 24 + h); } g.stroke(); g.save(); g.globalAlpha = clamp(dc * 3 - 2); g.fillStyle = DESK.cobalt; g.beginPath(); g.arc(x0 + 58.5 * dx, -8, 10, 0, Math.PI * 2); g.fill(); g.restore(); for (let q = 0; q < 6; q++) { const kq = clamp(dc * 12 - 6 - q * .9); if (kq > 0) { g.save(); g.globalAlpha = kq * .55; g.strokeStyle = '#2B2824'; g.lineWidth = 2.4; g.strokeRect(x0 + q * 10 * dx + 3, -30, 10 * dx - 6, 44); g.restore(); } } const d8 = clamp(dc - 1); if (d8 > 0) { g.save(); g.globalAlpha = .18 * d8; g.fillStyle = DESK.crimson; g.fillRect(x0 + 20 * dx, -54, 10 * dx, 100); g.restore(); g.fillStyle = DESK.crimson; for (let i = 0; i < 8; i++) { if (d8 * 9 < i + 1) break; g.beginPath(); g.arc(x0 + (21 + i * 1.14) * dx, -8, 9, 0, Math.PI * 2); g.fill(); } } caps2(g, '63 years', x0, -40, { size: 26, w: 600 }); caps2(g, 'our ten', x0 + 25 * dx, -40, { size: 26, w: 600, align: 'center', col: DESK.crimson, a: d8 }); }
     else { const x0 = -500, w = 1000 * clamp(wr * 1.3); g.fillStyle = DESK.cobalt; g.globalAlpha = .85; g.fillRect(x0, -22, w, 26); g.globalAlpha = 1; caps2(g, '7,000 years', x0, -44, { size: 26, w: 600, col: DESK.cobalt }); const kw = clamp(wr - 1); if (kw > 0) { g.fillStyle = '#2B2824'; g.fillRect(x0 + 1000 - 771 * kw, 18, 771 * kw, 22); caps2(g, 'writing', x0 + 210, 30, { size: 26, w: 600, align: 'right', a: kw }); } const k3 = clamp(wr - 2); if (k3 > 0) { const xe = x0 + 997; g.fillStyle = DESK.crimson; for (let i = 0; i < 3; i++) if (k3 * 4 > i) { g.beginPath(); g.arc(xe - 9 - i * 24, -45, 9, 0, Math.PI * 2); g.fill(); } g.fillRect(xe - 2, -34, 4, 38 * Math.min(1, k3 * 3)); caps2(g, 'our ten years', xe - 88, -44, { size: 26, w: 600, align: 'right', col: DESK.crimson, a: clamp(k3 * 2) }); } }
   }); }
@@ -51,9 +51,10 @@ function draw(c, p, ch, x) {
   if (fri > .6 && dk < 1) { const f = _ED.find(d => d.j === N_DAYS - 1); const ca = pdAbove(c, 1); handArrow(ca, 282, 528, edX(f) + 8, edY(f) - 28, clamp(fri * 2.5 - 1.5) * (1 - dk), { col: DESK.crimson, lw: 5, bend: -.18, head: 20 }); }
   // Monday itself: the day's price, from the opening bell to the close
   { const ma = clamp(ch.monA || 0), mo = clamp(ch.mon || 0), mf = clamp(ch.monF || 0); if (ma > 0) {
-    const x0 = 270, x1 = 1150, y0 = 196, U = 22, X = (u) => x0 + (x1 - x0) * u, Y = (v) => y0 - v * U;
+    const kxm = kxOn(); if (kxm) kxHead(c, 'MONDAY, 19 OCT 1987', 86, ma, null, { size: 84 });
+    const x0 = 270, x1 = 1150, y0 = kxOn() ? 250 : 196, U = 22, X = (u) => x0 + (x1 - x0) * u, Y = (v) => y0 - v * U;
     c.save(); c.globalAlpha *= ma;
-    c.font = SANS(54, 400); c.fillStyle = '#E4566A'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MONDAY, 19 OCT 1987', 800, 86);
+    c.font = SANS(54, 400); c.fillStyle = '#E4566A'; c.textAlign = 'center'; c.textBaseline = 'middle'; if (!kxm) c.fillText('MONDAY, 19 OCT 1987', 800, 86);
     c.strokeStyle = 'rgba(96,106,114,.55)'; c.lineWidth = 1.6; c.beginPath(); for (let v = 0; v >= -25; v -= 5) { c.moveTo(x0, Y(v)); c.lineTo(x0 + (x1 - x0) * e(ma), Y(v)); } for (let h = 0; h <= 13; h++) { c.moveTo(X(h / 13), Y(0)); c.lineTo(X(h / 13), Y(-25)); } c.stroke();
     c.font = SANS(32, 500); c.fillStyle = '#B9B1A0'; c.textAlign = 'right'; for (let v = 0; v >= -25; v -= 5) c.fillText(v ? '−' + -v + '%' : '0%', x0 - 18, Y(v)); c.textAlign = 'center'; for (const [t, u] of [['9:30', 0], ['11:00', 3 / 13], ['noon', 5 / 13], ['2:00', 9 / 13], ['4:00', 1]]) c.fillText(t, X(u), Y(-25) + 36);
     // the opening bell

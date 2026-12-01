@@ -4,7 +4,12 @@
  "size": [1600,900],
  "params": {
   "title": {"kind":"text","default":"Is the|Stock Market|Random?","about":"three lines, split by |"},
-  "kicker": {"kind":"text","default":"Statistics for Finance","about":"the series' name"}
+  "kicker": {"kind":"text","default":"Statistics for Finance","about":"the series' name"},
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
  },
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part"},

@@ -2,7 +2,13 @@
  "$name": "verdict",
  "about": "Malkiel's chartist, in frame pixels (node at the frame's centre): a large sheet of graph paper lying turned on the desk with the coin's chart of the puzzle drawn on it in heavy ink from START $50. `line` draws the chart; `trend` the cobalt trend line from the start; `loop` the marker loop where the chart runs clear of it; `word` BREAKOUT and its arrow; `buy` CHARTIST'S VERDICT and the boxed BUY; `coin` IT WAS A COIN in heavy serif along the sheet's foot. (Needs the part `pair` on the board: it draws the same coin.)",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
+ },
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part"},
   "line": {"kind":"progress","default":0,"about":"the coin's chart draws"},
@@ -14,5 +20,5 @@
   "strike": {"kind":"progress","default":0,"about":"BUY struck out"}
  },
  "code": {"file":"parts/verdict/verdict.js"},
- "made": {"by":"hand","at":1796146317130}
+ "made": {"by":"hand","at":1796150363206}
 }

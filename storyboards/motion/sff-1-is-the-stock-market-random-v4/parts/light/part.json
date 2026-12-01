@@ -2,7 +2,13 @@
  "$name": "light",
  "about": "The one window light: a soft-edged band of sun across the desk from the upper right to the lower left, the same angle in every scene (never a V, never another direction); shadows fall down-left. x, y the page point it lies on; size its width in px: about 1100 for a whole picture, 500–700 to pick out one thing. k fades the shade out (obsidian). Always the last node of a take.",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
+ },
  "channels": {
   "x": {"kind":"number","default":800,"about":"the page point it lies on"},
   "y": {"kind":"number","default":450,"about":"the page point it lies on"},
@@ -10,5 +16,5 @@
   "k": {"kind":"progress","default":1,"about":"its strength (0 on obsidian)"}
  },
  "code": {"file":"parts/light/light.js"},
- "made": {"by":"hand","at":1796133822698}
+ "made": {"by":"hand","at":1796150356261}
 }

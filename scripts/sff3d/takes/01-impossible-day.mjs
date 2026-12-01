@@ -3,8 +3,8 @@
 import { take } from '../kit.mjs';
 export const BOARD = 'sff-1-is-the-stock-market-random-v4';
 
-export function build() {
-  const X = take(BOARD, 'impossible-day'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
+export function build(style = '') {
+  const X = take(BOARD, 'impossible-day', style), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight down on the desk; pushes in on the fact sheet\'s first row.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s bare paper.', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'title', type: 'title', about: 'The title: Is the Stock Market Random? over a printed grid, STATISTICS FOR FINANCE under it, the cobalt ribbon, the sphere at the lower right.', means: 'the episode\'s question', at: { x: 800, y: 450 } });
@@ -57,5 +57,5 @@ export function build() {
   // the window light: where it lies and how wide, following the words
   X.lightFrom(800, 450, 920);
   X.light(open - .4, 700, 440, 980); X.light(num - .3, 980, 385, 560); X.light(dec - .8, 800, 440, 940, 1.5);
-  return { key: 'impossible-day@desk', graph: X.done('v4 SC 01 staged by hand after the creator\'s reference sheet 1 (scripts/sff3d/takes/01-impossible-day.mjs).') };
+  return { key: `impossible-day@${style || 'desk'}`, graph: X.done('v4 SC 01 staged by hand after the creator\'s reference sheet 1 (scripts/sff3d/takes/01-impossible-day.mjs).') };
 }

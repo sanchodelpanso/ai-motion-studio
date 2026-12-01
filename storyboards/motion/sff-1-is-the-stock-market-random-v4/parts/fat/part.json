@@ -2,7 +2,13 @@
  "$name": "fat",
  "about": "Scene 6's warning, in frame pixels (node at the frame's centre) on the histogram's axis: the Dow's bars and the cobalt bell. `mid` washes crimson the part of the middle bars that stands over the curve (more dead-quiet days than the bell expects); `tails` washes both edges crimson and sets the twenty days beyond three sigma there as crimson balls; `lab` FAT TAILS over each tail with a brace.",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
+ },
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part"},
   "mid": {"kind":"progress","default":0,"about":"the crimson wash on the middle's excess"},
@@ -14,5 +20,5 @@
   "check": {"kind":"number","default":0,"about":"the arithmetic checked: μ, σ (0–2)"}
  },
  "code": {"file":"parts/fat/fat.js"},
- "made": {"by":"hand","at":1796147602689}
+ "made": {"by":"hand","at":1796150350264}
 }

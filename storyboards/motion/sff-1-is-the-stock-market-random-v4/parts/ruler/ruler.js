@@ -11,7 +11,7 @@ function draw(c, p, ch, x) {
   spots.forEach((s, i) => {
     const k = clamp(sl - i), dk = clamp(dp - i); if (k <= 0) return;
     if (dk > 0) { c.save(); c.strokeStyle = '#3A342A'; c.lineWidth = 2.2; c.setLineDash([9, 7]); c.globalAlpha *= .85; c.beginPath(); const n = 24, m = Math.max(1, Math.round(n * clamp(dk * 1.4))); for (let j = 0; j <= m; j++) { const u = j / n, qx = s.sx + (s.px - s.sx) * u * u * (3 - 2 * u), qy = s.sy + 108 + (s.py - 16 - s.sy - 108) * u; if (j) c.lineTo(qx, qy); else c.moveTo(qx, qy); } c.stroke(); c.restore(); }
-    sheet(c, s.sx, s.sy - 50 * (1 - e(k)), 180, 212, { rot: s.rot, col: '#F7F0DF', lift: 11, a: k }, (g) => {
+    sheet(c, s.sx, s.sy - 50 * (1 - e(k)), 180, 212, { rot: s.rot, col: '#F7F0DF', lift: 11, a: k, kx: { pin: [0, -101] } }, (g) => {
       const [yy, mm, dd] = DOW_DATE(s.d);
       g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = DESK.ink; g.font = SERIF(34, 500); g.fillText('day', 0, -72); g.font = SERIF(64, 800); g.fillText(String(dd), 0, -24); g.restore();
       caps2(g, MONTHS[mm - 1] + ' ' + yy, 0, 28, { size: 24, align: 'center', w: 600, track: .3 });

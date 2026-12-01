@@ -7,18 +7,18 @@
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["impossible-day@desk","the-coin@desk","the-shape@desk","the-bell@desk","the-edges@desk","why-it-broke@desk","the-blind-spot@desk","the-rule-of-16@desk"]
+  "order": ["impossible-day@desk","the-coin@desk","the-shape@desk","the-bell@desk","the-edges@desk","why-it-broke@desk","the-blind-spot@desk","the-rule-of-16@desk","impossible-day@collage","the-coin@collage","the-shape@collage","the-bell@collage","the-rule-of-16@collage","the-edges@collage","why-it-broke@collage","the-blind-spot@collage"]
  },
  "look": {"library":"paper-desk","version":"v1","dim":"3d"},
  "play": {
-  "impossible-day": "impossible-day@desk",
-  "the-coin": "the-coin@desk",
-  "the-shape": "the-shape@desk",
-  "the-bell": "the-bell@desk",
-  "the-edges": "the-edges@desk",
-  "why-it-broke": "why-it-broke@desk",
-  "the-blind-spot": "the-blind-spot@desk",
-  "the-rule-of-16": "the-rule-of-16@desk"
+  "impossible-day": "impossible-day@collage",
+  "the-coin": "the-coin@collage",
+  "the-shape": "the-shape@collage",
+  "the-bell": "the-bell@collage",
+  "the-edges": "the-edges@collage",
+  "why-it-broke": "why-it-broke@collage",
+  "the-blind-spot": "the-blind-spot@collage",
+  "the-rule-of-16": "the-rule-of-16@collage"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }

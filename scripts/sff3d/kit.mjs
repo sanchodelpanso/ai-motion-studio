@@ -14,10 +14,11 @@ export const orbit = (v) => { const [cx, cy, z, pitch = 90, yaw = 0, lens = LENS
  * X.light(t, x, y, size, d = 1.3): from t, in d seconds, the window moves to the page point (x, y) at that size.
  * X.lightFrom(x, y, size): where the scene before left it.
  */
-export function take(BOARD, sceneId) {
+export function take(BOARD, sceneId, style = '') {
   const X = take2d(BOARD, sceneId), done2d = X.done, moves = []; let from = [800, 450, 1100];
   X.light = (t, x, y, size, d = 1.3) => moves.push({ t, v: [x, y, size], d });
   X.lightFrom = (x, y, size) => { from = [x, y, size]; };
+  X.style = style;
   X.done = (notes, o = {}) => {
     moves.sort((a, b) => a.t - b.t); let at = from;
     ['x', 'y', 'size'].forEach((ch, i) => X.key('light', ch, 0, from[i]));
@@ -26,6 +27,7 @@ export function take(BOARD, sceneId) {
     const g = done2d(notes, o);
     g.dim = '3d';
     for (const n of g.instances) {
+      if (style && n.type !== 'camera') n.params = { ...n.params, style };
       if (n.type === 'camera') { n.params = { orbit: orbit(n.params.view ?? [800, 450, 1]) }; n.at = { x: 0, y: 0, z: 0 }; continue; }
       const { x = 0, y = 0, a = 1, rot = 0, sc = 1 } = n.at ?? {};
       n.at = { x: x - 800, y: 0, z: y - 450, a, rot, sc }; delete n.space;

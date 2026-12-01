@@ -4,8 +4,8 @@ import { take } from '../kit.mjs';
 import { END16 } from './04b-the-rule-of-16.mjs';
 export const BOARD = 'sff-1-is-the-stock-market-random-v4';
 
-export function build() {
-  const X = take(BOARD, 'the-edges'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
+export function build(style = '') {
+  const X = take(BOARD, 'the-edges', style), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight down; on obsidian it travels left along the sigma ruler in one move, to Monday.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s paper, dissolving to obsidian on "Monday".', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'rule16', type: 'rule16', about: 'The Rule of 16\'s end (the rule, the square of days, the coin), leaving.', at: { x: 800, y: 450 } });
@@ -65,5 +65,5 @@ export function build() {
   // the window light: where it lies and how wide, following the words
   X.lightFrom(800, 470, 980);
   X.light(.2, 800, 480, 960); X.light(edges + .3, 1330, 660, 640); X.light(seven - 1.0, 800, 400, 960); X.light(fri - .5, 780, 520, 700);
-  return { key: 'the-edges@desk', graph: X.done('v4 SC 05 staged by hand after the creator\'s reference sheet 5 (scripts/sff3d/takes/05-the-edges.mjs).') };
+  return { key: `the-edges@${style || 'desk'}`, graph: X.done('v4 SC 05 staged by hand after the creator\'s reference sheet 5 (scripts/sff3d/takes/05-the-edges.mjs).') };
 }

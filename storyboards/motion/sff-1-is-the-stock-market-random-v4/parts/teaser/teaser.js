@@ -14,6 +14,12 @@ function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), bs = clamp(ch.base || 0), sw = clamp(ch.swing || 0), up = clamp(ch.up || 0), dn = clamp(ch.down || 0), gp = clamp(ch.gap || 0), ep = clamp(ch.ep || 0), Y0 = 520, U = 4.4;
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
+  if (kxOn()) {
+    // a torn black sheet, a red one, and on them the card
+    const k = clamp(bs * 1.6), kk = e(k); if (k <= 0) { c.restore(); return; }
+    sheet(c, 830 + 1900 * (1 - kk), 470, 1560, 960, { lift: 14, rot: .006, kx: { torn: 'l', dark: 1 } }); sheet(c, 820 + 2100 * (1 - kk), 470, 1400, 800, { lift: 12, rot: .02, kx: { col: '#B6333C' } });
+    sheet(c, 800 + 2300 * (1 - kk), 462, 1380, 800, { lift: 14, rot: -.008, kx: { col: '#F7F1E2', clip: [600, -396, .12, 1.5] } }, (g) => { g.fillStyle = 'rgba(206,172,124,' + (.75 * ep).toFixed(2) + ')'; g.fillRect(-690, -400, 1380, 108); });
+  }
   c.save(); c.globalAlpha *= .55 * bs; c.strokeStyle = DESK.gridInk; c.lineWidth = 1; c.beginPath(); for (let gy = 140; gy <= 800; gy += 72) { c.moveTo(150, gy + .5); c.lineTo(1450, gy + .5); } c.stroke(); c.restore();
   c.save(); c.strokeStyle = '#211E1A'; c.lineWidth = 3; c.beginPath(); c.moveTo(150, Y0); c.lineTo(150 + 1300 * e(bs), Y0); c.stroke(); c.restore();
   // ordinary swings, up and down, and where they leave you: a little lower each time
@@ -29,7 +35,7 @@ function draw(c, p, ch, x) {
     const h = 75 * U * e(dn); block3(c, 'down', 1250, top + h / 2, 170, Math.max(1, h), 44, '#AC243C'); c.save(); c.globalAlpha *= clamp(dn * 2 - 1); c.font = SERIF(92, 600); c.fillStyle = DESK.crimson; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('−50%', 1250, end + 100); c.restore(); }
   // and again every year: the gap, smaller steps down
   { const tx = clamp(ch.tax || 0); if (tx > 0) for (let i = 0; i < 4; i++) { const k = clamp(tx * 4 - i); if (k <= 0) continue; const x0 = 200 + i * 62, y0 = Y0 + 8 + i * 46; block3(c, 'tax' + i, x0, y0 + 23, 54, 40 * e(k) + 1, 18, '#AC243C', { a: k }); } }
-  if (ep > 0) { c.save(); c.globalAlpha *= ep; c.font = SERIF(72, 700); c.fillStyle = '#2A2620'; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '4px'; } catch (er) {} c.fillText('EPISODE 2', 894, 420); c.restore(); }
+  if (ep > 0) { c.save(); c.globalAlpha *= ep; c.font = SERIF(72, 700); c.fillStyle = '#2A2620'; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '4px'; } catch (er) {} c.fillText('EPISODE 2', kxOn() ? 800 : 894, kxOn() ? 116 : 420); c.restore(); }
   c.restore();
 }
 

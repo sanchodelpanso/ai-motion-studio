@@ -5,7 +5,7 @@ function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), md = clamp(ch.mid || 0), tl = clamp(ch.tails || 0), lb = clamp(ch.lab || 0);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  h4Bars(c, { grow: ch.grow === undefined ? 1 : ch.grow }); c = pdAbove(c); h4Axis(c, { title: 0 });
+  h4Bars(c, { grow: ch.grow === undefined ? 1 : ch.grow }); c = pdAbove(c); h4Axis(c, { title: 0 }); if (kxOn()) c = pdAbove(c);
   const curve = h4BellPts(), cy = (pct) => H4.base - N_DAYS * Q4.w * npdf((pct - MU) / SIG) / SIG * H4.hd;
   // the middle: where the real bars stand over the curve
   if (md > 0) { const over = (g) => { Q4.cnt.forEach((n, b) => { const pct = -5.5 + (b + .5) * Q4.w, top = H4.base - n * H4.hd, yc = cy(pct); if (Math.abs(pct) < 1 && top < yc - 3) g.rect(H4.x0 + b * H4.bw + 1, top - 1, H4.bw - 2, (yc - top + 1) * e(md)); }); }; c.save(); c.globalAlpha *= .2 * md; c.fillStyle = DESK.crimson; c.beginPath(); over(c); c.fill(); c.restore(); hatch(c, over, '#A01D33', { a: md, gap: 9, lw: 2.8, box: [h4X(-1), 60, 300, 420] }); }

@@ -8,7 +8,7 @@ function draw(c, p, ch, x) {
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), cv = clamp(ch.curve || 0), mu = clamp(ch.mu || 0), wd = clamp(ch.wide || 0), gp = clamp(ch.gaps || 0), sq = clamp(ch.sq || 0), rt = clamp(ch.root || 0), sg = clamp(ch.sig || 0), ws = clamp(ch.wash || 0), bd = clamp(ch.band || 0), t1 = clamp(ch.t1 || 0), t3 = clamp(ch.t3 || 0), sax = clamp(ch.sax || 0), ax = clamp(ch.axis || 0);
   const peak = H4.base - N_DAYS * Q4.w * npdf(0) / SIG * H4.hd, xm = h4X(MU), ys = H4.base - (H4.base - peak) * Math.exp(-.5);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  if (ax > 0) h4Axis(c, { a: ax, title: 0 });
+  if (ax > 0) { h4Axis(c, { a: ax, title: 0, labels: kxOn() ? 1 - sax : 1, woodTitle: 1 }); if (kxOn()) c = pdAbove(c); }
   // the wash: the whole bell, then the middle band (within one sigma) a tone deeper
   if (ws > 0) { const sp = .25 + 5.25 * e(ws); hatch(c, (g) => _blPath(g, MU - sp, MU + sp), DESK.cobalt, { a: .6 * clamp(ws * 3), gap: 17, lw: 2.2, box: [h4X(-5.5), peak - 10, h4X(5.5) - h4X(-5.5), H4.base - peak + 10] }); }
   if (bd > 0) { { c.save(); c.globalAlpha *= .16 * bd; c.fillStyle = DESK.cobalt; c.beginPath(); _blPath(c, MU - SIG, MU + SIG); c.fill(); c.restore(); } hatch(c, (g) => _blPath(g, MU - SIG, MU + SIG), '#16337C', { a: .85 * bd, gap: 17, lw: 3.2, ang: Math.PI / 4, box: [h4X(MU - SIG), peak - 10, 2 * SIG * H4.unit, H4.base - peak + 10] }); c.save(); c.globalAlpha *= bd * .8; c.strokeStyle = '#16337C'; c.lineWidth = 2; c.beginPath(); for (const s of [-1, 1]) { c.moveTo(h4X(MU + s * SIG), ys); c.lineTo(h4X(MU + s * SIG), H4.base); } c.stroke(); c.restore(); }
@@ -31,7 +31,7 @@ function draw(c, p, ch, x) {
   // how sigma is made, on a slip beside the bell: four days as dots on a line; each one's gap from the centre; a square
   // on every gap (the far day's square dwarfs the rest); the squares poured into one of average size; its side is sigma
   const dg = Math.max(gp, sq, rt) * (1 - clamp(ch.gone || 0));
-  if (dg > 0) sheet(c, 1300, 424, 600, 560, { col: '#F8F1E0', lift: 14, a: clamp(dg * 3), rot: .012 }, (g) => {
+  if (dg > 0) sheet(c, 1300, 424, 600, 560, { col: '#F8F1E0', lift: 14, a: clamp(dg * 3), rot: .012, kx: { stack: 2, clip: [236, -268, .12, 1.1] } }, (g) => {
     const u = 112, ay = 128, m0 = -34, days = [-1.45, -.5, .7, 2.25], S2 = Math.sqrt(days.reduce((s, d) => s + d * d, 0) / days.length), fade = 1 - .72 * e(rt);
     caps2(g, 'Four days', -262, -236, { size: 30, w: 600, track: .6 });
     // the axis: percent a day, ticked and named

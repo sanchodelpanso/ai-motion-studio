@@ -1,0 +1,25 @@
+{
+ "$name": "the-bell@collage",
+ "scene": "the-bell",
+ "length": 106.166,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk; drifts towards the right tail at the end.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"decade","type":"decade","about":"The Dow's bars from SC 03, on their axis.","means":"the market's ten years","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"coinday","type":"coinday","about":"A pane of glass over the Dow's bars, marked in felt pen: the two bars of one flip a day (tails red, heads green), then the coin's ten years of twenty small flips a day, the same shape as the bars under it.","means":"a coin makes almost the same shape","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"pushes","type":"pushes","about":"INDEPENDENT PUSHES: small stone arrows, left and right, gathered round zero on an axis, each turning on its own clock; a bell's outline where they add up.","means":"many small independent pushes pile into a bell","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"bell","type":"bell","about":"The cobalt bell over the bars: μ +0.04%, the width arrow, a small drawing of how sigma is made (gaps, squares, root), σ 0.92%; then the bell as a cobalt wash with the tags 1σ · 2 IN 3 DAYS and 3σ · 1 IN 370 DAYS.","means":"the bell is two numbers, and sigma hands out exact odds","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.962,19.615],"ids":["coinday"],"why":"a coin of twenty small flips a day makes almost the same shape as the Dow"},
+  {"at":[19.615,41.535],"ids":["pushes"],"why":"sums of many small pushes pile into a bell, if the pushes are independent"},
+  {"at":[41.535,60.179],"ids":["bell","decade"],"why":"a bell is two numbers: its centre and its width"},
+  {"at":[60.179,82.963],"ids":["bell"],"why":"sigma: the gaps from the centre, squared, averaged, and the root: 0.92%"},
+  {"at":[82.963,106.166],"ids":["bell"],"why":"sigma hands out exact odds: 2 days in 3 within one sigma, 1 day in 370 beyond three"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796150402617}
+}

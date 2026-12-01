@@ -2,7 +2,13 @@
  "$name": "herding",
  "about": "Scene 6's reason, in frame pixels (node at the frame's centre). At the left two ruled boxes of pushes drawn as card arrows: `top` the upper box, twelve stone arrows pointing every way, each turning on its own clock; `lab1` INDEPENDENT under it. `bot` the lower box, the same arrows; `turn` turns them down and crimson, the ones nearest the chart first; `lab2` HERDING; `surge` they push down together. At the right `chart` lays the day they are watching: a candlestick chart (a candle every fifteen minutes), `day` how many candles have formed (10 = noon, −5%; 26 = the close, −12.4%), `five` −5% BEFORE LUNCH.",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
+ },
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part"},
   "news": {"kind":"progress","default":0,"about":"newsprint in the margins"},
@@ -21,5 +27,5 @@
   "five": {"kind":"progress","default":0,"about":"−5% BEFORE LUNCH"}
  },
  "code": {"file":"parts/herding/herding.js"},
- "made": {"by":"hand","at":1796141997174}
+ "made": {"by":"hand","at":1796150355752}
 }

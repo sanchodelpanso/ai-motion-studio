@@ -1,0 +1,23 @@
+{
+ "$name": "the-edges@collage",
+ "scene": "the-edges",
+ "length": 80.659,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down; on obsidian it travels left along the sigma ruler in one move, to Monday.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's paper, dissolving to obsidian on \"Monday\".","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"rule16","type":"rule16","about":"The Rule of 16's end (the rule, the square of days, the coin), leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"edges","type":"edges","about":"The bars and the bell stretched tall so the tails show; 3σ 4σ 5σ on both sides; the twenty days beyond three sigma as crimson balls; a slip over the middle with the counts as they are said (beyond 3σ: the bell expects about 7 days, the Dow had 20; beyond 4σ: once in 63 years, 8; beyond 5σ: once in 7,000 years, 3) and FRI 16 OCT 1987 looped; then, on obsidian, the lit sigma ruler running left past 20σ, Monday's crimson spike at 24.6σ, and the waits.","means":"the bell fails at its edges, and Monday is off its ruler","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[3.85,7.5],"ids":["edges"],"why":"the tails, where the bell makes its boldest promises"},
+  {"at":[7.5,37.592],"ids":["edges"],"why":"beyond 3σ: 20 days where the bell expects 7; beyond 4σ: 8; beyond 5σ: 3, the last on Friday 16 October"},
+  {"at":[37.592,48.82],"ids":["edges"],"why":"Monday's price: down from the bell, steady, then gone: −22.6%"},
+  {"at":[48.82,52.636],"ids":["edges"],"why":"on the ruler: past 5σ, 10σ, 15σ, 20σ, to 24.6σ"},
+  {"at":[52.636,80.659],"ids":["edges"],"why":"Monday 19 October 1987: −22.6%, 24.6σ; the model calls it impossible"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796150444010}
+}

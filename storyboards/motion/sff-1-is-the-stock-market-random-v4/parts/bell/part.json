@@ -2,7 +2,13 @@
  "$name": "bell",
  "about": "Scene 4's bell, in frame pixels (node at the frame's centre), on the histogram's axis (0% at x 800, 150 px a percent, base y 740): `curve` draws the cobalt bell of the Dow's own average and sigma; `mu` the centre line and μ +0.04% in the hand; `wide` an arrow across the shoulders (one sigma either side); `gaps`, `sq`, `root` a small drawing at the right of how sigma is made (four days on an axis of % daily return, their gaps from the centre, the gaps' squares ruled in cobalt, the root of their average), `gone` clears it; `sig` σ 0.92% in the hand with its arrow to the shoulder; `axis` its own axis (when the bars have left), `sax` sigma's ticks; `wash` fills the bell with cobalt hatching, `band` hatches the middle band heavier; `t1` the tag 1σ · 2 IN 3 DAYS, `t3` the two tags 3σ · 1 IN 370 DAYS with their arrows to the tails.",
  "size": [1600,900],
- "params": {},
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
+ },
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part"},
   "curve": {"kind":"progress","default":0,"about":"the bell draws"},
@@ -31,5 +37,5 @@
   "handles": {"kind":"number","default":0,"about":"the bell's two handles: 1 the top, 2 the shoulders, 3 gone"}
  },
  "code": {"file":"parts/bell/bell.js"},
- "made": {"by":"hand","at":1796146318876}
+ "made": {"by":"hand","at":1796150342499}
 }
