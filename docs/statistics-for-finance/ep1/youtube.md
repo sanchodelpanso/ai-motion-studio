@@ -37,7 +37,7 @@ They go one way: fewer things (one chart, one number, two to four words), a red 
 
 **Title (the creator's choice, 2026-12-02): Wall Street Still Uses Math That Says Crashes Can't Happen.** No year in it (tastylive dropped theirs). The first three sentences of the video are this title, inside 20 s.
 
-**Thumbnails to test under it:** **A2** (−22.6% IN ONE DAY, dark, the crash; it replaced A, whose THE MATH: NEVER the creator had to ask about) and **D** (a fact sheet's row VOLATILITY 15.8%, stamped CRASHES NOT INCLUDED, light, no chart): two different ideas, so the winner says which half of the title sells. A2 is the default. B (IT WAS A COIN) and C (WHICH IS REAL?) belong to the coin titles ("Is the Stock Market Random?", "Why the Stock Market Looks Random (Until It Doesn't)") and stay for a later change of title and picture together.
+**Thumbnails to test under it:** **A2** (−22.6% IN ONE DAY, dark, the crash) and **E** (7% CRASHES SINCE BLACK MONDAY: EXPECTED 0, HAPPENED 9, with the nine real falls drawn to scale). A2 is the default. Dropped: A (THE MATH: NEVER, the creator had to ask what it means) and D (CRASHES NOT INCLUDED: "not informative", a slogan over a number with nothing shown). B (IT WAS A COIN) and C (WHICH IS REAL?) belong to the coin titles ("Is the Stock Market Random?", "Why the Stock Market Looks Random (Until It Doesn't)") and stay for a later change of title and picture together.
 
 The board's four chapters became eight, one a scene, so that the description's timestamps are useful (0:00, 0:29, 1:19, 2:32, 4:18, 6:15, 7:35, 8:54). Sixteen tags, 442 of YouTube's 500 characters.
 
