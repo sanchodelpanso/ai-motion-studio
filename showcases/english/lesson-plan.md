@@ -66,7 +66,7 @@ Any step opens from the chapter menu (`Lesson.free`): what the steps before it e
 A reviewer could not tell that the departures board could be pressed, or see the "Next sentence" exercise. One colour now means "your turn" and nothing else has it: an airport sign's yellow (`.ed-act`, `--act` in [editorial.ts](../../src/lesson/editorial.ts)). Step 1 says so under its button ("Yellow means it's your turn").
 
 - **Filled**: the pass's button when it is the thing to do, word tiles, answer chips, the microphone, "Say it", "Next sentence", "Continue", "Done".
-- **Drawn round**: the board's five rows (real buttons over the picture, each lit in turn, with "Tap your flight" hung under the board), the replies, the questions to ask, the carry-on's outline.
+- **Drawn round**: the board's five rows (real buttons over the picture, each lit in turn, with "Tap the flight you heard" pointing up at them), the replies, the questions to ask (the bonus one stays paper), the carry-on's outline. A sentence built wrong has its wrong word in yellow with a ×, to take out.
 - **On the picture**: a yellow arrow over each thing that can go to the carry-on.
 - Everything optional (listen, slow, type instead, download, save) stays paper or navy. The gloss and the "Amy" pills, yellow before, are pale blue.
 

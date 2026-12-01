@@ -24,7 +24,7 @@
   "speech": "device",
   "end": {
    "title": "Demo completed",
-   "text": "You checked in for Lisbon, in English. Any step opens again from the menu at the top left."
+   "text": "You checked in for Lisbon, in English. You can open any step again from the menu, top left."
   },
   "pass": {
    "title": "LHR → LIS · BA502",
@@ -2011,7 +2011,7 @@
     "row": {
      "q": "Which flight did you hear? **Tap its row on the board.**",
      "answer": "BA502",
-     "tap": "Tap your flight",
+     "tap": "Tap the flight you heard",
      "rows": [
       "BA458",
       "BA502",
@@ -2417,7 +2417,7 @@
        "500 ml bottle"
       ]
      },
-     "note": "At the scales you moved the 500 ml bottle to your carry-on. Over 100 ml can’t go through security.",
+     "note": "At the scales you moved the 500 ml bottle to your carry-on. Liquids over 100 ml can’t go through security.",
      "sets": {
       "bottle": "taken"
      }

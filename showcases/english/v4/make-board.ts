@@ -69,7 +69,7 @@ const lesson: LessonFile = {
     states: ['welcome', 'wave', 'listen', 'check', 'skeptic', 'nod', 'explain'],
     // the learner's speech checked by an engine on their own device only (no voice leaves it)
     speech: 'device',
-    end: { title: 'Demo completed', text: 'You checked in for Lisbon, in English. Any step opens again from the menu at the top left.' },
+    end: { title: 'Demo completed', text: 'You checked in for Lisbon, in English. You can open any step again from the menu, top left.' },
     pass: {
       title: 'LHR → LIS · BA502', flight: 'BA502', to: 'Lisbon', seatWas: '14B (Middle)', seatNew: '14A (Window)', stamp: 'Cleared to board',
       goals: [
@@ -117,7 +117,7 @@ const lesson: LessonFile = {
           { a: { label: '14', say: 'four-TEEN', audio: 'n-14' }, b: { label: '40', say: 'FOR-ty', audio: 'n-40' } },
         ],
         row: {
-          q: 'Which flight did you hear? **Tap its row on the board.**', answer: 'BA502', tap: 'Tap your flight', rows: ['BA458', 'BA502', 'BA834', 'BA520', 'BA552'],
+          q: 'Which flight did you hear? **Tap its row on the board.**', answer: 'BA502', tap: 'Tap the flight you heard', rows: ['BA458', 'BA502', 'BA834', 'BA520', 'BA552'],
           wrong: { BA520: 'That’s BA520: **five-twenty**. Listen again: five-**oh**-two.' },
           explain: '**Five-oh-two**: in flight numbers, 0 is said “oh”.',
         },
@@ -183,7 +183,7 @@ const lesson: LessonFile = {
           { text: GOOD, react: { audio: 'a-07-ok' }, why: 'Both questions answered: who packed, and no large liquids.' },
           { text: FRIEND, react: { audio: 'a-07-friend' }, why: 'An honest answer, so Amy has to ask more. In this story you packed the bag yourself: choose that answer.' },
         ],
-        callback: { fact: 'bottle', is: 'carry-on', line: { audio: 'a-07-bottle', warn: ['500 ml bottle'] }, note: 'At the scales you moved the 500 ml bottle to your carry-on. Over 100 ml can’t go through security.', sets: { bottle: 'taken' } },
+        callback: { fact: 'bottle', is: 'carry-on', line: { audio: 'a-07-bottle', warn: ['500 ml bottle'] }, note: 'At the scales you moved the 500 ml bottle to your carry-on. Liquids over 100 ml can’t go through security.', sets: { bottle: 'taken' } },
       },
       passed: 'Both questions answered.',
     },

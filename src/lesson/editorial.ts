@@ -72,6 +72,7 @@ export const ED_CSS = `
 .ed-passwrap { position: absolute; z-index: 6; right: 32px; top: 124px; width: 302px; filter: drop-shadow(0 1px 2px rgba(60, 40, 20, .1)) drop-shadow(0 14px 24px rgba(60, 40, 20, .2)); transition: opacity 240ms; }
 .ed-passwrap .ed-pass { position: relative; right: auto; top: auto; box-shadow: none; }
 .ed-pass .pp-head { display: flex; align-items: center; justify-content: space-between; height: 30px; }
+.ed-pass.cleared .pp-head { opacity: .22; }
 .ed-pass .pp-k { font: 600 21px/1 var(--font); letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
 .ed-pass .pp-bar { width: 88px; height: 30px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px, var(--ink) 13px 14px, transparent 14px 17px); }
 .ed-pass .pp-route { position: relative; margin: 20px 0 0; display: flex; align-items: center; justify-content: center; gap: 12px; font: 700 52px/56px var(--font); letter-spacing: .005em; white-space: nowrap; }
@@ -100,8 +101,10 @@ export const ED_CSS = `
 .ed-pass.tall .pp-seat { gap: 0; } .ed-pass.tall .pp-rule { margin: 14px -6px; } .ed-pass.tall .pp-goals { gap: 6px; margin-top: 10px; } .ed-pass.tall .ed-cta { margin-top: 16px; }
 .ed-pass .pp-fine { margin: 9px 0 -8px; text-align: center; font: 400 17px/21px var(--font); color: var(--ink2); }
 .ed-cta.ed-act:not(:disabled) { font-weight: 600; box-shadow: 0 0 0 1.5px var(--actedge) inset, 0 8px 18px rgba(120, 80, 0, .3); }
-.ed-cta.ed-act.ready::after, .ed-done.ed-act.ready::after { content: ''; position: absolute; inset: -5px; border-radius: 34px; border: 3px solid var(--act); pointer-events: none; animation: ed-ring 1.8s ease-out 3; opacity: 0; }
+.ed-cta.ed-act.ready:not(:disabled)::after, .ed-done.ed-act.ready::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: ed-glow 1.6s ease-out 3; }
+@keyframes ed-glow { 0% { box-shadow: 0 0 0 0 rgba(255, 206, 31, .85); } 100% { box-shadow: 0 0 0 13px rgba(255, 206, 31, 0); } }
 .ed-cta { position: relative; }
+.ed-pass .pp-fine.big { margin: 12px 0 -6px; font: 500 20px/25px var(--font); color: var(--ink); }
 .ed-cta.ready { animation: ed-pop 520ms cubic-bezier(.34, 1.56, .64, 1); }
 .ed-cta.on { background: #33558A; opacity: 1; }
 .ed-cta.on:disabled { opacity: 1; }
@@ -223,7 +226,7 @@ export const ED_CSS = `
 .ed-nextbtn.ed-act { font-weight: 600; animation: ed-pop 520ms cubic-bezier(.34, 1.56, .64, 1); }
 .ed-pips { display: inline-flex; gap: 7px; margin-left: 12px; }
 .ed-pips i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink2); }
-.ed-pips i.now { background: var(--act); box-shadow: inset 0 0 0 2px var(--ink); }
+.ed-pips i.now { background: var(--ink); box-shadow: none; }
 .ed-pips i.done { background: var(--sage); box-shadow: none; }
 
 /* the board's rows to press, over the picture; the thing to do, hung under the board */
@@ -231,14 +234,17 @@ export const ED_CSS = `
 .ed-rowbtn { position: absolute; padding: 0; border: 0; border-radius: 9px; background: rgba(255, 206, 31, .1); box-shadow: inset 0 0 0 2.5px var(--act); cursor: pointer; transition: background 140ms, box-shadow 140ms; animation: ed-row 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * 160ms); }
 .ed-rowbtn:hover, .ed-rowbtn:focus-visible { background: rgba(255, 206, 31, .36); animation: none; }
 .ed-rowbtn.wrong { background: rgba(200, 109, 81, .5); box-shadow: inset 0 0 0 2.5px #E58A68; animation: ed-shake 300ms ease-in-out; }
-.ed-tap { position: absolute; transform: translate(-50%, 0); height: 46px; padding: 0 20px 0 16px; border-radius: 23px; background: var(--act); color: var(--ink); box-shadow: 0 0 0 1.5px var(--actedge) inset, 0 8px 18px rgba(60, 40, 0, .35); font: 600 24px/46px var(--font); white-space: nowrap; display: inline-flex; align-items: center; gap: 9px; pointer-events: none; }
-.ed-tap svg { width: 22px; height: 22px; }
+.ed-tap { position: absolute; transform: translate(-50%, 0); height: 42px; padding: 0 20px; border-radius: 10px; background: var(--ink); color: var(--act); filter: drop-shadow(0 8px 14px rgba(40, 30, 10, .35)); font: 600 24px/42px var(--font); white-space: nowrap; pointer-events: none; }
+.ed-tap::before { content: ''; position: absolute; left: 50%; bottom: 100%; margin: 0 0 -1px -11px; border: 11px solid transparent; border-top: 0; border-bottom: 12px solid var(--ink); }
 @keyframes ed-row { 0%, 70%, 100% { background: rgba(255, 206, 31, .08); } 25% { background: rgba(255, 206, 31, .3); } }
 /* a thing of the picture to move */
 .ed-spot { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; padding: 0; border: 0; border-radius: 50%; background: var(--act); color: var(--ink); box-shadow: 0 0 0 1.5px var(--actedge) inset, 0 5px 12px rgba(60, 40, 0, .34); display: grid; place-items: center; cursor: pointer; animation: ed-bob 2.2s ease-in-out infinite; animation-delay: calc(var(--i) * 180ms); }
 .ed-spot svg { width: 21px; height: 21px; }
 .ed-spot:hover { background: var(--act2); }
 @keyframes ed-bob { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -6px; } }
+.ed-mic.ok:disabled { opacity: 1; }
+.ed-mic.ed-askmic { width: 42px; height: 42px; justify-self: end; margin-right: 2px; }
+.ed-mic.ed-askmic.extra:not(.on):not(.ok) { background: var(--ivory); color: var(--ink); box-shadow: none; }
 .ed-mic.small { width: 40px; height: 40px; }
 .ed-mic.small svg { width: 19px; height: 19px; }
 .ed-microw { margin-top: 16px; display: flex; align-items: center; gap: 14px; min-height: 50px; font: 400 24px/30px var(--font); }
@@ -274,13 +280,13 @@ export const ED_CSS = `
 .ed-why svg { flex: none; width: 19px; height: 19px; margin-top: 2px; }
 .ed-why.warn { color: #8A3A20; }
 .ed-pairs { margin-top: 12px; display: grid; gap: 8px; }
-.ed-pair { display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center; gap: 8px; }
+.ed-pair { display: flex; align-items: center; gap: 10px; }
 .ed-pair .vs { text-align: center; font: 400 15px/1 var(--font); color: var(--ink2); }
-.ed-pairbtn { height: 48px; padding: 0 14px 0 18px; border: 1.5px solid var(--line); border-radius: 13px; background: #fff; color: var(--ink); display: flex; align-items: center; gap: 10px; cursor: pointer; font: 600 24px/1 var(--font); font-variant-numeric: tabular-nums; transition: border-color 150ms, background 200ms; }
-.ed-pairbtn small { font: 400 22px/1 var(--font); color: var(--ink2); }
-.ed-pairbtn svg { width: 20px; height: 20px; margin-left: auto; color: var(--ink2); }
-.ed-pairbtn:hover { border-color: var(--ink); }
-.ed-pairbtn.playing { background: var(--sagepale); border-color: var(--sage); }
+.ed-pairbtn { height: 40px; padding: 0 18px 0 14px; border: 0; border-radius: 20px; background: var(--ivory); color: var(--ink); display: inline-flex; align-items: center; gap: 9px; cursor: pointer; font: 600 22px/1 var(--font); font-variant-numeric: tabular-nums; transition: background 200ms; }
+.ed-pairbtn small { font: 400 21px/1 var(--font); color: var(--ink2); }
+.ed-pairbtn svg { width: 17px; height: 17px; color: var(--ink2); }
+.ed-pairbtn:hover { background: #E6DDC8; }
+.ed-pairbtn.playing { background: var(--sagebg); }
 
 /* polite requests built from tiles */
 .ed-blunt { margin: 12px 0 0; display: flex; align-items: center; gap: 10px; font: 400 24px/30px var(--font); color: #6A6F7A; }
@@ -307,6 +313,9 @@ export const ED_CSS = `
 .ed-pool .ed-tile { background: var(--act); box-shadow: 0 0 0 1.5px var(--actedge) inset, 0 2px 5px rgba(120, 80, 0, .2); }
 .ed-pool .ed-tile:hover:not(:disabled) { background: var(--act2); }
 .ed-build:not(.right):not(.wrong) { box-shadow: inset 0 0 0 2.5px var(--actedge); }
+.stage.editorial .ed-build .ed-tile.out { background: var(--act); box-shadow: 0 0 0 1.5px var(--actedge) inset; }
+.ed-build .ed-tile.out::after { content: '×'; margin-left: 9px; font-weight: 600; }
+.ed-pool.full .ed-tile { background: var(--ivory); box-shadow: inset 0 0 0 1px var(--line); cursor: default; }
 
 /* replies to choose and say */
 .ed-replies { margin-top: 12px; display: grid; gap: 9px; }
@@ -342,14 +351,14 @@ export const ED_CSS = `
 .ed-repack .ed-wrow { margin-top: 2px; } .ed-repack .ed-wbar { margin-top: 5px; }
 .ed-repack .ed-vocab { margin-top: 4px; gap: 6px; } .ed-repack .ed-vchip { height: 38px; padding: 0 13px 0 15px; font-size: 23px; }
 .ed-vocab { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
-.ed-vchip { height: 42px; padding: 0 14px 0 17px; border: 0; border-radius: 21px; background: var(--ivory); color: #7B7F88; font: 400 24px/1 var(--font); display: inline-flex; align-items: center; gap: 9px; cursor: pointer; transition: background 300ms, color 300ms, transform 150ms; }
+.ed-vchip { height: 42px; padding: 0 14px 0 17px; border: 0; border-radius: 21px; background: var(--ivory); color: #5A606D; font: 400 24px/1 var(--font); display: inline-flex; align-items: center; gap: 9px; cursor: pointer; transition: background 300ms, color 300ms, transform 150ms; }
 .ed-vchip svg { width: 20px; height: 20px; }
 .ed-vchip.on { background: var(--sagebg); color: var(--ink); }
 .ed-vchip.on.over { background: #F0CDBD; }
 .ed-vchip.pop { animation: ed-pop 520ms cubic-bezier(.34, 1.56, .64, 1); }
 .ed-packed { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 7px; min-height: 36px; align-items: center; font: 400 20px/25px var(--font); color: var(--ink2); }
 .ed-packed button { height: 36px; padding: 0 9px 0 13px; border: 0; border-radius: 18px; background: var(--ivory); color: var(--ink); font: 400 20px/1 var(--font); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-.ed-packed button svg { width: 15px; height: 15px; opacity: .6; }
+.ed-packed button svg { width: 17px; height: 17px; opacity: .8; }
 .ed-packed button.hot { background: #F3D2C4; color: #8A3317; }
 .ed-tags { position: absolute; z-index: 4; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
 .ed-tag { position: absolute; left: -44px; top: 12px; width: 98px; padding: 20px 6px 9px; border-radius: 9px; background: #E3C79A; color: #A2492D; text-align: center; font: 500 21px/23px var(--font); transform: rotate(16deg); transform-origin: 50% 6px; box-shadow: 0 8px 18px rgba(60, 40, 20, .28); }
@@ -368,7 +377,7 @@ export const ED_CSS = `
 .ed-ghost { position: absolute; z-index: 20; pointer-events: none; filter: drop-shadow(0 14px 14px rgba(40, 30, 20, .35)); transition: transform 120ms; }
 .ed-drop { position: absolute; z-index: 3; border: 3.5px dashed var(--act); border-radius: 26px; pointer-events: none; opacity: 0; transition: opacity 200ms; }
 .ed-drop.on { opacity: .95; }
-.ed-drop span { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); height: 34px; padding: 0 16px; border-radius: 17px; background: var(--act); font: 600 20px/34px var(--font); color: var(--ink); white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
+.ed-drop span { position: absolute; right: 12px; bottom: 12px; height: 34px; padding: 0 16px; border-radius: 17px; background: var(--act); font: 600 20px/34px var(--font); color: var(--ink); white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
 
 /* questions asked aloud; the concourse's map */
 .ed-asks { margin-top: 12px; display: grid; gap: 9px; }
@@ -429,7 +438,7 @@ export const ED_CSS = `
 .ed-sheet .grid b { display: block; font: 500 30px/38px var(--font); }
 .ed-sheet .grid b.todo { color: #A9A596; font-weight: 400; }
 .ed-sheet .ed-stamp { left: auto; right: 90px; top: 26px; transform: rotate(-7deg); font-size: 30px; line-height: 38px; }
-.ed-sheet .paper.end { width: 800px; padding: 44px 56px 40px; text-align: center; }
+.ed-sheet .paper.end { width: 756px; padding: 44px 56px 40px; text-align: center; }
 .ed-sheet .paper.end .ed-stamp { position: static; display: inline-block; left: auto; top: auto; transform: rotate(-3deg); padding: 8px 26px; border-width: 5px; border-radius: 12px; font-size: 62px; line-height: 68px; white-space: nowrap; }
 .ed-sheet .paper.end p { margin: 26px 0 0; font: 400 27px/36px var(--font); color: var(--ink); }
 .ed-sheet .paper.end .tally { margin-top: 26px; padding: 20px 0; border-top: 2px dashed var(--line); border-bottom: 2px dashed var(--line); display: flex; justify-content: center; gap: 64px; }
@@ -437,7 +446,7 @@ export const ED_CSS = `
 .ed-sheet .paper.end .tally small { display: block; font: 500 20px/26px var(--font); color: var(--ink2); }
 .ed-sheet .paper.end .row { margin-top: 28px; display: flex; justify-content: center; gap: 16px; }
 .ed-sheet .paper.end .row button { height: 56px; padding: 0 30px; border: 0; border-radius: 28px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px #C5BCA8; font: 500 26px/1 var(--font); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
-.stage.editorial .ed-sheet .paper.end .row button.ed-act { font-weight: 600; background: var(--act); box-shadow: 0 0 0 1.5px var(--actedge) inset, 0 6px 16px rgba(120, 80, 0, .24); }
+.ed-sheet .paper.end .row button.go { background: var(--ink); color: #fff; box-shadow: 0 8px 18px rgba(27, 42, 74, .3); }
 .ed-sheet .paper.end .row svg { width: 23px; height: 23px; }
 
 .ed-in { animation: ed-in 220ms cubic-bezier(.2, .8, .2, 1) both; }
@@ -472,8 +481,6 @@ const ICON = {
   down: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5v9M6 9l4 4 4-4M4 16.5h12"/></svg>',
   chev: '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>',
   play: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M6.5 4.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L7.7 3.9a.8.8 0 0 0-1.2.7z"/></svg>',
-  // a thing to press: a dot in its ripples
-  tap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></svg>',
   again: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 8A6.2 6.2 0 1 0 16 11.6M16 4v4.2h-4.2"/></svg>',
   x: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
   save: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 3.5h9.5l2.5 2.5v10.5H4z"/><path d="M7 3.5v4h5v-4M7 16.5v-5h6v5"/></svg>',
@@ -763,12 +770,12 @@ export class Pass {
     this.btn.classList.remove('on');
     this.btn.classList.toggle('ed-act', !!c.todo);
     this.btn.innerHTML = `<span>${esc(c.label)}</span>${c.icon ? ICON[c.icon] : ''}`;
-    this.btn.style.fontSize = c.label.length > 20 ? '22px' : '';
+    this.btn.style.fontSize = c.label.length > 20 ? '20.5px' : '';
     this.btn.disabled = !c.enabled;
     if (ready && c.enabled) { this.btn.classList.remove('ready'); void this.btn.offsetWidth; this.btn.classList.add('ready'); }
   }
-  /** A word under the button. */
-  say(text: string) { this.fine.textContent = text; this.fine.hidden = !text; }
+  /** A word under the button (`big`: one to be read, not small print). */
+  say(text: string, big = false) { this.fine.textContent = text; this.fine.hidden = !text; this.fine.classList.toggle('big', big); }
   /** The button while it listens: bars for the voice. */
   listening(): HTMLElement[] {
     this.btn.disabled = true; this.btn.classList.add('on'); this.btn.classList.remove('ed-act', 'ready');
@@ -786,7 +793,7 @@ export class Pass {
     else if (f.seat && (seatNew || f.seatFresh)) seat = `<div class="pp-seat"><span class="was struck${seatNew ? ' now' : ''}">Seat ${esc(p?.seatWas ?? '')}</span>${ICON.next.replace('<svg', '<svg class="arrow" style="transform: rotate(90deg)"')}<span class="got${seatNew ? ' now' : ''}">Seat ${esc(p?.seatNew ?? f.seat)}</span></div>`;
     else seat = `<div class="pp-seat"><span>Seat ${esc(f.seat ? p?.seatNew ?? f.seat : p?.seatWas ?? '')}</span></div>`;
     const goals = p?.goals ?? [], all = goals.length > 0 && goals.every(g => f[g.fact]);
-    this.paper.classList.toggle('all', all); this.paper.classList.toggle('tall', seat.includes('struck'));
+    this.paper.classList.toggle('all', all); this.paper.classList.toggle('cleared', !!f.cleared); this.paper.classList.toggle('tall', seat.includes('struck'));
     this.body.innerHTML = `<div class="pp-head"><span class="pp-k">Boarding pass</span><span class="pp-bar" aria-hidden="true"></span></div>
       <p class="pp-route">${f.cleared ? `<span class="ed-stamp${stampNew ? ' new' : ''}">${esc(p?.stamp ?? 'Cleared to board')}</span>` : ''}<span>${esc(ed?.route?.[0] ?? '')}</span>${ICON.plane}<span>${esc(ed?.route?.[1] ?? '')}</span></p>${seat}
       <div class="pp-rule"></div><span class="pp-k">${goals.length === 3 ? 'Three learning goals' : 'Learning goals'}</span>
@@ -1078,12 +1085,13 @@ export class EdStep {
     const s = h('div', { class: 'ed-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': e.title });
     s.innerHTML = `<div class="paper end"><span class="ed-stamp new">${esc(e.title)}</span>${e.text ? `<p>${rich(e.text)}</p>` : ''}
       <div class="tally"><div><b>${steps}</b><small>steps</small></div><div><b>${done} of ${goals.length}</b><small>goals</small></div><div><b>${n}</b><small>${n === 1 ? 'line said aloud' : 'lines said aloud'}</small></div></div><div class="row"></div></div>`;
-    const row = s.querySelector('.row')!, close = () => { s.remove(); this.doneBtn?.focus(); };
-    const again = h('button', { class: 'ed-act', type: 'button' }, `${ICON.again}<span>${esc(e.again ?? 'Start again')}</span>`), back = h('button', { type: 'button' }, `<span>${esc(e.back ?? 'Back to the recap')}</span>`);
+    const row = s.querySelector('.row')!, close = () => { s.remove(); if (this.doneBtn) { this.doneBtn.hidden = false; this.doneBtn.focus(); } };
+    const again = h('button', { class: 'go', type: 'button' }, `${ICON.again}<span>${esc(e.again ?? 'Start again')}</span>`), back = h('button', { type: 'button' }, `<span>${esc(e.back ?? 'Back to the recap')}</span>`);
     again.onclick = () => { s.remove(); this.c.on.reset(); };
     back.onclick = close; s.onclick = ev => { if (ev.target === s) close(); };
     s.addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
     row.append(again, back);
+    if (this.doneBtn) this.doneBtn.hidden = true;
     this.c.view.append(s); this.cleanup.push(() => s.remove());
     this.c.on.sfx('stamp'); this.later(260, () => this.c.on.chime());
     again.focus({ preventScroll: true });
@@ -1097,7 +1105,7 @@ export class EdStep {
     // a step that asks for a request first has it on the button until it is said
     if (kind === 'next' && !open && this.ctaLabel) { this.fineShown = true; this.c.pass.say(this.checkedBy); this.c.pass.button.classList.remove('ed-go'); this.c.pass.cta({ label: this.ctaLabel, icon: 'mic', enabled: this.ctaOn && !!this.ctaAct, todo: true, act: () => this.ctaAct?.() }, ready); return; }
     this.fineShown = false;
-    if (kind === 'next') { if (this.ed.fine) this.c.pass.say(this.ed.fine); this.c.pass.cta({ label: cta.label, icon: 'next', enabled: open, todo: true, act: () => this.c.on.next() }, ready); this.c.pass.button.classList.toggle('ed-go', true); return; }
+    if (kind === 'next') { if (this.ed.fine) this.c.pass.say(this.ed.fine, true); this.c.pass.cta({ label: cta.label, icon: 'next', enabled: open, todo: true, act: () => this.c.on.next() }, ready); this.c.pass.button.classList.toggle('ed-go', true); return; }
     this.c.pass.button.classList.remove('ed-go');
     const label = this.ctaLabel ?? cta.label, speak = kind === 'speak' && !this.ctaLabel;
     this.fineShown = kind === 'speak' && (speak || !!this.ctaLabel?.startsWith('Say'));
@@ -1300,8 +1308,8 @@ export class EdStep {
       const box = pairBox = h('div', { class: 'ed-pairs' });
       for (const p of e.pairs) {
         const row = h('div', { class: 'ed-pair' });
-        const side = (s: { label: string; say: string; audio: string }) => { const b = h('button', { class: 'ed-pairbtn', type: 'button' }, `<span>${esc(s.label)}</span><small>${esc(s.say)}</small>${ICON.speaker}`); b.onclick = () => { b.classList.add('playing'); void this.model(s.audio).then(() => b.classList.remove('playing')); }; return b; };
-        row.append(side(p.a), h('span', { class: 'vs' }, 'or'), side(p.b)); box.append(row);
+        const side = (s: { label: string; say: string; audio: string }) => { const b = h('button', { class: 'ed-pairbtn', type: 'button' }, `${ICON.play}<span>${esc(s.label)}</span><small>${esc(s.say)}</small>`); b.onclick = () => { box.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); b.classList.add('playing'); void this.model(s.audio).then(() => b.classList.remove('playing')); }; return b; };
+        row.append(side(p.a), side(p.b)); box.append(row);
       }
       card.append(box);
     }
@@ -1309,7 +1317,7 @@ export class EdStep {
     const status = this.statusIn(card);
     const row = e.row, q = e.questions?.[0];
     const finish = (now: boolean) => {
-      task.hidden = true; pair(null);
+      task.hidden = true; pair(null); pairBox?.querySelectorAll('.playing').forEach(x => x.classList.remove('playing'));
       this.c.on.set('lit', 1);
       if (now) { this.c.on.sfx('flap'); void this.tween('boardStep', 0, 1, 1100).then(() => { if (!this.disposed) this.c.on.flowDone(); }); } else this.c.on.set('boardStep', 1);
     };
@@ -1343,12 +1351,12 @@ export class EdStep {
         this.note(row.wrong?.[hit] ?? `That row is ${hit}. Listen again for the flight number.`, true);
       };
       const btns = new Map(flights.map((f, i) => { const b = h('button', { class: 'ed-rowbtn', type: 'button', 'aria-label': `Flight ${f}`, style: `--i: ${i}` }); b.onclick = () => choose(f); rows.append(b); return [f, b] as const; }));
-      const tap = h('div', { class: 'ed-tap' }, `${ICON.tap}<span>${esc(row.tap ?? 'Tap your flight')}</span>`); rows.append(tap);
+      const tap = h('div', { class: 'ed-tap', 'aria-hidden': 'true' }, esc(row.tap ?? 'Tap the flight you heard')); rows.append(tap);
       this.onPhoto.push(a => {
         const ys = flights.map(f => this.at(a, `row-${f}`)?.[1]).filter((y): y is number => y !== undefined).sort((p, q) => p - q), rh = ys.length > 1 ? (ys[ys.length - 1] - ys[0]) / (ys.length - 1) : 30;
         for (const [f, b] of btns) { const l = this.at(a, `rowL-${f}`), r = this.at(a, `rowR-${f}`); if (l && r) Object.assign(b.style, { left: `${l[0].toFixed(1)}px`, top: `${(l[1] - rh / 2 + 1).toFixed(1)}px`, width: `${(r[0] - l[0]).toFixed(1)}px`, height: `${(rh - 2).toFixed(1)}px` }); }
         const bd = this.at(a, 'board');
-        if (bd && ys.length) Object.assign(tap.style, { left: `${bd[0].toFixed(1)}px`, top: `${(ys[ys.length - 1] + rh * .95).toFixed(1)}px` });
+        if (bd && ys.length) Object.assign(tap.style, { left: `${bd[0].toFixed(1)}px`, top: `${(ys[ys.length - 1] + rh * 1.62).toFixed(1)}px` });
       });
       this.clicker = (x, y) => {
         if (found) return false;
@@ -1377,7 +1385,7 @@ export class EdStep {
       status.hidden = true;
       if (this.passed || at >= all.length) {
         setMeter(1);
-        label.innerHTML = `<span>${esc(e.title ?? 'Make it polite')}</span><span class="count">All ${all.length}</span>`;
+        label.innerHTML = `<span>${esc(e.title ?? 'Make it polite')}</span><span class="count">${all.length} of ${all.length} said</span>`;
         body.innerHTML = `<div class="ed-recaps" style="font-size: 22px">${all.map(b => `<p class="ed-note" style="margin-top: 4px; font-size: 27px; line-height: 34px; color: var(--ink)">“${esc(nb(b.tiles.join(' ')))}”</p>`).join('')}</div>${e.softer ? `<p class="ed-note">${rich(e.softer)}</p>` : ''}`;
         return;
       }
@@ -1408,6 +1416,7 @@ export class EdStep {
       const placed: { k: number; el: HTMLButtonElement }[] = [];
       const check = () => {
         line.classList.toggle('empty', !placed.length);
+        line.classList.remove('wrong'); placed.forEach(p => p.el.classList.remove('out')); pool.classList.toggle('full', placed.length >= b.tiles.length);
         // the meter goes over as the sentence grows right
         let ok = 0; while (ok < placed.length && placed[ok].k === ok) ok++;
         setMeter(Math.min(.92, ok / b.tiles.length));
@@ -1415,14 +1424,17 @@ export class EdStep {
         if (placed.every((p, i) => p.k === i)) { built(placed.map(p => p.el)); return; }
         line.classList.remove('wrong'); void line.offsetWidth; line.classList.add('wrong');
         const first = placed.findIndex((p, i) => p.k !== i);
-        this.note(placed[first].k < 0 ? `No “${placed[first].el.textContent}” here${first ? `, after “${b.tiles[first - 1]}”` : ''}.` : first === 0 ? `Start with “${b.tiles[0]}”.` : `After “${b.tiles[first - 1]}” comes another word.`, true);
+        // the first one that is wrong is the one to press
+        const bad = placed[first].el; bad.classList.add('out');
+        this.note(`Take out **${bad.textContent}**: ${first === 0 ? `start with **${b.tiles[0]}**` : `after **${b.tiles[first - 1]}** comes another word`}.`, true);
       };
       for (const tile of tiles) {
         const el = h('button', { class: 'ed-tile', type: 'button' }, esc(nb(tile.t)));
         el.onclick = () => {
           if (line.classList.contains('right')) return;
           const i = placed.findIndex(p => p.el === el);
-          if (i >= 0) { placed.splice(i, 1); pool.append(el); } else { placed.push({ k: tile.k, el }); line.append(el); }
+          if (i >= 0) { placed.splice(i, 1); pool.append(el); } else if (placed.length >= b.tiles.length) return; else { placed.push({ k: tile.k, el }); line.append(el); }
+          el.classList.remove('out');
           check();
         };
         pool.append(el);
@@ -1451,6 +1463,7 @@ export class EdStep {
           if (!said.ok) { m.classList.add('ed-act'); lab.textContent = 'Say it again'; m.append(lab); return; }
           lab.textContent = said.r.check ? `Heard ${said.r.check.heard} of ${said.r.check.of}` : 'Said'; m.append(lab);
           next.classList.add('ed-act');
+          label.querySelector('.ed-pips .now')?.setAttribute('class', 'done');
         };
         void this.model(b.audio, els).then(() => { if (!this.disposed && !m.classList.contains('ok')) { m.disabled = false; m.classList.add('cue', 'ed-act'); lab.textContent = 'Say it'; if (b.use) lab.title = `You’ll use it ${b.use}`; } });
       };
@@ -1559,9 +1572,9 @@ export class EdStep {
       wasOver = isOver; first = false;
       // what is in the carry-on, to take back; a thing flagged for later says so
       const moved = items.filter(it => (knobs[it.knob] ?? 0) > 0);
-      packed.replaceChildren(...(moved.length ? [...moved.map(it => { const b = h('button', { type: 'button', class: it.flag ? 'hot' : '', title: this.passed ? '' : 'Put it back' }, `<span>${esc(it.done ?? it.label)}</span>${this.passed ? '' : ICON.x}`); b.onclick = () => { if (!this.passed) this.c.on.knob(it.knob, 0); }; return b; })] : [asked ? h('span', {}, rich(`Get it to **${lim} kg**: drag things to your carry-on, or tap them.`)) : h('span', {}, `First, ask Amy:<br><b style="font: 400 23px/29px var(--font); color: var(--ink)">“${esc(nb(askText))}”</b>`)]));
+      packed.replaceChildren(...(moved.length ? [...(isOver && !this.passed ? [h('span', { style: 'flex-basis: 100%' }, rich(`Still **${show(over).replace('&nbsp;', ' ')}** over. Move something else.`))] : []), ...moved.map(it => { const b = h('button', { type: 'button', class: it.flag ? 'hot' : '', title: this.passed ? '' : 'Put it back' }, `<span>${esc(it.done ?? it.label)}${it.flag && !this.passed ? ' · take it out' : ''}</span>${this.passed ? '' : ICON.x}`); b.onclick = () => { if (!this.passed) this.c.on.knob(it.knob, 0); }; return b; })] : [asked ? h('span', {}, rich(`Get it to **${lim} kg**: drag things to your carry-on, or tap them.`)) : h('span', {}, `First, ask Amy:<br><b style="font: 400 23px/29px var(--font); color: var(--ink)">“${esc(nb(askText))}”</b>`)]));
       const fl = items.find(it => it.flag && (knobs[it.knob] ?? 0) > 0);
-      flag.hidden = !fl;
+      flag.hidden = !fl || this.passed;
       for (const it of items) spotOf.get(it.knob)!.hidden = !asked || this.passed || (knobs[it.knob] ?? 0) > 0;
       drop.classList.toggle('on', asked && !this.passed);
       if (fl && !flag.dataset.for) { flag.dataset.for = fl.knob; flag.innerHTML = `<div class="ring"></div><div class="lab"><span>${esc(fl.flag ?? '')}</span></div>`; }
@@ -1571,7 +1584,7 @@ export class EdStep {
     this.onPhoto.push(a => {
       const d = this.at(a, 'hang'), hd = this.at(a, 'holdall'), bs = this.at(a, 'bottleSpot');
       if (d) tags.style.transform = `translate(${Math.round(d[0])}px, ${Math.round(d[1])}px)`;
-      if (hd) Object.assign(drop.style, { left: `${Math.round(hd[0] - 148)}px`, top: `${Math.round(hd[1] - 22)}px`, width: '326px', height: '168px' });
+      if (hd) Object.assign(drop.style, { left: `${Math.round(hd[0] - 148)}px`, top: `${Math.round(hd[1] - 6)}px`, width: '326px', height: '152px' });
       for (const it of items) { const p = this.at(a, `item-${it.knob}`); if (p) Object.assign(spotOf.get(it.knob)!.style, { left: `${Math.round(p[0])}px`, top: `${Math.round(p[1] - 78)}px` }); }
       if (bs) Object.assign(flag.style, { left: `${Math.round(bs[0])}px`, top: `${Math.round(bs[1])}px` });
     });
@@ -1644,14 +1657,15 @@ export class EdStep {
   private reply() {
     const e = this.ed, g = this.step.goal, replies = e.replies ?? [];
     const card = this.card('ed-task', 'the reply card');
-    card.append(h('p', { class: 'ed-label' }, `<span>${esc(e.task ?? 'Your answer · tap it, then say it')}</span>`));
+    const head = h('p', { class: 'ed-label' }, `<span>${esc(this.passed ? 'Your answer' : e.task ?? 'Your answer · tap it, then say it')}</span>`);
+    card.append(head);
     const list = h('div', { class: 'ed-replies', role: 'group', 'aria-label': 'Your answer' });
     card.append(list);
     this.statusIn(card);
     const right = g?.kind === 'choice' ? g.answer : undefined;
     let busy = false;
     for (const r of replies) {
-      const b = h('button', { class: `ed-reply${this.passed && r.text === right ? ' right' : ''}`, type: 'button', disabled: this.passed, hidden: this.passed && r.text !== right }, `<span>${esc(r.text)}</span><span class="m">${ICON.mic}</span>`);
+      const b = h('button', { class: `ed-reply${this.passed && r.text === right ? ' right' : ''}`, type: 'button', disabled: this.passed, hidden: this.passed && r.text !== right }, `<span>${esc(r.text)}</span><span class="m">${this.passed ? ICON.check : ICON.mic}</span>`);
       b.onclick = async () => {
         if (busy || this.passed) return;
         busy = true;
@@ -1671,7 +1685,7 @@ export class EdStep {
         if (!j.ok) { this.note(j.note, true); busy = false; list.querySelectorAll<HTMLButtonElement>('.ed-reply:not(.tried)').forEach(x => { x.disabled = false; }); return; }
         if (r.react) await this.sayLine({ ...r.react, amy: r.react.amy ?? (ok ? 'nod' : 'skeptic') }, ok ? 'welcome' : 'listen');
         if (this.disposed) return;
-        if (ok) { b.classList.add('right'); list.querySelectorAll<HTMLElement>('.ed-reply').forEach(x => { if (x !== b) x.hidden = true; }); } else b.classList.add('tried');
+        if (ok) { b.classList.add('right'); b.querySelector('.m')!.innerHTML = ICON.check; head.innerHTML = '<span>Your answer</span>'; list.querySelectorAll<HTMLElement>('.ed-reply').forEach(x => { if (x !== b) x.hidden = true; }); } else b.classList.add('tried');
         if (!ok && r.better && !this.facts['slip-said']) this.c.on.facts({ 'slip-said': r.text, 'slip-better': r.better });
         // what she remembers from the scales: the bottle in the carry-on
         const cb = e.callback;
@@ -1737,7 +1751,7 @@ export class EdStep {
         r.text.innerHTML = `<small>${esc(g.text)}</small>${recall && !done ? `<span class="keys">${a.keys.map(k => `<span>${esc(k)}</span>`).join('')}</span>` : `<span>${esc(g.model ?? '')}</span>`}`;
         r.mic.disabled = done || busy;
         const turn = opened && !done && !busy;
-        r.row.classList.toggle('turn', turn && !g.bonus); r.mic.classList.toggle('ed-act', turn);
+        r.row.classList.toggle('turn', turn && !g.bonus); r.mic.classList.toggle('ed-act', turn && !g.bonus); r.mic.classList.toggle('extra', !!g.bonus);
         if (done) { r.mic.classList.remove('cue', 'on'); r.mic.classList.add('ok'); r.mic.innerHTML = ICON.check; }
       }
     };
@@ -1808,7 +1822,7 @@ export class EdStep {
     this.statusIn(card);
     const open = this.c.lesson.audio?.[t.opening] ? { audio: t.opening } : null;
     if (this.passed) { this.restLine(open ?? undefined); return; }
-    this.starts.push(() => { if (open) void this.sayLine(open).then(() => { if (!this.disposed) { opened = true; paint(); rows.forEach(r => { if (!r.mic.disabled) r.mic.classList.add('cue'); }); } }); else { opened = true; paint(); this.liveLine(t.opening); } });
+    this.starts.push(() => { if (open) void this.sayLine(open).then(() => { if (!this.disposed) { opened = true; paint(); rows.forEach((r, id) => { if (!r.mic.disabled && required.some(x => x.id === id)) r.mic.classList.add('cue'); }); } }); else { opened = true; paint(); this.liveLine(t.opening); } });
   }
 
   // ---- 09 the last call: heard over the hall, three things caught; then its words, what matters lit and the rest greyed ----

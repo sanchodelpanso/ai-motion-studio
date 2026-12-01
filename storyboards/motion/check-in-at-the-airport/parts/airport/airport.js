@@ -150,14 +150,14 @@ function __board(s, v, lit) {
     let [flight, dest, time, gate, early, later] = f, status = late ? later : early, row = null, ink = '#F3EBD8', statusInk = /BOARDING/.test(status) ? '#A9D4B2' : /DEPARTED/.test(status) ? '#8A93A8' : '#F3EBD8';
     if (r === LISBON) {
       if (v < 1 - 1e-3) gate = flipA ? __flapChar(tick) + __flapChar(tick + 5) : '--';
-      if (lit > .5 || late) { row = SAGE; ink = '#FFFFFF'; statusInk = '#FFFFFF'; }
+      if (lit > .5 || late) { row = SAGE; ink = INK; statusInk = INK; }
     }
     if (r === LYON && v > 2 + 1e-3) { gate = flipB ? __flapChar(tick + 2) + __flapChar(tick + 9) : '40'; status = flipB ? 'GATE' : 'GATE CHANGE'; statusInk = '#F0B49E'; }
     const dim = late && r !== LISBON && !(r === LYON && v > 2 + 1e-3) ? .62 : 1;
     [flight, dest, time, gate, status].forEach((text, ci) => {
       for (let k = 0; k < lens[ci]; k++) {
         const tx = pad + (cols[ci] + k) * tw, chr = text[k] ?? '';
-        x.fillStyle = row ? (ci === 3 ? '#F7F3EA' : '#7FAE8B') : '#22335A'; x.globalAlpha = row ? 1 : .95;
+        x.fillStyle = row ? (ci === 3 ? '#F7F3EA' : '#8FBD9B') : '#22335A'; x.globalAlpha = row ? 1 : .95;
         x.beginPath(); x.roundRect(tx + 1.5, ty, tw - 3, th, 4); x.fill();
         x.fillStyle = 'rgba(8, 14, 30, .38)'; x.fillRect(tx + 1.5, ty + th / 2 - 1, tw - 3, 2);
         if (!chr || chr === ' ') continue;

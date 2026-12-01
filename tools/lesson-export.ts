@@ -323,7 +323,7 @@ To try it here: \`npx serve .\` (or \`python3 -m http.server\`) and open the add
 To show it inside another page, frame it:
 
 \`\`\`html
-<iframe src="https://example.com/${board}/index.html" style="width: 100%; aspect-ratio: ${size[0]} / ${size[1]}; border: 0" allow="autoplay; microphone" title="${esc(lesson.title)}"></iframe>
+<iframe src="https://example.com/${board}/index.html" style="width: 100%; aspect-ratio: ${size[0]} / ${size[1]}; border: 0" allow="autoplay; microphone; on-device-speech-recognition" title="${esc(lesson.title)}"></iframe>
 \`\`\`
 ` : `## Use it in a site or app
 
