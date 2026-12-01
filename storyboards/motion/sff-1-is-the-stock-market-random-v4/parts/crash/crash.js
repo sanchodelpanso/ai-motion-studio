@@ -57,6 +57,14 @@ function draw(c, p, ch, x) {
       g.fillStyle = '#17191B'; g.fillText('WORST DAY  −3.2%', bx1 - bw + 26, by + 115);
       g.restore();
     }
+    // what the coin allows over longer waits, each marked on the fall: the line runs far past all of them
+    [[clamp(ch.w1k || 0), -4.1, 'A COIN · 1,000 YEARS', '−4.1%', 452], [clamp(ch.wuni || 0), -6.7, 'A COIN · THE AGE OF THE UNIVERSE', '−6.7%', 540]].forEach(([k, pct, name, val, ry]) => {
+      if (k <= 0) return; const ly = _crY(pct), te = 1 - Math.pow(1 - k, 3);
+      g.save(); g.globalAlpha = k; g.strokeStyle = '#F4EFE4'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(_CR.x0 + 2, ly); g.lineTo(_CR.x0 + 96, ly); g.lineTo(908, ry); g.lineTo(928, ry); g.stroke();
+      g.translate(18 * (1 - te), 0); g.textBaseline = 'middle'; g.textAlign = 'left'; try { g.letterSpacing = '.5px'; } catch (e) {}
+      g.font = SANS(36, 400); g.fillStyle = '#CFC8B8'; g.fillText(name, 942, ry + 1); const nw = g.measureText(name).width; g.font = SANS(40, 600); g.fillStyle = '#F4EFE4'; g.fillText(val, 942 + nw + 26, ry + 1);
+      g.restore();
+    });
   });
   c.restore();
 }

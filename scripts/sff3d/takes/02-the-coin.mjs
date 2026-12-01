@@ -51,6 +51,6 @@ export function build() {
   k('ruler', 'drop', 0, 0); k('ruler', 'drop', often + .2, 0); k('ruler', 'drop', test + 1.3, 4, 'linear');
   X.beat(iff, ['ruler'], 'maybe prices are a coin toss: a coin makes strict predictions, and real days can test them');
   // down beside the coin for its toss, then back above the desk for the rule
-  k('camera', 'view', iff + .7, [800, 450, 1]); k('camera', 'view', toss - .5, [560, 470, 1.45, 50, -8], 'eio'); k('camera', 'view', toss + .9, [560, 470, 1.45, 50, -8]); k('camera', 'view', maybe + .9, [800, 450, 1], 'eio'); k('camera', 'view', L, [812, 450, 1.03], 'linear');
+  k('camera', 'view', iff - .5, [800, 450, 1]); k('camera', 'view', iff + .9, [470, 450, 1.3], 'eio'); k('camera', 'view', toss - .5, [540, 470, 1.45, 50, -8], 'eio'); k('camera', 'view', toss + .9, [540, 470, 1.45, 50, -8]); k('camera', 'view', maybe + .9, [890, 450, .9], 'eio'); k('camera', 'view', L, [900, 452, .92], 'linear');
   return { key: 'the-coin@desk', graph: X.done('v4 SC 02 staged by hand after the creator\'s reference sheet 2 (scripts/sff3d/takes/02-the-coin.mjs).') };
 }

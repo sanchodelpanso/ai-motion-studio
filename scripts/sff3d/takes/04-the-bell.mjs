@@ -44,7 +44,7 @@ export function build() {
   const far = T('far'), sqw = T('squares'), root = T('root'), s092 = T('092'), typ = T('typical');
   go('bell', 'gaps', far - .4, far + 1.4, 0, 1, 'linear'); go('bell', 'sq', sqw - .1, sqw + 2.6, 0, 1, 'linear'); go('bell', 'root', root - .5, root + .7, 0, 1, 'linear');
   go('bell', 'gone', s092 - 1.3, s092 - .6, 0, 1); go('bell', 'sig', s092 - .3, s092 + .9, 0, 1, 'linear');
-  k('camera', 'view', 0, [800, 448, 1.015]); k('camera', 'view', 1.2, [800, 450, 1], 'eio'); k('camera', 'view', far - .6, [800, 450, 1]); k('camera', 'view', far + 1.2, [1170, 420, 1.42], 'eio'); k('camera', 'view', s092 - .8, [1170, 420, 1.42]); k('camera', 'view', s092 + .6, [800, 450, 1], 'eio');
+  k('camera', 'view', 0, [800, 448, 1.015]); k('camera', 'view', 1.2, [800, 450, 1], 'eio'); k('camera', 'view', far - .6, [800, 450, 1]); k('camera', 'view', far + 1.2, [1090, 432, 1.18], 'eio'); k('camera', 'view', s092 - .8, [1090, 432, 1.18]); k('camera', 'view', s092 + .6, [800, 450, 1], 'eio');
   X.beat(far - .5, ['bell'], 'sigma: the gaps from the centre, squared, averaged, and the root: 0.92%');
   // 4d · the odds
   const here = T('here\'s'), odds = T('odds'), one = T('one', 0, 'p0409'), b2 = T('beyond', 0, 'p0409'), beyond = T('beyond', 1, 'p0409'), past = T('past');
@@ -56,6 +56,6 @@ export function build() {
   go('bell', 't3', beyond + .3, beyond + 1.3, 0, 1, 'linear');
   X.beat(once - .4, ['bell'], 'sigma hands out exact odds: 2 days in 3 within one sigma, 1 day in 370 beyond three');
   // never still while the odds are handed out: a slow push in, then out to the whole curve
-  k('camera', 'view', once - .3, [800, 450, 1]); k('camera', 'view', beyond - .3, [800, 492, 1.13], 'linear'); k('camera', 'view', past - .2, [800, 450, 1], 'eio'); k('camera', 'view', L, [860, 462, 1.06], 'eio');
+  k('camera', 'view', once - .3, [800, 450, 1]); k('camera', 'view', beyond - .3, [800, 478, 1.07], 'linear'); k('camera', 'view', past - .2, [800, 450, 1], 'eio'); k('camera', 'view', L, [860, 462, 1.06], 'eio');
   return { key: 'the-bell@desk', graph: X.done('v4 SC 04 staged by hand after the creator\'s reference sheet 4 (scripts/sff3d/takes/04-the-bell.mjs).') };
 }

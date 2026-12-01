@@ -36,12 +36,13 @@ export function build() {
   go('herding', 'top', broke - .5, broke + 1.0, 0, 1, 'linear'); go('herding', 'lab1', indep - .2, indep + .4, 0, 1);
   go('herding', 'bot', people - .4, people + .9, 0, 1, 'linear'); go('herding', 'turn', watch, sell + .5, 0, 1, 'linear');
   go('herding', 'lab2', line - .2, line + .4, 0, 1); go('herding', 'surge', line + .3, dir + .2, 0, 1, 'eio');
+  k('camera', 'view', broke - 1.3, [800, 450, 1]); k('camera', 'view', broke - .1, [800, 262, 1.3], 'eio'); k('camera', 'view', people - 1.0, [800, 262, 1.3]); k('camera', 'view', people + .2, [800, 450, 1], 'eio');
   X.beat(broke - .9, ['herding'], 'the assumption that broke: independent pushes; people herd');
   // 6c · wild days cluster
   const wild = T('wild'), across = T('across'), half = T('half', 0, 'p0606'), s17 = T('17'), storms = T('storms');
   go('herding', 'at.x', wild - .6, wild + .5, 800, -1300, 'eio'); go('herding', 'in', wild + .5, wild + .6, 1, 0);
   k('storms', 'in', 0, 0); go('storms', 'in', wild, wild + .6, 0, 1); go('light', 'mix', wild - .6, wild + .6, 1, 2);
-  go('storms', 'line', wild + .4, across + 3.2, 0, 1, 'linear'); go('storms', 'calm', half - .2, half + .7, 0, 1, 'linear'); go('storms', 'storm', s17 - .2, s17 + .7, 0, 1, 'linear'); go('storms', 'wash', storms - .4, storms + .7, 0, 1, 'linear');
+  go('storms', 'line', wild + .3, across + .6, 0, 1, 'linear'); go('storms', 'calm', half - .2, half + .7, 0, 1, 'linear'); go('storms', 'storm', s17 - .2, s17 + .7, 0, 1, 'linear'); go('storms', 'wash', storms - .4, storms + .7, 0, 1, 'linear');
   X.beat(wild - .3, ['storms'], 'the Dow\'s own sigma swung from 0.5% to 1.7%: wild days cluster');
   // 6d · nine drops since
   const wasnt = T('wasn\'t'), s7 = T('seven-sigma'), since = T('since'), nine = T('nine');

@@ -25,14 +25,14 @@ function draw(c, p, ch, x) {
     const rk = clamp(dots - (th - 2)); if (d.az > th && th > 3 && rk > 0 && dk < 1) { c.save(); c.globalAlpha *= rk * (1 - dk); c.strokeStyle = ink; c.lineWidth = 2.4; c.beginPath(); c.arc(px, py - 15, 23, 0, Math.PI * 2); c.stroke(); c.restore(); }
   }
   // the counts, on a slip over the middle
-  if (sl > 0) sheet(c, 800, 322 - 660 * (1 - e(sl)), 900, 540, { col: DESK.sheet, lift: 16 + 30 * (1 - e(sl)) }, (g) => {
+  if (sl > 0) sheet(c, 800, 340 - 680 * (1 - e(sl)), 900, 590, { col: DESK.sheet, lift: 16 + 30 * (1 - e(sl)) }, (g) => {
     _ED_ROWS.forEach((r, i) => {
-      const y = -186 + i * 112, k1 = clamp(rows - i * 2), k2 = clamp(rows - i * 2 - 1);
+      const y = -210 + i * 112, k1 = clamp(rows - i * 2), k2 = clamp(rows - i * 2 - 1);
       g.save(); g.font = SANS(68, 700); g.fillStyle = '#16140F'; g.textBaseline = 'middle'; g.textAlign = 'left'; try { g.letterSpacing = '.5px'; } catch (er) {}
-      g.globalAlpha = k1; g.fillText(r[0] + ' · BELL', -402, y); g.textAlign = 'right'; g.fillText(r[1], 26, y); g.textAlign = 'left'; g.globalAlpha = k2; g.fillText('· DOW', 62, y); g.textAlign = 'right'; g.fillText(r[2], 402, y);
+      g.globalAlpha = i === 0 ? 1 : k1; g.fillText(r[0] + ' · BELL', -402, y); g.globalAlpha = k1; g.textAlign = 'right'; g.fillText(r[1], 26, y); g.textAlign = 'left'; g.globalAlpha = k2; g.fillText('· DOW', 62, y); g.textAlign = 'right'; g.fillText(r[2], 402, y);
       g.restore(); g.fillStyle = 'rgba(40,34,26,' + (.5 * k1) + ')'; g.fillRect(-402, y + 56, 804, 1.5);
     });
-    if (fri > 0) { g.save(); g.font = SANS(58, 500); g.fillStyle = DESK.crimson; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = clamp(fri * 2); g.fillText('FRI 16 OCT 1987', -60, 184); g.restore(); markerLoop(g, -60, 184, 290, 60, clamp(fri * 2 - .6), { col: DESK.crimson, lw: 8, seed: 7, turns: 1.3 }); handArrow(g, 250, 168, 384, 92, clamp(fri * 2 - 1), { col: DESK.crimson, lw: 5.5, bend: .25, head: 20 }); }
+    if (fri > 0) { g.save(); g.font = SANS(58, 500); g.fillStyle = DESK.crimson; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = clamp(fri * 2); g.fillText('FRI 16 OCT 1987', -60, 178); g.restore(); markerLoop(g, -60, 178, 290, 58, clamp(fri * 2 - .6), { col: DESK.crimson, lw: 8, seed: 7, turns: 1.3 }); handArrow(g, 250, 168, 384, 92, clamp(fri * 2 - 1), { col: DESK.crimson, lw: 5.5, bend: .25, head: 20 }); }
   });
   // Friday's own ball, pointed at from the slip
   if (fri > .6 && dk < 1) { const f = _ED[1].j === N_DAYS - 1 ? _ED[1] : _ED.find(d => d.j === N_DAYS - 1); handArrow(c, 354, 540, h4X(f.r) + 24, H4.base - 62 - f.lv * 23, clamp(fri * 2.5 - 1.5) * (1 - dk), { col: DESK.crimson, lw: 3.5, bend: .2, head: 15 }); }

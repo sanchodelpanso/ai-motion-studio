@@ -15,7 +15,7 @@ function draw(c, p, ch, x) {
     if (q > 0) { c.save(); c.translate(0, up); handArrow(c, 690, 470, 782, 470, q, { col: DESK.cobalt, lw: 6, bend: -.2, head: 22 }); hand(c, '× ?', 692, 420, { size: 86, col: DESK.cobalt, k: q }); c.restore(); }
   }
   // ---- variances add: 252 day-squares make a square sixteen days on a side ----
-  const gk = (1 - rule) * clamp(sq * 40);
+  const ex = clamp(ch.ex || 0), gk = (1 - clamp(cols * 3)) * clamp(sq * 40);
   if (gk > 0) {
     const G0 = [470, 236], CELL = 26, n = Math.round(252 * clamp((sq - .03) / .97));
     c.save(); c.globalAlpha *= gk;
@@ -28,7 +28,9 @@ function draw(c, p, ch, x) {
     if (full > 0) { c.save(); c.globalAlpha *= gk * full; c.strokeStyle = '#2B2824'; c.lineWidth = 3; c.lineCap = 'round'; const bx = G0[0] + 16 * CELL + 22; c.beginPath(); c.moveTo(bx - 10, G0[1]); c.lineTo(bx, G0[1]); c.lineTo(bx, G0[1] + 16 * CELL * e(full)); c.lineTo(bx - 10, G0[1] + 16 * CELL * e(full)); c.stroke(); c.restore(); }
     const r1 = clamp(rt), r2 = clamp(rt - 1);
     if (r1 > 0) { c.save(); c.globalAlpha *= gk * r1; c.font = SERIF(84, 500); c.fillStyle = '#2B2824'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('√252 = 15.87', 960, 380 + 10 * (1 - e(r1))); c.restore(); }
-    if (r2 > 0) hand(c, '≈ 16', 1010, 590, { size: 190, col: DESK.cobalt, k: r2, a: gk });
+    if (r2 > 0) hand(c, '≈ 16', 1010, 560, { size: 170, col: DESK.cobalt, k: r2, a: gk });
+    // the fact sheet's own number through the rule
+    if (ex > 0) { c.save(); c.globalAlpha *= gk * ex; c.textBaseline = 'middle'; c.textAlign = 'left'; c.font = SANS(92, 700); const p1 = '15.8%  ÷  16  ≈  ', w1 = c.measureText(p1).width, w2 = c.measureText('1% a day').width, x0 = 800 - (w1 + w2) / 2; c.fillStyle = DESK.ink; c.fillText(p1, x0, 796 + 10 * (1 - e(ex))); c.fillStyle = DESK.cobalt; c.globalAlpha *= clamp(ex * 2 - 1); c.fillText('1% a day', x0 + w1, 796); c.restore(); }
   }
   // ---- the rule ----
   if (rule > 0) {
@@ -60,7 +62,7 @@ function draw(c, p, ch, x) {
     if (s12 > 0) { const ny = 560; c.save(); c.font = '900 78px Georgia, "Times New Roman", serif'; const lx = 800 + c.measureText('MARKET PLUNGES 1.2%').width / 2 - c.measureText('1.2%').width / 2 + 2; c.restore(); markerLoop(c, lx, ny - 84, 128, 62, clamp(s12 * 1.6), { col: DESK.cobalt, lw: 8, turns: 1.15, seed: 3 }); handArrow(c, 1330, ny + 150, lx + 60, ny - 26, clamp(s12 * 2 - .7), { col: DESK.cobalt, lw: 5, bend: .25, head: 20 }); hand(c, '≈ 1.2σ', 1250, ny + 232, { size: 124, col: DESK.cobalt, k: clamp(s12 * 2 - 1) }); }
   }
   // ---- what the rule stands on ----
-  if (cn > 0) coin3(c, 150, 322, 112, { turn: ch.flip || 0, lift: (1 - e(cn)) * 140, a: clamp(cn * 2.5) });
+  if (cn > 0) coin3(c, 134, 246, 104, { turn: ch.flip || 0, lift: (1 - e(cn)) * 140, a: clamp(cn * 2.5) });
   c.restore();
 }
 

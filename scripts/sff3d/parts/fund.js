@@ -50,11 +50,11 @@ function draw(c, p, ch, x) {
   if (wr > 0) { const wy = sy - sh / 2 + 300 + 5 * 74; markerLoop(c, sx + sw / 2 - 66 - 72, wy - 2, 132, 50, wr, { col: DESK.crimson, lw: 7.5, turns: 1.2, seed: 6 }); }
   if (hs > 0) { const wy = sy - sh / 2 + 300 + 5 * 74; handArrow(c, 1322, wy + 14, 1256, wy + 2, clamp(hs * 2), { col: '#8E1A2C', lw: 5, bend: .2, head: 20 }); hand(c, 'what it', 1336, wy + 30, { size: 62, col: '#8E1A2C', k: clamp(hs * 2 - .4) }); hand(c, 'really did', 1336, wy + 86, { size: 62, col: '#8E1A2C', k: clamp(hs * 2 - 1) }); }
   // the third: calm does not last (its own sigma, month by month, on a slip)
-  if (cm > 0) sheet(c, 300, 752 + 300 * (1 - (1 - Math.pow(1 - cm, 3))), 400, 230, { rot: -.035, col: '#F3E9D3', lift: 14, a: cm, r: 6 }, (g) => {
-    const X = (i) => -170 + i / (_FS.v.length - 1) * 340, Y = (v) => 78 - (v - _FS.lo) / (_FS.hi - _FS.lo) * 132;
-    let run = null; _FS.v.forEach((v, i) => { const hot = v > 1.08; if (hot && run === null) run = i; if ((!hot || i === _FS.v.length - 1) && run !== null) { if (i - run > 1) { g.fillStyle = 'rgba(180,35,58,.3)'; g.fillRect(X(run) - 5, -64, X(i) - X(run) + 10, 150); } run = null; } });
+  if (cm > 0) sheet(c, 286, 842 + 240 * (1 - (1 - Math.pow(1 - cm, 3))), 400, 176, { rot: -.03, col: '#F3E9D3', lift: 14, a: cm, r: 6 }, (g) => {
+    const X = (i) => -170 + i / (_FS.v.length - 1) * 340, Y = (v) => 62 - (v - _FS.lo) / (_FS.hi - _FS.lo) * 96;
+    let run = null; _FS.v.forEach((v, i) => { const hot = v > 1.08; if (hot && run === null) run = i; if ((!hot || i === _FS.v.length - 1) && run !== null) { if (i - run > 1) { g.fillStyle = 'rgba(180,35,58,.3)'; g.fillRect(X(run) - 5, -44, X(i) - X(run) + 10, 114); } run = null; } });
     inkLine(g, _FS.v.map((v, i) => [X(i), Y(v)]), { col: '#211E1A', lw: 3.2 });
-    caps2(g, 'calm', -170, -88, { size: 22, w: 600, col: DESK.inkSoft }); caps2(g, 'storm', 170, -88, { size: 22, w: 600, col: '#8E1A2C', align: 'right' });
+    caps2(g, 'calm', -176, -64, { size: 26, w: 600, col: DESK.inkSoft }); caps2(g, 'storm', 176, -64, { size: 26, w: 600, col: '#8E1A2C', align: 'right' });
   });
   c.restore();
 }

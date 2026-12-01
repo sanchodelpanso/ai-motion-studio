@@ -19,6 +19,10 @@
   {"at":[24.842,45.713],"ids":["fund"],"why":"the fund's fact sheet: the same math sits in one number, volatility"},
   {"at":[45.713,52.401],"ids":["title"],"why":"the question: is the stock market random?"}
  ],
- "dim": "3d",
- "made": {"by":"hand","at":1796123106675}
+ "made": {
+  "by": "hand",
+  "at": 1796125406507,
+  "notes": "v4 SC 01 staged by hand after the creator's reference sheet 1 (scripts/sff3d/takes/01-impossible-day.mjs)."
+ },
+ "dim": "3d"
 }

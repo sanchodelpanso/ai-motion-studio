@@ -14,6 +14,7 @@ export function build() {
 
   // SC 04's end: the washed bell gives way to the bars and the curve again
   for (const [ch, v] of END16) k('rule16', ch, 0, v);
+  k('edges', 'axis', 0, 0); go('edges', 'axis', .6, 1.5, 0, 1);
   go('rule16', 'at.x', .1, 1.1, 800, -1300, 'eio'); go('rule16', 'in', 1.1, 1.2, 1, 0); k('edges', 'in', 0, 1); go('edges', 'bars', .5, 1.5, 0, 1); go('edges', 'curve', .7, 1.6, 0, 1);
   k('light', 'k', 0, 1); go('light', 'mix', .1, 1.4, 0, 1);
   k('camera', 'view', 0, [800, 452, 1.02]); k('camera', 'view', 1.4, [800, 450, 1], 'eio');

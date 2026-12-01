@@ -13,8 +13,10 @@
   "floor": {"kind":"progress","default":1,"about":"the trading floor behind the grid"},
   "peel": {"kind":"progress","default":0,"about":"the sheet peels away (0 lying … 1 gone)"},
   "page": {"kind":"progress","default":1,"about":"the ink on the page under the sheet"},
-  "after": {"kind":"progress","default":1,"about":"the days after the fall, on the page"}
+  "after": {"kind":"progress","default":1,"about":"the days after the fall, on the page"},
+  "w1k": {"kind":"progress","default":0,"about":"A COIN · 1,000 YEARS −4.1%, marked on the fall"},
+  "wuni": {"kind":"progress","default":0,"about":"A COIN · THE AGE OF THE UNIVERSE −6.7%, marked on the fall"}
  },
  "code": {"file":"parts/crash/crash.js"},
- "made": {"by":"hand","at":1796123105850}
+ "made": {"by":"hand","at":1796125402268}
 }

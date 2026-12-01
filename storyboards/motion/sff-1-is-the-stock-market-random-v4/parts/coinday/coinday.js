@@ -14,12 +14,12 @@ function draw(c, p, ch, x) {
   if (vel <= 0) { c.restore(); return; }
   const vy = 462 - 780 * (1 - e(vel));
   // the vellum: the Dow's bars show through it, more when the two shapes are compared
-  sheet(c, 800, vy, 1180, 720, { col: 'rgba(240,232,214,' + (.9 - .5 * clr).toFixed(2) + ')', lift: 18 + 30 * (1 - e(vel)), edge: 'rgba(150,138,116,.55)', r: 2 }, (g) => {
+  sheet(c, 800, vy, 1100, 720, { col: 'rgba(240,232,214,' + (.9 - .5 * clr).toFixed(2) + ')', lift: 18 + 30 * (1 - e(vel)), edge: 'rgba(150,138,116,.55)', r: 2 }, (g) => {
     g.translate(-800, -462);
     // its own printed register: a base line, a tick at each percent, corner marks
     g.strokeStyle = 'rgba(60,52,40,.75)'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(h4X(-3.7), H4.base + 1); g.lineTo(h4X(3.7), H4.base + 1); for (let v = -3; v <= 3; v++) { g.moveTo(h4X(v), H4.base + 1); g.lineTo(h4X(v), H4.base + 12); } g.stroke();
     g.font = SANS(24, 500); g.fillStyle = 'rgba(60,52,40,.8)'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (const v of [-2, 0, 2]) g.fillText((v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%', h4X(v), H4.base + 34);
-    g.strokeStyle = 'rgba(60,52,40,.45)'; g.lineWidth = 1.4; g.beginPath(); for (const [mx, my] of [[232, 124], [1368, 124], [232, 800], [1368, 800]]) { g.moveTo(mx - 14, my); g.lineTo(mx + 14, my); g.moveTo(mx, my - 14); g.lineTo(mx, my + 14); } g.stroke();
+    g.strokeStyle = 'rgba(60,52,40,.45)'; g.lineWidth = 1.4; g.beginPath(); for (const [mx, my] of [[276, 124], [1324, 124], [276, 800], [1324, 800]]) { g.moveTo(mx - 14, my); g.lineTo(mx + 14, my); g.moveTo(mx, my - 14); g.lineTo(mx, my + 14); } g.stroke();
   });
   c.save(); c.translate(0, vy - 462);
   const TILE = 15, card = { col: '#C3B9A2', gap: 4, depth: 10 };
@@ -33,11 +33,11 @@ function draw(c, p, ch, x) {
     if (n < _CD1.length && f > .5 && two <= 0) { const s = _CD1[n], u = eio((f - .5) / .5), tx = lerp(800, h4X(s), u), ty = lerp(330, H4.base - cnt[s] * TILE, u) - Math.sin(Math.PI * u) * 40; slabBars(c, tx - 34, ty, 68, [TILE], { ...card, a: solo, col: '#B3A283' }); }
     // the coin, flipping once a day; then ten years of days at once
     if (two < 1) { const face = (i) => i < 0 ? 0 : _CD1[Math.min(i, _CD1.length - 1)] > 0 ? 0 : .5, u = n < _CD1.length ? e(Math.min(1, f / .5)) : 1, turn = n < _CD1.length ? lerp(face(n - 1), face(n) + 1, u) : face(_CD1.length - 1); coin3(c, 800, 250, 74, { turn, a: solo * (1 - two) }); }
-    c.save(); c.globalAlpha *= solo * clamp(fl) * (1 - two * .0); c.font = SANS(30, 500); c.fillStyle = '#3A3329'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('TAILS  −1%', h4X(-1), H4.base + 78); c.fillText('HEADS  +1%', h4X(1), H4.base + 78); c.restore();
+    c.save(); c.globalAlpha *= solo * clamp(fl) * (1 - two * .0); c.font = SANS(27, 600); c.fillStyle = '#3A3329'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('TAILS  −1%', h4X(-1), H4.base + 64); c.fillText('HEADS  +1%', h4X(1), H4.base + 64); c.restore();
   }
   // ---- twenty small flips a day ----
   if (many > 0) {
-    const n = Math.floor(days), f = days - n, row = (d, k) => flip(77 + d * 31, k), cur = Math.min(n, 9), X20 = (k) => 287 + k * 54, cnt = new Array(21).fill(0);
+    const n = Math.floor(days), f = days - n, row = (d, k) => flip(77 + d * 31, k), cur = Math.min(n, 9), X20 = (k) => 306 + k * 52, cnt = new Array(21).fill(0);
     for (let d = 0; d < Math.min(n, 10); d++) cnt[(coinDay(77, d, 20) + 20) / 2]++;
     // the row of twenty: each shows heads or tails, turning over for the next day
     for (let k = 0; k < 20; k++) {

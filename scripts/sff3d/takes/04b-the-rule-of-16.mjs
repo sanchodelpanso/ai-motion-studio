@@ -2,7 +2,7 @@
 // squares (252 of them, sixteen on a side), the rule, three funds divided by sixteen, the news read with it, the coin.
 import { take } from '../kit.mjs';
 export const BOARD = 'sff-1-is-the-stock-market-random-v4';
-export const END16 = [['in', 1], ['a', 2], ['q', 1], ['out1', 1], ['sq', 1], ['root', 2], ['rule', 1], ['cols', 3], ['res', 3], ['colsOut', 1], ['news', 1], ['sig12', 1], ['coin', 1], ['flip', 1.5]];
+export const END16 = [['in', 1], ['a', 2], ['q', 1], ['out1', 1], ['sq', 1], ['root', 2], ['rule', 1], ['cols', 3], ['res', 3], ['ex', 1], ['colsOut', 1], ['news', 1], ['sig12', 1], ['coin', 1], ['flip', 1.5]];
 
 export function build() {
   const X = take(BOARD, 'the-rule-of-16'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
@@ -27,11 +27,11 @@ export function build() {
   go('rule16', 'out1', indep - .7, indep + .2, 0, 1, 'eio');
   k('rule16', 'sq', 0, 0); k('rule16', 'sq', vars - .3, 0); k('rule16', 'sq', vars + .1, .03, 'linear'); k('rule16', 'sq', add - .1, .03); k('rule16', 'sq', days + .9, 1, 'linear');
   k('rule16', 'root', 0, 0); k('rule16', 'root', root2 - .3, 0); k('rule16', 'root', root2 + .5, 1, 'linear'); k('rule16', 'root', sixteen - .3, 1); k('rule16', 'root', sixteen + .6, 2, 'linear');
-  k('camera', 'view', vars - .4, [800, 450, 1]); k('camera', 'view', add + 1.2, [830, 452, 1.14], 'eio');
+  k('camera', 'view', vars - .4, [800, 450, 1]); k('camera', 'view', vars + 1.0, [690, 452, 1.3], 'eio'); k('camera', 'view', root2 - .4, [700, 452, 1.26], 'linear'); k('camera', 'view', root2 + .8, [830, 452, 1.14], 'eio');
   X.beat(indep - .5, ['rule16'], 'independent days: their squares add, so 252 days make a square about 16 days on a side');
   // the rule
   const rule = T('rule', 0, 'p0804'), divide = T('divide', 0, 'p0804');
-  go('rule16', 'rule', rule - .5, rule + .4, 0, 1); k('camera', 'view', rule - .6, [830, 452, 1.14]); k('camera', 'view', rule + .6, [800, 450, 1], 'eio');
+  go('rule16', 'rule', rule - .5, rule + .4, 0, 1); k('camera', 'view', rule - .6, [830, 452, 1.14]); k('camera', 'view', rule + .6, [800, 450, 1], 'eio'); go('rule16', 'ex', divide - .3, divide + 1.2, 0, 1, 'linear');
   go('light', 'mix', rule - .5, rule + .7, 1, 2);
   X.beat(rule - .4, ['rule16'], 'the Rule of 16: annual volatility ÷ 16 ≈ a typical day');
   // three funds

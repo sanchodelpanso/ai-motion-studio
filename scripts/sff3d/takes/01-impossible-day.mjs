@@ -22,6 +22,7 @@ export function build() {
   // the model's own worst day
   const s2 = S('p0102'), day = T('day', 0, 'p0102');
   go('crash', 'tag', day - .1, day + .7, 0, 1, 'eout');
+  go('crash', 'w1k', T('thousand') - .4, T('thousand') + .5, 0, 1, 'eout'); go('crash', 'wuni', T('universe') - .4, T('universe') + .5, 0, 1, 'eout');
   X.beat(s2.t, ['crash'], 'the math says a day like that should not happen: a coin\'s worst day in ten years is −3.2%');
   // 1b · the sheet peels away: the sunlit page under it
   const s3 = S('p0103'), thrown = T('thrown');
