@@ -1249,7 +1249,6 @@ export class EdStep {
     const ph = this.phrase(card, p);
     this.statusIn(card);
     this.props();
-    if (this.passed) { this.restLine(e.reply ?? e.say?.[0]); ph.spans.forEach(s => s.classList.add('heard')); return; }
     const len = this.c.lesson.audio?.[p.audio]?.seconds ?? 2.5;
     const go = async () => {
       const said = await this.listen(ph, p.rec, len * 1.25 + .9);
@@ -1266,6 +1265,7 @@ export class EdStep {
       this.c.on.flowDone();
       this.setCta(go, true, 'Say it again');
     };
+    if (this.passed) { this.restLine(e.reply ?? e.say?.[0]); ph.spans.forEach(s => s.classList.add('heard')); this.ctaAct = go; this.ctaLabel = 'Say it again'; return; }
     this.setCta(go, false);
     this.starts.push(() => { void this.sayLine(e.say?.[0] ?? { audio: '' }).then(() => this.wait(250)).then(() => ph.play()).then(() => { if (!this.disposed && !this.passed) this.setCta(go, true, null, true); }); });
   }
@@ -1506,7 +1506,7 @@ export class EdStep {
       const said = await this.listen(ph, p.rec, len * 1.25 + .9), own = said.r.check?.text ?? '';
       if (this.disposed) return;
       // their own words for it, where they could be heard: a window asked for another way is answered as it sounds
-      if (said.r.check && said.r.check.share < .6 && /window/i.test(own)) { this.tries = 0; ph.spans.forEach(s => s.classList.remove('missed', 'heard')); void granted(sentence(own), !isPolite(own)); return; }
+      if (said.r.check && said.r.check.share < .6 && /window/i.test(own)) { this.tries = 0; ph.spans.forEach(s => s.classList.remove('missed', 'heard')); if (p.rec) this.c.on.facts({ [`heard-${p.rec}`]: '' }); void granted(sentence(own), !isPolite(own)); return; }
       this.note(said.note, said.warn);
       if (!said.ok) { type.hidden = false; this.setCta(speak, true, 'Say it again', true); return; }
       void granted(model, false);

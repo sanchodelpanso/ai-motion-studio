@@ -2,50 +2,25 @@
  "model": "voxcpm2",
  "voices": {
   "amy": {
-   "profile": "cd9aadbc",
-   "name": "Airport lesson · Amy (check-in agent)",
-   "seed": 33,
-   "description": "A friendly British woman in her thirties, an airline check-in agent at a London airport. Warm, clear and professional voice, standard southern English accent, natural pace.",
-   "f0": 251
+   "profile": "ac057fd7",
+   "name": "Airport lesson · Amy, studio",
+   "seed": 3700,
+   "description": "Young woman, standard southern British English accent, warm, friendly, studio quality.",
+   "f0": 216
   },
   "you": {
-   "profile": "97d56619",
-   "name": "Airport lesson · Traveller (model lines)",
-   "seed": 33,
-   "description": "A young British man in his twenties, a traveller at the airport. Clear, friendly and relaxed voice, standard southern English accent, natural pace.",
-   "f0": 129
+   "profile": "70721442",
+   "name": "Airport lesson · Traveller, studio",
+   "seed": 1646,
+   "description": "Man in his late twenties, modern RP British accent, polite and relaxed, natural, clear studio recording.",
+   "f0": 106
   },
   "pa": {
-   "profile": "818d3abf",
-   "name": "Airport lesson · Announcer",
-   "seed": 22,
-   "description": "A calm middle-aged British man, an airport public address announcer. Formal, clear and steady voice, standard English accent, measured pace.",
-   "f0": 132
+   "profile": "9d421f02",
+   "name": "Airport lesson · Announcer, studio",
+   "seed": 1234,
+   "description": "Woman, British accent, formal airport announcer, calm, clear, studio quality.",
+   "f0": 175
   }
- },
- "seeds": {
-  "y-window": 269703,
-  "y-move": 896915,
-  "a-08-open": 649757,
-  "y-boarding": 685413,
-  "y-gate": 478618,
-  "y-coffee": 446754,
-  "y-blunt": 292245
- },
- "directions": {
-  "y-window": "slow",
-  "y-move": "slow",
-  "y-boarding": "slow",
-  "m-fly": "slow",
-  "m-window": "slow",
-  "m-packed": "slow",
-  "n-14": "slow",
-  "n-40": "slow",
-  "n-502": "slow",
-  "n-520": "slow",
-  "n-1010": "slow",
-  "v-over": "slow",
-  "v-fee": "slow",
-  "v-within": "slow"
  }
 }

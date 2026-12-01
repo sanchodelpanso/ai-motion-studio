@@ -65,6 +65,7 @@ def judge(f, line):
     short = len(line['text'].split()) < 3
     dist = float(np.linalg.norm(timbre(yt) - R['timbre']))
     s = 6. * wrong + max(0, off - 1.2) * (.3 if short else .7) + dist * .05 + (0 if short else abs(pace - line['pace']) * 1.1) + max(0, -22 - m['b5']) * .1 + max(0, m['floor'] + 42) * .06
+    if not m['f0']: s += 3.  # (no pitch found: a creak or a whisper)
     s += 4. * cut + (2. if m['clip'] else 0) + sum(max(0, g - .75) for g in gaps) * 1.5 + (sum(1 for g in gaps if g > .3) > max(0, stops)) * 1. + (max(0, 2 - m['sd']) if not short else 0) + max(0, m['sd'] - 7) * .5
     return {'score': round(float(s), 2), 'wrong': int(wrong), 'heard': heard if wrong else '', 'pace': round(pace, 2), 'f0': m['f0'], 'sd': m['sd'], 'b5': m['b5'], 'floor': m['floor'], 'seconds': round(secs, 2), 'timbre': round(dist, 1), 'cut': bool(cut)}
 
@@ -75,12 +76,14 @@ for line in lines:
     was = book.get(lid)
     if was and lid not in AGAIN and was['text'] == line['text'] and was['profile'] == profile and os.path.exists(os.path.join(RUNS, was['file'])): continue
     rnd = random.Random(zlib.crc32(f'{lid}{profile}{"again" if lid in AGAIN else ""}{was["seed"] if was and lid in AGAIN else ""}'.encode()))
-    best = None
-    for k in range(TAKES * 2):
+    again = lid in AGAIN and was and was['text'] == line['text'] and was['profile'] == profile and os.path.exists(os.path.join(RUNS, was['file']))
+    best = {**judge(os.path.join(RUNS, was['file']), line), 'seed': was['seed'], 'file': was['file'], **({'direction': was['direction']} if was.get('direction') else {})} if again else None
+    quick = again and best['pace'] > line['pace'] + .5
+    for k in range(TAKES if again else TAKES * 2):
         # (a second round only where the first found nothing good; what the learner repeats is directed to go slower every
         # other take, as a short line comes out fast whatever its reference)
         if k >= TAKES and best and best['wrong'] == 0 and best['score'] < 5: break
-        seed, slow = rnd.randint(100000, 999999), 'slow' if line.get('slow') and k % 2 else 'speaking calmly and a little slower' if k >= TAKES and not line.get('slow') and best and best['pace'] > line['pace'] + 1 else None
+        seed, slow = rnd.randint(100000, 999999), ['slow', 'very slow', None][k % 3] if quick else 'slow' if line.get('slow') and k % 2 else 'speaking calmly and a little slower' if k >= TAKES and not line.get('slow') and best and best['pace'] > line['pace'] + 1 else None
         f = os.path.join(RUNS, f'{lid}-{seed}.wav')
         speak(line['text'], f, seed, profile, slow)
         j = {**judge(f, line), 'seed': seed, 'file': os.path.basename(f), **({'direction': slow} if slow else {})}
@@ -93,11 +96,12 @@ for line in lines:
     print(f"{lid:14} {best['score']:5} {best['seconds']:5}s {best['pace']:4} syl/s {best['f0']} Hz b5 {best['b5']} wrong {best['wrong']} {best['heard']}", flush=True)
 
 # ---- mastering: the takes chosen, made into what the lesson plays (master/<id>.wav, 48 kHz 24-bit) ----
-from pedalboard import Pedalboard, HighpassFilter, LowpassFilter, HighShelfFilter, PeakFilter, Limiter
+from pedalboard import Pedalboard, HighpassFilter, LowpassFilter, HighShelfFilter, PeakFilter
 SR = 48000
 OUT = os.path.join(RUNS, 'master'); os.makedirs(OUT, exist_ok=True)
-#: A studio voice's 5–8 kHz against its whole, dB: a voice short of it is given a little air, its own sound lifted.
-AIR = -19.
+#: A studio voice's 5–8 kHz against its whole over a set of lines, dB (measured on two real recordings: −18 and −13; this
+#: is their dull side, so nothing hisses): a voice short of it is given a little air, one past it is softened.
+BRIGHT = -17.5
 
 
 def speech_rms(y):
@@ -105,25 +109,50 @@ def speech_rms(y):
     return float(np.sqrt((e[e > e.max() * .12] ** 2).mean()))
 
 
-def trimmed(f, pre=.09, post=.22):
+def trimmed(f, pre=.09, post=.2, most=.65):
+    """A take cut to its words with a breath either side (a lone tick after them does not count as one), its long pauses shortened."""
     y, sr = sf.read(f, dtype='float32', always_2d=True); y = y.mean(1)
     if sr != SR: y = librosa.resample(y, orig_sr=sr, target_sr=SR)
-    _, (a, b) = librosa.effects.trim(y, top_db=42, frame_length=1024, hop_length=128)
-    a, b = max(0, a - int(pre * SR)), min(len(y), b + int(post * SR))
-    y = np.concatenate([y[a:b], np.zeros(int(post * SR) if b == len(y) else 0, dtype='float32')])
-    n = int(.012 * SR); y[:n] *= np.linspace(0, 1, n) ** 2; y[-n * 4:] *= np.linspace(1, 0, n * 4) ** 2
-    return y
+    hop = 240; e = librosa.feature.rms(y=y, frame_length=960, hop_length=hop)[0]; on = 20 * np.log10(e / e.max() + 1e-9) > -40
+    # runs of sound, a tick of under 45 ms left out unless it is close to another
+    ix = np.flatnonzero(np.diff(np.r_[0, on.astype(int), 0])); runs = [(a, b) for a, b in zip(ix[::2], ix[1::2])]
+    runs = [(a, b) for k, (a, b) in enumerate(runs) if (b - a) * hop / SR > .045 or (k and a - runs[k - 1][1] < 60) or (k + 1 < len(runs) and runs[k + 1][0] - b < 60)]
+    parts, at = [], max(0, runs[0][0] * hop - int(pre * SR))
+    fade = int(.02 * SR); ramp = np.linspace(0, 1, fade, dtype='float32')
+    for (_, b), (c, _) in zip(runs[:-1], runs[1:]):
+        gap = (c - b) * hop / SR
+        if gap > most:
+            cut, to = b * hop + int((most / 2 + .04) * SR), c * hop - int((most / 2 - .04) * SR)
+            seg = y[at:cut].copy(); seg[-fade:] *= ramp[::-1]; parts.append(seg); at = to
+            y[at:at + fade] *= ramp
+    end = min(len(y), runs[-1][1] * hop + int(post * SR))
+    parts.append(y[at:end]); out = np.concatenate(parts)
+    n = int(.012 * SR); out[:n] *= np.linspace(0, 1, n) ** 2; out[-n * 6:] *= np.linspace(1, 0, n * 6) ** 2
+    return np.concatenate([out, np.zeros(int(.06 * SR), dtype='float32')])
 
 
-def level(y, db=-20.5):
-    y = y * (10 ** (db / 20) / speech_rms(y))
-    return Pedalboard([Limiter(threshold_db=-1.5, release_ms=60)])(y, SR)
+def limit(y, db=-2.5):
+    """Peaks held under a ceiling by a gain that looks ahead 3 ms and lets go over 60 (no gain of its own added)."""
+    from scipy.ndimage import maximum_filter1d, uniform_filter1d
+    x = np.atleast_2d(y); top = 10 ** (db / 20)
+    env = maximum_filter1d(np.abs(x).max(0), int(.006 * SR) | 1)
+    g = np.minimum(1, top / np.maximum(env, 1e-9))
+    from scipy.ndimage import minimum_filter1d
+    g = uniform_filter1d(minimum_filter1d(g, int(.02 * SR) | 1), int(.02 * SR) | 1)
+    out = np.clip(x * np.minimum(g, 1), -top, top).astype('float32')
+    return out if y.ndim > 1 else out[0]
 
 
-def air(role):
-    """The lift a voice's whole set of takes needs above 5 kHz (the same for each of its lines), none for one bright already."""
-    b = [t['b5'] for t in book.values() if t['role'] == role and t['seconds'] > 1.5]
-    return float(np.clip((AIR - np.median(b)) * .7, 0, 6)) if b else 0.
+def level(y, db=-19.):
+    return limit(y * (10 ** (db / 20) / speech_rms(y)))
+
+
+def tone(role):
+    """The shelf above 5 kHz a voice's whole set of lines wants (the same for each): up where it is dull, down where it hisses."""
+    ys = [y / np.sqrt((y ** 2).mean()) for y in (trimmed(os.path.join(RUNS, t['file'])) for t in book.values() if t['role'] == role and t['seconds'] > 1.5)]
+    P = (np.abs(librosa.stft(np.concatenate(ys), n_fft=4096, hop_length=1024)) ** 2).mean(1); fr = librosa.fft_frequencies(sr=SR, n_fft=4096)
+    b = 10 * np.log10(P[(fr >= 5000) & (fr < 8000)].sum() / P.sum())
+    return float(np.clip((BRIGHT - b) * .9, -5.5, 3))
 
 
 def chime():
@@ -148,22 +177,22 @@ def hall(seed):
 VOICE_AT = 2.05
 def announce(y):
     """A voice as the terminal's speakers have it: a horn's band, a little grain, the hall on both sides, the chime before it."""
-    v = Pedalboard([HighpassFilter(230), HighpassFilter(230), PeakFilter(2100, 4, .8), LowpassFilter(6200)])(y, SR)
-    v = level(np.tanh(v / np.abs(v).max() * 1.5), -22)
+    v = Pedalboard([HighpassFilter(230), HighpassFilter(230), PeakFilter(2600, 4, .8), LowpassFilter(6800)])(y, SR)
+    v = level(np.tanh(v / np.abs(v).max() * 1.2), -20.5)
     dry = np.concatenate([np.zeros(int(VOICE_AT * SR)), v, np.zeros(int(1.6 * SR))]).astype('float32')
     c = chime(); dry[:len(c)] += c * .9
     sides = []
-    for s in (7, 19): w = np.convolve(dry, hall(s), mode='full')[:len(dry)] if len(dry) < 4000 else librosa.util.fix_length(np.fft.irfft(np.fft.rfft(dry, 2 * len(dry)) * np.fft.rfft(hall(s), 2 * len(dry))), size=len(dry)); sides.append(dry * .86 + w * .34)
+    for s in (7, 19): w = np.convolve(dry, hall(s), mode='full')[:len(dry)] if len(dry) < 4000 else librosa.util.fix_length(np.fft.irfft(np.fft.rfft(dry, 2 * len(dry)) * np.fft.rfft(hall(s), 2 * len(dry))), size=len(dry)); sides.append(dry * .95 + w * .2)
     out = np.stack(sides).astype('float32')
-    return Pedalboard([Limiter(threshold_db=-1.5)])(out, SR)
+    return limit(out)
 
 
-lift = {role: air(role) for role in {l['role'] for l in lines}}
-print('lift above 5.5 kHz (dB):', {k: round(v, 1) for k, v in lift.items()})
+shelf = {role: tone(role) for role in {l['role'] for l in lines}}
+print('shelf above 5 kHz (dB):', {k: round(v, 1) for k, v in shelf.items()})
 for line in lines:
     y = trimmed(os.path.join(RUNS, book[line['id']]['file']))
-    g = lift[line['role']]
-    y = Pedalboard([HighpassFilter(70)] + ([HighShelfFilter(5500, g, .7)] if g > .4 else []))(y, SR)
+    g = shelf[line['role']]
+    y = Pedalboard([HighpassFilter(70)] + ([HighShelfFilter(5000, g, .7)] if abs(g) > .4 else []))(y, SR)
     y = level(y)
     sf.write(os.path.join(OUT, f"{line['id']}-dry.wav"), y, SR, subtype='PCM_24')
     sf.write(os.path.join(OUT, f"{line['id']}.wav"), announce(y).T if line['role'] == 'pa' else y, SR, subtype='PCM_24')
