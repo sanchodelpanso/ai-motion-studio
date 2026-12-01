@@ -76,6 +76,8 @@ async function posters(list: Built[]) {
     for (const b of list) {
       const [W, H] = b.size, page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
       page.on('pageerror', e => console.warn(`  ${b.id}: ${e.message}`));
+      // (the picture is of the lesson, not of the card that says this browser cannot check speech)
+      await page.addInitScript(() => { (globalThis as { __lessonSpeech?: string }).__lessonSpeech = 'demo'; });
       await page.goto(`http://localhost:4174/pages/${b.id}/`);
       await page.waitForFunction(() => !!(document.querySelector('lesson-player') as { where?: unknown } | null)?.where, null, { timeout: 30_000 }).catch(() => {});
       await page.waitForTimeout(5000);
