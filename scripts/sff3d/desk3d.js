@@ -14,7 +14,7 @@
 // things with height are drawn with depth and lie over them. Ink that must lie on top of a thing: c = pdAbove(c).
 // ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 const PD = {
-  SUN: new THREE.Vector3(-.512, .616, -.599),        // towards the sun: shadows fall down-right, 38° up
+  SUN: new THREE.Vector3(.512, .616, -.599),         // towards the sun, at the upper right: shadows fall down-left (all the creator's frames agree), 38° up
   AMB: [.5, .47, .43],                               // the share of full light that reaches a shadow
   PPU: 2, order: 0, tick: null, cur: null, lenses: [], U: null, rt: null, scene: null, sun: null, lightKey: '', dark: 0,
   TONE: { cobalt: '#21529F', teal: '#6FA69C', stone: '#ACA69B', crimson: '#B0202E', ivory: '#E4DED0', brass: '#B79A54', jet: '#141416' },
@@ -23,26 +23,20 @@ const PD = {
 // ── light ──
 // the paper and its shade as measured on the creator's reference (2026-12-01): lit 245/232/207, shade 186/170/144
 DESK.lit = '#F5E8CF'; DESK.shade = [157, 145, 129];
-// e: the pushes' light (reference 4b): the sun from the upper left, shade across the lower right
-_DESK_LIGHT.e = { strips: [{ n: [.8, .6], s: [1150, 2300], k: .72 }, { n: [.8, .6], s: [-400, 40], k: .28 }, { n: [.8, .6], s: [930, 1010], k: .16 }] };
-function pdGoboDraw(a, b, f, k, t) {
-  const key = [a, b, f.toFixed(3), k.toFixed(3), Math.round(Math.sin(t * .11) * 18)].join('|');
+/**
+ * The one window: a soft-edged band of sun across the desk from the upper right to the lower left, the same angle all
+ * video. (x, y) the page point it lies on, size its width (px): wide for a whole picture, narrow to pick out one thing
+ * (always a whole band: a band with ends reads as a spot, not as a window). k fades the shade round it out; t lets it breathe.
+ */
+function pdGoboDraw(x, y, size, k, t) {
+  const n = [.62, .785], drift = Math.sin(t * .11) * 10, key = [x.toFixed(1), y.toFixed(1), size.toFixed(1), k.toFixed(3), drift.toFixed(1)].join('|');
   if (key === PD.lightKey) return; PD.lightKey = key;
-  const cv = PD.goboCv, g = cv.getContext('2d'), q = cv.width / 3200, shift = Math.sin(t * .11) * 18;
-  const col = (v) => 'rgb(' + DESK.shade.map(s => Math.round(255 - (255 - s) * v)).join(',') + ')';
-  const one = (name) => {
-    const L = _DESK_LIGHT[name] || _DESK_LIGHT.a, raw = PD.goboRaw, r = raw.getContext('2d');
-    r.setTransform(1, 0, 0, 1, 0, 0); r.globalCompositeOperation = 'source-over'; r.fillStyle = L.base ? col(L.base) : '#fff'; r.fillRect(0, 0, raw.width, raw.height);
-    r.translate(800 * q, 450 * q);
-    for (const s of L.strips || []) { r.fillStyle = col(s.k); r.globalCompositeOperation = 'multiply'; _strip(r, s.n, s.s[0] + shift, s.s[1] + shift, q); }
-    r.globalCompositeOperation = 'source-over';
-    for (const s of L.beams || []) { r.fillStyle = 'rgba(255,255,255,' + s.k + ')'; _strip(r, s.n, s.s[0] + shift, s.s[1] + shift, q); }
-    return raw;
-  };
+  const cv = PD.goboCv, g = cv.getContext('2d'), q = cv.width / 3200, raw = PD.goboRaw, r = raw.getContext('2d');
+  r.setTransform(1, 0, 0, 1, 0, 0); r.fillStyle = 'rgb(' + DESK.shade.map(s => Math.round(255 - (255 - s) * .62)).join(',') + ')'; r.fillRect(0, 0, raw.width, raw.height);
+  r.translate((800 + x + n[0] * drift) * q, (450 + y + n[1] * drift) * q); r.rotate(Math.atan2(n[1], n[0])); r.fillStyle = '#fff';
+  r.fillRect(-size / 2 * q, -3000 * q, size * q, 6000 * q);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
-  const lay = (name, al) => { if (al <= 0) return; const raw = one(name); g.save(); g.globalAlpha = al; g.filter = 'blur(5px)'; g.drawImage(raw, -8, -8, cv.width + 16, cv.height + 16); g.restore(); };
-  // the first light at full strength, the next laid over it by its share: a walk from one to the other
-  if (k > 0) { lay(a, 1); if (f > 0 && b) lay(b, f); if (k < 1) { g.globalAlpha = 1 - k; g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.globalAlpha = 1; } }
+  if (k > 0) { g.save(); g.globalAlpha = k; g.filter = 'blur(' + Math.max(5, Math.min(11, size / 95)).toFixed(1) + 'px)'; g.drawImage(raw, -14, -14, cv.width + 28, cv.height + 28); g.restore(); }
   PD.U.pdGobo.value.needsUpdate = true;
 }
 /** A lit material that lies in the desk's sun and shade (the gobo), whatever it is made of. */
@@ -211,10 +205,10 @@ function pdShadowMesh() {
 function pdShadowSet(m, x, z, w, h, rot, o = {}) {
   const { lift = 10, r = 3, a = 1, y = .1, k1 = .5, k2 = .34 } = o, u = m.material.uniforms, pad = lift * 1.3 + Math.max(2, lift * .85) * 2 + 8;
   // the sun's offset in the sheet's own frame (the quad turns with the sheet)
-  const ox = lift * .9, oz = lift * 1.05, cs = Math.cos(-rot), sn = Math.sin(-rot);
+  const ox = -lift * .9, oz = lift * 1.05, cs = Math.cos(-rot), sn = Math.sin(-rot);
   u.half_.value.set(w / 2, h / 2); u.rad.value = r; u.quad.value.set(w + pad * 2, h + pad * 2); u.op.value = a; u.hole.value = 0;
   u.s1.value.set(ox * cs - oz * sn, ox * sn + oz * cs, Math.max(2, lift * .85), k1 / (1 + lift / 60));
-  u.s2.value.set(2 * cs - 2.5 * sn, 2 * sn + 2.5 * cs, 1.6, k2);
+  u.s2.value.set(-2 * cs - 2.5 * sn, -2 * sn + 2.5 * cs, 1.6, k2);
   m.position.set(x, y, z); m.rotation.y = -rot; m.scale.set(w + pad * 2, 1, h + pad * 2);
 }
 // sheet(c, x, y, w, h, o, draw): a real sheet on the desk (its print is its own picture, its shadow soft down-right)
@@ -319,57 +313,60 @@ function sphere3(c, x, y, r = 70, o = {}) {
 
 // ── the glass lens ──
 const PD_LENS_FS = `
-uniform sampler2D pdScene; uniform mat4 pdVP; uniform vec3 pdC; uniform float pdR, pdM, pdA; uniform vec2 pdSun;
+uniform sampler2D pdScene; uniform mat4 pdVP; uniform vec3 pdC; uniform float pdR, pdM, pdA, pdH; uniform vec2 pdSun;
 varying vec3 vW; varying vec3 vN;
+vec3 page(vec2 q) { vec4 cl = pdVP * vec4(q.x, 0., q.y, 1.); return texture2D(pdScene, cl.xy / cl.w * .5 + .5).rgb; }
 void main() {
   vec3 v = normalize(vW - cameraPosition);
-  vec3 p0 = vW + v * (vW.y / max(1e-4, -v.y));
-  vec2 d = p0.xz - pdC.xz; float rr = length(vW.xz - pdC.xz) / pdR;
-  // the middle shows the page larger; the bevel bends it hard
-  float m = mix(pdM, .82, smoothstep(.86, 1., rr));
-  vec2 q = pdC.xz + d / m * (1. + .1 * rr * rr);
-  vec4 cl = pdVP * vec4(q.x, 0., q.y, 1.); vec2 uv = cl.xy / cl.w * .5 + .5;
-  vec3 col = texture2D(pdScene, uv).rgb;
-  vec4 c0 = pdVP * vec4(p0.x, 0., p0.z, 1.); vec3 plain = texture2D(pdScene, c0.xy / c0.w * .5 + .5).rgb;
-  // glass: a little milk, a rim that catches the sun on its near side and darkens away from it
-  col = mix(col, vec3(1.), .07) * vec3(.985, .99, .98);
-  vec2 dir = normalize(vW.xz - pdC.xz + 1e-5); float toSun = dot(dir, -pdSun);
-  float rim = smoothstep(.9, .955, rr) * (1. - smoothstep(.985, 1.005, rr));
-  col = mix(col, vec3(1.), rim * (.16 + .62 * smoothstep(.15, .95, toSun)));
-  col *= 1. - rim * .36 * smoothstep(.1, .9, -toSun);
-  float inner = smoothstep(.8, .86, rr) * (1. - smoothstep(.86, .9, rr)); col = mix(col, vec3(1.), inner * .1 * (.4 + .6 * smoothstep(-.2, .8, toSun)));
-  // the window on its face: a soft pale band
-  float band = smoothstep(.10, .0, abs(dot(vW.xz - pdC.xz, normalize(vec2(.8, .6))) / pdR + .34)) * smoothstep(1., .5, rr);
-  col = mix(col, vec3(1.), band * .16);
-  // its wall, seen from the side
-  float wall = 1. - smoothstep(.2, .7, vN.y); col = mix(col, vec3(.86, .88, .86) * (.75 + .25 * toSun), wall * .45);
-  gl_FragColor = vec4(mix(plain, col, pdA), 1.);
+  // the ray goes on to the disc's foot, bent towards straight down as glass bends it
+  vec3 bent = normalize(mix(v, vec3(0., -1., 0.), .34));
+  vec3 foot = vW + bent * (max(0., vW.y - .3) / max(.05, -bent.y));
+  vec3 straight = vW + v * (vW.y / max(.05, -v.y));
+  vec2 d = foot.xz - pdC.xz; float rb = length(d - vec2(-.075, .135) * pdR) / pdR, rr = length(vW.xz - pdC.xz) / pdR, side = 1. - smoothstep(.35, .8, vN.y);
+  vec2 q = pdC.xz + d / pdM; float e = pdR * .0035;
+  vec3 col = (page(q) * 2. + page(q + vec2(e, 0.)) + page(q - vec2(e, 0.)) + page(q + vec2(0., e)) + page(q - vec2(0., e))) / 6.;
+  // the body: a grey-white milk that takes the ink down to grey
+  col = mix(col, vec3(.555, .515, .445), .42);
+  vec2 dir = normalize(vW.xz - pdC.xz + 1e-5), fd = normalize(d + 1e-5); float toSun = dot(dir, -pdSun);
+  // the foot's edge seen through the glass: a soft dark arc, clear glass beyond it
+  float arc = smoothstep(.80, .93, rb) * (1. - smoothstep(.93, .955, rb)); col *= 1. - arc * .13;
+  float beyond = smoothstep(.935, .965, rb) * (1. - side); col = mix(col, mix(page(q), vec3(.80, .74, .63), .34), beyond);
+  // shade gathers on the side away from the sun, light on the side towards it
+  col *= 1. - .14 * smoothstep(.2, 1., rr) * smoothstep(-.1, .9, toSun); col += .07 * smoothstep(.3, 1., rr) * smoothstep(.1, .9, -toSun);
+  // the rim: a fine bright line, and a second one inside it
+  float rim = smoothstep(.955, .975, rr) * (1. - smoothstep(.99, 1.006, rr)); col = mix(col, vec3(1., .97, .9), rim * (.14 + .34 * smoothstep(-.2, .9, toSun)));
+    // the window on its face: one soft streak along the light
+  float band = 1. - smoothstep(.0, .075, abs(dot(vW.xz - pdC.xz, vec2(.62, .785)) / pdR - .3)); col = mix(col, vec3(1., .97, .9), band * .24 * smoothstep(.98, .5, rr));
+  // the wall
+  col = mix(col, mix(page(straight.xz), vec3(.74, .70, .62), .55) * (.9 + .12 * toSun), side * .85);
+  col = mix(col, vec3(1., .97, .9), side * (1. - smoothstep(.0, .12, vW.y / pdH)) * .3);
+  gl_FragColor = vec4(mix(page(straight.xz), col, pdA), 1.);
   #include <colorspace_fragment>
 }`;
 function pdLensMake() {
-  // a thick disc: flat foot, upright wall, a bevelled shoulder, a gently domed face (radius 1, 0.11 thick)
-  const pts = [[0, 0], [.985, 0], [1, .012], [1, .078], [.955, .104], [.9, .11], [.6, .118], [.3, .122], [0, .124]].map(q => new THREE.Vector2(q[0], q[1]));
-  const geo = new THREE.LatheGeometry(pts, 128);
-  const mat = new THREE.ShaderMaterial({ uniforms: { pdScene: { value: null }, pdVP: { value: new THREE.Matrix4() }, pdC: { value: new THREE.Vector3() }, pdR: { value: 1 }, pdM: { value: 1.6 }, pdA: { value: 1 }, pdSun: { value: new THREE.Vector2(.65, .76) } },
+  // a thick disc of glass: an upright wall, a rounded shoulder, a face almost flat (radius 1, 0.2 thick)
+  const pts = [[0, 0], [.97, 0], [.992, .012], [1, .035], [1, .15], [.993, .172], [.975, .187], [.945, .194], [.6, .199], [.3, .2], [0, .2]].map(q => new THREE.Vector2(q[0], q[1]));
+  const mat = new THREE.ShaderMaterial({ uniforms: { pdScene: { value: null }, pdVP: { value: new THREE.Matrix4() }, pdC: { value: new THREE.Vector3() }, pdR: { value: 1 }, pdM: { value: 1.4 }, pdA: { value: 1 }, pdH: { value: 40 }, pdSun: { value: new THREE.Vector2(-.65, .76) } },
     vertexShader: 'varying vec3 vW; varying vec3 vN; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: PD_LENS_FS });
-  const m = new THREE.Mesh(geo, mat); m.castShadow = false; m.receiveShadow = false; m.userData.noShadow = true; m.userData.glass = mat; m.renderOrder = 9000;
+  const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 160), mat); m.castShadow = false; m.receiveShadow = false; m.userData.noShadow = true; m.userData.glass = mat; m.renderOrder = 9000;
   return m;
 }
 // lens(c, x, y, r, inside, {a, lift, m}): a glass disc on the page: what lies under it shows m times larger
 function lens(c, x, y, r, inside, o = {}) {
   if (!pdMine(c)) return lens2d(c, x, y, r, inside, o);
-  const { a = 1, lift = 0, m = 1.55 } = o; if (a <= 0) return;
-  const S = PD.cur, at = pdAt(c, x, y), R = r * at.s, al = clamp(a) * at.a, d = (r * .1 + lift) * at.s;
-  // its pale shadow, and the light it gathers inside it
-  const sh = pdPool('shadow', pdShadowMesh), u = sh.material.uniforms, pad = d * 1.4 + 40;
+  const { a = 1, lift = 0, m = 1.4 } = o; if (a <= 0) return;
+  const S = PD.cur, at = pdAt(c, x, y), R = r * at.s, al = clamp(a) * at.a, d = (r * .26 + lift) * at.s;
+  // its shadow, and in it the light the glass gathers
+  const sh = pdPool('shadow', pdShadowMesh), u = sh.material.uniforms, pad = d * 1.4 + 50;
   u.half_.value.set(R, R); u.rad.value = R; u.quad.value.set(R * 2 + pad * 2, R * 2 + pad * 2); u.op.value = al; u.hole.value = lift > 6 ? 0 : R;
-  u.s1.value.set(d * 1.05, d * 1.25, 9 + lift * .5, .34 / (1 + lift / 50)); u.s2.value.set(3, 4, 3, .3 * (1 - clamp(lift / 30)));
+  u.s1.value.set(-d * 1.05, d * .95, 11 + lift * .5, .56 / (1 + lift / 50)); u.s2.value.set(-4, 4, 5, .3 * (1 - clamp(lift / 30)));
   sh.position.set(at.x, S.top + .1, at.z); sh.rotation.y = 0; sh.scale.set(R * 2 + pad * 2, 1, R * 2 + pad * 2); S.seq.push(sh);
+  // (the light the glass gathers: a soft bright patch in the shade beyond its foot)
+  if (lift < 30) { c.save(); c.globalCompositeOperation = 'destination-over'; c.globalAlpha *= clamp(a) * .75 * (1 - lift / 30); c.translate(x - r * .83, y + r * .78); c.rotate(.75); const cg = c.createRadialGradient(0, 0, 0, 0, 0, r * .3); cg.addColorStop(0, 'rgba(255,243,214,.95)'); cg.addColorStop(.4, 'rgba(255,240,208,.5)'); cg.addColorStop(1, 'rgba(255,238,200,0)'); c.scale(1.25, .55); c.fillStyle = cg; c.fillRect(-r, -r, r * 2, r * 2); c.restore(); }
   const g = pdPool('lens', pdLensMake), U = g.material.uniforms;
   g.position.set(at.x, S.top + .3 + lift * at.s, at.z); g.scale.set(R, R, R);
-  U.pdC.value.set(g.position.x, 0, g.position.z); U.pdR.value = R; U.pdM.value = m; U.pdA.value = al;
-  // (its middle in the world: the node may have moved)
-  g.userData.live = true; if (!PD.lenses.includes(g)) PD.lenses.push(g);
+  U.pdC.value.set(g.position.x, 0, g.position.z); U.pdR.value = R; U.pdM.value = m; U.pdA.value = al; U.pdH.value = R * .2;
+  if (!PD.lenses.includes(g)) PD.lenses.push(g);
 }
 
 // ── the brass rule ──
@@ -451,7 +448,7 @@ function pdRibbonGeo(pts, w0, w1, o = {}) {
 function ribbon3(c, id, pts, w0, w1, k, o = {}) {
   const m = pdPool('ribbon-' + id, () => { const r = new THREE.Mesh(pdRibbonGeo(pts, w0, w1, o), pdLit(new THREE.MeshPhysicalMaterial({ color: pdHex(o.col || '#15348F'), roughness: .36, metalness: .12, sheen: .5, sheenRoughness: .4, sheenColor: pdHex('#4F78E0'), envMap: PD.env, envMapIntensity: .22, side: THREE.DoubleSide, vertexColors: true, transparent: true }))); r.castShadow = false; r.receiveShadow = false; r.frustumCulled = false; r.renderOrder = 6000; return r; });
   // its shadow on the paper, as far as it is drawn, fading where the ribbon fades (a shadow map has no half shadows)
-  { const n = pts.length, e = Math.round((n - 1) * clamp(k)), fl = o.fadeLen ?? .24; c.save(); c.filter = 'blur(' + (9 * _zoom(c)).toFixed(1) + 'px)'; c.translate(20, 24); c.lineCap = 'butt'; c.lineWidth = w0 * .92; c.strokeStyle = 'rgb(58,46,30)'; const ga = c.globalAlpha; for (let i = 0; i < e; i += 2) { const u = i / (n - 1), al = o.fade === 'end' ? clamp((1 - u) / fl - .35) : o.fade === 'start' ? clamp(u / fl - .35) : 1; if (al <= 0) continue; const j = Math.min(e, i + 2); c.globalAlpha = ga * .4 * al; c.beginPath(); c.moveTo(pts[i][0], pts[i][1]); c.lineTo(pts[j][0], pts[j][1]); c.stroke(); } c.restore(); }
+  { const n = pts.length, e = Math.round((n - 1) * clamp(k)), fl = o.fadeLen ?? .24; c.save(); c.filter = 'blur(' + (9 * _zoom(c)).toFixed(1) + 'px)'; c.translate(-20, 24); c.lineCap = 'butt'; c.lineWidth = w0 * .92; c.strokeStyle = 'rgb(58,46,30)'; const ga = c.globalAlpha; for (let i = 0; i < e; i += 2) { const u = i / (n - 1), al = o.fade === 'end' ? clamp((1 - u) / fl - .35) : o.fade === 'start' ? clamp(u / fl - .35) : 1; if (al <= 0) continue; const j = Math.min(e, i + 2); c.globalAlpha = ga * .4 * al; c.beginPath(); c.moveTo(pts[i][0], pts[i][1]); c.lineTo(pts[j][0], pts[j][1]); c.stroke(); } c.restore(); }
   const at = pdAt(c, 800, 450); m.position.set(at.x, PD.cur.top, at.z);
   m.geometry.setDrawRange(0, Math.max(0, Math.round((m.geometry.userData.n - 1) * clamp(k))) * m.geometry.userData.per); m.visible = k > .005;
 }

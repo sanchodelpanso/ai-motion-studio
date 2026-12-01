@@ -8,7 +8,7 @@
   {"params":{},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"bell","type":"bell","about":"SC 04's washed bell and its odds, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"rule16","type":"rule16","about":"ONE DAY σ 0.92% beside the fact sheet's VOLATILITY (ANNUALIZED) 15.8%; one day's square and 252 of them in a block sixteen on a side, √252 = 15.87 ≈ 16; THE RULE OF 16; three cards, bond fund 8% → 0.5%, global stocks 16% → 1%, tech · crypto 64% → 4%, each with a bar of that size; the clipping MARKET PLUNGES 1.2% marked ≈ 1.2σ; the coin.","means":"divide any annual volatility by sixteen and you have its ordinary day","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"seq":"v,c,a"},"id":"light","type":"light","about":"The sun's light over everything.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+  {"params":{},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
@@ -21,7 +21,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1796131380775,
+  "at": 1796133863631,
   "notes": "SC 05, the Rule of 16, staged by hand (scripts/sff3d/takes/04b-the-rule-of-16.mjs)."
  },
  "dim": "3d"

@@ -3,7 +3,7 @@
 function _hdArrow(c, x, y, ang, len, col, a, sc = 1) {
   c.save(); c.translate(x, y); c.rotate(ang); c.scale(sc, sc); c.globalAlpha *= a;
   const pth = () => { c.beginPath(); c.moveTo(-len / 2, -12); c.lineTo(len / 2 - 48, -12); c.lineTo(len / 2 - 48, -32); c.lineTo(len / 2, 0); c.lineTo(len / 2 - 48, 32); c.lineTo(len / 2 - 48, 12); c.lineTo(-len / 2, 12); c.closePath(); };
-  c.save(); c.rotate(-ang); c.translate(5, 8); c.rotate(ang); c.globalAlpha *= .22; c.filter = 'blur(' + (3 * _zoom(c)).toFixed(1) + 'px)'; c.fillStyle = 'rgb(58,46,30)'; pth(); c.fill(); c.restore();
+  c.save(); c.rotate(-ang); c.translate(-5, 8); c.rotate(ang); c.globalAlpha *= .22; c.filter = 'blur(' + (3 * _zoom(c)).toFixed(1) + 'px)'; c.fillStyle = 'rgb(58,46,30)'; pth(); c.fill(); c.restore();
   c.fillStyle = col; pth(); c.fill(); c.restore();
 }
 const STAGE = { live: true };

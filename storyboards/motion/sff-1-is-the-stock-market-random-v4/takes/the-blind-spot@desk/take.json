@@ -10,7 +10,7 @@
   {"params":{},"id":"teaser","type":"teaser","about":"On ruled paper: ordinary swings drifting lower, then a stone block up +50% and a crimson block down −50%, ending in the hatched gap −25%; EPISODE 2.","means":"even without a crash, the swings themselves cost: next episode","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"limits","type":"limits","about":"Two sheets: a stone bell braced ORDINARY DAYS in cobalt; a crimson question mark braced EXTREME CRASHES.","means":"volatility is a ruler for ordinary days, and says nothing of the worst","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"fund","type":"fund","about":"The opening's fact sheet: the loop round 15.8%, then ≈ 1.0% a day in the hand, and (ASSUMES BELL) in crimson.","means":"how to read the number","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"seq":"v,b,c,b,v"},"id":"light","type":"light","about":"The sun's light over everything; out for the dark split.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"split","type":"split","about":"On obsidian, the frame in two: A COIN, the nickel coin large in the dark; OCT 1987, Monday's fall lit crimson down to a ring.","means":"a coin has no October 1987 inside it","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
@@ -23,7 +23,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1796125406613,
+  "at": 1796133864000,
   "notes": "v4 SC 07 staged by hand after the creator's reference sheet 7 (scripts/sff3d/takes/07-the-blind-spot.mjs)."
  },
  "dim": "3d"

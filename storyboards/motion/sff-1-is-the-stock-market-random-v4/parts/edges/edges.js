@@ -19,7 +19,7 @@ function draw(c, p, ch, x) {
   // the days out there, each a ball at its own return: stone until counted, then crimson; ringed when over the line named
   if (dots > 0 || dk > 0) for (const d of _ED) {
     const px = h4X(d.r), bin = Q4.cnt[Q4.of[d.j]] * H4.hd * tall * br, py = H4.base - 26 - d.lv * 31 - Math.min(60, bin) * (1 - dk), lit = true, th = dots >= 3 ? 5 : dots >= 2 ? 4 : 3, k = clamp(dots);
-    c.save(); c.globalAlpha *= k * .3 * (1 - dk); c.fillStyle = 'rgb(58,46,30)'; c.beginPath(); c.ellipse(px + 5, py + 3, 15, 7, 0, 0, Math.PI * 2); c.fill(); c.restore();
+    c.save(); c.globalAlpha *= k * .3 * (1 - dk); c.fillStyle = 'rgb(58,46,30)'; c.beginPath(); c.ellipse(px - 5, py + 3, 15, 7, 0, 0, Math.PI * 2); c.fill(); c.restore();
     c.save(); c.globalAlpha *= k * .28; const hg = c.createRadialGradient(px, py - 15, 4, px, py - 15, 34); hg.addColorStop(0, 'rgba(200,40,60,.9)'); hg.addColorStop(1, 'rgba(200,40,60,0)'); c.fillStyle = hg; c.fillRect(px - 36, py - 51, 72, 72); c.restore();
     ball3(c, px, py, 15 * e(k), 'crimson', { a: k, shadow: false });
     const rk = clamp(dots - (th - 2)); if (d.az > th && th > 3 && rk > 0 && dk < 1) { c.save(); c.globalAlpha *= rk * (1 - dk); c.strokeStyle = ink; c.lineWidth = 2.4; c.beginPath(); c.arc(px, py - 15, 23, 0, Math.PI * 2); c.stroke(); c.restore(); }

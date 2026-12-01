@@ -49,7 +49,7 @@
    "kind": "sheet",
    "helper": "sheet(c, x, y, w, h, {rot, col, lift}, draw)",
    "radius": 3,
-   "means": "a sheet or slip of paper lying on the desk, turned a degree or two, with its soft shadow down-right; whatever is printed on it is drawn inside it"
+   "means": "a sheet or slip of paper lying on the desk, turned a degree or two, with its soft shadow down-left; whatever is printed on it is drawn inside it"
   },
   {
    "kind": "tag",
@@ -70,7 +70,7 @@
   {
    "kind": "standing bars",
    "helper": "h4Bars(c, {counts})",
-   "means": "the histogram: bars standing on the page, lit on the left, shaded on the right, a soft shadow down-right; 44 quarter-percent bins on the axis h4X()"
+   "means": "the histogram: bars standing on the page, each slab of card its own tone, a soft shadow down-left; 44 quarter-percent bins on the axis h4X()"
   },
   {
    "kind": "marker loop",
@@ -151,7 +151,7 @@
  },
  "rules": [
   "Match the reference frame of the beat (docs/statistics-for-finance/ep1/v4/refs): composition, scale, line weight, type size, colour, the light's strength. Where the reference's content was invented by the image model (a line, a count, a date, a row name), the real one is drawn in the reference's manner.",
-  "One light, from the upper left: the sun's bands and shade are multiplied over everything on the desk (the `light` node is last in every take); every shadow falls down-right.",
+  "One window light, the same in every scene: a soft-edged diagonal band of sun from the upper right to the lower left (never a V, never another angle), and every shadow falls down-left. Only its place and width change (the `light` node's x, y, size): about 950 px for a whole picture, 500–700 to pick out one thing as it is named.",
   "Obsidian only for the crash; the sun's light is off on it.",
   "Physical things are baked 3D props; photos and print textures are generated pictures at low strength under the drawing; charts, words and numbers are code.",
   "A colour has one meaning: cobalt the model, stone what happened, crimson the loss. No other accent.",

@@ -33,7 +33,7 @@ Since 2026-12-01 the episode plays in **3D space** and has **eight scenes** (see
 - 5a/5b: both tails stay in frame (the twenty days lie on both sides); the picture stretches upward instead of closing in on one tail, and the counts sit on a slip over the middle. 5c/5d: one continuous ruler, travelled left in one move.
 - 6c, 6d: the real rolling sigma and the nine real falls at their dates; a dashed line marks the bell's seven sigma.
 - 7c: the coin from above (no macro photograph of its rim). 7d: the blocks to scale (up 50, down half of 150, ending 25 below).
-- One light for the whole video (shadows fall down-right), also where a reference lights from the other side.
+- One light for the whole video (since 2026-12-01 from the upper right, shadows down-left, as in all the reference frames).
 
 ## How it is built
 
@@ -101,3 +101,7 @@ Four reviewers looked at contact sheets and full-size frames of all eight scenes
 - Corrected: the opening's two waits were labelled A COIN with −4.1% and −6.7%. The episode's coin (twenty flips of ±0.2%) cannot move more than 4%; they are the bell's figures, now calculated (mean + z·sigma, one day in 252,000 and one in 5 trillion): ONCE IN 1,000 YEARS −4.1%, ONCE IN THE UNIVERSE'S LIFE −6.6%. A COIN · TEN YEARS −3.2% is from the reference: for this coin a day that bad comes about once in 20 years.
 - The first pass had been committed with faults still in its check frames; fixed and checked: the rule whole (its camera keys were out of order, "maybe" is spoken before "toss"), the coin centred until its toss, the INDEPENDENT card whole and central, the counts' slip growing with its rows, the calm-and-storm slip whole, the coin of scene 8 whole, the Rule of 16's coin and heading clear of the edges, a larger sigma drawing.
 - Comments 27 and 28 (title, peel) rebuilt to their references; the paper and shade set to the colours measured there (DESK.lit, DESK.shade in desk3d.js), checked across all scenes.
+
+## One window light (2026-12-01)
+
+The creator: "make shadows (aka window light) uniform across video, no V shape light, and adjust window light size when we need to focus attention". Every scene has the same soft diagonal band of sun, upper right to lower left (the angle of their frames), and shadows fall down-left (they fell down-right before, against all sixteen frames checked). The part `light` has x, y, size (about 950 px wide for a whole picture, 500–700 to pick out one thing); takes key it with `X.light(t, x, y, size, d)` and start where the scene before left it with `X.lightFrom(x, y, size)`. It is always a whole band: one with ends read as a spotlight. The lens scene follows the creator's frame: the page and clippings slip away, a bold line on the bare desk, thick discs of milky glass with a clear rim, long shadows with the light they gather, notes at their lower right; the cobalt +20 step inside the glass went, as the reference has none.

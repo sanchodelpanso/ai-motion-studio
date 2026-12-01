@@ -14,7 +14,7 @@ function draw(c, p, ch, x) {
   if (bm > 0) { const px = X(1987.8), len = 22.61 * U * e(bm); const g = c.createLinearGradient(px - 13, 0, px + 13, 0); g.addColorStop(0, '#A8223A'); g.addColorStop(1, '#6E1223'); c.fillStyle = g; c.beginPath(); c.moveTo(px - 13, Y0); c.lineTo(px + 13, Y0); c.lineTo(px, Y0 + len); c.closePath(); c.fill(); c.save(); c.translate(px + 44, Y0 + 560); c.rotate(-Math.PI / 2); caps2(c, '19 Oct 1987 · −22.6%', 0, 0, { size: 24, w: 600, col: '#8E1A2C', a: clamp(bm * 2 - 1) * (1 - clamp(n)) }); c.restore(); }
   _DR.forEach(([yr, f, off], i) => {
     const k = e(clamp(n - i)); if (k <= 0) return; const px = X(yr) + off * 26, len = f * U * k;
-    c.save(); c.translate(6, 8); c.globalAlpha *= .22; c.fillStyle = 'rgb(58,46,30)'; c.beginPath(); c.moveTo(px - 11, Y0); c.lineTo(px + 11, Y0); c.lineTo(px, Y0 + len); c.closePath(); c.fill(); c.restore();
+    c.save(); c.translate(-6, 8); c.globalAlpha *= .22; c.fillStyle = 'rgb(58,46,30)'; c.beginPath(); c.moveTo(px - 11, Y0); c.lineTo(px + 11, Y0); c.lineTo(px, Y0 + len); c.closePath(); c.fill(); c.restore();
     const g = c.createLinearGradient(px - 11, 0, px + 11, 0); g.addColorStop(0, '#C63349'); g.addColorStop(.5, DESK.crimson); g.addColorStop(1, '#8E1A2C'); c.fillStyle = g; c.beginPath(); c.moveTo(px - 11, Y0); c.lineTo(px + 11, Y0); c.lineTo(px, Y0 + len); c.closePath(); c.fill();
     if (!off) caps2(c, String(Math.floor(yr)), px + (i === 0 ? 30 : 0), Y0 - 22, { size: 22, w: 500, align: i === 0 ? 'left' : 'center', col: DESK.inkSoft, a: k * (i === 0 ? 0 : 1) });
   });

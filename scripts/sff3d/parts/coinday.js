@@ -44,7 +44,7 @@ function draw(c, p, ch, x) {
       const born = e(clamp(many * 2.4 - k / 20 * 1.4)), turn = bars > 0 ? 0 : clamp((f - k * .012) / .32), s = turn < .5 ? row(cur, k) : row(Math.min(cur + 1, 10), k), sq = Math.abs(Math.cos(Math.PI * turn));
       const ox = X20(k), oy = 206 - 20 * Math.sin(Math.PI * turn);
       c.save(); c.globalAlpha *= born * (1 - bars); c.translate(ox, oy); c.scale(1, Math.max(.08, sq));
-      c.fillStyle = 'rgba(58,46,30,.3)'; c.beginPath(); c.arc(4, 6, 24, 0, Math.PI * 2); c.fill();
+      c.fillStyle = 'rgba(58,46,30,.3)'; c.beginPath(); c.arc(-4, 6, 24, 0, Math.PI * 2); c.fill();
       const gr = c.createLinearGradient(-24, -24, 24, 24); gr.addColorStop(0, '#E4E1DA'); gr.addColorStop(.5, '#B9B5AC'); gr.addColorStop(1, '#8C887F'); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, 24, 0, Math.PI * 2); c.fill();
       c.strokeStyle = 'rgba(70,66,60,.7)'; c.lineWidth = 1.8; c.stroke(); c.font = SERIF(28, 700); c.fillStyle = '#4A463F'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s > 0 ? 'H' : 'T', 0, 1);
       c.restore();

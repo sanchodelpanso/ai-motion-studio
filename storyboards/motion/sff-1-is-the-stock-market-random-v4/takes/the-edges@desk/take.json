@@ -8,7 +8,7 @@
   {"params":{},"id":"desk","type":"desk","about":"The desk's paper, dissolving to obsidian on \"Monday\".","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"rule16","type":"rule16","about":"The Rule of 16's end (the rule, the clipping, the coin), leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"edges","type":"edges","about":"The bars and the bell stretched tall so the tails show; 3σ 4σ 5σ on both sides; the twenty days beyond three sigma as crimson balls; a slip over the middle with the counts (BELL 7 · DOW 20, BELL 0 · DOW 8, BELL 0 · DOW 3) and FRI 16 OCT 1987 looped; then, on obsidian, the lit sigma ruler running left past 20σ, Monday's crimson spike at 24.6σ, and the waits.","means":"the bell fails at its edges, and Monday is off its ruler","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"seq":"a,c"},"id":"light","type":"light","about":"The sun's light over everything; out on obsidian.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+  {"params":{},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
@@ -19,7 +19,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1796125406586,
+  "at": 1796133863750,
   "notes": "v4 SC 05 staged by hand after the creator's reference sheet 5 (scripts/sff3d/takes/05-the-edges.mjs)."
  },
  "dim": "3d"

@@ -11,12 +11,12 @@ export function build() {
   X.node({ id: 'coinday', type: 'coinday', about: '20 FLIPS / DAY: a sheet of vellum over the Dow\'s bars; on it the two bars of one flip a day, then the coin\'s ten years of twenty small flips a day, the same shape as the bars under it.', means: 'a coin makes almost the same shape', at: { x: 800, y: 450 } });
   X.node({ id: 'pushes', type: 'pushes', about: 'INDEPENDENT PUSHES: small stone arrows, left and right, gathered round zero on an axis, each turning on its own clock; a bell\'s outline where they add up.', means: 'many small independent pushes pile into a bell', at: { x: 800, y: 450 } });
   X.node({ id: 'bell', type: 'bell', about: 'The cobalt bell over the bars: μ +0.04%, the width arrow, a small drawing of how sigma is made (gaps, squares, root), σ 0.92%; then the bell as a cobalt wash with the tags 1σ · 2 IN 3 DAYS and 3σ · 1 IN 370 DAYS.', means: 'the bell is two numbers, and sigma hands out exact odds', at: { x: 800, y: 450 } });
-  X.node({ id: 'light', type: 'light', about: 'The sun\'s light over everything.', space: 'screen', params: { seq: 'v,c,e,a,v' }, at: { x: 800, y: 450 } });
+  X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
 
   // SC 03's end: the bars with their average
   for (const [ch, v] of [['in', 1], ['grid', 0], ['line', 1], ['ticks', 1], ['stack', 1], ['slab', 1], ['axis', 1], ['title', 1], ['avg', 1], ['tag', 1], ['tripled', 1]]) k('decade', ch, 0, v);
   go('decade', 'tag', .1, .7, 1, 0); go('decade', 'tripled', .1, .7, 1, 0); go('decade', 'avg', .6, 1.3, 1, 0);
-  k('light', 'k', 0, 1); go('light', 'mix', .1, 1.4, 0, 1);
+  k('light', 'k', 0, 1);
   // 4a · the coin through the same setup
   const run = T('run'), two = T('two', 0, 'p0401'), twenty = T('twenty', 0, 'p0401'), up = E('up', 1, 'p0401'), drop = T('drop'), same = T('same', 1, 'p0402'), shape = E('shape');
   go('coinday', 'vel', run - .2, run + .9, 0, 1, 'linear'); go('decade', 'title', run - .2, run + .4, 1, 0);
@@ -31,13 +31,13 @@ export function build() {
   // 4b · why: many small independent pushes
   const when = T('whenever'), sum = T('sum'), nudg = T('nudging', 0, 'p0403'), pile = T('pile'), cond = T('condition'), indep = T('independent'), did = E('did');
   go('coinday', 'at.y', when - .8, when + .1, 450, -400, 'ein'); go('coinday', 'in', when + .1, when + .2, 1, 0); go('decade', 'in', when - .6, when + .1, 1, 0);
-  go('light', 'mix', when - .6, when + .4, 1, 2);
+ 
   k('pushes', 'in', 0, 0); go('pushes', 'in', when - .1, when + .4, 0, 1); go('pushes', 'n', when + .2, nudg + .8, 0, 1, 'linear');
   go('pushes', 'bell', pile - .2, pile + 1.3, 0, 1, 'linear'); go('pushes', 'head', cond + 1.9, cond + 2.5, 0, 1); go('pushes', 'under', indep, indep + .7, 0, 1);
   X.beat(when - .3, ['pushes'], 'sums of many small pushes pile into a bell, if the pushes are independent');
   // 4c · the bell is two numbers
   const once = T('once', 0, 'p0408'), acc = T('accept'), bellw = T('bell', 0, 'p0405'), numbers = T('numbers'), center = T('center'), wide = T('wide');
-  go('pushes', 'in', acc - .3, acc + .5, 1, 0); go('decade', 'in', acc + .1, acc + .9, 0, 1); go('light', 'mix', acc - .3, acc + .9, 2, 3);
+  go('pushes', 'in', acc - .3, acc + .5, 1, 0); go('decade', 'in', acc + .1, acc + .9, 0, 1);
   const descr = T('describing'); go('bell', 'curve', descr, numbers + .4, 0, 1, 'eio'); go('desk', 'grid', acc + .2, acc + 1.2, 0, .8); go('desk', 'grid', once - .6, once + .4, .8, 0); go('bell', 'mu', center - .2, center + .9, 0, 1, 'linear'); go('bell', 'wide', wide - .2, wide + .7, 0, 1, 'linear');
   X.beat(acc, ['bell', 'decade'], 'a bell is two numbers: its centre and its width');
   // sigma: gaps, squared, then the root
@@ -50,12 +50,18 @@ export function build() {
   const here = T('here\'s'), odds = T('odds'), one = T('one', 0, 'p0409'), b2 = T('beyond', 0, 'p0409'), beyond = T('beyond', 1, 'p0409'), past = T('past');
   go('bell', 'mu', here - .2, here + .5, 1, 0); go('bell', 'sig', here - .1, here + .6, 1, 0); go('bell', 'wide', here - .2, here + .5, 1, 0);
   go('bell', 'axis', once - .6, once, 0, 1); go('decade', 'in', once - .5, once + .1, 1, 0);
-  go('bell', 'wash', once + .2, odds + .6, 0, 1, 'linear'); go('light', 'mix', once - .4, once + 1.2, 3, 4);
+  go('bell', 'wash', once + .2, odds + .6, 0, 1, 'linear');
   go('bell', 'sax', once + .5, odds + .9, 0, 1, 'linear'); k('bell', 'band', 0, 0); k('bell', 'band', one - .2, 0); k('bell', 'band', one + .9, 1, 'linear'); go('bell', 't1', one + .3, one + .9, 0, 1);
   go('bell', 'band2', b2 - .1, b2 + .7, 0, 1); go('bell', 't2', b2 + .3, b2 + 1.1, 0, 1, 'linear');
   go('bell', 't3', beyond + .3, beyond + 1.3, 0, 1, 'linear');
   X.beat(once - .4, ['bell'], 'sigma hands out exact odds: 2 days in 3 within one sigma, 1 day in 370 beyond three');
   // never still while the odds are handed out: a slow push in, then out to the whole curve
   k('camera', 'view', once - .3, [800, 450, 1]); k('camera', 'view', beyond - .3, [800, 478, 1.07], 'linear'); k('camera', 'view', past - .2, [800, 450, 1], 'eio'); k('camera', 'view', L, [860, 462, 1.06], 'eio');
+  // the window light: where it lies and how wide, following the words
+  X.lightFrom(800, 470, 940);
+  X.light(run - .2, 800, 470, 900); X.light(twenty - .3, 800, 300, 820); X.light(drop - .2, 800, 480, 960);
+  X.light(when - .6, 800, 480, 960); X.light(cond + 1.6, 800, 300, 900);
+  X.light(acc - .3, 800, 460, 960); X.light(center - .4, 820, 300, 600); X.light(wide - .4, 800, 520, 720, 1.0); X.light(far - .5, 1300, 420, 720); X.light(s092 - .8, 960, 460, 900);
+  X.light(once - .5, 800, 500, 920); X.light(one - .4, 806, 540, 560); X.light(b2 - .3, 960, 500, 860); X.light(beyond - .2, 800, 560, 1080);
   return { key: 'the-bell@desk', graph: X.done('v4 SC 04 staged by hand after the creator\'s reference sheet 4 (scripts/sff3d/takes/04-the-bell.mjs).') };
 }

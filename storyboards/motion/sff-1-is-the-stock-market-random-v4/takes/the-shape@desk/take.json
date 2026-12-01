@@ -8,7 +8,7 @@
   {"params":{},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"ruler","type":"ruler","about":"SC 02's coin and brass ruler, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"decade","type":"decade","about":"The Dow's ten years as one ink line (OCT 1977 · 820 to OCT 1987 · 2,247); two glass lenses weigh 20 points at 800 (+2.5%) and at 2,000 (+1.0%); the line breaks into 2,528 day ticks; the ticks stack by size into standing bars; a cobalt line marks the average, AVG +0.04%.","means":"ten years of prices become one shape","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"seq":"c,a,c,v"},"id":"light","type":"light","about":"The sun's light over everything.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+  {"params":{},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
@@ -20,7 +20,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1796131230755,
+  "at": 1796133919755,
   "notes": "v4 SC 03 staged by hand after the creator's reference sheet 3 (scripts/sff3d/takes/03-the-shape.mjs)."
  },
  "dim": "3d"

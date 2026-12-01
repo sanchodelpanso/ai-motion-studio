@@ -10,9 +10,19 @@ export const LENS = 24;
 const dist = (zoom, lens = LENS) => +(450 / Math.tan(lens * Math.PI / 360) / zoom).toFixed(1);
 export const orbit = (v) => { const [cx, cy, z, pitch = 90, yaw = 0, lens = LENS, lift = 0] = v; return [+(cx - 800).toFixed(2), lift, +(cy - 450).toFixed(2), yaw, pitch, dist(z, lens), lens]; };
 
+/**
+ * X.light(t, x, y, size, d = 1.3): from t, in d seconds, the window moves to the page point (x, y) at that size.
+ * X.lightFrom(x, y, size): where the scene before left it.
+ */
 export function take(BOARD, sceneId) {
-  const X = take2d(BOARD, sceneId), done2d = X.done;
+  const X = take2d(BOARD, sceneId), done2d = X.done, moves = []; let from = [800, 450, 1100];
+  X.light = (t, x, y, size, d = 1.3) => moves.push({ t, v: [x, y, size], d });
+  X.lightFrom = (x, y, size) => { from = [x, y, size]; };
   X.done = (notes, o = {}) => {
+    moves.sort((a, b) => a.t - b.t); let at = from;
+    ['x', 'y', 'size'].forEach((ch, i) => X.key('light', ch, 0, from[i]));
+    moves.forEach((m, j) => { const end = Math.min(m.t + m.d, moves[j + 1]?.t ?? Infinity, X.L); ['x', 'y', 'size'].forEach((ch, i) => { X.key('light', ch, Math.max(.01, m.t), at[i]); X.key('light', ch, Math.max(.02, end), m.v[i], 'eio'); }); at = m.v; });
+    X.lightEnd = at;
     const g = done2d(notes, o);
     g.dim = '3d';
     for (const n of g.instances) {

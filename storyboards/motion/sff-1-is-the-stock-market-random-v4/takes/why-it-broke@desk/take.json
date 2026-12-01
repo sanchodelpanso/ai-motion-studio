@@ -11,7 +11,7 @@
   {"params":{},"id":"herding","type":"herding","about":"Two boxes of card arrows: INDEPENDENT, stone arrows pointing every way; HERDING, the arrows turning left and crimson one after its neighbour.","means":"people sell because others sell: the pushes line up","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"storms","type":"storms","about":"The Dow's own sigma over a rolling sixty days, between 0.5% CALM and 1.7% STORM, the storms washed crimson.","means":"wild days cluster","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"drops","type":"drops","about":"A line from 1987 to TODAY with nine crimson spikes hanging from it, each a fall of 7% or more, all crossing the dashed line of the bell's seven sigma; 9 DROPS OF −7% OR MORE.","means":"it was not a one-time glitch","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"seq":"c,a,d,v"},"id":"light","type":"light","about":"The sun's light, back on with the paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+  {"params":{},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
@@ -23,7 +23,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1796131230772,
+  "at": 1796133863879,
   "notes": "v4 SC 06 staged by hand after the creator's reference sheet 6 (scripts/sff3d/takes/06-why-it-broke.mjs)."
  },
  "dim": "3d"

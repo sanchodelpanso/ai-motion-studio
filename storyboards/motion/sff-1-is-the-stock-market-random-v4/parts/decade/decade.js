@@ -1,30 +1,22 @@
 // Scene 3 (references 3a–3d): the Dow's ten years as one ink line; two glass lenses that weigh 20 points at 800 and at
 // 2,000; then the same line broken into 2,528 day ticks (% daily return), and the ticks stacked by size into the bars.
-const _DC = { x0: 200, x1: 1440, yLo: 716, yHi: 150, pLo: 700, pHi: 2800, tx0: 150, tx1: 1450, ty: 420, tu: 60, A: 600, B: 2320 };
+const _DC = { x0: 200, x1: 1440, yLo: 716, yHi: 150, pLo: 700, pHi: 2800, tx0: 150, tx1: 1450, ty: 420, tu: 60, A: 600, B: 2285 };
 function _dcX(i) { return _DC.x0 + i / N_DAYS * (_DC.x1 - _DC.x0); }
 function _dcY(v) { return _DC.yLo - (v - _DC.pLo) / (_DC.pHi - _DC.pLo) * (_DC.yLo - _DC.yHi); }
 let _DCP = null;
-function _dcPts() { if (!_DCP) { _DCP = []; for (let i = 0; i < DOW.length; i += 2) _DCP.push([_dcX(i), _dcY(DOW[i])]); _DCP.push([_dcX(DOW.length - 1), _dcY(DOW[DOW.length - 1])]); } return _DCP; }
-function _dcLens(c, day, k, pct, e) {
-  // a glass lens over the line at `day`: it shows what is under it larger. Under it, on the page, 20 points drawn as a
-  // cobalt step, small enough that the glass shows it at reading size, to the same percent scale under both lenses (so
-  // the step is 2.5 times taller at 800 than at 2,000).
+function _dcPts() { if (!_DCP) { _DCP = []; for (let i = 0; i < DOW.length; i += 6) _DCP.push([_dcX(i), _dcY(DOW[i])]); _DCP.push([_dcX(DOW.length - 1), _dcY(DOW[DOW.length - 1])]); } return _DCP; }
+function _dcLens(c, day, k, e) {
+  // a thick glass disc over the line at `day`: it shows what is under it larger
   if (k <= 0) return;
-  const x = _dcX(day), y = _dcY(DOW[day]), r = 200, m = 1.75, drop = 1 - e(k), on = clamp(k * 3 - 2);
-  if (on > 0) {
-    c.save(); c.globalAlpha *= on; c.translate(x, y); c.scale(1 / m, 1 / m); c.translate(-x, -y);
-    const h = pct * 46, bx = x - 84, by = y - 40;
-    c.strokeStyle = DESK.cobalt; c.lineWidth = 5; c.lineCap = 'butt'; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx, by - h); c.moveTo(bx - 13, by); c.lineTo(bx + 13, by); c.moveTo(bx - 13, by - h); c.lineTo(bx + 13, by - h); c.stroke();
-    c.font = SANS(28, 700); c.fillStyle = DESK.cobalt; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('+20', bx - 20, by - h / 2);
-    c.restore();
-  }
-  c.save(); c.translate(0, -90 * drop); lens(c, x, y, r, null, { lift: 40 * drop, a: clamp(k * 2.5), m }); c.restore();
+  const drop = 1 - e(k); c.save(); c.translate(0, -90 * drop); lens(c, _dcX(day), _dcY(DOW[day]), 200, null, { lift: 40 * drop, a: clamp(k * 2.5), m: 1.4 }); c.restore();
 }
-function _dcNote(c, x, y, lines, n, ax, ay, below) {
-  // three lines of plain capitals and a thin arrow to the lens: from under the note (below) or from its right side
+function _dcNote(c, x, y, lines, n, ax, ay) {
+  // three lines of light capitals at a lens's lower right, and a fine leader with an elbow up to its rim
   if (n <= 0) return;
-  lines.forEach((l, i) => caps2(c, l, x, y + i * 52, { size: 42, w: 500, a: clamp(n - i), track: .4 }));
-  if (below) handArrow(c, x + 80, y + 140, ax, ay, clamp(n), { col: '#2B2824', lw: 2.6, bend: -.2, head: 14 }); else handArrow(c, x + 236, y + 54, ax, ay, clamp(n), { col: '#2B2824', lw: 2.6, bend: -.18, head: 14 });
+  lines.forEach((l, i) => caps2(c, l, x, y + i * 55, { size: 50, w: 400, a: clamp(n - i), track: .3, col: '#3A342B' }));
+  const k = clamp(n), ex = x - 64, ey = y + 2; c.save(); c.globalAlpha *= k; c.strokeStyle = '#3A342B'; c.lineWidth = 2.4; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(x - 20, ey); c.lineTo(ex, ey); c.lineTo(ex + (ax - ex) * k, ey + (ay - ey) * k); c.stroke();
+  const an = Math.atan2(ay - ey, ax - ex); c.translate(ex + (ax - ex) * k, ey + (ay - ey) * k); c.rotate(an); c.beginPath(); c.moveTo(-14, -7); c.lineTo(0, 0); c.lineTo(-14, 7); c.stroke(); c.restore();
 }
 function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
@@ -41,13 +33,13 @@ function draw(c, p, ch, x) {
     sheet(c, 820, 436, 1350, 720, { col: '#F6EDD8', lift: 10, a: pg, r: 2 }, (g) => { g.translate(-820, -436); g.globalAlpha *= .5; g.strokeStyle = '#5E513B'; g.lineWidth = 1.5; g.beginPath(); for (let gx = 200; gx <= 1441; gx += 103.33) { g.moveTo(Math.round(gx) + .5, 130); g.lineTo(Math.round(gx) + .5, 736); } for (let gy = 130; gy <= 737; gy += 101) { g.moveTo(200, Math.round(gy) + .5); g.lineTo(1440, Math.round(gy) + .5); } g.stroke(); });
   }
   // the line, while it is a line
-  if (m1 < .7) { c.save(); c.globalAlpha *= 1 - m1 / .7; inkLine(c, _dcPts(), { col: '#2B2824', lw: 5.5, k: ln }); c.restore(); }
-  caps2(c, 'Oct 1977 · Dow at 820', 200, 770, { size: 42, w: 400, a: clamp(ch.l0 || 0) * (1 - m1 * 3) * (1 - la), track: .3 });
-  caps2(c, 'Oct 1987 · Dow at 2,247', 1440, 104, { size: 42, w: 400, align: 'right', a: clamp(ch.l1 || 0) * (1 - m1 * 3), track: .3 });
+  if (m1 < .7) { c.save(); c.globalAlpha *= 1 - m1 / .7; inkLine(c, _dcPts(), { col: '#2B2824', lw: 5.5 + 3 * la, k: ln }); c.restore(); }
+  caps2(c, 'Oct 1977 · Dow at 820', 200, 770, { size: 42, w: 400, a: clamp(ch.l0 || 0) * (1 - m1 * 3) * gr, track: .3 });
+  caps2(c, 'Oct 1987 · Dow at 2,247', 1440, 104, { size: 42, w: 400, align: 'right', a: clamp(ch.l1 || 0) * (1 - m1 * 3) * gr, track: .3 });
   // the two lenses and what they weigh
-  _dcLens(c, _DC.A, la, 2.5, e); _dcLens(c, _DC.B, lb, 1.0, e);
-  _dcNote(c, 236, 300, ['+20 pts', 'at 800', '= +2.5%'], (ch.na || 0) * clamp(la * 3), _dcX(_DC.A) - 70, _dcY(DOW[_DC.A]) - 204, 1);
-  _dcNote(c, 800, 250, ['+20 pts', 'at 2,000', '= +1.0%'], (ch.nb || 0) * clamp(lb * 3), _dcX(_DC.B) - 210, _dcY(DOW[_DC.B]) - 20, 0);
+  _dcLens(c, _DC.A, la, e); _dcLens(c, _DC.B, lb, e);
+  _dcNote(c, 800, 760, ['+20 pts', 'at 800', '= +2.5%'], (ch.na || 0) * clamp(la * 3), _dcX(_DC.A) + 178, _dcY(DOW[_DC.A]) + 118);
+  _dcNote(c, 1300, 680, ['+20 pts', 'at 2,000', '= +1.0%'], (ch.nb || 0) * clamp(lb * 3), _dcX(_DC.B) - 92, _dcY(DOW[_DC.B]) + 198);
   // the days: on the line, then ticks on a zero line in date order, then stacked by size into their bins
   if (m1 > 0) {
     const k1 = eio(m1), stone = m2 > 0;

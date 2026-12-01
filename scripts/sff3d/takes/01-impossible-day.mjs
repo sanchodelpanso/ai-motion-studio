@@ -10,11 +10,11 @@ export function build() {
   X.node({ id: 'title', type: 'title', about: 'The title: Is the Stock Market Random? over a printed grid, STATISTICS FOR FINANCE under it, the cobalt ribbon, the sphere at the lower right.', means: 'the episode\'s question', at: { x: 800, y: 450 } });
   X.node({ id: 'fund', type: 'fund', about: 'The fund\'s fact sheet on the desk, the slip AN ORDINARY DAY ±1% under its left edge; a cobalt marker loop goes round VOLATILITY (ANNUALIZED) 15.8%.', means: 'the same math, on every fund\'s fact sheet', at: { x: 800, y: 450 } });
   X.node({ id: 'crash', type: 'crash', about: 'The obsidian sheet: MONDAY, 19 OCT 1987, −22.6%, the lit crimson fall from the ring at Friday\'s close, the tag A COIN · TEN YEARS / WORST DAY −3.2%; it peels away from the right, and the same fall is crimson ink on the page under it.', means: 'the day the model calls impossible', at: { x: 800, y: 450 } });
-  X.node({ id: 'light', type: 'light', about: 'The sun\'s light over everything.', space: 'screen', params: { seq: 'a,b,v' }, at: { x: 800, y: 450 } });
+  X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
 
   // 1a · the obsidian sheet: the date, the days before, then the fall on "lost"
   const lost = T('lost'), fig = T('226');
-  k('light', 'k', 0, 0); k('light', 'mix', 0, 0);
+  k('light', 'k', 0, 0);
   k('crash', 'in', 0, 1); go('crash', 'date', .15, .9, 0, 1); go('crash', 'pre', .5, 2.6, 0, 1, 'eout');
   go('crash', 'line', lost - .2, fig + 1.5, 0, 1, 'ein'); go('crash', 'fig', fig - .1, fig + .45, 0, 1, 'eout');
   go('crash', 'floor', 0, 3, .4, 1);
@@ -33,7 +33,7 @@ export function build() {
   const s4 = S('p0104'), open = T('open'), vol = T('volatility'), num = T('number', 0, 'p0104');
   k('fund', 'in', 0, 1); k('fund', 'at.x', 0, 2500); const today = T('today'); go('fund', 'slip', today - .9, today - .1, 0, 1);
   go('crash', 'at.x', open - .5, open + .9, 800, -900, 'eio'); go('fund', 'at.x', open - .5, open + .9, 2500, 800, 'eio');
-  go('light', 'mix', open - .5, open + .9, 0, 1);
+ 
   go('fund', 'loop', num - .2, vol + .3, 0, 1, 'eio');
   X.beat(open - .3, ['fund'], 'the fund\'s fact sheet: the same math sits in one number, volatility');
   // the dark page is never still: a slow push towards the fall, back out as the sheet peels
@@ -43,9 +43,12 @@ export function build() {
   const s5 = S('p0105'), dec = T('deceptively'), coin = T('coin', 0, 'p0105');
   k('camera', 'view', dec - .7, [825, 434, 1.09], 'linear'); k('camera', 'view', dec + .5, [800, 450, 1], 'eio');
   k('title', 'in', 0, 0); go('title', 'in', dec - .5, dec + .3, 0, 1); go('fund', 'at.y', dec - .7, dec + .5, 450, 1750, 'ein'); go('fund', 'in', dec + .4, dec + .6, 1, 0);
-  go('light', 'mix', dec - .6, dec + .6, 1, 2);
+ 
   go('title', 'ribbon', dec, dec + 1.6, 0, 1, 'eout'); go('title', 'title', dec + .5, coin + .2, 0, 1, 'eout'); go('title', 'sub', coin - .4, coin + .1, 0, 1); go('title', 'sphere', dec + .3, dec + 1.7, 0, 1, 'linear');
   X.beat(dec, ['title'], 'the question: is the stock market random?');
   k('camera', 'view', L, [800, 448, 1.02], 'linear');
+  // the window light: where it lies and how wide, following the words
+  X.lightFrom(800, 450, 920);
+  X.light(open - .4, 700, 440, 980); X.light(num - .3, 980, 385, 560); X.light(dec - .8, 800, 440, 940, 1.5);
   return { key: 'impossible-day@desk', graph: X.done('v4 SC 01 staged by hand after the creator\'s reference sheet 1 (scripts/sff3d/takes/01-impossible-day.mjs).') };
 }

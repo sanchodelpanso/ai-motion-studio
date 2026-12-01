@@ -10,12 +10,12 @@ export function build() {
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s bare paper.', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'bell', type: 'bell', about: 'SC 04\'s washed bell and its odds, leaving.', at: { x: 800, y: 450 } });
   X.node({ id: 'rule16', type: 'rule16', about: 'ONE DAY σ 0.92% beside the fact sheet\'s VOLATILITY (ANNUALIZED) 15.8%; one day\'s square and 252 of them in a block sixteen on a side, √252 = 15.87 ≈ 16; THE RULE OF 16; three cards, bond fund 8% → 0.5%, global stocks 16% → 1%, tech · crypto 64% → 4%, each with a bar of that size; the clipping MARKET PLUNGES 1.2% marked ≈ 1.2σ; the coin.', means: 'divide any annual volatility by sixteen and you have its ordinary day', at: { x: 800, y: 450 } });
-  X.node({ id: 'light', type: 'light', about: 'The sun\'s light over everything.', space: 'screen', params: { seq: 'v,c,a' }, at: { x: 800, y: 450 } });
+  X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
 
   // SC 04's end leaves to the left
   for (const [ch, v] of [['in', 1], ['curve', 1], ['axis', 1], ['sax', 1], ['wash', 1], ['band', 1], ['band2', 1], ['t1', 1], ['t2', 1], ['t3', 1]]) k('bell', ch, 0, v);
   go('bell', 'at.x', .1, 1.1, 800, -1200, 'eio'); go('bell', 'in', 1.1, 1.2, 1, 0);
-  k('light', 'k', 0, 1); go('light', 'mix', .1, 1.3, 0, 1);
+  k('light', 'k', 0, 1);
   k('camera', 'view', 0, [860, 462, 1.06]); k('camera', 'view', 1.3, [800, 450, 1], 'eio');
   // one day, one year
   const daily = T('daily', 0, 'p0801'), annual = T('annual', 0, 'p0801'), feel = T('feel');
@@ -32,7 +32,7 @@ export function build() {
   // the rule
   const rule = T('rule', 0, 'p0804'), divide = T('divide', 0, 'p0804');
   go('rule16', 'rule', rule - .5, rule + .4, 0, 1); k('camera', 'view', rule - .6, [830, 452, 1.14]); k('camera', 'view', rule + .6, [800, 450, 1], 'eio'); go('rule16', 'ex', divide - .3, divide + 1.2, 0, 1, 'linear');
-  go('light', 'mix', rule - .5, rule + .7, 1, 2);
+ 
   X.beat(rule - .4, ['rule16'], 'the Rule of 16: annual volatility ÷ 16 ≈ a typical day');
   // three funds
   const bond = T('bond'), half = T('half'), glob = T('global'), one = T('1', 0, 'p0805'), vol = T('volatile'), four = T('4', 0, 'p0805');
@@ -50,5 +50,11 @@ export function build() {
   go('rule16', 'coin', katch + .2, katch + 1.0, 0, 1, 'linear'); k('rule16', 'flip', 0, 0); k('rule16', 'flip', coin - .5, 0); k('rule16', 'flip', coin + .5, 1.5, 'eout');
   k('camera', 'view', katch, [800, 456, 1.03]); k('camera', 'view', L, [800, 452, 1.02], 'eio');
   X.beat(katch, ['rule16'], 'the rule only works if every day is independent, like a coin flip');
+  // the window light: where it lies and how wide, following the words
+  X.lightFrom(800, 560, 1080);
+  X.light(.3, 520, 450, 700); X.light(annual - .6, 1130, 450, 740, 1.0); X.light(feel - 1.0, 780, 450, 920);
+  X.light(indep - .4, 480, 620, 520); X.light(add - .2, 690, 450, 800, 2.2); X.light(root2 - .5, 1000, 450, 900); X.light(rule - .4, 800, 260, 900); X.light(divide - .5, 800, 560, 940);
+  X.light(bond - .5, 300, 560, 620, 1.0); X.light(glob - .5, 800, 560, 620, 1.0); X.light(vol - .5, 1300, 560, 620, 1.0); X.light(single - .5, 800, 480, 940);
+  X.light(sig - 1.1, 1190, 520, 640); X.light(katch, 300, 320, 640);
   return { key: 'the-rule-of-16@desk', graph: X.done('SC 05, the Rule of 16, staged by hand (scripts/sff3d/takes/04b-the-rule-of-16.mjs).') };
 }

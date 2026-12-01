@@ -10,13 +10,13 @@ export function build() {
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s paper, dissolving to obsidian on "Monday".', space: 'screen', at: { x: 800, y: 450 } });
   X.node({ id: 'rule16', type: 'rule16', about: 'The Rule of 16\'s end (the rule, the clipping, the coin), leaving.', at: { x: 800, y: 450 } });
   X.node({ id: 'edges', type: 'edges', about: 'The bars and the bell stretched tall so the tails show; 3σ 4σ 5σ on both sides; the twenty days beyond three sigma as crimson balls; a slip over the middle with the counts (BELL 7 · DOW 20, BELL 0 · DOW 8, BELL 0 · DOW 3) and FRI 16 OCT 1987 looped; then, on obsidian, the lit sigma ruler running left past 20σ, Monday\'s crimson spike at 24.6σ, and the waits.', means: 'the bell fails at its edges, and Monday is off its ruler', at: { x: 800, y: 450 } });
-  X.node({ id: 'light', type: 'light', about: 'The sun\'s light over everything; out on obsidian.', space: 'screen', params: { seq: 'a,c' }, at: { x: 800, y: 450 } });
+  X.node({ id: 'light', type: 'light', about: 'The one window light, same angle all video; its place and size follow the words.', at: { x: 800, y: 450 } });
 
   // SC 04's end: the washed bell gives way to the bars and the curve again
   for (const [ch, v] of END16) k('rule16', ch, 0, v);
   k('edges', 'axis', 0, 0); go('edges', 'axis', .6, 1.5, 0, 1);
   go('rule16', 'at.x', .1, 1.1, 800, -1300, 'eio'); go('rule16', 'in', 1.1, 1.2, 1, 0); k('edges', 'in', 0, 1); go('edges', 'bars', .5, 1.5, 0, 1); go('edges', 'curve', .7, 1.6, 0, 1);
-  k('light', 'k', 0, 1); go('light', 'mix', .1, 1.4, 0, 1);
+  k('light', 'k', 0, 1);
   k('camera', 'view', 0, [800, 452, 1.02]); k('camera', 'view', 1.4, [800, 450, 1], 'eio');
   // 5a · look at the edges: the picture stretches tall, the tails rise into view
   const test = T('test'), edges = T('edges'), bold = T('boldest');
@@ -49,5 +49,8 @@ export function build() {
   go('edges', 'dim', so, so + .6, 0, 1);
   X.beat(p226 - .4, ['edges'], 'Monday 19 October 1987: −22.6%, 24.6σ; the model calls it impossible');
   k('camera', 'view', so, [-2140, 660, 1]); k('camera', 'view', L, [-2170, 640, 1.045], 'linear'); k('desk', 'gx', so, 2940); k('desk', 'gx', L, 2970, 'linear');
+  // the window light: where it lies and how wide, following the words
+  X.lightFrom(300, 320, 640);
+  X.light(.2, 800, 480, 960); X.light(edges + .3, 1330, 660, 640); X.light(seven - 1.0, 800, 400, 960); X.light(fri - .5, 780, 520, 700);
   return { key: 'the-edges@desk', graph: X.done('v4 SC 05 staged by hand after the creator\'s reference sheet 5 (scripts/sff3d/takes/05-the-edges.mjs).') };
 }
