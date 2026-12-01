@@ -274,6 +274,19 @@ function caps2(c, text, x, y, o = {}) {
 function brassRuler(c, x, y, w, h, o = {}) {
   const { x0 = x + w / 2, unit = 94, a = 1, title = 'Daily return', lo = -5, hi = 6, big = false } = o; if (a <= 0) return;
   const z = _zoom(c);
+  if (typeof SPR !== 'undefined' && SPR.rule && _asset('sff-rule') && _asset('sff-rule').img && w === 1100 && h === 300) {
+    // the Blender rule (sprite `rule`, 1100 by 300, 0 at 60 left of its middle, 94 units a percent): its numbers are set here
+    c.save(); c.globalAlpha *= a; prop(c, 'rule', x + w / 2, y + h / 2, {});
+    // ink in the cut scale, so the ticks read at any size
+    c.strokeStyle = '#2E230E'; c.lineCap = 'butt';
+    for (let k = Math.ceil((x + 8 - x0) / unit * 10); k <= Math.floor((x + w - 8 - x0) / unit * 10); k++) { const tx = x0 + k * unit / 10, big = k % 10 === 0, mid = k % 5 === 0; c.lineWidth = big ? 3.4 : mid ? 2.6 : 1.9; c.globalAlpha = a * (big ? .8 : mid ? .68 : .52); c.beginPath(); c.moveTo(tx, y + 4); c.lineTo(tx, y + 3 + (big ? 74 : mid ? 54 : 34)); c.stroke(); }
+    c.globalAlpha = a * .8; c.strokeStyle = '#FFF0BE'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x + 1.5, y + h - 2); c.lineTo(x + 1.5, y + 1.5); c.lineTo(x + w - 2, y + 1.5); c.stroke();
+    c.globalAlpha = a;
+    c.fillStyle = '#2A2010'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = SANS(o.big ? 58 : 46, 500);
+    for (let v = lo; v <= hi; v++) if (v % 2 === 0) { const tx = x0 + v * unit; if (tx > x + 50 && tx < x + w - 30) { c.fillStyle = 'rgba(255,236,170,.5)'; c.fillText((v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%', tx + 1, y + h * .58 + 1.5); c.fillStyle = '#2A2010'; c.fillText((v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%', tx, y + h * .58); } }
+    if (title) { try { c.letterSpacing = '1px'; } catch (e) {} c.font = SANS(o.big ? 44 : 38, 500); c.fillStyle = 'rgba(255,236,170,.5)'; c.fillText(String(title).toUpperCase(), x0 + 1, y + h * .83 + 1.5); c.fillStyle = '#2A2010'; c.fillText(String(title).toUpperCase(), x0, y + h * .83); }
+    c.restore(); return;
+  }
   c.save(); c.globalAlpha *= a;
   c.save(); c.translate(12, 16); c.filter = 'blur(' + (9 * z).toFixed(1) + 'px)'; c.globalAlpha *= .45; c.fillStyle = 'rgb(58,46,30)'; c.fillRect(x, y, w, h); c.restore();
   const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#DCC27A'); g.addColorStop(.05, '#C8AB5E'); g.addColorStop(.5, '#B4974C'); g.addColorStop(.92, '#9A7F40'); g.addColorStop(1, '#7E6731');
@@ -299,6 +312,22 @@ function brassRuler(c, x, y, w, h, o = {}) {
 // a faint tint, a bright rim towards the light, a darker rim away from it, and a sheen.
 function lens(c, x, y, r, inside, o = {}) {
   const { a = 1, lift = 0 } = o; if (a <= 0) return;
+  if (typeof SPR !== 'undefined' && SPR.lens && _asset('sff-lens') && _asset('sff-lens').img) {
+    // the glass is the Blender lens (sprite `lens`, radius 200): its pale shadow, the page and what is under it, then the glass
+    const sc = r / 200; c.save(); c.globalAlpha *= a;
+    c.save(); c.filter = 'blur(' + ((10 + lift * .5) * _zoom(c)).toFixed(1) + 'px)'; c.globalAlpha *= .3 / (1 + lift / 50); c.fillStyle = 'rgb(58,46,30)'; c.beginPath(); c.arc(x + (r * .12 + lift) * 1.05, y + (r * .12 + lift) * 1.2, r, 0, Math.PI * 2); c.fill(); c.restore();
+    propShadow(c, 'lens', x, y, { sc, lift });
+    c.save(); c.filter = 'blur(' + (7 * _zoom(c)).toFixed(1) + 'px)'; c.globalAlpha *= .55; c.strokeStyle = '#FFF6DC'; c.lineWidth = r * .08; c.lineCap = 'round'; c.beginPath(); c.arc(x + (r * .12 + lift) * .9, y + (r * .12 + lift) * 1.05, r * .9, .3, 1.3); c.stroke(); c.restore();
+    c.save(); c.beginPath(); c.arc(x, y, r - 1, 0, Math.PI * 2); c.clip(); c.fillStyle = DESK.lit; c.fillRect(x - r, y - r, r * 2, r * 2); paperGrain(c, .6); if (inside) inside(c); c.restore();
+    prop(c, 'lens', x, y, { sc, shadow: false, a: .5 });
+    // the rim where it catches the sun, and where it turns away from it (the bake's own rim is faint at this size)
+    c.lineCap = 'round';
+    c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = r * .05; c.beginPath(); c.arc(x, y, r * .965, 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 4.5; c.beginPath(); c.arc(x, y, r - 3, Math.PI * .95, Math.PI * 1.68); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.34)'; c.lineWidth = r * .045; c.beginPath(); c.arc(x, y, r * .82, Math.PI * 1.1, Math.PI * 1.36); c.stroke();
+    c.strokeStyle = 'rgba(70,58,36,.42)'; c.lineWidth = 3.5; c.beginPath(); c.arc(x, y, r - 2.5, Math.PI * .02, Math.PI * .62); c.stroke();
+    c.restore(); return;
+  }
   const z = _zoom(c), d = r * .17 + lift;
   c.save(); c.globalAlpha *= a;
   c.save(); c.filter = 'blur(' + ((9 + lift * .5) * z).toFixed(1) + 'px)'; c.globalAlpha *= .56 / (1 + lift / 50); c.fillStyle = 'rgb(58,46,30)'; c.beginPath(); c.arc(x + d * 1.05, y + d * 1.25, r * 1.01, 0, Math.PI * 2); c.fill(); c.restore();

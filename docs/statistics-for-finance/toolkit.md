@@ -55,6 +55,10 @@ Each is `blender/models/sff-<name>/` (`build.py`, the `.blend`, a preview, `late
 | `sff-stamp` | The rubber stamp: crimson mount, die, turned handle | 170 × 72 × 119 | 1–5 |
 | `sff-card` | A slip of heavy stock (for lens shots; in 2D a card is `card()`) | 560 × 360 | all |
 | `sff-ribbon` | The S-curve as a real band (for a thumbnail or lens shot) | 1800 × 470 | all |
+| `sff-swoosh` | The title's satin ribbon lying on the page: cupped, rolling, turning over once (two pieces are baked, `ribbon-a`, `ribbon-b`) | about 640 × 210 | 1 (v4) |
+| `sff-lens` | A thick glass lens lying on the page; the look draws what is under it, enlarged | radius 200 | 1 (v4) |
+| `sff-rule` | The desk's brass rule, its scale cut into it (numbers set by the look) | 1100 × 300 | 1 (v4) |
+| `sff-block` | A chamfered block of thick card pointed at one end (stone up, crimson down) | 170 × 220 / 330 | 1 (v4), 2 |
 
 Tones (`kit.TONE`): cobalt (the model), teal (a second asset), stone (what happened), crimson (loss), ivory. A lit thing reads darker than its paint on its shade side, so each paint is a step brighter than the flat role colour.
 

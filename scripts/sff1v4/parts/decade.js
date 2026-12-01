@@ -12,7 +12,9 @@ function _dcLens(c, day, k, pct, e) {
   const x = _dcX(day), y = _dcY(DOW[day]), r = 200, m = 2.1, drop = 1 - e(k);
   c.save(); c.translate(0, -90 * drop); c.globalAlpha *= clamp(k * 2.5);
   lens(c, x, y, r, (g) => {
-    g.save(); g.translate(x, y); g.scale(m, m); g.translate(-x, -y); inkLine(g, _dcPts(), { col: '#2B2824', lw: 3.6 }); g.restore();
+    g.save(); g.translate(x, y); g.scale(m, m); g.translate(-x, -y);
+    g.save(); g.globalAlpha *= .45; g.strokeStyle = '#5E513B'; g.lineWidth = 1.2; g.beginPath(); for (let gx = 200; gx <= 1441; gx += 103.33) { g.moveTo(gx, 130); g.lineTo(gx, 736); } for (let gy = 130; gy <= 737; gy += 101) { g.moveTo(200, gy); g.lineTo(1440, gy); } g.stroke(); g.restore();
+    inkLine(g, _dcPts(), { col: '#2B2824', lw: 3.6 }); g.restore();
     const h = pct * 46, bx = x - 84, by = y - 40;
     g.strokeStyle = DESK.cobalt; g.lineWidth = 5; g.lineCap = 'butt'; g.beginPath(); g.moveTo(bx, by); g.lineTo(bx, by - h); g.moveTo(bx - 13, by); g.lineTo(bx + 13, by); g.moveTo(bx - 13, by - h); g.lineTo(bx + 13, by - h); g.stroke();
     g.font = SANS(28, 700); g.fillStyle = DESK.cobalt; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText('+20', bx - 20, by - h / 2);

@@ -39,4 +39,10 @@ const SPR = {
   "pin-cobalt":{"w":544,"h":544,"k":4.0,"view":"tilt","shadow":"pin-crimson","slide":[1.0888,0.9234]},
   "pin-ink":{"w":544,"h":544,"k":4.0,"view":"tilt","shadow":"pin-crimson","slide":[1.0888,0.9234]},
   "sphere-jet":{"w":1120,"h":694,"k":2.0,"view":"front","shadow":"sphere","slide":[1.0888,0.2264]},
-  "sphere-roll-jet":{"w":560,"h":347,"k":1.0,"view":"front","clip":[20,4],"shadow":"sphere","slide":[1.0888,0.2264]}};
+  "sphere-roll-jet":{"w":560,"h":347,"k":1.0,"view":"front","clip":[20,4],"shadow":"sphere","slide":[1.0888,0.2264]},
+  "ribbon-a":{"w":1720,"h":1032,"k":2.0,"view":"top","shadow":"ribbon-a","slide":[1.0888,1.0888]},
+  "ribbon-b":{"w":1520,"h":942,"k":2.0,"view":"top","shadow":"ribbon-b","slide":[1.0888,1.0888]},
+  "lens":{"w":1120,"h":1120,"k":2.0,"view":"top","shadow":"lens","slide":[1.0888,1.0888]},
+  "rule":{"w":2440,"h":878,"k":2.0,"view":"top","shadow":"rule","slide":[1.0888,1.0888]},
+  "block-up":{"w":880,"h":880,"k":2.0,"view":"top","shadow":"block-up","slide":[1.0888,1.0888]},
+  "block-down":{"w":880,"h":1100,"k":2.0,"view":"top","shadow":"block-down","slide":[1.0888,1.0888]}};

@@ -39,7 +39,7 @@ Voiced 8:02 (voicestudio, voxcpm2). Seven takes, one a scene, all 2D on the "des
 
 - Look: the series look plus `scripts/sff/kit2d/90-desk.js` (paper, window light, sheets, the hand, marker loops, washes, lit lines, the peel, standing bars, the brass ruler, the lens) and `85-hand.js` (handwriting outlines). The board's own data: `scripts/sff1v4/look.tail.js`.
 - Parts and takes: `scripts/sff1v4/parts`, `scripts/sff1v4/takes`.
-- Generated pictures (Qwen-Image): the 1987 trading floor behind the obsidian sheet and the newsprint (`renders/sff1v4/gen/run.sh`). Everything else is drawn in code; the coin, the balls and the sphere are the series' Blender props.
+- Generated pictures (Qwen-Image): the 1987 trading floor behind the obsidian sheet and the newsprint (`renders/sff1v4/gen/run.sh`). The physical things are the series' Blender props, baked as sprites with their shadows: the coin, the balls and the sphere, and since 2026-12-01 the title's satin ribbon (two pieces), the glass lens, the brass rule (its ticks cut into it; the numbers stay in code) and the two blocks of card of the episode 2 teaser (`blender/models/sff-swoosh`, `sff-lens`, `sff-rule`, `sff-block`; shapes and finishes in `blender/models/sff-kit/kit.py`, baked by `bake.py --only ribbon-a,ribbon-b,lens,rule,block-up,block-down`). Charts, type and paper are drawn in code.
 
 ```bash
 node --import tsx scripts/sff.mjs look sff-1-is-the-stock-market-random-v4
@@ -54,6 +54,6 @@ Each scene went to one reviewer on reference-beside-render pairs and a strip; fi
 
 ## Open
 
-- The ribbon, the two lenses, the brass ruler and the episode 2 blocks are drawn in code, not modelled in Blender.
+- The modelled props were reviewed once (ribbon 4, lenses 5, rule 7, blocks 3 of 10) and then reworked: a cupped, glossier ribbon that rolls, chamfered thicker blocks, a clearer lens with the page's grid under it, a lit chamfer on the rule. Not reviewed again. A small dark nick remains where the lower ribbon begins its turn.
 - No scene has been watched in motion by the creator; nothing is exported.
 - The 19 October intraday path is still the earlier placeholder shape.

@@ -191,6 +191,47 @@ def rubber(col='#7A1519'):
     return m
 
 
+def satin(tone='#0F2F8F'):
+    """Satin ribbon: a soft sheen that runs along the band, no mirror reflections (the title's ribbon)."""
+    col = TONE.get(tone, tone)
+    m, bsdf = _new(f'sff-satin-{tone}')
+    if bsdf:
+        _set(bsdf, base=col, rough=.24, sheen=.2, spec=.7, coat=.85, coat_rough=.1)
+    return m
+
+
+def glass(name='lens'):
+    """Clear glass for a lens lying on the page. Its shadow is the pale one glass throws (most of the light goes
+    through), not a solid's: shadow rays pass it nearly whole."""
+    m, bsdf = _new(f'sff-glass-{name}')
+    if bsdf:
+        _set(bsdf, base='#F3F7F5', rough=.012, transmission=1.0, ior=1.5, spec=.5)
+        nt = m.node_tree
+        out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+        lp = nt.nodes.new('ShaderNodeLightPath'); tr = nt.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (.74, .74, .72, 1)
+        mix = nt.nodes.new('ShaderNodeMixShader')
+        nt.links.new(lp.outputs['Is Shadow Ray'], mix.inputs['Fac'])
+        nt.links.new(bsdf.outputs['BSDF'], mix.inputs[1]); nt.links.new(tr.outputs['BSDF'], mix.inputs[2])
+        nt.links.new(mix.outputs['Shader'], out.inputs['Surface'])
+    return m
+
+
+def brass():
+    """Brushed brass, the grain along the rule's length (the desk's ruler)."""
+    m, bsdf = _new('sff-metal-brass')
+    if bsdf:
+        _set(bsdf, base='#C9A656', rough=.3, metal=1.0)
+        nt = m.node_tree
+        tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.004, 1.2, 1.2)
+        n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.0; n.inputs['Detail'].default_value = 8
+        nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], n.inputs['Vector'])
+        r = nt.nodes.new('ShaderNodeMapRange'); r.inputs['To Min'].default_value = .22; r.inputs['To Max'].default_value = .46
+        nt.links.new(n.outputs['Fac'], r.inputs['Value']); nt.links.new(r.outputs['Result'], bsdf.inputs['Roughness'])
+        b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .12; b.inputs['Distance'].default_value = .6
+        nt.links.new(n.outputs['Fac'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], bsdf.inputs['Normal'])
+    return m
+
+
 def travertine():
     """The desk under the page: pale honed travertine, faint long bands and a few pits."""
     m, bsdf = _new('sff-travertine')
@@ -502,6 +543,100 @@ def make_galton(name='sff-galton', rows=10, pitch=58, row_gap=52, w=640, d=760, 
 SUN_AZ, SUN_EL = 135.0, 33.0
 
 
+# ---- the desk's things (episode 1 v4): the title's ribbon, the glass lens, the brass rule, the blocks of card ----
+def bezier(p0, p1, p2, p3, n):
+    out = []
+    for i in range(n + 1):
+        t = i / n; m = 1 - t
+        out.append((m ** 3 * p0[0] + 3 * m * m * t * p1[0] + 3 * m * t * t * p2[0] + t ** 3 * p3[0],
+                    m ** 3 * p0[1] + 3 * m * m * t * p1[1] + 3 * m * t * t * p2[1] + t ** 3 * p3[1]))
+    return out
+
+
+def make_swoosh(name='sff-swoosh', ctrl=((-319, -89), (-73, -103), (147, -47), (319, 103)), w0=104, w1=64, twist_at=.72, tone='#0F2F8F', thick=3.0, n=180, cup=.16, roll=.42):
+    """A satin ribbon lying on the page along a cubic curve (page units: x right, y up the picture, its middle at the
+    origin), w0 wide at its start and w1 at its end. It is cupped across its width (`cup`, a share of the width) and rolls
+    a little from side to side along its length (`roll`, radians), so its sheen runs along it as a stripe that wanders;
+    at twist_at (0…1 along it) it turns over once, standing on its edge as it does. It rides a few units over the page,
+    so it throws a soft shadow."""
+    pts = bezier(*ctrl, n)
+    me = bpy.data.meshes.new(name); bm = bmesh.new(); rings = []
+    K = 9                                            # points across the band
+    for i, (x, y) in enumerate(pts):
+        u = i / n
+        a, b = pts[max(0, i - 1)], pts[min(n, i + 1)]
+        t = Vector((b[0] - a[0], b[1] - a[1], 0)).normalized(); nrm = Vector((-t.y, t.x, 0))
+        phi = roll * math.sin(u * math.pi * 2.6 + .6)
+        if twist_at is not None:
+            d = (u - twist_at) / .3
+            phi += math.pi * (0.0 if d <= -1 else 1.0 if d >= 1 else .5 + .5 * math.sin(d * math.pi / 2))
+        w = w0 + (w1 - w0) * u
+        cross = nrm * math.cos(phi) + Vector((0, 0, 1)) * math.sin(phi)
+        up = t.cross(cross)
+        c = Vector((x, y, abs(math.sin(phi)) * w / 2 + 9 + 6 * math.sin(u * math.pi * 3)))
+        top, bot = [], []
+        for j in range(K):
+            s = j / (K - 1) * 2 - 1                  # −1 … 1 across
+            # (the cup flattens while the band stands on edge, or its two sides would cross in the turn)
+            p = c + cross * (s * w / 2) + up * (cup * (1 - abs(math.sin(phi))) ** 2 * w * (s * s - .5))
+            top.append(bm.verts.new(p + up * (thick / 2))); bot.append(bm.verts.new(p - up * (thick / 2)))
+        rings.append(top + bot[::-1])
+    R = 2 * K
+    for a, b in zip(rings, rings[1:]):
+        for k in range(R):
+            bm.faces.new((a[k], a[(k + 1) % R], b[(k + 1) % R], b[k]))
+    bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    return set_mat(smooth(_link(name, me), 60), satin(tone))
+
+
+def make_lens(name='sff-lens', r=200, h=22, dome=9):
+    """A thick glass lens lying on the page: a disc of radius r with a bevelled rim and a shallow dome on top."""
+    prof = [(0, 0), (r - 2, 0), (r, 2), (r, h - 5), (r - 5, h)]
+    for k in range(1, 13):                       # the dome, from the rim's shoulder in to the axis
+        f = k / 12; rr = (r - 5) * (1 - f)
+        prof.append((rr, h + dome * (1 - (rr / (r - 5)) ** 2)))
+    o = lathe(name, prof, verts=160, angle=30)
+    o['glass'] = 1
+    return set_mat(o, glass())
+
+
+def make_rule(name='sff-rule', w=1100, d=300, h=12, zero=-60, unit=94):
+    """The desk's brass rule: a bar w by d, its scale cut into it along the far edge (+y): a tick every tenth of a unit
+    (`unit` page units a percent), longer at the halves, longest at the wholes; `zero` is where 0 lies from its middle.
+    The numbers are set in the 2D look, so they stay sharp."""
+    o = rounded_box(name, w, d, h, r=2.2, seg=3)
+    me = bpy.data.meshes.new(name + '-ticks'); bm = bmesh.new()
+    k0 = math.ceil((-w / 2 + 8 - zero) / unit * 10); k1 = math.floor((w / 2 - 8 - zero) / unit * 10)
+    for k in range(k0, k1 + 1):
+        big, mid = k % 10 == 0, k % 5 == 0
+        ln, wd = (74, 4.6) if big else (54, 3.6) if mid else (34, 2.6)
+        r = bmesh.ops.create_cube(bm, size=1)
+        bmesh.ops.scale(bm, verts=r['verts'], vec=(wd, ln, 7.0))
+        bmesh.ops.translate(bm, verts=r['verts'], vec=(zero + k * unit / 10, d / 2 - 3 - ln / 2, h))
+    bm.to_mesh(me); bm.free()
+    cut = _link(name + '-ticks', me)
+    mod = o.modifiers.new('ticks', 'BOOLEAN'); mod.operation = 'DIFFERENCE'; mod.object = cut; mod.solver = 'EXACT'
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.modifier_apply(modifier='ticks')
+    bpy.data.objects.remove(cut, do_unlink=True)
+    return set_mat(smooth(o, 35), brass())
+
+
+def make_block(name='sff-block', w=170, length=220, up=True, tone='#B9A888', t=46, tip=46):
+    """A block of thick card lying on the page, pointed at one end like an arrow's head: the episode 2 teaser's +50%
+    (pointing up the picture) and −50% (pointing down). Its middle is at the origin."""
+    L = length
+    outline = [(-w / 2, -L / 2), (w / 2, -L / 2), (w / 2, L / 2 - tip), (0, L / 2), (-w / 2, L / 2 - tip)] if up else \
+              [(-w / 2, L / 2), (-w / 2, -L / 2 + tip), (0, -L / 2), (w / 2, -L / 2 + tip), (w / 2, L / 2)]
+    # a broad flat chamfer round the top: each side of it takes the light differently, so the block reads as a solid
+    o = prism(name, outline, t, bevel=17, seg=1)
+    o.data.set_sharp_from_angle(angle=math.radians(12))
+    return set_mat(o, card(tone, rough=.7))
+
+
+# ------------------------------------------------- the studio -------------------------------------------------
 def sun_dir(az=SUN_AZ, el=SUN_EL):
     """The direction the sun's light travels."""
     a, e = math.radians(az), math.radians(el)

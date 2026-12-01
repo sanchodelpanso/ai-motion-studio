@@ -45,6 +45,10 @@ def clear():
 
 def render(path, shadow):
     PAGE.is_shadow_catcher = shadow; PAGE.visible_camera = shadow
+    # glass: what is seen through it is whatever the 2D look draws under the sprite, never the studio's page
+    glassy = any(o.get('glass') for o in things())
+    PAGE.visible_transmission = shadow or not glassy
+    bpy.context.scene.cycles.film_transparent_glass = glassy
     for o in things():
         o.visible_camera = not shadow
     bpy.context.scene.render.filepath = path
@@ -172,6 +176,16 @@ for i, tone in enumerate(TONES):
     bake(f'figure-{tone}', lambda t=tone: kit.make_figure('f', t), 'tilt', 176, 704, shadow_as=None if i == 0 else 'figure-cobalt', about=f'a {tone} figurine, 58 tall, standing')
 for i, tone in enumerate(['crimson', 'cobalt', 'ink']):
     bake(f'pin-{tone}', lambda t=tone: kit.make_pin('p', t), 'tilt', 136, 544, shadow_as=None if i == 0 else 'pin-crimson', about=f'an event pin with a {tone} head, standing')
+
+# ---- the desk's things (episode 1 v4) ----
+bake('ribbon-a', lambda: kit.make_swoosh('r', ((-319, -89), (-73, -103), (147, -47), (319, 103)), 104, 64, .72), 'top', 860, 1720, aspect=.6,
+     about="the title's cobalt satin ribbon, lower left: up from the page's foot to the title, turning over near its end")
+bake('ribbon-b', lambda: kit.make_swoosh('r', ((-258, -77), (-158, 13), (32, 51), (258, 77)), 96, 118, .3), 'top', 760, 1520, aspect=.62,
+     about="the title's cobalt satin ribbon, upper right: on from the title off the page, turning over near its start")
+bake('lens', lambda: kit.make_lens('l'), 'top', 560, 1120, about='a thick glass lens lying on the page, radius 200: its rim, its sheen and the pale shadow glass throws; what lies under it is drawn by the look')
+bake('rule', lambda: kit.make_rule('r'), 'top', 1220, 2440, aspect=.36, about='the brass rule, 1100 by 300, its scale cut along the far edge (94 units a percent, 0 at 60 left of its middle); the numbers are set by the look')
+bake('block-up', lambda: kit.make_block('b', 170, 220, True, '#B9A888'), 'top', 440, 880, about='a stone block of thick card pointing up the picture, 170 by 220 (+50%)')
+bake('block-down', lambda: kit.make_block('b', 170, 330, False, '#A51F2B'), 'top', 440, 880, aspect=1.25, about='a crimson block of thick card pointing down the picture, 170 by 330 (−50%)')
 
 meta_path = os.path.join(OUT, 'bake.json')
 old = json.load(open(meta_path)) if (ONLY and os.path.exists(meta_path)) else {}
