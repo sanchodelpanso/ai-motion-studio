@@ -3,7 +3,7 @@
  "version": 1,
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["crash","desk","fund","light","title","pair","ruler","verdict","decade","coinday","pushes","bell","edges","fat","herding","storms","drops","limits","split","teaser","rule16"]
+  "order": ["crash","desk","fund","light","title","pair","ruler","verdict","decade","coinday","pushes","bell","edges","fat","herding","storms","drops","limits","split","teaser","rule16","signoff"]
  },
  "sequences": {
   "$files": "takes/*/take.json",

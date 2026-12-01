@@ -1,0 +1,24 @@
+{
+ "$name": "signoff",
+ "about": "The end of the video, in frame pixels (node at the frame's centre). `line` the Dow's ten years, at the lower right under episode 2's card; `fall` Monday's fall off its end. (The card and the line stand where YouTube's two cards go: 620 × 349, middles (1226, 250) and (1226, 655).) `thanks` Thanks for watching! in the hand. `button` the button of cut red paper comes in, Subscribe; `press` it is pressed and turns to Subscribed with a tick. `bell` the bell curve is drawn beside it and becomes a bell (foot, clapper); `ring` it rings.",
+ "size": [1600,900],
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "line": {"kind":"progress","default":0,"about":"the Dow's line at the lower right"},
+  "fall": {"kind":"progress","default":0,"about":"Monday's fall off its end"},
+  "thanks": {"kind":"progress","default":0,"about":"Thanks for watching!"},
+  "button": {"kind":"progress","default":0,"about":"the button comes in"},
+  "press": {"kind":"progress","default":0,"about":"it is pressed: Subscribed"},
+  "bell": {"kind":"progress","default":0,"about":"the bell curve, then the bell"},
+  "ring": {"kind":"progress","default":0,"about":"the bell rings"}
+ },
+ "code": {"file":"parts/signoff/signoff.js"},
+ "made": {"by":"hand","at":1796161301858}
+}

@@ -1,13 +1,14 @@
 {
  "$name": "the-blind-spot@collage",
  "scene": "the-blind-spot",
- "length": 67.21,
+ "length": 71.476,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk.","at":{"x":0,"y":0,"z":0}},
   {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"drops","type":"drops","about":"SC 06's nine drops, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"teaser","type":"teaser","about":"On ruled paper: ordinary swings drifting lower, then a stone block up +50% and a crimson block down −50%, ending in the hatched gap −25%; EPISODE 2.","means":"even without a crash, the swings themselves cost: next episode","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"signoff","type":"signoff","about":"Thanks for watching! in the hand; a button of cut red paper, Subscribe, pressed to Subscribed; the bell curve becomes a bell that rings; at the lower right the Dow's line, and its fall.","means":"the end","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"limits","type":"limits","about":"Two sheets: a stone bell braced ORDINARY DAYS in cobalt; a crimson question mark braced EXTREME CRASHES.","means":"volatility is a ruler for ordinary days, and says nothing of the worst","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"fund","type":"fund","about":"The opening's fact sheet: the loop round 15.8%, then ≈ 1.0% a day in the hand, and (ASSUMES BELL) in crimson.","means":"how to read the number","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
@@ -19,12 +20,13 @@
   {"at":[13.208,24.704],"ids":["limits"],"why":"a ruler for ordinary days; no word on the worst ones"},
   {"at":[24.704,28.69],"ids":["split"],"why":"a coin, and October 1987"},
   {"at":[28.69,43.394],"ids":["fund"],"why":"read it with the worst drop it has lived through, and remember calm does not last"},
-  {"at":[43.394,61.369],"ids":["teaser"],"why":"next: why +50% then −50% leaves you at −25%"},
-  {"at":[61.369,67.21],"ids":["teaser"],"why":"two empty cards for the next videos"}
+  {"at":[43.394,64.97],"ids":["teaser"],"why":"next: why +50% then −50% leaves you at −25%"},
+  {"at":[64.97,67.755],"ids":["signoff"],"why":"thanks for watching"},
+  {"at":[67.755,71.476],"ids":["signoff"],"why":"subscribe"}
  ],
  "made": {
   "by": "hand",
-  "at": 1796155148386,
+  "at": 1796161396857,
   "notes": "v4 SC 07 staged by hand after the creator's reference sheet 7 (scripts/sff3d/takes/07-the-blind-spot.mjs)."
  },
  "dim": "3d"
