@@ -35,14 +35,14 @@ function draw(c, p, ch, x) {
   }
   // the bell curve, and then a bell: its foot, its clapper, and it rings
   if (bl > 0) {
-    const w = Math.sin(rg * Math.PI * 2 * 5) * .24 * Math.pow(1 - rg, 1.4) * (rg > 0 ? 1 : 0), pts = []; for (let i = 0; i <= 64; i++) { const z = -2.7 + 5.4 * i / 64; pts.push([z * 27, 56 - 128 * Math.exp(-z * z / 2)]); }
+    const w = Math.sin(rg * Math.PI * 2 * 9) * .24 * Math.pow(1 - rg, 1.4) * (rg > 0 ? 1 : 0), pts = []; for (let i = 0; i <= 64; i++) { const z = -2.7 + 5.4 * i / 64; pts.push([z * 27, 56 - 128 * Math.exp(-z * z / 2)]); }
     c.save(); c.translate(_SO.cx, _SO.cy - 62); c.rotate(w); c.translate(0, 62);
     marker(c, pts, { col: blue, lw: 8, k: clamp(bl * 1.6), seed: 4 });
     const f = clamp(bl * 2.6 - 1.6); if (f > 0) marker(c, [[-76, 57], [-76 + 152 * f, 57]], { col: blue, lw: 8, seed: 9 });
     c.restore();
     if (f > 0) { c.save(); c.translate(_SO.cx, _SO.cy - 62); c.rotate(w * 1.5); c.translate(0, 62); c.globalAlpha *= f; c.fillStyle = blue; c.beginPath(); c.arc(0, 78, 13, 0, Math.PI * 2); c.fill(); c.restore(); }
     // its sound
-    if (rg > 0) for (const sd of [-1, 1]) for (let j = 0; j < 2; j++) { const q = clamp(rg * 6 - j * .7); if (q <= 0) continue; const R = 82 + j * 20, m = sd < 0 ? Math.PI : 0, al = Math.max(0, .5 + .5 * Math.cos(rg * Math.PI * 2 * 5)) * .5 + .5; c.save(); c.globalAlpha *= clamp(q * 2) * al; c.strokeStyle = blue; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.arc(_SO.cx, _SO.cy - 14, R, m - .34 * q, m + .34 * q); c.stroke(); c.restore(); }
+    if (rg > 0) for (const sd of [-1, 1]) for (let j = 0; j < 2; j++) { const q = clamp(rg * 6 - j * .7); if (q <= 0) continue; const R = 82 + j * 20, m = sd < 0 ? Math.PI : 0, al = Math.max(0, .5 + .5 * Math.cos(rg * Math.PI * 2 * 9)) * .5 + .5; c.save(); c.globalAlpha *= clamp(q * 2) * al; c.strokeStyle = blue; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.arc(_SO.cx, _SO.cy - 14, R, m - .34 * q, m + .34 * q); c.stroke(); c.restore(); }
   }
   c.restore();
 }

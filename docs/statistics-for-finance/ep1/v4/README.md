@@ -167,9 +167,9 @@ The creator: "widen a bit window light"; "add background music"; "make intro a b
 
 ## The sign-off in place of the empty cards (2026-12-01)
 
-The creator: "remove this placeholders"; "add to ending thanks for watching and subscribe CTA". The video is 10:05.6 (605.6 s).
+The creator: "remove this placeholders"; "add to ending thanks for watching and subscribe CTA". The video is 10:07.6 (607.6 s): 2 s more at the end the same day ("make ending 2 seconds longer so I could place next videos").
 
-- **Voice:** after "every single year", 0.7 s of breath (p0709), then p0708, spoken new: "Thanks for watching. And if you don't want to miss the next one, subscribe." (3.6 s), then the 3 s of silence (p0707). The old board and clips: `renders/backups/sff1-v4-before-signoff/`.
+- **Voice:** after "every single year", 0.7 s of breath (p0709), then p0708, spoken new: "Thanks for watching. And if you don't want to miss the next one, subscribe." (3.6 s), then 5 s of silence (p0707; it was 3). The old board and clips: `renders/backups/sff1-v4-before-signoff/`.
 - **Picture:** episode 2's card draws back to the upper right (`teaser` `out`; the blocks' height goes down with it); the part `signoff`: Thanks for watching! in the hand, a button of cut red paper pressed on "subscribe" (down to the page, then Subscribed with a tick), the bell curve drawn beside it, which becomes the bell that rings; at the lower right the Dow's ten years draw themselves and fall at the very end. No empty cards.
-- **YouTube's end screen** (at least 5 s) starts at 600.6 s or up to half a second before, once the thanks are written. Its two cards go over episode 2's card and the line: 620 × 349 of 1600 × 900, middles (1226, 250) and (1226, 655); in 1920 × 1080 744 × 419 at left 1099, tops 91 and 577.
-- **Music:** the closing cue runs from the start of its file (srcIn 0) so that its own ending lands with the video's.
+- **YouTube's end screen** (at least 5 s) can start anywhere from 600.3 s (10:00.3, the thanks written) to 602.6 s (10:02.6, the last word said). Its two cards go over episode 2's card and the line: 620 × 349 of 1600 × 900, middles (1226, 250) and (1226, 655); in 1920 × 1080 744 × 419 at left 1099, tops 91 and 577.
+- **Music:** the closing track was too short for it: lengthened by its own four bars (26 to 37 s come twice, a 1 s crossfade where the two match; 84.9 s, music/mx58ibbzm0u.wav, uploaded as warm-close-longer), srcIn 9.3, so that its own ending lands with the video's.

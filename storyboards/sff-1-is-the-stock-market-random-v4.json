@@ -6,7 +6,7 @@
   "kicker": "about 10 min · the risk number on every fund fact sheet, how to read it in your head, and the day its math calls impossible",
   "lede": "Black Monday first: −22.6% in a day, and the math behind every fund's volatility figure still says that cannot happen. Then why finance fell for the coin: two charts nobody can tell apart, ten years of the Dow stacked into a shape, the bell and its sigma. The test at the edges fails (20 days beyond 3 sigma where the bell expects 7), Monday lands past 24 sigma, and the reason is independence. Back on the fact sheet, volatility reads as what it is: a ruler for ordinary days.",
   "source": "Episode 1 redone on 2026-12-01 from the creator's pasted script (seven scenes, an investigation instead of a lecture) and seven sheets of reference frames (docs/statistics-for-finance/ep1/v4/refs). The numbers are the locked Dow figures of the earlier versions (docs/statistics-for-finance/ep1-plan.md).",
-  "duration": 605.641,
+  "duration": 607.641,
   "legend": [
     {
       "color": "#2450A6",
@@ -1076,7 +1076,7 @@
       "title": "How to read a fact sheet",
       "short": "The blind spot",
       "start": 534.165,
-      "end": 605.641,
+      "end": 607.641,
       "category": "close",
       "chapter": "close",
       "camera": {
@@ -1121,8 +1121,8 @@
         },
         {
           "id": "p0707",
-          "pause": "Three seconds with no voice for YouTube's end screen: the thanks, the pressed subscribe button and the ringing bell at the left; its cards for the next videos go over the episode 2 card and the Dow's line at the right.",
-          "seconds": 3
+          "pause": "Five seconds with no voice for YouTube's end screen: the thanks, the pressed subscribe button and the ringing bell at the left; its cards for the next videos go over the episode 2 card and the Dow's line at the right.",
+          "seconds": 5
         }
       ],
       "purpose": "The checklist: divide annual volatility by sixteen for an ordinary day; it is a ruler for ordinary days only (a coin has no October 1987 in it); read it with the worst drop the fund has lived through, and remember wild days cluster. Bridge to episode 2.",
@@ -1146,8 +1146,8 @@
       "link": "Ends the episode.",
       "thumb": 0.45,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0701\",\"say\":\"So the next time you look at a fund fact sheet and see a number like this, volatility: 15.8% a year, you know what to do. Divide by sixteen: roughly 1% on an ordinary day.\"},{\"id\":\"p0702\",\"say\":\"It's a genuinely useful ruler for telling you how bumpy an ordinary Tuesday is going to feel.\"},{\"id\":\"p0703\",\"say\":\"What it cannot tell you is how bad the worst days get, because quietly baked into that number is the coin model, and a coin simply doesn't have an October nineteen eighty-seven inside it.\"},{\"id\":\"p0706\",\"say\":\"So never read it alone. Check it against the worst drop the fund has actually lived through: that number comes from history, not from a bell curve. And remember that calm stretches promise nothing, because wild days arrive in clusters.\"},{\"id\":\"p0704\",\"say\":\"And here's the part that catches even experienced investors off guard: even if the market never crashes at all, those ordinary everyday swings are still quietly draining your wealth.\"},{\"id\":\"p0705\",\"say\":\"In the next episode, we'll look at why gaining 50% and losing 50% doesn't leave you back where you started, and the hidden tax that volatility charges every single year.\"},{\"id\":\"p0709\",\"pause\":\"A breath: the episode 2 card draws back to the upper right.\",\"seconds\":0.7},{\"id\":\"p0708\",\"say\":\"Thanks for watching. And if you don't want to miss the next one, subscribe.\"},{\"id\":\"p0707\",\"pause\":\"Three seconds with no voice for YouTube's end screen: the thanks, the pressed subscribe button and the ringing bell at the left; its cards for the next videos go over the episode 2 card and the Dow's line at the right.\",\"seconds\":3}]",
-        "duration": 71.476,
+        "signature": "[{\"id\":\"p0701\",\"say\":\"So the next time you look at a fund fact sheet and see a number like this, volatility: 15.8% a year, you know what to do. Divide by sixteen: roughly 1% on an ordinary day.\"},{\"id\":\"p0702\",\"say\":\"It's a genuinely useful ruler for telling you how bumpy an ordinary Tuesday is going to feel.\"},{\"id\":\"p0703\",\"say\":\"What it cannot tell you is how bad the worst days get, because quietly baked into that number is the coin model, and a coin simply doesn't have an October nineteen eighty-seven inside it.\"},{\"id\":\"p0706\",\"say\":\"So never read it alone. Check it against the worst drop the fund has actually lived through: that number comes from history, not from a bell curve. And remember that calm stretches promise nothing, because wild days arrive in clusters.\"},{\"id\":\"p0704\",\"say\":\"And here's the part that catches even experienced investors off guard: even if the market never crashes at all, those ordinary everyday swings are still quietly draining your wealth.\"},{\"id\":\"p0705\",\"say\":\"In the next episode, we'll look at why gaining 50% and losing 50% doesn't leave you back where you started, and the hidden tax that volatility charges every single year.\"},{\"id\":\"p0709\",\"pause\":\"A breath: the episode 2 card draws back to the upper right.\",\"seconds\":0.7},{\"id\":\"p0708\",\"say\":\"Thanks for watching. And if you don't want to miss the next one, subscribe.\"},{\"id\":\"p0707\",\"pause\":\"Five seconds with no voice for YouTube's end screen: the thanks, the pressed subscribe button and the ringing bell at the left; its cards for the next videos go over the episode 2 card and the Dow's line at the right.\",\"seconds\":5}]",
+        "duration": 73.476,
         "parts": [
           {
             "id": "p0701",
@@ -1192,7 +1192,7 @@
           {
             "id": "p0707",
             "start": 68.476,
-            "end": 71.476
+            "end": 73.476
           }
         ]
       },
@@ -3263,8 +3263,8 @@
       {
         "id": "mx4kioztf62y",
         "n": 25,
-        "start": 550.13,
-        "end": 550.2,
+        "start": 550.58,
+        "end": 550.65,
         "text": "this phrase might not be clear what it means\n[Area: x 76–97%, y 62–78% of the frame; frame 10682 at 24 fps; take the-blind-spot@sff]",
         "at": 1796121756425,
         "done": {
@@ -3275,8 +3275,8 @@
       {
         "id": "mx4kkhdlfhhf",
         "n": 26,
-        "start": 571.59,
-        "end": 571.64,
+        "start": 572.64,
+        "end": 572.69,
         "text": "lets match a ref in terms of visaul design and 3d\n[Area: x 3–99%, y 1–98% of the frame; frame 11026 at 24 fps; covers pic \"sff-coin-heads\"; take the-blind-spot@sff]",
         "image": "refs/image-1796121838218.png",
         "images": [
@@ -3495,8 +3495,8 @@
       {
         "id": "mx4w218ud4b4",
         "n": 43,
-        "start": 565.21,
-        "end": 565.26,
+        "start": 566.08,
+        "end": 566.13,
         "text": "match exactly, coin stay same but lighting and rest is exact\n[Area: x 4–96%, y 19–98% of the frame; frame 13466 at 24 fps; covers split \"split\"; take the-blind-spot@desk]",
         "image": "refs/image-1796141115299.png",
         "images": [
@@ -3511,8 +3511,8 @@
       {
         "id": "mx4w3kp6sler",
         "n": 44,
-        "start": 598.19,
-        "end": 598.24,
+        "start": 599.98,
+        "end": 600.03,
         "text": "lets use blue color as representation of gain 50% in oposition to re -50%\n[Area: x 22–41%, y 28–64% of the frame; frame 14181 at 24 fps; take the-blind-spot@desk]",
         "at": 1796141206410,
         "done": {
@@ -3583,8 +3583,8 @@
       {
         "id": "mx52bks9ci1a",
         "n": 50,
-        "start": 561.73,
-        "end": 561.77,
+        "start": 562.5,
+        "end": 562.54,
         "text": "slide camera to right on dark paper instead of using vertical plane transition to show dark visual scene\n[Area: x 12–99%, y 3–95% of the frame; frame 13966 at 24 fps; covers limits \"limits\", split \"split\"; take the-blind-spot@collage]",
         "at": 1796151657465,
         "done": {
@@ -3595,8 +3595,8 @@
       {
         "id": "mx52c6eg16r8",
         "n": 51,
-        "start": 584.84,
-        "end": 584.88,
+        "start": 586.26,
+        "end": 586.3,
         "text": "leave a bit of spacing\n[Area: x 2–10%, y 5–98% of the frame; frame 14467 at 24 fps; covers teaser \"teaser\"; take the-blind-spot@collage]",
         "at": 1796151685481,
         "done": {
@@ -3714,9 +3714,9 @@
       },
       {
         "id": "m-close",
-        "asset": "music/mx54j2ozec2.wav",
+        "asset": "music/mx58ibbzm0u.wav",
         "start": 534.165,
-        "end": 605.641,
+        "end": 607.641,
         "anchor": {
           "from": {
             "scene": "the-blind-spot"
@@ -3726,7 +3726,7 @@
         "loop": false,
         "duck": true,
         "crossfade": 3,
-        "srcIn": 0,
+        "srcIn": 9.3,
         "fadeOut": 1.8
       }
     ],
