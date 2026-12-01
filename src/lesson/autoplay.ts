@@ -276,12 +276,12 @@ export async function autoplay(player: LessonPlayer, o: AutoplayOptions): Promis
       if (e.kind === 'board' || e.kind === 'call') {
         const ask = first('.ed-q p', visible), q = e.questions?.find(x => x.q === (ask && text(ask)));
         if (q) return all('.ed-opt').find(x => text(x) === q.chips[q.answer] && enabled(x)) ?? null;
-        if (e.row && ask && text(ask) === e.row.q) return spot(`row-${e.row.answer}`);
+        if (e.row && ask && text(ask) === e.row.q.replace(/\*\*/g, '')) return spot(`row-${e.row.answer}`);
         return null;
       }
       if (e.kind === 'build') {
-        const mic = first('.ed-mic.cue');
-        if (mic) return mic;
+        const mic = first('.ed-mic.cue'), on = first('.ed-nextbtn.ed-act');
+        if (mic ?? on) return mic ?? on;
         const line = first('.ed-build', visible);
         if (!line || line.classList.contains('right')) return null;
         const plain = (t: string) => t.replace(/\u2011/g, '-');

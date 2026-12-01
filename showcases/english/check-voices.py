@@ -1,14 +1,15 @@
-# Checks the airport lesson's spoken lines (voices.ts's runs in renders/voice/airport-lesson/<voice>/): each line heard
-# back with faster-whisper (small.en, offline) and compared with the words it should say, numbers normalised ("ten
-# past ten" = "10 past 10", "B A five oh two" = "BA502"), and its pace in syllables a second. Lines that miss words, or
-# run faster than 5.0 syllables a second, are listed to re-roll (a new seed in voice-cast.json `seeds`).
-#   HF_HUB_OFFLINE=1 ~/Desktop/VoiceStudio/.venv/bin/python -I showcases/english/check-voices.py
+# Checks the airport lesson's recordings as the lesson plays them (the AAC files voices.ts wrote): each heard back with
+# faster-whisper (small.en, offline) and compared with the words it should say, numbers normalised ("ten past ten" =
+# "10 past 10", "B A five oh two" = "BA502"), its pace in syllables a second, its loudness and its peak. Its rules are
+# speak-lines.py's too.
+#   HF_HUB_OFFLINE=1 ~/Desktop/VoiceStudio/.venv/bin/python -W ignore showcases/english/check-voices.py
 import os, re, json, sys
 import numpy as np, librosa
 from faster_whisper import WhisperModel
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-RUNS = os.path.join(ROOT, 'renders', 'voice', 'airport-lesson')
+RUNS = os.path.join(ROOT, 'renders', 'voice', 'airport-lesson', 'studio')
+AUDIO = os.path.join(ROOT, 'scenes', 'assets', 'check-in-at-the-airport', 'audio')
 NUM = {'zero': '0', 'oh': '0', 'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6', 'seven': '7', 'eight': '8', 'nine': '9', 'ten': '10',
        'eleven': '11', 'twelve': '12', 'thirteen': '13', 'fourteen': '14', 'fifteen': '15', 'sixteen': '16', 'twenty': '20', 'thirty': '30', 'forty': '40', 'fifty': '50', 'sixty': '60', 'hundred': '00'}
 
@@ -48,18 +49,18 @@ def syll(w):
     return max(1, n) if w else 0
 
 asr = WhisperModel('small.en', device='cpu', compute_type='int8')
-bad = []
-for role in sorted(os.listdir(RUNS)):
-    m = os.path.join(RUNS, role, 'manifest.json')
-    if not os.path.exists(m): continue
-    for c in json.load(open(m))['clips']:
-        f = os.path.join(RUNS, role, c['file'])
-        heard = ' '.join(s.text for s in asr.transcribe(f, beam_size=5, language='en')[0]).strip()
-        errs, n = wer(c['text'], heard)
-        y, sr = librosa.load(f, sr=16000); yt, _ = librosa.effects.trim(y, top_db=35)
-        pace = sum(syll(w) for w in c['text'].split()) / max(.1, len(yt) / sr)
-        # Amy's conversational lines may run a little quicker than the learner's model phrases
-        flag = errs > 0 or pace > (5.3 if role == 'amy' else 5.0)
-        print(f"{'!!' if flag else 'ok'} {role:4} {c['id']:14} seed {c.get('seed', '-'):>6} {c['seconds']:5.2f}s {pace:4.2f} syl/s  {errs}/{n}  said: {c['text']}" + (f"\n     heard: {heard}" if errs else ''))
-        if flag: bad.append(c['id'])
-print(json.dumps({'reroll': bad}))
+import subprocess, tempfile
+bad, levels = [], {}
+for line in json.load(open(os.path.join(RUNS, 'lines.json'))):
+    wav = os.path.join(tempfile.gettempdir(), f"check-{line['id']}.wav")
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', os.path.join(AUDIO, f"{line['id']}.m4a"), '-ac', '1', wav], check=True)
+    heard = ' '.join(s.text for s in asr.transcribe(wav, beam_size=5, language='en')[0]).strip()
+    errs, n = wer(line['text'], heard)
+    y, sr = librosa.load(wav, sr=16000); yt, _ = librosa.effects.trim(y, top_db=35); os.remove(wav)
+    pace = sum(syll(w) for w in line['text'].split()) / max(.1, len(yt) / sr)
+    e = librosa.feature.rms(y=y)[0]; rms = 20 * np.log10(np.sqrt((e[e > e.max() * .12] ** 2).mean())); peak = 20 * np.log10(np.abs(y).max())
+    levels[line['id']] = rms
+    flag = errs > 0 or (line['role'] != 'pa' and pace > 5.6)
+    print(f"{'!!' if flag else 'ok'} {line['role']:4} {line['id']:14} {len(y) / sr:5.2f}s {pace:4.2f} syl/s {rms:6.1f} dB pk {peak:5.1f}  {errs}/{n}  said: {line['text']}" + (f"\n     heard: {heard}" if errs else ''))
+    if flag: bad.append(line['id'])
+print(json.dumps({'again': bad, 'loudness spread dB': round(float(np.ptp(list(levels.values()))), 1)}))

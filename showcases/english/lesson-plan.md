@@ -61,9 +61,36 @@ Any step opens from the chapter menu (`Lesson.free`): what the steps before it e
 - Made on the spot (`sound.ts`): the ticket printer, split flaps, the stamp, a zip, a thud.
 - 22 new lines, from the same three VoxCPM2 profiles.
 
-### What is a demo
+### What the learner must do: yellow (2026-12-01)
 
-The microphone records on the learner's device only, to hear back beside the model. The words light as a voice is heard; what is said is **not** analysed, and the pass says so under the button. Real word-level accuracy needs a recogniser with a server behind it.
+A reviewer could not tell that the departures board could be pressed, or see the "Next sentence" exercise. One colour now means "your turn" and nothing else has it: an airport sign's yellow (`.ed-act`, `--act` in [editorial.ts](../../src/lesson/editorial.ts)). Step 1 says so under its button ("Yellow means it's your turn").
+
+- **Filled**: the pass's button when it is the thing to do, word tiles, answer chips, the microphone, "Say it", "Next sentence", "Continue", "Done".
+- **Drawn round**: the board's five rows (real buttons over the picture, each lit in turn, with "Tap your flight" hung under the board), the replies, the questions to ask, the carry-on's outline.
+- **On the picture**: a yellow arrow over each thing that can go to the carry-on.
+- Everything optional (listen, slow, type instead, download, save) stays paper or navy. The gloss and the "Amy" pills, yellow before, are pale blue.
+
+"Make it polite" counts its sentences ("Sentence 1 of 3" with three dots). After a sentence is built it is heard, then said with a "Say it" button, and then "Next sentence" turns yellow; it no longer moves on by itself.
+
+"Done" on step 10 opens the end: **Demo completed**, stamped, with the steps, goals and lines said, "Start again" and "Back to the recap" (`editorial.end` in the board).
+
+### Speech, checked by the learner's own browser (2026-12-01)
+
+[recognise.ts](../../src/lesson/recognise.ts) uses the Web Speech API, so there is no server:
+
+| Where | What listens |
+| --- | --- |
+| Safari on a Mac, an iPhone or an iPad | Apple's own recogniser, the one behind Siri (Siri or dictation must be on) |
+| Chrome 139 on (Mac, Windows) | a model on the device; Chrome fetches its English pack (about 190 MB on disk) the first time |
+| Firefox 160 on, a computer | a model on the device |
+| Edge (stable), an older Chrome, Android | only a service online; off unless the lesson says `speech: 'any'` |
+| The studio's own window, the video recorder, a browser inside another app | nothing: the step goes on unscored, and says so |
+
+The words heard light green, the ones missed terracotta, and the note names them. Under 60% of the words heard, it is said again (the third time the lesson goes on whatever was heard). On step 5 the learner may ask in their own words: a blunt "Give me a window seat" is answered as it sounds. The recap shows the words heard of each phrase. The line under the button says who checks: "Checked on this device", "Checked by Apple's speech recognition" or "Recorded on this device · not scored".
+
+Windows itself: no browser hands a page Windows's own recogniser; Chrome's and Firefox's on-device models are what a page has there.
+
+Tested 2026-12-01 in Chrome 158 on this Mac with its on-device model hearing synthetic speech through a stand-in microphone (a right line, a wrong one, a blunt one, half a line), and in WebKit with a stand-in recogniser (it starts inside the press, as Safari asks). Not tested: a real iPhone, Windows, Firefox, a learner's accent.
 
 ### Reviewed
 
@@ -115,16 +142,12 @@ The creator's rule: **images are generated only as photos of the airport; every 
 
 ## Audio
 
-The voices are **VoxCPM2 through VoiceStudio** (re-voiced 2026-11-26, after Kokoro). VoxCPM2 can design a voice from a written description. A designed voice drifts from line to line, though, so each voice was designed once and then cloned for every line:
+The voices are **VoxCPM2 through VoiceStudio**, recast and spoken again on 2026-12-01 for a fuller sound. The first cast (2026-11-26) measured muffled: at 5–8 kHz Amy's lines were 25 dB under the whole and the traveller's 27, where a studio voice is 15–20 under, and a cloned voice is never clearer than its reference.
 
-- **The cast** ([cast-voices.py](cast-voices.py), recorded in [voice-cast.json](voice-cast.json)). Each role's description was read in character with four seeds. Every take was heard back with faster-whisper and measured for pitch and pace, and the chosen one was saved as a VoiceStudio profile:
-  - **Amy** (profile "Airport lesson · Amy (check-in agent)"): "a friendly British woman in her thirties, an airline check-in agent…", seed 33. Pitch 251 Hz, 3.7 syllables a second.
-  - **the traveller**, the learner's model lines and words ("Airport lesson · Traveller (model lines)"): "a young British man in his twenties…", seed 33. 129 Hz.
-  - **the announcer** ("Airport lesson · Announcer"): "a calm middle-aged British man, an airport public address announcer…", seed 22. 132 Hz. His lines get the airport chime first and a public-address sound, as before.
-- **The lines** ([voices.ts](voices.ts)) are cloned from their voice's profile. Each has its own seed, so a run gives the same audio and one line can be spoken again alone. Spoken lines are kept in `renders/voice/airport-lesson/`.
-- **The learner's model phrases** ("Could I possibly have a window seat?", "Could I move a few things…", "Could you tell me what time boarding starts?") carry the direction "slow". It is the one direction VoxCPM2 reliably follows, and plain takes ran at 5.8–6.2 syllables a second, brisk for A2–B1 learners to repeat.
-- **Checked** by [check-voices.py](check-voices.py): every line heard back with faster-whisper (small.en, offline), its words compared with numbers normalised ("ten past ten" = "10 past 10"), and its pace measured. A line that misses a word or runs too fast is re-rolled with [reroll-voices.py](reroll-voices.py): several seeds tried, the best take kept. A take is kept only if every word is right, its pace is nearest the target, and its pitch is within 12% of the voice's own.
-- **Silence trimmed**: VoxCPM2 can leave most of a second before the first word, so each take's ends are cut to a breath (0.08 s before, 0.2 s after) before it is encoded and aligned.
+- **The cast** ([cast-voices.py](cast-voices.py), recorded in [voice-cast.json](voice-cast.json)): short descriptions ("Young woman, standard southern British English accent, warm, friendly, studio quality"), many seeds. VoxCPM2 follows a description loosely (a man asked for may come out a woman), so each take was measured: its register, its band, its floor, its words, and the vowel of "passport" (F2 near 1,100–1,300 Hz is the long southern British one; American is 1,600 up). Chosen: **Amy** seed 3700 (205 Hz), **the traveller** seed 1646 (114 Hz), **the announcer** seed 1234, now a woman (175 Hz), so she is not the traveller's voice. Against the first cast on the same lines, Amy has 5 dB more at 5–8 kHz and 10 more at 8–12, the traveller 12 and 13.
+- **The lines** ([voices.ts](voices.ts), [speak-lines.py](speak-lines.py)): each cloned from its voice's profile at 64 steps (10 before), 32-bit float, 48 kHz, no processing; four takes or more of each, every one heard back (faster-whisper) and measured, the best kept (every word right, its voice's own pitch and timbre, its pace, nothing cut off). What the learner repeats aims at 3.6 syllables a second, Amy's own talk at 4.3. Kept in `renders/voice/airport-lesson/studio/`; `voices.ts --again <id>` speaks one anew.
+- **Mastered**: ends trimmed with fades (no chopped consonants), a little air where a voice needs it, every line at the same loudness (−20.5 dB), a limiter at −1.5 dB, encoded by Apple's AAC encoder at 160 kb/s (96 before). The announcements: a horn's band, a hall's echo in stereo (a made impulse response, not ffmpeg's `aecho`), three struck bells.
+- **Checked** by [check-voices.py](check-voices.py), on the files the lesson plays.
 - **Words still light as they are said**: every line is aligned word by word with wav2vec2, as before. Lines are written `{shown|spoken}` where the two differ: "BA502" is said "B A five oh two", and "10:10" in the gate update is said "ten past ten".
 - **Amy's live replies** in step 8 are still spoken by the browser's own voice, so they sound different from the recorded Amy.
 
@@ -196,6 +219,5 @@ The lesson check (`…/lesson/check`) finds no problems.
 
 ## Open
 
-- Speech is still a demo. Real recognition would need a server of its own on the website, as the live conversation does.
 - The live conversation on a website needs an API key on its own server ([tools/lesson-talk.ts](../../tools/lesson-talk.ts) uses the Claude Code CLI on this Mac when there is none).
 - The client sheets in [sheets/](sheets/) still show version 2. [make-sheets.ts](make-sheets.ts) makes them again from new frames.

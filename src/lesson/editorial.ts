@@ -5,10 +5,15 @@
 // Each step lays out one of a few kinds (Step.ed.kind) and runs its task: the queue, a phrase said, an announcement
 // and the departures board, polite requests built, a request said and granted, a bag repacked, a reply chosen and
 // said, questions asked aloud, the last call caught, the recap.
-// Speaking comes first. The microphone records the learner on their own device (to hear back beside the model; nothing
-// leaves the page) and the words light as a voice is heard; what was said is not analysed (a demo, marked so). The
+// Speaking comes first. The microphone records the learner on their own device (to hear back beside the model), and the
+// recogniser their browser has (recognise.ts) checks what they said: the words it heard light green, the ones it missed
+// terracotta, and a line hardly heard is said again (the third time the lesson goes on whatever was heard). Where there is
+// no recogniser the words light as a voice is heard, and it says the line is not scored.
+// What the learner must do now is one colour and nothing else is: airport yellow (`ed-act`), the one button, the choices,
+// the rows or the things to press; everything optional stays paper or navy. The
 // agent is a rig on the stage (showcases/english/v4/airport.js): the step tells it her state as she speaks, listens,
 // checks her screen, raises an eyebrow or nods.
+import { compare, prepareSpeech, recognise, sentence, speechEngine, speechFetching, systemEngine, type Compared, type Engine, type SpeechPolicy } from './recognise.ts';
 import { STAGE } from './size.ts';
 import { esc, h } from './tools.ts';
 import type { Ed, EdLine, EdPhrase, Lesson, State, Step } from './types.ts';
@@ -19,7 +24,7 @@ const GRAIN = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
 const WORN = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="80"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05"/></filter><rect width="220" height="80" filter="url(#n)"/></svg>')}")`;
 
 export const ED_CSS = `
-.stage.editorial { --font: "Lesson Roboto Condensed", "Roboto Condensed", "Lesson DM Sans", -apple-system, system-ui, sans-serif; --cream: #F7F3EA; --ivory: #EFE8D8; --ink: #1B2A4A; --ink2: #44506A; --terra: #C86D51; --sage: #6E9B7B; --sagebg: #A9C4AC; --sagepale: #D5E3D3; --line: #D9D0BC; --shadow: 0 1px 2px rgba(60, 40, 20, .1), 0 14px 34px rgba(60, 40, 20, .2); border: 0; border-radius: 18px; background: #E9DFC9; box-shadow: 0 24px 64px rgba(40, 34, 20, .22); color: var(--ink); overflow: clip; }
+.stage.editorial { --font: "Lesson Roboto Condensed", "Roboto Condensed", "Lesson DM Sans", -apple-system, system-ui, sans-serif; --cream: #F7F3EA; --ivory: #EFE8D8; --ink: #1B2A4A; --ink2: #44506A; --terra: #C86D51; --act: #FFCE1F; --act2: #FFDB57; --actedge: #E0A800; --sage: #6E9B7B; --sagebg: #A9C4AC; --sagepale: #D5E3D3; --line: #D9D0BC; --shadow: 0 1px 2px rgba(60, 40, 20, .1), 0 14px 34px rgba(60, 40, 20, .2); border: 0; border-radius: 18px; background: #E9DFC9; box-shadow: 0 24px 64px rgba(40, 34, 20, .22); color: var(--ink); overflow: clip; }
 .stage.editorial > .head, .stage.editorial > .seam { display: none !important; }
 /* clip, not hidden: a hidden box can still be scrolled (by a focus, by a click brought into view), and the picture with it */
 .stage.editorial .view { border-radius: 18px; background: #E9DFC9; overflow: clip; }
@@ -56,6 +61,12 @@ export const ED_CSS = `
 .ed-menu button:disabled { opacity: .4; cursor: default; }
 .ed-menu button svg { width: 18px; height: 18px; color: var(--sage); }
 
+/* what the learner must do now, and nothing else: an airport sign's yellow, filled (a button, a choice) or drawn round (a row, a thing) */
+.stage.editorial .ed-act:not(:disabled) { background: var(--act); color: var(--ink); border-color: var(--actedge); box-shadow: 0 0 0 1.5px var(--actedge) inset, 0 6px 16px rgba(120, 80, 0, .24); }
+.stage.editorial .ed-act:not(:disabled):hover { background: var(--act2); }
+.stage.editorial .ed-act.cue::after { border-color: var(--act); }
+.ed-do { padding: 0 4px; margin: 0 -2px; border-radius: 4px; background: linear-gradient(transparent 56%, var(--act) 56%, var(--act) 94%, transparent 94%); font-weight: 600; }
+
 /* the pass: a card on the right, notched where it tears */
 .ed-pass { position: absolute; z-index: 6; right: 32px; top: 124px; width: 302px; padding: 24px 20px 24px; border-radius: 18px; background: var(--cream); color: var(--ink); box-shadow: var(--shadow); -webkit-mask: radial-gradient(circle 9px at 0 var(--tear, 218px), transparent 8.5px, #000 9px) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% var(--tear, 218px), transparent 8.5px, #000 9px) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 9px at 0 var(--tear, 218px), transparent 8.5px, #000 9px) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% var(--tear, 218px), transparent 8.5px, #000 9px) 100% 0 / 51% 100% no-repeat; }
 .ed-passwrap { position: absolute; z-index: 6; right: 32px; top: 124px; width: 302px; filter: drop-shadow(0 1px 2px rgba(60, 40, 20, .1)) drop-shadow(0 14px 24px rgba(60, 40, 20, .2)); transition: opacity 240ms; }
@@ -88,6 +99,9 @@ export const ED_CSS = `
 .ed-cta:disabled { opacity: .42; cursor: default; box-shadow: none; }
 .ed-pass.tall .pp-seat { gap: 0; } .ed-pass.tall .pp-rule { margin: 14px -6px; } .ed-pass.tall .pp-goals { gap: 6px; margin-top: 10px; } .ed-pass.tall .ed-cta { margin-top: 16px; }
 .ed-pass .pp-fine { margin: 9px 0 -8px; text-align: center; font: 400 17px/21px var(--font); color: var(--ink2); }
+.ed-cta.ed-act:not(:disabled) { font-weight: 600; box-shadow: 0 0 0 1.5px var(--actedge) inset, 0 8px 18px rgba(120, 80, 0, .3); }
+.ed-cta.ed-act.ready::after, .ed-done.ed-act.ready::after { content: ''; position: absolute; inset: -5px; border-radius: 34px; border: 3px solid var(--act); pointer-events: none; animation: ed-ring 1.8s ease-out 3; opacity: 0; }
+.ed-cta { position: relative; }
 .ed-cta.ready { animation: ed-pop 520ms cubic-bezier(.34, 1.56, .64, 1); }
 .ed-cta.on { background: #33558A; opacity: 1; }
 .ed-cta.on:disabled { opacity: 1; }
@@ -97,6 +111,7 @@ export const ED_CSS = `
 .ed-stamp.new { animation: ed-stamp 420ms cubic-bezier(.3, 1.4, .55, 1) both; }
 
 .ed-done { position: absolute; z-index: 7; right: 32px; bottom: 44px; height: 54px; padding: 0 26px; border: 0; border-radius: 27px; background: var(--cream); color: var(--ink); box-shadow: var(--shadow); font: 400 27px/1 var(--font); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; transition: transform 150ms; }
+.stage.editorial .ed-done.ed-act:not(:disabled) { font-weight: 600; }
 .ed-done:hover { transform: translateY(-1px); }
 .ed-done svg { width: 22px; height: 22px; }
 .ed-done.ready { animation: ed-pop 520ms cubic-bezier(.34, 1.56, .64, 1); }
@@ -114,9 +129,9 @@ export const ED_CSS = `
 .ed-line .hl { background: var(--sagepale); border-radius: 5px; box-shadow: 0 0 0 3px var(--sagepale); }
 .ed-line .warn, .ed-line .hl { white-space: nowrap; }
 .ed-line .warn { background: #F3D2C4; border-radius: 5px; box-shadow: 0 0 0 3px #F3D2C4; }
-.ed-line .gloss { background: #F2E3A6; border-radius: 5px; box-shadow: 0 0 0 3px #F2E3A6; cursor: help; }
-.ed-gloss { position: absolute; bottom: calc(100% - 18px); padding: 5px 16px; border-radius: 16px; background: #F2E3A6; box-shadow: 0 6px 16px rgba(60, 40, 20, .2); font: 400 22px/26px var(--font); color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity 250ms, translate 250ms; translate: 0 6px; pointer-events: none; }
-.ed-gloss::after { content: ''; position: absolute; left: var(--nib, 50%); top: 100%; margin-left: -9px; border: 9px solid transparent; border-top: 10px solid #F2E3A6; border-bottom: 0; }
+.ed-line .gloss { background: #D6E3EE; border-radius: 5px; box-shadow: 0 0 0 3px #D6E3EE; cursor: help; }
+.ed-gloss { position: absolute; bottom: calc(100% - 18px); padding: 5px 16px; border-radius: 16px; background: #D6E3EE; box-shadow: 0 6px 16px rgba(60, 40, 20, .2); font: 400 22px/26px var(--font); color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity 250ms, translate 250ms; translate: 0 6px; pointer-events: none; }
+.ed-gloss::after { content: ''; position: absolute; left: var(--nib, 50%); top: 100%; margin-left: -9px; border: 9px solid transparent; border-top: 10px solid #D6E3EE; border-bottom: 0; }
 .ed-gloss.open { opacity: 1; translate: 0 0; }
 .ed-who { margin: 8px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 400 23px/28px var(--font); letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
 .ed-rep { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: #6D7484; cursor: pointer; display: grid; place-items: center; }
@@ -163,7 +178,7 @@ export const ED_CSS = `
 .ed-vpill:disabled { color: #9AA0AD; cursor: default; }
 .ed-vpill.small { height: 42px; padding: 0 16px; font-size: 21px; box-shadow: inset 0 0 0 1.5px var(--line); }
 .ed-vpill.small svg { width: 20px; height: 20px; }
-.ed-vpill.amy { background: #F2E3A6; box-shadow: none; }
+.ed-vpill.amy { background: #D6E3EE; box-shadow: none; }
 .ed-vpill.playing { background: var(--sagebg); }
 .ed-wave { display: inline-flex; align-items: center; gap: 3px; height: 26px; }
 .ed-wave i { width: 3.5px; height: 4px; border-radius: 2px; background: var(--ink); }
@@ -196,6 +211,34 @@ export const ED_CSS = `
 .ed-mic.on::after { animation-duration: .9s; }
 .ed-mic.ok { background: #4F8160; }
 .ed-mic:disabled { opacity: .4; cursor: default; box-shadow: none; }
+.ed-mic.wide { width: auto; padding: 0 24px 0 20px; border-radius: 25px; display: inline-flex; align-items: center; gap: 11px; font: 600 25px/1 var(--font); white-space: nowrap; }
+.ed-mic.wide:disabled { opacity: 1; background: var(--ivory); color: var(--ink2); }
+.ed-mic.wide.ok, .ed-mic.wide.ok:disabled { background: var(--sagebg); color: var(--ink); box-shadow: none; }
+.ed-mic.wide.on, .ed-mic.wide.on:disabled { background: #33558A; color: #fff; }
+.ed-mic.wide.cue::after, .ed-mic.wide.on::after { border-radius: 31px; }
+.ed-mic.ok.ed-act:not(:disabled) { background: #4F8160; color: #fff; }
+.ed-nextbtn { margin-left: auto; height: 50px; padding: 0 22px; border: 0; border-radius: 25px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px #C5BCA8; font: 500 25px/1 var(--font); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; white-space: nowrap; transition: transform 150ms, background 200ms; }
+.ed-nextbtn svg { width: 21px; height: 21px; }
+.ed-nextbtn:hover { transform: translateY(-1px); }
+.ed-nextbtn.ed-act { font-weight: 600; animation: ed-pop 520ms cubic-bezier(.34, 1.56, .64, 1); }
+.ed-pips { display: inline-flex; gap: 7px; margin-left: 12px; }
+.ed-pips i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink2); }
+.ed-pips i.now { background: var(--act); box-shadow: inset 0 0 0 2px var(--ink); }
+.ed-pips i.done { background: var(--sage); box-shadow: none; }
+
+/* the board's rows to press, over the picture; the thing to do, hung under the board */
+.ed-rows { position: absolute; z-index: 4; left: 0; top: 0; width: 0; height: 0; }
+.ed-rowbtn { position: absolute; padding: 0; border: 0; border-radius: 9px; background: rgba(255, 206, 31, .1); box-shadow: inset 0 0 0 2.5px var(--act); cursor: pointer; transition: background 140ms, box-shadow 140ms; animation: ed-row 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * 160ms); }
+.ed-rowbtn:hover, .ed-rowbtn:focus-visible { background: rgba(255, 206, 31, .36); animation: none; }
+.ed-rowbtn.wrong { background: rgba(200, 109, 81, .5); box-shadow: inset 0 0 0 2.5px #E58A68; animation: ed-shake 300ms ease-in-out; }
+.ed-tap { position: absolute; transform: translate(-50%, 0); height: 46px; padding: 0 20px 0 16px; border-radius: 23px; background: var(--act); color: var(--ink); box-shadow: 0 0 0 1.5px var(--actedge) inset, 0 8px 18px rgba(60, 40, 0, .35); font: 600 24px/46px var(--font); white-space: nowrap; display: inline-flex; align-items: center; gap: 9px; pointer-events: none; }
+.ed-tap svg { width: 22px; height: 22px; }
+@keyframes ed-row { 0%, 70%, 100% { background: rgba(255, 206, 31, .08); } 25% { background: rgba(255, 206, 31, .3); } }
+/* a thing of the picture to move */
+.ed-spot { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; padding: 0; border: 0; border-radius: 50%; background: var(--act); color: var(--ink); box-shadow: 0 0 0 1.5px var(--actedge) inset, 0 5px 12px rgba(60, 40, 0, .34); display: grid; place-items: center; cursor: pointer; animation: ed-bob 2.2s ease-in-out infinite; animation-delay: calc(var(--i) * 180ms); }
+.ed-spot svg { width: 21px; height: 21px; }
+.ed-spot:hover { background: var(--act2); }
+@keyframes ed-bob { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -6px; } }
 .ed-mic.small { width: 40px; height: 40px; }
 .ed-mic.small svg { width: 19px; height: 19px; }
 .ed-microw { margin-top: 16px; display: flex; align-items: center; gap: 14px; min-height: 50px; font: 400 24px/30px var(--font); }
@@ -225,6 +268,8 @@ export const ED_CSS = `
 .ed-opt.wrong { border-color: var(--terra); background: #F6DFD5; animation: ed-shake 300ms ease-in-out; }
 .ed-opt svg { width: 18px; height: 18px; }
 .ed-opt:disabled { cursor: default; }
+.ed-opt:disabled:not(.right) { background: var(--ivory); }
+.stage.editorial .ed-opt.wrong.ed-act { background: #F6DFD5; border-color: var(--terra); box-shadow: none; }
 .ed-why { margin: 0; display: flex; gap: 8px; align-items: flex-start; font: 400 21px/26px var(--font); color: var(--ink2); }
 .ed-why svg { flex: none; width: 19px; height: 19px; margin-top: 2px; }
 .ed-why.warn { color: #8A3A20; }
@@ -256,8 +301,12 @@ export const ED_CSS = `
 .ed-build.right .ed-tile.br1 { margin-right: 4px; padding-right: 14px; }
 .ed-build.right .br0::before, .ed-build.right .br1::after { content: ''; position: absolute; top: 2px; bottom: 2px; width: 9px; border: 3px solid var(--ink); }
 .ed-build.right .br0::before { left: 0; border-right: 0; } .ed-build.right .br1::after { right: 0; border-left: 0; }
+.ed-tile.heard { color: #0C3B25; } .ed-tile.missed { color: #A2492D; text-decoration: underline 2px; text-underline-offset: 5px; }
 .ed-tile.lit { color: #0C3B25; background: var(--sagepale) !important; }
 .ed-tile:disabled { cursor: default; }
+.ed-pool .ed-tile { background: var(--act); box-shadow: 0 0 0 1.5px var(--actedge) inset, 0 2px 5px rgba(120, 80, 0, .2); }
+.ed-pool .ed-tile:hover:not(:disabled) { background: var(--act2); }
+.ed-build:not(.right):not(.wrong) { box-shadow: inset 0 0 0 2.5px var(--actedge); }
 
 /* replies to choose and say */
 .ed-replies { margin-top: 12px; display: grid; gap: 9px; }
@@ -276,6 +325,10 @@ export const ED_CSS = `
 .ed-reply.tried { opacity: .6; }
 .ed-reply.tried > span:first-child { text-decoration: line-through 2px rgba(200, 109, 81, .7); }
 .ed-reply:disabled { cursor: default; }
+.ed-reply:not(:disabled):not(.right) { box-shadow: inset 0 0 0 3px var(--act), inset 0 0 0 4px var(--actedge); }
+.ed-reply:not(:disabled):not(.right) .m { background: var(--act); box-shadow: inset 0 0 0 1.5px var(--actedge); }
+.ed-reply:not(:disabled):not(.right):hover { background: #FFF6D2; }
+.ed-reply:not(:disabled):not(.right):hover .m { color: var(--ink); }
 
 /* the scales */
 .ed-wrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; font: 400 25px/32px var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -313,13 +366,14 @@ export const ED_CSS = `
 .ed-flag .lab { position: absolute; left: -110px; top: 52px; width: 220px; text-align: center; }
 .ed-flag .lab span { display: inline-block; padding: 5px 14px; border-radius: 15px; background: #F0CDBD; color: #8A3317; font: 500 20px/24px var(--font); white-space: nowrap; box-shadow: 0 6px 14px rgba(60, 40, 20, .2); }
 .ed-ghost { position: absolute; z-index: 20; pointer-events: none; filter: drop-shadow(0 14px 14px rgba(40, 30, 20, .35)); transition: transform 120ms; }
-.ed-drop { position: absolute; z-index: 3; border: 3px dashed var(--cream); border-radius: 26px; pointer-events: none; opacity: 0; transition: opacity 200ms; }
+.ed-drop { position: absolute; z-index: 3; border: 3.5px dashed var(--act); border-radius: 26px; pointer-events: none; opacity: 0; transition: opacity 200ms; }
 .ed-drop.on { opacity: .95; }
-.ed-drop span { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); height: 34px; padding: 0 14px; border-radius: 17px; background: var(--cream); font: 500 17px/34px var(--font); color: var(--ink); white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
+.ed-drop span { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); height: 34px; padding: 0 16px; border-radius: 17px; background: var(--act); font: 600 20px/34px var(--font); color: var(--ink); white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
 
 /* questions asked aloud; the concourse's map */
 .ed-asks { margin-top: 12px; display: grid; gap: 9px; }
 .ed-askrow { display: grid; grid-template-columns: 1fr 44px; align-items: center; gap: 12px; min-height: 54px; padding: 5px 8px 5px 18px; border-radius: 13px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); font: 400 25px/30px var(--font); transition: background 200ms; }
+.ed-askrow.turn { box-shadow: inset 0 0 0 3px var(--act), inset 0 0 0 4px var(--actedge); }
 .ed-askrow.saying { box-shadow: inset 0 0 0 2px var(--ink); }
 .ed-askrow.done { background: var(--sagebg); box-shadow: none; }
 .ed-askrow .keys { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -357,6 +411,8 @@ export const ED_CSS = `
 .ed-recaps li > span::before { content: counter(n) '. '; }
 .ed-recaps li > span { padding: 2px 8px; margin-left: -8px; border-radius: 8px; transition: background 250ms; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ed-recaps li.playing > span { background: var(--sagebg); }
+.ed-recaps .hd { margin-left: 10px; padding: 1px 9px; border-radius: 9px; background: var(--sagebg); font: 600 18px/24px var(--font); }
+.ed-recaps .hd.part { background: #F3D2C4; }
 .ed-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 26px; margin-left: auto; }
 .ed-bars i { width: 5px; border-radius: 2px; background: #B8C8B5; }
 .ed-bars i.on { background: var(--sage); }
@@ -373,6 +429,16 @@ export const ED_CSS = `
 .ed-sheet .grid b { display: block; font: 500 30px/38px var(--font); }
 .ed-sheet .grid b.todo { color: #A9A596; font-weight: 400; }
 .ed-sheet .ed-stamp { left: auto; right: 90px; top: 26px; transform: rotate(-7deg); font-size: 30px; line-height: 38px; }
+.ed-sheet .paper.end { width: 800px; padding: 44px 56px 40px; text-align: center; }
+.ed-sheet .paper.end .ed-stamp { position: static; display: inline-block; left: auto; top: auto; transform: rotate(-3deg); padding: 8px 26px; border-width: 5px; border-radius: 12px; font-size: 62px; line-height: 68px; white-space: nowrap; }
+.ed-sheet .paper.end p { margin: 26px 0 0; font: 400 27px/36px var(--font); color: var(--ink); }
+.ed-sheet .paper.end .tally { margin-top: 26px; padding: 20px 0; border-top: 2px dashed var(--line); border-bottom: 2px dashed var(--line); display: flex; justify-content: center; gap: 64px; }
+.ed-sheet .paper.end .tally b { display: block; font: 700 46px/52px var(--font); }
+.ed-sheet .paper.end .tally small { display: block; font: 500 20px/26px var(--font); color: var(--ink2); }
+.ed-sheet .paper.end .row { margin-top: 28px; display: flex; justify-content: center; gap: 16px; }
+.ed-sheet .paper.end .row button { height: 56px; padding: 0 30px; border: 0; border-radius: 28px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px #C5BCA8; font: 500 26px/1 var(--font); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.stage.editorial .ed-sheet .paper.end .row button.ed-act { font-weight: 600; background: var(--act); box-shadow: 0 0 0 1.5px var(--actedge) inset, 0 6px 16px rgba(120, 80, 0, .24); }
+.ed-sheet .paper.end .row svg { width: 23px; height: 23px; }
 
 .ed-in { animation: ed-in 220ms cubic-bezier(.2, .8, .2, 1) both; }
 .ed-out { animation: ed-out 150ms ease-in both; pointer-events: none; }
@@ -389,7 +455,7 @@ export const ED_CSS = `
 @keyframes ed-print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes ed-fall { 0% { transform: rotate(16deg); opacity: 1; } 100% { transform: translateY(300px) rotate(70deg); opacity: 0; } }
 @keyframes ed-drop { 0% { transform: translateY(-26px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .ed-in, .ed-out, .ed-stamp.new, .ed-cta.ready, .ed-done.ready, .ed-pill.chip.new { animation-duration: 1ms; } .ed-mic.cue::after, .ed-mic.on::after, .ed-reply.on .m { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ed-rowbtn, .ed-spot { animation: none; } .ed-in, .ed-out, .ed-stamp.new, .ed-cta.ready, .ed-done.ready, .ed-pill.chip.new { animation-duration: 1ms; } .ed-mic.cue::after, .ed-mic.on::after, .ed-reply.on .m { animation: none; } }
 :host([reduced-motion]) .ed-in, :host([reduced-motion]) .ed-out, :host([reduced-motion]) .ed-stamp.new { animation-duration: 1ms; }
 `;
 
@@ -406,6 +472,9 @@ const ICON = {
   down: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5v9M6 9l4 4 4-4M4 16.5h12"/></svg>',
   chev: '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>',
   play: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M6.5 4.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L7.7 3.9a.8.8 0 0 0-1.2.7z"/></svg>',
+  // a thing to press: a dot in its ripples
+  tap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></svg>',
+  again: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 8A6.2 6.2 0 1 0 16 11.6M16 4v4.2h-4.2"/></svg>',
   x: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
   save: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 3.5h9.5l2.5 2.5v10.5H4z"/><path d="M7 3.5v4h5v-4M7 16.5v-5h6v5"/></svg>',
   desk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.2" r="2.2"/><path d="M8.5 13v-2a3.5 3.5 0 0 1 7 0v2M3.5 13h17M5.5 13v7M18.5 13v7M9 16.5h6"/></svg>',
@@ -472,36 +541,61 @@ function microphone(): Promise<MediaStream | null> {
   // (a page that never answers the question, a recording's browser, counts as no microphone)
   return micStream = Promise.race([md.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).catch(() => null), new Promise<null>(r => setTimeout(() => r(null), 6000))]);
 }
-/** Listens for `seconds`: `level` is told the voice's loudness (0 … 1) each frame, heard or pretended; a recording is kept under `rec`. */
-async function hear(seconds: number, rec: string | undefined, level: (v: number, t: number) => void, alive: () => boolean): Promise<{ recorded: boolean }> {
+/** What a listening is given: how long (s) when nothing checks it, what there is to say (its words as shown), and whom to tell. */
+interface Hear { seconds: number; rec?: string; alive(): boolean; level?(v: number, t: number): void; units?: string[]; policy: SpeechPolicy; words?(c: Compared): void }
+/** What came of it: a recording kept; and, where the browser could check it, what it heard beside what there was to say. */
+interface Heard { recorded: boolean; check?: Compared & { engine: Engine['kind'] } }
+/**
+ * Listens to the learner: `level` is told the voice's loudness (0 … 1) each frame, heard or pretended; a recording is kept
+ * under `rec`. With a recogniser it goes on until the line is heard, or the learner has stopped, or long enough; without
+ * one, for `seconds`.
+ */
+async function hear(o: Hear): Promise<Heard> {
+  let texts: string[] = [], best: Compared | null = null, whole = 0, over = false, error: string | undefined;
+  const onText = (t: string[]) => {
+    texts = t;
+    const c = compare(o.units!, t);
+    if (!best || c.share >= best.share) { best = c; o.words?.(c); }
+    if (c.share >= 1 && !whole) whole = performance.now();
+  };
+  // Safari's is started in the press itself (it is refused later)
+  let engine = o.units ? systemEngine(o.policy) : null, listening = engine ? recognise(engine, { onText }) : null;
   const stream = await microphone();
-  let recorded = false, an: AnalyserNode | null = null, ac: AudioContext | null = null, mr: MediaRecorder | null = null;
+  if (!listening && o.units && stream && o.alive()) { engine = await speechEngine(o.policy); if (engine) listening = recognise(engine, { track: stream.getAudioTracks()[0], onText }); else void prepareSpeech(o.policy); }
+  void listening?.ended.then(e => { over = true; error = e.error; });
+  let recorded = false, an: AnalyserNode | null = null, ac: AudioContext | null = null, mr: MediaRecorder | null = null, loudest = 0, quietAt = 0;
   const chunks: Blob[] = [];
-  if (stream && alive()) {
+  if (stream && o.alive()) {
     try {
       mr = new MediaRecorder(stream); mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); }; mr.start();
       const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       ac = new AC(); an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(stream).connect(an);
     } catch { mr = null; an = null; }
   }
-  const buf = an ? new Uint8Array(an.fftSize) : null, t0 = performance.now();
+  const buf = an ? new Uint8Array(an.fftSize) : null, t0 = performance.now(), most = Math.max(o.seconds + 5, 9);
   await new Promise<void>(res => {
     const tick = (now: number) => {
-      const t = (now - t0) / 1000;
+      const t = (now - t0) / 1000, checked = !!listening && !(over && error);
       let v: number;
-      if (an && buf) { an.getByteTimeDomainData(buf); let s = 0; for (const b of buf) s += (b - 128) * (b - 128); v = Math.min(1, Math.sqrt(s / buf.length) / 26); }
-      else v = Math.max(.1, (.35 + .65 * Math.abs(Math.sin(t * 9) * Math.sin(t * 5.3 + 1))) * Math.min(1, t * 3, (seconds - t) * 3));
-      level(v, t);
-      if (t < seconds && alive()) requestAnimationFrame(tick); else res();
+      if (an && buf) { an.getByteTimeDomainData(buf); let s = 0; for (const b of buf) s += (b - 128) * (b - 128); v = Math.min(1, Math.sqrt(s / buf.length) / 26); loudest = Math.max(loudest, v); if (v > .12) quietAt = t; }
+      else v = Math.max(.1, (.35 + .65 * Math.abs(Math.sin(t * 9) * Math.sin(t * 5.3 + 1))) * Math.min(1, t * 3, (o.seconds - t) * 3));
+      o.level?.(v, t);
+      // checked: the whole line heard (its last sound let finish), two seconds or so of quiet after some words, or long enough
+      const done = checked ? (whole > 0 && now - whole > 450) || over || (texts.length > 0 && quietAt > 0 && t - quietAt > 1.8) || t > most : t >= o.seconds;
+      if (!done && o.alive()) requestAnimationFrame(tick); else res();
     };
     requestAnimationFrame(tick);
   });
   if (mr) {
     await new Promise<void>(res => { mr!.onstop = () => res(); try { mr!.stop(); } catch { res(); } });
-    if (chunks.length && rec) { const old = RECORDINGS.get(rec); if (old) URL.revokeObjectURL(old); RECORDINGS.set(rec, URL.createObjectURL(new Blob(chunks, { type: chunks[0].type }))); recorded = true; }
+    // (a microphone the recogniser has taken for itself records silence: nothing to hear back)
+    if (chunks.length && o.rec && loudest > .04) { const old = RECORDINGS.get(o.rec); if (old) URL.revokeObjectURL(old); RECORDINGS.set(o.rec, URL.createObjectURL(new Blob(chunks, { type: chunks[0].type }))); recorded = true; }
   }
   void ac?.close();
-  return { recorded };
+  if (listening) { listening.stop(); const e = await listening.ended; error = e.error; texts = e.texts.length ? e.texts : texts; }
+  if (!engine || (error && error !== 'no-speech' && error !== 'aborted' && !texts.length)) return { recorded };
+  const c = compare(o.units!, texts);
+  return { recorded, check: { ...(best && (best as Compared).share > c.share ? best as Compared : c), engine: engine.kind } };
 }
 let playingRec: HTMLAudioElement | null = null;
 function playRecording(rec: string, end?: () => void): boolean {
@@ -633,7 +727,7 @@ export class TopBar {
 }
 
 // ---- the boarding pass ----
-type Cta = { label: string; icon?: keyof typeof ICON; enabled: boolean; act: () => void } | null;
+type Cta = { label: string; icon?: keyof typeof ICON; enabled: boolean; /** The thing to do now. */ todo?: boolean; act: () => void } | null;
 /** The pass: a card on the right for the whole lesson; its seat, its three goals and its button change in place. */
 export class Pass {
   readonly root: HTMLElement;
@@ -667,6 +761,7 @@ export class Pass {
     this.btn.hidden = !c;
     if (!c) return;
     this.btn.classList.remove('on');
+    this.btn.classList.toggle('ed-act', !!c.todo);
     this.btn.innerHTML = `<span>${esc(c.label)}</span>${c.icon ? ICON[c.icon] : ''}`;
     this.btn.style.fontSize = c.label.length > 20 ? '22px' : '';
     this.btn.disabled = !c.enabled;
@@ -676,7 +771,7 @@ export class Pass {
   say(text: string) { this.fine.textContent = text; this.fine.hidden = !text; }
   /** The button while it listens: bars for the voice. */
   listening(): HTMLElement[] {
-    this.btn.disabled = true; this.btn.classList.add('on');
+    this.btn.disabled = true; this.btn.classList.add('on'); this.btn.classList.remove('ed-act', 'ready');
     this.btn.innerHTML = `<span>Listening…</span><span class="ed-wave" aria-hidden="true">${'<i></i>'.repeat(12)}</span>`;
     return [...this.btn.querySelectorAll<HTMLElement>('.ed-wave i')];
   }
@@ -793,6 +888,8 @@ export class EdStep {
     else if (k === 'call') this.call();
     else if (k === 'recap') this.recap();
     this.wayOn();
+    void this.whoChecks();
+    if (k === 'speak') void prepareSpeech(this.policy).then(() => this.whoChecks());
     this.paintCta(false);
     // the cards come in after the last step's have gone, one after another
     this.cards.forEach((el, i) => { el.classList.add('ed-in'); el.style.animationDelay = `${delay + i * 60}ms`; el.addEventListener('animationend', () => { el.classList.remove('ed-in'); el.style.animationDelay = ''; }, { once: true }); c.view.append(el); });
@@ -969,9 +1066,27 @@ export class EdStep {
     const cta = this.ed.cta, kind = cta?.kind ?? 'next';
     if (kind !== 'next' || !cta) {
       const last = !!this.step.end;
-      const b = this.doneBtn = this.add(h('button', { class: 'ed-done ed-go', type: 'button', hidden: !(this.passed || !this.step.goal) }, `<span>${last ? 'Done' : 'Done'}</span>${ICON.next}`), {});
-      b.onclick = () => { if (last && this.step.cta) this.c.on.cta(this.step.cta.id); else this.c.on.next(); };
+      const b = this.doneBtn = this.add(h('button', { class: 'ed-done ed-go ed-act', type: 'button', hidden: !(this.passed || !this.step.goal) }, `<span>${last ? this.step.cta?.label ?? 'Done' : 'Continue'}</span>${ICON.next}`), {});
+      b.onclick = () => { if (!last) { this.c.on.next(); return; } if (this.step.cta) this.c.on.cta(this.step.cta.id); this.finish(); };
     }
+  }
+  /** The last step's way on, pressed: the lesson is over, said so over the picture, with the way back in. */
+  private finish() {
+    const e = this.c.lesson.editorial?.end;
+    if (!e || this.disposed) return;
+    const steps = this.c.lesson.steps.filter(s => !s.hidden).length, goals = this.c.lesson.editorial?.pass?.goals ?? [], done = goals.filter(g => this.facts[g.fact]).length, n = this.state.spoken ?? 0;
+    const s = h('div', { class: 'ed-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': e.title });
+    s.innerHTML = `<div class="paper end"><span class="ed-stamp new">${esc(e.title)}</span>${e.text ? `<p>${rich(e.text)}</p>` : ''}
+      <div class="tally"><div><b>${steps}</b><small>steps</small></div><div><b>${done} of ${goals.length}</b><small>goals</small></div><div><b>${n}</b><small>${n === 1 ? 'line said aloud' : 'lines said aloud'}</small></div></div><div class="row"></div></div>`;
+    const row = s.querySelector('.row')!, close = () => { s.remove(); this.doneBtn?.focus(); };
+    const again = h('button', { class: 'ed-act', type: 'button' }, `${ICON.again}<span>${esc(e.again ?? 'Start again')}</span>`), back = h('button', { type: 'button' }, `<span>${esc(e.back ?? 'Back to the recap')}</span>`);
+    again.onclick = () => { s.remove(); this.c.on.reset(); };
+    back.onclick = close; s.onclick = ev => { if (ev.target === s) close(); };
+    s.addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
+    row.append(again, back);
+    this.c.view.append(s); this.cleanup.push(() => s.remove());
+    this.c.on.sfx('stamp'); this.later(260, () => this.c.on.chime());
+    again.focus({ preventScroll: true });
   }
   /** The pass's button as things stand: the step's own work first (speak, act), then (or for a plain step) the way on. */
   private paintCta(ready: boolean) {
@@ -980,12 +1095,14 @@ export class EdStep {
     if (!cta) { this.c.pass.cta(null); return; }
     const kind = cta.kind ?? 'next', open = this.passed || !this.step.goal;
     // a step that asks for a request first has it on the button until it is said
-    if (kind === 'next' && !open && this.ctaLabel) { this.c.pass.say('Recorded on this device · not scored'); this.c.pass.button.classList.remove('ed-go'); this.c.pass.cta({ label: this.ctaLabel, icon: 'mic', enabled: this.ctaOn && !!this.ctaAct, act: () => this.ctaAct?.() }, ready); return; }
-    if (kind === 'next') { this.c.pass.cta({ label: cta.label, icon: 'next', enabled: open, act: () => this.c.on.next() }, ready); this.c.pass.button.classList.toggle('ed-go', true); return; }
+    if (kind === 'next' && !open && this.ctaLabel) { this.fineShown = true; this.c.pass.say(this.checkedBy); this.c.pass.button.classList.remove('ed-go'); this.c.pass.cta({ label: this.ctaLabel, icon: 'mic', enabled: this.ctaOn && !!this.ctaAct, todo: true, act: () => this.ctaAct?.() }, ready); return; }
+    this.fineShown = false;
+    if (kind === 'next') { if (this.ed.fine) this.c.pass.say(this.ed.fine); this.c.pass.cta({ label: cta.label, icon: 'next', enabled: open, todo: true, act: () => this.c.on.next() }, ready); this.c.pass.button.classList.toggle('ed-go', true); return; }
     this.c.pass.button.classList.remove('ed-go');
     const label = this.ctaLabel ?? cta.label, speak = kind === 'speak' && !this.ctaLabel;
-    this.c.pass.say(kind === 'speak' && (speak || this.ctaLabel?.startsWith('Say')) ? 'Recorded on this device · not scored' : '');
-    this.c.pass.cta({ label, icon: speak ? 'mic' : /download/i.test(label) ? 'down' : 'next', enabled: this.ctaOn && !!this.ctaAct, act: () => this.ctaAct?.() }, ready);
+    this.fineShown = kind === 'speak' && (speak || !!this.ctaLabel?.startsWith('Say'));
+    this.c.pass.say(this.fineShown ? this.checkedBy : '');
+    this.c.pass.cta({ label, icon: speak || this.ctaLabel?.startsWith('Say') ? 'mic' : /download/i.test(label) ? 'down' : 'next', todo: !open, enabled: this.ctaOn && !!this.ctaAct, act: () => this.ctaAct?.() }, ready);
   }
   private setCta(act: (() => void) | null, on = true, label: string | null = null, ready = false) { this.ctaAct = act; this.ctaOn = on; this.ctaLabel = label; this.paintCta(ready); }
   private showPassed(text: string, now: boolean) {
@@ -1021,37 +1138,75 @@ export class EdStep {
     mine.onclick = () => { if (!p.rec) return; this.c.voice?.stop(); mine.classList.add('playing'); if (!playRecording(p.rec, () => mine.classList.remove('playing'))) mine.classList.remove('playing'); };
     return { line, spans, play, mine, text };
   }
-  /** The learner says a phrase: the pass's button listens, the words light as a voice is heard, the recording is kept. */
-  private async listen(ph: { spans: HTMLElement[]; mine: HTMLButtonElement; text: string }, rec: string | undefined, seconds: number): Promise<void> {
+  private get policy(): SpeechPolicy { return this.c.lesson.editorial?.speech ?? 'device'; }
+  /** How the learner's speech is checked here, in a few words (under the button they press to speak). */
+  private checkedBy = 'Recorded on this device · not scored';
+  private async whoChecks() {
+    const e = await speechEngine(this.policy);
+    this.checkedBy = e ? { device: 'Checked on this device', system: 'Checked by Apple’s speech recognition', service: 'Checked by your browser’s speech service' }[e.kind] : await speechFetching(this.policy) ? 'Getting speech recognition ready…' : 'Recorded on this device · not scored';
+    if (!this.disposed && this.fineShown) this.c.pass.say(this.checkedBy);
+  }
+  private fineShown = false;
+  private tries = 0;
+  /**
+   * What a saying came to: the words missed named; a line hardly heard said again. The third time the lesson goes on,
+   * whatever was heard (a recogniser mishears accents, rooms and microphones).
+   */
+  private judge(r: Heard, units: string[], need = .6): { ok: boolean; note: string; warn: boolean } {
+    const c = r.check;
+    if (!c) return { ok: true, note: '', warn: false };
+    if (c.share >= need) {
+      this.tries = 0;
+      const missed = units.filter((_, k) => !c.hits[k]).map(w => w.replace(/[.,!?]+$/, ''));
+      return missed.length ? { ok: true, note: `Heard ${c.heard} of ${c.of} words. Listen again to ${missed.slice(0, 3).map(w => `**${w}**`).join(', ')}.`, warn: true } : { ok: true, note: 'Every word heard.', warn: false };
+    }
+    if (++this.tries >= 3) { this.tries = 0; return { ok: true, note: 'Let’s go on. You can say it again any time.', warn: true }; }
+    return { ok: false, note: c.text ? `I heard “${sentence(c.text)}” Say it again.` : 'I didn’t hear you. Say it again, a little louder.', warn: true };
+  }
+  /** The learner says a phrase: the pass's button listens, its words light as they are heard, the recording is kept. */
+  private async listen(ph: { spans: HTMLElement[]; mine: HTMLButtonElement; text: string }, rec: string | undefined, seconds: number): Promise<{ r: Heard; ok: boolean; note: string; warn: boolean }> {
     this.c.voice?.stop();
     this.pose('listen');
-    const bars = this.c.pass.listening(), n = ph.spans.length;
+    const bars = this.c.pass.listening(), n = ph.spans.length, units = ph.spans.map(s => s.textContent ?? '');
+    if (this.status) this.status.hidden = true;
     ph.spans.forEach(s => s.classList.remove('heard', 'missed'));
-    let voiced = 0;
-    const r = await hear(seconds, rec, (v, t) => {
-      bars.forEach((b, i) => { b.style.height = `${(4 + 20 * v * (.45 + .55 * Math.abs(Math.sin(i * 1.3 + t * 11)))).toFixed(1)}px`; });
-      // the words light as the voice goes on (a demo: what is said is not analysed)
-      if (v > .16) voiced += 1 / 60;
-      const k = Math.floor(Math.max(voiced / (seconds * .62), (t - seconds * .35) / (seconds * .6)) * n);
-      ph.spans.forEach((s, i) => s.classList.toggle('heard', i < k));
-    }, () => !this.disposed);
-    if (this.disposed) return;
-    ph.spans.forEach(s => s.classList.add('heard'));
+    let voiced = 0, real = false;
+    const r = await hear({
+      seconds, rec, units, policy: this.policy, alive: () => !this.disposed,
+      words: c => { real = true; ph.spans.forEach((s, i) => s.classList.toggle('heard', c.hits[i])); },
+      level: (v, t) => {
+        bars.forEach((b, i) => { b.style.height = `${(4 + 20 * v * (.45 + .55 * Math.abs(Math.sin(i * 1.3 + t * 11)))).toFixed(1)}px`; });
+        // nothing to check it with: the words light as the voice goes on
+        if (real || this.checkedBy.startsWith('Checked')) return;
+        if (v > .16) voiced += 1 / 60;
+        const k = Math.floor(Math.max(voiced / (seconds * .62), (t - seconds * .35) / (seconds * .6)) * n);
+        ph.spans.forEach((s, i) => s.classList.toggle('heard', i < k));
+      },
+    });
+    const j = this.judge(r, units);
+    if (this.disposed) return { r, ...j };
+    ph.spans.forEach((s, i) => { s.classList.toggle('heard', r.check ? r.check.hits[i] : true); s.classList.toggle('missed', !!r.check && !r.check.hits[i]); });
     if (r.recorded) ph.mine.disabled = false;
+    if (rec && r.check) this.c.on.facts({ [`heard-${rec}`]: `${r.check.heard}/${r.check.of}` });
     this.c.on.said();
+    void this.whoChecks();
+    return { r, ...j };
   }
-  /** A small microphone in a card (a demo of saying a thing): pressed, it listens for a moment. */
+  /** A small microphone in a card: pressed, it listens. */
   private mic(label: string, small = false) {
-    const btn = h('button', { class: `ed-mic${small ? ' small' : ''}`, type: 'button', 'aria-label': `${label} (recorded on this device only)`, title: `${label} (recorded on this device only)` }, ICON.mic);
+    const btn = h('button', { class: `ed-mic${small ? ' small' : ''}`, type: 'button', 'aria-label': label, title: label }, ICON.mic);
     return btn;
   }
-  private async micListen(btn: HTMLButtonElement, seconds: number, rec?: string): Promise<void> {
+  private async micListen(btn: HTMLButtonElement, seconds: number, units: string[], rec?: string, words?: (c: Compared) => void): Promise<{ r: Heard; ok: boolean; note: string; warn: boolean }> {
     btn.classList.remove('cue', 'ok'); btn.classList.add('on'); btn.disabled = true;
     this.c.voice?.stop(); this.pose('listen');
-    await hear(seconds, rec, () => { /* the ring says it listens */ }, () => !this.disposed);
-    if (this.disposed) return;
-    btn.classList.remove('on'); btn.classList.add('ok'); btn.innerHTML = ICON.check;
+    const r = await hear({ seconds, rec, units, policy: this.policy, alive: () => !this.disposed, words });
+    const j = this.judge(r, units);
+    if (this.disposed) return { r, ...j };
+    btn.classList.remove('on');
+    if (j.ok) { btn.classList.add('ok'); btn.innerHTML = ICON.check; } else { btn.disabled = false; btn.classList.add('cue'); }
     this.c.on.said();
+    return { r, ...j };
   }
   /** Things of the picture that say their word when tapped (their pins shown for a moment). */
   private props() {
@@ -1084,12 +1239,16 @@ export class EdStep {
   private speak() {
     const e = this.ed, p = e.phrase!, card = this.card('ed-task', 'the phrase card');
     const ph = this.phrase(card, p);
+    this.statusIn(card);
     this.props();
     if (this.passed) { this.restLine(e.reply ?? e.say?.[0]); ph.spans.forEach(s => s.classList.add('heard')); return; }
     const len = this.c.lesson.audio?.[p.audio]?.seconds ?? 2.5;
     const go = async () => {
-      await this.listen(ph, p.rec, len * 1.25 + .9);
+      const said = await this.listen(ph, p.rec, len * 1.25 + .9);
       if (this.disposed) return;
+      this.note(said.note, said.warn);
+      if (!said.ok) { this.pose('explain'); this.setCta(go, true, 'Say it again', true); return; }
+      if (this.passed) { this.pose('nod'); this.setCta(go, true, 'Say it again'); return; }
       this.setCta(null, false, 'Got it');
       this.c.on.facts({ [e.said ?? `said-${p.rec ?? 'it'}`]: ph.text });
       this.pose('nod');
@@ -1160,7 +1319,7 @@ export class EdStep {
       task.replaceChildren(h('p', {}, esc(q.q)));
       const opts = h('div', { class: 'opts', role: 'group', 'aria-label': q.q }), why = h('p', { class: 'ed-why', hidden: true });
       q.chips.forEach((ch, ci) => {
-        const b = h('button', { class: 'ed-opt', type: 'button' }, `<span>${esc(ch)}</span>`);
+        const b = h('button', { class: 'ed-opt ed-act', type: 'button' }, `<span>${esc(ch)}</span>`);
         b.onclick = () => {
           if (ci === q.answer) { b.classList.add('right'); opts.querySelectorAll('button').forEach(x => { (x as HTMLButtonElement).disabled = true; }); why.hidden = true; status.hidden = true; if (q.explain) this.note(q.explain, false); this.later(500, () => finish(true)); }
           else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); why.hidden = false; why.className = 'ed-why warn'; why.innerHTML = `${ICON.warn}<span>${rich(q.wrong ?? 'Not quite. Listen again.')}</span>`; }
@@ -1172,14 +1331,30 @@ export class EdStep {
     if (this.passed) { finish(false); return; }
     pair(0);
     if (row) {
-      task.append(h('p', {}, esc(row.q)));
+      task.append(h('p', {}, rich(row.q).replace(/<strong>/g, '<strong class="ed-do">')));
       let found = false;
+      // the rows are buttons, drawn round in the colour of what to do, with what to do hung under the board
+      const rows = this.add(h('div', { class: 'ed-rows', role: 'group', 'aria-label': row.q.replace(/\*\*/g, '') }), {}), flights = row.rows ?? [row.answer, ...Object.keys(row.wrong ?? {})];
+      const choose = (hit: string) => {
+        if (found) return;
+        const b = btns.get(hit);
+        if (hit === row.answer) { found = true; rows.remove(); this.c.on.set('lit', 1); this.c.on.chime(); status.hidden = true; if (row.explain) this.note(row.explain, false); this.later(700, gate); return; }
+        if (b) { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); this.later(900, () => b.classList.remove('wrong')); }
+        this.note(row.wrong?.[hit] ?? `That row is ${hit}. Listen again for the flight number.`, true);
+      };
+      const btns = new Map(flights.map((f, i) => { const b = h('button', { class: 'ed-rowbtn', type: 'button', 'aria-label': `Flight ${f}`, style: `--i: ${i}` }); b.onclick = () => choose(f); rows.append(b); return [f, b] as const; }));
+      const tap = h('div', { class: 'ed-tap' }, `${ICON.tap}<span>${esc(row.tap ?? 'Tap your flight')}</span>`); rows.append(tap);
+      this.onPhoto.push(a => {
+        const ys = flights.map(f => this.at(a, `row-${f}`)?.[1]).filter((y): y is number => y !== undefined).sort((p, q) => p - q), rh = ys.length > 1 ? (ys[ys.length - 1] - ys[0]) / (ys.length - 1) : 30;
+        for (const [f, b] of btns) { const l = this.at(a, `rowL-${f}`), r = this.at(a, `rowR-${f}`); if (l && r) Object.assign(b.style, { left: `${l[0].toFixed(1)}px`, top: `${(l[1] - rh / 2 + 1).toFixed(1)}px`, width: `${(r[0] - l[0]).toFixed(1)}px`, height: `${(rh - 2).toFixed(1)}px` }); }
+        const bd = this.at(a, 'board');
+        if (bd && ys.length) Object.assign(tap.style, { left: `${bd[0].toFixed(1)}px`, top: `${(ys[ys.length - 1] + rh * .95).toFixed(1)}px` });
+      });
       this.clicker = (x, y) => {
         if (found) return false;
         const names = this.c.on.pickAt(x, y) ?? [], hit = names.find(n => n.startsWith('row-'))?.slice(4);
         if (!hit) return false;
-        if (hit === row.answer) { found = true; this.c.on.set('lit', 1); this.c.on.chime(); status.hidden = true; if (row.explain) this.note(row.explain, false); this.later(700, gate); }
-        else this.note(row.wrong?.[hit] ?? `That row is ${hit}. Listen again for the flight number.`, true);
+        choose(hit);
         return true;
       };
       this.hover = (x, y) => !found && !!(this.c.on.pickAt(x, y) ?? []).some(n => n.startsWith('row-'));
@@ -1208,7 +1383,7 @@ export class EdStep {
       }
       const b = all[at];
       setMeter(0);
-      label.innerHTML = `<span>${esc(e.title ?? 'Make it polite')}</span><span class="count">${at + 1} of ${all.length}</span>`;
+      label.innerHTML = `<span>${esc(e.title ?? 'Make it polite')}</span><span class="count">Sentence ${at + 1} of ${all.length}</span><span class="ed-pips" style="margin-left: 4px" aria-hidden="true">${all.map((_, i) => `<i class="${i < at ? 'done' : i === at ? 'now' : ''}"></i>`).join('')}</span>`;
       body.innerHTML = `<p class="ed-blunt"><span class="tag">BLUNT</span><s>${esc(b.from)}</s></p>`;
       // the blunt way tried on her: her answer is polite, and cool
       if (e.blunt && at === 0) {
@@ -1260,14 +1435,24 @@ export class EdStep {
         pool.remove(); setMeter(1);
         this.note(b.rule ?? b.note ?? 'Polite.', false);
         this.c.on.chime(); this.pose('nod'); this.later(1400, () => this.pose('listen'));
-        const m = this.mic('Say the phrase'), next = h('button', { class: 'ed-link', type: 'button' }, at + 1 < all.length ? 'Next sentence' : 'Done');
-        const lab = h('span', {}, 'Listen first…'), row = h('div', { class: 'ed-microw' }); row.append(m, lab, next);
+        // then said: one button to say it with, one to go on with, each the colour of what to do when it is its turn
+        const m = this.mic('Say the sentence'), lab = h('span', {}, 'Listen first…'), next = h('button', { class: 'ed-nextbtn', type: 'button' }, `<span>${at + 1 < all.length ? 'Next sentence' : 'Finish'}</span>${ICON.next}`), row = h('div', { class: 'ed-microw' });
+        m.classList.add('wide'); m.append(lab); row.append(m, next);
         body.append(row);
         m.disabled = true;
-        const on = () => { at++; show(); if (at >= all.length) this.c.on.flowDone(); };
-        next.onclick = on;
-        m.onclick = () => { next.hidden = true; lab.textContent = 'Listening…'; void this.micListen(m, 2.2).then(() => { lab.innerHTML = 'Got it <span class="ed-demo" title="Your words are not analysed in this demo">DEMO</span>'; this.later(700, on); }); };
-        void this.model(b.audio, els).then(() => { if (!this.disposed && !m.classList.contains('ok')) { m.disabled = false; m.classList.add('cue'); lab.textContent = `Now say it${b.use ? `: you’ll use it ${b.use}` : ''}`; } });
+        next.onclick = () => { this.tries = 0; at++; show(); if (at >= all.length) this.c.on.flowDone(); };
+        const units = b.tiles, mark = (c: Compared | undefined) => els.forEach((t, i) => { t.classList.toggle('heard', !!c?.hits[i]); t.classList.toggle('missed', !!c && !c.hits[i]); });
+        m.onclick = async () => {
+          m.classList.remove('ed-act'); next.classList.remove('ed-act'); lab.textContent = 'Listening…'; mark(undefined);
+          const said = await this.micListen(m, Math.max(2.2, units.length * .34 + .8), units, undefined, c => els.forEach((t, i) => t.classList.toggle('heard', c.hits[i])));
+          if (this.disposed) return;
+          mark(said.r.check);
+          if (said.note) this.note(said.note, said.warn);
+          if (!said.ok) { m.classList.add('ed-act'); lab.textContent = 'Say it again'; m.append(lab); return; }
+          lab.textContent = said.r.check ? `Heard ${said.r.check.heard} of ${said.r.check.of}` : 'Said'; m.append(lab);
+          next.classList.add('ed-act');
+        };
+        void this.model(b.audio, els).then(() => { if (!this.disposed && !m.classList.contains('ok')) { m.disabled = false; m.classList.add('cue', 'ed-act'); lab.textContent = 'Say it'; if (b.use) lab.title = `You’ll use it ${b.use}`; } });
       };
     };
     show();
@@ -1303,7 +1488,16 @@ export class EdStep {
         this.later(900, () => this.c.on.flowDone());
       }, true, e.cta?.then ?? null, true);
     };
-    const speak = async () => { type.hidden = true; await this.listen(ph, p.rec, len * 1.25 + .9); if (!this.disposed) void granted(model, false); };
+    const speak = async () => {
+      type.hidden = true;
+      const said = await this.listen(ph, p.rec, len * 1.25 + .9), own = said.r.check?.text ?? '';
+      if (this.disposed) return;
+      // their own words for it, where they could be heard: a window asked for another way is answered as it sounds
+      if (said.r.check && said.r.check.share < .6 && /window/i.test(own)) { this.tries = 0; ph.spans.forEach(s => s.classList.remove('missed', 'heard')); void granted(sentence(own), !isPolite(own)); return; }
+      this.note(said.note, said.warn);
+      if (!said.ok) { type.hidden = false; this.setCta(speak, true, 'Say it again', true); return; }
+      void granted(model, false);
+    };
     this.setCta(speak, false, 'Say your request');
     type.onclick = () => {
       type.hidden = true;
@@ -1352,6 +1546,9 @@ export class EdStep {
     const ub = ['kg', 'lb'].map((u, i) => { const b = h('button', { type: 'button', 'aria-pressed': String(i === 0) }, u); b.onclick = () => { unit = i; this.c.on.set('unit', i); this.c.on.sfx('toggle'); ub.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); paint(); }; unitSw.append(b); return b; });
     const drop = this.add(h('div', { class: 'ed-drop', 'aria-hidden': 'true' }, '<span>Carry-on</span>'), {});
     const flag = this.add(h('div', { class: 'ed-flag', hidden: true }), {});
+    // each thing that can go, with its own button
+    const spots = this.add(h('div', { class: 'ed-rows', role: 'group', 'aria-label': 'Things to move to your carry-on' }), {});
+    const spotOf = new Map(items.map((it, i) => { const b = h('button', { class: 'ed-spot', type: 'button', 'aria-label': `Move to your carry-on: ${it.label}`, title: it.label, style: `--i: ${i}` }, ICON.next); b.onclick = () => move(it); spots.append(b); return [it.knob, b] as const; }));
     const src = (id: string) => (globalThis as { __ASSETS?: Record<string, { img: HTMLImageElement }> }).__ASSETS?.[id]?.img.src ?? '';
     const paint = () => {
       const v = total(knobs), over = v - lim, max = (e.weight ?? lim) + .4, show = (kg: number) => unit ? `${(kg * 2.20462).toFixed(1)}&nbsp;lb` : `${kg.toFixed(1)}&nbsp;kg`, isOver = over > 1e-9;
@@ -1365,6 +1562,8 @@ export class EdStep {
       packed.replaceChildren(...(moved.length ? [...moved.map(it => { const b = h('button', { type: 'button', class: it.flag ? 'hot' : '', title: this.passed ? '' : 'Put it back' }, `<span>${esc(it.done ?? it.label)}</span>${this.passed ? '' : ICON.x}`); b.onclick = () => { if (!this.passed) this.c.on.knob(it.knob, 0); }; return b; })] : [asked ? h('span', {}, rich(`Get it to **${lim} kg**: drag things to your carry-on, or tap them.`)) : h('span', {}, `First, ask Amy:<br><b style="font: 400 23px/29px var(--font); color: var(--ink)">“${esc(nb(askText))}”</b>`)]));
       const fl = items.find(it => it.flag && (knobs[it.knob] ?? 0) > 0);
       flag.hidden = !fl;
+      for (const it of items) spotOf.get(it.knob)!.hidden = !asked || this.passed || (knobs[it.knob] ?? 0) > 0;
+      drop.classList.toggle('on', asked && !this.passed);
       if (fl && !flag.dataset.for) { flag.dataset.for = fl.knob; flag.innerHTML = `<div class="ring"></div><div class="lab"><span>${esc(fl.flag ?? '')}</span></div>`; }
     };
     paint();
@@ -1373,6 +1572,7 @@ export class EdStep {
       const d = this.at(a, 'hang'), hd = this.at(a, 'holdall'), bs = this.at(a, 'bottleSpot');
       if (d) tags.style.transform = `translate(${Math.round(d[0])}px, ${Math.round(d[1])}px)`;
       if (hd) Object.assign(drop.style, { left: `${Math.round(hd[0] - 148)}px`, top: `${Math.round(hd[1] - 22)}px`, width: '326px', height: '168px' });
+      for (const it of items) { const p = this.at(a, `item-${it.knob}`); if (p) Object.assign(spotOf.get(it.knob)!.style, { left: `${Math.round(p[0])}px`, top: `${Math.round(p[1] - 78)}px` }); }
       if (bs) Object.assign(flag.style, { left: `${Math.round(bs[0])}px`, top: `${Math.round(bs[1])}px` });
     });
     const move = (it: (typeof items)[number]) => {
@@ -1407,7 +1607,7 @@ export class EdStep {
       if (!held) return;
       const hd = held; held = null;
       const [x, y] = local(ev), names = this.c.on.pickAt(x, y) ?? [];
-      hd.ghost.remove(); drop.classList.remove('on'); this.c.on.set('held', 0);
+      hd.ghost.remove(); this.c.on.set('held', 0);
       // dropped on the carry-on, or tapped where it lay: it goes; let go anywhere else, it stays
       if (!hd.moved || names.includes('holdall')) move(hd.it);
     };
@@ -1425,9 +1625,12 @@ export class EdStep {
     const askHer = async () => {
       const bars = this.c.pass.listening();
       this.c.voice?.stop(); this.pose('listen');
-      await hear((this.c.lesson.audio?.[e.phrase!.audio]?.seconds ?? 2.2) * 1.25 + .8, e.phrase!.rec, (v, t) => bars.forEach((b, i) => { b.style.height = `${(4 + 20 * v * (.45 + .55 * Math.abs(Math.sin(i * 1.3 + t * 11)))).toFixed(1)}px`; }), () => !this.disposed);
+      const units = askText.split(/\s+/);
+      const j = this.judge(await hear({ seconds: (this.c.lesson.audio?.[e.phrase!.audio]?.seconds ?? 2.2) * 1.25 + .8, rec: e.phrase!.rec, units, policy: this.policy, alive: () => !this.disposed, level: (v, t) => bars.forEach((b, i) => { b.style.height = `${(4 + 20 * v * (.45 + .55 * Math.abs(Math.sin(i * 1.3 + t * 11)))).toFixed(1)}px`; }) }), units, .5);
       if (this.disposed) return;
-      this.c.on.said(); this.c.on.facts({ 'said-move': askText });
+      this.c.on.said();
+      if (!j.ok) { this.note(j.note, true); this.setCta(() => void askHer(), true, 'Say it again', true); return; }
+      this.c.on.facts({ 'said-move': askText });
       asked = true; this.setCta(null, false, null); if (this.status) this.status.hidden = true; paint();
       if (e.reply) await this.sayLine({ ...e.reply, amy: 'nod' }, 'welcome');
     };
@@ -1460,10 +1663,12 @@ export class EdStep {
         const bars = [...lis.querySelectorAll<HTMLElement>('.ed-wave i')];
         this.c.voice?.stop(); this.pose('listen');
         const ok = r.text === right;
-        await hear(2.4, ok ? 'packed' : undefined, (v, t) => bars.forEach((x, i) => { x.style.height = `${(4 + 14 * v * (.4 + .6 * Math.abs(Math.sin(i * .9 + t * 8)))).toFixed(1)}px`; }), () => !this.disposed);
+        const units = r.text.split(/\s+/);
+        const j = this.judge(await hear({ seconds: 2.4, rec: ok ? 'packed' : undefined, units, policy: this.policy, alive: () => !this.disposed, level: (v, t) => bars.forEach((x, i) => { x.style.height = `${(4 + 14 * v * (.4 + .6 * Math.abs(Math.sin(i * .9 + t * 8)))).toFixed(1)}px`; }) }), units, .5);
         if (this.disposed) return;
         b.classList.remove('on'); lis.remove();
         this.c.on.said();
+        if (!j.ok) { this.note(j.note, true); busy = false; list.querySelectorAll<HTMLButtonElement>('.ed-reply:not(.tried)').forEach(x => { x.disabled = false; }); return; }
         if (r.react) await this.sayLine({ ...r.react, amy: r.react.amy ?? (ok ? 'nod' : 'skeptic') }, ok ? 'welcome' : 'listen');
         if (this.disposed) return;
         if (ok) { b.classList.add('right'); list.querySelectorAll<HTMLElement>('.ed-reply').forEach(x => { if (x !== b) x.hidden = true; }); } else b.classList.add('tried');
@@ -1521,7 +1726,7 @@ export class EdStep {
     // the learner's own words, when they type a question of their own
     const you = h('div', { class: 'ed-you', hidden: true, 'data-say': 'your line' });
     const met = new Set<string>(this.passed ? t.goals.map(x => x.id) : []), required = t.goals.filter(x => !x.bonus);
-    let busy = false, turns = 0;
+    let busy = false, turns = 0, opened = this.passed;
     const rows = new Map<string, { row: HTMLElement; mic: HTMLButtonElement; text: HTMLElement }>();
     const paint = () => {
       for (const a of asks) {
@@ -1531,6 +1736,8 @@ export class EdStep {
         r.row.classList.toggle('done', done);
         r.text.innerHTML = `<small>${esc(g.text)}</small>${recall && !done ? `<span class="keys">${a.keys.map(k => `<span>${esc(k)}</span>`).join('')}</span>` : `<span>${esc(g.model ?? '')}</span>`}`;
         r.mic.disabled = done || busy;
+        const turn = opened && !done && !busy;
+        r.row.classList.toggle('turn', turn && !g.bonus); r.mic.classList.toggle('ed-act', turn);
         if (done) { r.mic.classList.remove('cue', 'on'); r.mic.classList.add('ok'); r.mic.innerHTML = ICON.check; }
       }
     };
@@ -1555,8 +1762,10 @@ export class EdStep {
         if (busy || met.has(a.id)) return;
         busy = true; paint();
         const said = g.model ?? '';
-        await this.micListen(mic, Math.max(2.2, said.split(/\s+/).length * .34 + .8));
+        const j = await this.micListen(mic, Math.max(2.2, said.split(/\s+/).length * .34 + .8), recall ? a.keys : said.split(/\s+/));
         if (this.disposed) return;
+        if (!j.ok) { busy = false; this.note(j.note, true); paint(); return; }
+        if (this.status) this.status.hidden = true;
         row.classList.add('saying');
         if (a.answer) await this.sayLine(a.answer, 'welcome'); else this.liveLine(g.answer ?? 'Of course.');
         if (this.disposed) return;
@@ -1599,7 +1808,7 @@ export class EdStep {
     this.statusIn(card);
     const open = this.c.lesson.audio?.[t.opening] ? { audio: t.opening } : null;
     if (this.passed) { this.restLine(open ?? undefined); return; }
-    this.starts.push(() => { if (open) void this.sayLine(open).then(() => { if (!this.disposed) rows.forEach(r => { if (!r.mic.disabled) r.mic.classList.add('cue'); }); }); else this.liveLine(t.opening); });
+    this.starts.push(() => { if (open) void this.sayLine(open).then(() => { if (!this.disposed) { opened = true; paint(); rows.forEach(r => { if (!r.mic.disabled) r.mic.classList.add('cue'); }); } }); else { opened = true; paint(); this.liveLine(t.opening); } });
   }
 
   // ---- 09 the last call: heard over the hall, three things caught; then its words, what matters lit and the rest greyed ----
@@ -1630,7 +1839,7 @@ export class EdStep {
       task.replaceChildren(h('p', {}, `${esc(q.q)}`));
       const opts = h('div', { class: 'opts', role: 'group', 'aria-label': q.q }), why = h('p', { class: 'ed-why', hidden: true });
       q.chips.forEach((ch, ci) => {
-        const b = h('button', { class: 'ed-opt', type: 'button' }, `<span>${esc(ch)}</span>`);
+        const b = h('button', { class: 'ed-opt ed-act', type: 'button' }, `<span>${esc(ch)}</span>`);
         b.onclick = () => {
           if (ci === q.answer) {
             b.classList.add('right'); b.insertAdjacentHTML('afterbegin', ICON.check);
@@ -1656,7 +1865,7 @@ export class EdStep {
     const ul = h('ul', { class: 'ed-recaps' });
     card.append(head, ul);
     for (const p of e.phrases ?? []) {
-      const said = p.fact ? f[p.fact] : undefined, li = h('li', {}, `<span>${esc(nb(said && isPolite(said) ? said : p.text))}</span>`);
+      const said = p.fact ? f[p.fact] : undefined, got = p.rec ? f[`heard-${p.rec}`] : undefined, li = h('li', {}, `<span>${esc(nb(said && isPolite(said) ? said : p.text))}${got ? `<b class="hd${got.split('/')[0] === got.split('/')[1] ? '' : ' part'}" title="Words heard">${esc(got)}</b>` : ''}</span>`);
       const mine = h('button', { class: 'ed-vpill small', type: 'button', disabled: !(p.rec && RECORDINGS.has(p.rec)), title: p.rec && RECORDINGS.has(p.rec) ? 'Your recording (this device only)' : 'No recording of this one: say it on its step with the microphone on' }, `<span>Your voice</span>${ICON.speaker}`);
       const amy = h('button', { class: 'ed-vpill small amy', type: 'button' }, `<span>Amy</span>${ICON.speaker}`);
       mine.onclick = () => { if (!p.rec) return; this.c.voice?.stop(); li.classList.add('playing'); if (!playRecording(p.rec, () => li.classList.remove('playing'))) li.classList.remove('playing'); };

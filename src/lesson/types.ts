@@ -279,6 +279,8 @@ export interface Ed {
   chip?: string;
   /** The pass's button on this step: its words, and what it does (next: the way on; speak: the microphone; act: the step's own). */
   cta?: { label: string; kind?: 'next' | 'speak' | 'act'; then?: string };
+  /** A word under the pass's button while it is the way on. */
+  fine?: string;
   /** Where the agent's bubble is on the card (left, top, width px); none where she is not in the picture. */
   bubble?: [number, number, number];
   /** Her state as the step opens. */
@@ -299,7 +301,7 @@ export interface Ed {
   /** Pairs of sounds to compare, each side with its label, how it is said and its line. */
   pairs?: { a: { label: string; say: string; audio: string }; b: { label: string; say: string; audio: string } }[];
   /** The board's row to find (a region of the stage named row-<flight>), the words when another is tapped. */
-  row?: { q: string; answer: string; wrong?: Record<string, string>; explain?: string };
+  row?: { q: string; answer: string; wrong?: Record<string, string>; explain?: string; /** Every row that can be pressed (the answer and `wrong`'s when left out); the words hung under the board. */ rows?: string[]; tap?: string };
   questions?: { q: string; chips: string[]; answer: number; explain?: string; wrong?: string }[];
   /** The announcement's words that matter (lit sage) and those of another flight (greyed), once caught. */
   key?: string[]; dim?: string[];
@@ -567,6 +569,10 @@ export interface Lesson {
     pass?: { title: string; flight?: string; to?: string; seatWas?: string; seatNew?: string; stamp?: string; goals?: { text: string; fact: string; icon?: string }[] };
     /** The agent's states by name, as the stage's rig numbers them. */
     states?: string[];
+    /** Who may check what the learner says (recognise.ts): an engine on their own device (the default), a service online as well ('any'), or nobody. */
+    speech?: 'device' | 'any' | 'off';
+    /** The lesson over: said so over the last step when its way on is pressed. */
+    end?: { title: string; text?: string; again?: string; back?: string };
   };
   /** Any step opens at any time from the chapter menu (a pitch walks straight to a moment). */
   free?: boolean;

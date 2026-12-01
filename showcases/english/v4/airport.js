@@ -265,8 +265,8 @@ function build() {
       m.renderOrder = .5; plane.add(m); sc.mats.push({ mesh: m, base: 1 }); sc.draws.push({ kind: o.draw, s });
       // the board's rows, each a region to tap
       if (o.rows) {
-        const [[x0, y0], , [x1, y1]] = o.corners, top = y0 + (y1 - y0) * .29, rh = (y1 - y0) * .69 / FLIGHTS.length;
-        FLIGHTS.forEach((f, r) => { const hm = named(new THREE.Mesh(unit, ghost), `row-${f[0]}`); hm.position.set((x0 + x1) / 2 / bg.pw - .5, .5 - (top + rh * (r + .5)) / bg.ph, .001); hm.scale.set((x1 - x0) / bg.pw, rh / bg.ph, 1); plane.add(hm); const hp = __home(bg, (x0 + x1) / 2, top + rh * (r + .5)); anchors[`row-${f[0]}`] = __at(hp[0], hp[1], bg.z); });
+        const [[x0, y0], , [x1, y1]] = o.corners, pf = o.w * .022 / o.h, tf = pf + .22, top = y0 + (y1 - y0) * tf, rh = (y1 - y0) * (1 - tf - pf * .7) / FLIGHTS.length; // (as __board draws them)
+        FLIGHTS.forEach((f, r) => { const hm = named(new THREE.Mesh(unit, ghost), `row-${f[0]}`); hm.position.set((x0 + x1) / 2 / bg.pw - .5, .5 - (top + rh * (r + .5)) / bg.ph, .001); hm.scale.set((x1 - x0) / bg.pw, rh / bg.ph, 1); plane.add(hm); for (const [k, hx] of [['row', (x0 + x1) / 2], ['rowL', x0 + (x1 - x0) * .012], ['rowR', x1 - (x1 - x0) * .012]]) { const hp = __home(bg, hx, top + rh * (r + .5)); anchors[`${k}-${f[0]}`] = __at(hp[0], hp[1], bg.z); } });
         const hm = named(new THREE.Mesh(unit, ghost), 'board'); hm.position.set((x0 + x1) / 2 / bg.pw - .5, .5 - (y0 + y1) / 2 / bg.ph, .0005); hm.scale.set((x1 - x0) / bg.pw, (y1 - y0) / bg.ph, 1); plane.add(hm);
       }
     }

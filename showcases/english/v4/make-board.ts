@@ -67,6 +67,9 @@ const lesson: LessonFile = {
     route: ['LHR', 'LIS'],
     agent: 'Amy · Check-in agent',
     states: ['welcome', 'wave', 'listen', 'check', 'skeptic', 'nod', 'explain'],
+    // the learner's speech checked by an engine on their own device only (no voice leaves it)
+    speech: 'device',
+    end: { title: 'Demo completed', text: 'You checked in for Lisbon, in English. Any step opens again from the menu at the top left.' },
     pass: {
       title: 'LHR → LIS · BA502', flight: 'BA502', to: 'Lisbon', seatWas: '14B (Middle)', seatNew: '14A (Window)', stamp: 'Cleared to board',
       goals: [
@@ -92,7 +95,7 @@ const lesson: LessonFile = {
   steps: [
     {
       id: 'intro', title: 'Check-in Queue', move: move('intro'), layout: 'lab', enter: ['drift'],
-      ed: { kind: 'queue', chip: 'BA502 · 10:10', amy: 'welcome', say: [{ audio: 'a-01-next', amy: 'wave' }], cta: { label: 'Step up to the counter' } },
+      ed: { kind: 'queue', chip: 'BA502 · 10:10', amy: 'welcome', say: [{ audio: 'a-01-next', amy: 'wave' }], cta: { label: 'Step up to the counter' }, fine: 'Yellow means it’s your turn' },
     },
     {
       id: 'desk', title: 'Counter Essentials', move: move('desk'), layout: 'lab', enter: ['drift'], goal: { kind: 'flow' },
@@ -114,7 +117,7 @@ const lesson: LessonFile = {
           { a: { label: '14', say: 'four-TEEN', audio: 'n-14' }, b: { label: '40', say: 'FOR-ty', audio: 'n-40' } },
         ],
         row: {
-          q: 'Which flight did you hear? Tap its row on the board.', answer: 'BA502',
+          q: 'Which flight did you hear? **Tap its row on the board.**', answer: 'BA502', tap: 'Tap your flight', rows: ['BA458', 'BA502', 'BA834', 'BA520', 'BA552'],
           wrong: { BA520: 'That’s BA520: **five-twenty**. Listen again: five-**oh**-two.' },
           explain: '**Five-oh-two**: in flight numbers, 0 is said “oh”.',
         },
@@ -200,7 +203,7 @@ const lesson: LessonFile = {
         opening: 'a-08-open', maxTurns: 12,
       },
       ed: {
-        kind: 'ask', cta: { label: 'Continue' },
+        kind: 'ask', cta: { label: 'Continue' }, bubble: [664, 104, 398],
         asks: [
           { id: 'boarding', keys: ['tell me', 'what time', 'boarding'], audio: 'y-boarding', answer: { audio: 'a-08-time', hl: ['10:10,'] } },
           { id: 'gate', keys: ['tell me', 'how to get', 'Gate 14'], audio: 'y-gate', answer: { audio: 'a-08-gate', hl: ['Gate 14:', 'on your left.'], amy: 'explain' }, pins: ['security', 'gate'] },

@@ -21,6 +21,11 @@
    "nod",
    "explain"
   ],
+  "speech": "device",
+  "end": {
+   "title": "Demo completed",
+   "text": "You checked in for Lisbon, in English. Any step opens again from the menu at the top left."
+  },
   "pass": {
    "title": "LHR → LIS · BA502",
    "flight": "BA502",
@@ -1879,7 +1884,8 @@
     ],
     "cta": {
      "label": "Step up to the counter"
-    }
+    },
+    "fine": "Yellow means it’s your turn"
    }
   },
   {
@@ -2003,8 +2009,16 @@
      }
     ],
     "row": {
-     "q": "Which flight did you hear? Tap its row on the board.",
+     "q": "Which flight did you hear? **Tap its row on the board.**",
      "answer": "BA502",
+     "tap": "Tap your flight",
+     "rows": [
+      "BA458",
+      "BA502",
+      "BA834",
+      "BA520",
+      "BA552"
+     ],
      "wrong": {
       "BA520": "That’s BA520: **five-twenty**. Listen again: five-**oh**-two."
      },
@@ -2469,6 +2483,11 @@
     "cta": {
      "label": "Continue"
     },
+    "bubble": [
+     664,
+     104,
+     398
+    ],
     "asks": [
      {
       "id": "boarding",
