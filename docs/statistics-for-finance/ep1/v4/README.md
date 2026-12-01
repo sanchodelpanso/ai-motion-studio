@@ -2,7 +2,7 @@
 
 2026-12-01. Board `sff-1-is-the-stock-market-random-v4`: the creator's seven-scene script ("an investigation instead of a lecture") staged against their 28 reference frames ([refs/](refs/), `sheet-1.png` … `sheet-7.png`, single frames `1a.jpg` … `7d.jpg`). The earlier board `sff-1-is-the-stock-market-random` (v3.2) is untouched.
 
-Voiced 8:02 (voicestudio, voxcpm2). Seven takes, one a scene, all 2D on the "desk" look; every cut carries the previous scene's end state.
+Since 2026-12-01 the episode plays in **3D space** and has **eight scenes** (see "In 3D space" and "The lesson" below). Voiced with voicestudio, voxcpm2. Eight takes `<scene>@desk`, one a scene; every cut carries the previous scene's end state. The first version (seven 2D takes `<scene>@sff`) is in git at commit 41a6811c.
 
 ## Scenes and their references
 
@@ -61,3 +61,32 @@ Each scene went to one reviewer on reference-beside-render pairs and a strip; fi
 - The modelled props were reviewed once (ribbon 4, lenses 5, rule 7, blocks 3 of 10) and then reworked: a cupped, glossier ribbon that rolls, chamfered thicker blocks, a clearer lens with the page's grid under it, a lit chamfer on the rule. Not reviewed again. A small dark nick remains where the lower ribbon begins its turn.
 - No scene has been watched in motion by the creator; nothing is exported.
 - The 19 October intraday path is still the earlier placeholder shape.
+
+## In 3D space (2026-12-01)
+
+The creator: "lets move everything in 3d space cause seems like because its canvas some animations bad" (type stepped while the camera zoomed; flat sheets; a painted lens). The desk is now a world, the 3D look `paper-desk`:
+
+- 1 unit = 1 px of the 1600 × 900 page; x right, z down the page, y up off the desk. A real camera looks at it: straight down by default, and it comes down beside a thing for a close look (each lens, the coin's toss, the right tail, the coin and the standing board of scene 8).
+- A part keeps its drawing code in page pixels and plays it on a stage (`pdStage` / `pdPlay`). Ink (lines, type, washes, the hand) is printed on the desk at a fixed sharpness, so the camera moves over it smoothly. Things are built: `sheet()` lays a real sheet with a soft shadow, `slabBars()` stands bars of card (each with its own tone), `lens()` is a glass disc that magnifies what is under it, `coin3()` is the nickel coin's model, `ball3()` ceramic beads, `brassRuler()` the rule, `peel()` rolls the dark sheet up, `ribbon3()` the satin ribbon, `block3()` the teaser's blocks. `c = pdAbove(c)` puts ink over things with height.
+- Sun and shade lie in the world (part `light`, the same bands as before), over everything; things take real shadows from one sun (down-right).
+- Files: `scripts/sff3d/desk3d.js` (the world), `scripts/sff3d/look.tail.js` (the board's data: bar tones, the breakout walk, the typeset stock tables), `scripts/sff3d/parts`, `scripts/sff3d/takes`, `scripts/sff3d/kit.mjs` (a take's page-pixel nodes and `view` keys turned into world places and an orbit camera: `[cx, cy, zoom, pitch, yaw, lens, lift]`). `library/looks3d/paper-desk/look.js` is generated: never edit it.
+
+```bash
+node --import tsx scripts/sff3d.mjs look sff-1-is-the-stock-market-random-v4     # the look + the board's data
+node --import tsx scripts/sff3d.mjs part sff-1-is-the-stock-market-random-v4 all
+node --import tsx scripts/sff3d.mjs take sff-1-is-the-stock-market-random-v4 03-the-shape
+node --import tsx scripts/sff3d.mjs strip sff-1-is-the-stock-market-random-v4 the-shape@desk 4.6
+```
+
+Gotchas met: a scene-wide environment map lights paper too, whatever a material asks (reflections are given to the things' materials only); a VSM shadow map draws what takes shadows into itself (a print lying over the bars shaded the whole desk: PCF); the render page runs out of WebGL contexts after a few dozen part uploads (restart the API); a new channel must be in the part's `.json` before a take keys it.
+
+## The creator's 26 comments (2026-12-01)
+
+All carried out and answered on the board. The larger ones: the chartist's coin chart is a new run of flips with a real-looking breakout (`_VD` in the board's data); the stock tables are typeset (real 1987 listings' names, made-up prices), as clippings under the chart's page; the coin scene shows why one flip a day gives two bars (each day falls as a tile on TAILS −1% or HEADS +1%) and then a row of twenty small coins per day; sigma is explained on a slip (gaps, a square on each gap, one square of average size, its side); nothing holds still during the odds or at the start of scene 7.
+
+## The lesson (2026-12-01, the creator's "3 useful skills")
+
+- New scene 5, `the-rule-of-16` (take `the-rule-of-16@desk`, part `rule16`): one day's σ 0.92% beside the fact sheet's 15.8% a year; variances as squares, 252 of them filling a block sixteen on a side (√252 = 15.87 ≈ 16); THE RULE OF 16; three cards (bond fund 8% → 0.5%, global stocks 16% → 1%, tech · crypto 64% → 4%) each with a bar of its ordinary day; the clipping MARKET PLUNGES 1.2% marked ≈ 1.2σ; the coin the rule stands on.
+- Scene 4's odds gained the noise filter's middle line: beyond 2σ, about one day in twenty, roughly once a month.
+- Scene 8 (`the-blind-spot`, now "How to read a fact sheet") is a checklist on the sheet: ÷ 16 beside the looped volatility; after the coin and October 1987, WORST DROP −34.2% looped in crimson ("what it really did") and a slip of the fund's sigma month by month (calm, then storms).
+- My changes to the pasted lines: "the market plunged 1.2%" (not the index's name, for the voice); "barely more than a one-sigma move" (1.2σ); "their variances, the squared sigmas" (the word was new); the paste's last sentence ("So let's test…") is left to scene 6's own first line.

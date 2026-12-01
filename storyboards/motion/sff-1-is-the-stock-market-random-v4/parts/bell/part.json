@@ -18,8 +18,10 @@
   "wash": {"kind":"progress","default":0,"about":"the cobalt wash"},
   "band": {"kind":"progress","default":0,"about":"the band within one sigma"},
   "t1": {"kind":"progress","default":0,"about":"1σ · 2 IN 3 DAYS"},
-  "t3": {"kind":"progress","default":0,"about":"3σ · 1 IN 370 DAYS, both sides"}
+  "t3": {"kind":"progress","default":0,"about":"3σ · 1 IN 370 DAYS, both sides"},
+  "band2": {"kind":"progress","default":0,"about":"the marks at two sigma"},
+  "t2": {"kind":"progress","default":0,"about":"beyond 2σ · about once a month"}
  },
  "code": {"file":"parts/bell/bell.js"},
- "made": {"by":"hand","at":1796124227216}
+ "made": {"by":"hand","at":1796125138703}
 }

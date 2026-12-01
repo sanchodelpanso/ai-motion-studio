@@ -9,8 +9,12 @@
   "loop": {"kind":"progress","default":0,"about":"the marker loop round 15.8%"},
   "arrow": {"kind":"progress","default":0,"about":"the arrow from the note to the loop"},
   "note": {"kind":"progress","default":0,"about":"≈ 1.0% a day, written on"},
-  "bell": {"kind":"progress","default":0,"about":"(ASSUMES BELL), written on"}
+  "bell": {"kind":"progress","default":0,"about":"(ASSUMES BELL), written on"},
+  "div": {"kind":"progress","default":0,"about":"÷ 16 beside the looped volatility"},
+  "worst": {"kind":"progress","default":0,"about":"the crimson loop round WORST DROP −34.2%"},
+  "hist": {"kind":"progress","default":0,"about":"the crimson note: what it really did"},
+  "calm": {"kind":"progress","default":0,"about":"the slip of its sigma month by month: calm, then storms"}
  },
  "code": {"file":"parts/fund/fund.js"},
- "made": {"by":"hand","at":1796124302439}
+ "made": {"by":"hand","at":1796125138068}
 }

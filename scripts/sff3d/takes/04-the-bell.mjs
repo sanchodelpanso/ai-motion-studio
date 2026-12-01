@@ -47,11 +47,12 @@ export function build() {
   k('camera', 'view', 0, [800, 448, 1.015]); k('camera', 'view', 1.2, [800, 450, 1], 'eio'); k('camera', 'view', far - .6, [800, 450, 1]); k('camera', 'view', far + 1.2, [1170, 420, 1.42], 'eio'); k('camera', 'view', s092 - .8, [1170, 420, 1.42]); k('camera', 'view', s092 + .6, [800, 450, 1], 'eio');
   X.beat(far - .5, ['bell'], 'sigma: the gaps from the centre, squared, averaged, and the root: 0.92%');
   // 4d · the odds
-  const here = T('here\'s'), odds = T('odds'), one = T('one', 0, 'p0409'), beyond = T('beyond'), past = T('past');
+  const here = T('here\'s'), odds = T('odds'), one = T('one', 0, 'p0409'), b2 = T('beyond', 0, 'p0409'), beyond = T('beyond', 1, 'p0409'), past = T('past');
   go('bell', 'mu', here - .2, here + .5, 1, 0); go('bell', 'sig', here - .1, here + .6, 1, 0); go('bell', 'wide', here - .2, here + .5, 1, 0);
   go('bell', 'axis', once - .6, once, 0, 1); go('decade', 'in', once - .5, once + .1, 1, 0);
   go('bell', 'wash', once + .2, odds + .6, 0, 1, 'linear'); go('light', 'mix', once - .4, once + 1.2, 3, 4);
   go('bell', 'sax', once + .5, odds + .9, 0, 1, 'linear'); k('bell', 'band', 0, 0); k('bell', 'band', one - .2, 0); k('bell', 'band', one + .9, 1, 'linear'); go('bell', 't1', one + .3, one + .9, 0, 1);
+  go('bell', 'band2', b2 - .1, b2 + .7, 0, 1); go('bell', 't2', b2 + .3, b2 + 1.1, 0, 1, 'linear');
   go('bell', 't3', beyond + .3, beyond + 1.3, 0, 1, 'linear');
   X.beat(once - .4, ['bell'], 'sigma hands out exact odds: 2 days in 3 within one sigma, 1 day in 370 beyond three');
   // never still while the odds are handed out: a slow push in, then out to the whole curve

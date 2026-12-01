@@ -1,21 +1,22 @@
 // v4 SC 05 · the-edges (references 5a–5d): the test at the tails, the counts on a slip, Friday the 16th; then obsidian,
 // the sigma ruler travelled left in one move, Monday's spike at 24.6σ and the waits.
 import { take } from '../kit.mjs';
+import { END16 } from './04b-the-rule-of-16.mjs';
 export const BOARD = 'sff-1-is-the-stock-market-random-v4';
 
 export function build() {
   const X = take(BOARD, 'the-edges'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight down; on obsidian it travels left along the sigma ruler in one move, to Monday.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'desk', type: 'desk', about: 'The desk\'s paper, dissolving to obsidian on "Monday".', space: 'screen', at: { x: 800, y: 450 } });
-  X.node({ id: 'bell', type: 'bell', about: 'SC 04\'s washed bell and its tags, leaving.', at: { x: 800, y: 450 } });
+  X.node({ id: 'rule16', type: 'rule16', about: 'The Rule of 16\'s end (the rule, the clipping, the coin), leaving.', at: { x: 800, y: 450 } });
   X.node({ id: 'edges', type: 'edges', about: 'The bars and the bell stretched tall so the tails show; 3σ 4σ 5σ on both sides; the twenty days beyond three sigma as crimson balls; a slip over the middle with the counts (BELL 7 · DOW 20, BELL 0 · DOW 8, BELL 0 · DOW 3) and FRI 16 OCT 1987 looped; then, on obsidian, the lit sigma ruler running left past 20σ, Monday\'s crimson spike at 24.6σ, and the waits.', means: 'the bell fails at its edges, and Monday is off its ruler', at: { x: 800, y: 450 } });
-  X.node({ id: 'light', type: 'light', about: 'The sun\'s light over everything; out on obsidian.', space: 'screen', params: { seq: 'v,c' }, at: { x: 800, y: 450 } });
+  X.node({ id: 'light', type: 'light', about: 'The sun\'s light over everything; out on obsidian.', space: 'screen', params: { seq: 'a,c' }, at: { x: 800, y: 450 } });
 
   // SC 04's end: the washed bell gives way to the bars and the curve again
-  for (const [ch, v] of [['in', 1], ['curve', 1], ['axis', 1], ['sax', 1], ['wash', 1], ['band', 1], ['t1', 1], ['t3', 1]]) k('bell', ch, 0, v);
-  go('bell', 'in', .2, 1.1, 1, 0); k('edges', 'in', 0, 1); go('edges', 'bars', .2, 1.1, 0, 1); go('edges', 'curve', .2, 1.1, 0, 1);
+  for (const [ch, v] of END16) k('rule16', ch, 0, v);
+  go('rule16', 'at.x', .1, 1.1, 800, -1300, 'eio'); go('rule16', 'in', 1.1, 1.2, 1, 0); k('edges', 'in', 0, 1); go('edges', 'bars', .5, 1.5, 0, 1); go('edges', 'curve', .7, 1.6, 0, 1);
   k('light', 'k', 0, 1); go('light', 'mix', .1, 1.4, 0, 1);
-  k('camera', 'view', 0, [860, 462, 1.06]); k('camera', 'view', 1.4, [800, 450, 1], 'eio');
+  k('camera', 'view', 0, [800, 452, 1.02]); k('camera', 'view', 1.4, [800, 450, 1], 'eio');
   // 5a · look at the edges: the picture stretches tall, the tails rise into view
   const test = T('test'), edges = T('edges'), bold = T('boldest');
   k('edges', 'tall', 0, 1); k('edges', 'tall', test - .2, 1); k('edges', 'tall', edges + 1.3, 7, 'eio');

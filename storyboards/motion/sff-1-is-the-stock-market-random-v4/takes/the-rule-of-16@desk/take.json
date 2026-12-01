@@ -1,0 +1,28 @@
+{
+ "$name": "the-rule-of-16@desk",
+ "scene": "the-rule-of-16",
+ "length": 92.731,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk; a small push in on the squares and on the news.","at":{"x":0,"y":0,"z":0}},
+  {"params":{},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"bell","type":"bell","about":"SC 04's washed bell and its odds, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"rule16","type":"rule16","about":"ONE DAY σ 0.92% beside the fact sheet's VOLATILITY (ANNUALIZED) 15.8%; one day's square and 252 of them in a block sixteen on a side, √252 = 15.87 ≈ 16; THE RULE OF 16; three cards, bond fund 8% → 0.5%, global stocks 16% → 1%, tech · crypto 64% → 4%, each with a bar of that size; the clipping MARKET PLUNGES 1.2% marked ≈ 1.2σ; the coin.","means":"divide any annual volatility by sixteen and you have its ordinary day","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"seq":"v,c,a"},"id":"light","type":"light","about":"The sun's light over everything.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[2.404,19.564],"ids":["rule16"],"why":"a day's sigma is 0.92%; the fact sheet gives a year's number, 15.8%"},
+  {"at":[19.564,37.806],"ids":["rule16"],"why":"independent days: their squares add, so 252 days make a square about 16 days on a side"},
+  {"at":[37.806,47.224],"ids":["rule16"],"why":"the Rule of 16: annual volatility ÷ 16 ≈ a typical day"},
+  {"at":[47.224,69.751],"ids":["rule16"],"why":"8% → 0.5% a day; 16% → 1%; 64% → 4%"},
+  {"at":[69.751,83.186],"ids":["rule16"],"why":"a 1.2% day in a 16% market is barely over one sigma"},
+  {"at":[83.186,92.731],"ids":["rule16"],"why":"the rule only works if every day is independent, like a coin flip"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796125138785,
+  "notes": "SC 05, the Rule of 16, staged by hand (scripts/sff3d/takes/04b-the-rule-of-16.mjs)."
+ },
+ "dim": "3d"
+}

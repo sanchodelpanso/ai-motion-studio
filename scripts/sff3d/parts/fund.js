@@ -1,9 +1,11 @@
 // The fund's fact sheet on the desk (references 1c and 7a): the slip AN ORDINARY DAY beside it, the marker loop round
 // the volatility figure, and the notes in the hand. Drawn in frame pixels (the node sits at the frame's centre).
+// the fund's own sigma over a rolling sixty days (the Dow's decade stands in): calm stretches, then storms
+const _FS = (() => { const v = []; for (let i = 60; i <= N_DAYS; i += 6) { let s = 0; for (let j = i - 60; j < i; j++) s += RET[j] * RET[j]; v.push(Math.sqrt(s / 60)); } return { v, lo: Math.min(...v), hi: Math.max(...v) }; })();
 const _FUND_ROWS = [['Volatility (annualized)', '15.8%'], ['Average return', '9.4%'], ['Compound return', '8.2%'], ['Beta to the market', '0.92'], ['Sharpe ratio', '0.54'], ['Worst drop', '−34.2%'], ['Value at risk · 1 day', '−2.3%']];
 function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
-  const sl = clamp(ch.slip === undefined ? 1 : ch.slip), lp = clamp(ch.loop || 0), nt = clamp(ch.note || 0), bl = clamp(ch.bell || 0), ar = clamp(ch.arrow || 0);
+  const sl = clamp(ch.slip === undefined ? 1 : ch.slip), lp = clamp(ch.loop || 0), nt = clamp(ch.note || 0), bl = clamp(ch.bell || 0), ar = clamp(ch.arrow || 0), dv = clamp(ch.div || 0), wr = clamp(ch.worst || 0), hs = clamp(ch.hist || 0), cm = clamp(ch.calm || 0);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
   // the sheet
   const sx = 846, sw = 808, sy = 560, sh = 970, L = -sw / 2 + 66, R = sw / 2 - 66, T = -sh / 2;
@@ -37,11 +39,22 @@ function draw(c, p, ch, x) {
   const fy = sy - sh / 2 + 300;
   markerLoop(c, sx + sw / 2 - 66 - 54, fy - 2, 118, 52, lp, { col: DESK.cobalt, lw: 7.5, turns: 1.2 });
   handArrow(c, 1368, fy + 46, 1272, fy + 2, ar, { col: DESK.cobalt, lw: 5, bend: .3, head: 22 });
+  if (dv > 0) { c.save(); c.globalAlpha *= dv; c.font = 'italic ' + SERIF(76, 500); c.fillStyle = DESK.cobalt; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('÷ 16', 1392, fy + 34 + 8 * (1 - dv)); c.restore(); }
   hand(c, '≈ 1.0%', 1300, fy + 118, { size: 92, col: DESK.cobalt, k: clamp(nt * 2) });
   hand(c, 'a day', 1322, fy + 184, { size: 86, col: DESK.cobalt, k: clamp(nt * 2 - 1) });
-  hand(c, 'true only if days', 1236, fy + 262, { size: 52, col: '#8E1A2C', k: clamp(bl * 2.4) });
-  hand(c, 'follow a bell curve', 1236, fy + 316, { size: 52, col: '#8E1A2C', k: clamp(bl * 2.4 - .9) });
+  hand(c, 'true only if days', 1232, fy + 258, { size: 44, col: '#8E1A2C', k: clamp(bl * 2.4) });
+  hand(c, 'follow a bell curve', 1232, fy + 306, { size: 44, col: '#8E1A2C', k: clamp(bl * 2.4 - .9) });
   // the bell itself, sketched under the words
   if (bl > .55) { const k = clamp((bl - .55) / .45), pts = []; for (let i = 0; i <= 40; i++) { const z = -3 + i * .15; pts.push([1384 + z * 44, fy + 432 - 78 * Math.exp(-z * z / 2)]); } inkLine(c, pts, { col: '#8E1A2C', lw: 4, k }); }
+  // the second thing to read: the worst drop it has lived through, looped in crimson
+  if (wr > 0) { const wy = sy - sh / 2 + 300 + 5 * 74; markerLoop(c, sx + sw / 2 - 66 - 72, wy - 2, 132, 50, wr, { col: DESK.crimson, lw: 7.5, turns: 1.2, seed: 6 }); }
+  if (hs > 0) { const wy = sy - sh / 2 + 300 + 5 * 74; handArrow(c, 1322, wy + 14, 1256, wy + 2, clamp(hs * 2), { col: '#8E1A2C', lw: 5, bend: .2, head: 20 }); hand(c, 'what it', 1336, wy + 30, { size: 62, col: '#8E1A2C', k: clamp(hs * 2 - .4) }); hand(c, 'really did', 1336, wy + 86, { size: 62, col: '#8E1A2C', k: clamp(hs * 2 - 1) }); }
+  // the third: calm does not last (its own sigma, month by month, on a slip)
+  if (cm > 0) sheet(c, 300, 752 + 300 * (1 - (1 - Math.pow(1 - cm, 3))), 400, 230, { rot: -.035, col: '#F3E9D3', lift: 14, a: cm, r: 6 }, (g) => {
+    const X = (i) => -170 + i / (_FS.v.length - 1) * 340, Y = (v) => 78 - (v - _FS.lo) / (_FS.hi - _FS.lo) * 132;
+    let run = null; _FS.v.forEach((v, i) => { const hot = v > 1.08; if (hot && run === null) run = i; if ((!hot || i === _FS.v.length - 1) && run !== null) { if (i - run > 1) { g.fillStyle = 'rgba(180,35,58,.3)'; g.fillRect(X(run) - 5, -64, X(i) - X(run) + 10, 150); } run = null; } });
+    inkLine(g, _FS.v.map((v, i) => [X(i), Y(v)]), { col: '#211E1A', lw: 3.2 });
+    caps2(g, 'calm', -170, -88, { size: 22, w: 600, col: DESK.inkSoft }); caps2(g, 'storm', 170, -88, { size: 22, w: 600, col: '#8E1A2C', align: 'right' });
+  });
   c.restore();
 }

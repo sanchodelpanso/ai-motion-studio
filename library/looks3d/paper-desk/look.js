@@ -2469,6 +2469,14 @@ function setup(scene, renderer) {
   const geo = new THREE.PlaneGeometry(19200, 10800); geo.rotateX(-Math.PI / 2); geo.userData.shared = true;
   const desk = PD.deskMesh = new THREE.Mesh(geo, pdLit(pdPaper({ map: pt })));
   desk.receiveShadow = true; desk.name = 'desk'; desk.userData.flat = true; scene.add(desk);
+  // a world let go gives its graphics memory back at once (a shadow map, the room's reflections, the lenses' picture and
+  // every print are large: a render page that drew a few takes in a row could not make another context, 2026-12-01)
+  const letGo = renderer.dispose.bind(renderer);
+  renderer.dispose = function () {
+    try { if (PD.rt) PD.rt.dispose(); PD.rt = null; if (sun.shadow.map) sun.shadow.map.dispose(); PD.env.dispose(); pm.dispose(); gt.dispose(); pt.dispose(); geo.dispose(); } catch (e) {}
+    letGo();
+    try { renderer.forceContextLoss(); } catch (e) {}
+  };
 }
 const __pdV = new THREE.Vector3(), __pdD = new THREE.Vector3();
 function pdFit(camera) {

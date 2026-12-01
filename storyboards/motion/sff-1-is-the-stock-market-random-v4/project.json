@@ -3,11 +3,11 @@
  "version": 1,
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["crash","desk","fund","light","title","pair","ruler","verdict","decade","coinday","pushes","bell","edges","fat","herding","storms","drops","limits","split","teaser"]
+  "order": ["crash","desk","fund","light","title","pair","ruler","verdict","decade","coinday","pushes","bell","edges","fat","herding","storms","drops","limits","split","teaser","rule16"]
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["impossible-day@desk","the-coin@desk","the-shape@desk","the-bell@desk","the-edges@desk","why-it-broke@desk","the-blind-spot@desk"]
+  "order": ["impossible-day@desk","the-coin@desk","the-shape@desk","the-bell@desk","the-edges@desk","why-it-broke@desk","the-blind-spot@desk","the-rule-of-16@desk"]
  },
  "look": {"library":"paper-desk","version":"v1","dim":"3d"},
  "play": {
@@ -17,7 +17,8 @@
   "the-bell": "the-bell@desk",
   "the-edges": "the-edges@desk",
   "why-it-broke": "why-it-broke@desk",
-  "the-blind-spot": "the-blind-spot@desk"
+  "the-blind-spot": "the-blind-spot@desk",
+  "the-rule-of-16": "the-rule-of-16@desk"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }
