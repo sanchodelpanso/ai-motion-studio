@@ -59,18 +59,38 @@
     },
     {
       "id": "mechanism",
-      "name": "Mechanism",
-      "title": "The coin, the shape, the bell"
+      "name": "Coin",
+      "title": "Why the coin was so convincing"
+    },
+    {
+      "id": "shape",
+      "name": "Shape",
+      "title": "Ten years of prices become a shape"
+    },
+    {
+      "id": "bell",
+      "name": "Bell",
+      "title": "The bell curve and one hidden rule"
+    },
+    {
+      "id": "rule",
+      "name": "Rule of 16",
+      "title": "The Rule of 16"
     },
     {
       "id": "twist",
-      "name": "Twist",
-      "title": "The edges, and why it broke"
+      "name": "Edges",
+      "title": "Testing the edges"
+    },
+    {
+      "id": "broke",
+      "name": "Why",
+      "title": "Why it broke"
     },
     {
       "id": "close",
       "name": "Close",
-      "title": "The blind spot"
+      "title": "How to read a fact sheet"
     }
   ],
   "entities": [
@@ -110,12 +130,12 @@
     {
       "id": "coin",
       "name": "The coin",
-      "means": "the series' nickel coin, H on one face and T on the other: beside the brass rule (H / T), and large in the dark against October 1987"
+      "means": "the series' nickel coin, H on one face and T on the other: beside the rule (H / T), and large in the dark against October 1987"
     },
     {
       "id": "rule",
       "name": "The brass rule",
-      "means": "a brass rule of DAILY RETURN lying on the desk, −4% … +4%, a tick every tenth of a percent; real dated days drop onto it as pellets"
+      "means": "a wooden rule of DAILY RETURN (brass only in the unused @desk takes) lying on the desk, −4% … +4%, a tick every tenth of a percent; real dated days drop onto it as pellets"
     },
     {
       "id": "decade",
@@ -180,8 +200,8 @@
       "ART DIRECTION (2026-12-01, the creator's seven reference sheets: \"match image references as close as possible\"): a paper desk in window light. Warm cream stock (lit #F3E4C6), soft diagonal bands of sun and warm shade lying over everything, sheets and slips of paper with real shadows, heavy ink lines, plain grotesque capitals for labels, a heavy serif for headings and the title, notes written in a marker hand (cobalt #2450A6 for the model, crimson #B4233A for the blind spot), marker loops, watercolour washes, standing stone bars (#B9A888). Obsidian (#070B0E, hairline grid, lit crimson and white lines) only for the crash.",
       "ONE WORLD: everything lies on the one desk and each scene opens on the previous scene's end state; things travel or slide off, the camera pushes in or travels along the same line, a dissolve only into and out of obsidian. No hard cuts, no floating widgets.",
       "FRAME AT THE REFERENCE'S SCALE: the subject fills the frame as it does in its reference frame (measured in its pixels), lines and type as heavy as the reference's.",
-      "PHYSICAL THINGS ARE 3D PROPS (Blender, baked as sprites with their shadows): the coin, the balls and pellets, the sphere, the satin ribbon, the glass lens, the brass rule, the blocks of card. PHOTOS AND PRINT ARE GENERATED (Qwen): the 1987 trading floor behind the obsidian sheet, the newsprint. CHARTS, WORDS AND NUMBERS ARE CODE, on real data.",
-      "ONE LIGHT: from the upper left; every shadow falls down-right, in every scene.",
+      "PHYSICAL THINGS ARE 3D PROPS (Blender, baked as sprites with their shadows): the coin, the balls and pellets, the sphere, the satin ribbon, the glass lens, the rule (wood in the collage takes, which the video plays; brass only in the unused @desk takes), the blocks of card. PHOTOS AND PRINT ARE GENERATED (Qwen): the 1987 trading floor behind the obsidian sheet, the newsprint. CHARTS, WORDS AND NUMBERS ARE CODE, on real data.",
+      "ONE LIGHT: one soft diagonal band of sun from the upper right to the lower left; every shadow falls down-left, in every scene.",
       "GUARDRAILS: real data wherever the reference's picture was invented (the Dow, the counts, the dates); no on-screen words that repeat the narration (numbers, labels, names of things and serif headings stay); questions are answered at once.",
       "PRE-CRASH DATA, LOCKED: real 10-year Dow window ending Friday, 16 Oct 1987 (17 Oct 1977 close 820.34 → 16 Oct 1987 close 2,246.74): 2,528 daily returns, average +0.044%, sigma 0.92% (÷ N), range −4.61% to +4.90%. Within ±1%: 1,942 days. Within ±1σ: 1,846 (bell 1,726). Beyond ±3σ: 20 (bell 6.8). Beyond ±4σ: 8 (bell 0.16). Beyond ±5σ: 3 (17 Aug 1982 +4.90%, 11 Sep 1986 −4.61%, 16 Oct 1987 −4.60%). 19 Oct 1987 is 24.6 sigma. Computed from docs/statistics-for-finance/data/djia-daily-1977-10-14-to-1988-01-29.csv (MeasuringWorth)."
     ],
@@ -437,7 +457,7 @@
       "start": 79.29,
       "end": 152.188,
       "category": "mechanism",
-      "chapter": "mechanism",
+      "chapter": "shape",
       "camera": {
         "shot": "Straight down on a sunlit paper desk: window light in soft diagonal bands, slips of paper with real shadows (obsidian only for the crash).",
         "angle": "Top down; a sheet may lie turned",
@@ -566,7 +586,7 @@
       "start": 152.188,
       "end": 258.354,
       "category": "mechanism",
-      "chapter": "mechanism",
+      "chapter": "bell",
       "camera": {
         "shot": "Straight down on a sunlit paper desk: window light in soft diagonal bands, slips of paper with real shadows (obsidian only for the crash).",
         "angle": "Top down; a sheet may lie turned",
@@ -695,7 +715,7 @@
       "start": 258.354,
       "end": 375.068,
       "category": "mechanism",
-      "chapter": "mechanism",
+      "chapter": "rule",
       "camera": {
         "shot": "Straight down on a sunlit paper desk: window light in soft diagonal bands, slips of paper with real shadows (obsidian only for the crash).",
         "angle": "Top down; a sheet may lie turned",
@@ -971,7 +991,7 @@
       "start": 455.727,
       "end": 534.165,
       "category": "twist",
-      "chapter": "twist",
+      "chapter": "broke",
       "camera": {
         "shot": "Straight down on a sunlit paper desk: window light in soft diagonal bands, slips of paper with real shadows (obsidian only for the crash).",
         "angle": "Top down; a sheet may lie turned",
@@ -3733,5 +3753,130 @@
     "buses": {
       "music": -2.5
     }
+  },
+  "youtube": {
+    "at": 1796166325232,
+    "title": "Wall Street Still Uses Math That Says Crashes Can't Happen",
+    "titles": [
+      "Wall Street Still Uses Math That Says Crashes Can't Happen",
+      "Is the Stock Market Random?",
+      "Why the Stock Market Looks Random (Until It Doesn't)",
+      "The Day Wall Street's Math Said Was Impossible",
+      "Wall Street Still Uses the Math That Failed in 1987"
+    ],
+    "description": "On October 19, 1987, the stock market fell 22.6% in one day. The math Wall Street used to measure risk said a day like that shouldn't happen once in the lifetime of the universe. That math is still on almost every fund's fact sheet, inside one number: volatility.\n\nSo is the stock market random? This video tests it with the simplest model there is, a coin, against ten real years of the Dow Jones: 2,528 trading days. You'll see where the coin fits surprisingly well, where it breaks, and how to read the volatility number on a fund's fact sheet without being fooled by it.\n\nYou'll see:\n• why a chart made of coin flips can fool a professional chart reader (the Burton Malkiel story)\n• how ten years of daily returns pile up into a bell curve\n• what standard deviation, or sigma, tells you in plain percentages\n• the Rule of 16: turn any annual volatility into an ordinary day's swing, in your head\n• fat tails: the bell curve expects about seven days beyond three sigma in ten years, the Dow had twenty\n• the one assumption that breaks, independence, and why wild days come in clusters\n• what to check next to volatility: the worst drop a fund has actually lived through\n\nThis is the first episode of Statistics for Finance, a series for anyone who wants to understand the numbers behind investing. Next: why gaining 50% and then losing 50% doesn't bring you back to where you started.\n\nData: daily closes of the Dow Jones Industrial Average, October 17, 1977 to October 16, 1987, and October 19, 1987. The fund and its fact sheet are an invented example. This is education, not investment advice.",
+    "chapters": {
+      "hook": "Black Monday 1987: the impossible day",
+      "mechanism": "Coin flips vs. the real stock market",
+      "shape": "Ten years of the Dow as daily returns",
+      "bell": "The bell curve and standard deviation",
+      "rule": "The Rule of 16: read volatility in your head",
+      "twist": "Fat tails: where the bell curve fails",
+      "broke": "Why it broke: people are not coins",
+      "close": "How to read a fund fact sheet"
+    },
+    "hashtags": [
+      "#StockMarket",
+      "#Statistics",
+      "#Investing"
+    ],
+    "tags": [
+      {
+        "tag": "is the stock market random",
+        "volume": 32.26,
+        "competition": 26.424555320336758,
+        "score": 71.1
+      },
+      {
+        "tag": "stock market random walk",
+        "volume": 34.16,
+        "competition": 9.951785520481252,
+        "score": 83
+      },
+      {
+        "tag": "stock market coin flip",
+        "volume": 33.71,
+        "competition": 0,
+        "score": 88.9
+      },
+      {
+        "tag": "random walk theory explained",
+        "volume": 33.23,
+        "competition": 41.099315036357865,
+        "score": 58.2
+      },
+      {
+        "tag": "wall street math",
+        "volume": 34.26,
+        "competition": 16.349386744599848,
+        "score": 79
+      },
+      {
+        "tag": "black monday explained",
+        "volume": 44.08,
+        "competition": 59.96688410763704,
+        "score": 41.6
+      },
+      {
+        "tag": "how risky is the stock market",
+        "volume": 46.43,
+        "competition": 48.82828117787233,
+        "score": 63.1
+      },
+      {
+        "tag": "annualized volatility",
+        "volume": 33.6,
+        "competition": 28.112897624267205,
+        "score": 71.1
+      },
+      {
+        "tag": "rule of 16 volatility",
+        "volume": 26.32,
+        "competition": 0,
+        "score": 83.2
+      },
+      {
+        "tag": "what is standard deviation in investing",
+        "volume": 28.36,
+        "competition": 15.153938345452627,
+        "score": 75.2
+      },
+      {
+        "tag": "normal distribution stock returns",
+        "volume": 29.02,
+        "competition": 0,
+        "score": 85.3
+      },
+      {
+        "tag": "fat tails explained",
+        "volume": 28.61,
+        "competition": 21.69439268411086,
+        "score": 71.3
+      },
+      {
+        "tag": "tail risk explained",
+        "volume": 30.84,
+        "competition": 17.504171179866688,
+        "score": 75.7
+      },
+      {
+        "tag": "why financial models fail",
+        "volume": 27.93,
+        "competition": 0,
+        "score": 84.5
+      },
+      {
+        "tag": "how to read a fund fact sheet",
+        "volume": 36.42,
+        "competition": 29.125607270998252,
+        "score": 72.6
+      },
+      {
+        "tag": "statistics for finance",
+        "volume": 89.26,
+        "competition": 100,
+        "score": 8.9
+      }
+    ]
   }
 }
