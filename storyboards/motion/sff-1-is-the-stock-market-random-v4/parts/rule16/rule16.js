@@ -211,7 +211,7 @@ function draw(c, p, ch, x) {
   }
   // ---- what the rule stands on ----
   { const ul = clamp(ch.ul || 0), bb = clamp(ch.bellb || 0); if (ul > 0) marker(c, [[452, 134], [1150, 128]], { col: DESK.cobalt, lw: 8, k: ul, seed: 12 }); if (bb > 0) { const pts = []; for (let i = 0; i <= 70; i++) { const z = -3.2 + i * 6.4 / 70; pts.push([1250 + z * 84, 856 - 150 * Math.exp(-z * z / 2)]); } inkLine(c, pts, { col: DESK.cobalt, lw: 7, k: bb }); } }
-  if (cn > 0) { const ts = clamp(ch.toss || 0), u = clamp(ts / .86), b = clamp((ts - .86) / .14); coin3(c, 1250, 486, 150, { turn: (ch.flip || 0) + 1.5 * (u + u * u * (3 - 2 * u)) / 2, lift: (1 - e(cn)) * 260 + 4 * 330 * u * (1 - u) + 4 * 26 * b * (1 - b), a: clamp(cn * 2.5) }); }
+  if (cn > 0) { const ts = clamp(ch.toss || 0), u = clamp(ts / .86), b = clamp((ts - .86) / .14); coin3(c, 1250, 486, 150, { turn: (ch.flip || 0) + 1.5 * (u + u * u * (3 - 2 * u)) / 2, lift: (1 - e(cn)) * 260 + 4 * 330 * u * (1 - u) + 4 * 26 * b * (1 - b), a: clamp(cn * 2.5), cast: (1 - e(cn)) * 260 + 4 * 330 * u * (1 - u) < 3 || (u >= 1 && (1 - e(cn)) * 260 < 3) }); }
   c.restore();
 }
 

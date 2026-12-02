@@ -23,7 +23,7 @@ function draw(c, p, ch, x) {
   { const wk = clamp(ch.walk || 0); if (wk > 0) { const pl = (v, i) => [-60 + i * 8.6, 250 - (v - 54) * 21]; inkLine(c, _PR.coin.map(pl), { col: '#6F5F48', lw: 5, k: wk, a: 1 - clamp(ch.walkOut || 0) }); inkLine(c, _PR.dow.map(pl), { col: DESK.cobalt, lw: 5, k: wk, a: 1 - clamp(ch.walkOut || 0) }); } }
   if (cn > 0) { const drop = 1 - e(cn); // the toss: thrown up and falling back as gravity has it (a parabola in time), turning as it flies; a small bounce
     const ts = clamp(ch.toss || 0), u = clamp(ts / .84), b = clamp((ts - .84) / .16), up = 4 * 440 * u * (1 - u) + 4 * 34 * b * (1 - b), tu = (u + u * u * (3 - 2 * u)) / 2;
-    coin3(c, 372, 430, 165, { turn: (ch.flip || 0) + 2.5 * tu, lift: drop * 260 + up, tilt: Math.sin(b * Math.PI * 2) * .06 * (1 - b), a: clamp(cn * 2.5) }); }
+    coin3(c, 372, 430, 165, { turn: (ch.flip || 0) + 2.5 * tu, lift: drop * 260 + up, tilt: Math.sin(b * Math.PI * 2) * .06 * (1 - b), a: clamp(cn * 2.5), cast: drop * 260 + up < 3 || (u >= 1 && drop * 260 < 3) }); }   // (cast: its own shadows from its landing on, steady through the bounce: comment 60)
   if (lb > 0) { c.save(); c.globalAlpha *= lb; c.font = SANS(62, 300); c.fillStyle = DESK.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '5px'; } catch (er) {} c.fillText('H / T', 372, 700); c.restore(); }
   c.restore();
 }

@@ -337,7 +337,7 @@ function pdDiscShade() {
 const PD_COIN = '/scenes/models/sff-coin-2927caeb.glb';
 function pdCoinMake() {
   const g = new THREE.Group(), spin = new THREE.Group(); g.add(spin);
-  const holder = MODELS.load(PD_COIN, (m) => { m.traverse(o => { if (o.isMesh) { o.material = pdLit(new THREE.MeshStandardMaterial({ color: pdHex('#B4B0A8'), roughness: .5, metalness: .85, envMap: PD.env, envMapIntensity: .42 })); o.receiveShadow = true; } }); const b = new THREE.Box3().setFromObject(m); g.userData.box = b; });
+  const holder = MODELS.load(PD_COIN, (m) => { m.traverse(o => { if (o.isMesh) { o.material = pdLit(new THREE.MeshStandardMaterial({ color: pdHex('#B4B0A8'), roughness: .5, metalness: .85, envMap: PD.env, envMapIntensity: .42 })); o.receiveShadow = true; } }); const b = new THREE.Box3().setFromObject(m); g.userData.box = b; if (g.userData.last) pdAlpha(g, ...g.userData.last); });   // (the model arrives after the frame set it: it takes the frame's opacity and shadows, not the loader's, or its first frame showed hard shadows: comment 60)
   spin.add(holder); g.userData.spin = spin; g.userData.holder = holder; return g;
 }
 // coin3(c, x, y, r, {turn, lift, a, tilt}): the nickel coin: turn 0 heads up, .5 tails up, between them mid flip
@@ -353,7 +353,7 @@ function coin3(c, x, y, r = 60, o = {}) {
     sh.material.uniforms.soft.value = soft; sh.material.uniforms.op.value = al * (.2 + .32 * clamp(lift / 10)) / (1 + lift / 520); sh.visible = al > .01; S.seq.push(sh); }
   // it turns about its own middle (the model stands on y = 0, 7 thick)
   g.userData.spin.position.y = 3.5; g.userData.holder.position.y = -3.5; g.userData.spin.rotation.x = t * 2 * Math.PI; g.userData.spin.rotation.z = o.tilt || 0;
-  pdAlpha(g, clamp(o.a ?? 1) * at.a, o.cast ?? lift < 3);   // (lying, its relief throws its own small shadows; in the air its soft disc is enough)
+  g.userData.last = [clamp(o.a ?? 1) * at.a, o.cast ?? lift < 3]; pdAlpha(g, ...g.userData.last);   // (lying, its relief throws its own small shadows; in the air its soft disc is enough)
 }
 function pdAlpha(o, a, casts = true) { o.traverse(m => { if (!m.isMesh) return; for (const mt of [].concat(m.material)) { mt.transparent = a < 1; mt.opacity = a; } m.castShadow = casts && a > .4; }); o.visible = a > .004; }
 const pdOwn = (m) => pdLit(m.clone());
@@ -668,7 +668,15 @@ function kxTorn(sides, pw, ph) {
   mg.save(); mg.globalCompositeOperation = 'destination-out'; mg.lineCap = 'round';
   for (let j = 0; j < edge.length; j++) { const e = edge[j], x = e % pw, y = (e / pw) | 0, ang = hash(j, 61) * Math.PI * 2, len = 2 + 9 * hash(j, 62) * hash(j, 63); mg.globalAlpha = .55 + .45 * hash(j, 64); mg.lineWidth = .7 + .9 * hash(j, 65); mg.beginPath(); mg.moveTo(x, y); mg.quadraticCurveTo(x + Math.cos(ang + .6) * len * .5, y + Math.sin(ang + .6) * len * .5, x + Math.cos(ang) * len, y + Math.sin(ang) * len); mg.stroke(); }
   mg.restore();
-  const out = { full, body: m }; __kxTorn.set(key, out); if (__kxTorn.size > 24) __kxTorn.delete(__kxTorn.keys().next().value); return out;
+  // a dark sheet lies UNDER the light paper (the creator, 2026-12-02: "dark paper always below light, and the light paper
+  // has the rough torn edge"): `shape` its outline (the picture's own), `lip` the light paper's torn edge lying over it,
+  // feathered where it thins out and with its fibres reaching onto the black (the black has no torn edge of its own)
+  const shape = _cv(pw, ph), sg = shape.getContext('2d'); sg.drawImage(full, 0, 0); { const si = sg.getImageData(0, 0, pw, ph), sa = si.data; for (let i = 0; i < sa.length; i += 4) { sa[i] = sa[i + 1] = sa[i + 2] = 255; sa[i + 3] = sa[i + 3] > 60 ? 255 : 0; } sg.putImageData(si, 0, 0); const er = _cv(pw, ph), eg = er.getContext('2d'); eg.filter = 'blur(4px)'; eg.drawImage(shape, 0, 0); eg.filter = 'none'; const ei = eg.getImageData(0, 0, pw, ph), ea = ei.data; for (let i = 3; i < ea.length; i += 4) ea[i] = ea[i] > 246 ? 255 : 0; sg.clearRect(0, 0, pw, ph); sg.putImageData(ei, 0, 0); }   // (eroded: the black stops a little inside the light paper's outer edge)
+  const lip = _cv(pw, ph), lg = lip.getContext('2d'); lg.drawImage(full, 0, 0);
+  { const soft = _cv(pw, ph), og = soft.getContext('2d'); og.drawImage(wide, -P, -P); const oi = og.getImageData(0, 0, pw, ph), oa = oi.data; for (let i = 0; i < oa.length; i += 4) { const n = (n1[i] / 255 - .5) * 150 + (n2[i] / 255 - .5) * 40 + (n3[i] / 255 - .5) * 10, a0 = oa[i + 3]; oa[i] = oa[i + 1] = oa[i + 2] = 255; oa[i + 3] = a0 >= 250 ? 255 : Math.max(0, Math.min(255, (a0 + n - 188) * 10)); } og.putImageData(oi, 0, 0); lg.globalCompositeOperation = 'destination-out'; lg.drawImage(soft, 0, 0); lg.globalCompositeOperation = 'source-over'; }
+  lg.save(); lg.strokeStyle = '#F3EEE2'; lg.lineCap = 'round'; for (let j = 0; j < edge.length; j += 2) { const e = edge[j], x = e % pw, y = (e / pw) | 0, ang = hash(j, 71) * Math.PI * 2, len = 2 + 8 * hash(j, 72) * hash(j, 73); lg.globalAlpha = .35 + .5 * hash(j, 74); lg.lineWidth = .6 + .8 * hash(j, 75); lg.beginPath(); lg.moveTo(x, y); lg.quadraticCurveTo(x + Math.cos(ang + .5) * len * .5, y + Math.sin(ang + .5) * len * .5, x + Math.cos(ang) * len, y + Math.sin(ang) * len); lg.stroke(); } lg.restore();
+  const shade = _cv(pw, ph), shg = shade.getContext('2d'); shg.drawImage(lip, 0, 0); shg.globalCompositeOperation = 'source-in'; shg.fillStyle = '#000'; shg.fillRect(0, 0, pw, ph);
+  const out = { full, body: m, shape, lip, shade }; __kxTorn.set(key, out); if (__kxTorn.size > 24) __kxTorn.delete(__kxTorn.keys().next().value); return out;
 }
 /** A flat thing of any outline: paint(g, q) fills a canvas (local units, its middle at 0, 0); its shadow is its own outline's. */
 function kxCut(c, x, y, w, h, o, paint) {
@@ -699,8 +707,13 @@ function kxSheet(c, x, y, w, h, o, draw) {
     kxCut(c, x, y, w, h, { ...o, lift: o.lift ?? 12 }, (g, q, cv) => {
       const T = kxTorn(kx.torn, Math.min(1400, Math.round(cv.width * .75)), Math.min(1400, Math.round(cv.height * .75)));
       if (!T) { body(g); return; }
-      g.drawImage(T.full, -w / 2, -h / 2, w, h);
-      const tmp = _cv(cv.width, cv.height), t = tmp.getContext('2d'); t.setTransform(cv.width / w, 0, 0, cv.height / h, cv.width / 2, cv.height / 2); body(t); t.globalCompositeOperation = 'destination-in'; t.drawImage(T.body, -w / 2, -h / 2, w, h); g.drawImage(tmp, -w / 2, -h / 2, w, h);
+      const tmp = _cv(cv.width, cv.height), t = tmp.getContext('2d'); t.setTransform(cv.width / w, 0, 0, cv.height / h, cv.width / 2, cv.height / 2); body(t); t.globalCompositeOperation = 'destination-in';
+      if (dark) {
+        // the black lies under the light paper: it fills the sheet's whole outline, and the light paper's torn edge lies over it with its shade
+        t.drawImage(T.shape, -w / 2, -h / 2, w, h); g.drawImage(tmp, -w / 2, -h / 2, w, h);
+        g.save(); g.globalCompositeOperation = 'source-atop'; g.filter = 'blur(' + Math.max(1, 4 * q).toFixed(1) + 'px)'; g.globalAlpha = .8; g.drawImage(T.shade, -w / 2 - 4, -h / 2 + 5, w, h); g.restore();
+        g.drawImage(T.lip, -w / 2, -h / 2, w, h);
+      } else { g.drawImage(T.full, -w / 2, -h / 2, w, h); t.drawImage(T.body, -w / 2, -h / 2, w, h); g.drawImage(tmp, -w / 2, -h / 2, w, h); }
     });
   } else {
     kxCut(c, x, y, w, h, { ...o, lift: o.lift ?? 10 }, (g) => { const r = o.r ?? 2; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, r); g.clip(); body(g); g.strokeStyle = dark ? 'rgba(255,255,255,.1)' : 'rgba(120,108,86,.35)'; g.lineWidth = 1.5; g.strokeRect(-w / 2 + .5, -h / 2 + .5, w - 1, h - 1); });

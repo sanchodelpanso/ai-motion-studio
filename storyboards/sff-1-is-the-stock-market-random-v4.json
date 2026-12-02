@@ -3712,8 +3712,8 @@
         ],
         "at": 1796170296736,
         "done": {
-          "at": 1796170617576,
-          "reply": "Every black sheet is now torn, not cut: its edge rips with a jagged line and white fibres, and the white band narrows and widens along it, as in your picture (all torn sheets share this, and the dark band across the top of scene 6 got the same rip)."
+          "at": 1796171065396,
+          "reply": "Redone the right way round: the black sheet always lies under the light paper and has no torn edge of its own; the light paper on top carries the rough torn edge, with its fibres and a faint shade on the black beside it. The same in every scene, and in the dark band across the top of scene 6."
         }
       },
       {
@@ -3727,9 +3727,33 @@
           "at": 1796170617576,
           "reply": "The coin switched its own shadows on and off each time its bounce passed 3 px off the page. It now keeps them from its first landing on, so the shading holds through the bounce."
         }
+      },
+      {
+        "id": "mx5dq3vaweqa",
+        "n": 60,
+        "start": 62.833,
+        "end": 63,
+        "text": "still change of shadows in 1 frame fix it\n[Area: x 0–100%, y 0–100% of the frame; frames 1508–1511 at 24 fps; covers ruler \"ruler\"; take the-coin@collage]",
+        "at": 1796170811158,
+        "done": {
+          "at": 1796171065396,
+          "reply": "The coin model arrives a moment after the frame has set it up, and the loader switched its shadows on and made it fully opaque: so the first frame a coin showed had hard shadows, and the next frame not. The model now takes the frame's own opacity and shadows when it arrives, and tossed coins keep their shadows whenever they touch the page (in every scene with a coin)."
+        }
+      },
+      {
+        "id": "mx5drgrpfjch",
+        "n": 61,
+        "start": 92.292,
+        "end": 92.333,
+        "text": "what this line means?\n[Area: x 21–79%, y 9–20% of the frame; frame 2215 at 24 fps; covers decade \"decade\"; take the-shape@collage]",
+        "at": 1796170874533,
+        "done": {
+          "at": 1796171112633,
+          "reply": "It was meant as the long stretch of time between the two lenses, but with nothing written on it, and the lenses are not ten years apart, it said nothing: it is gone. The two lenses and the narration carry the point."
+        }
       }
     ],
-    "lastNote": 59
+    "lastNote": 61
   },
   "assetFolders": [
     "3D kit",

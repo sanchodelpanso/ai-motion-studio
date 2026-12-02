@@ -25,7 +25,7 @@ export function build(style = '') {
   go('decade', 'la', fix - .2, fix + .7, 0, 1, 'linear'); go('decade', 'lb', prob - .2, prob + .7, 0, 1, 'linear');
   k('decade', 'na', 0, 0); k('decade', 'na', sat - .3, 0); k('decade', 'na', sat + .1, 1, 'linear'); k('decade', 'na', e800 - .1, 1); k('decade', 'na', e800 + .3, 2, 'linear'); k('decade', 'na', p25 - .1, 2); k('decade', 'na', p25 + .3, 3, 'linear');
   k('decade', 'nb', 0, 0); k('decade', 'nb', ten - .1, 0); k('decade', 'nb', ten + .3, 1, 'linear'); k('decade', 'nb', two - .1, 1); k('decade', 'nb', two + .3, 2, 'linear'); k('decade', 'nb', p1 - .1, 2); k('decade', 'nb', p1 + .3, 3, 'linear');
-  go('decade', 'span', T('long') - .2, T('time', 0, 'p0302') + .1, 0, 1, 'linear'); go('decade', 'span', T('back', 0, 'p0303') - .3, T('back', 0, 'p0303') + .3, 1, 0); go('decade', 'ar1', T('jump') - .2, T('big') + .2, 0, 1, 'linear'); go('decade', 'ar2', T('points', 0, 'p0303') - .2, T('barely') + .2, 0, 1, 'linear'); go('decade', 'ar1', T('strip') - .3, T('strip') + .3, 1, 0); go('decade', 'ar2', T('strip') - .3, T('strip') + .3, 1, 0);
+  go('decade', 'ar1', T('jump') - .2, T('big') + .2, 0, 1, 'linear'); go('decade', 'ar2', T('points', 0, 'p0303') - .2, T('barely') + .2, 0, 1, 'linear'); go('decade', 'ar1', T('strip') - .3, T('strip') + .3, 1, 0); go('decade', 'ar2', T('strip') - .3, T('strip') + .3, 1, 0);
   X.beat(fix - .3, ['decade'], 'the same 20 points is 2.5% at 800 and 1% at 2,000');
   // every day becomes a percent return: the line breaks into ticks
   const stack0 = T('stack'), strip = T('strip'), turn = T('turn'), ret = E('return', 0, 'p0304'), daily = T('daily', 0, 'p0305');
