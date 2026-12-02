@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldhouse Homes</title>
+<link rel="icon" href="data:,">
+<style>
+  lesson-player { display: block; }
+  html, body { height: 100%; } body { margin: 0; background: #F4F1E8; overflow: hidden; }
+  lesson-player { width: 100vw; height: 100dvh; }
+  /* (what shows before the player's script has arrived: the brand, the player's own loading screen takes over) */
+  .boot { margin: 0; height: 100%; display: grid; place-items: center; font: 700 22px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #2F2B27; }
+</style>
+<script type="module" src="./player.js"></script>
+</head>
+<body>
+<lesson-player src="./lesson/lesson.json" url-state><p class="boot">Fieldhouse Homes</p></lesson-player>
+<script>
+  // What the lesson reports (a step started, an attempt, a pass, a click on a hotspot): send it to your analytics here.
+  document.addEventListener('lesson-event', e => { /* e.detail: { type, lesson, step, at, … } */ });
+</script>
+</body>
+</html>

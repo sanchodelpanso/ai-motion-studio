@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in at the Airport</title>
+<link rel="icon" href="data:,">
+<style>
+  lesson-player { display: block; }
+  html, body { height: 100%; } body { margin: 0; display: grid; place-items: center; background: #0E1116; overflow: hidden; }
+  lesson-player { width: min(100vw, calc(100dvh * 1440 / 810)); }
+</style>
+<script type="module" src="./player.js"></script>
+</head>
+<body>
+<lesson-player src="./lesson/lesson.json"></lesson-player>
+<script>
+  // What the lesson reports (a step started, an attempt, a pass, a click on a hotspot): send it to your analytics here.
+  document.addEventListener('lesson-event', e => { /* e.detail: { type, lesson, step, at, … } */ });
+</script>
+</body>
+</html>

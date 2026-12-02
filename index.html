@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive lessons</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: Inter; src: url('./check-in-at-the-airport/assets/fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+  :root { color-scheme: dark; --bg: #0E1116; --card: #161B22; --line: #262D36; --ink: #E8ECF1; --muted: #9AA4B1; --accent: #7FB2FF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 64px 32px 80px; }
+  h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 40px); font-weight: 650; letter-spacing: -.02em; }
+  .lead { margin: 0 0 40px; color: var(--muted); max-width: 60ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  .card { display: flex; flex-direction: column; gap: 6px; padding: 12px 12px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color 150ms, transform 150ms; }
+  .card:hover { border-color: #3A4452; transform: translateY(-2px); }
+  .pic { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #0B0E12; margin-bottom: 10px; }
+  .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kicker { padding: 0 6px; color: var(--accent); font-size: 13px; font-weight: 550; letter-spacing: .02em; }
+  .title { padding: 0 6px; font-size: 20px; font-weight: 620; letter-spacing: -.01em; }
+  .blurb { padding: 0 6px; color: var(--muted); font-size: 15px; }
+  .meta { padding: 4px 6px 0; color: #6F7986; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Interactive lessons</h1>
+  <p class="lead">Each one is a lesson you learn by doing: pick it, then follow the steps. Your place is kept in this browser.</p>
+  <div class="grid">
+    <a class="card" href="./check-in-at-the-airport/">
+      <span class="pic"><img src="./check-in-at-the-airport/poster.jpg" alt="" loading="lazy" width="1440" height="810"></span>
+      <span class="kicker">Interactive lesson · English for Travel</span>
+      <span class="title">Check-in at the Airport</span>
+      <span class="blurb">English for travel: check in for a flight, ask for a window seat, follow the gate announcements and ask the way to your gate.</span>
+      <span class="meta">10 steps · opens in your browser</span>
+    </a>
+    <a class="card" href="./demystifying-aperture/">
+      <span class="pic"><img src="./demystifying-aperture/poster.jpg" alt="" loading="lazy" width="1440" height="810"></span>
+      <span class="kicker">Interactive lesson · photography</span>
+      <span class="title">Demystifying Aperture</span>
+      <span class="blurb">Photography: turn a lens from f/1.4 to f/16 and see what the opening does to light, background blur and depth of field.</span>
+      <span class="meta">10 steps · opens in your browser</span>
+    </a>
+    <a class="card" href="./varden-freight/">
+      <span class="pic"><img src="./varden-freight/poster.jpg" alt="" loading="lazy" width="960" height="600"></span>
+      <span class="kicker">Interactive map</span>
+      <span class="title">Varden Freight</span>
+      <span class="blurb">A freight company's East Coast network as an interactive atlas: its hubs, fleet, offices and customers, on a map you can explore.</span>
+      <span class="meta">29 steps · opens in your browser</span>
+    </a>
+    <a class="card" href="./fieldhouse-homes/">
+      <span class="pic"><img src="./fieldhouse-homes/poster.jpg" alt="" loading="lazy" width="1440" height="810"></span>
+      <span class="kicker">Interactive showcase · modular homes</span>
+      <span class="title">Fieldhouse Homes</span>
+      <span class="blurb">Modular homes as an interactive blueprint: pick a home, take it apart, test the truck's way to your plot, set it by crane and load a neighbour's setup.</span>
+      <span class="meta">19 steps · opens in your browser</span>
+    </a>
+  </div>
+</main>
+</body>
+</html>
