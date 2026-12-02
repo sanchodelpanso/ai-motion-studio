@@ -1,25 +1,24 @@
-// Two funds, one average (keyframe 5 #4): both average 10% a year; one swings ±10%, the other ±20%. Thirty years from $100:
-// $1,541 against $1,054, 46% more for the calm one.
-const _TF = { x0: 250, y0: 768, dx: 34.4, u: .368 };
-const _TF_S = [1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1];
-const _tfP = (s) => { const o = [100]; _TF_S.forEach(h => o.push(o[o.length - 1] * (1.1 + (h ? s : -s)))); return o; };
-const _TF_A = _tfP(.1), _TF_B = _tfP(.2), _tfY = (v) => _TF.y0 - v * _TF.u;
+// Thirty years at the same 10% average (the creator's review 2026-12-02: the drag in dollars, not another square or chart):
+// $100 in each of the three investments, a warm stone stack of money that grows year by year at the rule's growth: the bond
+// fund (±8%) to $1,599, global stocks (±16%) to $1,228; tech or crypto (±64%) shrinks to $3.61. A dashed line: no swing, $1,745.
+const _TF = { base: 760, u: .3, xs: [400, 800, 1200], w: 190, g: [.0968, .0872, -.1048], names: [['BOND FUND', '±8%'], ['GLOBAL STOCKS', '±16%'], ['TECH · CRYPTO', '±64%']] };
 function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return; const K = _TF;
-  const hd = clamp(ch.head === undefined ? 1 : ch.head), cm = clamp(ch.calm || 0), wl = clamp(ch.wild || 0), la = clamp(ch.la || 0), lb = clamp(ch.lb || 0), ea = clamp(ch.ea || 0), eb = clamp(ch.eb || 0), gp = clamp(ch.gap || 0), av = clamp(ch.avg || 0);
+  const bs = clamp(ch.base || 0), nm = ch.names || 0, yr = Math.max(0, Math.min(30, ch.year || 0)), sl = clamp(ch.slip || 0), rf = clamp(ch.ref || 0), vl = ch.vals || 0, lp = clamp(ch.loop || 0);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  e2Head(c, '30 YEARS · AVERAGE 10%', hd, { y: 96, size: 74 });
-  c.save(); c.strokeStyle = 'rgba(96,88,70,.3)'; c.lineWidth = 1.4; c.beginPath(); for (let y = 0; y <= 30; y += 5) { c.moveTo(K.x0 + y * K.dx, 160); c.lineTo(K.x0 + y * K.dx, K.y0); } for (let v = 0; v <= 1500; v += 500) { c.moveTo(K.x0, _tfY(v)); c.lineTo(K.x0 + 30 * K.dx, _tfY(v)); } c.stroke(); c.strokeStyle = 'rgba(30,26,20,.85)'; c.lineWidth = 3; c.beginPath(); c.moveTo(K.x0, 160); c.lineTo(K.x0, K.y0); c.lineTo(K.x0 + 30 * K.dx, K.y0); c.stroke(); c.restore();
-  for (let v = 500; v <= 1500; v += 500) e2T(c, '$' + thou(v), K.x0 - 18, _tfY(v), { size: 36, w: 500, align: 'right' }); e2T(c, '$100', K.x0 - 18, _tfY(100), { size: 38, w: 700, align: 'right' }); for (let y = 0; y <= 30; y += 10) e2T(c, y === 30 ? '30 years' : String(y), K.x0 + y * K.dx, K.y0 + 40, { size: 35, w: 500 });
-  if (av > 0) { const tot = e2W(c, '30 YEARS · AVERAGE 10%', 74, 700, 'serif', 1), part = e2W(c, 'AVERAGE 10%', 74, 700, 'serif', 1), x1 = 800 + tot / 2; e2Under(c, x1 - part, x1, 140, av, { col: E2.cobalt, lw: 6 }); }
-  inkLine(c, _TF_B.map((v, i) => [K.x0 + i * K.dx, _tfY(v)]), { col: '#BBA486', lw: 8, k: wl });
-  inkLine(c, _TF_A.map((v, i) => [K.x0 + i * K.dx, _tfY(v)]), { col: E2.cobalt, lw: 8, k: cm });
-  const d = pdAbove(c, .4), X = K.x0 + 30 * K.dx;
-  if (cm >= 1) ball3(d, X, _tfY(_TF_A[30]), 14, 'cobalt', {}); if (wl >= 1) ball3(d, X, _tfY(_TF_B[30]), 14, 'stone', {});
-  if (la > 0) { e2T(d, 'swings ±10%', 920, _tfY(930), { size: 46, w: 700, col: E2.cobalt, a: la, align: 'right' }); handArrow(d, 932, _tfY(920), 1030, _tfY(_TF_A[23]) - 14, clamp(la * 2 - .8), { col: E2.cobalt, lw: 4.5, bend: -.12, head: 18 }); }
-  if (lb > 0) { e2T(d, 'swings ±20%', 1040, _tfY(130), { size: 46, w: 700, col: '#7C6E56', a: lb, align: 'center' }); handArrow(d, 1070, _tfY(200), 1076, _tfY(_TF_B[24]) + 18, clamp(lb * 2 - .8), { col: '#7C6E56', lw: 4.5, bend: .12, head: 18 }); }
-  if (ea > 0) e2T(d, '$1,541', X + 32, _tfY(_TF_A[30]), { size: 58, w: 700, col: E2.cobalt, align: 'left', a: ea }); if (eb > 0) e2T(d, '$1,054', X + 32, _tfY(_TF_B[30]), { size: 58, w: 700, col: '#7C6E56', align: 'left', a: eb });
-  if (gp > 0) e2T(d, '+46%', X + 120, (_tfY(_TF_A[30]) + _tfY(_TF_B[30])) / 2, { size: 72, w: 700, col: E2.cobalt, a: gp, rise: 10 });
+  // the stacks of money, $1 is 0.3 px
+  const list = []; K.xs.forEach((cx, i) => { const k = clamp(nm - i); if (k <= 0) return; const v = 100 * Math.pow(1 + K.g[i], yr), h = Math.max(.8, v * K.u * e2Out(k)); list.push({ x: cx - K.w / 2, w: K.w, y0: K.base - 4 - h, y1: K.base - 4, col: E2.stone[i % 3] }); });
+  if (list.length) e2Strips(c, list, { thick: 10 });
+  const d = pdAbove(c, .4);
+  if (bs > 0) inkLine(d, [[160, K.base + 2], [1440, K.base + 2]], { col: E2.ink, lw: 5, k: bs });
+  K.xs.forEach((cx, i) => { const k = clamp(nm - i); if (k <= 0) return; e2T(d, K.names[i][0], cx, K.base + 44, { size: 36, w: 600, a: clamp(k * 2), track: .5 }); e2T(d, K.names[i][1], cx, K.base + 92, { size: 40, w: 700, col: E2.soft, a: clamp(k * 2 - .5) }); });
+  // all three on the same average; the years counted
+  if (sl > 0) { const k = e2Out(sl); e2Slip(d, 1240, 566 - 80 * (1 - k), 540, 96, { a: clamp(sl * 3), lift: 10, rot: -.006 }, (g) => e2Run(g, [['AVERAGE 10%', { w: 700, col: E2.cobalt }], ['   ·   ', { w: 400 }], ['YEAR ', { w: 500 }], [String(Math.floor(yr + 1e-6)), { w: 700 }]], 0, 3, { size: 44 })); }
+  // no swing at all
+  if (rf > 0) { const y = K.base - 4 - 1744.94 * K.u; e2Dash(d, [[220, y], [1380, y]], { k: rf, lw: 3, dash: [12, 10], a: .7, col: E2.soft }); e2T(d, 'no swing  $1,745', 1380, y + 30, { size: 34, w: 600, col: E2.soft, align: 'right', a: clamp(rf * 2 - 1) }); }
+  // what each one is worth
+  K.xs.forEach((cx, i) => { const k = clamp(vl - i); if (k <= 0) return; const v = 100 * Math.pow(1 + K.g[i], yr), top = K.base - 4 - v * K.u, txt = '$' + (v >= 100 ? thou(Math.round(v)) : v.toFixed(2)); e2T(d, txt, cx + K.w / 2 + 16, i === 2 || v * K.u < 90 ? top - 30 : top + 30, { size: i === 2 ? 60 : 54, w: 700, col: i === 2 ? E2.crimson : E2.ink, align: 'left', a: clamp(k * 2) }); });
+  if (lp > 0) markerLoop(d, K.xs[2], K.base - 14, 140, 32, lp, { col: E2.crimson, lw: 6, seed: 5 });
   c.restore();
 }
 

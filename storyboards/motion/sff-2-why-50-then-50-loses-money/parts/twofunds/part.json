@@ -1,20 +1,18 @@
 {
  "$name": "twofunds",
- "about": "Two funds that both average 10% a year, in frame pixels: ±10% ends at $1,541 after thirty years, ±20% at $1,054.",
+ "about": "Thirty years at the same 10% average, in frame pixels: $100 in each of the bond fund (±8%), global stocks (±16%) and tech or crypto (±64%) as stacks of money growing year by year at the rule's growth: $1,599, $1,228, $3.61; a dashed line for no swing, $1,745.",
  "size": [1600,900],
  "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
  "channels": {
   "in": {"kind":"progress","default":1,"about":"the whole part"},
-  "head": {"kind":"progress","default":1,"about":"30 YEARS · AVERAGE 10%"},
-  "avg": {"kind":"progress","default":0,"about":"unused"},
-  "calm": {"kind":"progress","default":0,"about":"the calm fund's line"},
-  "wild": {"kind":"progress","default":0,"about":"the other's"},
-  "la": {"kind":"progress","default":0,"about":"swings ±10%"},
-  "lb": {"kind":"progress","default":0,"about":"swings ±20%"},
-  "ea": {"kind":"progress","default":0,"about":"$1,541"},
-  "eb": {"kind":"progress","default":0,"about":"$1,054"},
-  "gap": {"kind":"progress","default":0,"about":"+46%"}
+  "base": {"kind":"progress","default":0,"about":"the line"},
+  "names": {"kind":"number","default":0,"about":"the three stacks and their names (3)"},
+  "year": {"kind":"number","default":0,"about":"years so far (30)"},
+  "slip": {"kind":"progress","default":0,"about":"the slip: average 10%, the year"},
+  "ref": {"kind":"progress","default":0,"about":"the dashed line: no swing, $1,745"},
+  "vals": {"kind":"number","default":0,"about":"what each one is worth (3)"},
+  "loop": {"kind":"progress","default":0,"about":"a loop round the third stack"}
  },
  "code": {"file":"parts/twofunds/twofunds.js"},
- "made": {"by":"hand","at":1796174817444}
+ "made": {"by":"hand","at":1796211801999}
 }

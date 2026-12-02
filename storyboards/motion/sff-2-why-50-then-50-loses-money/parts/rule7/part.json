@@ -21,8 +21,9 @@
   "blocks": {"kind":"number","default":0,"about":"the blocks (3)"},
   "ledger": {"kind":"number","default":0,"about":"the ledger's lines (2.2)"},
   "table": {"kind":"number","default":0,"about":"the table's rows (2.2)"},
-  "loop": {"kind":"progress","default":0,"about":"a loop round 3.08"}
+  "loop": {"kind":"progress","default":0,"about":"a loop round 3.08"},
+  "night": {"kind":"progress","default":0,"about":"the torn black sheet comes down from the top under the rule"}
  },
  "code": {"file":"parts/rule7/rule7.js"},
- "made": {"by":"hand","at":1796174814741}
+ "made": {"by":"hand","at":1796211663583}
 }

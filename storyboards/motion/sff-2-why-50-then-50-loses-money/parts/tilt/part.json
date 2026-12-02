@@ -14,8 +14,14 @@
   "clipH": {"kind":"progress","default":0,"about":"the clipping of 2003"},
   "upH": {"kind":"progress","default":0,"about":"the heads card is picked up"},
   "upT": {"kind":"progress","default":0,"about":"the tails card is picked up"},
-  "face": {"kind":"number","default":0,"about":"unused"}
+  "face": {"kind":"number","default":0,"about":"unused"},
+  "multH": {"kind":"progress","default":0,"about":"the heads card turns over to × 1.5"},
+  "multT": {"kind":"progress","default":0,"about":"the tails card turns over to × 0.6"},
+  "pair": {"kind":"progress","default":0,"about":"the slip × 1.5 × 0.6 = × 0.9"},
+  "swap": {"kind":"progress","default":0,"about":"its two factors change places"},
+  "tenth": {"kind":"progress","default":0,"about":"a dollar loses its tenth"},
+  "clipOut": {"kind":"progress","default":0,"about":"the clippings go"}
  },
  "code": {"file":"parts/tilt/tilt.js"},
- "made": {"by":"hand","at":1796174816519}
+ "made": {"by":"hand","at":1796211660318}
 }

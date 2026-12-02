@@ -1,28 +1,27 @@
 {
  "$name": "the-tilted-coin@collage",
  "scene": "the-tilted-coin",
- "length": 76.596,
+ "length": 55.727,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"orbit":[310,0,62,0,90,1556.7,24]},"id":"camera","type":"camera","about":"Straight down on the desk; a mild tilt only while the coin is in the air.","at":{"x":0,"y":0,"z":0}},
   {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"swing","type":"swing2","about":"SC 03's three dollars, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"style":"collage"},"id":"tilt","type":"tilt","about":"The nickel coin between HEADS +50% and TAILS −40%, the slip of their average, and two newspaper clippings of the Nasdaq.","means":"a bet that averages +5% a flip; two real years were one","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"style":"collage"},"id":"hole","type":"hole4","about":"The same paper: the steady 1.05 square in cobalt on glass, the coin's 1.5 by 0.6, the hole 0.45 by 0.45 filled by two copies of what the gains add.","means":"the hole is twice what the two gains add","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"tilt","type":"tilt","about":"The nickel coin between HEADS +50% and TAILS −40%, the slip of their average, two newspaper clippings of the Nasdaq; the cards turn to × 1.5 and × 0.6, their product × 0.9, a dollar losing its tenth.","means":"a bet that averages +5% a flip; two real years were one; one pair costs a tenth","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"flips","type":"flips","about":"One player's ten flips, paired off; then a hundred.","means":"the typical player collects pairs of × 0.9","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
   {"at":[0,11.511],"ids":["tilt"],"why":"heads +50%, tails −40%: +5% a flip on average"},
-  {"at":[11.511,22.435],"ids":["tilt"],"why":"the Nasdaq: 2000 was a tails, 2003 a heads"},
-  {"at":[22.435,47.665],"ids":["hole"],"why":"a steady 5% twice is 1.05 square; the coin's hole 0.45 square is twice what the gains add"},
-  {"at":[47.665,61.973],"ids":["flips"],"why":"five heads and five tails are five pairs of × 0.9: fifty-nine cents"},
-  {"at":[61.973,76.596],"ids":["flips"],"why":"a hundred flips are fifty pairs: $100 becomes $0.52 while the average climbs off the sheet"}
+  {"at":[11.511,22.576],"ids":["tilt"],"why":"the Nasdaq: 2000 was a tails, 2003 a heads"},
+  {"at":[22.576,26.796],"ids":["tilt"],"why":"one heads and one tails, either order: × 1.5 × 0.6 = × 0.9, a tenth of the money gone"},
+  {"at":[26.796,41.104],"ids":["flips"],"why":"five heads and five tails are five pairs of × 0.9: fifty-nine cents"},
+  {"at":[41.104,55.727],"ids":["flips"],"why":"a hundred flips are fifty pairs: $100 becomes $0.52 while the average climbs off the sheet"}
  ],
  "made": {
   "by": "hand",
-  "at": 1796174817880,
+  "at": 1796211666358,
   "notes": "Ep 2 SC 04 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/04-the-tilted-coin.mjs)."
  },
  "dim": "3d"

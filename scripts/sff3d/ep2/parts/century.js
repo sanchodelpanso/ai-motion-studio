@@ -1,7 +1,8 @@
 // Ninety-eight real years (keyframe 4 #49): the S&P 500's yearly returns with dividends as 98 strips along one line, up years
 // in warm stone, the 26 down years hanging in crimson; the average across them, a pane of glass one standard deviation
 // either side, and the rule's sum. Then the same years multiplied: one path on a scale of equal multiples, its growth beside
-// the rule's; the average's own line above it, the wedge between them, and what two points a year cost.
+// the rule's. Then, on a torn black sheet in plain dollars, the average's $5.9 million lit, the real $1.16 million in ivory,
+// and the void between them.
 const _CY = { x0: 252, dx: 11.7, w: 8.6, y0: 440, u: 5.1, L: 98, py: 650, pu: 44 };
 const _cyX = (i) => _CY.x0 + i * _CY.dx;
 const _CY_M = (() => { const out = [100]; E2_SP.forEach(r => out.push(out[out.length - 1] * (1 + r / 100))); return out; })();
@@ -18,18 +19,19 @@ function draw(c, p, ch, x) {
   let d = pdAbove(c, .5); const q = 1 - out;
   if (lay > 0 && q > 0) { inkLine(d, [[K.x0 - 12, K.y0], [_cyX(97) + 22, K.y0]], { col: E2.ink, lw: 3.4, k: clamp(lay / 60), a: q }); }
   if (lay > 8 || fold > 0) for (let y = 1930; y <= 2020; y += 10) { const k = clamp((lay - (y - 1928)) / 6); e2T(d, String(y), _cyX(y - 1928) + K.w / 2, lerp(738, 692, out), { size: 30, w: 500, col: E2.soft, a: k }); }
-  // years named as they pass
-  [[1931, '1931', '−43.8%', 1, 10], [1933, '1933', '+50.0%', 0, 0], [2008, '2008', '−36.6%', 1, 0]].forEach(([y, n, v, down], i) => { const k = clamp(tg - i) * q * (1 - gl); if (k <= 0) return; const X = _cyX(y - 1928) + K.w / 2, Y = K.y0 - E2_SP[y - 1928] * K.u, yy = down ? Y + 34 : Y - 34; e2Paper(d, X + (i === 0 ? -20 : i === 1 ? 112 : 0), yy - (i === 1 ? 0 : 6), 240, 52, { col: '#F7F1E2', lift: 7, a: k, edge: .5 }, (g) => e2Run(g, [[n + '  ', { w: 500 }], [v, { w: 700, col: down ? E2.crimson : E2.cobalt }]], 0, 1, { size: 33 })); });
+  // years named as they pass: torn clippings of newsprint (episode 1's own newspaper; the creator's review 2026-12-02)
+  [[1931, '−43.8%', 1, 395, 826, -.03, 3], [1933, '+50.0%', 0, 236, 214, .028, 8], [2008, '−36.6%', 1, 1165, 822, .022, 5]].forEach(([y, v, down, cx, cy, rot, seed], i) => { const k = clamp(tg - i) * q, gone = e2IO(clamp(ch.tagsOut || 0)); if (k <= 0 || gone >= 1) return; const e = e2Out(k); sheet(d, cx + (cx < 800 ? -560 : 560) * gone, cy + 90 * (1 - e), 320, 148, { rot: rot + .05 * (1 - e) * Math.sign(rot), lift: 12 + 26 * (1 - e), a: clamp(k * 4) * (1 - gone), kx: { torn: 'lrtb', newsprint: 1, col: '#EFE6D2' } }, (g) => { g.fillStyle = 'rgba(40,34,26,.75)'; g.fillRect(-142, -58, 284, 2.2); e2Run(g, [[y + ': ', { col: '#1C1A18' }], [v, { col: down ? E2.red : E2.blue }]], 0, -24, { size: 42, w: 700, font: 'serif' }); g.fillStyle = 'rgba(40,34,26,.6)'; g.fillRect(-142, 4, 284, 1.2); kxPrint(g, -142, 16, 284, 46, 2, seed, 12); }); });
   // the average, and a pane of glass one standard deviation either side of it
   const ya = K.y0 - 11.86 * K.u, sd = 19.3 * K.u;
   if (av > 0 && q > 0) { e2T(d, 'AVERAGE', K.x0 - 24, ya - 22, { size: 34, w: 600, col: E2.cobalt, align: 'right', a: clamp(av * 2) * q }); e2T(d, '+11.9%', K.x0 - 24, ya + 22, { size: 42, w: 700, col: E2.cobalt, align: 'right', a: clamp(av * 2 - .5) * q }); inkLine(d, [[K.x0 - 12, ya], [_cyX(97) + 22, ya]], { col: E2.cobalt, lw: 6, k: av, a: q }); }
   let g2 = d; if (gl > 0 && q > .02) g2 = pane(d, 826, ya, 1180, sd * 2 + 20, { a: clamp(gl * 2.5) * q, lift: 80 * (1 - e2Out(gl)), milk: .04, thick: 11 });
-  if (bd > 0 && q > 0) { marker(g2, [[K.x0 - 14, ya - sd], [_cyX(97) + 24, ya - sd]], { col: E2.cobalt, lw: 6, k: bd, a: q, seed: 3 }); marker(g2, [[K.x0 - 14, ya + sd], [_cyX(97) + 24, ya + sd]], { col: E2.cobalt, lw: 6, k: bd, a: q, seed: 8 }); const ta = clamp(bd * 2 - .8) * q; if (ta > 0) e2Slip(pdAbove(g2, .3), _cyX(97) - 252, ya - sd - 2, 500, 54, { a: ta, lift: 8, rot: -.006 }, (g) => e2T(g, 'STANDARD DEVIATION  19.3%', 0, 2, { size: 33, w: 600, col: E2.cobalt })); }
+  if (bd > 0 && q > 0) { marker(pdAbove(d, .3), [[K.x0 - 14, ya - sd], [_cyX(97) + 24, ya - sd]], { col: E2.cobalt, lw: 6, k: bd, a: q, seed: 3 }); marker(pdAbove(d, .3), [[K.x0 - 14, ya + sd], [_cyX(97) + 24, ya + sd]], { col: E2.cobalt, lw: 6, k: bd, a: q, seed: 8 }); const ta = clamp(bd * 2 - .8) * q; if (ta > 0) e2Slip(pdAbove(g2, .3), _cyX(97) - 252, ya - sd - 2, 500, 54, { a: ta, lift: 8, rot: -.006 }, (g) => e2T(g, 'STANDARD DEVIATION  19.3%', 0, 2, { size: 33, w: 600, col: E2.cobalt })); }
+  { const lz = clamp(ch.lens || 0), lo2 = e2IO(clamp(ch.lensOut || 0)); if (lz > 0 && q > 0 && lo2 < 1) { const drop = 1 - e2Out(lz); const LX = _cyX(80) + K.w / 2 + 300 * lo2, LY = ya + sd + 8, h2 = pdAbove(d, .5); lens(h2, LX, LY, 104, null, { lift: 40 * drop + 40 * lo2, a: clamp(lz * 2.5) * (1 - lo2) * q, m: 1.85 }); } }
   if (bel > 0 && q > 0) { const X = _cyX(97) + 44, pts = []; for (let z = -2.6; z <= 2.6; z += .1) pts.push([X + 118 * Math.exp(-z * z / 2), ya - z * sd]); const f = pdAbove(g2, .3); inkLine(f, pts, { col: E2.cobalt, lw: 5, k: bel, a: q }); e2Dim(f, X + 34, ya, X + 34, ya - sd, '', { k: clamp(bel * 2 - 1), col: E2.cobalt, lw: 3.4, head: 12 }); }
   // square it, halve it, take it off
   d = pdAbove(g2, .4);
   if (low > 0) {
-    if (sq > 0 && out < 1) { const s = 96, X = 344, Y = 822, h = e2IO(hf); if (h <= 0) e2Paper(d, X, Y - 40 * (1 - e2Out(sq)), s, s, { col: '#EFE9DC', lift: 9, a: clamp(sq * 3) * q, edge: .5 }, (g) => hatch(g, (z) => z.rect(-s / 2, -s / 2, s, s), E2.crimson, { gap: 10, lw: 2.6, box: [-s / 2, -s / 2, s, s], edge: 7 })); else { e2Paper(d, X - s / 4, Y, s / 2, s, { col: '#EFE9DC', lift: 9, a: q, edge: .5 }, (g) => hatch(g, (z) => z.rect(-s / 4, -s / 2, s / 2, s), E2.crimson, { gap: 10, lw: 2.6, box: [-s / 2, -s / 2, s, s], edge: 7 })); if (h < 1) e2Paper(d, X + s / 4 + 160 * h, Y, s / 2, s, { col: '#EFE9DC', lift: 9 + 14 * h, rot: .2 * h, a: (1 - h) * q, edge: .5 }); } e2T(d, '19.3', X - 78, Y, { size: 38, w: 600, col: E2.crimson, align: 'right', a: clamp(sq * 2 - .6) * q * (1 - h) }); e2T(d, '1.9 points', X + 18, Y + 2, { size: 50, w: 700, col: E2.crimson, align: 'left', a: clamp(hf * 2 - .8) * q }); }
+    if (sq > 0 && out < 1) { const e = e2Out(sq); e2Slip(d, 362, 822 + 60 * (1 - e), 512, 100, { a: clamp(sq * 3) * q, lift: 9, rot: -.01 }, (g) => e2Run(g, [['19.3²', { w: 700 }], [' ÷ 2', { w: 600 }], [' ÷ 100', { w: 600 }], [' = ', { w: 600 }], ['1.9', { w: 700, col: E2.crimson }]], 0, 3, { size: 52, k: 1 + hf * 4 })); }
     const cards = clamp(rl); if (cards > 0) { const k = e2Out(cards), off = 260 * e2IO(clamp(ch.cardsOut || 0)); sheet(d, 872, 822 + 120 * (1 - k) + off, 500, 128, { rot: -.008, lift: 11, a: clamp(rl * 3), kx: { col: KX.paper } }, (g) => { e2T(g, 'RULE', -222, -2, { size: 34, w: 700, align: 'left', col: E2.soft }); e2Run(g, [['11.9 − 1.9 = ', { w: 500 }], ['10.0%', { w: 700, col: E2.cobalt }]], 56, 2, { size: 44, k: 1 + clamp(rl - .8) * 2 }); }); if (tick > 0) e2Check(d, 872 + 214, 822 - 54 + off, 34, tick); }
     if (ac > 0) { const k = e2Out(ac), off = 260 * e2IO(clamp(ch.cardsOut || 0)); sheet(d, 1318, 822 + 120 * (1 - k) + off, 350, 128, { rot: .012, lift: 11, a: clamp(ac * 3), kx: { col: KX.paper } }, (g) => { e2T(g, 'ACTUAL', -146, -2, { size: 34, w: 700, align: 'left', col: E2.soft }); e2T(g, '10.0%', 88, 2, { size: 48, w: 700 }); }); if (tick > 0) e2Check(d, 1318 + 142, 822 - 54 + off, 34, clamp(tick * 2 - 1)); }
     if (lo > 0) markerLoop(d, 888, 824 + 260 * e2IO(clamp(ch.cardsOut || 0)), 46, 34, lo, { col: E2.crimson, lw: 6, seed: 4, a: 1 - clamp((ch.cardsOut || 0) * 2) });
@@ -55,5 +57,24 @@ function draw(c, p, ch, x) {
     if (ate > .5) { brace(d, X + s + 26, X + wT + 22, Y1 + 60, { col: E2.crimson, lw: 4.5, h: 12, k: e2Out(e2Seg(ate, .5, 1)), a: e2Seg(ate, .5, .8) }); e2T(d, 'volatility drag', X + s + 26 + (wT - s) / 2, Y1 + 112, { size: 44, w: 700, col: E2.crimson, a: e2Seg(ate, .65, 1) }); }
   }
   if (small > 0) e2T(d, 'no costs, taxes or inflation · data: Damodaran, NYU Stern', K.x0, 132, { size: 26, w: 400, col: E2.soft, align: 'left', a: small });
+  // on a black sheet, in plain dollars: the average's $5.9 million lit, the real $1.16 million in ivory, the void between them
+  const nt = clamp(ch.night || 0);
+  if (nt > 0) {
+    const e = e2Out(nt), oy = -1060 * (1 - e), X0 = 150, X1 = 1180, Yb = 772 + oy, Yt = 150 + oy, xs = (t) => X0 + t / 98 * (X1 - X0), ys = (v) => Yb - v / 6e6 * (Yb - Yt);
+    sheet(d, 960, 456 + oy, 2040, 940, { lift: 16, rot: .004, kx: { torn: 'lrtb', dark: 1 } }, () => {});
+    const f = pdAbove(d, .4), ac = clamp(ch.avgC || 0), rc = clamp(ch.realC || 0), vd = clamp(ch.voidK || 0), A = [], R = [];
+    for (let t = 0; t <= 98; t++) { A.push([xs(t), ys(100 * Math.pow(1.1186, t))]); R.push([xs(t), ys(_CY_M[t])]); }
+    f.save(); f.globalAlpha *= clamp(nt * 2 - .8); f.strokeStyle = 'rgba(239,230,210,.75)'; f.lineWidth = 3; f.beginPath(); f.moveTo(X0, Yb); f.lineTo(X1 + 20, Yb); f.stroke(); f.restore();
+    [1, 3, 5].forEach((m) => { const yy = ys(m * 1e6); e2Dash(f, [[X0, yy], [X1, yy]], { k: clamp(nt * 2 - 1), lw: 1.6, dash: [8, 10], a: .3, col: '#D6C6A6' }); e2T(f, '$' + m + 'M', X0 - 18, yy, { size: 30, w: 500, col: '#D6C6A6', align: 'right', a: clamp(nt * 2 - 1) }); });
+    for (let y = 1930; y <= 2020; y += 10) e2T(f, String(y), xs(y - 1928), Yb + 30, { size: 28, w: 500, col: '#D6C6A6', a: clamp(nt * 2 - 1) });
+    e2T(f, '$100', X0 - 18, Yb, { size: 34, w: 600, col: '#EFE6D2', align: 'right', a: clamp(nt * 2 - 1) });
+    if (vd > 0) hatch(f, (g) => { g.moveTo(A[0][0], A[0][1]); for (const p of A) g.lineTo(p[0], p[1]); for (let i = 98; i >= 0; i--) g.lineTo(R[i][0], R[i][1]); g.closePath(); }, DESK.crimsonLit, { gap: 13, lw: 3, box: [X0, Yt - 30, X1 - X0 + 10, Yb - Yt + 40], a: .95 * e2Out(vd) });
+    if (ac > 0) glowLine(f, A, { col: E2.pale, core: '#EFE6D2', lw: 6, k: ac, glow: 16 });
+    if (rc > 0) glowLine(f, R, { col: '#EFE6D2', core: '#F8F5EC', lw: 5, k: rc, glow: 9 });
+    const cx2 = xs(98) + 34;
+    if (ac > .9) e2T(f, '$5.9 million', cx2, ys(5.9e6), { size: 48, w: 700, col: E2.pale, align: 'left', a: e2Seg(ac, .9, 1) });
+    if (rc > .9) e2T(f, '$1.16 million', cx2, ys(1.16e6), { size: 46, w: 700, col: '#EFE6D2', align: 'left', a: e2Seg(rc, .9, 1) });
+    if (vd > .3) { const y0 = ys(5.9e6) + 34, y1 = ys(1.16e6) - 34, kb = e2Out(e2Seg(vd, .3, .8)); f.save(); f.translate(cx2 + 6, (y0 + y1) / 2); f.rotate(-Math.PI / 2); brace(f, -(y1 - y0) / 2, (y1 - y0) / 2, 0, { col: DESK.crimsonLit, lw: 4.5, h: 14, down: true, k: kb }); f.restore(); e2T(f, '$4.7 million', cx2 + 52, (y0 + y1) / 2, { size: 54, w: 700, col: DESK.crimsonLit, align: 'left', a: e2Seg(vd, .45, .9) }); }
+  }
   c.restore();
 }

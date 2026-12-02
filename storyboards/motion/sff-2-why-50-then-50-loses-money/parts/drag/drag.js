@@ -1,10 +1,11 @@
 // Volatility drag (keyframe 3 #4): on a stacked sheet, money on a scale of equal multiples against flips: the average a
-// straight cobalt line, pinned; the typical player a stone path of heads and tails. Under it a wooden rule with a rider, the
+// straight cobalt line, pinned; the typical player a straight stone line at the geometric mean, hinged at $1. Under it a wooden rule with a rider, the
 // swing; beside it the coin's two cards and the square of the swing. As the rider goes down the cards reprint, the square
 // shrinks and the path swings up onto the average. Between them, hatched, the drag.
 const _DG = { x0: 182, x1: 1150, yb: 700, sx: 216, sy: 430, dx: 44.5, v: 128, n: 20, rx: 372, ry: 752, ru: 12.4 };
 const _DG_SEQ = [0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1];
-function _dgPath(s) { let y = 0; const out = [[_DG.sx, _DG.sy]]; _DG_SEQ.forEach((h, i) => { y += Math.log(h ? 1.05 + s : 1.05 - s); out.push([_DG.sx + (i + 1) * _DG.dx, _DG.sy - y * _DG.v]); }); return out; }
+// the typical player: a straight line from $1 at the geometric mean, hinged at $1 (the creator's review 2026-12-02: no sawtooth)
+function _dgPath(s) { const g = Math.log(Math.sqrt((1.05 + s) * (1.05 - s))), out = []; for (let i = 0; i <= _DG.n; i++) out.push([_DG.sx + i * _DG.dx, _DG.sy - i * g * _DG.v]); return out; }
 const _dgG = (s) => (Math.sqrt((1.05 + s) * (1.05 - s)) - 1) * 100;
 function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return; const K = _DG;
@@ -29,7 +30,7 @@ function draw(c, p, ch, x) {
   if (lb > 0) { e2T(d, '+5.0%', xe + 24, yAvg, { size: 42, w: 700, col: E2.cobalt, align: 'left', a: lb }); const g0 = _dgG(s), txt = (g0 >= .05 ? '+' : g0 <= -.05 ? '−' : '') + Math.abs(g0).toFixed(1) + '%'; if (sw > 1.2) e2T(d, txt, xe + 24, Math.max(yAvg + 46, yTyp), { size: 42, w: 700, col: '#7C6E56', align: 'left', a: lb * clamp((sw - 1.2) / 3) }); }
   if (gm > 0) e2T(d, 'geometric mean × ' + Math.sqrt((1.05 + s) * (1.05 - s)).toFixed(3), K.x0 + 34, K.yb - 34, { size: 33, w: 500, col: '#7C6E56', align: 'left', a: gm });
   if (pin > 0) { const X = K.sx + 14 * K.dx, Y = K.sy - Math.log(1.05) * 14 * K.v; kxPin(d, X, Y - 120 * (1 - e2Out(pin)), clamp(pin * 3)); if (tap > 0 && tap < 1) { d.save(); d.globalAlpha *= Math.sin(Math.PI * tap); d.strokeStyle = E2.cobalt; d.lineWidth = 5; d.beginPath(); d.arc(X, Y, 18 + 40 * tap, 0, Math.PI * 2); d.stroke(); d.restore(); } }
-  if (nm > 0) { const X = K.sx + 12.6 * K.dx, Y = (K.sy - Math.log(1.05) * 12.6 * K.v + path[12][1]) / 2 + 18; e2Paper(d, X + 40, Y, 560 * e2Out(nm), 78, { col: '#F7F1E2', lift: 8, a: clamp(nm * 3) }, (g) => e2T(g, 'VOLATILITY DRAG', 0, 2, { size: 54, w: 700, col: E2.crimson, font: 'serif', track: 1 })); }
+  if (nm > 0) { const X = 840, Y = 434; e2Paper(d, X + 40, Y, 560 * e2Out(nm), 78, { col: '#F7F1E2', lift: 8, a: clamp(nm * 3) }, (g) => e2T(g, 'VOLATILITY DRAG', 0, 2, { size: 54, w: 700, col: E2.crimson, font: 'serif', track: 1 })); }
   // the rule and its rider
   if (rl > 0) {
     const k = e2Out(rl), X = (v) => K.rx + v * K.ru, yy = K.ry + 150 * (1 - k); e2Rule(d, K.rx - 48, yy, 50 * K.ru + 96, 112, { a: clamp(rl * 3), key: 'swing', paint: (q, w, h) => { for (let v = 0; v <= 50; v++) e2Tick(q, 48 + v * K.ru, v % 10 === 0 ? 42 : v % 5 === 0 ? 32 : 21, v % 10 === 0 ? 2.8 : 1.6); for (let v = 0; v <= 50; v += 10) e2Fig(q, v === 0 ? '0' : '±' + v, 48 + v * K.ru, h * .68, 36); } });

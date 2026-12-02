@@ -15,14 +15,14 @@
  "focus": [
   {"at":[4.284,20.541],"ids":["room"],"why":"1,024 players, one for every way ten flips can fall"},
   {"at":[20.541,32.29],"ids":["room"],"why":"ten flips: the room's money grows 5% a flip, to $1,668"},
-  {"at":[32.29,43.998],"ids":["room"],"why":"eleven piles, poorest to richest: 638 behind, the middle one at $0.59"},
-  {"at":[43.998,55.444],"ids":["room"],"why":"176 players hold 69% of the money; ten heads in a row is $57.67, far up the desk"},
+  {"at":[32.29,43.998],"ids":["room"],"why":"eleven stacks of players, poorest to richest: 638 behind, the middle one at $0.59"},
+  {"at":[43.998,55.444],"ids":["room"],"why":"176 players: their stacks of money are 69% of it; ten heads in a row is $57.67, far up the desk"},
   {"at":[55.444,66.293],"ids":["after"],"why":"after a hundred flips 86 in 100 are losing, 1 is at the average"},
   {"at":[66.293,73.207],"ids":["room"],"why":"the average belongs to the room; you get one path"}
  ],
  "made": {
   "by": "hand",
-  "at": 1796174817888,
+  "at": 1796211666447,
   "notes": "Ep 2 SC 05 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/05-a-thousand-players.mjs)."
  },
  "dim": "3d"

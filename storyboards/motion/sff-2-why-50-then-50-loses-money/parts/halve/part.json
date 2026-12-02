@@ -25,5 +25,5 @@
   "x64": {"kind":"progress","default":0,"about":"sixty-four times the square"}
  },
  "code": {"file":"parts/halve/halve.js"},
- "made": {"by":"hand","at":1796174811230}
+ "made": {"by":"hand","at":1796210804098}
 }
