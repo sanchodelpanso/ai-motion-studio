@@ -3712,8 +3712,8 @@
         ],
         "at": 1796170296736,
         "done": {
-          "at": 1796171065396,
-          "reply": "Redone the right way round: the black sheet always lies under the light paper and has no torn edge of its own; the light paper on top carries the rough torn edge, with its fibres and a faint shade on the black beside it. The same in every scene, and in the dark band across the top of scene 6."
+          "at": 1796171762942,
+          "reply": "Fixed at the root this time: the black sheet no longer lies on the desk as a lifted object with its own shadow. It lies flush under the light paper, throws no shadow, and shows only through the tear; the light paper over it is the desk's own colour, with no edge of its own, fading into the desk, and its torn edge carries the fibres and a faint shade on the black. The same for every black sheet and the dark band of scenes 6 and 7 (whose cream outline and its shadow are gone too)."
         }
       },
       {
@@ -3751,9 +3751,45 @@
           "at": 1796171112633,
           "reply": "It was meant as the long stretch of time between the two lenses, but with nothing written on it, and the lenses are not ten years apart, it said nothing: it is gone. The two lenses and the narration carry the point."
         }
+      },
+      {
+        "id": "mx5dyxvvj97l",
+        "n": 62,
+        "start": 562.25,
+        "end": 562.292,
+        "text": "middle line fade out on top and bottom\n[Area: x 44–53%, y 0–14% of the frame; frame 13494 at 24 fps; covers split \"split\"; take the-blind-spot@collage]",
+        "at": 1796171223307,
+        "done": {
+          "at": 1796171762942,
+          "reply": "The centre line now fades out towards the top and the foot."
+        }
+      },
+      {
+        "id": "mx5dz60hyd0j",
+        "n": 63,
+        "start": 562.25,
+        "end": 562.292,
+        "text": "tehre is visdible edge\n[Area: x 24–35%, y 1–23% of the frame; frame 13494 at 24 fps; covers split \"split\"; take the-blind-spot@collage]",
+        "at": 1796171233841,
+        "done": {
+          "at": 1796171762942,
+          "reply": "That was a seam where the black paper's texture repeats in tiles: the tiles are now mirrored in turn, so no seam shows (in every scene)."
+        }
+      },
+      {
+        "id": "mx5dzjsp3cuj",
+        "n": 64,
+        "start": 562.25,
+        "end": 562.292,
+        "text": "same here some straight vertical edge\n[Area: x 62–69%, y 35–73% of the frame; frame 13494 at 24 fps; covers split \"split\"; take the-blind-spot@collage]",
+        "at": 1796171251706,
+        "done": {
+          "at": 1796171762942,
+          "reply": "The same tile seam as 63: gone."
+        }
       }
     ],
-    "lastNote": 61
+    "lastNote": 64
   },
   "assetFolders": [
     "3D kit",

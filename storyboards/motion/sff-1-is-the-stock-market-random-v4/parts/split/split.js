@@ -16,7 +16,7 @@ function draw(c, p, ch, x) {
   if (kxOn()) { const pp = clamp(ch.paper || 0); if (pp <= 0) { c.restore(); return; } c.globalAlpha = 1; sheet(c, 920 + 1300 * Math.pow(1 - pp, 3), 450, 2200, 1300, { lift: 16, kx: { torn: 'l', dark: 1, darkCol: '#0A0E15' } }); c.globalAlpha *= a * clamp(ch.lines === undefined ? 1 : ch.lines); }
   else { c.fillStyle = '#0A0E12'; c.fillRect(-400, -300, 2400, 1500); }
   // the hairline
-  c.fillStyle = '#4A5054'; c.fillRect(_SP.cut - 1.5, -300, 3, 1500);
+  { const hg = c.createLinearGradient(0, 0, 0, 900); hg.addColorStop(0, 'rgba(74,80,84,0)'); hg.addColorStop(.24, 'rgba(74,80,84,1)'); hg.addColorStop(.76, 'rgba(74,80,84,1)'); hg.addColorStop(1, 'rgba(74,80,84,0)'); c.fillStyle = hg; c.fillRect(_SP.cut - 1.5, 0, 3, 900); }   // (it fades out at the top and the foot: comment 62)
   // the right half's grid, fading at its ends
   const fadeH = c.createLinearGradient(_SX(530), 0, _SX(975), 0), fadeV = c.createLinearGradient(0, 8, 0, 892);
   for (const [g, col] of [[fadeH, '62,66,70'], [fadeV, '58,62,66']]) { g.addColorStop(0, 'rgba(' + col + ',0)'); g.addColorStop(.09, 'rgba(' + col + ',.8)'); g.addColorStop(.9, 'rgba(' + col + ',.8)'); g.addColorStop(1, 'rgba(' + col + ',0)'); }

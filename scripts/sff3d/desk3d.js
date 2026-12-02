@@ -645,7 +645,7 @@ function kxTex(id, mean, k = 1) {
   __kxTex.set(key, cv); return cv;
 }
 function kxStuff(g, id, x, y, w, h, a = 1, k = 1, sc = 1) {
-  const t = kxTex(id, 0, k); if (!t) return; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.globalCompositeOperation = 'multiply'; g.globalAlpha *= a; const s = 620 * sc; for (let yy = y; yy < y + h; yy += s) for (let xx = x; xx < x + w; xx += s) g.drawImage(t, xx, yy, s + 1, s + 1); g.restore();
+  const t = kxTex(id, 0, k); if (!t) return; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.globalCompositeOperation = 'multiply'; g.globalAlpha *= a; const s = 620 * sc; let iy = 0; for (let yy = y; yy < y + h; yy += s, iy++) { let ix = 0; for (let xx = x; xx < x + w; xx += s, ix++) { g.save(); g.translate(xx + (ix % 2 ? s : 0), yy + (iy % 2 ? s : 0)); g.scale(ix % 2 ? -1 : 1, iy % 2 ? -1 : 1); g.drawImage(t, 0, 0, s + .5, s + .5); g.restore(); } } g.restore();   // (tiles mirrored in turn, so no seam shows where they meet: comments 63, 64)
 }
 // the torn sheet: its picture stretched so that only the named sides are torn; `body` the mask inside its white torn band
 const __kxTorn = new Map();
@@ -675,8 +675,25 @@ function kxTorn(sides, pw, ph) {
   const lip = _cv(pw, ph), lg = lip.getContext('2d'); lg.drawImage(full, 0, 0);
   { const soft = _cv(pw, ph), og = soft.getContext('2d'); og.drawImage(wide, -P, -P); const oi = og.getImageData(0, 0, pw, ph), oa = oi.data; for (let i = 0; i < oa.length; i += 4) { const n = (n1[i] / 255 - .5) * 150 + (n2[i] / 255 - .5) * 40 + (n3[i] / 255 - .5) * 10, a0 = oa[i + 3]; oa[i] = oa[i + 1] = oa[i + 2] = 255; oa[i + 3] = a0 >= 250 ? 255 : Math.max(0, Math.min(255, (a0 + n - 188) * 10)); } og.putImageData(oi, 0, 0); lg.globalCompositeOperation = 'destination-out'; lg.drawImage(soft, 0, 0); lg.globalCompositeOperation = 'source-over'; }
   lg.save(); lg.strokeStyle = '#F3EEE2'; lg.lineCap = 'round'; for (let j = 0; j < edge.length; j += 2) { const e = edge[j], x = e % pw, y = (e / pw) | 0, ang = hash(j, 71) * Math.PI * 2, len = 2 + 8 * hash(j, 72) * hash(j, 73); lg.globalAlpha = .35 + .5 * hash(j, 74); lg.lineWidth = .6 + .8 * hash(j, 75); lg.beginPath(); lg.moveTo(x, y); lg.quadraticCurveTo(x + Math.cos(ang + .5) * len * .5, y + Math.sin(ang + .5) * len * .5, x + Math.cos(ang) * len, y + Math.sin(ang) * len); lg.stroke(); } lg.restore();
+  // and, for a dark sheet that lies UNDER the light paper: `under` the black (a little past the tear, where the light paper
+  // covers it), `cover` the light paper itself, the desk's own colour, opaque near the tear and fading into the desk away
+  // from it (so it has no edge of its own and throws no shadow), with the white of its torn core along the tear
+  const far = _cv(pw, ph), fg = far.getContext('2d'); fg.filter = 'blur(' + Math.max(20, Math.min(pw, ph) * .07).toFixed(1) + 'px)'; fg.drawImage(it.img, -pw * l, -ph * t, W1, H1); fg.filter = 'none';
+  const fa = fg.getImageData(0, 0, pw, ph).data, wa = (() => { const w2 = _cv(pw, ph), x2 = w2.getContext('2d'); x2.drawImage(wide, -P, -P); return x2.getImageData(0, 0, pw, ph).data; })();
+  const under = _cv(pw, ph), ug = under.getContext('2d'), ui = ug.createImageData(pw, ph), cover = _cv(pw, ph), cg = cover.getContext('2d'), ci = cg.createImageData(pw, ph), core = _cv(pw, ph), kg = core.getContext('2d'), ki = kg.createImageData(pw, ph);
+  const lit = [243, 236, 220];
+  for (let i = 0; i < wa.length; i += 4) {
+    const n = (n1[i] / 255 - .5) * 150 + (n2[i] / 255 - .5) * 40 + (n3[i] / 255 - .5) * 10, v = wa[i + 3] + n, inside = wa[i + 3] >= 250 ? 1 : Math.max(0, Math.min(1, (v - 188) / 24));
+    ui.data[i] = ui.data[i + 1] = ui.data[i + 2] = 0; ui.data[i + 3] = wa[i + 3] >= 250 ? 255 : Math.max(0, Math.min(255, (v - 150) * 16));
+    const out = 1 - inside, fade = Math.max(0, Math.min(1, (fa[i + 3] - 10) / 70)); ci.data[i] = lit[0]; ci.data[i + 1] = lit[1]; ci.data[i + 2] = lit[2]; ci.data[i + 3] = Math.round(255 * out * Math.max(fade, Math.min(1, (v - 60) / 60)));
+    const rim = Math.max(0, 1 - Math.abs(v - 176) / 26); ki.data[i] = 255; ki.data[i + 1] = 255; ki.data[i + 2] = 255; ki.data[i + 3] = Math.round(255 * rim * out);
+  }
+  ug.putImageData(ui, 0, 0); cg.putImageData(ci, 0, 0); kg.putImageData(ki, 0, 0);
+  { const c2 = _cv(pw, ph), g2 = c2.getContext('2d'); g2.drawImage(full, 0, 0); g2.globalCompositeOperation = 'destination-in'; g2.drawImage(core, 0, 0); cg.drawImage(c2, 0, 0); }
+  cg.save(); cg.strokeStyle = '#F6F2E8'; cg.lineCap = 'round'; for (let j = 0; j < edge.length; j += 2) { const e = edge[j], x = e % pw, y = (e / pw) | 0, ang = hash(j, 71) * Math.PI * 2, len = 2 + 8 * hash(j, 72) * hash(j, 73); cg.globalAlpha = .35 + .5 * hash(j, 74); cg.lineWidth = .6 + .8 * hash(j, 75); cg.beginPath(); cg.moveTo(x, y); cg.quadraticCurveTo(x + Math.cos(ang + .5) * len * .5, y + Math.sin(ang + .5) * len * .5, x + Math.cos(ang) * len, y + Math.sin(ang) * len); cg.stroke(); } cg.restore();
+  const cshade = _cv(pw, ph), csg = cshade.getContext('2d'); csg.drawImage(cover, 0, 0); csg.globalCompositeOperation = 'source-in'; csg.fillStyle = '#000'; csg.fillRect(0, 0, pw, ph);
   const shade = _cv(pw, ph), shg = shade.getContext('2d'); shg.drawImage(lip, 0, 0); shg.globalCompositeOperation = 'source-in'; shg.fillStyle = '#000'; shg.fillRect(0, 0, pw, ph);
-  const out = { full, body: m, shape, lip, shade }; __kxTorn.set(key, out); if (__kxTorn.size > 24) __kxTorn.delete(__kxTorn.keys().next().value); return out;
+  const out = { full, body: m, shape, lip, shade, under, cover, cshade }; __kxTorn.set(key, out); if (__kxTorn.size > 24) __kxTorn.delete(__kxTorn.keys().next().value); return out;
 }
 /** A flat thing of any outline: paint(g, q) fills a canvas (local units, its middle at 0, 0); its shadow is its own outline's. */
 function kxCut(c, x, y, w, h, o, paint) {
@@ -704,15 +721,17 @@ function kxSheet(c, x, y, w, h, o, draw) {
     if (draw) { g.save(); draw(g); g.restore(); }
   };
   if (kx.torn) {
-    kxCut(c, x, y, w, h, { ...o, lift: o.lift ?? 12 }, (g, q, cv) => {
+    const L0 = o.lift ?? 12, under = dark;   // (a dark torn sheet lies flush under the light paper: no lift, no shadow, unless it is being peeled away)
+    kxCut(c, x, y, w, h, { ...o, lift: under ? Math.max(0, L0 - 16) : L0, sk: under ? (L0 > 18 ? .5 : 0) : o.sk }, (g, q, cv) => {
       const T = kxTorn(kx.torn, Math.min(1400, Math.round(cv.width * .75)), Math.min(1400, Math.round(cv.height * .75)));
       if (!T) { body(g); return; }
       const tmp = _cv(cv.width, cv.height), t = tmp.getContext('2d'); t.setTransform(cv.width / w, 0, 0, cv.height / h, cv.width / 2, cv.height / 2); body(t); t.globalCompositeOperation = 'destination-in';
       if (dark) {
-        // the black lies under the light paper: it fills the sheet's whole outline, and the light paper's torn edge lies over it with its shade
-        t.drawImage(T.shape, -w / 2, -h / 2, w, h); g.drawImage(tmp, -w / 2, -h / 2, w, h);
-        g.save(); g.globalCompositeOperation = 'source-atop'; g.filter = 'blur(' + Math.max(1, 4 * q).toFixed(1) + 'px)'; g.globalAlpha = .8; g.drawImage(T.shade, -w / 2 - 4, -h / 2 + 5, w, h); g.restore();
-        g.drawImage(T.lip, -w / 2, -h / 2, w, h);
+        // the black lies UNDER the light paper (the creator, 2026-12-02): the black shows only through the tear; the light
+        // paper lies over it, the desk's own colour, fading into the desk away from the tear, with its shade on the black
+        t.drawImage(T.under, -w / 2, -h / 2, w, h); g.drawImage(tmp, -w / 2, -h / 2, w, h);
+        g.save(); g.globalCompositeOperation = 'source-atop'; g.filter = 'blur(' + Math.max(1, 4 * q).toFixed(1) + 'px)'; g.globalAlpha = .75; g.drawImage(T.cshade, -w / 2 - 4, -h / 2 + 5, w, h); g.restore();
+        g.drawImage(T.cover, -w / 2, -h / 2, w, h);
       } else { g.drawImage(T.full, -w / 2, -h / 2, w, h); t.drawImage(T.body, -w / 2, -h / 2, w, h); g.drawImage(tmp, -w / 2, -h / 2, w, h); }
     });
   } else {
