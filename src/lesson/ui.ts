@@ -352,17 +352,35 @@ export class UI {
       }
       const acts = h('div', { class: 'top-actions' });
       for (const a of lesson.actions ?? []) { const b = h('button', { type: 'button', class: a.tone ?? 'outline' }, esc(a.label)); b.onclick = () => on.cta(a.id); acts.append(b); }
-      head.prepend(mark); head.append(nav, acts);
+      head.prepend(mark); head.append(...(lesson.skin === 'drafting' ? [] : [nav]), acts);
+      // the drafting skin's route: every way to go in one bar at the sheet's top left (back, the chapters, next, and the
+      // chapter's parts under them); the title block in the corner keeps only the modes
+      if (lesson.skin === 'drafting') {
+        const route = this.route = h('div', { class: 'route' });
+        this.routeBack = h('button', { type: 'button', class: 'rback' }, '<span aria-hidden="true">←</span>');
+        this.routeNext = h('button', { type: 'button', class: 'rnext' }, '<em>Next</em><b></b><span aria-hidden="true">→</span>');
+        this.routeParts = h('div', { class: 'parts', role: 'group', 'aria-label': 'Parts of this chapter' });
+        this.routeBack.onclick = () => { const t = this.routeAt.back; if (t) on.open(t); };
+        this.routeNext.onclick = () => { const t = this.routeAt.next; if (t) on.open(t.id); };
+        nav.setAttribute('aria-label', 'Chapters');
+        route.append(this.routeBack, nav, this.routeNext, this.routeParts);
+      }
       if (lesson.drafting?.tagline) mark.after(h('p', { class: 'tagline' }, esc(lesson.drafting.tagline)));
       // the drafting title block's foot: the drawing's stamp (a knob of two stops: the blueprint) and the sound switch
-      if (lesson.skin === 'drafting' && (lesson.drafting?.stamp || lesson.drafting?.sound)) {
+      if (lesson.skin === 'drafting' && (lesson.drafting?.stamp || lesson.drafting?.sound || lesson.drafting?.units)) {
         const foot = h('div', { class: 'tb-foot' }), st = lesson.drafting.stamp;
         if (st && lesson.knobs[st.knob]) {
           const b = this.stampBtn = h('button', { type: 'button', class: 'tb-stamp', 'aria-pressed': 'false', title: 'Blueprint' }, esc(st.text));
           b.onclick = () => { const k = this.knobsNow[st.knob] ?? 0; on.knob(st.knob, k > 0 ? 0 : lesson.knobs[st.knob].stops.length - 1); };
           foot.append(b);
         } else foot.append(h('span'));
-        if (lesson.drafting.sound) { const b = this.soundBtn = h('button', { type: 'button', class: 'tb-sound', 'aria-pressed': 'false' }); b.onclick = () => on.mute(); foot.append(b); }
+        // the units switch stands where the sound's did: both systems named, the one in use marked
+        const uk = lesson.drafting.units;
+        if (uk && lesson.knobs[uk]) {
+          const seg = h('div', { class: 'tb-units', role: 'radiogroup', 'aria-label': lesson.knobs[uk].label });
+          lesson.knobs[uk].stops.forEach((s, i) => { const b = h('button', { type: 'button', role: 'radio', 'aria-checked': String(i === 0) }, esc(s)); b.onclick = () => on.knob(uk, i); seg.append(b); this.unitBtns.push(b); });
+          foot.append(seg);
+        } else if (lesson.drafting.sound) { const b = this.soundBtn = h('button', { type: 'button', class: 'tb-sound', 'aria-pressed': 'false' }); b.onclick = () => on.mute(); foot.append(b); }
         head.append(foot);
       }
     }
@@ -385,6 +403,7 @@ export class UI {
     // (the seam hides the picture's edge behind a split step's panel: as tall as the picture on a card with a header)
     if (!['immersive', 'atlas', 'editorial'].includes(lesson.chrome ?? 'card')) this.seam.style.height = `${g.h + 3}px`;
     this.stage.append(head, this.view, this.seam, this.live);
+    if (this.route) this.stage.append(this.route);
     if (this.bar && this.pass) { this.stage.append(this.bar.root); this.view.append(this.pass.root); }
     this.host.append(this.stage);
     if (lesson.chrome === 'camera') {
@@ -480,9 +499,72 @@ export class UI {
 
   /** The atlas chrome's tabs. */
   private readonly navBtns: HTMLButtonElement[] = [];
+  /** The drafting skin's route bar: back, the chapter tabs, next, the chapter's parts; and where back and next go now. */
+  private route: HTMLElement | null = null;
+  private routeBack: HTMLButtonElement | null = null;
+  private routeNext: HTMLButtonElement | null = null;
+  private routeParts: HTMLElement | null = null;
+  private routeAt: { back?: string; next?: { id: string } } = {};
+  /** A part a switcher offers under the knobs now (Step.switcher's items[].when). */
+  private partShown(it: { when?: { knob: string; stops: string[] } }, kn: Record<string, number>) {
+    return !it.when || it.when.stops.includes(this.lesson.knobs[it.when.knob]?.stops[kn[it.when.knob] ?? 0] ?? '');
+  }
+  /**
+   * The route in order: each chapter (Lesson.nav) opened out into the parts its own step's switcher lists, as the knobs
+   * leave them; a chapter's first part goes by the chapter's name ("02 Build"), the others by their own ("03 Services").
+   */
+  private routeOrder(kn: Record<string, number>) {
+    const out: { id: string; label: string }[] = [];
+    for (const t of this.lesson.nav ?? []) {
+      const s = this.lesson.steps.find(x => x.id === t.go); if (!s) continue;
+      const parts = (s.switcher?.items ?? []).filter(it => this.partShown(it, kn));
+      if (!parts.length) { out.push({ id: s.id, label: t.label }); continue; }
+      parts.forEach((it, k) => { if (!out.some(o => o.id === it.go)) out.push({ id: it.go, label: k === 0 ? t.label : it.label }); });
+    }
+    return out;
+  }
+  /** The route bar for the step shown and the knobs now: the parts' row, where back and next go, next's words. */
+  private fillRoute() {
+    const step = this.current, route = this.route;
+    if (!step || !route || !this.routeBack || !this.routeNext || !this.routeParts) return;
+    const kn = this.knobsNow, order = this.routeOrder(kn), at = order.findIndex(o => o.id === step.id);
+    route.hidden = !!step.opening;
+    const parts = (step.switcher?.items ?? []).filter(it => this.partShown(it, kn));
+    this.routeParts.replaceChildren(...parts.map(it => {
+      const b = h('button', { type: 'button', 'aria-pressed': String(it.go === step.id) }, esc(it.label));
+      b.onclick = () => { if (it.go !== step.id) this.on.open(it.go); };
+      return b;
+    }));
+    this.routeParts.hidden = !parts.length;
+    route.classList.toggle('with-parts', parts.length > 0);
+    // back: the step before on the route (from the first, the cover)
+    const cover = this.lesson.steps.find(s => s.opening), back = at > 0 ? order[at - 1] : at === 0 && cover ? { id: cover.id, label: 'The cover' } : null;
+    this.routeAt = { back: back?.id };
+    this.routeBack.disabled = !back;
+    const bl = back ? `Back: ${back.label}` : 'Back';
+    this.routeBack.title = bl; this.routeBack.setAttribute('aria-label', bl);
+    // next: the step after; from the last (the whole sheet), round to the first again: always a place, never a form
+    const last = at >= 0 && at === order.length - 1, next = at >= 0 ? order[last ? 0 : at + 1] : null;
+    this.routeAt.next = next ? { id: next.id } : undefined;
+    this.routeNext.disabled = !next;
+    const kick = last ? 'Start again' : 'Next', nl = next?.label ?? '';
+    this.routeNext.querySelector('em')!.textContent = kick;
+    this.routeNext.querySelector('b')!.textContent = nl;
+    this.routeNext.setAttribute('aria-label', nl ? `${kick}: ${nl}` : kick);
+  }
+  /** Back and next along the route from the keys (← →); false when the route bar has nowhere to go. */
+  routeKey(dir: 1 | -1): boolean {
+    if (!this.route || this.route.hidden) return false;
+    const b = dir > 0 ? this.routeNext : this.routeBack;
+    if (!b || b.disabled) return false;
+    b.click(); return true;
+  }
   /** The drafting title block's stamp (the blueprint's switch) and sound switch. */
   private stampBtn: HTMLButtonElement | null = null;
   private soundBtn: HTMLButtonElement | null = null;
+  /** The title block's units switch, a button a stop. */
+  private readonly unitBtns: HTMLButtonElement[] = [];
+  private units(index: number) { this.unitBtns.forEach((b, i) => b.setAttribute('aria-checked', String(i === index))); }
   /** The sheet as a blueprint: Prussian blue, white linework (the stamp's knob at its far stop). */
   private blueprint(on: boolean) { this.stage.classList.toggle('blueprint', on); this.stampBtn?.setAttribute('aria-pressed', String(on)); }
 
@@ -499,7 +581,8 @@ export class UI {
     this.view.classList.remove('tappable');
     this.scales.forEach(c => c.dispose?.()); this.scales.clear(); this.statusEl = null; this.taskRow = null; this.continueBtn = null; this.panelEl = null;
     this.current = step; this.knobsNow = { ...state.knobs };
-    { const st = this.lesson.drafting?.stamp; if (this.stampBtn && st) this.blueprint((state.knobs[st.knob] ?? 0) > 0); const nk = this.lesson.drafting?.night; if (nk) this.stage.classList.toggle('night', (state.knobs[nk] ?? 0) > 0); }
+    this.fillRoute();
+    { const st = this.lesson.drafting?.stamp; if (this.stampBtn && st) this.blueprint((state.knobs[st.knob] ?? 0) > 0); const nk = this.lesson.drafting?.night; if (nk) this.stage.classList.toggle('night', (state.knobs[nk] ?? 0) > 0); const uk = this.lesson.drafting?.units; if (uk) this.units(state.knobs[uk] ?? 0); }
     this.view.classList.toggle('explore', this.explore);
     if (this.counters) { this.counters.extra.replaceChildren(); this.counters.root.hidden = !step.counters; this.counters.set(state.knobs, true); }
     const tools = this.tools = new StepTools(this.view, this.lesson, step, this.on, state.knobs, passed);
@@ -685,8 +768,11 @@ export class UI {
   setKnob(name: string, index: number) {
     this.scales.get(name)?.set(index);
     this.knobsNow[name] = index;
+    // (the route follows the knobs its parts depend on: a home without a kitchen module has no kitchen to go to)
+    if (this.route && this.lesson.steps.some(st => st.switcher?.items.some(it => it.when?.knob === name))) this.fillRoute();
     if (this.stampBtn && this.lesson.drafting?.stamp?.knob === name) this.blueprint(index > 0);
     if (this.lesson.drafting?.night === name) this.stage.classList.toggle('night', index > 0);
+    if (this.lesson.drafting?.units === name) this.units(index);
     this.ed?.knobs(this.knobsNow);
     if (this.counters && !this.counters.root.hidden) this.counters.set(this.knobsNow);
     this.camera?.hold(name, index);
@@ -755,6 +841,8 @@ export class UI {
     const minX = this.view.classList.contains('split') && !this.camera ? 365 + 12 : 12;
     // (a drawer or form on the right covers everything right of its edge: a name beyond it would be pushed onto it)
     const under = this.explore ? [...this.view.querySelectorAll<HTMLElement>('.counters:not([hidden]), .dock, .journey, .card, .drawer, .stories, .switcher, .waypoints, .chipcard, .backchip, .quote-form')].map(e => e.matches('.drawer, .quote-form') ? (this.stage.classList.contains('narrow') ? [-1e4, e.offsetTop - 6, 1e4, 1e4] : [e.offsetLeft - 6, -1e4, 1e4, 1e4]) : [e.offsetLeft - 6, e.offsetTop - 6, e.offsetLeft + e.offsetWidth + 6, e.offsetTop + e.offsetHeight + 6]) : [];
+    // (and none under the drafting skin's route bar)
+    if (this.route && !this.route.hidden) { const r = this.route; under.push([r.offsetLeft - 6, r.offsetTop - 6, r.offsetLeft + r.offsetWidth + 6, r.offsetTop + r.offsetHeight + 6]); }
     for (const [id, p] of this.pinEls) {
       const pt = at(id), shown = !!pt && pt[0] > 0 && pt[0] < STAGE.view.w && pt[1] > (this.explore && this.stage.classList.contains('atlas') ? (this.stage.classList.contains('narrow') ? 100 : 66) : 0) && pt[1] < STAGE.view.h && !under.some(([l, t, r, b]) => pt[0] > l && pt[0] < r && pt[1] > t && pt[1] < b);
       p.dot.style.display = p.label.style.display = shown ? '' : 'none';

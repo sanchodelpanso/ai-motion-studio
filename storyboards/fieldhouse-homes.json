@@ -5,7 +5,7 @@
   "kind": "lesson",
   "kicker": "Interactive showcase · modular homes",
   "lede": "A fictional maker of modular homes, explored on one drafting sheet: designed, built in a factory, trucked out, set by crane in a day, lived in (showcases/homes/PLAN.md).",
-  "duration": 21,
+  "duration": 28.5,
   "legend": [],
   "categories": {
     "step": {
@@ -48,37 +48,11 @@
       "thumb": 1
     },
     {
-      "id": "overview",
-      "title": "The whole sheet",
-      "short": "The whole sheet",
-      "start": 1.5,
-      "end": 3,
-      "category": "step",
-      "chapter": "sheet",
-      "camera": {
-        "shot": "Axonometric, the drafting sheet",
-        "angle": "Front right, 30° down, orthographic",
-        "move": "Flies across the sheet between drawings; never turns",
-        "transition": "Travels on"
-      },
-      "narration": [
-        {
-          "id": "p1",
-          "pause": "The whole sheet"
-        }
-      ],
-      "visuals": [],
-      "motion": [],
-      "onScreen": [],
-      "composition": "",
-      "thumb": 1
-    },
-    {
       "id": "design",
       "title": "01 Design",
       "short": "01 Design",
-      "start": 3,
-      "end": 4.5,
+      "start": 1.5,
+      "end": 3,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -100,11 +74,141 @@
       "thumb": 1
     },
     {
+      "id": "design-living",
+      "title": "design-living",
+      "short": "design-living",
+      "start": 3,
+      "end": 4.5,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "design-kitchen",
+      "title": "design-kitchen",
+      "short": "design-kitchen",
+      "start": 4.5,
+      "end": 6,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "design-bath",
+      "title": "design-bath",
+      "short": "design-bath",
+      "start": 6,
+      "end": 7.5,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "design-bedroom",
+      "title": "design-bedroom",
+      "short": "design-bedroom",
+      "start": 7.5,
+      "end": 9,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "design-bedroom2",
+      "title": "design-bedroom2",
+      "short": "design-bedroom2",
+      "start": 9,
+      "end": 10.5,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "The camera's move into the step",
+        "transition": ""
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The learner works on this step."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
       "id": "build",
       "title": "02 Build",
       "short": "02 Build",
-      "start": 4.5,
-      "end": 6,
+      "start": 10.5,
+      "end": 12,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -129,8 +233,8 @@
       "id": "build-1",
       "title": "build-1",
       "short": "build-1",
-      "start": 6,
-      "end": 7.5,
+      "start": 12,
+      "end": 13.5,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -155,8 +259,8 @@
       "id": "build-2",
       "title": "build-2",
       "short": "build-2",
-      "start": 7.5,
-      "end": 9,
+      "start": 13.5,
+      "end": 15,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -181,8 +285,8 @@
       "id": "build-3",
       "title": "build-3",
       "short": "build-3",
-      "start": 9,
-      "end": 10.5,
+      "start": 15,
+      "end": 16.5,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -207,8 +311,8 @@
       "id": "build-4",
       "title": "build-4",
       "short": "build-4",
-      "start": 10.5,
-      "end": 12,
+      "start": 16.5,
+      "end": 18,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -233,8 +337,8 @@
       "id": "build-5",
       "title": "build-5",
       "short": "build-5",
-      "start": 12,
-      "end": 13.5,
+      "start": 18,
+      "end": 19.5,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -259,8 +363,8 @@
       "id": "build-wall",
       "title": "02 Build · a wall",
       "short": "02 Build · a wall",
-      "start": 13.5,
-      "end": 15,
+      "start": 19.5,
+      "end": 21,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -285,8 +389,8 @@
       "id": "move",
       "title": "03 Move",
       "short": "03 Move",
-      "start": 15,
-      "end": 16.5,
+      "start": 21,
+      "end": 22.5,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -311,8 +415,8 @@
       "id": "set",
       "title": "04 Set",
       "short": "04 Set",
-      "start": 16.5,
-      "end": 18,
+      "start": 22.5,
+      "end": 24,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -337,8 +441,8 @@
       "id": "set-joint",
       "title": "04 Set · a joint",
       "short": "04 Set · a joint",
-      "start": 18,
-      "end": 19.5,
+      "start": 24,
+      "end": 25.5,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -363,8 +467,8 @@
       "id": "live",
       "title": "05 Live",
       "short": "05 Live",
-      "start": 19.5,
-      "end": 21,
+      "start": 25.5,
+      "end": 27,
       "category": "step",
       "chapter": "sheet",
       "camera": {
@@ -377,6 +481,32 @@
         {
           "id": "p1",
           "pause": "05 Live"
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 1
+    },
+    {
+      "id": "overview",
+      "title": "The whole sheet",
+      "short": "The whole sheet",
+      "start": 27,
+      "end": 28.5,
+      "category": "step",
+      "chapter": "sheet",
+      "camera": {
+        "shot": "Axonometric, the drafting sheet",
+        "angle": "Front right, 30° down, orthographic",
+        "move": "Flies across the sheet between drawings; never turns",
+        "transition": "Travels on"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The whole sheet"
         }
       ],
       "visuals": [],
@@ -1230,5 +1360,166 @@
         }
       }
     ]
+  },
+  "sequence": {
+    "notes": [
+      {
+        "id": "mx4lxdoqegw0",
+        "n": 1,
+        "start": 0,
+        "end": 1.5,
+        "text": "car body is transparent so i could see whels on other side\n[Lesson: step 1 “hero” (hero), preset Cabin, clad Charcoal, roof Gable, road Show, explode Whole, xray Finished, bay Line, site Open lot, hour 12:30, gap Closed, dusk Day, bp Off; at x 81%, y 32% of the lesson; area x 75–87%, y 26–39%; on the 3D picture: village + the 3D picture: village → car → car_1 + the 3D picture: village → car → car_2 + the 3D picture: village → home → a → body + the 3D picture: village → car → car_3]",
+        "at": 1796124121226,
+        "done": {
+          "at": 1796137681066,
+          "reply": "The car's body mesh faced inward, so its near side was not drawn and the far wheels showed through. Turned the right way out; both car models are solid now, here and in Live."
+        }
+      },
+      {
+        "id": "mx4n4pedp0fn",
+        "n": 2,
+        "start": 27,
+        "end": 28.5,
+        "text": "fix car animation sliding aside and not turning properly\n[Lesson: step 2 “The whole sheet” (overview), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray Finished, bay Line, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 86%, y 34% of the lesson; area x 83–89%, y 28–39%; on the 3D picture: access + the 3D picture: access → escort → escort_1]",
+        "at": 1796126142613,
+        "done": {
+          "at": 1796137681067,
+          "reply": "The pilot car now stays on the road, pointed along it: its front axle leads, the rear follows, the wheels spin and steer, and it draws in to the right-hand side as the truck stops. Every road runs on past the stop, so nothing slides off onto the paper. Same in all four sites; truck and pilot keep to the right-hand lane."
+        }
+      },
+      {
+        "id": "mx4n56baernt",
+        "n": 3,
+        "start": 27,
+        "end": 28.5,
+        "text": "why this 2 incosistent with top 3, thiose 2 has white background\n[Lesson: step 2 “The whole sheet” (overview), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray Finished, bay Line, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 28%, y 93% of the lesson; area x 2–53%, y 90–97%; on the “05LiveYour home among its neighbors” button + the “04SetCraned into place in one day” button]",
+        "at": 1796126164534,
+        "done": {
+          "at": 1796137681068,
+          "reply": "The white plates are gone. All five headings are the same: words on the paper, no box, the top three in one row. The small station labels in Build, Move and Set lost their plates too."
+        }
+      },
+      {
+        "id": "mx4n5wcl3ap3",
+        "n": 4,
+        "start": 27,
+        "end": 28.5,
+        "text": "fix animation of this part\n[Lesson: step 2 “The whole sheet” (overview), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray Finished, bay Line, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 51%, y 26% of the lesson; area x 42–61%, y 14–38%; on the 3D picture: factory + the “02BuildBuilt indoors in five stations” button + the 3D picture: factory → line → body + the 3D picture: factory → dotted]",
+        "at": 1796126198277,
+        "done": {
+          "at": 1796137681069,
+          "reply": "Rebuilt. Each module travels down the line as it stands, and at each station its five pieces go on one after another (the gantry carries the walls). Nothing jumps or changes in place any more."
+        }
+      },
+      {
+        "id": "mx4n6lzgyii5",
+        "n": 5,
+        "start": 1.5,
+        "end": 3,
+        "text": "remove roof off option, only whole or apart\n[Lesson: step 3 “01 Design” (design), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray Finished, bay Line, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 85%, y 58% of the lesson; area x 76–93%, y 41–76%; on the 3D picture: studio + the “02Build” button + the “Explode” button]",
+        "at": 1796126231500,
+        "done": {
+          "at": 1796137681070,
+          "reply": "Explode has two stops: Whole and Apart. In Apart the bath core also draws out to the left, so every module shows."
+        }
+      },
+      {
+        "id": "mx4n7l2musmi",
+        "n": 6,
+        "start": 1.5,
+        "end": 3,
+        "text": "clicking on each button should move camera into detalind view with option to detailed CAD\n[Lesson: step 3 “01 Design” (design), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray Finished, bay Line, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 63%, y 62% of the lesson; area x 54–72%, y 52–72%; on the 3D picture: studio → home → d → body + the 3D picture: studio → home → a → roof + the 3D picture: studio → home → a → body + the 3D picture: studio → home → d → roof + the 3D picture: studio → home → a → room → sofa → sofa_1 + the 3D picture: studio → home → b → roof]",
+        "at": 1796126276974,
+        "done": {
+          "at": 1796137681071,
+          "reply": "Each + now flies to its module: the rest of the home fades, its roof lifts, its dimensions and parts are marked. The card switches between 3D model and CAD drawing: plan, two elevations, section, openings schedule, notes, drawn from your choices. Drag to move, scroll to zoom. While the home stands whole the bath core is hidden, so its + shows in Apart (or use the tabs at the top)."
+        }
+      },
+      {
+        "id": "mx4na2lfndxm",
+        "n": 7,
+        "start": 10.5,
+        "end": 12,
+        "text": "remove this casted shade, it casted from wall that is wireframe so it shoud not case shadow\n[Lesson: step 4 “02 Build” (build), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray Finished, bay Line, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 52%, y 12% of the lesson; area x 35–68%, y 1–23%; on the 3D picture: factory]",
+        "at": 1796126392995,
+        "done": {
+          "at": 1796137681072,
+          "reply": "Removed: the hall is drawn in lines only, so it casts no shadow. The dotted roof lines overhead are gone too."
+        }
+      },
+      {
+        "id": "mx4nbdzvvile",
+        "n": 8,
+        "start": 12,
+        "end": 13.5,
+        "text": "revise content of card, not everything is clear and make sense in terms of explanation\n[Lesson: step 5 “build-1” (build-1), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray Finished, bay 01, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 86%, y 28% of the lesson; area x 73–98%, y 4–52%; on the 3D picture: factory + the 3D picture: factory → line → body + the “02 Walls →” button]",
+        "at": 1796126454427,
+        "done": {
+          "at": 1796137681073,
+          "reply": "All five station cards and the wall's rewritten in plain words: what happens here, what is checked, how long it takes on our line against a building site. Each piece has its own line of explanation as it goes in."
+        }
+      },
+      {
+        "id": "mx4ncy4tkz9d",
+        "n": 9,
+        "start": 10.5,
+        "end": 12,
+        "text": "remvoe its not usefull\n[Lesson: step 4 “02 Build” (build), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray Finished, bay Line, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 16%, y 93% of the lesson; area x 2–30%, y 89–98%; on the 3D picture: factory + the chip “MEP & insulation” + the chip “Finished” + the chip “Framing”]",
+        "at": 1796126527181,
+        "done": {
+          "at": 1796137681074,
+          "reply": "X-ray removed from the line, the stations and the wall. The wall section opens with a Closed / Open handle instead."
+        }
+      },
+      {
+        "id": "mx4ndiu2k4tj",
+        "n": 10,
+        "start": 12,
+        "end": 13.5,
+        "text": "fix human models\n[Lesson: step 5 “build-1” (build-1), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray Finished, bay 01, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 16%, y 34% of the lesson; area x 13–20%, y 26–42%; on the 3D picture: factory + the 3D picture: factory → figure]",
+        "at": 1796126554010,
+        "done": {
+          "at": 1796137681075,
+          "reply": "New modelled people: crew in hard hats and vests at work, other people in their own clothes. Used in every drawing; they stand still."
+        }
+      },
+      {
+        "id": "mx4ne68rolyi",
+        "n": 11,
+        "start": 12,
+        "end": 13.5,
+        "text": "we should animate decomposition of each module to explain details of each step construction\n[Lesson: step 5 “build-1” (build-1), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray Finished, bay 01, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 36%, y 62% of the lesson; area x 15–57%, y 43–80%; on the 3D picture: factory]",
+        "at": 1796126584347,
+        "done": {
+          "at": 1796137681076,
+          "reply": "At every station the module comes apart into its five pieces and goes together again in order, each piece numbered, named and explained. It plays by itself; drag the Assembly line or press a number to do it by hand. The same module travels with you from station to station."
+        }
+      },
+      {
+        "id": "mx4nfgc8lyce",
+        "n": 12,
+        "start": 21,
+        "end": 22.5,
+        "text": "fix text placing\n[Lesson: step 11 “03 Move” (move), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray MEP & insulation, bay Line, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 32%, y 51% of the lesson; area x 23–40%, y 42–60%; on the 3D picture: access]",
+        "at": 1796126644088,
+        "done": {
+          "at": 1796137681077,
+          "reply": "The words now run along their road, clear of its edge, in all four sites, and off the way of trucks, trees and the card."
+        }
+      },
+      {
+        "id": "mx4ngpz1l1cg",
+        "n": 13,
+        "start": 21,
+        "end": 22.5,
+        "text": "lets add option instead of sound to switch metric/imperic  system\n[Lesson: step 11 “03 Move” (move), preset Family, clad Signature mix, roof Flat, road Hide, explode Roofs off, xray MEP & insulation, bay Line, site Open lot, hour 08:00, gap Closed, dusk Day, bp Off; at x 84%, y 86% of the lesson; area x 68–99%, y 73–100%; on the 3D picture: access + the header + the “00Sheet” button + the “Price a home” button + the “CAD · Scale 1:50” button + the “Guided tour” button]",
+        "at": 1796126703229,
+        "done": {
+          "at": 1796137681078,
+          "reply": "Imperial / Metric stands in the sound switch's place. It changes every figure: cards, counters, labels, words on the drawings, the CAD and the estimate. The sheet makes no sound now."
+        }
+      }
+    ],
+    "lastNote": 13
   }
 }

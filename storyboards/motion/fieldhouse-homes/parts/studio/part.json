@@ -1,17 +1,73 @@
 {
  "$name": "studio",
  "about": "01 Design: the five module types in a row, the client's home built from the knobs beside them, its explode, the road limits.",
- "size": [6600,4800],
+ "size": [
+  6600,
+  4800
+ ],
  "params": {},
  "channels": {
-  "preset": {"kind":"progress","default":0.6666666666666666,"about":"The home (cabin, studio, family, hillside)"},
-  "clad": {"kind":"progress","default":0,"about":"The cladding (signature mix, birch, sage, charcoal)"},
-  "roof": {"kind":"progress","default":0,"about":"The roof (flat, gable)"},
-  "road": {"kind":"progress","default":0,"about":"The road limits shown"},
-  "explode": {"kind":"progress","default":0.5,"about":"The home whole, roofs off, apart"},
-  "hl": {"kind":"progress","default":0,"about":"A hovered label's piece"},
-  "clock": {"kind":"progress","default":0,"about":"Ambient time"}
+  "preset": {
+   "kind": "progress",
+   "default": 0.6666666666666666,
+   "about": "The home (cabin, studio, family, hillside)"
+  },
+  "clad": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The cladding (signature mix, birch, sage, charcoal)"
+  },
+  "roof": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The roof (flat, gable)"
+  },
+  "road": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The road limits shown"
+  },
+  "explode": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The home: whole → apart"
+  },
+  "hl": {
+   "kind": "progress",
+   "default": 0,
+   "about": "A hovered label's piece"
+  },
+  "clock": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Ambient time"
+  },
+  "mod": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The module looked at (k/5: living, kitchen, bath core, bedroom, second bedroom)"
+  },
+  "detail": {
+   "kind": "progress",
+   "default": 0,
+   "about": "That module looked at close"
+  },
+  "units": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The sheet's units (0 imperial, 1 metric)"
+  },
+  "view": {
+   "kind": "progress",
+   "default": 0,
+   "about": "How the module looked at is drawn (0 the model, 1 its CAD over it)"
+  }
  },
- "code": {"file":"parts/studio/studio.js"},
- "made": {"by":"hand","at":1795889595885}
+ "code": {
+  "file": "parts/studio/studio.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1795889595885
+ }
 }

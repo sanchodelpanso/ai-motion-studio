@@ -34,6 +34,7 @@ PAL = {
     "charcoal": "#4a4744", "steel": "#9b9a96", "concrete": "#c9c6bf", "sage": "#a3ad94", "foliage": "#93a07c",
     "glass": "#d4dcdc", "terra": "#a5503a", "lamp": "#f3e3c2", "rubber": "#2f2d2b", "black": "#2f2e2c", "cream": "#efe9dc",
     "foliage_l": "#a3b572", "foliage_m": "#819b5a", "foliage_d": "#5f7b45", "conifer": "#5e7850", "conifer_d": "#4a6341", "trunk": "#6f5a45", "carpaint": "#b9b7b1", "carpaint2": "#8c9196", "grass": "#a3a66a", "blade": "#7f9070", "stone": "#cfc9bc",
+    "skin_a": "#d8ac8b", "skin_b": "#8a5f45", "skin_c": "#bb8763", "hair_a": "#4b3a2f", "hair_b": "#8a5a3a", "hair_c": "#2f2a27", "vest": "#d08a48", "band": "#f2ead6", "helmet": "#f3efe4", "shirt_a": "#8b949a", "shirt_b": "#b9b2a2", "work": "#555b63", "denim": "#5f7086", "chino": "#b8a688", "top_cream": "#e8dfcd", "top_rust": "#ad6745", "top_sage": "#8f9c82",
     "cab": "#f6f4ef", "chassis": "#8a867f", "mast": "#eeebe5", "jib": "#eeebe5", "cable": "#5d5a56", "tank": "#d9d6cf", "tyre": "#66625c", "rim": "#e6e3dc", "trailer": "#b3afa7", "deck": "#dccaa9", "tint": "#9aa6a8", "board": "#f0ebe0", "beacon": "#e0a34a",
 }
 
@@ -755,7 +756,7 @@ def escort():
     """The pilot car ahead of a wide load: a pickup with an amber light bar and an OVERSIZE LOAD board over its cab
     (lettered by the page), front toward +x, origin on the ground."""
     o = []
-    o.append(box((5.6, 1.95, 0.55), (0, 0, 0.42), "cab", 0.06))                                          # the body's lower half
+    o.append(box((5.6, 1.95, 0.52), (0, 0, 0.42), "cab", 0.06))                                          # the body's lower half
     o.append(prism([(-0.3, 0.97), (1.6, 0.97), (2.55, 1.05), (2.8, 0.97), (2.8, 0.9), (-0.3, 0.9)], -0.97, 0.97, "cab", 0.05, 2))
     o.append(prism([(-0.25, 0.97), (1.25, 0.97), (0.95, 1.82), (-0.2, 1.82)], -0.92, 0.92, "cab", 0.08, 3))   # the cab
     o.append(prism([(1.2, 1.05), (0.93, 1.76), (0.9, 1.76), (1.17, 1.05)], -0.86, 0.86, "tint", 0.0))
@@ -765,10 +766,10 @@ def escort():
     for sy in (-1, 1):
         o.append(box((2.4, 0.08, 0.42), (-1.6, sy * 0.94, 0.97), "cab", 0.02))
     o.append(box((0.08, 1.95, 0.42), (-2.78, 0, 0.97), "cab", 0.02))
+    # (its wheels are a piece of their own, wheel_escort: the page places four, spins them and steers the front pair)
     for x in (1.75, -1.75):
         for sy in (-1, 1):
-            o.append(cyl(0.38, 0.28, (x, sy * 0.86, 0.38), "rubber", axis="y", seg=22))
-            o.append(cyl(0.22, 0.3, (x, sy * 0.86, 0.38), "rim", axis="y", seg=16))
+            o.append(cyl(0.44, 0.06, (x, sy * 0.955, 0.4), "charcoal", axis="y", seg=26))                  # its arch
     o.append(box((0.3, 1.5, 0.1), (0.4, 0, 1.82), "chassis", 0.02))                                    # the light bar
     for y in (-0.55, -0.2, 0.2, 0.55):
         o.append(box((0.2, 0.25, 0.1), (0.4, y, 1.92), "beacon", 0.02))
@@ -780,6 +781,11 @@ def escort():
         o.append(box((0.06, 0.3, 0.12), (2.82, sy * 0.72, 0.75), "lamp", 0.02))
         o.append(box((0.05, 0.2, 0.14), (-2.82, sy * 0.78, 0.8), "terra", 0.02))
     piece("escort", o)
+    w = [cyl(0.38, 0.26, (0, 0, 0), "rubber", axis="y", seg=26), cyl(0.23, 0.28, (0, 0, 0), "rim", axis="y", seg=20)]
+    for k in range(5):
+        a = k * math.tau / 5
+        w.append(box((0.07, 0.29, 0.07), (math.cos(a) * 0.14, 0, math.sin(a) * 0.14 - 0.035), "charcoal", 0.01))
+    piece("wheel_escort", w)
 
 
 def crawler():
@@ -1010,6 +1016,9 @@ def car(name="car", paint="carpaint", roof=1.42, cab=(-1.45, 1.0), rake=(0.5, 0.
             bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
     bm.faces.new(rings[0]); bm.faces.new(list(reversed(rings[-1])))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    # (recalculated, the shell may still face inward: the page then draws its far side, the wheels seen through it)
+    if bm.calc_volume(signed=True) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
     body = obj_from(bm, "body", paint, smooth=True)
     m = body.modifiers.new("e", "EDGE_SPLIT"); m.split_angle = math.radians(38)
     o = [body]
@@ -1048,6 +1057,177 @@ def car(name="car", paint="carpaint", roof=1.42, cab=(-1.45, 1.0), rake=(0.5, 0.
         o.append(box((0.12, 0.16, 0.09), (cab[1] - .34, sy * 0.97, belt + .04), paint, 0.03))               # mirrors
     o.append(box((0.06, 1.2, 0.16), (hl - .03, 0, 0.3), "charcoal", 0.02)); o.append(box((0.06, 1.3, 0.14), (-hl + .03, 0, 0.32), "charcoal", 0.02))
     return piece(name, o)
+
+
+# ---------------------------------------------------------------- people: scale figures with a body under their clothes
+
+
+def grown(prims, material, voxel=0.011, smooth=6, tris=None):
+    """Round-ended limbs ('c', a, ra, b, rb) and ellipsoids ('e', centre, (rx, ry, rz)[, pitch]) grown into one skin: a
+    voxel remesh of them all, smoothed, thinned."""
+    objs = []
+    for p in prims:
+        bm = bmesh.new()
+        if p[0] == "c":
+            a, ra, b, rb = Vector(p[1]), p[2], Vector(p[3]), p[4]
+            d = b - a
+            n = max(2, int(d.length / 0.03))
+            for i in range(n + 1):
+                t = i / n
+                bmesh.ops.create_icosphere(bm, subdivisions=2, radius=ra + (rb - ra) * t, matrix=Matrix.Translation(a + d * t))
+        else:
+            c, r = Vector(p[1]), p[2]
+            m = Matrix.Translation(c) @ Matrix.Rotation(p[3] if len(p) > 3 else 0, 4, "Y") @ Matrix.Diagonal((*r, 1))
+            bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1, matrix=m)
+        objs.append(obj_from(bm, "grown", material, smooth=True))
+    o = join("grown", objs)
+    m = o.modifiers.new("v", "REMESH"); m.mode = "VOXEL"; m.voxel_size = voxel; m.use_smooth_shade = True
+    if smooth:
+        m = o.modifiers.new("s", "SMOOTH"); m.factor = 0.5; m.iterations = smooth
+    if tris:
+        bpy.context.view_layer.objects.active = o
+        for mm in list(o.modifiers):
+            bpy.ops.object.modifier_apply(modifier=mm.name)
+        n = sum(len(p.vertices) - 2 for p in o.data.polygons)
+        if n > tris:
+            d = o.modifiers.new("d", "DECIMATE"); d.ratio = tris / n
+    return o
+
+
+# a pose: where each joint is (m; x forward, y to the person's left, z up): hips, chest, neck, head, then for the left and
+# right side [knee, ankle], [elbow, wrist]
+POSES = {
+    "stand": dict(hip=(0, 0, .93), chest=(.005, 0, 1.28), neck=(.01, 0, 1.49), head=(.03, 0, 1.63),
+                  legs=[[(.02, .1, .5), (-.02, .12, .09)], [(.06, -.12, .5), (.03, -.17, .09)]],
+                  arms=[[(-.03, .255, 1.13), (.05, .265, .88)], [(-.02, -.255, 1.13), (.07, -.26, .88)]]),
+    "tablet": dict(hip=(0, 0, .93), chest=(.01, 0, 1.28), neck=(.03, 0, 1.49), head=(.075, 0, 1.62),
+                   legs=[[(.02, .1, .5), (-.03, .13, .09)], [(.06, -.11, .5), (.04, -.15, .09)]],
+                   arms=[[(-.01, .25, 1.14), (.26, .13, 1.13)], [(-.01, -.25, 1.14), (.25, -.1, 1.12)]]),
+    "guide": dict(hip=(0, 0, .93), chest=(.02, 0, 1.28), neck=(.03, 0, 1.49), head=(.03, 0, 1.64),
+                  legs=[[(.1, .11, .52), (.12, .14, .09)], [(-.04, -.12, .5), (-.18, -.16, .1)]],
+                  arms=[[(.2, .27, 1.5), (.38, .23, 1.74)], [(.22, -.26, 1.46), (.42, -.2, 1.66)]]),
+    "point": dict(hip=(0, 0, .93), chest=(.0, 0, 1.28), neck=(.01, 0, 1.49), head=(.03, 0, 1.63),
+                  legs=[[(.04, .1, .5), (.02, .14, .09)], [(.02, -.11, .5), (-.05, -.15, .09)]],
+                  arms=[[(-.03, .25, 1.13), (.1, .21, .93)], [(.22, -.26, 1.37), (.47, -.29, 1.4)]]),
+    "drill": dict(hip=(0, 0, .91), chest=(.05, 0, 1.25), neck=(.09, 0, 1.45), head=(.13, 0, 1.58),
+                  legs=[[(.14, .1, .5), (.1, .13, .09)], [(-.02, -.12, .49), (-.17, -.15, .1)]],
+                  arms=[[(.14, .24, 1.12), (.38, .08, 1.15)], [(.07, -.25, 1.1), (.33, -.08, 1.15)]]),
+    "kneel": dict(hip=(-.06, 0, .5), chest=(.1, 0, .8), neck=(.2, 0, .99), head=(.27, 0, 1.1),
+                  legs=[[(.33, .12, .5), (.27, .13, .09)], [(.12, -.11, .1), (-.3, -.12, .08)]],
+                  arms=[[(.36, .22, .66), (.5, .1, .42)], [(.32, -.22, .64), (.48, -.06, .4)]]),
+    "walk": dict(hip=(0, 0, .92), chest=(.03, 0, 1.27), neck=(.05, 0, 1.48), head=(.08, 0, 1.62),
+                 legs=[[(.19, .09, .54), (.28, .1, .13)], [(-.03, -.09, .5), (-.3, -.1, .2)]],
+                 arms=[[(-.14, .24, 1.15), (-.16, .22, .9)], [(.11, -.24, 1.15), (.26, -.2, .97)]]),
+    "pocket": dict(hip=(0, 0, .93), chest=(.0, 0, 1.28), neck=(.01, 0, 1.49), head=(.02, 0, 1.63),
+                   legs=[[(.01, .09, .5), (-.02, .1, .09)], [(.08, -.13, .5), (.06, -.2, .09)]],
+                   arms=[[(-.08, .27, 1.15), (.04, .18, .93)], [(-.03, -.25, 1.13), (.03, -.27, .87)]]),
+}
+
+
+def person(name, pose, skin, top, bottom, hair=None, helmet=None, vest=False, shoe="charcoal", prop=None, height=1.75):
+    """Someone standing at their feet's middle, looking along +x: a body grown from the pose, in clothes of their own."""
+    J = POSES[pose]
+    hip, chest, neck, head = (Vector(J[k]) for k in ("hip", "chest", "neck", "head"))
+    up = (chest - hip).normalized()
+    lean = math.atan2(up.x, up.z)
+    sh = [chest + up * .12 + Vector((0, s * .175, 0)) for s in (1, -1)]
+    hp = [hip + Vector((0, s * .085, -.02)) for s in (1, -1)]
+    o = []
+    # the top: chest, waist, the sleeves to the wrist
+    def trunk(dx=0.0, dy=0.0, lo=.0, hi=1.0):
+        # the trunk in slices from the hips to under the arms: its profile a waist between hips and chest
+        prof = [(0, .112, .152), (.35, .1, .134), (.7, .114, .162), (1, .1, .15)]
+        out = []
+        for i in range(12):
+            f = lo + (hi - lo) * i / 11
+            k = next(j for j in range(3) if f <= prof[j + 1][0] + 1e-9)
+            u = (f - prof[k][0]) / (prof[k + 1][0] - prof[k][0])
+            u = u * u * (3 - 2 * u)
+            rx, ry = (prof[k][m] + (prof[k + 1][m] - prof[k][m]) * u for m in (1, 2))
+            c = (hip + up * .02).lerp(chest + up * .12, f)
+            out.append(("e", c, (rx + dx, ry + dy, .075), lean))
+        return out
+    t = trunk() + [("c", sh[0], .064, sh[1], .064), ("c", chest + up * .13, .085, neck - up * .02, .056)]
+    for s, (el, wr) in zip(sh, J["arms"]):
+        el, wr = Vector(el), Vector(wr)
+        t += [("c", s, .06, el, .046), ("c", el, .046, wr, .036)]
+    o.append(grown(t, top, tris=1500))
+    if vest:
+        # a vest over it: the trunk alone, a little larger, two pale bands round it
+        v = trunk(.014, .01, .08) + [("c", sh[0] * .8 + chest * .2 + up * .02, .066, sh[1] * .8 + chest * .2 + up * .02, .066)]
+        o.append(grown(v, "vest", tris=900))
+        for f in (-.0, -.14):
+            c = chest + up * f
+            bm = bmesh.new()
+            bmesh.ops.create_cone(bm, cap_ends=False, segments=28, radius1=1, radius2=1, depth=.032)
+            bmesh.ops.transform(bm, matrix=Matrix.Translation(c) @ Matrix.Rotation(lean, 4, "Y") @ Matrix.Diagonal((.134 if f > -.1 else .122, .176 if f > -.1 else .156, 1, 1)), verts=bm.verts)
+            o.append(obj_from(bm, "band", "band", smooth=True))
+    # the trousers
+    b = [("e", hip, (.112, .155, .12), lean)]
+    for h0, (kn, an) in zip(hp, J["legs"]):
+        kn, an = Vector(kn), Vector(an)
+        b += [("c", h0, .088, kn, .064), ("c", kn, .064, an + Vector((0, 0, .03)), .05)]
+    o.append(grown(b, bottom, tris=1300))
+    # shoes, along the shin's own turn
+    for (kn, an) in J["legs"]:
+        kn, an = Vector(kn), Vector(an)
+        flat = an.z < .12
+        toe = an + (Vector((.15, 0, -.045)) if flat else Vector((.12, 0, -.1)) if an.x < 0 else Vector((.15, 0, .02)))
+        heel = an + (Vector((-.04, 0, -.04)) if flat else Vector((-.05, 0, -.02)))
+        o.append(grown([("c", heel, .045, toe, .04), ("c", an, .05, heel, .045)], shoe, smooth=3, tris=260))
+    # skin: head, neck, hands
+    f = [("e", head, (.094, .08, .115)), ("e", head + Vector((.022, 0, -.065)), (.07, .062, .06)), ("c", neck - up * .03, .052, head - Vector((.01, 0, .06)), .05), ("e", head + Vector((.098, 0, -.015)), (.016, .014, .024))]
+    f += [("e", head + Vector((-.005, s * .082, -.01)), (.02, .012, .03)) for s in (1, -1)]
+    o.append(grown(f, skin, voxel=.008, smooth=3, tris=700))
+    for (el, wr) in J["arms"]:
+        el, wr = Vector(el), Vector(wr)
+        d = (wr - el).normalized()
+        o.append(grown([("c", wr, .032, wr + d * .07, .036), ("c", wr + d * .07, .034, wr + d * .12, .024)], skin, voxel=.008, smooth=2, tris=160))
+    if helmet:
+        # a hard hat: its shell, a ridge, the brim out to the front
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=14, radius=1)
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, .05), plane_no=(0, 0, -1), clear_outer=True)
+        bmesh.ops.transform(bm, matrix=Matrix.Translation(head + Vector((-.005, 0, .015))) @ Matrix.Diagonal((.128, .11, .125, 1)), verts=bm.verts)
+        o.append(obj_from(bm, "hat", helmet, smooth=True))
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=28, radius1=1, radius2=1, depth=.014)
+        bmesh.ops.transform(bm, matrix=Matrix.Translation(head + Vector((.02, 0, .024))) @ Matrix.Diagonal((.158, .12, 1, 1)), verts=bm.verts)
+        o.append(obj_from(bm, "brim", helmet))
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=1)
+        bmesh.ops.transform(bm, matrix=Matrix.Translation(head + Vector((-.005, 0, .022))) @ Matrix.Diagonal((.13, .02, .13, 1)), verts=bm.verts)
+        o.append(obj_from(bm, "ridge", helmet, smooth=True))
+    elif hair:
+        h = [("e", head + Vector((-.018, 0, .035)), (.099, .09, .097)), ("e", head + Vector((-.05, 0, -.02)), (.062, .084, .09))]
+        if hair == "hair_b":
+            h += [("e", head + Vector((-.055, 0, -.07)), (.055, .082, .1))]
+        o.append(grown(h, hair, voxel=.009, smooth=3, tris=420))
+    if prop == "tablet":
+        w = (Vector(J["arms"][0][1]) + Vector(J["arms"][1][1])) / 2
+        p = box((.02, .25, .18), (0, 0, -.09), "charcoal", .006)
+        p.matrix_world = Matrix.Translation(w + Vector((.1, 0, .05))) @ Matrix.Rotation(-.75, 4, "Y")
+        bpy.context.view_layer.update(); p.data.transform(p.matrix_world); p.matrix_world = Matrix.Identity(4)
+        o.append(p)
+    if prop == "drill":
+        w = (Vector(J["arms"][0][1]) + Vector(J["arms"][1][1])) / 2 + Vector((.09, 0, .02))
+        o.append(box((.2, .06, .07), (w.x, w.y, w.z), "terra", .012)); o.append(cyl(.012, .14, (w.x + .16, w.y, w.z + .035), "steel", axis="x", seg=10)); o.append(box((.05, .05, .14), (w.x - .05, w.y, w.z - .13), "charcoal", .012))
+    for x in o:
+        x.data.transform(Matrix.Scale(height / 1.75, 4))
+    return piece(name, o)
+
+
+def people():
+    person("worker_a", "tablet", "skin_a", "shirt_a", "work", helmet="helmet", vest=True, prop="tablet")
+    person("worker_b", "guide", "skin_b", "shirt_b", "denim", helmet="helmet", vest=True)
+    person("worker_c", "kneel", "skin_a", "shirt_b", "work", helmet="helmet", vest=True)
+    person("worker_d", "point", "skin_c", "shirt_a", "work", helmet="helmet", vest=True)
+    person("worker_e", "drill", "skin_b", "shirt_a", "denim", helmet="helmet", vest=True, prop="drill")
+    person("person_a", "stand", "skin_a", "top_cream", "denim", hair="hair_a")
+    person("person_b", "walk", "skin_b", "top_rust", "chino", hair="hair_c", shoe="white")
+    person("person_c", "pocket", "skin_c", "top_sage", "work", hair="hair_b")
+    person("person_d", "point", "skin_a", "top_sage", "chino", hair="hair_b")
+    person("person_e", "stand", "skin_c", "top_rust", "denim", hair="hair_a", height=1.24, shoe="white")
 
 
 def row_preview(path, names, step=3.0, scale=22):
@@ -1106,6 +1286,7 @@ def build():
     blades("grass_a", 0.95, 34, 3, "grass", width=0.1, curl=.7); blades("grass_b", 0.7, 26, 7, "grass", width=0.09, curl=.9, splay=.7)
     blades("spiky_a", 0.85, 14, 5, "blade", width=0.2, splay=.6, curl=.12); blades("spiky_b", 0.6, 12, 12, "blade", width=0.17, splay=.8, curl=.2)
     shrub("ground_a", 0.5, 14, n=4, squash=.42); shrub("ground_b", 0.36, 23, n=3, squash=.5)
+    people()
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.object.select_all(action="DESELECT")
     for o in PIECES:
@@ -1123,6 +1304,8 @@ def build():
         truck_preview(sys.argv[sys.argv.index('--preview') + 1])
     if '--plants' in sys.argv:
         row_preview(sys.argv[sys.argv.index('--plants') + 1], ['car', 'car_b', 'shrub_a', 'grass_a', 'grass_b', 'spiky_a', 'spiky_b', 'ground_a', 'ground_b', 'shrub_c'], step=2.6, scale=27)
+    if '--people' in sys.argv:
+        row_preview(sys.argv[sys.argv.index('--people') + 1], ['worker_a', 'worker_b', 'worker_c', 'worker_d', 'worker_e', 'person_a', 'person_b', 'person_c', 'person_d', 'person_e', 'car', 'escort'], step=1.5, scale=15)
     if '--machines' in sys.argv:
         machines_preview(sys.argv[sys.argv.index('--machines') + 1])
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "data", "fieldhouse-kit.blend"))

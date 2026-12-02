@@ -4,7 +4,7 @@
 // chips) dims the sun and the paper, lights the windows warm, and lamps glow by the doors. In cm; the drawing lies at
 // LAYOUT.live on the sheet.
 // Channels: preset, clad, roof (the client's home), dusk (0 day → 1 evening), hl (a hotspot's piece: 1 your roof's
-// solar array, 2 your glazing, 3 your deck; 11-16 a neighbour, ringed), clock (people walking, cloud shadows drifting).
+// solar array, 2 your glazing, 3 your deck; 11-16 a neighbour, ringed), clock (trees swaying, cloud shadows drifting).
 // Anchors: yours, y-roof, y-glass, y-deck, plus one for each neighbour (n-1 … n-6).
 // The evening (2026-11-29): the paper a deep slate-blue wash (the look's dusk), long warm pools of light out of every
 // window, soffit and path lights, the neighbours dimmed so the client's home leads; by day, faint cloud shadows drift
@@ -21,7 +21,7 @@ const HOUSES = [
 ];
 
 function build(p) {
-  const root = new THREE.Group(), g = new THREE.Group(), A = {}, S = { key: '', halos: [], pools: [], walkers: [] };
+  const root = new THREE.Group(), g = new THREE.Group(), A = {}, S = { key: '', halos: [], pools: [] };
   root.userData.anchors = A; root.userData.state = S; g.position.set(O[0], 0, O[1]); root.add(g); S.g = g; stageOf(g, O[0], O[1]);
   const pads = [[YOURS[0], YOURS[2], 1900, 1600, 5], ...HOUSES.map(([x, z, t], i) => { const w = Math.abs(Math.sin(t)) > .5 ? [1500, 1800] : [1800, 1500]; return [x, z, w[0], w[1], i + 11]; })];
   // ---- the gravel road: a stippled band round the client's lot and out to the drawing's edges, under the lawns
@@ -70,8 +70,8 @@ function build(p) {
   ];
   S.lanes = lanes.map(pts => new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 2, z)), false, 'centripetal', .5));
   for (const c of S.lanes) { const seg = []; for (let i = 0; i < 120; i++) seg.push(c.getPointAt(i / 120).toArray(), c.getPointAt((i + 1) / 120).toArray()); g.add(dotted(seg, { col: P.line, w: 1.1, dash: 26, gap: 22, opacity: .55 })); const e = c.getPointAt(.97), d = c.getTangentAt(.97); g.add(arrowHead([e.x, 3, e.z], [d.x, d.z], P.line, .9)); }
-  // (two walkers, each back and forth on a stretch of road east and north of the client's lot: none through the opening's title)
-  for (const [lane, a, b, speed, ph] of [[0, .86, .97, .03, 0], [1, .83, .96, .03, .5]]) { const f = figure({ h: 175, pose: 'walk' }); g.add(f); S.walkers.push({ f, lane, a, b, speed, ph }); }
+  // people by the road and in the gardens, standing (none through the opening's title, none walking on the spot)
+  peopleAt(g, [['person_c', 2300, 420, 2.6], ['person_a', 2230, 480, .4], ['person_b', 260, -1000, 1.2], ['person_e', 480, 1060, .9], ['person_d', 405, 1110, .5]]);
   // path lights: a low bollard every 7 m along each lane, its glow and its pool at evening
   S.paths = [];
   for (const c of S.lanes) for (let u = .06; u < .96; u += .085) { const q = c.getPointAt(u), d = c.getTangentAt(u), x = q.x - d.z * 265, z = q.z + d.x * 265; const post = pbox(10, 70, 10, FH.bollard ??= mat('#5d5a56')); post.position.set(x, 0, z); g.add(post); const gl = glow('#ffc070', 180, 0); gl.position.set(x, 72, z); g.add(gl); const pl = pool('#ffc070', 360, 0); pl.position.set(x, .6, z); g.add(pl); S.paths.push(gl, pl); }
@@ -195,7 +195,6 @@ function update(root, p, ch) {
   // ---- people on the paths
   const t = unsmooth(ch.clock ?? 0) * 600;
   sway(S, t);
-  for (const w of S.walkers) { const c = S.lanes[w.lane], k = ((t * w.speed + w.ph) % 2 + 2) % 2, fwd = k < 1, u = w.a + (w.b - w.a) * (fwd ? k : 2 - k), q = c.getPointAt(u), d = c.getTangentAt(u); w.f.position.set(q.x - d.z * 150, 0, q.z + d.x * 150); w.f.rotation.y = Math.atan2(-d.z, d.x) + (fwd ? 0 : Math.PI); }
   A.yours = [O[0] + YOURS[0], Math.max(...S.home.mods.map(m => m.userData.rest[1])) + 560, O[1] + YOURS[2]];
   const ya = S.yAnch ?? {}; A['y-roof'] = ya.roof ? [O[0] + ya.roof[0], ya.roof[1], O[1] + ya.roof[2]] : null; A['y-glass'] = ya.glass ? [O[0] + ya.glass[0], ya.glass[1], O[1] + ya.glass[2]] : null; A['y-deck'] = ya.deck ? [O[0] + ya.deck[0], ya.deck[1], O[1] + ya.deck[2]] : null;
   S.mine.emissiveIntensity = Math.max(S.mine.emissiveIntensity, hl === 2 ? 1.2 : 0); if (hl === 2 && dk < .02) { S.mine.opacity = .6; S.mine.color.set('#ffd089'); }

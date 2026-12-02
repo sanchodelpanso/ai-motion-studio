@@ -31,7 +31,7 @@ function build(p) {
   // ---- the ground: contours with the pads cut out (the home's, the crane's), gravel on them
   g.add(groundOf({ pads: [[0, 0, 2000, 1700, 5], [MC.at[0], MC.at[2], 900, 1800, 6]], hills: [[-2400, -2600, 2400, 6], [2800, 1600, 2200, 4.5], [800, -3900, 1500, 3], [-2600, 3600, 1300, 2.5]], step: .2, tilt: 1.2 }));
   treesAt(g, [[-200, -2100, 700, 'round', 2], [-3600, 1100, 640, 'round', 3], [-2900, 2500, 520, 'bare', 4], [2000, 100, 480, 'bare', 8]]);
-  peopleAt(g, [[-700, 640, -.6], [600, 640, 2.2, 'walk'], [-1050, 1000, .9]]);
+  peopleAt(g, [['worker_d', -700, 640, .6], ['worker_b', 640, 640, 2.4], ['worker_a', -1050, 1000, .9]]);
   // the wooded site's pines round the pad (shown for that site): behind and beside it, never over the day line or the
   // next stage's mark
   S.woods = new THREE.Group(); { const list = [[-2000, -1400, 760], [-1930, -1100, 680], [-2040, -850, 820], [3050, -800, 780], [3250, -650, 660], [2900, -1000, 720], [2600, -1250, 600]].map(([sx, sy, h], i) => [...onSheet(sx, sy), h, 'pine', i + 3]); treesAt(S.woods, list); } g.add(S.woods); S.woods.visible = false;

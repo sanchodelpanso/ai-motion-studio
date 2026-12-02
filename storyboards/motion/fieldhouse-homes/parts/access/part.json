@@ -1,15 +1,48 @@
 {
  "$name": "access",
  "about": "03 Move: the site access simulator: how a Fieldhouse reaches four kinds of land (an open lot, a wooded lane, a steep site, a low bridge), the escort, the low-bed and the client's wrapped module looping on the clock.",
- "size": [6600,4800],
+ "size": [
+  6600,
+  4800
+ ],
  "params": {},
  "channels": {
-  "site": {"kind":"progress","default":0,"about":"The kind of site (open lot, wooded, steep, low bridge)"},
-  "preset": {"kind":"progress","default":0.6666666666666666,"about":"The home"},
-  "clad": {"kind":"progress","default":0,"about":"The cladding"},
-  "roof": {"kind":"progress","default":0,"about":"The roof (a gable rides hinged flat)"},
-  "clock": {"kind":"progress","default":0,"about":"Ambient time"}
+  "site": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The kind of site (open lot, wooded, steep, low bridge)"
+  },
+  "preset": {
+   "kind": "progress",
+   "default": 0.6666666666666666,
+   "about": "The home"
+  },
+  "clad": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The cladding"
+  },
+  "roof": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The roof (a gable rides hinged flat)"
+  },
+  "clock": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Ambient time"
+  },
+  "units": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The sheet's units (0 imperial, 1 metric)"
+  }
  },
- "code": {"file":"parts/access/access.js"},
- "made": {"by":"hand","at":1796000000000}
+ "code": {
+  "file": "parts/access/access.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1796000000000
+ }
 }

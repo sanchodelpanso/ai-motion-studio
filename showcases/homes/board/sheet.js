@@ -13,7 +13,7 @@ function build(p) {
   // and down from its top: over the drawing's top left; under the panel for Set and Live, whose crane and village rise
   // to their panels' tops while the process line runs between the rows
   // (Design's further in from its panel's left, whose edge is the card's own on the whole sheet: its circle off the frame line)
-  const HEAD = { design: [1700, 330], set: [1300, H + 640], live: [1300, H + 640] };
+  const HEAD = { design: [1700, 420], set: [1300, H + 640], live: [1300, H + 640] };
   const rules = [], ticks = [];
   for (const [id, [sx, sy]] of Object.entries(LAYOUT.sheet)) {
     const l = sx - W / 2, r = sx + W / 2, t = sy - H / 2, b = sy + H / 2;

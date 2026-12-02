@@ -271,6 +271,8 @@ export class Counters {
     this.when.textContent = first?.length ? first.join(' · ') : '';
     const t0 = performance.now();
     // a counter with no value there shows a dash at once, and counts from 0 when it has one again
+    // (a unit that follows a knob: the sheet's units switched)
+    for (const r of this.rows) if (r.c.unitBy) r.c = { ...r.c, unit: r.c.unitBy.units[knobs[r.c.unitBy.knob] ?? 0] ?? r.c.unit };
     for (const r of this.rows) { r.from = Number.isFinite(r.shown) ? r.shown : 0; r.to = valueOf(r.c, knobs); r.t0 = t0; if (now || !Number.isFinite(r.to)) { r.shown = r.from = Number.isFinite(r.to) ? r.to : 0; r.num.textContent = format(r.c, r.to); } }
     // a label that follows a knob
     for (const r of this.rows) if (r.c.labelBy && r.lab) r.lab.textContent = r.c.labelBy.labels[knobs[r.c.labelBy.knob] ?? 0] ?? r.c.label;

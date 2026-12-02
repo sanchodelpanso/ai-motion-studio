@@ -194,8 +194,9 @@ export class LessonPlayer extends HTMLElement {
         cta: (id, d) => this.cta(id, d),
         hover: ch => { this.hoverCh = ch ?? (this.hoverCh ? [this.hoverCh[0], this.hoverCh[1], 0] : null); this.invalidate(); },
         orbit: deg => this.orbitTo(deg),
+        drawing: (node, name) => this.stage?.drawing(node, name) ?? null,
         tour: cmd => this.tourCmd(cmd),
-        knob: (name, i) => this.setKnob(name, i, 'input'),
+        knob: (name, i) => { this.fromHere(name); this.setKnob(name, i, 'input'); },
         drag: (name, on) => { if (on) this.dragging.add(name); else { this.dragging.delete(name); this.armHold(); } },
       },
       knob: (name, i) => this.setKnob(name, i, 'input'),
@@ -251,6 +252,8 @@ export class LessonPlayer extends HTMLElement {
     ui.voice = voice;
     // a piece that starts quiet stays so until the visitor turns sound on (their choice is kept from then)
     if (lesson.sound === 'off') { let chosen = false; try { chosen = localStorage.getItem('lesson-player:muted') !== null; } catch { /* storage off */ } if (!chosen) this.sound.muted = true; }
+    // (a drafting sheet whose title block has no sound switch has no sound: none kept on from a visit when it had one)
+    if (lesson.skin === 'drafting' && lesson.sound === 'off' && !lesson.drafting?.sound) this.sound.muted = true;
     ui.setMuted(this.sound.muted);
     // a part may ask for a sound of the world (a module seating on its piers): only while this player is the page's
     (globalThis as { __lessonSound?: (kind: string) => void }).__lessonSound = kind => { if (kind === 'thud' && this.isConnected) this.sound.thud(); };
@@ -549,6 +552,13 @@ export class LessonPlayer extends HTMLElement {
     }
     this.save();
     this.invalidate();
+  }
+
+  /** A knob whose handle stands where a play left it (Handle.now): taken up from there, so a press on the stop it was left at is a turn of it. */
+  private fromHere(name: string) {
+    const at = this.ui?.atlas?.stopOf(name), n = this.lesson!.knobs[name]?.stops.length ?? 0;
+    if (at === undefined || n < 2 || at === this.state.knobs[name]) return;
+    this.state.knobs[name] = at; this.shown[name] = at / (n - 1); this.springs.delete(name);
   }
 
   /** What a knob goal accepts, as the knob's stop indexes [lowest, highest]: one stop, or a range. */
@@ -1265,6 +1275,14 @@ export class LessonPlayer extends HTMLElement {
   };
   /** Escape with nothing focused in the piece (a form just closed took the focus with it): as if pressed inside it. */
   private onKey = (e: KeyboardEvent) => {
+    // ← and → walk the drafting skin's route, as its Back and Next do (not while typing; a handle or chips take them
+    // themselves, and stop them or mark them used)
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && this.ui && !e.metaKey && !e.ctrlKey && !e.altKey && !e.defaultPrevented) {
+      const a = document.activeElement, inner = this.shadowRoot?.activeElement;
+      const free = (!a || a === document.body || a === document.documentElement || a === this) && !inner?.matches('input, textarea, select, [contenteditable]');
+      if (free && this.ui.routeKey(e.key === 'ArrowRight' ? 1 : -1)) { this.tourCmd('pause'); e.preventDefault(); }
+      return;
+    }
     if (e.key !== 'Escape' || !this.ui?.atlas || !this.explore) return;
     const a = document.activeElement;
     if (a && a !== document.body && a !== document.documentElement) return;

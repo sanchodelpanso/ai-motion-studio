@@ -293,6 +293,10 @@ const PRESETS = {
 // a module's room by name, as the drawings letter it; a module's size in feet and inches
 const ROOM_NAMES = { living: 'Living', kitchen: 'Kitchen', bath: 'Bath core', bedroom: 'Bedroom', study: 'Study', porch: 'Porch' };
 function feet(cm) { const inch = Math.round(cm / 2.54), f = Math.floor(inch / 12), i = inch - f * 12; return `${f}′-${i}″`; }
+/** The same in the sheet's units (the title block's switch): metric, in metres to the centimetre. */
+function lengthOf(cm, metric) { return metric ? `${(cm / 100).toFixed(2)} m` : feet(cm); }
+/** A floor's area in the sheet's units, from its sides in cm. */
+function areaOf(a, b, metric) { return metric ? `${Math.round(a * b / 1e4)} m²` : `${Math.floor(a * b / 929.03)} sq ft`; }
 const PRESET_IDS = ['cabin', 'standard', 'family', 'compound'];
 /** What a choice of knobs builds: the preset's modules in the chosen cladding (mix: each its own) and roof (gable on the top modules). */
 function homeSpec(pi, ci, ri) {
@@ -329,17 +333,17 @@ const FURNISH = {
   living: [['rug_living', -250, 30], ['sofa', -250, -118], ['coffee_table', -250, 30, Math.PI / 2], ['lounge', -60, 70, -2.3], ['ottoman', -450, 60, .3], ['side_table', -420, -130], ['vase', -420, -130, 0, 55],
     ['plant_tall', -545, -140], ['pillows', -250, -110, 0, 44, .8], ['dining_table', 300, -10], ['dining_chair', 240, -85], ['dining_chair', 300, -85], ['dining_chair', 360, -85],
     ['dining_chair', 240, 65, Math.PI], ['dining_chair', 300, 65, Math.PI], ['dining_chair', 360, 65, Math.PI], ['pendant', 300, -10, 0, 150], ['vase', 300, -10, 0, 75, .7], ['plant_small', 535, 150]],
-  kitchen: [['stair', -360, 140], ['kitchen', 130, -160], ['fridge', 330, -158], ['island', 110, 20], ['bar_stool', 50, 95], ['bar_stool', 110, 95], ['bar_stool', 170, 95], ['bath', 560, -140, -Math.PI / 2], ['plant_small', -20, -165, 0, 90, .6]],
+  kitchen: [['kitchen', 130, -160], ['fridge', 330, -158], ['island', 110, 20], ['bar_stool', 50, 95], ['bar_stool', 110, 95], ['bar_stool', 170, 95], ['bath', 560, -140, -Math.PI / 2], ['plant_small', -20, -165, 0, 90, .6]],
   bedroom: [['rug_bed', -210, 10], ['bed', -210, -85], ['side_table', -340, -160, 0, 0, .8], ['side_table', -80, -160, 0, 0, .8], ['vase', -340, -160, 0, 44, .6], ['wardrobe', 340, -160], ['desk', 80, 150, Math.PI], ['dining_chair', 80, 95],
-    ['lounge', -440, 90, 2.2], ['plant_tall', 480, 120, 0, 0, .9], ['shelves', -505, -100, Math.PI / 2], ['books', -505, -100, Math.PI / 2, 100, .6]],
+    ['lounge', -440, 90, 2.2], ['plant_tall', 480, 120, 0, 0, .9], ['shelves', -500, -100], ['books', -500, -100, 0, 100, .6]],
   study: [['rug_bed', -150, 0], ['desk', -250, -150], ['dining_chair', -250, -100, Math.PI], ['shelves', -540, 0, Math.PI / 2], ['books', -540, 0, Math.PI / 2, 100, .6], ['lounge', 200, 60, -2.4], ['ottoman', 300, -40], ['plant_tall', 520, -150], ['bed', 330, -80, 0, 0, .9]],
   bath: [['bath', 0, -60], ['plant_small', 220, 120]],
   bath_s: [['bath', -230, -150], ['plant_small', -260, 120, 0, 0, .8]],
-  kitchen_s: [['kitchen', -100, -160], ['fridge', 130, -158], ['island', -150, 20, 0, 0, .8], ['bar_stool', -210, 95], ['bar_stool', -130, 95], ['plant_small', 240, -150, 0, 90, .6]],
+  kitchen_s: [['kitchen', -100, -160], ['fridge', 130, -158], ['island', -190, 10, 0, 0, .8], ['bar_stool', -245, 85], ['bar_stool', -175, 85], ['plant_small', 240, -150, 0, 90, .6]],
   bedroom_s: [['rug_bed', -60, 10], ['bed', -60, -85], ['side_table', -190, -160, 0, 0, .8], ['side_table', 70, -160, 0, 0, .8], ['vase', -190, -160, 0, 44, .6], ['wardrobe', 200, -160], ['plant_tall', 230, 120, 0, 0, .9]],
   porch: [['lounge', -120, 0, 2.6], ['side_table', 0, 30, 0, 0, .8], ['planter', 160, -100], ['plant_tall', -230, -110, 0, 0, .8]],
 };
-const KIT_COL = { foliage_l: '#84975c', foliage_m: '#687d47', foliage_d: '#4b6238', conifer: '#5d7550', conifer_d: '#465d3d', trunk: '#75604a', carpaint: '#bdbbb5', carpaint2: '#8f9499', grass: '#a6a86c', blade: '#7c8e6e', stone: '#d2ccbf', cab: '#f7f5f0', chassis: '#8f8b84', tank: '#dedbd4', tyre: '#6b6761', rim: '#e9e6df', trailer: '#b9b5ad', deck: '#e0ceaf', tint: '#a9b4b5', board: '#f1ece1', beacon: '#d9a658', linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8', mast: '#efece6', jib: '#efece6', cable: '#5d5a56' };
+const KIT_COL = { skin_a: '#e0b899', skin_b: '#96694d', skin_c: '#c7946f', hair_a: '#564438', hair_b: '#96683f', hair_c: '#3a332e', vest: '#d99553', band: '#f6efdf', helmet: '#f9f5ea', shirt_a: '#98a0a5', shirt_b: '#c4bdad', work: '#666b72', denim: '#6d7d92', chino: '#c4b294', top_cream: '#efe6d4', top_rust: '#b97250', top_sage: '#9aa68c', foliage_l: '#84975c', foliage_m: '#687d47', foliage_d: '#4b6238', conifer: '#5d7550', conifer_d: '#465d3d', trunk: '#75604a', carpaint: '#bdbbb5', carpaint2: '#8f9499', grass: '#a6a86c', blade: '#7c8e6e', stone: '#d2ccbf', cab: '#f7f5f0', chassis: '#8f8b84', tank: '#dedbd4', tyre: '#6b6761', rim: '#e9e6df', trailer: '#b9b5ad', deck: '#e0ceaf', tint: '#a9b4b5', board: '#f1ece1', beacon: '#d9a658', linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8', mast: '#efece6', jib: '#efece6', cable: '#5d5a56' };
 function kitMat(name) {
   const n = String(name || '').replace(/\.\d+$/, '');
   if (n === 'glass') return FH.kitGlass ??= mat('#d4dcdc', { transparent: true, opacity: .3, depthWrite: false });
@@ -368,7 +372,7 @@ function kitPiece(name, scale) {
 }
 function furnish(room) {
   const r = room.userData.room, list = (room.userData.short && FURNISH[r + '_s']) || FURNISH[r] || [];
-  for (const [name, x, z, turn, yy, sc] of [...list, ...(room.userData.stair && room.userData.short ? [['stair', 40, 140]] : [])]) { const o = kitPiece(name, sc); if (!o) continue; o.position.set(x, 26 + (yy ?? 0), z); o.rotation.y = turn ?? 0; room.add(o); }
+  for (const [name, x, z, turn, yy, sc] of [...list, ...(room.userData.stair && room.userData.short ? [['stair', 104, 152]] : [])]) { const o = kitPiece(name, sc); if (!o) continue; o.position.set(x, 26 + (yy ?? 0), z); o.rotation.y = turn ?? 0; room.add(o); }
 }
 /**
  * Planted things from the kit, placed when its file lands: list of [piece, x, z, scale, turn, y]. Each is kept in
@@ -413,9 +417,15 @@ function lawn(w, d, seed) {
 // (modelled trees from the Blender kit since the opening's reference: round and bare kinds a broadleaf, pines a conifer,
 // each by its seed; hAt: the ground's height under one, on a slope)
 function treesAt(g, list, S, hAt) { plantAt(g, list.map(([x, z, h, kind, seed]) => { const sd = Math.abs(Math.round(seed ?? x + z)), pine = kind === 'pine'; return [pine ? ['conifer_a', 'conifer_b'][sd % 2] : ['tree_a', 'tree_b', 'tree_c'][sd % 3], x, z, h / (pine ? 760 : 700) * (kind === 'bare' ? .85 : 1), sd * 1.7, hAt ? hAt(x, z) : 0]; }), S ?? (g.userData.plantS ??= {})); }
-function peopleAt(g, list) { for (const [x, z, turn, pose, y] of list) { const f = figure({ turn, pose, h: 175 }); f.position.set(x, y ?? 0, z); g.add(lod(f, 1e9, 1500)); } }
+/** People from the Blender kit (2026-12-01, in place of the look's white pins), standing where they are put: a list of
+ * [piece, x, z, turn (0 looks along +x), y]; kept out of the close-ups. Returns their holders, in order. */
+function peopleAt(g, list, o) {
+  return list.map(([name, x, z, turn, y]) => { const h = new THREE.Group(); h.name = 'person'; h.position.set(x, y ?? 0, z); h.rotation.y = turn ?? 0; g.add(o?.near ? h : lod(h, 1e9, o?.min ?? 1400)); withKit(() => { const q = kitPiece(name, 1); if (q) h.add(q); }); return h; });
+}
 /** An underdamped spring's answer to a step, 0 → 1 with its overshoot (z damping, w rad/s). */
 const stepR = (t, z, w) => t <= 0 ? 0 : 1 - Math.exp(-z * t) * (Math.cos(w * t) + z / w * Math.sin(w * t));
+/** The angle on the sheet of a way along the ground (dx, dz), turned so words along it read left to right. */
+function wayAngle(dx, dz) { const sx = (dx - dz) / SQ2, sy = (dx + dz) / (2 * SQ2); return sx >= 0 ? Math.atan2(-sy, sx) : Math.atan2(sy, -sx); }
 /** The angle on the sheet of the drawing's -z (a row of modules, a line of stations): lettering turned to run along it. */
 const ALONG_Z = Math.atan2(.35355, .70711);
 /** The player eases a move between its keys by a smoothstep: its inverse, so a loop's value runs in true time. */

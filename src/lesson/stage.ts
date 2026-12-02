@@ -100,6 +100,11 @@ export class Stage {
     return this.renderer.project([p.x, p.y, p.z]);
   }
 
+  /** A drawing a part makes (its userData.drawings[name]: a key that changes when it would, and its SVG). */
+  drawing(node: string, name: string): { key: () => string; svg: () => string } | null {
+    return (this.renderer.objectOf(node)?.userData.drawings as Record<string, { key: () => string; svg: () => string }> | undefined)?.[name] ?? null;
+  }
+
   /** A node's channel as the last frame had it (the take's value, or the lesson's written over it). */
   channel(node: string, channel: string): number | undefined { const v = this.byId.get(node)?.ch[channel]; return typeof v === 'number' ? v : undefined; }
 

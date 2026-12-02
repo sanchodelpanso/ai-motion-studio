@@ -357,5 +357,53 @@ in a serif at the left, two buttons; "bring the rest of the visuals to quality a
   spaced so the mulch shows, tufts by the left end, filled stepping stones from the deck's steps, stools and a low table;
   a few plants by each neighbour's front; four cars. Lawn and road prints no longer use the slope polygon offset (seen
   at 30° it drew them over anything under ~11 cm: the bed showed green, stones as outlines).
+## The creator's comments of 2026-12-01
+
+- **Models** (kit.py): the cars' bodies faced inward, so their near side was culled and the far wheels showed through
+  (the shell is reversed when its signed volume comes out negative). Ten people in place of the white pins (`person()`:
+  a body grown from a pose with a voxel remesh, in clothes of its own): five crew in hard hats and vests, five others.
+  `peopleAt(g, [[piece, x, z, turn, y]])`; nobody walks. The pilot car's wheels are a piece of their own.
+- **02 Build rewritten** (parts/factory). A module is five stations of five pieces (`piecesOf`); on the line each module
+  travels to its next station as it stands and that station's pieces go on (15 s a cycle, the gantry carrying the walls),
+  so nothing changes in place. A station's view puts the client's longest module in the bay: its pieces come apart and go
+  together on the assembly line (knob `asm`, idle move `assemble`), each with a balloon; the same module travels with the
+  camera. The cards are rewritten in plain words. The X-ray is gone; the sample wall has a Closed/Open handle. The hall is
+  hairline only (its filled wall threw the shadow).
+- **01 Design.** Explode is Whole or Apart. Every + flies to its module (`design-living … design-bedroom2`): the rest of
+  the home fades, the module comes to the middle, its roof lifts, its dimensions and marks are drawn. Tabs in its card
+  switch between the 3D model and its CAD drawing (`cadOf`: plan, two elevations, a section, a schedule of openings, notes,
+  a title strip; drawn from the module's own size, walls, cladding, roof and furniture; pan and zoom).
+- **03 Move.** Every road runs on past where the truck stops; the escort stays on it and steers as a car does. Words are
+  lettered along their road, off its edge (`roadWords`).
+- **Units** in the sound switch's place: knob `units`, words `{{units|13′-6″;4.11 m}}` (one may sit inside another list),
+  counters' `unitBy`, the parts' lettering by their `units` channel. The sheet makes no sound any more.
+- **The whole sheet.** No box behind any station's heading.
+- **Player additions:** `Step.balloons`, `Step.sheet` with `userData.drawings` (a part's drawing over the picture),
+  `Inspector.tabs`, `switcher.items[].when`, `Handle.marks[].tag`, `Counter.unitBy`, `drafting.units`, a hotspot with
+  `go`, and a handle that a play moved is taken up from where it stands.
+
 - **Still short of the reference:** the far houses as line drawings, richer neighbour houses, Move's roads and bridge,
   Build's floor.
+
+## Navigation, revised (2026-12-02)
+
+A friend testing the demo could not tell which control moved them on: the title block's numbered chapters at the bottom
+right, or the lone "04 Set →" mark floating on the drawing. (The info cards had their own prev and next as well.) The
+screen now gives each corner one job:
+
+- **Top left: all navigation, in one route bar.** It holds Back (←), the chapter tabs (01 Design … 05 Live, then Whole
+  sheet), and a filled "Next · <where it goes>". Under them sit the chapter's parts: Design's modules, Build's stations
+  and wall, and Set's crane day and joint. The route is the chapters opened out by those parts, so a home without a
+  kitchen skips it. ← and → do the same as Back and Next.
+- **Top right: information only.** The station and module cards lost their prev and next.
+- **Bottom left: the step's own controls** (choices, handles).
+- **Bottom right: modes only.** The title block keeps Price a home, Guided tour, the CAD stamp and Imperial / Metric.
+  Its chapter row is gone, and so is the arrow on pricing, since it opens a form and goes nowhere.
+- **On the drawing:** things open what they show (+ on a module, a bay, the sheet's headings). The "next chapter"
+  marks are gone.
+
+**The whole sheet comes last (the creator, 2026-12-02).** The cover's "See how it's made" opens 01 Design, and a viewer
+clicks through the stages first. After Live, the whole sheet is the place to explore freely. Its Next reads "Start
+again · 01 Design". The tour follows the same order and ends on the sheet with the estimate. `home` stays the sheet, so
+Escape still goes there.
+

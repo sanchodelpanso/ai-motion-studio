@@ -77,6 +77,8 @@ export interface Inspector {
   kicker?: string; title: string; body: string; stamp?: string;
   saved?: { ours: string; theirs: string; k?: number; label?: string };
   rows?: [string, string][];
+  /** A knob of two stops shown as a pair of tabs in it (the model, its CAD drawing). */
+  tabs?: string;
   prev?: { label: string; go: string }; next?: { label: string; go: string };
 }
 
@@ -102,7 +104,7 @@ export interface Dossier {
 }
 
 /** Numbers over the picture, read by knobs' stops from a table nested in the knobs' order (a month's row, a cargo's column). */
-export interface Counter { label: string; knobs: string[]; values: unknown; unit?: string; decimals?: number; millions?: boolean; /** Written before the number ("$"), and the unit put tight after it ("k"). */ prefix?: string; tight?: boolean; /** A small line of its values over the first knob's stops, beside it (the atlas chrome). */ spark?: boolean; /** Its label by a knob's stop (one a stop), where what it counts changes with that knob. */ labelBy?: { knob: string; labels: string[] } }
+export interface Counter { label: string; knobs: string[]; values: unknown; unit?: string; decimals?: number; millions?: boolean; /** Written before the number ("$"), and the unit put tight after it ("k"). */ prefix?: string; tight?: boolean; /** A small line of its values over the first knob's stops, beside it (the atlas chrome). */ spark?: boolean; /** Its label by a knob's stop (one a stop), where what it counts changes with that knob. */ labelBy?: { knob: string; labels: string[] }; /** Its unit by a knob's stop, where that knob is one its values are read by (the sheet's units). */ unitBy?: { knob: string; units: string[] } }
 
 /**
  * A journey: its stops in order (a step each), for the panel its steps show. The atlas chrome's case study: its chip's
@@ -237,8 +239,20 @@ export interface Handle {
   /** Its title past the line's far end (`to`), not before its start. */
   titleEnd?: boolean;
   /** Milestones on the line: a mark at a stop that jumps there when pressed; the last one passed shows its title and words over the line ({{knob}} as Pin.info's). */
-  marks?: { stop: string; title: string; label?: string; text?: string }[];
+  marks?: { stop: string; title: string; label?: string; text?: string; /** what the mark and its caption show for it, in place of the stop (a number) */ tag?: string }[];
 }
+
+/**
+ * A balloon on an assembly drawing (the drafting skin): a number and a name beside a part's named point, shown while the
+ * part gives the point, filled while its handle's line stands at it (`stop`, on the handle of `knob`).
+ */
+export interface Balloon { on: string; anchor: string; n: string; text: string; knob?: string; stop?: string; side?: 'left' | 'right' }
+
+/**
+ * A drawing a part makes (its userData.drawings[name](ch), an SVG), laid over the picture as a sheet of its own while a
+ * knob stands at a stop: the CAD of the module the step shows. Dragged to pan, the wheel zooms.
+ */
+export interface DrawnSheet { on: string; drawing: string; knob: string; stop: string; label?: string }
 
 /**
  * A mark on the picture at a part's named point: sharp or soft by the knob's stop (sharp from `sharpFrom` to `sharpTo`).
@@ -450,12 +464,16 @@ export interface Step {
   callouts?: { on: string; anchor: string; text: string; at: [number, number]; tone?: 'amber' | 'cyan'; hl?: [string, number]; knob?: string; stops?: number[] }[];
   /** The drafting skin's controls drawn on the picture: a knob as a dimension line between two of a part's points. */
   handles?: Handle[];
+  /** The drafting skin's numbered marks on an assembly's pieces while they are apart. */
+  balloons?: Balloon[];
+  /** The drafting skin's drawing over the picture (a module's CAD), while its knob says so. */
+  sheet?: DrawnSheet;
   /** A turntable: the camera turned round a point by dragging the picture, to preset angles (degrees) by buttons, swaying gently while idle (`idle` degrees either way). */
   orbit?: { pivot: [number, number, number]; presets?: { label: string; deg: number }[]; idle?: number; zoom?: [number, number]; dolly?: number };
   /** Free looking on a step's view: dragging pans (`pan`, km either way at most) or turns (`turn`, degrees either way), the wheel zooms (`zoom`: the nearest and furthest, as parts of the view's distance). Reset when the step changes. */
   look?: { pan?: number; turn?: number; zoom?: [number, number] };
   /** A row of sibling views at the top left (the offices): a label, and each view's label and step. */
-  switcher?: { label: string; items: { label: string; go: string }[] };
+  switcher?: { label: string; items: { label: string; go: string; /** shown only while a knob stands at one of these stops (a module the home has) */ when?: { knob: string; stops: string[] } }[] };
   /** What the step waits for before its picture is whole (an asset path's part, as "models/charlotte"): a loading note shows until it lands. */
   needs?: string;
   /** Reached by a dissolve, not a flight (a place apart from the map: a studio). */
@@ -532,6 +550,8 @@ export interface Lesson {
     stamp?: { text: string; knob: string };
     /** A SOUND: OFF / ON switch in the title block. */
     sound?: boolean;
+    /** A units switch in the title block, in the sound switch's place: a knob of two stops, both named on it (the sound stays off). */
+    units?: string;
     /** The knob whose far stops darken the paper (the evening): the words over the picture turn light. */
     night?: string;
   };

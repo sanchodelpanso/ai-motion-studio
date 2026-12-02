@@ -1,18 +1,63 @@
 {
  "$name": "factory",
- "about": "02 Build: the factory line with its five stations (the client's modules on it, its cladding at 04), the X-ray (finished, framing, services and insulation), the yard of wrapped loads, a sample wall that comes apart.",
- "size": [6600,4800],
+ "about": "02 Build: the factory line with its five stations: modules travel down it and are put together piece by piece (the client's modules, its cladding at 04, the gantry at 02); in a station's view one module's five pieces come apart and go together; a sample wall that comes apart.",
+ "size": [
+  6600,
+  4800
+ ],
  "params": {},
  "channels": {
-  "preset": {"kind":"progress","default":0.6666666666666666,"about":"The home"},
-  "clad": {"kind":"progress","default":0,"about":"The cladding"},
-  "roof": {"kind":"progress","default":0,"about":"The roof"},
-  "xray": {"kind":"progress","default":0,"about":"The X-ray: finished, framing, services and insulation"},
-  "bay": {"kind":"progress","default":0,"about":"A station looked at (0 the whole line, k/5 station k)"},
-  "layers": {"kind":"progress","default":0,"about":"The sample wall: whole → apart"},
-  "hl": {"kind":"progress","default":0,"about":"A hovered label's piece"},
-  "clock": {"kind":"progress","default":0,"about":"Ambient time"}
+  "preset": {
+   "kind": "progress",
+   "default": 0.6666666666666666,
+   "about": "The home"
+  },
+  "clad": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The cladding"
+  },
+  "roof": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The roof"
+  },
+  "bay": {
+   "kind": "progress",
+   "default": 0,
+   "about": "A station looked at (0 the whole line, k/5 station k)"
+  },
+  "asm": {
+   "kind": "progress",
+   "default": 0,
+   "about": "A station's pieces: 0 apart, k/5 the first k in place"
+  },
+  "asmAuto": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The station's idle move (1 → 2: apart → together)"
+  },
+  "layers": {
+   "kind": "progress",
+   "default": 0,
+   "about": "The sample wall: whole → apart"
+  },
+  "hl": {
+   "kind": "progress",
+   "default": 0,
+   "about": "A hovered label's piece"
+  },
+  "clock": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Ambient time"
+  }
  },
- "code": {"file":"parts/factory/factory.js"},
- "made": {"by":"hand","at":1795889595885}
+ "code": {
+  "file": "parts/factory/factory.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1795889595885
+ }
 }

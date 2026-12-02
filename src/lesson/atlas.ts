@@ -4,7 +4,7 @@
 // one figure, joined by a leader line); callouts on a model (a label, a line to the part, the part lit on hover); office
 // pins (a glass label over an amber pin); a case study's panel, its waypoints and the switcher between stories; the
 // guided tour's pill; the quote form, filled from what is on screen. Real HTML in the player's shadow root.
-import type { Dossier, Handle, Inspector, Lesson, Pin, Step, Track } from './types.ts';
+import type { Balloon, Dossier, Handle, Inspector, Lesson, Pin, Step, Track } from './types.ts';
 
 export const ATLAS_CSS = `
 .atlas-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -233,13 +233,22 @@ const NS = 'http://www.w3.org/2000/svg';
  * for its stop (split on commas when there is no semicolon); **bold** kept. Escaped for HTML.
  */
 export function fillWords(text: string, lesson: Lesson, kn: Record<string, number>): string {
-  const filled = text.replace(/\{\{\s*([\w-]+)(\.note)?(?:\|([^}]*))?\s*\}\}/g, (all, name: string, note?: string, list?: string) => {
-    const k = lesson.knobs[name]; if (!k) return all;
-    const i = Math.max(0, Math.min(k.stops.length - 1, kn[name] ?? 0));
-    if (list !== undefined) { const items = list.split(list.includes(';') ? ';' : ','); return (items[Math.min(i, items.length - 1)] ?? '').trim(); }
-    return note ? k.notes?.[i] ?? k.stops[i] : k.stops[i];
-  });
-  return esc(filled).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  return esc(fillPlain(text, lesson, kn)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+}
+/** The same, as plain words (a drawing's markup); one inside another's list is filled first. */
+export function fillPlain(text: string, lesson: Lesson, kn: Record<string, number>): string {
+  let out = text;
+  for (let n = 0; n < 4 && out.includes('{{'); n++) {
+    const next = out.replace(/\{\{\s*([\w-]+)(\.note)?(?:\|([^{}]*))?\s*\}\}/g, (all, name: string, note?: string, list?: string) => {
+      const k = lesson.knobs[name]; if (!k) return all;
+      const i = Math.max(0, Math.min(k.stops.length - 1, kn[name] ?? 0));
+      if (list !== undefined) { const items = list.split(list.includes(';') ? ';' : ','); return (items[Math.min(i, items.length - 1)] ?? '').trim(); }
+      return note ? k.notes?.[i] ?? k.stops[i] : k.stops[i];
+    });
+    if (next === out) break;
+    out = next;
+  }
+  return out;
 }
 const money = (v: number) => `$${Math.round(v).toLocaleString('en-US')}`;
 /** A table read by knobs in order (a counter's values), at their stops now. */
@@ -265,6 +274,8 @@ export interface AtlasHandlers {
   /** The turntable to a preset angle (degrees). */
   orbit(deg: number): void;
   tour(cmd: 'pause' | 'resume' | 'stop'): void;
+  /** A drawing a part makes (Stage.drawing). */
+  drawing?(node: string, name: string): { key: () => string; svg: () => string } | null;
   /** A knob turned by a handle on the picture (the drafting skin), and held while it is dragged. */
   knob?(name: string, index: number): void;
   drag?(name: string, on: boolean): void;
@@ -281,12 +292,18 @@ export class Atlas {
   private offices: { id: string; pin: Pin; el: HTMLButtonElement }[] = [];
   /** The drafting skin's stations (numbered marks that open a stage) and handles (knobs drawn as dimension lines). */
   private stations: { id: string; pin: Pin; el: HTMLButtonElement }[] = [];
-  private handles: { hd: Handle; el: HTMLDivElement; knob: HTMLButtonElement; hit: HTMLDivElement; labels: HTMLDivElement[]; title: HTMLDivElement | null; path: SVGPathElement; marks: { m: NonNullable<Handle['marks']>[number]; i: number; el: HTMLButtonElement }[]; cap: HTMLDivElement | null; a?: [number, number]; b?: [number, number]; at?: number; dragging?: boolean; capKey?: string }[] = [];
+  private handles: { hd: Handle; el: HTMLDivElement; knob: HTMLButtonElement; hit: HTMLDivElement; labels: HTMLDivElement[]; title: HTMLDivElement | null; path: SVGPathElement; marks: { m: NonNullable<Handle['marks']>[number]; i: number; el: HTMLButtonElement }[]; cap: HTMLDivElement | null; a?: [number, number]; b?: [number, number]; at?: number; stopNow?: number; dragging?: boolean; capKey?: string }[] = [];
   private callouts: { c: NonNullable<Step['callouts']>[number]; label: HTMLDivElement; dot: HTMLDivElement; line: SVGPathElement; base?: [number, number] }[] = [];
   /** The drafting skin's hotspots: a mark that pulses until opened, its card, the leader between them. */
   private infos: { id: string; pin: Pin; mark: HTMLButtonElement; card: HTMLDivElement; line: SVGPathElement; open: boolean; hover: boolean }[] = [];
   /** The hotspots opened this visit (their marks settle into checked pins). */
   private explored = new Set<string>();
+  /** An assembly's numbered marks beside its pieces. */
+  private balloons: { b: Balloon; el: HTMLDivElement }[] = [];
+  /** The drawing over the picture (Step.sheet): its frame, what it last drew, how it is panned and zoomed. */
+  private sheetEl: HTMLElement | null = null;
+  private sheetKey = '';
+  private sheetBox: [number, number, number, number] | null = null;
   private drawer: HTMLElement | null = null;
   private step: Step | null = null;
   private quoteEl: HTMLElement | null = null;
@@ -344,16 +361,18 @@ export class Atlas {
       if (o.secondary) { const b = h('button', { type: 'button', class: 'second' }, `${esc(o.secondary.label)} <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5.6 7l2.4 2.4L10.4 7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`); b.onclick = () => this.on.cta(o.secondary!.id); row.append(b); }
       out.push(wash, el);
     }
-    if (!tr && !step.opening && step.id !== (this.lesson.home ?? this.lesson.steps[0].id) && (!(step.controls ?? []).length || this.lesson.skin === 'drafting')) {
+    // (none in the drafting skin: its route bar's chapters lead back, and its parts row is the switcher)
+    const routed = this.lesson.skin === 'drafting';
+    if (!routed && !tr && !step.opening && step.id !== (this.lesson.home ?? this.lesson.steps[0].id) && !(step.controls ?? []).length) {
       const b = h('button', { class: 'backchip', type: 'button' }, esc(this.lesson.drafting?.home ?? '← Network map'));
       b.onclick = () => this.on.open(this.lesson.home ?? this.lesson.steps[0].id);
       out.push(b);
     }
-    if (step.switcher?.items.length) {
+    if (step.switcher?.items.length && !routed) {
       const sw = h('div', { class: 'switcher', role: 'group', 'aria-label': step.switcher.label });
       sw.append(h('p', { class: 'k' }, esc(step.switcher.label)));
       const row = h('div', { class: 'row' });
-      for (const it of step.switcher.items) { const b = h('button', { type: 'button', 'aria-pressed': String(it.go === step.id) }, esc(it.label)); b.onclick = () => { if (it.go !== step.id) this.on.open(it.go); }; row.append(b); }
+      for (const it of step.switcher.items) { if (it.when && !it.when.stops.includes(this.lesson.knobs[it.when.knob]?.stops[knobs[it.when.knob] ?? 0] ?? '')) continue; const b = h('button', { type: 'button', 'aria-pressed': String(it.go === step.id) }, esc(it.label)); b.onclick = () => { if (it.go !== step.id) this.on.open(it.go); }; row.append(b); }
       sw.append(row); out.push(sw);
     }
     if (step.orbit?.presets?.length) {
@@ -372,6 +391,8 @@ export class Atlas {
     }
     for (const c of step.callouts ?? []) this.addCallout(c);
     for (const hd of step.handles ?? []) this.addHandle(hd);
+    for (const b of step.balloons ?? []) this.addBalloon(b);
+    if (step.sheet) out.push(this.sheetOf(step));
     return out;
   }
 
@@ -380,7 +401,9 @@ export class Atlas {
     this.kn = { ...knobs };
     const step = this.step;
     for (const it of this.infos) if (it.open) this.fillInfo(it);
-    for (const it of this.handles) this.fillMarks(it);
+    for (const it of this.handles) { it.capKey = undefined; this.fillMarks(it, it.stopNow); for (const x of it.marks) { const l = x.el.querySelector('em'); if (l) l.innerHTML = fillWords(x.m.label ?? x.m.title, this.lesson, this.kn); } }
+    for (const it of this.callouts) it.label.innerHTML = fillWords(it.c.text, this.lesson, this.kn);
+    for (const it of this.balloons) it.el.lastElementChild!.innerHTML = fillWords(it.b.text, this.lesson, this.kn);
     if (!step || step.track || !this.drawer) return;
     if (step.inspector) {
       const d = this.inspectorOf(step, knobs); if (!d) return;
@@ -413,10 +436,15 @@ export class Atlas {
   private inspectorEl(d: Inspector, knobs: Record<string, number>): HTMLElement {
     const L = this.lesson, el = h('aside', { class: 'drawer inspector', 'aria-label': d.title });
     el.insertAdjacentHTML('beforeend', `${d.kicker ? `<p class="ik">${fillWords(d.kicker, L, knobs)}</p>` : ''}<h3>${fillWords(d.title, L, knobs)}</h3><p class="ib">${fillWords(d.body, L, knobs)}</p>`);
+    if (d.tabs && L.knobs[d.tabs]) {
+      const k = d.tabs, row = h('div', { class: 'itabs', role: 'tablist', 'aria-label': L.knobs[k].label });
+      L.knobs[k].stops.forEach((s, i) => { const b = h('button', { type: 'button', role: 'tab', 'aria-selected': String(i === (knobs[k] ?? 0)) }, esc(s)); b.onclick = () => this.on.knob?.(k, i); row.append(b); });
+      el.append(row);
+    }
     if (d.stamp) el.insertAdjacentHTML('beforeend', `<p class="stamp"><span>QC</span>${fillWords(d.stamp, L, knobs)}</p>`);
     if (d.saved) {
       const k = Math.max(.04, Math.min(1, d.saved.k ?? .1));
-      el.insertAdjacentHTML('beforeend', `<div class="saved"><p class="sl">${esc(d.saved.label ?? 'Time at this station')}</p><div class="bar ours"><span style="width:${(k * 100).toFixed(1)}%"></span><b>${esc(d.saved.ours)}</b><em>Fieldhouse line</em></div><div class="bar theirs"><span style="width:100%"></span><b>${esc(d.saved.theirs)}</b><em>Built on site</em></div></div>`);
+      el.insertAdjacentHTML('beforeend', `<div class="saved"><p class="sl">${esc(d.saved.label ?? 'Time at this station')}</p><div class="bar ours"><span style="width:${(k * 100).toFixed(1)}%"></span><b>${esc(d.saved.ours)}</b><em>On our line</em></div><div class="bar theirs"><span style="width:100%"></span><b>${esc(d.saved.theirs)}</b><em>The same work on a building site</em></div></div>`);
     }
     if (d.rows?.length) el.insertAdjacentHTML('beforeend', `<dl class="rows">${d.rows.map(([a, b]) => `<div><dt>${fillWords(a, L, knobs)}</dt><dd>${fillWords(b, L, knobs)}</dd></div>`).join('')}</dl>`);
     if (d.prev || d.next) {
@@ -543,7 +571,8 @@ export class Atlas {
     this.stations.forEach(o => o.el.remove());
     this.handles.forEach(it => { it.el.remove(); it.path.remove(); if (it.dragging) this.on.drag?.(it.hd.knob, false); });
     this.infos.forEach(it => { it.mark.remove(); it.card.remove(); it.line.remove(); });
-    this.spots = []; this.offices = []; this.callouts = []; this.stations = []; this.handles = []; this.infos = [];
+    this.balloons.forEach(it => it.el.remove());
+    this.spots = []; this.offices = []; this.callouts = []; this.stations = []; this.handles = []; this.infos = []; this.balloons = []; this.sheetEl = null;
     this.on.hover(null);
   }
 
@@ -596,7 +625,7 @@ export class Atlas {
     if (key === it.capKey) return;
     it.capKey = key;
     it.cap.hidden = !now;
-    if (now) it.cap.innerHTML = `<p class="ct"><b>${esc(now.m.stop)}</b> — ${fillWords(now.m.title, this.lesson, this.kn)}</p>${now.m.text ? `<p class="cx">${fillWords(now.m.text, this.lesson, this.kn)}</p>` : ''}`;
+    if (now) it.cap.innerHTML = `<p class="ct">${now.m.tag === '' ? '' : `<b>${esc(now.m.tag ?? now.m.stop)}</b> — `}${fillWords(now.m.title, this.lesson, this.kn)}</p>${now.m.text ? `<p class="cx">${fillWords(now.m.text, this.lesson, this.kn)}</p>` : ''}`;
   }
 
   /** A hotspot of the drafting skin: a mark that pulses until opened (then a checked pin) and the card it opens. */
@@ -606,7 +635,8 @@ export class Atlas {
     const card = h('div', { class: 'info-card', role: 'dialog', 'aria-label': pin.info!.title });
     const line = document.createElementNS(NS, 'path'); line.setAttribute('class', 'lead info');
     const it: Atlas['infos'][number] = { id, pin, mark, card, line, open: false, hover: false };
-    mark.onclick = e => { e.stopPropagation(); this.toggleInfo(it); };
+    // (one that opens a step flies there in place of opening a card)
+    mark.onclick = e => { e.stopPropagation(); if (pin.go) { this.see(it); this.on.cta('hotspot', { pin: id }); this.on.open(pin.go); } else this.toggleInfo(it); };
     const hot = (on: boolean) => { it.hover = on; this.holdInfo(); };
     mark.addEventListener('pointerenter', () => hot(true)); mark.addEventListener('pointerleave', () => hot(false));
     mark.addEventListener('focus', () => hot(true)); mark.addEventListener('blur', () => hot(false));
@@ -622,7 +652,7 @@ export class Atlas {
   }
   private fillInfo(it: Atlas['infos'][number]) {
     const f = it.pin.info!, L = this.lesson, kn = this.kn;
-    it.card.innerHTML = `<button type="button" class="x" aria-label="Close">×</button>${f.kicker ? `<p class="ik">${fillWords(f.kicker, L, kn)}</p>` : ''}<h4>${fillWords(f.title, L, kn)}</h4>${f.art ? `<div class="art">${f.art}</div>` : ''}${f.body ? `<p class="ib">${fillWords(f.body, L, kn)}</p>` : ''}${f.rows?.length ? `<dl class="ir">${f.rows.map(([a, b]) => `<div><dt>${fillWords(a, L, kn)}</dt><dd>${fillWords(b, L, kn)}</dd></div>`).join('')}</dl>` : ''}${f.stamp ? `<p class="stamp"><span>✓</span>${fillWords(f.stamp, L, kn)}</p>` : ''}`;
+    it.card.innerHTML = `<button type="button" class="x" aria-label="Close">×</button>${f.kicker ? `<p class="ik">${fillWords(f.kicker, L, kn)}</p>` : ''}<h4>${fillWords(f.title, L, kn)}</h4>${f.art ? `<div class="art">${fillPlain(f.art, L, kn)}</div>` : ''}${f.body ? `<p class="ib">${fillWords(f.body, L, kn)}</p>` : ''}${f.rows?.length ? `<dl class="ir">${f.rows.map(([a, b]) => `<div><dt>${fillWords(a, L, kn)}</dt><dd>${fillWords(b, L, kn)}</dd></div>`).join('')}</dl>` : ''}${f.stamp ? `<p class="stamp"><span>✓</span>${fillWords(f.stamp, L, kn)}</p>` : ''}`;
     it.card.querySelector<HTMLButtonElement>('.x')!.onclick = e => { e.stopPropagation(); this.toggleInfo(it, false); };
     if (f.actions?.length) {
       const row = h('div', { class: 'ia' });
@@ -645,16 +675,21 @@ export class Atlas {
       if (on && !o.open) this.fillInfo(o);
       o.open = on; o.card.classList.toggle('open', on); o.mark.classList.toggle('open', on); o.mark.setAttribute('aria-expanded', String(on));
     }
-    if (open && !this.explored.has(it.id)) {
-      this.explored.add(it.id); it.mark.classList.add('seen'); it.mark.querySelector('b')!.innerHTML = CHECK;
-      try { sessionStorage.setItem(`lesson-player:explored:${this.lesson.id}`, JSON.stringify([...this.explored])); } catch { /* storage off */ }
-    }
+    if (open) this.see(it);
     if (open) this.on.cta('hotspot', { pin: it.id });
     this.holdInfo();
   }
+  /** A hotspot opened: its mark a checked pin from now on. */
+  private see(it: Atlas['infos'][number]) {
+    if (this.explored.has(it.id)) return;
+    this.explored.add(it.id); it.mark.classList.add('seen'); it.mark.querySelector('b')!.innerHTML = CHECK;
+    try { sessionStorage.setItem(`lesson-player:explored:${this.lesson.id}`, JSON.stringify([...this.explored])); } catch { /* storage off */ }
+  }
   private closeInfos() { for (const o of this.infos) if (o.open) this.toggleInfo(o, false); }
+  /** The stop a knob's handle stands at on the picture, when the part says where (Handle.now). */
+  stopOf(knob: string): number | undefined { return this.handles.find(x => x.hd.knob === knob)?.stopNow; }
   /** A hotspot opened by its pin's id (the guided tour's). */
-  openInfo(id: string) { const it = this.infos.find(s => s.id === id); if (it) this.toggleInfo(it, true); }
+  openInfo(id: string) { const it = this.infos.find(s => s.id === id); if (it && !it.pin.go) this.toggleInfo(it, true); }
 
   /** A handle: the knob as a dimension line on the picture, dragged along it, its stops clicked, its arrows keyed. */
   private addHandle(hd: Handle) {
@@ -672,7 +707,7 @@ export class Atlas {
     const path = document.createElementNS(NS, 'path'); path.setAttribute('class', 'hd-track');
     // milestones: a mark at each one's stop (pressed, the knob jumps there), the last one passed told over the line
     const marks = (hd.marks ?? []).map(m => {
-      const i = k.stops.indexOf(m.stop), b = h('button', { class: 'hd-m', type: 'button', 'aria-label': `${m.stop}: ${m.title}` }, `<i></i><span><b>${esc(m.stop)}</b>${esc(m.label ?? m.title)}</span>`);
+      const i = k.stops.indexOf(m.stop), b = h('button', { class: 'hd-m', type: 'button', 'aria-label': `${m.stop}: ${m.title}` }, `<i></i><span><b>${esc(m.tag ?? m.stop)}</b><em>${fillWords(m.label ?? m.title, this.lesson, this.kn)}</em></span>`);
       b.onclick = e => { e.stopPropagation(); if (i >= 0) this.on.knob?.(hd.knob, i); };
       b.addEventListener('pointerdown', e => e.stopPropagation());
       return { m, i, el: b };
@@ -711,7 +746,7 @@ export class Atlas {
   }
 
   private addCallout(c: NonNullable<Step['callouts']>[number]) {
-    const label = h('div', { class: 'callout', tabindex: '0' }, esc(c.text));
+    const label = h('div', { class: 'callout', tabindex: '0' }, fillWords(c.text, this.lesson, this.kn));
     const dot = h('div', { class: `callout-dot${c.tone === 'cyan' ? ' cyan' : ''}` });
     const line = document.createElementNS(NS, 'path'); line.setAttribute('class', `lead ${c.tone ?? 'amber'}`);
     const it: Atlas['callouts'][number] = { c, label, dot, line };
@@ -728,6 +763,8 @@ export class Atlas {
     // what lies under the drawer (or the stories' panels) cannot be pressed: hidden as if off the picture
     const panels = [this.drawer, this.quoteEl, ...this.view.querySelectorAll<HTMLElement>('.drawer, .stories, .switcher, .waypoints, .backchip, .chipcard, .counters:not([hidden]), .dock')].filter((e): e is HTMLElement => !!e && e.isConnected && e.offsetWidth > 0);
     const narrow = !!this.view.closest('.narrow');
+    // (the drafting skin's route bar, at the sheet's top left, outside the picture's layer: a panel all the same)
+    const route = this.view.parentElement?.querySelector<HTMLElement>(':scope > .route:not([hidden])'); if (route) panels.push(route);
     const boxes = [...new Set(panels)].map(e => e.matches('.drawer, .quote-form') ? (narrow ? [-1e4, e.offsetTop - 8, 1e4, 1e4] : [e.offsetLeft - 8, -1e4, 1e4, 1e4]) : [e.offsetLeft - 8, e.offsetTop - 8, e.offsetLeft + e.offsetWidth + 8, e.offsetTop + e.offsetHeight + 8]);
     const under = (p: [number, number]) => boxes.some(([l, t, r, b]) => p[0] > l && p[0] < r && p[1] > t && p[1] < b);
     const right = this.drawer?.isConnected && !narrow ? this.drawer.offsetLeft - 10 : w - 8;
@@ -785,7 +822,7 @@ export class Atlas {
       // the handle: where the part says the thing is now (on the line), else at the knob's stop
       const v = this.kn[it.hd.knob] ?? 0, now = it.hd.now && !it.dragging ? anchor(it.hd.on, it.hd.now) : null;
       let hx = P(v)[0], hy = P(v)[1];
-      if (now) { const t = Math.max(0, Math.min(1, ((now[0] - A![0]) * dx + (now[1] - A![1]) * dy) / (L * L))); hx = A![0] + dx * t; hy = A![1] + dy * t; this.fillMarks(it, Math.round(t * (n - 1) + 1e-6)); }
+      if (now) { const t = Math.max(0, Math.min(1, ((now[0] - A![0]) * dx + (now[1] - A![1]) * dy) / (L * L))); hx = A![0] + dx * t; hy = A![1] + dy * t; it.stopNow = Math.round(t * (n - 1) + 1e-6); this.fillMarks(it, it.stopNow); } else it.stopNow = undefined;
       it.knob.style.left = `${hx}px`; it.knob.style.top = `${hy}px`;
       it.knob.setAttribute('aria-valuenow', String(v)); it.knob.setAttribute('aria-valuetext', k.notes?.[v] ?? k.stops[v] ?? '');
       // the line's own hit strip, as long as it and turned along it
@@ -821,6 +858,16 @@ export class Atlas {
       const ex = up ? Math.max(cx + 14, Math.min(cx + cw - 14, mx)) : toRight ? cx : cx + cw, ey = up ? cy + ch : Math.max(cy + 14, Math.min(cy + ch - 14, my));
       it.line.setAttribute('d', up ? `M${mx.toFixed(1)} ${(my - 14).toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}` : `M${(mx + (toRight ? 14 : -14) + (toRight ? tagW : 0)).toFixed(1)} ${my.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}`);
     }
+    // an assembly's balloons: the number and the name beside its piece, filled while the line stands at it
+    for (const it of this.balloons) {
+      const p = flying ? null : anchor(it.b.on, it.b.anchor), shown = !!p && p[0] > 4 && p[0] < w - 4 && p[1] > 4 && p[1] < hh - 4 && !(this.sheetEl?.classList.contains('open'));
+      it.el.style.display = shown ? '' : 'none';
+      if (!shown) continue;
+      it.el.style.left = `${p![0]}px`; it.el.style.top = `${p![1]}px`;
+      const k = it.b.knob ? this.lesson.knobs[it.b.knob] : null, hd = it.b.knob ? this.handles.find(x => x.hd.knob === it.b.knob) : null;
+      it.el.classList.toggle('now', !!k && !!it.b.stop && (hd?.stopNow ?? this.kn[it.b.knob!] ?? 0) === k.stops.indexOf(it.b.stop));
+    }
+    this.drawSheet();
     const placed: [number, number, number, number][] = [];
     for (const c of this.callouts) {
       const off = !!c.c.knob && !(c.c.stops ?? []).includes(this.kn[c.c.knob] ?? 0);
@@ -851,6 +898,58 @@ export class Atlas {
       c.line.setAttribute('d', `M${sx.toFixed(1)} ${ly.toFixed(1)} L${ex.toFixed(1)} ${ly.toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}`);
       void lh;
     }
+  }
+
+  // ---- an assembly's balloons, a part's drawing over the picture
+
+  private addBalloon(b: Balloon) {
+    const el = h('div', { class: `balloon${b.side === 'left' ? ' left' : ''}` }, `<i></i><b>${esc(b.n)}</b><span>${fillWords(b.text, this.lesson, this.kn)}</span>`);
+    if (b.knob && b.stop) { const i = this.lesson.knobs[b.knob]?.stops.indexOf(b.stop) ?? -1; if (i >= 0) { el.style.pointerEvents = 'auto'; el.style.cursor = 'pointer'; el.onclick = e => { e.stopPropagation(); this.on.knob?.(b.knob!, i); }; } }
+    el.style.display = 'none';
+    this.layer.append(el);
+    this.balloons.push({ b, el });
+  }
+
+  /** The sheet a part's drawing is laid on: dragged to pan, the wheel zooms about the pointer, a double click puts it back. */
+  private sheetOf(step: Step): HTMLElement {
+    const el = h('section', { class: 'cad-sheet', 'aria-label': step.sheet!.label ?? 'Drawing' });
+    el.innerHTML = '<div class="cad-draw"></div><p class="cad-hint">Drag to move · scroll to zoom · double-click to fit</p>';
+    this.sheetEl = el; this.sheetKey = ''; this.sheetBox = null;
+    const draw = el.querySelector<HTMLElement>('.cad-draw')!, svg = () => draw.querySelector('svg'), full = (): [number, number, number, number] => (svg()?.dataset.box ?? '0 0 1000 700').split(' ').map(Number) as [number, number, number, number];
+    const put = (b: [number, number, number, number]) => { this.sheetBox = b; svg()?.setAttribute('viewBox', b.map(v => v.toFixed(2)).join(' ')); };
+    const unit = () => { const r = draw.getBoundingClientRect(), b = this.sheetBox ?? full(); return Math.max(b[2] / (r.width || 1), b[3] / (r.height || 1)); };
+    el.addEventListener('pointerdown', e => {
+      e.stopPropagation(); if (e.button) return;
+      const b0 = this.sheetBox ?? full(), k = unit(), x0 = e.clientX, y0 = e.clientY;
+      draw.setPointerCapture(e.pointerId); draw.classList.add('drag');
+      const go = (ev: PointerEvent) => put([b0[0] - (ev.clientX - x0) * k, b0[1] - (ev.clientY - y0) * k, b0[2], b0[3]]);
+      const up = () => { draw.removeEventListener('pointermove', go); draw.removeEventListener('pointerup', up); draw.removeEventListener('pointercancel', up); draw.classList.remove('drag'); };
+      draw.addEventListener('pointermove', go); draw.addEventListener('pointerup', up); draw.addEventListener('pointercancel', up);
+    });
+    el.addEventListener('wheel', e => {
+      e.preventDefault(); e.stopPropagation();
+      const r = draw.getBoundingClientRect(), f = full(), b = this.sheetBox ?? f, w = Math.max(f[2] / 6, Math.min(f[2], b[2] * Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .004))), q = w / b[2];
+      const px = b[0] + b[2] * (e.clientX - r.left) / (r.width || 1), py = b[1] + b[3] * (e.clientY - r.top) / (r.height || 1);
+      put(w >= f[2] - .01 ? f : [px - (px - b[0]) * q, py - (py - b[1]) * q, w, b[3] * q]);
+    }, { passive: false });
+    el.addEventListener('dblclick', e => { e.stopPropagation(); put(full()); });
+    return el;
+  }
+  /** The sheet open while its knob says so, drawn again when the part's drawing would come out different. */
+  private drawSheet() {
+    const el = this.sheetEl, s = this.step?.sheet;
+    if (!el || !s) return;
+    const k = this.lesson.knobs[s.knob], open = !!k && k.stops[this.kn[s.knob] ?? 0] === s.stop, was = el.classList.contains('open');
+    if (open !== was) { el.classList.toggle('open', open); if (!open) this.sheetKey = ''; }
+    if (!open) return;
+    const d = this.on.drawing?.(s.on, s.drawing), key = d?.key() ?? '';
+    if (!d || key === this.sheetKey) return;
+    const again = this.sheetKey !== '';
+    this.sheetKey = key; this.sheetBox = null;
+    const draw = el.querySelector<HTMLElement>('.cad-draw')!;
+    draw.innerHTML = d.svg();
+    // (drawn line by line as it opens; a change of units or cladding is simply redrawn)
+    draw.querySelector('svg')?.classList.toggle('draws', !again);
   }
 
   // ---- the guided tour's pill

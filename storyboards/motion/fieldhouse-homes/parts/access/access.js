@@ -295,6 +295,10 @@ const PRESETS = {
 // a module's room by name, as the drawings letter it; a module's size in feet and inches
 const ROOM_NAMES = { living: 'Living', kitchen: 'Kitchen', bath: 'Bath core', bedroom: 'Bedroom', study: 'Study', porch: 'Porch' };
 function feet(cm) { const inch = Math.round(cm / 2.54), f = Math.floor(inch / 12), i = inch - f * 12; return `${f}′-${i}″`; }
+/** The same in the sheet's units (the title block's switch): metric, in metres to the centimetre. */
+function lengthOf(cm, metric) { return metric ? `${(cm / 100).toFixed(2)} m` : feet(cm); }
+/** A floor's area in the sheet's units, from its sides in cm. */
+function areaOf(a, b, metric) { return metric ? `${Math.round(a * b / 1e4)} m²` : `${Math.floor(a * b / 929.03)} sq ft`; }
 const PRESET_IDS = ['cabin', 'standard', 'family', 'compound'];
 /** What a choice of knobs builds: the preset's modules in the chosen cladding (mix: each its own) and roof (gable on the top modules). */
 function homeSpec(pi, ci, ri) {
@@ -331,17 +335,17 @@ const FURNISH = {
   living: [['rug_living', -250, 30], ['sofa', -250, -118], ['coffee_table', -250, 30, Math.PI / 2], ['lounge', -60, 70, -2.3], ['ottoman', -450, 60, .3], ['side_table', -420, -130], ['vase', -420, -130, 0, 55],
     ['plant_tall', -545, -140], ['pillows', -250, -110, 0, 44, .8], ['dining_table', 300, -10], ['dining_chair', 240, -85], ['dining_chair', 300, -85], ['dining_chair', 360, -85],
     ['dining_chair', 240, 65, Math.PI], ['dining_chair', 300, 65, Math.PI], ['dining_chair', 360, 65, Math.PI], ['pendant', 300, -10, 0, 150], ['vase', 300, -10, 0, 75, .7], ['plant_small', 535, 150]],
-  kitchen: [['stair', -360, 140], ['kitchen', 130, -160], ['fridge', 330, -158], ['island', 110, 20], ['bar_stool', 50, 95], ['bar_stool', 110, 95], ['bar_stool', 170, 95], ['bath', 560, -140, -Math.PI / 2], ['plant_small', -20, -165, 0, 90, .6]],
+  kitchen: [['kitchen', 130, -160], ['fridge', 330, -158], ['island', 110, 20], ['bar_stool', 50, 95], ['bar_stool', 110, 95], ['bar_stool', 170, 95], ['bath', 560, -140, -Math.PI / 2], ['plant_small', -20, -165, 0, 90, .6]],
   bedroom: [['rug_bed', -210, 10], ['bed', -210, -85], ['side_table', -340, -160, 0, 0, .8], ['side_table', -80, -160, 0, 0, .8], ['vase', -340, -160, 0, 44, .6], ['wardrobe', 340, -160], ['desk', 80, 150, Math.PI], ['dining_chair', 80, 95],
-    ['lounge', -440, 90, 2.2], ['plant_tall', 480, 120, 0, 0, .9], ['shelves', -505, -100, Math.PI / 2], ['books', -505, -100, Math.PI / 2, 100, .6]],
+    ['lounge', -440, 90, 2.2], ['plant_tall', 480, 120, 0, 0, .9], ['shelves', -500, -100], ['books', -500, -100, 0, 100, .6]],
   study: [['rug_bed', -150, 0], ['desk', -250, -150], ['dining_chair', -250, -100, Math.PI], ['shelves', -540, 0, Math.PI / 2], ['books', -540, 0, Math.PI / 2, 100, .6], ['lounge', 200, 60, -2.4], ['ottoman', 300, -40], ['plant_tall', 520, -150], ['bed', 330, -80, 0, 0, .9]],
   bath: [['bath', 0, -60], ['plant_small', 220, 120]],
   bath_s: [['bath', -230, -150], ['plant_small', -260, 120, 0, 0, .8]],
-  kitchen_s: [['kitchen', -100, -160], ['fridge', 130, -158], ['island', -150, 20, 0, 0, .8], ['bar_stool', -210, 95], ['bar_stool', -130, 95], ['plant_small', 240, -150, 0, 90, .6]],
+  kitchen_s: [['kitchen', -100, -160], ['fridge', 130, -158], ['island', -190, 10, 0, 0, .8], ['bar_stool', -245, 85], ['bar_stool', -175, 85], ['plant_small', 240, -150, 0, 90, .6]],
   bedroom_s: [['rug_bed', -60, 10], ['bed', -60, -85], ['side_table', -190, -160, 0, 0, .8], ['side_table', 70, -160, 0, 0, .8], ['vase', -190, -160, 0, 44, .6], ['wardrobe', 200, -160], ['plant_tall', 230, 120, 0, 0, .9]],
   porch: [['lounge', -120, 0, 2.6], ['side_table', 0, 30, 0, 0, .8], ['planter', 160, -100], ['plant_tall', -230, -110, 0, 0, .8]],
 };
-const KIT_COL = { foliage_l: '#84975c', foliage_m: '#687d47', foliage_d: '#4b6238', conifer: '#5d7550', conifer_d: '#465d3d', trunk: '#75604a', carpaint: '#bdbbb5', carpaint2: '#8f9499', grass: '#a6a86c', blade: '#7c8e6e', stone: '#d2ccbf', cab: '#f7f5f0', chassis: '#8f8b84', tank: '#dedbd4', tyre: '#6b6761', rim: '#e9e6df', trailer: '#b9b5ad', deck: '#e0ceaf', tint: '#a9b4b5', board: '#f1ece1', beacon: '#d9a658', linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8', mast: '#efece6', jib: '#efece6', cable: '#5d5a56' };
+const KIT_COL = { skin_a: '#e0b899', skin_b: '#96694d', skin_c: '#c7946f', hair_a: '#564438', hair_b: '#96683f', hair_c: '#3a332e', vest: '#d99553', band: '#f6efdf', helmet: '#f9f5ea', shirt_a: '#98a0a5', shirt_b: '#c4bdad', work: '#666b72', denim: '#6d7d92', chino: '#c4b294', top_cream: '#efe6d4', top_rust: '#b97250', top_sage: '#9aa68c', foliage_l: '#84975c', foliage_m: '#687d47', foliage_d: '#4b6238', conifer: '#5d7550', conifer_d: '#465d3d', trunk: '#75604a', carpaint: '#bdbbb5', carpaint2: '#8f9499', grass: '#a6a86c', blade: '#7c8e6e', stone: '#d2ccbf', cab: '#f7f5f0', chassis: '#8f8b84', tank: '#dedbd4', tyre: '#6b6761', rim: '#e9e6df', trailer: '#b9b5ad', deck: '#e0ceaf', tint: '#a9b4b5', board: '#f1ece1', beacon: '#d9a658', linen: '#e6dfd2', sand: P.sand, white: P.white, birch: P.birch, oak: '#b99670', walnut: '#8a6a4c', charcoal: P.charcoal, steel: '#a3a29d', concrete: P.concrete, sage: P.sage, foliage: P.foliageDeep, terra: P.terra, rubber: '#33312f', black: '#2f2e2c', cream: '#ebe5d8', mast: '#efece6', jib: '#efece6', cable: '#5d5a56' };
 function kitMat(name) {
   const n = String(name || '').replace(/\.\d+$/, '');
   if (n === 'glass') return FH.kitGlass ??= mat('#d4dcdc', { transparent: true, opacity: .3, depthWrite: false });
@@ -370,7 +374,7 @@ function kitPiece(name, scale) {
 }
 function furnish(room) {
   const r = room.userData.room, list = (room.userData.short && FURNISH[r + '_s']) || FURNISH[r] || [];
-  for (const [name, x, z, turn, yy, sc] of [...list, ...(room.userData.stair && room.userData.short ? [['stair', 40, 140]] : [])]) { const o = kitPiece(name, sc); if (!o) continue; o.position.set(x, 26 + (yy ?? 0), z); o.rotation.y = turn ?? 0; room.add(o); }
+  for (const [name, x, z, turn, yy, sc] of [...list, ...(room.userData.stair && room.userData.short ? [['stair', 104, 152]] : [])]) { const o = kitPiece(name, sc); if (!o) continue; o.position.set(x, 26 + (yy ?? 0), z); o.rotation.y = turn ?? 0; room.add(o); }
 }
 /**
  * Planted things from the kit, placed when its file lands: list of [piece, x, z, scale, turn, y]. Each is kept in
@@ -415,9 +419,15 @@ function lawn(w, d, seed) {
 // (modelled trees from the Blender kit since the opening's reference: round and bare kinds a broadleaf, pines a conifer,
 // each by its seed; hAt: the ground's height under one, on a slope)
 function treesAt(g, list, S, hAt) { plantAt(g, list.map(([x, z, h, kind, seed]) => { const sd = Math.abs(Math.round(seed ?? x + z)), pine = kind === 'pine'; return [pine ? ['conifer_a', 'conifer_b'][sd % 2] : ['tree_a', 'tree_b', 'tree_c'][sd % 3], x, z, h / (pine ? 760 : 700) * (kind === 'bare' ? .85 : 1), sd * 1.7, hAt ? hAt(x, z) : 0]; }), S ?? (g.userData.plantS ??= {})); }
-function peopleAt(g, list) { for (const [x, z, turn, pose, y] of list) { const f = figure({ turn, pose, h: 175 }); f.position.set(x, y ?? 0, z); g.add(lod(f, 1e9, 1500)); } }
+/** People from the Blender kit (2026-12-01, in place of the look's white pins), standing where they are put: a list of
+ * [piece, x, z, turn (0 looks along +x), y]; kept out of the close-ups. Returns their holders, in order. */
+function peopleAt(g, list, o) {
+  return list.map(([name, x, z, turn, y]) => { const h = new THREE.Group(); h.name = 'person'; h.position.set(x, y ?? 0, z); h.rotation.y = turn ?? 0; g.add(o?.near ? h : lod(h, 1e9, o?.min ?? 1400)); withKit(() => { const q = kitPiece(name, 1); if (q) h.add(q); }); return h; });
+}
 /** An underdamped spring's answer to a step, 0 → 1 with its overshoot (z damping, w rad/s). */
 const stepR = (t, z, w) => t <= 0 ? 0 : 1 - Math.exp(-z * t) * (Math.cos(w * t) + z / w * Math.sin(w * t));
+/** The angle on the sheet of a way along the ground (dx, dz), turned so words along it read left to right. */
+function wayAngle(dx, dz) { const sx = (dx - dz) / SQ2, sy = (dx + dz) / (2 * SQ2); return sx >= 0 ? Math.atan2(-sy, sx) : Math.atan2(sy, -sx); }
 /** The angle on the sheet of the drawing's -z (a row of modules, a line of stations): lettering turned to run along it. */
 const ALONG_Z = Math.atan2(.35355, .70711);
 /** The player eases a move between its keys by a smoothstep: its inverse, so a loop's value runs in true time. */
@@ -433,7 +443,10 @@ const stopOf = (v, n) => Math.max(0, Math.min(n - 1, (v ?? 0) * (n - 1)));
 // the road, a gauge on its abutment, the load passing under with its clearance). Each loops on the clock: the escort and
 // the low-bed with the client's wrapped module (one load a module, in set order; a gable roof rides hinged flat).
 // In cm; the drawing lies at LAYOUT.move on the sheet.
-// Channels: site (0 → 1 over four kinds of site), preset, clad, roof (the client's home), clock.
+// Every road runs on past where the truck stops: the escort stays on it ahead of the truck, draws in to the side as they
+// stop, steered as a car is (its front axle leads, its rear follows, its wheels turn), never slid across the paper.
+// Words are lettered along their road, off its edge (roadWords); figures in the sheet's units.
+// Channels: site (0 → 1 over four kinds of site), preset, clad, roof (the client's home), units (0 imperial, 1 metric), clock.
 // Anchors: truck, load, escort, crawler, gauge, pad.
 const O = LAYOUT.panels.move;
 // the truck: where its wheels stand (cm, from showcases/homes/blender/kit.py's TRUCK)
@@ -442,10 +455,10 @@ const SITES = ['open', 'wooded', 'steep', 'bridge'];
 // each scene's road (sheet cm across and down from the drawing's middle), where the truck stops on it (a fraction), the
 // loop's length (s), where the pad lies [across, down, w, d] (sheet cm)
 const SCENE = {
-  open: { road: [[-3400, -650], [-2300, -480], [-1200, -250], [0, 60], [700, 330], [1150, 520]], stop: 1, loop: 15, pad: [980, -320, 1500, 700] },
-  wooded: { road: [[-3400, -300], [-2500, -700], [-1600, -350], [-900, 300], [-100, 450], [600, 50], [1250, -250]], stop: .9, loop: 15, pad: [1850, -250, 1200, 600] },
-  steep: { road: [[-3400, 1560], [-2300, 1420], [-1300, 1280], [-450, 1200], [500, 1160], [1500, 1200], [2400, 1300]], stopAt: [-450, 1200], stop: 1, loop: 24, pad: [1150, -720, 1300, 600], climb: [[-250, 990], [150, 650], [520, 260], [860, -180], [1020, -520]] },
-  bridge: { road: [[-3300, 800], [-2000, 550], [-700, 300], [600, 50], [1900, -200], [3200, -450]], stop: .74, loop: 15, pad: null },
+  open: { road: [[-3400, -650], [-2300, -480], [-1200, -250], [0, 60], [700, 330], [1500, 540], [2400, 620], [3400, 560], [4300, 420]], stopAt: [1250, 490], loop: 15, pad: [980, -320, 1500, 700] },
+  wooded: { road: [[-3400, -300], [-2500, -700], [-1600, -350], [-900, 300], [-100, 470], [700, 430], [1500, 520], [2300, 660], [3100, 640], [4100, 480]], stopAt: [1350, 500], loop: 15, pad: [1850, -250, 1200, 600] },
+  steep: { road: [[-3400, 1560], [-2300, 1420], [-1300, 1280], [-450, 1200], [500, 1160], [1500, 1200], [2400, 1300], [3600, 1420]], stopAt: [-450, 1200], loop: 24, pad: [1150, -720, 1300, 600], climb: [[-330, 1090], [110, 680], [520, 260], [860, -180], [1020, -520]] },
+  bridge: { road: [[-3300, 800], [-2000, 550], [-700, 300], [600, 50], [1900, -200], [3200, -450], [4300, -660]], stopAt: [1500, -120], loop: 15, pad: null },
 };
 const RISE = 380;   // the steep site's pad above the pullout (a 12 % grade over the climb)
 
@@ -457,22 +470,26 @@ function build(p) {
     const sc = SCENE[id], G = new THREE.Group(); G.visible = false; g.add(G);
     const pts = sc.road.map(([a, b]) => { const [x, z] = W(a, b); return new THREE.Vector3(x, 0, z); });
     const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', .5), len = curve.getLength();
-    const st = S.scenes[id] = { G, curve, len, stopS: len * sc.stop - 120 };
+    const st = S.scenes[id] = { G, curve, len, stopS: len * .5, words: [] };
+    // (what drives keeps to its own lane: the right-hand one on the two-lane roads)
+    const laneOf = id === 'wooded' ? 0 : 190, wayPts = []; for (let i = 0; i <= 90; i++) { const q = curve.getPointAt(i / 90), d = curve.getTangentAt(i / 90); wayPts.push(new THREE.Vector3(q.x - d.z * laneOf, 0, q.z + d.x * laneOf)); }
+    st.way = new THREE.CatmullRomCurve3(wayPts, false, 'centripetal', .5); st.len = st.way.getLength(); st.lane = laneOf;
     // (a stop given as a point of the sheet: the road's nearest point to it)
-    if (sc.stopAt) { const [ax, az] = W(...sc.stopAt); let best = 0, bd = 1e12; for (let i = 0; i <= 600; i++) { const q = curve.getPointAt(i / 600), d = Math.hypot(q.x - ax, q.z - az); if (d < bd) { bd = d; best = i / 600; } } st.stopS = best * len - 120; }
+    if (sc.stopAt) { const [ax, az] = W(...sc.stopAt); let best = 0, bd = 1e12; for (let i = 0; i <= 600; i++) { const q = st.way.getPointAt(i / 600), d = Math.hypot(q.x - ax, q.z - az); if (d < bd) { bd = d; best = i / 600; } } st.stopS = best * st.len - 120; }
     // the ground: contours and the pad cut out of them (the steep site draws its own hill)
     const padW = sc.pad ? (() => { const [cx, cz] = W(sc.pad[0], sc.pad[1]); return [cx, cz]; })() : null;
     G.add(groundOf({ pads: padW ? [[padW[0], padW[1], sc.pad[2] * 1.1, sc.pad[3] * 1.6, 5]] : [], hills: [[-2600, -2400, 2200, 4], [2600, 2600, 2400, 4], [2800, -2600, 1600, 3]], step: .22 }));
     // the road: a pale band with its edge lines (a lane's width: 7 m, the wooded lane 4.6 m)
-    const half = id === 'wooded' ? 230 : id === 'bridge' || id === 'open' ? 420 : 380;
-    if (id !== 'steep') G.add(roadOf(curve, half, 0));
+    const half = id === 'wooded' ? 260 : id === 'bridge' || id === 'open' ? 420 : 380;
+    // (close, the roads run off the picture; on the whole sheet they end at their panel's edge)
+    const endAt = (() => { for (let i = 300; i > 0; i--) { const q = curve.getPointAt(i / 300); if ((q.x - q.z) * Math.SQRT1_2 < 3250) return i / 300; } return 1; })(), road2 = () => { G.add(lod(roadOf(curve, half, 0), 6500)); G.add(lod(roadOf(curve, half, 0, null, endAt), 1e9, 6500)); };
+    if (id !== 'steep') road2();
     st.half = half;
     if (padW) { const pad = sitePad(id === 'open' ? 3 : 2); pad.position.set(padW[0], id === 'steep' ? RISE : 0, padW[1]); G.add(pad); st.pad = [padW[0], id === 'steep' ? RISE : 0, padW[1]]; }
     if (id === 'open') {
       treesAt(G, [[-1485, 2334, 600, 'round', 3], [2600, -1600, 560, 'round', 6], [-200, -2700, 640, 'bare', 2], [3100, 1600, 520, 'round', 9]]);
-      peopleAt(G, [[st.pad[0] - 300, st.pad[2] + 700, 2.4], [st.pad[0] + 650, st.pad[2] + 420, .5, 'walk']]);
-      const l = lettering([{ text: 'HIGHWAY → PAD · NO TRANSFER', px: 12, weight: 700, col: P.terra, track: .2 }], { scale: 4.6, base: 'bottom', turn: Math.atan2(.35355 * 0 + .5 * 0, 1) - .464 });
-      const [lx, lz] = W(-1500, -150); l.position.set(lx, 2, lz); G.add(lod(l, 7000));
+      peopleAt(G, [['worker_d', st.pad[0] - 240, st.pad[2] + 660, -.9], ['worker_a', st.pad[0] + 640, st.pad[2] + 200, 2.2]]);
+      roadWords(st, 'HIGHWAY → PAD · NO TRANSFER', 'HIGHWAY → PAD · NO TRANSFER', curve, W(-1250, 0), half);
     }
     if (id === 'wooded') {
       // pines along both sides of the lane, their canopies meeting over it at 14 ft; the clearance envelope rides on the load
@@ -481,10 +498,15 @@ function build(p) {
       for (let u = .02; u < .99; u += .045) { const q = curve.getPointAt(u), d = curve.getTangentAt(u), n = [-d.z, d.x]; for (const side of [-1, 1]) { if (r() < .2) continue; const front = (n[0] + n[1]) * side > 0, off = half + (front ? 900 : 260) + r() * 520; list.push([q.x + n[0] * off * side, q.z + n[1] * off * side, 600 + r() * 260, 'pine', Math.round(r() * 99)]); if (r() < .35) { const o2 = off + 520 + r() * 700; list.push([q.x + n[0] * o2 * side, q.z + n[1] * o2 * side, 560 + r() * 300, 'pine', Math.round(r() * 99)]); } } }
       const [pdx, pdz] = W(sc.pad[0], sc.pad[1]);
       const sheetOf = (x, z) => [(x - z) * Math.SQRT1_2, (x + z) * Math.SQRT1_2 / 2];
-      treesAt(G, list.filter(([x, z]) => { const [sx, sy] = sheetOf(x, z); return (Math.abs(x - pdx) > 1100 || Math.abs(z - pdz) > 950) && !(sx < -1100 && sy < 100) && sy > -1700; }));
+      // (nor on the words along the lane, under the next stage's mark, or where the road runs out past the pad)
+      // (none where it would stand in front of the rig: nearer the camera than the lane, within a tree's height of it)
+      const way = []; for (let i = 0; i <= 120; i++) { const q = curve.getPointAt(i / 120); way.push(sheetOf(q.x, q.z)); }
+      // (and a belt of them placed by hand: in front of the lane far enough down, and beyond the pad)
+      for (const [a, b, h] of [[-1750, 1290, 720], [-950, 1380, 800], [-380, 1480, 690], [260, 1570, 780], [820, 1490, 720], [1180, 1620, 640], [2980, -260, 760], [3260, 20, 680], [3120, -620, 820], [700, -1230, 740], [1150, -1330, 800], [1560, -1240, 700], [-420, -1150, 780], [160, -1180, 720]]) list.push([...onSheet(a, b), h, 'pine', Math.round(a + b)]);
+      const hides = (sx, sy) => way.some(([a, b]) => Math.abs(a - sx) < 330 && sy > b - 60 && sy - b < 900);
+      treesAt(G, list.filter(([x, z]) => { const [sx, sy] = sheetOf(x, z); return !hides(sx, sy) && !(sx > 850 && sx < 2900 && sy > -450) && !(sx > -300 && sx < 1900 && sy > 560) && sx < 2500 && (Math.abs(x - pdx) > 1100 || Math.abs(z - pdz) > 950) && !(sx < -1100 && sy < 100) && sy > -1700; }));
       st.env = dotted([[0, 0, 0], [0, 1, 0]], { col: P.terra, w: 1.6, dash: 22, gap: 16, opacity: 1 }); G.add(st.env);
-      const l = lettering([{ text: 'TIGHT LANE · 14′-0″ CANOPY · NO TREES CLEARED', px: 12, weight: 700, col: P.terra, track: .18 }], { scale: 4.6, base: 'bottom', turn: -.464 });
-      const [lx, lz] = W(-3000, 900); l.position.set(lx, 2, lz); G.add(lod(l, 7000));
+      roadWords(st, 'TIGHT LANE · 14′-0″ CANOPY · NO TREES CLEARED', 'TIGHT LANE · 4.27 M CANOPY · NO TREES CLEARED', curve, W(560, 440), half + 70);
     }
     if (id === 'steep') {
       // the hill as a drafting model: a slope from the highway's pullout up to the pad, contour lines every 2 ft, the road
@@ -495,18 +517,21 @@ function build(p) {
       // the land rises from the highway to a plateau under the pad: a mound (its edge fading into the paper), a 12 % grade
       // up the climb, its contour rings a little uneven, as land is
       const [pcx, pcz] = W(sc.pad[0], sc.pad[1]), R0 = 1050, R1 = 4100;
-      st.hAt = (x, z) => { const dx = x - pcx, dz = z - pcz, a = Math.atan2(dz, dx), d = Math.hypot(dx, dz) + 160 * Math.sin(a * 3 + .8) + 90 * Math.sin(a * 5 - .4); const k = Math.max(0, Math.min(1, (d - R0) / (R1 - R0))); return RISE * (1 - k * k * (3 - 2 * k)); };
+      // (level along the highway: the hill begins past its edge)
+      const flat = []; for (let i = 0; i <= 80; i++) flat.push(curve.getPointAt(i / 80));
+      st.hAt = (x, z) => { const dx = x - pcx, dz = z - pcz, a = Math.atan2(dz, dx), d = Math.hypot(dx, dz) + 160 * Math.sin(a * 3 + .8) + 90 * Math.sin(a * 5 - .4); const k = Math.max(0, Math.min(1, (d - R0) / (R1 - R0))); let near = 1e9; for (const q of flat) near = Math.min(near, Math.hypot(x - q.x, z - q.z)); const f = Math.max(0, Math.min(1, (near - 520) / 900)); return RISE * (1 - k * k * (3 - 2 * k)) * f * f * (3 - 2 * f); };
       G.add(hillOf(st.hAt, [pcx, pcz], R1 + 500));
-      G.add(roadOf(curve, 380, 0));
-      G.add(roadOf(climb, 300, 0, st.hAt));
-      for (const [sx, sy, h, sd] of [[-2900, 450, 640, 4], [-2300, 650, 720, 8], [-700, -1250, 600, 11], [1600, 300, 600, 3], [-2600, 150, 560, 6], [300, -1150, 660, 9]]) treesAt(G, [[...W(sx, sy), h, 'pine', sd]], null, st.hAt);
-      const l = lettering([{ text: '12% GRADE · TRACKED TRANSPORTER', px: 12, weight: 700, col: P.terra, track: .2 }], { scale: 4.6, base: 'bottom', turn: -1.03 });
-      const q = climb.getPointAt(.45), qn = climb.getTangentAt(.45); l.position.set(q.x + qn.z * 520, st.hAt(q.x, q.z) + 4, q.z - qn.x * 520); G.add(lod(l, 7000));
-      const pull = lettering([{ text: 'PAVED PULLOUT · TRANSFER', px: 12, weight: 700, col: P.terra, track: .2 }], { scale: 4.6, base: 'bottom', turn: -.2 });
-      const [px, pz] = W(-2700, 1700); pull.position.set(px, 2, pz); G.add(lod(pull, 7000));
+      road2();
+      // (from the highway's edge to the pad's: it neither hovers over the one nor runs under the other)
+      G.add(roadOf(climb, 300, 0, st.hAt, .86));
+      // (the two up the hill stand clear of the route bar over the sheet's top left)
+      for (const [sx, sy, h, sd] of [[-2900, 450, 640, 4], [-2300, 650, 720, 8], [-700, -820, 600, 11], [2250, 260, 600, 3], [-2600, 150, 560, 6], [-240, -715, 660, 9]]) treesAt(G, [[...W(sx, sy), h, 'pine', sd]], null, st.hAt);
+      { const q = climb.getPointAt(.42); roadWords(st, '12% GRADE · TRACKED TRANSPORTER', '12% GRADE · TRACKED TRANSPORTER', climb, [q.x, q.z], 300, st.hAt); }
+      roadWords(st, 'PAVED PULLOUT · TRANSFER', 'PAVED PULLOUT · TRANSFER', curve, W(-2640, 1470), 380);
     }
     if (id === 'bridge') {
       // a steel truss over the road on two abutments, a clearance gauge on the near one, the posted height on the girder
+      roadWords(st, 'POSTED CLEARANCE 13′-6″', 'POSTED CLEARANCE 4.11 M', curve, W(1650, -160), half);
       const u = .52, q = curve.getPointAt(u), d = curve.getTangentAt(u), n = new THREE.Vector3(-d.z, 0, d.x), yaw = Math.atan2(-n.z, n.x);
       // (its gauge on the abutment nearer the camera: the one whose end lies further toward +x +z)
       const near = (Math.cos(yaw) - Math.sin(yaw)) >= 0 ? 1 : -1;
@@ -521,7 +546,7 @@ function build(p) {
     for (const id of SITES) {
       const st = S.scenes[id];
       st.rig = truckRig(); if (st.rig) st.G.add(st.rig.root);
-      st.escort = kitPiece('escort'); if (st.escort) { st.escort.traverse(m => { if (m.isMesh && m.userData.kitName === 'beacon') (st.beacons ??= []).push(m); }); st.G.add(st.escort); const b = decalFront(190, 42, (c, w, h) => { c.fillStyle = '#2f2b27'; c.font = `700 22px ${FONT}`; c.textAlign = 'center'; c.fillText('OVERSIZE LOAD', w / 2, 29); }, { ppu: 2, lit: false }); b.rotation.y = -Math.PI / 2; b.position.set(-33.5, 199, 0); st.escort.add(b); }
+      st.escort = kitPiece('escort') ? new THREE.Group() : null; if (st.escort) { st.escort.add(kitPiece('escort')); st.wheels = [[175, 86], [175, -86], [-175, 86], [-175, -86]].map(([x, z]) => { const hold = new THREE.Group(), spin = kitPiece('wheel_escort'); hold.position.set(x, 38, z); if (spin) hold.add(spin); st.escort.add(hold); return { hold, spin, front: x > 0 }; }); st.escort.traverse(m => { if (m.isMesh && m.userData.kitName === 'beacon') (st.beacons ??= []).push(m); }); st.G.add(st.escort); const b = decalFront(190, 42, (c, w, h) => { c.fillStyle = '#2f2b27'; c.font = `700 22px ${FONT}`; c.textAlign = 'center'; c.fillText('OVERSIZE LOAD', w / 2, 29); }, { ppu: 2, lit: false }); b.rotation.y = -Math.PI / 2; b.position.set(-33.5, 199, 0); st.escort.add(b); }
       if (id === 'steep') { st.crawler = kitPiece('crawler'); if (st.crawler) { st.crawlerHold = new THREE.Group(); st.crawlerTilt = new THREE.Group(); st.crawlerHold.add(st.crawlerTilt); st.crawlerTilt.add(st.crawler); st.G.add(st.crawlerHold); } }
     }
     S.key = '';
@@ -530,11 +555,11 @@ function build(p) {
 }
 
 // ---- a road: a pale band along a curve with its two edge lines (h: its height along the way, else flat)
-function roadOf(curve, half, y, h) {
+function roadOf(curve, half, y, h, to = 1) {
   const n = 160, pos = [], idx = [], edge = [[], []];
   for (let i = 0; i <= n; i++) {
-    const q = curve.getPointAt(i / n), d = curve.getTangentAt(i / n), nx = -d.z, nz = d.x;
-    for (const s of [-1, 1]) { const x = q.x + nx * half * s, z = q.z + nz * half * s, yy = (h ? h(x, z) + 30 : 0) + y + 5; pos.push(x, yy, z); edge[s < 0 ? 0 : 1].push([x, yy + .5, z]); }
+    const q = curve.getPointAt(i / n * to), d = curve.getTangentAt(i / n * to), nx = -d.z, nz = d.x;
+    for (const s of [-1, 1]) { const x = q.x + nx * half * s, z = q.z + nz * half * s, yy = (h ? h(x, z) + 4 + 26 * Math.min(1, i / n * 5) : 0) + y + 5; pos.push(x, yy, z); edge[s < 0 ? 0 : 1].push([x, yy + .5, z]); }
     if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
@@ -542,9 +567,21 @@ function roadOf(curve, half, y, h) {
   const G = new THREE.Group(); G.add(m);
   for (const e of edge) G.add(solidLines(segs(e), { col: P.line, w: 1, opacity: .7 }));
   // the centre line, dashed
-  const c = []; for (let i = 0; i < n; i++) { const a = curve.getPointAt(i / n), b = curve.getPointAt((i + 1) / n); c.push([a.x, (h ? h(a.x, a.z) + 30 : 0) + y + 6, a.z], [b.x, (h ? h(b.x, b.z) + 30 : 0) + y + 6, b.z]); }
+  const c = []; for (let i = 0; i < n; i++) { const a = curve.getPointAt(i / n * to), b = curve.getPointAt((i + 1) / n * to); const up = h ? 4 + 26 * Math.min(1, i / n * 5) : 0; c.push([a.x, (h ? h(a.x, a.z) + up : 0) + y + 6, a.z], [b.x, (h ? h(b.x, b.z) + up : 0) + y + 6, b.z]); }
   G.add(dotted(c, { col: P.line, w: .9, dash: 40, gap: 40, opacity: .45 }));
   return G;
+}
+
+/**
+ * Words along a road, off its edge on the camera's side: at the road's nearest point to p, turned along it there. Both
+ * systems' words, the one in use shown. h: the road's height along the way (a hill); side -1: the far side.
+ */
+function roadWords(st, imperial, metric, curve, p, half, h, side = 1) {
+  let best = 0, bd = 1e12; for (let i = 0; i <= 400; i++) { const q = curve.getPointAt(i / 400), d = Math.hypot(q.x - p[0], q.z - p[1]); if (d < bd) { bd = d; best = i / 400; } }
+  const q = curve.getPointAt(best), d = curve.getTangentAt(best), sg = (d.x - d.z) >= 0 ? 1 : -1, n = [-d.z * sg * side, d.x * sg * side], off = half + 250, x = q.x + n[0] * off, z = q.z + n[1] * off;
+  const make = (text) => { const l = lettering([{ text, px: 12, weight: 700, col: P.terra, track: .18 }], { scale: 4.4, align: 'center', base: 'middle', turn: wayAngle(d.x, d.z) }); l.position.set(x, (h ? h(x, z) + 30 : 0) + 4, z); const hold = lod(new THREE.Group(), 7000), tog = new THREE.Group(); tog.add(l); hold.add(tog); st.G.add(hold); return tog; };
+  const imp = make(imperial), met = imperial === metric ? imp : make(metric);
+  if (met !== imp) { met.visible = false; st.words.push({ imp, met }); }
 }
 
 // ---- the pad at the road's end: gravel cut into the ground, rows of helical piers with their steel saddles, crane mats
@@ -598,7 +635,6 @@ function trussOf(span, clear, near) {
   const seg = [];
   for (const sx of [-1, 1]) { const gx = sx * (span / 2 + 3), gz = 0; seg.push([gx, 0, gz], [gx, clear, gz]); for (let f = 1; f * 30.48 < clear; f++) { const y = f * 30.48, w = f % 5 ? 16 : 34; seg.push([gx, y, gz], [gx - sx * w, y, gz]); } }
   const gl = solidLines(seg, { col: P.terra, w: 1.6, opacity: 1 }); out.add(gl);
-  const lab = lettering([{ text: 'POSTED CLEARANCE 13′-6″', px: 12, weight: 700, col: P.terra, track: .16 }], { scale: 4.4, base: 'bottom' }); lab.position.set(near * (span / 2 + 420), 4, d / 2 + 150); out.add(lab);
   return out;
 }
 
@@ -640,7 +676,7 @@ function loadOf(m, gable) {
     const hinge = rod([-L / 2 - 10, H0 + 46, 0], [L / 2 + 10, H0 + 46, 0], 4, FH.rimMat ??= mat(P.charcoal)); G.add(hinge); top = H0 + 56;
   }
   const film = texBox(L + 24, top + 14, W + 24, 'film'); film.position.y = -6; film.material = FH.filmLoad ??= new THREE.MeshStandardMaterial({ color: '#ffffff', map: tex('film'), roughness: .5, transparent: true, opacity: .62, depthWrite: true }); film.castShadow = false; film.userData.noInk = true; G.add(film);
-  const mark = decalFront(520, 70, (c) => { c.fillStyle = 'rgba(47,43,39,.78)'; c.font = `600 44px ${FONT}`; let x = 10; for (const ch of 'FIELDHOUSE') { c.fillText(ch, x, 52); x += c.measureText(ch).width + 13; } }, { ppu: 2, lit: false }); mark.position.set(-L * .18, 150, W / 2 + 13); G.add(mark);
+  const mark = decalFront(380, 54, (c) => { c.fillStyle = 'rgba(47,43,39,.85)'; c.font = `600 33px ${FONT}`; let x = 8; for (const ch of 'FIELDHOUSE') { c.fillText(ch, x, 40); x += c.measureText(ch).width + 9; } }, { ppu: 2.6, lit: false }); mark.scale.setScalar(Math.min(1, L / 1150)); mark.position.set(-L * .18, 165, W / 2 + 14); mark.renderOrder = 6; G.add(mark);
   const st = new THREE.Group(); for (const f of [-.36, 0, .36]) { const b = pbox(6, top + 20, W + 30, FH.strap ??= mat(P.terra)); b.position.set(L * f, -4, 0); st.add(b); } mergeStatic(st); G.add(st);
   G.userData.top = top + 8; G.userData.size = [L, top, W];
   return G;
@@ -663,6 +699,8 @@ function update(root, p, ch) {
   const S = root.userData.state, A = root.userData.anchors; if (!S) return;
   lay(S, ch);
   const g = S.g, W = (x, y, z) => [g.position.x + x, y, g.position.z + z];
+ const metric = (ch.units ?? 0) > .5;
+  if (S.metric !== metric) { S.metric = metric; for (const id of SITES) for (const w of S.scenes[id].words) { w.imp.visible = !metric; w.met.visible = metric; } }
   const at = Math.round(stopOf(ch.site ?? 0, 4)), t = unsmooth(ch.clock ?? 0) * 600;
   if (at !== S.at) { S.at = at; S.t0 = t; for (const [i, id] of SITES.entries()) S.scenes[id].G.visible = i === at; }
   const id = SITES[at], sc = SCENE[id], st = S.scenes[id], R = st.rig;
@@ -674,24 +712,28 @@ function update(root, p, ch) {
   // (the steep site's emptied truck pulls away once the module is across, gathering speed, and fades as it goes)
   const away = id === 'steep' ? Math.max(0, lt - 13.3) : 0, goneK = id === 'steep' ? Math.max(0, Math.min(1, (lt - 14.2) / 1.6)) : 0;
   if (away > 0) { sTr = Math.min(st.len - 20, st.stopS + 260 * away * away); vTr = 520 * away; }
-  // (the escort leads by 22 m and pulls aside at the end)
+  // the escort: ahead of the truck on the same road (22 m, closing to 15 m as they stop), drawing in to the right-hand side over
+  // its last 14 m; as a car steers: its rear axle follows, its front one leads, its wheels turned along the way ahead
   if (st.escort) {
-    // (it leads by 22 m; where the road runs out ahead of it, it pulls off to the far side, clear of the rig)
-    const want = sTr + 2200 + (id === 'bridge' ? -300 : 0), se = Math.min(st.len - 10, want), q = st.curve.getPointAt(se / st.len), d = st.curve.getTangentAt(se / st.len);
-    const off = Math.min(1000, Math.max(lt > drive ? 260 : 0, (want - se) * .9)), sgn = (-d.z + d.x) > 0 ? -1 : 1;
-    st.escort.position.set(q.x - d.z * off * sgn + d.x * Math.min(400, (want - se) * .3), 0, q.z + d.x * off * sgn + d.z * Math.min(400, (want - se) * .3)); st.escort.rotation.y = Math.atan2(-d.z, d.x) + sgn * Math.min(.5, (want - se) / 1500);
+    const E = (d) => Math.max(0, Math.min(st.len - 2, d)), end = st.stopS + 1500;
+    const lane = (d) => { const u = Math.max(0, Math.min(1, (d - (end - 1400)) / 1300)); return (st.lane ? 110 : 120) * u * u * (3 - 2 * u); };
+    const path = (d) => { const u = E(d) / st.len, q = st.way.getPointAt(u), t2 = st.way.getTangentAt(u), o = lane(d); return [q.x - t2.z * o, q.z + t2.x * o]; };
+    const s0 = Math.max(0, sTr + 2200 - 700 * Math.min(1, sTr / Math.max(1, st.stopS))) + (away > 0 ? 0 : 0), ax = path(s0 - 175), bx = path(s0 + 175), cx2 = path(s0 + 240), head = Math.atan2(-(bx[1] - ax[1]), bx[0] - ax[0]);
+    let st2 = Math.atan2(-(cx2[1] - bx[1]), cx2[0] - bx[0]) - head; while (st2 > Math.PI) st2 -= 2 * Math.PI; while (st2 < -Math.PI) st2 += 2 * Math.PI;
+    st.escort.position.set((ax[0] + bx[0]) / 2, 0, (ax[1] + bx[1]) / 2); st.escort.rotation.y = head;
+    for (const w of st.wheels ?? []) { if (w.spin) w.spin.rotation.z = -s0 / 38; w.hold.rotation.y = w.front ? Math.max(-.5, Math.min(.5, st2)) : 0; }
     for (const b of st.beacons ?? []) b.material = Math.sin(t * 9) > 0 ? (FH.beaconOn ??= glowMat('#f2a23a', 1.6)) : (FH.beaconOff ??= mat('#d9a658'));
-    A.escort = W(q.x, 300, q.z);
+    A.escort = W((ax[0] + bx[0]) / 2, 300, (ax[1] + bx[1]) / 2);
   }
   let pose = null;
-  if (R) { pose = rigAt(R, st.curve, st.len, sTr, vTr, t); A.truck = W(...pose.cab); }
+  if (R) { pose = rigAt(R, st.way, st.len, sTr, vTr, t); A.truck = W(...pose.cab); }
   // the load on the deck, on the crawler, or carried across between them
   if (L && pose) {
     let lp = [...pose.deck], yaw = pose.yaw;
     if (id === 'steep' && st.crawler) {
       // the crawler waits beside the pullout; at 11 s the module slides across onto it (2 s), at 14 s it climbs
       // (it waits beside where the truck's deck stops: worked out from the stop, not from the truck on its way in)
-      const side = 600, kp = st.curve.getPointAt(st.stopS / st.len), tl = st.curve.getPointAt(Math.max(0, (st.stopS + TD.bogie) / st.len)), sh = Math.atan2(-(kp.z - tl.z), kp.x - tl.x);
+      const side = 600, kp = st.way.getPointAt(st.stopS / st.len), tl = st.way.getPointAt(Math.max(0, (st.stopS + TD.bogie) / st.len)), sh = Math.atan2(-(kp.z - tl.z), kp.x - tl.x);
       // (on the camera's side of the trailer, so it is seen waiting; the module comes across toward the camera onto it)
       const dk = [kp.x + TD.load * Math.cos(sh), kp.z - TD.load * Math.sin(sh)], bn = [Math.sin(sh), Math.cos(sh)];
       const c0 = [dk[0] + bn[0] * side, 0, dk[1] + bn[1] * side], cyaw = sh;
@@ -734,10 +776,10 @@ function update(root, p, ch) {
       const B = st.bridge, top = L.position.y + L.userData.top, under = Math.abs((L.position.x - B.at[0]) * B.d[0] + (L.position.z - B.at[1]) * B.d[1]) < 1400;
       const gx = B.at[0] - B.n[0] * (950 + 2) * B.near, gz = B.at[1] - B.n[1] * (950 + 2) * B.near;
       st.gaugeLine.visible = under; if (under) st.gaugeLine.geometry.setPositions([L.position.x, top, L.position.z, gx, top, gz]);
-      const word = `${S.gable ? '13′-1″' : '12′-7″'} CLEARANCE OK`, wk = `${word}|${under}`;
-      if (wk !== st.okKey) { st.okKey = wk; if (st.okWord) st.G.remove(st.okWord); st.okWord = null; if (under) { st.okWord = lettering([{ text: word, px: 14, weight: 700, col: P.terra, track: .14 }, { text: 'UNDER THE 13′-6″ POSTED TRUSS', px: 10.5, weight: 600, col: '#6b645a', track: .14 }], { scale: 4.8, base: 'bottom' }); st.G.add(st.okWord); } }
-      // (on clear paper above the road past the bridge, not on the truss)
-      if (st.okWord) st.okWord.position.set(B.at[0] + B.d[0] * 700 - B.n[0] * 300, 1100, B.at[1] + B.d[1] * 700 - B.n[1] * 300);
+      const word = `${metric ? (S.gable ? '3.99 M' : '3.84 M') : S.gable ? '13′-1″' : '12′-7″'} HIGH · CLEARANCE OK`, wk = `${word}|${under}`;
+      if (wk !== st.okKey) { st.okKey = wk; if (st.okWord) st.G.remove(st.okWord); st.okWord = null; if (under) { st.okWord = lettering([{ text: word, px: 14, weight: 700, col: P.terra, track: .14 }, { text: `UNDER THE ${metric ? '4.11 M' : '13′-6″'} POSTED TRUSS`, px: 10.5, weight: 600, col: '#6b645a', track: .14 }], { scale: 4.8, align: 'center', base: 'middle', turn: wayAngle(...(() => { const d = st.curve.getTangentAt(.3); return [d.x, d.z]; })()) }); st.G.add(st.okWord); } }
+      // (along the road before the bridge, off its near edge)
+      if (st.okWord) { const [wx, wz] = onSheet(-1700, 985); st.okWord.position.set(wx, 4, wz); }
       A.gauge = W(gx, top + 40, gz);
     } else A.gauge = null;
   } else { A.load = null; A.gauge = null; }

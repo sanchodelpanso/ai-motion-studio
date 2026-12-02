@@ -25,8 +25,12 @@
  },
  "play": {
   "hero": "sheet@lesson",
-  "overview": "sheet@lesson",
   "design": "sheet@lesson",
+  "design-living": "sheet@lesson",
+  "design-kitchen": "sheet@lesson",
+  "design-bath": "sheet@lesson",
+  "design-bedroom": "sheet@lesson",
+  "design-bedroom2": "sheet@lesson",
   "build": "sheet@lesson",
   "build-1": "sheet@lesson",
   "build-2": "sheet@lesson",
@@ -37,6 +41,7 @@
   "move": "sheet@lesson",
   "set": "sheet@lesson",
   "set-joint": "sheet@lesson",
-  "live": "sheet@lesson"
+  "live": "sheet@lesson",
+  "overview": "sheet@lesson"
  }
 }
