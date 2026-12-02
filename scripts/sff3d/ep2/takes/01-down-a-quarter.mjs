@@ -38,7 +38,7 @@ export function build(style = 'collage') {
   go('fund', 'wipeA', only + .05, only + .6, 0, 1, 'linear'); go('fund', 'ul', T('money', 0, 'p0103') - .2, earned + .2, 0, 1, 'linear');
   go('fund', 'pathOut', its - .1, its + .6, 0, 1, 'linear');
   go('fund', 'arrow', reason - .25, printed + .15, 0, 1, 'linear'); go('fund', 'q', printed + .05, printed + .5, 0, 1, 'linear'); go('fund', 'lineV', T('one', 1, 'p0103') - .1, T('line', 0, 'p0103') + .1, 0, 1, 'linear');
-  k('camera', 'view', what - .35, [826, 470, 1.05]); k('camera', 'view', what + .9, [800, 450, 1], 'eio'); k('camera', 'view', its - .2, [800, 452, 1.01], 'linear'); k('camera', 'view', fact + .6, [830, 500, 1.16], 'eio'); k('camera', 'view', reason - .3, [842, 500, 1.18], 'linear'); k('camera', 'view', above - .1, [880, 486, 1.14], 'eio');
+  k('camera', 'view', what - .35, [826, 470, 1.05]); k('camera', 'view', what + .9, [800, 470, 1], 'eio'); k('camera', 'view', its - .2, [800, 472, 1.01], 'linear'); k('camera', 'view', fact + .6, [832, 498, 1.1], 'eio'); k('camera', 'view', reason - .3, [840, 497, 1.115], 'linear'); k('camera', 'view', above - .1, [872, 496, 1.1], 'eio');   // (the clip whole at the top, the dimmed fifth row clear of the foot)
   X.beat(what, ['fund'], 'two returns on one sheet, and the reason is printed one line above');
   // the title
   const ti = above - .12;

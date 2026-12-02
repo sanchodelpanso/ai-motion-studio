@@ -3031,21 +3031,21 @@ function marker(c, pts, o = {}) {
 // (small squares of coloured paper, a card's thickness, matte, with the paper's tooth and a cut edge a shade lighter, each
 // laid by hand a hair off square: the creator's comment 80, "small paper squares instead of plastic like cubes", in place
 // of comment 75's moulded dice)
-function pdTileMat() {
+function pdTileMat(seeded = false) {   // (seeded: the grain follows a per-square aSeed, not where the square lies, so a moving square keeps it)
   const mt = pdLit(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .9, metalness: 0, envMap: PD.env, envMapIntensity: .08 })), base = mt.onBeforeCompile;
   mt.defines = { PD_MATTE: '' };
   mt.onBeforeCompile = (sh) => {
     base(sh);
     // the tile's own place: its corner-to-corner position in page px, and a seed from where it lies (moves with it)
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vTl; varying vec3 vTs;')
-      .replace('#include <project_vertex>', 'vTl = position.xz; vTs = vec3(instanceMatrix[3].xz, length(instanceMatrix[0].xyz));\n#include <project_vertex>');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vTl; varying vec3 vTs;' + (seeded ? '\nattribute float aSeed;' : ''))
+      .replace('#include <project_vertex>', 'vTl = position.xz; vTs = vec3(' + (seeded ? 'vec2(aSeed * 7.13, aSeed * 3.71)' : 'instanceMatrix[3].xz') + ', length(instanceMatrix[0].xyz));\n#include <project_vertex>');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vTl; varying vec3 vTs;\nfloat pdTh(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat pdTn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(pdTh(i), pdTh(i + vec2(1., 0.)), f.x), mix(pdTh(i + vec2(0., 1.)), pdTh(i + vec2(1., 1.)), f.x), f.y); }')
       .replace('#include <opaque_fragment>', `{ vec2 p = vTl * vTs.z + floor(vTs.xy * .37) * 3.1;
         float tooth = pdTh(floor(p * 1.25)) - .5, mott = pdTn(p / 4.2) + .5 * pdTn(p / 1.6) - .75;
         float rim = 1. - smoothstep(.0, 1.1 / max(vTs.z, 4.), .5 - max(abs(vTl.x), abs(vTl.y)));
         outgoingLight *= (1. + tooth * .022 + mott * .055) * (1. + rim * .09); }\n#include <opaque_fragment>`);
   };
-  mt.customProgramCacheKey = () => 'pd-tile-paper'; return mt;
+  mt.customProgramCacheKey = () => 'pd-tile-paper' + (seeded ? '-seeded' : ''); return mt;
 }
 const __pdE = new THREE.Euler(0, 0, 0, 'YXZ');
 function tiles3(c, list, o = {}) {

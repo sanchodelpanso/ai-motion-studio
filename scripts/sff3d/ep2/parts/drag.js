@@ -16,7 +16,7 @@ function draw(c, p, ch, x) {
   sheet(c, 656, 432, 1150, 720, { lift: 15, kx: { col: KX.paper, stack: 2 } }, (g) => {
     g.translate(-656, -432); e2Grid(g, K.x0, 112, 960, 588, 48, { col: 'rgba(96,88,70,.24)', lw: 1.3 });
     g.save(); g.globalAlpha = ax; g.strokeStyle = 'rgba(30,26,20,.88)'; g.lineWidth = 3; g.beginPath(); g.moveTo(K.x0, 112); g.lineTo(K.x0, K.yb); g.lineTo(K.x1 - 4, K.yb); g.stroke(); g.restore();
-    e2T(g, '$1', K.x0 - 16, K.sy, { size: 38, w: 600, align: 'right' }); e2T(g, '20 flips', xe - 30, K.yb + 34, { size: 34, w: 500 }); g.save(); g.translate(K.x0 - 40, 236); g.rotate(-Math.PI / 2); e2T(g, 'money, log scale', 0, 0, { size: 31, w: 500 }); g.restore();
+    e2T(g, '$1', K.x0 - 16, K.sy, { size: 38, w: 600, align: 'right' }); e2T(g, '20 flips', xe + 26, K.yb + 34, { size: 34, w: 500 }); g.save(); g.translate(K.x0 - 40, 236); g.rotate(-Math.PI / 2); e2T(g, 'money, log scale', 0, 0, { size: 31, w: 500 }); g.restore();
   });
   // the wedge between them
   if (wg > 0) { hatch(c, (g) => { g.moveTo(K.sx, K.sy); g.lineTo(xe, yAvg); for (let i = K.n; i >= 0; i--) g.lineTo(path[i][0], Math.max(path[i][1], K.sy - Math.log(1.05) * i * K.v)); g.closePath(); }, E2.crimson, { gap: 12, lw: 2.6, box: [K.sx, yAvg, xe - K.sx, 420], k: wg, a: .85 }); }

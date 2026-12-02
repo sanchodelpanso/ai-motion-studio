@@ -4,7 +4,7 @@
  "length": 55.727,
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"params":{"orbit":[310,0,62,0,90,1556.7,24]},"id":"camera","type":"camera","about":"Straight down on the desk; a mild tilt only while the coin is in the air.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"orbit":[310,0,91,0,90,1556.7,24]},"id":"camera","type":"camera","about":"Straight down on the desk; a mild tilt only while the coin is in the air.","at":{"x":0,"y":0,"z":0}},
   {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"swing","type":"swing2","about":"SC 03's three dollars, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"tilt","type":"tilt","about":"The nickel coin between HEADS +50% and TAILS −40%, the slip of their average, two newspaper clippings of the Nasdaq; the cards turn to × 1.5 and × 0.6, their product × 0.9, a dollar losing its tenth.","means":"a bet that averages +5% a flip; two real years were one; one pair costs a tenth","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
@@ -21,7 +21,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1796211666358,
+  "at": 1796236245120,
   "notes": "Ep 2 SC 04 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/04-the-tilted-coin.mjs)."
  },
  "dim": "3d"

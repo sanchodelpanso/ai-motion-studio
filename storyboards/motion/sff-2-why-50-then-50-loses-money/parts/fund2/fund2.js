@@ -14,7 +14,8 @@ function draw(c, p, ch, x) {
     E2_INDEX.forEach((v, i) => { const y = _f2Y(i); g.fillStyle = 'rgba(60,52,40,.3)'; g.fillRect(K.L, y - 42, K.R - K.L, 1.4); if (i !== 2) e2T(g, v, K.R, y, { size: 40, w: 600, align: 'right', a: i < 2 ? 1 : 0 }); else e2T(g, v, K.R, y, { size: 42, w: 600, align: 'right' }); });
   });
     if (cov > 0) e2Paper(c, K.x + 560 * k + 300 + 520 * (1 - cov), _f2Y(2) + 16, 210, 62, { col: '#CDB99E', lift: 7, rot: .03 * k + .2 * (1 - cov), a: clamp(cov * 3) * clamp(k * 2) }); }
-  sheet(c, K.x, cy, K.w, K.h, { lift: 16, kx: { col: KX.paper, stack: 2, clip: [296, -K.h / 2 + 14, .06, 1.5] } }, (g) => {
+  // (the clip lower and smaller, as on episode 1's sheet: it stays whole in the close shots of the sheet's top rows)
+  sheet(c, K.x, cy, K.w, K.h, { lift: 16, kx: { col: KX.paper, stack: 2, clip: [300, -K.h / 2 + 40, .06, 1.2] } }, (g) => {
     g.translate(-K.x, -cy);
     e2T(g, 'FACT SHEET', K.L, 222, { size: 36, w: 400, align: 'left', track: .6 }); e2T(g, 'GLOBAL EQUITY FUND', K.L - 3, 290, { size: 70, w: 700, align: 'left', track: .5 });
     g.fillStyle = E2.ink; g.fillRect(K.L, 338, K.R - K.L, 4.5); g.fillRect(K.L, 348, K.R - K.L, 1.8);

@@ -13,8 +13,8 @@ function draw(c, p, ch, x) {
   if (br > 0 && qa > 0) { e2Brace(c, K.R + 62, Y(1) - 22, Y(2) + 22, { col: E2.cobalt, lw: 5, h: 15, k: br, a: clamp(br * 2) * qa }); handArrow(c, K.X + 148, 606, K.R + 106, Y(1) + 42, clamp(br * 2 - .7), { col: E2.cobalt, lw: 5, bend: .14, head: 18, a: qa }); if (tick1 > 0) e2Check(c, K.X + 470, 596, 62, tick1, { a: qa }); }
   // what each return belongs to: the room, or one player
   if (ic > 0 && icO < 1) {
-    const q = 1 - icO, k1 = clamp(ic), k2 = clamp(ic - 1), list = []; if (k1 > 0) for (let i = 0; i < 1024; i++) { const r = Math.floor(i / 32), g = i % 32, k = e2Out(clamp(k1 * 1.6 - hash(i, 9) * .5)); if (k > 0) list.push({ x: K.R + 110 + g * 9.6, y: Y(1) - 300 + r * 9.6 - 40 * (1 - k), s: 8.6, h: 3.4, col: (g * 32 + r) >= 638 ? '#9DB3DA' : '#AC243C', lift: 30 * (1 - k) }); }
-    if (k2 > 0) list.push({ x: K.R + 130, y: Y(2) + 4 - 60 * (1 - e2Out(k2)), s: 34, h: 8, col: '#AC243C', lift: 40 * (1 - e2Out(k2)) });
+    const q = 1 - icO, k1 = clamp(ic), k2 = clamp(ic - 1), list = []; if (k1 > 0) for (let i = 0; i < 1024; i++) { const r = Math.floor(i / 32), g = i % 32, k = e2Out(clamp(k1 * 1.6 - hash(i, 9) * .5)); if (k > 0) list.push({ x: K.R + 110 + g * 9.6, y: Y(1) - 300 + r * 9.6 - 40 * (1 - k), s: 8.6, h: 3.4, col: (g * 32 + r) >= 638 ? '#9DB3DA' : '#AC3D4A', lift: 30 * (1 - k), id: i }); }
+    if (k2 > 0) list.push({ x: K.R + 130, y: Y(2) + 4 - 60 * (1 - e2Out(k2)), s: 34, h: 8, col: '#AC3D4A', lift: 40 * (1 - e2Out(k2)), id: 2000 });
     if (q > .02) { e2Tiles(c, list, { a: q, pool: 'ck' }); }
     const d = pdAbove(c, .4); if (k1 > 0) { handArrow(d, K.R + 100, Y(1) - 4, K.R + 46, Y(1) + 2, clamp(k1 * 2 - 1), { col: E2.ink, lw: 4, bend: .1, head: 15, a: q }); e2T(d, '1,024 PLAYERS', K.R + 110 + 153, Y(1) - 328, { size: 34, w: 600, a: q * clamp(k1 * 2 - .6) }); } if (k2 > 0) e2T(d, 'ONE PLAYER', K.R + 160, Y(2) + 4, { size: 34, w: 600, align: 'left', a: q * clamp(k2 * 2 - .6) }); if (k2 > 0) handArrow(d, K.R + 104, Y(2) + 4, K.R + 64, Y(2) + 2, clamp(k2 * 2 - 1), { col: E2.ink, lw: 4, bend: 0, head: 14, a: q });
   }
@@ -30,6 +30,6 @@ function draw(c, p, ch, x) {
     if (sm > 0) e2Run(pdAbove(d, .2), [['34', { w: 700, col: E2.crimson }], ['  ÷  ', { w: 500 }], ['66', { w: 700 }], ['  =  ', { w: 500 }], ['52%', { w: 700, col: E2.cobalt, size: 70 }]], K.X + 270, 740, { size: 60, k: sm, a: q });
   }
   // the checklist
-  if (cd > 0) { const k = e2Out(cd), d = pdAbove(c, .3); const cx = K.X + 320, cy = 968 + 300 * (1 - k); sheet(d, cx, cy, 660, 292, { rot: .014, lift: 13, a: clamp(cd * 3), kx: { col: KX.paper, rules: 72, pin: [0, -128] } }, (g) => { ['1   SQUARE IT, HALVE IT', '2   WHICH AVERAGE?', '3   THE WAY BACK'].forEach((t, i) => e2T(g, t, -286, -24 + i * 72, { size: 42, w: 600, align: 'left', a: clamp(ln - i) })); }); const f = pdAbove(d, .3); for (let i = 0; i < 3; i++) { const q = clamp(tk - i); if (q > 0) e2Check(f, cx + 262, cy - 24 + i * 72 + 4, 46, q); } }
+  if (cd > 0) { const k = e2Out(cd), d = pdAbove(c, .3); const cx = K.X + 320, cy = 933 + 300 * (1 - k); sheet(d, cx, cy, 660, 262, { rot: .014, lift: 13, a: clamp(cd * 3), kx: { col: KX.paper, rules: 58, pin: [0, -113] } }, (g) => { ['1   SQUARE IT, HALVE IT', '2   WHICH AVERAGE?', '3   THE WAY BACK'].forEach((t, i) => e2T(g, t, -286, -32 + i * 58, { size: 42, w: 600, align: 'left', a: clamp(ln - i) })); }); const f = pdAbove(d, .3); for (let i = 0; i < 3; i++) { const q = clamp(tk - i); if (q > 0) e2Check(f, cx + 262, cy - 32 + i * 58 + 4, 46, q); } }   // (a shorter card, its rules closer: its third line clear of the frame's foot)
   c.restore();
 }

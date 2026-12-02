@@ -13,7 +13,7 @@ function draw(c, p, ch, x) {
   if (bs > 0) inkLine(d, [[160, K.base + 2], [1440, K.base + 2]], { col: E2.ink, lw: 5, k: bs });
   K.xs.forEach((cx, i) => { const k = clamp(nm - i); if (k <= 0) return; e2T(d, K.names[i][0], cx, K.base + 44, { size: 36, w: 600, a: clamp(k * 2), track: .5 }); e2T(d, K.names[i][1], cx, K.base + 92, { size: 40, w: 700, col: E2.soft, a: clamp(k * 2 - .5) }); });
   // all three on the same average; the years counted
-  if (sl > 0) { const k = e2Out(sl); e2Slip(d, 1240, 566 - 80 * (1 - k), 540, 96, { a: clamp(sl * 3), lift: 10, rot: -.006 }, (g) => e2Run(g, [['AVERAGE 10%', { w: 700, col: E2.cobalt }], ['   ·   ', { w: 400 }], ['YEAR ', { w: 500 }], [String(Math.floor(yr + 1e-6)), { w: 700 }]], 0, 3, { size: 44 })); }
+  if (sl > 0) { const k = e2Out(sl); e2Slip(d, 1330, 566 - 80 * (1 - k), 330, 128, { a: clamp(sl * 3), lift: 10, rot: -.006 }, (g) => { e2T(g, 'AVERAGE 10%', 0, -24, { size: 40, w: 700, col: E2.cobalt }); e2Run(g, [['YEAR ', { w: 500 }], [String(Math.floor(yr + 1e-6)), { w: 700 }]], 0, 30, { size: 40 }); }); }   // (two lines, right of the third fund: clear of the 10% line's label)
   // no swing at all
   if (rf > 0) { const y = K.base - 4 - 1744.94 * K.u; e2Dash(d, [[220, y], [1380, y]], { k: rf, lw: 3, dash: [12, 10], a: .7, col: E2.soft }); e2T(d, 'no swing  $1,745', 1380, y + 30, { size: 34, w: 600, col: E2.soft, align: 'right', a: clamp(rf * 2 - 1) }); }
   // what each one is worth

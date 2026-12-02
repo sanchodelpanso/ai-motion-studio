@@ -15,7 +15,7 @@ function draw(c, p, ch, x) {
     e2Run(g, [['NASDAQ ' + yr + ': ', { col: '#1C1A18' }], [val, { col }]], 0, -54, { size: 54, w: 700, font: 'serif' });
     g.fillStyle = 'rgba(40,34,26,.6)'; g.fillRect(-280, -8, 560, 1.4); kxPrint(g, -280, 12, 560, 150, 3, seed, 14);
   }); };
-  clip(c1, 1152, .022, '2000', '−39.3%', '#AC243C', 3); clip(c2, 452, -.026, '2003', '+50.0%', '#1E4EA2', 8);
+  clip(c1, 1152, .022, '2000', '−39.3%', '#AC243C', 3); clip(c2, 452, -.026, '2003', '+50.0%', '#2450A6', 8);
   _tlCard(c, 420, 452, hd, 'HEADS', '+50%', E2.blue, { rot: -.022, up: uh, mult: ch.multH, alt: '× 1.5' }); _tlCard(c, 1180, 452, tl, 'TAILS', '−40%', E2.red, { rot: .02, up: ut, mult: ch.multT, alt: '× 0.6' });
   // the coin: tossed under gravity (toss counts throws), it lies heads (face 0) or tails (1)
   if (cn > 0) { const T0 = [0, 2, 4.5, 6.5, 9, 11], n = Math.min(4, Math.floor(ts)), f = ts - n, M = coinPath(f, { h: 260, n: 2 }), u = M.fly; coin3(c, 800, 452, 104, { turn: f > 0 ? lerp(T0[n], T0[n + 1], u) : T0[n], lift: f > 0 ? M.lift : 0, tilt: f > 0 ? M.tilt : 0, a: cn }); }

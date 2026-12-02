@@ -31,5 +31,5 @@
   "share": {"kind":"progress","default":0,"about":"the share of players beyond the average"}
  },
  "code": {"file":"parts/logrule/logrule.js"},
- "made": {"by":"hand","at":1796211723307}
+ "made": {"by":"hand","at":1796236061138}
 }

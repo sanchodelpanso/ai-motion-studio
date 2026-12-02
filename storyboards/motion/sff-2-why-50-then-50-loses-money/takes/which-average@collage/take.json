@@ -4,7 +4,7 @@
  "length": 70.871,
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"params":{"orbit":[97,0,100,0,90,1667,24]},"id":"camera","type":"camera","about":"Straight down; close on the rows as they are read, the sheet and the checklist, the drop and the way back, then the blocks, the rule, the black sheet.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"orbit":[92,0,100,0,90,1721.2,24]},"id":"camera","type":"camera","about":"Straight down; close on the rows as they are read, the sheet and the checklist, the drop and the way back, then the blocks, the rule, the black sheet.","at":{"x":0,"y":0,"z":0}},
   {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"two","type":"twofunds","about":"SC 09's three stacks of money, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"fund","type":"fund2","about":"The fund's fact sheet, clean but for the hook's question mark (the creator's review 2026-12-02: no second sheet; all three tools on this one).","means":"the gap between its two returns is its own volatility, squared and halved","at":{"x":-300,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
@@ -28,7 +28,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1796211869616,
+  "at": 1796233806846,
   "notes": "Ep 2 SC 10 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/10-which-average.mjs)."
  },
  "dim": "3d"

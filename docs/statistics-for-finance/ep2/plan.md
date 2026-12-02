@@ -410,3 +410,51 @@ The creator pasted a review of the 96-frame overview (renders/frame-sheets/sff-2
 **Reviewers.** Four reviewers, two scenes each (teacher, art director, staging and motion in one), on watch strips with the words said (renders/sff3d/sff-2-why-50-then-50-loses-money/review2) and full-size frames: 40 findings, each checked on the frame; 33 applied, among them: the step walk in SC 06 as a staircase down to the ruler that fills the frame, both big arrows and their labels inside the tilted frame, the `LOG SCALE` heading gone before the arrows; in SC 07 the formula slip landing as the voice reaches it, the `VOLATILITY DRAG` slip clear of both lines, the black sheet wide enough for the last close-up; in SC 08 the lens over 2008 on the band's lower edge, the clippings inside the frame and under the year labels, the three dark-page sums in one column with a brace (ink stops at the page edge, so the chart moved left); in SC 09 the heading and the fund's row together, the stacks labelled from $100 on, the last frame with all three stacks and a loop round $3.61; in SC 10 the checklist in the order the voice takes the tools (square it, which average, the way back), its card in from the first tool, the lines written on the ruling; in SC 05 the counters on whole flips, the slip inside the frame, `176 players · 1 in 6` on one line, a wave over the room on "become", one path drawn large; in SC 04 the coin larger and lower in the air, the 2003 clipping in frame on its words; in SC 02 the three way-back cards arriving together. Not applied: `0.5 × 0.5` under SC 10's −25% gap (a reviewer read it as a wrong sum: it is the missing quarter from SC 03); a coin's shadow while the coin is in the air (it is where the light throws it); the square-and-coins close-up in SC 07 (already about two thirds of the frame); a camera move read as a re-layout in SC 09; small margins in SC 02.
 
 **In the app, not exported.** The creator watches this version in the app; the last MP4 (renders/video/sff-2-why-50-then-50-loses-money-2d-20261202-003622.mp4, 10:11) is from before this round.
+
+## Episode 1's finish carried to episode 2 (2026-12-02, third round)
+
+After episode 1 was polished as the series' model (4b03c6d7), the creator: "Yes, do ep 2". Episode 2 now has episode 1's paper squares, only episode 1's colours, and no cut type at any edge.
+
+- **Paper squares.** The tiles (`e2Tiles`) are episode 1's matte squares of coloured paper (its comment 80), no longer moulded plastic. The shared desk's `pdTileMat(true)` takes each square's grain from a seed of its own (`aSeed`), so a square keeps its grain, tone and slight turn while it moves. Episode 1's tiles are unchanged, checked pixel for pixel. The colours are episode 1's squares: #3B5EA6 ahead or gained, #AC3D4A behind or lost, in the room (SC 05) and in SC 02's piles. In SC 02 the fifty gained squares keep that blue when they come back, and the strip they close into (`HALF OF $100 = $50`) is cobalt with cream type, like its red twin.
+- **Colours.** `E2.blue` is episode 1's cobalt #2450A6 (was #1E4EA2) and `E2.soft` its inkSoft #4A443B; the 2003 clipping's +50.0% is the same cobalt. Audit: episode 2's code (scripts/sff3d/ep2) has 36 colours, all of them among episode 1's 287 (scripts/sff3d with its parts and takes, the 2D kit scripts/sff/kit2d, scripts/sff1/style.head.js).
+- **Framing.** A contact sheet of every scene, with suspects checked at full size. At rest no type is cut and no label sits closer than about 45 px to an edge; paper, charts and the rule may bleed, and crops while things move are allowed. Camera keys changed in SC 01–09, each scene still starting where the one before ends. Parts:
+  - fund2: the clip lower and smaller, as on episode 1's sheet.
+  - room: `176 players · 1 in 6` centred under its brace; `$1` over its strip.
+  - logrule: `MONEY AFTER n FLIPS` towards the rule's left end.
+  - twofunds: `AVERAGE 10% · YEAR n` as a two-line slip right of the third fund.
+  - check: the checklist card shorter, with its rules closer.
+- **Reviewers.** Five reviewers (Sonnet), two scenes each, worked from watch strips with the words said (renders/sff3d/sff-2-why-50-then-50-loses-money/review3) and full-size frames. Each of the 19 findings was checked on the frame; 17 were applied:
+  - SC 01: the fact sheet 20 px higher as it arrives, its last rows clear of the foot.
+  - SC 02: the long hold on the rule and the scene's end are wider, so the cards, the `$50` row, the two slips, `Dec 1998` and `$100` are all at least 45 px in. The gained squares are in the squares' blue.
+  - SC 03: the end centred.
+  - SC 04: the end moved so the chart's `$300 … $0` clears the left edge.
+  - SC 05: the `= $1.05` slip's type smaller, so it sits inside the slip.
+  - SC 06:
+    - The two big steps are seen higher, the rule's labels clear of the foot.
+    - The `× 10` hops are taller, their labels clear of the strips.
+    - `848 players` is gone as soon as the rule re-marks.
+  - SC 07: `20 flips` past the axis end, clear of the SWING tag.
+  - SC 08:
+    - The dark chart stays wide until the close-up, its `$100 … $5M` inside the left edge.
+    - The year labels sit under the 1930s dip, not through it.
+    - The 1931 and 2008 clippings sit under the year labels.
+  - SC 09:
+    - The close shot of the three funds moved, so `BOND FUND` clears the left edge.
+    - `AVERAGE 10% · YEAR n` in two lines.
+  - SC 10: the checklist's third line clear of the foot.
+
+  Not applied:
+  - SC 06's staircase stays as tall as the frame (its width is the real drift of ten steps).
+  - The `34 lost` chip stays its size (it reads at full size).
+
+  Also left as they are: pale blue as a meaning beyond the squares, and crops while things move (SC 06's arrows at 46.6 s, SC 10's `34` fading in).
+
+  Seen while checking:
+  - SC 03's end is 16 px further right, so the ±10% square is wholly out (SC 04 starts there).
+  - SC 09's close shot is 15 px lower, so the `no swing` line is off the top edge.
+- **Checks.**
+  - Nothing is still for 2 s in any scene (scripts/sff3d/still.py). Two holds that my framing keys had flattened, SC 06 at 5–8 s and SC 07 at 58–61 s, have their slow rise back.
+  - All nine cuts match: mean difference ≤ 0.96, the rest sub-pixel (renders/sff3d/sff-2-why-50-then-50-loses-money/cuts).
+  - Colours are as above.
+
+**In the app, not exported.**

@@ -2,8 +2,8 @@
 // construction paper, warm stone strips that stand anywhere, a wooden rule with any marks, tiles by the thousand, a strip
 // of gel, dimension lines. Data: the Nasdaq's months, the S&P's years. Everything here starts with e2 / E2.
 const E2 = {
-  ink: '#1C1A18', soft: '#5E564A', cobalt: '#2450A6', crimson: '#B4233A', cream: '#F8F5EC',
-  blue: '#1E4EA2', red: '#AC243C',                                       // cut paper: the average and the two blocks; the loss
+  ink: '#1C1A18', soft: '#4A443B', cobalt: '#2450A6', crimson: '#B4233A', cream: '#F8F5EC',   // soft: episode 1's inkSoft
+  blue: '#2450A6', red: '#AC243C',                                     // cut paper: the average and the two blocks; the loss
   pale: '#9DB3DA', paleEdge: '#7FA0E8', palePaper: '#D5DFEA', pinkPaper: '#F7F1E2',   // a gain; the index cards (all of them episode 1's own colours: no new shades, the creator 2026-12-02)
   stone: ['#C4AE92', '#BBA486', '#CDB99E'],                               // episode 1's own strips (KX.kraft): warm stone
   grid: 'rgba(92,84,66,.26)', gridHard: 'rgba(80,72,56,.5)',
@@ -139,13 +139,21 @@ function e2Tick(k, x, len, lw = 2.2, col = 'rgba(38,22,8,.86)') { k.strokeStyle 
 function e2Fig(k, text, x, y, size, o = {}) { k.save(); k.globalAlpha *= o.a ?? 1; k.font = SANS(size, o.w ?? 600); k.textAlign = o.align ?? 'center'; k.textBaseline = 'middle'; k.fillStyle = 'rgba(245,232,207,.4)'; k.fillText(text, x + 1, y + 1.4); k.fillStyle = o.col ?? 'rgba(34,20,6,.93)'; k.fillText(text, x, y); k.restore(); }
 
 // ── tiles by the thousand ──
-/** Small tiles of card: list [{x, y, sx, sy, h, col, lift, turn}] (page px), up to 1,200 of them. Ink on them: pdAbove. */
+/** Small squares of coloured paper, episode 1's (comment 80: "small paper squares instead of plastic like cubes"): list
+ * [{x, y, s | sx, sy, h, col, lift, turn, id}] (page px; h as before, laid down as a card's thickness), up to 1,200 of them.
+ * `id` keeps a square's own tone, grain and hair-off-square turn while it moves. Ink on them: pdAbove. */
 function e2Tiles(c, list, o = {}) {
   if (!pdMine(c) || !list.length) return; const S = PD.cur, al = clamp(o.a ?? 1) * c.globalAlpha; if (al <= 0) return;
-  const im = pdPool('tiles1k' + (o.pool || ''), () => { const geo = new ADD.RoundedBoxGeometry(1, 1, 1, 3, .14); geo.translate(0, .5, 0); const mt = pdLit(new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .38, metalness: 0, clearcoat: .7, clearcoatRoughness: .18, envMap: PD.env, envMapIntensity: .22 })), m = new THREE.InstancedMesh(geo, mt, 1200); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.setColorAt(0, new THREE.Color('#fff')); return m; });
-  let n = 0; for (const t of list) { if (n >= 1200) break; const at = pdAt(c, t.x, t.y); __pdM4.compose(__pdP.set(at.x, S.top + (t.lift || 0) * at.s, at.z), __pdQ.setFromAxisAngle(__pdV.set(1, 0, 0), t.turn || 0), __pdS.set((t.sx ?? t.s) * at.s, (t.h ?? 6) * at.s, (t.sy ?? t.s) * at.s)); im.setMatrixAt(n, __pdM4); im.setColorAt(n, __pdC.set(t.col)); n++; }
-  im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; im.material.transparent = al < 1; im.material.opacity = al; im.material.depthWrite = al > .5; im.castShadow = al > .4; S.seq.push(im);
-  S.top += (o.top ?? 6.4);
+  const im = pdPool('tiles1k-paper' + (o.pool || ''), () => { const geo = new THREE.BoxGeometry(1, 1, 1); geo.translate(0, .5, 0); geo.setAttribute('aSeed', new THREE.InstancedBufferAttribute(new Float32Array(1200), 1)); const m = new THREE.InstancedMesh(geo, pdTileMat(true), 1200); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.setColorAt(0, new THREE.Color('#fff')); return m; });
+  const sd = im.geometry.attributes.aSeed; let n = 0, top = 0;
+  for (let i = 0; i < list.length && n < 1200; i++) {
+    const t = list[i], id = t.id ?? i, at = pdAt(c, t.x, t.y), h = (t.h ?? 6) * .4, yaw = (hash(id, 31) - .5) * .05, tone = .955 + .07 * hash(id, 47);
+    __pdM4.compose(__pdP.set(at.x, S.top + (t.lift || 0) * at.s, at.z), __pdQ.setFromEuler(__pdE.set(t.turn || 0, yaw, 0)), __pdS.set((t.sx ?? t.s) * at.s, h * at.s, (t.sy ?? t.s) * at.s));
+    im.setMatrixAt(n, __pdM4); im.setColorAt(n, __pdC.set(t.col).multiplyScalar(tone)); sd.array[n] = id % 997; top = Math.max(top, h); n++;
+  }
+  im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; sd.needsUpdate = true;
+  im.material.transparent = al < 1; im.material.opacity = al; im.material.depthWrite = al > .5; im.castShadow = al > .4; S.seq.push(im);
+  S.top += Math.max(top + .4, (o.top ?? 6.4) * .45);
 }
 
 // ── a strip of coloured gel: what is under it shows through ──

@@ -17,23 +17,23 @@ function draw(c, p, ch, x) {
   for (let r = 0; r < 10; r++) for (let q = 0; q < 15; q++) {
     const isAdd = q >= 10, idx = r * 10 + q, kIn = isAdd ? e2Out(clamp(add * 1.8 - (q - 10) * .12 - r * .02)) : e2Out(clamp(base * 1.7 - (hash(idx, 12) * .7))); if (kIn <= 0) continue;
     const up = r < 5, bx = K.x0 + (q + .5) * K.p + (isAdd ? 420 * (1 - kIn) : 0), by = K.y0 + (r + .5) * K.p - (isAdd ? 0 : 60 * (1 - kIn)), vary = .5 + .5 * hash(idx, 31);
-    const stone = mixc('#CDB99E', '#BBA486', vary), blue = mixc('#9DB3DA', '#9DB3DA', vary), red = mixc('#AC243C', '#AC243C', vary);
+    const stone = mixc('#CDB99E', '#BBA486', vary), blue = mixc('#3B5EA6', '#3B5EA6', vary), red = mixc('#AC3D4A', '#AC3D4A', vary);
     if (up) {
       const kr = e2IO(clamp(cut * 2 - hash(idx, 7) * .5)), kl = e2IO(clamp(cut * 1.6 - .55)), ks = e2IO(split), j = r * 15 + q, ms = mixT(j, 75);
       const gx = lerp(bx, 946 + (q + .5) * K.p, ks), gy = lerp(by - 34 * kl, 300 + (r + .5) * K.p, ks);
-      const fx = _plX(j + .5), fy = K.s2, sz = K.p - 3; list.push({ x: lerp(gx, fx, ms), y: lerp(gy, fy, ms), sx: lerp(sz, K.u - .5, ms), sy: lerp(sz, K.sh, ms), h: 6, col: mixc(isAdd ? blue : stone, red, kr), lift: (kIn < 1 && !isAdd ? 40 * (1 - kIn) : 0) + 26 * kl * (1 - ks) + 40 * Math.sin(Math.PI * ks) * .5 + 30 * Math.sin(Math.PI * ms) });
+      const fx = _plX(j + .5), fy = K.s2, sz = K.p - 3; list.push({ x: lerp(gx, fx, ms), y: lerp(gy, fy, ms), sx: lerp(sz, K.u - .5, ms), sy: lerp(sz, K.sh, ms), h: 6, col: mixc(isAdd ? blue : stone, red, kr), lift: (kIn < 1 && !isAdd ? 40 * (1 - kIn) : 0) + 26 * kl * (1 - ks) + 40 * Math.sin(Math.PI * ks) * .5 + 30 * Math.sin(Math.PI * ms), id: r * 15 + q });
     } else {
-      const out = e2IO(split); if (out >= 1) continue; list.push({ x: bx - 1100 * out, y: by, sx: K.p - 3, sy: K.p - 3, h: 6, col: isAdd ? blue : stone, lift: kIn < 1 && !isAdd ? 40 * (1 - kIn) : 0 });
+      const out = e2IO(split); if (out >= 1) continue; list.push({ x: bx - 1100 * out, y: by, sx: K.p - 3, sy: K.p - 3, h: 6, col: isAdd ? blue : stone, lift: kIn < 1 && !isAdd ? 40 * (1 - kIn) : 0, id: r * 15 + q });
     }
   }
   // the fifty that came, again
-  if (split > 0) for (let j = 0; j < 50; j++) { const r = Math.floor(j / 10), q = j % 10, ks = e2Out(clamp(split * 1.5 - q * .03)), ms = mixT(j, 50), gx = 226 + (q + .5) * K.p - 700 * (1 - ks), gy = 300 + (r + .5) * K.p, sz = K.p - 3; if (ks <= 0) continue; list.push({ x: lerp(gx, _plX(j + .5), ms), y: lerp(gy, K.s1, ms), sx: lerp(sz, K.u - .5, ms), sy: lerp(sz, K.sh, ms), h: 6, col: mixc('#9DB3DA', '#9DB3DA', .5 + .5 * hash(j, 41)), lift: 30 * Math.sin(Math.PI * ms) }); }
+  if (split > 0) for (let j = 0; j < 50; j++) { const r = Math.floor(j / 10), q = j % 10, ks = e2Out(clamp(split * 1.5 - q * .03)), ms = mixT(j, 50), gx = 226 + (q + .5) * K.p - 700 * (1 - ks), gy = 300 + (r + .5) * K.p, sz = K.p - 3; if (ks <= 0) continue; list.push({ x: lerp(gx, _plX(j + .5), ms), y: lerp(gy, K.s1, ms), sx: lerp(sz, K.u - .5, ms), sy: lerp(sz, K.sh, ms), h: 6, col: mixc('#3B5EA6', '#3B5EA6', .5 + .5 * hash(j, 41)), lift: 30 * Math.sin(Math.PI * ms), id: 300 + j }); }
   const solid = e2Seg(strips, .88, 1), tiles = 1 - e2Seg(tx, .0, .25);
   if (tiles > 0) e2Tiles(c, list, { a: tiles });
   let d = pdAbove(c, .5);
   // the two lengths, once the tiles have closed up: strips of paper with what they are half of
   if (tx > 0) {
-    e2Paper(d, _plX(25), K.s1, 50 * K.u, K.sh, { col: '#9DB3DA', lift: 8, a: clamp(tx * 4) }, (g) => e2Run(g, [['HALF OF ', {}], ['$100', { w: 700 }], [' = ', {}], ['$50', { w: 700 }]], 0, 2, { size: 37, w: 500, k: clamp(tx * 1.6 - .2) * 4 }));
+    e2Paper(d, _plX(25), K.s1, 50 * K.u, K.sh, { col: '#2450A6', lift: 8, a: clamp(tx * 4) }, (g) => e2Run(g, [['HALF OF ', { col: '#F7F1E2' }], ['$100', { w: 700, col: '#F7F1E2' }], [' = ', { col: '#F7F1E2' }], ['$50', { w: 700, col: '#F7F1E2' }]], 0, 2, { size: 37, w: 500, k: clamp(tx * 1.6 - .2) * 4 }));
     e2Paper(d, _plX(37.5), K.s2, 75 * K.u, K.sh, { col: '#AC243C', lift: 8, a: clamp(tx * 4) }, (g) => e2Run(g, [['HALF OF ', { col: '#F7F1E2' }], ['$150', { w: 700, col: '#F7F1E2' }], [' = ', { col: '#F7F1E2' }], ['$75', { w: 700, col: '#F7F1E2' }]], 0, 2, { size: 37, w: 500, k: clamp(tx * 1.6 - .5) * 4 }));
   }
   if (more > 0) { brace(d, _plX(50) + 4, _plX(75), K.s1 + K.sh / 2 - 2, { col: E2.crimson, lw: 4.5, h: 13, down: false, k: more, a: clamp(more * 2) }); e2T(d, '$25 more', (_plX(50) + _plX(75)) / 2, K.s1 - 22, { size: 42, w: 600, col: E2.crimson, a: clamp(more * 2 - .7), rise: 10 }); }

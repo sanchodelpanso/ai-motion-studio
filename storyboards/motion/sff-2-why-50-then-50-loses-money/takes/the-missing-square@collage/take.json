@@ -4,7 +4,7 @@
  "length": 58.605,
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"params":{"orbit":[128,0,26,0,90,1873.5,24]},"id":"camera","type":"camera","about":"Straight down on the desk; pushes in on the hole and on the small squares.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"orbit":[100,0,26,0,90,1873.5,24]},"id":"camera","type":"camera","about":"Straight down on the desk; pushes in on the hole and on the small squares.","at":{"x":0,"y":0,"z":0}},
   {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"years","type":"fiveyears","about":"SC 02's six strips, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"swing","type":"swing2","about":"Three dollars of ruled paper on one line, each short of a corner as wide as its swing; an up and a down cancel and the corner is still gone.","means":"an up and a down cost the swing, squared","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
@@ -20,7 +20,7 @@
  ],
  "made": {
   "by": "hand",
-  "at": 1796174817870,
+  "at": 1796236245085,
   "notes": "Ep 2 SC 03 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/03-the-missing-square.mjs)."
  },
  "dim": "3d"
