@@ -173,3 +173,13 @@ The creator: "remove this placeholders"; "add to ending thanks for watching and 
 - **Picture:** episode 2's card draws back to the upper right (`teaser` `out`; the blocks' height goes down with it); the part `signoff`: Thanks for watching! in the hand, a button of cut red paper pressed on "subscribe" (down to the page, then Subscribed with a tick), the bell curve drawn beside it, which becomes the bell that rings; at the lower right the Dow's ten years draw themselves and fall at the very end. No empty cards.
 - **YouTube's end screen** (at least 5 s) can start anywhere from 600.3 s (10:00.3, the thanks written) to 602.6 s (10:02.6, the last word said). Its two cards go over episode 2's card and the line: 620 × 349 of 1600 × 900, middles (1226, 250) and (1226, 655); in 1920 × 1080 744 × 419 at left 1099, tops 91 and 577.
 - **Music:** the closing track was too short for it: lengthened by its own four bars (26 to 37 s come twice, a 1 s crossfade where the two match; 84.9 s, music/mx58ibbzm0u.wav, uploaded as warm-close-longer), srcIn 9.3, so that its own ending lands with the video's.
+
+## Deep blacks; comments 54 to 56 (2026-12-02)
+
+The creator: "achieve higher contrast on dark parts of video so it has same deep blacks as on ref" (their thumbnail: dark median 11/14/21).
+
+- **Why the blacks were grey:** paper is a lit material with a dielectric's small shine (F0 0.04), and under the sun that shine alone put a floor of about 20/255 under every dark sheet (a pure black sheet rendered 20/21/23). `pdPaper` now marks paper `PD_MATTE`, and `pdLit` takes the shine off where the paper is dark (none on paper lighter than about 35%), so the light pages are as they were. `KX.dark` is `#0B0F17`, the split sheet `#0A0E15`: the dark pages now measure 9–11/13–15/20–24, the thumbnail's blue-black.
+- **54:** the glass (`pane`) lost its second line inside the edge; the bevel is fainter.
+- **55:** the crash's black sheet runs up off the top of the frame (`_CRK` py 384, ph 1032): no straight top edge. MONDAY, on the paper in ink, 19 OCT 1987 on the sheet in white.
+- **56:** the coin is cut at the hairline's left edge, worked out each frame from where the hairline is (it had been fixed to the screen, so the camera's drift moved the hairline off the cut); it goes darker towards the cut; a milled rim.
+- **57:** the title's ball (`sphere3`) is glazed ceramic (`pdSphereGlaze`: uneven colour, speckles, pinholes, one pale ring at a slant), so its turn can be seen; it had turned the wrong way for its direction (moving to −x it turns about +z). It rolls in from off the frame, a turn and a half over 1.9 s (`title.js`, take 01).

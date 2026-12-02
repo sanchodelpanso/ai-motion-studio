@@ -13,7 +13,7 @@ function draw(c, p, ch, x) {
   const cn = clamp(ch.coin || 0), ln = clamp(ch.line || 0);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
   // (the second style: it is printed on a big black sheet lying on the desk at the right, its left side torn)
-  if (kxOn()) { const pp = clamp(ch.paper || 0); if (pp <= 0) { c.restore(); return; } c.globalAlpha = 1; sheet(c, 920 + 1300 * Math.pow(1 - pp, 3), 450, 2200, 1300, { lift: 16, kx: { torn: 'l', dark: 1, darkCol: '#06080B' } }); c.globalAlpha *= a * clamp(ch.lines === undefined ? 1 : ch.lines); }
+  if (kxOn()) { const pp = clamp(ch.paper || 0); if (pp <= 0) { c.restore(); return; } c.globalAlpha = 1; sheet(c, 920 + 1300 * Math.pow(1 - pp, 3), 450, 2200, 1300, { lift: 16, kx: { torn: 'l', dark: 1, darkCol: '#0A0E15' } }); c.globalAlpha *= a * clamp(ch.lines === undefined ? 1 : ch.lines); }
   else { c.fillStyle = '#0A0E12'; c.fillRect(-400, -300, 2400, 1500); }
   // the hairline
   c.fillStyle = '#4A5054'; c.fillRect(_SP.cut - 1.5, -300, 3, 1500);
@@ -52,14 +52,14 @@ void main() {
   if (vC.x / vC.w > uCut) discard;
   vec3 n = normalize(vN), v = -normalize(vP), q = (vP - uC) / uR;
   // the lamp: low, close to the rim at the left front; everything it does dies away to the right
-  vec3 top = vec3(0., .956, .292); float up = clamp(dot(n, top), 0., 1.), flat_ = smoothstep(.9, .99, up), gone = smoothstep(.55, -.62, q.x);
+  vec3 top = vec3(0., .956, .292); float up = clamp(dot(n, top), 0., 1.), flat_ = smoothstep(.9, .99, up), gone = smoothstep(.22, -.82, q.x);
   vec3 to = vec3(-.95, .42, .78) - q; float d = length(to); vec3 l = to / d; float dif = max(dot(n, l), 0.), att = 1. / (.25 + d * d * 1.5);
   // brushed metal: fine arcs round the coin's middle
   float r = length(vL.xz), th = atan(vL.z, vL.x), b1 = h1(floor(r * 9.)), br = sin(th * 23. + b1 * 40. + r * 1.7) * (b1 - .5);
   vec3 steel = vec3(.74, .87, 1.0);
-  vec3 col = steel * (.006 + dif * att * (.30 + br * .10 * flat_) * mix(.2, 1., gone) * mix(1., pow(smoothstep(.2, -.95, q.x), 1.3), flat_));
+  vec3 col = steel * (.006 + dif * att * (.30 + br * .10 * flat_) * mix(.05, 1., gone) * mix(1., pow(smoothstep(.2, -.95, q.x), 1.3), flat_));
   // the wall: full on where it faces the lamp, dark by the middle
-  vec3 k = normalize(vec3(-.60, .04, .80)); float w = pow(max(dot(n, k), 0.), 11.); col += steel * w * .56 * (1. - up);
+  vec3 k = normalize(vec3(-.60, .04, .80)); float w = pow(max(dot(n, k), 0.), 11.); col += steel * w * .56 * (1. - up) * mix(1., .5 + .5 * sin(th * 300.), smoothstep(.9, .97, r / 60.));   // (its milled edge, on the rim only)
   // the worn edge between wall and face, white where the lamp is
   vec3 ke = normalize(vec3(-.50, .62, .62)); float we = pow(max(dot(n, ke), 0.), 10.) * (1. - flat_); float rimw = smoothstep(.93, .99, r / 60.); col += vec3(.90, .96, 1.) * we * mix(.16, .95, rimw) * smoothstep(.22, -.4, q.x) * smoothstep(-1.02, -.72, q.x);
   // the far rim catches a breath of light
@@ -84,5 +84,7 @@ function update(o, p, ch, x) {
   const cn = clamp(ch.coin || 0) * clamp(ch.in === undefined ? 1 : ch.in) * (p && p.style === 'collage' ? clamp(ch.lines === undefined ? 1 : ch.lines) : 1), coin = o.userData.coin, t = (x && x.t) || 0, R = 402, f = 1.285, U = o.userData.mat.uniforms;
   coin.position.set(-108 / f, 74 / f, 470); coin.scale.setScalar(R / 60); coin.rotation.set(17 * Math.PI / 180, 0, 0); o.userData.holder.rotation.y = .35 + t * .012; o.userData.holder.position.y = -3.5;
   coin.visible = cn > .004; U.uA.value = cn; U.uR.value = R;
-  if (coin.visible) coin.traverse(m => { if (m.isMesh) m.onBeforeRender = (rn, sc, cam) => { coin.getWorldPosition(U.uC.value); U.uC.value.applyMatrix4(cam.matrixWorldInverse); m.material.uniformsNeedUpdate = true; }; });
+  // the coin is cut at the hairline's left edge wherever the camera is (the hairline stays whole across it: comment 56)
+  const st = o.userData.st, cut = new THREE.Vector3();
+  if (coin.visible) coin.traverse(m => { if (m.isMesh) m.onBeforeRender = (rn, sc, cam) => { coin.getWorldPosition(U.uC.value); U.uC.value.applyMatrix4(cam.matrixWorldInverse); st.updateMatrixWorld(); U.uCut.value = st.localToWorld(cut.set(_SP.cut - 2 - 800, 0, 0)).project(cam).x; m.material.uniformsNeedUpdate = true; }; });
 }

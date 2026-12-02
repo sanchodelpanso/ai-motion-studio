@@ -45,7 +45,7 @@ export function build(style = '') {
   const dec = T('one', 0, 'p0105'), coin = T('coin', 0, 'p0105');
   k('camera', 'view', dec + .6, [800, 450, 1], 'eio');
   k('title', 'in', 0, 0); go('title', 'in', dec - .3, dec + .4, 0, 1); go('fund', 'at.y', dec - .5, dec + .6, 450, 1750, 'ein'); go('fund', 'in', dec + .5, dec + .7, 1, 0);
-  go('title', 'ribbon', dec, dec + 1.4, 0, 1, 'eout'); go('title', 'title', dec + .4, coin - .5, 0, 1, 'eout'); go('title', 'sub', coin - .7, coin - .2, 0, 1); go('title', 'sphere', dec + .3, dec + 1.6, 0, 1, 'linear');
+  go('title', 'ribbon', dec, dec + 1.4, 0, 1, 'eout'); go('title', 'title', dec + .4, coin - .5, 0, 1, 'eout'); go('title', 'sub', coin - .7, coin - .2, 0, 1); go('title', 'sphere', dec + .1, dec + 2.0, 0, 1, 'linear');
   go('title', 'coin', coin - .4, coin - .1, 0, 1); go('title', 'toss', coin - .35, coin + 1.1, 0, 1, 'linear');
   X.beat(dec, ['title'], 'the question: is the stock market random?');
   k('camera', 'view', L, [800, 448, 1.02], 'linear');

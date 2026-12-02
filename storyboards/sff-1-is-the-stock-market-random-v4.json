@@ -3647,9 +3647,61 @@
           "at": 1796155619029,
           "reply": "No green is left: heads and gains are blue, tails and losses red, here and on the two bars before it. The twenty coins are drawn on the glass in the marker, rim then letter, one after another, wiped for the next day; six days instead of eight so each can be read. I also found the row was showing the next day while the total was for this one; it now adds up."
         }
+      },
+      {
+        "id": "mx5cuzaeh2mh",
+        "n": 54,
+        "start": 168,
+        "end": 168.042,
+        "text": "remove this border from glass\n[Area: x 83–86%, y 10–47% of the frame; frame 4032 at 24 fps; covers coinday \"coinday\"; take the-bell@collage]",
+        "at": 1796169358887,
+        "done": {
+          "at": 1796170038233,
+          "reply": "The second line inside the glass edge is gone (it was a highlight on the bevel that read as a border), and the bevel is fainter; the glass keeps only its own edge."
+        }
+      },
+      {
+        "id": "mx5cxpofxhrk",
+        "n": 55,
+        "start": 0.792,
+        "end": 0.833,
+        "text": "lets make dark paper go to the top of screen so there is no clear horizontal line cut, and \"monday,\" could be on light side \"19 oct 1987 on black side in white font color\"\n[Area: x 36–96%, y 5–29% of the frame; frame 19 at 24 fps; covers crash \"crash\"; take impossible-day@collage]",
+        "at": 1796169486399,
+        "done": {
+          "at": 1796170038233,
+          "reply": "The black sheet now runs up off the top of the frame, so it has no straight top edge. MONDAY, sits on the paper in ink and 19 OCT 1987 on the black sheet in white."
+        }
+      },
+      {
+        "id": "mx5d0qwcnadq",
+        "n": 56,
+        "start": 561.542,
+        "end": 561.583,
+        "text": "should be like on ref\n[Area: x 41–54%, y 15–75% of the frame; frame 13477 at 24 fps; covers split \"split\"; take the-blind-spot@collage]",
+        "image": "refs/image-1796169622587.png",
+        "images": [
+          "refs/image-1796169622587.png"
+        ],
+        "at": 1796169627948,
+        "done": {
+          "at": 1796170038233,
+          "reply": "The coin is now cut exactly at the hairline, which stays whole across it wherever the camera drifts. The coin goes darker towards the cut, its rim is milled, and the page is the deep blue-black of your thumbnail."
+        }
+      },
+      {
+        "id": "mx5d6mzm8m9i",
+        "n": 57,
+        "start": 26.458,
+        "end": 26.5,
+        "text": "lets add fidelity to ball, a=cause now it does not look like its rolling\n[Area: x 81–98%, y 69–93% of the frame; frame 635 at 24 fps; take impossible-day@collage]",
+        "at": 1796169902819,
+        "done": {
+          "at": 1796170176396,
+          "reply": "The ball is now glazed ceramic: speckles, pinholes and one pale ring round it at a slant, so its turn can be seen. It was also turning the wrong way for the way it moved; now it rolls in from off the frame, a turn and a half, and settles."
+        }
       }
     ],
-    "lastNote": 53
+    "lastNote": 57
   },
   "assetFolders": [
     "3D kit",

@@ -2423,14 +2423,16 @@ function pdLit(m) {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPdW;')
       .replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 pdw = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\npdw = instanceMatrix * pdw;\n#endif\nvPdW = (modelMatrix * pdw).xyz; }');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vPdW;\nuniform sampler2D pdGobo; uniform vec4 pdRect; uniform vec2 pdSunK;')
-      .replace('#include <opaque_fragment>', '{ vec2 pq = vPdW.xz - vPdW.y * pdSunK; outgoingLight *= texture2D(pdGobo, (pq - pdRect.xy) * pdRect.zw).rgb; }\n#include <opaque_fragment>');
+      .replace('#include <opaque_fragment>', '#ifdef PD_MATTE\noutgoingLight = max(outgoingLight - totalSpecular * (1. - smoothstep(.02, .35, max(max(diffuseColor.r, diffuseColor.g), diffuseColor.b))), vec3(0.));\n#endif\n{ vec2 pq = vPdW.xz - vPdW.y * pdSunK; outgoingLight *= texture2D(pdGobo, (pq - pdRect.xy) * pdRect.zw).rgb; }\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = () => 'pd-lit';
+  m.customProgramCacheKey = () => 'pd-lit' + (m.defines && 'PD_MATTE' in m.defines ? '-matte' : '');
   return m;
 }
 const pdHex = (h) => new THREE.Color(h);
 // paper and print: matte, lit by the sun and the room only (the studio's reflections are for the things)
-const pdPaper = (o) => new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, envMapIntensity: 0, ...o });
+// (paper is matte: its little shine is taken off where it is dark, or a black sheet would stay grey under the sun: the
+// creator, 2026-12-02, "the same deep blacks as on the ref")
+const pdPaper = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, envMapIntensity: 0, ...o }); m.defines = { ...(m.defines || {}), PD_MATTE: '' }; return m; };
 const __pdMats = new Map();
 /** A thing's material by tone: ceramic (glazed), card (matte), metal, satin. */
 function pdMat(col, kind = 'card') {
@@ -2734,8 +2736,25 @@ const pdOwn = (m) => pdLit(m.clone());
 function sphere3(c, x, y, r = 70, o = {}) {
   if (!pdMine(c)) return sphere3_2d(c, x, y, r, o);
   const S = PD.cur, at = pdAt(c, x, y - r), R = r * at.s;
-  const m = pdPool('sphere', () => { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), pdLit(new THREE.MeshStandardMaterial({ color: pdHex(o.tone === 'jet' ? '#141416' : '#1E4BA8'), roughness: .48, metalness: 0, envMap: PD.env, envMapIntensity: .1 }))); s.castShadow = true; s.receiveShadow = true; return s; });
-  m.position.set(at.x, S.top + R, at.z); m.scale.setScalar(R); m.rotation.z = -(o.turn || 0) * 2 * Math.PI;
+  const m = pdPool('sphere', () => { const t = pdSphereGlaze(o.tone === 'jet' ? '#141416' : '#1E4BA8'), s = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), pdLit(new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: .9, roughnessMap: t.bump, roughness: .62, metalness: 0, envMap: PD.env, envMapIntensity: .14 }))); s.castShadow = true; s.receiveShadow = true; return s; });
+  // it rolls: moving towards −x it turns about +z (the creator, comment 57: "it does not look like it's rolling"; it turned the other way, and a ball of one colour shows no turn)
+  m.position.set(at.x, S.top + R, at.z); m.scale.setScalar(R); m.rotation.z = (o.turn || 0) * 2 * Math.PI;
+}
+/** A glazed ceramic ball's skin: the colour a little uneven, fine speckles and a few pinholes in the glaze, so that it can be seen to turn. */
+function pdSphereGlaze(col) {
+  const W2 = 2048, H2 = 1024, cv = _cv(W2, H2), g = cv.getContext('2d'), bc = _cv(W2, H2), b = bc.getContext('2d'), base = pdHex(col);
+  g.fillStyle = col; g.fillRect(0, 0, W2, H2); b.fillStyle = '#7f7f7f'; b.fillRect(0, 0, W2, H2);
+  // the glaze pooled thicker and thinner: soft patches a shade darker and lighter
+  for (let i = 0; i < 70; i++) { const x = hash(i, 301) * W2, y = H2 * (.1 + .8 * hash(i, 302)), r = 60 + 200 * hash(i, 303), lt = hash(i, 304) < .5, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, lt ? 'rgba(120,160,235,.07)' : 'rgba(8,20,60,.12)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; for (const dx of [-W2, 0, W2]) { g.save(); g.translate(dx, 0); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); } }
+  // speckles of the clay through the glaze, and pinholes
+  for (let i = 0; i < 5200; i++) { const x = hash(i, 311) * W2, y = H2 * Math.acos(1 - 2 * hash(i, 312)) / Math.PI, big = hash(i, 313) < .06, r = big ? 2.2 + 3 * hash(i, 314) : .8 + 1.4 * hash(i, 315), sx = 1 / Math.max(.15, Math.sin(Math.PI * y / H2)), dark = hash(i, 316) < .62;
+    g.fillStyle = dark ? 'rgba(6,14,40,' + (.45 + .4 * hash(i, 317)).toFixed(2) + ')' : 'rgba(200,215,240,' + (.35 + .35 * hash(i, 318)).toFixed(2) + ')'; g.beginPath(); g.ellipse(x, y, r * sx, r, 0, 0, Math.PI * 2); g.fill();
+    if (big || hash(i, 319) < .3) { b.fillStyle = big ? '#2a2a2a' : '#5c5c5c'; b.beginPath(); b.ellipse(x, y, r * sx, r, 0, 0, Math.PI * 2); b.fill(); } }
+  // one pale ring where the glaze was wiped, round the ball at a slant: the turn reads by it
+  for (const [w, al] of [[34, .16], [14, .5]]) { g.save(); g.strokeStyle = 'rgba(214,226,248,' + al + ')'; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); for (let x = 0; x <= W2; x += 8) { const lam = x / W2 * Math.PI * 2, phi = Math.atan(Math.tan(.62) * Math.sin(lam)), y = H2 / 2 - phi / Math.PI * H2; if (x) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); g.restore(); }
+  const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.wrapS = THREE.RepeatWrapping;
+  const bump = new THREE.CanvasTexture(bc); bump.anisotropy = 8; bump.wrapS = THREE.RepeatWrapping; void base;
+  return { map, bump };
 }
 
 // ── the glass lens ──
@@ -2818,8 +2837,8 @@ void main() {
   col += (w1 * .085 + w2 * .06) * sun;
   // the bevel: pale towards the sun (the upper right), green and dark away from it, and the worn edge
   float lit = dot(n, normalize(vec2(.65, -.76)));
-  col = mix(col, vec3(.50, .60, .53) * sun, bevel * (.16 + .3 * smoothstep(.1, -.9, lit)));
-  col = mix(col, vec3(1., .99, .95) * sun, smoothstep(13., 10.5, ed) * smoothstep(7.5, 10., ed) * (.3 + .4 * smoothstep(-.2, .8, lit)));
+  col = mix(col, vec3(.50, .60, .53) * sun, bevel * (.07 + .14 * smoothstep(.1, -.9, lit)));
+  // (no second line inside the edge: it read as a border, comment 54)
   col = mix(col, vec3(1., .99, .95) * sun, smoothstep(2.6, .8, ed) * (.45 + .4 * smoothstep(-.3, .8, lit)));
   // the cut edge itself
   col = mix(col, mix(page(foot.xz), vec3(.34, .46, .39), .62) * (.75 + .4 * smoothstep(-.4, .8, dot(vN.xz, vec2(.65, -.76)))), side);
@@ -2977,7 +2996,7 @@ function tiles3(c, list, o = {}) {
 // number and line is drawn by code on top of it. A part asks for it with sheet(…, {kx: {…}}), which the first style ignores:
 //   torn 'lrtb' (which sides), dark, stack n, clip [dx, dy, rot], pin [dx, dy], rules (index card), newsprint
 // ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-const KX = { lit: '#F3ECDC', paper: '#F8F5EC', ink: '#16140F', dark: '#1D2126', kraft: ['#C4AE92', '#BBA486', '#CDB99E'], wood: '#D9AC74' };
+const KX = { lit: '#F3ECDC', paper: '#F8F5EC', ink: '#16140F', dark: '#0B0F17', kraft: ['#C4AE92', '#BBA486', '#CDB99E'], wood: '#D9AC74' };
 const kxOn = () => PD.style === 'collage';
 /** The world's paper in this style: a whiter desk. */
 function pdWorld(style) {

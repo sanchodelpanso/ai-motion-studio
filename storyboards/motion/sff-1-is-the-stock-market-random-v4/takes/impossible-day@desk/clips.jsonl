@@ -27,7 +27,7 @@
 {"id":"title-ribbon-k27","target":"title","verb":"keys","channel":"ribbon","keys":[[0,0],[0.839828,0],[0.887226,1,"eout"]],"start":{"at":0},"length":29.537,"by":"hand","moment":"at-0"}
 {"id":"title-title-k28","target":"title","verb":"keys","channel":"title","keys":[[0,0],[0.85337,0],[0.933609,1,"eout"]],"start":{"at":0},"length":29.537,"by":"hand","moment":"at-0"}
 {"id":"title-sub-k29","target":"title","verb":"keys","channel":"sub","keys":[[0,0],[0.926838,0],[0.943765,1,"eio"]],"start":{"at":0},"length":29.537,"by":"hand","moment":"at-0"}
-{"id":"title-sphere-k30","target":"title","verb":"keys","channel":"sphere","keys":[[0,0],[0.849985,0],[0.893997,1,"linear"]],"start":{"at":0},"length":29.537,"by":"hand","moment":"at-0"}
+{"id":"title-sphere-k30","target":"title","verb":"keys","channel":"sphere","keys":[[0,0],[0.843214,0],[0.90754,1,"linear"]],"start":{"at":0},"length":29.537,"by":"hand","moment":"at-0"}
 {"id":"title-coin-k31","target":"title","verb":"keys","channel":"coin","keys":[[0,0],[0.936994,0],[0.947151,1,"eio"]],"start":{"at":0},"length":29.537,"by":"hand","moment":"at-0"}
 {"id":"title-toss-k32","target":"title","verb":"keys","channel":"toss","keys":[[0,0],[0.938687,0],[0.987778,1,"linear"]],"start":{"at":0},"length":29.537,"by":"hand","moment":"at-0"}
 {"id":"light-x-k33","target":"light","verb":"keys","channel":"x","keys":[[0,800],[0.54474,800],[0.588753,700,"eio"],[0.629482,700],[0.673494,980,"eio"],[0.749568,980],[0.793581,900,"eio"],[0.819515,900],[0.866913,800,"eio"]],"start":{"at":0},"length":29.537,"by":"hand","moment":"at-0"}
