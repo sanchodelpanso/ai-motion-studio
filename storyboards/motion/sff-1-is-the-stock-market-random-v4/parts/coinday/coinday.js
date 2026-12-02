@@ -31,7 +31,7 @@ function draw(c, p, ch, x) {
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), eio = (v) => { v = clamp(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
   const hd = clamp(ch.head || 0), vel = clamp(ch.vel || 0), fl = ch.flip || 0, two = clamp(ch.two || 0), out = clamp(ch.twoOut || 0), many = clamp(ch.many || 0), days = ch.days || 0, bars = clamp(ch.bars || 0), clr = clamp(ch.clear || 0);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  if (hd > 0) { c.save(); c.globalAlpha *= hd; c.font = SERIF(64, 600); c.fillStyle = '#3A3329'; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '3px'; } catch (er) {} c.fillText('20 FLIPS / DAY', 800, 46 + 10 * (1 - e(hd))); c.restore(); }
+  if (hd > 0) { c.save(); c.globalAlpha *= hd; c.font = SERIF(64, 600); c.fillStyle = '#3A3329'; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '3px'; } catch (er) {} c.fillText('20 FLIPS / DAY', 800, 58 + 10 * (1 - e(hd))); c.restore(); }
   if (vel <= 0) { c.restore(); return; }
   // the pane slides down over the Dow's bars, and what is marked on it rides with it
   const dy = -960 * (1 - e(vel));
@@ -48,7 +48,7 @@ function draw(c, p, ch, x) {
       const col = s > 0 ? HT.h : HT.t, h = cnt[s] * _CD_TILE + (452 - cnt[s] * _CD_TILE) * e(two);
       if (h > 1) _cdBars(c, h4X(s) - 38, 76, [h], { col, a: solo, tiles: two < .3 });
       if (n < _CD1.length && _CD1[n] === s && f > .5 && two <= 0) _cdBox(c, h4X(s) - 38, H4.base - cnt[s] * _CD_TILE, 76, col, (f - .5) / .42, solo);
-      hand(c, s > 0 ? 'heads +1%' : 'tails −1%', h4X(s), kxOn() ? H4.base - Math.max(40, h + 22) : H4.base + 92, { size: 46, col, align: 'center', a: solo * clamp(fl * 2) });
+      hand(c, s > 0 ? 'heads +1%' : 'tails −1%', h4X(s), kxOn() ? H4.base - Math.max(44, h + 26) : H4.base + 92, { size: kxOn() ? 54 : 46, col: kxOn() ? (s > 0 ? HTD.h : HTD.t) : col, align: 'center', a: solo * clamp(fl * 2) });   // (larger, in deeper ink on the glass: polish note #33–36)
     }
     // the coin, flipping once a day
     if (two < 1) { const face = (i) => i < 0 ? 0 : _CD1[Math.min(i, _CD1.length - 1)] > 0 ? 0 : .5, M = n < _CD1.length && fl > 0 ? coinPath(clamp(f / .8), { h: 110, n: 2 }) : { lift: 0, tilt: 0, fly: 1 }, u = n < _CD1.length ? M.fly : 1, turn = n < _CD1.length && fl > 0 ? lerp(face(n - 1), face(n) + 1, u) : fl > 0 ? face(_CD1.length - 1) : 0; coin3(c, 800, 256, 78, { turn, lift: M.lift, tilt: M.tilt, a: solo * (1 - two) }); }

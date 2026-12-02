@@ -51,9 +51,9 @@ export function build(style = '') {
   const crowd = T('crowd'), thin = T('thin'); go('decade', 'mid', crowd - .1, crowd + .6, 0, 1); go('decade', 'mid', out - .3, out + .2, 1, 0); go('decade', 'share', T('barely', 0, 'p0308') - .3, T('budges') + .3, 0, 1, 'linear'); go('decade', 'share', out - .3, out + .2, 1, 0); go('decade', 'tails', out + .2, thin + .5, 0, 1, 'linear'); go('decade', 'tails', center - .4, center, 1, 0);
   k('camera', 'view', zero + .4, [800, 466, 1.05], 'eio'); k('camera', 'view', out - .2, [800, 468, 1.06], 'linear'); k('camera', 'view', out + 1.6, [800, 450, 1], 'eio');
   go('decade', 'avg', center - .2, center + .8, 0, 1, 'linear');
-  k('camera', 'view', center + .2, [800, 450, 1]); k('camera', 'view', center + 1.6, [806, 620, 2.2], 'eio'); k('camera', 'view', avg + 1.6, [820, 420, 1.2], 'eio');
+  k('camera', 'view', center + .2, [800, 450, 1]); k('camera', 'view', center + 1.6, [806, 585, 2.2], 'eio'); k('camera', 'view', avg + 1.6, [820, 404, 1.2], 'eio');
   go('decade', 'tag', avg - .1, avg + .5, 0, 1);
-  k('camera', 'view', sounds - .2, [820, 420, 1.2]); k('camera', 'view', sounds + 1.2, [800, 450, 1], 'eio');
+  k('camera', 'view', sounds - .2, [820, 404, 1.2]); k('camera', 'view', sounds + 1.2, [800, 450, 1], 'eio');
   k('decade', 'grow', 0, 0); k('decade', 'grow', sounds - .5, 0); k('decade', 'grow', T('yet') - .1, .4, 'linear'); k('decade', 'grow', trip, 1, 'linear'); go('decade', 'tripled', trip - .9, trip - .3, 0, 1);
   X.beat(center - .2, ['decade'], 'the centre sits a hair right of zero: +0.04% a day, which nearly tripled the Dow');
   k('camera', 'view', L, [800, 448, 1.015], 'linear');

@@ -21,11 +21,11 @@ export function build(style = '') {
   go('fund', 'top', T('see') - .3, T('see') + .5, 0, 1, 'linear'); k('fund', 'in', 0, 1); go('fund', 'at.x', .2, 1.4, 2500, 800, 'eio'); k('light', 'k', 0, 1);
   const vol = T('volatility'), rough = T('roughly'), div = T('divide', 0, 'p0701'), ord1 = T('ordinary', 0, 'p0701');
   go('fund', 'loop', vol - .2, vol + .8, 0, 1, 'eio'); go('fund', 'arrow', div - .3, div + .3, 0, 1); go('fund', 'div', div - .1, div + .6, 0, 1); go('fund', 'note', rough, rough + 1.5, 0, 1, 'linear'); go('fund', 'bell', rough + 1.4, rough + 2.4, 0, 1, 'linear'); go('fund', 'bell', T('never') - 1.0, T('never') - .9, 1, 0);
-  k('camera', 'view', 0, [800, 452, 1.02]); k('camera', 'view', 1.2, [800, 450, 1], 'eio'); k('camera', 'view', vol - .3, [800, 450, 1]); k('camera', 'view', rough + 1.6, [850, 462, 1.05], 'eio');
+  k('camera', 'view', 0, [800, 452, 1.02]); k('camera', 'view', 1.2, [800, 450, 1], 'eio'); k('camera', 'view', vol - .3, [800, 450, 1]); k('camera', 'view', rough + 1.6, [822, 452, 1.05], 'eio');
   X.beat(.2, ['fund'], 'volatility 15.8% a year is about 1% a day, and assumes the bell');
   // what it measures, and what it cannot
   const its = S('p0702').t, ord = T('ordinary', 0, 'p0702'), cannot = T('cannot'), worst = T('worst'), get = T('get');
-  go('fund', 'at.x', its - .2, its + .9, 800, -1300, 'eio'); go('fund', 'in', its + .9, its + 1.0, 1, 0); k('camera', 'view', its - .2, [850, 462, 1.05]); k('camera', 'view', its + .9, [800, 450, 1], 'eio');
+  go('fund', 'at.x', its - .2, its + .9, 800, -1300, 'eio'); go('fund', 'in', its + .9, its + 1.0, 1, 0); k('camera', 'view', its - .2, [822, 452, 1.05]); k('camera', 'view', its + .9, [800, 450, 1], 'eio');
  
   go('limits', 'left', its + .3, its + 1.2, 0, 1, 'linear'); go('limits', 'edge', its + .5, its + 1.5, 0, 1, 'linear'); go('limits', 'ord', ord - .3, ord + .5, 0, 1);
   go('limits', 'right', cannot - .1, cannot + .8, 0, 1, 'linear'); go('limits', 'q', worst - .1, worst + .4, 0, 1, 'eout'); go('limits', 'ext', get - .1, get + .7, 0, 1); go('limits', 'coin', T('quietly') - .2, T('quietly') + .6, 0, 1, 'linear'); go('limits', 'toss', T('baked') - .1, T('baked') + 1.2, 0, 1, 'linear');
@@ -46,7 +46,7 @@ export function build(style = '') {
   const worst2 = T('worst', 0, 'p0706'), hist = T('history'), calm = T('calm');
   if (X.style === 'collage') { go('split', 'lines', never - 1.0, never - .6, 1, 0); go('split', 'paper', never - .7, never + .5, 1, 0); go('split', 'in', never + .5, never + .6, 1, 0); go('light', 'k', never - .6, never + .1, 0, 1); }
   else { go('split', 'in', never - .7, never, 1, 0); go('desk', 'dark', never - .7, never, 1, 0); go('light', 'k', never - .6, never + .1, 0, 1); }
-  k('camera', 'view', never + .3, [850, 470, 1.04], 'eio');
+  k('camera', 'view', never + .3, [838, 462, 1.01], 'eio');
   go('fund', 'in', never - .9, never - .8, 0, 1); if (X.style === 'collage') { k('fund', 'at.x', never - 1.0, -1300); k('fund', 'at.x', never - .95, 800); } else go('fund', 'at.x', never - .7, never + .3, -1300, 800, 'eio');   // (in the second style it already lies where the camera slides back to)
   go('fund', 'worst', worst2 - .3, worst2 + .7, 0, 1, 'eio'); go('fund', 'hist', hist - .3, hist + .9, 0, 1, 'linear'); go('fund', 'calm', calm - .4, calm + .3, 0, 1, 'linear'); go('fund', 'draw', calm, T('nothing') + .2, 0, 1, 'linear'); k('fund', 'clus', 0, 0); go('fund', 'clus', T('wild', 0, 'p0706') - .2, T('clusters') + .4, 0, 1, 'linear'); go('fund', 'dd', T('actually', 0, 'p0706') - .4, T('through') + .6, 0, 1, 'linear');
   X.beat(never - .5, ['fund'], 'read it with the worst drop it has lived through, and remember calm does not last');
@@ -56,7 +56,7 @@ export function build(style = '') {
   go('teaser', 'base', heres + .2, heres + 1.6, 0, 1, 'linear'); go('teaser', 'swing', heres + .9, those + 3.6, 0, 1, 'linear');
   go('teaser', 'up', f50 - .3, f50 + .6, 0, 1, 'linear'); go('teaser', 'down', l50 - .3, l50 + .7, 0, 1, 'linear'); go('teaser', 'gap', doesnt, doesnt + 1.2, 0, 1, 'linear'); go('teaser', 'ep', T('episode') - .2, T('episode') + .5, 0, 1); go('teaser', 'tax', hidden - .1, T('year', 0, 'p0705') + .5, 0, 1, 'linear');
   X.beat(heres, ['teaser'], 'next: why +50% then −50% leaves you at −25%');
-  k('camera', 'view', heres - .4, [850, 470, 1.04]); k('camera', 'view', heres + .6, [800, 450, 1], 'eio');
+  k('camera', 'view', heres - .4, [838, 462, 1.01]); k('camera', 'view', heres + .6, [800, 450, 1], 'eio');
   // the end: the card draws back to the upper right; thanks in the hand, the button pressed on its word, the bell; at the
   // lower right the Dow's line, and its fall. YouTube's end screen (at least 5 s; 3 s of them silent) goes over the card and the line
   const last = E('year', 0, 'p0705'), thx = T('thanks', 0, 'p0708'), and = T('and', 0, 'p0708'), sub = T('subscribe', 0, 'p0708');

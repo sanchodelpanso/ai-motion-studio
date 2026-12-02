@@ -16,7 +16,13 @@ function build(p, x) {
       k.save(); k.shadowColor = 'rgba(52,42,28,.5)'; k.shadowBlur = 26; k.shadowOffsetX = -10; k.shadowOffsetY = 14; path(0); k.fillStyle = '#23272E'; k.fill(); k.restore();
       k.save(); path(0); k.clip(); for (let i = 0; i < 2600; i++) { const x = hash(i, 81) * 3200, y = hash(i, 82) * 1840; k.globalAlpha = .25 + .3 * hash(i, 83); k.fillStyle = hash(i, 84) < .5 ? '#2E333B' : '#1B1F25'; k.fillRect(x, y, 1 + 5 * hash(i, 85), 1); } k.restore();   // (the core's fibre)
       path(17); k.fillStyle = KX.dark; k.fill(); fibres(17);
-      k.save(); path(17); k.clip(); k.strokeStyle = 'rgba(150,160,170,.16)'; k.lineWidth = 2; k.beginPath(); for (let gx = 0; gx <= 3200; gx += 160) { k.moveTo(gx, 0); k.lineTo(gx, 1840); } for (let gy = 40; gy < 1840; gy += 160) { k.moveTo(0, gy); k.lineTo(3200, gy); } k.stroke(); k.restore();
+      // a slate, not a printed grid (the creator's reference 3): faint wipes where chalk was rubbed out, and its dust
+      k.save(); path(17); k.clip(); k.lineCap = 'round';
+      for (let i = 0; i < 16; i++) { const x = hash(i, 91) * 3200, y = 220 + hash(i, 92) * 1400, l = 500 + 900 * hash(i, 93), an = (hash(i, 94) - .5) * .5, bow = (hash(i, 95) - .5) * 180;
+        k.save(); k.filter = 'blur(' + (26 + 30 * hash(i, 96)).toFixed(0) + 'px)'; k.strokeStyle = 'rgba(150,158,168,' + (.024 + .026 * hash(i, 97)).toFixed(3) + ')'; k.lineWidth = 110 + 160 * hash(i, 98);
+        for (const ox of [-3200, 0, 3200]) { k.beginPath(); k.moveTo(ox + x - Math.cos(an) * l / 2, y - Math.sin(an) * l / 2); k.quadraticCurveTo(ox + x, y + bow, ox + x + Math.cos(an) * l / 2, y + Math.sin(an) * l / 2); k.stroke(); } k.restore(); }
+      for (let i = 0; i < 5200; i++) { const x = hash(i, 101) * 3200, y = hash(i, 102) * 1840; k.globalAlpha = .05 + .12 * hash(i, 103) * hash(i, 104); k.fillStyle = '#C9CED4'; k.fillRect(x, y, 1 + 2 * hash(i, 105), 1 + hash(i, 106)); }
+      k.restore();
       const t = pdCanvasTex(cv); t.wrapS = THREE.RepeatWrapping; t.repeat.set(12, 1); return t; };
     const geo = new THREE.PlaneGeometry(19200, 920); geo.rotateX(-Math.PI / 2); const m = new THREE.Mesh(geo, pdLit(pdPaper({ map: strip(), transparent: true, depthWrite: false }))); m.userData.flat = true; m.receiveShadow = true; m.position.set(0, .05, 130);
     const gr = flat(tile(k => lines(k, DESK.gridInk, .5))); g.add(gr, m); g.userData.grid = gr; g.userData.dark = m; return g;

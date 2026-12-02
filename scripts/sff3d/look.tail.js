@@ -30,7 +30,7 @@ const CARD3 = ['#AB9E89', '#BBAC8D', '#D2C4A7'];      // taupe, tan, beige
 const H4_KRAFT = Array.from({ length: 44 }, (_, i) => KX.kraft[Math.floor(hash(i, 71) * 3)]);
 const H4_COLS = Array.from('12021201202120120221201120122021202120102210').map(k => CARD3[+k]);
 function h4Bars(c, o = {}) {
-  const cols = (kxOn() ? H4_KRAFT : H4_COLS).map((k, i) => { let col = k; for (const [a, b, tc, tk] of o.tint || []) if (i >= a && i <= b) col = mixc(col, tc, tk); return i === o.hot ? mixc(col, DESK.cobalt, o.hotK ?? 1) : col; });
+  const cols = (kxOn() ? H4_KRAFT : H4_COLS).map((k, i) => { let col = k; for (const [a, b, tc, tk] of o.tint || []) if (i >= a && i <= b) col = mixc(col, tc, tk); return i === o.hot ? mixc(col, DESK.cobalt, (o.hotK ?? 1) * (kxOn() ? .84 : 1)) : col; });   // (the average's bar: in the collage, blue-dyed kraft like the rest, not a flat blue: polish note #30–32)
   const hs = h4Heights(o.counts), g = o.grow === undefined ? 1 : o.grow, e = (v) => 1 - Math.pow(1 - clamp(v), 3);
   slabBars(c, H4.x0, H4.base, H4.bw, g >= 1 ? hs : hs.map((h, i) => h * e(g * 2.2 - Math.abs(i - 22) / 22 * 1.2)), { gap: .4, depth: 11, col: '#B3A283', cols, ...(o.keep && o.dim > 0 && { fade: hs.map((h, i) => i < o.keep[0] || i > o.keep[1] ? o.dim : 0) }), ...o });
 }
@@ -50,8 +50,11 @@ function h4Far() { const days = []; RET.forEach((r, j) => { const z = (r - MU) /
 const h4FarIn = (() => { const n = new Array(Q4.n).fill(0); for (const d of h4Far()) n[d.b]++; return n; })();
 // the coin's two sides where they are told apart: heads up, blue, and tails down, red, as every up and down in the video
 const HT = { h: '#1F4FA8', t: '#B5303B' };
+// the same two, deeper, for small type on paper (the creator's polish notes, 2026-12-02: the figures read pale under the sun)
+const HTD = { h: '#163E8C', t: '#9A2230' };
 // h4BellPts(mu, sig, n): the bell's curve over the bars, in days per quarter-percent bin.
-function h4BellPts(mu = MU, sig = SIG, n = N_DAYS, lo = -5.5, hi = 5.5) { const out = []; for (let p = lo; p <= hi + 1e-6; p += .05) out.push([h4X(p), H4.base - n * Q4.w * npdf((p - mu) / sig) / sig * H4.hd]); return out; }
+function h4BellPts(mu = MU, sig = SIG, n = N_DAYS, lo = -6.4, hi = 6.4) {   // (as long as the wooden rule under it: it never stops short in the frame)
+  const out = []; for (let p = lo; p <= hi + 1e-6; p += .05) out.push([h4X(p), H4.base - n * Q4.w * npdf((p - mu) / sig) / sig * H4.hd]); return out; }
 
 // The desk's colours under palette names too, for the video's rulebook (look/rules.json names a colour as P.<name>).
 Object.assign(P, { deskPaper: DESK.lit, deskSheet: DESK.sheet, deskInk: DESK.ink, deskCobalt: DESK.cobalt, deskStone: DESK.stone, deskCrimson: DESK.crimson, deskCrimsonLit: DESK.crimsonLit, deskNight: DESK.night, deskBrass: DESK.brass });

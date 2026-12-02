@@ -27,7 +27,7 @@ const OWN = { 'sff-2-why-50-then-50-loses-money': { dir: 'scripts/sff3d/ep2', sh
 const partFile = (board, type, ext) => { const f = OWN[board] && path.join(ROOT, OWN[board].dir, 'parts', `${type}.${ext}`); return f && existsSync(f) ? f : path.join(HERE, 'parts', `${type}.${ext}`); };
 const takesDir = (board) => OWN[board] ? path.join(ROOT, OWN[board].dir, 'takes') : path.join(HERE, 'takes');
 // the 2D helpers the world takes over (each keeps its drawing as <name>2d, for a sheet's own print)
-const TAKEN = { sheet: 'sheet2d', slabBars: 'slabBars2d', lens: 'lens2d', brassRuler: 'brassRuler2d', peel: 'peel2d', deskLight: 'deskLight2d', ball3: 'ball3_2d', coin3: 'coin3_2d', sphere3: 'sphere3_2d', ball: 'ball2d' };
+const TAKEN = { glowLine: 'glowLine2d', sheet: 'sheet2d', slabBars: 'slabBars2d', lens: 'lens2d', brassRuler: 'brassRuler2d', peel: 'peel2d', deskLight: 'deskLight2d', ball3: 'ball3_2d', coin3: 'coin3_2d', sphere3: 'sphere3_2d', ball: 'ball2d' };
 
 const call = async (method, url, body) => {
   for (let k = 0; ; k++) {

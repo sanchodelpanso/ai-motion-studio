@@ -25,7 +25,7 @@ function draw(c, p, ch, x) {
     handArrow(g, bx + 236, by + 128, bx + 84, by + 52, wd, { col: '#1E3FA0', lw: 5, bend: -.14, head: 22 });
     caps2(g, 'Breakout', bx + 250, by + 150, { size: 50, w: 600, col: '#1E3FA0', a: wd, track: 1 });
     // what it was
-    if (cn > 0) { const s = 1 + .08 * Math.pow(1 - cn, 3); g.save(); g.translate(-70, 352); g.scale(s, s); g.globalAlpha *= cn; g.font = SERIF(128, 800); g.fillStyle = '#211E1A'; g.textAlign = 'center'; g.textBaseline = 'middle'; try { g.letterSpacing = '4px'; } catch (e) {} g.fillText('IT WAS A COIN', 0, 0); g.restore(); }
+    if (cn > 0) { const s = 1 + .08 * Math.pow(1 - cn, 3); g.save(); g.translate(-70, 318); g.scale(s, s); g.globalAlpha *= cn; g.font = SERIF(128, 800); g.fillStyle = '#211E1A'; g.textAlign = 'center'; g.textBaseline = 'middle'; try { g.letterSpacing = '4px'; } catch (e) {} g.fillText('IT WAS A COIN', 0, 0); g.restore(); }
   });
   c.restore();
 }

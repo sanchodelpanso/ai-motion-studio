@@ -20,17 +20,21 @@ function draw(c, p, ch, x) {
     c.beginPath(); c.moveTo(-len / 2, 0); c.lineTo(len / 2, 0); c.moveTo(len / 2 - 11, -8); c.lineTo(len / 2, 0); c.lineTo(len / 2 - 11, 8); c.stroke(); c.restore();
   }
   if (bk > 0) { const pts = []; for (let i = 0; i <= 80; i++) { const g = -3 + i * .075; pts.push([800 + g * 200, Y0 - 290 * Math.exp(-g * g / 2)]); } inkLine(c, pts, { col: kxOn() ? '#1C1B19' : '#2B2824', lw: kxOn() ? 8 : 6.5, k: bk }); }
-  c.save(); c.globalAlpha *= clamp(n * 4); if (kxOn()) sheet(c, 800, Y0 + 252, 68, 68, { r: 34, lift: 4, a: clamp(n * 4) }); else { c.fillStyle = DESK.lit; c.beginPath(); c.arc(800, Y0 + 250, 30, 0, Math.PI * 2); c.fill(); } c.font = SERIF(44, 600); c.fillStyle = '#2B2824'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('0', 800, Y0 + 252); c.strokeStyle = '#2B2824'; c.lineWidth = 2.2; c.setLineDash([11, 9]); c.beginPath(); c.moveTo(800, Y0 + 16); c.lineTo(800, Y0 + 222); c.stroke(); c.restore();
-  caps2(c, 'Pushes down', kxOn() ? 90 : 130, Y0 + 252, { size: kxOn() ? 41 : 34, w: 500, a: clamp(n * 4), track: .5 }); caps2(c, 'Pushes up', kxOn() ? 1510 : 1470, Y0 + 252, { size: kxOn() ? 41 : 34, w: 500, align: 'right', a: clamp(n * 4), track: .5 });
+  // (in the collage the zero is printed on a torn slip of card, not a round chip that read as plastic)
+  c.save(); c.globalAlpha *= clamp(n * 4); const zero = (g, y) => { g.font = SERIF(44, 600); g.fillStyle = '#2B2824'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('0', 0, y); };
+  if (kxOn()) sheet(c, 800, Y0 + 252, 78, 64, { rot: .04, lift: 6, a: clamp(n * 4), kx: { torn: 'lr', col: KX.card } }, (g) => zero(g, 2)); else { c.fillStyle = DESK.lit; c.beginPath(); c.arc(800, Y0 + 250, 30, 0, Math.PI * 2); c.fill(); c.save(); c.translate(800, 0); zero(c, Y0 + 252); c.restore(); }
+  c.strokeStyle = '#2B2824'; c.lineWidth = 2.2; c.setLineDash([11, 9]); c.beginPath(); c.moveTo(800, Y0 + 16); c.lineTo(800, Y0 + 222); c.stroke(); c.restore();
+  // (heavier, so they hold on the cream under the sun: polish note #37–41)
+  caps2(c, 'Pushes down', kxOn() ? 90 : 130, Y0 + 252, { size: kxOn() ? 43 : 34, w: kxOn() ? 700 : 500, a: clamp(n * 4), track: .5, col: kxOn() ? KX.ink : DESK.ink }); caps2(c, 'Pushes up', kxOn() ? 1510 : 1470, Y0 + 252, { size: kxOn() ? 43 : 34, w: kxOn() ? 700 : 500, align: 'right', a: clamp(n * 4), track: .5, col: kxOn() ? KX.ink : DESK.ink });
   // the last flip and this one, with nothing between them
   { const cs = ch.coins || 0, k1 = clamp(cs), k2 = clamp(cs - 1); if (k1 > 0 && kxOn()) {
     // on a card at the foot: does it remember? no
     const up = 190 * (1 - e(k1)), y0 = 846 + up, q1 = clamp(k1 * 3 - 1.6), q2 = clamp(k2 * 3), q3 = clamp(k2 * 3 - 1);
     sheet(c, 800, 886 + up, 1080, 196, { lift: 13, r: 10, kx: { col: '#F6F0E1' } });
-    caps2(c, 'last flip', 506, y0, { size: 41, w: 600, align: 'right', track: .4 }); caps2(c, 'this flip', 1094, y0, { size: 41, w: 600, track: .4 });
+    caps2(c, 'last flip', 506, y0, { size: 42, w: 700, align: 'right', track: .4, col: KX.ink }); caps2(c, 'this flip', 1094, y0, { size: 42, w: 700, track: .4, col: KX.ink });
     c.save(); c.strokeStyle = '#1F1D1A'; c.lineWidth = 4; c.setLineDash([12, 9]); c.beginPath(); c.moveTo(640, y0 + 6); c.lineTo(640 + 320 * e(q1), y0 + 6); c.stroke(); c.restore();
     // (hierarchy: the question small, its answer NO large, between the two coins)
-    c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#5E564A'; c.globalAlpha *= q1; c.font = SANS(21, 500); const qw = c.measureText('does it remember?').width; c.font = SANS(50, 800); const nw = c.measureText('NO').width, qx = 800 - (qw + 14 + nw) / 2; c.font = SANS(21, 500); c.textAlign = 'left'; c.fillText('does it remember?', qx, y0 - 22); c.globalAlpha *= q2; c.font = SANS(50, 800); c.fillStyle = DESK.crimson; c.fillText('NO', qx + qw + 14, y0 - 26); c.restore();
+    c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#4A443B'; c.globalAlpha *= q1; c.font = SANS(24, 600); const qw = c.measureText('does it remember?').width; c.font = SANS(50, 800); const nw = c.measureText('NO').width, qx = 800 - (qw + 14 + nw) / 2; c.font = SANS(24, 600); c.textAlign = 'left'; c.fillText('does it remember?', qx, y0 - 22); c.globalAlpha *= q2; c.font = SANS(50, 800); c.fillStyle = DESK.crimson; c.fillText('NO', qx + qw + 14, y0 - 26); c.restore();
     const nx = 848;
     if (q3 > 0) { hand(c, 'independent', nx + 60, y0 - 116, { size: 42, col: '#1F1D1A', k: clamp(q3 * 2) }); hand(c, 'coin flips', nx + 66, y0 - 76, { size: 42, col: '#1F1D1A', k: clamp(q3 * 2 - 1) }); handArrow(c, nx + 50, y0 - 112, nx, y0 - 44, q3, { col: '#1F1D1A', lw: 3, bend: -.3, head: 13 }); }
     coin3(c, 574, y0, 50, { turn: 0 }); { const M = coinPath(k2, { h: 170 }); coin3(c, 1026, y0, 50, { turn: .5 + 2 * M.fly, lift: M.lift, tilt: M.tilt }); }

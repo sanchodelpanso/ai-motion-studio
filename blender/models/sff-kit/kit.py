@@ -402,39 +402,160 @@ def make_ball(name='sff-ball', r=10, tone='cobalt'):
     return set_mat(sphere(name, r, seg=64, rings=32), ceramic(tone, mottle=.02))
 
 
-def make_coin(name='sff-coin', r=60, t=7.0):
-    """The fair coin: nickel-silver, a raised rim, a beaded ring, a serif H on heads and T on tails (no real currency).
-    Lies heads up on z = 0. Parts: one mesh."""
-    rim = 1.5
-    # the field is struck slightly dished (.6 at its middle), so its reflection sweeps across the room and the face has a gradient
-    R, dish = r - 9.5, .6
-    low = [(R * k / 8, rim + dish * (1 - (k / 8) ** 2)) for k in range(9)]
-    high = [(R * k / 8, t - rim - dish * (1 - (k / 8) ** 2)) for k in range(8, -1, -1)]
-    prof = low + [(r - 7.6, 0), (r - 1.6, 0), (r, 1.4), (r, t - 1.4), (r - 1.6, t), (r - 7.6, t)] + high
-    nk = metal('nickel', '#ADAEAF', rough=.27, cavity=2.0)
-    body = set_mat(lathe(name + '-body', prof, verts=160, angle=35), nk)
+def ttc_face(path, index):
+    """One face of a font collection (.ttc) as a font file Blender can load (it reads only a collection's first face).
+    The tables are copied as they are, their offsets rebuilt; written once into Blender's temp folder."""
+    import os
+    import struct
+    out = os.path.join(bpy.app.tempdir or '/tmp', f'{os.path.splitext(os.path.basename(path))[0]}-{index}.ttf')
+    if os.path.exists(out):
+        return out
+    d = open(path, 'rb').read()
+    n = struct.unpack('>I', d[8:12])[0]; off = struct.unpack('>%dI' % n, d[12:12 + 4 * n])[index]
+    ver, nt = struct.unpack('>IH', d[off:off + 6])
+    T = sorted(struct.unpack('>4sIII', d[off + 12 + 16 * i: off + 28 + 16 * i]) for i in range(nt))
+    es = max(k for k in range(16) if 2 ** k <= nt); sr = 16 * 2 ** es
+    head, recs, body, pos = struct.pack('>IHHHH', ver, nt, sr, es, nt * 16 - sr), b'', b'', 12 + 16 * nt
+    for tag, cs, o, ln in T:
+        recs += struct.pack('>4sIII', tag, cs, pos + len(body), ln); body += d[o:o + ln] + b'\0' * ((4 - ln % 4) % 4)
+    open(out, 'wb').write(head + recs + body)
+    return out
+
+
+# the coin's letters: a bracketed slab serif, heavy (the creator's reference coin, 2026-12-02)
+COIN_FONT = ('/System/Library/Fonts/Supplemental/SuperClarendon.ttc', 5)   # Superclarendon Bold
+
+
+def make_coin(name='sff-coin', r=60, t=7.0, patina=True):
+    """The fair coin: pewter-toned nickel, a broad raised rim, a ring of beads just inside it, a heavy slab-serif H on heads
+    and T on tails, struck with sloped sides, a reeded edge (no real currency). Lies heads up on z = 0. Parts: one mesh.
+    (2026-12-02, the creator: "coin more like the one on ref, but not that old": the reference's letters, beads and rim,
+    a satin finish darker in the recesses, without the reference's grime.)"""
+    deep = 2.6                                   # the field lies this far below the rim's top on each face
+    fz, dish = t - deep, .35                     # (struck a little dished: its middle the deepest)
+    R = r - 7.6
+    # the cross-section, from the middle of the tails face out to the edge and back in over heads: the field, the rim's
+    # steep inner wall, its flat top, a rounded outer corner, the edge (its rings close together for the reeds), and over
+    low = [(R * k / 8, deep + dish * (1 - (k / 8) ** 2)) for k in range(9)]
+    rim_in = [(r - 7.0, deep - 1.6), (r - 6.3, .35), (r - 5.8, 0)]
+    rim_out = [(r - 1.3, 0), (r - .35, .3), (r, 1.1)]
+    edge = [(r, 1.1 + (t - 2.2) * k / 10) for k in range(1, 10)]
+    top_out = [(r, t - 1.1), (r - .35, t - .3), (r - 1.3, t)]
+    top_in = [(r - 5.8, t), (r - 6.3, t - .35), (r - 7.0, fz + 1.6)]
+    high = [(R * k / 8, fz - dish * (1 - (k / 8) ** 2)) for k in range(8, -1, -1)]
+    prof = low + rim_in + rim_out + edge + top_out + top_in + high
+    nk = metal('nickel', '#9C9891', rough=.36, cavity=0.0)
+    body = set_mat(lathe(name + '-body', prof, verts=720, angle=30), nk)
+    # the reeded edge: 150 grooves, cut into the straight wall only
+    for v in body.data.vertices:
+        x, y, z = v.co; rr = math.hypot(x, y)
+        if rr > r - .01 and 1.0 < z < t - 1.0:
+            a = math.atan2(y, x); k = .5 + .5 * math.cos(150 * a); s = (rr - .32 * k) / rr
+            v.co.x, v.co.y = x * s, y * s
     parts = [body]
+    font = ttc_face(*COIN_FONT)
     for face, letter in ((1, 'H'), (-1, 'T')):
-        tx = set_mat(text_relief(f'{name}-{letter}', letter, r * .98, 2.2, bevel=.45), nk)
-        hoop = set_mat(lathe(f'{name}-hoop', [(r - 19.6, -.2), (r - 19.6, .9), (r - 18.9, 1.3), (r - 18.2, .9), (r - 18.2, -.2)], verts=128, angle=30), nk)
+        # struck relief: sloped sides (a straight chamfer, steeper than 45°) up to a flat top, its foot as wide as the chamfer
+        cu = bpy.data.curves.new(f'{name}-{letter}', 'FONT'); cu.body = letter; cu.size = r * 1.22
+        cu.font = bpy.data.fonts.load(font, check_existing=True)
+        cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = .15; cu.bevel_depth = 1.45; cu.bevel_resolution = 0
+        tx = bpy.data.objects.new(f'{name}-{letter}', cu); bpy.context.scene.collection.objects.link(tx)
+        bpy.context.view_layer.objects.active = tx
+        for x in bpy.context.scene.objects:
+            x.select_set(x is tx)
+        bpy.ops.object.convert(target='MESH')
+        tx = bpy.context.view_layer.objects.active
+        # (its foot sits on the field: the widest outline at z 0, only the part above shows)
+        bb = [v.co for v in tx.data.vertices]; cy = (max(c.y for c in bb) + min(c.y for c in bb)) / 2
+        for v in tx.data.vertices:
+            # (a little condensed, so the wide H stays clear of the beads; the T's heavy bar sits a hair low, optically centred)
+            v.co.x *= .92; v.co.y -= cy + (1.2 if letter == 'T' else 0)
+            v.co.z = (v.co.z + .15) * 1.32
+        set_mat(tx, nk)
         ring = []
-        n = 56
+        n = 72
         for k in range(n):
             a = 2 * math.pi * k / n
-            b = sphere(f'{name}-bead', 1.7, seg=10, rings=6); b.location = ((r - 14) * math.cos(a), (r - 14) * math.sin(a), -1.7 + .15)
+            b = sphere(f'{name}-bead', 1.45, seg=12, rings=8); b.location = ((r - 10.4) * math.cos(a), (r - 10.4) * math.sin(a), -1.45 + .55)
             ring.append(b)
-        grp = join(f'{name}-face-{letter}', [tx, hoop] + ring)
+        grp = join(f'{name}-face-{letter}', [tx] + ring)
         set_mat(grp, nk)
-        # onto the field of its face: heads as built, tails turned over about x (so it reads upright when the coin is flipped about x)
+        # onto the field of its face: heads as built, tails turned over about x (so it reads upright when the coin is flipped
+        # about x). A half turn keeps the faces' winding: no flip of the normals (the first coin flipped them, and its T
+        # showed its inside)
         for v in grp.data.vertices:
-            v.co.z += (t - rim) - .65
+            v.co.z += fz - .2
             if face < 0:
                 v.co.y, v.co.z = -v.co.y, t - v.co.z
-        if face < 0:
-            grp.data.flip_normals()
         parts.append(grp)
     o = join(name, parts)
-    return smooth(o, 35)
+    o = smooth(o, 30)
+    if patina:
+        bake_patina(o, t=t, deep=deep)
+    return o
+
+
+def bake_patina(o, t=7.0, deep=2.6, size=1536):
+    """The coin's finish as a picture the GLB carries (a glTF material cannot say "darker in its recesses"): its own
+    ambient occlusion and its height baked in Cycles, made into one colour map: satin pewter on what stands up (rim,
+    beads, letters, a little lighter where a hand would wear them), darker down in the corners round them, faintly mottled."""
+    import numpy as np
+    sc = bpy.context.scene
+    for x in sc.objects:
+        x.select_set(x is o)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=.003)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    sc.render.engine = 'CYCLES'; sc.cycles.samples = 160; sc.cycles.device = 'CPU'
+    if not sc.world:
+        sc.world = bpy.data.worlds.new('bake')
+    sc.world.light_settings.distance = 3.2
+    m = o.data.materials[0]; nt = m.node_tree
+    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); bsdf = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+
+    def bake(kind, img):
+        node = nt.nodes.new('ShaderNodeTexImage'); node.image = img
+        for n in nt.nodes:
+            n.select = False
+        node.select = True; nt.nodes.active = node
+        bpy.ops.object.bake(type=kind, margin=6, use_clear=True)
+        nt.nodes.remove(node)
+        return np.array(img.pixels[:], dtype=np.float32).reshape(size, size, 4)
+
+    ao_img = bpy.data.images.new('coin-ao', size, size, float_buffer=True); ao_img.colorspace_settings.name = 'Non-Color'
+    ao = bake('AO', ao_img)[..., 0]
+    # its height off the nearer face's field, through an emission of the object's z
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); em = nt.nodes.new('ShaderNodeEmission')
+    mth = nt.nodes.new('ShaderNodeMath'); mth.operation = 'MULTIPLY'; mth.inputs[1].default_value = 1 / t
+    nt.links.new(tc.outputs['Object'], sep.inputs['Vector']); nt.links.new(sep.outputs['Z'], mth.inputs[0]); nt.links.new(mth.outputs['Value'], em.inputs['Color'])
+    keep = out.inputs['Surface'].links[0].from_socket if out.inputs['Surface'].links else None
+    nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
+    h_img = bpy.data.images.new('coin-h', size, size, float_buffer=True); h_img.colorspace_settings.name = 'Non-Color'
+    z = bake('EMIT', h_img)[..., 0] * t
+    if keep:
+        nt.links.new(keep, out.inputs['Surface'])
+    for n in (tc, sep, em, mth):
+        nt.nodes.remove(n)
+    up = np.clip((np.abs(z - t / 2) - (t / 2 - deep)) / deep, 0, 1)           # 0 on the field, 1 on the rim's top
+    # the bake's own noise smoothed (a 5-tap cross: the islands' margins carry it over the seams)
+    a = np.clip(ao, 0, 1); a = (a * 2 + np.roll(a, 1, 0) + np.roll(a, -1, 0) + np.roll(a, 1, 1) + np.roll(a, -1, 1)) / 6
+    # a faint mottle in the picture's own space (soft, so the map stays small)
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / size
+    mott = 1 + .035 * np.sin(xx * 37.1 + np.sin(yy * 23.3) * 2.1) * np.sin(yy * 29.7 + np.sin(xx * 17.9) * 1.7)
+    occ = a ** 1.7
+    hi, lo = np.array([.54, .52, .49]), np.array([.21, .195, .175])              # (sRGB: worn pewter on top, its dark down in the corners)
+    col = lo + (hi - lo) * occ[..., None]
+    col *= (.93 + .1 * up)[..., None] * mott[..., None]
+    rgba = np.concatenate([np.clip(col, 0, 1), np.ones((size, size, 1), np.float32)], axis=2)
+    # (Blender keeps an image's rows bottom-up, as the bake wrote them)
+    img = bpy.data.images.new('sff-coin-finish', size, size, alpha=False); img.pixels[:] = rgba.ravel(); img.pack()
+    for n in list(nt.nodes):
+        if n.type in ('MIX', 'AMBIENT_OCCLUSION', 'MATH', 'TEX_NOISE', 'MAP_RANGE', 'TEX_COORD'):
+            nt.nodes.remove(n)
+    node = nt.nodes.new('ShaderNodeTexImage'); node.image = img
+    nt.links.new(node.outputs['Color'], bsdf.inputs['Base Color'])
+    print('[coin] patina baked', size, 'px; ao mean', float(ao.mean()), flush=True)
 
 
 def make_peg(name='sff-peg', h=26, r=1.7, head=4.4):

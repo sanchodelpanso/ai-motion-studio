@@ -31,17 +31,28 @@ function _crCollage(c, p, ch, x, a) {
     // the torn black sheet, and the fall on it
     sheet(c, K.px + 1500 * go, K.py - 40 * go, K.pw, K.ph, { lift: 16 + 60 * go, rot: .12 * go, kx: { torn: 'lr', dark: 1 } }, (g) => {
       g.translate(-K.px, -K.py);
-      if (dt > 0) { g.save(); g.globalAlpha = dt; g.font = SERIF(92, 700); g.fillStyle = '#F4EFE4'; g.textAlign = 'left'; g.textBaseline = 'middle'; try { g.letterSpacing = '1px'; } catch (e2) {} g.fillText('19 OCT 1987', 668, 104 + 8 * (1 - dt)); g.restore(); }
-      g.strokeStyle = 'rgba(160,170,180,.3)'; g.lineWidth = 2; g.beginPath(); for (let gx = 640; gx < 1660; gx += 118) { g.moveTo(gx, 190); g.lineTo(gx, 920); } for (let gy = 190; gy < 900; gy += 82) { g.moveTo(560, gy); g.lineTo(1700, gy); } g.stroke();
+      // (a slate in chalk, the creator's reference 3: the date, the lines at every 5%, the fall in red chalk with its arrow)
+      if (dt > 0) { g.save(); g.globalAlpha = dt; g.font = SERIF(92, 700); g.fillStyle = chalkFill(g, '#F4EFE4', .92); g.textAlign = 'left'; g.textBaseline = 'middle'; try { g.letterSpacing = '1px'; } catch (e2) {} g.fillText('19 OCT 1987', 668, 104 + 8 * (1 - dt)); g.restore(); }
+      // (the levels named at their left, as on the reference; the days before Monday run above them; none at −20%, where
+      // the day's figure stands)
+      for (let v = 0; v >= -15; v -= 5) { chalkLine(g, [[752, Y(v)], [1600, Y(v)]], { col: '#E9E4DA', lw: 2.6, a: v ? .46 : .62, dash: v ? [16, 11] : null, dust: .4, seed: 20 - v }); g.save(); g.globalAlpha = .8; g.font = SANS(32, 500); g.fillStyle = chalkFill(g, '#E9E4DA', .88); g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(v ? '−' + -v + '%' : '0%', 736, Y(v) + 1); g.restore(); }   // (the names clear of the torn edge)
       const n = 19, last = DOW[DOW.length - 1], bef = []; for (let i = 0; i <= n; i++) { const v = DOW[DOW.length - 1 - n + i]; bef.push([K.x0 - 30 + (K.xf - K.x0 + 30) * i / n, Y((v / last - 1) * 100)]); }
       const fall = []; for (let i = 0; i <= 60; i++) { const u = i / 60; fall.push([K.xf + (K.x1 - K.xf) * u, Y(crashAt(u))]); }
-      const red = '#E2434A'; inkLine(g, bef, { col: red, lw: 6.5, k: pre }); inkLine(g, fall, { col: red, lw: 7.5, k: ln });
-      if (ln > .97) { const q = fall[fall.length - 1], k = clamp((ln - .97) * 34); g.fillStyle = red; g.globalAlpha = k; g.beginPath(); g.moveTo(q[0] - 17, q[1] - 10); g.lineTo(q[0] + 17, q[1] - 6); g.lineTo(q[0] + 4, q[1] + 34); g.closePath(); g.fill(); g.globalAlpha = 1; }
-      { g.save(); g.globalAlpha = pre; g.strokeStyle = '#F4EFE4'; g.fillStyle = KX.dark; g.lineWidth = 3; g.beginPath(); g.arc(K.xf, K.y0, 13, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore(); }
-      if (fg > 0) { g.save(); g.globalAlpha = fg; g.font = SANS(104, 700); g.fillStyle = red; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText('−22.6%', K.x1 - 76, Y(-20.6) + 8 * (1 - fg)); g.restore(); }
-      if (cb > 0) { const q = fall[fall.length - 1]; g.save(); g.globalAlpha = cb; g.strokeStyle = '#F4EFE4'; g.lineWidth = 3; g.beginPath(); g.arc(q[0] + 4, q[1] + 14, 30 + 40 * (1 - cb), 0, Math.PI * 2); g.stroke(); g.font = SANS(40, 500); g.fillStyle = '#F4EFE4'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('4:00 PM', q[0] + 56, q[1] + 16); g.restore(); }
+      const red = '#E2434A', ring = (x2, y2, r, al) => { const pts = []; for (let i = 0; i <= 40; i++) pts.push([x2 + r * Math.cos(i / 40 * 6.2832 - 1.2), y2 + r * Math.sin(i / 40 * 6.2832 - 1.2)]); chalkLine(g, pts, { col: '#F4EFE4', lw: 3.2, a: al, dust: .5, seed: Math.round(r) }); };
+      chalkLine(g, bef, { col: red, lw: 7, k: pre, seed: 3 }); chalkLine(g, fall, { col: red, lw: 8, k: ln, seed: 5 });
+      if (ln > .97) { const q = fall[fall.length - 1], q0 = fall[fall.length - 3]; chalkArrow(g, q[0], q[1] + 6, Math.atan2(q[1] - q0[1], q[0] - q0[0]), 30, { col: red, lw: 8, a: clamp((ln - .97) * 34), seed: 9 }); }
+      { g.save(); g.globalAlpha = pre; g.fillStyle = KX.dark; g.beginPath(); g.arc(K.xf, K.y0, 13, 0, Math.PI * 2); g.fill(); g.restore(); ring(K.xf, K.y0, 13, pre); }
+      if (fg > 0) { g.save(); g.globalAlpha = fg; g.font = SANS(104, 700); g.fillStyle = chalkFill(g, red, .95); g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText('−22.6%', K.x1 - 76, Y(-20.6) + 8 * (1 - fg)); g.restore(); }
+      if (cb > 0) { const q = fall[fall.length - 1]; ring(q[0] + 4, q[1] + 14, 30 + 40 * (1 - cb), cb); g.save(); g.globalAlpha = cb; g.font = SANS(40, 500); g.fillStyle = chalkFill(g, '#F4EFE4', .9); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('4:00 PM', q[0] + 56, q[1] + 16); g.restore(); }
       // how far the coin and the bell would let a day go, marked on the fall
-      const mark = (k, v, name, val, ry) => { if (k <= 0) return; const yy = Y(v), kk = e(k), fx = K.xf + (K.x1 - K.xf) * .12; g.save(); g.globalAlpha = k; g.strokeStyle = '#F4EFE4'; g.lineWidth = 2; g.beginPath(); g.moveTo(fx + 2, yy); g.lineTo(fx + 70, ry); g.lineTo(fx + 92, ry); g.stroke(); g.translate(16 * (1 - kk), 0); g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = SANS(31, 500); g.fillStyle = '#D9D3C5'; g.fillText(name, fx + 104, ry + 1); const nw = g.measureText(name).width; g.font = SANS(38, 700); g.fillStyle = '#FFFFFF'; g.fillText(val, fx + 104 + nw + 16, ry + 1); g.restore(); };
+      // (the figure over its name, so both stay inside the frame; the slate is wiped behind them, so no level line runs
+      // through the words)
+      const mark = (k, v, name, val, ry) => { if (k <= 0) return; const yy = Y(v), kk = e(k), fx = K.xf + (K.x1 - K.xf) * .12, tx = fx + 104;
+        g.save(); g.font = SANS(27, 500); try { g.letterSpacing = '.5px'; } catch (e2) {} const nw = g.measureText(name).width; g.font = SANS(40, 700); const bw = Math.max(nw, g.measureText(val).width);
+        g.beginPath(); g.rect(tx - 16, ry - 30, bw + 36, 82); g.clip(); g.globalAlpha = k; g.fillStyle = KX.dark; g.fillRect(tx - 16, ry - 30, bw + 36, 82); kxStuff(g, 'cl-black', K.px - K.pw / 2, K.py - K.ph / 2, K.pw, K.ph, .9, 1.4); g.restore();   // (the sheet's own face laid again over the lines there: the same grain, so only the lines go)
+        chalkLine(g, [[fx + 2, yy], [fx + 70, ry], [fx + 92, ry]], { col: '#F4EFE4', lw: 2.6, a: k, dust: .4, wob: .3 });
+        g.save(); g.globalAlpha = k; g.translate(16 * (1 - kk), 0); g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = SANS(40, 700); g.fillStyle = chalkFill(g, '#FFFFFF', .95); g.fillText(val, tx, ry + 1);
+        g.font = SANS(27, 500); try { g.letterSpacing = '.5px'; } catch (e2) {} g.fillStyle = chalkFill(g, '#E4DED1', .9); g.fillText(name, tx, ry + 36); g.restore(); };
       mark(tg, -3.2, 'A COIN', '−3.2%', 400); mark(clamp(ch.w1k || 0), -4.1, '1,000 YEARS', '−4.1%', 478); mark(clamp(ch.wuni || 0), -6.6, 'WORST IN 13.8 BN YEARS', '−6.6%', 556);   // (the bell's worst day in the universe's life; the coin's mark is no longer shown: comment 65)
     });
     // the bell, on a torn card

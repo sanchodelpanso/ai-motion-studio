@@ -13,7 +13,7 @@ function _dcLens(c, day, k, e) {
 function _dcNote(c, x, y, lines, n, ax, ay) {
   // three lines of light capitals at a lens's lower right, and a fine leader with an elbow up to its rim
   if (n <= 0) return;
-  lines.forEach((l, i) => { const last = i === lines.length - 1; caps2(c, l, x, y + i * 50 + (last ? 18 : 0), { size: last ? 66 : 40, w: last ? 700 : 400, a: clamp(n - i), track: last ? .2 : .6, col: last ? DESK.cobalt : '#7F7666' }); });   // (hierarchy: the sum small and pale, its result big)
+  lines.forEach((l, i) => { const last = i === lines.length - 1; caps2(c, l, x, y + i * 50 + (last ? 14 : 0), { size: last ? 66 : 44, w: last ? 700 : 600, a: clamp(n - i), track: last ? .2 : .6, col: last ? DESK.cobalt : '#4A443B' }); });   // (hierarchy: the sum smaller, its result big; the sum in deep ink, not pale: polish note #19–23)
   const k = clamp(n), ex = x - 64, ey = y + 2; c.save(); c.globalAlpha *= k; c.strokeStyle = '#3A342B'; c.lineWidth = 2.4; c.lineCap = 'round'; c.lineJoin = 'round';
   c.beginPath(); c.moveTo(x - 20, ey); c.lineTo(ex, ey); c.lineTo(ex + (ax - ex) * k, ey + (ay - ey) * k); c.stroke();
   const an = Math.atan2(ay - ey, ax - ex); c.translate(ex + (ax - ex) * k, ey + (ay - ey) * k); c.rotate(an); c.beginPath(); c.moveTo(-14, -7); c.lineTo(0, 0); c.lineTo(-14, 7); c.stroke(); c.restore();
@@ -30,7 +30,7 @@ function draw(c, p, ch, x) {
     // two clippings of the day's stock tables, and over them the page the line is printed on (each lays its own shadow)
     sheet(c, 262, 168, 640, 420, { rot: -.028, col: '#DBD3BF', lift: 5, a: pg, edge: 'rgba(120,108,86,.5)', kx: { torn: 'lrtb', newsprint: 1 } }, (g) => stockTable(g, -320, -210, 640, 420, 3, kxOn() ? { pad: 44 } : {}));
     sheet(c, 1352, 742, 620, 400, { rot: .022, col: '#DBD3BF', lift: 5, a: pg, edge: 'rgba(120,108,86,.5)', kx: { torn: 'lrtb', newsprint: 1 } }, (g) => stockTable(g, -310, -200, 620, 400, 8, kxOn() ? { pad: 44 } : {}));
-    sheet(c, 776, 442, 1452, 804, { col: '#F6EDD8', lift: 10, a: pg, r: 2, kx: { stack: 2, clip: [610, -392, .1, 1.2] } }, (g) => { g.translate(-776, -442); g.globalAlpha *= .5; g.strokeStyle = '#5E513B'; g.lineWidth = 1.5; g.beginPath(); for (let gx = 200; gx <= 1441; gx += 103.33) { g.moveTo(Math.round(gx) + .5, 130); g.lineTo(Math.round(gx) + .5, 736); } for (let gy = 130; gy <= 737; gy += 101) { g.moveTo(200, Math.round(gy) + .5); g.lineTo(1440, Math.round(gy) + .5); } g.stroke(); });
+    sheet(c, 776, 442, 1452, 804, { col: '#F6EDD8', lift: 10, a: pg, r: 2, kx: { stack: 2, clip: [610, -360, .1, 1.0] } }, (g) => { g.translate(-776, -442); g.globalAlpha *= .5; g.strokeStyle = '#5E513B'; g.lineWidth = 1.5; g.beginPath(); for (let gx = 200; gx <= 1441; gx += 103.33) { g.moveTo(Math.round(gx) + .5, 130); g.lineTo(Math.round(gx) + .5, 736); } for (let gy = 130; gy <= 737; gy += 101) { g.moveTo(200, Math.round(gy) + .5); g.lineTo(1440, Math.round(gy) + .5); } g.stroke(); });
   }
   // the line, while it is a line
   if (m1 < .7) { c.save(); c.globalAlpha *= 1 - m1 / .7; inkLine(c, _dcPts(), { col: '#2B2824', lw: 5.5 + 3 * la, k: ln }); c.restore(); }
@@ -42,11 +42,11 @@ function draw(c, p, ch, x) {
   { const cq = clamp(ch.coin || 0); if (cq > 0) { const M = coinPath(clamp(ch.coinT || 0), { h: 220 }); coin3(c, 620, 330, 96, { turn: .5 + M.fly, lift: M.lift, tilt: M.tilt, a: cq }); } }
   // the two lenses and what they weigh
   _dcLens(c, _DC.A, la, e); _dcLens(c, _DC.B, lb, e);
-  _dcNote(c, 800, 760, ['+20 pts', 'at 800', '= +2.5%'], (ch.na || 0) * clamp(la * 3), _dcX(_DC.A) + 178, _dcY(DOW[_DC.A]) + 118);
+  _dcNote(c, 800, 732, ['+20 pts', 'at 800', '= +2.5%'], (ch.na || 0) * clamp(la * 3), _dcX(_DC.A) + 178, _dcY(DOW[_DC.A]) + 118);
   _dcNote(c, 1236, 690, ['+20 pts', 'at 2,000', '= +1.0%'], (ch.nb || 0) * clamp(lb * 3), _dcX(_DC.B) - 92, _dcY(DOW[_DC.B]) + 198);
   // the long stretch between them, and how much of a jump the same 20 points is
   { const sp = clamp(ch.span || 0) * (1 - clamp(ch.ticks || 0) * 3); if (sp > 0) { const xa = _dcX(_DC.A), xb = _dcX(_DC.B), yy = 178; c.save(); c.globalAlpha *= clamp(sp * 3); c.strokeStyle = '#2B2824'; c.lineWidth = 3.4; c.lineCap = 'round'; c.beginPath(); const m = (xa + xb) / 2, w = (xb - xa) / 2 * e(sp); c.moveTo(m - w, yy); c.lineTo(m + w, yy); c.moveTo(m - w, yy - 14); c.lineTo(m - w, yy + 14); c.moveTo(m + w, yy - 14); c.lineTo(m + w, yy + 14); c.stroke(); c.restore(); } }
-  for (const [k, x1, y1, h] of [[clamp(ch.ar1 || 0) * clamp(la * 3), 1112, 892, 128], [clamp(ch.ar2 || 0) * clamp(lb * 3), 1512, 822, 51]]) if (k > 0) { c.save(); c.globalAlpha *= clamp(k * 3); c.strokeStyle = DESK.cobalt; c.lineWidth = 11; c.lineCap = 'round'; c.lineJoin = 'round'; const yt = y1 - h * e(k); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1, yt); c.moveTo(x1 - 16, yt + 18); c.lineTo(x1, yt); c.lineTo(x1 + 16, yt + 18); c.stroke(); c.restore(); }
+  for (const [k, x1, y1, h] of [[clamp(ch.ar1 || 0) * clamp(la * 3), 1112, 856, 128], [clamp(ch.ar2 || 0) * clamp(lb * 3), 1512, 814, 51]]) if (k > 0) { c.save(); c.globalAlpha *= clamp(k * 3); c.strokeStyle = DESK.cobalt; c.lineWidth = 11; c.lineCap = 'round'; c.lineJoin = 'round'; const yt = y1 - h * e(k); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1, yt); c.moveTo(x1 - 16, yt + 18); c.lineTo(x1, yt); c.lineTo(x1 + 16, yt + 18); c.stroke(); c.restore(); }
   // the days: on the line, then ticks on a zero line in date order, then stacked by size into their bins
   if (m1 > 0) {
     const k1 = eio(m1), stone = m2 > 0;
@@ -88,7 +88,9 @@ function draw(c, p, ch, x) {
   if (avg > 0) {
     // its light, standing over the cobalt bar
     const mx = H4.x0 + 22.5 * H4.bw, bt = H4.base - Q4.cnt[22] * H4.hd, top = bt - 150 * e(avg);
-    c.save(); c.globalAlpha *= avg; const g = c.createLinearGradient(0, top, 0, bt); g.addColorStop(0, 'rgba(150,180,255,0)'); g.addColorStop(1, 'rgba(150,182,255,.95)'); c.shadowColor = 'rgba(80,120,235,.9)'; c.shadowBlur = 14 * _zoom(c); c.fillStyle = g; c.fillRect(mx - 2, top, 4, bt - top); c.restore();
+    // (in the collage, a line ruled in the bar's blue up from its top, not a light: the paper world, polish note #30–32)
+    if (kxOn()) { c.save(); c.globalAlpha *= avg; c.strokeStyle = DESK.cobalt; c.lineWidth = 3.2; c.lineCap = 'round'; c.setLineDash([10, 7]); c.beginPath(); c.moveTo(mx, bt - 8); c.lineTo(mx, top + 6); c.stroke(); c.restore(); }
+    else { c.save(); c.globalAlpha *= avg; const g = c.createLinearGradient(0, top, 0, bt); g.addColorStop(0, 'rgba(150,180,255,0)'); g.addColorStop(1, 'rgba(150,182,255,.95)'); c.shadowColor = 'rgba(80,120,235,.9)'; c.shadowBlur = 14 * _zoom(c); c.fillStyle = g; c.fillRect(mx - 2, top, 4, bt - top); c.restore(); }
   }
   if (tag > 0) { caps2(c, 'Avg +0.04%', 936, 84, { size: 40, w: 500, a: tag, track: .4 }); handArrow(c, 924, 84, H4.x0 + 22.5 * H4.bw + 16, 88, tag, { col: '#2B2824', lw: 2.4, bend: -.06, head: 13 }); }
   // (820 and 2,247 stand at the curve's two ends: the creator's comment 52)

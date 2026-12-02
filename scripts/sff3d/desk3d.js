@@ -219,6 +219,19 @@ function pdShadowSet(m, x, z, w, h, rot, o = {}) {
   u.s2.value.set(-2 * cs - 2.5 * sn, -2 * sn + 2.5 * cs, 1.6, k2);
   m.position.set(x, y, z); m.rotation.y = -rot; m.scale.set(w + pad * 2, 1, h + pad * 2);
 }
+/**
+ * A sheet's shadow on the ink printed before it in the same drawing (the creator, comment 81: "no shadow from top paper
+ * layer": a part's ink lies over every sheet and shadow, so a curve running out from under a slip stayed unshaded): the
+ * same soft shape painted onto that ink, only where there is ink. (dx, dz) its offset on the desk and blur its softness
+ * (a Gaussian's sigma), in world units; a its darkness.
+ */
+function pdInkShade(c, x, y, w, h, rot, o) {
+  const { dx = 0, dz = 0, blur = 2, a = .3, col = '52,42,28', r = 3 } = o; if (a <= .004) return;
+  const at = pdAt(c, x, y), m = c.getTransform(), px = Math.hypot(m.a, m.b), cr = Math.cos(-at.rot), sr = Math.sin(-at.rot), s = at.s || 1;
+  const ox = (dx * cr - dz * sr) / s, oy = (dx * sr + dz * cr) / s;
+  c.save(); c.globalCompositeOperation = 'source-atop'; c.globalAlpha = 1; c.filter = 'blur(' + Math.max(.5, blur / s * px).toFixed(1) + 'px)';
+  c.fillStyle = 'rgba(' + col + ',' + clamp(a).toFixed(3) + ')'; c.translate(x + ox, y + oy); c.rotate(rot); c.beginPath(); if (c.roundRect) c.roundRect(-w / 2, -h / 2, w, h, r); else c.rect(-w / 2, -h / 2, w, h); c.fill(); c.restore();
+}
 // sheet(c, x, y, w, h, o, draw): a real sheet on the desk (its print is its own picture, its shadow soft down-right)
 function sheet(c, x, y, w, h, o = {}, draw) {
   if (!pdMine(c)) return sheet2d(c, x, y, w, h, o, draw);
@@ -227,6 +240,7 @@ function sheet(c, x, y, w, h, o = {}, draw) {
   const S = PD.cur, at = pdAt(c, x, y), W_ = w * at.s, H_ = h * at.s, al = clamp(a) * at.a, turn = at.rot + rot;
   // what was inked under it is covered
   c.save(); c.translate(x, y); c.rotate(rot); c.globalCompositeOperation = 'destination-out'; c.globalAlpha = clamp(a); c.fillRect(-w / 2, -h / 2, w, h); c.restore();
+  { const L = lift * at.s; pdInkShade(c, x, y, w, h, rot, { dx: -L * .9, dz: L * 1.05, blur: Math.max(2, L * .85) * .6, a: al * .5 / (1 + L / 60), col: '58,46,29', r }); pdInkShade(c, x, y, w, h, rot, { dx: -2, dz: 2.5, blur: 1, a: al * .34, col: '58,46,29', r }); }
   const sh = pdPool('shadow', pdShadowMesh); pdShadowSet(sh, at.x, at.z, W_, H_, turn, { lift: lift * at.s, r: r * at.s, a: al, y: S.top + .1 }); S.seq.push(sh);
   const ob = pdPool('sheet', () => { const cv = _cv(8, 8); const m = pdFlat(cv); m.userData.cv = cv; return m; });
   const q = Math.min(S.ppu * at.s, 4096 / Math.max(w, h)), cw = Math.max(2, Math.round(w * q)), chh = Math.max(2, Math.round(h * q)), cv = ob.userData.cv;
@@ -258,7 +272,13 @@ function pdBarsMesh() {
         // the card's tooth
         float g = fract(sin(dot(floor(vLoc * 1.1), vec2(12.9898, 78.233))) * 43758.5453) - .5; outgoingLight *= 1. + g * .018;
         // the second style: kraft strips, a little curled (lighter along the middle, darker at the sides)
-        if (pdKraftK > 0.) { vec3 tx = texture2D(pdKraft, vLoc / 620.).rgb; outgoingLight *= mix(vec3(1.), tx / vec3(.53, .34, .134), .75 * pdKraftK); float cu = vU * 2. - 1.; outgoingLight *= 1. + pdKraftK * (.07 - .2 * cu * cu + .05 * cu); } }\n#include <opaque_fragment>`);
+        if (pdKraftK > 0.) { vec3 tx = texture2D(pdKraft, vLoc / 620.).rgb, rel = tx / vec3(.53, .34, .134);
+          // a bar dyed blue (or red) keeps the kraft's tooth as light and dark only, and shows the strokes of its dye along
+          // its length (polish note #30–32: the average's bar was a flat blue among the kraft)
+          float dyed = smoothstep(.04, .16, abs(vColor.b - vColor.r)), lum = dot(rel, vec3(.3, .59, .11));
+          float streak = fract(sin(dot(floor(vec2(vLoc.x * .7, vLoc.y * .012)), vec2(12.9898, 78.233))) * 43758.5453) - .5;
+          rel = mix(rel, vec3(lum * (1. + streak * .07)), dyed);
+          outgoingLight *= mix(vec3(1.), rel, (.75 + .2 * dyed) * pdKraftK); float cu = vU * 2. - 1.; outgoingLight *= 1. + pdKraftK * (.07 - .2 * cu * cu + .05 * cu); } }\n#include <opaque_fragment>`);
   };
   mat.userData.kraftK = { value: 0 }; mat.customProgramCacheKey = () => 'pd-bars2';
   const m = new THREE.Mesh(geo, mat); m.castShadow = false; m.receiveShadow = true; m.frustumCulled = false; return m;
@@ -334,7 +354,9 @@ function pdDiscShade() {
     fragmentShader: 'uniform float soft, op; varying vec2 vP; void main() { float r = length(vP) * (1. + soft); gl_FragColor = vec4(.0423, .0273, .013, op * (1. - smoothstep(1. - soft, 1. + soft, r)));\n#include <colorspace_fragment>\n}' }));
   m.userData.flat = true; m.castShadow = m.receiveShadow = false; m.frustumCulled = false; return m;
 }
-const PD_COIN = '/scenes/models/sff-coin-2927caeb.glb';
+// (2026-12-02, the creator: "coin more like the one on ref, but not that old": a heavy slab-serif H / T struck with sloped
+// sides, a ring of beads inside a broad rim, a reeded edge, and its finish as a map baked in Blender, darker in the recesses)
+const PD_COIN = '/scenes/models/sff-coin-3727c92d.glb';
 /**
  * coinPath(p, {h, s0, from, n, e}): a coin's move as a real one makes it, p 0…1 over the whole of it. It flies on one
  * parabola (thrown up from the page to the height h; or, with s0 = h, dropped from rest at h; or thrown in from `from` px
@@ -359,7 +381,7 @@ function pdCoinMake() {
   const uA = { value: 1 }, depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   depth.onBeforeCompile = (sh) => { sh.uniforms.pdCoinA = uA; sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform float pdCoinA;\nfloat pdBayer(vec2 p) { vec2 q = mod(floor(p), 4.); float i = q.x + q.y * 4.; return fract(i * .4375 + floor(i / 4.) * .3125 + floor(i / 8.) * .125) ; }\nvoid main() {\n  if (pdBayer(gl_FragCoord.xy) >= pdCoinA) discard;'); };
   depth.customProgramCacheKey = () => 'pd-coin-depth'; g.userData.uA = uA; g.userData.depth = depth;
-  const holder = MODELS.load(PD_COIN, (m) => { m.traverse(o => { if (o.isMesh) { o.material = pdLit(new THREE.MeshStandardMaterial({ color: pdHex('#B4B0A8'), roughness: .5, metalness: .85, envMap: PD.env, envMapIntensity: .42 })); o.receiveShadow = true; o.customDepthMaterial = depth; } }); const b = new THREE.Box3().setFromObject(m); g.userData.box = b; if (g.userData.last) pdCoinAlpha(g, g.userData.last); });   // (the model arrives after the frame set it: it takes the frame's opacity and shadows, not the loader's, or its first frame showed hard shadows: comment 60)
+  const holder = MODELS.load(PD_COIN, (m) => { m.traverse(o => { if (o.isMesh) { const map = o.material && o.material.map; o.material = pdLit(new THREE.MeshStandardMaterial({ map: map || null, color: pdHex(map ? '#E4DCD0' : '#B4B0A8'), roughness: .52, metalness: .72, envMap: PD.env, envMapIntensity: .46 })); o.receiveShadow = true; o.customDepthMaterial = depth; } }); const b = new THREE.Box3().setFromObject(m); g.userData.box = b; if (g.userData.last) pdCoinAlpha(g, g.userData.last); });   // (the model arrives after the frame set it: it takes the frame's opacity and shadows, not the loader's, or its first frame showed hard shadows: comment 60)
   spin.add(holder); g.userData.spin = spin; g.userData.holder = holder; return g;
 }
 // coin3(c, x, y, r, {turn, lift, a, tilt}): the nickel coin: turn 0 heads up, .5 tails up, between them mid flip
@@ -376,6 +398,8 @@ function coin3(c, x, y, r = 60, o = {}) {
   // it turns about its own middle (the model stands on y = 0, 7 thick)
   g.userData.spin.position.y = 3.5; g.userData.holder.position.y = -3.5; g.userData.spin.rotation.x = t * 2 * Math.PI; g.userData.spin.rotation.z = o.tilt || 0;
   g.userData.last = clamp(o.a ?? 1) * at.a; pdCoinAlpha(g, g.userData.last);   // (lying, its relief throws its own small shadows; in the air its soft disc is enough)
+  // fading, it is laid after the sheets under it and stops hiding them (it had left a hole of bare desk in the chart under it)
+  { const dw = g.userData.last > .5; g.traverse(m => { if (m.isMesh) { m.material.depthWrite = dw; S.seq.push(m); } }); }
 }
 /** A coin's opacity: its shadow always cast, as dense as it is opaque (see pdCoinMake). */
 function pdCoinAlpha(g, a) { pdAlpha(g, a, true); g.traverse(m => { if (m.isMesh) m.castShadow = a > .01; }); g.userData.uA.value = a; }
@@ -428,7 +452,9 @@ void main() {
   // shade gathers on the side away from the sun, light on the side towards it
   col *= 1. - .14 * smoothstep(.2, 1., rr) * smoothstep(-.1, .9, toSun); col += .07 * smoothstep(.3, 1., rr) * smoothstep(.1, .9, -toSun);
   // the rim: a fine bright line, and a second one inside it
-  float rim = smoothstep(.955, .975, rr) * (1. - smoothstep(.99, 1.006, rr)); col = mix(col, vec3(1., .97, .9), rim * (.14 + .34 * smoothstep(-.2, .9, toSun)));
+  // (crisper, polish note #19–23: a narrower, brighter rim, and the thin dark line of the glass's edge just inside it)
+  float rim = smoothstep(.962, .97, rr) * (1. - smoothstep(.992, 1.002, rr)); col = mix(col, vec3(1., .98, .93), rim * (.24 + .46 * smoothstep(-.2, .9, toSun)));
+  float edgeDk = smoothstep(.944, .951, rr) * (1. - smoothstep(.955, .961, rr)); col *= 1. - edgeDk * (.2 + .14 * smoothstep(-.9, .4, -toSun));
     // the window on its face: one soft streak along the light
   float band = 1. - smoothstep(.0, .075, abs(dot(vW.xz - pdC.xz, vec2(.62, .785)) / pdR - .3)); col = mix(col, vec3(1., .97, .9), band * .24 * smoothstep(.98, .5, rr));
   // the wall
@@ -476,7 +502,7 @@ void main() {
   vec2 n = d.x < d.y ? vec2(sign(p.x), 0.) : vec2(0., sign(p.y));
   vec3 sun = texture2D(pdGobo, (vW.xz - vW.y * pdSunK - pdRect.xy) * pdRect.zw).rgb;
   // glass bends what lies under it a little, and its bevel bends it a lot
-  float bevel = 1. - smoothstep(0., 13., ed);
+  float bevel = 1. - smoothstep(0., 9.5, ed);   // (a narrower, crisper bevel: polish note #33–36)
   vec2 q = foot.xz + vec2(-2.2, 2.6) * (1. - bevel) - n * bevel * 17.;
   vec3 col = soft(q, .8);
   col = mix(col, vec3(.74, .80, .79) * sun, pdMilk);
@@ -488,7 +514,7 @@ void main() {
   float lit = dot(n, normalize(vec2(.65, -.76)));
   col = mix(col, vec3(.28, .56, .56) * sun, bevel * (.16 + .22 * smoothstep(.1, -.9, lit)));
   // (no second line inside the edge: it read as a border, comment 54)
-  col = mix(col, vec3(1., .99, .95) * sun, smoothstep(2.6, .8, ed) * (.45 + .4 * smoothstep(-.3, .8, lit)));
+  col = mix(col, vec3(1., .99, .95) * sun, smoothstep(1.9, .55, ed) * (.55 + .4 * smoothstep(-.3, .8, lit)));
   // the cut edge itself
   col = mix(col, mix(page(foot.xz), vec3(.20, .48, .50), .7) * (.75 + .4 * smoothstep(-.4, .8, dot(vN.xz, vec2(.65, -.76)))), side);
   gl_FragColor = vec4(mix(page(foot.xz), col, pdA), 1.);
@@ -525,7 +551,7 @@ function brassRuler(c, x, y, w, h, o = {}) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), [side, side, top, side, side, side]); m.geometry.translate(0, .5, 0);
     m.castShadow = true; m.receiveShadow = true; m.userData.cv = cv; m.userData.top = top; return m;
   });
-  const wood = PD.style === 'collage', key = JSON.stringify([w, h, x0 - x, o.unit, o.title, o.lo, o.hi, o.big, o.foot, wood, wood && !!_asset('cl-wood')?.img]), cv = g.userData.cv;
+  const wood = PD.style === 'collage', key = JSON.stringify([w, h, x0 - x, o.unit, o.title, o.lo, o.hi, o.big, o.foot, o.labA, wood, wood && !!_asset('cl-wood')?.img]), cv = g.userData.cv;
   if (g.userData.key !== key) {
     g.userData.key = key; const q = Math.min(2.4, 4096 / w); cv.width = Math.round(w * q); cv.height = Math.round(h * q); const k = cv.getContext('2d'); k.setTransform(q, 0, 0, q, 0, 0);
     if (wood) woodRule2d(k, w, h, { ...o, x0: x0 - x }); else brassRuler2d(k, 0, 0, w + .001, h, { ...o, a: 1, x0: x0 - x });
@@ -626,16 +652,39 @@ function marker(c, pts, o = {}) {
   inkLine(c, P2, { col, lw, a: a * .88, k }); inkLine(c, P2.map(q => [q[0] + .6, q[1] + .8]), { col, lw: lw * .5, a: a * .5, k });
 }
 /** Small tiles of card lying on the page: list [{x, y, s, h, col, lift, turn}] (page px, s its side); up to 256 of them. Ink on them: pdAbove. */
-// (the tiles are moulded plastic, like dice, with rounded edges and a clear coat: comment 75)
+// (small squares of coloured paper, a card's thickness, matte, with the paper's tooth and a cut edge a shade lighter, each
+// laid by hand a hair off square: the creator's comment 80, "small paper squares instead of plastic like cubes", in place
+// of comment 75's moulded dice)
+function pdTileMat() {
+  const mt = pdLit(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .9, metalness: 0, envMap: PD.env, envMapIntensity: .08 })), base = mt.onBeforeCompile;
+  mt.defines = { PD_MATTE: '' };
+  mt.onBeforeCompile = (sh) => {
+    base(sh);
+    // the tile's own place: its corner-to-corner position in page px, and a seed from where it lies (moves with it)
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vTl; varying vec3 vTs;')
+      .replace('#include <project_vertex>', 'vTl = position.xz; vTs = vec3(instanceMatrix[3].xz, length(instanceMatrix[0].xyz));\n#include <project_vertex>');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vTl; varying vec3 vTs;\nfloat pdTh(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat pdTn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(pdTh(i), pdTh(i + vec2(1., 0.)), f.x), mix(pdTh(i + vec2(0., 1.)), pdTh(i + vec2(1., 1.)), f.x), f.y); }')
+      .replace('#include <opaque_fragment>', `{ vec2 p = vTl * vTs.z + floor(vTs.xy * .37) * 3.1;
+        float tooth = pdTh(floor(p * 1.25)) - .5, mott = pdTn(p / 4.2) + .5 * pdTn(p / 1.6) - .75;
+        float rim = 1. - smoothstep(.0, 1.1 / max(vTs.z, 4.), .5 - max(abs(vTl.x), abs(vTl.y)));
+        outgoingLight *= (1. + tooth * .022 + mott * .055) * (1. + rim * .09); }\n#include <opaque_fragment>`);
+  };
+  mt.customProgramCacheKey = () => 'pd-tile-paper'; return mt;
+}
+const __pdE = new THREE.Euler(0, 0, 0, 'YXZ');
 function tiles3(c, list, o = {}) {
   if (!pdMine(c) || !list.length) return;
   const S = PD.cur, al = clamp(o.a ?? 1) * c.globalAlpha; if (al <= 0) return;
-  const im = pdPool('tiles', () => { const geo = new ADD.RoundedBoxGeometry(1, 1, 1, 4, .16); geo.translate(0, .5, 0); const mt = pdLit(new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .38, metalness: 0, clearcoat: .7, clearcoatRoughness: .18, envMap: PD.env, envMapIntensity: .22 })), m = new THREE.InstancedMesh(geo, mt, 256); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.renderOrder = 5000; m.setColorAt(0, new THREE.Color('#fff')); return m; });
+  const im = pdPool('tiles-paper', () => { const geo = new THREE.BoxGeometry(1, 1, 1); geo.translate(0, .5, 0); const m = new THREE.InstancedMesh(geo, pdTileMat(), 256); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.renderOrder = 5000; m.setColorAt(0, new THREE.Color('#fff')); return m; });
   let n = 0;
-  for (const t of list.slice(0, 256)) { const at = pdAt(c, t.x, t.y), s = t.s * at.s; __pdM4.compose(__pdP.set(at.x, S.top + (t.lift || 0) * at.s, at.z), __pdQ.setFromAxisAngle(__pdV.set(1, 0, 0), t.turn || 0), __pdS.set(s, (t.h ?? o.h ?? 6) * at.s, s)); im.setMatrixAt(n, __pdM4); im.setColorAt(n, __pdC.set(t.col)); n++; }
+  for (const t of list.slice(0, 256)) {
+    const at = pdAt(c, t.x, t.y), s = t.s * at.s, seed = Math.round(t.x * 7 + t.y * 13), yaw = t.yaw ?? (hash(seed, 31) - .5) * .05, tone = .955 + .07 * hash(seed, 47);
+    __pdM4.compose(__pdP.set(at.x, S.top + (t.lift || 0) * at.s, at.z), __pdQ.setFromEuler(__pdE.set(t.turn || 0, yaw, 0)), __pdS.set(s, (t.h ?? o.h ?? 1.8) * at.s, s));
+    im.setMatrixAt(n, __pdM4); im.setColorAt(n, __pdC.set(t.col).multiplyScalar(tone)); n++;
+  }
   im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
   im.material.transparent = al < 1; im.material.opacity = al; im.castShadow = al > .4; S.seq.push(im);
-  S.top += Math.max(...list.slice(0, 256).map(t => t.h ?? o.h ?? 6)) + .4;
+  S.top += Math.max(...list.slice(0, 256).map(t => t.h ?? o.h ?? 1.8)) + .4;
 }
 
 
@@ -646,7 +695,7 @@ function tiles3(c, list, o = {}) {
 // number and line is drawn by code on top of it. A part asks for it with sheet(…, {kx: {…}}), which the first style ignores:
 //   torn 'lrtb' (which sides), dark, stack n, clip [dx, dy, rot], pin [dx, dy], rules (index card), newsprint
 // ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-const KX = { lit: '#F3ECDC', paper: '#F8F5EC', ink: '#16140F', dark: '#0B0F17', kraft: ['#C4AE92', '#BBA486', '#CDB99E'], wood: '#D9AC74' };
+const KX = { lit: '#F3ECDC', paper: '#F8F5EC', ink: '#16140F', dark: '#0B0F17', kraft: ['#C4AE92', '#BBA486', '#CDB99E'], wood: '#D9AC74', card: '#F2E3C4' };   // card: warm cardstock, for cards that must stand off the cream desk (the creator's polish notes, 2026-12-02)
 const kxOn = () => PD.style === 'collage';
 /** The world's paper in this style: a whiter desk. */
 function pdWorld(style) {
@@ -669,6 +718,43 @@ function kxTex(id, mean, k = 1) {
   const s = _cv(1, 1), sg = s.getContext('2d'); sg.imageSmoothingQuality = 'high'; const half = _cv(32, 32); half.getContext('2d').drawImage(cv, 0, 0, 32, 32); sg.drawImage(half, 0, 0, 1, 1); const d = sg.getImageData(0, 0, 1, 1).data;
   const im = g.getImageData(0, 0, 768, 768), a = im.data; for (let i = 0; i < a.length; i += 4) for (let j = 0; j < 3; j++) a[i + j] = Math.max(0, Math.min(255, 246 + (a[i + j] - d[j]) * k)); g.putImageData(im, 0, 0);
   __kxTex.set(key, cv); return cv;
+}
+// ── chalk: in this style the black sheet is a slate written on in chalk (the creator's reference 3, 2026-12-02: grainy
+// strokes, a little dust at their edges, lines and type that give no light of their own). chalkFill(c, col) is a fill or
+// stroke style of chalk in that colour, one grain to a pixel of the ink; chalkLine(c, pts, o) a stroke drawn on as far as k.
+const __chalkCv = new Map();
+function chalkFill(c, col = '#F1EDE4', dense = .8) {
+  const [R, G, B] = _hx(col).map(v => Math.min(255, Math.round(v / 6) * 6)), key = R + ',' + G + ',' + B + '|' + dense; let cv = __chalkCv.get(key);   // (a colour that changes from frame to frame keeps to a few tiles)
+  if (!cv) {
+    const n = 160; cv = _cv(n, n); const g = cv.getContext('2d'), im = g.createImageData(n, n);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      // the slate's tooth: pits the chalk skips over, clumps where it lies thick (wrapped, so the tiles meet without a seam)
+      const i = y * n + x, cl = hash((Math.floor(x / 3) % 53) + (Math.floor(y / 3) % 53) * 97, 611), px = hash(i, 613);
+      let a = cl < .17 ? .22 + px * .3 : .7 + px * .3; if (px < (1 - dense) * .45) a *= .3;
+      im.data[i * 4] = R; im.data[i * 4 + 1] = G; im.data[i * 4 + 2] = B; im.data[i * 4 + 3] = Math.round(255 * a);
+    }
+    g.putImageData(im, 0, 0); __chalkCv.set(key, cv);
+  }
+  const p = c.createPattern(cv, 'repeat'), z = _zoom(c); if (p && p.setTransform) p.setTransform(new DOMMatrix([1 / z, 0, 0, 1 / z, 0, 0])); return p || col;
+}
+function chalkLine(c, pts, o = {}) {
+  const { col = '#F1EDE4', lw = 5, a = 1, k = 1, dash = null, seed = 1, dust = 1, wob = 1 } = o; if (a <= 0 || k <= 0 || pts.length < 2) return;
+  const f = (pts.length - 1) * clamp(k), n = Math.floor(f), r = f - n, P = pts.slice(0, n + 1);
+  if (r > 0 && n + 1 < pts.length) P.push([pts[n][0] + (pts[n + 1][0] - pts[n][0]) * r, pts[n][1] + (pts[n + 1][1] - pts[n][1]) * r]);
+  const path = (dx, dy, j) => { c.beginPath(); P.forEach((q, i) => { const u = j ? (hash(i * 7 + seed, 41) - .5) * j : 0, v = j ? (hash(i * 7 + seed, 43) - .5) * j : 0; if (i) c.lineTo(q[0] + dx + u, q[1] + dy + v); else c.moveTo(q[0] + dx + u, q[1] + dy + v); }); };
+  c.save(); c.globalAlpha *= clamp(a); c.lineCap = 'round'; c.lineJoin = 'round'; if (dash) c.setLineDash(dash);
+  if (dust > 0) { c.save(); c.globalAlpha *= .1 * dust; c.strokeStyle = col; c.lineWidth = lw * 2.6; c.filter = 'blur(' + (lw * .7 * _zoom(c)).toFixed(1) + 'px)'; path(0, 0, 0); c.stroke(); c.restore(); }
+  c.strokeStyle = chalkFill(c, col); c.lineWidth = lw; path(0, 0, lw * .16 * wob); c.stroke();
+  c.globalAlpha *= .55; c.lineWidth = lw * .5; path(lw * .14, -lw * .1, lw * .3 * wob); c.stroke();
+  c.restore();
+}
+/** chalkArrow(c, x, y, ang, s, o): an arrowhead of two chalk strokes at x, y pointing along ang. */
+function chalkArrow(c, x, y, ang, s, o = {}) { const L = (t) => [x - Math.cos(ang + t) * s, y - Math.sin(ang + t) * s]; chalkLine(c, [L(.55), [x, y], L(-.55)], { ...o, wob: .4 }); }
+// (the black sheet's lines are chalk in the second style; the first keeps its lit lines)
+function glowLine(c, pts, o = {}) {
+  if (!kxOn()) return glowLine2d(c, pts, o);
+  const { col = DESK.crimsonLit, lw = 4, a = 1, k = 1 } = o;
+  chalkLine(c, pts, { col: mixc(col, '#EDE6DA', .1), lw: Math.max(3, lw * .95), a, k, seed: pts.length });
 }
 function kxStuff(g, id, x, y, w, h, a = 1, k = 1, sc = 1) {
   const t = kxTex(id, 0, k); if (!t) return; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.globalCompositeOperation = 'multiply'; g.globalAlpha *= a; const s = 620 * sc; let iy = 0; for (let yy = y; yy < y + h; yy += s, iy++) { let ix = 0; for (let xx = x; xx < x + w; xx += s, ix++) { g.save(); g.translate(xx + (ix % 2 ? s : 0), yy + (iy % 2 ? s : 0)); g.scale(ix % 2 ? -1 : 1, iy % 2 ? -1 : 1); g.drawImage(t, 0, 0, s + .5, s + .5); g.restore(); } } g.restore();   // (tiles mirrored in turn, so no seam shows where they meet: comments 63, 64)
@@ -704,6 +790,7 @@ function kxTorn(sides, pw, ph) {
 function kxCut(c, x, y, w, h, o, paint) {
   const { rot = 0, lift = 10, a = 1, up = 0, sk = .5 } = o, S = PD.cur, at = pdAt(c, x, y), turn = at.rot + rot, al = clamp(a) * at.a, W_ = w * at.s, H_ = h * at.s; if (al <= 0) return;
   c.save(); c.translate(x, y); c.rotate(rot); c.globalCompositeOperation = 'destination-out'; c.globalAlpha = clamp(a); c.fillRect(-w * .48, -h * .48, w * .96, h * .96); c.restore();
+  pdInkShade(c, x, y, w * .97, h * .97, rot, { dx: -lift * .8 * at.s, dz: lift * .95 * at.s, blur: lift * .5 * at.s, a: al * sk / (1 + lift / 90) * 1.15, r: 2 });   // (its shadow on the ink under it: comment 81)
   const q = Math.min(S.ppu * at.s, 3000 / Math.max(w, h)), cw = Math.max(2, Math.round(w * q)), chh = Math.max(2, Math.round(h * q));
   const ob = pdPool('cut', () => { const cv = _cv(8, 8), m = pdFlat(cv); m.userData.cv = cv; return m; }), cv = ob.userData.cv; if (cv.width !== cw || cv.height !== chh) { cv.width = cw; cv.height = chh; ob.material.map.dispose(); ob.material.map = pdCanvasTex(cv); }
   const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.clearRect(0, 0, cw, chh); g.setTransform(cw / w, 0, 0, chh / h, cw / 2, chh / 2); paint(g, q, cv); ob.material.map.needsUpdate = true; ob.material.opacity = al;
@@ -759,17 +846,17 @@ function kxPin(c, x, y, a = 1) {
 }
 /** The rule of wood, drawn flat (its box is brassRuler's): ticks along its top edge, big figures, its name. */
 function woodRule2d(k, w, h, o = {}) {
-  const { x0 = w / 2, unit = 94, title = 'Daily return', lo = -5, hi = 6 } = o, it = _asset('cl-wood');
+  const { x0 = w / 2, unit = 94, title = 'Daily return', lo = -5, hi = 6, labA = 1 } = o, it = _asset('cl-wood');   // (labA: its printed figures and name fade as one)
   k.fillStyle = KX.wood; k.fillRect(0, 0, w, h); if (it && it.img) { const ih = Math.min(it.h, it.w * h / w); k.drawImage(it.img, 0, (it.h - ih) / 2, it.w, ih, 0, 0, w, h); }
   const gr = k.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,236,200,.3)'); gr.addColorStop(.08, 'rgba(255,236,200,0)'); gr.addColorStop(1, 'rgba(90,50,14,.16)'); k.fillStyle = gr; k.fillRect(0, 0, w, h); k.save(); k.globalCompositeOperation = 'multiply'; k.fillStyle = 'rgb(234,222,236)'; k.fillRect(0, 0, w, h); k.restore();
   k.strokeStyle = 'rgba(40,24,8,.85)'; k.fillStyle = 'rgba(34,20,6,.92)'; k.textAlign = 'center'; k.textBaseline = 'middle';
-  for (let v = Math.ceil((-x0) / unit * 10); v <= (w - x0) / unit * 10; v++) { const xx = x0 + v * unit / 10; if (xx < 10 || xx > w - 10) continue; k.lineWidth = v % 10 === 0 ? 2.6 : 1.5; k.beginPath(); k.moveTo(xx, 0); k.lineTo(xx, h * (v % 10 === 0 ? .2 : v % 5 === 0 ? .15 : .1)); k.stroke(); if (v % 20 === 0 && v / 10 >= lo && v / 10 <= hi) { const q = v / 10; k.font = SANS(Math.min(44, h * .2), 600); k.fillText((q > 0 ? '+' : q < 0 ? '−' : '') + Math.abs(q) + '%', xx, h * (o.foot ? .285 : .4)); } }
-  if (title) { k.font = SANS(Math.min(38, h * (o.foot ? .135 : .16)), 500); try { k.letterSpacing = '1px'; } catch (e) {} k.fillText(String(title).toUpperCase(), o.titleX ?? x0, h * (o.foot ? .445 : .7)); }
+  for (let v = Math.ceil((-x0) / unit * 10); v <= (w - x0) / unit * 10; v++) { const xx = x0 + v * unit / 10; if (xx < 10 || xx > w - 10) continue; k.lineWidth = v % 10 === 0 ? 2.6 : 1.5; k.beginPath(); k.moveTo(xx, 0); k.lineTo(xx, h * (v % 10 === 0 ? .2 : v % 5 === 0 ? .15 : .1)); k.stroke(); if (v % 20 === 0 && v / 10 >= lo && v / 10 <= hi) { const q = v / 10; k.font = SANS(Math.min(44, h * .2), 600); k.globalAlpha = labA; k.fillText((q > 0 ? '+' : q < 0 ? '−' : '') + Math.abs(q) + '%', xx, h * (o.foot ? .285 : .4)); k.globalAlpha = 1; } }
+  if (title) { k.globalAlpha = labA; k.font = SANS(Math.min(38, h * (o.foot ? .135 : .16)), 500); try { k.letterSpacing = '1px'; } catch (e) {} k.fillText(String(title).toUpperCase(), o.titleX ?? x0, h * (o.foot ? .445 : .7)); }
 }
 /** The rule of wood lying along the histogram's foot (the axis of this style): its top edge is the base line. */
 function kxFoot(c, o = {}) {
-  const { a = 1, title = 1, labels = 1 } = o; if (a <= 0) return; const x = h4X(-6.4), w = h4X(6.4) - x;
-  c.save(); c.globalAlpha *= a; brassRuler(c, x, H4.base + 2, w, 260, { x0: h4X(0), unit: H4.unit, lo: labels > .5 ? -4 : 99, hi: 4, title: title > 0 && labels > .5 ? 'Daily return' : '', titleX: h4X(0) - x, foot: 1, a: 1 }); c.restore();
+  const { a = 1, title = 1, labels = 1 } = o; if (a <= 0) return; const x = h4X(-6.4), w = h4X(6.4) - x, la = Math.round(clamp(labels) * 12) / 12;   // (its figures fade in twelve steps, each a new print of its face, rather than going in one frame)
+  c.save(); c.globalAlpha *= a; brassRuler(c, x, H4.base + 2, w, 260, { x0: h4X(0), unit: H4.unit, lo: la > 0 ? -4 : 99, hi: 4, labA: la, title: title > 0 && la > 0 ? 'Daily return' : '', titleX: h4X(0) - x, foot: 1, a: 1 }); c.restore();
 }
 /** A heading in this style's heavy serif; sub under it. */
 function kxHead(c, text, y = 84, a = 1, sub, o = {}) {

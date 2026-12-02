@@ -37,12 +37,13 @@ export function build(style = '') {
   go('fund', 'tell', read - .1, read + .6, 0, 1, 'linear'); go('fund', 'tell', see - .2, see + .3, 1, 0); go('fund', 'hide', see - .1, T('spot') + .1, 0, 1, 'linear'); go('fund', 'hide', start - .1, start + .5, 1, 0, 'linear');
   X.beat(s4.t - .2, ['fund'], 'the fund\'s fact sheet: the same math sits in one number, volatility');
   // the dark page is never still: a slow push towards the fall, back out as the sheet peels
-  k('camera', 'view', 0, [800, 450, 1]); k('camera', 'view', s4.t - .2, [790, 462, 1.06], 'linear'); k('camera', 'view', s4.t + 1.4, [800, 450, 1], 'eio'); k('camera', 'view', inside - .3, [800, 450, 1]);
+  k('camera', 'view', 0, [800, 450, 1]); k('camera', 'view', s4.t - .2, [760, 440, 1.03], 'linear'); k('camera', 'view', s4.t + 1.4, [800, 450, 1], 'eio'); k('camera', 'view', inside - .3, [800, 450, 1]);
   k('camera', 'view', inside + .8, [1000, 400, 1.42], 'eio'); k('camera', 'view', read - .2, [1004, 398, 1.44], 'linear'); k('camera', 'view', read + .7, [1000, 450, 1.12], 'eio'); k('camera', 'view', see - .2, [1000, 450, 1.12]); k('camera', 'view', see + .7, [1010, 470, .96], 'eio'); k('camera', 'view', start, [1008, 470, .97], 'linear');
   // 1d · the title
   const dec = T('one', 0, 'p0105'), coin = T('coin', 0, 'p0105');
   k('camera', 'view', dec + .6, [800, 450, 1], 'eio');
   k('title', 'in', 0, 0); go('title', 'in', dec - .3, dec + .4, 0, 1); go('fund', 'at.y', dec - .5, dec + .6, 450, 1750, 'ein'); go('fund', 'in', dec + .5, dec + .7, 1, 0);
+  go('crash', 'at.x', dec - .5, dec + .6, -900, -1250, 'ein');   // (the black sheet's edge, left at the frame's side beside the fact sheet, goes too: the title has the desk to itself)
   go('title', 'ribbon', dec, dec + 1.4, 0, 1, 'eout'); go('title', 'title', dec + .4, coin - .5, 0, 1, 'eout'); go('title', 'sub', coin - .7, coin - .2, 0, 1); go('title', 'sphere', dec + .1, dec + 2.0, 0, 1, 'linear');
   go('title', 'coin', coin - .4, coin - .1, 0, 1); go('title', 'toss', coin - .35, coin + 1.1, 0, 1, 'linear');
   X.beat(dec, ['title'], 'the question: is the stock market random?');

@@ -1,4 +1,4 @@
-"""The fair coin: nickel-silver, raised rim, beaded ring, a serif H on heads and T on tails (no real currency), radius 60. One object, sff-coin, lying heads up; turn it about x to flip it.
+"""The fair coin: pewter-toned nickel, a broad raised rim, a ring of beads, a heavy slab-serif H on heads and T on tails, a reeded edge, a baked patina map (no real currency), radius 60. One object, sff-coin, lying heads up; turn it about x to flip it.
 Statistics for Finance, the series' 3D kit: shapes, tones and finishes live in ../sff-kit/kit.py (docs/statistics-for-finance/toolkit.md)."""
 import os
 import sys

@@ -37,5 +37,5 @@
   "handles": {"kind":"number","default":0,"about":"the bell's two handles: 1 the top, 2 the shoulders, 3 gone"}
  },
  "code": {"file":"parts/bell/bell.js"},
- "made": {"by":"hand","at":1796150342499}
+ "made": {"by":"hand","at":1796226484134}
 }

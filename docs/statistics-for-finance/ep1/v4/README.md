@@ -197,3 +197,70 @@ The creator: "achieve higher contrast on dark parts of video so it has same deep
 - **Torn black edge:** darker (#1E2228–#2A2F37 core instead of #3A4049) and crisp (`kxTorn` `core` is a hard-edged flat tone, not the picture's soft fluff); the strip's rim the same.
 - **74:** the wooden rule's sides take no room reflection (darker wood, in shade). **75:** the day tiles are moulded plastic like dice (`tiles3`: rounded, thicker, clear coat). **76:** the three bars of the Rule of 16 are cut card (`kxCut`) with the sheets' own shadow; the first bar's dashed height runs under the bars. **78:** the crash sheet runs off the foot (torn left and right only). **79:** in the second style the dark band slides off down as a sheet (`desk.js` `dark` moves it, never fades it); the histogram comes in after it.
 - **77 and a hierarchy pass over every scene** (the creator: "text hierarchy is a pretty common issue, do a full check"): one big figure per card, labels small and pale. Rule of 16 cards (name pale caps, the year's volatility big, ÷ 16 in blue, the day's swing the largest); the day slips in scene 2 (the return big and coloured, day and date small); the lens notes in scene 3 (the sum small and pale, = +2.5% / = +1.0% big in cobalt); the coin's day total in scene 4 (96 px); "does it remember? NO" (NO large in crimson); the drops chart (years and the 7σ line readable).
+
+## Polish for the series; comments 80 and 81 (2026-12-02)
+
+The creator: "lean more into paper like world, maybe we could have coin more like the one on ref, but not that old … just want it to be polished as much as possible so whole series would aim at ep 1 for consistency". They sent three references and a polish list of 14 items. The references were a pewter coin, graph paper with torn labels and a red cross-hatched FAT TAILS, and a chalkboard MONDAY, 19 OCT 1987. The list names frames #n, which lie at (n − 0.5) × 4.747 s. Later episodes copy this episode from here on.
+
+- **Coin:**
+  - A new pewter model: broad rim, beaded ring, heavy slab-serif letters, only light wear. Its sources are `make_coin` in `blender/models/sff-kit/kit.py` and `blender/models/sff-coin/build.py`; it exports to `scenes/models/sff-coin-3727c92d.glb` (`PD_COIN`).
+  - `pdCoinMake` keeps the model's own map.
+  - Every coin in both episodes uses it.
+- **80:** `tiles3` lays small matte squares of card, all in one instanced mesh.
+  - `pdTileMat` gives them tooth, mottle and a lighter cut edge.
+  - Each square is turned and toned a little, the colours are quieter, and the gaps are 4.5 px.
+- **81:** a sheet or cut laid on ink now throws its shadow onto that ink, not only onto the desk. This is `pdInkShade` in `sheet()` and `kxCut()`.
+- **Cardstock and ink:**
+  - `KX.card` (#F2E3C4) is the warm cardstock for cards that must stand off the cream desk: the day slips, the Rule of 16's columns and the slips.
+  - `HTD` is the deep ink for figures printed on paper: blue #163E8C, red #9A2230.
+- **Chalk** (reference 3):
+  - In the collage, a dark page is a slate. The helpers are `chalkLine`, `chalkArrow` and `chalkFill`.
+  - `glowLine` draws chalk there. The kit's lit line stays for the desk take as `glowLine2d`.
+  - In chalk now:
+    - the opening's crash: the date, the levels labelled at their left, the red fall and its arrow, −22.6% and 4:00 PM;
+    - the edges' intraday chart, sigma ruler and waits.
+  - The dark band has faint wipes and chalk dust in place of a printed grid (`desk.js`).
+  - Episode 2's dark pages, the Nasdaq and the century, take the chalk through the shared look.
+  - The split keeps its lit line, since it is the creator's own frame (comment 43).
+- **Fat tails** (reference 2):
+  - The tails are red pen cross-hatching, like a net.
+  - The middle's hatching is crisper.
+  - FAT TAILS sits on torn card slips with a red marker underline.
+- **The list:**
+  - #16–17: the slips' returns are 15–20% larger, in deep ink.
+  - #19–23: the lens rim is crisper and the notes darker.
+  - #30–32: the AVG bar is a matte painted card with a dashed line.
+  - #33–36: the glass bevel is sharper and heads/tails larger.
+  - #37–41: PUSHES and LAST FLIP / THIS FLIP are darker.
+  - #52–54: 2σ and 3σ are 20% larger and moved inward, so the push-in never cuts them.
+  - #71–74: the Rule of 16's columns are warm card, with a baseline under each column's bars and cut-card bars.
+  - #85–87: the 7,000 YEARS strip is darker.
+  - #91–96: the waits' chalk labels are brighter.
+  - #107–113: the sigma header, the year ticks and the vertical 19 OCT 1987 label are larger and deeper; the label sits lower, clear of the two lines. 7σ · 1.5 BILLION YEARS lies on a torn slip under the falls, with an arrow to its line, so no fall crosses its words.
+  - #116–118: the ORDINARY DAYS bell is cut kraft with its shadow.
+  - #125–126: episode 2's bars are cut card.
+  - #127–128: Subscribe is a printed die-cut sticker with a lifted corner.
+- **Gotcha:** ink drawn after `sheet()` prints over every sheet, because ink layers render after all sheets, and ink drawn before it is wiped under it. A label meant to cover lines therefore goes in a slip's own callback, drawn after the lines.
+
+## Review round (2026-12-02)
+
+Visual reviewers went over every scene after the polish. Their must-fix findings are applied, each checked in frames at full size.
+
+- **A fading coin:** its meshes draw in the sheets' order (`S.seq`) and write depth only while mostly opaque (`coin3`, `desk3d.js`). A fading coin had left a cream disc on the page.
+- **A part's ink stops at its stage:** a part's ink canvas covers its stage, by default the page (x 0–1600). A part the camera sees wider needs `STAGE = { rect: [...] }`; `bell` and `fat` have one, so their curves run off the frame's sides.
+- **Ruler figures fade:** `woodRule2d` takes `labA` and `kxFoot` passes its `labels` channel to it. The edges' σ names no longer sit on the % figures.
+- **Single figures on slips:** the Rule of 16's ±2% and the pushes' "0" lie on torn card slips, not drawn halos or round chips.
+- **Chalk sign-off:** on the dark end card the bell, the clapper and the sound arcs are chalk (`signoff.js`, `signoff2.js`).
+- **Hatching:** the ±1σ band is cobalt hatching, not a wash. The headline's loop rings 1.2% alone.
+- **Framing:**
+  - the fat tails' camera stands back to 0.9, and the counter fades out at its full count;
+  - the crash's marks and labels, the decade's note and IT WAS A COIN sit inside the frame;
+  - while the LAST FLIP card rises the camera leans down with it;
+  - the zooms on μ and on AVG leave the ruler's figures wholly out of frame rather than cut in half;
+  - the paper clips sit lower and smaller (fact sheet, ORDINARY DAYS card, the Dow card, the Rule of 16's fan chart), so none is cut by the frame's top;
+  - the opening's slow push on the black page is gentler (3%) and centred, so MONDAY and the bell-curve card keep their margins;
+  - the 1σ label fades while the camera pushes in at the bell's end, so no half label is left at the edge;
+  - the blind spot's camera is recentred and the CALM/STORM slip and "what it really did" moved in from the edges;
+  - the Rule of 16's noise strip is tucked under its card, in from the corner.
+- **Left as they are:** the title's satin ribbon (it could be paper) and the hard shadow of the high coin toss (right for a coin that high).
+- **Gotcha:** never put a `//` comment in the middle of a line with code after it. Everything after it is comment; it swallowed code twice here (`edges.js`, `pushes.js`).

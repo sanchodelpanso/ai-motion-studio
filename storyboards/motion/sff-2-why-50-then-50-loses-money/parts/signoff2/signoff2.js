@@ -6,7 +6,7 @@ const _soY = (v) => _SO.yLo - (v - _SO.pLo) / (_SO.pHi - _SO.pLo) * (_SO.yLo - _
 function _soPts(a, b) { const out = []; for (let m = a; m <= b; m++) out.push([_SO.x0 + m / 60 * (_SO.x1 - _SO.x0), _soY(E2_NQ[m])]); return out; }
 function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
-  const e = (v) => 1 - Math.pow(1 - clamp(v), 3), dk = true, ink = dk ? '#F1EADB' : '#1C1A18', blue = dk ? '#7FA0E8' : DESK.cobalt;
+  const e = (v) => 1 - Math.pow(1 - clamp(v), 3), dk = true, ink = dk ? '#F1EADB' : '#1C1A18', blue = dk ? '#86A6EC' : DESK.cobalt;
   const th = clamp(ch.thanks || 0), bt = clamp(ch.button || 0), pr = clamp(ch.press || 0), bl = clamp(ch.bell || 0), rg = clamp(ch.ring || 0), ln = clamp(ch.line || 0), fl = clamp(ch.fall || 0);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
   // the Nasdaq's five years: up, the three bad ones in crimson, and up to $91
@@ -36,12 +36,14 @@ function draw(c, p, ch, x) {
   if (bl > 0) {
     const w = Math.sin(rg * Math.PI * 2 * 9) * .24 * Math.pow(1 - rg, 1.4) * (rg > 0 ? 1 : 0), pts = []; for (let i = 0; i <= 64; i++) { const z = -2.7 + 5.4 * i / 64; pts.push([z * 27, 56 - 128 * Math.exp(-z * z / 2)]); }
     c.save(); c.translate(_SO.cx, _SO.cy - 62); c.rotate(w); c.translate(0, 62);
-    marker(c, pts, { col: blue, lw: 8, k: clamp(bl * 1.6), seed: 4 });
-    const f = clamp(bl * 2.6 - 1.6); if (f > 0) marker(c, [[-76, 57], [-76 + 152 * f, 57]], { col: blue, lw: 8, seed: 9 });
+    // (on the slate the bell is chalk, as in episode 1's sign-off)
+    const pen = (q, o) => dk ? chalkLine(c, q, { col: blue, lw: 7.5, dust: .7, ...o }) : marker(c, q, { col: blue, lw: 8, ...o });
+    pen(pts, { k: clamp(bl * 1.6), seed: 4 });
+    const f = clamp(bl * 2.6 - 1.6); if (f > 0) pen([[-76, 57], [-76 + 152 * f, 57]], { seed: 9 });
     c.restore();
-    if (f > 0) { c.save(); c.translate(_SO.cx, _SO.cy - 62); c.rotate(w * 1.5); c.translate(0, 62); c.globalAlpha *= f; c.fillStyle = blue; c.beginPath(); c.arc(0, 78, 13, 0, Math.PI * 2); c.fill(); c.restore(); }
+    if (f > 0) { c.save(); c.translate(_SO.cx, _SO.cy - 62); c.rotate(w * 1.5); c.translate(0, 62); c.globalAlpha *= f; c.fillStyle = dk ? chalkFill(c, blue, .92) : blue; c.beginPath(); c.arc(0, 78, 13, 0, Math.PI * 2); c.fill(); c.restore(); }
     // its sound
-    if (rg > 0) for (const sd of [-1, 1]) for (let j = 0; j < 2; j++) { const q = clamp(rg * 6 - j * .7); if (q <= 0) continue; const R = 82 + j * 20, m = sd < 0 ? Math.PI : 0, al = Math.max(0, .5 + .5 * Math.cos(rg * Math.PI * 2 * 9)) * .5 + .5; c.save(); c.globalAlpha *= clamp(q * 2) * al; c.strokeStyle = blue; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.arc(_SO.cx, _SO.cy - 14, R, m - .34 * q, m + .34 * q); c.stroke(); c.restore(); }
+    if (rg > 0) for (const sd of [-1, 1]) for (let j = 0; j < 2; j++) { const q = clamp(rg * 6 - j * .7); if (q <= 0) continue; const R = 82 + j * 20, m = sd < 0 ? Math.PI : 0, al = Math.max(0, .5 + .5 * Math.cos(rg * Math.PI * 2 * 9)) * .5 + .5; if (dk) { const arc = []; for (let i = 0; i <= 12; i++) { const t = m - .34 * q + .68 * q * i / 12; arc.push([_SO.cx + R * Math.cos(t), _SO.cy - 14 + R * Math.sin(t)]); } chalkLine(c, arc, { col: blue, lw: 6, a: clamp(q * 2) * al, dust: .5, wob: .4, seed: 13 + j * 2 + (sd > 0 ? 1 : 0) }); continue; } c.save(); c.globalAlpha *= clamp(q * 2) * al; c.strokeStyle = blue; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.arc(_SO.cx, _SO.cy - 14, R, m - .34 * q, m + .34 * q); c.stroke(); c.restore(); }
   }
   c.restore();
 }

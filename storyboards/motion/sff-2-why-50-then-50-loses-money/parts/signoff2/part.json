@@ -1,7 +1,10 @@
 {
  "$name": "signoff2",
  "about": "The end of the video, in frame pixels: thanks in the hand, the paper button pressed, the ringing bell; at the lower right the Nasdaq's five years, $100 to $91.",
- "size": [1600,900],
+ "size": [
+  1600,
+  900
+ ],
  "params": {
   "style": {
    "kind": "text",
@@ -10,15 +13,52 @@
   }
  },
  "channels": {
-  "in": {"kind":"progress","default":1,"about":"the whole part"},
-  "line": {"kind":"progress","default":0,"about":"the Dow's line at the lower right"},
-  "fall": {"kind":"progress","default":0,"about":"Monday's fall off its end"},
-  "thanks": {"kind":"progress","default":0,"about":"Thanks for watching!"},
-  "button": {"kind":"progress","default":0,"about":"the button comes in"},
-  "press": {"kind":"progress","default":0,"about":"it is pressed: Subscribed"},
-  "bell": {"kind":"progress","default":0,"about":"the bell curve, then the bell"},
-  "ring": {"kind":"progress","default":0,"about":"the bell rings"}
+  "in": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the whole part"
+  },
+  "line": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the Dow's line at the lower right"
+  },
+  "fall": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Monday's fall off its end"
+  },
+  "thanks": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Thanks for watching!"
+  },
+  "button": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the button comes in"
+  },
+  "press": {
+   "kind": "progress",
+   "default": 0,
+   "about": "it is pressed: Subscribed"
+  },
+  "bell": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the bell curve, then the bell"
+  },
+  "ring": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the bell rings"
+  }
  },
- "code": {"file":"parts/signoff2/signoff2.js"},
- "made": {"by":"hand","at":1796174814962}
+ "code": {
+  "file": "parts/signoff2/signoff2.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1796226323529
+ }
 }

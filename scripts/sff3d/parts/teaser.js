@@ -32,12 +32,14 @@ function draw(c, p, ch, x) {
   if (gp > 0) { c.save(); c.globalAlpha *= gp; c.beginPath(); c.rect(690, Y0, 440 * e(gp), end - Y0); c.clip(); c.strokeStyle = DESK.crimson; c.lineWidth = 2; c.beginPath(); for (let h = -140; h < 560; h += 14) { c.moveTo(690 + h, end); c.lineTo(690 + h + (end - Y0), Y0); } c.stroke(); c.restore();
     c.save(); c.globalAlpha *= gp; c.strokeStyle = DESK.crimson; c.lineWidth = 2; c.strokeRect(690, Y0, 440 * e(gp), end - Y0); c.restore();
     brace(c, 690, 1130, end + 16, { col: DESK.crimson, lw: 4, h: 16, a: gp, k: gp }); c.save(); c.globalAlpha *= clamp(gp * 2 - 1); c.font = SERIF(84, 600); c.fillStyle = DESK.crimson; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('−25%', 910, end + 112); c.restore(); }
-  // the blocks of card, standing off the page: up 50 from the line, then down half of what that made
-  if (up > 0) { const h = 50 * U * e(up); block3(c, 'up', 520, Y0 - h / 2, 170, Math.max(1, h), 44 * th, '#2450A6'); c.save(); c.globalAlpha *= clamp(up * 2 - 1); c.font = SERIF(92, 600); c.fillStyle = DESK.cobalt; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('+50%', 520, top - 70); c.restore(); }
+  // the blocks of card, standing off the page: up 50 from the line, then down half of what that made (in the collage, cut
+  // card printed in matte ink, lying a little off the page, like the Rule of 16's bars: polish note #125–126)
+  const card = (id, x, y, w, h, T, col, o = {}) => { if (!kxOn()) { block3(c, id, x, y, w, Math.max(1, h), T, col, o); return; } if (h < 1) return; kxCut(c, x, y, w, h, { lift: 4 + 8 * th, sk: .6, a: o.a ?? 1 }, (g) => { g.fillStyle = col; g.fillRect(-w / 2, -h / 2, w, h); kxStuff(g, 'cl-white', -w / 2, -h / 2, w, h, .95, 1.3, .55); }); };
+  if (up > 0) { const h = 50 * U * e(up); card('up', 520, Y0 - h / 2, 170, Math.max(1, h), 44 * th, '#2551A3'); c.save(); c.globalAlpha *= clamp(up * 2 - 1); c.font = SERIF(92, 600); c.fillStyle = DESK.cobalt; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('+50%', 520, top - 70); c.restore(); }
   if (dn > 0) { c.save(); c.globalAlpha *= clamp(dn * 3); c.strokeStyle = '#6A5D47'; c.lineWidth = 2; c.setLineDash([9, 7]); c.beginPath(); c.moveTo(606, top); c.lineTo(1250, top); c.stroke(); c.restore();
-    const h = 75 * U * e(dn); block3(c, 'down', 1250, top + h / 2, 170, Math.max(1, h), 44 * th, '#AC243C'); c.save(); c.globalAlpha *= clamp(dn * 2 - 1); c.font = SERIF(92, 600); c.fillStyle = DESK.crimson; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('−50%', 1250, end + 100); c.restore(); }
+    const h = 75 * U * e(dn); card('down', 1250, top + h / 2, 170, Math.max(1, h), 44 * th, '#AC243C'); c.save(); c.globalAlpha *= clamp(dn * 2 - 1); c.font = SERIF(92, 600); c.fillStyle = DESK.crimson; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('−50%', 1250, end + 100); c.restore(); }
   // and again every year: the gap, smaller steps down
-  { const tx = clamp(ch.tax || 0); if (tx > 0) for (let i = 0; i < 4; i++) { const k = clamp(tx * 4 - i); if (k <= 0) continue; const x0 = 200 + i * 62, y0 = Y0 + 8 + i * 46; block3(c, 'tax' + i, x0, y0 + 23, 54, 40 * e(k) + 1, 18 * th, '#AC243C', { a: k }); } }
+  { const tx = clamp(ch.tax || 0); if (tx > 0) for (let i = 0; i < 4; i++) { const k = clamp(tx * 4 - i); if (k <= 0) continue; const x0 = 200 + i * 62, y0 = Y0 + 8 + i * 46; card('tax' + i, x0, y0 + 23, 54, 40 * e(k) + 1, 18 * th, '#AC243C', { a: k }); } }
   if (ep > 0) { c.save(); c.globalAlpha *= ep; c.font = SERIF(72, 700); c.fillStyle = '#2A2620'; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '4px'; } catch (er) {} c.fillText('EPISODE 2', kxOn() ? 800 : 894, kxOn() ? 116 : 420); c.restore(); }
   c.restore();
 }

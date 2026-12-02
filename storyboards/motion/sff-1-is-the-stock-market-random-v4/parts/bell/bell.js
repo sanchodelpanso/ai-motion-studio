@@ -2,13 +2,13 @@
 // sigma is made (gaps, their squares, the root), then the bell as a cobalt wash with the odds on tags.
 function _blPath(c, lo, hi) { const pts = h4BellPts(MU, SIG, N_DAYS, lo, hi); c.moveTo(pts[0][0], H4.base); pts.forEach(q => c.lineTo(q[0], q[1])); c.lineTo(pts[pts.length - 1][0], H4.base); c.closePath(); }
 // its ink lies over the Dow's bars (the part `decade` stands them)
-const STAGE = { y: 13 };
+const STAGE = { y: 13, rect: [-960, -450, 1920, 900] };   // (its ink as long as the wooden rule: the curve ran off the ink's edge at +5.3% when the camera looks right)
 function draw(c, p, ch, x) {
   const a = clamp(ch.in === undefined ? 1 : ch.in); if (a <= 0) return;
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), cv = clamp(ch.curve || 0), mu = clamp(ch.mu || 0), wd = clamp(ch.wide || 0), gp = clamp(ch.gaps || 0), sq = clamp(ch.sq || 0), rt = clamp(ch.root || 0), sg = clamp(ch.sig || 0), ws = clamp(ch.wash || 0), bd = clamp(ch.band || 0), t1 = clamp(ch.t1 || 0), t3 = clamp(ch.t3 || 0), sax = clamp(ch.sax || 0), ax = clamp(ch.axis || 0);
   const peak = H4.base - N_DAYS * Q4.w * npdf(0) / SIG * H4.hd, xm = h4X(MU), ys = H4.base - (H4.base - peak) * Math.exp(-.5);
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
-  if (ax > 0) { h4Axis(c, { a: ax, title: 0, labels: kxOn() ? 1 - sax : 1, woodTitle: 1 }); if (kxOn()) c = pdAbove(c); }
+  if (ax > 0) { h4Axis(c, { a: ax, title: 0, labels: kxOn() ? 1 - clamp(sax * 3) : 1, woodTitle: 1 }); if (kxOn()) c = pdAbove(c); }   // (the figures fade while one sigma is written, gone before two sigma lands where ±2% stood)
   // the wash: the whole bell, then the middle band (within one sigma) a tone deeper
   if (ws > 0) { const sp = .25 + 5.25 * e(ws); hatch(c, (g) => _blPath(g, MU - sp, MU + sp), DESK.cobalt, { a: .6 * clamp(ws * 3), gap: 17, lw: 2.2, box: [h4X(-5.5), peak - 10, h4X(5.5) - h4X(-5.5), H4.base - peak + 10] }); }
   if (bd > 0) { { c.save(); c.globalAlpha *= .16 * bd; c.fillStyle = DESK.cobalt; c.beginPath(); _blPath(c, MU - SIG, MU + SIG); c.fill(); c.restore(); } hatch(c, (g) => _blPath(g, MU - SIG, MU + SIG), '#16337C', { a: .85 * bd, gap: 17, lw: 3.2, ang: Math.PI / 4, box: [h4X(MU - SIG), peak - 10, 2 * SIG * H4.unit, H4.base - peak + 10] }); c.save(); c.globalAlpha *= bd * .8; c.strokeStyle = '#16337C'; c.lineWidth = 2; c.beginPath(); for (const s of [-1, 1]) { c.moveTo(h4X(MU + s * SIG), ys); c.lineTo(h4X(MU + s * SIG), H4.base); } c.stroke(); c.restore(); }
@@ -25,7 +25,8 @@ function draw(c, p, ch, x) {
   // its two handles: the top and the shoulders
   { const hd = ch.handles || 0; if (hd > 0 && hd < 3) { const al = hd > 2 ? 3 - hd : 1; for (const [k, pts] of [[clamp(hd), [[xm, peak]]], [clamp(hd - 1), [[h4X(MU - SIG), ys], [h4X(MU + SIG), ys]]]]) if (k > 0) for (const q of pts) { c.save(); c.globalAlpha *= al * clamp(k * 3); c.fillStyle = DESK.cobalt; c.beginPath(); c.arc(q[0], q[1], 17 + 16 * Math.sin(Math.PI * clamp(k)), 0, Math.PI * 2); c.fill(); c.fillStyle = '#F6EEDB'; c.beginPath(); c.arc(q[0], q[1], 7, 0, Math.PI * 2); c.fill(); c.restore(); } } }
   // the spread: dashed lines at the shoulders, named
-  { const sw = clamp(ch.sw || 0) * (1 - clamp(ch.swOut || 0)); if (sw > 0) { c.save(); c.globalAlpha *= .26 * sw; c.fillStyle = DESK.cobalt; c.beginPath(); _blPath(c, MU - SIG * e(sw), MU + SIG * e(sw)); c.fill(); c.restore(); c.save(); c.globalAlpha *= sw; c.strokeStyle = DESK.cobalt; c.lineWidth = 3; c.setLineDash([9, 8]); c.beginPath(); for (const sd of [-1, 1]) { c.moveTo(h4X(MU + sd * SIG), ys); c.lineTo(h4X(MU + sd * SIG), ys + (H4.base - ys) * e(sw)); } c.stroke(); c.restore(); } const sn = clamp(ch.sname || 0) * (1 - clamp(ch.swOut || 0)); if (sn > 0) hand(c, 'σ', xm + 34, ys - 22, { size: 110, col: DESK.cobalt, k: sn }); }
+  { const sw = clamp(ch.sw || 0) * (1 - clamp(ch.swOut || 0)); if (sw > 0) { hatch(c, (g) => _blPath(g, MU - SIG * e(sw), MU + SIG * e(sw)), DESK.cobalt, { a: .8 * sw, gap: 15, lw: 2.6, ang: Math.PI / 4, box: [h4X(MU - SIG) - 6, peak - 10, 2 * SIG * H4.unit + 12, H4.base - peak + 10] });   // (ruled hatching, not a wash: the creator's rule)
+    c.save(); c.globalAlpha *= sw; c.strokeStyle = DESK.cobalt; c.lineWidth = 3; c.setLineDash([9, 8]); c.beginPath(); for (const sd of [-1, 1]) { c.moveTo(h4X(MU + sd * SIG), ys); c.lineTo(h4X(MU + sd * SIG), ys + (H4.base - ys) * e(sw)); } c.stroke(); c.restore(); } const sn = clamp(ch.sname || 0) * (1 - clamp(ch.swOut || 0)); if (sn > 0) hand(c, 'σ', xm + 34, ys - 22, { size: 110, col: DESK.cobalt, k: sn }); }
   // a typical day: a ball out along the arrow, up and down
   { const ty = ch.typ || 0; if (ty > 0 && ty < 3) { const u = ty < 1 ? e(ty) : ty < 2 ? 1 - 2 * (1 - Math.pow(1 - (ty - 1), 3)) : -1, al = ty > 2 ? 1 - (ty - 2) : 1; ball3(c, h4X(MU + u * SIG), ys + 6, 15, u >= 0 ? 'cobalt' : 'crimson', { a: al }); } }
   // how sigma is made, on a slip beside the bell: four days as dots on a line; each one's gap from the centre; a square
@@ -55,8 +56,8 @@ function draw(c, p, ch, x) {
     if (od > 2) { c.save(); for (let i = 0; i < 370; i++) { if ((od - 2) * 400 < i) break; sq(90 + (i % 37) * 12, 308 + Math.floor(i / 37) * 12, 9.6, i === 231 && od > 2.8 ? DESK.crimson : '#C9BEA6'); } c.restore(); } }
   // the odds
   if (t1 > 0) tag(c, '1σ · 2 in 3 days', xm, H4.base - 250, { size: 38, a: t1, upper: false, pad: 20, w: 500, bg: '#F8F1E0' });
-  if (t2 > 0) { const tx = h4X(MU + 2 * SIG); caps2(c, '2σ · about once a month', tx + 30, H4.base - 330, { size: 32, a: t2, upper: false, w: 500, track: .4, col: '#16337C' }); handArrow(c, tx + 40, H4.base - 306, tx + 10, H4.base - 150, t2, { col: '#16337C', lw: 2.8, bend: -.2, head: 14 }); }
-  if (t3 > 0) for (const s of [-1, 1]) { const tx = xm + s * 560; caps2(c, '3σ · 1 in 370 days', tx, H4.base - 196, { size: 36, a: t3, upper: false, align: 'center', w: 500, track: .4, col: '#3A3329' }); handArrow(c, tx - s * 70, H4.base - 164, h4X(MU + s * 3 * SIG) + s * 10, H4.base - 26, t3, { col: '#6B6050', lw: 2.6, bend: s * .22, head: 14 }); }
+  if (t2 > 0) { const tx = h4X(MU + 2 * SIG); caps2(c, '2σ · about once a month', tx - 90, H4.base - 336, { size: 38, a: t2, upper: false, w: 500, track: .4, col: '#16337C' }); handArrow(c, tx + 8, H4.base - 310, tx + 4, H4.base - 150, t2, { col: '#16337C', lw: 2.8, bend: -.2, head: 14 }); }
+  if (t3 > 0) for (const s of [-1, 1]) { const tx = xm + s * 520; caps2(c, '3σ · 1 in 370 days', tx, H4.base - 200, { size: 43, a: t3, upper: false, align: 'center', w: 500, track: .4, col: '#3A3329' }); handArrow(c, tx - s * 70, H4.base - 164, h4X(MU + s * 3 * SIG) + s * 10, H4.base - 26, t3, { col: '#6B6050', lw: 2.6, bend: s * .22, head: 14 }); }
   c.restore();
 }
 

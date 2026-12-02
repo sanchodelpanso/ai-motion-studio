@@ -3979,9 +3979,33 @@
           "at": 1796174507212,
           "reply": "The black band no longer fades out with a pale rectangle showing through: it slides down off the page as a sheet, and the histogram comes in once it has gone."
         }
+      },
+      {
+        "id": "mx67iugncheg",
+        "n": 80,
+        "start": 316.125,
+        "end": 316.167,
+        "text": "lets lean to small paper squares instead of plastic like cubes\n[Area: x 3–62%, y 25–89% of the frame; frame 7587 at 24 fps; covers rule16 \"rule16\"; take the-rule-of-16@collage]",
+        "at": 1796220860856,
+        "done": {
+          "at": 1796224242369,
+          "reply": "The squares are small matte paper squares now: card with a slight tooth, a lighter cut edge that catches the window light, a soft shadow each, every square a little turned and toned. The colours are quieter and the gaps between them thinner and even."
+        }
+      },
+      {
+        "id": "mx67k3oqdd8k",
+        "n": 81,
+        "start": 215,
+        "end": 215.042,
+        "text": "no shadow from top paper layer\n[Area: x 39–53%, y 60–89% of the frame; frame 5160 at 24 fps; covers decade \"decade\", bell \"bell\"; take the-bell@collage]",
+        "at": 1796220919466,
+        "done": {
+          "at": 1796224242369,
+          "reply": "The FOUR DAYS slip now throws a soft shadow down-left onto the bars and the curve printed under it (before, its shadow fell only on the desk, so it looked pasted on). Every sheet laid over ink does the same now."
+        }
       }
     ],
-    "lastNote": 79
+    "lastNote": 81
   },
   "assetFolders": [
     "3D kit",

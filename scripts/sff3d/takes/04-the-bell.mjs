@@ -45,7 +45,9 @@ export function build(style = '') {
   const far = T('far'), sqw = T('squares'), root = T('root'), s092 = T('092'), typ = T('typical');
   go('bell', 'gaps', far - .4, far + 1.4, 0, 1, 'linear'); go('bell', 'sq', sqw - .1, sqw + 2.6, 0, 1, 'linear'); go('bell', 'root', root - .5, root + .7, 0, 1, 'linear');
   go('bell', 'gone', E('percentages') + .5, E('percentages') + 1.2, 0, 1); go('bell', 'sig', s092 - .3, s092 + .9, 0, 1, 'linear');
-  k('camera', 'view', 0, [800, 448, 1.015]); k('camera', 'view', 1.0, [800, 450, 1], 'eio'); k('camera', 'view', run + 1.6, [800, 474, .99, 74, 3], 'eio'); k('camera', 'view', twenty - .5, [800, 472, 1.0, 76, 2], 'linear'); k('camera', 'view', twenty + .9, [800, 450, .985, 80, 0], 'eio'); k('camera', 'view', drop, [800, 452, .99, 80, 0], 'linear'); k('camera', 'view', same + .2, [800, 450, 1], 'eio'); k('camera', 'view', far - .6, [800, 450, 1]); k('camera', 'view', far + 1.2, [1090, 432, 1.18], 'eio'); k('camera', 'view', E('percentages') + .3, [1090, 432, 1.18]); k('camera', 'view', E('percentages') + 1.5, [800, 450, 1], 'eio');
+  k('camera', 'view', 0, [800, 448, 1.015]); k('camera', 'view', 1.0, [800, 450, 1], 'eio'); k('camera', 'view', run + 1.6, [800, 474, .99, 74, 3], 'eio'); k('camera', 'view', twenty - .5, [800, 472, 1.0, 76, 2], 'linear'); k('camera', 'view', twenty + .9, [800, 450, .985, 80, 0], 'eio'); k('camera', 'view', drop, [800, 452, .99, 80, 0], 'linear'); k('camera', 'view', same + .2, [800, 450, 1], 'eio'); k('camera', 'view', far - .6, [800, 450, 1]); k('camera', 'view', far + 1.2, [1090, 397, 1.18], 'eio'); k('camera', 'view', E('percentages') + .3, [1090, 397, 1.18]); k('camera', 'view', E('percentages') + 1.5, [800, 450, 1], 'eio');
+  // (the LAST FLIP card rises at the foot: the camera leans down with it, so its coins stay clear of the frame's edge)
+  { const fl = T('flip', 0, 'p0404'); k('camera', 'view', fl - .8, [800, 450, 1]); k('camera', 'view', fl + .4, [800, 468, 1], 'eio'); k('camera', 'view', acc - .3, [800, 471, 1], 'linear'); k('camera', 'view', acc + .6, [800, 450, 1], 'eio'); }
   go('bell', 'sw', T('spread', 0, 'p0406') - .2, T('spread', 0, 'p0406') + .6, 0, 1); go('bell', 'sname', T('sigma', 0, 'p0406') - .1, T('sigma', 0, 'p0406') + .5, 0, 1, 'linear'); go('bell', 'swOut', far - .9, far - .3, 0, 1);
   go('bell', 'heavy', T('heavier') - .4, T('heavier') + .4, 0, 1, 'linear'); go('bell', 'val', T('percentages') - .5, T('percentages') + .2, 0, 1);
   k('bell', 'typ', 0, 0); k('bell', 'typ', typ - .3, 0); k('bell', 'typ', T('little') + .9, 1, 'linear'); k('bell', 'typ', T('up', 0, 'p0407') - .1, 1); k('bell', 'typ', T('down', 0, 'p0407') + .7, 2, 'linear'); k('bell', 'typ', T('here\'s') + .1, 2); k('bell', 'typ', T('here\'s') + .6, 3, 'linear');
@@ -55,7 +57,7 @@ export function build(style = '') {
   go('bell', 'mu', here - .2, here + .5, 1, 0); go('bell', 'sig', here - .1, here + .6, 1, 0); go('bell', 'wide', here - .2, here + .5, 1, 0);
   go('bell', 'axis', once - .6, once, 0, 1); go('decade', 'in', once - .5, once + .1, 1, 0);
   go('bell', 'wash', once + .2, odds + .6, 0, 1, 'linear');
-  go('bell', 'sax', once + .5, odds + .9, 0, 1, 'linear'); k('bell', 'band', 0, 0); k('bell', 'band', one - .2, 0); k('bell', 'band', one + .9, 1, 'linear'); go('bell', 't1', one + .3, one + .9, 0, 1);
+  go('bell', 'sax', once + .5, odds + .9, 0, 1, 'linear'); k('bell', 'band', 0, 0); k('bell', 'band', one - .2, 0); k('bell', 'band', one + .9, 1, 'linear'); go('bell', 't1', one + .3, one + .9, 0, 1); go('bell', 't1', past, past + .6, 1, 0);
   go('bell', 'band2', b2 - .1, b2 + .7, 0, 1); go('bell', 't2', b2 + .3, b2 + 1.1, 0, 1, 'linear');
   go('bell', 't3', beyond + .3, beyond + 1.3, 0, 1, 'linear');
   X.beat(once - .4, ['bell'], 'sigma hands out exact odds: 2 days in 3 within one sigma, 1 day in 370 beyond three');

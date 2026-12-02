@@ -8,8 +8,9 @@ function draw(c, p, ch, x) {
   if (kxOn()) sheet(c, 800, 462, 1560, 800, { lift: 9, rot: -.004, kx: { torn: 'lr', col: '#F6F0E2' } });
   // its frame: the ten years along the foot
   c.save(); c.strokeStyle = 'rgba(60,52,40,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(150, 790); c.lineTo(1450, 790); for (let y = 0; y <= 10; y++) { c.moveTo(150 + y * 130, 790); c.lineTo(150 + y * 130, 802); } c.stroke(); c.restore();
-  for (let y = 0; y <= 10; y += 2) caps2(c, String(1977 + y), 150 + y * 130 + (y === 0 ? 0 : -6), 826, { size: 26, w: 500, align: y === 0 ? 'left' : y === 10 ? 'right' : 'center', col: DESK.inkSoft });
-  caps2(c, 'The Dow\'s sigma, sixty days at a time', 1450, 140, { size: 28, w: 500, align: 'right', col: DESK.inkSoft, track: .5 });
+  // (the years and the chart's name larger and in deeper ink: polish note #107–113)
+  for (let y = 0; y <= 10; y += 2) caps2(c, String(1977 + y), 150 + y * 130 + (y === 0 ? 0 : -6), 830, { size: 33, w: 600, align: y === 0 ? 'left' : y === 10 ? 'right' : 'center', col: '#3A342B' });
+  caps2(c, 'The Dow\'s sigma, sixty days at a time', 1450, 138, { size: 36, w: 700, align: 'right', col: '#2B2824', track: .5 });
   // the storms, washed
   if (ws > 0) { let run = null; const runs = []; _ST.v.forEach((v, i) => { if (v > 1.08) { if (!run) run = [i, i]; run[1] = i; } else if (run) { if (run[1] - run[0] > 3) runs.push(run); run = null; } }); if (run) runs.push(run);
     runs.forEach((r, n) => { const x0 = X(r[0]) - 16, w = X(r[1]) - X(r[0]) + 32; const y0 = Y(_ST.hi) - 6, hh = Y(_ST.lo) - y0; hatch(c, (g) => g.rect(x0 + 6, y0, w - 12, hh), DESK.crimson, { a: .55 * ws, gap: 15, lw: 2.2, box: [x0, y0, w, hh], k: ws, edge: 0 }); }); }

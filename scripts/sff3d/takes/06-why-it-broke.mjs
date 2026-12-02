@@ -26,9 +26,9 @@ export function build(style = '') {
   X.beat(0, ['fat'], 'back to the ten-year histogram, before Black Monday');
   // 6a · the middle, the edges, fat tails
   const mid = T('middle'), taller = T('taller'), edg = T('edges'), stick = T('stick'), fat = T('fat');
-  k('camera', 'view', mid - .3, [800, 442, 1.07], 'linear'); k('camera', 'view', taller, [800, 330, 1.5], 'eio'); k('camera', 'view', edg - .7, [800, 330, 1.5]); k('camera', 'view', edg + .6, [800, 450, 1], 'eio');
+  k('camera', 'view', mid - .3, [800, 442, 1.07], 'linear'); k('camera', 'view', taller, [800, 330, 1.5], 'eio'); k('camera', 'view', edg - .7, [800, 330, 1.5]); k('camera', 'view', edg + .6, [800, 462, .9], 'eio');   // (a step back, so both tails and their slips lie inside the frame)
   go('fat', 'mid', taller - .2, taller + 1.2, 0, 1, 'linear'); go('fat', 'tails', stick - .3, stick + 1.2, 0, 1, 'linear'); k('fat', 'lab', 0, 0); k('fat', 'lab', T('violent') - .1, 0); k('fat', 'lab', T('violent') + .5, .5, 'linear'); k('fat', 'lab', fat - .2, .5); k('fat', 'lab', fat + .3, 1, 'linear');
-  go('fat', 'extra', T('more', 0, 'p0602') - .2, T('days', 0, 'p0602') + .4, 0, 1, 'linear'); go('fat', 'extra', edg - .6, edg, 1, 0); k('fat', 'check', 0, 0); k('fat', 'check', T('math', 0, 'p0603') - .1, 0); k('fat', 'check', T('arithmetic') - .3, 2, 'linear');
+  go('fat', 'extra', T('more', 0, 'p0602') - .2, T('days', 0, 'p0602') + .4, 0, 1, 'linear'); k('fat', 'xout', 0, 0); go('fat', 'xout', edg - .6, edg, 0, 1); k('fat', 'check', 0, 0); k('fat', 'check', T('math', 0, 'p0603') - .1, 0); k('fat', 'check', T('arithmetic') - .3, 2, 'linear');
   X.beat(mid - .3, ['fat'], 'taller in the middle, higher at the edges: fat tails');
   // 6b · independence, and what people do
   const broke = T('broke'), indep = T('independence'), people = T('people'), watch = T('watching'), sell = T('sell'), line = T('line'), dir = E('direction');
@@ -42,7 +42,7 @@ export function build(style = '') {
   go('herding', 'five', lunch - .6, lunch + .4, 0, 1); go('herding', 'turn', heading - .3, line + .2, 0, 1, 'linear');
   go('herding', 'lab2', line - .2, line + .4, 0, 1); go('herding', 'surge', line + .3, dir + .4, 0, 1, 'linear');
   // the first box alone, close; then back for the whole: the boxes at the left, the day at the right
-  k('camera', 'view', broke - 1.3, [800, 450, 1]); k('camera', 'view', broke - .1, [460, 246, 1.62], 'eio'); k('camera', 'view', people - 1.0, [460, 240, 1.68], 'linear'); k('camera', 'view', people + .3, [804, 446, 1], 'eio');
+  k('camera', 'view', broke - 1.3, [800, 462, .9]); k('camera', 'view', broke - .1, [460, 246, 1.62], 'eio'); k('camera', 'view', people - 1.0, [460, 240, 1.68], 'linear'); k('camera', 'view', people + .3, [804, 446, 1], 'eio');
   X.beat(broke - .9, ['herding'], 'the assumption that broke: independent pushes; people herd');
   // 6c · wild days cluster
   const wild = T('wild'), across = T('across'), half = T('half', 0, 'p0606'), s17 = T('17'), storms = T('storms');
