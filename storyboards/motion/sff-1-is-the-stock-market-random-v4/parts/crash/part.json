@@ -27,5 +27,5 @@
   "yrs": {"kind":"number","default":0,"about":"years running by: 1 a thousand, 2 thirteen billion; DAYS LIKE THIS: 0"}
  },
  "code": {"file":"parts/crash/crash.js"},
- "made": {"by":"hand","at":1796169980873}
+ "made": {"by":"hand","at":1796173147838}
 }

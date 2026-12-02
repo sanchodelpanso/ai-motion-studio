@@ -2711,9 +2711,31 @@ function pdDiscShade() {
   m.userData.flat = true; m.castShadow = m.receiveShadow = false; m.frustumCulled = false; return m;
 }
 const PD_COIN = '/scenes/models/sff-coin-2927caeb.glb';
+/**
+ * coinPath(p, {h, s0, from, n, e}): a coin's move as a real one makes it, p 0…1 over the whole of it. It flies on one
+ * parabola (thrown up from the page to the height h; or, with s0 = h, dropped from rest at h; or thrown in from `from` px
+ * to the side, starting at the height s0), lands, bounces n times, each e² as high as the last, rocks and settles.
+ * Returns { lift, dx, tilt, fly } (fly: 0…1 over the flight alone, for its turn; 1 once it has landed).
+ * (the creator, 2026-12-02: "coin should be dropped with simulated animation of bouncing, apply such simulation everywhere")
+ */
+function coinPath(p, o = {}) {
+  const { h = 300, s0 = 0, from = 0, n = 3, e = .36 } = o, a = Math.max(h, s0 + .01), d = a - s0;
+  const v = 2 * d + 2 * Math.sqrt(d * a), g = 2 * (s0 + v), vi = 2 * s0 + v;            // (in units of the flight's time: y(1) = 0, apex a)
+  const seg = [1]; for (let k = 1; k <= n; k++) seg.push(2 * vi * Math.pow(e, k) / g); const W = .55, T = seg.reduce((x, y) => x + y, 0) + W;
+  let t = clamp(p) * T;
+  if (t < 1) { const y = s0 + v * t - g / 2 * t * t; return { lift: Math.max(0, y), dx: from * (1 - t), tilt: 0, fly: t }; }
+  t -= 1;
+  for (let k = 1; k <= n; k++) { const dur = seg[k]; if (t < dur) { const vk = vi * Math.pow(e, k), y = vk * t - g / 2 * t * t; return { lift: Math.max(0, y), dx: 0, tilt: .05 * Math.pow(e, k - 1) * Math.sin(Math.PI * t / dur) * (k % 2 ? 1 : -1), fly: 1 }; } t -= dur; }
+  const w = clamp(t / W); return { lift: 0, dx: 0, tilt: .035 * Math.sin(w * Math.PI * 2 * 2.5) * Math.pow(1 - w, 2), fly: 1 };
+}
 function pdCoinMake() {
   const g = new THREE.Group(), spin = new THREE.Group(); g.add(spin);
-  const holder = MODELS.load(PD_COIN, (m) => { m.traverse(o => { if (o.isMesh) { o.material = pdLit(new THREE.MeshStandardMaterial({ color: pdHex('#B4B0A8'), roughness: .5, metalness: .85, envMap: PD.env, envMapIntensity: .42 })); o.receiveShadow = true; } }); const b = new THREE.Box3().setFromObject(m); g.userData.box = b; if (g.userData.last) pdAlpha(g, ...g.userData.last); });   // (the model arrives after the frame set it: it takes the frame's opacity and shadows, not the loader's, or its first frame showed hard shadows: comment 60)
+  // its shadow fades with it: the shadow map is drawn through a screen of dots as dense as the coin is opaque (a shadow
+  // map has no half shadows, and a coin switching its shadow on or off showed as a jump: comments 59, 60, 70)
+  const uA = { value: 1 }, depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  depth.onBeforeCompile = (sh) => { sh.uniforms.pdCoinA = uA; sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform float pdCoinA;\nfloat pdBayer(vec2 p) { vec2 q = mod(floor(p), 4.); float i = q.x + q.y * 4.; return fract(i * .4375 + floor(i / 4.) * .3125 + floor(i / 8.) * .125) ; }\nvoid main() {\n  if (pdBayer(gl_FragCoord.xy) >= pdCoinA) discard;'); };
+  depth.customProgramCacheKey = () => 'pd-coin-depth'; g.userData.uA = uA; g.userData.depth = depth;
+  const holder = MODELS.load(PD_COIN, (m) => { m.traverse(o => { if (o.isMesh) { o.material = pdLit(new THREE.MeshStandardMaterial({ color: pdHex('#B4B0A8'), roughness: .5, metalness: .85, envMap: PD.env, envMapIntensity: .42 })); o.receiveShadow = true; o.customDepthMaterial = depth; } }); const b = new THREE.Box3().setFromObject(m); g.userData.box = b; if (g.userData.last) pdCoinAlpha(g, g.userData.last); });   // (the model arrives after the frame set it: it takes the frame's opacity and shadows, not the loader's, or its first frame showed hard shadows: comment 60)
   spin.add(holder); g.userData.spin = spin; g.userData.holder = holder; return g;
 }
 // coin3(c, x, y, r, {turn, lift, a, tilt}): the nickel coin: turn 0 heads up, .5 tails up, between them mid flip
@@ -2726,11 +2748,13 @@ function coin3(c, x, y, r = 60, o = {}) {
   { const sh = pdPool('coinshade', pdDiscShade), ph = t * 2 * Math.PI, sx = PD.SUN.x / PD.SUN.y, sz = PD.SUN.z / PD.SUN.y, R = 60 * sc, y = lift + 3.5 * sc, al = clamp(o.a ?? 1) * at.a, thin = 5 * sc;
     const bx = Math.sin(ph) * sx * R, bz = Math.cos(ph) * R + Math.sin(ph) * sz * R, bl = Math.hypot(bx, bz) || 1, q = Math.max(1, thin / bl), soft = Math.min(.6, .05 + lift / (R * 5.5)), grow = 1 + soft;
     sh.matrixAutoUpdate = false; sh.matrix.makeBasis(__pdV.set(R * grow, 0, 0), __pdD.set(0, 1, 0), __pdP.set(bx * q * grow, 0, bz * q * grow)); sh.matrix.setPosition(at.x - y * sx, S.top + .12, at.z - y * sz); sh.matrixWorldNeedsUpdate = true;
-    sh.material.uniforms.soft.value = soft; sh.material.uniforms.op.value = al * (.2 + .32 * clamp(lift / 10)) / (1 + lift / 520); sh.visible = al > .01; S.seq.push(sh); }
+    sh.material.uniforms.soft.value = soft; sh.material.uniforms.op.value = al * .24 * clamp(1 - lift / 20); sh.visible = al > .01 && lift < 20; S.seq.push(sh); }   // (only its contact now: the coin always throws its real shadow)
   // it turns about its own middle (the model stands on y = 0, 7 thick)
   g.userData.spin.position.y = 3.5; g.userData.holder.position.y = -3.5; g.userData.spin.rotation.x = t * 2 * Math.PI; g.userData.spin.rotation.z = o.tilt || 0;
-  g.userData.last = [clamp(o.a ?? 1) * at.a, o.cast ?? lift < 3]; pdAlpha(g, ...g.userData.last);   // (lying, its relief throws its own small shadows; in the air its soft disc is enough)
+  g.userData.last = clamp(o.a ?? 1) * at.a; pdCoinAlpha(g, g.userData.last);   // (lying, its relief throws its own small shadows; in the air its soft disc is enough)
 }
+/** A coin's opacity: its shadow always cast, as dense as it is opaque (see pdCoinMake). */
+function pdCoinAlpha(g, a) { pdAlpha(g, a, true); g.traverse(m => { if (m.isMesh) m.castShadow = a > .01; }); g.userData.uA.value = a; }
 function pdAlpha(o, a, casts = true) { o.traverse(m => { if (!m.isMesh) return; for (const mt of [].concat(m.material)) { mt.transparent = a < 1; mt.opacity = a; } m.castShadow = casts && a > .4; }); o.visible = a > .004; }
 const pdOwn = (m) => pdLit(m.clone());
 function sphere3(c, x, y, r = 70, o = {}) {
@@ -2772,11 +2796,11 @@ void main() {
   vec2 q = pdC.xz + d / pdM; float e = pdR * .0035;
   vec3 col = (page(q) * 2. + page(q + vec2(e, 0.)) + page(q - vec2(e, 0.)) + page(q + vec2(0., e)) + page(q - vec2(0., e))) / 6.;
   // the body: a grey-white milk that takes the ink down to grey
-  col = mix(col, vec3(.555, .515, .445), .42);
+  col = mix(col, vec3(.47, .56, .55), .42);
   vec2 dir = normalize(vW.xz - pdC.xz + 1e-5), fd = normalize(d + 1e-5); float toSun = dot(dir, -pdSun);
   // the foot's edge seen through the glass: a soft dark arc, clear glass beyond it
   float arc = smoothstep(.80, .93, rb) * (1. - smoothstep(.93, .955, rb)); col *= 1. - arc * .13;
-  float beyond = smoothstep(.935, .965, rb) * (1. - side); col = mix(col, mix(page(q), vec3(.80, .74, .63), .34), beyond);
+  float beyond = smoothstep(.935, .965, rb) * (1. - side); col = mix(col, mix(page(q), vec3(.60, .75, .73), .4), beyond);
   // shade gathers on the side away from the sun, light on the side towards it
   col *= 1. - .14 * smoothstep(.2, 1., rr) * smoothstep(-.1, .9, toSun); col += .07 * smoothstep(.3, 1., rr) * smoothstep(.1, .9, -toSun);
   // the rim: a fine bright line, and a second one inside it
@@ -2784,7 +2808,8 @@ void main() {
     // the window on its face: one soft streak along the light
   float band = 1. - smoothstep(.0, .075, abs(dot(vW.xz - pdC.xz, vec2(.62, .785)) / pdR - .3)); col = mix(col, vec3(1., .97, .9), band * .24 * smoothstep(.98, .5, rr));
   // the wall
-  col = mix(col, mix(page(straight.xz), vec3(.74, .70, .62), .55) * (.9 + .12 * toSun), side * .85);
+  col = mix(col, vec3(.25, .54, .55), smoothstep(.84, .985, rr) * .38 * (1. - side));   // (the green of thick glass at its edge: comment 71)
+  col = mix(col, mix(page(straight.xz), vec3(.30, .58, .57), .62) * (.9 + .12 * toSun), side * .85);
   col = mix(col, vec3(1., .97, .9), side * (1. - smoothstep(.0, .12, vW.y / pdH)) * .3);
   gl_FragColor = vec4(mix(page(straight.xz), col, pdA), 1.);
   #include <colorspace_fragment>
@@ -2830,18 +2855,18 @@ void main() {
   float bevel = 1. - smoothstep(0., 13., ed);
   vec2 q = foot.xz + vec2(-2.2, 2.6) * (1. - bevel) - n * bevel * 17.;
   vec3 col = soft(q, .8);
-  col = mix(col, vec3(.80, .80, .745) * sun, pdMilk);
-  col *= vec3(.965, .985, .965);
+  col = mix(col, vec3(.74, .80, .79) * sun, pdMilk);
+  col *= vec3(.94, .985, .985);
   // the window on it: two soft streaks along the light
   float s = dot(p, vec2(.62, .785)), w1 = 1. - smoothstep(0., 60., abs(s + 190.)), w2 = 1. - smoothstep(0., 20., abs(s + 84.));
   col += (w1 * .085 + w2 * .06) * sun;
   // the bevel: pale towards the sun (the upper right), green and dark away from it, and the worn edge
   float lit = dot(n, normalize(vec2(.65, -.76)));
-  col = mix(col, vec3(.50, .60, .53) * sun, bevel * (.07 + .14 * smoothstep(.1, -.9, lit)));
+  col = mix(col, vec3(.28, .56, .56) * sun, bevel * (.16 + .22 * smoothstep(.1, -.9, lit)));
   // (no second line inside the edge: it read as a border, comment 54)
   col = mix(col, vec3(1., .99, .95) * sun, smoothstep(2.6, .8, ed) * (.45 + .4 * smoothstep(-.3, .8, lit)));
   // the cut edge itself
-  col = mix(col, mix(page(foot.xz), vec3(.34, .46, .39), .62) * (.75 + .4 * smoothstep(-.4, .8, dot(vN.xz, vec2(.65, -.76)))), side);
+  col = mix(col, mix(page(foot.xz), vec3(.20, .48, .50), .7) * (.75 + .4 * smoothstep(-.4, .8, dot(vN.xz, vec2(.65, -.76)))), side);
   gl_FragColor = vec4(mix(page(foot.xz), col, pdA), 1.);
   #include <colorspace_fragment>
 }`;
@@ -3059,10 +3084,10 @@ function kxTorn(sides, pw, ph) {
   const under = _cv(pw, ph), ug = under.getContext('2d'), ui = ug.createImageData(pw, ph), cover = _cv(pw, ph), cg = cover.getContext('2d'), ci = cg.createImageData(pw, ph), core = _cv(pw, ph), kg = core.getContext('2d'), ki = kg.createImageData(pw, ph);
   const lit = [243, 236, 220];
   for (let i = 0; i < wa.length; i += 4) {
-    const n = (n1[i] / 255 - .5) * 150 + (n2[i] / 255 - .5) * 40 + (n3[i] / 255 - .5) * 10, v = wa[i + 3] + n, inside = wa[i + 3] >= 250 ? 1 : Math.max(0, Math.min(1, (v - 188) / 24));
+    const n = (n1[i] / 255 - .5) * 150 + (n2[i] / 255 - .5) * 16, v = wa[i + 3] + n, inside = wa[i + 3] >= 250 ? 1 : Math.max(0, Math.min(1, (v - 188) / 5));   // (a sharp cut: comment 66)
     ui.data[i] = ui.data[i + 1] = ui.data[i + 2] = 0; ui.data[i + 3] = wa[i + 3] >= 250 ? 255 : Math.max(0, Math.min(255, (v - 150) * 16));
     const out = 1 - inside, fade = Math.max(0, Math.min(1, (fa[i + 3] - 10) / 70)); ci.data[i] = lit[0]; ci.data[i + 1] = lit[1]; ci.data[i + 2] = lit[2]; ci.data[i + 3] = Math.round(255 * out * Math.max(fade, Math.min(1, (v - 60) / 60)));
-    const rim = Math.max(0, 1 - Math.abs(v - 176) / 26); ki.data[i] = 255; ki.data[i + 1] = 255; ki.data[i + 2] = 255; ki.data[i + 3] = Math.round(255 * rim * out);
+    const rim = Math.max(0, 1 - Math.abs(v - 182) / 9); ki.data[i] = 255; ki.data[i + 1] = 255; ki.data[i + 2] = 255; ki.data[i + 3] = Math.round(255 * rim * out);
   }
   ug.putImageData(ui, 0, 0); cg.putImageData(ci, 0, 0); kg.putImageData(ki, 0, 0);
   { const c2 = _cv(pw, ph), g2 = c2.getContext('2d'); g2.drawImage(full, 0, 0); g2.globalCompositeOperation = 'destination-in'; g2.drawImage(core, 0, 0); cg.drawImage(c2, 0, 0); }
@@ -3089,12 +3114,16 @@ function kxCut(c, x, y, w, h, o, paint) {
 function kxSheet(c, x, y, w, h, o, draw) {
   const kx = o.kx || {}, a = clamp(o.a ?? 1); if (a <= 0) return true;
   const dark = kx.dark || (typeof o.col === 'string' && /^#0/.test(o.col)), face = dark ? kx.darkCol || KX.dark : kx.col || (o.col && /^#[A-D]/i.test(o.col) && !kx.white ? o.col : KX.paper);
-  // the pages under it
-  for (let i = kx.stack || 0; i > 0; i--) sheet(c, x + (i % 2 ? 7 : -6) * i * .8, y + 6 * i, w, h, { ...o, kx: { stuff: 1 }, rot: (o.rot || 0) + (i % 2 ? .016 : -.013) * i, lift: 5, col: i % 2 ? '#F1ECDF' : '#EDE7D8' }, null);
+  // (the pages that peeked out under a sheet are gone: they read as borders, comment 69)
+  for (let i = 0; i > 0; i--) sheet(c, x + (i % 2 ? 7 : -6) * i * .8, y + 6 * i, w, h, { ...o, kx: { stuff: 1 }, rot: (o.rot || 0) + (i % 2 ? .016 : -.013) * i, lift: 5, col: i % 2 ? '#F1ECDF' : '#EDE7D8' }, null);
   const body = (g) => {
     g.fillStyle = face; g.fillRect(-w / 2, -h / 2, w, h); kxStuff(g, dark ? 'cl-black' : kx.newsprint ? 'cl-kraft' : 'cl-white', -w / 2, -h / 2, w, h, dark ? .9 : kx.newsprint ? .25 : .75, dark ? 1.4 : .9);
     if (kx.rules) { g.save(); g.lineWidth = 1.6; g.strokeStyle = 'rgba(120,140,165,.45)'; const st = kx.rules === true ? 46 : kx.rules; g.beginPath(); for (let yy = -h / 2 + st * 1.7; yy < h / 2 - 12; yy += st) { g.moveTo(-w / 2, yy); g.lineTo(w / 2, yy); } g.stroke(); g.strokeStyle = 'rgba(196,74,74,.55)'; g.beginPath(); g.moveTo(-w / 2, -h / 2 + st * 1.15); g.lineTo(w / 2, -h / 2 + st * 1.15); g.stroke(); g.restore(); }
     if (draw) { g.save(); draw(g); g.restore(); }
+    // paper is never quite flat (comment 69): a gentle curl across it, lit from the upper right: the left side turns a
+    // little away from the light, a soft sheen just right of the middle, the right edge lifts and darkens a touch
+    if (!dark && kx.bend !== 0) { g.save(); g.globalCompositeOperation = 'source-atop'; const gx = g.createLinearGradient(-w / 2, 0, w / 2, 0); gx.addColorStop(0, 'rgba(70,52,30,.14)'); gx.addColorStop(.24, 'rgba(70,52,30,.03)'); gx.addColorStop(.58, 'rgba(255,252,244,.13)'); gx.addColorStop(.86, 'rgba(255,252,244,0)'); gx.addColorStop(1, 'rgba(70,52,30,.12)'); g.fillStyle = gx; g.fillRect(-w / 2, -h / 2, w, h);
+      const gy = g.createLinearGradient(0, -h / 2, 0, h / 2); gy.addColorStop(0, 'rgba(255,252,244,.06)'); gy.addColorStop(.5, 'rgba(255,252,244,0)'); gy.addColorStop(1, 'rgba(70,52,30,.06)'); g.fillStyle = gy; g.fillRect(-w / 2, -h / 2, w, h); g.restore(); }
   };
   if (kx.torn) {
     const L0 = o.lift ?? 12, under = dark;   // (a dark torn sheet lies flush under the light paper: no lift, no shadow, unless it is being peeled away)
@@ -3111,7 +3140,7 @@ function kxSheet(c, x, y, w, h, o, draw) {
       } else { g.drawImage(T.full, -w / 2, -h / 2, w, h); t.drawImage(T.body, -w / 2, -h / 2, w, h); g.drawImage(tmp, -w / 2, -h / 2, w, h); }
     });
   } else {
-    kxCut(c, x, y, w, h, { ...o, lift: o.lift ?? 10 }, (g) => { const r = o.r ?? 2; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, r); g.clip(); body(g); g.strokeStyle = dark ? 'rgba(255,255,255,.1)' : 'rgba(120,108,86,.35)'; g.lineWidth = 1.5; g.strokeRect(-w / 2 + .5, -h / 2 + .5, w - 1, h - 1); });
+    kxCut(c, x, y, w, h, { ...o, lift: o.lift ?? 10 }, (g) => { const r = o.r ?? 2; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, r); g.clip(); body(g); });   // (no drawn border: comment 69)
   }
   const spot = (dx, dy) => { const t = o.rot || 0; return [x + dx * Math.cos(t) - dy * Math.sin(t), y + dx * Math.sin(t) + dy * Math.cos(t)]; };
   if (kx.clip) { const [px, py] = spot(kx.clip[0], kx.clip[1]); kxClip(c, px, py, (o.rot || 0) + (kx.clip[2] || 0), kx.clip[3] || 1, a); }
@@ -3151,7 +3180,8 @@ function kxHead(c, text, y = 84, a = 1, sub, o = {}) {
 /** The newspaper: a folded stack of newsprint (the picture), and what paint(g) prints on its face. */
 function kxNews(c, x, y, w, o, paint) {
   const it = _asset('cl-news'), h = it && it.img ? w * it.h / it.w : w * .86;
-  kxCut(c, x, y, w, h, { lift: 18, sk: .55, ...o }, (g) => { if (it && it.img) { g.drawImage(it.img, -w / 2, -h / 2, w, h); g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .5; g.fillStyle = '#E9DCC0'; g.fillRect(-w / 2, -h / 2, w, h); g.restore(); } else { g.fillStyle = '#D9D3C4'; g.fillRect(-w / 2, -h / 2, w, h); } g.save(); g.globalCompositeOperation = 'multiply'; paint(g, w, h); g.restore(); });
+  kxCut(c, x, y, w, h, { lift: 18, sk: .55, ...o }, (g) => { if (it && it.img) { g.save(); g.scale(-1, 1); g.drawImage(it.img, -w / 2, -h / 2, w, h); g.restore();   // (mirrored: the picture's own shade falls to the left, away from the light at the upper right: comment 72)
+ g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .5; g.fillStyle = '#E9DCC0'; g.fillRect(-w / 2, -h / 2, w, h); g.restore(); } else { g.fillStyle = '#D9D3C4'; g.fillRect(-w / 2, -h / 2, w, h); } g.save(); g.globalCompositeOperation = 'multiply'; paint(g, w, h); g.restore(); });
 }
 /** Columns of print too small to read (lines of words), for newsprint. */
 function kxPrint(g, x, y, w, h, cols, seed = 1, size = 15) {

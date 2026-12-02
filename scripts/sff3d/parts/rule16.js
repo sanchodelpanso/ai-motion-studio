@@ -182,8 +182,8 @@ function draw(c, p, ch, x) {
     });
     if (pl > 0) { const la = -.05; c.save(); c.translate(450, 560 + dn); c.rotate(la); markerLoop(c, -12, -92, 288, 54, clamp(pl * 2.4), { col: DESK.cobalt, lw: 8, turns: 1.14, seed: 3 }); c.restore(); handArrow(c, 738, 446 + dn, 916, 468 + dn, clamp(pl * 3 - 1), { col: DESK.cobalt, lw: 7, bend: -.12, head: 24 });
       sheet(c, 1220, 520 + dn + 60 * (1 - e(pl * 2)), 580, 400, { rot: .025, lift: 13, a: clamp(pl * 3 - .6), kx: { rules: 62 } }, (g) => {
-        const row = (t, v, y, k, col) => { if (k <= 0) return; g.save(); g.globalAlpha *= k; g.font = SANS(46, 500); g.fillStyle = KX.ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, -246, y); g.font = SANS(66, 700); g.fillStyle = col; g.textAlign = 'right'; g.fillText(v, 246, y); g.restore(); };
-        row('Normal day', '~1.0%', -76, clamp(pl * 3 - 1.2), DESK.cobalt); row('Today', '1.2%', 12, clamp(pl * 3 - 2), KX.ink);
+        const row = (t, v, y, k, col) => { if (k <= 0) return; hand(g, t, -246, y + 16, { size: 62, col: KX.ink, k: clamp(k * 1.6) }); hand(g, v, 246, y + 18, { size: 84, col, align: 'right', k: clamp(k * 1.6 - .4) }); };   // (in the same hand as "just typical noise": comment 73)
+        row('Normal day', '≈1.0%', -76, clamp(pl * 3 - 1.2), DESK.cobalt); row('Today', '1.2%', 12, clamp(pl * 3 - 2), KX.ink);
         if (nz > 0) hand(g, 'just typical noise', -246, 136, { size: 70, col: DESK.cobalt, k: clamp(nz * 2 - 1) });
       }); }
     // today, one tick among the ordinary days
@@ -211,6 +211,6 @@ function draw(c, p, ch, x) {
   }
   // ---- what the rule stands on ----
   { const ul = clamp(ch.ul || 0), bb = clamp(ch.bellb || 0); if (ul > 0) marker(c, [[452, 134], [1150, 128]], { col: DESK.cobalt, lw: 8, k: ul, seed: 12 }); if (bb > 0) { const pts = []; for (let i = 0; i <= 70; i++) { const z = -3.2 + i * 6.4 / 70; pts.push([1250 + z * 84, 856 - 150 * Math.exp(-z * z / 2)]); } inkLine(c, pts, { col: DESK.cobalt, lw: 7, k: bb }); } }
-  if (cn > 0) { const ts = clamp(ch.toss || 0), u = clamp(ts / .86), b = clamp((ts - .86) / .14); coin3(c, 1250, 486, 150, { turn: (ch.flip || 0) + 1.5 * (u + u * u * (3 - 2 * u)) / 2, lift: (1 - e(cn)) * 260 + 4 * 330 * u * (1 - u) + 4 * 26 * b * (1 - b), a: clamp(cn * 2.5), cast: (1 - e(cn)) * 260 + 4 * 330 * u * (1 - u) < 3 || (u >= 1 && (1 - e(cn)) * 260 < 3) }); }
+  if (cn > 0) { const D = coinPath(cn, { h: 260, s0: 260 }), M = coinPath(clamp(ch.toss || 0), { h: 330 }), u = M.fly; coin3(c, 1250, 486, 150, { turn: (ch.flip || 0) + 1.5 * (u + u * u * (3 - 2 * u)) / 2, lift: D.lift + M.lift, tilt: D.tilt + M.tilt, a: clamp(cn * 10) }); }
   c.restore();
 }

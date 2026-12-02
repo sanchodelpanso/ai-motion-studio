@@ -20,6 +20,6 @@ function draw(c, p, ch, x) {
     brace(g, -230, 230, 112, { col: DESK.crimson, lw: 5, h: 18, a: ex, k: ex }); two(g, 'EXTREME', 'CRASHES', DESK.crimson, ex);
   });
   // the coin model, inside the ordinary bell
-  { const cn = clamp(ch.coin || 0), ts = clamp(ch.toss || 0), u = clamp(ts / .86), b = clamp((ts - .86) / .14); if (cn > 0) coin3(c, 420, 372, 96, { turn: 1.5 * u, lift: 200 * (1 - cn) + 4 * 280 * u * (1 - u) + 4 * 20 * b * (1 - b), a: clamp(cn * 2), cast: 200 * (1 - cn) + 4 * 280 * u * (1 - u) < 3 || (u >= 1 && 200 * (1 - cn) < 3) }); }
+  { const cn = clamp(ch.coin || 0), D = coinPath(cn, { h: 200, s0: 200 }), M = coinPath(clamp(ch.toss || 0), { h: 280 }); if (cn > 0) coin3(c, 420, 372, 96, { turn: 1.5 * M.fly, lift: D.lift + M.lift, tilt: D.tilt + M.tilt, a: clamp(cn * 10) }); }
   c.restore();
 }

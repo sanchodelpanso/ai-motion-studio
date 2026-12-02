@@ -51,7 +51,7 @@ function draw(c, p, ch, x) {
       hand(c, s > 0 ? 'heads +1%' : 'tails −1%', h4X(s), kxOn() ? H4.base - Math.max(40, h + 22) : H4.base + 92, { size: 46, col, align: 'center', a: solo * clamp(fl * 2) });
     }
     // the coin, flipping once a day
-    if (two < 1) { const face = (i) => i < 0 ? 0 : _CD1[Math.min(i, _CD1.length - 1)] > 0 ? 0 : .5, u = n < _CD1.length ? clamp(f / .5) : 1, turn = n < _CD1.length && fl > 0 ? lerp(face(n - 1), face(n) + 1, u) : fl > 0 ? face(_CD1.length - 1) : 0; coin3(c, 800, 256, 78, { turn, lift: fl > 0 ? 4 * 110 * u * (1 - u) : 0, a: solo * (1 - two) }); }
+    if (two < 1) { const face = (i) => i < 0 ? 0 : _CD1[Math.min(i, _CD1.length - 1)] > 0 ? 0 : .5, M = n < _CD1.length && fl > 0 ? coinPath(clamp(f / .8), { h: 110, n: 2 }) : { lift: 0, tilt: 0, fly: 1 }, u = n < _CD1.length ? M.fly : 1, turn = n < _CD1.length && fl > 0 ? lerp(face(n - 1), face(n) + 1, u) : fl > 0 ? face(_CD1.length - 1) : 0; coin3(c, 800, 256, 78, { turn, lift: M.lift, tilt: M.tilt, a: solo * (1 - two) }); }
   }
   // ---- twenty small flips a day ----
   if (many > 0) {

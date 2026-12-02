@@ -15,13 +15,12 @@
  "focus": [
   {"at":[0,7.681],"ids":["crash"],"why":"Monday, 19 October 1987: −22.6% in a day"},
   {"at":[7.681,13.967],"ids":["crash"],"why":"the math says a day like that should not happen: a coin's worst day in ten years is −3.2%"},
-  {"at":[13.967,15.99],"ids":["crash"],"why":"the dark sheet peels off the page"},
-  {"at":[15.99,24.806],"ids":["fund"],"why":"the fund's fact sheet: the same math sits in one number, volatility"},
+  {"at":[13.967,24.806],"ids":["fund"],"why":"the fund's fact sheet: the same math sits in one number, volatility"},
   {"at":[24.806,29.537],"ids":["title"],"why":"the question: is the stock market random?"}
  ],
  "made": {
   "by": "hand",
-  "at": 1796170131244,
+  "at": 1796173085594,
   "notes": "v4 SC 01 staged by hand after the creator's reference sheet 1 (scripts/sff3d/takes/01-impossible-day.mjs)."
  },
  "dim": "3d"

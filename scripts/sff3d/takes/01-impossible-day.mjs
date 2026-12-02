@@ -21,23 +21,21 @@ export function build(style = '') {
   X.beat(0, ['crash'], 'Monday, 19 October 1987: −22.6% in a day');
   // the model's own worst day
   const s2 = S('p0102'), day = T('day', 0, 'p0102'), once = T('once'), uni = T('universe');
-  go('crash', 'model', T('math', 0, 'p0102') - .2, T('used') + .3, 0, 1, 'linear'); go('crash', 'tag', day - .1, day + .7, 0, 1, 'eout');
+  go('crash', 'model', T('math', 0, 'p0102') - .2, T('used') + .3, 0, 1, 'linear'); 
   k('crash', 'yrs', 0, 0); k('crash', 'yrs', once - .3, 0); k('crash', 'yrs', uni + .1, 2, 'linear'); go('crash', 'wuni', uni - .3, uni + .4, 0, 1, 'eout');
   X.beat(s2.t, ['crash'], 'the math says a day like that should not happen: a coin\'s worst day in ten years is −3.2%');
   // 1b · the sheet peels away: the sunlit page under it
   const s4 = S('p0104'), almost = T('almost');
-  go('crash', 'peel', s4.t - .2, s4.t + 1.6, 0, 1, 'eio'); go('light', 'k', s4.t - .2, s4.t + 1.1, 0, 1);
-  go('crash', 'after', s4.t + .8, almost, 0, 1, 'linear');
-  X.beat(s4.t - .2, ['crash'], 'the dark sheet peels off the page');
-  // 1c · travel to the fact sheet lying beside it on the desk; other funds carry the same row; the bell sits in it
+  go('light', 'k', s4.t - .2, s4.t + 1.1, 0, 1);   // (no peel and no page under it any more: it showed nothing for two seconds, comment 67)
+    // 1c · travel to the fact sheet lying beside it on the desk; other funds carry the same row; the bell sits in it
   const fact = T('fact', 0, 'p0104'), today = T('today'), inside = T('inside'), num = T('number', 0, 'p0104'), vol = T('volatility'), read = T('read'), see = T('see'), start = T('start');
   k('fund', 'in', 0, 1); k('fund', 'at.x', 0, 2500);
-  go('crash', 'at.x', almost - .1, almost + 1.2, 800, -900, 'eio'); go('fund', 'at.x', almost - .1, almost + 1.2, 2500, 800, 'eio');
+  go('crash', 'at.x', s4.t - .2, s4.t + 1.1, 800, -900, 'eio'); go('fund', 'at.x', s4.t - .2, s4.t + 1.1, 2500, 800, 'eio');
   k('fund', 'more', 0, 0); k('fund', 'more', fact - .4, 0); k('fund', 'more', fact + .2, 1, 'linear'); k('fund', 'more', fact + .8, 2, 'linear'); k('fund', 'more', read - .3, 2); k('fund', 'more', read + .4, 0, 'eio');
   go('fund', 'slip', today - .2, today + .5, 0, 1); go('fund', 'sketch', inside - .2, inside + .6, 0, 1, 'linear'); go('fund', 'sketch', read - .3, read + .2, 1, 0);
   go('fund', 'loop', num - .2, vol + .3, 0, 1, 'eio');
   go('fund', 'tell', read - .1, read + .6, 0, 1, 'linear'); go('fund', 'tell', see - .2, see + .3, 1, 0); go('fund', 'hide', see - .1, T('spot') + .1, 0, 1, 'linear'); go('fund', 'hide', start - .1, start + .5, 1, 0, 'linear');
-  X.beat(almost - .1, ['fund'], 'the fund\'s fact sheet: the same math sits in one number, volatility');
+  X.beat(s4.t - .2, ['fund'], 'the fund\'s fact sheet: the same math sits in one number, volatility');
   // the dark page is never still: a slow push towards the fall, back out as the sheet peels
   k('camera', 'view', 0, [800, 450, 1]); k('camera', 'view', s4.t - .2, [790, 462, 1.06], 'linear'); k('camera', 'view', s4.t + 1.4, [800, 450, 1], 'eio'); k('camera', 'view', inside - .3, [800, 450, 1]);
   k('camera', 'view', inside + .8, [1000, 400, 1.42], 'eio'); k('camera', 'view', read - .2, [1004, 398, 1.44], 'linear'); k('camera', 'view', read + .7, [1000, 450, 1.12], 'eio'); k('camera', 'view', see - .2, [1000, 450, 1.12]); k('camera', 'view', see + .7, [1010, 470, .96], 'eio'); k('camera', 'view', start, [1008, 470, .97], 'linear');

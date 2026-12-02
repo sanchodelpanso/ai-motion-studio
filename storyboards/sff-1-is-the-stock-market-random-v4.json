@@ -3787,9 +3787,129 @@
           "at": 1796171762942,
           "reply": "The same tile seam as 63: gone."
         }
+      },
+      {
+        "id": "mx5edzbj1oen",
+        "n": 65,
+        "start": 14.042,
+        "end": 14.083,
+        "text": "fix, cause in this frame it does not make sense\n[Area: x 59–79%, y 37–70% of the frame; frame 337 at 24 fps; covers crash \"crash\"; take impossible-day@collage]",
+        "at": 1796171925007,
+        "done": {
+          "at": 1796173326129,
+          "reply": "The coin mark (A COIN −3.2%) belonged to a line the shorter opening no longer says, so it is gone. One mark is left, WORST IN 13.8 BN YEARS −6.6%, which is what the narration and the card say: the worst day the bell allows in the life of the universe."
+        }
+      },
+      {
+        "id": "mx5eeyv3vsey",
+        "n": 66,
+        "start": 14.042,
+        "end": 14.083,
+        "text": "could we do duts sharper, not that blury, more like on ref\n[Area: x 41–99%, y 90–98% of the frame; frame 337 at 24 fps; covers crash \"crash\"; take impossible-day@collage]",
+        "image": "refs/image-1796171965322.png",
+        "images": [
+          "refs/image-1796171965322.png"
+        ],
+        "at": 1796171971071,
+        "done": {
+          "at": 1796173326129,
+          "reply": "The torn edges are now a sharp cut with a thin, crisp white core, no soft blur."
+        }
+      },
+      {
+        "id": "mx5efuh9ocm8",
+        "n": 67,
+        "start": 15.792,
+        "end": 15.833,
+        "text": "this scene part, remove it it shows for 2 seconds but show nothing\n[Area: x 5–99%, y 4–97% of the frame; frame 379 at 24 fps; covers crash \"crash\"; take impossible-day@collage]",
+        "at": 1796172012045,
+        "done": {
+          "at": 1796173326129,
+          "reply": "Gone: the black page no longer peels to an empty ink page. It slides away as the fact sheet slides in, on \"Yet that same math…\"."
+        }
+      },
+      {
+        "id": "mx5ehvkp0xrm",
+        "n": 68,
+        "start": 38.667,
+        "end": 38.708,
+        "text": "lets also fix typography hierarchy here, as it all same size and color and hard to get standing out parts\n[Area: x 6–14%, y 20–90% of the frame; frame 928 at 24 fps; covers pair \"pair\"; take the-coin@collage]",
+        "at": 1796172106778,
+        "done": {
+          "at": 1796173326129,
+          "reply": "Three levels now: the line strongest; START $50, where it begins, bold in ink; the scale ($ ticks, days, PRICE, DAY) smaller and pale."
+        }
+      },
+      {
+        "id": "mx5ekl284hjx",
+        "n": 69,
+        "start": 46.125,
+        "end": 46.167,
+        "text": "could we make all paper bent a bit like on ref, so it feel more realistic, and remove those small border from paper i see\n[Area: x 2–98%, y 12–97% of the frame; frame 1107 at 24 fps; covers pair \"pair\"; take the-coin@collage]",
+        "image": "refs/image-1796172191764.png",
+        "images": [
+          "refs/image-1796172191764.png"
+        ],
+        "at": 1796172233120,
+        "done": {
+          "at": 1796173326129,
+          "reply": "Every light sheet now has a gentle curl in its light (a little darker at the left edge, a sheen right of the middle, the right edge lifting), and the thin borders and the pages peeking out under sheets are gone, everywhere."
+        }
+      },
+      {
+        "id": "mx5en6iirmsf",
+        "n": 70,
+        "start": 62.917,
+        "end": 62.958,
+        "text": "us still did not fix that 1 frame shadow from H letter apearing , and coin should be dropped here with simulated animation of bouncing, apply such simulation everywhere in video\n[Area: x 24–68%, y 13–79% of the frame; frame 1510 at 24 fps; covers ruler \"ruler\"; take the-coin@collage]",
+        "at": 1796172354234,
+        "done": {
+          "at": 1796173326129,
+          "reply": "Every coin in the video now moves as a real one: dropped or tossed on a gravity arc, it lands, bounces two or three times lower each time, rocks and settles. Its shadow is now always its real one, and fades with the coin instead of switching on, so the H's shadow no longer pops in on any frame."
+        }
+      },
+      {
+        "id": "mx5epgpmlmlk",
+        "n": 71,
+        "start": 92.958,
+        "end": 93,
+        "text": "could we give to lenses and glass later in video a bit greeninsh blueish color like on ref\n[Area: x 7–93%, y 12–98% of the frame; frame 2231 at 24 fps; covers decade \"decade\"; take the-shape@collage]",
+        "image": "refs/image-1796172458218.png",
+        "images": [
+          "refs/image-1796172458218.png"
+        ],
+        "at": 1796172460762,
+        "done": {
+          "at": 1796173326129,
+          "reply": "The lenses and the glass pane now have a sea green-blue in their body and a deeper green at their edges, as thick glass has."
+        }
+      },
+      {
+        "id": "mx5esjfp1idb",
+        "n": 72,
+        "start": 351,
+        "end": 351.042,
+        "text": "feels liek pasted layer of image cause light from top rigth should not place shadows on newspaper stack on same right side\n[Area: x 39–54%, y 39–97% of the frame; frame 8424 at 24 fps; covers rule16 \"rule16\"; take the-rule-of-16@collage]",
+        "at": 1796172604261,
+        "done": {
+          "at": 1796173326129,
+          "reply": "The newspaper picture had its own shading on its right side; it is mirrored now, so its shade falls to the left, away from the light at the upper right."
+        }
+      },
+      {
+        "id": "mx5eup0czd4w",
+        "n": 73,
+        "start": 365.042,
+        "end": 365.083,
+        "text": "lets use same hand like written font like line \"just typical noise\"\n[Area: x 60–95%, y 44–63% of the frame; frame 8761 at 24 fps; covers rule16 \"rule16\"; take the-rule-of-16@collage]",
+        "at": 1796172704796,
+        "done": {
+          "at": 1796173326129,
+          "reply": "Normal day ≈1.0% and Today 1.2% are now in the same hand as \"just typical noise\"."
+        }
       }
     ],
-    "lastNote": 64
+    "lastNote": 73
   },
   "assetFolders": [
     "3D kit",

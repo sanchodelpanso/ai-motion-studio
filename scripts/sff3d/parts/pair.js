@@ -7,13 +7,15 @@ function _prChart(c, ox, vals, o) {
   for (let v = 48; v <= 60; v += 2) { c.moveTo(ox, Math.round(Y(v)) + .5); c.lineTo(ox + PW, Math.round(Y(v)) + .5); }
   for (let d = 0; d <= 100; d += 20) { c.moveTo(Math.round(X(d)) + .5, Y0 - PH); c.lineTo(Math.round(X(d)) + .5, Y0); }
   c.stroke(); c.strokeStyle = 'rgba(40,34,26,.8)'; c.lineWidth = 2; c.beginPath(); c.moveTo(ox, Y0 - PH); c.lineTo(ox, Y0); c.lineTo(ox + PW, Y0); c.stroke(); c.restore();
-  c.save(); c.font = SANS(31, 500); c.fillStyle = lab; c.textBaseline = 'middle'; c.textAlign = 'right';
-  for (let v = 48; v <= 60; v += 2) c.fillText('$' + v, ox - 12, Y(v) + 1);
-  c.textAlign = 'center'; for (let d = 0; d <= 100; d += 20) c.fillText(String(d), X(d), Y0 + 30);
+  // three levels (comment 68): the line strongest; START $50, where it begins, in ink; the scale small and pale
+  const quiet = lab === '#2B2824' ? '#958B7A' : lab;
+  c.save(); c.font = SANS(25, 400); c.fillStyle = quiet; c.textBaseline = 'middle'; c.textAlign = 'right';
+  for (let v = 48; v <= 60; v += 2) if (v !== 50) c.fillText('$' + v, ox - 12, Y(v) + 1);
+  c.textAlign = 'center'; for (let d = 0; d <= 100; d += 20) c.fillText(String(d), X(d), Y0 + 28);
   c.restore();
-  c.save(); c.translate(ox - 86, Y0 - PH / 2); c.rotate(-Math.PI / 2); caps2(c, 'Price', 0, 0, { size: 27, align: 'center', col: lab, w: 600 }); c.restore();
-  caps2(c, xl, ox + PW / 2, Y0 + 74, { size: 27, align: 'center', col: lab, w: 600, a: xa, track: .3 });
-  c.save(); c.font = SANS(21, 600); c.fillStyle = lab; c.textAlign = 'right'; c.textBaseline = 'middle'; try { c.letterSpacing = '.5px'; } catch (e) {} c.fillText('START', ox - 12, Y(50) - 25); c.restore();
+  c.save(); c.translate(ox - 80, Y0 - PH / 2); c.rotate(-Math.PI / 2); caps2(c, 'Price', 0, 0, { size: 22, align: 'center', col: quiet, w: 600, track: .6 }); c.restore();
+  caps2(c, xl, ox + PW / 2, Y0 + 66, { size: 22, align: 'center', col: quiet, w: 600, a: xa, track: .6 });
+  c.save(); c.fillStyle = lab; c.textAlign = 'right'; c.textBaseline = 'middle'; c.font = SANS(33, 700); c.fillText('$50', ox - 12, Y(50) + 1); c.font = SANS(19, 700); try { c.letterSpacing = '1px'; } catch (e) {} c.fillText('START', ox - 12, Y(50) - 26); c.restore();
   const pts = vals.map((v, d) => [X(d), Y(v)]);
   if (fill > 0) { c.save(); c.beginPath(); c.rect(ox, Y0 - PH * fill, PW, PH * fill); c.clip(); c.beginPath(); c.moveTo(pts[0][0], Y0); pts.forEach(q => c.lineTo(q[0], q[1])); c.lineTo(pts[100][0], Y0); c.closePath(); const g = c.createLinearGradient(0, Y0 - PH, 0, Y0); g.addColorStop(0, '#2C5BBB'); g.addColorStop(1, '#1B3C8C'); c.fillStyle = g; c.globalAlpha *= .95; c.fill(); c.restore(); }
   inkLine(c, pts, { col, lw: 7.5, k });

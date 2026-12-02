@@ -26,7 +26,7 @@
 {"id":"verdict-coin-k26","target":"verdict","verb":"keys","channel":"coin","keys":[[0,0],[0.588346,0],[0.597391,1,"eout"]],"start":{"at":0},"length":49.753,"by":"hand","moment":"at-0"}
 {"id":"verdict-strike-k27","target":"verdict","verb":"keys","channel":"strike","keys":[[0,0],[0.595401,0],[0.622375,1,"linear"]],"start":{"at":0},"length":49.753,"by":"hand","moment":"at-0"}
 {"id":"ruler-in-k28","target":"ruler","verb":"keys","channel":"in","keys":[[0,1]],"start":{"at":0},"length":49.753,"by":"hand","moment":"at-0"}
-{"id":"ruler-coin-k29","target":"ruler","verb":"keys","channel":"coin","keys":[[0,0],[0.658232,0],[0.674311,1,"linear"]],"start":{"at":0},"length":49.753,"by":"hand","moment":"at-0"}
+{"id":"ruler-coin-k29","target":"ruler","verb":"keys","channel":"coin","keys":[[0,0],[0.658232,0],[0.686371,1,"linear"]],"start":{"at":0},"length":49.753,"by":"hand","moment":"at-0"}
 {"id":"ruler-label-k30","target":"ruler","verb":"keys","channel":"label","keys":[[0,0],[0.754588,0],[0.764637,1,"eio"]],"start":{"at":0},"length":49.753,"by":"hand","moment":"at-0"}
 {"id":"ruler-walk-k31","target":"ruler","verb":"keys","channel":"walk","keys":[[0,0],[0.660684,0],[0.708219,1,"linear"]],"start":{"at":0},"length":49.753,"by":"hand","moment":"at-0"}
 {"id":"ruler-walkOut-k32","target":"ruler","verb":"keys","channel":"walkOut","keys":[[0,0],[0.734408,0],[0.750568,1,"eio"]],"start":{"at":0},"length":49.753,"by":"hand","moment":"at-0"}

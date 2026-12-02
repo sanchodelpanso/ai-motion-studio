@@ -45,7 +45,7 @@ export function build(style = '') {
   k('ruler', 'in', 0, 1);
   go('verdict', 'at.x', iff - .5, iff + .7, 800, -1700, 'eio'); go('verdict', 'in', iff + .6, iff + .8, 1, 0); go('pair', 'in', took + .3, took + .5, 1, 0);
  
-  go('ruler', 'coin', iff + .3, iff + 1.1, 0, 1, 'linear'); const just = T('just', 0, 'p0205'); go('ruler', 'label', just - .2, just + .3, 0, 1); const rnd = T('randomness'); go('ruler', 'walk', rnd - .1, T('market', 0, 'p0205') + .3, 0, 1, 'linear'); go('ruler', 'walkOut', T('daily', 0, 'p0205') + .4, just - .4, 0, 1);
+  go('ruler', 'coin', iff + .3, iff + 1.7, 0, 1, 'linear'); const just = T('just', 0, 'p0205'); go('ruler', 'label', just - .2, just + .3, 0, 1); const rnd = T('randomness'); go('ruler', 'walk', rnd - .1, T('market', 0, 'p0205') + .3, 0, 1, 'linear'); go('ruler', 'walkOut', T('daily', 0, 'p0205') + .4, just - .4, 0, 1);
   go('ruler', 'toss', just - .35, just + 1.4, 0, 1, 'linear');
   go('ruler', 'ruler', just + 1.6, just + 2.8, 0, 1, 'linear');
   k('ruler', 'slips', 0, 0); k('ruler', 'slips', coin2 - .1, 0); k('ruler', 'slips', often - .2, 4, 'linear');

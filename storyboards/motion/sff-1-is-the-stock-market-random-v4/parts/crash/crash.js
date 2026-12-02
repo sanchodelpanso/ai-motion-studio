@@ -15,7 +15,7 @@ function _crGrid(c, col, a) {
 }
 // the second style (the creator's frame 1): the date in serif on the desk; a torn black sheet with the days before and the
 // fall on it; a torn card with the bell; a pinned card with the years running by
-const _CRK = { px: 1120, py: 384, pw: 1080, ph: 1032, x0: 640, xf: 1050, x1: 1150, y0: 470, u: 13.4 };
+const _CRK = { px: 1215, py: 384, pw: 1270, ph: 1032, x0: 640, xf: 1050, x1: 1150, y0: 470, u: 13.4 };
 function _crCollage(c, p, ch, x, a) {
   const e = (v) => 1 - Math.pow(1 - clamp(v), 3), pk = clamp(ch.peel || 0), ln = clamp(ch.line || 0), pre = clamp(ch.pre === undefined ? 1 : ch.pre), tg = clamp(ch.tag || 0), dt = clamp(ch.date || 0), fg = clamp(ch.fig || 0), cb = clamp(ch.close || 0), bl = clamp(ch.model || 0), yr = ch.yrs || 0, K = _CRK, Y = (v) => K.y0 - v * K.u, go = pk < .5 ? 4 * pk * pk * pk : 1 - Math.pow(-2 * pk + 2, 3) / 2;
   c.save(); c.translate(-W / 2, -H / 2); c.globalAlpha *= a;
@@ -29,7 +29,7 @@ function _crCollage(c, p, ch, x, a) {
     // sheet runs up off the top of the frame, so it has no top edge)
     if (dt > 0) { c.save(); c.globalAlpha *= dt; c.font = SERIF(92, 700); c.fillStyle = KX.ink; c.textAlign = 'right'; c.textBaseline = 'middle'; try { c.letterSpacing = '1px'; } catch (e2) {} c.fillText('MONDAY,', 536, 104 + 8 * (1 - dt) - 300 * go); c.restore(); }
     // the torn black sheet, and the fall on it
-    sheet(c, K.px + 1500 * go, K.py - 40 * go, K.pw, K.ph, { lift: 16 + 60 * go, rot: .12 * go, kx: { torn: 'lb', dark: 1 } }, (g) => {
+    sheet(c, K.px + 1500 * go, K.py - 40 * go, K.pw, K.ph, { lift: 16 + 60 * go, rot: .12 * go, kx: { torn: 'lbr', dark: 1 } }, (g) => {
       g.translate(-K.px, -K.py);
       if (dt > 0) { g.save(); g.globalAlpha = dt; g.font = SERIF(92, 700); g.fillStyle = '#F4EFE4'; g.textAlign = 'left'; g.textBaseline = 'middle'; try { g.letterSpacing = '1px'; } catch (e2) {} g.fillText('19 OCT 1987', 668, 104 + 8 * (1 - dt)); g.restore(); }
       g.strokeStyle = 'rgba(160,170,180,.3)'; g.lineWidth = 2; g.beginPath(); for (let gx = 640; gx < 1660; gx += 118) { g.moveTo(gx, 190); g.lineTo(gx, 920); } for (let gy = 190; gy < 900; gy += 82) { g.moveTo(560, gy); g.lineTo(1700, gy); } g.stroke();
@@ -42,7 +42,7 @@ function _crCollage(c, p, ch, x, a) {
       if (cb > 0) { const q = fall[fall.length - 1]; g.save(); g.globalAlpha = cb; g.strokeStyle = '#F4EFE4'; g.lineWidth = 3; g.beginPath(); g.arc(q[0] + 4, q[1] + 14, 30 + 40 * (1 - cb), 0, Math.PI * 2); g.stroke(); g.font = SANS(40, 500); g.fillStyle = '#F4EFE4'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('4:00 PM', q[0] + 56, q[1] + 16); g.restore(); }
       // how far the coin and the bell would let a day go, marked on the fall
       const mark = (k, v, name, val, ry) => { if (k <= 0) return; const yy = Y(v), kk = e(k), fx = K.xf + (K.x1 - K.xf) * .12; g.save(); g.globalAlpha = k; g.strokeStyle = '#F4EFE4'; g.lineWidth = 2; g.beginPath(); g.moveTo(fx + 2, yy); g.lineTo(fx + 70, ry); g.lineTo(fx + 92, ry); g.stroke(); g.translate(16 * (1 - kk), 0); g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = SANS(31, 500); g.fillStyle = '#D9D3C5'; g.fillText(name, fx + 104, ry + 1); const nw = g.measureText(name).width; g.font = SANS(38, 700); g.fillStyle = '#FFFFFF'; g.fillText(val, fx + 104 + nw + 16, ry + 1); g.restore(); };
-      mark(tg, -3.2, 'A COIN', '−3.2%', 400); mark(clamp(ch.w1k || 0), -4.1, '1,000 YEARS', '−4.1%', 478); mark(clamp(ch.wuni || 0), -6.6, 'THE UNIVERSE', '−6.6%', 556);
+      mark(tg, -3.2, 'A COIN', '−3.2%', 400); mark(clamp(ch.w1k || 0), -4.1, '1,000 YEARS', '−4.1%', 478); mark(clamp(ch.wuni || 0), -6.6, 'WORST IN 13.8 BN YEARS', '−6.6%', 556);   // (the bell's worst day in the universe's life; the coin's mark is no longer shown: comment 65)
     });
     // the bell, on a torn card
     if (bl > 0) sheet(c, 330 - 900 * go, 654 + 70 * (1 - e(bl * 2)), 580, 440, { lift: 13, rot: -.008, a: clamp(bl * 3), kx: { torn: 'lrtb' } }, (g) => {

@@ -30,5 +30,5 @@
   "walkOut": {"kind":"progress","default":0,"about":"they leave"}
  },
  "code": {"file":"parts/ruler/ruler.js"},
- "made": {"by":"hand","at":1796170953152}
+ "made": {"by":"hand","at":1796173059182}
 }

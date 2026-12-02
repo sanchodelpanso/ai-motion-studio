@@ -39,7 +39,7 @@ function draw(c, p, ch, x) {
     caps2(c, 'Dow', 200, 92, { size: 50, w: 600, a: clamp(ch.l0 || 0) * g0, track: 1 });
     for (const [k, y, v, xe] of [[l0, yA, '820', _DC.x0], [l1, yB, '2,247', _DC.x1]]) { if (k <= 0) continue; c.save(); c.globalAlpha *= k; c.font = SANS(40, 600); c.fillStyle = DESK.ink; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(v, 182, y + 1); c.strokeStyle = '#2B2824'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(190, y); c.lineTo(206, y); c.stroke(); if (xe > 400) { c.setLineDash([10, 9]); c.lineWidth = 2; c.beginPath(); c.moveTo(206, y); c.lineTo(206 + (xe - 206) * e(k), y); c.stroke(); } c.restore(); }
     caps2(c, 'Oct 1977', 200, 776, { size: 36, w: 500, a: l0, track: .4 }); caps2(c, 'Oct 1987', 1440, 776, { size: 36, w: 500, align: 'right', a: l1, track: .4 }); }
-  { const cq = clamp(ch.coin || 0); if (cq > 0) coin3(c, 620, 330, 96, { turn: .5 + 1.0 * clamp(ch.coinT || 0), lift: 4 * 220 * clamp(ch.coinT || 0) * (1 - clamp(ch.coinT || 0)), a: cq }); }
+  { const cq = clamp(ch.coin || 0); if (cq > 0) { const M = coinPath(clamp(ch.coinT || 0), { h: 220 }); coin3(c, 620, 330, 96, { turn: .5 + M.fly, lift: M.lift, tilt: M.tilt, a: cq }); } }
   // the two lenses and what they weigh
   _dcLens(c, _DC.A, la, e); _dcLens(c, _DC.B, lb, e);
   _dcNote(c, 800, 760, ['+20 pts', 'at 800', '= +2.5%'], (ch.na || 0) * clamp(la * 3), _dcX(_DC.A) + 178, _dcY(DOW[_DC.A]) + 118);
