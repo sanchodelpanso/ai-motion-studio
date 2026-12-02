@@ -13,7 +13,7 @@ function _dcLens(c, day, k, e) {
 function _dcNote(c, x, y, lines, n, ax, ay) {
   // three lines of light capitals at a lens's lower right, and a fine leader with an elbow up to its rim
   if (n <= 0) return;
-  lines.forEach((l, i) => caps2(c, l, x, y + i * 55, { size: 50, w: 400, a: clamp(n - i), track: .3, col: '#3A342B' }));
+  lines.forEach((l, i) => { const last = i === lines.length - 1; caps2(c, l, x, y + i * 50 + (last ? 18 : 0), { size: last ? 66 : 40, w: last ? 700 : 400, a: clamp(n - i), track: last ? .2 : .6, col: last ? DESK.cobalt : '#7F7666' }); });   // (hierarchy: the sum small and pale, its result big)
   const k = clamp(n), ex = x - 64, ey = y + 2; c.save(); c.globalAlpha *= k; c.strokeStyle = '#3A342B'; c.lineWidth = 2.4; c.lineCap = 'round'; c.lineJoin = 'round';
   c.beginPath(); c.moveTo(x - 20, ey); c.lineTo(ex, ey); c.lineTo(ex + (ax - ex) * k, ey + (ay - ey) * k); c.stroke();
   const an = Math.atan2(ay - ey, ax - ex); c.translate(ex + (ax - ex) * k, ey + (ay - ey) * k); c.rotate(an); c.beginPath(); c.moveTo(-14, -7); c.lineTo(0, 0); c.lineTo(-14, 7); c.stroke(); c.restore();
@@ -46,7 +46,7 @@ function draw(c, p, ch, x) {
   _dcNote(c, 1236, 690, ['+20 pts', 'at 2,000', '= +1.0%'], (ch.nb || 0) * clamp(lb * 3), _dcX(_DC.B) - 92, _dcY(DOW[_DC.B]) + 198);
   // the long stretch between them, and how much of a jump the same 20 points is
   { const sp = clamp(ch.span || 0) * (1 - clamp(ch.ticks || 0) * 3); if (sp > 0) { const xa = _dcX(_DC.A), xb = _dcX(_DC.B), yy = 178; c.save(); c.globalAlpha *= clamp(sp * 3); c.strokeStyle = '#2B2824'; c.lineWidth = 3.4; c.lineCap = 'round'; c.beginPath(); const m = (xa + xb) / 2, w = (xb - xa) / 2 * e(sp); c.moveTo(m - w, yy); c.lineTo(m + w, yy); c.moveTo(m - w, yy - 14); c.lineTo(m - w, yy + 14); c.moveTo(m + w, yy - 14); c.lineTo(m + w, yy + 14); c.stroke(); c.restore(); } }
-  for (const [k, x1, y1, h] of [[clamp(ch.ar1 || 0) * clamp(la * 3), 1080, 892, 128], [clamp(ch.ar2 || 0) * clamp(lb * 3), 1512, 822, 51]]) if (k > 0) { c.save(); c.globalAlpha *= clamp(k * 3); c.strokeStyle = DESK.cobalt; c.lineWidth = 11; c.lineCap = 'round'; c.lineJoin = 'round'; const yt = y1 - h * e(k); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1, yt); c.moveTo(x1 - 16, yt + 18); c.lineTo(x1, yt); c.lineTo(x1 + 16, yt + 18); c.stroke(); c.restore(); }
+  for (const [k, x1, y1, h] of [[clamp(ch.ar1 || 0) * clamp(la * 3), 1112, 892, 128], [clamp(ch.ar2 || 0) * clamp(lb * 3), 1512, 822, 51]]) if (k > 0) { c.save(); c.globalAlpha *= clamp(k * 3); c.strokeStyle = DESK.cobalt; c.lineWidth = 11; c.lineCap = 'round'; c.lineJoin = 'round'; const yt = y1 - h * e(k); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1, yt); c.moveTo(x1 - 16, yt + 18); c.lineTo(x1, yt); c.lineTo(x1 + 16, yt + 18); c.stroke(); c.restore(); }
   // the days: on the line, then ticks on a zero line in date order, then stacked by size into their bins
   if (m1 > 0) {
     const k1 = eio(m1), stone = m2 > 0;

@@ -68,7 +68,7 @@ function draw(c, p, ch, x) {
     _cdBars(c, h4X(-4) - 30, 60, hs.map((h, b) => lerp(h, full[b], eio(bars))), { a: 1, tiles: bars <= 0 });
     if (bars <= 0 && n < 10) {
       const tot = coinDay(77, cur, 20), pct = tot * .2, b = (tot + 20) / 2;
-      hand(c, '= ' + (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct).toFixed(1) + '%', 800, 300, { size: 66, col: pct > 0 ? HT.h : pct < 0 ? HT.t : '#2A2A2C', align: 'center', k: clamp((f - .48) / .14), a: many * (1 - clamp((f - .95) / .05)) });
+      hand(c, '= ' + (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct).toFixed(1) + '%', 800, 318, { size: 96, col: pct > 0 ? HT.h : pct < 0 ? HT.t : '#2A2A2C', align: 'center', k: clamp((f - .48) / .14), a: many * (1 - clamp((f - .95) / .05)) });
       if (f > .6) _cdBox(c, h4X(-4) - 30 + b * 60, H4.base - cnt[b] * _CD_TILE, 60, '#1F3F93', (f - .6) / .32);
     }
   }

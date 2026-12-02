@@ -29,8 +29,9 @@ function draw(c, p, ch, x) {
     sheet(c, 800, 886 + up, 1080, 196, { lift: 13, r: 10, kx: { col: '#F6F0E1' } });
     caps2(c, 'last flip', 506, y0, { size: 41, w: 600, align: 'right', track: .4 }); caps2(c, 'this flip', 1094, y0, { size: 41, w: 600, track: .4 });
     c.save(); c.strokeStyle = '#1F1D1A'; c.lineWidth = 4; c.setLineDash([12, 9]); c.beginPath(); c.moveTo(640, y0 + 6); c.lineTo(640 + 320 * e(q1), y0 + 6); c.stroke(); c.restore();
-    c.save(); c.font = SANS(27, 500); const ask = 'does it remember?', w1 = c.measureText(ask).width; c.font = SANS(29, 800); const w2 = c.measureText('NO').width, gap = 46, x0 = 800 - (w1 + gap + w2) / 2, yt = y0 - 22; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#1F1D1A'; c.globalAlpha *= q1; c.font = SANS(27, 500); c.fillText(ask, x0, yt); c.globalAlpha *= q2; c.strokeStyle = '#1F1D1A'; c.lineWidth = 2.6; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x0 + w1 + 10, yt); c.lineTo(x0 + w1 + 36, yt); c.moveTo(x0 + w1 + 28, yt - 6); c.lineTo(x0 + w1 + 36, yt); c.lineTo(x0 + w1 + 28, yt + 6); c.stroke(); c.font = SANS(29, 800); c.fillText('NO', x0 + w1 + gap, yt); c.restore();
-    const nx = x0 + w1 + gap + w2 / 2;
+    // (hierarchy: the question small, its answer NO large, between the two coins)
+    c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#5E564A'; c.globalAlpha *= q1; c.font = SANS(21, 500); const qw = c.measureText('does it remember?').width; c.font = SANS(50, 800); const nw = c.measureText('NO').width, qx = 800 - (qw + 14 + nw) / 2; c.font = SANS(21, 500); c.textAlign = 'left'; c.fillText('does it remember?', qx, y0 - 22); c.globalAlpha *= q2; c.font = SANS(50, 800); c.fillStyle = DESK.crimson; c.fillText('NO', qx + qw + 14, y0 - 26); c.restore();
+    const nx = 848;
     if (q3 > 0) { hand(c, 'independent', nx + 60, y0 - 116, { size: 42, col: '#1F1D1A', k: clamp(q3 * 2) }); hand(c, 'coin flips', nx + 66, y0 - 76, { size: 42, col: '#1F1D1A', k: clamp(q3 * 2 - 1) }); handArrow(c, nx + 50, y0 - 112, nx, y0 - 44, q3, { col: '#1F1D1A', lw: 3, bend: -.3, head: 13 }); }
     coin3(c, 574, y0, 50, { turn: 0 }); { const M = coinPath(k2, { h: 170 }); coin3(c, 1026, y0, 50, { turn: .5 + 2 * M.fly, lift: M.lift, tilt: M.tilt }); }
   }

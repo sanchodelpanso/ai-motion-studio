@@ -9,12 +9,12 @@ function build(p, x) {
     const strip = () => { const cv = _cv(3200, 1840); let k = cv.getContext('2d'); const ed = (x, s) => { let v = 0; for (const [f, a] of [[1, 9], [2, 7], [3, 6], [5, 5], [9, 4], [17, 2.6], [31, 1.8], [63, 1.2]]) v += a * Math.sin(x / 3200 * Math.PI * 2 * f + hash(f, s) * 6.28); return v; };
       const slow = (x, s) => .5 + .3 * Math.sin(x * .0061 + s) + .2 * Math.sin(x * .017 + 2 * s), vn = (x, c, s) => { const i = Math.floor(x / c), f = x / c - i, u = f * f * (3 - 2 * f); return hash(i, s) * (1 - u) + hash(i + 1, s) * u - .5; }, rip = (x, s) => vn(x, 5, s) * 7 + vn(x, 17, s + 1) * 12 + (hash(x, s + 2) - .5) * 2;   // (the dark face is torn too: its white band narrows and widens, comment 58)
       const path = (d, fresh = true) => { if (fresh) k.beginPath(); else k.moveTo(0, 60 + ed(0, 3) + d * (.6 + 1.6 * slow(0, 1)) + rip(0, 5)); for (let x = 0; x <= 3200; x += 2) k.lineTo(x, 60 + ed(x, 3) + (d ? d * (.6 + 1.6 * slow(x, 1)) + rip(x, 5) : 2.4 * (hash(x, 6) - .5))); for (let x = 3200; x >= 0; x -= 2) k.lineTo(x, 1780 + ed(x, 8) - (d ? d * (.6 + 1.6 * slow(x, 4)) + rip(x, 7) : 2.4 * (hash(x, 9) - .5))); k.closePath(); };
-      const fibres = (d) => { k.save(); k.strokeStyle = '#4C525C'; k.lineCap = 'round'; for (let i = 0; i < 900; i++) { const x = hash(i, 71) * 3200, top = hash(i, 72) < .5, y = top ? 60 + ed(x, 3) + d * (.6 + 1.6 * slow(x, 1)) + rip(x, 5) : 1780 + ed(x, 8) - d * (.6 + 1.6 * slow(x, 4)) - rip(x, 7), a = hash(i, 73) * Math.PI * 2, l = 2 + 9 * hash(i, 74) * hash(i, 75); k.globalAlpha = .5 + .5 * hash(i, 76); k.lineWidth = .8 + .9 * hash(i, 77); k.beginPath(); k.moveTo(x, y); k.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); k.stroke(); } k.restore(); };
+      const fibres = (d) => { k.save(); k.strokeStyle = '#2C3138'; k.lineCap = 'round'; for (let i = 0; i < 900; i++) { const x = hash(i, 71) * 3200, top = hash(i, 72) < .5, y = top ? 60 + ed(x, 3) + d * (.6 + 1.6 * slow(x, 1)) + rip(x, 5) : 1780 + ed(x, 8) - d * (.6 + 1.6 * slow(x, 4)) - rip(x, 7), a = hash(i, 73) * Math.PI * 2, l = 2 + 9 * hash(i, 74) * hash(i, 75); k.globalAlpha = .5 + .5 * hash(i, 76); k.lineWidth = .8 + .9 * hash(i, 77); k.beginPath(); k.moveTo(x, y); k.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); k.stroke(); } k.restore(); };
       // the black band lies on the desk (the creator, 2026-12-02, at last: "dark paper on top of white, but its torn part
       // not white: the same black paper, lit differently"): its torn edges show its core, a few shades lighter, and it
       // throws its shadow on the desk
-      k.save(); k.shadowColor = 'rgba(52,42,28,.5)'; k.shadowBlur = 26; k.shadowOffsetX = -10; k.shadowOffsetY = 14; path(0); k.fillStyle = '#383D46'; k.fill(); k.restore();
-      k.save(); path(0); k.clip(); for (let i = 0; i < 2600; i++) { const x = hash(i, 81) * 3200, y = hash(i, 82) * 1840; k.globalAlpha = .25 + .3 * hash(i, 83); k.fillStyle = hash(i, 84) < .5 ? '#4A505A' : '#2A2E35'; k.fillRect(x, y, 1 + 5 * hash(i, 85), 1); } k.restore();   // (the core's fibre)
+      k.save(); k.shadowColor = 'rgba(52,42,28,.5)'; k.shadowBlur = 26; k.shadowOffsetX = -10; k.shadowOffsetY = 14; path(0); k.fillStyle = '#23272E'; k.fill(); k.restore();
+      k.save(); path(0); k.clip(); for (let i = 0; i < 2600; i++) { const x = hash(i, 81) * 3200, y = hash(i, 82) * 1840; k.globalAlpha = .25 + .3 * hash(i, 83); k.fillStyle = hash(i, 84) < .5 ? '#2E333B' : '#1B1F25'; k.fillRect(x, y, 1 + 5 * hash(i, 85), 1); } k.restore();   // (the core's fibre)
       path(17); k.fillStyle = KX.dark; k.fill(); fibres(17);
       k.save(); path(17); k.clip(); k.strokeStyle = 'rgba(150,160,170,.16)'; k.lineWidth = 2; k.beginPath(); for (let gx = 0; gx <= 3200; gx += 160) { k.moveTo(gx, 0); k.lineTo(gx, 1840); } for (let gy = 40; gy < 1840; gy += 160) { k.moveTo(0, gy); k.lineTo(3200, gy); } k.stroke(); k.restore();
       const t = pdCanvasTex(cv); t.wrapS = THREE.RepeatWrapping; t.repeat.set(12, 1); return t; };
@@ -28,5 +28,7 @@ function update(o, p, ch, x) {
   if (PD.tick !== x) { PD.tick = x; PD.order = 0; } pdWorld((p && p.style) || '');
   const U = o.userData, d = clamp(ch.dark || 0), gr = clamp(ch.grid || 0);
   U.grid.visible = gr > 0; U.grid.material.opacity = gr; U.grid.renderOrder = ++PD.order;
-  U.dark.visible = d > 0; U.dark.material.opacity = d; U.dark.renderOrder = ++PD.order; 
+  U.dark.visible = d > 0; U.dark.renderOrder = ++PD.order;
+  // in the second style the dark band is a sheet: it slides in from below and away again, never fades (comment 79)
+  if (p && p.style === 'collage') { const s = d * d * (3 - 2 * d); U.dark.material.opacity = 1; U.dark.position.z = 130 + (1 - s) * 1250; } else U.dark.material.opacity = d;
 }

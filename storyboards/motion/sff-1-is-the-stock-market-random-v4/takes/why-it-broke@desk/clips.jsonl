@@ -18,8 +18,8 @@
 {"id":"desk-gx-k18","target":"desk","verb":"keys","channel":"gx","keys":[[0,2970],[0.00255,2970],[0.033147,0,"eio"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
 {"id":"desk-dark-k19","target":"desk","verb":"keys","channel":"dark","keys":[[0,1],[0.019123,1],[0.029323,0,"eio"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
 {"id":"light-k-k20","target":"light","verb":"keys","channel":"k","keys":[[0,0],[0.020398,0],[0.033147,1,"eio"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
-{"id":"fat-in-k21","target":"fat","verb":"keys","channel":"in","keys":[[0,0],[0.021673,0],[0.033147,1,"eio"],[0.328323,1],[0.329598,0,"eio"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
-{"id":"fat-grow-k22","target":"fat","verb":"keys","channel":"grow","keys":[[0,0],[0.024223,0],[0.066294,1,"linear"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
+{"id":"fat-in-k21","target":"fat","verb":"keys","channel":"in","keys":[[0,0],[0.02741,0],[0.035697,1,"eio"],[0.328323,1],[0.329598,0,"eio"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
+{"id":"fat-grow-k22","target":"fat","verb":"keys","channel":"grow","keys":[[0,0],[0.029323,0],[0.066294,1,"linear"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
 {"id":"fat-curve-k23","target":"fat","verb":"keys","channel":"curve","keys":[[0,0],[0.058645,0],[0.086527,1,"linear"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
 {"id":"fat-mid-k24","target":"fat","verb":"keys","channel":"mid","keys":[[0,0],[0.1338,0],[0.151648,1,"linear"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}
 {"id":"fat-tails-k25","target":"fat","verb":"keys","channel":"tails","keys":[[0,0],[0.201203,0],[0.220327,1,"linear"]],"start":{"at":0},"length":78.438,"by":"hand","moment":"at-0"}

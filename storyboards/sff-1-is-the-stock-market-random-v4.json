@@ -3907,9 +3907,81 @@
           "at": 1796173326129,
           "reply": "Normal day ≈1.0% and Today 1.2% are now in the same hand as \"just typical noise\"."
         }
+      },
+      {
+        "id": "mx5ff72l12yn",
+        "n": 74,
+        "start": 258.333,
+        "end": 258.375,
+        "text": "why dark part of wooden ruller is light?\n[Area: x 8–27%, y 91–98% of the frame; frame 6200 at 24 fps; covers bell \"bell\"; take the-rule-of-16@collage]",
+        "at": 1796173661325,
+        "done": {
+          "at": 1796174507212,
+          "reply": "The wooden ruler's side took light from the room's reflections, so the side away from the window was bright. It now takes none and is a darker wood, in shade."
+        }
+      },
+      {
+        "id": "mx5fg8nwqdnp",
+        "n": 75,
+        "start": 303.958,
+        "end": 304,
+        "text": "could we make those feel like made from some plastic material similar to dice\n[Area: x 27–38%, y 47–60% of the frame; frame 7295 at 24 fps; take the-rule-of-16@collage]",
+        "at": 1796173710044,
+        "done": {
+          "at": 1796174507212,
+          "reply": "The day tiles are now moulded plastic like dice: thicker, with rounded edges and a clear glossy coat."
+        }
+      },
+      {
+        "id": "mx5fhqpt0pkm",
+        "n": 76,
+        "start": 349.75,
+        "end": 349.792,
+        "text": "something wrong with shadows for this 3 blue rectangles here\n[Area: x 68–71%, y 56–87% of the frame; frame 8394 at 24 fps; covers rule16 \"rule16\"; take the-rule-of-16@collage]",
+        "at": 1796173780097,
+        "done": {
+          "at": 1796174507212,
+          "reply": "The three bars are now cut blue card lying on the cards, each with the same soft shadow down-left as every other sheet; the dashed line of the first bar's height now runs under the bars instead of across the middle one."
+        }
+      },
+      {
+        "id": "mx5fiedap30e",
+        "n": 77,
+        "start": 348.125,
+        "end": 348.167,
+        "text": "same as before text hierarchy issue\n[Area: x 8–93%, y 20–64% of the frame; frame 8355 at 24 fps; covers rule16 \"rule16\"; take the-rule-of-16@collage]",
+        "at": 1796173810750,
+        "done": {
+          "at": 1796174507212,
+          "reply": "Three levels on each card now: the name small and pale; the year's volatility the card's one big figure with A YEAR small under it; ÷ 16 in blue; and the day's swing on the bar the largest of all. I also went through every scene for the same issue (see the other replies in this round): the day slips, the lens notes, the coin total, NO under the pushes and the drops chart."
+        }
+      },
+      {
+        "id": "mx5fkyek7hko",
+        "n": 78,
+        "start": 6.333,
+        "end": 6.375,
+        "text": "bottom should not be torn down\n[Area: x 35–100%, y 90–100% of the frame; frame 152 at 24 fps; covers crash \"crash\"; take impossible-day@collage]",
+        "at": 1796173930028,
+        "done": {
+          "at": 1796174507212,
+          "reply": "The black sheet now runs off the foot of the frame as it does at the top: no torn bottom edge."
+        }
+      },
+      {
+        "id": "mx5fm3o1k9a2",
+        "n": 79,
+        "start": 457.458,
+        "end": 457.5,
+        "text": "incorrect transition\n[Area: x 9–83%, y 11–97% of the frame; frame 10979 at 24 fps; covers desk \"desk\"; take why-it-broke@collage]",
+        "at": 1796173983505,
+        "done": {
+          "at": 1796174507212,
+          "reply": "The black band no longer fades out with a pale rectangle showing through: it slides down off the page as a sheet, and the histogram comes in once it has gone."
+        }
       }
     ],
-    "lastNote": 73
+    "lastNote": 79
   },
   "assetFolders": [
     "3D kit",

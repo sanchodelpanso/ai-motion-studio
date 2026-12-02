@@ -2905,7 +2905,7 @@ function brassRuler(c, x, y, w, h, o = {}) {
   if (g.userData.key !== key) {
     g.userData.key = key; const q = Math.min(2.4, 4096 / w); cv.width = Math.round(w * q); cv.height = Math.round(h * q); const k = cv.getContext('2d'); k.setTransform(q, 0, 0, q, 0, 0);
     if (wood) woodRule2d(k, w, h, { ...o, x0: x0 - x }); else brassRuler2d(k, 0, 0, w + .001, h, { ...o, a: 1, x0: x0 - x });
-    if (wood) { g.material[2].roughness = .85; g.material[2].metalness = 0; g.material[2].envMapIntensity = .05; g.material[0].color.set('#B98A54'); g.material[0].metalness = 0; g.material[0].roughness = .9; }
+    if (wood) { g.material[2].roughness = .85; g.material[2].metalness = 0; g.material[2].envMapIntensity = .05; g.material[0].color.set('#9A6E3E'); g.material[0].metalness = 0; g.material[0].roughness = .9; g.material[0].envMapIntensity = .02; }   // (its sides take no light from the room's reflections: the side away from the window is in shade, comment 74)
     g.userData.top.map.dispose(); g.userData.top.map = pdCanvasTex(cv); g.userData.top.needsUpdate = true;
   }
   g.position.set(at.x, S.top, at.z); g.rotation.y = -at.rot; g.scale.set(w * at.s, T, h * at.s); pdAlpha(g, al);
@@ -3002,15 +3002,16 @@ function marker(c, pts, o = {}) {
   inkLine(c, P2, { col, lw, a: a * .88, k }); inkLine(c, P2.map(q => [q[0] + .6, q[1] + .8]), { col, lw: lw * .5, a: a * .5, k });
 }
 /** Small tiles of card lying on the page: list [{x, y, s, h, col, lift, turn}] (page px, s its side); up to 256 of them. Ink on them: pdAbove. */
+// (the tiles are moulded plastic, like dice, with rounded edges and a clear coat: comment 75)
 function tiles3(c, list, o = {}) {
   if (!pdMine(c) || !list.length) return;
   const S = PD.cur, al = clamp(o.a ?? 1) * c.globalAlpha; if (al <= 0) return;
-  const im = pdPool('tiles', () => { const geo = new ADD.RoundedBoxGeometry(1, 1, 1, 2, .07); geo.translate(0, .5, 0); const mt = pdLit(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .9, metalness: 0 })), m = new THREE.InstancedMesh(geo, mt, 256); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.renderOrder = 5000; m.setColorAt(0, new THREE.Color('#fff')); return m; });
+  const im = pdPool('tiles', () => { const geo = new ADD.RoundedBoxGeometry(1, 1, 1, 4, .16); geo.translate(0, .5, 0); const mt = pdLit(new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .38, metalness: 0, clearcoat: .7, clearcoatRoughness: .18, envMap: PD.env, envMapIntensity: .22 })), m = new THREE.InstancedMesh(geo, mt, 256); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.renderOrder = 5000; m.setColorAt(0, new THREE.Color('#fff')); return m; });
   let n = 0;
-  for (const t of list.slice(0, 256)) { const at = pdAt(c, t.x, t.y), s = t.s * at.s; __pdM4.compose(__pdP.set(at.x, S.top + (t.lift || 0) * at.s, at.z), __pdQ.setFromAxisAngle(__pdV.set(1, 0, 0), t.turn || 0), __pdS.set(s, (t.h ?? 6) * at.s, s)); im.setMatrixAt(n, __pdM4); im.setColorAt(n, __pdC.set(t.col)); n++; }
+  for (const t of list.slice(0, 256)) { const at = pdAt(c, t.x, t.y), s = t.s * at.s; __pdM4.compose(__pdP.set(at.x, S.top + (t.lift || 0) * at.s, at.z), __pdQ.setFromAxisAngle(__pdV.set(1, 0, 0), t.turn || 0), __pdS.set(s, (t.h ?? o.h ?? 6) * at.s, s)); im.setMatrixAt(n, __pdM4); im.setColorAt(n, __pdC.set(t.col)); n++; }
   im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
   im.material.transparent = al < 1; im.material.opacity = al; im.castShadow = al > .4; S.seq.push(im);
-  S.top += 6.4;
+  S.top += Math.max(...list.slice(0, 256).map(t => t.h ?? o.h ?? 6)) + .4;
 }
 
 
@@ -3071,7 +3072,8 @@ function kxTorn(sides, pw, ph) {
   mg.restore();
   // a dark sheet's own torn edge (the creator, 2026-12-02: "dark paper on top of white, but its torn part not white:
   // the same black paper, lit differently"): the picture's fibres, in a black a few shades lighter than its face
-  const core = _cv(pw, ph), kg = core.getContext('2d'); kg.drawImage(full, 0, 0); kg.globalCompositeOperation = 'multiply'; kg.fillStyle = '#3A4049'; kg.fillRect(0, 0, pw, ph); kg.globalCompositeOperation = 'destination-in'; kg.drawImage(full, 0, 0);
+  // (darker and crisp, not the picture's soft fluff: the creator, "a bit darker torn edge and less blurry and smudged")
+  const core = _cv(pw, ph), kg = core.getContext('2d'); kg.drawImage(full, 0, 0); { const ci = kg.getImageData(0, 0, pw, ph), ca = ci.data; for (let i = 0; i < ca.length; i += 4) { const lum = (ca[i] + ca[i + 1] + ca[i + 2]) / 765, t2 = 30 + 14 * (lum - .85) * 4; ca[i] = t2; ca[i + 1] = t2 + 4; ca[i + 2] = t2 + 10; ca[i + 3] = ca[i + 3] > 150 ? 255 : 0; } kg.putImageData(ci, 0, 0); }
   const out = { full, body: m, core }; __kxTorn.set(key, out); if (__kxTorn.size > 24) __kxTorn.delete(__kxTorn.keys().next().value); return out;
 }
 /** A flat thing of any outline: paint(g, q) fills a canvas (local units, its middle at 0, 0); its shadow is its own outline's. */

@@ -20,9 +20,9 @@ export function build(style = '') {
   k('camera', 'view', 0, [-1982, 556, 1.02]); k('camera', 'view', .2, [-1982, 556, 1.02]); k('camera', 'view', 2.6, [800, 450, 1], 'eio');
   k('desk', 'gx', 0, 2970); k('desk', 'gx', .2, 2970); k('desk', 'gx', 2.6, 0, 'eio');
   go('edges', 'in', 1.0, 1.9, 1, 0); go('desk', 'dark', 1.5, 2.3, 1, 0); k('light', 'k', 0, 0); go('light', 'k', 1.6, 2.6, 0, 1);
-  k('fat', 'in', 0, 0); go('fat', 'in', 1.7, 2.6, 0, 1);
+  k('fat', 'in', 0, 0); go('fat', 'in', 2.15, 2.8, 0, 1);   // (only once the black sheet has slid off: comment 79)
   // the page is never still while the histogram is recalled: its bars rise from the middle outwards, the curve is drawn over them again
-  k('fat', 'grow', 0, 0); go('fat', 'grow', 1.9, 5.2, 0, 1, 'linear'); k('fat', 'curve', 0, 0); go('fat', 'curve', 4.6, look + 2.2, 0, 1, 'linear');
+  k('fat', 'grow', 0, 0); go('fat', 'grow', 2.3, 5.2, 0, 1, 'linear'); k('fat', 'curve', 0, 0); go('fat', 'curve', 4.6, look + 2.2, 0, 1, 'linear');
   X.beat(0, ['fat'], 'back to the ten-year histogram, before Black Monday');
   // 6a · the middle, the edges, fat tails
   const mid = T('middle'), taller = T('taller'), edg = T('edges'), stick = T('stick'), fat = T('fat');
