@@ -1,0 +1,16 @@
+{
+ "$name": "rule10",
+ "about": "The formula once more, in frame pixels: its average lifted on an arrow, or the square of the swing made small.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "up": {"kind":"progress","default":0,"about":"the average lifted"},
+  "square": {"kind":"progress","default":0,"about":"the square of the swing"},
+  "shrink": {"kind":"progress","default":0,"about":"it shrinks"},
+  "l1": {"kind":"progress","default":0,"about":"unused"},
+  "l2": {"kind":"progress","default":0,"about":"unused"}
+ },
+ "code": {"file":"parts/rule10/rule10.js"},
+ "made": {"by":"hand","at":1796174814225}
+}

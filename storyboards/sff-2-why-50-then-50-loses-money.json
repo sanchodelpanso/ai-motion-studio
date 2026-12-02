@@ -1,155 +1,1609 @@
 {
-  "version": 1,
-  "id": "sff-2-why-50-then-50-loses-money",
-  "title": "Why +50% Then −50% Loses Money",
-  "kicker": "Outline · 15 minutes · returns multiply, and swings eat growth",
-  "lede": "A coin game wins 5% a flip on average and ruins almost everyone who plays it. Returns multiply, they do not add, so the typical path falls behind the average. Logs turn the multiplying into adding, and show how much growth a swing costs.",
-  "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 2). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
-  "duration": 900,
-  "legend": [
-    { "color": "#1E4D8C", "label": "Cobalt blue: the model, the average, the expectation" },
-    { "color": "#9A958C", "label": "Warm stone: what actually happened, the typical outcome" },
-    { "color": "#C2272D", "label": "Deep crimson (hatched on zones): the tail, the loss, ruin" },
-    { "color": "#14171F", "label": "Deep ink and warm greys on sunlit alabaster: editorial serif, axes, labels" }
-  ],
-  "categories": {
-    "hook": { "label": "Hook", "color": "#14171F" },
-    "mechanism": { "label": "Mechanism", "color": "#1E4D8C" },
-    "beat": { "label": "Story beat", "color": "#9A958C" },
-    "twist": { "label": "Twist", "color": "#C2272D" },
-    "formula": { "label": "Formula", "color": "#1E4D8C" },
-    "close": { "label": "Close", "color": "#5C5852" }
+ "version": 1,
+ "id": "sff-2-why-50-then-50-loses-money",
+ "title": "Why +50% Then −50% Loses Money",
+ "kicker": "Built · 10:11 · the two returns on a fund's fact sheet, and the hidden tax between them",
+ "lede": "Gain 50%, lose 50%, and a quarter is gone. The Nasdaq did it for real: five years averaging +8.7% turned $100 into $91. Returns multiply, so every up and down leaves a missing square, as wide as the swing. A coin that wins 5% a flip on average takes its typical player to fifty-two cents, because the average belongs to a room of 1,024 players. On a log ruler the two drift apart; the swing alone sets how fast: volatility drag, half the swing squared. The rule lands on 98 real years of American stocks, works in your head (square it, halve it), and explains the gap between the two returns on the sheet.",
+ "source": "Script v3, 2026-12-01 (the creator's script v2 revised after episode 1, Is the Stock Market Random?, board sff-1-is-the-stock-market-random-v4), with the creator's review of the same day folded in. Voiced 2026-12-02 with episode 1's narrator (VoiceStudio, VoxCPM2) and built the same day from the creator's six keyframe sheets (docs/statistics-for-finance/ep2/refs) in episode 1's world: the 3D paper desk, the collage takes (scripts/sff3d/ep2), music from episode 1's beds. The sentence-and-picture sheet, the build record and the deliberate differences from the keyframes: docs/statistics-for-finance/ep2/plan.md. Script v2 and its board: renders/backups/sff2-v2-before-ep1-revision-2026-12-01.",
+ "duration": 611.469,
+ "legend": [
+  {
+   "color": "#2450A6",
+   "label": "Deep cobalt: only the average and the model (the average line, the bell, the rule), and notes in the hand about them"
   },
-  "chapters": [
-    { "id": "hook", "name": "Hook", "title": "The winning coin game" },
-    { "id": "mechanism", "name": "Mechanism", "title": "Returns multiply" },
-    { "id": "twist", "name": "Twist", "title": "Volatility drag" },
-    { "id": "close", "name": "Close", "title": "The fact sheet: compound return" }
-  ],
-  "entities": [
-    { "id": "coin", "name": "The coin", "means": "heads, your money grows 50%; tails, it shrinks 40%" },
-    { "id": "ledger", "name": "The multiplication ledger", "means": "right-aligned ledger columns with a sum rule: 1.00, ×1.50, ×0.60, 0.90" },
-    { "id": "paths", "name": "The fan of paths", "means": "a thousand wealth paths from 1.00, with the average (cobalt) and the typical path (warm stone)" },
-    { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
-    { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's tearsheet; this episode stamps compound return beside average return" }
-  ],
-  "brief": {
-    "topic": "Why +50% then −50% loses money: returns multiply, they do not add, so the typical path falls behind the average; logs turn multiplying into adding; the more a return swings, the more growth it loses (volatility drag).",
-    "objective": "The viewer can explain why an average return overstates what money actually does, read a path on a log scale, and estimate growth as average return minus half the variance.",
-    "minutes": 15,
-    "language": "English",
-    "hook": { "mode": "supplied", "text": "A coin game. Heads, your money grows 50%; tails, it shrinks 40%. The average result of each flip is a 5% gain, yet almost everyone who keeps playing ends near zero." },
-    "notes": [
-      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a puzzle, never a definition; every sentence has its picture and reads with the sound off; education, not advice.",
-      "MECHANISM: returns multiply, they do not add → the typical path falls behind the average → logs turn multiplying into adding.",
-      "TWIST: the more a return swings, the more growth it loses: volatility drag.",
-      "FORMULA: growth rate ≈ average return − variance / 2. Decimals on screen (0.20² / 2 = 0.02 = 2%), because whole percentages give nonsense here.",
-      "NAMED IN PASSING: the lognormal shape of prices; geometric mean as the name for the typical growth rate.",
-      "SECOND BEAT: a fund gains 100% and then loses 50%. Its average return is +25% a year and the money is exactly where it started.",
-      "FRAME: the fan of paths with the average and the typical path on the page; the multiplication ledger (1.00, ×1.50, ×0.60, 0.90) and the formula card as slips. Wealth starts at 1.00 and can never go below zero: on a linear axis the typical path flattens against 0, and the axis then switches to a log scale. The formula card first works the game's own numbers, 0.05 − 0.45² / 2 ≈ −0.05 (exact 5.1% a flip); the 0.20² / 2 = 2% example comes later.",
-      "FACT SHEET STAMP: compound return 8.2% beside average return 9.4%. Blind spot: the average is the one that gets advertised.",
-      "WATCH OUT: many tiny channels have made \"your average return is a lie\" videos with no views. The title and hook must not sound like theirs.",
-      "LOOK: sunlit alabaster ground, flat 2D vector charts; cobalt for the average, warm stone for the typical path, crimson hatching for loss.",
-      "TITLES TO TEST: \"Why +50% Then −50% Loses Money\" · \"The Winning Bet That Makes Everyone Poor\"."
-    ],
-    "leaveOut": [
-      "The lognormal distribution beyond a name",
-      "Bet sizing (episode 7)",
-      "Formal hypothesis tests, time series models, anything that reads as a trading recommendation"
-    ]
+  {
+   "color": "#A9C1E6",
+   "label": "Pale blue, ink edge: a gain (heads, a player ahead, the piece that grew)"
   },
-  "scenes": [
-    {
-      "id": "hook-coin-game", "title": "The winning game that ruins you", "short": "The coin game",
-      "start": 0, "end": 70, "category": "hook", "chapter": "hook", "hero": true,
-      "camera": { "shot": "Full page: the coin and a single wealth path", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the coin" },
-      "narration": [],
-      "purpose": "Open on the puzzle: each flip gains 5% on average, yet nearly every player ends near zero.",
-      "visuals": ["A coin with its two outcomes written beside it.", "One player's wealth path flip by flip, sinking toward zero."],
-      "motion": [], "onScreen": ["HEADS +50%", "TAILS −40%", "AVERAGE +5% A FLIP"],
-      "keep": ["Heads +50%, tails −40%", "The average of each flip is +5%"],
-      "composition": "Coin at the left, the path across the page.",
-      "link": "How can a winning bet lose?", "thumb": 0.7
-    },
-    {
-      "id": "fund-round-trip", "title": "+100%, then −50%", "short": "The round trip",
-      "start": 70, "end": 150, "category": "beat", "chapter": "hook",
-      "camera": { "shot": "Home frame: two bars of a fund's years, a ledger slip at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The ledger slip slides in" },
-      "narration": [],
-      "purpose": "The same puzzle in a fund's clothes: an average return of +25% a year and not a cent gained.",
-      "visuals": ["A fund doubles in year one and halves in year two.", "The ledger averages +100% and −50% to +25%; the money line ends where it began."],
-      "motion": [], "onScreen": ["+100%", "−50%", "AVERAGE +25%", "1.00 → 1.00"],
-      "keep": ["Average return +25% a year; the money is exactly where it started"],
-      "composition": "The two years on the page, the ledger slip at the right.", "thumb": 0.7
-    },
-    {
-      "id": "multiplication-ladder", "title": "Returns multiply", "short": "The ladder",
-      "start": 150, "end": 300, "category": "mechanism", "chapter": "mechanism",
-      "camera": { "shot": "Home frame: the multiplication ledger large", "angle": "Flat, straight on", "move": "Holds", "transition": "The ledger slides to the centre" },
-      "narration": [],
-      "purpose": "Returns multiply, they do not add: one win and one loss of the coin game leave 0.90.",
-      "visuals": ["A ledger ladder: 1.00, ×1.50, ×0.60, 0.90.", "The adding version (+50, −40 = +10) is struck through beside it."],
-      "motion": [], "onScreen": ["1.00", "× 1.50", "× 0.60", "0.90"],
-      "keep": ["1.00 × 1.50 × 0.60 = 0.90"],
-      "establishes": ["A gain and a loss do not cancel; they multiply."],
-      "composition": "The ledger as the one object on the page.", "thumb": 0.8
-    },
-    {
-      "id": "thousand-paths", "title": "A thousand players", "short": "A thousand paths",
-      "start": 300, "end": 450, "category": "mechanism", "chapter": "mechanism", "hero": true,
-      "camera": { "shot": "Full page: the fan of a thousand paths", "angle": "Flat, straight on", "move": "Holds", "transition": "The ledger slides back to a slip; the paths draw" },
-      "narration": [],
-      "purpose": "The episode's main picture: a few winners drag the average up while the typical path sinks.",
-      "visuals": ["A thousand wealth paths start at 1.00.", "The cobalt average climbs, carried by a handful of paths.", "The warm stone typical path sinks; most paths crowd the floor."],
-      "motion": [], "onScreen": ["AVERAGE", "TYPICAL PLAYER", "1.00"],
-      "keep": ["Wealth starts at 1.00 and can never go below zero"],
-      "establishes": ["The average is real but almost nobody gets it."],
-      "composition": "The fan across the whole page.", "thumb": 0.8
-    },
-    {
-      "id": "log-scale", "title": "Logs turn multiplying into adding", "short": "The log scale",
-      "start": 450, "end": 570, "category": "mechanism", "chapter": "mechanism",
-      "camera": { "shot": "Full page: the same fan as its axis changes", "angle": "Flat, straight on", "move": "Holds", "transition": "The vertical axis re-rules itself; no cut" },
-      "narration": [],
-      "purpose": "On a linear axis the typical path flattens against 0. Switch the axis to a log scale: multiplying becomes straight-line adding, and the typical path is a straight slope down. Name the geometric mean and the lognormal shape in passing.",
-      "visuals": ["The linear axis: the typical path flat against zero.", "The axis ticks slide to 0.01, 0.1, 1, 10, 100.", "The typical path straightens into a line."],
-      "motion": [], "onScreen": ["LOG SCALE", "×10", "÷10"],
-      "establishes": ["On a log scale, equal steps mean equal multiplications."],
-      "composition": "The chart takes the whole page.", "thumb": 0.7
-    },
-    {
-      "id": "volatility-drag", "title": "The bigger the swing, the bigger the loss", "short": "Volatility drag",
-      "start": 570, "end": 690, "category": "twist", "chapter": "twist", "hero": true,
-      "camera": { "shot": "Home frame: two games with the same average side by side", "angle": "Flat, straight on", "move": "Holds", "transition": "A second path draws beside the first" },
-      "narration": [],
-      "purpose": "The twist: keep the average the same, widen the swing, and growth falls. The gap is volatility drag.",
-      "visuals": ["A calm game and a wild game with one average.", "The gap between the average and the typical path, hatched in crimson, widens with the swing."],
-      "motion": [], "onScreen": ["SAME AVERAGE", "VOLATILITY DRAG"],
-      "establishes": ["Swing itself costs growth."],
-      "composition": "The two games on the page; the gap is the subject.", "thumb": 0.7
-    },
-    {
-      "id": "growth-formula", "title": "Average minus half the variance", "short": "The formula",
-      "start": 690, "end": 820, "category": "formula", "chapter": "twist",
-      "camera": { "shot": "Home frame: the paths at the left, the formula card at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The formula card slides in" },
-      "narration": [],
-      "purpose": "Build the one formula from the picture and work the coin game's own numbers first, then a market-sized example.",
-      "visuals": ["The formula card assembles: growth ≈ average − variance / 2.", "The game: 0.05 − 0.45² / 2 ≈ −0.05.", "Later: 0.20² / 2 = 0.02 = 2%."],
-      "motion": [], "onScreen": ["GROWTH ≈ AVERAGE − VARIANCE / 2", "0.05 − 0.45² / 2 ≈ −0.05", "0.20² / 2 = 0.02"],
-      "keep": ["Decimals on screen, not whole percentages", "The game loses about 5% a flip (exact 5.1%)"],
-      "composition": "Chart left, formula card and ledger right.", "thumb": 0.7
-    },
-    {
-      "id": "fact-sheet-compound", "title": "Compound return, stamped", "short": "Fact sheet",
-      "start": 820, "end": 900, "category": "close", "chapter": "close",
-      "camera": { "shot": "The fund fact sheet laid on the page", "angle": "Flat, straight on", "move": "Holds", "transition": "The sheet slides onto the page" },
-      "narration": [],
-      "purpose": "Stamp compound return beside average return with its blind spot, then the closing lines.",
-      "visuals": ["The fact sheet with volatility already on it.", "COMPOUND RETURN 8.2% is stamped beside AVERAGE RETURN 9.4%."],
-      "motion": [], "onScreen": ["AVERAGE RETURN 9.4%", "COMPOUND RETURN 8.2%"],
-      "keep": ["Average 9.4% against compound 8.2%", "Blind spot: the average is the one that gets advertised"],
-      "composition": "The fact sheet as a slip, centred.",
-      "link": "Closes the video; the playlist carries on.", "thumb": 0.5
-    }
+  {
+   "color": "#B9A888",
+   "label": "Warm stone strips: the money itself, the typical player, the real years"
+  },
+  {
+   "color": "#B4233A",
+   "label": "Crimson: the loss (tails, behind), the missing square, the drag, hatched where it is an area"
+  },
+  {
+   "color": "#1C1A18",
+   "label": "Heavy ink on cream paper in window light: lines, plain capitals, serif headings"
+  }
+ ],
+ "categories": {
+  "hook": {
+   "label": "Hook",
+   "color": "#1C1A18"
+  },
+  "mechanism": {
+   "label": "Mechanism",
+   "color": "#2450A6"
+  },
+  "beat": {
+   "label": "Story beat",
+   "color": "#B9A888"
+  },
+  "twist": {
+   "label": "Twist",
+   "color": "#B4233A"
+  },
+  "formula": {
+   "label": "Formula",
+   "color": "#2450A6"
+  },
+  "close": {
+   "label": "Close",
+   "color": "#5C5142"
+  }
+ },
+ "chapters": [
+  {
+   "id": "hook",
+   "name": "Hook",
+   "title": "Down a quarter"
+  },
+  {
+   "id": "mechanism",
+   "name": "Mechanism",
+   "title": "Returns multiply"
+  },
+  {
+   "id": "twist",
+   "name": "Twist",
+   "title": "Volatility drag"
+  },
+  {
+   "id": "close",
+   "name": "Close",
+   "title": "Square it, halve it"
+  }
+ ],
+ "entities": [
+  {
+   "id": "desk",
+   "name": "The desk",
+   "means": "episode 1's paper desk in window light, in the collage style the creator chose (torn paper, stacks with clips, pinned index cards, warm stone strips, the wooden rule, newsprint, heavy serif headings), seen from straight above in every scene; dark only as a black torn sheet lying on the desk, reached by sliding the camera",
+   "states": [
+    "paper",
+    "black torn sheet"
+   ]
+  },
+  {
+   "id": "blocks",
+   "name": "The two blocks",
+   "means": "the card episode 1 ended on: a cobalt block of card up 50% from a line, a crimson one down 50% from its top, the hatched gap of −25% they end on; opens the video and closes it, the same blocks in the same colours (no average is on screen with them)"
+  },
+  {
+   "id": "nasdaq",
+   "name": "The Nasdaq's five years",
+   "means": "31 Dec 1998 to 31 Dec 2003: $100, $186, $113, $89, $61, $91; as a line of light on the black torn sheet in the hook, as six warm stone strips in scene 2, as two newspaper clippings (2000 tails, 2003 heads) on the coin, as the line at the very end"
+  },
+  {
+   "id": "fact-sheet",
+   "name": "The fund's fact sheet",
+   "means": "episode 1's sheet, FACT SHEET · GLOBAL EQUITY FUND, seven rows in episode 1's order: volatility (annualized) 15.8%, average return 9.4%, compound return 8.2%, beta to the market 0.92, Sharpe ratio 0.54, worst drop −34.2%, value at risk · 1 day −2.3%. It enters clean: none of episode 1's loops, notes or the slip AN ORDINARY DAY. Other funds' sheets under it (INDEX FUND, RETIREMENT)"
+  },
+  {
+   "id": "tiles",
+   "name": "Tiles and piles",
+   "means": "money as small tiles of card: a hundred in ten piles of ten (scene 2), one player each in a block of 32 × 32 (scene 5, as episode 1's 16 × 16 block of days), one percent by one percent each in a block of 16 × 16 (scene 9)"
+  },
+  {
+   "id": "missing-square",
+   "name": "The missing square",
+   "means": "what an up-and-down pair loses: a square as wide as the swing, hatched crimson (0.5 × 0.5 = 0.25; 0.45 × 0.45 = 0.2025 for the coin); found on a paper square under a pane of glass, it comes back as the drag"
+  },
+  {
+   "id": "coin",
+   "name": "The tilted coin",
+   "means": "episode 1's nickel coin: heads × 1.5, tails × 0.6, average +5% a flip; a heads and a tails are × 0.9"
+  },
+  {
+   "id": "room",
+   "name": "The room of 1,024 players",
+   "means": "32 × 32 flat tiles on the desk, one for every way ten flips can fall, pale blue ahead of $1 and crimson behind; then eleven piles of them, poorest to richest, a warm stone strip above each as long as its money, and a translucent cobalt strip across them at the average, $1.63"
+  },
+  {
+   "id": "log-rule",
+   "name": "The wooden rule, re-marked",
+   "means": "episode 1's wooden rule under warm stone strips; first in equal dollars, then in equal multiples ($0.01, $0.10, $1, $10, $100): heads is one step right, tails a longer step left, and the room's strips make a bell that slides left while the average goes right"
+  },
+  {
+   "id": "swing-rider",
+   "name": "The swing rider",
+   "means": "a paper rider on the wooden rule that turns the swing from ±45 down to 0 while the average line stays pinned at +5% a flip; the missing square beside it shrinks with it"
+  },
+  {
+   "id": "formula-card",
+   "name": "The formula card",
+   "means": "the one formula, in words: GROWTH ≈ AVERAGE − SWING² ÷ 2, with SWING² = VARIANCE small under it; no Greek letters"
+  },
+  {
+   "id": "century",
+   "name": "98 years of American stocks",
+   "means": "the S&P 500's yearly returns with dividends, 1928–2025: average 11.9%, standard deviation 19.3%, compound 10.0%"
+  },
+  {
+   "id": "three-funds",
+   "name": "The three investments",
+   "means": "episode 1's three cards: bond fund 8%, global stocks 16%, tech · crypto 64%, each with the square of its swing on one base line"
+  },
+  {
+   "id": "sign-off",
+   "name": "The sign-off",
+   "means": "episode 1's ending: Thanks for watching! in the hand, the red paper button pressed on the word, the bell that rings, episode 3's card at the upper right, 5 s of silence for YouTube's end screen"
+  }
+ ],
+ "brief": {
+  "topic": "Why +50% then −50% loses money, and the hidden tax volatility charges every year: returns multiply, so an up-and-down pair always loses the square of the swing; the average belongs to a room of players while one player gets one path; on a log ruler the two drift apart; the swing alone sets how fast (volatility drag, half the swing squared). Three tools: the way back (lost ÷ left), square it and halve it, which average.",
+  "objective": "The viewer can explain why an average return overstates what money does, work out volatility drag in the head from a fund's volatility, say what gain undoes a loss, and read the two returns on a fact sheet.",
+  "minutes": 10,
+  "language": "English",
+  "hook": {
+   "mode": "supplied",
+   "text": "Gain 50%, lose 50%, and you're not back where you started. You're down a quarter. It happens with real money. From nineteen ninety-nine through two thousand three, the Nasdaq's average year was plus 8.7%, and a hundred dollars became ninety-one. What went missing is a hidden tax on every up and down. It's why this fund's fact sheet shows two returns. Only one is what your money earned, and the reason is printed one line above."
+  },
+  "notes": [
+   "THE FULL SHEET is docs/statistics-for-finance/ep2/plan.md (script v3, 2026-12-01). This board carries the same ten scenes. REVISED AFTER EPISODE 1 AS FINISHED (board sff-1-is-the-stock-market-random-v4, record docs/statistics-for-finance/ep1/v4/README.md): its shape (hook and title inside 30 s with a real event and the fact sheet; a practical rule; a test on real history; the fact sheet as a checklist; the next episode's card; the spoken sign-off), its speaking voice, its length (10:05) and its style.",
+   "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a puzzle, never a definition; every sentence has its picture and reads with the sound off; education, not advice. The narration never names an episode by number; \"in the next episode\" is fine, as in episode 1.",
+   "THROUGH-LINE: the loss is the swing, squared. Seen in the first 6 seconds (a quarter = 0.5 × 0.5), measured as the missing square in scene 3, halved into the drag in scene 7, read off the fact sheet in scene 10.",
+   "THE HOOK'S MYSTERY AND ITS PAYOFF: two returns on the sheet, 9.4% and 8.2%, and \"the reason is printed one line above\" (volatility 15.8%). Scene 10: 15.8, squared and halved, is 1.2 points, the whole gap.",
+   "THREE TOOLS (as episode 1's three): THE WAY BACK (lost ÷ left), SQUARE IT, HALVE IT (volatility² ÷ 2 = points a year), WHICH AVERAGE? All three are used on the fact sheet at the end: 34 ÷ 66 = 52%, 15.8 → 1.2, 8.2 not 9.4.",
+   "MECHANISM: returns multiply, they do not add → an up-and-down pair loses the missing square → the typical player collects pairs → the average is carried by a few lucky players → on a log ruler multiplying becomes steps, and left is the longer step.",
+   "TWIST: pin the average and change only the swing: growth falls with the swing squared. Volatility drag. FORMULA, in words and in decimals: growth ≈ average − swing² ÷ 2. The coin: 0.05 − 0.45² ÷ 2 = −0.05. A real market: 11.9 − 1.9 = 10.0.",
+   "ONE STYLE ACROSS THE SERIES: episode 1 as it stands, which is the 3D paper desk in the collage style (look paper-desk, takes <scene>@collage, scripts/sff3d). No look of its own; a new picture is a new part drawn with the world's helpers.",
+   "ART DIRECTION (episode 1's, as it plays): a paper desk in window light. Cream stock, sheets and slips of paper with real shadows, heavy ink lines, plain grotesque capitals for labels, a heavy serif for headings and the title, notes in a marker hand, marker loops, ruled hatching for areas (no watercolour), marker stroke by stroke on glass, warm stone strips for data. Deep cobalt #2450A6 only for the average and the model; a gain is pale blue #A9C1E6 with an ink edge; crimson #B4233A a loss; no green. THE BLUES: scenes 4 to 7 hold gains and the average at once, so the two never share a blue. Deep cobalt: the average line, its strip, rider and pin, the bell, the 1.05 square. Pale blue with an ink edge: heads, a tile ahead, an overhang, a piece that grew. The opening and closing blocks keep episode 1's cobalt (no average beside them).",
+   "ONE WORLD: everything lies on the one desk and each scene opens on the previous scene's end state; things travel or slide off, the camera pushes in or travels along the desk. Seen from straight above in every scene, no horizon and no standing side view; the one exception is the mild tilt of the coin's toss (episode 1, overview-02 #25). No hard cuts, no floating widgets.",
+   "ONE LIGHT, as episode 1 plays it: one soft diagonal band of sun from the upper right to the lower left; every shadow falls down-left, in every scene. Never narrower than about 800 page px. (Episode 1's board note said upper left; its frames, code and rulebook say upper right, by the creator's correction of 2026-12-01.)",
+   "KINDS OF THING: built things are the coin, the balls, the sphere, the ribbon, the pane of glass, the WOODEN RULE (one name and one thing in both episodes; the brass rule is only in the unused @desk takes), sheets, slips, pinned cards, the two blocks of card, tiles and WARM STONE STRIPS (one name for every ordinary data bar: role #B9A888, drawn by episode 1's own strips so the paper's tone is the same). Print is newsprint, with real words set by code. Charts, words and numbers are code, on real data.",
+   "DARK SHEETS: the Nasdaq's fall in the hook, and the sign-off. A black torn sheet lying on the desk, reached by sliding the camera; never a plane stood up. Episode 3's card in the sign-off is a ruled CREAM PAPER card with a warm header strip EPISODE 3, a red sheet behind it and a clip, resting on the black sheet, exactly as episode 1's EPISODE 2 card (overview-06 #94–#96); nothing of it is drawn in light on the black.",
+   "FROM EPISODE 1'S COMMENTS, FOR EVERY PICTURE HERE: nothing still for 2 s (an event that shows the words, never a drift); the eye moves as the voice does; every axis named and every number with its unit; sums multiply out and stay whole on their card; compared bars and squares share one base line; bars are strips of card from the first datum; picked out by dimming the rest; small balls matte and in straight columns; a coin is tossed under gravity; labels whole inside their sheet; no words that repeat the voice.",
+   "EXACT ROOM: 1,024 players are every way ten flips can fall, each once. Nothing is simulated: the room's money is 2.1¹⁰ = 1,668, the eleven steps are 1, 10, 45, 120, 210, 252, 210, 120, 45, 10, 1 players wide.",
+   "ON SCREEN ONLY (never spoken): GEOMETRIC MEAN × 0.949, LOGNORMAL, STANDARD DEVIATION 19.3%, SWING² = VARIANCE. No Greek letters (episode 1's Rule of 16 scene has none, by the creator's note).",
+   "ENDING: episode 3's card, then the spoken thanks and subscribe line with the pressed paper button, then 5 s of silence. No empty placeholder cards. MUSIC, as episode 1: five cues anchored to scenes: hook (1), explain (2–4), room (5–6), drag (7–8), close (9–10), 10–14 dB under the voice.",
+   "VOICE WRITING: years as words (nineteen twenty-eight, twenty twenty-five), plus / minus / times written out, no dashes. WATCH OUT: many tiny channels have made \"your average return is a lie\" videos with no views. The script never says lie: both numbers are true.",
+   "TITLES: \"Why +50% Then −50% Loses Money\" (launch) · \"The Hidden Tax on Every Investment\" (test). \"The Winning Bet That Makes Everyone Poor\" only with hook B in the plan, because the coin now comes at about 2:29."
+  ],
+  "facts": [
+   {
+    "statement": "+50% then −50% leaves 0.75 in either order; the missing part is 0.5 × 0.5 = 0.25.",
+    "source": "Arithmetic.",
+    "status": "checked"
+   },
+   {
+    "statement": "Nasdaq Composite year-end closes: 1998 2,192.69 · 1999 4,069.31 · 2000 2,470.52 · 2001 1,950.40 · 2002 1,335.51 · 2003 2,003.37. Price returns +85.6%, −39.3%, −21.1%, −31.5%, +50.0%: average +8.7% a year, $100 → $186 → $113 → $89 → $61 → $91 (dividends not included). The five factors to three decimals, 1.856 × 0.607 × 0.789 × 0.685 × 1.500, multiply to 0.913; the closes give 0.914.",
+    "source": "Closes: Wikipedia, Nasdaq Composite (annual returns table); returns: Macrotrends. Looked up 2026-12-01; averages computed. Saved in docs/statistics-for-finance/ep2/data/nasdaq-composite-year-end-closes-1998-2003.csv.",
+    "status": "checked"
+   },
+   {
+    "statement": "The way back is lost ÷ left: −10% needs +11%, −20% needs +25%, −50% needs +100%, the fact sheet's −34.2% needs +52%.",
+    "source": "Arithmetic.",
+    "status": "checked"
+   },
+   {
+    "statement": "The coin game: × 1.5 or × 0.6 with equal chance. Average +5% a flip; a heads and a tails together are × 0.90 = 1.05² − 0.45² = 1.1025 − 0.2025; the hole 0.2025 is about twice the 0.1025 that two 5% gains add. Typical growth √0.9 = 0.9487, a loss of 5.13% a flip. Ten flips with five heads: 0.9⁵ = 0.59. A hundred flips with fifty heads: 0.9⁵⁰ = 0.0052, so $100 becomes $0.52.",
+    "source": "Arithmetic, checked by calculation 2026-11-30 and 2026-12-01.",
+    "status": "checked"
+   },
+   {
+    "statement": "All 1,024 ten-flip sequences from $1 each: total 2.1¹⁰ = $1,668 = 1,024 × 1.05¹⁰ (average $1.63). 638 players are behind (five heads or fewer), 210 a little ahead (six heads, $1.48), and 176 players (seven heads or more, 17%) hold 69% of the money. The middle player has $0.59; ten heads is $57.67.",
+    "source": "Binomial counts, checked by calculation 2026-11-30.",
+    "status": "checked"
+   },
+   {
+    "statement": "Typical player / average / share at or above the average: flip 10 $0.59 / $1.63 / 17% · flip 20 $0.35 / $2.65 / 13% · flip 30 $0.21 / $4.32 / 10% · flip 50 $0.07 / $11.47 / 6% · flip 100 $0.005 / $131.50 / 1%. After 100 flips 86.4% of players are behind. Behind $1 at flips 1 to 10: 512, 768, 512, 704, 512, 672, 512, 652, 764, 638.",
+    "source": "Binomial tail, checked by calculation 2026-12-01.",
+    "status": "checked"
+   },
+   {
+    "statement": "On the log ruler heads is 0.176 of a × 10 mark to the right, tails 0.222 to the left (× 0.6 = ÷ 1.67).",
+    "source": "Arithmetic.",
+    "status": "checked"
+   },
+   {
+    "statement": "With the average pinned at +5%: swing ±45 gives −5.1% a flip, ±32 gives 0.0%, ±20 gives +3.1%, ±10 gives +4.5%, 0 gives +5.0%. Formula against exact: ±10 4.50 / 4.52, ±20 3.00 / 3.08, ±45 −5.1 / −5.1. The ledger prints 0.05 − 0.101 = −0.051.",
+    "source": "Arithmetic, checked by calculation 2026-12-01.",
+    "status": "checked"
+   },
+   {
+    "statement": "S&P 500 yearly returns with dividends, 1928–2025 (98 years): arithmetic average 11.86%, standard deviation 19.30% (÷ N), compound 10.02% a year; the formula gives 0.1186 − 0.1930² ÷ 2 = 9.99%. $100 becomes about $1.16 million; at the average rate it would be about $5.87 million, so 80% is gone. 26 of the 98 years were down.",
+    "source": "Aswath Damodaran (NYU Stern), Historical Returns on Stocks, Bonds and Bills, page updated 5 January 2026; yearly figures saved in docs/statistics-for-finance/ep2/data/sp500-annual-total-returns-1928-2025.csv, averages computed from them. Nominal returns, no costs or taxes.",
+    "status": "checked"
+   },
+   {
+    "statement": "Square it, halve it, divide by a hundred: 8 → 0.32, 16 → 1.28, 64 → 20.48 points a year; 64 is eight times 8 and its drag sixty-four times. Counted day by day (64% a year is 4% a day by the Rule of 16), days averaging 0.080% (20.15% over 252 days) only break even; equal numbers of +4% and −4% days leave $82 of $100 after a year.",
+    "source": "Arithmetic, checked by calculation 2026-12-01. The 20 points belong to returns counted day by day, so the narration says \"roughly a 4% swing every day\" and the slip says COUNTED DAY BY DAY; on yearly returns of ±64% the break-even average is lower.",
+    "status": "checked"
+   },
+   {
+    "statement": "Two funds averaging 10% a year, swinging ±10% and ±20%: exact growth 9.54% and 8.17%, so $100 becomes $1,541 and $1,054 in 30 years, 46% more for the calm one.",
+    "source": "Arithmetic (two equally likely years), checked by calculation 2026-12-01.",
+    "status": "checked"
+   },
+   {
+    "statement": "The fact sheet agrees with the rule: 15.8² ÷ 2 ÷ 100 = 1.25, and 9.4 − 1.2 = 8.2. So do the other funds' sheets: INDEX FUND 17.2 → 10.3 − 1.5 = 8.8; RETIREMENT 9.8 → 6.1 − 0.5 = 5.6.",
+    "source": "Arithmetic on the sheets as drawn in episode 1.",
+    "status": "checked"
+   },
+   {
+    "statement": "The +50% / −40% coin game is Ole Peters' example (\"The ergodicity problem in economics\", Nature Physics 15, 1216–1221, 2019). A credit line belongs in the description; he is not named in the narration, and the script takes no side in the dispute about his wider claims.",
+    "source": "Nature Physics page and search summaries read 2026-12-01.",
+    "status": "checked"
+   },
+   {
+    "statement": "Two stocks that each swing 20% and move independently make a 50/50 mix that swings 14% with the same average (the bridge to episode 3).",
+    "source": "Arithmetic: 20 ÷ √2 = 14.1; docs/statistics-for-finance/ep3/plan.md.",
+    "status": "checked"
+   }
+  ],
+  "leaveOut": [
+   "The rule worked on the Nasdaq's five years (its swings are far too large for the approximation: −3.7% against the real −1.8% a year)",
+   "Bet sizing and leverage (episode 7), including leveraged funds as an example of drag",
+   "Greek letters, the word ergodicity, the lognormal and geometric mean beyond a name on screen",
+   "What US funds must print by law (not verified at the source, and the script does not need it)",
+   "Formal hypothesis tests, time series models, anything that reads as a trading recommendation"
   ]
+ },
+ "voice": {
+  "script": "",
+  "voice": "26df0f64",
+  "speed": 1,
+  "numbers": true,
+  "engine": "voicestudio",
+  "model": "voxcpm2",
+  "source": "narration"
+ },
+ "scenes": [
+  {
+   "id": "down-a-quarter",
+   "title": "Down a quarter",
+   "short": "Hook",
+   "start": 0,
+   "end": 29.054,
+   "category": "hook",
+   "chapter": "hook",
+   "hero": true,
+   "camera": {
+    "shot": "Straight down on the ruled card with the two blocks, filling the frame.",
+    "angle": "Top down; the card lies turned a degree",
+    "move": "Slides right along the desk onto a black torn sheet, then on to the fact sheet, close on its first three rows; pulls up for the title.",
+    "transition": "Opens on the card episode 1 ended on, without its heading."
+   },
+   "narration": [
+    {
+     "id": "p0101",
+     "say": "Gain 50%, lose 50%, and you're not back where you started. You're down a quarter."
+    },
+    {
+     "id": "p0102",
+     "say": "It happens with real money. From nineteen ninety-nine through two thousand three, the Nasdaq's average year was plus 8.7%, and a hundred dollars became ninety-one."
+    },
+    {
+     "id": "p0103",
+     "say": "What went missing is a hidden tax on every up and down. It's why this fund's fact sheet shows two returns. Only one is what your money earned, and the reason is printed one line above."
+    },
+    {
+     "id": "p0104",
+     "pause": "The title: `Why +50% Then −50% Loses Money` in heavy serif, STATISTICS FOR FINANCE under it, the ribbon and the sphere, not spoken.",
+     "seconds": 1.4
+    }
+   ],
+   "purpose": "The title's own sum in six seconds, the same thing done by a real market, and a mystery on the viewer's own page: two returns, and the reason one line above. Title and all by 0:29.",
+   "visuals": [
+    "On \"Gain 50%, lose 50%…\": The ruled card, its line at `$100`. On *Gain* the blue block of card rises off the line, `+50%`, its top at `$150`; on *lose* the red block drops from a dashed line at `$150`, `−50%`, to `$75`; on *not back* a pencil line runs on from $100 and passes over the red block's foot; on *down a quarter* the gap under the line hatches crimson and its brace draws, `−25%`.",
+    "On \"It happens with real…\": The camera slides right onto a black torn sheet. On *real money* the line of light starts, `NASDAQ COMPOSITE · YEAR ENDS 1998–2003 · $100`: up to `$186`, down in lit crimson to `$61`, up to `$91`. On *average year* five paper tags drop on their years, gains pale blue, losses crimson (`+85.6%` `−39.3%` `−21.1%` `−31.5%` `+50.0%`), then a pinned index card over them, `AVERAGE YEAR +8.7%`; on *ninety-one* a marker loop round `$91`.",
+    "On \"What went missing is…\": The camera slides on to the fund's fact sheet, clean: seven rows, no loops, notes or side slip. Close on its first three. On *hidden tax* an ink path of ups and downs runs along the desk's edge and a small red block drops off at each turn. On *two returns* a loop goes round `9.4%`, another round `8.2%`; on *Only one* the first loop is wiped off and 8.2% is underlined twice; on *one line above* a hand arrow climbs to `VOLATILITY (ANNUALIZED) 15.8%` and ends in a `?`.",
+    "Pause: The title page as in episode 1: the sheet slides off, the cobalt ribbon sweeps in from the lower left, the sphere rolls to rest at the lower right, `Why +50% Then −50% Loses Money`, STATISTICS FOR FINANCE."
+   ],
+   "motion": [],
+   "onScreen": [
+    "$100 → $150 → $75",
+    "−25%",
+    "NASDAQ COMPOSITE · YEAR ENDS 1998–2003",
+    "AVERAGE YEAR +8.7%",
+    "$91",
+    "AVERAGE RETURN 9.4%",
+    "COMPOUND RETURN 8.2%",
+    "VOLATILITY (ANNUALIZED) 15.8%",
+    "Why +50% Then −50% Loses Money"
+   ],
+   "keep": [
+    "The first real content (scene 2) starts inside 30 s",
+    "100 → 150 → 75 in the first six seconds",
+    "Nasdaq: year-end closes, price only, average +8.7%, $100 → $91",
+    "The fact sheet enters clean, all seven rows filled in episode 1's order (15.8%, 9.4%, 8.2%, 0.92, 0.54, −34.2%, −2.3%); volatility is the row above average return",
+    "The title is not spoken; 1 s"
+   ],
+   "composition": "One thing at a time, central and largest: the card, the dark sheet, three rows of the sheet. The window light opens wide for the title.",
+   "link": "The title's sheet slides off and leaves the desk with the hundred tiles.",
+   "thumb": 0.22,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0101\",\"say\":\"Gain 50%, lose 50%, and you're not back where you started. You're down a quarter.\"},{\"id\":\"p0102\",\"say\":\"It happens with real money. From nineteen ninety-nine through two thousand three, the Nasdaq's average year was plus 8.7%, and a hundred dollars became ninety-one.\"},{\"id\":\"p0103\",\"say\":\"What went missing is a hidden tax on every up and down. It's why this fund's fact sheet shows two returns. Only one is what your money earned, and the reason is printed one line above.\"},{\"id\":\"p0104\",\"pause\":\"The title: `Why +50% Then −50% Loses Money` in heavy serif, STATISTICS FOR FINANCE under it, the ribbon and the sphere, not spoken.\",\"seconds\":1.4}]",
+    "duration": 29.054,
+    "parts": [
+     {
+      "id": "p0101",
+      "start": 0,
+      "end": 5.452
+     },
+     {
+      "id": "p0102",
+      "start": 5.632,
+      "end": 16.723
+     },
+     {
+      "id": "p0103",
+      "start": 16.903,
+      "end": 27.654
+     },
+     {
+      "id": "p0104",
+      "start": 27.654,
+      "end": 29.054
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "percent-of-what",
+   "title": "Why they don't cancel",
+   "short": "Percent of what",
+   "start": 29.054,
+   "end": 91.899,
+   "category": "mechanism",
+   "chapter": "mechanism",
+   "camera": {
+    "shot": "Straight down on ten piles of tiles; close over the three cards; a slow slide along the six strips.",
+    "angle": "Top down",
+    "move": "Pushes in on the second strip; slides right to the three cards; slides on along the wooden rule with the Nasdaq's bars.",
+    "transition": "The tiles lie where the title's grid lay."
+   },
+   "narration": [
+    {
+     "id": "p0201",
+     "say": "So why don't plus 50% and minus 50% cancel? The percentages match, but the bases don't: the loss always bites into a larger pile than the gain grew from."
+    },
+    {
+     "id": "p0202",
+     "say": "That's because a return isn't an amount you add. It's a number you multiply by: plus 50% is times 1.5, minus 50% is times a half. And multiplying ignores order, so losing first and winning second lands you in exactly the same place."
+    },
+    {
+     "id": "p0203",
+     "say": "It also means every loss is harder to undo than it looks. Lose 10%, and you need 11 to get back. Lose 20, and you need 25. Lose half, and you have to double your money."
+    },
+    {
+     "id": "p0204",
+     "say": "The trick is to divide what you lost by what you have left. Twenty over eighty: 25%."
+    },
+    {
+     "id": "p0205",
+     "say": "And now you can see what the Nasdaq's average was hiding. Averaging adds up the five years and divides by five. Money multiplies them, one on top of the other. So when the last year gained a full 50%, it only had sixty-one dollars left to work on."
+    }
+   ],
+   "purpose": "The structural reason (a percentage scales with its base, a return is a multiplier), the first tool (the way back), and the hook's real market explained: the last +50% worked on sixty-one dollars.",
+   "visuals": [
+    "On \"So why don't plus…\": A hundred tiles of card in ten piles of ten, `$100`. On *plus 50%* five pale blue piles slide on, `$150`; on *minus 50%* the upper half of every pile lifts off in red, `$75`. On *bases* the 50 that came and the 75 that left lie as two strips on one wooden rule, `HALF OF $100 = $50`, `HALF OF $150 = $75`; on *larger pile* a bracket on what the second has more, `$25`.",
+    "On \"That's because a return…\": A slip `+50% − 50% = 0%`; on *add* it is struck through. On *multiply* two index cards are pinned, `× 1.5` pale blue and `× 0.5` crimson; on *order* they change places and the piles run the other way, `$100` → `$50` → `$75`; two ink routes from $100 meet at one ring, `$75`.",
+    "On \"It also means every…\": The serif heading `THE WAY BACK` and three cards on one base line, one a sentence: a warm stone strip of what is left, the lost part an empty red outline, and the pale blue piece that has to grow back: `−10%` `+11%`, `−20%` `+25%`, `−50%` `+100%`. The pale blue pieces are counted up beside their strips.",
+    "On \"The trick is to…\": On the middle card the sum writes itself and stays whole, `20 LOST ÷ 80 LEFT = 25%`; the same under the other two, `10 ÷ 90 = 11%`, `50 ÷ 50 = 100%`.",
+    "On \"And now you can…\": The five years come back as six warm stone strips on the wooden rule, `$100` `$186` `$113` `$89` `$61` `$91`, `END OF 1998` … `2003`, each growing from the one before. On *adds up* a slip over them: `85.6 − 39.3 − 21.1 − 31.5 + 50.0 = 43.7`, `÷ 5 = +8.7%`; on *multiplies* a slip under them: `1.856 × 0.607 × 0.789 × 0.685 × 1.500 ≈ 0.91`, each factor over its strip. On *full 50%* the other strips sink into the paper; on *sixty-one* a pale blue piece half the height of the `$61` strip lands on it, `+$30`, short of the dashed line at $100."
+   ],
+   "motion": [],
+   "onScreen": [
+    "$100 → $150 → $75",
+    "HALF OF $100 = $50 · HALF OF $150 = $75",
+    "× 1.5 · × 0.5",
+    "THE WAY BACK",
+    "−10% +11% · −20% +25% · −50% +100%",
+    "20 LOST ÷ 80 LEFT = 25%",
+    "43.7 ÷ 5 = +8.7%",
+    "1.856 × 0.607 × 0.789 × 0.685 × 1.500 ≈ 0.91",
+    "$61 + $30 = $91"
+   ],
+   "keep": [
+    "No narrated arithmetic the tiles already show",
+    "The way back is lost ÷ left",
+    "The factors are printed to three decimals (100 − 31.5 is 0.685) and multiply out to 0.913; the closes themselves give 0.914, so the slip says ≈ 0.91",
+    "The last +50% works on $61"
+   ],
+   "establishes": [
+    "A return is a multiplier; order does not matter.",
+    "What undoes a loss is lost ÷ left."
+   ],
+   "composition": "Piles, then three cards, then six strips: each clears before the next. The strips stand on the wooden rule, seen from above as episode 1's.",
+   "link": "The $91 strip lies down and its card becomes the paper square.",
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0201\",\"say\":\"So why don't plus 50% and minus 50% cancel? The percentages match, but the bases don't: the loss always bites into a larger pile than the gain grew from.\"},{\"id\":\"p0202\",\"say\":\"That's because a return isn't an amount you add. It's a number you multiply by: plus 50% is times 1.5, minus 50% is times a half. And multiplying ignores order, so losing first and winning second lands you in exactly the same place.\"},{\"id\":\"p0203\",\"say\":\"It also means every loss is harder to undo than it looks. Lose 10%, and you need 11 to get back. Lose 20, and you need 25. Lose half, and you have to double your money.\"},{\"id\":\"p0204\",\"say\":\"The trick is to divide what you lost by what you have left. Twenty over eighty: 25%.\"},{\"id\":\"p0205\",\"say\":\"And now you can see what the Nasdaq's average was hiding. Averaging adds up the five years and divides by five. Money multiplies them, one on top of the other. So when the last year gained a full 50%, it only had sixty-one dollars left to work on.\"}]",
+    "duration": 62.845,
+    "parts": [
+     {
+      "id": "p0201",
+      "start": 0,
+      "end": 11.269
+     },
+     {
+      "id": "p0202",
+      "start": 11.449,
+      "end": 28.41
+     },
+     {
+      "id": "p0203",
+      "start": 28.59,
+      "end": 41.308
+     },
+     {
+      "id": "p0204",
+      "start": 41.488,
+      "end": 47.38
+     },
+     {
+      "id": "p0205",
+      "start": 47.56,
+      "end": 62.495
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "the-missing-square",
+   "title": "The missing square",
+   "short": "Missing square",
+   "start": 91.899,
+   "end": 150.504,
+   "category": "mechanism",
+   "chapter": "mechanism",
+   "hero": true,
+   "camera": {
+    "shot": "Straight down on one sheet of paper under a pane of glass, filling the frame.",
+    "angle": "Top down; a push in on the hole, never from the side",
+    "move": "Holds for the stretch, pushes in on the corner, pulls back for the three squares in a row.",
+    "transition": "Carries the last strip's card; no hard cut."
+   },
+   "narration": [
+    {
+     "id": "p0301",
+     "say": "You can even see which quarter goes missing. Take a square of paper, one by one: that's your dollar. A 50% gain makes it half again as wide. A 50% loss cuts its height in half. The area that's left is your money: three quarters."
+    },
+    {
+     "id": "p0302",
+     "say": "Now compare it with the square you started from. The piece sticking out at the side is all that's left of your gain. The strip missing at the top is what you lost. Slide the one into the other, and what's still empty is a clean square, exactly as wide as the swing: 0.5 by 0.5, one quarter."
+    },
+    {
+     "id": "p0303",
+     "say": "That works for any swing. Up 10 and down 10 leaves a hole of 1%. Up 20 and down 20 leaves 4. The swing only doubled, but the hole is a square, and when its side doubles, four of the small ones fit inside."
+    },
+    {
+     "id": "p0304",
+     "say": "And notice that nobody had bad luck here. The ups and the downs were a perfect match. An up and a down together simply cost you the swing, squared."
+    }
+   ],
+   "purpose": "The episode's key picture: what an up-and-down pair loses is a square as wide as the swing, so doubling the swing quadruples the loss. It is the drag, seen five minutes early.",
+   "visuals": [
+    "On \"You can even see…\": A square sheet ruled in hundredths, `1` and `1`, `AREA 1.00 = $1`. On *one by one* a pane of glass is laid on it and its outline is traced on the glass in ink marker, side by side. On *half again as wide* the sheet grows to the right under the glass, `1.5`; on *cuts its height* its upper half folds away, `0.5`; on *left* the cells are counted, `AREA 0.75 = 75¢`.",
+    "On \"Now compare it with…\": On *sticking out* the part beyond the marker line turns pale blue; on *missing at the top* the empty part inside the line gets pencil hatching; on *Slide* the pale blue piece lifts, crosses and settles into the empty strip; on *clean square* what is left bare hatches crimson and its two sides are ruled, `0.5` `0.5`; on *one quarter* `0.5 × 0.5 = 0.25`.",
+    "On \"That works for any…\": Three paper squares on one base line, to scale, ruled in 1% cells: on *10* a hole of 10 × 10 cells, `±10%` `1%`; on *20* a hole of 20 × 20, `±20%` `4%`; the big one, `±50%` `25%`. On *four of the small ones* four copies of the first hole slide over, one after another, and fill the second.",
+    "On \"And notice that nobody…\": The serif heading `THE SWING, SQUARED`. Beside the ±50% square a pale blue arrow up and a crimson arrow down of one length; on *perfect match* they slide together and cancel, and the hole stays; on *squared* its two sides are run over in marker, one after the other."
+   ],
+   "motion": [],
+   "onScreen": [
+    "AREA 1.00 = $1",
+    "1.5 × 0.5",
+    "AREA 0.75 = 75¢",
+    "0.5 × 0.5 = 0.25",
+    "±10% 1% · ±20% 4% · ±50% 25%",
+    "THE SWING, SQUARED"
+   ],
+   "keep": [
+    "The fit is exact: the overhang fills the strip but for a swing × swing corner",
+    "The three holes are drawn to scale, on one base line, in the same cells",
+    "Nothing here is bad luck"
+   ],
+   "establishes": [
+    "An up and a down together cost the swing, squared."
+   ],
+   "composition": "The square central and as tall as the frame allows; dimensions outside it; the three squares fill the width.",
+   "link": "The ±50% sheet stays under the coin as its paper.",
+   "thumb": 0.55,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0301\",\"say\":\"You can even see which quarter goes missing. Take a square of paper, one by one: that's your dollar. A 50% gain makes it half again as wide. A 50% loss cuts its height in half. The area that's left is your money: three quarters.\"},{\"id\":\"p0302\",\"say\":\"Now compare it with the square you started from. The piece sticking out at the side is all that's left of your gain. The strip missing at the top is what you lost. Slide the one into the other, and what's still empty is a clean square, exactly as wide as the swing: 0.5 by 0.5, one quarter.\"},{\"id\":\"p0303\",\"say\":\"That works for any swing. Up 10 and down 10 leaves a hole of 1%. Up 20 and down 20 leaves 4. The swing only doubled, but the hole is a square, and when its side doubles, four of the small ones fit inside.\"},{\"id\":\"p0304\",\"say\":\"And notice that nobody had bad luck here. The ups and the downs were a perfect match. An up and a down together simply cost you the swing, squared.\"}]",
+    "duration": 58.605,
+    "parts": [
+     {
+      "id": "p0301",
+      "start": 0,
+      "end": 14.951
+     },
+     {
+      "id": "p0302",
+      "start": 15.131,
+      "end": 33.09
+     },
+     {
+      "id": "p0303",
+      "start": 33.27,
+      "end": 48.669
+     },
+     {
+      "id": "p0304",
+      "start": 48.849,
+      "end": 58.255
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "the-tilted-coin",
+   "title": "A coin tilted your way",
+   "short": "Tilted coin",
+   "start": 150.504,
+   "end": 227.1,
+   "category": "beat",
+   "chapter": "mechanism",
+   "hero": true,
+   "camera": {
+    "shot": "Over the coin for its toss (episode 1's mild tilt); straight down for the square; along the chart for the flips.",
+    "angle": "Top down; the mild tilt only while the coin is in the air",
+    "move": "Holds over the coin, straightens over the square, then travels right along the flips to a hundred.",
+    "transition": "Carries the square's sheet; no hard cut."
+   },
+   "narration": [
+    {
+     "id": "p0401",
+     "say": "So let's tilt the game in your favor. Flip a coin: heads, your money grows 50%; tails, it shrinks only 40%. On average, that's plus 5% a flip."
+    },
+    {
+     "id": "p0402",
+     "say": "And those aren't wild numbers. For the Nasdaq, the year two thousand came up tails, minus 39%, and two thousand three came up heads, plus 50."
+    },
+    {
+     "id": "p0403",
+     "say": "Put it on the same paper. A steady 5%, twice, is a square 1.05 on a side. The coin swings 45 points either side of that, so it cuts out a hole 0.45 by 0.45: about twice as big as everything those two 5% gains added."
+    },
+    {
+     "id": "p0404",
+     "say": "What's left is nine tenths. One heads and one tails, in either order, cost you a tenth of your money."
+    },
+    {
+     "id": "p0405",
+     "say": "Now follow one player through ten flips: five heads, five tails, all jumbled up. Order doesn't matter, so pair them off: five pairs, each one leaving nine tenths. Their dollar is down to fifty-nine cents."
+    },
+    {
+     "id": "p0406",
+     "say": "A fair coin keeps dealing roughly as many heads as tails, so the typical player just keeps collecting pairs. A hundred flips is fifty pairs. And a hundred dollars, in a game that averages plus 5% a flip, becomes fifty-two cents."
+    }
+   ],
+   "purpose": "The bet that wins on average and loses in practice, anchored in two real years. The missing square beats the average; pairs take the typical player to fifty-two cents.",
+   "visuals": [
+    "On \"So let's tilt the…\": The nickel coin is tossed under gravity. On *heads* a pale blue card turns over at its left, `HEADS +50%`; on *tails* a crimson one at its right, `TAILS −40%`; on *average* the two slide together over a deep cobalt slip, `(50 − 40) ÷ 2 = +5% A FLIP`.",
+    "On \"And those aren't wild…\": Two newspaper clippings, typeset: on *two thousand* `NASDAQ · 2000 · −39.3%` lands on the crimson card and the coin shows T; on *two thousand three* `NASDAQ · 2003 · +50.0%` lands on the pale blue card and the coin shows H.",
+    "On \"Put it on the…\": On *steady* the $1.00 square is ruled faintly on the paper, and round it a square is drawn on the glass in cobalt marker, `1.05` `1.05`, `1.1025`; the $1.00 outline stays inside it to the end of the beat, and the thin L between the two is hatched cobalt, `+0.1025`. On *swings 45* the paper under it stretches to `1.5` and drops to `0.6`, its pale blue overhang turns into the strip on top; on *hole* the bare corner hatches crimson, `0.45 × 0.45 = 0.2025`; on *twice* two copies of the L, folded straight, drop into it.",
+    "On \"What's left is 0.9…\": On *0.9* a ledger slip: `1.1025 − 0.2025 = 0.90`. On *either order* the coin shows H T, then T H, `× 0.9`.",
+    "On \"Now follow one player…\": A stacked sheet with a chart, `FLIP 0` … `10`, `$0` … `$1.60`. Ten small coins fall along its foot, H T T H H T H T T H, and at each the player's ball steps: 1.50, 0.90, 0.54, 0.81, 1.22, 0.73, 1.09, 0.66, 0.39, `$0.59`. On *pair them off* the ten coins slide into five pairs, each under a chip `× 0.9`; on *fifty-nine* the five are ticked off, 1 → 0.90 → 0.81 → 0.73 → 0.66 → `0.59`.",
+    "On \"A fair coin keeps…\": The chart's axis runs on to `FLIP 100` and the ball keeps stepping down, coins pairing off under it. On *fifty pairs* a counter reaches `50 PAIRS`, `0.9⁵⁰ = 0.0052`; on *averages* the cobalt line of +5% a flip leaves the top of the sheet; on *fifty-two* a slip with a crimson edge, `$100 → $0.52`."
+   ],
+   "motion": [],
+   "onScreen": [
+    "HEADS +50% · TAILS −40%",
+    "(50 − 40) ÷ 2 = +5% A FLIP",
+    "NASDAQ · 2000 · −39.3%",
+    "NASDAQ · 2003 · +50.0%",
+    "1.05 × 1.05 = 1.1025",
+    "0.45 × 0.45 = 0.2025",
+    "1.1025 − 0.2025 = 0.90",
+    "× 0.9",
+    "$0.59",
+    "0.9⁵⁰ = 0.0052",
+    "$100 → $0.52"
+   ],
+   "keep": [
+    "The coin is fair; only the payoffs are tilted",
+    "The two real years are printed as they were: −39.3% and +50.0%",
+    "The ten flips and the ball's heights as listed; 0.9⁵ = 0.59",
+    "A coin is tossed under gravity, with its shadow under it",
+    "The faint $1.00 outline stays inside the 1.05 square until the two copies of the L have dropped into the hole"
+   ],
+   "establishes": [
+    "One heads and one tails are × 0.9.",
+    "The typical player sinks 5.1% a flip."
+   ],
+   "composition": "Coin and two cards, then the square, then the chart: one at a time, the last cleared before the next.",
+   "link": "The one player's ball stops; its tile lies down as the first of 1,024.",
+   "thumb": 0.4,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0401\",\"say\":\"So let's tilt the game in your favor. Flip a coin: heads, your money grows 50%; tails, it shrinks only 40%. On average, that's plus 5% a flip.\"},{\"id\":\"p0402\",\"say\":\"And those aren't wild numbers. For the Nasdaq, the year two thousand came up tails, minus 39%, and two thousand three came up heads, plus 50.\"},{\"id\":\"p0403\",\"say\":\"Put it on the same paper. A steady 5%, twice, is a square 1.05 on a side. The coin swings 45 points either side of that, so it cuts out a hole 0.45 by 0.45: about twice as big as everything those two 5% gains added.\"},{\"id\":\"p0404\",\"say\":\"What's left is nine tenths. One heads and one tails, in either order, cost you a tenth of your money.\"},{\"id\":\"p0405\",\"say\":\"Now follow one player through ten flips: five heads, five tails, all jumbled up. Order doesn't matter, so pair them off: five pairs, each one leaving nine tenths. Their dollar is down to fifty-nine cents.\"},{\"id\":\"p0406\",\"say\":\"A fair coin keeps dealing roughly as many heads as tails, so the typical player just keeps collecting pairs. A hundred flips is fifty pairs. And a hundred dollars, in a game that averages plus 5% a flip, becomes fifty-two cents.\"}]",
+    "duration": 76.596,
+    "parts": [
+     {
+      "id": "p0401",
+      "start": 0,
+      "end": 11.251
+     },
+     {
+      "id": "p0402",
+      "start": 11.431,
+      "end": 22.195
+     },
+     {
+      "id": "p0403",
+      "start": 22.375,
+      "end": 40.324
+     },
+     {
+      "id": "p0404",
+      "start": 40.504,
+      "end": 47.385
+     },
+     {
+      "id": "p0405",
+      "start": 47.565,
+      "end": 61.573
+     },
+     {
+      "id": "p0406",
+      "start": 61.753,
+      "end": 76.246
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "a-thousand-players",
+   "title": "Who holds the average",
+   "short": "The room",
+   "start": 227.1,
+   "end": 300.307,
+   "category": "mechanism",
+   "chapter": "mechanism",
+   "hero": true,
+   "camera": {
+    "shot": "Straight down, all scene: the block of 32 × 32 tiles, then eleven piles with their strips lying on the paper.",
+    "angle": "Top down; no tilt, no level view",
+    "move": "Pushes in on three tiles, back out for the flips, then one long pan straight up the desk along the last strip (as episode 1's pan along the sigma ruler, overview-05 #68–#72), and back down.",
+    "transition": "Carries the one player's tile; no hard cut."
+   },
+   "narration": [
+    {
+     "id": "p0501",
+     "say": "So where did the 5% go? It's real, but it takes a crowd to see it. Give 1,024 players a dollar each: one player for every possible way ten flips can land."
+    },
+    {
+     "id": "p0502",
+     "say": "On every flip, half the room gains fifty cents on the dollar and the other half loses forty, so the room's total grows by exactly 5%."
+    },
+    {
+     "id": "p0503",
+     "pause": "Flips 2 to 10, one every third of a second: tiles turn pale blue or crimson as their money crosses $1, the cobalt strip climbs its scale to `$1.63`, the counter runs `THE ROOM'S MONEY $1,024 → $1,668`.",
+     "seconds": 3
+    },
+    {
+     "id": "p0504",
+     "say": "Ten flips later, the room's 1,024 dollars has become 1,668. That's 5% a flip, just as promised."
+    },
+    {
+     "id": "p0505",
+     "say": "Now line them up, poorest to richest. 638 of them are losing money. And the one in the exact middle holds fifty-nine cents, just like the player we followed."
+    },
+    {
+     "id": "p0506",
+     "say": "At the other end, just 176 players, about one in six, hold more than two thirds of all the money in the room. One of them threw ten heads in a row and has nearly fifty-eight dollars."
+    },
+    {
+     "id": "p0507",
+     "say": "Keep playing, and it gets even lonelier up there. After a hundred flips, eighty-six players in a hundred are losing money, and barely one in a hundred is doing as well as the average."
+    },
+    {
+     "id": "p0508",
+     "say": "So the average is real. It just belongs to the room. And you're not the room: you only get one path."
+    }
+   ],
+   "purpose": "The episode's main picture. The average is real, a cobalt strip that climbs 5% a flip, but when the room is laid out only a few lucky piles reach over it while the typical one sinks.",
+   "visuals": [
+    "On \"So where did the…\": SC 04's tile lies on the desk; on *crowd* 1,023 more are dealt beside it row by row into a flat block of 32 × 32 (as episode 1's block of days), `1,024 PLAYERS · $1 EACH`; on *every possible way* the camera pushes in on three tiles and the ten little H and T printed on each.",
+    "On \"On every flip, half…\": `FLIP 1`. On *half the room* every second tile turns over to pale blue, `$1.50`; on *other half* the rest to crimson, `$0.60`. On *total* a scale is ruled down the block's right side and a translucent strip of deep cobalt lies across it, `AVERAGE $1.05`; a slip, `½ × 1.50 + ½ × 0.60 = 1.05`.",
+    "Pause: `FLIP 2` … `FLIP 10`: the tiles turn, pale blue ahead of $1 and crimson behind, the cobalt strip climbs, `THE ROOM'S MONEY` counts up to `$1,668`.",
+    "On \"Ten flips later, the…\": The counter stops at `$1,668` and is underlined; on *5% a flip* a slip, `1,024 × 1.05¹⁰ = 1,668`; the cobalt strip rests at `AVERAGE $1.63` and its label is looped.",
+    "On \"Now line them up…\": The tiles slide into eleven piles in a row, poorest at the left, hanging under one line: 1, 10, 45, 120, 210, 252, 210, 120, 45, 10, 1. Above the line a warm stone strip grows from each pile, as long as its money, and the cobalt strip slides across them all at `$1.63`. On *638* the first six piles, crimson, are counted one after another under a bracket, `638 BEHIND`; on *exact middle* the sixth strip is ringed, `$0.59`, and SC 04's ball lands on it.",
+    "On \"At the other end…\": On *176* the last four piles, pale blue, are counted, `176 PLAYERS`, the only strips that cross the cobalt one (3.69, 9.23, 23.07, 57.67); on *two thirds* the room's money as one warm stone strip is cut, `69%` in pale blue. On *ten heads* the camera pans straight up the desk along the last strip, the others ending one after another on the way, to its end, `$57.67`.",
+    "On \"Keep playing, and it…\": At the top of that strip, alone on the desk, a slip with a hundred matte balls in ten straight columns, `AFTER 100 FLIPS`: on *eighty-six* they turn crimson column by column; on *one in a hundred* one is ringed in deep cobalt.",
+    "On \"So the average is…\": The camera comes back down to the piles. On *room* the piles pale and the cobalt strip stays, `AVERAGE`; on *one path* a single tile keeps its colour, and one ball rolls along the low strip, its track drawn behind it."
+   ],
+   "motion": [],
+   "onScreen": [
+    "1,024 PLAYERS · $1 EACH",
+    "½ × 1.50 + ½ × 0.60 = 1.05",
+    "THE ROOM'S MONEY $1,668",
+    "AVERAGE $1.63",
+    "638 BEHIND",
+    "$0.59",
+    "176 PLAYERS · 69%",
+    "$57.67",
+    "AFTER 100 FLIPS · 86 IN 100"
+   ],
+   "keep": [
+    "Straight down all scene: no towers, no level view",
+    "Every way ten flips can fall, once each: nothing simulated; the colours at each flip are the real ones (behind: 512, 768, 512, 704, 512, 672, 512, 652, 764, 638)",
+    "The strips' lengths are to scale with the money, $1 = 60 px, so the last is about 3,460 px long",
+    "638 behind + 210 a little ahead ($1.48) + 176 at or above the average ($1.63)",
+    "Deep cobalt only for the average; pale blue for players ahead"
+   ],
+   "establishes": [
+    "The average is real, and it belongs to the room.",
+    "One player gets one path."
+   ],
+   "composition": "The block fills the frame, then the row runs its whole width: piles under the line, strips above it, the cobalt strip across; labels on the bare desk under the piles.",
+   "link": "The strips slide off, the eleven piles come back to full colour, and the wooden rule slides in under them.",
+   "thumb": 0.6,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0501\",\"say\":\"So where did the 5% go? It's real, but it takes a crowd to see it. Give 1,024 players a dollar each: one player for every possible way ten flips can land.\"},{\"id\":\"p0502\",\"say\":\"On every flip, half the room gains fifty cents on the dollar and the other half loses forty, so the room's total grows by exactly 5%.\"},{\"id\":\"p0503\",\"pause\":\"Flips 2 to 10, one every third of a second: tiles turn pale blue or crimson as their money crosses $1, the cobalt strip climbs its scale to `$1.63`, the counter runs `THE ROOM'S MONEY $1,024 → $1,668`.\",\"seconds\":3},{\"id\":\"p0504\",\"say\":\"Ten flips later, the room's 1,024 dollars has become 1,668. That's 5% a flip, just as promised.\"},{\"id\":\"p0505\",\"say\":\"Now line them up, poorest to richest. 638 of them are losing money. And the one in the exact middle holds fifty-nine cents, just like the player we followed.\"},{\"id\":\"p0506\",\"say\":\"At the other end, just 176 players, about one in six, hold more than two thirds of all the money in the room. One of them threw ten heads in a row and has nearly fifty-eight dollars.\"},{\"id\":\"p0507\",\"say\":\"Keep playing, and it gets even lonelier up there. After a hundred flips, eighty-six players in a hundred are losing money, and barely one in a hundred is doing as well as the average.\"},{\"id\":\"p0508\",\"say\":\"So the average is real. It just belongs to the room. And you're not the room: you only get one path.\"}]",
+    "duration": 73.207,
+    "parts": [
+     {
+      "id": "p0501",
+      "start": 0,
+      "end": 10.71
+     },
+     {
+      "id": "p0502",
+      "start": 10.89,
+      "end": 20.391
+     },
+     {
+      "id": "p0503",
+      "start": 20.391,
+      "end": 23.391
+     },
+     {
+      "id": "p0504",
+      "start": 23.391,
+      "end": 32.03
+     },
+     {
+      "id": "p0505",
+      "start": 32.21,
+      "end": 42.077
+     },
+     {
+      "id": "p0506",
+      "start": 42.257,
+      "end": 55.184
+     },
+     {
+      "id": "p0507",
+      "start": 55.364,
+      "end": 66.033
+     },
+     {
+      "id": "p0508",
+      "start": 66.213,
+      "end": 72.857
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "the-ruler",
+   "title": "A ruler for multiplying",
+   "short": "Log ruler",
+   "start": 300.307,
+   "end": 367.116,
+   "category": "mechanism",
+   "chapter": "mechanism",
+   "camera": {
+    "shot": "Episode 1's picture: strips on the wooden rule, straight down, the whole rule in frame.",
+    "angle": "Top down",
+    "move": "Pushes in on the crush at the left end, pulls back as it unfolds, holds while the bell slides.",
+    "transition": "Carries the eleven piles; no hard cut."
+   },
+   "narration": [
+    {
+     "id": "p0601",
+     "say": "To see why the average and the typical player keep drifting apart, lay the room out on a ruler, by how much each player has. An ordinary ruler is useless here: one lucky player sets the scale, and nearly everyone else is crushed against zero."
+    },
+    {
+     "id": "p0602",
+     "say": "So re-mark it. Instead of equal steps for equal dollars, use equal steps for equal multiples: every mark is ten times the one before. That's a log scale."
+    },
+    {
+     "id": "p0603",
+     "say": "Now multiplying turns into taking steps. Heads moves you the same step to the right, whether you hold a dime or a hundred dollars, and tails moves you the same step to the left. Only the two steps aren't equal: heads multiplies by 1.5, but tails divides by nearly 1.7. Left is the longer step."
+    },
+    {
+     "id": "p0604",
+     "say": "And because where you end up is now just a sum of independent steps, the room piles up into a bell curve."
+    },
+    {
+     "id": "p0605",
+     "say": "Keep flipping, and watch them come apart. The bell, where the typical player sits, slides left, 5% a flip. The average moves right, 5% a flip, held up by fewer and fewer players, farther and farther out."
+    }
+   ],
+   "purpose": "Logs turn multiplying into adding: the same strips on the same wooden rule, re-marked, become a bell, and the two numbers the viewer confuses walk away from each other.",
+   "visuals": [
+    "On \"To see why the…\": The wooden rule slides in under the piles, `$0` … `$60`, `MONEY AFTER 10 FLIPS`; each pile turns up into a warm stone strip, as tall as its players, where its money is. On *one lucky player* the lone strip at $57.67; on *crushed* the camera pushes in on the left end, where seven strips stand inside the first two dollars.",
+    "On \"So re-mark it. Instead…\": The marks on the wood slide: on *equal multiples* `$0.001` `$0.01` `$0.10` `$1` `$10` `$100` stand a hand apart and the strips slide apart with them; on *ten times* a brace hops from mark to mark, `× 10`; the serif heading `LOG SCALE`.",
+    "On \"Now multiplying turns into…\": On *Heads* a pale blue arrow of card of one length from $0.10, from $1, from $100; on *tails* a crimson arrow of one length from the same three. On *aren't equal* one of each lies down on one base line, `× 1.5` and `÷ 1.67`; on *longer* the crimson one's extra length is run over in crimson marker.",
+    "On \"And because where you…\": The strips stand at even steps with their counts, 1 10 45 120 210 252 210 120 45 10 1; on *sum* ten little arrows add up under one of them; on *bell curve* the deep cobalt bell is drawn over the tops; `LOGNORMAL` small at the rule's end.",
+    "On \"Keep flipping, and watch…\": `FLIP 10` `20` `30` `50` `100`: at each the strips re-stack and the bell slides left and widens. A crimson rider under it, `TYPICAL $0.59` `$0.35` `$0.21` `$0.07` `$0.005`; on *average* a cobalt rider going right, `AVERAGE $1.63` `$2.65` `$4.32` `$11.47` `$131.50`; on *fewer* the share of players beyond it in the hand, `17%` `13%` `10%` `6%` `1%`."
+   ],
+   "motion": [],
+   "onScreen": [
+    "MONEY AFTER 10 FLIPS",
+    "$0 … $60",
+    "LOG SCALE",
+    "× 10",
+    "× 1.5 · ÷ 1.67",
+    "LOGNORMAL",
+    "TYPICAL $0.59 → $0.005",
+    "AVERAGE $1.63 → $131.50",
+    "17% → 1%"
+   ],
+   "keep": [
+    "The strips are episode 1's warm stone strips; the rule is its wooden rule",
+    "Heads 0.176 of a mark right, tails 0.222 left",
+    "The riders' figures as locked",
+    "The bell is tied to sums of independent steps"
+   ],
+   "establishes": [
+    "On a log ruler multiplying is adding.",
+    "The typical player and the average move apart at a steady rate."
+   ],
+   "composition": "The rule across the whole frame at the foot, strips above it; riders and their figures under the rule.",
+   "link": "The two riders' tracks stand up as two straight lines on a chart.",
+   "thumb": 0.7,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0601\",\"say\":\"To see why the average and the typical player keep drifting apart, lay the room out on a ruler, by how much each player has. An ordinary ruler is useless here: one lucky player sets the scale, and nearly everyone else is crushed against zero.\"},{\"id\":\"p0602\",\"say\":\"So re-mark it. Instead of equal steps for equal dollars, use equal steps for equal multiples: every mark is ten times the one before. That's a log scale.\"},{\"id\":\"p0603\",\"say\":\"Now multiplying turns into taking steps. Heads moves you the same step to the right, whether you hold a dime or a hundred dollars, and tails moves you the same step to the left. Only the two steps aren't equal: heads multiplies by 1.5, but tails divides by nearly 1.7. Left is the longer step.\"},{\"id\":\"p0604\",\"say\":\"And because where you end up is now just a sum of independent steps, the room piles up into a bell curve.\"},{\"id\":\"p0605\",\"say\":\"Keep flipping, and watch them come apart. The bell, where the typical player sits, slides left, 5% a flip. The average moves right, 5% a flip, held up by fewer and fewer players, farther and farther out.\"}]",
+    "duration": 66.809,
+    "parts": [
+     {
+      "id": "p0601",
+      "start": 0,
+      "end": 15.775
+     },
+     {
+      "id": "p0602",
+      "start": 15.955,
+      "end": 26.378
+     },
+     {
+      "id": "p0603",
+      "start": 26.558,
+      "end": 46.078
+     },
+     {
+      "id": "p0604",
+      "start": 46.258,
+      "end": 52.576
+     },
+     {
+      "id": "p0605",
+      "start": 52.756,
+      "end": 66.459
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "volatility-drag",
+   "title": "Volatility drag",
+   "short": "Drag",
+   "start": 367.116,
+   "end": 430.899,
+   "category": "twist",
+   "chapter": "twist",
+   "hero": true,
+   "camera": {
+    "shot": "Straight down on a stacked sheet with two straight lines, the wooden rule with its rider under it, the hatched square at the right.",
+    "angle": "Top down",
+    "move": "Holds while the rider moves; pushes in on the wedge, then on the square as it is cut, then pulls back to the card.",
+    "transition": "Carries the two riders as two lines; no hard cut."
+   },
+   "narration": [
+    {
+     "id": "p0701",
+     "say": "So what decides how fast they part? Just one thing: the swing. Pin the average at plus 5% a flip, and turn the swing down."
+    },
+    {
+     "id": "p0702",
+     "say": "At 45 points either side, the typical player loses 5% a flip. At 32, they break even. At 20, they gain 3%. At 10, four and a half. And at zero swing, they finally get the whole 5."
+    },
+    {
+     "id": "p0703",
+     "say": "The average never moved. The swing alone turned a losing game into a winning one. That gap, between the average return and what money actually grows at, is called volatility drag."
+    },
+    {
+     "id": "p0704",
+     "say": "And you already know its size. One up and one down, two flips, cost you the swing, squared. So each flip costs half of that."
+    },
+    {
+     "id": "p0705",
+     "say": "Which gives us a rule worth remembering: money grows at roughly the average return, minus the swing, squared and halved."
+    },
+    {
+     "id": "p0706",
+     "say": "For our coin, the average pays 5%, the swing takes 10, and you're left with minus 5. It's an approximation, but for swings the size of a stock market's, it's off by less than a tenth of a percentage point."
+    }
+   ],
+   "purpose": "The twist and the one formula: with the average pinned, the swing alone decides what the typical player gets, and its price is the missing square, halved.",
+   "visuals": [
+    "On \"So what decides how…\": A stacked sheet, `FLIPS` across, `MONEY, × 10 A LINE` up; two straight lines from $1, the cobalt one up, the stone one down. On *swing* the wooden rule slides in under it with a paper rider, `SWING ±45`, and the hatched square, side 45, lies down at the right. On *Pin* a pin goes into the cobalt line, `AVERAGE +5% A FLIP`.",
+    "On \"At 45 points either…\": The rider moves on each number, the coin's two cards (pale blue and crimson) re-print, the square shrinks and the stone line swings up: `±45` (+50 / −40) `−5.1%` · `±32` (+37 / −27) `0.0%`, level · `±20` (+25 / −15) `+3.1%` · `±10` (+15 / −5) `+4.5%` · `0` (+5 / +5) `+5.0%`, on the cobalt line. `GEOMETRIC MEAN` small at the stone line.",
+    "On \"The average never moved…\": On *never moved* the pin is tapped; on *swing alone* the rider runs back to ±45 and the stone line falls away; the wedge between the lines hatches crimson; on *called* the serif heading `VOLATILITY DRAG` is set on the wedge.",
+    "On \"And you already know…\": On *already know* the square comes off the sheet, `0.45 × 0.45`, and SC 03's paper shows under it for a moment; on *two flips* an H and a T lie on it; on *half* it is cut down the middle and one half slides off with one coin.",
+    "On \"Which gives us a…\": The formula card, torn, pinned, a term a word: `GROWTH ≈ AVERAGE − SWING² ÷ 2`, each underlined in its colour; on *squared* the half square tucks in beside its term; `SWING² = VARIANCE` small.",
+    "On \"For our coin, the…\": Three blocks of card on one base line: on *pays* `+5.0%` deep cobalt, on *takes* `−10.1%` crimson, on *left* `−5.1%` warm stone; the ledger, `0.05 − 0.45² ÷ 2 = −0.051`. On *approximation* a small table, `RULE` against `EXACT`: `±10` 4.50 / 4.52 · `±20` 3.00 / 3.08 · `±45` −5.1 / −5.1; on *a tenth* the ±20 row is looped."
+   ],
+   "motion": [],
+   "onScreen": [
+    "AVERAGE +5% A FLIP",
+    "SWING ±45 … 0",
+    "−5.1% · 0.0% · +3.1% · +4.5% · +5.0%",
+    "VOLATILITY DRAG",
+    "0.45 × 0.45 ÷ 2",
+    "GROWTH ≈ AVERAGE − SWING² ÷ 2",
+    "SWING² = VARIANCE",
+    "0.05 − 0.45² ÷ 2 = −0.051",
+    "RULE 3.00 · EXACT 3.08"
+   ],
+   "keep": [
+    "The average line never moves",
+    "The square's side is the rider's swing at every moment",
+    "No Greek letters",
+    "The ledger, the blocks and the table agree to the decimal: −0.051, −5.1%, −5.1",
+    "Deep cobalt only for the pinned average; gains on the coin's cards are pale blue"
+   ],
+   "establishes": [
+    "Volatility drag is half the swing squared."
+   ],
+   "composition": "Chart left and largest, the square at the right on the same base line, the rule under both; the card and the blocks clear them.",
+   "link": "The formula card stays, stepped back to the upper right.",
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0701\",\"say\":\"So what decides how fast they part? Just one thing: the swing. Pin the average at plus 5% a flip, and turn the swing down.\"},{\"id\":\"p0702\",\"say\":\"At 45 points either side, the typical player loses 5% a flip. At 32, they break even. At 20, they gain 3%. At 10, four and a half. And at zero swing, they finally get the whole 5.\"},{\"id\":\"p0703\",\"say\":\"The average never moved. The swing alone turned a losing game into a winning one. That gap, between the average return and what money actually grows at, is called volatility drag.\"},{\"id\":\"p0704\",\"say\":\"And you already know its size. One up and one down, two flips, cost you the swing, squared. So each flip costs half of that.\"},{\"id\":\"p0705\",\"say\":\"Which gives us a rule worth remembering: money grows at roughly the average return, minus the swing, squared and halved.\"},{\"id\":\"p0706\",\"say\":\"For our coin, the average pays 5%, the swing takes 10, and you're left with minus 5. It's an approximation, but for swings the size of a stock market's, it's off by less than a tenth of a percentage point.\"}]",
+    "duration": 63.783,
+    "parts": [
+     {
+      "id": "p0701",
+      "start": 0,
+      "end": 7.91
+     },
+     {
+      "id": "p0702",
+      "start": 8.09,
+      "end": 22.868
+     },
+     {
+      "id": "p0703",
+      "start": 23.048,
+      "end": 34.119
+     },
+     {
+      "id": "p0704",
+      "start": 34.299,
+      "end": 42.453
+     },
+     {
+      "id": "p0705",
+      "start": 42.633,
+      "end": 49.85
+     },
+     {
+      "id": "p0706",
+      "start": 50.03,
+      "end": 63.433
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "a-century",
+   "title": "Ninety-eight real years",
+   "short": "98 years",
+   "start": 430.899,
+   "end": 477.032,
+   "category": "formula",
+   "chapter": "twist",
+   "camera": {
+    "shot": "Straight down along a line of 98 strips, then on the money path.",
+    "angle": "Top down",
+    "move": "Travels 1928 to 2025 along the strips, pulls back to the whole line, then holds over the path and the two blocks.",
+    "transition": "Carries the formula card; no hard cut."
+   },
+   "narration": [
+    {
+     "id": "p0801",
+     "say": "So let's test it on real history: ninety-eight years of American stocks, nineteen twenty-eight through twenty twenty-five, dividends included."
+    },
+    {
+     "id": "p0802",
+     "say": "The average year gained 11.9%, and the standard deviation, the typical yearly swing, was about 19%. Square that, halve it, and the drag is 1.9 points. So our rule predicts growth of 10.0% a year."
+    },
+    {
+     "id": "p0803",
+     "say": "Multiply all ninety-eight years together, and the money really did grow at 10.0% a year."
+    },
+    {
+     "id": "p0804",
+     "say": "Now, two points a year sounds like a rounding error. But over ninety-eight years, a hundred dollars growing at the average rate would be nearly six million. What it actually became is a little over one million. Volatility drag ate four dollars out of every five."
+    }
+   ],
+   "purpose": "The test on real history, as episode 1 tested the bell on the Dow: the rule lands on the decimal, and two points a year turn out to be four fifths of the money.",
+   "visuals": [
+    "On \"So let's test it…\": On *real history* a newspaper is laid down at the left, `S&P 500 · DIVIDENDS INCLUDED`. Ninety-eight strips are laid along one line as the camera travels, up years in warm stone, the 26 down years hanging in crimson, `1928` … `2025`; `1931 −43.8%`, `1933 +50.0%` and `2008 −36.6%` are tagged as they pass.",
+    "On \"The average year gained…\": On *11.9%* a cobalt line through the strips, `AVERAGE +11.9%`; on *standard deviation* a pane of glass with a marker band either side, `STANDARD DEVIATION 19.3%`, and episode 1's small bell with its width arrow drawn on it; on *typical* one ordinary year's strip is ringed inside the band; on *Square* a square 19.3 on a side drops on the card, on *halve* it is cut, `1.9`; on *predicts* the card fills, `11.9 − 1.9 = 10.0%`, `RULE`.",
+    "On \"Multiply all ninety-eight years…\": The strips fold down one after another into one ink path on log paper, `$100` at 1928, the year counter running; at its end a second card lands beside the first, `ACTUAL 10.0%`, and the two are ticked.",
+    "On \"Now, two points a…\": On *rounding error* the `1.9` is looped, small. On *average rate* a cobalt line climbs from the same $100 and the wedge between them hatches, `$5.9 MILLION`; on *actually became* `$1.16 MILLION` at the ink path. On *four dollars* the big sum as a block of card is cut in five and four fifths slide off in crimson. `NO COSTS, TAXES OR INFLATION · DAMODARAN, NYU STERN` small."
+   ],
+   "motion": [],
+   "onScreen": [
+    "S&P 500 · DIVIDENDS INCLUDED",
+    "1928 … 2025",
+    "AVERAGE +11.9%",
+    "STANDARD DEVIATION 19.3%",
+    "11.9 − 1.9 = 10.0%",
+    "ACTUAL 10.0%",
+    "$5.9 MILLION",
+    "$1.16 MILLION"
+   ],
+   "keep": [
+    "The real yearly returns from ep2/data, 26 of them down",
+    "Rule 10.0%, actual 10.0%",
+    "The two sums to scale: one is a fifth of the other",
+    "Source line on screen"
+   ],
+   "establishes": [
+    "The rule holds on a real market."
+   ],
+   "composition": "The strips run the whole width on one line; the two cards stand side by side; the blocks share a base line.",
+   "link": "The cut block's tiles gather into a block of 16 × 16.",
+   "thumb": 0.8,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0801\",\"say\":\"So let's test it on real history: ninety-eight years of American stocks, nineteen twenty-eight through twenty twenty-five, dividends included.\"},{\"id\":\"p0802\",\"say\":\"The average year gained 11.9%, and the standard deviation, the typical yearly swing, was about 19%. Square that, halve it, and the drag is 1.9 points. So our rule predicts growth of 10.0% a year.\"},{\"id\":\"p0803\",\"say\":\"Multiply all ninety-eight years together, and the money really did grow at 10.0% a year.\"},{\"id\":\"p0804\",\"say\":\"Now, two points a year sounds like a rounding error. But over ninety-eight years, a hundred dollars growing at the average rate would be nearly six million. What it actually became is a little over one million. Volatility drag ate four dollars out of every five.\"}]",
+    "duration": 46.133,
+    "parts": [
+     {
+      "id": "p0801",
+      "start": 0,
+      "end": 8.678
+     },
+     {
+      "id": "p0802",
+      "start": 8.858,
+      "end": 24.892
+     },
+     {
+      "id": "p0803",
+      "start": 25.072,
+      "end": 30.659
+     },
+     {
+      "id": "p0804",
+      "start": 30.839,
+      "end": 45.783
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "square-it-halve-it",
+   "title": "Square it, halve it",
+   "short": "The shortcut",
+   "start": 477.032,
+   "end": 536.248,
+   "category": "formula",
+   "chapter": "close",
+   "hero": true,
+   "camera": {
+    "shot": "Straight down on the tile block, then along three cards on one base line.",
+    "angle": "Top down",
+    "move": "Pushes in on the block as it is halved, slides right over the three squares, pulls back until the largest fits.",
+    "transition": "Carries the tiles; no hard cut."
+   },
+   "narration": [
+    {
+     "id": "p0901",
+     "say": "And the best part is, you can work it out in your head. A fund's volatility is just the size of its typical yearly swing. Square it, halve it, and divide by a hundred. That's roughly how many points a year it loses just for moving."
+    },
+    {
+     "id": "p0902",
+     "say": "Try it across three investments. A steady bond fund at 8% a year? It gives up a third of a point. Global stocks at 16%? About 1.3 points. Tech or crypto at 64%? Twenty points, every year."
+    },
+    {
+     "id": "p0903",
+     "say": "That's eight times the bond fund's swing, but sixty-four times its drag, because the drag is a square. At 64% a year, roughly a 4% swing every day, it has to average 20% a year just to stand still."
+    },
+    {
+     "id": "p0904",
+     "say": "It's also how two funds with the same average return leave you with different money. Say both average 10% a year, but one swings 10 and the other swings 20. After thirty years, the calm one leaves you with almost 50% more."
+    }
+   ],
+   "purpose": "The usable tool, as the Rule of 16 was episode 1's: points a year from a volatility figure, in the head, on the same three investments, and what it decides between two funds.",
+   "visuals": [
+    "On \"And the best part…\": The tiles gather under the serif heading `SQUARE IT, HALVE IT`. On *yearly swing* a fund's row `VOLATILITY 16%` slides in, an ink bracket on it, ±. On *Square* the tiles build a block sixteen on a side, `16 × 16 = 256`, each tile `1% × 1%`; on *halve* eight rows slide off, `128`; on *divide* the point hops two places, `1.28`; on *points* it lands on the slip, `POINTS A YEAR`.",
+    "On \"Try it across three…\": Episode 1's three cards, one a question: `BOND FUND 8% / yr`, `GLOBAL STOCKS 16% / yr`, `TECH · CRYPTO 64% / yr`. Under each the square of its swing grows on one base line, to scale, hatched: `0.3`, `1.3`, `20` `POINTS A YEAR`; the last one makes the camera pull back.",
+    "On \"That's eight times the…\": On *eight times* the bond's side steps along the large one's, `8 ×`; on *sixty-four* its little square tiles the large one, eight rows of eight, `64 ×`. On *4%* a slip, `64% ÷ 16 ≈ 4% A DAY`, and under it a year of 252 days, half `+4%` and half `−4%`, walks down from $100 to `$82`, `COUNTED DAY BY DAY`; on *stand still* the same days with +20% a year in them end at `$100`.",
+    "On \"It's also how two…\": Two ink paths on one sheet from `$100`, both tagged `AVERAGE 10%`: on *swings 10* the calm one, `±10%`; on *swings 20* the other, `±20%`; `30 YEARS`. They end at `$1,541` and `$1,054`; on *50% more* a brace on the difference, `+46%`."
+   ],
+   "motion": [],
+   "onScreen": [
+    "SQUARE IT, HALVE IT",
+    "16 × 16 = 256 → 128 → 1.28",
+    "BOND FUND 8% · GLOBAL STOCKS 16% · TECH · CRYPTO 64%",
+    "0.3 · 1.3 · 20 POINTS A YEAR",
+    "8 × · 64 ×",
+    "64% ÷ 16 ≈ 4% A DAY · $82 · $100",
+    "AVERAGE 10% · $1,541 · $1,054",
+    "+46%"
+   ],
+   "keep": [
+    "Episode 1's three investments and their figures",
+    "The three squares to scale on one base line (sides 8, 16, 64)",
+    "The 20 points are counted day by day: the voice says the 4% swing every day, the slip says COUNTED DAY BY DAY",
+    "Nothing reads as advice: no fund is named"
+   ],
+   "establishes": [
+    "Volatility, squared and halved, is the points a year it costs."
+   ],
+   "composition": "The block central; then the three cards fill the width; the two paths on one large sheet.",
+   "link": "The volatility row slides back into the fact sheet.",
+   "thumb": 0.45,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0901\",\"say\":\"And the best part is, you can work it out in your head. A fund's volatility is just the size of its typical yearly swing. Square it, halve it, and divide by a hundred. That's roughly how many points a year it loses just for moving.\"},{\"id\":\"p0902\",\"say\":\"Try it across three investments. A steady bond fund at 8% a year? It gives up a third of a point. Global stocks at 16%? About 1.3 points. Tech or crypto at 64%? Twenty points, every year.\"},{\"id\":\"p0903\",\"say\":\"That's eight times the bond fund's swing, but sixty-four times its drag, because the drag is a square. At 64% a year, roughly a 4% swing every day, it has to average 20% a year just to stand still.\"},{\"id\":\"p0904\",\"say\":\"It's also how two funds with the same average return leave you with different money. Say both average 10% a year, but one swings 10 and the other swings 20. After thirty years, the calm one leaves you with almost 50% more.\"}]",
+    "duration": 59.216,
+    "parts": [
+     {
+      "id": "p0901",
+      "start": 0,
+      "end": 13.516
+     },
+     {
+      "id": "p0902",
+      "start": 13.696,
+      "end": 29.204
+     },
+     {
+      "id": "p0903",
+      "start": 29.384,
+      "end": 43.764
+     },
+     {
+      "id": "p0904",
+      "start": 43.944,
+      "end": 58.866
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "which-average",
+   "title": "Which average?",
+   "short": "Fact sheet",
+   "start": 536.248,
+   "end": 611.469,
+   "category": "close",
+   "chapter": "close",
+   "camera": {
+    "shot": "Episode 1's fact sheet, filling the frame, its lower rows within reach.",
+    "angle": "Top down",
+    "move": "Travels down the rows, slides back to the opening's card, then right onto the black torn sheet for the sign-off.",
+    "transition": "Carries the volatility row; no hard cut."
+   },
+   "narration": [
+    {
+     "id": "p1001",
+     "say": "So, back to that fact sheet. Average return, 9.4%. Compound return, 8.2%. And one line above them, volatility: 15.8%. Square it, halve it: 1.2 points. That's the whole gap."
+    },
+    {
+     "id": "p1002",
+     "say": "So whenever someone quotes you an average return, ask which average. The bigger one belongs to the room. The smaller one is yours. And if they only show you the big one, you can take the drag off yourself."
+    },
+    {
+     "id": "p1003",
+     "say": "Then find the worst drop, minus 34%, and ask what it takes to come back: 34 lost, over 66 left. After that fall, this fund needed a 52% gain just to break even."
+    },
+    {
+     "id": "p1004",
+     "say": "Plus 50, then minus 50. The percentages cancel. The money doesn't."
+    },
+    {
+     "id": "p1005",
+     "say": "But look at that rule one more time. There are two ways to grow faster: raise the average, which everyone is trying to do, or shrink the swing. In the next episode, we'll mix two stocks that each swing 20% a year and get something that swings 14, without taking anything off the average."
+    },
+    {
+     "id": "p1006",
+     "pause": "A breath: episode 3's card draws back to the upper right.",
+     "seconds": 0.7
+    },
+    {
+     "id": "p1007",
+     "say": "Thanks for watching. And if you don't want to miss the next one, subscribe."
+    },
+    {
+     "id": "p1008",
+     "pause": "Five seconds with no voice for YouTube's end screen: the thanks, the pressed subscribe button and the ringing bell at the left; its cards for the next videos go over episode 3's card and the Nasdaq's line at the right.",
+     "seconds": 5
+    }
+   ],
+   "purpose": "The hook's mystery solved on the sheet, the three tools used on it as a checklist, the title's sum once more, the bridge to episode 3, the sign-off.",
+   "visuals": [
+    "On \"So, back to that…\": The sheet slides in whole, clean but for the hook's `?`. A loop on each figure as it is said, `9.4%`, `8.2%`, `15.8%`; beside the rows, in the hand, `15.8² ÷ 2 ÷ 100`, then `≈ 1.2`; on *whole gap* a brace between the two return rows takes the 1.2, and the hook's `?` is wiped off.",
+    "On \"So whenever someone quotes…\": A pinned index card beside the sheet starts the checklist, `1 WHICH AVERAGE?`. On *room* a tiny block of 32 × 32 tiles lies down by 9.4%; on *yours* one tile by 8.2%. On *only show you* the sheet INDEX FUND slides out from under, a paper strip over its compound row; on *take the drag off* the hand works it, `10.3 − 17.2² ÷ 2 ÷ 100 = 8.8`, and the strip is pulled away: `8.8%`. The card's line 2, `SQUARE IT, HALVE IT`, is ticked.",
+    "On \"Then find the worst…\": A crimson loop round `WORST DROP −34.2%` and the fall drawn beside it; on *34 lost* a strip, 66 of it warm stone and 34 an empty crimson outline; on *over 66* the sum, `34 ÷ 66 = 52%`; on *52%* the path climbs back to its dashed line. The card's line 3, `THE WAY BACK`, is ticked.",
+    "On \"Plus 50, then minus…\": The camera slides to the opening's card: the blue block, the red block; on *cancel* the two labels meet and fold flat; on *doesn't* the hatched gap stays, `−25%`, and a paper square 0.5 by 0.5 drops exactly into it.",
+    "On \"But look at that…\": The formula card comes back over it. On *raise the average* its first term lifts on a cobalt arrow; on *shrink the swing* the half square beside its second term shrinks. The camera slides right onto the black torn sheet, and episode 3's card lands on it as episode 2's did in episode 1: ruled cream paper, a warm header strip `EPISODE 3`, a red sheet behind, a clip. On the paper two ink paths, `20%` and `20%`, run together into a calmer one, `14%`; on *average* one dashed cobalt line under all three, unmoved.",
+    "Pause: Episode 3's cream card draws back to the upper right (its middle at page (1226, 250)), still lying on the black sheet.",
+    "On \"Thanks for watching. And…\": Episode 1's sign-off, on the black sheet at the left, the cream card at the upper right: the thanks in the hand, the red paper button pressed on *subscribe* (Subscribed, ticked), the bell curve that becomes the ringing bell.",
+    "Pause: The Nasdaq's line draws itself at the lower right under episode 3's card, `$100` … `$91`, its three bad years in crimson."
+   ],
+   "motion": [],
+   "onScreen": [
+    "9.4% · 8.2% · 15.8%",
+    "15.8² ÷ 2 ÷ 100 ≈ 1.2",
+    "1 WHICH AVERAGE? · 2 SQUARE IT, HALVE IT · 3 THE WAY BACK",
+    "10.3 − 1.5 = 8.8",
+    "WORST DROP −34.2%",
+    "34 ÷ 66 = 52%",
+    "−25%",
+    "EPISODE 3 · 20% · 20% · 14%",
+    "Thanks for watching! · Subscribed"
+   ],
+   "keep": [
+    "The sheet is episode 1's, seven rows, no marks of episode 1 on it",
+    "The gap on the sheet is its own volatility, squared and halved",
+    "All three tools are used on it",
+    "Sign-off line, button, bell and 5 s of silence as episode 1; no empty placeholder cards",
+    "Episode 3's card is cream paper on the black torn sheet, never lines of light on black; frame for frame as episode 1's overview-06 #94–#96"
+   ],
+   "establishes": [
+    "The compound return is the average minus the drag."
+   ],
+   "composition": "The sheet large and central, sums on the bare desk at its right; the checklist card at its left; the end screen's two places (1226, 250) and (1226, 655) kept for YouTube's cards.",
+   "link": "Ends the video.",
+   "thumb": 0.12,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p1001\",\"say\":\"So, back to that fact sheet. Average return, 9.4%. Compound return, 8.2%. And one line above them, volatility: 15.8%. Square it, halve it: 1.2 points. That's the whole gap.\"},{\"id\":\"p1002\",\"say\":\"So whenever someone quotes you an average return, ask which average. The bigger one belongs to the room. The smaller one is yours. And if they only show you the big one, you can take the drag off yourself.\"},{\"id\":\"p1003\",\"say\":\"Then find the worst drop, minus 34%, and ask what it takes to come back: 34 lost, over 66 left. After that fall, this fund needed a 52% gain just to break even.\"},{\"id\":\"p1004\",\"say\":\"Plus 50, then minus 50. The percentages cancel. The money doesn't.\"},{\"id\":\"p1005\",\"say\":\"But look at that rule one more time. There are two ways to grow faster: raise the average, which everyone is trying to do, or shrink the swing. In the next episode, we'll mix two stocks that each swing 20% a year and get something that swings 14, without taking anything off the average.\"},{\"id\":\"p1006\",\"pause\":\"A breath: episode 3's card draws back to the upper right.\",\"seconds\":0.7},{\"id\":\"p1007\",\"say\":\"Thanks for watching. And if you don't want to miss the next one, subscribe.\"},{\"id\":\"p1008\",\"pause\":\"Five seconds with no voice for YouTube's end screen: the thanks, the pressed subscribe button and the ringing bell at the left; its cards for the next videos go over episode 3's card and the Nasdaq's line at the right.\",\"seconds\":5}]",
+    "duration": 75.221,
+    "parts": [
+     {
+      "id": "p1001",
+      "start": 0,
+      "end": 15.668
+     },
+     {
+      "id": "p1002",
+      "start": 15.848,
+      "end": 28.183
+     },
+     {
+      "id": "p1003",
+      "start": 28.363,
+      "end": 42.542
+     },
+     {
+      "id": "p1004",
+      "start": 42.722,
+      "end": 47.469
+     },
+     {
+      "id": "p1005",
+      "start": 47.649,
+      "end": 65.865
+     },
+     {
+      "id": "p1006",
+      "start": 65.865,
+      "end": 66.565
+     },
+     {
+      "id": "p1007",
+      "start": 66.565,
+      "end": 70.221
+     },
+     {
+      "id": "p1008",
+      "start": 70.221,
+      "end": 75.221
+     }
+    ]
+   },
+   "visualClocks": []
+  }
+ ],
+ "assets": [
+  {
+   "id": "cl-torn",
+   "name": "cl torn",
+   "kind": "illustration",
+   "description": "collage texture (Qwen-Image, episode 1)",
+   "scenes": [],
+   "format": "png",
+   "query": "cl-torn",
+   "folder": "Pictures",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1796166321328,
+   "file": {
+    "src": "scenes/assets/sff-2-why-50-then-50-loses-money/cl-torn-mx5b1vhx.png",
+    "mime": "image/png",
+    "width": 1337,
+    "height": 865,
+    "bytes": 1504996,
+    "how": "upload",
+    "at": 1796166321333,
+    "transparent": true
+   }
+  },
+  {
+   "id": "cl-white",
+   "name": "cl white",
+   "kind": "illustration",
+   "description": "collage texture (Qwen-Image, episode 1)",
+   "scenes": [],
+   "format": "png",
+   "query": "cl-white",
+   "folder": "Pictures",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1796166321427,
+   "file": {
+    "src": "scenes/assets/sff-2-why-50-then-50-loses-money/cl-white-mx5b1vkq.png",
+    "mime": "image/png",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 1126223,
+    "how": "upload",
+    "at": 1796166321435
+   }
+  },
+  {
+   "id": "cl-wood",
+   "name": "cl wood",
+   "kind": "illustration",
+   "description": "collage texture (Qwen-Image, episode 1)",
+   "scenes": [],
+   "format": "png",
+   "query": "cl-wood",
+   "folder": "Pictures",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1796166321550,
+   "file": {
+    "src": "scenes/assets/sff-2-why-50-then-50-loses-money/cl-wood-mx5b1vo6.png",
+    "mime": "image/png",
+    "width": 1536,
+    "height": 512,
+    "bytes": 1046591,
+    "how": "upload",
+    "at": 1796166321558
+   }
+  },
+  {
+   "id": "cl-kraft",
+   "name": "cl kraft",
+   "kind": "illustration",
+   "description": "collage texture (Qwen-Image, episode 1)",
+   "scenes": [],
+   "format": "png",
+   "query": "cl-kraft",
+   "folder": "Pictures",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1796166321660,
+   "file": {
+    "src": "scenes/assets/sff-2-why-50-then-50-loses-money/cl-kraft-mx5b1vr7.png",
+    "mime": "image/png",
+    "width": 768,
+    "height": 768,
+    "bytes": 1031001,
+    "how": "upload",
+    "at": 1796166321668
+   }
+  },
+  {
+   "id": "cl-black",
+   "name": "cl black",
+   "kind": "illustration",
+   "description": "collage texture (Qwen-Image, episode 1)",
+   "scenes": [],
+   "format": "png",
+   "query": "cl-black",
+   "folder": "Pictures",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1796166321770,
+   "file": {
+    "src": "scenes/assets/sff-2-why-50-then-50-loses-money/cl-black-mx5b1vub.png",
+    "mime": "image/png",
+    "width": 768,
+    "height": 768,
+    "bytes": 758588,
+    "how": "upload",
+    "at": 1796166321780
+   }
+  },
+  {
+   "id": "cl-news",
+   "name": "cl news",
+   "kind": "illustration",
+   "description": "collage texture (Qwen-Image, episode 1)",
+   "scenes": [],
+   "format": "png",
+   "query": "cl-news",
+   "folder": "Pictures",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1796166321886,
+   "file": {
+    "src": "scenes/assets/sff-2-why-50-then-50-loses-money/cl-news-mx5b1vxh.png",
+    "mime": "image/png",
+    "width": 971,
+    "height": 914,
+    "bytes": 951536,
+    "how": "upload",
+    "at": 1796166321894,
+    "transparent": true
+   }
+  }
+ ],
+ "assetFolders": [
+  "Pictures"
+ ],
+ "edit": {
+  "version": 1,
+  "duck": {
+   "on": true,
+   "amount": -6,
+   "attack": 0.15,
+   "lookahead": 0.05,
+   "release": 0.35
+  },
+  "buses": {
+   "music": -2.5
+  },
+  "music": [
+   {
+    "id": "m-hook",
+    "asset": "music/mx5ddvyyi66.wav",
+    "start": 0,
+    "end": 29.054,
+    "anchor": {
+     "from": {
+      "scene": "down-a-quarter"
+     }
+    },
+    "gain": -1.4,
+    "loop": false,
+    "duck": true,
+    "srcIn": 3.78,
+    "fadeIn": 0.8
+   },
+   {
+    "id": "m-explain",
+    "asset": "music/mx5ddw1dqmb.wav",
+    "start": 29.054,
+    "end": 227.1,
+    "anchor": {
+     "from": {
+      "scene": "percent-of-what"
+     },
+     "to": {
+      "scene": "the-tilted-coin"
+     }
+    },
+    "gain": 0.6,
+    "loop": false,
+    "duck": true,
+    "crossfade": 3,
+    "srcIn": 14
+   },
+   {
+    "id": "m-room",
+    "asset": "music/mx5ddw3s9y4.wav",
+    "start": 227.1,
+    "end": 300.307,
+    "anchor": {
+     "from": {
+      "scene": "a-thousand-players"
+     }
+    },
+    "gain": 1,
+    "loop": false,
+    "duck": true,
+    "crossfade": 3
+   },
+   {
+    "id": "m-ruler",
+    "asset": "music/mx5ddw5vg3e.wav",
+    "start": 300.307,
+    "end": 367.116,
+    "anchor": {
+     "from": {
+      "scene": "the-ruler"
+     }
+    },
+    "gain": -0.1,
+    "loop": false,
+    "duck": true,
+    "crossfade": 3,
+    "srcIn": 20
+   },
+   {
+    "id": "m-drag",
+    "asset": "music/mx5ddw83s37.wav",
+    "start": 367.116,
+    "end": 477.032,
+    "anchor": {
+     "from": {
+      "scene": "volatility-drag"
+     },
+     "to": {
+      "scene": "a-century"
+     }
+    },
+    "gain": -0.5,
+    "loop": false,
+    "duck": true,
+    "crossfade": 3
+   },
+   {
+    "id": "m-head",
+    "asset": "music/mx5ddwaapjn.wav",
+    "start": 477.032,
+    "end": 536.248,
+    "anchor": {
+     "from": {
+      "scene": "square-it-halve-it"
+     }
+    },
+    "gain": 3.7,
+    "loop": false,
+    "duck": true,
+    "crossfade": 3,
+    "srcIn": 30
+   },
+   {
+    "id": "m-close",
+    "asset": "music/mx5ddwciczw.wav",
+    "start": 536.248,
+    "end": 611.469,
+    "anchor": {
+     "from": {
+      "scene": "which-average"
+     }
+    },
+    "gain": -1.5,
+    "loop": false,
+    "duck": true,
+    "crossfade": 3,
+    "srcIn": 7.58,
+    "fadeOut": 1.8
+   }
+  ]
+ }
 }

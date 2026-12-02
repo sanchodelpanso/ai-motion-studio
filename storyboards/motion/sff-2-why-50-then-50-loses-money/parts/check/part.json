@@ -1,0 +1,28 @@
+{
+ "$name": "check",
+ "about": "Round the fact sheet, in page pixels (the sheet's values end at x 878): the sum in the hand, the brace over the gap, the room and one tile, the index fund's sum, the worst drop and its way back, the checklist card with ticks.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "calc": {"kind":"progress","default":0,"about":"15.8² ÷ 2 ÷ 100"},
+  "eq": {"kind":"progress","default":0,"about":"≈ 1.2"},
+  "brace": {"kind":"progress","default":0,"about":"the gap between the two returns"},
+  "gapTick": {"kind":"progress","default":0,"about":"it agrees"},
+  "calcOut": {"kind":"progress","default":0,"about":"the sum goes"},
+  "icons": {"kind":"number","default":0,"about":"the room, then one tile (2)"},
+  "iconsOut": {"kind":"progress","default":0,"about":"they go"},
+  "osum": {"kind":"number","default":0,"about":"the index fund's sum (3)"},
+  "osumOut": {"kind":"progress","default":0,"about":"it goes"},
+  "drop": {"kind":"progress","default":0,"about":"the worst drop drawn"},
+  "strip": {"kind":"progress","default":0,"about":"66 left, 34 lost"},
+  "sum": {"kind":"number","default":0,"about":"34 ÷ 66 = 52% (5)"},
+  "back": {"kind":"progress","default":0,"about":"the way back, +52%"},
+  "dropOut": {"kind":"progress","default":0,"about":"all that goes"},
+  "card": {"kind":"progress","default":0,"about":"the checklist card"},
+  "lines": {"kind":"number","default":0,"about":"its lines (3)"},
+  "ticks": {"kind":"number","default":0,"about":"its ticks (3)"}
+ },
+ "code": {"file":"parts/check/check.js"},
+ "made": {"by":"hand","at":1796174807860}
+}

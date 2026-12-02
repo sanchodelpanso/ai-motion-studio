@@ -1,0 +1,18 @@
+{
+ "$name": "nasdaq",
+ "about": "The Nasdaq Composite's month-end closes, 1998–2003, on a black torn sheet, in frame pixels: $100 to $186, $61, $91; the five years' returns under it, the average pinned on a card, a loop round $91.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "title": {"kind":"progress","default":1,"about":"its name and $100"},
+  "start": {"kind":"progress","default":0,"about":"a ring at $100"},
+  "line": {"kind":"progress","default":0,"about":"the line, drawn on"},
+  "tags": {"kind":"number","default":0,"about":"how many of the five returns stand under it"},
+  "card": {"kind":"progress","default":0,"about":"AVERAGE YEAR +8.7%"},
+  "note": {"kind":"progress","default":0,"about":"dot-com crash"},
+  "loop": {"kind":"progress","default":0,"about":"the loop round $91"}
+ },
+ "code": {"file":"parts/nasdaq/nasdaq.js"},
+ "made": {"by":"hand","at":1796174812651}
+}

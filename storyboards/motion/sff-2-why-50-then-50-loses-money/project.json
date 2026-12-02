@@ -1,0 +1,26 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["desk","light","blocks2","fund2","nasdaq","title2","piles","wayback","fiveyears","square","swing2","tilt","hole4","flips","room","after100","logrule","drag","rule7","century","halve","daily","twofunds","check","rule10","teaser3","signoff2"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["down-a-quarter@collage","percent-of-what@collage","the-missing-square@collage","the-tilted-coin@collage","a-thousand-players@collage","the-ruler@collage","volatility-drag@collage","a-century@collage","square-it-halve-it@collage","which-average@collage"]
+ },
+ "look": {"library":"paper-desk","version":"v1","dim":"3d"},
+ "lookPatch": {"$file":"look/patch.json"},
+ "play": {
+  "down-a-quarter": "down-a-quarter@collage",
+  "percent-of-what": "percent-of-what@collage",
+  "the-missing-square": "the-missing-square@collage",
+  "the-tilted-coin": "the-tilted-coin@collage",
+  "a-thousand-players": "a-thousand-players@collage",
+  "the-ruler": "the-ruler@collage",
+  "volatility-drag": "volatility-drag@collage",
+  "a-century": "a-century@collage",
+  "square-it-halve-it": "square-it-halve-it@collage",
+  "which-average": "which-average@collage"
+ }
+}

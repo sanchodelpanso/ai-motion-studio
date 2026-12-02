@@ -1,0 +1,29 @@
+{
+ "$name": "square-it-halve-it@collage",
+ "scene": "square-it-halve-it",
+ "length": 59.216,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[12,0,12,0,90,2075.6,24]},"id":"camera","type":"camera","about":"Straight down on the tiles, then along three cards, out until the largest square fits.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"cent","type":"century","about":"SC 08's path and bars, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"two","type":"twofunds","about":"Two funds that both average 10% a year: ±10% ends at $1,541, ±20% at $1,054.","means":"the calm one ends 46% ahead","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"daily","type":"daily","about":"A year of ±4% days walks from $100 to $82; with 20% a year in it, back to $100.","means":"at 64% it has to average 20% to stand still","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"halve","type":"halve","about":"A fund's volatility row and its swing; 16 × 16 tiles, halved, ÷ 100; three investments with the squares of their swings to scale.","means":"square it, halve it: the points a year it costs","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[3.184,14.596],"ids":["halve"],"why":"16 × 16 = 256, halved 128, ÷ 100: 1.28 points a year"},
+  {"at":[14.596,29.744],"ids":["halve"],"why":"8% costs 0.3 points, 16% 1.3, 64% 20"},
+  {"at":[29.744,36.073],"ids":["halve"],"why":"eight times the swing, sixty-four times the drag"},
+  {"at":[36.073,44.044],"ids":["daily"],"why":"±4% a day turns $100 into $82; 20% a year only stands still"},
+  {"at":[44.044,59.216],"ids":["two"],"why":"the same 10% average: $1,541 against $1,054 after thirty years"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796174817921,
+  "notes": "Ep 2 SC 09 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/09-square-it-halve-it.mjs)."
+ },
+ "dim": "3d"
+}

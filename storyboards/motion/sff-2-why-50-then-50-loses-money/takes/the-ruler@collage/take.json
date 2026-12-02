@@ -1,0 +1,27 @@
+{
+ "$name": "the-ruler@collage",
+ "scene": "the-ruler",
+ "length": 66.809,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,-4,0,90,1857.1,24]},"id":"camera","type":"camera","about":"Straight down; pushes in on the crush at the left end, pulls back as the marks slide, holds while the bell slides.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"room","type":"room","about":"SC 05's piles and the average, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"log","type":"logrule","about":"The room's strips on the wooden rule: equal dollars, then equal multiples; steps of one length; the bell; the typical player goes left, the average right.","means":"on a log ruler multiplying is taking steps, and the left step is longer","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[4.044,16.055],"ids":["log"],"why":"on an ordinary ruler one player sets the scale and 848 are crushed under $2"},
+  {"at":[16.055,26.638],"ids":["log"],"why":"equal steps for equal multiples: a log scale"},
+  {"at":[26.638,46.338],"ids":["log"],"why":"heads is one step right, tails a longer step left, wherever you stand"},
+  {"at":[46.338,52.816],"ids":["log"],"why":"where you end up is a sum of steps: a bell"},
+  {"at":[52.816,66.809],"ids":["log"],"why":"the typical player slides left, the average moves right, held up by fewer and fewer"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796174817897,
+  "notes": "Ep 2 SC 06 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/06-the-ruler.mjs)."
+ },
+ "dim": "3d"
+}

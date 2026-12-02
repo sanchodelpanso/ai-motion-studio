@@ -1,0 +1,17 @@
+{
+ "$name": "after100",
+ "about": "After a hundred flips, in frame pixels: a hundred balls in ten columns, eighty-six crimson, one ringed in cobalt.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "head": {"kind":"progress","default":1,"about":"AFTER 100 FLIPS"},
+  "balls": {"kind":"progress","default":0,"about":"the balls roll in"},
+  "red": {"kind":"progress","default":0,"about":"eighty-six turn crimson"},
+  "behind": {"kind":"progress","default":0,"about":"the brace, 86 losing"},
+  "ring": {"kind":"progress","default":0,"about":"one ringed"},
+  "one": {"kind":"progress","default":0,"about":"1 at the average"}
+ },
+ "code": {"file":"parts/after100/after100.js"},
+ "made": {"by":"hand","at":1796168714273}
+}

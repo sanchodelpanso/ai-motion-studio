@@ -1,0 +1,22 @@
+{
+ "$name": "teaser3",
+ "about": "The bridge to episode 3 on the black torn sheet, in frame pixels: a ruled cream card, two paths that each swing 20%, their mix 14% on the same average; out draws the card back to the upper right.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "base": {"kind":"progress","default":0,"about":"the sheets slide in"},
+  "ep": {"kind":"progress","default":0,"about":"EPISODE 3"},
+  "pathA": {"kind":"progress","default":0,"about":"the first path"},
+  "pathB": {"kind":"progress","default":0,"about":"the second path"},
+  "labA": {"kind":"progress","default":0,"about":"20%"},
+  "labB": {"kind":"progress","default":0,"about":"20%"},
+  "mix": {"kind":"progress","default":0,"about":"the arrows together"},
+  "pathM": {"kind":"progress","default":0,"about":"the mix"},
+  "labM": {"kind":"progress","default":0,"about":"14%"},
+  "avg": {"kind":"progress","default":0,"about":"the dashed averages"},
+  "out": {"kind":"progress","default":0,"about":"the card draws back to the upper right"}
+ },
+ "code": {"file":"parts/teaser3/teaser3.js"},
+ "made": {"by":"hand","at":1796174816153}
+}

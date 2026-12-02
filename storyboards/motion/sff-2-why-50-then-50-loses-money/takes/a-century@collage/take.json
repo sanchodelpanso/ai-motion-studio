@@ -1,0 +1,26 @@
+{
+ "$name": "a-century@collage",
+ "scene": "a-century",
+ "length": 46.133,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[424,0,192,0,90,1339.9,24]},"id":"camera","type":"camera","about":"Straight down; travels along the strips as they are laid, holds over the path and the bars.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper, its printed grid leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"rule","type":"rule7","about":"SC 07's rule and table, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"cent","type":"century","about":"The S&P 500's 98 years as strips on one line, the average, one standard deviation on a pane of glass; then one path, the average's line, the wedge, the two sums.","means":"the rule holds on a real market","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,9.178],"ids":["cent"],"why":"ninety-eight real years, 26 of them down"},
+  {"at":[9.178,25.152],"ids":["cent"],"why":"average 11.9%, standard deviation 19.3%: the rule says 10.0%"},
+  {"at":[25.152,30.919],"ids":["cent"],"why":"multiplied together, the money grew at 10.0%: the rule and the market agree"},
+  {"at":[30.919,46.133],"ids":["cent"],"why":"two points a year: $1.16 million instead of $5.9 million, four dollars in five"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796174817914,
+  "notes": "Ep 2 SC 08 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/08-a-century.mjs)."
+ },
+ "dim": "3d"
+}

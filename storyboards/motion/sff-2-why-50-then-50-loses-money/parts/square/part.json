@@ -1,0 +1,27 @@
+{
+ "$name": "square",
+ "about": "The missing square, in frame pixels: a dollar of ruled paper under a pane of glass, its outline traced on the glass; half again as wide, half as tall; the piece sticking out slides into the missing strip and leaves a hole 0.5 by 0.5.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "ask": {"kind":"progress","default":0,"about":"four dashed quarters and a question"},
+  "land": {"kind":"progress","default":0,"about":"the paper lands"},
+  "one": {"kind":"progress","default":0,"about":"its sides, 1 and 1"},
+  "glass": {"kind":"progress","default":0,"about":"the pane is laid on it"},
+  "trace": {"kind":"progress","default":0,"about":"the outline traced on the glass"},
+  "wide": {"kind":"progress","default":0,"about":"half again as wide"},
+  "cut": {"kind":"progress","default":0,"about":"the upper half comes off"},
+  "count": {"kind":"number","default":0,"about":"quarters counted (3)"},
+  "compare": {"kind":"progress","default":0,"about":"the outline pulses"},
+  "over": {"kind":"progress","default":0,"about":"the piece sticking out turns pale blue"},
+  "strip": {"kind":"progress","default":0,"about":"the missing strip in pencil"},
+  "slide": {"kind":"progress","default":0,"about":"the piece slides into the strip"},
+  "hole": {"kind":"progress","default":0,"about":"what stays empty, hatched"},
+  "dims": {"kind":"number","default":0,"about":"its two sides (2)"},
+  "sum": {"kind":"progress","default":0,"about":"0.5 × 0.5 = 0.25"},
+  "coin": {"kind":"progress","default":1,"about":"the coin lying by"}
+ },
+ "code": {"file":"parts/square/square.js"},
+ "made": {"by":"hand","at":1796174815420}
+}

@@ -1,0 +1,28 @@
+{
+ "$name": "down-a-quarter@collage",
+ "scene": "down-a-quarter",
+ "length": 29.054,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk; a slow push on each thing, and along the fact sheet's first rows.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"title","type":"title2","about":"The title: Why +50% Then −50% Loses Money over a printed grid, the ribbon, the sphere, a coin.","means":"the episode's question","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"fund","type":"fund2","about":"The fund's fact sheet, clean: the two returns looped, 8.2% underlined, an arrow up to the volatility row; a path of ups and downs losing a red piece at every turn.","means":"two returns, and the reason one line above","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"nasdaq","type":"nasdaq","about":"The Nasdaq's five years on a black torn sheet, the average of them on a pinned card, $91 looped.","means":"it happens with real money","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"blocks","type":"blocks2","about":"The card with the two blocks of cut paper: $100 → $150 → $75, −25%.","means":"the title's own sum","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,5.452],"ids":["blocks"],"why":"+50% then −50%: $100 → $150 → $75, down a quarter"},
+  {"at":[5.452,17.003],"ids":["nasdaq"],"why":"the Nasdaq, 1998–2003: the average year +8.7%, $100 → $91"},
+  {"at":[17.003,27.054],"ids":["fund"],"why":"two returns on one sheet, and the reason is printed one line above"},
+  {"at":[27.054,29.054],"ids":["title"],"why":"the title"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796174817834,
+  "notes": "Ep 2 SC 01 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/01-down-a-quarter.mjs)."
+ },
+ "dim": "3d"
+}

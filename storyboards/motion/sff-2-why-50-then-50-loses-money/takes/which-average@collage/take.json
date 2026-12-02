@@ -1,0 +1,35 @@
+{
+ "$name": "which-average@collage",
+ "scene": "which-average",
+ "length": 75.221,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[18,0,-4,0,90,1890.3,24]},"id":"camera","type":"camera","about":"Straight down; the whole sheet, its rows as they are read, then the blocks, the rule, the black sheet.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"two","type":"twofunds","about":"SC 09's two funds, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"fund","type":"fund2","about":"The fund's fact sheet, clean but for the hook's question mark; the index fund's under it.","means":"the gap between its two returns is its own volatility, squared and halved","at":{"x":-300,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"check","type":"check","about":"The sum in the hand, the room and one tile, the index fund's sum, the worst drop and its way back, the checklist.","means":"three tools on one sheet","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"blocks","type":"blocks2","about":"The opening's card: the percentages fold flat, the gap stays.","means":"the percentages cancel, the money does not","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"rule","type":"rule10","about":"The formula: its average lifted, or the square of its swing made small.","means":"two ways to grow faster","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"teaser","type":"teaser3","about":"Episode 3's card on the black torn sheet: 20% and 20% mix to 14% on the same average.","means":"next: shrink the swing, keep the average","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"signoff","type":"signoff2","about":"Thanks for watching, the pressed button, the ringing bell, the Nasdaq's line.","means":"the end","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,18.972],"ids":["fund"],"why":"15.8 squared and halved is 1.2: the whole gap between 9.4 and 8.2"},
+  {"at":[18.972,28.443],"ids":["check"],"why":"which average? the bigger is the room's, the smaller is yours; the drag can be taken off"},
+  {"at":[28.443,42.802],"ids":["check"],"why":"the worst drop: 34 lost over 66 left, a 52% gain just to break even"},
+  {"at":[42.802,47.709],"ids":["blocks"],"why":"the percentages cancel, the money does not"},
+  {"at":[47.709,56.877],"ids":["rule"],"why":"two ways to grow faster: raise the average or shrink the swing"},
+  {"at":[56.877,66.605],"ids":["teaser"],"why":"next: two stocks that swing 20% mix to 14, nothing off the average"},
+  {"at":[66.605,69.598],"ids":["signoff"],"why":"thanks for watching"},
+  {"at":[69.598,75.221],"ids":["signoff"],"why":"subscribe"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796174817930,
+  "notes": "Ep 2 SC 10 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/10-which-average.mjs)."
+ },
+ "dim": "3d"
+}

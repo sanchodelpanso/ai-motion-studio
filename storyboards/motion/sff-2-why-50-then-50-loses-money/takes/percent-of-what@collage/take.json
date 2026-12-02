@@ -1,0 +1,29 @@
+{
+ "$name": "percent-of-what@collage",
+ "scene": "percent-of-what",
+ "length": 62.845,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2104.5,24]},"id":"camera","type":"camera","about":"Straight down on the desk.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"title","type":"title2","about":"SC 01's title, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"piles","type":"piles","about":"A hundred tiles, fifty more, half of all gone; the fifty and the seventy-five as lengths on a wooden rule of dollars; × 1.5 and × 0.5 change places; two routes meet at $75.","means":"the loss bites into a larger pile; a return multiplies; order does not matter","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"way","type":"wayback","about":"Three cards on one line: what is left, what was lost, and what has to grow back.","means":"the way back: lost ÷ left","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"years","type":"fiveyears","about":"The Nasdaq's five years as six strips on a wooden rule of years: added on one slip, multiplied on another; the last +50% lands on $61.","means":"averaging adds, money multiplies","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.3,12.33],"ids":["piles"],"why":"$100, fifty more, half of it all gone: the loss is half of a larger pile"},
+  {"at":[12.33,28.69],"ids":["piles"],"why":"a return is a number you multiply by; in either order it lands on $75"},
+  {"at":[28.69,42.29],"ids":["way"],"why":"lose 10% and you need 11; 20 needs 25; half needs double"},
+  {"at":[42.29,47.64],"ids":["way"],"why":"20 lost ÷ 80 left = 25%"},
+  {"at":[47.64,62.845],"ids":["years"],"why":"averaging adds the five years; money multiplies them; the last +50% had $61 to work on"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796174817860,
+  "notes": "Ep 2 SC 02 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/02-percent-of-what.mjs)."
+ },
+ "dim": "3d"
+}

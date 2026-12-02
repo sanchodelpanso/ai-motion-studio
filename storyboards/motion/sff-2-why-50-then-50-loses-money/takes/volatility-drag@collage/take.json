@@ -1,0 +1,29 @@
+{
+ "$name": "volatility-drag@collage",
+ "scene": "volatility-drag",
+ "length": 63.783,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2085.8,24]},"id":"camera","type":"camera","about":"Straight down; holds while the rider moves, pushes in on the wedge, then on the square as it is cut.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper; its printed grid under the rule.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"log","type":"logrule","about":"SC 06's bell and riders, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"drag","type":"drag","about":"The pinned average and the typical path on a stacked sheet, the swing on a wooden rule with a rider, the coin's cards, the square of the swing; the wedge between the lines is volatility drag.","means":"the swing alone decides what the typical player gets","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"rule","type":"rule7","about":"The square of the swing cut in half, the formula on a torn slip, the coin's three blocks, the ledger, the rule against the exact growth.","means":"growth ≈ average − swing² ÷ 2","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,8.37],"ids":["drag"],"why":"pin the average at +5% a flip and turn the swing down"},
+  {"at":[8.37,23.849],"ids":["drag"],"why":"±45 loses 5%, ±32 breaks even, ±20 gains 3%, ±10 four and a half, 0 the whole 5"},
+  {"at":[23.849,34.479],"ids":["drag"],"why":"the gap between the average and what money grows at: volatility drag"},
+  {"at":[34.479,42.874],"ids":["rule"],"why":"two flips cost the swing squared; one flip half of it"},
+  {"at":[42.874,50.11],"ids":["rule"],"why":"growth ≈ average − swing² ÷ 2"},
+  {"at":[50.11,63.783],"ids":["rule"],"why":"the coin: 5.0 − 10.1 = −5.1; the rule is within a tenth of a point at a market's swings"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796174817906,
+  "notes": "Ep 2 SC 07 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/07-volatility-drag.mjs)."
+ },
+ "dim": "3d"
+}

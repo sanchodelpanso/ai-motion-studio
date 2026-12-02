@@ -1,0 +1,27 @@
+{
+ "$name": "the-missing-square@collage",
+ "scene": "the-missing-square",
+ "length": 58.605,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[128,0,26,0,90,1873.5,24]},"id":"camera","type":"camera","about":"Straight down on the desk; pushes in on the hole and on the small squares.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"years","type":"fiveyears","about":"SC 02's six strips, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"swing","type":"swing2","about":"Three dollars of ruled paper on one line, each short of a corner as wide as its swing; an up and a down cancel and the corner is still gone.","means":"an up and a down cost the swing, squared","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"square","type":"square","about":"A dollar of ruled paper under a pane of glass: half again as wide, half as tall; the piece sticking out slides into the missing strip and leaves 0.5 by 0.5.","means":"what goes missing is a square as wide as the swing","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[2.602,15.351],"ids":["square"],"why":"one by one is a dollar; half again as wide, half as tall: three quarters are left"},
+  {"at":[15.351,33.35],"ids":["square"],"why":"the piece at the side fills the strip but for one corner: 0.5 × 0.5"},
+  {"at":[33.35,49.509],"ids":["swing"],"why":"±10% leaves 1%, ±20% leaves 4%: four of the small holes fill the second"},
+  {"at":[49.509,58.605],"ids":["swing"],"why":"an up and a down cancel; the corner is gone all the same: the swing, squared"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796174817870,
+  "notes": "Ep 2 SC 03 staged by hand after the creator's keyframes (scripts/sff3d/ep2/takes/03-the-missing-square.mjs)."
+ },
+ "dim": "3d"
+}

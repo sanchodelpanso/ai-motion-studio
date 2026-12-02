@@ -1,0 +1,21 @@
+{
+ "$name": "tilt",
+ "about": "A coin tilted your way, in frame pixels: the coin between the cards HEADS +50% and TAILS −40%, the slip of their average, +5% a flip, and two newspaper clippings: Nasdaq 2000 −39.3%, Nasdaq 2003 +50.0%.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "coin": {"kind":"progress","default":1,"about":"the coin"},
+  "toss": {"kind":"number","default":0,"about":"how many throws (each lands the other side up)"},
+  "heads": {"kind":"progress","default":0,"about":"the heads card turns over"},
+  "tails": {"kind":"progress","default":0,"about":"the tails card turns over"},
+  "avg": {"kind":"number","default":0,"about":"the slip of the average (1.6)"},
+  "clipT": {"kind":"progress","default":0,"about":"the clipping of 2000"},
+  "clipH": {"kind":"progress","default":0,"about":"the clipping of 2003"},
+  "upH": {"kind":"progress","default":0,"about":"the heads card is picked up"},
+  "upT": {"kind":"progress","default":0,"about":"the tails card is picked up"},
+  "face": {"kind":"number","default":0,"about":"unused"}
+ },
+ "code": {"file":"parts/tilt/tilt.js"},
+ "made": {"by":"hand","at":1796174816519}
+}

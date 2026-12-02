@@ -1,0 +1,26 @@
+{
+ "$name": "fund2",
+ "about": "The fund's fact sheet, clean, in frame pixels (rows from y 466, 79 apart, values to x 1178): loops, strokes, an arrow to the volatility row, a path of ups and downs that sheds red pieces; other funds' sheet under it.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "dim": {"kind":"progress","default":0,"about":"the rows under the first three step back"},
+  "hl": {"kind":"progress","default":0,"about":"the volatility row tinted"},
+  "loopV": {"kind":"progress","default":0,"about":"loop round 15.8%"},
+  "loopA": {"kind":"progress","default":0,"about":"loop round 9.4%"},
+  "loopC": {"kind":"progress","default":0,"about":"loop round 8.2%"},
+  "wipeA": {"kind":"progress","default":0,"about":"9.4%'s loop wiped off"},
+  "ul": {"kind":"progress","default":0,"about":"8.2% underlined twice"},
+  "arrow": {"kind":"progress","default":0,"about":"the arrow up"},
+  "q": {"kind":"progress","default":0,"about":"the question mark"},
+  "lineV": {"kind":"progress","default":0,"about":"a stroke under the volatility row"},
+  "loopW": {"kind":"progress","default":0,"about":"loop round the worst drop"},
+  "path": {"kind":"progress","default":0,"about":"the path of ups and downs"},
+  "pathOut": {"kind":"progress","default":0,"about":"it goes"},
+  "other": {"kind":"progress","default":0,"about":"the INDEX FUND sheet slides out"},
+  "cover": {"kind":"progress","default":1,"about":"the strip over its compound row"}
+ },
+ "code": {"file":"parts/fund2/fund2.js"},
+ "made": {"by":"hand","at":1796174809826}
+}

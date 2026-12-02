@@ -1,0 +1,20 @@
+{
+ "$name": "fiveyears",
+ "about": "The Nasdaq's five years as six warm stone strips on a wooden rule of years, in frame pixels: the returns added and divided by five, the factors multiplied, and the last +50% landing on $61.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "rule": {"kind":"progress","default":1,"about":"the rule"},
+  "grow": {"kind":"number","default":0,"about":"how many strips have grown (6)"},
+  "rets": {"kind":"number","default":0,"about":"how many yearly returns are shown"},
+  "avg": {"kind":"number","default":0,"about":"the slip of the average (2)"},
+  "mult": {"kind":"number","default":0,"about":"the factors (7 with the product)"},
+  "sink": {"kind":"progress","default":0,"about":"all but the $61 strip sink"},
+  "hundred": {"kind":"progress","default":0,"about":"the dashed line at $100"},
+  "ring": {"kind":"progress","default":0,"about":"a loop round $61"},
+  "piece": {"kind":"progress","default":0,"about":"+$30 lands"}
+ },
+ "code": {"file":"parts/fiveyears/fiveyears.js"},
+ "made": {"by":"hand","at":1796174808969}
+}

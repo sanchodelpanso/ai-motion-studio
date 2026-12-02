@@ -1,0 +1,18 @@
+{
+ "$name": "daily",
+ "about": "Counted day by day, in frame pixels: 64% ÷ 16 ≈ ±4% a day; 252 days from $100 to $82, and with 20% a year in them back to $100.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "tag": {"kind":"progress","default":0,"about":"COUNTED DAY BY DAY"},
+  "eq": {"kind":"progress","default":0,"about":"64% ÷ 16 ≈ ±4% a day"},
+  "walk": {"kind":"progress","default":0,"about":"the year's days"},
+  "l82": {"kind":"progress","default":0,"about":"$82"},
+  "need": {"kind":"progress","default":0,"about":"+20% a year in it"},
+  "up": {"kind":"progress","default":0,"about":"the same days with it"},
+  "l100": {"kind":"progress","default":0,"about":"$100"}
+ },
+ "code": {"file":"parts/daily/daily.js"},
+ "made": {"by":"hand","at":1796174808120}
+}

@@ -1,0 +1,16 @@
+{
+ "$name": "light",
+ "about": "The one sun band on the desk, the same angle in every scene (upper right to lower left); shadows fall down-left. x, y the page point it lies on, size its width; k fades the shade out; cx, cy carry its ground along when the camera travels far. Always the last node of a take.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "x": {"kind":"number","default":800,"about":"the page point it lies on"},
+  "y": {"kind":"number","default":450,"about":"the page point it lies on"},
+  "size": {"kind":"number","default":1100,"about":"its width, px"},
+  "k": {"kind":"progress","default":1,"about":"its strength"},
+  "cx": {"kind":"number","default":0,"about":"its ground, moved right by px"},
+  "cy": {"kind":"number","default":0,"about":"its ground, moved down by px"}
+ },
+ "code": {"file":"parts/light/light.js"},
+ "made": {"by":"hand","at":1796166542902}
+}
