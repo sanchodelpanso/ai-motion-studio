@@ -3699,9 +3699,37 @@
           "at": 1796170176396,
           "reply": "The ball is now glazed ceramic: speckles, pinholes and one pale ring round it at a slant, so its turn can be seen. It was also turning the wrong way for the way it moved; now it rolls in from off the frame, a turn and a half, and settles."
         }
+      },
+      {
+        "id": "mx5df2xskzzl",
+        "n": 58,
+        "start": 11.667,
+        "end": 11.708,
+        "text": "found issue with dark paper torn off its white paper that whoudl be torn on this and other scenes\n[Area: x 34–48%, y 1–100% of the frame; frame 280 at 24 fps; covers crash \"crash\"; take impossible-day@collage]",
+        "image": "refs/image-1796170270197.png",
+        "images": [
+          "refs/image-1796170270197.png"
+        ],
+        "at": 1796170296736,
+        "done": {
+          "at": 1796170617576,
+          "reply": "Every black sheet is now torn, not cut: its edge rips with a jagged line and white fibres, and the white band narrows and widens along it, as in your picture (all torn sheets share this, and the dark band across the top of scene 6 got the same rip)."
+        }
+      },
+      {
+        "id": "mx5dhaqyer5a",
+        "n": 59,
+        "start": 29.083,
+        "end": 29.292,
+        "text": "one more issue found with coin it changes shading in 1 frame that causes visual disruption\n[Area: x 0–100%, y 0–100% of the frame; frames 698–702 at 24 fps; covers title \"title\"; take impossible-day@collage]",
+        "at": 1796170400170,
+        "done": {
+          "at": 1796170617576,
+          "reply": "The coin switched its own shadows on and off each time its bounce passed 3 px off the page. It now keeps them from its first landing on, so the shading holds through the bounce."
+        }
       }
     ],
-    "lastNote": 57
+    "lastNote": 59
   },
   "assetFolders": [
     "3D kit",

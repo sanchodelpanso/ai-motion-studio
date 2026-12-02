@@ -53,7 +53,8 @@ function draw(c, p, ch, x) {
   lines.forEach((l, i) => { const k = clamp(tt * 1.6 - i * .3), big = i > 0; serif(c, l, [838, 844, 856][i], [224, 340, 466][i] + 16 * (1 - k), { size: big ? 122 : 88, w: 600, col: '#2A2824', align: 'center', a: k }); });
   caps2(c, p.kicker || 'Statistics for Finance', 804, 566, { size: 39, w: 400, align: 'center', track: .4, a: sub, col: '#2A2824' });
   // a coin tossed onto the page beside the question
-  { const cn = clamp(ch.coin || 0), ts = clamp(ch.toss || 0), u = clamp(ts / .86), b = clamp((ts - .86) / .14); if (cn > 0) coin3(c, 1180, 620, 74, { turn: 1.5 * (u + u * u * (3 - 2 * u)) / 2, lift: 4 * 330 * u * (1 - u) + 4 * 22 * b * (1 - b), a: cn }); }
+  // (the coin throws its own shadows from its first landing on: the bounce no longer switches them on and off, comment 59)
+  { const cn = clamp(ch.coin || 0), ts = clamp(ch.toss || 0), u = clamp(ts / .86), b = clamp((ts - .86) / .14); if (cn > 0) coin3(c, 1180, 620, 74, { turn: 1.5 * (u + u * u * (3 - 2 * u)) / 2, lift: 4 * 330 * u * (1 - u) + 4 * 22 * b * (1 - b), a: cn, cast: u >= 1 }); }
   // the sphere rolls in from off the frame, a turn and a half (comment 57)
   if (sp > 0) { const e = 1 - Math.pow(1 - sp, 2.2), r = 80, sxp = 1447 + (1 - e) * 760; sphere3(c, sxp, 790, r, { turn: -(sxp - 1447) / (2 * Math.PI * r) }); }
   c.restore();

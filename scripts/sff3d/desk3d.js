@@ -353,7 +353,7 @@ function coin3(c, x, y, r = 60, o = {}) {
     sh.material.uniforms.soft.value = soft; sh.material.uniforms.op.value = al * (.2 + .32 * clamp(lift / 10)) / (1 + lift / 520); sh.visible = al > .01; S.seq.push(sh); }
   // it turns about its own middle (the model stands on y = 0, 7 thick)
   g.userData.spin.position.y = 3.5; g.userData.holder.position.y = -3.5; g.userData.spin.rotation.x = t * 2 * Math.PI; g.userData.spin.rotation.z = o.tilt || 0;
-  pdAlpha(g, clamp(o.a ?? 1) * at.a, lift < 3);   // (lying, its relief throws its own small shadows; in the air its soft disc is enough)
+  pdAlpha(g, clamp(o.a ?? 1) * at.a, o.cast ?? lift < 3);   // (lying, its relief throws its own small shadows; in the air its soft disc is enough)
 }
 function pdAlpha(o, a, casts = true) { o.traverse(m => { if (!m.isMesh) return; for (const mt of [].concat(m.material)) { mt.transparent = a < 1; mt.opacity = a; } m.castShadow = casts && a > .4; }); o.visible = a > .004; }
 const pdOwn = (m) => pdLit(m.clone());
@@ -654,15 +654,20 @@ function kxTorn(sides, pw, ph) {
   const key = sides + '|' + pw + '|' + ph; if (__kxTorn.has(key)) return __kxTorn.get(key);
   const big = sides.length < 3 ? .42 : .2, l = sides.includes('l') ? 0 : big, r = sides.includes('r') ? 0 : big, t = sides.includes('t') ? 0 : big * 1.15, b = sides.includes('b') ? 0 : big * 1.15;   // (the sides that are not torn lie outside; the fewer are torn, the larger the tear is drawn)
   const full = _cv(pw, ph), g = full.getContext('2d'), W1 = pw * (1 + l + r), H1 = ph * (1 + t + b); g.imageSmoothingQuality = 'high'; g.drawImage(it.img, -pw * l, -ph * t, W1, H1);
-  // the printed face stops short of the torn edge: the picture's alpha, blurred and cut high, nudged so the band is uneven
-  // the face's outline: the sheet's own, drawn in and softened (on a wider canvas, so that a side that is not torn stays
-  // whole), then cut high; nudged by a slow noise, as a tear wanders
-  const P = 40, band = Math.max(9, Math.min(pw, ph) * (sides.length < 3 ? .026 : .02)), wide = _cv(pw + 2 * P, ph + 2 * P), wg = wide.getContext('2d'); wg.filter = 'blur(' + band.toFixed(1) + 'px)'; wg.drawImage(it.img, P - pw * l + (sides.includes('l') ? band * .5 : 0), P - ph * t, W1, H1); wg.filter = 'none';
-  const cell = 26, nz = _cv(Math.ceil(pw / cell) + 2, Math.ceil(ph / cell) + 2), ng = nz.getContext('2d'), ni = ng.createImageData(nz.width, nz.height); for (let i = 0; i < ni.data.length; i += 4) { const v = 255 * hash(i, 17); ni.data[i] = ni.data[i + 1] = ni.data[i + 2] = v; ni.data[i + 3] = 255; } ng.putImageData(ni, 0, 0);
-  const nb = _cv(pw, ph), nbg = nb.getContext('2d'); nbg.imageSmoothingQuality = 'high'; nbg.drawImage(nz, 0, 0, pw + cell, ph + cell); const nd = nbg.getImageData(0, 0, pw, ph).data;
+  // the printed face stops short of the torn edge, and is itself torn (comment 58): the picture's alpha, a little blurred
+  // (on a wider canvas, so that a side that is not torn stays whole), cut high and hard, nudged by a slow noise (the tear
+  // wanders, the white band narrows and widens), a quick one and a grain (the face rips, it is not cut); then fibres of
+  // the white paper cross the edge
+  const P = 40, band = Math.max(9, Math.min(pw, ph) * .022), wide = _cv(pw + 2 * P, ph + 2 * P), wg = wide.getContext('2d'); wg.filter = 'blur(' + band.toFixed(1) + 'px)'; wg.drawImage(it.img, P - pw * l + (sides.includes('l') ? band * .9 : 0), P - ph * t, W1, H1); wg.filter = 'none';
+  const oct = (cell, seed) => { const nz = _cv(Math.ceil(pw / cell) + 2, Math.ceil(ph / cell) + 2), ng = nz.getContext('2d'), ni = ng.createImageData(nz.width, nz.height); for (let i = 0; i < ni.data.length; i += 4) { const v = 255 * hash(i, seed); ni.data[i] = ni.data[i + 1] = ni.data[i + 2] = v; ni.data[i + 3] = 255; } ng.putImageData(ni, 0, 0); const nb = _cv(pw, ph), nbg = nb.getContext('2d'); nbg.imageSmoothingQuality = 'high'; nbg.drawImage(nz, 0, 0, pw + cell, ph + cell); return nbg.getImageData(0, 0, pw, ph).data; };
+  const n1 = oct(48, 17), n2 = oct(11, 29), n3 = oct(4, 41);
   const m = _cv(pw, ph), mg = m.getContext('2d'); mg.drawImage(wide, -P, -P);
-  const im = mg.getImageData(0, 0, pw, ph), a = im.data; for (let i = 0; i < a.length; i += 4) { const n = (nd[i] / 255 - .5) * 70; a[i] = a[i + 1] = a[i + 2] = 255; a[i + 3] = Math.max(0, Math.min(255, (a[i + 3] + n - 186) * 7)); }
+  const im = mg.getImageData(0, 0, pw, ph), a = im.data, edge = [];
+  for (let i = 0; i < a.length; i += 4) { const n = (n1[i] / 255 - .5) * 150 + (n2[i] / 255 - .5) * 50 + (n3[i] / 255 - .5) * 28, a0 = a[i + 3]; a[i] = a[i + 1] = a[i + 2] = 255; const v = a0 >= 250 ? 255 : Math.max(0, Math.min(255, (a0 + n - 188) * 16)); a[i + 3] = v; if (v > 30 && v < 225 && hash(i, 53) < .045) edge.push(i >> 2); }
   mg.putImageData(im, 0, 0);
+  mg.save(); mg.globalCompositeOperation = 'destination-out'; mg.lineCap = 'round';
+  for (let j = 0; j < edge.length; j++) { const e = edge[j], x = e % pw, y = (e / pw) | 0, ang = hash(j, 61) * Math.PI * 2, len = 2 + 9 * hash(j, 62) * hash(j, 63); mg.globalAlpha = .55 + .45 * hash(j, 64); mg.lineWidth = .7 + .9 * hash(j, 65); mg.beginPath(); mg.moveTo(x, y); mg.quadraticCurveTo(x + Math.cos(ang + .6) * len * .5, y + Math.sin(ang + .6) * len * .5, x + Math.cos(ang) * len, y + Math.sin(ang) * len); mg.stroke(); }
+  mg.restore();
   const out = { full, body: m }; __kxTorn.set(key, out); if (__kxTorn.size > 24) __kxTorn.delete(__kxTorn.keys().next().value); return out;
 }
 /** A flat thing of any outline: paint(g, q) fills a canvas (local units, its middle at 0, 0); its shadow is its own outline's. */
