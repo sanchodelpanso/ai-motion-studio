@@ -217,13 +217,13 @@ The three tools used on the viewer's own page, the video's line, the next row do
 - Callan Periodic Table of Investment Returns, 1989–2008: the seven stock indexes and the bond index for 2000 and 2008 ([the figures](data/callan-index-returns-2000-2008.csv)). The seven: Russell 2000 Growth, S&P 500 Growth, MSCI EAFE, S&P 500, Russell 2000, S&P 500 Value, Russell 2000 Value, shown as SMALL GROWTH … SMALL VALUE.
 - "In a crisis, correlations go to one": a trading-floor saying with no agreed author; said as such.
 - Beta = correlation × (the fund's swing ÷ the market's swing). The cloud of days is made, not measured: correlation 0.90 and slope 0.92 exactly.
-- **Not checked in this pass:** the bridge's fund ("beat the market fifteen years in a row, then lost 55% in 2008"). It matches what I remember of Legg Mason Value Trust (ahead of the S&P 500 every calendar year 1991–2005, about −55% in 2008), but I did not look it up. To verify before publishing; episode 4's plan should carry the source.
+- The bridge's fund is Legg Mason Value Trust (Bill Miller): ahead of the S&P 500 in every calendar year from 1991 to 2005, then −55% in 2008 against the index's −37%. Checked on 2026-12-03 by a web search ([Wikipedia, Bill Miller (investor)](https://en.wikipedia.org/wiki/Bill_Miller_(investor)); [Fortune, 7 December 2011](https://fortune.com/2011/12/07/bill-miller-had-a-great-run-but-did-his-investors/)). It trailed the index in 2006 and 2007, which is why those two places on the card are dashed and empty. Said without a name.
 - The fact sheet is the series' invented Global Equity Fund.
 
 ## Decisions for the creator
 
 1. **Title and thumbnail:** nothing made yet; three ideas above.
-2. **The bridge's figures** (fifteen years, −55%): verify, or soften to "one famous fund".
+2. **The bridge's fund** is said without a name (it is Legg Mason Value Trust): name it in episode 4, or keep it unnamed there too.
 3. **The tilt in scene 6** while the thirty own pieces lift off the square: the only tilt besides the coin toss. Flat, the lift reads only by its shadows.
 4. **Music:** episode 2's seven beds, re-cued to this episode's scenes. New beds if the two episodes should not sound alike.
 
