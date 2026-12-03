@@ -1,0 +1,32 @@
+{
+ "$name": "a-hundred-days@collage",
+ "scene": "a-hundred-days",
+ "length": 50.922,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[4,0,58,0,90,2138.5,24]},"id":"camera","type":"camera","about":"Straight down on the hundred days; low and close on a red square beside a flat one; back over the mat and its rule; wide for the sum and the card it started from.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"day","type":"oneday","about":"SC 02's four day cards, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"days","type":"days100","about":"A hundred days as paper squares: dealt, sorted into 25 / 25 / 50, then laid on a mat of a hundred cells whose filled half is pressed into a square; the wooden rule reads its side, 0.71.","means":"half the days cancel, but volatility is a root of squares, so 71% of the swing is left, not half","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"paths","type":"paths3","about":"The hook's sheet, back as a small card: the number we started with.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.4,7.112],"ids":["days"],"why":"a hundred days, one square each, while the two coins flip"},
+  {"at":[7.112,16.725],"ids":["days"],"why":"25 both up, 25 both down, 50 where they disagree"},
+  {"at":[16.725,19.688],"ids":["days"],"why":"half the days are flat: is the swing halved? no"},
+  {"at":[19.688,25.874],"ids":["days"],"why":"the days that are left are whole squares; a flat day is none"},
+  {"at":[25.874,29.137],"ids":["days"],"why":"every day's square on one mat of a hundred cells; the rule along its foot takes the root"},
+  {"at":[29.137,34.759],"ids":["days"],"why":"one stock: every day is a whole square, the mat is full, its side is 1"},
+  {"at":[34.759,43.463],"ids":["days"],"why":"the mix: half the mat is left, and a square of that area has a side of 0.71"},
+  {"at":[43.463,48.95],"ids":["days"],"why":"71% of the swing is left: 71% of 20% is 14%"},
+  {"at":[48.95,50.922],"ids":["paths"],"why":"the mix of the hook, 14%"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796291529326,
+  "notes": "Ep 3 SC 03 staged by hand (scripts/sff3d/ep3/takes/03-a-hundred-days.mjs)."
+ },
+ "dim": "3d"
+}

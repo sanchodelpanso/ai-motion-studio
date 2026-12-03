@@ -2,157 +2,1498 @@
   "version": 1,
   "id": "sff-3-why-diversification-works",
   "title": "How Two Risky Stocks Make a Safer One",
-  "kicker": "Outline · 15 minutes · correlation, the mix, and the year it vanished",
-  "lede": "Two risky assets that do not move in step wobble less when mixed, and correlation sets how much. Then a crash pushes every correlation towards 1, and the protection is gone in the one year it was needed.",
-  "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 3). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
-  "duration": 900,
+  "kicker": "Statistics for Finance · the days they disagree, the square of the mix, and the year they all agreed",
+  "lede": "Two stocks that each swing 20% a year make a mix that swings 14, on the same average. Returns average; swings cancel on the days the two disagree, and correlation counts how often that is. The swing of a mix is the side of a square: each stock's own piece in full, the shared pieces times the correlation. More stocks shrink only the own pieces, so the swing falls to a floor, the square root of the correlation. And in a crash correlations go to one: in 2008 seven kinds of stocks fell 29 to 43% together. What no mix removes has a number on every fact sheet: beta.",
+  "source": "Script v2, 2026-12-03 (the first draft of 2026-12-01 revised to the series' finished form: episode 1, Is the Stock Market Random?, board sff-1-is-the-stock-market-random-v4, and episode 2, Why +50% Then −50% Loses Money). Staged without keyframes in episode 1's world: the 3D paper desk, the collage takes (scripts/sff3d/ep3), music from episode 1's beds. The sentence-and-picture sheet and the build record: docs/statistics-for-finance/ep3/plan.md. The first draft and its board: renders/backups/sff3-v1-before-series-form-2026-12-03.",
+  "duration": 543.261,
   "legend": [
-    { "color": "#1E4D8C", "label": "Cobalt blue: the model, the average, the expectation" },
-    { "color": "#9A958C", "label": "Warm stone: what actually happened, the typical outcome" },
-    { "color": "#C2272D", "label": "Deep crimson (hatched on zones): the tail, the loss, ruin" },
-    { "color": "#14171F", "label": "Deep ink and warm greys on sunlit alabaster: editorial serif, axes, labels" }
+    {
+      "color": "#2450A6",
+      "label": "Deep cobalt: only the average and the model (the dashed average under the paths, the floor line)"
+    },
+    {
+      "color": "#3B5EA6",
+      "label": "Blue paper: a gain (a stock's up day, an index that rose, bonds in 2008)"
+    },
+    {
+      "color": "#AC3D4A",
+      "label": "Red paper: a loss (a down day, an index that fell)"
+    },
+    {
+      "color": "#B9A888",
+      "label": "Warm stone: the mix and its swing, a stock's own piece, every ordinary strip"
+    },
+    {
+      "color": "#1C1A18",
+      "label": "Heavy ink on cream paper in window light; chalk on the black torn sheet"
+    }
   ],
   "categories": {
-    "hook": { "label": "Hook", "color": "#14171F" },
-    "mechanism": { "label": "Mechanism", "color": "#1E4D8C" },
-    "beat": { "label": "Story beat", "color": "#9A958C" },
-    "twist": { "label": "Twist", "color": "#C2272D" },
-    "formula": { "label": "Formula", "color": "#1E4D8C" },
-    "close": { "label": "Close", "color": "#5C5852" }
+    "hook": {
+      "label": "Hook",
+      "color": "#1C1A18"
+    },
+    "mechanism": {
+      "label": "Mechanism",
+      "color": "#2450A6"
+    },
+    "beat": {
+      "label": "Story beat",
+      "color": "#B9A888"
+    },
+    "twist": {
+      "label": "Twist",
+      "color": "#B4233A"
+    },
+    "formula": {
+      "label": "Formula",
+      "color": "#2450A6"
+    },
+    "close": {
+      "label": "Close",
+      "color": "#5C5142"
+    }
   },
   "chapters": [
-    { "id": "hook", "name": "Hook", "title": "2008, then 1952" },
-    { "id": "mechanism", "name": "Mechanism", "title": "The mix and the gauge" },
-    { "id": "twist", "name": "Twist", "title": "Correlations go to one" },
-    { "id": "close", "name": "Close", "title": "The fact sheet: beta and correlation" }
+    {
+      "id": "hook",
+      "name": "Hook",
+      "title": "Two risky stocks, one safer mix"
+    },
+    {
+      "id": "mechanism",
+      "name": "Mechanism",
+      "title": "The days they disagree"
+    },
+    {
+      "id": "twist",
+      "name": "Twist",
+      "title": "Correlations go to one"
+    },
+    {
+      "id": "close",
+      "name": "Close",
+      "title": "The fourth row: beta"
+    }
   ],
   "entities": [
-    { "id": "asset-a", "name": "Asset A", "means": "a jagged return path in cobalt" },
-    { "id": "asset-b", "name": "Asset B", "means": "a second jagged return path in muted teal, generated at the correlation the gauge shows" },
-    { "id": "mix", "name": "The 50/50 mix", "means": "the path computed from A and B, in warm stone; its wobble is what the episode measures" },
-    { "id": "gauge", "name": "The correlation gauge", "means": "a flat ink protractor with a needle from −1 to +1, with a hatched crash zone near +1" },
-    { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
-    { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's tearsheet; this episode stamps beta and correlation to the market" }
+    {
+      "id": "desk",
+      "name": "The desk",
+      "means": "episode 1's paper desk in window light, in the collage style the creator chose (torn paper, stacks with clips, pinned index cards, warm stone strips, the wooden rule, newsprint, heavy serif headings), seen from straight above in every scene; dark only as a black torn sheet lying on the desk, reached by sliding the camera",
+      "states": [
+        "paper",
+        "black torn sheet"
+      ]
+    },
+    {
+      "id": "paths",
+      "name": "The two paths and the mix",
+      "means": "the picture episode 2 ended on: two jagged ink paths, A and B, each swinging 20% around one dashed cobalt average, and the warm stone path of the half-and-half mix, 14%; opens the video, returns under the sum in scene 3 and under the checklist at the end"
+    },
+    {
+      "id": "coin-stocks",
+      "name": "The coin stocks",
+      "means": "two stocks made as simple as they can be: each flips its own pewter coin a day, heads up 1%, tails down 1%; a day is a pair of paper squares, blue up and red down, and the mix's square under them, which folds flat when the two disagree"
+    },
+    {
+      "id": "hundred-days",
+      "name": "The hundred days",
+      "means": "a block of 10 × 10 paper squares, the mix's day on each (25 up, 25 down, 50 flat); later two rows of a hundred, A over B, sorted into the days they agree and the days they disagree"
+    },
+    {
+      "id": "correlation-rule",
+      "name": "The wooden rule, −1 to +1",
+      "means": "the series' one wooden rule, here marked from −1 to +1 with a rider: share of days agreeing minus share disagreeing; under it the mix's swing as one warm stone strip, to scale"
+    },
+    {
+      "id": "square",
+      "name": "The square of the mix",
+      "means": "chalk on the black torn sheet: 10 + 10 on a side, four pieces, each stock's own piece solid, the two shared pieces filled only as far as the correlation; what is filled, gathered into one square, has the mix's swing as its side (20, 14.1, 15.5). Returns small in scene 7, whole again"
+    },
+    {
+      "id": "block-900",
+      "name": "The block of 900",
+      "means": "the same square for thirty stocks: 30 × 30 paper squares, 30 warm stone on the diagonal (each stock with itself), 870 pale (shared)"
+    },
+    {
+      "id": "seven",
+      "name": "The seven kinds of stocks",
+      "means": "seven paper squares on a chalk scale on the black torn sheet: small value, large value, small, S&P 500, foreign, large growth, small growth; 2000 spread over 45 points, 2008 all between −29% and −43%; bonds the eighth, +5% in 2008. In the hook, in scene 7 and at the sign-off"
+    },
+    {
+      "id": "cloud",
+      "name": "The cloud of days",
+      "means": "graph paper with a small matte ball for every day, the market's move across and the fund's up; the wooden rule laid through it is beta, 0.92"
+    },
+    {
+      "id": "fact-sheet",
+      "name": "The fund's fact sheet",
+      "means": "episode 1's sheet, FACT SHEET · GLOBAL EQUITY FUND, seven rows in episode 1's order: volatility (annualized) 15.8%, average return 9.4%, compound return 8.2%, beta to the market 0.92, Sharpe ratio 0.54, worst drop −34.2%, value at risk · 1 day −2.3%. It enters clean: none of episode 1's loops, notes or the slip AN ORDINARY DAY. Other funds' sheets under it (INDEX FUND, RETIREMENT)"
+    },
+    {
+      "id": "key",
+      "name": "The square-root key",
+      "means": "a paper key, √, pressed on the desk; slips come out from under it: 0.2 → 0.45, 0.25 → 0.50, 0.5 → 0.71"
+    },
+    {
+      "id": "next-card",
+      "name": "Episode 4's card",
+      "means": "a ruled cream card with a warm header strip EPISODE 4 on the black torn sheet: fifteen blue squares in a row and one long red strip, −55%; How Many Years Prove a Trader Isn't Just Lucky?"
+    }
   ],
   "brief": {
-    "topic": "Why diversification works: two risky assets that do not move in step make a mix that wobbles less than either, and correlation from −1 to +1 sets how much. In a crash correlations jump towards 1 and the protection vanishes.",
-    "objective": "The viewer can explain why a mix is less risky than its parts, read a correlation, say that assets need not move opposite each other to help, and say why diversification fails in a crash.",
-    "minutes": 15,
+    "topic": "Why diversification works, and when it stops: returns average but swings cancel on the days two assets disagree; correlation counts how often they agree and sets how much swing the mix keeps; more stocks remove only each stock's own part, down to a floor at the square root of the correlation; in a crash correlations jump towards one; beta is the number for the part no mix removes. Three tools: beta times the market's move, how it moves with the rest, the square root of the correlation.",
+    "objective": "The viewer can explain why a mix swings less than its parts, read a correlation, say that things need not move opposite to help, find the floor from a correlation in the head, say why spreading across stocks failed in 2008, and use the beta on a fact sheet.",
+    "minutes": 9,
     "language": "English",
-    "hook": { "mode": "supplied", "text": "2008. Portfolios spread across dozens of assets fell together: diversification vanished in the one year it was needed. Then back to 1952, where a 24-year-old student, Harry Markowitz, published 15 pages showing why it works the rest of the time." },
+    "hook": {
+      "mode": "supplied",
+      "text": "Take two stocks. Each one swings 20% a year. Put half your money in each, and the mix swings 14. Neither stock got any safer, and the average return didn't drop. Six points of swing are simply gone, for free. Then came two thousand eight. Seven kinds of stocks, all at once, fell 29 to 43%. Nothing cancelled. And one row on this fund's fact sheet measures exactly that: the risk no mix can remove."
+    },
     "notes": [
-      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a real event, never a definition; every sentence has its picture and reads with the sound off; education, not advice.",
-      "MECHANISM: two risky assets that do not move in step → the mix wobbles less than either → correlation from −1 to +1 sets how much. The gauge starts at 0 and +0.2, so the viewer sees assets do not have to move opposite each other: for two equally risky assets mixed 50/50, the mix keeps 71% of the wobble at 0 and 77% at +0.2. It then visits −0.4 briefly as hedging (55%).",
-      "TWIST: in a crash, correlations jump towards 1 and the protection vanishes: at +0.9 the mix keeps 97% of the wobble.",
-      "FORMULA: variance of a two-asset mix.",
-      "NAMED IN PASSING: beta, as a one-minute payoff (how much of this fund's wobble moves with the market), shown as the slope of a scatter cloud. No regression mechanics.",
-      "FRAME: Asset A, Asset B and the 50/50 mix as three rows on the page; the correlation gauge with its hatched crash zone and the variance card as slips. The paths are jagged return paths generated at the correlation shown, not sine waves, and the mix is computed from them. The gauge is a flat ink protractor with a needle, not a shaded knob.",
-      "FACT SHEET STAMP: beta 0.92 and correlation to the market 0.90. Blind spot: both are measured in calm years.",
-      "LOOK: sunlit alabaster ground, flat 2D vector charts; cobalt for Asset A, muted teal for Asset B, warm stone for the mix, crimson hatching for the crash zone.",
-      "TITLES TO TEST: \"How Two Risky Stocks Make a Safer One\" · \"The Only Free Lunch in Finance (and When It Vanishes)\"."
+      "THE FULL SHEET is docs/statistics-for-finance/ep3/plan.md (script v2, 2026-12-03). This board carries the same nine scenes. WRITTEN IN THE SERIES' FINISHED FORM, as episodes 1 and 2 stand: hook and title inside 30 s with a real event and the fact sheet; three tools; a test on real years; the fact sheet as a checklist; the next episode's card; the spoken sign-off and five seconds of silence.",
+      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a puzzle, never a definition; every sentence has its picture and reads with the sound off; education, not advice. The narration never names an episode by number; \"in the next episode\" is fine.",
+      "THROUGH-LINE: risk cancels on the days two things disagree. Seen in the first six seconds (20 and 20 make 14), counted on four day cards in scene 2, measured as 71% in scene 3, set by the correlation in scene 4, drawn as the square in scene 5, run to its floor in scene 6, undone in 2008 in scene 7, and what is left is named beta in scene 8 and read off the fact sheet in scene 9.",
+      "THE HOOK'S PROMISES AND THEIR PAYOFF: where six points of swing go (scene 3: the root of a half is 0.71, and 71% of 20 is 14); why it failed in 2008 (scene 7: correlations go to one); the row that measures what no mix removes (scenes 8 and 9: beta to the market, 0.92).",
+      "THREE TOOLS (as episode 1's and 2's three): MULTIPLY BY BETA (market −20 → this fund about −18); HOW DOES IT MOVE WITH THE REST? (two things that ignore each other keep only 71% of the swing; they need not be opposites); THE FLOOR (the square root of the correlation is the share of swing that stays: 0.2 → 45%, 0.25 → half, 0.5 → 71%; and in a crash expect the correlation near one). All three are used on the checklist card beside the fact sheet at the end.",
+      "MECHANISM: returns average; swings cancel on the days the two disagree → two coins disagree half the time → volatility is the root of the average square, so half the days gone leaves 71% → correlation = share agreeing − share disagreeing → the square: own pieces in full, shared pieces times the correlation → thirty stocks: 30 own pieces, 870 shared, a floor.",
+      "TWIST: the correlation is a habit of ordinary years. 2000: seven kinds of stocks 45 points apart. 2008: all seven down 29 to 43%; bonds +5%. FORMULA, in words and as a picture: the mix's swing is the side of a square; each stock's own piece counts in full, each shared piece times the correlation (200 + correlation × 200: 20, 14.1, 15.5).",
+      "TIES TO THE EARLIER EPISODES, BY CONTENT ONLY: volatility \"squares each day's move, averages the squares, then takes the square root\" (episode 1's sigma and its square whose side is the swing); \"ups and downs are a hidden tax on growth: square the swing and halve it\" (episode 2's rule: 20% → 2 points, 15.5% → 1.2); the fact sheet and its rows; the wooden rule; the pewter coin.",
+      "ONE STYLE ACROSS THE SERIES: episode 1 as it stands, which is the 3D paper desk in the collage style (look paper-desk, takes <scene>@collage, scripts/sff3d). No look of its own; a new picture is a new part drawn with the world's helpers.",
+      "ART DIRECTION (episode 1's, as it plays): a paper desk in window light. Cream stock, sheets and slips of paper with real shadows, heavy ink lines, plain grotesque capitals for labels, a heavy serif for headings and the title, notes in a marker hand, marker loops, ruled hatching for areas, warm stone strips for data, matte paper squares, cut card, chalk on black torn sheets, the one pewter coin (here one per stock). Only episode 1's colours. Deep cobalt #2450A6 only for the average and the model (the dashed average, the floor); a gain is blue paper #3B5EA6, a loss red paper #AC3D4A; no green. Stocks A and B are ink with kraft tags; the mix is warm stone.",
+      "ONE WORLD: everything lies on the one desk and each scene opens on the previous scene's end state; things travel or slide off, the camera pushes in or travels along the desk. Seen from straight above in every scene, no horizon and no standing side view; the one exception is the mild tilt of the coin's toss (episode 1, overview-02 #25). No hard cuts, no floating widgets.",
+      "ONE LIGHT, as episode 1 plays it: one soft diagonal band of sun from the upper right to the lower left; every shadow falls down-left, in every scene. Never narrower than about 800 page px. (Episode 1's board note said upper left; its frames, code and rulebook say upper right, by the creator's correction of 2026-12-01.)",
+      "VARIETY, from the creator's review of episode 2 (too repetitive: no dark resets, one square in six scenes, one camera distance, the same point proved too often): three black-sheet passages (the hook's 2008, the chalk square of scene 5, the two years of scene 7) and the sign-off; a new thing in every scene (paths, blocks and coins, a block of days, rows with a rider, a chalk square, a block of 900 and strips, seven squares on a scale, a cloud of balls with the rule through it, the checklist); close-ups and low views along the desk in scenes 3 and 6; each point made once.",
+      "DARK SHEETS: 2008 in the hook, the chalk square (scene 5), the two years (scene 7) and the sign-off. A black torn sheet lying on the desk, reached by sliding the camera; never a plane stood up. Episode 4's card in the sign-off is a ruled CREAM PAPER card with a warm header strip EPISODE 4, a red sheet behind it and a clip, resting on the black sheet, exactly as the cards of episodes 1 and 2.",
+      "FROM EPISODE 1'S COMMENTS, FOR EVERY PICTURE HERE: nothing still for 2 s (an event that shows the words, never a drift); the eye moves as the voice does; every axis named and every number with its unit; sums multiply out and stay whole on their card; compared bars and squares share one base line; bars are strips of card from the first datum; picked out by dimming the rest; small balls matte and in straight columns; a coin is tossed under gravity; labels whole inside their sheet; no words that repeat the voice.",
+      "ILLUSTRATION, NOT MEASUREMENT: the coin stocks, the two paths, the cloud of days and the fund are made for the picture. A correlation of plus 0.2 between two stocks is said as an example (\"say plus 0.2\"). The fund's 0.90 with the market and the market's 15.5% are chosen so that 0.90 × 15.8 ÷ 15.5 = 0.92, the sheet's beta.",
+      "ON SCREEN ONLY (never spoken): the seven index kinds by name, PORTFOLIO SELECTION · The Journal of Finance · March 1952 · pp. 77–91, NOBEL PRIZE · 1990, 14.1, 0.90 × 15.8% ÷ 15.5% = 0.92. No Greek letters; variance and covariance are never named.",
+      "ENDING: episode 4's card, then the spoken thanks and subscribe line with the pressed paper button, then 5 s of silence. No empty placeholder cards. MUSIC, as episodes 1 and 2: episode 1's beds as cues anchored to scenes, 10–12 dB under the voice.",
+      "VOICE WRITING: years as words (nineteen fifty-two, two thousand eight), plus / minus / times written out, no dashes. TITLES: \"How Two Risky Stocks Make a Safer One\" (launch) · \"The Only Free Lunch in Finance (and When It Vanishes)\" (test; the phrase is unattributed, so it stays out of the narration)."
     ],
     "facts": [
-      { "statement": "In 2008 broadly diversified portfolios fell together as correlations between asset classes rose sharply.", "source": "To verify before scripting", "status": "supplied" },
-      { "statement": "Harry Markowitz published \"Portfolio Selection\" in 1952 at the age of 24; the paper runs 15 pages.", "source": "To verify before scripting", "status": "supplied" }
+      {
+        "statement": "A day: half of +2% and half of −1% is +1 − ½ = +½%.",
+        "source": "Arithmetic.",
+        "status": "checked"
+      },
+      {
+        "statement": "Two independent fair coin stocks (±1% a day), half and half: the mix is +1, −1 or 0 with chances ¼, ¼, ½; its squares average ½; √½ = 0.707; 0.707 × 20% = 14.1%.",
+        "source": "Arithmetic.",
+        "status": "checked"
+      },
+      {
+        "statement": "For two ±1 coin stocks the correlation is the share of days agreeing minus the share disagreeing: 50 − 50 = 0; 60 − 40 = +0.2. Swing kept by the half-and-half mix, √((1 + correlation) ÷ 2): +1 → 100%, +0.2 → 77.5% (15.5 of 20), 0 → 70.7%, −1 → 0.",
+        "source": "Arithmetic.",
+        "status": "checked"
+      },
+      {
+        "statement": "The square: sides 10 + 10; four pieces of 100; filled 200 + correlation × 200: 400 → side 20; 200 → 14.1; 240 → 15.5.",
+        "source": "Arithmetic.",
+        "status": "checked"
+      },
+      {
+        "statement": "Volatility tax, swing² ÷ 2: 20% → 2.0 points a year; 15.5% → 1.2.",
+        "source": "Arithmetic; the rule is episode 2's.",
+        "status": "checked"
+      },
+      {
+        "statement": "n equal stocks at correlation 0.2 keep √(1/n + (1 − 1/n) × 0.2) of one stock's swing: 2 → 77%, 30 → 48%, 100 → 46%, 1,000 → 45%; floor √0.2 = 0.447. 30 × 30 = 900 pieces, 30 own, 870 shared. √0.25 = 0.5; √0.5 = 0.71.",
+        "source": "Arithmetic.",
+        "status": "checked"
+      },
+      {
+        "statement": "Harry Markowitz, born 24 August 1927, published \"Portfolio Selection\" in The Journal of Finance 7(1), March 1952, pp. 77–91 (fifteen pages; he was 24). Nobel Memorial Prize in Economic Sciences, 1990.",
+        "source": "The Journal of Finance 7(1); nobelprize.org. Looked up 2026-12-01.",
+        "status": "checked"
+      },
+      {
+        "statement": "Calendar-year total returns, 2000: Russell 2000 Value +22.83%, S&P/Citigroup 500 Value +6.08%, Russell 2000 −3.02%, S&P 500 −9.11%, MSCI EAFE −14.17%, S&P/Citigroup 500 Growth −22.08%, Russell 2000 Growth −22.43% (45.3 points from best to worst). 2008, the same seven: −28.92%, −39.22%, −33.79%, −37.00%, −43.38%, −34.92%, −38.54%. Barclays Capital Aggregate bonds: 2000 +11.63%, 2008 +5.24%.",
+        "source": "Callan Periodic Table of Investment Returns 1989–2008. Looked up 2026-12-01. Saved in docs/statistics-for-finance/ep3/data/callan-index-returns-2000-2008.csv.",
+        "status": "checked"
+      },
+      {
+        "statement": "\"In a crisis, correlations go to one\" is a market saying with no single source; the narration calls it an old market saying.",
+        "source": "Common usage.",
+        "status": "supplied"
+      },
+      {
+        "statement": "Beta = correlation with the market × the fund's swing ÷ the market's swing: 0.90 × 15.8 ÷ 15.5 = 0.92. 0.92 × 10% = 9.2%; 0.92 × 20% = 18.4%.",
+        "source": "Arithmetic; 0.90 and 15.5% are chosen for the specimen fund.",
+        "status": "checked"
+      },
+      {
+        "statement": "One mutual fund (Legg Mason Value Trust, managed by Bill Miller) beat the S&P 500 in each calendar year from 1991 to 2005, fifteen in a row, and lost 55% in 2008.",
+        "source": "Episode 4's board (sff-4-skill-or-luck), where the figures are sourced.",
+        "status": "supplied"
+      },
+      {
+        "statement": "The fact sheet's rows, in episode 1's order: volatility (annualized) 15.8%, average return 9.4%, compound return 8.2%, beta to the market 0.92, Sharpe ratio 0.54, worst drop −34.2%, value at risk · 1 day −2.3%.",
+        "source": "Episode 1's board; a specimen fund.",
+        "status": "supplied"
+      }
     ],
     "leaveOut": [
-      "Regression mechanics",
-      "The efficient frontier and many-asset portfolios",
-      "Matrices",
-      "Anything that reads as a trading recommendation"
+      "The efficient frontier, optimal weights, and anything about which mix is best",
+      "Variance and covariance by name; Greek letters; R-squared (0.90² = 81%)",
+      "Unequal weights and unequal swings (the square is shown for half and half at 20% each)",
+      "Tying the sheet's worst drop (−34.2%) to 2008's −37%: it is a peak-to-trough figure, the match would be a coincidence",
+      "A measured correlation between real stocks, and a claim about how much correlations rose in 2008 as a number",
+      "\"The only free lunch in finance\" as a quotation (no source)",
+      "Anything that reads as a recommendation of bonds or of an index fund"
     ]
+  },
+  "voice": {
+    "script": "",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "source": "narration"
   },
   "scenes": [
     {
-      "id": "hook-2008", "title": "The year it vanished", "short": "2008",
-      "start": 0, "end": 60, "category": "hook", "chapter": "hook", "hero": true,
-      "camera": { "shot": "Full page: dozens of asset paths falling together", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the paths" },
-      "narration": [],
-      "purpose": "Open on the failure: spread across dozens of assets, and all of them fell at once.",
-      "visuals": ["Dozens of thin ink paths wander apart through calm years.", "In 2008 they bend down together into one crimson-hatched fall."],
-      "motion": [], "onScreen": ["[ 2008 · ρ → 1 ]"],
-      "composition": "The paths across the whole page, the fall at the right.",
-      "link": "To see why it failed, see first why it usually works.", "thumb": 0.8
+      "id": "the-puzzle",
+      "title": "Two risky stocks, one safer mix",
+      "short": "Hook",
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "Straight down on a torn sheet with two ink paths, filling the frame.",
+        "angle": "Top down",
+        "move": "Drifts in on the paths; the black sheet and then the fact sheet slide in from the right, close on the fourth row; back out for the title.",
+        "transition": "Opens on the picture episode 2 ended on: two paths of 20% and their calmer mix."
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "Take two stocks. Each one swings 20% a year. Put half your money in each, and the mix swings 14."
+        },
+        {
+          "id": "p0102",
+          "say": "Neither stock got any safer, and the average return didn't drop. Six points of swing are simply gone, for free."
+        },
+        {
+          "id": "p0103",
+          "say": "Then came two thousand eight. Seven kinds of stocks, all at once, fell 29 to 43%. Nothing cancelled. And one row on this fund's fact sheet measures exactly that: the risk no mix can remove."
+        },
+        {
+          "id": "p0104",
+          "pause": "The title: `How Two Risky Stocks Make a Safer One` in heavy serif, STATISTICS FOR FINANCE under it, the ribbon and the sphere, not spoken.",
+          "seconds": 1.4
+        }
+      ],
+      "purpose": "The title's own puzzle in six seconds (20 and 20 make 14, on the same average), the year it failed with real numbers, and a mystery on the viewer's own page: one row measures what no mix removes. Title and all by 0:29.",
+      "visuals": [
+        "On \"Take two stocks…\": A torn white sheet. Two ink paths, `A` and `B`, draw themselves across it, a bracket and `20%` at the end of each, one dashed cobalt average under both. On *half your money* a third path, the mix, runs between them, visibly calmer: `MIX 14%`.",
+        "On \"Neither stock got any…\": On *any safer* a double stroke goes under each `20%`; on *the average return* a small cobalt ball rolls the length of the dashed line, which has not moved. On *six points* the sum is written in the hand, `20 − 14 = 6`; on *for free* a paper price tag: `$0`.",
+        "On \"Then came two thousand…\": The paths slide off left as the black torn sheet slides in: `2008`, `SEVEN KINDS OF STOCKS`. Seven paper squares land on the chalk zero line, their names under them, and fall below it to scale, `−29%` … `−43%`, the best and the worst picked out; `0 UP · 7 DOWN`. On *and one row* the black sheet slides off and the fund's fact sheet slides in: the fourth row lit, the others dimmed, `0.92` looped, an arrow and a `?` beside it.",
+        "Pause: The title page as in episodes 1 and 2: the sheet slides off, the cobalt ribbon sweeps in from the lower left, the sphere rolls to rest at the lower right, `How Two Risky Stocks Make a Safer One`, STATISTICS FOR FINANCE."
+      ],
+      "onScreen": [
+        "A 20%",
+        "B 20%",
+        "MIX 14%",
+        "20 − 14 = 6",
+        "$0",
+        "2008 · SEVEN KINDS OF STOCKS",
+        "−29% … −43%",
+        "0 UP · 7 DOWN",
+        "BETA TO THE MARKET 0.92",
+        "How Two Risky Stocks Make a Safer One"
+      ],
+      "keep": [
+        "The first real content (scene 2) starts inside 30 s",
+        "20, 20 and 14 in the first six seconds, on one dashed cobalt average",
+        "2008: the seven kinds of scene 7 in the same order (small growth … small value), to scale, −28.92 … −43.38",
+        "The fact sheet enters clean, all seven rows as in episodes 1 and 2; beta is the fourth row",
+        "The title is not spoken"
+      ],
+      "establishes": [
+        "Two risky stocks make a safer mix, on the same average.",
+        "In 2008 it failed."
+      ],
+      "composition": "One thing at a time, central and large: the sheet of paths, then the black sheet, then the fact sheet's rows; the title page as episode 1's.",
+      "link": "The title page slides off left and a ruled card with one day's two moves slides in.",
+      "thumb": 0.2,
+      "start": 0,
+      "end": 29.802,
+      "motion": [],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"Take two stocks. Each one swings 20% a year. Put half your money in each, and the mix swings 14.\"},{\"id\":\"p0102\",\"say\":\"Neither stock got any safer, and the average return didn't drop. Six points of swing are simply gone, for free.\"},{\"id\":\"p0103\",\"say\":\"Then came two thousand eight. Seven kinds of stocks, all at once, fell 29 to 43%. Nothing cancelled. And one row on this fund's fact sheet measures exactly that: the risk no mix can remove.\"},{\"id\":\"p0104\",\"pause\":\"The title: `How Two Risky Stocks Make a Safer One` in heavy serif, STATISTICS FOR FINANCE under it, the ribbon and the sphere, not spoken.\",\"seconds\":1.4}]",
+        "duration": 29.802,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 6.917
+          },
+          {
+            "id": "p0102",
+            "start": 7.097,
+            "end": 13.958
+          },
+          {
+            "id": "p0103",
+            "start": 14.138,
+            "end": 28.402
+          },
+          {
+            "id": "p0104",
+            "start": 28.402,
+            "end": 29.802
+          }
+        ]
+      },
+      "visualClocks": []
     },
     {
-      "id": "markowitz-1952", "title": "Fifteen pages", "short": "Markowitz, 1952",
-      "start": 60, "end": 130, "category": "beat", "chapter": "hook",
-      "camera": { "shot": "Archive clipping laid on the page", "angle": "Flat, straight on", "move": "Slow push in", "transition": "The clipping slides onto the sheet" },
-      "narration": [],
-      "purpose": "The origin: a 24-year-old student shows in 15 pages why mixing risky assets lowers risk.",
-      "visuals": ["A duotone halftone of the 1952 paper's first page on warmer stock."],
-      "motion": [], "onScreen": ["1952", "PORTFOLIO SELECTION", "15 PAGES"],
-      "keep": ["Markowitz was 24; the paper runs 15 pages"],
-      "composition": "The clipping as a slip on the alabaster ground.", "thumb": 0.5
+      "id": "one-day",
+      "title": "One day",
+      "short": "One day",
+      "category": "mechanism",
+      "chapter": "mechanism",
+      "hero": false,
+      "camera": {
+        "shot": "Straight down on a ruled card with two blocks of paper, then on two coins and four day cards.",
+        "angle": "Top down; a mild tilt while the two coins are tossed",
+        "move": "Close on the card for the one day; out for the three slips; low along the desk for the toss; settles on the four day cards.",
+        "transition": "The title page slides off left as the card slides in."
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "Start with one day. Stock A goes up 2%. Stock B goes down 1. You hold half of each, so you get half of each move: plus 1, and minus a half. Your day is up half a percent."
+        },
+        {
+          "id": "p0202",
+          "say": "So returns simply average. If each stock earns 10% a year, the mix earns 10. That's why nothing came off the average."
+        },
+        {
+          "id": "p0203",
+          "say": "Swings don't work that way. To see why, make the stocks as simple as they can be. Every day, each one flips its own coin. Heads, it's up 1%. Tails, it's down 1."
+        },
+        {
+          "id": "p0204",
+          "say": "Two coins, so four kinds of day. Both up: the mix is up 1. Both down: it's down 1. But one up and one down, either way round, and the two halves cancel. The mix doesn't move."
+        },
+        {
+          "id": "p0205",
+          "say": "On those days each stock still swung its full 1%, and you felt nothing. That's where the risk goes: into the days the two disagree."
+        }
+      ],
+      "purpose": "Returns average, and that is all there is to the average. Swings do not: with two coin stocks there are four kinds of day, and on two of them the halves cancel.",
+      "visuals": [
+        "On \"Start with one day…\": A ruled card slides in, its line at `0`. On *up 2%* a blue paper block rises from the line under `A`; on *down 1* a red one hangs below it under `B`. On *half of each* both are cut in half; the halves are carried to the mix's place, where the red half takes its bite out of the blue: `+½%`.",
+        "On \"So returns simply average…\": A loop goes round the `+½%`. Three slips slide in under the card, `10% A YEAR` each: A's, B's, then the mix's. On *nothing came off* one dashed cobalt line runs under all three.",
+        "On \"Swings don't work that…\": The card slides off. Two pewter coins drop onto the desk under the tags `A` and `B`, an ink line below each. On *flips its own coin* the camera tilts low and both are tossed. On *heads* a blue paper square stands on A's line, `+1%`; on *tails* a red one hangs under B's, `−1%`.",
+        "On \"Two coins, so four…\": The coins leave; four day cards are dealt in a row, `A` and `B` on top of each, `MIX` below. Both up: the two half squares make a whole blue one, `+1%`. Both down: a red one, `−1%`. On *one up and one down* the halves on the last two cards meet; on *cancel* they fold flat, and a `0` is left on each.",
+        "On \"On those days each…\": On *each stock still swung* the stocks' own squares on the two cancelling cards lift; on *felt nothing* a loop goes round each `0`. On *that's where* the two agreeing cards step back, and a brace gathers the other two: `2 DAYS IN 4`."
+      ],
+      "onScreen": [
+        "A +2%",
+        "B −1%",
+        "+½%",
+        "10% A YEAR",
+        "A · B",
+        "+1%",
+        "−1%",
+        "MIX",
+        "0",
+        "2 DAYS IN 4"
+      ],
+      "keep": [
+        "Half of +2 and half of −1: +1 and −½, so +½",
+        "Gains blue, losses red; the average is the one dashed cobalt line",
+        "The coins are tossed under gravity (coinPath), one each",
+        "The four kinds of day are equally likely; the mix moves on 2 of 4",
+        "All four cards stay whole: the two that cancel are picked out by loops and by dimming the others"
+      ],
+      "establishes": [
+        "Returns average.",
+        "On a day the two disagree, the halves cancel."
+      ],
+      "composition": "The card central and large; then the two coins; then four cards in one row across the frame, the two cancelling ones together on the right.",
+      "link": "The day cards slide off and a block of a hundred paper squares slides in.",
+      "thumb": 0.7,
+      "start": 29.802,
+      "end": 85.954,
+      "motion": [],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"Start with one day. Stock A goes up 2%. Stock B goes down 1. You hold half of each, so you get half of each move: plus 1, and minus a half. Your day is up half a percent.\"},{\"id\":\"p0202\",\"say\":\"So returns simply average. If each stock earns 10% a year, the mix earns 10. That's why nothing came off the average.\"},{\"id\":\"p0203\",\"say\":\"Swings don't work that way. To see why, make the stocks as simple as they can be. Every day, each one flips its own coin. Heads, it's up 1%. Tails, it's down 1.\"},{\"id\":\"p0204\",\"say\":\"Two coins, so four kinds of day. Both up: the mix is up 1. Both down: it's down 1. But one up and one down, either way round, and the two halves cancel. The mix doesn't move.\"},{\"id\":\"p0205\",\"say\":\"On those days each stock still swung its full 1%, and you felt nothing. That's where the risk goes: into the days the two disagree.\"}]",
+        "duration": 56.152,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 13.156
+          },
+          {
+            "id": "p0202",
+            "start": 13.336,
+            "end": 21.592
+          },
+          {
+            "id": "p0203",
+            "start": 21.772,
+            "end": 33.297
+          },
+          {
+            "id": "p0204",
+            "start": 33.477,
+            "end": 46.802
+          },
+          {
+            "id": "p0205",
+            "start": 46.982,
+            "end": 55.802
+          }
+        ]
+      },
+      "visualClocks": []
     },
     {
-      "id": "two-paths", "title": "Two wobbles that partly cancel", "short": "The mix",
-      "start": 130, "end": 270, "category": "mechanism", "chapter": "mechanism", "hero": true,
-      "camera": { "shot": "Full page: three rows, Asset A, Asset B and the 50/50 mix", "angle": "Flat, straight on", "move": "Holds", "transition": "The clipping slides away; the rows rule themselves" },
-      "narration": [],
-      "purpose": "The episode's main picture: two risky paths not in step, and a mix that wobbles less than either.",
-      "visuals": ["Asset A and Asset B as two jagged return paths in their rows.", "Day by day, half of each is added into the third row.", "Where one is up and the other down, the mix barely moves; its wobble band is narrower."],
-      "motion": [], "onScreen": ["ASSET A", "ASSET B", "50 / 50 MIX"],
-      "keep": ["Jagged return paths, not sine waves", "The mix is computed from the two paths shown"],
-      "establishes": ["A mix of two risky things can be less risky than either."],
-      "composition": "Three rows down the page.", "thumb": 0.7
+      "id": "a-hundred-days",
+      "title": "A hundred days",
+      "short": "71%",
+      "category": "mechanism",
+      "chapter": "mechanism",
+      "hero": true,
+      "camera": {
+        "shot": "Straight down on a block of a hundred paper squares, one per day.",
+        "angle": "Top down",
+        "move": "Holds on the block while it sorts; comes closer, still straight down, on the days that moved and the flat ones beside them; out to the mat and the rule; down to the sum.",
+        "transition": "The day cards slide off as the block slides in."
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "Now run a hundred days. Two coins that know nothing about each other agree about half the time. So, roughly: 25 days both up, 25 both down, and 50 where they disagree and the mix stays flat."
+        },
+        {
+          "id": "p0302",
+          "say": "Half the days, flat. So is the swing cut in half? No, because the days that are left are still full size. And volatility squares each day's move, averages the squares, then takes the square root."
+        },
+        {
+          "id": "p0303",
+          "say": "For one stock, every day is a 1. The squares average 1, and the root is 1. For the mix, half the days are a 1 and half are a zero. The squares average one half, and the square root of a half is 0.71."
+        },
+        {
+          "id": "p0304",
+          "say": "So the mix keeps 71% of the swing. 71% of 20 is 14. There's the number we started with."
+        }
+      ],
+      "purpose": "Half the days cancel, yet the swing is not halved: volatility is the root of the average square (episode 1's sigma, said in its own words), and the root of a half is 0.71. Pays off the hook's 14.",
+      "visuals": [
+        "On \"Now run a hundred…\": Two coins flip at the top while a hundred paper squares are dealt out below, one a day. On *roughly* they sort into three groups, a pair of small coins over each: 25 blue (both up), 25 red (both down), and 50 pale flat ones (the days they disagreed); `25`, `25`, `50` in the hand under them. On *stays flat* a ripple runs through the fifty.",
+        "On \"Half the days, flat…\": On *cut in half* a sum is written over the flat days, `20% → 10% ?`, and struck out on *No*; on *flat* the ripple runs through the fifty again. The camera comes closer, straight down: the days that moved lift in a wave, still whole squares; `1%` along a red one, `0%` along a flat one; `1² = 1`, `0² = 0` in the hand.",
+        "On \"For one stock, every…\": A printed mat of a hundred cells slides in with the wooden rule along its foot, and every day flies to its cell. For one stock all hundred cells are full: a stroke along the foot to `1`. For the mix the fifty flat days leave; the half that is left is pressed into one warm stone square, and its side on the rule gets a tab: `0.71`. Beside the mat, `ONE STOCK` and `MIX` with their sums: `100 ÷ 100 = 1`, `√1 = 1`, `50 ÷ 100 = ½`, `√½ = 0.71`.",
+        "On \"So the mix keeps…\": The sums fade. In the hand: `71%`, `× 20%`, `= 14%`, the 14 looped. On *the number we started with* the hook's three paths slide in small beside it, the mix's `14%` among them."
+      ],
+      "onScreen": [
+        "25 · 25 · 50",
+        "20% → 10% ?",
+        "1% · 0%",
+        "1² = 1 · 0² = 0",
+        "ONE STOCK · MIX",
+        "100 ÷ 100 = 1 · √1 = 1",
+        "50 ÷ 100 = ½ · √½ = 0.71",
+        "0.71",
+        "71% × 20% = 14%"
+      ],
+      "keep": [
+        "25 + 25 + 50 = 100; the fifty flat ones are the days the two disagreed",
+        "The pressed square is to scale: area ½, side 0.707 on the rule",
+        "One wooden rule, the same thing as in episodes 1 and 2",
+        "No Greek letters; the measure is called volatility and swing"
+      ],
+      "establishes": [
+        "Half the days cancel; 71% of the swing is left.",
+        "Swing is the side of the average square."
+      ],
+      "composition": "The block fills the frame; then the mat central with the rule along its foot and the sums beside it; the last sum large, the hook's paths small at its side.",
+      "link": "The mat and the paths slide off and two coins slide in with three news clippings between them.",
+      "thumb": 0.75,
+      "start": 85.954,
+      "end": 136.876,
+      "motion": [],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"Now run a hundred days. Two coins that know nothing about each other agree about half the time. So, roughly: 25 days both up, 25 both down, and 50 where they disagree and the mix stays flat.\"},{\"id\":\"p0302\",\"say\":\"Half the days, flat. So is the swing cut in half? No, because the days that are left are still full size. And volatility squares each day's move, averages the squares, then takes the square root.\"},{\"id\":\"p0303\",\"say\":\"For one stock, every day is a 1. The squares average 1, and the root is 1. For the mix, half the days are a 1 and half are a zero. The squares average one half, and the square root of a half is 0.71.\"},{\"id\":\"p0304\",\"say\":\"So the mix keeps 71% of the swing. 71% of 20 is 14. There's the number we started with.\"}]",
+        "duration": 50.922,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 14.223
+          },
+          {
+            "id": "p0302",
+            "start": 14.403,
+            "end": 28.897
+          },
+          {
+            "id": "p0303",
+            "start": 29.077,
+            "end": 43.223
+          },
+          {
+            "id": "p0304",
+            "start": 43.403,
+            "end": 50.572
+          }
+        ]
+      },
+      "visualClocks": []
     },
     {
-      "id": "correlation-gauge", "title": "How much they move together", "short": "The gauge",
-      "start": 270, "end": 430, "category": "mechanism", "chapter": "mechanism",
-      "camera": { "shot": "Home frame: the three rows at the left, the correlation gauge at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The gauge slip slides in" },
-      "narration": [],
-      "purpose": "Correlation sets how much the mix wobbles. Start at 0 and +0.2 so it is clear assets need not move opposite each other; visit −0.4 as hedging.",
-      "visuals": ["The gauge needle at 0: the mix keeps 71% of the wobble.", "At +0.2: 77%.", "Briefly at −0.4: 55%. Asset B's path regenerates at each setting."],
-      "motion": [], "onScreen": ["CORRELATION", "0 → 71%", "+0.2 → 77%", "−0.4 → 55%"],
-      "keep": ["0 → 71%", "+0.2 → 77%", "−0.4 → 55%", "Two equally risky assets, mixed 50/50"],
-      "establishes": ["Anything below +1 helps; lower helps more."],
-      "composition": "Rows left, gauge right; the needle drives the mix.", "thumb": 0.6
+      "id": "in-step",
+      "title": "In step",
+      "short": "Correlation",
+      "category": "mechanism",
+      "chapter": "mechanism",
+      "hero": false,
+      "camera": {
+        "shot": "Straight down on two rows of a hundred thin paper squares with a divider, the wooden rule above and a warm stone strip below.",
+        "angle": "Top down",
+        "move": "Close on the coins; up to the rule as it comes in; out to rule, rows and strip together; holds at zero; out again for plus 0.2.",
+        "transition": "The mat slides off as the coins slide in."
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "Real stocks aren't two separate coins. They share an economy, interest rates, the same headlines. So they agree more often than half the time, and there's a number for how often. It's called correlation."
+        },
+        {
+          "id": "p0402",
+          "say": "For our coin stocks, it's the share of days they agree minus the share they disagree. 50 against 50: zero. 60 against 40: plus 0.2. Agree every day: plus one. Disagree every day: minus one."
+        },
+        {
+          "id": "p0403",
+          "say": "At plus one, nothing ever cancels, and the mix swings the full 20. At minus one, everything cancels, and it doesn't swing at all. Real stocks live in between."
+        },
+        {
+          "id": "p0404",
+          "say": "Now look at zero again. Those two stocks aren't opposites. They just ignore each other, and that alone took 29% off the swing. You don't need things that move against each other. You need things that don't move together."
+        },
+        {
+          "id": "p0405",
+          "say": "Two stocks in the same market often sit a little above zero. Say plus 0.2: sixty days agreeing, forty not. The mix then keeps 77% of the swing, fifteen and a half instead of twenty."
+        }
+      ],
+      "purpose": "Correlation as a count the viewer can do: days agreeing minus days disagreeing. The surprise: zero already helps, so you need things that do not move together, not opposites. First tool.",
+      "visuals": [
+        "On \"Real stocks aren't two…\": The two coins lie side by side. Three clippings land between them, one on each of *economy*, *interest rates*, *headlines*, and each one tips both coins the same way. On *more often than half* the coins give way to a hundred days as two rows of thin paper squares, `A` over `B`, a divider between the days they agree and the days they disagree, and the divider slides right. The wooden rule comes in above, `−1` to `+1`, a dark rider on it; the heading, in the serif: `Correlation`.",
+        "On \"For our coin stocks…\": The sum is written under the rows as it is said: `50% − 50% = 0`, then `60% − 40% = +0.2`; on *agree every day* `100% − 0% = +1`, on *disagree every day* `0% − 100% = −1`. Rider, divider and sum move together.",
+        "On \"At plus one, nothing…\": A warm stone strip slides in under the rows, tagged `MIX`. At `+1` it is full, `20%`, and the figure is looped. The rider slides to `−1` and the strip empties: `0%`. On *in between* the rider comes back to a little above zero.",
+        "On \"Now look at zero…\": The rider at `0`: `50% − 50% = 0`. On *ignore each other* the two rows shuffle into no order at all. On *took 29%* the missing end of the strip is hatched and braced: `−29%`, the strip at `14.1%`. On *aren't opposites* a red stroke goes through the rule's `−1`; on *against each other* a second stroke crosses it. On *don't move together* its `0` is looped, and the shuffled days hop one after another, never together.",
+        "On \"Two stocks in the…\": The rider goes to `+0.2`: `60% − 40% = +0.2`. On *sixty days agreeing* a hop runs along the sixty, on *forty not* along the forty. The strip grows to `15.5%`, with `77%` on it; on *fifteen and a half* the figure is looped, the dashed outline of the full `20%` beside it."
+      ],
+      "onScreen": [
+        "Correlation",
+        "A · B",
+        "AGREE · DISAGREE",
+        "−1 · −0.5 · 0 · +0.5 · +1",
+        "50% − 50% = 0",
+        "60% − 40% = +0.2",
+        "100% − 0% = +1",
+        "0% − 100% = −1",
+        "MIX",
+        "20%",
+        "0%",
+        "14.1% · −29%",
+        "15.5% · 77%"
+      ],
+      "keep": [
+        "Correlation of two coin stocks = share agreeing − share disagreeing: 50−50 = 0, 60−40 = +0.2",
+        "Swing kept: +1 → 100%, +0.2 → 77%, 0 → 71%, −1 → 0",
+        "The strip is to scale with the rule's rider at every place",
+        "Plus 0.2 is said as an example (\"say\"), not as a measured fact"
+      ],
+      "establishes": [
+        "Correlation counts how often two things agree.",
+        "Zero already helps: things need not move opposite."
+      ],
+      "composition": "Rule on top, the two rows across the middle, the sum under them, the strip below on its own base line; the rider, the divider and the strip's end move together.",
+      "link": "The board slides off left as the first page of a 1952 paper slides in.",
+      "thumb": 0.5,
+      "start": 136.876,
+      "end": 202.653,
+      "motion": [],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"Real stocks aren't two separate coins. They share an economy, interest rates, the same headlines. So they agree more often than half the time, and there's a number for how often. It's called correlation.\"},{\"id\":\"p0402\",\"say\":\"For our coin stocks, it's the share of days they agree minus the share they disagree. 50 against 50: zero. 60 against 40: plus 0.2. Agree every day: plus one. Disagree every day: minus one.\"},{\"id\":\"p0403\",\"say\":\"At plus one, nothing ever cancels, and the mix swings the full 20. At minus one, everything cancels, and it doesn't swing at all. Real stocks live in between.\"},{\"id\":\"p0404\",\"say\":\"Now look at zero again. Those two stocks aren't opposites. They just ignore each other, and that alone took 29% off the swing. You don't need things that move against each other. You need things that don't move together.\"},{\"id\":\"p0405\",\"say\":\"Two stocks in the same market often sit a little above zero. Say plus 0.2: sixty days agreeing, forty not. The mix then keeps 77% of the swing, fifteen and a half instead of twenty.\"}]",
+        "duration": 65.777,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 12.74
+          },
+          {
+            "id": "p0402",
+            "start": 12.92,
+            "end": 27.239
+          },
+          {
+            "id": "p0403",
+            "start": 27.419,
+            "end": 39.281
+          },
+          {
+            "id": "p0404",
+            "start": 39.461,
+            "end": 52.748
+          },
+          {
+            "id": "p0405",
+            "start": 52.928,
+            "end": 65.427
+          }
+        ]
+      },
+      "visualClocks": []
     },
     {
-      "id": "variance-formula", "title": "The variance of a mix", "short": "The formula",
-      "start": 430, "end": 570, "category": "formula", "chapter": "mechanism",
-      "camera": { "shot": "Home frame: the rows at the left, the formula card at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The formula card slides in under the gauge" },
-      "narration": [],
-      "purpose": "Build the one formula from the picture: each asset's own wobble, plus the term the gauge controls.",
-      "visuals": ["The formula card assembles term by term.", "The correlation term is underlined in the gauge's colour and changes as the needle moves."],
-      "motion": [], "onScreen": ["σ²(MIX)", "ρ"],
-      "composition": "Rows left, gauge and formula card right.", "thumb": 0.7
+      "id": "the-square",
+      "title": "The square of the mix",
+      "short": "The square",
+      "category": "formula",
+      "chapter": "mechanism",
+      "hero": true,
+      "camera": {
+        "shot": "Straight down on the paper's first page, then on a black torn sheet with a square in chalk.",
+        "angle": "Top down",
+        "move": "Holds on the page and its cards; the black sheet slides in; close on the four pieces; out for the three correlations; then the two taxes.",
+        "transition": "The correlation board slides off as the page slides in."
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "In nineteen fifty-two, a twenty-four-year-old student named Harry Markowitz put this into fifteen pages that later won him a Nobel Prize. His whole sum fits in one square."
+        },
+        {
+          "id": "p0502",
+          "say": "Half your money is in each stock, so each brings half its swing: 10 and 10. Lay them end to end and build a square on that side. It splits into four pieces. Two are a stock with itself. Two are one stock with the other."
+        },
+        {
+          "id": "p0503",
+          "say": "A stock's own piece always counts in full. A shared piece counts only as far as the two move together: you multiply it by the correlation. Gather what's left into one square, and its side is the swing of your mix."
+        },
+        {
+          "id": "p0504",
+          "say": "Correlation one: all four pieces count, and the side is the full 20. Correlation zero: the shared pieces are gone, half the square is left, and its side is 14. At plus 0.2, a fifth of each shared piece comes back, and the side is fifteen and a half."
+        },
+        {
+          "id": "p0505",
+          "say": "And a smaller swing isn't only a calmer ride. Ups and downs are a hidden tax on growth: square the swing and halve it. At 20%, that's 2 points a year. At fifteen and a half, 1.2. The mix is calmer than its parts, and it grows faster."
+        }
+      ],
+      "purpose": "The episode's one formula, as a picture: each stock's own square counts in full, the shared pieces count times the correlation, and the side of what is left is the swing. Ties the calmer mix to episode 2's tax on ups and downs.",
+      "visuals": [
+        "On \"In nineteen fifty-two, a…\": The first page of the paper lies on the desk: `The Journal of Finance · March 1952`, `PORTFOLIO SELECTION`, `Harry Markowitz`. A card is pinned beside it on *twenty-four*: `AGE 24`; a slip on its corner on *fifteen pages*: `pp. 77–91`; a card on *Nobel*: `1990 · NOBEL PRIZE IN ECONOMICS`. On *one square* page and cards slide off left as the black torn sheet slides in, a dashed chalk outline on it where the square will stand.",
+        "On \"Half your money is…\": Chalk on the black sheet; the dashed outline goes as two strips arrive, `A 20%` and `B 20%`; on *half its swing* each is halved, `10%`; on *end to end* they are laid in one line, and a square is built on that side. A cross splits it in four: the two own pieces fill solid, `A × A` and `B × B`; the two shared ones are only hatched, `A × B`.",
+        "On \"A stock's own piece…\": On *counts in full* each own piece is chalked in solid and a tick lands on it. On *only as far as* the shared pieces fill half way, and `CORRELATION 0.5` is written beside the square. On *gather* everything that counts is carried along an arrow into one square inside a dashed outline, `MIX`; a bracket under its side with the figure.",
+        "On \"Correlation one: all four…\": Correlation `1`: all four pieces full, the gathered square fills the dashed one, its lower side is traced in pale blue: `20%`. `0`: the shared pieces empty; the lost part of the dashed square is hatched, the side is traced again: `14.1%`. `0.2`: the figure is written as it is said, then a fifth of each shared piece comes back: `15.5%`.",
+        "On \"And a smaller swing…\": The square fades, and in its place two chalk squares stand on one base line, their sides `20%` and `15.5%`; a small chalk path zigzags and ends a little under its dashed start. On *halve it* the upper half of each square is hatched away and the lower half lit crimson: `−2.0` and `−1.2` `POINTS A YEAR`. Under them: `10% − 2.0 = 8.0% A YEAR` and `10% − 1.2 = 8.8% A YEAR`, the second underlined on *faster*."
+      ],
+      "onScreen": [
+        "The Journal of Finance · March 1952 · PORTFOLIO SELECTION",
+        "AGE 24",
+        "pp. 77–91",
+        "1990 · NOBEL PRIZE IN ECONOMICS",
+        "PORTFOLIO SELECTION · 1952",
+        "A 10% · B 10%",
+        "A × A · B × B · A × B",
+        "CORRELATION 1 · 0 · 0.2",
+        "MIX",
+        "20% · 14.1% · 15.5%",
+        "−2.0 · −1.2 POINTS A YEAR",
+        "10% − 2.0 = 8.0% · 10% − 1.2 = 8.8% A YEAR"
+      ],
+      "keep": [
+        "10 + 10 on a side; four pieces of 100; 200 + correlation × 200; side 20, 14.1, 15.5",
+        "The gathered square is to scale with the big one",
+        "Tax = swing² ÷ 2: 20% → 2.0 points, 15.5% → 1.2",
+        "Markowitz: 24 in March 1952, fifteen pages (77–91), Nobel 1990",
+        "Chalk on the black sheet; lit crimson only for the tax; pale blue for the mix's side and its growth"
+      ],
+      "establishes": [
+        "A stock's own piece counts in full; a shared piece counts times the correlation.",
+        "A calmer mix also compounds faster."
+      ],
+      "composition": "The page central with its cards; then the chalk square large at the left of the black sheet, the gathered square at its right; the two taxes on one base line.",
+      "link": "The black sheet slides off left as a square of paper pieces slides in on the cream desk.",
+      "thumb": 0.55,
+      "start": 202.653,
+      "end": 277.208,
+      "motion": [],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"In nineteen fifty-two, a twenty-four-year-old student named Harry Markowitz put this into fifteen pages that later won him a Nobel Prize. His whole sum fits in one square.\"},{\"id\":\"p0502\",\"say\":\"Half your money is in each stock, so each brings half its swing: 10 and 10. Lay them end to end and build a square on that side. It splits into four pieces. Two are a stock with itself. Two are one stock with the other.\"},{\"id\":\"p0503\",\"say\":\"A stock's own piece always counts in full. A shared piece counts only as far as the two move together: you multiply it by the correlation. Gather what's left into one square, and its side is the swing of your mix.\"},{\"id\":\"p0504\",\"say\":\"Correlation one: all four pieces count, and the side is the full 20. Correlation zero: the shared pieces are gone, half the square is left, and its side is 14. At plus 0.2, a fifth of each shared piece comes back, and the side is fifteen and a half.\"},{\"id\":\"p0505\",\"say\":\"And a smaller swing isn't only a calmer ride. Ups and downs are a hidden tax on growth: square the swing and halve it. At 20%, that's 2 points a year. At fifteen and a half, 1.2. The mix is calmer than its parts, and it grows faster.\"}]",
+        "duration": 74.555,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 11.078
+          },
+          {
+            "id": "p0502",
+            "start": 11.258,
+            "end": 25.331
+          },
+          {
+            "id": "p0503",
+            "start": 25.511,
+            "end": 39.219
+          },
+          {
+            "id": "p0504",
+            "start": 39.399,
+            "end": 57.916
+          },
+          {
+            "id": "p0505",
+            "start": 58.096,
+            "end": 74.205
+          }
+        ]
+      },
+      "visualClocks": []
     },
     {
-      "id": "beta", "title": "Beta in one minute", "short": "Beta",
-      "start": 570, "end": 650, "category": "mechanism", "chapter": "mechanism",
-      "camera": { "shot": "Home frame: a scatter cloud of fund against market", "angle": "Flat, straight on", "move": "Holds", "transition": "The rows fold into a scatter cloud" },
-      "narration": [],
-      "purpose": "Named in passing: beta is how much of the fund's wobble moves with the market, the slope of the cloud.",
-      "visuals": ["Each day is a dot: the market's return across, the fund's up.", "One ink line through the cloud; its slope is labelled."],
-      "motion": [], "onScreen": ["MARKET", "FUND", "BETA = SLOPE"],
-      "keep": ["No regression mechanics"],
-      "composition": "The cloud on the page, one line through it.", "thumb": 0.7
+      "id": "thirty-stocks",
+      "title": "Thirty stocks",
+      "short": "The floor",
+      "category": "mechanism",
+      "chapter": "mechanism",
+      "hero": true,
+      "camera": {
+        "shot": "Straight down on a square of paper pieces that is cut from 2 × 2 to 30 × 30.",
+        "angle": "Top down; low along the desk while the diagonal lifts",
+        "move": "Close on the square while it is cut; low for the diagonal; back over the clippings; then close on the strips as they fall to the floor, and wide for the key and its slips.",
+        "transition": "The black sheet slides off as the square slides in."
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "So why stop at two? Spread your money over thirty stocks, and the square has thirty parts on each side. Nine hundred pieces. Only thirty are a stock with itself. The other 870 are shared."
+        },
+        {
+          "id": "p0602",
+          "say": "The own pieces are each company's private luck: a factory fire, a lawsuit, a great quarter. Split thirty ways, they all but vanish. The shared pieces are what every stock has in common, and more stocks of the same kind can't cancel that."
+        },
+        {
+          "id": "p0603",
+          "say": "So the swing falls fast, and then it stops. At a correlation of 0.2, two stocks keep 77%. Thirty keep 48. A hundred, 46. A thousand, 45."
+        },
+        {
+          "id": "p0604",
+          "say": "That floor has a shortcut: the square root of the correlation. The root of 0.2 is 0.45. However many stocks you add, 45% of the swing stays."
+        },
+        {
+          "id": "p0605",
+          "say": "It works for any pile of similar things. Correlation 0.25: half the swing stays. Correlation 0.5: 71%. And after the first thirty or so, one more stock buys you almost nothing."
+        }
+      ],
+      "purpose": "More stocks shrink only the own pieces; the shared ones stay, so the swing falls to a floor. Second tool: the square root of the correlation is the share that stays.",
+      "visuals": [
+        "On \"So why stop at…\": A square of paper pieces on the desk, 2 × 2. On *thirty stocks* it is cut finer and finer, to 30 × 30, the diagonal a shade darker. In the hand beside it: `30 × 30 = 900`. On *only thirty* the camera goes low along the desk and the diagonal lifts; the legend: `30 OWN`, `870 SHARED`.",
+        "On \"The own pieces are…\": Three clippings land at the left, each tied to an own piece: `PLANT FIRE HALTS OUTPUT`, `LAWSUIT FILED`, `A RECORD QUARTER`. On *split thirty ways* the thirty own pieces fly out of the square into one small block, which all but vanishes. On *shared* a loop goes round `870 SHARED`, and a slow swell runs through the field that is left.",
+        "On \"So the swing falls…\": The square slides off; the wooden rule slides in, marked `1`, `2`, `30`, `100`, `1,000` `STOCKS`. Warm stone strips stand up on it as they are said: `100%`, `77%`, `48%`, `46%`, `45%`, a pencil curve dropping along their tops. On *stops* a dashed cobalt floor runs through them; the tag `CORRELATION 0.2` is pinned above on two pins.",
+        "On \"That floor has a…\": A paper key with `√` slides in at the right, and a cobalt arrow runs from the tag to the key. The key is pressed and gives a slip: `0.2 → 0.45`. On *however many* the floor line runs on past the last strip, and cobalt hatching covers every strip below the floor.",
+        "On \"It works for any…\": Three tags are pinned along the top: `TECH STOCKS`, `RENTAL FLATS`, `SMALL LOANS`. The key is pressed twice more: `0.25 → 0.50`, `0.5 → 0.71`. On *one more stock* a 31st strip stands up beside the 30th: `47.6%` and `47.5%`."
+      ],
+      "onScreen": [
+        "30 × 30 = 900",
+        "30 OWN · 870 SHARED",
+        "PLANT FIRE HALTS OUTPUT · LAWSUIT FILED · A RECORD QUARTER",
+        "1 · 2 · 30 · 100 · 1,000 STOCKS",
+        "100% · 77% · 48% · 46% · 45%",
+        "CORRELATION 0.2",
+        "√",
+        "0.2 → 0.45",
+        "TECH STOCKS · RENTAL FLATS · SMALL LOANS",
+        "0.25 → 0.50 · 0.5 → 0.71",
+        "47.6% · 47.5%"
+      ],
+      "keep": [
+        "30 × 30 = 900 pieces: 30 own, 870 shared",
+        "Swing kept at correlation 0.2: 2 → 77%, 30 → 48%, 100 → 46%, 1,000 → 45%; floor √0.2 = 0.447",
+        "√0.25 = 0.5, √0.5 = 0.71",
+        "The floor is the model's line: dashed deep cobalt",
+        "Strips are warm stone, on one base line, to scale",
+        "The tag CORRELATION 0.2 hangs on two pins: scene 7 opens by pulling one out"
+      ],
+      "establishes": [
+        "More stocks remove only each stock's own part.",
+        "The floor is the square root of the correlation."
+      ],
+      "composition": "The square central; then the five strips on the rule at the left with the floor line through them, the key and its slips at the right, the tags along the top.",
+      "link": "The camera goes close on the tag `CORRELATION 0.2`, still on its two pins.",
+      "thumb": 0.45,
+      "start": 277.208,
+      "end": 346.362,
+      "motion": [],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0601\",\"say\":\"So why stop at two? Spread your money over thirty stocks, and the square has thirty parts on each side. Nine hundred pieces. Only thirty are a stock with itself. The other 870 are shared.\"},{\"id\":\"p0602\",\"say\":\"The own pieces are each company's private luck: a factory fire, a lawsuit, a great quarter. Split thirty ways, they all but vanish. The shared pieces are what every stock has in common, and more stocks of the same kind can't cancel that.\"},{\"id\":\"p0603\",\"say\":\"So the swing falls fast, and then it stops. At a correlation of 0.2, two stocks keep 77%. Thirty keep 48. A hundred, 46. A thousand, 45.\"},{\"id\":\"p0604\",\"say\":\"That floor has a shortcut: the square root of the correlation. The root of 0.2 is 0.45. However many stocks you add, 45% of the swing stays.\"},{\"id\":\"p0605\",\"say\":\"It works for any pile of similar things. Correlation 0.25: half the swing stays. Correlation 0.5: 71%. And after the first thirty or so, one more stock buys you almost nothing.\"}]",
+        "duration": 69.154,
+        "parts": [
+          {
+            "id": "p0601",
+            "start": 0,
+            "end": 13.159
+          },
+          {
+            "id": "p0602",
+            "start": 13.339,
+            "end": 27.948
+          },
+          {
+            "id": "p0603",
+            "start": 28.128,
+            "end": 42.788
+          },
+          {
+            "id": "p0604",
+            "start": 42.968,
+            "end": 54.42
+          },
+          {
+            "id": "p0605",
+            "start": 54.6,
+            "end": 68.804
+          }
+        ]
+      },
+      "visualClocks": []
     },
     {
-      "id": "crash-correlation", "title": "In a crash, everything is one asset", "short": "ρ → 1",
-      "start": 650, "end": 800, "category": "twist", "chapter": "twist", "hero": true,
-      "camera": { "shot": "Home frame: the three rows and the gauge, its needle in the hatched zone", "angle": "Flat, straight on", "move": "Holds", "transition": "The cloud unfolds back into rows" },
-      "narration": [],
-      "purpose": "The twist: in a crash correlations jump towards 1. At +0.9 the mix keeps 97% of the wobble; the protection is gone. Back to 2008.",
-      "visuals": ["The needle swings into the crimson-hatched crash zone at +0.9.", "Asset B's path snaps into step with A; the mix row is nearly as wild as either."],
-      "motion": [], "onScreen": ["+0.9 → 97%", "CRASH ZONE"],
-      "keep": ["+0.9 → 97%"],
-      "establishes": ["Diversification is weakest exactly when it is needed."],
-      "composition": "Rows left, gauge right, the hatched zone the brightest thing.", "thumb": 0.7
+      "id": "the-crash",
+      "title": "The year they all agreed",
+      "short": "2008",
+      "category": "twist",
+      "chapter": "twist",
+      "hero": true,
+      "camera": {
+        "shot": "Straight down on the black torn sheet: a chalk scale and seven paper squares.",
+        "angle": "Top down",
+        "move": "Close on the tag as it comes loose; the black sheet slides in; holds while the seven spread and then fall; close on them while they shudder; wide for the small square and bonds.",
+        "transition": "Carries the strips and the tag of scene 6."
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "There's a catch, and it's a big one. That 0.2 isn't a law. It's a habit, measured in ordinary years."
+        },
+        {
+          "id": "p0702",
+          "say": "Take two thousand, the year the dot-com bubble burst. Seven kinds of stocks: small companies and large, cheap ones and fast growers, American and foreign. The best gained 23%. The worst lost 22. Forty-five points apart, so spreading your money worked."
+        },
+        {
+          "id": "p0703",
+          "say": "Two thousand eight, the same seven. The best one lost 29%. The worst lost 43. Not one of them went up, so nothing cancelled."
+        },
+        {
+          "id": "p0704",
+          "say": "In a panic, people sell what they can, not what they'd like to, and everything falls together. There's an old market saying for it: in a crisis, correlations go to one. And at one, the square is whole again."
+        },
+        {
+          "id": "p0705",
+          "say": "What held up that year wasn't another kind of stock. It was bonds, up 5%. Protection comes from owning things that fall for different reasons, not more things that fall for the same one."
+        }
+      ],
+      "purpose": "The twist, on real years: the correlation is a habit of ordinary years. In 2000 seven kinds of stocks ended 45 points apart; in 2008 all seven fell 29 to 43%. Correlations go to one, and the square is whole again.",
+      "visuals": [
+        "On \"There's a catch, and…\": The three pile tags go, and the camera comes close on the tag `CORRELATION 0.2`. On *isn't a law* its right pin lets go and falls to the desk; the tag swings down from the left pin and settles, hanging. On *ordinary years* the strips slide off left and the black torn sheet slides in.",
+        "On \"Take two thousand, the…\": `2000`, `SEVEN KINDS OF STOCKS`, a chalk scale from `+20%` to `−40%`. Seven paper squares land on the zero line, their names under them, and spread to where the year left them: `+23%` at the top, `−22%` at the bottom, picked out. A chalk bracket spans them: `45 POINTS`; on *worked* a chalk tick.",
+        "On \"Two thousand eight, the…\": The year turns to `2008`; bracket and tick go. The same seven fall, every one below the line, all red: `−29%` the best, `−43%` the worst, picked out. On *not one* a line of chalk: `0 UP · 7 DOWN`.",
+        "On \"In a panic, people…\": Close on the seven: on *sell what they can* and again on *falls together* all seven shudder as one. Back out: a small chalk square in four is drawn at the right, its shared pieces a fifth full; on *go to one* they fill, the figure under it running from `0.2` to `1`; on *whole again* its cross goes, the four pieces become one, and a heavy chalk outline is traced round it.",
+        "On \"What held up that…\": On *another kind of stock* the seven shudder once more. The zero line runs on to the right and one blue square rises above it: `BONDS`, `+5%`; on *protection* a chalk loop goes round it. On *the same one* one chalk bracket gathers all seven names, and the seven shudder together."
+      ],
+      "onScreen": [
+        "CORRELATION 0.2",
+        "2000 · SEVEN KINDS OF STOCKS",
+        "SMALL GROWTH · LARGE GROWTH · FOREIGN · S&P 500 · SMALL · LARGE VALUE · SMALL VALUE",
+        "+23% · −22% · 45 POINTS",
+        "2008",
+        "−29% · −43%",
+        "0 UP · 7 DOWN",
+        "CORRELATION 0.2 → 1",
+        "BONDS +5%"
+      ],
+      "keep": [
+        "2000: −22.43, −22.08, −14.17, −9.11, −3.02, +6.08, +22.83; 2008: −38.54, −34.92, −43.38, −37.00, −33.79, −39.22, −28.92 (same order); bonds 2008 +5.24",
+        "Every square to scale on the chalk scale",
+        "Gains blue, losses red",
+        "The saying is called an old market saying, not attributed"
+      ],
+      "establishes": [
+        "Correlation is a habit of ordinary years.",
+        "In a crisis, correlations go to one."
+      ],
+      "composition": "The seven in one row across the black sheet with the zero line through the frame; the small chalk square at the right; bonds last, above it at the far right.",
+      "link": "The black sheet slides off left as two paper strips slide in on the cream desk.",
+      "thumb": 0.5,
+      "start": 346.362,
+      "end": 405.763,
+      "motion": [],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0701\",\"say\":\"There's a catch, and it's a big one. That 0.2 isn't a law. It's a habit, measured in ordinary years.\"},{\"id\":\"p0702\",\"say\":\"Take two thousand, the year the dot-com bubble burst. Seven kinds of stocks: small companies and large, cheap ones and fast growers, American and foreign. The best gained 23%. The worst lost 22. Forty-five points apart, so spreading your money worked.\"},{\"id\":\"p0703\",\"say\":\"Two thousand eight, the same seven. The best one lost 29%. The worst lost 43. Not one of them went up, so nothing cancelled.\"},{\"id\":\"p0704\",\"say\":\"In a panic, people sell what they can, not what they'd like to, and everything falls together. There's an old market saying for it: in a crisis, correlations go to one. And at one, the square is whole again.\"},{\"id\":\"p0705\",\"say\":\"What held up that year wasn't another kind of stock. It was bonds, up 5%. Protection comes from owning things that fall for different reasons, not more things that fall for the same one.\"}]",
+        "duration": 59.401,
+        "parts": [
+          {
+            "id": "p0701",
+            "start": 0,
+            "end": 7.166
+          },
+          {
+            "id": "p0702",
+            "start": 7.346,
+            "end": 23.694
+          },
+          {
+            "id": "p0703",
+            "start": 23.874,
+            "end": 34.28
+          },
+          {
+            "id": "p0704",
+            "start": 34.46,
+            "end": 47.595
+          },
+          {
+            "id": "p0705",
+            "start": 47.775,
+            "end": 59.051
+          }
+        ]
+      },
+      "visualClocks": []
     },
     {
-      "id": "fact-sheet-beta", "title": "Beta and correlation, stamped", "short": "Fact sheet",
-      "start": 800, "end": 900, "category": "close", "chapter": "close",
-      "camera": { "shot": "The fund fact sheet laid on the page", "angle": "Flat, straight on", "move": "Holds", "transition": "The sheet slides onto the page" },
-      "narration": [],
-      "purpose": "Stamp beta and correlation on the fact sheet with their blind spot, then the closing lines.",
-      "visuals": ["The fact sheet with two rows filled.", "BETA 0.92 and CORRELATION 0.90 are stamped in."],
-      "motion": [], "onScreen": ["BETA 0.92", "CORRELATION 0.90", "MEASURED IN CALM YEARS"],
-      "keep": ["Beta 0.92, correlation 0.90", "Blind spot: both are measured in calm years"],
-      "composition": "The fact sheet as a slip, centred.",
-      "link": "Closes the video; the playlist carries on.", "thumb": 0.5
+      "id": "beta",
+      "title": "Beta",
+      "short": "Beta",
+      "category": "mechanism",
+      "chapter": "twist",
+      "hero": false,
+      "camera": {
+        "shot": "Straight down on one strip in two pieces, then on a torn sheet of squared paper with a cloud of small paper squares and a wooden slat laid through it.",
+        "angle": "Top down",
+        "move": "Along the two pieces, in on the shared one; the squared paper slides in; close on the question; wide for the slat and the two strips; close on the strips for the −10% day; last, the sum in the paper's corner.",
+        "transition": "The black sheet slides off as the strip slides in."
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "So every stock's swing has two parts. One is its own, and a mix can cancel it. The other it shares with the whole market, and no mix cancels that. So that's the part worth measuring, and its measure is called beta."
+        },
+        {
+          "id": "p0802",
+          "say": "Beta answers one question. When the market moves 1%, how far does this fund move? Take every day, the market's move against the fund's, and lay a ruler through the cloud. Beta is how steep it lies."
+        },
+        {
+          "id": "p0803",
+          "say": "A beta of one: the fund moves as far as the market. One and a half: half as far again, up and down. A half: half as far."
+        },
+        {
+          "id": "p0804",
+          "say": "This fund's beta is 0.92. On a day the market drops 10%, expect it to drop about 9.2. Not exactly: its own part still scatters around the ruler."
+        },
+        {
+          "id": "p0805",
+          "say": "And it's made of things you now know: how closely the fund follows the market, a correlation of 0.9, times the size of its swing next to the market's, 15.8 against 15.5."
+        }
+      ],
+      "purpose": "Names the part no mix removes and gives it its number: beta, the tilt of a rule laid through the cloud of days. Third tool: beta times the market's move.",
+      "visuals": [
+        "On \"So every stock's swing…\": One long strip on the desk: `ONE STOCK'S SWING`. On *two parts* it splits in two. On *its own* the left piece is named `ITS OWN`; on *cancel it* it is struck out and folds away. On *shares with the whole market* the right piece is named `SHARED WITH THE MARKET`; on *no mix cancels* two pins go into it. On *worth measuring* the wooden rule is laid along it, and the name is set over it in the serif: `Beta`.",
+        "On \"Beta answers one question…\": The pieces slide off; a torn sheet of squared paper slides in, `THE MARKET'S DAY` across, `THE FUND'S DAY` up. On *moves 1%* a dashed cobalt line rises from `+1%` and a `?` asks how far. On *every day* 140 small paper squares land, one a day, blue up and to the right, red down and to the left. On *a ruler* a wooden slat is laid through the cloud; a cobalt arc marks how steep it lies.",
+        "On \"A beta of one…\": At the right, in the serif: `Beta`, and its figure. `1`: the slat at 45°, and two strips stand on a small base, `MARKET +1%`, `FUND +1%`. `1.5`: the slat steeper, the fund's strip half as tall again, `+1.5%`; on *up and down* both strips turn over into a down day, red, `−1%` and `−1.5%`, and back. `0.5`: the slat flatter, the fund's strip half as tall.",
+        "On \"This fund's is 0.92…\": The slat settles at `0.92`. On *drops 10%* the market's strip turns red and hangs below the base, `−10%`; the fund's follows, a little shorter: `−9.2%`. On *not exactly* the fund's strip wavers; on *scatters* short pencil sticks join the days that lie off the slat to it.",
+        "On \"And it's made of…\": The camera goes to the paper's upper left corner, where the sum is written in the hand as it is said: `CORRELATION 0.90`, then `×` under `FUND`, `÷` under `MARKET`, `15.8`, `15.5`, and below, `= 0.92`. A slow ripple runs through the cloud on *follows the market*."
+      ],
+      "onScreen": [
+        "ONE STOCK'S SWING",
+        "ITS OWN · SHARED WITH THE MARKET",
+        "Beta",
+        "THE MARKET'S DAY · THE FUND'S DAY",
+        "?",
+        "1 · 1.5 · 0.5 · 0.92",
+        "MARKET +1% · FUND +1.5%",
+        "−10% · −9.2%",
+        "CORRELATION 0.90 × 15.8 ÷ 15.5 = 0.92"
+      ],
+      "keep": [
+        "The cloud is made at correlation 0.90 and slope 0.92 exactly (its own part is made uncorrelated with the market's move); nothing measured",
+        "0.92 × 10 = 9.2",
+        "0.90 × 15.8 ÷ 15.5 = 0.92",
+        "The slat is the series' wooden rule; here it is the line through the cloud",
+        "The fact sheet shows no correlation row: 0.90 only in the hand"
+      ],
+      "establishes": [
+        "Beta is the part of the swing shared with the market.",
+        "Expect about beta times the market's move."
+      ],
+      "composition": "The two pieces central; then the squared paper at the left with the slat through its middle, Beta and the two strips at the right.",
+      "link": "The squared paper slides off left as the fact sheet slides in.",
+      "thumb": 0.55,
+      "start": 405.763,
+      "end": 467.517,
+      "motion": [],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0801\",\"say\":\"So every stock's swing has two parts. One is its own, and a mix can cancel it. The other it shares with the whole market, and no mix cancels that. So that's the part worth measuring, and its measure is called beta.\"},{\"id\":\"p0802\",\"say\":\"Beta answers one question. When the market moves 1%, how far does this fund move? Take every day, the market's move against the fund's, and lay a ruler through the cloud. Beta is how steep it lies.\"},{\"id\":\"p0803\",\"say\":\"A beta of one: the fund moves as far as the market. One and a half: half as far again, up and down. A half: half as far.\"},{\"id\":\"p0804\",\"say\":\"This fund's beta is 0.92. On a day the market drops 10%, expect it to drop about 9.2. Not exactly: its own part still scatters around the ruler.\"},{\"id\":\"p0805\",\"say\":\"And it's made of things you now know: how closely the fund follows the market, a correlation of 0.9, times the size of its swing next to the market's, 15.8 against 15.5.\"}]",
+        "duration": 61.754,
+        "parts": [
+          {
+            "id": "p0801",
+            "start": 0,
+            "end": 13.252
+          },
+          {
+            "id": "p0802",
+            "start": 13.432,
+            "end": 27.478
+          },
+          {
+            "id": "p0803",
+            "start": 27.658,
+            "end": 37.117
+          },
+          {
+            "id": "p0804",
+            "start": 37.297,
+            "end": 48.597
+          },
+          {
+            "id": "p0805",
+            "start": 48.777,
+            "end": 61.404
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "fact-sheet-beta",
+      "title": "The fourth row",
+      "short": "Close",
+      "category": "close",
+      "chapter": "close",
+      "hero": false,
+      "camera": {
+        "shot": "Straight down on the fund's fact sheet with a pinned checklist card beside it.",
+        "angle": "Top down",
+        "move": "Close on the fourth row; out to sheet, card and the free desk at the right for the three tools; the hook's paths; close on the Sharpe row; then the black sheet for the next episode's card and the sign-off.",
+        "transition": "The squared paper slides off as the sheet slides in."
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "So, back to the fact sheet. Fourth row: beta to the market, 0.92. Three things to do with it."
+        },
+        {
+          "id": "p0902",
+          "say": "One: multiply. Whatever the market does, expect about 0.92 of it. Market down 20, this fund down around 18."
+        },
+        {
+          "id": "p0903",
+          "say": "Two: before you add anything to what you own, don't ask how risky it is alone. Ask how it moves with the rest. Two things that ignore each other keep only 71% of the swing."
+        },
+        {
+          "id": "p0904",
+          "say": "Three: find the floor. Take the square root of the correlation: that share of the swing stays, however many you add. And in a crash, expect the correlation to head for one."
+        },
+        {
+          "id": "p0905",
+          "say": "Two risky stocks do make a safer one, on every day they disagree. Just don't count on them disagreeing on the worst day."
+        },
+        {
+          "id": "p0906",
+          "say": "One row further down: Sharpe ratio, 0.54. It's meant to tell a skilled manager from a lucky one. One fund beat the market fifteen years in a row, then lost 55% in two thousand eight. In the next episode: how many years it takes to tell skill from luck."
+        },
+        {
+          "id": "p0907",
+          "pause": "A breath: episode 4's card draws back to the upper right.",
+          "seconds": 0.7
+        },
+        {
+          "id": "p0908",
+          "say": "Thanks for watching. And if you don't want to miss the next one, subscribe."
+        },
+        {
+          "id": "p0909",
+          "pause": "Five seconds with no voice for YouTube's end screen: the thanks, the pressed subscribe button and the ringing bell at the left; its cards for the next videos go over episode 4's card and the seven squares of 2008 at the right.",
+          "seconds": 5
+        }
+      ],
+      "purpose": "The three tools used on the viewer's own page, the video's line, and the next row down as the next episode: Sharpe ratio 0.54, skill or luck.",
+      "visuals": [
+        "On \"So, back to the…\": The fund's fact sheet slides in. The fourth row is lit, the others dimmed, `0.92` looped. On *three things* the camera pulls out and a ruled card is pinned under the sheet's right edge.",
+        "On \"One: multiply. Whatever the…\": On the card: `1   MULTIPLY`. An arrow runs from the looped `0.92` up to the free desk at the right, where a dashed box is drawn for the market's move, `MARKET`. In the hand: `0.92 ×`, then, in the box, `−20%`, and below, large and red, `= −18%`. A tick on the card.",
+        "On \"Two: before you add…\": The sum goes. `2   IN THE MIX?`. A warm stone strip slides in on *what you own*; on *alone* it is named: `ALONE 100%`. A second strip under it: `IN THE MIX`. On *ignore each other* a tag: `CORRELATION 0`. On *71%* the second strip is cut to 71%, the rest hatched red. A tick.",
+        "On \"Three: find the floor…\": The strips go. `3   THE FLOOR`. The `√` key slides in, is pressed, and gives a slip: `0.2 → 0.45`. Small strips stand up on a wooden rule, `1` … `1,000` `STOCKS`, and stop at a dashed cobalt floor, more of them on *however many*. On *in a crash* the key is pressed again: `1 → 1`, with a dark tag, `2008`; the floor rises and every strip stands full. A tick.",
+        "On \"Two risky stocks do…\": Sheet and card slide off left; the hook's sheet of paths slides in: `A 20%`, `B 20%`, one average. The mix runs between them, `MIX 14%`; on *every day they disagree* the gap is marked, `20 − 14 = 6`. On *the worst day* all three paths drop together off their right ends.",
+        "On \"One row further down…\": The paths slide off and the fact sheet comes back, close on the fifth row: `SHARPE RATIO 0.54`, lit, two strokes under the figure. On *skilled* a pewter coin beside the row is tossed and lands. On *one fund* the sheet slides off, the light drops, and a cream ruled card lies on the black torn sheet: fifteen blue squares in a row, one a year, `1991` to `2005`, a brace: `15 YEARS`; two dashed empty places for 2006 and 2007; then one long red strip falls from the line at 2008's place: `−55%`, `2008`. `EPISODE 4`, and in the serif: `Skill or luck?`",
+        "Pause: The card shrinks to the upper right. A chalk line runs across the lower right, and 2008's seven red squares sink below it one after another: `−43%`.",
+        "On \"Thanks for watching. And…\": At the left, in the hand: `Thanks for watching.` Under it the paper button: `SUBSCRIBE`.",
+        "Pause: On *subscribe* the button is pressed and the bell beside it rings; five seconds of silence, the music fading."
+      ],
+      "onScreen": [
+        "BETA TO THE MARKET 0.92",
+        "1 MULTIPLY · 2 IN THE MIX? · 3 THE FLOOR",
+        "MARKET",
+        "0.92 × −20% = −18%",
+        "ALONE 100% · IN THE MIX 71%",
+        "CORRELATION 0",
+        "√ · 0.2 → 0.45 · 1 → 1 · 2008",
+        "A 20% · B 20% · MIX 14%",
+        "SHARPE RATIO 0.54",
+        "EPISODE 4 · 15 YEARS · 1991–2005 · −55% · 2008 · Skill or luck?",
+        "−43%",
+        "Thanks for watching. · SUBSCRIBE"
+      ],
+      "keep": [
+        "Three tools, each used once: × beta, how it moves with the rest (71%), the floor (√ correlation)",
+        "0.92 × 20 = 18.4, said as \"around 18\"",
+        "Sharpe ratio is the fifth row, one under beta",
+        "The worst drop of the sheet (−34.2%) is not tied to 2008's −37%: it is a peak-to-trough figure",
+        "Episode 4's card is a cream ruled card on the black sheet, as episode 1's and 2's cards",
+        "Five seconds of silence at the end; no empty placeholder cards",
+        "On episode 4's card the red strip stands at 2008's place; 2006 and 2007 are dashed empty places"
+      ],
+      "establishes": [
+        "Beta times the market's move; how it moves with the rest; the floor.",
+        "Next: skill or luck."
+      ],
+      "composition": "Sheet at the left, card under its right edge, each tool worked on the free desk at the right; then the black sheet: thanks and button at the left, the next episode's card upper right, the 2008 squares lower right (YouTube's end cards go over the two right places).",
+      "link": "Ends the video.",
+      "thumb": 0.12,
+      "start": 467.517,
+      "end": 543.261,
+      "motion": [],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0901\",\"say\":\"So, back to the fact sheet. Fourth row: beta to the market, 0.92. Three things to do with it.\"},{\"id\":\"p0902\",\"say\":\"One: multiply. Whatever the market does, expect about 0.92 of it. Market down 20, this fund down around 18.\"},{\"id\":\"p0903\",\"say\":\"Two: before you add anything to what you own, don't ask how risky it is alone. Ask how it moves with the rest. Two things that ignore each other keep only 71% of the swing.\"},{\"id\":\"p0904\",\"say\":\"Three: find the floor. Take the square root of the correlation: that share of the swing stays, however many you add. And in a crash, expect the correlation to head for one.\"},{\"id\":\"p0905\",\"say\":\"Two risky stocks do make a safer one, on every day they disagree. Just don't count on them disagreeing on the worst day.\"},{\"id\":\"p0906\",\"say\":\"One row further down: Sharpe ratio, 0.54. It's meant to tell a skilled manager from a lucky one. One fund beat the market fifteen years in a row, then lost 55% in two thousand eight. In the next episode: how many years it takes to tell skill from luck.\"},{\"id\":\"p0907\",\"pause\":\"A breath: episode 4's card draws back to the upper right.\",\"seconds\":0.7},{\"id\":\"p0908\",\"say\":\"Thanks for watching. And if you don't want to miss the next one, subscribe.\"},{\"id\":\"p0909\",\"pause\":\"Five seconds with no voice for YouTube's end screen: the thanks, the pressed subscribe button and the ringing bell at the left; its cards for the next videos go over episode 4's card and the seven squares of 2008 at the right.\",\"seconds\":5}]",
+        "duration": 75.744,
+        "parts": [
+          {
+            "id": "p0901",
+            "start": 0,
+            "end": 6.768
+          },
+          {
+            "id": "p0902",
+            "start": 6.948,
+            "end": 15.57
+          },
+          {
+            "id": "p0903",
+            "start": 15.75,
+            "end": 28.68
+          },
+          {
+            "id": "p0904",
+            "start": 28.86,
+            "end": 39.76
+          },
+          {
+            "id": "p0905",
+            "start": 39.94,
+            "end": 47.765
+          },
+          {
+            "id": "p0906",
+            "start": 47.945,
+            "end": 66.314
+          },
+          {
+            "id": "p0907",
+            "start": 66.314,
+            "end": 67.014
+          },
+          {
+            "id": "p0908",
+            "start": 67.014,
+            "end": 70.744
+          },
+          {
+            "id": "p0909",
+            "start": 70.744,
+            "end": 75.744
+          }
+        ]
+      },
+      "visualClocks": []
     }
+  ],
+  "assets": [
+    {
+      "id": "cl-torn",
+      "name": "cl torn",
+      "kind": "illustration",
+      "description": "collage texture (Qwen-Image, episode 1)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-torn",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796258601032,
+      "file": {
+        "src": "scenes/assets/sff-3-why-diversification-works/cl-torn-mx6tzqz3.png",
+        "mime": "image/png",
+        "width": 1337,
+        "height": 865,
+        "bytes": 1504996,
+        "how": "upload",
+        "at": 1796258601040,
+        "transparent": true
+      }
+    },
+    {
+      "id": "cl-white",
+      "name": "cl white",
+      "kind": "illustration",
+      "description": "collage texture (Qwen-Image, episode 1)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-white",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796258601125,
+      "file": {
+        "src": "scenes/assets/sff-3-why-diversification-works/cl-white-mx6tzr1p.png",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1126223,
+        "how": "upload",
+        "at": 1796258601134
+      }
+    },
+    {
+      "id": "cl-wood",
+      "name": "cl wood",
+      "kind": "illustration",
+      "description": "collage texture (Qwen-Image, episode 1)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-wood",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796258601227,
+      "file": {
+        "src": "scenes/assets/sff-3-why-diversification-works/cl-wood-mx6tzr4l.png",
+        "mime": "image/png",
+        "width": 1536,
+        "height": 512,
+        "bytes": 1046591,
+        "how": "upload",
+        "at": 1796258601238
+      }
+    },
+    {
+      "id": "cl-kraft",
+      "name": "cl kraft",
+      "kind": "illustration",
+      "description": "collage texture (Qwen-Image, episode 1)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-kraft",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796258601331,
+      "file": {
+        "src": "scenes/assets/sff-3-why-diversification-works/cl-kraft-mx6tzr7g.png",
+        "mime": "image/png",
+        "width": 768,
+        "height": 768,
+        "bytes": 1031001,
+        "how": "upload",
+        "at": 1796258601341
+      }
+    },
+    {
+      "id": "cl-black",
+      "name": "cl black",
+      "kind": "illustration",
+      "description": "collage texture (Qwen-Image, episode 1)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-black",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796258601434,
+      "file": {
+        "src": "scenes/assets/sff-3-why-diversification-works/cl-black-mx6tzraa.png",
+        "mime": "image/png",
+        "width": 768,
+        "height": 768,
+        "bytes": 758588,
+        "how": "upload",
+        "at": 1796258601443
+      }
+    },
+    {
+      "id": "cl-news",
+      "name": "cl news",
+      "kind": "illustration",
+      "description": "collage texture (Qwen-Image, episode 1)",
+      "scenes": [],
+      "format": "png",
+      "query": "cl-news",
+      "folder": "Pictures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796258601536,
+      "file": {
+        "src": "scenes/assets/sff-3-why-diversification-works/cl-news-mx6tzrd5.png",
+        "mime": "image/png",
+        "width": 971,
+        "height": 914,
+        "bytes": 951536,
+        "how": "upload",
+        "at": 1796258601546,
+        "transparent": true
+      }
+    }
+  ],
+  "edit": {
+    "version": 1,
+    "duck": {
+      "on": true,
+      "amount": -6,
+      "attack": 0.15,
+      "lookahead": 0.05,
+      "release": 0.35
+    },
+    "buses": {
+      "music": -2.5
+    },
+    "music": [
+      {
+        "id": "m-hook",
+        "asset": "music/mx7cifxfo7i.wav",
+        "start": 0,
+        "end": 29.802,
+        "anchor": {
+          "from": {
+            "scene": "the-puzzle"
+          }
+        },
+        "gain": -1.4,
+        "loop": false,
+        "duck": true,
+        "srcIn": 3.78,
+        "fadeIn": 0.8
+      },
+      {
+        "id": "m-explain",
+        "asset": "music/mx7cifydjuw.wav",
+        "start": 29.802,
+        "end": 202.653,
+        "anchor": {
+          "from": {
+            "scene": "one-day"
+          },
+          "to": {
+            "scene": "in-step"
+          }
+        },
+        "gain": 0.6,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3,
+        "srcIn": 14
+      },
+      {
+        "id": "m-square",
+        "asset": "music/mx7cifzxz1u.wav",
+        "start": 202.653,
+        "end": 277.208,
+        "anchor": {
+          "from": {
+            "scene": "the-square"
+          }
+        },
+        "gain": 1,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3
+      },
+      {
+        "id": "m-thirty",
+        "asset": "music/mx7cig0q3hr.wav",
+        "start": 277.208,
+        "end": 346.362,
+        "anchor": {
+          "from": {
+            "scene": "thirty-stocks"
+          }
+        },
+        "gain": -0.1,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3,
+        "srcIn": 20
+      },
+      {
+        "id": "m-crash",
+        "asset": "music/mx7cig1kiwk.wav",
+        "start": 346.362,
+        "end": 405.763,
+        "anchor": {
+          "from": {
+            "scene": "the-crash"
+          }
+        },
+        "gain": -0.5,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3
+      },
+      {
+        "id": "m-beta",
+        "asset": "music/mx7cig2bf8y.wav",
+        "start": 405.763,
+        "end": 467.517,
+        "anchor": {
+          "from": {
+            "scene": "beta"
+          }
+        },
+        "gain": 3.7,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3,
+        "srcIn": 30
+      },
+      {
+        "id": "m-close",
+        "asset": "music/mx7cig3dt0f.wav",
+        "start": 467.517,
+        "end": 543.261,
+        "anchor": {
+          "from": {
+            "scene": "fact-sheet-beta"
+          }
+        },
+        "gain": -1.5,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3,
+        "srcIn": 7.58,
+        "fadeOut": 1.8
+      }
+    ]
+  },
+  "assetFolders": [
+    "Pictures"
   ]
 }

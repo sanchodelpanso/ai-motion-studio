@@ -1,0 +1,35 @@
+{
+ "$name": "fact-sheet-beta@collage",
+ "scene": "fact-sheet-beta",
+ "length": 75.744,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-256,0,-82,0,90,1667,24]},"id":"camera","type":"camera","about":"Straight down: close on the fourth row, wide for the sheet and the checklist, the two paths, close on the row below, then the black sheet.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"bc","type":"betacloud","about":"SC 08's squared paper, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"fund","type":"fund3","about":"The fund's fact sheet: the fourth row tinted and looped; later the row below it, Sharpe ratio 0.54, with two strokes and a tossed coin.","means":"beta is the row to read; the next row is the next episode","at":{"x":-300,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"check","type":"check3","about":"Three workings beside the sheet (0.92 × −20% = −18%; a strip alone and in the mix, 71%; the root key, its slips and the small strips on the rule) and the checklist with its ticks.","means":"three tools on one row","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"paths","type":"paths3","about":"The hook's picture: A and B at 20%, the mix at 14%; then all three fall together.","means":"the mix is safer on every day they disagree, not on the worst one","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"teaser","type":"teaser4","about":"Episode 4's card on the black torn sheet: fifteen blue squares, one long red strip, −55%, and the question Skill or luck?","means":"next: how many years it takes to tell skill from luck","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"signoff","type":"signoff3","about":"Thanks for watching, the pressed button, the ringing bell, 2008's seven red squares.","means":"the end","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[1.602,7.128],"ids":["fund"],"why":"the fourth row: beta to the market, 0.92"},
+  {"at":[7.128,15.83],"ids":["check"],"why":"one: multiply: 0.92 × −20% = −18%"},
+  {"at":[15.83,28.92],"ids":["check"],"why":"two: not how risky alone, how it moves with the rest: at correlation 0 the mix keeps 71%"},
+  {"at":[28.92,40.02],"ids":["check"],"why":"three: the floor is the root of the correlation; in a crash it heads for one and every strip is full again"},
+  {"at":[40.02,49.886],"ids":["paths"],"why":"the mix is safer on every day they disagree; on the worst day all three fall together"},
+  {"at":[49.886,55.819],"ids":["fund"],"why":"one row down: Sharpe ratio 0.54; a coin: skill, or luck"},
+  {"at":[55.819,67.054],"ids":["teaser"],"why":"next: fifteen years above the market, then −55%: skill or luck?"},
+  {"at":[67.054,70.102],"ids":["signoff"],"why":"thanks for watching"},
+  {"at":[70.102,75.744],"ids":["signoff"],"why":"subscribe"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796292020724,
+  "notes": "Ep 3 SC 09 staged by hand (scripts/sff3d/ep3/takes/09-fact-sheet-beta.mjs)."
+ },
+ "dim": "3d"
+}

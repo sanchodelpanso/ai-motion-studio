@@ -1,0 +1,24 @@
+{
+ "$name": "signoff3",
+ "about": "The sign-off on the black sheet: Thanks for watching, the pressed paper button, the bell that rings; at the lower right 2008's seven red squares sinking under a chalk line.",
+ "size": [1600,900],
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "",
+   "about": "'' the paper desk; 'collage' the second take's torn paper, wood, kraft and newsprint"
+  }
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "line": {"kind":"progress","default":0,"about":"the chalk line, then the seven squares sink one after another"},
+  "fall": {"kind":"progress","default":0,"about":"−43% under the deepest"},
+  "thanks": {"kind":"progress","default":0,"about":"Thanks for watching!"},
+  "button": {"kind":"progress","default":0,"about":"the button comes in"},
+  "press": {"kind":"progress","default":0,"about":"it is pressed: Subscribed"},
+  "bell": {"kind":"progress","default":0,"about":"the bell curve, then the bell"},
+  "ring": {"kind":"progress","default":0,"about":"the bell rings"}
+ },
+ "code": {"file":"parts/signoff3/signoff3.js"},
+ "made": {"by":"hand","at":1796289500958}
+}

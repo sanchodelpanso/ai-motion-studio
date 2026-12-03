@@ -1,0 +1,53 @@
+{
+ "$name": "agree",
+ "about": "Correlation, in frame pixels: two coins and three news clippings that tip them the same way; then a hundred days in two rows (A over B) sorted into the days they agree and the days they disagree, the wooden rule from −1 to +1 with a rider at agree minus disagree, the live sum, and the mix's swing as a warm stone strip to scale (20% = the dashed outline).",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "coins": {"kind":"progress","default":0,"about":"the two coins A and B land"},
+  "news": {
+   "kind": "number",
+   "default": 0,
+   "about": "0…3: three news clippings between the coins, each with a thread to both"
+  },
+  "hop": {"kind":"number","default":0,"about":"0…3: both coins hop and turn over together, once for each clipping"},
+  "stage": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the coins and clippings leave to the left as the rows, the rule and the strip come from the right"
+  },
+  "rows": {"kind":"progress","default":1,"about":"the hundred days dealt into the two rows"},
+  "n": {
+   "kind": "number",
+   "default": 50,
+   "about": "how many of the hundred days the two agree (0…100); the rider stands at n/50 − 1"
+  },
+  "labels": {"kind":"progress","default":0,"about":"the divider, the two brackets and their names AGREE, DISAGREE"},
+  "rule": {"kind":"progress","default":0,"about":"the wooden rule from −1 to +1"},
+  "pointer": {"kind":"progress","default":0,"about":"the dark rider on the rule"},
+  "head": {"kind":"progress","default":0,"about":"the word Correlation"},
+  "sumk": {"kind":"number","default":0,"about":"0…5: the pieces of the live sum, agree% − disagree% = the number"},
+  "shuffle": {"kind":"progress","default":0,"about":"the days leave their sorted places for a random order"},
+  "bar": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the mix's swing as a warm stone strip in its dashed full-length outline, with its live figure"
+  },
+  "full": {"kind":"progress","default":0,"about":"20% at the outline's far end"},
+  "cut": {"kind":"progress","default":0,"about":"the missing length hatched, braced, and named as a percentage"},
+  "share": {"kind":"progress","default":0,"about":"the share kept, printed on the strip"},
+  "figLoop": {"kind":"progress","default":0,"about":"a loop round the strip's live figure"},
+  "strike": {"kind":"progress","default":0,"about":"a strike through −1 on the rule"},
+  "loop0": {"kind":"progress","default":0,"about":"a loop round 0 on the rule"},
+  "headS": {"kind":"progress","default":0,"about":"the word Correlation goes small, to the rule's left end"},
+  "pick": {
+   "kind": "number",
+   "default": 0,
+   "about": "0–1 a hop runs along the days that agree, 1–2 along the days that disagree"
+  },
+  "strike2": {"kind":"progress","default":0,"about":"a second red stroke across the first, on the rule's −1"}
+ },
+ "code": {"file":"parts/agree/agree.js"},
+ "made": {"by":"hand","at":1796292283733}
+}

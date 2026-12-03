@@ -1,0 +1,17 @@
+{
+ "$name": "title3",
+ "about": "The title over a printed grid, in frame pixels: How Two Risky Stocks Make a Safer One, STATISTICS FOR FINANCE, the ribbon, the sphere, a coin.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "ribbon": {"kind":"progress","default":0,"about":"the ribbon sweeps in"},
+  "title": {"kind":"progress","default":0,"about":"the line"},
+  "sub": {"kind":"progress","default":0,"about":"the series' name"},
+  "sphere": {"kind":"progress","default":0,"about":"the sphere rolls in"},
+  "coin": {"kind":"progress","default":0,"about":"the coin"},
+  "toss": {"kind":"progress","default":0,"about":"its toss"}
+ },
+ "code": {"file":"parts/title3/title3.js"},
+ "made": {"by":"hand","at":1796259232819}
+}

@@ -1,0 +1,27 @@
+{
+ "$name": "the-crash@collage",
+ "scene": "the-crash",
+ "length": 59.401,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[46,0,4,0,90,2138.5,24]},"id":"camera","type":"camera","about":"Close on the tag as it comes loose; then along the desk onto the black sheet: the seven, the small square, bonds.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"th","type":"thirty","about":"SC 06's strips; the tag CORRELATION 0.2 loses a pin and swings loose.","means":"0.2 is a habit of ordinary years, not a law","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"seven","type":"seven","about":"The black torn sheet: seven kinds of stocks on a chalk scale, 2000 (45 points apart) then 2008 (all down); the small square of the mix filling as its correlation goes to one; bonds above the line.","means":"in a crash everything falls together, so nothing cancels; only something that falls for another reason holds","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[2.302,10.988],"ids":["th"],"why":"the tag CORRELATION 0.2 loses a pin: a habit, not a law"},
+  {"at":[10.988,23.934],"ids":["seven"],"why":"2000: the best +23%, the worst −22%: 45 points apart"},
+  {"at":[23.934,38.284],"ids":["seven"],"why":"2008: −29% to −43%, not one up"},
+  {"at":[38.284,50.719],"ids":["seven"],"why":"in a panic everything falls together: the correlation goes to one and the square is whole again"},
+  {"at":[50.719,59.401],"ids":["seven"],"why":"bonds, +5%: the one thing that fell for another reason"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796292020556,
+  "notes": "Ep 3 SC 07 staged by hand (scripts/sff3d/ep3/takes/07-the-crash.mjs)."
+ },
+ "dim": "3d"
+}

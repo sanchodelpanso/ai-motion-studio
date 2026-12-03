@@ -1,0 +1,205 @@
+{
+ "about": "The design rules of Statistics for Finance, episode 2 (board sff-2-why-50-then-50-loses-money): episode 1's world as built (the 3D paper desk in window light, look paper-desk, the collage take the creator chose), from the creator's keyframe sheets of 2026-12-02 (docs/statistics-for-finance/ep2/refs). The look is code: the series' desk (scripts/sff3d/desk3d.js) plus the episode's own helpers and data in scripts/sff3d/ep2/look.tail.js (the E2 palette, e2… helpers); parts and takes in scripts/sff3d/ep2. A fix that needs a colour, a shape or a rule that is not here adds it here first.",
+ "colours": [
+  {
+   "role": "paper",
+   "palette": "deskPaper",
+   "means": "the desk's cream stock in the sun; every sheet, card and slip is the series' paper (KX.paper, E2.cream); a lined card for notes, newsprint for clippings",
+   "also": [
+    "deskSheet"
+   ]
+  },
+  {
+   "role": "ink",
+   "palette": "deskInk",
+   "means": "heavy ink (E2.ink): chart lines, axes, plain capitals, serif headings, the $100 line"
+  },
+  {
+   "role": "model",
+   "palette": "deskCobalt",
+   "means": "deep cobalt (E2.cobalt #2450A6) only for the average and the model: the average line and its ball, AVERAGE +5% A FLIP, the bell, the rule's AVERAGE, the gel at the average, notes in the hand about them. The cut-paper +50% block and arrows are E2.blue #1E4EA2 (the same family, construction paper)"
+  },
+  {
+   "role": "gain",
+   "palette": "deskCobalt",
+   "means": "every colour is one of episode 1's own (the creator, 2026-12-02: no new shades); the room's tiles are episode 1's tile colours #3A66C2 ahead / #B4394A behind. pale blue (E2.pale = DESK.cobaltPale #9DB3DA) for a gain wherever the average is in the same frame: the piece that grows back, heads on the drag chart's card (SC 05 and SC 07, the creator's review); the +50% blocks and HEADS cards elsewhere stay blue"
+  },
+  {
+   "role": "money",
+   "palette": "deskStone",
+   "means": "warm stone strips (episode 1's kraft strips, E2.stone, #B9A888 family): the money itself, the typical player, the real years, the piles; the typical path is a stone line"
+  },
+  {
+   "role": "loss",
+   "palette": "deskCrimson",
+   "means": "crimson (E2.crimson #B4233A; cut paper E2.red #AC243C): the loss, tails, players behind, the missing square, the drag; hatched where it is an area; on the black sheet it is lit"
+  },
+  {
+   "role": "night",
+   "palette": "deskNight",
+   "means": "only as a black torn sheet lying on the desk (the Nasdaq's five years, episode 3's card, the sign-off), reached by the camera along the desk; cream type and lines of light on it"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "sheet",
+   "helper": "sheet(c, x, y, w, h, {rot, col, lift}, draw)",
+   "radius": 3,
+   "means": "a sheet or slip of paper lying on the desk, turned a degree or two, with its soft shadow down-left; whatever is printed on it is drawn inside it"
+  },
+  {
+   "kind": "cut paper",
+   "helper": "e2Paper(c, x, y, w, h, {col, rot, lift, path}, draw)",
+   "means": "a piece of construction paper with fibres and worn edges, its shadow down-left; covers whatever was inked under it (kxCut)"
+  },
+  {
+   "kind": "slip",
+   "helper": "e2Slip(c, x, y, w, h, o, draw)",
+   "means": "a slip of cream paper carrying a sum or a line; a sum stays whole on its slip"
+  },
+  {
+   "kind": "stone strips",
+   "helper": "e2Strips(c, [{x, w, y0, y1, col, fade}], {thick})",
+   "means": "money as standing strips of warm stone card, a hair of shade at each seam; sinking into the paper picks others out"
+  },
+  {
+   "kind": "wooden rule",
+   "helper": "e2Rule(c, x, y, w, h, {key, paint})",
+   "means": "the series' wooden rule with any marks (dollars, years, multiples, the swing); one name per rule"
+  },
+  {
+   "kind": "tiles",
+   "helper": "e2Tiles(c, list, {top})",
+   "means": "flat tiles of card by the thousand (the room's 1,024 players, a hundred dollars, 16 × 16); they turn over, slide into piles, lift in a wave"
+  },
+  {
+   "kind": "ink line",
+   "helper": "inkLine(c, pts, {col, lw, k})",
+   "means": "a chart's line: heavy, round joins, 4.5–10 px at home scale; drawn on along its length"
+  },
+  {
+   "kind": "marker loop",
+   "helper": "markerLoop(c, x, y, rx, ry, k, {col, lw})",
+   "means": "a loop drawn round a figure with a marker, a little uneven, overshooting its start; cobalt for the model, crimson for the blind spot"
+  },
+  {
+   "kind": "note in the hand",
+   "helper": "hand(c, text, x, y, {size, col, k})",
+   "means": "a few words written on the page in the marker hand, written on from the left, with handArrow() to what it is about"
+  },
+  {
+   "kind": "hatch",
+   "helper": "hatch(c, path, col, {a, gap, lw, box, edge})",
+   "means": "ruled hatching inside a shape (no watercolour: comment 38); cobalt for the bell and sigma's squares, crimson for the tails, the excess and the storms"
+  },
+  {
+   "kind": "glass pane",
+   "helper": "c = pane(c, x, y, w, h, {milk}) then marker(c, pts, {col, lw})",
+   "means": "a sheet of glass laid over what is on the desk, and felt-marker drawing on it (the coin's histogram over the Dow's bars)"
+  },
+  {
+   "kind": "brace",
+   "helper": "brace(c, x0, x1, y, {col, down})",
+   "means": "a curly brace under or over a span with its label"
+  },
+  {
+   "kind": "dimension",
+   "helper": "e2Dim(c, x0, y0, x1, y1, label, {k, col})",
+   "means": "a dimension line with arrow ends and its figure: the sides of the squares (1, 1.5, 0.5, 1.05, 0.45)"
+  },
+  {
+   "kind": "paper arrow",
+   "helper": "e2PArrow(c, x0, y0, x1, y1, {col, hw})",
+   "means": "an arrow cut from paper: heads blue to the right, tails red to the left, a lift or a shrink"
+  },
+  {
+   "kind": "baked prop",
+   "helper": "coin3 / ball3 / kxPin / kxClip",
+   "means": "the nickel coin (thrown under gravity), matte balls, push pins, paper clips: real 3D things on the desk"
+  }
+ ],
+ "type": [
+  {
+   "role": "title",
+   "px": 114,
+   "min": 80,
+   "means": "the episode's question, heavy serif 700, warm near-black, three centred lines"
+  },
+  {
+   "role": "heading",
+   "px": 64,
+   "min": 54,
+   "means": "a scene's heading in serif capitals, tracked (20 FLIPS / DAY, INDEPENDENT PUSHES, 9 DROPS OF −7% OR MORE)"
+  },
+  {
+   "role": "slip heading",
+   "px": 66,
+   "min": 56,
+   "means": "the name on a slip in bold grotesque capitals (COIN FLIPS, REAL DOW)"
+  },
+  {
+   "role": "label",
+   "px": 40,
+   "min": 24,
+   "means": "plain grotesque capitals, little tracking: axis titles, tags, small notes (caps2())"
+  },
+  {
+   "role": "figure",
+   "px": 68,
+   "min": 29,
+   "means": "numbers: table rows bold 68, axis ticks 29–31, the crash figure 112 on obsidian"
+  },
+  {
+   "role": "hand",
+   "px": 84,
+   "min": 62,
+   "means": "the marker hand: μ, σ, ≈ 1.0% a day, (ASSUMES BELL), 3σ 4σ 5σ"
+  }
+ ],
+ "layout": {
+  "rules": [
+   "The subject of a beat is central and the largest thing in the frame, at the keyframe's scale; nothing cramped or cut at an edge, no empty third.",
+   "Each take opens on the previous take's end state and camera view; things leave by sliding off the desk or as the camera travels, never by a cut.",
+   "Lengths of money are to scale ($1 = 60 px on the room's strips): the camera travels up a long strip rather than the axis being bent."
+  ]
+ },
+ "rules": [
+  "Match the keyframes (docs/statistics-for-finance/ep2/refs) in composition and content; where a keyframe's number, line or label is wrong (routes, the Nasdaq's years, counts), the real one is drawn in its manner. The differences are listed in docs/statistics-for-finance/ep2/plan.md.",
+  "Straight overhead camera; a mild tilt only for the coin toss.",
+  "One window light, the same as episode 1's: a soft diagonal band from the upper right to the lower left, every shadow down-left; only its place and width change, never narrow.",
+  "Ups are blue, downs red; no green anywhere.",
+  "No on-screen words that repeat the narration at that moment; numbers with units, labels, names of things, dates and serif headings stay.",
+  "Sums on screen multiply out, and the decimals agree with the narration's (0.9137, −0.051, 1.2 points).",
+  "No Greek letters: swing, average, volatility.",
+  "Nothing is still for 3 s (aim for 2): something that shows the words being said arrives, moves, lifts or is counted.",
+  "The fact sheet is clean: the series' rows in their order, the unbranded GLOBAL EQUITY FUND.",
+  "Dark only as a black torn sheet on the desk; episode 3's card is cream on it.",
+  "The sign-off is episode 1's: Thanks for watching! in the hand, the button pressed on 'subscribe', the bell, the episode's own line (the Nasdaq's), 5 s of silence at the end."
+ ],
+ "symbols": [
+  {
+   "type": "blocks2",
+   "means": "the arithmetic of loss: +50% blue, −50% red, the hatched −25% under the line"
+  },
+  {
+   "type": "nasdaq",
+   "means": "the Nasdaq Composite's month-end closes 1998–2003 from $100: $186, $61, $91"
+  },
+  {
+   "type": "fund2",
+   "means": "the fund's fact sheet: volatility 15.8%, average return 9.4%, compound return 8.2%"
+  },
+  {
+   "type": "square",
+   "means": "a dollar as a square of paper, the missing square 0.5 × 0.5"
+  },
+  {
+   "type": "room",
+   "means": "1,024 players, one for every way ten flips can land"
+  },
+  {
+   "type": "drag",
+   "means": "the average pinned, the swing on its rider, the wedge between: volatility drag"
+  }
+ ]
+}

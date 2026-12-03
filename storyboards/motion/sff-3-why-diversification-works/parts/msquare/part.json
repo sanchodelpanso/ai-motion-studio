@@ -1,0 +1,70 @@
+{
+ "$name": "msquare",
+ "about": "Markowitz's square, in frame pixels: the 1952 paper's first page with a card for its author's age and one for the prize; then the black torn sheet with the two swings as chalk strips, halved and laid end to end, the square on that side split in four (own pieces solid, shared pieces filled as far as the correlation), everything that counts gathered into one square whose side is the mix's swing; then two squares for the tax on growth (half the square of the swing).",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "page": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the paper's first page: The Journal of Finance, March 1952, Portfolio Selection, Harry Markowitz"
+  },
+  "age": {"kind":"progress","default":0,"about":"a pinned card: AGE 24"},
+  "pages": {"kind":"progress","default":0,"about":"a slip on the page's corner: pp. 77–91"},
+  "nobel": {"kind":"progress","default":0,"about":"a card: 1990, Nobel Prize in Economics"},
+  "sheet": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the black torn sheet slides in from the right as the paper and cards leave to the left"
+  },
+  "bars": {"kind":"progress","default":0,"about":"the two swings as chalk strips, A then B, 20% each"},
+  "half": {"kind":"progress","default":0,"about":"each strip halved: 10%"},
+  "lay": {"kind":"progress","default":0,"about":"the two halves laid end to end along the foot"},
+  "sq": {"kind":"progress","default":0,"about":"the chalk square on that side"},
+  "cross": {"kind":"progress","default":0,"about":"the cross that splits it in four"},
+  "own": {"kind":"progress","default":0,"about":"the two own pieces, solid: A × A and B × B"},
+  "shared": {"kind":"progress","default":0,"about":"the two shared pieces, hatched: A × B"},
+  "rho": {
+   "kind": "number",
+   "default": 1,
+   "about": "the correlation, 0…1: how far the shared pieces are filled, and the size of the gathered square"
+  },
+  "rhoOn": {"kind":"progress","default":0,"about":"the readout CORRELATION and its value"},
+  "gather": {
+   "kind": "progress",
+   "default": 0,
+   "about": "what counts flies to the right and becomes one square in a dashed full-size outline"
+  },
+  "dimR": {"kind":"progress","default":0,"about":"the gathered square's side, measured: 20%, 14.1%, 15.5%"},
+  "tax": {"kind":"progress","default":0,"about":"the square and its pieces fade; the tax on growth takes the sheet"},
+  "zig": {"kind":"progress","default":0,"about":"a small chalk path: +20% then −20% ends 4% lower"},
+  "t1": {"kind":"progress","default":0,"about":"one stock: its 20% side (to .36), then the square on it"},
+  "t2": {"kind":"progress","default":0,"about":"the mix: its 15.5% side (to .36), then the square on it"},
+  "t1h": {"kind":"progress","default":0,"about":"half of one stock's square lit"},
+  "t2h": {"kind":"progress","default":0,"about":"half of the mix's square lit"},
+  "t1n": {"kind":"progress","default":0,"about":"−2.0 points a year"},
+  "t2n": {"kind":"progress","default":0,"about":"−1.2 points a year"},
+  "grow": {"kind":"number","default":0,"about":"0…2: 10% − 2.0 = 8.0% a year, then 10% − 1.2 = 8.8% a year"},
+  "under": {"kind":"progress","default":0,"about":"a chalk stroke under 8.8%"},
+  "ownOk": {"kind":"progress","default":0,"about":"a tick on each own piece, one after the other: it counts in full"},
+  "lost": {"kind":"progress","default":0,"about":"chalk hatching over the part of the dashed square that is gone"},
+  "sideT": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the gathered square's lower side traced in pale blue chalk: the mix's swing"
+  },
+  "ghost": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a dashed chalk outline where the square will be built, on 'one square'; it goes as the strips arrive"
+  },
+  "lead": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the correlation readout shows at least this figure, so the number is on the sheet when it is said, before the pieces move"
+  }
+ },
+ "code": {"file":"parts/msquare/msquare.js"},
+ "made": {"by":"hand","at":1796292284667}
+}

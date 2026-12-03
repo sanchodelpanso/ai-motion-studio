@@ -1,0 +1,27 @@
+{
+ "$name": "thirty-stocks@collage",
+ "scene": "thirty-stocks",
+ "length": 69.154,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,40,0,90,1951.2,24]},"id":"camera","type":"camera","about":"Straight down on the square while it is cut; low along the desk as the diagonal lifts; back over the clippings; then wide on the strips, the floor and the key.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"sq","type":"msquare","about":"SC 05's black sheet, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"th","type":"thirty","about":"The square cut into 900 paper pieces: 30 own, 870 shared; then the swing left for 1, 2, 30, 100, 1,000 stocks as strips that stop at a floor; the root key.","means":"more stocks wipe out the own pieces, never the shared ones: the swing stops at the root of the correlation","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[1.823,13.559],"ids":["th"],"why":"thirty stocks: 900 pieces, only 30 a stock with itself, 870 shared"},
+  {"at":[13.559,28.228],"ids":["th"],"why":"the own pieces are private luck, and thirty of 900 is next to nothing; the shared pieces stay"},
+  {"at":[28.228,43.949],"ids":["th"],"why":"at a correlation of 0.2: 100%, 77%, 48%, 46%, 45%: it falls fast and stops"},
+  {"at":[43.949,54.78],"ids":["th"],"why":"the floor is the square root of the correlation: √0.2 = 0.45"},
+  {"at":[54.78,69.154],"ids":["th"],"why":"correlation 0.25 leaves half, 0.5 leaves 71%; a 31st stock changes almost nothing"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796292020479,
+  "notes": "Ep 3 SC 06 staged by hand (scripts/sff3d/ep3/takes/06-thirty-stocks.mjs)."
+ },
+ "dim": "3d"
+}

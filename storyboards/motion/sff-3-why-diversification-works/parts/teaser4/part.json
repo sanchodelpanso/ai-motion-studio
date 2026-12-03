@@ -1,0 +1,20 @@
+{
+ "$name": "teaser4",
+ "about": "The bridge to episode 4 on the black torn sheet: a red sheet, a ruled cream card with a header strip; fifteen blue squares (1991–2005), one long red strip (−55%, 2008), the question Skill or luck?; out draws the card back to the upper right.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "base": {"kind":"progress","default":0,"about":"the black sheet, the red one and the card slide in"},
+  "ep": {"kind":"progress","default":0,"about":"the header strip: EPISODE 4"},
+  "years": {"kind":"number","default":0,"about":"blue squares, a year each (15)"},
+  "lab": {"kind":"progress","default":0,"about":"1991, 2005, the brace and 15 YEARS"},
+  "fall": {"kind":"progress","default":0,"about":"the red strip grows down"},
+  "fig": {"kind":"progress","default":0,"about":"−55%"},
+  "y08": {"kind":"progress","default":0,"about":"2008 under the strip"},
+  "ask": {"kind":"progress","default":0,"about":"Skill or luck?"},
+  "out": {"kind":"progress","default":0,"about":"the card draws back to the upper right"}
+ },
+ "code": {"file":"parts/teaser4/teaser4.js"},
+ "made": {"by":"hand","at":1796292020312}
+}

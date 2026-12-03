@@ -1,0 +1,23 @@
+{
+ "$name": "beta@collage",
+ "scene": "beta",
+ "length": 61.754,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[46,0,18,0,90,1978.6,24]},"id":"camera","type":"camera","about":"Straight down: along the two pieces, then the squared paper: close on the question, wide for the slat and the strips, close on the strips for the −10% day, and on the sum.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"seven","type":"seven","about":"SC 07's black sheet, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"bc","type":"betacloud","about":"A swing in two pieces, its own and the shared one; then every day as a paper square on squared paper, the wooden slat through the cloud, the market's strip and the fund's, and the sum 0.90 × 15.8 ÷ 15.5 = 0.92.","means":"beta: how far the fund moves when the market moves 1%: the slope of the line through the cloud","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[1.782,15.813],"ids":["bc"],"why":"a swing in two pieces: its own, which a mix cancels, and the one shared with the market, which stays: that one is measured, and named beta"},
+  {"at":[15.813,27.898],"ids":["bc"],"why":"the market moves 1%: how far does the fund? every day a square, the slat through the cloud: beta is how steep it lies"},
+  {"at":[27.898,37.377],"ids":["bc"],"why":"beta 1: as far as the market; 1.5: half as far again; 0.5: half as far"},
+  {"at":[37.377,53.52],"ids":["bc"],"why":"this fund: 0.92; the market −10%, the fund about −9.2%, its own part scattering around the slat"},
+  {"at":[53.52,61.754],"ids":["bc"],"why":"beta = the correlation, 0.90, times the fund's swing over the market's, 15.8 ÷ 15.5: 0.92"}
+ ],
+ "made": {"by":"hand","at":1796292020641,"notes":"Ep 3 SC 08 staged by hand (scripts/sff3d/ep3/takes/08-beta.mjs)."},
+ "dim": "3d"
+}

@@ -1,0 +1,15 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["desk","fund3","light","paths3","seven","title3","oneday","days100","agree","msquare","thirty","betacloud","check3","teaser4","signoff3"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["the-puzzle@collage","one-day@collage","a-hundred-days@collage","in-step@collage","the-square@collage","thirty-stocks@collage","the-crash@collage","beta@collage","fact-sheet-beta@collage"]
+ },
+ "look": {"library":"paper-desk","version":"v1","dim":"3d"},
+ "lookPatch": {"$file":"look/patch.json"},
+ "play": {"the-puzzle":"the-puzzle@collage","one-day":"one-day@collage","a-hundred-days":"a-hundred-days@collage"}
+}

@@ -1,0 +1,27 @@
+{
+ "$name": "the-square@collage",
+ "scene": "the-square",
+ "length": 74.555,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-14,0,-16,0,90,2006.7,24]},"id":"camera","type":"camera","about":"Straight down: on the paper and its two cards, then on the black sheet; close on the square while it is built, back for the gathered square, and on the two squares of the tax.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"agr","type":"agree","about":"SC 04's rule, rows and strip, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"sq","type":"msquare","about":"The 1952 paper; then the black sheet with the square of the mix: own pieces solid, shared pieces as far as the correlation, gathered into one square; then the tax on growth.","means":"the mix's swing is the side of what is left of the square, and a smaller swing also grows faster","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.3,11.358],"ids":["sq"],"why":"Portfolio Selection, 1952: its author 24, fifteen pages, a Nobel Prize in 1990"},
+  {"at":[11.358,28.873],"ids":["sq"],"why":"10 and 10 end to end; the square on that side splits into two own pieces and two shared ones"},
+  {"at":[28.873,39.459],"ids":["sq"],"why":"a shared piece counts only as far as the correlation; what counts makes one square, and its side is the mix's swing"},
+  {"at":[39.459,58.176],"ids":["sq"],"why":"correlation 1: the full 20%; 0: half the square, 14.1%; +0.2: 15.5%"},
+  {"at":[58.176,74.555],"ids":["sq"],"why":"half the square of the swing comes off growth: 2.0 points a year at 20%, 1.2 at 15.5%"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796291800607,
+  "notes": "Ep 3 SC 05 staged by hand (scripts/sff3d/ep3/takes/05-the-square.mjs)."
+ },
+ "dim": "3d"
+}

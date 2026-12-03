@@ -1,0 +1,20 @@
+{
+ "$name": "fund3",
+ "about": "The fund's fact sheet, clean, in frame pixels (rows from y 466, 79 apart, values to x 1178): a loop round the fourth row's 0.92, an arrow and a question mark; two strokes under the Sharpe ratio.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "dim": {"kind":"progress","default":0,"about":"the rows that are not read step back"},
+  "hl": {"kind":"progress","default":0,"about":"the beta row tinted"},
+  "loopB": {"kind":"progress","default":0,"about":"loop round 0.92"},
+  "arrow": {"kind":"progress","default":0,"about":"the arrow out of the row"},
+  "q": {"kind":"progress","default":0,"about":"the question mark"},
+  "hlS": {"kind":"progress","default":0,"about":"the Sharpe row tinted"},
+  "ulS": {"kind":"progress","default":0,"about":"0.54 underlined twice"},
+  "coin": {"kind":"progress","default":0,"about":"the pewter coin beside the Sharpe row"},
+  "toss": {"kind":"progress","default":0,"about":"it is tossed and lands"}
+ },
+ "code": {"file":"parts/fund3/fund3.js"},
+ "made": {"by":"hand","at":1796289627552}
+}

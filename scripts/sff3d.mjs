@@ -21,9 +21,11 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const API = process.env.API ?? 'http://127.0.0.1:5845', HERE = path.join(ROOT, 'scripts/sff3d'), DIR = path.join(ROOT, 'storyboards/motion');
 const LOOK = 'paper-desk';
 // a board's own data after the look (episode 1: the Dow's decade, the v4 histogram)
-const TAILS = { 'sff-1-is-the-stock-market-random-v4': ['scripts/sff1/dowdata.js', 'scripts/sff1/style.tail.js', 'scripts/sff3d/look.tail.js'], 'sff-2-why-50-then-50-loses-money': ['scripts/sff3d/ep2/look.tail.js'] };
+const TAILS = { 'sff-1-is-the-stock-market-random-v4': ['scripts/sff1/dowdata.js', 'scripts/sff1/style.tail.js', 'scripts/sff3d/look.tail.js'], 'sff-2-why-50-then-50-loses-money': ['scripts/sff3d/ep2/look.tail.js'],
+  // episode 3 draws with episode 2's helpers (the series' shared kit of cut paper, strips, the wooden rule, tiles) and adds its own
+  'sff-3-why-diversification-works': ['scripts/sff3d/ep2/look.tail.js', 'scripts/sff3d/ep3/look.tail.js'] };
 // a board with its own folder: its parts (and the shared ones it names) and its takes; the styles it has
-const OWN = { 'sff-2-why-50-then-50-loses-money': { dir: 'scripts/sff3d/ep2', shared: ['desk'], styles: ['collage'] } };
+const OWN = { 'sff-2-why-50-then-50-loses-money': { dir: 'scripts/sff3d/ep2', shared: ['desk'], styles: ['collage'] }, 'sff-3-why-diversification-works': { dir: 'scripts/sff3d/ep3', shared: ['desk'], styles: ['collage'] } };
 const partFile = (board, type, ext) => { const f = OWN[board] && path.join(ROOT, OWN[board].dir, 'parts', `${type}.${ext}`); return f && existsSync(f) ? f : path.join(HERE, 'parts', `${type}.${ext}`); };
 const takesDir = (board) => OWN[board] ? path.join(ROOT, OWN[board].dir, 'takes') : path.join(HERE, 'takes');
 // the 2D helpers the world takes over (each keeps its drawing as <name>2d, for a sheet's own print)

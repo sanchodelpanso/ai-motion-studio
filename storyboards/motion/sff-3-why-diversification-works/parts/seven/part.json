@@ -1,0 +1,37 @@
+{
+ "$name": "seven",
+ "about": "Seven kinds of stocks on the black torn sheet, in frame pixels: a paper square each on a chalk scale (zero at y 330, 7.2 px a point); 2000 spread over 45 points, 2008 all between −29% and −43%; the small chalk square of the mix, and bonds.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the series plays the collage"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"the whole part"},
+  "head": {"kind":"progress","default":1,"about":"the year and the line under it"},
+  "year": {"kind":"progress","default":0,"about":"0: 2000, 1: 2008"},
+  "tiles": {"kind":"number","default":0,"about":"how many squares sit on the line (7)"},
+  "names": {"kind":"progress","default":0,"about":"their names along the foot"},
+  "spread": {"kind":"progress","default":0,"about":"they go to where 2000 left them"},
+  "fall": {"kind":"progress","default":0,"about":"they go to where 2008 left them"},
+  "figs": {"kind":"progress","default":0,"about":"each one's figure"},
+  "pick": {"kind":"progress","default":0,"about":"the best and the worst picked out"},
+  "bracket": {"kind":"progress","default":0,"about":"how far apart, in points"},
+  "note": {"kind":"progress","default":0,"about":"0 UP · 7 DOWN"},
+  "sq": {"kind":"progress","default":0,"about":"the small square of the mix"},
+  "rho": {"kind":"number","default":0.2,"about":"its correlation"},
+  "bonds": {"kind":"progress","default":0,"about":"bonds: the eighth square, up 5%"},
+  "ok": {"kind":"progress","default":0,"about":"a chalk tick by the points: the mix worked"},
+  "panic": {"kind":"number","default":0,"about":"each whole step: all seven shudder as one (3 steps)"},
+  "loopB": {"kind":"progress","default":0,"about":"a chalk loop round bonds"},
+  "whole": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the small square made whole: its cross lines go, its four pieces become one fill, and a heavy outline is traced round it"
+  },
+  "tie": {
+   "kind": "progress",
+   "default": 0,
+   "about": "one chalk bracket under all seven names: they fell for the same reason"
+  }
+ },
+ "code": {"file":"parts/seven/seven.js"},
+ "made": {"by":"hand","at":1796292019165}
+}

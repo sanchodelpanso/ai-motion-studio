@@ -1,0 +1,23 @@
+{
+ "$name": "one-day@collage",
+ "scene": "one-day",
+ "length": 56.152,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2104.5,24]},"id":"camera","type":"camera","about":"Straight down; close on the card and its mix column, back for the slips; a mild tilt while the two coins are tossed; wide on the four day cards, then on the two that cancel.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"title","type":"title3","about":"SC 01's title page, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"day","type":"oneday","about":"One day on a ruled card (A +2%, B −1%, half of each: +½%), three slips of 10% a year, the two coins, the four day cards.","means":"returns average; on a day the two disagree the halves cancel","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[2.263,13.436],"ids":["day"],"why":"half of +2 and half of −1: the day is +½%"},
+  {"at":[13.436,21.892],"ids":["day"],"why":"returns average: 10% and 10% make 10%"},
+  {"at":[21.892,33.537],"ids":["day"],"why":"two coin stocks: heads up 1%, tails down 1%"},
+  {"at":[33.537,47.142],"ids":["day"],"why":"four kinds of day: the mix moves on two, and on two the halves cancel"},
+  {"at":[47.142,56.152],"ids":["day"],"why":"each stock still swung 1%; the mix did not: 2 days in 4"}
+ ],
+ "made": {"by":"hand","at":1796292284754,"notes":"Ep 3 SC 02 staged by hand (scripts/sff3d/ep3/takes/02-one-day.mjs)."},
+ "dim": "3d"
+}

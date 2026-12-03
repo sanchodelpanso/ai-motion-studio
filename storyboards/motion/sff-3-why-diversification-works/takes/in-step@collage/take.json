@@ -1,0 +1,25 @@
+{
+ "$name": "in-step@collage",
+ "scene": "in-step",
+ "length": 65.777,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[8,0,24,0,90,2085.8,24]},"id":"camera","type":"camera","about":"Straight down: on the coins and their clippings, then on the rule and the two rows, back for the strip under them.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"days","type":"days100","about":"SC 03's mat and sum, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"paths","type":"paths3","about":"SC 03's small card, leaving.","at":{"x":396,"y":0,"z":170,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"agr","type":"agree","about":"Two coins tipped the same way by three clippings; a hundred days in two rows sorted into agree | disagree; the rule −1…+1 with its rider; the live sum; the mix's swing as a strip to scale.","means":"correlation is how much more often they agree than disagree, and it sets how much of the swing is left","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[3.045,6.931],"ids":["agr"],"why":"the same news tips both coins the same way"},
+  {"at":[6.931,14.622],"ids":["agr"],"why":"a hundred days in two rows: more of them agree than disagree, and a rule says how many more"},
+  {"at":[14.622,27.539],"ids":["agr"],"why":"50 against 50 is zero, 60 against 40 is +0.2, every day +1, never −1"},
+  {"at":[27.539,39.561],"ids":["agr"],"why":"always agreeing: the full 20%; never agreeing: nothing; real stocks in between"},
+  {"at":[39.561,53.008],"ids":["agr"],"why":"at zero the two only ignore each other, and 29% of the swing is gone"},
+  {"at":[53.008,65.777],"ids":["agr"],"why":"at +0.2, sixty days against forty, the mix keeps 77% of the swing: 15.5% instead of 20%"}
+ ],
+ "made": {"by":"hand","at":1796292284846,"notes":"Ep 3 SC 04 staged by hand (scripts/sff3d/ep3/takes/04-in-step.mjs)."},
+ "dim": "3d"
+}

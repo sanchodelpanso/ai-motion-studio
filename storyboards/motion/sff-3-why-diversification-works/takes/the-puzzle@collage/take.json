@@ -1,0 +1,28 @@
+{
+ "$name": "the-puzzle@collage",
+ "scene": "the-puzzle",
+ "length": 29.802,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,8,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk; a slow push on each thing, close on the fact sheet's fourth row.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"title","type":"title3","about":"The title: How Two Risky Stocks Make a Safer One over a printed grid, the ribbon, the sphere, a coin.","means":"the episode's question","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"fund","type":"fund3","about":"The fund's fact sheet, clean: a loop round the fourth row's 0.92, an arrow and a question mark.","means":"one row measures the risk no mix removes","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"seven","type":"seven","about":"2008 on a black torn sheet: seven kinds of stocks, all down, −29% to −43%.","means":"the year nothing cancelled","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"paths","type":"paths3","about":"Two ink paths that each swing 20%, and their mix, 14%, on the same dashed average.","means":"the title's puzzle","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"The one sun band; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,14.218],"ids":["paths"],"why":"two stocks that each swing 20%; half of each swings 14"},
+  {"at":[14.218,22.632],"ids":["seven"],"why":"2008: seven kinds of stocks fell together, 29 to 43%"},
+  {"at":[22.632,28.182],"ids":["fund"],"why":"the fourth row of the fact sheet: beta to the market, 0.92"},
+  {"at":[28.182,29.802],"ids":["title"],"why":"the title"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796291590701,
+  "notes": "Ep 3 SC 01 staged by hand (scripts/sff3d/ep3/takes/01-the-puzzle.mjs)."
+ },
+ "dim": "3d"
+}
