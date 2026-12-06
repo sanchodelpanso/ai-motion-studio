@@ -1,0 +1,23 @@
+{
+ "$name": "the-day-after@collage",
+ "scene": "the-day-after",
+ "length": 23.334,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Still on the footage; along the price card and its line; a dive into the tank.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s1","type":"s1","about":"The day he died and the day after (scripts/buffett2/parts/s1.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"v2","type":"v2","about":"The float tank: the money printer.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.1,5.06],"ids":["s1"],"why":"1 December 2026: he died, at 96"},
+  {"at":[5.06,9.648],"ids":["s1"],"why":"2 December: the price against the day before; $1.2 trillion"},
+  {"at":[9.648,13.695],"ids":["s1"],"why":"dipped at the open, closed up +0.39%: as he said"},
+  {"at":[13.695,16.389],"ids":["s1"],"why":"an ordinary day: the same volume as the ten before"},
+  {"at":[16.389,20.202],"ids":["s1"],"why":"one man, and a company that did not flinch"},
+  {"at":[20.202,23.334],"ids":["v2"],"why":"the money printer: the float tank, filling"}
+ ],
+ "made": {"by":"hand","at":1796511615064,"notes":"Buffett recut SC 03 (scripts/buffett2/takes/03-the-day-after.mjs)."},
+ "dim": "3d"
+}

@@ -1,0 +1,19 @@
+{
+ "$name": "reel",
+ "about": "The recut's B-roll reel: real footage full screen, cut on the beat; the storm grade, flashes, black, the ticker wall (scripts/buffett2/parts/reel.js).",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the paper world's collage style"}},
+ "channels": {
+  "k": {"kind":"progress","default":0,"about":"a shot is on screen (1), full screen"},
+  "shot": {"kind":"number","default":0,"about":"which shot (REEL index), stepped: a cut"},
+  "st": {"kind":"number","default":0,"about":"seconds into the shot (backwards runs it in reverse)"},
+  "z": {"kind":"progress","default":0,"about":"a push into the picture (to 1.15)"},
+  "grade": {"kind":"progress","default":0,"about":"the storm grade: colour drained, darker"},
+  "flash": {"kind":"progress","default":0,"about":"a white flash over the frame"},
+  "black": {"kind":"progress","default":0,"about":"the frame goes black"},
+  "tag": {"kind":"progress","default":0,"about":"the shot's date or place tag lands"},
+  "tick": {"kind":"progress","default":0,"about":"a wall of stock tickers rushing at the camera"}
+ },
+ "code": {"file":"parts/reel/reel.js"},
+ "made": {"by":"hand","at":1796384797936}
+}

@@ -1,0 +1,1860 @@
+{
+  "board": "buffett-legal-loophole",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1796575549570,
+      "author": "import",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "myth",
+          "title": "The folksy grandpa story",
+          "short": "The folksy grandpa story",
+          "start": 0,
+          "end": 13.501,
+          "category": "open",
+          "chapter": "open",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p0101",
+              "say": "Forget the folksy grandpa story. Everyone thinks Warren Buffett became one of the richest men on Earth just by picking good stocks."
+            },
+            {
+              "id": "p0102",
+              "say": "He didn't. Even if he'd picked the exact same stocks using his own money, he would've never come close."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Forget\": One-second flashes of the real man, full screen: walking an Omaha street (PBS 1985), at the 2017 meeting, on CNBC in 2010, at the 2000 meeting, his 2015 portrait.",
+            "3.6s On \"picking\": A wall of green stock tickers rushes at the camera.",
+            "7.3s On \"didn't\": The music cuts dead. Black.",
+            "10.2s On \"exact\": Two price lines from one start: SAME STOCKS, HIS OWN MONEY stays low; BERKSHIRE climbs off the top."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Forget\": One-second flashes of the real man, full screen: walking an Omaha street (PBS 1985), at the 2017 meeting, on CNBC in 2010, at the 2000 meeting, his 2015 portrait.",
+              {
+                "part": "p0101"
+              }
+            ],
+            [
+              3.57,
+              "On \"picking\": A wall of green stock tickers rushes at the camera.",
+              {
+                "part": "p0101"
+              }
+            ],
+            [
+              7.319,
+              "On \"didn't\": The music cuts dead. Black.",
+              {
+                "part": "p0102"
+              }
+            ],
+            [
+              10.235,
+              "On \"exact\": Two price lines from one start: SAME STOCKS, HIS OWN MONEY stays low; BERKSHIRE climbs off the top.",
+              {
+                "part": "p0102"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Break the myth in the first ten seconds: stock picking alone does not explain the fortune.",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0101\",\"say\":\"Forget the folksy grandpa story. Everyone thinks Warren Buffett became one of the richest men on Earth just by picking good stocks.\"},{\"id\":\"p0102\",\"say\":\"He didn't. Even if he'd picked the exact same stocks using his own money, he would've never come close.\"}]",
+            "duration": 13.501,
+            "parts": [
+              {
+                "id": "p0101",
+                "start": 0,
+                "end": 7.139
+              },
+              {
+                "id": "p0102",
+                "start": 7.319,
+                "end": 13.151
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              4.352,
+              "SFX: the trading floor"
+            ],
+            [
+              5.695,
+              "SFX: tickers rushing in"
+            ],
+            [
+              9.309,
+              "SFX: riser into \"never\""
+            ]
+          ]
+        },
+        {
+          "id": "prediction",
+          "title": "If I died tonight",
+          "short": "If I died tonight",
+          "start": 13.501,
+          "end": 30.437,
+          "category": "open",
+          "chapter": "open",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p0201",
+              "say": "Instead, he exploited a completely legal loophole that handed him a hundred and seventy-eight billion dollars of other people's money."
+            },
+            {
+              "id": "p0202",
+              "say": "And he built a machine so automatic that back in twenty seventeen, he made an insane prediction about his own death."
+            },
+            {
+              "id": "p0203",
+              "pause": "CLIP, his voice (asset clip-if-i-died-tonight-2017): \"If I died tonight, I think the stock would go up tomorrow.\"",
+              "seconds": 2.7
+            }
+          ],
+          "visuals": [
+            "0.0s On \"loophole\": A green $178B tank flashes up, full of bills, OTHER PEOPLE'S MONEY on its side.",
+            "7.2s On \"prediction\": The 2017 meeting, full screen: 6 MAY 2017. A question mark over a BRK.B line.",
+            "13.3s His words on the slip as he says them, amber under \"go up tomorrow\". Silence before it; a bass thump after."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"loophole\": A green $178B tank flashes up, full of bills, OTHER PEOPLE'S MONEY on its side.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              7.152,
+              "On \"prediction\": The 2017 meeting, full screen: 6 MAY 2017. A question mark over a BRK.B line.",
+              {
+                "part": "p0202"
+              }
+            ],
+            [
+              13.306,
+              "His words on the slip as he says them, amber under \"go up tomorrow\". Silence before it; a bass thump after.",
+              {
+                "part": "p0203"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "The promise: a loophole, $178 billion of other people's money, and a machine that did not need him.",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0201\",\"say\":\"Instead, he exploited a completely legal loophole that handed him a hundred and seventy-eight billion dollars of other people's money.\"},{\"id\":\"p0202\",\"say\":\"And he built a machine so automatic that back in twenty seventeen, he made an insane prediction about his own death.\"},{\"id\":\"p0203\",\"pause\":\"CLIP, his voice (asset clip-if-i-died-tonight-2017): \\\"If I died tonight, I think the stock would go up tomorrow.\\\"\",\"seconds\":2.7}]",
+            "duration": 16.936,
+            "parts": [
+              {
+                "id": "p0201",
+                "start": 0,
+                "end": 6.972
+              },
+              {
+                "id": "p0202",
+                "start": 7.152,
+                "end": 13.306
+              },
+              {
+                "id": "p0203",
+                "start": 13.306,
+                "end": 16.936
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              13.306,
+              "His voice: clip-if-i-died-tonight-2017",
+              {
+                "part": "p0203",
+                "at": "start"
+              }
+            ],
+            [
+              2.144,
+              "SFX: sub drop: the $178B tank"
+            ]
+          ]
+        },
+        {
+          "id": "the-day-after",
+          "title": "An ordinary Wednesday",
+          "short": "An ordinary Wednesday",
+          "start": 30.437,
+          "end": 53.771,
+          "category": "open",
+          "chapter": "open",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p0301",
+              "say": "On December first, twenty twenty-six, Warren Buffett died at ninety-six."
+            },
+            {
+              "id": "p0302",
+              "say": "The next morning, his one point two trillion dollar company didn't crash. It dipped at the open, then closed up zero point three nine percent, on a completely ordinary Wednesday."
+            },
+            {
+              "id": "p0303",
+              "say": "To understand how a single guy built an unkillable empire, you have to see the money printer he found in nineteen sixty-seven."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"On\": A paper tear: 1 DECEMBER 2026. His photo greys to halftone.",
+            "5.1s On \"dipped\": BRK.B, 2 December: the line dips below yesterday's close at the open, climbs through it and stops at +0.39%; the volume bar is ordinary, 4.79M.",
+            "15.7s On \"printer\": A 1.5 s flash of the float bars climbing to $178B; then the camera dives into the tank."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"On\": A paper tear: 1 DECEMBER 2026. His photo greys to halftone.",
+              {
+                "part": "p0301"
+              }
+            ],
+            [
+              5.06,
+              "On \"dipped\": BRK.B, 2 December: the line dips below yesterday's close at the open, climbs through it and stops at +0.39%; the volume bar is ordinary, 4.79M.",
+              {
+                "part": "p0302"
+              }
+            ],
+            [
+              15.718,
+              "On \"printer\": A 1.5 s flash of the float bars climbing to $178B; then the camera dives into the tank.",
+              {
+                "part": "p0303"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "The payoff, told first: he died and the stock rose. The question: how?",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0301\",\"say\":\"On December first, twenty twenty-six, Warren Buffett died at ninety-six.\"},{\"id\":\"p0302\",\"say\":\"The next morning, his one point two trillion dollar company didn't crash. It dipped at the open, then closed up zero point three nine percent, on a completely ordinary Wednesday.\"},{\"id\":\"p0303\",\"say\":\"To understand how a single guy built an unkillable empire, you have to see the money printer he found in nineteen sixty-seven.\"}]",
+            "duration": 23.334,
+            "parts": [
+              {
+                "id": "p0301",
+                "start": 0,
+                "end": 4.88
+              },
+              {
+                "id": "p0302",
+                "start": 5.06,
+                "end": 15.538
+              },
+              {
+                "id": "p0303",
+                "start": 15.718,
+                "end": 22.984
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              0,
+              "SFX: bass thump"
+            ],
+            [
+              0,
+              "SFX: paper tear"
+            ]
+          ]
+        },
+        {
+          "id": "time-backwards",
+          "title": "Insurance flips time",
+          "short": "Insurance flips time",
+          "start": 53.771,
+          "end": 61.01,
+          "category": "loophole",
+          "chapter": "loophole",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p0401",
+              "say": "Most businesses have to spend money first and hope customers pay them later. Insurance flips time backwards."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Most\": Rush-hour traffic, full screen, time-lapse.",
+            "3.4s On \"flips\": A crash test: two cars collide. The footage runs backwards for a beat."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Most\": Rush-hour traffic, full screen, time-lapse.",
+              {
+                "part": "p0401"
+              }
+            ],
+            [
+              3.444,
+              "On \"flips\": A crash test: two cars collide. The footage runs backwards for a beat.",
+              {
+                "part": "p0401"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Insurance flips time",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0401\",\"say\":\"Most businesses have to spend money first and hope customers pay them later. Insurance flips time backwards.\"}]",
+            "duration": 7.239,
+            "parts": [
+              {
+                "id": "p0401",
+                "start": 0,
+                "end": 6.889
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              0,
+              "SFX: traffic"
+            ],
+            [
+              4.707,
+              "SFX: the crash"
+            ]
+          ]
+        },
+        {
+          "id": "national-indemnity",
+          "title": "Cash today, crash later",
+          "short": "Cash today, crash later",
+          "start": 61.01,
+          "end": 75.619,
+          "category": "loophole",
+          "chapter": "loophole",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p0501",
+              "say": "In nineteen sixty-seven, Buffett bought a tiny Omaha insurer for eight point six million dollars, and fell in love with one quirk of the business."
+            },
+            {
+              "id": "p0502",
+              "say": "Thousands of drivers hand you cash today. The car crash? That might not happen for years."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"In\": National Indemnity's building, 1967, $8.6M on a tag.",
+            "8.3s On \"Thousands\": Paper cars stream bills into a PREMIUMS vault; a timeline: $1,000 in JAN, the crash years later."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"In\": National Indemnity's building, 1967, $8.6M on a tag.",
+              {
+                "part": "p0501"
+              }
+            ],
+            [
+              8.342,
+              "On \"Thousands\": Paper cars stream bills into a PREMIUMS vault; a timeline: $1,000 in JAN, the crash years later.",
+              {
+                "part": "p0502"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Cash today, crash later",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0501\",\"say\":\"In nineteen sixty-seven, Buffett bought a tiny Omaha insurer for eight point six million dollars, and fell in love with one quirk of the business.\"},{\"id\":\"p0502\",\"say\":\"Thousands of drivers hand you cash today. The car crash? That might not happen for years.\"}]",
+            "duration": 14.609,
+            "parts": [
+              {
+                "id": "p0501",
+                "start": 0,
+                "end": 8.162
+              },
+              {
+                "id": "p0502",
+                "start": 8.342,
+                "end": 14.259
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              9.665,
+              "SFX: paper snap"
+            ],
+            [
+              10.265,
+              "SFX: paper snap"
+            ],
+            [
+              10.865,
+              "SFX: paper snap"
+            ]
+          ]
+        },
+        {
+          "id": "float",
+          "title": "Float",
+          "short": "Float",
+          "start": 75.619,
+          "end": 101.83,
+          "category": "loophole",
+          "chapter": "loophole",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p0601",
+              "say": "In the meantime, all that cash just sits in your vault. Technically, it belongs to your customers. Legally, you get to invest it."
+            },
+            {
+              "id": "p0602",
+              "say": "Insurers call it float. And as long as new drivers keep paying premiums as fast as old crashes get paid out, the tank never empties."
+            },
+            {
+              "id": "p0603",
+              "pause": "CLIP, his voice (asset clip-the-float-2000): \"The float in no way is limited to fixed-income securities. The float is really available for anything that we feel is the most intelligent at any given time.\"",
+              "seconds": 10
+            }
+          ],
+          "visuals": [
+            "0.0s On \"In\": The vault's bills pour into a glass tank.",
+            "7.3s On \"float\": FLOAT on the tank. A tap of premiums in, a drain of claims out: IN = OUT, the level holds. A paper snap on each bill.",
+            "15.3s The 2000 meeting, full screen; his words on the slip, amber on \"available for anything\"."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"In\": The vault's bills pour into a glass tank.",
+              {
+                "part": "p0601"
+              }
+            ],
+            [
+              7.252,
+              "On \"float\": FLOAT on the tank. A tap of premiums in, a drain of claims out: IN = OUT, the level holds. A paper snap on each bill.",
+              {
+                "part": "p0602"
+              }
+            ],
+            [
+              15.331,
+              "The 2000 meeting, full screen; his words on the slip, amber on \"available for anything\".",
+              {
+                "part": "p0603"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Float",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0601\",\"say\":\"In the meantime, all that cash just sits in your vault. Technically, it belongs to your customers. Legally, you get to invest it.\"},{\"id\":\"p0602\",\"say\":\"Insurers call it float. And as long as new drivers keep paying premiums as fast as old crashes get paid out, the tank never empties.\"},{\"id\":\"p0603\",\"pause\":\"CLIP, his voice (asset clip-the-float-2000): \\\"The float in no way is limited to fixed-income securities. The float is really available for anything that we feel is the most intelligent at any given time.\\\"\",\"seconds\":10}]",
+            "duration": 26.211,
+            "parts": [
+              {
+                "id": "p0601",
+                "start": 0,
+                "end": 7.072
+              },
+              {
+                "id": "p0602",
+                "start": 7.252,
+                "end": 15.331
+              },
+              {
+                "id": "p0603",
+                "start": 15.331,
+                "end": 26.211
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              15.331,
+              "His voice: clip-the-float-2000",
+              {
+                "part": "p0603",
+                "at": "start"
+              }
+            ],
+            [
+              8.204,
+              "SFX: paper snap"
+            ],
+            [
+              10.69,
+              "SFX: paper snap"
+            ]
+          ]
+        },
+        {
+          "id": "paid-to-hold",
+          "title": "Paid to hold it",
+          "short": "Paid to hold it",
+          "start": 101.83,
+          "end": 117.899,
+          "category": "loophole",
+          "chapter": "loophole",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p0701",
+              "say": "Now think about how crazy this is. If a bank wants to hold your money, it has to pay you interest."
+            },
+            {
+              "id": "p0702",
+              "say": "Because Berkshire's insurers usually collect more in premiums than they pay out in claims, Buffett wasn't just borrowing billions for free. He was getting paid to hold it."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Now\": A BANK card: it pays you 4%.",
+            "5.5s On \"paid\": Beside it, BERKSHIRE: $100 IN, $90 OUT, +$10 to keep. A stamp: PAID TO HOLD IT."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Now\": A BANK card: it pays you 4%.",
+              {
+                "part": "p0701"
+              }
+            ],
+            [
+              5.511,
+              "On \"paid\": Beside it, BERKSHIRE: $100 IN, $90 OUT, +$10 to keep. A stamp: PAID TO HOLD IT.",
+              {
+                "part": "p0702"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Paid to hold it",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0701\",\"say\":\"Now think about how crazy this is. If a bank wants to hold your money, it has to pay you interest.\"},{\"id\":\"p0702\",\"say\":\"Because Berkshire's insurers usually collect more in premiums than they pay out in claims, Buffett wasn't just borrowing billions for free. He was getting paid to hold it.\"}]",
+            "duration": 16.069,
+            "parts": [
+              {
+                "id": "p0701",
+                "start": 0,
+                "end": 5.331
+              },
+              {
+                "id": "p0702",
+                "start": 5.511,
+                "end": 15.719
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              7.443,
+              "SFX: paper snap"
+            ],
+            [
+              11.846,
+              "SFX: paper snap"
+            ]
+          ]
+        },
+        {
+          "id": "loaded-gun",
+          "title": "A loaded gun",
+          "short": "A loaded gun",
+          "start": 117.899,
+          "end": 138.454,
+          "category": "catch",
+          "chapter": "catch",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p0801",
+              "say": "Wait. If insurance float is basically a legal money printer, why doesn't every billionaire on Wall Street do this?"
+            },
+            {
+              "id": "p0802",
+              "say": "Because insurance is a loaded gun. If you price policies too cheap just to grab cash, one bad hurricane, one catastrophic year, blows the bottom right out of the tank. Suddenly you owe billions you don't have."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Wait\": The beat cuts out. A hurricane from orbit (NOAA), then a flooded street, desaturated; wind under the voice.",
+            "6.9s On \"bottom\": The float tank again: its drain blows wide open in red, the bills pour out, a red −$$$ stamp."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Wait\": The beat cuts out. A hurricane from orbit (NOAA), then a flooded street, desaturated; wind under the voice.",
+              {
+                "part": "p0801"
+              }
+            ],
+            [
+              6.853,
+              "On \"bottom\": The float tank again: its drain blows wide open in red, the bills pour out, a red −$$$ stamp.",
+              {
+                "part": "p0802"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Real danger: the trick kills most who try it.",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0801\",\"say\":\"Wait. If insurance float is basically a legal money printer, why doesn't every billionaire on Wall Street do this?\"},{\"id\":\"p0802\",\"say\":\"Because insurance is a loaded gun. If you price policies too cheap just to grab cash, one bad hurricane, one catastrophic year, blows the bottom right out of the tank. Suddenly you owe billions you don't have.\"}]",
+            "duration": 20.555,
+            "parts": [
+              {
+                "id": "p0801",
+                "start": 0,
+                "end": 6.673
+              },
+              {
+                "id": "p0802",
+                "start": 6.853,
+                "end": 20.205
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              3.546,
+              "SFX: the trading floor"
+            ],
+            [
+              6.596,
+              "SFX: storm wind"
+            ],
+            [
+              12.618,
+              "SFX: the rescue boat (its own sound)"
+            ],
+            [
+              15.821,
+              "SFX: the bottom bursts"
+            ]
+          ]
+        },
+        {
+          "id": "most-lose",
+          "title": "Most of them lose",
+          "short": "Most of them lose",
+          "start": 138.454,
+          "end": 145.06,
+          "category": "catch",
+          "chapter": "catch",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p0901",
+              "say": "Most insurance companies actually lose money on their policies. Their float isn't free. They're paying for it."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Most\": Storm wreckage, archival, full screen; then a row of insurers' tanks, most leaking red."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Most\": Storm wreckage, archival, full screen; then a row of insurers' tanks, most leaking red.",
+              {
+                "part": "p0901"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Most of them lose",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0901\",\"say\":\"Most insurance companies actually lose money on their policies. Their float isn't free. They're paying for it.\"}]",
+            "duration": 6.606,
+            "parts": [
+              {
+                "id": "p0901",
+                "start": 0,
+                "end": 6.256
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              0,
+              "SFX: the newsreel storm"
+            ]
+          ]
+        },
+        {
+          "id": "tank-after-tank",
+          "title": "Tank after tank",
+          "short": "Tank after tank",
+          "start": 145.06,
+          "end": 161.722,
+          "category": "catch",
+          "chapter": "catch",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p1001",
+              "say": "Buffett was ruthless. If the odds weren't in his favor, he walked away, even if it meant losing customers."
+            },
+            {
+              "id": "p1002",
+              "say": "Over sixty years, he stacked tank after tank, GEICO, General Re, scaling that pool of free money from nineteen million dollars to a hundred and seventy-eight billion."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Buffett\": A policy stamped DECLINED.",
+            "6.6s On \"tank\": Tanks multiply: National Indemnity, GEICO, General Re; the bars climb from $19M to $178B. The beat slams back in."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Buffett\": A policy stamped DECLINED.",
+              {
+                "part": "p1001"
+              }
+            ],
+            [
+              6.641,
+              "On \"tank\": Tanks multiply: National Indemnity, GEICO, General Re; the bars climb from $19M to $178B. The beat slams back in.",
+              {
+                "part": "p1002"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Tank after tank",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1001\",\"say\":\"Buffett was ruthless. If the odds weren't in his favor, he walked away, even if it meant losing customers.\"},{\"id\":\"p1002\",\"say\":\"Over sixty years, he stacked tank after tank, GEICO, General Re, scaling that pool of free money from nineteen million dollars to a hundred and seventy-eight billion.\"}]",
+            "duration": 16.662,
+            "parts": [
+              {
+                "id": "p1001",
+                "start": 0,
+                "end": 6.461
+              },
+              {
+                "id": "p1002",
+                "start": 6.641,
+                "end": 16.312
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              3.792,
+              "SFX: stamp: DECLINED"
+            ],
+            [
+              4.243,
+              "SFX: stamp: DECLINED"
+            ],
+            [
+              5.458,
+              "SFX: stamp: DECLINED"
+            ],
+            [
+              14.84,
+              "SFX: sub drop: $178 billion"
+            ]
+          ]
+        },
+        {
+          "id": "half-the-trick",
+          "title": "Where to aim it",
+          "short": "Where to aim it",
+          "start": 161.722,
+          "end": 171.465,
+          "category": "aim",
+          "chapter": "aim",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p1101",
+              "say": "Having a hundred and seventy-eight billion dollars is only half the trick. You still have to know where to aim it. And Buffett learned that lesson the hardest way possible."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Having\": The tank's pipe swings like a cannon looking for a target.",
+            "4.7s On \"hardest\": Clacking looms, full screen, 1960s."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Having\": The tank's pipe swings like a cannon looking for a target.",
+              {
+                "part": "p1101"
+              }
+            ],
+            [
+              4.696,
+              "On \"hardest\": Clacking looms, full screen, 1960s.",
+              {
+                "part": "p1101"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Where to aim it",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1101\",\"say\":\"Having a hundred and seventy-eight billion dollars is only half the trick. You still have to know where to aim it. And Buffett learned that lesson the hardest way possible.\"}]",
+            "duration": 9.743,
+            "parts": [
+              {
+                "id": "p1101",
+                "start": 0,
+                "end": 9.393
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              6.729,
+              "SFX: the looms (their own sound)"
+            ]
+          ]
+        },
+        {
+          "id": "spite",
+          "title": "Out of pure spite",
+          "short": "Out of pure spite",
+          "start": 171.465,
+          "end": 195.036,
+          "category": "aim",
+          "chapter": "aim",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p1201",
+              "say": "Back in nineteen sixty-four, he owned shares in a dying New England textile mill called Berkshire Hathaway."
+            },
+            {
+              "id": "p1202",
+              "say": "The boss promised to buy him out at eleven fifty, then lowballed him in the mail by twelve and a half cents."
+            },
+            {
+              "id": "p1203",
+              "say": "Out of pure spite, Buffett bought the whole company, just to fire him."
+            },
+            {
+              "id": "p1204",
+              "pause": "CLIP, his voice (asset clip-the-dumbest-stock-2010): \"The dumbest stock I ever bought was, drum roll here, Berkshire Hathaway.\"",
+              "seconds": 6.3
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Back\": The mill cut-out on navy; Seabury Stanton's print.",
+            "6.6s On \"lowballed\": The letter: $11.50 promised, $11 3/8 typed; −12.5¢ ringed in amber.",
+            "12.5s On \"spite\": Share certificates stack up to CONTROL; Stanton's print is stamped FIRED.",
+            "16.4s Music drops out. CNBC 2010, full screen, his words on the slip."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Back\": The mill cut-out on navy; Seabury Stanton's print.",
+              {
+                "part": "p1201"
+              }
+            ],
+            [
+              6.612,
+              "On \"lowballed\": The letter: $11.50 promised, $11 3/8 typed; −12.5¢ ringed in amber.",
+              {
+                "part": "p1202"
+              }
+            ],
+            [
+              12.453,
+              "On \"spite\": Share certificates stack up to CONTROL; Stanton's print is stamped FIRED.",
+              {
+                "part": "p1203"
+              }
+            ],
+            [
+              16.361,
+              "Music drops out. CNBC 2010, full screen, his words on the slip.",
+              {
+                "part": "p1204"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Out of pure spite",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1201\",\"say\":\"Back in nineteen sixty-four, he owned shares in a dying New England textile mill called Berkshire Hathaway.\"},{\"id\":\"p1202\",\"say\":\"The boss promised to buy him out at eleven fifty, then lowballed him in the mail by twelve and a half cents.\"},{\"id\":\"p1203\",\"say\":\"Out of pure spite, Buffett bought the whole company, just to fire him.\"},{\"id\":\"p1204\",\"pause\":\"CLIP, his voice (asset clip-the-dumbest-stock-2010): \\\"The dumbest stock I ever bought was, drum roll here, Berkshire Hathaway.\\\"\",\"seconds\":6.3}]",
+            "duration": 23.571,
+            "parts": [
+              {
+                "id": "p1201",
+                "start": 0,
+                "end": 6.432
+              },
+              {
+                "id": "p1202",
+                "start": 6.612,
+                "end": 12.273
+              },
+              {
+                "id": "p1203",
+                "start": 12.453,
+                "end": 16.361
+              },
+              {
+                "id": "p1204",
+                "start": 16.361,
+                "end": 23.571
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              16.361,
+              "His voice: clip-the-dumbest-stock-2010",
+              {
+                "part": "p1204",
+                "at": "start"
+              }
+            ],
+            [
+              0,
+              "SFX: looms under the 1948 mill"
+            ],
+            [
+              13.054,
+              "SFX: stamp: REFUSED"
+            ]
+          ]
+        },
+        {
+          "id": "black-hole",
+          "title": "A black hole",
+          "short": "A black hole",
+          "start": 195.036,
+          "end": 207.999,
+          "category": "aim",
+          "chapter": "aim",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p1301",
+              "say": "That mill was a black hole. Every dollar it earned had to go straight back into new looms just to survive, leaving zero for the owner."
+            },
+            {
+              "id": "p1302",
+              "say": "Buffett estimated that twelve-cent grudge cost him two hundred billion dollars."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"That\": The mill as a machine: coins go in, the owner's tray stays at $0. CLOSED 1985 lands with a metallic thud.",
+            "8.2s On \"two\": 12.5¢ → $200 BILLION."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"That\": The mill as a machine: coins go in, the owner's tray stays at $0. CLOSED 1985 lands with a metallic thud.",
+              {
+                "part": "p1301"
+              }
+            ],
+            [
+              8.17,
+              "On \"two\": 12.5¢ → $200 BILLION.",
+              {
+                "part": "p1302"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "A black hole",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1301\",\"say\":\"That mill was a black hole. Every dollar it earned had to go straight back into new looms just to survive, leaving zero for the owner.\"},{\"id\":\"p1302\",\"say\":\"Buffett estimated that twelve-cent grudge cost him two hundred billion dollars.\"}]",
+            "duration": 12.963,
+            "parts": [
+              {
+                "id": "p1301",
+                "start": 0,
+                "end": 7.99
+              },
+              {
+                "id": "p1302",
+                "start": 8.17,
+                "end": 12.613
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": []
+        },
+        {
+          "id": "munger",
+          "title": "Wonderful businesses",
+          "short": "Wonderful businesses",
+          "start": 207.999,
+          "end": 218.637,
+          "category": "aim",
+          "chapter": "aim",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p1401",
+              "say": "His partner, Charlie Munger, finally talked him out of buying cheap, dying companies. Stop hunting for bargains, Munger said. Buy wonderful businesses at a fair price."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"His\": Munger's cut-out. Two cards: CHEAP & DYING dims; WONDERFUL & FAIRLY PRICED pops."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"His\": Munger's cut-out. Two cards: CHEAP & DYING dims; WONDERFUL & FAIRLY PRICED pops.",
+              {
+                "part": "p1401"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Wonderful businesses",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1401\",\"say\":\"His partner, Charlie Munger, finally talked him out of buying cheap, dying companies. Stop hunting for bargains, Munger said. Buy wonderful businesses at a fair price.\"}]",
+            "duration": 10.638,
+            "parts": [
+              {
+                "id": "p1401",
+                "start": 0,
+                "end": 10.288
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "sees",
+          "title": "See's Candies",
+          "short": "See's Candies",
+          "start": 218.637,
+          "end": 236.248,
+          "category": "aim",
+          "chapter": "aim",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p1501",
+              "say": "In nineteen seventy-two, they tested it on See's Candies, paying twenty-five million dollars, three times what it was worth on paper."
+            },
+            {
+              "id": "p1502",
+              "say": "Unlike the mill, See's needed almost no cash to grow. It just raised prices a little every year, and dumped over two billion dollars straight into Buffett's lap."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"In\": Chocolates on a factory line, full screen; then the scale: $25M against $8M ON PAPER.",
+            "8.1s On \"raised\": The price climbs each year; NEW MONEY PUT IN stays flat; $2 BILLION+ to the owner."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"In\": Chocolates on a factory line, full screen; then the scale: $25M against $8M ON PAPER.",
+              {
+                "part": "p1501"
+              }
+            ],
+            [
+              8.105,
+              "On \"raised\": The price climbs each year; NEW MONEY PUT IN stays flat; $2 BILLION+ to the owner.",
+              {
+                "part": "p1502"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "See's Candies",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1501\",\"say\":\"In nineteen seventy-two, they tested it on See's Candies, paying twenty-five million dollars, three times what it was worth on paper.\"},{\"id\":\"p1502\",\"say\":\"Unlike the mill, See's needed almost no cash to grow. It just raised prices a little every year, and dumped over two billion dollars straight into Buffett's lap.\"}]",
+            "duration": 17.611,
+            "parts": [
+              {
+                "id": "p1501",
+                "start": 0,
+                "end": 7.925
+              },
+              {
+                "id": "p1502",
+                "start": 8.105,
+                "end": 17.261
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": []
+        },
+        {
+          "id": "the-circuit",
+          "title": "The final circuit",
+          "short": "The final circuit",
+          "start": 236.248,
+          "end": 252.744,
+          "category": "aim",
+          "chapter": "aim",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p1601",
+              "say": "That was the final circuit. Aim a hundred and seventy-eight billion dollars of free insurance float at businesses that print cash: Coca-Cola, the BNSF railroad, Apple."
+            },
+            {
+              "id": "p1602",
+              "say": "Never pay a dividend. Loop every single dollar right back in."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Coca-Cola\": One-second flashes: a Coca-Cola bottling line, a BNSF freight train, Apple.",
+            "12.2s On \"Never\": The green float pipe feeds Coca-Cola (1988), BNSF (2010) and Apple (2016); their earnings loop back into the tank."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Coca-Cola\": One-second flashes: a Coca-Cola bottling line, a BNSF freight train, Apple.",
+              {
+                "part": "p1601"
+              }
+            ],
+            [
+              12.164,
+              "On \"Never\": The green float pipe feeds Coca-Cola (1988), BNSF (2010) and Apple (2016); their earnings loop back into the tank.",
+              {
+                "part": "p1602"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "The final circuit",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1601\",\"say\":\"That was the final circuit. Aim a hundred and seventy-eight billion dollars of free insurance float at businesses that print cash: Coca-Cola, the BNSF railroad, Apple.\"},{\"id\":\"p1602\",\"say\":\"Never pay a dividend. Loop every single dollar right back in.\"}]",
+            "duration": 16.496,
+            "parts": [
+              {
+                "id": "p1601",
+                "start": 0,
+                "end": 11.984
+              },
+              {
+                "id": "p1602",
+                "start": 12.164,
+                "end": 16.146
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              2.064,
+              "SFX: thump: the pipe lights up"
+            ],
+            [
+              8.808,
+              "SFX: the bottling line (its card)"
+            ],
+            [
+              9.85,
+              "SFX: the freight train (its card)"
+            ]
+          ]
+        },
+        {
+          "id": "in-public",
+          "title": "He told everyone",
+          "short": "He told everyone",
+          "start": 252.744,
+          "end": 273.889,
+          "category": "slow",
+          "chapter": "slow",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p1701",
+              "say": "Here's the strangest part. Buffett didn't hide this loophole. He explained it in public letters, every single year. So why didn't Wall Street just copy him?"
+            },
+            {
+              "id": "p1702",
+              "pause": "CLIP, his voice (asset clip-facts-not-stimulation-1985): \"Unlike Wall Street, you'll notice we don't have fifty people coming up and whispering in our ear… I like the lack of stimulation. We get facts, not stimulation here.\"",
+              "seconds": 11.5
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Here's\": The letters stack up, one a year, the float paragraph highlighted in each.",
+            "4.4s On \"Wall\": The trading floor, 1958, full screen: shouting, ticker noise.",
+            "8.7s Hard cut to quiet: Omaha, 1985, walking; his words on the slip."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Here's\": The letters stack up, one a year, the float paragraph highlighted in each.",
+              {
+                "part": "p1701"
+              }
+            ],
+            [
+              4.363,
+              "On \"Wall\": The trading floor, 1958, full screen: shouting, ticker noise.",
+              {
+                "part": "p1701"
+              }
+            ],
+            [
+              8.725,
+              "Hard cut to quiet: Omaha, 1985, walking; his words on the slip.",
+              {
+                "part": "p1702"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "He told everyone",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1701\",\"say\":\"Here's the strangest part. Buffett didn't hide this loophole. He explained it in public letters, every single year. So why didn't Wall Street just copy him?\"},{\"id\":\"p1702\",\"pause\":\"CLIP, his voice (asset clip-facts-not-stimulation-1985): \\\"Unlike Wall Street, you'll notice we don't have fifty people coming up and whispering in our ear… I like the lack of stimulation. We get facts, not stimulation here.\\\"\",\"seconds\":11.5}]",
+            "duration": 21.145,
+            "parts": [
+              {
+                "id": "p1701",
+                "start": 0,
+                "end": 8.725
+              },
+              {
+                "id": "p1702",
+                "start": 8.725,
+                "end": 21.145
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              8.725,
+              "His voice: clip-facts-not-stimulation-1985",
+              {
+                "part": "p1702",
+                "at": "start"
+              }
+            ],
+            [
+              5.393,
+              "SFX: trading floor"
+            ],
+            [
+              5.843,
+              "SFX: tickers"
+            ],
+            [
+              8.875,
+              "SFX: room tone"
+            ]
+          ]
+        },
+        {
+          "id": "slow",
+          "title": "Painfully slow",
+          "short": "Painfully slow",
+          "start": 273.889,
+          "end": 299.761,
+          "category": "slow",
+          "chapter": "slow",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p1801",
+              "say": "Because the loophole had one brutal requirement Wall Street hates: it was painfully slow."
+            },
+            {
+              "id": "p1802",
+              "say": "Growing at twenty percent a year looks boring for decades. At age fifty, Buffett had less than one percent of the fortune he'd end with. At sixty-five, still just three percent."
+            },
+            {
+              "id": "p1803",
+              "say": "Ninety-seven percent of his wealth showed up after most people retire. Wall Street wants a win this quarter. Buffett just refused to interrupt the math."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Because\": A heartbeat pulse. The curve: ×1.2 A YEAR, flat for decades.",
+            "5.2s On \"fifty\": <1% at 50, 3% at 65.",
+            "17.1s On \"Ninety-seven\": Whip-zoom up the wall of the curve: 97% AFTER 65."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Because\": A heartbeat pulse. The curve: ×1.2 A YEAR, flat for decades.",
+              {
+                "part": "p1801"
+              }
+            ],
+            [
+              5.186,
+              "On \"fifty\": <1% at 50, 3% at 65.",
+              {
+                "part": "p1802"
+              }
+            ],
+            [
+              17.075,
+              "On \"Ninety-seven\": Whip-zoom up the wall of the curve: 97% AFTER 65.",
+              {
+                "part": "p1803"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "Painfully slow",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1801\",\"say\":\"Because the loophole had one brutal requirement Wall Street hates: it was painfully slow.\"},{\"id\":\"p1802\",\"say\":\"Growing at twenty percent a year looks boring for decades. At age fifty, Buffett had less than one percent of the fortune he'd end with. At sixty-five, still just three percent.\"},{\"id\":\"p1803\",\"say\":\"Ninety-seven percent of his wealth showed up after most people retire. Wall Street wants a win this quarter. Buffett just refused to interrupt the math.\"}]",
+            "duration": 25.872,
+            "parts": [
+              {
+                "id": "p1801",
+                "start": 0,
+                "end": 5.006
+              },
+              {
+                "id": "p1802",
+                "start": 5.186,
+                "end": 16.895
+              },
+              {
+                "id": "p1803",
+                "start": 17.075,
+                "end": 25.522
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": []
+        },
+        {
+          "id": "the-panic",
+          "title": "The panic came early",
+          "short": "The panic came early",
+          "start": 299.761,
+          "end": 314.827,
+          "category": "printer",
+          "chapter": "printer",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p1901",
+              "say": "Which brings us back to why the market didn't panic when he died. The panic had already happened, nineteen months earlier."
+            },
+            {
+              "id": "p1902",
+              "say": "When Buffett announced he was stepping down as CEO in May twenty twenty-five, the stock dropped five percent on triple the normal volume."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Which\": The 2025 meeting arena, full screen: 3 MAY 2025.",
+            "6.8s On \"dropped\": Monday 5 May: −5.1% on a volume bar three times the rest."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Which\": The 2025 meeting arena, full screen: 3 MAY 2025.",
+              {
+                "part": "p1901"
+              }
+            ],
+            [
+              6.78,
+              "On \"dropped\": Monday 5 May: −5.1% on a volume bar three times the rest.",
+              {
+                "part": "p1902"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "The panic came early",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1901\",\"say\":\"Which brings us back to why the market didn't panic when he died. The panic had already happened, nineteen months earlier.\"},{\"id\":\"p1902\",\"say\":\"When Buffett announced he was stepping down as CEO in May twenty twenty-five, the stock dropped five percent on triple the normal volume.\"}]",
+            "duration": 15.066,
+            "parts": [
+              {
+                "id": "p1901",
+                "start": 0,
+                "end": 6.6
+              },
+              {
+                "id": "p1902",
+                "start": 6.78,
+                "end": 14.716
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              11.73,
+              "SFX: sub drop: −5.1%"
+            ]
+          ]
+        },
+        {
+          "id": "the-keys",
+          "title": "The keys",
+          "short": "The keys",
+          "start": 314.827,
+          "end": 330.091,
+          "category": "printer",
+          "chapter": "printer",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p2001",
+              "say": "Then he handed the keys to Greg Abel, and walked away. Nearly four hundred thousand people work for Berkshire. Its Omaha headquarters has about twenty-five."
+            },
+            {
+              "id": "p2002",
+              "say": "The trains, the insurers, the candy shops: none of them needed him in the building."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Then\": GREG ABEL · CEO. A field of 387,800 dots; the 25 at head office.",
+            "10.3s On \"trains\": BNSF, GEICO and See's, still running."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Then\": GREG ABEL · CEO. A field of 387,800 dots; the 25 at head office.",
+              {
+                "part": "p2001"
+              }
+            ],
+            [
+              10.285,
+              "On \"trains\": BNSF, GEICO and See's, still running.",
+              {
+                "part": "p2002"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "The keys",
+          "assumes": [],
+          "establishes": [],
+          "link": "",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p2001\",\"say\":\"Then he handed the keys to Greg Abel, and walked away. Nearly four hundred thousand people work for Berkshire. Its Omaha headquarters has about twenty-five.\"},{\"id\":\"p2002\",\"say\":\"The trains, the insurers, the candy shops: none of them needed him in the building.\"}]",
+            "duration": 15.264,
+            "parts": [
+              {
+                "id": "p2001",
+                "start": 0,
+                "end": 10.105
+              },
+              {
+                "id": "p2002",
+                "start": 10.285,
+                "end": 14.914
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": []
+        },
+        {
+          "id": "autopilot",
+          "title": "On autopilot",
+          "short": "On autopilot",
+          "start": 330.091,
+          "end": 354.41,
+          "category": "printer",
+          "chapter": "printer",
+          "camera": {
+            "shot": "Full screen: footage edge to edge, or one graphic on paper",
+            "angle": "Straight down on the paper world; footage fills the frame",
+            "move": "A new picture at least every 4 s: a push, a new element or a cut",
+            "transition": "A cut on the beat"
+          },
+          "narration": [
+            {
+              "id": "p2101",
+              "say": "So by December twenty twenty-six, there was nothing left to break. The loophole was on autopilot."
+            },
+            {
+              "id": "p2102",
+              "pause": "CLIP, his voice (asset clip-i-really-like-teaching-2017): \"I really like teaching. […] If somebody thought that I did a decent job of teaching, I'd feel very good about that.\"",
+              "seconds": 4.6
+            },
+            {
+              "id": "p2103",
+              "say": "He spent sixty years building the greatest financial loophole in history, and then engineered it so well that the day he finally left was just an ordinary Wednesday."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"So\": Two days side by side: −5.1% (5 May 2025), +0.39% (2 Dec 2026).",
+            "6.6s The 2017 meeting, full screen; his words on the slip. A warm piano chord.",
+            "12.1s On \"He\": His white outline on the graph paper; the green +0.39% line glides past it to the edge. Hold, then black."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"So\": Two days side by side: −5.1% (5 May 2025), +0.39% (2 Dec 2026).",
+              {
+                "part": "p2101"
+              }
+            ],
+            [
+              6.609,
+              "The 2017 meeting, full screen; his words on the slip. A warm piano chord.",
+              {
+                "part": "p2102"
+              }
+            ],
+            [
+              12.119,
+              "On \"He\": His white outline on the graph paper; the green +0.39% line glides past it to the edge. Hold, then black.",
+              {
+                "part": "p2103"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "One subject, central and large; nothing at an edge.",
+          "purpose": "On autopilot",
+          "assumes": [],
+          "establishes": [],
+          "link": "The end.",
+          "keep": [],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p2101\",\"say\":\"So by December twenty twenty-six, there was nothing left to break. The loophole was on autopilot.\"},{\"id\":\"p2102\",\"pause\":\"CLIP, his voice (asset clip-i-really-like-teaching-2017): \\\"I really like teaching. […] If somebody thought that I did a decent job of teaching, I'd feel very good about that.\\\"\",\"seconds\":4.6},{\"id\":\"p2103\",\"say\":\"He spent sixty years building the greatest financial loophole in history, and then engineered it so well that the day he finally left was just an ordinary Wednesday.\"}]",
+            "duration": 24.319,
+            "parts": [
+              {
+                "id": "p2101",
+                "start": 0,
+                "end": 6.609
+              },
+              {
+                "id": "p2102",
+                "start": 6.609,
+                "end": 12.119
+              },
+              {
+                "id": "p2103",
+                "start": 12.119,
+                "end": 22.119
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              6.609,
+              "His voice: clip-i-really-like-teaching-2017",
+              {
+                "part": "p2102",
+                "at": "start"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "parent": 0,
+      "at": 1796575549571,
+      "author": "creator",
+      "note": "The creator's note: the end of tank-after-tank and the start of half-the-trick felt artificial (the $178 billion said twice in a row).",
+      "scenes": [
+        "half-the-trick"
+      ],
+      "changes": [
+        {
+          "scene": "half-the-trick",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p1101",
+              "say": "Having a hundred and seventy-eight billion dollars is only half the trick. You still have to know where to aim it. And Buffett learned that lesson the hardest way possible."
+            }
+          ],
+          "after": [
+            {
+              "id": "p1101",
+              "say": "But having all that money is only half the trick. You still have to know where to aim it. And Buffett learned that lesson the hardest way possible."
+            }
+          ]
+        },
+        {
+          "scene": "half-the-trick",
+          "field": "assumes",
+          "before": [],
+          "after": null
+        },
+        {
+          "scene": "half-the-trick",
+          "field": "establishes",
+          "before": [],
+          "after": null
+        },
+        {
+          "scene": "half-the-trick",
+          "field": "link",
+          "before": "",
+          "after": null
+        }
+      ]
+    }
+  ]
+}

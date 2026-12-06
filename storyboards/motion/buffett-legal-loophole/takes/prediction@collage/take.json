@@ -1,0 +1,21 @@
+{
+ "$name": "prediction@collage",
+ "scene": "prediction",
+ "length": 16.936,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,-20,0,90,2035.7,24]},"id":"camera","type":"camera","about":"A push on the card and the tank; still on the machine and the footage.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"v2","type":"v2","about":"The myth card leaving; the float tank.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s1","type":"s1","about":"The machine's companies on navy; the 2017 meeting, the question, his words (scripts/buffett2/parts/s1.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[2.164,6.602],"ids":["v2"],"why":"a loophole: a tank of other people's money, $178B"},
+  {"at":[6.602,9.558],"ids":["s1"],"why":"a machine: the companies he owns"},
+  {"at":[9.558,13.756],"ids":["s1"],"why":"Omaha, 2017: the meeting, full screen; the question"},
+  {"at":[13.756,16.936],"ids":["s1"],"why":"his own words: the stock would go up tomorrow"}
+ ],
+ "made": {"by":"hand","at":1796516546095,"notes":"Buffett recut SC 02 (scripts/buffett2/takes/02-prediction.mjs)."},
+ "dim": "3d"
+}

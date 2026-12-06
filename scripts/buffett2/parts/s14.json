@@ -1,0 +1,206 @@
+{
+  "about": "Scene 14, the-handover: Abel CEO (JAN 2026), Howard chairman (SEP 2026), the house in the evening, YouTube; 392 dots for 392,400 people, a dive into one: HEAD OFFICE 25; the railroad, the insurers and See's still running (scripts/buffett/parts/s14.js).",
+  "size": [
+    1600,
+    900
+  ],
+  "params": {
+    "style": {
+      "kind": "text",
+      "default": "collage",
+      "about": "the paper world’s collage style"
+    }
+  },
+  "channels": {
+    "paper": {
+      "kind": "progress",
+      "default": 0,
+      "about": "a cream sheet with the timeline slides over scene 13"
+    },
+    "tl": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the timeline draws, MAY 2025 → DEC 2026"
+    },
+    "jan": {
+      "kind": "progress",
+      "default": 0,
+      "about": "JAN 2026"
+    },
+    "abel": {
+      "kind": "progress",
+      "default": 0,
+      "about": "Greg Abel's print"
+    },
+    "energy": {
+      "kind": "progress",
+      "default": 0,
+      "about": "ENERGY · 2008–2018"
+    },
+    "ceo": {
+      "kind": "progress",
+      "default": 0,
+      "about": "GREG ABEL · CEO"
+    },
+    "sep": {
+      "kind": "progress",
+      "default": 0,
+      "about": "SEP 2026"
+    },
+    "buff": {
+      "kind": "progress",
+      "default": 0,
+      "about": "Buffett's cut-out on September"
+    },
+    "aside": {
+      "kind": "progress",
+      "default": 0,
+      "about": "he steps aside"
+    },
+    "howard": {
+      "kind": "progress",
+      "default": 0,
+      "about": "Howard's print"
+    },
+    "chair": {
+      "kind": "progress",
+      "default": 0,
+      "about": "HOWARD BUFFETT · CHAIRMAN"
+    },
+    "house": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the house rises over the timeline"
+    },
+    "omaha": {
+      "kind": "progress",
+      "default": 0,
+      "about": "OMAHA"
+    },
+    "eve": {
+      "kind": "progress",
+      "default": 0,
+      "about": "evening falls on the house; the panes light"
+    },
+    "tt": {
+      "kind": "number",
+      "default": 0,
+      "about": "seconds (the TV flicker, the tank)"
+    },
+    "yt": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the YouTube card"
+    },
+    "ads": {
+      "kind": "progress",
+      "default": 0,
+      "about": "1950s ADS"
+    },
+    "navy": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the navy panel slides over"
+    },
+    "fill": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the dots fill, one sweep"
+    },
+    "key": {
+      "kind": "progress",
+      "default": 0,
+      "about": "1 DOT = 1,000 PEOPLE"
+    },
+    "total": {
+      "kind": "progress",
+      "default": 0,
+      "about": "392,400 PEOPLE"
+    },
+    "pickRing": {
+      "kind": "progress",
+      "default": 0,
+      "about": "an amber ring round one dot"
+    },
+    "dive": {
+      "kind": "progress",
+      "default": 0,
+      "about": "that dot grows to fill the middle"
+    },
+    "oneDot": {
+      "kind": "progress",
+      "default": 0,
+      "about": "1 DOT"
+    },
+    "amber": {
+      "kind": "progress",
+      "default": 0,
+      "about": "25 pinpoints turn amber"
+    },
+    "head": {
+      "kind": "progress",
+      "default": 0,
+      "about": "HEAD OFFICE · 25"
+    },
+    "paper2": {
+      "kind": "progress",
+      "default": 0,
+      "about": "a cream sheet slides over the dots"
+    },
+    "rail": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the BNSF print"
+    },
+    "ins": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the insurers' tank"
+    },
+    "candy": {
+      "kind": "progress",
+      "default": 0,
+      "about": "See's box print"
+    },
+    "c1": {
+      "kind": "progress",
+      "default": 0,
+      "about": "FORT WORTH, TEXAS"
+    },
+    "c2": {
+      "kind": "progress",
+      "default": 0,
+      "about": "CHEVY CHASE, MD"
+    },
+    "c3": {
+      "kind": "progress",
+      "default": 0,
+      "about": "SOUTH SAN FRANCISCO"
+    },
+    "run": {
+      "kind": "number",
+      "default": 0,
+      "about": "seconds the tank has been filling"
+    },
+    "floatIn": {
+      "kind": "progress",
+      "default": 0,
+      "about": "premiums flow into the tank"
+    },
+    "earn": {
+      "kind": "progress",
+      "default": 0,
+      "about": "bills rise off the railroad and See's"
+    },
+    "earnRun": {
+      "kind": "number",
+      "default": 0,
+      "about": "seconds the earnings have been rising"
+    },
+    "hq": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the head office, small and apart: OMAHA · 25"
+    }
+  }
+}

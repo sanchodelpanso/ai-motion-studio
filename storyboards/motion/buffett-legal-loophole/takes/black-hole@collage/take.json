@@ -1,0 +1,21 @@
+{
+ "$name": "black-hole@collage",
+ "scene": "black-hole",
+ "length": 12.963,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,1997.2,24]},"id":"camera","type":"camera","about":"Straight down; a push on the mill; still on the film; back for the figure.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s4","type":"s4","about":"The mill, the two ways, CLOSED 1985, the grudge's cost (scripts/buffett2/parts/s4.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,1.902],"ids":["s4"],"why":"the mill on the navy panel; a weave room pinned over it"},
+  {"at":[1.902,6.208],"ids":["s4"],"why":"a dollar it earns: way 1, straight back into the business"},
+  {"at":[6.208,7.279],"ids":["s4"],"why":"way 2, to the owner, carries $0"},
+  {"at":[7.279,8.171],"ids":["s4"],"why":"the mill goes grey"},
+  {"at":[8.171,12.963],"ids":["s4"],"why":"the half quarter, 12.5¢, and what it cost: $200 billion"}
+ ],
+ "made": {"by":"hand","at":1796516384816,"notes":"Buffett recut SC 13 (scripts/buffett2/takes/13-black-hole.mjs)."},
+ "dim": "3d"
+}

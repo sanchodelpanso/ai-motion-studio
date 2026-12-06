@@ -1,0 +1,20 @@
+{
+ "$name": "half-the-trick@collage",
+ "scene": "half-the-trick",
+ "length": 8.739,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Wide on the tank; along the cannon to the targets.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"v2","type":"v2","about":"The float tank and its cannon.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"reel","type":"reel","about":"The looms.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.444],"ids":["v2"],"why":"$178 billion in the tank"},
+  {"at":[3.444,5.846],"ids":["v2"],"why":"three targets, each a ?; green bands grow out of the tank to them: where to aim it?"},
+  {"at":[5.846,8.739],"ids":["reel"],"why":"the hardest way: a hall of looms"}
+ ],
+ "made": {"by":"hand","at":1796575673369,"notes":"Buffett recut SC 11 (scripts/buffett2/takes/11-half-the-trick.mjs)."},
+ "dim": "3d"
+}

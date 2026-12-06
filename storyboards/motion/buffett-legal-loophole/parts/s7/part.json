@@ -1,0 +1,46 @@
+{
+ "$name": "s7",
+ "about": "Scene 7, paid-first: disc 2, National Indemnity full screen, the drivers' premiums into the safe, one driver's $1,000 and the years before a claim (scripts/buffett/parts/s7.js).",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the paper world’s collage style"}},
+ "channels": {
+  "part2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the machine's second part, counted: disc 2 with a question in it, beside See's"
+  },
+  "ni": {"kind":"progress","default":0,"about":"National Indemnity full screen slides in from the right"},
+  "push": {"kind":"progress","default":0,"about":"a slow push inside the photograph, to its sign"},
+  "year": {"kind":"progress","default":0,"about":"the 1967 tag"},
+  "omaha": {"kind":"progress","default":0,"about":"the OMAHA tag"},
+  "plate": {"kind":"progress","default":0,"about":"the NATIONAL INDEMNITY plate"},
+  "fig": {"kind":"progress","default":0,"about":"the $8,600,000 figure"},
+  "paper": {"kind":"progress","default":0,"about":"a cream sheet slides over the photograph from the right"},
+  "crowd": {"kind":"progress","default":0,"about":"the drivers land, one cut piece after another"},
+  "arrows": {"kind":"progress","default":0,"about":"dashed arrows from each driver to the safe"},
+  "flow": {"kind":"number","default":0,"about":"stream seconds: the premiums flying as bills into the safe"},
+  "stopAt": {"kind":"number","default":1000000000,"about":"no bill leaves after this stream second"},
+  "safe": {"kind":"progress","default":0,"about":"the navy safe, PREMIUMS, lands"},
+  "dial": {"kind":"number","default":0,"about":"the safe dial turns"},
+  "today": {"kind":"progress","default":0,"about":"the TODAY tag"},
+  "shift": {"kind":"progress","default":0,"about":"the drivers and the safe move up to make room for the years"},
+  "one": {"kind":"progress","default":0,"about":"one driver kept, the rest fade"},
+  "ring": {"kind":"progress","default":0,"about":"the amber ring round the one driver"},
+  "pay": {"kind":"progress","default":0,"about":"his $1,000 flies into the safe, a tag on it"},
+  "strip": {"kind":"progress","default":0,"about":"the strip of years from JAN 2026"},
+  "crash": {"kind":"progress","default":0,"about":"the crash, if it comes: a red mark with a question, over 2029"},
+  "gap": {"kind":"progress","default":0,"about":"the gap between the money in and the claim, in amber"},
+  "clear": {
+   "kind": "progress",
+   "default": 0,
+   "about": "scene 8 begins: the car slides off left, the safe right, the strip drops away; the gap is left (scene 8 lifts it into the tank)"
+  },
+  "many": {
+   "kind": "progress",
+   "default": 0,
+   "about": "thousands of drivers: a faint crowd of small cars behind the large ones"
+  }
+ },
+ "code": {"file":"parts/s7/s7.js"},
+ "made": {"by":"hand","at":1796556178731}
+}

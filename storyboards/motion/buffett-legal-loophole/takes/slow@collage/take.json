@@ -1,0 +1,21 @@
+{
+ "$name": "slow@collage",
+ "scene": "slow",
+ "length": 25.872,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,16,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Close on the flat years, riding the line; out to the whole card as the line shoots up on 97%; the card at the end.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s12","type":"s12","about":"His fortune by age, the snowball (scripts/buffett2/parts/s12.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"reel","type":"reel","about":"The ticker wall; the trading floor.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.965],"ids":["s12"],"why":"HIS FORTUNE · BY AGE"},
+  {"at":[3.965,17.095],"ids":["s12"],"why":"the line flat from 35; ×1.2 A YEAR; <1% at 50; 3% at 65"},
+  {"at":[17.095,23.34],"ids":["s12"],"why":"the line turns up: 97% AFTER 65"},
+  {"at":[23.34,25.872],"ids":["s12"],"why":"the snowball at the top of the line swells"}
+ ],
+ "made": {"by":"hand","at":1796516385162,"notes":"Buffett recut SC 18 (scripts/buffett2/takes/18-slow.mjs)."},
+ "dim": "3d"
+}

@@ -1,0 +1,23 @@
+{
+ "$name": "national-indemnity@collage",
+ "scene": "national-indemnity",
+ "length": 14.609,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Still on the photograph; back for the drivers; down to the years.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s7","type":"s7","about":"National Indemnity, the drivers, the safe, the years (scripts/buffett2/parts/s7.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,6.799],"ids":["s7"],"why":"National Indemnity, Omaha, 1967: $8,600,000"},
+  {"at":[6.799,11.522],"ids":["s7"],"why":"the safe, the drivers, their premiums flying in: TODAY"},
+  {"at":[11.522,14.609],"ids":["s7"],"why":"one driver, his $1,000; the crash, if ever, years along the strip"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796516384558,
+  "notes": "Buffett recut SC 05 (scripts/buffett2/takes/05-national-indemnity.mjs)."
+ },
+ "dim": "3d"
+}

@@ -1,0 +1,25 @@
+{
+ "$name": "spite@collage",
+ "scene": "spite",
+ "length": 23.571,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Still on the film; the whole page, close on the letter's price line, back for the refusal; a slow push through the clip.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s3","type":"s3","about":"The boss, the letter, the half quarter, the certificates, the 2010 clip (scripts/buffett2/parts/s3.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"reel","type":"reel","about":"A 1948 film of a textile mill.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,6.552],"ids":["reel"],"why":"1964: a New England textile mill, on film"},
+  {"at":[6.552,9.503],"ids":["s3"],"why":"the boss, Seabury Stanton, as a print; his promise: $11.50"},
+  {"at":[9.503,11.149],"ids":["s3"],"why":"the letter in the mail says $11 3/8"},
+  {"at":[11.149,12.553],"ids":["s3"],"why":"the difference: a quarter sawn in half, 12.5 cents"},
+  {"at":[12.553,13.816],"ids":["s3"],"why":"out of spite: the price struck, REFUSED"},
+  {"at":[13.816,15.8],"ids":["s3"],"why":"he buys until he controls it: May 1965"},
+  {"at":[15.8,16.811],"ids":["s3"],"why":"the boss crossed out and dropped"},
+  {"at":[16.811,23.571],"ids":["s3"],"why":"his own verdict, 2010"}
+ ],
+ "made": {"by":"hand","at":1796516384732,"notes":"Buffett recut SC 12 (scripts/buffett2/takes/12-spite.mjs)."},
+ "dim": "3d"
+}

@@ -1,0 +1,22 @@
+{
+ "$name": "in-public@collage",
+ "scene": "in-public",
+ "length": 21.145,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,20,0,90,1960.3,24]},"id":"camera","type":"camera","about":"Close on the letter; back as they stack; still on the footage.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"v2","type":"v2","about":"His letters, one a year.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s11","type":"s11","about":"PBS, 1985: Buffett in Omaha, his own voice (scripts/buffett2/parts/s11.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"reel","type":"reel","about":"The trading floor.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,4.503],"ids":["v2"],"why":"his letter, 1967; the float line highlighted"},
+  {"at":[4.503,5.843],"ids":["v2"],"why":"a letter a year, 1967 … 2025"},
+  {"at":[5.843,8.875],"ids":["reel"],"why":"Wall Street: the floor"},
+  {"at":[8.875,21.145],"ids":["s11"],"why":"PBS, 1985: Buffett in Omaha, his own voice; \"facts, not stimulation\""}
+ ],
+ "made": {"by":"hand","at":1796516385076,"notes":"Buffett recut SC 17 (scripts/buffett2/takes/17-in-public.mjs)."},
+ "dim": "3d"
+}

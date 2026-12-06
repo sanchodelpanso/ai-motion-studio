@@ -1,0 +1,37 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["light","reel","s1","s10","s11","s12","s13","s14","s15","s16","s2","s3","s4","s5","s6","s7","s8","s9","v2"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["myth@collage","prediction@collage","the-day-after@collage","time-backwards@collage","national-indemnity@collage","float@collage","paid-to-hold@collage","loaded-gun@collage","most-lose@collage","tank-after-tank@collage","half-the-trick@collage","spite@collage","black-hole@collage","munger@collage","sees@collage","the-circuit@collage","in-public@collage","slow@collage","the-panic@collage","the-keys@collage","autopilot@collage"]
+ },
+ "look": {"library":"paper-desk","version":"v1","dim":"3d"},
+ "lookPatch": {"$file":"look/patch.json"},
+ "play": {
+  "myth": "myth@collage",
+  "prediction": "prediction@collage",
+  "the-day-after": "the-day-after@collage",
+  "time-backwards": "time-backwards@collage",
+  "national-indemnity": "national-indemnity@collage",
+  "float": "float@collage",
+  "paid-to-hold": "paid-to-hold@collage",
+  "loaded-gun": "loaded-gun@collage",
+  "most-lose": "most-lose@collage",
+  "tank-after-tank": "tank-after-tank@collage",
+  "half-the-trick": "half-the-trick@collage",
+  "spite": "spite@collage",
+  "black-hole": "black-hole@collage",
+  "munger": "munger@collage",
+  "sees": "sees@collage",
+  "the-circuit": "the-circuit@collage",
+  "in-public": "in-public@collage",
+  "slow": "slow@collage",
+  "the-panic": "the-panic@collage",
+  "the-keys": "the-keys@collage",
+  "autopilot": "autopilot@collage"
+ }
+}

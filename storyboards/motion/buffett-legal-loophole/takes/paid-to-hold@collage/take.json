@@ -1,0 +1,19 @@
+{
+ "$name": "paid-to-hold@collage",
+ "scene": "paid-to-hold",
+ "length": 16.069,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down; a push to each card, back for the letter.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s8","type":"s8","about":"The bank and the insurers, his letter (scripts/buffett2/parts/s8.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[2.265,5.711],"ids":["s8"],"why":"a bank: $100 in, 4% a year back out: IT PAYS 4%"},
+  {"at":[5.711,11.696],"ids":["s8"],"why":"Berkshire's insurers: $100 in, $90 out, +$10 kept"},
+  {"at":[11.696,16.069],"ids":["s8"],"why":"his letter: get paid for holding it, highlighted"}
+ ],
+ "made": {"by":"hand","at":1796516384647,"notes":"Buffett recut SC 07 (scripts/buffett2/takes/07-paid-to-hold.mjs)."},
+ "dim": "3d"
+}

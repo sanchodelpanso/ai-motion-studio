@@ -1,0 +1,231 @@
+{
+ "about": "Scene 9, the-pipe: three tanks, the float bars, the pipe to what he buys, Berkshire's frame and its one dividend, the loop and the parts counted (scripts/buffett/parts/s9.js).",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "collage",
+   "about": "the paper world’s collage style"
+  }
+ },
+ "channels": {
+  "tt": {
+   "kind": "number",
+   "default": 0,
+   "about": "scene seconds (water, loops)"
+  },
+  "paper": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a cream sheet slides over the letter"
+  },
+  "tank1": {
+   "kind": "progress",
+   "default": 0,
+   "about": "National Indemnity's tank"
+  },
+  "tank2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "GEICO's tank"
+  },
+  "tank3": {
+   "kind": "progress",
+   "default": 0,
+   "about": "General Re's tank"
+  },
+  "mini": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the three tanks shrink into the navy panel's corner"
+  },
+  "tanksOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the tanks are gone"
+  },
+  "navy1": {
+   "kind": "number",
+   "default": 0,
+   "about": "the navy panel of the float bars (1 over, 2 gone left)"
+  },
+  "bars": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the bars, one a decade, 1967 to 2025"
+  },
+  "f19": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the $19M tag on 1967"
+  },
+  "f178": {
+   "kind": "progress",
+   "default": 0,
+   "about": "$178B on a yellow block over the FLOAT drum's mouth"
+  },
+  "ftank": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the FLOAT tank at the left of the pipe"
+  },
+  "ftap": {
+   "kind": "progress",
+   "default": 0,
+   "about": "its tap"
+  },
+  "inF": {
+   "kind": "number",
+   "default": 0,
+   "about": "the stream in at its tap (seconds)"
+  },
+  "pipe": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the green pipe grows: the trunk, then three branches"
+  },
+  "dots": {
+   "kind": "number",
+   "default": 0,
+   "about": "green dots running in the pipe (seconds)"
+  },
+  "bottle": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the Coca-Cola bottle"
+  },
+  "y1": {
+   "kind": "progress",
+   "default": 0,
+   "about": "1988"
+  },
+  "train": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the BNSF train"
+  },
+  "y2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "2010"
+  },
+  "apple": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the Apple card"
+  },
+  "y3": {
+   "kind": "progress",
+   "default": 0,
+   "about": "2016"
+  },
+  "ret": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the way home along the bottom, dashed"
+  },
+  "retF": {
+   "kind": "number",
+   "default": 0,
+   "about": "the cash coming home along it (seconds)"
+  },
+  "loop": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the loop gets smaller and lower: room for the parts"
+  },
+  "navy2": {
+   "kind": "number",
+   "default": 0,
+   "about": "the navy panel of Berkshire's frame (1 over, 2 gone left)"
+  },
+  "biz": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Berkshire's logo as the business"
+  },
+  "track": {
+   "kind": "progress",
+   "default": 0,
+   "about": "way 1 drawn"
+  },
+  "dash": {
+   "kind": "progress",
+   "default": 0,
+   "about": "way 2 drawn"
+  },
+  "one": {
+   "kind": "progress",
+   "default": 0,
+   "about": "disc 1: back into the business"
+  },
+  "two": {
+   "kind": "progress",
+   "default": 0,
+   "about": "disc 2: to the owner"
+  },
+  "tray": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the SHAREHOLDERS tray"
+  },
+  "earn": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the chute and EARNINGS"
+  },
+  "flow1": {
+   "kind": "number",
+   "default": 0,
+   "about": "how far the stream up way 1 has run, px"
+  },
+  "coin": {
+   "kind": "progress",
+   "default": 0,
+   "about": "one coin down way 2 into the tray"
+  },
+  "dime": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the 10¢ · A SHARE · 1967 figure"
+  },
+  "d12": {
+   "kind": "progress",
+   "default": 0,
+   "about": "parts 1 and 2 counted: See's, the tank"
+  },
+  "d3": {
+   "kind": "progress",
+   "default": 0,
+   "about": "part 3, a question for now"
+  },
+  "tie": {
+   "kind": "progress",
+   "default": 0,
+   "about": "an amber thread from National Indemnity's tank to the 1967 bar"
+  },
+  "buff": {
+   "kind": "progress",
+   "default": 0,
+   "about": "autopilot: his cut-out beside the drum, the tap's valve wheel"
+  },
+  "buffOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "his cut-out lifts away; the wheel keeps turning"
+  },
+  "sh": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the SHAREHOLDERS card lands under the drum"
+  },
+  "div": {
+   "kind": "progress",
+   "default": 0,
+   "about": "DIVIDEND struck out in red, $0 on a yellow block"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "$name": "the-panic@collage",
+ "scene": "the-panic",
+ "length": 15.066,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Still on the footage; the push is inside the photograph; a lean in on the fall.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s13","type":"s13","about":"The 2025 meeting; the fall (scripts/buffett2/parts/s13.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"reel","type":"reel","about":"The 2017 meeting.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.631],"ids":["reel"],"why":"back to the 2017 meeting"},
+  {"at":[3.631,10.849],"ids":["s13"],"why":"the 2025 annual meeting: 3 MAY 2025, AGE 94, CEO · 1970 – 2025"},
+  {"at":[10.849,15.066],"ids":["s13"],"why":"BRK.B · 5 MAY 2025: the line falls, −5.1%; that Monday's bar three times the rest"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796383730356}
+}

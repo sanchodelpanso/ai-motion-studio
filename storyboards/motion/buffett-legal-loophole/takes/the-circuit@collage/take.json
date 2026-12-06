@@ -1,0 +1,21 @@
+{
+ "$name": "the-circuit@collage",
+ "scene": "the-circuit",
+ "length": 16.496,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[230,0,-22,0,90,1857.1,24]},"id":"camera","type":"camera","about":"Straight down; out as the bands grow; to each footage card as it is named; back for Apple; to the shareholders; back for the loop.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s9","type":"s9","about":"The FLOAT drum, the bands, the footage cards, the shareholders, the cash home (scripts/buffett2/parts/s9.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.144],"ids":["s9"],"why":"the FLOAT tank on a cream sheet"},
+  {"at":[2.144,8.808],"ids":["s9"],"why":"green bands out of the drum, yellow from under the middle one; $178B over its mouth"},
+  {"at":[8.808,12.075],"ids":["s9"],"why":"Coca-Cola bottling and a BNSF train as playing cards at their ends; Apple lands at the third"},
+  {"at":[12.075,13.492],"ids":["s9"],"why":"SHAREHOLDERS: DIVIDEND struck out, $0"},
+  {"at":[13.492,16.496],"ids":["s9"],"why":"the cash home: one yellow band over the top, coins dropping into the drum, its level rising"}
+ ],
+ "made": {"by":"hand","at":1796516384990,"notes":"Buffett recut SC 16 (scripts/buffett2/takes/16-the-circuit.mjs)."},
+ "dim": "3d"
+}

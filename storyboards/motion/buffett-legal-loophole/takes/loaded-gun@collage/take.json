@@ -1,0 +1,23 @@
+{
+ "$name": "loaded-gun@collage",
+ "scene": "loaded-gun",
+ "length": 20.555,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,20,0,90,2117.1,24]},"id":"camera","type":"camera","about":"A push on the tank; still on the footage; a jolt when the bottom blows.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"v2","type":"v2","about":"The float tank; the policies priced too cheap.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"reel","type":"reel","about":"The trading floor; Hurricane Francine; Houston under water.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.546],"ids":["v2"],"why":"Wait: a legal money printer, $178B"},
+  {"at":[3.546,6.596],"ids":["reel"],"why":"Wall Street: the floor"},
+  {"at":[6.596,9.646],"ids":["reel"],"why":"a loaded gun: Hurricane Francine from orbit"},
+  {"at":[9.646,12.618],"ids":["v2"],"why":"policies priced too cheap: premium below expected claims"},
+  {"at":[12.618,15.921],"ids":["reel"],"why":"one bad hurricane; one catastrophic year: Houston under water"},
+  {"at":[15.921,20.555],"ids":["v2"],"why":"the bottom blows out in red; the money pours out; −$$$"}
+ ],
+ "made": {"by":"hand","at":1796514108023,"notes":"Buffett recut SC 08 (scripts/buffett2/takes/08-loaded-gun.mjs)."},
+ "dim": "3d"
+}

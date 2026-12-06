@@ -1,0 +1,90 @@
+// SC 06–07 · float, paid-to-hold, in the collage look (docs/buffett2/plan.md, "The look"): scene 5's yellow gap rises into
+// the float tank, a green drum on a ledger grid (premiums fall in as coins, claims leave by the drain as bills);
+// CUSTOMERS' MONEY on tape, Buffett's halftone beside it, a pen arrow to him;
+// the plate turns over: FLOAT; the level holds while bills pass through, IN = OUT; his own words at the 2000 meeting, full
+// screen, on a slip; a navy panel: a bank pays to hold your money, Berkshire's insurers are paid to hold it ($100 in, $90
+// out, +$10); the letter, the highlighter on "get paid for holding it". Page pixels (1600 × 900).
+const S8_TK = { x: 870, y: 500, w: 540, h: 460 };
+const S8_BAND = { x: 732.5, y: 772, w: 945, h: 34 };
+const S8_SHOT = 'ft-2000-float';
+// his words as he says them (clip seconds, from the pauses in his voice)
+const S8_W = 52;
+const S8_WORDS = [['The', S8_W], ['float', S8_W], ['in', S8_W], ['no', S8_W], ['way', S8_W], ['is', S8_W], ['limited', S8_W], ['to', S8_W], ['fixed-income', S8_W], ['securities.', S8_W], ['The', S8_W], ['float', S8_W], ['is', S8_W], ['really', S8_W], ['available', S8_W, 1], ['for', S8_W, 1], ['anything', S8_W, 1], ['that', S8_W], ['we', S8_W], ['feel', S8_W], ['is', S8_W], ['the', S8_W], ['most', S8_W], ['intelligent', S8_W], ['at', S8_W], ['any', S8_W], ['given', S8_W], ['time.', S8_W]];
+const s8Mix = (a, b, u) => { const p = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(u)).toString(16).padStart(2, '0')).join(''); };
+/** A card of the page's own paper, 600 × 680, landing at x, y (its contents are laid on it as stickers). */
+function s8Card(c, L, rot) { sheet(c, 0, 0, 600, 680, { lift: L.lift + 4, a: L.a, rot, kx: { col: CG.paper } }, (g) => g.drawImage(cgPaperCanvas(), 400, 200, 1200, 1360, -300, -340, 600, 680)); }
+/** The bank card: A BANK on tape, a halftone bank, YOU under it; $100 goes up into it, 4% a year comes back down. */
+function s8Bank(c, x, y, k, o) {
+  if (k <= 0) return; const L = bfLand(k), { dep = 0, intr = 0, tt = 0 } = o;
+  c.save(); c.translate(x, y); c.scale(L.sc, L.sc);
+  s8Card(c, L, -.012);
+  cgTape(c, 'A BANK', 0, -276, clamp(k * 2 - .4), { size: 58, seed: 11 });
+  cgSticker(c, 'cg-bank', 0, -100, 250, { a: L.a, lift: L.lift + 8 });
+  cgSticker(c, 'cg-man', 0, 226, 160, { a: L.a, lift: L.lift + 8 }); cgTape(c, 'YOU', 0, 306, clamp(k * 2 - .6), { size: 34, seed: 12 });
+  cgArrow(c, -92, 150, -92, 50, bfOut(dep), { col: CG.green, lw: 8, bend: 0, head: 24 }); cgCaps(c, '$100', -124, 104, { size: 62, align: 'right', col: CG.green, a: clamp(dep * 3 - 1) });
+  cgArrow(c, 92, 50, 92, 150, bfOut(intr), { col: BF.red, lw: 8, bend: 0, head: 24 }); cgCaps(c, 'IT PAYS', 124, 70, { size: 46, align: 'left', col: BF.red, a: clamp(intr * 3 - 1) }); cgCaps(c, '4%', 124, 132, { size: 84, align: 'left', col: BF.red, a: clamp(intr * 3 - 1.4) });
+  if (dep > .9) for (let i = 0; i < 3; i++) { const u = ((tt * .55 + i / 3) % 1); bfBill(c, -92, 150 - 110 * u, 86, { rot: -Math.PI / 2, back: i % 2 === 0, lift: L.lift + 12, a: clamp(u * 6) * clamp((1 - u) * 6) }); }
+  if (intr > .9) for (let i = 0; i < 2; i++) { const u = ((tt * .4 + i / 2) % 1); cgCoin(c, 92, 50 + 104 * u, 20, { rot: u * 3, lift: L.lift + 12, a: clamp(u * 6) * clamp((1 - u) * 6) }); }
+  c.restore();
+}
+/** The insurer card: Berkshire's logo, ITS INSURERS; the float tank: $100 in at the tap, $90 out at the drain, +$10 kept. */
+function s8Insurer(c, x, y, k, o) {
+  if (k <= 0) return; const L = bfLand(k), { inn = 0, out = 0, plus = 0, tt = 0 } = o, lg = _asset('berkshire-hathaway-logo');
+  c.save(); c.translate(x, y); c.scale(L.sc, L.sc);
+  sheet(c, 0, 0, 600, 680, { lift: L.lift + 4, a: L.a, rot: .012, kx: { col: CG.paper } }, (g) => {
+    g.drawImage(cgPaperCanvas(), 1800, 200, 1200, 1360, -300, -340, 600, 680);
+    if (lg && lg.img) { const s = Math.min(420 / lg.w, 74 / lg.h); g.drawImage(lg.img, -lg.w * s / 2, -284 - lg.h * s / 2, lg.w * s, lg.h * s); }
+  });
+  cgCaps(c, 'ITS INSURERS', 0, -222, { size: 38, col: CG.grey, track: 1, a: L.a });
+  const tx = -40, ty = 110, tw = 270, th = 280;
+  bfTank(c, tx, ty, tw, th, { a: L.a, level: .5 + .16 * bfOut(plus) + .01 * Math.sin(tt * 1.9), tap: inn, inF: tt, drain: out, outF: tt, wave: tt * .3, lift: L.lift + 8 });
+  cgCaps(c, '$100 IN', tx - 150, -150, { size: 54, col: CG.green, a: clamp(inn * 3 - .6) });
+  cgCaps(c, '$90 OUT', 170, 300, { size: 50, col: CG.ink, a: clamp(out * 3 - .6) });
+  bfTag(c, '+$10', tx, ty + 30, plus, { size: 70, rot: -.04 });
+  c.restore();
+}
+function draw(c, p, ch, x) {
+  const v = (k, d = 0) => ch[k] === undefined ? d : ch[k], tt = v('tt');
+  c.save(); c.translate(-800, -450);
+  const cp = v('clip'), nv = v('navy');
+  // ── the gap rises into the tank; the pipes; the streams; the plate turns over ──
+  const mo = v('tank'), mu = bfIO(mo), TK = S8_TK, ink = 1 - clamp(cp * 5);
+  if (mo > 0 && cp < 1) {
+    if (mu < 1) { const B = S8_BAND, bx = B.x + (TK.x - B.x) * mu, by = B.y + (TK.y - B.y) * mu, bw = B.w + (TK.w - B.w) * mu, bh = B.h + (TK.h - B.h) * mu; bfSheet(c, bx, by, bw, bh, s8Mix(BF.amber, CG.green, mu * 1.4), { lift: 4 + 8 * mu, a: 1 - clamp((mu - .85) / .15) }); }
+    // a ledger's grid printed behind the tank (the references' FLOAT POOL lies on one)
+    if (mu > .5) { c.save(); c.globalAlpha *= clamp((mu - .5) * 2) * ink * .5; c.strokeStyle = CG.ink; c.lineWidth = 2; const gx0 = TK.x - TK.w / 2 - 140, gx1 = TK.x + TK.w / 2 + 140, gy0 = TK.y - TK.h / 2 - 60, gy1 = TK.y + TK.h / 2 + 50; c.strokeRect(gx0, gy0, gx1 - gx0, gy1 - gy0); c.lineWidth = 1.2; for (let gx = gx0 + 136; gx < gx1; gx += 136) { c.beginPath(); c.moveTo(gx, gy0); c.lineTo(gx, gy1); c.stroke(); } for (let gy = gy0 + 82; gy < gy1; gy += 82) { c.beginPath(); c.moveTo(gx0, gy); c.lineTo(gx1, gy); c.stroke(); } c.restore(); }
+    const bz = v('buff'); if (bz > 0) { const L = bfLand(bz); bfCut(c, 'cut-buffett', 330, 520, 520 * L.sc, { lift: L.lift + 2, a: L.a }); }
+    bfTank(c, TK.x, TK.y, TK.w, TK.h, { a: clamp((mu - .8) / .2), level: .6 + .018 * Math.sin(tt * 1.7) + .01 * Math.sin(tt * 3.1), tap: v('pipes'), drain: v('pipes'), inF: v('inF'), outF: v('outF'),
+      plate: "CUSTOMERS' MONEY", plate2: 'FLOAT', plateK: v('plate'), turn: v('turn'), wave: tt * .3, lift: 12 });
+    cgTape(c, 'PREMIUMS', TK.x - TK.w * .2 - 230, TK.y - TK.h / 2 - 190, v('tIn'), { size: 46, rot: -.02, seed: 13 });
+    cgTape(c, 'CLAIMS', TK.x + TK.w / 2 + 210, TK.y + TK.h / 2 + 120, v('tOut'), { size: 46, rot: .015, seed: 14 });
+    bfTag(c, 'IN = OUT', TK.x + TK.w / 2 + 190, TK.y - 60, v('eq'), { size: 66, rot: -.04 });
+    if (ink > 0) {
+      const ar = v('arrow'); if (ar > 0) cgArrow(c, TK.x - TK.w / 2 - 30, TK.y - 40, 500, 320, ar, { lw: 7, bend: .22, head: 28, a: ink });
+      const lvk = v('level'); if (lvk > 0) { const ry = Math.min(TK.h * .1, TK.w * .13), bot = TK.y + TK.h / 2 - ry, top = TK.y - TK.h / 2 + ry, ly = bot - (bot - top - ry * .6) * .6 + 14; cgUnder(c, [[TK.x - TK.w / 2 - 70, ly], [TK.x - TK.w / 2 - 70 + (TK.w + 140) * bfOut(lvk), ly + 3]], 1, { lw: 12, a: ink }); }
+    }
+  }
+  // ── his words, 2000: the meeting full screen, the slip ──
+  if (cp > 0 && nv < 1) {
+    const dx = 1800 * (1 - bfIO(cp));
+    bfFootage(c, S8_SHOT, v('play'), { k: 1, dx, z: 1.1 + .06 * v('cpush'), fx: .3, fy: .3, low: v('low') });
+    c.save(); c.translate(dx, 0);
+    bfTag(c, 'ANNUAL MEETING · 2000', 286, 118, v('mtg'), { size: 42 });
+    const sl = v('slip'); if (sl > 0) bfSlip(c, 800, 728 + 160 * (1 - bfOut(sl)), 1380, 272, S8_WORDS, v('words'), { sw: v('sw'), pad: 56, rot: -.008, a: clamp(sl * 3) });
+    c.restore();
+  }
+  // ── a navy panel: a bank pays to hold your money; Berkshire's insurers are paid to hold it ──
+  if (nv > 0) bfNavy(c, nv);
+  if (nv >= .999 && v('letterOut') < 1) {
+    s8Bank(c, 430 + 370 * (1 - bfIO(v('bstep'))), 452, v('bank'), { dep: v('dep'), intr: v('int'), pays: v('pays'), tt });
+    s8Insurer(c, 1170, 452, v('ins'), { inn: v('inn'), out: v('out'), plus: v('plus'), tt });
+  }
+  // ── the evidence: his letter, the highlighter ──
+  const lt = v('letter'); if (lt > 0) { cgLand(c, 'cg-ledger', 1250, 430, 720, lt, { rot: .07 }); cgLand(c, 'cg-kraft', 330, 640, 420, clamp(lt * 1.3 - .1), { rot: -.12 }); [[200, 250, 34], [262, 196, 30], [1430, 760, 36], [1372, 820, 30]].forEach((q, i) => { const kk = clamp(lt * 2 - .4 - i * .15); if (kk > 0) cgCoin(c, q[0], q[1] - 30 * (1 - bfOut(kk)), q[2], { rot: i * 1.3, lift: 14, a: clamp(kk * 4) }); }); }
+  if (lt > 0) bfDoc(c, 800, 470, 1260, 560, lt, { head: 'BERKSHIRE HATHAWAY · LETTER TO SHAREHOLDERS', top: 3, bottom: 3, size: 50, hi: v('hi'),
+    lines: [{ t: 'we enjoy the use of free money – and, better yet,', size: 50 }, { t: 'get paid for holding it.', size: 50, hi: [0, .97] }] });
+  c.restore();
+}
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

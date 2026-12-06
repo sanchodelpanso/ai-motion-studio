@@ -1,0 +1,136 @@
+{
+  "about": "Scene 5, munger: the cigar butt struck out, Munger full screen, Graham's rule turned around, the two cards (scripts/buffett/parts/s5.js).",
+  "size": [
+    1600,
+    900
+  ],
+  "params": {
+    "style": {
+      "kind": "text",
+      "default": "collage",
+      "about": "the paper world’s collage style"
+    }
+  },
+  "channels": {
+    "navy": {
+      "kind": "number",
+      "default": 0,
+      "about": "a fresh navy panel slides over scene 4 (1 over, 2 gone left)"
+    },
+    "cigar": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the cigar butt lands"
+    },
+    "strike": {
+      "kind": "progress",
+      "default": 0,
+      "about": "a red strike through it"
+    },
+    "cigarOut": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the cigar butt gone (under the footage)"
+    },
+    "ft": {
+      "kind": "progress",
+      "default": 0,
+      "about": "Munger at the 2017 meeting fills the screen"
+    },
+    "push": {
+      "kind": "progress",
+      "default": 0,
+      "about": "a slow push inside the footage"
+    },
+    "low": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the bottom of the footage darkened under his plate"
+    },
+    "omaha": {
+      "kind": "progress",
+      "default": 0,
+      "about": "tag OMAHA"
+    },
+    "plate": {
+      "kind": "progress",
+      "default": 0,
+      "about": "his name plate"
+    },
+    "go": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the footage shrinks to a print at the right"
+    },
+    "graham": {
+      "kind": "progress",
+      "default": 0,
+      "about": "Graham's cut-out lands at the left"
+    },
+    "card": {
+      "kind": "progress",
+      "default": 0,
+      "about": "his rule card lands"
+    },
+    "flip": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the card turns over: CHEAP FIRST to QUALITY FIRST"
+    },
+    "arrow": {
+      "kind": "progress",
+      "default": 0,
+      "about": "an arrow over the card, turning"
+    },
+    "gOut": {
+      "kind": "progress",
+      "default": 0,
+      "about": "Munger, Graham and the card slide out left"
+    },
+    "left": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the split panel's left half: CHEAP & DYING, the grey mill smoking"
+    },
+    "price": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the $7.50 tag on its mill"
+    },
+    "right": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the right half: WONDERFUL & FAIRLY PRICED, the bottle in a green edge"
+    },
+    "sees": {
+      "kind": "progress",
+      "default": 0,
+      "about": "See's logo card on it"
+    },
+    "dimL": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the left card dims"
+    },
+    "play": {
+      "kind": "number",
+      "default": 0,
+      "about": "seconds into the shot ft-2017-munger"
+    },
+    "step": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the rule down the middle of the split panel draws on"
+    },
+    "tt": {
+      "kind": "number",
+      "default": 0,
+      "about": "time, seconds (the smoke and the coins turning)"
+    },
+    "coins": {
+      "kind": "progress",
+      "default": 0,
+      "about": "the last puff's coins tumble out of the cigar's burning end"
+    }
+  }
+}

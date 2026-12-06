@@ -1,0 +1,21 @@
+{
+ "$name": "myth@collage",
+ "scene": "myth",
+ "length": 13.501,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Still while the footage fills the frame; a slow push on the card.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"v2","type":"v2","about":"The myth card: two lines from one start (scripts/buffett2/parts/v2.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"reel","type":"reel","about":"The real man in one-second flashes, full screen; the ticker wall; black.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,5.695],"ids":["reel"],"why":"the real man, a flash a word"},
+  {"at":[5.695,7.399],"ids":["reel"],"why":"picking good stocks: a wall of tickers rushes in"},
+  {"at":[7.399,8.261],"ids":["reel"],"why":"He didn't. Black."},
+  {"at":[8.261,13.501],"ids":["v2"],"why":"the card: Berkshire off the top, the same stocks with his own money far below"}
+ ],
+ "made": {"by":"hand","at":1796383725697,"notes":"Buffett recut SC 01 (scripts/buffett2/takes/01-myth.mjs)."},
+ "dim": "3d"
+}

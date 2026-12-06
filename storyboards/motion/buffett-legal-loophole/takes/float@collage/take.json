@@ -1,0 +1,22 @@
+{
+ "$name": "float@collage",
+ "scene": "float",
+ "length": 26.211,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,6,0,90,1997.2,24]},"id":"camera","type":"camera","about":"Straight down; on the tank; still on the footage.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s7","type":"s7","about":"Scene 5 as it ended, until its pieces slide away and the gap rises.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s8","type":"s8","about":"The tank, FLOAT, the 2000 meeting (scripts/buffett2/parts/s8.js).","means":"float: customers' money he invests, a level that holds","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.2,4.407],"ids":["s8"],"why":"the amber gap rises into a glass tank of green water"},
+  {"at":[4.407,8.104],"ids":["s8"],"why":"CUSTOMERS' MONEY; Buffett beside it, an arrow to him"},
+  {"at":[8.104,10.64],"ids":["s8"],"why":"the plate turns over: FLOAT"},
+  {"at":[10.64,15.231],"ids":["s8"],"why":"PREMIUMS in, CLAIMS out, IN = OUT: the level holds"},
+  {"at":[15.231,26.211],"ids":["s8"],"why":"his own words, 2000: the float is available for anything"}
+ ],
+ "made": {"by":"hand","at":1796396462220,"notes":"Buffett recut SC 06 (scripts/buffett2/takes/06-float.mjs)."},
+ "dim": "3d"
+}

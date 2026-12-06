@@ -1,0 +1,21 @@
+{
+ "$name": "the-keys@collage",
+ "scene": "the-keys",
+ "length": 15.264,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,102,0,90,1960.3,24]},"id":"camera","type":"camera","about":"Along the timeline; the dots; a dive into one; still on the footage; the three businesses.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s14","type":"s14","about":"The handover, the people, the businesses (scripts/buffett2/parts/s14.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.361],"ids":["s14"],"why":"the timeline; Greg Abel on JAN 2026: GREG ABEL · CEO"},
+  {"at":[2.361,3.662],"ids":["s14"],"why":"Buffett's cut-out steps aside"},
+  {"at":[3.662,10.425],"ids":["s14"],"why":"392,400 people, a crowd; the head office, a tower: 25 windows lit, a person in each"},
+  {"at":[10.425,11.067],"ids":["s14"],"why":"the trains: the railroad on its own page"},
+  {"at":[11.067,15.264],"ids":["s14"],"why":"the railroad, the insurers, See's: each from its own town, running"}
+ ],
+ "made": {"by":"hand","at":1796575914034,"notes":"Buffett recut SC 20 (scripts/buffett2/takes/20-the-keys.mjs)."},
+ "dim": "3d"
+}

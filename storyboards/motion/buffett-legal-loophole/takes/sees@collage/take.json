@@ -1,0 +1,22 @@
+{
+ "$name": "sees@collage",
+ "scene": "sees",
+ "length": 17.611,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Still on the footage and the shop; a slow push on the balance; close on the frame.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s5","type":"s5","about":"Scene 14 as it ended, under the footage.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s6","type":"s6","about":"See's: the shop, the balance, the frame (scripts/buffett2/parts/s6.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.543],"ids":["s6"],"why":"See's Candies, 1972"},
+  {"at":[3.543,8.545],"ids":["s6"],"why":"the price, three times what is inside: $25M against $8M on paper"},
+  {"at":[8.545,11.46],"ids":["s6"],"why":"See's in the frame: its dollars go to the owner"},
+  {"at":[11.46,14.837],"ids":["s6"],"why":"SEE'S · PRICE OF A POUND: $1.95 in 1972, a step a year; NEW MONEY PUT IN stays flat"},
+  {"at":[14.837,17.611],"ids":["s6"],"why":"the owner's tray fills: $2 billion+"}
+ ],
+ "made": {"by":"hand","at":1796516384904,"notes":"Buffett recut SC 15 (scripts/buffett2/takes/15-sees.mjs)."},
+ "dim": "3d"
+}

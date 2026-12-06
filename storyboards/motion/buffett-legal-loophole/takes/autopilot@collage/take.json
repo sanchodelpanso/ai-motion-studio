@@ -1,0 +1,27 @@
+{
+ "$name": "autopilot@collage",
+ "scene": "autopilot",
+ "length": 29.319,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"A push on the two days; on the loop; still on the footage; a push on the bars; a slow push on the line; black.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s15","type":"s15","about":"Both days on one navy panel (scripts/buffett2/parts/s15.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s9","type":"s9","about":"The loop, running; the float bars.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s16","type":"s16","about":"His words on teaching, 2017; the line and his outline; in memory; like and subscribe (scripts/buffett2/parts/s16.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"reel","type":"reel","about":"Black at the very end.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,4.406],"ids":["s15"],"why":"both days: 5 MAY 2025 −5.1%, 2 DEC 2026 +0.39%"},
+  {"at":[4.406,6.659],"ids":["s9"],"why":"the loop at its valve, his cut-out beside it; he lifts away, the loop runs on by itself"},
+  {"at":[6.659,12.069],"ids":["s16"],"why":"6 MAY 2017: his own words on teaching"},
+  {"at":[12.069,16.138],"ids":["s9"],"why":"the float: $19M in 1967 … $178B in 2025"},
+  {"at":[16.138,22.408],"ids":["s16"],"why":"the 2 December line; his cut-out lifts away; the line runs on, flat and green"},
+  {"at":[22.408,26.019],"ids":["s16"],"why":"in memory: his photo, WARREN BUFFETT, 1930 – 2026"},
+  {"at":[26.019,28.819],"ids":["s16"],"why":"like, subscribe, the bell: three paper buttons pressed in turn, no words"},
+  {"at":[28.819,29.319],"ids":["reel"],"why":"black"}
+ ],
+ "made": {"by":"hand","at":1796576753558,"notes":"Buffett recut SC 21 (scripts/buffett2/takes/21-autopilot.mjs)."},
+ "dim": "3d"
+}

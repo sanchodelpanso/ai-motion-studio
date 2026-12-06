@@ -1,0 +1,26 @@
+{
+ "$name": "tank-after-tank@collage",
+ "scene": "tank-after-tank",
+ "length": 16.962,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Still on the portrait; a push to each stamp; close on the first bar, riding the bars up.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"v2","type":"v2","about":"The row (scene 9 as it ended); the policies stamped DECLINED.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s9","type":"s9","about":"The three tanks and the float bars (scripts/buffett2/parts/s9.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"reel","type":"reel","about":"His portrait.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.1],"ids":["reel"],"why":"Buffett was ruthless: his portrait"},
+  {"at":[3.1,6.491],"ids":["v2"],"why":"policies priced below their claims, DECLINED one by one"},
+  {"at":[6.491,11.126],"ids":["s9"],"why":"tank after tank: National Indemnity's, GEICO's, General Re's"},
+  {"at":[11.126,16.962],"ids":["s9"],"why":"the float: $19M in 1967 … $178B in 2025"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796575677197,
+  "notes": "Buffett recut SC 10 (scripts/buffett2/takes/10-tank-after-tank.mjs)."
+ },
+ "dim": "3d"
+}

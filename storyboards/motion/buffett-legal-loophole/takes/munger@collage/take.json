@@ -1,0 +1,21 @@
+{
+ "$name": "munger@collage",
+ "scene": "munger",
+ "length": 10.638,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Still while Munger fills the screen; a push on the cigar butt; a slow push on the two cards.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s4","type":"s4","about":"Scene 13 as it ended, under the footage.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s5","type":"s5","about":"Munger, the cigar butt, the two cards (scripts/buffett2/parts/s5.js).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.953],"ids":["s5"],"why":"Charlie Munger at the 2017 meeting, full screen; named"},
+  {"at":[2.953,5.605],"ids":["s5"],"why":"cheap, dying companies: the cigar butt, struck out"},
+  {"at":[5.605,7.946],"ids":["s5"],"why":"CHEAP & DYING: the grey mill at $7.50"},
+  {"at":[7.946,10.638],"ids":["s5"],"why":"WONDERFUL & FAIRLY PRICED: the Coca-Cola bottle, See's"}
+ ],
+ "made": {"by":"hand","at":1796400833869,"notes":"Buffett recut SC 14 (scripts/buffett2/takes/14-munger.mjs)."},
+ "dim": "3d"
+}

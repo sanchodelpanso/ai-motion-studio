@@ -1,0 +1,19 @@
+{
+ "$name": "most-lose@collage",
+ "scene": "most-lose",
+ "length": 6.606,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Still on the footage; a slow push along the row.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"v2","type":"v2","about":"The row of insurers' tanks.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"reel","type":"reel","about":"The 1955 storm newsreel.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.669],"ids":["reel"],"why":"a hurricane, 1955: wind, then flooded streets"},
+  {"at":[3.669,6.606],"ids":["v2"],"why":"five insurers: four leak red, −$ on each; one holds"}
+ ],
+ "made": {"by":"hand","at":1796515603212,"notes":"Buffett recut SC 09 (scripts/buffett2/takes/09-most-lose.mjs)."},
+ "dim": "3d"
+}

@@ -1,0 +1,19 @@
+{
+ "$name": "time-backwards@collage",
+ "scene": "time-backwards",
+ "length": 7.239,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Still: the footage fills the frame.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"reel","type":"reel","about":"Traffic, then the crash test, forward and back.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,4.206],"ids":["reel"],"why":"most businesses: traffic, money spent first"},
+  {"at":[4.206,5.337],"ids":["reel"],"why":"insurance: the crash comes later"},
+  {"at":[5.337,7.239],"ids":["reel"],"why":"flips time backwards: the crash runs in reverse"}
+ ],
+ "made": {"by":"hand","at":1796515227458,"notes":"Buffett recut SC 04 (scripts/buffett2/takes/04-time-backwards.mjs)."},
+ "dim": "3d"
+}
