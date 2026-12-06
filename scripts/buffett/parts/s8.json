@@ -1,0 +1,186 @@
+{
+ "about": "Scene 8, the-tank: the gap rises into the float tank, FLOAT, his words at the 2000 meeting full screen, a bank against Berkshire's insurers, his letter (scripts/buffett/parts/s8.js).",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "collage",
+   "about": "the paper world’s collage style"
+  }
+ },
+ "channels": {
+  "tt": {
+   "kind": "number",
+   "default": 0,
+   "about": "scene seconds (the water, the streams, the loops)"
+  },
+  "tank": {
+   "kind": "progress",
+   "default": 0,
+   "about": "scene 7's amber gap rises into the glass tank"
+  },
+  "pipes": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the tap above and the drain below"
+  },
+  "inF": {
+   "kind": "number",
+   "default": 0,
+   "about": "how far the stream in at the tap has run (seconds)"
+  },
+  "outF": {
+   "kind": "number",
+   "default": 0,
+   "about": "how far the stream out at the drain has run (seconds)"
+  },
+  "plate": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the plate on the glass: CUSTOMERS' MONEY"
+  },
+  "turn": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the plate turns over: FLOAT"
+  },
+  "buff": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Buffett's cut-out beside the tank"
+  },
+  "arrow": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a navy pencil arrow from the tank to him"
+  },
+  "tIn": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the PREMIUMS tag at the tap"
+  },
+  "tOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the CLAIMS tag at the drain"
+  },
+  "level": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a dashed line at the level that holds"
+  },
+  "eq": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the IN = OUT tag"
+  },
+  "clip": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the 2000 meeting full screen slides in from the right"
+  },
+  "play": {
+   "kind": "number",
+   "default": 0,
+   "about": "seconds into the shot"
+  },
+  "cpush": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a slow push inside the shot"
+  },
+  "low": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the bottom third darkens under the slip"
+  },
+  "mtg": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the ANNUAL MEETING · 2000 tag"
+  },
+  "slip": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the slip of his words"
+  },
+  "words": {
+   "kind": "number",
+   "default": 0,
+   "about": "his words printed so far"
+  },
+  "sw": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the amber swatch on \"available for anything\""
+  },
+  "navy": {
+   "kind": "number",
+   "default": 0,
+   "about": "the navy panel (1 over the page, 2 gone left)"
+  },
+  "bank": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the bank card"
+  },
+  "dep": {
+   "kind": "progress",
+   "default": 0,
+   "about": "$100 into the bank"
+  },
+  "int": {
+   "kind": "progress",
+   "default": 0,
+   "about": "4% a year back out"
+  },
+  "pays": {
+   "kind": "progress",
+   "default": 0,
+   "about": "IT PAYS 4%"
+  },
+  "ins": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the insurers' card"
+  },
+  "inn": {
+   "kind": "progress",
+   "default": 0,
+   "about": "$100 in at its tap"
+  },
+  "out": {
+   "kind": "progress",
+   "default": 0,
+   "about": "$90 out at its drain"
+  },
+  "plus": {
+   "kind": "progress",
+   "default": 0,
+   "about": "+$10 kept: the level rises"
+  },
+  "letter": {
+   "kind": "progress",
+   "default": 0,
+   "about": "his letter lands"
+  },
+  "hi": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the highlighter over \"get paid for holding it\""
+  },
+  "letterOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the cards under the letter are gone"
+  },
+  "bstep": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the bank card steps from the middle to the left"
+  }
+ }
+}

@@ -1,0 +1,3591 @@
+{
+  "board": "why-berkshire-didnt-crash",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1796334208544,
+      "author": "import",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "the-prediction",
+          "title": "If I died tonight",
+          "short": "The prediction",
+          "start": 0,
+          "end": 29.761,
+          "category": "open",
+          "chapter": "open",
+          "hero": true,
+          "camera": {
+            "shot": "A taped film frame on cream dot-grid paper, a slip of aged paper beside it",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "A slow push toward the frame; on the date it slides right, to the chart card",
+            "transition": "The video opens on the frame"
+          },
+          "narration": [
+            {
+              "id": "p0101",
+              "say": "Omaha, twenty seventeen. A shareholder asks Warren Buffett what happens if the stock falls on the day he dies."
+            },
+            {
+              "id": "p0102",
+              "pause": "CLIP, his voice (asset clip-if-i-died-tonight-2017, 6 May 2017): \"If I died tonight, I think the stock would go up tomorrow.\"",
+              "seconds": 2.7
+            },
+            {
+              "id": "p0103",
+              "say": "On the first of December, he died, at ninety-six."
+            },
+            {
+              "id": "p0104",
+              "say": "The next morning his company, worth one point two trillion dollars, opened lower, and by the close it was up."
+            },
+            {
+              "id": "p0105",
+              "say": "An ordinary day. He had spent sixty years building a machine that would not need him, and it began with a dying textile mill."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Omaha\": From the first frame: the 2017 meeting footage playing inside a taped paper frame. Buffett, 86, at the long table, Munger beside him. A small amber tag under it: OMAHA · 6 MAY 2017.",
+            "7.6s He says it. His words are set in a serif on the aged slip beside the frame, a few at a time as he speaks; an amber marker stroke sweeps under \"go up tomorrow\".",
+            "11.2s On \"December\": The footage freezes into a black-and-white halftone. A calendar leaf tears off to 1 DECEMBER 2026. Three real headline strips slide in under it, one above the other.",
+            "14.9s On \"opened\": A graph-paper card slides in beside the headlines: BRK.B, 2 DECEMBER. A dashed line marks yesterday's close, 573.72. The green line starts below it at 569.74 and sinks to 567.13.",
+            "18.3s On \"close\": The green line turns, climbs through the dashed line and stops at 575.96. An amber tag flips onto its end: +0.39%.",
+            "21.9s On \"ordinary\": Under the line, ten grey volume bars for the ten days before, and today's bar in green, the same height: 4.79M beside a dashed average.",
+            "24.4s On \"machine\": His halftone cut-out lifts off the paper and leaves a white die-cut outline; the green line runs on past it without a kink.",
+            "26.9s On \"mill\": A halftone of a red-brick mill slides in at the far right edge of the card; the paper begins to move toward it."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Omaha\": From the first frame: the 2017 meeting footage playing inside a taped paper frame. Buffett, 86, at the long table, Munger beside him. A small amber tag under it: OMAHA · 6 MAY 2017.",
+              {
+                "part": "p0101"
+              }
+            ],
+            [
+              7.557,
+              "He says it. His words are set in a serif on the aged slip beside the frame, a few at a time as he speaks; an amber marker stroke sweeps under \"go up tomorrow\".",
+              {
+                "part": "p0102"
+              }
+            ],
+            [
+              11.177,
+              "On \"December\": The footage freezes into a black-and-white halftone. A calendar leaf tears off to 1 DECEMBER 2026. Three real headline strips slide in under it, one above the other.",
+              {
+                "part": "p0103"
+              }
+            ],
+            [
+              14.894,
+              "On \"opened\": A graph-paper card slides in beside the headlines: BRK.B, 2 DECEMBER. A dashed line marks yesterday's close, 573.72. The green line starts below it at 569.74 and sinks to 567.13.",
+              {
+                "part": "p0104"
+              }
+            ],
+            [
+              18.286,
+              "On \"close\": The green line turns, climbs through the dashed line and stops at 575.96. An amber tag flips onto its end: +0.39%.",
+              {
+                "part": "p0104"
+              }
+            ],
+            [
+              21.857,
+              "On \"ordinary\": Under the line, ten grey volume bars for the ten days before, and today's bar in green, the same height: 4.79M beside a dashed average.",
+              {
+                "part": "p0105"
+              }
+            ],
+            [
+              24.375,
+              "On \"machine\": His halftone cut-out lifts off the paper and leaves a white die-cut outline; the green line runs on past it without a kink.",
+              {
+                "part": "p0105"
+              }
+            ],
+            [
+              26.893,
+              "On \"mill\": A halftone of a red-brick mill slides in at the far right edge of the card; the paper begins to move toward it.",
+              {
+                "part": "p0105"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "OMAHA · 6 MAY 2017",
+            "\"If I died tonight, I think the stock would go up tomorrow.\"",
+            "1 DECEMBER 2026",
+            "BRK.B",
+            "573.72",
+            "569.74",
+            "567.13",
+            "575.96",
+            "+0.39%",
+            "4.79M"
+          ],
+          "composition": "The frame and the quote slip share the centre; then the chart card takes the centre and the frame shrinks to its left. Nothing touches an edge.",
+          "purpose": "The hook, the promise and the title in thirty seconds: he predicted the stock would rise the day after his death; it did, on an ordinary day; the video shows the machine that made it so.",
+          "assumes": [],
+          "establishes": [
+            "The 2017 prediction",
+            "2 December 2026: +0.39% on ordinary volume",
+            "A machine that does not need him",
+            "The mill"
+          ],
+          "link": "It began with a dying textile mill.",
+          "keep": [
+            "The price line of 2 December is the video's hero: it returns in the-day-after and closes the video",
+            "If the clip cannot be used: his 2017 photo in the frame, and the narrator reads the line"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0101\",\"say\":\"Omaha, twenty seventeen. A shareholder asks Warren Buffett what happens if the stock falls on the day he dies.\"},{\"id\":\"p0102\",\"pause\":\"CLIP, his voice (asset clip-if-i-died-tonight-2017, 6 May 2017): \\\"If I died tonight, I think the stock would go up tomorrow.\\\"\",\"seconds\":2.7},{\"id\":\"p0103\",\"say\":\"On the first of December, he died, at ninety-six.\"},{\"id\":\"p0104\",\"say\":\"The next morning his company, worth one point two trillion dollars, opened lower, and by the close it was up.\"},{\"id\":\"p0105\",\"say\":\"An ordinary day. He had spent sixty years building a machine that would not need him, and it began with a dying textile mill.\"}]",
+            "duration": 29.761,
+            "parts": [
+              {
+                "id": "p0101",
+                "start": 0,
+                "end": 7.557
+              },
+              {
+                "id": "p0102",
+                "start": 7.557,
+                "end": 11.177
+              },
+              {
+                "id": "p0103",
+                "start": 11.177,
+                "end": 14.714
+              },
+              {
+                "id": "p0104",
+                "start": 14.894,
+                "end": 21.677
+              },
+              {
+                "id": "p0105",
+                "start": 21.857,
+                "end": 29.411
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              7.557,
+              "His voice: clip-if-i-died-tonight-2017",
+              {
+                "part": "p0102",
+                "at": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "cigar-butt",
+          "title": "A dollar for seventy-five cents",
+          "short": "The cigar butt",
+          "start": 29.761,
+          "end": 53.821,
+          "category": "mill",
+          "chapter": "mill",
+          "camera": {
+            "shot": "The mill cut-out, then a paper scale beside it",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Travels along the paper from the chart to the mill; settles on the scale",
+            "transition": "The paper moves: no cut"
+          },
+          "narration": [
+            {
+              "id": "p0201",
+              "say": "Nineteen sixty-two. Buffett is thirty-two, and he buys what his teacher, Benjamin Graham, taught him to buy: companies nobody wants."
+            },
+            {
+              "id": "p0202",
+              "say": "Berkshire Hathaway is a New England textile mill, and it is dying. Its shares cost seven dollars fifty."
+            },
+            {
+              "id": "p0203",
+              "say": "But the cash and the cloth inside it come to more than ten dollars a share."
+            },
+            {
+              "id": "p0204",
+              "say": "Buffett called these cigar butts. Thrown away, with one free puff left in them."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"teacher\": A young Buffett, halftone cut-out, and beside him Graham's cut-out with the cover of The Intelligent Investor. A curved pencil arrow from the book to Buffett.",
+            "8.0s On \"mill\": The red-brick mill, a halftone cut-out with a white edge, takes the centre; a torn label taped on it: BERKSHIRE HATHAWAY · NEW BEDFORD. A tag flips onto it: $7.50.",
+            "14.4s On \"cloth\": A paper scale stands up beside the mill. On one pan the $7.50 tag. Onto the other drop a small stack of coins and a bolt of cloth with their own tag, $10.25; that pan sinks.",
+            "18.8s On \"cigar\": A cigar butt lies on the paper where the scale stood, one curl of smoke rising. The curl ends in a single coin that drops beside it."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"teacher\": A young Buffett, halftone cut-out, and beside him Graham's cut-out with the cover of The Intelligent Investor. A curved pencil arrow from the book to Buffett.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              7.971,
+              "On \"mill\": The red-brick mill, a halftone cut-out with a white edge, takes the centre; a torn label taped on it: BERKSHIRE HATHAWAY · NEW BEDFORD. A tag flips onto it: $7.50.",
+              {
+                "part": "p0202"
+              }
+            ],
+            [
+              14.415,
+              "On \"cloth\": A paper scale stands up beside the mill. On one pan the $7.50 tag. Onto the other drop a small stack of coins and a bolt of cloth with their own tag, $10.25; that pan sinks.",
+              {
+                "part": "p0203"
+              }
+            ],
+            [
+              18.838,
+              "On \"cigar\": A cigar butt lies on the paper where the scale stood, one curl of smoke rising. The curl ends in a single coin that drops beside it.",
+              {
+                "part": "p0204"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "1962",
+            "BERKSHIRE HATHAWAY · NEW BEDFORD",
+            "$7.50",
+            "$10.25"
+          ],
+          "composition": "One subject at a time in the centre: the two men, the mill, the scale, the cigar butt. Each leaves as the next arrives, except the mill, which steps back to the left.",
+          "purpose": "Price is not value: the mill cost less than what was inside it, and that is why he bought it.",
+          "assumes": [
+            "The mill"
+          ],
+          "establishes": [
+            "Graham's rule",
+            "The scale: price on one pan, worth on the other",
+            "Cigar butt"
+          ],
+          "link": "Two years on.",
+          "keep": [
+            "The scale returns once, in sees, tipped the other way",
+            "The mill keeps its place on the left through the chapter"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0201\",\"say\":\"Nineteen sixty-two. Buffett is thirty-two, and he buys what his teacher, Benjamin Graham, taught him to buy: companies nobody wants.\"},{\"id\":\"p0202\",\"say\":\"Berkshire Hathaway is a New England textile mill, and it is dying. Its shares cost seven dollars fifty.\"},{\"id\":\"p0203\",\"say\":\"But the cash and the cloth inside it come to more than ten dollars a share.\"},{\"id\":\"p0204\",\"say\":\"Buffett called these cigar butts. Thrown away, with one free puff left in them.\"}]",
+            "duration": 24.06,
+            "parts": [
+              {
+                "id": "p0201",
+                "start": 0,
+                "end": 7.791
+              },
+              {
+                "id": "p0202",
+                "start": 7.971,
+                "end": 14.235
+              },
+              {
+                "id": "p0203",
+                "start": 14.415,
+                "end": 18.658
+              },
+              {
+                "id": "p0204",
+                "start": 18.838,
+                "end": 23.71
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "an-eighth",
+          "title": "He chiseled me for an eighth",
+          "short": "The eighth",
+          "start": 53.821,
+          "end": 80.372,
+          "category": "mill",
+          "chapter": "mill",
+          "hero": true,
+          "camera": {
+            "shot": "A typed letter on the paper, the mill behind it to the left",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Pushes in on the price in the letter; pulls back for the clip frame",
+            "transition": "Continues on the same paper"
+          },
+          "narration": [
+            {
+              "id": "p0301",
+              "say": "Two years on, the mill's boss, Seabury Stanton, offers to buy the shares back. They agree on eleven dollars fifty."
+            },
+            {
+              "id": "p0302",
+              "say": "Then the letter arrives. Eleven and three-eighths."
+            },
+            {
+              "id": "p0303",
+              "say": "Twelve and a half cents less. Buffett is furious. He stops selling and starts buying, until he owns the company, and fires Stanton."
+            },
+            {
+              "id": "p0304",
+              "pause": "CLIP, his voice (asset clip-the-dumbest-stock-2010, CNBC, 18 October 2010): \"The dumbest stock I ever bought was, drum roll here, Berkshire Hathaway.\"",
+              "seconds": 6.3
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Stanton\": A pencilled note on a paper scrap: 1964 · $11.50, ringed in pencil. A name card beside it: SEABURY STANTON, PRESIDENT.",
+            "7.3s On \"letter\": A typed letter on Berkshire letterhead slides over the scrap. The camera goes to one line: 11 3/8. An amber marker rings the fraction.",
+            "11.2s On \"Twelve\": Between the pencilled 11.50 and the typed 11 3/8 a small tag flips: 12.5¢.",
+            "13.9s On \"buying\": A row of share certificates stacks up beside the letter, card by card, along a ruler marked 0 to 100%; it passes a notch marked CONTROL. Tag: MAY 1965.",
+            "16.6s On \"fires\": Stanton's name card slides off the paper.",
+            "19.4s The 2010 interview plays in a taped frame. His words set in serif on an aged slip beside it; the amber marker sweeps \"the dumbest stock I ever bought\"."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Stanton\": A pencilled note on a paper scrap: 1964 · $11.50, ringed in pencil. A name card beside it: SEABURY STANTON, PRESIDENT.",
+              {
+                "part": "p0301"
+              }
+            ],
+            [
+              7.256,
+              "On \"letter\": A typed letter on Berkshire letterhead slides over the scrap. The camera goes to one line: 11 3/8. An amber marker rings the fraction.",
+              {
+                "part": "p0302"
+              }
+            ],
+            [
+              11.178,
+              "On \"Twelve\": Between the pencilled 11.50 and the typed 11 3/8 a small tag flips: 12.5¢.",
+              {
+                "part": "p0303"
+              }
+            ],
+            [
+              13.902,
+              "On \"buying\": A row of share certificates stacks up beside the letter, card by card, along a ruler marked 0 to 100%; it passes a notch marked CONTROL. Tag: MAY 1965.",
+              {
+                "part": "p0303"
+              }
+            ],
+            [
+              16.627,
+              "On \"fires\": Stanton's name card slides off the paper.",
+              {
+                "part": "p0303"
+              }
+            ],
+            [
+              19.351,
+              "The 2010 interview plays in a taped frame. His words set in serif on an aged slip beside it; the amber marker sweeps \"the dumbest stock I ever bought\".",
+              {
+                "part": "p0304"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "1964",
+            "$11.50",
+            "SEABURY STANTON, PRESIDENT",
+            "11 3/8",
+            "12.5¢",
+            "CONTROL",
+            "MAY 1965",
+            "\"The dumbest stock I ever bought\""
+          ],
+          "composition": "The letter in the centre, large enough to read the one line; the certificates build to its right. The frame and the quote replace them for the clip.",
+          "purpose": "A company worth more than a trillion dollars was bought over an eighth of a dollar, in anger.",
+          "assumes": [
+            "The mill, bought cheap"
+          ],
+          "establishes": [
+            "The 12.5 cents",
+            "He controls Berkshire from May 1965",
+            "His own verdict: the dumbest stock"
+          ],
+          "link": "Because now he owns a business that eats money.",
+          "keep": [
+            "Stanton is a name card, not a face, unless a free photo is found",
+            "No hands: the letter slides, the marker draws itself"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0301\",\"say\":\"Two years on, the mill's boss, Seabury Stanton, offers to buy the shares back. They agree on eleven dollars fifty.\"},{\"id\":\"p0302\",\"say\":\"Then the letter arrives. Eleven and three-eighths.\"},{\"id\":\"p0303\",\"say\":\"Twelve and a half cents less. Buffett is furious. He stops selling and starts buying, until he owns the company, and fires Stanton.\"},{\"id\":\"p0304\",\"pause\":\"CLIP, his voice (asset clip-the-dumbest-stock-2010, CNBC, 18 October 2010): \\\"The dumbest stock I ever bought was, drum roll here, Berkshire Hathaway.\\\"\",\"seconds\":6.3}]",
+            "duration": 26.551,
+            "parts": [
+              {
+                "id": "p0301",
+                "start": 0,
+                "end": 7.076
+              },
+              {
+                "id": "p0302",
+                "start": 7.256,
+                "end": 10.998
+              },
+              {
+                "id": "p0303",
+                "start": 11.178,
+                "end": 19.351
+              },
+              {
+                "id": "p0304",
+                "start": 19.351,
+                "end": 26.551
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              19.351,
+              "His voice: clip-the-dumbest-stock-2010",
+              {
+                "part": "p0304",
+                "at": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "the-mill-eats",
+          "title": "A business that eats money",
+          "short": "The mill eats",
+          "start": 80.372,
+          "end": 97.687,
+          "category": "mill",
+          "chapter": "mill",
+          "camera": {
+            "shot": "The mill as a machine with a coin slot",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Holds on the mill; drifts right as the years run",
+            "transition": "Continues on the same paper"
+          },
+          "narration": [
+            {
+              "id": "p0401",
+              "say": "Because now he owns a business that eats money. Every dollar the mill earns goes back into looms, just to stand still."
+            },
+            {
+              "id": "p0402",
+              "say": "He keeps it running for twenty years. In nineteen eighty-five he shuts the looms for good."
+            },
+            {
+              "id": "p0403",
+              "say": "By his own count, that grudge cost two hundred billion dollars."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"eats\": The mill cut-out returns to the centre with a coin slot in its roof and a chute at its side. Coins drop in at the top; bolts of cloth come out of the chute; the coins the cloth earns roll straight back up into the slot. The tray marked OWNER beside it stays empty.",
+            "7.1s On \"eighty-five\": A strip of years runs under the mill, 1965 to 1985. The coins thin out. At 1985 the windows go dark and a red stamp lands across the mill: CLOSED.",
+            "12.7s On \"grudge\": The empty OWNER tray. A tag flips into it, tile by tile: −$200,000,000,000. A pencil note with a curved arrow: his own count, 2010."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"eats\": The mill cut-out returns to the centre with a coin slot in its roof and a chute at its side. Coins drop in at the top; bolts of cloth come out of the chute; the coins the cloth earns roll straight back up into the slot. The tray marked OWNER beside it stays empty.",
+              {
+                "part": "p0401"
+              }
+            ],
+            [
+              7.063,
+              "On \"eighty-five\": A strip of years runs under the mill, 1965 to 1985. The coins thin out. At 1985 the windows go dark and a red stamp lands across the mill: CLOSED.",
+              {
+                "part": "p0402"
+              }
+            ],
+            [
+              12.734,
+              "On \"grudge\": The empty OWNER tray. A tag flips into it, tile by tile: −$200,000,000,000. A pencil note with a curved arrow: his own count, 2010.",
+              {
+                "part": "p0403"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "OWNER",
+            "1965",
+            "1985",
+            "CLOSED",
+            "−$200,000,000,000",
+            "his own count, 2010"
+          ],
+          "composition": "The mill-machine in the centre, the empty tray to its right, the strip of years under both.",
+          "purpose": "Why cheap was a mistake: the mill took every dollar it made and gave the owner nothing.",
+          "assumes": [
+            "He owns the mill"
+          ],
+          "establishes": [
+            "A business that takes cash",
+            "The empty owner's tray",
+            "The mill closes in 1985"
+          ],
+          "link": "The man who talks him out of cigar butts.",
+          "keep": [
+            "The mill-machine comes back once, small, beside the candy box in sees"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0401\",\"say\":\"Because now he owns a business that eats money. Every dollar the mill earns goes back into looms, just to stand still.\"},{\"id\":\"p0402\",\"say\":\"He keeps it running for twenty years. In nineteen eighty-five he shuts the looms for good.\"},{\"id\":\"p0403\",\"say\":\"By his own count, that grudge cost two hundred billion dollars.\"}]",
+            "duration": 17.315,
+            "parts": [
+              {
+                "id": "p0401",
+                "start": 0,
+                "end": 6.883
+              },
+              {
+                "id": "p0402",
+                "start": 7.063,
+                "end": 12.554
+              },
+              {
+                "id": "p0403",
+                "start": 12.734,
+                "end": 16.965
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "munger",
+          "title": "Charlie Munger's rule",
+          "short": "Munger",
+          "start": 97.687,
+          "end": 111.051,
+          "category": "pivot",
+          "chapter": "pivot",
+          "camera": {
+            "shot": "Two men cut out, then two cards",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Travels right, off the mill, to clean paper",
+            "transition": "The paper moves: the mill leaves to the left"
+          },
+          "narration": [
+            {
+              "id": "p0501",
+              "say": "The man who talks him out of cigar butts is a lawyer from the same town, Charlie Munger."
+            },
+            {
+              "id": "p0502",
+              "say": "Munger's rule turns Graham's around. Stop buying bad businesses because they are cheap. Buy wonderful ones, and pay a fair price."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Munger\": Munger's halftone cut-out slides in beside Buffett's. A map pin between them: OMAHA.",
+            "5.7s On \"Stop\": Two cards under them. Left, navy: CHEAP & DYING, with a small grey mill. It slides back and dims.",
+            "9.3s On \"wonderful\": Right, cream with an amber edge: WONDERFUL & FAIRLY PRICED. It comes forward to the centre. Under it, in serif on an aged slip, the 1989 letter: \"…a wonderful company at a fair price…\"."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Munger\": Munger's halftone cut-out slides in beside Buffett's. A map pin between them: OMAHA.",
+              {
+                "part": "p0501"
+              }
+            ],
+            [
+              5.672,
+              "On \"Stop\": Two cards under them. Left, navy: CHEAP & DYING, with a small grey mill. It slides back and dims.",
+              {
+                "part": "p0502"
+              }
+            ],
+            [
+              9.343,
+              "On \"wonderful\": Right, cream with an amber edge: WONDERFUL & FAIRLY PRICED. It comes forward to the centre. Under it, in serif on an aged slip, the 1989 letter: \"…a wonderful company at a fair price…\".",
+              {
+                "part": "p0502"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "OMAHA",
+            "CHEAP & DYING",
+            "WONDERFUL & FAIRLY PRICED",
+            "\"It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.\" 1989"
+          ],
+          "composition": "The two men above, the two cards below; the card being spoken of is in the centre and larger.",
+          "purpose": "The pivot: from cheap businesses to good ones.",
+          "assumes": [
+            "Cigar butts",
+            "The mill's lesson"
+          ],
+          "establishes": [
+            "Munger",
+            "Wonderful and fairly priced"
+          ],
+          "link": "In nineteen seventy-two they try it.",
+          "keep": [
+            "The two cards are terms, not narration: they stay as the reference frames show them"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0501\",\"say\":\"The man who talks him out of cigar butts is a lawyer from the same town, Charlie Munger.\"},{\"id\":\"p0502\",\"say\":\"Munger's rule turns Graham's around. Stop buying bad businesses because they are cheap. Buy wonderful ones, and pay a fair price.\"}]",
+            "duration": 13.364,
+            "parts": [
+              {
+                "id": "p0501",
+                "start": 0,
+                "end": 5.492
+              },
+              {
+                "id": "p0502",
+                "start": 5.672,
+                "end": 13.014
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "sees",
+          "title": "A box of chocolates",
+          "short": "See's",
+          "start": 111.051,
+          "end": 140.151,
+          "category": "pivot",
+          "chapter": "pivot",
+          "hero": true,
+          "camera": {
+            "shot": "A box of See's chocolates, the scale beside it; then the box and the small mill side by side",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Pushes in on the box; pulls back to hold both machines",
+            "transition": "Continues on the same paper"
+          },
+          "narration": [
+            {
+              "id": "p0601",
+              "say": "In nineteen seventy-two they try it. See's Candies, a California chocolate maker, for twenty-five million dollars: three times what its shops and kitchens were worth on paper."
+            },
+            {
+              "id": "p0602",
+              "say": "But people love the chocolate. So See's can raise its price a little every year, and it needs almost no new money to do it."
+            },
+            {
+              "id": "p0603",
+              "say": "The mill took cash. The candy shop hands it over: more than two billion dollars since."
+            },
+            {
+              "id": "p0604",
+              "say": "That is the first part of the machine. Businesses that throw off cash, kept forever."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Candies\": A real box of See's chocolates, cut out, with the See's logo. A tag: 1972 · $25,000,000.",
+            "5.1s On \"three\": The scale from the mill stands up beside it, tipped the other way this time: the price pan is the heavy one, three weights to one.",
+            "10.4s On \"raise\": The scale leaves. On the box's own price sticker the number ticks up once for each year on a small strip of years; with every tick a coin rolls out of the box. Nothing goes in.",
+            "17.7s On \"mill\": The mill-machine slides in small on the left, coins still rolling back into its slot, its OWNER tray empty. On the right the candy box fills its OWNER tray, coin after coin.",
+            "20.6s On \"two\": The mill-machine leaves. A tag flips on the full tray: $2,000,000,000+.",
+            "23.6s On \"Businesses\": The tray's coins run along a groove in the paper to the right. Real logos of businesses Berkshire owns outright arrive along the groove, each adding its own coins: GEICO, BNSF, Dairy Queen, Duracell."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Candies\": A real box of See's chocolates, cut out, with the See's logo. A tag: 1972 · $25,000,000.",
+              {
+                "part": "p0601"
+              }
+            ],
+            [
+              5.086,
+              "On \"three\": The scale from the mill stands up beside it, tipped the other way this time: the price pan is the heavy one, three weights to one.",
+              {
+                "part": "p0601"
+              }
+            ],
+            [
+              10.353,
+              "On \"raise\": The scale leaves. On the box's own price sticker the number ticks up once for each year on a small strip of years; with every tick a coin rolls out of the box. Nothing goes in.",
+              {
+                "part": "p0602"
+              }
+            ],
+            [
+              17.728,
+              "On \"mill\": The mill-machine slides in small on the left, coins still rolling back into its slot, its OWNER tray empty. On the right the candy box fills its OWNER tray, coin after coin.",
+              {
+                "part": "p0603"
+              }
+            ],
+            [
+              20.582,
+              "On \"two\": The mill-machine leaves. A tag flips on the full tray: $2,000,000,000+.",
+              {
+                "part": "p0603"
+              }
+            ],
+            [
+              23.616,
+              "On \"Businesses\": The tray's coins run along a groove in the paper to the right. Real logos of businesses Berkshire owns outright arrive along the groove, each adding its own coins: GEICO, BNSF, Dairy Queen, Duracell.",
+              {
+                "part": "p0604"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "See's Candies logo",
+            "1972 · $25,000,000",
+            "OWNER",
+            "$2,000,000,000+",
+            "GEICO, BNSF, Dairy Queen, Duracell logos"
+          ],
+          "composition": "The box in the centre. For the comparison the mill is small on the left and the box large on the right, a tray under each.",
+          "purpose": "Two machines side by side: one needs coins fed in, one pays coins out. The first part of the machine.",
+          "assumes": [
+            "The mill-machine and its empty tray",
+            "The scale"
+          ],
+          "establishes": [
+            "See's Candies",
+            "A business that pays its owner",
+            "Part one: businesses that throw off cash"
+          ],
+          "link": "The second part is where the money to buy them came from.",
+          "keep": [
+            "The groove of coins leads to the next chapter's station",
+            "The candy box returns small in the-handover and teacher"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0601\",\"say\":\"In nineteen seventy-two they try it. See's Candies, a California chocolate maker, for twenty-five million dollars: three times what its shops and kitchens were worth on paper.\"},{\"id\":\"p0602\",\"say\":\"But people love the chocolate. So See's can raise its price a little every year, and it needs almost no new money to do it.\"},{\"id\":\"p0603\",\"say\":\"The mill took cash. The candy shop hands it over: more than two billion dollars since.\"},{\"id\":\"p0604\",\"say\":\"That is the first part of the machine. Businesses that throw off cash, kept forever.\"}]",
+            "duration": 29.1,
+            "parts": [
+              {
+                "id": "p0601",
+                "start": 0,
+                "end": 10.173
+              },
+              {
+                "id": "p0602",
+                "start": 10.353,
+                "end": 17.548
+              },
+              {
+                "id": "p0603",
+                "start": 17.728,
+                "end": 23.436
+              },
+              {
+                "id": "p0604",
+                "start": 23.616,
+                "end": 28.75
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "paid-first",
+          "title": "An insurer is paid first",
+          "short": "Paid first",
+          "start": 140.151,
+          "end": 162.452,
+          "category": "float",
+          "chapter": "float",
+          "camera": {
+            "shot": "A small insurer's card; then a crowd of small cars and houses and a glass tank",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Travels right along the groove of coins to the tank",
+            "transition": "The paper moves: no cut"
+          },
+          "narration": [
+            {
+              "id": "p0701",
+              "say": "The second part is where the money to buy them came from. In nineteen sixty-seven he buys a small Omaha insurer, National Indemnity, for eight point six million dollars."
+            },
+            {
+              "id": "p0702",
+              "say": "An insurer is paid first. Thousands of drivers send in their premiums today."
+            },
+            {
+              "id": "p0703",
+              "say": "One driver pays a thousand dollars this January. The crash, if it ever comes, may be years away."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Indemnity\": A logo card: National Indemnity Company. A tag: 1967 · $8.6M.",
+            "10.4s On \"premiums\": Rows of small cut-out cars and houses fill the left of the paper. From each a green bill lifts off and they stream, a few a second, into a tap over an empty glass tank. The level begins to rise.",
+            "15.7s On \"driver\": One car in the crowd is ringed in amber; its bill carries a tag, $1,000 · JAN, and drops into the tank.",
+            "18.8s On \"crash\": A calendar strip lies between the tap and a drain at the tank's foot. Its leaves turn, year after year; then the ringed car tips over, and a single bill leaves by the drain toward it."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Indemnity\": A logo card: National Indemnity Company. A tag: 1967 · $8.6M.",
+              {
+                "part": "p0701"
+              }
+            ],
+            [
+              10.42,
+              "On \"premiums\": Rows of small cut-out cars and houses fill the left of the paper. From each a green bill lifts off and they stream, a few a second, into a tap over an empty glass tank. The level begins to rise.",
+              {
+                "part": "p0702"
+              }
+            ],
+            [
+              15.717,
+              "On \"driver\": One car in the crowd is ringed in amber; its bill carries a tag, $1,000 · JAN, and drops into the tank.",
+              {
+                "part": "p0703"
+              }
+            ],
+            [
+              18.834,
+              "On \"crash\": A calendar strip lies between the tap and a drain at the tank's foot. Its leaves turn, year after year; then the ringed car tips over, and a single bill leaves by the drain toward it.",
+              {
+                "part": "p0703"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "National Indemnity Company logo",
+            "1967 · $8.6M",
+            "$1,000 · JAN"
+          ],
+          "composition": "The crowd on the left third, the tank in the centre and the largest thing in frame, the drain and its calendar to the lower right.",
+          "purpose": "The order of events in insurance: the money comes in long before it goes out.",
+          "assumes": [
+            "Businesses that need buying"
+          ],
+          "establishes": [
+            "National Indemnity",
+            "The tank: a tap in, a drain out",
+            "Premiums now, claims later"
+          ],
+          "link": "In between, the money sits there.",
+          "keep": [
+            "The bills are green; coins are what a business earns. Never mixed"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0701\",\"say\":\"The second part is where the money to buy them came from. In nineteen sixty-seven he buys a small Omaha insurer, National Indemnity, for eight point six million dollars.\"},{\"id\":\"p0702\",\"say\":\"An insurer is paid first. Thousands of drivers send in their premiums today.\"},{\"id\":\"p0703\",\"say\":\"One driver pays a thousand dollars this January. The crash, if it ever comes, may be years away.\"}]",
+            "duration": 22.301,
+            "parts": [
+              {
+                "id": "p0701",
+                "start": 0,
+                "end": 10.24
+              },
+              {
+                "id": "p0702",
+                "start": 10.42,
+                "end": 15.537
+              },
+              {
+                "id": "p0703",
+                "start": 15.717,
+                "end": 21.951
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "the-tank",
+          "title": "Float",
+          "short": "The tank",
+          "start": 162.452,
+          "end": 195.883,
+          "category": "float",
+          "chapter": "float",
+          "hero": true,
+          "camera": {
+            "shot": "The tank, close",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "A slow push in on the level; pulls back for the clip frame",
+            "transition": "Continues on the same paper"
+          },
+          "narration": [
+            {
+              "id": "p0801",
+              "say": "In between, the money sits in the insurer's hands. It belongs to the customers, but he gets to invest it. The industry calls it float."
+            },
+            {
+              "id": "p0802",
+              "say": "And as long as new premiums arrive as fast as claims go out, the tank never empties."
+            },
+            {
+              "id": "p0803",
+              "pause": "CLIP, his voice (asset clip-the-float-2000, 2000 annual meeting): \"The float in no way is limited to fixed-income securities. The float is really available for anything that we feel is the most intelligent at any given time.\"",
+              "seconds": 10
+            },
+            {
+              "id": "p0804",
+              "say": "It gets better. A bank pays interest on the money it holds. When Berkshire's insurers take in more premiums than they pay out in claims, they are paid to hold it."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"float\": The level in the tank holds. A marker line on the glass with a tag: $19M · 1967. A label is printed on the tank as the word is said: FLOAT.",
+            "8.3s On \"never\": One bill drops in at the tap exactly as one leaves by the drain, again and again; the level does not move.",
+            "13.3s The 2000 meeting plays in a taped frame to the left of the tank; the tank keeps its slow in-and-out beside it.",
+            "24.2s On \"bank\": Beside the tank a small bank card: a coin leaves the bank toward its depositor, an arrow marked INTEREST.",
+            "28.6s On \"paid\": At Berkshire's tank the tap runs a little faster than the drain. The extra bill does not raise the level: it drops into a tray marked OWNER."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"float\": The level in the tank holds. A marker line on the glass with a tag: $19M · 1967. A label is printed on the tank as the word is said: FLOAT.",
+              {
+                "part": "p0801"
+              }
+            ],
+            [
+              8.333,
+              "On \"never\": One bill drops in at the tap exactly as one leaves by the drain, again and again; the level does not move.",
+              {
+                "part": "p0802"
+              }
+            ],
+            [
+              13.335,
+              "The 2000 meeting plays in a taped frame to the left of the tank; the tank keeps its slow in-and-out beside it.",
+              {
+                "part": "p0803"
+              }
+            ],
+            [
+              24.215,
+              "On \"bank\": Beside the tank a small bank card: a coin leaves the bank toward its depositor, an arrow marked INTEREST.",
+              {
+                "part": "p0804"
+              }
+            ],
+            [
+              28.648,
+              "On \"paid\": At Berkshire's tank the tap runs a little faster than the drain. The extra bill does not raise the level: it drops into a tray marked OWNER.",
+              {
+                "part": "p0804"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "$19M · 1967",
+            "FLOAT",
+            "INTEREST",
+            "OWNER"
+          ],
+          "composition": "The tank fills the centre; the tap top left, the drain bottom right, the owner's tray under the tap.",
+          "purpose": "What float is: other people's money that he holds and invests, that never runs out while premiums keep coming, and that he is paid to hold.",
+          "assumes": [
+            "The tank, the tap, the drain"
+          ],
+          "establishes": [
+            "Float",
+            "A level that holds",
+            "Paid to hold it"
+          ],
+          "link": "So he adds more tanks.",
+          "keep": [
+            "The level must visibly hold while bills pass through: that is the whole idea",
+            "FLOAT is a term label: it comes on its word and stays on the tank"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0801\",\"say\":\"In between, the money sits in the insurer's hands. It belongs to the customers, but he gets to invest it. The industry calls it float.\"},{\"id\":\"p0802\",\"say\":\"And as long as new premiums arrive as fast as claims go out, the tank never empties.\"},{\"id\":\"p0803\",\"pause\":\"CLIP, his voice (asset clip-the-float-2000, 2000 annual meeting): \\\"The float in no way is limited to fixed-income securities. The float is really available for anything that we feel is the most intelligent at any given time.\\\"\",\"seconds\":10},{\"id\":\"p0804\",\"say\":\"It gets better. A bank pays interest on the money it holds. When Berkshire's insurers take in more premiums than they pay out in claims, they are paid to hold it.\"}]",
+            "duration": 33.431,
+            "parts": [
+              {
+                "id": "p0801",
+                "start": 0,
+                "end": 8.153
+              },
+              {
+                "id": "p0802",
+                "start": 8.333,
+                "end": 13.335
+              },
+              {
+                "id": "p0803",
+                "start": 13.335,
+                "end": 24.215
+              },
+              {
+                "id": "p0804",
+                "start": 24.215,
+                "end": 33.081
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              13.335,
+              "His voice: clip-the-float-2000",
+              {
+                "part": "p0803",
+                "at": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "the-pipe",
+          "title": "A pipe to everything he buys",
+          "short": "The pipe",
+          "start": 195.883,
+          "end": 221.455,
+          "category": "float",
+          "chapter": "float",
+          "camera": {
+            "shot": "Three tanks joined, a gauge, then a pipe running right",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Pulls back to hold the tanks; then follows the pipe to the right",
+            "transition": "Continues on the same paper"
+          },
+          "narration": [
+            {
+              "id": "p0901",
+              "say": "So he adds more tanks. GEICO. Reinsurance. The level climbs from nineteen million dollars to a hundred and seventy-eight billion."
+            },
+            {
+              "id": "p0902",
+              "say": "And a pipe runs from the tank to everything he buys: Coca-Cola in nineteen eighty-eight, the BNSF railroad in twenty ten, Apple in twenty sixteen."
+            },
+            {
+              "id": "p0903",
+              "say": "Free money, arriving every day, pointed at wonderful businesses. One part is left, and it is the slowest."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"tanks\": Two more tanks join the first by short pipes, each under its real logo: GEICO, General Re. A gauge beside them climbs; its tag flips from $19M to $178.5B · SEPT 2026.",
+            "8.1s On \"pipe\": A green pipe leaves the tanks to the right. Along it three stops light on their words: a Coca-Cola bottle cut-out, 1988; a halftone BNSF freight train, 2010; the Apple logo, 2016.",
+            "17.6s On \"Free\": The view pulls back: crowd, tap, tanks, pipe and the three stops in one line, bills moving through all of it. Then the pipe's far end runs on to bare paper, toward a slope."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"tanks\": Two more tanks join the first by short pipes, each under its real logo: GEICO, General Re. A gauge beside them climbs; its tag flips from $19M to $178.5B · SEPT 2026.",
+              {
+                "part": "p0901"
+              }
+            ],
+            [
+              8.057,
+              "On \"pipe\": A green pipe leaves the tanks to the right. Along it three stops light on their words: a Coca-Cola bottle cut-out, 1988; a halftone BNSF freight train, 2010; the Apple logo, 2016.",
+              {
+                "part": "p0902"
+              }
+            ],
+            [
+              17.64,
+              "On \"Free\": The view pulls back: crowd, tap, tanks, pipe and the three stops in one line, bills moving through all of it. Then the pipe's far end runs on to bare paper, toward a slope.",
+              {
+                "part": "p0903"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "GEICO logo",
+            "General Re logo",
+            "$19M",
+            "$178.5B · SEPT 2026",
+            "Coca-Cola 1988",
+            "BNSF 2010",
+            "Apple 2016"
+          ],
+          "composition": "The tanks left of centre, the pipe carrying the eye right; each stop is central as it is named.",
+          "purpose": "The scale of the float, and what it paid for. The second part of the machine.",
+          "assumes": [
+            "Float",
+            "Wonderful businesses"
+          ],
+          "establishes": [
+            "$19 million to $178.5 billion",
+            "The pipe from the float to what he buys",
+            "Part two: money that costs nothing"
+          ],
+          "link": "One part is left, and it is the slowest.",
+          "keep": [
+            "The tank returns small in the-handover and teacher, still running"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p0901\",\"say\":\"So he adds more tanks. GEICO. Reinsurance. The level climbs from nineteen million dollars to a hundred and seventy-eight billion.\"},{\"id\":\"p0902\",\"say\":\"And a pipe runs from the tank to everything he buys: Coca-Cola in nineteen eighty-eight, the BNSF railroad in twenty ten, Apple in twenty sixteen.\"},{\"id\":\"p0903\",\"say\":\"Free money, arriving every day, pointed at wonderful businesses. One part is left, and it is the slowest.\"}]",
+            "duration": 25.572,
+            "parts": [
+              {
+                "id": "p0901",
+                "start": 0,
+                "end": 7.877
+              },
+              {
+                "id": "p0902",
+                "start": 8.057,
+                "end": 17.46
+              },
+              {
+                "id": "p0903",
+                "start": 17.64,
+                "end": 25.222
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "three-shares",
+          "title": "Three shares at eleven",
+          "short": "Three shares",
+          "start": 221.455,
+          "end": 238.051,
+          "category": "time",
+          "chapter": "time",
+          "camera": {
+            "shot": "A share certificate with a small pencilled chart on it",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Travels right, off the pipe; pushes in on the certificate",
+            "transition": "The paper moves: no cut"
+          },
+          "narration": [
+            {
+              "id": "p1001",
+              "say": "He learned it at eleven. In nineteen forty-two he bought his first three shares, Cities Service, at thirty-eight dollars."
+            },
+            {
+              "id": "p1002",
+              "say": "The price fell to twenty-seven. When it crawled back to forty, he sold, relieved."
+            },
+            {
+              "id": "p1003",
+              "say": "Then it went to two hundred and two."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"three\": A photo of Buffett as a boy, cut out, beside an old share certificate: CITIES SERVICE. A tag: 1942 · 3 SHARES · $38.",
+            "8.1s On \"fell\": A pencil line draws itself across the certificate: from 38 down to 27, back up to 40. A red stamp at 40: SOLD.",
+            "13.7s On \"two\": The pencil line keeps going after the stamp, up and off the top of the certificate onto the paper above, to a tag far over the stamp: $202."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"three\": A photo of Buffett as a boy, cut out, beside an old share certificate: CITIES SERVICE. A tag: 1942 · 3 SHARES · $38.",
+              {
+                "part": "p1001"
+              }
+            ],
+            [
+              8.137,
+              "On \"fell\": A pencil line draws itself across the certificate: from 38 down to 27, back up to 40. A red stamp at 40: SOLD.",
+              {
+                "part": "p1002"
+              }
+            ],
+            [
+              13.708,
+              "On \"two\": The pencil line keeps going after the stamp, up and off the top of the certificate onto the paper above, to a tag far over the stamp: $202.",
+              {
+                "part": "p1003"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "CITIES SERVICE",
+            "1942 · 3 SHARES · $38",
+            "27",
+            "40",
+            "SOLD",
+            "$202"
+          ],
+          "composition": "The certificate in the centre; the line leaving it upward is the event, so there is clear paper above.",
+          "purpose": "The cost of not waiting, learned on his first trade.",
+          "assumes": [
+            "Buffett the investor"
+          ],
+          "establishes": [
+            "Selling too early",
+            "Patience as the lesson"
+          ],
+          "link": "So he stays out of the noise.",
+          "keep": [
+            "The boy's photo only if a free one is found; otherwise the certificate alone"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1001\",\"say\":\"He learned it at eleven. In nineteen forty-two he bought his first three shares, Cities Service, at thirty-eight dollars.\"},{\"id\":\"p1002\",\"say\":\"The price fell to twenty-seven. When it crawled back to forty, he sold, relieved.\"},{\"id\":\"p1003\",\"say\":\"Then it went to two hundred and two.\"}]",
+            "duration": 16.596,
+            "parts": [
+              {
+                "id": "p1001",
+                "start": 0,
+                "end": 7.957
+              },
+              {
+                "id": "p1002",
+                "start": 8.137,
+                "end": 13.528
+              },
+              {
+                "id": "p1003",
+                "start": 13.708,
+                "end": 16.246
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "omaha",
+          "title": "Out of the noise",
+          "short": "Omaha",
+          "start": 238.051,
+          "end": 258.166,
+          "category": "time",
+          "chapter": "time",
+          "camera": {
+            "shot": "A taped film frame; then two photos side by side",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Holds on the frame; slides to the two photos",
+            "transition": "Continues on the same paper"
+          },
+          "narration": [
+            {
+              "id": "p1101",
+              "pause": "CLIP, his voice (asset clip-facts-not-stimulation-1985, PBS, 1985): \"Unlike Wall Street, you'll notice we don't have fifty people coming up and whispering in our ear that we should be doing this or that this afternoon.\" (Interviewer: \"You appreciate the lack of stimulation here?\") \"I like the lack of stimulation. We get facts, not stimulation here.\"",
+              "seconds": 11.5
+            },
+            {
+              "id": "p1102",
+              "say": "So he stays out of the noise. The same house in Omaha since nineteen fifty-eight. The same office. He reads, and he waits."
+            }
+          ],
+          "visuals": [
+            "0.0s The 1985 footage plays in a taped frame: Buffett at 54, walking along an Omaha street beside the interviewer as he talks. A tag under it: OMAHA · 1985.",
+            "12.4s On \"house\": Two photos. Left, a halftone of a packed trading floor, tag NEW YORK. Right, his Omaha house in soft colour, an amber marker frame around it, tag OMAHA · SINCE 1958.",
+            "16.1s On \"reads\": The trading floor photo slides off. A stack of annual reports settles beside the house, its top page turning slowly."
+          ],
+          "beats": [
+            [
+              0,
+              "The 1985 footage plays in a taped frame: Buffett at 54, walking along an Omaha street beside the interviewer as he talks. A tag under it: OMAHA · 1985.",
+              {
+                "part": "p1101"
+              }
+            ],
+            [
+              12.42,
+              "On \"house\": Two photos. Left, a halftone of a packed trading floor, tag NEW YORK. Right, his Omaha house in soft colour, an amber marker frame around it, tag OMAHA · SINCE 1958.",
+              {
+                "part": "p1102"
+              }
+            ],
+            [
+              16.093,
+              "On \"reads\": The trading floor photo slides off. A stack of annual reports settles beside the house, its top page turning slowly.",
+              {
+                "part": "p1102"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "OMAHA · 1985",
+            "NEW YORK",
+            "OMAHA · SINCE 1958"
+          ],
+          "composition": "The frame central for the clip; then the two photos equal in size, and the house alone in the centre.",
+          "purpose": "How he made himself able to wait: by living away from the market.",
+          "assumes": [
+            "Patience as the lesson"
+          ],
+          "establishes": [
+            "Omaha, the same house since 1958"
+          ],
+          "link": "He called it a snowball.",
+          "keep": [
+            "The house photo is the only colour photograph in the video"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1101\",\"pause\":\"CLIP, his voice (asset clip-facts-not-stimulation-1985, PBS, 1985): \\\"Unlike Wall Street, you'll notice we don't have fifty people coming up and whispering in our ear that we should be doing this or that this afternoon.\\\" (Interviewer: \\\"You appreciate the lack of stimulation here?\\\") \\\"I like the lack of stimulation. We get facts, not stimulation here.\\\"\",\"seconds\":11.5},{\"id\":\"p1102\",\"say\":\"So he stays out of the noise. The same house in Omaha since nineteen fifty-eight. The same office. He reads, and he waits.\"}]",
+            "duration": 20.115,
+            "parts": [
+              {
+                "id": "p1101",
+                "start": 0,
+                "end": 12.42
+              },
+              {
+                "id": "p1102",
+                "start": 12.42,
+                "end": 19.765
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              0,
+              "His voice: clip-facts-not-stimulation-1985",
+              {
+                "part": "p1101",
+                "at": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "the-snowball",
+          "title": "A really long hill",
+          "short": "The snowball",
+          "start": 258.166,
+          "end": 285.052,
+          "category": "time",
+          "chapter": "time",
+          "hero": true,
+          "camera": {
+            "shot": "A long paper slope marked in ages, a snowball rolling down it",
+            "angle": "From the side, level with the slope, the paper as the backdrop",
+            "move": "Follows the ball down the hill; at the foot pulls far back to hold the whole hill",
+            "transition": "The house photo slides up and off; the slope is drawn under it"
+          },
+          "narration": [
+            {
+              "id": "p1201",
+              "say": "He called it a snowball. You need wet snow, and a really long hill."
+            },
+            {
+              "id": "p1202",
+              "say": "Berkshire grew at about twenty percent a year. For the first twenty years, that looks like almost nothing."
+            },
+            {
+              "id": "p1203",
+              "say": "At fifty, he has less than one percent of the fortune he will end with. At sixty-five, still only a few percent."
+            },
+            {
+              "id": "p1204",
+              "say": "Everything else arrives after most people have retired."
+            },
+            {
+              "id": "p1205",
+              "say": "Sixty years at that rate turns one dollar into more than fifty thousand."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"snowball\": A long hill of torn white paper runs from the top left to the bottom right, age marks along it: 11, 35, 50, 65, 96. At the top, a paper snowball the size of a coin.",
+            "4.3s On \"twenty\": The ball rolls from 35 to 50, picking up a thin layer each turn; it is barely bigger. A small tag rides above it: ×1.2 A YEAR.",
+            "10.4s On \"fifty\": The ball passes the 50 mark: a ring on it shows how much of the final ball it is, a sliver, tag 1%. It passes 65: the ring is a thin wedge.",
+            "18.3s On \"Everything\": From 65 to 96 the ball swells with every turn until it stands taller than the hill behind it. The view pulls back to fit it.",
+            "20.0s On \"retired\": A green line draws itself through the path the ball's top took: flat, then nearly straight up. A tag at the bend: 99% AFTER 50.",
+            "21.9s On \"dollar\": At the foot of the hill a single dollar bill, and beside it a stack as tall as the ball. Tag: $1 → $55,000 · 1965–2024."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"snowball\": A long hill of torn white paper runs from the top left to the bottom right, age marks along it: 11, 35, 50, 65, 96. At the top, a paper snowball the size of a coin.",
+              {
+                "part": "p1201"
+              }
+            ],
+            [
+              4.335,
+              "On \"twenty\": The ball rolls from 35 to 50, picking up a thin layer each turn; it is barely bigger. A small tag rides above it: ×1.2 A YEAR.",
+              {
+                "part": "p1202"
+              }
+            ],
+            [
+              10.396,
+              "On \"fifty\": The ball passes the 50 mark: a ring on it shows how much of the final ball it is, a sliver, tag 1%. It passes 65: the ring is a thin wedge.",
+              {
+                "part": "p1203"
+              }
+            ],
+            [
+              18.267,
+              "On \"Everything\": From 65 to 96 the ball swells with every turn until it stands taller than the hill behind it. The view pulls back to fit it.",
+              {
+                "part": "p1204"
+              }
+            ],
+            [
+              19.996,
+              "On \"retired\": A green line draws itself through the path the ball's top took: flat, then nearly straight up. A tag at the bend: 99% AFTER 50.",
+              {
+                "part": "p1204"
+              }
+            ],
+            [
+              21.904,
+              "On \"dollar\": At the foot of the hill a single dollar bill, and beside it a stack as tall as the ball. Tag: $1 → $55,000 · 1965–2024.",
+              {
+                "part": "p1205"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "11",
+            "35",
+            "50",
+            "65",
+            "96",
+            "×1.2 A YEAR",
+            "1%",
+            "99% AFTER 50",
+            "$1 → $55,000 · 1965–2024"
+          ],
+          "composition": "The ball is always the subject and central; the hill carries the ages. The last frame holds the small ball's start and the huge ball in one picture.",
+          "purpose": "Compounding seen as a thing: almost nothing for decades, then nearly all of it at the end. The third part of the machine.",
+          "assumes": [
+            "He waits"
+          ],
+          "establishes": [
+            "About 20% a year",
+            "99% of the fortune after 50",
+            "Part three: a very long time"
+          ],
+          "link": "Which leaves the builder.",
+          "keep": [
+            "The curve comes only after the ball has shown it",
+            "The snowball returns small in teacher"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1201\",\"say\":\"He called it a snowball. You need wet snow, and a really long hill.\"},{\"id\":\"p1202\",\"say\":\"Berkshire grew at about twenty percent a year. For the first twenty years, that looks like almost nothing.\"},{\"id\":\"p1203\",\"say\":\"At fifty, he has less than one percent of the fortune he will end with. At sixty-five, still only a few percent.\"},{\"id\":\"p1204\",\"say\":\"Everything else arrives after most people have retired.\"},{\"id\":\"p1205\",\"say\":\"Sixty years at that rate turns one dollar into more than fifty thousand.\"}]",
+            "duration": 26.886,
+            "parts": [
+              {
+                "id": "p1201",
+                "start": 0,
+                "end": 4.155
+              },
+              {
+                "id": "p1202",
+                "start": 4.335,
+                "end": 10.216
+              },
+              {
+                "id": "p1203",
+                "start": 10.396,
+                "end": 18.087
+              },
+              {
+                "id": "p1204",
+                "start": 18.267,
+                "end": 21.724
+              },
+              {
+                "id": "p1205",
+                "start": 21.904,
+                "end": 26.536
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "the-fright",
+          "title": "The fright",
+          "short": "The fright",
+          "start": 285.052,
+          "end": 299.767,
+          "category": "exit",
+          "chapter": "exit",
+          "camera": {
+            "shot": "A long timeline with three pins; the first pin's chart card",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Travels right from the hill to the timeline; pushes in on the first pin",
+            "transition": "The paper moves: no cut"
+          },
+          "narration": [
+            {
+              "id": "p1301",
+              "say": "Which leaves the builder. On the third of May, twenty twenty-five, at ninety-four, he tells the annual meeting he will step down as chief executive."
+            },
+            {
+              "id": "p1302",
+              "say": "On Monday the stock falls five percent, on three times the usual trading. That was the fright."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"May\": A black line across the paper with three empty pins. A halftone of the packed Omaha arena over the first pin. Tag: 3 MAY 2025.",
+            "8.3s On \"falls\": A graph-paper card under the first pin, drawn as the opening's card was: BRK.B, 5 MAY 2025. The green line drops from 539.80 to 512.15. A navy tag: −5.1%.",
+            "11.3s On \"three\": Its volume bar rises under it, three times the height of the grey bars beside it: 16.4M."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"May\": A black line across the paper with three empty pins. A halftone of the packed Omaha arena over the first pin. Tag: 3 MAY 2025.",
+              {
+                "part": "p1301"
+              }
+            ],
+            [
+              8.299,
+              "On \"falls\": A graph-paper card under the first pin, drawn as the opening's card was: BRK.B, 5 MAY 2025. The green line drops from 539.80 to 512.15. A navy tag: −5.1%.",
+              {
+                "part": "p1302"
+              }
+            ],
+            [
+              11.332,
+              "On \"three\": Its volume bar rises under it, three times the height of the grey bars beside it: 16.4M.",
+              {
+                "part": "p1302"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "3 MAY 2025",
+            "BRK.B",
+            "5 MAY 2025",
+            "539.80",
+            "512.15",
+            "−5.1%",
+            "16.4M"
+          ],
+          "composition": "The timeline runs across the lower third; the pin being told has its card above it in the centre.",
+          "purpose": "The honest part: the market did take fright at losing him, nineteen months before he died.",
+          "assumes": [
+            "The opening's chart card and its volume bars"
+          ],
+          "establishes": [
+            "Three exits on one line",
+            "Exit one: −5.1% on three times the volume"
+          ],
+          "link": "Then he does it slowly.",
+          "keep": [
+            "Every exit's card is drawn the same way as the opening's, so they can be compared at a glance"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1301\",\"say\":\"Which leaves the builder. On the third of May, twenty twenty-five, at ninety-four, he tells the annual meeting he will step down as chief executive.\"},{\"id\":\"p1302\",\"say\":\"On Monday the stock falls five percent, on three times the usual trading. That was the fright.\"}]",
+            "duration": 14.715,
+            "parts": [
+              {
+                "id": "p1301",
+                "start": 0,
+                "end": 8.119
+              },
+              {
+                "id": "p1302",
+                "start": 8.299,
+                "end": 14.365
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "the-handover",
+          "title": "Then he does it slowly",
+          "short": "The hand-over",
+          "start": 299.767,
+          "end": 332.058,
+          "category": "exit",
+          "chapter": "exit",
+          "camera": {
+            "shot": "The second pin; then a field of dots",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Slides along the timeline to the second pin; pulls back for the field of dots",
+            "transition": "Continues on the same paper"
+          },
+          "narration": [
+            {
+              "id": "p1401",
+              "say": "Then he does it slowly. In January, Greg Abel, who ran the energy businesses for years, becomes chief executive."
+            },
+            {
+              "id": "p1402",
+              "say": "In September, Buffett hands the chair to his son Howard, and goes home. His friend says he spent the evenings on YouTube, watching nineteen-fifties commercials."
+            },
+            {
+              "id": "p1403",
+              "say": "And nothing stops. Nearly four hundred thousand people work for Berkshire. Its head office has about twenty-five."
+            },
+            {
+              "id": "p1404",
+              "say": "The railroad, the insurers and the candy shops were never run from Omaha. The float still arrives. The businesses still earn."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Abel\": Greg Abel's halftone cut-out over the line between the first and second pins. Tag: 1 JAN 2026 · CEO.",
+            "7.6s On \"Howard\": Howard Buffett's cut-out over the second pin. Tag: 18 SEP 2026 · CHAIR.",
+            "12.1s On \"YouTube\": A small tablet on the paper beside the pin, a black-and-white 1950s commercial playing on it under the YouTube logo.",
+            "16.7s On \"thousand\": The cut-outs and the tablet leave. A field of small dots pours onto the paper and settles into blocks, each block under a real logo: BNSF, GEICO, See's, Dairy Queen, Duracell. Tag: 387,800.",
+            "20.1s On \"office\": One tiny cluster of dots is ringed in amber at the edge of the field. Tag: 25.",
+            "23.8s On \"float\": The amber ring fades out, and every block keeps moving. Among the blocks, small: the tank, its tap still running, and the candy box, still dropping coins into its tray."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Abel\": Greg Abel's halftone cut-out over the line between the first and second pins. Tag: 1 JAN 2026 · CEO.",
+              {
+                "part": "p1401"
+              }
+            ],
+            [
+              7.648,
+              "On \"Howard\": Howard Buffett's cut-out over the second pin. Tag: 18 SEP 2026 · CHAIR.",
+              {
+                "part": "p1402"
+              }
+            ],
+            [
+              12.072,
+              "On \"YouTube\": A small tablet on the paper beside the pin, a black-and-white 1950s commercial playing on it under the YouTube logo.",
+              {
+                "part": "p1402"
+              }
+            ],
+            [
+              16.676,
+              "On \"thousand\": The cut-outs and the tablet leave. A field of small dots pours onto the paper and settles into blocks, each block under a real logo: BNSF, GEICO, See's, Dairy Queen, Duracell. Tag: 387,800.",
+              {
+                "part": "p1403"
+              }
+            ],
+            [
+              20.134,
+              "On \"office\": One tiny cluster of dots is ringed in amber at the edge of the field. Tag: 25.",
+              {
+                "part": "p1403"
+              }
+            ],
+            [
+              23.771,
+              "On \"float\": The amber ring fades out, and every block keeps moving. Among the blocks, small: the tank, its tap still running, and the candy box, still dropping coins into its tray.",
+              {
+                "part": "p1404"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "1 JAN 2026 · CEO",
+            "18 SEP 2026 · CHAIR",
+            "YouTube logo",
+            "BNSF, GEICO, See's, Dairy Queen, Duracell logos",
+            "387,800",
+            "25"
+          ],
+          "composition": "The pin being told is central. The field of dots then fills the frame edge to edge inside a margin, the ringed 25 near its lower right.",
+          "purpose": "Why nothing had to change: the hand-over was finished, and the businesses were never run from the head office.",
+          "assumes": [
+            "The timeline",
+            "The tank",
+            "The candy box"
+          ],
+          "establishes": [
+            "Abel is chief executive",
+            "Howard Buffett holds the chair",
+            "387,800 people, a head office of about 25"
+          ],
+          "link": "So when the day came.",
+          "keep": [
+            "Abel is CEO; the chair went to Howard Buffett: never the other way round",
+            "The YouTube line can go if the script runs long"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1401\",\"say\":\"Then he does it slowly. In January, Greg Abel, who ran the energy businesses for years, becomes chief executive.\"},{\"id\":\"p1402\",\"say\":\"In September, Buffett hands the chair to his son Howard, and goes home. His friend says he spent the evenings on YouTube, watching nineteen-fifties commercials.\"},{\"id\":\"p1403\",\"say\":\"And nothing stops. Nearly four hundred thousand people work for Berkshire. Its head office has about twenty-five.\"},{\"id\":\"p1404\",\"say\":\"The railroad, the insurers and the candy shops were never run from Omaha. The float still arrives. The businesses still earn.\"}]",
+            "duration": 32.291,
+            "parts": [
+              {
+                "id": "p1401",
+                "start": 0,
+                "end": 7.468
+              },
+              {
+                "id": "p1402",
+                "start": 7.648,
+                "end": 16.496
+              },
+              {
+                "id": "p1403",
+                "start": 16.676,
+                "end": 23.591
+              },
+              {
+                "id": "p1404",
+                "start": 23.771,
+                "end": 31.941
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "the-day-after",
+          "title": "An ordinary Wednesday",
+          "short": "The day after",
+          "start": 332.058,
+          "end": 368.036,
+          "category": "exit",
+          "chapter": "exit",
+          "hero": true,
+          "camera": {
+            "shot": "The whole timeline with its three cards",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Pulls back to hold all three pins; pushes in on the third",
+            "transition": "Continues on the same paper"
+          },
+          "narration": [
+            {
+              "id": "p1501",
+              "say": "So when the day came, there was nothing left to change. Minus five percent the day he said he would go. Plus zero point three nine the day after he was gone."
+            },
+            {
+              "id": "p1502",
+              "say": "In twenty seventeen he guessed it would rise because Wall Street would start dreaming of breaking the company up. It did rise. But on a day this ordinary, there was nothing to explain."
+            },
+            {
+              "id": "p1503",
+              "say": "Even his own shares will leave slowly. Ninety-nine and a half percent of the fortune, about a hundred and fifty-eight billion dollars, goes to a trust run by his three children."
+            },
+            {
+              "id": "p1504",
+              "say": "They have until the end of twenty thirty-four to give it away, through four family foundations."
+            }
+          ],
+          "visuals": [
+            "0.0s On \"Minus\": The third pin gets its date: 1 DEC 2026. The opening's chart card settles above it, the same card as in the first scene. The three pins in one frame: the tall bar and −5.1%, the second pin with only its date, the level bar and +0.39%.",
+            "9.8s On \"seventeen\": The aged slip with his 2017 line slides in over the third card, \"go up tomorrow\" still marked in amber. Under it the day's grey bars and the green one, the same height.",
+            "19.7s On \"trust\": The cards lift away. A green block marked 99.5% · $158B. Three halftone cut-outs over it: Susie, Howard and Peter Buffett. Three keys under them turn together.",
+            "30.1s On \"thirty-four\": From the block four pipes run down to four green columns, each named: Susan Thompson Buffett Foundation, Sherwood, Howard G. Buffett, NoVo. The block drains into them slowly along a strip of years that ends at a calendar leaf: 31 DEC 2034."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"Minus\": The third pin gets its date: 1 DEC 2026. The opening's chart card settles above it, the same card as in the first scene. The three pins in one frame: the tall bar and −5.1%, the second pin with only its date, the level bar and +0.39%.",
+              {
+                "part": "p1501"
+              }
+            ],
+            [
+              9.787,
+              "On \"seventeen\": The aged slip with his 2017 line slides in over the third card, \"go up tomorrow\" still marked in amber. Under it the day's grey bars and the green one, the same height.",
+              {
+                "part": "p1502"
+              }
+            ],
+            [
+              19.704,
+              "On \"trust\": The cards lift away. A green block marked 99.5% · $158B. Three halftone cut-outs over it: Susie, Howard and Peter Buffett. Three keys under them turn together.",
+              {
+                "part": "p1503"
+              }
+            ],
+            [
+              30.097,
+              "On \"thirty-four\": From the block four pipes run down to four green columns, each named: Susan Thompson Buffett Foundation, Sherwood, Howard G. Buffett, NoVo. The block drains into them slowly along a strip of years that ends at a calendar leaf: 31 DEC 2034.",
+              {
+                "part": "p1504"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "1 DEC 2026",
+            "−5.1%",
+            "+0.39%",
+            "\"…go up tomorrow.\"",
+            "99.5% · $158B",
+            "Susan Thompson Buffett Foundation",
+            "Sherwood Foundation",
+            "Howard G. Buffett Foundation",
+            "NoVo Foundation",
+            "31 DEC 2034"
+          ],
+          "composition": "All three pins evenly across the frame, then the third in the centre. The trust block central, the four columns evenly under it.",
+          "purpose": "The payoff of the opening: three exits, a smaller move each time, and the last one an ordinary day. Then the shares, leaving just as slowly.",
+          "assumes": [
+            "The 2017 prediction",
+            "The opening's chart card",
+            "Exit one"
+          ],
+          "establishes": [
+            "+0.39% explained",
+            "The trust, the three children, the four foundations, 2034"
+          ],
+          "link": "At that same meeting in twenty seventeen.",
+          "keep": [
+            "His reason in 2017 was a break-up, and the video says so",
+            "The September pin shows no price move"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1501\",\"say\":\"So when the day came, there was nothing left to change. Minus five percent the day he said he would go. Plus zero point three nine the day after he was gone.\"},{\"id\":\"p1502\",\"say\":\"In twenty seventeen he guessed it would rise because Wall Street would start dreaming of breaking the company up. It did rise. But on a day this ordinary, there was nothing to explain.\"},{\"id\":\"p1503\",\"say\":\"Even his own shares will leave slowly. Ninety-nine and a half percent of the fortune, about a hundred and fifty-eight billion dollars, goes to a trust run by his three children.\"},{\"id\":\"p1504\",\"say\":\"They have until the end of twenty thirty-four to give it away, through four family foundations.\"}]",
+            "duration": 35.978,
+            "parts": [
+              {
+                "id": "p1501",
+                "start": 0,
+                "end": 9.607
+              },
+              {
+                "id": "p1502",
+                "start": 9.787,
+                "end": 19.524
+              },
+              {
+                "id": "p1503",
+                "start": 19.704,
+                "end": 29.917
+              },
+              {
+                "id": "p1504",
+                "start": 30.097,
+                "end": 35.628
+              }
+            ]
+          },
+          "visualClocks": []
+        },
+        {
+          "id": "teacher",
+          "title": "I really like teaching",
+          "short": "The teacher",
+          "start": 368.036,
+          "end": 393.463,
+          "category": "close",
+          "chapter": "close",
+          "hero": true,
+          "camera": {
+            "shot": "The opening's film frame again; then four small objects in a row and the price line",
+            "angle": "Top-down with a slight tilt, long lens: the paper stays flat, the pieces stand a little above it",
+            "move": "Travels back left to the frame; a slow pull back to the row; holds",
+            "transition": "The paper moves: no cut"
+          },
+          "narration": [
+            {
+              "id": "p1601",
+              "say": "At that same meeting in twenty seventeen, someone asked how he wanted to be remembered."
+            },
+            {
+              "id": "p1602",
+              "pause": "CLIP, his voice (asset clip-i-really-like-teaching-2017, 6 May 2017): \"I really like teaching. […] If somebody thought that I did a decent job of teaching, I'd feel very good about that.\"",
+              "seconds": 4.6
+            },
+            {
+              "id": "p1603",
+              "say": "The lesson was the machine. Buy what is wonderful. Pay for it with money that costs nothing. Give it a very long time."
+            },
+            {
+              "id": "p1604",
+              "say": "Then build it so well that the day you leave is an ordinary day."
+            },
+            {
+              "id": "p1605",
+              "pause": "The 2 December line runs on to the right, flat and green, past the white outline where his cut-out stood.",
+              "seconds": 2.5
+            }
+          ],
+          "visuals": [
+            "0.0s On \"meeting\": The opening's taped frame, the 2017 meeting again. Tag: OMAHA · 6 MAY 2017.",
+            "4.9s He says it, in the frame. On the aged slip beside it, one word of his is marked in amber: teaching.",
+            "10.4s On \"wonderful\": Three small objects come to rest in a row under the frame, each on its phrase: the candy box, dropping a coin; the tank, its level holding; the snowball on a short piece of hill.",
+            "18.8s On \"ordinary\": The fourth place in the row is the price line of 2 December with its tag, +0.39%.",
+            "22.9s The frame fades to the white die-cut outline of his cut-out. The green line runs on past it to the right edge, and holds."
+          ],
+          "beats": [
+            [
+              0,
+              "On \"meeting\": The opening's taped frame, the 2017 meeting again. Tag: OMAHA · 6 MAY 2017.",
+              {
+                "part": "p1601"
+              }
+            ],
+            [
+              4.916,
+              "He says it, in the frame. On the aged slip beside it, one word of his is marked in amber: teaching.",
+              {
+                "part": "p1602"
+              }
+            ],
+            [
+              10.416,
+              "On \"wonderful\": Three small objects come to rest in a row under the frame, each on its phrase: the candy box, dropping a coin; the tank, its level holding; the snowball on a short piece of hill.",
+              {
+                "part": "p1603"
+              }
+            ],
+            [
+              18.843,
+              "On \"ordinary\": The fourth place in the row is the price line of 2 December with its tag, +0.39%.",
+              {
+                "part": "p1604"
+              }
+            ],
+            [
+              22.927,
+              "The frame fades to the white die-cut outline of his cut-out. The green line runs on past it to the right edge, and holds.",
+              {
+                "part": "p1605"
+              }
+            ]
+          ],
+          "motion": [],
+          "onScreen": [
+            "OMAHA · 6 MAY 2017",
+            "\"teaching\"",
+            "+0.39%"
+          ],
+          "composition": "The frame above, the four objects in an even row below; the last frame is the outline and the line, centred, with nothing else on the paper.",
+          "purpose": "The opening returns, explained: the three parts of the machine, and the ordinary day they made.",
+          "assumes": [
+            "The candy box",
+            "The tank",
+            "The snowball",
+            "The 2 December line"
+          ],
+          "establishes": [
+            "The lesson is the machine"
+          ],
+          "link": "The video ends on the line.",
+          "keep": [
+            "Nothing new is introduced here",
+            "The last picture is the first scene's line and outline"
+          ],
+          "thumb": 0.5,
+          "voiceTiming": {
+            "signature": "[{\"id\":\"p1601\",\"say\":\"At that same meeting in twenty seventeen, someone asked how he wanted to be remembered.\"},{\"id\":\"p1602\",\"pause\":\"CLIP, his voice (asset clip-i-really-like-teaching-2017, 6 May 2017): \\\"I really like teaching. […] If somebody thought that I did a decent job of teaching, I'd feel very good about that.\\\"\",\"seconds\":4.6},{\"id\":\"p1603\",\"say\":\"The lesson was the machine. Buy what is wonderful. Pay for it with money that costs nothing. Give it a very long time.\"},{\"id\":\"p1604\",\"say\":\"Then build it so well that the day you leave is an ordinary day.\"},{\"id\":\"p1605\",\"pause\":\"The 2 December line runs on to the right, flat and green, past the white outline where his cut-out stood.\",\"seconds\":2.5}]",
+            "duration": 25.427,
+            "parts": [
+              {
+                "id": "p1601",
+                "start": 0,
+                "end": 4.916
+              },
+              {
+                "id": "p1602",
+                "start": 4.916,
+                "end": 10.416
+              },
+              {
+                "id": "p1603",
+                "start": 10.416,
+                "end": 18.663
+              },
+              {
+                "id": "p1604",
+                "start": 18.843,
+                "end": 22.927
+              },
+              {
+                "id": "p1605",
+                "start": 22.927,
+                "end": 25.427
+              }
+            ]
+          },
+          "visualClocks": [],
+          "sfx": [
+            [
+              4.916,
+              "His voice: clip-i-really-like-teaching-2017",
+              {
+                "part": "p1602",
+                "at": "start"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "parent": 0,
+      "at": 1796334208545,
+      "author": "creator",
+      "note": "From the chat: Plan in line with the drawing after review comments 1 and 2: the age tag on Buffett, Munger's half faded, the company named on both BRK.B cards, the worth tag saying what it measures.",
+      "scenes": [
+        "the-prediction"
+      ],
+      "changes": [
+        {
+          "scene": "the-prediction",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"Omaha\": From the first frame: the 2017 meeting footage playing inside a taped paper frame. Buffett, 86, at the long table, Munger beside him. A small amber tag under it: OMAHA · 6 MAY 2017.",
+            "7.6s He says it. His words are set in a serif on the aged slip beside the frame, a few at a time as he speaks; an amber marker stroke sweeps under \"go up tomorrow\".",
+            "11.2s On \"December\": The footage freezes into a black-and-white halftone. A calendar leaf tears off to 1 DECEMBER 2026. Three real headline strips slide in under it, one above the other.",
+            "14.9s On \"opened\": A graph-paper card slides in beside the headlines: BRK.B, 2 DECEMBER. A dashed line marks yesterday's close, 573.72. The green line starts below it at 569.74 and sinks to 567.13.",
+            "18.3s On \"close\": The green line turns, climbs through the dashed line and stops at 575.96. An amber tag flips onto its end: +0.39%.",
+            "21.9s On \"ordinary\": Under the line, ten grey volume bars for the ten days before, and today's bar in green, the same height: 4.79M beside a dashed average.",
+            "24.4s On \"machine\": His halftone cut-out lifts off the paper and leaves a white die-cut outline; the green line runs on past it without a kink.",
+            "26.9s On \"mill\": A halftone of a red-brick mill slides in at the far right edge of the card; the paper begins to move toward it."
+          ],
+          "after": [
+            "0.0s On \"Omaha\": the 2017 meeting footage plays in a taped paper frame, Buffett at the table, Munger beside him; tags OMAHA · 6 MAY 2017. Beside it a graph slip: BRK.B, a small BERKSHIRE HATHAWAY line under it, a flat line bending down to a \"?\".",
+            "7.6s He says it. His words are set in a serif on the aged slip beside the frame, a few at a time as he speaks; an amber marker stroke sweeps under \"go up tomorrow\".",
+            "11.2s On \"December\": the footage freezes into a halftone; Munger's half fades back under a cream veil. A leaf tears off to 1 DECEMBER 2026; three headline strips slide in. On \"ninety-six\" an amber AGED 96 tag lands over Buffett, on his name plate.",
+            "14.9s On \"opened\": A graph-paper card slides in, titled BERKSHIRE HATHAWAY with BRK.B · 2 DECEMBER 2026 under it; on \"worth\" a navy plate: WORTH $1.2 TRILLION. A dashed line marks yesterday's close, 573.72. The green line starts at 569.74 and sinks to 567.13.",
+            "18.3s On \"close\": The green line turns, climbs through the dashed line and stops at 575.96. An amber tag flips onto its end: +0.39%.",
+            "21.9s On \"ordinary\": Under the line, ten grey volume bars for the ten days before, and today's bar in green, the same height: 4.79M beside a dashed average.",
+            "24.4s On \"machine\": His halftone cut-out lifts off the paper and leaves a white die-cut outline; the green line runs on past it without a kink.",
+            "26.9s On \"mill\": A halftone of a red-brick mill slides in at the far right edge of the card; the paper begins to move toward it."
+          ]
+        },
+        {
+          "scene": "the-prediction",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"Omaha\": From the first frame: the 2017 meeting footage playing inside a taped paper frame. Buffett, 86, at the long table, Munger beside him. A small amber tag under it: OMAHA · 6 MAY 2017.",
+              {
+                "part": "p0101"
+              }
+            ],
+            [
+              7.557,
+              "He says it. His words are set in a serif on the aged slip beside the frame, a few at a time as he speaks; an amber marker stroke sweeps under \"go up tomorrow\".",
+              {
+                "part": "p0102"
+              }
+            ],
+            [
+              11.177,
+              "On \"December\": The footage freezes into a black-and-white halftone. A calendar leaf tears off to 1 DECEMBER 2026. Three real headline strips slide in under it, one above the other.",
+              {
+                "part": "p0103"
+              }
+            ],
+            [
+              14.894,
+              "On \"opened\": A graph-paper card slides in beside the headlines: BRK.B, 2 DECEMBER. A dashed line marks yesterday's close, 573.72. The green line starts below it at 569.74 and sinks to 567.13.",
+              {
+                "part": "p0104"
+              }
+            ],
+            [
+              18.286,
+              "On \"close\": The green line turns, climbs through the dashed line and stops at 575.96. An amber tag flips onto its end: +0.39%.",
+              {
+                "part": "p0104"
+              }
+            ],
+            [
+              21.857,
+              "On \"ordinary\": Under the line, ten grey volume bars for the ten days before, and today's bar in green, the same height: 4.79M beside a dashed average.",
+              {
+                "part": "p0105"
+              }
+            ],
+            [
+              24.375,
+              "On \"machine\": His halftone cut-out lifts off the paper and leaves a white die-cut outline; the green line runs on past it without a kink.",
+              {
+                "part": "p0105"
+              }
+            ],
+            [
+              26.893,
+              "On \"mill\": A halftone of a red-brick mill slides in at the far right edge of the card; the paper begins to move toward it.",
+              {
+                "part": "p0105"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"Omaha\": the 2017 meeting footage plays in a taped paper frame, Buffett at the table, Munger beside him; tags OMAHA · 6 MAY 2017. Beside it a graph slip: BRK.B, a small BERKSHIRE HATHAWAY line under it, a flat line bending down to a \"?\".",
+              {
+                "part": "p0101"
+              }
+            ],
+            [
+              7.6,
+              "He says it. His words are set in a serif on the aged slip beside the frame, a few at a time as he speaks; an amber marker stroke sweeps under \"go up tomorrow\".",
+              {
+                "part": "p0102"
+              }
+            ],
+            [
+              11.2,
+              "On \"December\": the footage freezes into a halftone; Munger's half fades back under a cream veil. A leaf tears off to 1 DECEMBER 2026; three headline strips slide in. On \"ninety-six\" an amber AGED 96 tag lands over Buffett, on his name plate.",
+              {
+                "part": "p0103"
+              }
+            ],
+            [
+              14.9,
+              "On \"opened\": A graph-paper card slides in, titled BERKSHIRE HATHAWAY with BRK.B · 2 DECEMBER 2026 under it; on \"worth\" a navy plate: WORTH $1.2 TRILLION. A dashed line marks yesterday's close, 573.72. The green line starts at 569.74 and sinks to 567.13.",
+              {
+                "part": "p0104"
+              }
+            ],
+            [
+              18.3,
+              "On \"close\": The green line turns, climbs through the dashed line and stops at 575.96. An amber tag flips onto its end: +0.39%.",
+              {
+                "part": "p0104"
+              }
+            ],
+            [
+              21.9,
+              "On \"ordinary\": Under the line, ten grey volume bars for the ten days before, and today's bar in green, the same height: 4.79M beside a dashed average.",
+              {
+                "part": "p0105"
+              }
+            ],
+            [
+              24.4,
+              "On \"machine\": His halftone cut-out lifts off the paper and leaves a white die-cut outline; the green line runs on past it without a kink.",
+              {
+                "part": "p0105"
+              }
+            ],
+            [
+              26.9,
+              "On \"mill\": A halftone of a red-brick mill slides in at the far right edge of the card; the paper begins to move toward it.",
+              {
+                "part": "p0105"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "the-prediction",
+          "field": "onScreen",
+          "before": [
+            "OMAHA · 6 MAY 2017",
+            "\"If I died tonight, I think the stock would go up tomorrow.\"",
+            "1 DECEMBER 2026",
+            "BRK.B",
+            "573.72",
+            "569.74",
+            "567.13",
+            "575.96",
+            "+0.39%",
+            "4.79M"
+          ],
+          "after": []
+        },
+        {
+          "scene": "the-prediction",
+          "field": "assumes",
+          "before": [],
+          "after": null
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "parent": 1,
+      "at": 1796334358143,
+      "author": "creator",
+      "note": "Narration told fuller: the partnership, what is inside the mill, the handshake in Stanton's own words, the grudge named (2026-12-04)",
+      "scenes": [
+        "cigar-butt"
+      ],
+      "changes": [
+        {
+          "scene": "cigar-butt",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0201",
+              "say": "Nineteen sixty-two. Buffett is thirty-two, and he buys what his teacher, Benjamin Graham, taught him to buy: companies nobody wants."
+            },
+            {
+              "id": "p0202",
+              "say": "Berkshire Hathaway is a New England textile mill, and it is dying. Its shares cost seven dollars fifty."
+            },
+            {
+              "id": "p0203",
+              "say": "But the cash and the cloth inside it come to more than ten dollars a share."
+            },
+            {
+              "id": "p0204",
+              "say": "Buffett called these cigar butts. Thrown away, with one free puff left in them."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0201",
+              "say": "Nineteen sixty-two. Buffett is thirty-two, running a small partnership out of Omaha, and he invests the way his teacher, Benjamin Graham, taught him: find the companies nobody wants."
+            },
+            {
+              "id": "p0202",
+              "say": "One of them is Berkshire Hathaway. A New England textile mill, closing its plants one after another. Its shares cost seven dollars fifty."
+            },
+            {
+              "id": "p0203",
+              "say": "But count what is inside it. The cash, the unsold cloth, the bills its customers still owe. That comes to more than ten dollars a share."
+            },
+            {
+              "id": "p0204",
+              "say": "Buffett had a name for stocks like this. Cigar butts. Picked up off the street, ugly and soggy, with one free puff left in them."
+            }
+          ]
+        },
+        {
+          "scene": "cigar-butt",
+          "field": "onScreen",
+          "before": [
+            "1962",
+            "BERKSHIRE HATHAWAY · NEW BEDFORD",
+            "$7.50",
+            "$10.25"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "parent": 2,
+      "at": 1796334358151,
+      "author": "creator",
+      "note": "Narration told fuller: the partnership, what is inside the mill, the handshake in Stanton's own words, the grudge named (2026-12-04)",
+      "scenes": [
+        "an-eighth"
+      ],
+      "changes": [
+        {
+          "scene": "an-eighth",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0301",
+              "say": "Two years on, the mill's boss, Seabury Stanton, offers to buy the shares back. They agree on eleven dollars fifty."
+            },
+            {
+              "id": "p0302",
+              "say": "Then the letter arrives. Eleven and three-eighths."
+            },
+            {
+              "id": "p0303",
+              "say": "Twelve and a half cents less. Buffett is furious. He stops selling and starts buying, until he owns the company, and fires Stanton."
+            },
+            {
+              "id": "p0304",
+              "pause": "CLIP, his voice (asset clip-the-dumbest-stock-2010, CNBC, 18 October 2010): \"The dumbest stock I ever bought was, drum roll here, Berkshire Hathaway.\"",
+              "seconds": 6.3
+            }
+          ],
+          "after": [
+            {
+              "id": "p0301",
+              "say": "Two years on, the mill's boss, Seabury Stanton, wants those shares back, and asks Buffett his price. Eleven dollars fifty. Stanton says: fine, we have a deal."
+            },
+            {
+              "id": "p0302",
+              "say": "Then the offer arrives in the mail. Eleven and three-eighths."
+            },
+            {
+              "id": "p0303",
+              "say": "Twelve and a half cents short. Buffett is furious. He does not sell a single share. He starts buying, and he keeps buying, until he controls the company, and fires Stanton."
+            },
+            {
+              "id": "p0304",
+              "pause": "CLIP, his voice (asset clip-the-dumbest-stock-2010, CNBC, 18 October 2010): \"The dumbest stock I ever bought was, drum roll here, Berkshire Hathaway.\"",
+              "seconds": 6.3
+            }
+          ]
+        },
+        {
+          "scene": "an-eighth",
+          "field": "onScreen",
+          "before": [
+            "1964",
+            "$11.50",
+            "SEABURY STANTON, PRESIDENT",
+            "11 3/8",
+            "12.5¢",
+            "CONTROL",
+            "MAY 1965",
+            "\"The dumbest stock I ever bought\""
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "parent": 3,
+      "at": 1796334358163,
+      "author": "creator",
+      "note": "Narration told fuller: the partnership, what is inside the mill, the handshake in Stanton's own words, the grudge named (2026-12-04)",
+      "scenes": [
+        "the-mill-eats"
+      ],
+      "changes": [
+        {
+          "scene": "the-mill-eats",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0401",
+              "say": "Because now he owns a business that eats money. Every dollar the mill earns goes back into looms, just to stand still."
+            },
+            {
+              "id": "p0402",
+              "say": "He keeps it running for twenty years. In nineteen eighty-five he shuts the looms for good."
+            },
+            {
+              "id": "p0403",
+              "say": "By his own count, that grudge cost two hundred billion dollars."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0401",
+              "say": "Because now he owns a business that eats money. Every dollar the mill earns goes straight back into new looms, just to stand still. Nothing comes out for the owner."
+            },
+            {
+              "id": "p0402",
+              "say": "He keeps it running for twenty years. In nineteen eighty-five, he finally shuts the looms for good."
+            },
+            {
+              "id": "p0403",
+              "say": "By his own count, that twelve-and-a-half-cent grudge cost two hundred billion dollars."
+            }
+          ]
+        },
+        {
+          "scene": "the-mill-eats",
+          "field": "onScreen",
+          "before": [
+            "OWNER",
+            "1965",
+            "1985",
+            "CLOSED",
+            "−$200,000,000,000",
+            "his own count, 2010"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "parent": 4,
+      "at": 1796334510876,
+      "author": "creator",
+      "note": "From the chat: Comment 5: the free puff and the $2.75 coin are now one thing on screen.",
+      "scenes": [
+        "cigar-butt"
+      ],
+      "changes": [
+        {
+          "scene": "cigar-butt",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"teacher\": A young Buffett, halftone cut-out, and beside him Graham's cut-out with the cover of The Intelligent Investor. A curved pencil arrow from the book to Buffett.",
+            "11.7s On \"mill\": The red-brick mill, a halftone cut-out with a white edge, takes the centre; a torn label taped on it: BERKSHIRE HATHAWAY · NEW BEDFORD. A tag flips onto it: $7.50.",
+            "21.2s On \"cloth\": A paper scale stands up beside the mill. On one pan the $7.50 tag. Onto the other drop a small stack of coins and a bolt of cloth with their own tag, $10.25; that pan sinks.",
+            "29.5s On \"cigar\": A cigar butt lies on the paper where the scale stood, one curl of smoke rising. The curl ends in a single coin that drops beside it."
+          ],
+          "after": [
+            "0.0s On \"teacher\": A young Buffett, halftone cut-out, and beside him Graham's cut-out with the cover of The Intelligent Investor. A curved pencil arrow from the book to Buffett.",
+            "8.0s On \"mill\": The red-brick mill, a halftone cut-out with a white edge, takes the centre; a torn label taped on it: BERKSHIRE HATHAWAY · NEW BEDFORD. A tag flips onto it: $7.50.",
+            "14.4s On \"cloth\": A paper scale stands up beside the mill. On one pan the $7.50 tag. Onto the other drop a small stack of coins and a bolt of cloth with their own tag, $10.25; that pan sinks.",
+            "18.8s On \"cigar\": CIGAR BUTT, and a cigar stub thrown down beside the scale. On \"one free puff\" one paper puff of smoke rises from its lit end; a gold coin comes out of the puff and drops below it on a dashed line, and +$2.75 lands beside it: the free puff is the $2.75 gap."
+          ]
+        },
+        {
+          "scene": "cigar-butt",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"teacher\": A young Buffett, halftone cut-out, and beside him Graham's cut-out with the cover of The Intelligent Investor. A curved pencil arrow from the book to Buffett.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              11.697,
+              "On \"mill\": The red-brick mill, a halftone cut-out with a white edge, takes the centre; a torn label taped on it: BERKSHIRE HATHAWAY · NEW BEDFORD. A tag flips onto it: $7.50.",
+              {
+                "part": "p0202"
+              }
+            ],
+            [
+              21.159,
+              "On \"cloth\": A paper scale stands up beside the mill. On one pan the $7.50 tag. Onto the other drop a small stack of coins and a bolt of cloth with their own tag, $10.25; that pan sinks.",
+              {
+                "part": "p0203"
+              }
+            ],
+            [
+              29.489,
+              "On \"cigar\": A cigar butt lies on the paper where the scale stood, one curl of smoke rising. The curl ends in a single coin that drops beside it.",
+              {
+                "part": "p0204"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"teacher\": A young Buffett, halftone cut-out, and beside him Graham's cut-out with the cover of The Intelligent Investor. A curved pencil arrow from the book to Buffett."
+            ],
+            [
+              8,
+              "On \"mill\": The red-brick mill, a halftone cut-out with a white edge, takes the centre; a torn label taped on it: BERKSHIRE HATHAWAY · NEW BEDFORD. A tag flips onto it: $7.50."
+            ],
+            [
+              14.4,
+              "On \"cloth\": A paper scale stands up beside the mill. On one pan the $7.50 tag. Onto the other drop a small stack of coins and a bolt of cloth with their own tag, $10.25; that pan sinks."
+            ],
+            [
+              18.8,
+              "On \"cigar\": CIGAR BUTT, and a cigar stub thrown down beside the scale. On \"one free puff\" one paper puff of smoke rises from its lit end; a gold coin comes out of the puff and drops below it on a dashed line, and +$2.75 lands beside it: the free puff is the $2.75 gap."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "parent": 5,
+      "at": 1796334515275,
+      "author": "creator",
+      "note": "From the chat: Comments 3 and 4: the deal names both parties with Buffett on screen from \"They agree\", and his card rides the certificates to CONTROL, not 100%.",
+      "scenes": [
+        "an-eighth"
+      ],
+      "changes": [
+        {
+          "scene": "an-eighth",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"Stanton\": A pencilled note on a paper scrap: 1964 · $11.50, ringed in pencil. A name card beside it: SEABURY STANTON, PRESIDENT.",
+            "10.8s On \"letter\": A typed letter on Berkshire letterhead slides over the scrap. The camera goes to one line: 11 3/8. An amber marker rings the fraction.",
+            "15.1s On \"Twelve\": Between the pencilled 11.50 and the typed 11 3/8 a small tag flips: 12.5¢.",
+            "18.6s On \"buying\": A row of share certificates stacks up beside the letter, card by card, along a ruler marked 0 to 100%; it passes a notch marked CONTROL. Tag: MAY 1965.",
+            "22.2s On \"fires\": Stanton's name card slides off the paper.",
+            "25.8s The 2010 interview plays in a taped frame. His words set in serif on an aged slip beside it; the amber marker sweeps \"the dumbest stock I ever bought\"."
+          ],
+          "after": [
+            "0.0s On \"Stanton\": 1964 and a name card: SEABURY STANTON, PRESIDENT. On \"They agree\" a paper scrap lands naming both parties, STANTON ↔ BUFFETT, and the card BUFFETT, 34 comes in beside it; $11.50 a share is pencilled on the scrap, ringed and ticked.",
+            "7.3s On \"letter\": A typed letter on Berkshire letterhead slides up; the scrap and Buffett's card stay beside it. The camera goes to one line: 11 3/8. An amber marker rings the fraction.",
+            "11.2s On \"Twelve\": Between the pencilled 11.50 and the typed 11 3/8 a small tag flips: 12.5¢.",
+            "13.9s On \"buying\": A row of share certificates stacks up along a ruler marked 0 to 100%, card by card; Buffett's card rides under the stack's front edge and stops under the CONTROL notch (the 100% end stays bare). Tag: MAY 1965.",
+            "16.6s On \"fires\": Stanton's name card is struck through and slides off the paper.",
+            "19.4s The 2010 interview plays in a taped frame. His words set in serif on an aged slip beside it; the amber marker sweeps \"the dumbest stock I ever bought\"."
+          ]
+        },
+        {
+          "scene": "an-eighth",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"Stanton\": A pencilled note on a paper scrap: 1964 · $11.50, ringed in pencil. A name card beside it: SEABURY STANTON, PRESIDENT.",
+              {
+                "part": "p0301"
+              }
+            ],
+            [
+              10.836,
+              "On \"letter\": A typed letter on Berkshire letterhead slides over the scrap. The camera goes to one line: 11 3/8. An amber marker rings the fraction.",
+              {
+                "part": "p0302"
+              }
+            ],
+            [
+              15.085,
+              "On \"Twelve\": Between the pencilled 11.50 and the typed 11 3/8 a small tag flips: 12.5¢.",
+              {
+                "part": "p0303"
+              }
+            ],
+            [
+              18.641,
+              "On \"buying\": A row of share certificates stacks up beside the letter, card by card, along a ruler marked 0 to 100%; it passes a notch marked CONTROL. Tag: MAY 1965.",
+              {
+                "part": "p0303"
+              }
+            ],
+            [
+              22.198,
+              "On \"fires\": Stanton's name card slides off the paper.",
+              {
+                "part": "p0303"
+              }
+            ],
+            [
+              25.754,
+              "The 2010 interview plays in a taped frame. His words set in serif on an aged slip beside it; the amber marker sweeps \"the dumbest stock I ever bought\".",
+              {
+                "part": "p0304"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"Stanton\": 1964 and a name card: SEABURY STANTON, PRESIDENT. On \"They agree\" a paper scrap lands naming both parties, STANTON ↔ BUFFETT, and the card BUFFETT, 34 comes in beside it; $11.50 a share is pencilled on the scrap, ringed and ticked."
+            ],
+            [
+              7.3,
+              "On \"letter\": A typed letter on Berkshire letterhead slides up; the scrap and Buffett's card stay beside it. The camera goes to one line: 11 3/8. An amber marker rings the fraction."
+            ],
+            [
+              11.2,
+              "On \"Twelve\": Between the pencilled 11.50 and the typed 11 3/8 a small tag flips: 12.5¢."
+            ],
+            [
+              13.9,
+              "On \"buying\": A row of share certificates stacks up along a ruler marked 0 to 100%, card by card; Buffett's card rides under the stack's front edge and stops under the CONTROL notch (the 100% end stays bare). Tag: MAY 1965."
+            ],
+            [
+              16.6,
+              "On \"fires\": Stanton's name card is struck through and slides off the paper."
+            ],
+            [
+              19.4,
+              "The 2010 interview plays in a taped frame. His words set in serif on an aged slip beside it; the amber marker sweeps \"the dumbest stock I ever bought\"."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "parent": 6,
+      "at": 1796334823450,
+      "author": "creator",
+      "note": "From the chat: Beats retimed to the voice as the take now plays it; the invoices for \"bills\" and OMAHA on Buffett's card added.",
+      "scenes": [
+        "cigar-butt"
+      ],
+      "changes": [
+        {
+          "scene": "cigar-butt",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"teacher\": A young Buffett, halftone cut-out, and beside him Graham's cut-out with the cover of The Intelligent Investor. A curved pencil arrow from the book to Buffett.",
+            "8.0s On \"mill\": The red-brick mill, a halftone cut-out with a white edge, takes the centre; a torn label taped on it: BERKSHIRE HATHAWAY · NEW BEDFORD. A tag flips onto it: $7.50.",
+            "14.4s On \"cloth\": A paper scale stands up beside the mill. On one pan the $7.50 tag. Onto the other drop a small stack of coins and a bolt of cloth with their own tag, $10.25; that pan sinks.",
+            "18.8s On \"cigar\": CIGAR BUTT, and a cigar stub thrown down beside the scale. On \"one free puff\" one paper puff of smoke rises from its lit end; a gold coin comes out of the puff and drops below it on a dashed line, and +$2.75 lands beside it: the free puff is the $2.75 gap."
+          ],
+          "after": [
+            "0.0s 1962 tag; on \"Buffett\" the BUFFETT, 32 card with PARTNERSHIP · OMAHA under it.",
+            "7.1s On \"teacher\": Benjamin Graham's cutout and The Intelligent Investor slide in.",
+            "12.4s On \"Berkshire Hathaway\": the mill forward on the navy panel, named; it greys as its plants close; $7.50 PER SHARE.",
+            "21.1s On \"count\": a paper balance, $7.50 on one pan; onto the other drop cash (\"cash\"), a bolt of cloth (\"cloth\") and a stack of invoices (\"bills\"); on \"ten dollars\" $10.25 PER SHARE, the pan sinks, the $2.75 bracket.",
+            "31.9s On \"Cigar butts\": CIGAR BUTT and the stub; on \"one free puff\" a puff rises and the +$2.75 coin comes out of it."
+          ]
+        },
+        {
+          "scene": "cigar-butt",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"teacher\": A young Buffett, halftone cut-out, and beside him Graham's cut-out with the cover of The Intelligent Investor. A curved pencil arrow from the book to Buffett."
+            ],
+            [
+              8,
+              "On \"mill\": The red-brick mill, a halftone cut-out with a white edge, takes the centre; a torn label taped on it: BERKSHIRE HATHAWAY · NEW BEDFORD. A tag flips onto it: $7.50."
+            ],
+            [
+              14.4,
+              "On \"cloth\": A paper scale stands up beside the mill. On one pan the $7.50 tag. Onto the other drop a small stack of coins and a bolt of cloth with their own tag, $10.25; that pan sinks."
+            ],
+            [
+              18.8,
+              "On \"cigar\": CIGAR BUTT, and a cigar stub thrown down beside the scale. On \"one free puff\" one paper puff of smoke rises from its lit end; a gold coin comes out of the puff and drops below it on a dashed line, and +$2.75 lands beside it: the free puff is the $2.75 gap."
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "1962 tag; on \"Buffett\" the BUFFETT, 32 card with PARTNERSHIP · OMAHA under it."
+            ],
+            [
+              7.1,
+              "On \"teacher\": Benjamin Graham's cutout and The Intelligent Investor slide in."
+            ],
+            [
+              12.4,
+              "On \"Berkshire Hathaway\": the mill forward on the navy panel, named; it greys as its plants close; $7.50 PER SHARE."
+            ],
+            [
+              21.1,
+              "On \"count\": a paper balance, $7.50 on one pan; onto the other drop cash (\"cash\"), a bolt of cloth (\"cloth\") and a stack of invoices (\"bills\"); on \"ten dollars\" $10.25 PER SHARE, the pan sinks, the $2.75 bracket."
+            ],
+            [
+              31.9,
+              "On \"Cigar butts\": CIGAR BUTT and the stub; on \"one free puff\" a puff rises and the +$2.75 coin comes out of it."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "parent": 7,
+      "at": 1796335439530,
+      "author": "creator",
+      "note": "From the chat: The beat now describes the puff the scene draws, so a later run doesn't bring back the pen-stroke smoke or the dropped coin.",
+      "scenes": [
+        "cigar-butt"
+      ],
+      "changes": [
+        {
+          "scene": "cigar-butt",
+          "field": "visuals",
+          "before": [
+            "0.0s 1962 tag; on \"Buffett\" the BUFFETT, 32 card with PARTNERSHIP · OMAHA under it.",
+            "7.1s On \"teacher\": Benjamin Graham's cutout and The Intelligent Investor slide in.",
+            "12.4s On \"Berkshire Hathaway\": the mill forward on the navy panel, named; it greys as its plants close; $7.50 PER SHARE.",
+            "21.1s On \"count\": a paper balance, $7.50 on one pan; onto the other drop cash (\"cash\"), a bolt of cloth (\"cloth\") and a stack of invoices (\"bills\"); on \"ten dollars\" $10.25 PER SHARE, the pan sinks, the $2.75 bracket.",
+            "31.9s On \"Cigar butts\": CIGAR BUTT and the stub; on \"one free puff\" a puff rises and the +$2.75 coin comes out of it."
+          ],
+          "after": [
+            "0.0s 1962 tag; on \"Buffett\" the BUFFETT, 32 card with PARTNERSHIP · OMAHA under it.",
+            "7.1s On \"teacher\": Benjamin Graham's cutout and The Intelligent Investor slide in.",
+            "12.4s On \"Berkshire Hathaway\": the mill forward on the navy panel, named; it greys as its plants close; $7.50 PER SHARE.",
+            "21.1s On \"count\": a paper balance, $7.50 on one pan; onto the other drop cash (\"cash\"), a bolt of cloth (\"cloth\") and a stack of invoices (\"bills\"); on \"ten dollars\" $10.25 PER SHARE, the pan sinks, the $2.75 bracket.",
+            "31.9s On \"Cigar butts\": CIGAR BUTT and the stub; on \"one free puff\" one filled cloud puff rises from the lit end into the space above the beam; the +$2.75 coin forms inside it as it thins, its tag beside. No line to the coin."
+          ]
+        },
+        {
+          "scene": "cigar-butt",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "1962 tag; on \"Buffett\" the BUFFETT, 32 card with PARTNERSHIP · OMAHA under it."
+            ],
+            [
+              7.1,
+              "On \"teacher\": Benjamin Graham's cutout and The Intelligent Investor slide in."
+            ],
+            [
+              12.4,
+              "On \"Berkshire Hathaway\": the mill forward on the navy panel, named; it greys as its plants close; $7.50 PER SHARE."
+            ],
+            [
+              21.1,
+              "On \"count\": a paper balance, $7.50 on one pan; onto the other drop cash (\"cash\"), a bolt of cloth (\"cloth\") and a stack of invoices (\"bills\"); on \"ten dollars\" $10.25 PER SHARE, the pan sinks, the $2.75 bracket."
+            ],
+            [
+              31.9,
+              "On \"Cigar butts\": CIGAR BUTT and the stub; on \"one free puff\" a puff rises and the +$2.75 coin comes out of it."
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "1962 tag; on \"Buffett\" the BUFFETT, 32 card with PARTNERSHIP · OMAHA under it."
+            ],
+            [
+              7.1,
+              "On \"teacher\": Benjamin Graham's cutout and The Intelligent Investor slide in."
+            ],
+            [
+              12.4,
+              "On \"Berkshire Hathaway\": the mill forward on the navy panel, named; it greys as its plants close; $7.50 PER SHARE."
+            ],
+            [
+              21.1,
+              "On \"count\": a paper balance, $7.50 on one pan; onto the other drop cash (\"cash\"), a bolt of cloth (\"cloth\") and a stack of invoices (\"bills\"); on \"ten dollars\" $10.25 PER SHARE, the pan sinks, the $2.75 bracket."
+            ],
+            [
+              31.9,
+              "On \"Cigar butts\": CIGAR BUTT and the stub; on \"one free puff\" one filled cloud puff rises from the lit end into the space above the beam; the +$2.75 coin forms inside it as it thins, its tag beside. No line to the coin."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "parent": 8,
+      "at": 1796336882537,
+      "author": "creator",
+      "note": "From the chat: Review round 3: the beats now match the drawing (the mill lands mid-panel and eases left, CLOSED 1985 on the right wing, the $200 BILLION card held to the cut).",
+      "scenes": [
+        "the-mill-eats"
+      ],
+      "changes": [
+        {
+          "scene": "the-mill-eats",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"eats\": The mill cut-out returns to the centre with a coin slot in its roof and a chute at its side. Coins drop in at the top; bolts of cloth come out of the chute; the coins the cloth earns roll straight back up into the slot. The tray marked OWNER beside it stays empty.",
+            "10.1s On \"eighty-five\": A strip of years runs under the mill, 1965 to 1985. The coins thin out. At 1985 the windows go dark and a red stamp lands across the mill: CLOSED.",
+            "16.0s On \"grudge\": The empty OWNER tray. A tag flips into it, tile by tile: −$200,000,000,000. A pencil note with a curved arrow: his own count, 2010."
+          ],
+          "after": [
+            "0.0s On \"now he owns\": the navy panel wipes in; the mill lands mid-panel and eases left; the OWNER · BUFFETT tray lands on \"owns\". LOOMS photo pinned over the mill; photo dollar bills run from its chute back into the looms. The branch to the tray carries nothing: $0.",
+            "10.1s On \"eighty-five\": a strip of years under the mill, 1965 to 1985. At 1985 the bills stop, the mill goes to grey dots, the looms go dark, and a red CLOSED 1985 notice is stamped on the plain wall of the mill's right wing.",
+            "16.0s On \"grudge\": the panel leaves; the half quarter, 12.5¢. On \"cost\" an arrow to an amber card counting up to $200 BILLION by \"two hundred\", \"Buffett on CNBC, 2010\" under it; the card holds still ~1.5 s to the cut."
+          ]
+        },
+        {
+          "scene": "the-mill-eats",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"eats\": The mill cut-out returns to the centre with a coin slot in its roof and a chute at its side. Coins drop in at the top; bolts of cloth come out of the chute; the coins the cloth earns roll straight back up into the slot. The tray marked OWNER beside it stays empty.",
+              {
+                "part": "p0401"
+              }
+            ],
+            [
+              10.089,
+              "On \"eighty-five\": A strip of years runs under the mill, 1965 to 1985. The coins thin out. At 1985 the windows go dark and a red stamp lands across the mill: CLOSED.",
+              {
+                "part": "p0402"
+              }
+            ],
+            [
+              15.965,
+              "On \"grudge\": The empty OWNER tray. A tag flips into it, tile by tile: −$200,000,000,000. A pencil note with a curved arrow: his own count, 2010.",
+              {
+                "part": "p0403"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"now he owns\": the navy panel wipes in; the mill lands mid-panel and eases left; the OWNER · BUFFETT tray lands on \"owns\". LOOMS photo pinned over the mill; photo dollar bills run from its chute back into the looms. The branch to the tray carries nothing: $0."
+            ],
+            [
+              10.1,
+              "On \"eighty-five\": a strip of years under the mill, 1965 to 1985. At 1985 the bills stop, the mill goes to grey dots, the looms go dark, and a red CLOSED 1985 notice is stamped on the plain wall of the mill's right wing."
+            ],
+            [
+              16,
+              "On \"grudge\": the panel leaves; the half quarter, 12.5¢. On \"cost\" an arrow to an amber card counting up to $200 BILLION by \"two hundred\", \"Buffett on CNBC, 2010\" under it; the card holds still ~1.5 s to the cut."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "parent": 9,
+      "at": 1796336930093,
+      "author": "creator",
+      "note": "From the chat: The cut came 0.35 s after \"dollars\": a 1.2 s hold on the finished $200 billion card lets the line land.",
+      "scenes": [
+        "the-mill-eats"
+      ],
+      "changes": [
+        {
+          "scene": "the-mill-eats",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0401",
+              "say": "Because now he owns a business that eats money. Every dollar the mill earns goes straight back into new looms, just to stand still. Nothing comes out for the owner."
+            },
+            {
+              "id": "p0402",
+              "say": "He keeps it running for twenty years. In nineteen eighty-five, he finally shuts the looms for good."
+            },
+            {
+              "id": "p0403",
+              "say": "By his own count, that twelve-and-a-half-cent grudge cost two hundred billion dollars."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0401",
+              "say": "Because now he owns a business that eats money. Every dollar the mill earns goes straight back into new looms, just to stand still. Nothing comes out for the owner."
+            },
+            {
+              "id": "p0402",
+              "say": "He keeps it running for twenty years. In nineteen eighty-five, he finally shuts the looms for good."
+            },
+            {
+              "id": "p0403",
+              "say": "By his own count, that twelve-and-a-half-cent grudge cost two hundred billion dollars."
+            },
+            {
+              "id": "p0404",
+              "pause": "Hold on the $200 BILLION card so the number lands before the cut.",
+              "seconds": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "parent": 10,
+      "at": 1796337396357,
+      "author": "creator",
+      "note": "Re-cut the Vox way: short sentences, one picture each; scene 4 gets the \"one dollar, two ways\" frame (2026-12-03)",
+      "scenes": [
+        "cigar-butt"
+      ],
+      "changes": [
+        {
+          "scene": "cigar-butt",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0201",
+              "say": "Nineteen sixty-two. Buffett is thirty-two, running a small partnership out of Omaha, and he invests the way his teacher, Benjamin Graham, taught him: find the companies nobody wants."
+            },
+            {
+              "id": "p0202",
+              "say": "One of them is Berkshire Hathaway. A New England textile mill, closing its plants one after another. Its shares cost seven dollars fifty."
+            },
+            {
+              "id": "p0203",
+              "say": "But count what is inside it. The cash, the unsold cloth, the bills its customers still owe. That comes to more than ten dollars a share."
+            },
+            {
+              "id": "p0204",
+              "say": "Buffett had a name for stocks like this. Cigar butts. Picked up off the street, ugly and soggy, with one free puff left in them."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0201",
+              "say": "Nineteen sixty-two. Buffett is thirty-two. He runs a small investment partnership out of Omaha."
+            },
+            {
+              "id": "p0202",
+              "say": "And he invests the way his teacher, Benjamin Graham, taught him. Find the companies nobody wants. Buy them for less than they are worth."
+            },
+            {
+              "id": "p0203",
+              "say": "One of them is Berkshire Hathaway. A textile mill in New England that keeps closing its plants. Its shares cost seven dollars fifty."
+            },
+            {
+              "id": "p0204",
+              "say": "But count what is inside it. The cash. The unsold cloth. The bills its customers still owe. It adds up to more than ten dollars a share."
+            },
+            {
+              "id": "p0205",
+              "say": "Buffett had a name for stocks like this. Cigar butts. You find one on the street. It is ugly, and soggy. But it has one free puff left in it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "parent": 11,
+      "at": 1796337396366,
+      "author": "creator",
+      "note": "Re-cut the Vox way: short sentences, one picture each; scene 4 gets the \"one dollar, two ways\" frame (2026-12-03)",
+      "scenes": [
+        "the-mill-eats"
+      ],
+      "changes": [
+        {
+          "scene": "the-mill-eats",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0401",
+              "say": "Because now he owns a business that eats money. Every dollar the mill earns goes straight back into new looms, just to stand still. Nothing comes out for the owner."
+            },
+            {
+              "id": "p0402",
+              "say": "He keeps it running for twenty years. In nineteen eighty-five, he finally shuts the looms for good."
+            },
+            {
+              "id": "p0403",
+              "say": "By his own count, that twelve-and-a-half-cent grudge cost two hundred billion dollars."
+            },
+            {
+              "id": "p0404",
+              "pause": "Hold on the $200 BILLION card so the number lands before the cut.",
+              "seconds": 1.2
+            }
+          ],
+          "after": [
+            {
+              "id": "p0401",
+              "say": "Because now he owns a business that eats money."
+            },
+            {
+              "id": "p0405",
+              "say": "A business can do two things with a dollar it earns. Put it back into itself. Or hand it to its owner."
+            },
+            {
+              "id": "p0406",
+              "say": "The mill needs every dollar, for new looms, just to stand still. Nothing comes out for the owner."
+            },
+            {
+              "id": "p0402",
+              "say": "He keeps it running for twenty years. In nineteen eighty-five, he finally shuts the looms for good."
+            },
+            {
+              "id": "p0403",
+              "say": "By his own count, that twelve-and-a-half-cent grudge cost two hundred billion dollars."
+            },
+            {
+              "id": "p0404",
+              "pause": "Hold on the $200 BILLION card so the number lands before the cut.",
+              "seconds": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "parent": 12,
+      "at": 1796339473068,
+      "author": "creator",
+      "note": "Round 4, re-cut the Vox way: dated openings, present tense, the two ways a dollar can go brought back, the snowball shown before it is named (2026-12-04)",
+      "scenes": [
+        "munger"
+      ],
+      "changes": [
+        {
+          "scene": "munger",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0501",
+              "say": "The man who talks him out of cigar butts is a lawyer from the same town, Charlie Munger."
+            },
+            {
+              "id": "p0502",
+              "say": "Munger's rule turns Graham's around. Stop buying bad businesses because they are cheap. Buy wonderful ones, and pay a fair price."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0501",
+              "say": "But he does not stay with cigar butts. A lawyer from the same town talks him out of them. Charlie Munger."
+            },
+            {
+              "id": "p0502",
+              "say": "Munger's rule turns Graham's around. Stop buying bad businesses because they are cheap. Buy wonderful ones, and pay a fair price."
+            }
+          ]
+        },
+        {
+          "scene": "munger",
+          "field": "onScreen",
+          "before": [
+            "OMAHA",
+            "CHEAP & DYING",
+            "WONDERFUL & FAIRLY PRICED",
+            "\"It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.\" 1989"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "parent": 13,
+      "at": 1796339473079,
+      "author": "creator",
+      "note": "Round 4, re-cut the Vox way: dated openings, present tense, the two ways a dollar can go brought back, the snowball shown before it is named (2026-12-04)",
+      "scenes": [
+        "sees"
+      ],
+      "changes": [
+        {
+          "scene": "sees",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0601",
+              "say": "In nineteen seventy-two they try it. See's Candies, a California chocolate maker, for twenty-five million dollars: three times what its shops and kitchens were worth on paper."
+            },
+            {
+              "id": "p0602",
+              "say": "But people love the chocolate. So See's can raise its price a little every year, and it needs almost no new money to do it."
+            },
+            {
+              "id": "p0603",
+              "say": "The mill took cash. The candy shop hands it over: more than two billion dollars since."
+            },
+            {
+              "id": "p0604",
+              "say": "That is the first part of the machine. Businesses that throw off cash, kept forever."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0601",
+              "say": "Nineteen seventy-two. They try it. See's Candies, a California chocolate maker, for twenty-five million dollars."
+            },
+            {
+              "id": "p0605",
+              "say": "That is three times what its shops and kitchens are worth on paper. Graham would never have paid it."
+            },
+            {
+              "id": "p0602",
+              "say": "But people love the chocolate. So See's can raise its price a little every year, and it needs almost no new money to do it."
+            },
+            {
+              "id": "p0603",
+              "say": "Now the two ways a dollar can go. The mill kept every dollar it made. See's hands nearly all of them to its owner. More than two billion dollars since."
+            },
+            {
+              "id": "p0604",
+              "say": "That is the first part of the machine. Businesses that throw off cash, kept forever."
+            }
+          ]
+        },
+        {
+          "scene": "sees",
+          "field": "onScreen",
+          "before": [
+            "See's Candies logo",
+            "1972 · $25,000,000",
+            "OWNER",
+            "$2,000,000,000+",
+            "GEICO, BNSF, Dairy Queen, Duracell logos"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "parent": 14,
+      "at": 1796339473088,
+      "author": "creator",
+      "note": "Round 4, re-cut the Vox way: dated openings, present tense, the two ways a dollar can go brought back, the snowball shown before it is named (2026-12-04)",
+      "scenes": [
+        "paid-first"
+      ],
+      "changes": [
+        {
+          "scene": "paid-first",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0701",
+              "say": "The second part is where the money to buy them came from. In nineteen sixty-seven he buys a small Omaha insurer, National Indemnity, for eight point six million dollars."
+            },
+            {
+              "id": "p0702",
+              "say": "An insurer is paid first. Thousands of drivers send in their premiums today."
+            },
+            {
+              "id": "p0703",
+              "say": "One driver pays a thousand dollars this January. The crash, if it ever comes, may be years away."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0701",
+              "say": "The second part is where the money came from. Nineteen sixty-seven: he buys a small Omaha insurer, National Indemnity, for eight point six million dollars."
+            },
+            {
+              "id": "p0702",
+              "say": "An insurer is paid first. Thousands of drivers send in their premiums today."
+            },
+            {
+              "id": "p0703",
+              "say": "One driver pays a thousand dollars this January. The crash, if it ever comes, may be years away."
+            }
+          ]
+        },
+        {
+          "scene": "paid-first",
+          "field": "onScreen",
+          "before": [
+            "National Indemnity Company logo",
+            "1967 · $8.6M",
+            "$1,000 · JAN"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "parent": 15,
+      "at": 1796339473095,
+      "author": "creator",
+      "note": "Round 4, re-cut the Vox way: dated openings, present tense, the two ways a dollar can go brought back, the snowball shown before it is named (2026-12-04)",
+      "scenes": [
+        "the-tank"
+      ],
+      "changes": [
+        {
+          "scene": "the-tank",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0801",
+              "say": "In between, the money sits in the insurer's hands. It belongs to the customers, but he gets to invest it. The industry calls it float."
+            },
+            {
+              "id": "p0802",
+              "say": "And as long as new premiums arrive as fast as claims go out, the tank never empties."
+            },
+            {
+              "id": "p0803",
+              "pause": "CLIP, his voice (asset clip-the-float-2000, 2000 annual meeting): \"The float in no way is limited to fixed-income securities. The float is really available for anything that we feel is the most intelligent at any given time.\"",
+              "seconds": 10
+            },
+            {
+              "id": "p0804",
+              "say": "It gets better. A bank pays interest on the money it holds. When Berkshire's insurers take in more premiums than they pay out in claims, they are paid to hold it."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0801",
+              "say": "In between, the money sits in the insurer's hands. It belongs to the customers, but he gets to invest it. The industry calls it float."
+            },
+            {
+              "id": "p0802",
+              "say": "And as long as new premiums arrive as fast as claims go out, the tank never empties."
+            },
+            {
+              "id": "p0803",
+              "pause": "CLIP, his voice (asset clip-the-float-2000, 2000 annual meeting): \"The float in no way is limited to fixed-income securities. The float is really available for anything that we feel is the most intelligent at any given time.\"",
+              "seconds": 10
+            },
+            {
+              "id": "p0804",
+              "say": "It gets better. A bank pays interest to hold your money. Berkshire's insurers usually take in more than they pay out in claims. So they are paid to hold it."
+            }
+          ]
+        },
+        {
+          "scene": "the-tank",
+          "field": "onScreen",
+          "before": [
+            "$19M · 1967",
+            "FLOAT",
+            "INTEREST",
+            "OWNER"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "parent": 16,
+      "at": 1796339473103,
+      "author": "creator",
+      "note": "Round 4, re-cut the Vox way: dated openings, present tense, the two ways a dollar can go brought back, the snowball shown before it is named (2026-12-04)",
+      "scenes": [
+        "the-pipe"
+      ],
+      "changes": [
+        {
+          "scene": "the-pipe",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0901",
+              "say": "So he adds more tanks. GEICO. Reinsurance. The level climbs from nineteen million dollars to a hundred and seventy-eight billion."
+            },
+            {
+              "id": "p0902",
+              "say": "And a pipe runs from the tank to everything he buys: Coca-Cola in nineteen eighty-eight, the BNSF railroad in twenty ten, Apple in twenty sixteen."
+            },
+            {
+              "id": "p0903",
+              "say": "Free money, arriving every day, pointed at wonderful businesses. One part is left, and it is the slowest."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0901",
+              "say": "So he adds more tanks. GEICO. Reinsurance. The float climbs from nineteen million dollars to a hundred and seventy-eight billion."
+            },
+            {
+              "id": "p0902",
+              "say": "And a pipe runs from the tank to everything he buys: Coca-Cola in nineteen eighty-eight, the BNSF railroad in twenty ten, Apple in twenty sixteen."
+            },
+            {
+              "id": "p0904",
+              "say": "And the cash those businesses send back? Berkshire takes way one, every time. In sixty years, it has paid its owners a dividend once."
+            },
+            {
+              "id": "p0903",
+              "say": "Free money, arriving every day, pointed at wonderful businesses. One part is left, and it is the slowest."
+            }
+          ]
+        },
+        {
+          "scene": "the-pipe",
+          "field": "onScreen",
+          "before": [
+            "GEICO logo",
+            "General Re logo",
+            "$19M",
+            "$178.5B · SEPT 2026",
+            "Coca-Cola 1988",
+            "BNSF 2010",
+            "Apple 2016"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "parent": 17,
+      "at": 1796339473112,
+      "author": "creator",
+      "note": "Round 4, re-cut the Vox way: dated openings, present tense, the two ways a dollar can go brought back, the snowball shown before it is named (2026-12-04)",
+      "scenes": [
+        "three-shares"
+      ],
+      "changes": [
+        {
+          "scene": "three-shares",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p1001",
+              "say": "He learned it at eleven. In nineteen forty-two he bought his first three shares, Cities Service, at thirty-eight dollars."
+            },
+            {
+              "id": "p1002",
+              "say": "The price fell to twenty-seven. When it crawled back to forty, he sold, relieved."
+            },
+            {
+              "id": "p1003",
+              "say": "Then it went to two hundred and two."
+            }
+          ],
+          "after": [
+            {
+              "id": "p1001",
+              "say": "He learns it at eleven. In nineteen forty-two he buys his first three shares: Cities Service, at thirty-eight dollars."
+            },
+            {
+              "id": "p1002",
+              "say": "The price falls to twenty-seven. When it crawls back to forty, he sells, relieved."
+            },
+            {
+              "id": "p1003",
+              "say": "Then it goes to two hundred and two."
+            }
+          ]
+        },
+        {
+          "scene": "three-shares",
+          "field": "onScreen",
+          "before": [
+            "CITIES SERVICE",
+            "1942 · 3 SHARES · $38",
+            "27",
+            "40",
+            "SOLD",
+            "$202"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "parent": 18,
+      "at": 1796339486087,
+      "author": "creator",
+      "note": "Round 4, re-cut the Vox way: dated openings, present tense, the two ways a dollar can go brought back, the snowball shown before it is named (2026-12-04)",
+      "scenes": [
+        "the-snowball"
+      ],
+      "changes": [
+        {
+          "scene": "the-snowball",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p1201",
+              "say": "He called it a snowball. You need wet snow, and a really long hill."
+            },
+            {
+              "id": "p1202",
+              "say": "Berkshire grew at about twenty percent a year. For the first twenty years, that looks like almost nothing."
+            },
+            {
+              "id": "p1203",
+              "say": "At fifty, he has less than one percent of the fortune he will end with. At sixty-five, still only a few percent."
+            },
+            {
+              "id": "p1204",
+              "say": "Everything else arrives after most people have retired."
+            },
+            {
+              "id": "p1205",
+              "say": "Sixty years at that rate turns one dollar into more than fifty thousand."
+            }
+          ],
+          "after": [
+            {
+              "id": "p1202",
+              "say": "Berkshire grows about twenty percent a year, for sixty years. That turns one dollar into more than fifty thousand."
+            },
+            {
+              "id": "p1206",
+              "say": "But for the first twenty years, it looks like almost nothing."
+            },
+            {
+              "id": "p1203",
+              "say": "At fifty, he has less than one percent of the fortune he will end with. At sixty-five, still only a few percent."
+            },
+            {
+              "id": "p1204",
+              "say": "Everything else arrives after most people have retired."
+            },
+            {
+              "id": "p1201",
+              "say": "He called it a snowball. You need wet snow, and a really long hill."
+            },
+            {
+              "id": "p1207",
+              "say": "The wet snow is the cash: the candy shops, the float. The hill is time."
+            }
+          ]
+        },
+        {
+          "scene": "the-snowball",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"snowball\": A long hill of torn white paper runs from the top left to the bottom right, age marks along it: 11, 35, 50, 65, 96. At the top, a paper snowball the size of a coin.",
+              {
+                "part": "p1201"
+              }
+            ],
+            [
+              4.335,
+              "On \"twenty\": The ball rolls from 35 to 50, picking up a thin layer each turn; it is barely bigger. A small tag rides above it: ×1.2 A YEAR.",
+              {
+                "part": "p1202"
+              }
+            ],
+            [
+              10.396,
+              "On \"fifty\": The ball passes the 50 mark: a ring on it shows how much of the final ball it is, a sliver, tag 1%. It passes 65: the ring is a thin wedge.",
+              {
+                "part": "p1203"
+              }
+            ],
+            [
+              18.267,
+              "On \"Everything\": From 65 to 96 the ball swells with every turn until it stands taller than the hill behind it. The view pulls back to fit it.",
+              {
+                "part": "p1204"
+              }
+            ],
+            [
+              19.996,
+              "On \"retired\": A green line draws itself through the path the ball's top took: flat, then nearly straight up. A tag at the bend: 99% AFTER 50.",
+              {
+                "part": "p1204"
+              }
+            ],
+            [
+              21.904,
+              "On \"dollar\": At the foot of the hill a single dollar bill, and beside it a stack as tall as the ball. Tag: $1 → $55,000 · 1965–2024.",
+              {
+                "part": "p1205"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"snowball\": A long hill of torn white paper runs from the top left to the bottom right, age marks along it: 11, 35, 50, 65, 96. At the top, a paper snowball the size of a coin.",
+              {
+                "part": "p1201"
+              }
+            ],
+            [
+              4.3,
+              "On \"twenty\": The ball rolls from 35 to 50, picking up a thin layer each turn; it is barely bigger. A small tag rides above it: ×1.2 A YEAR.",
+              {
+                "part": "p1202"
+              }
+            ],
+            [
+              10.4,
+              "On \"fifty\": The ball passes the 50 mark: a ring on it shows how much of the final ball it is, a sliver, tag 1%. It passes 65: the ring is a thin wedge.",
+              {
+                "part": "p1203"
+              }
+            ],
+            [
+              18.3,
+              "On \"Everything\": From 65 to 96 the ball swells with every turn until it stands taller than the hill behind it. The view pulls back to fit it.",
+              {
+                "part": "p1204"
+              }
+            ],
+            [
+              20,
+              "On \"retired\": A green line draws itself through the path the ball's top took: flat, then nearly straight up. A tag at the bend: 99% AFTER 50.",
+              {
+                "part": "p1204"
+              }
+            ],
+            [
+              21.9,
+              "On \"dollar\": At the foot of the hill a single dollar bill, and beside it a stack as tall as the ball. Tag: $1 → $55,000 · 1965–2024.",
+              {
+                "part": "p1202"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "the-snowball",
+          "field": "onScreen",
+          "before": [
+            "11",
+            "35",
+            "50",
+            "65",
+            "96",
+            "×1.2 A YEAR",
+            "1%",
+            "99% AFTER 50",
+            "$1 → $55,000 · 1965–2024"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "parent": 19,
+      "at": 1796339486100,
+      "author": "creator",
+      "note": "Round 4, re-cut the Vox way: dated openings, present tense, the two ways a dollar can go brought back, the snowball shown before it is named (2026-12-04)",
+      "scenes": [
+        "the-fright"
+      ],
+      "changes": [
+        {
+          "scene": "the-fright",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p1301",
+              "say": "Which leaves the builder. On the third of May, twenty twenty-five, at ninety-four, he tells the annual meeting he will step down as chief executive."
+            },
+            {
+              "id": "p1302",
+              "say": "On Monday the stock falls five percent, on three times the usual trading. That was the fright."
+            }
+          ],
+          "after": [
+            {
+              "id": "p1301",
+              "say": "Which leaves the builder. The third of May, twenty twenty-five. At ninety-four, he tells the annual meeting he will step down as chief executive."
+            },
+            {
+              "id": "p1302",
+              "say": "The Monday after, the stock falls five percent, on three times the usual trading. That was the fright. Not the day he died."
+            }
+          ]
+        },
+        {
+          "scene": "the-fright",
+          "field": "onScreen",
+          "before": [
+            "3 MAY 2025",
+            "BRK.B",
+            "5 MAY 2025",
+            "539.80",
+            "512.15",
+            "−5.1%",
+            "16.4M"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "parent": 20,
+      "at": 1796339486109,
+      "author": "creator",
+      "note": "Round 4, re-cut the Vox way: dated openings, present tense, the two ways a dollar can go brought back, the snowball shown before it is named (2026-12-04)",
+      "scenes": [
+        "the-day-after"
+      ],
+      "changes": [
+        {
+          "scene": "the-day-after",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p1501",
+              "say": "So when the day came, there was nothing left to change. Minus five percent the day he said he would go. Plus zero point three nine the day after he was gone."
+            },
+            {
+              "id": "p1502",
+              "say": "In twenty seventeen he guessed it would rise because Wall Street would start dreaming of breaking the company up. It did rise. But on a day this ordinary, there was nothing to explain."
+            },
+            {
+              "id": "p1503",
+              "say": "Even his own shares will leave slowly. Ninety-nine and a half percent of the fortune, about a hundred and fifty-eight billion dollars, goes to a trust run by his three children."
+            },
+            {
+              "id": "p1504",
+              "say": "They have until the end of twenty thirty-four to give it away, through four family foundations."
+            }
+          ],
+          "after": [
+            {
+              "id": "p1501",
+              "say": "So when the day came, there was nothing left to change. Minus five percent the day he said he would go. Plus zero point three nine the day after he was gone."
+            },
+            {
+              "id": "p1502",
+              "say": "In twenty seventeen he gave a reason for his guess: Wall Street would start dreaming of breaking the company up. The stock did rise. But only a little, on an ordinary day. Nothing had changed."
+            },
+            {
+              "id": "p1503",
+              "say": "Even his own shares will leave slowly. Ninety-nine and a half percent of the fortune, about a hundred and fifty-eight billion dollars, goes to a trust run by his three children."
+            },
+            {
+              "id": "p1504",
+              "say": "They have until the end of twenty thirty-four to give it away, through four family foundations."
+            }
+          ]
+        },
+        {
+          "scene": "the-day-after",
+          "field": "onScreen",
+          "before": [
+            "1 DEC 2026",
+            "−5.1%",
+            "+0.39%",
+            "\"…go up tomorrow.\"",
+            "99.5% · $158B",
+            "Susan Thompson Buffett Foundation",
+            "Sherwood Foundation",
+            "Howard G. Buffett Foundation",
+            "NoVo Foundation",
+            "31 DEC 2034"
+          ],
+          "after": []
+        }
+      ]
+    }
+  ]
+}

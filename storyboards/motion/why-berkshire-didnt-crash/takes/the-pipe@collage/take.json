@@ -1,0 +1,28 @@
+{
+ "$name": "the-pipe@collage",
+ "scene": "the-pipe",
+ "length": 35.603,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,18,0,90,1978.6,24]},"id":"camera","type":"camera","about":"Straight down; close on the first bar and riding the bars up; on each thing the pipe reaches; close on the one coin; back for the loop.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s8","type":"s8","about":"Scene 8 as it ended: his letter on the navy panel, until the cream sheet covers it.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s9","type":"s9","about":"Everything of scene 9, by channels (scripts/buffett/parts/s9.js).","means":"free money from the float, piped into wonderful businesses, their cash always reinvested","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.881],"ids":["s9"],"why":"three tanks joined: National Indemnity's, GEICO's, General Re's"},
+  {"at":[3.881,8.563],"ids":["s9"],"why":"the float: $19M in 1967 … $178B in 2025, a bar a decade"},
+  {"at":[8.563,18.425],"ids":["s9"],"why":"the FLOAT tank, a green pipe to Coca-Cola 1988, BNSF 2010, Apple 2016"},
+  {"at":[18.425,20.737],"ids":["s9"],"why":"the cash they send back comes home along the bottom"},
+  {"at":[20.737,26.401],"ids":["s9"],"why":"Berkshire's frame: every bill goes up way 1"},
+  {"at":[26.401,27.421],"ids":["s9"],"why":"way 2, to the shareholders: one coin in sixty years, 1967 · 10¢"},
+  {"at":[27.421,35.603],"ids":["s9"],"why":"the loop turning: money in, piped out, cash home; parts 1, 2 and an empty 3"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796341624852,
+  "notes": "Buffett SC 09 staged by hand (scripts/buffett/takes/09-the-pipe.mjs), round 4."
+ },
+ "dim": "3d"
+}

@@ -1,0 +1,27 @@
+{
+ "$name": "the-snowball@collage",
+ "scene": "the-snowball",
+ "length": 32.467,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,46,0,90,1978.6,24]},"id":"camera","type":"camera","about":"Straight down; close on the flat years, back for the turn up; wide on the hill, then riding the snowball down it.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s11","type":"s11","about":"Scene 11 as it ended: his office, the reports on it.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s12","type":"s12","about":"Everything of scene 12, by channels (scripts/buffett/parts/s12.js).","means":"his fortune came late: a snowball needs wet snow (cash) and a long hill (time)","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,7.307],"ids":["s12"],"why":"HIS FORTUNE · BY AGE: ×1.2 A YEAR, 60 YEARS; $1 at the start, $56,000 at the end"},
+  {"at":[7.307,10.821],"ids":["s12"],"why":"the line from 35, flat; a tiny snowball rides its head"},
+  {"at":[10.821,18.643],"ids":["s12"],"why":"<1% at 50; 3% at 65"},
+  {"at":[18.643,22.902],"ids":["s12"],"why":"the line turns up after 65: 97% AFTER 65, amber under it"},
+  {"at":[22.902,26.644],"ids":["s12"],"why":"the snowball named; the card tilts: the line is a long hill, the ages flags on it"},
+  {"at":[26.644,32.467],"ids":["s12"],"why":"the snowball rolls down: a bill, See's, the float stick to it; the ages light; parts 1, 2, 3"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796342800920,
+  "notes": "Buffett SC 12 staged by hand (scripts/buffett/takes/12-the-snowball.mjs), round 4."
+ },
+ "dim": "3d"
+}

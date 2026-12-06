@@ -1,0 +1,231 @@
+{
+ "about": "Scene 1, the prediction, in page pixels: the 2017 meeting in a taped frame, the BRK.B question slip, his words on an aged slip; the navy panel with 1 DECEMBER 2026 and three headlines; the 2 December price card (dashed close, the day's line, +0.39%, the volume bars); his cut-out lifting away; the colour mill arriving.",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "collage",
+   "about": "the paper world's collage style"
+  }
+ },
+ "channels": {
+  "play": {
+   "kind": "number",
+   "default": 0,
+   "about": "seconds into the shot ft-2017-died (his line starts at 9.58)"
+  },
+  "ht": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the footage frozen into a halftone"
+  },
+  "plate": {
+   "kind": "progress",
+   "default": 0,
+   "about": "WARREN BUFFETT plate on the frame"
+  },
+  "omaha": {
+   "kind": "progress",
+   "default": 0,
+   "about": "OMAHA · 6 MAY 2017 tag"
+  },
+  "aged": {
+   "kind": "progress",
+   "default": 0,
+   "about": "AGED 96 tag"
+  },
+  "q": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the BRK.B question slip lands"
+  },
+  "qDrop": {
+   "kind": "progress",
+   "default": 0,
+   "about": "its end bends down in navy dashes"
+  },
+  "qMark": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the pencil ?"
+  },
+  "qUp": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the dashes turn up, green"
+  },
+  "slip": {
+   "kind": "progress",
+   "default": 0,
+   "about": "his aged slip slides up"
+  },
+  "words": {
+   "kind": "number",
+   "default": 0,
+   "about": "how many of his words are printed"
+  },
+  "sw": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the amber swatch behind go up tomorrow"
+  },
+  "navy": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the navy panel over the right half"
+  },
+  "band": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the 1 DECEMBER 2026 band"
+  },
+  "news": {
+   "kind": "number",
+   "default": 0,
+   "about": "headline strips in, 0–3"
+  },
+  "frameOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "frame, slips and panel slide off left"
+  },
+  "card": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the price card slides in from the right"
+  },
+  "close": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the dashed 1 DEC CLOSE line draws"
+  },
+  "tril": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the $1.2 TRILLION plate"
+  },
+  "trilBack": {
+   "kind": "progress",
+   "default": 0,
+   "about": "that plate steps back"
+  },
+  "line": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the day's green line draws"
+  },
+  "up": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the +0.39% tag"
+  },
+  "bit": {
+   "kind": "progress",
+   "default": 0,
+   "about": "his words come back on a torn piece"
+  },
+  "tick": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a navy tick beside them"
+  },
+  "bars": {
+   "kind": "number",
+   "default": 0,
+   "about": "volume bars grown, 0–11, then labels"
+  },
+  "cut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "his cut-out slides in beside the card"
+  },
+  "cutPlate": {
+   "kind": "progress",
+   "default": 0,
+   "about": "its WARREN BUFFETT plate"
+  },
+  "cutOff": {
+   "kind": "progress",
+   "default": 0,
+   "about": "it lifts away, leaving its outline"
+  },
+  "lineOn": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the line runs on past the card"
+  },
+  "away": {
+   "kind": "progress",
+   "default": 0,
+   "about": "card, outline and line slide off left"
+  },
+  "mill": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the colour mill slides in from the right"
+  },
+  "millLabel": {
+   "kind": "progress",
+   "default": 0,
+   "about": "its BERKSHIRE HATHAWAY label"
+  },
+  "date": {
+   "kind": "progress",
+   "default": 0,
+   "about": "6 MAY 2017 tag"
+  },
+  "years": {
+   "kind": "progress",
+   "default": 0,
+   "about": "60 YEARS tag by his cut-out"
+  },
+  "parts": {
+   "kind": "number",
+   "default": 0,
+   "about": "how many of the seven company cards (the machine’s parts) have landed on the navy panel"
+  },
+  "machine": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the navy panel slides over the price card, for the company cards"
+  },
+  "partsTag": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the tag over the company cards: WHAT BERKSHIRE OWNS"
+  },
+  "co": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Berkshire Hathaway’s logo card, large over the price card while the company is the subject (it leaves as the $1.2 trillion plate goes to the corner)"
+  },
+  "ft": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the 2017 meeting fills the screen (fades up, settles)"
+  },
+  "push": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a slow push inside the footage"
+  },
+  "low": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the bottom third of the footage darkened under his words"
+  },
+  "go": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the footage shrinks to a print on the desk"
+  },
+  "slipOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "his words slip drops away"
+  }
+ }
+}

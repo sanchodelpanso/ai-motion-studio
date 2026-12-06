@@ -1,0 +1,27 @@
+{
+ "$name": "the-day-after@collage",
+ "scene": "the-day-after",
+ "length": 38.158,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,6,0,90,2055.4,24]},"id":"camera","type":"camera","about":"Straight down; leaning to each day's close; to the bubble; to the card; to the trust; back for 2034.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s14","type":"s14","about":"Scene 14 as it ended: the railroad, the tank, See's, still running.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s15","type":"s15","about":"Everything of scene 15, by channels (scripts/buffett/parts/s15.js).","means":"the day he died changed nothing; even his shares leave slowly","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.863],"ids":["s15"],"why":"2 DEC 2026 over the businesses, still running"},
+  {"at":[2.863,9.537],"ids":["s15"],"why":"one panel: 5 MAY 2025 −5.1% in red; 2 DEC 2026 +0.39% in green"},
+  {"at":[9.537,15.175],"ids":["s15"],"why":"2017: his guess on a slip; WALL STREET dreaming: the Berkshire card tears into five"},
+  {"at":[15.175,21.654],"ids":["s15"],"why":"the 2 December card: up a little, its bar as tall as the rest; the card mends"},
+  {"at":[21.654,32.357],"ids":["s15"],"why":"HIS SHARES, 99.5%, $158 BILLION · HIS FORTUNE; TRUST; Howard, Peter, Susie (an outline)"},
+  {"at":[32.357,38.158],"ids":["s15"],"why":"2026 → 2034; the shares drip off the stack along it into four columns, one after another"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796343940371,
+  "notes": "Buffett SC 15 staged by hand (scripts/buffett/takes/15-the-day-after.mjs), round 4."
+ },
+ "dim": "3d"
+}

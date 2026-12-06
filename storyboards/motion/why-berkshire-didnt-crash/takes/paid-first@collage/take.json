@@ -1,0 +1,26 @@
+{
+ "$name": "paid-first@collage",
+ "scene": "paid-first",
+ "length": 22.073,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,2,0,90,2065.4,24]},"id":"camera","type":"camera","about":"Straight down; a push to the counted parts, still on the photograph, back for the drivers, down to the years.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s6","type":"s6","about":"Scene 6 as it ended: the frame with See's, the tray full, part 1 and the businesses kept.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s7","type":"s7","about":"Everything of scene 7, by channels (scripts/buffett/parts/s7.js).","means":"an insurer is paid first: premiums now, a claim, if ever, years later","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.153],"ids":["s7"],"why":"disc 2 lands beside See's: the second part, a question for now"},
+  {"at":[2.153,9.742],"ids":["s7"],"why":"National Indemnity, Omaha, 1967: $8,600,000"},
+  {"at":[9.742,15.449],"ids":["s7"],"why":"the safe, the drivers, their premiums flying in: TODAY"},
+  {"at":[15.449,17.784],"ids":["s7"],"why":"one driver, ringed; his $1,000 into the safe"},
+  {"at":[17.784,22.073],"ids":["s7"],"why":"JAN 2026 … a crash, if ever, in 2029; the gap between in amber"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796341624682,
+  "notes": "Buffett SC 07 staged by hand (scripts/buffett/takes/07-paid-first.mjs), round 4."
+ },
+ "dim": "3d"
+}

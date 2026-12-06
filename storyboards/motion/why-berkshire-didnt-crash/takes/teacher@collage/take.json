@@ -1,0 +1,25 @@
+{
+ "$name": "teacher@collage",
+ "scene": "teacher",
+ "length": 25.427,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,16,0,90,2075.6,24]},"id":"camera","type":"camera","about":"Straight down; still on the footage (the push is inside it); along the row of parts; a slow push on the line and the outline to the end.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s15","type":"s15","about":"Scene 15 as it ended: the four foundations, until the footage covers it.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s16","type":"s16","about":"Everything of scene 16, by channels (scripts/buffett/parts/s16.js).","means":"the lesson is the machine; built so well that the day he left was an ordinary day","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,4.866],"ids":["s16"],"why":"6 MAY 2017: the meeting full screen; someone asks how he wants to be remembered"},
+  {"at":[4.866,9.974],"ids":["s16"],"why":"his own words on the slip as he says them; amber on \"a decent job of teaching\""},
+  {"at":[9.974,20.073],"ids":["s16"],"why":"THE MACHINE: 1 See's, 2 the float, 3 time, 4 the handover (Abel and Howard)"},
+  {"at":[20.073,25.427],"ids":["s16"],"why":"2 DEC 2026: the line; his cut-out lifts away, a white outline stays; the line runs on, flat, past it"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796344285614,
+  "notes": "Buffett SC 16 staged by hand (scripts/buffett/takes/16-teacher.mjs), round 4."
+ },
+ "dim": "3d"
+}

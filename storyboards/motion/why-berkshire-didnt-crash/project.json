@@ -1,0 +1,33 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["s1","light","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","s15","s16"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["the-prediction@collage","cigar-butt@collage","an-eighth@collage","the-mill-eats@collage","munger@collage","sees@collage","paid-first@collage","the-tank@collage","the-pipe@collage","three-shares@collage","omaha@collage","the-snowball@collage","the-fright@collage","the-handover@collage","the-day-after@collage","teacher@collage"]
+ },
+ "look": {"library":"paper-desk","version":"v1","dim":"3d"},
+ "lookPatch": {"$file":"look/patch.json"},
+ "play": {
+  "the-prediction": "the-prediction@collage",
+  "cigar-butt": "cigar-butt@collage",
+  "an-eighth": "an-eighth@collage",
+  "the-mill-eats": "the-mill-eats@collage",
+  "munger": "munger@collage",
+  "sees": "sees@collage",
+  "paid-first": "paid-first@collage",
+  "the-tank": "the-tank@collage",
+  "the-pipe": "the-pipe@collage",
+  "three-shares": "three-shares@collage",
+  "omaha": "omaha@collage",
+  "the-snowball": "the-snowball@collage",
+  "the-fright": "the-fright@collage",
+  "the-handover": "the-handover@collage",
+  "the-day-after": "the-day-after@collage",
+  "teacher": "teacher@collage"
+ },
+ "lookHistory": {"$lines":"look/history.jsonl"}
+}

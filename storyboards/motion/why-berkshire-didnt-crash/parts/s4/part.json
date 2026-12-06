@@ -1,0 +1,57 @@
+{
+ "$name": "s4",
+ "about": "Scene 4, the mill eats, in page pixels: the mill on the navy panel with a real weave room pinned over it; dollar bills from its chute back into the looms; the owner’s tray with $0; twenty years; CLOSED 1985; then the half quarter, 12.5¢, an arrow and $200 BILLION.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the paper world’s collage style"}},
+ "channels": {
+  "navy": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the navy panel slides in from the right, carrying the mill and the tray"
+  },
+  "looms": {"kind":"progress","default":0,"about":"the weave room print lands over the mill"},
+  "loomsTag": {"kind":"progress","default":0,"about":"the LOOMS tag"},
+  "track": {"kind":"progress","default":0,"about":"the chalk track draws on, and the chute shows"},
+  "flow": {
+   "kind": "number",
+   "default": 0,
+   "about": "how far the first bill has run, in page px (the others follow 250 px apart)"
+  },
+  "earnings": {"kind":"progress","default":0,"about":"the EARNINGS tag"},
+  "tray": {"kind":"progress","default":0,"about":"the owner’s tray"},
+  "dash": {"kind":"progress","default":0,"about":"the dashed branch to the tray"},
+  "note": {"kind":"progress","default":0,"about":"$0 TO THE OWNER"},
+  "strip": {"kind":"progress","default":0,"about":"the strip of years draws on"},
+  "mark": {"kind":"progress","default":0,"about":"the amber marker runs 1965 to 1985"},
+  "stamp": {"kind":"progress","default":0,"about":"CLOSED 1985"},
+  "grey": {"kind":"progress","default":0,"about":"the mill turns to grey dots"},
+  "dim": {"kind":"progress","default":0,"about":"the weave room goes dark"},
+  "clear": {"kind":"progress","default":0,"about":"everything on the panel leaves to the left"},
+  "half": {"kind":"progress","default":0,"about":"the half quarter lands"},
+  "oval": {"kind":"progress","default":0,"about":"its 12.5¢ oval"},
+  "arrow": {"kind":"progress","default":0,"about":"the arrow to the figure"},
+  "why": {"kind":"progress","default":0,"about":"the same money, in a good business"},
+  "figure": {"kind":"progress","default":0,"about":"the figure’s tag lands"},
+  "count": {"kind":"number","default":0,"about":"the figure in billions"},
+  "source": {"kind":"progress","default":0,"about":"where the figure is from"},
+  "step": {"kind":"progress","default":0,"about":"the half quarter and its 12.5¢ step from the middle to the left"},
+  "millIn": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the mill lands in the middle of the navy panel (0 not there, 1 landed)"
+  },
+  "shift": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the mill and its weave-room print travel from the middle to their place on the left (0 middle, 1 left), easing"
+  },
+  "one": {
+   "kind": "progress",
+   "default": 0,
+   "about": "way 1 is named: the amber 1 on the track into the looms, BACK INTO THE BUSINESS"
+  },
+  "two": {"kind":"progress","default":0,"about":"way 2 is named: the amber 2 on the dashed branch, TO THE OWNER"}
+ },
+ "code": {"file":"parts/s4/s4.js"},
+ "made": {"by":"hand","at":1796338159893}
+}

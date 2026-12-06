@@ -1,0 +1,86 @@
+{
+ "about": "Scene 13, the-fright: the builder; the 2025 annual meeting full screen; BRK.B falls 5.1% on 5 May 2025 on three times the trading; scene 1's +0.39% card beside it (scripts/buffett/parts/s13.js).",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "collage",
+   "about": "the paper world’s collage style"
+  }
+ },
+ "channels": {
+  "builder": {
+   "kind": "progress",
+   "default": 0,
+   "about": "his cut-out lands on the hill"
+  },
+  "arena": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the 2025 annual meeting slides in full screen"
+  },
+  "push": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a slow push to him on the big screen"
+  },
+  "date": {
+   "kind": "progress",
+   "default": 0,
+   "about": "3 MAY 2025"
+  },
+  "age": {
+   "kind": "progress",
+   "default": 0,
+   "about": "AGE 94"
+  },
+  "ceo": {
+   "kind": "progress",
+   "default": 0,
+   "about": "CEO · 1970 – 2025"
+  },
+  "navy": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the navy panel slides over"
+  },
+  "line": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the ten days before draw on"
+  },
+  "drop": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the fall on 5 May, in red"
+  },
+  "pct": {
+   "kind": "progress",
+   "default": 0,
+   "about": "−5.1%"
+  },
+  "bars": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the shares traded, ten days"
+  },
+  "triple": {
+   "kind": "progress",
+   "default": 0,
+   "about": "that Monday's bar grows, three times"
+  },
+  "ring": {
+   "kind": "progress",
+   "default": 0,
+   "about": "an amber ring round the fall"
+  },
+  "card": {
+   "kind": "progress",
+   "default": 0,
+   "about": "scene 1's card, 2 DEC 2026 +0.39%"
+  }
+ }
+}

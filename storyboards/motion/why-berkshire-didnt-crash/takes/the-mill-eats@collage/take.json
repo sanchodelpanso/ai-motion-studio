@@ -1,0 +1,31 @@
+{
+ "$name": "the-mill-eats@collage",
+ "scene": "the-mill-eats",
+ "length": 27.993,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[12,0,2,0,90,1942.3,24]},"id":"camera","type":"camera","about":"Straight down; the whole panel, a slow push on the loop, back for the twenty years, then the figure.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s3","type":"s3","about":"Scene 3 as it ended: the 2010 interview full screen and his slip, until the navy panel covers them.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s4","type":"s4","about":"Everything of scene 4, by channels (scripts/buffett/parts/s4.js).","means":"the mill ate its earnings; the owner got nothing; the grudge cost $200 billion","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.1,2.095],"ids":["s4"],"why":"the mill in the middle of the navy panel"},
+  {"at":[2.095,3.1],"ids":["s4"],"why":"a weave room pinned over the mill: LOOMS"},
+  {"at":[3.1,6.365],"ids":["s4"],"why":"the mill steps left; one dollar it earns comes out"},
+  {"at":[6.365,8.369],"ids":["s4"],"why":"way 1: back into the business"},
+  {"at":[8.369,10.331],"ids":["s4"],"why":"way 2: to the owner"},
+  {"at":[10.331,14.078],"ids":["s4"],"why":"every dollar goes back into the looms"},
+  {"at":[14.078,15.58],"ids":["s4"],"why":"way 2 carries nothing: $0"},
+  {"at":[15.58,19.812],"ids":["s4"],"why":"twenty years: 1965 to 1985"},
+  {"at":[19.812,21.436],"ids":["s4"],"why":"CLOSED 1985: the mill goes grey, the looms dark"},
+  {"at":[21.436,27.993],"ids":["s4"],"why":"the half quarter, 12.5 cents, and what it cost: $200 billion"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796339321806,
+  "notes": "Buffett SC 04 staged by hand (scripts/buffett/takes/04-the-mill-eats.mjs), round 3: one dollar, two ways."
+ },
+ "dim": "3d"
+}

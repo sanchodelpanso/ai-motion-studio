@@ -1,0 +1,26 @@
+{
+ "$name": "munger@collage",
+ "scene": "munger",
+ "length": 13.966,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[6,0,-4,0,90,1974.9,24]},"id":"camera","type":"camera","about":"Straight down; still while Munger fills the screen; a slow push on the two cards.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s4","type":"s4","about":"Scene 4 as it ended, until the new navy panel covers it.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s5","type":"s5","about":"Everything of scene 5, by channels (scripts/buffett/parts/s5.js).","means":"Munger turned Graham around: wonderful businesses at a fair price, not cheap dying ones","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.296],"ids":["s5"],"why":"a fresh navy panel; the cigar butt, struck out"},
+  {"at":[2.296,6.695],"ids":["s5"],"why":"Munger at the 2017 meeting, full screen; named"},
+  {"at":[6.695,8.481],"ids":["s5"],"why":"Graham's rule turned around: CHEAP FIRST to QUALITY FIRST"},
+  {"at":[8.481,11.53],"ids":["s5"],"why":"CHEAP & DYING: the grey mill at $7.50"},
+  {"at":[11.53,13.966],"ids":["s5"],"why":"WONDERFUL & FAIRLY PRICED: the Coca-Cola bottle, See's"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796340454267,
+  "notes": "Buffett SC 05 staged by hand (scripts/buffett/takes/05-munger.mjs), round 4."
+ },
+ "dim": "3d"
+}

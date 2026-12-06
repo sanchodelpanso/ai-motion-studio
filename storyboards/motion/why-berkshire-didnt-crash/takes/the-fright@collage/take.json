@@ -1,0 +1,25 @@
+{
+ "$name": "the-fright@collage",
+ "scene": "the-fright",
+ "length": 16.685,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[30,0,18,0,90,2035.7,24]},"id":"camera","type":"camera","about":"Straight down; on the builder; still on the photograph (the push is inside it); a lean in on the fall; back for the card.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s12","type":"s12","about":"Scene 12 as it ended: the hill, the snowball, the three parts.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s13","type":"s13","about":"Everything of scene 13, by channels (scripts/buffett/parts/s13.js).","means":"the fright was the day he said he would go, not the day he died","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,1.144],"ids":["s13"],"why":"the builder: his cut-out lands on the hill beside the three parts"},
+  {"at":[1.144,8.622],"ids":["s13"],"why":"the 2025 annual meeting: 3 MAY 2025, AGE 94, CEO · 1970 – 2025"},
+  {"at":[8.622,14.051],"ids":["s13"],"why":"BRK.B · 5 MAY 2025: the line falls, −5.1%; that Monday's bar three times the rest"},
+  {"at":[14.051,16.685],"ids":["s13"],"why":"an amber ring on the fall; scene 1's card slides in: 2 DEC 2026, +0.39%"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796343919693,
+  "notes": "Buffett SC 13 staged by hand (scripts/buffett/takes/13-the-fright.mjs), round 4."
+ },
+ "dim": "3d"
+}

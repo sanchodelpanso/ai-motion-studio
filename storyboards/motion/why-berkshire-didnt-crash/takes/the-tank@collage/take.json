@@ -1,0 +1,29 @@
+{
+ "$name": "the-tank@collage",
+ "scene": "the-tank",
+ "length": 33.73,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,38,0,90,1997.2,24]},"id":"camera","type":"camera","about":"Straight down; on the tank, still on the footage, a push to each card, back for the letter.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s7","type":"s7","about":"Scene 7 as it ended, until its pieces slide away and the gap rises.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s8","type":"s8","about":"Everything of scene 8, by channels (scripts/buffett/parts/s8.js).","means":"float: customers' money he invests, a level that holds, and he is paid to hold it","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.2,3.746],"ids":["s8"],"why":"the amber gap rises into a glass tank of green water"},
+  {"at":[3.746,7.602],"ids":["s8"],"why":"CUSTOMERS' MONEY; Buffett beside it, an arrow to him; bills in at the tap, out at the drain"},
+  {"at":[7.602,9.237],"ids":["s8"],"why":"the plate turns over: FLOAT"},
+  {"at":[9.237,13.235],"ids":["s8"],"why":"PREMIUMS in, CLAIMS out, IN = OUT: the level holds"},
+  {"at":[13.235,25.559],"ids":["s8"],"why":"his own words, 2000: the float is available for anything"},
+  {"at":[25.559,28.026],"ids":["s8"],"why":"a bank: $100 in, 4% a year back out: IT PAYS 4%"},
+  {"at":[28.026,31.756],"ids":["s8"],"why":"Berkshire's insurers: $100 in, $90 out, +$10 kept"},
+  {"at":[31.756,33.73],"ids":["s8"],"why":"his letter: get paid for holding it, highlighted"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796341624769,
+  "notes": "Buffett SC 08 staged by hand (scripts/buffett/takes/08-the-tank.mjs), round 4."
+ },
+ "dim": "3d"
+}

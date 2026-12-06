@@ -1,0 +1,107 @@
+// SC 01 · the-prediction: the 2017 meeting in a taped frame, the question on a graph slip, his answer printed as he says
+// it; the day he died on a navy panel with the papers' headlines; the next day's price on a graph-paper card (it opened
+// lower and closed up, on an ordinary day's volume); his cut-out lifts away and the line runs on; the mill arrives.
+// Page pixels (1600 × 900). Plan: docs/buffett/plans/01-04-pilot.md, scene 1.
+const S1 = { fx: 480, fy: 380, fw: 820, fh: 405, cx: 900, cy: 460, cw: 1100, ch: 720 };
+const S1_CLIP = 'clip-if-i-died-tonight-2017';
+const S1_WORDS = [['If', 40], ['I', 40], ['died', 40], ['tonight,', 40], ['I', 40], ['think', 40], ['the', 40], ['stock', 40], ['would', 40], ['go', 60, 1, 'br'], ['up', 60, 1], ['tomorrow.', 60, 1]];
+// 2 December 2026, BRK.B through the day: open 569.74, low 567.13 early, close 575.96 (the shape between them is drawn, not traded)
+const S1_PATH = (() => { const n = 78, out = []; for (let i = 0; i <= n; i++) { const u = i / n; let p = u < .1 ? 569.74 + (567.13 - 569.74) * bfIO(u / .1) : 567.13 + (575.96 - 567.13) * Math.pow((u - .1) / .9, 1.25); const taper = Math.min(1, Math.abs(u - .1) * 9) * Math.min(1, (1 - u) * 12) * Math.min(1, u * 30); p += (hash(i, 31) - .5) * 1.1 * taper + (hash(i >> 2, 33) - .5) * .8 * taper; out.push([480 + u * 740, 520 - (p - 565) / 15 * 300]); } return out; })();
+const S1_VOL = [4.62, 5.1, 4.31, 4.88, 4.45, 5.27, 4.7, 4.19, 4.96, 4.58, 4.79];
+const s1Y = (p) => 520 - (p - 565) / 15 * 300;
+function draw(c, p, ch, x) {
+  const v = (k, d = 0) => ch[k] === undefined ? d : ch[k];
+  c.save(); c.translate(-800, -450);
+  // ── the 2017 frame, with the question and his answer beside it (beats 1–5) ──
+  const fIn = v('frameIn'), out = bfIO(v('frameOut')), fdx = -1300 * (1 - bfOut(fIn)) - 1700 * out;
+  if (fIn > 0 && out < 1) {
+    c.save(); c.translate(fdx, 0);
+    bfFrame(c, S1_CLIP, v('play'), S1.fx, S1.fy, S1.fw, S1.fh, { ht: v('ht') });
+    bfPlate(c, 'WARREN BUFFETT', 290, 548, v('plate'), { size: 52 });
+    bfTag(c, 'OMAHA · 6 MAY 2017', 300, 640, v('omaha'), { size: 44 });
+    bfTag(c, 'AGED 96', 800, 228, v('aged'), { size: 48, rot: .03 });
+    c.restore();
+  }
+  // the question slip: BRK.B, a flat line, its end bending down (navy dashes, "?"), then up in green dashes (his answer)
+  const q = v('q'), nav = bfIO(v('navy'));
+  if (q > 0 && out < 1) {
+    const L = bfLand(q);
+    c.save(); c.translate(fdx * 0 - 1700 * out, 0);
+    sheet(c, 1270, 250, 440, 280, { lift: L.lift, rot: .02, a: L.a, kx: { col: '#F8F6EE' } }, (g) => {
+      g.save(); g.strokeStyle = 'rgba(110,140,170,.35)'; g.lineWidth = 1; for (let gx = -220; gx <= 220; gx += 22) { g.beginPath(); g.moveTo(gx, -140); g.lineTo(gx, 140); g.stroke(); } for (let gy = -140; gy <= 140; gy += 22) { g.beginPath(); g.moveTo(-220, gy); g.lineTo(220, gy); g.stroke(); } g.restore();
+      bfT(g, 'BRK.B', -190, -92, { size: 70, align: 'left' });
+      marker(g, [[-190, 10], [-120, 4], [-60, 12], [0, 2], [60, 8]], { col: BF.green, lw: 9, seed: 3 });
+      const dn = v('qDrop'), upk = v('qUp');
+      if (dn > 0 && upk < 1) { g.save(); g.globalAlpha = 1 - upk; g.setLineDash([12, 9]); g.strokeStyle = BF.navy; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(60, 8); g.lineTo(60 + 90 * dn, 8 + 105 * dn); g.stroke(); g.restore(); }
+      if (upk > 0) { g.save(); g.setLineDash([12, 9]); g.strokeStyle = BF.green; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(60, 8); g.lineTo(60 + 90 * upk, 8 - 100 * upk); g.stroke(); g.restore(); }
+      if (v('qMark') > 0 && upk < 1) hand(g, '?', 168, 112, { size: 110, col: BF.navy, k: v('qMark'), a: 1 - upk });
+    });
+    c.restore();
+  }
+  // his words on the aged slip, printed as he says them
+  const sl = v('slip');
+  if (sl > 0 && out < 1) bfSlip(c, 1240, 650 + 120 * (1 - bfOut(sl)), 640, 300, S1_WORDS, v('words'), { a: clamp(sl * 3), sw: v('sw'), lift: 9 });
+  // the navy panel over the right half: the date and the headlines
+  if (nav > 0 && out < 1) {
+    const px = 1380 + 760 * (1 - nav) - 1700 * out;
+    c.save(); c.translate(px - 1380, 0);
+    bfSheet(c, 1380, 450, 900, 1060, BF.navy, { lift: 6, rot: 0 });
+    const bd = v('band');
+    if (bd > 0) { const L = bfLand(bd); e2Paper(c, 1265, 250, 640, 128, { col: BF.amber, rot: -.025, lift: L.lift, a: L.a, fibre: .5, path: (g, w, h) => { g.moveTo(-w / 2 + 14, -h / 2 + 6); for (let i = 0; i <= 12; i++) g.lineTo(-w / 2 + w * i / 12, -h / 2 + (hash(i, 7) - .5) * 10); g.lineTo(w / 2 - 10, -h / 2 + 14); for (let i = 0; i <= 6; i++) g.lineTo(w / 2 + (hash(i, 8) - .5) * 18, -h / 2 + h * i / 6); for (let i = 12; i >= 0; i--) g.lineTo(-w / 2 + w * i / 12, h / 2 + (hash(i, 9) - .5) * 10); for (let i = 6; i >= 0; i--) g.lineTo(-w / 2 + (hash(i, 10) - .5) * 18, -h / 2 + h * i / 6); g.closePath(); } }, (g) => bfT(g, '1 DECEMBER 2026', 0, 3, { size: 80, track: 1 })); }
+    const heads = [['NPR', 'LEGENDARY INVESTOR WARREN BUFFETT DIES'], ['FOX BUSINESS', 'WARREN BUFFETT DIES AT 96 …'], ['ROLLING STONE', '‘ORACLE’ BILLIONAIRE … DEAD AT 96']];
+    heads.forEach(([who, line], i) => { const k = clamp(v('news') - i); if (k <= 0) return; const L = bfLand(k), dx = 180 * (1 - bfOut(k));
+      sheet(c, 1265 + dx, 410 + i * 118, 640, 96, { lift: L.lift * .6, rot: (i - 1) * .012, a: L.a, kx: { col: '#EEEAE0', torn: 'lr', newsprint: true } }, (g) => { bfT(g, who, -290, -24, { size: 28, align: 'left', col: '#6B6458', track: 1.5 }); bfT(g, line, -290, 14, { size: 30, align: 'left', col: '#1E1C19' }); }); });
+    c.restore();
+  }
+  // ── the price card (beats 6–10) ──
+  const cd = v('card'), aw = bfIO(v('away'));
+  if (cd > 0 && aw < 1) {
+    const dx = 1500 * (1 - bfOut(cd)) - 1900 * aw;
+    c.save(); c.translate(dx, 0);
+    sheet(c, S1.cx, S1.cy, S1.cw, S1.ch, { lift: 10, rot: 0, kx: { col: '#F8F6EE' } }, (g) => {
+      g.save(); g.translate(-S1.cx, -S1.cy);
+      g.strokeStyle = 'rgba(110,140,170,.26)'; g.lineWidth = 1; for (let gx = 360; gx <= 1440; gx += 30) { g.beginPath(); g.moveTo(gx, 110); g.lineTo(gx, 810); g.stroke(); } for (let gy = 110; gy <= 810; gy += 30) { g.beginPath(); g.moveTo(360, gy); g.lineTo(1440, gy); g.stroke(); }
+      bfT(g, 'BRK.B · 2 DECEMBER 2026', 400, 160, { size: 56, align: 'left', track: .5 });
+      for (const pr of [565, 570, 575, 580]) { bfT(g, String(pr), 455, s1Y(pr), { size: 28, align: 'right', col: '#4A5468' }); g.fillStyle = 'rgba(31,42,60,.35)'; g.fillRect(466, s1Y(pr) - 1, 14, 2); }
+      // yesterday's close, dashed, and its name
+      const cl = v('close'); if (cl > 0) { g.save(); g.setLineDash([16, 10]); g.strokeStyle = '#8F8C86'; g.lineWidth = 4; g.beginPath(); g.moveTo(480, s1Y(573.72)); g.lineTo(480 + 740 * cl, s1Y(573.72)); g.stroke(); g.restore(); bfT(g, '1 DEC CLOSE  573.72', 486, s1Y(573.72) - 24, { size: 28, align: 'left', col: '#6E6B65', a: bfSeg(cl, .6, 1) }); }
+      // the shares traded: ten grey days before, today green and as tall, a dashed average
+      const bars = v('bars');
+      if (bars > 0) {
+        const base = 750, sc = 26; bfT(g, 'SHARES TRADED', 480, 590, { size: 30, align: 'left', col: '#4A5468', a: clamp(bars * 2) });
+        S1_VOL.forEach((vol, i) => { const k = bfOut(clamp(bars - i)); if (k <= 0) return; const bx = 510 + 70 * i, hh = vol * sc * k; g.fillStyle = i === 10 ? BF.green : '#A8A49B'; g.fillRect(bx - 23, base - hh, 46, hh); });
+        const avg = S1_VOL.slice(0, 10).reduce((s, q) => s + q, 0) / 10, la = clamp(bars - 10);
+        if (la > 0) { g.save(); g.globalAlpha = la; g.setLineDash([10, 8]); g.strokeStyle = BF.navy; g.lineWidth = 2.5; g.beginPath(); g.moveTo(480, base - avg * sc); g.lineTo(1236, base - avg * sc); g.stroke(); g.restore();
+          bfT(g, '4.79M', 1270, base - 4.79 * sc - 30, { size: 30, a: la, col: BF.green }); bfT(g, '10 DAYS BEFORE', 825, 784, { size: 28, a: la, col: '#6E6B65', track: 1 }); bfT(g, '2 DEC', 1210, 784, { size: 28, a: la, col: BF.green, track: 1 }); }
+      }
+      g.restore();
+    });
+    // the day's line: printed over the card, dipping, turning, climbing through the dashes
+    const ln = v('line'); const ink = pdAbove(c);
+    if (ln > 0) {
+      const n = Math.max(1, Math.round((S1_PATH.length - 1) * clamp(ln))), pts = S1_PATH.slice(0, n + 1);
+      ink.save(); ink.fillStyle = BF.green; ink.beginPath(); ink.arc(pts[0][0], pts[0][1], 11, 0, Math.PI * 2); ink.fill(); ink.restore();
+      if (pts.length > 1) { ink.save(); ink.strokeStyle = BF.green; ink.lineWidth = 11; ink.lineJoin = 'round'; ink.lineCap = 'round'; ink.beginPath(); pts.forEach((q, i) => i ? ink.lineTo(q[0], q[1]) : ink.moveTo(q[0], q[1])); ink.stroke(); ink.restore(); }
+      bfT(ink, '569.74', pts[0][0] + 6, pts[0][1] - 34, { size: 28, align: 'left', col: BF.green, a: clamp(ln * 12) });
+    }
+    // and on past the card, onto the paper
+    const on = v('lineOn'); if (on > 0) { const e = S1_PATH.at(-1); ink.save(); ink.strokeStyle = BF.green; ink.lineWidth = 11; ink.lineCap = 'round'; ink.beginPath(); ink.moveTo(e[0], e[1]); ink.lineTo(e[0] + 360 * on, e[1] - 14 * on); ink.stroke(); ink.restore(); }
+    const tr = v('tril'), back = v('trilBack'); if (tr > 0) bfPlate(c, '$1.2 TRILLION', 1300, 166, tr, { size: 44, sc: 1 - .15 * back });
+    if (v('up') > 0) { const e = S1_PATH.at(-1); bfTag(c, '+0.39%', e[0] + 118, e[1] - 4, v('up'), { size: 64, rot: -.03 }); }
+    // his own words come back, on a torn piece of his slip, and get their tick
+    const bt = v('bit'); if (bt > 0) { const L = bfLand(bt); sheet(c, 1010 + 140 * (1 - bfOut(bt)), 250, 330, 92, { lift: L.lift, rot: -.03, a: L.a, kx: { col: BF.aged, torn: 'lr' } }, (g) => { g.save(); g.globalAlpha = .9; g.fillStyle = BF.amber; g.fillRect(-138, -26, 276, 52); g.restore(); bfT(g, 'go up tomorrow', 0, 1, { size: 40, font: 'serif', w: 600, col: '#2A2620' }); });
+      const tk = v('tick'); if (tk > 0) marker(pdAbove(c), [[790, 246], [812, 272], [852, 212]], { col: BF.navy, lw: 9, k: tk, seed: 5 }); }
+    // his cut-out, named, lying beside the card; it lifts away and leaves its outline
+    const cu = v('cut'), off = bfIO(v('cutOff'));
+    if (off > .15) bfOutline(c, 'cut-buffett', 200, 470, 300, clamp((off - .15) * 3));
+    if (cu > 0 && off < 1) { const xx = 200 - 520 * (1 - bfOut(cu)) - 560 * off, yy = 470 - 330 * off; bfCut(c, 'cut-buffett', xx, yy, 300, { lift: 10 + 50 * off, rot: -.02 - .1 * off, a: 1 - bfSeg(off, .85, 1) }); bfPlate(c, 'WARREN BUFFETT', xx, yy + 186, clamp(v('cutPlate')), { size: 40 }); }
+    c.restore();
+  }
+  // ── the mill arrives (beat 10): the colour mill, its torn label ──
+  const ml = v('mill');
+  if (ml > 0) { const xx = 800 + 1500 * (1 - bfOut(ml)); bfCut(c, 'cut-mill', xx, 430, 497, { lift: 12 }); bfLabel(c, ['BERKSHIRE HATHAWAY'], xx - 330, 300, v('millLabel'), { size: 52 }); }
+  c.restore();
+}
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

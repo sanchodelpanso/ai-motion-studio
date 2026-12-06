@@ -1,0 +1,25 @@
+{
+ "$name": "s10",
+ "about": "Scene 10, three-shares: the Cities Service certificate, the price line 38 → 27 → 40 SOLD → 202 (scripts/buffett/parts/s10.js).",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the paper world’s collage style"}},
+ "channels": {
+  "paper": {"kind":"progress","default":0,"about":"a cream sheet slides over scene 9"},
+  "cert": {"kind":"progress","default":0,"about":"the Cities Service certificate lands"},
+  "push": {"kind":"progress","default":0,"about":"a slow push on it"},
+  "age": {"kind":"progress","default":0,"about":"AGE 11"},
+  "year": {"kind":"progress","default":0,"about":"1942"},
+  "fan": {"kind":"progress","default":0,"about":"the one certificate fans into three"},
+  "three": {"kind":"progress","default":0,"about":"3 SHARES"},
+  "price": {"kind":"progress","default":0,"about":"$38 A SHARE"},
+  "card": {"kind":"progress","default":0,"about":"the graph-paper card slides in"},
+  "cardOut": {"kind":"progress","default":0,"about":"what is under the card is gone"},
+  "line": {"kind":"progress","default":0,"about":"the price line, drawn along (0 … 1: 38, 27, 40, then 202)"},
+  "sold": {"kind":"progress","default":0,"about":"SOLD $40 stamped at the 40"},
+  "rescale": {"kind":"progress","default":0,"about":"the card rescales from $50 to $215 as the line runs away"},
+  "gap": {"kind":"progress","default":0,"about":"the gap between 40 and the line, in amber"},
+  "f202": {"kind":"progress","default":0,"about":"the $202 figure"}
+ },
+ "code": {"file":"parts/s10/s10.js"},
+ "made": {"by":"hand","at":1796342778705}
+}

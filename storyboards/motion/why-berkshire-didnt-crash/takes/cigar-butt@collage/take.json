@@ -1,0 +1,25 @@
+{
+ "$name": "cigar-butt@collage",
+ "scene": "cigar-butt",
+ "length": 43.77,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down at the page; a slow push on each subject: Buffett in 1962, Graham, the mill on its panel, the balance, the cigar butt.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s2","type":"s2","about":"Everything of scene 2, by channels (scripts/buffett/parts/s2.js).","means":"the mill cost less than the cash, cloth and unpaid bills inside it","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.1,8.131],"ids":["s2"],"why":"1962: Buffett, 32, a small partnership in Omaha"},
+  {"at":[8.131,16.069],"ids":["s2"],"why":"his teacher, Benjamin Graham: buy what nobody wants"},
+  {"at":[16.069,24.434],"ids":["s2"],"why":"a New England textile mill, closing its plants, at $7.50 a share"},
+  {"at":[24.434,36.155],"ids":["s2"],"why":"what is inside comes to more: $10.25 against $7.50"},
+  {"at":[36.155,43.77],"ids":["s2"],"why":"a cigar butt: one free puff, the $2.75"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796338122894,
+  "notes": "Buffett SC 02 staged by hand (scripts/buffett/takes/02-cigar-butt.mjs), round 3: re-cut in short sentences."
+ },
+ "dim": "3d"
+}

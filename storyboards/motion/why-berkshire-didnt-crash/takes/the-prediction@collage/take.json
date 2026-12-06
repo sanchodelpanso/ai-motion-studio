@@ -1,0 +1,29 @@
+{
+ "$name": "the-prediction@collage",
+ "scene": "the-prediction",
+ "length": 29.761,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down at the page, still while the 2017 meeting fills the screen; then along the price card and its line, back for his cut-out and the mill.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s1","type":"s1","about":"Everything of scene 1, by channels (scripts/buffett/parts/s1.js).","means":"he predicted a rise after his death; it came, on an ordinary day","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.2,5.212],"ids":["s1"],"why":"Omaha, 2017: the meeting, full screen"},
+  {"at":[5.212,8.01],"ids":["s1"],"why":"the question: does the stock fall on the day he dies?"},
+  {"at":[8.01,11.277],"ids":["s1"],"why":"his own answer: the stock would go up tomorrow"},
+  {"at":[11.277,14.945],"ids":["s1"],"why":"1 December 2026: he died, at 96"},
+  {"at":[14.945,19.028],"ids":["s1"],"why":"2 December: the price against the day before"},
+  {"at":[19.028,21.917],"ids":["s1"],"why":"opened lower, closed up: as he said"},
+  {"at":[21.917,23.68],"ids":["s1"],"why":"an ordinary day: the same volume as the ten before"},
+  {"at":[23.68,28.269],"ids":["s1"],"why":"he built a machine that would not need him: its parts, as company cards"},
+  {"at":[28.269,29.761],"ids":["s1"],"why":"the mill"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796339220869,
+  "notes": "Buffett SC 01 staged by hand (scripts/buffett/takes/01-the-prediction.mjs), plan v2."
+ },
+ "dim": "3d"
+}

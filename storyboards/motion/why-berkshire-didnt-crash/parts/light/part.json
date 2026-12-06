@@ -1,0 +1,14 @@
+{
+ "$name": "light",
+ "about": "The light, even over the whole desk (the sun band off: k 0). Always the last node of a take.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the paper world's collage style"}},
+ "channels": {
+  "x": {"kind":"number","default":800,"about":"where a band would lie"},
+  "y": {"kind":"number","default":450,"about":"where a band would lie"},
+  "size": {"kind":"number","default":1100,"about":"a band's width"},
+  "k": {"kind":"progress","default":0,"about":"the sun band's strength: 0, evenly lit"}
+ },
+ "code": {"file":"parts/light/light.js"},
+ "made": {"by":"hand","at":1796325487495}
+}

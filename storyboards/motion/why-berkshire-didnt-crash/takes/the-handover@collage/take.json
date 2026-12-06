@@ -1,0 +1,26 @@
+{
+ "$name": "the-handover@collage",
+ "scene": "the-handover",
+ "length": 32.291,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[20,0,5,0,90,2055.4,24]},"id":"camera","type":"camera","about":"Straight down; to January, to September; a push on the lit pane; the dive into one dot; back for the three businesses.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s13","type":"s13","about":"Scene 13 as it ended: the navy panel, the fall, the +0.39% card.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s14","type":"s14","about":"Everything of scene 14, by channels (scripts/buffett/parts/s14.js).","means":"he handed over slowly; the businesses run themselves","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,7.788],"ids":["s14"],"why":"a timeline MAY 2025 → DEC 2026; JAN 2026: Greg Abel, ENERGY · 2008–2018, GREG ABEL · CEO"},
+  {"at":[7.788,11.291],"ids":["s14"],"why":"SEP 2026: Buffett's cut-out steps aside, Howard's print lands: HOWARD BUFFETT · CHAIRMAN"},
+  {"at":[11.291,16.456],"ids":["s14"],"why":"the house rises; evening; a TV glows behind the glass: YouTube, 1950s ADS"},
+  {"at":[16.456,23.961],"ids":["s14"],"why":"392 dots fill: 392,400 PEOPLE, 1 DOT = 1,000; into one dot: a thousand pinpoints, 25 amber, HEAD OFFICE · 25"},
+  {"at":[23.961,32.291],"ids":["s14"],"why":"BNSF, the tank, See's: FORT WORTH, CHEVY CHASE, SOUTH SAN FRANCISCO; premiums flow in, bills rise off the businesses"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796343919781,
+  "notes": "Buffett SC 14 staged by hand (scripts/buffett/takes/14-the-handover.mjs), round 4."
+ },
+ "dim": "3d"
+}

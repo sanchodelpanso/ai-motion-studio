@@ -1,0 +1,30 @@
+{
+ "$name": "an-eighth@collage",
+ "scene": "an-eighth",
+ "length": 32.954,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-8,0,6,0,90,2045.5,24]},"id":"camera","type":"camera","about":"Straight down; from where scene 2 left it to the whole page, close on the letter's price line, back for the difference and the ruler, a slow push through the clip.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s2","type":"s2","about":"Scene 2 as it ended; it leaves to the left.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s3","type":"s3","about":"Everything of scene 3, by channels (scripts/buffett/parts/s3.js).","means":"an eighth of a dollar, and the dumbest stock he ever bought","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.08,4.968],"ids":["s3"],"why":"1964: the mill's boss, Seabury Stanton, as a print; the shares he wants back"},
+  {"at":[4.968,9.334],"ids":["s3"],"why":"Buffett's price: $11.50 a share"},
+  {"at":[9.334,10.936],"ids":["s3"],"why":"Stanton's answer, highlighted in Buffett's own 2014 letter: \"Fine, we have a deal.\""},
+  {"at":[10.936,15.165],"ids":["s3"],"why":"the letter says $11 3/8"},
+  {"at":[15.165,17.047],"ids":["s3"],"why":"the difference: a quarter sawn in half, twelve and a half cents"},
+  {"at":[17.047,20.61],"ids":["s3"],"why":"Buffett is furious: the price struck, REFUSED"},
+  {"at":[20.61,24.894],"ids":["s3"],"why":"he buys until he controls it: May 1965"},
+  {"at":[24.894,26.2],"ids":["s3"],"why":"Stanton crossed out and dropped"},
+  {"at":[26.2,32.954],"ids":["s3"],"why":"his own verdict, 2010"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796339321727,
+  "notes": "Buffett SC 03 staged by hand (scripts/buffett/takes/03-an-eighth.mjs), round 2: real pictures, larger."
+ },
+ "dim": "3d"
+}

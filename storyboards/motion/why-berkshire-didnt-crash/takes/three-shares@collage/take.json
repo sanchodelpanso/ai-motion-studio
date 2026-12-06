@@ -1,0 +1,24 @@
+{
+ "$name": "three-shares@collage",
+ "scene": "three-shares",
+ "length": 15.783,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,-6,0,90,2035.7,24]},"id":"camera","type":"camera","about":"Straight down; a slow push on the certificate; on the card, then up to where the line ends.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s9","type":"s9","about":"Scene 9 as it ended: the loop and the parts, until the cream sheet covers it.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s10","type":"s10","about":"Everything of scene 10, by channels (scripts/buffett/parts/s10.js).","means":"he learned patience by selling too early","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.25,7.554],"ids":["s10"],"why":"the Cities Service certificate: AGE 11, 1942, fanned into 3 SHARES, $38"},
+  {"at":[7.554,13.542],"ids":["s10"],"why":"the price line: 38 → 27 → back to 40, SOLD"},
+  {"at":[13.542,15.783],"ids":["s10"],"why":"the card rescales: the line runs on to $202, what selling early cost in amber"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796342780810,
+  "notes": "Buffett SC 10 staged by hand (scripts/buffett/takes/10-three-shares.mjs), round 4."
+ },
+ "dim": "3d"
+}

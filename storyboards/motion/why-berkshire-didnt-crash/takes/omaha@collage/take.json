@@ -1,0 +1,25 @@
+{
+ "$name": "omaha@collage",
+ "scene": "omaha",
+ "length": 20.115,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[130,0,-50,0,90,1960.3,24]},"id":"camera","type":"camera","about":"Straight down; still on the footage; on the split; a push on the house; a push on the reports.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s10","type":"s10","about":"Scene 10 as it ended, until the footage covers it.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s11","type":"s11","about":"Everything of scene 11, by channels (scripts/buffett/parts/s11.js).","means":"he stays out of the noise: the same house, the same office; he reads and waits","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,12.19],"ids":["s11"],"why":"PBS, 1985: Buffett walking in Omaha, his own voice; \"facts, not stimulation\""},
+  {"at":[12.19,14.041],"ids":["s11"],"why":"the trading floor, THE NOISE, against his office frozen into print, THE CALM"},
+  {"at":[14.041,16.873],"ids":["s11"],"why":"the house fills the width: OMAHA, SINCE 1958"},
+  {"at":[16.873,20.115],"ids":["s11"],"why":"his office, full screen; annual reports land; a page turns"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796342780894,
+  "notes": "Buffett SC 11 staged by hand (scripts/buffett/takes/11-omaha.mjs), round 4."
+ },
+ "dim": "3d"
+}

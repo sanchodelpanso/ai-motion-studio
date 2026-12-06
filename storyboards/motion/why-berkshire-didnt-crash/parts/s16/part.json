@@ -1,0 +1,30 @@
+{
+ "$name": "s16",
+ "about": "Scene 16, teacher: the 2017 meeting full screen, his words on teaching; the machine's parts in a row and the handover; scene 1's 2 December line running on past the outline his cut-out leaves (scripts/buffett/parts/s16.js).",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"collage","about":"the paper world’s collage style"}},
+ "channels": {
+  "ft": {"kind":"progress","default":0,"about":"the 2017 meeting slides in full screen"},
+  "play": {"kind":"number","default":0,"about":"seconds into the shot"},
+  "push": {"kind":"progress","default":0,"about":"a slow push to him"},
+  "low": {"kind":"progress","default":0,"about":"the footage darkens under the slip"},
+  "tag": {"kind":"progress","default":0,"about":"6 MAY 2017"},
+  "slip": {"kind":"progress","default":0,"about":"the slip of his words"},
+  "words": {"kind":"number","default":0,"about":"how many of his words have printed"},
+  "sw": {"kind":"progress","default":0,"about":"the amber swatch on \"a decent job of teaching\""},
+  "paper": {"kind":"progress","default":0,"about":"the cream panel slides in"},
+  "title": {"kind":"progress","default":0,"about":"THE MACHINE"},
+  "p1": {"kind":"progress","default":0,"about":"part 1: See's"},
+  "p2": {"kind":"progress","default":0,"about":"part 2: the float"},
+  "p3": {"kind":"progress","default":0,"about":"part 3: time (the snowball)"},
+  "p4": {"kind":"progress","default":0,"about":"part 4: the handover, Abel and Howard"},
+  "lineSheet": {"kind":"progress","default":0,"about":"the graph paper slides in, his cut-out on it"},
+  "date": {"kind":"progress","default":0,"about":"2 DEC 2026"},
+  "line": {"kind":"progress","default":0,"about":"the 2 December line, then on past the outline"},
+  "up": {"kind":"progress","default":0,"about":"+0.39%"},
+  "leave": {"kind":"progress","default":0,"about":"his cut-out lifts up and away; its outline stays"},
+  "dock": {"kind":"progress","default":0,"about":"the parts dock small along the top, above the line"}
+ },
+ "code": {"file":"parts/s16/s16.js"},
+ "made": {"by":"hand","at":1796344285506}
+}

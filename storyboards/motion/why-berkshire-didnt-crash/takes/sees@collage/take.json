@@ -1,0 +1,27 @@
+{
+ "$name": "sees@collage",
+ "scene": "sees",
+ "length": 35.737,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,2,0,90,2055.4,24]},"id":"camera","type":"camera","about":"Straight down; still on the full-screen photographs; a slow push on the balance, the card and the frame.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"collage"},"id":"s5","type":"s5","about":"Scene 5 as it ended, until the shop covers it.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"s6","type":"s6","about":"Everything of scene 6, by channels (scripts/buffett/parts/s6.js).","means":"See's: dear at the price, but it hands its owner nearly every dollar; part one of the machine","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"collage"},"id":"light","type":"light","about":"Even light over the desk (no sun band).","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,7.636],"ids":["s6"],"why":"See's Candies, 1972, $25 million: the shop full screen"},
+  {"at":[7.636,13.559],"ids":["s6"],"why":"the price three times what is inside; Graham: TOO DEAR"},
+  {"at":[13.559,23.559],"ids":["s6"],"why":"the shelves; a pound of See's a step dearer every year, no new money put in"},
+  {"at":[23.559,25.844],"ids":["s6"],"why":"the mill keeps every dollar: they all go up way 1"},
+  {"at":[25.844,30.875],"ids":["s6"],"why":"See's in the frame: the dollars go to the owner; $2 billion+"},
+  {"at":[30.875,35.737],"ids":["s6"],"why":"part 1, counted; the businesses kept since"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796340454349,
+  "notes": "Buffett SC 06 staged by hand (scripts/buffett/takes/06-sees.mjs), round 4."
+ },
+ "dim": "3d"
+}
