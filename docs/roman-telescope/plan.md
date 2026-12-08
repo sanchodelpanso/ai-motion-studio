@@ -28,7 +28,7 @@ Run as the 3-title test. T1 is the default; make its Hubble square at least 1/12
 | Data: ~1.4 TB/day down (highest of any NASA astrophysics mission), stations in New Mexico, Australia, Japan, up to 500 Mb/s; orbits L2 | [NASA blog 2026-09-25](https://science.nasa.gov/blogs/roman/2026/09/25/nasas-roman-team-confirms-ground-stations-receiving-data/), [NASA ground systems](https://science.nasa.gov/mission/roman-space-telescope/ground-systems/) |
 | Launched 2026-08-30 | Wikipedia (not used on screen) |
 
-Derived (shown as arithmetic, not as a quote): Roman 0.281 deg² ÷ Hubble IR 4.65 arcmin² ≈ 217 ("about 200"). Roman's 0.11″ pixels are a little finer than Hubble IR's 0.13″: 300× the pixels × (0.11/0.13)² ≈ 215× the sky, so "300 times the pixels" and "about 200 shots" agree. Hubble's WFC3 re-focuses the light inside the camera (effective ≈ 29 m from 18 µm pixels at 0.13″), so no "N× more sky per cm²" claim from 57.6 vs 19.2 m.
+Derived (shown as arithmetic, not as a quote): Hubble IR's 136″ ≈ 2.3′ against the Moon's ≈ 31′ ≈ 1/14 of its width. Roman 0.281 deg² ÷ Hubble IR 4.65 arcmin² ≈ 217 ("about 200"). Roman's 0.11″ pixels are a little finer than Hubble IR's 0.13″: 300× the pixels × (0.11/0.13)² ≈ 215× the sky, so "300 times the pixels" and "about 200 shots" agree. Hubble's WFC3 re-focuses the light inside the camera (effective ≈ 29 m from 18 µm pixels at 0.13″), so no "N× more sky per cm²" claim from 57.6 vs 19.2 m.
 
 Don't say: that spy satellites needed a wide view (no source); "100× Hubble" without naming the camera; that Hubble needed a month (NASA says "previous telescopes").
 
@@ -37,7 +37,7 @@ Don't say: that spy satellites needed a wide view (no source); "100× Hubble" wi
 - **B. The spy mirror first:** "In 2012, America's spy agency gave NASA a telescope it didn't need…" then cut to Monday's pictures.
 - **C. The size gap:** Hubble's whole infrared frame shown as a tiny square inside the Carina image, then zoom out to the whole picture.
 
-## Script v2 (≈700 words, ≈4:30 at 160 wpm; after the Teacher and visual reviews)
+## Script v2.1 (≈740 words, ≈4:40 at 160 wpm; after the Teacher and visual reviews)
 Each block is one scene. Visuals in brackets; every beat holds ≥ 3 s and clears before the next.
 
 **01 nine-hours** — [the real Carina image fills the frame; a counter top right lands "9 h"; at "month" a second value "> 1 month" appears under it, struck through]
@@ -47,19 +47,19 @@ A billion pixels of the Carina Nebula. Nine hours to shoot. Earlier telescopes w
 Two point four metres across, exactly like Hubble's. And it isn't even new. In 2012, America's spy-satellite agency, the National Reconnaissance Office, told NASA it had two telescopes it no longer needed. NASA used one of them, had the mirror reshaped and resurfaced, and built Roman around it. So how does a second-hand mirror see two hundred times more sky in one shot? Mostly, a camera made of eighteen chips. And then a link that can carry the flood home.
 
 **03 one-chip** — [the Carina image dims; one square tile lands centre "1024 × 1024 · 1 MP" (Hubble WFC3/IR); then its sky footprint as a small bright square beside a full-Moon disc]
-Here is Hubble's infrared camera, the one it uses to see through dust. One chip, a thousand pixels by a thousand: about one megapixel. Its whole view of the sky is a patch far smaller than the full Moon.
+Here is Hubble's infrared camera, the one it uses to see through dust. One chip, a thousand pixels by a thousand: about one megapixel, half the camera of the first iPhone. Its whole view of the sky is a square about a fourteenth of the Moon's width.
 
 **04 eighteen-chips** — [beat a: NASA's photo of the WFI focal plane, the 18 chips; one is tagged "16.7 MP", counter runs to 300 MP. beat b: back to the drawn layout; the Hubble square sits on the Roman arch, then the Moon disc appears and the arch's footprint is bigger. beat c: the square tiles across the arch as a grid fill while "× 217" counts up]
 Roman's camera puts eighteen chips side by side in an arch. Each one is four thousand pixels by four thousand, almost seventeen megapixels, with pixels just ten micrometres across. Together: three hundred million pixels. Each pixel sees a slightly smaller sliver of sky than Hubble's, so the picture is at least as sharp; there are just three hundred times more of them. One shot covers more sky than the full Moon. Hubble's infrared camera would need about two hundred shots for the same patch.
 
 **05 infrared** — [beat 1: NASA's visible-light view of a Carina region beside Roman's infrared one (if no matched pair exists, the infrared print with the dust drawn over it, then wiped away); beat 2: a far galaxy's light drawn as a wave stretching blue → red on its way]
-Why infrared? Two reasons. Dust: clouds like Carina's block visible light, and infrared slips through. And distance: as the universe expands, light from far galaxies is stretched on its way, so their visible light arrives as infrared.
+And all three hundred million of those pixels see in infrared, not visible light. Why? Two reasons. Dust: clouds like Carina's block visible light, and infrared slips through. And distance: as the universe expands, light from far galaxies is stretched on its way, so their visible light arrives as infrared.
 
 **06 cold** — [NASA's photo of an H4RG-10 detector; "−178 °C" lands; a warm haze over it fades and faint stars come up through it]
 But anything warm glows in infrared, the chips included. So they run at about minus one seventy-eight Celsius, so their own warmth doesn't drown out the stars.
 
-**07 mosaic** — [the real Milky Way core print full frame; the 28 field outlines draw on over it one after another; values "28 fields", "300,000,000 stars"; clear; the Large Magellanic Cloud print, values "28 h · 8 filters · 2.5 TB"]
-One shot is wide. Roman's real trick is taking it again and again. The picture of our galaxy's core is a mosaic of twenty-eight fields: three hundred million stars. The Large Magellanic Cloud took more than a full day through eight filters and filled two and a half terabytes.
+**07 mosaic** — [the real Milky Way core print full frame; the 28 field outlines draw on over it one after another; values "28 fields", "300,000,000 stars"; clear; the Large Magellanic Cloud print, values "28 h · 8 filters · 2.5 TB"; clear; one value lands centre: "up to ×1,000 survey speed vs Hubble"]
+One shot is wide. Roman's real trick is taking it again and again. The picture of our galaxy's core is a mosaic of twenty-eight fields: three hundred million stars. The Large Magellanic Cloud took more than a full day through eight filters and filled two and a half terabytes. Wide shots, one after another: NASA says that lets Roman survey the sky up to a thousand times faster than Hubble.
 
 **08 the-link** — [NASA's artwork of Roman; a beam to a larger Earth, centred; three pins land: New Mexico, Australia, Japan; values "1.4 TB/day", "500 Mb/s"]
 All of that has to come home. Every day Roman sends down about one point four terabytes to dishes in New Mexico, Australia and Japan. More than any NASA astrophysics mission before it.
@@ -73,7 +73,8 @@ The same size of mirror as Hubble, handed down by a spy agency. Three hundred ti
 ### Review notes applied (2026-12-08, Teacher + visual, Sonnet)
 - The focal-length "shape" argument dropped: Hubble's IR camera re-focuses (≈29 m effective), so 57.6 vs 19.2 m does not carry 200×; the chips do (300× pixels × (0.11/0.13)² ≈ 215). Old scene 04 cut; "how short the telescope is" removed (unsourced).
 - Hook opens on the picture and the mirror, not a date. Spy story merged into one scene on NASA's real mirror photo.
-- Cut unsourced extras: first-iPhone comparison, hair ratio, "1.5 million km", "a fourteenth of the Moon", "a few hours" of brightening.
+- Cut unsourced extras: hair ratio (10 µm is ~1/7 of a hair, not 1/10), "1.5 million km", "a few hours" of brightening. Restored after an outside review: "a fourteenth of the Moon's width" (derived below) and "half the first iPhone's camera" (2 MP, 2007), spoken only, no phone card on screen.
+- Outside review (pasted, of v1): the 1,000× is now set up in 07 with its source ("NASA says") before the callback; 05 opens with a bridge from the 300 million pixels; its date and "fifty-seven metres" notes were already resolved in v2.
 - "Mercury cadmium telluride" kept off the voice (on screen only if needed); "twenty-eight" said once.
 - Goal note shows figures, not words (SHAPE · CAMERA · PIPE repeated the voice).
 - Scene 04 split into three held beats; 200 Hubble squares are one grid fill, not 200 objects. Real NASA photos in 02, 04, 06, 07, 08, 09.
