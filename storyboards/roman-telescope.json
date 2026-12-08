@@ -1,0 +1,1082 @@
+{
+  "version": 1,
+  "id": "roman-telescope",
+  "plan": "graph",
+  "approach": "mixed",
+  "title": "NASA's New Telescope Did a Month's Work in 9 Hours",
+  "kicker": "5 minutes · how the Roman Space Telescope sees 200 times more sky than Hubble with the same size of mirror",
+  "lede": "NASA's Roman Space Telescope shot a billion-pixel Carina Nebula in nine hours, with a mirror the size of Hubble's, handed down by a spy agency. The answer is a 300-megapixel infrared camera of eighteen chips, kept at −178 °C, shot after shot, with 1.4 TB a day sent home.",
+  "source": "Planned by hand on 2026-12-08 from docs/roman-telescope/plan.md (script v2.1, facts with sources). Source: scripts/roman/board.mjs.",
+  "duration": 198.149,
+  "legend": [
+    {
+      "color": "#171917",
+      "label": "Charcoal with a faint grid: the ground"
+    },
+    {
+      "color": "#F1EBDC",
+      "label": "Off-white paper: prints of NASA images, tags, tiles"
+    },
+    {
+      "color": "#F2A21E",
+      "label": "Amber, the accent: counters, outlines, the goal note figures"
+    }
+  ],
+  "categories": {
+    "hook": {
+      "label": "Nine hours",
+      "color": "#F2A21E"
+    },
+    "camera": {
+      "label": "The camera",
+      "color": "#C9C2AE"
+    },
+    "light": {
+      "label": "Infrared and cold",
+      "color": "#9AA3A3"
+    },
+    "survey": {
+      "label": "The survey",
+      "color": "#5B5F63"
+    },
+    "close": {
+      "label": "Why wide",
+      "color": "#2A2B2D"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "Nine hours",
+      "title": "Nine hours"
+    },
+    {
+      "id": "camera",
+      "name": "The camera",
+      "title": "The camera"
+    },
+    {
+      "id": "light",
+      "name": "Infrared and cold",
+      "title": "Infrared and cold"
+    },
+    {
+      "id": "survey",
+      "name": "The survey",
+      "title": "The survey"
+    },
+    {
+      "id": "close",
+      "name": "Why wide",
+      "title": "Why wide"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "nine-hours",
+      "title": "A month in nine hours",
+      "short": "Nine hours",
+      "start": 0,
+      "end": 12.334,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "Charcoal ground with a faint grid; NASA images as taped prints; the subject large at centre",
+        "angle": "Straight down",
+        "move": "Holds; a slow drift of a few percent toward what changes",
+        "transition": "Dissolve or a move; never a hard cut"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "A billion pixels of the Carina Nebula. Nine hours to shoot."
+        },
+        {
+          "id": "p0102",
+          "say": "Earlier telescopes would have needed more than a month for a patch this size, this sharp."
+        },
+        {
+          "id": "p0103",
+          "say": "And the mirror that did it is no bigger than Hubble's."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"A\": NASA's Roman image of the Carina Nebula fills the frame as a taped print.",
+        "2.0s On \"Nine\": An amber counter top right lands 9 h.",
+        "4.1s On \"month\": Under it a second value, > 1 month, struck through.",
+        "9.0s On \"mirror\": The print slides back a little; a mirror disc outline begins to draw at centre."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"A\": NASA's Roman image of the Carina Nebula fills the frame as a taped print.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          1.97,
+          "On \"Nine\": An amber counter top right lands 9 h.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          4.12,
+          "On \"month\": Under it a second value, > 1 month, struck through.",
+          {
+            "part": "p0102"
+          }
+        ],
+        [
+          8.986,
+          "On \"mirror\": The print slides back a little; a mirror disc outline begins to draw at centre.",
+          {
+            "part": "p0103"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "9 h",
+        "> 1 month"
+      ],
+      "composition": "One subject, central and largest; nothing at an edge; no empty third.",
+      "purpose": "The result and the time contrast in the first five seconds (title T1), then the tension: a Hubble-sized mirror.",
+      "assumes": [],
+      "establishes": [
+        "Roman shot a billion-pixel Carina image in 9 hours",
+        "Its mirror is Hubble-sized"
+      ],
+      "link": "How can the same mirror do that?",
+      "keep": [
+        "The amber counter sits top right"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"A billion pixels of the Carina Nebula. Nine hours to shoot.\"},{\"id\":\"p0102\",\"say\":\"Earlier telescopes would have needed more than a month for a patch this size, this sharp.\"},{\"id\":\"p0103\",\"say\":\"And the mirror that did it is no bigger than Hubble's.\"}]",
+        "duration": 12.334,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 3.94
+          },
+          {
+            "id": "p0102",
+            "start": 4.12,
+            "end": 8.806
+          },
+          {
+            "id": "p0103",
+            "start": 8.986,
+            "end": 11.984
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-spy-mirror",
+      "title": "A second-hand spy mirror",
+      "short": "Spy mirror",
+      "start": 12.334,
+      "end": 42.206,
+      "category": "hook",
+      "chapter": "hook",
+      "camera": {
+        "shot": "Charcoal ground with a faint grid; NASA images as taped prints; the subject large at centre",
+        "angle": "Straight down",
+        "move": "Holds; a slow drift of a few percent toward what changes",
+        "transition": "Dissolve or a move; never a hard cut"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "Two point four metres across, exactly like Hubble's. And it isn't even new."
+        },
+        {
+          "id": "p0202",
+          "say": "In twenty twelve, America's spy-satellite agency, the National Reconnaissance Office, told NASA it had two telescopes it no longer needed."
+        },
+        {
+          "id": "p0203",
+          "say": "NASA used one of them, had the mirror reshaped and resurfaced, and built Roman around it."
+        },
+        {
+          "id": "p0204",
+          "say": "So how does a second-hand mirror see two hundred times more sky in one shot? Mostly, a camera made of eighteen chips. And then a link that can carry the flood home."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Two\": Two mirror discs of equal size side by side, tagged Hubble 2.4 m and Roman 2.4 m; held.",
+        "4.6s On \"Reconnaissance\": The discs clear; NASA's photo of Roman's primary mirror lands as a print; an NRO · 2012 tag stamps on it.",
+        "19.2s On \"two\": The goal note pins top centre; three figures land on it one by one: ×200 sky, 300 MP, 1.4 TB/day."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Two\": Two mirror discs of equal size side by side, tagged Hubble 2.4 m and Roman 2.4 m; held.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          4.606,
+          "On \"Reconnaissance\": The discs clear; NASA's photo of Roman's primary mirror lands as a print; an NRO · 2012 tag stamps on it.",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          19.155,
+          "On \"two\": The goal note pins top centre; three figures land on it one by one: ×200 sky, 300 MP, 1.4 TB/day.",
+          {
+            "part": "p0204"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "2.4 m",
+        "NRO · 2012",
+        "×200 sky",
+        "300 MP",
+        "1.4 TB/day"
+      ],
+      "composition": "One subject, central and largest; nothing at an edge; no empty third.",
+      "purpose": "The spy-mirror twist (title T2) and the promise before 0:45: 200× from eighteen chips, and the data link.",
+      "assumes": [
+        "Its mirror is Hubble-sized"
+      ],
+      "establishes": [
+        "The mirror came from the NRO in 2012",
+        "The goal note: ×200 sky, 300 MP, 1.4 TB/day"
+      ],
+      "link": "Start with what Hubble has.",
+      "keep": [
+        "Goal note top centre with three figures; it returns at the end"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"Two point four metres across, exactly like Hubble's. And it isn't even new.\"},{\"id\":\"p0202\",\"say\":\"In twenty twelve, America's spy-satellite agency, the National Reconnaissance Office, told NASA it had two telescopes it no longer needed.\"},{\"id\":\"p0203\",\"say\":\"NASA used one of them, had the mirror reshaped and resurfaced, and built Roman around it.\"},{\"id\":\"p0204\",\"say\":\"So how does a second-hand mirror see two hundred times more sky in one shot? Mostly, a camera made of eighteen chips. And then a link that can carry the flood home.\"}]",
+        "duration": 29.872,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 4.426
+          },
+          {
+            "id": "p0202",
+            "start": 4.606,
+            "end": 13.18
+          },
+          {
+            "id": "p0203",
+            "start": 13.36,
+            "end": 18.975
+          },
+          {
+            "id": "p0204",
+            "start": 19.155,
+            "end": 29.522
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "one-chip",
+      "title": "Hubble's one chip",
+      "short": "One chip",
+      "start": 42.206,
+      "end": 57.801,
+      "category": "camera",
+      "chapter": "camera",
+      "camera": {
+        "shot": "Charcoal ground with a faint grid; NASA images as taped prints; the subject large at centre",
+        "angle": "Straight down",
+        "move": "Holds; a slow drift of a few percent toward what changes",
+        "transition": "Dissolve or a move; never a hard cut"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "Here is Hubble's infrared camera, the one it uses to see through dust."
+        },
+        {
+          "id": "p0302",
+          "say": "One chip, a thousand pixels by a thousand: about one megapixel, half the camera of the first iPhone. Its whole view of the sky is a square about a fourteenth of the Moon's width."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Here\": One square detector tile lands centre, tagged Hubble WFC3/IR.",
+        "4.4s On \"megapixel\": The tag adds 1024 × 1024 · 1 MP.",
+        "9.8s On \"view\": The tile's sky footprint: a small bright square beside a full-Moon disc, about a fourteenth of its width."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Here\": One square detector tile lands centre, tagged Hubble WFC3/IR.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          4.432,
+          "On \"megapixel\": The tag adds 1024 × 1024 · 1 MP.",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          9.839,
+          "On \"view\": The tile's sky footprint: a small bright square beside a full-Moon disc, about a fourteenth of its width.",
+          {
+            "part": "p0302"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Hubble WFC3/IR",
+        "1024 × 1024",
+        "1 MP"
+      ],
+      "composition": "One subject, central and largest; nothing at an edge; no empty third.",
+      "purpose": "The baseline: Hubble's infrared camera is one 1-megapixel chip with a tiny view.",
+      "assumes": [],
+      "establishes": [
+        "Hubble's IR camera is one 1 MP chip",
+        "Its view is a fourteenth of the Moon wide"
+      ],
+      "link": "Now Roman's.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"Here is Hubble's infrared camera, the one it uses to see through dust.\"},{\"id\":\"p0302\",\"say\":\"One chip, a thousand pixels by a thousand: about one megapixel, half the camera of the first iPhone. Its whole view of the sky is a square about a fourteenth of the Moon's width.\"}]",
+        "duration": 15.595,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 4.252
+          },
+          {
+            "id": "p0302",
+            "start": 4.432,
+            "end": 15.245
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "eighteen-chips",
+      "title": "Eighteen chips",
+      "short": "18 chips",
+      "start": 57.801,
+      "end": 89.591,
+      "category": "camera",
+      "chapter": "camera",
+      "hero": true,
+      "camera": {
+        "shot": "Charcoal ground with a faint grid; NASA images as taped prints; the subject large at centre",
+        "angle": "Straight down",
+        "move": "Holds; a slow drift of a few percent toward what changes",
+        "transition": "Dissolve or a move; never a hard cut"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "Roman's camera puts eighteen chips side by side in an arch."
+        },
+        {
+          "id": "p0402",
+          "say": "Each one is four thousand pixels by four thousand, almost seventeen megapixels, with pixels just ten micrometres across. Together: three hundred million pixels."
+        },
+        {
+          "id": "p0403",
+          "say": "Each pixel sees a slightly smaller sliver of sky than Hubble's, so the picture is at least as sharp; there are just three hundred times more of them."
+        },
+        {
+          "id": "p0404",
+          "say": "One shot covers more sky than the full Moon. Hubble's infrared camera would need about two hundred shots for the same patch."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Roman's\": NASA's photo of the Wide Field Instrument's focal plane: eighteen chips in an arch.",
+        "4.4s On \"Together\": One chip is tagged 16.7 MP · 10 µm; the counter runs to 300 MP.",
+        "16.1s On \"sliver\": The photo clears to the drawn arch of eighteen tiles; Hubble's one-chip square sits on it for scale.",
+        "24.0s On \"Moon\": The Moon disc appears behind; the arch's sky footprint is bigger than it.",
+        "27.7s On \"two\": The Hubble square tiles across the arch as one grid fill while × 217 counts up."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Roman's\": NASA's photo of the Wide Field Instrument's focal plane: eighteen chips in an arch.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          4.435,
+          "On \"Together\": One chip is tagged 16.7 MP · 10 µm; the counter runs to 300 MP.",
+          {
+            "part": "p0402"
+          }
+        ],
+        [
+          16.132,
+          "On \"sliver\": The photo clears to the drawn arch of eighteen tiles; Hubble's one-chip square sits on it for scale.",
+          {
+            "part": "p0403"
+          }
+        ],
+        [
+          24.014,
+          "On \"Moon\": The Moon disc appears behind; the arch's sky footprint is bigger than it.",
+          {
+            "part": "p0404"
+          }
+        ],
+        [
+          27.727,
+          "On \"two\": The Hubble square tiles across the arch as one grid fill while × 217 counts up.",
+          {
+            "part": "p0404"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "16.7 MP",
+        "10 µm",
+        "300 MP",
+        "× 217"
+      ],
+      "composition": "Three held beats, each cleared before the next: the photo, the arch with the Hubble square and the Moon, the grid fill.",
+      "purpose": "The core mechanism: same sharpness per pixel, 300× the pixels, so ~200× the sky per shot.",
+      "assumes": [
+        "Hubble's IR camera is one 1 MP chip"
+      ],
+      "establishes": [
+        "300 MP from 18 chips",
+        "One shot covers more sky than the Moon, ~200 Hubble shots"
+      ],
+      "link": "And they all see in infrared.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"Roman's camera puts eighteen chips side by side in an arch.\"},{\"id\":\"p0402\",\"say\":\"Each one is four thousand pixels by four thousand, almost seventeen megapixels, with pixels just ten micrometres across. Together: three hundred million pixels.\"},{\"id\":\"p0403\",\"say\":\"Each pixel sees a slightly smaller sliver of sky than Hubble's, so the picture is at least as sharp; there are just three hundred times more of them.\"},{\"id\":\"p0404\",\"say\":\"One shot covers more sky than the full Moon. Hubble's infrared camera would need about two hundred shots for the same patch.\"}]",
+        "duration": 31.79,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 4.255
+          },
+          {
+            "id": "p0402",
+            "start": 4.435,
+            "end": 15.952
+          },
+          {
+            "id": "p0403",
+            "start": 16.132,
+            "end": 23.834
+          },
+          {
+            "id": "p0404",
+            "start": 24.014,
+            "end": 31.44
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "infrared",
+      "title": "Why infrared",
+      "short": "Infrared",
+      "start": 89.591,
+      "end": 112.671,
+      "category": "light",
+      "chapter": "light",
+      "camera": {
+        "shot": "Charcoal ground with a faint grid; NASA images as taped prints; the subject large at centre",
+        "angle": "Straight down",
+        "move": "Holds; a slow drift of a few percent toward what changes",
+        "transition": "Dissolve or a move; never a hard cut"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "And all three hundred million of those pixels see in infrared, not visible light. Why? Two reasons."
+        },
+        {
+          "id": "p0502",
+          "say": "Dust: clouds like Carina's block visible light, and infrared slips through."
+        },
+        {
+          "id": "p0503",
+          "say": "And distance: as the universe expands, light from far galaxies is stretched on its way, so their visible light arrives as infrared."
+        }
+      ],
+      "visuals": [
+        "8.3s On \"Dust\": A visible-light view of a Carina region beside Roman's infrared one: dark dust on the left, stars behind it on the right.",
+        "13.6s On \"stretched\": A far galaxy's light drawn as a wave crossing the frame, its waves stretching from blue to red as it travels."
+      ],
+      "beats": [
+        [
+          8.272,
+          "On \"Dust\": A visible-light view of a Carina region beside Roman's infrared one: dark dust on the left, stars behind it on the right.",
+          {
+            "part": "p0502"
+          }
+        ],
+        [
+          13.648,
+          "On \"stretched\": A far galaxy's light drawn as a wave crossing the frame, its waves stretching from blue to red as it travels.",
+          {
+            "part": "p0503"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "One subject, central and largest; nothing at an edge; no empty third.",
+      "purpose": "Two reasons for infrared, each shown: dust, and light stretched by expansion.",
+      "assumes": [],
+      "establishes": [
+        "Infrared sees through dust",
+        "Far galaxies arrive in infrared"
+      ],
+      "link": "But infrared has a catch.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"And all three hundred million of those pixels see in infrared, not visible light. Why? Two reasons.\"},{\"id\":\"p0502\",\"say\":\"Dust: clouds like Carina's block visible light, and infrared slips through.\"},{\"id\":\"p0503\",\"say\":\"And distance: as the universe expands, light from far galaxies is stretched on its way, so their visible light arrives as infrared.\"}]",
+        "duration": 23.08,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 8.092
+          },
+          {
+            "id": "p0502",
+            "start": 8.272,
+            "end": 13.468
+          },
+          {
+            "id": "p0503",
+            "start": 13.648,
+            "end": 22.73
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "cold",
+      "title": "Kept cold",
+      "short": "Cold",
+      "start": 112.671,
+      "end": 123.098,
+      "category": "light",
+      "chapter": "light",
+      "camera": {
+        "shot": "Charcoal ground with a faint grid; NASA images as taped prints; the subject large at centre",
+        "angle": "Straight down",
+        "move": "Holds; a slow drift of a few percent toward what changes",
+        "transition": "Dissolve or a move; never a hard cut"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "But anything warm glows in infrared, the chips included."
+        },
+        {
+          "id": "p0602",
+          "say": "So they run at about minus one seventy-eight Celsius, so their own warmth doesn't drown out the stars."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"But\": NASA's photo of one H4RG-10 detector chip, a warm haze glowing over it.",
+        "4.1s On \"minus\": −178 °C lands; the haze fades and faint stars come up through it."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"But\": NASA's photo of one H4RG-10 detector chip, a warm haze glowing over it.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          4.071,
+          "On \"minus\": −178 °C lands; the haze fades and faint stars come up through it.",
+          {
+            "part": "p0602"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "H4RG-10",
+        "−178 °C"
+      ],
+      "composition": "One subject, central and largest; nothing at an edge; no empty third.",
+      "purpose": "Why the camera is so cold.",
+      "assumes": [],
+      "establishes": [
+        "The chips run at about −178 °C"
+      ],
+      "link": "One shot is wide; then it repeats.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0601\",\"say\":\"But anything warm glows in infrared, the chips included.\"},{\"id\":\"p0602\",\"say\":\"So they run at about minus one seventy-eight Celsius, so their own warmth doesn't drown out the stars.\"}]",
+        "duration": 10.427,
+        "parts": [
+          {
+            "id": "p0601",
+            "start": 0,
+            "end": 3.891
+          },
+          {
+            "id": "p0602",
+            "start": 4.071,
+            "end": 10.077
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "mosaic",
+      "title": "Shot after shot",
+      "short": "Mosaic",
+      "start": 123.098,
+      "end": 147.701,
+      "category": "survey",
+      "chapter": "survey",
+      "camera": {
+        "shot": "Charcoal ground with a faint grid; NASA images as taped prints; the subject large at centre",
+        "angle": "Straight down",
+        "move": "Holds; a slow drift of a few percent toward what changes",
+        "transition": "Dissolve or a move; never a hard cut"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "One shot is wide. Roman's real trick is taking it again and again."
+        },
+        {
+          "id": "p0702",
+          "say": "The picture of our galaxy's core is a mosaic of twenty-eight fields: three hundred million stars."
+        },
+        {
+          "id": "p0703",
+          "say": "The Large Magellanic Cloud took more than a full day through eight filters and filled two and a half terabytes."
+        },
+        {
+          "id": "p0704",
+          "say": "Wide shots, one after another: NASA says that lets Roman survey the sky up to a thousand times faster than Hubble."
+        }
+      ],
+      "visuals": [
+        "4.8s On \"The\": NASA's Milky Way core mosaic full frame; the 28 field outlines draw on over it one after another; 28 fields and 300,000,000 stars land.",
+        "10.9s On \"Large\": It clears to the Large Magellanic Cloud print; 28 h · 8 filters · 2.5 TB land.",
+        "17.2s On \"thousand\": It clears; one value lands centre: up to ×1,000 survey speed vs Hubble."
+      ],
+      "beats": [
+        [
+          4.777,
+          "On \"The\": NASA's Milky Way core mosaic full frame; the 28 field outlines draw on over it one after another; 28 fields and 300,000,000 stars land.",
+          {
+            "part": "p0702"
+          }
+        ],
+        [
+          10.937,
+          "On \"Large\": It clears to the Large Magellanic Cloud print; 28 h · 8 filters · 2.5 TB land.",
+          {
+            "part": "p0703"
+          }
+        ],
+        [
+          17.231,
+          "On \"thousand\": It clears; one value lands centre: up to ×1,000 survey speed vs Hubble.",
+          {
+            "part": "p0704"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "28 fields",
+        "300,000,000 stars",
+        "28 h · 8 filters · 2.5 TB",
+        "×1,000"
+      ],
+      "composition": "One subject, central and largest; nothing at an edge; no empty third.",
+      "purpose": "Survey speed: wide shots repeated, and the 1,000× set up before the close.",
+      "assumes": [],
+      "establishes": [
+        "Mosaics of many shots",
+        "Up to 1,000× faster surveys than Hubble (NASA)"
+      ],
+      "link": "All of it has to come home.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0701\",\"say\":\"One shot is wide. Roman's real trick is taking it again and again.\"},{\"id\":\"p0702\",\"say\":\"The picture of our galaxy's core is a mosaic of twenty-eight fields: three hundred million stars.\"},{\"id\":\"p0703\",\"say\":\"The Large Magellanic Cloud took more than a full day through eight filters and filled two and a half terabytes.\"},{\"id\":\"p0704\",\"say\":\"Wide shots, one after another: NASA says that lets Roman survey the sky up to a thousand times faster than Hubble.\"}]",
+        "duration": 24.603,
+        "parts": [
+          {
+            "id": "p0701",
+            "start": 0,
+            "end": 4.597
+          },
+          {
+            "id": "p0702",
+            "start": 4.777,
+            "end": 10.757
+          },
+          {
+            "id": "p0703",
+            "start": 10.937,
+            "end": 17.051
+          },
+          {
+            "id": "p0704",
+            "start": 17.231,
+            "end": 24.253
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-link",
+      "title": "The link home",
+      "short": "Link",
+      "start": 147.701,
+      "end": 159.648,
+      "category": "survey",
+      "chapter": "survey",
+      "camera": {
+        "shot": "Charcoal ground with a faint grid; NASA images as taped prints; the subject large at centre",
+        "angle": "Straight down",
+        "move": "Holds; a slow drift of a few percent toward what changes",
+        "transition": "Dissolve or a move; never a hard cut"
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "All of that has to come home."
+        },
+        {
+          "id": "p0802",
+          "say": "Every day Roman sends down about one point four terabytes to dishes in New Mexico, Australia and Japan. More than any NASA astrophysics mission before it."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"All\": NASA's artwork of Roman; a beam runs from it to a large Earth at centre.",
+        "1.8s On \"Mexico\": Three pins land on Earth: New Mexico, Australia, Japan; 1.4 TB/day and 500 Mb/s land."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"All\": NASA's artwork of Roman; a beam runs from it to a large Earth at centre.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          1.781,
+          "On \"Mexico\": Three pins land on Earth: New Mexico, Australia, Japan; 1.4 TB/day and 500 Mb/s land.",
+          {
+            "part": "p0802"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "1.4 TB/day",
+        "500 Mb/s",
+        "New Mexico",
+        "Australia",
+        "Japan"
+      ],
+      "composition": "One subject, central and largest; nothing at an edge; no empty third.",
+      "purpose": "The third figure of the goal note: the data link.",
+      "assumes": [],
+      "establishes": [
+        "1.4 TB a day to three ground stations"
+      ],
+      "link": "Why build it this way?",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0801\",\"say\":\"All of that has to come home.\"},{\"id\":\"p0802\",\"say\":\"Every day Roman sends down about one point four terabytes to dishes in New Mexico, Australia and Japan. More than any NASA astrophysics mission before it.\"}]",
+        "duration": 11.947,
+        "parts": [
+          {
+            "id": "p0801",
+            "start": 0,
+            "end": 1.601
+          },
+          {
+            "id": "p0802",
+            "start": 1.781,
+            "end": 11.597
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "why-wide",
+      "title": "Why wide",
+      "short": "Why wide",
+      "start": 159.648,
+      "end": 182.793,
+      "category": "close",
+      "chapter": "close",
+      "camera": {
+        "shot": "Charcoal ground with a faint grid; NASA images as taped prints; the subject large at centre",
+        "angle": "Straight down",
+        "move": "Holds; a slow drift of a few percent toward what changes",
+        "transition": "Dissolve or a move; never a hard cut"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "Why build a survey machine instead of a sharper eye? Because what it's hunting is rare."
+        },
+        {
+          "id": "p0902",
+          "say": "In the galaxy's core it will monitor hundreds of millions of stars, watching for the tell-tale flicker that gives away a planet."
+        },
+        {
+          "id": "p0903",
+          "say": "And far out, it will map so much of the universe that one survey, at full resolution, would fill more than half a million four-K TVs."
+        }
+      ],
+      "visuals": [
+        "5.5s On \"flicker\": The galaxy-core print; one star brightens and fades while a light curve rises and falls under it.",
+        "13.4s On \"half\": It clears to the Abell 3128 image, which zooms out into a wall of 4K screens; a counter runs to 500,000."
+      ],
+      "beats": [
+        [
+          5.518,
+          "On \"flicker\": The galaxy-core print; one star brightens and fades while a light curve rises and falls under it.",
+          {
+            "part": "p0902"
+          }
+        ],
+        [
+          13.376,
+          "On \"half\": It clears to the Abell 3128 image, which zooms out into a wall of 4K screens; a counter runs to 500,000.",
+          {
+            "part": "p0903"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "500,000 × 4K"
+      ],
+      "composition": "One subject, central and largest; nothing at an edge; no empty third.",
+      "purpose": "The payoff: what a wide eye is for.",
+      "assumes": [],
+      "establishes": [],
+      "link": "Back to the mirror.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0901\",\"say\":\"Why build a survey machine instead of a sharper eye? Because what it's hunting is rare.\"},{\"id\":\"p0902\",\"say\":\"In the galaxy's core it will monitor hundreds of millions of stars, watching for the tell-tale flicker that gives away a planet.\"},{\"id\":\"p0903\",\"say\":\"And far out, it will map so much of the universe that one survey, at full resolution, would fill more than half a million four-K TVs.\"}]",
+        "duration": 23.145,
+        "parts": [
+          {
+            "id": "p0901",
+            "start": 0,
+            "end": 5.338
+          },
+          {
+            "id": "p0902",
+            "start": 5.518,
+            "end": 13.196
+          },
+          {
+            "id": "p0903",
+            "start": 13.376,
+            "end": 22.795
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "callback",
+      "title": "Same eye, more sky",
+      "short": "Callback",
+      "start": 182.793,
+      "end": 198.149,
+      "category": "close",
+      "chapter": "close",
+      "camera": {
+        "shot": "Charcoal ground with a faint grid; NASA images as taped prints; the subject large at centre",
+        "angle": "Straight down",
+        "move": "Holds; a slow drift of a few percent toward what changes",
+        "transition": "Dissolve or a move; never a hard cut"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "The same size of mirror as Hubble, handed down by a spy agency. Three hundred times the pixels, kept cold, and a link that brings a terabyte and a half home every day."
+        },
+        {
+          "id": "p1002",
+          "say": "Surveys up to a thousand times faster than Hubble's, with the same sharp eye."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"The\": The two equal mirror discs return; the goal note's three figures light one by one.",
+        "10.4s On \"Surveys\": The Roman side opens into the full Carina picture, the last frame."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"The\": The two equal mirror discs return; the goal note's three figures light one by one.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          10.395,
+          "On \"Surveys\": The Roman side opens into the full Carina picture, the last frame.",
+          {
+            "part": "p1002"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "One subject, central and largest; nothing at an edge; no empty third.",
+      "purpose": "Close on the opening picture with the three figures paid off.",
+      "assumes": [],
+      "establishes": [],
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1001\",\"say\":\"The same size of mirror as Hubble, handed down by a spy agency. Three hundred times the pixels, kept cold, and a link that brings a terabyte and a half home every day.\"},{\"id\":\"p1002\",\"say\":\"Surveys up to a thousand times faster than Hubble's, with the same sharp eye.\"}]",
+        "duration": 15.356,
+        "parts": [
+          {
+            "id": "p1001",
+            "start": 0,
+            "end": 10.215
+          },
+          {
+            "id": "p1002",
+            "start": 10.395,
+            "end": 15.006
+          }
+        ]
+      },
+      "visualClocks": []
+    }
+  ],
+  "entities": [
+    {
+      "id": "print",
+      "name": "NASA print",
+      "means": "a real NASA image (public domain) as a taped paper print"
+    },
+    {
+      "id": "counter",
+      "name": "Counter",
+      "means": "amber monospaced values top right"
+    },
+    {
+      "id": "goal-note",
+      "name": "Goal note",
+      "means": "a small note pinned top centre with three figures: ×200 sky, 300 MP, 1.4 TB/day"
+    },
+    {
+      "id": "tile",
+      "name": "Detector tile",
+      "means": "a square chip tile with a soft shadow; Hubble has one, Roman eighteen in an arch"
+    },
+    {
+      "id": "moon",
+      "name": "Moon disc",
+      "means": "a pale full-Moon disc used as the size of sky"
+    }
+  ],
+  "production": {
+    "heroShots": [
+      {
+        "title": "Nine hours",
+        "text": "nine-hours: the Carina print full frame with 9 h; also the thumbnail (a Hubble square inside it, at least 1/12 of the frame wide)."
+      },
+      {
+        "title": "Eighteen chips",
+        "text": "eighteen-chips: the arch with the Hubble square tiled across it, × 217."
+      }
+    ],
+    "continuity": [
+      "One ground: charcoal with a faint grid (the compression video's machine). NASA images as taped prints; real photos over drawings.",
+      "Text on screen is values and names only; no caption repeats the narration. No chapter headings, no wordmark.",
+      "Nothing on screen under 3 s. One event at a time, subject central and largest; leftovers cleared.",
+      "No people, no hands."
+    ],
+    "openQuestions": [
+      "Find NASA's photos: WFI focal plane, H4RG-10 detector, primary mirror, Roman artwork; a matched visible/infrared Carina pair if one exists."
+    ]
+  },
+  "brief": {
+    "topic": "How NASA's Roman Space Telescope sees about 200 times more sky than Hubble per shot with a mirror the same size: an eighteen-chip, 300-megapixel infrared camera kept cold, shot after shot, and a 1.4 TB-a-day link home.",
+    "objective": "The viewer can say where Roman's mirror came from, why one Roman shot covers ~200 Hubble infrared shots (pixel count, not mirror size), why the camera is infrared and cold, and what a wide survey is for.",
+    "minutes": 4,
+    "language": "English",
+    "audience": {
+      "profile": "curious-about-how-computers-work",
+      "name": "Curious about how computers work",
+      "knows": [
+        "What a camera sensor and megapixels are",
+        "Hubble, roughly"
+      ],
+      "newTo": [
+        "Field of view against sharpness",
+        "Infrared detectors and cooling",
+        "Survey telescopes"
+      ]
+    },
+    "notes": [
+      "FAST NEWS EXPLAINER (docs/youtube-research/2026-12-08-boosted-48h.md): publish by 2026-12-10/11. Numbers only from docs/roman-telescope/plan.md Facts.",
+      "Do not credit the 200× to focal length: it comes from the chips (300× pixels × (0.11/0.13)²)."
+    ],
+    "facts": [
+      {
+        "statement": "All numbers: docs/roman-telescope/plan.md Facts table (NASA, STScI, Planetary Society; checked 2026-12-08).",
+        "status": "checked"
+      }
+    ]
+  },
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  }
+}
