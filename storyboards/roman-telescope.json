@@ -1078,5 +1078,39 @@
     "numbers": true,
     "source": "narration",
     "script": ""
-  }
+  },
+  "planRefs": [
+    {
+      "src": "refs/roman-ref-01.jpg",
+      "note": "Art direction, keyframes KF01-04 (nine hours, the twist, the gift, the focus) as HUD panels: dark navy ground, cyan outlines, rendered 3D hardware, real space pictures. KF04 (focal lengths) is dropped: the facts do not carry it."
+    },
+    {
+      "src": "refs/roman-ref-02.jpg",
+      "note": "Keyframes KF05-08: one chip (Hubble WFC3/IR, 1 MP, beside a phone and the Moon), eighteen chips (the WFI arch, 300 MP), infrared (visible vs infrared, redshift wave), cold (-178 C chip on a copper plate)."
+    },
+    {
+      "src": "refs/roman-ref-03.jpg",
+      "note": "Keyframes KF09-12: mosaic (Milky Way core, 28 fields, LMC inset), the link (Roman beaming to Earth, New Mexico, Japan, Australia, 1.4 TB/day), why wide (microlensing light curve, a wall of 4K TVs), callback (the two 2.4 m mirrors, the goal figures)."
+    },
+    {
+      "src": "refs/roman-ref-04.jpg",
+      "note": "KF06 large: the 18 detectors in their arch, each with a blue face and dark frame, over the Moon; one chip inset with 4096 x 4096, 16.7 MP, 10 um pixels; Hubble WFC3/IR fields as small tiles (~200x). Footprint to scale: 0.8 x 0.4 deg against the Moon 0.52 deg."
+    },
+    {
+      "src": "refs/roman-ref-05.jpg",
+      "note": "KF07 large: visible light (dust blocks stars) beside infrared (slipped through dust), split diagonally; below, a galaxy and a wave stretching blue to red. Use the real Hubble Mystic Mountain visible/infrared pair; no sentence caption."
+    },
+    {
+      "src": "refs/roman-ref-06.jpg",
+      "note": "KF09-12 larger: Milky Way core mosaic with numbered field outlines; Roman beaming to a Pacific-centred Earth; microlensing; a wall of 4K TVs; the two mirrors as smooth silver discs."
+    },
+    {
+      "src": "refs/roman-ref-07.jpg",
+      "note": "KF01-02 large: the Carina picture with the 9 HOURS counter and a Hubble-view inset; the two 2.4 m mirrors (Hubble, Roman) as silver discs. Ours are one-piece discs, not hexagon segments."
+    },
+    {
+      "src": "refs/roman-ref-08.jpg",
+      "note": "KF04 large (dropped): Hubble f/24 57.6 m vs Roman f/8 19.2 m. The 200x does not come from focal length (Hubble WFC3 re-focuses inside the camera); kept only as a style sample for the ray drawings."
+    }
+  ]
 }

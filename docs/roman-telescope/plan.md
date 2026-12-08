@@ -2,7 +2,7 @@
 
 Why now: NASA released Roman's first seven images on 2026-12-07 (AGU, San Francisco). In the 48 h scan (`docs/youtube-research/2026-12-08-boosted-48h.md`) the story is covered by news outlets (NASA broadcast 642k, BBC 202k, ABC 81k) and one 17-min "revealed and explained" (Chris Pattison, 246k in 22 h). **Nobody explains how it works.** A news explainer peaks in the first 3–5 days and keeps search for ~2 weeks: publish by **2026-12-10/11**.
 
-Format: ~4:30, one mechanism, VisuPlain voice (VoiceStudio), the collage look on the compression video's dark "machine" ground (paper world, `scripts/sff3d/desk3d.js` + a look tail), NASA's images as real prints. NASA imagery is public domain (credit NASA, STScI, Caltech/IPAC in the description). No Blender renders; frames checked in the app.
+Format: 3:18 as voiced (541 words), one mechanism, VisuPlain voice (VoiceStudio). The look is the creator's keyframes (2026-12-08, see Look): a dark navy HUD over 3D hardware built in Blender and staged as GLBs in the WebGL scenes, with NASA's real images. NASA imagery is public domain (credit NASA, STScI, Caltech/IPAC in the description). No full-take Blender renders; frames checked in the app.
 
 ## Titles and thumbnails (each promise is seen or said before 0:45)
 - T1 **"NASA's New Telescope Did a Month's Work in 9 Hours"** — thumbnail: the Carina image, a tiny bright square inside it labelled "Hubble", the whole frame labelled "Roman".
@@ -37,7 +37,7 @@ Don't say: that spy satellites needed a wide view (no source); "100× Hubble" wi
 - **B. The spy mirror first:** "In 2012, America's spy agency gave NASA a telescope it didn't need…" then cut to Monday's pictures.
 - **C. The size gap:** Hubble's whole infrared frame shown as a tiny square inside the Carina image, then zoom out to the whole picture.
 
-## Script v2.1 (≈740 words, ≈4:40 at 160 wpm; after the Teacher and visual reviews)
+## Script v2.1 (541 words, 3:18 as voiced; after the Teacher and visual reviews)
 Each block is one scene. Visuals in brackets; every beat holds ≥ 3 s and clears before the next.
 
 **01 nine-hours** — [the real Carina image fills the frame; a counter top right lands "9 h"; at "month" a second value "> 1 month" appears under it, struck through]
@@ -80,12 +80,56 @@ The same size of mirror as Hubble, handed down by a spy agency. Three hundred ti
 - Scene 04 split into three held beats; 200 Hubble squares are one grid fill, not 200 objects. Real NASA photos in 02, 04, 06, 07, 08, 09.
 - Kept scene 09 (the payoff of "why wide") against the suggestion to cut it: length is not trimmed toward a target.
 
-## Look
-- Ground: the compression video's dark "machine" grid (#171917, vignette), amber as the one accent, no people or hands. NASA images as halftone-free photo prints with tape (real pictures, not drawings), the telescope as paper cut-outs, chips as 3D tiles with real shadows.
-- On screen only values and names: 9 h, 2.4 m, 1 MP, 16.7 MP, 300 MP, −178 °C, 1.4 TB/day, place names. No caption restates the voice.
-- Fixed places: a counter top right (as compression), the three-slip goal note top centre.
+## Look (the creator's keyframes, 2026-12-08)
+The art direction is eight keyframe sheets in `scenes/refs/roman-ref-01…08.jpg`, on the board as plan pictures:
+- 01–03: KF01–12 as panels.
+- 04: eighteen chips over the Moon.
+- 05: infrared.
+- 06: KF09–12.
+- 07: KF01–02 large.
+- 08: KF04's focal lengths, dropped (see below).
+
+The script's ten scenes are KF01, KF02+03, KF05, KF06, KF07, KF08, KF09, KF10, KF11 and KF12.
+
+What to follow:
+- **Ground:** deep navy to black, little saturation (`scripts/palette.py`: mean s 0.36–0.48, 1.4–4.5 % strong pixels). Metals are cool grey-teal (#3c5454 … #6c9cb4), highlights pale cyan (#9cb4b4, #b4cccc). Warm colour comes only from the nebula pictures and gold or copper parts.
+- **HUD:** thin cyan outlines and corner brackets, frosted dark-glass labels, white bold names, small-caps values, cyan ticks. The figures sit in fixed places: a counter top right, the goal note top centre.
+- **Hardware is rendered 3D:** silver mirror discs; chips with blue faces, gold leads and dark frames; a copper cold plate; dishes; a wall of TVs. These are models from `blender/models/roman/kit.py`, staged in the WebGL scenes, and the look can repaint their materials by name.
+- **Space is NASA's real pictures:** Carina, the Milky Way core, the LMC and Abell 3128 from the first-images release, and Hubble's visible and infrared Mystic Mountain pair for KF07. They fill the frame or sit in inset frames.
+
+Changed from the keyframes, for the facts and the house rules:
+- **KF04 dropped:** the focal-length scene and its "200× more sky" line are wrong (see Derived). KF12's ticks "SHAPE · CAMERA · PIPE" become the goal note's figures: ×200 sky, 300 MP, 1.4 TB/day.
+- **Monolithic mirrors:** Hubble's and Roman's primaries are one piece. Ref 07 shows hexagon-segmented discs; ours are smooth discs with a hole.
+- **No invented spy satellite (KF03):** the NRO gave telescope assemblies. Show those (model `ota`), reshaped on a polishing table (`polish`).
+- **Roman is NASA's own 3D model (KF10)**, not a winged generic satellite. The beam leaves from its antenna.
+- **A Pacific-centred Earth:** centred near 165° W, 15° N, so New Mexico, Japan and Australia all show.
+- **No frost on the cold chip (KF08):** −178 °C reads through a cold blue glow and the warm haze clearing.
+- **Hair:** 10 µm is about 1/7 of a hair, not 1/10. Show "10 µm", or the hair at 1/7.
+- **The arch's footprint to scale (ref 04):** 0.8° × 0.4° against the Moon's 0.52°.
+- **No sentence captions:** lines like "COSMIC EXPANSION REDSHIFTS LIGHT TO INFRARED", "SAME SHARP EYE. 1,000× FASTER SURVEYS." and "Weeks of survey work completed in hours" repeat the voice. Keep labels, names and figures (VISIBLE · INFRARED, HUBBLE 2.4 m, 500,000+ 4K TVs).
+- **Real pictures only:** NASA's real images replace the generated nebulae. No people or hands.
+
+Models (metres, real sizes). Build with `python3 scripts/roman/blender.py build <name…>`. Each is made twice from the same code:
+- In a headless Blender, which renders the preview (`renders/roman/models/`) and exports the GLB (`scenes/models/roman-<name>-<stamp>.glb`, named in `blender/models/roman/latest.json`).
+- Then in the creator's open Blender through the MCP addon (scene "Roman", one collection per model, a `.blend` in `renders/roman/blend/`).
+
+After the creator edits a model there, `… export <name>` re-bakes it from their version. Never render or export inside the open Blender: an export from the addon's timer crashed it on 2026-12-08 and lost its unsaved scene.
+
+| Model | What | Scene |
+|---|---|---|
+| `mirror` | 2.4 m primary, face −Y | 02, 10 |
+| `ota` | NRO-style assembly: primary in its cell, six struts, secondary | 02 |
+| `polish` | turntable, pillar, arm, brass head (mirror lies on it) | 02 |
+| `h1r` | Hubble WFC3/IR detector, 18.4 mm face, gold leads | 03 |
+| `phone` | generic 2007-size phone (spoken comparison only) | 03 |
+| `sca` | H4RG-10, 40.96 mm face on molybdenum, flex tab | 04, 06 |
+| `focal` | the WFI focal plane: 18 chips `focal.chip.<row>.<col>` in ESA's arch | 04 |
+| `cold` | a chip on a copper cold plate, two braided straps | 06 |
+| `dish` | ground-station dish | 08 |
+| `tv` | 65-inch 4K TV, screen UVs 0..1 | 09 |
+| (to get) | Roman (NASA STL), Earth and Moon textures, the NASA pictures | 01, 03–05, 07–10 |
 
 ## Schedule
-- Tonight: voice script v2 (VoiceStudio, VisuPlain voice) → board `roman-telescope`.
-- 12-09: per-scene staging plans (4 Sonnet reviewers per docs/plan-review.md) → stage 01–05.
-- 12-10: stage 06–10, frame sheets + reviewers, thumbnail (model-lettered), publish.
+- 12-08 (done): script v2.1 voiced (board `roman-telescope`, 3:18). Keyframes saved as plan pictures. Ten models built (table above).
+- 12-09: NASA files (Roman STL, first images, Hubble pair, Moon and Earth maps). The dark HUD look as code. Per-scene staging plans (4 Sonnet reviewers per docs/plan-review.md), then stage 01–05.
+- 12-10: stage 06–10, frame sheets and reviewers, thumbnail (model-lettered), publish.

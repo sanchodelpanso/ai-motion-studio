@@ -1,0 +1,12 @@
+{
+ "mirror": "models/roman-mirror-202612082355.glb",
+ "ota": "models/roman-ota-202612082355.glb",
+ "polish": "models/roman-polish-202612082355.glb",
+ "sca": "models/roman-sca-202612082355.glb",
+ "h1r": "models/roman-h1r-202612082355.glb",
+ "focal": "models/roman-focal-202612082355.glb",
+ "cold": "models/roman-cold-202612082355.glb",
+ "dish": "models/roman-dish-202612082355.glb",
+ "tv": "models/roman-tv-202612082355.glb",
+ "phone": "models/roman-phone-202612082355.glb"
+}
