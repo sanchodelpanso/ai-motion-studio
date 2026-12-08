@@ -102,7 +102,10 @@ Changed from the keyframes, for the facts and the house rules:
 - **Monolithic mirrors:** Hubble's and Roman's primaries are one piece. Ref 07 shows hexagon-segmented discs; ours are smooth discs with a hole.
 - **No invented spy satellite (KF03):** the NRO gave telescope assemblies. Show those (model `ota`), reshaped on a polishing table (`polish`).
 - **Roman is NASA's own 3D model (KF10)**, not a winged generic satellite. The beam leaves from its antenna.
-- **A Pacific-centred Earth:** centred near 165° W, 15° N, so New Mexico, Japan and Australia all show.
+- **The stations, and an Earth that turns:** the sites are NASA's White Sands Complex (Las Cruces, New Mexico), JAXA's Misasa station (Saku, Japan) and ESA's station near New Norcia (Western Australia), per NASA's blog of 2026-09-25.
+  - No still view shows all three well, because White Sands and New Norcia are 144° apart. The earlier "165° W, 15° N" put New Norcia on the rim (88° out).
+  - The best still (centred 1.5° N, 176° W) puts both 72° out, with their pins at the rim. Checked in a Blender render, 2026-12-09.
+  - Stage it with the globe turning under Roman: each pin lands as its station comes round.
 - **No frost on the cold chip (KF08):** −178 °C reads through a cold blue glow and the warm haze clearing.
 - **Hair:** 10 µm is about 1/7 of a hair, not 1/10. Show "10 µm", or the hair at 1/7.
 - **The arch's footprint to scale (ref 04):** 0.8° × 0.4° against the Moon's 0.52°.
@@ -128,7 +131,6 @@ After the creator edits a model there, `… export <name>` re-bakes it from thei
 | `dish` | ground-station dish | 08 |
 | `tv` | 65-inch 4K TV, screen UVs 0..1 | 09 |
 | `roman` | Roman itself: NASA's printable STL, cut to 136k triangles; materials by place (array cells, white shell, black inside); `roman.antenna` marks the dish where the beam starts; long axis x, aperture +x | 08, 10 |
-| (to get) | Earth: Blue Marble, December 2004, `world.topo.bathy.200412.3x5400x2700.jpg` (2.57 MB) | 08 |
 
 Pictures, in `scenes/assets/roman-telescope/` (downloaded 2026-12-09 with the creator's OK; the originals are in `renders/roman/downloads/`):
 
@@ -140,6 +142,7 @@ Pictures, in `scenes/assets/roman-telescope/` (downloaded 2026-12-09 with the cr
 | `abell-3128.jpg` (6000 px) | Roman's Abell 3128 galaxy cluster | NASA, STScI, Caltech/IPAC |
 | `mystic-visible.jpg`, `mystic-infrared.jpg` | Hubble's "Mystic Mountain" in Carina, visible and infrared: heic1007b split in two, ESA's corner labels cropped off | NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI); CC BY 4.0 |
 | `moon.jpg` (2048 × 1024) | the Moon's colour map, equirectangular | NASA's Scientific Visualization Studio, CGI Moon Kit (LRO) |
+| `earth.jpg` (5400 × 2700) | Blue Marble Next Generation, December 2004, with ocean depths; equirectangular, u = 0 at 180° W | NASA Earth Observatory (Reto Stöckli) |
 | (model) `roman` | Roman's shape | NASA 3D Resources |
 
 
