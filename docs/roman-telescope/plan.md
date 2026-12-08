@@ -127,7 +127,21 @@ After the creator edits a model there, `… export <name>` re-bakes it from thei
 | `cold` | a chip on a copper cold plate, two braided straps | 06 |
 | `dish` | ground-station dish | 08 |
 | `tv` | 65-inch 4K TV, screen UVs 0..1 | 09 |
-| (to get) | Roman (NASA STL), Earth and Moon textures, the NASA pictures | 01, 03–05, 07–10 |
+| `roman` | Roman itself: NASA's printable STL, cut to 136k triangles; materials by place (array cells, white shell, black inside); `roman.antenna` marks the dish where the beam starts; long axis x, aperture +x | 08, 10 |
+| (to get) | Earth: Blue Marble, December 2004, `world.topo.bathy.200412.3x5400x2700.jpg` (2.57 MB) | 08 |
+
+Pictures, in `scenes/assets/roman-telescope/` (downloaded 2026-12-09 with the creator's OK; the originals are in `renders/roman/downloads/`):
+
+| File | What | Credit (for the description) |
+|---|---|---|
+| `carina.jpg` (5000 px) | Roman's Carina Nebula Complex | NASA, STScI, Caltech/IPAC |
+| `milky-way-core.jpg` (3000 px) | Roman's Milky Way core mosaic | NASA, STScI, Caltech/IPAC |
+| `lmc.jpg` (4000 px; NASA serves at most 4000 px of the 1.26 GB original) | Roman's Large Magellanic Cloud core | NASA, STScI, Caltech/IPAC |
+| `abell-3128.jpg` (6000 px) | Roman's Abell 3128 galaxy cluster | NASA, STScI, Caltech/IPAC |
+| `mystic-visible.jpg`, `mystic-infrared.jpg` | Hubble's "Mystic Mountain" in Carina, visible and infrared: heic1007b split in two, ESA's corner labels cropped off | NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI); CC BY 4.0 |
+| `moon.jpg` (2048 × 1024) | the Moon's colour map, equirectangular | NASA's Scientific Visualization Studio, CGI Moon Kit (LRO) |
+| (model) `roman` | Roman's shape | NASA 3D Resources |
+
 
 ## Schedule
 - 12-08 (done): script v2.1 voiced (board `roman-telescope`, 3:18). Keyframes saved as plan pictures. Ten models built (table above).

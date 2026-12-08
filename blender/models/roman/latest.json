@@ -8,5 +8,6 @@
  "cold": "models/roman-cold-202612082355.glb",
  "dish": "models/roman-dish-202612082355.glb",
  "tv": "models/roman-tv-202612082355.glb",
- "phone": "models/roman-phone-202612082355.glb"
+ "phone": "models/roman-phone-202612082355.glb",
+ "roman": "models/roman-roman-202612090009.glb"
 }

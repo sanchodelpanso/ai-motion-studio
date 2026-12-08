@@ -33,12 +33,13 @@ MATS = {
     "white": ((.82, .84, .87), 0.0, .45),
     "screen": ((.008, .010, .014), 0.0, .10),
     "black": ((.010, .011, .014), 0.0, .35),
+    "solar": ((.010, .022, .070), .25, .34),     # solar cells: dark blue glass
 }
 
 # preview camera per model: (elevation°, azimuth°; 0 = straight in front from −Y, negative = from the left)
 VIEWS = {
     "mirror": (12, -28), "ota": (16, -52), "polish": (28, -36), "sca": (48, -24), "h1r": (48, -24),
-    "focal": (62, -8), "cold": (40, -34), "dish": (14, -38), "tv": (8, -22), "phone": (8, -26),
+    "focal": (62, -8), "cold": (40, -34), "dish": (14, -38), "tv": (8, -22), "phone": (8, -26), "roman": (16, -32),
 }
 
 COL = None
@@ -408,6 +409,78 @@ def make_phone():
     part("phone.body", bm, ["steel", "black", "screen", "anodized"], bevel=.0008, seg=3)
 
 
+# ── Roman itself: NASA's printable model ("Nancy Grace Roman Space Telescope", NASA 3D Resources, a binary STL in mm,
+#    downloaded with the creator's OK 2026-12-09 to renders/roman/downloads/roman-stl/). One fused mesh, so its
+#    materials go by place: the solar array's top faces are cells, faces that look back at the model (the barrel's
+#    inside, under the array) are black, the rest is the white shell. 544k triangles cut to a quarter. Long axis X,
+#    aperture +X, the array up (+Z); centred. roman.antenna marks the high-gain dish, where a beam starts. Scale: 1 mm
+#    of the print = 4 cm, which puts the 2.4 m mirror in a barrel about 2.7 m inside (no length is said on screen).
+#    Headless only: the import is an operator. The open Blender gets the finished model from its .blend. ──
+ROMAN_STL = f"{REPO}/renders/roman/downloads/roman-stl/roman.stl"
+ROMAN_SCALE = .04
+FROM_BLEND = {"roman"}
+
+def make_roman():
+    from mathutils.bvhtree import BVHTree
+    bpy.ops.wm.stl_import(filepath=ROMAN_STL)
+    src = bpy.context.selected_objects[0]
+    dec = src.modifiers.new("decimate", "DECIMATE")
+    dec.ratio = .25
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(src.evaluated_get(dg))
+    bpy.data.objects.remove(src, do_unlink=True)
+    me.name = "roman.body"
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-3)
+    lo = Vector((min(v.co.x for v in bm.verts), min(v.co.y for v in bm.verts), min(v.co.z for v in bm.verts)))
+    hi = Vector((max(v.co.x for v in bm.verts), max(v.co.y for v in bm.verts), max(v.co.z for v in bm.verts)))
+    mid = (lo + hi) / 2
+    dish = [v.co.copy() for v in bm.verts if v.co.z > 12]          # mm, the print's frame: the dish and its boom top
+    bm.normal_update()
+    bvh = BVHTree.FromBMesh(bm)
+    for f in bm.faces:
+        c, n = f.calc_center_median(), f.normal
+        if n.z > .9 and -1.5 < c.z < 6:
+            f.material_index = 1                                    # the array's cells
+        else:
+            hit = bvh.ray_cast(c + n * .05, n, 90.0)
+            f.material_index = 2 if hit[0] is not None else 0      # looks back at the model: inside or underneath
+    for e in bm.edges:
+        e.smooth = not (e.is_manifold and e.calc_face_angle(0) > math.radians(30)) and e.is_manifold
+    bmesh.ops.translate(bm, vec=-mid, verts=bm.verts)
+    bmesh.ops.scale(bm, vec=(ROMAN_SCALE,) * 3, verts=bm.verts)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    for m in ("white", "solar", "black"):
+        me.materials.append(mat(m))
+    place("roman.body", me)
+    ant = bpy.data.objects.new("roman.antenna", None)
+    ant.empty_display_size = .3
+    COL.objects.link(ant)
+    ant.parent = ROOT
+    top = max(dish, key=lambda v: v.z) if dish else hi
+    ctr = sum(dish, Vector()) / len(dish) if dish else hi
+    ant.location = (Vector((ctr.x, ctr.y, top.z)) - mid) * ROMAN_SCALE
+
+
+def load_blend(name):
+    """The creator's Blender: the finished model from its .blend (an append through bpy.data, no operator)."""
+    global COL, ROOT
+    old = bpy.data.collections.get(f"roman.{name}")
+    if old:
+        for ob in list(old.all_objects):
+            bpy.data.objects.remove(ob, do_unlink=True)
+        bpy.data.collections.remove(old)
+    with bpy.data.libraries.load(f"{BLEND}/{name}.blend", link=False) as (src, dst):
+        dst.collections = [f"roman.{name}"]
+    COL = dst.collections[0]
+    SC.collection.children.link(COL)
+    ROOT = bpy.data.objects.get(f"roman.{name}")
+
+
 # ════ the stage ════
 # Two halves. In the creator's open Blender, through the addon's timer (model): the scene "Roman", the model's
 # collection and a .blend of it; no render, no export, no operator. An export from there, with the context overridden to
@@ -629,6 +702,8 @@ def bake(name, do_export=True, from_blend=False):
         if do_export:
             rel, size, tris = export(name)
             line += f" · scenes/{rel} ({size // 1024} KB, {tris} tris)"
+        if name in FROM_BLEND and not from_blend:
+            line += f" · {save(name)}"
         say(line)
     except Exception:
         say(f"{name}: FAILED\n{traceback.format_exc()}")
@@ -647,11 +722,15 @@ def model(name):
     """The creator's Blender: build the model in the scene "Roman", show only it, keep a .blend of it."""
     try:
         gui_scene()
-        begin(name)
-        globals()[f"make_{name}"]()
+        if name in FROM_BLEND:
+            load_blend(name)
+        else:
+            begin(name)
+            globals()[f"make_{name}"]()
         for lc in SC.view_layers[0].layer_collection.children:
             if lc.name.startswith("roman."):
                 lc.hide_viewport = lc.name != f"roman.{name}"
-        say(f"{name}: in the open Blender (scene {SCENE}, collection roman.{name}) · {save(name)}")
+        kept = f"{BLEND}/{name}.blend" if name in FROM_BLEND else save(name)
+        say(f"{name}: in the open Blender (scene {SCENE}, collection roman.{name}) · {kept}")
     except Exception:
         say(f"{name}: FAILED in the open Blender\n{traceback.format_exc()}")
