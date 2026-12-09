@@ -1112,5 +1112,175 @@
       "src": "refs/roman-ref-08.jpg",
       "note": "KF04 large (dropped): Hubble f/24 57.6 m vs Roman f/8 19.2 m. The 200x does not come from focal length (Hubble WFC3 re-focuses inside the camera); kept only as a style sample for the ray drawings."
     }
+  ],
+  "assets": [
+    {
+      "id": "carina",
+      "name": "Carina Nebula (Roman)",
+      "kind": "photo",
+      "description": "Roman's first-images mosaic of the Carina Nebula Complex (2026-12-07). Credit: NASA, STScI, Caltech/IPAC.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Carina Nebula (Roman)",
+      "status": "accepted",
+      "by": "model",
+      "at": 1796772867926,
+      "file": {
+        "src": "scenes/assets/roman-telescope/carina.jpg",
+        "mime": "image/jpeg",
+        "width": 5000,
+        "height": 3109,
+        "bytes": 7456698,
+        "how": "download",
+        "at": 1796772867926
+      }
+    },
+    {
+      "id": "milky-way-core",
+      "name": "Milky Way core (Roman)",
+      "kind": "photo",
+      "description": "Roman's mosaic of the Milky Way's core: 28 fields, about 300 million stars. Credit: NASA, STScI, Caltech/IPAC.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Milky Way core (Roman)",
+      "status": "accepted",
+      "by": "model",
+      "at": 1796772867926,
+      "file": {
+        "src": "scenes/assets/roman-telescope/milky-way-core.jpg",
+        "mime": "image/jpeg",
+        "width": 3000,
+        "height": 3317,
+        "bytes": 5939367,
+        "how": "download",
+        "at": 1796772867926
+      }
+    },
+    {
+      "id": "lmc",
+      "name": "Large Magellanic Cloud (Roman)",
+      "kind": "photo",
+      "description": "Roman's Large Magellanic Cloud core (about 28 h, 8 filters, 2.5 TB). Credit: NASA, STScI, Caltech/IPAC.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Large Magellanic Cloud (Roman)",
+      "status": "accepted",
+      "by": "model",
+      "at": 1796772867926,
+      "file": {
+        "src": "scenes/assets/roman-telescope/lmc.jpg",
+        "mime": "image/jpeg",
+        "width": 4000,
+        "height": 2388,
+        "bytes": 1568478,
+        "how": "download",
+        "at": 1796772867926
+      }
+    },
+    {
+      "id": "abell-3128",
+      "name": "Abell 3128 (Roman)",
+      "kind": "photo",
+      "description": "Roman's galaxy cluster Abell 3128: a field of far galaxies. Credit: NASA, STScI, Caltech/IPAC.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Abell 3128 (Roman)",
+      "status": "accepted",
+      "by": "model",
+      "at": 1796772867926,
+      "file": {
+        "src": "scenes/assets/roman-telescope/abell-3128.jpg",
+        "mime": "image/jpeg",
+        "width": 6000,
+        "height": 4064,
+        "bytes": 6931109,
+        "how": "download",
+        "at": 1796772867926
+      }
+    },
+    {
+      "id": "mystic-visible",
+      "name": "Mystic Mountain, visible (Hubble)",
+      "kind": "photo",
+      "description": "Hubble WFC3, visible light: a dust pillar in Carina (left half of heic1007b). Credit: NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI); CC BY 4.0.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Mystic Mountain, visible (Hubble)",
+      "status": "accepted",
+      "by": "model",
+      "at": 1796772867926,
+      "file": {
+        "src": "scenes/assets/roman-telescope/mystic-visible.jpg",
+        "mime": "image/jpeg",
+        "width": 1412,
+        "height": 1845,
+        "bytes": 831931,
+        "how": "download",
+        "at": 1796772867926
+      }
+    },
+    {
+      "id": "mystic-infrared",
+      "name": "Mystic Mountain, infrared (Hubble)",
+      "kind": "photo",
+      "description": "Hubble WFC3, infrared: the same pillar (right half of heic1007b). Credit: NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI); CC BY 4.0.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Mystic Mountain, infrared (Hubble)",
+      "status": "accepted",
+      "by": "model",
+      "at": 1796772867926,
+      "file": {
+        "src": "scenes/assets/roman-telescope/mystic-infrared.jpg",
+        "mime": "image/jpeg",
+        "width": 1412,
+        "height": 1845,
+        "bytes": 559086,
+        "how": "download",
+        "at": 1796772867926
+      }
+    },
+    {
+      "id": "moon",
+      "name": "Moon colour map",
+      "kind": "photo",
+      "description": "The Moon's colour map, equirectangular (LRO). Credit: NASA's Scientific Visualization Studio, CGI Moon Kit.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Moon colour map",
+      "status": "accepted",
+      "by": "model",
+      "at": 1796772867926,
+      "file": {
+        "src": "scenes/assets/roman-telescope/moon.jpg",
+        "mime": "image/jpeg",
+        "width": 2048,
+        "height": 1024,
+        "bytes": 851277,
+        "how": "download",
+        "at": 1796772867926
+      }
+    },
+    {
+      "id": "earth",
+      "name": "Earth, Blue Marble (December)",
+      "kind": "photo",
+      "description": "Blue Marble Next Generation, December 2004, with ocean depths; equirectangular, u = 0 at 180° W. Credit: NASA Earth Observatory (Reto Stöckli).",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Earth, Blue Marble (December)",
+      "status": "accepted",
+      "by": "model",
+      "at": 1796772867926,
+      "file": {
+        "src": "scenes/assets/roman-telescope/earth.jpg",
+        "mime": "image/jpeg",
+        "width": 5400,
+        "height": 2700,
+        "bytes": 2566770,
+        "how": "download",
+        "at": 1796772867926
+      }
+    }
   ]
 }

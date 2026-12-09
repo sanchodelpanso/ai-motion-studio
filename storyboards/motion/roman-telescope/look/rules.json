@@ -1,0 +1,26 @@
+{
+ "about": "The Roman Space Telescope explainer: rendered hardware and NASA's real pictures in a deep navy void, read through a thin cyan HUD. The creator's keyframes are the target (scenes/refs/roman-ref-01…08.jpg); the plans are docs/roman-telescope/plans/.",
+ "colour": [
+  "The ground is deep navy #060C17, lifting to #0E1B2E behind the subject and falling to near-black at the edges. No stars in the void: stars come only from NASA's pictures.",
+  "Where hardware stands, a faint cyan floor grid (#1F4766, minors #163550) fades in and out with distance.",
+  "Cyan #42C8F5 is Roman and the HUD. Amber #FFB347 is Hubble. Pale grey #8FA3B8 is the earlier telescopes. Heat orange #FF6A3D and ice #7FD4FF only for temperature (scene 06). Light's own colours (#7A5CFF → #2FA8FF → #C8321E) only on the light wave in scene 05. Nothing else is red.",
+  "Metals are grey-teal (#3C5454 … #6C9CB4) with pale-cyan highlights; warm colour comes only from the pictures and from gold or copper parts."
+ ],
+ "material": [
+  "Hardware is the Blender models (blender/models/roman/latest.json) at real size, repainted by material name (the look's SKIN): mirrors silver, detectors deep blue under an iridescent film, copper, gold leads, white for Roman's shell.",
+  "NASA's pictures are planes that show their own colours: as the subject a picture fills the frame and drifts no more than 3% in 10 s; as an inset it sits in a thin cyan frame with corner brackets."
+ ],
+ "type": [
+  "The HUD is drawn flat over the picture, in frame px of 1600 × 900; nothing within 96 px of an edge.",
+  "A name tag is a frosted dark-glass box (#091626 at 74%) with a 1.5 px outline and corner brackets; the name in white heavy semi-condensed caps (Archivo 700, 34 px), a value line in small caps (24 px); a 1.6 px leader to a dot on the thing named. Tags never cross their subject.",
+  "The counter (one big figure) is right-aligned to x 1500 between y 225 and 375, Archivo 800 at 104 px (72 px past 9 characters), with a small-caps label above saying what it counts; it rolls up and lands on its word.",
+  "The goal note: a small title HOW with two glass slots 340 × 80 centred at x 400 and 760, y 160, each with a tick box.",
+  "Words on screen are names, numbers and terms only; no sentence of the narration appears as a caption; nothing under 20 px."
+ ],
+ "staging": [
+  "Each scene is one take; takes join by a continuous picture, a dissolve or a dive into a point of the last frame; no hard cuts inside a take.",
+  "One big event at a time; the subject central and the largest thing in frame; two-shots of the two mirrors take 50% of the width, centred (760, 540), clear of the counter.",
+  "The footprint (scenes 04, 07, 09) is one shape: a flat rounded rectangle, 2 : 1, 18 faint cells, a 2 px cyan outline, no fill wherever amber sits on it.",
+  "No people, no hands: machines move by themselves."
+ ]
+}

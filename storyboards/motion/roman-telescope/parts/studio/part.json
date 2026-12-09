@@ -1,0 +1,13 @@
+{
+ "$name": "studio",
+ "about": "The studio itself, one in every take: the floor (its grid and the shadows on it, 0 → 1), the grid's major rule in mm (cell), and lift (the vignette, 0 → 1).",
+ "size": [10,10],
+ "params": {},
+ "channels": {
+  "floor": {"kind":"number","default":0,"about":"the floor grid and the shadows, 0 → 1"},
+  "cell": {"kind":"number","default":1000,"about":"the grid's major rule, mm"},
+  "lift": {"kind":"number","default":1,"about":"the vignette, 0 → 1"}
+ },
+ "code": {"file":"parts/studio/studio.js"},
+ "made": {"by":"hand","at":1796774292781}
+}

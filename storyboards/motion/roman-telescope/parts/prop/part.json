@@ -1,0 +1,18 @@
+{
+ "$name": "prop",
+ "about": "One of the Blender models (blender/models/roman/latest.json), at its real size, repainted by the look; hide lists named parts left out (comma separated); hud is the name the HUD finds it by.",
+ "size": [2400,2400],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/<name>.glb"},
+  "skin": {
+   "kind": "text",
+   "default": "",
+   "about": "{\"mirror\": \"steel\"}: a Blender material shown as another of the look's"
+  },
+  "hide": {"kind":"text","default":"","about":"named parts not shown, comma separated (ota.primary)"},
+  "hud": {"kind":"text","default":"","about":"the name the HUD finds it by (its node id)"}
+ },
+ "channels": {},
+ "code": {"file":"parts/prop/prop.js"},
+ "made": {"by":"hand","at":1796774292781}
+}

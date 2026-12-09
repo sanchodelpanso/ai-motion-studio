@@ -1,0 +1,15 @@
+{
+ "$name": "photo",
+ "about": "One of NASA's pictures (a board asset) on a plane w mm wide, its height from the picture, unlit, in its own colours; curve bends it toward the camera (degrees of arc); dim darkens it (1 as it is).",
+ "size": [16000,9000],
+ "params": {
+  "id": {"kind":"text","default":"","about":"the asset's id"},
+  "w": {"kind":"number","default":10000,"about":"width, mm"},
+  "curve": {"kind":"number","default":0,"about":"degrees of arc"},
+  "crop": {"kind":"text","default":"","about":"u0,v0,u1,v1: the part shown (fractions, v down from the top)"},
+  "hud": {"kind":"text","default":"","about":"the name the HUD finds it by (its node id)"}
+ },
+ "channels": {"dim":{"kind":"number","default":1,"about":"brightness, 1 as it is"}},
+ "code": {"file":"parts/photo/photo.js"},
+ "made": {"by":"hand","at":1796774292781}
+}

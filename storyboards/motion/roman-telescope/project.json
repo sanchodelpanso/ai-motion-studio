@@ -1,0 +1,8 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"deep-space-hud","version":"v1","dim":"3d"},
+ "components": {"$files":"parts/*/part.json","order":["studio","prop","photo"]},
+ "sequences": {"$files":"takes/*/take.json","order":["nine-hours@hud"]},
+ "play": {"nine-hours":"nine-hours@hud"}
+}

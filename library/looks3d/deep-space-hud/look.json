@@ -1,0 +1,6 @@
+{
+  "id": "deep-space-hud",
+  "name": "Deep Space HUD",
+  "notes": "The Roman Space Telescope explainer's look, from the creator's keyframes (2026-12-08): rendered hardware (Blender models, repainted by material name) and NASA's real pictures in a deep navy void (#060C17, lifting to #0E1B2E behind the subject), a faint cyan floor grid only where hardware stands, a cool key from the upper left and a pale-cyan rim, soft boxes in the reflections so metal reads as silver. Read through a thin cyan HUD drawn flat over the picture by each take's overlay: frosted dark-glass boxes with corner brackets, white heavy semi-condensed caps (Archivo), pale-cyan small-caps values, leaders ending in a dot. Cyan is Roman and the HUD, amber is Hubble, grey the earlier telescopes; heat orange and ice only for temperature. Units: metres, y up.",
+  "examples": []
+}
