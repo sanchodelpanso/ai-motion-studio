@@ -13,14 +13,22 @@
 import { kit, fit, rim, distFor } from './stage.mjs';
 
 const rad = d => d * Math.PI / 180;
+// the discs: centre height, radius, thickness (mm); where they end (centres ±AT), toed out TOE° alike so each faces
+// its tag and shows its inner rim (the keyframe); tilted back TILT° so, from the two-shot's 10° above, the studio
+// wall's lit edge crosses the face below its middle (chrome: light over a dark band). Scene 02 starts from them.
+export const DISC = { H: 1350, R: 1200, TH: 250, AT: 1700, TOE: 25, TILT: 9.5, FZ: 100 };
+const { H, R, TH, AT, TOE, TILT, FZ } = DISC;
+// the last frame, which scene 02 opens on: the camera leaning in to Roman's disc (left of centre), its tag, the stamp
+export const END = {
+  view: () => fit('two', rim([AT, H, 0], R, TOE, TH, 16, TILT), { pad: .19, du: -.28, dv: .14 }),
+  lean: () => fit('two', rim([AT, H, 0], R, TOE, TH, 16, TILT), { pad: .2, du: -.28, dv: .14 }),
+  tag: (o) => ({ kind: 'tag', name: 'ROMAN', value: 'PRIMARY MIRROR', minW: 340, near: { id: 'roman-m', p: [R * .55, R * 1.22, 0] }, place: 'ne', gap: 30, to: { id: 'roman-m', p: [R * .45, R * .5, FZ] }, ...o }),
+  stamp: (o) => ({ kind: 'figure', stamp: true, text: 'NRO', px: 92, label: 'NATIONAL RECONNAISSANCE OFFICE', lpx: 26, at: [1165, 470], col: 'white', minW: 470, ...o }),
+};
 export const options = { transition: { kind: 'cut', length: 0 } };
 
 export function build(X) {
   const K = kit(X), { T, key, hud } = X;
-  // the discs: centre height, radius, thickness (mm); where they end (centres ±AT), toed out TOE° alike so each faces
-  // its tag and shows its inner rim (the keyframe); tilted back TILT° so, from the two-shot's 10° above, the studio
-  // wall's lit edge crosses the face below its middle (chrome: light over a dark band)
-  const H = 1350, R = 1200, TH = 250, AT = 1700, TOE = 25, TILT = 9.5, FZ = 100;
   // the Carina screen: width (mm along its arc), its bend, the part of the mosaic shown (its ragged black border left
   // out) and so its height
   const IMG = [5000, 3109], CROP = [.075, .07, .92, .94], W = 12000, ARC = 30;
@@ -101,7 +109,7 @@ export function build(X) {
   K.land('hubble-m', T("hubble's") - .48, { from: [-AT - 5200, H, 0], dur: .5, fade: .12 });
   K.to('hubble-m', 'at.rot', T("hubble's") - .48, rad(-TOE), .5, 'eout');
   const mm = [[T('two'), 'PRIMARY MIRROR · 2.4 m']];
-  hud({ kind: 'tag', t0: T("hubble's") - .1, t1: null, name: 'ROMAN', value: 'PRIMARY MIRROR', vt: mm, minW: 340, near: { id: 'roman-m', p: [R * .55, R * 1.22, 0] }, place: 'ne', gap: 30, to: { id: 'roman-m', p: [R * .45, R * .5, FZ] } });
+  hud(END.tag({ t0: T("hubble's") - .1, t1: null, vt: mm }));
   hud({ kind: 'tag', t0: T("hubble's") - .1, t1: T('fact'), dout: .4, name: 'HUBBLE', value: 'PRIMARY MIRROR', vt: mm, minW: 340, col: 'amber', near: { id: 'hubble-m', p: [-R * .55, R * 1.22, 0] }, place: 'nw', gap: 30, to: { id: 'hubble-m', p: [-R * .45, R * .5, FZ] } });
   const two = fit('two', [...rim([-AT, H, 0], R, -TOE, TH, 16, TILT), ...rim([AT, H, 0], R, TOE, TH, 16, TILT)], { pad: .2, du: 0, dv: 0 });
   K.go(t7 + .06, T('two') - .3, two);
@@ -113,10 +121,9 @@ export function build(X) {
   K.cam(T('fact'), fit('two', [...rim([-AT, H, 0], R, -TOE, TH, 16, TILT), ...rim([AT, H, 0], R, TOE, TH, 16, TILT)], { pad: .195, du: 0, dv: 0 }), 'linear');   // the two-shot creeps
   K.to('hubble-m', 'at.x', T('fact'), -AT - 4200, .75, 'ein');
   K.leave('hubble-m', T('fact') + .3, .45);
-  const disc = rim([AT, H, 0], R, TOE, TH, 16, TILT);
-  K.go(T('fact') - .1, T('fact') + 1.25, fit('two', disc, { pad: .2, du: -.28, dv: .14 }));   // done as Hubble's is gone
-  K.cam(X.L, fit('two', disc, { pad: .19, du: -.28, dv: .14 }), 'linear');
-  hud({ kind: 'figure', t0: T('spy-satellite') - .12, tt: T('spy-satellite'), stamp: true, t1: null, text: 'NRO', px: 92, label: 'NATIONAL RECONNAISSANCE OFFICE', lpx: 26, at: [1165, 470], col: 'white', minW: 470 });
+  K.go(T('fact') - .1, T('fact') + 1.25, END.lean());   // done as Hubble's is gone
+  K.cam(X.L, END.view(), 'linear');
+  hud(END.stamp({ t0: T('spy-satellite') - .12, tt: T('spy-satellite'), t1: null }));
 
   return 'Scene 01: a fast push into the Carina picture (1,000,000,000 PIXELS rolling up), > 1 MONTH slammed down in red, the pull-back to a curved screen with a loupe (HUBBLE-LEVEL RESOLUTION), Roman\'s 9 HOURS running and locking as the month is struck out, Roman\'s mirror swinging into the foreground, the two mirrors side by side on a glossy floor tagged 2.4 m each, then Hubble\'s slides away and the camera leans in to Roman\'s as NRO · NATIONAL RECONNAISSANCE OFFICE stamps beside it.';
 }

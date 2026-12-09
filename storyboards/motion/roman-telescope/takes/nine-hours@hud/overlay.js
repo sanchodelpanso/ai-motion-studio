@@ -253,16 +253,8 @@ const EV = [
  },
  {
   "kind": "tag",
-  "t0": 13.302,
-  "t1": null,
   "name": "ROMAN",
   "value": "PRIMARY MIRROR",
-  "vt": [
-   [
-    15.168,
-    "PRIMARY MIRROR · 2.4 m"
-   ]
-  ],
   "minW": 340,
   "near": {
    "id": "roman-m",
@@ -281,7 +273,15 @@ const EV = [
     600,
     100
    ]
-  }
+  },
+  "t0": 13.302,
+  "t1": null,
+  "vt": [
+   [
+    15.168,
+    "PRIMARY MIRROR · 2.4 m"
+   ]
+  ]
  },
  {
   "kind": "tag",
@@ -319,10 +319,7 @@ const EV = [
  },
  {
   "kind": "figure",
-  "t0": 19.025,
-  "tt": 19.145,
   "stamp": true,
-  "t1": null,
   "text": "NRO",
   "px": 92,
   "label": "NATIONAL RECONNAISSANCE OFFICE",
@@ -332,7 +329,10 @@ const EV = [
    470
   ],
   "col": "white",
-  "minW": 470
+  "minW": 470,
+  "t0": 19.025,
+  "tt": 19.145,
+  "t1": null
  }
 ];
 function draw(c, s, d, x) { HUD.draw(c, s, EV); }

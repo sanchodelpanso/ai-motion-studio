@@ -50,7 +50,7 @@
     - A second, smaller box may sit under it at y 432.
     - Figures compared as times carry a time bar on one scale (both boxes one width, so the tracks line up): in 01 a month of hours fills the track and Roman's 9 h is a sliver.
   - **Loupe:** brackets round a spot of a picture and an inset grown out of it at the picture's own pixels, joined corner to corner (01's star cluster on "sharp").
-  - **Goal note:** a small title HOW, with two glass slots under it. Each slot is 340 × 80, centred at x 400 and 760, centre y 160. Each has a tick box at its left. The same grid serves 05's DUST · DISTANCE row.
+  - **Goal note:** two glass slots at the top left, no title (HOW was dropped in 02's review: it restated the voice, and the slots read as a to-do list on their own). Each slot is 340 × 74, centred at x 400 and 760, centre y 120 (moved up from 160 so Roman's dish clears them in 02). Each has a tick box at its left. The same grid serves 05's DUST · DISTANCE row.
   - **Two-shots** of the two mirrors: the pair at 56% of the width (each disc ~385 px), centred at (770, 500), clear of the counter. Both discs share one pose, toed in 12° and tilted back 12°, so they read as one silver, each with a streak, in mirror image.
   - **Colours carry the comparison:**
     - Cyan #42C8F5 is Roman (and the HUD).
@@ -128,27 +128,43 @@ first line ("Two point four metres across, exactly like Hubble's. And it isn't e
 and names the agency, and 02 starts on "In twenty twelve, that agency…". Beat 3's two telescopes must read as the
 NRO's two (identical, with their cells and struts), not as Hubble and Roman: the viewer has just seen those two discs
 side by side (review 2026-12-09). The 200× figure is beat 8's counter.
-**Ends:** Roman (NASA's model) turning slowly, centred (760, 540) at 50% of the width. The counter at the right reads
-×200 SKY under the label VS HUBBLE IR CAMERA. HOW sits at top left with two slots: 18 CHIPS · 300 MP and
-1.4 TB / DAY, each with an empty tick box.
+**Ends:** Roman (NASA's model) solid and turning slowly (yaw 44° → 50°), at about 70% of the width, low in the frame.
+The counter at the right reads ×200 SKY under the label VS HUBBLE IR CAMERA. Two slots sit at top left, 18 CHIPS · 300 MP
+and 1.4 TB / DAY, each with an empty tick box, and cyan brackets hold Roman's dish.
+**As staged** (scripts/roman/sc02.mjs, take `the-spy-mirror@hud`, with one review round of four; the opening state is
+sc01's `DISC` and `END`, imported, so a change to 01's end carries into 02):
 
 | # | Time | Voice | What moves (visible only) | Meant as | Named by | Leaves | Camera |
 |---|---|---|---|---|---|---|---|
 | 1–2 | — | cut 2026-12-09 | — | — | — | — | — |
-| 3 | 20.92–25.3 | "In twenty twelve, that agency, the National Reconnaissance Office," | 01's last frame holds a beat, then the camera pulls back. A ring-shaped cell, six thin struts and a small secondary mirror on top stand round the disc: it is now the main mirror of a bare telescope on the grid floor. A second, identical telescope glides in beside it (21.1–21.8). On "twelve" (21.46) a glass box lands on the floor's left: 2012. On "that agency" (22.22) 01's NRO stamp glides down into that box: NRO, value NATIONAL RECONNAISSANCE OFFICE, 2012 under it. At 22.8 a tag lands on the near telescope, with a leader to its mirror: NRO TELESCOPE, value 2.4 m. | the NRO's two spare telescopes | tags | Roman's tag; the stamp (into the floor box) | pull back to a three-quarter view (yaw 25°, pitch 14°) fitting both telescopes |
-| 4 | 25.43–28.5 | "told NASA it had two telescopes it no longer needed." | On "NASA" (25.69) a glass box lands on the floor's right: NASA. On "two telescopes" (26.51) both telescopes glide right, from the NRO box's side to the NASA box's side, and settle on "needed" (28.22). The near one's tag moves with it. | the handover | tags | — | trucks right with them |
-| 5 | 28.84–30.4 | "NASA used one of them," | The far telescope slides back into the dark and fades. The near one stays. | one of the two | voice | the far telescope, the NRO and NASA boxes | pushes in on the near telescope |
-| 6 | 30.59–33.1 | "had the mirror reshaped and resurfaced," | 30.59: the cell, struts and secondary fade, and the mirror tips face-up. Nothing else moves. 31.0–31.3: a polishing table rises beneath it (a turntable, a pillar, an arm, a brass head). 31.31 ("reshaped"): the turntable turns and the head starts to sweep across the face, and a tag lands: POLISHING TABLE, value L3HARRIS. 32.03–33.0 ("resurfaced"): wherever the head has passed, the face is brighter. | the reshaping | voice, tag | the NRO TELESCOPE tag, the frame | tilts down to a high three-quarter view (pitch 35°) |
-| 7 | 33.06–36.5 | "and built Roman around it." | 33.06: the mirror lifts off the table to stand upright. 33.20 ("built"): a spacecraft's outline draws on round it in cyan wire lines: a long tube, an angled sun shield, a dish on a boom. Its open end faces the camera. 33.50–34.2 ("Roman"): the shell fills in white at 25%, so the mirror shows inside the open end, tagged MIRROR · 2.4 m with a leader. 34.24 ("it"): the tag ROMAN SPACE TELESCOPE. 35.6–36.5: the shell goes solid as the MIRROR tag fades. | Roman, built round the mirror | voice, tags | the polishing table, its tag | pulls back (33.1–34.5), yaw 30°, Roman at 50% of the width, centred (760, 540) |
-| 8 | 34.70–39.4 | "So how does a second-hand mirror see two hundred times more sky in one shot?" | Roman turns slowly. On "two hundred times" (36.86) the counter rolls up and lands on "sky" (37.94): ×200 SKY, under the label VS HUBBLE IR CAMERA. | the question | counter | the ROMAN SPACE TELESCOPE tag (fades at 37.5) | slow orbit, 6° over 5 s |
-| 9 | 39.82–42.8 | "Mostly, a camera made of eighteen chips." | On "eighteen chips" (41.36) the small title HOW and the first slot pin at top left: 18 CHIPS · 300 MP, with an empty tick box. | the first answer | slot | — | orbit continues |
-| 10 | 42.88–45.3 | "And then a link that can carry the flood home." | On "And then a link" (42.88) the second slot pins beside it: 1.4 TB / DAY. | the second answer | slot | — | orbit continues |
+| 3 | 20.92–25.3 | "In twenty twelve, that agency, the National Reconnaissance Office," | 01's last frame holds 0.3 s; its tag and stamp go as the camera pulls back (21.22–23.32). The disc turns square to the camera and a cell, six struts and a secondary close round it from the front (21.92–22.72): the main mirror of a bare telescope on the floor. On "twelve" (21.46) 2012 stamps down top right. On "that agency" (22.17) a glass box lands on the floor under the telescope: NRO, value NATIONAL RECONNAISSANCE OFFICE. Its identical twin slides up from behind it on the left (22.92–23.82). 2012 goes on "National" (23.55). | the NRO's two spare telescopes | stamp, box | 01's tag and stamp | pull back to a three-quarter view (yaw 25°, pitch 14°) that fits the pair where it starts and where it ends, the floor boxes under each |
+| 4 | 25.43–28.5 | "told NASA it had two telescopes it no longer needed." | On "NASA" (25.64) a NASA box lands on the floor to the right. On "two telescopes" (26.51–27.81) both telescopes glide right, from over the NRO box to over the NASA box; the NRO box fades as they arrive ("longer", 27.88). | the handover | boxes | the NRO box | holds |
+| 5 | 28.84–30.4 | "NASA used one of them," | On "used" (29.34) the twin slides back into the dark and fades (to 30.3); the NASA box goes on "them" (29.96). | one of the two | voice | the twin, the NASA box | pushes in on the one kept (28.84–30.36) |
+| 6 | 30.59–33.1 | "had the mirror reshaped and resurfaced," | On "had" (30.59) the cell, struts and secondary fade, and the mirror tips face up, dulling, as a polishing machine rises under it (a turntable, a pillar, an arm with a brass head; 30.74–31.24). On "reshaped" (31.19) the head comes down on the face and sweeps back and forth across it (31.46–33.26); a tag on the pillar's top: POLISHING TABLE, value L3HARRIS. On "resurfaced" (32.03–32.93) the face brightens to a pale sheen. | the reshaping | voice, tag | the telescope's cell and struts | tilts down to a high three-quarter view (pitch 35°, 30.59–31.59) |
+| 7 | 33.06–34.7 | "and built Roman around it." | The camera pulls back off the table first (32.78–34.24). The head lifts and the machine goes (32.75–33.45); the mirror stands up, turns to face +x and moves to its place (33.05–33.75). On "Roman" (33.49) NASA's Roman settles round it from 600 mm above, see-through (28%), so the mirror shows inside its barrel; on "around" (33.83) MIRROR · 2.4 m points up at it from under Roman; on "it" (34.19) ROMAN SPACE TELESCOPE lands above. | Roman, built round the mirror | voice, tags | the polishing machine, its tag | pull back to Roman (yaw 30°), creeping round to yaw 38° by 39.82 |
+| 8 | 34.70–39.4 | "So how does a second-hand mirror see two hundred times more sky in one shot?" | On "So" (34.70–35.6) Roman goes solid and the MIRROR tag goes (35.0). The ROMAN tag goes at 36.51. On "two hundred" the counter rolls up top right (36.86) and locks by "times" (37.48): ×200 SKY, under VS HUBBLE IR CAMERA. | the question | counter | the MIRROR and ROMAN tags | slow orbit |
+| 9 | 39.82–42.8 | "Mostly, a camera made of eighteen chips." | On "Mostly" (39.82–41.22) the camera pushes in a little. On "camera" (40.63) cyan brackets close round Roman's instrument end, behind the mirror (where the camera is; 04 shows its chips). On "eighteen" (41.26) the first slot pins at top left: 18 CHIPS · 300 MP, with an empty tick box. | the first answer | brackets, slot | — | push in (yaw 44°), then orbit to yaw 50° by the end |
+| 10 | 42.88–45.3 | "And then a link that can carry the flood home." | On "And then" (42.83) the second slot pins beside it, 1.4 TB / DAY, and the instrument brackets go; on "link" (43.25) small brackets close round the antenna's dish on its mast. | the second answer | slot, brackets | the instrument brackets | orbit continues |
+
+**Sound** (board `sfx` of scene the-spy-mirror, made locally with Stable Audio, trimmed to their moment and levelled
+under the voice; times are where each file starts): 21.22 pull-back whoosh · 21.46 stamp (2012) · 22.17 and 25.64 the
+same UI blip (the two boxes) · 26.51 slide (the glide) · 31.12 machine clunk (the mirror meets the table) · 31.19
+polishing whir · 32.03 glass shimmer · 33.49 spacecraft hum swelling · 36.86 data ticks (the counter) · 41.26 and 42.83
+UI ticks (the slots).
 
 **Spacing:**
-- 01's last frame holds 0.3 s into 02 (20.92–21.2) before the pull-back starts.
-- Beat 6 gives one change per word: tip, table, sweep, shine.
-- In beat 7 the mirror is visible inside Roman for 2.4 s before the shell closes.
-- Both slots show at least 3 s before the dissolve.
+- 01's last frame holds 0.3 s into 02 (20.92–21.22) before the pull-back starts.
+- Beat 6 gives one change per word: tip and table, sweep, shine.
+- The mirror shows inside the see-through Roman for 1.2 s before it goes solid; the camera has left the table before
+  Roman shows, so the hull never fills the frame.
+- Both slots show at least 2.4 s before the dissolve.
+
+**Departures from the plan, from the review (2026-12-09):** no NRO TELESCOPE tag (two boxes on the floor name the
+owners; the handover reads as the pair gliding from one box to the other, the NRO box fading as they arrive). Roman
+fades in whole rather than drawing on as wire lines (the look has no wire pass). HOW is dropped. Not taken: a chip grid
+and a data beam to Earth at "camera" and "link" (04 builds the chip arch, and a later scene fires a beam from
+the dish to the Earth; here brackets point at where each is on Roman); a Hubble ghost mirror for "same size" (01 just showed the two mirrors side by side);
+a duller hull (Roman is the subject and NASA's model is white).
 
 ---
 

@@ -281,21 +281,35 @@
       "beats": [
         [
           0,
-          "On \"In\": 01's last frame holds: Roman's mirror, NRO stamped beside it.",
+          "On \"In\": 01's last frame holds: Roman's mirror, NRO stamped beside it; the camera pulls back as 2012 stamps down top right. The mirror stands in a bare telescope's cell and struts; an NRO box lands on the floor under it, and an identical twin slides up from behind.",
           {
             "part": "p0202"
           }
         ],
         [
-          3.85,
-          "On \"Reconnaissance\": The mirror and the stamp clear; NASA's photo of Roman's primary mirror lands as a print; an NRO · 2012 tag stamps on it.",
+          4.72,
+          "On \"NASA\": a NASA box lands on the floor to the right; on \"two telescopes\" both glide over to it and the NRO box fades. On \"used\" the twin slides back into the dark.",
           {
             "part": "p0202"
           }
         ],
         [
-          13.676,
-          "On \"two\": The goal note pins top centre; three figures land on it one by one: ×200 sky, 300 MP, 1.4 TB/day.",
+          9.67,
+          "On \"had\": the cell and struts go, the mirror tips face up onto a polishing machine (POLISHING TABLE · L3HARRIS); the brass head sweeps on \"reshaped\", the face brightens on \"resurfaced\".",
+          {
+            "part": "p0203"
+          }
+        ],
+        [
+          12.13,
+          "On \"and built Roman\": the mirror stands up and NASA's Roman settles round it, see-through, the mirror showing inside (MIRROR · 2.4 m); ROMAN SPACE TELESCOPE on \"it\". Roman goes solid on \"So\".",
+          {
+            "part": "p0203"
+          }
+        ],
+        [
+          15.74,
+          "On \"two hundred times\": ×200 SKY (VS HUBBLE IR CAMERA) rolls up top right. On \"camera\" brackets close round Roman's instrument end and the slot 18 CHIPS · 300 MP pins top left; on \"And then a link\" the slot 1.4 TB / DAY, and the brackets move to the dish.",
           {
             "part": "p0204"
           }
@@ -344,7 +358,57 @@
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.3,
+          "pull back from the mirror"
+        ],
+        [
+          0.54,
+          "2012 stamped"
+        ],
+        [
+          1.25,
+          "NRO box lands"
+        ],
+        [
+          4.72,
+          "NASA box lands"
+        ],
+        [
+          5.59,
+          "the telescopes glide to NASA"
+        ],
+        [
+          10.2,
+          "the mirror onto the polishing table"
+        ],
+        [
+          10.27,
+          "the polishing head sweeps"
+        ],
+        [
+          11.11,
+          "resurfaced: the face brightens"
+        ],
+        [
+          12.57,
+          "Roman settles round the mirror"
+        ],
+        [
+          15.94,
+          "×200 rolls up"
+        ],
+        [
+          20.34,
+          "18 CHIPS slot pins"
+        ],
+        [
+          21.91,
+          "1.4 TB / DAY slot pins"
+        ]
+      ]
     },
     {
       "id": "one-chip",

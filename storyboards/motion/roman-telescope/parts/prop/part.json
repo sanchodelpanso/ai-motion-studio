@@ -1,6 +1,6 @@
 {
  "$name": "prop",
- "about": "One of the Blender models (blender/models/roman/latest.json), at its real size, repainted by the look; hide lists named parts left out (comma separated); hud is the name the HUD finds it by.",
+ "about": "One of the Blender models (blender/models/roman/latest.json), at its real size, repainted by the look; hide lists named parts left out (comma separated); hud is the name the HUD finds it by; own 1 gives it its own materials so its shine can change.",
  "size": [2400,2400],
  "params": {
   "src": {"kind":"text","default":"","about":"models/<name>.glb"},
@@ -10,9 +10,16 @@
    "about": "{\"mirror\": \"steel\"}: a Blender material shown as another of the look's"
   },
   "hide": {"kind":"text","default":"","about":"named parts not shown, comma separated (ota.primary)"},
-  "hud": {"kind":"text","default":"","about":"the name the HUD finds it by (its node id)"}
+  "hud": {"kind":"text","default":"","about":"the name the HUD finds it by (its node id)"},
+  "own": {"kind":"text","default":"","about":"1: its own copies of the look's materials (needed for shine)"}
  },
- "channels": {},
+ "channels": {
+  "shine": {
+   "kind": "number",
+   "default": 1,
+   "about": "how much its metals reflect, 1 as the look makes them (own materials only)"
+  }
+ },
  "code": {"file":"parts/prop/prop.js"},
  "made": {"by":"hand","at":1796774292781}
 }

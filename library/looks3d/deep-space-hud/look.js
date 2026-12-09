@@ -116,9 +116,14 @@ const SKIN = {
 // src: the file as the mesh library names it ("models/<name>.glb"); o.skin {material name: material or () => material}
 // over SKIN; o.scale (over the metres-to-mm U); o.ready(group, model) once it has loaded (its named objects are then
 // in group.userData.parts)
+// The renderer fades a node through its meshes' materials when its opacity changes, and a model's meshes arrive after
+// that: a node shown faded from its first frame showed whole until its opacity next changed (Roman in 02, 2026-12-09).
+// So the group holds a stand-in with no shape that takes the fade until then, and the meshes take its opacity when
+// they come, as the renderer's own fade would have left them.
 function model(src, o) {
   o = o || {};
   const g = new THREE.Group(); g.userData.ready = false; g.userData.parts = {};
+  const stand = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial()); g.add(stand);
   g.add(MODELS.load('/scenes/' + src, (m) => {
     m.scale.setScalar(U * (o.scale || 1));
     m.traverse(q => {
@@ -129,6 +134,14 @@ function model(src, o) {
       q.castShadow = true; q.receiveShadow = true;
     });
     g.userData.ready = true; if (o.ready) o.ready(g, m);
+    const a = stand.material.opacity;
+    if (a < 1) m.traverse(q => {
+      if (!q.isMesh || !q.material) return;
+      q.userData.castBase = q.castShadow; q.userData.takeBase = q.receiveShadow;
+      q.castShadow = q.castShadow && a > .35; q.receiveShadow = q.receiveShadow && a > .35;
+      const one = (mt) => { const c = mt.clone(); c.onBeforeCompile = mt.onBeforeCompile; c.customProgramCacheKey = mt.customProgramCacheKey; c.userData = { ...mt.userData, owner: q.uuid, base: mt.opacity, seeThrough: mt.transparent }; c.transparent = true; c.opacity = mt.opacity * a; return c; };
+      q.material = Array.isArray(q.material) ? q.material.map(one) : one(q.material);
+    });
   }));
   return g;
 }

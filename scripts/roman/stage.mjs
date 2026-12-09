@@ -170,8 +170,8 @@ export function kit(X) {
   const to = (id, ch, t, v, dur = .4, e = 'expo') => { const n = X.I.find(q => q.id === id), was = valueAt(id, ch, t) ?? (ch.startsWith('at.') ? n.at[ch.slice(3)] : 0); if (!X.K.has(`${id}|${ch}`)) key(id, ch, 0, was); key(id, ch, t, was); key(id, ch, t + dur, v, e); };
   /** a thing moves to [x, y, z] between t and t + dur */
   const move = (id, t, [x, y, z], dur = .6, e = 'eio') => { to(id, 'at.x', t, x, dur, e); to(id, 'at.y', t, y, dur, e); to(id, 'at.z', t, z, dur, e); };
-  /** a Blender model standing as it is (o.hide: named parts left out) */
-  const prop = (id, name, at, o = {}) => put(id, 'prop', at, { src: X.src(name), hud: id, ...(o.hide && { hide: o.hide }), ...(o.skin && { skin: JSON.stringify(o.skin) }) }, o.about);
+  /** a Blender model standing as it is (o.hide: named parts left out; o.own: its own materials, for the shine channel) */
+  const prop = (id, name, at, o = {}) => put(id, 'prop', at, { src: X.src(name), hud: id, ...(o.hide && { hide: o.hide }), ...(o.skin && { skin: JSON.stringify(o.skin) }), ...(o.own && { own: '1' }) }, o.about);
   /** one of NASA's pictures on a plane w mm wide (o.curve degrees of arc, o.crop [u0, v0, u1, v1] the part shown) */
   const pic = (id, asset, w, at, o = {}) => put(id, 'photo', at, { id: asset, w, curve: o.curve ?? 0, hud: id, ...(o.crop && { crop: o.crop.join(',') }) }, o.about);
   return { camera, cam, go, studio, put, hidden, land, leave, ramp, to, move, prop, pic };
