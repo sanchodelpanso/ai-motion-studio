@@ -403,8 +403,10 @@ HUD.edge = (x, y, w, h, p) => { const cx = x + w / 2, cy = y + h / 2, dx = p[0] 
 HUD.num = (v, d) => { const s = Math.abs(v).toFixed(d || 0), [i, f] = s.split('.'); return (v < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : ''); };
 // how far an event has come in (0 → 1 over its draw-on) and out (1 → 0 after t1)
 const __inout = (s, e, dur) => { const din = e.din ?? dur ?? .35, dout = e.dout ?? .3; const k = clamp01((s - e.t0) / din); const out = e.t1 == null ? 1 : 1 - clamp01((s - e.t1) / dout); return [k, out]; };
-// a word, or a figure that rolls: e.roll [t0, t1, from, to, decimals] fills "#" in e.text
-const __figure = (e, s) => { if (!e.roll) return e.text; const [r0, r1, a, b, d] = e.roll, v = a + (b - a) * ease((s - r0) / Math.max(.01, r1 - r0)); return e.text.replace('#', HUD.num(s < r0 ? a : v, d)); };
+// a word, or a figure that rolls: e.roll [t0, t1, from, to, decimals, 'lin'?] fills "#" in e.text; it eases out unless
+// 'lin', which runs it at an even pace like a stopwatch (its last digit turns just before t1)
+const __rollK = (e, k) => e.roll[5] === 'lin' ? clamp01(k) : ease(k);
+const __figure = (e, s) => { if (!e.roll) return e.text; const [r0, r1, a, b, d] = e.roll, v = a + (b - a) * __rollK(e, (s - r0) / Math.max(.01, r1 - r0)); return e.text.replace('#', HUD.num(s < r0 ? a : v, d)); };
 /**
  * The timed HUD events of a take (EV), each with t0 (when it starts to draw on), t1 (when it starts to leave; null: it
  * stays) and a kind:
@@ -506,7 +508,7 @@ HUD.draw = (c, s, EV) => {
       if (e.bar && ta > 0) {
         const L = w - 56, bx = x + 28, yb = y + h - 24, b = e.bar;
         let f;
-        if (e.roll) { const [r0, r1, a0, a1] = e.roll; f = (s < r0 ? a0 : a0 + (a1 - a0) * ease((s - r0) / Math.max(.01, r1 - r0))) / b.of; }
+        if (e.roll) { const [r0, r1, a0, a1] = e.roll; f = (s < r0 ? a0 : a0 + (a1 - a0) * __rollK(e, (s - r0) / Math.max(.01, r1 - r0))) / b.of; }
         else { const b0 = b.t0 ?? e.t0, b1 = b.t1 ?? b0 + .6; f = (b.v / b.of) * eio((s - b0) / Math.max(.01, b1 - b0)); }
         f = clamp01(f);
         c.save(); c.globalAlpha *= ta; c.fillStyle = col;

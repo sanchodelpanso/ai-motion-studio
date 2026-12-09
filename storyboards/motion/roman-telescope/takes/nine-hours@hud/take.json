@@ -1,22 +1,22 @@
 {
  "$name": "nine-hours@hud",
  "scene": "nine-hours",
- "length": 12.334,
+ "length": 20.921,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"params":{"orbit":[0,1350,-9152.922537612802,0,0,14056,26,0]},"about":"Straight on: the picture fills the frame and the camera pushes into its core, then pulls back from the screen and travels to the two mirrors.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"orbit":[0,1350,-9152.922537612802,0,0,14056,26,0]},"about":"Straight on: the picture fills the frame and the camera pushes into its core, then pulls back from the screen and travels to the two mirrors, leaning in to Roman's at the end.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{},"about":"The studio: the floor, its grid, the vignette.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{"id":"carina","w":12000,"curve":30,"hud":"screen","crop":"0.075,0.07,0.92,0.94"},"about":"Roman's Carina Nebula picture as a gently curved screen floating in the void.","id":"screen","type":"photo","at":{"x":0,"y":1350,"z":-9152.922537612802,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"src":"models/roman-mirror-202612090157.glb","hud":"roman-m"},"about":"Roman's main mirror, 2.4 m across, one piece with a hole.","id":"roman-m","type":"prop","at":{"x":2776,"y":-121,"z":0,"a":1,"rot":-1.3962634015954636,"rx":-0.1658062789394613,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-mirror-202612090157.glb","hud":"roman-m"},"about":"Roman's main mirror, 2.4 m across, one piece with a hole.","id":"roman-m","type":"prop","at":{"x":5135,"y":-121,"z":0,"a":1,"rot":-1.3962634015954636,"rx":-0.1658062789394613,"rz":0,"sc":1}},
   {"params":{"src":"models/roman-mirror-202612090157.glb","hud":"hubble-m"},"about":"Hubble's main mirror: the same size.","id":"hubble-m","type":"prop","at":{"x":-1700,"y":1350,"z":0,"a":1,"rot":-1.3962634015954636,"rx":-0.1658062789394613,"rz":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["nine-hours"],
  "made": {
   "by": "hand",
-  "at": 1796779079591,
-  "notes": "Scene 01: a fast push into the Carina picture (1,000,000,000 PIXELS rolling up), 9 HOURS locking against > 1 MONTH slammed down in red and struck out, the pull-back to a curved screen with a loupe (HUBBLE-LEVEL RESOLUTION), Roman's mirror swinging into the foreground, then the two mirrors side by side on a glossy floor, tagged 2.4 m each, under 200× MORE SKY PER SHOT."
+  "at": 1796809682696,
+  "notes": "Scene 01: a fast push into the Carina picture (1,000,000,000 PIXELS rolling up), > 1 MONTH slammed down in red, the pull-back to a curved screen with a loupe (HUBBLE-LEVEL RESOLUTION), Roman's 9 HOURS running and locking as the month is struck out, Roman's mirror swinging into the foreground, the two mirrors side by side on a glossy floor tagged 2.4 m each, then Hubble's slides away and the camera leans in to Roman's as NRO · NATIONAL RECONNAISSANCE OFFICE stamps beside it."
  },
  "overlay": {"file":"takes/nine-hours@hud/overlay.js"}
 }

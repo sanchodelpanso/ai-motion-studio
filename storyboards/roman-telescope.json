@@ -7,7 +7,7 @@
   "kicker": "5 minutes · how the Roman Space Telescope sees 200 times more sky than Hubble with the same size of mirror",
   "lede": "NASA's Roman Space Telescope shot a billion-pixel Carina Nebula in nine hours, with a mirror the size of Hubble's, handed down by a spy agency. The answer is a 300-megapixel infrared camera of eighteen chips, kept at −178 °C, shot after shot, with 1.4 TB a day sent home.",
   "source": "Planned by hand on 2026-12-08 from docs/roman-telescope/plan.md (script v2.1, facts with sources). Source: scripts/roman/board.mjs.",
-  "duration": 198.149,
+  "duration": 201.257,
   "legend": [
     {
       "color": "#171917",
@@ -77,7 +77,7 @@
       "title": "A month in nine hours",
       "short": "Nine hours",
       "start": 0,
-      "end": 12.334,
+      "end": 20.921,
       "category": "hook",
       "chapter": "hook",
       "hero": true,
@@ -90,7 +90,7 @@
       "narration": [
         {
           "id": "p0101",
-          "say": "A billion pixels of the Carina Nebula. Nine hours to shoot."
+          "say": "A billion pixels. Of the Carina Nebula."
         },
         {
           "id": "p0102",
@@ -98,42 +98,66 @@
         },
         {
           "id": "p0103",
-          "say": "And the mirror that did it is no bigger than Hubble's."
+          "say": "Roman, NASA's newest telescope, did it in nine hours."
+        },
+        {
+          "id": "p0104",
+          "say": "And its mirror is no bigger than Hubble's: the exact same two point four metres."
+        },
+        {
+          "id": "p0105",
+          "say": "In fact, it was built… for America's spy-satellite agency."
         }
       ],
       "visuals": [
-        "0.0s On \"A\": NASA's Roman image of the Carina Nebula fills the frame as a taped print.",
-        "2.0s On \"Nine\": An amber counter top right lands 9 h.",
-        "4.1s On \"month\": Under it a second value, > 1 month, struck through.",
-        "9.0s On \"mirror\": The print slides back a little; a mirror disc outline begins to draw at centre."
+        "0.0s On \"A\": the camera pushes into the Carina picture; CARINA NEBULA · 1,000,000,000 PIXELS rolls up.",
+        "3.1s On \"month\": a red EARLIER TELESCOPES box, its bar filling, > 1 MONTH stamped.",
+        "5.4s On \"this size\": the pull-back to the curved screen; on \"this sharp\", a loupe on a knot of stars.",
+        "7.9s On \"nine hours\": ROMAN 9 HOURS rolls and locks; > 1 MONTH is struck out.",
+        "12.0s On \"mirror\": Roman's chrome mirror swings in; the travel to Hubble's beside it on a glossy floor, each tagged 2.4 m.",
+        "16.5s On \"spy-satellite\": NRO · NATIONAL RECONNAISSANCE OFFICE stamps onto Roman's mirror."
       ],
       "beats": [
         [
           0,
-          "On \"A\": NASA's Roman image of the Carina Nebula fills the frame as a taped print.",
+          "On \"A\": the camera pushes into the Carina picture; CARINA NEBULA · 1,000,000,000 PIXELS rolls up.",
           {
             "part": "p0101"
           }
         ],
         [
-          1.97,
-          "On \"Nine\": An amber counter top right lands 9 h.",
-          {
-            "part": "p0101"
-          }
-        ],
-        [
-          4.12,
-          "On \"month\": Under it a second value, > 1 month, struck through.",
+          3.15,
+          "On \"Earlier\": a red EARLIER TELESCOPES box draws on, its bar filling; on \"month\", > 1 MONTH stamps down.",
           {
             "part": "p0102"
           }
         ],
         [
-          8.986,
-          "On \"mirror\": The print slides back a little; a mirror disc outline begins to draw at centre.",
+          6.28,
+          "On \"this size\": the pull-back to the curved screen; on \"this sharp\", a loupe on a dust pillar, HUBBLE-LEVEL RESOLUTION.",
+          {
+            "part": "p0102"
+          }
+        ],
+        [
+          8,
+          "On \"Roman\": a ROMAN counter runs like a stopwatch and locks on 9 HOURS; > 1 MONTH is struck out.",
           {
             "part": "p0103"
+          }
+        ],
+        [
+          12.04,
+          "On \"mirror\": Roman's chrome mirror swings in; the travel to Hubble's beside it on a glossy floor; on \"two point four metres\" both tags read 2.4 m.",
+          {
+            "part": "p0104"
+          }
+        ],
+        [
+          16.59,
+          "On \"In fact\": Hubble's mirror slides away and the camera leans in to Roman's; on \"spy-satellite\", NRO · NATIONAL RECONNAISSANCE OFFICE stamps beside it.",
+          {
+            "part": "p0105"
           }
         ]
       ],
@@ -155,23 +179,33 @@
       ],
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0101\",\"say\":\"A billion pixels of the Carina Nebula. Nine hours to shoot.\"},{\"id\":\"p0102\",\"say\":\"Earlier telescopes would have needed more than a month for a patch this size, this sharp.\"},{\"id\":\"p0103\",\"say\":\"And the mirror that did it is no bigger than Hubble's.\"}]",
-        "duration": 12.334,
+        "signature": "[{\"id\":\"p0101\",\"say\":\"A billion pixels. Of the Carina Nebula.\"},{\"id\":\"p0102\",\"say\":\"Earlier telescopes would have needed more than a month for a patch this size, this sharp.\"},{\"id\":\"p0103\",\"say\":\"Roman, NASA's newest telescope, did it in nine hours.\"},{\"id\":\"p0104\",\"say\":\"And its mirror is no bigger than Hubble's: the exact same two point four metres.\"},{\"id\":\"p0105\",\"say\":\"In fact, it was built… for America's spy-satellite agency.\"}]",
+        "duration": 20.921,
         "parts": [
           {
             "id": "p0101",
             "start": 0,
-            "end": 3.94
+            "end": 2.872
           },
           {
             "id": "p0102",
-            "start": 4.12,
-            "end": 8.806
+            "start": 3.052,
+            "end": 7.738
           },
           {
             "id": "p0103",
-            "start": 8.986,
-            "end": 11.984
+            "start": 7.918,
+            "end": 11.776
+          },
+          {
+            "id": "p0104",
+            "start": 11.956,
+            "end": 16.313
+          },
+          {
+            "id": "p0105",
+            "start": 16.493,
+            "end": 20.571
           }
         ]
       },
@@ -182,32 +216,32 @@
           "push into the nebula"
         ],
         [
-          0.28,
+          0.3,
           "pixel count rolling"
         ],
         [
-          2.6,
-          "9 HOURS locks"
-        ],
-        [
-          6.24,
+          5.15,
           "> 1 MONTH stamped"
         ],
         [
-          7.34,
+          6.2,
           "pull back to the screen"
         ],
         [
-          8.14,
-          "loupe on the cluster"
+          7.18,
+          "loupe on the dust pillar"
         ],
         [
-          8.99,
+          10.79,
+          "9 HOURS locks"
+        ],
+        [
+          11.75,
           "mirror swings in"
         ],
         [
-          11.77,
-          "200× MORE SKY PER SHOT"
+          18.88,
+          "NRO stamped"
         ]
       ]
     },
@@ -215,8 +249,8 @@
       "id": "the-spy-mirror",
       "title": "A second-hand spy mirror",
       "short": "Spy mirror",
-      "start": 12.334,
-      "end": 42.206,
+      "start": 20.921,
+      "end": 45.314,
       "category": "hook",
       "chapter": "hook",
       "camera": {
@@ -227,12 +261,8 @@
       },
       "narration": [
         {
-          "id": "p0201",
-          "say": "Two point four metres across, exactly like Hubble's. And it isn't even new."
-        },
-        {
           "id": "p0202",
-          "say": "In twenty twelve, America's spy-satellite agency, the National Reconnaissance Office, told NASA it had two telescopes it no longer needed."
+          "say": "In twenty twelve, that agency, the National Reconnaissance Office, told NASA it had two telescopes it no longer needed."
         },
         {
           "id": "p0203",
@@ -244,27 +274,27 @@
         }
       ],
       "visuals": [
-        "0.0s On \"Two\": Two mirror discs of equal size side by side, tagged Hubble 2.4 m and Roman 2.4 m; held.",
-        "4.6s On \"Reconnaissance\": The discs clear; NASA's photo of Roman's primary mirror lands as a print; an NRO · 2012 tag stamps on it.",
-        "19.2s On \"two\": The goal note pins top centre; three figures land on it one by one: ×200 sky, 300 MP, 1.4 TB/day."
+        "0.0s On \"In\": 01's two chrome discs hold with the NRO stamp; Hubble's clears.",
+        "3.9s On \"Reconnaissance\": The discs clear; NASA's photo of Roman's primary mirror lands as a print; an NRO · 2012 tag stamps on it.",
+        "13.7s On \"two\": The goal note pins top centre; three figures land on it one by one: ×200 sky, 300 MP, 1.4 TB/day."
       ],
       "beats": [
         [
           0,
-          "On \"Two\": Two mirror discs of equal size side by side, tagged Hubble 2.4 m and Roman 2.4 m; held.",
-          {
-            "part": "p0201"
-          }
-        ],
-        [
-          4.606,
-          "On \"Reconnaissance\": The discs clear; NASA's photo of Roman's primary mirror lands as a print; an NRO · 2012 tag stamps on it.",
+          "On \"In\": 01's last frame holds: Roman's mirror, NRO stamped beside it.",
           {
             "part": "p0202"
           }
         ],
         [
-          19.155,
+          3.85,
+          "On \"Reconnaissance\": The mirror and the stamp clear; NASA's photo of Roman's primary mirror lands as a print; an NRO · 2012 tag stamps on it.",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          13.676,
           "On \"two\": The goal note pins top centre; three figures land on it one by one: ×200 sky, 300 MP, 1.4 TB/day.",
           {
             "part": "p0204"
@@ -294,28 +324,23 @@
       ],
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0201\",\"say\":\"Two point four metres across, exactly like Hubble's. And it isn't even new.\"},{\"id\":\"p0202\",\"say\":\"In twenty twelve, America's spy-satellite agency, the National Reconnaissance Office, told NASA it had two telescopes it no longer needed.\"},{\"id\":\"p0203\",\"say\":\"NASA used one of them, had the mirror reshaped and resurfaced, and built Roman around it.\"},{\"id\":\"p0204\",\"say\":\"So how does a second-hand mirror see two hundred times more sky in one shot? Mostly, a camera made of eighteen chips. And then a link that can carry the flood home.\"}]",
-        "duration": 29.872,
+        "signature": "[{\"id\":\"p0202\",\"say\":\"In twenty twelve, that agency, the National Reconnaissance Office, told NASA it had two telescopes it no longer needed.\"},{\"id\":\"p0203\",\"say\":\"NASA used one of them, had the mirror reshaped and resurfaced, and built Roman around it.\"},{\"id\":\"p0204\",\"say\":\"So how does a second-hand mirror see two hundred times more sky in one shot? Mostly, a camera made of eighteen chips. And then a link that can carry the flood home.\"}]",
+        "duration": 24.393,
         "parts": [
           {
-            "id": "p0201",
-            "start": 0,
-            "end": 4.426
-          },
-          {
             "id": "p0202",
-            "start": 4.606,
-            "end": 13.18
+            "start": 0,
+            "end": 7.701
           },
           {
             "id": "p0203",
-            "start": 13.36,
-            "end": 18.975
+            "start": 7.881,
+            "end": 13.496
           },
           {
             "id": "p0204",
-            "start": 19.155,
-            "end": 29.522
+            "start": 13.676,
+            "end": 24.043
           }
         ]
       },
@@ -325,8 +350,8 @@
       "id": "one-chip",
       "title": "Hubble's one chip",
       "short": "One chip",
-      "start": 42.206,
-      "end": 57.801,
+      "start": 45.314,
+      "end": 60.909,
       "category": "camera",
       "chapter": "camera",
       "camera": {
@@ -411,8 +436,8 @@
       "id": "eighteen-chips",
       "title": "Eighteen chips",
       "short": "18 chips",
-      "start": 57.801,
-      "end": 89.591,
+      "start": 60.909,
+      "end": 92.699,
       "category": "camera",
       "chapter": "camera",
       "hero": true,
@@ -535,8 +560,8 @@
       "id": "infrared",
       "title": "Why infrared",
       "short": "Infrared",
-      "start": 89.591,
-      "end": 112.671,
+      "start": 92.699,
+      "end": 115.779,
       "category": "light",
       "chapter": "light",
       "camera": {
@@ -618,8 +643,8 @@
       "id": "cold",
       "title": "Kept cold",
       "short": "Cold",
-      "start": 112.671,
-      "end": 123.098,
+      "start": 115.779,
+      "end": 126.206,
       "category": "light",
       "chapter": "light",
       "camera": {
@@ -694,8 +719,8 @@
       "id": "mosaic",
       "title": "Shot after shot",
       "short": "Mosaic",
-      "start": 123.098,
-      "end": 147.701,
+      "start": 126.206,
+      "end": 150.809,
       "category": "survey",
       "chapter": "survey",
       "camera": {
@@ -799,8 +824,8 @@
       "id": "the-link",
       "title": "The link home",
       "short": "Link",
-      "start": 147.701,
-      "end": 159.648,
+      "start": 150.809,
+      "end": 162.756,
       "category": "survey",
       "chapter": "survey",
       "camera": {
@@ -878,8 +903,8 @@
       "id": "why-wide",
       "title": "Why wide",
       "short": "Why wide",
-      "start": 159.648,
-      "end": 182.793,
+      "start": 162.756,
+      "end": 185.901,
       "category": "close",
       "chapter": "close",
       "camera": {
@@ -960,8 +985,8 @@
       "id": "callback",
       "title": "Same eye, more sky",
       "short": "Callback",
-      "start": 182.793,
-      "end": 198.149,
+      "start": 185.901,
+      "end": 201.257,
       "category": "close",
       "chapter": "close",
       "camera": {
