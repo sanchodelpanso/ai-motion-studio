@@ -82,23 +82,32 @@
 
 **For:** Roman's first picture: a billion pixels of the Carina Nebula in nine hours, where earlier telescopes needed
 more than a month. The mirror that did it is Hubble's size.
-**Ends:** two silver mirror discs of equal size side by side on a faint floor grid: Hubble's on the left and Roman's
-on the right, each tagged, the pair at 56% of the width centred at (770, 500). The Carina screen is gone.
-**As staged** (scripts/roman/sc01.mjs, take `nine-hours@hud`, 2026-12-09, after the review rounds on its frames):
+**Ends:** two chrome mirror discs of equal size side by side on the glossy grid floor, toed out 25° (each faces its
+tag), tilted back 9.5°: Hubble's on the left, Roman's on the right, at x ±1700 mm. Each is tagged up and outward
+(HUBBLE · PRIMARY MIRROR · 2.4 m in amber, ROMAN · PRIMARY MIRROR · 2.4 m in cyan) with a leader to a dot on its face.
+Under them, on its own glass box: 200× MORE SKY PER SHOT. The pair fills ~64% of the width, centred. The screen is gone.
+**As staged** (scripts/roman/sc01.mjs, take `nine-hours@hud`, reworked 2026-12-09 to the creator's 4-panel keyframe
+and retention notes, two review rounds):
 
 | # | Time | Voice | What moves (visible only) | Meant as | Named by | Leaves | Camera |
 |---|---|---|---|---|---|---|---|
-| 1 | 0.00–2.7 | "A billion pixels of the Carina Nebula." | The Carina picture fills the frame: orange-brown clouds and blue gas, thick with stars, its bright core at the middle. It drifts slowly right. On "Carina" (1.35) a name tag lands lower left, riding on the picture: CARINA NEBULA, with the value 1,000,000,000 PIXELS. | Roman's first picture | voice, tag | — | straight on, 4% overscan; trucks 400 mm and creeps in 4% over 7.3 s |
-| 2 | 2.3–4.1 | "Nine hours to shoot." | The counter's glass box draws on at its place (2.3–2.6). Its figure rolls up from 0 at 2.6 and lands on "hours" (3.06): 9 HOURS, cyan-white, with the label ROMAN above. A time bar runs along its foot: a sliver. | how long Roman took | counter | — | drift |
-| 3 | 4.22–6.6 | "Earlier telescopes would have needed more than a month" | On "Earlier" (4.22) a grey box of the same width draws on under it, labelled EARLIER TELESCOPES. Its time bar, on the same scale, runs the whole track by "month" (6.24), where its figure comes: > 1 MONTH (56 px). | the old time, same patch | box label, bars | — | drift |
-| 4 | 6.62–8.14 | "for a patch this size," | On "this size" (7.34) the camera pulls back (7.34–8.14); the two boxes hold into the move and fade (7.5–7.95). The picture turns out to be a gently curved screen floating in the void, 66% of the frame's width, the tag riding on it. Cyan brackets snap onto its corners as the pull-back settles (7.84). | the whole patch | — | the boxes | pull back, 0.8 s, eio |
-| 5 | 8.14–9.3 | "this sharp." | On the second "this" (8.14) brackets close round a star cluster low on the picture's right, and an inset grows out of it to the upper right (from 8.26, 290 px square): the cluster at the picture's own pixels, its stars sharp points with spikes, joined to the spot corner to corner. It holds through "sharp" (8.38) and while the mirror rises. | sharp | loupe | — | hold |
-| 6 | 9.0–10.5 | "And the mirror that did it" | A silver disc 2.4 m across, with a hole in the middle, rises from below to the frame's centre in front of the screen (8.99–9.54), turned 22°, and stops on "mirror" (9.41). The picture's tag and brackets go as it rises (9.09–9.39), the loupe once it has landed (9.46–9.76). The screen dims to 30% and sinks down and back (9.41–10.41), its top edge dropping below the disc's; the floor grid fades in under the disc (9.51–10.81). The tag lands at 9.96 on dark ground: ROMAN, PRIMARY MIRROR (cyan). The disc turns 3° toward us as it holds, its streak sliding across the face. | Roman's main mirror | voice, tag | the picture's tag, the brackets, the loupe | the disc fills 25% of the width |
-| 7 | 10.54–12.33 | "is no bigger than Hubble's." | The screen fades out (10.54–11.04). Roman's disc slides right, turning in to 25° (10.54–11.29). An identical disc rises from below the frame into its place on the left (10.97–11.42), the same size and height, its tag landing with it (11.22): HUBBLE, PRIMARY MIRROR (amber). Both discs end in one pose, toed in 25° and tilted back 12°: mid-grey steel with a streak each, their edges showing as slabs. | same size | tags | the Carina screen | eases to the two-shot (10.6–12.08), then holds: the pair at 56% of the width, centred (770, 500), pitch 10° |
+| 1 | 0.00–2.7 | "A billion pixels of the Carina Nebula." | Already moving on frame 0: the camera pushes fast into the Carina picture's core (cubic out, 0–2.4), then creeps. On "billion" (0.13) a tag lands centred at the bottom: CARINA NEBULA, its pixel count rolling 0 → 1,000,000,000 PIXELS (0.28–1.08). | Roman's first picture | voice, tag | — | push d1 → 0.72·d1 in 2.4 s, creep to 0.64·d1 by 7.34 |
+| 2 | 2.1–4.1 | "Nine hours to shoot." | The counter's glass box draws on at the top right (2.1); its figure rolls like a stopwatch from 2.2 and locks on "hours" (3.06) with a flash: 9 HOURS, glowing cyan, label ROMAN. Its time bar is a sliver. | how long Roman took | counter | — | creep |
+| 3 | 4.22–7.3 | "Earlier telescopes would have needed more than a month" | On "Earlier" a red box draws on under it, EARLIER TELESCOPES; its bar, on the same scale, runs the whole track by "month" (6.24), where > 1 MONTH slams down in red (stamp, the box jolts). At 6.74 a straight line strikes it out. | the old time, beaten | box, bars, stamp | — | creep |
+| 4 | 7.34–8.14 | "for a patch this size," | On "this" the camera pulls back (7.34–8.34): the picture is a gently curved screen floating in the void. The tag and boxes fade with the move. Brackets snap onto its corners (8.04). | the whole patch | — | the tag, the boxes | pull back 1.0 s, eio |
+| 5 | 8.14–10.4 | "this sharp." | On the second "this" brackets close round a glowing knot with two spiked stars mid-right, and a 330 px inset grows out of it to the upper right, at the picture's own pixels: HUBBLE-LEVEL RESOLUTION. It holds while the mirror swings in, and goes at 10.09–10.39. | sharp | loupe | — | 1.5% creep to 10.54 |
+| 6 | 8.99–10.5 | "And the mirror that did it" | Roman's chrome disc swings in from the right into the lower-right foreground (8.99–9.59, turning from 80° to 35°), a streak across its face, the picture showing through its hole. On "mirror" (9.41) its tag lands to its left on the picture: ROMAN · PRIMARY MIRROR · 2.4 m. | Roman's main mirror | voice, tag | — | creep |
+| 7 | 10.44–12.33 | "is no bigger than Hubble's." | The tag fades (10.44); the screen dims, sinks back and goes as the glossy floor comes in (10.54–11.44). Roman's disc rises and slides to +1700, swinging round to face out (10.44–11.39). Hubble's identical disc swings in from the left and lands on "Hubble's" (10.92–11.42). Both tags land together (11.0). On the bass hit (11.77) 200× MORE SKY PER SHOT snaps in on its glass box under the pair. | same size, yet 200× the sky | tags, line | the screen | travels to the two-shot (10.6–12.08), settles |
 
-**Spacing:** the picture drifts 7.3 s before the pull-back, with one HUD change at a time (tag, counter, grey box,
-its bar, its figure). Beat 4 is one move, beat 5 one insert, beat 6 one arrival (the screen steps back only after the
-disc lands) and beat 7 another. The words SIZE (2.4 m) belong to 02, whose first beat draws them across these discs.
+**Sound** (board `sfx` of scene nine-hours, made locally with Stable Audio, trimmed to hit on their moment and levelled
+under the voice): 0.0 push whoosh · 0.28 data ticks · 2.6 → 3.06 lock beep · 6.24 stamp · 7.34 zoom-out whoosh ·
+8.14 loupe beep · 8.99 metal swing (peak ~9.5) · 11.77 bass hit.
+
+**Departures from the keyframe, for the facts:** no "NRO · DECLASSIFIED (EX-SPY SATELLITE)" badge (the NRO gave NASA
+two unflown telescope assemblies; nothing was declassified, and it was no satellite): the NRO is named in 02 on the
+voice's "spy-satellite agency". No SHAPE · CAMERA · PIPE badges (the shape argument was dropped as wrong; 02's goal
+slots are the roadmap). No sentence caption: SAME MIRROR SIZE would repeat the voice, so the line keeps the number:
+200× MORE SKY PER SHOT.
 
 ---
 
@@ -107,6 +116,10 @@ disc lands) and beat 7 another. The words SIZE (2.4 m) belong to 02, whose first
 **For:** Roman's mirror is Hubble's size, and second-hand. In 2012 the NRO gave NASA two telescopes it no longer
 needed. NASA reshaped one mirror and built Roman around it. Then the question the video answers: how a second-hand
 mirror sees 200× more sky in one shot. The answer is mostly the camera, then the link home.
+**Opens on** 01's last frame (reworked 2026-12-09): the discs toed OUT 25°, tilted 9.5°, at x ±1700, both tags
+already reading PRIMARY MIRROR · 2.4 m, and 200× MORE SKY PER SHOT on its glass box. Beat 1 draws its two dimension
+lines without a second "2.4 m" label (the tags say it); the 200× box goes with Hubble's disc in beat 2 and comes back
+as beat 8's counter.
 **Ends:** Roman (NASA's model) turning slowly, centred (760, 540) at 50% of the width. The counter at the right reads
 ×200 SKY under the label VS HUBBLE IR CAMERA. HOW sits at top left with two slots: 18 CHIPS · 300 MP and
 1.4 TB / DAY, each with an empty tick box.

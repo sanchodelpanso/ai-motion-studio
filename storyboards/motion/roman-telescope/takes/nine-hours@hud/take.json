@@ -5,18 +5,18 @@
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"params":{"orbit":[400,1350,-11286.922537612802,0,0,14056,26,0]},"about":"Straight on: the picture fills the frame, then the camera pulls back from the screen and settles on the two mirrors.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"orbit":[0,1350,-9152.922537612802,0,0,14056,26,0]},"about":"Straight on: the picture fills the frame and the camera pushes into its core, then pulls back from the screen and travels to the two mirrors.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
   {"params":{},"about":"The studio: the floor, its grid, the vignette.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"id":"carina","w":12000,"curve":30,"hud":"screen","crop":"0.075,0.07,0.92,0.94"},"about":"Roman's Carina Nebula picture as a gently curved screen floating in the void.","id":"screen","type":"photo","at":{"x":0,"y":1350,"z":-11286.922537612802,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
-  {"params":{"src":"models/roman-mirror-202612082355.glb","hud":"roman-m"},"about":"Roman's main mirror, 2.4 m across, one piece with a hole.","id":"roman-m","type":"prop","at":{"x":0,"y":1350,"z":0,"a":1,"rot":-0.3839724354387525,"rx":-0.20943951023931953,"rz":0,"sc":1}},
-  {"params":{"src":"models/roman-mirror-202612082355.glb","hud":"hubble-m"},"about":"Hubble's main mirror: the same size.","id":"hubble-m","type":"prop","at":{"x":-1650,"y":1350,"z":0,"a":1,"rot":0.4363323129985824,"rx":-0.20943951023931953,"rz":0,"sc":1}}
+  {"params":{"id":"carina","w":12000,"curve":30,"hud":"screen","crop":"0.075,0.07,0.92,0.94"},"about":"Roman's Carina Nebula picture as a gently curved screen floating in the void.","id":"screen","type":"photo","at":{"x":0,"y":1350,"z":-9152.922537612802,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-mirror-202612090157.glb","hud":"roman-m"},"about":"Roman's main mirror, 2.4 m across, one piece with a hole.","id":"roman-m","type":"prop","at":{"x":2776,"y":-121,"z":0,"a":1,"rot":-1.3962634015954636,"rx":-0.1658062789394613,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-mirror-202612090157.glb","hud":"hubble-m"},"about":"Hubble's main mirror: the same size.","id":"hubble-m","type":"prop","at":{"x":-1700,"y":1350,"z":0,"a":1,"rot":-1.3962634015954636,"rx":-0.1658062789394613,"rz":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["nine-hours"],
  "made": {
   "by": "hand",
-  "at": 1796776441017,
-  "notes": "Scene 01: the Carina picture full frame (tag riding on it; 9 HOURS and > 1 MONTH as time bars on one scale), the pull-back to a curved screen with a loupe on a star cluster, Roman's mirror rising, Hubble's rising beside it; ends on the two-shot over the floor grid."
+  "at": 1796779079591,
+  "notes": "Scene 01: a fast push into the Carina picture (1,000,000,000 PIXELS rolling up), 9 HOURS locking against > 1 MONTH slammed down in red and struck out, the pull-back to a curved screen with a loupe (HUBBLE-LEVEL RESOLUTION), Roman's mirror swinging into the foreground, then the two mirrors side by side on a glossy floor, tagged 2.4 m each, under 200× MORE SKY PER SHOT."
  },
  "overlay": {"file":"takes/nine-hours@hud/overlay.js"}
 }

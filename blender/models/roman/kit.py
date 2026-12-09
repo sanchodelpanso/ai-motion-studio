@@ -183,8 +183,10 @@ def to_front(bm):
 # ════ the models ════
 
 # ── a 2.4 m primary mirror (Hubble's and Roman's are the same size): a concave polished face on a glass body with a
-#    hole in the middle. Its centre is the origin; the face looks along −Y. ──
-def mirror_bm(R=1.2, r0=.30, t_c=.24, sag=.065, n=128):
+#    hole in the middle. Its centre is the origin; the face looks along −Y. The face's dip is kept shallow (12 mm; a
+#    real f/2.3 primary dips 65 mm, which no shot can see): a deep dip turns its reflections upside down, and the
+#    creator's keyframe of 2026-12-09 wants chrome, light above the horizon and dark below. ──
+def mirror_bm(R=1.2, r0=.30, t_c=.24, sag=.012, n=128):
     bm = bmesh.new()
     front = [(R - (R - r0) * i / 32, t_c + sag * ((R - (R - r0) * i / 32) / R) ** 2) for i in range(33)]
     profile = [(r0, 0.0), (R, 0.0)] + front
@@ -195,7 +197,7 @@ def mirror_bm(R=1.2, r0=.30, t_c=.24, sag=.065, n=128):
 
 
 def make_mirror():
-    part("mirror.disc", mirror_bm(), ["mirror", "mirror-glass"], bevel=.008, seg=3, angle=30)
+    part("mirror.disc", mirror_bm(), ["mirror", "mirror-glass"], bevel=.022, seg=4, angle=30)   # a bevel wide enough to catch light at 400 px
 
 
 # ── the spy agency's spare telescope (2012): a primary in its cell, six struts, a secondary facing back at it.

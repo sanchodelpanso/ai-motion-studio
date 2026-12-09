@@ -175,7 +175,41 @@
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "sfx": [
+        [
+          0,
+          "push into the nebula"
+        ],
+        [
+          0.28,
+          "pixel count rolling"
+        ],
+        [
+          2.6,
+          "9 HOURS locks"
+        ],
+        [
+          6.24,
+          "> 1 MONTH stamped"
+        ],
+        [
+          7.34,
+          "pull back to the screen"
+        ],
+        [
+          8.14,
+          "loupe on the cluster"
+        ],
+        [
+          8.99,
+          "mirror swings in"
+        ],
+        [
+          11.77,
+          "200× MORE SKY PER SHOT"
+        ]
+      ]
     },
     {
       "id": "the-spy-mirror",

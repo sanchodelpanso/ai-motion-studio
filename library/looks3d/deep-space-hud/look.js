@@ -12,7 +12,10 @@
    - The HUD is drawn flat over the picture by each take's overlay (HUD.draw(c, s, EV)): frosted dark-glass boxes with
      a thin cyan outline and corner brackets, white heavy semi-condensed caps (Archivo), pale-cyan small-caps values,
      leaders ending in a dot on the thing named. Cyan is Roman and the HUD; amber #FFB347 is Hubble; grey #8FA3B8 the
-     earlier telescopes; heat orange #FF6A3D and ice #7FD4FF only for temperature. Nothing within 96 px of an edge.
+     earlier telescopes, red #FF4F4A their time where it is beaten (scene 01, the creator's keyframe of 2026-12-09);
+     heat orange #FF6A3D and ice #7FD4FF only for temperature. Nothing within 96 px of an edge.
+   - Mirrors are chrome: the studio's reflections are light above the horizon and dark below it, with a streak; the
+     floor is faintly glossy (TUNE.reflect), so what stands on it shows mirrored below it.
    Helpers: mat(col, o) · metal(col, rough, o) · filmMat() a detector's face · glowMat(col, k) · model(src, o) ·
      photo(id, w, o) a picture plane (o.curve degrees of arc: a screen bending toward the camera) · fadeTo(o, a) ·
      ease, eio, snap, clamp01, rng(seed).
@@ -27,7 +30,7 @@ const P = {
   metal: '#6C9CB4', metalDeep: '#3C5454', hi: '#B4CCCC',
   cyan: '#42C8F5', cyanSoft: '#9FE3FF', cyanWhite: '#CFF6FF', white: '#F4FAFF',
   amber: '#FFB347', amberSoft: '#FFD9A0', old: '#8FA3B8', oldSoft: '#C3CFDB',
-  heat: '#FF6A3D', ice: '#7FD4FF',
+  heat: '#FF6A3D', ice: '#7FD4FF', red: '#FF4F4A', redSoft: '#FFB4AE',
   glass: 'rgba(9,22,38,0.74)', glassHi: 'rgba(111,211,255,0.22)', ink: '#04080F',
 };
 // TUNE: key (strength, colour, yaw/pitch: yaw 0 from +z, -90 from -x), rim (from behind), hemi (sky/ground), env (the
@@ -36,7 +39,7 @@ const P = {
 const TUNE = {
   exposure: 1.0, key: 2.4, keyColor: '#EEF4FF', keyYaw: -55, keyPitch: 38, rim: 1.0, rimColor: '#9FDCFF', rimYaw: 160, rimPitch: 24,
   hemi: .45, sky: '#3A5778', groundCol: '#04070C', env: 1.0, shadow: .62, shadowSoft: 6,
-  grid: .45, fade: 12, bloom: .55, bloomRadius: .5, bloomAt: 1.12, vignette: .42, shoulder: .82,
+  grid: .45, fade: 12, bloom: .55, bloomRadius: .5, bloomAt: 1.3, vignette: .42, shoulder: .82, reflect: .26, reflectFade: 1100,
 };
 const U = 1000;   // units a metre
 // set by the studio part every frame: floor (the grid and the shadows, 0 → 1), cell (the grid's major rule, mm), lift
@@ -58,8 +61,17 @@ function noShadow(o) { o.traverse(m => { if (m.isMesh) m.customDepthMaterial = _
 const __mats = new Map();
 function mat(col, o) {
   o = o || {};
-  const make = () => new THREE.MeshStandardMaterial({ color: col, roughness: o.rough ?? .5, metalness: o.metal ?? 0, envMapIntensity: o.env ?? 1,
-    ...(o.emissive && { emissive: o.emissive, emissiveIntensity: o.ei ?? 1 }) });
+  const make = () => {
+    const m = new THREE.MeshStandardMaterial({ color: col, roughness: o.rough ?? .5, metalness: o.metal ?? 0, envMapIntensity: o.env ?? 1,
+      ...(o.emissive && { emissive: o.emissive, emissiveIntensity: o.ei ?? 1 }) });
+    // cap: the most a light's own highlight may add, so a polished face's glint stays a glint (a sharp metal under the
+    // key gives a spot ~50× white that blooms into a star, on whichever disc happens to catch it)
+    if (o.cap != null) {
+      m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n  reflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(${(+o.cap).toFixed(3)}));`); };
+      m.customProgramCacheKey = () => 'cap' + o.cap;
+    }
+    return m;
+  };
   if (o.own) return make();
   const key = col + JSON.stringify(o);
   if (!__mats.has(key)) __mats.set(key, make());
@@ -82,8 +94,10 @@ const SKIN = {
   // a mirror reads as silver (the keyframes): a fine polish, so its concave face shows the studio's front wall as a
   // soft gradient (a disc tilted back 10–14° and seen from a little above shows the wall's brighter upper half); its
   // glass body darker and satin, so the face reads against its edge and the rim never flashes
-  'mirror': () => metal('#9AA6B2', .14, { env: 1.0 }),   // the keyframes' faces: median about #7B8B97, streaks #ACBCC9
-  'mirror-glass': () => metal('#56626E', .5, { env: .9 }),
+  // chrome, as in the creator's keyframe of 2026-12-09: the face shows the studio, light above the horizon and dark
+  // floor below it; the body and its bevels a softer metal, so the rim and the hole catch light as bright edges
+  'mirror': () => metal('#C6CED6', .035, { env: 1.7, cap: .8 }),
+  'mirror-glass': () => metal('#7C8894', .16, { env: .95, cap: .8 }),
   'steel': () => metal('#8E9DA9', .32),
   'anodized': () => metal('#5C7B8D', .36, { env: 1.1 }),
   'gold': () => metal('#E2B35C', .24),
@@ -161,11 +175,13 @@ function __room() {
   const room = new THREE.Scene(), R = 100;
   room.add(new THREE.Mesh(new THREE.BoxGeometry(R * 2, R * 2, R * 2), new THREE.MeshBasicMaterial({ color: new THREE.Color('#060B14'), side: THREE.BackSide })));
   const panel = (yaw, pitch, w, h, col, k) => { const y = yaw * Math.PI / 180, p = pitch * Math.PI / 180, d = R * .8; const m = new THREE.Mesh(new THREE.PlaneGeometry(w * d, h * d), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(Math.sin(y) * Math.cos(p) * d, Math.sin(p) * d, Math.cos(y) * Math.cos(p) * d); m.lookAt(0, 0, 0); room.add(m); };
-  // a soft wall round the camera's side, from 12° below the horizon to 50° above, brighter toward its top and dimmer
-  // toward its sides: what a face turned to us shows (mid silver, lighter where it looks up, darker as it turns away)
-  const d = R * .85, lo = Math.tan(-12 * Math.PI / 180) * d, hi = Math.tan(50 * Math.PI / 180) * d;
+  // a soft wall round the camera's side, from 4° above the horizon to 50°, brighter toward its top and dimmer toward
+  // its sides; below it the dark. A flat face reflects only a ~10° window of this (its tilt sets where), so the wall's
+  // lit edge at 4° is what makes a face read as chrome, light over a dark band (the creator's keyframe of 2026-12-09):
+  // a disc tilted back 7.5° seen from 10° above shows 0–10°, the edge low on its face
+  const d = R * .85, lo = Math.tan(4 * Math.PI / 180) * d, hi = Math.tan(50 * Math.PI / 180) * d;
   const wall = new THREE.CylinderGeometry(d, d, hi - lo, 72, 10, true, -110 * Math.PI / 180, 220 * Math.PI / 180); wall.translate(0, (hi + lo) / 2, 0);
-  const top = new THREE.Color('#D4DEE8').multiplyScalar(1.1), foot = new THREE.Color('#8E9CAA').multiplyScalar(.6), cols = [], pos = wall.attributes.position;
+  const top = new THREE.Color('#D4DEE8').multiplyScalar(1.1), foot = new THREE.Color('#8E9CAA').multiplyScalar(1.5), cols = [], pos = wall.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const yaw = Math.abs(Math.atan2(pos.getX(i), pos.getZ(i))) * 180 / Math.PI, side = .35 + .65 * Math.pow(clamp01(1 - yaw / 110), 1.3);
     const c = foot.clone().lerp(top, Math.pow(clamp01((pos.getY(i) - lo) / (hi - lo)), .8)).multiplyScalar(side); cols.push(c.r, c.g, c.b);
@@ -174,9 +190,12 @@ function __room() {
   room.add(new THREE.Mesh(wall, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
   panel(0, 82, 1.4, 1.0, '#ffffff', 1.7);        // the big soft box overhead
   panel(150, 20, .35, 1.2, '#9FDCFF', 2.0);     // the rim strip behind, right
-  // two tall strips in front of the wall, 40° either side of the axis: a face turned 20–30° toward us shows one as a
-  // streak (a mirror is known by its streak), so two discs toed in alike each show one, in mirror image
-  for (const y of [-40, 40]) panel(y, 16, .1, 1.1, '#F2F7FF', 1.8);
+  // two narrow strips in front of the wall, 59° either side of the axis and above the horizon: a face reflects one as
+  // a streak (a mirror is known by its streak) when its reflected yaw (about the view's yaw + twice its own) is near
+  // ±59°: two discs toed out 25° side by side reflect about ±58° at their centres, so each shows a thin streak near its
+  // middle, as does one turned 35° toward the middle from the right of the frame. A flat face spans only ±3–5° of
+  // reflection, so a wide strip would fill it (it read as plastic)
+  for (const y of [-59, 59]) panel(y, 30, .022, .9, '#F2F7FF', 2.2);
   return room;
 }
 function __bgTex() {
@@ -189,10 +208,11 @@ function __bgTex() {
 function __grid() {
   const m = new THREE.MeshBasicMaterial({ color: P.grid, transparent: true, depthWrite: false, toneMapped: false });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { gMinor: { value: new THREE.Color(P.gridMinor) }, cell: { value: 1 }, k: { value: 0 }, fadeR: { value: TUNE.fade }, centre: { value: new THREE.Vector2() } });
+    Object.assign(s.uniforms, { gMinor: { value: new THREE.Color(P.gridMinor) }, cell: { value: 1 }, k: { value: 0 }, fadeR: { value: TUNE.fade }, centre: { value: new THREE.Vector2() },
+      tRef: { value: null }, tH: { value: null }, res: { value: new THREE.Vector2(1, 1) }, rk: { value: 0 } });
     m.userData.u = s.uniforms;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <project_vertex>', '#include <project_vertex>\nvW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 gMinor; uniform float cell; uniform float k; uniform float fadeR; uniform vec2 centre;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 gMinor; uniform float cell; uniform float k; uniform float fadeR; uniform vec2 centre; uniform sampler2D tRef; uniform sampler2D tH; uniform vec2 res; uniform float rk;')
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec2 gq = vW.xz / cell; vec2 fw = max(fwidth(gq), vec2(1e-5));
         vec2 gf = abs(fract(gq - 0.5) - 0.5) / fw; float major = 1.0 - min(min(gf.x, gf.y), 1.0);
@@ -200,8 +220,14 @@ function __grid() {
         float far = clamp(max(fw.x, fw.y) * 4.0 - 0.4, 0.0, 1.0), far2 = clamp(max(fw2.x, fw2.y) * 4.0 - 0.4, 0.0, 1.0);
         float away = 1.0 - smoothstep(fadeR * 0.35, fadeR, length(vW.xz - centre));
         float a = max(major * (1.0 - far), minor * (1.0 - far2)) * away * k;
-        diffuseColor.rgb = mix(gMinor, diffuseColor.rgb, major);
-        diffuseColor.a = a;`);
+        vec3 gc = mix(gMinor, diffuseColor.rgb, major);
+        // the floor is faintly glossy: what stands on it shows below it, mirrored (render() draws that, see __mirror)
+        vec2 ruv = gl_FragCoord.xy / res;
+        vec4 Rf = rk > 0.0 ? texture2D(tRef, ruv) : vec4(0.0);
+        float fall = rk > 0.0 ? 1.0 - texture2D(tH, ruv).r : 0.0;
+        float ra = Rf.a * rk * away * fall * fall * fall, oa = a + ra * (1.0 - a);
+        diffuseColor.rgb = (gc * a + Rf.rgb * ra * (1.0 - a)) / max(oa, 1e-4);
+        diffuseColor.a = oa;`);
   };
   return m;
 }
@@ -209,7 +235,11 @@ function setup(scene, renderer) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.toneMapping = THREE.NoToneMapping; renderer.toneMappingExposure = TUNE.exposure;
   scene.background = __S.bg = __bgTex();
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(__room(), .04).texture; scene.environmentIntensity = TUNE.env;
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(__room(), .006).texture; scene.environmentIntensity = TUNE.env;
+  // (blurred only 0.3°: a polished face reflects a ~10° window, so more blur smeared the wall's lit edge into a grey
+  // gradient; rough materials read the PMREM's blurred levels anyway)
+  // the studio upside down, for the floor's reflection pass (the mirrored world sees it the right way up)
+  const flip = __room(); flip.scale.y = -1; flip.updateMatrixWorld(true); __S.envFlip = pm.fromScene(flip, .006).texture;
   scene.add(__S.hemi = new THREE.HemisphereLight(TUNE.sky, TUNE.groundCol, TUNE.hemi));
   const key = __S.key = new THREE.DirectionalLight(TUNE.keyColor, TUNE.key); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048); key.shadow.radius = TUNE.shadowSoft; key.shadow.blurSamples = 16; key.shadow.bias = -.0004; key.shadow.normalBias = .02;
@@ -257,6 +287,33 @@ function __finish() {
     depthTest: false, depthWrite: false, toneMapped: false,
   });
 }
+// the floor's reflection: while the floor shows, the world is drawn once more mirrored in it (scaled −1 in y, the
+// camera as it is), without the floor, the pictures or the void, at half size; the floor's shader lays that under its
+// grid at TUNE.reflect, fading with the grid (the shadow maps are the last frame's: wrong in the mirror, unseen at 20%)
+const __mc = new THREE.Color();
+function __mirror(renderer, scene, camera, size) {
+  const u = __S.floor.material.userData.u; if (!u) return;
+  u.rk.value = 0;
+  if (!(TUNE.reflect > 0) || !__S.floor.visible) return;
+  const rw = Math.max(1, size.x >> 1), rh = Math.max(1, size.y >> 1);
+  if (!__D.r || __D.r.width !== rw || __D.r.height !== rh) { __D.r?.dispose(); __D.rh?.dispose(); __D.r = new THREE.WebGLRenderTarget(rw, rh, { type: THREE.HalfFloatType }); __D.rh = new THREE.WebGLRenderTarget(rw, rh); }
+  // how far below the floor a mirrored point is (red: 0 at the floor → 1 at TUNE.reflectFade): the reflection fades
+  // with it, as a glossy floor's does
+  if (!__S.hMat) __S.hMat = new THREE.ShaderMaterial({ uniforms: { F: { value: 1 } }, vertexShader: 'varying float vY; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vY = w.y; gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: 'uniform float F; varying float vY; void main() { gl_FragColor = vec4(clamp(-vY / F, 0.0, 1.0), 0.0, 0.0, 1.0); }' });
+  __S.hMat.uniforms.F.value = TUNE.reflectFade;
+  const hid = []; scene.traverse(o => { if (o.visible && (o === __S.floor || o === __S.catcher || (o.isMesh && o.userData.photo))) { hid.push(o); o.visible = false; } });
+  const bg = scene.background, env = scene.environment, au = renderer.shadowMap.autoUpdate, ca = renderer.getClearAlpha(); renderer.getClearColor(__mc);
+  // the mirrored world lit by the studio upside down: a face seen from below the floor shows what is above it, so a
+  // disc's reflection is its face catching the wall, as on a glossy floor (the falloff with depth keeps it fainter)
+  scene.background = null; scene.environment = __S.envFlip || env; renderer.shadowMap.autoUpdate = false; renderer.setClearColor(0x000000, 0);
+  scene.scale.y = -1; scene.updateMatrixWorld(true);
+  renderer.setRenderTarget(__D.r); renderer.clear(); renderer.render(scene, camera);
+  scene.overrideMaterial = __S.hMat; renderer.setRenderTarget(__D.rh); renderer.clear(); renderer.render(scene, camera); scene.overrideMaterial = null;
+  scene.scale.y = 1; scene.updateMatrixWorld(true);
+  scene.background = bg; scene.environment = env; renderer.shadowMap.autoUpdate = au; renderer.setClearColor(__mc, ca);
+  hid.forEach(o => { o.visible = true; });
+  u.tRef.value = __D.r.texture; u.tH.value = __D.rh.texture; u.res.value.set(size.x, size.y); u.rk.value = TUNE.reflect * clamp01(LIVE.floor);
+}
 function render(renderer, scene, camera) {
   HUD.cam = camera;
   scene.traverse(o => { if (o.isMesh && o.userData.photo && !o.material.map) __photoMap(o); });
@@ -270,6 +327,7 @@ function render(renderer, scene, camera) {
   if (!__D.quad) { __D.finish = __finish(); __D.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), __D.finish); __D.quad.frustumCulled = false; __D.qs = new THREE.Scene(); __D.qs.add(__D.quad); }
   __fit(camera);
   scene.environmentIntensity = TUNE.env;
+  __mirror(renderer, scene, camera, size);
   renderer.setRenderTarget(__D.a); renderer.clear(); renderer.render(scene, camera);
   if (TUNE.bloom > 0) { const b = __D.bloom; b.strength = TUNE.bloom; b.radius = TUNE.bloomRadius; b.threshold = TUNE.bloomAt; b.render(renderer, null, __D.a); }
   const f = __D.finish.uniforms; f.tColor.value = __D.a.texture; f.vignette.value = TUNE.vignette * LIVE.lift; f.aspect.value = size.x / size.y; f.expo.value = TUNE.exposure; f.sh.value = TUNE.shoulder;
@@ -280,9 +338,9 @@ function render(renderer, scene, camera) {
 const HUD = {
   cam: null, W: 1600, H: 900, M: 96, obj: {},
   FONT: '"Archivo Variable", Archivo, "Arial Narrow", sans-serif',
-  col: { cyan: P.cyan, amber: P.amber, old: P.old, white: P.white, heat: P.heat, ice: P.ice },
-  soft: { cyan: P.cyanSoft, amber: P.amberSoft, old: P.oldSoft, white: P.cyanSoft, heat: '#FFC2A8', ice: '#CDEFFF' },
-  fig: { cyan: P.cyanWhite, amber: P.amberSoft, old: P.oldSoft, white: P.white, heat: '#FFD0BC', ice: '#E2F6FF' },
+  col: { cyan: P.cyan, amber: P.amber, old: P.old, white: P.white, heat: P.heat, ice: P.ice, red: P.red },
+  soft: { cyan: P.cyanSoft, amber: P.amberSoft, old: P.oldSoft, white: P.cyanSoft, heat: '#FFC2A8', ice: '#CDEFFF', red: P.redSoft },
+  fig: { cyan: P.cyanWhite, amber: P.amberSoft, old: P.oldSoft, white: P.white, heat: '#FFD0BC', ice: '#E2F6FF', red: '#FF6A62' },
 };
 /** a point in the world: [x, y, z] as it is, or {id, p} the point p of node id's object in its own frame (null when
  *  that node has not been drawn yet, or is hidden) */
@@ -350,16 +408,18 @@ const __figure = (e, s) => { if (!e.roll) return e.text; const [r0, r1, a, b, d]
 /**
  * The timed HUD events of a take (EV), each with t0 (when it starts to draw on), t1 (when it starts to leave; null: it
  * stays) and a kind:
- *   tag     a name box: name (white caps), value (small caps), col ('cyan' | 'amber' | 'old' …), at [x, y] its
- *           top-left in frame px, or near (a point, see HUD.P) + place ('above' | 'below' | 'left' | 'right', gap px)
- *           or off [dx, dy]; to (a point) a leader to it; tv (when the value line appears), vt [[t, text]…] a value
- *           that changes.
- *   figure  a big figure in a glass box (the counter): text with "#" for a rolling number (roll [t0, t1, from, to, d]),
- *           unit (small, after it), label (small caps above), at [cx, cy] its centre (anchor 'tr' | 'tl' | 'br': that
- *           corner), drop (falls into place), px (its size, 104), col, minW, tt (when the figure comes after its
- *           label), bar {of, v, t0, t1} (a time bar on a scale two boxes share).
+ *   tag     a name box: name (white caps), value (small caps), col ('cyan' | 'amber' | 'old' | 'red' …), px / vpx
+ *           (34 / 24), at [x, y] its top-left in frame px (align 'right' | 'center': x is that side), or near (a
+ *           point, see HUD.P) + place ('above' | 'below' | 'left' | 'right' | 'nw' | 'ne', gap px) or off [dx, dy];
+ *           to (a point) a leader to it; dock {t0, t1, near, place, gap, to} where it moves to as its object moves;
+ *           tv (when the value line appears), vt [[t, text]…] a value that changes (a count rolling up).
+ *   figure  a big figure in a glass box (the counter): text with "#" for a rolling number (roll [t0, t1, from, to, d];
+ *           it flashes as it locks), unit (small, after it), label (small caps above), at [cx, cy] its centre (anchor
+ *           'tr' | 'tl' | 'br': that corner), drop (falls into place), px (its size, 104), col, minW, tt (when the
+ *           figure comes after its label), stamp (it slams down at tt), strike (when a slash crosses it out), bar
+ *           {of, v, t0, t1} (a time bar on a scale two boxes share).
  *   loupe   a magnifier: spot (two opposite world corners on a picture), src + crop (that spot in the image), box
- *           [x, y, w, h] the inset it grows into (gt: when), label.
+ *           [x, y, w, h] the inset it grows into (gt: when), label (in a glass strip under the inset).
  *   slot    a goal-note slot: text, at [cx, cy], w, tick (when its box ticks), lit (when it lights), sub [[t, text]].
  *   dim     a dimension line between two world points a, b (or pa, pb in px), label at its middle, off (px, square
  *           to the line), col.
@@ -375,21 +435,31 @@ HUD.draw = (c, s, EV) => {
     if (e.kind === 'tag') {
       const npx = e.px || 34, vpx = e.vpx || 24, vtext = e.vt ? (e.vt.filter(q => s >= q[0]).pop() || [0, e.value])[1] : e.value;
       const showV = vtext && s >= (e.tv ?? e.t0);
-      const w = Math.max(HUD.width(c, e.name || '', npx, 700, .5), vtext ? HUD.width(c, vtext, vpx, 600, 1.4) : 0) + 40, h = vtext ? npx + vpx + 34 : npx + 28;
+      const w = Math.max(HUD.width(c, e.name || '', npx, 700, .5) + 40, vtext ? HUD.width(c, vtext, vpx, 600, 1.4) + 40 : 0, e.minW || 0), h = (vtext || e.vt) ? npx + vpx + 34 : npx + 28;
+      // beside a point (place: above, below, left, right of it, or nw / ne: above it and off to that side, gap px
+      // away), or off [dx, dy] from it
+      const beside = (near, place, gap, off) => {
+        const q = HUD.at(near); if (!q) return null; gap = gap ?? 18;
+        if (place === 'above') return [q[0] - w / 2, q[1] - h - gap];
+        if (place === 'below') return [q[0] - w / 2, q[1] + gap];
+        if (place === 'left') return [q[0] - w - gap, q[1] - h / 2];
+        if (place === 'right') return [q[0] + gap, q[1] - h / 2];
+        if (place === 'nw') return [q[0] - w - gap, q[1] - h - gap * .5];
+        if (place === 'ne') return [q[0] + gap, q[1] - h - gap * .5];
+        return [q[0] + (off ? off[0] : 30), q[1] + (off ? off[1] : -h - 30)];
+      };
+      // dock {t0, t1, near, place, gap, to}: the tag moves from its first place to this one as what it names moves
+      const dk = e.dock ? eio((s - e.dock.t0) / Math.max(.01, e.dock.t1 - e.dock.t0)) : 0;
       let x, y;
       if (e.near) {
-        // beside a point (place: above, below, left, right of it, gap px away), or off [dx, dy] from it
-        const q = HUD.at(e.near); if (!q) { c.restore(); continue; }
-        const gap = e.gap ?? 18;
-        if (e.place === 'above') { x = q[0] - w / 2; y = q[1] - h - gap; }
-        else if (e.place === 'below') { x = q[0] - w / 2; y = q[1] + gap; }
-        else if (e.place === 'left') { x = q[0] - w - gap; y = q[1] - h / 2; }
-        else if (e.place === 'right') { x = q[0] + gap; y = q[1] - h / 2; }
-        else { x = q[0] + (e.off ? e.off[0] : 30); y = q[1] + (e.off ? e.off[1] : -h - 30); }
+        let q = beside(e.near, e.place, e.gap, e.off); if (!q) { c.restore(); continue; }
+        if (dk > 0) { const q2 = beside(e.dock.near || e.near, e.dock.place, e.dock.gap ?? e.gap, e.dock.off); if (q2) q = [q[0] + (q2[0] - q[0]) * dk, q[1] + (q2[1] - q[1]) * dk]; }
+        [x, y] = q;
       }
-      else { [x, y] = e.at; if (e.align === 'right') x -= w; }
+      else { [x, y] = e.at; if (e.align === 'right') x -= w; else if (e.align === 'center') x -= w / 2; }
       x = Math.max(HUD.M, Math.min(HUD.W - HUD.M - w, x)); y = Math.max(HUD.M, Math.min(HUD.H - HUD.M - h, y));
-      const to = e.to ? HUD.at(e.to) : null;
+      let to = e.to ? HUD.at(e.to) : null;
+      if (to && dk > 0 && e.dock.to) { const t2 = HUD.at(e.dock.to); if (t2) to = [to[0] + (t2[0] - to[0]) * dk, to[1] + (t2[1] - to[1]) * dk]; }
       if (to) HUD.leader(c, HUD.edge(x, y, w, h, to), to, { k: clamp01((s - e.t0 - .12) / .3), col });
       HUD.glass(c, x, y, w, h, { k, col });
       const ta = clamp01((s - e.t0 - .15) / .25);
@@ -401,19 +471,38 @@ HUD.draw = (c, s, EV) => {
       // drop: it falls into place as it draws on; minW: its least width (boxes that compare share one); tt: when the
       // figure itself comes (the label comes at t0); bar: a time bar along its foot on a shared scale (bar.of fills
       // the track): with a roll it follows the rolling figure, else it grows to bar.v from bar.t0 to bar.t1
-      const px = e.px || 104, text = __figure(e, s), lpx = e.lpx || 24, upx = Math.round(px * .42), bh = e.bar ? 26 : 0;
+      const px = e.px || 104, text = __figure(e, s), lpx = e.lpx || 28, upx = Math.round(px * .42), bh = e.bar ? 26 : 0;
       const full = e.roll ? e.text.replace('#', HUD.num(e.roll[3], e.roll[4])) : text;
       const tw = HUD.width(c, full, px, 800, 1), uw = e.unit ? HUD.width(c, e.unit, upx, 700, 1) + 14 : 0, lw = e.label ? HUD.width(c, e.label, lpx, 600, 1.6) : 0;
       const w = Math.max(Math.max(tw + uw, lw) + 56, e.minW || 0), h = px * .92 + (e.label ? lpx + 18 : 0) + 30 + bh;
       let x = e.at[0] - w / 2, y = e.at[1] - h / 2;
       if (e.anchor === 'tr') { x = e.at[0] - w; y = e.at[1]; } else if (e.anchor === 'tl') { x = e.at[0]; y = e.at[1]; } else if (e.anchor === 'br') { x = e.at[0] - w; y = e.at[1] - h; }
       if (e.drop) y -= 26 * (1 - ease(k));
+      // stamp: the figure slams down at tt (from 1.7× its size in 0.14 s) and the box jolts; a roll's figure flashes
+      // as it locks on its value
+      const st = e.stamp && s >= (e.tt ?? e.t0) ? s - (e.tt ?? e.t0) : -1;
+      if (st >= 0 && st < .35) x += 5 * Math.sin(st * 95) * (1 - st / .35);
+      const lock = e.roll && s >= e.roll[1] ? 1 - clamp01((s - e.roll[1]) / .45) : 0;
       HUD.glass(c, x, y, w, h, { k, col, arm: 20 });
-      const ta = clamp01((s - e.t0 - .1) / .2), tf = clamp01((s - (e.tt ?? e.t0) - .1) / .2);
+      if (lock > 0) { c.save(); c.globalAlpha *= .16 * lock; c.fillStyle = P.white; c.fillRect(x, y, w, h); c.restore(); }
+      const ta = clamp01((s - e.t0 - .1) / .2), tf = e.stamp ? (st >= 0 ? 1 : 0) : clamp01((s - (e.tt ?? e.t0) - .1) / .2);
       if (e.label) HUD.text(c, e.label, x + 28, y + 16 + lpx * .8, lpx, { col: soft, w: 600, sp: 1.6, a: ta });
-      const by = y + h - 22 - bh + (e.tt != null ? 12 * (1 - ease(tf)) : 0);
-      HUD.text(c, text, x + 28 + tw, by, px, { col: fig, w: 800, sp: 1, a: tf, glow: col, blur: px * .22, align: 'right' });
-      if (e.unit) HUD.text(c, e.unit, x + 28 + tw + 14, by, upx, { col: fig, w: 700, sp: 1, a: clamp01((s - (e.ut ?? e.tt ?? e.t0) - .05) / .2) });
+      const by = y + h - 22 - bh + (e.tt != null && !e.stamp ? 12 * (1 - ease(tf)) : 0);
+      const sk = st >= 0 ? 1 + .7 * (1 - snap(st / .14)) : 1;
+      c.save();
+      if (sk !== 1) { const cx = x + 28 + (tw + uw) / 2, cy = by - px * .36; c.translate(cx, cy); c.scale(sk, sk); c.translate(-cx, -cy); c.globalAlpha *= clamp01(st / .06); }
+      HUD.text(c, text, x + 28 + tw, by, px, { col: fig, w: 800, sp: 1, a: tf, glow: col, blur: px * (.22 + .6 * lock), align: 'right' });
+      if (e.unit) HUD.text(c, e.unit, x + 28 + tw + 14, by, upx, { col: fig, w: 700, sp: 1, a: e.stamp ? tf : clamp01((s - (e.ut ?? e.tt ?? e.t0) - .05) / .2) });
+      c.restore();
+      // strike: a straight line drawn across the figure's middle at that time, light on a dark halo (a slanted one
+      // ran into a leading ">" and read as an arrow)
+      if (e.strike != null && s >= e.strike) {
+        const sk2 = snap((s - e.strike) / .2), x0 = x + 20, x1 = x + 28 + tw + uw + 8, ym = by - px * .34, xe = x0 + (x1 - x0) * sk2, lw = Math.max(3, px * .05);
+        c.save(); c.lineCap = 'round';
+        c.strokeStyle = 'rgba(4,8,16,.7)'; c.lineWidth = lw + 6; c.beginPath(); c.moveTo(x0, ym); c.lineTo(xe, ym); c.stroke();
+        c.strokeStyle = P[e.col + 'Soft'] || P.white; c.lineWidth = lw; c.shadowColor = col; c.shadowBlur = 10; c.beginPath(); c.moveTo(x0, ym); c.lineTo(xe, ym); c.stroke();
+        c.restore();
+      }
       if (e.bar && ta > 0) {
         const L = w - 56, bx = x + 28, yb = y + h - 24, b = e.bar;
         let f;
@@ -470,7 +559,12 @@ HUD.draw = (c, s, EV) => {
         c.drawImage(it.img, u0 * IW, v0 * IH, (u1 - u0) * IW, (v1 - v0) * IH, ix, iy, iw, ih); c.restore();
         c.save(); c.strokeStyle = col; c.lineWidth = 1.5; c.globalAlpha *= .9; c.strokeRect(ix, iy, iw, ih); c.restore();
         HUD.brackets(c, ix, iy, iw, ih, { col, a: g, arm: 22, out: 6 });
-        if (e.label) HUD.text(c, e.label, ix + iw - 14, iy + ih - 16, e.lpx || 26, { col: P.white, w: 800, sp: 1, align: 'right', a: clamp01((g - .75) / .25), glow: P.ink, blur: 10 });
+        // its label in a glass strip under it
+        if (e.label && g > .7) {
+          const la = clamp01((g - .7) / .3), lp = e.lpx || 25, lh = lp + 22;
+          HUD.glass(c, ix, iy + ih + 10, iw, lh, { k: la, col, arm: 10 });
+          HUD.text(c, e.label, ix + iw / 2, iy + ih + 10 + lh / 2 + lp * .36, lp, { col: P.white, w: 700, sp: 1.2, align: 'center', a: la });
+        }
       }
     }
     c.restore();
