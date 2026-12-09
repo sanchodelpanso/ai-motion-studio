@@ -51,13 +51,15 @@ function cropOf(text: string): [number, number, number, number] | null {
 
 export interface NoteProof { proof: string; key: string; t: number; check?: NoteCheck; cost?: number }
 
-const SYSTEM = `You check one fix to an explainer video against the creator's comment and the picture they gave with it. You see one image: on the LEFT, the video's frame as drawn now (the area of the frame the comment marks); on the RIGHT, the creator's picture of how it should look. The picture may show other content, framing and scale: judge only the thing the comment is about.
+const SYSTEM = `You check one fix to an explainer video against the creator's comment and the picture they gave with it, as the creator will see it: at full size, looking hard. The first image: on the LEFT, the video's frame as drawn now (the area of the frame the comment marks); on the RIGHT, the creator's picture of how it should look. The images after it are close-ups of the frame's area at full size and larger: judge drawing quality on those, never on the first, which is shrunk. The picture may show other content, framing and scale: judge only the thing the comment is about.
+
+Look for faults first, on the close-ups: anything that looks broken or drawn wrong, where a careful viewer would stop: a seam or hard line where two parts meet, a hard step in colour, bands or stripes, a pinch or kink, a twist or fold that squeezes to a point instead of turning, parts that do not join, gaps, jagged edges, something off-centre that should be centred. List each in faults, in plain words. Do not excuse a fault because the shape is right.
 
 First write down what defines that thing in the picture, 3 to 6 features, shape first: its silhouette and parts (e.g. "a twisted strip", "a plain flat triangle head, not folded"), proportions measured against each other (e.g. "head about 3 strip-widths across"), direction or angle; then material and surface; colour last. Then, for each, say whether the left has it (pass) and what you see there.
 
-verdict: "off" when any shape feature fails (the creator would say "that is not it"); "close" when the shape is right and only colour, shading or a small proportion differs; "match" when a viewer would take it for the picture's thing. differs: short sentences for the creator, one per difference that is left, in plain words (no code, no pixel values); empty on a match.
+verdict: "off" when any fault is listed or any shape feature fails (the creator would say "that is not it" or "it is broken"); "close" when there is no fault, the shape is right and only colour, shading or a small proportion differs; "match" when a viewer would take it for the picture's thing. differs: short sentences for the creator, one per difference that is left, in plain words (no code, no pixel values); empty on a match.
 
-Answer with JSON alone: {"features":[{"feature":"…","pass":true,"seen":"…"}],"verdict":"match|close|off","differs":["…"]}`;
+Answer with JSON alone: {"faults":["…"],"features":[{"feature":"…","pass":true,"seen":"…"}],"verdict":"match|close|off","differs":["…"]}`;
 
 /**
  * The proof for a comment as the take draws it now: saved under scenes/refs/ (proof-<note>-<time>.jpg), and with
@@ -89,21 +91,30 @@ export async function proveNote(board: string, id: string, o: { check?: boolean;
     await writeFile(path.join(dir, name), jpg);
     const proof = `refs/${name}`;
     if (!o.check) return { proof, key, t };
+    // the close-ups the check judges drawing on: the marked area at full size, in halves enlarged 1.5× when it is wide
+    const area = await ffmpeg(['-i', 'pipe:0', '-vf', `${crop}format=rgb24`, '-f', 'image2', '-c:v', 'png', 'pipe:1'], frame);
+    const wide = (c ? c[2] : 1) * 1600 > 900;
+    const closeUps = wide
+      ? await Promise.all(['crop=iw/2+40:ih:0:0', 'crop=iw/2+40:ih:iw/2-40:0'].map(f => ffmpeg(['-i', 'pipe:0', '-vf', `${f},scale=iw*1.5:-2:flags=lanczos`, '-q:v', '2', '-f', 'image2', '-c:v', 'mjpeg', 'pipe:1'], area)))
+      : [await ffmpeg(['-i', 'pipe:0', '-vf', 'scale=iw*1.5:-2:flags=lanczos', '-q:v', '2', '-f', 'image2', '-c:v', 'mjpeg', 'pipe:1'], area)];
     const asked = [
       `The comment (${n.n}): ${n.text.replace(/\n?\[Area:[^\]]*\]/, '').trim()}`,
       ...(o.claimed ? [`What the fixer says it changed (check it, do not take it on trust): ${o.claimed}`] : []),
       ...(n.replies?.length ? [`Said on it before: ${n.replies.map(r => `${r.by}${r.verdict ? ` (${r.verdict})` : ''}: ${r.text}`).join(' / ').slice(0, 1500)}`] : []),
-      'The image: left, the frame now; right, the creator\'s picture.',
+      `The first image: left, the frame now; right, the creator\'s picture. Then ${closeUps.length === 1 ? 'a close-up' : `${closeUps.length} close-ups, left part then right part`} of the frame now, at full size enlarged 1.5×: judge faults on ${closeUps.length === 1 ? 'it' : 'them'}.`,
     ].join('\n\n');
     const r = await runClaudeAgent({
       system: SYSTEM, prompt: asked, model: CHECK_ENGINE.model, effort: CHECK_ENGINE.effort, signal: o.signal, budget: 1,
       server: { name: 'studio', ...tsServer(path.join(ROOT, 'mcp', 'chat-server.ts'), { CS_MOTION_CHAT: `${board}//`, CS_MOTION_TOOLS: 'look_at' }), tools: [] },
-      images: [{ data: jpg.toString('base64'), mime: 'image/jpeg' }],
+      images: [{ data: jpg.toString('base64'), mime: 'image/jpeg' }, ...closeUps.map(b => ({ data: b.toString('base64'), mime: 'image/jpeg' }))],
     });
     const j = extractJson(r.text) as Partial<NoteCheck> | null;
     if (!j || !['match', 'close', 'off'].includes(String(j.verdict)) || !Array.isArray(j.features)) throw new Error(`The check gave no verdict: ${r.text.slice(0, 300)}`);
     const features = j.features.filter(x => x && typeof x.feature === 'string').map(x => ({ feature: String(x.feature).slice(0, 200), pass: !!x.pass, seen: String(x.seen ?? '').slice(0, 300) })).slice(0, 8);
-    const check: NoteCheck = { verdict: j.verdict as NoteCheck['verdict'], features, differs: (Array.isArray(j.differs) ? j.differs : []).map(String).map(s => s.slice(0, 300)).slice(0, 6), at: Date.now() };
+    // a fault fails it, whatever the verdict said
+    const faults = (Array.isArray((j as { faults?: unknown }).faults) ? (j as { faults: unknown[] }).faults : []).map(String).filter(x => x.trim()).map(x => x.slice(0, 300)).slice(0, 6);
+    const verdict = faults.length ? 'off' : j.verdict as NoteCheck['verdict'];
+    const check: NoteCheck = { verdict, features, faults, differs: [...faults, ...(Array.isArray(j.differs) ? j.differs : []).map(String)].map(s => s.slice(0, 300)).slice(0, 6), at: Date.now() };
     return { proof, key, t, check, ...(r.cost !== undefined && { cost: r.cost }) };
   } finally {
     const { rm } = await import('node:fs/promises');
@@ -129,7 +140,7 @@ export async function closeNote(board: string, id: string, did: string, o: { sig
   }
   const p = await proveNote(board, n.id, { check: true, claimed: did, signal: o.signal }), check = p.check!;
   if (check.verdict === 'off') {
-    const failed = check.features.filter(f => !f.pass).map(f => `${f.feature}: ${f.seen}`).join('; ');
+    const failed = [...(check.faults ?? []).map(f => `broken: ${f}`), ...check.features.filter(f => !f.pass).map(f => `${f.feature}: ${f.seen}`)].join('; ');
     await api('PATCH', boardPath(board), { notes: { change: { [n.id]: { done: null, reply: { by: NOTE_REVIEWER, at, text: `Held up to the picture, it is not it yet. Missing: ${failed}`.slice(0, 1500), verdict: 'reopened' } } } } });
     return { closed: false, n: n.n, proof: p.proof, check };
   }

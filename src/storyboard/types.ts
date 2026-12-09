@@ -1203,6 +1203,8 @@ export interface NoteCheck {
   /** match: it is the thing in the picture; close: it is, with small differences; off: it is not yet. */
   verdict: 'match' | 'close' | 'off';
   features: { feature: string; pass: boolean; seen: string }[];
+  /** What looks broken at full size (a seam, a hard step, a pinch, parts not joined): any one makes it off. */
+  faults?: string[];
   /** What still differs, in the creator's words, for the reply. */
   differs: string[];
   at: number;
