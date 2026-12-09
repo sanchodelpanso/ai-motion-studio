@@ -15,7 +15,7 @@ const FFMPEG = () => process.env.FFMPEG_PATH || 'ffmpeg';
 /** Every picture is measured at this width, so texture compares at one scale. */
 const MEASURE_WIDTH = 1024;
 
-function ffmpeg(args: string[], input?: Buffer): Promise<Buffer> {
+export function ffmpeg(args: string[], input?: Buffer): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const child = spawn(FFMPEG(), ['-loglevel', 'error', ...args], { stdio: ['pipe', 'pipe', 'pipe'] });
     const out: Buffer[] = [], err: Buffer[] = [];

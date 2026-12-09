@@ -1182,15 +1182,33 @@ export interface EditNote {
   images?: string[];
   /** When it was written (epoch ms). */
   at: number;
-  /** Addressed: by a run (its `at`) and what that run said it changed, or marked done by hand. */
-  done?: { at: number; run?: number; reply?: string };
+  /**
+   * Addressed: by a run (its `at`) and what that run said it changed, or marked done by hand. A comment with a picture,
+   * closed by a fixer, carries its proof: the frame's area beside the picture (proof, under scenes/refs/) and what a
+   * model that can see found held up to it (check); it then waits for the creator to accept it (awaitsCreator).
+   */
+  done?: { at: number; run?: number; reply?: string; proof?: string; check?: NoteCheck };
   /** The last run left it open on purpose: why it did not make the change. Cleared when a run addresses it. */
   declined?: { at: number; reason: string };
   /** Who wrote it, when not the creator: the review loop's reviewer (NOTE_REVIEWER). */
   by?: string;
   /** What was said on it after: the reviewer's verdict on a fix, in order. */
   replies?: NoteReply[];
+  /** Earlier comments this one asks again (same take, overlapping area): their fixes missed (repeatsOf). */
+  repeats?: number[];
 }
+
+/** A fix held up to the comment's picture: what defines the thing in the picture, and whether the frame has each. */
+export interface NoteCheck {
+  /** match: it is the thing in the picture; close: it is, with small differences; off: it is not yet. */
+  verdict: 'match' | 'close' | 'off';
+  features: { feature: string; pass: boolean; seen: string }[];
+  /** What still differs, in the creator's words, for the reply. */
+  differs: string[];
+  at: number;
+}
+/** The creator, as their own replies on a comment name them (accepting a fix, or opening it again). */
+export const NOTE_CREATOR = 'Creator';
 
 /** The reviewer of a chapter's review loop (tools/chat/review-loop.ts), as its notes and replies name it. */
 export const NOTE_REVIEWER = 'Reviewer';
@@ -1857,6 +1875,32 @@ const isAnchor = (a: unknown) => {
 };
 /** A note's pictures, in order, whichever way it keeps them (several, or the one image of an older note). */
 export const noteImages = (n: Pick<EditNote, 'image' | 'images'>): string[] => n.images?.length ? n.images : n.image ? [n.image] : [];
+/** The take a comment was left on, as the player writes it ("…; take <key>]"). */
+export const noteTake = (text: string): string | undefined => /;\s*take ([^\]\s;]+)\s*\]/.exec(text)?.[1];
+/** A comment's area as fractions [x0, y0, x1, y1], read from its "[Area: x a–b%, y c–d% …]" line. */
+export function noteBox(text: string): [number, number, number, number] | undefined {
+  const m = /\[Area: x (\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)%, y (\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)%/.exec(text);
+  return m ? [+m[1] / 100, +m[3] / 100, +m[2] / 100, +m[4] / 100] : undefined;
+}
+/** A fix with its proof that the creator has not accepted yet (nor opened again). */
+export const awaitsCreator = (n: Pick<EditNote, 'done' | 'replies'>): boolean =>
+  !!n.done?.proof && !(n.replies ?? []).some(r => r.by === NOTE_CREATOR && r.verdict === 'accepted' && r.at >= n.done!.at);
+/**
+ * The earlier comments a new one asks again: the creator's, on the same take, already worked on (closed, or opened
+ * again after a fix), whose area overlaps the new one's by a quarter of the smaller, or, without areas, within 3 s.
+ */
+export function repeatsOf(notes: EditNote[], add: Pick<EditNote, 'text' | 'start' | 'by'>): number[] {
+  if (add.by) return [];
+  const take = noteTake(add.text), box = noteBox(add.text);
+  if (!take) return [];
+  const area = (b: number[]) => Math.max(0, b[2] - b[0]) * Math.max(0, b[3] - b[1]);
+  return notes.filter(n => !n.by && noteTake(n.text) === take && (n.done || n.replies?.some(r => r.verdict === 'reopened')) && (() => {
+    const b = noteBox(n.text);
+    if (!box || !b) return Math.abs(n.start - add.start) <= 3;
+    const i = [Math.max(box[0], b[0]), Math.max(box[1], b[1]), Math.min(box[2], b[2]), Math.min(box[3], b[3])];
+    return area(i) >= .25 * Math.min(area(box), area(b));
+  })()).map(n => n.n);
+}
 /** Pictures as a note keeps them: all of them, and the first as its image. */
 const pictures = (list: string[]): Pick<EditNote, 'image' | 'images'> => list.length ? { image: list[0], images: list } : {};
 export const NOTE_ID = /^[a-z0-9]{4,24}$/;
@@ -1868,6 +1912,7 @@ const isNote = (n: Partial<EditNote>) => !!n && typeof n.id === 'string' && NOTE
   && (n.images === undefined || (Array.isArray(n.images) && n.images.every(i => typeof i === 'string')))
   && (n.done === undefined || (!!n.done && typeof n.done.at === 'number'))
   && (n.by === undefined || typeof n.by === 'string')
+  && (n.repeats === undefined || (Array.isArray(n.repeats) && n.repeats.every(r => Number.isInteger(r))))
   && (n.replies === undefined || (Array.isArray(n.replies) && n.replies.every(r => !!r && typeof r.by === 'string' && typeof r.text === 'string' && typeof r.at === 'number')));
 const text = (v: unknown) => typeof v === 'string' && v.trim().length > 0;
 export const isSpec = (v: unknown): v is LookSpec => {
@@ -2176,7 +2221,15 @@ function mergeNotes(sequence: BlenderSequence, patch: NonNullable<StoryboardPatc
     ...pictures(a.images ?? (a.image ? [a.image] : [])),
     at: a.at,
     ...(a.by && { by: a.by }),
-  }));
+  })).map(n => {
+    // a comment asking again: every reader (the chat, a run, the player) sees which and what those fixes did
+    const r = repeatsOf(notes, n);
+    if (!r.length) return n;
+    const fixes = r.map(k => notes.find(x => x.n === k)!).map(x => `${x.n}${x.done?.reply ? ` (its fix: ${x.done.reply.replace(/\s+/g, ' ').slice(0, 160)})` : ''}`).join('; ');
+    const line = `[Repeats comment ${fixes}. That fix missed: build it again to the picture, not a tune of the last fix]`;
+    const at = n.text.search(/\n?\[Area:/), text = (at >= 0 ? `${n.text.slice(0, at)}\n${line}${n.text.slice(at)}` : `${n.text}\n${line}`).slice(0, MAX_NOTE_CHARS);
+    return { ...n, text, repeats: r };
+  });
   const gone = new Set(patch.remove ?? []);
   const merged = [...notes, ...added].filter(n => !gone.has(n.id)).map(n => {
     const change = patch.change?.[n.id];

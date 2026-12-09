@@ -19,6 +19,8 @@ import { ENGINES } from './common.ts';
 
 /**
  *   POST  /api/storyboards/<name>/edit   {revision, scene, edit, author?, note?}: change one scene of a planned board
+ *   POST  /api/storyboards/<name>/notes/<id>/proof  {save?}: the comment's frame beside its picture, checked (tools/note-proof.ts)
+ *   POST  /api/storyboards/<name>/notes/<id>/close  {reply}: closed with its proof when the check passes; left open with why when not
  *   POST  /api/storyboards/<name>/rewrite  {scene, note}: that scene rewritten from the note, not saved
  *   GET   /api/storyboards/<name>/revisions  the plan's revision log
  *   GET   /api/storyboards/<name>/activity   everything running for it, and how each kind of work last ended
@@ -60,6 +62,23 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
   if (form && req.method === 'GET') {
     const doc = await readStoryboard(decodeURIComponent(form[1])), s = doc.scenes.find(x => x.id === decodeURIComponent(form[2]));
     return s ? reply(res, 200, sceneForPrompt(s)) : reply(res, 404, { error: `No scene "${form[2]}".` });
+  }
+  // a comment's fix held up to its picture (tools/note-proof.ts): proof {save?} draws it (and checks it, saving both onto
+  // a closed comment); close {reply} closes it only when the check passes
+  const proof = /^\/api\/storyboards\/([^/]+)\/notes\/([a-z0-9]{1,24})\/(proof|close)$/.exec(url);
+  if (proof && req.method === 'POST') {
+    const name = decodeURIComponent(proof[1]), id = proof[2], body = JSON.parse(await readBody(req) || '{}') as { reply?: string; save?: boolean };
+    const { closeNote, proveNote } = await import('../note-proof.ts');
+    if (proof[3] === 'close') {
+      if (typeof body.reply !== 'string' || !body.reply.trim()) return reply(res, 400, { error: 'Say what changed: reply.' });
+      return reply(res, 200, await closeNote(name, id, body.reply));
+    }
+    const p = await proveNote(name, id, { check: true });
+    if (body.save) {
+      const n = (await readStoryboard(name)).sequence?.notes?.find(x => x.id === id || String(x.n) === id);
+      if (n?.done) await fetch(`http://127.0.0.1:${(await import('../api-process.ts')).API_PORT}/api/storyboards/${encodeURIComponent(name)}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ notes: { change: { [n.id]: { done: { ...n.done, proof: p.proof, check: p.check } } } } }) });
+    }
+    return reply(res, 200, p);
   }
   const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|revise|rewrite|revisions|activity|findings|shorten|sync|remove-sentences|accept|prepare|prepare\/accept|prepare\/discard|regenerate|regenerate\/keep|regenerate\/discard|versions|versions\/write|versions\/play|versions\/keep|versions\/drop|versions\/rename|versions\/remove)$/.exec(url);
   if (sub) {

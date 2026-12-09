@@ -1450,7 +1450,7 @@ function createServer() {
 
   server.registerTool('answer_note', {
     title: 'Answer a comment on the timeline',
-    description: 'Say how a comment stands once you have worked on it: a note on the timeline (by its number), or a review comment (a lesson\'s, by its id, as @board:<id>/note:<id>). done: what you changed for it, in a line or two (it is marked done, resolved); or declined: why you left it as it is (it stays open, with your reason as a reply). Answer each comment you carried out, after looking at it as it is now. It is applied at once; the creator can take it back.',
+    description: 'Say how a comment stands once you have worked on it: a note on the timeline (by its number), or a review comment (a lesson\'s, by its id, as @board:<id>/note:<id>). done: what you changed for it, in a line or two (it is marked done, resolved; the creator\'s comment with a picture is first held up to its picture by a check that can see, and stays open, with what is missing, until the frame has what defines the thing in the picture; a comment that says it repeats an earlier one means that fix missed: build it again from the picture); or declined: why you left it as it is (it stays open, with your reason as a reply). Answer each comment you carried out, after looking at it as it is now. It is applied at once; the creator can take it back.',
     inputSchema: z.object({ board: boardArg, note: noteArg, done: z.string().min(1).max(1500).optional(), declined: z.string().min(1).max(1500).optional() }),
   }, async ({ board: b, note, done: did, declined }) => {
     try {
@@ -1473,6 +1473,14 @@ function createServer() {
       }
       if (!n) return fail(`No comment ${note} on ${boardRef(b)}: ${doc.kind === 'lesson' ? 'a lesson\'s comments are its review\'s, by id (read @board:<id> lists them)' : 'name a timeline comment by its number'}.`);
       const at = Date.now();
+      // the creator's comment with a picture closes only when the fix, held up to the picture, has what defines it
+      if (did && !n.by && noteImages(n).length) {
+        const r = await api<{ closed: boolean; proof?: string; check?: { verdict: string; features: { feature: string; pass: boolean; seen: string }[]; differs: string[] } }>('POST', `${boardPath(b)}/notes/${n.id}/close`, { reply: did }, 'application/json', 600_000);
+        const feats = (r.check?.features ?? []).map(f => `${f.pass ? 'has' : 'MISSING'} ${f.feature} (${f.seen})`).join('; ');
+        if (!r.closed) return fail(`Comment ${n.n} is not closed: held up to its picture, the frame is not it yet. ${feats}. Build what is missing (a shape is built again from the picture, not tuned from the old one), look_at it beside the picture, then answer again.`);
+        await change(b, `Comment ${n.n} done, checked against its picture: ${did.slice(0, 80)}`, { kind: 'note-edit', id: n.id, was: wasOf(n) });
+        return done(text(`Comment ${n.n} closed with its proof (${r.check?.verdict}): ${feats}.${r.check?.differs.length ? ` Still differs, told to the creator: ${r.check.differs.join(' ')}` : ''} It waits for the creator to accept it.`));
+      }
       await api('PATCH', boardPath(b), { notes: { change: { [n.id]: did ? { done: { at, reply: did.slice(0, 400) }, declined: null } : { done: null, declined: { at, reason: declined! } } } } });
       await change(b, `Comment ${n.n} ${did ? 'done' : 'declined'}: ${(did ?? declined!).slice(0, 80)}`, { kind: 'note-edit', id: n.id, was: wasOf(n) });
       return done(text(`Comment ${n.n} ${did ? 'marked done' : 'left open, with your reason'}.`));

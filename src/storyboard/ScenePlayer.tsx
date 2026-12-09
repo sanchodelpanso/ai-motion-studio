@@ -36,8 +36,8 @@ export function noteArea(text: string): Box | null {
   const m = /\[Area: x (\d+)–(\d+)%, y (\d+)–(\d+)%/.exec(text);
   return m ? [+m[1] / 100, +m[3] / 100, (+m[2] - +m[1]) / 100, (+m[4] - +m[3]) / 100] : null;
 }
-/** A comment's words, without the area line the player adds. */
-export const noteWords = (text: string) => text.replace(/\n?\[Area:[^\]]*\]\s*$/, '').trim();
+/** A comment's words, without the area line the player adds, nor the line naming the comments it repeats. */
+export const noteWords = (text: string) => text.replace(/\n?\[Area:[^\]]*\]\s*$/, '').replace(/\n?\[Repeats comment [^\n]*\]/, '').trim();
 /** The edit notes about a scene: those whose time overlaps it, in order. */
 export const sceneNotes = (doc: StoryboardDoc, index: number) => {
   const s = doc.scenes[index];

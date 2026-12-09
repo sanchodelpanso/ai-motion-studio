@@ -4697,3 +4697,6 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .light-tabs button { height: 22px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: var(--text-caption); cursor: pointer; }
 .sb .light-tabs button.on { background: color-mix(in oklab, var(--cyan) 24%, var(--panel)); color: var(--text); }
 .sb .light-pop .mg-knob { grid-template-columns: 96px 1fr 40px; }
+
+/* a comment's fix beside the creator's picture (tools/note-proof.ts) */
+.sb .note-proof img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); margin-top: 6px; }

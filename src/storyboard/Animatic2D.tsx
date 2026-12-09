@@ -37,7 +37,7 @@ import { ExploreDialog, type ExploreAsk } from './Explore.tsx';
 import type { Exploration } from './explore.ts';
 import { callsHelper, helperOf, shownThings } from './look-helpers.ts';
 import { AddStateDialog } from './LookThings.tsx';
-import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteImages, noteWork, openNotes, pad2, sceneAt, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
+import { awaitsCreator, beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, NOTE_CREATOR, noteImages, noteWork, openNotes, pad2, sceneAt, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 import { noteRef } from '../chat/refs.ts';
 import { reviewerComments } from './ReviewerComments.tsx';
 import { StatusTabs, type CommentStatus, type CommentTab } from './ReviewerComments.tsx';
@@ -652,7 +652,8 @@ export function SceneComments({ doc, index, whole = false, run, onPatch, onRepla
   const homeOf = (n: EditNote) => whole ? sceneAt(doc, n.start) : index;
   const [own, setOwn] = useState<CommentStatus>('open');
   const status = asked ?? own, setStatus = (s: CommentStatus) => { setOwn(s); onStatus?.(s); };
-  const statusOf = (n: EditNote): CommentStatus => n.done ? 'closed' : n.declined ? 'rejected' : 'open';
+  // a fix waiting for the creator to accept it is listed with the open ones: it needs them (runs still leave it be)
+  const statusOf = (n: EditNote): CommentStatus => n.done ? (awaitsCreator(n) ? 'open' : 'closed') : n.declined ? 'rejected' : 'open';
   const listed = notes.filter(n => statusOf(n) === status);
   /** Whose comments are shown (mine = the creator's, agent = any other author) and in what order. */
   const [who, setWho] = useState<'all' | 'mine' | 'agent'>('all');
@@ -690,6 +691,17 @@ export function SceneComments({ doc, index, whole = false, run, onPatch, onRepla
     try { await start({ look: look.id, notes: items.map(n => n.id), scenes, frames: cutFrames(doc, look, cuts), ...engineOf(choice) }); } catch (e) { setError((e as Error).message); }
   };
   const change = (id: string, c: { text?: string; images?: string[] | null; done?: EditNote['done'] | null }) => onPatch({ notes: { change: { [id]: c } } });
+  // a fix held up to the comment's picture (tools/note-proof.ts), saved onto the closed comment
+  const [proving, setProving] = useState<string | null>(null);
+  const prove = async (n: EditNote) => {
+    setProving(n.id);
+    try {
+      const r = await fetch(`/api/storyboards/${encodeURIComponent(doc.id)}/notes/${n.id}/proof`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ save: true }) });
+      if (!r.ok) alert(((await r.json().catch(() => null)) as { error?: string } | null)?.error ?? `The check failed (${r.status}).`);
+    } finally { setProving(null); }
+  };
+  // opened again by the creator: marked as theirs, so the next fix knows the last one missed (Edit says what is still wrong)
+  const reopen = (n: EditNote) => void onPatch({ notes: { change: { [n.id]: { done: null, reply: { by: NOTE_CREATOR, at: Date.now(), text: 'Not fixed yet.', verdict: 'reopened' } } } } });
   /** A note declined because it changes how the look draws a thing: that change, asked of the look. */
   const lookChange = (n: EditNote): RestyleAsk | null => {
     const m = /draws\s+(.+?):\s*apply it to the look/i.exec(n.declined?.reason ?? ''), said = m?.[1].trim().toLowerCase();
@@ -812,7 +824,9 @@ export function SceneComments({ doc, index, whole = false, run, onPatch, onRepla
         onClick={e => { if (onSelect && !(e.target as HTMLElement).closest('button, a, textarea, input, label')) onSelect(n); }}>
         <header>
           <button type="button" className="link" onClick={() => { onSelect?.(n); onSeek?.(n); }} title={tr('Show this moment in the player')}>{whole ? `${tr('SC')} ${pad2(homeOf(n) + 1)} · ` : ''}{tr('Note')} {n.n} · {at(n)}{n.by ? ` · ${tr(n.by)}` : ''}</button>
-          <span className={`status-pill ${state === 'done' ? 'ready' : state === 'declined' ? 'warning' : 'rendering'}`}>{state === 'done' ? (n.done!.run !== undefined ? tr('Applied') : tr('Done')) : state === 'declined' ? tr('Not applied') : tr('Open')}</span>
+          {!!n.repeats?.length && <span className="status-pill warning" title={tr('You asked this before: the fix of the comment it repeats missed')}>{tr('Repeats')} {n.repeats.join(', ')}</span>}
+          <span className={`status-pill ${awaitsCreator(n) ? 'warning' : state === 'done' ? 'ready' : state === 'declined' ? 'warning' : 'rendering'}`}
+            title={awaitsCreator(n) ? tr('Fixed and checked against your picture: accept it, or reopen it') : undefined}>{awaitsCreator(n) ? tr('Check it') : state === 'done' ? (n.done!.run !== undefined ? tr('Applied') : tr('Done')) : state === 'declined' ? tr('Not applied') : tr('Open')}</span>
         </header>
         {editing?.id === n.id ? (
           <div className="note-edit-box" onPaste={handleEditPaste} onDragOver={e => e.preventDefault()} onDrop={e => {
@@ -847,6 +861,10 @@ export function SceneComments({ doc, index, whole = false, run, onPatch, onRepla
           </li>)}</ul></details>}
         </div>}
         {state === 'done' && n.done!.reply && <p className="note-reply"><b>{tr('What changed')}:</b> {n.done!.reply}</p>}
+        {state === 'done' && n.done!.proof && <div className="note-proof">
+          <a href={noteImageUrl(n.done!.proof)} target="_blank" rel="noreferrer" title={tr('Left: the frame now. Right: your picture. Open full size')}><img src={noteImageUrl(n.done!.proof)} alt={tr('The frame beside your picture')} /></a>
+          {n.done!.check && <p className="note-reply"><b>{tr('Held up to your picture')} · {n.done!.check.verdict === 'match' ? tr('matches') : n.done!.check.verdict === 'close' ? tr('close') : tr('not it yet')}:</b> {n.done!.check.features.map(f => `${f.pass ? '✓' : '✗'} ${f.feature}`).join(' · ')}</p>}
+        </div>}
         {n.replies?.map((r, k) => <p key={k} className="note-reply"><b>{tr(r.by)}{r.verdict ? ` · ${r.verdict === 'accepted' ? tr('accepted') : r.verdict === 'creator' ? tr('for you') : tr('opened again')}` : ''}:</b> {r.text}</p>)}
         <div className="actions">
           {editing?.id === n.id ? <>
@@ -858,7 +876,12 @@ export function SceneComments({ doc, index, whole = false, run, onPatch, onRepla
             <button className="quiet" disabled={!!held} onClick={() => change(n.id, { done: { at: Date.now() } })}>{tr('Mark done')}</button>
             {onEditArea && <button className="quiet" aria-pressed={areaEditing === n.id} disabled={!!held} onClick={() => { onSelect?.(n); onEditArea(n); }}
               title={tr('Redraw the part of the picture this comment is about: drag over the picture, then Save')}>{tr('Edit area')}</button>}
-          </> : <button className="quiet" onClick={() => change(n.id, { done: null })}>{tr('Reopen')}</button>}
+          </> : <>
+            {awaitsCreator(n) && <button className="go" onClick={() => onPatch({ notes: { change: { [n.id]: { reply: { by: NOTE_CREATOR, at: Date.now(), text: 'Accepted.', verdict: 'accepted' } } } } })} title={tr('The fix is right: settle it')}>{tr('Accept')}</button>}
+            {!n.done!.proof && !n.by && !!noteImages(n).length && <button className="quiet" disabled={proving === n.id} onClick={() => void prove(n)}
+              title={tr('Draw this moment beside your picture and check it has what defines the thing')}>{proving === n.id ? tr('Checking…') : tr('Check against picture')}</button>}
+            <button className="quiet" onClick={() => reopen(n)} title={tr('Not fixed: open it again, saying what is still wrong')}>{tr('Reopen')}</button>
+          </>}
           {editing?.id !== n.id && <button className="quiet" onClick={() => void copyRef(n)} title={`${tr('Copy its reference, to paste into a chat')}: ${noteRef(doc.id, n.n)}`}>
             {copiedRef === n.id ? <><Check className="glyph" /> {tr('Copied')}</> : <><Copy className="glyph" /> {tr('Copy reference')}</>}</button>}
           {editing?.id !== n.id && <button className="quiet" disabled={!!held} onClick={() => { if (confirm(`Delete note ${n.n}?`)) onPatch({ notes: { remove: [n.id] } }); }}>{tr('Delete')}</button>}
