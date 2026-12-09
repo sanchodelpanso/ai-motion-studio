@@ -52,3 +52,14 @@ in perspective.
 - The flat arrow helper `zmArrowStrip(c, x1, x2, y, y2, rise, {k, W, a, lift, col})` (source x1 on the right, head over
   x2; lift defaults to W × .6) is the arrow style of this board since 2026-12-09; reuse it rather than drawing arrows
   again.
+  Every arc on how-zip-works uses it (`zmRibbon` now calls it). A short hop under a card or near the frame's top:
+  pass a small rise and y2 a little above y (m13, m14).
+- Real roll pieces on how-zip-works: `zmSpool3(c, x, y, r, h)` (Blender model `zip-spool`, face up) and
+  `zmTapeOn(c, x0, y0, h, cx, cy, R)` (a mesh strip that turns up on edge and winds onto it). The painted `zmRoll`,
+  `zmSpool` and `zmTwist` remain for the other rolls.
+- `pdAlpha(g, a)` turns cast shadows back on (`casts` defaults to true): for a mesh that should not cast, call
+  `pdAlpha(g, a, false)`. A tall upright mesh under the low key throws a long hard shadow over what is below it; paint a
+  soft radial shadow on the canvas instead.
+- Parts are long one-line statements: a `//` comment added mid-line swallows the closing `}` after it. Parse the part
+  (`node -e "new Function(require('fs').readFileSync(p,'utf8'))"`) after each edit: a part that fails to parse is
+  drawn with its last good code, so the frame silently shows the old drawing (the frames command warns).
