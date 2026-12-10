@@ -1,0 +1,317 @@
+// Bean character look-test: a 3D rig rendered flat (unlit), framed like the
+// Gemini reference. The motion here is procedural, a stand-in for a motion
+// model (Kimodo): it only produces targets — root, facing, lean, feet, hands —
+// and the rig turns any such targets into the drawing.
+//
+// URL: ?t=3.5 freezes one moment; ?speed=0.25 slows it down.
+import * as THREE from 'three';
+
+const INK = 0x2f383f, PAPER = 0xecebe5, LINE = 0x3b3c3a, GOLD = 0xe6b44c;
+const BODY_H = 0.56, BODY_R = 0.15, LEG = 0.43, ARM = 0.35;
+const LIMB_LEG = 0.0105, LIMB_ARM = 0.0085;
+const VIEW_H = 3.5, ASPECT = 16 / 9;
+
+const canvas = document.querySelector('canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(2);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(PAPER);
+// ground sits 87.6% down the frame, as in the reference
+const cy = (0.876 - 0.5) * VIEW_H;
+// ?zoom=3&cx=-1.5&cy=0.5 frames a close-up for checking
+const Q0 = new URLSearchParams(location.search);
+const ZOOM = Number(Q0.get('zoom') ?? 1), CX = Number(Q0.get('cx') ?? 0) || 0, CY = Number(Q0.get('cy') ?? cy);
+const VH = VIEW_H / ZOOM;
+const cam = new THREE.OrthographicCamera(-VH * ASPECT / 2, VH * ASPECT / 2, VH / 2, -VH / 2, 0.1, 50);
+cam.position.set(CX, CY, 10);
+cam.lookAt(CX, CY, 0);
+
+const ink = new THREE.MeshBasicMaterial({ color: INK });
+const white = new THREE.MeshBasicMaterial({ color: 0xf6f5f1 });
+
+// ---------- set: ground line, contact shadow, boxes ----------
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(VIEW_H * ASPECT * 0.92, 0.009), new THREE.MeshBasicMaterial({ color: LINE }));
+ground.position.set(0, 0, -1);
+scene.add(ground);
+
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+const shadowTex = canvasTex(256, 64, (g, w, h) => {
+  const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+  r.addColorStop(0, 'rgba(60,58,52,0.30)');
+  r.addColorStop(0.6, 'rgba(60,58,52,0.12)');
+  r.addColorStop(1, 'rgba(60,58,52,0)');
+  g.setTransform(1, 0, 0, h / w, 0, 0);
+  g.fillStyle = r;
+  g.fillRect(0, 0, w, w);
+});
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.06), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+shadow.position.set(0, 0.004, -0.9);
+scene.add(shadow);
+
+function boxTex(i, lit) {
+  return canvasTex(256, 256, (g, w) => {
+    const p = 14, rr = 26;
+    g.clearRect(0, 0, w, w);
+    g.beginPath();
+    g.roundRect(p, p, w - 2 * p, w - 2 * p, rr);
+    g.fillStyle = lit ? '#e6b44c' : '#f3f1eb';
+    g.fill();
+    // a soft lower band, like the reference's paper boxes
+    g.save(); g.clip();
+    g.fillStyle = lit ? 'rgba(170,110,20,0.18)' : 'rgba(80,80,70,0.07)';
+    g.fillRect(p, w * 0.72, w, w);
+    g.restore();
+    g.lineWidth = 9;
+    g.strokeStyle = '#3b3c3a';
+    g.stroke();
+    g.fillStyle = '#3b3c3a';
+    g.font = '500 92px ui-monospace, Menlo, monospace';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(`[${i}]`, w / 2, w / 2 + 4);
+  });
+}
+const BOX = 0.36, BOX_GAP = 0.47, BOX_X0 = -0.75;
+const boxes = [];
+for (let i = 0; i < 5; i++) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(BOX, BOX), new THREE.MeshBasicMaterial({ map: boxTex(i, false), transparent: true }));
+  m.userData = { plain: m.material.map, lit: boxTex(i, true) };
+  m.position.set(BOX_X0 + i * BOX_GAP, BOX / 2 - 0.004, -0.5);
+  scene.add(m);
+  boxes.push(m);
+}
+
+// ---------- the bean ----------
+// Lathe profile: a superellipse, a little wider at the bottom than the top.
+const bodyHalfWidth = s => BODY_R * (1.07 - 0.14 * s);
+const profile = [];
+for (let k = 0; k <= 48; k++) {
+  const s = k / 48;
+  const u = Math.abs(2 * s - 1);
+  const x = bodyHalfWidth(s) * Math.pow(Math.max(0, 1 - Math.pow(u, 2.5)), 1 / 2.5);
+  profile.push(new THREE.Vector2(Math.max(x, 1e-4), s * BODY_H));
+}
+const body = new THREE.Group();
+body.rotation.order = 'YXZ';
+body.add(new THREE.Mesh(new THREE.LatheGeometry(profile, 64), ink));
+scene.add(body);
+
+// eyes: white ovals on the body's surface; the far eye hides behind the body by depth alone
+// Each eye lies on the surface: pushed out a little and tilted with the
+// surface's slope, so its lower half does not sink into the narrowing top.
+const EYE_S = 0.78, EYE_AZ = 0.27;
+const radiusAt = s => bodyHalfWidth(s) * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(2 * s - 1), 2.5)), 1 / 2.5);
+const eyeGeo = new THREE.CircleGeometry(1, 32);
+const eyes = [-1, 1].map(side => {
+  const e = new THREE.Mesh(eyeGeo, white);
+  const az = side * EYE_AZ;
+  const r = radiusAt(EYE_S) + 0.006;
+  const slope = (radiusAt(EYE_S + 0.01) - radiusAt(EYE_S - 0.01)) / (0.02 * BODY_H);
+  e.position.set(r * Math.sin(az), EYE_S * BODY_H, r * Math.cos(az));
+  e.rotation.order = 'YXZ';
+  e.rotation.set(-Math.atan(-slope), az, 0);
+  e.scale.set(0.0145, 0.021, 1);
+  body.add(e);
+  return e;
+});
+
+const handGeo = new THREE.SphereGeometry(1, 20, 14);
+const fingerGeo = new THREE.CapsuleGeometry(0.0075, 0.038, 4, 8);
+const thumbGeo = new THREE.CapsuleGeometry(0.008, 0.012, 4, 8);
+function makeHand() {
+  const g = new THREE.Group();
+  const palm = new THREE.Mesh(handGeo, ink); palm.scale.set(0.021, 0.019, 0.016); g.add(palm);
+  const thumb = new THREE.Mesh(thumbGeo, ink); thumb.position.set(0, 0.014, 0.004); thumb.rotation.z = 0.5; g.add(thumb);
+  const finger = new THREE.Mesh(fingerGeo, ink); finger.rotation.z = -Math.PI / 2; g.add(finger);
+  g.userData.finger = finger;
+  scene.add(g);
+  return g;
+}
+const hands = { L: makeHand(), R: makeHand() };
+const feet = { L: new THREE.Mesh(handGeo, ink), R: new THREE.Mesh(handGeo, ink) };
+for (const f of Object.values(feet)) { f.scale.set(0.042, 0.017, 0.024); scene.add(f); }
+
+// limbs: rubber-hose tubes along a smooth curve through hip/knee/ankle or shoulder/elbow/wrist
+const limbs = {};
+function drawLimb(key, pts, radius) {
+  const old = limbs[key];
+  if (old) { scene.remove(old); old.geometry.dispose(); }
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, radius, 8), ink);
+  scene.add(m);
+  limbs[key] = m;
+  // round caps where the tube starts and ends
+  for (const [i, p] of [[0, pts[0]], [1, pts[pts.length - 1]]]) {
+    const capKey = key + i;
+    if (!limbs[capKey]) { limbs[capKey] = new THREE.Mesh(handGeo, ink); limbs[capKey].scale.setScalar(radius); scene.add(limbs[capKey]); }
+    limbs[capKey].position.copy(p);
+  }
+}
+
+// two-bone IK: the middle joint, bending toward `pole`
+const _d = new THREE.Vector3(), _p = new THREE.Vector3();
+function ik2(root, target, l1, l2, pole) {
+  _d.subVectors(target, root);
+  const d = Math.min(_d.length(), (l1 + l2) * 0.999);
+  _d.normalize();
+  const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+  _p.copy(pole).addScaledVector(_d, -pole.dot(_d)).normalize();
+  return root.clone().addScaledVector(_d, a).addScaledVector(_p, h);
+}
+
+// ---------- the rig: targets -> drawing ----------
+// pose = { root: Vector3 (ground point under the hips), yaw, lean, hipLift,
+//          feet: {L,R: Vector3 ankle}, hands: {L,R: Vector3 wrist}, point: {L,R: 0..1}, blink }
+const UP = new THREE.Vector3(0, 1, 0);
+function applyPose(pose) {
+  const facing = new THREE.Vector3(Math.sin(pose.yaw), 0, Math.cos(pose.yaw));
+  const side = new THREE.Vector3().crossVectors(UP, facing); // character's left
+
+  body.position.set(pose.root.x, LEG * 0.97 + pose.hipLift, pose.root.z);
+  body.rotation.set(pose.lean, pose.yaw, 0);
+  body.updateMatrixWorld(true);
+  for (const e of eyes) e.scale.y = 0.021 * (1 - 0.92 * pose.blink);
+
+  shadow.position.x = pose.root.x;
+
+  for (const [k, sgn] of [['L', 1], ['R', -1]]) {
+    // legs from under the body
+    const hip = body.localToWorld(new THREE.Vector3(sgn * 0.052, 0.035, 0));
+    const ankle = pose.feet[k];
+    const knee = ik2(hip, ankle, LEG * 0.5, LEG * 0.5, facing);
+    drawLimb('leg' + k, [hip, knee, ankle], LIMB_LEG);
+    feet[k].position.copy(ankle).addScaledVector(facing, 0.022);
+    feet[k].position.y = Math.max(ankle.y, 0.017);
+    feet[k].rotation.y = pose.yaw - Math.PI / 2;
+
+    // arms from the body's sides, at its middle
+    const s = 0.47;
+    const shoulder = body.localToWorld(new THREE.Vector3(sgn * bodyHalfWidth(s) * 0.9, s * BODY_H, -0.01));
+    const wrist = pose.hands[k];
+    const elbowPole = facing.clone().multiplyScalar(-1).addScaledVector(side, sgn * 0.6).add(new THREE.Vector3(0, -0.4, 0));
+    const elbow = ik2(shoulder, wrist, ARM * 0.5, ARM * 0.5, elbowPole);
+    drawLimb('arm' + k, [shoulder, elbow, wrist], LIMB_ARM);
+
+    // hand: palm at the wrist, turned along the forearm; the finger slides out to point
+    const hand = hands[k];
+    const fore = wrist.clone().sub(elbow).normalize();
+    hand.position.copy(wrist).addScaledVector(fore, 0.012);
+    hand.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), fore);
+    const f = hand.userData.finger;
+    f.visible = pose.point[k] > 0.02;
+    f.position.set(0.02 + 0.02 * pose.point[k], 0.002, 0);
+    f.scale.set(1, Math.max(0.05, pose.point[k]), 1);
+  }
+}
+
+// ---------- procedural motion (stand-in for a motion model) ----------
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const easeOutBack = x => { x = Math.min(1, Math.max(0, x)); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const LOOP = 8.4, T = 0.9, V = 0.6, STANCE = 0.6, LIFT = 0.055;
+const X0 = -3.3, TW = 3 * T; // three strides, then one settling step
+const S = V * T;
+const rootWalk = t => X0 + V * t;
+const plantX = ts => rootWalk(ts) + 0.3 * S;
+const FOOT_GAP = 0.06;
+const A_END = plantX(TW);           // the foot that has just landed at TW stays
+const R_END = A_END - FOOT_GAP / 2; // the body settles between the feet
+const pointTarget = () => boxes[2].position.clone().add(new THREE.Vector3(0, BOX * 0.3, 0.5));
+
+function walkFoot(t, offset) {
+  const c = t / T + offset, k = Math.floor(c), p = c - k;
+  const ts = (k - offset) * T;
+  if (p < STANCE) return new THREE.Vector3(plantX(ts), 0.02, 0);
+  const u = ease((p - STANCE) / (1 - STANCE));
+  return new THREE.Vector3(plantX(ts) + (plantX(ts + T) - plantX(ts)) * u, 0.02 + LIFT * Math.sin(Math.PI * u), 0);
+}
+
+function poseAt(t) {
+  t = ((t % LOOP) + LOOP) % LOOP;
+  const yaw = Math.PI / 2 - 0.78; // facing right, turned three-quarters toward camera
+  const facing = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
+  const side = new THREE.Vector3().crossVectors(UP, facing);
+  const pose = { yaw, lean: 0, hipLift: 0, feet: {}, hands: {}, point: { L: 0, R: 0 }, blink: 0 };
+  let walkAmt, phase;
+  const footZ = k => side.clone().multiplyScalar(k === 'L' ? 0.05 : -0.05);
+
+  if (t < TW) {
+    pose.root = new THREE.Vector3(rootWalk(t), 0, 0);
+    pose.feet.L = walkFoot(t, 0).add(footZ('L'));
+    pose.feet.R = walkFoot(t, 0.5).add(footZ('R'));
+    walkAmt = 1; phase = (t / T) * 2 * Math.PI;
+  } else {
+    const u = Math.min(1, (t - TW) / 0.45);
+    const eo = 1 - Math.pow(1 - u, 2);
+    pose.root = new THREE.Vector3(rootWalk(TW) + (R_END - rootWalk(TW)) * eo, 0, 0);
+    pose.feet.L = new THREE.Vector3(A_END, 0.02, 0).add(footZ('L'));
+    const bFrom = plantX(TW - T / 2), bTo = A_END - FOOT_GAP, su = ease(Math.min(1, (t - TW) / 0.4));
+    pose.feet.R = new THREE.Vector3(bFrom + (bTo - bFrom) * su, 0.02 + LIFT * 0.8 * Math.sin(Math.PI * su), 0).add(footZ('R'));
+    walkAmt = 1 - ease(u); phase = (TW / T) * 2 * Math.PI + u * Math.PI * 0.5;
+  }
+  pose.hipLift = -0.012 * (0.5 + 0.5 * Math.cos(2 * phase)) * walkAmt;
+  pose.lean = 0.07 * walkAmt;
+
+  // arms: swing against the legs while walking, rest at the sides
+  const restDown = (k, swing) => {
+    const sgn = k === 'L' ? 1 : -1;
+    const sh = new THREE.Vector3(pose.root.x, LEG * 0.97 + 0.47 * BODY_H, 0).addScaledVector(side, sgn * 0.14);
+    const dir = new THREE.Vector3(0, -1, 0).applyAxisAngle(side, -swing).addScaledVector(side, sgn * 0.12).normalize();
+    return sh.addScaledVector(dir, ARM * 0.93);
+  };
+  const sw = 0.5 * Math.sin(phase) * walkAmt;
+  pose.hands.L = restDown('L', -sw);
+  pose.hands.R = restDown('R', sw);
+
+  // point at box [2]: the right hand reaches along the line to it, with a small overshoot
+  const pIn = easeOutBack((t - 3.55) / 0.55), pOut = ease((t - 6.6) / 0.5);
+  const pt = Math.max(0, pIn - pOut);
+  if (pt > 0) {
+    const sh = new THREE.Vector3(pose.root.x, LEG * 0.97 + 0.47 * BODY_H, 0).addScaledVector(side, -0.14);
+    const to = pointTarget().sub(sh).normalize();
+    const reach = sh.clone().addScaledVector(to, ARM * 0.97);
+    pose.hands.R.lerp(reach, Math.min(1.05, pt));
+    pose.point.R = ease(Math.min(1, pt * 1.4));
+  }
+  // box [2] lights once the finger is on it
+  const lit = t > 4.05 && t < 7.0;
+  boxes[2].material.map = lit ? boxes[2].userData.lit : boxes[2].userData.plain;
+  boxes[2].scale.setScalar(lit ? 1 + 0.08 * Math.max(0, 1 - (t - 4.05) / 0.25) : 1);
+
+  // one blink while holding
+  const b = Math.abs(t - 5.3);
+  pose.blink = b < 0.09 ? 1 - b / 0.09 : 0;
+  return pose;
+}
+
+// ---------- run ----------
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+}
+addEventListener('resize', resize);
+resize();
+
+const q = new URLSearchParams(location.search);
+const speed = Number(q.get('speed') ?? 1);
+const FOLLOW = Q0.get('cx') === 'follow';
+window.renderAt = t => {
+  const pose = poseAt(t);
+  applyPose(pose);
+  if (FOLLOW) { cam.position.x = pose.root.x + 0.25; cam.updateMatrixWorld(); }
+  renderer.render(scene, cam);
+};
+if (q.has('t')) {
+  window.renderAt(Number(q.get('t')));
+} else {
+  const t0 = performance.now();
+  renderer.setAnimationLoop(() => window.renderAt((performance.now() - t0) / 1000 * speed));
+}
