@@ -169,15 +169,17 @@ function ik2(root, target, l1, l2, pole) {
 }
 
 // ---------- the rig: targets -> drawing ----------
-// pose = { root: Vector3 (ground point under the hips), yaw, lean, hipLift,
-//          feet: {L,R: Vector3 ankle}, hands: {L,R: Vector3 wrist}, point: {L,R: 0..1}, blink }
+// pose = { root: Vector3 (ground point under the hips), yaw, lean, roll?, hipLift,
+//          feet: {L,R: Vector3 ankle}, point: {L,R: 0..1}, blink,
+//          hands: {L,R: Vector3 wrist} or handsRel: {L,R: [forward, left, up] from the shoulder},
+//          kneePole?: {L,R: Vector3}, elbowRel?: {L,R: [forward, left, up] pole}, footYaw?: {L,R} }
 const UP = new THREE.Vector3(0, 1, 0);
 function applyPose(pose) {
   const facing = new THREE.Vector3(Math.sin(pose.yaw), 0, Math.cos(pose.yaw));
   const side = new THREE.Vector3().crossVectors(UP, facing); // character's left
 
   body.position.set(pose.root.x, LEG * 0.97 + pose.hipLift, pose.root.z);
-  body.rotation.set(pose.lean, pose.yaw, 0);
+  body.rotation.set(pose.lean, pose.yaw, pose.roll ?? 0);
   body.updateMatrixWorld(true);
   for (const e of eyes) e.scale.y = 0.021 * (1 - 0.92 * pose.blink);
 
@@ -187,17 +189,19 @@ function applyPose(pose) {
     // legs from under the body
     const hip = body.localToWorld(new THREE.Vector3(sgn * 0.052, 0.035, 0));
     const ankle = pose.feet[k];
-    const knee = ik2(hip, ankle, LEG * 0.5, LEG * 0.5, facing);
+    const knee = ik2(hip, ankle, LEG * 0.5, LEG * 0.5, pose.kneePole?.[k] ?? facing);
     drawLimb('leg' + k, [hip, knee, ankle], LIMB_LEG);
     feet[k].position.copy(ankle).addScaledVector(facing, 0.022);
     feet[k].position.y = Math.max(ankle.y, 0.017);
-    feet[k].rotation.y = pose.yaw - Math.PI / 2;
+    feet[k].rotation.y = (pose.footYaw?.[k] ?? pose.yaw) - Math.PI / 2;
 
     // arms from the body's sides, at its middle
     const s = 0.47;
     const shoulder = body.localToWorld(new THREE.Vector3(sgn * bodyHalfWidth(s) * 0.9, s * BODY_H, -0.01));
-    const wrist = pose.hands[k];
-    const elbowPole = facing.clone().multiplyScalar(-1).addScaledVector(side, sgn * 0.6).add(new THREE.Vector3(0, -0.4, 0));
+    const rel = v => facing.clone().multiplyScalar(v[0]).addScaledVector(side, v[1]).addScaledVector(UP, v[2]);
+    const wrist = pose.handsRel ? shoulder.clone().add(rel(pose.handsRel[k])) : pose.hands[k];
+    const elbowPole = pose.elbowRel ? rel(pose.elbowRel[k])
+      : facing.clone().multiplyScalar(-1).addScaledVector(side, sgn * 0.6).add(new THREE.Vector3(0, -0.4, 0));
     const elbow = ik2(shoulder, wrist, ARM * 0.5, ARM * 0.5, elbowPole);
     drawLimb('arm' + k, [shoulder, elbow, wrist], LIMB_ARM);
 
@@ -292,6 +296,63 @@ function poseAt(t) {
   return pose;
 }
 
+// ---------- a generated clip (Kimodo) -> the same pose targets ----------
+// Root and feet keep their world places, scaled so the human's hip height
+// becomes the bean's; arms are re-expressed in the body's own frame (forward,
+// left, up) so a gesture keeps its meaning on the bean's short arms.
+let CLIP = null;
+const TURN = 0.78;      // body turned toward camera, as in the reference
+const CLIP_X0 = -2.4;   // where the clip's origin lands on the stage
+async function loadClip(name) {
+  const d = await (await fetch(`/renders/bean/kimodo/${name}.json`)).json();
+  const ix = Object.fromEntries(d.joints.map((n, i) => [n, i]));
+  // Kimodo walks toward +z; turn the clip a quarter so that walks along the stage's +x
+  const V = (f, n) => { const [x, y, z] = d.frames[f][ix[n]]; return new THREE.Vector3(z, y, -x); };
+  const hip0 = d.frames.reduce((a, f) => a + f[ix.Hips][1], 0) / d.frames.length;
+  const armLen = V(0, 'LeftArm').distanceTo(V(0, 'LeftForeArm')) + V(0, 'LeftForeArm').distanceTo(V(0, 'LeftHand'));
+  CLIP = { d, ix, V, hip0, s: (LEG * 0.97) / hip0, sArm: (ARM * 0.97) / armLen, n: d.frames.length };
+}
+function clipPose(t) {
+  const { V, s, sArm, n, d } = CLIP;
+  const hold = 1.0;
+  const ft = ((t % (n / d.fps + hold)) + (n / d.fps + hold)) % (n / d.fps + hold);
+  const fi = Math.min(n - 1, ft * d.fps);
+  const f0 = Math.floor(fi), f1 = Math.min(n - 1, f0 + 1), a = fi - f0;
+  const P = nm => V(f0, nm).lerp(V(f1, nm), a);
+  const place = v => new THREE.Vector3(CLIP_X0 + v.x * s, v.y * s, v.z * s);
+
+  const hips = P('Hips'), neck = P('Neck1');
+  const sideH = P('LeftLeg').sub(P('RightLeg')).setY(0).normalize();
+  const faceH = new THREE.Vector3().crossVectors(sideH, UP).normalize();
+  const yawH = Math.atan2(faceH.x, faceH.z);
+  const spine = neck.clone().sub(hips).normalize();
+  // the human's own frame, to read gestures in
+  const frame = v => [v.dot(faceH), v.dot(sideH), v.y];
+
+  const pose = {
+    root: place(hips).setY(0),
+    yaw: yawH - TURN,
+    lean: Math.atan2(spine.dot(faceH), spine.y) - 0.06,
+    roll: -Math.atan2(spine.dot(sideH), spine.y),
+    hipLift: (hips.y - CLIP.hip0) * s,
+    feet: {}, handsRel: {}, elbowRel: {}, kneePole: {}, footYaw: {},
+    point: { L: 0, R: 0 }, blink: 0,
+  };
+  for (const [k, side] of [['L', 'Left'], ['R', 'Right']]) {
+    const ank = place(P(side + 'Foot'));
+    ank.y = Math.max(0.02, ank.y - 0.03);
+    pose.feet[k] = ank;
+    const toe = P(side + 'ToeBase').sub(P(side + 'Foot')).setY(0);
+    pose.footYaw[k] = Math.atan2(toe.x, toe.z);
+    const knee = P(side + 'Shin'), hip = P(side + 'Leg'), foot = P(side + 'Foot');
+    pose.kneePole[k] = knee.clone().sub(hip.clone().lerp(foot, 0.5));
+    const sh = P(side + 'Arm'), el = P(side + 'ForeArm'), wr = P(side + 'Hand');
+    pose.handsRel[k] = frame(wr.clone().sub(sh)).map(x => x * sArm);
+    pose.elbowRel[k] = frame(el.clone().sub(sh.clone().lerp(wr, 0.5)));
+  }
+  return pose;
+}
+
 // ---------- run ----------
 function resize() {
   const r = canvas.parentElement.getBoundingClientRect();
@@ -304,11 +365,15 @@ const q = new URLSearchParams(location.search);
 const speed = Number(q.get('speed') ?? 1);
 const FOLLOW = Q0.get('cx') === 'follow';
 window.renderAt = t => {
-  const pose = poseAt(t);
+  const pose = CLIP ? clipPose(t) : poseAt(t);
   applyPose(pose);
   if (FOLLOW) { cam.position.x = pose.root.x + 0.25; cam.updateMatrixWorld(); }
   renderer.render(scene, cam);
 };
+if (q.get('motion')) {
+  await loadClip(q.get('motion'));
+  document.getElementById('cap').textContent = `3D bean rig, unlit flat render — Kimodo clip "${q.get('motion')}" (${CLIP.d.text || 'blank prompt, path only'})`;
+}
 if (q.has('t')) {
   window.renderAt(Number(q.get('t')));
 } else {
