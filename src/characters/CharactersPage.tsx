@@ -8,8 +8,8 @@ import { Sparkles, Square, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as RMouseEvent, type MutableRefObject, type PointerEvent as RPointerEvent } from 'react';
 import { SettingsMenu, TopBar } from '../storyboard/AppChrome.tsx';
 import { createBean, type BeanStage } from '../../scripts/bean/rig.js';
-import { changedSince, charactersApi, pathOf, type Clip, type KimodoStatus, type PathKey, type Shot, type TakeInfo } from './api.ts';
-import { ShotTimeline, type Sel } from './ShotTimeline.tsx';
+import { changedSince, charactersApi, pathOf, type Clip, type KimodoStatus, type PathKey, type Pin, type Shot, type TakeInfo } from './api.ts';
+import { LIMB_NAME, ShotTimeline, type Sel } from './ShotTimeline.tsx';
 
 const HOLD = 1;
 const r3 = (v: number) => Math.round(v * 1000) / 1000;
@@ -171,7 +171,15 @@ export default function CharactersPage() {
   const duration = Math.max(takeDur, shotDur) + HOLD;
   const fps = clip?.fps ?? 30;
 
-  useEffect(() => { bean.current?.renderAt(Math.min(t, duration - 1e-3)); }, [t, loadedAt, duration, view, layoutTick]); // eslint-disable-line react-hooks/exhaustive-deps
+  // drawn now, not in an effect: the handles over the stage read where the bean's hands and feet are
+  const tc = Math.min(t, duration - 1e-3);
+  if (bean.current && shot) {
+    bean.current.setPins(shot.pins ?? []);
+    bean.current.setPath(shot.path ?? []);
+    bean.current.renderAt(tc);
+  }
+  const rigNow = shot ? bean.current?.rig() ?? null : null;
+  void loadedAt; void layoutTick;
 
   // playing: the clock runs and loops
   useEffect(() => {
@@ -252,6 +260,42 @@ export default function CharactersPage() {
     el.addEventListener('pointerup', up);
   };
 
+  // a hand or foot dragged on the stage: pinned where it is let go, at the playhead (or a pin moved)
+  const pinTo = (p: Pin): Pin => ({ ...p, ...bean.current!.pinToClip(p.limb, p.t, p.x, p.y) });
+  const dragPin = (e: RPointerEvent, limb: Pin['limb'], at: number | null) => {
+    e.stopPropagation();
+    if (e.button !== 0 || !shot) return;
+    // on the window: the limb's ring goes away once its pin holds it, mid-drag
+    const r = stage.current!.getBoundingClientRect();
+    let i = at ?? (shot.pins ?? []).findIndex(p => p.limb === limb && t >= p.t - 0.05 && t <= (p.to ?? p.t) + 0.05);
+    if (i >= 0) setSel({ kind: 'pin', i });
+    const time = r3(Math.round(t * 20) / 20);
+    let moved = false;
+    const move = (ev: PointerEvent) => {
+      const [x0, y0] = bean.current!.fromPx(ev.clientX - r.left, ev.clientY - r.top);
+      const x = r3(Math.round(x0 * 200) / 200), y = r3(Math.max(limb[1] === 'F' ? 0.02 : 0, Math.round(y0 * 200) / 200));
+      if (!moved) {
+        snapshot();
+        moved = true;
+        if (i < 0) {
+          i = (shotRef.current?.pins ?? []).length;
+          edit(s => ({ ...s, pins: [...(s.pins ?? []), { limb, t: time, x, y, k: [0, 0, 0], root: [0, 0], x0: 0, s: 0 }] }));
+          setSel({ kind: 'pin', i });
+          return;
+        }
+      }
+      edit(s => ({ ...s, pins: (s.pins ?? []).map((p, j) => j === i ? { ...p, x, y } : p) }));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      // where Kimodo's person should put that limb, worked out on the take that plays
+      if (moved) edit(s => ({ ...s, pins: (s.pins ?? []).map((p, j) => j === i ? pinTo(p) : p) }));
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
   const dblStage = (e: RMouseEvent<HTMLDivElement>) => {
     const b = bean.current;
     if (!b || !shot) return;
@@ -290,7 +334,11 @@ export default function CharactersPage() {
     if (!shot) return;
     setErr(null);
     try {
-      if (samples !== shot.samples) { dirty.current = true; shotRef.current = { ...shot, samples }; setShot(shotRef.current); }
+      // the pins worked out again on the take that plays now
+      const pins = bean.current && shot.pins?.length ? shot.pins.map(pinTo) : shot.pins;
+      dirty.current = true;
+      shotRef.current = { ...shot, samples, ...(pins ? { pins } : {}) };
+      setShot(shotRef.current);
       await save();
       const { job } = await charactersApi.generate(shot.name, samples);
       setStatus(s => ({ server: 'up', installed: true, loaded: s?.loaded, job }));
@@ -305,6 +353,7 @@ export default function CharactersPage() {
     if (sel.kind === 'seg') edit(s => s.motion.length > 1 ? { ...s, motion: s.motion.filter((_, j) => j !== sel.i) } : s);
     if (sel.kind === 'key') edit(s => ({ ...s, path: (s.path ?? []).filter((_, j) => j !== sel.i) }));
     if (sel.kind === 'lock') edit(s => ({ ...s, locks: (s.locks ?? []).filter((_, j) => j !== sel.i) }));
+    if (sel.kind === 'pin') edit(s => ({ ...s, pins: (s.pins ?? []).filter((_, j) => j !== sel.i) }));
     setSel(null);
   }, [sel, snapshot, edit]);
   useEffect(() => {
@@ -438,6 +487,22 @@ export default function CharactersPage() {
               <rect className="hit" x={x - 14} y={y - 6} width={28} height={50} />
             </g>;
           })}
+          {(shot.pins ?? []).map((p, i) => {
+            const [x, y] = toPx(p.x, p.y), w = bean.current!.pinWeight(p, tc), end = p.to ?? p.t;
+            return <g key={`pin${i}`} className={`ch-pinmark ${p.limb[1] === 'H' ? 'hand' : 'foot'}${sel?.kind === 'pin' && sel.i === i ? ' sel' : ''}`} style={{ opacity: 0.35 + 0.65 * w }}
+              onPointerDown={e => dragPin(e, p.limb, i)} onDoubleClick={e => e.stopPropagation()}>
+              <title>{`${LIMB_NAME[p.limb]} here at ${p.t.toFixed(2)}${end > p.t ? `–${end.toFixed(2)}` : ''} s. Drag to move it; Delete removes it.`}</title>
+              <circle cx={x} cy={y} r={8} />
+              <text x={x} y={y - 13}>{`${p.limb} ${p.t.toFixed(1)}`}</text>
+            </g>;
+          })}
+          {!playing && rigNow && (['LH', 'RH', 'LF', 'RF'] as const).filter(l => !(shot.pins ?? []).some(p => p.limb === l && bean.current!.pinWeight(p, tc) > 0.5)).map(l => {
+            const [x, y] = toPx(...(l[1] === 'H' ? rigNow.wrists : rigNow.ankles)[l[0] as 'L' | 'R']);
+            return <circle key={l} className={`ch-limb ${l[1] === 'H' ? 'hand' : 'foot'}`} cx={x} cy={y} r={7}
+              onPointerDown={e => dragPin(e, l, null)} onDoubleClick={e => e.stopPropagation()}>
+              <title>{`Drag the ${LIMB_NAME[l]} to pin it there at ${tc.toFixed(2)} s`}</title>
+            </circle>;
+          })}
         </svg>}
         {!shot && <div className="ch-empty">{err ?? (shots.length ? '' : 'No shots yet')}</div>}
         {prompt && <div className="ch-modal-back" onPointerDown={e => { e.stopPropagation(); if (e.target === e.currentTarget) setPrompt(null); }} onDoubleClick={e => e.stopPropagation()}>
@@ -470,7 +535,7 @@ export default function CharactersPage() {
       {shot && <ShotTimeline
         duration={duration} fps={fps} t={t} playing={playing}
         onSeek={v => { setPlaying(false); setT(v); }} onTogglePlay={() => setPlaying(p => !p)}
-        motion={shot.motion} keys={keys} locks={shot.locks ?? []} marks={clip ? bean.current?.marks ?? [] : []}
+        motion={shot.motion} keys={keys} locks={shot.locks ?? []} pins={shot.pins ?? []} marks={clip ? bean.current?.marks ?? [] : []}
         take={takeId} sel={sel} onSel={setSel} snapshot={snapshot} edit={edit} xAt={xAt}
         onEditPrompt={i => setPrompt({ i, text: shot.motion[i].text, sec: String(shot.motion[i].sec) })}
         onAddPrompt={() => { snapshot(); edit(s => ({ ...s, motion: [...s.motion, { text: 'A person stands still.', sec: 2 }] })); setPrompt({ i: shot.motion.length, text: 'A person stands still.', sec: '2' }); }}

@@ -49,6 +49,7 @@ if (shotName) {
 // for checks in the console
 window.poseOf = B.poseOf;
 window.renderAt = B.renderAt;
+window.stage = B;
 // a player page (player.js) runs the clock itself; this is what it gets
 window.bean = {
   name, about: B.about, duration: B.duration, fps: B.fps,

@@ -7,10 +7,24 @@ export interface BeanShot {
   motion: { text: string; sec: number }[];
   path?: { t: number; x: number }[];
   locks?: { from: number; to: number; take: string }[];
+  pins?: BeanPin[];
   beats?: Record<string, unknown>[];
   samples?: number;
   take?: string;
   [k: string]: unknown;
+}
+/** A hand or foot on a spot of the stage at a time (or held there until `to`). */
+export interface BeanPin {
+  limb: 'LH' | 'RH' | 'LF' | 'RF';
+  t: number;
+  to?: number;
+  x: number;
+  y: number;
+  /** the spot for Kimodo's person, in metres, in the space of a take placed at x0, s stage units a metre */
+  k: [number, number, number];
+  root: [number, number];
+  x0: number;
+  s: number;
 }
 export interface BeanClip {
   name?: string;
@@ -38,7 +52,11 @@ export interface BeanStage {
   setView(v: { cx: number; cy: number; viewH: number } | null): void;
   toPx(x: number, y: number): [number, number];
   fromPx(px: number, py: number): [number, number];
-  rig(): { root: [number, number]; hands: Record<'L' | 'R', [number, number]>; feet: Record<'L' | 'R', [number, number]>; top: number } | null;
+  rig(): { root: [number, number]; hands: Record<'L' | 'R', [number, number]>; feet: Record<'L' | 'R', [number, number]>; wrists: Record<'L' | 'R', [number, number]>; ankles: Record<'L' | 'R', [number, number]>; top: number } | null;
+  setPins(pins: BeanPin[] | null): void;
+  setPath(path: { t: number; x: number }[] | null): void;
+  pinWeight(pin: BeanPin, t: number): number;
+  pinToClip(limb: BeanPin['limb'], t: number, x: number, y: number): Pick<BeanPin, 'k' | 'root' | 'x0' | 's'>;
   dispose(): void;
 }
 export const TRAVEL_PER_METRE: number;

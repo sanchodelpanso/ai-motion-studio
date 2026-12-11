@@ -371,6 +371,8 @@ const _q = new THREE.Quaternion();
 // way the face is shown, cheated toward the camera. The body leans and bends
 // in the heading, so a lean reads across the screen; eyes, shoulders and hips
 // sit on it turned by the cheat.
+// where the last drawn pose put the shoulders, wrists and ankles (the editor's handles)
+const reached = { shoulder: {}, wrist: {}, ankle: {} };
 function applyPose(pose) {
   const hd = pose.heading ?? pose.yaw, faceAz = pose.yaw - hd;
   const facing = new THREE.Vector3(Math.sin(pose.yaw), 0, Math.cos(pose.yaw));
@@ -392,6 +394,7 @@ function applyPose(pose) {
     // rather than leave its foot behind
     const hip = onFace(sgn * HIP_X, HIP_IN, 0);
     const ankle = pose.feet[k];
+    reached.ankle[k] = ankle.clone();
     const legL = Math.max(LEG, hip.distanceTo(ankle) / 0.995);
     const knee = ik2(hip, ankle, legL * 0.5, legL * 0.5, pose.kneePole?.[k] ?? facing);
     drawLimb('leg' + k, [hip, knee, ankle], LIMB_LEG);
@@ -403,6 +406,7 @@ function applyPose(pose) {
 
     // arms from the body's sides, at the waist
     const shoulder = onFace(sgn * bodyHalfWidth(SH_S) * 0.85, SH_S * BODY_H, -0.01);
+    reached.shoulder[k] = shoulder.clone();
     const rel = v => facing.clone().multiplyScalar(v[0]).addScaledVector(side, v[1]).addScaledVector(UP, v[2]);
     let wrist = pose.handsOff ? shoulder.clone().add(pose.handsOff[k])
       : pose.handsRel ? shoulder.clone().add(rel(pose.handsRel[k])) : pose.hands[k];
@@ -426,12 +430,14 @@ function applyPose(pose) {
     (pose.free ??= {})[k] = wrist.clone();
     const reach = pose.reach?.[k];
     if (reach && reach.w > 0) {
-      wrist = wrist.clone().lerp(reach.to, reach.w);
+      // a pin is a point on the stage's plane: the hand stays at its own depth
+      wrist = wrist.clone().lerp(reach.flat ? reach.to.clone().setZ(wrist.z) : reach.to, reach.w);
       armL = Math.max(armL, wrist.distanceTo(shoulder) / 0.985);
     }
     // an arm holding a prop bends with its elbow down, whatever the clip's arm did
     const pole = reach?.w > 0 ? elbowPole.clone().lerp(side.clone().multiplyScalar(sgn * 0.3).add(new THREE.Vector3(0, -1, 0)), reach.w) : elbowPole;
     const elbow = ik2(shoulder, wrist, armL * 0.5, armL * 0.5, pole);
+    reached.wrist[k] = wrist.clone();
     drawLimb('arm' + k, [shoulder, elbow, wrist], LIMB_ARM, 2 * PX);
 
     // hand: palm at the wrist, turned along the forearm; the finger slides out to point
@@ -759,6 +765,8 @@ function clearSet() {
   STACK = null;
   if (SHOT?.carry) { scene.remove(SHOT.carry.mesh); SHOT.carry.mesh.material.dispose(); SHOT.carry.mesh.geometry.dispose(); }
   SHOT = null;
+  PINS = null;
+  PATH = null;
   label.visible = false;
   burst.visible = false;
   for (const b of boxes) { b.material.map = b.userData.plain; b.scale.setScalar(b.userData.base); }
@@ -784,7 +792,22 @@ function resize() {
 
 const duration = () => (CLIP ? CLIP.n / CLIP.d.fps + HOLD : SHOT ? (SHOT.sh.motion ?? []).reduce((a, g) => a + g.sec, 0) + HOLD : LOOP);
 const wrap = t => ((t % duration()) + duration()) % duration();
-const poseOf = t => (CLIP ? clipPose(t) : SHOT ? standPose(SHOT.stand) : poseAt(t));
+// with no take yet, the bean stands, carried along the path as the take will be (kimodo_gen.py's easing)
+let PATH = null;
+const pathNow = () => PATH ?? SHOT?.sh.path ?? [];
+function pathX(t) {
+  const k = pathNow();
+  if (!k.length) return SHOT?.stand ?? 0;
+  if (t <= k[0].t) return k[0].x;
+  for (let i = 1; i < k.length; i++) {
+    if (t <= k[i].t && k[i].t > k[i - 1].t) {
+      const u = (t - k[i - 1].t) / (k[i].t - k[i - 1].t);
+      return k[i - 1].x + (k[i].x - k[i - 1].x) * (u * u * (3 - 2 * u) * 0.35 + u * 0.65);
+    }
+  }
+  return k.at(-1).x;
+}
+const poseOf = t => (CLIP ? clipPose(t) : SHOT ? standPose(pathX(t)) : poseAt(t));
 // a carried prop: on the floor, then on the hands (tilted a little, front up),
 // gliding onto its place on the stack as the arms lift, then left there; the
 // hands are pulled onto its grips throughout, stretching like rubber hoses
@@ -842,9 +865,66 @@ function labelsAt(t) {
   }
 }
 
+// ---------- pins: a hand or foot on a spot of the stage at a time ----------
+// shot.pins = [{limb: LH|RH|LF|RF, t, to?, x, y, k, root, x0, s}]: the limb eases
+// onto (x, y) over PIN_EASE s before t, stays to `to` and lets go as slowly. The
+// take was asked for it too (kimodo_gen.py: k, root are the spot for Kimodo's
+// person, from pinToClip); here the bean's limb is put exactly on it.
+const PIN_EASE = 0.35;
+let PINS = null;
+const pinsNow = () => PINS ?? SHOT?.sh.pins ?? [];
+const pinWeight = (p, t) => ss(p.t - PIN_EASE, p.t, t) * (1 - ss(p.to ?? p.t, (p.to ?? p.t) + PIN_EASE, t));
+function pinsAt(pose, t) {
+  for (const p of pinsNow()) {
+    const w = pinWeight(p, t);
+    if (w <= 0) continue;
+    const k = p.limb[0], to = new THREE.Vector3(p.x, p.y, 0);
+    if (p.limb[1] === 'H') (pose.reach ??= {})[k] = { to, w, flat: true };
+    else if (pose.feet?.[k]) pose.feet[k] = pose.feet[k].clone().lerp(to.setZ(pose.feet[k].z).setY(Math.max(0.02, p.y)), w);
+  }
+}
+// Where a limb on (x, y) at time t is for Kimodo's person, in metres: the arm or
+// leg laid as the rig draws it, undone. A hand is measured from the shoulder (the
+// bean's arm is the person's, scaled by sArm), a foot from the ground. With no take
+// yet, a person of usual size standing where the path has the body.
+function pinToClip(limb, t, x, y) {
+  const k = limb[0], side = k === 'L' ? 'Left' : 'Right', hand = limb[1] === 'H';
+  const saved = PINS;
+  PINS = [];
+  const pose = poseOf(t);
+  applyPose(pose);
+  PINS = saved;
+  const bs = reached.shoulder[k];
+  let toV, rootV, x0, s;
+  if (CLIP) {
+    const { V, n, d } = CLIP;
+    const fi = Math.max(0, Math.min(n - 1, t * d.fps)), f0 = Math.floor(fi), f1 = Math.min(n - 1, f0 + 1), a = fi - f0;
+    const P = nm => V(f0, nm).lerp(V(f1, nm), a);
+    rootV = P('Hips');
+    if (hand) {
+      const sh = P(side + 'Arm');
+      toV = new THREE.Vector3(sh.x + (x - bs.x) / CLIP.sArm, sh.y + (y - bs.y) / CLIP.sArm, P(side + 'Hand').z);
+    } else {
+      toV = new THREE.Vector3((x - CLIP.x0) / CLIP.s, CLIP.footRest[side] + (Math.max(0.02, y) - 0.02) / CLIP.sV, P(side + 'Foot').z);
+    }
+    ({ x0, s } = CLIP);
+    const yaw = Number(opts.yaw ?? d.stageYaw ?? 90) * Math.PI / 180, c = Math.cos(yaw), sn = Math.sin(yaw);
+    const back = v => [v.x * c - v.z * sn, v.y, v.x * sn + v.z * c];
+    const r = back(rootV);
+    return { k: back(toV).map(v => Math.round(v * 1000) / 1000), root: [r[0], r[2]].map(v => Math.round(v * 1000) / 1000), x0, s };
+  }
+  // no take: Kimodo's axes straight (forward +z along the stage, the person's left +x)
+  s = TRAVEL_PER_METRE; x0 = pathNow()[0]?.x ?? SHOT?.stand ?? 0;
+  const hip0 = 0.94, sArm = (ARM * 0.97) / 0.56, sV = HIP_Y / hip0, lat = k === 'L' ? 0.16 : -0.16;
+  const rz = (pose.root.x - x0) / s;
+  const kk = hand ? [lat * 1.3, 1.3 + (y - bs.y) / sArm, rz + (x - bs.x) / sArm] : [lat * 0.6, 0.08 + (Math.max(0.02, y) - 0.02) / sV, (x - x0) / s];
+  return { k: kk.map(v => Math.round(v * 1000) / 1000), root: [0, Math.round(rz * 1000) / 1000], x0, s };
+}
+
 let lastPose = null;
 function renderAt(t) {
   const pose = poseOf(t);
+  pinsAt(pose, t);
   applyPose(pose);
   // props need the hands where the motion put them, then pull the hands onto them
   if (carryAt(pose, t)) applyPose(pose);
@@ -884,12 +964,24 @@ return {
   /** look at the stage another way ({cx, cy, viewH}), or null for the shot's frame */
   setView(v) { view = v; applyView(); },
   toPx, fromPx,
-  /** after renderAt: where the bean's root, hands and feet are on the stage */
+  /** after renderAt: where the bean's root, hands, feet, wrists and ankles are on the stage */
   rig() {
     if (!lastPose) return null;
     const p = v => [v.x, v.y];
-    return { root: p(lastPose.root), hands: { L: p(hands.L.position), R: p(hands.R.position) }, feet: { L: p(feet.L.position), R: p(feet.R.position) }, top: body.localToWorld(new THREE.Vector3(0, BODY_H, 0)).y };
+    const two = o => ({ L: p(o.L), R: p(o.R) });
+    return {
+      root: p(lastPose.root), hands: { L: p(hands.L.position), R: p(hands.R.position) }, feet: { L: p(feet.L.position), R: p(feet.R.position) },
+      wrists: two(reached.wrist), ankles: two(reached.ankle), top: body.localToWorld(new THREE.Vector3(0, BODY_H, 0)).y,
+    };
   },
+  /** the pins the rig draws (the shot's own, unless set here as the editor changes them) */
+  setPins(pins) { PINS = pins; },
+  /** the path the bean is carried along before it has a take (the shot's own, unless set here) */
+  setPath(path) { PATH = path; },
+  /** how strongly a pin holds its limb at a time, 0..1 */
+  pinWeight,
+  /** a limb on (x, y) at time t, for Kimodo's person: {k, root, x0, s} (the pin's fields) */
+  pinToClip,
   dispose() {
     scene.traverse(o => { o.geometry?.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m?.map?.dispose(); m?.dispose(); }); });
     renderer.dispose();

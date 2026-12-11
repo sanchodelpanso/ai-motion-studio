@@ -4,9 +4,11 @@
 import { Maximize2, Pause, Play, Plus } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { clampZoom, fitZoom, frameTimecode, rulerStep } from '../editor/timeline-math.ts';
-import type { Lock, PathKey, Shot } from './api.ts';
+import type { Lock, PathKey, Pin, Shot } from './api.ts';
 
-export type Sel = { kind: 'seg' | 'key' | 'lock'; i: number } | null;
+export type Sel = { kind: 'seg' | 'key' | 'lock' | 'pin'; i: number } | null;
+
+export const LIMB_NAME: Record<Pin['limb'], string> = { LH: 'left hand', RH: 'right hand', LF: 'left foot', RF: 'right foot' };
 
 interface Props {
   duration: number;
@@ -18,6 +20,7 @@ interface Props {
   motion: Shot['motion'];
   keys: PathKey[];
   locks: Lock[];
+  pins: Pin[];
   marks: { at: number; text: string }[];
   /** the take kept ranges are taken from (none: no range can be kept) */
   take: string | null;
@@ -195,6 +198,32 @@ export function ShotTimeline(p: Props) {
               p.edit(s => ({ ...s, locks: (s.locks ?? []).map((q, j) => j !== i ? q : side === 'from' ? { ...q, from: Math.min(v, q.to - 0.15) } : { ...q, to: Math.max(v, q.from + 0.15) }) }));
             })} />)}
           </div>)}
+        </div>
+      </div>
+      <div className="ch-tl-row">
+        <div className="ch-tl-gutter" title="Pins: a hand or foot held on a spot. Drag a hand or foot of the bean on the stage to pin it there at the playhead; here, drag a pin along the clock, or its right edge to hold it longer.">Pins</div>
+        <div className="ch-tl-track" onPointerDown={e => { p.onSel(null); seek(e); }}>
+          {p.pins.map((q, i) => {
+            const end = q.to ?? q.t;
+            return <div key={i} className={`ch-pin ${q.limb[1] === 'H' ? 'hand' : 'foot'}${isSel('pin', i) ? ' sel' : ''}`} style={{ left: X(q.t) - 8, width: Math.max(30, (end - q.t) * zoom + 16) }}
+              title={`${LIMB_NAME[q.limb]} at ${q.t.toFixed(2)}${end > q.t ? `–${end.toFixed(2)}` : ''} s`}
+              onPointerDown={e => {
+                p.onSel({ kind: 'pin', i });
+                const grab = T(e.clientX) - q.t, len = end - q.t;
+                drag(e, (t, first) => {
+                  if (first) p.snapshot();
+                  const nt = r3(Math.max(0, Math.min(p.duration, snap(t - grab, 0.05))));
+                  p.edit(s => ({ ...s, pins: (s.pins ?? []).map((v, j) => j === i ? { ...v, t: nt, ...(len > 0 ? { to: r3(nt + len) } : {}) } : v) }));
+                });
+              }}>
+              <span>{q.limb}</span>
+              <i className="ch-edge" onPointerDown={e => drag(e, (t, first) => {
+                if (first) p.snapshot();
+                const v = r3(snap(Math.max(q.t, Math.min(p.duration, t)), 0.05));
+                p.edit(s => ({ ...s, pins: (s.pins ?? []).map((w, j) => { if (j !== i) return w; const { to: _, ...rest } = w; return v > w.t ? { ...rest, to: v } : rest; }) }));
+              })} />
+            </div>;
+          })}
         </div>
       </div>
       <div className="ch-playhead" style={{ left: GUTTER + X(p.t) }} />

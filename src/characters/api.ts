@@ -1,10 +1,11 @@
 // The character editor's API (tools/vite-characters.ts): shots, their takes, and the Kimodo job that makes takes.
-import type { BeanClip, BeanShot } from '../../scripts/bean/rig.js';
+import type { BeanClip, BeanPin, BeanShot } from '../../scripts/bean/rig.js';
 
 export type Shot = BeanShot;
 export type Clip = BeanClip;
 export type PathKey = { t: number; x: number };
 export type Lock = { from: number; to: number; take: string };
+export type Pin = BeanPin;
 
 export interface TakeInfo {
   id: string;
@@ -21,6 +22,7 @@ export interface TakeInfo {
     motion?: { text: string; sec: number }[];
     path?: PathKey[];
     locks?: Lock[];
+    pins?: Pin[];
     note?: string;
   };
 }
@@ -78,15 +80,16 @@ export function pathOf(shot: Shot): PathKey[] {
   return [{ t: 0, x: a.start }, { t: a.walkSec ?? 2.6, x: a.stop ?? a.start }];
 }
 
-/** Whether what makes a take (prompts, path, kept ranges) differs between the shot and a take made from it. */
+/** Whether what makes a take (prompts, path, kept ranges, pins) differs between the shot and a take made from it. */
 export function changedSince(shot: Shot, take: TakeInfo | undefined): boolean {
   const m = take?.made;
   if (!m?.motion) return false;
   const r = (v: number) => Math.round(v * 1000) / 1000;
-  const norm = (motion: Shot['motion'], keys: PathKey[], locks: Lock[]) => JSON.stringify({
+  const norm = (motion: Shot['motion'], keys: PathKey[], locks: Lock[], pins: Pin[]) => JSON.stringify({
     motion: motion.map(g => [g.text, r(g.sec)]),
     keys: keys.map(k => [r(k.t), r(k.x)]),
     locks: locks.map(l => [r(l.from), r(l.to), l.take]),
+    pins: pins.map(p => [p.limb, r(p.t), r(p.to ?? p.t), r(p.x), r(p.y)]),
   });
-  return norm(shot.motion, pathOf(shot), shot.locks ?? []) !== norm(m.motion, m.path ?? [], m.locks ?? []);
+  return norm(shot.motion, pathOf(shot), shot.locks ?? [], shot.pins ?? []) !== norm(m.motion, m.path ?? [], m.locks ?? [], m.pins ?? []);
 }

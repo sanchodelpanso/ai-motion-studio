@@ -1,0 +1,53 @@
+{
+  "name": "reach-up",
+  "about": "Walks in, stops, and reaches up: the left hand pinned to a spot above the head.",
+  "camera": {
+    "viewH": 2.95,
+    "cx": 0,
+    "ground": 0.876
+  },
+  "set": {},
+  "motion": [
+    {
+      "text": "A person walks forward and stops.",
+      "sec": 3
+    },
+    {
+      "text": "A person reaches up high with the left hand and touches something above their head, then lowers the arm.",
+      "sec": 3
+    }
+  ],
+  "path": [
+    {
+      "t": 0,
+      "x": -2
+    },
+    {
+      "t": 2.6,
+      "x": 0
+    }
+  ],
+  "locks": [],
+  "samples": 1,
+  "pins": [
+    {
+      "limb": "LH",
+      "t": 4.3,
+      "x": 0.3,
+      "y": 0.945,
+      "k": [
+        0.163,
+        1.995,
+        5.062
+      ],
+      "root": [
+        0.002,
+        4.709
+      ],
+      "x0": -2,
+      "s": 0.44,
+      "to": 4.95
+    }
+  ],
+  "take": "t2"
+}

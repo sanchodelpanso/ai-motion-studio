@@ -19,7 +19,13 @@ A shot's motion is
                           keys at the same x; before the first key and after the
                           last it is free;
   locks:  [{from, to, take}]  ranges (shot seconds) kept as they are in an
-                          earlier take: the whole body is held to that take there.
+                          earlier take: the whole body is held to that take there;
+  pins:   [{limb, t, to?, x, y, k, root, x0, s}]  a hand or foot (LH RH LF RF) at a
+                          spot on the stage at a time, or held there until `to`. The
+                          editor's rig works out where that is for Kimodo's person
+                          (k, root: Kimodo metres in the space of a take placed at
+                          x0 with s stage units a metre); the rig also pulls the
+                          bean's limb exactly onto (x, y) when it draws.
 --text "" runs with a blank prompt (no encoder loaded): the motion then
 follows only the constraints (the root path).
 """
@@ -154,6 +160,81 @@ def lock_constraints(model, take_dir, locks, n, fps, device):
     return out
 
 
+PIN_JOINT = {"LH": "LeftHand", "RH": "RightHand", "LF": "LeftFoot", "RF": "RightFoot"}
+
+
+class PinConstraint:
+    """One joint held at a position over some frames, with where the body stands then.
+
+    Kimodo writes a joint's position relative to the root on the ground, so the root's
+    (x, z) is held at the same frames. Kimodo's own hand and foot constraints hold more:
+    the joint's turn, the root's height and its heading, a whole pose the editor does not
+    have. The post-processor passes over a constraint it does not know: a pin steers the
+    generation, and the rig puts the bean's limb exactly on the spot."""
+
+    name = "pin"
+
+    def __init__(self, skeleton, frame_indices, joint, positions, root2d):
+        self.skeleton, self.frame_indices, self.joint = skeleton, frame_indices, joint
+        self.positions, self.smooth_root_2d = positions, root2d
+        self.joint_idx = skeleton.bone_index[joint]
+
+    def update_constraints(self, data_dict, index_dict):
+        pairs = torch.stack([self.frame_indices, torch.full_like(self.frame_indices, self.joint_idx)], -1)
+        data_dict["global_joints_positions"].append(self.positions)
+        index_dict["global_joints_positions"].append(pairs)
+        data_dict["smooth_root_2d"].append(self.smooth_root_2d)
+        index_dict["smooth_root_2d"].append(self.frame_indices)
+
+    def crop_move(self, start, end):
+        m = (self.frame_indices >= start) & (self.frame_indices < end)
+        return PinConstraint(self.skeleton, self.frame_indices[m] - start, self.joint, self.positions[m], self.smooth_root_2d[m])
+
+
+def path_z_at(keys, t, origin):
+    """Where the path puts the root along Kimodo's z at a time (root_constraint's easing),
+    or None outside the path."""
+    if not keys or t < keys[0]["t"] - 1e-6 or t > keys[-1]["t"] + 1e-6:
+        return None
+    z = lambda k: (k["x"] - origin) / BEAN_PER_METRE
+    for a, b in zip(keys, keys[1:]):
+        if a["t"] - 1e-6 <= t <= b["t"] + 1e-6 and b["t"] > a["t"]:
+            u = (t - a["t"]) / (b["t"] - a["t"])
+            return z(a) + (z(b) - z(a)) * (u * u * (3 - 2 * u) * 0.35 + u * 0.65)
+    return z(keys[-1])
+
+
+def pin_constraints(model, pins, keys, origin, n, fps, device):
+    """A hand or foot on a spot: the editor's target for Kimodo's person, moved from the
+    take it was worked out on (placed at x0, s stage units a metre) to this take's origin."""
+    out = []
+    for p in pins or []:
+        joint = PIN_JOINT.get(p.get("limb"))
+        if not joint or not p.get("k"):
+            continue
+        f0 = max(0, min(n - 1, int(round(p["t"] * fps))))
+        f1 = max(f0, min(n - 1, int(round(p.get("to", p["t"]) * fps))))
+        x0, s = p.get("x0", origin), p.get("s", BEAN_PER_METRE)
+        move = lambda kz: (x0 + kz * s - origin) / BEAN_PER_METRE
+        kx, ky, kz = p["k"]
+        target = [kx, ky, move(kz)]
+        idx = list(range(f0, f1 + 1))
+        roots = []
+        for f in idx:
+            z = path_z_at(keys, f / fps, origin)
+            if z is not None:
+                roots.append([0.0, z])
+            elif p.get("root"):
+                roots.append([p["root"][0], move(p["root"][1])])
+            else:  # past the path's ends: the nearest key
+                k = keys[0] if keys and f / fps < keys[0]["t"] else keys[-1] if keys else {"x": origin}
+                roots.append([0.0, (k["x"] - origin) / BEAN_PER_METRE])
+        out.append(PinConstraint(model.skeleton, torch.tensor(idx), joint,
+                                 torch.tensor([target] * len(idx), dtype=torch.float32, device=device),
+                                 torch.tensor(roots, dtype=torch.float32, device=device)))
+    return out
+
+
 # ---------- picking a sample ----------
 
 
@@ -217,6 +298,7 @@ def generate_shot(model, shot, take_dir, *, steps=100, samples=None, seed=None, 
         if c is not None:
             constraints.append(c)
     constraints += lock_constraints(model, take_dir, shot.get("locks"), n, fps, device)
+    constraints += pin_constraints(model, shot.get("pins"), keys, origin, n, fps, device)
 
     k = int(samples or shot.get("samples") or 3)
     seed = int(seed if seed is not None else shot.get("seed") if shot.get("seed") is not None else np.random.randint(1, 1 << 30))
@@ -258,6 +340,7 @@ def generate_shot(model, shot, take_dir, *, steps=100, samples=None, seed=None, 
         "motion": [{"text": g["text"], "sec": g["sec"]} for g in segments],
         "path": keys,
         "locks": shot.get("locks") or [],
+        "pins": shot.get("pins") or [],
     }
     takes = []
     for i in range(k):
