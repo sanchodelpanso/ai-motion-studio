@@ -7,9 +7,16 @@
 import * as THREE from 'three';
 
 const INK = 0x2f383f, PAPER = 0xecebe5, LINE = 0x3b3c3a, GOLD = 0xe6b44c;
-const BODY_H = 0.56, BODY_R = 0.15, LEG = 0.43, ARM = 0.35;
-const LIMB_LEG = 0.0105, LIMB_ARM = 0.0085;
+// Proportions measured off the reference where its bean stands 244 px tall
+// (1 px = 2.95/720 units): a 175 px body on 70 px of leg, limbs 7 px thick.
+const PX = 2.95 / 720;
+const BODY_H = 175 * PX, HIP_Y = 70 * PX;   // body height; its bottom's height when standing
+const HIP_X = 0.066, HIP_IN = 0.035;          // legs leave the body's underside, 32 px apart
+const LEG = (HIP_Y + HIP_IN - 0.02) / 0.985;   // hip joint to ankle: nearly straight when standing
+const ARM = 0.33, SH_S = 0.56;                 // shoulders at the waist, 56% up the body
+const LIMB_LEG = 0.0145, LIMB_ARM = 0.014;
 const VIEW_H = 3.5, ASPECT = 16 / 9;
+const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 
 const canvas = document.querySelector('canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -203,69 +210,117 @@ function lightBox(i, age) {
 }
 
 // ---------- the bean ----------
-// Lathe profile: a superellipse, a little wider at the bottom than the top.
-const bodyHalfWidth = s => BODY_R * (1.07 - 0.14 * s);
-const profile = [];
-for (let k = 0; k <= 48; k++) {
-  const s = k / 48;
-  const u = Math.abs(2 * s - 1);
-  const x = bodyHalfWidth(s) * Math.pow(Math.max(0, 1 - Math.pow(u, 2.5)), 1 / 2.5);
-  profile.push(new THREE.Vector2(Math.max(x, 1e-4), s * BODY_H));
+// Body: a lathe through the reference's outline, traced off two near-front
+// frames (2.9 s and 5.0 s): [px below the top, half-width in px] of the 175 px
+// body. A round head 69 px wide, a waist of 60, a belly of 74, a round bottom.
+const OUTLINE_PX = [
+  [0, 0], [0.5, 6], [4, 17], [8, 22.5], [12, 26], [16, 29], [20, 31], [24, 33], [28, 34], [34, 34.3],
+  [42, 34], [48, 32.8], [56, 31.3], [64, 30.3], [72, 29.8], [82, 29.8], [90, 30.4], [98, 31.6], [106, 33.1],
+  [114, 34.7], [122, 36], [130, 36.8], [137, 37], [144, 36.3], [150, 34.5], [155, 32], [159, 29], [163, 25.5],
+  [167, 20.5], [171, 15], [174, 8], [175, 0],
+];
+// bottom to top, as the lathe wants it
+const outline = new THREE.SplineCurve(OUTLINE_PX.slice().reverse().map(([d, w]) => new THREE.Vector2(w * PX, (175 - d) * PX))).getPoints(160);
+const HALF = outline.map(p => [p.y / BODY_H, Math.max(p.x, 1e-4)]).sort((a, b) => a[0] - b[0]);
+// half-width at a height s (0 bottom .. 1 top)
+function bodyHalfWidth(s) {
+  let i = 1;
+  while (i < HALF.length - 1 && HALF[i][0] < s) i++;
+  const [s0, w0] = HALF[i - 1], [s1, w1] = HALF[i];
+  return w0 + (w1 - w0) * Math.min(1, Math.max(0, (s - s0) / ((s1 - s0) || 1)));
 }
+// Seen side-on the head sits 4-5 px ahead of the waist: the back runs straight
+// down and the front dips in at the waist, which makes it a bean, not a pill
+const fwd = s => 0.018 * ss(0.55, 0.85, s);
+const bodyGeo = new THREE.LatheGeometry(outline.map(p => new THREE.Vector2(Math.max(p.x, 1e-4), p.y)), 72);
+{
+  const p = bodyGeo.attributes.position;
+  for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + fwd(p.getY(i) / BODY_H));
+}
+// The body group turns with the way the motion heads (its lean and bean curve
+// read across the screen); the face and limbs sit on it turned toward the
+// camera by the cheat (applyPose)
 const body = new THREE.Group();
-body.rotation.order = 'YXZ';
-body.add(new THREE.Mesh(new THREE.LatheGeometry(profile, 64), ink));
+body.add(new THREE.Mesh(bodyGeo, ink));
 scene.add(body);
+// a point on the body's surface at height s and azimuth az (0 = straight ahead)
+const surface = (s, az, out = 0) => {
+  const r = bodyHalfWidth(s) + out;
+  return new THREE.Vector3(r * Math.sin(az), s * BODY_H, fwd(s) + r * Math.cos(az));
+};
 
-// eyes: white ovals on the body's surface; the far eye hides behind the body by depth alone
+// eyes: white ovals, 7 x 11 px, 19 px apart, 40 px below the top, as measured.
 // Each eye lies on the surface: pushed out a little and tilted with the
 // surface's slope, so its lower half does not sink into the narrowing top.
-const EYE_S = 0.78, EYE_AZ = 0.27;
-const radiusAt = s => bodyHalfWidth(s) * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(2 * s - 1), 2.5)), 1 / 2.5);
+const EYE_S = 0.77, EYE_AZ = 0.30, EYE_W = 3.5 * PX, EYE_H = 5.5 * PX;
 const eyeGeo = new THREE.CircleGeometry(1, 32);
-const eyes = [-1, 1].map(side => {
+const eyeTilt = -Math.atan((bodyHalfWidth(EYE_S + 0.01) - bodyHalfWidth(EYE_S - 0.01)) / (0.02 * BODY_H));
+const eyes = [-1, 1].map(() => {
   const e = new THREE.Mesh(eyeGeo, white);
-  const az = side * EYE_AZ;
-  const r = radiusAt(EYE_S) + 0.006;
-  const slope = (radiusAt(EYE_S + 0.01) - radiusAt(EYE_S - 0.01)) / (0.02 * BODY_H);
-  e.position.set(r * Math.sin(az), EYE_S * BODY_H, r * Math.cos(az));
   e.rotation.order = 'YXZ';
-  e.rotation.set(-Math.atan(-slope), az, 0);
-  e.scale.set(0.0145, 0.021, 1);
+  e.scale.set(EYE_W, EYE_H, 1);
   body.add(e);
   return e;
 });
+function placeEyes(faceAz, blink) {
+  eyes.forEach((e, i) => {
+    const az = faceAz + (i ? 1 : -1) * EYE_AZ;
+    e.position.copy(surface(EYE_S, az, 0.006));
+    e.rotation.set(eyeTilt, az, 0);
+    e.scale.y = EYE_H * (1 - 0.92 * blink);
+  });
+}
 
+// mitten hands, 15 px across with the thumb; feet 26 px long and flat
 const handGeo = new THREE.SphereGeometry(1, 20, 14);
 const fingerGeo = new THREE.CapsuleGeometry(0.0075, 0.038, 4, 8);
 const thumbGeo = new THREE.CapsuleGeometry(0.008, 0.012, 4, 8);
+const HAND = 1.3;
 function makeHand() {
   const g = new THREE.Group();
   const palm = new THREE.Mesh(handGeo, ink); palm.scale.set(0.021, 0.019, 0.016); g.add(palm);
   const thumb = new THREE.Mesh(thumbGeo, ink); thumb.position.set(0, 0.014, 0.004); thumb.rotation.z = 0.5; g.add(thumb);
   const finger = new THREE.Mesh(fingerGeo, ink); finger.rotation.z = -Math.PI / 2; g.add(finger);
   g.userData.finger = finger;
+  g.scale.setScalar(HAND);
   scene.add(g);
   return g;
 }
 const hands = { L: makeHand(), R: makeHand() };
+const FOOT = [0.054, 0.0165, 0.026];
 const feet = { L: new THREE.Mesh(handGeo, ink), R: new THREE.Mesh(handGeo, ink) };
-for (const f of Object.values(feet)) { f.scale.set(0.042, 0.017, 0.024); scene.add(f); }
+for (const f of Object.values(feet)) { f.scale.set(...FOOT); scene.add(f); }
 
 // limbs: rubber-hose tubes along a smooth curve through hip/knee/ankle or shoulder/elbow/wrist
+// An arm crossing in front of the body gets a thin paper-coloured outline, as
+// in the reference, so dark on dark still reads: a slightly fatter tube drawn
+// after the body and before the arm, writing no depth. Over the paper it is
+// paper-coloured, so only where it lies over the body does it show (its
+// start, at the shoulder, is inside the body and hidden).
+const halo = new THREE.MeshBasicMaterial({ color: PAPER, depthWrite: false });
 const limbs = {};
-function drawLimb(key, pts, radius) {
+function drawLimb(key, pts, radius, edge = 0) {
   const old = limbs[key];
   if (old) { scene.remove(old); old.geometry.dispose(); }
   const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
   const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, radius, 8), ink);
   scene.add(m);
   limbs[key] = m;
+  if (edge) {
+    const oldH = limbs[key + 'H'];
+    if (oldH) { scene.remove(oldH); oldH.geometry.dispose(); }
+    const h = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, radius + edge, 8), halo);
+    h.renderOrder = 1;
+    m.renderOrder = 2;
+    scene.add(h);
+    limbs[key + 'H'] = h;
+  }
   // round caps where the tube starts and ends
   for (const [i, p] of [[0, pts[0]], [1, pts[pts.length - 1]]]) {
     const capKey = key + i;
     if (!limbs[capKey]) { limbs[capKey] = new THREE.Mesh(handGeo, ink); limbs[capKey].scale.setScalar(radius); scene.add(limbs[capKey]); }
     limbs[capKey].position.copy(p);
+    limbs[capKey].renderOrder = edge ? 2 : 0;
   }
 }
 
@@ -288,30 +343,43 @@ function ik2(root, target, l1, l2, pole) {
 //          or handsOff: {L,R: Vector3 from the shoulder, stage axes}, elbowOff?: {L,R: Vector3 pole},
 //          kneePole?: {L,R: Vector3}, elbowRel?: {L,R: [forward, left, up] pole}, footYaw?: {L,R} }
 const UP = new THREE.Vector3(0, 1, 0);
+const _q = new THREE.Quaternion();
+// pose.heading: the way the motion goes (the clip's own facing); pose.yaw: the
+// way the face is shown, cheated toward the camera. The body leans and bends
+// in the heading, so a lean reads across the screen; eyes, shoulders and hips
+// sit on it turned by the cheat.
 function applyPose(pose) {
+  const hd = pose.heading ?? pose.yaw, faceAz = pose.yaw - hd;
   const facing = new THREE.Vector3(Math.sin(pose.yaw), 0, Math.cos(pose.yaw));
   const side = new THREE.Vector3().crossVectors(UP, facing); // character's left
+  const hF = new THREE.Vector3(Math.sin(hd), 0, Math.cos(hd)), hS = new THREE.Vector3().crossVectors(UP, hF);
 
-  body.position.set(pose.root.x, LEG * 0.97 + pose.hipLift, pose.root.z);
-  body.rotation.set(pose.lean, pose.yaw, pose.roll ?? 0);
+  body.position.set(pose.root.x, HIP_Y + pose.hipLift, pose.root.z);
+  body.quaternion.setFromAxisAngle(hS, pose.lean)
+    .multiply(_q.setFromAxisAngle(hF, pose.roll ?? 0))
+    .multiply(_q.setFromAxisAngle(UP, hd));
   body.updateMatrixWorld(true);
-  for (const e of eyes) e.scale.y = 0.021 * (1 - 0.92 * pose.blink);
+  placeEyes(faceAz, pose.blink);
+  const onFace = (x, y, z) => body.localToWorld(new THREE.Vector3(x, y, z).applyAxisAngle(UP, faceAz));
 
   shadow.position.x = pose.root.x;
 
   for (const [k, sgn] of [['L', 1], ['R', -1]]) {
-    // legs from under the body
-    const hip = body.localToWorld(new THREE.Vector3(sgn * 0.052, 0.035, 0));
+    // legs from under the body; a short rubber-hose leg stretches straight
+    // rather than leave its foot behind
+    const hip = onFace(sgn * HIP_X, HIP_IN, 0);
     const ankle = pose.feet[k];
-    const knee = ik2(hip, ankle, LEG * 0.5, LEG * 0.5, pose.kneePole?.[k] ?? facing);
+    const legL = Math.max(LEG, hip.distanceTo(ankle) / 0.995);
+    const knee = ik2(hip, ankle, legL * 0.5, legL * 0.5, pose.kneePole?.[k] ?? facing);
     drawLimb('leg' + k, [hip, knee, ankle], LIMB_LEG);
-    feet[k].position.copy(ankle).addScaledVector(facing, 0.022);
-    feet[k].position.y = Math.max(ankle.y, 0.017);
-    feet[k].rotation.y = (pose.footYaw?.[k] ?? pose.yaw) - Math.PI / 2;
+    // the ankle sits over the foot's back quarter
+    const fy = pose.footYaw?.[k] ?? pose.yaw;
+    feet[k].position.copy(ankle).add(new THREE.Vector3(Math.sin(fy), 0, Math.cos(fy)).multiplyScalar(FOOT[0] * 0.5));
+    feet[k].position.y = Math.max(ankle.y - 0.004, FOOT[1]);
+    feet[k].rotation.y = fy - Math.PI / 2;
 
-    // arms from the body's sides, at its middle
-    const s = 0.47;
-    const shoulder = body.localToWorld(new THREE.Vector3(sgn * bodyHalfWidth(s) * 0.9, s * BODY_H, -0.01));
+    // arms from the body's sides, at the waist
+    const shoulder = onFace(sgn * bodyHalfWidth(SH_S) * 0.85, SH_S * BODY_H, -0.01);
     const rel = v => facing.clone().multiplyScalar(v[0]).addScaledVector(side, v[1]).addScaledVector(UP, v[2]);
     let wrist = pose.handsOff ? shoulder.clone().add(pose.handsOff[k])
       : pose.handsRel ? shoulder.clone().add(rel(pose.handsRel[k])) : pose.hands[k];
@@ -338,16 +406,18 @@ function applyPose(pose) {
       wrist = wrist.clone().lerp(reach.to, reach.w);
       armL = Math.max(armL, wrist.distanceTo(shoulder) / 0.985);
     }
-    const elbow = ik2(shoulder, wrist, armL * 0.5, armL * 0.5, elbowPole);
-    drawLimb('arm' + k, [shoulder, elbow, wrist], LIMB_ARM);
+    // an arm holding a prop bends with its elbow down, whatever the clip's arm did
+    const pole = reach?.w > 0 ? elbowPole.clone().lerp(side.clone().multiplyScalar(sgn * 0.3).add(new THREE.Vector3(0, -1, 0)), reach.w) : elbowPole;
+    const elbow = ik2(shoulder, wrist, armL * 0.5, armL * 0.5, pole);
+    drawLimb('arm' + k, [shoulder, elbow, wrist], LIMB_ARM, 2 * PX);
 
     // hand: palm at the wrist, turned along the forearm; the finger slides out to point
     const hand = hands[k];
     // hands on a prop are drawn over it, as in the reference
     const top = !!(reach && reach.w > 0.01);
-    hand.traverse(o => { if (o.isMesh) { o.material = top ? inkTop : ink; o.renderOrder = top ? 7 : 0; } });
+    hand.traverse(o => { if (o.isMesh) { o.material = top ? inkTop : ink; o.renderOrder = top ? 7 : 2; } });
     const fore = wrist.clone().sub(elbow).normalize();
-    hand.position.copy(wrist).addScaledVector(fore, 0.012);
+    hand.position.copy(wrist).addScaledVector(fore, 0.012 * HAND);
     hand.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), fore);
     const f = hand.userData.finger;
     f.visible = pose.point[k] > 0.02;
@@ -406,7 +476,7 @@ function poseAt(t) {
   // arms: swing against the legs while walking, rest at the sides
   const restDown = (k, swing) => {
     const sgn = k === 'L' ? 1 : -1;
-    const sh = new THREE.Vector3(pose.root.x, LEG * 0.97 + 0.47 * BODY_H, 0).addScaledVector(side, sgn * 0.14);
+    const sh = new THREE.Vector3(pose.root.x, HIP_Y + SH_S * BODY_H, 0).addScaledVector(side, sgn * 0.14);
     const dir = new THREE.Vector3(0, -1, 0).applyAxisAngle(side, -swing).addScaledVector(side, sgn * 0.12).normalize();
     return sh.addScaledVector(dir, ARM * 0.93);
   };
@@ -418,7 +488,7 @@ function poseAt(t) {
   const pIn = easeOutBack((t - 3.55) / 0.55), pOut = ease((t - 6.6) / 0.5);
   const pt = Math.max(0, pIn - pOut);
   if (pt > 0) {
-    const sh = new THREE.Vector3(pose.root.x, LEG * 0.97 + 0.47 * BODY_H, 0).addScaledVector(side, -0.14);
+    const sh = new THREE.Vector3(pose.root.x, HIP_Y + SH_S * BODY_H, 0).addScaledVector(side, -0.14);
     const to = pointTarget().sub(sh).normalize();
     const reach = sh.clone().addScaledVector(to, ARM * 0.97);
     pose.hands.R.lerp(reach, Math.min(1.05, pt));
@@ -436,20 +506,24 @@ function poseAt(t) {
 }
 
 // ---------- a generated clip (Kimodo) -> the same pose targets ----------
-// Root and feet keep their world places, scaled so the human's hip height
-// becomes the bean's. Arms keep their stage directions, scaled to the bean's
-// short arms: the body is turned toward the camera for the look, but a point
-// "ahead" must still point across the screen, not at the viewer.
+// Root and feet keep their world places. Across the ground they are scaled so
+// the human's hip height becomes TRAVEL units, upward so it becomes the bean's
+// hip height: the short-legged bean covers the stage a person would, with
+// strides wide for its legs, as the reference's bean walks (its legs stretch a
+// little at full stride). Arms keep their stage directions, scaled to the
+// bean's short arms: the face is turned toward the camera for the look, but a
+// point "ahead" must still point across the screen, not at the viewer.
 let CLIP = null;
-// The body is cheated halfway toward the camera, as in the reference: walking
-// right (90°) it shows three-quarters (45°); a clip facing the camera stays so.
-const CHEAT = 0.5;
-// and never more than 45° from the camera, so both eyes stay on the face
-const MAX_TURN = Math.PI / 4;
-const MAX_LEAN = 0.7;
+const TRAVEL = 0.417;
+// The face is cheated toward the camera, as in the reference: walking right
+// (90°) the eyes show turned 27°; a clip facing the camera stays so. The
+// body's lean and curve stay in the way it heads.
+const CHEAT = 0.3;
+// and never more than ~29° from the camera, so both eyes stay on the face
+const MAX_TURN = 0.5;
+const MAX_LEAN = 0.7, MAX_BACK = 0.15;
 const HOLD = 1.0;       // a clip holds its last frame this long before it loops
 const CLIP_X0 = -2.4;   // where the clip's origin lands on the stage (a shot moves it)
-const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 async function loadClip(name) {
   // a built player page carries its data in window.BEAN_DATA (build-player.mjs)
   const d = window.BEAN_DATA?.clips?.[name] ?? await (await fetch(`/renders/bean/kimodo/${name}.json`)).json();
@@ -459,50 +533,100 @@ async function loadClip(name) {
   const yawDeg = Number(new URLSearchParams(location.search).get('yaw') ?? d.stageYaw ?? 90);
   const c = Math.cos(yawDeg * Math.PI / 180), sn = Math.sin(yawDeg * Math.PI / 180);
   const V = (f, n) => { const [x, y, z] = d.frames[f][ix[n]]; return new THREE.Vector3(x * c + z * sn, y, -x * sn + z * c); };
-  const hip0 = d.frames.reduce((a, f) => a + f[ix.Hips][1], 0) / d.frames.length;
+  const n = d.frames.length;
+  const hip0 = d.frames.reduce((a, f) => a + f[ix.Hips][1], 0) / n;
   const armLen = V(0, 'LeftArm').distanceTo(V(0, 'LeftForeArm')) + V(0, 'LeftForeArm').distanceTo(V(0, 'LeftHand'));
-  CLIP = { d, ix, V, hip0, armLen, s: (LEG * 0.97) / hip0, sArm: (ARM * 0.97) / armLen, n: d.frames.length, x0: CLIP_X0 };
+  // the way the hips face, per frame, smoothed over half a second: the hips
+  // swing a little with each step, and the face and feet should not
+  const raw = Array.from({ length: n }, (_, f) => { const sd = V(f, 'LeftLeg').sub(V(f, 'RightLeg')); return Math.atan2(-sd.z, sd.x); });
+  for (let f = 1; f < n; f++) raw[f] = raw[f - 1] + Math.atan2(Math.sin(raw[f] - raw[f - 1]), Math.cos(raw[f] - raw[f - 1]));
+  const heading = raw.map((_, f) => { let a = 0, k = 0; for (let g = Math.max(0, f - 7); g <= Math.min(n - 1, f + 7); g++) { a += raw[g]; k++; } return a / k; });
+  // a planted foot's ankle height
+  const footRest = side => { const ys = d.frames.map((_, f) => V(f, side + 'Foot').y).sort((a, b) => a - b); return ys[Math.floor(ys.length * 0.05)]; };
+  // the spine's usual tilt in this clip (its median, about upright): the
+  // bean's lean counts from there
+  const tilt = Array.from({ length: n }, (_, f) => {
+    const sp = V(f, 'Neck1').sub(V(f, 'Hips')).normalize();
+    return Math.atan2(sp.x * Math.sin(heading[f]) + sp.z * Math.cos(heading[f]), sp.y);
+  });
+  // walking speed (m/s), smoothed: a walking bean tips forward into its stride
+  const speed = Array.from({ length: n }, (_, f) => {
+    const a = Math.max(0, f - 8), b = Math.min(n - 1, f + 8);
+    return V(b, 'Hips').sub(V(a, 'Hips')).setY(0).length() * d.fps / Math.max(1, b - a);
+  });
+  CLIP = {
+    d, ix, V, hip0, armLen, heading, speed, n, x0: CLIP_X0,
+    s: TRAVEL / hip0, sV: HIP_Y / hip0, sArm: (ARM * 0.97) / armLen,
+    footRest: { Left: footRest('Left'), Right: footRest('Right') },
+    tilt0: tilt.slice().sort((a, b) => a - b)[Math.floor(n / 2)],
+  };
 }
+// cartoon acting, as in the reference: a walk tips the body forward, and
+// hanging arms splay out to clear the belly
+const WALK_LEAN = 0.12, SPLAY = 0.22;
 function clipPose(t) {
-  const { V, s, sArm, n, d } = CLIP;
+  const { V, s, sV, sArm, n, d } = CLIP;
   const hold = HOLD;
   const ft = ((t % (n / d.fps + hold)) + (n / d.fps + hold)) % (n / d.fps + hold);
   const fi = Math.min(n - 1, ft * d.fps);
   const f0 = Math.floor(fi), f1 = Math.min(n - 1, f0 + 1), a = fi - f0;
   const P = nm => V(f0, nm).lerp(V(f1, nm), a);
-  const place = v => new THREE.Vector3(CLIP.x0 + v.x * s, v.y * s, v.z * s);
+  const place = v => new THREE.Vector3(CLIP.x0 + v.x * s, v.y * sV, v.z * s);
 
   const hips = P('Hips'), neck = P('Neck1');
-  const sideH = P('LeftLeg').sub(P('RightLeg')).setY(0).normalize();
-  const faceH = new THREE.Vector3().crossVectors(sideH, UP).normalize();
-  const yawH = Math.atan2(faceH.x, faceH.z);
+  const hd = CLIP.heading[f0] + (CLIP.heading[f1] - CLIP.heading[f0]) * a;
+  const hF = new THREE.Vector3(Math.sin(hd), 0, Math.cos(hd)), hS = new THREE.Vector3().crossVectors(UP, hF);
+  const wrapped = Math.atan2(Math.sin(hd), Math.cos(hd));
   const spine = neck.clone().sub(hips).normalize();
 
   const pose = {
     root: place(hips).setY(0),
-    yaw: Math.max(-MAX_TURN, Math.min(MAX_TURN, yawH * CHEAT)),
-    // a bean bent more than ~40° reads as falling over: deeper bends are left to the arms
-    lean: Math.min(MAX_LEAN, Math.atan2(spine.dot(faceH), spine.y) - 0.06),
-    roll: -Math.atan2(spine.dot(sideH), spine.y),
-    hipLift: (hips.y - CLIP.hip0) * s,
+    heading: hd,
+    yaw: hd - wrapped + Math.max(-MAX_TURN, Math.min(MAX_TURN, wrapped * CHEAT)),
+    // a bean bent more than ~40° forward or ~9° back reads as falling over:
+    // the rest of a deep bend or a reach overhead is left to the arms
+    lean: Math.max(-MAX_BACK, Math.min(MAX_LEAN, Math.atan2(spine.dot(hF), spine.y) - CLIP.tilt0
+      + WALK_LEAN * ss(0.3, 1.1, CLIP.speed[f0] + (CLIP.speed[f1] - CLIP.speed[f0]) * a))),
+    roll: -Math.atan2(spine.dot(hS), spine.y),
+    hipLift: (hips.y - CLIP.hip0) * sV,
     feet: {}, handsOff: {}, elbowOff: {}, kneePole: {}, footYaw: {},
     point: { L: 0, R: 0 }, blink: 0,
   };
+  // feet: along the heading as the clip has them; their sideways spread turned
+  // with the face, so hips and feet stay in one frame and the legs never cross
+  const faceSide = new THREE.Vector3().crossVectors(UP, new THREE.Vector3(Math.sin(pose.yaw), 0, Math.cos(pose.yaw)));
   for (const [k, side] of [['L', 'Left'], ['R', 'Right']]) {
-    const ank = place(P(side + 'Foot'));
-    ank.y = Math.max(0.02, ank.y - 0.03);
+    const foot = P(side + 'Foot');
+    const ank = place(foot), off = ank.clone().sub(pose.root).setY(0);
+    ank.copy(pose.root).addScaledVector(hF, off.dot(hF)).addScaledVector(faceSide, off.dot(hS));
+    ank.y = 0.02 + Math.max(0, foot.y - CLIP.footRest[side]) * sV;
     pose.feet[k] = ank;
-    const toe = P(side + 'ToeBase').sub(P(side + 'Foot')).setY(0);
+    const toe = P(side + 'ToeBase').sub(foot).setY(0);
     pose.footYaw[k] = Math.atan2(toe.x, toe.z);
-    const knee = P(side + 'Shin'), hip = P(side + 'Leg'), foot = P(side + 'Foot');
+    const knee = P(side + 'Shin'), hip = P(side + 'Leg');
     pose.kneePole[k] = knee.clone().sub(hip.clone().lerp(foot, 0.5));
     const sh = P(side + 'Arm'), el = P(side + 'ForeArm'), wr = P(side + 'Hand');
-    pose.handsOff[k] = wr.clone().sub(sh).multiplyScalar(sArm);
-    pose.elbowOff[k] = el.clone().sub(sh.clone().lerp(wr, 0.5));
+    // arms too: along the heading as the clip has them, their sideways reach
+    // turned with the face, and pushed out the further down the hand hangs
+    const out = k === 'L' ? 1 : -1;
+    const turn = (v, splay) => {
+      const lat = v.dot(hS) * out + splay * Math.max(0, -v.y);
+      return hF.clone().multiplyScalar(v.dot(hF)).addScaledVector(faceSide, lat * out).setY(v.y);
+    };
+    pose.handsOff[k] = turn(wr.clone().sub(sh).multiplyScalar(sArm), SPLAY);
+    pose.elbowOff[k] = turn(el.clone().sub(sh.clone().lerp(wr, 0.5)), 0);
     // Kimodo's fingers stay in a relaxed rest pose, so a pointing finger is read
     // from the arm: straight and raised to about shoulder height
     const ext = wr.distanceTo(sh) / CLIP.armLen, up = (wr.y - sh.y) / CLIP.armLen;
     pose.point[k] = ss(0.86, 0.96, ext) * ss(-0.6, -0.3, up);
+  }
+  // a stride wider than the short legs reach dips the body a little (a walk's
+  // bob) rather than stretch a leg more than 5%
+  const reach = LEG * 1.05;
+  for (const [k, sgn] of [['L', 1], ['R', -1]]) {
+    const hip = pose.root.clone().addScaledVector(faceSide, sgn * HIP_X), a = pose.feet[k];
+    const h2 = (a.x - hip.x) ** 2 + (a.z - hip.z) ** 2;
+    if (h2 < reach * reach) pose.hipLift = Math.min(pose.hipLift, a.y + Math.sqrt(reach * reach - h2) - HIP_IN - HIP_Y);
   }
   if (SHOT) shotBeats(pose, fi, ft);
   return pose;

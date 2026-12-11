@@ -79,8 +79,10 @@ def main():
         generate(model, Root2DConstraintSet, seed_everything, args, c)
 
 
-# bean units per metre of the generated person (bean hip height / human hip height);
-# bean.js measures the exact one per clip and lines the clip up at the walk's end
+# stage units the bean travels per metre the generated person walks (TRAVEL 0.417
+# / a human hip height of ~0.95 m); the bean's own legs are shorter, so it takes
+# wide strides for them. bean.js measures the exact one per clip and lines the
+# clip up at the walk's end
 BEAN_PER_METRE = 0.44
 
 
