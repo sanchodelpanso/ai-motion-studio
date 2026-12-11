@@ -38,6 +38,7 @@ function frameView(viewH, cx = CX, groundAt = 0.876) {
 }
 
 const ink = new THREE.MeshBasicMaterial({ color: INK });
+const inkTop = new THREE.MeshBasicMaterial({ color: INK, transparent: true, depthTest: false, depthWrite: false });
 const white = new THREE.MeshBasicMaterial({ color: 0xf6f5f1 });
 
 // ---------- set: ground line, contact shadow, boxes ----------
@@ -108,6 +109,66 @@ function layoutBoxes({ x0, gap, size }) {
     m.position.set(x0 + i * gap, plane / 2 - plane * 9.5 / 256, -0.5);
   });
 }
+
+// slabs: a rounded plank with a dark outline and a soft lower band, like the
+// reference's stack; size = outer width and height in stage units
+const SLAB_FILL = { white: ['#f1efe8', 'rgba(80,80,70,0.08)'], blue: ['#5779a8', 'rgba(20,40,80,0.16)'], gold: ['#daaa5f', 'rgba(150,90,10,0.16)'] };
+const slabTexs = {};
+function slabTex(color) {
+  return slabTexs[color] ??= canvasTex(512, 147, (g, w, h) => {
+    const [fill, band] = SLAB_FILL[color] ?? SLAB_FILL.white;
+    g.beginPath();
+    g.roundRect(5.5, 5.5, w - 11, h - 11, 14);
+    g.fillStyle = fill;
+    g.fill();
+    g.save(); g.clip();
+    g.fillStyle = band;
+    g.fillRect(0, h * 0.62, w, h);
+    g.restore();
+    g.lineWidth = 9;
+    g.strokeStyle = '#3b3c3a';
+    g.stroke();
+  });
+}
+function makeSlab(color, [w, h]) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: slabTex(color), transparent: true }));
+  scene.add(m);
+  return m;
+}
+let STACK = null;
+function layoutStack(st) {
+  const [w, h] = st.slab;
+  // alternate slabs sit a little left and right, the bottom one to the left
+  const at = i => new THREE.Vector3(st.x + (i % 2 ? 1 : -1) * st.stagger, h / 2 + i * h, -0.5);
+  const slabs = st.colors.map((c, i) => { const m = makeSlab(c, st.slab); m.position.copy(at(i)); return m; });
+  STACK = { ...st, slabs, at };
+}
+
+// a hand-lettered label with a curved arrow, e.g. PUSH over the stack
+function labelTex(text) {
+  return canvasTex(512, 256, (g, w, h) => {
+    g.strokeStyle = g.fillStyle = '#3b3c3a';
+    g.lineWidth = 7; g.lineCap = 'round';
+    g.beginPath();
+    g.arc(w * 0.56, h * 0.98, w * 0.36, Math.PI * 1.13, Math.PI * 1.72);
+    g.stroke();
+    // arrowhead at the arc's right end
+    const a = Math.PI * 1.72, ex = w * 0.56 + Math.cos(a) * w * 0.36, ey = h * 0.98 + Math.sin(a) * w * 0.36;
+    const tx = -Math.sin(a), ty = Math.cos(a);
+    g.beginPath();
+    g.moveTo(ex - tx * 26 - ty * 16, ey - ty * 26 + tx * 16); g.lineTo(ex, ey); g.lineTo(ex - tx * 26 + ty * 16, ey - ty * 26 - tx * 16);
+    g.stroke();
+    g.save();
+    g.translate(w * 0.27, h * 0.4); g.rotate(-0.5);
+    g.font = '600 54px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", sans-serif';
+    g.textAlign = 'center';
+    g.fillText(text, 0, 0);
+    g.restore();
+  });
+}
+const label = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.36), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0 }));
+label.visible = false;
+scene.add(label);
 
 // a box lighting up: it pops, a ring opens and short rays fan out above it
 const goldLine = () => new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, depthWrite: false });
@@ -270,11 +331,21 @@ function applyPose(pose) {
       armL = Math.max(ARM, len / 0.985);
       pose.point[k] = Math.max(pose.point[k], aim.w);
     }
+    // reach: pull the wrist onto a point (a held prop's grip), stretching as needed
+    (pose.free ??= {})[k] = wrist.clone();
+    const reach = pose.reach?.[k];
+    if (reach && reach.w > 0) {
+      wrist = wrist.clone().lerp(reach.to, reach.w);
+      armL = Math.max(armL, wrist.distanceTo(shoulder) / 0.985);
+    }
     const elbow = ik2(shoulder, wrist, armL * 0.5, armL * 0.5, elbowPole);
     drawLimb('arm' + k, [shoulder, elbow, wrist], LIMB_ARM);
 
     // hand: palm at the wrist, turned along the forearm; the finger slides out to point
     const hand = hands[k];
+    // hands on a prop are drawn over it, as in the reference
+    const top = !!(reach && reach.w > 0.01);
+    hand.traverse(o => { if (o.isMesh) { o.material = top ? inkTop : ink; o.renderOrder = top ? 7 : 0; } });
     const fore = wrist.clone().sub(elbow).normalize();
     hand.position.copy(wrist).addScaledVector(fore, 0.012);
     hand.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), fore);
@@ -375,6 +446,7 @@ let CLIP = null;
 const CHEAT = 0.5;
 // and never more than 45° from the camera, so both eyes stay on the face
 const MAX_TURN = Math.PI / 4;
+const MAX_LEAN = 0.7;
 const HOLD = 1.0;       // a clip holds its last frame this long before it loops
 const CLIP_X0 = -2.4;   // where the clip's origin lands on the stage (a shot moves it)
 const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
@@ -409,7 +481,8 @@ function clipPose(t) {
   const pose = {
     root: place(hips).setY(0),
     yaw: Math.max(-MAX_TURN, Math.min(MAX_TURN, yawH * CHEAT)),
-    lean: Math.atan2(spine.dot(faceH), spine.y) - 0.06,
+    // a bean bent more than ~40° reads as falling over: deeper bends are left to the arms
+    lean: Math.min(MAX_LEAN, Math.atan2(spine.dot(faceH), spine.y) - 0.06),
     roll: -Math.atan2(spine.dot(sideH), spine.y),
     hipLift: (hips.y - CLIP.hip0) * s,
     feet: {}, handsOff: {}, elbowOff: {}, kneePole: {}, footYaw: {},
@@ -445,8 +518,41 @@ async function loadShot(name) {
   const { V, s, d, n } = CLIP;
   if (sh.camera) frameView(sh.camera.viewH ?? VIEW_H, Q0.has('cx') ? CX : sh.camera.cx ?? 0, sh.camera.ground ?? 0.876);
   if (sh.set?.boxes) layoutBoxes(sh.set.boxes);
-  // the clip is placed so its walk ends where the shot says the actor stops
-  if (sh.actor?.stop != null) CLIP.x0 = sh.actor.stop - V(d.walkEndFrame ?? 0, 'Hips').x * s;
+  boxes.forEach(b => { b.visible = !!sh.set?.boxes; });
+  if (sh.set?.stack) layoutStack(sh.set.stack);
+  // the clip is placed so its (last) walk ends where the shot says the actor stops
+  const stop = sh.actor?.stop ?? sh.actor?.moves?.at(-1)?.to;
+  if (stop != null) CLIP.x0 = stop - V(d.walkEndFrame ?? 0, 'Hips').x * s;
+
+  // a prop picked up and placed: picked when the hands are lowest in the pick
+  // segment, placed when they are highest in the place segment
+  let carry = null, labels = [];
+  const handY = f => (V(f, 'LeftHand').y + V(f, 'RightHand').y) / 2;
+  const extreme = (seg, better) => {
+    let best = seg.start;
+    for (let f = seg.start; f < seg.start + seg.frames; f++) if (better(handY(f), handY(best))) best = f;
+    return best;
+  };
+  const pick = (sh.beats ?? []).find(b => b.do === 'pick'), place = (sh.beats ?? []).find(b => b.do === 'place');
+  if (pick && place && STACK) {
+    const p = sh.set.props[pick.prop], size = STACK.slab, mesh = makeSlab(p.color, size);
+    const segP = d.segments[place.segment];
+    carry = {
+      mesh, size,
+      rest: { x: p.x, y: size[1] / 2, ang: 0 },
+      target: (({ x, y }) => ({ x, y, ang: 0 }))(STACK.at(STACK.slabs.length)),
+      pick: extreme(d.segments[pick.segment], (a, b) => a < b) / d.fps,
+      place: extreme(segP, (a, b) => a > b) / d.fps,
+      lift: segP.start / d.fps,
+    };
+  }
+  for (const b of sh.beats ?? []) {
+    if (b.do !== 'label' || !STACK) continue;
+    const top = STACK.at(STACK.slabs.length + (carry ? 1 : 0));
+    label.material.map = labelTex(b.text);
+    label.material.needsUpdate = true;
+    labels.push({ at: (b.when === 'place' && carry ? carry.place : Number(b.at ?? 0)) + 0.15, x: STACK.x - 0.12, y: top.y + 0.2 });
+  }
 
   const aims = [], lights = [];
   for (const b of sh.beats ?? []) {
@@ -477,7 +583,7 @@ async function loadShot(name) {
     const by = aims.find(a => a.box === b.box);
     lights.push({ box: b.box, at: b.when === 'aim' && by ? by.arrive : Number(b.at ?? 0) });
   }
-  SHOT = { sh, aims, lights };
+  SHOT = { sh, aims, lights, carry, labels };
 }
 function shotBeats(pose, fi, ft) {
   const f0 = Math.floor(fi), a = fi - f0;
@@ -505,9 +611,69 @@ const q = new URLSearchParams(location.search);
 const speed = Number(q.get('speed') ?? 1);
 const FOLLOW = Q0.get('cx') === 'follow';
 window.poseOf = t => (CLIP ? clipPose(t) : poseAt(t)); // for checks
+// a carried prop: on the floor, then on the hands (tilted a little, front up),
+// gliding onto its place on the stack as the arms lift, then left there; the
+// hands are pulled onto its grips throughout, stretching like rubber hoses
+const TILT = 0.22;
+function carryAt(pose, t) {
+  const c = SHOT?.carry;
+  if (!c) return false;
+  t = ((t % window.bean.duration) + window.bean.duration) % window.bean.duration;
+  const [w, h] = c.size, m = c.mesh;
+  // the hands close over the slab's top edge, near its back end
+  const grips = P => {
+    const dir = new THREE.Vector3(Math.cos(P.ang), Math.sin(P.ang), 0), up = new THREE.Vector3(-dir.y, dir.x, 0);
+    const back = new THREE.Vector3(P.x, P.y, 0).addScaledVector(dir, -w / 2).addScaledVector(up, 0.42 * h);
+    return { R: back.clone().addScaledVector(dir, 0.2 * w), L: back.clone().addScaledVector(dir, 0.36 * w) };
+  };
+  let P, wReach, held = false;
+  if (t < c.pick) {
+    P = c.rest;
+    wReach = ss(c.pick - 0.6, c.pick, t);
+  } else if (t < c.place) {
+    // where the hands would hold it: grips' middle at 28% from the back end
+    const mid = pose.free.L.clone().add(pose.free.R).multiplyScalar(0.5);
+    const ang = TILT * ss(c.pick, c.pick + 0.5, t);
+    const held0 = { x: mid.x + Math.cos(ang) * 0.22 * w, y: mid.y + Math.sin(ang) * 0.22 * w, ang };
+    // toward a point above its place, then down onto it, so it clears the stack's edge
+    const u = ss(c.lift, c.place, t), over = 0.16 * (1 - ss(0.7, 1, u));
+    P = { x: held0.x + (c.target.x - held0.x) * u, y: held0.y + (c.target.y + over - held0.y) * u, ang: held0.ang * (1 - u) };
+    wReach = 1;
+    held = true;
+  } else {
+    // set down with a tiny settle
+    P = { ...c.target, y: c.target.y + 0.025 * (1 - ss(0, 0.12, t - c.place)) };
+    wReach = 1 - ss(c.place, c.place + 0.3, t);
+  }
+  m.position.set(P.x, P.y, held ? 0.3 : t < c.pick ? 0.1 : -0.5);
+  m.rotation.z = P.ang;
+  m.material.depthTest = !held;
+  m.renderOrder = held ? 5 : 0;
+  const g = grips(P);
+  pose.reach = {
+    L: { to: g.L.setZ(pose.free.L.z), w: wReach },
+    R: { to: g.R.setZ(pose.free.R.z), w: wReach },
+  };
+  return wReach > 0;
+}
+function labelsAt(t) {
+  for (const l of SHOT?.labels ?? []) {
+    const age = t - l.at;
+    label.visible = age > 0;
+    if (!label.visible) continue;
+    const u = ss(0, 0.35, age);
+    label.material.opacity = u;
+    label.position.set(l.x - 0.04 * (1 - u), l.y, -0.4);
+    label.scale.setScalar(0.9 + 0.1 * u);
+  }
+}
+
 window.renderAt = t => {
   const pose = CLIP ? clipPose(t) : poseAt(t);
   applyPose(pose);
+  // props need the hands where the motion put them, then pull the hands onto them
+  if (carryAt(pose, t)) applyPose(pose);
+  labelsAt(((t % window.bean.duration) + window.bean.duration) % window.bean.duration);
   if (FOLLOW) { cam.position.x = pose.root.x + 0.25; cam.updateMatrixWorld(); }
   renderer.render(scene, cam);
 };
@@ -534,6 +700,10 @@ window.bean = {
   fps: CLIP?.d.fps ?? 30,
   segments: (CLIP?.d.segments ?? []).map(g => ({ text: g.text, from: g.start / CLIP.d.fps, to: (g.start + g.frames) / CLIP.d.fps })),
   lights: (SHOT?.lights ?? []).map(l => ({ box: l.box, at: l.at })),
+  marks: [
+    ...(SHOT?.lights ?? []).map(l => ({ at: l.at, text: `box [${l.box}] lights` })),
+    ...(SHOT?.carry ? [{ at: SHOT.carry.pick, text: 'picks the slab up' }, { at: SHOT.carry.place, text: 'sets it on the stack' }] : []),
+  ],
   renderAt: window.renderAt,
   resize,
 };

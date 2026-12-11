@@ -85,10 +85,20 @@ BEAN_PER_METRE = 0.44
 
 
 def clip_from_shot(shot):
-    """A shot's motion: its timed prompts, and a walk from actor.start to actor.stop."""
+    """A shot's motion: its timed prompts, and a walk from actor.start to actor.stop,
+    or several moves: actor.moves = [{to, sec: [from, until]}] in stage units and
+    shot seconds (the body is free between them, e.g. to bend and pick something up)."""
     a = shot.get("actor", {})
     walk_units = a.get("stop", 0) - a.get("start", 0)
+    if a.get("moves"):
+        x, moves = a.get("start", 0), []
+        for m in a["moves"]:
+            moves.append({"from": (x - a["start"]) / BEAN_PER_METRE, "to": (m["to"] - a["start"]) / BEAN_PER_METRE,
+                          "sec": m["sec"]})
+            x = m["to"]
+        walk_units = 0
     return {
+        "moves": moves if a.get("moves") else None,
         "name": shot["name"],
         "segments": shot["motion"],
         "walk": max(0.0, walk_units / BEAN_PER_METRE),
@@ -112,7 +122,13 @@ def best_sample(pj, names, c, seg_frames):
     ix = {n: i for i, n in enumerate(names)}
     starts = np.cumsum([0] + seg_frames)
     scores = np.zeros(pj.shape[0])
+    hands = lambda f0, f1: (pj[:, f0:f1, ix["LeftHand"], 1] + pj[:, f0:f1, ix["RightHand"], 1]) / 2
     for b in c.get("beats", []):
+        g = b.get("segment", 0)
+        if b.get("do") == "pick":  # hands down to the floor: the lower the better
+            scores -= hands(starts[g], starts[g + 1]).min(axis=1)
+        if b.get("do") == "place":  # hands up high: the higher the better
+            scores += hands(starts[g], starts[g + 1]).max(axis=1)
         if b.get("do") != "aim":
             continue
         side = "Right" if b.get("hand", "R") == "R" else "Left"
@@ -139,7 +155,28 @@ def generate(model, Root2DConstraintSet, seed_everything, args, c):
     walk, walk_sec = c.get("walk", 0.0), c.get("walkSec", 2.6)
     walk_end = min(n - 1, int(round(walk_sec * fps)))
     constraints = []
-    if walk > 0:
+    if c.get("moves"):
+        # each move: ease from its start to its end along +z over its seconds; between
+        # moves and after the last the body stays where it got to (a person picking
+        # something up or reaching for a shelf otherwise walks off toward it)
+        idx, zs = [], []
+        for k, m in enumerate(c["moves"]):
+            f0, f1 = (int(round(v * fps)) for v in m["sec"])
+            for f in range(f0, min(f1, n - 1) + 1, 3):
+                u = (f - f0) / max(1, f1 - f0)
+                e = u * u * (3 - 2 * u) * 0.35 + u * 0.65
+                idx.append(f)
+                zs.append(m["from"] + (m["to"] - m["from"]) * e)
+            nxt = int(round(c["moves"][k + 1]["sec"][0] * fps)) if k + 1 < len(c["moves"]) else n
+            for f in range(f1 + 6, nxt - 2, 6):
+                idx.append(f)
+                zs.append(m["to"])
+        idx = np.array(idx)
+        path = np.stack([np.zeros(len(zs)), np.array(zs)], -1).astype(np.float32)
+        constraints.append(Root2DConstraintSet(model.skeleton, torch.tensor(idx), torch.tensor(path, device=args.device)))
+        walk_end = min(n - 1, int(round(c["moves"][-1]["sec"][1] * fps)))
+        walk = c["moves"][-1]["to"]
+    elif walk > 0:
         # root path on the ground (x, z): ease in, cover the distance, ease out, then hold
         idx = np.arange(0, walk_end + 1, 3) if c.get("pathOnlyWhileWalking") else np.arange(0, n, 3)
         t = np.clip(idx / (walk_sec * fps), 0, 1)

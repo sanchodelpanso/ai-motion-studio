@@ -17,7 +17,7 @@ const nameEl = document.createElement('b');
 nameEl.textContent = B.name;
 $('about').append(nameEl, ` — ${B.about}`);
 
-// timeline: one span per prompt, a hold span to the end, gold ticks where a box lights
+// timeline: one span per prompt, a hold span to the end, gold ticks at the beats (a box lights, a prop is picked up or set down)
 const pct = s => `${(100 * s) / B.duration}%`;
 const spans = [...B.segments, { text: 'hold', from: B.segments.at(-1)?.to ?? 0, to: B.duration }]
   .filter(g => g.to > g.from)
@@ -31,11 +31,11 @@ const spans = [...B.segments, { text: 'hold', from: B.segments.at(-1)?.to ?? 0, 
     track.insertBefore(el, track.firstChild);
     return { g, el };
   });
-for (const l of B.lights) {
+for (const k of B.marks) {
   const el = document.createElement('div');
   el.className = 'tick';
-  el.title = `box [${l.box}] lights at ${l.at.toFixed(2)} s`;
-  el.style.left = pct(l.at);
+  el.title = `${k.text} at ${k.at.toFixed(2)} s`;
+  el.style.left = pct(k.at);
   track.appendChild(el);
 }
 
