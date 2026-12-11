@@ -375,10 +375,12 @@ let CLIP = null;
 const CHEAT = 0.5;
 // and never more than 45° from the camera, so both eyes stay on the face
 const MAX_TURN = Math.PI / 4;
+const HOLD = 1.0;       // a clip holds its last frame this long before it loops
 const CLIP_X0 = -2.4;   // where the clip's origin lands on the stage (a shot moves it)
 const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 async function loadClip(name) {
-  const d = await (await fetch(`/renders/bean/kimodo/${name}.json`)).json();
+  // a built player page carries its data in window.BEAN_DATA (build-player.mjs)
+  const d = window.BEAN_DATA?.clips?.[name] ?? await (await fetch(`/renders/bean/kimodo/${name}.json`)).json();
   const ix = Object.fromEntries(d.joints.map((n, i) => [n, i]));
   // Kimodo's people face +z. stageYaw turns the clip on the stage: 90° (default)
   // walks along +x, 0° faces the camera; ?yaw= overrides it for a look.
@@ -391,7 +393,7 @@ async function loadClip(name) {
 }
 function clipPose(t) {
   const { V, s, sArm, n, d } = CLIP;
-  const hold = 1.0;
+  const hold = HOLD;
   const ft = ((t % (n / d.fps + hold)) + (n / d.fps + hold)) % (n / d.fps + hold);
   const fi = Math.min(n - 1, ft * d.fps);
   const f0 = Math.floor(fi), f1 = Math.min(n - 1, f0 + 1), a = fi - f0;
@@ -438,7 +440,7 @@ function clipPose(t) {
 // kimodo_gen.py --shot, which writes renders/bean/kimodo/<name>.json
 let SHOT = null;
 async function loadShot(name) {
-  const sh = await (await fetch(`/scripts/bean/shots/${name}.json`)).json();
+  const sh = window.BEAN_DATA?.shots?.[name] ?? await (await fetch(`/scripts/bean/shots/${name}.json`)).json();
   await loadClip(sh.name);
   const { V, s, d, n } = CLIP;
   if (sh.camera) frameView(sh.camera.viewH ?? VIEW_H, Q0.has('cx') ? CX : sh.camera.cx ?? 0, sh.camera.ground ?? 0.876);
@@ -509,9 +511,11 @@ window.renderAt = t => {
   if (FOLLOW) { cam.position.x = pose.root.x + 0.25; cam.updateMatrixWorld(); }
   renderer.render(scene, cam);
 };
-if (q.get('shot')) {
-  await loadShot(q.get('shot'));
-  document.getElementById('cap').textContent = `3D bean rig, unlit flat render — shot "${q.get('shot')}": ${SHOT.sh.about}`;
+const cap = document.getElementById('cap');
+const shotName = q.get('shot') ?? window.BEAN_DATA?.shot;
+if (shotName) {
+  await loadShot(shotName);
+  if (cap) cap.textContent = `3D bean rig, unlit flat render — shot "${shotName}": ${SHOT.sh.about}`;
   // the reference plays just its own version of the beat, on a loop
   const vid = document.querySelector('video'), r = SHOT.sh.reference;
   if (vid && r) {
@@ -520,9 +524,22 @@ if (q.get('shot')) {
   }
 } else if (q.get('motion')) {
   await loadClip(q.get('motion'));
-  document.getElementById('cap').textContent = `3D bean rig, unlit flat render — Kimodo clip "${q.get('motion')}" (${CLIP.d.text || 'blank prompt, path only'})`;
+  if (cap) cap.textContent = `3D bean rig, unlit flat render — Kimodo clip "${q.get('motion')}" (${CLIP.d.text || 'blank prompt, path only'})`;
 }
-if (q.has('t')) {
+// a player page (player.js) runs the clock itself; this is what it gets
+window.bean = {
+  name: shotName ?? q.get('motion') ?? 'procedural',
+  about: SHOT?.sh.about ?? CLIP?.d.text ?? '',
+  duration: CLIP ? CLIP.n / CLIP.d.fps + HOLD : LOOP,
+  fps: CLIP?.d.fps ?? 30,
+  segments: (CLIP?.d.segments ?? []).map(g => ({ text: g.text, from: g.start / CLIP.d.fps, to: (g.start + g.frames) / CLIP.d.fps })),
+  lights: (SHOT?.lights ?? []).map(l => ({ box: l.box, at: l.at })),
+  renderAt: window.renderAt,
+  resize,
+};
+if (window.BEAN_PLAYER) {
+  // the player drives renderAt
+} else if (q.has('t')) {
   window.renderAt(Number(q.get('t')));
 } else {
   const t0 = performance.now();
