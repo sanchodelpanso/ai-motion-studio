@@ -9,6 +9,10 @@
 // GET    /api/characters/<c>/shots/<name>/takes/<id>     one take: joint positions per frame (the rig reads them)
 // DELETE /api/characters/<c>/shots/<name>/takes/<id>     deletes a take, unless a kept range of the shot reads it
 // POST   /api/characters/<c>/shots/<name>/generate {samples?, steps?}  makes takes from the saved shot (one job at a time)
+// GET    /api/characters/voice/<board>/<scene>              a board scene's narration: the voice track, the scene's span
+//                                                           on it, and its words (estimated times, from the scene's start)
+// A shot of several actors (shot.actors) keeps each actor's takes in a folder of its own: the takes and generate
+// routes above under /shots/<name>/actors/<actor>/…, and GET /shots/<name> answers {shot, takes: [], actors: {<id>: takes}}.
 // GET    /api/characters/job                             the Kimodo server and its current or last job
 // POST   /api/characters/job/cancel                      stops the job at its next step
 import { existsSync } from 'node:fs';
@@ -26,7 +30,9 @@ const TAKE = /^t\d+[a-z]?$/;
 
 const shotsDir = (c: string) => path.join(DATA_ROOT, 'library', 'characters', c, 'shots');
 const shotFile = (c: string, name: string) => path.join(shotsDir(c), `${name}.json`);
-const takesDir = (c: string, name: string) => path.join(DATA_ROOT, 'renders', 'characters', c, name);
+const takesDir = (c: string, name: string, actor?: string) => path.join(DATA_ROOT, 'renders', 'characters', c, name, ...(actor ? [actor] : []));
+type Actor = { id: string; take?: string; locks?: { take: string }[] };
+const actorsOf = (shot: Shot) => ((shot as { actors?: Actor[] }).actors ?? []);
 
 interface Shot {
   name: string;
@@ -47,8 +53,8 @@ async function readShot(c: string, name: string): Promise<Shot> {
 }
 
 /** A shot's takes, newest first, with what made each (prompts, path, locks, seed, sample score). */
-async function takesOf(c: string, name: string) {
-  const dir = takesDir(c, name);
+async function takesOf(c: string, name: string, actor?: string) {
+  const dir = takesDir(c, name, actor);
   const files = existsSync(dir) ? (await readdir(dir)).filter(f => f.endsWith('.json') && TAKE.test(f.slice(0, -5))) : [];
   const takes = await Promise.all(files.map(async f => {
     const id = f.slice(0, -5);
@@ -61,6 +67,26 @@ async function takesOf(c: string, name: string) {
   }));
   const num = (id: string) => [Number(id.match(/\d+/)![0]), id.slice(-1)] as const;
   return takes.sort((a, b) => num(b.id)[0] - num(a.id)[0] || (num(a.id)[1] < num(b.id)[1] ? -1 : 1));
+}
+
+/** A scene's narration on the board's voice track: its clips one after another, their words from the audio analysis. */
+async function voiceOf(board: string, scene: string) {
+  const dir = path.join(DATA_ROOT, 'renders', 'voice', board);
+  const file = path.join(dir, 'manifest.json');
+  if (!existsSync(file)) throw fail(404, `Board ${board} has no voice track.`);
+  const m = await readJson<{ track: string; clips: { id: string; start: number; slot: number; text: string }[] }>(file);
+  const clips = m.clips.filter(c => c.id.split('__')[0] === scene);
+  if (!clips.length) throw fail(404, `No narration for scene ${scene}.`);
+  const from = clips[0].start, to = Math.max(...clips.map(c => c.start + c.slot));
+  const analysed = existsSync(path.join(dir, 'analysis')) ? await readdir(path.join(dir, 'analysis')) : [];
+  const words: { text: string; at: number; end: number }[] = [];
+  for (const c of clips) {
+    const f = analysed.find(n => n.startsWith(`${c.id}.`) && n.endsWith('.json'));
+    const a = f ? await readJson<{ words?: { text: string; start: number; end: number }[] }>(path.join(dir, 'analysis', f)).catch(() => null) : null;
+    const r = (x: number) => Math.round(x * 1000) / 1000;
+    for (const w of a?.words ?? []) words.push({ text: w.text, at: r(c.start + w.start - from), end: r(c.start + w.end - from) });
+  }
+  return { url: `/renders/voice/${board}/${m.track}`, from, to, words, lines: clips.map(c => ({ at: Math.round((c.start - from) * 1000) / 1000, text: c.text })) };
 }
 
 const BLANK = (name: string): Shot => ({
@@ -78,9 +104,12 @@ async function route(req: IncomingMessage, res: ServerResponse, url: string): Pr
   if (url === '/api/characters/job' && req.method === 'GET') return reply(res, 200, await kimodoStatus());
   if (url === '/api/characters/job/cancel' && req.method === 'POST') return reply(res, 200, { job: await cancelTakes() });
 
-  const m = url.match(/^\/api\/characters\/([a-z0-9-]+)\/shots(?:\/([^/]+)(?:\/(generate|takes)(?:\/([^/]+))?)?)?$/);
+  const v = url.match(/^\/api\/characters\/voice\/([a-z0-9][a-z0-9-]{0,63})\/([a-z0-9][a-z0-9-]{0,47})$/);
+  if (v && req.method === 'GET') return reply(res, 200, await voiceOf(v[1], v[2]));
+
+  const m = url.match(/^\/api\/characters\/([a-z0-9-]+)\/shots(?:\/([^/]+)(?:\/actors\/([a-z0-9-]+))?(?:\/(generate|takes)(?:\/([^/]+))?)?)?$/);
   if (!m) throw fail(404, 'No such route.');
-  const [, c, name, sub, take] = m;
+  const [, c, name, actor, sub, take] = m;
   if (!CHARACTERS.includes(c)) throw fail(404, `No character ${c}.`);
   const body = async <T>() => (req.method === 'GET' ? {} : JSON.parse((await readBody(req)) || '{}')) as T;
 
@@ -111,7 +140,15 @@ async function route(req: IncomingMessage, res: ServerResponse, url: string): Pr
   }
 
   if (!sub) {
-    if (req.method === 'GET') return reply(res, 200, { shot: await readShot(c, name), takes: await takesOf(c, name) });
+    if (req.method === 'GET') {
+      const shot = await readShot(c, name);
+      const ids = actorsOf(shot).map(a => a.id);
+      return reply(res, 200, {
+        shot,
+        takes: ids.length ? [] : await takesOf(c, name),
+        ...(ids.length && { actors: Object.fromEntries(await Promise.all(ids.map(async id => [id, await takesOf(c, name, id)]))) }),
+      });
+    }
     if (req.method === 'PUT') {
       await readShot(c, name);
       const { shot } = await body<{ shot?: Shot }>();
@@ -124,17 +161,18 @@ async function route(req: IncomingMessage, res: ServerResponse, url: string): Pr
 
   if (sub === 'generate' && req.method === 'POST') {
     const shot = await readShot(c, name);
+    if (actor && !actorsOf(shot).some(a => a.id === actor)) throw fail(404, `Shot ${name} has no actor ${actor}.`);
     const b = await body<{ samples?: number; steps?: number }>();
     const samples = b.samples == null ? undefined : Math.max(1, Math.min(6, Math.round(Number(b.samples))));
     const steps = b.steps == null ? undefined : Math.max(10, Math.min(200, Math.round(Number(b.steps))));
-    const dir = takesDir(c, name);
+    const dir = takesDir(c, name, actor);
     await mkdir(dir, { recursive: true });
-    return reply(res, 200, { job: await startTakes(shot, dir, { samples, steps }) });
+    return reply(res, 200, { job: await startTakes(shot, dir, { samples, steps, ...(actor && { actor }) }) });
   }
 
   if (sub === 'takes' && take) {
     if (!TAKE.test(take)) throw fail(400, 'No such take.');
-    const file = path.join(takesDir(c, name), `${take}.json`);
+    const file = path.join(takesDir(c, name, actor), `${take}.json`);
     if (!existsSync(file)) throw fail(404, `Shot ${name} has no take ${take}.`);
     if (req.method === 'GET') {
       res.statusCode = 200;
@@ -145,11 +183,13 @@ async function route(req: IncomingMessage, res: ServerResponse, url: string): Pr
     }
     if (req.method === 'DELETE') {
       const shot = await readShot(c, name);
-      if ((shot.locks ?? []).some(l => l.take === take)) throw fail(409, `A kept range of the shot reads take ${take}: remove it first.`);
+      const owner: Actor | Shot | undefined = actor ? actorsOf(shot).find(a => a.id === actor) : shot;
+      if (!owner) throw fail(404, `Shot ${name} has no actor ${actor}.`);
+      if ((owner.locks ?? []).some(l => l.take === take)) throw fail(409, `A kept range of the shot reads take ${take}: remove it first.`);
       await rm(file, { force: true });
       await rm(file.replace(/\.json$/, '.npz'), { force: true });
-      if (shot.take === take) {
-        delete shot.take;
+      if (owner.take === take) {
+        delete owner.take;
         await writeJson(shotFile(c, name), shot);
       }
       return reply(res, 200, { ok: true });

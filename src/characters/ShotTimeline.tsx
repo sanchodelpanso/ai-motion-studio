@@ -22,6 +22,8 @@ interface Props {
   locks: Lock[];
   pins: Pin[];
   marks: { at: number; text: string }[];
+  /** the narration's words, where they are said (a shot with no voice: none) */
+  words: { text: string; at: number; end: number }[];
   /** the take kept ranges are taken from (none: no range can be kept) */
   take: string | null;
   sel: Sel;
@@ -127,6 +129,13 @@ export function ShotTimeline(p: Props) {
     </div>
 
     <div className="ch-tl-lanes" ref={lanes}>
+      <div className="ch-tl-row ch-tl-voice">
+        <div className="ch-tl-gutter" title="The narration the shot plays with: each word where it is said">Voice</div>
+        <div className="ch-tl-track" onPointerDown={e => { p.onSel(null); seek(e); }}>
+          {p.words.filter(w => X(w.end) > -40 && X(w.at) < width + 40).map((w, i) => <span key={i} className={`ch-word${p.t >= w.at && p.t < w.end ? ' on' : ''}`}
+            style={{ left: X(w.at), width: Math.max(3, (w.end - w.at) * zoom) }} title={`${w.text} · ${w.at.toFixed(2)} s`}>{w.text}</span>)}
+        </div>
+      </div>
       <div className="ch-tl-row">
         <div className="ch-tl-gutter" title="What the body does: one prompt after another. Double-click one to write it; drag its right edge to make it longer or shorter.">Prompts</div>
         <div className="ch-tl-track" onPointerDown={e => { p.onSel(null); seek(e); }}>

@@ -11,7 +11,47 @@ export interface BeanShot {
   beats?: Record<string, unknown>[];
   samples?: number;
   take?: string;
+  /** a shot of several beans: each its own look, size, spot and part (then motion, path and the rest are theirs) */
+  actors?: BeanActor[];
+  /** the shot's length when its actors share a clock (a voiced scene's) */
+  duration?: number;
+  /** the narration it plays with: a board's scene */
+  voice?: { board: string; scene: string };
   [k: string]: unknown;
+}
+/** One bean of a shot of several. */
+export interface BeanActor {
+  id: string;
+  /** maya | granibot | dad | bean, or colours of its own */
+  look?: string | Record<string, unknown>;
+  scale?: number;
+  /** depth: behind the others below 0 */
+  z?: number;
+  /** where it stands with no path */
+  x?: number;
+  face?: 'camera' | 'left' | 'right';
+  motion: { text: string; sec: number }[];
+  path?: { t: number; x: number }[];
+  locks?: { from: number; to: number; take: string }[];
+  pins?: BeanPin[];
+  samples?: number;
+  take?: string;
+  [k: string]: unknown;
+}
+/** What the rig answers for one actor (a one-bean shot's actor is 'bean'): in stage units, but poseOf in the actor's own (times K). */
+export interface BeanActorStage {
+  readonly id: string;
+  readonly K: number;
+  poseOf(t: number): { root: { x: number; y: number; z: number } };
+  readonly duration: number | null;
+  readonly fps: number;
+  readonly segments: { text: string; from: number; to: number }[];
+  readonly placement: { x0: number; s: number } | null;
+  rig(): ReturnType<BeanStage['rig']>;
+  setPins(pins: BeanPin[] | null): void;
+  setPath(path: { t: number; x: number }[] | null): void;
+  pinWeight(pin: BeanPin, t: number): number;
+  pinToClip(limb: BeanPin['limb'], t: number, x: number, y: number): Pick<BeanPin, 'k' | 'root' | 'x0' | 's'>;
 }
 /** A hand or foot on a spot of the stage at a time (or held there until `to`). */
 export interface BeanPin {
@@ -37,7 +77,8 @@ export interface BeanClip {
   [k: string]: unknown;
 }
 export interface BeanStage {
-  loadShot(shot: BeanShot, clip: BeanClip | null): void;
+  /** a shot of several actors takes a clip for each, by id */
+  loadShot(shot: BeanShot, clip: BeanClip | Record<string, BeanClip | null> | null): void;
   loadClip(clip: BeanClip): void;
   renderAt(t: number): void;
   resize(): void;
@@ -57,6 +98,8 @@ export interface BeanStage {
   setPath(path: { t: number; x: number }[] | null): void;
   pinWeight(pin: BeanPin, t: number): number;
   pinToClip(limb: BeanPin['limb'], t: number, x: number, y: number): Pick<BeanPin, 'k' | 'root' | 'x0' | 's'>;
+  actor(id: string): BeanActorStage | null;
+  readonly actors: string[];
   dispose(): void;
 }
 export const TRAVEL_PER_METRE: number;

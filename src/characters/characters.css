@@ -93,3 +93,7 @@
 .sb .ch-pin.sel { box-shadow: 0 0 0 2px var(--text); }
 .sb .ch-pin .ch-edge { width: 7px; right: 0; }
 .sb .ch-playhead { position: absolute; top: -26px; bottom: 0; width: 1px; margin-left: -.5px; background: var(--accent); pointer-events: none; }
+.sb .ch-tl-voice { height: 26px; }
+.sb .ch-word { position: absolute; top: 5px; height: 16px; padding-left: 3px; border-left: 1px solid #4a5059; overflow: hidden; white-space: nowrap; font: var(--text-micro) var(--display); line-height: 16px; color: var(--muted); pointer-events: none; }
+.sb .ch-word.on { color: var(--text, #e8e6e1); border-left-color: #e6b44c; }
+.sb .ch-actor { min-width: 96px; }

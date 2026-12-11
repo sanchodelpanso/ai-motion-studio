@@ -114,7 +114,14 @@ class Handler(BaseHTTPRequestHandler):
             if self.busy():
                 return self.reply(409, {"error": "a take is being made", "job": state["job"]})
             shot = body.get("shot") or {}
-            job = {"id": f"{int(time.time() * 1000)}", "shot": shot.get("name"), "state": "queued", "progress": 0,
+            # one actor of a shot of several: its part, as a shot of its own
+            actor = body.get("actor")
+            if actor:
+                try:
+                    shot = gen.actor_doc(shot, actor)
+                except ValueError as e:
+                    return self.reply(400, {"error": str(e)})
+            job = {"id": f"{int(time.time() * 1000)}", "shot": shot.get("name"), "actor": actor, "state": "queued", "progress": 0,
                    "step": "Queued", "started": time.time()}
             state["job"] = job
             state["last"] = time.time()

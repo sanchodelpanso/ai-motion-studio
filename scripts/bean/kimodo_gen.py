@@ -85,8 +85,8 @@ def path_of(shot):
     from start to stop, or moves) becomes the same keys."""
     if shot.get("path") is not None:
         return sorted(({"t": float(k["t"]), "x": float(k["x"])} for k in shot["path"]), key=lambda k: k["t"])
-    a = shot.get("actor") or {}
-    if "start" not in a:
+    a = shot.get("actor")
+    if not isinstance(a, dict) or "start" not in a:
         return []
     if a.get("moves"):
         keys, x = [], a["start"]
@@ -99,7 +99,20 @@ def path_of(shot):
     return [{"t": 0.0, "x": a["start"]}, {"t": a.get("walkSec", 2.6), "x": a.get("stop", a["start"])}]
 
 
-def root_constraint(Root2D, skeleton, keys, origin, n, fps, device):
+def actor_doc(shot, actor_id):
+    """One actor's part of a shot of several (shot.actors), as a shot of its own: its
+    prompts, path (or a spot, x), pins and kept ranges, its size (scale) and facing."""
+    a = next((a for a in shot.get("actors") or [] if a.get("id") == actor_id), None)
+    if a is None:
+        raise ValueError(f"{shot.get('name')} has no actor {actor_id}")
+    keep = ("motion", "path", "pins", "locks", "samples", "seed", "face", "scale", "beats")
+    doc = {"name": shot.get("name"), "actor": actor_id, **{k: a[k] for k in keep if k in a}}
+    if not doc.get("path") and "x" in a:
+        doc["path"] = [{"t": 0.0, "x": float(a["x"])}]
+    return doc
+
+
+def root_constraint(Root2D, skeleton, keys, origin, n, fps, device, per=BEAN_PER_METRE, sideways=False):
     """Root positions on the ground from the path keys: Kimodo's people face +z, so
     the stage's x (rig.js turns the clip by 90°) is Kimodo's z, from the origin."""
     idx, zs = [], []
@@ -107,7 +120,7 @@ def root_constraint(Root2D, skeleton, keys, origin, n, fps, device):
         f0, f1 = int(round(a["t"] * fps)), min(n - 1, int(round(b["t"] * fps)))
         if f1 <= f0:
             continue
-        za, zb = (a["x"] - origin) / BEAN_PER_METRE, (b["x"] - origin) / BEAN_PER_METRE
+        za, zb = (a["x"] - origin) / per, (b["x"] - origin) / per
         if abs(zb - za) > 1e-4:
             # a move: mostly steady, softened ends, a key every 3 frames
             for f in range(f0, f1 + 1, 3):
@@ -121,13 +134,14 @@ def root_constraint(Root2D, skeleton, keys, origin, n, fps, device):
                 idx.append(f)
                 zs.append(za)
     if len(keys) == 1:
-        idx, zs = [min(n - 1, int(round(keys[0]["t"] * fps)))], [(keys[0]["x"] - origin) / BEAN_PER_METRE]
+        idx, zs = [min(n - 1, int(round(keys[0]["t"] * fps)))], [(keys[0]["x"] - origin) / per]
     if not idx:
         return None, None
     idx, zs = np.array(idx), np.array(zs)
     keep = np.unique(idx, return_index=True)[1]
     idx, zs = idx[keep], zs[keep]
-    path = np.stack([np.zeros(len(zs)), zs], -1).astype(np.float32)
+    # facing the camera (the rig does not turn the clip), the stage's x is Kimodo's x
+    path = np.stack([zs, np.zeros(len(zs))] if sideways else [np.zeros(len(zs)), zs], -1).astype(np.float32)
     first_move = next((z for z in zs if abs(z - zs[0]) > 0.05), zs[0]) - zs[0]
     return Root2D(skeleton, torch.tensor(idx), torch.tensor(path, device=device)), (np.pi if first_move < 0 else 0.0)
 
@@ -191,12 +205,12 @@ class PinConstraint:
         return PinConstraint(self.skeleton, self.frame_indices[m] - start, self.joint, self.positions[m], self.smooth_root_2d[m])
 
 
-def path_z_at(keys, t, origin):
+def path_z_at(keys, t, origin, per=BEAN_PER_METRE):
     """Where the path puts the root along Kimodo's z at a time (root_constraint's easing),
     or None outside the path."""
     if not keys or t < keys[0]["t"] - 1e-6 or t > keys[-1]["t"] + 1e-6:
         return None
-    z = lambda k: (k["x"] - origin) / BEAN_PER_METRE
+    z = lambda k: (k["x"] - origin) / per
     for a, b in zip(keys, keys[1:]):
         if a["t"] - 1e-6 <= t <= b["t"] + 1e-6 and b["t"] > a["t"]:
             u = (t - a["t"]) / (b["t"] - a["t"])
@@ -204,7 +218,7 @@ def path_z_at(keys, t, origin):
     return z(keys[-1])
 
 
-def pin_constraints(model, pins, keys, origin, n, fps, device):
+def pin_constraints(model, pins, keys, origin, n, fps, device, per=BEAN_PER_METRE):
     """A hand or foot on a spot: the editor's target for Kimodo's person, moved from the
     take it was worked out on (placed at x0, s stage units a metre) to this take's origin."""
     out = []
@@ -214,21 +228,21 @@ def pin_constraints(model, pins, keys, origin, n, fps, device):
             continue
         f0 = max(0, min(n - 1, int(round(p["t"] * fps))))
         f1 = max(f0, min(n - 1, int(round(p.get("to", p["t"]) * fps))))
-        x0, s = p.get("x0", origin), p.get("s", BEAN_PER_METRE)
-        move = lambda kz: (x0 + kz * s - origin) / BEAN_PER_METRE
+        x0, s = p.get("x0", origin), p.get("s", per)
+        move = lambda kz: (x0 + kz * s - origin) / per
         kx, ky, kz = p["k"]
         target = [kx, ky, move(kz)]
         idx = list(range(f0, f1 + 1))
         roots = []
         for f in idx:
-            z = path_z_at(keys, f / fps, origin)
+            z = path_z_at(keys, f / fps, origin, per)
             if z is not None:
                 roots.append([0.0, z])
             elif p.get("root"):
                 roots.append([p["root"][0], move(p["root"][1])])
             else:  # past the path's ends: the nearest key
                 k = keys[0] if keys and f / fps < keys[0]["t"] else keys[-1] if keys else {"x": origin}
-                roots.append([0.0, (k["x"] - origin) / BEAN_PER_METRE])
+                roots.append([0.0, (k["x"] - origin) / per])
         out.append(PinConstraint(model.skeleton, torch.tensor(idx), joint,
                                  torch.tensor([target] * len(idx), dtype=torch.float32, device=device),
                                  torch.tensor(roots, dtype=torch.float32, device=device)))
@@ -291,14 +305,23 @@ def generate_shot(model, shot, take_dir, *, steps=100, samples=None, seed=None, 
     seg_frames = [max(2, int(round(g["sec"] * fps))) for g in segments]
     n = sum(seg_frames)
     keys = path_of(shot)
-    origin = keys[0]["x"] if keys else float((shot.get("actor") or {}).get("start", 0.0))
+    actor = shot.get("actor") if isinstance(shot.get("actor"), str) else None
+    origin = keys[0]["x"] if keys else float(((None if actor else shot.get("actor")) or {}).get("start", 0.0))
+    # one of a shot's actors: a bean of its own size (stage units a metre scale with it)
+    # that walks across the stage, or faces the camera (face: camera | left | right)
+    per = BEAN_PER_METRE * float(shot.get("scale") or 1)
+    face = shot.get("face")
     constraints, heading = [], 0.0
     if keys:
-        c, heading = root_constraint(Root2DConstraintSet, model.skeleton, keys, origin, n, fps, device)
+        c, heading = root_constraint(Root2DConstraintSet, model.skeleton, keys, origin, n, fps, device, per, face == "camera")
         if c is not None:
             constraints.append(c)
+    if face in ("camera", "right"):
+        heading = 0.0
+    elif face == "left":
+        heading = float(np.pi)
     constraints += lock_constraints(model, take_dir, shot.get("locks"), n, fps, device)
-    constraints += pin_constraints(model, shot.get("pins"), keys, origin, n, fps, device)
+    constraints += pin_constraints(model, shot.get("pins"), keys, origin, n, fps, device, per)
 
     k = int(samples or shot.get("samples") or 3)
     seed = int(seed if seed is not None else shot.get("seed") if shot.get("seed") is not None else np.random.randint(1, 1 << 30))
@@ -341,6 +364,7 @@ def generate_shot(model, shot, take_dir, *, steps=100, samples=None, seed=None, 
         "path": keys,
         "locks": shot.get("locks") or [],
         "pins": shot.get("pins") or [],
+        **({"actor": actor, "face": face} if actor else {}),
     }
     takes = []
     for i in range(k):
@@ -350,7 +374,8 @@ def generate_shot(model, shot, take_dir, *, steps=100, samples=None, seed=None, 
         write_clip(take_dir / f"{tid}.json", single, names, fps, segments, seg_frames, {
             "name": tid,
             "origin": origin,
-            "travel": BEAN_PER_METRE,
+            "travel": per,
+            "stageYaw": 0 if face == "camera" else 90,
             "made": {**made, "sample": i, "score": round(float(scores[i]), 3), "best": i == best},
         })
         takes.append({"id": tid, "score": round(float(scores[i]), 3), "best": i == best})
@@ -364,7 +389,7 @@ def write_clip(path, single, names, fps, segments, seg_frames, extra):
     doc = {
         "text": " / ".join(g["text"] for g in segments),
         "fps": fps,
-        "stageYaw": 90,  # how the rig turns the clip: 90 walks right, 0 faces the camera
+        "stageYaw": 90,  # how the rig turns the clip: 90 walks right, 0 faces the camera (extra may set it)
         "segments": [{"text": g["text"], "start": int(sum(seg_frames[:i])), "frames": seg_frames[i]} for i, g in enumerate(segments)],
         "joints": names,
         "frames": np.round(pj, 4).tolist(),
@@ -404,6 +429,7 @@ def generate_loose(model, c, steps, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--shot", nargs="+", help="shot names (library/characters/bean/shots/<name>.json)")
+    ap.add_argument("--actor", nargs="+", help="for a shot of several actors: only these (default: all)")
     ap.add_argument("--samples", type=int, help="takes to make per shot (default: the shot's samples, or 3)")
     ap.add_argument("--name", default="walk-stop")
     ap.add_argument("--text", default="")
@@ -424,10 +450,15 @@ def main():
         model = load(args.device)
         print(f"model loaded in {time.time() - t0:.1f}s", flush=True)
         for s, sh in zip(args.shot, shots):
-            takes = generate_shot(model, sh, TAKES / s, steps=args.steps, samples=args.samples, seed=args.seed, device=args.device)
-            # the best sample plays
-            sh["take"] = next(t["id"] for t in takes if t["best"])
-            (SHOTS / f"{s}.json").write_text(json.dumps(sh, indent=2) + "\n")
+            # a shot of several actors: takes for each, in a folder of its own
+            for a in sh.get("actors") or [None]:
+                if a is not None and args.actor and a["id"] not in args.actor:
+                    continue
+                doc, where = (actor_doc(sh, a["id"]), TAKES / s / a["id"]) if a else (sh, TAKES / s)
+                takes = generate_shot(model, doc, where, steps=args.steps, samples=args.samples, seed=args.seed, device=args.device)
+                # the best sample plays
+                (a or sh)["take"] = next(t["id"] for t in takes if t["best"])
+                (SHOTS / f"{s}.json").write_text(json.dumps(sh, indent=2) + "\n")
         return
     c = {"name": args.name, "text": args.text, "sec": args.sec, "walk": args.walk, "walkSec": args.walk_sec, "seed": args.seed or 7}
     model = load(args.device, blank=not args.text.strip())

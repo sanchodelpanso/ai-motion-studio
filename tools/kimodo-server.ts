@@ -16,6 +16,7 @@ export const KIMODO_LOG = path.join(DATA_ROOT, 'renders', 'kimodo-server.log');
 export interface KimodoJob {
   id: string;
   shot?: string;
+  actor?: string;
   state: 'queued' | 'loading' | 'generating' | 'done' | 'error' | 'cancelled';
   progress: number;
   step: string;
@@ -72,7 +73,7 @@ export async function kimodoStatus(): Promise<KimodoStatus> {
 }
 
 /** Make a shot's takes: the shot doc, and the folder its takes go in (earlier takes there are what locks read). */
-export async function startTakes(shot: unknown, dir: string, opts: { samples?: number; steps?: number } = {}): Promise<KimodoJob> {
+export async function startTakes(shot: unknown, dir: string, opts: { samples?: number; steps?: number; actor?: string } = {}): Promise<KimodoJob> {
   if (!await ensureKimodo()) throw Object.assign(new Error(`The Kimodo server did not start (log: ${KIMODO_LOG}).`), { status: 503 });
   const { job } = await ask<{ job: KimodoJob }>('/generate', { shot, dir, ...opts }, 10_000);
   return job;

@@ -29,6 +29,7 @@ export interface TakeInfo {
 export interface Job {
   id: string;
   shot?: string;
+  actor?: string;
   state: 'queued' | 'loading' | 'generating' | 'done' | 'error' | 'cancelled';
   progress: number;
   step: string;
@@ -36,6 +37,14 @@ export interface Job {
   ended?: number;
   takes?: { id: string; score: number; best: boolean }[];
   error?: string;
+}
+/** A board scene's narration: the voice track, the scene's span on it, its words and lines (from the scene's start). */
+export interface Voice {
+  url: string;
+  from: number;
+  to: number;
+  words: { text: string; at: number; end: number }[];
+  lines: { at: number; text: string }[];
 }
 export interface KimodoStatus {
   server: 'off' | 'starting' | 'up';
@@ -52,15 +61,18 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
   return data;
 }
 const send = (method: string, body: unknown) => ({ method, body: JSON.stringify(body) });
+const base = (name: string, actor?: string | null) => `/api/characters/${C}/shots/${name}${actor ? `/actors/${actor}` : ''}`;
 
 export const charactersApi = {
   shots: () => call<{ shots: { name: string; about: string; take: string | null; takes: number }[] }>(`/api/characters/${C}/shots`),
   create: (name: string, from?: string) => call<{ shot: Shot }>(`/api/characters/${C}/shots`, send('POST', { name, from })),
-  shot: (name: string) => call<{ shot: Shot; takes: TakeInfo[] }>(`/api/characters/${C}/shots/${name}`),
+  /** a shot of several actors answers its takes per actor */
+  shot: (name: string) => call<{ shot: Shot; takes: TakeInfo[]; actors?: Record<string, TakeInfo[]> }>(`/api/characters/${C}/shots/${name}`),
   save: (shot: Shot) => call<{ ok: true }>(`/api/characters/${C}/shots/${shot.name}`, send('PUT', { shot })),
-  take: (name: string, id: string) => call<Clip>(`/api/characters/${C}/shots/${name}/takes/${id}`),
-  deleteTake: (name: string, id: string) => call<{ ok: true }>(`/api/characters/${C}/shots/${name}/takes/${id}`, { method: 'DELETE' }),
-  generate: (name: string, samples?: number) => call<{ job: Job }>(`/api/characters/${C}/shots/${name}/generate`, send('POST', { samples })),
+  take: (name: string, id: string, actor?: string | null) => call<Clip>(`${base(name, actor)}/takes/${id}`),
+  deleteTake: (name: string, id: string, actor?: string | null) => call<{ ok: true }>(`${base(name, actor)}/takes/${id}`, { method: 'DELETE' }),
+  generate: (name: string, samples?: number, actor?: string | null) => call<{ job: Job }>(`${base(name, actor)}/generate`, send('POST', { samples })),
+  voice: (board: string, scene: string) => call<Voice>(`/api/characters/voice/${board}/${scene}`),
   job: () => call<KimodoStatus>('/api/characters/job'),
   cancel: () => call<{ job: Job | null }>('/api/characters/job/cancel', send('POST', {})),
 };

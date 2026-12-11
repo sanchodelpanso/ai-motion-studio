@@ -2,7 +2,8 @@
 // rig (rig.js) on the page's canvas, playing a shot, a loose clip or, with
 // neither, its procedural stand-in.
 //
-// URL: ?shot=<name>[&take=<id>] plays a shot (library/characters/bean/shots/)
+// URL: ?shot=<name>[&take=<id>] plays a shot (library/characters/bean/shots/; a shot of
+// several actors plays each actor's take, or &take=<actor>:<id>,…)
 // with its take (renders/characters/bean/<shot>/<take>.json); ?motion=<name> a
 // loose clip (renders/bean/kimodo/); ?t=3.5 freezes one moment; ?speed=0.25
 // slows it down; ?zoom=3&cx=-1.5&cy=0.5 frames a close-up, ?cx=follow follows
@@ -29,7 +30,14 @@ let name = 'procedural';
 if (shotName) {
   const shot = DATA?.shots?.[shotName] ?? await json(`/library/characters/bean/shots/${shotName}.json`);
   const take = q.get('take') ?? shot.take;
-  const clip = DATA?.clips?.[shotName] ?? (take ? await json(`/renders/characters/bean/${shotName}/${take}.json`) : null);
+  // a shot of several actors: each its own take (&take=maya:t1a,granibot:t2 picks others)
+  const picked = Object.fromEntries((q.get('take') ?? '').split(',').filter(v => v.includes(':')).map(v => v.split(':')));
+  const clip = DATA?.clips?.[shotName] ?? (shot.actors
+    ? Object.fromEntries(await Promise.all(shot.actors.map(async a => {
+      const id = picked[a.id] ?? a.take;
+      return [a.id, id ? await json(`/renders/characters/bean/${shotName}/${a.id}/${id}.json`) : null];
+    })))
+    : take ? await json(`/renders/characters/bean/${shotName}/${take}.json`) : null);
   B.loadShot(shot, clip);
   name = shotName;
   if (cap) cap.textContent = `3D bean rig, unlit flat render — shot "${shotName}": ${shot.about ?? ''}`;

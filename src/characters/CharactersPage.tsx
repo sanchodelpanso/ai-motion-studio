@@ -1,14 +1,18 @@
 // The character editor: a character's shots (the bean's, for now), each a set, timed prompts, a path and kept ranges,
 // made into takes by Kimodo (text to motion) and played on the rig (scripts/bean/rig.js).
 //
+// A shot of several actors (a restaged scene: Maya, Granibot, Dad as beans) draws them all; the lanes edit the one
+// picked in the head row, and its takes are its own. A shot with a voice plays a board scene's narration with the
+// clock, its words on the Voice lane.
+//
 // The stage is the viewport: the path's keys stand on the ground as markers, dragged left and right; scroll zooms,
 // a drag on empty paper pans, a double-click on the ground adds a key at the playhead, elsewhere resets the view.
 // The timeline under it holds the prompts, the path keys on the clock and the ranges kept from a take.
 import { Sparkles, Square, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as RMouseEvent, type MutableRefObject, type PointerEvent as RPointerEvent } from 'react';
 import { SettingsMenu, TopBar } from '../storyboard/AppChrome.tsx';
-import { createBean, type BeanStage } from '../../scripts/bean/rig.js';
-import { changedSince, charactersApi, pathOf, type Clip, type KimodoStatus, type PathKey, type Pin, type Shot, type TakeInfo } from './api.ts';
+import { createBean, type BeanActor, type BeanActorStage, type BeanStage } from '../../scripts/bean/rig.js';
+import { changedSince, charactersApi, pathOf, type Clip, type KimodoStatus, type PathKey, type Pin, type Shot, type TakeInfo, type Voice } from './api.ts';
 import { LIMB_NAME, ShotTimeline, type Sel } from './ShotTimeline.tsx';
 
 const HOLD = 1;
@@ -18,8 +22,20 @@ const active = (s: KimodoStatus | null) => !!s && (s.server === 'starting' || ['
 /** The shot as the editor keeps it: a path of its own (an older shot's actor becomes one), keys in time order. */
 function normalise(shot: Shot): Shot {
   const { actor: _, ...rest } = shot;
+  if (shot.actors) return { ...rest, actors: shot.actors.map(a => ({ ...a, path: a.path ?? (a.x != null ? [{ t: 0, x: a.x }] : []), locks: a.locks ?? [] })) };
   return { ...rest, path: pathOf(shot), locks: shot.locks ?? [] };
 }
+
+/** The part of a shot the lanes edit: the shot itself, or one actor's part of it, shaped as a shot. */
+function partOf(shot: Shot, actor: string | null): Shot {
+  const a = shot.actors?.find(v => v.id === actor) ?? shot.actors?.[0];
+  return a ? { ...a, name: shot.name, motion: a.motion ?? [] } as Shot : shot;
+}
+/** The shot with a take picked for an actor (or for the shot, with none). */
+function withTake(s: Shot, actor: string | null | undefined, take: string | undefined): Shot {
+  return s.actors ? { ...s, actors: s.actors.map(a => a.id === actor ? { ...a, take } : a) } : { ...s, take };
+}
+const motionSec = (m?: Shot['motion']) => (m ?? []).reduce((a, g) => a + g.sec, 0);
 
 /** Keys that stand at the same place one after another are one marker on the stage (the body holds there). */
 function groups(keys: PathKey[]) {
@@ -42,8 +58,11 @@ export default function CharactersPage() {
   const [shots, setShots] = useState<{ name: string; about: string }[]>([]);
   const [name, setName] = useState<string | null>(() => new URLSearchParams(location.search).get('shot') ?? localStorage.getItem('characters.shot'));
   const [shot, setShot] = useState<Shot | null>(null);
-  const [takes, setTakes] = useState<TakeInfo[]>([]);
-  const [clip, setClip] = useState<Clip | null>(null);
+  // takes and the clips that play, by actor ('' for a shot of one bean)
+  const [allTakes, setAllTakes] = useState<Record<string, TakeInfo[]>>({});
+  const [clips, setClips] = useState<Record<string, Clip | null>>({});
+  const [actorId, setActorId] = useState<string | null>(null);
+  const [voice, setVoice] = useState<Voice | null>(null);
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [sel, setSel] = useState<Sel>(null);
@@ -62,6 +81,12 @@ export default function CharactersPage() {
   const dirty = useRef(false);
   const shotRef = useRef<Shot | null>(null);
   shotRef.current = shot;
+  const actorKey = shot?.actors ? (shot.actors.some(a => a.id === actorId) ? actorId! : shot.actors[0]?.id ?? '') : '';
+  const actorRef = useRef(actorKey);
+  actorRef.current = actorKey;
+  const part = shot ? partOf(shot, actorKey) : null;
+  const takes = allTakes[actorKey] ?? [];
+  const clip = clips[actorKey] ?? null;
 
   // ---------- loading ----------
   const loadShots = useCallback(() => charactersApi.shots().then(d => { setShots(d.shots); return d.shots; }), []);
@@ -86,29 +111,62 @@ export default function CharactersPage() {
     setShot(null);
     charactersApi.shot(name).then(d => {
       if (gone) return;
-      // a shot whose take is gone, or none picked (its job finished with no page open):
+      // a shot (or actor) whose take is gone, or none picked (its job finished with no page open):
       // the newest best take plays
-      const has = (id?: string) => !!id && d.takes.some(k => k.id === id);
-      const pick = has(d.shot.take) ? null : [...d.takes].sort((a, b) => b.mtime - a.mtime).find(k => k.made?.best)?.id ?? [...d.takes].sort((a, b) => b.mtime - a.mtime)[0]?.id;
-      if (pick) dirty.current = true;
-      setShot(normalise(pick ? { ...d.shot, take: pick } : d.shot));
-      setTakes(d.takes);
-      setSamples(Number(d.shot.samples ?? 3));
+      const byActor = d.actors ?? { '': d.takes };
+      const pick = (take: string | undefined, list: TakeInfo[]) => {
+        if (list.some(k => k.id === take)) return null;
+        const newest = [...list].sort((a, b) => b.mtime - a.mtime);
+        return newest.find(k => k.made?.best)?.id ?? newest[0]?.id ?? null;
+      };
+      let s = d.shot;
+      for (const id of Object.keys(byActor)) {
+        const p = pick(partOf(s, id || null).take, byActor[id]);
+        if (p) { s = withTake(s, id || null, p); dirty.current = true; }
+      }
+      setShot(normalise(s));
+      setAllTakes(byActor);
+      setActorId(s.actors?.[0]?.id ?? null);
+      setSamples(Number(partOf(s, s.actors?.[0]?.id ?? null).samples ?? 3));
       undo.current = []; redo.current = [];
       setSel(null); setT(0); setPlaying(false); setView(null);
-      setClip(null);
+      setClips({});
     }).catch(e => setErr(String(e.message ?? e)));
     return () => { gone = true; };
   }, [name]);
 
-  // the take that plays
-  const takeId = shot?.take ?? null, shotName = shot?.name;
+  // the takes that play: the shot's, or each actor's
+  const takeId = part?.take ?? null, shotName = shot?.name;
+  const takeKey = JSON.stringify(shot ? shot.actors ? shot.actors.map(a => [a.id, a.take ?? '']) : [['', shot.take ?? '']] : []);
   useEffect(() => {
-    if (!shotName || !takeId) { setClip(null); return; }
+    if (!shotName) { setClips({}); return; }
     let gone = false;
-    charactersApi.take(shotName, takeId).then(c => { if (!gone) setClip(c); }).catch(e => { if (!gone) { setClip(null); setErr(String(e.message ?? e)); } });
+    const ids = JSON.parse(takeKey) as [string, string][];
+    Promise.all(ids.map(([a, id]) => !id ? [a, null] as const : charactersApi.take(shotName, id, a || null).then(
+      c => [a, c] as const,
+      e => { if (!gone) setErr(String(e.message ?? e)); return [a, null] as const; },
+    ))).then(list => { if (!gone) setClips(Object.fromEntries(list)); });
     return () => { gone = true; };
-  }, [shotName, takeId]);
+  }, [shotName, takeKey]);
+
+  // the narration it plays with
+  const voiceKey = shot?.voice ? `${shot.voice.board}/${shot.voice.scene}` : '';
+  useEffect(() => {
+    setVoice(null);
+    if (!voiceKey) return;
+    let gone = false;
+    const [board, scene] = voiceKey.split('/');
+    charactersApi.voice(board, scene).then(v => { if (!gone) setVoice(v); }).catch(e => { if (!gone) setErr(String(e.message ?? e)); });
+    return () => { gone = true; };
+  }, [voiceKey]);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => {
+    if (!voice) return;
+    const a = new Audio(voice.url);
+    a.preload = 'auto';
+    audio.current = a;
+    return () => { a.pause(); audio.current = null; };
+  }, [voice]);
 
   // ---------- editing ----------
   const snapshot = useCallback(() => {
@@ -121,9 +179,21 @@ export default function CharactersPage() {
       if (!s) return s;
       const n = fn(s);
       dirty.current = true;
-      return { ...n, path: [...(n.path ?? [])].sort((a, b) => a.t - b.t) };
+      return n.path ? { ...n, path: [...n.path].sort((a, b) => a.t - b.t) } : n;
     });
   }, []);
+  // an edit to one actor's part (a shot of one bean: to the shot), and to the part the lanes show
+  const editActor = useCallback((id: string, fn: (s: Shot) => Shot) => edit(s => {
+    if (!s.actors) return fn(s);
+    return {
+      ...s, actors: s.actors.map(a => {
+        if (a.id !== id) return a;
+        const { name: _, ...n } = fn({ ...a, name: s.name } as Shot);
+        return { ...n, path: [...(n.path ?? [])].sort((p, q) => p.t - q.t) } as BeanActor;
+      }),
+    };
+  }), [edit]);
+  const editPart = useCallback((fn: (s: Shot) => Shot) => editActor(actorRef.current, fn), [editActor]);
   // saved a moment after the last change
   useEffect(() => {
     if (!dirty.current) return;
@@ -150,14 +220,19 @@ export default function CharactersPage() {
   }, []);
 
   // the set, the framing and the take go to the rig; a shot with no take stands at its first key
-  const setKey = shot ? JSON.stringify({ n: shot.name, c: shot.camera, s: shot.set, b: shot.beats, stand: clip ? null : shot.path?.[0]?.x }) : '';
+  const setKey = shot ? JSON.stringify({
+    n: shot.name, c: shot.camera, s: shot.set, b: shot.beats, stand: clip ? null : shot.path?.[0]?.x,
+    cast: shot.actors?.map(a => [a.id, a.look, a.scale, a.z, a.face]), p: shot.props, e: shot.events, d: shot.duration,
+  }) : '';
   const [loadedAt, setLoadedAt] = useState(0);
   useEffect(() => {
     const b = bean.current;
     if (!b || !shot) return;
-    b.loadShot(shot, clip);
+    b.loadShot(shot, shot.actors ? clips : clips[''] ?? null);
     setLoadedAt(n => n + 1);
-  }, [setKey, clip]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [setKey, clips]); // eslint-disable-line react-hooks/exhaustive-deps
+  // the rig's handle on the actor the lanes edit (a shot of one bean: its bean)
+  const A: BeanActorStage | null = bean.current ? bean.current.actor(actorKey || 'bean') ?? bean.current.actor(bean.current.actors[0]) : null;
 
   // the stage's view: the shot's frame with a margin, so keys near its edges can be reached
   const fitView = useCallback(() => {
@@ -171,38 +246,52 @@ export default function CharactersPage() {
   // set before the handles are drawn, which read the camera
   if (bean.current && shownView) bean.current.setView(shownView);
 
-  const takeDur = clip ? clip.frames.length / clip.fps : 0;
-  const shotDur = shot ? shot.motion.reduce((a, g) => a + g.sec, 0) : 0;
-  const duration = Math.max(takeDur, shotDur) + HOLD;
+  // a shot of several actors runs its own length (its narration's), one bean its take's or its prompts'
+  const clipSec = (c: Clip | null | undefined) => c ? c.frames.length / c.fps : 0;
+  const duration = shot?.actors
+    ? (shot.duration ?? (voice ? voice.to - voice.from : Math.max(1, ...shot.actors.map(a => Math.max(clipSec(clips[a.id]), motionSec(a.motion)))))) + HOLD
+    : Math.max(clipSec(clip), motionSec(part?.motion)) + HOLD;
   const fps = clip?.fps ?? 30;
 
   // drawn now, not in an effect: the handles over the stage read where the bean's hands and feet are
   const tc = Math.min(t, duration - 1e-3);
   if (bean.current && shot) {
-    bean.current.setPins(shot.pins ?? []);
-    bean.current.setPath(shot.path ?? []);
+    if (shot.actors) for (const a of shot.actors) { const s = bean.current.actor(a.id); s?.setPins(a.pins ?? []); s?.setPath(a.path ?? []); }
+    else { bean.current.setPins(shot.pins ?? []); bean.current.setPath(shot.path ?? []); }
     bean.current.renderAt(tc);
   }
-  const rigNow = shot ? bean.current?.rig() ?? null : null;
+  const rigNow = shot ? A?.rig() ?? null : null;
   void loadedAt; void layoutTick;
 
-  // playing: the clock runs and loops
+  // playing: the clock runs and loops; with a narration, the voice plays and the clock follows it
+  const tRef = useRef(t);
+  tRef.current = t;
   useEffect(() => {
     if (!playing) return;
-    let last = performance.now(), id = 0;
+    const a = audio.current, v = voice;
+    let cur = tRef.current, last = performance.now(), id = 0;
+    const sync = () => {
+      if (!a || !v) return;
+      if (cur < v.to - v.from) { a.currentTime = v.from + cur; void a.play().catch(() => undefined); } else a.pause();
+    };
+    sync();
     const tick = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      setT(v => { const n = v + dt; return n >= duration ? n % duration : n; });
+      const heard = a && v && !a.paused && a.currentTime < v.to;
+      cur = heard ? a.currentTime - v.from : cur + dt;
+      if (a && v && !a.paused && a.currentTime >= v.to) a.pause();
+      if (cur >= duration) { cur %= duration; sync(); }
+      setT(cur);
       id = requestAnimationFrame(tick);
     };
     id = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(id);
-  }, [playing, duration]);
+    return () => { cancelAnimationFrame(id); a?.pause(); };
+  }, [playing, duration, voice]);
 
   const xAt = useCallback((time: number) => {
-    const b = bean.current, s = shotRef.current;
-    if (b && clip) return b.poseOf(time).root.x;
+    const s = shotRef.current && partOf(shotRef.current, actorRef.current);
+    if (A && clip) return A.poseOf(time).root.x * A.K;
     const keys = s?.path ?? [];
     if (!keys.length) return 0;
     if (time <= keys[0].t) return keys[0].x;
@@ -211,11 +300,11 @@ export default function CharactersPage() {
       return a.x + (k.x - a.x) * u;
     }
     return keys.at(-1)!.x;
-  }, [clip]);
+  }, [clip, A]);
 
   // ---------- the stage's handles ----------
   const toPx = (x: number, y: number) => bean.current?.toPx(x, y) ?? [0, 0];
-  const keys = shot?.path ?? [];
+  const keys = part?.path ?? [];
   const markers = groups(keys);
   const selectedKey = sel?.kind === 'key' ? sel.i : -1;
 
@@ -258,7 +347,7 @@ export default function CharactersPage() {
     const move = (ev: PointerEvent) => {
       if (first) { snapshot(); first = false; }
       const x = r3(Math.round(bean.current!.fromPx(ev.clientX - r.left, 0)[0] * 100) / 100);
-      edit(s => ({ ...s, path: (s.path ?? []).map((k, j) => idx.includes(j) ? { ...k, x } : k) }));
+      editPart(s => ({ ...s, path: (s.path ?? []).map((k, j) => idx.includes(j) ? { ...k, x } : k) }));
     };
     const up = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); };
     el.addEventListener('pointermove', move);
@@ -266,13 +355,13 @@ export default function CharactersPage() {
   };
 
   // a hand or foot dragged on the stage: pinned where it is let go, at the playhead (or a pin moved)
-  const pinTo = (p: Pin): Pin => ({ ...p, ...bean.current!.pinToClip(p.limb, p.t, p.x, p.y) });
+  const pinTo = (p: Pin): Pin => ({ ...p, ...A!.pinToClip(p.limb, p.t, p.x, p.y) });
   const dragPin = (e: RPointerEvent, limb: Pin['limb'], at: number | null) => {
     e.stopPropagation();
-    if (e.button !== 0 || !shot) return;
+    if (e.button !== 0 || !part) return;
     // on the window: the limb's ring goes away once its pin holds it, mid-drag
     const r = stage.current!.getBoundingClientRect();
-    let i = at ?? (shot.pins ?? []).findIndex(p => p.limb === limb && t >= p.t - 0.05 && t <= (p.to ?? p.t) + 0.05);
+    let i = at ?? (part.pins ?? []).findIndex(p => p.limb === limb && t >= p.t - 0.05 && t <= (p.to ?? p.t) + 0.05);
     if (i >= 0) setSel({ kind: 'pin', i });
     const time = r3(Math.round(t * 20) / 20);
     let moved = false;
@@ -283,19 +372,19 @@ export default function CharactersPage() {
         snapshot();
         moved = true;
         if (i < 0) {
-          i = (shotRef.current?.pins ?? []).length;
-          edit(s => ({ ...s, pins: [...(s.pins ?? []), { limb, t: time, x, y, k: [0, 0, 0], root: [0, 0], x0: 0, s: 0 }] }));
+          i = (shotRef.current ? partOf(shotRef.current, actorRef.current).pins ?? [] : []).length;
+          editPart(s => ({ ...s, pins: [...(s.pins ?? []), { limb, t: time, x, y, k: [0, 0, 0], root: [0, 0], x0: 0, s: 0 }] }));
           setSel({ kind: 'pin', i });
           return;
         }
       }
-      edit(s => ({ ...s, pins: (s.pins ?? []).map((p, j) => j === i ? { ...p, x, y } : p) }));
+      editPart(s => ({ ...s, pins: (s.pins ?? []).map((p, j) => j === i ? { ...p, x, y } : p) }));
     };
     const up = () => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       // where Kimodo's person should put that limb, worked out on the take that plays
-      if (moved) edit(s => ({ ...s, pins: (s.pins ?? []).map((p, j) => j === i ? pinTo(p) : p) }));
+      if (moved) editPart(s => ({ ...s, pins: (s.pins ?? []).map((p, j) => j === i ? pinTo(p) : p) }));
     };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
@@ -310,7 +399,7 @@ export default function CharactersPage() {
     // on the ground: a key at the playhead, where the click is
     const time = r3(Math.round(t * 20) / 20);
     snapshot();
-    edit(s => ({ ...s, path: [...(s.path ?? []).filter(k => Math.abs(k.t - time) > 1e-3), { t: time, x: r3(Math.round(x * 100) / 100) }] }));
+    editPart(s => ({ ...s, path: [...(s.path ?? []).filter(k => Math.abs(k.t - time) > 1e-3), { t: time, x: r3(Math.round(x * 100) / 100) }] }));
   };
 
   // ---------- generating ----------
@@ -329,23 +418,24 @@ export default function CharactersPage() {
     seen.current = j.id;
     if (!name || j.shot !== name) return;
     charactersApi.shot(name).then(d => {
-      setTakes(d.takes);
+      setAllTakes(d.actors ?? { '': d.takes });
       const best = j.takes?.find(k => k.best)?.id;
-      if (best) { dirty.current = true; setShot(s => s && { ...s, take: best }); }
+      if (best) { dirty.current = true; setShot(s => s && withTake(s, j.actor, best)); }
     }).catch(e => setErr(String(e.message ?? e)));
   }, [status, name]);
 
   const generate = async () => {
-    if (!shot) return;
+    if (!shot || !part) return;
     setErr(null);
     try {
       // the pins worked out again on the take that plays now
-      const pins = bean.current && shot.pins?.length ? shot.pins.map(pinTo) : shot.pins;
+      const pins = A && part.pins?.length ? part.pins.map(pinTo) : part.pins;
+      const mine = (s: Shot) => ({ ...s, samples, ...(pins ? { pins } : {}) });
       dirty.current = true;
-      shotRef.current = { ...shot, samples, ...(pins ? { pins } : {}) };
+      shotRef.current = shot.actors ? { ...shot, actors: shot.actors.map(a => a.id === actorKey ? mine(a as unknown as Shot) as unknown as BeanActor : a) } : mine(shot);
       setShot(shotRef.current);
       await save();
-      const { job } = await charactersApi.generate(shot.name, samples);
+      const { job } = await charactersApi.generate(shot.name, samples, shot.actors ? actorKey : null);
       setStatus(s => ({ server: 'up', installed: true, loaded: s?.loaded, job }));
     } catch (e) { setErr((e as Error).message); }
   };
@@ -355,12 +445,12 @@ export default function CharactersPage() {
   const removeSelected = useCallback(() => {
     if (!sel) return;
     snapshot();
-    if (sel.kind === 'seg') edit(s => s.motion.length > 1 ? { ...s, motion: s.motion.filter((_, j) => j !== sel.i) } : s);
-    if (sel.kind === 'key') edit(s => ({ ...s, path: (s.path ?? []).filter((_, j) => j !== sel.i) }));
-    if (sel.kind === 'lock') edit(s => ({ ...s, locks: (s.locks ?? []).filter((_, j) => j !== sel.i) }));
-    if (sel.kind === 'pin') edit(s => ({ ...s, pins: (s.pins ?? []).filter((_, j) => j !== sel.i) }));
+    if (sel.kind === 'seg') editPart(s => s.motion.length > 1 ? { ...s, motion: s.motion.filter((_, j) => j !== sel.i) } : s);
+    if (sel.kind === 'key') editPart(s => ({ ...s, path: (s.path ?? []).filter((_, j) => j !== sel.i) }));
+    if (sel.kind === 'lock') editPart(s => ({ ...s, locks: (s.locks ?? []).filter((_, j) => j !== sel.i) }));
+    if (sel.kind === 'pin') editPart(s => ({ ...s, pins: (s.pins ?? []).filter((_, j) => j !== sel.i) }));
     setSel(null);
-  }, [sel, snapshot, edit]);
+  }, [sel, snapshot, editPart]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (prompt || modal) return;
@@ -384,7 +474,7 @@ export default function CharactersPage() {
 
   // ---------- the head row ----------
   const take = takes.find(k => k.id === takeId);
-  const changed = !!shot && changedSince(shot, take);
+  const changed = !!part && changedSince(part, take);
   const running = active(status);
   const job = status?.job;
   const pill = err ? { cls: 'err', text: err.length > 60 ? `${err.slice(0, 58)}…` : err, tip: err }
@@ -414,21 +504,21 @@ export default function CharactersPage() {
     if (!name) return;
     try {
       await save();
-      await charactersApi.deleteTake(name, id);
+      await charactersApi.deleteTake(name, id, shot?.actors ? actorKey : null);
       const d = await charactersApi.shot(name);
-      setTakes(d.takes);
-      setShot(s => s && { ...s, take: d.shot.take });
+      setAllTakes(d.actors ?? { '': d.takes });
+      setShot(s => s && withTake(s, actorKey || null, partOf(d.shot, actorKey || null).take));
       setModal(null);
     } catch (e) { setErr((e as Error).message); setModal(null); }
   };
-  const lockedTakes = useMemo(() => new Set((shot?.locks ?? []).map(l => l.take)), [shot?.locks]);
+  const lockedTakes = useMemo(() => new Set((part?.locks ?? []).map(l => l.take)), [part?.locks]);
 
   // the prompt being written, by its segment on the timeline
   const savePrompt = () => {
     if (!prompt) return;
     const sec = Math.max(0.4, Number(prompt.sec) || 0.4);
     snapshot();
-    edit(s => ({ ...s, motion: s.motion.map((g, j) => j === prompt.i ? { text: prompt.text.trim() || g.text, sec: r3(sec) } : g) }));
+    editPart(s => ({ ...s, motion: s.motion.map((g, j) => j === prompt.i ? { text: prompt.text.trim() || g.text, sec: r3(sec) } : g) }));
     setPrompt(null);
   };
 
@@ -438,8 +528,12 @@ export default function CharactersPage() {
         {shots.map(s => <option key={s.name} value={s.name}>{s.name}</option>)}
         <option value="+">New shot…</option>
       </select>
+      <select className="ch-select ch-actor" value={actorKey} disabled={!shot?.actors} title="The actor the timeline edits: its prompts, path, pins and takes"
+        onChange={e => { const id = e.target.value; setActorId(id); setSel(null); if (shot) setSamples(Number(partOf(shot, id).samples ?? 3)); }}>
+        {shot?.actors ? shot.actors.map(a => <option key={a.id} value={a.id}>{a.id}</option>) : <option value="">bean</option>}
+      </select>
       <select className="ch-select" value={takeId ?? ''} disabled={!takes.length} title="The take that plays: every generation keeps all its samples"
-        onChange={e => { const id = e.target.value; dirty.current = true; setShot(s => s && { ...s, take: id }); }}>
+        onChange={e => { const id = e.target.value; dirty.current = true; setShot(s => s && withTake(s, actorKey || null, id)); }}>
         {!takes.length && <option value="">No takes yet</option>}
         {!takeId && takes.length > 0 && <option value="">No take</option>}
         {takes.map(k => <option key={k.id} value={k.id}>{takeLabel(k)}</option>)}
@@ -492,8 +586,8 @@ export default function CharactersPage() {
               <rect className="hit" x={x - 14} y={y - 6} width={28} height={50} />
             </g>;
           })}
-          {(shot.pins ?? []).map((p, i) => {
-            const [x, y] = toPx(p.x, p.y), w = bean.current!.pinWeight(p, tc), end = p.to ?? p.t;
+          {(part?.pins ?? []).map((p, i) => {
+            const [x, y] = toPx(p.x, p.y), w = A?.pinWeight(p, tc) ?? 0, end = p.to ?? p.t;
             return <g key={`pin${i}`} className={`ch-pinmark ${p.limb[1] === 'H' ? 'hand' : 'foot'}${sel?.kind === 'pin' && sel.i === i ? ' sel' : ''}`} style={{ opacity: 0.35 + 0.65 * w }}
               onPointerDown={e => dragPin(e, p.limb, i)} onDoubleClick={e => e.stopPropagation()}>
               <title>{`${LIMB_NAME[p.limb]} here at ${p.t.toFixed(2)}${end > p.t ? `–${end.toFixed(2)}` : ''} s. Drag to move it; Delete removes it.`}</title>
@@ -501,7 +595,7 @@ export default function CharactersPage() {
               <text x={x} y={y - 13}>{`${p.limb} ${p.t.toFixed(1)}`}</text>
             </g>;
           })}
-          {!playing && rigNow && (['LH', 'RH', 'LF', 'RF'] as const).filter(l => !(shot.pins ?? []).some(p => p.limb === l && bean.current!.pinWeight(p, tc) > 0.5)).map(l => {
+          {!playing && rigNow && (['LH', 'RH', 'LF', 'RF'] as const).filter(l => !(part?.pins ?? []).some(p => p.limb === l && (A?.pinWeight(p, tc) ?? 0) > 0.5)).map(l => {
             const [x, y] = toPx(...(l[1] === 'H' ? rigNow.wrists : rigNow.ankles)[l[0] as 'L' | 'R']);
             return <circle key={l} className={`ch-limb ${l[1] === 'H' ? 'hand' : 'foot'}`} cx={x} cy={y} r={7}
               onPointerDown={e => dragPin(e, l, null)} onDoubleClick={e => e.stopPropagation()}>
@@ -537,13 +631,14 @@ export default function CharactersPage() {
         </div>}
       </div>
 
-      {shot && <ShotTimeline
+      {shot && part && <ShotTimeline
         duration={duration} fps={fps} t={t} playing={playing}
         onSeek={v => { setPlaying(false); setT(v); }} onTogglePlay={() => setPlaying(p => !p)}
-        motion={shot.motion} keys={keys} locks={shot.locks ?? []} pins={shot.pins ?? []} marks={clip ? bean.current?.marks ?? [] : []}
-        take={takeId} sel={sel} onSel={setSel} snapshot={snapshot} edit={edit} xAt={xAt}
-        onEditPrompt={i => setPrompt({ i, text: shot.motion[i].text, sec: String(shot.motion[i].sec) })}
-        onAddPrompt={() => { snapshot(); edit(s => ({ ...s, motion: [...s.motion, { text: 'A person stands still.', sec: 2 }] })); setPrompt({ i: shot.motion.length, text: 'A person stands still.', sec: '2' }); }}
+        motion={part.motion} keys={keys} locks={part.locks ?? []} pins={part.pins ?? []} marks={clip || shot.actors ? bean.current?.marks ?? [] : []}
+        words={voice?.words ?? []}
+        take={takeId} sel={sel} onSel={setSel} snapshot={snapshot} edit={editPart} xAt={xAt}
+        onEditPrompt={i => setPrompt({ i, text: part.motion[i].text, sec: String(part.motion[i].sec) })}
+        onAddPrompt={() => { snapshot(); editPart(s => ({ ...s, motion: [...s.motion, { text: 'A person stands still.', sec: 2 }] })); setPrompt({ i: part.motion.length, text: 'A person stands still.', sec: '2' }); }}
       />}
     </main>
   </div>;
