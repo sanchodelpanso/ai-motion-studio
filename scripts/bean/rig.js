@@ -288,9 +288,8 @@ const bodyGeo = new THREE.LatheGeometry(outline.map(p => new THREE.Vector2(Math.
   const p = bodyGeo.attributes.position;
   for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + fwd(p.getY(i) / BODY_H));
 }
-// The body group turns with the way the motion heads (its lean and bean curve
-// read across the screen); the face and limbs sit on it turned toward the
-// camera by the cheat (applyPose)
+// The body group turns with the way the motion heads, limbs and all (one rigid
+// 3D frame); only the flat render's face is turned toward the camera (placeEyes)
 const body = new THREE.Group();
 body.add(new THREE.Mesh(bodyGeo, inkBody));
 group.add(body);
@@ -306,30 +305,39 @@ const surface = (s, az, out = 0) => {
 const EYE_S = 0.77, EYE_AZ = 0.30, EYE_W = 3.5 * PX, EYE_H = 5.5 * PX;
 const eyeGeo = new THREE.CircleGeometry(1, 32);
 const eyeTilt = -Math.atan((bodyHalfWidth(EYE_S + 0.01) - bodyHalfWidth(EYE_S - 0.01)) / (0.02 * BODY_H));
-const eyes = [-1, 1].map(() => {
+// Two faces: the shot's flat render turns its face toward the camera (a look, as the
+// reference's bean shows its face walking sideways); the 3D view's faces the way the body does.
+const mkEyes = layer => [-1, 1].map(() => {
   const e = new THREE.Mesh(eyeGeo, eyeMat);
   e.rotation.order = 'YXZ';
   e.scale.set(EYE_W, EYE_H, 1);
+  e.layers.set(layer);
   body.add(e);
   return e;
 });
+const faces = [{ eyes: mkEyes(FLAT), layer: FLAT }, { eyes: mkEyes(ROUND), layer: ROUND }];
 // a look's extras: a screen for a face (eyes glow on it), a puff of hair on the head
-const screen = look.screen ? new THREE.Mesh(eyeGeo, new THREE.MeshBasicMaterial({ color: look.screen })) : null;
-if (screen) { screen.rotation.order = 'YXZ'; body.add(screen); }
+if (look.screen) {
+  const mat = new THREE.MeshBasicMaterial({ color: look.screen });
+  for (const f of faces) { f.screen = new THREE.Mesh(eyeGeo, mat); f.screen.rotation.order = 'YXZ'; f.screen.layers.set(f.layer); body.add(f.screen); }
+}
 const hair = look.hair ? new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: look.hair, ...marks })) : null;
 if (hair) { SHADE.add(hair.material); hair.scale.set(0.175, 0.12, 0.16); hair.position.set(0, BODY_H * 0.93, 0.004); body.add(hair); }
 function placeEyes(faceAz, blink) {
-  if (screen) {
-    screen.position.copy(surface(EYE_S - 0.035, faceAz, 0.003));
-    screen.rotation.set(eyeTilt, faceAz, 0);
-    screen.scale.set(0.1, 0.072, 1);
+  for (const f of faces) {
+    const a0 = f.layer === FLAT ? faceAz : 0;
+    if (f.screen) {
+      f.screen.position.copy(surface(EYE_S - 0.035, a0, 0.003));
+      f.screen.rotation.set(eyeTilt, a0, 0);
+      f.screen.scale.set(0.1, 0.072, 1);
+    }
+    f.eyes.forEach((e, i) => {
+      const az = a0 + (i ? 1 : -1) * EYE_AZ;
+      e.position.copy(surface(EYE_S, az, 0.006));
+      e.rotation.set(eyeTilt, az, 0);
+      e.scale.y = EYE_H * (1 - 0.92 * blink);
+    });
   }
-  eyes.forEach((e, i) => {
-    const az = faceAz + (i ? 1 : -1) * EYE_AZ;
-    e.position.copy(surface(EYE_S, az, 0.006));
-    e.rotation.set(eyeTilt, az, 0);
-    e.scale.y = EYE_H * (1 - 0.92 * blink);
-  });
 }
 
 // mitten hands, 15 px across with the thumb; feet 26 px long and flat
@@ -409,15 +417,16 @@ function ik2(root, target, l1, l2, pole) {
 //          kneePole?: {L,R: Vector3}, elbowRel?: {L,R: [forward, left, up] pole}, footYaw?: {L,R} }
 const UP = new THREE.Vector3(0, 1, 0);
 const _q = new THREE.Quaternion();
-// pose.heading: the way the motion goes (the clip's own facing); pose.yaw: the
-// way the face is shown, cheated toward the camera. The body leans and bends
-// in the heading, so a lean reads across the screen; eyes, shoulders and hips
-// sit on it turned by the cheat.
+// pose.heading: the way the body faces (the clip's own facing); pose.yaw: the way
+// the face is shown in the shot's flat render, cheated toward the camera. The
+// body is one rigid 3D frame: it leans and bends in its heading, its hips and
+// shoulders are at its sides, its feet point where it heads. Only the flat
+// render's eyes turn by the cheat (placeEyes).
 // where the last drawn pose put the shoulders, wrists and ankles (the editor's handles)
 const reached = { shoulder: {}, wrist: {}, ankle: {} };
 function applyPose(pose) {
   const hd = pose.heading ?? pose.yaw, faceAz = pose.yaw - hd;
-  const facing = new THREE.Vector3(Math.sin(pose.yaw), 0, Math.cos(pose.yaw));
+  const facing = new THREE.Vector3(Math.sin(hd), 0, Math.cos(hd));
   const side = new THREE.Vector3().crossVectors(UP, facing); // character's left
   const hF = new THREE.Vector3(Math.sin(hd), 0, Math.cos(hd)), hS = new THREE.Vector3().crossVectors(UP, hF);
 
@@ -430,27 +439,27 @@ function applyPose(pose) {
   // a point on the body in the actor's units (the group's space, where limbs, hands
   // and feet are drawn): the world's would carry the actor's scale twice
   body.updateMatrix();
-  const onFace = (x, y, z) => new THREE.Vector3(x, y, z).applyAxisAngle(UP, faceAz).applyMatrix4(body.matrix);
+  const onBody = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(body.matrix);
 
   shadow.position.x = pose.root.x;
 
   for (const [k, sgn] of [['L', 1], ['R', -1]]) {
     // legs from under the body; a short rubber-hose leg stretches straight
     // rather than leave its foot behind
-    const hip = onFace(sgn * HIP_X, HIP_IN, 0);
+    const hip = onBody(sgn * HIP_X, HIP_IN, 0);
     const ankle = pose.feet[k];
     reached.ankle[k] = ankle.clone();
     const legL = Math.max(LEG, hip.distanceTo(ankle) / 0.995);
     const knee = ik2(hip, ankle, legL * 0.5, legL * 0.5, pose.kneePole?.[k] ?? facing);
     drawLimb('leg' + k, [hip, knee, ankle], LIMB_LEG);
     // the ankle sits over the foot's back quarter
-    const fy = pose.footYaw?.[k] ?? pose.yaw;
+    const fy = pose.footYaw?.[k] ?? hd;
     feet[k].position.copy(ankle).add(new THREE.Vector3(Math.sin(fy), 0, Math.cos(fy)).multiplyScalar(FOOT[0] * 0.5));
     feet[k].position.y = Math.max(ankle.y - 0.004, FOOT[1]);
     feet[k].rotation.y = fy - Math.PI / 2;
 
     // arms from the body's sides, at the waist
-    const shoulder = onFace(sgn * bodyHalfWidth(SH_S) * 0.85, SH_S * BODY_H, -0.01);
+    const shoulder = onBody(sgn * bodyHalfWidth(SH_S) * 0.85, SH_S * BODY_H, -0.01);
     reached.shoulder[k] = shoulder.clone();
     const rel = v => facing.clone().multiplyScalar(v[0]).addScaledVector(side, v[1]).addScaledVector(UP, v[2]);
     let wrist = pose.handsOff ? shoulder.clone().add(pose.handsOff[k])
@@ -671,23 +680,13 @@ function clipPose(t) {
     feet: {}, handsOff: {}, elbowOff: {}, kneePole: {}, footYaw: {},
     point: { L: 0, R: 0 }, blink: 0,
   };
-  // feet and hands: along the way the body faces as the clip has them; their
-  // sideways spread turned with the face, so hips and feet stay in one frame and
-  // the legs never cross. "The way the body faces" is held to the nearest quarter
-  // turn (the way it travels) while the hips turn less than ~30°: a person who
-  // turns the hips to step up or reach shows that in the body, and the foot or
-  // hand still goes as far forward on the stage as it went in the clip (in the
-  // hips' own frame a forward step came out at a third of its length). Past ~43°
-  // it is the hips' heading, so a body turned well round keeps its legs uncrossed.
-  const faceSide = new THREE.Vector3().crossVectors(UP, new THREE.Vector3(Math.sin(pose.yaw), 0, Math.cos(pose.yaw)));
-  const quarter = Math.round(hd / (Math.PI / 2)) * (Math.PI / 2), dev = hd - quarter;
-  const hdL = quarter + dev * ss(0.55, 0.75, Math.abs(dev));
-  const lF = new THREE.Vector3(Math.sin(hdL), 0, Math.cos(hdL)), lS = new THREE.Vector3().crossVectors(UP, lF);
-  pose.limbFrame = { F: lF, S: lS, side: faceSide };
+  // feet and hands where the person's are: the clip is laid on the stage as one
+  // piece (turned, then scaled to the bean: legs and travel by s, arms by sArm),
+  // so the body is one rigid 3D frame. The bean's own shape adds one thing:
+  // hanging arms splay out along its sides to clear its belly.
   for (const [k, side] of [['L', 'Left'], ['R', 'Right']]) {
     const foot = P(side + 'Foot');
-    const ank = place(foot), off = ank.clone().sub(pose.root).setY(0);
-    ank.copy(pose.root).addScaledVector(lF, off.dot(lF)).addScaledVector(faceSide, off.dot(lS));
+    const ank = place(foot);
     ank.y = 0.02 + Math.max(0, foot.y - CLIP.footRest[side]) * sV;
     pose.feet[k] = ank;
     const toe = P(side + 'ToeBase').sub(foot).setY(0);
@@ -695,15 +694,10 @@ function clipPose(t) {
     const knee = P(side + 'Shin'), hip = P(side + 'Leg');
     pose.kneePole[k] = knee.clone().sub(hip.clone().lerp(foot, 0.5));
     const sh = P(side + 'Arm'), el = P(side + 'ForeArm'), wr = P(side + 'Hand');
-    // arms too: along the heading as the clip has them, their sideways reach
-    // turned with the face, and pushed out the further down the hand hangs
-    const out = k === 'L' ? 1 : -1;
-    const turn = (v, splay) => {
-      const lat = v.dot(lS) * out + splay * Math.max(0, -v.y);
-      return lF.clone().multiplyScalar(v.dot(lF)).addScaledVector(faceSide, lat * out).setY(v.y);
-    };
-    pose.handsOff[k] = turn(wr.clone().sub(sh).multiplyScalar(sArm), SPLAY);
-    pose.elbowOff[k] = turn(el.clone().sub(sh.clone().lerp(wr, 0.5)), 0);
+    // the arm as the clip has it, pushed out along the body's side the further down the hand hangs
+    const out = k === 'L' ? 1 : -1, v = wr.clone().sub(sh).multiplyScalar(sArm);
+    pose.handsOff[k] = v.addScaledVector(hS, out * SPLAY * Math.max(0, -v.y));
+    pose.elbowOff[k] = el.clone().sub(sh.clone().lerp(wr, 0.5));
     // Kimodo's fingers stay in a relaxed rest pose, so a pointing finger is read
     // from the arm: straight and raised to about shoulder height
     const ext = wr.distanceTo(sh) / CLIP.armLen, up = (wr.y - sh.y) / CLIP.armLen;
@@ -713,7 +707,7 @@ function clipPose(t) {
   // bob) rather than stretch a leg more than 5%
   const reach = LEG * 1.05;
   for (const [k, sgn] of [['L', 1], ['R', -1]]) {
-    const hip = pose.root.clone().addScaledVector(faceSide, sgn * HIP_X), a = pose.feet[k];
+    const hip = pose.root.clone().addScaledVector(hS, sgn * HIP_X), a = pose.feet[k];
     const h2 = (a.x - hip.x) ** 2 + (a.z - hip.z) ** 2;
     if (h2 < reach * reach) pose.hipLift = Math.min(pose.hipLift, a.y + Math.sqrt(reach * reach - h2) - HIP_IN - HIP_Y);
   }
@@ -722,7 +716,7 @@ function clipPose(t) {
   if (pose.hipLift < -HIP_Y * 0.5) {
     const MAX_LEG = LEG * 1.5;
     for (const [k, sgn] of [['L', 1], ['R', -1]]) {
-      const hip = pose.root.clone().addScaledVector(faceSide, sgn * HIP_X).setY(HIP_Y + pose.hipLift + HIP_IN), a = pose.feet[k];
+      const hip = pose.root.clone().addScaledVector(hS, sgn * HIP_X).setY(HIP_Y + pose.hipLift + HIP_IN), a = pose.feet[k];
       const dx = a.x - hip.x, dz = a.z - hip.z, h = Math.hypot(dx, dz), hMax = Math.sqrt(Math.max(0, MAX_LEG ** 2 - (a.y - hip.y) ** 2));
       if (h > hMax) { a.x = hip.x + dx * hMax / h; a.z = hip.z + dz * hMax / h; }
     }
@@ -734,12 +728,12 @@ function clipPose(t) {
 // a bean standing still at x, turned a little toward the camera: a shot with no take yet
 function standPose(x) {
   const yaw = MAX_TURN * 0.94, heading = Math.PI / 2;
-  const root = new THREE.Vector3(x, 0, 0), faceSide = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+  const root = new THREE.Vector3(x, 0, 0), bodySide = new THREE.Vector3(Math.cos(heading), 0, -Math.sin(heading));
   return {
     root, yaw, heading, lean: 0, roll: 0, hipLift: 0, blink: 0, point: { L: 0, R: 0 },
-    feet: { L: root.clone().addScaledVector(faceSide, 0.045).setY(0.02), R: root.clone().addScaledVector(faceSide, -0.045).setY(0.02) },
+    feet: { L: root.clone().addScaledVector(bodySide, 0.045).setY(0.02), R: root.clone().addScaledVector(bodySide, -0.045).setY(0.02) },
     footYaw: { L: heading, R: heading },
-    handsOff: { L: faceSide.clone().multiplyScalar(0.075).setY(-0.3), R: faceSide.clone().multiplyScalar(-0.075).setY(-0.3) },
+    handsOff: { L: bodySide.clone().multiplyScalar(0.075).setY(-0.3), R: bodySide.clone().multiplyScalar(-0.075).setY(-0.3) },
   };
 }
 
@@ -841,24 +835,17 @@ function pinToClip(limb, t, x, y) {
     const fi = Math.max(0, Math.min(n - 1, t * d.fps)), f0 = Math.floor(fi), f1 = Math.min(n - 1, f0 + 1), a = fi - f0;
     const P = nm => V(f0, nm).lerp(V(f1, nm), a);
     rootV = P('Hips');
-    // clipPose lays a limb's offset out as lF (forward) and lS (sideways, turned
-    // onto the face's side): on the stage's x, A per unit of the clip's forward and
-    // B per unit of its depth. The depth stays as the take has it; forward is solved.
-    const { F: lF, S: lS, side: fs } = pose.limbFrame;
-    const A = lF.x * lF.x + fs.x * lS.x, B = lF.x * lF.z + fs.x * lS.z;
-    const solve = (dx, depth, plain) => (Math.abs(A) > 0.25 ? (dx - B * depth) / A : plain);
+    // clipPose lays the clip on the stage as one piece, so a limb on (x, y) is the
+    // person's limb on (x, y) undone; its depth stays as the take has it
     if (hand) {
-      // the bean's wrist = its shoulder + turn((wrist - shoulder) * sArm, SPLAY)
-      const sh = P(side + 'Arm'), out = k === 'L' ? 1 : -1;
+      // the bean's wrist = its shoulder + (wrist - shoulder) * sArm, splayed out along the body's side
+      const sh = P(side + 'Arm'), out = k === 'L' ? 1 : -1, hd = pose.heading ?? pose.yaw;
       const vy = (y - bs.y) / CLIP.sArm, vz = P(side + 'Hand').z - sh.z;
-      const dx = x - bs.x - fs.x * out * SPLAY * Math.max(0, -(y - bs.y));
-      const vx = solve(dx, vz * CLIP.sArm, x - bs.x) / CLIP.sArm;
+      const vx = (x - bs.x - Math.cos(hd) * out * SPLAY * Math.max(0, -(y - bs.y))) / CLIP.sArm;
       toV = new THREE.Vector3(sh.x + vx, sh.y + vy, sh.z + vz);
     } else {
-      // the ankle = root + its offset laid out the same way; its height from the planted foot
-      const fz = P(side + 'Foot').z, root = pose.root;
-      const u = solve(x - root.x, fz * CLIP.s - root.z, x - root.x);
-      toV = new THREE.Vector3((root.x + u - CLIP.x0) / CLIP.s, CLIP.footRest[side] + (Math.max(0.02, y) - 0.02) / CLIP.sV, fz);
+      // the ankle as the stage has it, scaled back; its height from the planted foot
+      toV = new THREE.Vector3((x - CLIP.x0) / CLIP.s, CLIP.footRest[side] + (Math.max(0.02, y) - 0.02) / CLIP.sV, P(side + 'Foot').z);
     }
     x0 = CLIP.x0 * K; s = CLIP.s * K;
     const yaw = Number(opts.yaw ?? d.stageYaw ?? 90) * Math.PI / 180, c = Math.cos(yaw), sn = Math.sin(yaw);
