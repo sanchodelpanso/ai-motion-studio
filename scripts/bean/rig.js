@@ -620,13 +620,23 @@ function clipPose(t) {
     feet: {}, handsOff: {}, elbowOff: {}, kneePole: {}, footYaw: {},
     point: { L: 0, R: 0 }, blink: 0,
   };
-  // feet: along the heading as the clip has them; their sideways spread turned
-  // with the face, so hips and feet stay in one frame and the legs never cross
+  // feet and hands: along the way the body faces as the clip has them; their
+  // sideways spread turned with the face, so hips and feet stay in one frame and
+  // the legs never cross. "The way the body faces" is held to the nearest quarter
+  // turn (the way it travels) while the hips turn less than ~30°: a person who
+  // turns the hips to step up or reach shows that in the body, and the foot or
+  // hand still goes as far forward on the stage as it went in the clip (in the
+  // hips' own frame a forward step came out at a third of its length). Past ~43°
+  // it is the hips' heading, so a body turned well round keeps its legs uncrossed.
   const faceSide = new THREE.Vector3().crossVectors(UP, new THREE.Vector3(Math.sin(pose.yaw), 0, Math.cos(pose.yaw)));
+  const quarter = Math.round(hd / (Math.PI / 2)) * (Math.PI / 2), dev = hd - quarter;
+  const hdL = quarter + dev * ss(0.55, 0.75, Math.abs(dev));
+  const lF = new THREE.Vector3(Math.sin(hdL), 0, Math.cos(hdL)), lS = new THREE.Vector3().crossVectors(UP, lF);
+  pose.limbFrame = { F: lF, S: lS, side: faceSide };
   for (const [k, side] of [['L', 'Left'], ['R', 'Right']]) {
     const foot = P(side + 'Foot');
     const ank = place(foot), off = ank.clone().sub(pose.root).setY(0);
-    ank.copy(pose.root).addScaledVector(hF, off.dot(hF)).addScaledVector(faceSide, off.dot(hS));
+    ank.copy(pose.root).addScaledVector(lF, off.dot(lF)).addScaledVector(faceSide, off.dot(lS));
     ank.y = 0.02 + Math.max(0, foot.y - CLIP.footRest[side]) * sV;
     pose.feet[k] = ank;
     const toe = P(side + 'ToeBase').sub(foot).setY(0);
@@ -638,8 +648,8 @@ function clipPose(t) {
     // turned with the face, and pushed out the further down the hand hangs
     const out = k === 'L' ? 1 : -1;
     const turn = (v, splay) => {
-      const lat = v.dot(hS) * out + splay * Math.max(0, -v.y);
-      return hF.clone().multiplyScalar(v.dot(hF)).addScaledVector(faceSide, lat * out).setY(v.y);
+      const lat = v.dot(lS) * out + splay * Math.max(0, -v.y);
+      return lF.clone().multiplyScalar(v.dot(lF)).addScaledVector(faceSide, lat * out).setY(v.y);
     };
     pose.handsOff[k] = turn(wr.clone().sub(sh).multiplyScalar(sArm), SPLAY);
     pose.elbowOff[k] = turn(el.clone().sub(sh.clone().lerp(wr, 0.5)), 0);
@@ -901,11 +911,24 @@ function pinToClip(limb, t, x, y) {
     const fi = Math.max(0, Math.min(n - 1, t * d.fps)), f0 = Math.floor(fi), f1 = Math.min(n - 1, f0 + 1), a = fi - f0;
     const P = nm => V(f0, nm).lerp(V(f1, nm), a);
     rootV = P('Hips');
+    // clipPose lays a limb's offset out as lF (forward) and lS (sideways, turned
+    // onto the face's side): on the stage's x, A per unit of the clip's forward and
+    // B per unit of its depth. The depth stays as the take has it; forward is solved.
+    const { F: lF, S: lS, side: fs } = pose.limbFrame;
+    const A = lF.x * lF.x + fs.x * lS.x, B = lF.x * lF.z + fs.x * lS.z;
+    const solve = (dx, depth, plain) => (Math.abs(A) > 0.25 ? (dx - B * depth) / A : plain);
     if (hand) {
-      const sh = P(side + 'Arm');
-      toV = new THREE.Vector3(sh.x + (x - bs.x) / CLIP.sArm, sh.y + (y - bs.y) / CLIP.sArm, P(side + 'Hand').z);
+      // the bean's wrist = its shoulder + turn((wrist - shoulder) * sArm, SPLAY)
+      const sh = P(side + 'Arm'), out = k === 'L' ? 1 : -1;
+      const vy = (y - bs.y) / CLIP.sArm, vz = P(side + 'Hand').z - sh.z;
+      const dx = x - bs.x - fs.x * out * SPLAY * Math.max(0, -(y - bs.y));
+      const vx = solve(dx, vz * CLIP.sArm, x - bs.x) / CLIP.sArm;
+      toV = new THREE.Vector3(sh.x + vx, sh.y + vy, sh.z + vz);
     } else {
-      toV = new THREE.Vector3((x - CLIP.x0) / CLIP.s, CLIP.footRest[side] + (Math.max(0.02, y) - 0.02) / CLIP.sV, P(side + 'Foot').z);
+      // the ankle = root + its offset laid out the same way; its height from the planted foot
+      const fz = P(side + 'Foot').z, root = pose.root;
+      const u = solve(x - root.x, fz * CLIP.s - root.z, x - root.x);
+      toV = new THREE.Vector3((root.x + u - CLIP.x0) / CLIP.s, CLIP.footRest[side] + (Math.max(0.02, y) - 0.02) / CLIP.sV, fz);
     }
     ({ x0, s } = CLIP);
     const yaw = Number(opts.yaw ?? d.stageYaw ?? 90) * Math.PI / 180, c = Math.cos(yaw), sn = Math.sin(yaw);

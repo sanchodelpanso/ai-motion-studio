@@ -86,7 +86,12 @@ export default function CharactersPage() {
     setShot(null);
     charactersApi.shot(name).then(d => {
       if (gone) return;
-      setShot(normalise(d.shot));
+      // a shot whose take is gone, or none picked (its job finished with no page open):
+      // the newest best take plays
+      const has = (id?: string) => !!id && d.takes.some(k => k.id === id);
+      const pick = has(d.shot.take) ? null : [...d.takes].sort((a, b) => b.mtime - a.mtime).find(k => k.made?.best)?.id ?? [...d.takes].sort((a, b) => b.mtime - a.mtime)[0]?.id;
+      if (pick) dirty.current = true;
+      setShot(normalise(pick ? { ...d.shot, take: pick } : d.shot));
       setTakes(d.takes);
       setSamples(Number(d.shot.samples ?? 3));
       undo.current = []; redo.current = [];

@@ -1,0 +1,53 @@
+{
+  "name": "step-up",
+  "about": "Walks in, stops, and steps up onto a low step with the right foot: the foot pinned on the step.",
+  "camera": {
+    "viewH": 2.95,
+    "cx": 0,
+    "ground": 0.876
+  },
+  "set": {},
+  "motion": [
+    {
+      "text": "A person walks forward and stops.",
+      "sec": 3
+    },
+    {
+      "text": "A person steps up onto a low step with the right foot, then steps back down.",
+      "sec": 3
+    }
+  ],
+  "path": [
+    {
+      "t": 0,
+      "x": -2
+    },
+    {
+      "t": 2.6,
+      "x": 0
+    }
+  ],
+  "locks": [],
+  "samples": 1,
+  "pins": [
+    {
+      "limb": "RF",
+      "t": 4,
+      "x": 0.22,
+      "y": 0.09,
+      "k": [
+        -0.132,
+        0.311,
+        5.173
+      ],
+      "root": [
+        0.014,
+        4.608
+      ],
+      "x0": -2,
+      "s": 0.44,
+      "to": 4.7
+    }
+  ],
+  "take": "t2"
+}
