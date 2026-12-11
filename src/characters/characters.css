@@ -43,11 +43,13 @@
 .sb .ch-pinmark circle { stroke: #ecebe5; stroke-width: 2.5; }
 .sb .ch-pinmark.hand circle { fill: #3b7dd8; }
 .sb .ch-pinmark.foot circle { fill: #2e9d6b; }
+.sb .ch-pinmark.head circle { fill: #8a5cc7; }
 .sb .ch-pinmark.sel circle { stroke: #2f383f; }
 .sb .ch-pinmark text { font: 600 11px var(--mono); fill: #2f383f; text-anchor: middle; paint-order: stroke; stroke: #ecebe5; stroke-width: 3px; }
 .sb .ch-limb { pointer-events: auto; cursor: move; fill: #ecebe500; stroke-width: 2; stroke-dasharray: 3 2.5; }
 .sb .ch-limb.hand { stroke: #3b7dd8; }
 .sb .ch-limb.foot { stroke: #2e9d6b; }
+.sb .ch-limb.head { stroke: #8a5cc7; }
 .sb .ch-limb:hover { fill: #ecebe5aa; stroke-dasharray: none; }
 
 /* the timeline: a ruler, then four lanes of a fixed height */
@@ -90,6 +92,7 @@
 .sb .ch-pin { position: absolute; top: 8px; height: 18px; overflow: hidden; display: flex; align-items: center; padding: 0 5px; border-radius: 9px; color: #fff; font: 600 var(--text-micro) var(--mono); cursor: grab; }
 .sb .ch-pin.hand { background: #3b7dd8; }
 .sb .ch-pin.foot { background: #2e9d6b; }
+.sb .ch-pin.head { background: #8a5cc7; }
 .sb .ch-pin.sel { box-shadow: 0 0 0 2px var(--text); }
 .sb .ch-pin .ch-edge { width: 7px; right: 0; }
 .sb .ch-playhead { position: absolute; top: -26px; bottom: 0; width: 1px; margin-left: -.5px; background: var(--accent); pointer-events: none; }

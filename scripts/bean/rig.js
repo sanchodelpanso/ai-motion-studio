@@ -728,8 +728,8 @@ function pathX(t) {
 }
 // (pathX is in stage units; the actor draws in its own, the stage's over its scale)
 const poseOf = t => (CLIP ? clipPose(t) : SHOT ? standPose(pathX(t) / K) : poseAt(t));
-// ---------- pins: a hand or foot on a spot of the stage at a time ----------
-// shot.pins = [{limb: LH|RH|LF|RF, t, to?, x, y, k, root, x0, s}]: the limb eases
+// ---------- pins: a hand, foot or the head on a spot of the stage at a time ----------
+// shot.pins = [{limb: LH|RH|LF|RF|HD, t, to?, x, y, k, root, x0, s}]: the limb eases
 // onto (x, y) over PIN_EASE s before t, stays to `to` and lets go as slowly. The
 // take was asked for it too (kimodo_gen.py: k, root are the spot for Kimodo's
 // person, from pinToClip); here the bean's limb is put exactly on it.
@@ -750,9 +750,27 @@ function pinsAt(pose, t) {
   }
   for (const [limb, a] of Object.entries(sum)) {
     const k = limb[0], w = Math.min(1, a.w), to = new THREE.Vector3(a.x / a.w / K, a.y / a.w / K, 0);
-    if (limb[1] === 'H') (pose.reach ??= {})[k] = { to, w, flat: true };
+    if (limb === 'HD') headTo(pose, to, w);
+    else if (limb[1] === 'H') (pose.reach ??= {})[k] = { to, w, flat: true };
     else if (pose.feet?.[k]) pose.feet[k] = pose.feet[k].clone().lerp(to.setZ(pose.feet[k].z).setY(Math.max(0.02, to.y)), w);
   }
+}
+// The head: the body tips about its hips (applyPose's lean about the heading's side,
+// roll about the heading) so its top points at the pin. On the screen a lean shows as
+// much as the heading crosses the screen, a roll as much as it faces the camera; the
+// turn is shared between them that way. Leaning back as far as forward: a pin asks for it.
+const HEAD_TIP = 0.75;
+const pivotOf = pose => new THREE.Vector3(pose.root.x, HIP_Y + (pose.hipLift ?? 0), pose.root.z);
+function screenTilt(pose) {
+  const hd = pose.heading ?? pose.yaw, hF = new THREE.Vector3(Math.sin(hd), 0, Math.cos(hd)), hS = new THREE.Vector3().crossVectors(UP, hF);
+  const u = UP.clone().applyAxisAngle(hF, pose.roll ?? 0).applyAxisAngle(hS, pose.lean ?? 0);
+  return Math.atan2(u.x, u.y);
+}
+function headTo(pose, to, w) {
+  const pv = pivotOf(pose), d = (Math.atan2(to.x - pv.x, to.y - pv.y) - screenTilt(pose)) * w;
+  const hd = pose.heading ?? pose.yaw;
+  pose.lean = Math.max(-HEAD_TIP, Math.min(HEAD_TIP, (pose.lean ?? 0) + d * Math.sin(hd)));
+  pose.roll = Math.max(-HEAD_TIP, Math.min(HEAD_TIP, (pose.roll ?? 0) - d * Math.cos(hd)));
 }
 // Where a limb on (x, y) at time t is for Kimodo's person, in metres: the arm or
 // leg laid as the rig draws it, undone. A hand is measured from the shoulder (the
@@ -768,6 +786,24 @@ function pinToClip(limb, t, x, y) {
   PINS = saved;
   const bs = reached.shoulder[k];
   let toV, rootV, x0, s;
+  if (limb === 'HD') {
+    // the person's head turned about the hips, in the screen's plane, by as much as
+    // the bean has to tip for its top to point at (x, y)
+    const pv = pivotOf(pose), d = Math.atan2(x - pv.x, y - pv.y) - screenTilt(pose);
+    const yaw = (CLIP ? Number(opts.yaw ?? CLIP.d.stageYaw ?? 90) : 90) * Math.PI / 180, c = Math.cos(yaw), sn = Math.sin(yaw);
+    const back = v => [v.x * c - v.z * sn, v.y, v.x * sn + v.z * c];
+    const r3 = v => Math.round(v * 1000) / 1000;
+    if (CLIP) {
+      const { V, n, d: clip } = CLIP;
+      const fi = Math.max(0, Math.min(n - 1, t * clip.fps)), f0 = Math.floor(fi), f1 = Math.min(n - 1, f0 + 1), a = fi - f0;
+      const P = nm => V(f0, nm).lerp(V(f1, nm), a);
+      const hips = P('Hips'), head = hips.clone().add(P('Head').sub(hips).applyAxisAngle(new THREE.Vector3(0, 0, 1), -d));
+      const rr = back(hips);
+      return { k: back(head).map(r3), root: [r3(rr[0]), r3(rr[2])], x0: CLIP.x0 * K, s: CLIP.s * K };
+    }
+    const sA = TRAVEL_PER_METRE, x0A = (pathNow()[0]?.x ?? DOC.stand ?? 0) / K, rz = (pose.root.x - x0A) / sA;
+    return { k: [0, r3(0.94 + 0.62 * Math.cos(d)), r3(rz + 0.62 * Math.sin(d))], root: [0, r3(rz)], x0: x0A * K, s: sA * K };
+  }
   if (CLIP) {
     const { V, n, d } = CLIP;
     const fi = Math.max(0, Math.min(n - 1, t * d.fps)), f0 = Math.floor(fi), f1 = Math.min(n - 1, f0 + 1), a = fi - f0;
@@ -832,7 +868,7 @@ return {
     const top = body.localToWorld(new THREE.Vector3(0, BODY_H, 0));
     return {
       root: toStage(lastPose.root), hands: two({ L: hands.L.position, R: hands.R.position }), feet: two({ L: feet.L.position, R: feet.R.position }),
-      wrists: two(reached.wrist), ankles: two(reached.ankle), top: top.y,
+      wrists: two(reached.wrist), ankles: two(reached.ankle), top: top.y, head: [top.x, top.y], pivot: toStage(pivotOf(lastPose)),
     };
   },
   setPins(pins) { PINS = pins; },

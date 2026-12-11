@@ -174,7 +174,8 @@ def lock_constraints(model, take_dir, locks, n, fps, device):
     return out
 
 
-PIN_JOINT = {"LH": "LeftHand", "RH": "RightHand", "LF": "LeftFoot", "RF": "RightFoot"}
+# the head pin (HD) holds the Head joint: the person tipped about the hips, which the bean shows as its lean
+PIN_JOINT = {"LH": "LeftHand", "RH": "RightHand", "LF": "LeftFoot", "RF": "RightFoot", "HD": "Head"}
 
 
 class PinConstraint:
@@ -219,7 +220,7 @@ def path_z_at(keys, t, origin, per=BEAN_PER_METRE):
 
 
 def pin_constraints(model, pins, keys, origin, n, fps, device, per=BEAN_PER_METRE):
-    """A hand or foot on a spot: the editor's target for Kimodo's person, moved from the
+    """A hand, foot or the head on a spot: the editor's target for Kimodo's person, moved from the
     take it was worked out on (placed at x0, s stage units a metre) to this take's origin."""
     out = []
     for p in pins or []:

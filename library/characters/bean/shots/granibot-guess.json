@@ -133,10 +133,102 @@
         {
           "t": 0,
           "x": -0.43
+        },
+        {
+          "t": 13.837,
+          "x": -0.43
         }
       ],
       "locks": [],
-      "take": "t1a"
+      "take": "t2a",
+      "pins": [
+        {
+          "limb": "HD",
+          "t": 2.75,
+          "x": -0.593,
+          "y": 0.588,
+          "k": [
+            0.006,
+            0.693,
+            -0.164
+          ],
+          "root": [
+            -0.007,
+            0.024
+          ],
+          "x0": -0.43,
+          "s": 0.352
+        },
+        {
+          "limb": "HD",
+          "t": 3.1,
+          "x": -0.483,
+          "y": 0.611,
+          "k": [
+            0.014,
+            0.725,
+            -0.061
+          ],
+          "root": [
+            -0.011,
+            0.031
+          ],
+          "x0": -0.43,
+          "s": 0.352
+        },
+        {
+          "limb": "HD",
+          "t": 3.45,
+          "x": -0.587,
+          "y": 0.589,
+          "k": [
+            0.008,
+            0.698,
+            -0.161
+          ],
+          "root": [
+            -0.012,
+            0.036
+          ],
+          "x0": -0.43,
+          "s": 0.352
+        },
+        {
+          "limb": "HD",
+          "t": 3.8,
+          "x": -0.447,
+          "y": 0.615,
+          "k": [
+            0.007,
+            0.732,
+            -0.027
+          ],
+          "root": [
+            -0.017,
+            0.036
+          ],
+          "x0": -0.43,
+          "s": 0.352
+        },
+        {
+          "limb": "HD",
+          "t": 7.95,
+          "to": 9.2,
+          "x": -0.324,
+          "y": 0.624,
+          "k": [
+            -0.045,
+            0.791,
+            0.128
+          ],
+          "root": [
+            -0.049,
+            0.07
+          ],
+          "x0": -0.43,
+          "s": 0.352
+        }
+      ]
     },
     {
       "id": "granibot",
@@ -153,7 +245,7 @@
       "motion": [
         {
           "text": "A person is sitting on the floor with legs stretched out, leaning back on their hands.",
-          "sec": 4.0
+          "sec": 4
         },
         {
           "text": "A person is sitting on the floor with legs stretched out, leaning back on their hands, looking to the side.",
@@ -161,11 +253,11 @@
         },
         {
           "text": "A person is sitting on the floor with legs stretched out and waves with one hand.",
-          "sec": 2.0
+          "sec": 2
         },
         {
           "text": "A person is sitting on the floor with legs stretched out, tilting their head, puzzled.",
-          "sec": 2.0
+          "sec": 2
         },
         {
           "text": "A person is sitting on the floor with legs stretched out and scratches their head.",
@@ -183,7 +275,7 @@
         }
       ],
       "locks": [],
-      "take": "t3a",
+      "take": "t4a",
       "pins": [
         {
           "limb": "LH",
@@ -271,6 +363,92 @@
           "root": [
             0.062,
             -0.046
+          ],
+          "x0": 0.45,
+          "s": 0.3344
+        },
+        {
+          "limb": "HD",
+          "t": 9.95,
+          "to": 11.2,
+          "x": 0.561,
+          "y": 0.556,
+          "k": [
+            0.046,
+            0.519,
+            0.325
+          ],
+          "root": [
+            0,
+            -0.033
+          ],
+          "x0": 0.45,
+          "s": 0.3344
+        },
+        {
+          "limb": "HD",
+          "t": 12.2,
+          "x": 0.525,
+          "y": 0.558,
+          "k": [
+            0.073,
+            0.534,
+            0.255
+          ],
+          "root": [
+            -0.013,
+            -0.037
+          ],
+          "x0": 0.45,
+          "s": 0.3344
+        },
+        {
+          "limb": "HD",
+          "t": 12.55,
+          "x": 0.404,
+          "y": 0.567,
+          "k": [
+            0.081,
+            0.593,
+            0.148
+          ],
+          "root": [
+            -0.016,
+            -0.037
+          ],
+          "x0": 0.45,
+          "s": 0.3344
+        },
+        {
+          "limb": "HD",
+          "t": 12.9,
+          "x": 0.514,
+          "y": 0.563,
+          "k": [
+            0.072,
+            0.552,
+            0.246
+          ],
+          "root": [
+            -0.02,
+            -0.034
+          ],
+          "x0": 0.45,
+          "s": 0.3344
+        },
+        {
+          "limb": "HD",
+          "t": 13.25,
+          "x": 0.446,
+          "y": 0.564,
+          "k": [
+            0.051,
+            0.57,
+            0.185
+          ],
+          "root": [
+            -0.018,
+            -0.035
           ],
           "x0": 0.45,
           "s": 0.3344

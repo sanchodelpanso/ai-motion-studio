@@ -55,7 +55,8 @@ export interface BeanActorStage {
 }
 /** A hand or foot on a spot of the stage at a time (or held there until `to`). */
 export interface BeanPin {
-  limb: 'LH' | 'RH' | 'LF' | 'RF';
+  /** a hand, a foot, or the head (the body tips about its hips to point its top there) */
+  limb: 'LH' | 'RH' | 'LF' | 'RF' | 'HD';
   t: number;
   to?: number;
   x: number;
@@ -93,7 +94,7 @@ export interface BeanStage {
   setView(v: { cx: number; cy: number; viewH: number } | null): void;
   toPx(x: number, y: number): [number, number];
   fromPx(px: number, py: number): [number, number];
-  rig(): { root: [number, number]; hands: Record<'L' | 'R', [number, number]>; feet: Record<'L' | 'R', [number, number]>; wrists: Record<'L' | 'R', [number, number]>; ankles: Record<'L' | 'R', [number, number]>; top: number } | null;
+  rig(): { root: [number, number]; hands: Record<'L' | 'R', [number, number]>; feet: Record<'L' | 'R', [number, number]>; wrists: Record<'L' | 'R', [number, number]>; ankles: Record<'L' | 'R', [number, number]>; top: number; head: [number, number]; pivot: [number, number] } | null;
   setPins(pins: BeanPin[] | null): void;
   setPath(path: { t: number; x: number }[] | null): void;
   pinWeight(pin: BeanPin, t: number): number;

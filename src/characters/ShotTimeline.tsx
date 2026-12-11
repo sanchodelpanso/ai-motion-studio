@@ -8,7 +8,9 @@ import type { Lock, PathKey, Pin, Shot } from './api.ts';
 
 export type Sel = { kind: 'seg' | 'key' | 'lock' | 'pin'; i: number } | null;
 
-export const LIMB_NAME: Record<Pin['limb'], string> = { LH: 'left hand', RH: 'right hand', LF: 'left foot', RF: 'right foot' };
+export const LIMB_NAME: Record<Pin['limb'], string> = { LH: 'left hand', RH: 'right hand', LF: 'left foot', RF: 'right foot', HD: 'head' };
+/** a pin's colour class: hand, foot or head */
+export const limbKind = (l: Pin['limb']) => l === 'HD' ? 'head' : l[1] === 'H' ? 'hand' : 'foot';
 
 interface Props {
   duration: number;
@@ -210,11 +212,11 @@ export function ShotTimeline(p: Props) {
         </div>
       </div>
       <div className="ch-tl-row">
-        <div className="ch-tl-gutter" title="Pins: a hand or foot held on a spot. Drag a hand or foot of the bean on the stage to pin it there at the playhead; here, drag a pin along the clock, or its right edge to hold it longer.">Pins</div>
+        <div className="ch-tl-gutter" title="Pins: a hand, foot or the head held on a spot (a head pin tips the body toward it). Drag a hand, foot or the top of the bean on the stage to pin it there at the playhead; here, drag a pin along the clock, or its right edge to hold it longer.">Pins</div>
         <div className="ch-tl-track" onPointerDown={e => { p.onSel(null); seek(e); }}>
           {p.pins.map((q, i) => {
             const end = q.to ?? q.t;
-            return <div key={i} className={`ch-pin ${q.limb[1] === 'H' ? 'hand' : 'foot'}${isSel('pin', i) ? ' sel' : ''}`} style={{ left: X(q.t) - 8, width: Math.max(30, (end - q.t) * zoom + 16) }}
+            return <div key={i} className={`ch-pin ${limbKind(q.limb)}${isSel('pin', i) ? ' sel' : ''}`} style={{ left: X(q.t) - 8, width: Math.max(30, (end - q.t) * zoom + 16) }}
               title={`${LIMB_NAME[q.limb]} at ${q.t.toFixed(2)}${end > q.t ? `–${end.toFixed(2)}` : ''} s`}
               onPointerDown={e => {
                 p.onSel({ kind: 'pin', i });

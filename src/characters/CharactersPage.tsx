@@ -13,7 +13,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { SettingsMenu, TopBar } from '../storyboard/AppChrome.tsx';
 import { createBean, type BeanActor, type BeanActorStage, type BeanStage } from '../../scripts/bean/rig.js';
 import { changedSince, charactersApi, pathOf, type Clip, type KimodoStatus, type PathKey, type Pin, type Shot, type TakeInfo, type Voice } from './api.ts';
-import { LIMB_NAME, ShotTimeline, type Sel } from './ShotTimeline.tsx';
+import { LIMB_NAME, limbKind, ShotTimeline, type Sel } from './ShotTimeline.tsx';
 
 const HOLD = 1;
 const r3 = (v: number) => Math.round(v * 1000) / 1000;
@@ -588,16 +588,17 @@ export default function CharactersPage() {
           })}
           {(part?.pins ?? []).map((p, i) => {
             const [x, y] = toPx(p.x, p.y), w = A?.pinWeight(p, tc) ?? 0, end = p.to ?? p.t;
-            return <g key={`pin${i}`} className={`ch-pinmark ${p.limb[1] === 'H' ? 'hand' : 'foot'}${sel?.kind === 'pin' && sel.i === i ? ' sel' : ''}`} style={{ opacity: 0.35 + 0.65 * w }}
+            return <g key={`pin${i}`} className={`ch-pinmark ${limbKind(p.limb)}${sel?.kind === 'pin' && sel.i === i ? ' sel' : ''}`} style={{ opacity: 0.35 + 0.65 * w }}
               onPointerDown={e => dragPin(e, p.limb, i)} onDoubleClick={e => e.stopPropagation()}>
               <title>{`${LIMB_NAME[p.limb]} here at ${p.t.toFixed(2)}${end > p.t ? `–${end.toFixed(2)}` : ''} s. Drag to move it; Delete removes it.`}</title>
               <circle cx={x} cy={y} r={8} />
-              <text x={x} y={y - 13}>{`${p.limb} ${p.t.toFixed(1)}`}</text>
+              {/* labelled while it holds or is picked: several pins on one spot (a laugh's) stay readable */}
+              {(w > 0.01 || (sel?.kind === 'pin' && sel.i === i)) && <text x={x} y={y - 13}>{`${p.limb} ${p.t.toFixed(1)}`}</text>}
             </g>;
           })}
-          {!playing && rigNow && (['LH', 'RH', 'LF', 'RF'] as const).filter(l => !(part?.pins ?? []).some(p => p.limb === l && (A?.pinWeight(p, tc) ?? 0) > 0.5)).map(l => {
-            const [x, y] = toPx(...(l[1] === 'H' ? rigNow.wrists : rigNow.ankles)[l[0] as 'L' | 'R']);
-            return <circle key={l} className={`ch-limb ${l[1] === 'H' ? 'hand' : 'foot'}`} cx={x} cy={y} r={7}
+          {!playing && rigNow && (['HD', 'LH', 'RH', 'LF', 'RF'] as const).filter(l => !(part?.pins ?? []).some(p => p.limb === l && (A?.pinWeight(p, tc) ?? 0) > 0.5)).map(l => {
+            const [x, y] = toPx(...(l === 'HD' ? rigNow.head : (l[1] === 'H' ? rigNow.wrists : rigNow.ankles)[l[0] as 'L' | 'R']));
+            return <circle key={l} className={`ch-limb ${limbKind(l)}`} cx={x} cy={y} r={7}
               onPointerDown={e => dragPin(e, l, null)} onDoubleClick={e => e.stopPropagation()}>
               <title>{`Drag the ${LIMB_NAME[l]} to pin it there at ${tc.toFixed(2)} s`}</title>
             </circle>;
