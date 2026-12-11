@@ -508,8 +508,7 @@ function applyPose(pose) {
     (pose.free ??= {})[k] = wrist.clone();
     const reach = pose.reach?.[k];
     if (reach && reach.w > 0) {
-      // a pin is a point on the screen: the hand stays at its own depth, as high as shows it there
-      wrist = wrist.clone().lerp(reach.flat ? reach.to.clone().setZ(wrist.z).setY(reach.to.y + lift(wrist.z)) : reach.to, reach.w);
+      wrist = wrist.clone().lerp(reach.to, reach.w);
       armL = Math.max(armL, wrist.distanceTo(shoulder) / 0.985);
     }
     // an arm holding a prop bends with its elbow down, whatever the clip's arm did
@@ -779,14 +778,34 @@ function pathX(t) {
 // (pathX is in stage units; the actor draws in its own, the stage's over its scale)
 const poseOf = t => (CLIP ? clipPose(t) : SHOT ? standPose(pathX(t) / K) : poseAt(t));
 // ---------- pins: a hand, foot or the head on a spot of the stage at a time ----------
-// shot.pins = [{limb: LH|RH|LF|RF|HD, t, to?, x, y, k, root, x0, s}]: the limb eases
-// onto (x, y) over PIN_EASE s before t, stays to `to` and lets go as slowly. The
-// take was asked for it too (kimodo_gen.py: k, root are the spot for Kimodo's
-// person, from pinToClip); here the bean's limb is put exactly on it.
+// shot.pins = [{limb: LH|RH|LF|RF|HD, t, to?, x, y, z, k, root, x0, s}]: the limb eases
+// onto the point (x, y, z) of the 3D stage (stage units: y up from the floor, z toward
+// the camera) over PIN_EASE s before t, stays to `to` and lets go as slowly. The take
+// was asked for it too (kimodo_gen.py: k, root are the spot for Kimodo's person, from
+// pinToClip); here the bean's limb is put exactly on it. A pin with no z (an older
+// one) is at its limb's own depth at its time, as the take has it.
 const PIN_EASE = 0.35;
 let PINS = null;
 const pinsNow = () => PINS ?? DOC.pins ?? [];
 const pinWeight = (p, t) => ss(p.t - PIN_EASE, p.t, t) * (1 - ss(p.to ?? p.t, (p.to ?? p.t) + PIN_EASE, t));
+// a limb's depth at t (the actor's units) as the take has it, pins aside
+function limbDepth(limb, t) {
+  const pose = poseOf(t);
+  applyPose(pose);
+  const z = limb === 'HD' ? pivotOf(pose).z : (limb[1] === 'H' ? reached.wrist : reached.ankle)[limb[0]].z;
+  redraw();
+  return z;
+}
+// the pose last drawn, drawn again after working something out on another
+const redraw = () => { if (lastPose) applyPose(lastPose); };
+const depths = new WeakMap();
+// a pin's point in the actor's units
+function pinLocal(p) {
+  if (p.z != null) return new THREE.Vector3(p.x / K, p.y / K, (p.z - group.position.z) / K);
+  let d = depths.get(p);
+  if (!d || d.clip !== CLIP) { d = { clip: CLIP, z: limbDepth(p.limb, p.t) }; depths.set(p, d); }
+  return new THREE.Vector3(p.x / K, p.y / K, d.z);
+}
 // Pins of one limb that overlap blend: one letting go as the next takes hold (the
 // next pin's t one PIN_EASE after the last's end) carries the limb from spot to spot,
 // as a wave made of a few pins does.
@@ -795,96 +814,109 @@ function pinsAt(pose, t) {
   for (const p of pinsNow()) {
     const w = pinWeight(p, t);
     if (w <= 0) continue;
-    const a = (sum[p.limb] ??= { w: 0, x: 0, y: 0 });
-    a.w += w; a.x += w * p.x; a.y += w * p.y;
+    const a = (sum[p.limb] ??= { w: 0, v: new THREE.Vector3() });
+    a.w += w; a.v.addScaledVector(pinLocal(p), w);
   }
   for (const [limb, a] of Object.entries(sum)) {
-    const k = limb[0], w = Math.min(1, a.w), to = new THREE.Vector3(a.x / a.w / K, a.y / a.w / K, 0);
-    if (limb === 'HD') { to.y += lift(pivotOf(pose).z); headTo(pose, to, w); }
-    else if (limb[1] === 'H') (pose.reach ??= {})[k] = { to, w, flat: true };
-    else if (pose.feet?.[k]) pose.feet[k] = pose.feet[k].clone().lerp(to.setZ(pose.feet[k].z).setY(Math.max(0.02, to.y + lift(pose.feet[k].z))), w);
+    const k = limb[0], w = Math.min(1, a.w), to = a.v.divideScalar(a.w);
+    if (limb === 'HD') headTo(pose, to, w);
+    else if (limb[1] === 'H') (pose.reach ??= {})[k] = { to, w };
+    else if (pose.feet?.[k]) pose.feet[k] = pose.feet[k].clone().lerp(to.setY(Math.max(0.02, to.y)), w);
   }
 }
 // The head: the body tips about its hips (applyPose's lean about the heading's side,
-// roll about the heading) so its top points at the pin. On the screen a lean shows as
-// much as the heading crosses the screen, a roll as much as it faces the camera; the
-// turn is shared between them that way. Leaning back as far as forward: a pin asks for it.
+// roll about the heading) so its top points at the pin, in 3D. Leaning back as far as
+// forward: a pin asks for it.
 const HEAD_TIP = 0.75;
 const pivotOf = pose => new THREE.Vector3(pose.root.x, HIP_Y + (pose.hipLift ?? 0), pose.root.z);
-function screenTilt(pose) {
-  const hd = pose.heading ?? pose.yaw, hF = new THREE.Vector3(Math.sin(hd), 0, Math.cos(hd)), hS = new THREE.Vector3().crossVectors(UP, hF);
-  const u = UP.clone().applyAxisAngle(hF, pose.roll ?? 0).applyAxisAngle(hS, pose.lean ?? 0);
-  return Math.atan2(u.x, u.y);
+const headingAxes = pose => {
+  const hd = pose.heading ?? pose.yaw, hF = new THREE.Vector3(Math.sin(hd), 0, Math.cos(hd));
+  return { hd, hF, hS: new THREE.Vector3().crossVectors(UP, hF) };
+};
+// the way the body's top points
+function bodyUp(pose) {
+  const { hF, hS } = headingAxes(pose);
+  return UP.clone().applyAxisAngle(hF, pose.roll ?? 0).applyAxisAngle(hS, pose.lean ?? 0);
 }
 function headTo(pose, to, w) {
-  const pv = pivotOf(pose), d = (Math.atan2(to.x - pv.x, to.y - pv.y) - screenTilt(pose)) * w;
-  const hd = pose.heading ?? pose.yaw;
-  pose.lean = Math.max(-HEAD_TIP, Math.min(HEAD_TIP, (pose.lean ?? 0) + d * Math.sin(hd)));
-  pose.roll = Math.max(-HEAD_TIP, Math.min(HEAD_TIP, (pose.roll ?? 0) - d * Math.cos(hd)));
+  const dir = to.clone().sub(pivotOf(pose));
+  if (dir.lengthSq() < 1e-8) return;
+  dir.normalize();
+  // the up applyPose gives is cos(roll)·(cos(lean)·UP + sin(lean)·hF) − sin(roll)·hS
+  const { hF, hS } = headingAxes(pose);
+  const lean = Math.atan2(dir.dot(hF), dir.y), roll = -Math.asin(Math.max(-1, Math.min(1, dir.dot(hS))));
+  const tip = (a, b) => Math.max(-HEAD_TIP, Math.min(HEAD_TIP, a + (b - a) * w));
+  pose.lean = tip(pose.lean ?? 0, lean);
+  pose.roll = tip(pose.roll ?? 0, roll);
 }
-// Where a limb on (x, y) at time t is for Kimodo's person, in metres: the arm or
+// Where a limb on (x, y, z) at time t is for Kimodo's person, in metres: the arm or
 // leg laid as the rig draws it, undone. A hand is measured from the shoulder (the
 // bean's arm is the person's, scaled by sArm), a foot from the ground. With no take
 // yet, a person of usual size standing where the path has the body.
-function pinToClip(limb, t, x, y) {
-  x /= K; y /= K;
+function pinToClip(limb, t, x, y, z) {
   const k = limb[0], side = k === 'L' ? 'Left' : 'Right', hand = limb[1] === 'H';
   const saved = PINS;
   PINS = [];
   const pose = poseOf(t);
   applyPose(pose);
   PINS = saved;
-  // (x, y) is where the limb shows: at its depth it stands higher on a tilted camera
-  y += lift(limb === 'HD' ? pivotOf(pose).z : hand ? reached.wrist[k].z : reached.ankle[k].z);
-  const bs = reached.shoulder[k];
+  x /= K; y /= K;
+  const zl = z != null ? (z - group.position.z) / K : limb === 'HD' ? pivotOf(pose).z : (hand ? reached.wrist : reached.ankle)[k].z;
+  // a hand is measured from its shoulder
+  const bs = hand ? reached.shoulder[k].clone() : null;
+  redraw();
+  const r3 = v => Math.round(v * 1000) / 1000;
   let toV, rootV, x0, s;
   if (limb === 'HD') {
-    // the person's head turned about the hips, in the screen's plane, by as much as
-    // the bean has to tip for its top to point at (x, y)
-    const pv = pivotOf(pose), d = Math.atan2(x - pv.x, y - pv.y) - screenTilt(pose);
-    const yaw = (CLIP ? Number(opts.yaw ?? CLIP.d.stageYaw ?? 90) : 90) * Math.PI / 180, c = Math.cos(yaw), sn = Math.sin(yaw);
-    const back = v => [v.x * c - v.z * sn, v.y, v.x * sn + v.z * c];
-    const r3 = v => Math.round(v * 1000) / 1000;
+    // the person's head turned about the hips as the bean's top turns to point at the pin
+    const dir = new THREE.Vector3(x, y, zl).sub(pivotOf(pose));
+    if (dir.lengthSq() < 1e-8) dir.copy(bodyUp(pose));
+    dir.normalize();
     if (CLIP) {
       const { V, n, d: clip } = CLIP;
+      const yaw = Number(opts.yaw ?? clip.stageYaw ?? 90) * Math.PI / 180, c = Math.cos(yaw), sn = Math.sin(yaw);
+      const back = v => [v.x * c - v.z * sn, v.y, v.x * sn + v.z * c];
       const fi = Math.max(0, Math.min(n - 1, t * clip.fps)), f0 = Math.floor(fi), f1 = Math.min(n - 1, f0 + 1), a = fi - f0;
       const P = nm => V(f0, nm).lerp(V(f1, nm), a);
-      const hips = P('Hips'), head = hips.clone().add(P('Head').sub(hips).applyAxisAngle(new THREE.Vector3(0, 0, 1), -d));
+      const turn = new THREE.Quaternion().setFromUnitVectors(bodyUp(pose), dir);
+      const hips = P('Hips'), head = hips.clone().add(P('Head').sub(hips).applyQuaternion(turn));
       const rr = back(hips);
       return { k: back(head).map(r3), root: [r3(rr[0]), r3(rr[2])], x0: CLIP.x0 * K, s: CLIP.s * K };
     }
+    // no take: Kimodo's axes straight (forward +z along the stage, the person's left +x, the stage's -z)
     const sA = TRAVEL_PER_METRE, x0A = (pathNow()[0]?.x ?? DOC.stand ?? 0) / K, rz = (pose.root.x - x0A) / sA;
-    return { k: [0, r3(0.94 + 0.62 * Math.cos(d)), r3(rz + 0.62 * Math.sin(d))], root: [0, r3(rz)], x0: x0A * K, s: sA * K };
+    return { k: [r3(-0.62 * dir.z), r3(0.94 + 0.62 * dir.y), r3(rz + 0.62 * dir.x)], root: [0, r3(rz)], x0: x0A * K, s: sA * K };
   }
   if (CLIP) {
     const { V, n, d } = CLIP;
     const fi = Math.max(0, Math.min(n - 1, t * d.fps)), f0 = Math.floor(fi), f1 = Math.min(n - 1, f0 + 1), a = fi - f0;
     const P = nm => V(f0, nm).lerp(V(f1, nm), a);
     rootV = P('Hips');
-    // clipPose lays the clip on the stage as one piece, so a limb on (x, y) is the
-    // person's limb on (x, y) undone; its depth stays as the take has it
+    // clipPose lays the clip on the stage as one piece, so a limb on (x, y, z) is the
+    // person's limb there, undone
     if (hand) {
       // the bean's wrist = its shoulder + (wrist - shoulder) * sArm, splayed out along the body's side
-      const sh = P(side + 'Arm'), out = k === 'L' ? 1 : -1, hd = pose.heading ?? pose.yaw;
-      const vy = (y - bs.y) / CLIP.sArm, vz = P(side + 'Hand').z - sh.z;
-      const vx = (x - bs.x - Math.cos(hd) * out * SPLAY * Math.max(0, -(y - bs.y))) / CLIP.sArm;
-      toV = new THREE.Vector3(sh.x + vx, sh.y + vy, sh.z + vz);
+      const sh = P(side + 'Arm'), out = k === 'L' ? 1 : -1, { hS } = headingAxes(pose);
+      const u = new THREE.Vector3(x, y, zl).sub(bs);
+      u.addScaledVector(hS, -out * SPLAY * Math.max(0, -u.y));
+      toV = sh.clone().addScaledVector(u, 1 / CLIP.sArm);
     } else {
       // the ankle as the stage has it, scaled back; its height from the planted foot
-      toV = new THREE.Vector3((x - CLIP.x0) / CLIP.s, CLIP.footRest[side] + (Math.max(0.02, y) - 0.02) / CLIP.sV, P(side + 'Foot').z);
+      toV = new THREE.Vector3((x - CLIP.x0) / CLIP.s, CLIP.footRest[side] + (Math.max(0.02, y) - 0.02) / CLIP.sV, zl / CLIP.s);
     }
     x0 = CLIP.x0 * K; s = CLIP.s * K;
     const yaw = Number(opts.yaw ?? d.stageYaw ?? 90) * Math.PI / 180, c = Math.cos(yaw), sn = Math.sin(yaw);
     const back = v => [v.x * c - v.z * sn, v.y, v.x * sn + v.z * c];
     const r = back(rootV);
-    return { k: back(toV).map(v => Math.round(v * 1000) / 1000), root: [r[0], r[2]].map(v => Math.round(v * 1000) / 1000), x0, s };
+    return { k: back(toV).map(r3), root: [r[0], r[2]].map(r3), x0, s };
   }
-  // no take: Kimodo's axes straight (forward +z along the stage, the person's left +x)
+  // no take: Kimodo's axes straight (forward +z along the stage, the person's left +x, the stage's -z)
   const sA = TRAVEL_PER_METRE, x0A = (pathNow()[0]?.x ?? DOC.stand ?? 0) / K;
   const hip0 = 0.94, sArm = (ARM * 0.97) / 0.56, sV = HIP_Y / hip0, lat = k === 'L' ? 0.16 : -0.16;
   const rz = (pose.root.x - x0A) / sA;
-  const kk = hand ? [lat * 1.3, 1.3 + (y - bs.y) / sArm, rz + (x - bs.x) / sArm] : [lat * 0.6, 0.08 + (Math.max(0.02, y) - 0.02) / sV, (x - x0A) / sA];
-  return { k: kk.map(v => Math.round(v * 1000) / 1000), root: [0, Math.round(rz * 1000) / 1000], x0: x0A * K, s: sA * K };
+  const kk = hand ? [lat * 1.3 - (zl - bs.z) / sArm, 1.3 + (y - bs.y) / sArm, rz + (x - bs.x) / sArm]
+    : [-zl / sA, 0.08 + (Math.max(0.02, y) - 0.02) / sV, (x - x0A) / sA];
+  return { k: kk.map(r3), root: [0, r3(rz)], x0: x0A * K, s: sA * K };
 }
 
 let lastPose = null;
@@ -912,13 +944,17 @@ return {
     if (!lastPose) return null;
     const two = o => ({ L: toStage(o.L), R: toStage(o.R) });
     const top = body.localToWorld(new THREE.Vector3(0, BODY_H, 0)), topY = top.y - top.z * TILT;
+    const w3 = v => [v.x * K, v.y * K, v.z * K + group.position.z];
     return {
       root: toStage(lastPose.root), hands: two({ L: hands.L.position, R: hands.R.position }), feet: two({ L: feet.L.position, R: feet.R.position }),
       wrists: two(reached.wrist), ankles: two(reached.ankle), top: topY, head: [top.x, topY], pivot: toStage(pivotOf(lastPose)),
+      at: { HD: [top.x, top.y, top.z], LH: w3(reached.wrist.L), RH: w3(reached.wrist.R), LF: w3(reached.ankle.L), RF: w3(reached.ankle.R) },
     };
   },
   setPins(pins) { PINS = pins; },
   setPath(path) { PATH = path; },
+  /** a pin's point on the 3D stage, [x, y, z] in stage units (an older pin's depth is its limb's at its time) */
+  pinAt(p) { const v = pinLocal(p); return [v.x * K, v.y * K, v.z * K + group.position.z]; },
   pinWeight, pinToClip,
   dispose() {
     scene.remove(group);
@@ -1411,17 +1447,41 @@ function panFree(o, dx, dy) {
   const sy = Math.sin(o.yaw), cy = Math.cos(o.yaw), sp = Math.sin(o.pitch), cp = Math.cos(o.pitch);
   return { ...o, tx: o.tx - cy * dx * k - sp * sy * dy * k, ty: o.ty + cp * dy * k, tz: o.tz + sy * dx * k - sp * cy * dy * k };
 }
+// the 3D view's camera where its orbit has it, for the canvas's size now
+function aimFree() {
+  const c = free.canvas, w = c.clientWidth, h = c.clientHeight;
+  const o = free.orbit ?? freeRest(), pc = free.cam, cp = Math.cos(o.pitch);
+  pc.aspect = w / Math.max(1, h);
+  pc.updateProjectionMatrix();
+  pc.position.set(o.tx + o.dist * Math.sin(o.yaw) * cp, o.ty + o.dist * Math.sin(o.pitch), o.tz + o.dist * Math.cos(o.yaw) * cp);
+  pc.lookAt(o.tx, o.ty, o.tz);
+  pc.updateMatrixWorld();
+  return { pc, w, h };
+}
+// a stage point in the 3D view (CSS px), null behind its camera
+function freePx(x, y, z) {
+  if (!free) return null;
+  const { pc, w, h } = aimFree(), v = new THREE.Vector3(x, y, z);
+  if (v.clone().applyMatrix4(pc.matrixWorldInverse).z >= -pc.near) return null;
+  v.project(pc);
+  return [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h];
+}
+// the point under (px, py) of the 3D view on the plane through `at` that faces its camera
+function freeFrom(px, py, at) {
+  if (!free) return at;
+  const { pc, w, h } = aimFree(), ray = new THREE.Raycaster();
+  ray.setFromCamera(new THREE.Vector2(px / Math.max(1, w) * 2 - 1, 1 - py / Math.max(1, h) * 2), pc);
+  const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(pc.getWorldDirection(new THREE.Vector3()), new THREE.Vector3(...at));
+  const hit = ray.ray.intersectPlane(plane, new THREE.Vector3());
+  return hit ? [hit.x, hit.y, hit.z] : at;
+}
 function renderFree() {
   if (!free) return;
   const c = free.canvas, w = c.clientWidth, h = c.clientHeight;
   if (!w || !h) return;
   const r = free.renderer, pr = r.getPixelRatio();
   if (c.width !== Math.round(w * pr) || c.height !== Math.round(h * pr)) r.setSize(w, h, false);
-  const o = free.orbit ?? freeRest(), pc = free.cam, cp = Math.cos(o.pitch);
-  pc.aspect = w / h;
-  pc.updateProjectionMatrix();
-  pc.position.set(o.tx + o.dist * Math.sin(o.yaw) * cp, o.ty + o.dist * Math.sin(o.pitch), o.tz + o.dist * Math.cos(o.yaw) * cp);
-  pc.lookAt(o.tx, o.ty, o.tz);
+  const { pc } = aimFree();
   const f = frameRect();
   frameBox.scale.set(f.x1 - f.x0, (f.y1 - f.y0) * Math.cos(frame.pitch), 1);
   frameBox.rotation.x = -frame.pitch;
@@ -1503,6 +1563,10 @@ return {
   /** the 3D view's camera (null: where it starts, the shot's frame seen from the front right); draws it */
   setFree(o) { if (free) { free.orbit = o; renderFree(); } },
   freeRest, panFree, renderFree,
+  /** a stage point (x, y, z) in the 3D view, CSS px; null behind its camera */
+  freePx,
+  /** the stage point under (px, py) of the 3D view, on the plane through `at` that faces its camera */
+  freeFrom,
   /** after renderAt: where the bean's root, hands, feet, wrists and ankles are on the stage */
   rig: () => lead.rig(),
   /** the pins the rig draws (the shot's own, unless set here as the editor changes them) */
@@ -1511,8 +1575,9 @@ return {
   setPath: path => lead.setPath(path),
   /** how strongly a pin holds its limb at a time, 0..1 */
   pinWeight: (p, t) => lead.pinWeight(p, t),
-  /** a limb on (x, y) at time t, for Kimodo's person: {k, root, x0, s} (the pin's fields) */
+  /** a limb on (x, y, z) at time t, for Kimodo's person: {k, root, x0, s} (the pin's fields) */
   pinToClip: (...a) => lead.pinToClip(...a),
+  pinAt: p => lead.pinAt(p),
   /** one actor of the shot (the same calls, for that actor), and the actors' ids */
   actor: id => actors.find(a => a.id === id) ?? null,
   get actors() { return actors.map(a => a.id); },

@@ -20,12 +20,12 @@ A shot's motion is
                           last it is free;
   locks:  [{from, to, take}]  ranges (shot seconds) kept as they are in an
                           earlier take: the whole body is held to that take there;
-  pins:   [{limb, t, to?, x, y, k, root, x0, s}]  a hand or foot (LH RH LF RF) at a
-                          spot on the stage at a time, or held there until `to`. The
-                          editor's rig works out where that is for Kimodo's person
-                          (k, root: Kimodo metres in the space of a take placed at
-                          x0 with s stage units a metre); the rig also pulls the
-                          bean's limb exactly onto (x, y) when it draws.
+  pins:   [{limb, t, to?, x, y, z, k, root, x0, s}]  a hand, foot or the head (LH RH
+                          LF RF HD) at a point of the 3D stage at a time, or held there
+                          until `to`. The editor's rig works out where that is for
+                          Kimodo's person (k, root: Kimodo metres in the space of a
+                          take placed at x0 with s stage units a metre); the rig also
+                          pulls the bean's limb exactly onto (x, y, z) when it draws.
 --text "" runs with a blank prompt (no encoder loaded): the motion then
 follows only the constraints (the root path).
 """

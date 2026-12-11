@@ -51,6 +51,11 @@
 .sb .ch-pinmark.foot circle { fill: #2e9d6b; }
 .sb .ch-pinmark.head circle { fill: #8a5cc7; }
 .sb .ch-pinmark.sel circle { stroke: #2f383f; }
+.sb .ch-pinmark .ch-drop { stroke-width: 1.5; stroke-dasharray: 3 3; }
+.sb .ch-pinmark circle.ch-floor { stroke: none; }
+.sb .ch-pinmark.hand .ch-drop { stroke: #3b7dd8; }
+.sb .ch-pinmark.foot .ch-drop { stroke: #2e9d6b; }
+.sb .ch-pinmark.head .ch-drop { stroke: #8a5cc7; }
 .sb .ch-pinmark text { font: 600 11px var(--mono); fill: #2f383f; text-anchor: middle; paint-order: stroke; stroke: #ecebe5; stroke-width: 3px; }
 .sb .ch-limb { pointer-events: auto; cursor: move; fill: #ecebe500; stroke-width: 2; stroke-dasharray: 3 2.5; }
 .sb .ch-limb.hand { stroke: #3b7dd8; }

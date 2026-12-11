@@ -101,7 +101,7 @@ export function changedSince(shot: Shot, take: TakeInfo | undefined): boolean {
     motion: motion.map(g => [g.text, r(g.sec)]),
     keys: keys.map(k => [r(k.t), r(k.x)]),
     locks: locks.map(l => [r(l.from), r(l.to), l.take]),
-    pins: pins.map(p => [p.limb, r(p.t), r(p.to ?? p.t), r(p.x), r(p.y)]),
+    pins: pins.map(p => [p.limb, r(p.t), r(p.to ?? p.t), r(p.x), r(p.y), p.z == null ? null : r(p.z)]),
   });
   return norm(shot.motion, pathOf(shot), shot.locks ?? [], shot.pins ?? []) !== norm(m.motion, m.path ?? [], m.locks ?? [], m.pins ?? []);
 }

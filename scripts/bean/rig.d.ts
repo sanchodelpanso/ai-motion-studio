@@ -52,16 +52,23 @@ export interface BeanActorStage {
   setPins(pins: BeanPin[] | null): void;
   setPath(path: { t: number; x: number }[] | null): void;
   pinWeight(pin: BeanPin, t: number): number;
-  pinToClip(limb: BeanPin['limb'], t: number, x: number, y: number): Pick<BeanPin, 'k' | 'root' | 'x0' | 's'>;
+  pinToClip(limb: BeanPin['limb'], t: number, x: number, y: number, z?: number): Pick<BeanPin, 'k' | 'root' | 'x0' | 's'>;
+  /** a pin's point on the 3D stage (an older pin with no z: its limb's depth at its time) */
+  pinAt(pin: BeanPin): Vec3;
 }
-/** A hand or foot on a spot of the stage at a time (or held there until `to`). */
+/** A point on the 3D stage, in stage units: x across, y up from the floor, z toward the camera. */
+export type Vec3 = [number, number, number];
+/** A hand, foot or the head on a point of the 3D stage at a time (or held there until `to`). */
 export interface BeanPin {
   /** a hand, a foot, or the head (the body tips about its hips to point its top there) */
   limb: 'LH' | 'RH' | 'LF' | 'RF' | 'HD';
   t: number;
   to?: number;
   x: number;
+  /** height above the floor (not where it shows on a tilted camera) */
   y: number;
+  /** depth, toward the camera; an older pin has none: its limb's own depth then */
+  z?: number;
   /** the spot for Kimodo's person, in metres, in the space of a take placed at x0, s stage units a metre */
   k: [number, number, number];
   root: [number, number];
@@ -106,11 +113,17 @@ export interface BeanStage {
   /** the camera after a drag of (dx, dy) CSS px across the 3D view: what is under the pointer moves with it */
   panFree(o: FreeOrbit, dx: number, dy: number): FreeOrbit;
   renderFree(): void;
-  rig(): { root: [number, number]; hands: Record<'L' | 'R', [number, number]>; feet: Record<'L' | 'R', [number, number]>; wrists: Record<'L' | 'R', [number, number]>; ankles: Record<'L' | 'R', [number, number]>; top: number; head: [number, number]; pivot: [number, number] } | null;
+  /** where things show in the shot (x, y on the screen), and `at`: each pinnable limb's point on the 3D stage */
+  rig(): { root: [number, number]; hands: Record<'L' | 'R', [number, number]>; feet: Record<'L' | 'R', [number, number]>; wrists: Record<'L' | 'R', [number, number]>; ankles: Record<'L' | 'R', [number, number]>; top: number; head: [number, number]; pivot: [number, number]; at: Record<BeanPin['limb'], Vec3> } | null;
   setPins(pins: BeanPin[] | null): void;
   setPath(path: { t: number; x: number }[] | null): void;
   pinWeight(pin: BeanPin, t: number): number;
-  pinToClip(limb: BeanPin['limb'], t: number, x: number, y: number): Pick<BeanPin, 'k' | 'root' | 'x0' | 's'>;
+  pinToClip(limb: BeanPin['limb'], t: number, x: number, y: number, z?: number): Pick<BeanPin, 'k' | 'root' | 'x0' | 's'>;
+  pinAt(pin: BeanPin): Vec3;
+  /** a stage point in the 3D view, CSS px; null behind its camera */
+  freePx(x: number, y: number, z: number): [number, number] | null;
+  /** the stage point under (px, py) of the 3D view, on the plane through `at` that faces its camera */
+  freeFrom(px: number, py: number, at: Vec3): Vec3;
   actor(id: string): BeanActorStage | null;
   readonly actors: string[];
   dispose(): void;

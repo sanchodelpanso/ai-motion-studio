@@ -11,7 +11,7 @@
 import { Box, Sparkles, Square, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as RMouseEvent, type MutableRefObject, type PointerEvent as RPointerEvent } from 'react';
 import { SettingsMenu, TopBar } from '../storyboard/AppChrome.tsx';
-import { createBean, type BeanActor, type BeanActorStage, type BeanStage, type FreeOrbit } from '../../scripts/bean/rig.js';
+import { createBean, type BeanActor, type BeanActorStage, type BeanStage, type FreeOrbit, type Vec3 } from '../../scripts/bean/rig.js';
 import { changedSince, charactersApi, pathOf, type Clip, type KimodoStatus, type PathKey, type Pin, type Shot, type TakeInfo, type Voice } from './api.ts';
 import { LIMB_NAME, limbKind, ShotTimeline, type Sel } from './ShotTimeline.tsx';
 
@@ -87,6 +87,8 @@ export default function CharactersPage() {
   const freeCanvas = useRef<HTMLCanvasElement>(null);
   const freePane = useRef<HTMLDivElement>(null);
   const orbit = useRef<FreeOrbit | null>(null);
+  // the 3D view's handles are drawn again as its camera moves
+  const [, setOrbitTick] = useState(0);
 
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -278,6 +280,8 @@ export default function CharactersPage() {
     bean.current.renderAt(tc);
   }
   const rigNow = shot ? A?.rig() ?? null : null;
+  // the limbs not held by a pin now: their rings can be dragged to pin them
+  const freeLimbs = (['HD', 'LH', 'RH', 'LF', 'RF'] as const).filter(l => !(part?.pins ?? []).some(p => p.limb === l && (A?.pinWeight(p, tc) ?? 0) > 0.5));
   void loadedAt; void layoutTick;
 
   // playing: the clock runs and loops; with a narration, the voice plays and the clock follows it
@@ -355,7 +359,7 @@ export default function CharactersPage() {
   }, [view, fitView]);
 
   // the 3D view's camera: a drag moves it, ⌘/Ctrl-drag turns it round what it looks at, the wheel goes closer
-  const setOrbit = (o: FreeOrbit | null) => { orbit.current = o; bean.current?.setFree(o); };
+  const setOrbit = (o: FreeOrbit | null) => { orbit.current = o; bean.current?.setFree(o); setOrbitTick(n => n + 1); };
   const pressFree = (e: RPointerEvent<HTMLDivElement>) => {
     const b = bean.current;
     if (e.button !== 0 || !b) return;
@@ -408,31 +412,55 @@ export default function CharactersPage() {
     el.addEventListener('pointerup', up);
   };
 
-  // a hand or foot dragged on the stage: pinned where it is let go, at the playhead (or a pin moved)
-  const pinTo = (p: Pin): Pin => ({ ...p, ...A!.pinToClip(p.limb, p.t, p.x, p.y) });
-  const dragPin = (e: RPointerEvent, limb: Pin['limb'], at: number | null) => {
-    e.stopPropagation();
-    if (e.button !== 0 || !part) return;
-    // on the window: the limb's ring goes away once its pin holds it, mid-drag
+  // A pin is a point of the 3D stage (x, y up from the floor, z toward the camera). The shot shows a point at
+  // depth z lower by z × tilt when its camera looks down.
+  const tilt = bean.current?.tilt ?? 0;
+  const pinPt = (p: Pin): Vec3 => A?.pinAt(p) ?? [p.x, p.y, p.z ?? 0];
+  const shotPx = ([x, y, z]: Vec3) => toPx(x, y - z * tilt);
+  // where a dragged pin goes: in the shot, across it at the pin's depth; in the 3D view, across that view
+  // (on the plane through the pin that faces its camera), keeping where on the handle it was picked up
+  const inShot = () => {
     const r = stage.current!.getBoundingClientRect();
+    return (from: Vec3) => (ev: PointerEvent): Vec3 => {
+      const [x, y] = bean.current!.fromPx(ev.clientX - r.left, ev.clientY - r.top);
+      return [x, y + from[2] * tilt, from[2]];
+    };
+  };
+  const inFree = (e: RPointerEvent) => {
+    const r = freePane.current!.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    return (from: Vec3) => {
+      const b = bean.current!, g = b.freeFrom(px, py, from);
+      return (ev: PointerEvent): Vec3 => {
+        const c = b.freeFrom(ev.clientX - r.left, ev.clientY - r.top, from);
+        return [from[0] + c[0] - g[0], from[1] + c[1] - g[1], from[2] + c[2] - g[2]];
+      };
+    };
+  };
+  // a hand, foot or the head dragged in either view: pinned where it is let go, at the playhead (or a pin moved)
+  const pinTo = (p: Pin): Pin => ({ ...p, ...A!.pinToClip(p.limb, p.t, p.x, p.y, p.z) });
+  const dragPin = (e: RPointerEvent, limb: Pin['limb'], at: number | null, place: (from: Vec3) => (ev: PointerEvent) => Vec3) => {
+    e.stopPropagation();
+    if (e.button !== 0 || !part || !rigNow) return;
+    // on the window: the limb's ring goes away once its pin holds it, mid-drag
     let i = at ?? (part.pins ?? []).findIndex(p => p.limb === limb && t >= p.t - 0.05 && t <= (p.to ?? p.t) + 0.05);
     if (i >= 0) setSel({ kind: 'pin', i });
+    const where = place(i >= 0 ? pinPt(part.pins![i]) : rigNow.at[limb]);
     const time = r3(Math.round(t * 20) / 20);
     let moved = false;
     const move = (ev: PointerEvent) => {
-      const [x0, y0] = bean.current!.fromPx(ev.clientX - r.left, ev.clientY - r.top);
-      const x = r3(Math.round(x0 * 200) / 200), y = r3(Math.max(limb[1] === 'F' ? 0.02 : 0, Math.round(y0 * 200) / 200));
+      const [x0, y0, z0] = where(ev), q = (v: number) => r3(Math.round(v * 200) / 200);
+      const x = q(x0), y = r3(Math.max(limb[1] === 'F' ? 0.02 : 0, q(y0))), z = q(z0);
       if (!moved) {
         snapshot();
         moved = true;
         if (i < 0) {
           i = (shotRef.current ? partOf(shotRef.current, actorRef.current).pins ?? [] : []).length;
-          editPart(s => ({ ...s, pins: [...(s.pins ?? []), { limb, t: time, x, y, k: [0, 0, 0], root: [0, 0], x0: 0, s: 0 }] }));
+          editPart(s => ({ ...s, pins: [...(s.pins ?? []), { limb, t: time, x, y, z, k: [0, 0, 0], root: [0, 0], x0: 0, s: 0 }] }));
           setSel({ kind: 'pin', i });
           return;
         }
       }
-      editPart(s => ({ ...s, pins: (s.pins ?? []).map((p, j) => j === i ? { ...p, x, y } : p) }));
+      editPart(s => ({ ...s, pins: (s.pins ?? []).map((p, j) => j === i ? { ...p, x, y, z } : p) }));
     };
     const up = () => {
       window.removeEventListener('pointermove', move);
@@ -621,6 +649,28 @@ export default function CharactersPage() {
       <div className="ch-free" ref={freePane} hidden={!round} onPointerDown={pressFree} onDoubleClick={() => { setFreeMode('free'); setOrbit(null); }}
         title="Drag moves · ⌘-drag turns · scroll goes closer · double-click starts over">
         <canvas ref={freeCanvas} aria-label="The shot's stage as a 3D scene" />
+        {round && shot && bean.current && <svg className="ch-overlay">
+          {(part?.pins ?? []).map((p, i) => {
+            const b = bean.current!, pt = pinPt(p), at = b.freePx(...pt), floor = b.freePx(pt[0], 0, pt[2]);
+            if (!at) return null;
+            const w = A?.pinWeight(p, tc) ?? 0, end = p.to ?? p.t, on = sel?.kind === 'pin' && sel.i === i;
+            return <g key={`pin${i}`} className={`ch-pinmark ${limbKind(p.limb)}${on ? ' sel' : ''}`} style={{ opacity: 0.35 + 0.65 * w }}
+              onPointerDown={e => dragPin(e, p.limb, i, inFree(e))} onDoubleClick={e => e.stopPropagation()}>
+              <title>{`${LIMB_NAME[p.limb]} here at ${p.t.toFixed(2)}${end > p.t ? `–${end.toFixed(2)}` : ''} s. Drag to move it across this view (Front, Side or Top: along two axes); Delete removes it.`}</title>
+              {/* a line down to the floor shows where it is in depth */}
+              {floor && <><line className="ch-drop" x1={at[0]} y1={at[1]} x2={floor[0]} y2={floor[1]} /><circle className="ch-floor" cx={floor[0]} cy={floor[1]} r={2.5} /></>}
+              <circle cx={at[0]} cy={at[1]} r={8} />
+              {(w > 0.01 || on) && <text x={at[0]} y={at[1] - 13}>{`${p.limb} ${p.t.toFixed(1)}`}</text>}
+            </g>;
+          })}
+          {!playing && rigNow && freeLimbs.map(l => {
+            const at = bean.current!.freePx(...rigNow.at[l]);
+            return at && <circle key={l} className={`ch-limb ${limbKind(l)}`} cx={at[0]} cy={at[1]} r={7}
+              onPointerDown={e => dragPin(e, l, null, inFree(e))} onDoubleClick={e => e.stopPropagation()}>
+              <title>{`Drag the ${LIMB_NAME[l]} to pin it there at ${tc.toFixed(2)} s`}</title>
+            </circle>;
+          })}
+        </svg>}
         <div className="camera-views" role="radiogroup" aria-label="Look from" onPointerDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}>
           {(Object.keys(FREE_LABELS) as FreeMode[]).map(m => <button key={m} type="button" role="radio" aria-checked={freeMode === m}
             aria-label={FREE_LABELS[m][1]} title={FREE_LABELS[m][1]} onClick={() => lookFrom(m)}>{FREE_LABELS[m][0]}</button>)}
@@ -654,19 +704,19 @@ export default function CharactersPage() {
             </g>;
           })}
           {(part?.pins ?? []).map((p, i) => {
-            const [x, y] = toPx(p.x, p.y), w = A?.pinWeight(p, tc) ?? 0, end = p.to ?? p.t;
+            const [x, y] = shotPx(pinPt(p)), w = A?.pinWeight(p, tc) ?? 0, end = p.to ?? p.t;
             return <g key={`pin${i}`} className={`ch-pinmark ${limbKind(p.limb)}${sel?.kind === 'pin' && sel.i === i ? ' sel' : ''}`} style={{ opacity: 0.35 + 0.65 * w }}
-              onPointerDown={e => dragPin(e, p.limb, i)} onDoubleClick={e => e.stopPropagation()}>
-              <title>{`${LIMB_NAME[p.limb]} here at ${p.t.toFixed(2)}${end > p.t ? `–${end.toFixed(2)}` : ''} s. Drag to move it; Delete removes it.`}</title>
+              onPointerDown={e => dragPin(e, p.limb, i, inShot())} onDoubleClick={e => e.stopPropagation()}>
+              <title>{`${LIMB_NAME[p.limb]} here at ${p.t.toFixed(2)}${end > p.t ? `–${end.toFixed(2)}` : ''} s. Drag to move it at its depth (the 3D view moves it in depth too); Delete removes it.`}</title>
               <circle cx={x} cy={y} r={8} />
               {/* labelled while it holds or is picked: several pins on one spot (a laugh's) stay readable */}
               {(w > 0.01 || (sel?.kind === 'pin' && sel.i === i)) && <text x={x} y={y - 13}>{`${p.limb} ${p.t.toFixed(1)}`}</text>}
             </g>;
           })}
-          {!playing && rigNow && (['HD', 'LH', 'RH', 'LF', 'RF'] as const).filter(l => !(part?.pins ?? []).some(p => p.limb === l && (A?.pinWeight(p, tc) ?? 0) > 0.5)).map(l => {
-            const [x, y] = toPx(...(l === 'HD' ? rigNow.head : (l[1] === 'H' ? rigNow.wrists : rigNow.ankles)[l[0] as 'L' | 'R']));
+          {!playing && rigNow && freeLimbs.map(l => {
+            const [x, y] = shotPx(rigNow.at[l]);
             return <circle key={l} className={`ch-limb ${limbKind(l)}`} cx={x} cy={y} r={7}
-              onPointerDown={e => dragPin(e, l, null)} onDoubleClick={e => e.stopPropagation()}>
+              onPointerDown={e => dragPin(e, l, null, inShot())} onDoubleClick={e => e.stopPropagation()}>
               <title>{`Drag the ${LIMB_NAME[l]} to pin it there at ${tc.toFixed(2)} s`}</title>
             </circle>;
           })}
