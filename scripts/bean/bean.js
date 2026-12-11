@@ -171,7 +171,8 @@ function ik2(root, target, l1, l2, pole) {
 // ---------- the rig: targets -> drawing ----------
 // pose = { root: Vector3 (ground point under the hips), yaw, lean, roll?, hipLift,
 //          feet: {L,R: Vector3 ankle}, point: {L,R: 0..1}, blink,
-//          hands: {L,R: Vector3 wrist} or handsRel: {L,R: [forward, left, up] from the shoulder},
+//          hands: {L,R: Vector3 wrist} or handsRel: {L,R: [forward, left, up] from the shoulder}
+//          or handsOff: {L,R: Vector3 from the shoulder, stage axes}, elbowOff?: {L,R: Vector3 pole},
 //          kneePole?: {L,R: Vector3}, elbowRel?: {L,R: [forward, left, up] pole}, footYaw?: {L,R} }
 const UP = new THREE.Vector3(0, 1, 0);
 function applyPose(pose) {
@@ -199,8 +200,9 @@ function applyPose(pose) {
     const s = 0.47;
     const shoulder = body.localToWorld(new THREE.Vector3(sgn * bodyHalfWidth(s) * 0.9, s * BODY_H, -0.01));
     const rel = v => facing.clone().multiplyScalar(v[0]).addScaledVector(side, v[1]).addScaledVector(UP, v[2]);
-    const wrist = pose.handsRel ? shoulder.clone().add(rel(pose.handsRel[k])) : pose.hands[k];
-    const elbowPole = pose.elbowRel ? rel(pose.elbowRel[k])
+    const wrist = pose.handsOff ? shoulder.clone().add(pose.handsOff[k])
+      : pose.handsRel ? shoulder.clone().add(rel(pose.handsRel[k])) : pose.hands[k];
+    const elbowPole = pose.elbowOff ? pose.elbowOff[k] : pose.elbowRel ? rel(pose.elbowRel[k])
       : facing.clone().multiplyScalar(-1).addScaledVector(side, sgn * 0.6).add(new THREE.Vector3(0, -0.4, 0));
     const elbow = ik2(shoulder, wrist, ARM * 0.5, ARM * 0.5, elbowPole);
     drawLimb('arm' + k, [shoulder, elbow, wrist], LIMB_ARM);
@@ -298,19 +300,25 @@ function poseAt(t) {
 
 // ---------- a generated clip (Kimodo) -> the same pose targets ----------
 // Root and feet keep their world places, scaled so the human's hip height
-// becomes the bean's; arms are re-expressed in the body's own frame (forward,
-// left, up) so a gesture keeps its meaning on the bean's short arms.
+// becomes the bean's. Arms keep their stage directions, scaled to the bean's
+// short arms: the body is turned toward the camera for the look, but a point
+// "ahead" must still point across the screen, not at the viewer.
 let CLIP = null;
-const TURN = 0.78;      // body turned toward camera, as in the reference
+// The body is cheated halfway toward the camera, as in the reference: walking
+// right (90°) it shows three-quarters (45°); a clip facing the camera stays so.
+const CHEAT = 0.5;
 const CLIP_X0 = -2.4;   // where the clip's origin lands on the stage
 async function loadClip(name) {
   const d = await (await fetch(`/renders/bean/kimodo/${name}.json`)).json();
   const ix = Object.fromEntries(d.joints.map((n, i) => [n, i]));
-  // Kimodo walks toward +z; turn the clip a quarter so that walks along the stage's +x
-  const V = (f, n) => { const [x, y, z] = d.frames[f][ix[n]]; return new THREE.Vector3(z, y, -x); };
+  // Kimodo's people face +z. stageYaw turns the clip on the stage: 90° (default)
+  // walks along +x, 0° faces the camera; ?yaw= overrides it for a look.
+  const yawDeg = Number(new URLSearchParams(location.search).get('yaw') ?? d.stageYaw ?? 90);
+  const c = Math.cos(yawDeg * Math.PI / 180), sn = Math.sin(yawDeg * Math.PI / 180);
+  const V = (f, n) => { const [x, y, z] = d.frames[f][ix[n]]; return new THREE.Vector3(x * c + z * sn, y, -x * sn + z * c); };
   const hip0 = d.frames.reduce((a, f) => a + f[ix.Hips][1], 0) / d.frames.length;
   const armLen = V(0, 'LeftArm').distanceTo(V(0, 'LeftForeArm')) + V(0, 'LeftForeArm').distanceTo(V(0, 'LeftHand'));
-  CLIP = { d, ix, V, hip0, s: (LEG * 0.97) / hip0, sArm: (ARM * 0.97) / armLen, n: d.frames.length };
+  CLIP = { d, ix, V, hip0, armLen, s: (LEG * 0.97) / hip0, sArm: (ARM * 0.97) / armLen, n: d.frames.length };
 }
 function clipPose(t) {
   const { V, s, sArm, n, d } = CLIP;
@@ -326,16 +334,14 @@ function clipPose(t) {
   const faceH = new THREE.Vector3().crossVectors(sideH, UP).normalize();
   const yawH = Math.atan2(faceH.x, faceH.z);
   const spine = neck.clone().sub(hips).normalize();
-  // the human's own frame, to read gestures in
-  const frame = v => [v.dot(faceH), v.dot(sideH), v.y];
 
   const pose = {
     root: place(hips).setY(0),
-    yaw: yawH - TURN,
+    yaw: yawH * CHEAT,
     lean: Math.atan2(spine.dot(faceH), spine.y) - 0.06,
     roll: -Math.atan2(spine.dot(sideH), spine.y),
     hipLift: (hips.y - CLIP.hip0) * s,
-    feet: {}, handsRel: {}, elbowRel: {}, kneePole: {}, footYaw: {},
+    feet: {}, handsOff: {}, elbowOff: {}, kneePole: {}, footYaw: {},
     point: { L: 0, R: 0 }, blink: 0,
   };
   for (const [k, side] of [['L', 'Left'], ['R', 'Right']]) {
@@ -347,8 +353,13 @@ function clipPose(t) {
     const knee = P(side + 'Shin'), hip = P(side + 'Leg'), foot = P(side + 'Foot');
     pose.kneePole[k] = knee.clone().sub(hip.clone().lerp(foot, 0.5));
     const sh = P(side + 'Arm'), el = P(side + 'ForeArm'), wr = P(side + 'Hand');
-    pose.handsRel[k] = frame(wr.clone().sub(sh)).map(x => x * sArm);
-    pose.elbowRel[k] = frame(el.clone().sub(sh.clone().lerp(wr, 0.5)));
+    pose.handsOff[k] = wr.clone().sub(sh).multiplyScalar(sArm);
+    pose.elbowOff[k] = el.clone().sub(sh.clone().lerp(wr, 0.5));
+    // Kimodo's fingers stay in a relaxed rest pose, so a pointing finger is read
+    // from the arm: straight and raised to about shoulder height
+    const ext = wr.distanceTo(sh) / CLIP.armLen, up = (wr.y - sh.y) / CLIP.armLen;
+    const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+    pose.point[k] = ss(0.86, 0.96, ext) * ss(-0.6, -0.3, up);
   }
   return pose;
 }

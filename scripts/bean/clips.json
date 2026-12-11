@@ -1,0 +1,29 @@
+[
+  {
+    "name": "walk-point",
+    "text": "A person walks forward, stops, and points ahead with the right hand.",
+    "sec": 6,
+    "walk": 1.6,
+    "walkSec": 2.4
+  },
+  {
+    "name": "carry-pile",
+    "text": "A person carries a big heavy pile in both arms while walking forward.",
+    "sec": 5,
+    "walk": 2.0,
+    "walkSec": 4.6
+  },
+  {
+    "name": "reach-up-place",
+    "text": "A person reaches up with both hands and places a box on a high shelf.",
+    "sec": 5,
+    "walk": 0
+  },
+  {
+    "name": "wave-hello",
+    "text": "A person waves hello happily with the right hand.",
+    "sec": 4,
+    "walk": 0,
+    "stageYaw": 20
+  }
+]

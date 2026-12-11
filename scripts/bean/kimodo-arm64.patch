@@ -1,6 +1,9 @@
 # Kimodo (nv-tlabs/kimodo @ e1c219c) builds on Apple chips with this patch plus
 # sse2neon.h (github.com/DLTcollab/sse2neon) copied into MotionCorrection/src/cpp/Math/.
 # Apply in ~/.local/kimodo/src with: git apply scripts/bean/kimodo-arm64.patch
+# Pin NVIDIA's versions (their docker_requirements.txt): peft==0.18.1 accelerate==1.13.0.
+# Text encoder: ~/.local/kimodo/encoders = the McGill LLM2Vec adapters with their base
+# pointed at NousResearch/Meta-Llama-3-8B-Instruct (weights byte-identical to Meta's).
 diff --git a/MotionCorrection/CMakeLists.txt b/MotionCorrection/CMakeLists.txt
 index 0770898..5950ec6 100644
 --- a/MotionCorrection/CMakeLists.txt
