@@ -53,7 +53,12 @@ const SHADE = new Set();
 // The shot's framing: view height in stage units, centre x, ground line as a
 // fraction of the frame height from the top (87.6% down, as in the reference).
 // An editor may look at the stage another way (setView); the frame stays the shot's.
-let frame = { viewH: VIEW_H, cx: 0, groundAt: 0.876 }, view = null;
+let frame = { viewH: VIEW_H, cx: 0, groundAt: 0.876, pitch: 0 }, view = null;
+// The shot's camera may look down a little (camera.pitch, degrees) so a floor shows
+// its depth. Its height is stretched by 1/cos(pitch) so the actors' plane (z = 0)
+// keeps its size: a point shows on the screen, in stage units, at y - z * TILT.
+// Positions the editor and the readouts (rig()) give are those screen ones.
+let TILT = 0, shown = { cx: 0, cy: 0, viewH: VIEW_H };
 const aspect = () => { const w = canvas.clientWidth, h = canvas.clientHeight; return w > 0 && h > 0 ? w / h : ASPECT; };
 const frameRect = () => {
   const cy = (frame.groundAt - 0.5) * frame.viewH, hw = frame.viewH * ASPECT / 2;
@@ -61,15 +66,17 @@ const frameRect = () => {
 };
 function applyView() {
   const v = view ?? { viewH: frame.viewH / ZOOM, cx: opts.cx ?? frame.cx, cy: opts.cy ?? (frame.groundAt - 0.5) * frame.viewH };
-  const a = aspect();
-  Object.assign(cam, { left: -v.viewH * a / 2, right: v.viewH * a / 2, top: v.viewH / 2, bottom: -v.viewH / 2 });
+  const a = aspect(), p = frame.pitch, cp = Math.cos(p);
+  Object.assign(cam, { left: -v.viewH * a / 2, right: v.viewH * a / 2, top: v.viewH * cp / 2, bottom: -v.viewH * cp / 2 });
   cam.updateProjectionMatrix();
-  cam.position.set(v.cx, v.cy, 10);
+  cam.position.set(v.cx, v.cy + 10 * Math.sin(p), 10 * cp);
   cam.lookAt(v.cx, v.cy, 0);
   cam.updateMatrixWorld();
+  shown = { cx: v.cx, cy: v.cy, viewH: v.viewH };
 }
-function frameView(viewH, cx, groundAt = 0.876) {
-  frame = { viewH, cx, groundAt };
+function frameView(viewH, cx, groundAt = 0.876, pitchDeg = 0) {
+  frame = { viewH, cx, groundAt, pitch: pitchDeg * Math.PI / 180 };
+  TILT = Math.tan(frame.pitch);
   ground.scale.x = viewH / VIEW_H;
   ground.position.x = cx;
   applyView();
@@ -125,11 +132,23 @@ function boxTex(i, lit) {
     g.fillText(`[${i}]`, w / 2, w / 2 + 4);
   });
 }
+// A printed card's solid: a block behind its front, a little inside its rounded
+// edge (looking straight on, the card hides it); its faces toned, its colour the material's
+function solidBehind(card, w, h, d, color) {
+  const geo = new THREE.BoxGeometry(w, h, d), ks = [0.85, 0.85, 1, 0.75, 0.95, 0.9], col = new Float32Array(geo.attributes.position.count * 3);
+  for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) col.fill(ks[f], (f * 4 + v) * 3, (f * 4 + v) * 3 + 3);
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, vertexColors: true }));
+  m.position.z = -d / 2 - 0.002;
+  card.add(m);
+  return m;
+}
 const BOX = 0.36, BOX_GAP = 0.47, BOX_X0 = -0.75;
 const boxes = [];
+const litBox = (b, lit) => { b.material.map = lit ? b.userData.lit : b.userData.plain; b.userData.solid.material.color.set(lit ? '#e6b44c' : '#f3f1eb'); };
 for (let i = 0; i < 5; i++) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(BOX, BOX), new THREE.MeshBasicMaterial({ map: boxTex(i, false), transparent: true }));
-  m.userData = { plain: m.material.map, lit: boxTex(i, true), base: 1 };
+  m.userData = { plain: m.material.map, lit: boxTex(i, true), base: 1, solid: solidBehind(m, BOX * 0.8, BOX * 0.8, BOX * 0.8, '#f3f1eb') };
   m.position.set(BOX_X0 + i * BOX_GAP, BOX / 2 - 0.004, -0.5);
   scene.add(m);
   boxes.push(m);
@@ -167,6 +186,7 @@ function slabTex(color) {
 }
 function makeSlab(color, [w, h]) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: slabTex(color), transparent: true }));
+  solidBehind(m, w * 0.94, h * 0.8, 0.15, (SLAB_FILL[color] ?? SLAB_FILL.white)[0]);
   scene.add(m);
   return m;
 }
@@ -216,7 +236,7 @@ scene.add(burst);
 function lightBox(i, age) {
   const b = boxes[i];
   const lit = age >= 0;
-  b.material.map = lit ? b.userData.lit : b.userData.plain;
+  litBox(b, lit);
   b.scale.setScalar(b.userData.base * (lit ? 1 + 0.1 * Math.max(0, 1 - age / 0.22) : 1));
   burst.visible = lit && age < 0.9;
   if (!burst.visible) return;
@@ -247,6 +267,8 @@ const group = new THREE.Group();
 group.scale.setScalar(K);
 group.position.z = look.z ?? 0;
 scene.add(group);
+// how much higher a point at depth z (the actor's units) sits than it shows on a tilted camera
+const lift = zl => (zl * K + group.position.z) * TILT / K;
 const ink = new THREE.MeshBasicMaterial({ color: look.color ?? INK });
 const inkTop = new THREE.MeshBasicMaterial({ color: look.color ?? INK, transparent: true, depthTest: false, depthWrite: false });
 // the body and its hair mark the stencil where they are drawn (an arm's outline shows only there)
@@ -441,7 +463,9 @@ function applyPose(pose) {
   body.updateMatrix();
   const onBody = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(body.matrix);
 
-  shadow.position.x = pose.root.x;
+  // the contact shadow lies on the floor a tilted camera shows; looking straight on, it stands behind the feet
+  if (TILT > 0.01) { shadow.rotation.x = -Math.PI / 2; shadow.scale.y = 5; shadow.position.set(pose.root.x, 0.004, pose.root.z); }
+  else { shadow.rotation.x = 0; shadow.scale.y = 1; shadow.position.set(pose.root.x, 0.004, -0.9); }
 
   for (const [k, sgn] of [['L', 1], ['R', -1]]) {
     // legs from under the body; a short rubber-hose leg stretches straight
@@ -484,8 +508,8 @@ function applyPose(pose) {
     (pose.free ??= {})[k] = wrist.clone();
     const reach = pose.reach?.[k];
     if (reach && reach.w > 0) {
-      // a pin is a point on the stage's plane: the hand stays at its own depth
-      wrist = wrist.clone().lerp(reach.flat ? reach.to.clone().setZ(wrist.z) : reach.to, reach.w);
+      // a pin is a point on the screen: the hand stays at its own depth, as high as shows it there
+      wrist = wrist.clone().lerp(reach.flat ? reach.to.clone().setZ(wrist.z).setY(reach.to.y + lift(wrist.z)) : reach.to, reach.w);
       armL = Math.max(armL, wrist.distanceTo(shoulder) / 0.985);
     }
     // an arm holding a prop bends with its elbow down, whatever the clip's arm did
@@ -579,7 +603,7 @@ function poseAt(t) {
   }
   // box [2] lights once the finger is on it
   const lit = t > 4.05 && t < 7.0;
-  boxes[2].material.map = lit ? boxes[2].userData.lit : boxes[2].userData.plain;
+  litBox(boxes[2], lit);
   boxes[2].scale.setScalar(lit ? 1 + 0.08 * Math.max(0, 1 - (t - 4.05) / 0.25) : 1);
 
   // one blink while holding
@@ -776,9 +800,9 @@ function pinsAt(pose, t) {
   }
   for (const [limb, a] of Object.entries(sum)) {
     const k = limb[0], w = Math.min(1, a.w), to = new THREE.Vector3(a.x / a.w / K, a.y / a.w / K, 0);
-    if (limb === 'HD') headTo(pose, to, w);
+    if (limb === 'HD') { to.y += lift(pivotOf(pose).z); headTo(pose, to, w); }
     else if (limb[1] === 'H') (pose.reach ??= {})[k] = { to, w, flat: true };
-    else if (pose.feet?.[k]) pose.feet[k] = pose.feet[k].clone().lerp(to.setZ(pose.feet[k].z).setY(Math.max(0.02, to.y)), w);
+    else if (pose.feet?.[k]) pose.feet[k] = pose.feet[k].clone().lerp(to.setZ(pose.feet[k].z).setY(Math.max(0.02, to.y + lift(pose.feet[k].z))), w);
   }
 }
 // The head: the body tips about its hips (applyPose's lean about the heading's side,
@@ -810,6 +834,8 @@ function pinToClip(limb, t, x, y) {
   const pose = poseOf(t);
   applyPose(pose);
   PINS = saved;
+  // (x, y) is where the limb shows: at its depth it stands higher on a tilted camera
+  y += lift(limb === 'HD' ? pivotOf(pose).z : hand ? reached.wrist[k].z : reached.ankle[k].z);
   const bs = reached.shoulder[k];
   let toV, rootV, x0, s;
   if (limb === 'HD') {
@@ -862,7 +888,8 @@ function pinToClip(limb, t, x, y) {
 }
 
 let lastPose = null;
-const toStage = v => [v.x * K, v.y * K];
+// on the screen, in stage units
+const toStage = v => [v.x * K, (v.y - lift(v.z)) * K];
 return {
   id: look.id ?? 'bean', look, group, K,
   /** the actor's part of the shot: { motion, path, pins, stand } */
@@ -884,10 +911,10 @@ return {
   rig() {
     if (!lastPose) return null;
     const two = o => ({ L: toStage(o.L), R: toStage(o.R) });
-    const top = body.localToWorld(new THREE.Vector3(0, BODY_H, 0));
+    const top = body.localToWorld(new THREE.Vector3(0, BODY_H, 0)), topY = top.y - top.z * TILT;
     return {
       root: toStage(lastPose.root), hands: two({ L: hands.L.position, R: hands.R.position }), feet: two({ L: feet.L.position, R: feet.R.position }),
-      wrists: two(reached.wrist), ankles: two(reached.ankle), top: top.y, head: [top.x, top.y], pivot: toStage(pivotOf(lastPose)),
+      wrists: two(reached.wrist), ankles: two(reached.ankle), top: topY, head: [top.x, topY], pivot: toStage(pivotOf(lastPose)),
     };
   },
   setPins(pins) { PINS = pins; },
@@ -927,11 +954,19 @@ function castFor(sh) {
   else lead.setDoc(sh ? { motion: sh.motion, path: sh.path, pins: sh.pins, stand: sh.path?.[0]?.x ?? sh.actor?.start ?? 0 } : {});
 }
 
-// ---------- blockout: the set as flat shapes ----------
-// set.blocks: [{ kind: rect | ellipse | floor | wall, x, y, w, h, z, color, line, label, r }].
-// A rect stands on y (x its middle), an ellipse is centred on (x, y), a floor fills
-// from y (the ground line, unless set) down and a wall from it up. z is depth: behind the actors
-// below 0, in front above it. set.paper sets the background, set.groundLine: false hides the line.
+// ---------- blockout: the set, built in 3D ----------
+// set.blocks, in stage units: y up from the floor, z toward the camera (the actors stand at z = 0)
+//   { kind: 'floor', color }                                 the floor (y = 0), from the wall to well in front
+//   { kind: 'wall', z, color }                               a wall across the stage at depth z
+//   { kind: 'box', x, y, z, w, h, d, color, label, line }    a block standing on y (the floor unless set), centred on x, z
+//   { kind: 'shelf', x, y, z, w, h, d, color, boards, label } an open-fronted case, boards at those heights
+//   { kind: 'rug', x, z, w, d, color, line }                 a mat lying on the floor
+//   { kind: 'ball', x, y, z, w, h, d, color, label }         a round thing resting on y
+// In the shot they are flat colour, as the bodies are: a block's top a shade lighter,
+// its sides darker, a line round its front (a round thing's outline drawn by its
+// back faces, on the flat layer); the 3D view lights them. A floor shows its depth
+// when the shot's camera looks down (camera.pitch). set.paper is the background
+// beyond the set, set.groundLine: false hides the ground line.
 function shapeTex(b, w, h) {
   const long = 512, wPx = Math.max(16, Math.round(w >= h ? long : long * w / h)), hPx = Math.max(16, Math.round(h >= w ? long : long * h / w));
   return canvasTex(wPx, hPx, (g, W, H) => {
@@ -958,27 +993,115 @@ function shapeMesh(b, w, h) {
   return m;
 }
 let BLOCKS = [];
+function dropMesh(root) {
+  scene.remove(root);
+  root.traverse(o => { if (!o.isMesh) return; SHADE.delete(o.material); o.material.map?.dispose(); o.material.dispose(); o.geometry.dispose(); });
+}
 function clearBlocks() {
-  for (const m of [...BLOCKS, ...PROPS.map(p => p.mesh), ...EVENTS.map(e => e.mesh)]) { scene.remove(m); m.material.map?.dispose(); m.material.dispose(); m.geometry.dispose(); }
+  for (const m of [...BLOCKS, ...PROPS.map(p => p.mesh), ...EVENTS.map(e => e.mesh)]) dropMesh(m);
   BLOCKS = []; PROPS = []; EVENTS = [];
 }
-function layoutBlocks(list) {
-  (list ?? []).forEach((b, i) => {
-    const z = (b.z ?? -3) - i * 0.002;
-    let m;
-    if (b.kind === 'floor' || b.kind === 'wall') {
-      m = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.MeshBasicMaterial({ color: b.color ?? '#e6dccb', depthWrite: false }));
-      // a floor's top edge, a wall's bottom edge at y (the line where they meet)
-      m.position.set(frame.cx, (b.y ?? 0) + (b.kind === 'floor' ? -15 : 15), z);
-      scene.add(m);
-    } else {
-      const w = b.w ?? 1, h = b.h ?? 1;
-      m = shapeMesh(b, w, h);
-      m.position.set(b.x ?? 0, (b.y ?? 0) + (b.kind === 'ellipse' ? 0 : h / 2), z);
+const SET_LINE = 'rgba(60,58,52,0.4)', SET_PPU = 700;
+const tone = (c, k) => { const col = new THREE.Color(c); return k >= 0 ? col.lerp(new THREE.Color(1, 1, 1), k) : col.multiplyScalar(1 + k); };
+// a flat-colour material the 3D view lights
+const setMat = o => { const m = new THREE.MeshBasicMaterial(o); SHADE.add(m); return m; };
+// a block's faces in flat tones: top lighter, sides darker (BoxGeometry's faces: +x -x +y -y +z -z)
+function toneBox(geo, color, inner = 0) {
+  const ks = [-0.12, -0.12, 0.3, -0.2, inner, -0.1], c = geo.attributes.position.count, col = new Float32Array(c * 3);
+  for (let f = 0; f < 6; f++) { const t = tone(color, ks[f]); for (let v = 0; v < 4; v++) col.set([t.r, t.g, t.b], (f * 4 + v) * 3); }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  return geo;
+}
+const slabOf = (w, h, d, color, inner) => new THREE.Mesh(toneBox(new THREE.BoxGeometry(w, h, d), color, inner), setMat({ vertexColors: true }));
+// what is printed on a front: its colour to the edges, a line round it, a label; or only the line (fill: false)
+function frontTex(b, w, h, { fill = true, label = b.label } = {}) {
+  const W = Math.max(16, Math.min(1024, Math.round(w * SET_PPU))), H = Math.max(16, Math.min(1024, Math.round(h * SET_PPU)));
+  return canvasTex(W, H, (g, W, H) => {
+    if (fill) { g.fillStyle = b.color ?? '#d8d2c4'; g.fillRect(0, 0, W, H); }
+    if (b.line !== false) { const lw = 4; g.lineWidth = lw; g.strokeStyle = b.line ?? SET_LINE; g.strokeRect(lw / 2, lw / 2, W - lw, H - lw); }
+    if (label) {
+      // on a face, a fifth of its height; on its own (a label decal), most of it
+      const size = Math.round(Math.min(H * (fill ? 0.2 : 0.6), W * 1.5 / Math.max(3, label.length), 100));
+      g.fillStyle = b.ink ?? 'rgba(60,58,52,0.55)';
+      g.font = `500 ${size}px ui-rounded, "SF Pro Rounded", system-ui, sans-serif`;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(label, W / 2, H / 2 + size * 0.05);
     }
-    m.renderOrder = -10 + i * 0.01;
-    BLOCKS.push(m);
   });
+}
+function decal(map, w, h, z) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), setMat({ map, transparent: true, depthWrite: false }));
+  m.position.z = z;
+  return m;
+}
+function makeBlock(b) {
+  const x = b.x ?? 0, y = b.y ?? 0, z = b.z ?? -1, w = b.w ?? 0.5, h = b.h ?? 0.5, d = b.d ?? 0.3, color = b.color ?? '#d8d2c4';
+  let m;
+  if (b.kind === 'floor') {
+    // from the wall (or far back) to well in front of the camera's view
+    const back = b.back ?? -20, front = 8;
+    m = new THREE.Mesh(new THREE.PlaneGeometry(60, front - back), setMat({ color }));
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(0, 0, (back + front) / 2);
+  } else if (b.kind === 'wall') {
+    m = new THREE.Mesh(new THREE.PlaneGeometry(60, 20), setMat({ color }));
+    m.position.set(0, 10, z);
+  } else if (b.kind === 'box') {
+    m = slabOf(w, h, d, color);
+    m.add(decal(frontTex(b, w, h), w, h, d / 2 + 0.001));
+    m.position.set(x, y + h / 2, z);
+  } else if (b.kind === 'shelf') {
+    // a back, two sides, a top and a bottom, and boards; the inside a shade darker
+    const t = b.t ?? 0.035;
+    m = new THREE.Group();
+    const part = (pw, ph, pd, px, py, pz, inner) => { const p = slabOf(pw, ph, pd, color, inner); p.position.set(px, py, pz); m.add(p); };
+    part(w, h, t, 0, 0, -d / 2 + t / 2, -0.1);
+    part(t, h, d, -w / 2 + t / 2, 0, 0);
+    part(t, h, d, w / 2 - t / 2, 0, 0);
+    part(w, t, d, 0, h / 2 - t / 2, 0);
+    part(w, t, d, 0, -h / 2 + t / 2, 0);
+    for (const by of b.boards ?? []) part(w - 2 * t, t * 0.8, d - t, 0, by - h / 2 - t * 0.4, t / 2);
+    m.add(decal(frontTex(b, w, h, { fill: false, label: null }), w, h, d / 2 + 0.001));
+    if (b.label) m.add(decal(frontTex({ ...b, line: false }, w - 2 * t, h * 0.3, { fill: false }), w - 2 * t, h * 0.3, -d / 2 + t + 0.001));
+    m.position.set(x, y + h / 2, z);
+  } else if (b.kind === 'rug') {
+    // drawn so its line shows as wide across the floor's depth as across it on a tilted camera
+    const T = Math.max(0.1, TILT), W = Math.min(1024, Math.round(w * 400)), H = Math.min(1024, Math.round(d * 400));
+    const map = canvasTex(W, H, (g, W, H) => {
+      const lw = 4, ry = (H / 2 - lw / T) * T;
+      g.save(); g.scale(1, 1 / T);
+      g.beginPath(); g.ellipse(W / 2, H / 2 * T, W / 2 - lw, ry, 0, 0, Math.PI * 2);
+      g.fillStyle = color; g.fill();
+      if (b.line !== false) { g.lineWidth = lw; g.strokeStyle = b.line ?? SET_LINE; g.stroke(); }
+      g.restore();
+    });
+    m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), setMat({ map, alphaTest: 0.5 }));
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(x, 0.002, z);
+  } else if (b.kind === 'ball') {
+    m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 40, 24), setMat({ color }));
+    m.scale.set(w, h, d);
+    // its outline: the back faces a little larger, on the flat layer (the shot's look)
+    const hull = new THREE.Mesh(m.geometry.clone(), new THREE.MeshBasicMaterial({ color: tone(color, -0.45), side: THREE.BackSide }));
+    hull.scale.setScalar(1 + 0.012 / Math.min(w, h));
+    hull.layers.set(FLAT);
+    m.add(hull);
+    if (b.label) { const lw = w * 0.9, lh = h * 0.3, l = decal(frontTex({ ...b, line: false }, lw, lh, { fill: false }), lw / w, lh / h, 0.5 + 0.002); m.add(l); }
+    m.position.set(x, y + h / 2, z);
+  } else return null;
+  return m;
+}
+function layoutBlocks(list) {
+  const wall = (list ?? []).find(b => b.kind === 'wall');
+  // the 3D view's grid, faint over a set's own floor
+  floorGrid.material.transparent = true;
+  floorGrid.material.opacity = (list ?? []).some(b => b.kind === 'floor') ? 0.22 : 1;
+  for (const b of list ?? []) {
+    const m = makeBlock(b.kind === 'floor' && wall ? { ...b, back: wall.z ?? -1 } : b);
+    if (!m) continue;
+    scene.add(m);
+    BLOCKS.push(m);
+  }
 }
 
 // ---------- props: held between an actor's hands ----------
@@ -1042,7 +1165,7 @@ function eventsAt(t) {
       x += at[0]; y += at[1];
     }
     const u = easeOutPop(age / 0.3);
-    e.mesh.position.set(x, y, 3);
+    e.mesh.position.set(x, y + 3 * TILT, 3);
     e.mesh.scale.setScalar(0.4 + 0.6 * u);
     e.mesh.material.opacity = Math.min(1, age / 0.12);
   }
@@ -1063,11 +1186,12 @@ function loadShot(sh, clip) {
     for (const a of actors) a.loadClip(clip?.[a.id] ?? null);
   } else lead.loadClip(clip);
   const CLIP = lead.clip;
+  if (sh.camera) frameView(sh.camera.viewH ?? VIEW_H, sh.camera.cx ?? 0, sh.camera.ground ?? 0.876, sh.camera.pitch ?? 0);
+  else if (frame.pitch) frameView(frame.viewH, frame.cx, frame.groundAt, 0);
   layoutBlocks(sh.set?.blocks);
   layoutProps(sh);
   if (sh.set?.paper) scene.background = new THREE.Color(sh.set.paper);
   ground.visible = sh.set?.groundLine !== false;
-  if (sh.camera) frameView(sh.camera.viewH ?? VIEW_H, sh.camera.cx ?? 0, sh.camera.ground ?? 0.876);
   if (sh.set?.boxes) layoutBoxes(sh.set.boxes);
   boxes.forEach(b => { b.visible = !!sh.set?.boxes; });
   if (sh.set?.stack) layoutStack(sh.set.stack);
@@ -1158,17 +1282,17 @@ function shotBeats(pose, fi, ft) {
 
 // a shot's set, cleared before another is laid out
 function clearSet() {
-  for (const m of STACK?.slabs ?? []) { scene.remove(m); m.material.dispose(); m.geometry.dispose(); }
+  for (const m of STACK?.slabs ?? []) { scene.remove(m); m.traverse(o => { if (o.isMesh) { o.material.dispose(); o.geometry.dispose(); } }); }
   STACK = null;
   clearBlocks();
   scene.background = new THREE.Color(PAPER);
   ground.visible = true;
-  if (SHOT?.carry) { scene.remove(SHOT.carry.mesh); SHOT.carry.mesh.material.dispose(); SHOT.carry.mesh.geometry.dispose(); }
+  if (SHOT?.carry) { scene.remove(SHOT.carry.mesh); SHOT.carry.mesh.traverse(o => { if (o.isMesh) { o.material.dispose(); o.geometry.dispose(); } }); }
   SHOT = null;
   for (const a of actors) a.clear();
   label.visible = false;
   burst.visible = false;
-  for (const b of boxes) { b.material.map = b.userData.plain; b.scale.setScalar(b.userData.base); }
+  for (const b of boxes) { litBox(b, false); b.scale.setScalar(b.userData.base); }
 }
 // ---------- run ----------
 function resize() {
@@ -1187,7 +1311,7 @@ const wrap = t => ((t % duration()) + duration()) % duration();
 // a carried prop: on the floor, then on the hands (tilted a little, front up),
 // gliding onto its place on the stack as the arms lift, then left there; the
 // hands are pulled onto its grips throughout, stretching like rubber hoses
-const TILT = 0.22;
+const SLAB_TILT = 0.22;
 function carryAt(pose, t) {
   const c = SHOT?.carry;
   if (!c) return false;
@@ -1206,7 +1330,7 @@ function carryAt(pose, t) {
   } else if (t < c.place) {
     // where the hands would hold it: grips' middle at 28% from the back end
     const mid = pose.free.L.clone().add(pose.free.R).multiplyScalar(0.5);
-    const ang = TILT * ss(c.pick, c.pick + 0.5, t);
+    const ang = SLAB_TILT * ss(c.pick, c.pick + 0.5, t);
     const held0 = { x: mid.x + Math.cos(ang) * 0.22 * w, y: mid.y + Math.sin(ang) * 0.22 * w, ang };
     // toward a point above its place, then down onto it, so it clears the stack's edge
     const u = ss(c.lift, c.place, t), over = 0.16 * (1 - ss(0.7, 1, u));
@@ -1265,7 +1389,15 @@ scene.add(frameBox);
 // in the 3D view the ink is lit, and what the shot draws over everything (props,
 // cards, hands on a prop) takes its place in depth
 const lit = new WeakMap(), deep = new WeakMap();
-const litOf = m => { let t = lit.get(m); if (!t) { t = new THREE.MeshLambertMaterial({ color: m.color }); lit.set(m, t); } return t; };
+const litOf = m => {
+  let t = lit.get(m);
+  if (!t) {
+    t = new THREE.MeshLambertMaterial({ color: m.color, map: m.map ?? null, vertexColors: m.vertexColors, alphaTest: m.alphaTest, side: m.side });
+    if (m.map) Object.assign(t, { transparent: m.transparent, depthWrite: m.depthWrite });
+    lit.set(m, t);
+  }
+  return t;
+};
 const deepOf = m => { let t = deep.get(m); if (!t) { t = m.clone(); t.depthTest = true; t.depthWrite = true; deep.set(m, t); } t.map = m.map; t.opacity = m.opacity; t.color?.copy(m.color); return t; };
 function freeRest() {
   const f = frameRect(), w = f.x1 - f.x0, h = f.y1 - f.y0;
@@ -1291,15 +1423,14 @@ function renderFree() {
   pc.position.set(o.tx + o.dist * Math.sin(o.yaw) * cp, o.ty + o.dist * Math.sin(o.pitch), o.tz + o.dist * Math.cos(o.yaw) * cp);
   pc.lookAt(o.tx, o.ty, o.tz);
   const f = frameRect();
-  frameBox.scale.set(f.x1 - f.x0, f.y1 - f.y0, 1);
+  frameBox.scale.set(f.x1 - f.x0, (f.y1 - f.y0) * Math.cos(frame.pitch), 1);
+  frameBox.rotation.x = -frame.pitch;
   frameBox.position.set((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, 0);
   floorGrid.position.x = floorPlane.position.x = Math.round((f.x0 + f.x1) / 2 / 0.25) * 0.25;
   const swapped = [];
-  // (the set's cards are backdrop in the shot, writing no depth: here they stand in it)
-  const blocks = new Set(BLOCKS);
   scene.traverse(ob => {
     if (!ob.isMesh || !ob.material) return;
-    const m = ob.material, t = SHADE.has(m) ? litOf(m) : m.depthTest === false || blocks.has(ob) ? deepOf(m) : m;
+    const m = ob.material, t = SHADE.has(m) ? litOf(m) : m.depthTest === false ? deepOf(m) : m;
     if (t !== m) { swapped.push(ob, m); ob.material = t; }
   });
   const bg = scene.background;
@@ -1326,11 +1457,11 @@ function renderAt(t) {
 // stage point <-> canvas pixel (CSS px), for handles drawn over the canvas
 const toPx = (x, y) => {
   const w = canvas.clientWidth, h = canvas.clientHeight;
-  return [((x - cam.position.x - cam.left) / (cam.right - cam.left)) * w, ((cam.position.y + cam.top - y) / (cam.top - cam.bottom)) * h];
+  return [((x - cam.position.x - cam.left) / (cam.right - cam.left)) * w, ((shown.cy + shown.viewH / 2 - y) / shown.viewH) * h];
 };
 const fromPx = (px, py) => {
   const w = canvas.clientWidth, h = canvas.clientHeight;
-  return [cam.position.x + cam.left + (px / w) * (cam.right - cam.left), cam.position.y + cam.top - (py / h) * (cam.top - cam.bottom)];
+  return [cam.position.x + cam.left + (px / w) * (cam.right - cam.left), shown.cy + shown.viewH / 2 - (py / h) * shown.viewH];
 };
 
 return {
@@ -1355,6 +1486,8 @@ return {
   /** look at the stage another way ({cx, cy, viewH}), or null for the shot's frame */
   setView(v) { view = v; applyView(); },
   toPx, fromPx,
+  /** tan of the shot camera's tilt: a point at depth z shows at y - z * tilt */
+  get tilt() { return TILT; },
   /** the 3D view: draw the stage on a canvas of its own too, from a free camera (null takes it away) */
   attachFree(c) {
     if (free?.canvas === c) return;

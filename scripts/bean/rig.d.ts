@@ -2,7 +2,8 @@
 export interface BeanShot {
   name: string;
   about?: string;
-  camera?: { viewH?: number; cx?: number; ground?: number };
+  /** pitch: degrees the camera looks down, so a set's floor shows its depth (0: straight on) */
+  camera?: { viewH?: number; cx?: number; ground?: number; pitch?: number };
   set?: Record<string, unknown>;
   motion: { text: string; sec: number }[];
   path?: { t: number; x: number }[];
@@ -94,6 +95,8 @@ export interface BeanStage {
   setView(v: { cx: number; cy: number; viewH: number } | null): void;
   toPx(x: number, y: number): [number, number];
   fromPx(px: number, py: number): [number, number];
+  /** tan of the shot camera's tilt: a point at depth z shows at y - z * tilt */
+  readonly tilt: number;
   /** the 3D view: the stage drawn on a canvas of its own too, from a free camera (null takes it away) */
   attachFree(canvas: HTMLCanvasElement | null): void;
   /** the 3D view's camera (null: where it starts); draws it */
