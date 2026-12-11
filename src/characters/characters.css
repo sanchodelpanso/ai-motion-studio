@@ -1,0 +1,78 @@
+/* The character editor (CharactersPage.tsx): the stage fills the room, one timeline under it. */
+.sb.ch { display: flex; flex-direction: column; height: 100vh; min-height: 0; overflow: hidden; }
+.sb.ch .topbar { flex: none; }
+.sb .ch-select { height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--soft); font: var(--text-ui) var(--display); }
+.sb .topbar .ch-select { max-width: 260px; }
+.sb .ch-samples { width: 92px; }
+.sb .ch-pill { position: relative; overflow: hidden; display: inline-flex; align-items: center; width: 240px; height: 28px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); font: var(--text-caption) var(--mono); color: var(--muted); white-space: nowrap; }
+.sb .ch-pill > span { position: relative; overflow: hidden; text-overflow: ellipsis; }
+.sb .ch-pill > i { position: absolute; inset: 0 auto 0 0; background: color-mix(in oklab, var(--accent) 28%, transparent); transition: width .4s; }
+.sb .ch-pill.run { color: var(--text); }
+.sb .ch-pill.err { color: var(--err); border-color: color-mix(in oklab, var(--err) 40%, transparent); }
+.sb .ch-generate { display: inline-flex; align-items: center; gap: 6px; width: 118px; height: 34px; justify-content: center; position: relative; }
+.sb .ch-dot { position: absolute; top: 5px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--warning); }
+
+.sb .ch-main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sb .ch-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #ecebe5; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sb .ch-stage:active { cursor: grabbing; }
+.sb .ch-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sb .ch-overlay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sb .ch-frame { fill: none; stroke: #2f383f; stroke-opacity: .35; stroke-dasharray: 6 5; }
+.sb .ch-path line { stroke: #e8603c; stroke-width: 2; stroke-opacity: .55; }
+.sb .ch-path path { fill: none; stroke: #e8603c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sb .ch-marker { pointer-events: auto; cursor: ew-resize; }
+.sb .ch-marker line { stroke: #e8603c; stroke-width: 2; }
+.sb .ch-marker circle { fill: #ecebe5; stroke: #e8603c; stroke-width: 2.5; }
+.sb .ch-marker.start circle { fill: #e8603c; }
+.sb .ch-marker.sel circle { stroke: #2f383f; stroke-width: 3; }
+.sb .ch-marker text { font: 600 11px var(--mono); fill: #2f383f; text-anchor: middle; paint-order: stroke; stroke: #ecebe5; stroke-width: 3px; }
+.sb .ch-marker .hit { fill: transparent; }
+.sb .ch-empty { position: absolute; inset: 0; display: grid; place-items: center; color: #6b7178; font: var(--text-control) var(--display); }
+
+.sb .ch-modal-back { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: #0006; cursor: default; }
+.sb .ch-modal { display: grid; gap: 10px; width: min(460px, calc(100% - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: var(--text-ui) var(--display); box-shadow: 0 18px 50px #0008; }
+.sb .ch-modal h3 { margin: 0; font-size: var(--text-control); font-weight: 600; }
+.sb .ch-modal p { margin: 0; color: var(--muted); }
+.sb .ch-modal textarea, .sb .ch-modal input:not([type=checkbox]) { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); color: var(--text); font: var(--text-control)/1.45 var(--display); resize: vertical; }
+.sb .ch-modal label { display: flex; align-items: center; gap: 8px; color: var(--soft); }
+.sb .ch-modal label input[type=number] { width: 90px; }
+.sb .ch-modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* the timeline: a ruler, then three lanes of a fixed height */
+.sb .ch-tl { flex: none; display: grid; grid-template-rows: 26px auto; border-top: 1px solid var(--line); background: var(--panel); font: var(--text-caption) var(--display); color: var(--muted); user-select: none; -webkit-user-select: none; }
+.sb .ch-tl-row { position: relative; display: flex; height: 34px; border-bottom: 1px solid var(--line-soft, #23272d); }
+.sb .ch-tl-ruler { height: 26px; }
+.sb .ch-tl-gutter { flex: none; display: flex; align-items: center; gap: 4px; width: 78px; padding: 0 8px; border-right: 1px solid var(--line); color: var(--soft); cursor: default; }
+.sb .ch-tl-ruler .ch-tl-gutter { padding: 0 2px; }
+.sb .ch-time { font: var(--text-label) var(--mono); color: var(--text); }
+.sb .ch-tl-track { position: relative; flex: 1; min-width: 0; overflow: hidden; cursor: text; }
+.sb .ch-tl-lanes { position: relative; }
+.sb .ch-tl-lanes .ch-tl-row { padding-right: 36px; }
+.sb .ch-tl-track.off { cursor: default; }
+.sb .ch-fit { flex: none; width: 36px; height: 26px; border-radius: 0; }
+.sb .ch-tl-ruler .tick { position: absolute; bottom: 0; width: 1px; height: 5px; background: #4a5059; }
+.sb .ch-tl-ruler .tick.major { height: 10px; background: #6a717b; }
+.sb .ch-tl-ruler .tick-label { position: absolute; top: 4px; font: var(--text-micro) var(--mono); color: var(--faint); white-space: nowrap; pointer-events: none; }
+.sb .ch-mark { position: absolute; bottom: 3px; width: 8px; height: 8px; margin-left: -4px; transform: rotate(45deg); background: #e6b44c; }
+
+.sb .ch-seg { position: absolute; top: 4px; bottom: 4px; overflow: hidden; display: flex; align-items: center; padding: 0 8px; border: 1px solid #3c4550; border-radius: 6px; background: #252b33; color: var(--soft); cursor: pointer; }
+.sb .ch-seg span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .ch-seg.sel { border-color: var(--accent-soft); background: var(--accent-bg); color: var(--text); }
+.sb .ch-edge { position: absolute; top: 0; bottom: 0; right: -1px; width: 8px; cursor: ew-resize; }
+.sb .ch-edge:hover { background: color-mix(in oklab, var(--accent) 45%, transparent); }
+.sb .ch-lock .ch-edge.from { left: -1px; right: auto; }
+.sb .ch-add { position: absolute; top: 7px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; color: var(--muted); }
+.sb .ch-add:hover { background: var(--raised); color: var(--text); }
+
+.sb .ch-move, .sb .ch-hold { position: absolute; top: 16px; height: 2px; background: color-mix(in oklab, var(--accent) 70%, transparent); }
+.sb .ch-hold { height: 0; border-top: 2px dotted #6a717b; background: none; }
+.sb .ch-key { position: absolute; top: 10px; width: 14px; height: 14px; margin-left: -7px; cursor: ew-resize; }
+.sb .ch-key::before { content: ''; position: absolute; inset: 2px; transform: rotate(45deg); border: 2px solid var(--accent); border-radius: 2px; background: var(--panel); }
+.sb .ch-key.sel::before { background: var(--accent); border-color: var(--accent-soft); }
+
+.sb .ch-lock { position: absolute; top: 4px; bottom: 4px; overflow: hidden; display: flex; align-items: center; padding: 0 8px; border: 1px solid #4b6a86; border-radius: 6px; color: #b9d4ec; cursor: pointer;
+  background: repeating-linear-gradient(135deg, #22303d 0 6px, #1c2833 6px 12px); }
+.sb .ch-lock span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); }
+.sb .ch-lock.sel { border-color: #8fc0ea; }
+
+.sb .ch-playhead { position: absolute; top: -26px; bottom: 0; width: 1px; margin-left: -.5px; background: var(--accent); pointer-events: none; }

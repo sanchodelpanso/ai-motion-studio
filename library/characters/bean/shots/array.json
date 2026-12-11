@@ -60,5 +60,6 @@
     }
   ],
   "samples": 4,
-  "measured": "reference 1280x720 at 3.4 s and 3.9 s: bean 236 px tall, boxes 98 px wide 115.5 px apart, box [0] centre 474.5 px, bean body centre ~330 px"
+  "measured": "reference 1280x720 at 3.4 s and 3.9 s: bean 236 px tall, boxes 98 px wide 115.5 px apart, box [0] centre 474.5 px, bean body centre ~330 px",
+  "take": "t1"
 }

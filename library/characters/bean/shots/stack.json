@@ -1,0 +1,104 @@
+{
+  "name": "stack",
+  "about": "STACK beat of the Gemini reference: the bean picks a gold slab up off the floor, carries it to the stack, lifts it high and sets it on top. PUSH.",
+  "reference": {
+    "from": 5.45,
+    "to": 7.2
+  },
+  "measured": "reference 1280x720 at 6.2 s and 6.95 s: slabs 160x46 px incl. outline, staggered +-11.5 px around x 641 px, bottom->top white white white blue white white; gold (218,170,95), blue (87,121,168); the gold one lands on top",
+  "camera": {
+    "viewH": 2.95,
+    "cx": 0,
+    "ground": 0.876
+  },
+  "set": {
+    "stack": {
+      "x": 0,
+      "slab": [
+        0.656,
+        0.188
+      ],
+      "stagger": 0.047,
+      "colors": [
+        "white",
+        "white",
+        "white",
+        "blue",
+        "white",
+        "white"
+      ]
+    },
+    "props": {
+      "slab": {
+        "color": "gold",
+        "x": -1.68
+      }
+    }
+  },
+  "motion": [
+    {
+      "text": "A person walks forward and stops.",
+      "sec": 2.4
+    },
+    {
+      "text": "A person bends down and picks up a box from the floor with both hands.",
+      "sec": 2.4
+    },
+    {
+      "text": "A person walks forward carrying a box with both hands.",
+      "sec": 2.2
+    },
+    {
+      "text": "A person lifts a box above the head and puts it on a high shelf.",
+      "sec": 2.4
+    },
+    {
+      "text": "A person lowers the arms and stands still.",
+      "sec": 1.4
+    }
+  ],
+  "beats": [
+    {
+      "do": "pick",
+      "prop": "slab",
+      "segment": 1
+    },
+    {
+      "do": "place",
+      "prop": "slab",
+      "on": "stack",
+      "segment": 3
+    },
+    {
+      "do": "label",
+      "text": "PUSH",
+      "over": "stack",
+      "when": "place"
+    }
+  ],
+  "samples": 4,
+  "take": "t1",
+  "path": [
+    {
+      "t": 0.1,
+      "x": -3
+    },
+    {
+      "t": 2.2,
+      "x": -2.05
+    },
+    {
+      "t": 5,
+      "x": -2.05
+    },
+    {
+      "t": 6.8,
+      "x": -0.9
+    },
+    {
+      "t": 10.8,
+      "x": -0.9
+    }
+  ],
+  "locks": []
+}

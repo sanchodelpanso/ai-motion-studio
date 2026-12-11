@@ -45,6 +45,7 @@ import { editApi } from './vite-edit.ts';
 import { interiorApi } from './vite-interior.ts';
 import { youtubeApi } from './vite-youtube.ts';
 import { setupApi } from './vite-setup.ts';
+import { charactersApi } from './vite-characters.ts';
 
 /** After a change to the code, this long for the rest of a burst of saves (a pull, a refactor) to land. */
 const SETTLE_MS = 1_000;
@@ -68,7 +69,7 @@ for (const k of ['log', 'info', 'warn', 'error'] as const) {
 }
 process.on('unhandledRejection', e => console.error('Unhandled rejection:', e));
 
-const routes = routesOf([shareApi(), storyboardApi(), looksApi(), machinesApi(), chatApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), providersApi(), voiceApi(), soundApi(), editApi(), videoApi(), webglApi(), distillApi(), sgApi(), interiorApi(), youtubeApi(), setupApi()]);
+const routes = routesOf([shareApi(), storyboardApi(), looksApi(), machinesApi(), chatApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), providersApi(), voiceApi(), soundApi(), editApi(), videoApi(), webglApi(), distillApi(), sgApi(), interiorApi(), youtubeApi(), setupApi(), charactersApi()]);
 enableModelMonitor();
 // @references to the look library in any prompt are resolved before the request reaches an engine.
 setRequestExpander(expandLookRefs);

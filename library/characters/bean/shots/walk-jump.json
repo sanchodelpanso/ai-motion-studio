@@ -1,0 +1,39 @@
+{
+  "name": "walk-jump",
+  "about": "Example: walks in and stops on its mark, then jumps; the walk is kept from take t1 (which waved instead).",
+  "camera": {
+    "viewH": 2.95,
+    "cx": 0,
+    "ground": 0.876
+  },
+  "set": {},
+  "motion": [
+    {
+      "text": "A person walks forward and stops.",
+      "sec": 3
+    },
+    {
+      "text": "A person jumps up and down.",
+      "sec": 2
+    }
+  ],
+  "path": [
+    {
+      "t": 0,
+      "x": -2
+    },
+    {
+      "t": 2.6,
+      "x": 0
+    }
+  ],
+  "locks": [
+    {
+      "from": 0.1,
+      "to": 2.6,
+      "take": "t1"
+    }
+  ],
+  "samples": 1,
+  "take": "t2"
+}

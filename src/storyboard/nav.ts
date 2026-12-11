@@ -6,13 +6,14 @@ import { show3d } from './features.ts';
 export const APP_NAME = 'AI Motion Studio';
 export const APP_ICON = '/app-icon.svg';
 
-export type Section = 'storyboards' | 'looks' | 'look-lab' | 'scene2d' | 'dev';
+export type Section = 'storyboards' | 'looks' | 'look-lab' | 'scene2d' | 'characters' | 'dev';
 
 export const sections = (): { id: Section; href: string; label: string }[] => [
   { id: 'storyboards', href: '/storyboard.html', label: 'Storyboards' },
   { id: 'looks', href: '/looks.html', label: 'Looks' },
   ...(show3d() ? [{ id: 'look-lab' as const, href: '/look-lab.html', label: 'Look lab' }] : []),
   { id: 'scene2d', href: '/scene2d-studio.html', label: 'Scene 2D' },
+  { id: 'characters', href: '/characters.html', label: 'Characters' },
   { id: 'dev', href: '/dev.html', label: 'Dev' },
 ];
 
