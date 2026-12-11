@@ -34,7 +34,8 @@ export const SEGMENT_HOLD = 1.0;
  * buffer, for reading pixels back).
  */
 export function createBean(canvas, opts = {}) {
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: !!opts.preserve });
+// a stencil: bodies mark it, so an arm's paper outline shows only over a body (drawLimb)
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, preserveDrawingBuffer: !!opts.preserve });
 renderer.setPixelRatio(opts.pixelRatio ?? 2);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
@@ -239,6 +240,9 @@ group.position.z = look.z ?? 0;
 scene.add(group);
 const ink = new THREE.MeshBasicMaterial({ color: look.color ?? INK });
 const inkTop = new THREE.MeshBasicMaterial({ color: look.color ?? INK, transparent: true, depthTest: false, depthWrite: false });
+// the body and its hair mark the stencil where they are drawn (an arm's outline shows only there)
+const marks = { stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp };
+const inkBody = new THREE.MeshBasicMaterial({ color: look.color ?? INK, ...marks });
 const eyeMat = look.eyes ? new THREE.MeshBasicMaterial({ color: look.eyes }) : white;
 const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.06), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
 shadow.position.set(0, 0.004, -0.9);
@@ -277,7 +281,7 @@ const bodyGeo = new THREE.LatheGeometry(outline.map(p => new THREE.Vector2(Math.
 // read across the screen); the face and limbs sit on it turned toward the
 // camera by the cheat (applyPose)
 const body = new THREE.Group();
-body.add(new THREE.Mesh(bodyGeo, ink));
+body.add(new THREE.Mesh(bodyGeo, inkBody));
 group.add(body);
 // a point on the body's surface at height s and azimuth az (0 = straight ahead)
 const surface = (s, az, out = 0) => {
@@ -301,7 +305,7 @@ const eyes = [-1, 1].map(() => {
 // a look's extras: a screen for a face (eyes glow on it), a puff of hair on the head
 const screen = look.screen ? new THREE.Mesh(eyeGeo, new THREE.MeshBasicMaterial({ color: look.screen })) : null;
 if (screen) { screen.rotation.order = 'YXZ'; body.add(screen); }
-const hair = look.hair ? new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: look.hair })) : null;
+const hair = look.hair ? new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: look.hair, ...marks })) : null;
 if (hair) { hair.scale.set(0.175, 0.12, 0.16); hair.position.set(0, BODY_H * 0.93, 0.004); body.add(hair); }
 function placeEyes(faceAz, blink) {
   if (screen) {
@@ -340,10 +344,9 @@ for (const f of Object.values(feet)) { f.scale.set(...FOOT); group.add(f); }
 // limbs: rubber-hose tubes along a smooth curve through hip/knee/ankle or shoulder/elbow/wrist
 // An arm crossing in front of the body gets a thin paper-coloured outline, as
 // in the reference, so dark on dark still reads: a slightly fatter tube drawn
-// after the body and before the arm, writing no depth. Over the paper it is
-// paper-coloured, so only where it lies over the body does it show (its
-// start, at the shoulder, is inside the body and hidden).
-const halo = new THREE.MeshBasicMaterial({ color: PAPER, depthWrite: false });
+// after the body and before the arm, writing no depth, and only where a body
+// marked the stencil (over a set's wall or floor it would show as a white rim).
+const halo = new THREE.MeshBasicMaterial({ color: PAPER, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.EqualStencilFunc, stencilZPass: THREE.KeepStencilOp });
 const limbs = {};
 function drawLimb(key, pts, radius, edge = 0) {
   const old = limbs[key];
@@ -355,7 +358,11 @@ function drawLimb(key, pts, radius, edge = 0) {
   if (edge) {
     const oldH = limbs[key + 'H'];
     if (oldH) { group.remove(oldH); oldH.geometry.dispose(); }
+    // set back by its own thickness (the camera looks along z, so it stays where it
+    // is on screen): it shows only where the arm is clearly in front of the body,
+    // not where the arm leaves it at the shoulder, which would read as a seam
     const h = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, radius + edge, 8), halo);
+    h.position.z = -(radius + edge + 0.004);
     h.renderOrder = 1;
     m.renderOrder = 2;
     group.add(h);
@@ -408,7 +415,10 @@ function applyPose(pose) {
     .multiply(_q.setFromAxisAngle(UP, hd));
   body.updateMatrixWorld(true);
   placeEyes(faceAz, pose.blink);
-  const onFace = (x, y, z) => body.localToWorld(new THREE.Vector3(x, y, z).applyAxisAngle(UP, faceAz));
+  // a point on the body in the actor's units (the group's space, where limbs, hands
+  // and feet are drawn): the world's would carry the actor's scale twice
+  body.updateMatrix();
+  const onFace = (x, y, z) => new THREE.Vector3(x, y, z).applyAxisAngle(UP, faceAz).applyMatrix4(body.matrix);
 
   shadow.position.x = pose.root.x;
 
@@ -694,6 +704,16 @@ function clipPose(t) {
     const hip = pose.root.clone().addScaledVector(faceSide, sgn * HIP_X), a = pose.feet[k];
     const h2 = (a.x - hip.x) ** 2 + (a.z - hip.z) ** 2;
     if (h2 < reach * reach) pose.hipLift = Math.min(pose.hipLift, a.y + Math.sqrt(reach * reach - h2) - HIP_IN - HIP_Y);
+  }
+  // sitting with its legs out, a person's legs are as long as its body is tall; the
+  // bean's are short, and stretched that far they read as noodles: its feet come in
+  if (pose.hipLift < -HIP_Y * 0.5) {
+    const MAX_LEG = LEG * 1.5;
+    for (const [k, sgn] of [['L', 1], ['R', -1]]) {
+      const hip = pose.root.clone().addScaledVector(faceSide, sgn * HIP_X).setY(HIP_Y + pose.hipLift + HIP_IN), a = pose.feet[k];
+      const dx = a.x - hip.x, dz = a.z - hip.z, h = Math.hypot(dx, dz), hMax = Math.sqrt(Math.max(0, MAX_LEG ** 2 - (a.y - hip.y) ** 2));
+      if (h > hMax) { a.x = hip.x + dx * hMax / h; a.z = hip.z + dz * hMax / h; }
+    }
   }
   if (SHOT && look.lead) shotBeats(pose, fi, ft);
   return pose;
@@ -992,7 +1012,12 @@ function holdAt(a, pose, t) {
       p.mesh.position.set(mid.x * a.K, mid.y * a.K + (p.lift ?? 0), mid.z * a.K + a.group.position.z + 0.05);
       p.mesh.rotation.z = p.tilt ?? 0;
       p.mesh.visible = true;
-      pose.reach = { L: { to: pose.free.L.clone(), w: 1 }, R: { to: pose.free.R.clone(), w: 1 } };
+      // each hand on the prop: where the clip has it, kept within the prop's edges
+      // (hands further apart than the prop is wide would hold the air beside it)
+      const hw = (p.w ?? 0.16) / 2 / a.K * 0.9, hh = (p.h ?? 0.11) / 2 / a.K * 0.8;
+      const grip = v => new THREE.Vector3(mid.x + Math.max(-hw, Math.min(hw, v.x - mid.x)), mid.y + Math.max(-hh, Math.min(hh, v.y - mid.y)), v.z);
+      pose.reach = { L: { to: grip(pose.free.L), w: 1 }, R: { to: grip(pose.free.R), w: 1 } };
+      pose.point = { L: 0, R: 0 };   // a hand holding something does not point
       held = true;
     } else if (p.x != null) {
       p.mesh.position.set(p.x, p.y ?? 0, p.z ?? 0);
