@@ -53,10 +53,8 @@ def main():
     ap.add_argument("--encoder-device", default="mps" if torch.backends.mps.is_available() else "cpu")
     args = ap.parse_args()
 
-    # Text prompts use the LLM2Vec Llama 3 encoder. ~/.local/kimodo/encoders holds
-    # the McGill adapters pointed at NousResearch/Meta-Llama-3-8B-Instruct, whose
-    # weight files are byte-identical to Meta's gated repo.
-    os.environ.setdefault("TEXT_ENCODERS_DIR", os.path.expanduser("~/.local/kimodo/encoders"))
+    # Text prompts use Kimodo's LLM2Vec encoder on meta-llama/Meta-Llama-3-8B-Instruct
+    # (gated: the Hugging Face login must have Meta's approval).
     os.environ.setdefault("TEXT_ENCODER_MODE", "local")
     os.environ.setdefault("TEXT_ENCODER_DEVICE", args.encoder_device)
 
