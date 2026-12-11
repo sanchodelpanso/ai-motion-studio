@@ -3,6 +3,7 @@
 # Apply in ~/.local/kimodo/src with: git apply scripts/bean/kimodo-arm64.patch
 # Pin NVIDIA's versions (their docker_requirements.txt): peft==0.18.1 accelerate==1.13.0.
 # Text encoder: meta-llama/Meta-Llama-3-8B-Instruct (gated; the Hugging Face login needs Meta's approval).
+# Also: multi-prompt generation skips a segment's empty path constraint (it crashed write_frames).
 diff --git a/MotionCorrection/CMakeLists.txt b/MotionCorrection/CMakeLists.txt
 index 0770898..5950ec6 100644
 --- a/MotionCorrection/CMakeLists.txt
@@ -69,3 +70,16 @@ index 14e4169..5be5485 100644
      }
  
      FORCE_INLINE Vector Vector::Shuffle(uint32_t xIdx, uint32_t yIdx, uint32_t zIdx, uint32_t wIdx) const
+diff --git a/kimodo/model/kimodo_model.py b/kimodo/model/kimodo_model.py
+index 7f4f2c3..c99ec44 100644
+--- a/kimodo/model/kimodo_model.py
++++ b/kimodo/model/kimodo_model.py
+@@ -176,6 +176,8 @@ class Kimodo(nn.Module):
+             constraint_lst_base = [
+                 constraint.crop_move(current_frame, current_frame + num_frame) for constraint in constraint_lst
+             ]  # this move temporally but not spatially
++            # a segment with no constrained frame gets no constraint (an empty set crashes write_frames)
++            constraint_lst_base = [c for c in constraint_lst_base if len(c.frame_indices) > 0]
+ 
+             observed_motion, motion_mask = self.motion_rep.create_conditions_from_constraints_batched(
+                 constraint_lst_base,

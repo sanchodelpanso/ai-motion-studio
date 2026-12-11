@@ -1,0 +1,64 @@
+{
+  "name": "array",
+  "about": "ARRAY beat of the Gemini reference: the bean walks in, leans and points at box [2], which lights up, then drops the arm.",
+  "reference": {
+    "from": 2.55,
+    "to": 5.15
+  },
+  "camera": {
+    "viewH": 2.95,
+    "cx": 0,
+    "ground": 0.876
+  },
+  "set": {
+    "boxes": {
+      "labels": [
+        "[0]",
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "x0": -0.678,
+      "gap": 0.473,
+      "size": 0.4
+    }
+  },
+  "actor": {
+    "start": -3.1,
+    "stop": -1.45,
+    "walkSec": 3.2
+  },
+  "motion": [
+    {
+      "text": "A person walks forward and stops.",
+      "sec": 3.6
+    },
+    {
+      "text": "A person stands with one foot forward, leans forward and points ahead with the right hand.",
+      "sec": 2.4
+    },
+    {
+      "text": "A person lowers the right arm and stands still.",
+      "sec": 1.6
+    }
+  ],
+  "beats": [
+    {
+      "do": "aim",
+      "hand": "R",
+      "at": "box:2",
+      "segment": 1,
+      "stretch": 2.2,
+      "lean": 0.4,
+      "stride": true
+    },
+    {
+      "do": "light",
+      "box": 2,
+      "when": "aim"
+    }
+  ],
+  "samples": 4,
+  "measured": "reference 1280x720 at 3.4 s and 3.9 s: bean 236 px tall, boxes 98 px wide 115.5 px apart, box [0] centre 474.5 px, bean body centre ~330 px"
+}

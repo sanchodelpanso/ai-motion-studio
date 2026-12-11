@@ -26,6 +26,16 @@ const VH = VIEW_H / ZOOM;
 const cam = new THREE.OrthographicCamera(-VH * ASPECT / 2, VH * ASPECT / 2, VH / 2, -VH / 2, 0.1, 50);
 cam.position.set(CX, CY, 10);
 cam.lookAt(CX, CY, 0);
+// a shot sets its own framing: view height in stage units, centre x, ground line
+// as a fraction of the frame height from the top
+function frameView(viewH, cx = CX, groundAt = 0.876) {
+  const vh = viewH / ZOOM, y = Q0.has('cy') ? CY : (groundAt - 0.5) * viewH;
+  Object.assign(cam, { left: -vh * ASPECT / 2, right: vh * ASPECT / 2, top: vh / 2, bottom: -vh / 2 });
+  cam.updateProjectionMatrix();
+  cam.position.set(cx, y, 10);
+  cam.lookAt(cx, y, 0);
+  ground.scale.x = viewH / VIEW_H;
+}
 
 const ink = new THREE.MeshBasicMaterial({ color: INK });
 const white = new THREE.MeshBasicMaterial({ color: 0xf6f5f1 });
@@ -83,10 +93,52 @@ const BOX = 0.36, BOX_GAP = 0.47, BOX_X0 = -0.75;
 const boxes = [];
 for (let i = 0; i < 5; i++) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(BOX, BOX), new THREE.MeshBasicMaterial({ map: boxTex(i, false), transparent: true }));
-  m.userData = { plain: m.material.map, lit: boxTex(i, true) };
+  m.userData = { plain: m.material.map, lit: boxTex(i, true), base: 1 };
   m.position.set(BOX_X0 + i * BOX_GAP, BOX / 2 - 0.004, -0.5);
   scene.add(m);
   boxes.push(m);
+}
+// size = the drawn box's outer width (its stroke's outer edge spans 237 of the
+// texture's 256 px); the box stands on the ground line
+function layoutBoxes({ x0, gap, size }) {
+  const plane = size * 256 / 237;
+  boxes.forEach((m, i) => {
+    m.userData.base = plane / BOX;
+    m.scale.setScalar(m.userData.base);
+    m.position.set(x0 + i * gap, plane / 2 - plane * 9.5 / 256, -0.5);
+  });
+}
+
+// a box lighting up: it pops, a ring opens and short rays fan out above it
+const goldLine = () => new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, depthWrite: false });
+const burst = new THREE.Group();
+const ring = new THREE.Mesh(new THREE.RingGeometry(0.985, 1, 64), goldLine());
+burst.add(ring);
+const rays = Array.from({ length: 7 }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), goldLine()); burst.add(m); return m; });
+burst.visible = false;
+scene.add(burst);
+function lightBox(i, age) {
+  const b = boxes[i];
+  const lit = age >= 0;
+  b.material.map = lit ? b.userData.lit : b.userData.plain;
+  b.scale.setScalar(b.userData.base * (lit ? 1 + 0.1 * Math.max(0, 1 - age / 0.22) : 1));
+  burst.visible = lit && age < 0.9;
+  if (!burst.visible) return;
+  const size = b.userData.base * BOX * 237 / 256, u = age / 0.9;
+  burst.position.set(b.position.x, b.position.y, -0.45);
+  const r = size * (0.62 + 0.22 * Math.sqrt(u));
+  ring.scale.setScalar(r);
+  ring.material.opacity = 0.9 * (1 - u);
+  ring.geometry.dispose();
+  ring.geometry = new THREE.RingGeometry(1 - 0.008 / r, 1, 64);
+  rays.forEach((m, k) => {
+    const ang = Math.PI * (0.18 + 0.64 * k / (rays.length - 1));
+    const len = size * 0.2 * (1 - 0.4 * u), at = r + size * 0.08 + size * 0.25 * u + len / 2;
+    m.position.set(Math.cos(ang) * at, Math.sin(ang) * at, 0);
+    m.rotation.z = ang;
+    m.scale.set(len, 0.011, 1);
+    m.material.opacity = 1 - u * u;
+  });
 }
 
 // ---------- the bean ----------
@@ -200,11 +252,25 @@ function applyPose(pose) {
     const s = 0.47;
     const shoulder = body.localToWorld(new THREE.Vector3(sgn * bodyHalfWidth(s) * 0.9, s * BODY_H, -0.01));
     const rel = v => facing.clone().multiplyScalar(v[0]).addScaledVector(side, v[1]).addScaledVector(UP, v[2]);
-    const wrist = pose.handsOff ? shoulder.clone().add(pose.handsOff[k])
+    let wrist = pose.handsOff ? shoulder.clone().add(pose.handsOff[k])
       : pose.handsRel ? shoulder.clone().add(rel(pose.handsRel[k])) : pose.hands[k];
     const elbowPole = pose.elbowOff ? pose.elbowOff[k] : pose.elbowRel ? rel(pose.elbowRel[k])
       : facing.clone().multiplyScalar(-1).addScaledVector(side, sgn * 0.6).add(new THREE.Vector3(0, -0.4, 0));
-    const elbow = ik2(shoulder, wrist, ARM * 0.5, ARM * 0.5, elbowPole);
+    // aim: swing the arm's direction toward a target and stretch it, rubber-hose
+    // style, up to `stretch` arm lengths, stopping `short` before the target
+    let armL = ARM;
+    const aim = pose.aim?.[k];
+    if (aim && aim.w > 0) {
+      const off = wrist.clone().sub(shoulder), l0 = off.length();
+      const to = aim.at.clone().sub(shoulder), dist = to.length();
+      const turn = new THREE.Quaternion().slerpQuaternions(new THREE.Quaternion(),
+        new THREE.Quaternion().setFromUnitVectors(off.normalize(), to.normalize()), aim.w);
+      const len = l0 + (Math.min(dist - aim.short, ARM * aim.stretch) - l0) * aim.w;
+      wrist = shoulder.clone().addScaledVector(off.applyQuaternion(turn), len);
+      armL = Math.max(ARM, len / 0.985);
+      pose.point[k] = Math.max(pose.point[k], aim.w);
+    }
+    const elbow = ik2(shoulder, wrist, armL * 0.5, armL * 0.5, elbowPole);
     drawLimb('arm' + k, [shoulder, elbow, wrist], LIMB_ARM);
 
     // hand: palm at the wrist, turned along the forearm; the finger slides out to point
@@ -307,7 +373,10 @@ let CLIP = null;
 // The body is cheated halfway toward the camera, as in the reference: walking
 // right (90°) it shows three-quarters (45°); a clip facing the camera stays so.
 const CHEAT = 0.5;
-const CLIP_X0 = -2.4;   // where the clip's origin lands on the stage
+// and never more than 45° from the camera, so both eyes stay on the face
+const MAX_TURN = Math.PI / 4;
+const CLIP_X0 = -2.4;   // where the clip's origin lands on the stage (a shot moves it)
+const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 async function loadClip(name) {
   const d = await (await fetch(`/renders/bean/kimodo/${name}.json`)).json();
   const ix = Object.fromEntries(d.joints.map((n, i) => [n, i]));
@@ -318,7 +387,7 @@ async function loadClip(name) {
   const V = (f, n) => { const [x, y, z] = d.frames[f][ix[n]]; return new THREE.Vector3(x * c + z * sn, y, -x * sn + z * c); };
   const hip0 = d.frames.reduce((a, f) => a + f[ix.Hips][1], 0) / d.frames.length;
   const armLen = V(0, 'LeftArm').distanceTo(V(0, 'LeftForeArm')) + V(0, 'LeftForeArm').distanceTo(V(0, 'LeftHand'));
-  CLIP = { d, ix, V, hip0, armLen, s: (LEG * 0.97) / hip0, sArm: (ARM * 0.97) / armLen, n: d.frames.length };
+  CLIP = { d, ix, V, hip0, armLen, s: (LEG * 0.97) / hip0, sArm: (ARM * 0.97) / armLen, n: d.frames.length, x0: CLIP_X0 };
 }
 function clipPose(t) {
   const { V, s, sArm, n, d } = CLIP;
@@ -327,7 +396,7 @@ function clipPose(t) {
   const fi = Math.min(n - 1, ft * d.fps);
   const f0 = Math.floor(fi), f1 = Math.min(n - 1, f0 + 1), a = fi - f0;
   const P = nm => V(f0, nm).lerp(V(f1, nm), a);
-  const place = v => new THREE.Vector3(CLIP_X0 + v.x * s, v.y * s, v.z * s);
+  const place = v => new THREE.Vector3(CLIP.x0 + v.x * s, v.y * s, v.z * s);
 
   const hips = P('Hips'), neck = P('Neck1');
   const sideH = P('LeftLeg').sub(P('RightLeg')).setY(0).normalize();
@@ -337,7 +406,7 @@ function clipPose(t) {
 
   const pose = {
     root: place(hips).setY(0),
-    yaw: yawH * CHEAT,
+    yaw: Math.max(-MAX_TURN, Math.min(MAX_TURN, yawH * CHEAT)),
     lean: Math.atan2(spine.dot(faceH), spine.y) - 0.06,
     roll: -Math.atan2(spine.dot(sideH), spine.y),
     hipLift: (hips.y - CLIP.hip0) * s,
@@ -358,10 +427,68 @@ function clipPose(t) {
     // Kimodo's fingers stay in a relaxed rest pose, so a pointing finger is read
     // from the arm: straight and raised to about shoulder height
     const ext = wr.distanceTo(sh) / CLIP.armLen, up = (wr.y - sh.y) / CLIP.armLen;
-    const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
     pose.point[k] = ss(0.86, 0.96, ext) * ss(-0.6, -0.3, up);
   }
+  if (SHOT) shotBeats(pose, fi, ft);
   return pose;
+}
+
+// ---------- a shot: set, framing, a generated clip and its beats ----------
+// scripts/bean/shots/<name>.json; its motion comes from
+// kimodo_gen.py --shot, which writes renders/bean/kimodo/<name>.json
+let SHOT = null;
+async function loadShot(name) {
+  const sh = await (await fetch(`/scripts/bean/shots/${name}.json`)).json();
+  await loadClip(sh.name);
+  const { V, s, d, n } = CLIP;
+  if (sh.camera) frameView(sh.camera.viewH ?? VIEW_H, Q0.has('cx') ? CX : sh.camera.cx ?? 0, sh.camera.ground ?? 0.876);
+  if (sh.set?.boxes) layoutBoxes(sh.set.boxes);
+  // the clip is placed so its walk ends where the shot says the actor stops
+  if (sh.actor?.stop != null) CLIP.x0 = sh.actor.stop - V(d.walkEndFrame ?? 0, 'Hips').x * s;
+
+  const aims = [], lights = [];
+  for (const b of sh.beats ?? []) {
+    if (b.do !== 'aim') continue;
+    // how far the clip's own arm is raised, 0 hanging .. 1 its highest in the
+    // beat's segment; the aim follows the clip's gesture, only its direction
+    // and length change. Kept to the one raise that peaks inside the segment.
+    const side = b.hand === 'L' ? 'Left' : 'Right';
+    const seg = d.segments[b.segment ?? 0];
+    const raise = Array.from({ length: n }, (_, f) => {
+      const o = V(f, side + 'Hand').sub(V(f, side + 'Arm')).normalize();
+      return Math.acos(Math.max(-1, Math.min(1, -o.y)));
+    });
+    let peak = seg.start;
+    for (let f = seg.start; f < seg.start + seg.frames; f++) if (raise[f] > raise[peak]) peak = f;
+    const w = raise.map(r => ss(0.3, 0.85, r / raise[peak]));
+    let f0 = peak, f1 = peak;
+    while (f0 > 0 && w[f0 - 1] > 0) f0--;
+    while (f1 < n - 1 && w[f1 + 1] > 0) f1++;
+    const wt = w.map((v, f) => (f >= f0 && f <= f1 ? v : 0));
+    const box = Number(String(b.at).split(':')[1]);
+    let arrive = peak;
+    for (let f = f0; f <= peak; f++) if (wt[f] >= 0.9) { arrive = f; break; }
+    aims.push({ k: b.hand ?? 'R', box, w: wt, stretch: b.stretch ?? 1, lean: b.lean ?? 0, arrive: arrive / d.fps });
+  }
+  for (const b of sh.beats ?? []) {
+    if (b.do !== 'light') continue;
+    const by = aims.find(a => a.box === b.box);
+    lights.push({ box: b.box, at: b.when === 'aim' && by ? by.arrive : Number(b.at ?? 0) });
+  }
+  SHOT = { sh, aims, lights };
+}
+function shotBeats(pose, fi, ft) {
+  const f0 = Math.floor(fi), a = fi - f0;
+  pose.aim = {};
+  for (const m of SHOT.aims) {
+    const w = m.w[f0] + ((m.w[f0 + 1] ?? m.w[f0]) - m.w[f0]) * a;
+    // aim at the box's top edge, a little short of it, as in the reference
+    const b = boxes[m.box], size = b.userData.base * BOX * 237 / 256;
+    pose.aim[m.k] = { at: new THREE.Vector3(b.position.x, b.position.y + size * 0.5, 0), w, stretch: m.stretch, short: size * 1.1 };
+    // cartoon acting: the body tips toward what it points at
+    pose.lean += m.lean * w;
+  }
+  for (const l of SHOT.lights) lightBox(l.box, ft - l.at);
 }
 
 // ---------- run ----------
@@ -375,13 +502,23 @@ resize();
 const q = new URLSearchParams(location.search);
 const speed = Number(q.get('speed') ?? 1);
 const FOLLOW = Q0.get('cx') === 'follow';
+window.poseOf = t => (CLIP ? clipPose(t) : poseAt(t)); // for checks
 window.renderAt = t => {
   const pose = CLIP ? clipPose(t) : poseAt(t);
   applyPose(pose);
   if (FOLLOW) { cam.position.x = pose.root.x + 0.25; cam.updateMatrixWorld(); }
   renderer.render(scene, cam);
 };
-if (q.get('motion')) {
+if (q.get('shot')) {
+  await loadShot(q.get('shot'));
+  document.getElementById('cap').textContent = `3D bean rig, unlit flat render — shot "${q.get('shot')}": ${SHOT.sh.about}`;
+  // the reference plays just its own version of the beat, on a loop
+  const vid = document.querySelector('video'), r = SHOT.sh.reference;
+  if (vid && r) {
+    vid.currentTime = r.from;
+    vid.addEventListener('timeupdate', () => { if (vid.currentTime > r.to || vid.currentTime < r.from - 0.3) vid.currentTime = r.from; });
+  }
+} else if (q.get('motion')) {
   await loadClip(q.get('motion'));
   document.getElementById('cap').textContent = `3D bean rig, unlit flat render — Kimodo clip "${q.get('motion')}" (${CLIP.d.text || 'blank prompt, path only'})`;
 }
