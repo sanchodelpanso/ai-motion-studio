@@ -270,11 +270,10 @@ scene.add(group);
 // how much higher a point at depth z (the actor's units) sits than it shows on a tilted camera
 const lift = zl => (zl * K + group.position.z) * TILT / K;
 const ink = new THREE.MeshBasicMaterial({ color: look.color ?? INK });
-const inkTop = new THREE.MeshBasicMaterial({ color: look.color ?? INK, transparent: true, depthTest: false, depthWrite: false });
 // the body and its hair mark the stencil where they are drawn (an arm's outline shows only there)
 const marks = { stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp };
 const inkBody = new THREE.MeshBasicMaterial({ color: look.color ?? INK, ...marks });
-SHADE.add(ink).add(inkTop).add(inkBody);
+SHADE.add(ink).add(inkBody);
 const eyeMat = look.eyes ? new THREE.MeshBasicMaterial({ color: look.eyes }) : white;
 const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.06), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
 shadow.position.set(0, 0.004, -0.9);
@@ -373,6 +372,8 @@ function makeHand() {
   const thumb = new THREE.Mesh(thumbGeo, ink); thumb.position.set(0, 0.014, 0.004); thumb.rotation.z = 0.5; g.add(thumb);
   const finger = new THREE.Mesh(fingerGeo, ink); finger.rotation.z = -Math.PI / 2; g.add(finger);
   g.userData.finger = finger;
+  // after the arm outlines, as the arms are
+  g.traverse(o => { if (o.isMesh) o.renderOrder = 2; });
   g.scale.setScalar(HAND);
   group.add(g);
   return g;
@@ -519,9 +520,6 @@ function applyPose(pose) {
 
     // hand: palm at the wrist, turned along the forearm; the finger slides out to point
     const hand = hands[k];
-    // hands on a prop are drawn over it, as in the reference
-    const top = !!(reach && reach.w > 0.01);
-    hand.traverse(o => { if (o.isMesh) { o.material = top ? inkTop : ink; o.renderOrder = top ? 7 : 2; } });
     const fore = wrist.clone().sub(elbow).normalize();
     hand.position.copy(wrist).addScaledVector(fore, 0.012 * HAND);
     hand.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), fore);
@@ -1141,16 +1139,37 @@ function layoutBlocks(list) {
 }
 
 // ---------- props: held between an actor's hands ----------
-// shot.props: [{ id, w, h, color, label, hold: { actor, from, to }, x, y, z, tilt }]: held
-// from..to, the hands drawn over it; otherwise where (x, y) puts it, or hidden.
+// shot.props: [{ id, w, h, d, r, color, label, hold: { actor, from, to }, face, lean, out, lift, tilt, x, y, z }]:
+// a slab of the 3D stage, w × h and d thick, its corners rounded by r (of its short side),
+// its front printed as the card was and its edge and back a shade darker. Held from..to,
+// the actor's hands grip its two side edges: its front faces the holder, turned `face`
+// of the way (0..1) toward the shot's camera, its top leaning back `lean` degrees,
+// rolled `tilt` radians, `out` in front of where the hands hang and `lift` above.
+// Otherwise it stands at (x, y, z) facing the camera, or is hidden.
 let PROPS = [];
+function roundRect(w, h, r) {
+  const s = new THREE.Shape(), x0 = -w / 2, y0 = -h / 2;
+  s.moveTo(x0 + r, y0);
+  s.lineTo(x0 + w - r, y0); s.absarc(x0 + w - r, y0 + r, r, -Math.PI / 2, 0);
+  s.lineTo(x0 + w, y0 + h - r); s.absarc(x0 + w - r, y0 + h - r, r, 0, Math.PI / 2);
+  s.lineTo(x0 + r, y0 + h); s.absarc(x0 + r, y0 + h - r, r, Math.PI / 2, Math.PI);
+  s.lineTo(x0, y0 + r); s.absarc(x0 + r, y0 + r, r, Math.PI, Math.PI * 1.5);
+  return s;
+}
+function makeProp(p) {
+  const w = p.w ?? 0.16, h = p.h ?? 0.11, d = p.d ?? Math.min(w, h) * 0.1, color = p.color ?? '#d8d2c4';
+  const root = new THREE.Group();
+  const geo = new THREE.ExtrudeGeometry(roundRect(w, h, Math.min(w, h) * (p.r ?? 0.12)), { depth: d, bevelEnabled: false, curveSegments: 6 });
+  geo.translate(0, 0, -d / 2);
+  root.add(new THREE.Mesh(geo, setMat({ color: tone(color, -0.3) })));
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(w, h), setMat({ map: shapeTex({ kind: 'rect', r: 0.12, ...p }, w, h), alphaTest: 0.5 }));
+  front.position.z = d / 2 + 0.0008;
+  root.add(front);
+  scene.add(root);
+  return root;
+}
 function layoutProps(sh) {
-  for (const p of sh.props ?? []) {
-    const mesh = shapeMesh({ kind: 'rect', r: 0.12, ...p }, p.w ?? 0.16, p.h ?? 0.11);
-    mesh.material.depthTest = false;
-    mesh.renderOrder = 6;
-    PROPS.push({ ...p, mesh });
-  }
+  for (const p of sh.props ?? []) PROPS.push({ ...p, mesh: makeProp(p) });
   for (const e of sh.events ?? []) {
     const w = e.w ?? 0.4, h = e.h ?? (e.kind === 'bubble' ? 0.3 : 0.22);
     const mesh = shapeMesh({ kind: e.kind === 'bubble' ? 'bubble' : 'rect', r: e.kind === 'tag' ? 0.5 : 0.1, color: e.color ?? (e.kind === 'bubble' ? '#ffffff' : '#fff4d6'), ...e, label: undefined, text: e.text ?? '' }, w, h);
@@ -1160,27 +1179,47 @@ function layoutProps(sh) {
     EVENTS.push({ ...e, mesh });
   }
 }
+const wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
 function holdAt(a, pose, t) {
   let held = false;
   for (const p of PROPS) {
     if (p.hold?.actor !== a.id || !pose.free) continue;
     const on = t >= (p.hold.from ?? 0) && t < (p.hold.to ?? Infinity);
+    const m = p.mesh;
     if (on) {
-      const mid = pose.free.L.clone().add(pose.free.R).multiplyScalar(0.5);
-      p.mesh.position.set(mid.x * a.K, mid.y * a.K + (p.lift ?? 0), mid.z * a.K + a.group.position.z + 0.05);
-      p.mesh.rotation.z = p.tilt ?? 0;
-      p.mesh.visible = true;
-      // each hand on the prop: where the clip has it, kept within the prop's edges
-      // (hands further apart than the prop is wide would hold the air beside it)
-      const hw = (p.w ?? 0.16) / 2 / a.K * 0.9, hh = (p.h ?? 0.11) / 2 / a.K * 0.8;
-      const grip = v => new THREE.Vector3(mid.x + Math.max(-hw, Math.min(hw, v.x - mid.x)), mid.y + Math.max(-hh, Math.min(hh, v.y - mid.y)), v.z);
-      pose.reach = { L: { to: grip(pose.free.L), w: 1 }, R: { to: grip(pose.free.R), w: 1 } };
+      // its frame: the front's normal n (back at the holder, turned toward the camera), up v, across u
+      const UP = new THREE.Vector3(0, 1, 0);
+      const hd = pose.heading ?? pose.yaw, hF = new THREE.Vector3(Math.sin(hd), 0, Math.cos(hd)), hS = new THREE.Vector3().crossVectors(UP, hF);
+      const back = hd + Math.PI, ny = back + wrapA(0 - back) * (p.face ?? 0), lean = (p.lean ?? 0) * Math.PI / 180;
+      const flat = new THREE.Vector3(Math.sin(ny), 0, Math.cos(ny));
+      const n = flat.clone().multiplyScalar(Math.cos(lean)).addScaledVector(UP, Math.sin(lean));
+      let v = UP.clone().multiplyScalar(Math.cos(lean)).addScaledVector(flat, -Math.sin(lean));
+      let u = v.clone().cross(n);
+      if (p.tilt) { u.applyAxisAngle(n, p.tilt); v.applyAxisAngle(n, p.tilt); }
+      // where the hands hang, in stage units; the slab between them
+      const K = a.K, gz = a.group.position.z, st = q => new THREE.Vector3(q.x * K, q.y * K, q.z * K + gz);
+      const fL = st(pose.free.L), fR = st(pose.free.R), mid = fL.clone().add(fR).multiplyScalar(0.5)
+        .addScaledVector(hF, p.out ?? 0).add(new THREE.Vector3(0, p.lift ?? 0, 0));
+      m.position.copy(mid);
+      m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u, v, n));
+      m.visible = true;
+      // each hand on a side edge (the left hand on the holder's left), a little below the
+      // middle as hands hold a slab from under it, kept on the edge; the palm over the front
+      const w = p.w ?? 0.16, h = p.h ?? 0.11, d = p.d ?? Math.min(w, h) * 0.1;
+      const sL = u.dot(hS) > 0 ? 1 : -1;
+      const grip = (f, sg) => {
+        const up = Math.max(-h * 0.35, Math.min(h * 0.2, f.clone().sub(mid).dot(v) - h * 0.2));
+        const g = mid.clone().addScaledVector(u, sg * (w / 2 + 0.008)).addScaledVector(v, up).addScaledVector(n, d / 2 + 0.006);
+        return new THREE.Vector3(g.x / K, g.y / K, (g.z - gz) / K);
+      };
+      pose.reach = { L: { to: grip(fL, sL), w: 1 }, R: { to: grip(fR, -sL), w: 1 } };
       pose.point = { L: 0, R: 0 };   // a hand holding something does not point
       held = true;
     } else if (p.x != null) {
-      p.mesh.position.set(p.x, p.y ?? 0, p.z ?? 0);
-      p.mesh.visible = true;
-    } else p.mesh.visible = false;
+      m.position.set(p.x, p.y ?? 0, p.z ?? 0);
+      m.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), p.tilt ?? 0);
+      m.visible = true;
+    } else m.visible = false;
   }
   return held;
 }
@@ -1255,7 +1294,7 @@ function loadShot(sh, clip) {
     const segP = d.segments[place.segment];
     carry = {
       mesh, size,
-      rest: { x: p.x, y: size[1] / 2, ang: 0 },
+      rest: { x: p.x, y: size[1] / 2, z: 0.1, ang: 0 },
       target: (({ x, y }) => ({ x, y, ang: 0 }))(STACK.at(STACK.slabs.length)),
       pick: extreme(d.segments[pick.segment], (a, b) => a < b) / d.fps,
       place: extreme(segP, (a, b) => a > b) / d.fps,
@@ -1353,13 +1392,17 @@ function carryAt(pose, t) {
   if (!c) return false;
   t = wrap(t);
   const [w, h] = c.size, m = c.mesh;
-  // the hands close over the slab's top edge, near its back end
+  // the hands close over the slab's top edge, near its back end, over its front
+  const K = lead.K, gz = lead.group.position.z;
   const grips = P => {
     const dir = new THREE.Vector3(Math.cos(P.ang), Math.sin(P.ang), 0), up = new THREE.Vector3(-dir.y, dir.x, 0);
-    const back = new THREE.Vector3(P.x, P.y, 0).addScaledVector(dir, -w / 2).addScaledVector(up, 0.42 * h);
-    return { R: back.clone().addScaledVector(dir, 0.2 * w), L: back.clone().addScaledVector(dir, 0.36 * w) };
+    const back = new THREE.Vector3(P.x, P.y, P.z + 0.012).addScaledVector(dir, -w / 2).addScaledVector(up, 0.42 * h);
+    const own = v => new THREE.Vector3(v.x / K, v.y / K, (v.z - gz) / K);
+    return { R: own(back.clone().addScaledVector(dir, 0.2 * w)), L: own(back.clone().addScaledVector(dir, 0.36 * w)) };
   };
-  let P, wReach, held = false;
+  // its depth: where it rests, then the hands', then the stack's
+  const handsZ = (pose.free.L.z + pose.free.R.z) / 2 * K + gz, stackZ = STACK.at(0).z;
+  let P, wReach;
   if (t < c.pick) {
     P = c.rest;
     wReach = ss(c.pick - 0.6, c.pick, t);
@@ -1367,26 +1410,21 @@ function carryAt(pose, t) {
     // where the hands would hold it: grips' middle at 28% from the back end
     const mid = pose.free.L.clone().add(pose.free.R).multiplyScalar(0.5);
     const ang = SLAB_TILT * ss(c.pick, c.pick + 0.5, t);
-    const held0 = { x: mid.x + Math.cos(ang) * 0.22 * w, y: mid.y + Math.sin(ang) * 0.22 * w, ang };
-    // toward a point above its place, then down onto it, so it clears the stack's edge
+    const held0 = { x: mid.x * K + Math.cos(ang) * 0.22 * w, y: mid.y * K + Math.sin(ang) * 0.22 * w, z: handsZ, ang };
+    // taken up from where it rested, toward a point above its place, then down onto it, so it clears the stack's edge
+    held0.z = c.rest.z + (handsZ - c.rest.z) * ss(c.pick, c.pick + 0.4, t);
     const u = ss(c.lift, c.place, t), over = 0.16 * (1 - ss(0.7, 1, u));
-    P = { x: held0.x + (c.target.x - held0.x) * u, y: held0.y + (c.target.y + over - held0.y) * u, ang: held0.ang * (1 - u) };
+    P = { x: held0.x + (c.target.x - held0.x) * u, y: held0.y + (c.target.y + over - held0.y) * u, z: held0.z + (stackZ - held0.z) * u, ang: held0.ang * (1 - u) };
     wReach = 1;
-    held = true;
   } else {
     // set down with a tiny settle
-    P = { ...c.target, y: c.target.y + 0.025 * (1 - ss(0, 0.12, t - c.place)) };
+    P = { ...c.target, z: stackZ, y: c.target.y + 0.025 * (1 - ss(0, 0.12, t - c.place)) };
     wReach = 1 - ss(c.place, c.place + 0.3, t);
   }
-  m.position.set(P.x, P.y, held ? 0.3 : t < c.pick ? 0.1 : -0.5);
+  m.position.set(P.x, P.y, P.z);
   m.rotation.z = P.ang;
-  m.material.depthTest = !held;
-  m.renderOrder = held ? 5 : 0;
   const g = grips(P);
-  pose.reach = {
-    L: { to: g.L.setZ(pose.free.L.z), w: wReach },
-    R: { to: g.R.setZ(pose.free.R.z), w: wReach },
-  };
+  pose.reach = { L: { to: g.L, w: wReach }, R: { to: g.R, w: wReach } };
   return wReach > 0;
 }
 function labelsAt(t) {
@@ -1422,8 +1460,8 @@ scene.add(floorPlane);
 const frameBox = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1, 1)), new THREE.LineBasicMaterial({ color: 0x34d2e8 }));
 frameBox.layers.set(ROUND);
 scene.add(frameBox);
-// in the 3D view the ink is lit, and what the shot draws over everything (props,
-// cards, hands on a prop) takes its place in depth
+// in the 3D view the ink is lit, and what the shot draws over everything (the
+// events' cards and bubbles) takes its place in depth
 const lit = new WeakMap(), deep = new WeakMap();
 const litOf = m => {
   let t = lit.get(m);

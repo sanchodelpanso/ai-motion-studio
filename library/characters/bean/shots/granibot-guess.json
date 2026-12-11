@@ -497,7 +497,10 @@
       "hold": {
         "actor": "maya",
         "from": 0
-      }
+      },
+      "face": 0.5,
+      "lean": 20,
+      "out": 0.03
     }
   ],
   "events": [
