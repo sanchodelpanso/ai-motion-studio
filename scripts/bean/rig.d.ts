@@ -94,6 +94,15 @@ export interface BeanStage {
   setView(v: { cx: number; cy: number; viewH: number } | null): void;
   toPx(x: number, y: number): [number, number];
   fromPx(px: number, py: number): [number, number];
+  /** the 3D view: the stage drawn on a canvas of its own too, from a free camera (null takes it away) */
+  attachFree(canvas: HTMLCanvasElement | null): void;
+  /** the 3D view's camera (null: where it starts); draws it */
+  setFree(o: FreeOrbit | null): void;
+  /** where the 3D view's camera starts: the shot's frame from the front right */
+  freeRest(): FreeOrbit;
+  /** the camera after a drag of (dx, dy) CSS px across the 3D view: what is under the pointer moves with it */
+  panFree(o: FreeOrbit, dx: number, dy: number): FreeOrbit;
+  renderFree(): void;
   rig(): { root: [number, number]; hands: Record<'L' | 'R', [number, number]>; feet: Record<'L' | 'R', [number, number]>; wrists: Record<'L' | 'R', [number, number]>; ankles: Record<'L' | 'R', [number, number]>; top: number; head: [number, number]; pivot: [number, number] } | null;
   setPins(pins: BeanPin[] | null): void;
   setPath(path: { t: number; x: number }[] | null): void;
@@ -106,3 +115,6 @@ export interface BeanStage {
 export const TRAVEL_PER_METRE: number;
 export const SEGMENT_HOLD: number;
 export function createBean(canvas: HTMLCanvasElement, opts?: { zoom?: number; cx?: number; cy?: number; yaw?: number; follow?: boolean; pixelRatio?: number; preserve?: boolean }): BeanStage;
+
+/** The 3D view's camera: turned about a target (yaw 0 = from the front, pitch up from level), dist away. */
+export interface FreeOrbit { yaw: number; pitch: number; dist: number; tx: number; ty: number; tz: number }

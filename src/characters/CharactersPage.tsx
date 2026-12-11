@@ -8,15 +8,22 @@
 // The stage is the viewport: the path's keys stand on the ground as markers, dragged left and right; scroll zooms,
 // a drag on empty paper pans, a double-click on the ground adds a key at the playhead, elsewhere resets the view.
 // The timeline under it holds the prompts, the path keys on the clock and the ranges kept from a take.
-import { Sparkles, Square, Trash2 } from 'lucide-react';
+import { Box, Sparkles, Square, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as RMouseEvent, type MutableRefObject, type PointerEvent as RPointerEvent } from 'react';
 import { SettingsMenu, TopBar } from '../storyboard/AppChrome.tsx';
-import { createBean, type BeanActor, type BeanActorStage, type BeanStage } from '../../scripts/bean/rig.js';
+import { createBean, type BeanActor, type BeanActorStage, type BeanStage, type FreeOrbit } from '../../scripts/bean/rig.js';
 import { changedSince, charactersApi, pathOf, type Clip, type KimodoStatus, type PathKey, type Pin, type Shot, type TakeInfo, type Voice } from './api.ts';
 import { LIMB_NAME, limbKind, ShotTimeline, type Sel } from './ShotTimeline.tsx';
 
 const HOLD = 1;
 const r3 = (v: number) => Math.round(v * 1000) / 1000;
+// where the 3D view looks from: free (as dragged), or straight from the front, the right side or above
+type FreeMode = 'free' | 'front' | 'side' | 'top';
+const FREE_VIEWS: Record<Exclude<FreeMode, 'free'>, { yaw: number; pitch: number }> = { front: { yaw: 0, pitch: 0.03 }, side: { yaw: Math.PI / 2, pitch: 0.03 }, top: { yaw: 0, pitch: 1.55 } };
+const FREE_LABELS: Record<FreeMode, [string, string]> = {
+  free: ['Free', 'Round the stage: drag moves, ⌘ + drag turns'], front: ['Front', 'From the front, level'],
+  side: ['Side', 'From the right side, level: how far forward or back things are'], top: ['Top', 'From above: where everyone is on the floor'],
+};
 const active = (s: KimodoStatus | null) => !!s && (s.server === 'starting' || ['queued', 'loading', 'generating'].includes(s.job?.state ?? ''));
 
 /** The shot as the editor keeps it: a path of its own (an older shot's actor becomes one), keys in time order. */
@@ -73,6 +80,13 @@ export default function CharactersPage() {
   const [modal, setModal] = useState<null | { kind: 'new'; name: string; copy: boolean } | { kind: 'delete'; take: string }>(null);
   const [view, setView] = useState<{ cx: number; cy: number; viewH: number } | null>(null);
   const [layoutTick, setLayoutTick] = useState(0);
+  // the 3D view beside the shot's camera: the same 3D stage from anywhere
+  const [round, setRound] = useState(() => localStorage.getItem('characters.round') === '1');
+  useEffect(() => { localStorage.setItem('characters.round', round ? '1' : '0'); }, [round]);
+  const [freeMode, setFreeMode] = useState<FreeMode>('free');
+  const freeCanvas = useRef<HTMLCanvasElement>(null);
+  const freePane = useRef<HTMLDivElement>(null);
+  const orbit = useRef<FreeOrbit | null>(null);
 
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -130,6 +144,7 @@ export default function CharactersPage() {
       setSamples(Number(partOf(s, s.actors?.[0]?.id ?? null).samples ?? 3));
       undo.current = []; redo.current = [];
       setSel(null); setT(0); setPlaying(false); setView(null);
+      orbit.current = null; setFreeMode('free'); bean.current?.setFree(null);
       setClips({});
     }).catch(e => setErr(String(e.message ?? e)));
     return () => { gone = true; };
@@ -214,8 +229,10 @@ export default function CharactersPage() {
   useLayoutEffect(() => {
     const b = createBean(canvas.current!, { pixelRatio: Math.min(2, devicePixelRatio || 1) });
     bean.current = b;
+    b.attachFree(freeCanvas.current);
     const ro = new ResizeObserver(() => { b.resize(); setLayoutTick(n => n + 1); });
     ro.observe(stage.current!);
+    ro.observe(freePane.current!);
     return () => { ro.disconnect(); b.dispose(); bean.current = null; };
   }, []);
 
@@ -336,6 +353,43 @@ export default function CharactersPage() {
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
   }, [view, fitView]);
+
+  // the 3D view's camera: a drag moves it, ⌘/Ctrl-drag turns it round what it looks at, the wheel goes closer
+  const setOrbit = (o: FreeOrbit | null) => { orbit.current = o; bean.current?.setFree(o); };
+  const pressFree = (e: RPointerEvent<HTMLDivElement>) => {
+    const b = bean.current;
+    if (e.button !== 0 || !b) return;
+    e.preventDefault();
+    const el = e.currentTarget, x0 = e.clientX, y0 = e.clientY, o0 = orbit.current ?? b.freeRest(), turn = e.metaKey || e.ctrlKey;
+    el.setPointerCapture(e.pointerId);
+    if (turn) setFreeMode('free');
+    const move = (ev: PointerEvent) => {
+      const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      setOrbit(turn ? { ...o0, yaw: o0.yaw - dx * 0.007, pitch: Math.min(1.55, Math.max(-0.15, o0.pitch + dy * 0.005)) } : b.panFree(o0, dx, dy));
+    };
+    const up = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); };
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', up);
+  };
+  useEffect(() => {
+    const el = freePane.current!;
+    const onWheel = (e: WheelEvent) => {
+      const b = bean.current;
+      if (!b) return;
+      e.preventDefault();
+      const o = orbit.current ?? b.freeRest();
+      setOrbit({ ...o, dist: Math.min(40, Math.max(0.25, o.dist * Math.exp(e.deltaY * (e.deltaMode === 1 ? 16 : 1) * 0.0015))) });
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
+  const lookFrom = (m: FreeMode) => {
+    const b = bean.current;
+    if (!b) return;
+    setFreeMode(m);
+    const r = b.freeRest();
+    setOrbit(m === 'free' ? null : { ...r, ...FREE_VIEWS[m] });
+  };
 
   const dragMarker = (e: RPointerEvent, idx: number[]) => {
     e.stopPropagation();
@@ -542,6 +596,10 @@ export default function CharactersPage() {
         data-tooltip={takeId && lockedTakes.has(takeId) ? 'A kept range reads this take' : 'Delete this take'}
         onClick={() => takeId && setModal({ kind: 'delete', take: takeId })}><Trash2 /></button>
       <div className="spacer" />
+      <button type="button" className="panel-toggle head-icon" aria-pressed={round} aria-label="3D view" onClick={() => setRound(r => !r)}
+        data-tooltip="3D view: the stage as a 3D scene from anywhere, beside what the shot's camera sees">
+        <Box />
+      </button>
       <span className={`ch-pill ${pill.cls}`} title={pill.tip} role="status">
         <i style={{ width: `${progress * 100}%` }} />
         <span>{pill.text}</span>
@@ -559,6 +617,15 @@ export default function CharactersPage() {
     </TopBar>
 
     <main className="ch-main">
+      <div className="ch-views">
+      <div className="ch-free" ref={freePane} hidden={!round} onPointerDown={pressFree} onDoubleClick={() => { setFreeMode('free'); setOrbit(null); }}
+        title="Drag moves · ⌘-drag turns · scroll goes closer · double-click starts over">
+        <canvas ref={freeCanvas} aria-label="The shot's stage as a 3D scene" />
+        <div className="camera-views" role="radiogroup" aria-label="Look from" onPointerDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}>
+          {(Object.keys(FREE_LABELS) as FreeMode[]).map(m => <button key={m} type="button" role="radio" aria-checked={freeMode === m}
+            aria-label={FREE_LABELS[m][1]} title={FREE_LABELS[m][1]} onClick={() => lookFrom(m)}>{FREE_LABELS[m][0]}</button>)}
+        </div>
+      </div>
       <div className="ch-stage" ref={stage} onPointerDown={pressStage} onDoubleClick={dblStage}>
         <canvas ref={canvas} />
         {shot && bean.current && shownView && <svg className="ch-overlay">
@@ -630,6 +697,7 @@ export default function CharactersPage() {
               <div className="ch-modal-actions"><button type="button" className="btn" onClick={() => setModal(null)}>Cancel</button><button type="button" className="btn primary" onClick={() => deleteTake(modal.take)}>Delete</button></div>
             </div>}
         </div>}
+      </div>
       </div>
 
       {shot && part && <ShotTimeline

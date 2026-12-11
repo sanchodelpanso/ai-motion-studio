@@ -42,6 +42,14 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(PAPER);
 const ZOOM = opts.zoom ?? 1;
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 50);
+// One 3D stage, two ways to see it. The shot's camera (flat, orthographic) also
+// draws the FLAT layer: its 2D look's devices (paper outlines on arms, the ground
+// line, contact shadows). The 3D view (attachFree) draws ROUND instead: a floor
+// grid and the shot's frame, with the bodies lit so their form and depth read.
+const FLAT = 1, ROUND = 2;
+cam.layers.enable(FLAT);
+// the actors' ink materials: lit in the 3D view, flat in the shot
+const SHADE = new Set();
 // The shot's framing: view height in stage units, centre x, ground line as a
 // fraction of the frame height from the top (87.6% down, as in the reference).
 // An editor may look at the stage another way (setView); the frame stays the shot's.
@@ -72,6 +80,7 @@ const white = new THREE.MeshBasicMaterial({ color: 0xf6f5f1 });
 // ---------- set: ground line, contact shadow, boxes ----------
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(VIEW_H * ASPECT * 0.92, 0.009), new THREE.MeshBasicMaterial({ color: LINE }));
 ground.position.set(0, 0, -1);
+ground.layers.set(FLAT);
 scene.add(ground);
 applyView();
 
@@ -243,9 +252,11 @@ const inkTop = new THREE.MeshBasicMaterial({ color: look.color ?? INK, transpare
 // the body and its hair mark the stencil where they are drawn (an arm's outline shows only there)
 const marks = { stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp };
 const inkBody = new THREE.MeshBasicMaterial({ color: look.color ?? INK, ...marks });
+SHADE.add(ink).add(inkTop).add(inkBody);
 const eyeMat = look.eyes ? new THREE.MeshBasicMaterial({ color: look.eyes }) : white;
 const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.06), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
 shadow.position.set(0, 0.004, -0.9);
+shadow.layers.set(FLAT);
 group.add(shadow);
 let DOC = {};
 
@@ -306,7 +317,7 @@ const eyes = [-1, 1].map(() => {
 const screen = look.screen ? new THREE.Mesh(eyeGeo, new THREE.MeshBasicMaterial({ color: look.screen })) : null;
 if (screen) { screen.rotation.order = 'YXZ'; body.add(screen); }
 const hair = look.hair ? new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: look.hair, ...marks })) : null;
-if (hair) { hair.scale.set(0.175, 0.12, 0.16); hair.position.set(0, BODY_H * 0.93, 0.004); body.add(hair); }
+if (hair) { SHADE.add(hair.material); hair.scale.set(0.175, 0.12, 0.16); hair.position.set(0, BODY_H * 0.93, 0.004); body.add(hair); }
 function placeEyes(faceAz, blink) {
   if (screen) {
     screen.position.copy(surface(EYE_S - 0.035, faceAz, 0.003));
@@ -363,6 +374,7 @@ function drawLimb(key, pts, radius, edge = 0) {
     // not where the arm leaves it at the shoulder, which would read as a seam
     const h = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, radius + edge, 8), halo);
     h.position.z = -(radius + edge + 0.004);
+    h.layers.set(FLAT);
     h.renderOrder = 1;
     m.renderOrder = 2;
     group.add(h);
@@ -1242,6 +1254,74 @@ function labelsAt(t) {
   }
 }
 
+// ---------- the 3D view: the same stage from anywhere ----------
+// orbit: { yaw, pitch, dist, tx, ty, tz }: the camera turned about a target (yaw 0 = from the front)
+const FREE_FOV = 30, FREE_BG = new THREE.Color(0x16181b);
+let free = null;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8f8a80, 2.3));
+const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+sun.position.set(-3, 5, 6);
+scene.add(sun);
+const floorGrid = new THREE.GridHelper(16, 64, 0x6d737a, 0x3a3e44);
+floorGrid.position.y = 0.001;
+floorGrid.layers.set(ROUND);
+scene.add(floorGrid);
+const floorPlane = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshBasicMaterial({ color: 0x24272b }));
+floorPlane.rotation.x = -Math.PI / 2;
+floorPlane.position.y = -0.002;
+floorPlane.layers.set(ROUND);
+scene.add(floorPlane);
+// the shot's frame where the actors are (z = 0): what its camera sees of them
+const frameBox = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1, 1)), new THREE.LineBasicMaterial({ color: 0x34d2e8 }));
+frameBox.layers.set(ROUND);
+scene.add(frameBox);
+// in the 3D view the ink is lit, and what the shot draws over everything (props,
+// cards, hands on a prop) takes its place in depth
+const lit = new WeakMap(), deep = new WeakMap();
+const litOf = m => { let t = lit.get(m); if (!t) { t = new THREE.MeshLambertMaterial({ color: m.color }); lit.set(m, t); } return t; };
+const deepOf = m => { let t = deep.get(m); if (!t) { t = m.clone(); t.depthTest = true; t.depthWrite = true; deep.set(m, t); } t.map = m.map; t.opacity = m.opacity; t.color?.copy(m.color); return t; };
+function freeRest() {
+  const f = frameRect(), w = f.x1 - f.x0, h = f.y1 - f.y0;
+  const aspect = free ? Math.max(0.3, free.canvas.clientWidth / Math.max(1, free.canvas.clientHeight)) : ASPECT;
+  const half = Math.tan(FREE_FOV / 2 * Math.PI / 180);
+  return { yaw: 0.55, pitch: 0.3, dist: Math.max(w / 2 / (half * aspect), h / 2 / half) * 1.05, tx: (f.x0 + f.x1) / 2, ty: Math.max(0.2, (f.y0 + f.y1) / 2 * 0.6), tz: 0 };
+}
+// the orbit after a drag of (dx, dy) CSS px: what is under the pointer moves with it
+function panFree(o, dx, dy) {
+  const k = 2 * o.dist * Math.tan(FREE_FOV / 2 * Math.PI / 180) / Math.max(1, free?.canvas.clientHeight ?? 1);
+  const sy = Math.sin(o.yaw), cy = Math.cos(o.yaw), sp = Math.sin(o.pitch), cp = Math.cos(o.pitch);
+  return { ...o, tx: o.tx - cy * dx * k - sp * sy * dy * k, ty: o.ty + cp * dy * k, tz: o.tz + sy * dx * k - sp * cy * dy * k };
+}
+function renderFree() {
+  if (!free) return;
+  const c = free.canvas, w = c.clientWidth, h = c.clientHeight;
+  if (!w || !h) return;
+  const r = free.renderer, pr = r.getPixelRatio();
+  if (c.width !== Math.round(w * pr) || c.height !== Math.round(h * pr)) r.setSize(w, h, false);
+  const o = free.orbit ?? freeRest(), pc = free.cam, cp = Math.cos(o.pitch);
+  pc.aspect = w / h;
+  pc.updateProjectionMatrix();
+  pc.position.set(o.tx + o.dist * Math.sin(o.yaw) * cp, o.ty + o.dist * Math.sin(o.pitch), o.tz + o.dist * Math.cos(o.yaw) * cp);
+  pc.lookAt(o.tx, o.ty, o.tz);
+  const f = frameRect();
+  frameBox.scale.set(f.x1 - f.x0, f.y1 - f.y0, 1);
+  frameBox.position.set((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, 0);
+  floorGrid.position.x = floorPlane.position.x = Math.round((f.x0 + f.x1) / 2 / 0.25) * 0.25;
+  const swapped = [];
+  // (the set's cards are backdrop in the shot, writing no depth: here they stand in it)
+  const blocks = new Set(BLOCKS);
+  scene.traverse(ob => {
+    if (!ob.isMesh || !ob.material) return;
+    const m = ob.material, t = SHADE.has(m) ? litOf(m) : m.depthTest === false || blocks.has(ob) ? deepOf(m) : m;
+    if (t !== m) { swapped.push(ob, m); ob.material = t; }
+  });
+  const bg = scene.background;
+  scene.background = FREE_BG;
+  r.render(scene, pc);
+  scene.background = bg;
+  for (let i = 0; i < swapped.length; i += 2) swapped[i].material = swapped[i + 1];
+}
+
 function renderAt(t) {
   for (const a of actors) {
     const pose = a.pose(SHOT?.sh.actors ? wrap(t) : t);
@@ -1253,6 +1333,7 @@ function renderAt(t) {
   eventsAt(wrap(t));
   if (opts.follow) { cam.position.x = lead.lastPose.root.x * lead.K + 0.25; cam.updateMatrixWorld(); }
   renderer.render(scene, cam);
+  renderFree();
 }
 
 // stage point <-> canvas pixel (CSS px), for handles drawn over the canvas
@@ -1287,6 +1368,21 @@ return {
   /** look at the stage another way ({cx, cy, viewH}), or null for the shot's frame */
   setView(v) { view = v; applyView(); },
   toPx, fromPx,
+  /** the 3D view: draw the stage on a canvas of its own too, from a free camera (null takes it away) */
+  attachFree(c) {
+    if (free?.canvas === c) return;
+    if (free) { free.renderer.dispose(); free = null; }
+    if (!c) return;
+    const r = new THREE.WebGLRenderer({ canvas: c, antialias: true });
+    r.setPixelRatio(opts.pixelRatio ?? 2);
+    r.outputColorSpace = THREE.SRGBColorSpace;
+    const pc = new THREE.PerspectiveCamera(FREE_FOV, 1, 0.02, 200);
+    pc.layers.enable(ROUND);
+    free = { canvas: c, renderer: r, cam: pc, orbit: null };
+  },
+  /** the 3D view's camera (null: where it starts, the shot's frame seen from the front right); draws it */
+  setFree(o) { if (free) { free.orbit = o; renderFree(); } },
+  freeRest, panFree, renderFree,
   /** after renderAt: where the bean's root, hands, feet, wrists and ankles are on the stage */
   rig: () => lead.rig(),
   /** the pins the rig draws (the shot's own, unless set here as the editor changes them) */
@@ -1304,6 +1400,7 @@ return {
     for (const a of actors) a.dispose();
     scene.traverse(o => { o.geometry?.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m?.map?.dispose(); m?.dispose(); }); });
     renderer.dispose();
+    free?.renderer.dispose();
   },
 };
 }
