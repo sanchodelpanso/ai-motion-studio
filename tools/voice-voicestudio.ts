@@ -1,106 +1,104 @@
-// VoiceStudio (github.com/debpalash/VoiceStudio), running on this computer: its OpenAI-compatible speech API speaks
-// each sentence with one of its engines (VoxCPM2, OmniVoice, …) in one of its saved voice profiles, cloned voices
-// among them. The app must be open; nothing is installed here. VOICESTUDIO_URL points elsewhere (default
-// http://127.0.0.1:3900); VOICESTUDIO_API_KEY is sent when the backend asks for one off loopback (its docs/api-auth.md).
-import http from 'node:http';
-import https from 'node:https';
+// VoxCPM2, the studio's one voice engine, run here: tools/voice/speak.py in tools/voice/.venv (made by
+// npm run voice:setup), speaking in one of the voice profiles saved in tools/voice/profiles (profiles.json: id, name,
+// clip, transcript, seed). The engine id stays 'voicestudio' because boards name it and their profile ids; the profiles
+// were brought over from the VoiceStudio app, which is no longer needed.
+import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
-import { RENDERS_DIR } from './paths.ts';
+import { createInterface } from 'node:readline';
+import { RENDERS_DIR, ROOT } from './paths.ts';
 import { PROSODY_VERSION, transferProsody } from './voice-prosody.ts';
 import { decodeWav, encodeWav, trimEdges, type Pcm } from './wav.ts';
 import { stretchPcm } from './audio-stretch.ts';
 import { fail } from './http.ts';
 import { newSeed } from '../src/voice/emotion.ts';
 
-export const studioUrl = () => (process.env.VOICESTUDIO_URL || 'http://127.0.0.1:3900').replace(/\/+$/, '');
+export const VOICE_HOME = path.join(ROOT, 'tools', 'voice');
+export const PROFILES_DIR = path.join(VOICE_HOME, 'profiles');
+export const enginePython = () => process.env.VOXCPM_PYTHON || path.join(VOICE_HOME, '.venv', process.platform === 'win32' ? 'Scripts' : 'bin', process.platform === 'win32' ? 'python.exe' : 'python');
+const RUNNER = path.join(VOICE_HOME, 'speak.py');
 
 export interface StudioVoice { id: string; name: string; language?: string }
 export interface StudioCatalog { voices: StudioVoice[]; models: string[] }
-interface Answer { status: number; type: string; body: Buffer }
+interface Profile extends StudioVoice { kind?: string; file: string; refText?: string; seed?: number }
 
-/**
- * One request. node:http rather than fetch: a long sentence on a cold engine can take minutes before the first byte,
- * past fetch's five-minute header timeout. Swappable for tests.
- */
-let transport = (method: 'GET' | 'POST', pathname: string, json?: object, signal?: AbortSignal) => new Promise<Answer>((resolve, reject) => {
-  const url = new URL(`${studioUrl()}${pathname}`), body = json && Buffer.from(JSON.stringify(json));
-  const key = process.env.VOICESTUDIO_API_KEY;
-  const req = (url.protocol === 'https:' ? https : http).request(url, {
-    method, signal,
-    headers: { ...(body && { 'Content-Type': 'application/json', 'Content-Length': body.length }), ...(key && { Authorization: `Bearer ${key}` }) },
-  }, res => {
-    const chunks: Buffer[] = [];
-    res.on('data', (c: Buffer) => chunks.push(c));
-    res.on('end', () => resolve({ status: res.statusCode ?? 0, type: String(res.headers['content-type'] ?? ''), body: Buffer.concat(chunks) }));
-    res.on('error', reject);
-  });
-  // Asking what it has is quick or VoiceStudio is not there; speaking takes as long as it takes.
-  if (method === 'GET') req.setTimeout(3000, () => req.destroy(new Error('VoiceStudio did not answer.')));
-  req.on('error', reject);
-  req.end(body);
-});
-export function setStudioTransport(next: typeof transport) { transport = next; }
-
-const notRunning = () => `VoiceStudio is not running at ${studioUrl()}. Open the VoiceStudio app (or set VOICESTUDIO_URL).`;
-
-async function ask(method: 'GET' | 'POST', pathname: string, json?: object, signal?: AbortSignal): Promise<Answer> {
-  try { return await transport(method, pathname, json, signal); } catch (e) {
-    if (signal?.aborted || (e as Error).name === 'AbortError') throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
-    throw fail(503, notRunning());
-  }
+let profiles: { mtime: number; list: Profile[] } | null = null;
+function readProfiles(): Profile[] {
+  const file = path.join(PROFILES_DIR, 'profiles.json');
+  if (!existsSync(file)) return [];
+  const mtime = statSync(file).mtimeMs;
+  if (profiles?.mtime !== mtime) profiles = { mtime, list: (JSON.parse(readFileSync(file, 'utf8')) as { voices: Profile[] }).voices };
+  return profiles.list;
 }
+const profileOf = (voice: string) => readProfiles().find(p => p.id === voice || p.name === voice);
 
-/** The message of an OpenAI-shaped error ({ error: { message } }) or a FastAPI one ({ detail }), or the text cut short. */
-export function studioDetail(answer: Answer): string {
-  const text = answer.body.toString('utf8');
-  try {
-    const j = JSON.parse(text) as { error?: { message?: string }; detail?: unknown };
-    const message = j.error?.message ?? (typeof j.detail === 'string' ? j.detail : j.detail && typeof j.detail === 'object' && 'message' in j.detail ? String((j.detail as { message: unknown }).message) : undefined);
-    if (message) return message;
-  } catch { /* not JSON */ }
-  return text.slice(0, 400) || `status ${answer.status}`;
+/** The saved voice profiles and the one engine. Async and `fresh` kept for the callers written for the app's API. */
+export async function studioCatalog(_fresh = false): Promise<StudioCatalog | null> {
+  return studioProblems().length ? null : { voices: readProfiles().map(({ id, name, language }) => ({ id, name, ...(language && { language }) })), models: ['voxcpm2'] };
 }
-
-// ---- whether it is running, and its voices: read synchronously by voiceProblems and the status, so kept fresh here ----
-
-let known: { at: number; catalog: StudioCatalog | null; problem?: string } | null = null;
-let checking: Promise<StudioCatalog | null> | null = null;
-
-/** The voice profiles saved in VoiceStudio and its speech engines, asked again when `fresh` or older than a few seconds. */
-export async function studioCatalog(fresh = false): Promise<StudioCatalog | null> {
-  if (!fresh && known && Date.now() - known.at < 4000) return known.catalog;
-  checking ??= (async () => {
-    try {
-      const [voices, models] = await Promise.all([ask('GET', '/v1/audio/voices'), ask('GET', '/v1/models')]);
-      if (voices.status === 401 || voices.status === 403) throw new Error(`VoiceStudio refused the request: ${studioDetail(voices)} Set VOICESTUDIO_API_KEY.`);
-      if (voices.status !== 200 || models.status !== 200) throw new Error(`VoiceStudio answered ${voices.status !== 200 ? voices.status : models.status}: ${studioDetail(voices.status !== 200 ? voices : models)}`);
-      const v = JSON.parse(voices.body.toString('utf8')) as { voices: { id: string; name?: string; type?: string; language?: string }[] };
-      const m = JSON.parse(models.body.toString('utf8')) as { data: { id: string; voicestudio?: { kind?: string; alias_for_active_engine?: boolean } }[] };
-      const catalog: StudioCatalog = {
-        // Profiles only: the OpenAI names (alloy, ash, …) all mean the engine's default voice, which `default` already is.
-        voices: v.voices.filter(x => x.type === 'profile').map(x => ({ id: x.id, name: x.name || x.id, ...(x.language && { language: x.language }) })),
-        // The engines themselves, not tts-1 and the other aliases for whichever one is active in the app.
-        models: m.data.filter(x => x.voicestudio?.kind === 'tts' && !x.voicestudio.alias_for_active_engine).map(x => x.id),
-      };
-      known = { at: Date.now(), catalog };
-    } catch (e) {
-      known = { at: Date.now(), catalog: null, problem: (e as { status?: number }).status === 503 ? notRunning() : (e as Error).message };
-    } finally { checking = null; }
-    return known!.catalog;
-  })();
-  return checking;
-}
-
-/** What stands in the way, from the last check (a new one starts when it is old). Unknown yet counts as ready: speaking says why if not. */
 export function studioProblems(): { message: string; fix?: string }[] {
-  if (!known || Date.now() - known.at > 4000) void studioCatalog();
-  return known && !known.catalog ? [{ message: known.problem ?? notRunning(), fix: 'Open the VoiceStudio app' }] : [];
+  if (!existsSync(enginePython())) return [{ message: 'The VoxCPM2 voice is not installed.', fix: 'npm run voice:setup' }];
+  return [];
 }
-export const studioVoiceIds = () => known?.catalog ? ['default', ...known.catalog.voices.map(v => v.id)] : [];
-export const resetStudio = () => { known = null; checking = null; };
+export const studioVoiceIds = () => studioProblems().length ? [] : ['default', ...readProfiles().map(p => p.id)];
+export const resetStudio = () => { profiles = null; };
+
+// ---- the engine: one process, kept up between lines so the model loads once; one line at a time ----
+
+interface Engine { child: ChildProcessWithoutNullStreams; ready: Promise<void>; waiting: Map<string, (a: { seconds?: number; error?: string }) => void>; tail: string[] }
+let engine: Engine | null = null, queue: Promise<unknown> = Promise.resolve(), idle: NodeJS.Timeout | undefined;
+
+function startEngine(): Engine {
+  const child = spawn(enginePython(), ['-I', RUNNER], { cwd: VOICE_HOME, env: { ...process.env, HF_HUB_OFFLINE: process.env.HF_HUB_OFFLINE ?? '1', PYTORCH_ENABLE_MPS_FALLBACK: '1' } });
+  const e: Engine = { child, waiting: new Map(), tail: [], ready: undefined as unknown as Promise<void> };
+  child.stderr.on('data', (d: Buffer) => { e.tail.push(...d.toString().split(/\r?\n|\r/).filter(Boolean)); e.tail.splice(0, Math.max(0, e.tail.length - 30)); });
+  e.ready = new Promise((resolve, reject) => {
+    createInterface({ input: child.stdout }).on('line', line => {
+      let m: { event?: string; id?: string; seconds?: number; error?: string };
+      try { m = JSON.parse(line); } catch { return; }
+      if (m.event === 'ready') return resolve();
+      if (m.id) { e.waiting.get(m.id)?.(m); e.waiting.delete(m.id); }
+    });
+    child.on('exit', code => {
+      if (engine === e) engine = null;
+      const why = `The VoxCPM2 voice stopped (code ${code}): ${e.tail.filter(l => !/it\/s]|s\/it]/.test(l)).slice(-4).join(' ')}`;
+      reject(new Error(why));
+      for (const done of e.waiting.values()) done({ error: why });
+      e.waiting.clear();
+    });
+  });
+  e.ready.catch(() => {});
+  return e;
+}
+
+/** Ten idle minutes and the model's memory is handed back; the next line loads it again (about 20 s). */
+const keepAlive = () => { clearTimeout(idle); idle = setTimeout(() => { engine?.child.kill(); engine = null; }, 10 * 60_000); idle.unref?.(); };
+
+function engineSpeak(job: { text: string; out: string; ref?: string; ref_text?: string; instruct?: string; seed: number }, signal?: AbortSignal): Promise<void> {
+  const turn = queue.then(async () => {
+    if (signal?.aborted) throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
+    const problem = studioProblems()[0];
+    if (problem) throw fail(503, `${problem.message} Run ${problem.fix}.`);
+    engine ??= startEngine();
+    const e = engine;
+    await e.ready;
+    const id = createHash('sha1').update(`${Date.now()}${Math.random()}`).digest('hex').slice(0, 12);
+    const answer = await new Promise<{ seconds?: number; error?: string }>(resolve => {
+      e.waiting.set(id, resolve);
+      // Stopping mid-line: the line cannot be interrupted inside the model, so the process goes with it.
+      signal?.addEventListener('abort', () => { e.child.kill(); resolve({ error: 'Stopped.' }); }, { once: true });
+      e.child.stdin.write(JSON.stringify({ id, ...job }) + '\n');
+    });
+    keepAlive();
+    if (signal?.aborted) throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
+    if (answer.error) throw fail(502, `VoxCPM2 could not speak "${job.text.slice(0, 60)}${job.text.length > 60 ? '…' : ''}": ${answer.error}`);
+  });
+  queue = turn.catch(() => {});
+  return turn;
+}
 
 // ---- speaking ----
 
@@ -114,20 +112,20 @@ export interface StudioRun { model: string; voice: string; language?: string; fi
 const clampSpeed = (s: number) => Math.min(2, Math.max(0.5, s));
 
 /**
- * Engines that take the `speed` and do nothing with it: VoxCPM2 speaks every line at its own pace (a line's length
- * varies ±10% from one take to the next, whatever the speed asked). They are asked for speed 1, and the clip is
- * stretched afterwards with its pitch kept, so the speed set on a board means the same for every engine.
+ * VoxCPM2 has no speed: it speaks every line at its own pace (a line's length varies ±10% from one take to the next).
+ * The clip is stretched afterwards with its pitch kept, so the speed set on a board means the same for every engine.
  */
-const IGNORES_SPEED = new Set(['voxcpm2']);
 
 async function speakOne(run: StudioRun, text: string, speed: number, seed: number, instruct?: string): Promise<Pcm> {
-  const want = clampSpeed(speed), stretch = IGNORES_SPEED.has(run.model) && Math.abs(want - 1) > 0.004;
-  const answer = await ask('POST', '/v1/audio/speech', {
-    model: run.model, voice: run.voice, input: text, speed: stretch ? 1 : want, response_format: 'wav', seed,
-    ...(run.language && { language: run.language }), ...(instruct && { instruct }),
-  }, run.signal);
-  if (answer.status !== 200) throw fail(answer.status === 404 || answer.status === 409 ? 400 : answer.status >= 500 ? 502 : answer.status, `VoiceStudio could not speak "${text.slice(0, 60)}${text.length > 60 ? '…' : ''}" (${answer.status}): ${studioDetail(answer)}`);
-  const pcm = trimEdges(decodeWav(answer.body));
+  const want = clampSpeed(speed), stretch = Math.abs(want - 1) > 0.004;
+  const profile = run.voice === 'default' ? undefined : profileOf(run.voice);
+  if (run.voice !== 'default' && !profile) throw fail(400, `No voice profile "${run.voice}" in tools/voice/profiles.`);
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'voxcpm-')), out = path.join(dir, 'line.wav');
+  try {
+    await engineSpeak({ text, out, seed, ...(profile && { ref: path.join(PROFILES_DIR, profile.file), ref_text: profile.refText }), ...(instruct && { instruct }) }, run.signal);
+    var body = await readFile(out);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+  const pcm = trimEdges(decodeWav(body));
   return stretch ? stretchPcm(pcm, want) : pcm;
 }
 
@@ -147,9 +145,9 @@ export async function performRecording(run: Pick<StudioRun, 'model' | 'voice' | 
   return pcm;
 }
 
-/** Speaks every clip into its `out`, one at a time (VoiceStudio runs one engine on the GPU), each trimmed of its silent edges. */
+/** Speaks every clip into its `out`, one at a time (one engine on the GPU), each trimmed of its silent edges. */
 export async function speakStudio(run: StudioRun): Promise<void> {
-  if (run.clips.some(c => c.text.length > 4096)) throw fail(400, 'VoiceStudio speaks up to 4096 characters at a time; split the longer sentence.');
+  if (run.clips.some(c => c.text.length > 4096)) throw fail(400, 'VoxCPM2 speaks up to 4096 characters at a time; split the longer sentence.');
   for (const c of run.clips) {
     if (run.signal?.aborted) throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
     const seed = c.seed ?? newSeed();

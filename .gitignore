@@ -37,3 +37,7 @@ storyboards/motion/*/.scratch/
 /.scratch/
 data/polyhaven/
 data/fieldhouse-kit.blend*
+
+# VoxCPM2 voice: its Python environment and the saved voice profiles (personal clips)
+tools/voice/.venv/
+tools/voice/profiles/

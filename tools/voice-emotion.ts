@@ -16,7 +16,7 @@ export interface EmotionLibrary { phrase: string; total: number; ready: EmotionP
 
 type Settings = { engine: 'voicestudio'; voice?: string; speed: number; model?: string; instructions?: string };
 const settingsOf = (doc: StoryboardDoc): Settings => {
-  if (!doc.voice || engineOf(doc.voice) !== 'voicestudio') throw fail(400, 'Directions are for a VoiceStudio voice: choose one for this board in Voice-over.');
+  if (!doc.voice || engineOf(doc.voice) !== 'voicestudio') throw fail(400, 'Directions are for a VoxCPM2 voice: choose one for this board in Voice-over.');
   return { engine: 'voicestudio', voice: doc.voice.voice, speed: doc.voice.speed, model: doc.voice.model, instructions: doc.voice.instructions };
 };
 /** One library per voice, engine and speed: the sample is the same, so only these change what it sounds like. */

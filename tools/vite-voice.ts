@@ -98,7 +98,7 @@ export function voiceApi(): Plugin {
           if (url === '/api/voice/eleven/quota' && req.method === 'GET') return reply(res, 200, await elevenQuota());
           if (url === '/api/voice/voicestudio/voices' && req.method === 'GET') {
             const catalog = await studioCatalog(true);
-            return catalog ? reply(res, 200, catalog) : reply(res, 503, { error: voiceProblems('voicestudio')[0]?.message ?? 'VoiceStudio is not running.' });
+            return catalog ? reply(res, 200, catalog) : reply(res, 503, { error: voiceProblems('voicestudio')[0]?.message ?? 'The VoxCPM2 voice is not installed.' });
           }
           if (url === '/api/voice/preview/cancel' && req.method === 'POST') return reply(res, 200, { ok: cancelVoiceJob(true) });
           if (url === '/api/voice/preview' && req.method === 'POST') {
@@ -271,7 +271,7 @@ export function voiceApi(): Plugin {
             const params = new URLSearchParams(query ?? ''), board = params.get('board') ?? '', clip = params.get('clip') ?? '', seed = Number(params.get('seed'));
             if (!BOARD.test(board) || !CLIP_ID.test(clip) || !Number.isInteger(seed) || seed < 0 || seed > 2147483647) return reply(res, 400, { error: 'Say which storyboard, which sentence and which take.' });
             const doc = await readStoryboard(board);
-            if (engineOf(doc.voice) !== 'voicestudio' || !doc.voice?.voice || voiceSource(doc) !== 'narration') return reply(res, 400, { error: 'Performing a sentence needs a VoiceStudio voice on this board: choose one in Voice-over.' });
+            if (engineOf(doc.voice) !== 'voicestudio' || !doc.voice?.voice || voiceSource(doc) !== 'narration') return reply(res, 400, { error: 'Performing a sentence needs a VoxCPM2 voice on this board: choose one in Voice-over.' });
             const problems = voiceProblems('voicestudio');
             if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ') });
             let line;
@@ -288,7 +288,7 @@ export function voiceApi(): Plugin {
             const params = new URLSearchParams(query ?? ''), board = params.get('board') ?? '', clip = params.get('clip') ?? '', seed = params.has('seed') ? Number(params.get('seed')) : undefined;
             if (!BOARD.test(board) || !CLIP_ID.test(clip) || (seed !== undefined && !(Number.isInteger(seed) && seed >= 0 && seed <= 2147483647))) return reply(res, 400, { error: 'Say which storyboard and which sentence.' });
             const doc = await readStoryboard(board);
-            if (engineOf(doc.voice) !== 'voicestudio' || voiceSource(doc) !== 'narration') return reply(res, 400, { error: 'Performing a sentence needs a VoiceStudio voice on this board: choose one in Voice-over.' });
+            if (engineOf(doc.voice) !== 'voicestudio' || voiceSource(doc) !== 'narration') return reply(res, 400, { error: 'Performing a sentence needs a VoxCPM2 voice on this board: choose one in Voice-over.' });
             const problems = voiceProblems('voicestudio');
             if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ') });
             let script, clips;

@@ -221,7 +221,7 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
           <button type="button" className="quiet" disabled={working} onClick={newTake}><Dices className="glyph" aria-hidden />{tr('New take')}</button>
         </div>
         <StylePreviews board={board} words={words} picked={picked} seed={previewTake} disabled={working} onSet={list => setPicked(normaliseEmotions(list))} />
-      </> : canRevoice ? <p className="hint">{tr('Moods to direct the delivery with need a VoiceStudio voice: choose one for this board in Voice-over.')}</p> : null}
+      </> : canRevoice ? <p className="hint">{tr('Moods to direct the delivery with need a VoxCPM2 voice: choose one for this board in Voice-over.')}</p> : null}
       {spoken?.engine === 'elevenlabs' && <TakeList board={board} clip={clip} text={spoken.text} playing={spoken.take ?? 0} built={voice?.built} onEdit={onEdit} />}
     </div>}
     {shown === 'audio' && c && spoken && <div className="sentence-tab">

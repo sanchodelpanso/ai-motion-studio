@@ -8,7 +8,11 @@ export type VoiceEngine = 'kokoro' | 'qwen' | 'silero' | 'xtts' | 'voicestudio' 
 export const VOICE_ENGINES: VoiceEngine[] = ['kokoro', 'qwen', 'silero', 'xtts', 'voicestudio', 'elevenlabs', 'mic'];
 /** The engines that speak text themselves: a dub has no recordings of its own to place. */
 export const SPEAKING_ENGINES = VOICE_ENGINES.filter(e => e !== 'mic');
-export const VOICE_ENGINE_NAMES: Record<VoiceEngine, string> = { kokoro: 'Kokoro', qwen: 'Qwen3-TTS', silero: 'Silero', xtts: 'XTTS-v2', voicestudio: 'VoiceStudio', elevenlabs: 'ElevenLabs', mic: 'Microphone' };
+/** Engines boards and clips may still name, no longer installed: VoxCPM2 ('voicestudio', run in tools/voice) replaced them. */
+export const OLD_ENGINES: VoiceEngine[] = ['kokoro', 'qwen', 'silero', 'xtts'];
+/** The speaking engines offered for new voice-overs and dubs. */
+export const OFFERED_ENGINES = SPEAKING_ENGINES.filter(e => !OLD_ENGINES.includes(e));
+export const VOICE_ENGINE_NAMES: Record<VoiceEngine, string> = { kokoro: 'Kokoro', qwen: 'Qwen3-TTS', silero: 'Silero', xtts: 'XTTS-v2', voicestudio: 'VoxCPM2', elevenlabs: 'ElevenLabs', mic: 'Microphone' };
 /** The model each engine speaks with; for ElevenLabs and VoiceStudio, the default of a setting (VoiceSettings.model). */
 export const VOICE_MODELS: Record<VoiceEngine, string> = {
   kokoro: 'mlx-community/Kokoro-82M-bf16',

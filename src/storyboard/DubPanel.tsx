@@ -3,7 +3,7 @@
 import { tr } from '../i18n/index.ts';
 import { Languages, Play, Plus, RefreshCw, Square } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { CLONED_VOICE, DEFAULT_VOICES, QWEN_VOICES, SILERO_VOICES, SPEAKING_ENGINES, VOICE_ENGINE_NAMES, XTTS_VOICES, engineOf, previewTextOf, type VoiceEngine } from '../voice/engines.ts';
+import { CLONED_VOICE, DEFAULT_VOICES, QWEN_VOICES, SILERO_VOICES, OLD_ENGINES, SPEAKING_ENGINES, VOICE_ENGINE_NAMES, XTTS_VOICES, engineOf, previewTextOf, type VoiceEngine } from '../voice/engines.ts';
 import { voiceApi, voiceUrl, type StudioCatalog, type VoiceStatus } from '../voice/api.ts';
 import { formatTimecode } from '../voice/script.ts';
 import { ElevenVoiceSettings, approveCharacters } from './ElevenVoice.tsx';
@@ -223,7 +223,7 @@ export function DubPanel({ doc, dub, dubbed, status, onPatch, onRefresh, onSeek,
       <label className="vfield">
         <span className="field-label">{tr('Voice engine')}</span>
         <select aria-label={tr('Voice engine')} value={engine} disabled={busy} onChange={e => { const next = e.target.value as VoiceEngine; saveVoice({ engine: next, voice: DEFAULT_VOICES[next], model: undefined, eleven: undefined, instructions: undefined }); }}>
-          {SPEAKING_ENGINES.map(x => <option key={x} value={x} disabled={!status?.engines?.[x]?.ready && x !== engine}>{VOICE_ENGINE_NAMES[x]}{status?.engines?.[x]?.ready ? '' : ` · ${tr('not installed')}`}</option>)}
+          {SPEAKING_ENGINES.filter(x => !OLD_ENGINES.includes(x) || x === engine).map(x => <option key={x} value={x} disabled={!status?.engines?.[x]?.ready && x !== engine}>{VOICE_ENGINE_NAMES[x]}{status?.engines?.[x]?.ready ? '' : ` · ${tr('not installed')}`}</option>)}
         </select>
       </label>
       {engine === 'elevenlabs' ? <ElevenVoiceSettings saved={{ script: '', ...dub.voice }} busy={busy} onSave={change => saveVoice(change)} onError={setError} /> : <label className="vfield">

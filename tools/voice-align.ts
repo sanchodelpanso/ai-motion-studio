@@ -8,7 +8,8 @@ import path from 'node:path';
 import { spokenLetters, wordsToAlignment } from '../src/voice/alignment.ts';
 import { ROOT } from './paths.ts';
 import { pythonJob } from './voice-python.ts';
-import { alignFile, boardVoiceDir, readVoiceManifest, xttsPython } from './voice.ts';
+import { alignFile, boardVoiceDir, readVoiceManifest } from './voice.ts';
+import { enginePython } from './voice-voicestudio.ts';
 
 const RUNNER = path.join(ROOT, 'tools', 'voice', 'align.py');
 
@@ -16,7 +17,7 @@ const RUNNER = path.join(ROOT, 'tools', 'voice', 'align.py');
  * Aligns a board's clips (those in `only`, else all of them) that no engine aligned itself and that have no alignment
  * yet (every one with `force`). Returns the clips aligned, those left as they were, and those that could not be.
  */
-export async function alignClips(board: string, { only, force = false, python = xttsPython(), signal }: { only?: string[]; force?: boolean; python?: string; signal?: AbortSignal } = {}) {
+export async function alignClips(board: string, { only, force = false, python = enginePython(), signal }: { only?: string[]; force?: boolean; python?: string; signal?: AbortSignal } = {}) {
   const dir = boardVoiceDir(board), manifest = await readVoiceManifest(dir);
   if (!manifest) throw new Error(`"${board}" has no voice yet.`);
   const clips = manifest.clips.filter(c => (!only || only.includes(c.id)) && c.engine !== 'elevenlabs' && existsSync(path.join(dir, c.file)));
@@ -46,7 +47,7 @@ export async function alignClips(board: string, { only, force = false, python = 
  * The words of these lines found in one recording that reads them all (a scene read in one take): each line's words
  * as [start, end] seconds, null for one not found; undefined when the recording cannot be aligned at all.
  */
-export async function alignLines(wav: string, lines: string[], { python = xttsPython(), signal }: { python?: string; signal?: AbortSignal } = {}): Promise<([number, number] | null)[][] | undefined> {
+export async function alignLines(wav: string, lines: string[], { python = enginePython(), signal }: { python?: string; signal?: AbortSignal } = {}): Promise<([number, number] | null)[][] | undefined> {
   const words = lines.map(l => l.split(/\s+/).filter(Boolean).map(spokenLetters));
   let times: ([number, number] | null)[] | undefined;
   await pythonJob<{ id: string; words?: ([number, number] | null)[] }>(python, RUNNER, { items: [{ id: 'take', wav, words: words.flat() }] }, {

@@ -1,7 +1,7 @@
 import { tr } from '../i18n/index.ts';
 import { openSetup, type SetupId } from './setup-api.ts';
 import { Copy, Play, RefreshCw, Square } from 'lucide-react';
-import { CLONED_VOICE, DEFAULT_ELEVEN, DEFAULT_VOICES, ELEVEN_SPEED, MAX_DELIVERY_CHARS, MIN_CLONE_SECONDS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, engineOf, isClonedVoice, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
+import { CLONED_VOICE, OLD_ENGINES, VOICE_ENGINE_NAMES, DEFAULT_ELEVEN, DEFAULT_VOICES, ELEVEN_SPEED, MAX_DELIVERY_CHARS, MIN_CLONE_SECONDS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, engineOf, isClonedVoice, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
 import { ElevenVoiceSettings, approveCharacters, recordingBudget } from './ElevenVoice.tsx';
 import VoiceSection from './VoiceSection.tsx';
 import RecordStudio, { SpeakAs, type StudioLine, type VoiceTargetGroup } from './RecordStudio.tsx';
@@ -139,7 +139,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
       ...(next === 'elevenlabs' ? { model: own(back?.model) ?? own(saved.model) ?? VOICE_MODELS.elevenlabs, eleven: back?.eleven ?? saved.eleven ?? DEFAULT_ELEVEN }
         : next === 'voicestudio' ? { model: own(back?.model) ?? own(saved.model) ?? VOICE_MODELS.voicestudio } : {}) });
   };
-  const ENGINE_LABEL: Record<VoiceEngine, string> = { kokoro: 'Kokoro', qwen: 'Qwen3-TTS', silero: 'Silero', xtts: 'XTTS-v2', voicestudio: 'VoiceStudio', elevenlabs: 'ElevenLabs', mic: tr('your voice') };
+  const ENGINE_LABEL: Record<VoiceEngine, string> = { kokoro: 'Kokoro', qwen: 'Qwen3-TTS', silero: 'Silero', xtts: 'XTTS-v2', voicestudio: 'VoxCPM2', elevenlabs: 'ElevenLabs', mic: tr('your voice') };
   const nameOf = (e: VoiceEngine, v: string) => e === 'elevenlabs' ? elevenVoices.find(x => x.id === v)?.name ?? tr('an ElevenLabs voice') : e === 'xtts' && v === CLONED_VOICE ? tr('your voice, cloned') : e === 'qwen' ? v.replace('_', ' ')
     : e === 'silero' ? SILERO_VOICES.find(x => x.id === v)?.name ?? v : e === 'kokoro' ? voiceLabel(v) : e === 'voicestudio' ? studioName(v) : v;
   /** The voices the recordings can be heard in: ElevenLabs' changes them in the cloud, the local ones through OpenVoice, which runs in XTTS-v2's environment. */
@@ -321,7 +321,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
         ? [{ label: tr('Cloned from your recorded takes'), voices: [CLONED_VOICE] }, { label: tr('Built-in voices · speak Russian and English'), voices: XTTS_VOICES.map(v => v.id) }]
       : engine === 'voicestudio'
         // The board's voice stays listed while VoiceStudio is closed, or after its profile was deleted there.
-        ? [{ label: tr('Saved in VoiceStudio'), voices: [...new Set([...(studioCatalog?.voices.map(v => v.id) ?? []), ...(saved.voice !== 'default' ? [saved.voice] : [])])] }, { label: tr('No profile'), voices: ['default'] }].filter(g => g.voices.length)
+        ? [{ label: tr('Saved voice profiles'), voices: [...new Set([...(studioCatalog?.voices.map(v => v.id) ?? []), ...(saved.voice !== 'default' ? [saved.voice] : [])])] }, { label: tr('No profile'), voices: ['default'] }].filter(g => g.voices.length)
       : Object.entries(ACCENT).map(([prefix, label]) => ({ label, voices: voices.filter(v => v.startsWith(`${prefix}_`)) })).filter(g => g.voices.length);
   const voiceName = (v: string) => engine === 'qwen' ? v.replace('_', ' ') : engine === 'silero' ? (SILERO_VOICES.find(s => s.id === v)?.name ?? v) : engine === 'xtts' ? (v === CLONED_VOICE ? tr('Your voice') : v) : engine === 'voicestudio' ? studioName(v) : voiceLabel(v);
   const selectedVoice = engine === 'qwen' ? QWEN_VOICES.find(v => v.id === saved.voice) : engine === 'silero' ? SILERO_VOICES.find(v => v.id === saved.voice) : engine === 'xtts' ? XTTS_VOICES.find(v => v.id === saved.voice) : null;
@@ -406,11 +406,9 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           <label className="vfield">
             <span className="field-label">{tr('Voice engine')}</span>
             <select aria-label={tr('Voice engine')} value={engine} disabled={busy} onChange={e => { void chooseEngine(e.target.value as VoiceEngine); }}>
-              <option value="kokoro">{tr('Kokoro · fast narration')}</option>
-              <option value="qwen">{tr('Qwen3-TTS · expressive delivery')}</option>
-              <option value="silero">{tr('Silero · Ukrainian & multilingual')}</option>
-              <option value="xtts">{tr('XTTS-v2 · Russian & multilingual')}</option>
-              <option value="voicestudio">{tr('VoiceStudio · your saved and cloned voices')}</option>
+              {/* VoxCPM2 is the one local engine; a board still on an older one keeps it listed until it is changed. */}
+              {OLD_ENGINES.includes(engine) && <option value={engine}>{tr('{name} · no longer installed', { name: VOICE_ENGINE_NAMES[engine] })}</option>}
+              <option value="voicestudio">{tr('VoxCPM2 · your saved and cloned voices')}</option>
               <option value="elevenlabs">{tr('ElevenLabs · production voice')}</option>
               <option value="mic">{tr('Your voice · recorded with a microphone')}</option>
             </select>
@@ -450,15 +448,9 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           </label>
           {selectedVoice && <p className="hint">{selectedVoice.description}{tr('. Native language:')} {selectedVoice.language}</p>}
           {engine === 'voicestudio' && <>
-            <label className="vfield">
-              <span className="field-label">{tr('VoiceStudio engine')}</span>
-              <select aria-label={tr('VoiceStudio engine')} value={saved.model ?? VOICE_MODELS.voicestudio} onChange={e => save({ model: e.target.value })} disabled={busy}>
-                {[...new Set([...(studioCatalog?.models ?? []), saved.model ?? VOICE_MODELS.voicestudio])].map(m => <option key={m} value={m}>{m}</option>)}
-              </select>
-            </label>
             <p className={studioReady ? 'hint' : 'warn-text'}>{studioReady
-              ? tr('Spoken by the VoiceStudio app on this computer, in a voice saved there. Clone or design voices in VoiceStudio and they appear here.')
-              : `${engineStatus?.problems[0]?.message ?? tr('VoiceStudio is not running.')}`}</p>
+              ? tr('Spoken by VoxCPM2 on this computer, in a voice profile saved in tools/voice/profiles: a clip of the voice, listed in profiles.json.')
+              : `${engineStatus?.problems[0]?.message ?? tr('The VoxCPM2 voice is not installed: npm run voice:setup.')}`}</p>
           </>}
           {engine === 'xtts' && saved.voice === CLONED_VOICE && <p className={(status?.clone?.seconds ?? 0) < MIN_CLONE_SECONDS ? 'warn-text' : 'hint'}>
             {(status?.clone?.seconds ?? 0) < MIN_CLONE_SECONDS

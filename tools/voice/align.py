@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Forced alignment of voice clips to the text they speak (docs/vo-sync-plan.md, VS-03).
 
-Run by tools/voice-align.ts in the XTTS environment, which has torch and torchaudio. The text is known, so nothing is
+Run by tools/voice-align.ts in the VoxCPM2 environment (tools/voice/.venv), which has torch and torchaudio. The text is known, so nothing is
 transcribed: wav2vec2's letter probabilities for the clip are CTC-aligned to the clip's own words, which gives each
 word's start and end to a frame (20 ms).
 
