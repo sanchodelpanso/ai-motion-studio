@@ -47,10 +47,13 @@ export function distressByStartYear(ps) {
 /** Pairs whose buyer was forced out by money, against the rest: who ends ahead. */
 export function forcedSplit(ps) {
   const out = {};
-  for (const [name, f] of [['distress sale', distress], ['sold for a move or split', q => q.flags.buy.forcedSale && !distress(q)], ['never sold', q => !q.flags.buy.forcedSale]]) {
+  // 'moved, never split' is the clean look at what selling and buying again costs: the household stays whole.
+  const groups = [['distress sale', distress], ['sold for a move or split', q => q.flags.buy.forcedSale && !distress(q)], ['never sold', q => !q.flags.buy.forcedSale],
+    ['moved and sold, never split', q => q.flags.buy.forcedSale && !distress(q) && !q.flags.buy.split], ['split', q => q.flags.buy.split && !distress(q)]];
+  for (const [name, f] of groups) {
     const xs = ps.filter(f);
     const mult = (Y, ten) => median(xs.filter(q => q.at[Y]).map(q => q.at[Y][ten] / q.S0));
-    out[name] = { n: xs.length, share: xs.length / ps.length, multiple30: { buy: mult(30, 'buy'), rent: mult(30, 'rent') }, ahead: Object.fromEntries([10, 30].map(Y => [Y, shareAhead(xs, Y)])), gap: Object.fromEntries([10, 30].map(Y => [Y, gapPct(xs, Y, [0.25, 0.5, 0.75])])) };
+    out[name] = { n: xs.length, share: xs.length / ps.length, purchasesMean: xs.length ? xs.reduce((s, q) => s + 1 + q.flags.buy.rebuys, 0) / xs.length : 0, multiple30: { buy: mult(30, 'buy'), rent: mult(30, 'rent') }, ahead: Object.fromEntries([10, 30].map(Y => [Y, shareAhead(xs, Y)])), gap: Object.fromEntries([10, 30].map(Y => [Y, gapPct(xs, Y, [0.25, 0.5, 0.75])])) };
   }
   return out;
 }

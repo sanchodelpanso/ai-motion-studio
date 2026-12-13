@@ -169,12 +169,24 @@ temperature 0, fixed seed. Its thoughts are generic and repetitive; a stronger l
 
 - **Stock-history checks.** `stockShare` 0.6 (60/40 with 10-year Treasuries) and `equityHaircut` 0.02 (US shares 2%
   a year worse in real terms), each with drawn behaviour and with 0% and 100% of the surplus invested.
+- **Down payment in savings (review 2026-12-13).** `downPaymentIn` 'savings' keeps the renter twin's would-be down
+  payment in cash at the 3-month Treasury bill rate instead of shares; the monthly surplus still follows `investShare`,
+  and a household that comes back after a panic sale re-invests only what it took out of shares. It is a fifth row of
+  the stress table, the check for "the down payment in shares decides year 30". Default 'shares' is unchanged.
+- **Moves apart from splits.** `flags.split` marks a household that split; the forced-sale table has two more rows,
+  "moved and sold, never split" and "split", with the average number of purchases.
 - **Look slice.** `slice/render.mjs` draws a 10-second test of the cardboard look in headless Chrome from the render
-  pack and the cast (Detroit 2003–2010 districts, cast pair A in front, the year-10 buyer − renter pile): Three.js with
-  shadows, ambient occlusion, bloom and tilt-shift depth of field; 21 ms a 1080p frame on the M4 Max.
+  pack (Detroit 2003–2010 districts, the `detroit-2006` hero pair in front with its balance sheet on a card, the
+  year-10 buyer − renter pile): Three.js with shadows, ambient occlusion, bloom and tilt-shift depth of field. Light
+  code: amber owner, dim ember owner who owes more than the home is worth, blue renter, blue with a lit amber door for
+  a buyer renting between homes, grey and unlit for a lost home.
 - **Render pack.** `pack-scene.mjs` writes `pack/<metro>-city.json` (exact-history city on the calendar, one pair per
   start month, quarterly) and `pack/<metro>-pile.json` (quantized piles: 50 houses per tenure on a log ruler, 100 pairs
-  on a signed buyer − renter ruler with lost homes dark), each under 2 MB. `ticks/` also carries the calendar grid and
+  on a signed buyer − renter ruler with lost homes dark), each under 2 MB. The signed ruler has 24 equal-width bins
+  between −R and +R (R = the larger of the 5th and 95th percentile of the gap, rounded up to a round figure) and one
+  clamped bin at each end, so a stack's height is the density; unequal bins drew a false valley at $0.
+  `pack/heroes.json` (`heroes.mjs`) holds the pairs the film follows: the median pair of each story under the crowd
+  rules, with monthly home value, mortgage owed, savings, net worth, state and brightness for both twins. `ticks/` also carries the calendar grid and
   the history month behind every tick of sampled pairs.
 
 ## Stage 1 conventions (template video)

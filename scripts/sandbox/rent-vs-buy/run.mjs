@@ -15,6 +15,7 @@ import { assignLots, writeTicks, writeHouseholds, writePile } from './outputs.mj
 import { loadSeries, SERIES_PATH } from './world.mjs';
 import { writeReport } from './report.mjs';
 import { packRun } from './pack-scene.mjs';
+import { writeHeroes } from './heroes.mjs';
 import { distress, LAYERS, lifeByMode, distressByStartYear, forcedSplit, calendar, incomeCheck } from './stage3.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -95,6 +96,7 @@ async function stageRun() {
   writeHouseholds(dir, results, runId);
   writePile(dir, results, runId);
   const packSizes = packRun(dir);
+  if (stage >= 4 && metroArg === 'all') { const hs = writeHeroes(dir, p); packSizes['heroes.json'] = hs.size; console.log(`Hero pairs (crowd rules): ${hs.heroes.map(h => `${h.key} ${h.pairId} (median of ${h.groupSize})`).join(', ')}`); }
   console.log(`Render pack: ${Object.entries(packSizes).map(([f, s]) => `${f} ${(s / 1e6).toFixed(2)} MB`).join(', ')} ${Object.values(packSizes).every(s => s < 2e6) ? '(all under 2 MB)' : '(SOME OVER 2 MB)'}`);
 
   // ---- checks ----
@@ -187,7 +189,7 @@ async function stageRun() {
     if (stage >= 4) {
       sweep.textbook = light({ behaviour: 'textbook' });
       // Credibility checks (audit): the equity history under stress, with drawn behaviour and with nobody / everybody investing the surplus.
-      const STRESS = [['as in history', {}], ['US shares 2%/yr worse (real)', { equityHaircut: 0.02 }], ['60/40 shares/Treasuries', { stockShare: 0.6 }], ['both', { equityHaircut: 0.02, stockShare: 0.6 }]];
+      const STRESS = [['as in history', {}], ['US shares 2%/yr worse (real)', { equityHaircut: 0.02 }], ['60/40 shares/Treasuries', { stockShare: 0.6 }], ['both', { equityHaircut: 0.02, stockShare: 0.6 }], ['renter keeps the down payment in a savings account', { downPaymentIn: 'savings' }]];
       sweep.stress = STRESS.map(([name, ov]) => ({ name, drawn: light(ov), invest0: light({ ...ov, bInvestFixed: 0 }), invest1: light({ ...ov, bInvestFixed: 1 }) }));
       sweep.investShare = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1].map(x => ({ x, ...light({ bInvestFixed: x }) }));
       const flip = (key, f) => { const xs = sweep.investShare; for (let i = 1; i < xs.length; i++) { const a = f(xs[i - 1]), b = f(xs[i]); if (a != null && b != null && (a - key) * (b - key) <= 0 && a !== b) return +(xs[i - 1].x + (key - a) / (b - a) * (xs[i].x - xs[i - 1].x)).toFixed(2); } return null; };

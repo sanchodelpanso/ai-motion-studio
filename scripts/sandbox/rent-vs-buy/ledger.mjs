@@ -122,13 +122,14 @@ export function simulateLives(w, p, L, traits, D = TEXTBOOK) {
   const budShare = Math.max(own0, w.R0 * (1 + p.renterInsPct)) / I0;      // housing-and-saving share of income
   const buf = traits.bufferMonths ?? p.bufferMonths ?? 0, cash0 = buf * I0, S0 = down0 + closing0 + cash0;
   const maintRoutine = p.maintPct * (1 - p.lumpyShare);
+  const saved = p.downPaymentIn === 'savings', nest = own => own ? 0 : S0 - cash0;      // the renter's would-be down payment
   const mk = own => ({
     own, buyer: own, bal: own ? L0 : 0, ratePct: w.ratePct, pay: own ? pay0 : 0, remaining: own ? p.termMonths : 0,
     price: own ? P0 : 0, assessed: own ? P0 : 0, size: 1, inc: 1, earners: p.earners, split: false,
-    cash: cash0, port: own ? 0 : S0 - cash0, basis: own ? 0 : S0 - cash0, debt: 0, arrears: 0, drawnPort: 0, out: false, backAt: 0,
+    cash: cash0 + (saved ? nest(own) : 0), port: saved ? 0 : nest(own), basis: saved ? 0 : nest(own), debt: 0, arrears: 0, drawnPort: 0, out: false, backAt: 0, outCash: 0,
     roll: 0, missed: 0, darkUntilJob: false, darkUntilOwn: false, darkMonth: -1, waitRebuy: false, lockUntil: 0, traits,
-    flags: { forcedSale: false, saleReason: null, saleMonth: null, foreclosure: false, negEquityLoss: 0, moves: 0, refinances: 0, cashOut: 0, panicSales: 0, monthsOut: 0, evictions: 0, monthsUnemployed: 0, monthsDelinquent: 0, rebuys: 0, monthsOwned: 0, paidOffMonth: null },
-    events: [], nw: new Float64Array(T), equity: new Float64Array(T), portS: new Float64Array(T), state: new Uint8Array(T), delinq: new Uint8Array(T),
+    flags: { forcedSale: false, saleReason: null, saleMonth: null, foreclosure: false, negEquityLoss: 0, moves: 0, refinances: 0, cashOut: 0, panicSales: 0, monthsOut: 0, evictions: 0, monthsUnemployed: 0, monthsDelinquent: 0, rebuys: 0, monthsOwned: 0, paidOffMonth: null, split: false },
+    events: [], nw: new Float64Array(T), value: new Float64Array(T), owed: new Float64Array(T), equity: new Float64Array(T), portS: new Float64Array(T), state: new Uint8Array(T), delinq: new Uint8Array(T),
   });
   const B = mk(true), R = mk(false), both = [B, R];
   const val = (hh, V) => hh.own ? hh.size * V : 0;                            // the household's home is size × the equivalent home
@@ -137,8 +138,8 @@ export function simulateLives(w, p, L, traits, D = TEXTBOOK) {
   const gross = (hh, V) => val(hh, V) - (hh.own ? hh.bal : 0) - hh.arrears + hh.cash + hh.port - hh.debt;
   const liq = (hh, V) => (hh.own ? val(hh, V) * (1 - p.sellPct) - hh.bal - homeTax(hh, V) : 0) - hh.arrears + hh.cash + hh.port - p.cgTaxRate * Math.max(0, hh.port - hh.basis) - hh.debt;
   const stateOf = (hh, t) => (hh.darkUntilJob || hh.darkUntilOwn || hh.darkMonth === t) ? 0 : hh.own ? 1 : hh.buyer ? 4 : 2;
-  const write = (hh, t, V) => { hh.nw[t] = liq(hh, V); hh.equity[t] = hh.own ? val(hh, V) - hh.bal : 0; hh.portS[t] = hh.port + hh.cash; hh.state[t] = stateOf(hh, t); hh.delinq[t] = hh.arrears > 1e-6 ? 1 : 0; };
-  const invest = (hh, x) => { if (x <= 0) return; if (hh.out) hh.cash += x; else { hh.port += x; hh.basis += x; } };
+  const write = (hh, t, V) => { hh.nw[t] = liq(hh, V); hh.value[t] = val(hh, V); hh.owed[t] = hh.own ? hh.bal + hh.arrears : 0; hh.equity[t] = hh.own ? val(hh, V) - hh.bal : 0; hh.portS[t] = hh.port + hh.cash; hh.state[t] = stateOf(hh, t); hh.delinq[t] = hh.arrears > 1e-6 ? 1 : 0; };
+  const invest = (hh, x) => { if (x <= 0) return; if (hh.out) { hh.cash += x; hh.outCash += x; } else { hh.port += x; hh.basis += x; } };
   for (const hh of both) write(hh, 0, P0);
 
   let maxResid = 0, spellMonth = 0, idx = 1, peak = 1, armed = true;
@@ -172,10 +173,10 @@ export function simulateLives(w, p, L, traits, D = TEXTBOOK) {
       const dd = hh.port > 0 ? D.drawdown?.(hh, { drawdown, armed, t, I: Ibase * hh.inc, value: val(hh, V), un }) : null;
       if (dd?.sellAll && hh.port > 0) {
         const tax = p.cgTaxRate * Math.max(0, hh.port - hh.basis); a.spend += tax;
-        hh.cash += hh.port - tax; hh.events.push([t, 'panicSell', Math.round(hh.port)]); hh.port = 0; hh.basis = 0;
+        hh.cash += hh.port - tax; hh.outCash = hh.port - tax; hh.events.push([t, 'panicSell', Math.round(hh.port)]); hh.port = 0; hh.basis = 0;
         hh.out = true; hh.backAt = t + (dd.stayOut ?? hh.traits.stayOut); hh.flags.panicSales++;
       }
-      if (hh.out) { hh.flags.monthsOut++; if (t >= hh.backAt) { const x = Math.max(0, hh.cash - buf * Ibase * hh.inc); hh.cash -= x; hh.out = false; invest(hh, x); hh.events.push([t, 'buyBack', Math.round(x)]); } }
+      if (hh.out) { hh.flags.monthsOut++; if (t >= hh.backAt) { const x0 = Math.max(0, hh.cash - buf * Ibase * hh.inc), x = saved ? Math.min(x0, hh.outCash) : x0; hh.cash -= x; hh.out = false; invest(hh, x); hh.events.push([t, 'buyBack', Math.round(x)]); } }
       if (hh.own) a.market += hh.size * (V - Vp);
       const di = hh.debt * p.creditRate / 12; hh.debt += di; a.spend += di;
       if (hh.own) {
@@ -284,8 +285,8 @@ export function simulateLives(w, p, L, traits, D = TEXTBOOK) {
         // income halves, one earner, and the next home (or rental) is half the size.
         if (hh.own) sale(hh, a, 'split'); else { moveCost(hh, a); hh.events.push([t, 'split', 0]); }
         const G = gross(hh, V); a.spend += G / 2;
-        for (const k of ['cash', 'port', 'basis', 'debt', 'arrears', 'drawnPort']) hh[k] /= 2;
-        hh.inc = 0.5; hh.size = 0.5; hh.earners = 1; hh.split = true;
+        for (const k of ['cash', 'port', 'basis', 'debt', 'arrears', 'drawnPort', 'outCash']) hh[k] /= 2;
+        hh.inc = 0.5; hh.size = 0.5; hh.earners = 1; hh.split = true; hh.flags.split = true;
       }
       if (!hh.own && L.nonRenew[t] && !L.move[t] && !L.split[t]) { moveCost(hh, a); hh.events.push([t, 'nonRenew', 0]); }
       if (hh.own && hh.missed >= p.missedForSale) sale(hh, a, 'cash');

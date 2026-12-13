@@ -141,7 +141,15 @@ export function writePile(dir, results, runId) {
 // ruler. gap: 100 houses, each the median pair of a 1-percentile bucket of buyer − renter, on a signed log ruler;
 // amber where the buyer won, blue where the renter won, dark where that pair's buyer lost the home.
 const WEALTH_EDGES = [-Infinity, 0, 25e3, 50e3, 100e3, 200e3, 400e3, 800e3, 1.6e6, 3.2e6, 6.4e6, Infinity];
-const GAP_EDGES = [-Infinity, -1e6, -5e5, -2.5e5, -1e5, -5e4, -1e4, 0, 1e4, 5e4, 1e5, 2.5e5, 5e5, 1e6, Infinity];
+// The gap ruler has equal-width bins so that the height of a stack is the density (review 2026-12-13: unequal bins
+// drew a false valley at $0). 24 bins between −R and +R plus one clamped tail bin at each end; R is the larger of the
+// 5th and 95th percentile of the gap, rounded up to a round figure.
+const NICE = [1.2, 1.5, 1.8, 2.4, 3, 4.8, 6, 9, 12];   // half-ranges whose twelfth is a round step; a label every fourth edge is round too
+function gapEdges(sorted) {
+  const q = f => Math.abs(sorted[Math.min(sorted.length - 1, Math.floor(f * sorted.length))] ?? 0), m = Math.max(q(0.05), q(0.95), 1);
+  const k = 10 ** Math.floor(Math.log10(m)), R = k * NICE.find(n => n * k >= m), step = R / 12;
+  return [-Infinity, ...Array.from({ length: 25 }, (_, i) => Math.round(-R + i * step)), Infinity];
+}
 const binOf = (edges, v) => { for (let i = 1; i < edges.length; i++) if (v < edges[i]) return i - 1; return edges.length - 2; };
 function quantViews(r, mode, Y) {
   const ps = r.pairs.filter(q => q.mode === mode && q.at[Y]);
@@ -153,10 +161,10 @@ function quantViews(r, mode, Y) {
     for (let i = 0; i < 50; i++) { const lo = Math.floor(i * xs.length / 50), hi = Math.max(lo, Math.floor((i + 1) * xs.length / 50) - 1), m = xs[(lo + hi) >> 1]; if (!m) continue; wealth.push([ten, binOf(WEALTH_EDGES, m.v), Math.round(m.v), 2 * m.q.k + code, ten === 'buy' && lost(m.q) ? 1 : 0]); }
   }
   const gx = ps.map(q => ({ q, v: (q.at[Y].buy - q.at[Y].rent) * q.toEndDollars })).sort((a, b) => a.v - b.v);
-  const gap = [];
+  const gap = [], GAP_EDGES = gapEdges(gx.map(x => x.v));
   for (let i = 0; i < 100; i++) { const lo = Math.floor(i * gx.length / 100), hi = Math.max(lo, Math.floor((i + 1) * gx.length / 100) - 1), m = gx[(lo + hi) >> 1]; if (!m) continue; gap.push([m.v > 0 ? 'buy' : 'rent', binOf(GAP_EDGES, m.v), Math.round(m.v), m.q.k, lost(m.q) ? 1 : 0]); }
   return {
     wealth100: { edges: WEALTH_EDGES.map(e => Number.isFinite(e) ? e : null), format: '[tenure, bin, dollars, household, lostHome, height]', houses: stack(wealth) },
-    gap100: { edges: GAP_EDGES.map(e => Number.isFinite(e) ? e : null), format: '[winner, bin, buyer − renter dollars, pair index, buyer lost the home, height]', houses: stack(gap) },
+    gap100: { edges: GAP_EDGES.map(e => Number.isFinite(e) ? e : null), bins: 'equal width; the first and last bin hold everything beyond the ruler', format: '[winner, bin, buyer − renter dollars, pair index, buyer lost the home, height]', houses: stack(gap) },
   };
 }

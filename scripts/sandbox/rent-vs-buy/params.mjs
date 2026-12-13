@@ -57,6 +57,7 @@ export const PARAMS = {
   lockoutDistressMonths:    A(48, [24, 84], 'after selling under missed payments: Fannie Mae\'s 4-year waiting period after a pre-foreclosure (short) sale used as the analogue'),
   prop13:          A('on', ['on', 'off'], 'California Constitution art. XIII A (Prop 13, 1978): tax on the purchase price, the assessed value rising at most 2% a year; applied to San Francisco purchases (all start years, a simplification for 1975–78 buyers)'),
   prop13Rate:      A(0.0115, [0.0105, 0.0125], 'California purchase-year rate: the 1% Prop 13 base plus typical voter-approved levies; San Francisco\'s secured rate is about 1.18% in recent years'),
+  downPaymentIn:   A('shares', ['shares', 'savings'], 'where the renter twin keeps the money a down payment would have taken: shares (the template videos and the plan), or a savings account at the 3-month Treasury bill rate (the check for the claim that the down payment in shares decides year 30); the monthly surplus still follows investShare'),
   stockShare:      A(1, [0.6, 1], 'share of each portfolio in the S&P 500, the rest in 10-year Treasuries (FRED GS10, duration-7.5 total return); 0.6 = the 60/40 check'),
   equityHaircut:   A(0, [0, 0.02], 'real return taken off US shares each year; 0.02 = the check that brings 1975–2026 US returns near long-run global equity returns'),
   todayFirstBlock: A('any', ['any', 'matchPR'], 'buying today: the first drawn block starts anywhere in history (any) or where the metro price-to-rent was within 10% of today\'s (matchPR, a check)'),

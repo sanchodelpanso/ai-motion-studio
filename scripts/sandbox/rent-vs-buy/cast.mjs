@@ -39,14 +39,14 @@ export const STORIES = [
     pick: x => x.q.metro === 'sf' && x.q.mode === 'cohort' && x.b.flags.refinances >= 2 && x.b.flags.cashOut > 0 && x.b.nwAt[30] != null },
 ];
 
-export function pickCast(hhFile) {
+export function pickCast(hhFile, stories = STORIES) {
   const H = new Map(hhFile.households.map(h => [h.id, h]));
   const all = hhFile.pairs.map(q => ({ q, b: H.get(`${q.id}-buy`), r: H.get(`${q.id}-rent`) }));
-  return STORIES.map(st => {
+  return stories.map(st => {
     const xs = all.filter(st.pick).filter(x => x.b.nwAt[st.at] != null).map(x => ({ x, g: x.b.nwAt[st.at] - x.r.nwAt[st.at] })).sort((a, b) => a.g - b.g || (a.x.q.id < b.x.q.id ? -1 : 1));
     if (!xs.length) throw new Error(`story ${st.key}: no pair`);
     const m = xs[(xs.length - 1) >> 1].x;
-    return { story: st.key, label: st.label, groupSize: xs.length, pairId: m.q.id, metro: m.q.metro, mode: m.q.mode, startDate: m.q.startDate, buy: m.b, rent: m.r };
+    return { story: st.key, label: st.label, groupSize: xs.length, of: st.of ? all.filter(st.of).length : null, pairId: m.q.id, metro: m.q.metro, mode: m.q.mode, startDate: m.q.startDate, buy: m.b, rent: m.r };
   });
 }
 

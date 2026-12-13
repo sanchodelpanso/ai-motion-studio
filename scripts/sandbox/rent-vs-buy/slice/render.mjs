@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Renders the 10-second look slice in headless Chrome: prepares slice-data.json from the stage 4 render pack and the
-// stage 5 cast, serves the repo on a local port, draws every frame with scene.js and writes JPEGs, frame timings and
+// Renders the 10-second look slice in headless Chrome: prepares slice-data.json from the stage 4 render pack (city,
+// pile and the crowd-rule hero pair in pack/heroes.json), serves the repo on a local port, draws every frame with scene.js and writes JPEGs, frame timings and
 // an MP4 to renders/sandbox/rent-vs-buy/slice/.
 //   node scripts/sandbox/rent-vs-buy/slice/render.mjs [--at 0,3,6.5,10] [--fps 30] [--w 1920 --h 1080]
 import fs from 'node:fs';
@@ -10,8 +10,6 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { values } from '../params.mjs';
-import { metroFutures, pairInputs } from '../stage2.mjs';
-import { simulateLives } from '../ledger.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), repo = path.resolve(here, '../../../..');
 const a = process.argv.slice(2), arg = (n, d) => { const i = a.indexOf(`--${n}`); return i < 0 ? d : a[i + 1]; };
@@ -24,27 +22,26 @@ fs.mkdirSync(path.join(out, 'frames'), { recursive: true });
 // ---- data for the scene ----------------------------------------------------------------------------------------
 const city = JSON.parse(fs.readFileSync(path.join(run, 'pack/detroit-city.json'), 'utf8'));
 const pileAll = JSON.parse(fs.readFileSync(path.join(run, 'pack/detroit-pile.json'), 'utf8'));
-const cast = JSON.parse(fs.readFileSync(path.join(repo, 'renders/sandbox/rent-vs-buy', `stage5-seed${p.seed}`, 'cast.json'), 'utf8'));
+const heroes = JSON.parse(fs.readFileSync(path.join(run, 'pack/heroes.json'), 'utf8')).heroes;
 const tk = JSON.parse(fs.readFileSync(path.join(run, 'ticks/detroit.json'), 'utf8')), dates = tk.history.dates;
 const YEARS = [2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010];
 const keep = city.houses.map((h, k) => [h, k]).filter(([h]) => YEARS.includes(Number(h[0].slice(0, 4))));
 const nF = city.frames.length, st = Buffer.from(city.state, 'base64'), br = Buffer.from(city.bright, 'base64');
 const state = new Uint8Array(keep.length * nF), bright = new Uint8Array(keep.length * nF);
 keep.forEach(([, k], i) => { state.set(st.subarray(k * nF, (k + 1) * nF), i * nF); bright.set(br.subarray(k * nF, (k + 1) * nF), i * nF); });
-// The hero pair is cast story A (Detroit, bought in 2006, lost the house); it takes the lots of that month's pair.
-const A = cast.pairs.find(x => x.story === 'A');
+// The hero pair is the crowd-rule Detroit 2006 pair whose buyer loses the house; it takes the lots of that month's pair.
+// An owner who owes more than the home is worth gets state 6, as in the city grid.
+const A = heroes.find(x => x.key === 'detroit-2006');
 const heroIndex = keep.map(([h], i) => [h, i]).filter(([h]) => h[0] === A.startDate).map(([, i]) => i);
-const inp = pairInputs(p, 'detroit', A.pairId, metroFutures('detroit', p)), res = simulateLives(inp.f, inp.pp, inp.life, inp.traits);
-const brightOf = (nw, s, t) => { if (s === 0) return 0; const r = nw / inp.f.cpiRel[t] / res.S0; return r <= 0 ? 1 : Math.max(1, Math.min(255, Math.round(255 * (Math.log2(r) - p.brightLogMin) / (p.brightLogMax - p.brightLogMin)))); };
-const heroSide = side => { const s = A.series.cast[side]; return { monthIndex0: dates.indexOf(A.startDate), state: s.state, bright: s.nw.map((v, t) => brightOf(v, s.state[t], t)) }; };
+const heroSide = side => { const s = A[side]; return { monthIndex0: dates.indexOf(A.startDate), state: s.state.map((v, t) => v === 1 && s.owed[t] > s.homeValue[t] ? 6 : v), bright: s.bright, homeValue: s.homeValue, owed: s.owed, savings: s.savings }; };
 const pile = pileAll.piles.cohort['10'].gap100;
 const data = {
   dates,
   city: { years: YEARS, houses: keep.map(([h]) => h), frames: nF, frameMonth0: dates.indexOf(city.frames[0]), state: Array.from(state), bright: Array.from(bright),
     heroIndex, hero: { buy: heroSide('buy'), rent: heroSide('rent') }, heroStart: dates.indexOf(A.startDate),
     monthIndex0: dates.indexOf(A.startDate), monthIndex1: dates.indexOf('2012-12') },
-  pile: { edges: pile.edges, houses: pile.houses, title: 'YEAR 10', sub: 'buyer minus renter, Detroit' },
-  source: { run: `stage4-seed${p.seed}`, cast: cast.run, hero: A.pairId },
+  pile: { edges: pile.edges, houses: pile.houses, title: 'YEAR 10', sub: 'buyer minus renter · Detroit' },
+  source: { run: `stage4-seed${p.seed}`, hero: A.pairId },
 };
 fs.writeFileSync(path.join(out, 'slice-data.json'), JSON.stringify(data));
 
