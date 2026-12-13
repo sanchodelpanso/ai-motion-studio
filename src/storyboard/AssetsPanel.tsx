@@ -10,6 +10,8 @@ import { chatInsert, onOpenAsset } from '../chat/context.ts';
 import { Overlay, useModalFocus } from './LookPicker.tsx';
 import { assetRef } from '../chat/refs.ts';
 import { andSpend } from '../agents/spend.ts';
+import { Tip } from './Sections.tsx';
+import { EmptyState } from './Navigation.tsx';
 import { assetsApi } from './api.ts';
 import { cutOutBackground, type CutMode, type CutOut } from './asset-image.ts';
 import { MAX_ASK_CHARS, MAX_ASSET_BYTES, needsFinish, type AssetChange, type AssetStatus } from './assets.ts';
@@ -500,7 +502,7 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
     <h2 className="visually-hidden" id="assets-h">{tr('Assets')}</h2>
     <div className="assets-top">
       <div className="tag-card assets-step">
-        <div className="field-label"><span className="assets-n">1</span>{tr('Propose from the script')}<span>{tr('a model reads every scene\'s narration and visuals')}</span></div>
+        <div className="field-label"><span className="assets-n">1</span><Tip label={tr('Propose from the script')} tip={tr('A model reads every scene\'s narration and visuals and lists the logos, photos and pictures the video needs.')} /></div>
         <input value={ask} maxLength={MAX_ASK_CHARS} onChange={e => setAsk(e.target.value)} aria-label={tr('What to look for')}
           placeholder={tr('Optional: what to look for, e.g. only the labs\' logos; also the founders\' faces')} />
         <EngineNote choice={choice} />
@@ -509,13 +511,12 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
         </div>
       </div>
       <div className="tag-card assets-step">
-        <div className="field-label"><span className="assets-n">2</span>{tr('Find the pictures')}<span>Simple Icons · Wikipedia · Wikimedia Commons · Openverse</span></div>
+        <div className="field-label"><span className="assets-n">2</span><Tip label={tr('Find the pictures')} tip={`${tr('Searched in')} Simple Icons, Wikipedia, Wikimedia Commons ${tr('and')} Openverse.${choice.vision ? '' : ` ${tr('This model cannot look at pictures: the likeliest by source and format is kept. Choose Claude, Codex or Gemini to have a model choose.')}`}`} /></div>
         <p className="hint">{accepted.length
           ? tr('{a} accepted · {r} with a picture · {f} to find', { a: accepted.length, r: ready.length, f: toFind.length })
           : tr('Accept the assets the video needs first.')}</p>
         <label className="asset-check"><input type="checkbox" checked={web && choice.engine === 'claude'} disabled={choice.engine !== 'claude'} onChange={e => setWeb(e.target.checked)} />
           {tr('Also search the web (Claude only, slower)')}</label>
-        {!choice.vision && <p className="hint">{tr('This model cannot look at pictures: the likeliest by source and format is kept. Choose Claude, Codex or Gemini to have a model choose.')}</p>}
         <div className="asset-actions">
           {job ? <>
             <span role="status">{job.kind === 'vector' ? tr('Redrawing as SVG…') : job.kind === 'generate' ? tr('Generating pictures on this Mac…') : tr('Finding pictures: {d} of {n}', { d: job.done.length + job.failed.length, n: job.assets.length })}{andSpend(job.cost)}</span>
@@ -529,9 +530,8 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
         {!!job?.failed.length && <ul className="asset-failures">{job.failed.map(f => <li key={f.asset}><b>{f.asset}</b>: {f.error}</li>)}</ul>}
       </div>
       <div className="tag-card assets-step">
-        <div className="field-label"><span className="assets-n">3</span>{tr('Finish and use')}</div>
-        <p className="hint">{tr('A logo is kept as an SVG, or a PNG with a transparent background: cut a picture out of its background here, or have a model redraw it as an SVG. Photos stay as they are.')}</p>
-        <p className="hint">{tr('Ready assets are drawn in the 2D look with pic(): every scene and thumbnail drawn from now on is told which ones there are.')}</p>
+        <div className="field-label"><span className="assets-n">3</span><Tip label={tr('Finish and use')} tip={tr('A logo is kept as an SVG, or a PNG with a transparent background: open an asset to cut it out of its background or have a model redraw it as an SVG. Photos stay as they are. Every scene and thumbnail made from now on is told which assets are ready.')} /></div>
+        <p className="hint">{tr('{r} of {a} accepted assets ready to use', { r: ready.length, a: accepted.length })}</p>
         <label className="asset-check"><input type="checkbox" checked={dark} onChange={e => setDark(e.target.checked)} />{tr('Show pictures on a dark backdrop')}</label>
       </div>
     </div>
@@ -541,7 +541,7 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
     {error && <p className="error" role="alert">{error}</p>}
     {message && <p className="hint" role="status">{message}</p>}
 
-    {!all.length && <div className="tag-empty"><p>{tr('No assets yet.')}</p><span>{tr('Propose them from the script, upload your own pictures (or drop them here), or add one by hand below.')}</span></div>}
+    {!all.length && <EmptyState icon={<ImagePlus />} title={tr('No assets yet')}>{tr('Propose them from the script, upload your own pictures (or drop them anywhere on this page), or add one by hand below.')}</EmptyState>}
     {!!all.length && !shown.length && <div className="tag-empty"><p>{view.all || view.folder === null ? tr('Every asset is in a folder.') : tr('“{f}” is empty.', { f: view.folder })}</p>
       <span>{tr('Upload pictures into it, or drag assets onto its name.')}</span></div>}
 

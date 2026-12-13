@@ -4771,3 +4771,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
   .sb .controls > .tc { display: none; }
   .sb .controls > .track-menu:not(.speed-menu) > summary, .sb .controls > .take-pick > button { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+/* The frame's "no take yet" tag, as a way to the Motion graph. */
+.sb .frame-tag.frame-tag-go { pointer-events: auto; cursor: pointer; border: 0; line-height: inherit; color: var(--cyan); }
+.sb .frame-tag.frame-tag-go:hover { color: var(--ink); }

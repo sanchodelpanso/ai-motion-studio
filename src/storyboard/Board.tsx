@@ -1437,7 +1437,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
               {still && <img className="still" src={stillsApi.url(doc.id, still.file)} alt={`${tr('Still of scene')} ${pad2(index + 1)}`} />}
               <canvas ref={guideCanvas} className="guides" aria-hidden="true" />
               <div className="frame-tag">{tr('SC')} {pad2(index + 1)} · {s.short.toUpperCase()}{frameSource}</div>
-              {frameMissing && <div className="frame-tag right">{frameMissing}</div>}
+              {/* a graph video's scene with no take yet: the tag is the way to stage it (same place, so nothing moves) */}
+              {frameMissing && (graphFrame && shownView === 'render' && !hasGraph && !show3d
+                ? <button type="button" className="frame-tag right frame-tag-go" onClick={() => openWorkspace('motion')} data-tooltip={tr('This scene has no take yet: it plays as its plan. Stage it in the Motion graph.')}>{tr('No take yet · Stage it')}</button>
+                : <div className="frame-tag right">{frameMissing}</div>)}
               {otherTake && <button type="button" className="frame-take-switch" onClick={() => playBlender(index, false)} title={tr('Play the scene’s other take in the render instead of its Blender take')}>
                 {hasGraph ? tr('Play its motion graph') : tr('Play its drawing')}</button>}
 

@@ -29,6 +29,13 @@ export const SKETCH_FONTS = [
 ];
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
+/** The text in the current font, cut at a word with an ellipsis to fit `max` px wide. */
+function fit(c: Ctx, text: string, max: number): string {
+  if (c.measureText(text).width <= max) return text;
+  const words = text.split(' ');
+  while (words.length > 1 && c.measureText(`${words.join(' ')}…`).width > max) words.pop();
+  return `${words.join(' ').replace(/[,;:.\s]+$/, '')}…`;
+}
 
 /**
  * A scene without an animatic: its title and camera, its beats with the current one lit as the scene plays, and
@@ -38,7 +45,7 @@ function textCard(c: Ctx, s: StoryScene, t: number) {
   const sec = t * durationOf(s), beats = beatsOf(s), now = beatAt(s, sec);
   c.fillStyle = '#121417'; c.fillRect(0, 0, FRAME_W, FRAME_H);
   c.fillStyle = '#E7E9EC'; c.font = '700 64px "Archivo Variable", Arial, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-  c.fillText(s.title, 120, 200);
+  c.fillText(fit(c, s.title, FRAME_W - 240), 120, 200);
   c.fillStyle = '#8C939C'; c.font = '500 24px "JetBrains Mono", Menlo, monospace';
   c.fillText(`${s.camera.shot} · ${s.camera.angle} · ${s.camera.move}`.toUpperCase().slice(0, 100), 120, 256);
   if (beats.length) {
@@ -49,14 +56,14 @@ function textCard(c: Ctx, s: StoryScene, t: number) {
       c.fillText(`${at.toFixed(1)}s`, 120, y);
       c.fillStyle = on ? '#F2F4F6' : at <= sec ? '#8C939C' : '#5E656E';
       c.font = `${on ? 700 : 400} 30px "Archivo Variable", Arial, sans-serif`;
-      c.fillText(what.slice(0, 80), 230, y);
+      c.fillText(fit(c, what, FRAME_W - 230 - 120), 230, y);
     });
   } else {
     c.font = '400 30px "Archivo Variable", Arial, sans-serif'; c.fillStyle = '#C4C9CF';
-    s.visuals.slice(0, 5).forEach((v, i) => c.fillText(`— ${v}`.slice(0, 90), 120, 350 + i * 54));
+    s.visuals.slice(0, 5).forEach((v, i) => c.fillText(fit(c, `— ${v}`, FRAME_W - 240), 120, 350 + i * 54));
   }
   const typed = s.type?.length ? s.type.filter(([at]) => at <= sec).at(-1)?.[1] : s.onScreen[Math.min(s.onScreen.length - 1, Math.floor(t * s.onScreen.length))];
-  if (typed) { c.fillStyle = '#E7E9EC'; c.font = '700 46px "Archivo Variable", Arial, sans-serif'; c.fillText(typed, 120, 808); }
+  if (typed) { c.fillStyle = '#E7E9EC'; c.font = '700 46px "Archivo Variable", Arial, sans-serif'; c.fillText(fit(c, typed, FRAME_W - 240), 120, 808); }
   c.fillStyle = '#2B3037'; c.fillRect(0, FRAME_H - 6, FRAME_W, 6);
   c.fillStyle = '#52D4E4'; c.fillRect(0, FRAME_H - 6, FRAME_W * t, 6);
 }
