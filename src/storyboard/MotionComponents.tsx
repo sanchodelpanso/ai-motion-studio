@@ -22,6 +22,8 @@ import { variationsOf } from './MotionVariations.tsx';
 import { Preview, forgetStills } from './MotionPreview.tsx';
 import { idOf } from './studio-model.ts';
 import { useUIState } from './ui-state.tsx';
+import { EmptyState } from './Navigation.tsx';
+import { Shapes } from 'lucide-react';
 import type { StoryboardDoc } from './types.ts';
 
 /** The Objects workspace's views, as the toolbar's tabs. */
@@ -33,7 +35,7 @@ export const OBJECTS_VIEWS: readonly { id: ObjectsView; label: string }[] = [
 ];
 export const isObjectsView = (v: unknown): v is ObjectsView => OBJECTS_VIEWS.some(x => x.id === v);
 
-export default function MotionComponents({ doc, index, onPick }: { doc: StoryboardDoc; index: number; onPick(i: number): void }) {
+export default function MotionComponents({ doc, index, onPick, onOpenMotion }: { doc: StoryboardDoc; index: number; onPick(i: number): void; onOpenMotion?(): void }) {
   const [data, setData] = useState<MotionView | null>(null);
   const [view, setView] = useUIState<ObjectsView>(doc.id, 'objects.view', 'studio', isObjectsView);
   const [selected, setSelected] = useUIState(doc.id, 'studio.selected', '');
@@ -122,7 +124,9 @@ export default function MotionComponents({ doc, index, onPick }: { doc: Storyboa
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [doc, rev]);
 
-  if (!data || !data.scenes.length) return data && doc.plan === 'graph' && doc.entities?.length ? <PlanKinds doc={doc} index={index} onPick={onPick} /> : null;
+  if (!data || !data.scenes.length) return !data ? null : doc.plan === 'graph' && doc.entities?.length ? <PlanKinds doc={doc} index={index} onPick={onPick} />
+    : <EmptyState icon={<Shapes />} title={tr('No objects yet')} {...(onOpenMotion && { action: { label: tr('Open the motion graph'), onClick: onOpenMotion } })}>
+      {tr('Objects are the things a scene\'s motion graph draws. They show here once a scene is written as a graph.')}</EmptyState>;
   const missing = entries.filter(e => !e.coded && !e.def.parts && e.uses.length);
   const showComponent = (type: string, own?: string) => { setSelected(own ? `${type}@${own}` : type); setView('studio'); };
   const note$ = note && <p className={`mg-note${note.error ? ' err' : ''}${view === 'studio' ? ' studio-toast' : ''}`} role="status">{note.text}{view === 'studio' && <button type="button" onClick={() => setNote(null)} aria-label={tr('Close')}>×</button>}</p>;

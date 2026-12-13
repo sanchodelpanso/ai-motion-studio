@@ -10,9 +10,9 @@
   --mono: 'DM Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
   /* The type scale: every interface text size is one of these steps, named for its use, in rem so the reader's
      browser font size applies. */
-  --text-micro: 0.625rem;    /* 10px: badges and counts */
-  --text-label: 0.6875rem;   /* 11px: uppercase labels, kickers, timecodes */
-  --text-caption: 0.75rem;   /* 12px: hints, captions, metadata */
+  --text-micro: 0.6875rem;   /* 11px: badges and counts */
+  --text-label: 0.75rem;     /* 12px: uppercase labels, kickers, timecodes */
+  --text-caption: 0.8125rem; /* 13px: hints, captions, metadata (12px read too small all day: 2026-12-13) */
   --text-ui: 0.8125rem;      /* 13px: controls and menus, the studio's base */
   --text-control: 0.875rem;  /* 14px: fields and primary buttons */
   --text-body: 0.9375rem;    /* 15px: reading text, the storyboard's base */

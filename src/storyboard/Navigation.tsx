@@ -1,5 +1,5 @@
 import { tr } from '../i18n/index.ts';
-import { createElement, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent as ReactFocusEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { Fragment, createElement, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent as ReactFocusEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 import { show3d } from './features.ts';
 import { AudioLines, Box, ClipboardList, Code, Diamond, Sparkles, Download, Film, GraduationCap, History, Image as ImageIcon, Images, Info, Mic, NotebookPen, Palette, PanelsTopLeft, PenLine, Shapes, ShieldCheck, Smartphone, TvMinimalPlay, Workflow, X, type LucideIcon } from 'lucide-react';
@@ -34,6 +34,15 @@ const LESSON_WORKSPACES: readonly Workspace[] = ['lesson', 'plan', 'motion', 'lo
  */
 export const shownWorkspaces = (doc?: Pick<StoryboardDoc, 'kind'>) => WORKSPACES.filter(w => (show3d() || w.id !== 'sequence')
   && (!doc || (doc.kind === 'lesson' ? LESSON_WORKSPACES.includes(w.id) : w.id !== 'lesson')));
+
+/** The rail's phases, a divider between each: making the video, its sound, what it is drawn with, publishing it, and
+ *  the pages about it (kept at the rail's foot). */
+const RAIL_GROUP: Record<Workspace, string> = {
+  lesson: 'make', plan: 'make', sketch: 'make', animatic: 'make', motion: 'make', sequence: 'make',
+  voice: 'sound', sound: 'sound', look: 'draw', objects: 'draw', assets: 'draw',
+  thumbnails: 'publish', tags: 'publish', shorts: 'publish', final: 'publish', export: 'publish',
+  production: 'about', history: 'about', technical: 'about',
+};
 
 const WORKSPACE_ICONS: Record<Workspace, LucideIcon> = {
   lesson: GraduationCap,
@@ -81,14 +90,14 @@ export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen, doc }:
       if (item && focused instanceof HTMLButtonElement && e.currentTarget.contains(focused)) showTip(focused, item);
       else setTip(null);
     }}>
-      {items.map(item => <button key={item.id} type="button" role="tab" id={`workspace-tab-${item.id}`}
+      {items.map((item, k) => <Fragment key={item.id}>{k > 0 && RAIL_GROUP[item.id] !== RAIL_GROUP[items[k - 1].id] && <span role="separator" className={`workspace-rail-sep${RAIL_GROUP[item.id] === 'about' ? ' last' : ''}`} />}<button type="button" role="tab" id={`workspace-tab-${item.id}`}
         aria-label={item.label} aria-selected={value === item.id} aria-controls={`workspace-panel-${item.id}`} tabIndex={value === item.id ? 0 : -1}
         aria-describedby={tip?.id === item.id ? 'workspace-rail-tooltip' : undefined}
         onPointerEnter={e => e.pointerType === 'mouse' && showTip(e.currentTarget, item)} onPointerLeave={() => setTip(null)}
         onFocus={e => e.currentTarget.matches(':focus-visible') && showTip(e.currentTarget, item)} onBlur={() => setTip(null)}
         onClick={() => onChange(item.id)} onKeyDown={e => { if (e.key === 'Escape') setTip(null); }}>
         {createElement(WORKSPACE_ICONS[item.id])}
-      </button>)}
+      </button></Fragment>)}
     </div>
     {tip && !detailsOpen && <span id="workspace-rail-tooltip" role="tooltip" className="workspace-rail-tooltip" style={{ top: tip.top, left: tip.left }}>{tip.label}</span>}
   </div>;
@@ -334,4 +343,17 @@ export function SceneStrip({ doc, index, onSelect, statuses, marks, counts, onCo
       </div>
     </div>
   </nav>;
+}
+
+/**
+ * A page with nothing to show yet: what goes here, in a line, and the one thing to do next. It sits where the page's
+ * content would, centred, so a blank page always says why it is blank.
+ */
+export function EmptyState({ icon, title, children, action }: { icon?: ReactNode; title: string; children?: ReactNode; action?: { label: string; onClick(): void } }) {
+  return <div className="empty-state" role="status">
+    {icon && <span className="empty-state-icon" aria-hidden="true">{icon}</span>}
+    <h2>{title}</h2>
+    {children && <p>{children}</p>}
+    {action && <button type="button" className="go" onClick={action.onClick}>{action.label}</button>}
+  </div>;
 }

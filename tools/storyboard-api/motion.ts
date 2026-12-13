@@ -358,7 +358,7 @@ export const motionRoutes: Routes = async (req, res, url, query) => {
         look: motion?.look ?? null, look3d: motion?.look3d ?? null, open: !motion || !Object.keys(motion.sequences).length,
         board: (doc.looks2d ?? []).filter(l => l.style).map(l => ({ look: l.id, name: l.name })),
         library: lib.filter(l => l.drawnAt).map(l => ({ look: { library: l.id, version: l.version }, name: `${l.name} ${l.version}` })),
-        worlds: (await listLooks3d()).map(l => ({ look: { library: l.id, version: 'v1', dim: '3d' }, name: l.name, notes: l.notes })),
+        worlds: (await listLooks3d()).map(l => ({ look: { library: l.id, version: 'v1', dim: '3d' }, name: l.name, notes: l.notes, palette: l.palette })),
       });
     }
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use GET or POST.' });

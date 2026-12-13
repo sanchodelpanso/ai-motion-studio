@@ -255,7 +255,7 @@ export interface MotionLooks {
   look: MotionDoc['look'] | null; look3d?: MotionDoc['look3d'] | null; open: boolean;
   board: { look: string; name: string }[];
   library: { look: { library: string; version: string }; name: string }[];
-  worlds: { look: { library: string; version: string; dim: '3d' }; name: string; notes: string }[];
+  worlds: { look: { library: string; version: string; dim: '3d' }; name: string; notes: string; palette?: string[] }[];
 }
 
 /** AI tag ideas and TubeBuddy scores. Neither results nor credentials are written to the storyboard. */

@@ -30,10 +30,16 @@ export function examplesFor(look: Look3D, type: string): Look3D['examples'] {
   return [...look.examples].sort((a, b) => near(b.type) - near(a.type));
 }
 
+/** The colours of a look's palette `const P = {…}`, in its order (the first eight), for a picker's swatches. */
+const paletteOf = (code: string): string[] => {
+  const m = /const P = \{([\s\S]*?)\};/.exec(code);
+  return m ? [...new Set(m[1].match(/#[0-9a-fA-F]{6}\b/g) ?? [])].slice(0, 8) : [];
+};
+
 /** The 3D looks in the library, by id, with their names and notes (what a storyboard can be made in). */
-export async function listLooks3d(): Promise<{ id: string; name: string; notes: string }[]> {
+export async function listLooks3d(): Promise<{ id: string; name: string; notes: string; palette: string[] }[]> {
   const ids = await readdir(path.join(ROOT, 'library', 'looks3d')).catch(() => [] as string[]);
-  const all = await Promise.all(ids.map(id => readLook3d(id).then(l => ({ id: l.id, name: l.name, notes: l.notes }), () => null)));
+  const all = await Promise.all(ids.map(id => readLook3d(id).then(l => ({ id: l.id, name: l.name, notes: l.notes, palette: paletteOf(l.style) }), () => null)));
   return all.filter((l): l is NonNullable<typeof l> => !!l).sort((a, b) => a.name.localeCompare(b.name));
 }
 /** Whether a motion graph is drawn in 3D: its look is a 3D look. */

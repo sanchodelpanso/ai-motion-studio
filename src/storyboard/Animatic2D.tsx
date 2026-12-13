@@ -10,7 +10,8 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type Keyboard
 import { codeHash } from '../look-renderer/renders.ts';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import { show3d } from './features.ts';
-import { exploreApi, look2dApi, planApi } from './api.ts';
+import { exploreApi, look2dApi, motionApi, planApi } from './api.ts';
+import { motionLookName } from './MotionLook.tsx';
 import { apiFetch, serverError } from '../api-fetch.ts';
 import { Change } from './ChangeView.tsx';
 import { PanelToggle } from './Navigation.tsx';
@@ -190,9 +191,26 @@ const stagingOf = (look: Look2D) => look.staging === 'free' ? tr('Staged anew in
  * library; clicked, it opens the Look panel to change it.
  */
 /** The look the 2D is produced in, opening the Look panel; `iconOnly`, just its icon, its card on hover saying which. */
-export function LookChip({ doc, open, onToggle, iconOnly }: { doc: StoryboardDoc; open: boolean; onToggle(): void; iconOnly?: boolean }) {
+export function LookChip({ doc, open, onToggle, iconOnly, graph }: { doc: StoryboardDoc; open: boolean; onToggle(): void; iconOnly?: boolean;
+  /** A motion graph video: the chip names the look its graphs are made in (the canvas looks are not its). */
+  graph?: boolean }) {
   const [seen, setSeen] = useState(false);
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
+  const [graphLook, setGraphLook] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (!graph) return;
+    let live = true;
+    motionApi.looks(doc.id).then(l => { if (live) setGraphLook(motionLookName(l.look, l)); }, () => { if (live) setGraphLook(null); });
+    return () => { live = false; };
+  }, [graph, doc.id, open]);
+  if (graph) {
+    const label = graphLook ? `${tr('Look')}: ${graphLook}` : graphLook === null ? tr('Pick the video’s look') : tr('Look');
+    return <button type="button" className={`panel-toggle${iconOnly ? ' head-icon' : ''}`} aria-expanded={open} aria-controls="look-panel" onClick={onToggle}
+      data-tooltip={label} {...(iconOnly && { 'aria-label': label })}>
+      <Palette />{!iconOnly && label}
+      {graphLook === null && <span className="panel-toggle-dot" aria-hidden="true" />}
+    </button>;
+  }
   if (!look) return <button type="button" className={`panel-toggle${iconOnly ? ' head-icon' : ''}`} aria-expanded={open} aria-controls="look-panel" onClick={onToggle}
     title={tr('Choose a look for the whole video')} {...(iconOnly && { 'aria-label': tr('Choose a look for the whole video') })}>
     <Palette />{!iconOnly && tr('No look yet')}

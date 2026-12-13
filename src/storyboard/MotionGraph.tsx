@@ -778,8 +778,8 @@ function MotionStart({ doc, index, data, agent, onWrite, onOpenLook, onProgress 
     </> : <p className="hint">{tr('This scene has no draft from the plan.')}</p>}
     <div className="mgc-actions">
       {data.look
-        ? <button type="button" className="btn" disabled={!scene || agent.busy} onClick={() => scene && onWrite(scene.id)}>{tr('Write scene {n} as a graph', { n: index + 1 })}</button>
-        : <button type="button" className="btn" onClick={onOpenLook}>{tr('Pick the look in Look & style')}</button>}
+        ? <button type="button" className="go" disabled={!scene || agent.busy} onClick={() => scene && onWrite(scene.id)}>{tr('Write scene {n} as a graph', { n: index + 1 })}</button>
+        : <button type="button" className="go" onClick={onOpenLook}>{tr('Pick the video’s look')}</button>}
       {data.look && <span className="hint">{tr('In')} {data.look} · {tr('about two minutes, some 20k tokens')} · <button type="button" className="link" onClick={onOpenLook}>{tr('Change the look')}</button></span>}
     </div>
     {!data.look && <p className="hint">{tr('The graph is written in the video\'s look, so it is picked first.')}</p>}

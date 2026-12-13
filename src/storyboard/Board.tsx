@@ -481,7 +481,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
   // The scenes drawn from their motion graphs (a take chosen to play), by scene id.
   const graphs = useMotionPlayback(doc.id);
   /** A video made as a motion graph (every new one is), or with scenes drawn from one: the Graph view has something to show. */
-  const graphBased = doc.plan === 'graph' || graphs.size > 0;
+  // Every video is a motion graph now: only one already drawn in a canvas look (made before graphs) plays the old way.
+  const graphBased = doc.plan === 'graph' || graphs.size > 0 || (doc.kind !== 'lesson' && !doc.looks2d?.length);
   /** The light knobs over the player (a 3D look's every light, tried on the video as it plays; kept or let go). */
   const [lightOpen, setLightOpen] = useState(false), [lookTab, setLookTab] = useState<'light' | 'palette'>('light');
   const has3d = useMemo(() => [...graphs.values()].some(g => g.played.seq.dim === '3d'), [graphs]);
@@ -643,8 +644,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
   /** The view the Camera button goes back to. */
   const beforeCamera = useRef<View>('render');
   const toggleCamera = () => { if (view === 'camera') setView(beforeCamera.current); else { beforeCamera.current = view; setView('camera'); } };
-  // A board planned as a graph with no 2D look of its own plays in the board's frame: its drafts and takes (MG-20).
-  const graphFrame = doc.plan === 'graph' && !produced;
+  // A motion graph video (graphBased) with no 2D look of its own plays in the board's frame: its drafts and takes (MG-20).
+  const graphFrame = graphBased && !produced;
   // The render of a video in a look plays in the 2D animatic's scene player, with the scene's take rail, beats and
   // comments, but for a scene playing its Blender take; the board's frame shows every other scene and view.
   const scenePlayer = shownView === 'render' && !graphFrame && !blender[index];
@@ -1212,7 +1213,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
         <BlenderMenu busy={blenderFrame.busy} onRender={renderFrame} disabledWhy={take3d ? undefined : tr('The scene at the playhead plays no 3D take: only a 3D take renders in Blender')} />
         {!!doc.looks2d?.find(l => l.id === doc.look2d)?.direction && <PanelToggle iconOnly panel="visual-language-panel" open={animaticPanel === 'language'} onToggle={() => toggleAnimaticPanel('language')} label={tr('Visual language')}
           icon={<BookOpen />} />}
-        <LookChip iconOnly doc={doc} open={animaticPanel === 'look'} onToggle={() => toggleAnimaticPanel('look')} />
+        <LookChip iconOnly doc={doc} graph={graphFrame} open={animaticPanel === 'look'} onToggle={() => toggleAnimaticPanel('look')} />
         {!!doc.look2d && <PanelToggle iconOnly panel="build-panel" open={animaticPanel === 'build'} onToggle={() => toggleAnimaticPanel('build')} label={tr('Build')}
           icon={BUILD_ICON} busy={!!look2d.job} busyTitle={tr('Building…')} count={scenesLeft(doc).length + scenesLeft(doc, { own: true }).length} countTitle={tr('Scenes left to draw')} />}
         {!!doc.look2d && <PanelToggle iconOnly panel="codex-review-panel" open={animaticPanel === 'review'} onToggle={() => toggleAnimaticPanel('review')} label={tr('Review')}
@@ -1615,9 +1616,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
         <VisualLanguagePanel doc={doc} index={index} run={look2d} onReplace={onReplace} />
       </SidePanel>}
       {workspace === 'animatic' && <SidePanel id="look-panel" kicker={tr('2D animatic')} title={tr('Look')} open={animaticPanel === 'look'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close the look panel')}>
-        <LookPanel doc={doc} run={look2d} onChoose={() => { setAnimaticPanel(''); openWorkspace('look'); }}
+        {graphFrame ? <><MotionLook doc={doc} onChanged={onRefresh} />{has3d && <div className="look-world"><div className="field-label">{tr('The 3D look’s palette')}</div>
+            <LookKnobs board={doc.id} compact only="palette" onTry={patch => { setLookTrial(doc.id, patch); invalidate(); }} onKept={invalidate} /></div>}</>
+        : <LookPanel doc={doc} run={look2d} onChoose={() => { setAnimaticPanel(''); openWorkspace('look'); }}
           world={has3d ? <div className="look-world"><div className="field-label">{tr('The 3D look’s palette')}</div>
-            <LookKnobs board={doc.id} compact only="palette" onTry={patch => { setLookTrial(doc.id, patch); invalidate(); }} onKept={invalidate} /></div> : undefined} />
+            <LookKnobs board={doc.id} compact only="palette" onTry={patch => { setLookTrial(doc.id, patch); invalidate(); }} onKept={invalidate} /></div> : undefined} />}
       </SidePanel>}
       {workspace === 'animatic' && <SidePanel id="video-comments-panel" kicker={tr('2D animatic')} title={`${tr('Comments')} · ${tr('Whole video')}`} open={animaticPanel === 'video-comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
         <CommentTabs agentCount={commentsOpen} reviewerCount={reviewersOpen}
@@ -1745,7 +1748,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
       <div id="workspace-panel-objects" role="tabpanel" aria-labelledby="workspace-tab-objects" hidden={workspace !== 'objects'}>
       <ViewToolbar<ObjectsView> tabs={{ id: 'objects-view', label: tr('Objects views'), items: OBJECTS_VIEWS, value: objectsView, onChange: setObjectsView }} helpLabel={tr('About the Objects workspace')}
         help={tr('The motion graph\'s components. Studio: the list of what is built and what is still to build on the left; the component live in the middle, on its own or in its scene, with a rig (sliders for its channels, fields for its params), its poses and moves, and pins to point at something; on the right the Agent (asks for a change with the picture, the rig and the pins sent along, and takes each change back), its Specs and its Perf. Catalog: every type as a still, to pick one. Scene context: each scene played with its nodes on a timeline; anything drawn live there opens at the bottom, and can be timed.')} />
-        {workspace === 'objects' && <MotionComponents doc={doc} index={index} onPick={pick} />}
+        {workspace === 'objects' && <MotionComponents doc={doc} index={index} onPick={pick} onOpenMotion={() => openWorkspace('motion')} />}
         {workspace === 'objects' && objectsView === 'grid' && <ObjectsPanel doc={doc} onRefresh={onRefresh} />}
       </div>
 
@@ -1764,8 +1767,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
           : tr('The look the video is produced in. Choose or write one, try it in 2D on this video\'s scenes, then produce it in the 2D animatic tab. The mock stays as it is: it is the blocking.')} />
       {planWarning}
       <section id="look-view-panel-2d" role="tabpanel" aria-labelledby="look-view-tab-2d" hidden={lookView !== '2d'}>
-        {doc.plan === 'graph' && workspace === 'look' && <MotionLook doc={doc} onChanged={onRefresh} />}
-        <Look2DTries doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={goTo} onUseForVideo={useForVideo} />
+        {graphFrame && workspace === 'look' && <MotionLook doc={doc} onChanged={onRefresh} />}
+        {!graphFrame && <Look2DTries doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={goTo} onUseForVideo={useForVideo} />}
       </section>
       {ON_3D && <section id="look-view-panel-3d" role="tabpanel" aria-labelledby="look-view-tab-3d" hidden={lookView !== '3d'}>
         <LookTestPanel doc={doc} artDirection={notes} playhead={() => T.current} onPatch={onPatch} onRefresh={onRefresh} onSeekTime={seekTo}
