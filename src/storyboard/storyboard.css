@@ -4808,3 +4808,57 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .overview-steps li.done .overview-text strong { color: var(--soft); }
 .sb .overview-go { pointer-events: none; white-space: nowrap; }
 .sb .overview-chev { width: 18px; height: 18px; color: var(--muted); }
+
+/* ── Storyboards page: Recent as cards, the library as a list (or smaller cards), series that fold ── */
+.sb .boards-library-head { display: flex; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.sb .boards-library-head h2 { margin: 0 auto 0 0; font: 700 var(--text-title)/1.2 var(--display); letter-spacing: -0.01em; color: var(--ink); text-transform: none; }
+.sb .boards-sort select { height: 32px; padding: 0 28px 0 10px; border-radius: 8px; }
+.sb .boards-layout button { display: grid; place-items: center; width: 34px; height: 30px; padding: 0; }
+.sb .boards-layout svg { width: 16px; height: 16px; }
+.sb .boards-page { gap: 22px; }
+.sb .boards-section { gap: 8px; }
+/* series and "Not in a series" headings: readable titles with their count, a chevron to fold a series */
+.sb .series-head h2, .sb .boards-section h2.series-head-plain { font: 600 var(--text-body, 15px)/1.3 var(--display); letter-spacing: 0; text-transform: none; color: var(--text); display: flex; align-items: baseline; gap: 10px; }
+.sb .series-fold { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 4px; margin-left: -4px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.sb .series-fold:hover { background: var(--raised); }
+.sb .series-chev { width: 16px; height: 16px; color: var(--muted); transition: transform .15s; transform: rotate(90deg); }
+.sb .series-fold[aria-expanded="false"] .series-chev { transform: none; }
+.sb .series-n { color: var(--muted); font: 400 var(--text-caption) var(--mono); }
+.sb .series-fold .series-n { margin-left: 4px; }
+/* smaller cards in the library grid (Recent keeps its big ones) */
+.sb .boards-grid:not(.recent):not(.as-list) { grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 14px; }
+.sb .boards-grid:not(.recent) .board-card-blank { font-size: 34px; }
+/* the list: one row a board — picture, title and what it is about, then its numbers, then its menu */
+.sb .boards-grid.as-list { grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: visible; background: var(--panel); }
+.sb .boards-grid.as-list .board-card { border: 0; border-radius: 0; background: none; overflow: visible; }
+.sb .boards-grid.as-list .board-card + .board-card { border-top: 1px solid var(--line-soft, var(--line)); }
+.sb .boards-grid.as-list .board-card:hover { background: var(--panel2); }
+.sb .boards-grid.as-list .board-card-link { grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 14px; padding: 8px 52px 8px 10px; }
+.sb .boards-grid.as-list .board-card-picture { width: 96px; border: 1px solid var(--line); border-radius: 6px; }
+.sb .boards-grid.as-list .board-card-blank { font-size: 20px; }
+.sb .boards-grid.as-list .board-card-text { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 20px; row-gap: 2px; padding: 0; align-items: center; }
+.sb .boards-grid.as-list .board-card-text > strong { grid-column: 1; -webkit-line-clamp: 1; font-size: var(--text-ui); }
+.sb .boards-grid.as-list .board-card-kicker, .sb .boards-grid.as-list .board-card-series, .sb .boards-grid.as-list .error { grid-column: 1; }
+.sb .boards-grid.as-list .board-card-meta { grid-column: 2; grid-row: 1 / span 2; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb .boards-grid.as-list .board-card-tab { display: none; }
+.sb .boards-grid.as-list .board-card-menu { right: 10px; bottom: auto; top: 50%; transform: translateY(-50%); }
+.sb .boards-grid.as-list .board-card-menu .board-actions-menu { bottom: auto; top: calc(100% + 4px); }
+@media (max-width: 1100px) { .sb .boards-grid.as-list .board-card-text { grid-template-columns: minmax(0, 1fr) 200px; } }
+/* a card's numbers joined with dots; the list's in aligned columns */
+.sb .board-card-meta > span.blank { display: none; }
+.sb .board-card-meta > span:not(.blank) ~ span:not(.blank)::before { content: " · "; }
+.sb .boards-grid.as-list .board-card-text { grid-template-columns: minmax(0, 1fr) auto; }
+.sb .boards-grid.as-list .board-card-meta { display: grid; grid-template-columns: 40px 76px 48px 136px; column-gap: 12px; overflow: visible; }
+.sb .boards-grid.as-list .board-card-meta > span { display: block; text-align: right; white-space: nowrap; }
+.sb .boards-grid.as-list .board-card-meta > span::before { content: none !important; }
+.sb .boards-grid.as-list .board-card-meta > .m-when { text-align: left; }
+@media (max-width: 1100px) { .sb .boards-grid.as-list .board-card-meta { grid-template-columns: 40px 76px 48px; } .sb .boards-grid.as-list .m-when { display: none; } }
+.sb .boards-grid.as-list .board-card-link { grid-template-columns: 72px minmax(0, 1fr); padding-block: 5px; gap: 12px; }
+.sb .boards-grid.as-list .board-card-picture { width: 72px; border-radius: 5px; }
+.sb .boards-grid.as-list .board-card-blank { font-size: 16px; }
+/* centred without a transform: a transform would trap the open menu under the rows after it */
+.sb .boards-grid.as-list .board-card-menu { transform: none; top: calc(50% - 15px); }
+.sb .boards-grid.as-list .board-card-menu[open] { z-index: 31; }
+.sb .boards-grid.as-list .board-card:has(.board-card-menu[open]) { z-index: 31; }
+/* Recent is one row of four on a laptop and up, never three and a stray one */
+@media (min-width: 900px) { .sb .boards-grid.recent { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

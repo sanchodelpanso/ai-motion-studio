@@ -3,7 +3,7 @@
 // on the tab it was last on. Series (tools/series-store.ts) group boards into their own sections, in series order.
 import TitleEditor from './TitleEditor.tsx';
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
-import { Ellipsis, FolderPlus } from 'lucide-react';
+import { ChevronRight, Ellipsis, FolderPlus, LayoutGrid, List as ListIcon } from 'lucide-react';
 import { lang, tr, trn } from '../i18n/index.ts';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { motionScene } from '../mg/playback.ts';
@@ -28,6 +28,16 @@ const KIND_KEY = 'cs-motion.boards.kind';
 const KINDS: { id: Kind; label: string }[] = [{ id: 'all', label: tr('All') }, { id: 'video', label: tr('Video') }, { id: 'interactive', label: tr('Interactive') }];
 const kindOf = (b: StoryboardSummary): Exclude<Kind, 'all'> => b.kind === 'lesson' ? 'interactive' : 'video';
 const keptKind = (): Kind => { try { const k = localStorage.getItem(KIND_KEY); return KINDS.some(x => x.id === k) ? k as Kind : 'all'; } catch { return 'all'; } };
+/** How the library below Recent is shown, and in what order: kept in this browser. */
+type Layout = 'list' | 'grid';
+type Sort = 'edited' | 'title' | 'length';
+const LAYOUT_KEY = 'cs-motion.boards.layout', SORT_KEY = 'cs-motion.boards.sort', FOLDED_KEY = 'cs-motion.boards.folded';
+const kept = <T extends string>(key: string, ok: readonly T[], fallback: T): T => { try { const v = localStorage.getItem(key) as T; return ok.includes(v) ? v : fallback; } catch { return fallback; } };
+const keep = (key: string, v: string) => { try { localStorage.setItem(key, v); } catch { /* not kept */ } };
+const SORTS: { id: Sort; label: string }[] = [{ id: 'edited', label: tr('Last edited') }, { id: 'title', label: tr('Title') }, { id: 'length', label: tr('Length') }];
+const sorter = (sort: Sort) => (a: StoryboardSummary, b: StoryboardSummary) => sort === 'title' ? a.title.localeCompare(b.title)
+  : sort === 'length' ? (b.duration ?? 0) - (a.duration ?? 0) || a.title.localeCompare(b.title)
+  : (b.updated ?? 0) - (a.updated ?? 0) || a.title.localeCompare(b.title);
 const boardUrl = (name: string) => `/storyboard.html?board=${encodeURIComponent(name)}`;
 
 // How long ago, in the interface language (not the system's): "5 min. ago", "5 мин. назад".
@@ -116,12 +126,13 @@ function BoardCard({ board, opened, onDelete, onRename, onSeries, inSeries, seri
   const [renaming, setRenaming] = useState(false);
   const tab = opened ? lastTab(board.name) : undefined;
   const close = (e: MouseEvent) => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; };
-  const meta = [
-    inSeries ? `${inSeries.place}/${inSeries.count}` : '',
-    trn(board.scenes, '{n} scene', '{n} scenes'),
-    board.duration ? length(board.duration) : '',
-    opened ? tr('opened {when}', { when: ago(opened) }) : board.updated ? tr('edited {when}', { when: ago(board.updated) }) : '',
-  ].filter(Boolean).join(' · ');
+  // Its numbers, each its own column in the list (blank ones keep their place there), joined with dots on a card.
+  const meta: [string, string][] = [
+    ['place', inSeries ? `${inSeries.place}/${inSeries.count}` : ''],
+    ['scenes', trn(board.scenes, '{n} scene', '{n} scenes')],
+    ['length', board.duration ? length(board.duration) : ''],
+    ['when', opened ? tr('opened {when}', { when: ago(opened) }) : board.updated ? tr('edited {when}', { when: ago(board.updated) }) : ''],
+  ];
   return <li className="board-card">
     {(() => {
       const content = <>
@@ -130,7 +141,7 @@ function BoardCard({ board, opened, onDelete, onRename, onSeries, inSeries, seri
         {renaming ? <TitleEditor value={board.title} onSave={onRename} onDone={() => setRenaming(false)} /> : <strong>{board.title}</strong>}
         {board.kicker && <span className="board-card-kicker">{board.kicker}</span>}
         {seriesTitle && !inSeries && <span className="board-card-series">{seriesTitle}</span>}
-        <span className="board-card-meta">{meta}</span>
+        <span className="board-card-meta">{meta.map(([k, v]) => <span key={k} className={`m-${k}${v ? '' : ' blank'}`}>{v}</span>)}</span>
         {tab && <span className="board-card-tab">{tr('Opens in')} {tab}</span>}
         {board.error && <span className="error">{board.error}</span>}
       </span>
@@ -207,12 +218,12 @@ function SeriesDialog({ ask, series, onClose, onDone }: { ask: SeriesAsk; series
 }
 
 /** A series' heading row: its title, how many boards and how long they run together, and its menu. */
-function SeriesHead({ series, boards, onRename, onDelete }: { series: Series; boards: StoryboardSummary[]; onRename(): void; onDelete(): void }) {
+function SeriesHead({ series, boards, folded, onFold, onRename, onDelete }: { series: Series; boards: StoryboardSummary[]; folded: boolean; onFold(): void; onRename(): void; onDelete(): void }) {
   const total = boards.reduce((t, b) => t + (b.duration ?? 0), 0);
   const close = (e: MouseEvent) => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; };
   return <div className="series-head">
-    <h2 id={`series-${series.id}`}>{series.title} · {series.boards.length}{total ? ` · ${length(total)}` : ''}</h2>
-    {series.plan && <span className="series-plan" title={tr('Where the series\' plan is written')}>{series.plan}</span>}
+    <h2 id={`series-${series.id}`}><button type="button" className="series-fold" aria-expanded={!folded} onClick={onFold} title={series.plan ? `${tr('Plan')}: ${series.plan}` : undefined}>
+      <ChevronRight className="series-chev" aria-hidden="true" />{series.title}<span className="series-n">{trn(series.boards.length, '{n} storyboard', '{n} storyboards')}{total ? ` · ${length(total)}` : ''}</span></button></h2>
     <details className="dropdown board-card-menu series-menu">
       <summary aria-label={`${tr('Actions for')} ${series.title}`} title={tr('More')}><Ellipsis /></summary>
       <div className="board-actions-menu">
@@ -237,6 +248,12 @@ export default function StoryboardsPage() {
   const file = useRef<HTMLInputElement>(null);
   const [series, setSeries] = useState<Series[]>([]);
   const [seriesAsk, setSeriesAsk] = useState<SeriesAsk | null>(null);
+  const [layout, setLayoutState] = useState<Layout>(() => kept(LAYOUT_KEY, ['list', 'grid'] as const, 'list'));
+  const [sort, setSortState] = useState<Sort>(() => kept(SORT_KEY, ['edited', 'title', 'length'] as const, 'edited'));
+  const setLayout = (v: Layout) => { setLayoutState(v); keep(LAYOUT_KEY, v); };
+  const setSort = (v: Sort) => { setSortState(v); keep(SORT_KEY, v); };
+  const [folded, setFolded] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem(FOLDED_KEY) ?? '[]'); } catch { return []; } });
+  const fold = (id: string) => setFolded(f => { const next = f.includes(id) ? f.filter(x => x !== id) : [...f, id]; keep(FOLDED_KEY, JSON.stringify(next)); return next; });
   const load = useCallback(() => Promise.all([
     boardApi.list().then(setBoards, e => setError((e as Error).message)),
     boardApi.series().then(setSeries, e => setError((e as Error).message)),
@@ -261,8 +278,8 @@ export default function StoryboardsPage() {
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return [...(boards ?? [])].filter(b => ofKind(b) && (q ? `${b.title} ${b.kicker ?? ''} ${seriesOf.get(b.name)?.title ?? ''}`.toLowerCase().includes(q) : !seriesOf.has(b.name)))
-      .sort((a, b) => (b.updated ?? 0) - (a.updated ?? 0) || a.title.localeCompare(b.title));
-  }, [boards, query, ofKind, seriesOf]);
+      .sort(sorter(sort));
+  }, [boards, query, ofKind, seriesOf, sort]);
   /** The series sections: each with its boards of the kind shown, in series order. An empty series shows under All only. */
   const groups = useMemo(() => {
     const by = new Map((boards ?? []).map(b => [b.name, b]));
@@ -387,14 +404,25 @@ export default function StoryboardsPage() {
             <h2 id="recent-h">{tr('Recent')}</h2>
             <ul className="boards-grid recent">{recent.map(r => card(r.board, { opened: r.at }))}</ul>
           </section>}
-          {!query && groups.map(g => <section key={g.series.id} className="boards-section series-section" aria-labelledby={`series-${g.series.id}`}>
-            <SeriesHead series={g.series} boards={g.boards} onRename={() => setSeriesAsk({ mode: 'rename', series: g.series })} onDelete={() => removeSeries(g.series)} />
-            {g.boards.length ? <ul className="boards-grid">{g.boards.map(b => card(b, { inSeries: { place: g.series.boards.indexOf(b.name) + 1, count: g.series.boards.length, move: by => moveIn(g.series, b.name, by), leave: () => leave(g.series, b.name) } }))}</ul>
+          {/* the library: every board, in its series or not, as a list or as cards */}
+          <div className="boards-library-head">
+            <h2>{query ? tr('Found {n}', { n: shown.length }) : tr('Library')}</h2>
+            <label className="boards-sort"><span className="visually-hidden">{tr('Sort by')}</span>
+              <select value={sort} onChange={e => setSort(e.target.value as Sort)} aria-label={tr('Sort by')}>{SORTS.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}</select></label>
+            <span className="seg-btns boards-layout" role="radiogroup" aria-label={tr('Show as')}>
+              <button type="button" role="radio" aria-checked={layout === 'list'} aria-label={tr('List')} data-tooltip={tr('List')} onClick={() => setLayout('list')}><ListIcon /></button>
+              <button type="button" role="radio" aria-checked={layout === 'grid'} aria-label={tr('Cards')} data-tooltip={tr('Cards')} onClick={() => setLayout('grid')}><LayoutGrid /></button>
+            </span>
+          </div>
+          {!query && groups.map(g => <section key={g.series.id} className={`boards-section series-section${folded.includes(g.series.id) ? ' folded' : ''}`} aria-labelledby={`series-${g.series.id}`}>
+            <SeriesHead series={g.series} boards={g.boards} folded={folded.includes(g.series.id)} onFold={() => fold(g.series.id)} onRename={() => setSeriesAsk({ mode: 'rename', series: g.series })} onDelete={() => removeSeries(g.series)} />
+            {folded.includes(g.series.id) ? null : g.boards.length ? <ul className={`boards-grid${layout === 'list' ? ' as-list' : ''}`}>{g.boards.map(b => card(b, { inSeries: { place: g.series.boards.indexOf(b.name) + 1, count: g.series.boards.length, move: by => moveIn(g.series, b.name, by), leave: () => leave(g.series, b.name) } }))}</ul>
               : <p className="hint">{tr('No storyboard in it yet: choose Series… in a storyboard\'s menu to add it.')}</p>}
           </section>)}
           <section className="boards-section" aria-labelledby="all-h">
-            <h2 id="all-h">{query ? tr('Found {n}', { n: shown.length }) : `${groups.length ? tr('Not in a series') : kind === 'video' ? tr('Videos') : kind === 'interactive' ? tr('Interactive') : tr('All storyboards')} · ${groups.length ? shown.length : counts[kind]}`}</h2>
-            {shown.length ? <ul className="boards-grid">{shown.map(b => card(b))}</ul>
+            {!query && <div className="series-head"><h2 id="all-h"><button type="button" className="series-fold" aria-expanded={!folded.includes('-loose')} onClick={() => fold('-loose')}>
+              <ChevronRight className="series-chev" aria-hidden="true" />{groups.length ? tr('Not in a series') : kind === 'video' ? tr('Videos') : kind === 'interactive' ? tr('Interactive') : tr('All storyboards')}<span className="series-n">{trn(groups.length ? shown.length : counts[kind], '{n} storyboard', '{n} storyboards')}</span></button></h2></div>}
+            {!query && folded.includes('-loose') ? null : shown.length ? <ul className={`boards-grid${layout === 'list' ? ' as-list' : ''}`}>{shown.map(b => card(b))}</ul>
               : groups.length && !query ? <p className="hint">{tr('Every storyboard is in a series.')}</p>
               : query ? <p className="hint">{tr('No storyboard matches “{query}”.', { query: query.trim() })} <button type="button" className="link" onClick={() => setQuery('')}>{tr('Clear search')}</button></p>
               : <p className="hint">{kind === 'interactive' ? tr('No interactive storyboard yet: New lesson makes one.') : tr('No video storyboard yet.')}</p>}
