@@ -1,5 +1,6 @@
 import { tr } from '../i18n/index.ts';
 import { useState } from 'react';
+import { RefreshCw, TimerReset, Trash2 } from 'lucide-react';
 import { voiceApi } from '../voice/api.ts';
 import { planApi } from './api.ts';
 import { isPause, newPartId, pad2, pauseSeconds, timecode, type NarrationItem, type StoryboardDoc, type StoryScene } from './types.ts';
@@ -84,25 +85,28 @@ export default function VoiceSection({ doc, scene, index, busy, ready, playable,
     </div>
     <p className="hint">{(scene.end - scene.start).toFixed(2)} s · {playable ? tr('Audio ready') : onRecord ? tr('Record and place its lines to hear this section') : tr('Generate audio after editing to hear this section')}{proposal ? tr(' · Suggested wording — review and save below') : ''}</p>
     <div className="section-parts">
-      {items.map((n, i) => <div className={`section-part${isPause(n) ? ' pause' : ''}`} key={n.id}>
-        <label><span className="field-label">{isPause(n) ? tr('Visual pause') : `Spoken part ${i + 1}`}</span>
-          <textarea aria-label={`${isPause(n) ? 'Pause' : 'Narration'} ${n.id} in section ${index + 1}`} rows={isPause(n) ? 1 : 2} disabled={locked}
-            value={isPause(n) ? n.pause : n.say} onChange={e => update(i, isPause(n) ? { ...n, pause: e.target.value } : { ...n, say: e.target.value })} />
-        </label>
-        {isPause(n) && <label className="pause-seconds">{tr('Seconds')} <input type="number" min="0.3" max="20" step="0.1" disabled={locked} value={pauseSeconds(n)} onChange={e => update(i, { ...n, seconds: Number(e.target.value) })} /></label>}
-        <div className="actions">
-          {!isPause(n) && onSpeakPart && (() => {
-            const changedWords = edited().includes(n.id);
-            return <button className={changedWords ? undefined : 'quiet'} disabled={locked || !n.say.trim() || (!onRecord && !ready)} onClick={() => revoice(n)}
-              title={changedWords ? tr('Saves the narration and speaks only this part again; the rest of the section keeps its audio') : tr('Speaks only this part again')}>
-              {changedWords ? tr('Save & revoice') : tr('Revoice')}</button>;
-          })()}
-          {!isPause(n) && <button className="quiet" disabled={locked} onClick={() => {
-            const next = [...items]; next.splice(i + 1, 0, { id: newPartId(items.map(n => n.id)), pause: 'Let the visual land', seconds: 0.8, reason: 'observe' }); edit(next);
-          }}>{tr('Add pause after')}</button>}
-          <button className="quiet" disabled={locked} onClick={() => edit(items.filter((_, k) => k !== i))} aria-label={`Remove ${n.id} from section ${index + 1}`}>{tr('Remove')}</button>
+      {items.map((n, i) => {
+        const changedWords = !isPause(n) && edited().includes(n.id);
+        return <div className={`section-part${isPause(n) ? ' pause' : ''}`} key={n.id}>
+        {/* The part's label, then its actions as icons: shown on hover, always there (nothing moves), the changed-words revoice spelled out. */}
+        <div className="section-part-head">
+          <span className="field-label">{isPause(n) ? tr('Visual pause') : `${tr('Spoken part')} ${i + 1}`}</span>
+          <span className="section-part-actions">
+            {!isPause(n) && onSpeakPart && (changedWords
+              ? <button type="button" className="go small" disabled={locked || !n.say.trim() || (!onRecord && !ready)} onClick={() => revoice(n)}
+                title={tr('Saves the narration and speaks only this part again; the rest of the section keeps its audio')}>{tr('Save & revoice')}</button>
+              : <button type="button" className="icon-btn" disabled={locked || !n.say.trim() || (!onRecord && !ready)} onClick={() => revoice(n)}
+                aria-label={tr('Revoice')} data-tooltip={tr('Revoice: speak only this part again')}><RefreshCw /></button>)}
+            {!isPause(n) && <button type="button" className="icon-btn" disabled={locked} aria-label={tr('Add pause after')} data-tooltip={tr('Add a visual pause after this part')} onClick={() => {
+              const next = [...items]; next.splice(i + 1, 0, { id: newPartId(items.map(n => n.id)), pause: 'Let the visual land', seconds: 0.8, reason: 'observe' }); edit(next);
+            }}><TimerReset /></button>}
+            <button type="button" className="icon-btn danger" disabled={locked} onClick={() => edit(items.filter((_, k) => k !== i))} aria-label={`${tr('Remove')} ${n.id}`} data-tooltip={tr('Remove this part')}><Trash2 /></button>
+          </span>
         </div>
-      </div>)}
+        <textarea aria-label={`${isPause(n) ? 'Pause' : 'Narration'} ${n.id} in section ${index + 1}`} rows={isPause(n) ? 1 : 2} disabled={locked}
+          value={isPause(n) ? n.pause : n.say} onChange={e => update(i, isPause(n) ? { ...n, pause: e.target.value } : { ...n, say: e.target.value })} />
+        {isPause(n) && <label className="pause-seconds">{tr('Seconds')} <input type="number" min="0.3" max="20" step="0.1" disabled={locked} value={pauseSeconds(n)} onChange={e => update(i, { ...n, seconds: Number(e.target.value) })} /></label>}
+      </div>; })}
     </div>
     <div className="actions">
       <button className="quiet" disabled={locked} onClick={() => edit([...items, { id: newPartId(items.map(n => n.id)), say: '' }])}>{tr('Add spoken part')}</button>

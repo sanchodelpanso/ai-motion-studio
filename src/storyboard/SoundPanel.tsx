@@ -41,8 +41,8 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
       <div className="sound-provider">
         <div className="field-label">{tr('Generate with')}<span>{tr('Choose before each take; uploads are always available')}</span></div>
         <div className="seg-btns" role="radiogroup" aria-label={tr('Audio generator')}>
-          <button role="radio" aria-checked={provider === 'local'} onClick={() => setProvider('local')}>{tr('Local · Stable Audio 3')}</button>
-          <button role="radio" aria-checked={provider === 'elevenlabs'} onClick={() => setProvider('elevenlabs')}>{tr('ElevenLabs')}</button>
+          <button role="radio" aria-checked={provider === 'local'} onClick={() => setProvider('local')} data-tooltip={tr('Runs locally with Stable Audio 3 Medium on Apple Silicon. Tracks longer than 6:20 use a loopable bed.')}>{tr('Local · Stable Audio 3')}</button>
+          <button role="radio" aria-checked={provider === 'elevenlabs'} onClick={() => setProvider('elevenlabs')} data-tooltip={tr('Uses your ElevenLabs API credits. Set the API key in Settings (⚙); it stays on the server and is never sent to the browser.')}>{tr('ElevenLabs')}</button>
         </div>
         {selected && !selected.ready && <p className="hint warn-text">{selected.problem}
           {selected.install && <> <button type="button" className="btn compact" onClick={() => openSetup('stable-audio')}>{tr('Install…')}</button></>}</p>}
@@ -54,8 +54,6 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
         <label className="vfield"><span className="field-label">{tr('Music direction')}<span>{tr('Instrumental is enforced for generated music')}</span></span>
           <textarea rows={3} value={musicPrompt} onChange={e => setMusicPrompt(e.target.value)} maxLength={4100} placeholder={tr('Warm minimal electronic underscore, restrained percussion, curious and precise…')} />
         </label>
-        {provider === 'local' && <p className="hint">{tr('Runs locally with Stable Audio 3 Medium on Apple Silicon. Tracks longer than 6:20 use a loopable bed.')}</p>}
-        {provider === 'elevenlabs' && <p className="hint">{tr('Uses your ElevenLabs API credits. Set the API key in Settings (⚙); it stays on the server and is never sent to the browser.')}</p>}
         <div className="actions">
           <button className="go" disabled={!selected?.ready || !!busy || !musicPrompt.trim()} onClick={() => work('music', () => soundApi.music(doc.id, musicPrompt.trim(), doc.duration, provider))}>{busy === 'music' ? tr('Generating music…') : manifest?.music ? tr('Generate another track') : tr('Generate music')}</button>
           <label className={`quiet file-button${busy ? ' disabled' : ''}`}>{tr('Upload audio…')}<input type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={!!busy} onChange={e => { const file = e.target.files?.[0]; if (file) work('music-upload', () => soundApi.upload(doc.id, 'music', file, { prompt: musicPrompt.trim() })); e.target.value = ''; }} /></label>

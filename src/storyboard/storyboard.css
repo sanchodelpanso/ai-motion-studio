@@ -1753,9 +1753,15 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .voice-section .narr-head > span { flex: 1; }
 .section-parts { display: grid; gap: 12px; margin: 14px 0; }
 .section-part { padding: 12px; border: 1px solid var(--line, #d9d9d9); border-radius: 8px; }
-.section-part > label { display: block; }
+.section-part { display: grid; gap: 6px; padding: 10px 12px; }
+.section-part-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+.section-part-actions { display: flex; gap: 2px; align-items: center; }
+/* the icons show on hover or while the part is being edited; they keep their place, so nothing moves */
+.section-part-actions .icon-btn { width: 28px; height: 28px; opacity: 0; transition: opacity .15s; }
+.section-part:hover .section-part-actions .icon-btn, .section-part:focus-within .section-part-actions .icon-btn { opacity: 1; }
+.section-part-actions .icon-btn svg { width: 15px; height: 15px; }
+.section-part-actions .icon-btn.danger:hover:not(:disabled) { color: var(--danger, #e5484d); }
 .section-part textarea { width: 100%; box-sizing: border-box; }
-.section-part .actions { margin-top: 6px; }
 .section-part.pause { border-style: dashed; }
 .pause-seconds { margin-top: 8px; }
 .pause-seconds input { width: 76px; margin-left: 8px; }
@@ -4743,3 +4749,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 
 /* A divider in a workspace's head row between groups of icons (the 2D animatic: what you see | what you work on). */
 .sb .head-sep { flex: none; width: 1px; height: 20px; margin: 0 4px; background: var(--line); }
+.section-part-actions .go.small { padding: 3px 10px; font-size: var(--text-caption); }
+
+/* A divider among the player's controls: playback settings | the look | comments | the frame's tools. */
+.sb .ctrl-sep { flex: none; width: 1px; height: 18px; margin: 0 3px; background: var(--line); }

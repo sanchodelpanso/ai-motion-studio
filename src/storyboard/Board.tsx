@@ -1547,13 +1547,15 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
               {/* the take the scene plays, picked here as in the Motion graph: a shot in every scene it spans */}
               {graphBased && s && <TakePicker doc={doc} scene={s.id} playing={graphs.get(s.id)?.played.key} />}
               {playerTools}
+              <span className="ctrl-sep" aria-hidden="true" />
               <button className="icon" aria-pressed={lightOpen} disabled={!has3d} onClick={() => setLightOpen(!lightOpen)} aria-label={tr('Look')}
                 title={has3d ? tr('Look: the lights and the palette of the 3D look, tried on the video as it plays, then kept for the whole video (Esc closes)') : tr('Look: for videos with 3D scenes')}>
                 <Lightbulb />
               </button>
+              <span className="ctrl-sep" aria-hidden="true" />
               <SceneCommentsButton index={index} open={animaticPanel === 'comments'} count={sceneAgentOpen + sceneReviewersOpen} onToggle={() => toggleAnimaticPanel('comments')}
                 countTitle={[`${sceneAgentOpen} ${tr('for the agent')}`, sceneReviewersOpen ? `${sceneReviewersOpen} ${tr('from reviewers')}` : ''].filter(Boolean).join(' · ')} />
-              <button className="icon" aria-pressed={notesOnVideo} onClick={() => setNotesOnVideo(!notesOnVideo)} aria-label={tr('Comments on the video')}
+              <button className="icon" aria-pressed={notesOnVideo} onClick={() => setNotesOnVideo(!notesOnVideo)} aria-label={notesOnVideo ? tr('Hide comment markers on the frame') : tr('Show comment markers on the frame')}
                 title={notesOnVideo ? tr('Hide comments from the video (settled ones are only ever in the panel)') : tr('Show open comments on the video: areas at their moment, comments on the whole scene as icons')}>
                 {notesOnVideo ? <MessageSquare /> : <MessageSquareOff />}
               </button>
@@ -1562,6 +1564,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
                 title={tr('Select an area of the frame and comment on it: saved as an edit note on this frame, or on the frames marked with I and O on the timeline, with the area and what is in it')} aria-label={tr('Comment on an area')}>
                 <SquareDashed />
               </button>
+              <span className="ctrl-sep" aria-hidden="true" />
               <button className="icon" aria-pressed={objectsOpen} onClick={() => { setObjectsOpen(o => !o); invalidate(); }}
                 title={objectsOpen ? tr('Hide the frame objects') : tr('Show the frame objects')} aria-label={tr('Frame objects')}>
                 <ListTree />

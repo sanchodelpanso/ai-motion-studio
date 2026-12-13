@@ -8,6 +8,8 @@
 // of the board's frames over the voice-over's waveform.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { lang, tr } from '../i18n/index.ts';
+import { EmptyState } from './Navigation.tsx';
+import { Smartphone } from 'lucide-react';
 import type { BoardAnalysis } from '../editor/analysis.ts';
 import { editApi } from '../editor/api.ts';
 import type { Program } from '../editor/program.ts';
@@ -184,6 +186,13 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
   const filesOf = (id: string) => files.filter(f => f.name.startsWith(shortLabel(doc.id, id)));
   const linkingPlan = linking ? shorts.find(p => p.id === linking) : undefined;
   const last = status.last;
+
+  // Not linked and nothing made yet: Shorts are picked from the video's retention, so the one thing to do is link it.
+  if (!setup.video && !shorts.length) return <div className="shorts-panel">
+    <EmptyState icon={<Smartphone />} title={tr('Link the video on YouTube first')} {...(onOpenYoutube && { action: { label: tr('Open the YouTube tab'), onClick: onOpenYoutube } })}>
+      {tr('Shorts are picked from where viewers stay in the long video, so they need its retention from YouTube. Link the board to its upload on the YouTube tab; the retention comes a few days after it goes up.')}
+    </EmptyState>
+  </div>;
 
   return <div className="shorts-panel">
     <VideoBar setup={setup} conn={conn} problem={problem} viewers={viewers} busy={refreshing} running={!!running} shorts={shorts} numberOf={numberOf}

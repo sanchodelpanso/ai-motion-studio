@@ -378,7 +378,7 @@ export default function ScenePlayer({ doc, index, look, clock, sound, comments, 
       </div>
       {sound}
       {comments}
-      <button className="icon" aria-pressed={onVideo} onClick={() => setOnVideo(!onVideo)} aria-label={tr('Comments on the video')}
+      <button className="icon" aria-pressed={onVideo} onClick={() => setOnVideo(!onVideo)} aria-label={onVideo ? tr('Hide comment markers on the frame') : tr('Show comment markers on the frame')}
         title={onVideo ? tr('Hide comments from the video (settled ones are only ever in the panel)') : tr('Show open comments on the video: areas at their moment, comments on the whole scene as icons')}>
         {onVideo ? <MessageSquare /> : <MessageSquareOff />}
       </button>
