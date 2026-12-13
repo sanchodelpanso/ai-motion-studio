@@ -2,9 +2,10 @@ import { tr } from '../i18n/index.ts';
 import { Fragment, createElement, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent as ReactFocusEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 import { show3d } from './features.ts';
-import { AudioLines, ClipboardList, Diamond, Sparkles, Download, Film, GraduationCap, History, Info, Palette, PanelsTopLeft, X, type LucideIcon } from 'lucide-react';
+import { LayoutDashboard, AudioLines, ClipboardList, Diamond, Sparkles, Download, Film, GraduationCap, History, Info, Palette, PanelsTopLeft, X, type LucideIcon } from 'lucide-react';
 
 export const WORKSPACES = [
+  { id: 'overview', label: tr('Overview') },
   { id: 'lesson', label: tr('Lesson') },
   { id: 'plan', label: tr('Plan') },
   { id: 'sketch', label: tr('Stills') },
@@ -40,6 +41,7 @@ export const shownWorkspaces = (doc?: Pick<StoryboardDoc, 'kind'>) => WORKSPACES
  * entry opens the page last used in it. About (notes, history, technical) is kept at the rail's foot.
  */
 export const HUBS: readonly { id: string; label: string; icon: LucideIcon; members: readonly Workspace[] }[] = [
+  { id: 'overview', label: tr('Overview'), icon: LayoutDashboard, members: ['overview'] },
   { id: 'lesson', label: tr('Lesson'), icon: GraduationCap, members: ['lesson'] },
   { id: 'plan', label: tr('Plan'), icon: ClipboardList, members: ['plan'] },
   { id: 'scenes', label: tr('Scenes'), icon: Film, members: ['animatic', 'motion', 'sketch', 'sequence'] },

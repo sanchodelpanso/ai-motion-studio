@@ -41,6 +41,7 @@ import { ReviewLoopButton } from './ReviewLoop.tsx';
 import { TakePicker } from './TakePicker.tsx';
 import { chapterTakes, drawnTakes, type ChapterDraft, type ChapterPlay } from './chapter-draft.ts';
 import FinalReview from './FinalReview.tsx';
+import OverviewPanel from './OverviewPanel.tsx';
 import LookTestPanel from './LookTestPanel.tsx';
 import PlanPanel from './PlanPanel.tsx';
 import GraphPlan from './GraphPlan.tsx';
@@ -222,7 +223,7 @@ interface Props {
 }
 
 export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }: Props) {
-  const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', doc.kind === 'lesson' ? 'lesson' : 'animatic', v => shownWorkspaces(doc).some(w => w.id === v));
+  const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', doc.kind === 'lesson' ? 'lesson' : 'overview', v => shownWorkspaces(doc).some(w => w.id === v));
   /** The title being edited, in About this storyboard. */
   const [renaming, setRenaming] = useState(false);
   /** Export project, opened from About this storyboard. */
@@ -1728,6 +1729,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
           ? tr('The board on YouTube: connect the channel once, link the board to its video, and say how the upload was cut from the board (chapters cut, footage added) so its retention and chapter times land on what the board shows there. Its numbers, its retention and its Shorts\' numbers are read from YouTube on Refresh.')
           : tr('What the video goes up with: the model proposes titles, writes the description, words the chapters (at their times on YouTube, after the upload\'s edits) and picks hashtags, all from the whole video. Below, tag ideas ranked with your channel’s TubeBuddy score.')} />
       {workspace === 'tags' && <YouTubePanel key={doc.id} doc={doc} view={youtubeView} />}
+      </div>
+
+      <div id="workspace-panel-overview" role="tabpanel" aria-labelledby="workspace-tab-overview" hidden={workspace !== 'overview'}>
+      {workspace === 'overview' && <OverviewPanel doc={doc} voice={voice.status?.manifest ?? null} sound={sound.status?.manifest ?? null} takes={graphFrame ? takeScenes : undefined} onOpen={openWorkspace} />}
       </div>
 
       <div id="workspace-panel-shorts" role="tabpanel" aria-labelledby="workspace-tab-shorts" hidden={workspace !== 'shorts'}>

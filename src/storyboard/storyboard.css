@@ -4785,3 +4785,26 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .workspace-title button:first-child { margin-left: -8px; }
 .sb .workspace-title button:hover { color: var(--soft); background: var(--raised); }
 .sb .workspace-title button[aria-selected="true"] { color: var(--ink); font-weight: 700; background: none; cursor: default; }
+
+/* Overview: the video's steps from script to YouTube, the next one marked. */
+.sb .overview { max-width: 760px; margin: 28px auto 48px; display: grid; gap: 22px; }
+.sb .overview-head h2 { margin: 0 0 4px; font: 700 26px/1.2 var(--display); letter-spacing: -0.01em; }
+.sb .overview-head p { margin: 0 0 12px; color: var(--muted); font-size: var(--text-ui); }
+.sb .overview-bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+.sb .overview-bar i { height: 5px; border-radius: 3px; background: var(--line); }
+.sb .overview-bar i.done { background: var(--ok); }
+.sb .overview-bar i.next { background: var(--cyan); }
+.sb .overview-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sb .overview-steps button { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); text-align: left; cursor: pointer; }
+.sb .overview-steps button:hover { border-color: var(--control-line); background: var(--panel2); }
+.sb .overview-steps li.next button { border-color: var(--cyan); }
+.sb .overview-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); font: 600 var(--text-caption) var(--mono); }
+.sb .overview-n svg { width: 15px; height: 15px; }
+.sb .overview-steps li.done .overview-n { border-color: transparent; background: color-mix(in oklab, var(--ok) 22%, transparent); color: var(--ok); }
+.sb .overview-steps li.next .overview-n { border-color: var(--cyan); color: var(--cyan); }
+.sb .overview-text { display: grid; gap: 2px; min-width: 0; }
+.sb .overview-text strong { font: 600 var(--text-body, 15px)/1.3 var(--display); }
+.sb .overview-text span { color: var(--soft); font-size: var(--text-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .overview-steps li.done .overview-text strong { color: var(--soft); }
+.sb .overview-go { pointer-events: none; white-space: nowrap; }
+.sb .overview-chev { width: 18px; height: 18px; color: var(--muted); }
