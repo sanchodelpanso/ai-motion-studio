@@ -19,7 +19,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import { onChatGoto, openAsset, providePageContext } from '../chat/context.ts';
 import { useSoundStatus, type SoundKind } from '../sound/state.ts';
 import { Cell, Chips, Section } from './Sections.tsx';
-import { HelpButton, PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceRail, EmptyState, WORKSPACES, shownWorkspaces, type Workspace } from './Navigation.tsx';
+import { HelpButton, PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceRail, WorkspaceTitle, EmptyState, WORKSPACES, rememberWorkspace, shownWorkspaces, type Workspace } from './Navigation.tsx';
 import { show3d } from './features.ts';
 import StillsPanel, { stillAt, stillsSceneStatuses } from './StillsPanel.tsx';
 import { boardApi, chapterDraftApi, planApi, stillsApi } from './api.ts';
@@ -300,6 +300,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
     }
     openWorkspace('animatic');
   };
+  useEffect(() => rememberWorkspace(workspace), [workspace]);
   const openWorkspace = (next: Workspace) => {
     setWorkspace(next);
     if (next !== 'animatic') setPlaying(false);
@@ -1192,7 +1193,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
   return (
     <div className="wrap board-workspace">
       <header className="board-context">
-        <h1>{WORKSPACES.find(w => w.id === workspace)?.label}</h1>
+        <WorkspaceTitle value={workspace} onChange={openWorkspace} doc={doc} />
         <div className="board-summary" aria-label={tr('Storyboard summary')}><span title={doc.brief ? tr('Actual runtime, then the length asked for in the brief') : undefined}>{timecode(doc.duration)} {tr('runtime')}{doc.brief && <span className="board-target"> / {doc.brief.minutes} {tr('min requested')}</span>}</span>{doc.brief && <span>{doc.brief.language ?? tr('English')}</span>}{!progress.length && <span>{doc.scenes.length} {tr('scenes')}</span>}{doc.brief && <button type="button" className={`ready${problems.length ? '' : ' done'}`} onClick={openPlan}
           title={problems.length ? problems.join('\n') : tr('No open problems in the plan')}>{problems.length ? `${tr('Plan')} · ${problems.length} ${tr('open')}` : tr('Plan ready')}</button>}{progress.map(p => <button key={p.label} type="button" className={`ready${p.done === doc.scenes.length ? ' done' : ''}`} onClick={() => openWorkspace(p.open)}
           title={`${p.done} of ${doc.scenes.length} scenes ready in ${p.label}`}>{p.label} {p.done}/{doc.scenes.length}</button>)}</div>

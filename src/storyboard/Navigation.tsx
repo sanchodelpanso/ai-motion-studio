@@ -2,7 +2,7 @@ import { tr } from '../i18n/index.ts';
 import { Fragment, createElement, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent as ReactFocusEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 import { show3d } from './features.ts';
-import { AudioLines, Box, ClipboardList, Code, Diamond, Sparkles, Download, Film, GraduationCap, History, Image as ImageIcon, Images, Info, Mic, NotebookPen, Palette, PanelsTopLeft, PenLine, Shapes, ShieldCheck, Smartphone, TvMinimalPlay, Workflow, X, type LucideIcon } from 'lucide-react';
+import { AudioLines, ClipboardList, Diamond, Sparkles, Download, Film, GraduationCap, History, Info, Palette, PanelsTopLeft, X, type LucideIcon } from 'lucide-react';
 
 export const WORKSPACES = [
   { id: 'lesson', label: tr('Lesson') },
@@ -12,7 +12,7 @@ export const WORKSPACES = [
   { id: 'motion', label: tr('Motion graph') },
   { id: 'sequence', label: tr('3D sequence') },
   { id: 'voice', label: tr('Voice-over') },
-  { id: 'sound', label: tr('Sound') },
+  { id: 'sound', label: tr('Music & effects') },
   { id: 'look', label: tr('Look & style') },
   { id: 'objects', label: tr('Objects') },
   { id: 'assets', label: tr('Assets') },
@@ -35,36 +35,26 @@ const LESSON_WORKSPACES: readonly Workspace[] = ['lesson', 'plan', 'motion', 'lo
 export const shownWorkspaces = (doc?: Pick<StoryboardDoc, 'kind'>) => WORKSPACES.filter(w => (show3d() || w.id !== 'sequence')
   && (!doc || (doc.kind === 'lesson' ? LESSON_WORKSPACES.includes(w.id) : w.id !== 'lesson')));
 
-/** The rail's phases, a divider between each: making the video, its sound, what it is drawn with, publishing it, and
- *  the pages about it (kept at the rail's foot). */
-const RAIL_GROUP: Record<Workspace, string> = {
-  lesson: 'make', plan: 'make', sketch: 'make', animatic: 'make', motion: 'make', sequence: 'make',
-  voice: 'sound', sound: 'sound', look: 'draw', objects: 'draw', assets: 'draw',
-  thumbnails: 'publish', tags: 'publish', shorts: 'publish', final: 'publish', export: 'publish',
-  production: 'about', history: 'about', technical: 'about',
-};
-
-const WORKSPACE_ICONS: Record<Workspace, LucideIcon> = {
-  lesson: GraduationCap,
-  plan: ClipboardList,
-  sketch: PenLine,
-  animatic: Film,
-  motion: Workflow,
-  sequence: Box,
-  voice: Mic,
-  sound: AudioLines,
-  look: Palette,
-  objects: Shapes,
-  assets: Images,
-  thumbnails: ImageIcon,
-  tags: TvMinimalPlay,
-  shorts: Smartphone,
-  final: ShieldCheck,
-  export: Download,
-  production: NotebookPen,
-  history: History,
-  technical: Code,
-};
+/**
+ * The rail's entries: each a part of making the video, its pages shown as tabs in the page's title row. Opening an
+ * entry opens the page last used in it. About (notes, history, technical) is kept at the rail's foot.
+ */
+export const HUBS: readonly { id: string; label: string; icon: LucideIcon; members: readonly Workspace[] }[] = [
+  { id: 'lesson', label: tr('Lesson'), icon: GraduationCap, members: ['lesson'] },
+  { id: 'plan', label: tr('Plan'), icon: ClipboardList, members: ['plan'] },
+  { id: 'scenes', label: tr('Scenes'), icon: Film, members: ['animatic', 'motion', 'sketch', 'sequence'] },
+  { id: 'sound', label: tr('Sound'), icon: AudioLines, members: ['voice', 'sound'] },
+  { id: 'look', label: tr('Look'), icon: Palette, members: ['look', 'objects', 'assets'] },
+  { id: 'publish', label: tr('Publish'), icon: Download, members: ['final', 'thumbnails', 'tags', 'shorts', 'export'] },
+  { id: 'about', label: tr('About'), icon: Info, members: ['production', 'history', 'technical'] },
+];
+export const hubOf = (w: Workspace) => HUBS.find(h => h.members.includes(w)) ?? HUBS[1];
+/** The page each entry opens: the one last used in it, else its first. */
+const LAST_KEY = 'storyboard-hub-last';
+const lastIn = (hub: string): Workspace | undefined => { try { return JSON.parse(localStorage.getItem(LAST_KEY) ?? '{}')[hub]; } catch { return undefined; } };
+export function rememberWorkspace(w: Workspace) {
+  try { const all = JSON.parse(localStorage.getItem(LAST_KEY) ?? '{}'); all[hubOf(w).id] = w; localStorage.setItem(LAST_KEY, JSON.stringify(all)); } catch { /* storage off: always the first page */ }
+}
 
 /** Compact workspace tabs; the separate tooltip stays outside the scrolling rail. It shows for a mouse and the keyboard, never after a tap. */
 export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen, doc }: { value: Workspace; onChange(value: Workspace): void; boardTitle: string; detailsOpen: boolean; doc: Pick<StoryboardDoc, 'kind'> }) {
@@ -73,7 +63,10 @@ export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen, doc }:
     const rect = button.getBoundingClientRect();
     setTip({ ...item, top: Math.min(window.innerHeight - 24, Math.max(76, rect.top + rect.height / 2)), left: rect.right + 12 });
   };
-  const items = shownWorkspaces(doc);
+  const shown = shownWorkspaces(doc).map(w => w.id);
+  // The entries with a page on this board, each with the pages it shows.
+  const items = HUBS.map(h => ({ ...h, pages: h.members.filter(m => shown.includes(m)) })).filter(h => h.pages.length);
+  const current = hubOf(value).id;
   return <div className="workspace-rail">
     <div className="workspace-rail-board">
       <button type="button" className="storyboard-details-toggle" aria-label={tr('About this storyboard')} aria-haspopup="dialog" aria-expanded={detailsOpen}
@@ -86,21 +79,32 @@ export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen, doc }:
     </div>
     <div className="workspace-rail-tabs" role="tablist" aria-label={tr('Storyboard workspaces')} aria-orientation="vertical" data-activate="manual" onScroll={e => {
       const focused = document.activeElement;
-      const item = items.find(w => focused?.id === `workspace-tab-${w.id}`);
+      const item = items.find(w => focused?.id === `workspace-hub-${w.id}`);
       if (item && focused instanceof HTMLButtonElement && e.currentTarget.contains(focused)) showTip(focused, item);
       else setTip(null);
     }}>
-      {items.map((item, k) => <Fragment key={item.id}>{k > 0 && RAIL_GROUP[item.id] !== RAIL_GROUP[items[k - 1].id] && <span role="separator" className={`workspace-rail-sep${RAIL_GROUP[item.id] === 'about' ? ' last' : ''}`} />}<button type="button" role="tab" id={`workspace-tab-${item.id}`}
-        aria-label={item.label} aria-selected={value === item.id} aria-controls={`workspace-panel-${item.id}`} tabIndex={value === item.id ? 0 : -1}
+      {items.map(item => <Fragment key={item.id}>{item.id === 'about' && <span role="separator" className="workspace-rail-sep last" />}<button type="button" role="tab" id={`workspace-hub-${item.id}`}
+        aria-label={item.label} aria-selected={current === item.id} tabIndex={current === item.id ? 0 : -1}
         aria-describedby={tip?.id === item.id ? 'workspace-rail-tooltip' : undefined}
         onPointerEnter={e => e.pointerType === 'mouse' && showTip(e.currentTarget, item)} onPointerLeave={() => setTip(null)}
         onFocus={e => e.currentTarget.matches(':focus-visible') && showTip(e.currentTarget, item)} onBlur={() => setTip(null)}
-        onClick={() => onChange(item.id)} onKeyDown={e => { if (e.key === 'Escape') setTip(null); }}>
-        {createElement(WORKSPACE_ICONS[item.id])}
+        onClick={() => { const last = lastIn(item.id); onChange(last && item.pages.includes(last) ? last : item.pages[0]); }} onKeyDown={e => { if (e.key === 'Escape') setTip(null); }}>
+        {createElement(item.icon)}
       </button></Fragment>)}
     </div>
     {tip && !detailsOpen && <span id="workspace-rail-tooltip" role="tooltip" className="workspace-rail-tooltip" style={{ top: tip.top, left: tip.left }}>{tip.label}</span>}
   </div>;
+}
+
+/** The page's title: its entry's pages as tabs when it has several (the panels name these tabs), else the page's name. */
+export function WorkspaceTitle({ value, onChange, doc }: { value: Workspace; onChange(value: Workspace): void; doc: Pick<StoryboardDoc, 'kind'> }) {
+  const shown = shownWorkspaces(doc);
+  const pages = hubOf(value).members.flatMap(m => shown.filter(w => w.id === m));
+  if (pages.length < 2) return <h1 id={`workspace-tab-${value}`}>{shown.find(w => w.id === value)?.label}</h1>;
+  return <nav className="workspace-title" role="tablist" aria-label={hubOf(value).label}>
+    {pages.map(w => <button key={w.id} type="button" role="tab" id={`workspace-tab-${w.id}`} aria-selected={w.id === value} aria-controls={`workspace-panel-${w.id}`}
+      tabIndex={w.id === value ? 0 : -1} onClick={() => onChange(w.id)}>{w.label}</button>)}
+  </nav>;
 }
 
 /** A set of tabs: a click opens one. */

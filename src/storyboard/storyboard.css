@@ -4778,3 +4778,10 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 /* The strip's chips slide with a transform, which traps their tooltips in its own layer: lift the whole strip over the
    frame below it (still under the comment panel and the modals), so a scene's tooltip shows in full. */
 .sb .scene-strip { position: relative; z-index: 12; }
+
+/* The page title as its rail entry's pages: the open one in the title's weight, the others muted beside it. */
+.sb .workspace-title { display: flex; align-items: baseline; gap: 4px; min-width: 0; }
+.sb .workspace-title button { padding: 2px 8px; margin: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); font: 600 var(--text-title)/1.2 var(--display); letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; }
+.sb .workspace-title button:first-child { margin-left: -8px; }
+.sb .workspace-title button:hover { color: var(--soft); background: var(--raised); }
+.sb .workspace-title button[aria-selected="true"] { color: var(--ink); font-weight: 700; background: none; cursor: default; }
