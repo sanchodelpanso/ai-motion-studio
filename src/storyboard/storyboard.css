@@ -4775,3 +4775,6 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 /* The frame's "no take yet" tag, as a way to the Motion graph. */
 .sb .frame-tag.frame-tag-go { pointer-events: auto; cursor: pointer; border: 0; line-height: inherit; color: var(--cyan); }
 .sb .frame-tag.frame-tag-go:hover { color: var(--ink); }
+/* The strip's chips slide with a transform, which traps their tooltips in its own layer: lift the whole strip over the
+   frame below it (still under the comment panel and the modals), so a scene's tooltip shows in full. */
+.sb .scene-strip { position: relative; z-index: 12; }
