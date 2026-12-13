@@ -1,6 +1,6 @@
 ---
 name: studio-map
-description: Where things live in AI Motion Studio and which tool edits each kind of thing. Load first for any work on a video board (its scenes, parts, look, takes, frames, comments, models, voice, export), before searching the repo, so you go straight to the right file and command.
+description: Where things live in AI Motion Studio and which tool edits each kind of thing, including how a new board is made from a script and how its voice-over is recorded. Load first for any work on a video board (creating one, its scenes, parts, look, takes, frames, comments, models, voice, export), before searching the repo, so you go straight to the right file and command.
 ---
 
 # AI Motion Studio: where things are, what edits them
@@ -49,16 +49,45 @@ editing a script copy.
 
 | Job | Tool |
 |---|---|
+| YouTube research: topic demand, a competitor channel or video, TubeBuddy scores, our analytics | load the `youtube-research` skill (scripts `youtube-terms`, `tubebuddy-score`, `youtube-coverage`, `youtube-every-x`, `youtube-boosted`; notes in `docs/youtube-research/`) |
 | A physical 3D thing (a roll, a twisted strip, a curl, a fold, a device), a simulation (cloth, paper, rigid bodies) | **Blender, headless**: skill `blender-3d`. Never paint a 3D form in canvas code. |
 | How a 3D board draws (canvas layers on planes vs real meshes), why a bend looks wrong | skill `paper-desk-stage` |
 | A creator's comment in the app | skill `board-comments` |
 | Photos / generic props (paper, maps, objects) | `tools/imagegen.ts` (Qwen, local); real logos/people/products: search online |
 | A complex found or generated model (cars, characters) | Higgsfield CLI (`~/.local/bin`), image → 3D via Tripo; found CC models first |
-| Voice | VoiceStudio on `:3900`; `npm run voice`, `npm run voice:noise`; never time-stretch narration |
+| A new board from a script, or its voice-over | sections "Making a board by hand" and "Voice-over" below |
 | Video export | `npm run export:video` (in the app: the jobs window). Don't export per change: check frames. |
 | Shorts (9:16) | `npm run shorts` |
 | The in-app chat | skill `app-chat`; app UI: skill `app-ui` |
 | Colour against references | `scripts/palette.py` |
+
+## Making a board by hand (script → storyboard)
+
+No searching needed: copy `scripts/local-ai-board.mjs` (the smallest complete example, 2026-12-13).
+
+1. **The plan first**, in `docs/<video>/plan*.md`: angle, running example, facts with sources. The angle is approved by the creator before any script.
+2. **The board script** `scripts/<name>-board.mjs` imports `buildScenes` and `importBoard` from `scripts/hand-board.mjs`.
+   - A scene: `{id, title, short, chapter, hero?, camera: [shot, angle, move, transition], say: [sentence | {pause, seconds}], see: [[part index, what happens, word it lands on?]], onScreen, composition?, purpose, assumes, establishes, link, keep}`.
+   - `say` is one string per narration part (a sentence or two, under 300 characters). It holds names as they are read; subtitles are made from it. Digits are fine (`voice.numbers: true` reads them).
+   - `see` describes what happens and what must be readable; the word is the one in that part the event lands on (the script fails if the word is not there).
+   - The doc: `{version: 1, id, title, kicker, lede, source, duration, legend, categories, chapters, scenes, voice}`. `brief`, `entities`, `production` are optional (a `brief` is final from the first import: the server refuses a changed one).
+   - Voice settings used on every current board: `{engine: 'voicestudio', model: 'voxcpm2', voice: '26df0f64', speed: 1, numbers: true, source: 'narration', script: ''}`.
+3. `node scripts/<name>-board.mjs --dry` prints scene timings at the estimate pace; without `--dry` it `PUT`s `/api/storyboards/<id>`. Check the opening: hook, promise and title end by about 0:30–0:45 and content starts there.
+4. Script rules to run before importing: memories `script-logic-checks`, `video-openings-hooks`, `rhetorical-questions-only`, `no-words-repeating-narration`.
+
+## Voice-over
+
+One engine, in the project: VoxCPM2 (`tools/voice/`, engine id `voicestudio`). The API must be up on `:5845`.
+
+- **Is anything running / is it ready:** `GET /api/voice/status?board=<board>` → `{ready, problems, job, last, manifest}`. One job at a time.
+- **Speak a board:** `POST /api/voice/generate {"board":"<board>"}` → a job (`total` clips). Poll the status route's `job.done`; `job` is null when finished and `last` holds the result. About 8–10 s a clip.
+- **Only some clips:** `{board, only: [clip ids]}` (`[]` re-times and rebuilds the track). **A new take of a rushed line:** `{board, newTake: [clip ids]}`. Clip ids are `<scene id>__<part id>`, e.g. `wifi-off__p0101`.
+- **Files:** `renders/voice/<board>/` (one WAV per clip, the whole track, `manifest.json`). The board's scene times are re-laid from the real audio.
+- **Stop:** `POST /api/voice/cancel`.
+- **Do not save any `tools/`, `src/` or `mcp/` `.ts` file while a job runs:** the API restarts and the job dies.
+- **After it finishes, check:** pace per clip in syllables a second (median about 4.05; re-take anything at 5.0 or more, never time-stretch), noise (`GET /api/voice/noise?board=`; `POST /api/voice/noise/clean`), and names the voice may misread. Phonetic spellings go in `RESPELL` (`src/voice/script.ts`): it is global, so search `renders/voice/*/manifest.json` for the word first.
+- **After a voice change on a board that already has takes:** memory `after-a-voice-change` (pin the takes, music cues, cut check).
+- More: memories `voicestudio-voxcpm2-facts`, `voice-pace`.
 
 ## Working rules that save iterations
 

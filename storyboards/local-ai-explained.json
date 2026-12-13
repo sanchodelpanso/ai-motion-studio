@@ -1,0 +1,1921 @@
+{
+  "version": 1,
+  "id": "local-ai-explained",
+  "title": "Local AI explained",
+  "kicker": "One 5.63 GB file on one 16 GB laptop: why it fits, what sets its speed, what it gave up",
+  "lede": "Switch off the Wi-Fi and local AI still answers. Everything it knows is one file, and every tag on that file (9B, Q4_K_M, 5.63 GB) is a physical limit inside the laptop. The video opens the file, shrinks its numbers from 16 bits to 4 without breaking them, shows why speed is memory speed divided by file size, and says plainly what a small file gives up.",
+  "source": "Planned by hand on 2026-12-13 from docs/local-ai-video/plan-v2.md (a Gemini plan, trimmed and fact-checked). Visual direction not chosen yet.",
+  "duration": 384.359,
+  "legend": [],
+  "categories": {
+    "hook": {
+      "label": "Wi-Fi off",
+      "color": "#B5483A"
+    },
+    "file": {
+      "label": "Inside the file",
+      "color": "#6F7780"
+    },
+    "shrink": {
+      "label": "Shrinking the numbers",
+      "color": "#B5483A"
+    },
+    "speed": {
+      "label": "What sets the speed",
+      "color": "#5E6B7A"
+    },
+    "chat": {
+      "label": "Long chats",
+      "color": "#8E8E93"
+    },
+    "cost": {
+      "label": "What it gave up",
+      "color": "#3A3F47"
+    },
+    "close": {
+      "label": "Read the label",
+      "color": "#B5483A"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "Wi-Fi off",
+      "title": "Wi-Fi off"
+    },
+    {
+      "id": "file",
+      "name": "Inside the file",
+      "title": "Inside the file"
+    },
+    {
+      "id": "shrink",
+      "name": "Shrinking the numbers",
+      "title": "Shrinking the numbers"
+    },
+    {
+      "id": "speed",
+      "name": "What sets the speed",
+      "title": "What sets the speed"
+    },
+    {
+      "id": "chat",
+      "name": "Long chats",
+      "title": "Long chats"
+    },
+    {
+      "id": "cost",
+      "name": "What it gave up",
+      "title": "What it gave up"
+    },
+    {
+      "id": "close",
+      "name": "Read the label",
+      "title": "Read the label"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "wifi-off",
+      "title": "The Wi-Fi is off and it still answers",
+      "short": "Wi-Fi off",
+      "start": 0,
+      "end": 6.938,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "The laptop, open, filling most of the frame",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Opens the video"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "Switch off your laptop's Wi-Fi, and local AI still answers you."
+        },
+        {
+          "id": "p0102",
+          "say": "Everything it knows is in one file."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Wi-Fi\": A MacBook Air, open. Its Wi-Fi symbol goes grey with a stroke through it.",
+        "2.0s On \"answers\": A question is typed and the answer streams out word by word, with the Wi-Fi still off.",
+        "4.2s On \"one\": One file appears beside the laptop: Qwen3.5-9B-Q4_K_M.gguf, 5.63 GB. A thin line ties it to the streaming answer."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Wi-Fi\": A MacBook Air, open. Its Wi-Fi symbol goes grey with a stroke through it.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          2,
+          "On \"answers\": A question is typed and the answer streams out word by word, with the Wi-Fi still off.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          4.18,
+          "On \"one\": One file appears beside the laptop: Qwen3.5-9B-Q4_K_M.gguf, 5.63 GB. A thin line ties it to the streaming answer.",
+          {
+            "part": "p0102"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Qwen3.5-9B-Q4_K_M.gguf",
+        "5.63 GB"
+      ],
+      "composition": "",
+      "purpose": "The title's claim, shown in the first five seconds: AI running with no connection, from one file.",
+      "assumes": [],
+      "establishes": [
+        "The laptop",
+        "The file and its name",
+        "The answer streaming with the Wi-Fi off"
+      ],
+      "link": "Where did that come from?",
+      "keep": [
+        "The same laptop, the same file and the same question return in the last scene"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"Switch off your laptop's Wi-Fi, and local AI still answers you.\"},{\"id\":\"p0102\",\"say\":\"Everything it knows is in one file.\"}]",
+        "duration": 6.938,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "id": "p0102",
+            "start": 4.18,
+            "end": 6.588
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-note",
+      "title": "Hacked in an evening",
+      "short": "The note",
+      "start": 6.938,
+      "end": 19.072,
+      "category": "hook",
+      "chapter": "hook",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "It goes back to the 10th of March, 2023, when a programmer got a language model running on a MacBook."
+        },
+        {
+          "id": "p0202",
+          "say": "He published it with a note: this was hacked in an evening. I have no idea if it works correctly."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"10th\": The real page of the llama.cpp repository as it stood on 10 March 2023, with the date readable.",
+        "3.1s On \"MacBook\": Its own first line of purpose is marked: \"The main goal is to run the model using 4-bit quantization on a MacBook.\"",
+        "6.5s On \"hacked\": The README line lifts off the page as a strip of its own: \"This was hacked in an evening - I have no idea if it works correctly.\""
+      ],
+      "beats": [
+        [
+          0,
+          "On \"10th\": The real page of the llama.cpp repository as it stood on 10 March 2023, with the date readable.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          3.147,
+          "On \"MacBook\": Its own first line of purpose is marked: \"The main goal is to run the model using 4-bit quantization on a MacBook.\"",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          6.473,
+          "On \"hacked\": The README line lifts off the page as a strip of its own: \"This was hacked in an evening - I have no idea if it works correctly.\"",
+          {
+            "part": "p0202"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "llama.cpp",
+        "10 March 2023",
+        "This was hacked in an evening - I have no idea if it works correctly."
+      ],
+      "composition": "",
+      "purpose": "The small true story that earns the rest of the video, from a real document. Kept to one sentence so the content starts near 0:35.",
+      "assumes": [],
+      "establishes": [
+        "The note: \"I have no idea if it works correctly\""
+      ],
+      "link": "And what did it leave us with?",
+      "keep": [
+        "The note returns word for word in the last scene"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"It goes back to the 10th of March, 2023, when a programmer got a language model running on a MacBook.\"},{\"id\":\"p0202\",\"say\":\"He published it with a note: this was hacked in an evening. I have no idea if it works correctly.\"}]",
+        "duration": 12.134,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 6.293
+          },
+          {
+            "id": "p0202",
+            "start": 6.473,
+            "end": 11.784
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-tags",
+      "title": "Three tags, three limits",
+      "short": "The tags",
+      "start": 19.072,
+      "end": 34.426,
+      "category": "hook",
+      "chapter": "hook",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "Today that file comes with tags like these: 9B. Q4, K, M. 5.6 gigabytes."
+        },
+        {
+          "id": "p0302",
+          "say": "Each one is a physical limit inside your laptop. Here is why this file fits, what sets its speed, and what it gave up."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"file\": A real download row for the model. The filename takes the middle of the frame.",
+        "1.8s On \"9B\": \"9B\" lights in the filename.",
+        "3.6s On \"Q4\": \"Q4_K_M\" lights.",
+        "5.3s On \"5.6\": \"5.63 GB\" lights.",
+        "7.3s On \"limit\": The three tags drop into three empty slots drawn inside the laptop: memory, the path memory is read along, and the answer on its screen."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"file\": A real download row for the model. The filename takes the middle of the frame.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          1.783,
+          "On \"9B\": \"9B\" lights in the filename.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          3.566,
+          "On \"Q4\": \"Q4_K_M\" lights.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          5.348,
+          "On \"5.6\": \"5.63 GB\" lights.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          7.311,
+          "On \"limit\": The three tags drop into three empty slots drawn inside the laptop: memory, the path memory is read along, and the answer on its screen.",
+          {
+            "part": "p0302"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "9B",
+        "Q4_K_M",
+        "5.63 GB"
+      ],
+      "composition": "",
+      "purpose": "The promise, before 0:45: three tags, three questions the video answers.",
+      "assumes": [],
+      "establishes": [
+        "The three tags as the video's map"
+      ],
+      "link": "Start with what the file is.",
+      "keep": [
+        "The three tags, in this order, are the recap in the close"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"Today that file comes with tags like these: 9B. Q4, K, M. 5.6 gigabytes.\"},{\"id\":\"p0302\",\"say\":\"Each one is a physical limit inside your laptop. Here is why this file fits, what sets its speed, and what it gave up.\"}]",
+        "duration": 15.354,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 7.131
+          },
+          {
+            "id": "p0302",
+            "start": 7.311,
+            "end": 15.004
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "nine-billion",
+      "title": "Nine billion numbers",
+      "short": "9 billion",
+      "start": 34.426,
+      "end": 68.569,
+      "category": "file",
+      "chapter": "file",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "Open the file, and there is almost no program in it. Nearly all of it is numbers."
+        },
+        {
+          "id": "p0402",
+          "say": "Take one. When a word comes in, it is turned into numbers too, and this one multiplies one of them, nudging the model a little toward one next word and away from another."
+        },
+        {
+          "id": "p0403",
+          "say": "One number does almost nothing. But this file holds about 9 billion of them, and every answer is all of those small nudges added up."
+        },
+        {
+          "id": "p0404",
+          "say": "These numbers are the weights. They were set once, in training, and they never change again. That is what 9B counts: 9 billion weights."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Open\": The file opens. A thin strip of header, then a slab of numbers that runs far out of the frame.",
+        "5.6s On \"Take\": One number is picked out of the slab and shown large, with all its decimal places.",
+        "10.8s On \"multiplies\": A word enters as a short row of numbers. The picked number multiplies one of them, and one of two candidate next words gains a little while the other loses a little.",
+        "16.2s On \"holds\": The view pulls back: one number, then a small grid of them at work, then the whole slab, with a counter running up to 9,000,000,000.",
+        "24.9s On \"never\": The slab stays still while questions pass through it: nothing in it changes.",
+        "29.4s On \"9B\": The \"9B\" tag sits on the slab."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Open\": The file opens. A thin strip of header, then a slab of numbers that runs far out of the frame.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          5.638,
+          "On \"Take\": One number is picked out of the slab and shown large, with all its decimal places.",
+          {
+            "part": "p0402"
+          }
+        ],
+        [
+          10.836,
+          "On \"multiplies\": A word enters as a short row of numbers. The picked number multiplies one of them, and one of two candidate next words gains a little while the other loses a little.",
+          {
+            "part": "p0402"
+          }
+        ],
+        [
+          16.214,
+          "On \"holds\": The view pulls back: one number, then a small grid of them at work, then the whole slab, with a counter running up to 9,000,000,000.",
+          {
+            "part": "p0403"
+          }
+        ],
+        [
+          24.917,
+          "On \"never\": The slab stays still while questions pass through it: nothing in it changes.",
+          {
+            "part": "p0404"
+          }
+        ],
+        [
+          29.355,
+          "On \"9B\": The \"9B\" tag sits on the slab.",
+          {
+            "part": "p0404"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "9,000,000,000",
+        "weights"
+      ],
+      "composition": "",
+      "purpose": "What the file is: fixed numbers, not a program. Names \"weights\" after showing one at work.",
+      "assumes": [
+        "The file and its name"
+      ],
+      "establishes": [
+        "A weight multiplies and nudges",
+        "The file is about 9 billion weights",
+        "9B = the count of weights"
+      ],
+      "link": "So how big is that?",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"Open the file, and there is almost no program in it. Nearly all of it is numbers.\"},{\"id\":\"p0402\",\"say\":\"Take one. When a word comes in, it is turned into numbers too, and this one multiplies one of them, nudging the model a little toward one next word and away from another.\"},{\"id\":\"p0403\",\"say\":\"One number does almost nothing. But this file holds about 9 billion of them, and every answer is all of those small nudges added up.\"},{\"id\":\"p0404\",\"say\":\"These numbers are the weights. They were set once, in training, and they never change again. That is what 9B counts: 9 billion weights.\"}]",
+        "duration": 34.143,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 5.458
+          },
+          {
+            "id": "p0402",
+            "start": 5.638,
+            "end": 16.034
+          },
+          {
+            "id": "p0403",
+            "start": 16.214,
+            "end": 24.737
+          },
+          {
+            "id": "p0404",
+            "start": 24.917,
+            "end": 33.793
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "does-not-fit",
+      "title": "As it was made, it does not fit",
+      "short": "Too big",
+      "start": 68.569,
+      "end": 82.403,
+      "category": "file",
+      "chapter": "file",
+      "hero": true,
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "Now the problem. As the model was trained, each weight takes 16 bits. 9 billion of them come to almost 18 gigabytes."
+        },
+        {
+          "id": "p0502",
+          "say": "This laptop has 16. The model, as it was made, does not fit."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"16\": One weight is shown as 16 bit cells in a row.",
+        "4.4s On \"18\": The slab is weighed: 17.92 GB.",
+        "9.1s On \"16\": The laptop's memory appears as one bar marked 16 GB. The slab is lowered onto it and overhangs the end."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"16\": One weight is shown as 16 bit cells in a row.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          4.445,
+          "On \"18\": The slab is weighed: 17.92 GB.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          9.07,
+          "On \"16\": The laptop's memory appears as one bar marked 16 GB. The slab is lowered onto it and overhangs the end.",
+          {
+            "part": "p0502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "16 bits",
+        "17.92 GB",
+        "16 GB"
+      ],
+      "composition": "",
+      "purpose": "The wall the next chapter climbs: the original is bigger than the laptop.",
+      "assumes": [
+        "The file is about 9 billion weights"
+      ],
+      "establishes": [
+        "16 bits a weight = 17.92 GB",
+        "The laptop has 16 GB",
+        "The memory bar"
+      ],
+      "link": "So each number has to get smaller.",
+      "keep": [
+        "The memory bar is the same bar in every later scene"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"Now the problem. As the model was trained, each weight takes 16 bits. 9 billion of them come to almost 18 gigabytes.\"},{\"id\":\"p0502\",\"say\":\"This laptop has 16. The model, as it was made, does not fit.\"}]",
+        "duration": 13.834,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 8.89
+          },
+          {
+            "id": "p0502",
+            "start": 9.07,
+            "end": 13.484
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "sixteen-marks",
+      "title": "From 65,000 values to 16",
+      "short": "16 marks",
+      "start": 82.403,
+      "end": 102.593,
+      "category": "shrink",
+      "chapter": "shrink",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "So each number has to get smaller. 16 bits can write 65,000 different values. 4 bits can write 16."
+        },
+        {
+          "id": "p0602",
+          "say": "Picture a ruler with 16 marks. Every weight moves to the nearest mark, and is stored as that mark's number."
+        },
+        {
+          "id": "p0603",
+          "say": "For one weight, that is a tiny error. The trouble starts with a whole row of them."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"65,000\": The 16 bit cells of one weight; beside them the count of values they can write: 65,536.",
+        "4.0s On \"4\": Twelve cells fall away. Four are left: 16 values.",
+        "8.1s On \"ruler\": A ruler with 16 marks, numbered -8 to 7. The weight slides to its nearest mark and its long decimal is replaced by that mark's small number.",
+        "15.6s On \"tiny\": A small gap between where the weight was and the mark it took.",
+        "17.7s On \"row\": A row of 32 weights arrives above the ruler."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"65,000\": The 16 bit cells of one weight; beside them the count of values they can write: 65,536.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          3.968,
+          "On \"4\": Twelve cells fall away. Four are left: 16 values.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          8.117,
+          "On \"ruler\": A ruler with 16 marks, numbered -8 to 7. The weight slides to its nearest mark and its long decimal is replaced by that mark's small number.",
+          {
+            "part": "p0602"
+          }
+        ],
+        [
+          15.564,
+          "On \"tiny\": A small gap between where the weight was and the mark it took.",
+          {
+            "part": "p0603"
+          }
+        ],
+        [
+          17.702,
+          "On \"row\": A row of 32 weights arrives above the ruler.",
+          {
+            "part": "p0603"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "65,536",
+        "16",
+        "-8 … 7"
+      ],
+      "composition": "",
+      "purpose": "What \"4-bit\" means, on a real number: snap to one of 16 marks.",
+      "assumes": [
+        "16 bits a weight"
+      ],
+      "establishes": [
+        "The ruler with 16 marks",
+        "A weight is stored as a mark number"
+      ],
+      "link": "What goes wrong with a row?",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0601\",\"say\":\"So each number has to get smaller. 16 bits can write 65,000 different values. 4 bits can write 16.\"},{\"id\":\"p0602\",\"say\":\"Picture a ruler with 16 marks. Every weight moves to the nearest mark, and is stored as that mark's number.\"},{\"id\":\"p0603\",\"say\":\"For one weight, that is a tiny error. The trouble starts with a whole row of them.\"}]",
+        "duration": 20.19,
+        "parts": [
+          {
+            "id": "p0601",
+            "start": 0,
+            "end": 7.937
+          },
+          {
+            "id": "p0602",
+            "start": 8.117,
+            "end": 15.384
+          },
+          {
+            "id": "p0603",
+            "start": 15.564,
+            "end": 19.84
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-outlier",
+      "title": "One large weight ruins the ruler",
+      "short": "The outlier",
+      "start": 102.593,
+      "end": 121.51,
+      "category": "shrink",
+      "chapter": "shrink",
+      "hero": true,
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "Most weights are small and sit close together. But here and there is one that is much larger. The ruler has to stretch to reach it, and now its 16 marks are so far apart that the small weights all land on the same one."
+        },
+        {
+          "id": "p0702",
+          "say": "They were different numbers. Now they are the same number, and the model's answer turns to nonsense."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"small\": The row of weights sits in a tight cluster near the middle of the ruler, each on its own mark.",
+        "3.3s On \"larger\": One weight far out to the side lights up.",
+        "6.6s On \"stretch\": The ruler stretches until its last mark reaches the far weight. The marks spread apart.",
+        "9.8s On \"same\": The cluster of small weights slides onto a single mark.",
+        "13.3s On \"nonsense\": On the laptop, the streaming answer breaks into wrong and repeated words."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"small\": The row of weights sits in a tight cluster near the middle of the ruler, each on its own mark.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          3.28,
+          "On \"larger\": One weight far out to the side lights up.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          6.56,
+          "On \"stretch\": The ruler stretches until its last mark reaches the far weight. The marks spread apart.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          9.84,
+          "On \"same\": The cluster of small weights slides onto a single mark.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          13.3,
+          "On \"nonsense\": On the laptop, the streaming answer breaks into wrong and repeated words.",
+          {
+            "part": "p0702"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "The real failure that the block scheme exists to fix.",
+      "assumes": [
+        "The ruler with 16 marks"
+      ],
+      "establishes": [
+        "One outlier stretches the ruler and collapses the rest"
+      ],
+      "link": "The fix is to stop using one ruler.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0701\",\"say\":\"Most weights are small and sit close together. But here and there is one that is much larger. The ruler has to stretch to reach it, and now its 16 marks are so far apart that the small weights all land on the same one.\"},{\"id\":\"p0702\",\"say\":\"They were different numbers. Now they are the same number, and the model's answer turns to nonsense.\"}]",
+        "duration": 18.917,
+        "parts": [
+          {
+            "id": "p0701",
+            "start": 0,
+            "end": 13.12
+          },
+          {
+            "id": "p0702",
+            "start": 13.3,
+            "end": 18.567
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "blocks",
+      "title": "A ruler for every 32",
+      "short": "Blocks of 32",
+      "start": 121.51,
+      "end": 148.397,
+      "category": "shrink",
+      "chapter": "shrink",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "The fix is to stop using one ruler. Cut the weights into blocks of 32, and give every block its own ruler, stretched only as far as that block needs."
+        },
+        {
+          "id": "p0802",
+          "say": "A large weight now spoils one block, not the whole row. The small ones spread back out over their marks, and the answer comes back."
+        },
+        {
+          "id": "p0803",
+          "say": "Some layers get a finer ruler, 6 bits instead of 4. And the file falls from almost 18 gigabytes to 5.6."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Cut\": Cuts fall across a long row of weights, every 32.",
+        "4.9s On \"own\": Each block gets a short ruler of its own, each a different length.",
+        "10.0s On \"one\": Only the block holding the large weight has a stretched ruler. In every other block the small weights sit on separate marks again.",
+        "13.8s On \"answer\": The laptop's answer becomes readable again.",
+        "17.7s On \"6\": The whole model as a stack of 32 layers: most thin to 4 bits, some stay thicker at 6.",
+        "22.1s On \"falls\": The slab shrinks, 17.92 GB to 5.63 GB, and drops inside the 16 GB memory bar."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Cut\": Cuts fall across a long row of weights, every 32.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          4.899,
+          "On \"own\": Each block gets a short ruler of its own, each a different length.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          9.977,
+          "On \"one\": Only the block holding the large weight has a stretched ruler. In every other block the small weights sit on separate marks again.",
+          {
+            "part": "p0802"
+          }
+        ],
+        [
+          13.771,
+          "On \"answer\": The laptop's answer becomes readable again.",
+          {
+            "part": "p0802"
+          }
+        ],
+        [
+          17.745,
+          "On \"6\": The whole model as a stack of 32 layers: most thin to 4 bits, some stay thicker at 6.",
+          {
+            "part": "p0803"
+          }
+        ],
+        [
+          22.141,
+          "On \"falls\": The slab shrinks, 17.92 GB to 5.63 GB, and drops inside the 16 GB memory bar.",
+          {
+            "part": "p0803"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "32",
+        "4 bits",
+        "6 bits",
+        "17.92 GB → 5.63 GB"
+      ],
+      "composition": "",
+      "purpose": "The mechanism of the download most people use: a scale per block, and a mix of 4 and 6 bits.",
+      "assumes": [
+        "One outlier stretches the ruler"
+      ],
+      "establishes": [
+        "Blocks of 32 with their own rulers",
+        "The file is now 5.63 GB and fits"
+      ],
+      "link": "And this has a name.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0801\",\"say\":\"The fix is to stop using one ruler. Cut the weights into blocks of 32, and give every block its own ruler, stretched only as far as that block needs.\"},{\"id\":\"p0802\",\"say\":\"A large weight now spoils one block, not the whole row. The small ones spread back out over their marks, and the answer comes back.\"},{\"id\":\"p0803\",\"say\":\"Some layers get a finer ruler, 6 bits instead of 4. And the file falls from almost 18 gigabytes to 5.6.\"}]",
+        "duration": 26.887,
+        "parts": [
+          {
+            "id": "p0801",
+            "start": 0,
+            "end": 9.797
+          },
+          {
+            "id": "p0802",
+            "start": 9.977,
+            "end": 17.565
+          },
+          {
+            "id": "p0803",
+            "start": 17.745,
+            "end": 26.537
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-middle-tag",
+      "title": "Q4_K_M, read out",
+      "short": "Q4_K_M",
+      "start": 148.397,
+      "end": 164.941,
+      "category": "shrink",
+      "chapter": "shrink",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "This is quantization, and it is what the middle tag means. Q4: 4 bits. K: the scheme with blocks. M: medium, the mix of 4 and 6."
+        },
+        {
+          "id": "p0902",
+          "say": "Less than a third of the size, and it fits in the laptop's memory with room to spare."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"quantization\": The word \"quantization\" is set over the shrunk slab.",
+        "2.8s On \"Q4\": In the tag, \"Q4\" lights and points at the four bit cells.",
+        "5.6s On \"K\": \"K\" lights and points at the blocks with their rulers.",
+        "8.4s On \"M\": \"M\" lights and points at the stack of thin and thicker layers.",
+        "11.3s On \"fits\": The memory bar: 5.63 GB filled of 16."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"quantization\": The word \"quantization\" is set over the shrunk slab.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          2.789,
+          "On \"Q4\": In the tag, \"Q4\" lights and points at the four bit cells.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          5.579,
+          "On \"K\": \"K\" lights and points at the blocks with their rulers.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          8.368,
+          "On \"M\": \"M\" lights and points at the stack of thin and thicker layers.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          11.337,
+          "On \"fits\": The memory bar: 5.63 GB filled of 16.",
+          {
+            "part": "p0902"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "quantization",
+        "Q4_K_M",
+        "5.63 GB of 16 GB"
+      ],
+      "composition": "",
+      "purpose": "Names the term after it has been seen, and decodes the second tag.",
+      "assumes": [
+        "Blocks of 32 with their own rulers"
+      ],
+      "establishes": [
+        "Q4_K_M decoded"
+      ],
+      "link": "It fits. So how fast is it?",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0901\",\"say\":\"This is quantization, and it is what the middle tag means. Q4: 4 bits. K: the scheme with blocks. M: medium, the mix of 4 and 6.\"},{\"id\":\"p0902\",\"say\":\"Less than a third of the size, and it fits in the laptop's memory with room to spare.\"}]",
+        "duration": 16.544,
+        "parts": [
+          {
+            "id": "p0901",
+            "start": 0,
+            "end": 11.157
+          },
+          {
+            "id": "p0902",
+            "start": 11.337,
+            "end": 16.194
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "every-weight",
+      "title": "Every weight, for every token",
+      "short": "Read it all",
+      "start": 164.941,
+      "end": 192.685,
+      "category": "speed",
+      "chapter": "speed",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "It fits. So how fast does it answer? The chip in this laptop can do trillions of operations a second, and the model still writes only a couple of dozen tokens a second. A token is a word, or a piece of one."
+        },
+        {
+          "id": "p1002",
+          "say": "The reason is in how one token is made. To pick it, the model uses every weight it has. All 9 billion are read out of memory, multiplied, and set aside. Then, for the next token, all of them are read again."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"answer\": The answer on the laptop, streaming at a steady, unhurried rate, with a counter of tokens a second beside it.",
+        "6.8s On \"token\": The answer is cut into its tokens: whole words and pieces of words.",
+        "13.8s On \"every\": The whole 5.63 GB slab runs out of the memory bar through a channel to the chip, end to end. Only when its last part has passed does one token appear.",
+        "20.6s On \"again\": The slab runs through again from the start. A second token appears."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"answer\": The answer on the laptop, streaming at a steady, unhurried rate, with a counter of tokens a second beside it.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          6.82,
+          "On \"token\": The answer is cut into its tokens: whole words and pieces of words.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          13.819,
+          "On \"every\": The whole 5.63 GB slab runs out of the memory bar through a channel to the chip, end to end. Only when its last part has passed does one token appear.",
+          {
+            "part": "p1002"
+          }
+        ],
+        [
+          20.606,
+          "On \"again\": The slab runs through again from the start. A second token appears.",
+          {
+            "part": "p1002"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "tokens a second",
+        "5.63 GB per token"
+      ],
+      "composition": "",
+      "purpose": "The surprising cause of the speed: the whole file is read for each token.",
+      "assumes": [
+        "The file is 5.63 GB and sits in memory"
+      ],
+      "establishes": [
+        "One token = one full read of the weights",
+        "The channel between memory and chip"
+      ],
+      "link": "So what is the limit?",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1001\",\"say\":\"It fits. So how fast does it answer? The chip in this laptop can do trillions of operations a second, and the model still writes only a couple of dozen tokens a second. A token is a word, or a piece of one.\"},{\"id\":\"p1002\",\"say\":\"The reason is in how one token is made. To pick it, the model uses every weight it has. All 9 billion are read out of memory, multiplied, and set aside. Then, for the next token, all of them are read again.\"}]",
+        "duration": 27.744,
+        "parts": [
+          {
+            "id": "p1001",
+            "start": 0,
+            "end": 13.639
+          },
+          {
+            "id": "p1002",
+            "start": 13.819,
+            "end": 27.394
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-division",
+      "title": "153 divided by 5.63",
+      "short": "The ceiling",
+      "start": 192.685,
+      "end": 221.645,
+      "category": "speed",
+      "chapter": "speed",
+      "hero": true,
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p1101",
+          "say": "So the limit is not how fast the chip can multiply. It is how fast memory can be read. This laptop reads 153 gigabytes a second."
+        },
+        {
+          "id": "p1102",
+          "say": "Divide that by the file, 5.6 gigabytes, and you get the ceiling: about 27 tokens a second. Real speed lands a little under it."
+        },
+        {
+          "id": "p1103",
+          "say": "Try the same division with the file before it was shrunk: about 8. Quantization did not only make the model fit. It made it three times faster."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"limit\": Two gauges: the chip, mostly idle; the channel from memory, full.",
+        "5.0s On \"153\": The channel is marked 153 GB/s.",
+        "10.2s On \"Divide\": The sum is written out with the real things: 153 GB/s over the 5.63 GB slab = 27.",
+        "14.6s On \"under\": The token counter settles a little under 27.",
+        "19.3s On \"8\": The 17.92 GB slab is put through the same channel: the counter falls to 8."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"limit\": Two gauges: the chip, mostly idle; the channel from memory, full.",
+          {
+            "part": "p1101"
+          }
+        ],
+        [
+          4.989,
+          "On \"153\": The channel is marked 153 GB/s.",
+          {
+            "part": "p1101"
+          }
+        ],
+        [
+          10.157,
+          "On \"Divide\": The sum is written out with the real things: 153 GB/s over the 5.63 GB slab = 27.",
+          {
+            "part": "p1102"
+          }
+        ],
+        [
+          14.614,
+          "On \"under\": The token counter settles a little under 27.",
+          {
+            "part": "p1102"
+          }
+        ],
+        [
+          19.25,
+          "On \"8\": The 17.92 GB slab is put through the same channel: the counter falls to 8.",
+          {
+            "part": "p1103"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "153 GB/s",
+        "153 ÷ 5.63 ≈ 27",
+        "153 ÷ 17.92 ≈ 8"
+      ],
+      "composition": "",
+      "purpose": "The video's one formula: memory speed divided by file size is the ceiling.",
+      "assumes": [
+        "One token = one full read of the weights"
+      ],
+      "establishes": [
+        "Ceiling ≈ 27 tokens a second",
+        "Shrinking the file also made it faster"
+      ],
+      "link": "The same division explains two more things.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1101\",\"say\":\"So the limit is not how fast the chip can multiply. It is how fast memory can be read. This laptop reads 153 gigabytes a second.\"},{\"id\":\"p1102\",\"say\":\"Divide that by the file, 5.6 gigabytes, and you get the ceiling: about 27 tokens a second. Real speed lands a little under it.\"},{\"id\":\"p1103\",\"say\":\"Try the same division with the file before it was shrunk: about 8. Quantization did not only make the model fit. It made it three times faster.\"}]",
+        "duration": 28.96,
+        "parts": [
+          {
+            "id": "p1101",
+            "start": 0,
+            "end": 9.977
+          },
+          {
+            "id": "p1102",
+            "start": 10.157,
+            "end": 19.07
+          },
+          {
+            "id": "p1103",
+            "start": 19.25,
+            "end": 28.61
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "other-channels",
+      "title": "A wider channel, and a thread",
+      "short": "Card and disk",
+      "start": 221.645,
+      "end": 244.469,
+      "category": "speed",
+      "chapter": "speed",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p1201",
+          "say": "It is also why a gaming graphics card answers several times faster: its memory can be read more than six times as quickly."
+        },
+        {
+          "id": "p1202",
+          "say": "And why a model too big for memory is useless: the part that spills onto the disk is read so slowly that every word takes seconds."
+        },
+        {
+          "id": "p1203",
+          "say": "That is the third tag. The size of the file is the amount that must be read for every single token."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"graphics\": Beside the laptop's channel, a much wider one from a graphics card's own memory. The same slab passes through it several times in the time the laptop manages one.",
+        "8.3s On \"spills\": A slab too long for the memory bar: its overhang drops to the disk, tied to the chip by a thread. The token counter falls under 1.",
+        "16.9s On \"third\": The \"5.63 GB\" tag lights on the slab as it makes one more pass."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"graphics\": Beside the laptop's channel, a much wider one from a graphics card's own memory. The same slab passes through it several times in the time the laptop manages one.",
+          {
+            "part": "p1201"
+          }
+        ],
+        [
+          8.314,
+          "On \"spills\": A slab too long for the memory bar: its overhang drops to the disk, tied to the chip by a thread. The token counter falls under 1.",
+          {
+            "part": "p1202"
+          }
+        ],
+        [
+          16.949,
+          "On \"third\": The \"5.63 GB\" tag lights on the slab as it makes one more pass.",
+          {
+            "part": "p1203"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "153 GB/s",
+        "1,008 GB/s",
+        "5.63 GB"
+      ],
+      "composition": "",
+      "purpose": "Two consequences of the same rule, then the third tag decoded.",
+      "assumes": [
+        "Ceiling = memory speed ÷ file size"
+      ],
+      "establishes": [
+        "5.63 GB decoded: what is read for every token"
+      ],
+      "link": "There is one more thing in memory.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1201\",\"say\":\"It is also why a gaming graphics card answers several times faster: its memory can be read more than six times as quickly.\"},{\"id\":\"p1202\",\"say\":\"And why a model too big for memory is useless: the part that spills onto the disk is read so slowly that every word takes seconds.\"},{\"id\":\"p1203\",\"say\":\"That is the third tag. The size of the file is the amount that must be read for every single token.\"}]",
+        "duration": 22.824,
+        "parts": [
+          {
+            "id": "p1201",
+            "start": 0,
+            "end": 8.134
+          },
+          {
+            "id": "p1202",
+            "start": 8.314,
+            "end": 16.769
+          },
+          {
+            "id": "p1203",
+            "start": 16.949,
+            "end": 22.474
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "long-chats",
+      "title": "The part of memory that grows",
+      "short": "Long chats",
+      "start": 244.469,
+      "end": 277.062,
+      "category": "chat",
+      "chapter": "chat",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p1301",
+          "say": "There is one more thing in memory, and it grows. For every token of your conversation, the program keeps a small record, so it never has to read the whole chat again."
+        },
+        {
+          "id": "p1302",
+          "say": "A short chat costs almost nothing. But paste in a long document and the records pile up. The space they may fill is the context window, and this model's goes up to a quarter of a million tokens."
+        },
+        {
+          "id": "p1303",
+          "say": "Fill it, and those records need gigabytes of their own, on top of the model. That is why a laptop that runs a model happily can stall on a long chat."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"record\": In the free part of the memory bar, one token of the chat stamps one small card.",
+        "10.1s On \"short\": A short chat: a thin stack of cards.",
+        "14.2s On \"pile\": A long document is pasted in. The stack grows fast.",
+        "18.4s On \"context\": A real \"context length\" slider, its top value 262,144.",
+        "22.7s On \"Fill\": The slider is dragged to the top. The stack fills the rest of the bar and pushes against the model.",
+        "27.5s On \"stall\": The streaming answer stops."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"record\": In the free part of the memory bar, one token of the chat stamps one small card.",
+          {
+            "part": "p1301"
+          }
+        ],
+        [
+          10.074,
+          "On \"short\": A short chat: a thin stack of cards.",
+          {
+            "part": "p1302"
+          }
+        ],
+        [
+          14.235,
+          "On \"pile\": A long document is pasted in. The stack grows fast.",
+          {
+            "part": "p1302"
+          }
+        ],
+        [
+          18.395,
+          "On \"context\": A real \"context length\" slider, its top value 262,144.",
+          {
+            "part": "p1302"
+          }
+        ],
+        [
+          22.736,
+          "On \"Fill\": The slider is dragged to the top. The stack fills the rest of the bar and pushes against the model.",
+          {
+            "part": "p1303"
+          }
+        ],
+        [
+          27.49,
+          "On \"stall\": The streaming answer stops.",
+          {
+            "part": "p1303"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "context length",
+        "262,144",
+        "5.63 GB"
+      ],
+      "composition": "",
+      "purpose": "Why a model that fits can still run out of room. Kept to memory only; no speed claim.",
+      "assumes": [
+        "The memory bar with the model in it"
+      ],
+      "establishes": [
+        "Each chat token keeps a record in memory",
+        "The context window is the room those records may take"
+      ],
+      "link": "So what did this file give up?",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1301\",\"say\":\"There is one more thing in memory, and it grows. For every token of your conversation, the program keeps a small record, so it never has to read the whole chat again.\"},{\"id\":\"p1302\",\"say\":\"A short chat costs almost nothing. But paste in a long document and the records pile up. The space they may fill is the context window, and this model's goes up to a quarter of a million tokens.\"},{\"id\":\"p1303\",\"say\":\"Fill it, and those records need gigabytes of their own, on top of the model. That is why a laptop that runs a model happily can stall on a long chat.\"}]",
+        "duration": 32.593,
+        "parts": [
+          {
+            "id": "p1301",
+            "start": 0,
+            "end": 9.894
+          },
+          {
+            "id": "p1302",
+            "start": 10.074,
+            "end": 22.556
+          },
+          {
+            "id": "p1303",
+            "start": 22.736,
+            "end": 32.243
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-rounding",
+      "title": "Four bits holds, two bits breaks",
+      "short": "Rounding",
+      "start": 277.062,
+      "end": 301.155,
+      "category": "cost",
+      "chapter": "cost",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p1401",
+          "say": "So what did this file give up? Two different things, and they are easy to mix up."
+        },
+        {
+          "id": "p1402",
+          "say": "The first is the rounding. At 4 bits it costs very little: ask the full model and the shrunk one the same question, and the answers barely differ."
+        },
+        {
+          "id": "p1403",
+          "say": "Push further, to 2 bits, 4 marks on the ruler, and it breaks. One word comes out wrong, the next word builds on it, and the sentence falls apart."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Two\": Two empty columns open, one for each loss.",
+        "5.0s On \"4\": The same question, answered by the 17.92 GB file and the 5.63 GB file side by side. The model's leading choices for one word are shown as bars under each: almost the same heights.",
+        "14.6s On \"2\": A third file, 4.12 GB, with a ruler of only 4 marks. Its bars cross: a different word wins.",
+        "19.2s On \"apart\": Its sentence carries on from the wrong word and comes apart."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Two\": Two empty columns open, one for each loss.",
+          {
+            "part": "p1401"
+          }
+        ],
+        [
+          5.019,
+          "On \"4\": The same question, answered by the 17.92 GB file and the 5.63 GB file side by side. The model's leading choices for one word are shown as bars under each: almost the same heights.",
+          {
+            "part": "p1402"
+          }
+        ],
+        [
+          14.623,
+          "On \"2\": A third file, 4.12 GB, with a ruler of only 4 marks. Its bars cross: a different word wins.",
+          {
+            "part": "p1403"
+          }
+        ],
+        [
+          19.183,
+          "On \"apart\": Its sentence carries on from the wrong word and comes apart.",
+          {
+            "part": "p1403"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "17.92 GB",
+        "5.63 GB",
+        "4.12 GB"
+      ],
+      "composition": "",
+      "purpose": "The first loss, shown as output: rounding is nearly free at 4 bits and ruinous at 2.",
+      "assumes": [
+        "The ruler with 16 marks"
+      ],
+      "establishes": [
+        "Rounding at 4 bits barely changes answers"
+      ],
+      "link": "The second loss is something else.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1401\",\"say\":\"So what did this file give up? Two different things, and they are easy to mix up.\"},{\"id\":\"p1402\",\"say\":\"The first is the rounding. At 4 bits it costs very little: ask the full model and the shrunk one the same question, and the answers barely differ.\"},{\"id\":\"p1403\",\"say\":\"Push further, to 2 bits, 4 marks on the ruler, and it breaks. One word comes out wrong, the next word builds on it, and the sentence falls apart.\"}]",
+        "duration": 24.093,
+        "parts": [
+          {
+            "id": "p1401",
+            "start": 0,
+            "end": 4.839
+          },
+          {
+            "id": "p1402",
+            "start": 5.019,
+            "end": 14.443
+          },
+          {
+            "id": "p1403",
+            "start": 14.623,
+            "end": 23.743
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-nine-billion",
+      "title": "What nine billion can hold",
+      "short": "The size",
+      "start": 301.155,
+      "end": 336.432,
+      "category": "cost",
+      "chapter": "cost",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p1501",
+          "say": "The second loss has nothing to do with rounding. It is the 9 billion. The models that run in data centres are tens of times larger."
+        },
+        {
+          "id": "p1502",
+          "say": "Grammar and everyday knowledge show up so often in training that 9 billion weights hold them well. That is why a small model sounds just as fluent."
+        },
+        {
+          "id": "p1503",
+          "say": "Rare facts are where it slips. Ask for an obscure date or a small detail, and it may give you a wrong one in exactly the same confident voice."
+        },
+        {
+          "id": "p1504",
+          "say": "For drafting, summarising and everyday code, on your own machine, with nothing leaving it, that trade is often a good one."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"larger\": The 9-billion slab beside a data-centre model's slab drawn to the same scale: it runs out of the frame.",
+        "8.5s On \"fluent\": An everyday question answered by both: the two answers match.",
+        "17.8s On \"wrong\": A rare-fact question answered by both. One detail in the small model's answer differs, and is marked.",
+        "27.2s On \"drafting\": Back on the laptop: a draft, a summary and a few lines of code appear in turn, Wi-Fi still off."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"larger\": The 9-billion slab beside a data-centre model's slab drawn to the same scale: it runs out of the frame.",
+          {
+            "part": "p1501"
+          }
+        ],
+        [
+          8.542,
+          "On \"fluent\": An everyday question answered by both: the two answers match.",
+          {
+            "part": "p1502"
+          }
+        ],
+        [
+          17.828,
+          "On \"wrong\": A rare-fact question answered by both. One detail in the small model's answer differs, and is marked.",
+          {
+            "part": "p1503"
+          }
+        ],
+        [
+          27.152,
+          "On \"drafting\": Back on the laptop: a draft, a summary and a few lines of code appear in turn, Wi-Fi still off.",
+          {
+            "part": "p1504"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "The second loss: capacity. And where the trade is worth it, so the video does not end on a negative.",
+      "assumes": [
+        "9B = the count of weights"
+      ],
+      "establishes": [
+        "Small models are fluent but weaker on rare facts"
+      ],
+      "link": "So read the label once more.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1501\",\"say\":\"The second loss has nothing to do with rounding. It is the 9 billion. The models that run in data centres are tens of times larger.\"},{\"id\":\"p1502\",\"say\":\"Grammar and everyday knowledge show up so often in training that 9 billion weights hold them well. That is why a small model sounds just as fluent.\"},{\"id\":\"p1503\",\"say\":\"Rare facts are where it slips. Ask for an obscure date or a small detail, and it may give you a wrong one in exactly the same confident voice.\"},{\"id\":\"p1504\",\"say\":\"For drafting, summarising and everyday code, on your own machine, with nothing leaving it, that trade is often a good one.\"}]",
+        "duration": 35.277,
+        "parts": [
+          {
+            "id": "p1501",
+            "start": 0,
+            "end": 8.362
+          },
+          {
+            "id": "p1502",
+            "start": 8.542,
+            "end": 17.648
+          },
+          {
+            "id": "p1503",
+            "start": 17.828,
+            "end": 26.972
+          },
+          {
+            "id": "p1504",
+            "start": 27.152,
+            "end": 34.927
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "read-the-label",
+      "title": "The label, decoded",
+      "short": "The label",
+      "start": 336.432,
+      "end": 350.963,
+      "category": "close",
+      "chapter": "close",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p1601",
+          "say": "So read the label once more. 9B: how much the model can hold. Q4, K, M: how finely each number is written. 5.6 gigabytes: what has to fit in memory, and be read for every token."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"label\": The first frame again: the laptop, Wi-Fi off, the filename in the middle.",
+        "3.5s On \"9B\": \"9B\" lights, and the slab of weights shows small under it.",
+        "7.1s On \"Q4\": \"Q4_K_M\" lights, and the ruler with its blocks shows small under it.",
+        "10.6s On \"5.6\": \"5.63 GB\" lights, and the slab passing through the channel shows small under it."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"label\": The first frame again: the laptop, Wi-Fi off, the filename in the middle.",
+          {
+            "part": "p1601"
+          }
+        ],
+        [
+          3.545,
+          "On \"9B\": \"9B\" lights, and the slab of weights shows small under it.",
+          {
+            "part": "p1601"
+          }
+        ],
+        [
+          7.091,
+          "On \"Q4\": \"Q4_K_M\" lights, and the ruler with its blocks shows small under it.",
+          {
+            "part": "p1601"
+          }
+        ],
+        [
+          10.636,
+          "On \"5.6\": \"5.63 GB\" lights, and the slab passing through the channel shows small under it.",
+          {
+            "part": "p1601"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "9B",
+        "Q4_K_M",
+        "5.63 GB"
+      ],
+      "composition": "",
+      "purpose": "The recap, on the same filename the video opened with.",
+      "assumes": [
+        "All three tags decoded"
+      ],
+      "establishes": [],
+      "link": "And the newest models bend one of those rules.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1601\",\"say\":\"So read the label once more. 9B: how much the model can hold. Q4, K, M: how finely each number is written. 5.6 gigabytes: what has to fit in memory, and be read for every token.\"}]",
+        "duration": 14.531,
+        "parts": [
+          {
+            "id": "p1601",
+            "start": 0,
+            "end": 14.181
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "qwen-4",
+      "title": "The newest model reads a slice",
+      "short": "Qwen 4",
+      "start": 350.963,
+      "end": 369.09,
+      "category": "close",
+      "chapter": "close",
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p1701",
+          "say": "The newest models bend one of those rules. Qwen 4 came out in December 2026. At 4 bits it is 36 gigabytes, far too big for this laptop."
+        },
+        {
+          "id": "p1702",
+          "say": "But for each token it reads only a small slice of itself. So it can be bigger and faster at the same time."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Qwen\": A real download row for Qwen 4: Qwen4-35B-A3B-Q4_K_M.gguf, 36.08 GB.",
+        "5.4s On \"36\": Its slab against the 16 GB memory bar: more than twice as long.",
+        "11.1s On \"slice\": The slab is shown as 256 blocks. For one token, 8 light up and only those pass through the channel. For the next token, a different 8."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Qwen\": A real download row for Qwen 4: Qwen4-35B-A3B-Q4_K_M.gguf, 36.08 GB.",
+          {
+            "part": "p1701"
+          }
+        ],
+        [
+          5.441,
+          "On \"36\": Its slab against the 16 GB memory bar: more than twice as long.",
+          {
+            "part": "p1701"
+          }
+        ],
+        [
+          11.061,
+          "On \"slice\": The slab is shown as 256 blocks. For one token, 8 light up and only those pass through the channel. For the next token, a different 8.",
+          {
+            "part": "p1702"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Qwen4-35B-A3B-Q4_K_M.gguf",
+        "36.08 GB",
+        "8 of 256"
+      ],
+      "composition": "",
+      "purpose": "Where this is going, with a real, current model, without opening a new chapter.",
+      "assumes": [
+        "One token = one full read of the weights"
+      ],
+      "establishes": [],
+      "link": "All of it goes back to one evening.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1701\",\"say\":\"The newest models bend one of those rules. Qwen 4 came out in December 2026. At 4 bits it is 36 gigabytes, far too big for this laptop.\"},{\"id\":\"p1702\",\"say\":\"But for each token it reads only a small slice of itself. So it can be bigger and faster at the same time.\"}]",
+        "duration": 18.127,
+        "parts": [
+          {
+            "id": "p1701",
+            "start": 0,
+            "end": 10.881
+          },
+          {
+            "id": "p1702",
+            "start": 11.061,
+            "end": 17.777
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "it-works",
+      "title": "It works",
+      "short": "It works",
+      "start": 369.09,
+      "end": 384.359,
+      "category": "close",
+      "chapter": "close",
+      "hero": true,
+      "camera": {
+        "shot": "To be set with the visual direction",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues from the scene before"
+      },
+      "narration": [
+        {
+          "id": "p1801",
+          "say": "All of it goes back to one evening in 2023, and a note that said: I have no idea if it works correctly."
+        },
+        {
+          "id": "p1802",
+          "say": "It does. Most local AI apps were built on that program, and it is running on the laptop in front of you, with the Wi-Fi off."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"note\": The strip with the README line returns: \"I have no idea if it works correctly.\"",
+        "7.4s On \"apps\": The real logos of LM Studio and Ollama settle on a block marked llama.cpp.",
+        "11.2s On \"running\": The strip settles beside the laptop. The Wi-Fi symbol is still struck through, and the answer is still streaming."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"note\": The strip with the README line returns: \"I have no idea if it works correctly.\"",
+          {
+            "part": "p1801"
+          }
+        ],
+        [
+          7.41,
+          "On \"apps\": The real logos of LM Studio and Ollama settle on a block marked llama.cpp.",
+          {
+            "part": "p1802"
+          }
+        ],
+        [
+          11.165,
+          "On \"running\": The strip settles beside the laptop. The Wi-Fi symbol is still struck through, and the answer is still streaming.",
+          {
+            "part": "p1802"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "I have no idea if it works correctly.",
+        "llama.cpp"
+      ],
+      "composition": "",
+      "purpose": "The callback: the opening picture and the note, answered.",
+      "assumes": [
+        "The note",
+        "The laptop with the Wi-Fi off"
+      ],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1801\",\"say\":\"All of it goes back to one evening in 2023, and a note that said: I have no idea if it works correctly.\"},{\"id\":\"p1802\",\"say\":\"It does. Most local AI apps were built on that program, and it is running on the laptop in front of you, with the Wi-Fi off.\"}]",
+        "duration": 15.269,
+        "parts": [
+          {
+            "id": "p1801",
+            "start": 0,
+            "end": 7.23
+          },
+          {
+            "id": "p1802",
+            "start": 7.41,
+            "end": 14.919
+          }
+        ]
+      },
+      "visualClocks": []
+    }
+  ],
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  }
+}
