@@ -169,10 +169,11 @@ export function simulateLives(w, p, L, traits, D = TEXTBOOK) {
       const ci = hh.cash * w.tb3[t] / 1200; hh.cash += ci; a.market += ci;
       const gr = hh.port * (g - 1), fee = hh.port * g * p.expenseRatio / 12;
       hh.port = hh.port * g - fee; a.market += gr; a.spend += fee;
-      if (D.drawdown?.(hh, { drawdown, armed, t })?.sellAll && hh.port > 0) {
+      const dd = hh.port > 0 ? D.drawdown?.(hh, { drawdown, armed, t, I: Ibase * hh.inc, value: val(hh, V), un }) : null;
+      if (dd?.sellAll && hh.port > 0) {
         const tax = p.cgTaxRate * Math.max(0, hh.port - hh.basis); a.spend += tax;
         hh.cash += hh.port - tax; hh.events.push([t, 'panicSell', Math.round(hh.port)]); hh.port = 0; hh.basis = 0;
-        hh.out = true; hh.backAt = t + hh.traits.stayOut; hh.flags.panicSales++;
+        hh.out = true; hh.backAt = t + (dd.stayOut ?? hh.traits.stayOut); hh.flags.panicSales++;
       }
       if (hh.out) { hh.flags.monthsOut++; if (t >= hh.backAt) { const x = Math.max(0, hh.cash - buf * Ibase * hh.inc); hh.cash -= x; hh.out = false; invest(hh, x); hh.events.push([t, 'buyBack', Math.round(x)]); } }
       if (hh.own) a.market += hh.size * (V - Vp);
@@ -220,14 +221,15 @@ export function simulateLives(w, p, L, traits, D = TEXTBOOK) {
         x = Math.min(gap, hh.arrears); hh.arrears -= x; gap -= x;
         x = Math.min(gap, hh.debt); hh.debt -= x; gap -= x;
         if (hh.arrears <= 1e-9) { hh.arrears = 0; hh.missed = 0; }
-        const inv = D.gap(hh, { gap }).invest; invest(hh, inv); a.spend += gap - inv;
+        const inv = D.gap(hh, { gap, t, I, unemployed: false }).invest; invest(hh, inv); a.spend += gap - inv;
       } else {
         hh.flags.monthsUnemployed++;
+        if (spellMonth === 1) hh.cut = D.jobLoss?.(hh, { t, I, cost, value: val(hh, V) })?.cut;   // a cast member may choose its own cut
         const base = incomeRule ? budget : BudNormal;
         const lost = I / hh.earners, ui = spellMonth <= p.uiMonths ? p.uiReplacement * lost : 0;
-        const avail = base - lost + ui + p.consumptionCut * Math.max(0, I - base);
+        const avail = base - lost + ui + (hh.cut ?? p.consumptionCut) * Math.max(0, I - base);
         a.ext += avail; const net = avail - cost;
-        if (net >= 0) { const inv = D.gap(hh, { gap: net }).invest; invest(hh, inv); a.spend += net - inv; }
+        if (net >= 0) { const inv = D.gap(hh, { gap: net, t, I, unemployed: true }).invest; invest(hh, inv); a.spend += net - inv; }
         else a.unpaid += cover(hh, -net, a);
       }
       if (hh.own && L.repair[t] > 0) { const amt = L.repair[t] * val(hh, V); a.spend += amt; a.unpaid += cover(hh, amt, a); hh.events.push([t, 'repair', Math.round(amt)]); }
@@ -264,6 +266,7 @@ export function simulateLives(w, p, L, traits, D = TEXTBOOK) {
       const liquidAfterTax = hh.cash + hh.port - p.cgTaxRate * Math.max(0, hh.port - hh.basis);
       const down = Math.min(price, Math.max(p.downPct * price, Math.min(hh.roll, liquidAfterTax - closing - keep * 0.5))), need = down + closing;
       if (un || hh.arrears > 0 || hh.debt > 1 || liquidAfterTax - need < keep * 0.5) return false;
+      if (D.rebuy && !D.rebuy(hh, { t, I, price, down, closing, marketRate: w.mort[t] })) return false;
       let left = need; const c1 = Math.min(left, Math.max(0, hh.cash - keep)); hh.cash -= c1; left -= c1;
       left -= sellPort(hh, left, a, false); const c2 = Math.min(left, hh.cash); hh.cash -= c2; left -= c2;
       if (left > 1e-6) { hh.cash += need - left; return false; }
@@ -291,9 +294,11 @@ export function simulateLives(w, p, L, traits, D = TEXTBOOK) {
         hh.events.push([t, 'eviction', 0]); moveCost(hh, a);
       }
       if (hh.buyer && !hh.own && hh.waitRebuy && p.rebuyRule === 'rebuy' && t >= hh.lockUntil) rebuy(hh, a, I);
-      if (hh.own && D.refinance(hh, { unemployed: un, marketRate: w.mort[t], value: val(hh, V) }, p).refinance) {
+      const rf = hh.own ? D.refinance(hh, { unemployed: un, marketRate: w.mort[t], value: val(hh, V), t, I }, p) : null;
+      if (rf?.refinance) {
         // Cash-out: borrow up to cashOutLtv of the value; Fed 2002 uses: 11% invested, 26% pays debts, the rest is spent.
-        const take = hh.traits.cashOut ? Math.max(0, p.cashOutLtv * val(hh, V) - hh.bal) : 0;
+        const room = Math.max(0, p.cashOutLtv * val(hh, V) - hh.bal);
+        const take = rf.cashOut != null ? Math.min(room, Math.max(0, rf.cashOut)) : hh.traits.cashOut ? room : 0;
         if (take > 0) {
           hh.bal += take; hh.flags.cashOut += take; hh.events.push([t, 'cashOut', Math.round(take)]);
           const inv = take * p.cashOutInvest, dp = Math.min(take * p.cashOutDebt, hh.debt); hh.debt -= dp;

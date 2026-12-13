@@ -8,14 +8,11 @@ import { makeRng } from './rng.mjs';
 export const YEARS = [5, 10, 20, 30];
 export const MODES = ['boot', 'cohort', 'today'];
 
-/**
- * Runs every pair of one metro. full=true also builds the renderer arrays (state, brightness, sampled dollars, bands).
- * Money is checked month by month inside simulatePair; the worst residual is returned.
- */
-export function runMetro(key, p, { full = false } = {}) {
+/** Every future of one metro, in run order, with the parameters the ledger gets (shared by runMetro and the cast). */
+export function metroFutures(key, p) {
   const H = p.horizonMonths, stage = p.stage ?? 2;
   const h = metroHistory(key, p);
-  const S = loadSeries(); const cpiEnd = S.national.cpi[S.months.indexOf(S.metros[key].window[1])];
+  const S = loadSeries();
   const rng = makeRng(p.seed).fork(`boot:${key}`);
   const futures = [];
   for (let s = 0; s <= h.n - 1 - 12; s++) {
@@ -25,9 +22,26 @@ export function runMetro(key, p, { full = false } = {}) {
   for (let k = 0; k < p.pairsPerMetro; k++) futures.push({ mode: 'boot', id: `${key}-b${String(k).padStart(5, '0')}`, f: bootFuture(h, rng, H, p) });
   const rngT = makeRng(p.seed).fork(`today:${key}`);
   for (let k = 0; k < p.pairsPerMetro; k++) futures.push({ mode: 'today', id: `${key}-t${String(k).padStart(5, '0')}`, f: bootFuture(h, rngT, H, p, { today: true }) });
-
-  const nPairs = futures.length, nHH = nPairs * 2, T = H + 1;
   const pp = { ...p, propTaxRate: h.propTaxRate, taxHistory: p.deductionOn ? loadTaxHistory() : null };
+  return { h, futures, pp, cpiEnd: S.national.cpi[S.months.indexOf(S.metros[key].window[1])] };
+}
+
+/** The ledger inputs of one pair: its future, life schedule and crowd traits, as the stage run drew them. */
+export function pairInputs(p, key, id, cache = metroFutures(key, p)) {
+  const x = cache.futures.find(z => z.id === id); if (!x) throw new Error(`no pair ${id}`);
+  const tr = (p.stage ?? 2) >= 4 && p.behaviour !== 'textbook' ? drawTraits(p, makeRng(p.seed).fork(`traits:${id}`)) : traitsTextbook(p);
+  const life = drawLife(x.f, cache.h, cache.pp, makeRng(p.seed).fork(`life:${id}`));
+  return { ...x, h: cache.h, pp: cache.pp, traits: tr, life };
+}
+
+/**
+ * Runs every pair of one metro. full=true also builds the renderer arrays (state, brightness, sampled dollars, bands).
+ * Money is checked month by month inside simulatePair; the worst residual is returned.
+ */
+export function runMetro(key, p, { full = false } = {}) {
+  const H = p.horizonMonths, stage = p.stage ?? 2;
+  const { h, futures, pp, cpiEnd } = metroFutures(key, p);
+  const nPairs = futures.length, nHH = nPairs * 2, T = H + 1;
   const traits = traitsTextbook(p);
   const pairs = []; let maxResid = 0;
   const out = full ? { state: new Uint8Array(nHH * T), bright: new Uint8Array(nHH * T) } : null;

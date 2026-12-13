@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Command line. node scripts/sandbox/rent-vs-buy/run.mjs --stage 1
-//               node scripts/sandbox/rent-vs-buy/run.mjs --stage 2|3 --metro all [--seed N] [--run NAME] [--pairs N] [--no-sweep]
+//               node scripts/sandbox/rent-vs-buy/run.mjs --stage 2|3|4 --metro all [--seed N] [--run NAME] [--pairs N] [--no-sweep]
+//               node scripts/sandbox/rent-vs-buy/run.mjs --stage 5 [--cast live|replay]   (needs Ollama with the cast model)
 // Outputs go to renders/sandbox/rent-vs-buy/<run>/. Same seed and data → same bytes out (no clock in outputs).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,6 +22,11 @@ const repo = path.resolve(here, '../../..');
 const args = process.argv.slice(2);
 const arg = (name, dflt) => { const i = args.indexOf(`--${name}`); return i < 0 ? dflt : args[i + 1]; };
 const stage = Number(arg('stage', 1));
+if (stage === 5) {                                   // the cast reads the stage 4 run of the same seed (cast.mjs)
+  const { runCast } = await import('./cast.mjs');
+  await runCast({ seed: arg('seed') ? Number(arg('seed')) : undefined, castMode: arg('cast', 'live'), model: arg('model', 'rvb-llama3-8b') });
+  process.exit(0);
+}
 
 const gitCommit = (() => { try { return execSync('git rev-parse --short HEAD', { cwd: repo }).toString().trim(); } catch { return 'unknown'; } })();
 const seriesSha = () => crypto.createHash('sha256').update(fs.readFileSync(SERIES_PATH)).digest('hex').slice(0, 12);

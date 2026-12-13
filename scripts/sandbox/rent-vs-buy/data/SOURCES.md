@@ -67,3 +67,5 @@ The ids in the plan were unverified. What was checked:
 | Ceiling on other-spending cuts | HUD: housing cost above 50% of income is a severe cost burden | `params.mjs` severeBurden |
 | Cash-out uses | Canner, Dynan & Passmore (2002), Federal Reserve Bulletin: about 11% to stocks and other investments, 26% to repaying other debt | `params.mjs` cashOutInvest, cashOutDebt |
 | 60/40 check | FRED GS10, 10-year Treasury total return (duration 7.5), already in the build | `params.mjs` stockShare |
+| Cast decisions (stage 5) | Meta-Llama-3-8B-Instruct (Meta, local Hugging Face cache) imported into Ollama at int4 as `rvb-llama3-8b`; prompts and replies in `cast.json` | `cast.mjs` |
+

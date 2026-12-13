@@ -139,10 +139,39 @@ then reproduces stage 3 exactly. Rules are plain functions in `decide.mjs` (`gap
 - **Not yet:** trading up (NAR: 36–47% of sellers buy a bigger or more expensive home, after a median 10 years) —
   it needs a second purchase in the ledger; job-offer decisions (moves stay forced).
 
+## The cast (stage 5)
+
+`cast.mjs` (or `run.mjs --stage 5`) picks five pairs from the stage 4 run by rule, each the pair at the median outcome of
+its story, so none is a cherry-pick: A Detroit 2006 buyers who lost the house (median of 11, year-10 gap), B San
+Francisco 2012 buyers who never sold (of 60), C Dallas buying today (of 3,334, year 30), D Dallas pairs who never put a
+dollar in shares (of 412), E San Francisco refinancers who cashed out (of 596). The plan said 12–20 households; the
+audit argued for 3–5 recurring heroes; more stories are one entry each in `STORIES`.
+
+Their world, life events and starting traits stay fixed. At turning points a local model remakes the decision and
+writes the one-line thought shown on screen: the monthly surplus at move-in (invest all / half / a little / none), each
+of the first two job losses (keep or pause investing, cut other spending 0–50%), a 20% share crash (hold or sell all
+and stay out 6–60 months), a refinance window (rate 0.75 points below the loan; refinance or wait, optional cash-out up
+to 80% LTV), and buying again after a move. At most 10 decisions a household; then the crowd rule. The prompt gives a
+two-line persona from the household's traits, its own balance sheet that month, its earlier choices, the event and the
+allowed actions; no calendar date (so the model cannot know what history comes next) and no names. Replies are strict
+JSON; a thought with digits, names, brands or advice, or over 30 words, gets one retry, then the crowd rule (logged).
+An amount outside its range is kept at the nearest allowed value (logged as `clamped`).
+
+The ledger runs again from month 0 after each new decision until no decision is missing, so every decision sees the
+consequences of the earlier ones. Every prompt and reply is in `cast.json`; `--cast replay` rebuilds the cast from it
+without the model and must give identical series (checked by hash). The cast never enters a headline number; `cast.md`
+sets each household beside its rule-driven self.
+
+Model: Meta-Llama-3-8B-Instruct from the local Hugging Face cache, imported into Ollama at int4 (`rvb-llama3-8b`),
+temperature 0, fixed seed. Its thoughts are generic and repetitive; a stronger local model would need a download.
+
 ## Checks and the render pack (audit 2026-12-13)
 
 - **Stock-history checks.** `stockShare` 0.6 (60/40 with 10-year Treasuries) and `equityHaircut` 0.02 (US shares 2%
   a year worse in real terms), each with drawn behaviour and with 0% and 100% of the surplus invested.
+- **Look slice.** `slice/render.mjs` draws a 10-second test of the cardboard look in headless Chrome from the render
+  pack and the cast (Detroit 2003–2010 districts, cast pair A in front, the year-10 buyer − renter pile): Three.js with
+  shadows, ambient occlusion, bloom and tilt-shift depth of field; 21 ms a 1080p frame on the M4 Max.
 - **Render pack.** `pack-scene.mjs` writes `pack/<metro>-city.json` (exact-history city on the calendar, one pair per
   start month, quarterly) and `pack/<metro>-pile.json` (quantized piles: 50 houses per tenure on a log ruler, 100 pairs
   on a signed buyer − renter ruler with lost homes dark), each under 2 MB. `ticks/` also carries the calendar grid and
