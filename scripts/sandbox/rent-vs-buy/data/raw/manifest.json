@@ -1,0 +1,200 @@
+{
+  "fhfa_hpi_at_metro.csv": {
+    "url": "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_metro.csv",
+    "fetched": "2026-12-13",
+    "bytes": 4208063,
+    "sha256": "2423ac15038f05a59621da26f2d66e42849a00e9df179771beb1478598f5a210"
+  },
+  "shiller_sp500_datahub.csv": {
+    "url": "https://datahub.io/core/s-and-p-500/r/data.csv",
+    "fetched": "2026-12-13",
+    "bytes": 125488,
+    "sha256": "fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d"
+  },
+  "zillow_zhvi_sfr_mid.csv": {
+    "url": "https://files.zillowstatic.com/research/public_csvs/zhvi/Metro_zhvi_uc_sfr_tier_0.33_0.67_sm_sa_month.csv",
+    "fetched": "2026-12-13",
+    "bytes": 4473450,
+    "sha256": "2c0b396248f93cd4eca791bf65e3629af90aa9b2e1674ce2de575e10c4d35f6d"
+  },
+  "zillow_zori_sfr.csv": {
+    "url": "https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_uc_sfr_sm_month.csv",
+    "fetched": "2026-12-13",
+    "bytes": 861792,
+    "sha256": "0c93f5f2b26da44451f9559a07caf4f1f08ed2d037add0d93892ef367cfe0e98"
+  },
+  "acs1y2023_b25103.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/acsdt1y2023-b25103.dat",
+    "fetched": "2026-12-13",
+    "bytes": 349456,
+    "sha256": "d0ddc93d6a790afa95b0e8660e0620b09117be7bcf0a857ea1e03e38a3fbcd82"
+  },
+  "acs1y2023_b25077.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/acsdt1y2023-b25077.dat",
+    "fetched": "2026-12-13",
+    "bytes": 234323,
+    "sha256": "c39987ce683bc4ac8d5831ac9fb67cbcdfaa9bbb81193bc3af4582ad97353723"
+  },
+  "acs1y2023_b25024.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/acsdt1y2023-b25024.dat",
+    "fetched": "2026-12-13",
+    "bytes": 970992,
+    "sha256": "a73777e53724bcc753b5c5c2363c48e18bd623f0ece80287e926379cc7a9a695"
+  },
+  "acs1y2023_b25034.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/acsdt1y2023-b25034.dat",
+    "fetched": "2026-12-13",
+    "bytes": 1028001,
+    "sha256": "59ef43f8d9f21554606d9b379dce40dba61def37310a521707e8638d6ccd9416"
+  },
+  "fred_MORTGAGE30US.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US",
+    "fetched": "2026-12-13",
+    "bytes": 47107,
+    "sha256": "0c69897af82da8d7c43a63c4af416847c319f070097f78d3f4425e1cbf31b769"
+  },
+  "fred_GS10.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS10",
+    "fetched": "2026-12-13",
+    "bytes": 14238,
+    "sha256": "8c689104d326b3d239b5cfd4af2c6e6843aee6f8cb50d9476447a0adeaf8157a"
+  },
+  "fred_TB3MS.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS",
+    "fetched": "2026-12-13",
+    "bytes": 17897,
+    "sha256": "276cea746442ecdea400333337901c0c566676a3b8e1626db2f6700ab2932f91"
+  },
+  "fred_CPIAUCSL.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+    "fetched": "2026-12-13",
+    "bytes": 17801,
+    "sha256": "4e5106a77e46ea483177288858343ee0d4d121dad1db846e6176d6ea50659080"
+  },
+  "fred_UNRATE.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+    "fetched": "2026-12-13",
+    "bytes": 14241,
+    "sha256": "2e01edb288c3e74a52da35706133d763ec6b488b56d5edb51a0ef57fa01e7754"
+  },
+  "fred_CUURA422SEHA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUURA422SEHA",
+    "fetched": "2026-12-13",
+    "bytes": 21259,
+    "sha256": "e50915139d2d88e4b992578e735294daf690def982ae088697592a4a5837265e"
+  },
+  "fred_CUURA316SEHA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUURA316SEHA",
+    "fetched": "2026-12-13",
+    "bytes": 13149,
+    "sha256": "18d7e372e583e89821bec8076d48dbbe7b92da2cd73155cfdb202adf202f690d"
+  },
+  "fred_CUURA208SEHA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUURA208SEHA",
+    "fetched": "2026-12-13",
+    "bytes": 21903,
+    "sha256": "addb41b1f493cb1bcbcb22b945bc3614468d23919b1c5d1f562d07f5cecffe81"
+  },
+  "fred_CUURA318SEHA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUURA318SEHA",
+    "fetched": "2026-12-13",
+    "bytes": 21251,
+    "sha256": "b4d62f11beb5d7bf287a08c41c795283ceaceb5066196423b25cbab34ca8f542"
+  },
+  "fred_CUURA207SEHA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUURA207SEHA",
+    "fetched": "2026-12-13",
+    "bytes": 21892,
+    "sha256": "c1d8b655fb5d930d7d3889a1b44fba68f3e2bd6647850e474d3a46070fba421e"
+  },
+  "fred_CUURA210SEHA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUURA210SEHA",
+    "fetched": "2026-12-13",
+    "bytes": 19241,
+    "sha256": "bbe09683d6b3fb15dda9c64bb730f4f9827f450a150fdf77ea9595d602d230e7"
+  },
+  "fred_CUUR0300SEHA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUUR0300SEHA",
+    "fetched": "2026-12-13",
+    "bytes": 10784,
+    "sha256": "ce4778fe2130ac751dceaf2cc9dc4172dd3f618b512b4ca71f86f721e4d38142"
+  },
+  "fred_CUUR0200SEHA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUUR0200SEHA",
+    "fetched": "2026-12-13",
+    "bytes": 10783,
+    "sha256": "3aba1c2cd0bb3cf0bbc48c92d37199d45c057cd73ce7e3bf820ca5d57f2cf5bf"
+  },
+  "fred_SFXRSA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SFXRSA",
+    "fetched": "2026-12-13",
+    "bytes": 12271,
+    "sha256": "52ea28c316bc23f4b70fd5472d152fa5a985f182bfa3c7ccbf1eeec608c29863"
+  },
+  "fred_DAXRSA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DAXRSA",
+    "fetched": "2026-12-13",
+    "bytes": 8370,
+    "sha256": "4ba83d3685d35fe3494f744d4ff7b9174d43772988c74b41beafa0bc94367987"
+  },
+  "fred_DEXRSA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXRSA",
+    "fetched": "2026-12-13",
+    "bytes": 11815,
+    "sha256": "a6b540152365888d00dfbe7b1856f655fcaf2557550398661018e6e213dacc41"
+  },
+  "fred_CEXRSA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CEXRSA",
+    "fetched": "2026-12-13",
+    "bytes": 12253,
+    "sha256": "49fd2c389b90235e735971069677489094c268431669a5b44b09902ddb43293e"
+  },
+  "fred_CHXRSA.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CHXRSA",
+    "fetched": "2026-12-13",
+    "bytes": 12271,
+    "sha256": "7fb34d408263a85ce0ba7a73f58720713589c6883f5f6bc46464e873f14fe125"
+  },
+  "bls_laus.json": {
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/ (POST, LAUS ids, 1990-2026)",
+    "fetched": "2026-12-13",
+    "bytes": 257835,
+    "sha256": "8163a5e166ead0ce47c6e0a8548fe88d1c871b250a0fc8f0683b8334fe3bb3ca"
+  },
+  "bls_cpi_check.json": {
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/ (POST, CPI S-codes, 2016-2025)",
+    "fetched": "2026-12-13",
+    "bytes": 64215,
+    "sha256": "4fa57d0418de5cb22218b8731ed1ae6dd3c07a86d2171118282328ffa3cbbaf3"
+  },
+  "cps2023_mig01.xlsx": {
+    "url": "https://www2.census.gov/programs-surveys/demo/tables/geographic-mobility/2023/cps-2023/mig_01_2023_1yr.xlsx",
+    "fetched": "2026-12-13",
+    "bytes": 19679,
+    "sha256": "6424f7d30c1115a7c54e2578b79a183f8de540a0567a86923f4dec8c05ef493e"
+  },
+  "acs1y2023_b25007.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/acsdt1y2023-b25007.dat",
+    "fetched": "2026-12-13",
+    "bytes": 1775060,
+    "sha256": "850e76f6e3d9126b65f557d9892a1bde6bcc5c650445996170bbb47d5bcb63ee"
+  },
+  "acs1y2023_b19013.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/acsdt1y2023-b19013.dat",
+    "fetched": "2026-12-13",
+    "bytes": 222333,
+    "sha256": "20530c33c93443062505a438df45917d61195bb07462a69701b4cce793cd556d"
+  },
+  "fred_UEMPMEAN.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UEMPMEAN",
+    "fetched": "2026-12-13",
+    "bytes": 15051,
+    "sha256": "bb8c3ee0e1df40fd5b5c0140bf9d3809f1e9bd6abb3b9015164c2db549abf9c8"
+  },
+  "fred_DRSFRMACBS.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DRSFRMACBS",
+    "fetched": "2026-12-13",
+    "bytes": 2329,
+    "sha256": "603bb0d27e9022b002318d85d3385747c49d0679b58594ad735e95363b97d286"
+  }
+}

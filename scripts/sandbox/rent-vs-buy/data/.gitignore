@@ -1,0 +1,3 @@
+# Raw downloads are large (Zillow, FHFA, ACS) and reproducible with fetch.mjs; raw/manifest.json records hashes.
+raw/*
+!raw/manifest.json
