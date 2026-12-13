@@ -3,6 +3,7 @@ import { lang, tr } from '../i18n/index.ts';
 // the video before anything is animated, with the versions of them kept. The other way to sketch is the animated mock.
 import { useState } from 'react';
 import { stillsApi } from './api.ts';
+import { chatInsert } from '../chat/context.ts';
 import { contentHash } from './content-hash.ts';
 import { pad2, type StillFrame, type StillsVersion, type StoryboardDoc, type StoryScene } from './types.ts';
 import { shownVersion, stillsCount } from './stills-versions.ts';
@@ -33,10 +34,9 @@ export default function StillsPanel({ scope, doc, index }: Props) {
     <div className="sketch-controls">
       {scope === 'sequence' && <>
         <div className="sketch-summary">
-          <span className="badge">{drawn} {tr('of')} {doc.scenes.length} {tr('drawn as stills')}</span>
+          <span className="badge" title={tr('Stills explore ideas from the plan before anything is animated: the chat draws each beat of a scene in the look, and the scene\'s drawing can be that code as it is.')}>{drawn} {tr('of')} {doc.scenes.length} {tr('drawn as stills')}</span>
           <span className="hint">{doc.stills ? new Date(doc.stills.at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : tr('Not drawn yet')}</span>
         </div>
-        <p className="hint">{tr('Stills to explore ideas from the plan, before anything is animated. Ask the chat to draw a scene as stills: it draws each beat in the look, and the scene\'s drawing can be that code as it is.')}</p>
       </>}
       {error && <p className="error">{error}</p>}
       {scope === 'scene' && <SceneStills doc={doc} scene={scene} index={index} onError={setError} />}
@@ -88,7 +88,10 @@ function StillsVersions({ doc, busy }: { doc: StoryboardDoc; busy: boolean }) {
 /** The selected scene's beats: each one's picture, and its variations to pick from when it has some. */
 function SceneStills({ doc, scene, index, onError }: { doc: StoryboardDoc; scene: StoryScene; index: number; onError(message: string): void }) {
   const kept = doc.stills?.scenes[scene.id];
-  if (!kept?.frames.length) return <p className="hint">{tr('This scene has no stills yet. Ask the chat to draw scene {n} as stills.', { n: pad2(index + 1) })}</p>;
+  if (!kept?.frames.length) return <div className="stills-empty">
+    <p className="hint">{tr('This scene has no stills yet: the chat draws each of its beats as a still, the cheap way to settle how it looks.')}</p>
+    <button type="button" className="go" onClick={() => chatInsert(tr('Draw scene {n} as stills.', { n: pad2(index + 1) }))}>{tr('Ask the chat to draw scene {n}', { n: pad2(index + 1) })}</button>
+  </div>;
   return <div className="still-beats">
     {kept.direction && <p className="hint">{tr('Explored:')} {kept.direction}</p>}
     {kept.frames.map((f, k) => <StillBeat key={`${k}-${f.file}`} doc={doc} scene={scene} frame={f} k={k} onError={onError} />)}

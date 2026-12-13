@@ -1211,6 +1211,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
           <CameraIcon />
         </button>
         <BlenderMenu busy={blenderFrame.busy} onRender={renderFrame} disabledWhy={take3d ? undefined : tr('The scene at the playhead plays no 3D take: only a 3D take renders in Blender')} />
+        <span className="head-sep" aria-hidden="true" />
         {!!doc.looks2d?.find(l => l.id === doc.look2d)?.direction && <PanelToggle iconOnly panel="visual-language-panel" open={animaticPanel === 'language'} onToggle={() => toggleAnimaticPanel('language')} label={tr('Visual language')}
           icon={<BookOpen />} />}
         <LookChip iconOnly doc={doc} graph={graphFrame} open={animaticPanel === 'look'} onToggle={() => toggleAnimaticPanel('look')} />
@@ -1226,7 +1227,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
           {!!reviewersOpen && <span className="panel-toggle-count reviewers" title={tr('Open comments from reviewers')}>{reviewersOpen}</span>}
         </button>
           <ReviewLoopButton doc={doc} scope="video" chapter={doc.scenes[index]?.chapter} scene={doc.scenes[index]?.id} className="panel-toggle head-icon" />
-          <button type="button" className="panel-toggle head-icon" onClick={() => openPerspectives()} aria-label={tr('Perspectives')} data-tooltip={tr('Perspectives: every way a scene can be seen. Re-stage a scene in one from Build scene.')}><Aperture /></button>
+          {!graphFrame && <button type="button" className="panel-toggle head-icon" onClick={() => openPerspectives()} aria-label={tr('Perspectives')} data-tooltip={tr('Perspectives: every way a scene can be seen. Re-stage a scene in one from Build scene.')}><Aperture /></button>}
           <HelpButton label={tr('About the 2D animatic workspace')} help={tr('2D animatic plays the whole video, scene after scene, with its voice, music and effects as the cut has them: the scene navigator, the scene at the playhead in its look with its visual direction around the player, and its beats under it. Render plays each scene’s take, whatever made it (its look, its motion graph or Blender: pick it on the scene’s take rail); Graph shows a motion graph video’s scenes as their nodes’ boxes; Stills shows the stills the chat drew. The comments icon up here opens the whole video’s comments; the one under the player, the scene’s. Timeline opens the cut under the player: View only plays and scrubs it, Edit changes it (drag sentences, pauses, music and effects; ⌘Z undoes), and the Inspector shows the levels and what is selected. On the right: Visual language holds the continuity rules and how things are depicted; the look chip shows the look\'s library reference and changes the look; Build draws the scenes left and connects the cuts; Review has an art director and an educator check drawn scenes: how they look, and how clearly they explain.')} />
         </div>}
       </header>
@@ -1759,18 +1760,19 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
       </div>
 
       <div id="workspace-panel-look" role="tabpanel" aria-labelledby="workspace-tab-look" hidden={workspace !== 'look'}>
-      <ViewToolbar<LookView> {...(LOOK_VIEWS.length > 1 && { tabs: { id: 'look-view', label: tr('Look views'), items: LOOK_VIEWS, value: lookView, onChange: setLookView } })}
+      <ViewToolbar<LookView> {...(LOOK_VIEWS.length > 1 && !graphFrame && { tabs: { id: 'look-view', label: tr('Look views'), items: LOOK_VIEWS, value: lookView, onChange: setLookView } })}
         helpLabel={tr('About the Look & style workspace')}
         // In 2D, the help is how trying looks goes; elsewhere, what the workspace is for.
-        help={lookView === '2d' ? tr('Three steps. 1: pick a look and a few scenes. 2: Try it: those scenes are drawn in the look, so you can judge it on this video. 3: when you like a try, produce the whole video in it. Tries are kept side by side below; nothing here changes the plan or the sketch mock, and the mock is not used: each look stages the scenes itself, from the plan.')
+        help={graphFrame ? tr('The look the video\'s motion graphs are drawn in: a 3D world (real 3D, a camera that can move round things) or a 2D look. Pick it before the first scene is written as a graph; once a take is written in it, it stays, and the chat turns it (its palette, its light) for the whole video or one scene.')
+          : lookView === '2d' ? tr('Three steps. 1: pick a look and a few scenes. 2: Try it: those scenes are drawn in the look, so you can judge it on this video. 3: when you like a try, produce the whole video in it. Tries are kept side by side below; nothing here changes the plan or the sketch mock, and the mock is not used: each look stages the scenes itself, from the plan.')
           : ON_3D ? tr('The look the video is produced in, in 2D or 3D. Choose or write one, try it in 2D on this video\'s scenes or in 3D as stills, then produce it: the 2D in the 2D animatic tab, the 3D under the player or in the 3D sequence tab. The mock stays as it is: it is the blocking of both.')
           : tr('The look the video is produced in. Choose or write one, try it in 2D on this video\'s scenes, then produce it in the 2D animatic tab. The mock stays as it is: it is the blocking.')} />
       {planWarning}
-      <section id="look-view-panel-2d" role="tabpanel" aria-labelledby="look-view-tab-2d" hidden={lookView !== '2d'}>
+      <section id="look-view-panel-2d" role="tabpanel" aria-labelledby="look-view-tab-2d" hidden={!graphFrame && lookView !== '2d'}>
         {graphFrame && workspace === 'look' && <MotionLook doc={doc} onChanged={onRefresh} />}
         {!graphFrame && <Look2DTries doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={goTo} onUseForVideo={useForVideo} />}
       </section>
-      {ON_3D && <section id="look-view-panel-3d" role="tabpanel" aria-labelledby="look-view-tab-3d" hidden={lookView !== '3d'}>
+      {ON_3D && !graphFrame && <section id="look-view-panel-3d" role="tabpanel" aria-labelledby="look-view-tab-3d" hidden={lookView !== '3d'}>
         <LookTestPanel doc={doc} artDirection={notes} playhead={() => T.current} onPatch={onPatch} onRefresh={onRefresh} onSeekTime={seekTo}
           onUseLook={look => { setNotes(look.notes); return onPatch({ look }); }} onNotes={setNotes} />
       </section>}

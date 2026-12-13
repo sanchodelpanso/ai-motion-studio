@@ -4722,3 +4722,24 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .empty-state h2 { margin: 4px 0 0; font-size: var(--text-heading); color: var(--text); }
 .sb .empty-state p { margin: 0; color: var(--muted); font-size: var(--text-ui); line-height: 1.5; }
 .sb .empty-state .go { margin-top: 6px; }
+
+.sb .stills-empty { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.sb .stills-empty .hint { margin: 0; }
+
+/* The Plan overview's scene outline (a board with no brief): one row a scene, opening it on click. */
+.sb .scene-outline { display: grid; gap: 18px; margin-top: 18px; max-width: 1100px; }
+.sb .scene-outline-chapter h3 { display: flex; gap: 8px; align-items: baseline; margin: 0 0 6px; font-size: var(--text-control); }
+.sb .scene-outline-chapter h3 span { color: var(--faint); font: 500 var(--text-label) var(--mono); }
+.sb .scene-outline ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.sb .scene-outline li button { display: grid; grid-template-columns: 34px 1fr; gap: 10px; width: 100%; padding: 8px 10px; text-align: left; font: inherit; color: var(--text);
+  background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
+.sb .scene-outline li button:hover { background: var(--panel); border-color: var(--line); }
+.sb .so-n { font: 500 var(--text-ui) var(--mono); color: var(--faint); padding-top: 1px; }
+.sb .so-body { display: grid; gap: 3px; min-width: 0; }
+.sb .so-title { font-weight: 600; font-size: var(--text-ui); }
+.sb .so-time { margin-left: 6px; font: 400 var(--text-label) var(--mono); color: var(--faint); }
+.sb .so-said { color: var(--muted); font-size: var(--text-ui); line-height: 1.45; }
+.sb .so-seen { color: var(--faint); font-size: var(--text-caption); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* A divider in a workspace's head row between groups of icons (the 2D animatic: what you see | what you work on). */
+.sb .head-sep { flex: none; width: 1px; height: 20px; margin: 0 4px; background: var(--line); }

@@ -1,4 +1,5 @@
 import { lang, tr } from '../i18n/index.ts';
+import { Tip } from './Sections.tsx';
 import { voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useState } from 'react';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
@@ -359,15 +360,13 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
         </div>
 
         <div className="export-mode" id="export-2d">
-          <h3>{SECTION['2d'].title}</h3>
-          <p className="hint">{SECTION['2d'].about}</p>
+          <h3><Tip label={SECTION['2d'].title} tip={SECTION['2d'].about} /></h3>
           {lookCheck}
           {exportButton('2d', false)}
         </div>
 
         <div className="export-mode" id="export-blender">
-          <h3>{tr(SECTION.blender.title)}</h3>
-          <p className="hint">{tr(SECTION.blender.about)}</p>
+          <h3><Tip label={tr(SECTION.blender.title)} tip={tr(SECTION.blender.about)} /></h3>
           <div className="export-grid">
             <div className="vfield">
               <span className="field-label">{tr('Engine')}</span>
@@ -405,8 +404,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
         </div>
 
         <div className="export-mode" id="export-sheets">
-          <h3>{tr('Key frames for a review')}</h3>
-          <p className="hint">{tr('One image per scene in the range: up to 16 frames where the picture changes, one where it holds still, each with its time. The narration goes beside them as narration.txt, naming the frames on screen while each line plays. Hand both to another model for a visual review. Drawn as the 2D video is.')}</p>
+          <h3><Tip label={tr('Key frames for a review')} tip={tr('One image per scene in the range: up to 16 frames where the picture changes, one where it holds still, each with its time. The narration goes beside them as narration.txt, naming the frames on screen while each line plays. Hand both to another model for a visual review. Drawn as the 2D video is.')} /></h3>
           <div className="actions">
             {sheets
               ? <button className="go stop" onClick={() => { if (sheetsJob) void pageJobs.cancel(sheetsJob); }}>{tr('Cancel')}</button>
@@ -452,8 +450,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
         </div>
 
         {show3d() && <div className="export-mode" id="export-3d">
-          <h3>{SECTION['3d'].title}</h3>
-          <p className="hint">{SECTION['3d'].about}</p>
+          <h3><Tip label={SECTION['3d'].title} tip={SECTION['3d'].about} /></h3>
           <p className="hint"><strong>{built} {tr('of')} {doc.scenes.length} {tr('scenes built in 3D.')}</strong>{' '}
             {built === doc.scenes.length ? tr('The whole video is 3D.') : built === 0 ? tr('Nothing is built in 3D yet, so this would be a 2D video: build a scene or render the sequence first.') : `${doc.scenes.length - built} scene${doc.scenes.length - built === 1 ? ' is' : 's are'} still 2D.`}</p>
           {built < doc.scenes.length && lookCheck}

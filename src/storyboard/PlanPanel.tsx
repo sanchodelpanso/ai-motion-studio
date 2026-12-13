@@ -8,7 +8,7 @@ import Explanation from './Explanation.tsx';
 import PlanBrief from './PlanBrief.tsx';
 import { planText } from './plan-text.ts';
 import { CopyButton } from './SelectedScenePlan.tsx';
-import { pad2, type StoryboardDoc } from './types.ts';
+import { durationOf, isPause, pad2, timecode, type StoryboardDoc } from './types.ts';
 import FramePicker, { FrameRatePicker } from './FramePicker.tsx';
 
 
@@ -45,6 +45,7 @@ export default function PlanPanel({ doc, onRefresh, onSeek }: Props) {
       <p className="plan-frame"><b>{tr('Frame')}</b> <FramePicker doc={doc} onChanged={onRefresh} /></p>
       <p className="plan-frame"><b>{tr('Frame rate')}</b> <FrameRatePicker doc={doc} onChanged={onRefresh} /></p>
       {!b && <p className="hint">{tr('This storyboard was not planned from a brief. Its scenes can still be edited by hand, and each edit is kept below.')}</p>}
+      {!b && <SceneOutline doc={doc} onSeek={onSeek} />}
 
       {b ? <PlanBrief brief={b} lede={doc.lede} explanation={<Explanation n={4} doc={doc} onRefresh={onRefresh} onSeek={onSeek} />} />
         : <div className="plan-brief new-main sections"><Explanation doc={doc} onRefresh={onRefresh} onSeek={onSeek} /></div>}
@@ -66,4 +67,32 @@ export default function PlanPanel({ doc, onRefresh, onSeek }: Props) {
 
     </section>
   );
+}
+
+/** Every scene of a storyboard with no brief, chapter by chapter: when it plays, what is said, what is seen. A click opens it. */
+function SceneOutline({ doc, onSeek }: { doc: StoryboardDoc; onSeek(index: number): void }) {
+  return <div className="scene-outline">
+    {doc.chapters.map((c, ci) => {
+      const scenes = doc.scenes.map((s, i) => ({ s, i })).filter(x => x.s.chapter === c.id);
+      if (!scenes.length) return null;
+      return <section key={c.id} className="scene-outline-chapter" aria-label={c.title}>
+        <h3><span>{ci + 1}</span> {c.title}</h3>
+        <ol>
+          {scenes.map(({ s, i }) => {
+            const said = s.narration.filter(n => !isPause(n)).map(n => (n as { say: string }).say).join(' ');
+            return <li key={s.id}>
+              <button type="button" onClick={() => onSeek(i)} title={tr('Open scene {n}', { n: pad2(i + 1) })}>
+                <span className="so-n">{pad2(i + 1)}</span>
+                <span className="so-body">
+                  <span className="so-title">{s.title} <span className="so-time">{timecode(s.start)} · {durationOf(s).toFixed(1)} s</span></span>
+                  {said && <span className="so-said">{said}</span>}
+                  {!!s.visuals.length && <span className="so-seen">{s.visuals.join(' · ')}</span>}
+                </span>
+              </button>
+            </li>;
+          })}
+        </ol>
+      </section>;
+    })}
+  </div>;
 }
