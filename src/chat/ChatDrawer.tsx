@@ -17,7 +17,7 @@ import { inTime, RunUse, useMeters } from '../storyboard/meters.tsx';
 import { PerspectivesHost, openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { SetupHost } from '../storyboard/SetupPanel.tsx';
 import { chatApi, type ChatState } from './api.ts';
-import { onChatInsert, onChatInsertAsked, onOpenChat, onOpenChatAsked, onPageContext, pageContext } from './context.ts';
+import { chatInsert, onChatInsert, onChatInsertAsked, onOpenChat, onOpenChatAsked, onPageContext, pageContext } from './context.ts';
 import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
 import { boardRef, findChatRefs, rangeRef } from './refs.ts';
 import { LIBRARY_SCOPE, answersText, isAnimatedPicture, MAX_CLIP_BYTES, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, parseTime, sizeText, timeText, whenText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatQuestion, type ChatScheduled, type ChatSummary, type ChatTurn, type ChatLoop, type LoopAgent, type PageContext, SPECIALIST_LABEL } from './types.ts';
@@ -448,11 +448,20 @@ function ScheduledQueue({ scheduled, here, onUnschedule, onSendNow }: {
   </div>;
 }
 
+/** An empty chat: a few requests to start from, each put in the box to edit before sending; how @ works is in the tooltip. */
+const STARTERS = [
+  'Tighten the narration of this scene',
+  'How could we show this idea on screen?',
+  'Review this scene and list what to fix',
+];
 function Welcome({ scope }: { scope: string }) {
   return <div className="chat-welcome">
-    <p>Ask for a change the way you would ask a person: <em>“tighten the narration of this scene”</em>, <em>“bring the logos from @board:… into this video”</em>, <em>“how could we show attention?”</em> (it draws a sketch and saves it as an asset).</p>
-    <p>Point at anything with <kbd>@</kbd>: storyboards, their scenes, a stretch of the timeline, looks and their showcase examples, machines, and ways of seeing with <kbd>@perspective:</kbd> (see them all under <Aperture className="chat-inline-icon" aria-label="Perspectives" /> below).{scope !== LIBRARY_SCOPE && ' The scene you have selected and the playhead go with each message.'}</p>
-    <p>Small changes happen at once and can be taken back here; runs that spend or delete wait for your OK.</p>
+    <p className="chat-welcome-lead">Ask for a change the way you would ask a person.</p>
+    <div className="chat-starters">
+      {STARTERS.map(t => <button key={t} type="button" onClick={() => chatInsert(t)}>{t}</button>)}
+    </div>
+    <p className="chat-welcome-foot" title={`Point at storyboards, scenes, a stretch of the timeline, looks, machines and perspectives with @.${scope !== LIBRARY_SCOPE ? ' The scene you have selected and the playhead go with each message.' : ''} Small changes happen at once and can be taken back; runs that spend or delete wait for your OK.`}>
+      <kbd>@</kbd> points at anything · <Aperture className="chat-inline-icon" aria-label="Perspectives" /> ways of seeing</p>
   </div>;
 }
 

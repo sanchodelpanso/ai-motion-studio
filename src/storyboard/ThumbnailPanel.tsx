@@ -4,6 +4,9 @@ import { lang, tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
 import { useEffect, useRef, useState } from 'react';
 import { thumbnailApi } from './api.ts';
+import { EmptyState } from './Navigation.tsx';
+import { chatInsert } from '../chat/context.ts';
+import { Image as ImageIcon } from 'lucide-react';
 import { useAssetGeneration } from './asset-images.ts';
 import { EngineNote, store, useEngine } from './engine.tsx';
 import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT, drawThumbnail, thumbnailLooks, type ThumbnailStatus } from './thumbnail.ts';
@@ -92,8 +95,14 @@ export default function ThumbnailPanel({ doc, onRefresh, onOpenLook }: { doc: St
 
   return <section aria-labelledby="thumbnails-h">
     <h2 className="visually-hidden" id="thumbnails-h">{tr('Thumbnails')}</h2>
-    {!looks.length ? <div className="workspace-empty"><p>{tr('No 2D look has a style yet. Try a look in')} <strong>{tr('Look & style')}</strong> {tr('first, then draw thumbnails in it.')}</p>
-      {onOpenLook && <button type="button" className="go" onClick={onOpenLook}>{tr('Open Look & style')}</button>}</div> : <div className="thumbnail-form">
+    {/* A video drawn from its motion graph has no 2D look to draw in: the chat makes its thumbnails (an image model letters the whole picture). */}
+    {!looks.length ? (doc.looks2d?.length || !doc.scenes.length
+      ? <div className="workspace-empty"><p>{tr('No 2D look has a style yet. Try a look in')} <strong>{tr('Look & style')}</strong> {tr('first, then draw thumbnails in it.')}</p>
+        {onOpenLook && <button type="button" className="go" onClick={onOpenLook}>{tr('Open Look & style')}</button>}</div>
+      : <EmptyState icon={<ImageIcon />} title={thumbs.length ? tr('More thumbnails come from the chat') : tr('No thumbnails yet')}
+        action={{ label: tr('Ask the chat for thumbnails'), onClick: () => chatInsert(tr('Make three thumbnail options for this video: one bold claim each, headline lettered in the picture.')) }}>
+        {tr('The chat writes three ideas from the script and has an image model letter each one, headline included. They appear here to compare.')}
+      </EmptyState>) : <div className="thumbnail-form">
       <label className="field"><span className="field-label">{tr('Art direction')}</span>
         <select value={chosen?.id ?? ''} onChange={e => setLook(e.target.value)} disabled={!!job}>
           {looks.map(l => <option key={l.id} value={l.id}>{l.name}{l.id === doc.look2d ? tr(' (produced in)') : ''}</option>)}

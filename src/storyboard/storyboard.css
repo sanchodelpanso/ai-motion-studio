@@ -4753,3 +4753,21 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 
 /* A divider among the player's controls: playback settings | the look | comments | the frame's tools. */
 .sb .ctrl-sep { flex: none; width: 1px; height: 18px; margin: 0 3px; background: var(--line); }
+
+/* The Storyboards header stays on one row: the search gives up width before the primary button wraps under the title. */
+.sb .boards-head { flex-wrap: nowrap; }
+.sb .boards-head > * { flex: none; white-space: nowrap; }
+.sb .boards-head .boards-search { flex: 0 1 240px; width: auto; min-width: 120px; }
+.sb .boards-head .spacer { flex: 1 1 0; min-width: 0; }
+@media (max-width: 1000px) { .sb .boards-head { flex-wrap: wrap; } }
+/* The player's controls are one row (app-ui): the scene scrub gives up its width before any icon drops to a second row. */
+.sb .controls:has(> .scene-scrub) { flex-wrap: nowrap; }
+.sb .controls > .scene-scrub { flex: 1 1 0; min-width: 48px; }
+.sb .controls:has(> .scene-scrub) > :not(.scene-scrub) { flex: none; }
+/* A narrow player (chat open on a laptop): the timecode goes (the scrub and the timeline show the time) and the long menu labels shorten. */
+.sb .controls:has(> .scene-scrub) { container-type: inline-size; container-name: player-bar; }
+@container player-bar (max-width: 860px) {
+  .sb .controls > .ctrl-sep { margin: 0; }
+  .sb .controls > .tc { display: none; }
+  .sb .controls > .track-menu:not(.speed-menu) > summary, .sb .controls > .take-pick > button { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

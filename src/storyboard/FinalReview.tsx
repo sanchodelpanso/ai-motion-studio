@@ -17,6 +17,8 @@ interface Props {
   doc: StoryboardDoc;
   manifest: VoiceManifest | null;
   look2d: Look2DRun;
+  /** For a motion graph video: the scenes a chosen take plays in. */
+  takes?: ReadonlySet<string>;
   voiceBusy: boolean;
   onPatch(patch: StoryboardPatch): Promise<void>;
   onRefresh(): void;
@@ -25,8 +27,8 @@ interface Props {
   onOpen(workspace: Workspace, scene?: number): void;
 }
 
-export default function FinalReview({ doc, manifest, look2d, voiceBusy, onPatch, onRefresh, onVoiceRefresh, onWatch, onOpen }: Props) {
-  const reports = useMemo(() => finalReview(doc, manifest), [doc, manifest]);
+export default function FinalReview({ doc, manifest, look2d, takes, voiceBusy, onPatch, onRefresh, onVoiceRefresh, onWatch, onOpen }: Props) {
+  const reports = useMemo(() => finalReview(doc, manifest, takes), [doc, manifest, takes]);
   const choice = useEngine({ tools: false });
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');

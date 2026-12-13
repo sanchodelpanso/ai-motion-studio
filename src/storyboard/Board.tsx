@@ -1,5 +1,5 @@
 import { DevMonitor } from './DevMonitor.tsx';
-import { Aperture, BookOpen, Camera as CameraIcon, Lightbulb, ListTree, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff } from 'lucide-react';
+import { Aperture, BookOpen, Camera as CameraIcon, Lightbulb, ListTree, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff, History } from 'lucide-react';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
 import { BlenderMenu, useBlenderFrame, type BlenderEngine } from './BlenderFrame.tsx';
@@ -19,7 +19,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import { onChatGoto, openAsset, providePageContext } from '../chat/context.ts';
 import { useSoundStatus, type SoundKind } from '../sound/state.ts';
 import { Cell, Chips, Section } from './Sections.tsx';
-import { HelpButton, PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceRail, WORKSPACES, shownWorkspaces, type Workspace } from './Navigation.tsx';
+import { HelpButton, PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceRail, EmptyState, WORKSPACES, shownWorkspaces, type Workspace } from './Navigation.tsx';
 import { show3d } from './features.ts';
 import StillsPanel, { stillAt, stillsSceneStatuses } from './StillsPanel.tsx';
 import { boardApi, chapterDraftApi, planApi, stillsApi } from './api.ts';
@@ -480,6 +480,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
   const names = useMemo(() => doc.scenes.map((_, i) => shotName(doc, i)), [doc]);
   // The scenes drawn from their motion graphs (a take chosen to play), by scene id.
   const graphs = useMotionPlayback(doc.id);
+  const takeScenes = useMemo(() => new Set(graphs.keys()), [graphs]);
   /** A video made as a motion graph (every new one is), or with scenes drawn from one: the Graph view has something to show. */
   // Every video is a motion graph now: only one already drawn in a canvas look (made before graphs) plays the old way.
   const graphBased = doc.plan === 'graph' || graphs.size > 0 || (doc.kind !== 'lesson' && !doc.looks2d?.length);
@@ -1732,7 +1733,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
       </div>
 
       <div id="workspace-panel-final" role="tabpanel" aria-labelledby="workspace-tab-final" hidden={workspace !== 'final'}>
-      {workspace === 'final' && <FinalReview doc={doc} manifest={voice.status?.manifest ?? null} look2d={look2d} voiceBusy={narrationJob(voice.status?.job)}
+      {workspace === 'final' && <FinalReview doc={doc} manifest={voice.status?.manifest ?? null} look2d={look2d} takes={graphFrame ? takeScenes : undefined} voiceBusy={narrationJob(voice.status?.job)}
         onPatch={onPatch} onRefresh={onRefresh} onVoiceRefresh={voice.refresh} onOpen={(w, i) => { if (i !== undefined) pick(i); openWorkspace(w); }} onWatch={t => { setView(produced || graphBased ? 'render' : 'stills'); audio.current!.unlock(); setVoiceOn(true); seekTo(t); setPlaying(true); }} />}
       </div>
 
@@ -1805,7 +1806,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
         <ViewToolbar helpLabel={tr('About the History workspace')} lead={<span id="history-h">{tr('Narration history')}</span>}
           help={tr('Every version of each scene\'s narration, from the revision log: pick two to compare line by line and word by word, and put a line of an older version back. A line put back is kept as a new revision, so nothing is lost; its voice is spoken again from Voice-over.')} />
         {workspace === 'history' && doc.brief && <NarrationHistory doc={doc} onReplace={onReplace} />}
-        {!doc.brief && <p className="brief-empty">{tr('This storyboard has no plan yet, so its narration has no history.')}</p>}
+        {!doc.brief && <EmptyState icon={<History />} title={tr('No narration history yet')}>{tr('History is kept from the plan’s revision log; this board was made without a plan, so there are no earlier versions to compare.')}</EmptyState>}
       </section>
       </div>
 

@@ -63,7 +63,7 @@ body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
 .chat-pane[hidden] { display: none; }
 
 .chat-model { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-bottom: 1px solid var(--c-line); font-size: var(--text-caption); }
-.chat-model select { min-width: 0; max-width: 46%; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--c-control-line); background: var(--c-panel2); color: var(--c-text); font: inherit; }
+.chat-model select { min-width: 0; max-width: 46%; flex: 0 1 auto; width: auto; field-sizing: content; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--c-control-line); background: var(--c-panel2); color: var(--c-text); font: inherit; }
 .chat-auto { margin-left: auto; display: flex; align-items: center; gap: 5px; color: var(--c-muted); white-space: nowrap; cursor: pointer; }
 .chat-auto input { margin: 0; accent-color: var(--c-warning); }
 .chat-auto.on { color: var(--c-warning); }
@@ -280,3 +280,10 @@ a.chat-file:hover { background: var(--c-panel2); }
 .chat-sched-act.del:hover { border-color: var(--c-err); color: var(--c-err); }
 .chat-sched-text { font-size: var(--text-caption); color: var(--c-text); overflow-wrap: anywhere; line-height: 1.4; }
 .chat-sched-stopped-note { font-size: var(--text-label); color: var(--c-warning); background: color-mix(in oklab, var(--c-warning) 8%, transparent); padding: 4px 7px; border-radius: 5px; }
+
+/* the empty chat: one line, then starters as buttons that fill the box */
+.chat-welcome-lead { color: var(--c-soft); margin: 0; }
+.chat-starters { display: grid; gap: 6px; }
+.chat-starters button { text-align: left; padding: 8px 10px; border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-panel2); color: var(--c-text); font: inherit; cursor: pointer; }
+.chat-starters button:hover { border-color: var(--c-control-line); background: var(--c-panel); }
+.chat-welcome-foot { margin: 4px 0 0; font-size: var(--text-caption); cursor: help; }

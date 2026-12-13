@@ -19,7 +19,7 @@ export type Fix =
   | { kind: 'voice-settings'; voice: VoiceSettings }
   | { kind: 'speak'; only: string[] }
   | { kind: 'hold-end'; seconds: number }
-  | { kind: 'open'; workspace: 'voice' | 'animatic' | 'look'; scene?: number };
+  | { kind: 'open'; workspace: 'voice' | 'animatic' | 'look' | 'motion'; scene?: number };
 export interface Finding {
   tone: Tone;
   text: string;
@@ -46,7 +46,8 @@ const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
 const sc = (doc: StoryboardDoc, i: number) => `SC ${pad2(i + 1)} ${doc.scenes[i].short || doc.scenes[i].title}`;
 
 
-export function finalReview(doc: StoryboardDoc, manifest: VoiceManifest | null): AreaReport[] {
+/** `takes`: for a video drawn from its motion graph, the scenes a chosen take plays in (the 2D-look check doesn't apply to it). */
+export function finalReview(doc: StoryboardDoc, manifest: VoiceManifest | null, takes?: ReadonlySet<string>): AreaReport[] {
   // Each line where the cut plays it and for as long as it plays (the Editor may have trimmed or condensed it).
   const played = new Map(manifest ? resolveProgram(doc, { voice: manifest }).clips.map(c => [c.clip, c]) : []);
   const clips = [...(manifest?.clips ?? [])].map(c => { const p = played.get(c.id); return p ? { ...c, start: p.start, seconds: p.length } : c; }).sort((a, b) => a.start - b.start);
@@ -54,7 +55,12 @@ export function finalReview(doc: StoryboardDoc, manifest: VoiceManifest | null):
   const ok = (text: string): Finding => ({ tone: 'ok', text });
 
   const visuals: Finding[] = [];
-  if (!look) visuals.push({ tone: 'fail', text: 'No 2D look is produced yet.', why: 'The video would export as the grey mock.', fix: { kind: 'open', workspace: 'animatic', label: 'Produce it in 2D animatic' } });
+  if (takes) {
+    const bare = doc.scenes.flatMap((s, i) => takes.has(s.id) ? [] : [i]);
+    if (!bare.length) visuals.push(ok('Every scene plays a take from its motion graph.'));
+    else visuals.push({ tone: 'fail', text: bare.length === doc.scenes.length ? 'No scene has a take yet.' : `${plural(bare.length, 'scene')} without a take.`, scenes: bare,
+      why: 'These play the grey mock in the exported video.', fix: { kind: 'open', workspace: 'motion', ...(bare.length < doc.scenes.length && { scene: bare[0] }), label: 'Stage them in the Motion graph' } });
+  } else if (!look) visuals.push({ tone: 'fail', text: 'No 2D look is produced yet.', why: 'The video would export as the grey mock.', fix: { kind: 'open', workspace: 'animatic', label: 'Produce it in 2D animatic' } });
   else {
     const missing = doc.scenes.flatMap((s, i) => look.scenes[s.id]?.code ? [] : [i]);
     const edited = doc.scenes.flatMap((s, i) => look.scenes[s.id]?.code && changedSinceDrawn(s, look.scenes[s.id].hash, look.scenes[s.id].code) ? [i] : []);
