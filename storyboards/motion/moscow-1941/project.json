@@ -1,0 +1,16 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"cardboard","version":"v1","dim":"3d"},
+ "components": {"$files":"parts/*/part.json","order":["stage","theatre","datecard","check","wars"]},
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["take-moscow-away@porcelain","the-history-test@porcelain","three-thousand-worlds@porcelain"]
+ },
+ "play": {
+  "take-moscow-away": "take-moscow-away@porcelain",
+  "the-history-test": "the-history-test@porcelain",
+  "three-thousand-worlds": "three-thousand-worlds@porcelain"
+ },
+ "lookPatch": {"$file":"look/patch.json"}
+}

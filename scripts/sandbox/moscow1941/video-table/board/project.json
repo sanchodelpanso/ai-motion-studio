@@ -1,0 +1,9 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"cardboard","version":"v1","dim":"3d"},
+ "components": {"$files":"parts/*/part.json","order":["stage","theatre","datecard","check","wars"]},
+ "sequences": {"$files":"takes/*/take.json","order":["take-moscow-away@table","can-we-trust-it@table"]},
+ "play": {"take-moscow-away":"take-moscow-away@table","can-we-trust-it":"can-we-trust-it@table"},
+ "lookPatch": {"$file":"look/patch.json"}
+}

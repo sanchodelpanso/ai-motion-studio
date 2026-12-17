@@ -1,0 +1,28 @@
+# No switch. The real decisions of both high commands, as directives; the model has to reproduce the war from them.
+name: historical
+directives:
+  G:
+    - {from: 1941-06-22, axis: {N: 0.22, C: 0.47, S: 0.31}, attack: [N, C, S, F], objectives: {minsk: 1, smolensk: 1, leningrad: 0.7, kiev: 0.7}}
+    - {from: 1941-07-31, once: smolensk, axis: {N: 0.25, C: 0.37, S: 0.38}, attack: [N, S, F], objectives: {leningrad: 0.8, kiev: 1}}
+    - {from: 1941-08-21, axis: {N: 0.24, C: 0.30, S: 0.46}, attack: [N, S, F], objectives: {kiev: 1.2, leningrad: 0.6, dnepro: 0.5}}
+    - {from: 1941-09-28, axis: {N: 0.18, C: 0.52, S: 0.30}, attack: [C, S, N, F], objectives: {moscow: 1.2, kharkov: 0.7, rostov: 0.6, crimea: 0.4}}
+    - {from: 1941-12-05, axis: {N: 0.22, C: 0.44, S: 0.34}, attack: [], objectives: {}}
+    - {from: 1942-05-08, axis: {N: 0.20, C: 0.32, S: 0.48}, attack: [S], objectives: {crimea: 0.8, kharkov: 0.8}}
+    - {from: 1942-06-28, axis: {N: 0.19, C: 0.28, S: 0.33, K: 0.20}, attack: [S, K], objectives: {rostov: 1, stalingrad: 1.1, voronezh: 0.5, grozny: 0.6}}
+    - {from: 1942-11-19, axis: {N: 0.20, C: 0.35, S: 0.35, K: 0.10}, attack: [], objectives: {}}
+    - {from: 1943-07-05, axis: {N: 0.17, C: 0.36, S: 0.47}, attack: [], objectives: {}}
+    - {from: 1944-06-01, axis: {N: 0.20, C: 0.28, S: 0.52}, attack: [], objectives: {}}
+    - {from: 1944-08-01, axis: {N: 0.20, C: 0.42, S: 0.38}, attack: [], objectives: {}}
+  S:
+    - {from: 1941-06-22, axis: {N: 0.2, C: 0.5, S: 0.3}, attack: [], objectives: {}}
+    - {from: 1941-12-05, axis: {N: 0.2, C: 0.55, S: 0.25}, attack: [C, K, N], objectives: {kalinin: 0.8, kaluga: 0.8, rostov: 0.5}}
+    - {from: 1942-04-10, axis: {N: 0.2, C: 0.46, S: 0.34}, attack: [S, N], objectives: {kharkov: 0.6}}
+    - {from: 1942-07-15, axis: {N: 0.17, C: 0.40, S: 0.30, K: 0.13}, attack: [C, N], objectives: {rzhev: 0.8, leningrad: 0.3}}
+    - {from: 1942-11-19, axis: {N: 0.17, C: 0.30, S: 0.38, K: 0.15}, attack: [S, K], objectives: {rostov: 1, voroshilovgrad: 0.5}}
+    - {from: 1943-03-20, axis: {N: 0.17, C: 0.40, S: 0.43}, attack: [], objectives: {}}
+    - {from: 1943-07-15, axis: {N: 0.15, C: 0.38, S: 0.47}, attack: [S, C, K], objectives: {kharkov: 1, kiev: 0.9, smolensk: 0.6, orel: 0.8}}
+    - {from: 1943-12-20, axis: {N: 0.24, C: 0.24, S: 0.52}, attack: [S, N], objectives: {lvov: 0.6, odessa: 0.8, pskov: 0.8}}
+    - {from: 1944-05-01, axis: {N: 0.2, C: 0.5, S: 0.3}, attack: [], objectives: {}}
+    - {from: 1944-06-22, axis: {N: 0.18, C: 0.52, S: 0.30}, attack: [C, N, S, F], objectives: {minsk: 1, brest: 0.7, lvov: 0.7, bucharest: 0.6}}
+    - {from: 1944-09-01, axis: {N: 0.22, C: 0.35, S: 0.43}, attack: [N, S, F], objectives: {riga: 0.8, budapest: 0.8, belgrade: 0.4}}
+    - {from: 1945-01-12, axis: {N: 0.15, C: 0.60, S: 0.25}, attack: [C, S, N], objectives: {warsaw: 1, berlin: 1.2, vienna: 0.5}}

@@ -1,0 +1,22 @@
+{
+ "$name": "can-we-trust-it@table",
+ "scene": "can-we-trust-it",
+ "length": 57.524,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{"light":1.3,"hollow":1},"id":"stage","type":"stage","about":"The light.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{"plants":1,"berlin":1,"since":12,"train":22.713},"id":"map","type":"theatre","about":"The same run, seed 100; the map is cut to a board and becomes one card of 3,000.","params":{"cut":11.713,"board":1},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"date","type":"datecard","about":"The date.","params":{"w":520,"h":140},"at":{"x":-840,"y":110,"z":620}},
+  {"ch":{},"id":"date2","type":"datecard","about":"The date as the whole war runs.","params":{"w":520,"h":140},"at":{"x":-1330,"y":110,"z":-640}},
+  {"ch":{},"id":"check","type":"check","about":"The real front, the 66 places, the 76 numbers.","params":{"truckAt":30.163,"breakAt":33.809},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"wars","type":"wars","about":"3,000 real runs; the filter throws out 1,321.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"camera","type":"camera","about":"Front-on from above, all through.","params":{"orbit":[-230,0,-70,0,52,2950,24]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797506657731,
+  "notes": "The test. Seed 100 against the dated table on 1 December 1941 (65 of 66 regions), then the Monte Carlo's 3,000 replays as cards (viz/wars.py)."
+ }
+}

@@ -1,0 +1,8 @@
+variable,value,confidence,value_low,value_high
+"German combat effectiveness relative to Soviet, Kursk 1943",about 2.35 to 2.68,solid,2.35,2.68
+Soviet attacks at Kursk,average force ratio 1.42 to 1; 5.63 Soviet losses per German,solid,1.42,1.0
+German attacks at Kursk,average force ratio 1.66 to 1; loss ratio 0.30,solid,1.66,1.0
+"Daily loss rate when defending, Kursk",German never above 3%; Soviet above 6% in 39 cases,solid,3.0,3.0
+"Attack success, Kharkov and Kursk sample",German 79%; Soviet 25% (13 of 52),solid,79.0,79.0
+"Soviet to German loss ratio, Q3 / Q4 1941",5.07 / 5.71,solid,5.07,5.07
+German edge falling to about 1.15 by 1943 to 1945,forum claim,unverified; weak prior only,,

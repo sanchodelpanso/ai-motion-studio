@@ -1,0 +1,14 @@
+# The causal switch: no Kiev diversion. Army Group Centre goes on to Moscow from 21 August 1941; the model decides
+# whether the city falls. From April 1942 both high commands choose by rule. Other levers (switch_levers.csv), off here:
+#   normal_weather: true · no_far_east_transfer: true · params: {trains_centre_1941: 30}
+name: moscow_falls
+rules_from: {G: 1942-04-01, S: 1942-04-10}
+directives:
+  G:
+    - {from: 1941-06-22, axis: {N: 0.22, C: 0.47, S: 0.31}, attack: [N, C, S, F], objectives: {minsk: 1, smolensk: 1, leningrad: 0.7, kiev: 0.7}}
+    - {from: 1941-07-31, once: smolensk, axis: {N: 0.25, C: 0.37, S: 0.38}, attack: [N, S, F], objectives: {leningrad: 0.8, kiev: 1}}
+    - {from: 1941-08-21, axis: {N: 0.18, C: 0.54, S: 0.28}, attack: [C, N, F], objectives: {moscow: 1.2, leningrad: 0.4}}
+    - {from: 1941-12-05, axis: {N: 0.22, C: 0.44, S: 0.34}, attack: [], objectives: {}}
+  S:
+    - {from: 1941-06-22, axis: {N: 0.2, C: 0.5, S: 0.3}, attack: [], objectives: {}}
+    - {from: 1941-12-05, axis: {N: 0.2, C: 0.55, S: 0.25}, attack: [C, K, N], objectives: {moscow: 1, kalinin: 0.8, kaluga: 0.8, rostov: 0.5}}

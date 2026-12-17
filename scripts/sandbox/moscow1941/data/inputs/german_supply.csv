@@ -1,0 +1,9 @@
+variable,value,source,confidence,value_low,value_high
+"Trains per day Army Group Centre needed for current use, Jul to Aug 1941",24,"van Creveld, Supplying War, pp. 170 to 171",solid,24.0,24.0
+Trains per day needed to stockpile for Moscow,30,same,solid,30.0,30.0
+"Trains per day received, first half of Aug 1941",18 or fewer (another account: 22.7),van Creveld; Halder via Feldgrau,disputed,18.0,18.0
+"One basic load of ammunition, whole Eastern army","about 16,000 t = 32 trains",Axis History Forum,estimated,16000.0,16000.0
+"One fuel issue of 5,000 m³","about 6,000 t = 12 trains",same,estimated,6000.0,6000.0
+Trains to move one division,infantry 70; panzer or motorized 90 to 100,Axis History Forum,estimated,70.0,90.0
+Truck range from railhead (large transport fleet),about 300 km,secondary,estimated,300.0,300.0
+"Planning capacity of a rail line, trains per day",single track 12 to 24; double track 36 to 72,standard planning ranges,estimated,12.0,24.0

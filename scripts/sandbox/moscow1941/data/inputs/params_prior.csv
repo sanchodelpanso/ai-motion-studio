@@ -1,0 +1,77 @@
+name,low,mode,high,unit,group,source,confidence,about
+edge_1941,2.6,3.0,3.5,x,combat,"effectiveness.csv (Kursk 2.35-2.68) and the 1941 loss ratios 5.07 / 5.71",estimated,German combat effectiveness per man relative to Soviet in 1941
+edge_1942,2.4,2.65,3.0,x,combat,between the 1941 and Kursk values,estimated,the same in mid 1942
+edge_1943,2.2,2.45,2.68,x,combat,"effectiveness.csv, Dupuy Institute, Kursk",solid,the same in mid 1943
+edge_1944,1.55,1.8,2.1,x,combat,calibrated on the 1944 retreat,estimated,the same in mid 1944
+edge_1945,1.15,1.4,1.7,x,combat,"effectiveness.csv, forum claim 1.15 as the floor",estimated,the same in 1945
+surprise,0.45,0.55,0.7,x,combat,calibrated on June to July 1941,estimated,Soviet power in the first 4 weeks
+loss_rate,0.007,0.009,0.011,per week,combat,calibrated on the quarterly losses,estimated,men lost per unit of enemy power in an attack
+blitz,1.3,1.5,1.7,x,combat,calibrated on Minsk 28 June 1941,estimated,German speed in the first 4 weeks
+quiet_rate,0.1,0.18,0.3,x,combat,estimate,estimated,"losses on a quiet front, share of loss_rate"
+irrec_share,0.28,0.33,0.38,share,combat,soviet_losses_quarter.csv outside the pockets,estimated,battle losses that never return
+pocket_1941,0.55,0.68,0.8,share,combat,"operations.csv, Kiev and the Moscow defence",estimated,share of an encircled Soviet army lost in 1941
+pocket_german,0.25,0.4,0.55,share,combat,calibrated on 1944,estimated,the same for an encircled German army
+rash,0.3,0.55,0.9,ratio,command,"command_rules.csv, aggression; the offensives of 1942",estimated,odds at which the USSR attacks in its chosen sectors until mid 1942 (1.05 from mid 1943)
+refuse_1941,0.75,0.9,1.0,0-1,command,command_rules.csv,estimated,"Soviet refusal to withdraw in 1941, falling to a quarter by 1943"
+cost_german_attack,2.5,3.8,5,x,combat,calibrated on Q3 1941,estimated,German losses when attacking against those of a defender
+cost_soviet_attack,1.5,3,4.5,x,combat,calibrated on 1943 and 1944,estimated,the same for the USSR and the Western Allies
+push,1.5,2.5,4,ratio,combat,calibrated on the front dates,estimated,how far above even the odds must be for full speed
+push_soviet,0.8,1.6,3,ratio,combat,calibrated on 1943 to 1945,estimated,the same for the USSR and the Western Allies
+burst,3,5,8,weeks,logistics,"german_supply.csv (stockpiling), the length of real offensives",estimated,how long an offensive runs on its stocks
+build_up,4,7,11,weeks,logistics,"german_supply.csv: 24 trains to live, 30 to stockpile",estimated,quiet weeks at full supply that refill the stocks
+crawl,0.1,0.25,0.45,x,logistics,estimate,estimated,speed of an attack with no stocks left
+foot,0.3,0.45,0.65,x,combat,"infantry marched about 25 km a day at best, panzer groups twice that",estimated,German speed with no panzer group in the attack
+moscow_defences,2.2,3.0,4.0,x,combat,"three defence lines and a city of 4 million; Stalingrad is 2.2, Leningrad 2.6 here",estimated,how much Moscow multiplies its defenders
+west_edge,1.5,2.1,2.8,x,combat,calibrated on August 1944 to March 1945,estimated,Western Allied power per man (air and supply included)
+tire,0.04,0.07,0.1,per week,combat,calibrated on the pauses of July and November 1941,estimated,how fast an attacking army wears out
+pocket_rate,0.25,0.4,0.6,0-1,combat,calibrated on the 1941 quarters,estimated,how often a lost region turns into a pocket
+mass_german,2,3,5,x,combat,calibrated on the front dates,estimated,how hard Germany masses on the way to an objective
+mass_soviet,3,6,10,x,combat,calibrated on 1943 to 1945,estimated,the same for the USSR
+flank,0.04,0.09,0.14,per side,combat,estimate,estimated,defence lost for every extra side a region is attacked from
+lone,0.2,0.45,0.7,x,combat,calibrated on the front dates,estimated,speed of a thrust with no friendly region beside it
+side_show,1.6,2.4,3.2,ratio,combat,estimate,estimated,odds at which an army attacks outside its directive
+dig_in,0.2,0.4,0.6,x,combat,estimate,estimated,extra defence after about 10 quiet weeks
+first_wave,800,1300,1800,thousand men,manpower,"armed_forces.csv, the call-up of June 1941",estimated,Soviet reservists called up in the first days
+send,170,215,260,thousand/week,manpower,calibrated on 1941,estimated,most men that can reach the Soviet front in a week
+no_retreat,0.4,0.6,0.8,0-1,command,command_rules.csv,estimated,"German no-retreat bias, rising from December 1941"
+speed_german,180,215,250,km/week,combat,"calibrated on Minsk 28 June, Smolensk 16 July 1941",estimated,fastest German advance
+speed_soviet,70,95,120,km/week,combat,calibrated on 1943 to 1945,estimated,fastest Soviet advance from 1943 (two-thirds of it before)
+speed_west,55,75,95,km/week,combat,calibrated on June 1944 to April 1945,estimated,fastest Western Allied advance
+tank_men,0.12,0.2,0.3,thousand men,combat,estimate,estimated,one working tank as men
+need_per_100k,1.8,2.0,2.2,trains/day,logistics,"german_supply.csv: 24 trains a day for about 1.2 million men",estimated,trains an army of 100000 needs
+trains_centre_1941,16,19,22.7,trains/day,logistics,german_supply.csv,disputed,trains a day reaching Army Group Centre in 1941
+trains_growth,1.3,1.5,1.7,x,logistics,estimate,estimated,German rail supply from mid 1942 against 1941
+rail_convert,60,85,110,km/week,logistics,estimate,estimated,"speed of gauge conversion behind the front, 1941"
+truck_range,240,300,360,km,logistics,german_supply.csv,estimated,how far trucks carry supply from the railhead
+winter_supply,0.35,0.5,0.65,x,logistics,calibrated on December 1941,estimated,German supply in hard frost in the first winter
+soviet_reach,3000,4500,6000,km,logistics,calibrated on 1943 to 1945,estimated,"how far from the depots Soviet rail still feeds an army (double track; single counts 1.6)"
+callup,0.032,0.038,0.044,per month,manpower,"armed_forces.csv and soviet_losses_quarter.csv",estimated,share of the Soviet pool called up each month
+mobilizable,0.155,0.17,0.185,share,manpower,"Krivosheev: about 34 million served, of 196 million",estimated,share of the Soviet population that can serve
+wounded_back,0.65,0.72,0.78,share,manpower,Krivosheev,disputed,wounded who return after about 3 months
+field_share,0.60,0.66,0.72,share,manpower,"east_front_strength.csv against armed_forces.csv",estimated,called-up men who reach the field army
+moscow_left,0.25,0.37,0.5,share,economy,"evacuation.csv, Moscow industry still in place",estimated,Moscow arms output lost with the city in autumn 1941 (the rest had moved)
+rail_penalty,0.3,0.6,0.9,x,economy,estimate,estimated,"how much of a loss in rail flow becomes a loss in arms output"
+w_people,0.5,1.0,1.5,weight,soviet regime,design proposal,estimated,weight of population lost
+w_industry,0.5,1.0,1.5,weight,soviet regime,design proposal,estimated,weight of arms industry lost
+w_losses,0.5,1.0,1.5,weight,soviet regime,design proposal,estimated,weight of army losses over 6 months
+w_food,0.5,1.2,2.0,weight,soviet regime,"Harrison 1990, the civilian economy in 1942",estimated,weight of food shortage
+w_seat,0.1,0.6,1.4,weight,soviet regime,design proposal,estimated,weight of losing the capital (fades over a year)
+w_leader,0.1,0.7,1.6,weight,soviet regime,design proposal,estimated,weight of losing the leader
+breaking,0.30,0.65,1.00,0-1,soviet regime,design proposal,estimated,stress at which the regime breaks
+leader_stays,0.5,0.75,0.95,0-1,soviet regime,"command_rules.csv, real choice: stay",estimated,chance the leader is still in Moscow when it is cut off
+leader_lost,0.05,0.2,0.45,0-1,soviet regime,design proposal,estimated,chance a leader who stayed is lost with the city
+german_accepts,0.0,0.15,0.5,0-1,soviet regime,"political_rules.csv, German acceptance rule",estimated,chance Germany accepts a Soviet offer of terms
+japan_ground,0.4,0.5,0.6,share,japan,political_rules.csv,disputed,Soviet Far East ground forces under this share of mid 1941
+japan_air,0.25,0.333,0.45,share,japan,political_rules.csv,disputed,Soviet Far East tanks and aircraft under this share
+japan_stress,0.2,0.4,0.65,0-1,japan,design proposal,estimated,Soviet stress at which Japan sees a collapse
+japan_south,0.2,0.5,0.85,0-1,japan,design proposal,estimated,"chance a month that the southern war forbids it, with the conditions met"
+fe_transfer,0.6,1.0,1.5,x,far east,far_east.csv,disputed,rate of transfers west against the real one
+fe_replace,0.5,0.75,0.95,share,far east,"far_east.csv, Askey",disputed,share of transferred divisions raised again in the Far East
+turkey_stress,0.25,0.42,0.65,0-1,turkey,political_rules.csv,estimated,Soviet stress at which Turkey joins once Germany holds the Caucasus border
+partner_break,0.35,0.5,0.65,0-1,axis partners,fitted on the historical run,estimated,"how much of its way home a partner sees lost before it leaves"
+landing_need,0.85,1.0,1.15,x,second front,fitted on June 1944,estimated,buildup in Britain needed for the landing (1 = June 1944)
+landing_emergency,0.35,0.55,0.8,0-1,second front,political_rules.csv,estimated,Soviet stress at which an early landing is tried
+landing_odds,1.1,1.6,2.4,x,second front,"the planners' own condition of 1943: the landing is off if too many good German divisions wait in France (figure to check)",estimated,German men in the West above which the landing is put off (1 = June 1944)
+bomb_will,2,5,10,bombs,bomb,design proposal,estimated,atomic bombs that end the war with Germany
+bomb_use,0.7,0.9,1.0,0-1,bomb,design proposal,estimated,chance it is used on Germany at all
+econ_weight,0.4,0.6,0.8,0-1,command,command_rules.csv,estimated,German weight on economic targets against destroying armies

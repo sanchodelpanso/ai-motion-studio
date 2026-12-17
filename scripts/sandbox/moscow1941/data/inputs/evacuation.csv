@@ -1,0 +1,7 @@
+variable,value,confidence,value_low,value_high
+"Enterprises evacuated nationally, Jul to Nov 1941","1,500 to over 2,600",disputed,1500.0,2600.0
+"Railcars of equipment moved east per month, second half of 1941","about 165,000",estimated,165000.0,165000.0
+Enterprises evacuated from Moscow city and oblast,498,solid (Moscow archive),498.0,498.0
+Machine units removed from Moscow in two months,"about 54,000 (about three-quarters of the city's machine tools)",solid,54000.0,54000.0
+Aviation plants evacuated; removals stopped,85%; 11 Dec 1941,solid,85.0,85.0
+Moscow industry still in place at capture,25 to 50%,estimated,25.0,50.0

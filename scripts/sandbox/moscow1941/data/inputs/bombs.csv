@@ -1,0 +1,7 @@
+month,bombs,source,confidence
+1945-08,3,technology.csv,solid
+1945-09,3,technology.csv,solid
+1945-10,4,technology.csv,estimated
+1945-11,5,technology.csv,solid
+1945-12,7,technology.csv,solid
+1946-01,7,technology.csv,estimated

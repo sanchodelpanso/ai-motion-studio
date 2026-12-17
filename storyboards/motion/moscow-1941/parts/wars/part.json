@@ -1,0 +1,31 @@
+{
+ "$name": "wars",
+ "about": "3,000 cards, each one real run of the Monte Carlo playing its own war.",
+ "size": [5400,4400],
+ "params": {},
+ "channels": {
+  "time": {"kind":"number","default":0},
+  "zoom": {"kind":"number","default":1},
+  "show": {"kind":"number","default":0},
+  "wk": {"kind":"number","default":0},
+  "count": {"kind":"number","default":3000},
+  "counter": {"kind":"number","default":1},
+  "h1": {"kind":"number","default":0,"about":"the USSR broke"},
+  "h2": {"kind":"number","default":0,"about":"Japan attacked"},
+  "h3": {"kind":"number","default":0,"about":"over too early"},
+  "go": {"kind":"number","default":0,"about":"seconds since the failed cards fell"},
+  "close": {"kind":"number","default":0},
+  "dots": {"kind":"number","default":0,"about":"Moscow held"},
+  "out": {"kind":"number","default":0,"about":"Moscow extinguished across the 1,679 worlds"},
+  "untag": {"kind":"number","default":0},
+  "pass": {"kind":"number","default":0,"about":"the kept cards' edges light, west to east"},
+  "pick": {"kind":"number","default":0},
+  "grow": {"kind":"number","default":1,"about":"one card becomes 3,000"},
+  "home": {"kind":"number","default":0},
+  "wipe": {"kind":"number","default":1,"about":"the big map becomes a card"},
+  "fade": {"kind":"number","default":0,"about":"the others sink into shadow"},
+  "rimlit": {"kind":"number","default":0}
+ },
+ "code": {"file":"parts/wars/wars.js"},
+ "made": {"by":"hand","at":1797503287407}
+}

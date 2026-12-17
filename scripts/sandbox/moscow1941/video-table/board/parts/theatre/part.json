@@ -1,0 +1,35 @@
+{
+ "$name": "theatre",
+ "about": "The eastern front as a cut-card map run from one recorded war (M41): regions, counters of 100,000 men, four panzer groups, railways with trains, factories, and Moscow, which can be lifted out.",
+ "size": [4200,3200],
+ "params": {
+  "board": {"kind":"number","default":0,"about":"1 = can be cut to a board and shrunk (zoom)"},
+  "city": {"kind":"number","default":0.74,"about":"the size of Moscow's skyline"},
+  "cut": {"kind":"number","default":0,"about":"the value of train at which the lines into Moscow are cut"}
+ },
+ "channels": {
+  "wk": {"kind":"number","default":0,"about":"weeks since 22 June 1941"},
+  "time": {"kind":"number","default":0,"about":"seconds, for smoke, turrets, snowfall"},
+  "since": {"kind":"number","default":0,"about":"seconds since Moscow began to lift"},
+  "back": {"kind":"number","default":0,"about":"1 while the war runs backwards"},
+  "hop": {"kind":"number","default":0,"about":"the counters jump, a wave from west to east"},
+  "plants": {"kind":"number","default":0},
+  "rails": {"kind":"number","default":0},
+  "train": {"kind":"number","default":0,"about":"how far the trains have run, hundreds of km"},
+  "lift": {"kind":"number","default":0,"about":"Moscow out of the map, 0 → 1"},
+  "dark": {"kind":"number","default":0,"about":"Moscow's lights out"},
+  "names": {"kind":"number","default":1},
+  "hub": {"kind":"number","default":0,"about":"the lines into Moscow brighten"},
+  "berlin": {"kind":"number","default":0,"about":"the lights of Berlin"},
+  "jam": {"kind":"number","default":0,"about":"cut lines redden outwards, signals fall to stop"},
+  "race": {"kind":"number","default":0,"about":"two fronts run at Berlin, neither arrives"},
+  "focus": {"kind":"number","default":0,"about":"all but the trains and Moscow dims"},
+  "big": {"kind":"number","default":1,"about":"the size of the name plates"},
+  "land": {"kind":"number","default":0,"about":"seconds since Moscow dropped back"},
+  "pieces": {"kind":"number","default":1,"about":"armies and tanks, 0 gone"},
+  "zoom": {"kind":"number","default":1,"about":"the map's size"},
+  "cutout": {"kind":"number","default":0,"about":"1 = cut to the board, 2 = gone"}
+ },
+ "code": {"file":"parts/theatre/theatre.js"},
+ "made": {"by":"hand","at":1797474655081}
+}

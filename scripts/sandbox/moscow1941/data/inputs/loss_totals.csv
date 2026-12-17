@@ -1,0 +1,7 @@
+variable,value,confidence,value_low,value_high
+"Soviet irrecoverable losses, whole war (operational count)","11,444,100",solid as a count; disputed as the true figure,11444100.0,11444100.0
+"Soviet losses, 22 Jun 1941 to 1 Mar 1942",4.64 million documented; up to about 7.8 million (Askey),disputed,4.64,4.64
+Soviet prisoners dead or missing,1.78 million (Krivosheev) to about 4 million (Zemskov),disputed,1.78,1.78
+"German losses vs Soviet, Q3 1941","551,189 vs 2,795,638 (ratio 5.07)",solid,551189.0,551189.0
+"German losses vs Soviet, Q4 1941","279,861 vs 1,598,456 (ratio 5.71)",solid,279861.0,279861.0
+German manpower shortfall in the East by April 1942,"625,000",solid,625000.0,625000.0

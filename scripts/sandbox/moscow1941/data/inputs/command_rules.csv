@@ -1,0 +1,7 @@
+side,rule,trait_parameter
+Germany,"Each phase, pick the main axis (north, centre, south) by weighing economic targets against destroying enemy forces",Weight on economic targets. Real August 1941 choice: south to Kiev
+Germany,Hold or withdraw when a sector is outmatched,No-retreat bias. Real December 1941 choice: hold
+Germany,Estimate of Soviet reserves,Underestimation factor for German intelligence
+USSR,Hold or abandon an encircled sector,"Refusal-to-withdraw bias, falling over time as trust in the generals grows"
+USSR,Commit reserves to defence or save them for a counteroffensive,Reserve share held back; aggression after a success
+USSR,Leader stays in or leaves the capital,Chance to stay. Real 17 October 1941 choice: stay

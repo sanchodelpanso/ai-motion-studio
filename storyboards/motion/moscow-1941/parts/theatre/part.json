@@ -1,0 +1,55 @@
+{
+ "$name": "theatre",
+ "about": "The eastern front as a porcelain map run from one recorded war (M41): the German wash and the red dashed front, armies, four panzer groups, railways with trains, workshops, and Moscow on a platform that rises out of it.",
+ "size": [4200,3200],
+ "params": {
+  "board": {"kind":"number","default":0,"about":"1 = can be cut to a board and shrunk (zoom)"},
+  "cut": {"kind":"number","default":0,"about":"the value of train at which the lines into Moscow are cut"}
+ },
+ "channels": {
+  "wk": {"kind":"number","default":0,"about":"weeks since 22 June 1941"},
+  "time": {"kind":"number","default":0,"about":"seconds, for smoke, turrets, snowfall"},
+  "gear": {"kind":"number","default":0,"about":"clockwork gear phase, stalls on jam"},
+  "since": {"kind":"number","default":0,"about":"seconds since Moscow began to lift"},
+  "back": {"kind":"number","default":0,"about":"1 while the war runs backwards"},
+  "hop": {"kind":"number","default":0,"about":"the counters jump, a wave from west to east"},
+  "plants": {"kind":"number","default":0},
+  "rails": {"kind":"number","default":0},
+  "train": {"kind":"number","default":0,"about":"how far the trains have run, hundreds of km"},
+  "lift": {"kind":"number","default":0,"about":"Moscow out of the map, 0 → 1"},
+  "away": {"kind":"number","default":0,"about":"Moscow glides clear above frame so the open pit is unobstructed"},
+  "dark": {"kind":"number","default":0,"about":"Moscow falls still and grey"},
+  "names": {"kind":"number","default":1},
+  "east": {
+   "kind": "number",
+   "default": 1,
+   "about": "the KIEV and LENINGRAD plates, which sit on the edge of the Berlin shot"
+  },
+  "hub": {"kind":"number","default":0,"about":"the lines into Moscow brighten"},
+  "berlin": {"kind":"number","default":0,"about":"the lights of Berlin"},
+  "jam": {"kind":"number","default":0,"about":"cut lines redden outwards, signals fall to stop"},
+  "race": {"kind":"number","default":0,"about":"two fronts run at Berlin, neither arrives"},
+  "focus": {"kind":"number","default":0,"about":"all but the trains and Moscow dims"},
+  "big": {"kind":"number","default":1,"about":"the size of the name plates"},
+  "land": {"kind":"number","default":0,"about":"seconds since Moscow dropped back"},
+  "pieces": {"kind":"number","default":1,"about":"armies and tanks, 0 gone"},
+  "zoom": {"kind":"number","default":1,"about":"the map's size"},
+  "cutout": {"kind":"number","default":0,"about":"1 = cut to the board, 2 = gone"},
+  "sign": {"kind":"number","default":1,"about":"the size of Moscow's sign"},
+  "front": {"kind":"number","default":1,"about":"the cyan dashed line, drawn from the middle outwards"},
+  "run": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 the filmed war; k ≥ 1: run k of roll-data.js, between k and k + 1 a blend"
+  },
+  "rday": {"kind":"number","default":0,"about":"which date of roll-data.js"},
+  "calls": {"kind":"number","default":0,"about":"the tags on the army, the factory, the railway, one by one"},
+  "callout": {"kind":"number","default":1},
+  "gauge": {"kind":"number","default":0,"about":"the trains-a-day tag"},
+  "ns": {"kind":"number","default":108,"about":"north-south trains a day"},
+  "detour": {"kind":"number","default":0,"about":"the lines far east light"},
+  "ftag": {"kind":"number","default":0,"about":"the tag naming the cyan front and the pieces, in the opening"}
+ },
+ "code": {"file":"parts/theatre/theatre.js"},
+ "made": {"by":"hand","at":1797474655081}
+}

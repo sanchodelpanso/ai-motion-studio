@@ -1,0 +1,15 @@
+# The forced switch: everything real until a sampled week in October to November 1941, then Moscow is German, at a
+# sampled cost. Used to study what follows the fall, apart from whether it was possible.
+name: moscow_forced
+force_moscow: {from: 1941-10-13, to: 1941-11-24, german_losses_low_k: 60, german_losses_high_k: 220}
+rules_from: {G: 1942-04-01, S: 1942-04-10}
+directives:
+  G:
+    - {from: 1941-06-22, axis: {N: 0.22, C: 0.47, S: 0.31}, attack: [N, C, S, F], objectives: {minsk: 1, smolensk: 1, leningrad: 0.7, kiev: 0.7}}
+    - {from: 1941-07-31, once: smolensk, axis: {N: 0.25, C: 0.37, S: 0.38}, attack: [N, S, F], objectives: {leningrad: 0.8, kiev: 1}}
+    - {from: 1941-08-21, axis: {N: 0.24, C: 0.30, S: 0.46}, attack: [N, S, F], objectives: {kiev: 1.2, leningrad: 0.6, dnepro: 0.5}}
+    - {from: 1941-09-28, axis: {N: 0.18, C: 0.52, S: 0.30}, attack: [C, S, N, F], objectives: {moscow: 1.2, kharkov: 0.7, rostov: 0.6, crimea: 0.4}}
+    - {from: 1941-12-05, axis: {N: 0.22, C: 0.44, S: 0.34}, attack: [], objectives: {}}
+  S:
+    - {from: 1941-06-22, axis: {N: 0.2, C: 0.5, S: 0.3}, attack: [], objectives: {}}
+    - {from: 1941-12-05, axis: {N: 0.2, C: 0.55, S: 0.25}, attack: [C, K, N], objectives: {moscow: 1, kalinin: 0.8, kaluga: 0.8, rostov: 0.5}}

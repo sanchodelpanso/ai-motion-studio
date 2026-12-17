@@ -1,0 +1,871 @@
+{
+  "version": 1,
+  "id": "moscow-1941",
+  "title": "We Took Moscow Out of WW2",
+  "kicker": "A simulation of the eastern front, run live",
+  "lede": "Take Moscow out of the 1941 war and watch what actually breaks.",
+  "source": "Rewritten on 2026-12-17 from the creator's participatory rewrite (docs/sandbox/moscow-1941/full-plan.md); figures from scripts/sandbox/moscow1941/RESULTS.md.",
+  "duration": 140.048,
+  "legend": [],
+  "categories": {
+    "open": {
+      "label": "Take Moscow away",
+      "color": "#A8483A"
+    },
+    "trust": {
+      "label": "Run the war",
+      "color": "#C79A45"
+    }
+  },
+  "chapters": [
+    {
+      "id": "open",
+      "name": "Take Moscow away",
+      "title": "Take Moscow away"
+    },
+    {
+      "id": "trust",
+      "name": "Run the war",
+      "title": "Run the war"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "take-moscow-away",
+      "title": "Take Moscow away",
+      "short": "Cold open",
+      "start": 0,
+      "end": 57.856,
+      "category": "open",
+      "chapter": "open",
+      "hero": true,
+      "camera": {
+        "shot": "A war map on a dark wooden table, German land charcoal and hatched, Soviet land parchment",
+        "angle": "Front-on from above, constant",
+        "move": "Hold wide for 1941, push in on the rail network, lift Moscow out, glide west to Berlin",
+        "transition": "Opens the video"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "[emotion:serious, curious] June, nineteen forty-one. The German army tears across the Soviet Union, city after city. By December, it stalls just miles from Moscow."
+        },
+        {
+          "id": "p0102",
+          "say": "Historians still fight over one question: what if Moscow falls? Most people say the Soviet Union simply collapses."
+        },
+        {
+          "id": "p0103",
+          "say": "[emotion:confident, inviting] So let's not argue. Let's test it. This is a working simulation of the Eastern Front: the men and tanks in every army, what every factory builds, and how many trains a day every railway carries."
+        },
+        {
+          "id": "p0104",
+          "say": "[emotion:curious] Now look closely at the railways. Almost every line between the northern and southern fronts runs straight through Moscow."
+        },
+        {
+          "id": "p0105",
+          "say": "So watch what happens when we pull it off the board."
+        },
+        {
+          "id": "p0106",
+          "pause": "Moscow lifts out of the board.",
+          "seconds": 0.5
+        },
+        {
+          "id": "p0107",
+          "say": "[emotion:serious] Take Moscow out of the war, and the first thing that breaks isn't the Red Army."
+        },
+        {
+          "id": "p0108",
+          "say": "It's the trains."
+        },
+        {
+          "id": "p0109",
+          "pause": "Every cut line flashes crimson, trains queue.",
+          "seconds": 0.4
+        },
+        {
+          "id": "p0110",
+          "say": "North-south traffic falls from a hundred and eight trains a day to thirty-six, squeezed onto detours far to the east. And losing Moscow tilts the whole war, all the way to who reaches Berlin first."
+        },
+        {
+          "id": "p0111",
+          "pause": "Both fronts stop short of Berlin.",
+          "seconds": 0.6
+        }
+      ],
+      "visuals": [
+        "0.0s On \"tears\": From 22 June the German side turns hatched charcoal and sweeps east; dark city pills stay readable above the units.",
+        "4.7s On \"stalls\": Everything halts outside Moscow as winter settles; the date plate reads early December 1941.",
+        "17.6s On \"army\": A callout on one German army: its men, in thousands, from the run.",
+        "21.5s On \"factory\": A callout on one factory: the tanks it builds.",
+        "25.5s On \"railway\": A callout on the north-south line: trains a day, from the run.",
+        "29.6s On \"railways\": The map dims; the north-south lines through Moscow glow amber with cargo pulses running along them.",
+        "36.7s On \"pull\": Moscow's tile lifts out of the board on brass posts.",
+        "39.6s On \"Army\": Army counters stay where they are: the front holds for now.",
+        "44.0s On \"trains\": Every line into the pit flashes crimson, trains brake and stack up, a TRAINS A DAY gauge appears.",
+        "45.4s On \"thirty-six\": The gauge falls from 108 to 36; thin detour lines far east glow.",
+        "51.3s On \"Berlin\": Glide west to Berlin: WESTERN ALLIES and RED ARMY arrows race toward it and hold short."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"tears\": From 22 June the German side turns hatched charcoal and sweeps east; dark city pills stay readable above the units.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          4.71,
+          "On \"stalls\": Everything halts outside Moscow as winter settles; the date plate reads early December 1941.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          17.62,
+          "On \"army\": A callout on one German army: its men, in thousands, from the run.",
+          {
+            "part": "p0103"
+          }
+        ],
+        [
+          21.542,
+          "On \"factory\": A callout on one factory: the tanks it builds.",
+          {
+            "part": "p0103"
+          }
+        ],
+        [
+          25.463,
+          "On \"railway\": A callout on the north-south line: trains a day, from the run.",
+          {
+            "part": "p0103"
+          }
+        ],
+        [
+          29.565,
+          "On \"railways\": The map dims; the north-south lines through Moscow glow amber with cargo pulses running along them.",
+          {
+            "part": "p0104"
+          }
+        ],
+        [
+          36.717,
+          "On \"pull\": Moscow's tile lifts out of the board on brass posts.",
+          {
+            "part": "p0105"
+          }
+        ],
+        [
+          39.629,
+          "On \"Army\": Army counters stay where they are: the front holds for now.",
+          {
+            "part": "p0107"
+          }
+        ],
+        [
+          43.969,
+          "On \"trains\": Every line into the pit flashes crimson, trains brake and stack up, a TRAINS A DAY gauge appears.",
+          {
+            "part": "p0108"
+          }
+        ],
+        [
+          45.379,
+          "On \"thirty-six\": The gauge falls from 108 to 36; thin detour lines far east glow.",
+          {
+            "part": "p0110"
+          }
+        ],
+        [
+          51.317,
+          "On \"Berlin\": Glide west to Berlin: WESTERN ALLIES and RED ARMY arrows race toward it and hold short.",
+          {
+            "part": "p0110"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "city names",
+        "MOSCOW",
+        "TRAINS A DAY 108 → 36",
+        "BERLIN",
+        "WESTERN ALLIES",
+        "RED ARMY",
+        "the date"
+      ],
+      "composition": "",
+      "purpose": "Hook with one question, show why Moscow's rail hub matters, and tease what breaks without it.",
+      "assumes": [],
+      "establishes": [
+        "Parchment = Soviet, hatched charcoal = German, slate = sea",
+        "Moscow is the rail hub; lifting it jams the lines"
+      ],
+      "link": "Put Moscow back and let the board play the whole war with it.",
+      "keep": [
+        "The war map on its wooden table, the Moscow tile and the date plate"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"[emotion:serious, curious] June, nineteen forty-one. The German army tears across the Soviet Union, city after city. By December, it stalls just miles from Moscow.\"},{\"id\":\"p0102\",\"say\":\"Historians still fight over one question: what if Moscow falls? Most people say the Soviet Union simply collapses.\"},{\"id\":\"p0103\",\"say\":\"[emotion:confident, inviting] So let's not argue. Let's test it. This is a working simulation of the Eastern Front: the men and tanks in every army, what every factory builds, and how many trains a day every railway carries.\"},{\"id\":\"p0104\",\"say\":\"[emotion:curious] Now look closely at the railways. Almost every line between the northern and southern fronts runs straight through Moscow.\"},{\"id\":\"p0105\",\"say\":\"So watch what happens when we pull it off the board.\"},{\"id\":\"p0106\",\"pause\":\"Moscow lifts out of the board.\",\"seconds\":0.5},{\"id\":\"p0107\",\"say\":\"[emotion:serious] Take Moscow out of the war, and the first thing that breaks isn't the Red Army.\"},{\"id\":\"p0108\",\"say\":\"It's the trains.\"},{\"id\":\"p0109\",\"pause\":\"Every cut line flashes crimson, trains queue.\",\"seconds\":0.4},{\"id\":\"p0110\",\"say\":\"North-south traffic falls from a hundred and eight trains a day to thirty-six, squeezed onto detours far to the east. And losing Moscow tilts the whole war, all the way to who reaches Berlin first.\"},{\"id\":\"p0111\",\"pause\":\"Both fronts stop short of Berlin.\",\"seconds\":0.6}]",
+        "duration": 57.856,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 9.42
+          },
+          {
+            "id": "p0102",
+            "start": 9.6,
+            "end": 17.44
+          },
+          {
+            "id": "p0103",
+            "start": 17.62,
+            "end": 29.385
+          },
+          {
+            "id": "p0104",
+            "start": 29.565,
+            "end": 36.537
+          },
+          {
+            "id": "p0105",
+            "start": 36.717,
+            "end": 39.129
+          },
+          {
+            "id": "p0106",
+            "start": 39.129,
+            "end": 39.629
+          },
+          {
+            "id": "p0107",
+            "start": 39.629,
+            "end": 43.789
+          },
+          {
+            "id": "p0108",
+            "start": 43.969,
+            "end": 44.979
+          },
+          {
+            "id": "p0109",
+            "start": 44.979,
+            "end": 45.379
+          },
+          {
+            "id": "p0110",
+            "start": 45.379,
+            "end": 57.256
+          },
+          {
+            "id": "p0111",
+            "start": 57.256,
+            "end": 57.856
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          7.286,
+          "winter wind settles over Moscow"
+        ],
+        [
+          24.003,
+          "the tags on the army, the factory, the railway"
+        ],
+        [
+          30.687,
+          "the railways light up"
+        ],
+        [
+          37.934,
+          "Moscow breaks out of the board"
+        ],
+        [
+          44.143,
+          "the signals fall to stop"
+        ],
+        [
+          45.139,
+          "trains brake behind each other"
+        ],
+        [
+          46.961,
+          "the trains a day count down"
+        ],
+        [
+          53.581,
+          "two fronts run at Berlin"
+        ]
+      ]
+    },
+    {
+      "id": "the-history-test",
+      "title": "The war with Moscow",
+      "short": "With Moscow",
+      "start": 57.856,
+      "end": 88.03,
+      "category": "trust",
+      "chapter": "trust",
+      "hero": true,
+      "camera": {
+        "shot": "The war map, framed in wood for the whole war",
+        "angle": "Front-on from above, constant",
+        "move": "Settle on Moscow returning, pull wide for the run, ride the front west to Berlin",
+        "transition": "Dissolve from Berlin back to Moscow"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "[emotion:wry, playful] Hold on. Put Moscow back first. Rewind to June nineteen forty-one, and press play."
+        },
+        {
+          "id": "p0202",
+          "say": "[emotion:inviting] Hands off. The armies fight it out on their own."
+        },
+        {
+          "id": "p0203",
+          "say": "[emotion:serious] The Germans race east, and stall in the snow outside Moscow."
+        },
+        {
+          "id": "p0204",
+          "say": "[emotion:tense, building] Next summer, they swing south, around Moscow, all the way to the Volga. Stalingrad holds."
+        },
+        {
+          "id": "p0205",
+          "say": "[emotion:confident, building] Then, in forty-four, the front snaps, and rolls west. Minsk. Kiev. Warsaw."
+        },
+        {
+          "id": "p0206",
+          "say": "Four years. Moscow never falls."
+        },
+        {
+          "id": "p0207",
+          "pause": "The board settles on spring 1945.",
+          "seconds": 0.5
+        }
+      ],
+      "visuals": [
+        "0.0s On \"back\": Moscow drops back into its socket with a ring of dust.",
+        "2.0s On \"Rewind\": The date winds back to 22 June 1941.",
+        "4.1s On \"play\": The run starts.",
+        "6.3s On \"own\": Units move on their own; nothing is touched.",
+        "9.3s On \"snow\": The front sweeps east to Moscow and freezes in the snow; the date reads December 1941.",
+        "13.5s On \"Volga\": Summer 1942 to 1943: the German wash swings south-east around Moscow to the Volga (Voronezh, Saratov, Astrakhan).",
+        "16.3s On \"Stalingrad\": STALINGRAD stays Soviet, ringed, as the wash passes both sides of it.",
+        "19.2s On \"snaps\": From mid-1944 the front breaks and rolls west; MINSK, KIEV, WARSAW flip to Soviet as they are named.",
+        "26.6s On \"falls\": Moscow lit and untouched as the date settles in spring 1945."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"back\": Moscow drops back into its socket with a ring of dust.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          2.027,
+          "On \"Rewind\": The date winds back to 22 June 1941.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          4.053,
+          "On \"play\": The run starts.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          6.26,
+          "On \"own\": Units move on their own; nothing is touched.",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          9.32,
+          "On \"snow\": The front sweeps east to Moscow and freezes in the snow; the date reads December 1941.",
+          {
+            "part": "p0203"
+          }
+        ],
+        [
+          13.454,
+          "On \"Volga\": Summer 1942 to 1943: the German wash swings south-east around Moscow to the Volga (Voronezh, Saratov, Astrakhan).",
+          {
+            "part": "p0204"
+          }
+        ],
+        [
+          16.254,
+          "On \"Stalingrad\": STALINGRAD stays Soviet, ringed, as the wash passes both sides of it.",
+          {
+            "part": "p0204"
+          }
+        ],
+        [
+          19.234,
+          "On \"snaps\": From mid-1944 the front breaks and rolls west; MINSK, KIEV, WARSAW flip to Soviet as they are named.",
+          {
+            "part": "p0205"
+          }
+        ],
+        [
+          26.614,
+          "On \"falls\": Moscow lit and untouched as the date settles in spring 1945.",
+          {
+            "part": "p0206"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "the date",
+        "STALINGRAD",
+        "MINSK",
+        "KIEV",
+        "WARSAW"
+      ],
+      "composition": "",
+      "purpose": "Show the war the board plays with Moscow in place, as a spectacle: the picture the experiment then breaks.",
+      "assumes": [
+        "Parchment = Soviet, hatched charcoal = German",
+        "The lifted Moscow tile"
+      ],
+      "establishes": [
+        "The board plays a whole war on its own",
+        "With Moscow in place, Moscow never falls"
+      ],
+      "link": "One run is one roll of the dice: dozens of its numbers are unknowable.",
+      "keep": [
+        "The framed war board"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"[emotion:wry, playful] Hold on. Put Moscow back first. Rewind to June nineteen forty-one, and press play.\"},{\"id\":\"p0202\",\"say\":\"[emotion:inviting] Hands off. The armies fight it out on their own.\"},{\"id\":\"p0203\",\"say\":\"[emotion:serious] The Germans race east, and stall in the snow outside Moscow.\"},{\"id\":\"p0204\",\"say\":\"[emotion:tense, building] Next summer, they swing south, around Moscow, all the way to the Volga. Stalingrad holds.\"},{\"id\":\"p0205\",\"say\":\"[emotion:confident, building] Then, in forty-four, the front snaps, and rolls west. Minsk. Kiev. Warsaw.\"},{\"id\":\"p0206\",\"say\":\"Four years. Moscow never falls.\"},{\"id\":\"p0207\",\"pause\":\"The board settles on spring 1945.\",\"seconds\":0.5}]",
+        "duration": 30.174,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 6.08
+          },
+          {
+            "id": "p0202",
+            "start": 6.26,
+            "end": 9.14
+          },
+          {
+            "id": "p0203",
+            "start": 9.32,
+            "end": 13.274
+          },
+          {
+            "id": "p0204",
+            "start": 13.454,
+            "end": 19.054
+          },
+          {
+            "id": "p0205",
+            "start": 19.234,
+            "end": 26.434
+          },
+          {
+            "id": "p0206",
+            "start": 26.614,
+            "end": 29.674
+          },
+          {
+            "id": "p0207",
+            "start": 29.674,
+            "end": 30.174
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          1.866,
+          "Moscow drops home"
+        ],
+        [
+          2.709,
+          "the war rewinds"
+        ],
+        [
+          5.528,
+          "the run starts"
+        ],
+        [
+          5.998,
+          "the 1941 regions fall one by one"
+        ],
+        [
+          14.397,
+          "the swing to the Volga"
+        ],
+        [
+          18.04,
+          "Stalingrad holds"
+        ],
+        [
+          21.35,
+          "the front snaps"
+        ],
+        [
+          22.824,
+          "the regions flip back, westward"
+        ],
+        [
+          28.114,
+          "Moscow never falls"
+        ]
+      ]
+    },
+    {
+      "id": "three-thousand-worlds",
+      "title": "Three thousand worlds",
+      "short": "3,000 runs",
+      "start": 88.03,
+      "end": 140.048,
+      "category": "trust",
+      "chapter": "trust",
+      "hero": true,
+      "camera": {
+        "shot": "The wooden console of 76 sliders below the board, then a tray of 3,000 war cards",
+        "angle": "Front-on from above, constant",
+        "move": "Tilt down to the console, then pull out into the tray, push in on three failures, settle onto the 1,679 kept cards",
+        "transition": "Continues from the last frame of Scene 2"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "[emotion:serious] But that's just one roll of the dice. Dozens of things in this war are impossible to pin down."
+        },
+        {
+          "id": "p0302",
+          "say": "How far can a supply truck carry fuel from the nearest railway? How much strain can a country take before it breaks?"
+        },
+        {
+          "id": "p0303",
+          "say": "Nobody knows. And there are seventy-six dials like these."
+        },
+        {
+          "id": "p0304",
+          "say": "[emotion:confident, excited] So we don't guess. We roll all seventy-six at random, and run the entire war three thousand times."
+        },
+        {
+          "id": "p0305",
+          "say": "Plenty of runs go off the rails. The Soviet Union collapses in forty-two. Japan invades from the east. Germany falls in forty-three."
+        },
+        {
+          "id": "p0306",
+          "say": "None of that happens in the real war. So out they go."
+        },
+        {
+          "id": "p0307",
+          "say": "[emotion:confident, awed] Sixteen hundred and seventy-nine wars are left. In every one, Moscow holds, and Germany falls right around nineteen forty-five."
+        },
+        {
+          "id": "p0308",
+          "say": "[emotion:urgent, serious] Now, pull Moscow out of every single one of them. And watch what happens."
+        },
+        {
+          "id": "p0309",
+          "pause": "Moscow goes dark across all 1,679 cards.",
+          "seconds": 1
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Dozens\": Tilt down to the wooden console: four labelled banks of sliders (COMBAT, SUPPLY, MEN & FACTORIES, POLITICS).",
+        "6.1s On \"truck\": The TRUCK RANGE slider moves 240 → 360 km; a dashed supply ring around a German railhead grows on the map and armies outside it dim.",
+        "9.7s On \"breaks\": The BREAKING POINT slider moves 30% → 100% beside a strain gauge of the run.",
+        "13.5s On \"dials\": Every slider on the console lights; its plate reads 76 UNKNOWNS.",
+        "17.2s On \"roll\": All 76 sliders jump to real draws; the map above shows each draw's own front.",
+        "20.3s On \"thousand\": The board shrinks into one card of a tray and 3,000 cards bloom outward; counter 3,000 RUNS.",
+        "23.6s On \"collapses\": Push in on a card: USSR COLLAPSES · 1942, grey wash over Soviet land.",
+        "26.9s On \"Japan\": Track to a card: JAPAN INVADES, a red arrow from the far east edge.",
+        "30.2s On \"Germany\": Track to a card: GERMANY FALLS · NOV 1943, a 1943 stamp over Berlin.",
+        "33.6s On \"out\": 1,321 failed cards tip and drop away; counter 3,000 → 1,679 RUNS.",
+        "37.3s On \"holds\": The 1,679 kept cards close ranks; a green dot at Moscow on every one.",
+        "45.9s On \"pull\": One card lifts; Moscow goes dark across all 1,679."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Dozens\": Tilt down to the wooden console: four labelled banks of sliders (COMBAT, SUPPLY, MEN & FACTORIES, POLITICS).",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          6.1,
+          "On \"truck\": The TRUCK RANGE slider moves 240 → 360 km; a dashed supply ring around a German railhead grows on the map and armies outside it dim.",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          9.702,
+          "On \"breaks\": The BREAKING POINT slider moves 30% → 100% beside a strain gauge of the run.",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          13.484,
+          "On \"dials\": Every slider on the console lights; its plate reads 76 UNKNOWNS.",
+          {
+            "part": "p0303"
+          }
+        ],
+        [
+          17.168,
+          "On \"roll\": All 76 sliders jump to real draws; the map above shows each draw's own front.",
+          {
+            "part": "p0304"
+          }
+        ],
+        [
+          20.288,
+          "On \"thousand\": The board shrinks into one card of a tray and 3,000 cards bloom outward; counter 3,000 RUNS.",
+          {
+            "part": "p0304"
+          }
+        ],
+        [
+          23.588,
+          "On \"collapses\": Push in on a card: USSR COLLAPSES · 1942, grey wash over Soviet land.",
+          {
+            "part": "p0305"
+          }
+        ],
+        [
+          26.871,
+          "On \"Japan\": Track to a card: JAPAN INVADES, a red arrow from the far east edge.",
+          {
+            "part": "p0305"
+          }
+        ],
+        [
+          30.155,
+          "On \"Germany\": Track to a card: GERMANY FALLS · NOV 1943, a 1943 stamp over Berlin.",
+          {
+            "part": "p0305"
+          }
+        ],
+        [
+          33.618,
+          "On \"out\": 1,321 failed cards tip and drop away; counter 3,000 → 1,679 RUNS.",
+          {
+            "part": "p0306"
+          }
+        ],
+        [
+          37.285,
+          "On \"holds\": The 1,679 kept cards close ranks; a green dot at Moscow on every one.",
+          {
+            "part": "p0307"
+          }
+        ],
+        [
+          45.854,
+          "On \"pull\": One card lifts; Moscow goes dark across all 1,679.",
+          {
+            "part": "p0308"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "COMBAT",
+        "SUPPLY",
+        "MEN & FACTORIES",
+        "POLITICS",
+        "TRUCK RANGE km",
+        "BREAKING POINT %",
+        "3,000 RUNS → 1,679 RUNS",
+        "USSR COLLAPSES",
+        "JAPAN INVADES",
+        "GERMANY FALLS"
+      ],
+      "composition": "",
+      "purpose": "Roll the 76 unknowns 3,000 times, throw out the wars that go off the rails, and set up the 1,679 kept runs.",
+      "assumes": [
+        "The framed war board",
+        "The war with Moscow"
+      ],
+      "establishes": [
+        "Each card = one full simulated war",
+        "Glowing Moscow = Moscow held",
+        "1,679 kept runs ready for the experiment"
+      ],
+      "link": "Next: lift Moscow out of all 1,679 runs at once and watch the rail network fracture.",
+      "keep": [
+        "The 1,679 kept cards in the tray"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"[emotion:serious] But that's just one roll of the dice. Dozens of things in this war are impossible to pin down.\"},{\"id\":\"p0302\",\"say\":\"How far can a supply truck carry fuel from the nearest railway? How much strain can a country take before it breaks?\"},{\"id\":\"p0303\",\"say\":\"Nobody knows. And there are seventy-six dials like these.\"},{\"id\":\"p0304\",\"say\":\"[emotion:confident, excited] So we don't guess. We roll all seventy-six at random, and run the entire war three thousand times.\"},{\"id\":\"p0305\",\"say\":\"Plenty of runs go off the rails. The Soviet Union collapses in forty-two. Japan invades from the east. Germany falls in forty-three.\"},{\"id\":\"p0306\",\"say\":\"None of that happens in the real war. So out they go.\"},{\"id\":\"p0307\",\"say\":\"[emotion:confident, awed] Sixteen hundred and seventy-nine wars are left. In every one, Moscow holds, and Germany falls right around nineteen forty-five.\"},{\"id\":\"p0308\",\"say\":\"[emotion:urgent, serious] Now, pull Moscow out of every single one of them. And watch what happens.\"},{\"id\":\"p0309\",\"pause\":\"Moscow goes dark across all 1,679 cards.\",\"seconds\":1}]",
+        "duration": 52.018,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 5.92
+          },
+          {
+            "id": "p0302",
+            "start": 6.1,
+            "end": 13.304
+          },
+          {
+            "id": "p0303",
+            "start": 13.484,
+            "end": 16.988
+          },
+          {
+            "id": "p0304",
+            "start": 17.168,
+            "end": 23.408
+          },
+          {
+            "id": "p0305",
+            "start": 23.588,
+            "end": 33.438
+          },
+          {
+            "id": "p0306",
+            "start": 33.618,
+            "end": 37.105
+          },
+          {
+            "id": "p0307",
+            "start": 37.285,
+            "end": 45.674
+          },
+          {
+            "id": "p0308",
+            "start": 45.854,
+            "end": 51.018
+          },
+          {
+            "id": "p0309",
+            "start": 51.018,
+            "end": 52.018
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          7.625,
+          "the truck range slider moves"
+        ],
+        [
+          11.338,
+          "the breaking point slider moves"
+        ],
+        [
+          12.361,
+          "the Soviet Union breaks"
+        ],
+        [
+          18.332,
+          "all the sliders move"
+        ],
+        [
+          19.959,
+          "the map falls away into one card"
+        ],
+        [
+          21.953,
+          "one card becomes three thousand"
+        ],
+        [
+          26.842,
+          "the Soviet Union collapses"
+        ],
+        [
+          29.164,
+          "Japan invades"
+        ],
+        [
+          31.566,
+          "Germany falls too soon"
+        ],
+        [
+          36.344,
+          "1,321 cards fall"
+        ],
+        [
+          41.67,
+          "the kept cards close ranks"
+        ],
+        [
+          41.5,
+          "amber Moscow beacons ignite"
+        ],
+        [
+          45.744,
+          "one card lifts"
+        ],
+        [
+          47.12,
+          "Moscow lights go out"
+        ]
+      ]
+    }
+  ],
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  },
+  "edit": {
+    "version": 1,
+    "duck": {
+      "on": true,
+      "amount": -11,
+      "attack": 0.15,
+      "lookahead": 0.05,
+      "release": 0.35
+    },
+    "music": [
+      {
+        "id": "bed-a",
+        "asset": "music/mxrzop9v1d3.wav",
+        "start": 0,
+        "end": 38.034000000000006,
+        "gain": -1,
+        "fadeIn": 0.4,
+        "fadeOut": 0.22,
+        "duck": true
+      },
+      {
+        "id": "bed-b",
+        "asset": "music/mxrzop9v1d3.wav",
+        "start": 43.97,
+        "end": 140.048,
+        "srcIn": 43.97,
+        "gain": -1,
+        "fadeIn": 0.9,
+        "fadeOut": 1.2,
+        "duck": true
+      }
+    ]
+  }
+}

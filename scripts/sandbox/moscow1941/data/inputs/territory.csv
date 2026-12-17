@@ -1,0 +1,7 @@
+variable,value,source,confidence,value_low,value_high
+USSR population in territory occupied by Nov 1941,about 40%,Official Soviet history via GlobalSecurity,solid,40.0,40.0
+Share of coal / pig iron / steel / aluminium / grain / rail length in that territory,63% / 68% / 58% / 60% / 38% / 41%,same,solid,63.0,63.0
+Prewar population of the area occupied at the peak (late 1942),85 to 88 million (about 45%),Kudryashov,solid,85.0,88.0
+Evacuated vs stayed in occupied area,about 15 million / 73 million,warhistory.org,estimated,15.0,15.0
+"Population on Soviet-held territory, 1942",about two-thirds of prewar,Harrison 1990,solid,,
+Collective-farm workforce,35 million (Jan 1941) to 15 million (Jan 1943),same,solid,35.0,35.0

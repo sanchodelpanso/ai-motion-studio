@@ -1,0 +1,22 @@
+{
+ "$name": "the-history-test@porcelain",
+ "scene": "the-history-test",
+ "length": 30.174,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{"light":1,"ao":1},"id":"stage","type":"stage","about":"Bright studio light, winter to summer with the run.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{"plants":0,"since":12,"train":0},"id":"map","type":"theatre","about":"Seed 100, the filmed war with Moscow in place: June 1941 to April 1945.","params":{"cut":0,"board":1},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"date","type":"datecard","about":"The run's date.","params":{"w":460,"h":124},"at":{"x":-745,"y":110,"z":585}},
+  {"ch":{},"id":"date3","type":"datecard","about":"The run's date.","params":{"w":460,"h":124},"at":{"x":-20,"y":110,"z":610}},
+  {"ch":{},"id":"date2","type":"datecard","about":"The date on the board, for the next scene.","params":{"w":640,"h":172},"at":{"x":-1290,"y":110,"z":-640}},
+  {"ch":{},"id":"check","type":"check","about":"Only the STALINGRAD HOLDS tag, and the console under the board at the end.","params":{"truckAt":99,"breakAt":99},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"camera","type":"camera","about":"Front-on from above.","params":{"orbit":[-1340,20,-90,0,51,2780,24]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797538882349,
+  "notes": "The war with Moscow in place, as a spectacle: Moscow drops back, the war rewinds to June 1941 and plays on its own; the 1941 sweep stalls outside Moscow; in 1942 the German wash swings around Moscow to the Volga and STALINGRAD HOLDS; in 1944 the front snaps west through Minsk, Kiev, Warsaw; the camera ends close on Moscow, never fallen."
+ }
+}

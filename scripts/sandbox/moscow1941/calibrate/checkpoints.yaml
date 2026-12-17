@@ -1,0 +1,16 @@
+# The real values and the tolerances, set before fitting. fit: false = held back, only looked at afterwards.
+totals:
+  soviet_irrec_q3_41: {real: 2130, tolerance: 0.25, unit: thousand, fit: true}
+  soviet_irrec_q4_41: {real: 1008, tolerance: 0.35, unit: thousand, fit: true}
+  soviet_irrec_1941: {real: 3138, tolerance: 0.15, unit: thousand, fit: true}
+  soviet_irrec_q3_42: {real: 1224, tolerance: 0.35, unit: thousand, fit: false}
+  soviet_irrec_1942: {real: 3258, tolerance: 0.15, unit: thousand, fit: true}
+  soviet_irrec_war: {real: 11444, tolerance: 0.15, unit: thousand, fit: true}
+  german_losses_q3_41: {real: 551, tolerance: 0.25, unit: thousand, fit: true}
+  german_losses_q4_41: {real: 280, tolerance: 0.35, unit: thousand, fit: true}
+  german_irrec_1941: {real: 302, tolerance: 0.15, unit: thousand, fit: true}
+  german_irrec_1942: {real: 507, tolerance: 0.15, unit: thousand, fit: true}
+  german_irrec_1943: {real: 701, tolerance: 0.15, unit: thousand, fit: false}
+  german_irrec_1944: {real: 1233, tolerance: 0.25, unit: thousand, fit: true}
+  soviet_tanks_1942: {real: 24.7, tolerance: 0.15, unit: thousand, fit: true}
+  end_days: {real: 0, tolerance: 92, unit: days, fit: true}

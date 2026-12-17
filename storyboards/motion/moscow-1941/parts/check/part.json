@@ -1,0 +1,38 @@
+{
+ "$name": "check",
+ "about": "The test on the map: the real front as a gold cord, 66 pins, and 76 brass sliders on the board's front edge.",
+ "size": [3000,2200],
+ "params": {"truckAt":{"kind":"number","default":0},"breakAt":{"kind":"number","default":0}},
+ "channels": {
+  "time": {"kind":"number","default":0},
+  "zoom": {"kind":"number","default":1},
+  "cord": {"kind":"number","default":0},
+  "cordAlpha": {"kind":"number","default":1},
+  "pins": {"kind":"number","default":0},
+  "lit": {"kind":"number","default":0},
+  "war": {
+   "kind": "number",
+   "default": 0,
+   "about": "weeks since 22 June 1941 from 24 on: the places wrong that month ring red"
+  },
+  "miss": {"kind":"number","default":0,"about":"Tikhvin rings red"},
+  "hide": {"kind":"number","default":0},
+  "off": {"kind":"number","default":0,"about":"pins gone"},
+  "name": {"kind":"number","default":0,"about":"TIKHVIN"},
+  "tally": {"kind":"number","default":0,"about":"how many of 66 are right"},
+  "panel": {"kind":"number","default":0},
+  "truck": {"kind":"number","default":0},
+  "breaks": {"kind":"number","default":0},
+  "roll": {"kind":"number","default":0,"about":"which run's numbers the sliders show"},
+  "legend": {"kind":"number","default":0},
+  "meter": {"kind":"number","default":0,"about":"match with real history, month by month"},
+  "stal": {"kind":"number","default":0},
+  "kursk": {"kind":"number","default":0},
+  "unknowns": {"kind":"number","default":0},
+  "truckV": {"kind":"number","default":300,"about":"km"},
+  "breakV": {"kind":"number","default":0.65},
+  "broke": {"kind":"number","default":0,"about":"1 the run breaks, -1 it holds"}
+ },
+ "code": {"file":"parts/check/check.js"},
+ "made": {"by":"hand","at":1797503287407}
+}

@@ -1,0 +1,26 @@
+{
+ "$name": "stage",
+ "about": "The table's light: dark studio, key, background.",
+ "size": [3000,3000],
+ "params": {
+  "table": {"kind":"text","default":"#1d2831"},
+  "tableCool": {"kind":"text","default":"#1d2831"},
+  "wall": {"kind":"text","default":"#12161a"},
+  "spotY": {"kind":"number","default":2400},
+  "cone": {"kind":"number","default":0.42},
+  "reach": {"kind":"number","default":0}
+ },
+ "channels": {
+  "light": {"kind":"number","default":1},
+  "spot": {"kind":"number","default":0},
+  "cool": {"kind":"number","default":0},
+  "dark": {"kind":"number","default":0},
+  "ao": {"kind":"number","default":1,"about":"contact shade"},
+  "season": {"kind":"number","default":1,"about":"0 low amber September sun → 1 steel December light"},
+  "lens": {"kind":"number","default":1,"about":"tilt-shift softness"},
+  "near": {"kind":"number","default":1},
+  "hollow": {"kind":"number","default":0,"about":"1 = no table, things float in the dark"}
+ },
+ "code": {"file":"parts/stage/stage.js"},
+ "made": {"by":"hand","at":1797474655081}
+}

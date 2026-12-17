@@ -1,0 +1,10 @@
+from,replacements_east_k_month,west_men_k,source,confidence
+1941-06-22,30,0,east_front_strength.csv + losses; the shortfall of 625000 by April 1942,estimated
+1942-01-01,95,0,east_front_strength.csv + losses,estimated
+1942-07-01,95,0,same,estimated
+1943-01-01,135,0,same,estimated
+1943-07-01,95,0,"same, after the landing in Italy",estimated
+1944-01-01,85,600,share of divisions in the West not yet collected,estimated
+1944-06-01,80,900,same,estimated
+1944-09-01,85,1000,same,estimated
+1945-01-01,70,900,same,estimated

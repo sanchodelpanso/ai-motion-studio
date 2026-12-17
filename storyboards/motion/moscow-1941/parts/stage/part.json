@@ -1,0 +1,17 @@
+{
+ "$name": "stage",
+ "about": "The room's light: soft key from the upper left, pale room or the dark room of the walnut tray.",
+ "size": [3000,3000],
+ "params": {"bg":{"kind":"text","default":"#dcd8cd"}},
+ "channels": {
+  "light": {"kind":"number","default":1},
+  "cool": {"kind":"number","default":0},
+  "dark": {"kind":"number","default":0,"about":"0 pale room → 1 dark room"},
+  "ao": {"kind":"number","default":1,"about":"contact shade"},
+  "season": {"kind":"number","default":1,"about":"0 autumn → 1 winter"},
+  "lens": {"kind":"number","default":1,"about":"tilt-shift softness"},
+  "near": {"kind":"number","default":1}
+ },
+ "code": {"file":"parts/stage/stage.js"},
+ "made": {"by":"hand","at":1797474655081}
+}

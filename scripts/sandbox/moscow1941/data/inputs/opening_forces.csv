@@ -1,0 +1,14 @@
+side,zone,nation,kind,armies,men_k_each,tanks_each,nodes,source,confidence
+G,N,German,army,5,108,10,konigsberg,"east_front_strength.csv, 3767000 in all",disputed
+G,N,German,panzer,1,120,600,konigsberg,Panzer Group 4,disputed
+G,C,German,army,9,110,15,warsaw;konigsberg;warsaw,same; battle_of_moscow.csv,disputed
+G,C,German,panzer,2,130,900,warsaw;konigsberg,Panzer Groups 2 and 3,disputed
+G,S,German,army,7,110,15,krakow;krakow;iasi,same,disputed
+G,S,German,panzer,1,140,750,krakow,Panzer Group 1,disputed
+G,S,Romanian,army,3,108,20,iasi,same,disputed
+G,S,Hungarian,army,1,45,60,budapest,same,disputed
+G,F,Finnish,army,4,110,20,helsinki,same,disputed
+S,N,Soviet,army,6,90,230,riga;kaunas;pskov;leningrad,"east_front_strength.csv, 2680000 in all; tanks counted as operational",disputed
+S,C,Soviet,army,8,90,260,brest;minsk;kaunas;brest;smolensk,same,disputed
+S,S,Soviet,army,12,90,330,lvov;lvov;zhitomir;kishinev;kiev;odessa,same,disputed
+S,F,Soviet,army,2,90,60,leningrad;petrozavodsk,same,disputed

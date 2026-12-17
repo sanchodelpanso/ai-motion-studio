@@ -1,0 +1,19 @@
+{
+ "$name": "take-moscow-away@table",
+ "scene": "take-moscow-away",
+ "length": 32.799,
+ "dim": "3d",
+ "transition": {"kind":"fade","length":0.5},
+ "instances": [
+  {"ch":{"light":1.3,"dark":0.5,"hollow":1},"id":"stage","type":"stage","about":"The light: a low amber sun in September, steel by December.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"map","type":"theatre","about":"The front, run from seed 100 of the historical scenario.","params":{"cut":11.713},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"date","type":"datecard","about":"The date.","params":{"w":560,"h":150},"at":{"x":-1060,"y":60,"z":690}},
+  {"ch":{},"id":"camera","type":"camera","about":"Front-on from above, all through.","params":{"orbit":[-420,0,-50,0,52,3640,24]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797506657727,
+  "notes": "Cold open. Historical scenario, seed 100 (viz/export.py): 65 of the 66 dated regions right on 1 December 1941. The lift is the film's switch, not part of the run."
+ }
+}

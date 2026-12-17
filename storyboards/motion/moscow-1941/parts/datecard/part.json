@@ -1,0 +1,16 @@
+{
+ "$name": "datecard",
+ "about": "The run's date on a porcelain card at the table's front edge.",
+ "size": [620,130],
+ "params": {
+  "w": {"kind":"number","default":620},
+  "h": {"kind":"number","default":130},
+  "lean": {"kind":"number","default":0.75}
+ },
+ "channels": {
+  "wk": {"kind":"number","default":0,"about":"weeks since 22 June 1941"},
+  "up": {"kind":"number","default":1,"about":"0 folded away"}
+ },
+ "code": {"file":"parts/datecard/datecard.js"},
+ "made": {"by":"hand","at":1797474655081}
+}

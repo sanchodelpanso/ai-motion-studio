@@ -1,0 +1,21 @@
+{
+ "$name": "three-thousand-worlds@porcelain",
+ "scene": "three-thousand-worlds",
+ "length": 52.018,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{"light":1,"season":0,"cool":0},"id":"stage","type":"stage","about":"Bright tabletop dimming into the dark room of the tray.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{"plants":0,"berlin":0,"since":12,"train":0,"rails":0.28,"pieces":0,"names":0,"sign":1.75,"big":1.4,"focus":0.12,"rday":0},"id":"map","type":"theatre","about":"The framed war board: the filmed war, then real runs of the Monte Carlo on 8 November 1942, then one card of 3,000.","params":{"cut":0,"board":1},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"date2","type":"datecard","about":"The date on the board.","params":{"w":640,"h":172},"at":{"x":-1290,"y":110,"z":-640}},
+  {"ch":{"cord":0,"cordAlpha":0,"pins":0,"lit":0,"war":0,"panel":1,"legend":0,"meter":0,"off":1},"id":"check","type":"check","about":"The 76 sliders in four banks, truck range with its supply disc, breaking point, the runs.","params":{"truckAt":7.364,"breakAt":10.615},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"wipe":1},"id":"wars","type":"wars","about":"3,000 real Monte Carlo runs in a walnut tray; 1,321 drop out, 1,679 remain.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"camera","type":"camera","about":"Front-on from above.","params":{"orbit":[-560,0,10,0,52,3720,24]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797539269836,
+  "notes": "Three thousand runs: the console in four banks; truck range 240 to 360 km grows a supply disc; breaking point 92% to 43% turns a real run's Soviet land to collapse; one guess each; the sliders roll through real draws with their own fronts; the board becomes one card of 3,000; three failures; 1,679 kept; Moscow goes dark."
+ }
+}

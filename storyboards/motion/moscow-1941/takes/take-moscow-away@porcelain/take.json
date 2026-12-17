@@ -1,0 +1,19 @@
+{
+ "$name": "take-moscow-away@porcelain",
+ "scene": "take-moscow-away",
+ "length": 57.856,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{"light":1},"id":"stage","type":"stage","about":"Soft studio light shifting gently from summer to winter.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"map","type":"theatre","about":"The Eastern Front, seed 100: one forward pass from June to December 1941.","params":{"cut":25.411},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"date","type":"datecard","about":"The date.","params":{"w":560,"h":150},"at":{"x":-840,"y":60,"z":640}},
+  {"ch":{},"id":"camera","type":"camera","about":"Front-on from above, steady moves.","params":{"orbit":[-440,0,-50,0,52,3850,24]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797538882347,
+  "notes": "Cold open: 1941 sweep, callouts on an army, a factory, a railway; the lines through Moscow glow amber; Moscow lifts; the cut lines jam, 108 trains a day fall to 36, detours light far east; the race to Berlin."
+ }
+}

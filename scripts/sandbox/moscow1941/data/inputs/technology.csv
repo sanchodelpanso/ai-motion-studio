@@ -1,0 +1,7 @@
+item,value,confidence,value_low,value_high
+"Atomic bombs available (Groves, 30 Jul 1945)","3 in Aug 1945, rising to 5 a month in Nov and 7 a month in Dec",solid,3.0,3.0
+Third bomb ready,about 19 to 23 Aug 1945,solid,19.0,23.0
+Hanford plutonium output,4 to 6 kg a month in 1945; over 20 kg a month by Nov 1945,solid,4.0,6.0
+Uranium-235 output,about 69 kg a month by mid-1946 (about one gun-type bomb a month),solid,69.0,69.0
+IS-2 heavy tank,"102 built in 1943; 2,252 in 1944",solid,102.0,102.0
+T-34-85,in production from 1944,solid,1944.0,1944.0

@@ -38,6 +38,36 @@ editing a script copy.
 - Judge at full size: crop with ffmpeg (`crop=w:h:x:y,scale=iw*2:-1:flags=lanczos`) and Read the crop. A downscaled
   frame hides seams, pinches and banding.
 
+## Checking a take (no browser: never open the app or the Browser pane to check frames)
+
+**One command, after every change to a take:**
+`node --import tsx scripts/check-take.ts <board> <take-key> [--every 1.5] [--from s] [--to s] [--width 1280] [--skip over,onto]`
+→ `renders/checks/<board>/<take_key>/`: `report.md`, `strip-N.jpg` (2 columns, 8 frames each, the time and **the words
+said** under each frame: Read these, and give them to reviewer agents), `overlap-<t>.jpg`, `jumps.jpg`. About 30 s for a
+60 s scene. It runs the same measures as the in-app chat's `look_at` and the review loop:
+
+| Section of report.md | What it catches | Source |
+|---|---|---|
+| Parts drawn with their last good code | a part with a syntax error silently draws its old code | frames route `warnings` |
+| Craft | things overlapping, hanging over a board's edge, pressed to the frame's edge, words onto things, words too small for a phone | `tools/motion/watch.ts` `craftOf` |
+| Words | lines through words, words over words, words cut by the edge | `src/mg/crossings.ts` |
+| Overlap view | what hides what (pink), what the frame edge cuts (orange), as a picture and in words | `src/mg/overlap-view.ts` |
+| Composition | hidden or cut subjects while the voice is on them, tiny words, endings too short, a question without a hold | `tools/motion/compose.ts` |
+| Jumps + camera cuts | a pop within one frame, a value snapping, **HARD camera cuts** (keys out of order, two keys at one time) | `motion/<key>/jumps` |
+| Frame by frame | repeated frames (12 frames 1/30 s apart must all differ) | md5 of frames |
+| Watched with the voice | a number or name said that nothing on screen shows, holds after the last word, still stretches, the cut in | `watch.ts` `watchOf` |
+
+- The measures are a floor: "0 findings" is not quality. Look at the strips at full size too.
+- "Said and shown" only sees words the look reports, so a word printed in a texture can count as not shown.
+- **A cue word said twice:** in take scripts, `T('word')` is the *first* time it is said. A cue meant for a later
+  "some"/"happened"/"over" lands seconds early and shows up as a HARD camera cut in the report. Use `T('word', n)`.
+- The building blocks, for one-off questions: `POST /api/storyboards/<board>/motion/<key>/frames` takes
+  `{times, width, rects, words, crossings, view: 'overlap'|'focus', sig, plan, area: [x,y,w,h], own}` (all documented at the
+  top of `tools/storyboard-api/motion.ts`); `…/compose {from, to, pictures: 'none'}`; `…/jumps {scene?}`.
+- Smooth playback: frame uniqueness above covers a held clock or dropped frames. Real-time speed in the app is only
+  measurable in the live page (memory `gpu-load`: a Playwright count of GL draws). Don't use the Browser pane for it:
+  a hidden or covered pane throttles to 1 fps and its numbers mean nothing.
+
 ## Services
 
 - API `tools/api-server.ts` on `:5845`. **Saving any `tools/`, `src/`, `mcp/` `.ts` file restarts it and kills running
@@ -52,6 +82,7 @@ editing a script copy.
 | YouTube research: topic demand, a competitor channel or video, TubeBuddy scores, our analytics | load the `youtube-research` skill (scripts `youtube-terms`, `tubebuddy-score`, `youtube-coverage`, `youtube-every-x`, `youtube-boosted`; notes in `docs/youtube-research/`) |
 | A physical 3D thing (a roll, a twisted strip, a curl, a fold, a device), a simulation (cloth, paper, rigid bodies) | Shape: **sculta** (skill `sculta-3d`). Simulation, light, polish: **Blender, headless** (skill `blender-3d`). Never paint a 3D form in canvas code. |
 | How a 3D board draws (canvas layers on planes vs real meshes), why a bend looks wrong | skill `paper-desk-stage` |
+| Check a take after a change: overlaps, overflow, cut words, tiny text, jumps, camera cuts, repeated frames, sync with the voice; contact sheets with the words | `scripts/check-take.ts` (section "Checking a take"); never the browser |
 | A creator's comment in the app | skill `board-comments` |
 | Photos / generic props (paper, maps, objects) | `tools/imagegen.ts` (Qwen, local); real logos/people/products: search online |
 | A complex found or generated model (cars, characters) | Higgsfield CLI (`~/.local/bin`), image → 3D via Tripo; found CC models first |
