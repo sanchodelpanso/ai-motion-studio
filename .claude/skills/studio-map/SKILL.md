@@ -18,7 +18,7 @@ The repo is large (boards for ~40 videos, many one-off scripts). Do not grep the
 | · a part's drawing code | `…/parts/<id>/<id>.js` (+ `part.json`) | Edit tool, in place. A copy in `scripts/<board-dir>/parts/` may exist: copy the board's file over it after editing. |
 | · a take (timing, channels) | `…/takes/<key>/take.json`, `clips.jsonl` | per-board take scripts (`scripts/<dir>/take-edit.mjs`) or by hand |
 | Reference pictures, comment pictures, proofs | `scenes/refs/` (a comment's `images: ["refs/…"]`) | — |
-| Models the app plays | `scenes/models/<name>-<stamp>.glb` (+ `.json` sidecar), served as `/scenes/models/…` | Blender (skill `blender-3d`) |
+| Models the app plays | `scenes/models/<name>-<stamp>.glb` (+ `.json` sidecar), served as `/scenes/models/…` | sculta for the shape (skill `sculta-3d`), Blender for light/sim/polish (skill `blender-3d`) |
 | Plans and logs per video | `docs/<video>/plan.md` | Edit |
 
 Which scripts belong to which board: the `TAILS` and `OWN` maps at the top of `scripts/sff3d.mjs` (paper-desk boards),
@@ -50,7 +50,7 @@ editing a script copy.
 | Job | Tool |
 |---|---|
 | YouTube research: topic demand, a competitor channel or video, TubeBuddy scores, our analytics | load the `youtube-research` skill (scripts `youtube-terms`, `tubebuddy-score`, `youtube-coverage`, `youtube-every-x`, `youtube-boosted`; notes in `docs/youtube-research/`) |
-| A physical 3D thing (a roll, a twisted strip, a curl, a fold, a device), a simulation (cloth, paper, rigid bodies) | **Blender, headless**: skill `blender-3d`. Never paint a 3D form in canvas code. |
+| A physical 3D thing (a roll, a twisted strip, a curl, a fold, a device), a simulation (cloth, paper, rigid bodies) | Shape: **sculta** (skill `sculta-3d`). Simulation, light, polish: **Blender, headless** (skill `blender-3d`). Never paint a 3D form in canvas code. |
 | How a 3D board draws (canvas layers on planes vs real meshes), why a bend looks wrong | skill `paper-desk-stage` |
 | A creator's comment in the app | skill `board-comments` |
 | Photos / generic props (paper, maps, objects) | `tools/imagegen.ts` (Qwen, local); real logos/people/products: search online |

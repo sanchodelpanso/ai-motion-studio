@@ -1,9 +1,14 @@
 ---
 name: blender-3d
-description: Blender is the default tool for 3D modelling and simulation in AI Motion Studio. Load before making or changing any physical 3D thing (a prop, a roll of tape, a twisted or curled strip, a fold, a device, cloth or paper simulation), bringing a model into a scene, or previewing one — it covers headless build scripts, cheap EEVEE previews, GLB export to scenes/models and placing the model on a stage.
+description: Blender is the main tool for light, materials, simulation (cloth, paper, rigid bodies), polishing and final renders in AI Motion Studio; modelling a shape is sculta's job (sculta-3d skill). Load before lighting or simulating a 3D thing, polishing or editing an existing .blend model, bringing a model into a scene, or previewing one — it covers headless build scripts, cheap EEVEE previews, GLB export to scenes/models and placing the model on a stage.
 ---
 
 # Blender for 3D models and simulation
+
+**Modelling moved to sculta (creator, 2026-12-17)**: a new shape — prop, device, bent or twisted strip — is
+written in Sculta-Pipe first (sculta-3d skill, `scripts/model-trip/sculta_model.mjs`). Blender stays the main tool for
+light, materials, simulation, polish and renders, for editing existing `blender/models/*` builds, and for what sculta
+can't shape (sculpted/organic forms, Higgsfield clean-up). The sections below still hold for all of that.
 
 The creator's rule: **a bent, twisted, folded, curled or rolled form is modelled in Blender**, not painted in canvas
 code and not hand-built vertex by vertex in a look. Blender gives real thickness, real normals and modifiers
