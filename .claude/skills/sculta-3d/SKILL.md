@@ -33,8 +33,10 @@ Sculta (github.com/wrong-nebula/sculta, GPL-3, pure Rust) is a headless modeller
    then one preview sheet. Quick look without exporting:
    `sculta render --scene --view iso --size 900 -o <scratch>/x.png sculta/models/<name>/<name>.sculta`.
 
-For interactive work in one session the MCP server (`sculta-mcp`: `eval`, `inspect`, `tx`, `export`) keeps state
-between calls; it is not registered in Claude Code yet — the CLI is enough for file-based models.
+MCP server `sculta` (registered in Claude Code for this project, local scope; tools `mcp__sculta__eval`, `inspect`,
+`tx`, `export`, loaded from new sessions on) keeps scene state between calls: good for exploring a shape step by
+step with `tx` checkpoints/undo and `eval(out=["x.png"])` previews. The model of record is still the `.sculta`
+file: once a shape works, write it there and build with the script above, so it can be rebuilt and edited.
 
 ## Language in one screen
 
