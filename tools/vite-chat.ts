@@ -175,6 +175,13 @@ async function runApproved(a: ChatApproval): Promise<{ ok: boolean; result: stri
     const raw = await res.text();
     let said = raw;
     try { const j = JSON.parse(raw) as Record<string, unknown>; said = typeof j.error === 'string' ? j.error : JSON.stringify(j); } catch { /* not JSON */ }
+    // An edit to the cut answers with the whole board: what the chat needs is the layer it made, not the board's first words.
+    if (res.ok && /^\/api\/edit\/ops\//.test(a.path)) {
+      try {
+        const e = (JSON.parse(raw) as { doc?: { edit?: { music?: unknown[]; buses?: unknown; duck?: unknown } } }).doc?.edit;
+        return { ok: true, result: `${res.status}: saved. The Editor's layer now: ${clip(JSON.stringify({ music: e?.music ?? [], buses: e?.buses ?? {}, duck: e?.duck ?? null }), 8000)}` };
+      } catch { /* fall through */ }
+    }
     return { ok: res.ok, result: `${res.status}: ${clip(said, 600)}` };
   } catch (e) { return { ok: false, result: (e as Error).message }; }
 }

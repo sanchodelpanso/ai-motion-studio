@@ -12,6 +12,8 @@ import { proposeEdits } from './edit-assist.ts';
 import { readEditHistory, recordEdit } from './edit-history.ts';
 import type { StoryEdit } from '../src/storyboard/types.ts';
 import { existsSync } from 'node:fs';
+import { readStoryboard } from './storyboard-store.ts';
+import { readSoundManifest } from './sound.ts';
 
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 const CLIP = /^[a-z0-9][a-z0-9_-]{0,150}$/i;
@@ -28,15 +30,22 @@ async function elevenClip(board: string, id: string) {
  *   GET /api/edit/analysis/<board>           every audio file of the board analysed: waveform, pauses, words,
  *                                            loudness. Files not analysed yet are started in the background and
  *                                            counted as pending; the page asks again until none are.
- *   POST /api/edit/ops/<board>               {ops: [...]} edits to the cut (src/editor/ops.ts), committed with the
- *                                            layout and voice track they make (tools/edit-commit.ts); returns
- *                                            {doc, voice}, the board and its voice-over as saved.
+ *   GET /api/edit/layer/<board>              the Editor's layer as saved, small: music cues whole (fades, crossfade, srcIn,
+ *                                            gain, loop, duck), track levels, ducking, sound effect edits, markers, and
+ *                                            each music file's length in seconds; ?part=clips|scenes adds the voice
+ *                                            clip or scene edits, ?id=<cue> keeps one music cue. Read it before EditOp.
+ *   POST /api/edit/ops/<board>               {ops: EditOp[]} edits to the cut (src/editor/ops.ts): music cues (MusicCue), fades,
+ *                                            crossfades, levels, ducking, pauses, scene lengths, effects, markers,
+ *                                            committed with the layout and voice track they make
+ *                                            (tools/edit-commit.ts); returns {doc, voice}, the board and its voice-over
+ *                                            as saved. "music" replaces a cue whole; "musicSet" changes some fields.
  *   GET /api/edit/takes/<board>/<clip>       the takes of an ElevenLabs sentence kept in the cache.
  *   GET /api/edit/takes/<board>/<clip>/<n>   one of them, to listen to.
  *   POST /api/edit/takes/<board>/<clip>      {take, starred} keeps a take for good, or lets it go.
  *   GET /api/edit/history/<board>            the steps saved from the Editor, newest first (tools/edit-history.ts).
- *   POST /api/edit/propose/<board>           {ask, engine, model?, effort?} edits a model proposes for the ask
- *                                            (tools/edit-assist.ts), checked; nothing is saved.
+ *   POST /api/edit/propose/<board>           {ask, engine, model?, effort?} the Editor page's own assistant: starts a
+ *                                            model run that proposes edits for the ask (tools/edit-assist.ts),
+ *                                            checked; nothing is saved. Not for reading the cut: GET …/layer.
  */
 export function editApi(): Plugin {
   return {
@@ -73,6 +82,22 @@ export function editApi(): Plugin {
               await recordEdit(board, ops, before, saved.doc.edit).catch(e => console.error(`[edit] history of ${board}: ${(e as Error).message}`));
             }
             return reply(res, 200, saved);
+          }
+          const layer = /^\/api\/edit\/layer\/([^/]+)$/.exec(url);
+          if (layer && req.method === 'GET') {
+            const board = decodeURIComponent(layer[1]);
+            if (!BOARD.test(board)) return reply(res, 400, { error: 'Say which storyboard.' });
+            const q = new URL(req.url ?? '', 'http://x').searchParams, part = q.get('part'), id = q.get('id');
+            const [doc, analysis, sound] = await Promise.all([readStoryboard(board), analyseBoard(board).catch(() => null), readSoundManifest(board).catch(() => null)]);
+            const e = doc.edit, cues = (e?.music ?? []).filter(c => !id || c.id === id);
+            if (id && !cues.length) return reply(res, 404, { error: `No music cue "${id}". Its cues: ${(e?.music ?? []).map(c => c.id).join(', ') || 'none'}.` });
+            const seconds = (file: string) => { const a = analysis?.music[file]; return a ? Math.round(a.duration * 1000) / 1000 : undefined; };
+            const files = [...new Set([...(e?.music ?? []).map(c => c.asset), ...(sound?.library ?? []).map(t => t.file)])].map(file => ({ file, seconds: seconds(file) ?? null, about: sound?.library?.find(t => t.file === file)?.prompt?.slice(0, 120) }));
+            return reply(res, 200, {
+              music: cues, ...(!id && { buses: e?.buses ?? {}, duck: e?.duck ?? null, effects: e?.effects ?? {}, markers: e?.markers ?? [], files }),
+              ...(part === 'clips' && { clips: e?.clips ?? {} }), ...(part === 'scenes' && { scenes: e?.scenes ?? {} }),
+              ...(!e && { note: 'No Editor edits yet: the board\'s one music track loops under the whole video.' }),
+            });
           }
           const history = /^\/api\/edit\/history\/([^/]+)$/.exec(url);
           if (history && req.method === 'GET') {

@@ -1557,18 +1557,23 @@ function createServer() {
 
   server.registerTool('routes', {
     title: 'The app\'s API',
-    description: 'The documentation of the app\'s API routes, from their source, for the api tool: everything the pages can do (storyboards, the plan and its review, 2D looks and drawing scenes, connecting scenes, stills, assets, voice, sound, the editor, video export, the look library, machines…). filter keeps the routes whose line has that word, and adds the definitions of the requests they take.',
-    inputSchema: z.object({ filter: z.string().max(60).optional() }),
+    description: 'The documentation of the app\'s API routes, from their source, for the api tool: everything the pages can do (storyboards, the plan and its review, 2D looks and drawing scenes, connecting scenes, stills, assets, voice, sound, the Editor (music cues, fades, levels: /api/edit/), video export, the look library, machines…). Without a filter: every route\'s method and path, by file. filter: words or paths, several in one call ("music fade duck"), keeps the routes whose line has any of them (a file name, "vite-edit", keeps all its routes), and adds the definitions of the requests they take. One call with several words, not one call a word.',
+    inputSchema: z.object({ filter: z.string().max(120).optional() }),
     annotations: { readOnlyHint: true },
   }, async ({ filter }) => {
-    const docs = await routeDocs(), f = filter?.toLowerCase();
-    const out = docs.map(d => ({ file: d.file, lines: f ? d.lines.filter(l => l.toLowerCase().includes(f)) : d.lines })).filter(d => d.lines.length);
+    const docs = await routeDocs(), words = (filter ?? '').toLowerCase().split(/[\s|,]+/).filter(Boolean);
+    // The map: each route's method and path, so a route is found by its path, never by trying words or letters.
+    const index = () => docs.map(d => `## ${d.file}\n${d.lines.flatMap(l => { const r = /^\s*((?:GET|POST|PUT|PATCH|DELETE)(?:\s*[,/]\s*(?:GET|POST|PUT|PATCH|DELETE))*)\s+(\S+)/.exec(l); return r ? [`${r[1]} ${r[2].replace(/,$/, '')}`] : []; }).join('\n')}`).join('\n');
+    if (!words.length) return done(text(`${clip(index(), 20_000)}\n\nFor what a route takes and answers, call routes again with words from its path or its file (several at once).`));
+    const out = docs.map(d => ({ file: d.file, lines: words.some(w => d.file.toLowerCase().replace(/\.ts$/, '').endsWith(w)) ? d.lines : d.lines.filter(l => words.some(w => l.toLowerCase().includes(w))) })).filter(d => d.lines.length);
+    if (!out.length) return done(text(`No route mentions ${words.map(w => `"${w}"`).join(' or ')}. Every route, by file: pick one by its path and ask for its file or path words.\n\n${clip(index(), 20_000)}`));
+    const f = words.join(' ');
     // With a filter, the requests those routes take, as the code defines them.
     const shapes = f ? await typeDefs(requestTypes(out.flatMap(d => d.lines)).slice(0, 8)) : [];
     // The names the shapes take their values from, which the code builds from lists rather than spelling out.
     const values = Object.entries(VALUES).filter(([name]) => shapes.some(d => new RegExp(`\\b${name}\\b`).test(d))).map(([name, list]) => `type ${name} =\n${list.map(v => (typeof v === 'string' ? `  | '${v}'` : `  | '${v.id}'  // ${v.note}`)).join('\n')}\n;`);
     if (values.length) shapes.push(values.join('\n'));
-    return done(text(clip([out.map(d => `## ${d.file}\n${d.lines.join('\n')}`).join('\n\n') || `No route mentions "${filter}".`,
+    return done(text(clip([out.map(d => `## ${d.file}\n${d.lines.join('\n')}`).join('\n\n'),
       shapes.length ? `## The requests they take\n\`\`\`ts\n${shapes.join('\n\n')}\n\`\`\`` : ''].filter(Boolean).join('\n\n'), 40_000)));
   });
 
@@ -1608,7 +1613,7 @@ function createServer() {
 
   server.registerTool('api', {
     title: 'Call the app\'s API',
-    description: 'Call any route of the app (read routes first). GET runs at once and returns what the app answers, and so does stopping a run (a POST to a route ending in /cancel, /stop or /pause). Any other POST, PUT, PATCH or DELETE is put to the creator to approve in the chat, with your title (what it will do, in their words) and why, and runs when they approve it; in a chat set to run by itself it runs at once, and only deleting waits. Use it for anything the other tools do not do: starting runs (drawing or connecting scenes, voice, finding assets, regenerating the plan, export), using a look, deleting.',
+    description: 'Call any route of the app (read routes first). GET runs at once and returns what the app answers, and so does stopping a run (a POST to a route ending in /cancel, /stop or /pause). Any other POST, PUT, PATCH or DELETE is put to the creator to approve in the chat, with your title (what it will do, in their words) and why, and runs when they approve it; in a chat set to run by itself it runs at once, and only deleting waits. Use it for anything the other tools do not do: starting runs (drawing or connecting scenes, voice, finding assets, regenerating the plan, export), using a look, deleting. The Editor\'s cut (music cues, fades, crossfades, levels, ducking): read it with GET /api/edit/layer/<board>, change it with POST /api/edit/ops/<board> {ops: EditOp[]} ("musicSet" changes some fields of a cue and keeps the rest). Never change, remove or hide anything to read something: an answer cut short is read by asking the route for less.',
     inputSchema: z.object({
       method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']), path: z.string().regex(/^\/api\/[\w\-./%?=&:@,]+$/).max(400), body: z.unknown().optional(),
       title: z.string().max(120).optional(), why: z.string().max(600).optional(),
@@ -1623,11 +1628,13 @@ function createServer() {
       try {
         const r = await api('GET', p), out = typeof r === 'string' ? r : JSON.stringify(r);
         // a storyboard itself reads shorter by reference; any other long answer, by the part of it the route can give
-        return done(text(clip(out, 14_000) + (out.length <= 14_000 ? '' : /^\/api\/storyboards\/[^/?]+\/?$/.test(p) ? '\nRead a storyboard with read(@board:<id>) instead: it is shorter.' : '\nThe rest was not read: ask the route for the part you need (routes lists what it takes), never the same path again.')));
+        return done(text(clip(out, 14_000) + (out.length <= 14_000 ? '' : /^\/api\/storyboards\/[^/?]+\/?$/.test(p) ? '\nRead a storyboard with read(@board:<id>) instead: it is shorter.' : '\nThe rest was not read: ask the route for the part you need (routes lists what it takes), never the same path again, and never change or take anything out to make it fit.')));
       } catch (e) { return fail((e as Error).message); }
     }
     const bare = p.split('?')[0];
     if (bare.startsWith('/api/chat/')) return fail('The chat\'s own settings are the creator\'s to change, in the chat.');
+    // The Editor page's assistant is a model run of its own: the chat reads the cut and writes the edits itself.
+    if (/^\/api\/edit\/propose\//.test(bare)) return fail(`That starts the Editor page's own assistant, a model run, and saves nothing. Read the cut with api GET /api/edit/layer/${bare.split('/').pop()} (music cues whole, levels, ducking, each music file's length), then make the change yourself with POST /api/edit/ops/${bare.split('/').pop()} {ops: [...]} (routes "vite-edit" gives EditOp).`);
     if (!routePatterns(await routeDocs()).some(r => r.test(bare))) return fail(`No route of the app is ${method} ${bare}. Read routes (with a filter) and use one of them exactly.`);
     // Stopping a run spends nothing and loses only what it had not drawn yet; saving the stills as a version, and
     // adding pictures to a draft look's references, only add: they happen at once.

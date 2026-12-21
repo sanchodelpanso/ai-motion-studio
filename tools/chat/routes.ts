@@ -65,7 +65,7 @@ async function sourceFiles() {
 }
 
 /** The request types route lines name (StillsRequest, AssetChange…): the names, in the order first written. */
-export const requestTypes = (lines: string[]) => [...new Set(lines.flatMap(l => [...l.matchAll(/\b([A-Z][A-Za-z0-9]+(?:Request|Change|Run|Patch))\b/g)].map(m => m[1])))];
+export const requestTypes = (lines: string[]) => [...new Set(lines.flatMap(l => [...l.matchAll(/\b([A-Z][A-Za-z0-9]+(?:Request|Change|Run|Patch)|EditOp|MusicCue)\b/g)].map(m => m[1])))];
 
 /** Each type's definition as the code exports it (an interface, or a type alias), with its comments, at most `max` characters. */
 export async function typeDefs(names: string[], max = 2500): Promise<string[]> {
@@ -75,13 +75,20 @@ export async function typeDefs(names: string[], max = 2500): Promise<string[]> {
       const at = text.search(new RegExp(`^export (?:interface ${name}\\b|type ${name}\\s*=)`, 'm'));
       if (at < 0) continue;
       // From its opening to the brace that closes it, or the semicolon that ends an alias.
-      let depth = 0, end = at, opened = false;
+      // An interface ends at the brace that closes it; an alias (a union of objects too) at its semicolon, or the first
+      // line at depth 0 that does not continue it.
+      const alias = text.startsWith('export type', at);
+      let depth = 0, end = text.length, opened = false;
       for (let i = at; i < text.length; i++) {
+        // comments say "edit; null…" and "{a, b}": skip them whole
+        if (text.startsWith('/*', i)) { const e = text.indexOf('*/', i + 2); i = e < 0 ? text.length : e + 1; continue; }
+        if (text.startsWith('//', i)) { const e = text.indexOf('\n', i); i = e < 0 ? text.length : e - 1; continue; }
         const ch = text[i];
         if (ch === '{') { depth++; opened = true; }
         if (ch === '}') depth--;
-        if ((opened && depth === 0 && ch === '}') || (!opened && ch === ';')) { end = i + 1; break; }
-        if (!opened && ch === '\n' && /type /.test(text.slice(at, i)) && text[i + 1] !== ' ' && text[i + 1] !== '|') { end = i; break; }
+        if (!alias && opened && depth === 0 && ch === '}') { end = i + 1; break; }
+        if (alias && depth === 0 && ch === ';') { end = i + 1; break; }
+        if (alias && depth === 0 && ch === '\n' && i > at && text[i + 1] !== ' ' && text[i + 1] !== '|' && text[i + 1] !== '}') { end = i; break; }
       }
       const def = text.slice(at, end);
       out.push(`// ${file}\n${def.length > max ? `${def.slice(0, max)}\n…` : def}`);

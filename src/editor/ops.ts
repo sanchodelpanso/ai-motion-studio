@@ -14,8 +14,10 @@ export type EditOp =
   | { op: 'scene'; scene: string; set?: { [K in keyof SceneEdit]?: SceneEdit[K] | null }; reset?: true }
   /** A silence of a scene's layout ("tail", "breath:<part>", or a written pause's id), or null for its natural length. */
   | { op: 'sceneGap'; scene: string; key: string; seconds: number | null }
-  /** A music cue, added or replaced by its id. */
+  /** A music cue, added or replaced whole by its id: fields left out are dropped. */
   | { op: 'music'; cue: MusicCue }
+  /** Fields of one music cue that exists, the others kept; null for a field removes it. */
+  | { op: 'musicSet'; id: string; set: { [K in Exclude<keyof MusicCue, 'id'>]?: MusicCue[K] | null } }
   | { op: 'musicRemove'; id: string }
   | { op: 'effect'; id: string; set?: { [K in keyof EffectEdit]?: EffectEdit[K] | null }; reset?: true }
   /** A marker on the timeline, added or changed by its id; or taken away. */
@@ -76,6 +78,14 @@ export function applyEditOps(edit: StoryEdit | undefined, ops: EditOp[]): StoryE
         next = { ...L, music: [...cues.filter(c => c.id !== o.cue.id), o.cue].sort((a, b) => a.start - b.start) };
         break;
       }
+      case 'musicSet': {
+        const cues = L.music ?? [], old = cues.find(c => c.id === o.id);
+        if (!old) throw new Error(`No music cue "${o.id}". Its cues: ${cues.map(c => c.id).join(', ') || 'none'}.`);
+        const { id: _, ...set } = (o.set ?? {}) as Record<string, unknown>;
+        const cue = { ...clean({ ...old, ...set } as MusicCue), id: old.id } as MusicCue;
+        next = { ...L, music: [...cues.filter(c => c.id !== o.id), cue].sort((a, b) => a.start - b.start) };
+        break;
+      }
       case 'musicRemove': next = { ...L, music: (L.music ?? []).filter(c => c.id !== o.id) }; break;
       case 'effect': next = { ...L, effects: withKey(L.effects, o.id, merged<EffectEdit>(L.effects?.[o.id], o.set, o.reset)) }; break;
       case 'marker': {
@@ -110,6 +120,7 @@ export function describeOp(o: EditOp): string {
     case 'scene': return o.reset ? `Scene ${o.scene} as laid out` : o.set?.retime === null ? `Scene ${o.scene}'s animations as drawn` : o.set?.retime ? `An animation of ${o.scene} played longer` : o.set?.duration === null ? `Scene ${o.scene} at its natural length` : o.set?.duration !== undefined ? `Scene ${o.scene} to ${o.set.duration.toFixed(2)} s` : `Scene ${o.scene}: ${Object.keys(o.set ?? {}).join(', ')}`;
     case 'sceneGap': return o.seconds === null ? `The ${keyName(o.key)} of ${o.scene} as laid out` : `The ${keyName(o.key)} of ${o.scene} to ${o.seconds.toFixed(2)} s`;
     case 'music': return `Music ${o.cue.asset.split('/').pop()}${o.cue.anchor ? ' over its section' : ` ${o.cue.start.toFixed(1)}–${o.cue.end.toFixed(1)} s`}`;
+    case 'musicSet': return `Music cue ${o.id}: ${Object.keys(o.set ?? {}).join(', ')}`;
     case 'musicRemove': return 'Music cue taken out';
     case 'effect': return o.reset ? `Effect ${o.id} as made` : `Effect ${o.id}: ${Object.keys(o.set ?? {}).join(', ')}`;
     case 'marker': return `Marker at ${o.marker.t.toFixed(1)} s${o.marker.text ? `: ${o.marker.text}` : ''}`;
