@@ -213,7 +213,13 @@ export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number
   const board = graph
     ? { ...graphPlanForPrompt(doc), ...(r.title !== undefined && { title: r.title }), ...(r.chapters !== undefined && { chapters: r.chapters }), ...(sentField('entities') !== undefined && { types: sentField('entities') }), scenes }
     : { ...planForPrompt(doc), ...Object.fromEntries(PLAN_FIELDS.flatMap(f => r[f] === undefined ? [] : [[f, r[f]]])), scenes };
-  const { doc: made, errors: wrong } = graph ? normalizeGraphBoard(board, doc.id, { medium, known: doc.scenes }) : normalizeBoard(board, doc.id, undefined, undefined, doc.scenes);
+  const normalize = (plan: unknown, excused?: Set<string>) => graph
+    ? normalizeGraphBoard(plan, doc.id, { medium, known: doc.scenes, excused })
+    : normalizeBoard(plan, doc.id, undefined, undefined, doc.scenes, excused);
+  let { doc: made, errors: wrong } = normalize(board);
+  // A plan may already fall short of the planner's check (scenes written by hand with nothing they establish, no
+  // entities): a revision is held only to not adding problems of its own, or no sentence could be reworded.
+  if (!made) ({ doc: made, errors: wrong } = normalize(board, new Set(normalize(graph ? graphPlanForPrompt(doc) : planForPrompt(doc)).errors)));
   if (!made) return { applied, changes: [], errors: [...errors, ...wrong] };
   // The planner's check puts a scene of a chapter it does not know in the last one: a kept scene is never moved so.
   for (const s of made.scenes) {
@@ -226,10 +232,18 @@ export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number
     const was = current.get(s.id);
     if (!was) return s;
     if (kept.has(s.id)) return { ...was, chapter: s.chapter, start: s.start, end: s.start + durationOf(was) };
-    // A changed scene keeps the time it had beyond its words, and the frame it was pictured by.
+    // A changed scene keeps the time it had beyond its words, the frame it was pictured by, and the picture the
+    // planner's form does not carry (camera, motion, composition, words on screen) where the change gives none.
     const extra = Math.max(0, durationOf(was) - spokenSeconds(was.narration));
     const d = round(Math.min(120, Math.max(4, spokenSeconds(s.narration) + extra)));
-    const draft: StoryScene = { ...s, end: s.start + d, thumb: was.thumb };
+    const draft: StoryScene = {
+      ...s, end: s.start + d, thumb: was.thumb,
+      ...(!s.camera.shot && !s.camera.angle && !s.camera.move && { camera: was.camera }),
+      ...(!s.motion.length && { motion: was.motion }),
+      ...(!s.composition && { composition: was.composition }),
+      ...(!s.onScreen.length && { onScreen: was.onScreen }),
+      ...(!s.focus && was.focus && { focus: was.focus }),
+    };
     return {
       ...draft,
       ...(draft.beats && { beats: anchoredTimes(draft, draft.beats) }),

@@ -242,6 +242,8 @@ export interface GraphNormalizeOptions {
   target?: ProductionTarget;
   /** The scenes of the plan it revises: a scene it keeps keeps the ids of the narration parts it keeps. */
   known?: StoryScene[];
+  /** Problems the plan it revises already had: a revision may carry them on but not add to them. */
+  excused?: Set<string>;
 }
 
 /**
@@ -283,8 +285,8 @@ export function normalizeGraphBoard(raw: unknown, id: string, o: GraphNormalizeO
     ...(o.target && { target: o.target }),
     ...(o.look?.trim() && { look: { notes: o.look.trim(), refs: [] } }),
   };
-  const { errors } = checkStoryboard(doc);
-  return problems.length || errors.length ? { errors: [...problems, ...errors] } : { doc, errors: [] };
+  const { errors } = checkStoryboard(doc), left = [...problems, ...errors].filter(e => !o.excused?.has(e));
+  return left.length ? { errors: left } : { doc, errors: [] };
 }
 
 /** A scene in the planner's own form: what a revision is written against, and what the creator edits as text. */

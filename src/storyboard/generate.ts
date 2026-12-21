@@ -402,8 +402,10 @@ export function normalizeStretch(raw: unknown, doc: StoryboardDoc, o: { start: n
 /**
  * What a model wrote, as a storyboard: defaults filled in, every reference resolved, narration given part ids,
  * and the timing worked out so scenes follow one another without gaps, each long enough to speak its narration.
+ * `excused`: problems the plan it revises already had (a scene written by hand with nothing it establishes), which
+ * a revision may carry on but not add to.
  */
-export function normalizeBoard(raw: unknown, id: string, look?: string, target?: ProductionTarget, known: StoryScene[] = []): { doc?: StoryboardDoc; errors: string[] } {
+export function normalizeBoard(raw: unknown, id: string, look?: string, target?: ProductionTarget, known: StoryScene[] = [], excused?: Set<string>): { doc?: StoryboardDoc; errors: string[] } {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const rawScenes = Array.isArray(r.scenes) ? r.scenes as Record<string, unknown>[] : [];
   if (!rawScenes.length) return { errors: ['There are no scenes.'] };
@@ -480,8 +482,8 @@ export function normalizeBoard(raw: unknown, id: string, look?: string, target?:
     ...(target && { target }),
     ...(look?.trim() && { look: { notes: look.trim(), refs: [] } }),
   };
-  const { errors } = checkStoryboard(doc);
-  return problems.length || errors.length ? { errors: [...problems, ...errors] } : { doc, errors: [] };
+  const { errors } = checkStoryboard(doc), left = [...problems, ...errors].filter(e => !excused?.has(e));
+  return left.length ? { errors: left } : { doc, errors: [] };
 }
 
 /** A storyboard id from its title that no storyboard has yet. */
